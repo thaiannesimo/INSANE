@@ -59,6 +59,10 @@ public class AnimationStartStepCommand implements Command{
                 StartStaticEquilibriumPath start = new StartStaticEquilibriumPath(this.parent);
                 thread = new Thread(start);
                 thread.start();
+            }else if(this.parent.getModel().getStepValue(StepPostp.SOLUTION_TYPE).equals("DirectIntegration")){
+                StartStaticEquilibriumPath start = new StartStaticEquilibriumPath(this.parent);
+                thread = new Thread(start);
+                thread.start();
             }else if(this.parent.getModel().getStepValue(StepPostp.SOLUTION_TYPE).equals("ModalVibration")){
                // ((PostpController)this.parent.getView().getController()).getModalAnalysisComposer().reset();
                 ((PostpController)this.parent.getView().getController()).getModalAnalysisComposer().setIsOn(true);
@@ -269,6 +273,7 @@ class StartModalVibration extends Thread{
         this.parent = parent;
     }
 
+    @Override
     @SuppressWarnings("deprecation")
     public synchronized void run(){
         while(((PostpViewState)this.parent.getView().getViewState()).isAnimationActiveted()){

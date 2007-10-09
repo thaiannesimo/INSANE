@@ -66,7 +66,7 @@ public class VerticesComposer implements Composable{
         this.meshVisualizable = ((PostpViewState)view.getViewState()).getMeshVisualizable();
     }
 
-    public void compose(){
+    public synchronized void compose(){
         if(vertexVisualizable.isOn()){
             composeVerticesDraw();
         }
@@ -75,15 +75,15 @@ public class VerticesComposer implements Composable{
         }
     }
 
-    private void composeVerticesDraw(){
+    private synchronized void composeVerticesDraw(){
         verticesDraw = new ArrayList<Draw>();
         IMatrix m = view.getViewState().getGeoTransform().getMatrix();
         for(int i = 0;i < this.vertices.size();i++){
             Vertex vertex =  this.vertices.get(i);
             IMatrix pt = new IMatrix(1, 4);
-            pt.setElement(0, 0, ((IPoint3d)vertex.getCoords()).x);
-            pt.setElement(0, 1, ((IPoint3d)vertex.getCoords()).y);
-            pt.setElement(0, 2, ((IPoint3d)vertex.getCoords()).z);
+            pt.setElement(0, 0, (vertex.getCoords()).x);
+            pt.setElement(0, 1, (vertex.getCoords()).y);
+            pt.setElement(0, 2, (vertex.getCoords()).z);
             pt.setElement(0, 3, 1);
             pt.mul(m);
 
@@ -96,7 +96,7 @@ public class VerticesComposer implements Composable{
         }
     }
 
-    private void composeVerticesStateDraw(){
+    private synchronized void composeVerticesStateDraw(){
         String keyX = meshVisualizable.getXKey();
         String keyY = meshVisualizable.getYKey();
         String keyZ = meshVisualizable.getZKey();
@@ -115,9 +115,9 @@ public class VerticesComposer implements Composable{
                 vertex.setValue(keyZ, new Double(0));
             }
 
-            double x = vertex.getCoords().x + ((Double)vertex.getValue((String)meshVisualizable.getXKey())).doubleValue() * meshVisualizable.getXScale();
-            double y = vertex.getCoords().y + ((Double)vertex.getValue((String)meshVisualizable.getYKey())).doubleValue() * meshVisualizable.getYScale();
-            double z = vertex.getCoords().z + ((Double)vertex.getValue((String)meshVisualizable.getZKey())).doubleValue() * meshVisualizable.getZScale();
+            double x = vertex.getCoords().x + ((Double)vertex.getValue(meshVisualizable.getXKey())).doubleValue() * meshVisualizable.getXScale();
+            double y = vertex.getCoords().y + ((Double)vertex.getValue(meshVisualizable.getYKey())).doubleValue() * meshVisualizable.getYScale();
+            double z = vertex.getCoords().z + ((Double)vertex.getValue(meshVisualizable.getZKey())).doubleValue() * meshVisualizable.getZScale();
 
             IMatrix pt = new IMatrix(1, 4);
             pt.setElement(0, 0, x);
@@ -136,7 +136,7 @@ public class VerticesComposer implements Composable{
         return false;
     }
 
-    public void draw(Graphics2D g){
+    public synchronized void draw(Graphics2D g){
         if(this.vertexVisualizable.isOn() && !this.view.getViewState().isInAction()){
             verticesDraw(g);
         }
@@ -145,7 +145,7 @@ public class VerticesComposer implements Composable{
         }
     }
 
-    private void verticesDraw(Graphics2D g){
+    private synchronized void verticesDraw(Graphics2D g){
         //g.setStroke(new BasicStroke(3f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
         nf = NumberFormat.getNumberInstance();
         for(int i = 0;i < this.vertices.size();i++){
@@ -155,19 +155,19 @@ public class VerticesComposer implements Composable{
             point.setType(vertexVisualizable.getMarkType());
             if(vertexVisualizable.isLabelOn() && !vertexVisualizable.isCoordsOn()){
                 point.setLabelColor(vertexVisualizable.getLabelColor());
-                String lb = ((Vertex)this.vertices.get(i)).getId();
+                String lb = (this.vertices.get(i)).getId();
                 point.setLabelOn(true);
                 point.setLabel(lb);
             }
             if(!vertexVisualizable.isLabelOn() && vertexVisualizable.isCoordsOn()){
                 point.setLabelColor(vertexVisualizable.getLabelColor());
-                String lb = ("(" + nf.format(((IPoint3d)((Vertex)this.vertices.get(i)).getCoords()).x) + ";" + nf.format(((IPoint3d)((Vertex)this.vertices.get(i)).getCoords()).y) + ")");
+                String lb = ("(" + nf.format(((this.vertices.get(i)).getCoords()).x) + ";" + nf.format(((this.vertices.get(i)).getCoords()).y) + ")");
                 point.setLabelOn(true);
                 point.setLabel(lb);
             }
             if(vertexVisualizable.isLabelOn() && vertexVisualizable.isCoordsOn()){
                 point.setLabelColor(vertexVisualizable.getLabelColor());
-                String lb = ((Vertex)this.vertices.get(i)).getId() + " - " + "(" + nf.format(((IPoint3d)((Vertex)this.vertices.get(i)).getCoords()).x) + ";" + nf.format(((IPoint3d)((Vertex)this.vertices.get(i)).getCoords()).y) + ")";
+                String lb = (this.vertices.get(i)).getId() + " - " + "(" + nf.format(((this.vertices.get(i)).getCoords()).x) + ";" + nf.format(((this.vertices.get(i)).getCoords()).y) + ")";
                 point.setLabelOn(true);
                 point.setLabel(lb);
             }
@@ -182,7 +182,7 @@ public class VerticesComposer implements Composable{
         }
     }
 
-    private void verticesStateDraw(Graphics2D g){
+    private synchronized void verticesStateDraw(Graphics2D g){
         // Drawing the vertices
         for(int i = 0;i < this.verticesStateDraw.size();i++){
             MarkDraw point = ((MarkDraw)verticesStateDraw.get(i));

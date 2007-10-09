@@ -76,8 +76,8 @@ public class AddGraphicDialog extends JFrame{
     /**   */
     private static final long serialVersionUID = 1L;
 
-    private InternalInterfacePostp intFrame;
-    private XYPlotViewState xyPlotViewState;
+    private final InternalInterfacePostp intFrame;
+    private final XYPlotViewState xyPlotViewState;
     private PostpModel postpModel;
     private JList createdSequencesList;
     private JTextField nodeLabelField;
@@ -93,521 +93,515 @@ public class AddGraphicDialog extends JFrame{
     private JButton okButton;
     private JButton cancelButton;
     private JScrollPane scrollCreate;
-    private JPanel createPane = new JPanel();
+    private final JPanel createPane = new JPanel();
     private JPanel contentPane;
 
     private String[] keysValues;
 
     private ArrayList<Vertex> selection = new ArrayList<Vertex>();
 
-    private ArrayList<ISequence> sequences = new ArrayList<ISequence>();
+    private final ArrayList<ISequence> sequences = new ArrayList<ISequence>();
     private Axis xAxis;
     private Axis yAxis;
 
     public AddGraphicDialog(InternalInterfacePostp parent, ViewState vs){
-	super("Add Graphics");
-	this.intFrame = parent;
-	this.xyPlotViewState = new XYPlotViewState();
+        super("Add Graphics");
+        this.intFrame = parent;
+        this.xyPlotViewState = new XYPlotViewState();
     }
 
     public void init(){
-	this.setTitle("Add Graphics" + " - " + this.intFrame.getPostpModel().getLabel());
-	Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
-	this.setIconImage(ico);
+        this.setTitle("Add Graphics" + " - " + this.intFrame.getPostpModel().getLabel());
+        Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+        this.setIconImage(ico);
 
-	// Sets up the create panel
-	JPanel sPane = new JPanel();
-	sPane.setLayout(new BoxLayout(sPane, BoxLayout.Y_AXIS));
-	sPane.add(createPane);
-	createPane.setLayout(new GridLayout(5, 2, 2, 2));
-	createPane.setMaximumSize(new Dimension(400, 125));
-	createPane.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createTitledBorder("Create Sequence"), BorderFactory.createEmptyBorder(2, 2, 2, 2)));
+        // Sets up the create panel
+        JPanel sPane = new JPanel();
+        sPane.setLayout(new BoxLayout(sPane, BoxLayout.Y_AXIS));
+        sPane.add(createPane);
+        createPane.setLayout(new GridLayout(5, 2, 2, 2));
+        createPane.setMaximumSize(new Dimension(400, 125));
+        createPane.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createTitledBorder("Create Sequence"), BorderFactory.createEmptyBorder(2, 2, 2, 2)));
 
-	createPane.add(new JLabel(" Node Label"));
-	nodeLabelField = new JTextField();
-	nodeLabelField.setBackground(Color.WHITE);
-	nodeLabelField.setForeground(Color.BLACK);
-	nodeLabelField.setEditable(true);
-	nodeLabelField.setEnabled(false);
-	createPane.add(nodeLabelField);
+        createPane.add(new JLabel(" Node Label"));
+        nodeLabelField = new JTextField();
+        nodeLabelField.setBackground(Color.WHITE);
+        nodeLabelField.setForeground(Color.BLACK);
+        nodeLabelField.setEditable(true);
+        nodeLabelField.setEnabled(false);
+        createPane.add(nodeLabelField);
 
-	xAxisValuesCombo = new JComboBox(keysValues);
-	createPane.add(new JLabel("X Axis Value:"));
-	xAxisValuesCombo.setMaximumSize(new Dimension(150, 25));
-	xAxisValuesCombo.setPreferredSize(new Dimension(150, 25));
-	xAxisValuesCombo.setMinimumSize(new Dimension(150, 25));
-	xAxisValuesCombo.setSize(new Dimension(150, 25));
-	xAxisValuesCombo.setEnabled(false);
-	createPane.add(xAxisValuesCombo);
+        xAxisValuesCombo = new JComboBox(keysValues);
+        createPane.add(new JLabel("X Axis Value:"));
+        xAxisValuesCombo.setMaximumSize(new Dimension(150, 25));
+        xAxisValuesCombo.setPreferredSize(new Dimension(150, 25));
+        xAxisValuesCombo.setMinimumSize(new Dimension(150, 25));
+        xAxisValuesCombo.setSize(new Dimension(150, 25));
+        xAxisValuesCombo.setEnabled(false);
+        createPane.add(xAxisValuesCombo);
 
-	yAxisValuesCombo = new JComboBox(keysValues);
-	createPane.add(new JLabel("Y Axis Value:"));
-	yAxisValuesCombo.setMaximumSize(new Dimension(150, 25));
-	yAxisValuesCombo.setPreferredSize(new Dimension(150, 25));
-	yAxisValuesCombo.setMinimumSize(new Dimension(150, 25));
-	yAxisValuesCombo.setSize(new Dimension(150, 25));
-	yAxisValuesCombo.setEnabled(false);
-	createPane.add(yAxisValuesCombo);
+        yAxisValuesCombo = new JComboBox(keysValues);
+        createPane.add(new JLabel("Y Axis Value:"));
+        yAxisValuesCombo.setMaximumSize(new Dimension(150, 25));
+        yAxisValuesCombo.setPreferredSize(new Dimension(150, 25));
+        yAxisValuesCombo.setMinimumSize(new Dimension(150, 25));
+        yAxisValuesCombo.setSize(new Dimension(150, 25));
+        yAxisValuesCombo.setEnabled(false);
+        createPane.add(yAxisValuesCombo);
 
-	createPane.add(new JLabel(" Sequence Title:"));
-	sequenceTitleField = new JTextField();
-	sequenceTitleField.setBackground(Color.WHITE);
-	sequenceTitleField.setForeground(Color.BLACK);
-	sequenceTitleField.setEditable(true);
-	sequenceTitleField.setEnabled(false);
-	createPane.add(sequenceTitleField);
+        createPane.add(new JLabel(" Sequence Title:"));
+        sequenceTitleField = new JTextField();
+        sequenceTitleField.setBackground(Color.WHITE);
+        sequenceTitleField.setForeground(Color.BLACK);
+        sequenceTitleField.setEditable(true);
+        sequenceTitleField.setEnabled(false);
+        createPane.add(sequenceTitleField);
 
-	// setting the createdSequencesPane
-	JPanel createdSequencesPane = new JPanel();
-	createdSequencesPane.setSize(new Dimension(500, 500));
-	createdSequencesPane.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createTitledBorder("Sequences List"), BorderFactory.createEmptyBorder(2, 2, 2, 2)));
-	createdSequencesPane.setLayout(new BoxLayout(createdSequencesPane, BoxLayout.Y_AXIS));
-	createdSequencesList = new JList();
-	createdSequencesList.setBackground(Color.BLACK);
-	createdSequencesList.setForeground(Color.GREEN);
-	createdSequencesList.setVisibleRowCount(5);
-	createdSequencesList.setFixedCellHeight(20);
-	createdSequencesList.setFixedCellWidth(300);
-	createdSequencesList.setSelectionMode(ListSelectionModel.MULTIPLE_INTERVAL_SELECTION);
-	createdSequencesList.setAutoscrolls(true);
-	scrollCreate = new JScrollPane(createdSequencesList);
-	createdSequencesPane.add(scrollCreate);
+        // setting the createdSequencesPane
+        JPanel createdSequencesPane = new JPanel();
+        createdSequencesPane.setSize(new Dimension(500, 500));
+        createdSequencesPane.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createTitledBorder("Sequences List"), BorderFactory.createEmptyBorder(2, 2, 2, 2)));
+        createdSequencesPane.setLayout(new BoxLayout(createdSequencesPane, BoxLayout.Y_AXIS));
+        createdSequencesList = new JList();
+        createdSequencesList.setBackground(Color.BLACK);
+        createdSequencesList.setForeground(Color.GREEN);
+        createdSequencesList.setVisibleRowCount(5);
+        createdSequencesList.setFixedCellHeight(20);
+        createdSequencesList.setFixedCellWidth(300);
+        createdSequencesList.setSelectionMode(ListSelectionModel.MULTIPLE_INTERVAL_SELECTION);
+        createdSequencesList.setAutoscrolls(true);
+        scrollCreate = new JScrollPane(createdSequencesList);
+        createdSequencesPane.add(scrollCreate);
 
-	newButton = new JButton("New...");
-	addButton = new JButton("Add");
-	modifySequenceButton = new JButton("Modify");
-	deleteSequenceButton = new JButton("Delete");
-	viewSequenceButton = new JButton("View Selection");
-	clearSelectionButton = new JButton("Clear Selection");
-	okButton = new JButton("    OK    ");
-	cancelButton = new JButton("Cancel");
+        newButton = new JButton("New...");
+        addButton = new JButton("Add");
+        modifySequenceButton = new JButton("Modify");
+        deleteSequenceButton = new JButton("Delete");
+        viewSequenceButton = new JButton("View Selection");
+        clearSelectionButton = new JButton("Clear Selection");
+        okButton = new JButton("    OK    ");
+        cancelButton = new JButton("Cancel");
 
-	contentPane = (JPanel)this.getContentPane();
+        contentPane = (JPanel)this.getContentPane();
 
-	scrollCreate.setViewportView(createdSequencesList);
+        scrollCreate.setViewportView(createdSequencesList);
 
-	if(this.selection.size() != 0){
-	    nodeLabelField.setText(null);
-	    nodeLabelField.setEnabled(true);
-	    xAxisValuesCombo.setEnabled(true);
-	    yAxisValuesCombo.setEnabled(true);
-	    sequenceTitleField.setText(null);
-	    sequenceTitleField.setEnabled(true);
-	    createPane.setEnabled(true);
-	    nodeLabelField.setText(this.selection.get(0).getId());
-	}
+        if(this.selection.size() != 0){
+            nodeLabelField.setText(null);
+            nodeLabelField.setEnabled(true);
+            xAxisValuesCombo.setEnabled(true);
+            yAxisValuesCombo.setEnabled(true);
+            sequenceTitleField.setText(null);
+            sequenceTitleField.setEnabled(true);
+            createPane.setEnabled(true);
+            nodeLabelField.setText(this.selection.get(0).getId());
+        }
 
-	newButton.addActionListener(new ActionListener(){
+        newButton.addActionListener(new ActionListener(){
 
-	    public void actionPerformed(ActionEvent event){
-		nodeLabelField.setText(null);
-		nodeLabelField.setEnabled(true);
-		xAxisValuesCombo.setEnabled(true);
-		yAxisValuesCombo.setEnabled(true);
-		sequenceTitleField.setText(null);
-		sequenceTitleField.setEnabled(true);
-		createPane.setEnabled(true);
-	    }
-	});
+            public void actionPerformed(ActionEvent event){
+                nodeLabelField.setText(null);
+                nodeLabelField.setEnabled(true);
+                xAxisValuesCombo.setEnabled(true);
+                yAxisValuesCombo.setEnabled(true);
+                sequenceTitleField.setText(null);
+                sequenceTitleField.setEnabled(true);
+                createPane.setEnabled(true);
+            }
+        });
 
-	addButton.addActionListener(new ActionListener(){
+        addButton.addActionListener(new ActionListener(){
 
-	    public void actionPerformed(ActionEvent event){
-		boolean b = createSequence();
+            public void actionPerformed(ActionEvent event){
+                boolean b = createSequence();
 
-		if(b){
-		    nodeLabelField.setEnabled(false);
-		    xAxisValuesCombo.setEnabled(false);
-		    yAxisValuesCombo.setEnabled(false);
-		    sequenceTitleField.setEnabled(false);
-		    createPane.setEnabled(false);
-		}
+                if(b){
+                    nodeLabelField.setEnabled(false);
+                    xAxisValuesCombo.setEnabled(false);
+                    yAxisValuesCombo.setEnabled(false);
+                    sequenceTitleField.setEnabled(false);
+                    createPane.setEnabled(false);
+                }
 
-	    }
-	});
+            }
+        });
 
-	modifySequenceButton.addActionListener(new ActionListener(){
+        modifySequenceButton.addActionListener(new ActionListener(){
 
-	    public void actionPerformed(ActionEvent event){
-		if(createdSequencesList.getSelectedValues().length == 1){
-		    ISequence seq = getSequence((String)createdSequencesList.getSelectedValues()[0]);
-		    nodeLabelField.setText("New Node");
-		    sequenceTitleField.setText(seq.getLabel());
+            public void actionPerformed(ActionEvent event){
+                if(createdSequencesList.getSelectedValues().length == 1){
+                    ISequence seq = getSequence((String)createdSequencesList.getSelectedValues()[0]);
+                    nodeLabelField.setText("New Node");
+                    sequenceTitleField.setText(seq.getLabel());
 
-		    nodeLabelField.setEnabled(true);
-		    xAxisValuesCombo.setEnabled(true);
-		    yAxisValuesCombo.setEnabled(true);
-		    sequenceTitleField.setEnabled(true);
-		    createPane.setEnabled(true);
+                    nodeLabelField.setEnabled(true);
+                    xAxisValuesCombo.setEnabled(true);
+                    yAxisValuesCombo.setEnabled(true);
+                    sequenceTitleField.setEnabled(true);
+                    createPane.setEnabled(true);
 
-		}else{
-		    modifyErrMessage();
-		}
+                }else{
+                    modifyErrMessage();
+                }
 
-	    }
-	});
+            }
+        });
 
-	deleteSequenceButton.addActionListener(new ActionListener(){
+        deleteSequenceButton.addActionListener(new ActionListener(){
 
-	    public void actionPerformed(ActionEvent event){
-		for(int i = 0;i < createdSequencesList.getSelectedValues().length;i++){
-		    removeSequence((String)createdSequencesList.getSelectedValues()[i]);
-		}
-		setUpSequencesLabelsList();
-	    }
-	});
+            public void actionPerformed(ActionEvent event){
+                for(int i = 0;i < createdSequencesList.getSelectedValues().length;i++){
+                    removeSequence((String)createdSequencesList.getSelectedValues()[i]);
+                }
+                setUpSequencesLabelsList();
+            }
+        });
 
-	viewSequenceButton.addActionListener(new ActionListener(){
+        viewSequenceButton.addActionListener(new ActionListener(){
 
-	    public void actionPerformed(ActionEvent event){
-		viewGraphic(createdSequencesList.getSelectedValues());
-	    }
-	});
+            public void actionPerformed(ActionEvent event){
+                viewGraphic(createdSequencesList.getSelectedValues());
+            }
+        });
 
-	clearSelectionButton.addActionListener(new ActionListener(){
+        clearSelectionButton.addActionListener(new ActionListener(){
 
-	    public void actionPerformed(ActionEvent event){
-		createdSequencesList.clearSelection();
-	    }
-	});
+            public void actionPerformed(ActionEvent event){
+                createdSequencesList.clearSelection();
+            }
+        });
 
-	okButton.addActionListener(new ActionListener(){
+        okButton.addActionListener(new ActionListener(){
 
-	    public void actionPerformed(ActionEvent event){
-		// approvedPerform();
-		Close(event);
-	    }
-	});
+            public void actionPerformed(ActionEvent event){
+                // approvedPerform();
+                Close(event);
+            }
+        });
 
-	cancelButton.addActionListener(new ActionListener(){
+        cancelButton.addActionListener(new ActionListener(){
 
-	    public void actionPerformed(ActionEvent event){
-		Close(event);
-	    }
-	});
+            public void actionPerformed(ActionEvent event){
+                Close(event);
+            }
+        });
 
-	// 
-	// Adding components in the contentPane
-	// 
-	contentPane.setLayout(null);
-	addComponent(contentPane, createPane, 5, 5, 310, 175);
-	addComponent(contentPane, newButton, 25, 185, 80, 25);
-	addComponent(contentPane, addButton, 215, 185, 80, 25);
-	addComponent(contentPane, createdSequencesPane, 320, 5, 240, 175);
-	addComponent(contentPane, modifySequenceButton, 340, 185, 80, 25);
-	addComponent(contentPane, deleteSequenceButton, 460, 185, 80, 25);
-	addComponent(contentPane, viewSequenceButton, 580, 30, 125, 25);
-	addComponent(contentPane, clearSelectionButton, 580, 60, 125, 25);
-	addComponent(contentPane, okButton, 580, 185, 75, 25);
-	addComponent(contentPane, cancelButton, 660, 185, 75, 25);
+        // 
+        // Adding components in the contentPane
+        // 
+        contentPane.setLayout(null);
+        addComponent(contentPane, createPane, 5, 5, 310, 175);
+        addComponent(contentPane, newButton, 25, 185, 80, 25);
+        addComponent(contentPane, addButton, 215, 185, 80, 25);
+        addComponent(contentPane, createdSequencesPane, 320, 5, 240, 175);
+        addComponent(contentPane, modifySequenceButton, 340, 185, 80, 25);
+        addComponent(contentPane, deleteSequenceButton, 460, 185, 80, 25);
+        addComponent(contentPane, viewSequenceButton, 580, 30, 125, 25);
+        addComponent(contentPane, clearSelectionButton, 580, 60, 125, 25);
+        addComponent(contentPane, okButton, 580, 185, 75, 25);
+        addComponent(contentPane, cancelButton, 660, 185, 75, 25);
 
-	this.setTitle("Graphics Creator");
-	this.setLocation(new Point(100, 100));
-	this.setSize(new Dimension(755, 255));
-	this.setResizable(false);
-	this.setUpDialogValues();
-	this.setAlwaysOnTop(true);
-	this.setVisible(true);
+        this.setTitle("Graphics Creator");
+        this.setLocation(new Point(100, 100));
+        this.setSize(new Dimension(755, 255));
+        this.setResizable(false);
+        this.setUpDialogValues();
+        this.setAlwaysOnTop(true);
+        this.setVisible(true);
 
     }
 
     public void modifyErrMessage(){
-	JOptionPane.showMessageDialog(this, "Select only one sequence!", "Error Message", JOptionPane.ERROR_MESSAGE);
+        JOptionPane.showMessageDialog(this, "Select only one sequence!", "Error Message", JOptionPane.ERROR_MESSAGE);
     }
 
     /** Add Component Without a Layout Manager (Absolute Positioning) */
     private void addComponent(Container container, Component c, int x, int y, int width, int height){
-	c.setBounds(x, y, width, height);
-	container.add(c);
+        c.setBounds(x, y, width, height);
+        container.add(c);
     }
 
     private void setUpDialogValues(){
-	if(xyPlotViewState.getSequencesViewList().size() != 0){
-	    for(int i = 0;i < xyPlotViewState.getSequencesViewList().size();i++){
-		// sequences.add(((SequenceViewState)xyPlotViewState.getSequencesViewList().get(i)).getLabel());
-	    }
-	}
+        if(xyPlotViewState.getSequencesViewList().size() != 0){
+            for(int i = 0;i < xyPlotViewState.getSequencesViewList().size();i++){
+                // sequences.add(((SequenceViewState)xyPlotViewState.getSequencesViewList().get(i)).getLabel());
+            }
+        }
     }
 
     public boolean createSequence(){
-	// try{
-	StepPostp step = new StepPostp();
-	PointModel pointModel;
-	ArrayList<IPoint3d> pointList = new ArrayList<IPoint3d>();
-	ISequence sequence = new ISequence();
+        // try{
+        StepPostp step = new StepPostp();
+        PointModel pointModel;
+        ArrayList<IPoint3d> pointList = new ArrayList<IPoint3d>();
+        ISequence sequence = new ISequence();
 
-	boolean pointExist = true;
+        boolean pointExist = true;
 
-	if(((PostpViewState)intFrame.getView().getViewState()).isOnMemoryOpt()){
+        if(((PostpViewState)intFrame.getView().getViewState()).isOnMemoryOpt()){
 
-	    this.postpModel = this.intFrame.getPostpModel();
-	    for(int i = 0;i < this.postpModel.getStepList().size();i++){
-		step = this.postpModel.getStepList().get(i);
-		if((step.getGeoPostpModelList().get(0)).getPointModel(nodeLabelField.getText()) != null){
-		    pointModel = (step.getGeoPostpModelList().get(0)).getPointModel(nodeLabelField.getText());
-		    IPoint3d seqPoint = new IPoint3d();
+            this.postpModel = this.intFrame.getPostpModel();
+            for(int i = 0;i < this.postpModel.getStepList().size();i++){
+                step = this.postpModel.getStepList().get(i);
+                if((step.getGeoPostpModelList().get(0)).getPointModel(nodeLabelField.getText()) != null){
+                    pointModel = (step.getGeoPostpModelList().get(0)).getPointModel(nodeLabelField.getText());
+                    IPoint3d seqPoint = new IPoint3d();
 
-		    if(pointModel.getValues().containsKey(this.xAxisValuesCombo.getSelectedItem())){
-			if((pointModel.getValue((String)this.xAxisValuesCombo.getSelectedItem())) instanceof Double){
-			    seqPoint.x = (Double)pointModel.getValue((String)this.xAxisValuesCombo.getSelectedItem());
-			}else{
-			    JOptionPane.showMessageDialog(this, "The value must be a number!", "Error Message", JOptionPane.ERROR_MESSAGE);
-			    return false;
-			}
-		    }
-		    if(pointModel.getValues().containsKey(this.yAxisValuesCombo.getSelectedItem())){
-			if((pointModel.getValue((String)this.yAxisValuesCombo.getSelectedItem())) instanceof Double){
-			    seqPoint.y = (Double)pointModel.getValue((String)this.yAxisValuesCombo.getSelectedItem());
-			}else{
-			    JOptionPane.showMessageDialog(this, "The value must be a number!", "Error Message", JOptionPane.ERROR_MESSAGE);
-			    return false;
-			}
-		    }
+                    //Check if pointModel contains the respective value
+                    if(pointModel.getValues().containsKey(this.xAxisValuesCombo.getSelectedItem())){
+                        if((pointModel.getValue((String)this.xAxisValuesCombo.getSelectedItem())) instanceof Double){
+                            seqPoint.x = (Double)pointModel.getValue((String)this.xAxisValuesCombo.getSelectedItem());
+                        }else{
+                            seqPoint.x = 0.0;
+                        }
+                    }
+                    if(pointModel.getValues().containsKey(this.yAxisValuesCombo.getSelectedItem())){
+                        if((pointModel.getValue((String)this.yAxisValuesCombo.getSelectedItem())) instanceof Double){
+                            seqPoint.y = (Double)pointModel.getValue((String)this.yAxisValuesCombo.getSelectedItem());
+                        }else{
+                            seqPoint.y = 0.0;
+                        }
+                    }
 
-		    if(step.getStepValues().containsKey(this.xAxisValuesCombo.getSelectedItem())){
-			if((step.getStepValue((String)this.xAxisValuesCombo.getSelectedItem())) instanceof Double){
-			    seqPoint.x = (Double)step.getStepValue((String)this.xAxisValuesCombo.getSelectedItem());
-			}else{
-			    JOptionPane.showMessageDialog(this, "The value must be a number!", "Error Message", JOptionPane.ERROR_MESSAGE);
-			    return false;
-			}
-		    }
-		    if(step.getStepValues().containsKey(this.yAxisValuesCombo.getSelectedItem())){
-			if((step.getStepValue((String)this.yAxisValuesCombo.getSelectedItem())) instanceof Double){
-			    seqPoint.y = (Double)step.getStepValue((String)this.yAxisValuesCombo.getSelectedItem());
-			}else{
-			    JOptionPane.showMessageDialog(this, "The value must be a number!", "Error Message", JOptionPane.ERROR_MESSAGE);
-			    return false;
-			}
-		    }
-		    pointList.add(seqPoint);
-		}
-	    }
+                    if(step.getStepValues().containsKey(this.xAxisValuesCombo.getSelectedItem())){
 
-	    if(pointList.size() == 0){
-		JOptionPane.showMessageDialog(this, "The Node don't exist", "Error Message", JOptionPane.ERROR_MESSAGE);
-		pointExist = false;
-	    }
+                        if((step.getStepValue((String)this.xAxisValuesCombo.getSelectedItem())) instanceof Double){
+                            seqPoint.x = (Double)step.getStepValue((String)this.xAxisValuesCombo.getSelectedItem());
+                        }else{
+                            seqPoint.x = 0.0;
+                        }
+                    }
+                    if(step.getStepValues().containsKey(this.yAxisValuesCombo.getSelectedItem())){
 
-	    if(pointExist){
-		Rectangle2D.Double minMax = findMinMax(pointList);
+                        if((step.getStepValue((String)this.yAxisValuesCombo.getSelectedItem())) instanceof Double){
+                            seqPoint.y = (Double)step.getStepValue((String)this.yAxisValuesCombo.getSelectedItem());
+                        }else{
+                            seqPoint.y = 0.0;
+                        }
+                    }
+                    pointList.add(seqPoint);
+                }
+            }
 
-		IPoint3d inf = new IPoint3d(minMax.getMinX(), minMax.getMinY());
-		IPoint3d sup = new IPoint3d(minMax.getMaxX(), minMax.getMaxY());
+            if(pointList.size() == 0){
+                JOptionPane.showMessageDialog(this, "The Node don't exist", "Error Message", JOptionPane.ERROR_MESSAGE);
+                pointExist = false;
+            }
 
-		sequence = new ISequence(sequenceTitleField.getText(), pointList, inf, sup);
-	    }
+            if(pointExist){
+                Rectangle2D.Double minMax = findMinMax(pointList);
 
-	}else if(((PostpViewState)intFrame.getView().getViewState()).isOnDiskOpt()){
+                IPoint3d inf = new IPoint3d(minMax.getMinX(), minMax.getMinY());
+                IPoint3d sup = new IPoint3d(minMax.getMaxX(), minMax.getMaxY());
 
-	    File file = new File(((PostpViewState)intFrame.getView().getViewState()).getPath());
-	    File loadFile = new File(((PostpViewState)intFrame.getView().getViewState()).getPath());
-	    String aux = loadFile.getName();
-	    String contPath = loadFile.getParent();
-	    String name = loadFile.getName();
-	    String contName = loadFile.getName();
+                sequence = new ISequence(sequenceTitleField.getText(), pointList, inf, sup);
+            }
 
-	    int contFiles = 0;
-	    int cont = 0;
+        }else if(((PostpViewState)intFrame.getView().getViewState()).isOnDiskOpt()){
 
-	    // boolean isValid = true;
-	    PostpPersistenceAsXML p = new PostpPersistenceAsXML();
+            File file = new File(((PostpViewState)intFrame.getView().getViewState()).getPath());
+            File loadFile = new File(((PostpViewState)intFrame.getView().getViewState()).getPath());
+            String aux = loadFile.getName();
+            String contPath = loadFile.getParent();
+            String name = loadFile.getName();
+            String contName = loadFile.getName();
 
-	    DecimalFormat fmt = new DecimalFormat();
-	    fmt.applyPattern("000");
+            int contFiles = 0;
+            int cont = 0;
 
-	    int indexName = Integer.parseInt(name.substring(name.indexOf("STEP-") + 5, name.indexOf("STEP-") + 8));
-	    cont = Integer.parseInt(name.substring(name.indexOf("STEP-") + 5, name.indexOf("STEP-") + 8));
-	    // int loadCont =
-	    // Integer.parseInt(name.substring(name.indexOf("STEP-")+5,name.indexOf("STEP-")+8));
-	    this.postpModel = this.intFrame.getPostpModel();
+            // boolean isValid = true;
+            PostpPersistenceAsXML p = new PostpPersistenceAsXML();
 
-	    while(file.exists()){
-		((PostpViewState)intFrame.getView().getViewState()).getStepLoaded().add(contPath + File.separator + aux);
-		if(((PostpViewState)intFrame.getView().getViewState()).getStepGap() == 1){
-		    contFiles++;
-		    cont++;
-		}else{
-		    contFiles++;
-		    cont += ((PostpViewState)intFrame.getView().getViewState()).getStepGap();
-		}
-		p.fillInsaneFromFile(file.getPath());
+            DecimalFormat fmt = new DecimalFormat();
+            fmt.applyPattern("000");
 
-		step.getGeoPostpModelList().add(p.getStep().getGeoPostpModelList().get(0));
-		step.getGeoPostpModelList().add(p.getStep().getGeoPostpModelList().get(1));
+            int indexName = Integer.parseInt(name.substring(name.indexOf("STEP-") + 5, name.indexOf("STEP-") + 8));
+            cont = Integer.parseInt(name.substring(name.indexOf("STEP-") + 5, name.indexOf("STEP-") + 8));
+            // int loadCont =
+            // Integer.parseInt(name.substring(name.indexOf("STEP-")+5,name.indexOf("STEP-")+8));
+            this.postpModel = this.intFrame.getPostpModel();
 
-		if((step.getGeoPostpModelList().get(0)).getPointModel(nodeLabelField.getText()) != null){
-		    pointModel = (step.getGeoPostpModelList().get(0)).getPointModel(nodeLabelField.getText());
-		    IPoint3d seqPoint = new IPoint3d();
+            while(file.exists()){
+                ((PostpViewState)intFrame.getView().getViewState()).getStepLoaded().add(contPath + File.separator + aux);
+                if(((PostpViewState)intFrame.getView().getViewState()).getStepGap() == 1){
+                    contFiles++;
+                    cont++;
+                }else{
+                    contFiles++;
+                    cont += ((PostpViewState)intFrame.getView().getViewState()).getStepGap();
+                }
+                p.fillInsaneFromFile(file.getPath());
 
-		    if((pointModel.getValue((String)this.xAxisValuesCombo.getSelectedItem())) instanceof Double){
-			seqPoint.x = (Double)pointModel.getValue((String)this.xAxisValuesCombo.getSelectedItem());
-		    }else{
-			JOptionPane.showMessageDialog(this, "The value must be a number!", "Error Message", JOptionPane.ERROR_MESSAGE);
-			return false;
-		    }
-		    if((pointModel.getValue((String)this.yAxisValuesCombo.getSelectedItem())) instanceof Double){
-			seqPoint.y = (Double)pointModel.getValue((String)this.yAxisValuesCombo.getSelectedItem());
-		    }else{
-			JOptionPane.showMessageDialog(this, "The value must be a number!", "Error Message", JOptionPane.ERROR_MESSAGE);
-			return false;
-		    }
-		    pointList.add(seqPoint);
-		}
-		aux = contName.replaceAll(fmt.format(indexName) + "", "" + fmt.format(cont));
-		file = new File(contPath + File.separator + aux);
-	    }
+                step.getGeoPostpModelList().add(p.getStep().getGeoPostpModelList().get(0));
+                step.getGeoPostpModelList().add(p.getStep().getGeoPostpModelList().get(1));
 
-	    if(pointList.size() == 0){
-		JOptionPane.showMessageDialog(this, "The Node don't exist", "Error Message", JOptionPane.ERROR_MESSAGE);
-		pointExist = false;
-	    }
+                if((step.getGeoPostpModelList().get(0)).getPointModel(nodeLabelField.getText()) != null){
+                    pointModel = (step.getGeoPostpModelList().get(0)).getPointModel(nodeLabelField.getText());
+                    IPoint3d seqPoint = new IPoint3d();
 
-	    if(pointExist){
-		Rectangle2D.Double minMax = findMinMax(pointList);
+                    if((pointModel.getValue((String)this.xAxisValuesCombo.getSelectedItem())) instanceof Double){
+                        seqPoint.x = (Double)pointModel.getValue((String)this.xAxisValuesCombo.getSelectedItem());
+                    }else{
+                        JOptionPane.showMessageDialog(this, "The value must be a number!", "Error Message", JOptionPane.ERROR_MESSAGE);
+                        return false;
+                    }
+                    if((pointModel.getValue((String)this.yAxisValuesCombo.getSelectedItem())) instanceof Double){
+                        seqPoint.y = (Double)pointModel.getValue((String)this.yAxisValuesCombo.getSelectedItem());
+                    }else{
+                        JOptionPane.showMessageDialog(this, "The value must be a number!", "Error Message", JOptionPane.ERROR_MESSAGE);
+                        return false;
+                    }
+                    pointList.add(seqPoint);
+                }
+                aux = contName.replaceAll(fmt.format(indexName) + "", "" + fmt.format(cont));
+                file = new File(contPath + File.separator + aux);
+            }
 
-		IPoint3d inf = new IPoint3d(minMax.getMinX(), minMax.getMinY());
-		IPoint3d sup = new IPoint3d(minMax.getMaxX(), minMax.getMaxY());
+            if(pointList.size() == 0){
+                JOptionPane.showMessageDialog(this, "The Node don't exist", "Error Message", JOptionPane.ERROR_MESSAGE);
+                pointExist = false;
+            }
 
-		sequence = new ISequence(sequenceTitleField.getText(), pointList, inf, sup);
-	    }
-	}
+            if(pointExist){
+                Rectangle2D.Double minMax = findMinMax(pointList);
 
-	if(pointExist){
-	    if(getSequence(sequence.getLabel()) == null){
-		addSequence(sequence);
-		setUpSequencesLabelsList();
-	    }else if(getSequence(sequence.getLabel()) != null){
-		removeSequence(sequence.getLabel());
-		addSequence(sequence);
-		setUpSequencesLabelsList();
-	    }
-	}
+                IPoint3d inf = new IPoint3d(minMax.getMinX(), minMax.getMinY());
+                IPoint3d sup = new IPoint3d(minMax.getMaxX(), minMax.getMaxY());
 
-//	} catch (Exception err) {
-//	Toolkit.getDefaultToolkit().beep();
-//	this.setVisible(false);
-//	}
-	return true;
+                sequence = new ISequence(sequenceTitleField.getText(), pointList, inf, sup);
+            }
+        }
+
+        if(pointExist){
+            if(getSequence(sequence.getLabel()) == null){
+                addSequence(sequence);
+                setUpSequencesLabelsList();
+            }else if(getSequence(sequence.getLabel()) != null){
+                removeSequence(sequence.getLabel());
+                addSequence(sequence);
+                setUpSequencesLabelsList();
+            }
+        }
+        return true;
     }
 
     public void viewGraphic(Object[] sequencesLabels){
-	ArrayList<ISequence> sequencesSelection = new ArrayList<ISequence>();
+        ArrayList<ISequence> sequencesSelection = new ArrayList<ISequence>();
 
-	double xMin = 0.0;
-	double yMin = 0.0;
-	double xMax = 0.0;
-	double yMax = 0.0;
+        double xMin = 0.0;
+        double yMin = 0.0;
+        double xMax = 0.0;
+        double yMax = 0.0;
 
-	for(int i = 0;i < sequencesLabels.length;i++){
-	    sequencesSelection.add(getSequence((String)sequencesLabels[i]));
-	}
+        for(int i = 0;i < sequencesLabels.length;i++){
+            sequencesSelection.add(getSequence((String)sequencesLabels[i]));
+        }
 
-	if(createdSequencesList.getSelectedValues().length == 0){
-	    JOptionPane.showMessageDialog(this, "Select a sequence", "Error Message", JOptionPane.ERROR_MESSAGE);
-	}else{
-	    for(int i = 0;i < sequencesSelection.size();i++){
-		Rectangle2D.Double minMax = findMinMax((ArrayList<IPoint3d>)(sequencesSelection.get(i)).getPointsList());
-		if(minMax.getMinX() <= xMin)
-		    xMin = minMax.getMinX();
-		if(minMax.getMinY() <= yMin)
-		    yMin = minMax.getMinY();
-		if(minMax.getMaxX() >= xMax)
-		    xMax = minMax.getMaxX();
-		if(minMax.getMaxY() >= yMax)
-		    yMax = minMax.getMaxY();
-	    }
+        if(createdSequencesList.getSelectedValues().length == 0){
+            JOptionPane.showMessageDialog(this, "Select a sequence", "Error Message", JOptionPane.ERROR_MESSAGE);
+        }else{
+            for(int i = 0;i < sequencesSelection.size();i++){
+                Rectangle2D.Double minMax = findMinMax((ArrayList<IPoint3d>)(sequencesSelection.get(i)).getPointsList());
+                if(minMax.getMinX() <= xMin)
+                    xMin = minMax.getMinX();
+                if(minMax.getMinY() <= yMin)
+                    yMin = minMax.getMinY();
+                if(minMax.getMaxX() >= xMax)
+                    xMax = minMax.getMaxX();
+                if(minMax.getMaxY() >= yMax)
+                    yMax = minMax.getMaxY();
+            }
 
-	    // creating Axis
-	    IPoint3d originX = new IPoint3d(xMin, 0);
-	    IPoint3d endX = new IPoint3d(xMax, 0);
+            // creating Axis
+            IPoint3d originX = new IPoint3d(xMin, 0);
+            IPoint3d endX = new IPoint3d(xMax, 0);
 
-	    Axis xx = new Axis((xAxisValuesCombo.getSelectedItem() + "").trim(), originX, endX);
-	    xx.setMainMark(Math.abs(Math.abs(xMax) - Math.abs(xMin)) / 10);
-	    xx.setSecondaryMark(Math.abs(xMin));
+            Axis xx = new Axis((xAxisValuesCombo.getSelectedItem() + "").trim(), originX, endX);
+            xx.setMainMark(Math.abs(Math.abs(xMax) - Math.abs(xMin)) / 10);
+            xx.setSecondaryMark(Math.abs(xMin));
 
-	    IPoint3d originY = new IPoint3d(0, yMin);
-	    IPoint3d endY = new IPoint3d(0, yMax);
+            IPoint3d originY = new IPoint3d(0, yMin);
+            IPoint3d endY = new IPoint3d(0, yMax);
 
-	    Axis yy = new Axis((yAxisValuesCombo.getSelectedItem() + "").trim(), originY, endY);
-	    yy.setMainMark(Math.abs(Math.abs(yMax) - Math.abs(yMin)) / 10);
-	    yy.setSecondaryMark(Math.abs(yMin));
+            Axis yy = new Axis((yAxisValuesCombo.getSelectedItem() + "").trim(), originY, endY);
+            yy.setMainMark(Math.abs(Math.abs(yMax) - Math.abs(yMin)) / 10);
+            yy.setSecondaryMark(Math.abs(yMin));
 
-	    List<Axis> axis = new ArrayList<Axis>();
-	    axis.add(xx);
-	    axis.add(yy);
+            List<Axis> axis = new ArrayList<Axis>();
+            axis.add(xx);
+            axis.add(yy);
 
-	    // Creating a XYPLot
-	    XYPlot graphicTest = new XYPlot((xAxisValuesCombo.getSelectedItem() + " - " + yAxisValuesCombo.getSelectedItem()).trim(), axis, sequencesSelection);
+            // Creating a XYPLot
+            XYPlot graphicTest = new XYPlot((yAxisValuesCombo.getSelectedItem() + "  x  " + xAxisValuesCombo.getSelectedItem()).trim(), axis, sequencesSelection);
 
-	    InternalInterfaceXYPlot xyPlotIntFrame = new InternalInterfaceXYPlot();
-	    xyPlotIntFrame.validate();
-	    xyPlotIntFrame.show();
-	    xyPlotIntFrame.setModel(graphicTest);
+            InternalInterfaceXYPlot xyPlotIntFrame = new InternalInterfaceXYPlot();
+            xyPlotIntFrame.validate();
+            xyPlotIntFrame.show();
+            xyPlotIntFrame.setModel(graphicTest);
 
-	    this.intFrame.getOwner().addInternalFrame(xyPlotIntFrame);
-	}
+            this.intFrame.getOwner().addInternalFrame(xyPlotIntFrame);
+        }
 
     }
 
     public void Close(ActionEvent event){
-	this.dispose();
+        this.dispose();
     }
 
     public void approvedPerform(){
-	double xMin = 0.0;
-	double yMin = 0.0;
-	double xMax = 0.0;
-	double yMax = 0.0;
+        double xMin = 0.0;
+        double yMin = 0.0;
+        double xMax = 0.0;
+        double yMax = 0.0;
 
-	for(int i = 0;i < sequences.size();i++){
-	    Rectangle2D.Double minMax = findMinMax((ArrayList<IPoint3d>)(sequences.get(i)).getPointsList());
-	    if(minMax.getMinX() <= xMin)
-		xMin = minMax.getMinX();
-	    if(minMax.getMinY() <= yMin)
-		yMin = minMax.getMinY();
-	    if(minMax.getMaxX() >= xMax)
-		xMax = minMax.getMaxX();
-	    if(minMax.getMaxY() >= yMax)
-		yMax = minMax.getMaxY();
-	}
+        for(int i = 0;i < sequences.size();i++){
+            Rectangle2D.Double minMax = findMinMax((ArrayList<IPoint3d>)(sequences.get(i)).getPointsList());
+            if(minMax.getMinX() <= xMin)
+                xMin = minMax.getMinX();
+            if(minMax.getMinY() <= yMin)
+                yMin = minMax.getMinY();
+            if(minMax.getMaxX() >= xMax)
+                xMax = minMax.getMaxX();
+            if(minMax.getMaxY() >= yMax)
+                yMax = minMax.getMaxY();
+        }
 
-	// creating Axis
-	IPoint3d originX = new IPoint3d(xMin, 0);
-	IPoint3d endX = new IPoint3d(xMax, 0);
+        // creating Axis
+        IPoint3d originX = new IPoint3d(xMin, 0);
+        IPoint3d endX = new IPoint3d(xMax, 0);
 
-	Axis xx = new Axis((xAxisValuesCombo.getSelectedItem() + "").trim(), originX, endX);
-	xx.setMainMark(Math.abs(Math.abs(xMax) - Math.abs(xMin)) / 10);
-	xx.setSecondaryMark(Math.abs(xMin));
+        Axis xx = new Axis((xAxisValuesCombo.getSelectedItem() + "").trim(), originX, endX);
+        xx.setMainMark(Math.abs(Math.abs(xMax) - Math.abs(xMin)) / 10);
+        xx.setSecondaryMark(Math.abs(xMin));
 
-	IPoint3d originY = new IPoint3d(0, yMin);
-	IPoint3d endY = new IPoint3d(0, yMax);
+        IPoint3d originY = new IPoint3d(0, yMin);
+        IPoint3d endY = new IPoint3d(0, yMax);
 
-	Axis yy = new Axis((yAxisValuesCombo.getSelectedItem() + "").trim(), originY, endY);
-	yy.setMainMark(Math.abs(Math.abs(yMax) - Math.abs(yMin)) / 10);
-	yy.setSecondaryMark(Math.abs(yMin));
+        Axis yy = new Axis((yAxisValuesCombo.getSelectedItem() + "").trim(), originY, endY);
+        yy.setMainMark(Math.abs(Math.abs(yMax) - Math.abs(yMin)) / 10);
+        yy.setSecondaryMark(Math.abs(yMin));
 
-	List<Axis> axis = new ArrayList<Axis>();
-	axis.add(xx);
-	axis.add(yy);
+        List<Axis> axis = new ArrayList<Axis>();
+        axis.add(xx);
+        axis.add(yy);
 
-	// Creating a XYPLot
-	XYPlot graphicTest = new XYPlot((xAxisValuesCombo.getSelectedItem() + " - " + yAxisValuesCombo.getSelectedItem()).trim(), axis, sequences);
-	InternalInterfaceXYPlot xyPlotIntFrame = new InternalInterfaceXYPlot();
-	xyPlotIntFrame.validate();
-	xyPlotIntFrame.show();
-	xyPlotIntFrame.setModel(graphicTest);
-	this.intFrame.getOwner().addInternalFrame(xyPlotIntFrame);
+        // Creating a XYPLot
+        XYPlot graphicTest = new XYPlot((xAxisValuesCombo.getSelectedItem() + " - " + yAxisValuesCombo.getSelectedItem()).trim(), axis, sequences);
+        InternalInterfaceXYPlot xyPlotIntFrame = new InternalInterfaceXYPlot();
+        xyPlotIntFrame.validate();
+        xyPlotIntFrame.show();
+        xyPlotIntFrame.setModel(graphicTest);
+        this.intFrame.getOwner().addInternalFrame(xyPlotIntFrame);
 
     }
 
     public void setUpSequencesLabelsList(){
-	ArrayList<String> createdSequences = new ArrayList<String>();
-	for(int i = 0;i < this.sequences.size();i++){
-	    createdSequences.add((this.sequences.get(i)).getLabel());
-	}
-	this.createdSequencesList.setListData(createdSequences.toArray());
-	createdSequences.clear();
+        ArrayList<String> createdSequences = new ArrayList<String>();
+        for(int i = 0;i < this.sequences.size();i++){
+            createdSequences.add((this.sequences.get(i)).getLabel());
+        }
+        this.createdSequencesList.setListData(createdSequences.toArray());
+        createdSequences.clear();
     }
 
     /**
@@ -617,108 +611,126 @@ public class AddGraphicDialog extends JFrame{
      */
     public Rectangle2D.Double findMinMax(ArrayList<IPoint3d> pointsList){
 
-	double xMin = pointsList.get(0).x;
-	double yMin = pointsList.get(0).y;
-	double xMax = 0.0;
-	double yMax = 0.0;
+        double xMin = pointsList.get(0).x;
+        double yMin = pointsList.get(0).y;
+        double xMax = 0.0;
+        double yMax = 0.0;
 
-	for(int i = 0;i < pointsList.size();i++){
-	    if((pointsList.get(i)).x <= xMin)
-		xMin = (pointsList.get(i)).x;
-	    if((pointsList.get(i)).y <= yMin)
-		yMin = (pointsList.get(i)).y;
-	    if((pointsList.get(i)).x >= xMax)
-		xMax = (pointsList.get(i)).x;
-	    if((pointsList.get(i)).y >= yMax)
-		yMax = (pointsList.get(i)).y;
-	}
+        for(int i = 0;i < pointsList.size();i++){
+            if((pointsList.get(i)).x <= xMin)
+                xMin = (pointsList.get(i)).x;
+            if((pointsList.get(i)).y <= yMin)
+                yMin = (pointsList.get(i)).y;
+            if((pointsList.get(i)).x >= xMax)
+                xMax = (pointsList.get(i)).x;
+            if((pointsList.get(i)).y >= yMax)
+                yMax = (pointsList.get(i)).y;
+        }
 
-	if(yMax == yMin){
-	    yMin -= yMin / 10;
-	    yMax += yMax / 10;
-	}
-	if(xMax == xMin){
-	    xMin -= xMin / 10;
-	    xMax += xMax / 10;
-	}
-	Rectangle2D.Double limits = new Rectangle2D.Double(xMin, yMin, xMax, yMax);
-	return limits;
+        if(yMax == 0){
+            yMax += 0.1;
+        }
+        if(xMax == 0){
+            xMax += 0.1;
+        }
+        
+        if(yMin == 0){
+            yMin += 0.1;
+        }
+        if(xMin == 0){
+            xMin += 0.1;
+        }
+
+        if(yMax == yMin){
+            yMin -= yMin / 10;
+            yMax += yMax / 10;
+        }
+        if(xMax == xMin){
+            xMin -= xMin / 10;
+            xMax += xMax / 10;
+        }
+
+
+
+
+        Rectangle2D.Double limits = new Rectangle2D.Double(xMin, yMin, xMax, yMax);
+        return limits;
 
     }
 
     public void addSequence(ISequence sequence){
-	this.sequences.add(sequence);
+        this.sequences.add(sequence);
     }
 
     public void removeSequence(ISequence sequence){
-	this.sequences.remove(sequence);
+        this.sequences.remove(sequence);
     }
 
     public void removeSequence(String seqLabel){
-	for(int i = 0;i < this.sequences.size();i++){
-	    if(seqLabel.equals((this.sequences.get(i)).getLabel())){
-		this.sequences.remove(i);
-	    }
-	}
+        for(int i = 0;i < this.sequences.size();i++){
+            if(seqLabel.equals((this.sequences.get(i)).getLabel())){
+                this.sequences.remove(i);
+            }
+        }
     }
 
     public ISequence getSequence(String seqLabel){
-	ISequence sequence;
-	for(int i = 0;i < this.sequences.size();i++){
-	    if(seqLabel.equals((this.sequences.get(i)).getLabel())){
-		sequence = this.sequences.get(i);
-		return sequence;
-	    }
-	}
-	return null;
+        ISequence sequence;
+        for(int i = 0;i < this.sequences.size();i++){
+            if(seqLabel.equals((this.sequences.get(i)).getLabel())){
+                sequence = this.sequences.get(i);
+                return sequence;
+            }
+        }
+        return null;
     }
 
     public String[] getKeysValues(){
-	return keysValues;
+        return keysValues;
     }
 
     public void setKeysValues(String[] keysValues){
-	this.keysValues = keysValues;
+        this.keysValues = keysValues;
     }
 
     public PostpModel getPostpModel(){
-	return postpModel;
+        return postpModel;
     }
 
     public void setPostpModel(PostpModel postpModel){
-	this.postpModel = postpModel;
+        this.postpModel = postpModel;
     }
 
     public JList getCreatedSequencesList(){
-	return createdSequencesList;
+        return createdSequencesList;
     }
 
     public void setCreatedSequencesList(JList createdSequencesList){
-	this.createdSequencesList = createdSequencesList;
+        this.createdSequencesList = createdSequencesList;
     }
 
     public Axis getXAxis(){
-	return xAxis;
+        return xAxis;
     }
 
     public void setXAxis(Axis axis){
-	xAxis = axis;
+        xAxis = axis;
     }
 
     public Axis getYAxis(){
-	return yAxis;
+        return yAxis;
     }
 
     public void setYAxis(Axis axis){
-	yAxis = axis;
+        yAxis = axis;
     }
 
     public ArrayList<Vertex> getSelection(){
-	return selection;
+        return selection;
     }
 
     public void setSelection(ArrayList<Vertex> selection){
-	this.selection = selection;
+        this.selection = selection;
     }
 
 //  *********************************************************************************

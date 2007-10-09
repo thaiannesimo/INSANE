@@ -76,20 +76,20 @@ public final class LoadFemModelBinFileDialog extends JFrame{
      */
     private static final long serialVersionUID = 1L;
 
-    private InsaneInterface owner;
+    private final InsaneInterface owner;
     private PostpModel postpModel;
     private StepPostp stepPostp;
 
-    private JFileChooser fileChooser = new JFileChooser();
-    private ExtensionFileFilter filter = new ExtensionFileFilter(new String[]{"isn"}, "ISN Files");
+    private final JFileChooser fileChooser = new JFileChooser();
+    private final ExtensionFileFilter filter = new ExtensionFileFilter(new String[]{"isn"}, "ISN Files");
 
     private Container container;
     private GridBagLayout layout;
     private GridBagConstraints constraints;
 
-    private JCheckBox diskCheckBox = new JCheckBox("");
-    private JCheckBox memoryCheckBox = new JCheckBox("");;
-    private JCheckBox allStepsCheckBox = new JCheckBox("");;
+    private final JCheckBox diskCheckBox = new JCheckBox("");
+    private final JCheckBox memoryCheckBox = new JCheckBox("");;
+    private final JCheckBox allStepsCheckBox = new JCheckBox("");;
     private DecimalField stepField;
     private JButton loadButton = new JButton("Load File");
     private JButton okButton;
@@ -445,10 +445,10 @@ public final class LoadFemModelBinFileDialog extends JFrame{
                        
                         }
                         FemModel femModel = (FemModel)((StepModel)objAux).getModel();
-                        Solution solution = (Solution)((StepModel)objAux).getSolution();
+                        Solution solution = ((StepModel)objAux).getSolution();
                         FemModelToPostpModel parserPostpModel = new FemModelToPostpModel(femModel,solution);
-                        parserPostpModel.setFinalLoadFactor(((StepModel)objAux).getFinalLoadFactor());
-                        parserPostpModel.setStepLabel(((StepModel)objAux).getStepLabel());
+                        //parserPostpModel.setFinalLoadFactor(((StepModel)objAux).getFinalLoadFactor());
+                        //parserPostpModel.setStepLabel(((StepModel)objAux).getStepLabel());
                         stepPostp = new StepPostp();
                         try{
                             stepPostp = parserPostpModel.getStepPostp();
@@ -561,6 +561,7 @@ public final class LoadFemModelBinFileDialog extends JFrame{
                     aux = name.replaceAll(fmt.format(indexName) + "", "" + fmt.format(cont));
                 }
                 loadDialog.getLoadBar().setProgressCont(contFiles - 1);
+                
                 for(int i = 0;i < contFiles - 1;i++){
                     this.advanceSplashProgress();
                     aux = name.replaceAll(fmt.format(indexName) + "", "" + fmt.format(loadCont));
@@ -571,10 +572,10 @@ public final class LoadFemModelBinFileDialog extends JFrame{
                    
                     }
                     FemModel femModel = (FemModel)((StepModel)objAux).getModel();
-                    Solution solution = (Solution)((StepModel)objAux).getSolution();
+                    Solution solution = ((StepModel)objAux).getSolution();
                     FemModelToPostpModel parserPostpModel = new FemModelToPostpModel(femModel,solution);
-                    parserPostpModel.setFinalLoadFactor(((StepModel)objAux).getFinalLoadFactor());
-                    parserPostpModel.setStepLabel(((StepModel)objAux).getStepLabel());
+                    //parserPostpModel.setFinalLoadFactor(((StepModel)objAux).getFinalLoadFactor());
+                    //parserPostpModel.setStepLabel(((StepModel)objAux).getStepLabel());
                     stepPostp = new StepPostp();
                     try{
                         stepPostp = parserPostpModel.getStepPostp();
@@ -620,7 +621,6 @@ public final class LoadFemModelBinFileDialog extends JFrame{
                     ModelList.modelList.put(postpModel.getLabel(), postpModel);
                 }
             }else{
-
                 InternalInterfacePostp intFrame = new InternalInterfacePostp();
                 String aux = contName;
                 file = fileChooser.getSelectedFile();

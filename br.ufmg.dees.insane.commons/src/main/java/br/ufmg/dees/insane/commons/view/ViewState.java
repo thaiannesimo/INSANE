@@ -34,6 +34,7 @@ import java.io.Serializable;
 import br.ufmg.dees.insane.commons.visualizable.DegenerationVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.EdgeVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.FaceVisualizable;
+import br.ufmg.dees.insane.commons.visualizable.GeneralVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.NodalLoadVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.RestraintsVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.VertexVisualizable;
@@ -53,6 +54,7 @@ public class ViewState implements Serializable {
      */
     private static final long serialVersionUID = 1L;
 
+    private GeneralVisualizable generalVisualizable = new GeneralVisualizable();
     private VertexVisualizable vertexVisualizable = new VertexVisualizable();
     private EdgeVisualizable edgeVisualizable = new EdgeVisualizable();
     private FaceVisualizable faceVisualizable = new FaceVisualizable();
@@ -71,7 +73,7 @@ public class ViewState implements Serializable {
     // Set Initial Limits
     private Rectangle2D.Double limitsInitial = new Rectangle2D.Double();
 
-    //  The limits of the view
+    //The limits of the view
     private double vx = 0;
     private double vy = 0;
     private double vwidth = 10;
@@ -109,7 +111,7 @@ public class ViewState implements Serializable {
 
     //The current geometric transformation
     private GeometricTransformation geoTransform;
-    private Projection projection = new Axonometric(0,0);
+    private final Projection projection = new Axonometric(0,0);
     private double angleStep = 5;
 
     private boolean isInAction = false;
@@ -403,6 +405,14 @@ public class ViewState implements Serializable {
     public void setRestraintsVisualizable(
     	RestraintsVisualizable restraintsVisualizable) {
         this.restraintsVisualizable = restraintsVisualizable;
+    }
+
+    public GeneralVisualizable getGeneralVisualizable() {
+        return generalVisualizable;
+    }
+
+    public void setGeneralVisualizable(GeneralVisualizable generalVisualizable) {
+        this.generalVisualizable = generalVisualizable;
     }
 
 
