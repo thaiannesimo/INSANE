@@ -74,39 +74,39 @@ public class DirectIntegration extends DynamicEquilibriumPath {
 					LoadCombination lcomb = it.next();
 					System.out.println("Solving for Load Combination "+lcomb.getLabel());
 					
-					IVector time = new IVector(2);
 					IVector aux = new IVector(assembler.getSizeOfXu());
 					forces = new IMatrix(assembler.getSizeOfXu(),2);
 					deltaX = new IVector(assembler.getSizeOfXu());
 					numMaxSteps=(int)(this.getEndTime()/this.getTimeStepLength());
 					
-					//The first step is performed out of the "for" loop in orther to initialize the acceleration
-					time.setElement(0,currentStep*this.getTimeStepLength());
-					time.setElement(1,(currentStep+1)*this.getTimeStepLength());
-					this.setEndTime(time.getElement(1));
-					this.setInitialTime(time.getElement(0));
+					//The first step is performed out of the "for" loop in order to initialize the acceleration
+					timeVector.setElement(0, 0.0);
+					timeVector.setElement(1, this.getTimeStepLength());
 					
-					assembler.addLoading(lcomb, time.getElement(0));
+					assembler.addLoading(lcomb, timeVector.getElement(0));
 					aux = assembler.getNp();
 					aux.add(assembler.getEp());
 					//TODO adicionar forcas nodais equivalente a
 					//aceleracoes, velocidades e deslocamentos iniciais 
 					this.forces.setColumn(0, aux);
-					assembler.addLoading(lcomb, time.getElement(1));
+					assembler.initLoading();
+					assembler.addLoading(lcomb, timeVector.getElement(1));
 					aux = assembler.getNp();
 					aux.add(assembler.getEp());
 					//TODO adicionar forcas nodais equivalente a
 					//aceleracoes, velocidades e deslocamentos iniciais
-					this.forces.setColumn(1, assembler.getEu());
+					this.forces.setColumn(1, aux);
 					
-					this.x = assembler.getXp();
-					this.derivedX = assembler.getDerivedXp();
+					//this.x = assembler.getXp();
+					//this.derivedX = assembler.getDerivedXp();
+					this.x = assembler.getXu();
+					this.derivedX = assembler.getDerivedXu();
 					//initializes the acceleration in the first step only
 					this.initialAcceleration();	
 					
-					assembler.setXu(x);
-					assembler.setDerivedXu(derivedX);
-					assembler.setSecondDerivedXu(secondDerivedX);
+					//assembler.setXu(x);
+					//assembler.setDerivedXu(derivedX);
+					//assembler.setSecondDerivedXu(secondDerivedX);
 					
 					this.kinematicSolver();
 					
@@ -122,23 +122,23 @@ public class DirectIntegration extends DynamicEquilibriumPath {
 					//End of the first integration step
 
 					for(currentStep=2; currentStep<=numMaxSteps; currentStep++)	{
-						time.setElement(0,time.getElement(1));
-						time.setElement(1,currentStep*this.getTimeStepLength());
-						this.setEndTime(time.getElement(1));
-						this.setInitialTime(time.getElement(0));
+						timeVector.setElement(0,timeVector.getElement(1));
+						timeVector.setElement(1,currentStep*this.getTimeStepLength());
 						
-						assembler.addLoading(lcomb, time.getElement(0));
+						assembler.initLoading();
+						assembler.addLoading(lcomb, timeVector.getElement(0));
 						aux = assembler.getNp();
 						aux.add(assembler.getEp());
 						//TODO adicionar forcas nodais equivalente a
 						//aceleracoes, velocidades e deslocamentos iniciais 
 						this.forces.setColumn(0, aux);
-						assembler.addLoading(lcomb, time.getElement(1));
+						assembler.initLoading();
+						assembler.addLoading(lcomb, timeVector.getElement(1));
 						aux = assembler.getNp();
 						aux.add(assembler.getEp());
 						//TODO adicionar forcas nodais equivalente a
 						//aceleracoes, velocidades e deslocamentos iniciais
-						this.forces.setColumn(1, assembler.getEu());
+						this.forces.setColumn(1, aux);
 
 						this.kinematicSolver();
 						
@@ -176,7 +176,7 @@ public class DirectIntegration extends DynamicEquilibriumPath {
 	private void kinematicSolver() {
 		IVector deltaF = new IVector(forces.getColumn(1));
 		deltaF.sub(forces.getColumn(0));
-		double deltaT=endTime-initialTime;
+		double deltaT = timeVector.getElement(1) - timeVector.getElement(0);
 		this.qVector(deltaT);		//initializes the Q vector
 		this.rVector(deltaT);		//initializes the R vector
 

@@ -48,7 +48,7 @@ public abstract class DynamicEquilibriumPath extends EquilibriumPath {
 	protected double actualDeltaTime;
 	
 	/** The time vector of this solution.*/
-	protected IVector timeVector;
+	protected IVector timeVector = new IVector(2);
 	
 	/** The initial time of this solution.*/
 	protected double initialTime;

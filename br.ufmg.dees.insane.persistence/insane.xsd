@@ -27,6 +27,8 @@
                 	<xs:element minOccurs="0" ref="StepNumber"/>
                 	<xs:element minOccurs="0" ref="FinalLoadFactor"/>
                 	<xs:element minOccurs="0" ref="ModalProblem"/>
+                	<xs:element minOccurs="0" ref="StepStartTime"/>
+                	<xs:element minOccurs="0" ref="StepEndTime"/>
                 	<xs:element minOccurs="0" ref="EndTime"/>
                 	<xs:element minOccurs="0" ref="TimeStepLength"/>
                 	<xs:element minOccurs="0" ref="HilberFactor"/>
@@ -90,6 +92,8 @@
 		<xs:element name="NumberOfModes" type="xs:integer"/>
 		<xs:element name="NaturalFrequencies" type="xs:string"/>
 	    
+	    <xs:element name="StepStartTime" type="xs:double"/>
+	    <xs:element name="StepEndTime" type="xs:double"/>
 	    <xs:element name="EndTime" type="xs:double"/>
 	    <xs:element name="TimeStepLength" type="xs:double"/>
 	    <xs:element name="HilberFactor" type="xs:double"/>

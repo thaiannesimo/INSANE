@@ -2356,6 +2356,18 @@ public class PersistenceAsXML implements Persistence, Observer {
 			
 			else if (solution instanceof DynamicEquilibriumPath) {
 				
+				// Creating element "StepStartTime"
+				OMElement elmStepStartTime = fac.createOMElement("StepStartTime", null);
+				fmt.applyPattern("0.0000");
+				elmStepStartTime.addChild(fac.createOMText(fmt.format(((DynamicEquilibriumPath) solution).getTimeVector().getElement(0))));
+				elmSolution.addChild(elmStepStartTime);
+				
+				// Creating element "StepEndTime"
+				OMElement elmStepEndTime = fac.createOMElement("StepEndTime", null);
+				fmt.applyPattern("0.0000");
+				elmStepEndTime.addChild(fac.createOMText(fmt.format(((DynamicEquilibriumPath) solution).getTimeVector().getElement(1))));
+				elmSolution.addChild(elmStepEndTime);
+				
 				// Creating element "EndTime"
 				OMElement elmEndTime = fac.createOMElement("EndTime", null);
 				elmEndTime.addChild(fac.createOMText(String.valueOf(((DynamicEquilibriumPath) solution).getEndTime())));

@@ -197,7 +197,6 @@ public class PersistenceAsInsane implements Persistence, Observer {
 			if (newdirPath.mkdir()) {
 				;
 			}
-
 			File newdir0 = new File(newdirPath.getAbsolutePath()+ File.separator+"RESULTS");
 			if (newdir0.mkdir()) {
 				;
@@ -210,6 +209,7 @@ public class PersistenceAsInsane implements Persistence, Observer {
 			if (newdir.mkdir()) {
 				;
 			}
+			
 			if (solution instanceof StaticEquilibriumPath) {
 				DecimalFormat fmt = new DecimalFormat();
 				fmt.applyPattern("000");
