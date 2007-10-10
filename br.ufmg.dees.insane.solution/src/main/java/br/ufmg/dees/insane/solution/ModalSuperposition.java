@@ -25,8 +25,12 @@
  */
 package br.ufmg.dees.insane.solution;
 
+import java.util.Iterator;
+
+import br.ufmg.dees.insane.model.femModel.load.LoadCombination;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
+import br.ufmg.dees.insane.util.SingularMatrixException;
 import br.ufmg.dees.insane.util.imodal.IModal;
 import br.ufmg.dees.insane.util.numericalIntegration.GaussPoint;
 import br.ufmg.dees.insane.util.numericalIntegration.IntegrationPoint;
@@ -36,7 +40,7 @@ import br.ufmg.dees.insane.util.numericalIntegration.IntegrationPoint;
  * @author Flavio Fonseca, Leibnitz Germanio, Roque Pitangueira
  * @since January 2005, last modified October 2007
  */
-public abstract class ModalSuperposition extends DynamicEquilibriumPath {
+public abstract class ModalSuperposition extends DynamicEquilibriumPath implements ModalSolution{
 
 	private static final long serialVersionUID = 1L;
 
@@ -64,56 +68,60 @@ public abstract class ModalSuperposition extends DynamicEquilibriumPath {
 	/** The Damp Vector of this solution.*/
 	protected IVector principalDampVector;
 
-	/**The time integration order of this solution.*/
-	protected byte integrationOrder;
+	/** The time integration vector of this solution.*/
+	protected IVector timeIntegrationVector;
+
+	/**
+	 * The time integration order of this solution.<br>
+	 * The value integrationOrder = 4 is said to be enough.<br>
+	 * (It can be modified in the future)
+	 */
+	protected final byte integrationOrder = 4;
 
 	/**The Jacobian of this solution.*/
 	protected IVector jacobianVector;
 
 	/**The force at the end of the integration step.*/
-	protected IVector endF;
+	protected IVector endForces;
 
 	/**The status of the modal solution of a time integration.*/
 	protected boolean solveModalProblem = true;
 	
-	/**The number of integration steps.*/
-	protected int integrationSteps;
-	
 	/**The number of integration points.*/
 	protected int numOfIntegrationPoints;
-	
+		
 	/**
 	 * @return the numOfIntegrationPoints
 	 */
-	public int getNumOfIntegrationPoints() {
+	/*	public int getNumOfIntegrationPoints() {
 		return numOfIntegrationPoints;
 	}
-
+	 */
 	/**
 	 * @param numOfIntegrationPoints the numOfIntegrationPoints to set
 	 */
-	public void setNumOfIntegrationPoints(int numOfIntegrationPoints) {
+	/*	public void setNumOfIntegrationPoints(int numOfIntegrationPoints) {
 		this.numOfIntegrationPoints = numOfIntegrationPoints;
 	}
-
+	 */
 	/**
 	 * @return the integrationSteps
 	 */
-	public int getIntegrationSteps() {
+	/*	public int getIntegrationSteps() {
 		return integrationSteps;
 	}
-
+	 */
 	/**
 	 * @param integrationSteps the integrationSteps to set
 	 */
-	public void setIntegrationSteps(int integrationSteps) {
+	/*	public void setIntegrationSteps(int integrationSteps) {
 		this.integrationSteps = integrationSteps;
-	}
+	}*/
 
 	/** 
 	 * Solves the static problems of the driver.
 	 */
-	public void initialAcceleration() {
+	protected void initialAcceleration() {
 		//Initializes the principal values.
 		principalDisplacements = new IVector(this.globalToPrincipal(x));
 		principalVelocities = new IVector(this.globalToPrincipal(derivedX));
@@ -127,66 +135,128 @@ public abstract class ModalSuperposition extends DynamicEquilibriumPath {
 		principalAccelerations.sub(aux);
 		secondDerivedX = new IVector(globalDirectionProjector(principalAccelerations));
 	}
-	
+
 	@Override
 	public void execute() throws Exception{
-		
-		this.timeIntegrationSteps(this.getGlobalEndTime());
-		
-		IMatrix aux = new IMatrix(assembler.getSizeOfXu(), this.getIntegrationOrder());
-		IVector aux1 = new IVector(assembler.getSizeOfXu());
-		
-		cuu = assembler.getCuu();
-		auu = assembler.getAuu();
-		
-		//initializes the displacements
-		this.x = assembler.getXp();
-		//initializes the velocities
-		this.derivedX = assembler.getDerivedXp();
+
+		try	{
+			if (assembler.getSizeOfXu()!=0)	{
+
+				cuu = assembler.getCuu();
+				auu = assembler.getAuu();
+								
+				Iterator<LoadCombination> it = this.assembler.getModel().getLoadCombinationsList().iterator();
+				while (it.hasNext()){
+					LoadCombination lcomb = it.next();
+					System.out.println("Solving for Load Combination "+lcomb.getLabel());
+
+					this.timeIntegrationSteps(this.getEndTime());
+					
+					this.forces = new IMatrix(assembler.getSizeOfXu(), this.integrationOrder);
+					IVector aux = new IVector(assembler.getSizeOfXu());
+					
+					//initializes the displacements
+					//this.x = assembler.getXp();
+					this.x = assembler.getXu();
+					//initializes the velocities
+					//this.derivedX = assembler.getDerivedXp();
+					this.derivedX = assembler.getDerivedXu();
+
+					//assembler.update();
+
+					for(currentStep=1; currentStep<=numMaxSteps; currentStep++) {
+
+						this.updateTimeVectors(this.stepTimeVector());
 						
-		assembler.update();
+						//creating forces matrix
+						for (int i=0; i<this.timeIntegrationVector.getSize(); i++) {
+							assembler.initLoading();
+							assembler.addLoading(lcomb, timeIntegrationVector.getElement(i));
+							aux = assembler.getNp();
+							aux.add(assembler.getEp());
+							//TODO adicionar forcas nodais equivalente a
+							//aceleracoes, velocidades e deslocamentos iniciais 
+							this.forces.setColumn(i, aux);
+						}
+						
+						aux = assembler.getNp();
+						aux.add(assembler.getEp());
+						//TODO adicionar forcas nodais equivalente a
+						//aceleracoes, velocidades e deslocamentos iniciais
+						this.endForces = aux;
+						
+						this.kinematicSolver();
+						
+						assembler.setXu(x);
+						assembler.setDerivedXu(derivedX);
+						assembler.setSecondDerivedXu(secondDerivedX);
 
-		for(currentStep=1; currentStep<=numMaxSteps; currentStep++) {
-			
-			this.updateTimeVectors(this.stepTimeVector());
-			//aux.set(this.reducedNodalForceMatrix(this.getTimeVector()));
-			//aux.add(this.reducedEquivalentForceMatrix(this.getTimeVector()));
-			//aux.add(this.reducedPreDisplacementEquivalentForceMatrix(this.getTimeVector()));
-			this.forces = aux;
-			
-			//aux1.set(this.reducedNodalForceVector(this.getEndTime()));
-			//aux1.add(this.reducedEquivalentForceVector(this.getEndTime()));
-			//aux1.add(this.reducedPreDisplacementEquivalentForceVector(this.getEndTime()));
-			this.setEndForce(aux1);
-			
-			this.kinematicSolver();
-			
-			assembler.setXu(x);
-			assembler.setDerivedXu(derivedX);
-			assembler.setSecondDerivedXu(secondDerivedX);
+						assembler.update();
+						this.hasChanged();
+						this.setChanged();
+						this.notifyObservers(this);
+					}
+				}
+			}
+			else {
+				Iterator<LoadCombination> it = this.assembler.getModel().getLoadCombinationsList().iterator();
+				while (it.hasNext()){
+					//TODO
+				}
+			}
 
-			assembler.update();
+		} 
+		catch (SingularMatrixException e) {
+			throw (e);
+		} 
+		catch (Exception e1) {
+			System.out.println("An exception occured during model analysis.");
+			System.out.println(e1.getClass());
 		}
 	}	
-	
+
 	/**
 	 * Calculates the solution of the modal problem of this fem model.
 	 * The natural frequencies and damped natural frequencies are obtained here.
 	 */
-	public void kinematicSolver() {
+	protected void kinematicSolver() {
 		myModal.setModalProblem(cuu, auu);
 		myModal.modalSolver();
+		this.calculateXi();
 		omega = new IVector(myModal.getEigenValues());
 		omegad = new IVector(myModal.getEigenValues());
 		principalDampVector = new IVector(xi);
-		for (int i=0; i<myModal.getNumOfModes(); i++)
-		{
+		for (int i=0; i<myModal.getNumOfModes(); i++) {
 			omega.setElement(i, Math.sqrt(omega.getElement(i)));
 			omegad.setElement(i, omega.getElement(i)*Math.sqrt(1-Math.pow(xi.getElement(i), 2)));
 			principalDampVector.setElement(i, 2*omega.getElement(i)*principalDampVector.getElement(i));
 		}
 	}
 
+	/**
+	 * Creates damping matrix accordingly to damping type
+	 */
+	protected void calculateXi() {
+		if (this.dampingType.equals(DynamicEquilibriumPath.PRESCRIBED_DAMPING)) {
+			//xi has been already set by persistence
+		} 
+		else if (this.dampingType.equals(DynamicEquilibriumPath.RAYLEIGH_DAMPING)) {
+			buu = new IMatrix(auu);
+			buu.scale(this.rayleighCoefficientA);
+			IMatrix aux = cuu;
+			aux.scale(this.rayleighCoefficientB);
+			buu.add(aux);
+			buu = this.principalDirectionProjector(buu);
+			xi = new IVector(buu.getNumRow());
+			for (int i=0; i<buu.getNumRow(); i++) {
+				xi.setElement(i, buu.getElement(i, i));
+			}	
+		}
+		else {
+			xi = new IVector(this.myModal.getNumOfModes());
+		}
+	}
+	
 	/** 
 	 * Returns the damped frequencies IVector of this Solution.
 	 * @return omegad the IVector of this Solution.
@@ -231,7 +301,7 @@ public abstract class ModalSuperposition extends DynamicEquilibriumPath {
 	 * Integrates the principal displacements.
 	 * Calculates the Duhamel's integral per Gauss quadrature.
 	 */
-	public void duhamel() {
+	protected void duhamel() {
 
 		/*Creates an instance of the Integrationpoint.*/
 		GaussPoint intPoint = new GaussPoint();
@@ -239,7 +309,7 @@ public abstract class ModalSuperposition extends DynamicEquilibriumPath {
 		//weight, variable time, temporary variables to store the integrals
 		double w, tau, intgl1, intgl2;
 		//delta time
-		double d = endTime-initialTime;
+		double d = this.timeVector.getElement(1)-this.timeVector.getElement(0);
 
 		intgl1=intgl2=0;
 
@@ -249,12 +319,12 @@ public abstract class ModalSuperposition extends DynamicEquilibriumPath {
 		IVector ipd = new IVector(principalDisplacements);
 		IVector ipv = new IVector(principalVelocities);
 		IMatrix pf = new IMatrix(this.principalDirectionProjector(forces));
-		IVector epf = new IVector(this.principalDirectionProjector(endF));
+		IVector epf = new IVector(this.principalDirectionProjector(endForces));
 
 		for (int i=0, j = myModal.getNumOfNullEigenValues(); i<nem; i++, j++) {			
 			intgl1=intgl2=0;
 			for (int k=0; k<integrationOrder; k++) {
-				tau=timeVector.getElement(k)-initialTime;
+				tau=timeIntegrationVector.getElement(k)-this.timeVector.getElement(0);
 				w = intPoint.getWeight(integrationOrder-1, k);
 
 				intgl1=pf.getElement(j, k)*Math.exp(-xi.getElement(j)*omega.getElement(j)*(d-tau))*
@@ -284,7 +354,7 @@ public abstract class ModalSuperposition extends DynamicEquilibriumPath {
 	/**
 	 * Integrates the principal displacements associated with rigid body motion.
 	 */
-	public void rigidBodyIntegral() {
+	protected void rigidBodyIntegral() {
 
 		//Creates an instance of the Integrationpoint
 		GaussPoint intPoint1 = new GaussPoint();
@@ -301,7 +371,7 @@ public abstract class ModalSuperposition extends DynamicEquilibriumPath {
 					principalDisplacements.setElement(i, intPoint1.getWeight(integrationOrder, j)*intPoint2.getWeight(integrationOrder, k)*pf.getElement(i,k)*
 							jacobianVector.getElement(j)*jacobianVector.getElement(k)+principalDisplacements.getElement(i));
 				}
-				principalDisplacements.setElement(i,principalDisplacements.getElement(i)+(endTime-initialTime)*
+				principalDisplacements.setElement(i,principalDisplacements.getElement(i)+(this.timeVector.getElement(1)-this.timeVector.getElement(0))*
 						ipv.getElement(i)+ipd.getElement(j));
 			}
 		}
@@ -312,7 +382,7 @@ public abstract class ModalSuperposition extends DynamicEquilibriumPath {
 	 * @return the projection of the given vector in the principal directions.
 	 * @param the vectors to be projected.
 	 */
-	public IVector principalDirectionProjector(IVector vector) {
+	protected IVector principalDirectionProjector(IVector vector) {
 		IMatrix aux1 = new IMatrix(myModal.getEigenVectors());
 		IVector aux2 = new IVector(myModal.getEigenVectors().getNumCol());
 
@@ -326,7 +396,7 @@ public abstract class ModalSuperposition extends DynamicEquilibriumPath {
 	 * @return aux the projection of the given vector in the principal directions.
 	 * @param the vectors to be projected.
 	 */
-	public IMatrix principalDirectionProjector(IMatrix vectors) {
+	protected IMatrix principalDirectionProjector(IMatrix vectors) {
 		IMatrix aux = new IMatrix(myModal.getNumOfModes(), vectors.getNumCol());
 		aux.mulTransposeLeft(myModal.getEigenVectors(), vectors);
 		return aux;
@@ -337,7 +407,7 @@ public abstract class ModalSuperposition extends DynamicEquilibriumPath {
 	 * @return the projection of the given vector in the principal directions.
 	 * @param the vectors to be projected.
 	 */
-	public IVector globalToPrincipal(IVector vector) {
+	protected IVector globalToPrincipal(IVector vector) {
 		int size = myModal.getNumOfModes();
 		IVector xp = new IVector(size);
 
@@ -353,7 +423,7 @@ public abstract class ModalSuperposition extends DynamicEquilibriumPath {
 	 * @return aux the projection of the given principal vector in the global directions.
 	 * @param vector which is to be projected in the global direction.
 	 */
-	public IVector globalDirectionProjector(IVector vector) {
+	protected IVector globalDirectionProjector(IVector vector) {
 		IVector aux = new IVector(myModal.getEigenVectors().getNumRow());
 		aux.mul(myModal.getEigenVectors(), vector);
 		return aux;
@@ -364,26 +434,10 @@ public abstract class ModalSuperposition extends DynamicEquilibriumPath {
 	 * @return vectors the projection of the given principal vectors in the global directions.
 	 * @param vectors the principal vectors to be projected.
 	 */
-	public IMatrix globalDirectionProjector(IMatrix vectors) {
+	protected IMatrix globalDirectionProjector(IMatrix vectors) {
 		IMatrix aux = new IMatrix(myModal.getEigenVectors().getNumRow(), vectors.getNumCol());
 		aux.mul(myModal.getEigenVectors(), vectors);
 		return aux;
-	}
-
-	/** 
-	 * Returns the modal problem of this solution.
-	 * @return myModal the modal problem of this solution.
-	 */
-	public IModal getModalProblem() {
-		return myModal;
-	}
-
-	/** 
-	 * Sets the modal problem of this solution.
-	 * @param aux The modal problem to be set for this solution.
-	 */
-	public void setModalProblem(IModal aux) {
-		myModal = aux;
 	}
 
 	/** 
@@ -402,7 +456,7 @@ public abstract class ModalSuperposition extends DynamicEquilibriumPath {
 		principalDampVector = new IVector(aux);
 	}
 
-	public void updateForcesMatrix(IMatrix aux)	{
+	protected void updateForcesMatrix(IMatrix aux)	{
 
 		//auxiliary temporary variables.
 		IVector aux1 = new IVector(integrationOrder);
@@ -427,14 +481,14 @@ public abstract class ModalSuperposition extends DynamicEquilibriumPath {
 	 * Sets the time IVector of this Solution.
 	 * @param aux The time IVector to be set for this Solution.
 	 */
-	public void updateTimeVectors(IVector time) {
+	protected void updateTimeVectors(IVector time) {
 		IVector pc = new IVector(integrationOrder);		//polinomial coeficients that generates the time vector
 		IntegrationPoint ip = new GaussPoint();			//the integration point
 		IVector dpc = new IVector(integrationOrder-1);	//the polinomial coeficients of the derivated time vector polinomial	
 		IVector aux = new IVector(integrationOrder); 	//auxiliary temporary variable.
 
-		initialTime=time.getElement(0);
-		endTime=time.getElement(integrationOrder-1);
+		this.timeVector.setElement(0, time.getElement(0));
+		this.timeVector.setElement(1, time.getElement(time.getSize()-1));
 
 		//Calculates the time at the gauss points
 		for(int i=0; i<integrationOrder; i++) {
@@ -443,12 +497,12 @@ public abstract class ModalSuperposition extends DynamicEquilibriumPath {
 
 		pc.set(time.polynomialCoeficients());
 		time.set(aux);
-		timeVector = new IVector(pc.polynomialEvaluation(time));
+		timeIntegrationVector = new IVector(pc.polynomialEvaluation(time));
 
 		//Calculates the time jacobian at gauss points
 		for(int i=0; i<integrationOrder-1; i++)
 			dpc.setElement(i,pc.getElement(i+1)*(i+1));
-		jacobianVector = new IVector(dpc.polynomialEvaluation(timeVector));
+		jacobianVector = new IVector(dpc.polynomialEvaluation(timeIntegrationVector));
 	}
 
 	/** 
@@ -456,8 +510,8 @@ public abstract class ModalSuperposition extends DynamicEquilibriumPath {
 	 * @param tes The time at the end of this integration step
 	 * @param dt the delta in time.
 	 */
-	public void updateTimeVectors(double tes, double dt) {
-		timeVector = new IVector(integrationOrder);
+	/*	public void updateTimeIntegrationVectors(double tes, double dt) {
+		timeIntegrationVector = new IVector(integrationOrder);
 		jacobianVector = new IVector(integrationOrder);
 
 		IntegrationPoint aux4 = new GaussPoint();
@@ -466,42 +520,42 @@ public abstract class ModalSuperposition extends DynamicEquilibriumPath {
 		double b=(2*tes+dt)/2;
 
 		for(int i=0; i<integrationOrder; i++) {
-			timeVector.setElement(i, a*aux4.getCoord(integrationOrder, i)+b);
+			timeIntegrationVector.setElement(i, a*aux4.getCoord(integrationOrder, i)+b);
 			jacobianVector.setElement(i, a);
 		}	
-	}
+	}*/
 
 	/**
 	 * Calculates the number of integration steps of this driver.
 	 */
-	public void timeIntegrationSteps() {
-		integrationSteps = Math.round(this.getNumOfIntegrationPoints()/this.getIntegrationOrder());
-		if(Math.IEEEremainder(this.getNumOfIntegrationPoints()-1, this.getIntegrationOrder()-1)<this.getIntegrationOrder()/2)
-			integrationSteps++;
+	protected void timeIntegrationSteps() {
+		this.numMaxSteps = Math.round(this.numOfIntegrationPoints/this.integrationOrder);
+		if(Math.IEEEremainder(this.numOfIntegrationPoints-1, this.integrationOrder-1)<this.integrationOrder/2)
+			this.numMaxSteps++;
 	}
-	
+
 
 	/**
 	 * Calculates the number of integration steps of this driver.
 	 * @param get the global end time.
 	 */
-	public void timeIntegrationSteps(double get) {
-		integrationSteps = (int)Math.round(get/this.getTimeStepLength());
+	protected void timeIntegrationSteps(double get) {
+		this.numMaxSteps = (int)Math.round(get/this.getTimeStepLength());
 		if(Math.IEEEremainder(get, this.getTimeStepLength())>1e-6)
-			integrationSteps++;
+			this.numMaxSteps++;
 
-		actualDeltaTime = get/integrationSteps;		
+		actualDeltaTime = get/this.numMaxSteps;
 	}
 
 	/**
 	 * Calculates the time vector for the current integration step.
 	 * @return time this step time vector.
 	 */
-	public IVector stepTimeVector() {
-		double io = this.getIntegrationOrder();
-		IVector time = new IVector(this.getIntegrationOrder());
+	protected IVector stepTimeVector() {
+		double io = this.integrationOrder;
+		IVector time = new IVector(this.integrationOrder);
 
-		for(int i=0; i<this.getIntegrationOrder(); i++)
+		for(int i=0; i<this.integrationOrder; i++)
 			time.setElement(i, actualDeltaTime*(currentStep-1+i/(io-1)));
 
 		return time;
@@ -511,16 +565,16 @@ public abstract class ModalSuperposition extends DynamicEquilibriumPath {
 	 * Returns the time vector of the current integration step.
 	 * @return the time vector of the current integration step.
 	 */
-	public IVector integrationTimeVector() {
-		IVector aux1 = new IVector(this.getIntegrationOrder());
+	protected IVector integrationTimeVector() {
+		IVector aux1 = new IVector(this.integrationOrder);
 
-		for(int i=0; i<this.getIntegrationOrder(); i++) {
-			if(currentStep==integrationSteps)
-				aux1.setElement(this.getIntegrationOrder()-i, this.getTimeVector().getElement(this.getNumOfIntegrationPoints()-1-i));
+		for(int i=0; i<this.integrationOrder; i++) {
+			if(currentStep==this.numMaxSteps)
+				aux1.setElement(this.integrationOrder-i, this.timeIntegrationVector.getElement(this.numOfIntegrationPoints-1-i));
 			else
-				aux1.setElement(i, this.getTimeVector().getElement((currentStep-1)*(this.getIntegrationOrder()-1)+i));
+				aux1.setElement(i, this.timeIntegrationVector.getElement((currentStep-1)*(this.integrationOrder-1)+i));
 		}
-		
+
 		return aux1;
 	}
 
@@ -528,40 +582,62 @@ public abstract class ModalSuperposition extends DynamicEquilibriumPath {
 	 * Returns the jacobian IVector of this Solution.
 	 * @return jacobianVector the of this Solution.
 	 */
-	public IVector getJacobianVector() {
+	/*	public IVector getJacobianVector() {
 		return jacobianVector;
-	}
+	}*/
 
 	/**
 	 * Returns the integration order of this solution.
 	 * @return integrationOrder of this solution.
 	 */
-	public byte getIntegrationOrder() {
+	/*	public byte getIntegrationOrder() {
 		return integrationOrder;
-	}
-
-	/**
-	 * Sets the integration order of this solution.
-	 * @param aux the integration order to be set for this solution.
-	 */
-	public void setIntegrationOrder(byte aux) {
-		integrationOrder=aux;
-	}
+	}*/
 
 	/**
 	 * Returns endF, the force at the end of the integration step.
 	 * @return endF of this solution.
 	 */
-	public IVector getEndForce() {
+	/*	public IVector getEndForce() {
 		return endF;
-	}
+	}*/
 
 	/**
 	 * Sets endF, the force at the end of the integration step.
 	 * @param aux the value to be set for the endF of this integration step.
 	 */
-	public void setEndForce(IVector aux) {
+	/*	public void setEndForce(IVector aux) {
 		endF=aux;
+	}*/
+
+	@Override
+	public IModal getModalSolver() {
+		return myModal;
 	}
 
+	@Override
+	public void setModalSolver(IModal aux) {
+		myModal = aux;
+	}
+	
+	@Override
+	public int getNumberOfModes() {
+		return myModal.getNumOfModes();
+	}
+
+	@Override
+	public double getPrecision() {
+		return myModal.getPrecision();
+	}
+
+	@Override
+	public void setNumberOfModes(int numberOfModes) {
+		myModal.setNumOfModes(numberOfModes);		
+	}
+
+	@Override
+	public void setPrecision(double precision) {
+		myModal.setPrecision(precision);
+	}
+	
 }

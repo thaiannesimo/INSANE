@@ -66,8 +66,22 @@ public class DirectIntegration extends DynamicEquilibriumPath {
 			if (assembler.getSizeOfXu()!=0)	{
 				
 				cuu = assembler.getCuu();
-				buu = assembler.getBuu();
 				auu = assembler.getAuu();
+				
+				//Creating damping matrix accordingly to damping type 
+				if (this.dampingType.equals(DynamicEquilibriumPath.MATERIAL_DAMPING)) {
+					buu = assembler.getBuu();
+				} 
+				else if (this.dampingType.equals(DynamicEquilibriumPath.RAYLEIGH_DAMPING)) {
+					buu = new IMatrix(auu);
+					buu.scale(this.rayleighCoefficientA);
+					IMatrix aux = cuu;
+					aux.scale(this.rayleighCoefficientB);
+					buu.add(aux);
+				}
+				else {
+					buu = new IMatrix(cuu.getNumRow(), cuu.getNumCol());
+				}
 				
 				Iterator<LoadCombination> it = this.assembler.getModel().getLoadCombinationsList().iterator();
 				while (it.hasNext()){
@@ -83,6 +97,7 @@ public class DirectIntegration extends DynamicEquilibriumPath {
 					timeVector.setElement(0, 0.0);
 					timeVector.setElement(1, this.getTimeStepLength());
 					
+					assembler.initLoading();
 					assembler.addLoading(lcomb, timeVector.getElement(0));
 					aux = assembler.getNp();
 					aux.add(assembler.getEp());
@@ -139,7 +154,7 @@ public class DirectIntegration extends DynamicEquilibriumPath {
 						//TODO adicionar forcas nodais equivalente a
 						//aceleracoes, velocidades e deslocamentos iniciais
 						this.forces.setColumn(1, aux);
-
+						
 						this.kinematicSolver();
 						
 						assembler.setXu(x);

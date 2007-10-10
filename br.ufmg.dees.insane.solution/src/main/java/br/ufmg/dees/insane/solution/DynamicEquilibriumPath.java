@@ -50,14 +50,22 @@ public abstract class DynamicEquilibriumPath extends EquilibriumPath {
 	/** The time vector of this solution.*/
 	protected IVector timeVector = new IVector(2);
 	
-	/** The initial time of this solution.*/
-	protected double initialTime;
-	
 	/** The end time of this solution.*/
 	protected double endTime;
-
-	/** The global end time of this solution.*/
-	protected double globalEndTime;
+	
+	/**The first Rayleigh Coefficient.*/
+	protected double rayleighCoefficientA;
+	
+	/**The second Rayleigh Coefficient.*/
+	protected double rayleighCoefficientB;
+	
+	/**The damping type.*/
+	protected String dampingType;
+	
+	/*The damping keys */
+	public static final String PRESCRIBED_DAMPING = "prescribed";
+	public static final String MATERIAL_DAMPING = "material";
+	public static final String RAYLEIGH_DAMPING = "rayleigh";
 	
 	/* The matrices and vectors used */
 	protected IMatrix auu;
@@ -135,33 +143,47 @@ public abstract class DynamicEquilibriumPath extends EquilibriumPath {
 	public void setEndTime(double endTime) {
 		this.endTime = endTime;
 	}
-
+	
 	/**
-	 * @return the initialTime
+	 * @return the rayleighCoefficientA
 	 */
-	public double getInitialTime() {
-		return initialTime;
+	public double getRayleighCoefficientA() {
+		return rayleighCoefficientA;
 	}
 
 	/**
-	 * @param initialTime the initialTime to set
+	 * @param rayleighCoefficientA the rayleighCoefficientA to set
 	 */
-	public void setInitialTime(double initialTime) {
-		this.initialTime = initialTime;
+	public void setRayleighCoefficientA(double rayleighCoefficientA) {
+		this.rayleighCoefficientA = rayleighCoefficientA;
 	}
 
 	/**
-	 * @return the globalEndTime
+	 * @return the rayleighCoefficientB
 	 */
-	public double getGlobalEndTime() {
-		return globalEndTime;
+	public double getRayleighCoefficientB() {
+		return rayleighCoefficientB;
 	}
 
 	/**
-	 * @param globalEndTime the globalEndTime to set
+	 * @param rayleighCoefficientB the rayleighCoefficientB to set
 	 */
-	public void setGlobalEndTime(double globalEndTime) {
-		this.globalEndTime = globalEndTime;
+	public void setRayleighCoefficientB(double rayleighCoefficientB) {
+		this.rayleighCoefficientB = rayleighCoefficientB;
+	}
+
+	/**
+	 * @return the dampingType
+	 */
+	public String getDampingType() {
+		return dampingType;
+	}
+
+	/**
+	 * @param dampingType the dampingType to set
+	 */
+	public void setDampingType(String dampingType) {
+		this.dampingType = dampingType;
 	}
 	
 }

@@ -39,7 +39,7 @@ import br.ufmg.dees.insane.util.imodal.IModal;
  * @author Flavio Fonseca, Roque Pitangueira
  * @since September 2007
  */
-public class ModalVibration extends Observable implements Solution, Observer, Serializable{
+public class ModalVibration extends Observable implements Solution, ModalSolution, Observer, Serializable{
 	
 	private static final long serialVersionUID = 1L;
 	
@@ -110,23 +110,17 @@ public class ModalVibration extends Observable implements Solution, Observer, Se
 		this.label = label;
 	}
 
-	/**
-	 * @return the modalSolver
-	 */
+	@Override
 	public IModal getModalSolver() {
 		return modalSolver;
 	}
 
-	/**
-	 * @param modalSolver the modalSolver to set
-	 */
+	@Override
 	public void setModalSolver(IModal modalSolver) {
 		this.modalSolver = modalSolver;
 	}
 
-	/**
-	 * @return the naturalFrequencies
-	 */
+	@Override
 	public IVector getNaturalFrequencies() {
 		return naturalFrequencies;
 	}
@@ -152,16 +146,12 @@ public class ModalVibration extends Observable implements Solution, Observer, Se
 		this.naturalVibrationModes = naturalVibrationModes;
 	}
 	
-	/**
-	 * @return the numberOfModes
-	 */
+	@Override
 	public int getNumberOfModes() {
 		return numberOfModes;
 	}
 	
-	/**
-	 * @param numberOfModes the numberOfModes to set
-	 */
+	@Override
 	public void setNumberOfModes(int numberOfModes) {
 		this.numberOfModes = numberOfModes;
 	}
@@ -173,16 +163,12 @@ public class ModalVibration extends Observable implements Solution, Observer, Se
 		this.notifyObservers(this);
 	}
 
-	/**
-	 * @return the precision
-	 */
+	@Override
 	public double getPrecision() {
 		return precision;
 	}
 
-	/**
-	 * @param precision the precision to set
-	 */
+	@Override
 	public void setPrecision(double precision) {
 		this.precision = precision;
 	}

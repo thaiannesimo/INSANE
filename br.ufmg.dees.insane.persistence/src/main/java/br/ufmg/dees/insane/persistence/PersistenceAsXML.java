@@ -168,9 +168,13 @@ import br.ufmg.dees.insane.shape.T10;
 import br.ufmg.dees.insane.shape.T3;
 import br.ufmg.dees.insane.shape.T6;
 import br.ufmg.dees.insane.shape.Tetra4;
+import br.ufmg.dees.insane.solution.AccelerationSuperposition;
 import br.ufmg.dees.insane.solution.DirectIntegration;
+import br.ufmg.dees.insane.solution.DisplacementSuperposition;
 import br.ufmg.dees.insane.solution.DynamicEquilibriumPath;
 import br.ufmg.dees.insane.solution.EquilibriumPath;
+import br.ufmg.dees.insane.solution.ModalSolution;
+import br.ufmg.dees.insane.solution.ModalSuperposition;
 import br.ufmg.dees.insane.solution.ModalVibration;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
@@ -349,6 +353,12 @@ public class PersistenceAsXML implements Persistence, Observer {
 			else if ((solElement.getAttributeValue(new QName(null,"class"))).trim().equals("DirectIntegration")){
 				solution = new DirectIntegration();
 			}
+			else if ((solElement.getAttributeValue(new QName(null,"class"))).trim().equals("AccelerationSuperposition")){
+				solution = new AccelerationSuperposition();
+			}
+			else if ((solElement.getAttributeValue(new QName(null,"class"))).trim().equals("DisplacementSuperposition")){
+				solution = new DisplacementSuperposition();
+			}
 			else throw new Exception("Invalid Solution Class");
 			String text;
 			// Read "<NumMaxSteps ...>"
@@ -500,23 +510,23 @@ public class PersistenceAsXML implements Persistence, Observer {
 			xmlElement = solElement.getFirstChildWithName(new QName(ns,"ModalProblem"));
 			if (!(xmlElement==null)){
 				if ((xmlElement.getAttributeValue(new QName(null,"type"))).trim().equals("InverseIteration")){
-					((ModalVibration) solution).setModalSolver(new IIIModal());
+					((ModalSolution) solution).setModalSolver(new IIIModal());
 				}
 				else if ((xmlElement.getAttributeValue(new QName(null,"type"))).trim().equals("SubspaceIteration")){
-					((ModalVibration) solution).setModalSolver(new ISIModal());
+					((ModalSolution) solution).setModalSolver(new ISIModal());
 				}
 				else throw new Exception("Invalid IterationType Class");
 				// Read "<NumberOfModes ...>"
 				OMElement xmlNumberOfModes = xmlElement.getFirstChildWithName(new QName(ns,"NumberOfModes"));
 				if (!(xmlNumberOfModes==null)){
 					text = xmlNumberOfModes.getText().trim();
-					((ModalVibration) solution).setNumberOfModes(Integer.parseInt(text));
+					((ModalSolution) solution).setNumberOfModes(Integer.parseInt(text));
 				}
 				// Read "<Precision ...>"
 				xmlNumberOfModes = xmlElement.getFirstChildWithName(new QName(ns,"Precision"));
 				if (!(xmlNumberOfModes==null)){
 					text = xmlNumberOfModes.getText().trim();
-					((ModalVibration) solution).setPrecision(Double.parseDouble(text));
+					((ModalSolution) solution).setPrecision(Double.parseDouble(text));
 				}
 			}
 			
@@ -553,6 +563,42 @@ public class PersistenceAsXML implements Persistence, Observer {
 			if (!(xmlElement == null)){
 				text = xmlElement.getText().trim();
 				((DirectIntegration) solution).setNumericalDampingFactor(Double.parseDouble(text));
+			}
+			
+			// Read "<DampingType ...>"
+			xmlElement = solElement.getFirstChildWithName(new QName(ns,"DampingType"));
+			if (!(xmlElement == null)){
+				text = xmlElement.getAttributeValue(new QName(null,"type")).trim();
+				if (text.equals(DynamicEquilibriumPath.MATERIAL_DAMPING)) {
+					((DynamicEquilibriumPath) solution).setDampingType(DynamicEquilibriumPath.MATERIAL_DAMPING);
+				}
+				else if (text.equals(DynamicEquilibriumPath.PRESCRIBED_DAMPING)) {
+					((DynamicEquilibriumPath) solution).setDampingType(DynamicEquilibriumPath.PRESCRIBED_DAMPING);
+					// Read "<ModalDampingVector ...>"
+					OMElement xmlModalDamping = xmlElement.getFirstChildWithName(new QName(ns,"ModalDampingVector"));
+					if (!(xmlModalDamping == null)){
+						text = xmlModalDamping.getText().trim();
+						StringTokenizer stk = new StringTokenizer(text, " ");
+						int cont = stk.countTokens();
+						IVector modalDamping = new IVector(cont);
+						for (int i = 0; i < cont; i++) {
+							modalDamping.setElement(i, Double.parseDouble(stk.nextToken()));
+						}
+						((ModalSuperposition) solution).setXi(modalDamping);
+					}
+				}
+				else if (text.equals(DynamicEquilibriumPath.RAYLEIGH_DAMPING)) {
+					((DynamicEquilibriumPath) solution).setDampingType(DynamicEquilibriumPath.RAYLEIGH_DAMPING);
+					// Read "<RayleighCoefficients ...>"
+					OMElement xmlRayleighCoeff = xmlElement.getFirstChildWithName(new QName(ns,"RayleighCoefficients"));
+					if (!(xmlRayleighCoeff == null)){
+						text = xmlRayleighCoeff.getText().trim();
+						StringTokenizer stk = new StringTokenizer(text, " ");
+						((DynamicEquilibriumPath)solution).setRayleighCoefficientA(Double.parseDouble(stk.nextToken()));
+						((DynamicEquilibriumPath)solution).setRayleighCoefficientB(Double.parseDouble(stk.nextToken()));
+					}
+				}
+				else throw new Exception("Invalid Damping Type");
 			}
 			
 			// ***TAGS FOR MODEL DATA INPUT***
@@ -2480,6 +2526,34 @@ public class PersistenceAsXML implements Persistence, Observer {
 				elmTimeStepLength.addChild(fac.createOMText(String.valueOf(((DynamicEquilibriumPath) solution).getTimeStepLength())));
 				elmSolution.addChild(elmTimeStepLength);
 				
+				// Creating element "DampingType"
+				OMElement elmDampingType = fac.createOMElement("DampingType", null);
+				elmDampingType.addAttribute("type", "" + ((DynamicEquilibriumPath) solution).getDampingType(), null);
+				elmSolution.addChild(elmDampingType);
+				
+				if (((DynamicEquilibriumPath) solution).getDampingType().equals(DynamicEquilibriumPath.PRESCRIBED_DAMPING)) {
+					// Creating element "ModalDampingVector"
+					OMElement elmModalDamping = fac.createOMElement("ModalDampingVector", null);
+					fmt.applyPattern("0.000E00");
+					for(int i=0; i<((ModalSuperposition)solution).getXi().getSize(); i++){
+						elmModalDamping.addChild(fac.createOMText(String.valueOf(fmt.format(((ModalSuperposition)solution).getXi().getElement(i)))));
+						if (i!=((ModalSuperposition)solution).getXi().getSize()-1) {
+							elmModalDamping.addChild(fac.createOMText(" "));
+						}
+					}
+					elmDampingType.addChild(elmModalDamping);
+				}
+				
+				if (((DynamicEquilibriumPath) solution).getDampingType().equals(DynamicEquilibriumPath.RAYLEIGH_DAMPING)) {
+					// Creating element "RayleighCoefficients"
+					OMElement elmRayleighCoefficients = fac.createOMElement("RayleighCoefficients", null);
+					fmt.applyPattern("0.000E00");
+					elmRayleighCoefficients.addChild(fac.createOMText(String.valueOf(fmt.format(((DynamicEquilibriumPath)solution).getRayleighCoefficientA()))));
+					elmRayleighCoefficients.addChild(fac.createOMText(" "));
+					elmRayleighCoefficients.addChild(fac.createOMText(String.valueOf(fmt.format(((DynamicEquilibriumPath)solution).getRayleighCoefficientB()))));
+					elmDampingType.addChild(elmRayleighCoefficients);
+				}
+				
 				if (solution instanceof DirectIntegration) {
 					
 					// Creating element "HilberFactor"
@@ -2501,14 +2575,14 @@ public class PersistenceAsXML implements Persistence, Observer {
 				
 			}
 			
-			else if (solution instanceof ModalVibration) {
+			if (solution instanceof ModalSolution) {
 				
 				//Creating element "ModalProblem"
 				OMElement elmModalProblem = fac.createOMElement("ModalProblem", null);
 				String txt = "";
-				if (((ModalVibration)solution).getModalSolver() instanceof ISIModal) {
+				if (((ModalSolution)solution).getModalSolver() instanceof ISIModal) {
 					txt = "SubspaceIteration";
-				} else if (((ModalVibration)solution).getModalSolver() instanceof IIIModal) {
+				} else if (((ModalSolution)solution).getModalSolver() instanceof IIIModal) {
 					txt = "InverseIteration";
 				}
 				elmModalProblem.addAttribute("type", "" + txt, null);
@@ -2516,20 +2590,20 @@ public class PersistenceAsXML implements Persistence, Observer {
 				
 				// Creating element "Precision"
 				OMElement elmPrecision = fac.createOMElement("Precision", null);
-				elmPrecision.addChild(fac.createOMText(String.valueOf(((ModalVibration) solution).getPrecision())));
+				elmPrecision.addChild(fac.createOMText(String.valueOf(((ModalSolution) solution).getPrecision())));
 				elmModalProblem.addChild(elmPrecision);
 				
 				// Creating element "NumberOfModes"
 				OMElement elmNumberOfModes = fac.createOMElement("NumberOfModes", null);
-				elmNumberOfModes.addChild(fac.createOMText(String.valueOf(((ModalVibration) solution).getNumberOfModes())));
+				elmNumberOfModes.addChild(fac.createOMText(String.valueOf(((ModalSolution) solution).getNumberOfModes())));
 				elmModalProblem.addChild(elmNumberOfModes);
 				
 				// Creating elements "NaturalFrequencies"
 				OMElement elmNaturalFrequencies = fac.createOMElement("NaturalFrequencies", null);
 				fmt.applyPattern("0.000E00");
-				for(int i=0; i<((ModalVibration)solution).getNumberOfModes(); i++){
-					elmNaturalFrequencies.addChild(fac.createOMText(String.valueOf(fmt.format(((ModalVibration)solution).getNaturalFrequencies().getElement(i)))));
-					if (i!=((ModalVibration)solution).getNumberOfModes()-1) {
+				for(int i=0; i<((ModalSolution)solution).getNumberOfModes(); i++){
+					elmNaturalFrequencies.addChild(fac.createOMText(String.valueOf(fmt.format(((ModalSolution)solution).getNaturalFrequencies().getElement(i)))));
+					if (i!=((ModalSolution)solution).getNumberOfModes()-1) {
 						elmNaturalFrequencies.addChild(fac.createOMText(" "));
 					}
 				}

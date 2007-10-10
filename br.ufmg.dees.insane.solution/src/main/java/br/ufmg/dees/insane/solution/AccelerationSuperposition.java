@@ -58,7 +58,7 @@ public class AccelerationSuperposition extends ModalSuperposition {
 		this.duhamel();
 		//The pseudostatic calculation that follows should be removed in the final programm
 		cuu.LUD(L,vec);
-		pseudoStatic.LUDBackSolve(L, endF, vec);
+		pseudoStatic.LUDBackSolve(L, endForces, vec);
 		x.set(pseudoStatic);
 		for(int i=myModal.getNumOfNullEigenValues(); i<myModal.getNumOfModes(); i++) {
 			disp= new IVector(myModal.getEigenVectors().getColumn(i));

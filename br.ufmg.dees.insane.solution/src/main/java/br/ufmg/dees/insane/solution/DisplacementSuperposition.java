@@ -44,20 +44,21 @@ public class DisplacementSuperposition extends ModalSuperposition {
 			this.initialAcceleration();
 			solveModalProblem=false;
 		}
-
+		
 		//A temporary vector to store the displacements
-		IVector disp = new IVector(cuu.getNumRow());
+		IVector disp;
 
 		//Rigid Body Motion
 		this.rigidBodyIntegral();
-		disp.set(this.globalDirectionProjector(principalDisplacements));
+		disp = new IVector(this.globalDirectionProjector(principalDisplacements));
 
 		//Elastic Body Motion
 		this.duhamel();
 		for(int i=myModal.getNumOfNullEigenValues(); i<myModal.getNumOfModes(); i++) {
-			disp.set(myModal.getEigenVectors().getColumn(i));
+			disp= new IVector(myModal.getEigenVectors().getColumn(i));
 			disp.scale(principalDisplacements.getElement(i));
-			x.add(disp);			
+			//x.add(disp);
+			x.set(disp);
 		}
 
 		this.derivedX = new IVector(globalDirectionProjector(principalVelocities));
