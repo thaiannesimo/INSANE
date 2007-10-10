@@ -28,6 +28,8 @@ package br.ufmg.dees.insane.model.femModel.element;
 import java.util.ArrayList;
 import java.util.ListIterator;
 
+import br.ufmg.dees.insane.continuousPointModel.MicroplanePointModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.CrossSection;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegeneration;
@@ -85,13 +87,11 @@ public class FrameElement extends Element {
 		}
 		else{
 			if (dg instanceof MicroplaneDegeneration) {
+				MicroplaneDegeneration mpdg = (MicroplaneDegeneration)dg;
 				for(int i = 0; i<dg.getNumberOfPoints(); i++){
-					try {
-						dg.add((MicroplaneMaterialPoint)((MicroplaneMaterialPoint)(dg.getMaterialPoint(i))).clone(dg.getNumberOfPoints(),i));
-					}
-					catch (CloneNotSupportedException e) {
-						e.printStackTrace();
-					}
+					MicroplaneConstModel mpcm = mpdg.getMicroplaneCM();
+					MicroplanePointModel mppm =  mpdg.getMicroplanePM();
+					mpdg.add(new MicroplaneMaterialPoint(mpdg.getNumberOfPoints(),i, mpdg.getMaterial(), mpcm, mppm));
 				}
 				this.degenerations.add(dg);
 			}

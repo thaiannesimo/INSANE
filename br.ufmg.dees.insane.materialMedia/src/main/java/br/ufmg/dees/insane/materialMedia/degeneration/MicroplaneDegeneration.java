@@ -33,6 +33,7 @@ import java.util.ListIterator;
 
 import br.ufmg.dees.insane.continuousPointModel.MicroplanePointModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModel;
+import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MicroplaneMaterialPoint;
 import br.ufmg.dees.insane.util.IMatrix;
@@ -49,6 +50,46 @@ public class MicroplaneDegeneration extends Degeneration {
 	/** The radius of the sphere of microplanes.*/
 	private double radius;
 	
+	/** The material of this Degeneration.*/
+	private Material material;
+	
+	public MicroplaneConstModel MicroplaneCM;
+	
+	public MicroplanePointModel MicroplanePM;
+	
+	public MicroplaneDegeneration(){
+		MicroplaneCM = new MicroplaneConstModel();
+		MicroplanePM = new MicroplanePointModel();
+	}
+	
+	/**
+	 * @return the microplaneCM
+	 */
+	public MicroplaneConstModel getMicroplaneCM() {
+		return MicroplaneCM;
+	}
+
+	/**
+	 * @param microplaneCM the microplaneCM to set
+	 */
+	public void setMicroplaneCM(MicroplaneConstModel microplaneCM) {
+		MicroplaneCM = microplaneCM;
+	}
+
+	/**
+	 * @return the microplanePM
+	 */
+	public MicroplanePointModel getMicroplanePM() {
+		return MicroplanePM;
+	}
+
+	/**
+	 * @param microplanePM the microplanePM to set
+	 */
+	public void setMicroplanePM(MicroplanePointModel microplanePM) {
+		MicroplanePM = microplanePM;
+	}
+
 	/** Returns the maximum number of microplanes of the Degeneration.
 	 *@return The maximum number of microplanes of the Degeneration.
 	 */
@@ -226,6 +267,20 @@ public class MicroplaneDegeneration extends Degeneration {
 		}
 		Cs.scale(factor);
 		return Cs;
+	}
+
+	/**
+	 * @return the material
+	 */
+	public Material getMaterial() {
+		return material;
+	}
+
+	/**
+	 * @param material the material to set
+	 */
+	public void setMaterial(Material material) {
+		this.material = material;
 	}
 
 	

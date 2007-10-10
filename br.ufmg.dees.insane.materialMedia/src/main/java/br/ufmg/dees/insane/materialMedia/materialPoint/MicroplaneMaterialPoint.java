@@ -27,7 +27,10 @@ package br.ufmg.dees.insane.materialMedia.materialPoint;
 
 import java.util.HashMap;
 
+import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModel;
+import br.ufmg.dees.insane.materialMedia.material.Material;
 
 
 /** A class representing a Microplane as a Material Point.
@@ -108,9 +111,13 @@ public class MicroplaneMaterialPoint extends MaterialPoint{
  	 * @param numMaxMicroplanes The maximum number of microplanes.
  	 * @param currentMicroplane The current microplane.
  	 */ 
-    public MicroplaneMaterialPoint(int numMaxMicroplanes, int currentMicroplane) {
+    public MicroplaneMaterialPoint(int numMaxMicroplanes, int currentMicroplane, Material mat, ConstitutiveModel cm, ContinuousPointModel cpm ) {
+    	this.label = "MP-"+currentMicroplane;
+    	this.material = mat;
+    	this.cm = cm;
+    	this.continuousPointModel= cpm;	
   	  if ( numMaxMicroplanes == 21 )
-      { 
+      {
   		this.n1 = MicroplaneMaterialPoint.mtrx21[currentMicroplane][0];
   		this.n2 = MicroplaneMaterialPoint.mtrx21[currentMicroplane][1];
   		this.n3 = MicroplaneMaterialPoint.mtrx21[currentMicroplane][2];
@@ -125,20 +132,6 @@ public class MicroplaneMaterialPoint extends MaterialPoint{
       }
     	
     }
-    /** Returns the cloneable object.
-     * @return The cloneable object.
-     */
-    public Object clone(int numMaxMicroplanes, int currentMicroplane ) throws CloneNotSupportedException {
-        MaterialPoint mp = new MicroplaneMaterialPoint(numMaxMicroplanes,currentMicroplane);
-        mp.label = this.label;
-        mp.point = this.point;
-        mp.material = this.material;
-        mp.cm = this.cm;
-        mp.continuousPointModel=this.continuousPointModel;
-        mp.volume = this.volume;
-    	return mp;
-    }
-    
     
     /* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint#init()
