@@ -104,7 +104,7 @@ public class SmearedCrackingConstModel implements ConstitutiveModel {
 	 */
 	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, ContinuousPointModel am, Material mat) {
 	}
-
+	
 	@Override
 	public IMatrix mountC(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
 		this.check(am,mat);
@@ -117,7 +117,7 @@ public class SmearedCrackingConstModel implements ConstitutiveModel {
 		IMatrix Dlocal = am.getDualInternalVariableOperator(mat.getPs());
 		return Dlocal;
 	}
-
+	
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountCs(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
 	 */
@@ -126,8 +126,10 @@ public class SmearedCrackingConstModel implements ConstitutiveModel {
 		IMatrix def = am.toTensor((IVector)cv.get(SmearedCrackingConstModel.LOCAL_STRAINS));
 		IMatrix Dlocal = am.getDualInternalVariableOperator(mat.getPs(def));
 		IMatrix Te = (IMatrix)cv.get(SmearedCrackingConstModel.LOCAL_DIRECTIONS);
-		IMatrix Dglobal = new IMatrix(Dlocal);
-		Dglobal.mulTransposeBoth(Dlocal, Te);
+		IMatrix A = new IMatrix(Dlocal);
+		A.mulTransposeLeft(Te,Dlocal);
+		IMatrix Dglobal = new IMatrix(A);
+		Dglobal.mul(A,Te);
 		return Dglobal;
 	}
 
@@ -136,8 +138,11 @@ public class SmearedCrackingConstModel implements ConstitutiveModel {
 		IMatrix def = am.toTensor((IVector)cv.get(SmearedCrackingConstModel.LOCAL_STRAINS));
 		IMatrix Dlocal = am.getDualInternalVariableOperator(mat.getPs(def));
 		IMatrix Te = (IMatrix)cv.get(SmearedCrackingConstModel.LOCAL_DIRECTIONS);
-		Dlocal.mulTransposeBoth(Dlocal, Te);
-		return Dlocal;
+		IMatrix A = new IMatrix(Dlocal);
+		A.mulTransposeLeft(Te,Dlocal);
+		IMatrix Dglobal = new IMatrix(A);
+		Dglobal.mul(A,Te);
+		return Dglobal;
 	}
 
 	@Override
@@ -146,8 +151,11 @@ public class SmearedCrackingConstModel implements ConstitutiveModel {
 		IMatrix def = am.toTensor((IVector)cv.get(SmearedCrackingConstModel.LOCAL_STRAINS));
 		IMatrix Dlocal = am.getDualInternalVariableOperator(mat.getPt(def));
 		IMatrix Te = (IMatrix)cv.get(SmearedCrackingConstModel.LOCAL_DIRECTIONS);
-		Dlocal.mulTransposeBoth(Dlocal, Te);
-		return Dlocal;
+		IMatrix A = new IMatrix(Dlocal);
+		A.mulTransposeLeft(Te,Dlocal);
+		IMatrix Dglobal = new IMatrix(A);
+		Dglobal.mul(A,Te);
+		return Dglobal;
 	}
 
 	@Override
@@ -157,8 +165,11 @@ public class SmearedCrackingConstModel implements ConstitutiveModel {
 		IMatrix def = am.toTensor((IVector)cv.get(SmearedCrackingConstModel.LOCAL_STRAINS));
 		IMatrix Dlocal = am.getDualInternalVariableOperator(mat.getPt(def));
 		IMatrix Te = (IMatrix)cv.get(SmearedCrackingConstModel.LOCAL_DIRECTIONS);
-		Dlocal.mulTransposeBoth(Dlocal, Te);
-		return Dlocal;
+		IMatrix A = new IMatrix(Dlocal);
+		A.mulTransposeLeft(Te,Dlocal);
+		IMatrix Dglobal = new IMatrix(A);
+		Dglobal.mul(A,Te);
+		return Dglobal;
 	}
 
 	@Override
@@ -174,15 +185,36 @@ public class SmearedCrackingConstModel implements ConstitutiveModel {
 		im.setPrecision(0.00001);
 		im.modalSolver();
 		IVector eP = im.getEigenValues();
+		//eP.setElement(0, -0.002);
+		//eP.setElement(1, 0.001);
+		//eP.setElement(2, 0);
+
 		IMatrix Te = im.getEigenVectors();
+		
+		//Te = new IMatrix (3,3);
+		//Te.setElement(0,0,0.8);
+		//Te.setElement(0,1,-0.6);
+		//Te.setElement(0,2,0);
+		
+		//Te.setElement(1,0,0.6);
+		//Te.setElement(1,1,0.8);
+		//Te.setElement(1,2,0);
+		
+		//Te.setElement(2,0,0);
+		//Te.setElement(2,1,0);
+		//Te.setElement(2,2,1);
 		
 		cv.put(SmearedCrackingConstModel.LOCAL_DIRECTIONS, Te);
 		cv.put(SmearedCrackingConstModel.LOCAL_STRAINS, eP);
 
 		IMatrix Dlocal = am.getDualInternalVariableOperator(mat.getPs(am.toTensor(eP)));
-		Dlocal.mulTransposeBoth(Dlocal, Te);
+		IMatrix A = new IMatrix(Dlocal);
+		A.mulTransposeLeft(Te,Dlocal);
+		IMatrix Dglobal = new IMatrix(A);
+		Dglobal.mul(A,Te);
+        //calculates the Vector Stress
+		return Dglobal.mul(eP);
 
-		return Dlocal.mul(e);
 	}
 
 	@Override
