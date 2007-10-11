@@ -83,7 +83,6 @@ import br.ufmg.dees.insane.ui.rich.geo.view.command.MirrorCommand;
 import br.ufmg.dees.insane.ui.rich.geo.view.command.MoveFramesCommand;
 import br.ufmg.dees.insane.ui.rich.geo.view.command.MoveNodesCommand;
 import br.ufmg.dees.insane.ui.rich.geo.view.command.NewGeoModelCommand;
-import br.ufmg.dees.insane.ui.rich.geo.view.command.NewMeshModelCommand;
 import br.ufmg.dees.insane.ui.rich.geo.view.command.NewViewCommand;
 import br.ufmg.dees.insane.ui.rich.geo.view.command.OffSetCommand;
 import br.ufmg.dees.insane.ui.rich.geo.view.command.OpenCommand;
@@ -141,8 +140,6 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
     private Command cmdClose = new CloseCommand(this);
     private Command cmdExit = new ExitCommand(this);
     private Command cmdNewModel = new NewGeoModelCommand((InsaneInterface)this.getOwner());
-    private Command cmdNewMeshModel = new NewMeshModelCommand(this);
-
    
     // Windows Commands
 	private Command cmdTileView = new TileViewCommand(this);
@@ -637,7 +634,6 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
 		this.view.getDrawingArea().removeAllCommands();
 		this.setMenuFile();
 		this.stateButtons();
-		this.setCommandToMeshButton();
 		
 		return menus;
 	}
@@ -694,17 +690,6 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
   		frame.getItemOpenGeometry().setCommand(cmdOpen);
   	}
 	
-//  ****************************************************************************
-    
-  	/** Sets a command to the Status Bar Mesh Button. */
-	private void setCommandToMeshButton()
-  	{	
-		InsaneInterface frame = (InsaneInterface)this.getOwner();
-		frame.getStatusBar().getMeshBtn().setCommand(cmdNewMeshModel);
-  	}
-	
-//  ****************************************************************************
-
 	/** Enable the Undo CmdMenu and CmdButton.
 	 * @param op: true or false.
 	 **/
@@ -2203,16 +2188,6 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
   		btn.setMaximumSize(dim);
   	}
   	
-//  ****************************************************************************
-  	
-  	/** Return the NewMeshModel Command. */
-  	public Command getCmdNewMeshModel()
-  	{
-  		return this.cmdNewMeshModel;
-  	}
-  	
-//  ****************************************************************************
-  	
 	/**
 	 * @return the btnSelect
 	 */
@@ -2241,5 +2216,4 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
 		return btnSelectVertex;
 	}  	
 	
-//  ****************************************************************************
 }//end of this class

@@ -100,6 +100,8 @@ public class Insane {
 	frame.getItemLoadPostpXMLFile().setCommand(new LoadPostpXMLCommand(frame));
 
 	frame.getItemPostpModelList().setCommand(new ModelSelectionCommand(frame));
+	
+	frame.getStatusBar().getMeshBtn().setCommand(new NewMeshModelCommand(frame));
 
     }
 

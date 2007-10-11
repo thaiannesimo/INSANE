@@ -23,7 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-package br.ufmg.dees.insane.ui.rich.geo.view.command;
+package br.ufmg.dees.insane.ui.rich.full;
 
 import java.util.Iterator;
 import java.util.LinkedList;
@@ -65,23 +65,20 @@ public class NewMeshModelCommand implements Command {
 	private InsaneInterface frame;
 	private MeshPrepModel meshModel;
 
-//	*****************************************************************************
 	/**
 	 * This constructor receives frame.
 	 */
-	public NewMeshModelCommand(InternalInterfacePrep parent)
+	public NewMeshModelCommand(InsaneInterface owner)
 	{
-		this.intFrame = parent;
+		this.frame = owner;
 	}
 				
-//	*****************************************************************************
-
 	/**
 	 * Makes the model
 	 */
 	public void execute()
 	{		
-		this.frame = (InsaneInterface)intFrame.getOwner();
+		this.intFrame = (InternalInterfacePrep)this.frame.getDesktop().getSelectedFrame();
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
 		
 		frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_MESH);
@@ -107,8 +104,6 @@ public class NewMeshModelCommand implements Command {
 		ModelList.meshModelList.add(meshModel);
 		frame.getStatusBar().addText(bundle.getString("cmdNew_msg1") + meshModel.getName() + bundle.getString("cmdNew_msg2"));
 	}
-	
-//	****************************************************************************
 	
 	/** Makes a copy of the Planar Subdivision from de Geometric Model to fill
 	 * the Mesh Planar Subdivision. */
@@ -215,8 +210,6 @@ public class NewMeshModelCommand implements Command {
 		
 	}
 	
-//	****************************************************************************
-	
 	/** Returns a copy of the curve. */
 	private Curve copyCurve(Edge oldEd, Edge newEdge)
 	{
@@ -256,15 +249,11 @@ public class NewMeshModelCommand implements Command {
 		return newCurve;
 	}
 
-//	****************************************************************************
-
 	/**
 	 * Impossible to undo - Not implemented.
 	 */
 	public void undo() {
 	}
-
-//	****************************************************************************
 
 	/**
 	 * Impossible to redo - Not implemented.
@@ -272,7 +261,6 @@ public class NewMeshModelCommand implements Command {
 	public void redo() {
 	}
 
-//	****************************************************************************	
 	/**
 	 * @param frame the frame to set
 	 */
@@ -281,5 +269,4 @@ public class NewMeshModelCommand implements Command {
 		this.frame = frame;
 	}
 
-//	*****************************************************************************
 }
