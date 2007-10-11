@@ -28,8 +28,8 @@ package br.ufmg.dees.insane.model.femModel.element;
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.materialMedia.degeneration.Representation;
-import br.ufmg.dees.insane.shape.Shape;
-import br.ufmg.dees.insane.shape.T3;
+import br.ufmg.dees.insane.model.femModel.shape.Shape;
+import br.ufmg.dees.insane.model.femModel.shape.T3;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.INaturalCoords;
 import br.ufmg.dees.insane.util.IPoint3d;

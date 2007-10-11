@@ -50,7 +50,6 @@ import br.ufmg.dees.insane.model.postp.PointModel;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
-import br.ufmg.dees.insane.ui.rich.postp.postp_controller.PostpController;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
 
 /**
@@ -495,7 +494,7 @@ public class TensorResultsNodalsDialog extends JFrame{
 	    this.state.getNodalsPlotContoursViewState().setNodalsContoursComputed(true);
 	    this.state.getNodalsPlotContoursViewState().setKeyValue((String)this.tensorList.getSelectedValue());
 	    this.state.getScaleColorsViewState().setScaleContoursOnOff(true);
-	    ((PostpController)(this.intFrame).getView().getController()).width = 2;
+	  //  ((PostpController)(this.intFrame).getView().getController()).width = 2;
 	    (intFrame).getView().getDrawingArea().repaint();
 	}else{
 	    this.state = (PostpViewState)(intFrame).getView().getViewState();
@@ -507,7 +506,7 @@ public class TensorResultsNodalsDialog extends JFrame{
 	    this.state.getNodalsPlotContoursViewState().setNodalsContoursComputed(true);
 	    this.state.getNodalsPlotContoursViewState().setKeyValue((String)this.tensorList.getSelectedValue());
 	    this.state.getScaleColorsViewState().setScaleContoursOnOff(true);
-	    ((PostpController)this.intFrame.getView().getController()).width = 2;
+	//    ((PostpController)this.intFrame.getView().getController()).width = 2;
 	    this.intFrame.getView().getDrawingArea().repaint();
 	}
     }

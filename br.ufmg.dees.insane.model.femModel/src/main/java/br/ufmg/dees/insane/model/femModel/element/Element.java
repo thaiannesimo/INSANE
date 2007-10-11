@@ -35,7 +35,7 @@ import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver;
-import br.ufmg.dees.insane.shape.Shape;
+import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.INaturalCoords;
 import br.ufmg.dees.insane.util.IPoint3d;

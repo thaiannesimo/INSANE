@@ -27,7 +27,7 @@ package br.ufmg.dees.insane.model.femModel.load;
 
 import java.util.ListIterator;
 
-import br.ufmg.dees.insane.shape.Shape;
+import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
 
@@ -46,7 +46,8 @@ public class ParametricAxisymmetricLineEquivalentNodalValue extends ParametricLi
 	/** Return the ArrayList containing the parametric integration due to line axisymetric loads.
 	 *@return parIn The ArrayList containing some PointForce according the number of nodes. Each PointForce holds one parametric integration.
 	 */
-	public IMatrix getEquivalentNodalValues()
+	@Override
+    public IMatrix getEquivalentNodalValues()
 	{
 		PointLoad pf;
 		int nNos = this.elmLoad.getPointLoadsList().size();
@@ -102,7 +103,7 @@ public class ParametricAxisymmetricLineEquivalentNodalValue extends ParametricLi
 		int a = 0;
 		while(pointforces.hasNext())
 		{
-			pf = (PointLoad) pointforces.next();
+			pf = pointforces.next();
 			x.setElement(a, pf.getCoord().x);
 			a++;
 		}

@@ -35,7 +35,6 @@ import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.parser.FemModelToPostpModel;
 import br.ufmg.dees.insane.persistence.StepModel;
 import br.ufmg.dees.insane.ui.rich.postp.InternalPostp;
-import br.ufmg.dees.insane.ui.rich.postp.postp_controller.PostpController;
 
 /**
  * This class is an implementation of the interface Command. its unabled to undo
@@ -95,7 +94,7 @@ public class CaptureResultImage{
 	state.getScaleColorsViewState().setBackgroundOnOff(false);
 	state.getScaleColorsViewState().setPalette("Full32Colors");
 	state.getScaleColorsViewState().setInfoPosition("TR3");
-	((PostpController)(intFrame).getView().getController()).width = 2;
+	//((PostpController)(intFrame).getView().getController()).width = 2;
 	intFrame.getView().getDrawingArea().repaint();
 
 	Iterator<ImageWriter> writers = ImageIO.getImageWritersByFormatName("PNG");

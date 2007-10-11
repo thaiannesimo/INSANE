@@ -33,7 +33,6 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.List;
-import java.util.ListIterator;
 import java.util.Locale;
 
 import br.ufmg.dees.insane.commons.controller.Composable;
@@ -75,17 +74,11 @@ public class PostpController extends Controller{
     private LinkedList<Vertex> vertices;
     private LinkedList<Vertex> gaussVertex;
 
-    private ArrayList<Draw> vertexDraw;
-    private ArrayList<Draw> deformedVertexDraw;
-    private ArrayList<Object> selections;
-
     private final String key = "";
     private LinkedList<Double> resLimits = new LinkedList<Double>();
 
     private ScaleColorsVisualizable scaleColorsVisualizable;
     private GeometricTransformation geoTransform;
-    public int width = 0;
-    public int height = 0;
     private Vertex barycenter;
     private InternalInterfacePostp intFrame;
 
@@ -108,7 +101,6 @@ public class PostpController extends Controller{
 	this.edges = new LinkedList<Edge>();
 	this.vertices = new LinkedList<Vertex>();
 	this.gaussVertex = new LinkedList<Vertex>();
-	this.selections = new ArrayList<Object>();
 	this.view = vs;
 	this.barycenter = ComputationalGeometry.barycentre(this.vertices);
 	this.setGeometricTransform();
@@ -743,7 +735,6 @@ public class PostpController extends Controller{
 
     @Override
     public synchronized void compose(){
-
 	Iterator<Composable> it = composers.iterator();
 	while(it.hasNext()){
 	    Composable composable = it.next();
@@ -774,26 +765,8 @@ public class PostpController extends Controller{
      */
     @Override
     public boolean isSelected(){
-	Draw draw;
-
-	ListIterator<Draw> vtx = vertexDraw.listIterator();
-	while(vtx.hasNext()){
-	    draw = vtx.next();
-	    if(draw.isSelected()){
-		return true;
-	    }
-	}
-
-	ListIterator<Draw> vtxD = deformedVertexDraw.listIterator();
-	while(vtxD.hasNext()){
-	    draw = vtxD.next();
-	    if(draw.isSelected()){
-		return true;
-	    }
-	}
-
+	
 	return false;
-
     }
 
     @Override
@@ -849,19 +822,19 @@ public class PostpController extends Controller{
 	return limits;
     }
 
-    public synchronized HalfEdgeDataStructure getModelFemMesh(){
+    public HalfEdgeDataStructure getModelFemMesh(){
 	return modelFemMesh;
     }
 
-    public synchronized void setModelFemMesh(HalfEdgeDataStructure modelFemMesh){
+    public void setModelFemMesh(HalfEdgeDataStructure modelFemMesh){
 	this.modelFemMesh = modelFemMesh;
     }
 
-    public synchronized HalfEdgeDataStructure getModelGaussMesh(){
+    public HalfEdgeDataStructure getModelGaussMesh(){
 	return modelDegenerationMesh;
     }
 
-    public synchronized void setModelGaussMesh(HalfEdgeDataStructure modelGaussMesh){
+    public void setModelGaussMesh(HalfEdgeDataStructure modelGaussMesh){
 	this.modelDegenerationMesh = modelGaussMesh;
     }
 

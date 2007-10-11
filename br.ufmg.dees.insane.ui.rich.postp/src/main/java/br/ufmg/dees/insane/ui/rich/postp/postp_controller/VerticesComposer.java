@@ -248,4 +248,27 @@ public class VerticesComposer implements Composable{
         
     }
 
+    public boolean isSelected(){
+        Draw draw;
+
+        ListIterator<Draw> vtx = verticesDraw.listIterator();
+        while(vtx.hasNext()){
+            draw = vtx.next();
+            if(draw.isSelected()){
+                return true;
+            }
+        }
+
+        ListIterator<Draw> vtxD = verticesStateDraw.listIterator();
+        while(vtxD.hasNext()){
+            draw = vtxD.next();
+            if(draw.isSelected()){
+                return true;
+            }
+        }
+
+        return false;
+
+    }
+    
 }// end of this class

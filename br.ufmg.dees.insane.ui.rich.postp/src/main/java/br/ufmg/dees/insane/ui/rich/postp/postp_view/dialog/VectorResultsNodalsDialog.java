@@ -50,7 +50,6 @@ import br.ufmg.dees.insane.model.postp.PointModel;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
-import br.ufmg.dees.insane.ui.rich.postp.postp_controller.PostpController;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
 
 /**
@@ -380,7 +379,7 @@ public class VectorResultsNodalsDialog extends javax.swing.JFrame{
             this.intFrame.getOwner().addInternalFrame(intFrame);
             intFrame.toFront();
 	    
-	    ((PostpController)(this.intFrame).getView().getController()).width = 2;
+	   // ((PostpController)(this.intFrame).getView().getController()).width = 2;
 	    
 	    
 	    
@@ -399,7 +398,7 @@ public class VectorResultsNodalsDialog extends javax.swing.JFrame{
 	    this.state.getNodalsPlotContoursViewState().setNodalsContoursComputed(true);
 	    this.state.getNodalsPlotContoursViewState().setKeyValue((String)this.vectorValuesList.getSelectedValue());
 	    this.state.getScaleColorsViewState().setScaleContoursOnOff(true);
-	    ((PostpController)(this.intFrame).getView().getController()).width = 2;
+	  //  ((PostpController)(this.intFrame).getView().getController()).width = 2;
 	    (this.intFrame).getView().getDrawingArea().repaint();
 	}
     }

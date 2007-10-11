@@ -502,14 +502,14 @@ public class AddGraphicDialog extends JFrame{
         }else{
             for(int i = 0;i < sequencesSelection.size();i++){
                 Rectangle2D.Double minMax = findMinMax((ArrayList<IPoint3d>)(sequencesSelection.get(i)).getPointsList());
-                if(minMax.getMinX() <= xMin)
-                    xMin = minMax.getMinX();
-                if(minMax.getMinY() <= yMin)
-                    yMin = minMax.getMinY();
-                if(minMax.getMaxX() >= xMax)
-                    xMax = minMax.getMaxX();
-                if(minMax.getMaxY() >= yMax)
-                    yMax = minMax.getMaxY();
+                if(minMax.x <= xMin)
+                    xMin = minMax.x;
+                if(minMax.y <= yMin)
+                    yMin = minMax.y;
+                if(minMax.width >= xMax)
+                    xMax = minMax.width;
+                if(minMax.height >= yMax)
+                    yMax = minMax.height;
             }
 
             // creating Axis
@@ -517,14 +517,14 @@ public class AddGraphicDialog extends JFrame{
             IPoint3d endX = new IPoint3d(xMax, 0);
 
             Axis xx = new Axis((xAxisValuesCombo.getSelectedItem() + "").trim(), originX, endX);
-            xx.setMainMark(Math.abs(Math.abs(xMax) - Math.abs(xMin)) / 10);
+            xx.setMainMark(Math.abs(xMax - xMin) / 10);
             xx.setSecondaryMark(Math.abs(xMin));
 
             IPoint3d originY = new IPoint3d(0, yMin);
             IPoint3d endY = new IPoint3d(0, yMax);
 
             Axis yy = new Axis((yAxisValuesCombo.getSelectedItem() + "").trim(), originY, endY);
-            yy.setMainMark(Math.abs(Math.abs(yMax) - Math.abs(yMin)) / 10);
+            yy.setMainMark(Math.abs(yMax - yMin) / 10);
             yy.setSecondaryMark(Math.abs(yMin));
 
             List<Axis> axis = new ArrayList<Axis>();
@@ -635,10 +635,10 @@ public class AddGraphicDialog extends JFrame{
         }
         
         if(yMin == 0){
-            yMin += 0.1;
+            yMin -= 0.1;
         }
         if(xMin == 0){
-            xMin += 0.1;
+            xMin -= 0.1;
         }
 
         if(yMax == yMin){

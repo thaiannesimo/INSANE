@@ -31,9 +31,9 @@ import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.element.ParametricElement;
-import br.ufmg.dees.insane.shape.Colocation;
-import br.ufmg.dees.insane.shape.Shape;
-import br.ufmg.dees.insane.shape.ShapeC0;
+import br.ufmg.dees.insane.model.femModel.shape.Colocation;
+import br.ufmg.dees.insane.model.femModel.shape.Shape;
+import br.ufmg.dees.insane.model.femModel.shape.ShapeC0;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
 

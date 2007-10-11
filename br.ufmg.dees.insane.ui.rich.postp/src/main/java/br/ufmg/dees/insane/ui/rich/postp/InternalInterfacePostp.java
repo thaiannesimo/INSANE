@@ -28,7 +28,6 @@ import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
-import java.text.DecimalFormat;
 import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.Locale;
@@ -78,7 +77,6 @@ import br.ufmg.dees.insane.commons.view.CmdMenu;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.ViewState;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
@@ -144,78 +142,78 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
     private static final long serialVersionUID = 1L;
 
     private PostpView view = new PostpView(this);
-    private InsaneProperties properties = new InsaneProperties();
+    private final InsaneProperties properties = new InsaneProperties();
     private ParserHalfEdge parser;
     private ArrayList<HalfEdgeDataStructure> halfEdgeModelList;
     private PostpModel postpModel;
     private StepPostp stepPostp;
-    private JPanel drawArea = new JPanel();
+    private final JPanel drawArea = new JPanel();
     private NumberFormat numberFormat;
-    private InternalInterfacePostp intFrame = this;
+    private final InternalInterfacePostp intFrame = this;
 
     // Commands
-    private Command meshStateListCmd = new MeshStateListCommand(this);
-    private Command nodalPlotContoursCmd = new NodalContourSelectionCommand(this);
-    private Command eigevaluesNodalsCmd = new EigenvaluesNodalsCommand(this);
-    private Command vectorsResultsNodalsCmd = new VectorResultsNodalsCommand(this);
-    private Command elementsPlotContoursCmd = new ElementsContourSelectionCommand(this);
-    private Command discontinuosElementsPlotContoursCmd = new DiscontinuosElementsContourSelectionCommand(this);
-    private Command eigevaluesElementsCmd = new EigenvaluesElementsCommand(this);
-    private Command vectorsResultsElementssCmd = new VectorResultsElementsCommand(this);
-    private Command informationCmd = new InformationCommand(this);
+    private final Command meshStateListCmd = new MeshStateListCommand(this);
+    private final Command nodalPlotContoursCmd = new NodalContourSelectionCommand(this);
+    private final Command eigevaluesNodalsCmd = new EigenvaluesNodalsCommand(this);
+    private final Command vectorsResultsNodalsCmd = new VectorResultsNodalsCommand(this);
+    private final Command elementsPlotContoursCmd = new ElementsContourSelectionCommand(this);
+    private final Command discontinuosElementsPlotContoursCmd = new DiscontinuosElementsContourSelectionCommand(this);
+    private final Command eigevaluesElementsCmd = new EigenvaluesElementsCommand(this);
+    private final Command vectorsResultsElementssCmd = new VectorResultsElementsCommand(this);
+    private final Command informationCmd = new InformationCommand(this);
 //  private Command graphicSettingsCmd = new GraphicSettingsCommand(this);
-    private Command graphicCmd = new GraphicCommand(this);
-    private Command openCmd = new OpenCommand(this);
-    private Command saveFileCmd = new SaveFileCommand(this);
-    private Command saveFileAsCmd = new SaveFileAsCommand(this);
-    private Command closeCmd = new CloseCommand(this);
-    private Command exportXMLCmd = new ExportXMLCommand(this);
-    private Command exportJPEGCmd = new ExportJPEGCommand(this);
-    private Command exportPNGCmd = new ExportPNGCommand(this);
-    private Command exportPSCmd = new ExportPSCommand(this);
-    private Command modelSelectionCmd = new ModelSelectionCommand(this);
-    private Command genSettingsCmd = new GeneralSettingsCommand(this);
-    private Command faceSettingsCmd = new FaceSettingsCommand(this);
-    private Command edgeSettingsCmd = new EdgesSettingsCommand(this);
-    private Command verticesSettingsCmd = new VerticesSettingsCommand(this);
-    private Command scaleColorsSettingsCmd = new ScaleColorsSettingsCommand(this);
-    private Command displayCmd = new DisplayCommand(this);
-    private Command moveCmd = new MoveCommand(this);
-    private Command viewGlobalAxisCmd = new ViewGlobalAxisCommand(this);
-    private Command viewLocalAxisCmd = new ViewLocalAxisCommand(this);
-    private Command setScaleMouseCmd = new SetScaleMouseCommand(this);
-    private Command setRotationMouseCmd = new SetRotationMouseCommand(this);
-    private Command setSpinMouseCmd = new SetSpinMouseCommand(this);
-    private Command setMoveMouseCmd = new SetMoveMouseCommand(this);
-    private Command selectCmd = new SelectMouseCommand(this);
-    private Command elementsSelectionCmd = new ElementsSelectionCommand();
-    private Command nodesSelectionCmd = new NodesSelectionCommand();
-    private Command gaussSelectionCmd = new GaussSelectionCommand();
-    private Command distortCmd = new DistortCommand();
-    private Command zoomCmd = new ZoomCommand();
-    private Command zoomInCmd = new ZoomInCommand();
-    private Command zoomOutCmd = new ZoomOutCommand();
-    private Command fitCmd = new FitCommand();
-    private Command zoomAllCmd = new ZoomAllCommand();
-    private Command lastZoomCmd = new LastZoomCommand();
-    private Command redrawCmd = new RedrawCommand();
-    private Command setPlanXYCmd = new SetPlanXYCommand();
-    private Command setPlanXZCmd = new SetPlanXZCommand();
-    private Command setPlanYZCmd = new SetPlanYZCommand();
-    private Command setPerspectiveCmd = new SetPerspectiveCommand();
-    private Command setRotationXCmd = new SetRotationXCommand(this);
-    private Command setRotationYCmd = new SetRotationYCommand();
-    private Command setRotationZCmd = new SetRotationZCommand();
-    private Command forwardStepCmd = new StepForwardCommand();
-    private Command backwardStepCmd = new StepBackwardCommand();
-    private Command setStepCmd = new SetStepCommand();
-    private Command startAnimationStepCmd = new AnimationStartStepCommand();
-    private Command stopAnimationStepCmd = new AnimationStopStepCommand();
-    private Command moveUpCmd = new MoveUpCommand();
-    private Command moveLeftCmd = new MoveLeftCommand();
-    private Command moveRightCmd = new MoveRightCommand();
-    private Command moveDownCmd = new MoveDownCommand();
-    private Command listDataCmd = new ListDataCommand(this);
+    private final Command graphicCmd = new GraphicCommand(this);
+    private final Command openCmd = new OpenCommand(this);
+    private final Command saveFileCmd = new SaveFileCommand(this);
+    private final Command saveFileAsCmd = new SaveFileAsCommand(this);
+    private final Command closeCmd = new CloseCommand(this);
+    private final Command exportXMLCmd = new ExportXMLCommand(this);
+    private final Command exportJPEGCmd = new ExportJPEGCommand(this);
+    private final Command exportPNGCmd = new ExportPNGCommand(this);
+    private final Command exportPSCmd = new ExportPSCommand(this);
+    private final Command modelSelectionCmd = new ModelSelectionCommand(this);
+    private final Command genSettingsCmd = new GeneralSettingsCommand(this);
+    private final Command faceSettingsCmd = new FaceSettingsCommand(this);
+    private final Command edgeSettingsCmd = new EdgesSettingsCommand(this);
+    private final Command verticesSettingsCmd = new VerticesSettingsCommand(this);
+    private final Command scaleColorsSettingsCmd = new ScaleColorsSettingsCommand(this);
+    private final Command displayCmd = new DisplayCommand(this);
+    private final Command moveCmd = new MoveCommand(this);
+    private final Command viewGlobalAxisCmd = new ViewGlobalAxisCommand(this);
+    private final Command viewLocalAxisCmd = new ViewLocalAxisCommand(this);
+    private final Command setScaleMouseCmd = new SetScaleMouseCommand(this);
+    private final Command setRotationMouseCmd = new SetRotationMouseCommand(this);
+    private final Command setSpinMouseCmd = new SetSpinMouseCommand(this);
+    private final Command setMoveMouseCmd = new SetMoveMouseCommand(this);
+    private final Command selectCmd = new SelectMouseCommand(this);
+    private final Command elementsSelectionCmd = new ElementsSelectionCommand();
+    private final Command nodesSelectionCmd = new NodesSelectionCommand();
+    private final Command gaussSelectionCmd = new GaussSelectionCommand();
+    private final Command distortCmd = new DistortCommand();
+    private final Command zoomCmd = new ZoomCommand();
+    private final Command zoomInCmd = new ZoomInCommand();
+    private final Command zoomOutCmd = new ZoomOutCommand();
+    private final Command fitCmd = new FitCommand();
+    private final Command zoomAllCmd = new ZoomAllCommand();
+    private final Command lastZoomCmd = new LastZoomCommand();
+    private final Command redrawCmd = new RedrawCommand();
+    private final Command setPlanXYCmd = new SetPlanXYCommand();
+    private final Command setPlanXZCmd = new SetPlanXZCommand();
+    private final Command setPlanYZCmd = new SetPlanYZCommand();
+    private final Command setPerspectiveCmd = new SetPerspectiveCommand();
+    private final Command setRotationXCmd = new SetRotationXCommand(this);
+    private final Command setRotationYCmd = new SetRotationYCommand();
+    private final Command setRotationZCmd = new SetRotationZCommand();
+    private final Command forwardStepCmd = new StepForwardCommand();
+    private final Command backwardStepCmd = new StepBackwardCommand();
+    private final Command setStepCmd = new SetStepCommand();
+    private final Command startAnimationStepCmd = new AnimationStartStepCommand();
+    private final Command stopAnimationStepCmd = new AnimationStopStepCommand();
+    private final Command moveUpCmd = new MoveUpCommand();
+    private final Command moveLeftCmd = new MoveLeftCommand();
+    private final Command moveRightCmd = new MoveRightCommand();
+    private final Command moveDownCmd = new MoveDownCommand();
+    private final Command listDataCmd = new ListDataCommand(this);
 
     // Menu View
     private static JMenu menuView = new JMenu("View");
@@ -233,7 +231,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
     // private static CmdMenu itemRotation = new CmdMenu("Rotation");
     private static CmdMenu itemMove = new CmdMenu("Move");
     private static CmdCheckBoxMenu itemViewGlobalAxis = new CmdCheckBoxMenu("View Global Axis");
-    private CmdCheckBoxMenu itemViewLocalAxis = new CmdCheckBoxMenu("View Local Axis");
+    private final CmdCheckBoxMenu itemViewLocalAxis = new CmdCheckBoxMenu("View Local Axis");
 
     // Menu Settings
     private static JMenu menuSettings = new JMenu("Settings");
@@ -385,18 +383,18 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 	((PostpController)this.view.getController()).setIntFrame(this);
 	((PostpController)this.view.getController()).setView(this.view);
 	((PostpController)this.view.getController()).init();
-	((PostpView)this.view).getDrawingArea().setRightClickedCommand(new PopUpCommand(this));
-	((PostpView)this.view).getDrawingArea().setClickedCommand(new SelectCommand(this));
-	((PostpView)this.view).getDrawingArea().setWheelCommand(new ZoomWheelCommand(this));
-	((PostpView)this.view).getDrawingArea().setMouseWheelDraggedCmd(new SetWheelMoveMouseCommand(this));
-	((PostpView)this.view).getDrawingArea().setZoom(((PostpViewState)this.view.getViewState()).getLimits());
-	((PostpView)this.view).getDrawingArea().setPrecision(((PostpViewState)this.view.getViewState()).getPrecision());
-	((PostpView)this.view).getDrawingArea().setSnap(false);
-	((PostpView)this.view).getDrawingArea().setGridColor(((PostpViewState)this.view.getViewState()).gridColor);
-	((PostpView)this.view).getDrawingArea().setGrid(((ViewState)this.view.getViewState()).isGridOn());
-	((PostpView)this.view).getDrawingArea().setGrid(false);
-	((PostpView)this.view).getDrawingArea().setGridIncs(((PostpViewState)this.view.getViewState()).getGridXInc(), ((PostpViewState)this.view.getViewState()).getGridYInc());
-	((PostpView)this.view).getDrawingArea().setBackground(((PostpViewState)this.view.getViewState()).bgcolor);
+	(this.view).getDrawingArea().setRightClickedCommand(new PopUpCommand(this));
+	(this.view).getDrawingArea().setClickedCommand(new SelectCommand(this));
+	(this.view).getDrawingArea().setWheelCommand(new ZoomWheelCommand(this));
+	(this.view).getDrawingArea().setMouseWheelDraggedCmd(new SetWheelMoveMouseCommand(this));
+	(this.view).getDrawingArea().setZoom(((PostpViewState)this.view.getViewState()).getLimits());
+	(this.view).getDrawingArea().setPrecision(((PostpViewState)this.view.getViewState()).getPrecision());
+	(this.view).getDrawingArea().setSnap(false);
+	(this.view).getDrawingArea().setGridColor(((PostpViewState)this.view.getViewState()).gridColor);
+	(this.view).getDrawingArea().setGrid((this.view.getViewState()).isGridOn());
+	(this.view).getDrawingArea().setGrid(false);
+	(this.view).getDrawingArea().setGridIncs(((PostpViewState)this.view.getViewState()).getGridXInc(), ((PostpViewState)this.view.getViewState()).getGridYInc());
+	(this.view).getDrawingArea().setBackground(((PostpViewState)this.view.getViewState()).bgcolor);
 	this.getView().getViewState().setDistort(false);
 	this.getView().getDrawingArea().setDistort(false);
 	this.view.getController().compose();
@@ -413,10 +411,10 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 	((PostpController)this.view.getController()).setIntFrame(this);
 	((PostpController)this.view.getController()).setView(this.view);
 	((PostpController)this.view.getController()).init();
-	((PostpView)this.view).getDrawingArea().setClickedCommand(new SelectCommand(this));
-	((PostpView)this.view).getDrawingArea().setRightClickedCommand(new PopUpCommand(this));
-	((PostpView)this.view).getDrawingArea().setWheelCommand(new ZoomWheelCommand(this));
-	((PostpView)this.view).getDrawingArea().setMouseWheelDraggedCmd(new SetWheelMoveMouseCommand(this));
+	(this.view).getDrawingArea().setClickedCommand(new SelectCommand(this));
+	(this.view).getDrawingArea().setRightClickedCommand(new PopUpCommand(this));
+	(this.view).getDrawingArea().setWheelCommand(new ZoomWheelCommand(this));
+	(this.view).getDrawingArea().setMouseWheelDraggedCmd(new SetWheelMoveMouseCommand(this));
 	this.getView().getViewState().setDistort(false);
 	this.getView().getDrawingArea().setDistort(false);
 	this.view.getController().compose();
@@ -522,16 +520,6 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 	 itemRedraw.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_L, ActionEvent.SHIFT_MASK));
 
 	 menuView.add(menuZoom);
-
-//	 menuView.add(itemProjections);
-//	 itemProjections.setCommand(projectionsCmd);
-//	 itemProjections.setMnemonic(KeyEvent.VK_M);
-//	 itemProjections.addActionListener(this);
-
-//	 menuView.add(itemRotation);
-//	 itemRotation.setCommand(rotationCmd);
-//	 itemRotation.setMnemonic(KeyEvent.VK_M);
-//	 itemRotation.addActionListener(this);
 
 	 menuView.addSeparator();
 
@@ -733,7 +721,8 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 	 return menus;
      }
 
-     public ArrayList<JToolBar> getNorthToolBarList(){
+     @Override
+    public ArrayList<JToolBar> getNorthToolBarList(){
 	 // Setting tools
 	 ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
 
@@ -1099,7 +1088,8 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 	 return tbs;
      }
 
-     public ArrayList<JToolBar> getWestToolBarList(){
+     @Override
+    public ArrayList<JToolBar> getWestToolBarList(){
 	 ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
 
 	 modifyToolBar.removeAll();
@@ -1175,13 +1165,13 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
      public void setInitialInterface(){
 	 ((PostpViewState)this.view.getViewState()).setDistort(true);
 	 (this.view).getDrawingArea().setDistort(true);
-	 ((PostpView)this.view).getDrawingArea().setRepainting(true);
-	 ((PostpView)this.view).getDrawingArea().repaint();
+	 (this.view).getDrawingArea().setRepainting(true);
+	 (this.view).getDrawingArea().repaint();
 	 drawArea.removeAll();
-	 drawArea.add(((PostpView)this.view).getDrawingArea(), BorderLayout.CENTER);
-	 ((PostpView)this.view).getDrawingArea().removeAllCommands();
-	 ((PostpView)this.view).getDrawingArea().setCursor();
-	 ((PostpView)this.view).getDrawingArea().setClickedCommand(new SelectCommand(this));
+	 drawArea.add((this.view).getDrawingArea(), BorderLayout.CENTER);
+	 (this.view).getDrawingArea().removeAllCommands();
+	 (this.view).getDrawingArea().setCursor();
+	 (this.view).getDrawingArea().setClickedCommand(new SelectCommand(this));
 	 drawArea.repaint();
 	 drawArea.updateUI();
 	 this.repaint();
@@ -1282,12 +1272,13 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
       * Sets the number formater
       */
      private void setUpFormat(){
-	 numberFormat = (DecimalFormat)NumberFormat.getNumberInstance(Locale.UK);
+	 numberFormat = NumberFormat.getNumberInstance(Locale.UK);
 	 numberFormat.setMaximumFractionDigits(0);
      }
 
      /** Method which executes the desired action to each command. */
-     public void actionPerformed(ActionEvent evt){
+     @Override
+    public void actionPerformed(ActionEvent evt){
 	 this.setInterfaceCommands();
 	 CommandHolder obj = (CommandHolder)evt.getSource();
 	 obj.getCommand().execute();
@@ -1339,9 +1330,10 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 	 btn.setMaximumSize(dim);
      }
 
-     public void update(Observable arg0, Object arg1){
+     @Override
+    public void update(Observable arg0, Object arg1){
 	 try{
-	     StepPostp step = (StepPostp)((FemModelToPostpModel)arg0).getStepPostp();
+	     StepPostp step = ((FemModelToPostpModel)arg0).getStepPostp();
 	     this.setStep(step);
 	     this.postpModel.addStep(step);
 	     Thread.sleep(100);
@@ -1408,7 +1400,8 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
 
      }
 
-     public PostpView getView(){
+     @Override
+    public PostpView getView(){
 	 return view;
      }
 

@@ -7,13 +7,13 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.ListIterator;
 
+import br.ufmg.dees.insane.model.femModel.shape.L2;
+import br.ufmg.dees.insane.model.femModel.shape.ShapeC0;
+import br.ufmg.dees.insane.model.femModel.shape.T3;
 import br.ufmg.dees.insane.model.xfemModel.enrichmentItem.CrackTip;
 import br.ufmg.dees.insane.model.xfemModel.enrichmentItem.EnrichmentItem;
 import br.ufmg.dees.insane.model.xfemModel.xfemElement.XFEMElement;
 import br.ufmg.dees.insane.model.xfemModel.xfemElement.XFEMTriangular;
-import br.ufmg.dees.insane.shape.L2;
-import br.ufmg.dees.insane.shape.ShapeC0;
-import br.ufmg.dees.insane.shape.T3;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.IVector;

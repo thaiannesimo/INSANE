@@ -49,7 +49,6 @@ import javax.swing.WindowConstants;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
-import br.ufmg.dees.insane.ui.rich.postp.postp_controller.PostpController;
 import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
 
 public class ContoursElementResultsSelectionDialog extends JFrame{
@@ -66,8 +65,8 @@ public class ContoursElementResultsSelectionDialog extends JFrame{
 
     private JPanel contentPane;
 
-    private String[] precisionStr = {"0", "0.0", "0.00", "0.000", "0.0000", "0.00000", "0.000000", "0.0000000", "0.00000000", "0.000000000", "0.0000000000", "0.00000000000", "0.000000000000"};
-    private JComboBox precision = new JComboBox(precisionStr);
+    private final String[] precisionStr = {"0", "0.0", "0.00", "0.000", "0.0000", "0.00000", "0.000000", "0.0000000", "0.00000000", "0.000000000", "0.0000000000", "0.00000000000", "0.000000000000"};
+    private final JComboBox precision = new JComboBox(precisionStr);
 
     private JButton copyButton1;
     private JButton setColorsButton;
@@ -75,11 +74,11 @@ public class ContoursElementResultsSelectionDialog extends JFrame{
     private JButton okButton;
     private JButton cancelButton;
     private JTextField textField1;
-    private JCheckBox openNewWindowCheckBox = new JCheckBox("Open In a New Window");
+    private final JCheckBox openNewWindowCheckBox = new JCheckBox("Open In a New Window");
     private JCheckBox onGaussCheckBox;
     private JCheckBox onFullMeshCheckBox;
     private JCheckBox onMeshCheckBox;
-    private String[] keysList;
+    private final String[] keysList;
     private JScrollPane scroll;
 
     private ContoursElementResultsSelectionDialog thisDlg;
@@ -283,7 +282,7 @@ public class ContoursElementResultsSelectionDialog extends JFrame{
             }
             this.state.setFracDigits(this.precision.getSelectedIndex());
             this.state.getScaleColorsViewState().setScaleContoursOnOff(true);
-            ((PostpController)(this.intFrame).getView().getController()).width = 2;
+           // ((PostpController)(this.intFrame).getView().getController()).width = 2;
             (intFrame).getView().getController().compose();
             (intFrame).getView().getDrawingArea().repaint();
         }else{
@@ -308,7 +307,7 @@ public class ContoursElementResultsSelectionDialog extends JFrame{
                 this.state.getElementsPlotContoursViewState().setOnMesh(true);
             }
             this.state.getScaleColorsViewState().setScaleContoursOnOff(true);
-            ((PostpController)(this.intFrame).getView().getController()).width = 2;
+           // ((PostpController)(this.intFrame).getView().getController()).width = 2;
             (intFrame).getView().getController().compose();
             (intFrame).getView().getDrawingArea().repaint();
         }
@@ -349,7 +348,7 @@ public class ContoursElementResultsSelectionDialog extends JFrame{
             }
             this.state.setFracDigits(this.precision.getSelectedIndex());
             this.state.getScaleColorsViewState().setScaleContoursOnOff(true);
-            ((PostpController)(this.intFrame).getView().getController()).width = 2;
+           // ((PostpController)(this.intFrame).getView().getController()).width = 2;
             (intFrame).getView().getController().compose();
             (intFrame).getView().getDrawingArea().repaint();
         }else{
@@ -375,7 +374,7 @@ public class ContoursElementResultsSelectionDialog extends JFrame{
             }
             this.state.setFracDigits(this.precision.getSelectedIndex());
             this.state.getScaleColorsViewState().setScaleContoursOnOff(true);
-            ((PostpController)(this.intFrame).getView().getController()).width = 2;
+         //   ((PostpController)(this.intFrame).getView().getController()).width = 2;
             (intFrame).getView().getController().compose();
             (intFrame).getView().getDrawingArea().repaint();
         }

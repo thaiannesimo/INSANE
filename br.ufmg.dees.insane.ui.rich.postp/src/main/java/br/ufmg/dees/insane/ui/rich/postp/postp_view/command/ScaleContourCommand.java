@@ -35,7 +35,7 @@ import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
  */
 public class ScaleContourCommand implements Command{
 	
-	private InternalInterfacePostp parent;
+	private final InternalInterfacePostp parent;
 	
 	/** Creates new GridCommand */
 	public ScaleContourCommand(InternalInterfacePostp parent){
@@ -47,13 +47,13 @@ public class ScaleContourCommand implements Command{
 		if(((PostpViewState)parent.getView().getViewState()).getElementsPlotContoursViewState().isContourOnOff() || ((PostpViewState)parent.getView().getViewState()).getNodalsPlotContoursViewState().isContourOnOff()){
 			if(((PostpViewState)parent.getView().getViewState()).getScaleColorsViewState().isScaleContoursOnOff()){
 				((PostpViewState)parent.getView().getViewState()).getScaleColorsViewState().setScaleContoursOnOff(false);
-				((PostpController)parent.getView().getController()).width = 0;
+				//((PostpController)parent.getView().getController()).width = 0;
 				((PostpController)parent.getView().getController()).fit();
 				// parent.getView().getDrawingArea().setRepainting(false);
 				parent.getView().getDrawingArea().repaint();
 			}else{
 				((PostpViewState)parent.getView().getViewState()).getScaleColorsViewState().setScaleContoursOnOff(true);
-				((PostpController)parent.getView().getController()).width = 2;
+				//((PostpController)parent.getView().getController()).width = 2;
 				((PostpController)parent.getView().getController()).fit();
 				parent.getView().getDrawingArea().setRepainting(true);
 				parent.getView().getDrawingArea().repaint();

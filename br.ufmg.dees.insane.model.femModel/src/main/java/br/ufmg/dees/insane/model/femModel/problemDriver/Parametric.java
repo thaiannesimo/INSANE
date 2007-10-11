@@ -44,8 +44,8 @@ import br.ufmg.dees.insane.model.femModel.load.ParametricLineEquivalentNodalValu
 import br.ufmg.dees.insane.model.femModel.load.ParametricVolumeEquivalentNodalValue;
 import br.ufmg.dees.insane.model.femModel.load.PointLoad;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
-import br.ufmg.dees.insane.shape.Shape;
-import br.ufmg.dees.insane.shape.ShapeC0;
+import br.ufmg.dees.insane.model.femModel.shape.Shape;
+import br.ufmg.dees.insane.model.femModel.shape.ShapeC0;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.IVector;
