@@ -50,21 +50,6 @@ public interface ModalSolution{
 	 * @return the naturalFrequencies
 	 */
 	public IVector getNaturalFrequencies();
-
-	/**
-	 * @param naturalFrequencies the naturalFrequencies to set
-	 */
-	//public void setNaturalFrequencies(IVector naturalFrequencies);
-
-	/**
-	 * @return the naturalVibrationModes
-	 */
-	//public IMatrix getNaturalVibrationModes();
-
-	/**
-	 * @param naturalVibrationModes the naturalVibrationModes to set
-	 */
-	//public void setNaturalVibrationModes(IMatrix naturalVibrationModes);
 	
 	/**
 	 * @return the numberOfModes

@@ -56,7 +56,7 @@ public class AccelerationSuperposition extends ModalSuperposition {
 		
 		//Elastic Body Motion
 		this.duhamel();
-		//The pseudostatic calculation that follows should be removed in the final programm
+		//The pseudostatic calculation that follows should be removed in the final program (Leibnitz)
 		cuu.LUD(L,vec);
 		pseudoStatic.LUDBackSolve(L, endForces, vec);
 		x.set(pseudoStatic);

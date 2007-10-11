@@ -89,34 +89,6 @@ public abstract class ModalSuperposition extends DynamicEquilibriumPath implemen
 	
 	/**The number of integration points.*/
 	protected int numOfIntegrationPoints;
-		
-	/**
-	 * @return the numOfIntegrationPoints
-	 */
-	/*	public int getNumOfIntegrationPoints() {
-		return numOfIntegrationPoints;
-	}
-	 */
-	/**
-	 * @param numOfIntegrationPoints the numOfIntegrationPoints to set
-	 */
-	/*	public void setNumOfIntegrationPoints(int numOfIntegrationPoints) {
-		this.numOfIntegrationPoints = numOfIntegrationPoints;
-	}
-	 */
-	/**
-	 * @return the integrationSteps
-	 */
-	/*	public int getIntegrationSteps() {
-		return integrationSteps;
-	}
-	 */
-	/**
-	 * @param integrationSteps the integrationSteps to set
-	 */
-	/*	public void setIntegrationSteps(int integrationSteps) {
-		this.integrationSteps = integrationSteps;
-	}*/
 
 	/** 
 	 * Solves the static problems of the driver.
@@ -241,11 +213,7 @@ public abstract class ModalSuperposition extends DynamicEquilibriumPath implemen
 			//xi has been already set by persistence
 		} 
 		else if (this.dampingType.equals(DynamicEquilibriumPath.RAYLEIGH_DAMPING)) {
-			buu = new IMatrix(auu);
-			buu.scale(this.rayleighCoefficientA);
-			IMatrix aux = cuu;
-			aux.scale(this.rayleighCoefficientB);
-			buu.add(aux);
+			buu = this.getRayleighDampingMatrix();
 			buu = this.principalDirectionProjector(buu);
 			xi = new IVector(buu.getNumRow());
 			for (int i=0; i<buu.getNumRow(); i++) {

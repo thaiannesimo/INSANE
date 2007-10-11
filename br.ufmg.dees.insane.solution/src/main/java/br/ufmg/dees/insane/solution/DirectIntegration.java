@@ -73,11 +73,7 @@ public class DirectIntegration extends DynamicEquilibriumPath {
 					buu = assembler.getBuu();
 				} 
 				else if (this.dampingType.equals(DynamicEquilibriumPath.RAYLEIGH_DAMPING)) {
-					buu = new IMatrix(auu);
-					buu.scale(this.rayleighCoefficientA);
-					IMatrix aux = cuu;
-					aux.scale(this.rayleighCoefficientB);
-					buu.add(aux);
+					buu = this.getRayleighDampingMatrix();
 				}
 				else {
 					buu = new IMatrix(cuu.getNumRow(), cuu.getNumCol());

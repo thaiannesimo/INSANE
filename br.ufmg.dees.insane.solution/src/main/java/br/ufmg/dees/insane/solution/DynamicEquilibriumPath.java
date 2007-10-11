@@ -186,4 +186,13 @@ public abstract class DynamicEquilibriumPath extends EquilibriumPath {
 		this.dampingType = dampingType;
 	}
 	
+	protected IMatrix getRayleighDampingMatrix() {
+		IMatrix aux = new IMatrix(auu);
+		aux.scale(this.rayleighCoefficientA);
+		IMatrix aux1 = new IMatrix(cuu);
+		aux1.scale(this.rayleighCoefficientB);
+		aux.add(aux1);
+		return aux;
+	}
+	
 }
