@@ -1,29 +1,27 @@
 /*
- * > /*
->  * INSANE - Interactive Structural Analysis Environment
->  *
->  * Copyright (C) 2003-2004
->  * Universidade Federal de Minas Gerais
->  * Escola de Engenharia
->  * Departamento de Engenharia de Estruturas
->  *
->  * Author's email :     insane@dees.ufmg.br
->  * Author's Website :   http://www.dees.ufmg.br/insane
->  *
->  * This program is free software; you can redistribute it and/or
->  * modify it under the terms of the GNU General Public License
->  * as published by the Free Software Foundation; either version 2
->  * of the License, or any later version.
->  *
->  * This program is distributed in the hope that it will be useful,
->  * but WITHOUT ANY WARRANTY; without even the implied warranty of
->  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
->  * GNU General Public License for more details.
->  *
->  * You should have received a copy of the GNU General Public License
->  * along with this program; if not, write to the Free Software
->  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-
-> 1307, USA.
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ *
+ * Author's email :     insane@dees.ufmg.br
+ * Author's Website :   http://www.insane.dees.ufmg.br
+ *
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111- 1307, USA.
  *
  */
 
@@ -37,16 +35,11 @@ import br.ufmg.dees.insane.draw.MarkDraw;
 
 /**
  * A class representing the state of the model.
- * @author   Penna, Samuel & Pitangueira, Roque
- * @see xyplot_view.InternalInterfaceXYPlot
- * @see xyplot_view.DrawingArea
- * @since    april 2005
+ * @author Samuel Penna, Roque Pitangueira, Flavio Fonseca
+ * @since April 2005, last modified October 2007
  */
 public class SequenceViewState implements Serializable {   
 
-	/**
-	 * Comment for <code>serialVersionUID</code>
-	 */  
 	private static final long serialVersionUID = 1L;
 
 	private String label;
@@ -59,7 +52,8 @@ public class SequenceViewState implements Serializable {
 
 	private boolean isMarkOn = true;
 	private boolean isMarkTextOn = false;
-	private byte    markType = MarkDraw.VLINE;
+	private byte    markType = MarkDraw.NONE;
+	private int     markNumber = 10;
 	private byte    markTextPlace = MarkDraw.NORTH;
 	private int     markSize = 10;
 	private int     markTextSize = 0;
@@ -76,18 +70,14 @@ public class SequenceViewState implements Serializable {
 	private float[] dash = {5.0f};
 	private double lineWidth = 1.5f;
 
-//	*************************************************************************************   
 	/**
 	 * The class constructor 
 	 */
 	public SequenceViewState() {
 	}
 
-//	*************************************************************************************    
-
 	/**
 	 * @return  Returns the lineColor.
-	 * @uml.property  name="lineColor"
 	 */
 	public Color getLineColor(){
 		return lineColor;
@@ -95,13 +85,10 @@ public class SequenceViewState implements Serializable {
 
 	/**
 	 * @param lineColor  The lineColor to set.
-	 * @uml.property  name="lineColor"
 	 */
 	public void setLineColor(Color c){
 		this.lineColor = c;
 	}
-
-//	*************************************************************************************    
 
 	public boolean isMarksOn(){
 		return isMarkOn;
@@ -111,11 +98,8 @@ public class SequenceViewState implements Serializable {
 		this.isMarkOn =m;
 	}
 
-//	*************************************************************************************
-
 	/**
 	 * @return
-	 * @uml.property  name="isMarkTextOn"
 	 */
 	public boolean isMarkTextOn(){
 		return isMarkTextOn;
@@ -123,17 +107,13 @@ public class SequenceViewState implements Serializable {
 
 	/**
 	 * @param isMarkTextOn  The isMarkTextOn to set.
-	 * @uml.property  name="isMarkTextOn"
 	 */
 	public void setMarkTextOn(boolean m){
 		this.isMarkTextOn = m;
 	}
 
-//	*************************************************************************************
-
 	/**
 	 * @return  Returns the markType.
-	 * @uml.property  name="markType"
 	 */
 	public byte getMarkType(){
 		return markType;
@@ -141,17 +121,27 @@ public class SequenceViewState implements Serializable {
 
 	/**
 	 * @param markType  The markType to set.
-	 * @uml.property  name="markType"
 	 */
 	public  void setMarkType(byte mt){
 		this.markType = mt;
 	}
-
-//	*************************************************************************************   
+	
+	/**
+	 * @return The markNumber.
+	 */
+	public int getMarkNumber(){
+		return markNumber;
+	}
 
 	/**
+	 * @param markNumber The markNumber to set.
+	 */
+	public  void setMarkNumber(int mn){
+		this.markNumber = mn;
+	}
+	
+	/**
 	 * @return  Returns the markSize.
-	 * @uml.property  name="markSize"
 	 */
 	public int getMarkSize(){
 		return markSize;
@@ -159,16 +149,13 @@ public class SequenceViewState implements Serializable {
 
 	/**
 	 * @param markSize  The markSize to set.
-	 * @uml.property  name="markSize"
 	 */
 	public  void setMarkSize(int ms){
 		this.markSize = ms;
 	}
 
-//	*********************************************************************************   
 	/**
 	 * @return  Returns the markTextPlace.
-	 * @uml.property  name="markTextPlace"
 	 */
 	public byte getMarkTextPlace(){
 		return markTextPlace;
@@ -176,17 +163,13 @@ public class SequenceViewState implements Serializable {
 
 	/**
 	 * @param markTextPlace  The markTextPlace to set.
-	 * @uml.property  name="markTextPlace"
 	 */
 	public  void setMarkTextPlace(byte mtp){
 		this.markTextPlace = mtp;
 	}
 
-//	*********************************************************************************   
-
 	/**
 	 * @return  Returns the markTextSize.
-	 * @uml.property  name="markTextSize"
 	 */
 	public int getMarkTextSize(){
 		return markTextSize;
@@ -194,17 +177,13 @@ public class SequenceViewState implements Serializable {
 
 	/**
 	 * @param markTextSize  The markTextSize to set.
-	 * @uml.property  name="markTextSize"
 	 */
 	public  void setMarkTextSize(int mts){
 		this.markTextSize= mts;
 	}
 
-//	*********************************************************************************   
-
 	/**
 	 * @return  Returns the markTextFont.
-	 * @uml.property  name="markTextFont"
 	 */
 	public String getMarkTextFont(){
 		return markTextFont;
@@ -212,17 +191,13 @@ public class SequenceViewState implements Serializable {
 
 	/**
 	 * @param markTextFont  The markTextFont to set.
-	 * @uml.property  name="markTextFont"
 	 */
 	public  void setMarkTextFont(String mtf){
 		this.markTextFont = mtf;
 	}
 
-//	*********************************************************************************       
-
 	/**
 	 * @return  Returns the markTextStyle.
-	 * @uml.property  name="markTextStyle"
 	 */
 	public byte getMarkTextStyle(){
 		return markTextStyle;
@@ -230,73 +205,68 @@ public class SequenceViewState implements Serializable {
 
 	/**
 	 * @param markTextStyle  The markTextStyle to set.
-	 * @uml.property  name="markTextStyle"
 	 */
 	public  void setMarkTextStyle(byte mts){
 		this.markTextStyle= mts;
 	}
 
-//	*********************************************************************************       
-
 	/**
 	 * @return  Returns the markColor.
-	 * @uml.property  name="markColor"
 	 */
 	public Color getMarkColor() {
 		return markColor;
 	}
 	/**
 	 * @param markColor  The markColor to set.
-	 * @uml.property  name="markColor"
 	 */
 	public void setMarkColor(Color markColor) {
 		this.markColor = markColor;
 	}
+
 	/**
 	 * @return  Returns the titleFontSize.
-	 * @uml.property  name="titleFontSize"
 	 */
 	public int getTitleFontSize() {
 		return titleFontSize;
 	}
+
 	/**
 	 * @param titleFontSize  The titleFontSize to set.
-	 * @uml.property  name="titleFontSize"
 	 */
 	public void setTitleFontSize(int titleFontSize) {
 		this.titleFontSize = titleFontSize;
 	}
+
 	/**
 	 * @return  Returns the titleFont.
-	 * @uml.property  name="titleFont"
 	 */
 	public String getTitleFont() {
 		return titleFont;
 	}
+	
 	/**
 	 * @param titleFont  The titleFont to set.
-	 * @uml.property  name="titleFont"
 	 */
 	public void setTitleFont(String titleFont) {
 		this.titleFont = titleFont;
 	}
+	
 	/**
 	 * @return  Returns the titleStyle.
-	 * @uml.property  name="titleStyle"
 	 */
 	public byte getTitleStyle() {
 		return titleStyle;
 	}
+	
 	/**
 	 * @param titleStyle  The titleStyle to set.
-	 * @uml.property  name="titleStyle"
 	 */
 	public void setTitleStyle(byte titleStyle) {
 		this.titleStyle = titleStyle;
 	}
+	
 	/**
 	 * @return  Returns the lineType.
-	 * @uml.property  name="lineType"
 	 */
 	public byte getLineType() {
 		return lineType;
@@ -304,7 +274,6 @@ public class SequenceViewState implements Serializable {
 
 	/**
 	 * @param lineType  The lineType to set.
-	 * @uml.property  name="lineType"
 	 */
 	public void setLineType(byte n) {
 		this.lineType = n;
@@ -312,11 +281,11 @@ public class SequenceViewState implements Serializable {
 
 	/**
 	 * @return  Returns the dash.
-	 * @uml.property  name="dash"
 	 */
 	public float[] getDash() {
 		return dash;
 	}
+	
 	/**
 	 * @param lineType The lineType to set.
 	 */
@@ -397,30 +366,30 @@ public class SequenceViewState implements Serializable {
 		}
 		}
 	}
+
 	/**
 	 * @return  Returns the lineWidth.
-	 * @uml.property  name="lineWidth"
 	 */
 	public double getLineWidth() {
 		return lineWidth;
 	}
+
 	/**
 	 * @param lineWidth  The lineWidth to set.
-	 * @uml.property  name="lineWidth"
 	 */
 	public void setLineWidth(double lineWidth) {
 		this.lineWidth = lineWidth;
 	}
+
 	/**
 	 * @return  Returns the isLineOn.
-	 * @uml.property  name="isLineOn"
 	 */
 	public boolean isLineOn() {
 		return isLineOn;
 	}
+
 	/**
 	 * @param isLineOn  The isLineOn to set.
-	 * @uml.property  name="isLineOn"
 	 */
 	public void setLineOn(boolean isLineOn) {
 		this.isLineOn = isLineOn;
@@ -429,28 +398,27 @@ public class SequenceViewState implements Serializable {
 
 	/**
 	 * @return  Returns the titleColor.
-	 * @uml.property  name="titleColor"
 	 */
 	public Color getTitleColor() {
 		return titleColor;
 	}
+
 	/**
 	 * @param titleColor  The titleColor to set.
-	 * @uml.property  name="titleColor"
 	 */
 	public void setTitleColor(Color titleColor) {
 		this.titleColor = titleColor;
 	}
+
 	/**
 	 * @return  Returns the jointStyle.
-	 * @uml.property  name="jointStyle"
 	 */
 	public int getJointStyle() {
 		return jointStyle;
 	}
+
 	/**
 	 * @param jointStyle  The jointStyle to set.
-	 * @uml.property  name="jointStyle"
 	 */
 	public void setJointStyle(int jointStyle) {
 		this.jointStyle = jointStyle;
@@ -458,7 +426,6 @@ public class SequenceViewState implements Serializable {
 
 	/**
 	 * @return  Returns the label.
-	 * @uml.property  name="label"
 	 */
 	public String getLabel() {
 		return label;
@@ -466,7 +433,6 @@ public class SequenceViewState implements Serializable {
 
 	/**
 	 * @param label  The label to set.
-	 * @uml.property  name="label"
 	 */
 	public void setLabel(String label) {
 		this.label = label;

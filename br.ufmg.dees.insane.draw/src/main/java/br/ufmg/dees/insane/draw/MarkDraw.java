@@ -49,16 +49,17 @@ public class MarkDraw extends Draw{
     private Color markColor = Color.RED;
     private byte type;
 
-    public static final byte VLINE = 1;
-    public static final byte HLINE = 2;
-    public static final byte PLUS = 3;
-    public static final byte TIMES = 4;
-    public static final byte STAR = 5;
-    public static final byte CIRC = 6;
-    public static final byte SQUARE = 7;
-    public static final byte TRIANGLE = 8;
-    public static final byte DIAMOND = 9;
-    public static final byte POINT = 10;
+    public static final byte VLINE = 0;
+    public static final byte HLINE = 1;
+    public static final byte PLUS = 2;
+    public static final byte TIMES = 3;
+    public static final byte STAR = 4;
+    public static final byte CIRC = 5;
+    public static final byte SQUARE = 6;
+    public static final byte TRIANGLE = 7;
+    public static final byte DIAMOND = 8;
+    public static final byte POINT = 9;
+    public static final byte NONE = 10;
 
     public static final byte NORTH = 1;
     public static final byte SOUTH = 2;
@@ -138,12 +139,7 @@ public class MarkDraw extends Draw{
     public int getLabelSize(){
         return this.labelSize;
     }
-
-    /**
-     * Draws in a given Graphics.
-     * 
-     * @see java.awt.Graphics
-     */
+    
     @Override
     public void draw(Graphics2D g2){
 
@@ -208,6 +204,9 @@ public class MarkDraw extends Draw{
                 g2.drawArc(x - width, y - height, 2 * width, 2 * height, 0, 360);
                 break;
             }
+            case NONE: {
+            	break;
+            }
 
         }
 
@@ -251,12 +250,7 @@ public class MarkDraw extends Draw{
         g2.setStroke(currentStroke);
         g2.setColor(currentColor);
     }
-
-    /**
-     * Returns the draw bounds in device units.
-     * 
-     * @return the draw bounds
-     */
+    
     @Override
     public Rectangle getBounds(){
 
@@ -277,17 +271,15 @@ public class MarkDraw extends Draw{
     }
 
     /**
-     * The method return the labelColor.
-     * 
-     * @return Returns The labelColor.
+     * The method returns the labelColor.
+     * @return The labelColor.
      */
     public Color getLabelColor(){
         return labelColor;
     }
 
     /**
-     * The method set the field labelColor from the parameter labelColor.
-     * 
+     * The method sets the field labelColor from the parameter labelColor.
      * @param labelColor The labelColor to set.
      */
     public void setLabelColor(Color labelColor){
@@ -295,17 +287,15 @@ public class MarkDraw extends Draw{
     }
 
     /**
-     * The method return the markColor.
-     * 
-     * @return Returns The markColor.
+     * The method returns the markColor.
+     * @return The markColor.
      */
     public Color getMarkColor(){
         return markColor;
     }
 
     /**
-     * The method set the field markColor from the parameter markColor.
-     * 
+     * The method sets the field markColor from the parameter markColor.
      * @param markColor The markColor to set.
      */
     public void setMarkColor(Color markColor){

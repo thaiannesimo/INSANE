@@ -473,26 +473,6 @@ public abstract class ModalSuperposition extends DynamicEquilibriumPath implemen
 		jacobianVector = new IVector(dpc.polynomialEvaluation(timeIntegrationVector));
 	}
 
-	/** 
-	 * Sets the time IVector of this Solution.
-	 * @param tes The time at the end of this integration step
-	 * @param dt the delta in time.
-	 */
-	/*	public void updateTimeIntegrationVectors(double tes, double dt) {
-		timeIntegrationVector = new IVector(integrationOrder);
-		jacobianVector = new IVector(integrationOrder);
-
-		IntegrationPoint aux4 = new GaussPoint();
-
-		double a=dt/2;
-		double b=(2*tes+dt)/2;
-
-		for(int i=0; i<integrationOrder; i++) {
-			timeIntegrationVector.setElement(i, a*aux4.getCoord(integrationOrder, i)+b);
-			jacobianVector.setElement(i, a);
-		}	
-	}*/
-
 	/**
 	 * Calculates the number of integration steps of this driver.
 	 */
@@ -501,7 +481,6 @@ public abstract class ModalSuperposition extends DynamicEquilibriumPath implemen
 		if(Math.IEEEremainder(this.numOfIntegrationPoints-1, this.integrationOrder-1)<this.integrationOrder/2)
 			this.numMaxSteps++;
 	}
-
 
 	/**
 	 * Calculates the number of integration steps of this driver.
@@ -545,38 +524,6 @@ public abstract class ModalSuperposition extends DynamicEquilibriumPath implemen
 
 		return aux1;
 	}
-
-	/**
-	 * Returns the jacobian IVector of this Solution.
-	 * @return jacobianVector the of this Solution.
-	 */
-	/*	public IVector getJacobianVector() {
-		return jacobianVector;
-	}*/
-
-	/**
-	 * Returns the integration order of this solution.
-	 * @return integrationOrder of this solution.
-	 */
-	/*	public byte getIntegrationOrder() {
-		return integrationOrder;
-	}*/
-
-	/**
-	 * Returns endF, the force at the end of the integration step.
-	 * @return endF of this solution.
-	 */
-	/*	public IVector getEndForce() {
-		return endF;
-	}*/
-
-	/**
-	 * Sets endF, the force at the end of the integration step.
-	 * @param aux the value to be set for the endF of this integration step.
-	 */
-	/*	public void setEndForce(IVector aux) {
-		endF=aux;
-	}*/
 
 	@Override
 	public IModal getModalSolver() {
