@@ -30,7 +30,7 @@ import java.util.ResourceBundle;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
 
 /** Command which prepares the Interface to select objects.
  *
@@ -40,12 +40,12 @@ import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
  */
 public class SelectObjCommand implements Command {
 	
-    private InternalInterfacePrep intFrame;
+    private InternalInterfaceGeo intFrame;
 	
 // *****************************************************************************
 	
     /** This constructor receives a InternalFrame */
-    public SelectObjCommand(InternalInterfacePrep parent)
+    public SelectObjCommand(InternalInterfaceGeo parent)
     {
         this.intFrame = parent;
     }

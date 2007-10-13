@@ -29,7 +29,7 @@ import java.util.ResourceBundle;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
-import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
 import br.ufmg.dees.insane.ui.rich.geo.view.dialog.WorkPlaneDialog;
 
 /**
@@ -40,12 +40,12 @@ import br.ufmg.dees.insane.ui.rich.geo.view.dialog.WorkPlaneDialog;
  */
 public class SetWorkPlaneCommand implements Command {
 	
-	private InternalInterfacePrep intFrame;
+	private InternalInterfaceGeo intFrame;
 	
 //*****************************************************************************
 	
 	/** Creates new QuadCommand */
-	public SetWorkPlaneCommand(InternalInterfacePrep parent) {
+	public SetWorkPlaneCommand(InternalInterfaceGeo parent) {
 		this.intFrame = parent;
 	}
 	
@@ -77,7 +77,7 @@ public class SetWorkPlaneCommand implements Command {
 					{ msg2 = " YZ - X=  "; break; }
 			}
 			msg3 = "" + da.getFixedCoord();
-			InternalInterfacePrep.getBtnWorkPlane().setText(msg1 + msg2 + msg3);
+			InternalInterfaceGeo.getBtnWorkPlane().setText(msg1 + msg2 + msg3);
 		}
 	}
 	

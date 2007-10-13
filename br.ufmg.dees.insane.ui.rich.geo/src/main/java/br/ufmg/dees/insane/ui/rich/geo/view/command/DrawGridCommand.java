@@ -42,7 +42,7 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMEV;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMVFS;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.geo.controller.GeoPrepController;
-import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
 import br.ufmg.dees.insane.ui.rich.geo.view.dialog.GridGeneratorDialog;
 import br.ufmg.dees.insane.util.IPoint3d;
 
@@ -53,7 +53,7 @@ import br.ufmg.dees.insane.util.IPoint3d;
  */
 public class DrawGridCommand implements Command, Cloneable {
 	
-    private InternalInterfacePrep intFrame;
+    private InternalInterfaceGeo intFrame;
     private InsaneInterface frame;
     private DrawingArea da;
     private GeoPrepController controller;
@@ -69,7 +69,7 @@ public class DrawGridCommand implements Command, Cloneable {
 //  ****************************************************************************
     
     /** The default constructor. */
-    public DrawGridCommand(InternalInterfacePrep parent)
+    public DrawGridCommand(InternalInterfaceGeo parent)
     {
     	this.intFrame = parent;
     }

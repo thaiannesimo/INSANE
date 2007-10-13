@@ -46,7 +46,7 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMF;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMVFS;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.geo.controller.GeoPrepController;
-import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
 import br.ufmg.dees.insane.ui.rich.geo.view.dialog.DrawRectangleDialog;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.auxiliar.FaceTools;
 import br.ufmg.dees.insane.util.IPoint3d;
@@ -59,7 +59,7 @@ import br.ufmg.dees.insane.util.IPoint3d;
  */
 public class AddFaceMouseCommand implements Command, Cloneable {
     
-    private InternalInterfacePrep intFrame;
+    private InternalInterfaceGeo intFrame;
     private InsaneInterface frame;
     private GeoPrepController controller;
     private HalfEdgeDataStructure dataStructure;
@@ -76,7 +76,7 @@ public class AddFaceMouseCommand implements Command, Cloneable {
     /** Constructor method
 	* @param parent The parent of this command.
 	*/
-    public AddFaceMouseCommand(InternalInterfacePrep parent) 
+    public AddFaceMouseCommand(InternalInterfaceGeo parent) 
     {
         this.intFrame = parent;
     	this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());

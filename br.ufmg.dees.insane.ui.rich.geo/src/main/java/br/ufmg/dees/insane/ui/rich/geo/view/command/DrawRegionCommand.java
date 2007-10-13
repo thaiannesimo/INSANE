@@ -49,7 +49,7 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMF;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.geo.controller.GeoPrepController;
-import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
 
 /** This command makes a region (face) with the selected edges.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
@@ -59,7 +59,7 @@ import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
 
 public class DrawRegionCommand implements Command, Cloneable {
 	
-    private InternalInterfacePrep intFrame;
+    private InternalInterfaceGeo intFrame;
     private InsaneInterface frame;
     private GeoPrepController controller;
     private ArrayList<Object> selected;
@@ -75,7 +75,7 @@ public class DrawRegionCommand implements Command, Cloneable {
 //  ****************************************************************************
 	
     /** The defalut Constructor */
-    public DrawRegionCommand(InternalInterfacePrep parent)
+    public DrawRegionCommand(InternalInterfaceGeo parent)
     {
         this.intFrame = parent;   
     } 

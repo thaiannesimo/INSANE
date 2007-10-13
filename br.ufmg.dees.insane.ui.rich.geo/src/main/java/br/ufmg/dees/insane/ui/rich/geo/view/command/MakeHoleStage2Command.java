@@ -47,7 +47,7 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMF;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMFKRH;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.geo.controller.GeoPrepController;
-import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.auxiliar.FaceTools;
 import br.ufmg.dees.insane.util.geometry.Circle;
 
@@ -59,7 +59,7 @@ import br.ufmg.dees.insane.util.geometry.Circle;
  */
 public class MakeHoleStage2Command implements Command, Cloneable {
 	
-    private InternalInterfacePrep intFrame;
+    private InternalInterfaceGeo intFrame;
     private InsaneInterface frame;
     private GeoPrepController controller;
     private ArrayList<Object> selected;
@@ -72,7 +72,7 @@ public class MakeHoleStage2Command implements Command, Cloneable {
 //  ****************************************************************************
 	
     /** The defalut Constructor */
-    public MakeHoleStage2Command(InternalInterfacePrep parent)
+    public MakeHoleStage2Command(InternalInterfaceGeo parent)
     {
         this.intFrame = parent;   
     } 

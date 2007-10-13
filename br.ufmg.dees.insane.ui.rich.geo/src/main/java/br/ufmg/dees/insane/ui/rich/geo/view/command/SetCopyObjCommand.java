@@ -34,7 +34,7 @@ import br.ufmg.dees.insane.commons.command.CancelCommand;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.ui.rich.geo.controller.GeoPrepController;
-import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
 
 /** Sets the mouse clicked to copy object.
  * @author Ferreira Reginaldo & Pitangueira, Roque
@@ -43,7 +43,7 @@ import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
  */
 public class SetCopyObjCommand implements Command {
     
-    private InternalInterfacePrep intFrame;
+    private InternalInterfaceGeo intFrame;
     private InsaneInterface frame;
     private ResourceBundle bundle;
     private GeoPrepController controller;
@@ -51,7 +51,7 @@ public class SetCopyObjCommand implements Command {
 //  ****************************************************************************
 	
     /** This constructor receives an Internal frame */
-    public SetCopyObjCommand(InternalInterfacePrep parent)
+    public SetCopyObjCommand(InternalInterfaceGeo parent)
     {
     	this.intFrame = parent;
     } 

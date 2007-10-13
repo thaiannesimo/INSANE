@@ -31,7 +31,7 @@ import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.Ro
 import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.Transformation;
 import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.Translation;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 
 /**
@@ -39,7 +39,7 @@ import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
  */
 public class SetRotationXCommand implements Command {
     
-    private InternalInterfacePrep intFrame;
+    private InternalInterfaceGeo intFrame;
     private InsaneInterface frame;
     
 //  ****************************************************************************
@@ -47,7 +47,7 @@ public class SetRotationXCommand implements Command {
     /**
      * Sets Rotation in X with 5 units of increment.
      */
-    public SetRotationXCommand(InternalInterfacePrep parent)
+    public SetRotationXCommand(InternalInterfaceGeo parent)
     {
         this.intFrame = parent;
     }

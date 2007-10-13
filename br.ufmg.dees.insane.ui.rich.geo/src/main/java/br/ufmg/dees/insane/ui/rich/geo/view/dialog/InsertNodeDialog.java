@@ -23,7 +23,7 @@ import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
 
 /**
  * This is a dialog to insert vertex.
@@ -73,7 +73,7 @@ public class InsertNodeDialog extends JDialog implements ActionListener {
 	private JRadioButton rdbVStart = null;
 	private JRadioButton rdbVEnd = null;
 	
-	private InternalInterfacePrep intFrame;
+	private InternalInterfaceGeo intFrame;
 	
 	private int vertexReference = 1;
 	
@@ -86,7 +86,7 @@ public class InsertNodeDialog extends JDialog implements ActionListener {
 	 */
 	public InsertNodeDialog(InternalInterface parent)
 	{
-		this.intFrame = (InternalInterfacePrep)parent;
+		this.intFrame = (InternalInterfaceGeo)parent;
 		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 		initialize();
 		txtfDistance.requestFocus();

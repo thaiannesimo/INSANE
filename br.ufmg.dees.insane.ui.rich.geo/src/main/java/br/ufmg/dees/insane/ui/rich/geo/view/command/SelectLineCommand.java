@@ -42,7 +42,7 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.ui.rich.geo.controller.GeoPrepController;
-import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
 import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 import br.ufmg.dees.insane.util.IPoint3d;
@@ -54,7 +54,7 @@ import br.ufmg.dees.insane.util.IPoint3d;
  */
 public class SelectLineCommand implements Command {
     
-    private InternalInterfacePrep intFrame;
+    private InternalInterfaceGeo intFrame;
     private InsaneInterface frame;
     private GeoPrepController controller;
     private DrawingArea da;
@@ -68,7 +68,7 @@ public class SelectLineCommand implements Command {
 //  *****************************************************************************
     
     /** This constructor receives an internal frame. */
-    public SelectLineCommand(InternalInterfacePrep parent)
+    public SelectLineCommand(InternalInterfaceGeo parent)
     {
         this.intFrame = parent;
     	this.frame = (InsaneInterface)intFrame.getOwner();

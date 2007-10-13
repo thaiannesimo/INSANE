@@ -30,7 +30,7 @@ import java.util.ResourceBundle;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.ui.rich.geo.controller.GeoPrepController;
-import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
 
 /**
  * @author Fereira, Reginaldo & Pitangueira, Roque
@@ -39,12 +39,12 @@ import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
  */
 public class SelectAllEdgesCommand implements Command {
 	
-    private InternalInterfacePrep intFrame;
+    private InternalInterfaceGeo intFrame;
     
 //  ****************************************************************************
    
     /** This constructor receives an internal frame. */
-    public SelectAllEdgesCommand(InternalInterfacePrep parent)
+    public SelectAllEdgesCommand(InternalInterfaceGeo parent)
     {
         this.intFrame = parent;
     }

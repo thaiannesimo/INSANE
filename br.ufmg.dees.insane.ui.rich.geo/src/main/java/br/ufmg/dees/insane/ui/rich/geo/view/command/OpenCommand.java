@@ -40,7 +40,7 @@ import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.ModelList;
-import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
 
 /**
  * This class is an implementation of the interface Command.
@@ -54,7 +54,7 @@ import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
  */
 public class OpenCommand implements Command {
     
-    private InternalInterfacePrep intFrame;
+    private InternalInterfaceGeo intFrame;
     private InsaneInterface frame;
     private JFileChooser fileChooser = new JFileChooser();
     private ExtensionFileFilter filter = new ExtensionFileFilter("geo", "INSANE-PREP Files");
@@ -69,7 +69,7 @@ public class OpenCommand implements Command {
      *
      * @param parent The JFrame parent.
      */
-    public OpenCommand(InternalInterfacePrep parent)
+    public OpenCommand(InternalInterfaceGeo parent)
     {
         this.intFrame = parent;
     }
@@ -142,7 +142,7 @@ public class OpenCommand implements Command {
     		if (modelIsOpen == false)
     		{
     			model_to_open.setName(fileChooser.getSelectedFile().getName().replaceAll(".geo",""));
-    			InternalInterfacePrep newIntFrame = new InternalInterfacePrep();
+    			InternalInterfaceGeo newIntFrame = new InternalInterfaceGeo();
     			newIntFrame.validate();
     			newIntFrame.setModel(model_to_open);
     			newIntFrame.setName("v1");

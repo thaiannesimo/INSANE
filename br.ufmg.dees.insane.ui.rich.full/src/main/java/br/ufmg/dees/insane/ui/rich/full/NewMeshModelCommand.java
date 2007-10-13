@@ -42,7 +42,7 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.MeshPrepModel;
 import br.ufmg.dees.insane.model.prep.ModelList;
-import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.Arc;
@@ -61,7 +61,7 @@ import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 
 public class NewMeshModelCommand implements Command {
 
-	private InternalInterfacePrep intFrame;
+	private InternalInterfaceGeo intFrame;
 	private InsaneInterface frame;
 	private MeshPrepModel meshModel;
 
@@ -78,7 +78,7 @@ public class NewMeshModelCommand implements Command {
 	 */
 	public void execute()
 	{		
-		this.intFrame = (InternalInterfacePrep)this.frame.getDesktop().getSelectedFrame();
+		this.intFrame = (InternalInterfaceGeo)this.frame.getDesktop().getSelectedFrame();
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
 		
 		frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_MESH);
@@ -90,6 +90,7 @@ public class NewMeshModelCommand implements Command {
 		meshModel.setIsModified(false);
 		int n_mdl = ModelList.meshModelList.size() + 1;
 		meshModel.setName(geoModel.getName() + "@M" + n_mdl);
+		meshModel.setPath(geoModel.getPath());
 
 
 		// makes the Intenal Interface Mesh

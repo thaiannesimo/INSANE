@@ -30,7 +30,7 @@ import java.util.ResourceBundle;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
 
 /** Command which prepares the Interface to receive data to add lines.
  *
@@ -40,13 +40,13 @@ import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
  */
 public class DistanceCommand implements Command {
     
-    private InternalInterfacePrep intFrame;
+    private InternalInterfaceGeo intFrame;
     private InsaneInterface frame;
 	
 //  ****************************************************************************
 	
     /** This constructor receives a desktop */
-    public DistanceCommand(InternalInterfacePrep parent)
+    public DistanceCommand(InternalInterfaceGeo parent)
     {
     	this.intFrame = parent;   
     } 

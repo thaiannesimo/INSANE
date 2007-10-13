@@ -39,7 +39,7 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.geo.controller.GeoPrepController;
-import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 
 /** This command turns to true the state of visibility of the selected elements.
@@ -49,7 +49,7 @@ import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
  */
 public class HideSelectedCommand implements Command {
 	
-    private InternalInterfacePrep intFrame;
+    private InternalInterfaceGeo intFrame;
     private InsaneInterface frame;
     private DrawingArea da;
     private GeoPrepController controller;
@@ -61,7 +61,7 @@ public class HideSelectedCommand implements Command {
 // *****************************************************************************
 
     /** This constructor receives an internal frame. */
-    public HideSelectedCommand(InternalInterfacePrep parent)
+    public HideSelectedCommand(InternalInterfaceGeo parent)
     {
     	this.intFrame = parent;
     }

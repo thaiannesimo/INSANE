@@ -31,7 +31,7 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.ui.rich.geo.controller.GeoPrepController;
-import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 
 /** This command turns to true the state of visibility of all faces, edges and vertex.
@@ -42,7 +42,7 @@ import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
  */
 public class ShowAllCommand implements Command {
 	
-    private InternalInterfacePrep intFrame;
+    private InternalInterfaceGeo intFrame;
     private InsaneInterface frame;
     private DrawingArea da;
     private GeoPrepController controller;
@@ -50,7 +50,7 @@ public class ShowAllCommand implements Command {
 // *****************************************************************************
     
     /** This constructor receives an internal frame. */
-    public ShowAllCommand(InternalInterfacePrep parent)
+    public ShowAllCommand(InternalInterfaceGeo parent)
     {
     	this.intFrame = parent;
     }

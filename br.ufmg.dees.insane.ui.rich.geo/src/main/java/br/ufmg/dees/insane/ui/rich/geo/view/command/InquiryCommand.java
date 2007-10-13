@@ -41,7 +41,7 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.geo.controller.GeoPrepController;
-import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
 import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
 
 /** This command is used to inquiry the selected elements.
@@ -51,7 +51,7 @@ import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
  */
 public class InquiryCommand implements Command {
 	
-    private InternalInterfacePrep intFrame;
+    private InternalInterfaceGeo intFrame;
     private GeoPrepController controller;
     private HalfEdgeDataStructure dataStructure;
     private ResourceBundle bundle;
@@ -59,7 +59,7 @@ public class InquiryCommand implements Command {
 //  ****************************************************************************
 	
     /** This constructor receives a desktop and the current internal frame*/
-    public InquiryCommand(InternalInterfacePrep parent)
+    public InquiryCommand(InternalInterfaceGeo parent)
     {
         this.intFrame = parent;     
     } 

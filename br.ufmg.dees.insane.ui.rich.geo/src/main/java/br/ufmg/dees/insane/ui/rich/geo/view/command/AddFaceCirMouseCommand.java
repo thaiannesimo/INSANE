@@ -46,7 +46,7 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMVFS;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.geo.controller.GeoPrepController;
-import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
 import br.ufmg.dees.insane.ui.rich.geo.view.dialog.DrawCircleDialog;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.Circle;
@@ -60,7 +60,7 @@ import br.ufmg.dees.insane.util.geometry.Curve;
  */
 public class AddFaceCirMouseCommand implements Command, Cloneable {
     
-	private InternalInterfacePrep intFrame;
+	private InternalInterfaceGeo intFrame;
 	private InsaneInterface frame;
 	private GeoPrepController controller;
 	private DrawingArea da;
@@ -78,7 +78,7 @@ public class AddFaceCirMouseCommand implements Command, Cloneable {
 //*****************************************************************************
 	
 	/** Constructor method. */
-	public AddFaceCirMouseCommand(InternalInterfacePrep parent) 
+	public AddFaceCirMouseCommand(InternalInterfaceGeo parent) 
 	{
 		this.intFrame = parent;
 		this.frame = (InsaneInterface)intFrame.getOwner();

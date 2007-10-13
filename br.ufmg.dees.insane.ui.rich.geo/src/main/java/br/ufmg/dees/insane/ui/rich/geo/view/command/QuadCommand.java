@@ -27,7 +27,7 @@ package br.ufmg.dees.insane.ui.rich.geo.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
-import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
 
 /**
  * the Quadratic Curve command.
@@ -38,12 +38,12 @@ import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
  */
 public class QuadCommand implements Command {
 	
-	private InternalInterfacePrep intFrame;
+	private InternalInterfaceGeo intFrame;
 	
 //*****************************************************************************
 	
 	/** Creates new QuadCommand */
-	public QuadCommand(InternalInterfacePrep parent) {
+	public QuadCommand(InternalInterfaceGeo parent) {
 		this.intFrame = parent;
 	}
 	

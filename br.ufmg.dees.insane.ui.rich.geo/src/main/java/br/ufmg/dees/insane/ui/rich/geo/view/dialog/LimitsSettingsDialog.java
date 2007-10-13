@@ -25,7 +25,7 @@ import javax.swing.JTextField;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 
 /**
@@ -338,7 +338,7 @@ public class LimitsSettingsDialog extends JDialog implements ActionListener{
 			{
 				intF = (InternalInterface)desktopViews[i];
 				
-				if (intF instanceof InternalInterfacePrep)
+				if (intF instanceof InternalInterfaceGeo)
 				{
 					intF.getView().getViewState().setLimitsInitial(limits);
 					intF.getView().getViewState().setLimits(limits);
@@ -369,7 +369,7 @@ public class LimitsSettingsDialog extends JDialog implements ActionListener{
 		{
 			intF = (InternalInterface)desktopViews[i];
 			
-			if (intF instanceof InternalInterfacePrep)
+			if (intF instanceof InternalInterfaceGeo)
 			{
 				((PrepViewState)intF.getView().getViewState()).gridColor = btn_GridColor.getBackground();
 				intF.getView().getDrawingArea().setGridColor(btn_GridColor.getBackground());

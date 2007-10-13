@@ -40,7 +40,7 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMVFS;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.geo.controller.GeoPrepController;
-import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
 
 /** This command removes an element from the model.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
@@ -49,7 +49,7 @@ import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
  */
 public class DeleteCommand implements Command, Cloneable {
     
-    private InternalInterfacePrep intFrame;
+    private InternalInterfaceGeo intFrame;
     private InsaneInterface frame;
     private GeoPrepController controller;
     private ArrayList<ArrayList<Object>> objectsRemoved;
@@ -58,7 +58,7 @@ public class DeleteCommand implements Command, Cloneable {
 //  ****************************************************************************
 	
     /** Creates new DeleteCommand */
-    public DeleteCommand(InternalInterfacePrep parent)
+    public DeleteCommand(InternalInterfaceGeo parent)
     {
         this.intFrame = parent;
     	

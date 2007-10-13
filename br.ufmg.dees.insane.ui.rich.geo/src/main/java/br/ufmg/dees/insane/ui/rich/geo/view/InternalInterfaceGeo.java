@@ -125,7 +125,7 @@ import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
  * @since october 2006
  * @version 01/08/2007
  */
-public class InternalInterfacePrep extends InsaneInternalInterface {
+public class InternalInterfaceGeo extends InsaneInternalInterface {
 	
 	private static final long serialVersionUID = 1L;
 	private Locale currentLocale;
@@ -483,7 +483,7 @@ public class InternalInterfacePrep extends InsaneInternalInterface {
 	 * The constructor method. <br>
 	 * Calls the setInitialInterface() method throwing an exception.
 	 */
-	public InternalInterfacePrep() {
+	public InternalInterfaceGeo() {
 	    try {
 	    	init();
 	    } catch (Exception e) {

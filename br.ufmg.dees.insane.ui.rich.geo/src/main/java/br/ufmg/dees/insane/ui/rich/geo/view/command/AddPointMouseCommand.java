@@ -35,7 +35,7 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMVFS;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.geo.controller.GeoPrepController;
-import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
 
 /**
  * A command to add points using the mouse to enter its coords.
@@ -45,7 +45,7 @@ import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
  */
 public class AddPointMouseCommand implements Command, Cloneable {
     
-    private InternalInterfacePrep intFrame;
+    private InternalInterfaceGeo intFrame;
     private GeoPrepController controller;
     private DrawingArea da;
     private HalfEdgeDataStructure dataStructure;
@@ -54,7 +54,7 @@ public class AddPointMouseCommand implements Command, Cloneable {
 //*****************************************************************************
 	
     /** Constructor method. */
-    public AddPointMouseCommand(InternalInterfacePrep parent) {
+    public AddPointMouseCommand(InternalInterfaceGeo parent) {
         this.intFrame = parent;
         this.controller = (GeoPrepController)this.intFrame.getView().getController();
         this.da = this.intFrame.getView().getDrawingArea();

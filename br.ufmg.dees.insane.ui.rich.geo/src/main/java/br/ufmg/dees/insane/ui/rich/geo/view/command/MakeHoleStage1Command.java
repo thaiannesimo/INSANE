@@ -40,7 +40,7 @@ import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.ui.rich.geo.controller.GeoPrepController;
-import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 
 /**
@@ -51,7 +51,7 @@ import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
  */
 public class MakeHoleStage1Command implements Command, Cloneable {
     
-    private InternalInterfacePrep intFrame;
+    private InternalInterfaceGeo intFrame;
     private GeoPrepController controller;
     private DrawingArea da;
     private Face face1;
@@ -60,7 +60,7 @@ public class MakeHoleStage1Command implements Command, Cloneable {
 //  *****************************************************************************
     
     /** This constructor receives an internal frame. */
-    public MakeHoleStage1Command(InternalInterfacePrep parent)
+    public MakeHoleStage1Command(InternalInterfaceGeo parent)
     {
         this.intFrame = parent;
     }

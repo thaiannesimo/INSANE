@@ -31,22 +31,21 @@ import java.util.ResourceBundle;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
-import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
+import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
 
 /** Command which prepares the Interface to select only vertex / nodes.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 13/09/2007
- * @version 13/09/2007
+ * @version 10/10/2007
  */
 public class SetSelectVertexCommand implements Command {
 	
-    private InternalInterfacePrep intFrame;
+    private InternalInterfaceGeo intFrame;
 	
 // *****************************************************************************
 	
     /** This constructor receives a InternalFrame */
-    public SetSelectVertexCommand(InternalInterfacePrep parent)
+    public SetSelectVertexCommand(InternalInterfaceGeo parent)
     {
         this.intFrame = parent;
     }
@@ -61,11 +60,12 @@ public class SetSelectVertexCommand implements Command {
     	((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdSelect_msg20") +
     			                    "   " + bundle.getString("cmdSelect_msg0"));
     
-        ((PrepViewState)intFrame.getView().getViewState()).setElementsSelectable(false);
-    	((PrepViewState)intFrame.getView().getViewState()).getVertexVisualizable().setSelectable(true);
-    	InternalInterfacePrep.getBtnSelectVertex().setBackground(new Color(204,255,204));
-    	InternalInterfacePrep.getBtnSelectEdge().setBackground(Color.LIGHT_GRAY);
-    	InternalInterfacePrep.getBtnSelectFace().setBackground(Color.LIGHT_GRAY);
+    	intFrame.getView().getViewState().getFaceVisualizable().setSelectable(false);
+        intFrame.getView().getViewState().getEdgeVisualizable().setSelectable(false);
+    	intFrame.getView().getViewState().getVertexVisualizable().setSelectable(true);
+    	InternalInterfaceGeo.getBtnSelectVertex().setBackground(new Color(204,255,204));
+    	InternalInterfaceGeo.getBtnSelectEdge().setBackground(Color.LIGHT_GRAY);
+    	InternalInterfaceGeo.getBtnSelectFace().setBackground(Color.LIGHT_GRAY);
     	
     	intFrame.getView().getDrawingArea().removeAllCommands();
     	intFrame.getView().getDrawingArea().setClickedCommand(new SelectObjsCommand(intFrame));

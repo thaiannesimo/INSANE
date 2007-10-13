@@ -44,7 +44,7 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Loop;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMFKRH;
 import br.ufmg.dees.insane.ui.rich.geo.controller.GeoPrepController;
-import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 
 /**
@@ -54,7 +54,7 @@ import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
  */
 public class RemoveHoleCommand implements Command, Cloneable {
     
-    private InternalInterfacePrep intFrame;
+    private InternalInterfaceGeo intFrame;
     private InsaneInterface frame;
     private GeoPrepController controller;
     private DrawingArea da;
@@ -65,7 +65,7 @@ public class RemoveHoleCommand implements Command, Cloneable {
 //  *****************************************************************************
     
     /** This constructor receives an internal frame. */
-    public RemoveHoleCommand(InternalInterfacePrep parent)
+    public RemoveHoleCommand(InternalInterfaceGeo parent)
     {
         this.intFrame = parent;
     }

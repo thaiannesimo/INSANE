@@ -85,7 +85,6 @@ public class CloseCommand implements Command {
     /** Closes the Model. */
     private void closeModel(MeshPrepModel model)
     {
-
     	if (model.isModified() == true)
     	{
     		int value = 10;

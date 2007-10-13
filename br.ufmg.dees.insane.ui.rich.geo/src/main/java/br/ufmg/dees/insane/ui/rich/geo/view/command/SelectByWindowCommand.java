@@ -50,7 +50,7 @@ import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.LineDraw;
 import br.ufmg.dees.insane.draw.QuadCurveDraw;
 import br.ufmg.dees.insane.ui.rich.geo.controller.GeoPrepController;
-import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 
 /**
@@ -60,7 +60,7 @@ import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
  */
 public class SelectByWindowCommand implements Command {
     
-    private InternalInterfacePrep intFrame;
+    private InternalInterfaceGeo intFrame;
     private InsaneInterface frame;
     private GeoPrepController controller;
     private DrawingArea da;
@@ -80,7 +80,7 @@ public class SelectByWindowCommand implements Command {
 //  *****************************************************************************
     
     /** This constructor receives an internal frame. */
-    public SelectByWindowCommand(InternalInterfacePrep parent)
+    public SelectByWindowCommand(InternalInterfaceGeo parent)
     {
         this.intFrame = parent;
     	this.frame = (InsaneInterface)intFrame.getOwner();

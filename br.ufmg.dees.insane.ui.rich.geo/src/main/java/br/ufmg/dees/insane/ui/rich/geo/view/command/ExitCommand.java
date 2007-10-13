@@ -33,7 +33,7 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.ModelList;
-import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
 
 /**
  * This class is a implementation of the interface Command.
@@ -47,7 +47,7 @@ import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
  */
 public class ExitCommand implements Command {
 	
-    private InternalInterfacePrep intFrame;
+    private InternalInterfaceGeo intFrame;
     private InsaneInterface frame;
     
 //*****************************************************************************
@@ -58,7 +58,7 @@ public class ExitCommand implements Command {
      * @see gui.command.AAAcommand#execute()
      * @param parent The JFrame parent.
      */
-    public ExitCommand(InternalInterfacePrep parent)
+    public ExitCommand(InternalInterfaceGeo parent)
     {
         this.intFrame = parent;
     }

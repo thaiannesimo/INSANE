@@ -56,6 +56,7 @@ public class SaveOnExitCommand  implements Command {
     private ExtensionFileFilter filter = new ExtensionFileFilter("geo", "INSANE-PREP Files");
 	private boolean validFile;
 	private PrepModel model;
+	private File modelFile;
 	
 //*****************************************************************************
 	
@@ -114,9 +115,10 @@ public class SaveOnExitCommand  implements Command {
     				{
     					s = s + ".geo";
     					File file = fileChooser.getSelectedFile();
-    							
-    					//Changing the file in case of no good extensions
-    					fileChooser.setSelectedFile(new File(file.getParent() + File.separator + s));
+    					file.mkdir();
+    					
+    					modelFile = new File(file.getPath() + File.separator + s);
+    					fileChooser.setSelectedFile(modelFile);  
     				}
 
     						
@@ -137,13 +139,11 @@ public class SaveOnExitCommand  implements Command {
     		else return;
     	    }// end while
     		
-			// Informs the model that its file exists
+
 			model.setHasFile(true);
-			// Informs the model that its file exists
 			model.setIsModified(false);
-			// Sets the model's path
-			model.setPath(fileChooser.getSelectedFile().getPath());
-			//Saves the file
+    		model.setPath(modelFile.getPath());
+
     		this.save();
     		
 		}// if has file

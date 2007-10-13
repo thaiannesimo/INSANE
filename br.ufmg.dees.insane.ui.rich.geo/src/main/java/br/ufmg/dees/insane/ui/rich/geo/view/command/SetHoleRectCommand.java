@@ -35,7 +35,7 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.ui.rich.geo.controller.GeoPrepController;
-import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
 
 /**
  * This command sets the mouse�s click to make a hole in face.
@@ -45,12 +45,12 @@ import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
  */
 public class SetHoleRectCommand implements Command {
 	
-	private InternalInterfacePrep intFrame;
+	private InternalInterfaceGeo intFrame;
 	
 //*****************************************************************************
 	
 	/** Creates new QuadCommand */
-	public SetHoleRectCommand(InternalInterfacePrep parent) {
+	public SetHoleRectCommand(InternalInterfaceGeo parent) {
 		this.intFrame = parent;
 	}
 	

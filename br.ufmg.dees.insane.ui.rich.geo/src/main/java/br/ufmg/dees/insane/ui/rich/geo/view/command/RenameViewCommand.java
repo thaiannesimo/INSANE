@@ -29,7 +29,7 @@ import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
 
 /** The redraw command.
  *
@@ -39,13 +39,13 @@ import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
  */
 public class RenameViewCommand implements Command {
 	
-	private InternalInterfacePrep intFrame;
+	private InternalInterfaceGeo intFrame;
     private InsaneInterface frame;
     
 //*****************************************************************************
 	
     /** Constructor method */
-    public RenameViewCommand(InternalInterfacePrep parent) 
+    public RenameViewCommand(InternalInterfaceGeo parent) 
     {
     	this.intFrame = parent;
     }

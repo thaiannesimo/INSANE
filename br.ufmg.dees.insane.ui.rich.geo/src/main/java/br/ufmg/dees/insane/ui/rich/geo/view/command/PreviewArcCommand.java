@@ -34,7 +34,7 @@ import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
-import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
 import br.ufmg.dees.insane.util.IVector;
 
 /** This command genarates a previous shape of an arc.
@@ -44,7 +44,7 @@ import br.ufmg.dees.insane.util.IVector;
  */
 public class PreviewArcCommand implements Command {
     
-    private InternalInterfacePrep intFrame;
+    private InternalInterfaceGeo intFrame;
     private DrawingArea da;
     private Point center, start, endTemp, aux;
     private double angStart, angArc;
@@ -56,7 +56,7 @@ public class PreviewArcCommand implements Command {
      * Creates new PreviewArcCommand and gets the
      * DrawingArea from parent.
      */
-    public PreviewArcCommand(InternalInterfacePrep parent) {
+    public PreviewArcCommand(InternalInterfaceGeo parent) {
         this.intFrame = parent;
         this.da = this.intFrame.getView().getDrawingArea();
     }

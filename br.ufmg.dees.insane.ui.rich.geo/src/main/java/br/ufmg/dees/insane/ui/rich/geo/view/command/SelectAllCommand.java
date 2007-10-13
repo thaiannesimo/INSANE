@@ -29,7 +29,7 @@ import java.util.ResourceBundle;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
 
 
 /**
@@ -38,12 +38,12 @@ import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
  */
 public class SelectAllCommand implements Command {
 	
-    private InternalInterfacePrep intFrame;
+    private InternalInterfaceGeo intFrame;
     
 //*****************************************************************************
 	
     /** Creates new SelectAllCommand */
-    public SelectAllCommand(InternalInterfacePrep parent) {
+    public SelectAllCommand(InternalInterfaceGeo parent) {
         this.intFrame = parent;
     }
     

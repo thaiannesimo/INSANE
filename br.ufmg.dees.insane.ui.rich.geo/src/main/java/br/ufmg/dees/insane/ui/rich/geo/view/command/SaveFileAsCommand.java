@@ -41,7 +41,7 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.PrepModel;
-import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
 
 /**
  * This class is a implementation of the interface Command.
@@ -56,12 +56,13 @@ import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
  */
 public class SaveFileAsCommand implements Command {
     
-	private InternalInterfacePrep intFrame;
+	private InternalInterfaceGeo intFrame;
 	private JFileChooser fileChooser = new JFileChooser();
     private ExtensionFileFilter filter = new ExtensionFileFilter("geo", "INSANE-PREP Files");
 	private boolean validFile;
 	private GeoPrepModel model;
 	private ResourceBundle bundle;
+	private File modelFile;
     
 //*****************************************************************************
 	
@@ -71,7 +72,7 @@ public class SaveFileAsCommand implements Command {
      *
      * @param parent The JFrame parent.
      */
-    public SaveFileAsCommand(InternalInterfacePrep parent) {
+    public SaveFileAsCommand(InternalInterfaceGeo parent) {
         this.intFrame = parent;
         fileChooser.setFileFilter(filter);
     }
@@ -86,12 +87,14 @@ public class SaveFileAsCommand implements Command {
      */
     public void execute()
     {
+    	bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", ((InsaneInterface)intFrame.getOwner()).getLocale());
     	model = intFrame.getModel();
 
     	validFile = false;
     	while (!validFile)
     	{
-    		fileChooser.setCurrentDirectory(new File(model.getPath()));
+			File f = new File(model.getName() + "-1");
+			fileChooser.setSelectedFile(f);
     		fileChooser.setDialogTitle("Save as");
 
     		int retVal = fileChooser.showSaveDialog(intFrame);
@@ -117,9 +120,10 @@ public class SaveFileAsCommand implements Command {
     			{
     				s = s + ".geo";
     				File file = fileChooser.getSelectedFile();
-
-    				//Changing the file in case of no good extensions
-    				fileChooser.setSelectedFile(new File(file.getParent() + File.separator + s));
+					file.mkdir();
+					
+					modelFile = new File(file.getPath() + File.separator + s);
+					fileChooser.setSelectedFile(modelFile); 
     			}
 
     			//Checks if the file exists
@@ -141,7 +145,7 @@ public class SaveFileAsCommand implements Command {
     		}
     		else return;
     	}// while
-
+    	
     	model.setName(fileChooser.getSelectedFile().getName().replaceAll(".isn",""));
 
     	// Informs the model that its file exists
@@ -151,9 +155,9 @@ public class SaveFileAsCommand implements Command {
     	model.setIsModified(false);
 
     	// Sets the model's path
-    	model.setPath(fileChooser.getSelectedFile().getPath());
+		model.setPath(modelFile.getParent());
 
-    	save();	
+    	save();
     }
     
 //*****************************************************************************
@@ -195,12 +199,12 @@ public class SaveFileAsCommand implements Command {
         {
         	view = ((InternalInterface)desktopViews[i]);
         	
-			if (view instanceof InternalInterfacePrep)
+			if (view instanceof InternalInterfaceGeo)
 			{ 
-				PrepModel mdl = ((InternalInterfacePrep)view).getModel();
+				PrepModel mdl = ((InternalInterfaceGeo)view).getModel();
 	        	if (mdl.equals(model) == true)
 	        	{ 
-	        		view.setTitle(bundle.getString("gIntFrameGeo") 
+    		    	view.setTitle(bundle.getString("gIntFrameGeo") 
 	        			+ model.getName() + " - " + view.getName());
 	        	}
 			}

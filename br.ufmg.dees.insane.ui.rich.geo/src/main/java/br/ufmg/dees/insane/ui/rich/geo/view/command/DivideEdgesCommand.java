@@ -49,7 +49,7 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMF;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMVFS;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.geo.controller.GeoPrepController;
-import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
 import br.ufmg.dees.insane.ui.rich.geo.view.dialog.DivideFrameDialog;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.Arc;
@@ -65,7 +65,7 @@ import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
  */
 public class DivideEdgesCommand implements Command, Cloneable {
 	
-    private InternalInterfacePrep intFrame;
+    private InternalInterfaceGeo intFrame;
     private InsaneInterface frame;
     private GeoPrepController controller;
     private ArrayList<Object> selected = new ArrayList<Object>();
@@ -81,7 +81,7 @@ public class DivideEdgesCommand implements Command, Cloneable {
 //  ****************************************************************************
 	
     /** This command divide a frame at n parts. */
-    public DivideEdgesCommand(InternalInterfacePrep parent)
+    public DivideEdgesCommand(InternalInterfaceGeo parent)
     {
         this.intFrame = parent;   
     }

@@ -51,7 +51,7 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMVFS;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.geo.controller.GeoPrepController;
-import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
 import br.ufmg.dees.insane.ui.rich.geo.view.dialog.MirrorDialog;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.auxiliar.FaceTools;
@@ -70,7 +70,7 @@ import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
  */
 public class MirrorCommand implements Command, Cloneable {
     
-    private InternalInterfacePrep intFrame;
+    private InternalInterfaceGeo intFrame;
     private InsaneInterface frame;
     private GeoPrepController controller;
     private DrawingArea da;
@@ -86,7 +86,7 @@ public class MirrorCommand implements Command, Cloneable {
 //  *****************************************************************************
     
     /** This constructor receives an internal frame. */
-    public MirrorCommand(InternalInterfacePrep parent)
+    public MirrorCommand(InternalInterfaceGeo parent)
     {
         this.intFrame = parent;
     }

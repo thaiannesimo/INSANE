@@ -37,7 +37,7 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.ModelList;
-import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
 
 /**
  * This class is a implementation of the interface Command.
@@ -51,7 +51,7 @@ import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
  */
 public class CloseCommand implements Command {
     
-    private InternalInterfacePrep intFrame;
+    private InternalInterfaceGeo intFrame;
     private InsaneInterface frame;
 	
 //*****************************************************************************
@@ -62,7 +62,7 @@ public class CloseCommand implements Command {
      * @see gui.command.AAAcommand#execute()
      * @param parent The JInternalFrame parent.
      */
-    public CloseCommand(InternalInterfacePrep parent) {
+    public CloseCommand(InternalInterfaceGeo parent) {
         this.intFrame = parent;
     }
 	
@@ -106,9 +106,9 @@ public class CloseCommand implements Command {
     	{
     		view = (InternalInterface)desktopViews[k];
 
-    		if (view instanceof InternalInterfacePrep)
+    		if (view instanceof InternalInterfaceGeo)
     		{
-    			if ( ((InternalInterfacePrep)view).getModel().equals(model) == true)
+    			if ( ((InternalInterfaceGeo)view).getModel().equals(model) == true)
     				frame.getDesktop().remove(view);
     		}
     	}

@@ -36,9 +36,13 @@ import java.awt.Container;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.GridLayout;
+import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.beans.PropertyVetoException;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.ObjectOutputStream;
 import java.util.ArrayList;
 import java.util.ResourceBundle;
 
@@ -46,6 +50,7 @@ import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JDialog;
+import javax.swing.JFileChooser;
 import javax.swing.JFrame;
 import javax.swing.JInternalFrame;
 import javax.swing.JList;
@@ -60,12 +65,13 @@ import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.commons.command.TileViewCommand;
 import br.ufmg.dees.insane.commons.view.CmdButton;
+import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.ModelList;
 import br.ufmg.dees.insane.model.prep.PrepModel;
-import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
 import br.ufmg.dees.insane.ui.rich.geo.view.command.SaveOnExitCommand;
 
 /**
@@ -96,6 +102,7 @@ public final class GeoModelListDialog extends JDialog implements ActionListener{
 	private JInternalFrame desktopViews[];
     private ResourceBundle bundle;
     private Container container;
+    private JFileChooser fileChooser;
     
 //  ****************************************************************************
 	
@@ -235,7 +242,7 @@ public final class GeoModelListDialog extends JDialog implements ActionListener{
         // -------------------------------------------------------------------		
     	Dimension dimButtons = new Dimension(120,25);
     	
-        btn_Close = new CmdButton(bundle.getString("btnCancel"));
+        btn_Close = new CmdButton(bundle.getString("btnClose"));
         this.setDimensionComponent(btn_Close, dimButtons);
         btn_Close.addActionListener(this);
         
@@ -274,9 +281,9 @@ public final class GeoModelListDialog extends JDialog implements ActionListener{
     			
     			PrepModel model = null;
     			
-    			if (view instanceof InternalInterfacePrep)
+    			if (view instanceof InternalInterfaceGeo)
     			{ 
-    				model = ((InternalInterfacePrep)view).getModel(); 
+    				model = ((InternalInterfaceGeo)view).getModel(); 
     		    	if (mdl_vn.equalsIgnoreCase(view.getName()) == true)
     		    	{
     		    		frame.getDesktop().remove(view);
@@ -337,29 +344,44 @@ public final class GeoModelListDialog extends JDialog implements ActionListener{
     /** Method called from the button AddModel. */
     private void newModel()
     {	
-		// Input the model and view name;
-		ModelNameDialog dlg = new ModelNameDialog(frame);
 
-		if (dlg.getOptionButton() == 0)
+		fileChooser = new JFileChooser();
+		fileChooser.setSelectedFile(new File(bundle.getString("dlgModelName_msg1")));
+		fileChooser.setFileFilter(new ExtensionFileFilter("geo", "INSANE-PREP Files"));
+		fileChooser.setDialogTitle(bundle.getString("dlgModelName_msg0"));
+		fileChooser.setApproveButtonText(bundle.getString("btnOk"));
+		
+		int optionButton = fileChooser.showDialog(frame, null);
+
+		if (optionButton == JFileChooser.APPROVE_OPTION)
 		{
-			GeoPrepModel mdl = new GeoPrepModel();
-			mdl.setName(dlg.getModelName());
+			String modelName = fileChooser.getSelectedFile().getName();
+			
+			// Creating the model
+			GeoPrepModel geoModel = new GeoPrepModel();
+			geoModel.setName(modelName);
+			
+			ModelList.geoModelList.add(geoModel);
 
-			// makes the Intenal Frame
-			InternalInterfacePrep newIntFrame = new InternalInterfacePrep();
-			newIntFrame.setModel(mdl);
-	    	newIntFrame.setTitle(bundle.getString("gIntFrameGeo") + dlg.getModelName() + " - v1");
-	    	newIntFrame.setName("v1");
-			
-			mdl.addObserver(newIntFrame);
+			// Making the Internal Frame.
+			InternalInterfaceGeo newIntFrame = new InternalInterfaceGeo();
+			newIntFrame.setModel(geoModel);
+			newIntFrame.setTitle(bundle.getString("gIntFrameGeo") + geoModel.getName() + " - v1");
+			newIntFrame.setName("v1");
+			geoModel.addObserver(newIntFrame);
 			frame.addInternalFrame(newIntFrame);
-			ModelList.geoModelList.add(mdl);
 			
+			// Saving the model.
+			this.saveNewModel(geoModel);
+
+			// Opening a dialog to set the limits.
+			this.setVisible(false);
+			new LimitsSettingsDialog(newIntFrame);
+
     		updateModelNames();
     		updateModelViewsNames();
     		panelModelList.setListData(modelNames);
     		panelModelList.repaint();
-			frame.getStatusBar().addText(bundle.getString("cmdNew_msg1") + dlg.getModelName() + bundle.getString("cmdNew_msg2"));
 		}
 		else
 		{
@@ -381,7 +403,7 @@ public final class GeoModelListDialog extends JDialog implements ActionListener{
     		if (view_name != null)
     		{
 
-    			InternalInterfacePrep intFrame = new InternalInterfacePrep();
+    			InternalInterfaceGeo intFrame = new InternalInterfaceGeo();
     			intFrame.setModel(current);
     			intFrame.setTitle(bundle.getString("gIntFrameGeo") + current.getName() + " - " + view_name);
     			intFrame.setName(view_name);
@@ -466,9 +488,9 @@ public final class GeoModelListDialog extends JDialog implements ActionListener{
         {
         	view = ((InternalInterface)desktopViews[k]);
         	
-			if (view instanceof InternalInterfacePrep)
+			if (view instanceof InternalInterfaceGeo)
 			{
-				if ( ((InternalInterfacePrep)view).getModel().equals(current) == true)
+				if ( ((InternalInterfaceGeo)view).getModel().equals(current) == true)
 				{
 					modelViewsName[j] = view.getName();
 					j++;
@@ -515,9 +537,9 @@ public final class GeoModelListDialog extends JDialog implements ActionListener{
     	{
     		view = (InternalInterface)desktopViews[k];
 
-    		if (view instanceof InternalInterfacePrep)
+    		if (view instanceof InternalInterfaceGeo)
     		{
-    			if ( ((InternalInterfacePrep)view).getModel().equals(model) == true)
+    			if ( ((InternalInterfaceGeo)view).getModel().equals(model) == true)
     				frame.getDesktop().remove(view);
     		}
     	}
@@ -551,7 +573,53 @@ public final class GeoModelListDialog extends JDialog implements ActionListener{
     			frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_NONE);
     		}
     	}
-    }        
+    }     
+    
+//	****************************************************************************
+	
+	private void saveNewModel(GeoPrepModel model)
+	{
+		File modelFile;
+		String fileName = model.getName();
+		
+		//Getting the file extension
+		String ext = new String();
+		int i = fileName.lastIndexOf('.');
+		if (i > 0 && i < fileName.length() - 1)
+		{
+			ext = fileName.substring(i+1).toLowerCase();
+		}
+
+		//Comparing the extension
+		if (!ext.equals("geo"))
+		{
+			fileName = fileName + ".geo";
+			File file = fileChooser.getSelectedFile();
+			file.mkdir(); 
+
+			modelFile = new File(file.getPath() + File.separator + fileName);
+			fileChooser.setSelectedFile(modelFile);    					
+		}
+		
+		model.setHasFile(true);
+		model.setIsModified(false);
+		model.setPath(fileChooser.getSelectedFile().getPath());
+		
+    	try
+    	{
+    		FileOutputStream serialStream = new FileOutputStream(fileChooser.getSelectedFile());
+    		ObjectOutputStream stream = new ObjectOutputStream(serialStream);
+    		stream.writeObject(model);
+    		serialStream.flush();
+    		frame.getStatusBar().addText("The model was saved at:  " + model.getPath());
+    	}
+    	catch (Exception exc)
+    	{
+    		Toolkit.getDefaultToolkit().beep();
+    		JOptionPane.showMessageDialog(frame, "Couldn't save file!", "Error Message", JOptionPane.ERROR_MESSAGE);
+    		frame.getStatusBar().addText("Error: the model wasn't save!");
+    	}
+	}    
 	
 //  ****************************************************************************
 }

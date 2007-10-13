@@ -40,7 +40,7 @@ import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.ModelList;
-import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
 
 /**
  * This class is an implementation of the interface Command.
@@ -131,7 +131,7 @@ public class OpenGeometryCommand implements Command {
     		if (modelIsOpen == false)
     		{
     			model_to_open.setName(fileChooser.getSelectedFile().getName().replaceAll(".geo",""));
-    			InternalInterfacePrep newIntFrame = new InternalInterfacePrep();
+    			InternalInterfaceGeo newIntFrame = new InternalInterfaceGeo();
     			newIntFrame.validate();
     			newIntFrame.setModel(model_to_open);
     			newIntFrame.setName("v1");

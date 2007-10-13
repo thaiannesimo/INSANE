@@ -42,7 +42,7 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMEV;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.geo.controller.GeoPrepController;
-import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
 
 /** This command break a frame at a especified node.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
@@ -51,7 +51,7 @@ import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
  */
 public class BreakAtCommand implements Command, Cloneable {
 	
-    private InternalInterfacePrep intFrame;
+    private InternalInterfaceGeo intFrame;
     private InsaneInterface frame;
     private GeoPrepController controller;
     private ArrayList<Object> selected = new ArrayList<Object>();
@@ -63,7 +63,7 @@ public class BreakAtCommand implements Command, Cloneable {
 //  ****************************************************************************
 	
     /** The constructor. */
-    public BreakAtCommand(InternalInterfacePrep parent)
+    public BreakAtCommand(InternalInterfaceGeo parent)
     {
         this.intFrame = parent;   
     } 

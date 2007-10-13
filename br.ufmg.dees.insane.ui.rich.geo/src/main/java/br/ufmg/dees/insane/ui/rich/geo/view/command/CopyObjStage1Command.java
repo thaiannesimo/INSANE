@@ -48,7 +48,7 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMF;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMVFS;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.geo.controller.GeoPrepController;
-import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.auxiliar.FaceTools;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.Arc;
@@ -64,7 +64,7 @@ import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
  */
 public class CopyObjStage1Command implements Command, Cloneable {
 	
-    private InternalInterfacePrep intFrame;
+    private InternalInterfaceGeo intFrame;
     private InsaneInterface frame;
     private GeoPrepController controller;
     private HalfEdgeDataStructure dataStructure;
@@ -80,7 +80,7 @@ public class CopyObjStage1Command implements Command, Cloneable {
 //  ****************************************************************************
 	
     /** The default constructor */
-    public CopyObjStage1Command(InternalInterfacePrep parent)
+    public CopyObjStage1Command(InternalInterfaceGeo parent)
     {
         this.intFrame = parent; 
     	this.frame = (InsaneInterface)intFrame.getOwner();

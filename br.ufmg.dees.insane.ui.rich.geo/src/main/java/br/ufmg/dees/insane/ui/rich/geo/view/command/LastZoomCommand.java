@@ -31,7 +31,7 @@ package br.ufmg.dees.insane.ui.rich.geo.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
 
 /**
  *
@@ -39,12 +39,12 @@ import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
  */
 public class LastZoomCommand implements Command {
     
-    private InternalInterfacePrep intFrame;
+    private InternalInterfaceGeo intFrame;
 	
 //  ****************************************************************************
 	
     /** Creates new LastZoomCommand */
-    public LastZoomCommand(InternalInterfacePrep parent)
+    public LastZoomCommand(InternalInterfaceGeo parent)
     {
         this.intFrame = parent;
     }

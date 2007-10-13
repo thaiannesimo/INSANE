@@ -34,7 +34,7 @@ import javax.swing.JOptionPane;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
-import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
 
 /**
  * @author Ferreira Reginaldo & Pitangueira, Roque
@@ -43,7 +43,7 @@ import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
  */
 public class PreviewCircleCommand implements Command {
     
-    private InternalInterfacePrep intFrame;
+    private InternalInterfaceGeo intFrame;
     private DrawingArea da;
     private Point cen, fin;
  
@@ -57,7 +57,7 @@ public class PreviewCircleCommand implements Command {
      * @param   parent The parent JInternalFrame
      * @see   InsaneInternalInterface#getDrawing
      */
-    public PreviewCircleCommand(InternalInterfacePrep parent) {
+    public PreviewCircleCommand(InternalInterfaceGeo parent) {
         this.intFrame = parent;
         this.da = this.intFrame.getView().getDrawingArea();
     }

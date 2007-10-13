@@ -33,7 +33,7 @@ import java.util.ResourceBundle;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
 
 /** Sets the mouse to select objects by window.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
@@ -42,7 +42,7 @@ import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
  */
 public class SetSelectByWindowCommand implements Command {
     
-    private InternalInterfacePrep intFrame;
+    private InternalInterfaceGeo intFrame;
     private SelectByWindowCommand ClickCmd;
     
 //  *****************************************************************************
@@ -51,7 +51,7 @@ public class SetSelectByWindowCommand implements Command {
     public SetSelectByWindowCommand() {}
     
     /** This constructor receives an internal frame. */
-    public SetSelectByWindowCommand(InternalInterfacePrep parent)
+    public SetSelectByWindowCommand(InternalInterfaceGeo parent)
     {
         this.intFrame = parent;
     }

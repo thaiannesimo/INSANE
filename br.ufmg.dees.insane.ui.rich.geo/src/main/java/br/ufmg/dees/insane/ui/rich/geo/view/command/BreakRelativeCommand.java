@@ -49,7 +49,7 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMVFS;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.geo.controller.GeoPrepController;
-import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
 import br.ufmg.dees.insane.ui.rich.geo.view.dialog.BreakAtDialog;
 import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.auxiliar.FaceTools;
@@ -62,7 +62,7 @@ import br.ufmg.dees.insane.util.IPoint3d;
  */
 public class BreakRelativeCommand implements Command, Cloneable {
 	
-    private InternalInterfacePrep intFrame;
+    private InternalInterfaceGeo intFrame;
     private InsaneInterface frame;
     private GeoPrepController controller;
     private ArrayList<Object> selected = new ArrayList<Object>();
@@ -75,7 +75,7 @@ public class BreakRelativeCommand implements Command, Cloneable {
 //  ****************************************************************************
 	
     /** The constructor. */
-    public BreakRelativeCommand(InternalInterfacePrep parent)
+    public BreakRelativeCommand(InternalInterfaceGeo parent)
     {
         this.intFrame = parent;   
     } 

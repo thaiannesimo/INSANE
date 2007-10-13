@@ -31,7 +31,7 @@ import br.ufmg.dees.insane.commons.command.CancelCommand;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
 
 /** Command which prepares the Interface to receive data to add arcs.
  *
@@ -41,13 +41,13 @@ import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
  */
 public class DrawArcCommand implements Command {
     
-    private InternalInterfacePrep intFrame;
+    private InternalInterfaceGeo intFrame;
     private InsaneInterface frame;
 	
 //  ****************************************************************************
 
     /** This constructor receives a desktop and the current internal frame*/
-    public DrawArcCommand(InternalInterfacePrep parent)
+    public DrawArcCommand(InternalInterfaceGeo parent)
     {
         this.intFrame = parent;
     }    

@@ -31,7 +31,7 @@ import br.ufmg.dees.insane.commons.command.CascadeViewCommand;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.TileViewCommand;
 import br.ufmg.dees.insane.model.prep.GeoPrepModel;
-import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
 
 /** This class makes a new view to the current model.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
@@ -40,13 +40,13 @@ import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
  */
 public class NewViewCommand implements Command {
     
-    private InternalInterfacePrep intFrame;
+    private InternalInterfaceGeo intFrame;
 	
 //*****************************************************************************
 	
     /** Creates new NewViewCommand */
 
-    public NewViewCommand(InternalInterfacePrep parent)
+    public NewViewCommand(InternalInterfaceGeo parent)
     {
         this.intFrame = parent;
     }
@@ -68,7 +68,7 @@ public class NewViewCommand implements Command {
  	    String view_name = "v" + (nViews+1);
  	   
  	    // Makes a new view for the current model
-    	InternalInterfacePrep newIntFrame = new InternalInterfacePrep();
+    	InternalInterfaceGeo newIntFrame = new InternalInterfaceGeo();
     	newIntFrame.setModel(mdl_atual);
     	newIntFrame.setTitle(bundle.getString("gIntFrameGeo") + mdl_name + " - " + view_name);
     	newIntFrame.setName(view_name);

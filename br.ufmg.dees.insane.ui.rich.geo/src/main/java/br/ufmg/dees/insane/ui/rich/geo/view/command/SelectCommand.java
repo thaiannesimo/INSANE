@@ -40,7 +40,7 @@ import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.Interface;
 import br.ufmg.dees.insane.ui.rich.geo.controller.GeoPrepController;
-import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
 
 /**
  * This class ia an implementation of Command interface.
@@ -62,7 +62,7 @@ import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
  */
 public class SelectCommand implements Command {
     
-    private InternalInterfacePrep intFrame;
+    private InternalInterfaceGeo intFrame;
     private InsaneInterface frame;
     private GeoPrepController controller;
     
@@ -75,7 +75,7 @@ public class SelectCommand implements Command {
      * @param   parent The parent JFrame
      * @see    Interface#getDrawing
      */
-    public SelectCommand(InternalInterfacePrep parent)
+    public SelectCommand(InternalInterfaceGeo parent)
     {
         this.intFrame = parent;
     }

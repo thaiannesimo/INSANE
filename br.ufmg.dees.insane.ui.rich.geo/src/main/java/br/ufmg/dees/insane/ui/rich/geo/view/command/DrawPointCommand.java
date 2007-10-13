@@ -31,7 +31,7 @@ import br.ufmg.dees.insane.commons.command.CancelCommand;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
 import br.ufmg.dees.insane.ui.rich.geo.view.dialog.NodeDialog;
 
 /** Command which prepares the Interface to receive data to add points.
@@ -42,7 +42,7 @@ import br.ufmg.dees.insane.ui.rich.geo.view.dialog.NodeDialog;
  */
 public class DrawPointCommand implements Command {
 	
-    private InternalInterfacePrep intFrame;
+    private InternalInterfaceGeo intFrame;
 	
 // *****************************************************************************
 	
@@ -51,7 +51,7 @@ public class DrawPointCommand implements Command {
     
     
     /** This constructor receives a desktop and the current internal frame. */
-    public DrawPointCommand(InternalInterfacePrep parent)
+    public DrawPointCommand(InternalInterfaceGeo parent)
     {
         this.intFrame = parent;
     }    

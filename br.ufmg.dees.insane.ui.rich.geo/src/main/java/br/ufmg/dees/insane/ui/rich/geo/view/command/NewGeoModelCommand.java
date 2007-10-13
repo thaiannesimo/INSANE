@@ -25,26 +25,35 @@
  */
 package br.ufmg.dees.insane.ui.rich.geo.view.command;
 
+import java.awt.Toolkit;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.ObjectOutputStream;
 import java.util.ResourceBundle;
 
+import javax.swing.JFileChooser;
+import javax.swing.JOptionPane;
+
 import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.ModelList;
-import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
 import br.ufmg.dees.insane.ui.rich.geo.view.dialog.GeoModelListDialog;
-import br.ufmg.dees.insane.ui.rich.geo.view.dialog.ModelNameDialog;
+import br.ufmg.dees.insane.ui.rich.geo.view.dialog.LimitsSettingsDialog;
 
 /**
  * The class creates a new geometric model.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since october 2006
- * @version 04/08/2007
+ * @version 12/10/2007
  */
 
 public class NewGeoModelCommand implements Command {
 
 	private InsaneInterface frame;
+	private JFileChooser fileChooser;
 
 //	*****************************************************************************
 	/**
@@ -66,25 +75,36 @@ public class NewGeoModelCommand implements Command {
 		
 		if (ModelList.geoModelList.size() == 0)
 		{
-			// Input the model and view name;
-			ModelNameDialog dlg = new ModelNameDialog(frame);
+			fileChooser = new JFileChooser();
+			fileChooser.setSelectedFile(new File(bundle.getString("dlgModelName_msg1")));
+			fileChooser.setFileFilter(new ExtensionFileFilter("geo", "INSANE-PREP Files"));
+			fileChooser.setDialogTitle(bundle.getString("dlgModelName_msg0"));
+			fileChooser.setApproveButtonText(bundle.getString("btnOk"));
 
-			if (dlg.getOptionButton() == 0)
+			int optionButton = fileChooser.showDialog(frame, null);
+
+			if (optionButton == JFileChooser.APPROVE_OPTION)
 			{
-				GeoPrepModel mdl = new GeoPrepModel();
-				mdl.setName(dlg.getModelName());
+				String modelName = fileChooser.getSelectedFile().getName();
 
-				// makes the Intenal Frame
-				InternalInterfacePrep newIntFrame = new InternalInterfacePrep();
-				newIntFrame.setModel(mdl);
-				newIntFrame.setTitle(bundle.getString("gIntFrameGeo") + dlg.getModelName() + " - v1");
+				// Creating the model
+				GeoPrepModel geoModel = new GeoPrepModel();
+				geoModel.setName(modelName);
+				ModelList.geoModelList.add(geoModel);
+
+				// Making the Internal Frame.
+				InternalInterfaceGeo newIntFrame = new InternalInterfaceGeo();
+				newIntFrame.setModel(geoModel);
+				newIntFrame.setTitle(bundle.getString("gIntFrameGeo") + geoModel.getName() + " - v1");
 				newIntFrame.setName("v1");
-
-				mdl.addObserver(newIntFrame);
+				geoModel.addObserver(newIntFrame);
 				frame.addInternalFrame(newIntFrame);
-				ModelList.geoModelList.add(mdl);
-				ModelList.geoModelList.add(mdl);
-				frame.getStatusBar().addText(bundle.getString("cmdNew_msg1") + dlg.getModelName() + bundle.getString("cmdNew_msg2"));
+				
+				// Saving the model.
+				this.saveNewModel(geoModel);
+
+				// Opening a dialog to set the limits.
+				new LimitsSettingsDialog(newIntFrame);
 			}
 			else
 			{
@@ -96,7 +116,52 @@ public class NewGeoModelCommand implements Command {
 			GeoModelListDialog dlg = new GeoModelListDialog(frame);
 			dlg.setVisible(true);
 		}
+	}
+	
+//	****************************************************************************
+	
+	private void saveNewModel(GeoPrepModel model)
+	{
+		File modelFile;
+		String fileName = model.getName();
+		
+		//Getting the file extension
+		String ext = new String();
+		int i = fileName.lastIndexOf('.');
+		if (i > 0 && i < fileName.length() - 1)
+		{
+			ext = fileName.substring(i+1).toLowerCase();
+		}
 
+		//Comparing the extension
+		if (!ext.equals("geo"))
+		{
+			fileName = fileName + ".geo";
+			File file = fileChooser.getSelectedFile();
+			file.mkdir(); 
+
+			modelFile = new File(file.getPath() + File.separator + fileName);
+			fileChooser.setSelectedFile(modelFile);    					
+		}
+		
+		model.setHasFile(true);
+		model.setIsModified(false);
+		model.setPath(fileChooser.getSelectedFile().getPath());
+		
+    	try
+    	{
+    		FileOutputStream serialStream = new FileOutputStream(fileChooser.getSelectedFile());
+    		ObjectOutputStream stream = new ObjectOutputStream(serialStream);
+    		stream.writeObject(model);
+    		serialStream.flush();
+    		frame.getStatusBar().addText("The model was saved at:  " + model.getPath());
+    	}
+    	catch (Exception exc)
+    	{
+    		Toolkit.getDefaultToolkit().beep();
+    		JOptionPane.showMessageDialog(frame, "Couldn't save file!", "Error Message", JOptionPane.ERROR_MESSAGE);
+    		frame.getStatusBar().addText("Error: the model wasn't save!");
+    	}
 	}
 
 //	****************************************************************************

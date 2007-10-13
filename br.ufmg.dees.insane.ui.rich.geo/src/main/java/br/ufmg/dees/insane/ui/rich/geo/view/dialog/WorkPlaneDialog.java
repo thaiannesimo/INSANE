@@ -30,7 +30,7 @@ import javax.swing.JTextField;
 
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
 
 /**
  * A dialog to SetWorkPlane Commnad  <br>
@@ -51,7 +51,7 @@ public class WorkPlaneDialog extends JDialog implements ActionListener{
     private int option_Button = CANCEL_OPTION;
     private Container container;
     private InsaneInterface frame;
-    private InternalInterfacePrep intFrame;
+    private InternalInterfaceGeo intFrame;
     private ResourceBundle bundle;
     private JRadioButton rdbPlaneXY, rdbPlaneXZ, rdbPlaneYZ;
     private JCheckBox chk_Delete;
@@ -70,7 +70,7 @@ public class WorkPlaneDialog extends JDialog implements ActionListener{
         super(owner, null, true);
         
         this.frame = (InsaneInterface)owner;
-        this.intFrame = (InternalInterfacePrep)frame.getActiveInternalFrame();
+        this.intFrame = (InternalInterfaceGeo)frame.getActiveInternalFrame();
         this.da = intFrame.getView().getDrawingArea();
         this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
         this.setTitle(bundle.getString("dlgWorkPlane_msg1"));

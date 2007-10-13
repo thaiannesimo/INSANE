@@ -30,21 +30,20 @@ import java.util.ResourceBundle;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
-import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
+import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
 
 /** This command calls the controller to unselect all elements.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
- * @version 14/09/2007
+ * @version 10/10/2007
  */
 public class SelectClearCommand implements Command {
 	
-    private InternalInterfacePrep intFrame;
+    private InternalInterfaceGeo intFrame;
     
 //*****************************************************************************
 	
     /** This constructor receives an internal frame. */
-    public SelectClearCommand(InternalInterfacePrep parent) {
+    public SelectClearCommand(InternalInterfaceGeo parent) {
         this.intFrame = parent;
     }
     
@@ -61,10 +60,12 @@ public class SelectClearCommand implements Command {
     	intFrame.getView().getController().unSelectAll();
     	intFrame.getView().getDrawingArea().repaint();
     	
-        ((PrepViewState)intFrame.getView().getViewState()).setElementsSelectable(true);
-	   	InternalInterfacePrep.getBtnSelectVertex().setBackground(new Color(238,238,238));
-		InternalInterfacePrep.getBtnSelectEdge().setBackground(new Color(238,238,238));
-		InternalInterfacePrep.getBtnSelectFace().setBackground(new Color(238,238,238));
+    	intFrame.getView().getViewState().getFaceVisualizable().setSelectable(true);
+        intFrame.getView().getViewState().getEdgeVisualizable().setSelectable(true);
+    	intFrame.getView().getViewState().getVertexVisualizable().setSelectable(true);
+	   	InternalInterfaceGeo.getBtnSelectVertex().setBackground(new Color(238,238,238));
+		InternalInterfaceGeo.getBtnSelectEdge().setBackground(new Color(238,238,238));
+		InternalInterfaceGeo.getBtnSelectFace().setBackground(new Color(238,238,238));
     }
 	
 //*****************************************************************************

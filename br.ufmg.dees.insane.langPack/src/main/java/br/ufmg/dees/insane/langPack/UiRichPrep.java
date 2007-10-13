@@ -296,11 +296,12 @@ public class UiRichPrep extends ListResourceBundle {
 		{"aboutTitle", "About INSANE"},
 		
 		// Dialog Model Name
-		{"dlgModelName_msg0", "New  Model"},
+		{"dlgModelName_msg0", "New folder and new geometric model"},
 		{"dlgModelName_msg1", "Model "},
-		{"dlgModelName_msg2", "Name:"},
+		{"dlgModelName_msg2", "Name"},
 		{"dlgModelName_msg3", "Already exist a model with this name."},
 		{"dlgModelName_msg4", "Mesh "},
+		{"dlgModelName_msg5", "Unnamed"},
 
 		
 		// Mirror Dialog
@@ -394,7 +395,7 @@ public class UiRichPrep extends ListResourceBundle {
 		
 		// LimitsSetting Dialog
 		{"dlgLimDialog_msg0", "Drawing Area"},
-		{"dlgLimDialog_msg1", "Limits dimension"},
+		{"dlgLimDialog_msg1", "Limits of the drawing"},
 		{"dlgLimDialog_msg2", "X start"},
 		{"dlgLimDialog_msg3", "Y start"},
 		{"dlgLimDialog_msg4", "Width"},
@@ -540,6 +541,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgCrossSec_msg6", "Remove the section:  "},
 		{"dlgCrossSec_msg7", "New section"},
 		{"dlgCrossSec_msg8", "Already exist a section with this name."},
+		{"dlgCrossSec_msg9", "Mode"},
 		
 		
 		// Material Dialog
@@ -555,6 +557,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgMaterial_msg9", "Name"},
 		{"dlgMaterial_msg10", "Already exist a material with this name."},
 		{"dlgMaterial_msg11", "This field needs a real number."},
+		{"dlgMaterial_msg12", "Not defined yet."},
 
 		
 //------------------------------------------------------------------------------

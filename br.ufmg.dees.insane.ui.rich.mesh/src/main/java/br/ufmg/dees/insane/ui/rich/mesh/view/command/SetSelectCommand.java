@@ -32,12 +32,11 @@ import java.util.ResourceBundle;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
-import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 
 /** Command which prepares the Interface to select objects.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since december 2006
- * @version 31/07/2007
+ * @version 10/10/2007
  */
 public class SetSelectCommand implements Command {
 	
@@ -61,7 +60,9 @@ public class SetSelectCommand implements Command {
     	((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdSelect_msg13") +
     			                    "   " + bundle.getString("cmdSelect_msg0"));
 
-       ((PrepViewState)intFrame.getView().getViewState()).setElementsSelectable(true);
+    	intFrame.getView().getViewState().getFaceVisualizable().setSelectable(true);
+        intFrame.getView().getViewState().getEdgeVisualizable().setSelectable(true);
+    	intFrame.getView().getViewState().getVertexVisualizable().setSelectable(true);
 	   	InternalInterfaceMesh.getBtnSelectVertex().setBackground(new Color(238,238,238));
 		InternalInterfaceMesh.getBtnSelectEdge().setBackground(new Color(238,238,238));
 		InternalInterfaceMesh.getBtnSelectFace().setBackground(new Color(238,238,238));

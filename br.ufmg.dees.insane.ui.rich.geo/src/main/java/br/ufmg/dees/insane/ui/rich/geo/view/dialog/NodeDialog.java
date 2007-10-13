@@ -17,7 +17,7 @@ import javax.swing.JTextField;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
 import br.ufmg.dees.insane.ui.rich.geo.view.command.AddPointDialogCommand;
 import br.ufmg.dees.insane.util.IPoint3d;
 
@@ -34,12 +34,12 @@ public class NodeDialog extends JDialog implements ActionListener {
     private JButton btn_add, btn_Close;
     private Container container;
     private double x,y,z;
-    private InternalInterfacePrep intFrame;
+    private InternalInterfaceGeo intFrame;
 
 //	****************************************************************************  	
     public NodeDialog(InternalInterface parent)
 	{
-    	this.intFrame = (InternalInterfacePrep)parent;
+    	this.intFrame = (InternalInterfaceGeo)parent;
     	
     	// labels 
         lbl_lastP     = new JLabel("Last (. , . , .)");

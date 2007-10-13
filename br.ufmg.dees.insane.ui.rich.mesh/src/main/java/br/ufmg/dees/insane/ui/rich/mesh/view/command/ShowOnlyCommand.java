@@ -32,6 +32,9 @@ import java.util.ListIterator;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.model.femModel.FemModel;
+import br.ufmg.dees.insane.model.femModel.element.Element;
+import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
@@ -45,7 +48,7 @@ import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
  *
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 16/03/2007
- * @version 11/09/2007
+ * @version 10/10/2007
  */
 public class ShowOnlyCommand implements Command {
 	
@@ -55,10 +58,11 @@ public class ShowOnlyCommand implements Command {
     private MeshPrepController controller;
     private HalfEdgeDataStructure dataStructure;
     private ArrayList<Object> selected;
+    private LinkedList<HalfEdge> halfEdgesList;
+    private ArrayList<Node> nodeList;
     private ArrayList<Vertex> vertexList;
     private ArrayList<Edge> edgeList;
-    private LinkedList<HalfEdge> halfEdgesList;
-   
+    
 // *****************************************************************************
     
     /** This constructor receives an internal frame. */
@@ -72,14 +76,11 @@ public class ShowOnlyCommand implements Command {
 	/** The execute method. */
     public void execute()
     {
-    	Object obj;
-    	Face face;
-    	Edge edge;
-    	Vertex v;
         selected = new ArrayList<Object>();
-        vertexList = new ArrayList<Vertex>();
-        edgeList = new ArrayList<Edge>();
         halfEdgesList = new LinkedList<HalfEdge>();
+        vertexList = new ArrayList<Vertex>();
+        nodeList = new ArrayList<Node>();
+        edgeList = new ArrayList<Edge>();
     	
     	this.frame = (InsaneInterface)intFrame.getOwner();
     	this.controller = (MeshPrepController)this.intFrame.getView().getController();
@@ -93,80 +94,69 @@ public class ShowOnlyCommand implements Command {
         	
         	for (int i=0; i<selected.size(); i++)
         	{
-        		obj = selected.get(i);
+        		Object obj = selected.get(i);
         		
         		if (obj instanceof Face)
         		{
-        			face = (Face)obj;
+        			Face face = (Face)obj;
         			((PrepViewState)this.intFrame.getView().getViewState()).getFaceVisualizable().getInvisibleList().remove(face);
         			LinkedList<HalfEdge> halfEdgesFace = new LinkedList<HalfEdge>(dataStructure.getHalfEdgesFace(face));
         			for (int j=0; j<halfEdgesFace.size(); j++)
         			{
         				halfEdgesList.add(halfEdgesFace.get(j));
         			}
+        			this.edgeFilter();
         		}
         		
         		if (obj instanceof Edge)
         		{
-        			edge = (Edge)obj;
-        			((PrepViewState)this.intFrame.getView().getViewState()).getEdgeVisualizable().getInvisibleList().remove(edge);
-        			this.vertexFilter(edge);
+        			((PrepViewState)this.intFrame.getView().getViewState()).getEdgeVisualizable().getInvisibleList().remove(obj);
+        			this.vertexFilter((Edge)obj);
         		}
         		
-        		if (obj instanceof Vertex)
+        		if (obj instanceof Element)
         		{
-        			v = (Vertex)obj;
-        			((PrepViewState)this.intFrame.getView().getViewState()).getVertexVisualizable().getInvisibleList().remove(v);
+        			((PrepViewState)this.intFrame.getView().getViewState()).getEdgeVisualizable().getInvisibleList().remove(obj);
+        			this.nodeFilter((Element)obj);
         		}
+        		
+        		if ((obj instanceof Vertex) || (obj instanceof Node))
+        		{
+        			((PrepViewState)this.intFrame.getView().getViewState()).getVertexVisualizable().getInvisibleList().remove(obj);
+        		}
+      
         	}// end for i
         	
-        	
         	//------------------------------------------------------------------
-        	// Show the edges of all faces selected.
-        	this.edgeFilter();
-        	
-        	for (int k=0; k<edgeList.size(); k++)
+        	for (int j=0; j<edgeList.size(); j++)
         	{
-        		edge = edgeList.get(k);
+        		Edge edge = edgeList.get(j);
         		((PrepViewState)this.intFrame.getView().getViewState()).getEdgeVisualizable().getInvisibleList().remove(edge);
         	}
         	
-        	
-        	//------------------------------------------------------------------
-        	// Show the vertex of all edges selected.
-        	for (int l=0; l<vertexList.size(); l++)
+        	for (int k=0; k<nodeList.size(); k++)
         	{
-        		v = vertexList.get(l);
-        		((PrepViewState)this.intFrame.getView().getViewState()).getVertexVisualizable().getInvisibleList().remove(v);
+        		Node no = nodeList.get(k);
+        	    ((PrepViewState)this.intFrame.getView().getViewState()).getVertexVisualizable().getInvisibleList().remove(no);
         	}
         	
+        	for (int l=0; l<vertexList.size(); l++)
+        	{
+        		Vertex v = vertexList.get(l);
+        	    ((PrepViewState)this.intFrame.getView().getViewState()).getVertexVisualizable().getInvisibleList().remove(v);
+        	}
+	 
         	//------------------------------------------------------------------
+        	
     		controller.unSelectAll();
     		controller.getMeshModel().update();
-    		da.repaint();
     		selected.clear();
     		frame.getStatusBar().addText("\nSome elements are invisible.");
      	}
         else
         	frame.getStatusBar().addText("\nSelect some elements.");
 	}
-    
-//  ****************************************************************************    
-    
-    /** Stores the vertex of the selected edge in a list. */
-    private void vertexFilter(Edge edge)
-    {
-    	Vertex v1, v2;
-    	
-		v1 = edge.getVStart();
-		if (!vertexList.contains(v1))
-			vertexList.add(v1);
-	
-		v2 = edge.getVEnd();
-		if (!vertexList.contains(v2))
-			vertexList.add(v2);	
-    }
-    
+        
 //  ****************************************************************************    
     
     /** Stores the edges of the selected face in a list. */
@@ -183,37 +173,89 @@ public class ShowOnlyCommand implements Command {
     			this.vertexFilter(edge);
     		}
     	}
-    }    
+    }   
+    
+//  ****************************************************************************    
+    
+    /** Stores the vertex of the selected edge in a list. */
+    private void vertexFilter(Edge edge)
+    {
+    	Vertex v1, v2;
+    	
+		v1 = edge.getVStart();
+		if (!vertexList.contains(v1)) { vertexList.add(v1); }
+	
+		v2 = edge.getVEnd();
+		if (!vertexList.contains(v2)) { vertexList.add(v2); }
+    }
+    
+//  ****************************************************************************    
+    
+    /** Stores the node of the selected element in a list. */
+    private void nodeFilter(Element elem)
+    {
+    	Node n0, n1;
+
+		n0 = elem.getIncidence().get(0).getNode();
+		if (!nodeList.contains(n0)) { nodeList.add(n0); }
+	
+		n1 = elem.getIncidence().get(1).getNode();
+		if (!nodeList.contains(n1)) { nodeList.add(n1); }	
+    }      
     
 //  *****************************************************************************		
 		
     private void turnAllInvisible()
     {
-    	Face face;
-		ListIterator<Face> itrf = dataStructure.getPlanarSubdivision().getFaceList().listIterator();
-		while (itrf.hasNext())
-		{
-			face = itrf.next();
-			((PrepViewState)this.intFrame.getView().getViewState()).getFaceVisualizable().getInvisibleList().add(face);
+    	FemModel femModel = controller.getMeshModel().getFemModel();
+    	
+    	// Turn all faces invisible
+		if (femModel == null)
+		{ 
+			ListIterator<Face> itrf = dataStructure.getPlanarSubdivision().getFaceList().listIterator(); 
+			while (itrf.hasNext())
+			{
+				((PrepViewState)this.intFrame.getView().getViewState()).getFaceVisualizable().getInvisibleList().add(itrf.next());
+			}
 		}
-    	
-    	
-    	Edge edge;
-		ListIterator<Edge> itre = dataStructure.getPlanarSubdivision().getEdgeList().listIterator();
-		while (itre.hasNext())
-		{
-			edge = itre.next();
-			((PrepViewState)this.intFrame.getView().getViewState()).getEdgeVisualizable().getInvisibleList().add(edge);
-		}
-    	
 		
-		Vertex v;
-		ListIterator<Vertex> itrv = dataStructure.getPlanarSubdivision().getVertexList().listIterator();
-		while (itrv.hasNext())
-		{
-			v = itrv.next();
-			((PrepViewState)this.intFrame.getView().getViewState()).getVertexVisualizable().getInvisibleList().add(v);
+		// Turn all edges or elements  invisible
+		if (femModel == null)
+		{ 
+			ListIterator<Edge> itre = dataStructure.getPlanarSubdivision().getEdgeList().listIterator(); 
+			while (itre.hasNext())
+			{
+				((PrepViewState)this.intFrame.getView().getViewState()).getEdgeVisualizable().getInvisibleList().add(itre.next());
+			}
 		}
+		else
+		{ 
+			ListIterator<Element> itre = femModel.getElementsList().listIterator();
+			while (itre.hasNext())
+			{
+				((PrepViewState)this.intFrame.getView().getViewState()).getEdgeVisualizable().getInvisibleList().add(itre.next());
+			}
+		}
+
+    	
+		// Turn all vertex or nodes invisible
+		if (femModel == null)
+		{ 
+			ListIterator<Vertex> itrv = dataStructure.getPlanarSubdivision().getVertexList().listIterator(); 
+			while (itrv.hasNext())
+			{
+				((PrepViewState)this.intFrame.getView().getViewState()).getVertexVisualizable().getInvisibleList().add(itrv.next());
+			}
+		}
+		else
+		{ 
+			ListIterator<Node> itrn = femModel.getNodesList().listIterator();
+			while (itrn.hasNext())
+			{
+				((PrepViewState)this.intFrame.getView().getViewState()).getVertexVisualizable().getInvisibleList().add(itrn.next());
+			}
+		}
+
 		da.repaint();
     }
 	

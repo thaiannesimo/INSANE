@@ -299,11 +299,12 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"aboutTitle", "Sobre o INSANE"},
 		
 		// Model Name Dialog
-		{"dlgModelName_msg0", "Novo Modelo"},
+		{"dlgModelName_msg0", "Nova pasta e novo modelo geom\u00e9trico"},
 		{"dlgModelName_msg1", "Modelo "},
-		{"dlgModelName_msg2", "Nome:"},
+		{"dlgModelName_msg2", "Nome"},
 		{"dlgModelName_msg3", "J\u00e1 existe um modelo com este nome."},
 		{"dlgModelName_msg4", "Malha "},
+		{"dlgModelName_msg5", "Sem Nome"},
 		
 		// Mirror Dialog
 		{"dlgMirror_msg1", "Espelhar"},
@@ -395,7 +396,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		
 		// LimitsSetting Dialog
 		{"dlgLimDialog_msg0", "\u00c1rea de Desenho"},
-		{"dlgLimDialog_msg1", "Dimens\u00f5es dos Limites"},
+		{"dlgLimDialog_msg1", "Limites do desenho"},
 		{"dlgLimDialog_msg2", "X inicial"},
 		{"dlgLimDialog_msg3", "Y inicial"},
 		{"dlgLimDialog_msg4", "Largura"},
@@ -539,6 +540,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgCrossSec_msg6", "Remover a se\u00e7\u00e3o:  "},
 		{"dlgCrossSec_msg7", "Nova se\u00e7\u00e3o"},
 		{"dlgCrossSec_msg8", "J\u00e1 existe uma se\u00e7\u00e3o com este nome."},
+		{"dlgCrossSec_msg9", "Modo"},
 		
 		
 		// Material Dialog
@@ -554,7 +556,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgMaterial_msg9", "Nome"},
 		{"dlgMaterial_msg10", "J\u00e1 existe um material com este nome."},
 		{"dlgMaterial_msg11", "Esse campo precisa de um n\u00famero real."},
-
+		{"dlgMaterial_msg12", "Ainda n\u00e3o definidos."},
 		
 		
 //------------------------------------------------------------------------------

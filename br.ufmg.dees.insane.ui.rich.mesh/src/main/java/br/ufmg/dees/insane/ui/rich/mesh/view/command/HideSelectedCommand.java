@@ -31,8 +31,10 @@ import java.util.List;
 import java.util.ListIterator;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.model.femModel.FemModel;
+import br.ufmg.dees.insane.model.femModel.element.Element;
+import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
@@ -45,17 +47,17 @@ import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 /** This command turns to true the state of visibility of the selected elements.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 16/03/2007
- * @version 11/09/2007
+ * @version 11/10/2007
  */
 public class HideSelectedCommand implements Command {
 	
     private InternalInterfaceMesh intFrame;
     private InsaneInterface frame;
-    private DrawingArea da;
     private MeshPrepController controller;
     private HalfEdgeDataStructure HalfEdgeDataStructure;
     private ArrayList<Object> selected;
     private ArrayList<Edge> edgeList;
+    private ArrayList<Element> elementList;
     private ArrayList<Face> faceList;
    
 // *****************************************************************************
@@ -71,48 +73,54 @@ public class HideSelectedCommand implements Command {
 	/** The execute method. */
     public void execute()
     {
-    	Object obj;
-    	Face face;
-    	Edge edge;
-    	Vertex v;
         selected = new ArrayList<Object>();
         edgeList = new ArrayList<Edge>();
         faceList = new ArrayList<Face>();
+        elementList = new ArrayList<Element>();
     	
     	this.frame = (InsaneInterface)intFrame.getOwner();
     	this.controller = (MeshPrepController)this.intFrame.getView().getController();
     	this.HalfEdgeDataStructure = (this.intFrame.getController().getMeshModel()).getDataStructure();
-        this.da = this.intFrame.getView().getDrawingArea();
         this.selected = controller.getSelection();
         
         if (!selected.isEmpty())
         {
         	for (int i=0; i<selected.size(); i++)
         	{
-        		obj = selected.get(i);
+        		Object obj = selected.get(i);
         		
         		if (obj instanceof Face)
         		{
-        			face = (Face)obj;
-        			//face.getState().setVisibility(false);
+        			Face face = (Face)obj;
         			((PrepViewState)this.intFrame.getView().getViewState()).getFaceVisualizable().getInvisibleList().add(face);
         			
         		}
         		
         		if (obj instanceof Edge)
         		{
-        			edge = (Edge)obj;
-        			//edge.getState().setVisibility(false);
+        			Edge edge = (Edge)obj;
         			((PrepViewState)this.intFrame.getView().getViewState()).getEdgeVisualizable().getInvisibleList().add(edge);
         			this.facesToHidden(edge);
         		}
         		
+        		if (obj instanceof Element)
+        		{
+        			Element elem = (Element)obj;
+        			((PrepViewState)this.intFrame.getView().getViewState()).getEdgeVisualizable().getInvisibleList().add(elem);
+        		}
+        		
         		if (obj instanceof Vertex)
         		{
-        			v = (Vertex)obj;
-        			//v.getState().setVisibility(false);
+        			Vertex v = (Vertex)obj;
         			((PrepViewState)this.intFrame.getView().getViewState()).getVertexVisualizable().getInvisibleList().add(v);
         			this.edgesToHidden(v);
+        		}
+        		
+        		if (obj instanceof Node)
+        		{
+        			Node no = (Node)obj;
+        			((PrepViewState)this.intFrame.getView().getViewState()).getVertexVisualizable().getInvisibleList().add(no);
+        			this.elementsToHidden(no);
         		}
         	}// end for i
         	
@@ -121,8 +129,7 @@ public class HideSelectedCommand implements Command {
         	//Hide the faces the contains the hidden edges.
         	for (int k=0; k<faceList.size(); k++)
         	{
-        		face = faceList.get(k);
-        		//face.getState().setVisibility(false);
+        		Face face = faceList.get(k);
         		((PrepViewState)this.intFrame.getView().getViewState()).getFaceVisualizable().getInvisibleList().add(face);
         	}
         	
@@ -131,15 +138,22 @@ public class HideSelectedCommand implements Command {
         	// Hide the edges the contains the hidden vertex.
         	for (int l=0; l<edgeList.size(); l++)
         	{
-        		edge = edgeList.get(l);
-        		//edge.getState().setVisibility(false);
+        		Edge edge = edgeList.get(l);
         		((PrepViewState)this.intFrame.getView().getViewState()).getEdgeVisualizable().getInvisibleList().add(edge);
+        	}
+        	
+        	
+        	//------------------------------------------------------------------
+        	// Hide the edges the contains the hidden vertex.
+        	for (int m=0; m<elementList.size(); m++)
+        	{
+        		Element elem = elementList.get(m);
+        		((PrepViewState)this.intFrame.getView().getViewState()).getEdgeVisualizable().getInvisibleList().add(elem);
         	}
         	
         	//------------------------------------------------------------------
     		controller.unSelectAll();
     		controller.getMeshModel().update();
-    		da.repaint();
     		selected.clear();
     		frame.getStatusBar().addText("\nSome elements are invisible.");
      	}
@@ -183,6 +197,21 @@ public class HideSelectedCommand implements Command {
 			{
 				edgeList.add(edge);
 			}
+		}
+    }   
+    
+//  *****************************************************************************		
+	
+    /** Stores the elements that must be hidden. */
+    private void elementsToHidden(Node no)
+    {
+    	FemModel femModel = this.intFrame.getController().getMeshModel().getFemModel();
+
+		ListIterator<Element> itr = femModel.getElementsList().listIterator();
+		while (itr.hasNext())
+		{
+			Element elem = itr.next();
+			if(elem.getNode(no.getLabel()) != null) { elementList.add(elem); }
 		}
     }    
 	

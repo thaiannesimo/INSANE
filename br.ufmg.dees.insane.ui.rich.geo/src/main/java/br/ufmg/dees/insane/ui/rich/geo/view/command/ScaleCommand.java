@@ -47,7 +47,7 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.geo.controller.GeoPrepController;
-import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
 import br.ufmg.dees.insane.ui.rich.geo.view.dialog.ScaleDialog;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 import br.ufmg.dees.insane.util.IMatrix;
@@ -66,7 +66,7 @@ import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
  */
 public class ScaleCommand implements Command, Cloneable {
     
-    private InternalInterfacePrep intFrame;
+    private InternalInterfaceGeo intFrame;
     private InsaneInterface frame;
     private GeoPrepController controller;
     private HalfEdgeDataStructure dataStructure;
@@ -82,7 +82,7 @@ public class ScaleCommand implements Command, Cloneable {
 //  *****************************************************************************
     
     /** This constructor receives an internal frame. */
-    public ScaleCommand(InternalInterfacePrep parent)
+    public ScaleCommand(InternalInterfaceGeo parent)
     {
         this.intFrame = parent;
     }

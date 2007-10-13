@@ -30,7 +30,7 @@ import java.util.ResourceBundle;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
 
 /** This command sets the mouse clickled to read a distance from two points.
  * @author Ferreira Reginaldo &, Fonseca, Flavio & Pitangueira, Roque
@@ -39,13 +39,13 @@ import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
  */
 public class SetDistanceCommand implements Command {
     
-    private InternalInterfacePrep intFrame;
+    private InternalInterfaceGeo intFrame;
     private InsaneInterface frame;
 	
 //  ****************************************************************************
 	
     /** This constructor receives a desktop */
-    public SetDistanceCommand(InternalInterfacePrep parent)
+    public SetDistanceCommand(InternalInterfaceGeo parent)
     {
     	this.intFrame = parent;   
     } 

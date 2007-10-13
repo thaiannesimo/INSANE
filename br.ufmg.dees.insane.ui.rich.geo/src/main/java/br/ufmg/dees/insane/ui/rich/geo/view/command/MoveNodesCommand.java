@@ -42,7 +42,7 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.geo.controller.GeoPrepController;
-import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
 import br.ufmg.dees.insane.ui.rich.geo.view.command.auxiliar.CurveTools;
 import br.ufmg.dees.insane.ui.rich.geo.view.dialog.MoveNodeOrFrameDialog;
 import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
@@ -56,7 +56,7 @@ import br.ufmg.dees.insane.util.IPoint3d;
 
 public class MoveNodesCommand implements Command, Cloneable {
 	
-    private InternalInterfacePrep intFrame;
+    private InternalInterfaceGeo intFrame;
     private InsaneInterface frame;
     private GeoPrepController controller;
     private ArrayList<Object> selected = new ArrayList<Object>();
@@ -68,7 +68,7 @@ public class MoveNodesCommand implements Command, Cloneable {
 //  ****************************************************************************
 	
     /** The default constructor */
-    public MoveNodesCommand(InternalInterfacePrep parent)
+    public MoveNodesCommand(InternalInterfaceGeo parent)
     {
         this.intFrame = parent;   
     } 

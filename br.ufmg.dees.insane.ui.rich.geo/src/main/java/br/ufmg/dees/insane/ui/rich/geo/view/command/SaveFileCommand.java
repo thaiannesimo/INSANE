@@ -41,7 +41,7 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.PrepModel;
-import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
 
 /**
  * This class is a implementation of the interface Command.
@@ -55,13 +55,14 @@ import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
  */
 public class SaveFileCommand implements Command {
     
-    private InternalInterfacePrep intFrame;
+    private InternalInterfaceGeo intFrame;
     private JFileChooser fileChooser = new JFileChooser();
     private ExtensionFileFilter filter = new ExtensionFileFilter("geo", "INSANE-PREP Files");
 	private boolean validFile;
 	private GeoPrepModel model;
 	private int msgSave;
 	private ResourceBundle bundle;
+	private File modelFile;
 	
 //*****************************************************************************
 	
@@ -71,7 +72,7 @@ public class SaveFileCommand implements Command {
      *
      * @param parent The JFrame parent.
      */
-    public SaveFileCommand(InternalInterfacePrep parent) {
+    public SaveFileCommand(InternalInterfaceGeo parent) {
         this.intFrame = parent;
         fileChooser.setFileFilter(filter);
     }
@@ -102,29 +103,29 @@ public class SaveFileCommand implements Command {
 
     			if (retVal == JFileChooser.APPROVE_OPTION)
     			{
-
     				//Getting the file name
-    				String s = fileChooser.getSelectedFile().getName();
+    				String fileName = fileChooser.getSelectedFile().getName();
 
     				// Sets the model's name
-    				model.setName(s);
+    				model.setName(fileName);
 
     				//Getting the file extension
     				String ext = new String();
-    				int i = s.lastIndexOf('.');
-    				if (i > 0 &&  i < s.length() - 1)
+    				int i = fileName.lastIndexOf('.');
+    				if (i > 0 && i < fileName.length() - 1)
     				{
-    					ext = s.substring(i+1).toLowerCase();
+    					ext = fileName.substring(i+1).toLowerCase();
     				}
 
     				//Comparing the extension
     				if (!ext.equals("geo"))
     				{
-    					s = s + ".geo";
+    					fileName = fileName + ".geo";
     					File file = fileChooser.getSelectedFile();
+    					file.mkdir(); 
 
-    					//Changing the file in case of no good extensions
-    					fileChooser.setSelectedFile(new File(file.getParent() + File.separator + s));
+    					modelFile = new File(file.getPath() + File.separator + fileName);
+    					fileChooser.setSelectedFile(modelFile);    					
     				}
 
 
@@ -141,19 +142,15 @@ public class SaveFileCommand implements Command {
     				}
     				else
     				{ validFile = true; }
-    			}// if
+    			} // if
+    			
     			else return;
     		}// end while
 
-    		// Informs the model that its file exists
     		model.setHasFile(true);
-
-    		// Informs the model that it wasn't modified.
     		model.setIsModified(false);
-
-    		// Sets the model's path
-    		model.setPath(fileChooser.getSelectedFile().getPath());
-
+    		model.setPath(modelFile.getPath());
+    		
     		// Saves the file and rename the title of the views
     		this.msgSave = 1;
     		this.save();
@@ -166,7 +163,6 @@ public class SaveFileCommand implements Command {
     		this.msgSave = 2;
     		fileChooser.setSelectedFile(new File(model.getPath()));
     		this.save();
-
     	}
 
     	// Prompts a message.
@@ -176,7 +172,7 @@ public class SaveFileCommand implements Command {
     	}
     	else
     	{
-    		((InsaneInterface)intFrame.getOwner()).getStatusBar().addText("The model  [ " + model.getName() + " ]  was saved.");
+    		((InsaneInterface)intFrame.getOwner()).getStatusBar().addText("The model  [ " + model.getPath() + " ]  was saved.");
     	}
 
 	}//end of method
@@ -196,11 +192,11 @@ public class SaveFileCommand implements Command {
 
     		FileOutputStream serialStream = new FileOutputStream(fileChooser.getSelectedFile());
     		ObjectOutputStream stream = new ObjectOutputStream(serialStream);
-    		stream.writeObject(intFrame.getModel());
+    		stream.writeObject(model);
     		serialStream.flush();
 
     		// Rename the title of the views
-    		this.updateIntFrameTitle();
+            this.updateIntFrameTitle();
     	}
     	catch (Exception exc)
     	{
@@ -224,9 +220,9 @@ public class SaveFileCommand implements Command {
         {
         	view = ((InternalInterface)desktopViews[i]);
         	
-			if (view instanceof InternalInterfacePrep)
+			if (view instanceof InternalInterfaceGeo)
 			{ 
-				PrepModel mdl = ((InternalInterfacePrep)view).getModel();
+				PrepModel mdl = ((InternalInterfaceGeo)view).getModel();
 	        	if (mdl.equals(model) == true)
 	        	{ 
 	        		view.setTitle(bundle.getString("gIntFrameGeo") 

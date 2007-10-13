@@ -35,7 +35,7 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.dialogs.TextAreaDialog;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.StatusBar;
-import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
 
 /** This command lists the elements of the half-edge structure.
 *
@@ -46,12 +46,12 @@ import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
 public class ListElementsCommand implements Command {
 	 
 
-	private InternalInterfacePrep intFrame;
+	private InternalInterfaceGeo intFrame;
 	
 //  ****************************************************************************
 	
 	/** This command prints in the desktop's message field the list of nodes. */
-	public ListElementsCommand(InternalInterfacePrep parent)
+	public ListElementsCommand(InternalInterfaceGeo parent)
 	{
         this.intFrame = parent;
 	}

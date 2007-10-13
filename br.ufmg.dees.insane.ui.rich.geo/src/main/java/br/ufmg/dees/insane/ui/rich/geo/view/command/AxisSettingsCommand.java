@@ -28,7 +28,7 @@
 package br.ufmg.dees.insane.ui.rich.geo.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
 import br.ufmg.dees.insane.ui.rich.geo.view.dialog.AxisSettingsDialog;
 
 /**
@@ -39,12 +39,12 @@ import br.ufmg.dees.insane.ui.rich.geo.view.dialog.AxisSettingsDialog;
  */
 public class AxisSettingsCommand implements Command {
 	
-    private InternalInterfacePrep intFrame;
+    private InternalInterfaceGeo intFrame;
     
 //*****************************************************************************
 	
     /** Creates new LimitsSettingsCommand */
-    public AxisSettingsCommand(InternalInterfacePrep parent) {
+    public AxisSettingsCommand(InternalInterfaceGeo parent) {
     	this.intFrame = parent;
     }
     

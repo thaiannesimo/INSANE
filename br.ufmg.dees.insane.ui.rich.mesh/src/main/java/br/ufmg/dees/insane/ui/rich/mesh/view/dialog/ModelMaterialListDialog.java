@@ -143,10 +143,8 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
     private JPanel getMaterialListPanel()
     {
     	Dimension dimMaterialPanel = new Dimension(200, 270);
-    	
     	Dimension dimPanelCombo    = new Dimension(200, 60);
     	Dimension dimComboBox      = new Dimension(180, 25);
-    	
     	Dimension dimPanelList     = new Dimension(200, 210);
     	Dimension dimScrollPanel   = new Dimension(180, 175);
 

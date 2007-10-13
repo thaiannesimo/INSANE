@@ -42,7 +42,7 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMEV;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMVFS;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.geo.controller.GeoPrepController;
-import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
 import br.ufmg.dees.insane.ui.rich.geo.view.dialog.InsertNodeDialog;
 import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
@@ -58,7 +58,7 @@ import br.ufmg.dees.insane.util.IPoint3d;
  */
 public class AddPolyLineMouseCommand implements Command, Cloneable {
     
-    private InternalInterfacePrep intFrame;
+    private InternalInterfaceGeo intFrame;
     private GeoPrepController controller;
     private HalfEdgeDataStructure dataStructure;
     private DrawingArea da;
@@ -76,7 +76,7 @@ public class AddPolyLineMouseCommand implements Command, Cloneable {
     /** Constructor method
 	* @param parent The parent of this command.
 	*/
-    public AddPolyLineMouseCommand(InternalInterfacePrep parent) 
+    public AddPolyLineMouseCommand(InternalInterfaceGeo parent) 
     {
         this.intFrame = parent;
         this.controller = (GeoPrepController)this.intFrame.getView().getController();

@@ -13,11 +13,11 @@ import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
  */
 public class GeoView extends IView{
 	
-	private InternalInterfacePrep parent;
+	private InternalInterfaceGeo parent;
 	
 //  ****************************************************************************
 	
-	public GeoView(InternalInterfacePrep parent)
+	public GeoView(InternalInterfaceGeo parent)
 	{
 	    this.parent = parent;
 		super.setViewState(new PrepViewState());

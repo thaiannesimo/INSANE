@@ -29,7 +29,7 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 import br.ufmg.dees.insane.util.IPoint3d;
 
@@ -52,7 +52,7 @@ public class AxisSettingsDialog extends JDialog implements ActionListener{
     private int option_Button = CANCEL_OPTION;
     private Container container;
     private InsaneInterface frame;
-    private InternalInterfacePrep intFrame;
+    private InternalInterfaceGeo intFrame;
     private ResourceBundle bundle;
     private PrepViewState state;
     private JCheckBox chk_Visible, chk_Baricenter;
@@ -68,7 +68,7 @@ public class AxisSettingsDialog extends JDialog implements ActionListener{
     /** The default Constructor. */
     public AxisSettingsDialog(JInternalFrame parent)
     {
-    	this.intFrame = (InternalInterfacePrep)parent;
+    	this.intFrame = (InternalInterfaceGeo)parent;
     	this.frame = (InsaneInterface)intFrame.getOwner();
     	this.state = (PrepViewState)this.intFrame.getView().getViewState();
     	bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());

@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.geo.controller.GeoPrepController;
-import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.Circle;
@@ -51,7 +51,7 @@ import br.ufmg.dees.insane.util.geometry.Curve;
  */
 public class StretchStage1Command implements Command , Cloneable {
     
-    private InternalInterfacePrep intFrame;
+    private InternalInterfaceGeo intFrame;
     private InsaneInterface frame;
     private DrawingArea da;
     private GeoPrepController controller;
@@ -67,7 +67,7 @@ public class StretchStage1Command implements Command , Cloneable {
 //  ****************************************************************************
 	
     /** This constructor receives an Internal frame */
-    public StretchStage1Command(InternalInterfacePrep parent)
+    public StretchStage1Command(InternalInterfaceGeo parent)
     {
     	this.intFrame = parent;
     	this.frame = (InsaneInterface)intFrame.getOwner();

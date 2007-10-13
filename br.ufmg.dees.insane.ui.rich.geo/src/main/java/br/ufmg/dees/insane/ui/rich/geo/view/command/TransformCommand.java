@@ -26,7 +26,7 @@
 package br.ufmg.dees.insane.ui.rich.geo.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
 import br.ufmg.dees.insane.ui.rich.geo.view.dialog.ProjTransfDialog;
 
 /**
@@ -36,14 +36,14 @@ import br.ufmg.dees.insane.ui.rich.geo.view.dialog.ProjTransfDialog;
  */
 public class TransformCommand implements Command {
     
-	private InternalInterfacePrep intFrame;
+	private InternalInterfaceGeo intFrame;
     
 //  ****************************************************************************
 	
     /**
      * The default constructor.
      */
-    public TransformCommand(InternalInterfacePrep parent)
+    public TransformCommand(InternalInterfaceGeo parent)
     {
     	this.intFrame = parent;
     }

@@ -34,7 +34,7 @@ import javax.swing.JOptionPane;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.Interface;
-import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
 
 /**
  * This class ia an implementation of Command interface.
@@ -65,7 +65,7 @@ import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
  */
 public class PreviewCubicCommand implements Command {
 	
-	private InternalInterfacePrep intFrame;
+	private InternalInterfaceGeo intFrame;
 	private DrawingArea da;
 	private Point init;
 	private Point ctrl1;
@@ -80,7 +80,7 @@ public class PreviewCubicCommand implements Command {
 	 * @param   parent The parent JFrame
 	 * @see   Interface#getDrawing
 	 */
-	public PreviewCubicCommand(InternalInterfacePrep parent) {
+	public PreviewCubicCommand(InternalInterfaceGeo parent) {
 		this.intFrame = parent;
 		da = this.intFrame.getView().getDrawingArea();
 	}

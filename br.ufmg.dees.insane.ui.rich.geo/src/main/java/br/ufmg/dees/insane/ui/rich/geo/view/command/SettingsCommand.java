@@ -31,7 +31,7 @@ package br.ufmg.dees.insane.ui.rich.geo.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
 import br.ufmg.dees.insane.ui.rich.geo.view.dialog.GeoSettingsDialog;
 
 /**
@@ -42,13 +42,13 @@ import br.ufmg.dees.insane.ui.rich.geo.view.dialog.GeoSettingsDialog;
  */
 public class SettingsCommand implements Command {
 	
-    private InternalInterfacePrep intFrame;
+    private InternalInterfaceGeo intFrame;
     private InsaneInterface frame;
     
 //  ****************************************************************************
     
     /** This command show the Settings Dialog. */
-    public SettingsCommand(InternalInterfacePrep parent)
+    public SettingsCommand(InternalInterfaceGeo parent)
     {
     	this.intFrame = parent;
     }  

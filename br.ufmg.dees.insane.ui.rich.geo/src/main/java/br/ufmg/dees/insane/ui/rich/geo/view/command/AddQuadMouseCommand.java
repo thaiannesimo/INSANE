@@ -40,7 +40,7 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMEV;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMVFS;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.geo.controller.GeoPrepController;
-import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.Curve;
 import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
@@ -52,7 +52,7 @@ import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
  */
 public class AddQuadMouseCommand implements Command, Cloneable {
 
-	private InternalInterfacePrep intFrame;
+	private InternalInterfaceGeo intFrame;
 	private InsaneInterface frame;
 	private GeoPrepController controller;
 	private DrawingArea da;
@@ -69,7 +69,7 @@ public class AddQuadMouseCommand implements Command, Cloneable {
 //*****************************************************************************
 	
 	/** Constructor method. */
-	public AddQuadMouseCommand(InternalInterfacePrep parent) 
+	public AddQuadMouseCommand(InternalInterfaceGeo parent) 
 	{
 		this.intFrame = parent;
 		this.frame = (InsaneInterface)intFrame.getOwner();

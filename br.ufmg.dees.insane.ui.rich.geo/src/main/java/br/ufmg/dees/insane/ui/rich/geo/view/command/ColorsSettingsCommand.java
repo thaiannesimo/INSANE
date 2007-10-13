@@ -30,7 +30,7 @@
 package br.ufmg.dees.insane.ui.rich.geo.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
 import br.ufmg.dees.insane.ui.rich.geo.view.dialog.ColorsSettingsDialog;
 
 /**
@@ -41,12 +41,12 @@ import br.ufmg.dees.insane.ui.rich.geo.view.dialog.ColorsSettingsDialog;
  */
 public class ColorsSettingsCommand implements Command {
 	
-    private InternalInterfacePrep intFrame;
+    private InternalInterfaceGeo intFrame;
     
 //  ****************************************************************************
     
     /** This command show the Settings Dialog. */
-    public ColorsSettingsCommand(InternalInterfacePrep parent)
+    public ColorsSettingsCommand(InternalInterfaceGeo parent)
     {
     	this.intFrame = parent;
     }  

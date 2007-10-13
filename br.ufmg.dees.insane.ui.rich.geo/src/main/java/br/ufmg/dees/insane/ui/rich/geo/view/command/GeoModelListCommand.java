@@ -30,15 +30,15 @@
 package br.ufmg.dees.insane.ui.rich.geo.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
 import br.ufmg.dees.insane.ui.rich.geo.view.dialog.GeoModelListDialog;
 
 public class GeoModelListCommand implements Command {
 	 
-	private InternalInterfacePrep intFrame;
+	private InternalInterfaceGeo intFrame;
 	
 	/** Open a dialog */
-	public GeoModelListCommand(InternalInterfacePrep parent)
+	public GeoModelListCommand(InternalInterfaceGeo parent)
 	{
 		this.intFrame = parent;
 	}

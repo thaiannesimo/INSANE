@@ -30,7 +30,7 @@ import java.util.ResourceBundle;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.ui.rich.geo.controller.GeoPrepController;
-import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
 
 
 /**
@@ -40,7 +40,7 @@ import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
  */
 public class SelectAllFacesCommand implements Command {
 	
-    private InternalInterfacePrep intFrame;
+    private InternalInterfaceGeo intFrame;
     
 //*****************************************************************************
    
@@ -48,7 +48,7 @@ public class SelectAllFacesCommand implements Command {
     public SelectAllFacesCommand() {}
     
     /** This constructor receives an internal frame. */
-    public SelectAllFacesCommand(InternalInterfacePrep parent)
+    public SelectAllFacesCommand(InternalInterfaceGeo parent)
     {
         this.intFrame = parent;
     }

@@ -95,7 +95,7 @@ public class SaveFileCommand implements Command {
     		validFile = false;
     		while (!validFile)
     		{
-    			File f =  new File(model.getName());
+    			File f =  new File(model.getPath() + File.separator + model.getName());
     			fileChooser.setSelectedFile(f);
 
     			int retVal = fileChooser.showSaveDialog(intFrame);
@@ -145,13 +145,9 @@ public class SaveFileCommand implements Command {
     			else return;
     		}// end while
 
-    		// Informs the model that its file exists
+
     		model.setHasFile(true);
-
-    		// Informs the model that its changes was saved.
     		model.setIsModified(false);
-
-    		// Sets the model's path
     		model.setPath(fileChooser.getSelectedFile().getPath());
 
     		// Saves the file and rename the title of the views

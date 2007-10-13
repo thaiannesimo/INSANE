@@ -30,15 +30,15 @@
 package br.ufmg.dees.insane.ui.rich.geo.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
-import br.ufmg.dees.insane.ui.rich.geo.view.dialog.ModelListDialog;
+import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
+import br.ufmg.dees.insane.ui.rich.geo.view.dialog.GeoModelListDialog;
 
 public class ModelSelectionCommand implements Command {
 	 
-	private InternalInterfacePrep intFrame;
+	private InternalInterfaceGeo intFrame;
 	
 	/** Open a dialog */
-	public ModelSelectionCommand(InternalInterfacePrep parent)
+	public ModelSelectionCommand(InternalInterfaceGeo parent)
 	{
 		this.intFrame = parent;
 	}
@@ -48,7 +48,7 @@ public class ModelSelectionCommand implements Command {
 	/** Creates a dialog to manager the models and views. */
 	public void execute()
 	{
-		ModelListDialog dlg = new ModelListDialog(intFrame.getOwner());
+		GeoModelListDialog dlg = new GeoModelListDialog(intFrame.getOwner());
 		dlg.setVisible(true);
 	}
 	

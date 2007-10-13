@@ -46,7 +46,6 @@ import br.ufmg.dees.insane.commons.view.CmdMenu;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
-import br.ufmg.dees.insane.model.prep.MeshPrepModel;
 import br.ufmg.dees.insane.model.prep.PrepModel;
 import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.AxisSettingsCommand;
@@ -494,6 +493,16 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 		this.getController().init();
 	}
 	
+//	****************************************************************************
+
+	/** Gets the Geometric Model. */
+	public PrepModel getModel()
+	{
+		PrepModel mdl;
+        mdl = ((MeshPrepController)this.view.getController()).getModel();
+        return mdl;
+	}	
+	
 //  ****************************************************************************
 	
 	/** Returns the current controller.
@@ -511,10 +520,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 		
 		this.getView().getDrawingArea().recompose();
 		this.getView().getDrawingArea().repaint();
-		
-		MeshPrepModel meshModel = this.getController().getMeshModel();
-		if (meshModel.hasChanged()) { meshModel.setIsModified(true); }
-
+		this.getModel().setIsModified(true);
 		this.setTitle("<+>  " + this.getController().getMeshModel().getName() + " - " + this.getName());
 	}	
 	

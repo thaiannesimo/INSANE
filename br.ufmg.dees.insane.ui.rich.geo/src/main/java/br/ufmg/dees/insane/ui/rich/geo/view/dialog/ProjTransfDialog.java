@@ -26,7 +26,7 @@ import br.ufmg.dees.insane.model.geo.geometricTransformations.projections.Axonom
 import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.RotationInX;
 import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.RotationInY;
 import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.RotationInZ;
-import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfacePrep;
+import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 
 /**
@@ -71,7 +71,7 @@ public class ProjTransfDialog extends JFrame {
 	private JTextField txtfTransH = null;
 	private JTextField txtfTransV = null;
 	
-	private InternalInterfacePrep intFrame;
+	private InternalInterfaceGeo intFrame;
 	private GeometricTransformation geoTransform;
 	
 	private String message;
@@ -80,7 +80,7 @@ public class ProjTransfDialog extends JFrame {
 //  ****************************************************************************	
 	
 	/** The default constructor. */
-	public ProjTransfDialog(InternalInterfacePrep parent) {
+	public ProjTransfDialog(InternalInterfaceGeo parent) {
 		super();
 		this.intFrame = parent;
 		initialize();

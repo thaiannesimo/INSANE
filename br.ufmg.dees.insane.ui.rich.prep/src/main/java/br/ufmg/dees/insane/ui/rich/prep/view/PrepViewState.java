@@ -89,7 +89,7 @@ public class PrepViewState extends ViewState implements Serializable {
     	this.getVertexVisualizable().setCtrlPointsColor(Color.MAGENTA);
     	this.getVertexVisualizable().setLabelOn(true);
     	this.getVertexVisualizable().setMarkSize(6);
-    	this.getVertexVisualizable().setMarkType((byte)10);
+    	this.getVertexVisualizable().setMarkType((byte)9);
     	
     	this.getEdgeVisualizable().setColor(Color.YELLOW);
     	this.getEdgeVisualizable().setLabelColor(Color.YELLOW);
@@ -112,7 +112,7 @@ public class PrepViewState extends ViewState implements Serializable {
     	this.getVertexVisualizable().setCtrlPointsColor(Color.MAGENTA);
     	this.getVertexVisualizable().setLabelOn(true);
     	this.getVertexVisualizable().setMarkSize(7);
-    	this.getVertexVisualizable().setMarkType((byte)7);
+    	this.getVertexVisualizable().setMarkType((byte)6);
     	
     	this.getEdgeVisualizable().setColor(Color.WHITE);
     	this.getEdgeVisualizable().setLabelColor(Color.WHITE);
@@ -229,15 +229,5 @@ public class PrepViewState extends ViewState implements Serializable {
 		this.axisAtBaricenter = axisAtBaricenter;
 	}
 	
-//  ****************************************************************************	
-	
-	/** Sets the variable isSelectable to Vertex, Edges and Faces. */
-	public void setElementsSelectable(boolean value)
-	{
-		this.getVertexVisualizable().setSelectable(value);
-		this.getEdgeVisualizable().setSelectable(value);
-		this.getFaceVisualizable().setSelectable(value);
-	}	
-
 //  ****************************************************************************    
 }   // end of this class
