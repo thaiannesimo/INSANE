@@ -45,14 +45,7 @@ public class UiRichLearn extends ListResourceBundle {
 		{"uiItemAll", "Zoom All"}, 
 		{"uiItemLastZoom", "Last Zoom"}, 
 		{"uiItemRedraw", "Redraw"}, 
-		 
-		// Menu Settings 
-		{"uiMenuSettings", "Settings"}, 
 		{"uiItemSettings", "Settings"}, 
-		{"uiItemGenSettings", "General Settings"}, 
-		{"uiItemLimSettings", "Limits Settings"}, 
-		{"uiItemGridSettings", "Grid Settings"}, 
-		{"uiItemScaSettings", "Scales Settings"}, 
 		 
 		// Menu Interactive Processor 
 		{"uiMenuInteractiveProc", "Interactive"}, 
@@ -85,7 +78,9 @@ public class UiRichLearn extends ListResourceBundle {
 		{"uiItemReducedStiffness", "Reduced Stiffness"}, 
 		{"uiItemCompleteForces", "Complete Forces"}, 
 		{"uiItemReducedForces", "Reduced Forces"}, 
-		 
+		{"uiItemTransformationMatrix", "Transformation Matrix"}, 
+		{"uiItemLocalStiffness", "Local Stiffness Matrix"},
+		
 		// Menu Model Equilibrium 
 		{"uiMenuModelEquilibrium", "Model Equilibrium"}, 
 		{"uiItemModelEquilibrium", "Model Equilibrium"}, 
@@ -202,7 +197,7 @@ public class UiRichLearn extends ListResourceBundle {
 		
 
 		//Settings Dialog
-		{"uiComposersSettingsDialog", "Composers"},
+		{"uiComposersSettingsDialog", "View"},
 		{"uiGridSettingsDialog", "Grid"},
 		{"uiNodesSettingsDialog", "Nodes"},
 		{"uiGaussSettingsDialog", "Gauss"},
@@ -213,12 +208,12 @@ public class UiRichLearn extends ListResourceBundle {
 		{"uiSettingsDialog", "Settings Dialog"},
 		
 		//Composers Settings Panel
-		{"uiNodesComposersSettings", "Nodes Composer On"},
-		{"uiGaussComposersSettings", "Gauss Composer On"},
-		{"uiPointsComposersSettings", "Points Composer On"},
-		{"uiElementsComposersSettings", "Elements Composer On"},
-		{"uiEquationsComposersSettings", "Equations Composer On"},
-		{"uiRestraintsComposersSettings", "Restraints Composer On"},
+		{"uiNodesComposersSettings", "View Nodes (On)"},
+		{"uiGaussComposersSettings", "View Gauss (On)"},
+		{"uiPointsComposersSettings", "View Points (On)"},
+		{"uiElementsComposersSettings", "View Elements (On)"},
+		{"uiEquationsComposersSettings", "View Equations (On)"},
+		{"uiRestraintsComposersSettings", "View Restraints (On)"},
 
 		//Label Settings Panel
 		{"uilabelLabelSettings", "Label"},

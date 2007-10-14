@@ -21,7 +21,7 @@ import javax.swing.JToolBar;
 import javax.swing.KeyStroke;
 import javax.swing.WindowConstants;
 
-import PROVISORIO.FaceSettingsCommand;
+import PROVISORIO.SettingsCommand;
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.InsaneProperties;
@@ -172,7 +172,9 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	private Command setSpinMouseCmd = new SetSpinMouseCommand(this);
 	private Command setMoveMouseCmd = new SetMoveMouseCommand(this);
 	
-	private Command teste = new FaceSettingsCommand(this);
+	private Command settingsCmd = new SettingsCommand(this);
+	
+	
 // ****************************************************************************
 //  								Menus
 // ****************************************************************************	
@@ -186,13 +188,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	    private static CmdMenu itemAll = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomAll16.gif")));
 	    private static CmdMenu itemLastZoom = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomPrevious16.gif")));
 	    private static CmdMenu itemRedraw = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Redraw16.gif")));
-	
-	private static JMenu menuSettings = new JMenu();
-	    private static CmdMenu itemSettings = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Settings16.gif")));
-	    private static CmdMenu itemGenSettings = new CmdMenu();
-	    private static CmdMenu itemLimSettings = new CmdMenu();
-	    private static CmdMenu itemGridSettings = new CmdMenu();
-	    private static CmdMenu itemScaSettings = new CmdMenu();
+	    private static CmdMenu itemSettings = new CmdMenu();
 		
 	private static JMenu menuInteractiveProc = new JMenu();
 	
@@ -219,6 +215,8 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		private static CmdMenu itemReducedStiffness = new CmdMenu();
 		private static CmdMenu itemCompleteForces = new CmdMenu();
 		private static CmdMenu itemReducedForces = new CmdMenu();
+		private static CmdMenu itemTransformationMatrix = new CmdMenu();
+		private static CmdMenu itemLocalStiffness = new CmdMenu();
 
 	private static JMenu menuModelEquilibrium = new JMenu();
 		private static CmdMenu itemModelStiffness = new CmdMenu();
@@ -444,14 +442,8 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	    itemAll.setText(bundle.getString("uiItemAll"));
 	    itemLastZoom.setText(bundle.getString("uiItemLastZoom"));
 	    itemRedraw.setText(bundle.getString("uiItemRedraw"));
-	    
-	    menuSettings.setText(bundle.getString("uiMenuSettings"));
 	    itemSettings.setText(bundle.getString("uiItemSettings"));
-	    itemGenSettings.setText(bundle.getString("uiItemGenSettings"));
-	    itemLimSettings.setText(bundle.getString("uiItemLimSettings"));
-	    itemGridSettings.setText(bundle.getString("uiItemGridSettings"));
-	    itemScaSettings.setText(bundle.getString("uiItemScaSettings"));
-		
+	    
 	    menuInteractiveProc.setText(bundle.getString("uiMenuInteractiveProc"));
 	    
 	    menuEquations.setText(bundle.getString("uiMenuEquations"));
@@ -477,7 +469,9 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	    itemReducedStiffness.setText(bundle.getString("uiItemReducedStiffness"));
 	    itemCompleteForces.setText(bundle.getString("uiItemCompleteForces"));
 	    itemReducedForces.setText(bundle.getString("uiItemReducedForces"));
-	    
+	    itemTransformationMatrix.setText(bundle.getString("uiItemTransformationMatrix"));
+		itemLocalStiffness.setText(bundle.getString("uiItemLocalStiffness"));
+				
 	    menuModelEquilibrium.setText(bundle.getString("uiMenuModelEquilibrium"));
 	    itemModelEquilibrium.setText(bundle.getString("uiItemModelEquilibrium"));
 	    itemModelStiffness.setText(bundle.getString("uiItemModelStiffness"));
@@ -534,7 +528,9 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	    btnReducedStiffness.setToolTipText(bundle.getString("uiItemReducedStiffness"));
 	    btnCompleteForces.setToolTipText(bundle.getString("uiItemCompleteForces"));
 	    btnReducedForces.setToolTipText(bundle.getString("uiItemReducedForces"));
-	    
+		btnGetTransformationMatrix.setText(bundle.getString("uiItemTransformationMatrix"));
+		btnLocalStiffness.setText(bundle.getString("uiItemLocalStiffness"));
+			
 	    toolBarModelEquilibrium.setName(bundle.getString("uiMenuModelEquilibrium"));
 	    btnModelEquilibrium.setToolTipText(bundle.getString("uiItemModelEquilibrium"));
 	    btnModelStiffness.setToolTipText(bundle.getString("uiItemModelStiffness"));
@@ -642,7 +638,6 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	public ArrayList<JMenu> getMenuList() {
 		ArrayList<JMenu> menus = new ArrayList<JMenu>();
 		menus.add(getMenuView());	
-		menus.add(getMenuSettings());
 		menus.add(getMenuInteractiveProc());
 		this.setMenuFile();
 		this.stateButtons();
@@ -669,81 +664,57 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	    menuView.setMnemonic(KeyEvent.VK_V);
 	    
 	    menuView.add(itemWindow);
+	    	itemWindow.removeListeners();
 		    itemWindow.addActionListener(this);
 		    itemWindow.setMnemonic(KeyEvent.VK_W);
 		    itemWindow.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_Z, ActionEvent.SHIFT_MASK));
 	    
 	    menuView.add(itemZoomIn);
+	    	itemZoomIn.removeListeners();
 		    itemZoomIn.addActionListener(this);
 		    itemZoomIn.setMnemonic(KeyEvent.VK_I);
 		    itemZoomIn.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_EQUALS, ActionEvent.SHIFT_MASK));
 		
 	    menuView.add(itemZoomOut);
+	    	itemZoomOut.removeListeners();
 		    itemZoomOut.addActionListener(this);
 		    itemZoomOut.setMnemonic(KeyEvent.VK_O);
 			itemZoomOut.setAccelerator(KeyStroke.getKeyStroke("MINUS"));
 	    
 		menuView.add(itemAll);
+			itemAll.removeListeners();
 		    itemAll.addActionListener(this);
 		    itemAll.setMnemonic(KeyEvent.VK_A);
 		    itemAll.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_A, ActionEvent.SHIFT_MASK));
 		
 	    menuView.add(itemExtents);
+	    	itemExtents.removeListeners();
 		    itemExtents.addActionListener(this);
 		    itemExtents.setMnemonic(KeyEvent.VK_E);
 		    itemExtents.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_E, ActionEvent.SHIFT_MASK));
 	    
 	    menuView.add(itemLastZoom);
+	    	itemLastZoom.removeListeners();
 		    itemLastZoom.addActionListener(this);
 		    itemLastZoom.setMnemonic(KeyEvent.VK_L);
 		    itemLastZoom.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_L, ActionEvent.SHIFT_MASK));
 		
-		menuView.addSeparator();
-		
 		menuView.add(itemRedraw);
+			itemRedraw.removeListeners();
 			itemLastZoom.addActionListener(this);
-		    itemRedraw.setMnemonic(KeyEvent.VK_R);
+			itemLastZoom.setMnemonic(KeyEvent.VK_R);
 		    itemLastZoom.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_R, ActionEvent.SHIFT_MASK));
-		
+		    
+	    menuView.addSeparator();
+		    
+	    menuView.add(itemSettings);
+	    	itemSettings.removeListeners();
+		    itemSettings.addActionListener(this);
+		    itemSettings.setCommand(settingsCmd);
+		    
 	return menuView;
 	
 	}
-	
-// ****************************************************************************
-
-	/** Makes the Settings menu with its components. ]
-	 * @return menuSettings Menu Settings
-	 */
-	private JMenu getMenuSettings() {  
-		menuSettings.removeAll();
-	    menuSettings.setMnemonic(KeyEvent.VK_S);
-		
-		menuSettings.add(itemSettings);
-			itemSettings.setCommand(teste);
-			itemSettings.setMnemonic(KeyEvent.VK_S);
-		    itemSettings.addActionListener(this);
-		
-		menuSettings.addSeparator();
-		
-		menuSettings.add(itemGenSettings);
-			itemGenSettings.setMnemonic(KeyEvent.VK_G);
-		    itemGenSettings.addActionListener(this);
-		
-		menuSettings.add(itemLimSettings);
-			itemLimSettings.setMnemonic(KeyEvent.VK_L);
-		    itemLimSettings.addActionListener(this);
-		
-		menuSettings.add(itemGridSettings);
-			itemGridSettings.setMnemonic(KeyEvent.VK_G);
-		    itemGridSettings.addActionListener(this);
-		
-		menuSettings.add(itemScaSettings);
-			itemScaSettings.setMnemonic(KeyEvent.VK_C);
-		    itemScaSettings.addActionListener(this);
-		
-	return menuSettings;
-	
-	}	
 	
 // ****************************************************************************
 	
@@ -752,7 +723,6 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	 */
 	private JMenu getMenuInteractiveProc() {  
 		menuInteractiveProc.removeAll();
-		menuInteractiveProc.setMnemonic(KeyEvent.VK_E);
 	    
 		menuInteractiveProc.add(getMenuEquations());
 	    
@@ -782,16 +752,17 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 			itemAutoEquations.setCommand(automaticEquationsCmd);
 			itemAutoEquations.removeListeners();
 			itemAutoEquations.addActionListener(this);
-		
 
 		menuEquations.add(itemShowSelEquations);
+			itemShowSelEquations.setCommand(setShowSelectedEquationsCmd);
+			itemShowSelEquations.removeListeners();
 			itemShowSelEquations.addActionListener(this);
 		
 		menuEquations.add(itemNBNEquations);
+			itemNBNEquations.setCommand(setNodeByNodeEquationsCmd);
+			itemNBNEquations.removeListeners();
 			itemNBNEquations.addActionListener(this);
 				
-		menuEquations.addSeparator();
-		
 	return menuEquations;
 	
 	}
@@ -803,15 +774,17 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	 */
 	private JMenu getMenuDisplacements() {  
 		menuDisplacements.removeAll();
-		
+
 		menuDisplacements.add(itemMatricialShape);
+			itemMatricialShape.setCommand(matricialShapeCmd);
+			itemMatricialShape.removeListeners();
 			itemMatricialShape.addActionListener(this);
 		
 		menuDisplacements.add(itemGetU);
+			itemGetU.setCommand(uCmd);
+			itemGetU.removeListeners();
 			itemGetU.addActionListener(this);
 				
-		menuDisplacements.addSeparator();
-		
 	return menuDisplacements;
 
 	}
@@ -825,13 +798,15 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		menuStrainXDisplacements.removeAll();
 		
 		menuStrainXDisplacements.add(itemBMatrix);
+			itemBMatrix.setCommand(bMatrixCmd);
+			itemBMatrix.removeListeners();
 			itemBMatrix.addActionListener(this);
 		
 		menuStrainXDisplacements.add(itemGetStrain);
+			itemGetStrain.setCommand(strainCmd);
+			itemGetStrain.removeListeners();
 			itemGetStrain.addActionListener(this);
 				
-		menuStrainXDisplacements.addSeparator();
-		
 	return menuStrainXDisplacements;
 
 	}
@@ -845,13 +820,15 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		menuStressXStrain.removeAll();
 		
 		menuStressXStrain.add(itemCMatrix);
+			itemCMatrix.setCommand(dMatrixCmd);
+			itemCMatrix.removeListeners();
 			itemCMatrix.addActionListener(this);
 		
 		menuStressXStrain.add(itemGetStress);
+			itemGetStress.setCommand(stressCmd);
+			itemGetStress.removeListeners();
 			itemGetStress.addActionListener(this);
 				
-			menuStressXStrain.addSeparator();
-		
 	return menuStressXStrain;
 
 	}
@@ -865,21 +842,46 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		menuElementEquilibrium.removeAll();
 		
 		menuElementEquilibrium.add(itemElementEquilibrium);
+			itemElementEquilibrium.setCommand(elementEquilibriumCmd);
+			itemElementEquilibrium.removeListeners();
 			itemElementEquilibrium.addActionListener(this);
 		
 		menuElementEquilibrium.add(itemCompleteStiffness);
+			itemCompleteStiffness.setCommand(elementCompleteStiffnessCmd);
+			itemCompleteStiffness.removeListeners();
 			itemCompleteStiffness.addActionListener(this);
 		
 		menuElementEquilibrium.add(itemReducedStiffness);
+			itemReducedStiffness.setCommand(elementReducedStiffnessCmd);
+			itemReducedStiffness.removeListeners();
 			itemReducedStiffness.addActionListener(this);
 			
 		menuElementEquilibrium.add(itemCompleteForces);
+			itemCompleteForces.setCommand(elementCompleteForcesCmd);
+			itemCompleteForces.removeListeners();
 			itemCompleteForces.addActionListener(this);
 		
 		menuElementEquilibrium.add(itemReducedForces);
+			itemReducedForces.setCommand(elementReducedForcesCmd);
+			itemReducedForces.removeListeners();
 			itemReducedForces.addActionListener(this);
 				
 		menuElementEquilibrium.addSeparator();
+		
+		menuElementEquilibrium.add(itemTransformationMatrix);
+			itemTransformationMatrix.setCommand(frameElementTransformationMatrixCmd);
+			itemTransformationMatrix.removeListeners();
+			itemTransformationMatrix.addActionListener(this);
+		
+		menuElementEquilibrium.add(itemLocalStiffness);
+			itemLocalStiffness.setCommand(frameElementLocalStiffnessCmd);
+			itemLocalStiffness.removeListeners();
+			itemLocalStiffness.addActionListener(this);
+		
+		if (!(getAssembler().getModel().getElementsList().get(0) instanceof FrameElement)) {
+			itemTransformationMatrix.setEnabled(false);
+			itemLocalStiffness.setEnabled(false);
+		}
 		
 	return menuElementEquilibrium;
 	
@@ -894,28 +896,40 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		menuModelEquilibrium.removeAll();
 		
 		menuModelEquilibrium.add(itemModelEquilibrium);
+		itemModelEquilibrium.setCommand(modelEquilibriumCmd);
+		itemModelEquilibrium.removeListeners();
 			itemModelEquilibrium.addActionListener(this);
 			
 		menuModelEquilibrium.add(itemModelStiffness);
+			itemModelStiffness.setCommand(modelCompleteStiffnessCmd);
+			itemModelStiffness.removeListeners();
 			itemModelStiffness.addActionListener(this);
 		
 		menuModelEquilibrium.add(itemModelReducedStiffness);
+			itemModelReducedStiffness.setCommand(modelReducedStiffnessCmd);
+			itemModelReducedStiffness.removeListeners();
 			itemModelReducedStiffness.addActionListener(this);
 			
 		menuModelEquilibrium.add(itemModelForces);
+			itemModelForces.setCommand(modelCompleteForcesCmd);
+			itemModelForces.removeListeners();
 			itemModelForces.addActionListener(this);
 			
 		menuModelEquilibrium.add(itemModelReducedForces);
+			itemModelReducedForces.setCommand(modelReducedForcesCmd);
+			itemModelReducedForces.removeListeners();
 			itemModelReducedForces.addActionListener(this);
 		
 		menuModelEquilibrium.add(itemModelNodalForces);
+			itemModelNodalForces.setCommand(modelCompleteNodalForcesCmd);
+			itemModelNodalForces.removeListeners();
 			itemModelNodalForces.addActionListener(this);
 			
 		menuModelEquilibrium.add(itemModelReducedNodalForces);
+			itemModelReducedNodalForces.setCommand(modelReducedNodalForcesCmd);
+			itemModelReducedNodalForces.removeListeners();
 			itemModelReducedNodalForces.addActionListener(this);
 				
-		menuModelEquilibrium.addSeparator();
-		
 	return menuModelEquilibrium;
 
 	}

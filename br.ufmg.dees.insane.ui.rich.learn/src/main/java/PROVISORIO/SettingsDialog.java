@@ -95,7 +95,7 @@ public class SettingsDialog extends JDialog implements ActionListener {
 
 	public void showDialog(){
 		this.setTitle(bundle.getString("uiSettingsDialog"));
-		this.setLocationRelativeTo(parent);
+		this.setLocationRelativeTo(parent.getOwner());
 		this.setSize(370, 350);
 		this.setResizable(false);
 		this.setModal(true);

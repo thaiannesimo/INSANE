@@ -207,37 +207,40 @@ public class GaussPanelSettings extends JPanel{
 		gaussPanel.setBorder(javax.swing.BorderFactory.createTitledBorder("Gauss"));
 		
         markTypeLabel.setText(bundle.getString("uiMarkTypeGaussSettings"));
-        markTypeComboBox.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "VLINE", "HLINE", "PLUS", "TIMES", "STAR", "CIRC", "SQUARE", "TRIANGLE", "DIAMOND", "POINT" }));
+        markTypeComboBox.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "VLINE", "HLINE", "PLUS", "TIMES", "STAR", "CIRC", "SQUARE", "TRIANGLE", "DIAMOND", "POINT", "NONE" }));
         switch (degenerationVisualizable.getMarkType()) {
-		case 1:
+		case 0:
 			markTypeComboBox.setSelectedItem("VLINE");
 			break;
-		case 2:
+		case 1:
 			markTypeComboBox.setSelectedItem("HLINE");
 			break;
-		case 3:
+		case 2:
 			markTypeComboBox.setSelectedItem("PLUS");
 			break;
-		case 4:
+		case 3:
 			markTypeComboBox.setSelectedItem("TIMES");
 			break;
-		case 5:
+		case 4:
 			markTypeComboBox.setSelectedItem("STAR");
 			break;
-		case 6:
+		case 5:
 			markTypeComboBox.setSelectedItem("CIRC");
 			break;
-		case 7:
+		case 6:
 			markTypeComboBox.setSelectedItem("SQUARE");
 			break;
-		case 8:
+		case 7:
 			markTypeComboBox.setSelectedItem("TRIANGLE");
 			break;
-		case 9:
+		case 8:
 			markTypeComboBox.setSelectedItem("DIAMOND");
 			break;
-		case 10:
+		case 9:
 			markTypeComboBox.setSelectedItem("POINT");
+			break;
+		case 10:
+			markTypeComboBox.setSelectedItem("NONE");
 			break;
 		default:
 			break;
@@ -320,33 +323,36 @@ public class GaussPanelSettings extends JPanel{
 		degenerationVisualizable.setLabelColor(colorButton.getBackground());
 
 		if(markTypeComboBox.getSelectedItem().equals("VLINE")){
-			degenerationVisualizable.setMarkType((byte)1);
+			degenerationVisualizable.setMarkType((byte)0);
 		}
 		if(markTypeComboBox.getSelectedItem().equals("HLINE")){
-			degenerationVisualizable.setMarkType((byte)2);
+			degenerationVisualizable.setMarkType((byte)1);
 		}
 		if(markTypeComboBox.getSelectedItem().equals("PLUS")){
-			degenerationVisualizable.setMarkType((byte)3);
+			degenerationVisualizable.setMarkType((byte)2);
 		}
 		if(markTypeComboBox.getSelectedItem().equals("TIMES")){
-			degenerationVisualizable.setMarkType((byte)4);
+			degenerationVisualizable.setMarkType((byte)3);
 		}
 		if(markTypeComboBox.getSelectedItem().equals("STAR")){
-			degenerationVisualizable.setMarkType((byte)5);
+			degenerationVisualizable.setMarkType((byte)4);
 		}
 		if(markTypeComboBox.getSelectedItem().equals("CIRC")){
-			degenerationVisualizable.setMarkType((byte)6);
+			degenerationVisualizable.setMarkType((byte)5);
 		}
 		if(markTypeComboBox.getSelectedItem().equals("SQUARE")){
-			degenerationVisualizable.setMarkType((byte)7);
+			degenerationVisualizable.setMarkType((byte)6);
 		}
 		if(markTypeComboBox.getSelectedItem().equals("TRIANGLE")){
-			degenerationVisualizable.setMarkType((byte)8);
+			degenerationVisualizable.setMarkType((byte)7);
 		}
 		if(markTypeComboBox.getSelectedItem().equals("DIAMOND")){
-			degenerationVisualizable.setMarkType((byte)9);
+			degenerationVisualizable.setMarkType((byte)8);
 		}
 		if(markTypeComboBox.getSelectedItem().equals("POINT")){
+			degenerationVisualizable.setMarkType((byte)9);
+		}
+		if(markTypeComboBox.getSelectedItem().equals("NONE")){
 			degenerationVisualizable.setMarkType((byte)10);
 		}
 		

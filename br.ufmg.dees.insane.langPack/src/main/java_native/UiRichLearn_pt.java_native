@@ -45,14 +45,7 @@ public class UiRichLearn_pt extends ListResourceBundle {
 		{"uiItemAll", "Tudo"}, 
 		{"uiItemLastZoom", "Último Zoom"}, 
 		{"uiItemRedraw", "Redesenhar"}, 
-		 
-		// Menu Settings 
-		{"uiMenuSettings", "Atribuir"}, 
-		{"uiItemSettings", "Atribuir"}, 
-		{"uiItemGenSettings", "Geral"}, 
-		{"uiItemLimSettings", "Limites"}, 
-		{"uiItemGridSettings", "Grade"}, 
-		{"uiItemScaSettings", "Escala"}, 
+		{"uiItemSettings", "Configurações"}, 
 		 
 		// Menu Interactive Processor 
 		{"uiMenuInteractiveProc", "Interativo"}, 
@@ -85,7 +78,9 @@ public class UiRichLearn_pt extends ListResourceBundle {
 		{"uiItemReducedStiffness", "Matriz de Rididez Reduzida"}, 
 		{"uiItemCompleteForces", "Vetor de Forças"}, 
 		{"uiItemReducedForces", "Vetor de Forças Reduzido"}, 
-		 
+		{"uiItemTransformationMatrix", "Matriz de Transformação"}, 
+		{"uiItemLocalStiffness", "Matriz de Rigidez Local"},
+		
 		// Menu Model Equilibrium 
 		{"uiMenuModelEquilibrium", "Equilíbrio do Modelo"}, 
 		{"uiItemModelEquilibrium", "Equilíbrio do Modelo"}, 
@@ -201,7 +196,7 @@ public class UiRichLearn_pt extends ListResourceBundle {
 		
 		
 		//Settings Dialog
-		{"uiComposersSettingsDialog", "Compositores"},
+		{"uiComposersSettingsDialog", "Vista"},
 		{"uiGridSettingsDialog", "Grid"},
 		{"uiNodesSettingsDialog", "Nós"},
 		{"uiGaussSettingsDialog", "Gauss"},
@@ -212,12 +207,12 @@ public class UiRichLearn_pt extends ListResourceBundle {
 		{"uiSettingsDialog", "Diálogo de Configurações"},
 		
 		//Composers Settings Panel
-		{"uiNodesComposersSettings", "Compositor de Nós Ligado"},
-		{"uiGaussComposersSettings", "Compositor de Gauss Ligado"},
-		{"uiPointsComposersSettings", "Compositor de Pontos Ligado"},
-		{"uiElementsComposersSettings", "Compositor de Elementos Ligado"},
-		{"uiEquationsComposersSettings", "Compositor de Equações Ligado"},
-		{"uiRestraintsComposersSettings", "Compositor de Restrições Ligado"},
+		{"uiNodesComposersSettings", "Ver Nós (Ligado)"},
+		{"uiGaussComposersSettings", "Ver Gauss (Ligado)"},
+		{"uiPointsComposersSettings", "Ver Pontos (Ligado)"},
+		{"uiElementsComposersSettings", "Ver Elementos (Ligado)"},
+		{"uiEquationsComposersSettings", "Ver Equações (Ligado)"},
+		{"uiRestraintsComposersSettings", "Ver Restrições (Ligado)"},
 		
 		//Label Settings Panel
 		{"uilabelLabelSettings", "Nome"},

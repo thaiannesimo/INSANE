@@ -205,37 +205,40 @@ public class PointPanelSettings extends JPanel{
 		pointPanel.setBorder(javax.swing.BorderFactory.createTitledBorder("Nodes"));
 		
         markTypeLabel.setText("Mark Type");
-        markTypeComboBox.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "VLINE", "HLINE", "PLUS", "TIMES", "STAR", "CIRC", "SQUARE", "TRIANGLE", "DIAMOND", "POINT" }));
+        markTypeComboBox.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "VLINE", "HLINE", "PLUS", "TIMES", "STAR", "CIRC", "SQUARE", "TRIANGLE", "DIAMOND", "POINT", "NONE" }));
         switch (vertexVisualizable.getMarkType()) {
-		case 1:
+		case 0:
 			markTypeComboBox.setSelectedItem("VLINE");
 			break;
-		case 2:
+		case 1:
 			markTypeComboBox.setSelectedItem("HLINE");
 			break;
-		case 3:
+		case 2:
 			markTypeComboBox.setSelectedItem("PLUS");
 			break;
-		case 4:
+		case 3:
 			markTypeComboBox.setSelectedItem("TIMES");
 			break;
-		case 5:
+		case 4:
 			markTypeComboBox.setSelectedItem("STAR");
 			break;
-		case 6:
+		case 5:
 			markTypeComboBox.setSelectedItem("CIRC");
 			break;
-		case 7:
+		case 6:
 			markTypeComboBox.setSelectedItem("SQUARE");
 			break;
-		case 8:
+		case 7:
 			markTypeComboBox.setSelectedItem("TRIANGLE");
 			break;
-		case 9:
+		case 8:
 			markTypeComboBox.setSelectedItem("DIAMOND");
 			break;
-		case 10:
+		case 9:
 			markTypeComboBox.setSelectedItem("POINT");
+			break;
+		case 10:
+			markTypeComboBox.setSelectedItem("NONE");
 			break;
 		default:
 			break;
@@ -318,33 +321,36 @@ public class PointPanelSettings extends JPanel{
 		vertexVisualizable.setLabelColor(colorButton.getBackground());
 
 		if(markTypeComboBox.getSelectedItem().equals("VLINE")){
-			vertexVisualizable.setMarkType((byte)1);
+			vertexVisualizable.setMarkType((byte)0);
 		}
 		if(markTypeComboBox.getSelectedItem().equals("HLINE")){
-			vertexVisualizable.setMarkType((byte)2);
+			vertexVisualizable.setMarkType((byte)1);
 		}
 		if(markTypeComboBox.getSelectedItem().equals("PLUS")){
-			vertexVisualizable.setMarkType((byte)3);
+			vertexVisualizable.setMarkType((byte)2);
 		}
 		if(markTypeComboBox.getSelectedItem().equals("TIMES")){
-			vertexVisualizable.setMarkType((byte)4);
+			vertexVisualizable.setMarkType((byte)3);
 		}
 		if(markTypeComboBox.getSelectedItem().equals("STAR")){
-			vertexVisualizable.setMarkType((byte)5);
+			vertexVisualizable.setMarkType((byte)4);
 		}
 		if(markTypeComboBox.getSelectedItem().equals("CIRC")){
-			vertexVisualizable.setMarkType((byte)6);
+			vertexVisualizable.setMarkType((byte)5);
 		}
 		if(markTypeComboBox.getSelectedItem().equals("SQUARE")){
-			vertexVisualizable.setMarkType((byte)7);
+			vertexVisualizable.setMarkType((byte)6);
 		}
 		if(markTypeComboBox.getSelectedItem().equals("TRIANGLE")){
-			vertexVisualizable.setMarkType((byte)8);
+			vertexVisualizable.setMarkType((byte)7);
 		}
 		if(markTypeComboBox.getSelectedItem().equals("DIAMOND")){
-			vertexVisualizable.setMarkType((byte)9);
+			vertexVisualizable.setMarkType((byte)8);
 		}
 		if(markTypeComboBox.getSelectedItem().equals("POINT")){
+			vertexVisualizable.setMarkType((byte)9);
+		}
+		if(markTypeComboBox.getSelectedItem().equals("NONE")){
 			vertexVisualizable.setMarkType((byte)10);
 		}
 		

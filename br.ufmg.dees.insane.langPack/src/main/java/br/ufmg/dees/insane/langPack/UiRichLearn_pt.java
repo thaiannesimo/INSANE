@@ -45,14 +45,7 @@ public class UiRichLearn_pt extends ListResourceBundle {
 		{"uiItemAll", "Tudo"}, 
 		{"uiItemLastZoom", "\u00daltimo Zoom"}, 
 		{"uiItemRedraw", "Redesenhar"}, 
-		 
-		// Menu Settings 
-		{"uiMenuSettings", "Atribuir"}, 
-		{"uiItemSettings", "Atribuir"}, 
-		{"uiItemGenSettings", "Geral"}, 
-		{"uiItemLimSettings", "Limites"}, 
-		{"uiItemGridSettings", "Grade"}, 
-		{"uiItemScaSettings", "Escala"}, 
+		{"uiItemSettings", "Configura\u00e7\u00f5es"}, 
 		 
 		// Menu Interactive Processor 
 		{"uiMenuInteractiveProc", "Interativo"}, 
@@ -85,7 +78,9 @@ public class UiRichLearn_pt extends ListResourceBundle {
 		{"uiItemReducedStiffness", "Matriz de Rididez Reduzida"}, 
 		{"uiItemCompleteForces", "Vetor de For\u00e7as"}, 
 		{"uiItemReducedForces", "Vetor de For\u00e7as Reduzido"}, 
-		 
+		{"uiItemTransformationMatrix", "Matriz de Transforma\u00e7\u00e3o"}, 
+		{"uiItemLocalStiffness", "Matriz de Rigidez Local"},
+		
 		// Menu Model Equilibrium 
 		{"uiMenuModelEquilibrium", "Equil\u00edbrio do Modelo"}, 
 		{"uiItemModelEquilibrium", "Equil\u00edbrio do Modelo"}, 
@@ -201,7 +196,7 @@ public class UiRichLearn_pt extends ListResourceBundle {
 		
 		
 		//Settings Dialog
-		{"uiComposersSettingsDialog", "Compositores"},
+		{"uiComposersSettingsDialog", "Vista"},
 		{"uiGridSettingsDialog", "Grid"},
 		{"uiNodesSettingsDialog", "N\u00f3s"},
 		{"uiGaussSettingsDialog", "Gauss"},
@@ -212,12 +207,12 @@ public class UiRichLearn_pt extends ListResourceBundle {
 		{"uiSettingsDialog", "Di\u00e1logo de Configura\u00e7\u00f5es"},
 		
 		//Composers Settings Panel
-		{"uiNodesComposersSettings", "Compositor de N\u00f3s Ligado"},
-		{"uiGaussComposersSettings", "Compositor de Gauss Ligado"},
-		{"uiPointsComposersSettings", "Compositor de Pontos Ligado"},
-		{"uiElementsComposersSettings", "Compositor de Elementos Ligado"},
-		{"uiEquationsComposersSettings", "Compositor de Equa\u00e7\u00f5es Ligado"},
-		{"uiRestraintsComposersSettings", "Compositor de Restri\u00e7\u00f5es Ligado"},
+		{"uiNodesComposersSettings", "Ver N\u00f3s (Ligado)"},
+		{"uiGaussComposersSettings", "Ver Gauss (Ligado)"},
+		{"uiPointsComposersSettings", "Ver Pontos (Ligado)"},
+		{"uiElementsComposersSettings", "Ver Elementos (Ligado)"},
+		{"uiEquationsComposersSettings", "Ver Equa\u00e7\u00f5es (Ligado)"},
+		{"uiRestraintsComposersSettings", "Ver Restri\u00e7\u00f5es (Ligado)"},
 		
 		//Label Settings Panel
 		{"uilabelLabelSettings", "Nome"},

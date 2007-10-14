@@ -24,12 +24,12 @@ package PROVISORIO;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.InternalInterfaceLearn;
 
-public class FaceSettingsCommand implements Command{
+public class SettingsCommand implements Command{
 	
 	private InternalInterfaceLearn intFrame;
 	
 	/** Creates new MeshStateListCommand */
-	public FaceSettingsCommand(InternalInterfaceLearn parent){
+	public SettingsCommand(InternalInterfaceLearn parent){
 		this.intFrame = parent;
 	}
 	

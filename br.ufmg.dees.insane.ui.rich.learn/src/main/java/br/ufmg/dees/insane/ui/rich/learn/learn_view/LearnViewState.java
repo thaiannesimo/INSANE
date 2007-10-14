@@ -75,13 +75,13 @@ public class LearnViewState extends ViewState implements Serializable {
 		this.getFaceVisualizable().setColor(Color.RED);
 
 		this.getDegenerationVisualizable().setColor(Color.WHITE);
-		this.getDegenerationVisualizable().setMarkType((byte)10);
+		this.getDegenerationVisualizable().setMarkType((byte)9);
 		this.getDegenerationVisualizable().setMarkSize(5);
 		this.getDegenerationVisualizable().setLabelOn(true);
 		this.getDegenerationVisualizable().setLabelColor(Color.WHITE);
 
 		this.getVertexVisualizable().setColor(Color.RED);
-		this.getVertexVisualizable().setMarkType((byte)10);
+		this.getVertexVisualizable().setMarkType((byte)9);
 		this.getVertexVisualizable().setMarkSize(5);
 		this.getVertexVisualizable().setLabelOn(true);
 		this.getVertexVisualizable().setLabelColor(Color.RED);
@@ -89,6 +89,7 @@ public class LearnViewState extends ViewState implements Serializable {
 		this.getNodalLoadVisualizable().setLabelOn(true);
 		this.getNodalLoadVisualizable().setLabelSize(10);
 
+		this.pointVisualizable.setMarkType((byte)9);
 		this.pointVisualizable.setLabelOn(true);
 		this.pointVisualizable.setColor(Color.GREEN);
 		this.pointVisualizable.setLabelColor(Color.GREEN);
