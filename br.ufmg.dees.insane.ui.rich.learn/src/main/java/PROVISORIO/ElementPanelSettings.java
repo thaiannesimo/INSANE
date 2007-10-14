@@ -1,0 +1,299 @@
+package PROVISORIO;
+
+import java.awt.Font;
+import java.awt.Insets;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
+import javax.swing.BorderFactory;
+import javax.swing.DefaultComboBoxModel;
+import javax.swing.GroupLayout;
+import javax.swing.JButton;
+import javax.swing.JCheckBox;
+import javax.swing.JColorChooser;
+import javax.swing.JComboBox;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JRadioButton;
+import javax.swing.JTextField;
+import javax.swing.LayoutStyle;
+
+import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.commons.visualizable.FaceVisualizable;
+
+public class ElementPanelSettings extends JPanel{
+	
+	private static final long serialVersionUID = 1L;
+	
+	private FaceVisualizable faceVisualizable;
+	
+	private JPanel labelPanel = new JPanel();
+	private JLabel fontLabel = new JLabel();
+	private JComboBox fontComboBox = new JComboBox();
+	private JLabel sizeLabel = new JLabel();
+	private JComboBox sizeComboBox = new JComboBox();
+	private JRadioButton boldRadioButton = new JRadioButton();
+	private JRadioButton italicRadioButton = new JRadioButton();
+	private JRadioButton plainRadioButton = new JRadioButton();
+	private JCheckBox labelOnCheckBox = new JCheckBox();
+	private JLabel colorLabel = new JLabel();
+	private JButton colorButton = new JButton();
+
+	private JPanel elementPanel = new JPanel();
+	private JLabel fillTypeLabel = new JLabel();
+	private JComboBox fillTypeComboBox = new JComboBox();
+	private JLabel intensityLabel = new JLabel();
+	private JTextField intensityTextField = new JTextField();
+	private JButton colorElementButton = new JButton();
+	private JLabel colorElementLabel = new JLabel();
+
+	public ElementPanelSettings(InternalInterface parent){
+		this.faceVisualizable = parent.getView().getViewState().getFaceVisualizable();
+		
+		mountLabelPanel();
+		mountElementPanel();
+		GroupLayout layout = new GroupLayout(this);
+		this.setLayout(layout);
+		layout.setHorizontalGroup(
+				layout.createParallelGroup(GroupLayout.Alignment.LEADING)
+				.addComponent(labelPanel, GroupLayout.DEFAULT_SIZE, 338, Short.MAX_VALUE)
+				.addComponent(elementPanel, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+		);
+		layout.setVerticalGroup(
+				layout.createParallelGroup(GroupLayout.Alignment.LEADING)
+				.addGroup(layout.createSequentialGroup()
+						.addComponent(labelPanel, GroupLayout.PREFERRED_SIZE, 135, GroupLayout.PREFERRED_SIZE)
+						.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)
+						.addComponent(elementPanel, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+		);
+	}
+
+	private void mountLabelPanel(){
+		labelPanel.setBorder(BorderFactory.createTitledBorder("Label"));
+		
+		fontLabel.setText("Font");
+		fontComboBox.setModel(new DefaultComboBoxModel(new String[] { "Arial", "Monospaced", "SansSerif", "Time" }));
+		fontComboBox.setSelectedItem(faceVisualizable.getLabelFontType());
+		
+		sizeLabel.setText("Size");
+		sizeComboBox.setEditable(true);
+		sizeComboBox.setModel(new DefaultComboBoxModel(new String[] { "2", "4", "6", "8", "10", "12", "14", "16", "18", "20", "22", "24" }));
+		sizeComboBox.setSelectedItem(faceVisualizable.getLabelSize()+"");
+		
+		plainRadioButton.setText("Plain");
+		plainRadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
+		plainRadioButton.setMargin(new java.awt.Insets(0, 0, 0, 0));
+		plainRadioButton.addActionListener(new ActionListener(){
+			public void actionPerformed(ActionEvent e){
+				if(plainRadioButton.isSelected()){
+					boldRadioButton.setSelected(false);
+				}else{
+					boldRadioButton.setSelected(true);
+				}
+			}
+		});
+		
+		boldRadioButton.setText("Bold");
+		boldRadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
+		boldRadioButton.setMargin(new Insets(0, 0, 0, 0));
+		boldRadioButton.addActionListener(new ActionListener(){
+			public void actionPerformed(ActionEvent e){
+				if(boldRadioButton.isSelected()){
+					plainRadioButton.setSelected(false);
+				}else{
+					plainRadioButton.setSelected(true);
+				}
+			}
+		});
+		
+		italicRadioButton.setText("Italic");
+		italicRadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
+		italicRadioButton.setMargin(new Insets(0, 0, 0, 0));
+
+		labelOnCheckBox.setText("Label On");
+		labelOnCheckBox.setSelected(faceVisualizable.isLabelOn());
+		labelOnCheckBox.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
+		labelOnCheckBox.setMargin(new Insets(0, 0, 0, 0));
+
+		if(faceVisualizable.getLabelStyle() == 0){
+			plainRadioButton.setSelected(true);
+			boldRadioButton.setSelected(false);
+			italicRadioButton.setSelected(false);
+		}
+		if(faceVisualizable.getLabelStyle() == 1){
+			plainRadioButton.setSelected(false);
+			boldRadioButton.setSelected(true);
+			italicRadioButton.setSelected(false);
+		}
+		if(faceVisualizable.getLabelStyle() == 2){
+			plainRadioButton.setSelected(true);
+			boldRadioButton.setSelected(false);
+			italicRadioButton.setSelected(true);
+		}
+		if(faceVisualizable.getLabelStyle() == 3){
+			plainRadioButton.setSelected(false);
+			boldRadioButton.setSelected(true);
+			italicRadioButton.setSelected(true);
+		}
+		
+		colorLabel.setText("Color");
+		colorButton.setText(" ");
+		colorButton.setBackground(faceVisualizable.getLabelColor());
+		colorButton.addActionListener(new ActionListener(){
+			public void actionPerformed(ActionEvent e){
+				colorButton.setBackground(JColorChooser.showDialog(null, "Choose Label Color", colorButton.getBackground()));
+			}
+		});
+		
+		GroupLayout labelPanelLayout = new GroupLayout(labelPanel);
+		labelPanel.setLayout(labelPanelLayout);
+		labelPanelLayout.setHorizontalGroup(
+				labelPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING)
+				.addGroup(labelPanelLayout.createSequentialGroup()
+						.addContainerGap()
+						.addGroup(labelPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING)
+								.addGroup(labelPanelLayout.createSequentialGroup()
+										.addComponent(plainRadioButton)
+										.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)
+										.addComponent(boldRadioButton)
+										.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)
+										.addComponent(italicRadioButton))
+										.addGroup(labelPanelLayout.createSequentialGroup()
+												.addComponent(fontLabel)
+												.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)
+												.addComponent(fontComboBox, GroupLayout.PREFERRED_SIZE, 103, GroupLayout.PREFERRED_SIZE)))
+												.addGap(34, 34, 34)
+												.addGroup(labelPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING)
+														.addGroup(labelPanelLayout.createSequentialGroup()
+																.addGroup(labelPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING)
+																		.addComponent(sizeLabel)
+																		.addComponent(colorLabel))
+																		.addGap(21, 21, 21)
+																		.addGroup(labelPanelLayout.createParallelGroup(GroupLayout.Alignment.TRAILING)
+																				.addComponent(sizeComboBox, GroupLayout.PREFERRED_SIZE, 73, GroupLayout.PREFERRED_SIZE)
+																				.addComponent(colorButton, GroupLayout.PREFERRED_SIZE, 73, GroupLayout.PREFERRED_SIZE)))
+																				.addComponent(labelOnCheckBox))
+																				.addGap(30, 30, 30))
+		);
+		labelPanelLayout.setVerticalGroup(
+				labelPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING)
+				.addGroup(labelPanelLayout.createSequentialGroup()
+						.addContainerGap()
+						.addGroup(labelPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING)
+								.addGroup(labelPanelLayout.createSequentialGroup()
+										.addGroup(labelPanelLayout.createParallelGroup(GroupLayout.Alignment.BASELINE)
+												.addComponent(fontLabel)
+												.addComponent(fontComboBox, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))
+												.addGap(18, 18, 18)
+												.addGroup(labelPanelLayout.createParallelGroup(GroupLayout.Alignment.BASELINE)
+														.addComponent(plainRadioButton)
+														.addComponent(boldRadioButton)
+														.addComponent(italicRadioButton)
+														.addComponent(labelOnCheckBox)))
+														.addGroup(labelPanelLayout.createParallelGroup(GroupLayout.Alignment.BASELINE)
+																.addComponent(sizeLabel)
+																.addComponent(sizeComboBox, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)))
+																.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+																.addGroup(labelPanelLayout.createParallelGroup(GroupLayout.Alignment.BASELINE)
+																		.addComponent(colorLabel)
+																		.addComponent(colorButton))
+																		.addGap(24, 24, 24))
+		);
+	}
+	
+	private void mountElementPanel(){
+		elementPanel.setBorder(BorderFactory.createTitledBorder("Nodes"));
+		
+		fillTypeLabel.setText("Fill Type");
+		fillTypeComboBox.setModel(new DefaultComboBoxModel(new String[] { "NONE", "Transparent", "Opaque" }));
+		fillTypeComboBox.setSelectedItem(faceVisualizable.getFillType());
+		
+		intensityLabel.setText("Intensity");
+		colorElementLabel.setText("Color");
+		colorElementButton.setText(" ");
+		colorElementButton.setBackground(faceVisualizable.getColor());
+		colorElementButton.addActionListener(new ActionListener(){
+			public void actionPerformed(ActionEvent e){
+				colorElementButton.setBackground(JColorChooser.showDialog(null, "Choose Label Color", colorElementButton.getBackground()));
+			}
+		});
+		
+		intensityTextField.setText("0.50");
+
+		GroupLayout elementPanelLayout = new GroupLayout(elementPanel);
+		elementPanel.setLayout(elementPanelLayout);
+		elementPanelLayout.setHorizontalGroup(
+				elementPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING)
+				.addGroup(elementPanelLayout.createSequentialGroup()
+						.addContainerGap()
+						.addComponent(fillTypeLabel)
+						.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)
+						.addComponent(fillTypeComboBox, GroupLayout.PREFERRED_SIZE, 87, GroupLayout.PREFERRED_SIZE)
+						.addGap(32, 32, 32)
+						.addGroup(elementPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING)
+								.addComponent(colorElementLabel)
+								.addComponent(intensityLabel))
+								.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)
+								.addGroup(elementPanelLayout.createParallelGroup(GroupLayout.Alignment.TRAILING, false)
+										.addComponent(intensityTextField)
+										.addComponent(colorElementButton, GroupLayout.DEFAULT_SIZE, 73, Short.MAX_VALUE))
+										.addContainerGap(30, Short.MAX_VALUE))
+		);
+		elementPanelLayout.setVerticalGroup(
+				elementPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING)
+				.addGroup(elementPanelLayout.createSequentialGroup()
+						.addContainerGap()
+						.addGroup(elementPanelLayout.createParallelGroup(GroupLayout.Alignment.BASELINE)
+								.addComponent(fillTypeLabel)
+								.addComponent(intensityLabel)
+								.addComponent(fillTypeComboBox, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
+								.addComponent(intensityTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))
+								.addGap(14, 14, 14)
+								.addGroup(elementPanelLayout.createParallelGroup(GroupLayout.Alignment.BASELINE)
+										.addComponent(colorElementLabel)
+										.addComponent(colorElementButton))
+										.addContainerGap(GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+		);
+	}
+	
+	public void approvedPerform(){
+		faceVisualizable.setLabelFontType((String) fontComboBox.getSelectedItem());
+		
+		faceVisualizable.setLabelSize(Integer.parseInt((String)sizeComboBox.getSelectedItem()));
+		
+		if(plainRadioButton.isSelected()){
+			faceVisualizable.setLabelStyle((byte)(Font.PLAIN));
+		}
+		if(boldRadioButton.isSelected()){
+			faceVisualizable.setLabelStyle((byte)(Font.BOLD));
+		}
+		if(italicRadioButton.isSelected()){
+			faceVisualizable.setLabelStyle((byte)(Font.ITALIC));
+		}
+		if(boldRadioButton.isSelected() && italicRadioButton.isSelected()){
+			faceVisualizable.setLabelStyle((byte)(Font.BOLD + Font.ITALIC));
+		}
+		
+		if(labelOnCheckBox.isSelected()){
+			faceVisualizable.setLabelOn(true);
+		} else {
+			faceVisualizable.setLabelOn(false);
+		}
+		
+		faceVisualizable.setLabelColor(colorButton.getBackground());
+		
+		faceVisualizable.setFillType((String) fillTypeComboBox.getSelectedItem());
+		
+		float aux = Float.parseFloat(intensityTextField.getText());
+		if(aux > 1.0f){
+			aux = 1.0f;
+		}else if(aux < 0){
+			aux = 0f;
+		}
+		intensityTextField.setText(aux+"");
+		faceVisualizable.setIntensity(aux);
+		
+		faceVisualizable.setColor(colorElementButton.getBackground());
+	}
+
+}

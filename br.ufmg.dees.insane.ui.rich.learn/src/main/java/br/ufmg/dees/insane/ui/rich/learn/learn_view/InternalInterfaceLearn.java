@@ -21,6 +21,7 @@ import javax.swing.JToolBar;
 import javax.swing.KeyStroke;
 import javax.swing.WindowConstants;
 
+import PROVISORIO.FaceSettingsCommand;
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.InsaneProperties;
@@ -171,6 +172,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	private Command setSpinMouseCmd = new SetSpinMouseCommand(this);
 	private Command setMoveMouseCmd = new SetMoveMouseCommand(this);
 	
+	private Command teste = new FaceSettingsCommand(this);
 // ****************************************************************************
 //  								Menus
 // ****************************************************************************	
@@ -717,6 +719,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	    menuSettings.setMnemonic(KeyEvent.VK_S);
 		
 		menuSettings.add(itemSettings);
+			itemSettings.setCommand(teste);
 			itemSettings.setMnemonic(KeyEvent.VK_S);
 		    itemSettings.addActionListener(this);
 		

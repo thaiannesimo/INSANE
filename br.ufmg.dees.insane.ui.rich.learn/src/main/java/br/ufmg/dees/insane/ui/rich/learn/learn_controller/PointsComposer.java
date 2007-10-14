@@ -27,7 +27,7 @@ public class PointsComposer implements Composable{
 	private ArrayList<Draw> points  = new ArrayList<Draw>();
 	private boolean isOn = true;
 	public static final String POINTS_COMPOSER = "POINTS_COMPOSER";
-	private VertexVisualizable edgeVisualizable;
+	private VertexVisualizable vertexVisualizable;
 
 //	********************************************************************************************************	
 
@@ -39,7 +39,7 @@ public class PointsComposer implements Composable{
 	public PointsComposer(IView view, Assembler assembler){
 		this.view = view;
 		this.assembler = assembler;
-		this.edgeVisualizable = ((LearnViewState)view.getViewState()).getPointVisualizable();
+		this.vertexVisualizable = ((LearnViewState)view.getViewState()).getPointVisualizable();
 	}
 
 //	********************************************************************************************************
@@ -63,15 +63,15 @@ public class PointsComposer implements Composable{
 		while(pts.hasNext()) {
 			MarkDraw pd = (MarkDraw) pts.next();
 			
-			pd.setSize(new Dimension(edgeVisualizable.getMarkSize(),edgeVisualizable.getMarkSize()));
-			pd.setMarkColor(edgeVisualizable.getColor());
-			pd.setType(edgeVisualizable.getMarkType());
-			pd.setLabelOn(edgeVisualizable.isLabelOn());
-			pd.setLabelPlace(edgeVisualizable.getLabelPlace());
-			pd.setLabelSize(edgeVisualizable.getLabelSize());
-		    pd.setLabelStyle(edgeVisualizable.getLabelStyle());
-		    pd.setLabelFont(edgeVisualizable.getLabelFontType());
-		    pd.setLabelColor(edgeVisualizable.getLabelColor());
+			pd.setSize(new Dimension(vertexVisualizable.getMarkSize(),vertexVisualizable.getMarkSize()));
+			pd.setMarkColor(vertexVisualizable.getColor());
+			pd.setType(vertexVisualizable.getMarkType());
+			pd.setLabelOn(vertexVisualizable.isLabelOn());
+			pd.setLabelPlace(vertexVisualizable.getLabelPlace());
+			pd.setLabelSize(vertexVisualizable.getLabelSize());
+		    pd.setLabelStyle(vertexVisualizable.getLabelStyle());
+		    pd.setLabelFont(vertexVisualizable.getLabelFontType());
+		    pd.setLabelColor(vertexVisualizable.getLabelColor());
 		    
 			pd.draw(g);
 		}

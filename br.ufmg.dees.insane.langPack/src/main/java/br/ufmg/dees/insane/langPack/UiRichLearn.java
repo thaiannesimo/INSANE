@@ -201,6 +201,40 @@ public class UiRichLearn extends ListResourceBundle {
 		{"uiElementDampingMatrixDialog", "Damping Matrix"},
 		
 
+		//Settings Dialog
+		{"uiComposersSettingsDialog", "Composers"},
+		{"uiGridSettingsDialog", "Grid"},
+		{"uiNodesSettingsDialog", "Nodes"},
+		{"uiGaussSettingsDialog", "Gauss"},
+		{"uiPointsSettingsDialog", "Points"},
+		{"uiElementsSettingsDialog", "Elements"},
+		{"uiEquationsSettingsDialog", "Equations"},
+		{"uiApplySettingsDialog", "Apply"},
+		{"uiSettingsDialog", "Settings Dialog"},
+		
+		//Composers Settings Panel
+		{"uiNodesComposersSettings", "Nodes Composer On"},
+		{"uiGaussComposersSettings", "Gauss Composer On"},
+		{"uiPointsComposersSettings", "Points Composer On"},
+		{"uiElementsComposersSettings", "Elements Composer On"},
+		{"uiEquationsComposersSettings", "Equations Composer On"},
+		{"uiRestraintsComposersSettings", "Restraints Composer On"},
+
+		//Label Settings Panel
+		{"uilabelLabelSettings", "Label"},
+		{"uiFontLabelSettings", "Font"},
+		{"uiSizeLabelSettings", "Size"},
+		{"uiPlainLabelSettings", "Plain"},
+		{"uiBoldLabelSettings", "Bold"},
+		{"uiItalicLabelSettings", "Italic"},
+		{"uiLabelOnLabelSettings", "Label On"},
+		{"uiColorLabelSettings", "Color"},
+		{"uiChooseLabelColorLabelSettings", "Choose Label Color"},
+
+		//Gauss Settings Panel
+		{"uiMarkTypeGaussSettings", "Mark Type"},
+		{"uiChooseMarkColorGaussSettings", "Choose Mark Color"},
+
 	};
 	
 }

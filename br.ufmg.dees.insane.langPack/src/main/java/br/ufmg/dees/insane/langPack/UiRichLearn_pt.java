@@ -200,6 +200,39 @@ public class UiRichLearn_pt extends ListResourceBundle {
 		{"uiElementDampingMatrixDialog", "Matriz de Amortecimento"},
 		
 		
+		//Settings Dialog
+		{"uiComposersSettingsDialog", "Compositores"},
+		{"uiGridSettingsDialog", "Grid"},
+		{"uiNodesSettingsDialog", "N\u00f3s"},
+		{"uiGaussSettingsDialog", "Gauss"},
+		{"uiPointsSettingsDialog", "Pontos"},
+		{"uiElementsSettingsDialog", "Elementos"},
+		{"uiEquationsSettingsDialog", "Equa\u00e7\u00f5es"},
+		{"uiApplySettingsDialog", "Aplicar"},
+		{"uiSettingsDialog", "Di\u00e1logo de Configura\u00e7\u00f5es"},
+		
+		//Composers Settings Panel
+		{"uiNodesComposersSettings", "Compositor de N\u00f3s Ligado"},
+		{"uiGaussComposersSettings", "Compositor de Gauss Ligado"},
+		{"uiPointsComposersSettings", "Compositor de Pontos Ligado"},
+		{"uiElementsComposersSettings", "Compositor de Elementos Ligado"},
+		{"uiEquationsComposersSettings", "Compositor de Equa\u00e7\u00f5es Ligado"},
+		{"uiRestraintsComposersSettings", "Compositor de Restri\u00e7\u00f5es Ligado"},
+		
+		//Label Settings Panel
+		{"uilabelLabelSettings", "Nome"},
+		{"uiFontLabelSettings", "Fonte"},
+		{"uiSizeLabelSettings", "Tam."},
+		{"uiPlainLabelSettings", "Plano"},
+		{"uiBoldLabelSettings", "Negrito"},
+		{"uiItalicLabelSettings", "It\u00e1lico"},
+		{"uiLabelOnLabelSettings", "Nome Ligado"},
+		{"uiColorLabelSettings", "Cor"},
+		{"uiChooseLabelColorLabelSettings", "Escolha a Cor do Nome"},
+		
+		//Gauss Settings Panel
+		{"uiMarkTypeGaussSettings", "Tipo Marca"},
+		{"uiChooseMarkColorGaussSettings", "Escolha a Cor da Marca"},
 	};
 	
 }

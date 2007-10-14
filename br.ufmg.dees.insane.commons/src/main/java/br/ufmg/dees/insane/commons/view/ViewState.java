@@ -415,6 +415,22 @@ public class ViewState implements Serializable {
         this.generalVisualizable = generalVisualizable;
     }
 
+	public Color getBgColor() {
+		return bgcolor;
+	}
+
+	public void setBgColor(Color bgcolor) {
+		this.bgcolor = bgcolor;
+	}
+
+	public Color getGridColor() {
+		return gridColor;
+	}
+
+	public void setGridColor(Color gridColor) {
+		this.gridColor = gridColor;
+	}
+
 
    
 }//End Of This Class
