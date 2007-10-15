@@ -53,8 +53,10 @@ public class MicroplaneDegeneration extends Degeneration {
 	/** The material of this Degeneration.*/
 	private Material material;
 	
+	/** The constitutive model of this Degeneration.*/
 	public MicroplaneConstModel MicroplaneCM;
 	
+	/** The analysis model of this Degeneration.*/
 	public MicroplanePointModel MicroplanePM;
 	
 	public MicroplaneDegeneration(){
@@ -63,28 +65,28 @@ public class MicroplaneDegeneration extends Degeneration {
 	}
 	
 	/**
-	 * @return the microplaneCM
+	 * @return the constitutive model of this Degeneration.
 	 */
 	public MicroplaneConstModel getMicroplaneCM() {
 		return MicroplaneCM;
 	}
 
 	/**
-	 * @param microplaneCM the microplaneCM to set
+	 * @param microplaneCM the constitutive model to set
 	 */
 	public void setMicroplaneCM(MicroplaneConstModel microplaneCM) {
 		MicroplaneCM = microplaneCM;
 	}
 
 	/**
-	 * @return the microplanePM
+	 * @return the analysis model of this Degeneration.
 	 */
 	public MicroplanePointModel getMicroplanePM() {
 		return MicroplanePM;
 	}
 
 	/**
-	 * @param microplanePM the microplanePM to set
+	 * @param microplanePM the analysis model to set
 	 */
 	public void setMicroplanePM(MicroplanePointModel microplanePM) {
 		MicroplanePM = microplanePM;
@@ -121,6 +123,20 @@ public class MicroplaneDegeneration extends Degeneration {
 		radius = a;
 	}
 	
+	/**
+	 * @return the material
+	 */
+	public Material getMaterial() {
+		return material;
+	}
+
+	/**
+	 * @param material the material to set
+	 */
+	public void setMaterial(Material material) {
+		this.material = material;
+	}
+	
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.materialMedia.degeneration.Degeneration#getNumberOfPoints()
 	 */
@@ -133,8 +149,6 @@ public class MicroplaneDegeneration extends Degeneration {
 	 */
 	@Override
 	public void init() {
-		Representation repr = this.getRepresentation();
-		repr.init();
 		ListIterator<MaterialPoint> mps = materialPoints.listIterator();
 		while(mps.hasNext()) {
 			MaterialPoint mp = mps.next();
@@ -268,20 +282,5 @@ public class MicroplaneDegeneration extends Degeneration {
 		Cs.scale(factor);
 		return Cs;
 	}
-
-	/**
-	 * @return the material
-	 */
-	public Material getMaterial() {
-		return material;
-	}
-
-	/**
-	 * @param material the material to set
-	 */
-	public void setMaterial(Material material) {
-		this.material = material;
-	}
-
 	
 }

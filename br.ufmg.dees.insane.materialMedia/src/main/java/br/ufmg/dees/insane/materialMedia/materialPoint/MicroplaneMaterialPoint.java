@@ -142,13 +142,5 @@ public class MicroplaneMaterialPoint extends MaterialPoint{
         this.setConstitutiveVariables(MicroplaneConstModel.MICROPLANE, this);
         this.cm.init(this.previousVariables, this.constitutiveVariables, this.continuousPointModel, this.material);
     }
-    
-    
-	
-    
-
-
-    
-    
 
 }

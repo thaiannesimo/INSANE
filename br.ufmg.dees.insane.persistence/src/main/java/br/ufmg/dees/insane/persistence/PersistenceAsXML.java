@@ -88,8 +88,8 @@ import br.ufmg.dees.insane.continuousPointModel.PolarPlaneStressPoint;
 import br.ufmg.dees.insane.continuousPointModel.ReissnerMindlinPlatePoint;
 import br.ufmg.dees.insane.continuousPointModel.TimoPoint;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.KuhlMicrConstModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.LinearElasticConstModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.OnePointConstModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.PolarVonMisesConstModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.VonMisesConstModel;
@@ -1321,9 +1321,9 @@ public class PersistenceAsXML implements Persistence, Observer {
 											model.add(cm);
 										}
 									}
-									else if (text.equals("KuhlMicrConstModel")) {
+									else if (text.equals("MicroplaneConstModel")) {
 										if (model.getConstitutiveModel(text) == null) {
-											cm = new KuhlMicrConstModel();
+											cm = new MicroplaneConstModel();
 											model.add(cm);
 										}
 									}
@@ -1501,6 +1501,15 @@ public class PersistenceAsXML implements Persistence, Observer {
 								((MicroplaneDegeneration) dg).setRadius(Double.parseDouble(text));
 							}
 						}// end of Read "<radius ...>"
+						
+						// Read "<material ...>"
+						xmlElement = degenerationNode.getFirstChildWithName(new QName(ns,"MPmaterial"));
+						if (!(xmlElement==null)){
+							text = xmlElement.getText().trim(); 
+							if (dg instanceof MicroplaneDegeneration) {
+								((MicroplaneDegeneration) dg).setMaterial(model.getMaterial(text));
+							}
+						}// end of Read "<material ...>"
 
 						model.add(dg);
 					}// end of each Degeneration
