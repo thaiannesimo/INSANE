@@ -187,4 +187,9 @@ public class T10 extends TriangularC0 {
 		return a;
 	}
 
+	@Override
+	public int getNumberOfNodes() {
+		return 10;
+	}
+
 }

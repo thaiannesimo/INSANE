@@ -35,7 +35,7 @@ import br.ufmg.dees.insane.util.IVector;
  * @since September 2004, last modified September 2007
  */
 public class H20 extends HexahedralC0 {
-	
+
 	private static final long serialVersionUID = 1L;
 
 	@Override
@@ -336,6 +336,11 @@ public class H20 extends HexahedralC0 {
 	public int[] getDerivedIntegrationOrder() {
 		int[] a = {3, 3, 3};
 		return a;
+	}
+
+	@Override
+	public int getNumberOfNodes() {
+		return 20;
 	}
 
 }

@@ -109,4 +109,9 @@ public class L2 extends LineC0 {
 		return a;
 	}
 
+	@Override
+	public int getNumberOfNodes() {
+		return 2;
+	}
+
 }

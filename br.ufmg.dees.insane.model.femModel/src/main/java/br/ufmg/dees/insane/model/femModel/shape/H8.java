@@ -35,7 +35,7 @@ import br.ufmg.dees.insane.util.IVector;
  * @since August 2004, last modified September 2007
  */
 public class H8 extends HexahedralC0 {
-	
+
 	private static final long serialVersionUID = 1L;
 
 	@Override
@@ -200,6 +200,11 @@ public class H8 extends HexahedralC0 {
 	public int[] getDerivedIntegrationOrder() {
 		int[] a = {2, 2, 2};
 		return a;
+	}
+
+	@Override
+	public int getNumberOfNodes() {
+		return 8;
 	}
 
 }

@@ -156,4 +156,9 @@ public class T6 extends TriangularC0 {
 		return a;
 	}
 
+	@Override
+	public int getNumberOfNodes() {
+		return 6;
+	}
+
 }

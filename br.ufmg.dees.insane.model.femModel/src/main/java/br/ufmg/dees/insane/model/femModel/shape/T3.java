@@ -129,4 +129,9 @@ public class T3 extends TriangularC0 {
 		return a;
 	}
 
+	@Override
+	public int getNumberOfNodes() {
+		return 3;
+	}
+
 }

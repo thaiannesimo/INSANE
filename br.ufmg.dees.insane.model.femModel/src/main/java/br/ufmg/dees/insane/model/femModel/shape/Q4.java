@@ -142,4 +142,9 @@ public class Q4 extends QuadrilateralC0 {
 		return a;
 	}
 
+	@Override
+	public int getNumberOfNodes() {
+		return 4;
+	}
+
 }

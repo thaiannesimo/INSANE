@@ -180,4 +180,9 @@ public class Q9 extends QuadrilateralC0 {
 		return a;
 	}
 
+	@Override
+	public int getNumberOfNodes() {
+		return 9;
+	}
+
 }

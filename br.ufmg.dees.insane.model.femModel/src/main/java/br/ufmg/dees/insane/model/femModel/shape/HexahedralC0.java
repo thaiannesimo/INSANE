@@ -3,6 +3,12 @@
  */
 package br.ufmg.dees.insane.model.femModel.shape;
 
+import java.util.ArrayList;
+
+import br.ufmg.dees.insane.model.femModel.node.ElementArea;
+import br.ufmg.dees.insane.model.femModel.node.ElementLine;
+import br.ufmg.dees.insane.model.femModel.node.ElementNode;
+import br.ufmg.dees.insane.model.femModel.node.ElementVolume;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
 import br.ufmg.dees.insane.util.numericalIntegration.GaussPoint;
@@ -15,46 +21,64 @@ import br.ufmg.dees.insane.util.numericalIntegration.IntegrationPoint;
  */
 public abstract class HexahedralC0 extends ShapeC0 {
 
-    @Override
-    public IMatrix getIntegrationPointsNaturalCoords(){
+	@Override
+	public IMatrix getIntegrationPointsNaturalCoords(){
 
-	IntegrationPoint ip = new GaussPoint();
-	IMatrix ipMatrix = new IMatrix(3,this.getIntegrationOrder()*this.getIntegrationOrder()*this.getIntegrationOrder());
-	int cont = 0;
-	for(int m = 0; m < (this.getIntegrationOrder()); m++)
-	{
-	    for(int q = 0; q < (this.getIntegrationOrder()); q++)
-	    {
-		for(int r = 0; r < (this.getIntegrationOrder()); r++)
+		IntegrationPoint ip = new GaussPoint();
+		IMatrix ipMatrix = new IMatrix(3,this.getIntegrationOrder()*this.getIntegrationOrder()*this.getIntegrationOrder());
+		int cont = 0;
+		for(int m = 0; m < (this.getIntegrationOrder()); m++)
 		{
-		    ipMatrix.setElement(0, cont,ip.getCoord(this.getIntegrationOrder()-1, m));
-		    ipMatrix.setElement(1, cont,ip.getCoord(this.getIntegrationOrder()-1, q));
-		    ipMatrix.setElement(2, cont,ip.getCoord(this.getIntegrationOrder()-1, r));
-		    cont++;
+			for(int q = 0; q < (this.getIntegrationOrder()); q++)
+			{
+				for(int r = 0; r < (this.getIntegrationOrder()); r++)
+				{
+					ipMatrix.setElement(0, cont,ip.getCoord(this.getIntegrationOrder()-1, m));
+					ipMatrix.setElement(1, cont,ip.getCoord(this.getIntegrationOrder()-1, q));
+					ipMatrix.setElement(2, cont,ip.getCoord(this.getIntegrationOrder()-1, r));
+					cont++;
+				}
+
+			}
 		}
-
-	    }
+		return ipMatrix;
 	}
-	return ipMatrix;
-    }
 
-    @Override
-    public IVector getIntegrationPointsWeights(){
-	IntegrationPoint ip = new GaussPoint();
-	IVector weight = new IVector(this.getIntegrationOrder()*this.getIntegrationOrder()*this.getIntegrationOrder());
-	int cont = 0;
-	for(int m = 0; m < (this.getIntegrationOrder()); m++)
-	{
-	    for(int q = 0; q < (this.getIntegrationOrder()); q++)
-	    {
-		for(int r = 0; r < (this.getIntegrationOrder()); r++)
+	@Override
+	public IVector getIntegrationPointsWeights(){
+		IntegrationPoint ip = new GaussPoint();
+		IVector weight = new IVector(this.getIntegrationOrder()*this.getIntegrationOrder()*this.getIntegrationOrder());
+		int cont = 0;
+		for(int m = 0; m < (this.getIntegrationOrder()); m++)
 		{
-		    weight.setElement(cont, ip.getWeight(this.getIntegrationOrder()-1, m)*ip.getWeight(this.getIntegrationOrder()-1, q)*ip.getWeight(this.getIntegrationOrder()-1, r));
-		    cont++;
+			for(int q = 0; q < (this.getIntegrationOrder()); q++)
+			{
+				for(int r = 0; r < (this.getIntegrationOrder()); r++)
+				{
+					weight.setElement(cont, ip.getWeight(this.getIntegrationOrder()-1, m)*ip.getWeight(this.getIntegrationOrder()-1, q)*ip.getWeight(this.getIntegrationOrder()-1, r));
+					cont++;
+				}
+			}
 		}
-	    }
+		return weight;
 	}
-	return weight;
-    }
+
+	@Override
+	public ArrayList<ElementArea> getAreas(ArrayList<ElementNode> incidence) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public ArrayList<ElementLine> getLines(ArrayList<ElementNode> incidence) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public ArrayList<ElementVolume> getVolumes(ArrayList<ElementNode> incidence) {
+		// TODO Auto-generated method stub
+		return null;
+	}
 
 }

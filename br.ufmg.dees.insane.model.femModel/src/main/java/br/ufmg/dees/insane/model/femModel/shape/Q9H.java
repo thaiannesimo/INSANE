@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.util.IVector;
  * @author Samir Saliba, Roque Pitangueira
  * @since July 2006, last modified September 2007
  */
-public class Q9H extends QuadrilateralC0 {
+public class Q9H extends Q9 {
 
 	private static final long serialVersionUID = 1L;
 
@@ -210,32 +210,6 @@ public class Q9H extends QuadrilateralC0 {
 	@Override
 	public String getType() {
 		return "Q9H";
-	}
-
-	@Override
-	public Shape getLineShape() {
-		return new L3();
-	}
-
-	@Override
-	public Shape getAreaShape() {
-		return new Q9();
-	}
-
-	@Override
-	public Shape getVolumeShape() {
-		return new Q9();
-	}
-
-	@Override
-	public int getIntegrationOrder() {
-		return 3;
-	}
-
-	@Override
-	public int[] getDerivedIntegrationOrder() {
-		int[] a = {3, 3};
-		return a;
 	}
 
 }

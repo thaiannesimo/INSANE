@@ -28,7 +28,6 @@ package br.ufmg.dees.insane.model.femModel.shape;
 import java.io.Serializable;
 
 import br.ufmg.dees.insane.util.IMatrix;
-import br.ufmg.dees.insane.util.IVector;
 
 /** 
  * A class representing Shape functions of C0 continuity
@@ -43,17 +42,17 @@ public abstract class ShapeC0 implements Shape, Serializable {
 	}
 
 	/** 
-	 * Returns the natural coordinates of the points to exact integration of this shape function times itself.
-	 * @return The matrix with the natural coordinates per column.
-	 */
-	public abstract IMatrix getIntegrationPointsNaturalCoords();
-	
-	/** 
-	 * Returns the weights of the points to exact integration of this shape function times itself.
-	 * @return The vector with the weights per column.
-	 */
-	public abstract IVector getIntegrationPointsWeights();
-	
+//	 * Returns the natural coordinates of the points to exact integration of this shape function times itself.
+//	 * @return The matrix with the natural coordinates per column.
+//	 */
+//	public abstract IMatrix getIntegrationPointsNaturalCoords();
+//	
+//	/** 
+//	 * Returns the weights of the points to exact integration of this shape function times itself.
+//	 * @return The vector with the weights per column.
+//	 */
+//	public abstract IVector getIntegrationPointsWeights();
+//	
 	/**
 	 * Returns the number of points in one direction to exact integration of this shape function times itself.
 	 * @return The number of points to exact integration
