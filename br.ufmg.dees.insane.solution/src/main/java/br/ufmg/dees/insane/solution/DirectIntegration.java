@@ -76,49 +76,77 @@ public class DirectIntegration extends DynamicEquilibriumPath {
 				buu = new IMatrix(cuu.getNumRow(), cuu.getNumCol());
 			}
 
-			Iterator<LoadCombination> it = this.assembler.getModel().getLoadCombinationsList().iterator();
-			while (it.hasNext()){
-				LoadCombination lcomb = it.next();
-				System.out.println("Solving for Load Combination "+lcomb.getLabel());
-				this.loadCombination = Integer.parseInt(lcomb.getLabel());
+			System.out.println("Solving for Load Combination "+ loadCombination.getLabel());
 
-				//Persisting initial conditions
-				assembler.setXp();
-				this.currentStep = 0;
-				timeVector.setElement(0, 0.0);
-				timeVector.setElement(1, 0.0);
-				assembler.update();
-				this.hasChanged();
-				this.setChanged();
-				this.notifyObservers(this);
+			//Persisting initial conditions
+			assembler.setXp();
+			this.currentStep = 0;
+			timeVector.setElement(0, 0.0);
+			timeVector.setElement(1, 0.0);
+			assembler.update();
+			this.hasChanged();
+			this.setChanged();
+			this.notifyObservers(this);
 
-				IVector aux = new IVector(assembler.getSizeOfXu());
-				forces = new IMatrix(assembler.getSizeOfXu(),2);
-				deltaX = new IVector(assembler.getSizeOfXu());
-				numMaxSteps=(int)(this.getEndTime()/this.getTimeStepLength());
+			IVector aux = new IVector(assembler.getSizeOfXu());
+			forces = new IMatrix(assembler.getSizeOfXu(),2);
+			deltaX = new IVector(assembler.getSizeOfXu());
+			numMaxSteps=(int)(this.getEndTime()/this.getTimeStepLength());
 
-				//The first step is performed out of the "for" loop in order to initialize the acceleration
-				timeVector.setElement(0, 0.0);
-				timeVector.setElement(1, this.getTimeStepLength());
+			//The first step is performed out of the "for" loop in order to initialize the acceleration
+			timeVector.setElement(0, 0.0);
+			timeVector.setElement(1, this.getTimeStepLength());
+
+			assembler.initLoading();
+			assembler.addLoading(loadCombination, timeVector.getElement(0));
+			aux = assembler.getNp();
+			aux.add(assembler.getEp());
+			aux.add(this.getPrescribedStateVarEqForces());
+			this.forces.setColumn(0, aux);
+			assembler.initLoading();
+			assembler.addLoading(loadCombination, timeVector.getElement(1));
+			aux = assembler.getNp();
+			aux.add(assembler.getEp());
+			aux.add(this.getPrescribedStateVarEqForces());
+			this.forces.setColumn(1, aux);
+
+			//assembler.setXp();
+			this.x = assembler.getXu();
+			this.derivedX = assembler.getDerivedXu();
+			//initializes the acceleration in the first step only
+			this.initialAcceleration();	
+
+			this.kinematicSolver();
+
+			assembler.setXu(x);
+			assembler.setDerivedXu(derivedX);
+			assembler.setSecondDerivedXu(secondDerivedX);
+
+			//this.staticSolver();
+
+			this.currentStep = 1;
+			assembler.update();
+			this.hasChanged();
+			this.setChanged();
+			this.notifyObservers(this);
+			//End of the first integration step
+
+			for(currentStep=2; currentStep<=numMaxSteps; currentStep++)	{
+				timeVector.setElement(0,timeVector.getElement(1));
+				timeVector.setElement(1,currentStep*this.getTimeStepLength());
 
 				assembler.initLoading();
-				assembler.addLoading(lcomb, timeVector.getElement(0));
+				assembler.addLoading(loadCombination, timeVector.getElement(0));
 				aux = assembler.getNp();
 				aux.add(assembler.getEp());
 				aux.add(this.getPrescribedStateVarEqForces());
 				this.forces.setColumn(0, aux);
 				assembler.initLoading();
-				assembler.addLoading(lcomb, timeVector.getElement(1));
+				assembler.addLoading(loadCombination, timeVector.getElement(1));
 				aux = assembler.getNp();
 				aux.add(assembler.getEp());
 				aux.add(this.getPrescribedStateVarEqForces());
 				this.forces.setColumn(1, aux);
-
-				//assembler.setXp();
-				this.x = assembler.getXu();
-				this.derivedX = assembler.getDerivedXu();
-				//initializes the acceleration in the first step only
-				this.initialAcceleration();	
 
 				this.kinematicSolver();
 
@@ -128,43 +156,10 @@ public class DirectIntegration extends DynamicEquilibriumPath {
 
 				//this.staticSolver();
 
-				this.currentStep = 1;
 				assembler.update();
 				this.hasChanged();
 				this.setChanged();
 				this.notifyObservers(this);
-				//End of the first integration step
-
-				for(currentStep=2; currentStep<=numMaxSteps; currentStep++)	{
-					timeVector.setElement(0,timeVector.getElement(1));
-					timeVector.setElement(1,currentStep*this.getTimeStepLength());
-
-					assembler.initLoading();
-					assembler.addLoading(lcomb, timeVector.getElement(0));
-					aux = assembler.getNp();
-					aux.add(assembler.getEp());
-					aux.add(this.getPrescribedStateVarEqForces());
-					this.forces.setColumn(0, aux);
-					assembler.initLoading();
-					assembler.addLoading(lcomb, timeVector.getElement(1));
-					aux = assembler.getNp();
-					aux.add(assembler.getEp());
-					aux.add(this.getPrescribedStateVarEqForces());
-					this.forces.setColumn(1, aux);
-
-					this.kinematicSolver();
-
-					assembler.setXu(x);
-					assembler.setDerivedXu(derivedX);
-					assembler.setSecondDerivedXu(secondDerivedX);
-
-					//this.staticSolver();
-
-					assembler.update();
-					this.hasChanged();
-					this.setChanged();
-					this.notifyObservers(this);
-				}
 			}
 		}
 		else {

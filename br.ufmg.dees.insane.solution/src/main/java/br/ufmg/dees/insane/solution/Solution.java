@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -28,7 +28,7 @@ package br.ufmg.dees.insane.solution;
 import java.util.Observer;
 
 import br.ufmg.dees.insane.assembler.Assembler;
-
+import br.ufmg.dees.insane.model.femModel.load.LoadCombination;
 
 /** 
  * An interface defining a solution for the discretized equation Ax" + Bx' + Cx = R - F;
@@ -65,5 +65,15 @@ public interface Solution{
 	public String getLabel();
 	
 	public abstract void addObserver(Observer arg0);
+	
+	/**
+	 * @return the loadCombination
+	 */
+	public LoadCombination getLoadCombination();
+
+	/**
+	 * @param loadCombination the loadCombination to set
+	 */
+	public void setLoadCombination(LoadCombination loadCombination);
 
 }

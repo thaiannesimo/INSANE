@@ -30,6 +30,7 @@ import java.util.Observable;
 import java.util.Observer;
 
 import br.ufmg.dees.insane.assembler.Assembler;
+import br.ufmg.dees.insane.model.femModel.load.LoadCombination;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
 import br.ufmg.dees.insane.util.imodal.IModal;
@@ -37,7 +38,7 @@ import br.ufmg.dees.insane.util.imodal.IModal;
 /**
  * This Solution solves the eigenvalue problem for a vibration modal problem.
  * @author Flavio Fonseca, Roque Pitangueira
- * @since September 2007
+ * @since September 2007, last modified October 2007
  */
 public class ModalVibration extends Observable implements Solution, ModalSolution, Observer, Serializable{
 
@@ -185,6 +186,18 @@ public class ModalVibration extends Observable implements Solution, ModalSolutio
 	 */
 	public void setCurrentMode(int currentMode) {
 		this.currentMode = currentMode;
+	}
+
+	@Override
+	public LoadCombination getLoadCombination() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public void setLoadCombination(LoadCombination loadCombination) {
+		// TODO Auto-generated method stub
+		
 	}
 
 }

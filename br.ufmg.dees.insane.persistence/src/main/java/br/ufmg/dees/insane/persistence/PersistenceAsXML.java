@@ -3930,7 +3930,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 			File newdir2;
 			
 			if (solution instanceof DynamicEquilibriumPath) {
-				newdir2 = new File(newdir1.getAbsolutePath() + File.separator + "LoadCombination" + fmt.format(((DynamicEquilibriumPath)solution).getLoadCombination()));
+				newdir2 = new File(newdir1.getAbsolutePath() + File.separator + "LoadCombination" + ((DynamicEquilibriumPath)solution).getLoadCombination().getLabel());
 			} else {
 				newdir2 = newdir1;
 			}

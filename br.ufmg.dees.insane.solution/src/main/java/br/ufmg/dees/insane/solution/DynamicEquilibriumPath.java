@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.solution;
 
 import br.ufmg.dees.insane.assembler.Assembler;
+import br.ufmg.dees.insane.model.femModel.load.LoadCombination;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
 
@@ -62,8 +63,8 @@ public abstract class DynamicEquilibriumPath extends EquilibriumPath {
 	/**The damping type.*/
 	protected String dampingType;
 	
-	/**The current load.*/
-	protected int loadCombination;
+	/**The current load combination.*/
+	protected LoadCombination loadCombination;
 	
 	/*The damping keys */
 	public static final String PRESCRIBED_DAMPING = "prescribed";
@@ -281,17 +282,13 @@ public abstract class DynamicEquilibriumPath extends EquilibriumPath {
 		assembler.setXp();
 	}
 
-	/**
-	 * @return the loadCombination
-	 */
-	public int getLoadCombination() {
+	@Override
+	public LoadCombination getLoadCombination() {
 		return loadCombination;
 	}
 
-	/**
-	 * @param loadCombination the loadCombination to set
-	 */
-	public void setLoadCombination(int loadCombination) {
+	@Override
+	public void setLoadCombination(LoadCombination loadCombination) {
 		this.loadCombination = loadCombination;
 	}
 }

@@ -34,7 +34,7 @@ import br.ufmg.dees.insane.solution.step.Step;
  * A class defining a Static Equilibrium Path
  *
  * @author Jamile Fuina, Roque Pitangueira, Flavio Fonseca
- * @since March 2005, last modified September 2007
+ * @since March 2005, last modified October 2007
  */
 public class StaticEquilibriumPath extends EquilibriumPath {
 	
@@ -140,5 +140,17 @@ public class StaticEquilibriumPath extends EquilibriumPath {
 	@Override
 	public void setAssembler(Assembler assembler) {
 		this.step.setAssembler(assembler);
+	}
+
+	@Override
+	public LoadCombination getLoadCombination() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public void setLoadCombination(LoadCombination loadCombination) {
+		// TODO Auto-generated method stub
+		
 	}
 }

@@ -182,14 +182,14 @@ public class InsaneStepConsoleWriter extends JFrame implements Observer {
 		
 		else if(arg instanceof DynamicEquilibriumPath){
 			String nbStep = String.valueOf(fmt2.format(((DynamicEquilibriumPath)arg).getCurrentStep()));
-			String nbLc = String.valueOf(fmt2.format(((DynamicEquilibriumPath)arg).getLoadCombination()));
+			String nbLc = ((DynamicEquilibriumPath)arg).getLoadCombination().getLabel();
 			
 			s = "";
 			if (cont == 0) {
 				s += "Dynamic Equilibrium Path \n\n";
 			}
 			
-			s += "Load Combination " + nbLc;
+			s += "Load Combination N\u00ba " + nbLc;
 			s += "\tSTEP-"+nbStep;
 			s += "\n";
 			s+= "File \"" + PersistenceAsXML.fileName + "-STEP-" + nbStep + "\" successfully saved.\n\n";
@@ -215,7 +215,7 @@ public class InsaneStepConsoleWriter extends JFrame implements Observer {
 
 		else{
 			s = "Steady State \n";
-			s+= "Solving for Load Case N\u00ba "+((FemModel)o).getLoadCombinationsList().get(cont).getLabel()+"\n";
+			s+= "Solving for Load Combination N\u00ba "+((FemModel)o).getLoadCombinationsList().get(cont).getLabel()+"\n";
 			s+= "File \"" + PersistenceAsXML.fileName + "-LoadComb"+ ((FemModel)o).getLoadCombinationsList().get(cont).getLabel() + "\" successfully saved.\n\n";
 
 			this.textAreaScrollPane.getVerticalScrollBar().setValue(textArea.getHeight()+50);

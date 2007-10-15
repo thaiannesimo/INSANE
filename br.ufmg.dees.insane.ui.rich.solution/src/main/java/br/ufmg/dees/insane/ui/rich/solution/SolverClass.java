@@ -29,11 +29,13 @@
 package br.ufmg.dees.insane.ui.rich.solution;
 
 import java.awt.Toolkit;
+import java.util.Iterator;
 
 import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.assembler.FemAssembler;
+import br.ufmg.dees.insane.model.femModel.load.LoadCombination;
 import br.ufmg.dees.insane.persistence.PersistenceAsInsane;
 import br.ufmg.dees.insane.persistence.PersistenceAsXML;
 
@@ -63,11 +65,17 @@ public class SolverClass implements Runnable{
 			p.getSolution().setAssembler(a);
 			o.setModel(p.getModel());
 			o.setSolution(p.getSolution());
-			p.getSolution().execute();
+			
+			Iterator<LoadCombination> it = p.getModel().getLoadCombinationsList().iterator();
+			while (it.hasNext()){
+				LoadCombination loadCombination = it.next();
+				p.getSolution().setLoadCombination(loadCombination);
+				p.getSolution().execute();
+			}
 
 		}catch (Exception e){
 			Toolkit.getDefaultToolkit().beep();
-			JOptionPane.showMessageDialog(null, "An exception occured during model analysis.\n" + e.getClass(), "Error", JOptionPane.ERROR_MESSAGE);
+			JOptionPane.showMessageDialog(null, "An exception occurred during model analysis.\n" + e.getClass(), "Error", JOptionPane.ERROR_MESSAGE);
 		}
 	}
 

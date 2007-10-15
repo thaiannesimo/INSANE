@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -39,7 +39,7 @@ import br.ufmg.dees.insane.util.LinearEquationSystems;
 /** 
  * A class representing a Linear Solver.
  * @author Jamile Fuina, Roque Pitangueira, Flavio Fonseca
- * @since July 2005, last modified September 2007
+ * @since July 2005, last modified October 2007
  */
 public class SteadyState extends Observable implements Solution, Observer, Serializable{
 
@@ -48,6 +48,7 @@ public class SteadyState extends Observable implements Solution, Observer, Seria
 	LinearEquationSystems sel = new LinearEquationSystems();
 	Assembler assembler;
 	private String label;
+	private LoadCombination loadCombination;
 
 	public String getLabel() {
 		return label;
@@ -75,39 +76,34 @@ public class SteadyState extends Observable implements Solution, Observer, Seria
 	public void execute() throws Exception {
 		if (assembler.getSizeOfXu()!=0)	{
 			IMatrix cuu = assembler.getCuu();
-			Iterator<LoadCombination> it = this.assembler.getModel().getLoadCombinationsList().iterator();
-			while (it.hasNext()){
-				LoadCombination lcomb = it.next();
-				System.out.println("Solving for Load Combination "+lcomb.getLabel());
-				sel.setAMatrix(cuu);
-				sel.setBVector(new IVector(assembler.getSizeOfXu()));
-				assembler.addLoading(lcomb);
-				IVector v = assembler.getNp();
-				sel.addToBVector(v);
-				sel.addToBVector(assembler.getEp());
-				sel.addToBVector(this.getCupXp());
-				sel.solverX();
-				assembler.setXu(sel.getXVector());
+			System.out.println("Solving for Load Combination "+ loadCombination.getLabel());
+			sel.setAMatrix(cuu);
+			sel.setBVector(new IVector(assembler.getSizeOfXu()));
+			assembler.addLoading(loadCombination);
+			IVector v = assembler.getNp();
+			sel.addToBVector(v);
+			sel.addToBVector(assembler.getEp());
+			sel.addToBVector(this.getCupXp());
+			sel.solverX();
+			assembler.setXu(sel.getXVector());
 
-				sel.setAMatrix(assembler.getCpu());
-				sel.setXVector(assembler.getXu());
-				sel.solverB();
-				sel.subFromBVector(assembler.getEu());
-				sel.addToBVector(this.getCppXp());
-				// Subtracting possibles dual variables previously set.
-				sel.subFromBVector(assembler.getNu());
+			sel.setAMatrix(assembler.getCpu());
+			sel.setXVector(assembler.getXu());
+			sel.solverB();
+			sel.subFromBVector(assembler.getEu());
+			sel.addToBVector(this.getCppXp());
+			// Subtracting possibles dual variables previously set.
+			sel.subFromBVector(assembler.getNu());
 
-				assembler.setNu(sel.getBVector());
-				assembler.setXp();
-				assembler.update();
-			}
+			assembler.setNu(sel.getBVector());
+			assembler.setXp();
+			assembler.update();
 		}
 		else {
 			Iterator<LoadCombination> it = this.assembler.getModel().getLoadCombinationsList().iterator();
 			while (it.hasNext()){
 				assembler.initLoading();
-				LoadCombination lcomb = it.next();
-				System.out.println("Solving for Load Combination "+lcomb.getLabel());
+				System.out.println("Solving for Load Combination "+ loadCombination.getLabel());
 				sel.setBVector(new IVector(assembler.getSizeOfXp()));
 				sel.setAMatrix(assembler.getCpu());
 				sel.setXVector(assembler.getXu());
@@ -158,6 +154,16 @@ public class SteadyState extends Observable implements Solution, Observer, Seria
 
 	@Override
 	public void addObserver(Observer arg0) {
+	}
+
+	@Override
+	public LoadCombination getLoadCombination() {
+		return loadCombination;
+	}
+
+	@Override
+	public void setLoadCombination(LoadCombination loadCombination) {
+		this.loadCombination = loadCombination;
 	}
 
 }

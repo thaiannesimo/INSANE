@@ -114,73 +114,68 @@ public abstract class ModeSuperposition extends DynamicEquilibriumPath implement
 			cuu = assembler.getCuu();
 			auu = assembler.getAuu();
 
-			Iterator<LoadCombination> it = this.assembler.getModel().getLoadCombinationsList().iterator();
-			while (it.hasNext()){
-				LoadCombination lcomb = it.next();
-				System.out.println("Solving for Load Combination "+lcomb.getLabel());
-				this.loadCombination = Integer.parseInt(lcomb.getLabel());
+			System.out.println("Solving for Load Combination "+ loadCombination.getLabel());
 
-				//initializes the displacements and velocities
-				this.x = assembler.getXu();
-				this.derivedX = assembler.getDerivedXu();
+			//initializes the displacements and velocities
+			this.x = assembler.getXu();
+			this.derivedX = assembler.getDerivedXu();
 
-				this.forces = new IMatrix(assembler.getSizeOfXu(), this.integrationOrder);
+			this.forces = new IMatrix(assembler.getSizeOfXu(), this.integrationOrder);
 
-				//Solves the modal problem if not yet solved
-				if(solveModalProblem) {
-					this.modalSolver();
-					this.initialAcceleration();
-					solveModalProblem=false;
+			//Solves the modal problem if not yet solved
+			if(solveModalProblem) {
+				this.modalSolver();
+				this.initialAcceleration();
+				solveModalProblem=false;
+			}
+
+			//Persisting initial conditions
+			assembler.setXp();
+			this.currentStep = 0;
+			timeVector.setElement(0, 0.0);
+			timeVector.setElement(1, 0.0);
+			assembler.update();
+			this.hasChanged();
+			this.setChanged();
+			this.notifyObservers(this);
+
+			this.timeIntegrationSteps(this.getEndTime());
+
+			IVector aux = new IVector(assembler.getSizeOfXu());
+
+			for(currentStep=1; currentStep<=numMaxSteps; currentStep++) {
+
+				this.updateTimeVectors(this.stepTimeVector());
+
+				this.x = new IVector(assembler.getSizeOfXu());
+				this.derivedX = new IVector(assembler.getSizeOfXu());
+				this.secondDerivedX = new IVector(assembler.getSizeOfXu());
+
+				//creating forces matrix
+				for (int i=0; i<this.timeIntegrationVector.getSize(); i++) {
+					assembler.initLoading();
+					assembler.addLoading(loadCombination, timeIntegrationVector.getElement(i));
+					aux = assembler.getNp();
+					aux.add(assembler.getEp());
+					aux.add(this.getPrescribedStateVarEqForces());
+					this.forces.setColumn(i, aux);
 				}
 
-				//Persisting initial conditions
-				assembler.setXp();
-				this.currentStep = 0;
-				timeVector.setElement(0, 0.0);
-				timeVector.setElement(1, 0.0);
+				aux = assembler.getNp();
+				aux.add(assembler.getEp());
+				aux.add(this.getPrescribedStateVarEqForces());
+				this.endForces = aux;
+
+				this.kinematicSolver();
+
+				assembler.setXu(x);
+				assembler.setDerivedXu(derivedX);
+				assembler.setSecondDerivedXu(secondDerivedX);
+
 				assembler.update();
 				this.hasChanged();
 				this.setChanged();
 				this.notifyObservers(this);
-
-				this.timeIntegrationSteps(this.getEndTime());
-
-				IVector aux = new IVector(assembler.getSizeOfXu());
-
-				for(currentStep=1; currentStep<=numMaxSteps; currentStep++) {
-
-					this.updateTimeVectors(this.stepTimeVector());
-
-					this.x = new IVector(assembler.getSizeOfXu());
-					this.derivedX = new IVector(assembler.getSizeOfXu());
-					this.secondDerivedX = new IVector(assembler.getSizeOfXu());
-
-					//creating forces matrix
-					for (int i=0; i<this.timeIntegrationVector.getSize(); i++) {
-						assembler.initLoading();
-						assembler.addLoading(lcomb, timeIntegrationVector.getElement(i));
-						aux = assembler.getNp();
-						aux.add(assembler.getEp());
-						aux.add(this.getPrescribedStateVarEqForces());
-						this.forces.setColumn(i, aux);
-					}
-
-					aux = assembler.getNp();
-					aux.add(assembler.getEp());
-					aux.add(this.getPrescribedStateVarEqForces());
-					this.endForces = aux;
-
-					this.kinematicSolver();
-
-					assembler.setXu(x);
-					assembler.setDerivedXu(derivedX);
-					assembler.setSecondDerivedXu(secondDerivedX);
-
-					assembler.update();
-					this.hasChanged();
-					this.setChanged();
-					this.notifyObservers(this);
-				}
 			}
 		}
 		else {
