@@ -39,8 +39,28 @@ public class ElementLoad implements java.io.Serializable {
 	private static final long serialVersionUID = 1L;
 
 	/** An ArrayList containing the multiple PointLoads which form this ElementLoad. */
-	protected ArrayList<PointLoad> pointLoads = new ArrayList<PointLoad>();
-
+	protected ArrayList<PointLoad> pointLoads;
+	
+	/**
+	 * Constructs a new ElementLoad.
+	 */
+	public ElementLoad(){
+		pointLoads = new ArrayList<PointLoad>();
+	}
+	
+	/**
+	 * Constructs a new ElementLoad as a copy of the given one.
+	 * @param pl the ElementLoad to be copied
+	 */
+	public ElementLoad(ElementLoad el){
+		pointLoads = new ArrayList<PointLoad>();
+		ListIterator<PointLoad> pls = pointLoads.listIterator();
+		while (pls.hasNext()) {
+			PointLoad pl = new PointLoad(pls.next());
+			pointLoads.add(pl);
+		}
+	}
+	
 	/** 
 	 * Returns the number of loads of this ElementLoad.
 	 * @return The number of loads of this ElementLoad.

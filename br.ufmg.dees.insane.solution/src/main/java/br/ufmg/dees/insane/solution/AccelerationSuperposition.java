@@ -33,7 +33,7 @@ import br.ufmg.dees.insane.util.IVector;
  * @author Flavio Fonseca, Leibnitz Germanio, Roque Pitangueira
  * @since January 2005, last modified October 2007
  */
-public class AccelerationSuperposition extends ModalSuperposition {
+public class AccelerationSuperposition extends ModeSuperposition {
 
 	private static final long serialVersionUID = 1L;
 	

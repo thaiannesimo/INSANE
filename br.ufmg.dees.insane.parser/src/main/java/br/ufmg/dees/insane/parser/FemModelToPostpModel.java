@@ -6,8 +6,8 @@ import java.util.Observer;
 import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.solution.DynamicEquilibriumPath;
-import br.ufmg.dees.insane.solution.ModalSuperposition;
 import br.ufmg.dees.insane.solution.ModalVibration;
+import br.ufmg.dees.insane.solution.ModeSuperposition;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.solution.SteadyState;
@@ -72,8 +72,8 @@ public class FemModelToPostpModel extends Observable implements Observer {
             this.step.putStepValue(StepPostp.SOLUTION_TYPE,s.getClass().getSimpleName());
             this.step.putStepValue("Time",new Double(s.getCurrentStep()*s.getTimeStepLength()));
         }
-        if (this.solution instanceof ModalSuperposition) {
-        	ModalSuperposition s = (ModalSuperposition)this.solution;
+        if (this.solution instanceof ModeSuperposition) {
+        	ModeSuperposition s = (ModeSuperposition)this.solution;
         	this.step.putStepValue("Normalized Time",new Double(s.getNaturalFrequencies().getElement(0) * s.getCurrentStep()*s.getTimeStepLength() / (2*Math.PI)));
         }
 

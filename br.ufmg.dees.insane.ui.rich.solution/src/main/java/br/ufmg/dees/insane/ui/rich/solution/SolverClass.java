@@ -28,6 +28,10 @@
 
 package br.ufmg.dees.insane.ui.rich.solution;
 
+import java.awt.Toolkit;
+
+import javax.swing.JOptionPane;
+
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.assembler.FemAssembler;
 import br.ufmg.dees.insane.persistence.PersistenceAsInsane;
@@ -62,7 +66,8 @@ public class SolverClass implements Runnable{
 			p.getSolution().execute();
 
 		}catch (Exception e){
-			System.out.println("Thread error Solver Class"+" "+e.getMessage());
+			Toolkit.getDefaultToolkit().beep();
+			JOptionPane.showMessageDialog(null, "An exception occured during model analysis.\n" + e.getClass(), "Error", JOptionPane.ERROR_MESSAGE);
 		}
 	}
 

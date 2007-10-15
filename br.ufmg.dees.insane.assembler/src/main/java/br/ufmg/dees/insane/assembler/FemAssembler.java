@@ -918,7 +918,7 @@ public class FemAssembler implements Assembler, Serializable {
 				ArrayList<PointLoad> plList = plmap.get(elm);
 				ListIterator<PointLoad> plIter = plList.listIterator();
 				while (plIter.hasNext()) {
-					PointLoad pl = plIter.next();
+					PointLoad pl = new PointLoad(plIter.next());
 					pl.scale(lcase.getValue(time));
 				}
 				elm.getElementValues().put(Element.POINT_DUAL_VARIABLE, plList);
@@ -933,7 +933,7 @@ public class FemAssembler implements Assembler, Serializable {
 				ArrayList<ElementLoad> elList = elmap.get(elm);
 				ListIterator<ElementLoad> elIter = elList.listIterator();
 				while (elIter.hasNext()) {
-					ElementLoad el = elIter.next();
+					ElementLoad el = new ElementLoad(elIter.next());
 					el.scale(lcase.getValue(time));
 				}
 				elm.getElementValues().put(Element.LINE_DUAL_VARIABLE, elList);
@@ -948,7 +948,7 @@ public class FemAssembler implements Assembler, Serializable {
 				ArrayList<ElementLoad> elList = eamap.get(elm);
 				ListIterator<ElementLoad> elIter = elList.listIterator();
 				while (elIter.hasNext()) {
-					ElementLoad el = elIter.next();
+					ElementLoad el = new ElementLoad(elIter.next());
 					el.scale(lcase.getValue(time));
 				}
 				elm.getElementValues().put(Element.AREA_DUAL_VARIABLE, elList);
@@ -963,7 +963,7 @@ public class FemAssembler implements Assembler, Serializable {
 				ArrayList<ElementLoad> elList = evmap.get(elm);
 				ListIterator<ElementLoad> elIter = elList.listIterator();
 				while (elIter.hasNext()) {
-					ElementLoad el = elIter.next();
+					ElementLoad el = new ElementLoad(elIter.next());
 					el.scale(lcase.getValue(time));
 				}
 				elm.getElementValues().put(Element.VOLUME_DUAL_VARIABLE, elList);
@@ -1010,7 +1010,7 @@ public class FemAssembler implements Assembler, Serializable {
 			ArrayList<PointLoad> plList = plmap.get(elm);
 			ListIterator<PointLoad> plIter = plList.listIterator();
 			while (plIter.hasNext()) {
-				PointLoad pl = plIter.next();
+				PointLoad pl = new PointLoad(plIter.next());
 				pl.scale(lcase.getValue(time));
 			}
 			elm.getElementValues().put(Element.POINT_DUAL_VARIABLE, plList);
@@ -1025,7 +1025,7 @@ public class FemAssembler implements Assembler, Serializable {
 			ArrayList<ElementLoad> elList = elmap.get(elm);
 			ListIterator<ElementLoad> elIter = elList.listIterator();
 			while (elIter.hasNext()) {
-				ElementLoad el = elIter.next();
+				ElementLoad el = new ElementLoad(elIter.next());
 				el.scale(lcase.getValue(time));
 			}
 			elm.getElementValues().put(Element.LINE_DUAL_VARIABLE, elList);
@@ -1040,7 +1040,7 @@ public class FemAssembler implements Assembler, Serializable {
 			ArrayList<ElementLoad> elList = eamap.get(elm);
 			ListIterator<ElementLoad> elIter = elList.listIterator();
 			while (elIter.hasNext()) {
-				ElementLoad el = elIter.next();
+				ElementLoad el = new ElementLoad(elIter.next());
 				el.scale(lcase.getValue(time));
 			}
 			elm.getElementValues().put(Element.AREA_DUAL_VARIABLE, elList);
@@ -1055,7 +1055,7 @@ public class FemAssembler implements Assembler, Serializable {
 			ArrayList<ElementLoad> elList = evmap.get(elm);
 			ListIterator<ElementLoad> elIter = elList.listIterator();
 			while (elIter.hasNext()) {
-				ElementLoad el = elIter.next();
+				ElementLoad el = new ElementLoad(elIter.next());
 				el.scale(lcase.getValue(time));
 			}
 			elm.getElementValues().put(Element.VOLUME_DUAL_VARIABLE, elList);

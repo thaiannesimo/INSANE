@@ -30,7 +30,6 @@ import java.util.Iterator;
 import br.ufmg.dees.insane.model.femModel.load.LoadCombination;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
-import br.ufmg.dees.insane.util.SingularMatrixException;
 
 /** 
  * A class defining a Direct Integration Dynamic Solution
@@ -40,70 +39,106 @@ import br.ufmg.dees.insane.util.SingularMatrixException;
 public class DirectIntegration extends DynamicEquilibriumPath {
 
 	private static final long serialVersionUID = 1L;
-	
+
 	/**The Newmark integration order of this solution.*/
 	private double newmarkFactor;
-	
+
 	/**The Numerical damping of this solution.*/
 	private double numericalDampingFactor;
-	
+
 	/**The Hilber correction factor of this solution.*/
 	private double hilberFactor;
-	
+
 	/**The displacement variation of previous integration step of this solution.*/
 	private IVector deltaX;
-	
+
 	/**The Q vector of the direct integration solution.*/
 	private IVector qVector;
-	
+
 	/**The R vector of the direct integration solution.*/
 	private IVector rVector;
-	
+
 	@Override
 	public void execute() throws Exception {
-		
-		try	{
-			if (assembler.getSizeOfXu()!=0)	{
-				
-				cuu = assembler.getCuu();
-				auu = assembler.getAuu();
-				
-				//Creating damping matrix accordingly to damping type 
-				if (this.dampingType.equals(DynamicEquilibriumPath.MATERIAL_DAMPING)) {
-					buu = assembler.getBuu();
-				} 
-				else if (this.dampingType.equals(DynamicEquilibriumPath.RAYLEIGH_DAMPING)) {
-					buu = this.getRayleighDampingMatrix();
-				}
-				else {
-					buu = new IMatrix(cuu.getNumRow(), cuu.getNumCol());
-				}
-				
-				Iterator<LoadCombination> it = this.assembler.getModel().getLoadCombinationsList().iterator();
-				while (it.hasNext()){
-					LoadCombination lcomb = it.next();
-					System.out.println("Solving for Load Combination "+lcomb.getLabel());
-					this.loadCombination = Integer.parseInt(lcomb.getLabel());
-					
-					//Persisting initial conditions
-					assembler.setXp();
-					this.currentStep = 0;
-					timeVector.setElement(0, 0.0);
-					timeVector.setElement(1, 0.0);
-					assembler.update();
-					this.hasChanged();
-					this.setChanged();
-					this.notifyObservers(this);
-					
-					IVector aux = new IVector(assembler.getSizeOfXu());
-					forces = new IMatrix(assembler.getSizeOfXu(),2);
-					deltaX = new IVector(assembler.getSizeOfXu());
-					numMaxSteps=(int)(this.getEndTime()/this.getTimeStepLength());
-					
-					//The first step is performed out of the "for" loop in order to initialize the acceleration
-					timeVector.setElement(0, 0.0);
-					timeVector.setElement(1, this.getTimeStepLength());
-					
+		if (assembler.getSizeOfXu()!=0)	{
+
+			cuu = assembler.getCuu();
+			auu = assembler.getAuu();
+
+			//Creating damping matrix accordingly to damping type 
+			if (this.dampingType.equals(DynamicEquilibriumPath.MATERIAL_DAMPING)) {
+				buu = assembler.getBuu();
+			} 
+			else if (this.dampingType.equals(DynamicEquilibriumPath.RAYLEIGH_DAMPING)) {
+				buu = this.getRayleighDampingMatrix();
+			}
+			else {
+				buu = new IMatrix(cuu.getNumRow(), cuu.getNumCol());
+			}
+
+			Iterator<LoadCombination> it = this.assembler.getModel().getLoadCombinationsList().iterator();
+			while (it.hasNext()){
+				LoadCombination lcomb = it.next();
+				System.out.println("Solving for Load Combination "+lcomb.getLabel());
+				this.loadCombination = Integer.parseInt(lcomb.getLabel());
+
+				//Persisting initial conditions
+				assembler.setXp();
+				this.currentStep = 0;
+				timeVector.setElement(0, 0.0);
+				timeVector.setElement(1, 0.0);
+				assembler.update();
+				this.hasChanged();
+				this.setChanged();
+				this.notifyObservers(this);
+
+				IVector aux = new IVector(assembler.getSizeOfXu());
+				forces = new IMatrix(assembler.getSizeOfXu(),2);
+				deltaX = new IVector(assembler.getSizeOfXu());
+				numMaxSteps=(int)(this.getEndTime()/this.getTimeStepLength());
+
+				//The first step is performed out of the "for" loop in order to initialize the acceleration
+				timeVector.setElement(0, 0.0);
+				timeVector.setElement(1, this.getTimeStepLength());
+
+				assembler.initLoading();
+				assembler.addLoading(lcomb, timeVector.getElement(0));
+				aux = assembler.getNp();
+				aux.add(assembler.getEp());
+				aux.add(this.getPrescribedStateVarEqForces());
+				this.forces.setColumn(0, aux);
+				assembler.initLoading();
+				assembler.addLoading(lcomb, timeVector.getElement(1));
+				aux = assembler.getNp();
+				aux.add(assembler.getEp());
+				aux.add(this.getPrescribedStateVarEqForces());
+				this.forces.setColumn(1, aux);
+
+				//assembler.setXp();
+				this.x = assembler.getXu();
+				this.derivedX = assembler.getDerivedXu();
+				//initializes the acceleration in the first step only
+				this.initialAcceleration();	
+
+				this.kinematicSolver();
+
+				assembler.setXu(x);
+				assembler.setDerivedXu(derivedX);
+				assembler.setSecondDerivedXu(secondDerivedX);
+
+				//this.staticSolver();
+
+				this.currentStep = 1;
+				assembler.update();
+				this.hasChanged();
+				this.setChanged();
+				this.notifyObservers(this);
+				//End of the first integration step
+
+				for(currentStep=2; currentStep<=numMaxSteps; currentStep++)	{
+					timeVector.setElement(0,timeVector.getElement(1));
+					timeVector.setElement(1,currentStep*this.getTimeStepLength());
+
 					assembler.initLoading();
 					assembler.addLoading(lcomb, timeVector.getElement(0));
 					aux = assembler.getNp();
@@ -116,74 +151,27 @@ public class DirectIntegration extends DynamicEquilibriumPath {
 					aux.add(assembler.getEp());
 					aux.add(this.getPrescribedStateVarEqForces());
 					this.forces.setColumn(1, aux);
-					
-					//assembler.setXp();
-					this.x = assembler.getXu();
-					this.derivedX = assembler.getDerivedXu();
-					//initializes the acceleration in the first step only
-					this.initialAcceleration();	
-					
+
 					this.kinematicSolver();
-					
+
 					assembler.setXu(x);
 					assembler.setDerivedXu(derivedX);
 					assembler.setSecondDerivedXu(secondDerivedX);
-					
+
 					//this.staticSolver();
-					
-					this.currentStep = 1;
+
 					assembler.update();
 					this.hasChanged();
 					this.setChanged();
 					this.notifyObservers(this);
-					//End of the first integration step
-
-					for(currentStep=2; currentStep<=numMaxSteps; currentStep++)	{
-						timeVector.setElement(0,timeVector.getElement(1));
-						timeVector.setElement(1,currentStep*this.getTimeStepLength());
-						
-						assembler.initLoading();
-						assembler.addLoading(lcomb, timeVector.getElement(0));
-						aux = assembler.getNp();
-						aux.add(assembler.getEp());
-						aux.add(this.getPrescribedStateVarEqForces());
-						this.forces.setColumn(0, aux);
-						assembler.initLoading();
-						assembler.addLoading(lcomb, timeVector.getElement(1));
-						aux = assembler.getNp();
-						aux.add(assembler.getEp());
-						aux.add(this.getPrescribedStateVarEqForces());
-						this.forces.setColumn(1, aux);
-						
-						this.kinematicSolver();
-						
-						assembler.setXu(x);
-						assembler.setDerivedXu(derivedX);
-						assembler.setSecondDerivedXu(secondDerivedX);
-						
-						//this.staticSolver();
-						
-						assembler.update();
-						this.hasChanged();
-						this.setChanged();
-						this.notifyObservers(this);
-					}
 				}
 			}
-			else {
-				Iterator<LoadCombination> it = this.assembler.getModel().getLoadCombinationsList().iterator();
-				while (it.hasNext()){
-					//TODO
-				}
+		}
+		else {
+			Iterator<LoadCombination> it = this.assembler.getModel().getLoadCombinationsList().iterator();
+			while (it.hasNext()){
+				//TODO
 			}
-
-		} 
-		catch (SingularMatrixException e) {
-			throw (e);
-		} 
-		catch (Exception e1) {
-			System.out.println("An exception occured during model analysis.");
-			System.out.println(e1.getClass());
 		}
 	}
 
@@ -240,7 +228,7 @@ public class DirectIntegration extends DynamicEquilibriumPath {
 		aux.scale((0.5*numericalDampingFactor/newmarkFactor-1)*deltaT);
 		rVector.add(aux);		
 	}
-	
+
 	/**
 	 * Returns the deltaF~ vector of this solution.
 	 * @param deltaF the force variation within the current time step.
@@ -258,7 +246,7 @@ public class DirectIntegration extends DynamicEquilibriumPath {
 		deltaFTilde.add(aux);
 		return deltaFTilde;
 	}
-	
+
 	/**
 	 * Returns the K~ matrix of this solution.
 	 * @param deltaT the time length of the current integration step.
@@ -292,7 +280,7 @@ public class DirectIntegration extends DynamicEquilibriumPath {
 		aux.LUDBackSolve(lu, f, p);
 		secondDerivedX = new IVector(aux);
 	}
-		
+
 	/**
 	 * @return the newmarkFactor
 	 */
@@ -334,5 +322,5 @@ public class DirectIntegration extends DynamicEquilibriumPath {
 	public void setHilberFactor(double hilberFactor) {
 		this.hilberFactor = hilberFactor;
 	}
-	
+
 }

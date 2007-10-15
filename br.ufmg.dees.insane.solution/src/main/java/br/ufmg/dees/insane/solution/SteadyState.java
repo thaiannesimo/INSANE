@@ -35,7 +35,6 @@ import br.ufmg.dees.insane.model.femModel.load.LoadCombination;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
 import br.ufmg.dees.insane.util.LinearEquationSystems;
-import br.ufmg.dees.insane.util.SingularMatrixException;
 
 /** 
  * A class representing a Linear Solver.
@@ -73,66 +72,57 @@ public class SteadyState extends Observable implements Solution, Observer, Seria
 		this.notifyObservers(this);
 	}
 
-	public void execute() throws SingularMatrixException {
-		try	{
-			if (assembler.getSizeOfXu()!=0)	{
-				IMatrix cuu = assembler.getCuu();
-				Iterator<LoadCombination> it = this.assembler.getModel().getLoadCombinationsList().iterator();
-				while (it.hasNext()){
-					LoadCombination lcomb = it.next();
-					System.out.println("Solving for Load Combination "+lcomb.getLabel());
-					sel.setAMatrix(cuu);
-					sel.setBVector(new IVector(assembler.getSizeOfXu()));
-					assembler.addLoading(lcomb);
-					IVector v = assembler.getNp();
-					sel.addToBVector(v);
-					sel.addToBVector(assembler.getEp());
-					sel.addToBVector(this.getCupXp());
-					sel.solverX();
-					assembler.setXu(sel.getXVector());
-					
-					sel.setAMatrix(assembler.getCpu());
-					sel.setXVector(assembler.getXu());
-					sel.solverB();
-					sel.subFromBVector(assembler.getEu());
-					sel.addToBVector(this.getCppXp());
-					// Subtracting possibles dual variables previously set.
-					sel.subFromBVector(assembler.getNu());
+	public void execute() throws Exception {
+		if (assembler.getSizeOfXu()!=0)	{
+			IMatrix cuu = assembler.getCuu();
+			Iterator<LoadCombination> it = this.assembler.getModel().getLoadCombinationsList().iterator();
+			while (it.hasNext()){
+				LoadCombination lcomb = it.next();
+				System.out.println("Solving for Load Combination "+lcomb.getLabel());
+				sel.setAMatrix(cuu);
+				sel.setBVector(new IVector(assembler.getSizeOfXu()));
+				assembler.addLoading(lcomb);
+				IVector v = assembler.getNp();
+				sel.addToBVector(v);
+				sel.addToBVector(assembler.getEp());
+				sel.addToBVector(this.getCupXp());
+				sel.solverX();
+				assembler.setXu(sel.getXVector());
 
-					assembler.setNu(sel.getBVector());
-					assembler.setXp();
-					assembler.update();
-				}
+				sel.setAMatrix(assembler.getCpu());
+				sel.setXVector(assembler.getXu());
+				sel.solverB();
+				sel.subFromBVector(assembler.getEu());
+				sel.addToBVector(this.getCppXp());
+				// Subtracting possibles dual variables previously set.
+				sel.subFromBVector(assembler.getNu());
+
+				assembler.setNu(sel.getBVector());
+				assembler.setXp();
+				assembler.update();
 			}
-			else {
-				Iterator<LoadCombination> it = this.assembler.getModel().getLoadCombinationsList().iterator();
-				while (it.hasNext()){
-					assembler.initLoading();
-					LoadCombination lcomb = it.next();
-					System.out.println("Solving for Load Combination "+lcomb.getLabel());
-					sel.setBVector(new IVector(assembler.getSizeOfXp()));
-					sel.setAMatrix(assembler.getCpu());
-					sel.setXVector(assembler.getXu());
-					sel.solverB();
-					sel.subFromBVector(assembler.getEu());
-					sel.addToBVector(this.getCppXp());
-					// 	Subtracting possibles dual variables previously set. 
-					sel.subFromBVector(assembler.getNu());
-					assembler.setNu(sel.getBVector());
-
-					assembler.setXp();
-					assembler.update();
-				}
-			}
-
-		} 
-		catch (SingularMatrixException e) {
-			throw (e);
-		} 
-		catch (Exception e1) {
-			System.out.println("An exception occured during model analysis.");
-			System.out.println(e1.getClass());
 		}
+		else {
+			Iterator<LoadCombination> it = this.assembler.getModel().getLoadCombinationsList().iterator();
+			while (it.hasNext()){
+				assembler.initLoading();
+				LoadCombination lcomb = it.next();
+				System.out.println("Solving for Load Combination "+lcomb.getLabel());
+				sel.setBVector(new IVector(assembler.getSizeOfXp()));
+				sel.setAMatrix(assembler.getCpu());
+				sel.setXVector(assembler.getXu());
+				sel.solverB();
+				sel.subFromBVector(assembler.getEu());
+				sel.addToBVector(this.getCppXp());
+				// 	Subtracting possibles dual variables previously set. 
+				sel.subFromBVector(assembler.getNu());
+				assembler.setNu(sel.getBVector());
+
+				assembler.setXp();
+				assembler.update();
+			}
+		}
+
 	}
 
 	/** 

@@ -30,7 +30,6 @@ import java.util.Iterator;
 import br.ufmg.dees.insane.model.femModel.load.LoadCombination;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
-import br.ufmg.dees.insane.util.SingularMatrixException;
 import br.ufmg.dees.insane.util.imodal.IModal;
 import br.ufmg.dees.insane.util.numericalIntegration.GaussPoint;
 import br.ufmg.dees.insane.util.numericalIntegration.IntegrationPoint;
@@ -40,7 +39,7 @@ import br.ufmg.dees.insane.util.numericalIntegration.IntegrationPoint;
  * @author Flavio Fonseca, Leibnitz Germanio, Roque Pitangueira
  * @since January 2005, last modified October 2007
  */
-public abstract class ModalSuperposition extends DynamicEquilibriumPath implements ModalSolution{
+public abstract class ModeSuperposition extends DynamicEquilibriumPath implements ModalSolution{
 
 	private static final long serialVersionUID = 1L;
 
@@ -86,7 +85,7 @@ public abstract class ModalSuperposition extends DynamicEquilibriumPath implemen
 
 	/**The status of the modal solution of a time integration.*/
 	protected boolean solveModalProblem = true;
-	
+
 	/**The number of integration points.*/
 	protected int numOfIntegrationPoints;
 
@@ -110,104 +109,94 @@ public abstract class ModalSuperposition extends DynamicEquilibriumPath implemen
 
 	@Override
 	public void execute() throws Exception{
+		if (assembler.getSizeOfXu()!=0)	{
 
-		try	{
-			if (assembler.getSizeOfXu()!=0)	{
-				
-				cuu = assembler.getCuu();
-				auu = assembler.getAuu();
-				
-				Iterator<LoadCombination> it = this.assembler.getModel().getLoadCombinationsList().iterator();
-				while (it.hasNext()){
-					LoadCombination lcomb = it.next();
-					System.out.println("Solving for Load Combination "+lcomb.getLabel());
-					this.loadCombination = Integer.parseInt(lcomb.getLabel());
-					
-					//initializes the displacements and velocities
-					this.x = assembler.getXu();
-					this.derivedX = assembler.getDerivedXu();
-					
-					this.forces = new IMatrix(assembler.getSizeOfXu(), this.integrationOrder);
-					
-					//Solves the modal problem if not yet solved
-					if(solveModalProblem) {
-						this.modalSolver();
-						this.initialAcceleration();
-						solveModalProblem=false;
+			cuu = assembler.getCuu();
+			auu = assembler.getAuu();
+
+			Iterator<LoadCombination> it = this.assembler.getModel().getLoadCombinationsList().iterator();
+			while (it.hasNext()){
+				LoadCombination lcomb = it.next();
+				System.out.println("Solving for Load Combination "+lcomb.getLabel());
+				this.loadCombination = Integer.parseInt(lcomb.getLabel());
+
+				//initializes the displacements and velocities
+				this.x = assembler.getXu();
+				this.derivedX = assembler.getDerivedXu();
+
+				this.forces = new IMatrix(assembler.getSizeOfXu(), this.integrationOrder);
+
+				//Solves the modal problem if not yet solved
+				if(solveModalProblem) {
+					this.modalSolver();
+					this.initialAcceleration();
+					solveModalProblem=false;
+				}
+
+				//Persisting initial conditions
+				assembler.setXp();
+				this.currentStep = 0;
+				timeVector.setElement(0, 0.0);
+				timeVector.setElement(1, 0.0);
+				assembler.update();
+				this.hasChanged();
+				this.setChanged();
+				this.notifyObservers(this);
+
+				this.timeIntegrationSteps(this.getEndTime());
+
+				IVector aux = new IVector(assembler.getSizeOfXu());
+
+				for(currentStep=1; currentStep<=numMaxSteps; currentStep++) {
+
+					this.updateTimeVectors(this.stepTimeVector());
+
+					this.x = new IVector(assembler.getSizeOfXu());
+					this.derivedX = new IVector(assembler.getSizeOfXu());
+					this.secondDerivedX = new IVector(assembler.getSizeOfXu());
+
+					//creating forces matrix
+					for (int i=0; i<this.timeIntegrationVector.getSize(); i++) {
+						assembler.initLoading();
+						assembler.addLoading(lcomb, timeIntegrationVector.getElement(i));
+						aux = assembler.getNp();
+						aux.add(assembler.getEp());
+						aux.add(this.getPrescribedStateVarEqForces());
+						this.forces.setColumn(i, aux);
 					}
-					
-					//Persisting initial conditions
-					assembler.setXp();
-					this.currentStep = 0;
-					timeVector.setElement(0, 0.0);
-					timeVector.setElement(1, 0.0);
+
+					aux = assembler.getNp();
+					aux.add(assembler.getEp());
+					aux.add(this.getPrescribedStateVarEqForces());
+					this.endForces = aux;
+
+					this.kinematicSolver();
+
+					assembler.setXu(x);
+					assembler.setDerivedXu(derivedX);
+					assembler.setSecondDerivedXu(secondDerivedX);
+
 					assembler.update();
 					this.hasChanged();
 					this.setChanged();
 					this.notifyObservers(this);
-					
-					this.timeIntegrationSteps(this.getEndTime());
-					
-					IVector aux = new IVector(assembler.getSizeOfXu());
-					
-					for(currentStep=1; currentStep<=numMaxSteps; currentStep++) {
-
-						this.updateTimeVectors(this.stepTimeVector());
-						
-						this.x = new IVector(assembler.getSizeOfXu());
-						this.derivedX = new IVector(assembler.getSizeOfXu());
-						this.secondDerivedX = new IVector(assembler.getSizeOfXu());
-						
-						//creating forces matrix
-						for (int i=0; i<this.timeIntegrationVector.getSize(); i++) {
-							assembler.initLoading();
-							assembler.addLoading(lcomb, timeIntegrationVector.getElement(i));
-							aux = assembler.getNp();
-							aux.add(assembler.getEp());
-							aux.add(this.getPrescribedStateVarEqForces());
-							this.forces.setColumn(i, aux);
-						}
-						
-						aux = assembler.getNp();
-						aux.add(assembler.getEp());
-						aux.add(this.getPrescribedStateVarEqForces());
-						this.endForces = aux;
-						
-						this.kinematicSolver();
-						
-						assembler.setXu(x);
-						assembler.setDerivedXu(derivedX);
-						assembler.setSecondDerivedXu(secondDerivedX);
-
-						assembler.update();
-						this.hasChanged();
-						this.setChanged();
-						this.notifyObservers(this);
-					}
 				}
 			}
-			else {
-				Iterator<LoadCombination> it = this.assembler.getModel().getLoadCombinationsList().iterator();
-				while (it.hasNext()){
-					//TODO
-				}
-			}
-
-		} 
-		catch (SingularMatrixException e) {
-			throw (e);
-		} 
-		catch (Exception e1) {
-			System.out.println("An exception occured during model analysis.");
-			System.out.println(e1.getClass());
 		}
+		else {
+			Iterator<LoadCombination> it = this.assembler.getModel().getLoadCombinationsList().iterator();
+			while (it.hasNext()){
+				//TODO
+			}
+		}
+
 	}
-	
+
 	/**
 	 * Calculates the solution of the kinematic problem of this fem model.
 	 */
 	protected abstract void kinematicSolver();
-	
+
 	/**
 	 * Calculates the solution of the modal problem of this fem model.
 	 * The natural frequencies and damped natural frequencies are obtained here.
@@ -245,7 +234,7 @@ public abstract class ModalSuperposition extends DynamicEquilibriumPath implemen
 			xi = new IVector(this.myModal.getNumOfModes());
 		}
 	}
-	
+
 	/** 
 	 * Returns the damped frequencies IVector of this Solution.
 	 * @return omegad the IVector of this Solution.
@@ -555,7 +544,7 @@ public abstract class ModalSuperposition extends DynamicEquilibriumPath implemen
 	public void setModalSolver(IModal aux) {
 		myModal = aux;
 	}
-	
+
 	@Override
 	public int getNumberOfModes() {
 		return myModal.getNumOfModes();
@@ -575,5 +564,5 @@ public abstract class ModalSuperposition extends DynamicEquilibriumPath implemen
 	public void setPrecision(double precision) {
 		myModal.setPrecision(precision);
 	}
-	
+
 }

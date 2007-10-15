@@ -33,7 +33,7 @@ import br.ufmg.dees.insane.util.IVector;
  * @since January 2005, last modified October 2007
  */
 
-public class DisplacementSuperposition extends ModalSuperposition {
+public class DisplacementSuperposition extends ModeSuperposition {
 
 	private static final long serialVersionUID = 1L;
 		

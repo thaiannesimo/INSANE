@@ -56,7 +56,12 @@ public class SolutionCommand implements Command {
     	if(!parent.isSolved()){
     		((InsaneInterface)parent.getOwner()).getStatusBar().addText("Processing... please wait.");
         	long startTime = System.currentTimeMillis();
-        	sol.execute();
+        	try {
+        		sol.execute();
+        	} catch (Exception e) {
+        		System.out.println("Exception occurred: " + e.getClass());
+        	}
+        	
         	long endTime = System.currentTimeMillis();
         	parent.setSolved(true);
         	((InsaneInterface)parent.getOwner()).getStatusBar().addText("It took "+(endTime-startTime)+" milliseconds to process.");

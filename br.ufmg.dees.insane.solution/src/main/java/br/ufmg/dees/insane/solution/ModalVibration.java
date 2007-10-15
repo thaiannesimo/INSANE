@@ -40,28 +40,28 @@ import br.ufmg.dees.insane.util.imodal.IModal;
  * @since September 2007
  */
 public class ModalVibration extends Observable implements Solution, ModalSolution, Observer, Serializable{
-	
+
 	private static final long serialVersionUID = 1L;
-	
+
 	Assembler assembler;
 	private String label;
 	private IModal modalSolver;
-	
+
 	/**The current mode.*/
 	private int currentMode;
-	
+
 	/**The number of natural frequencies.*/
 	private int numberOfModes;
-	
+
 	/**The precision of this solution.*/
 	private double precision;
-	
+
 	/**The natural frequencies.*/
 	private IVector naturalFrequencies;
-	
+
 	/**The natural vibration modes.*/
 	private IMatrix naturalVibrationModes;
-	
+
 	@Override
 	public void execute() throws Exception {
 		currentMode = 0;
@@ -76,7 +76,7 @@ public class ModalVibration extends Observable implements Solution, ModalSolutio
 			naturalFrequencies.setElement(i, Math.sqrt(naturalFrequencies.getElement(i)));
 		}
 		naturalVibrationModes = modalSolver.getEigenVectors();
-		
+
 		//Setting mode displacements to each degree of freedom
 		//and persisting it in many files
 		for (int i=0; i<numberOfModes; i++) {
@@ -145,17 +145,17 @@ public class ModalVibration extends Observable implements Solution, ModalSolutio
 	public void setNaturalVibrationModes(IMatrix naturalVibrationModes) {
 		this.naturalVibrationModes = naturalVibrationModes;
 	}
-	
+
 	@Override
 	public int getNumberOfModes() {
 		return numberOfModes;
 	}
-	
+
 	@Override
 	public void setNumberOfModes(int numberOfModes) {
 		this.numberOfModes = numberOfModes;
 	}
-	
+
 	@Override
 	public void update(Observable o, Object arg) {
 		this.hasChanged();
