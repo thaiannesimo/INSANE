@@ -7,6 +7,7 @@
 package br.ufmg.dees.insane.xyplot.xyplot_view.command;
 
 import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
 
 import javax.swing.JInternalFrame;
 
@@ -54,6 +55,9 @@ public class ListDataCommand implements Command{
 		numberFormat.setGroupingUsed(true);
 		numberFormat.setMaximumFractionDigits(15);
 		numberFormat.setMinimumFractionDigits(15);
+		DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+		fsym.setDecimalSeparator('.');
+		numberFormat.setDecimalFormatSymbols(fsym);
 		
 		String data = "";
 		data +="---------------------------------------------------------------------------------------------------------------------------\n";

@@ -30,8 +30,8 @@ import java.util.ArrayList;
 
 /**
  * Class representing BooleanPointValues
- * @author Roque, Marcos, Samir, Flavio, Jamile
- * @since Aug 2, 2005
+ * @author Roque Pitangueira, Samir Saliba, Flavio Fonseca, Jamile Fuina, Marcos Fonseca
+ * @since August 2005, last modified October 2007
  */
 public class BooleanPointValues extends PointValues  implements Serializable{
     
@@ -39,100 +39,81 @@ public class BooleanPointValues extends PointValues  implements Serializable{
     
     private ArrayList<Boolean> booleanPointValue;
     
-    /**Constructs a BooleanPointValue and sets its size to 6.*/
+    /**
+     * Constructs a BooleanPointValue.
+     */
     public BooleanPointValues() {
         booleanPointValue = new ArrayList<Boolean>();
     }
     
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.util.pointValues.PointValues#getPointValue()
+    /**
+     * Constructs a BooleanPointValues as a copy of the given one.
+     * @param pv The BooleanPointValues to be copied.
      */
+    public BooleanPointValues(BooleanPointValues pv) {
+        ArrayList<Boolean> aux = new ArrayList<Boolean>();
+    	for(int i=0; i<pv.getPointValue().size(); i++) {
+        	aux.add(i, pv.getBooleanPointValue(i));
+        }
+    	booleanPointValue = aux;
+    }
+    
     @Override
 	public ArrayList<Boolean> getPointValue(){
     	return this.booleanPointValue;
     }
     
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.util.PointValues#getDoublePointValue()
-     */
     @Override
 	public ArrayList<Double> getDoublePointValue() {
         // TODO Auto-generated method stub
         return null;
     }
 
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.util.PointValues#getIntPointValue()
-     */
     @Override
 	public ArrayList<Integer> getIntPointValue() {
         // TODO Auto-generated method stub
         return null;
     }
 
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.util.PointValues#getBooleanPointValue()
-     */
     @Override
 	public ArrayList<Boolean> getBooleanPointValue() {
         return this.booleanPointValue;
     }
     
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.util.pointValues.PointValues#getPointValue(int)
-     */
     @Override
 	public Boolean getPointValue(int i) {
         return this.booleanPointValue.get(i);
     }
 
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.util.PointValues#getDoublePointValue(int)
-     */
     @Override
 	public double getDoublePointValue(int i) {
         // TODO Auto-generated method stub
         return 0;
     }
 
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.util.PointValues#getIntPointValue(int)
-     */
     @Override
 	public int getIntPointValue(int i) {
         // TODO Auto-generated method stub
         return 0;
     }
 
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.util.PointValues#getBooleanPointValue(int)
-     */
     @Override
 	public boolean getBooleanPointValue(int i) {
         return this.booleanPointValue.get(i);
     }
 
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.util.PointValues#setPointValueAsDouble(double[])
-     */
     @Override
 	public void setPointValueAsDouble(ArrayList<Double> dpv) {
         // TODO Auto-generated method stub
         
     }
 
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.util.PointValues#setPointValueAsInt(int[])
-     */
     @Override
 	public void setPointValueAsInt(ArrayList<Integer> ipv) {
         // TODO Auto-generated method stub
         
     }
 
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.util.PointValues#setPointValueAsBoolean(boolean[])
-     */
     @Override
 	public void setPointValueAsBoolean(ArrayList<Boolean> bpv) {
     	for(int i=0; i<booleanPointValue.size(); i++) {
@@ -140,27 +121,18 @@ public class BooleanPointValues extends PointValues  implements Serializable{
     	}
     }
 
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.util.PointValues#setPointValueAsDouble(int, double)
-     */
     @Override
 	public void setPointValueAsDouble(int i, double d) {
         // TODO Auto-generated method stub
         
     }
 
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.util.PointValues#setPointValueAsInt(int, int)
-     */
     @Override
 	public void setPointValueAsInt(int i, int integer) {
         // TODO Auto-generated method stub
         
     }
 
-    /* (non-Javadoc)
-     * @see br.ufmg.dees.insane.util.PointValues#setPointValueAsBoolean(int, boolean)
-     */
     @Override
 	public void setPointValueAsBoolean(int i, boolean b) {
         this.booleanPointValue.set(i, b);
@@ -190,35 +162,23 @@ public class BooleanPointValues extends PointValues  implements Serializable{
 		
 	}
 	
-	/* (non-Javadoc)
-     * @see br.ufmg.dees.insane.util.PointValues#addPointValue(double d)
-     */
 	@Override
 	public void addPointValue(double d) {
 		// TODO Auto-generated method stub
 		
 	}
 
-	/* (non-Javadoc)
-     * @see br.ufmg.dees.insane.util.PointValues#addPointValue(int integer)
-     */
 	@Override
 	public void addPointValue(int integer) {
 		// TODO Auto-generated method stub
 		
 	}
 
-	/* (non-Javadoc)
-     * @see br.ufmg.dees.insane.util.PointValues#addPointValue(boolean b)
-     */
 	@Override
 	public void addPointValue(boolean b) {
 		this.booleanPointValue.add(b);
 	}
 
-	/* (non-Javadoc)
-     * @see br.ufmg.dees.insane.util.PointValues#addPointValue(String s)
-     */
 	@Override
 	public void addPointValue(String s) {
 		// TODO Auto-generated method stub

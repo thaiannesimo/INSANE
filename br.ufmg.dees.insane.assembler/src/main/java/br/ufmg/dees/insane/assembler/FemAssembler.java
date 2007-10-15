@@ -904,7 +904,7 @@ public class FemAssembler implements Assembler, Serializable {
 			Iterator<Node> iter = keys.iterator();
 			while (iter.hasNext()) {
 				Node node = iter.next();
-				DoublePointValues dpv = (DoublePointValues)lmap.get(node);
+				DoublePointValues dpv = new DoublePointValues((DoublePointValues)lmap.get(node));
 				dpv.scale(lcase.getValue(time));
 				node.addNodeValues(Node.DUAL_VARIABLE, dpv);
 			}
@@ -954,7 +954,7 @@ public class FemAssembler implements Assembler, Serializable {
 				elm.getElementValues().put(Element.AREA_DUAL_VARIABLE, elList);
 			}
 			
-			//Setting element area loads
+			//Setting element volume loads
 			HashMap<Element, ArrayList<ElementLoad>> evmap = this.getModel().getLoading(lcase.getLabel()).getElmVolumeLoads();
 			Set<Element> elmVolumeKeys = evmap.keySet();
 			Iterator<Element> elmVolumeIter = elmVolumeKeys.iterator();
@@ -975,7 +975,7 @@ public class FemAssembler implements Assembler, Serializable {
 			Iterator<Element> tlIter = tlKeys.iterator();
 			while (tlIter.hasNext()) {
 				Element elm = tlIter.next();
-				DoublePointValues dpv = tlmap.get(elm);
+				DoublePointValues dpv = new DoublePointValues(tlmap.get(elm));
 				dpv.scale(lcase.getValue(time));
 				elm.getElementValues().put(Element.TEMPERATURE_VARIATION, dpv);
 			}
@@ -996,7 +996,7 @@ public class FemAssembler implements Assembler, Serializable {
 		Iterator<Node> iter = keys.iterator();
 		while (iter.hasNext()) {
 			Node node = iter.next();
-			DoublePointValues dpv = (DoublePointValues)lmap.get(node);
+			DoublePointValues dpv = new DoublePointValues((DoublePointValues)lmap.get(node));
 			dpv.scale(lcase.getValue(time));
 			node.initNodeValues(Node.DUAL_VARIABLE, dpv);
 		}
@@ -1031,13 +1031,43 @@ public class FemAssembler implements Assembler, Serializable {
 			elm.getElementValues().put(Element.LINE_DUAL_VARIABLE, elList);
 		}
 
+		//Setting element area loads
+		HashMap<Element, ArrayList<ElementLoad>> eamap = this.getModel().getLoading(lcase.getLabel()).getElmAreaLoads();
+		Set<Element> elmAreaKeys = eamap.keySet();
+		Iterator<Element> elmAreaIter = elmAreaKeys.iterator();
+		while (elmAreaIter.hasNext()) {
+			Element elm = elmAreaIter.next();
+			ArrayList<ElementLoad> elList = eamap.get(elm);
+			ListIterator<ElementLoad> elIter = elList.listIterator();
+			while (elIter.hasNext()) {
+				ElementLoad el = elIter.next();
+				el.scale(lcase.getValue(time));
+			}
+			elm.getElementValues().put(Element.AREA_DUAL_VARIABLE, elList);
+		}
+		
+		//Setting element volume loads
+		HashMap<Element, ArrayList<ElementLoad>> evmap = this.getModel().getLoading(lcase.getLabel()).getElmVolumeLoads();
+		Set<Element> elmVolumeKeys = evmap.keySet();
+		Iterator<Element> elmVolumeIter = elmVolumeKeys.iterator();
+		while (elmVolumeIter.hasNext()) {
+			Element elm = elmVolumeIter.next();
+			ArrayList<ElementLoad> elList = evmap.get(elm);
+			ListIterator<ElementLoad> elIter = elList.listIterator();
+			while (elIter.hasNext()) {
+				ElementLoad el = elIter.next();
+				el.scale(lcase.getValue(time));
+			}
+			elm.getElementValues().put(Element.VOLUME_DUAL_VARIABLE, elList);
+		}
+		
 		//Setting thermal loads
 		HashMap<Element, DoublePointValues> tlmap = this.getModel().getLoading(lcase.getLabel()).getThermalLoads();
 		Set<Element> tlKeys = tlmap.keySet();
 		Iterator<Element> tlIter = tlKeys.iterator();
 		while (tlIter.hasNext()) {
 			Element elm = tlIter.next();
-			DoublePointValues dpv = tlmap.get(elm);
+			DoublePointValues dpv = new DoublePointValues(tlmap.get(elm));
 			dpv.scale(lcase.getValue(time));
 			elm.getElementValues().put(Element.TEMPERATURE_VARIATION, dpv);
 		}

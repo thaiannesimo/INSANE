@@ -83,6 +83,17 @@ public class DirectIntegration extends DynamicEquilibriumPath {
 				while (it.hasNext()){
 					LoadCombination lcomb = it.next();
 					System.out.println("Solving for Load Combination "+lcomb.getLabel());
+					this.loadCombination = Integer.parseInt(lcomb.getLabel());
+					
+					//Persisting initial conditions
+					assembler.setXp();
+					this.currentStep = 0;
+					timeVector.setElement(0, 0.0);
+					timeVector.setElement(1, 0.0);
+					assembler.update();
+					this.hasChanged();
+					this.setChanged();
+					this.notifyObservers(this);
 					
 					IVector aux = new IVector(assembler.getSizeOfXu());
 					forces = new IMatrix(assembler.getSizeOfXu(),2);
@@ -97,27 +108,20 @@ public class DirectIntegration extends DynamicEquilibriumPath {
 					assembler.addLoading(lcomb, timeVector.getElement(0));
 					aux = assembler.getNp();
 					aux.add(assembler.getEp());
-					//TODO adicionar forcas nodais equivalente a
-					//aceleracoes, velocidades e deslocamentos iniciais 
+					aux.add(this.getPrescribedStateVarEqForces());
 					this.forces.setColumn(0, aux);
 					assembler.initLoading();
 					assembler.addLoading(lcomb, timeVector.getElement(1));
 					aux = assembler.getNp();
 					aux.add(assembler.getEp());
-					//TODO adicionar forcas nodais equivalente a
-					//aceleracoes, velocidades e deslocamentos iniciais
+					aux.add(this.getPrescribedStateVarEqForces());
 					this.forces.setColumn(1, aux);
 					
-					//this.x = assembler.getXp();
-					//this.derivedX = assembler.getDerivedXp();
+					//assembler.setXp();
 					this.x = assembler.getXu();
 					this.derivedX = assembler.getDerivedXu();
 					//initializes the acceleration in the first step only
 					this.initialAcceleration();	
-					
-					//assembler.setXu(x);
-					//assembler.setDerivedXu(derivedX);
-					//assembler.setSecondDerivedXu(secondDerivedX);
 					
 					this.kinematicSolver();
 					
@@ -125,7 +129,9 @@ public class DirectIntegration extends DynamicEquilibriumPath {
 					assembler.setDerivedXu(derivedX);
 					assembler.setSecondDerivedXu(secondDerivedX);
 					
-					currentStep++;
+					//this.staticSolver();
+					
+					this.currentStep = 1;
 					assembler.update();
 					this.hasChanged();
 					this.setChanged();
@@ -140,15 +146,13 @@ public class DirectIntegration extends DynamicEquilibriumPath {
 						assembler.addLoading(lcomb, timeVector.getElement(0));
 						aux = assembler.getNp();
 						aux.add(assembler.getEp());
-						//TODO adicionar forcas nodais equivalente a
-						//aceleracoes, velocidades e deslocamentos iniciais 
+						aux.add(this.getPrescribedStateVarEqForces());
 						this.forces.setColumn(0, aux);
 						assembler.initLoading();
 						assembler.addLoading(lcomb, timeVector.getElement(1));
 						aux = assembler.getNp();
 						aux.add(assembler.getEp());
-						//TODO adicionar forcas nodais equivalente a
-						//aceleracoes, velocidades e deslocamentos iniciais
+						aux.add(this.getPrescribedStateVarEqForces());
 						this.forces.setColumn(1, aux);
 						
 						this.kinematicSolver();
@@ -156,7 +160,9 @@ public class DirectIntegration extends DynamicEquilibriumPath {
 						assembler.setXu(x);
 						assembler.setDerivedXu(derivedX);
 						assembler.setSecondDerivedXu(secondDerivedX);
-
+						
+						//this.staticSolver();
+						
 						assembler.update();
 						this.hasChanged();
 						this.setChanged();

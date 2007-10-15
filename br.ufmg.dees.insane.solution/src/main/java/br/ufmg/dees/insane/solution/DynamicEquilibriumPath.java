@@ -62,6 +62,9 @@ public abstract class DynamicEquilibriumPath extends EquilibriumPath {
 	/**The damping type.*/
 	protected String dampingType;
 	
+	/**The current load.*/
+	protected int loadCombination;
+	
 	/*The damping keys */
 	public static final String PRESCRIBED_DAMPING = "prescribed";
 	public static final String MATERIAL_DAMPING = "material";
@@ -186,6 +189,11 @@ public abstract class DynamicEquilibriumPath extends EquilibriumPath {
 		this.dampingType = dampingType;
 	}
 	
+	/**
+	 * Calculates the Rayleigh damping matrix.<br>
+	 * C = ar1*M + ar2*K
+	 * @return The Rayleigh damping matrix
+	 */
 	protected IMatrix getRayleighDampingMatrix() {
 		IMatrix aux = new IMatrix(auu);
 		aux.scale(this.rayleighCoefficientA);
@@ -195,4 +203,95 @@ public abstract class DynamicEquilibriumPath extends EquilibriumPath {
 		return aux;
 	}
 	
+
+	/** 
+	 * Returns the Equivalent Nodal Force caused by prescribed displacements, velocities and accelerations.
+	 * @return the Equivalent Nodal Force caused by prescribed displacements, velocities and accelerations
+	 * @throws Exception
+	 */
+	protected IVector getPrescribedStateVarEqForces() throws Exception {
+		//Prescribed displacements
+		IMatrix mup = assembler.getCup();
+		IVector fed = new IVector(mup.getNumRow());
+		fed.mul(mup, assembler.getXp());
+		fed.negate();
+		
+		//Prescribed accelerations
+		mup = assembler.getAup();
+		IVector aux = new IVector(mup.getNumRow());
+		aux.mul(mup, assembler.getSecondDerivedXp());
+		fed.sub(aux);
+		
+		//Prescribed velocities
+		mup = assembler.getBup();
+		aux = new IVector(mup.getNumRow());
+		aux.mul(mup, assembler.getDerivedXp());
+		fed.sub(aux);
+		
+		return (fed);
+	}
+	
+	/** 
+	 * Returns the Equivalent Nodal Force caused by prescribed displacements,
+	 * velocities and accelerations needed for cumputing nodal reactions.
+	 * @return the Equivalent Nodal Force caused by prescribed displacements, velocities and accelerations needed for cumputing nodal reactions.
+	 * @throws Exception
+	 */
+	protected IVector getReactionsPrescribedStateVarEqForces() throws Exception	{
+		//Prescribed displacements
+		IMatrix mpp = assembler.getCpp();
+		IVector fed = new IVector (mpp.getNumRow());
+		fed.mul(mpp, assembler.getXp());
+		fed.negate();
+		
+		//Prescribed accelerations
+		mpp = assembler.getApp();
+		IVector aux = new IVector(mpp.getNumRow());
+		aux.mul(mpp, assembler.getSecondDerivedXp());
+		fed.sub(aux);
+		
+		//Prescribed velocities
+		mpp = assembler.getBpp();
+		aux = new IVector(mpp.getNumRow());
+		aux.mul(mpp, assembler.getDerivedXp());
+		fed.sub(aux);
+		
+		return (fed);
+	}
+	
+	protected void staticSolver() throws Exception {
+		IMatrix a = assembler.getAup();
+		IMatrix b = assembler.getBup();
+		IMatrix c = assembler.getCup();
+		IVector x = assembler.getXu();
+		IVector x1 = assembler.getDerivedXu();
+		IVector x2 = assembler.getSecondDerivedXu();
+		
+		IVector f = new IVector(assembler.getSizeOfXp());
+		
+		f.mul(a, x2);
+		f.add(b.mul(x1));
+		f.add(c.mul(x));
+		
+		f.sub(assembler.getNu());
+		f.sub(assembler.getEu());
+		f.sub(this.getReactionsPrescribedStateVarEqForces());
+		
+		assembler.setNu(f);
+		assembler.setXp();
+	}
+
+	/**
+	 * @return the loadCombination
+	 */
+	public int getLoadCombination() {
+		return loadCombination;
+	}
+
+	/**
+	 * @param loadCombination the loadCombination to set
+	 */
+	public void setLoadCombination(int loadCombination) {
+		this.loadCombination = loadCombination;
+	}
 }

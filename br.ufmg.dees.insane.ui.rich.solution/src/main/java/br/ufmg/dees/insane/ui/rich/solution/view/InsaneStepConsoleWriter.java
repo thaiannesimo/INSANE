@@ -182,13 +182,15 @@ public class InsaneStepConsoleWriter extends JFrame implements Observer {
 		
 		else if(arg instanceof DynamicEquilibriumPath){
 			String nbStep = String.valueOf(fmt2.format(((DynamicEquilibriumPath)arg).getCurrentStep()));
+			String nbLc = String.valueOf(fmt2.format(((DynamicEquilibriumPath)arg).getLoadCombination()));
 			
 			s = "";
 			if (cont == 0) {
 				s += "Dynamic Equilibrium Path \n\n";
 			}
 			
-			s += "STEP-"+nbStep;
+			s += "Load Combination " + nbLc;
+			s += "\tSTEP-"+nbStep;
 			s += "\n";
 			s+= "File \"" + PersistenceAsXML.fileName + "-STEP-" + nbStep + "\" successfully saved.\n\n";
 			

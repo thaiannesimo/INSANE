@@ -3907,18 +3907,33 @@ public class PersistenceAsXML implements Persistence, Observer {
 			if (newdir1.mkdir()) {
 				;
 			}
-			File newdir = new File(newdir1.getAbsolutePath() + File.separator + "XMLs");
+			
+			DecimalFormat fmt = new DecimalFormat();
+			fmt.applyPattern("000");
+			File newdir2;
+			
+			if (solution instanceof DynamicEquilibriumPath) {
+				newdir2 = new File(newdir1.getAbsolutePath() + File.separator + "LoadCombination" + fmt.format(((DynamicEquilibriumPath)solution).getLoadCombination()));
+			} else {
+				newdir2 = newdir1;
+			}
+			if (newdir2.mkdir()) {
+				;
+			}
+			
+			File newdir = new File(newdir2.getAbsolutePath() + File.separator + "XMLs");
 			if (newdir.mkdir()) {
 				;
 			}
+			
 			this.fillFileFromModel();
 			if (solution instanceof StaticEquilibriumPath) {
-				DecimalFormat fmt = new DecimalFormat();
+				fmt = new DecimalFormat();
 				fmt.applyPattern("000");
 				this.serializeTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + fileName + "-STEP-" + fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel()) + ".xml");
 			}
 			else if (solution instanceof DynamicEquilibriumPath) {
-				DecimalFormat fmt = new DecimalFormat();
+				fmt = new DecimalFormat();
 				fmt.applyPattern("000");
 				this.serializeTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + fileName + "-STEP-" + fmt.format(((DynamicEquilibriumPath) solution).getCurrentStep()) + ".xml");
 			}
@@ -3927,7 +3942,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 				q++;
 			}
 			else if (solution instanceof ModalVibration) {
-				DecimalFormat fmt = new DecimalFormat();
+				fmt = new DecimalFormat();
 				fmt.applyPattern("000");
 				this.serializeTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + fileName + "-MODE-" + fmt.format(((ModalVibration) solution).getCurrentMode()) + ".xml");
 			}

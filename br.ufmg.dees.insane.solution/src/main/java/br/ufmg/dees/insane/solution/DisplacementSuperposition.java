@@ -39,11 +39,6 @@ public class DisplacementSuperposition extends ModalSuperposition {
 		
 	@Override
 	public void kinematicSolver() {
-		if(solveModalProblem) {
-			super.kinematicSolver();
-			this.initialAcceleration();
-			solveModalProblem=false;
-		}
 		
 		//A temporary vector to store the displacements
 		IVector disp;
@@ -57,8 +52,8 @@ public class DisplacementSuperposition extends ModalSuperposition {
 		for(int i=myModal.getNumOfNullEigenValues(); i<myModal.getNumOfModes(); i++) {
 			disp= new IVector(myModal.getEigenVectors().getColumn(i));
 			disp.scale(principalDisplacements.getElement(i));
-			//x.add(disp);
-			x.set(disp);
+			x.add(disp);
+			//x.set(disp);
 		}
 
 		this.derivedX = new IVector(globalDirectionProjector(principalVelocities));

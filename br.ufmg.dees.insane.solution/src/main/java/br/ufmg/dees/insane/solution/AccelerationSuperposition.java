@@ -39,12 +39,7 @@ public class AccelerationSuperposition extends ModalSuperposition {
 	
 	@Override
 	public void kinematicSolver() {
-		if(solveModalProblem) {
-			super.kinematicSolver();
-			this.initialAcceleration();
-			solveModalProblem=false;
-		}
-
+		
 		IVector disp;
 		IVector pseudoStatic = new IVector(cuu.getNumRow());
 		IMatrix L = new IMatrix(cuu.getNumRow(), cuu.getNumCol());

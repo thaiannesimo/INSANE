@@ -159,27 +159,27 @@ public class PersistenceAsInsane implements Persistence, Observer {
 				DecimalFormat fmt = new DecimalFormat();
 				fmt.applyPattern("000");
 				fileName = newdir1.getAbsolutePath()
-					+ File.separator + solution.getLabel()
-						+ "-STEP-"
-							+ fmt.format(((StaticEquilibriumPath) solution).getStep()
-									.getLabel()) + ".isn";
+				+ File.separator + solution.getLabel()
+				+ "-STEP-"
+				+ fmt.format(((StaticEquilibriumPath) solution).getStep()
+						.getLabel()) + ".isn";
 			}
 
 			if (solution instanceof DynamicEquilibriumPath) {
 				DecimalFormat fmt = new DecimalFormat();
 				fmt.applyPattern("000");
 				fileName = newdir1.getAbsolutePath()
-					+ File.separator + solution.getLabel()
-						+ "-STEP-"
-							+ fmt.format(((DynamicEquilibriumPath) solution).getCurrentStep()) + ".isn";
+				+ File.separator + solution.getLabel()
+				+ "-STEP-"
+				+ fmt.format(((DynamicEquilibriumPath) solution).getCurrentStep()) + ".isn";
 			}
-			
+
 			if (solution instanceof SteadyState) {
 				File newdir2 = new File(newdir1.getAbsolutePath() + File.separator + "Insane");
 				if (newdir2.mkdir());
 				fileName = newdir1.getAbsolutePath()
-					+ File.separator + solution.getLabel()
-						+ "-LoadComb" + (model.getLoadCombinationsList().get(q)).getLabel()+".isn";
+				+ File.separator + solution.getLabel()
+				+ "-LoadComb" + (model.getLoadCombinationsList().get(q)).getLabel()+".isn";
 				q++;
 			}
 
@@ -187,8 +187,8 @@ public class PersistenceAsInsane implements Persistence, Observer {
 				DecimalFormat fmt = new DecimalFormat();
 				fmt.applyPattern("000");
 				fileName = newdir1.getAbsolutePath()
-					+ File.separator + simpleName + "-MODE-"
-						+ fmt.format(((ModalVibration) solution).getCurrentMode()) + ".isn";
+				+ File.separator + simpleName + "-MODE-"
+				+ fmt.format(((ModalVibration) solution).getCurrentMode()) + ".isn";
 			}
 
 			this.fillFileFromModel();
@@ -205,43 +205,57 @@ public class PersistenceAsInsane implements Persistence, Observer {
 			if (newdir1.mkdir()) {
 				;
 			}
-			File newdir = new File(newdir1.getAbsolutePath() + File.separator + "InsaneBinObj");
-			if (newdir.mkdir()) {
+			
+			DecimalFormat fmt = new DecimalFormat();
+			fmt.applyPattern("000");
+			File newdir2;
+			
+			if (solution instanceof DynamicEquilibriumPath) {
+				newdir2 = new File(newdir1.getAbsolutePath() + File.separator + "LoadCombination" + fmt.format(((DynamicEquilibriumPath)solution).getLoadCombination()));
+			} else {
+				newdir2 = newdir1;
+			}
+			if (newdir2.mkdir()) {
 				;
 			}
 			
+			File newdir = new File(newdir2.getAbsolutePath() + File.separator + "InsaneBinObj");
+			if (newdir.mkdir()) {
+				;
+			}
+
 			if (solution instanceof StaticEquilibriumPath) {
-				DecimalFormat fmt = new DecimalFormat();
+				fmt = new DecimalFormat();
 				fmt.applyPattern("000");
 				fileName = newdir.getAbsolutePath()
-					+ File.separator + simpleName
-						+ "-STEP-"
-							+ fmt.format(((StaticEquilibriumPath) solution).getStep()
-									.getLabel()) + ".isn";
+				+ File.separator + simpleName
+				+ "-STEP-"
+				+ fmt.format(((StaticEquilibriumPath) solution).getStep()
+						.getLabel()) + ".isn";
 			}
 
 			if (solution instanceof DynamicEquilibriumPath) {
-				DecimalFormat fmt = new DecimalFormat();
+				fmt = new DecimalFormat();
 				fmt.applyPattern("000");
 				fileName = newdir.getAbsolutePath()
-					+ File.separator + simpleName
-						+ "-STEP-"
-							+ fmt.format(((DynamicEquilibriumPath) solution).getCurrentStep()) + ".isn";
+				+ File.separator + simpleName
+				+ "-STEP-"
+				+ fmt.format(((DynamicEquilibriumPath) solution).getCurrentStep()) + ".isn";
 			}
-			
+
 			if (solution instanceof SteadyState) {
 				fileName = newdir.getAbsolutePath()
-					+ File.separator + simpleName
-						+ "-LoadComb" + (model.getLoadCombinationsList().get(q)).getLabel()+".isn";
+				+ File.separator + simpleName
+				+ "-LoadComb" + (model.getLoadCombinationsList().get(q)).getLabel()+".isn";
 				q++;
 			}
 
 			if (solution instanceof ModalVibration) {
-				DecimalFormat fmt = new DecimalFormat();
+				fmt = new DecimalFormat();
 				fmt.applyPattern("000");
 				fileName = newdir.getAbsolutePath()
-					+ File.separator + simpleName + "-MODE-"
-						+ fmt.format(((ModalVibration) solution).getCurrentMode()) + ".isn";
+				+ File.separator + simpleName + "-MODE-"
+				+ fmt.format(((ModalVibration) solution).getCurrentMode()) + ".isn";
 			}
 
 			this.fillFileFromModel();
