@@ -35,6 +35,7 @@ import java.util.Set;
 import br.ufmg.dees.insane.model.femModel.Model;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.load.ElementLoad;
+import br.ufmg.dees.insane.model.femModel.load.InitialEquivalentNodalLoad;
 import br.ufmg.dees.insane.model.femModel.load.LoadCase;
 import br.ufmg.dees.insane.model.femModel.load.LoadCombination;
 import br.ufmg.dees.insane.model.femModel.load.PointLoad;
@@ -908,7 +909,19 @@ public class FemAssembler implements Assembler, Serializable {
 				dpv.scale(lcase.getValue(time));
 				node.addNodeValues(Node.DUAL_VARIABLE, dpv);
 			}
-
+			
+			//Setting initial equivalent nodal loads
+			ArrayList<InitialEquivalentNodalLoad> iniEqList = this.getModel().getLoading(lcase.getLabel()).getIniEqNodalLoad();
+			Iterator<InitialEquivalentNodalLoad> iniEqIter = iniEqList.iterator();
+			while (iniEqIter.hasNext()) {
+				InitialEquivalentNodalLoad ienl = iniEqIter.next();
+				Element elm = ienl.getElement();
+				ElementNode elmNode = elm.getNode(ienl.getNodeLabel());
+				DoublePointValues dpv = new DoublePointValues(ienl.getLoads());
+				dpv.scale(lcase.getValue(time));
+				elmNode.getElementNodeValues().put(ElementNode.INITIAL_EQUIVALENT_NODAL_DUAL_STATE_VARIABLE, dpv);
+			}
+			
 			//Setting element point loads
 			HashMap<Element, ArrayList<PointLoad>> plmap = this.getModel().getLoading(lcase.getLabel()).getElmPointLoads();
 			Set<Element> elmKeys = plmap.keySet();
@@ -1001,6 +1014,18 @@ public class FemAssembler implements Assembler, Serializable {
 			node.initNodeValues(Node.DUAL_VARIABLE, dpv);
 		}
 
+		//Setting initial equivalent nodal loads
+		ArrayList<InitialEquivalentNodalLoad> iniEqList = this.getModel().getLoading(lcase.getLabel()).getIniEqNodalLoad();
+		Iterator<InitialEquivalentNodalLoad> iniEqIter = iniEqList.iterator();
+		while (iniEqIter.hasNext()) {
+			InitialEquivalentNodalLoad ienl = iniEqIter.next();
+			Element elm = ienl.getElement();
+			ElementNode elmNode = elm.getNode(ienl.getNodeLabel());
+			DoublePointValues dpv = new DoublePointValues(ienl.getLoads());
+			dpv.scale(lcase.getValue(time));
+			elmNode.getElementNodeValues().put(ElementNode.INITIAL_EQUIVALENT_NODAL_DUAL_STATE_VARIABLE, dpv);
+		}
+		
 		//Setting element point loads
 		HashMap<Element, ArrayList<PointLoad>> plmap = this.getModel().getLoading(lcase.getLabel()).getElmPointLoads();
 		Set<Element> elmKeys = plmap.keySet();

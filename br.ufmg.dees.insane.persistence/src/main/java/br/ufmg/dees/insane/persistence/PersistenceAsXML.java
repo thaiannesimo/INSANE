@@ -127,6 +127,7 @@ import br.ufmg.dees.insane.model.femModel.element.ThinPlateElement;
 import br.ufmg.dees.insane.model.femModel.element.Triangular;
 import br.ufmg.dees.insane.model.femModel.element.TriangularThinPlate;
 import br.ufmg.dees.insane.model.femModel.load.ElementLoad;
+import br.ufmg.dees.insane.model.femModel.load.InitialEquivalentNodalLoad;
 import br.ufmg.dees.insane.model.femModel.load.LoadCase;
 import br.ufmg.dees.insane.model.femModel.load.LoadCombination;
 import br.ufmg.dees.insane.model.femModel.load.Loading;
@@ -2056,19 +2057,6 @@ public class PersistenceAsXML implements Persistence, Observer {
 									elmNode.getElementNodeValues().put(ElementNode.ELEMENT_PRE_STATE_VARIABLE, dpv);
 								}//End of <ElmPreDisplacements>
 
-								// Read <InitialEquivalentNodalLoad>
-								if (!(elmNodeVal==null)&&(elmNodeVal.getLocalName().trim().equals("InitialEquivalentNodalLoad"))){
-									ElementNode elmNode = elm.getNode(elmNodeVal.getAttributeValue(new QName(null,"node")).trim()); 
-									text = elmNodeVal.getText().trim();
-									StringTokenizer stk = new StringTokenizer(text, " ");
-									DoublePointValues dpv = new DoublePointValues();
-									int cont = stk.countTokens();
-									for (int i = 0; i < cont; i++) {
-										dpv.addPointValue(Double.parseDouble(stk.nextToken()));
-									}
-									elmNode.getElementNodeValues().put(ElementNode.INITIAL_EQUIVALENT_NODAL_DUAL_STATE_VARIABLE, dpv);
-								}//End of <InitialEquivalentNodalLoad>
-
 							}								
 						}// end of Read "<ElementNodeValues>"
 						model.add(elm);
@@ -2103,7 +2091,24 @@ public class PersistenceAsXML implements Persistence, Observer {
 								}
 								load.setNodalValues(node, dpv);
 							}// end of Read each "<NodeLoad ...>"
-
+							
+							// Read <InitialEquivalentNodalLoad>
+							if (!(xmlElement==null)&&(xmlElement.getLocalName().trim().equals("InitialEquivalentNodalLoad"))){
+								Element elmElm = model.getElement(xmlElement.getAttributeValue(new QName(null,"elm")).trim());
+								InitialEquivalentNodalLoad iniEqLoad = new InitialEquivalentNodalLoad();
+								iniEqLoad.setElement(elmElm);
+								iniEqLoad.setNodeLabel(xmlElement.getAttributeValue(new QName(null,"node")).trim());
+								text = xmlElement.getText().trim();
+								StringTokenizer stk = new StringTokenizer(text, " ");
+								DoublePointValues dpv = new DoublePointValues();
+								int cont = stk.countTokens();
+								for (int i = 0; i < cont; i++) {
+									dpv.addPointValue(Double.parseDouble(stk.nextToken()));
+								}
+								iniEqLoad.setLoad(dpv);
+								load.addInitialEquivalentNodalLoad(iniEqLoad);
+							}//End of <InitialEquivalentNodalLoad>
+							
 							// Read each "<PointLoad ...>"
 							if (!(xmlElement==null)&&(xmlElement.getLocalName().trim().equals("PointLoad"))){
 								text = xmlElement.getText().trim();
@@ -3374,21 +3379,6 @@ public class PersistenceAsXML implements Persistence, Observer {
 						elmNodeValues.addChild(elmElmPreDispl);
 					}
 
-					// Creating element "ElmPreDisplacements"
-					if (en.elementNodeValuesContainsKey(ElementNode.INITIAL_EQUIVALENT_NODAL_DUAL_STATE_VARIABLE)) {
-						existsElementNodeValues = true;
-						OMElement elmIniEqLoad = fac.createOMElement("InitialEquivalentNodalLoad", null);
-						elmIniEqLoad.addAttribute("node", "" + en.getLabel(), null);
-						PointValues pv = en.getElementNodeValues(ElementNode.INITIAL_EQUIVALENT_NODAL_DUAL_STATE_VARIABLE);
-						for (int i = 0; i < pv.getSize(); i++) {
-							elmIniEqLoad.addChild(fac.createOMText(String.valueOf(pv.getDoublePointValue(i))));
-							if (i != pv.getSize() - 1) {
-								elmIniEqLoad.addChild(fac.createOMText(" "));
-							}
-						}
-						elmNodeValues.addChild(elmIniEqLoad);
-					}
-
 				}
 				if (existsElementNodeValues) {
 					elmElement.addChild(elmNodeValues);
@@ -3606,7 +3596,25 @@ public class PersistenceAsXML implements Persistence, Observer {
 						elmLoading.addChild(elmNodeLoad);
 					}
 				}
-
+				
+				// Creating DOM element "InitialEquivalentNodalLoad"
+				ListIterator<InitialEquivalentNodalLoad> ienls = loading.getIniEqNodalLoad().listIterator();
+				while (ienls.hasNext()) {
+					InitialEquivalentNodalLoad ienl = ienls.next();
+					OMElement elmIniEqLoad = fac.createOMElement("InitialEquivalentNodalLoad", null);
+					elmIniEqLoad.addAttribute("elm", "" + ienl.getElement().getLabel(), null);
+					elmIniEqLoad.addAttribute("node", "" + ienl.getNodeLabel(), null);
+					int elmNdf = ienl.getElement().getAnalysisModel().getDOFLabels(1).get(0).getSize();
+					for (int i = 0; i < elmNdf; i++) {
+						elmIniEqLoad.addChild(fac.createOMText(String.valueOf(fmt.format(ienl.getLoad(i)))));
+						if (i != elmNdf - 1) {
+							elmIniEqLoad.addChild(fac.createOMText(" "));
+						}
+					
+					elmLoading.addChild(elmIniEqLoad);
+					}
+				}
+				
 				//Creating DOM element "ElmPointLoad"
 				elms = model.getElementsList().listIterator();
 				while (elms.hasNext()) {
