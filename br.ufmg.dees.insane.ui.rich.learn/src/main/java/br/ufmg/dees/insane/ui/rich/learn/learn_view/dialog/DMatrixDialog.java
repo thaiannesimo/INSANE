@@ -42,7 +42,7 @@ import PROVISORIO.MatrixPanel;
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.dialogs.TabbedDialog;
 import br.ufmg.dees.insane.model.femModel.element.Element;
-import br.ufmg.dees.insane.model.femModel.node.Node;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.learn.learn_controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.InternalInterfaceLearn;
 import br.ufmg.dees.insane.util.IMatrix;
@@ -65,10 +65,10 @@ public class DMatrixDialog {
 	}
 		
 	private void execute() {
-		ListIterator<Node> it = ((LearnController)parent.getView().getController()).getPoints().listIterator();
+		ListIterator<Vertex> it = ((LearnController)parent.getView().getController()).getPoints().listIterator();
 		while (it.hasNext()){
-			Node point = it.next();
-			Point p = parent.getView().getDrawingArea().getViewPoint(point.getX(), point.getY());
+			Vertex point = it.next();
+			Point p = parent.getView().getDrawingArea().getViewPoint(point.getCoords());
 			parent.getView().getController().select(p);
 		}
 

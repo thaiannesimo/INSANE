@@ -13,7 +13,7 @@ import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.visualizable.VertexVisualizable;
 import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.MarkDraw;
-import br.ufmg.dees.insane.model.femModel.node.Node;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.LearnViewState;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IPoint3d;
@@ -46,13 +46,14 @@ public class PointsComposer implements Composable{
 
 	public void compose() {
 		points = new ArrayList<Draw>();
-		ListIterator<Node> it = ((LearnController)view.getController()).getPoints().listIterator();
+		ListIterator<Vertex> it = ((LearnController)view.getController()).getPoints().listIterator();
 		while(it.hasNext()){
-			Node point = it.next();
+			Vertex point = it.next();
 			
 			MarkDraw draw = new MarkDraw();
-			draw.setLocation(transform(point.getPoint()));
-		    draw.setLabel(point.getLabel());
+			draw.setLocation(transform(point.getCoords()));
+		    draw.setLabel(point.getId());
+		    draw.setRepresents(point);
 
 			points.add(draw);	
 		}
@@ -96,25 +97,25 @@ public class PointsComposer implements Composable{
 //	********************************************************************************************************
 
 	public void select(Point p) {
-		ArrayList<Object> selections = this.view.getController().getSelection();
-		ListIterator<Draw> pts = points.listIterator();
-		while(pts.hasNext()) 
-		{
-			Draw draw = pts.next();
-			if (draw.contains(p))
-			{ 
-				if (draw.isSelected())
-				{
-					draw.setSelected(false);
-					int index = selections.indexOf(draw.getRepresents());
-					selections.remove(index);
-					return;
-				}
-				else
-				{
-					draw.setSelected(true);
-					selections.add(draw.getRepresents());
-					return;
+		if(vertexVisualizable.isSelectable()){
+			ArrayList<Object> selections = this.view.getController().getSelection();
+			ListIterator<Draw> pts = points.listIterator();
+			while(pts.hasNext()) 
+			{
+				Draw draw = pts.next();
+				if (draw.contains(p))
+				{ 
+					if (draw.isSelected())
+					{
+						draw.setSelected(false);
+						int index = selections.indexOf(draw.getRepresents());
+						selections.remove(index);
+					}
+					else
+					{
+						draw.setSelected(true);
+						selections.add(draw.getRepresents());
+					}
 				}
 			}
 		}

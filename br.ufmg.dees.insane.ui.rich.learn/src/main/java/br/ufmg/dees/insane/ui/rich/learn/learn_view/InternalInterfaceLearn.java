@@ -54,10 +54,12 @@ import br.ufmg.dees.insane.commons.view.ViewState;
 import br.ufmg.dees.insane.model.femModel.element.FrameElement;
 import br.ufmg.dees.insane.solution.SteadyState;
 import br.ufmg.dees.insane.ui.rich.learn.learn_controller.LearnController;
-import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.DrawPointCommand;
+import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.RemovePointsCommand;
+import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.SetAddPointsCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.SetRotationXCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.SetRotationYCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.SetRotationZCommand;
+import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.SetSelectetPointsCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.displacements_command.MatricialShapeCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.displacements_command.UCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.element_command.ElementCompleteForcesCommand;
@@ -149,6 +151,10 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	private Command elementCmd = new ElementCommand(this);
 	private Command modelCmd = new ModelCommand(this);
 	private Command solutionCmd = new SolutionCommand(this);
+	
+	private Command setAddPointsCmd = new SetAddPointsCommand(this);
+	private Command setSelectetPointsCmd = new SetSelectetPointsCommand(this);
+	private Command removePointsCmd = new RemovePointsCommand(this);
 	
 	private Command redrawCmd = new RedrawCommand(this);
 	private Command zoomCmd = new ZoomCommand(this);
@@ -249,6 +255,11 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		private static CmdButton btnZoomAll = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomAll16.gif")));
 		private static CmdButton btnZoomPrevious = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomPrevious16.gif")));
 	
+	private static JToolBar toolBarPoints = new JToolBar();
+		private static CmdButton btnAddPoints = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionV16.gif")));
+		private static CmdButton btnSelectPoints = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Selection.gif")));
+		private static CmdButton btnRemovePoints = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Delete16.gif")));
+		
 	private static JToolBar toolBarView = new JToolBar();
 		private static CmdButton btnXY = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Project-XY.gif")));
 		private static CmdButton btnXZ = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Project-XZ.gif")));
@@ -379,6 +390,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		//North ToolBars
 		setNorthToolBarList(getToolBarFile());
 		setNorthToolBarList(getToolBarLearn());
+		setNorthToolBarList(getToolBarPoint());
 		
 		//East ToolBars
 		setEastToolBarList(getToolBarZoom());
@@ -413,7 +425,6 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		((LearnView)this.view).getDrawingArea().setPrecision(((LearnViewState)this.view.getViewState()).getPrecision());
 		((LearnView)this.view).getDrawingArea().setSnap(false);
 		
-		((LearnView)this.view).getDrawingArea().setClickedCommand(new DrawPointCommand(this));
 		((LearnView)this.view).getDrawingArea().setWheelCommand(new ZoomWheelCommand(this));
 		((LearnView)this.view).getDrawingArea().setMouseWheelDraggedCmd(new SetWheelMoveMouseCommand(this));
 		
@@ -596,16 +607,6 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 
 // ****************************************************************************
 
-	/**
-	 * Sets the Status Bar message.
-	 * @param str The text to be shown
-	 */
-	public void setMessage(String str) {
-		//	this.messageField.setText(str);
-	}
-
-// ****************************************************************************
-
 	/** Method which executes the desired action to each command.*
 	 * @param evt Action Event
 	 */
@@ -666,44 +667,51 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	    menuView.add(itemWindow);
 	    	itemWindow.removeListeners();
 		    itemWindow.addActionListener(this);
+		    itemWindow.setCommand(zoomCmd);
 		    itemWindow.setMnemonic(KeyEvent.VK_W);
 		    itemWindow.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_Z, ActionEvent.SHIFT_MASK));
 	    
 	    menuView.add(itemZoomIn);
 	    	itemZoomIn.removeListeners();
 		    itemZoomIn.addActionListener(this);
+		    itemZoomIn.setCommand(zoomInCmd);
 		    itemZoomIn.setMnemonic(KeyEvent.VK_I);
 		    itemZoomIn.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_EQUALS, ActionEvent.SHIFT_MASK));
 		
 	    menuView.add(itemZoomOut);
 	    	itemZoomOut.removeListeners();
 		    itemZoomOut.addActionListener(this);
+		    itemZoomOut.setCommand(zoomOutCmd);
 		    itemZoomOut.setMnemonic(KeyEvent.VK_O);
 			itemZoomOut.setAccelerator(KeyStroke.getKeyStroke("MINUS"));
 	    
 		menuView.add(itemAll);
 			itemAll.removeListeners();
 		    itemAll.addActionListener(this);
+		    itemAll.setCommand(zoomAllCmd);
 		    itemAll.setMnemonic(KeyEvent.VK_A);
 		    itemAll.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_A, ActionEvent.SHIFT_MASK));
 		
 	    menuView.add(itemExtents);
 	    	itemExtents.removeListeners();
 		    itemExtents.addActionListener(this);
+		    itemExtents.setCommand(fitCmd);
 		    itemExtents.setMnemonic(KeyEvent.VK_E);
 		    itemExtents.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_E, ActionEvent.SHIFT_MASK));
 	    
 	    menuView.add(itemLastZoom);
 	    	itemLastZoom.removeListeners();
 		    itemLastZoom.addActionListener(this);
+		    itemLastZoom.setCommand(lastZoomCmd);
 		    itemLastZoom.setMnemonic(KeyEvent.VK_L);
 		    itemLastZoom.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_L, ActionEvent.SHIFT_MASK));
 		
 		menuView.add(itemRedraw);
 			itemRedraw.removeListeners();
-			itemLastZoom.addActionListener(this);
-			itemLastZoom.setMnemonic(KeyEvent.VK_R);
-		    itemLastZoom.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_R, ActionEvent.SHIFT_MASK));
+			itemRedraw.addActionListener(this);
+			itemRedraw.setCommand(redrawCmd);
+			itemRedraw.setMnemonic(KeyEvent.VK_R);
+			itemRedraw.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_R, ActionEvent.SHIFT_MASK));
 		    
 	    menuView.addSeparator();
 		    
@@ -1064,6 +1072,34 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 			btnZoomPrevious.addActionListener(this);
 	
   		return toolBarZoom;
+  		
+  	}
+  	
+// ****************************************************************************		
+	
+  	/** Makes the ToolBar Point with its components. 
+  	 * @return toolBarPoints Point ToolBar 
+  	 */
+  	private JToolBar getToolBarPoint() {   
+  		toolBarPoints.removeAll();
+  		toolBarPoints.setFloatable(true);
+  		
+  		toolBarPoints.add(btnAddPoints);
+	  		btnAddPoints.setCommand(setAddPointsCmd);
+	  		btnAddPoints.removeListeners();
+	  		btnAddPoints.addActionListener(this);
+	  		
+	  	toolBarPoints.add(btnSelectPoints);
+	  		btnSelectPoints.setCommand(setSelectetPointsCmd);
+	  		btnSelectPoints.removeListeners();
+	  		btnSelectPoints.addActionListener(this);
+  
+	  	toolBarPoints.add(btnRemovePoints);
+	  		btnRemovePoints.setCommand(removePointsCmd);
+	  		btnRemovePoints.removeListeners();
+	  		btnRemovePoints.addActionListener(this);
+  
+  		return toolBarPoints;
   		
   	}
   	

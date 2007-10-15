@@ -55,7 +55,7 @@ import br.ufmg.dees.insane.util.IPoint3d;
 public class LearnController extends Controller{
 	
 	private Assembler assembler;
-	private ArrayList<Node> points = new ArrayList<Node>();
+	private ArrayList<Vertex> points = new ArrayList<Vertex>();
 	
 	public LearnController(){
 	
@@ -120,7 +120,6 @@ public class LearnController extends Controller{
 	}
 	
 	public boolean contains(IPoint3d p3d) {
-
 		return false;
 	}
 	
@@ -208,6 +207,17 @@ public class LearnController extends Controller{
 		return gaussSelection;
 	}
 	
+	public ArrayList<Vertex> getPointsSelection() {
+		ArrayList<Vertex> pointsSelection = new ArrayList<Vertex>();
+		for(int count = 0; count < selections.size(); count++) 
+		{
+			if (selections.get(count) instanceof Vertex){
+				pointsSelection.add((Vertex) selections.get(count));
+			}
+		}
+		return pointsSelection;
+	}
+	
 	public boolean isSelected() {
 		// TODO Auto-generated method stub
 		return false;
@@ -224,7 +234,6 @@ public class LearnController extends Controller{
 	
 	public void removeAll() {
 		// TODO Auto-generated method stub
-
 	}
 	
 	public List<ArrayList<Object>> removeSelection() {
@@ -241,11 +250,11 @@ public class LearnController extends Controller{
 		computeBarycenter();
 	}
 
-	public ArrayList<Node> getPoints() {
+	public ArrayList<Vertex> getPoints() {
 		return points;
 	}
 
-	public void addPoint(Node point) {
+	public void addPoint(Vertex point) {
 		points.add(point);
 	}
 }//End of this class

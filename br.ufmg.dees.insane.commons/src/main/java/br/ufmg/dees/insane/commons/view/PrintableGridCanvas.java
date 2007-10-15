@@ -49,6 +49,8 @@ import java.awt.print.Printable;
 
 import javax.swing.JComponent;
 
+import br.ufmg.dees.insane.util.IPoint3d;
+
 /**
  * @author Fonseca, Flavio & Pitangueira, Roque
  * @since January 2004
@@ -423,6 +425,16 @@ Printable, MouseListener, MouseMotionListener, MouseWheelListener {
     public Point getViewPoint(double x, double y) {
 	Point2D.Double p = new Point2D.Double(x, y);
 	return transform.toView(p);
+    }
+    
+    // *****************************************************************************
+
+    /**
+     * Returns the device coordinates of a given user point
+     */
+    public Point getViewPoint(IPoint3d p) {
+	Point2D.Double point = new Point2D.Double(p.getX(), p.getY());
+	return transform.toView(point);
     }
 
     // *****************************************************************************

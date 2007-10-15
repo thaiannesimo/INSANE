@@ -100,20 +100,20 @@ public class NodesComposer implements Composable{
 //	********************************************************************************************************
 
 	public void select(Point p) {
-		ArrayList<Object> selections = this.view.getController().getSelection();
-		ListIterator<Draw> pts = nodes.listIterator();
-		while(pts.hasNext()) {
-			Draw draw = pts.next();
-			if (draw.contains(p)) { 
-				if (draw.isSelected()) {
-					draw.setSelected(false);
-					int index = selections.indexOf(draw.getRepresents());
-					selections.remove(index);
-					return;
-				} else {
-					draw.setSelected(true);
-					selections.add(draw.getRepresents());
-					return;
+		if(vertexVisualizable.isSelectable()){
+			ArrayList<Object> selections = this.view.getController().getSelection();
+			ListIterator<Draw> pts = nodes.listIterator();
+			while(pts.hasNext()) {
+				Draw draw = pts.next();
+				if (draw.contains(p)) { 
+					if (draw.isSelected()) {
+						draw.setSelected(false);
+						int index = selections.indexOf(draw.getRepresents());
+						selections.remove(index);
+					} else {
+						draw.setSelected(true);
+						selections.add(draw.getRepresents());
+					}
 				}
 			}
 		}

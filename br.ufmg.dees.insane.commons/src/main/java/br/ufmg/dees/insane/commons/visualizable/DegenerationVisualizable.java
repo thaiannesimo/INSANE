@@ -49,7 +49,8 @@ public class DegenerationVisualizable implements Visualizable, Serializable{
 
     private boolean isCoordsOn;
     private boolean isMeshOn;
-
+    private boolean isSelectable;
+    
     private byte markType;
     private int markSize;
 
@@ -73,6 +74,7 @@ public class DegenerationVisualizable implements Visualizable, Serializable{
     	isCoordsOn = false;
     	isMeshOn = false;
 
+    	isSelectable = true;
     	markType = (byte)1;
     	markSize = 10;
     }
@@ -179,6 +181,14 @@ public class DegenerationVisualizable implements Visualizable, Serializable{
 
 	public void setLabelPlace(byte labelPlace) {
 		this.labelPlace = labelPlace;
+	}
+
+	public boolean isSelectable() {
+		return isSelectable;
+	}
+
+	public void setSelectable(boolean isSelectable) {
+		this.isSelectable = isSelectable;
 	}
 
 

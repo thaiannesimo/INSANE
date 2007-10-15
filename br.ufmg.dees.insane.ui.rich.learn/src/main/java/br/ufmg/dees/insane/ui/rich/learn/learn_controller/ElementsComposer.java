@@ -116,21 +116,31 @@ public class ElementsComposer implements Composable{
 //  ********************************************************************************************************
 
     public void select(Point p) {
-    	ArrayList<Object> selections = this.view.getController().getSelection();
-    	ListIterator<Draw> elms = elements.listIterator();
-    	while(elms.hasNext()) {
-    		Draw draw = elms.next();
-    		if (draw.contains(p)) { 
-                    if (draw.isSelected()) {
-                        draw.setSelected(false);
-                        int index = selections.indexOf(draw.getRepresents());
-                        selections.remove(index);
-                    } else {
-                        draw.setSelected(true);
-                        selections.add(draw.getRepresents());
-                    }
-			}
-    	}
+    	 
+         
+         if (faceVisualizable.isSelectable())
+         {
+        	 ArrayList<Object> selections = this.view.getController().getSelection();
+             ListIterator<Draw> lns = elements.listIterator();
+             while(lns.hasNext())
+             {
+            	 Draw draw = lns.next();
+                 if (draw.contains(p))
+                 {
+                     if (draw.isSelected())
+                     {
+                         draw.setSelected(false);
+                         int index = selections.indexOf(draw.getRepresents());
+                         selections.remove(index);
+                     }
+                     else
+                     {
+                         draw.setSelected(true);
+                         selections.add(draw.getRepresents());
+                     }
+                 }
+             }
+         }// selection edges
     }
 
 //  ********************************************************************************************************

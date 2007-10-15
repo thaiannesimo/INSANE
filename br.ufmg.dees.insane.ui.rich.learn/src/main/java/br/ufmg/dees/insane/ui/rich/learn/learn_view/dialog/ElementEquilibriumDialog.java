@@ -45,6 +45,7 @@ import br.ufmg.dees.insane.commons.dialogs.TabbedDialog;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.learn.learn_controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.InternalInterfaceLearn;
 import br.ufmg.dees.insane.util.IMatrix;
@@ -75,11 +76,11 @@ public class ElementEquilibriumDialog {
 	private void execute() {
 		int count = 0;
 		dialog.removeAllTabs();
-		ListIterator<Node> it = ((LearnController)parent.getView().getController()).getPoints().listIterator();
+		ListIterator<Vertex> it = ((LearnController)parent.getView().getController()).getPoints().listIterator();
 		while (it.hasNext()){
-			Node point = it.next();
+			Vertex point = it.next();
 			parent.getView().getController().unSelectAll();
-			Point p = parent.getView().getDrawingArea().getViewPoint(point.getX(), point.getY());
+			Point p = parent.getView().getDrawingArea().getViewPoint(point.getCoords());
 			parent.getView().getController().select(p);
 			ArrayList<Element> elmList = ((LearnController)parent.getView().getController()).getElementsSelection();
 			ListIterator<Element> elmIt = elmList.listIterator();
@@ -162,11 +163,11 @@ public class ElementEquilibriumDialog {
 	}
 
 	private void initDisplacementMatrix(){
-		ListIterator<Node> it = ((LearnController)parent.getView().getController()).getPoints().listIterator();
+		ListIterator<Vertex> it = ((LearnController)parent.getView().getController()).getPoints().listIterator();
 		while (it.hasNext()){
-			Node point = it.next();
+			Vertex point = it.next();
 			parent.getView().getController().unSelectAll();
-			Point p = parent.getView().getDrawingArea().getViewPoint(point.getX(), point.getY());
+			Point p = parent.getView().getDrawingArea().getViewPoint(point.getCoords());
 			parent.getView().getController().select(p);
 			ArrayList<Element> elmList = ((LearnController)parent.getView().getController()).getElementsSelection();
 			ListIterator<Element> elmIt = elmList.listIterator();

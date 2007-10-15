@@ -57,6 +57,8 @@ public class SetShowSelectedEquationsCommand implements Command{
   	
 	/** Execute method. */
     public void execute() {
+    	parent.getView().getViewState().getVertexVisualizable().setSelectable(true);
+    	
     	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
     	
     	((InsaneInterface)parent.getOwner()).getStatusBar().addText(bundle.getString("uiCmdShowSelectedEquations"));

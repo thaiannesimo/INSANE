@@ -120,20 +120,20 @@ public class GaussComposer implements Composable {
 //	********************************************************************************************************
 
 	public void select(Point p) {
-		ArrayList<Object> selections = this.view.getController().getSelection();
-		ListIterator<Draw> gpts = gaussMarks.listIterator();
-		while(gpts.hasNext()) {
-			Draw draw = gpts.next();
-			if (draw.contains(p)) { 
-				if (draw.isSelected()) {
-					draw.setSelected(false);
-					int index = selections.indexOf(draw.getRepresents());
-					selections.remove(index);
-					return;
-				} else {
-					draw.setSelected(true);
-					selections.add(draw.getRepresents());
-					return;
+		if(degenerationVisualizable.isSelectable()){
+			ArrayList<Object> selections = this.view.getController().getSelection();
+			ListIterator<Draw> gpts = gaussMarks.listIterator();
+			while(gpts.hasNext()) {
+				Draw draw = gpts.next();
+				if (draw.contains(p)) { 
+					if (draw.isSelected()) {
+						draw.setSelected(false);
+						int index = selections.indexOf(draw.getRepresents());
+						selections.remove(index);
+					} else {
+						draw.setSelected(true);
+						selections.add(draw.getRepresents());
+					}
 				}
 			}
 		}
@@ -188,7 +188,7 @@ public class GaussComposer implements Composable {
 		{
 			draw = pts.next();
 			draw.setSelected(false);
-			selections.remove(draw);
+			selections.remove(draw.getRepresents());
 		}
 	}
 

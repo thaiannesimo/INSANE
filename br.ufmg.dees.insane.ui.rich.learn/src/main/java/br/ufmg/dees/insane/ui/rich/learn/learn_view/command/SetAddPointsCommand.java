@@ -26,55 +26,57 @@
 > 1307, USA.
  *
  */
-
 package br.ufmg.dees.insane.ui.rich.learn.learn_view.command;
 
 import java.awt.Cursor;
-import java.awt.Point;
 
 import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.InternalInterfaceLearn;
 
 //********************************************************************************************************
 	
 /**
- * This class is a implementation of the interface Command.
- * @author Penna, Samuel & Pitangueira, Roque
- * @see br.ufmg.dees.insane.commons.command.Commad
+ * @author Nicoliello, Renata & Pitangueira, Roque
+ * @since	Junho 2005
  */
-public class SelectCommand implements Command {
+public class SetAddPointsCommand implements Command{
 
 	private InternalInterfaceLearn parent;
 
 //********************************************************************************************************
-		
-	public SelectCommand(InternalInterfaceLearn parent) {
-		this.parent = parent;
+			
+    /** Creates new AutomaticEquationsCommand */
+    public SetAddPointsCommand(InternalInterfaceLearn parent) {
+        this.parent = parent;
+    }
+
+//********************************************************************************************************
+  	
+	/** Execute method. */
+    public void execute() {
+    	parent.getView().getViewState().getDegenerationVisualizable().setSelectable(true);
+    	parent.getView().getViewState().getVertexVisualizable().setSelectable(true);
+    	
 		parent.getView().getDrawingArea().setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
+		parent.getView().getController().unSelectAll();
+		parent.getView().getDrawingArea().setRightClickedCommand(new DoesNothingCommand());
+		parent.getView().getDrawingArea().setClickedCommand(new AddPointsCommand(parent));
 	}
+    	
+//********************************************************************************************************
+  		
+    /**
+     * Impossible to undo - not implemented.
+     */
+    public void undo() {}
 
 //********************************************************************************************************
-		
-	public void execute() {
-		try{
-			Point p = parent.getView().getDrawingArea().getViewPoint();
-			parent.getView().getController().select(p);
-			parent.getView().getDrawingArea().repaint();
-		}catch (Exception e) {
-		}
-	}
-
-//********************************************************************************************************
-		
-	public void undo(){
-
-	}
-
-//********************************************************************************************************
-		
-	public void redo(){
-
-	}
+  		
+    /**
+     * Impossible to redo - not implemented.
+     */
+    public void redo() {}
 
 //********************************************************************************************************
 }
