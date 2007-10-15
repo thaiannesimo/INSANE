@@ -240,6 +240,28 @@ public class MicroplaneDegeneration extends Degeneration {
 	}
 	
 	@Override
+	public IMatrix mountC() throws Exception {
+		IMatrix C = new IMatrix(this.representation.getAnalysisModel().getNumberOfDualInternalVariables(),this.representation.getAnalysisModel().getNumberOfInternalVariables());
+		C.setZero();
+		double factor = 3.0/this.radius;
+		IVector normal = new IVector(3);
+		ListIterator<MaterialPoint> mps = this.materialPoints.listIterator();
+		while(mps.hasNext()) {
+			MicroplaneMaterialPoint mpt = (MicroplaneMaterialPoint)mps.next();
+			normal.setElement(0,mpt.n1);
+			normal.setElement(1,mpt.n2);
+			normal.setElement(2,mpt.n3);
+			mpt.setConstitutiveVariables(MicroplaneConstModel.NORMAL, normal);
+			IMatrix aux = mpt.getCm().mountC(mpt.getContinuousPointModel(), mpt.getMaterial(), mpt.getConstitutiveVariables());
+			IMatrix aux1 = this.representation.getAnalysisModel().reducedTensor(aux);
+			aux1.setScale(mpt.wgt);
+			C.add(aux1);
+		}
+		C.scale(factor);
+		return C;
+	}
+	
+	@Override
 	public IMatrix mountCt() throws Exception {
 		IMatrix Ct = new IMatrix(this.representation.getAnalysisModel().getNumberOfDualInternalVariables(),this.representation.getAnalysisModel().getNumberOfInternalVariables());
 		Ct.setZero();

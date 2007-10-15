@@ -252,9 +252,25 @@ public class MicroplaneConstModel implements ConstitutiveModel ,Serializable {
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountC(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
 	 */
-	public IMatrix mountC(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) {
-		// TODO Auto-generated method stub
-		return null;
+	public IMatrix mountC(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv)throws Exception {
+		this.check(am,mat);
+		IMatrix C = new IMatrix(6,6);
+		C.setZero();
+		IMatrix aux11 = new IMatrix(6,1);
+		IMatrix aux12 = ((MicroplanePointModel)am).getVolInternalVariableOperator().toMatrix();
+		aux11.transpose(aux12);	
+		IMatrix aux1 = aux12.kroneckerProduct(aux11);
+		aux1.scale(((MicroplaneDamageMaterial)mat).getEvo());
+		IMatrix aux22 = new IMatrix(6,1);
+		IMatrix aux21 = ((MicroplanePointModel)am).getDevInternalVariableOperator((IVector)cv.get(MicroplaneConstModel.NORMAL)).toMatrix();
+		aux22.transpose(aux21);
+		IMatrix aux2 = aux21.kroneckerProduct(aux22);
+		aux2.scale(((MicroplaneDamageMaterial)mat).getEdo());
+		C.add(aux1,aux2);
+		IMatrix H = ((MicroplaneDamageMaterial)mat).getEto();
+		IMatrix aux3 = this.mulTEtT(H,am, mat, cv);
+		C.add(aux3);
+		return C;
 	}
 
 	/** 
