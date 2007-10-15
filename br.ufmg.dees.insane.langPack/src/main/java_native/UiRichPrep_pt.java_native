@@ -140,7 +140,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		
 		// Menu Load
 		{"uiFem_Load", "Cargas"},
-		{"uiFem_Combin", "Casos / Combinações..."},
+		{"uiFem_Combin", "Carregamentos / Combinações..."},
 		{"uiFem_NForces", "Concentradas no Nó"},
 		{"uiFem_ECForces", "Concentradas no Elemento"},
 		{"uiFem_EDForces", "Distribuídas no Elemento"},
@@ -267,7 +267,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"btnNew", "Novo(a)..."},
 		{"btnModify", "Modificar..."},
 		{"btnRemove", "Remover..."},
-		{"btnAdd", "Adicionar..."},
+		{"btnAdd", "Adicionar"},
 
 		//Modules buttons
 		{"modGeometry", "Geometria"},
@@ -558,6 +558,23 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgMaterial_msg11", "Esse campo precisa de um número real."},
 		{"dlgMaterial_msg12", "Ainda não definidos."},
 		
+		
+		// Loading Dialog
+		{"dlgLoading_msg0", "Carregamentos"},
+		{"dlgLoading_msg1", "Tipo e Nome"},
+		{"dlgLoading_msg2", "Incluídos no modelo"},
+		{"dlgLoading_msg3", "Opções"},
+		{"dlgLoading_msg4", "Remover carregamento:  "},
+		{"dlgLoading_msg5", "<< Nenhum >>"},
+		{"dlgLoading_msg6", "Peso Próprio"},
+  		{"dlgLoading_msg7", "Permanente"},
+  		{"dlgLoading_msg8", "Sobrecarga"},
+  		{"dlgLoading_msg9", "Vento"},
+  		{"dlgLoading_msg10", "Dinámico"},
+  		{"dlgLoading_msg11", "Terremoto"},
+  		{"dlgLoading_msg12", "Neve"},
+  		{"dlgLoading_msg13", "Outro"},
+
 		
 //------------------------------------------------------------------------------
 //                            Commands

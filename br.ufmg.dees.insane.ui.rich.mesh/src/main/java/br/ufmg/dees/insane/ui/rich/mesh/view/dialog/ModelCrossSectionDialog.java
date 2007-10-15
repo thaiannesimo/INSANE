@@ -30,8 +30,10 @@ import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.materialMedia.degeneration.CrossSection;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
+import br.ufmg.dees.insane.materialMedia.degeneration.Thickness;
 import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 
@@ -46,7 +48,7 @@ public class ModelCrossSectionDialog extends JDialog implements ActionListener {
 	public static final int OK_OPTION = 0;
     public static final int CANCEL_OPTION = 1;
     private JButton Btn_Close;
-    private JButton btn_New, btn_Remove, btn_Modify, btn_Apply;
+    private JButton btn_Add, btn_Remove, btn_Modify, btn_Apply;
     
     private JLabel lbl_Area;
     private JLabel lbl_Ix;
@@ -211,22 +213,12 @@ public class ModelCrossSectionDialog extends JDialog implements ActionListener {
  							enablePropertiesFields(false);
  						    
  							btn_Apply.setEnabled(false);
- 						    btn_New.setEnabled(true);
+ 						    btn_Add.setEnabled(true);
  						    btn_Remove.setEnabled(true);
  						    btn_Modify.setEnabled(true);
  							
- 							int i = listPanel.getSelectedIndex();
- 							
- 							ArrayList<Degeneration> dgList = femModel.getDegenerationsList();
- 							PrescribedDegeneration pdg = (PrescribedDegeneration)dgList.get(i);
- 							
- 							txtf_Area.setText(nf.format(pdg.getArea()));
- 						    txtf_Ix.setText(nf.format(pdg.getIx()));
- 						    txtf_Iy.setText(nf.format(pdg.getIy()));
- 						    txtf_Iz.setText(nf.format(pdg.getIz()));
- 						    txtf_H.setText(nf.format(pdg.getHeight()));
- 						    txtf_FormFactorY.setText(nf.format(pdg.getFormFactorY()));
- 						    txtf_FormFactorZ.setText(nf.format(pdg.getFormFactorZ()));
+ 							newSecIndex  = listPanel.getSelectedIndex();
+ 							//setCurrentPropertiesPanel2();
  						}
  					}
  				});
@@ -545,9 +537,9 @@ public class ModelCrossSectionDialog extends JDialog implements ActionListener {
         //----------------------------------------------------------------------
     	Dimension dimButtons  = new Dimension(100, 25);
 
-    	btn_New = new JButton(bundle.getString("btnNew"));
-        this.setDimensionComponent(btn_New, dimButtons);
-        btn_New.addActionListener(this);
+    	btn_Add = new JButton(bundle.getString("btnNew"));
+        this.setDimensionComponent(btn_Add, dimButtons);
+        btn_Add.addActionListener(this);
         
     	btn_Remove = new JButton(bundle.getString("btnRemove"));
         this.setDimensionComponent(btn_Remove, dimButtons);
@@ -567,13 +559,13 @@ public class ModelCrossSectionDialog extends JDialog implements ActionListener {
         btn_Apply.addActionListener(this);
         getRootPane().setDefaultButton(btn_Apply);
         
-	    panelButtons1.add(btn_New);
+	    panelButtons1.add(btn_Add);
 	    panelButtons1.add(btn_Remove);
 	    panelButtons1.add(btn_Modify);
 	    panelButtons1.add(btn_Apply);
 	    
 	    btn_Apply.setEnabled(false);
-	    btn_New.setEnabled(true);
+	    btn_Add.setEnabled(true);
 	    btn_Remove.setEnabled(true);
 	    btn_Modify.setEnabled(true);
 	    
@@ -619,7 +611,7 @@ public class ModelCrossSectionDialog extends JDialog implements ActionListener {
 //	****************************************************************************
     
     /** Adds a new cross section to a FEM Model*/
-    private void newCrossSection()
+    private void addCrossSection()
     {
     	ArrayList<Degeneration> degen = femModel.getDegenerationsList();
     	
@@ -636,27 +628,63 @@ public class ModelCrossSectionDialog extends JDialog implements ActionListener {
 		{
 			String sec_name = dlg.getName();
 			
-			PrescribedDegeneration pdg = new PrescribedDegeneration();
-			pdg.setLabel(sec_name);
-			femModel.getDegenerationsList().add(pdg);
+			switch (cmb_Degeneration.getSelectedIndex())
+			{
+				case 0: // Prescribed Section
+				{
+					PrescribedDegeneration pdg = new PrescribedDegeneration();
+					pdg.setLabel(sec_name);
+					femModel.getDegenerationsList().add(pdg);
+					
+					this.enablePropertiesFields(true);
+	
+				    txtf_Area.setText("0.");
+				    txtf_Ix.setText("0.");
+				    txtf_Iy.setText("0.");
+				    txtf_Iz.setText("0.");
+				    txtf_H.setText("1.");
+				    txtf_FormFactorY.setText("0.");
+				    txtf_FormFactorZ.setText("0.");
+				}
+				case 1: // PreDefinedSection
+				{
+					PrescribedDegeneration pdg = new PrescribedDegeneration();
+					pdg.setLabel(sec_name);
+					femModel.getDegenerationsList().add(pdg);
+					break;
+				}
+				case 2: // DiscribedSection
+				{
+					CrossSection pdg = new CrossSection();
+					pdg.setLabel(sec_name);
+					femModel.getDegenerationsList().add(pdg);
+					break;
+				}
+				case 3: // PrescribedThickness
+				{
+					PrescribedDegeneration pdg = new PrescribedDegeneration();
+					pdg.setLabel(sec_name);
+					femModel.getDegenerationsList().add(pdg);
+					break;
+				}
+				case 4: // DiscribedThickness
+				{
+					Thickness pdg = new Thickness();
+					pdg.setLabel(sec_name);
+					femModel.getDegenerationsList().add(pdg);
+					break;
+				}
+			} // fim do switch
 			
+
 			listPanel.setListData(this.updatesSectionNames());
 			listPanel.repaint();
 			listPanel.setSelectedValue(sec_name, true);
 			newSecIndex = listPanel.getSelectedIndex();
 			
-			this.enablePropertiesFields(true);
 
-		    txtf_Area.setText("0.");
-		    txtf_Ix.setText("0.");
-		    txtf_Iy.setText("0.");
-		    txtf_Iz.setText("0.");
-		    txtf_H.setText("1.");
-		    txtf_FormFactorY.setText("0.");
-		    txtf_FormFactorZ.setText("0.");
-		    
 		    btn_Apply.setEnabled(true);
-		    btn_New.setEnabled(false);
+		    btn_Add.setEnabled(false);
 		    btn_Remove.setEnabled(false);
 		    btn_Modify.setEnabled(false);
 		}
@@ -708,7 +736,7 @@ public class ModelCrossSectionDialog extends JDialog implements ActionListener {
 			this.enablePropertiesFields(true);
 			
 		    btn_Apply.setEnabled(true);
-		    btn_New.setEnabled(false);
+		    btn_Add.setEnabled(false);
 		    btn_Remove.setEnabled(false);
 		    btn_Modify.setEnabled(false);
 		}
@@ -761,7 +789,7 @@ public class ModelCrossSectionDialog extends JDialog implements ActionListener {
     			this.enablePropertiesFields(false);
         		
 			    btn_Apply.setEnabled(false);
-			    btn_New.setEnabled(true);
+			    btn_Add.setEnabled(true);
 			    btn_Remove.setEnabled(true);
 			    btn_Modify.setEnabled(true);
         		this.setVisible(true);
@@ -776,7 +804,7 @@ public class ModelCrossSectionDialog extends JDialog implements ActionListener {
     		}
     	}
     	else if (e.getSource() == cmb_Degeneration) { this.setCurrentPropertiesPanel(); }
-    	else if (e.getSource() == btn_New)          { this.newCrossSection(); }
+    	else if (e.getSource() == btn_Add)          { this.addCrossSection(); }
     	else if (e.getSource() == btn_Remove)       { this.removeCrossSection(); }
     	else if (e.getSource() == btn_Modify)       { this.modifyCrossSection(); }
     	else { this.setVisible(false); }  
@@ -830,6 +858,62 @@ public class ModelCrossSectionDialog extends JDialog implements ActionListener {
 			}
 		} // fim do switch
     }
+    
+//	****************************************************************************
+    
+    private void setCurrentPropertiesPanel2()
+    {
+    	ArrayList<Degeneration> dgList = femModel.getDegenerationsList();
+
+    	Degeneration degenType = dgList.get(newSecIndex);
+
+	    if (degenType instanceof PrescribedDegeneration) // Prescribed Section
+	    {
+	    	PrescribedDegeneration pdg = (PrescribedDegeneration)dgList.get(newSecIndex);
+	
+	    	propertiesPanel.removeAll();
+	    	propertiesPanel.add(this.getPrescribedSectionPanel());
+	    	propertiesPanel.repaint();
+	    	propertiesPanel.updateUI();
+	
+	    	txtf_Area.setText(nf.format(pdg.getArea()));
+	    	txtf_Ix.setText(nf.format(pdg.getIx()));
+	    	txtf_Iy.setText(nf.format(pdg.getIy()));
+	    	txtf_Iz.setText(nf.format(pdg.getIz()));
+	    	txtf_H.setText(nf.format(pdg.getHeight()));
+	    	txtf_FormFactorY.setText(nf.format(pdg.getFormFactorY()));
+	    	txtf_FormFactorZ.setText(nf.format(pdg.getFormFactorZ()));
+	    }
+//	    else if (degenType instanceof PrescribedDegeneration) // PreDefinedSection
+//	    {
+//	    	propertiesPanel.removeAll();
+//	    	propertiesPanel.add(this.getPreDefinedSectionPanel());
+//	    	propertiesPanel.repaint();
+//	    	propertiesPanel.updateUI();
+//	    }
+	    else if (degenType instanceof CrossSection) // DiscribedSection
+	    {
+	    	propertiesPanel.removeAll();
+	    	propertiesPanel.add(this.getDiscribedSectionPanel());
+	    	propertiesPanel.repaint();
+	    	propertiesPanel.updateUI();
+	    }
+//	    else if (degenType instanceof PrescribedDegeneration) // PrescribedThickness
+//	    {
+//	    	propertiesPanel.removeAll();
+//	    	propertiesPanel.add(this.getPrescribedThicknessPanel());
+//	    	propertiesPanel.repaint();
+//	    	propertiesPanel.updateUI();
+//	    }
+	    else if (degenType instanceof Thickness) // DiscribedThickness
+	    {
+	    	propertiesPanel.removeAll();
+	    	propertiesPanel.add(this.getDiscribedThicknessPanel());
+	    	propertiesPanel.repaint();
+	    	propertiesPanel.updateUI();
+	    }
+
+    }    
     
 //	****************************************************************************
     

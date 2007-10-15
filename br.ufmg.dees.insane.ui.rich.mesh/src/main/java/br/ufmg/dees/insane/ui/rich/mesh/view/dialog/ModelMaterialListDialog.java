@@ -64,7 +64,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 	public static final int OK_OPTION = 0;
     public static final int CANCEL_OPTION = 1;
     private JButton Btn_Close;
-    private JButton btn_Add, btn_Remove, btn_Modify, btn_Apply;
+    private JButton btn_New, btn_Remove, btn_Modify, btn_Apply;
     
     private JPanel propertiesPanel;
     
@@ -194,7 +194,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
  						if(listPanel.getSelectedValues().length!=0)
  					    {
  							btn_Apply.setEnabled(false);
- 						    btn_Add.setEnabled(true);
+ 						    btn_New.setEnabled(true);
  						    btn_Remove.setEnabled(true);
  						    btn_Modify.setEnabled(true);
  							
@@ -284,9 +284,9 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
         //----------------------------------------------------------------------
     	Dimension dimButtons  = new Dimension(100, 25);
 
-    	btn_Add = new JButton(bundle.getString("btnAdd"));
-        this.setDimensionComponent(btn_Add, dimButtons);
-        btn_Add.addActionListener(this);
+    	btn_New = new JButton(bundle.getString("btnNew"));
+        this.setDimensionComponent(btn_New, dimButtons);
+        btn_New.addActionListener(this);
         
     	btn_Remove = new JButton(bundle.getString("btnRemove"));
         this.setDimensionComponent(btn_Remove, dimButtons);
@@ -306,13 +306,13 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
         btn_Apply.addActionListener(this);
         getRootPane().setDefaultButton(btn_Apply);
         
-	    panelButtons1.add(btn_Add);
+	    panelButtons1.add(btn_New);
 	    panelButtons1.add(btn_Remove);
 	    panelButtons1.add(btn_Modify);
 	    panelButtons1.add(btn_Apply);
 	    
 	    btn_Apply.setEnabled(false);
-	    btn_Add.setEnabled(true);
+	    btn_New.setEnabled(true);
 	    btn_Remove.setEnabled(true);
 	    btn_Modify.setEnabled(true);
 	    
@@ -500,7 +500,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
     		tableMat.setBackground(Color.WHITE);
 
     		btn_Apply.setEnabled(true);
-    		btn_Add.setEnabled(false);
+    		btn_New.setEnabled(false);
     		btn_Remove.setEnabled(false);
     		btn_Modify.setEnabled(false);
     	}
@@ -550,7 +550,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 	    	tableMat.setEnabled(true);
 	    	tableMat.setBackground(Color.WHITE);
 		    btn_Apply.setEnabled(true);
-		    btn_Add.setEnabled(false);
+		    btn_New.setEnabled(false);
 		    btn_Remove.setEnabled(false);
 		    btn_Modify.setEnabled(false);
 		}
@@ -593,7 +593,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
     		tableMat.setBackground(new Color(255,255,204));
 
     		btn_Apply.setEnabled(false);
-    		btn_Add.setEnabled(true);
+    		btn_New.setEnabled(true);
     		btn_Remove.setEnabled(true);
     		btn_Modify.setEnabled(true);
     		
@@ -603,7 +603,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 
     		this.setVisible(true);
     	}
-    	else if (e.getSource() == btn_Add)    { this.addMaterial(); }
+    	else if (e.getSource() == btn_New)    { this.addMaterial(); }
     	else if (e.getSource() == btn_Remove) { this.removeMaterial(); }
     	else if (e.getSource() == btn_Modify) { this.modifyMaterial(); }
     	else { this.setVisible(false); }  

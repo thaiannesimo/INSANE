@@ -139,7 +139,7 @@ public class UiRichPrep extends ListResourceBundle {
 		
 		// Menu Load
 		{"uiFem_Load", "Loads"},
-		{"uiFem_Combin", "Case / Combination..."},
+		{"uiFem_Combin", "Loadings / Combination..."},
 		{"uiFem_NForces", "Concentrated at Node"},
 		{"uiFem_ECForces", "Concentrated at Element"},
 		{"uiFem_EDForces", "Distributed at Element"},
@@ -558,6 +558,23 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgMaterial_msg10", "Already exist a material with this name."},
 		{"dlgMaterial_msg11", "This field needs a real number."},
 		{"dlgMaterial_msg12", "Not defined yet."},
+		
+		
+		// Loading Dialog
+		{"dlgLoading_msg0", "Loadings"},
+		{"dlgLoading_msg1", "Type and Name"},
+		{"dlgLoading_msg2", "Included at model"},
+		{"dlgLoading_msg3", "Options"},
+		{"dlgLoading_msg4", "Remove loading:  "},
+		{"dlgLoading_msg5", "<< None >>"},
+		{"dlgLoading_msg6", "Self weight"},
+  		{"dlgLoading_msg7", "Permanent"},
+  		{"dlgLoading_msg8", "Overload"},
+  		{"dlgLoading_msg9", "Wind"},
+  		{"dlgLoading_msg10", "Dynamic"},
+  		{"dlgLoading_msg11", "Earthquake"},
+  		{"dlgLoading_msg12", "Snow"},
+  		{"dlgLoading_msg13", "Other"},
 
 		
 //------------------------------------------------------------------------------

@@ -39,8 +39,8 @@ import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.draw.ArcDraw;
 import br.ufmg.dees.insane.draw.AreaGPDraw;
-import br.ufmg.dees.insane.draw.AxisDraw3D;
 import br.ufmg.dees.insane.draw.AxisDrawGlobal;
+import br.ufmg.dees.insane.draw.AxisDrawLocal;
 import br.ufmg.dees.insane.draw.CircleDraw;
 import br.ufmg.dees.insane.draw.CubicCurveDraw;
 import br.ufmg.dees.insane.draw.Draw;
@@ -143,11 +143,10 @@ public class GeoPrepController extends Controller {
 
 
         //----------------------------------------------------------------------
-        // Draw the Axis3D at baricenter
+        // Draw the Local Axis
         if (viewState.getAxisVisible())
         {
             double x, y, z;
-            double inc = viewState.getAxisMarkSize();
 
             if (viewState.getAxisAtBaricenter())
             {
@@ -162,19 +161,10 @@ public class GeoPrepController extends Controller {
                 z = viewState.getAxisZPosition();
             }
 
-            IPoint3d cen = new IPoint3d(x, y, z);
-            IPoint3d p1  = new IPoint3d(x + inc, y, z);
-            IPoint3d p2  = new IPoint3d(x, y + inc, z);
-            IPoint3d p3  = new IPoint3d(x, y, z + inc);
-
-            Point pc =  InquiryView.getPointTransformed(view, cen);
-            Point pv1 = InquiryView.getPointTransformed(view, p1);
-            Point pv2 = InquiryView.getPointTransformed(view, p2);
-            Point pv3 = InquiryView.getPointTransformed(view, p3);
-
-            AxisDraw3D drawAxis = new AxisDraw3D(pc, pv1, pv2, pv3);
-            drawAxis.setPenWidth(2.0f);
-            drawAxis.draw(g);
+            IPoint3d pt = new IPoint3d(x, y, z);
+            
+            AxisDrawLocal axisDrawLocal = new AxisDrawLocal(pt,this.view,pt);
+            axisDrawLocal.draw(g);
         }
     } // end Draw
 

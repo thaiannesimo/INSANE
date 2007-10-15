@@ -59,6 +59,7 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.command.ListElementsCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.MeshModelListCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.MeshToFramedMdlCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ModelCrossSectionCommand;
+import br.ufmg.dees.insane.ui.rich.mesh.view.command.ModelLoadinglListCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ModelMaterialListCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.NewViewCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.NodeAttributesCommand;
@@ -183,6 +184,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	private Command cmdTransformToFem = new MeshToFramedMdlCommand(this);
 	private Command cmdCrossSectionList = new ModelCrossSectionCommand(this);
 	private Command cmdMaterialList = new ModelMaterialListCommand(this);
+	private Command cmdLoadingList = new ModelLoadinglListCommand(this);
 	
     private Command cmdListElements = new ListElementsCommand(this);
     
@@ -302,7 +304,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	
 	// Menu Loads
 	private static JMenu menuLoads = new JMenu();
-	private static CmdMenu itemCombin = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadComb16.gif")));
+	private static CmdMenu itemLoadings = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadComb16.gif")));
 	private static CmdMenu itemNForces = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadNC16.gif")));
 	private static CmdMenu itemECForces = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadEC16.gif")));
 	private static CmdMenu itemEDForces= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadED16.gif")));
@@ -399,7 +401,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	
 	
 	private static JToolBar loadsToolBar = new JToolBar();	
-	private static CmdButton btnCombin = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadComb16.gif")));
+	private static CmdButton btnLoadings = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadComb16.gif")));
 	private static CmdButton btnForces = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadNC16.gif")));
 	private static CmdButton btnCForces = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadEC16.gif")));
 	private static CmdButton btnDForces = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadED16.gif")));
@@ -769,13 +771,13 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 
 		// Menu Loads
 		menuLoads.setText(bundle.getString("uiFem_Load"));
-		itemCombin.setText(bundle.getString("uiFem_Combin"));
+		itemLoadings.setText(bundle.getString("uiFem_Combin"));
 		itemNForces.setText(bundle.getString("uiFem_NForces"));
 		itemECForces.setText(bundle.getString("uiFem_ECForces"));
 		itemEDForces.setText(bundle.getString("uiFem_EDForces"));
 		
 		loadsToolBar.setName(bundle.getString("uiFem_Load"));
-		btnCombin.setToolTipText(bundle.getString("uiFem_Combin"));
+		btnLoadings.setToolTipText(bundle.getString("uiFem_Combin"));
 		btnForces.setToolTipText(bundle.getString("uiFem_NForces"));
 		btnCForces.setToolTipText(bundle.getString("uiFem_ECForces"));
 		btnDForces.setToolTipText(bundle.getString("uiFem_EDForces"));
@@ -1377,9 +1379,9 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
  		menuLoads.removeAll();
  		menuLoads.setMnemonic(KeyEvent.VK_L);
  		
- 		menuLoads.add(itemCombin);
- 		itemCombin.setCommand(cmdInformation);
- 		itemCombin.addActionListener(this);
+ 		menuLoads.add(itemLoadings);
+ 		itemLoadings.setCommand(cmdLoadingList);
+ 		itemLoadings.addActionListener(this);
 		
  		menuLoads.addSeparator();
  		
@@ -1636,11 +1638,11 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
   		loadsToolBar.removeAll();
   		loadsToolBar.setFloatable(true);
   		
-  		loadsToolBar.add(btnCombin);
-  			setDimensionButtons(btnCombin);
-  			btnCombin.removeListeners();
-  			btnCombin.setCommand(cmdInformation);
-  			btnCombin.addActionListener(this);
+  		loadsToolBar.add(btnLoadings);
+  			setDimensionButtons(btnLoadings);
+  			btnLoadings.removeListeners();
+  			btnLoadings.setCommand(cmdLoadingList);
+  			btnLoadings.addActionListener(this);
   		
   		loadsToolBar.add(btnForces);
 			setDimensionButtons(btnForces);
