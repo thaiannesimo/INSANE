@@ -39,86 +39,87 @@ import br.ufmg.dees.insane.xyplot.xyplot_view.XYPlotViewState;
  */
 public class SequenceSettingsDialog extends TabbedDialog{
 
-	private static final long serialVersionUID = 1L;
-	private InternalInterfaceXYPlot parent;
-	public SequenceDialog[] seqDialog;
-	private XYPlotViewState state;
+    private static final long serialVersionUID = 1L;
+    private final InternalInterfaceXYPlot parent;
+    public SequenceDialog[] seqDialog;
+    private final XYPlotViewState state;
 
-	/**
-	 * Constructor method, calling super with the especific title.
-	 * @param parent The parent of the class.
-	 */
-	public SequenceSettingsDialog(InternalInterfaceXYPlot parent, ViewState s) {
-		this.parent = parent;
-		state = (XYPlotViewState)s;
-		seqDialog = new SequenceDialog[state.getNumberOfSequencesViewStates()];
-		for (int i = 0; i < state.getNumberOfSequencesViewStates(); i++){
-			seqDialog[i] = new SequenceDialog("Sequence");
-			seqDialog[i].getSequenceTitleField().setText(((XYPlotController)parent.getView().getController()).getModel().getSequence(i).getLabel());
-			seqDialog[i].setSizeFontSequenceTitle(state.getSequenceState(i).getTitleFontSize());
-			seqDialog[i].setTitleColor(state.getSequenceState(i).getTitleColor());
-			seqDialog[i].setMarkColor(state.getSequenceState(i).getMarkColor());  
-			seqDialog[i].setLineColor(state.getSequenceState(i).getLineColor());
-			seqDialog[i].setLineWidth((float)state.getSequenceState(i).getLineWidth());
-			seqDialog[i].setMarkFontSize(state.getSequenceState(i).getMarkTextSize());
-			if(parent.getModel().getSequence(i).getLabel()!=null){
-				this.addTab(parent.getModel().getSequence(i).getLabel(), seqDialog[i].addSequenceTable(parent.getModel().getSequence(i).getLabel()));
-			}else{
-				this.addTab("Sequence "+(i+1), seqDialog[i].addSequenceTable("Sequence "+(i+1)+":"));
-			}
-			seqDialog[i].getMarkSizeDecimalField().setValue(state.getSequenceState(i).getMarkSize());
-			seqDialog[i].getMarkNumberDecimalField().setValue(state.getSequenceState(i).getMarkNumber());
-			seqDialog[i].getTitleFontCombo().setSelectedItem(state.getSequenceState(i).getTitleFont());
-			seqDialog[i].getTitleStyleCombo().setSelectedIndex(state.getSequenceState(i).getTitleStyle());
-			seqDialog[i].getMarksTypeCombo().setSelectedIndex(state.getSequenceState(i).getMarkType());
-			seqDialog[i].getLineTypeCombo().setSelectedIndex(state.getSequenceState(i).getLineType());
+    /**
+     * Constructor method, calling super with the especific title.
+     * @param parent The parent of the class.
+     */
+    public SequenceSettingsDialog(InternalInterfaceXYPlot parent, ViewState s) {
+        this.parent = parent;
+        state = (XYPlotViewState)s;
+        seqDialog = new SequenceDialog[state.getNumberOfSequencesViewStates()];
+        for (int i = 0; i < state.getNumberOfSequencesViewStates(); i++){
+            seqDialog[i] = new SequenceDialog("Sequence");
+            seqDialog[i].getSequenceTitleField().setText(((XYPlotController)parent.getView().getController()).getModel().getSequence(i).getLabel());
+            seqDialog[i].setSizeFontSequenceTitle(state.getSequenceState(i).getTitleFontSize());
+            seqDialog[i].setTitleColor(state.getSequenceState(i).getTitleColor());
+            seqDialog[i].setMarkColor(state.getSequenceState(i).getMarkColor());  
+            seqDialog[i].setLineColor(state.getSequenceState(i).getLineColor());
+            seqDialog[i].setLineWidth((float)state.getSequenceState(i).getLineWidth());
+            seqDialog[i].setMarkFontSize(state.getSequenceState(i).getMarkTextSize());
+            if(parent.getModel().getSequence(i).getLabel()!=null){
+                this.addTab(parent.getModel().getSequence(i).getLabel(), seqDialog[i].addSequenceTable(parent.getModel().getSequence(i).getLabel()));
+            }else{
+                this.addTab("Sequence "+(i+1), seqDialog[i].addSequenceTable("Sequence "+(i+1)+":"));
+            }
+            seqDialog[i].getMarkSizeDecimalField().setValue(state.getSequenceState(i).getMarkSize());
+            seqDialog[i].getMarkNumberDecimalField().setValue(state.getSequenceState(i).getMarkNumber());
+            seqDialog[i].getTitleFontCombo().setSelectedItem(state.getSequenceState(i).getTitleFont());
+            seqDialog[i].getTitleStyleCombo().setSelectedIndex(state.getSequenceState(i).getTitleStyle());
+            seqDialog[i].getMarksTypeCombo().setSelectedIndex(state.getSequenceState(i).getMarkType());
+            seqDialog[i].getLineTypeCombo().setSelectedIndex(state.getSequenceState(i).getLineType());
 
-		}
-	}
+        }
+    }
 
-	public int showDialog() {
-		return super.showDialog(parent, "Sequences Settings");
-	}
+    public int showDialog() {
+        return super.showDialog(parent, "Sequences Settings");
+    }
 
-	@Override
-	public void approvedPerform() {
-		try {         
-			for (int i = 0; i < state.getNumberOfSequencesViewStates(); i++){ 
-				this.seqDialog[i].approvedPerform();
-			}
-			for (int i = 0; i < state.getNumberOfSequencesViewStates(); i++){
-				((XYPlotController)parent.getView().getController()).getModel().getSequence(i).setLabel(seqDialog[i].getSequenceTitleField().getText());
-				state.getSequenceState(i).setTitleFont((String)seqDialog[i].getTitleFontCombo().getSelectedItem());
-				state.getSequenceState(i).setTitleFontSize((int)seqDialog[i].getSequenceTitleSizeDecimalField().getValue());
-				state.getSequenceState(i).setTitleStyle((byte)seqDialog[i].getTitleStyleCombo().getSelectedIndex());
-				state.getSequenceState(i).setTitleColor(seqDialog[i].getSeqTitleColorField().getBackground());
-				state.getSequenceState(i).setLineColor(seqDialog[i].getLineColorField().getBackground());
-				state.getSequenceState(i).setMarkColor(seqDialog[i].getMarksColorField().getBackground());
-				state.getSequenceState(i).setLineWidth(seqDialog[i].getLineWidthDecimalField().getValue());
-				if(seqDialog[i].getMarksTypeIndex()==10){
-					state.getSequenceState(i).setMarksOn(false);             
-				}else{
-					state.getSequenceState(i).setMarksOn(true);                
-				}
-				state.getSequenceState(i).setMarkType((byte)seqDialog[i].getMarksTypeIndex()); 
-				if(seqDialog[i].getTextMarksIndex()==4){
-					state.getSequenceState(i).setMarkTextOn(false);
-				}else{
-					state.getSequenceState(i).setMarkTextOn(true);
-				}  
-				state.getSequenceState(i).setMarkTextFont(seqDialog[i].getMarksTypeChosen()[seqDialog[i].getTextMarksIndex()]); 
-				state.getSequenceState(i).setMarkTextFont((String)seqDialog[i].getTitleFontCombo().getSelectedItem());
-				state.getSequenceState(i).setMarkTextSize((int)seqDialog[i].getMarkFontSizeDecimalField().getValue());
-				state.getSequenceState(i).setMarkSize((int)seqDialog[i].getMarkSizeDecimalField().getValue());
-				state.getSequenceState(i).setMarkNumber((int)seqDialog[i].getMarkNumberDecimalField().getValue());
-				state.getSequenceState(i).setLineType((byte)seqDialog[i].getLineTypeCombo().getSelectedIndex());
-			}
-			this.setVisible(false);
-			(parent.getView()).getDrawingArea().repaint();
-		}catch (Exception err) {
-			Toolkit.getDefaultToolkit().beep();
-			this.setVisible(false);
-		}
-	}
+    @Override
+    public void approvedPerform() {
+        try {         
+            for (int j = 0; j < state.getNumberOfSequencesViewStates(); j++){ 
+                this.seqDialog[j].approvedPerform();
+            }
+            for (int i = 0; i < state.getNumberOfSequencesViewStates(); i++){
+                ((XYPlotController)parent.getView().getController()).getModel().getSequence(i).setLabel(seqDialog[i].getSequenceTitleField().getText());
+                state.getSequenceState(i).setTitleFont((String)seqDialog[i].getTitleFontCombo().getSelectedItem());
+                state.getSequenceState(i).setTitleFontSize((int)seqDialog[i].getSequenceTitleSizeDecimalField().getValue());
+                state.getSequenceState(i).setTitleStyle((byte)seqDialog[i].getTitleStyleCombo().getSelectedIndex());
+                state.getSequenceState(i).setTitleColor(seqDialog[i].getSeqTitleColorField().getBackground());
+                state.getSequenceState(i).setLineColor(seqDialog[i].getLineColorField().getBackground());
+                state.getSequenceState(i).setMarkColor(seqDialog[i].getMarksColorField().getBackground());
+                state.getSequenceState(i).setLineWidth(seqDialog[i].getLineWidthDecimalField().getValue());
+                if(seqDialog[i].getMarksTypeIndex()==10){
+                    state.getSequenceState(i).setMarksOn(false);             
+                }else{
+                    state.getSequenceState(i).setMarksOn(true);                
+                }
+                state.getSequenceState(i).setMarkType((byte)seqDialog[i].getMarksTypeIndex()); 
+                if(seqDialog[i].getTextMarksIndex()==4){
+                    state.getSequenceState(i).setMarkTextOn(false);
+                }else{
+                    state.getSequenceState(i).setMarkTextOn(true);
+                }  
+                state.getSequenceState(i).setMarkTextFont(seqDialog[i].getMarksTypeChosen()[seqDialog[i].getTextMarksIndex()]); 
+                state.getSequenceState(i).setMarkTextFont((String)seqDialog[i].getTitleFontCombo().getSelectedItem());
+                state.getSequenceState(i).setMarkTextSize((int)seqDialog[i].getMarkFontSizeDecimalField().getValue());
+                state.getSequenceState(i).setMarkSize((int)seqDialog[i].getMarkSizeDecimalField().getValue());
+                state.getSequenceState(i).setMarkNumber((int)seqDialog[i].getMarkNumberDecimalField().getValue());
+                state.getSequenceState(i).setLineType((byte)seqDialog[i].getLineTypeCombo().getSelectedIndex());
+            }
+            this.setVisible(false);
+            (parent.getView()).getController().compose();
+            (parent.getView()).getDrawingArea().repaint();
+        }catch (Exception err) {
+            Toolkit.getDefaultToolkit().beep();
+            this.setVisible(false);
+        }
+    }
 
 }

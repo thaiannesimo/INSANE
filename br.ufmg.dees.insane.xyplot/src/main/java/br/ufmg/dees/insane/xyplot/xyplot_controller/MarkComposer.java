@@ -42,7 +42,7 @@ import br.ufmg.dees.insane.xyplot.xyplot_view.XYPlotViewState;
 
 public class MarkComposer implements Composable{
 
-    private IView view;
+    private final IView view;
     private ArrayList<ISequence> sequences = new ArrayList<ISequence>();
     private ArrayList<ArrayList<MarkDraw>> marksDrawList = new ArrayList<ArrayList<MarkDraw>>();
     private boolean isOn = true;
@@ -56,7 +56,7 @@ public class MarkComposer implements Composable{
     public synchronized void compose(){
         marksDrawList = new ArrayList<ArrayList<MarkDraw>>();
         ListIterator<ISequence> sq = sequences.listIterator();
-        
+
         int k = 0;
         while(sq.hasNext()){
             ArrayList<MarkDraw> markDrawAux = new ArrayList<MarkDraw>();
@@ -65,8 +65,9 @@ public class MarkComposer implements Composable{
             Point pi;
             // creating the correct number of marks by sequence
             int interval = s.getPointsList().size() / ((XYPlotViewState)this.view.getViewState()).getSequenceState(k).getMarkNumber();
-            if(interval == 0)
+            if(interval == 0){
                 interval = 1;
+            }
             for(int i = interval / 2;i < s.getPointsList().size();i = i + interval){
                 p3d = s.getPointsList().get(i);
                 pi = ((XYPlotView)this.view).getDrawingArea().getViewPoint(p3d.x, p3d.y);

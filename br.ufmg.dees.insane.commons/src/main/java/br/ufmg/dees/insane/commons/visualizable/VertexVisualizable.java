@@ -28,7 +28,7 @@ import java.util.ArrayList;
 
 /**
  * A class representing the visualization properties
- * @author Penna, Samuel & Pitangueira, Roque & Fernández, Luiz
+ * @author Penna, Samuel & Pitangueira, Roque & Fernï¿½ndez, Luiz
  * @since October 2007
  * @version 03/10/2007 (RLF)
  */
@@ -53,39 +53,39 @@ public class VertexVisualizable implements Visualizable, Serializable{
     private int markSize;
     private byte labelPlace;
     private Color stateColor;
-	private boolean isSelectable;
-	private ArrayList<Object> invisibleList;
-	private Color ctrlPtsColor;
-	private byte ctrlPtsType;
-	private boolean isCtrlPtsOn;
-    
+    private boolean isSelectable;
+    private ArrayList<Object> invisibleList;
+    private Color ctrlPtsColor;
+    private byte ctrlPtsType;
+    private boolean isCtrlPtsOn;
+
     /**
      * The class constructor
      */
     public VertexVisualizable(){
-    	setDefault();
+        setDefault();
     }
-    
+
     public void setDefault() {
-    	color = Color.RED;
-    	label = "";
-    	labelColor = Color.RED;
-    	labelFontType = "Arial";
-    	labelSize = 10;
-    	labelStyle = Font.PLAIN;
-    	isLabelOn = false;
-    	isOn = true;
-    	isStateOn = false;
-    	isCoordsOn = false;
-    	markType = (byte)10;
-    	markSize = 2;
-    	stateColor = Color.GRAY;
-    	isSelectable = true;
-    	invisibleList = new ArrayList<Object>();
-    	ctrlPtsColor = Color.MAGENTA;
-    	ctrlPtsType = (byte)4;
-    	isCtrlPtsOn = true;
-    	labelPlace = (byte)1;
+        color = Color.RED;
+        label = "";
+        labelColor = Color.RED;
+        labelFontType = "Arial";
+        labelSize = 10;
+        labelStyle = Font.PLAIN;
+        isLabelOn = false;
+        isOn = true;
+        isStateOn = false;
+        isCoordsOn = false;
+        markType = (byte)9;
+        markSize = 2;
+        stateColor = Color.GRAY;
+        isSelectable = true;
+        invisibleList = new ArrayList<Object>();
+        ctrlPtsColor = Color.MAGENTA;
+        ctrlPtsType = (byte)4;
+        isCtrlPtsOn = true;
+        labelPlace = (byte)1;
     }
 
     public Color getColor() {
@@ -193,58 +193,58 @@ public class VertexVisualizable implements Visualizable, Serializable{
     }
 
 
-	public boolean isSelectable() {
-		return isSelectable;
-	}
+    public boolean isSelectable() {
+        return isSelectable;
+    }
 
 
-	public void setSelectable(boolean isSelectable) {
-		this.isSelectable = isSelectable;
-	}    
-	
-	
-	public ArrayList<Object> getInvisibleList() {
-		return invisibleList;
-	}
-	
-	
-	public void setInvisibleList(ArrayList<Object> visibility) {
-		this.invisibleList = visibility;
-	}
-	
+    public void setSelectable(boolean isSelectable) {
+        this.isSelectable = isSelectable;
+    }    
 
-	public Color getCtrlPointsColor() {
-		return ctrlPtsColor;
-	}
-	
-	public void setCtrlPointsColor(Color ctrlColor) {
-		this.ctrlPtsColor = ctrlColor;
-	}	
-	
-	public boolean isCtrlPtsOn() {
-		return isCtrlPtsOn;
-	}
 
-	public void setCtrlPtsOn(boolean isCtrlPtsOn) {
-		this.isCtrlPtsOn = isCtrlPtsOn;
-	}
+    public ArrayList<Object> getInvisibleList() {
+        return invisibleList;
+    }
 
-	public byte getCtrlPtsType() {
-		return ctrlPtsType;
-	}
 
-	public void setCtrlPtsType(byte ctrlPtsType) {
-		this.ctrlPtsType = ctrlPtsType;
-	}
+    public void setInvisibleList(ArrayList<Object> visibility) {
+        this.invisibleList = visibility;
+    }
 
-	public byte getLabelPlace() {
-		return labelPlace;
-	}
 
-	public void setLabelPlace(byte labelPlace) {
-		this.labelPlace = labelPlace;
-	}
-	
-	
+    public Color getCtrlPointsColor() {
+        return ctrlPtsColor;
+    }
+
+    public void setCtrlPointsColor(Color ctrlColor) {
+        this.ctrlPtsColor = ctrlColor;
+    }	
+
+    public boolean isCtrlPtsOn() {
+        return isCtrlPtsOn;
+    }
+
+    public void setCtrlPtsOn(boolean isCtrlPtsOn) {
+        this.isCtrlPtsOn = isCtrlPtsOn;
+    }
+
+    public byte getCtrlPtsType() {
+        return ctrlPtsType;
+    }
+
+    public void setCtrlPtsType(byte ctrlPtsType) {
+        this.ctrlPtsType = ctrlPtsType;
+    }
+
+    public byte getLabelPlace() {
+        return labelPlace;
+    }
+
+    public void setLabelPlace(byte labelPlace) {
+        this.labelPlace = labelPlace;
+    }
+
+
 
 }//End Of This Class
