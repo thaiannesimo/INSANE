@@ -72,9 +72,9 @@ public abstract class TriangularC0 extends ShapeC0 {
 			L.setShape(lineShape);
 			ArrayList<ElementNode> nodes = new ArrayList<ElementNode>();
 			for (int j = 0; j < numberOfNodesPerLine; j++) {
-				nodes.add(incidence.get(cont));
-				cont++;
+				nodes.add(incidence.get(cont+j));
 			}
+			cont+= numberOfNodesPerLine-1;
 			L.setNodes(nodes);
 			L.setIntegrationWeights(weigts);
 			lines.add(L);

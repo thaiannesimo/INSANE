@@ -76,16 +76,15 @@ public abstract class QuadrilateralC0 extends ShapeC0 {
 		ArrayList<Double> integrationCoords = lineShape.getIntegrationPointsNaturalCoords().getRow(0);
 		int numberOfGaussPoints = integrationCoords.size();
 		int numberOfNodesPerLine = lineShape.getNumberOfNodes();
-
 		int cont =0;
 		for (int i = 0; i < 4; i++) {
 			ElementLine L = new ElementLine();
 			L.setShape(lineShape);
 			ArrayList<ElementNode> nodes = new ArrayList<ElementNode>();
 			for (int j = 0; j < numberOfNodesPerLine; j++) {
-				nodes.add(incidence.get(cont));
-				cont++;
+				nodes.add(incidence.get(cont+j));
 			}
+			cont+=numberOfNodesPerLine-1;
 			L.setNodes(nodes);
 			L.setIntegrationWeights(weigts);
 			lines.add(L);
