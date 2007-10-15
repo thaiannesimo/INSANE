@@ -34,7 +34,7 @@ import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.parser.FemModelToPostpModel;
 import br.ufmg.dees.insane.persistence.StepModel;
-import br.ufmg.dees.insane.ui.rich.postp.InternalPostp;
+import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 
 /**
  * This class is an implementation of the interface Command. its unabled to undo
@@ -73,7 +73,7 @@ public class CaptureResultImage{
 	}
 	postpModel.setLabel(figure.getName().replaceAll(".isn", ""));
 
-	InternalPostp intFrame = new InternalPostp();
+	InternalInterfacePostp intFrame = new InternalInterfacePostp();
 	intFrame.validate();
 	intFrame.setPostpModel(postpModel);
 	intFrame.setModel(postpModel.getStepList().get(0));
@@ -104,7 +104,7 @@ public class CaptureResultImage{
 	    ImageOutputStream ios = ImageIO.createImageOutputStream(figure);
 	    writer.setOutput(ios);
 	    // getting and writing the buffered image in the output stream
-	    if(intFrame instanceof InternalPostp){
+	    if(intFrame instanceof InternalInterfacePostp){
 		writer.write((intFrame).getView().getDrawingArea().getImage());
 	    }else{
 		System.out.println("No image to capture");

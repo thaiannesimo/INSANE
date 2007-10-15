@@ -111,15 +111,9 @@ public class SequenceSettingsDialog extends TabbedDialog{
 				state.getSequenceState(i).setMarkTextSize((int)seqDialog[i].getMarkFontSizeDecimalField().getValue());
 				state.getSequenceState(i).setMarkSize((int)seqDialog[i].getMarkSizeDecimalField().getValue());
 				state.getSequenceState(i).setMarkNumber((int)seqDialog[i].getMarkNumberDecimalField().getValue());
-				if(seqDialog[i].getLineTypeCombo().getSelectedIndex()==7){
-					state.getSequenceState(i).setLineOn(false);             
-				}else{
-					state.getSequenceState(i).setLineOn(true);
-					state.getSequenceState(i).setDash(seqDialog[i].getLineTypeCombo().getSelectedIndex()+1);
-				}
+				state.getSequenceState(i).setLineType((byte)seqDialog[i].getLineTypeCombo().getSelectedIndex());
 			}
 			this.setVisible(false);
-			((XYPlotController)this.parent.getView().getController()).composeMarks();
 			(parent.getView()).getDrawingArea().repaint();
 		}catch (Exception err) {
 			Toolkit.getDefaultToolkit().beep();

@@ -50,15 +50,15 @@ public class XYPlot implements Serializable{
 	protected String title;
 	
 	/** An ArrayList containing all Sequences of this graphic. */
-	protected List<ISequence> sequencesList = new ArrayList<ISequence>();
+	protected ArrayList<ISequence> sequencesList = new ArrayList<ISequence>();
 	
 	/** An ArrayList containing all Axis of this graphic. */
-	protected List<Axis> axisList = new ArrayList<Axis>();
+	protected ArrayList<Axis> axisList = new ArrayList<Axis>();
 	
 //	******************************************************************************
 	
 	/** Constructs a XYZPlot, sets its title to oneTitle.*/
-	public XYPlot(String oneTitle, List<Axis> axs, List<ISequence> seq){
+	public XYPlot(String oneTitle, ArrayList<Axis> axs, ArrayList<ISequence> seq){
 		
 		title = oneTitle;
 		axisList = axs;
@@ -95,7 +95,7 @@ public class XYPlot implements Serializable{
 	 * @return  The sequencesList of this graphic.
 	 * @uml.property  name="sequencesList"
 	 */
-	public List<ISequence> getSequencesList(){
+	public ArrayList<ISequence> getSequencesList(){
 		return sequencesList;
 	}
 	
@@ -104,7 +104,7 @@ public class XYPlot implements Serializable{
 	 * @param newSequencesList  The sequncesList of this graphic.
 	 * @uml.property  name="sequencesList"
 	 */
-	public void setSequencesList(List<ISequence> newSequencesList){
+	public void setSequencesList(ArrayList<ISequence> newSequencesList){
 		sequencesList = newSequencesList;
 	}
 	
@@ -200,7 +200,7 @@ public class XYPlot implements Serializable{
 	 * @param newAxisList  The axisList of this graphic.
 	 * @uml.property  name="axisList"
 	 */
-	public void setAxisList(List<Axis> newAxisList){
+	public void setAxisList(ArrayList<Axis> newAxisList){
 		axisList = newAxisList;
 	}
 	

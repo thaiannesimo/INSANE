@@ -35,7 +35,6 @@ import java.awt.geom.Rectangle2D;
 import java.io.File;
 import java.text.DecimalFormat;
 import java.util.ArrayList;
-import java.util.List;
 
 import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
@@ -527,7 +526,7 @@ public class AddGraphicDialog extends JFrame{
             yy.setMainMark(Math.abs(yMax - yMin) / 10);
             yy.setSecondaryMark(Math.abs(yMin));
 
-            List<Axis> axis = new ArrayList<Axis>();
+            ArrayList<Axis> axis = new ArrayList<Axis>();
             axis.add(xx);
             axis.add(yy);
 
@@ -581,7 +580,7 @@ public class AddGraphicDialog extends JFrame{
         yy.setMainMark(Math.abs(Math.abs(yMax) - Math.abs(yMin)) / 10);
         yy.setSecondaryMark(Math.abs(yMin));
 
-        List<Axis> axis = new ArrayList<Axis>();
+        ArrayList<Axis> axis = new ArrayList<Axis>();
         axis.add(xx);
         axis.add(yy);
 

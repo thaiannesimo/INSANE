@@ -38,27 +38,15 @@ import java.util.Vector;
  */
 public class XYPlotSequenceDraw extends Draw{
 
-    private double factor;
     private ArrayList<Point> points = new ArrayList<Point>();
 
-    public XYPlotSequenceDraw(ArrayList<Point> points){
-        this.points = points;
+    public XYPlotSequenceDraw(){
+    
     }
-
+    
     public XYPlotSequenceDraw(ArrayList<Point> points, Object represents){
         this.points = points;
         this.setRepresents(represents);
-    }
-
-    public XYPlotSequenceDraw(){
-    }
-
-    public void setFactor(double a){
-        this.factor = a;
-    }
-
-    public double getFactor(){
-        return factor;
     }
 
     @Override

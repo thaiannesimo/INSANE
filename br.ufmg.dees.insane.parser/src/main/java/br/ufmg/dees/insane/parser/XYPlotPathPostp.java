@@ -56,7 +56,7 @@ public class XYPlotPathPostp extends Observable implements Observer {
 		y.setMainMark(1);
 		
 		//creating the axis list 
-		List<Axis> axisList = new ArrayList<Axis>();
+		ArrayList<Axis> axisList = new ArrayList<Axis>();
 		axisList.add(x);
 		axisList.add(y);
 		
@@ -74,7 +74,7 @@ public class XYPlotPathPostp extends Observable implements Observer {
 			new ISequence(this.sequenceTitle,pointsListOne, inf1,sup1);
 		
 		//fill the sequence list
-		List<ISequence> sequenceList = new ArrayList<ISequence>();
+		ArrayList<ISequence> sequenceList = new ArrayList<ISequence>();
 		sequenceList.add(sequenceOne);
 		
 		//creating the graph

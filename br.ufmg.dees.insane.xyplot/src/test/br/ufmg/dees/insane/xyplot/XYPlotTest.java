@@ -56,10 +56,10 @@ public class XYPlotTest extends TestCase {
 	ISequence sequenceOne;
 	ISequence sequenceTwo;
 	XYPlot graphicTest;
-	List<Axis> axisList;
+	ArrayList<Axis> axisList;
 	List<IPoint3d> pointsListOne;
 	List<IPoint3d> pointsListTwo;
-	List<ISequence> sequenceList;
+	ArrayList<ISequence> sequenceList;
 	
     /*
      * @see TestCase#setUp()

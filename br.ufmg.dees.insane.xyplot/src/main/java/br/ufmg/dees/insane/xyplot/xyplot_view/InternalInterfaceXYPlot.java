@@ -209,9 +209,9 @@ public class InternalInterfaceXYPlot extends InsaneInternalInterface implements 
 		for(int i = 0; i < mdl.getSequencesList().size(); i++){
 			((XYPlotViewState)this.view.getViewState()).addSequenceState(new SequenceViewState());
 		}
-		
 		((XYPlotController)this.view.getController()).setModel(mdl);
-		((XYPlotController)this.view.getController()).setView(this.view);
+		((XYPlotController)this.view.getController()).init();
+		//((XYPlotController)this.view.getController()).setView(this.view);
 		((XYPlotController)this.view.getController()).setDefaultView();
 
 		(this.view).getDrawingArea().setZoom(((XYPlotViewState)this.view.getViewState()).getLimits());
@@ -219,13 +219,14 @@ public class InternalInterfaceXYPlot extends InsaneInternalInterface implements 
 		(this.view).getDrawingArea().setSnap(((XYPlotViewState)this.view.getViewState()).isSnapOn());
 		(this.view).getDrawingArea().setGridColor(((XYPlotViewState)this.view.getViewState()).gridColor);
 		(this.view).getDrawingArea().setGrid(((XYPlotViewState)this.view.getViewState()).isGridOn());
+		(this.view).getDrawingArea().setGrid(false);
 		(this.view).getDrawingArea().setGridIncs(((XYPlotViewState)this.view.getViewState()).getGridXInc(),
 				((XYPlotViewState)this.view.getViewState()).getGridYInc());
 		(this.view).getDrawingArea().setBackground(((XYPlotViewState)this.view.getViewState()).bgcolor);
 
 		((PrintableGridCanvas)this.view.getDrawingArea()).setDistort(true);
 		this.view.getController().fit();
-		this.view.getController().compose();
+		//this.view.getController().compose();
 
 	}
 
@@ -254,16 +255,13 @@ public class InternalInterfaceXYPlot extends InsaneInternalInterface implements 
 		(this.view).getDrawingArea().setSnap(true);
 		((XYPlotViewState)this.view.getViewState()).setSnap(true);
 		(this.view).getDrawingArea().setSnap(true);
-		(this.view).getDrawingArea().setRepainting(true);
+		//(this.view).getDrawingArea().setRepainting(true);
 		(this.view).getDrawingArea().repaint();
 		drawArea.removeAll();
 		drawArea.add(((this.view).getDrawingArea()), BorderLayout.CENTER);
 		(this.view).getDrawingArea().removeAllCommands();
 		(this.view).getDrawingArea().setClickedCommand(new SelectCommand(this));
 		(this.view).getDrawingArea().setCursor();
-		drawArea.repaint();
-		drawArea.updateUI();
-		this.repaint();
 	}
 
 //	*****************************************************************************
@@ -346,7 +344,7 @@ public class InternalInterfaceXYPlot extends InsaneInternalInterface implements 
 		try{
 			//this.setModel( ((XYPlotPathPostp)arg0).getXYPlotModel());
 			this.getView().getController().fit();
-			this.getView().getDrawingArea().repaint();
+			//this.getView().getDrawingArea().repaint();
 		}catch (Exception e){
 
 		}

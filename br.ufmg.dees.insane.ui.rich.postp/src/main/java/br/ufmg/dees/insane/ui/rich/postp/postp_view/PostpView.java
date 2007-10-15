@@ -24,7 +24,6 @@ package br.ufmg.dees.insane.ui.rich.postp.postp_view;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
-import br.ufmg.dees.insane.ui.rich.postp.InternalPostp;
 import br.ufmg.dees.insane.ui.rich.postp.postp_controller.PostpController;
 
 /**
@@ -37,12 +36,6 @@ public class PostpView extends IView{
 	
 	public PostpView(InternalInterfacePostp parent){
 		this.parent = parent;
-		super.setViewState(new PostpViewState());
-		super.setDrawingArea(new DrawingArea(this));
-		super.setController(new PostpController(this));
-	}
-	
-	public PostpView(InternalPostp parent){
 		super.setViewState(new PostpViewState());
 		super.setDrawingArea(new DrawingArea(this));
 		super.setController(new PostpController(this));

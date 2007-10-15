@@ -34,7 +34,8 @@ import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.parser.FemModelToPostpModel;
 import br.ufmg.dees.insane.persistence.StepModel;
-import br.ufmg.dees.insane.ui.rich.postp.InternalPostp;
+import br.ufmg.dees.insane.solution.Solution;
+import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 
 /**
  * This class is an implementation of the interface Command. its unabled to undo
@@ -60,7 +61,8 @@ public class CaptureImage{
 	
 	public void capture(){
 		FemModel femModel = (FemModel)((StepModel)isnFile).getModel();
-		FemModelToPostpModel parserPostpModel = new FemModelToPostpModel(femModel);
+		Solution solution = ((StepModel)isnFile).getSolution();
+        FemModelToPostpModel parserPostpModel = new FemModelToPostpModel(femModel, solution);
 		
 		PostpModel postpModel = new PostpModel();
 		try{
@@ -70,26 +72,30 @@ public class CaptureImage{
 			// do nothing!
 		}
 		postpModel.setLabel(figure.getName().replaceAll(".isn", ""));
-		
-		InternalPostp intFrame = new InternalPostp();
-		intFrame.validate();
-		intFrame.setPostpModel(postpModel);
+		InternalInterfacePostp intFrame = new InternalInterfacePostp();
 		intFrame.setModel(postpModel.getStepList().get(0));
+		intFrame.setPostpModel(postpModel);
 		intFrame.setTitle(postpModel.getLabel());
+		intFrame.getView().getController().init();
+		intFrame.getView().getController().compose();
+		intFrame.getView().getDrawingArea().repaint();
+		
 		PostpViewState state = (PostpViewState)(intFrame).getView().getViewState();
 		intFrame.getView().getDrawingArea().setBackground(Color.WHITE);
 		state.bgcolor = Color.WHITE;
-		state.getEdgeVisualizable().setColor(new Color(29, 72, 123));
+		state.getFaceVisualizable().setOn(true);
+		state.getEdgeVisualizable().setOn(true);
+		state.getEdgeVisualizable().setColor(new Color(0, 0, 0));
+		((PostpViewState)state).getMeshVisualizable().setOn(true);
 		// cor laranja insane=new Color(255,156,0)
 		
 		Iterator<ImageWriter> writers = ImageIO.getImageWritersByFormatName("PNG");
 		ImageWriter writer = writers.next();
-		
 		try{
 			ImageOutputStream ios = ImageIO.createImageOutputStream(figure);
 			writer.setOutput(ios);
 			// getting and writing the buffered image in the output stream
-			if(intFrame instanceof InternalPostp){
+			if(intFrame instanceof InternalInterfacePostp){
 				writer.write((intFrame).getView().getDrawingArea().getImage());
 			}else{
 				System.out.println("No image to capture");

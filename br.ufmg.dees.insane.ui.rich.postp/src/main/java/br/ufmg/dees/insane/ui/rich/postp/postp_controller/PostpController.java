@@ -97,66 +97,66 @@ public class PostpController extends Controller{
      * @param vs The view of this controller. 
      */
     public PostpController(IView vs){
-	this.faces = new LinkedList<Face>();
-	this.edges = new LinkedList<Edge>();
-	this.vertices = new LinkedList<Vertex>();
-	this.gaussVertex = new LinkedList<Vertex>();
-	this.view = vs;
-	this.barycenter = ComputationalGeometry.barycentre(this.vertices);
-	this.setGeometricTransform();
+        this.faces = new LinkedList<Face>();
+        this.edges = new LinkedList<Edge>();
+        this.vertices = new LinkedList<Vertex>();
+        this.gaussVertex = new LinkedList<Vertex>();
+        this.view = vs;
+        this.barycenter = ComputationalGeometry.barycentre(this.vertices);
+        this.setGeometricTransform();
     }
 
     /**
      * The constructor default, initializes geoTransform
      */
     public PostpController(){
-	this.barycenter = ComputationalGeometry.barycentre(this.vertices);
-	this.setGeometricTransform();
+        this.barycenter = ComputationalGeometry.barycentre(this.vertices);
+        this.setGeometricTransform();
     }
 
     private void setGeometricTransform(){
-	this.geoTransform = ((PostpViewState)this.view.getViewState()).getGeoTransform();
+        this.geoTransform = ((PostpViewState)this.view.getViewState()).getGeoTransform();
     }
 
     @Override
     public void init() {
-	this.clearComposers();
+        this.clearComposers();
 
-	restraintsComposer = new RestraintsComposer(this.view,this.vertices);
-	restraintsComposer.setIsOn(true);
-	this.addComposer(restraintsComposer);
+        restraintsComposer = new RestraintsComposer(this.view,this.vertices);
+        restraintsComposer.setIsOn(true);
+        this.addComposer(restraintsComposer);
 
-	facesComposer = new FacesComposer(this.view,this.modelFemMesh);
-	facesComposer.setIsOn(true);
-	this.addComposer(facesComposer);
+        facesComposer = new FacesComposer(this.view,this.modelFemMesh);
+        facesComposer.setIsOn(true);
+        this.addComposer(facesComposer);
 
-	contoursNodalResultsComposer = new ContoursNodalResultsComposer(this.view,this.modelFemMesh);
-	contoursNodalResultsComposer.setIsOn(true);
-	this.addComposer(contoursNodalResultsComposer);
-	
-	contoursElementResultsComposer = new ContoursElementResultsComposer(this.view,this.modelFemMesh, this.modelDegenerationMesh);
-	contoursElementResultsComposer.setIsOn(true);
+        contoursNodalResultsComposer = new ContoursNodalResultsComposer(this.view,this.modelFemMesh);
+        contoursNodalResultsComposer.setIsOn(true);
+        this.addComposer(contoursNodalResultsComposer);
+
+        contoursElementResultsComposer = new ContoursElementResultsComposer(this.view,this.modelFemMesh, this.modelDegenerationMesh);
+        contoursElementResultsComposer.setIsOn(true);
         this.addComposer(contoursElementResultsComposer);
 
-	nodalLoadsComposer = new NodalLoadsComposer(this.view,this.vertices);
-	nodalLoadsComposer.setIsOn(true);
-	this.addComposer(nodalLoadsComposer);
+        nodalLoadsComposer = new NodalLoadsComposer(this.view,this.vertices);
+        nodalLoadsComposer.setIsOn(true);
+        this.addComposer(nodalLoadsComposer);
 
-	edgesComposer = new EdgesComposer(this.view,this.edges);
-	edgesComposer.setIsOn(true);
-	this.addComposer(edgesComposer);
+        edgesComposer = new EdgesComposer(this.view,this.edges);
+        edgesComposer.setIsOn(true);
+        this.addComposer(edgesComposer);
 
-	verticesComposer = new VerticesComposer(this.view,this.vertices);
-	verticesComposer.setIsOn(true);
-	this.addComposer(verticesComposer);
+        verticesComposer = new VerticesComposer(this.view,this.vertices);
+        verticesComposer.setIsOn(true);
+        this.addComposer(verticesComposer);
 
-	modalAnalysisComposer = new ModalAnalysisComposer(this.view,this.modelFemMesh);
-	modalAnalysisComposer.reset();
-	modalAnalysisComposer.setIsOn(false);
-	this.addComposer(modalAnalysisComposer);
-	
-	degenerationComposer = new DegenerationComposer(this.view,this.gaussVertex);
-	degenerationComposer.setIsOn(true);
+        modalAnalysisComposer = new ModalAnalysisComposer(this.view,this.modelFemMesh);
+        modalAnalysisComposer.reset();
+        modalAnalysisComposer.setIsOn(false);
+        this.addComposer(modalAnalysisComposer);
+
+        degenerationComposer = new DegenerationComposer(this.view,this.gaussVertex);
+        degenerationComposer.setIsOn(true);
         this.addComposer(degenerationComposer);
 
     }
@@ -166,23 +166,23 @@ public class PostpController extends Controller{
      * @param heModelList The list of the models.
      */
     public synchronized void setModel(ArrayList<HalfEdgeDataStructure> heModelList){
-	if(heModelList.size() == 2){
-	    this.modelFemMesh = heModelList.get(0);
-	    this.modelDegenerationMesh = heModelList.get(1);
-	    this.gaussVertex = modelDegenerationMesh.getVerticesList();
-	    this.edges = modelFemMesh.getEdgesList();
-	    this.vertices = modelFemMesh.getVerticesList();
-	    this.faces = modelFemMesh.getFacesList();
-	    this.barycenter = ComputationalGeometry.barycentre(this.vertices);
-	}else{
-	    this.modelFemMesh = heModelList.get(0);
-	    this.modelDegenerationMesh = heModelList.get(0);
-	    this.gaussVertex = modelDegenerationMesh.getVerticesList();
-	    this.edges = modelFemMesh.getEdgesList();
-	    this.vertices = modelFemMesh.getVerticesList();
-	    this.faces = modelFemMesh.getFacesList();
-	    this.barycenter = ComputationalGeometry.barycentre(this.vertices);
-	}
+        if(heModelList.size() == 2){
+            this.modelFemMesh = heModelList.get(0);
+            this.modelDegenerationMesh = heModelList.get(1);
+            this.gaussVertex = modelDegenerationMesh.getVerticesList();
+            this.edges = modelFemMesh.getEdgesList();
+            this.vertices = modelFemMesh.getVerticesList();
+            this.faces = modelFemMesh.getFacesList();
+            this.barycenter = ComputationalGeometry.barycentre(this.vertices);
+        }else{
+            this.modelFemMesh = heModelList.get(0);
+            this.modelDegenerationMesh = heModelList.get(0);
+            this.gaussVertex = modelDegenerationMesh.getVerticesList();
+            this.edges = modelFemMesh.getEdgesList();
+            this.vertices = modelFemMesh.getVerticesList();
+            this.faces = modelFemMesh.getFacesList();
+            this.barycenter = ComputationalGeometry.barycentre(this.vertices);
+        }
     }
 
     /**
@@ -191,485 +191,485 @@ public class PostpController extends Controller{
      * @param newView a new
      */
     public void setView(PostpView newView){
-	this.view = newView;
-	scaleColorsVisualizable = ((PostpViewState)((PostpView)this.view).getViewState()).getScaleColorsViewState();
+        this.view = newView;
+        scaleColorsVisualizable = ((PostpViewState)((PostpView)this.view).getViewState()).getScaleColorsViewState();
     }
 
     @Override
     public synchronized void draw(Graphics2D g){
-	view.getDrawingArea().setBackground(this.view.getViewState().bgcolor);
+        view.getDrawingArea().setBackground(this.view.getViewState().bgcolor);
 
-	IMatrix m = geoTransform.getMatrix();
-	IMatrix pt = new IMatrix(1, 4);
-	pt.setElement(0, 0, this.barycenter.getCoords().x);
-	pt.setElement(0, 1, this.barycenter.getCoords().y);
-	pt.setElement(0, 2, this.barycenter.getCoords().z);
-	pt.setElement(0, 3, 1);
-	pt.mul(m);
-	double x = pt.getElement(0, 0);
-	double y = pt.getElement(0, 1);
-	double z = pt.getElement(0, 2);
-	this.barycenter.setCoords(new IPoint3d(x, y, z));
+        IMatrix m = geoTransform.getMatrix();
+        IMatrix pt = new IMatrix(1, 4);
+        pt.setElement(0, 0, this.barycenter.getCoords().x);
+        pt.setElement(0, 1, this.barycenter.getCoords().y);
+        pt.setElement(0, 2, this.barycenter.getCoords().z);
+        pt.setElement(0, 3, 1);
+        pt.mul(m);
+        double x = pt.getElement(0, 0);
+        double y = pt.getElement(0, 1);
+        double z = pt.getElement(0, 2);
+        this.barycenter.setCoords(new IPoint3d(x, y, z));
 
-	Composable composable;
-	Iterator<Composable> it = composers.iterator();
-	while(it.hasNext()){
-	    composable = it.next();
-	    if(composable.isOn()){
-		composable.draw(g);
-	    }
-	}
-	
-	if(this.scaleColorsVisualizable.isScaleContoursOnOff()){
-	    if(this.scaleColorsVisualizable.getScalePosition().equals("Left")){
-		drawScaleLeft(g);
-	    }
-	    if(this.scaleColorsVisualizable.getScalePosition().equals("Right")){
-		drawScaleRight(g);
-	    }
-	    if(this.scaleColorsVisualizable.getScalePosition().equals("Bottom")){
-		drawScaleBottom(g);
-	    }
-	    if(this.scaleColorsVisualizable.getScalePosition().equals("Top")){
-		drawScaleTop(g);
-	    }
-	}
+        Composable composable;
+        Iterator<Composable> it = composers.iterator();
+        while(it.hasNext()){
+            composable = it.next();
+            if(composable.isOn()){
+                composable.draw(g);
+            }
+        }
 
-	if(((PostpViewState)this.view.getViewState()).isGlobalAxisOn()){
-	    this.drawGlobalAxis(g);
-	}
+        if(this.scaleColorsVisualizable.isScaleContoursOnOff()){
+            if(this.scaleColorsVisualizable.getScalePosition().equals("Left")){
+                drawScaleLeft(g);
+            }
+            if(this.scaleColorsVisualizable.getScalePosition().equals("Right")){
+                drawScaleRight(g);
+            }
+            if(this.scaleColorsVisualizable.getScalePosition().equals("Bottom")){
+                drawScaleBottom(g);
+            }
+            if(this.scaleColorsVisualizable.getScalePosition().equals("Top")){
+                drawScaleTop(g);
+            }
+        }
 
-	if(((PostpViewState)this.view.getViewState()).isLocalAxisOn()){
-	    this.drawLocalAxis(g);
-	}
+        if(((PostpViewState)this.view.getViewState()).isGlobalAxisOn()){
+            this.drawGlobalAxis(g);
+        }
+
+        if(((PostpViewState)this.view.getViewState()).isLocalAxisOn()){
+            this.drawLocalAxis(g);
+        }
 
     }
 
     private void drawScaleLeft(Graphics2D g){
-	view.getDrawingArea().setBackground(this.view.getViewState().bgcolor);
+        view.getDrawingArea().setBackground(this.view.getViewState().bgcolor);
 
-	if(this.scaleColorsVisualizable.isScaleContoursOnOff()){
+        if(this.scaleColorsVisualizable.isScaleContoursOnOff()){
 
-	    if(this.scaleColorsVisualizable.isBackgroundOnOff()){
-		g.setColor(this.view.getViewState().bgcolor);
-		g.fillRect(0, 0, 125, this.view.getDrawingArea().getHeight());
-		g.setStroke(new BasicStroke((float)(this.view.getViewState().gridLineWidth), BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-		g.setColor(this.view.getViewState().gridColor);
-	    }
+            if(this.scaleColorsVisualizable.isBackgroundOnOff()){
+                g.setColor(this.view.getViewState().bgcolor);
+                g.fillRect(0, 0, 125, this.view.getDrawingArea().getHeight());
+                g.setStroke(new BasicStroke((float)(this.view.getViewState().gridLineWidth), BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+                g.setColor(this.view.getViewState().gridColor);
+            }
 
-	    // drawing the contour range scale
-	    LinkedList<Color> palette = this.scaleColorsVisualizable.getColorsPalette();
-	    int deltaY = 25;
-	    int factor = 12;
-	    for(int i = 0;i < palette.size();i++){
-		g.setColor(palette.get(i));
-		if(palette.size() == 32){
-		    g.fillRect(5, 10 + deltaY, 15, factor);
-		    deltaY = deltaY + factor;
-		}else if(palette.size() == 8){
-		    g.fillRect(5, 10 + deltaY, 15, 4 * factor);
-		    deltaY = deltaY + 4 * factor;
-		}
-	    }
+            // drawing the contour range scale
+            LinkedList<Color> palette = this.scaleColorsVisualizable.getColorsPalette();
+            int deltaY = 25;
+            int factor = 12;
+            for(int i = 0;i < palette.size();i++){
+                g.setColor(palette.get(i));
+                if(palette.size() == 32){
+                    g.fillRect(5, 10 + deltaY, 15, factor);
+                    deltaY = deltaY + factor;
+                }else if(palette.size() == 8){
+                    g.fillRect(5, 10 + deltaY, 15, 4 * factor);
+                    deltaY = deltaY + 4 * factor;
+                }
+            }
 
-	    if(this.view.getViewState().bgcolor.getRed() == 0 && this.view.getViewState().bgcolor.getGreen() == 0 && this.view.getViewState().bgcolor.getBlue() == 0 || this.view.getViewState().bgcolor == Color.BLACK || this.view.getViewState().bgcolor == Color.black){
-		g.setColor(Color.WHITE);
-	    }else{
-		g.setColor(Color.BLACK);
-	    }
+            if(this.view.getViewState().bgcolor.getRed() == 0 && this.view.getViewState().bgcolor.getGreen() == 0 && this.view.getViewState().bgcolor.getBlue() == 0 || this.view.getViewState().bgcolor == Color.BLACK || this.view.getViewState().bgcolor == Color.black){
+                g.setColor(Color.WHITE);
+            }else{
+                g.setColor(Color.BLACK);
+            }
 
-	    g.setStroke(new BasicStroke((float)1.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+            g.setStroke(new BasicStroke((float)1.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
 
-	    if(this.scaleColorsVisualizable.isBoundaryOnOff()){
-		g.drawRect(5, 35, 15, 384);
-	    }
-	    // drawing the values of contour range scale
-	    NumberFormat f;
-	    f = NumberFormat.getNumberInstance(Locale.UK);
-	    f.setMaximumFractionDigits(((PostpViewState)this.view.getViewState()).getFracDigits());
+            if(this.scaleColorsVisualizable.isBoundaryOnOff()){
+                g.drawRect(5, 35, 15, 384);
+            }
+            // drawing the values of contour range scale
+            NumberFormat f;
+            f = NumberFormat.getNumberInstance(Locale.UK);
+            f.setMaximumFractionDigits(((PostpViewState)this.view.getViewState()).getFracDigits());
 
-	    deltaY = 25;
+            deltaY = 25;
 
-	    Font temp = g.getFont();
-	    g.setFont(new Font("Arial", Font.PLAIN, 10));
-	    for(int i = 0;i < resLimits.size();i++){
-		g.setStroke(new BasicStroke((float)1.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+            Font temp = g.getFont();
+            g.setFont(new Font("Arial", Font.PLAIN, 10));
+            for(int i = 0;i < resLimits.size();i++){
+                g.setStroke(new BasicStroke((float)1.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
 
-		if(palette.size() == 32){
-		    if(this.scaleColorsVisualizable.isBoundaryOnOff()){
-			g.drawLine(20, 10 + deltaY, 25, 10 + deltaY);
-			g.drawString(f.format(resLimits.get(i)), 27, 10 + deltaY);
-		    }
-		    deltaY += 12 * 8;
-		    i += 7;
-		}else if(palette.size() == 8){
-		    if(this.scaleColorsVisualizable.isBoundaryOnOff()){
-			g.drawLine(20, 10 + deltaY, 25, 10 + deltaY);
-			g.drawString(f.format(resLimits.get(i)), 27, 10 + deltaY);
-		    }
-		    deltaY += 12 * 8;
-		    i += 1;
-		}
-	    }
+                if(palette.size() == 32){
+                    if(this.scaleColorsVisualizable.isBoundaryOnOff()){
+                        g.drawLine(20, 10 + deltaY, 25, 10 + deltaY);
+                        g.drawString(f.format(resLimits.get(i)), 27, 10 + deltaY);
+                    }
+                    deltaY += 12 * 8;
+                    i += 7;
+                }else if(palette.size() == 8){
+                    if(this.scaleColorsVisualizable.isBoundaryOnOff()){
+                        g.drawLine(20, 10 + deltaY, 25, 10 + deltaY);
+                        g.drawString(f.format(resLimits.get(i)), 27, 10 + deltaY);
+                    }
+                    deltaY += 12 * 8;
+                    i += 1;
+                }
+            }
 
-	    if(palette.size() == 32){
-		if(this.scaleColorsVisualizable.isBoundaryOnOff()){
-		    g.drawLine(20, 10 + deltaY, 25, 10 + deltaY);
-		    g.drawString(f.format(resLimits.get(resLimits.size() - 1)), 27, 10 + deltaY);
-		}
-	    }else if(palette.size() == 8){
-		if(this.scaleColorsVisualizable.isBoundaryOnOff()){
-		    g.drawLine(20, 10 + 384, 25, 10 + deltaY);
-		}
-		g.drawString(f.format(resLimits.get(resLimits.size() - 1)), 27, 10 + deltaY);
-	    }
+            if(palette.size() == 32){
+                if(this.scaleColorsVisualizable.isBoundaryOnOff()){
+                    g.drawLine(20, 10 + deltaY, 25, 10 + deltaY);
+                    g.drawString(f.format(resLimits.get(resLimits.size() - 1)), 27, 10 + deltaY);
+                }
+            }else if(palette.size() == 8){
+                if(this.scaleColorsVisualizable.isBoundaryOnOff()){
+                    g.drawLine(20, 10 + 384, 25, 10 + deltaY);
+                }
+                g.drawString(f.format(resLimits.get(resLimits.size() - 1)), 27, 10 + deltaY);
+            }
 
-	    if(this.scaleColorsVisualizable.getInfoPosition().equals("TL1")){
-		g.drawString("Value: " + this.key, 5, 35);
-		g.drawString("Min.: " + f.format(resLimits.get(0)), 5, 55);
-		g.drawString("Max.: " + f.format(resLimits.get(resLimits.size() - 1)), 5, 75);
-	    }
-	    if(this.scaleColorsVisualizable.getInfoPosition().equals("BL2")){
-		g.drawString("Value: " + this.key, 5, 430);
-		g.drawString("Min.: " + f.format(resLimits.get(0)), 5, 450);
-		g.drawString("Max.: " + f.format(resLimits.get(resLimits.size() - 1)), 5, 10 + 470);
-	    }
-	    if(this.scaleColorsVisualizable.getInfoPosition().equals("TR3")){
-		g.drawString("Value: " + this.key, this.view.getDrawingArea().getWidth() - 150, 75);
-		g.drawString("Min.: " + f.format(resLimits.get(0)), this.view.getDrawingArea().getWidth() - 150, 55);
-		g.drawString("Max.: " + f.format(resLimits.get(resLimits.size() - 1)), this.view.getDrawingArea().getWidth() - 150, 35);
-	    }
-	    if(this.scaleColorsVisualizable.getInfoPosition().equals("BR4")){
-		g.drawString("Value: " + this.key, this.view.getDrawingArea().getWidth() - 85 - 7 * ((PostpViewState)this.view.getViewState()).getFracDigits(), 450);
-		g.drawString("Min.: " + f.format(resLimits.get(0)), this.view.getDrawingArea().getWidth() - 85 - 7 * ((PostpViewState)this.view.getViewState()).getFracDigits(), 470);
-		g.drawString("Max.: " + f.format(resLimits.get(resLimits.size() - 1)), this.view.getDrawingArea().getWidth() - 85 - 7 * ((PostpViewState)this.view.getViewState()).getFracDigits(), 490);
-	    }
-	    g.setFont(temp);
-	}
+            if(this.scaleColorsVisualizable.getInfoPosition().equals("TL1")){
+                g.drawString("Value: " + this.key, 5, 35);
+                g.drawString("Min.: " + f.format(resLimits.get(0)), 5, 55);
+                g.drawString("Max.: " + f.format(resLimits.get(resLimits.size() - 1)), 5, 75);
+            }
+            if(this.scaleColorsVisualizable.getInfoPosition().equals("BL2")){
+                g.drawString("Value: " + this.key, 5, 430);
+                g.drawString("Min.: " + f.format(resLimits.get(0)), 5, 450);
+                g.drawString("Max.: " + f.format(resLimits.get(resLimits.size() - 1)), 5, 10 + 470);
+            }
+            if(this.scaleColorsVisualizable.getInfoPosition().equals("TR3")){
+                g.drawString("Value: " + this.key, this.view.getDrawingArea().getWidth() - 150, 75);
+                g.drawString("Min.: " + f.format(resLimits.get(0)), this.view.getDrawingArea().getWidth() - 150, 55);
+                g.drawString("Max.: " + f.format(resLimits.get(resLimits.size() - 1)), this.view.getDrawingArea().getWidth() - 150, 35);
+            }
+            if(this.scaleColorsVisualizable.getInfoPosition().equals("BR4")){
+                g.drawString("Value: " + this.key, this.view.getDrawingArea().getWidth() - 85 - 7 * ((PostpViewState)this.view.getViewState()).getFracDigits(), 450);
+                g.drawString("Min.: " + f.format(resLimits.get(0)), this.view.getDrawingArea().getWidth() - 85 - 7 * ((PostpViewState)this.view.getViewState()).getFracDigits(), 470);
+                g.drawString("Max.: " + f.format(resLimits.get(resLimits.size() - 1)), this.view.getDrawingArea().getWidth() - 85 - 7 * ((PostpViewState)this.view.getViewState()).getFracDigits(), 490);
+            }
+            g.setFont(temp);
+        }
     }
 
     private void drawScaleRight(Graphics2D g){
-	view.getDrawingArea().setBackground(this.view.getViewState().bgcolor);
+        view.getDrawingArea().setBackground(this.view.getViewState().bgcolor);
 
-	if(this.scaleColorsVisualizable.isScaleContoursOnOff()){
-	    if(this.scaleColorsVisualizable.isBackgroundOnOff()){
-		g.setColor(this.view.getViewState().bgcolor);
-		g.fillRect(this.view.getDrawingArea().getWidth() - 125, 0, this.view.getDrawingArea().getWidth(), this.view.getDrawingArea().getHeight());
-		g.setStroke(new BasicStroke((float)(this.view.getViewState().gridLineWidth), BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-	    }
+        if(this.scaleColorsVisualizable.isScaleContoursOnOff()){
+            if(this.scaleColorsVisualizable.isBackgroundOnOff()){
+                g.setColor(this.view.getViewState().bgcolor);
+                g.fillRect(this.view.getDrawingArea().getWidth() - 125, 0, this.view.getDrawingArea().getWidth(), this.view.getDrawingArea().getHeight());
+                g.setStroke(new BasicStroke((float)(this.view.getViewState().gridLineWidth), BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+            }
 
-	    // drawing the contour range scale
-	    LinkedList<Color> palette = this.scaleColorsVisualizable.getColorsPalette();
-	    int deltaY = 25;
-	    int factor = 12;
-	    for(int i = 0;i < palette.size();i++){
-		g.setColor(palette.get(i));
-		if(palette.size() == 32){
-		    g.fillRect(this.view.getDrawingArea().getWidth() - 20, deltaY, 15, factor);
-		    deltaY = deltaY + factor;
-		}else if(palette.size() == 8){
-		    g.fillRect(this.view.getDrawingArea().getWidth() - 20, deltaY, 15, 4 * factor);
-		    deltaY = deltaY + 4 * factor;
-		}
-	    }
+            // drawing the contour range scale
+            LinkedList<Color> palette = this.scaleColorsVisualizable.getColorsPalette();
+            int deltaY = 25;
+            int factor = 12;
+            for(int i = 0;i < palette.size();i++){
+                g.setColor(palette.get(i));
+                if(palette.size() == 32){
+                    g.fillRect(this.view.getDrawingArea().getWidth() - 20, deltaY, 15, factor);
+                    deltaY = deltaY + factor;
+                }else if(palette.size() == 8){
+                    g.fillRect(this.view.getDrawingArea().getWidth() - 20, deltaY, 15, 4 * factor);
+                    deltaY = deltaY + 4 * factor;
+                }
+            }
 
-	    if(this.view.getViewState().bgcolor.getRed() == 0 && this.view.getViewState().bgcolor.getGreen() == 0 && this.view.getViewState().bgcolor.getBlue() == 0 || this.view.getViewState().bgcolor == Color.BLACK || this.view.getViewState().bgcolor == Color.black){
-		g.setColor(Color.WHITE);
-	    }else{
-		g.setColor(Color.BLACK);
-	    }
+            if(this.view.getViewState().bgcolor.getRed() == 0 && this.view.getViewState().bgcolor.getGreen() == 0 && this.view.getViewState().bgcolor.getBlue() == 0 || this.view.getViewState().bgcolor == Color.BLACK || this.view.getViewState().bgcolor == Color.black){
+                g.setColor(Color.WHITE);
+            }else{
+                g.setColor(Color.BLACK);
+            }
 
-	    g.setStroke(new BasicStroke((float)1.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+            g.setStroke(new BasicStroke((float)1.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
 
-	    if(this.scaleColorsVisualizable.isBoundaryOnOff()){
-		g.drawRect(this.view.getDrawingArea().getWidth() - 20, 25, 15, 384);
-	    }
+            if(this.scaleColorsVisualizable.isBoundaryOnOff()){
+                g.drawRect(this.view.getDrawingArea().getWidth() - 20, 25, 15, 384);
+            }
 
-	    // drawing the values of contour range scale
-	    NumberFormat f;
-	    f = NumberFormat.getNumberInstance(Locale.UK);
-	    f.setMaximumFractionDigits(((PostpViewState)this.view.getViewState()).getFracDigits());
-	    deltaY = 25;
+            // drawing the values of contour range scale
+            NumberFormat f;
+            f = NumberFormat.getNumberInstance(Locale.UK);
+            f.setMaximumFractionDigits(((PostpViewState)this.view.getViewState()).getFracDigits());
+            deltaY = 25;
 
-	    Font temp = g.getFont();
-	    g.setFont(new Font("Arial", Font.PLAIN, 10));
-	    for(int i = 0;i < resLimits.size();i++){
-		g.setStroke(new BasicStroke((float)1.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-		if(palette.size() == 32){
-		    if(this.scaleColorsVisualizable.isBoundaryOnOff()){
-			g.drawLine(this.view.getDrawingArea().getWidth() - 20, deltaY, this.view.getDrawingArea().getWidth() - 25, deltaY);
-			g.drawString(f.format(resLimits.get(i)), this.view.getDrawingArea().getWidth() - 32 - 7 * ((PostpViewState)this.view.getViewState()).getFracDigits(), deltaY);
-		    }
-		    deltaY += 12 * 8;
-		    i += 7;
-		}else if(palette.size() == 8){
-		    if(this.scaleColorsVisualizable.isBoundaryOnOff()){
-			g.drawLine(this.view.getDrawingArea().getWidth() - 20, deltaY, this.view.getDrawingArea().getWidth() - 25, deltaY);
-			g.drawString(f.format(resLimits.get(i)), this.view.getDrawingArea().getWidth() - 32 - 7 * ((PostpViewState)this.view.getViewState()).getFracDigits(), deltaY);
-		    }
-		    deltaY += 12 * 8;
-		    i += 1;
-		}
-	    }
-	    if(palette.size() == 32){
-		if(this.scaleColorsVisualizable.isBoundaryOnOff()){
-		    g.drawLine(this.view.getDrawingArea().getWidth() - 20, deltaY, this.view.getDrawingArea().getWidth() - 25, deltaY);
-		    g.drawString(f.format(resLimits.get(resLimits.size() - 1)), this.view.getDrawingArea().getWidth() - 32 - 7 * ((PostpViewState)this.view.getViewState()).getFracDigits(), deltaY);
-		}
-	    }else if(palette.size() == 8){
-		if(this.scaleColorsVisualizable.isBoundaryOnOff()){
-		    g.drawLine(this.view.getDrawingArea().getWidth() - 20, deltaY, this.view.getDrawingArea().getWidth() - 25, deltaY);
-		    g.drawString(f.format(resLimits.get(resLimits.size() - 1)), this.view.getDrawingArea().getWidth() - 32 - 7 * ((PostpViewState)this.view.getViewState()).getFracDigits(), deltaY);
-		}
-	    }
-	    if(this.scaleColorsVisualizable.getInfoPosition().equals("TL1")){
-		g.drawString("Value: " + this.key, 5, 35);
-		g.drawString("Min.: " + f.format(resLimits.get(0)), 5, 55);
-		g.drawString("Max.: " + f.format(resLimits.get(resLimits.size() - 1)), 5, 75);
-	    }
-	    if(this.scaleColorsVisualizable.getInfoPosition().equals("BL2")){
-		g.drawString("Value: " + this.key, 5, 430);
-		g.drawString("Min.: " + f.format(resLimits.get(0)), 5, 450);
-		g.drawString("Max.: " + f.format(resLimits.get(resLimits.size() - 1)), 5, 10 + 470);
-	    }
-	    if(this.scaleColorsVisualizable.getInfoPosition().equals("TR3")){
-		g.drawString("Value: " + this.key, this.view.getDrawingArea().getWidth() - 150, 35);
-		g.drawString("Min.: " + f.format(resLimits.get(0)), this.view.getDrawingArea().getWidth() - 150, 55);
-		g.drawString("Max.: " + f.format(resLimits.get(resLimits.size() - 1)), this.view.getDrawingArea().getWidth() - 150, 75);
-	    }
-	    if(this.scaleColorsVisualizable.getInfoPosition().equals("BR4")){
-		g.drawString("Value: " + this.key, this.view.getDrawingArea().getWidth() - 85 - 7 * ((PostpViewState)this.view.getViewState()).getFracDigits(), 450);
-		g.drawString("Min.: " + f.format(resLimits.get(0)), this.view.getDrawingArea().getWidth() - 85 - 7 * ((PostpViewState)this.view.getViewState()).getFracDigits(), 470);
-		g.drawString("Max.: " + f.format(resLimits.get(resLimits.size() - 1)), this.view.getDrawingArea().getWidth() - 85 - 7 * ((PostpViewState)this.view.getViewState()).getFracDigits(), 490);
-	    }
-	    g.setFont(temp);
-	}
+            Font temp = g.getFont();
+            g.setFont(new Font("Arial", Font.PLAIN, 10));
+            for(int i = 0;i < resLimits.size();i++){
+                g.setStroke(new BasicStroke((float)1.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+                if(palette.size() == 32){
+                    if(this.scaleColorsVisualizable.isBoundaryOnOff()){
+                        g.drawLine(this.view.getDrawingArea().getWidth() - 20, deltaY, this.view.getDrawingArea().getWidth() - 25, deltaY);
+                        g.drawString(f.format(resLimits.get(i)), this.view.getDrawingArea().getWidth() - 32 - 7 * ((PostpViewState)this.view.getViewState()).getFracDigits(), deltaY);
+                    }
+                    deltaY += 12 * 8;
+                    i += 7;
+                }else if(palette.size() == 8){
+                    if(this.scaleColorsVisualizable.isBoundaryOnOff()){
+                        g.drawLine(this.view.getDrawingArea().getWidth() - 20, deltaY, this.view.getDrawingArea().getWidth() - 25, deltaY);
+                        g.drawString(f.format(resLimits.get(i)), this.view.getDrawingArea().getWidth() - 32 - 7 * ((PostpViewState)this.view.getViewState()).getFracDigits(), deltaY);
+                    }
+                    deltaY += 12 * 8;
+                    i += 1;
+                }
+            }
+            if(palette.size() == 32){
+                if(this.scaleColorsVisualizable.isBoundaryOnOff()){
+                    g.drawLine(this.view.getDrawingArea().getWidth() - 20, deltaY, this.view.getDrawingArea().getWidth() - 25, deltaY);
+                    g.drawString(f.format(resLimits.get(resLimits.size() - 1)), this.view.getDrawingArea().getWidth() - 32 - 7 * ((PostpViewState)this.view.getViewState()).getFracDigits(), deltaY);
+                }
+            }else if(palette.size() == 8){
+                if(this.scaleColorsVisualizable.isBoundaryOnOff()){
+                    g.drawLine(this.view.getDrawingArea().getWidth() - 20, deltaY, this.view.getDrawingArea().getWidth() - 25, deltaY);
+                    g.drawString(f.format(resLimits.get(resLimits.size() - 1)), this.view.getDrawingArea().getWidth() - 32 - 7 * ((PostpViewState)this.view.getViewState()).getFracDigits(), deltaY);
+                }
+            }
+            if(this.scaleColorsVisualizable.getInfoPosition().equals("TL1")){
+                g.drawString("Value: " + this.key, 5, 35);
+                g.drawString("Min.: " + f.format(resLimits.get(0)), 5, 55);
+                g.drawString("Max.: " + f.format(resLimits.get(resLimits.size() - 1)), 5, 75);
+            }
+            if(this.scaleColorsVisualizable.getInfoPosition().equals("BL2")){
+                g.drawString("Value: " + this.key, 5, 430);
+                g.drawString("Min.: " + f.format(resLimits.get(0)), 5, 450);
+                g.drawString("Max.: " + f.format(resLimits.get(resLimits.size() - 1)), 5, 10 + 470);
+            }
+            if(this.scaleColorsVisualizable.getInfoPosition().equals("TR3")){
+                g.drawString("Value: " + this.key, this.view.getDrawingArea().getWidth() - 150, 35);
+                g.drawString("Min.: " + f.format(resLimits.get(0)), this.view.getDrawingArea().getWidth() - 150, 55);
+                g.drawString("Max.: " + f.format(resLimits.get(resLimits.size() - 1)), this.view.getDrawingArea().getWidth() - 150, 75);
+            }
+            if(this.scaleColorsVisualizable.getInfoPosition().equals("BR4")){
+                g.drawString("Value: " + this.key, this.view.getDrawingArea().getWidth() - 85 - 7 * ((PostpViewState)this.view.getViewState()).getFracDigits(), 450);
+                g.drawString("Min.: " + f.format(resLimits.get(0)), this.view.getDrawingArea().getWidth() - 85 - 7 * ((PostpViewState)this.view.getViewState()).getFracDigits(), 470);
+                g.drawString("Max.: " + f.format(resLimits.get(resLimits.size() - 1)), this.view.getDrawingArea().getWidth() - 85 - 7 * ((PostpViewState)this.view.getViewState()).getFracDigits(), 490);
+            }
+            g.setFont(temp);
+        }
     }
 
     private void drawScaleBottom(Graphics2D g){
-	view.getDrawingArea().setBackground(this.view.getViewState().bgcolor);
+        view.getDrawingArea().setBackground(this.view.getViewState().bgcolor);
 
-	if(this.scaleColorsVisualizable.isScaleContoursOnOff()){
-	    if(this.scaleColorsVisualizable.isBackgroundOnOff()){
-		g.setColor(this.view.getViewState().bgcolor);
-		g.fillRect(0, this.view.getDrawingArea().getHeight() - 65, this.view.getDrawingArea().getWidth(), 65);
-		g.setStroke(new BasicStroke((float)(this.view.getViewState().gridLineWidth), BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-		g.setColor(this.view.getViewState().gridColor);
-	    }
+        if(this.scaleColorsVisualizable.isScaleContoursOnOff()){
+            if(this.scaleColorsVisualizable.isBackgroundOnOff()){
+                g.setColor(this.view.getViewState().bgcolor);
+                g.fillRect(0, this.view.getDrawingArea().getHeight() - 65, this.view.getDrawingArea().getWidth(), 65);
+                g.setStroke(new BasicStroke((float)(this.view.getViewState().gridLineWidth), BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+                g.setColor(this.view.getViewState().gridColor);
+            }
 
-	    // drawing the contour range scale
-	    LinkedList<Color> palette = this.scaleColorsVisualizable.getColorsPalette();
-	    int deltaX = this.view.getDrawingArea().getWidth() / 2 - 240;
-	    int factor = 15;
-	    for(int i = 0;i < palette.size();i++){
-		g.setColor(palette.get(i));
-		if(palette.size() == 32){
-		    g.fillRect(deltaX, this.view.getDrawingArea().getHeight() - 40, factor, 15);
-		    deltaX += factor;
-		}else if(palette.size() == 8){
-		    g.fillRect(deltaX, this.view.getDrawingArea().getHeight() - 40, 4 * factor, 15);
-		    deltaX += 4 * factor;
-		}
-	    }
+            // drawing the contour range scale
+            LinkedList<Color> palette = this.scaleColorsVisualizable.getColorsPalette();
+            int deltaX = this.view.getDrawingArea().getWidth() / 2 - 240;
+            int factor = 15;
+            for(int i = 0;i < palette.size();i++){
+                g.setColor(palette.get(i));
+                if(palette.size() == 32){
+                    g.fillRect(deltaX, this.view.getDrawingArea().getHeight() - 40, factor, 15);
+                    deltaX += factor;
+                }else if(palette.size() == 8){
+                    g.fillRect(deltaX, this.view.getDrawingArea().getHeight() - 40, 4 * factor, 15);
+                    deltaX += 4 * factor;
+                }
+            }
 
-	    if(this.view.getViewState().bgcolor.getRed() == 0 && this.view.getViewState().bgcolor.getGreen() == 0 && this.view.getViewState().bgcolor.getBlue() == 0 || this.view.getViewState().bgcolor == Color.BLACK || this.view.getViewState().bgcolor == Color.black){
-		g.setColor(Color.WHITE);
-	    }else{
-		g.setColor(Color.BLACK);
-	    }
+            if(this.view.getViewState().bgcolor.getRed() == 0 && this.view.getViewState().bgcolor.getGreen() == 0 && this.view.getViewState().bgcolor.getBlue() == 0 || this.view.getViewState().bgcolor == Color.BLACK || this.view.getViewState().bgcolor == Color.black){
+                g.setColor(Color.WHITE);
+            }else{
+                g.setColor(Color.BLACK);
+            }
 
-	    g.setStroke(new BasicStroke((float)1.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+            g.setStroke(new BasicStroke((float)1.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
 
-	    if(this.scaleColorsVisualizable.isBoundaryOnOff()){
-		g.drawRect(this.view.getDrawingArea().getWidth() / 2 - 240, this.view.getDrawingArea().getHeight() - 40, 480, 15);
-	    }
+            if(this.scaleColorsVisualizable.isBoundaryOnOff()){
+                g.drawRect(this.view.getDrawingArea().getWidth() / 2 - 240, this.view.getDrawingArea().getHeight() - 40, 480, 15);
+            }
 
-	    // drawing the values of contour range scale
-	    NumberFormat f;
-	    f = NumberFormat.getNumberInstance(Locale.UK);
-	    f.setMaximumFractionDigits(((PostpViewState)this.view.getViewState()).getFracDigits());
-	    deltaX = this.view.getDrawingArea().getWidth() / 2 - 240;
+            // drawing the values of contour range scale
+            NumberFormat f;
+            f = NumberFormat.getNumberInstance(Locale.UK);
+            f.setMaximumFractionDigits(((PostpViewState)this.view.getViewState()).getFracDigits());
+            deltaX = this.view.getDrawingArea().getWidth() / 2 - 240;
 
-	    Font temp = g.getFont();
-	    g.setFont(new Font("Arial", Font.PLAIN, 10));
-	    for(int i = 0;i < resLimits.size();i++){
-		g.setStroke(new BasicStroke((float)1.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-		if(palette.size() == 32){
-		    if(this.scaleColorsVisualizable.isBoundaryOnOff()){
-			g.drawLine(deltaX, this.view.getDrawingArea().getHeight() - 43, deltaX, this.view.getDrawingArea().getHeight() - 40);
-			g.drawString(f.format(resLimits.get(i)), deltaX - ((PostpViewState)this.view.getViewState()).getFracDigits() * 2, this.view.getDrawingArea().getHeight() - 45);
-		    }
-		    deltaX += 15 * 8;
-		    i += 7;
-		}else if(palette.size() == 8){
-		    if(this.scaleColorsVisualizable.isBoundaryOnOff()){
-			g.drawLine(deltaX, this.view.getDrawingArea().getHeight() - 43, deltaX, this.view.getDrawingArea().getHeight() - 40);
-			g.drawString(f.format(resLimits.get(i)), deltaX - ((PostpViewState)this.view.getViewState()).getFracDigits() * 2, this.view.getDrawingArea().getHeight() - 45);
-		    }
-		    deltaX += 15 * 8;
-		    i += 1;
-		}
-	    }
-	    if(palette.size() == 32){
-		if(this.scaleColorsVisualizable.isBoundaryOnOff()){
-		    g.drawLine(deltaX, this.view.getDrawingArea().getHeight() - 43, deltaX, this.view.getDrawingArea().getHeight() - 40);
-		    g.drawString(f.format(resLimits.get(resLimits.size() - 1)), deltaX - ((PostpViewState)this.view.getViewState()).getFracDigits() * 2, this.view.getDrawingArea().getHeight() - 45);
-		}
-	    }else if(palette.size() == 8){
-		if(this.scaleColorsVisualizable.isBoundaryOnOff()){
-		    g.drawLine(deltaX, this.view.getDrawingArea().getHeight() - 43, deltaX, this.view.getDrawingArea().getHeight() - 40);
-		    g.drawString(f.format(resLimits.get(resLimits.size() - 1)), deltaX - ((PostpViewState)this.view.getViewState()).getFracDigits() * 2, this.view.getDrawingArea().getHeight() - 45);
-		}
-	    }
-	    if(this.scaleColorsVisualizable.getInfoPosition().equals("TL1")){
-		g.drawString("Value: " + this.key, 5, 35);
-		g.drawString("Min.: " + f.format(resLimits.get(0)), 5, 55);
-		g.drawString("Max.: " + f.format(resLimits.get(resLimits.size() - 1)), 5, 75);
-	    }
-	    if(this.scaleColorsVisualizable.getInfoPosition().equals("BL2")){
-		g.drawString("Value: " + this.key, 5, 430);
-		g.drawString("Min.: " + f.format(resLimits.get(0)), 5, 450);
-		g.drawString("Max.: " + f.format(resLimits.get(resLimits.size() - 1)), 5, 470);
-	    }
-	    if(this.scaleColorsVisualizable.getInfoPosition().equals("TR3")){
-		g.drawString("Value: " + this.key, this.view.getDrawingArea().getWidth() - 150, 75);
-		g.drawString("Min.: " + f.format(resLimits.get(0)), this.view.getDrawingArea().getWidth() - 150, 55);
-		g.drawString("Max.: " + f.format(resLimits.get(resLimits.size() - 1)), this.view.getDrawingArea().getWidth() - 150, 35);
-	    }
-	    if(this.scaleColorsVisualizable.getInfoPosition().equals("BR4")){
-		g.drawString("Value: " + this.key, this.view.getDrawingArea().getWidth() - 150, this.view.getDrawingArea().getHeight() - 50);
-		g.drawString("Min.: " + f.format(resLimits.get(0)), this.view.getDrawingArea().getWidth() - 150, this.view.getDrawingArea().getHeight() - 30);
-		g.drawString("Max.: " + f.format(resLimits.get(resLimits.size() - 1)), this.view.getDrawingArea().getWidth() - 150, this.view.getDrawingArea().getHeight() - 10);
-	    }
-	    g.setFont(temp);
-	}
+            Font temp = g.getFont();
+            g.setFont(new Font("Arial", Font.PLAIN, 10));
+            for(int i = 0;i < resLimits.size();i++){
+                g.setStroke(new BasicStroke((float)1.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+                if(palette.size() == 32){
+                    if(this.scaleColorsVisualizable.isBoundaryOnOff()){
+                        g.drawLine(deltaX, this.view.getDrawingArea().getHeight() - 43, deltaX, this.view.getDrawingArea().getHeight() - 40);
+                        g.drawString(f.format(resLimits.get(i)), deltaX - ((PostpViewState)this.view.getViewState()).getFracDigits() * 2, this.view.getDrawingArea().getHeight() - 45);
+                    }
+                    deltaX += 15 * 8;
+                    i += 7;
+                }else if(palette.size() == 8){
+                    if(this.scaleColorsVisualizable.isBoundaryOnOff()){
+                        g.drawLine(deltaX, this.view.getDrawingArea().getHeight() - 43, deltaX, this.view.getDrawingArea().getHeight() - 40);
+                        g.drawString(f.format(resLimits.get(i)), deltaX - ((PostpViewState)this.view.getViewState()).getFracDigits() * 2, this.view.getDrawingArea().getHeight() - 45);
+                    }
+                    deltaX += 15 * 8;
+                    i += 1;
+                }
+            }
+            if(palette.size() == 32){
+                if(this.scaleColorsVisualizable.isBoundaryOnOff()){
+                    g.drawLine(deltaX, this.view.getDrawingArea().getHeight() - 43, deltaX, this.view.getDrawingArea().getHeight() - 40);
+                    g.drawString(f.format(resLimits.get(resLimits.size() - 1)), deltaX - ((PostpViewState)this.view.getViewState()).getFracDigits() * 2, this.view.getDrawingArea().getHeight() - 45);
+                }
+            }else if(palette.size() == 8){
+                if(this.scaleColorsVisualizable.isBoundaryOnOff()){
+                    g.drawLine(deltaX, this.view.getDrawingArea().getHeight() - 43, deltaX, this.view.getDrawingArea().getHeight() - 40);
+                    g.drawString(f.format(resLimits.get(resLimits.size() - 1)), deltaX - ((PostpViewState)this.view.getViewState()).getFracDigits() * 2, this.view.getDrawingArea().getHeight() - 45);
+                }
+            }
+            if(this.scaleColorsVisualizable.getInfoPosition().equals("TL1")){
+                g.drawString("Value: " + this.key, 5, 35);
+                g.drawString("Min.: " + f.format(resLimits.get(0)), 5, 55);
+                g.drawString("Max.: " + f.format(resLimits.get(resLimits.size() - 1)), 5, 75);
+            }
+            if(this.scaleColorsVisualizable.getInfoPosition().equals("BL2")){
+                g.drawString("Value: " + this.key, 5, 430);
+                g.drawString("Min.: " + f.format(resLimits.get(0)), 5, 450);
+                g.drawString("Max.: " + f.format(resLimits.get(resLimits.size() - 1)), 5, 470);
+            }
+            if(this.scaleColorsVisualizable.getInfoPosition().equals("TR3")){
+                g.drawString("Value: " + this.key, this.view.getDrawingArea().getWidth() - 150, 75);
+                g.drawString("Min.: " + f.format(resLimits.get(0)), this.view.getDrawingArea().getWidth() - 150, 55);
+                g.drawString("Max.: " + f.format(resLimits.get(resLimits.size() - 1)), this.view.getDrawingArea().getWidth() - 150, 35);
+            }
+            if(this.scaleColorsVisualizable.getInfoPosition().equals("BR4")){
+                g.drawString("Value: " + this.key, this.view.getDrawingArea().getWidth() - 150, this.view.getDrawingArea().getHeight() - 50);
+                g.drawString("Min.: " + f.format(resLimits.get(0)), this.view.getDrawingArea().getWidth() - 150, this.view.getDrawingArea().getHeight() - 30);
+                g.drawString("Max.: " + f.format(resLimits.get(resLimits.size() - 1)), this.view.getDrawingArea().getWidth() - 150, this.view.getDrawingArea().getHeight() - 10);
+            }
+            g.setFont(temp);
+        }
     }
 
     private void drawScaleTop(Graphics2D g){
-	// Draw draw;
-	view.getDrawingArea().setBackground(this.view.getViewState().bgcolor);
-	//nf = NumberFormat.getNumberInstance();
+        // Draw draw;
+        view.getDrawingArea().setBackground(this.view.getViewState().bgcolor);
+        //nf = NumberFormat.getNumberInstance();
 
-	if(this.scaleColorsVisualizable.isScaleContoursOnOff()){
-	    if(this.scaleColorsVisualizable.isBackgroundOnOff()){
-		g.setColor(this.view.getViewState().bgcolor);
-		g.fillRect(0, 0, this.view.getDrawingArea().getWidth(), 50);
-		g.setStroke(new BasicStroke((float)(this.view.getViewState().gridLineWidth), BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-		g.setColor(this.view.getViewState().gridColor);
-	    }
+        if(this.scaleColorsVisualizable.isScaleContoursOnOff()){
+            if(this.scaleColorsVisualizable.isBackgroundOnOff()){
+                g.setColor(this.view.getViewState().bgcolor);
+                g.fillRect(0, 0, this.view.getDrawingArea().getWidth(), 50);
+                g.setStroke(new BasicStroke((float)(this.view.getViewState().gridLineWidth), BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+                g.setColor(this.view.getViewState().gridColor);
+            }
 
-	    // drawing the contour range scale
-	    LinkedList<Color> palette = this.scaleColorsVisualizable.getColorsPalette();
-	    int deltaX = this.view.getDrawingArea().getWidth() / 2 - 240;
-	    int factor = 15;
-	    for(int i = 0;i < palette.size();i++){
-		g.setColor(palette.get(i));
-		if(palette.size() == 32){
-		    g.fillRect(deltaX, 5, factor, 15);
-		    deltaX += factor;
-		}else if(palette.size() == 8){
-		    g.fillRect(deltaX, 5, 4 * factor, 15);
-		    deltaX += 4 * factor;
-		}
-	    }
-	    if(this.view.getViewState().bgcolor.getRed() == 0 && this.view.getViewState().bgcolor.getGreen() == 0 && this.view.getViewState().bgcolor.getBlue() == 0 || this.view.getViewState().bgcolor == Color.BLACK || this.view.getViewState().bgcolor == Color.black){
-		g.setColor(Color.WHITE);
-	    }else{
-		g.setColor(Color.BLACK);
-	    }
+            // drawing the contour range scale
+            LinkedList<Color> palette = this.scaleColorsVisualizable.getColorsPalette();
+            int deltaX = this.view.getDrawingArea().getWidth() / 2 - 240;
+            int factor = 15;
+            for(int i = 0;i < palette.size();i++){
+                g.setColor(palette.get(i));
+                if(palette.size() == 32){
+                    g.fillRect(deltaX, 5, factor, 15);
+                    deltaX += factor;
+                }else if(palette.size() == 8){
+                    g.fillRect(deltaX, 5, 4 * factor, 15);
+                    deltaX += 4 * factor;
+                }
+            }
+            if(this.view.getViewState().bgcolor.getRed() == 0 && this.view.getViewState().bgcolor.getGreen() == 0 && this.view.getViewState().bgcolor.getBlue() == 0 || this.view.getViewState().bgcolor == Color.BLACK || this.view.getViewState().bgcolor == Color.black){
+                g.setColor(Color.WHITE);
+            }else{
+                g.setColor(Color.BLACK);
+            }
 
-	    g.setStroke(new BasicStroke((float)1.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+            g.setStroke(new BasicStroke((float)1.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
 
-	    if(this.scaleColorsVisualizable.isBoundaryOnOff()){
-		g.drawRect(this.view.getDrawingArea().getWidth() / 2 - 240, 5, 480, 15);
-	    }
+            if(this.scaleColorsVisualizable.isBoundaryOnOff()){
+                g.drawRect(this.view.getDrawingArea().getWidth() / 2 - 240, 5, 480, 15);
+            }
 
-	    // drawing the values of contour range scale
-	    NumberFormat f;
-	    f = NumberFormat.getNumberInstance(Locale.UK);
-	    f.setMaximumFractionDigits(((PostpViewState)this.view.getViewState()).getFracDigits());
-	    deltaX = this.view.getDrawingArea().getWidth() / 2 - 240;
+            // drawing the values of contour range scale
+            NumberFormat f;
+            f = NumberFormat.getNumberInstance(Locale.UK);
+            f.setMaximumFractionDigits(((PostpViewState)this.view.getViewState()).getFracDigits());
+            deltaX = this.view.getDrawingArea().getWidth() / 2 - 240;
 
-	    Font temp = g.getFont();
-	    g.setFont(new Font("Arial", Font.PLAIN, 10));
-	    for(int i = 0;i < resLimits.size();i++){
-		g.setStroke(new BasicStroke((float)1.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-		if(palette.size() == 32){
-		    if(this.scaleColorsVisualizable.isBoundaryOnOff()){
-			g.drawLine(deltaX, 20, deltaX, 23);
-			g.drawString(f.format(resLimits.get(i)), deltaX - ((PostpViewState)this.view.getViewState()).getFracDigits() * 2, 40);
-		    }
-		    deltaX += 15 * 8;
-		    i += 7;
-		}else if(palette.size() == 8){
-		    if(this.scaleColorsVisualizable.isBoundaryOnOff()){
-			g.drawLine(deltaX, 20, deltaX, 23);
-			g.drawString(f.format(resLimits.get(i)), deltaX - ((PostpViewState)this.view.getViewState()).getFracDigits() * 2, 40);
-		    }
-		    deltaX += 15 * 8;
-		    i += 1;
-		}
-	    }
-	    if(palette.size() == 32){
-		if(this.scaleColorsVisualizable.isBoundaryOnOff()){
-		    g.drawLine(deltaX, 20, deltaX, 23);
-		    g.drawString(f.format(resLimits.get(resLimits.size() - 1)), deltaX - ((PostpViewState)this.view.getViewState()).getFracDigits() * 2, 40);
-		}
-	    }else if(palette.size() == 8){
-		if(this.scaleColorsVisualizable.isBoundaryOnOff()){
-		    g.drawLine(deltaX, 20, deltaX, 23);
-		    g.drawString(f.format(resLimits.get(resLimits.size() - 1)), deltaX - ((PostpViewState)this.view.getViewState()).getFracDigits() * 2, 40);
-		}
-	    }
-	    if(this.scaleColorsVisualizable.getInfoPosition().equals("TL1")){
-		g.drawString("Value: " + this.key, 5, 35);
-		g.drawString("Min.: " + f.format(resLimits.get(0)), 5, 55);
-		g.drawString("Max.: " + f.format(resLimits.get(resLimits.size() - 1)), 5, 75);
-	    }
-	    if(this.scaleColorsVisualizable.getInfoPosition().equals("BL2")){
-		g.drawString("Value: " + this.key, 5, 430);
-		g.drawString("Min.: " + f.format(resLimits.get(0)), 5, 450);
-		g.drawString("Max.: " + f.format(resLimits.get(resLimits.size() - 1)), 5, 470);
-	    }
-	    if(this.scaleColorsVisualizable.getInfoPosition().equals("TR3")){
-		g.drawString("Value: " + this.key, this.view.getDrawingArea().getWidth() - 150, 75);
-		g.drawString("Min.: " + f.format(resLimits.get(0)), this.view.getDrawingArea().getWidth() - 150, 55);
-		g.drawString("Max.: " + f.format(resLimits.get(resLimits.size() - 1)), this.view.getDrawingArea().getWidth() - 150, 35);
-	    }
-	    if(this.scaleColorsVisualizable.getInfoPosition().equals("BR4")){
-		g.drawString("Value: " + this.key, this.view.getDrawingArea().getWidth() - 150, this.view.getDrawingArea().getHeight() - 50);
-		g.drawString("Min.: " + f.format(resLimits.get(0)), this.view.getDrawingArea().getWidth() - 150, this.view.getDrawingArea().getHeight() - 30);
-		g.drawString("Max.: " + f.format(resLimits.get(resLimits.size() - 1)), this.view.getDrawingArea().getWidth() - 150, this.view.getDrawingArea().getHeight() - 10);
-	    }
-	    g.setFont(temp);
-	}
+            Font temp = g.getFont();
+            g.setFont(new Font("Arial", Font.PLAIN, 10));
+            for(int i = 0;i < resLimits.size();i++){
+                g.setStroke(new BasicStroke((float)1.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+                if(palette.size() == 32){
+                    if(this.scaleColorsVisualizable.isBoundaryOnOff()){
+                        g.drawLine(deltaX, 20, deltaX, 23);
+                        g.drawString(f.format(resLimits.get(i)), deltaX - ((PostpViewState)this.view.getViewState()).getFracDigits() * 2, 40);
+                    }
+                    deltaX += 15 * 8;
+                    i += 7;
+                }else if(palette.size() == 8){
+                    if(this.scaleColorsVisualizable.isBoundaryOnOff()){
+                        g.drawLine(deltaX, 20, deltaX, 23);
+                        g.drawString(f.format(resLimits.get(i)), deltaX - ((PostpViewState)this.view.getViewState()).getFracDigits() * 2, 40);
+                    }
+                    deltaX += 15 * 8;
+                    i += 1;
+                }
+            }
+            if(palette.size() == 32){
+                if(this.scaleColorsVisualizable.isBoundaryOnOff()){
+                    g.drawLine(deltaX, 20, deltaX, 23);
+                    g.drawString(f.format(resLimits.get(resLimits.size() - 1)), deltaX - ((PostpViewState)this.view.getViewState()).getFracDigits() * 2, 40);
+                }
+            }else if(palette.size() == 8){
+                if(this.scaleColorsVisualizable.isBoundaryOnOff()){
+                    g.drawLine(deltaX, 20, deltaX, 23);
+                    g.drawString(f.format(resLimits.get(resLimits.size() - 1)), deltaX - ((PostpViewState)this.view.getViewState()).getFracDigits() * 2, 40);
+                }
+            }
+            if(this.scaleColorsVisualizable.getInfoPosition().equals("TL1")){
+                g.drawString("Value: " + this.key, 5, 35);
+                g.drawString("Min.: " + f.format(resLimits.get(0)), 5, 55);
+                g.drawString("Max.: " + f.format(resLimits.get(resLimits.size() - 1)), 5, 75);
+            }
+            if(this.scaleColorsVisualizable.getInfoPosition().equals("BL2")){
+                g.drawString("Value: " + this.key, 5, 430);
+                g.drawString("Min.: " + f.format(resLimits.get(0)), 5, 450);
+                g.drawString("Max.: " + f.format(resLimits.get(resLimits.size() - 1)), 5, 470);
+            }
+            if(this.scaleColorsVisualizable.getInfoPosition().equals("TR3")){
+                g.drawString("Value: " + this.key, this.view.getDrawingArea().getWidth() - 150, 75);
+                g.drawString("Min.: " + f.format(resLimits.get(0)), this.view.getDrawingArea().getWidth() - 150, 55);
+                g.drawString("Max.: " + f.format(resLimits.get(resLimits.size() - 1)), this.view.getDrawingArea().getWidth() - 150, 35);
+            }
+            if(this.scaleColorsVisualizable.getInfoPosition().equals("BR4")){
+                g.drawString("Value: " + this.key, this.view.getDrawingArea().getWidth() - 150, this.view.getDrawingArea().getHeight() - 50);
+                g.drawString("Min.: " + f.format(resLimits.get(0)), this.view.getDrawingArea().getWidth() - 150, this.view.getDrawingArea().getHeight() - 30);
+                g.drawString("Max.: " + f.format(resLimits.get(resLimits.size() - 1)), this.view.getDrawingArea().getWidth() - 150, this.view.getDrawingArea().getHeight() - 10);
+            }
+            g.setFont(temp);
+        }
     }
 
     @SuppressWarnings("unused")
     private double[] center(Edge e){
-	LinkedList<Vertex> verticesList = new LinkedList<Vertex>();
-	verticesList.add(e.getVStart());
-	verticesList.add(e.getVEnd());
-	double x = 0;
-	double y = 0;
-	double z = 0;
-	for(int i = 0;i < verticesList.size();i++){
-	    IMatrix m = new IMatrix(4, 4);
-	    m = geoTransform.getMatrix();
-	    IMatrix pt = new IMatrix(1, 4);
-	    pt.setElement(0, 0, (verticesList.get(i)).getCoords().x);
-	    pt.setElement(0, 1, (verticesList.get(i)).getCoords().y);
-	    pt.setElement(0, 2, (verticesList.get(i)).getCoords().z);
-	    pt.setElement(0, 3, 1);
-	    pt.mul(m);
-	    x += pt.getElement(0, 0);
-	    y += pt.getElement(0, 1);
-	    z += pt.getElement(0, 2);
-	}
-	double[] d = new double[2];
-	d[0] = x / verticesList.size();
-	d[1] = y / verticesList.size();
-	return d;
+        LinkedList<Vertex> verticesList = new LinkedList<Vertex>();
+        verticesList.add(e.getVStart());
+        verticesList.add(e.getVEnd());
+        double x = 0;
+        double y = 0;
+        double z = 0;
+        for(int i = 0;i < verticesList.size();i++){
+            IMatrix m = new IMatrix(4, 4);
+            m = geoTransform.getMatrix();
+            IMatrix pt = new IMatrix(1, 4);
+            pt.setElement(0, 0, (verticesList.get(i)).getCoords().x);
+            pt.setElement(0, 1, (verticesList.get(i)).getCoords().y);
+            pt.setElement(0, 2, (verticesList.get(i)).getCoords().z);
+            pt.setElement(0, 3, 1);
+            pt.mul(m);
+            x += pt.getElement(0, 0);
+            y += pt.getElement(0, 1);
+            z += pt.getElement(0, 2);
+        }
+        double[] d = new double[2];
+        d[0] = x / verticesList.size();
+        d[1] = y / verticesList.size();
+        return d;
     }
 
     @Override
@@ -678,7 +678,7 @@ public class PostpController extends Controller{
     }
 
     public boolean containsControl(Point2D po){
-	return false;
+        return false;
     }
 
     @Override
@@ -687,7 +687,7 @@ public class PostpController extends Controller{
 
     @Override
     public List<ArrayList<Object>> removeSelection(){
-	return null;
+        return null;
     }
 
     @Override
@@ -695,29 +695,29 @@ public class PostpController extends Controller{
     }
 
     public boolean contains(Point2D po){
-	return false;
+        return false;
     }
 
     public boolean contains(Point po){
-	return false;
+        return false;
     }
 
     @Override
     public boolean contains(IPoint3d po){
-	return false;
+        return false;
     }
 
     @Override
     public Point pick(Point p){
-	return p;
+        return p;
     }
 
     @Override
     public void select(Point p){
-	Iterator<Composable> it = this.composers.iterator();
-	while(it.hasNext()) {
-	    it.next().select(p);
-	}
+        Iterator<Composable> it = this.composers.iterator();
+        while(it.hasNext()) {
+            it.next().select(p);
+        }
     }
 
     @Override
@@ -730,31 +730,31 @@ public class PostpController extends Controller{
 
     @Override
     public ArrayList<Object> getSelection(){
-	return selections;
+        return selections;
     }
 
     @Override
     public synchronized void compose(){
-	Iterator<Composable> it = composers.iterator();
-	while(it.hasNext()){
-	    Composable composable = it.next();
-	    if(composable.isOn()){
-		composable.compose();
-	    }
-	}
+        Iterator<Composable> it = composers.iterator();
+        while(it.hasNext()){
+            Composable composable = it.next();
+            if(composable.isOn()){
+                composable.compose();
+            }
+        }
     }
 
     @Override
     public Object get(Point2D po){
-	return null;
+        return null;
     }
 
     public String getPointData(Point po){
-	return null;
+        return null;
     }
 
     public Object get(){
-	return null;
+        return null;
     }
 
     /**
@@ -765,19 +765,19 @@ public class PostpController extends Controller{
      */
     @Override
     public boolean isSelected(){
-	
-	return false;
+
+        return false;
     }
 
     @Override
     public synchronized void fit(){
-	Rectangle2D.Double limits = findMinMax();
-	limits.x = limits.x - 0.15 * limits.getWidth();
-	limits.y = limits.y - 0.15 * limits.getHeight();
-	limits.width = 1.15 * limits.width;
-	limits.height = 1.15 * limits.height;
-	((PostpView)this.view).getViewState().setLimits(limits);
-	((PostpView)this.view).getDrawingArea().setZoom(limits);
+        Rectangle2D.Double limits = findMinMax();
+        limits.x = limits.x - 0.15 * limits.getWidth();
+        limits.y = limits.y - 0.15 * limits.getHeight();
+        limits.width = 1.15 * limits.width;
+        limits.height = 1.15 * limits.height;
+        ((PostpView)this.view).getViewState().setLimits(limits);
+        ((PostpView)this.view).getDrawingArea().setZoom(limits);
     }
 
     /**
@@ -787,74 +787,74 @@ public class PostpController extends Controller{
      */
     @Override
     protected synchronized Rectangle2D.Double findMinMax(){
-	IMatrix m = new IMatrix(4, 4);
-	m = geoTransform.getMatrix();
-	IMatrix pt = new IMatrix(1, 4);
+        IMatrix m = new IMatrix(4, 4);
+        m = geoTransform.getMatrix();
+        IMatrix pt = new IMatrix(1, 4);
 
-	double xMin = ((this.vertices.get(0)).getCoords()).x;
-	double yMin = ((this.vertices.get(0)).getCoords()).y;
-	double xMax = ((this.vertices.get(0)).getCoords()).x;
-	double yMax = ((this.vertices.get(0)).getCoords()).y;
+        double xMin = ((this.vertices.get(0)).getCoords()).x;
+        double yMin = ((this.vertices.get(0)).getCoords()).y;
+        double xMax = ((this.vertices.get(0)).getCoords()).x;
+        double yMax = ((this.vertices.get(0)).getCoords()).y;
 
-	for(int i = 0;i < this.vertices.size();i++){
-	    pt.setElement(0, 0, ((this.vertices.get(i)).getCoords()).x);
-	    pt.setElement(0, 1, ((this.vertices.get(i)).getCoords()).y);
-	    pt.setElement(0, 2, ((this.vertices.get(i)).getCoords()).z);
-	    pt.setElement(0, 3, 1);
-	    pt.mul(m);
+        for(int i = 0;i < this.vertices.size();i++){
+            pt.setElement(0, 0, ((this.vertices.get(i)).getCoords()).x);
+            pt.setElement(0, 1, ((this.vertices.get(i)).getCoords()).y);
+            pt.setElement(0, 2, ((this.vertices.get(i)).getCoords()).z);
+            pt.setElement(0, 3, 1);
+            pt.mul(m);
 
-	    if(pt.getElement(0, 0) <= xMin)
-		xMin = pt.getElement(0, 0);
-	    if(pt.getElement(0, 1) <= yMin)
-		yMin = pt.getElement(0, 1);
-	    if(pt.getElement(0, 0) >= xMax)
-		xMax = pt.getElement(0, 0);
-	    if(pt.getElement(0, 1) >= yMax)
-		yMax = pt.getElement(0, 1);
-	}
+            if(pt.getElement(0, 0) <= xMin)
+                xMin = pt.getElement(0, 0);
+            if(pt.getElement(0, 1) <= yMin)
+                yMin = pt.getElement(0, 1);
+            if(pt.getElement(0, 0) >= xMax)
+                xMax = pt.getElement(0, 0);
+            if(pt.getElement(0, 1) >= yMax)
+                yMax = pt.getElement(0, 1);
+        }
 
-	yMin -= 0.05;
-	yMax += 0.05;
-	xMin -= 0.05;
-	xMax += 0.05;
+        yMin -= 0.05;
+        yMax += 0.05;
+        xMin -= 0.05;
+        xMax += 0.05;
 
-	Rectangle2D.Double limits = new Rectangle2D.Double(xMin, yMin, xMax, yMax);
-	return limits;
+        Rectangle2D.Double limits = new Rectangle2D.Double(xMin, yMin, xMax, yMax);
+        return limits;
     }
 
     public HalfEdgeDataStructure getModelFemMesh(){
-	return modelFemMesh;
+        return modelFemMesh;
     }
 
     public void setModelFemMesh(HalfEdgeDataStructure modelFemMesh){
-	this.modelFemMesh = modelFemMesh;
+        this.modelFemMesh = modelFemMesh;
     }
 
     public HalfEdgeDataStructure getModelGaussMesh(){
-	return modelDegenerationMesh;
+        return modelDegenerationMesh;
     }
 
     public void setModelGaussMesh(HalfEdgeDataStructure modelGaussMesh){
-	this.modelDegenerationMesh = modelGaussMesh;
+        this.modelDegenerationMesh = modelGaussMesh;
     }
 
     private synchronized void drawGlobalAxis(Graphics2D g){
-	Draw draw;
-	// Drawing the global axis
-	g.setStroke(new BasicStroke((float)1.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-	if(this.view.getViewState().bgcolor.getRed() == 0 && this.view.getViewState().bgcolor.getGreen() == 0 && this.view.getViewState().bgcolor.getBlue() == 0 || this.view.getViewState().bgcolor == Color.BLACK || this.view.getViewState().bgcolor == Color.black){
-	    g.setColor(Color.lightGray);
-	}else{
-	    g.setColor(Color.BLACK);
-	}
-	draw = new AxisDrawGlobal();
-	draw.setAngle(0);
-	((AxisDrawGlobal)draw).setLabel1("X");
-	((AxisDrawGlobal)draw).setLabel2("Y");
-	((AxisDrawGlobal)draw).setLabel3("Z");
+        Draw draw;
+        // Drawing the global axis
+        g.setStroke(new BasicStroke((float)1.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+        if(this.view.getViewState().bgcolor.getRed() == 0 && this.view.getViewState().bgcolor.getGreen() == 0 && this.view.getViewState().bgcolor.getBlue() == 0 || this.view.getViewState().bgcolor == Color.BLACK || this.view.getViewState().bgcolor == Color.black){
+            g.setColor(Color.lightGray);
+        }else{
+            g.setColor(Color.BLACK);
+        }
+        draw = new AxisDrawGlobal();
+        draw.setAngle(0);
+        ((AxisDrawGlobal)draw).setLabel1("X");
+        ((AxisDrawGlobal)draw).setLabel2("Y");
+        ((AxisDrawGlobal)draw).setLabel3("Z");
 
-	draw.setLocation(new Point(25, ((PostpView)this.view).getDrawingArea().getHeight() - 25));
-	draw.draw(g);
+        draw.setLocation(new Point(25, ((PostpView)this.view).getDrawingArea().getHeight() - 25));
+        draw.draw(g);
     }
 
     private synchronized void drawLocalAxis(Graphics2D g){
@@ -865,112 +865,112 @@ public class PostpController extends Controller{
 
     @Override
     public Vertex getBarycenter(){
-	return barycenter;
+        return barycenter;
     }
 
     @Override
     public Vertex computeBarycenter(){
-	this.barycenter = ComputationalGeometry.barycentre(this.vertices);
-	return this.barycenter;
+        this.barycenter = ComputationalGeometry.barycentre(this.vertices);
+        return this.barycenter;
     }
 
     @Override
     public void setBarycenter(Vertex baricenter){
-	this.barycenter = baricenter;
+        this.barycenter = baricenter;
     }
 
     public InternalInterfacePostp getIntFrame(){
-	return intFrame;
+        return intFrame;
     }
 
     public void setIntFrame(InternalInterfacePostp intFrame){
-	this.intFrame = intFrame;
+        this.intFrame = intFrame;
     }
 
     @Override
     public void clearComposers(){
-	this.composers.clear();
+        this.composers.clear();
     }
 
     @Override
     public void addComposer(Composable c){
-	this.composers.add(c);
+        this.composers.add(c);
     }
 
     @Override
     public void removeComposer(String label){
-	Iterator<Composable> it = this.composers.iterator();
-	while(it.hasNext()){
-	    Composable c = it.next();
-	    if(c.getLabel().trim().equals(label)){
-		this.composers.remove(c);
-		break;
-	    }
-	}
+        Iterator<Composable> it = this.composers.iterator();
+        while(it.hasNext()){
+            Composable c = it.next();
+            if(c.getLabel().trim().equals(label)){
+                this.composers.remove(c);
+                break;
+            }
+        }
     }
 
     public LinkedList<Double> getResLimits(){
-	return resLimits;
+        return resLimits;
     }
 
     public void setResLimits(LinkedList<Double> resLimits){
-	this.resLimits = resLimits;
+        this.resLimits = resLimits;
     }
 
     public RestraintsComposer getRestraintsComposer(){
-	return restraintsComposer;
+        return restraintsComposer;
     }
 
     public void setRestraintsComposer(RestraintsComposer restraintsComposer){
-	this.restraintsComposer = restraintsComposer;
+        this.restraintsComposer = restraintsComposer;
     }
 
     public ContoursNodalResultsComposer getContoursNodalResultsComposer(){
-	return contoursNodalResultsComposer;
+        return contoursNodalResultsComposer;
     }
 
     public void setContoursNodalResultsComposer(ContoursNodalResultsComposer contoursNodalResultsComposer){
-	this.contoursNodalResultsComposer = contoursNodalResultsComposer;
+        this.contoursNodalResultsComposer = contoursNodalResultsComposer;
     }
 
     public NodalLoadsComposer getNodalLoadsComposer(){
-	return nodalLoadsComposer;
+        return nodalLoadsComposer;
     }
 
     public void setNodalLoadsComposer(NodalLoadsComposer nodalLoadsComposer){
-	this.nodalLoadsComposer = nodalLoadsComposer;
+        this.nodalLoadsComposer = nodalLoadsComposer;
     }
 
     public VerticesComposer getVerticesComposer(){
-	return verticesComposer;
+        return verticesComposer;
     }
 
     public void setVerticesComposer(VerticesComposer verticesComposer){
-	this.verticesComposer = verticesComposer;
+        this.verticesComposer = verticesComposer;
     }
 
     public ModalAnalysisComposer getModalAnalysisComposer(){
-	return modalAnalysisComposer;
+        return modalAnalysisComposer;
     }
 
     public void setModalAnalysisComposer(ModalAnalysisComposer modalAnalysisComposer){
-	this.modalAnalysisComposer = modalAnalysisComposer;
+        this.modalAnalysisComposer = modalAnalysisComposer;
     }
 
     public FacesComposer getFacesComposer(){
-	return facesComposer;
+        return facesComposer;
     }
 
     public void setFacesComposer(FacesComposer facesComposer){
-	this.facesComposer = facesComposer;
+        this.facesComposer = facesComposer;
     }
 
     public EdgesComposer getEdgesComposer(){
-	return edgesComposer;
+        return edgesComposer;
     }
 
     public void setEdgesComposer(EdgesComposer edgesComposer){
-	this.edgesComposer = edgesComposer;
+        this.edgesComposer = edgesComposer;
     }
 
     public DegenerationComposer getDegenerationComposer() {
