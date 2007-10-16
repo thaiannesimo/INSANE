@@ -19,8 +19,13 @@ import br.ufmg.dees.insane.util.numericalIntegration.IntegrationPoint;
  * @author Samuel Penna & Roque Pitangueira
  * @since September 2007
  */
-public abstract class QuadrilateralC0 extends ShapeC0 {
+public abstract class NCSQuadrilateral implements NaturalCoordsShape {
 
+	@Override
+	public IMatrix getSecondDerivedShapeFunction(double[] g, IMatrix cN) {
+		return null;
+	}
+	
 	@Override
 	public IMatrix getIntegrationPointsNaturalCoords(){
 
@@ -71,7 +76,7 @@ public abstract class QuadrilateralC0 extends ShapeC0 {
 	@Override
 	public ArrayList<ElementLine> getLines(ArrayList<ElementNode> incidence) {
 		ArrayList<ElementLine> lines = new ArrayList<ElementLine>(4);
-		Shape lineShape = this.getLineShape();
+		NaturalCoordsShape lineShape = this.getLineShape();
 		IVector weigts = lineShape.getIntegrationPointsWeights();
 		ArrayList<Double> integrationCoords = lineShape.getIntegrationPointsNaturalCoords().getRow(0);
 		int numberOfGaussPoints = integrationCoords.size();

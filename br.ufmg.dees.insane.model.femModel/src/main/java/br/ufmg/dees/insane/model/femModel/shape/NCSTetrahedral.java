@@ -13,8 +13,12 @@ import br.ufmg.dees.insane.util.numericalIntegration.IntegrationPoint;
  * @author Samuel Penna & Roque Pitangueira
  * @since September 2007
  */
-public abstract class TetrahedralC0 extends ShapeC0 {
-
+public abstract class NCSTetrahedral implements NaturalCoordsShape {
+	
+	@Override
+	public IMatrix getSecondDerivedShapeFunction(double[] g, IMatrix cN) {
+		return null;
+	}
 	@Override
 	public IMatrix getIntegrationPointsNaturalCoords(){
 

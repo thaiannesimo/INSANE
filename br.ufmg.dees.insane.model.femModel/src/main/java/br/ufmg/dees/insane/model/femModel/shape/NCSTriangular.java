@@ -11,6 +11,7 @@ import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.ElementVolume;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
+import br.ufmg.dees.insane.util.numericalIntegration.AreaGaussPoint;
 import br.ufmg.dees.insane.util.numericalIntegration.GaussPoint;
 import br.ufmg.dees.insane.util.numericalIntegration.IntegrationPoint;
 
@@ -19,12 +20,17 @@ import br.ufmg.dees.insane.util.numericalIntegration.IntegrationPoint;
  * @author Samuel Penna & Roque Pitangueira
  * @since September 2007
  */
-public abstract class TriangularC0 extends ShapeC0 {
+public abstract class NCSTriangular implements NaturalCoordsShape {
 
+	@Override
+	public IMatrix getSecondDerivedShapeFunction(double[] g, IMatrix cN) {
+		return null;
+	}
+	
 	@Override
 	public IMatrix getIntegrationPointsNaturalCoords(){
 
-		IntegrationPoint ip = new GaussPoint();
+		IntegrationPoint ip = new AreaGaussPoint();
 		IMatrix ipMatrix = new IMatrix(2,this.getIntegrationOrder());
 		for(int m = 0; m < (this.getIntegrationOrder()); m++)
 		{
@@ -60,7 +66,7 @@ public abstract class TriangularC0 extends ShapeC0 {
 	@Override
 	public ArrayList<ElementLine> getLines(ArrayList<ElementNode> incidence) {
 		ArrayList<ElementLine> lines = new ArrayList<ElementLine>(3);
-		Shape lineShape = this.getLineShape();
+		NaturalCoordsShape lineShape = this.getLineShape();
 		IVector weigts = lineShape.getIntegrationPointsWeights();
 		ArrayList<Double> integrationCoords = lineShape.getIntegrationPointsNaturalCoords().getRow(0);
 		int numberOfGaussPoints = integrationCoords.size();

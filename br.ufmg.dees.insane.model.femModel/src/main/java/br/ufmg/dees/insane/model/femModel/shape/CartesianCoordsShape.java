@@ -37,7 +37,7 @@ import br.ufmg.dees.insane.util.IVector;
  * @since September 2003, last modified August 2007
  */
 
-public interface ShapeCart extends Shape {
+public interface CartesianCoordsShape extends Shape {
 
 	/** 
 	 * Returns the IVector containing the values of shape function evalueted in provided points.

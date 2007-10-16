@@ -37,7 +37,7 @@ import br.ufmg.dees.insane.util.IVector;
  * @author Flavio Fonseca, Roque Pitangueira
  * @since September 2003, last modified August 2007
  */
-public abstract class Shape1DCart implements ShapeCart, Serializable {
+public abstract class CCSUnidimensional implements CartesianCoordsShape, Serializable {
 
 	/**
 	 * Returns the lenght of an 1D element
