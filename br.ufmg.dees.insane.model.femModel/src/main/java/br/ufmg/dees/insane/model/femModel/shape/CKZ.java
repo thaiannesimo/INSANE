@@ -25,6 +25,7 @@
  */
 package br.ufmg.dees.insane.model.femModel.shape;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.model.femModel.node.ElementArea;
@@ -42,7 +43,7 @@ import br.ufmg.dees.insane.util.IVector;
  * @author Samir Silva
  * @since 18/08/2006
  */
-public class CKZ extends NCSTriangular {
+public class CKZ extends NCSTriangular implements Serializable  {
 
 	private static final long serialVersionUID = 1L;
 

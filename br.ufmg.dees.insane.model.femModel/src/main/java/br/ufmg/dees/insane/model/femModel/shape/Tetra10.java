@@ -25,6 +25,7 @@
  */
 package br.ufmg.dees.insane.model.femModel.shape;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.model.femModel.node.ElementArea;
@@ -40,7 +41,7 @@ import br.ufmg.dees.insane.util.IVector;
  * @author Marcelo Lucas, Samuel Penna, Roque Pitangueira
  * @since November 2004, last modified September 2007
  */
-public class Tetra10 extends NCSTetrahedral {
+public class Tetra10 extends NCSTetrahedral implements Serializable{
 	
 	private static final long serialVersionUID = 1L;
 

@@ -3,6 +3,8 @@
  */
 package br.ufmg.dees.insane.model.femModel.shape;
 
+import java.io.Serializable;
+
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
 import br.ufmg.dees.insane.util.numericalIntegration.GaussPoint;
@@ -13,7 +15,7 @@ import br.ufmg.dees.insane.util.numericalIntegration.IntegrationPoint;
  * @author Samuel Penna & Roque Pitangueira
  * @since September 2007
  */
-public abstract class NCSTetrahedral implements NaturalCoordsShape {
+public abstract class NCSTetrahedral implements NaturalCoordsShape, Serializable  {
 	
 	@Override
 	public IMatrix getSecondDerivedShapeFunction(double[] g, IMatrix cN) {

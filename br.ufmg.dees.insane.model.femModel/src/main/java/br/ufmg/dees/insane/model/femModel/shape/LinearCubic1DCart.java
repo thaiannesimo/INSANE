@@ -25,6 +25,8 @@
  */
 package br.ufmg.dees.insane.model.femModel.shape;
 
+import java.io.Serializable;
+
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.IVector;
@@ -37,7 +39,7 @@ import br.ufmg.dees.insane.util.IVector;
  * @see model.discrete.element.FrameElement
  */
 
-public class LinearCubic1DCart extends CCSUnidimensional {
+public class LinearCubic1DCart extends CCSUnidimensional implements Serializable  {
 
 	private static final long serialVersionUID = 1L;
 

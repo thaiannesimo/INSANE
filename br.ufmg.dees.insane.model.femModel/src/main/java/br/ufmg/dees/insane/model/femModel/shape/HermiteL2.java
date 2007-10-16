@@ -25,6 +25,7 @@
  */
 package br.ufmg.dees.insane.model.femModel.shape;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.model.femModel.node.ElementArea;
@@ -39,7 +40,7 @@ import br.ufmg.dees.insane.util.IVector;
  * @author Marcos Fonseca, Roque Pitangueira
  * @since 15/12/2005
  */
-public class HermiteL2 extends NCSUnidimensional {
+public class HermiteL2 extends NCSUnidimensional implements Serializable  {
 
 	private static final long serialVersionUID = 1L;
 

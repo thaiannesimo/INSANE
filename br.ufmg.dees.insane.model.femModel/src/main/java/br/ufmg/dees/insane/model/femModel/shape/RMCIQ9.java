@@ -25,6 +25,8 @@
 */
 package br.ufmg.dees.insane.model.femModel.shape;
 
+import java.io.Serializable;
+
 import br.ufmg.dees.insane.util.IMatrix;
 
 
@@ -34,7 +36,7 @@ import br.ufmg.dees.insane.util.IMatrix;
 * @since 06/11/06
 */
 
-public class RMCIQ9 extends Q9 implements Colocation {
+public class RMCIQ9 extends Q9 implements Colocation, Serializable {
 	
 	private static final long serialVersionUID = 1L;
 

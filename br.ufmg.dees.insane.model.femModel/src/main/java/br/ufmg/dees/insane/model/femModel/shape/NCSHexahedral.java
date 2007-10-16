@@ -3,6 +3,7 @@
  */
 package br.ufmg.dees.insane.model.femModel.shape;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.model.femModel.node.ElementArea;
@@ -19,7 +20,7 @@ import br.ufmg.dees.insane.util.numericalIntegration.IntegrationPoint;
  * @author Samuel Penna & Roque Pitangueira
  * @since September 2007
  */
-public abstract class NCSHexahedral implements NaturalCoordsShape {
+public abstract class NCSHexahedral implements NaturalCoordsShape, Serializable  {
 	
 	@Override
 	public IMatrix getSecondDerivedShapeFunction(double[] g, IMatrix cN) {

@@ -3,6 +3,7 @@
  */
 package br.ufmg.dees.insane.model.femModel.shape;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.model.femModel.node.ElementArea;
@@ -21,7 +22,7 @@ import br.ufmg.dees.insane.util.numericalIntegration.IntegrationPoint;
  * @since September 2007
  *
  */
-public abstract class NCSUnidimensional implements NaturalCoordsShape {
+public abstract class NCSUnidimensional implements NaturalCoordsShape, Serializable  {
 	
 	@Override
 	public IMatrix getSecondDerivedShapeFunction(double[] g, IMatrix cN) {

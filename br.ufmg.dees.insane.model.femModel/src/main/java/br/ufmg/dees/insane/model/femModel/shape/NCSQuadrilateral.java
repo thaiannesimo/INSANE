@@ -3,6 +3,7 @@
  */
 package br.ufmg.dees.insane.model.femModel.shape;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.model.femModel.node.ElementArea;
@@ -19,7 +20,7 @@ import br.ufmg.dees.insane.util.numericalIntegration.IntegrationPoint;
  * @author Samuel Penna & Roque Pitangueira
  * @since September 2007
  */
-public abstract class NCSQuadrilateral implements NaturalCoordsShape {
+public abstract class NCSQuadrilateral implements NaturalCoordsShape, Serializable{
 
 	@Override
 	public IMatrix getSecondDerivedShapeFunction(double[] g, IMatrix cN) {
@@ -97,7 +98,7 @@ public abstract class NCSQuadrilateral implements NaturalCoordsShape {
 
 		IMatrix coords1 = new IMatrix(3,numberOfGaussPoints);
 		for (int k = 0; k < numberOfGaussPoints; k++) {
-			coords1.setElement(0, k, (double)integrationCoords.get(k));
+			coords1.setElement(0, k, integrationCoords.get(k));
 			coords1.setElement(1, k, -1.0);
 			coords1.setElement(2, k, 0.0);
 		}
@@ -106,14 +107,14 @@ public abstract class NCSQuadrilateral implements NaturalCoordsShape {
 		IMatrix coords2 = new IMatrix(3,numberOfGaussPoints);
 		for (int k = 0; k < numberOfGaussPoints; k++) {
 			coords2.setElement(0, k, 1.0);
-			coords2.setElement(1, k, (double)integrationCoords.get(k));
+			coords2.setElement(1, k, integrationCoords.get(k));
 			coords2.setElement(2, k, 0.0);
 		}
 		lines.get(1).setIntegrationPoints(coords2);
 
 		IMatrix coords3 = new IMatrix(3,numberOfGaussPoints);
 		for (int k = 0; k < numberOfGaussPoints; k++) {
-			coords3.setElement(0, k, (double)integrationCoords.get(k));
+			coords3.setElement(0, k, integrationCoords.get(k));
 			coords3.setElement(1, k, 1.0);
 			coords3.setElement(2, k, 0.0);
 		}
@@ -122,7 +123,7 @@ public abstract class NCSQuadrilateral implements NaturalCoordsShape {
 		IMatrix coords4 = new IMatrix(3,numberOfGaussPoints);
 		for (int k = 0; k < numberOfGaussPoints; k++) {
 			coords4.setElement(0, k, -1.0);
-			coords4.setElement(1, k, (double)integrationCoords.get(k));
+			coords4.setElement(1, k, integrationCoords.get(k));
 			coords4.setElement(2, k, 0.0);
 		}
 		lines.get(3).setIntegrationPoints(coords4);

@@ -25,6 +25,8 @@
  */
 package br.ufmg.dees.insane.model.femModel.shape;
 
+import java.io.Serializable;
+
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
 
@@ -33,7 +35,7 @@ import br.ufmg.dees.insane.util.IVector;
  * @author Marcelo Lucas, Samuel Penna, Roque Pitangueira
  * @since Jully 2004, last modified September 2007
  */
-public class L3 extends NCSUnidimensional {
+public class L3 extends NCSUnidimensional implements Serializable  {
 	
 	private static final long serialVersionUID = 1L;
 

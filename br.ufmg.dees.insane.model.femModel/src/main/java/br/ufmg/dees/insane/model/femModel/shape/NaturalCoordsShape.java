@@ -42,7 +42,7 @@ import br.ufmg.dees.insane.util.IVector;
  * @since September 2003, last modified August 2007
  */
 
-public interface NaturalCoordsShape extends Shape {
+public interface NaturalCoordsShape extends Shape{
 
 	/** 
 	 * Returns the natural coordinates of the points to exact integration of this shape function times itself.

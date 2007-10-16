@@ -25,6 +25,8 @@
  */
 package br.ufmg.dees.insane.model.femModel.shape;
 
+import java.io.Serializable;
+
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
 
@@ -34,7 +36,7 @@ import br.ufmg.dees.insane.util.IVector;
  * @author Marcelo Lucas, Samuel Penna, Roque Pitangueira
  * @since May 2004,  last modified September 2007
  */
-public class Q8 extends NCSQuadrilateral {
+public class Q8 extends NCSQuadrilateral implements Serializable {
 	
 	private static final long serialVersionUID = 1L;
 

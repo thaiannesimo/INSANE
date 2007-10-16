@@ -25,6 +25,7 @@
  */
 package br.ufmg.dees.insane.model.femModel.shape;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.model.femModel.node.ElementArea;
@@ -43,7 +44,7 @@ import br.ufmg.dees.insane.util.IVector;
  * @author Samir Silva
  * @since 01/06/2006
  */
-public class MZC extends NCSQuadrilateral {
+public class MZC extends NCSQuadrilateral implements Serializable  {
 
 	private static final long serialVersionUID = 1L;
 
