@@ -27,7 +27,7 @@ package br.ufmg.dees.insane.model.femModel.load;
 
 import java.util.ListIterator;
 
-import br.ufmg.dees.insane.model.femModel.shape.Shape;
+import br.ufmg.dees.insane.model.femModel.shape.NaturalCoordsShape;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
 
@@ -42,7 +42,7 @@ public class ParametricAxisymmetricAreaEquivalentNodalValue extends ParametricAr
 	 * The constructor
 	 * @param shape The shape function associated with the State Variable
 	 */
-	public ParametricAxisymmetricAreaEquivalentNodalValue(Shape shape) {
+	public ParametricAxisymmetricAreaEquivalentNodalValue(NaturalCoordsShape shape) {
 		super(shape);
 	}
 

@@ -40,7 +40,7 @@ import br.ufmg.dees.insane.model.femModel.element.FrameElement;
 import br.ufmg.dees.insane.model.femModel.load.ElementLoad;
 import br.ufmg.dees.insane.model.femModel.load.PointLoad;
 import br.ufmg.dees.insane.model.femModel.node.Node;
-import br.ufmg.dees.insane.model.femModel.shape.Shape1DCart;
+import br.ufmg.dees.insane.model.femModel.shape.CCSUnidimensional;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.IVector;
@@ -180,7 +180,7 @@ public class Frame extends SolidMech {
 		int ndf = elm.getAnalysisModel().getDOFLabels(1).get(0).getSize()*2;
 		int ndfByNode = elm.getAnalysisModel().getDOFLabels(1).get(0).getSize();
 		FrameElmAnalysis anl = (FrameElmAnalysis)elm.getAnalysisModel();
-		Shape1DCart shp = (Shape1DCart)elm.getShape();
+		CCSUnidimensional shp = (CCSUnidimensional)elm.getShape();
 
 		//Cartesian coordinates matrix
 		IPoint3d point1 = ((Node)elm.getIncidence().get(0)).getPoint();

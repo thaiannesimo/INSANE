@@ -34,7 +34,7 @@ import br.ufmg.dees.insane.util.IVector;
  * @author Marcelo Lucas, Samuel Penna, Roque Pitangueira
  * @since June 2004, last modified September 2007
  */
-public class T10 extends TriangularC0 {
+public class T10 extends NCSTriangular {
 	private static final long serialVersionUID = 1L;
 
 	@Override
@@ -162,17 +162,17 @@ public class T10 extends TriangularC0 {
 	}
 
 	@Override
-	public Shape getLineShape() {
+	public NaturalCoordsShape getLineShape() {
 		return new L4();
 	}
 
 	@Override
-	public Shape getAreaShape() {
+	public NaturalCoordsShape getAreaShape() {
 		return new T10();
 	}
 
 	@Override
-	public Shape getVolumeShape() {
+	public NaturalCoordsShape getVolumeShape() {
 		return new T10();
 	}
 

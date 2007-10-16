@@ -25,12 +25,6 @@
  */
 package br.ufmg.dees.insane.model.femModel.shape;
 
-import java.util.ArrayList;
-
-import br.ufmg.dees.insane.model.femModel.node.ElementArea;
-import br.ufmg.dees.insane.model.femModel.node.ElementLine;
-import br.ufmg.dees.insane.model.femModel.node.ElementNode;
-import br.ufmg.dees.insane.model.femModel.node.ElementVolume;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.IVector;
@@ -43,7 +37,7 @@ import br.ufmg.dees.insane.util.IVector;
  * @see model.discrete.element.FrameElement
  */
 
-public class LinearCubic1DCart extends Shape1DCart {
+public class LinearCubic1DCart extends CCSUnidimensional {
 
 	private static final long serialVersionUID = 1L;
 
@@ -177,58 +171,13 @@ public class LinearCubic1DCart extends Shape1DCart {
 	}
 
 	@Override
-	public String getType() {
-		return "LinearCubic1DCart";
-	}
-
-	@Override
-	public Shape getLineShape() {
-		return new L2();
-	}
-
-	@Override
-	public Shape getAreaShape() {
-		return new L2();
-	}
-
-	@Override
-	public Shape getVolumeShape() {
-		return new L2();
-	}
-
-	@Override
-	public ArrayList<ElementArea> getAreas(ArrayList<ElementNode> incidence) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
-	public IMatrix getIntegrationPointsNaturalCoords() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
-	public IVector getIntegrationPointsWeights() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
-	public ArrayList<ElementLine> getLines(ArrayList<ElementNode> incidence) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
-	public ArrayList<ElementVolume> getVolumes(ArrayList<ElementNode> incidence) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
 	public int getNumberOfNodes() {
 		return 2;
+	}
+
+	@Override
+	public String getType() {
+		return "LinearCubic1DCart";
 	}
 	
 }

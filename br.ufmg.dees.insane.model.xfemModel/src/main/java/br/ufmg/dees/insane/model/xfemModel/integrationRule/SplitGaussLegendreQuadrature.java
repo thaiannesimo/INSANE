@@ -8,7 +8,7 @@ import java.util.List;
 import java.util.ListIterator;
 
 import br.ufmg.dees.insane.model.femModel.shape.L2;
-import br.ufmg.dees.insane.model.femModel.shape.ShapeC0;
+import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.model.femModel.shape.T3;
 import br.ufmg.dees.insane.model.xfemModel.enrichmentItem.CrackTip;
 import br.ufmg.dees.insane.model.xfemModel.enrichmentItem.EnrichmentItem;
@@ -95,7 +95,7 @@ public class SplitGaussLegendreQuadrature extends IntegrationRule {
 		// initialization ...
 		List<IPoint3d> integrationPointVector = new ArrayList<IPoint3d>();
 		List<Double> weightArray = new ArrayList<Double>();
-		ShapeC0 FEInterpol = new L2();
+		Shape FEInterpol = new L2();
 		
 		
 		// ********************************************************************************
@@ -190,7 +190,7 @@ public class SplitGaussLegendreQuadrature extends IntegrationRule {
 		// initialization ...
 		List<IPoint3d> integrationPointVector = new ArrayList<IPoint3d>();
 		List<Double> weightArray = new ArrayList<Double>();
-		ShapeC0 FEInterpol = new T3();
+		Shape FEInterpol = new T3();
 		
 		
 		// ********************************************************************************

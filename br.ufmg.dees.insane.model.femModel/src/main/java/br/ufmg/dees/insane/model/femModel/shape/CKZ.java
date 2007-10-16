@@ -42,7 +42,7 @@ import br.ufmg.dees.insane.util.IVector;
  * @author Samir Silva
  * @since 18/08/2006
  */
-public class CKZ extends ShapeC1 {
+public class CKZ extends NCSTriangular {
 
 	private static final long serialVersionUID = 1L;
 
@@ -224,17 +224,17 @@ public class CKZ extends ShapeC1 {
 	}
 
 	@Override
-	public Shape getLineShape() {
+	public NaturalCoordsShape getLineShape() {
 		return new L2();
 	}
 
 	@Override
-	public Shape getAreaShape() {
+	public NaturalCoordsShape getAreaShape() {
 		return new T3();
 	}
 
 	@Override
-	public Shape getVolumeShape() {
+	public NaturalCoordsShape getVolumeShape() {
 		return new T3();
 	}
 	

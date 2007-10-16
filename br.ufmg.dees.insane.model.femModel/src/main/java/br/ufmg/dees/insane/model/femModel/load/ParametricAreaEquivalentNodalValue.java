@@ -27,8 +27,7 @@ package br.ufmg.dees.insane.model.femModel.load;
 
 import java.util.ListIterator;
 
-import br.ufmg.dees.insane.model.femModel.shape.Shape;
-import br.ufmg.dees.insane.model.femModel.shape.ShapeC0;
+import br.ufmg.dees.insane.model.femModel.shape.NaturalCoordsShape;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.IVector;
@@ -44,8 +43,8 @@ public class ParametricAreaEquivalentNodalValue extends ParametricEquivalentNoda
 	 * The constructor
 	 * @param shape The shape function associated with the State Variable
 	 */
-	public ParametricAreaEquivalentNodalValue(Shape shape) {
-		this.geometricShape = (ShapeC0)shape.getAreaShape();
+	public ParametricAreaEquivalentNodalValue(NaturalCoordsShape shape) {
+		this.geometricShape = shape.getAreaShape();
 	}
 
 	@Override

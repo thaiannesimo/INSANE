@@ -27,7 +27,7 @@ package br.ufmg.dees.insane.model.femModel.load;
 
 import java.util.ListIterator;
 
-import br.ufmg.dees.insane.model.femModel.shape.ShapeC0;
+import br.ufmg.dees.insane.model.femModel.shape.NaturalCoordsShape;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
 
@@ -39,7 +39,7 @@ import br.ufmg.dees.insane.util.IVector;
  */
 public abstract class ParametricEquivalentNodalValue {
 
-	protected ShapeC0 geometricShape;
+	protected NaturalCoordsShape geometricShape;
 	protected ElementLoad elmLoad;
 
 	/**
@@ -103,14 +103,14 @@ public abstract class ParametricEquivalentNodalValue {
 	 * The method returns the shape function of this parametric equivalent node value.
 	 * @return The shape function of this parametric equivalent node value.
 	 */
-	public ShapeC0 getGeometricShape() {
+	public NaturalCoordsShape getGeometricShape() {
 		return geometricShape;
 	}
 
 	/**
 	 * @param shape The Geometry shape to set.
 	 */
-	public void setGeometricShape(ShapeC0 shape) {
+	public void setGeometricShape(NaturalCoordsShape shape) {
 		this.geometricShape = shape;
 	}
 

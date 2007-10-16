@@ -43,7 +43,7 @@ import br.ufmg.dees.insane.util.IVector;
  * @author Samir Silva
  * @since 01/06/2006
  */
-public class MZC extends ShapeC1 {
+public class MZC extends NCSQuadrilateral {
 
 	private static final long serialVersionUID = 1L;
 
@@ -248,17 +248,17 @@ public class MZC extends ShapeC1 {
 	}
 
 	@Override
-	public Shape getLineShape() {
+	public NaturalCoordsShape getLineShape() {
 		return new L2();
 	}
 
 	@Override
-	public Shape getAreaShape() {
+	public NaturalCoordsShape getAreaShape() {
 		return new Q4();
 	}
 
 	@Override
-	public Shape getVolumeShape() {
+	public NaturalCoordsShape getVolumeShape() {
 		return new Q4();
 	}
 	

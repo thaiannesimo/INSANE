@@ -27,8 +27,7 @@ package br.ufmg.dees.insane.model.femModel.load;
 
 import java.util.ListIterator;
 
-import br.ufmg.dees.insane.model.femModel.shape.Shape;
-import br.ufmg.dees.insane.model.femModel.shape.ShapeC0;
+import br.ufmg.dees.insane.model.femModel.shape.NaturalCoordsShape;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
 
@@ -40,8 +39,8 @@ import br.ufmg.dees.insane.util.IVector;
  */
 public class ParametricLineEquivalentNodalValue extends ParametricEquivalentNodalValue{
 
-	public ParametricLineEquivalentNodalValue(Shape shape) {
-		this.geometricShape = (ShapeC0)shape.getLineShape();
+	public ParametricLineEquivalentNodalValue(NaturalCoordsShape shape) {
+		this.geometricShape = shape.getLineShape();
 	}
 
 	@Override

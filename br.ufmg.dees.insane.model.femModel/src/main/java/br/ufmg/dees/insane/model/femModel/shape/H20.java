@@ -34,7 +34,7 @@ import br.ufmg.dees.insane.util.IVector;
  * @author Marcelo Lucas, Samuel Penna, Roque Pitangueira
  * @since September 2004, last modified September 2007
  */
-public class H20 extends HexahedralC0 {
+public class H20 extends NCSHexahedral {
 
 	private static final long serialVersionUID = 1L;
 
@@ -313,17 +313,17 @@ public class H20 extends HexahedralC0 {
 	}
 
 	@Override
-	public Shape getLineShape() {
+	public NaturalCoordsShape getLineShape() {
 		return new L3();
 	}
 
 	@Override
-	public Shape getAreaShape() {
+	public NaturalCoordsShape getAreaShape() {
 		return new Q8();
 	}
 
 	@Override
-	public Shape getVolumeShape() {
+	public NaturalCoordsShape getVolumeShape() {
 		return new H20();
 	}
 

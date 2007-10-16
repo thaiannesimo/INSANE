@@ -42,7 +42,7 @@ import br.ufmg.dees.insane.util.IVector;
  * @author Samir Silva
  * @since 08/11/2006
  */
-public class Cowper extends ShapeC1 {
+public class Cowper extends NCSTriangular {
 
 	private static final long serialVersionUID = 1L;
 
@@ -362,17 +362,17 @@ public class Cowper extends ShapeC1 {
 	}
 
 	@Override
-	public Shape getLineShape() {
+	public NaturalCoordsShape getLineShape() {
 		return new L2();
 	}
 
 	@Override
-	public Shape getAreaShape() {
+	public NaturalCoordsShape getAreaShape() {
 		return new T3();
 	}
 
 	@Override
-	public Shape getVolumeShape() {
+	public NaturalCoordsShape getVolumeShape() {
 		return new T3();
 	}
 	

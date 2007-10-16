@@ -30,7 +30,6 @@ import java.util.ListIterator;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
-import br.ufmg.dees.insane.model.femModel.shape.ShapeC0;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
 import br.ufmg.dees.insane.util.pointValues.PointValues;
@@ -182,7 +181,7 @@ public abstract class ParametricElement extends Element {
 	 */
 	private void initIntegrationOrder(){
 		if (integrationOrder[0] == 0) {
-			int[] defaultIO = ((ShapeC0)this.shape).getDerivedIntegrationOrder();
+			int[] defaultIO = this.shape.getDerivedIntegrationOrder();
 			for (int i=0; i<defaultIO.length; i++) {
 				integrationOrder[i] = defaultIO[i];
 			}

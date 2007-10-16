@@ -34,7 +34,7 @@ import br.ufmg.dees.insane.util.IVector;
  * @author Marcelo Lucas, Samuel Penna, Roque Pitangueira
  * @since June 2004,  last modified September 2007
  */
-public class Q4 extends QuadrilateralC0 {
+public class Q4 extends NCSQuadrilateral {
 	
 	private static final long serialVersionUID = 1L;
 
@@ -117,17 +117,17 @@ public class Q4 extends QuadrilateralC0 {
 	}
 
 	@Override
-	public Shape getLineShape() {
+	public NaturalCoordsShape getLineShape() {
 		return new L2();
 	}
 
 	@Override
-	public Shape getAreaShape() {
+	public NaturalCoordsShape getAreaShape() {
 		return new Q4();
 	}
 
 	@Override
-	public Shape getVolumeShape() {
+	public NaturalCoordsShape getVolumeShape() {
 		return new Q4();
 	}
 

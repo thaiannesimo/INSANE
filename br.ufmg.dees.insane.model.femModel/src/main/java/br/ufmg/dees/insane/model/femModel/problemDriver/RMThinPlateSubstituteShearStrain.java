@@ -33,7 +33,6 @@ import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femModel.shape.Colocation;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
-import br.ufmg.dees.insane.model.femModel.shape.ShapeC0;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
 
@@ -58,7 +57,7 @@ public class RMThinPlateSubstituteShearStrain extends Parametric {
 	    finalStiffnessMatrix.setZero();
 		ListIterator<Degeneration> gns = ((ParametricElement)e).getDegenerations().listIterator();
 	    AnalysisModel analysisModel = e.getAnalysisModel();
-	    ShapeC0 shape = (ShapeC0)e.getShape();    
+	    Shape shape = e.getShape();    
 	    IMatrix cartesianNodalCoordsMatrix = e.getCartesianNodalCoordsMatrix();
 	    IMatrix samplingPoints = ((Colocation)shape).samplingPoints();
 		IMatrix C = this.C(shape,samplingPoints,cartesianNodalCoordsMatrix);
@@ -90,7 +89,7 @@ public class RMThinPlateSubstituteShearStrain extends Parametric {
 		return(finalStiffnessMatrix);
 	}
 	
-	private IMatrix C(ShapeC0 shp, IMatrix sp, IMatrix cn){
+	private IMatrix C(Shape shp, IMatrix sp, IMatrix cn){
 		IMatrix c = new IMatrix(2*sp.getNumRow(),2*sp.getNumRow());
 		c.setZero();
 		IMatrix jacobian = new IMatrix(2,2);

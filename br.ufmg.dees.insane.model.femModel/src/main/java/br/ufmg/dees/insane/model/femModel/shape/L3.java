@@ -33,7 +33,7 @@ import br.ufmg.dees.insane.util.IVector;
  * @author Marcelo Lucas, Samuel Penna, Roque Pitangueira
  * @since Jully 2004, last modified September 2007
  */
-public class L3 extends LineC0 {
+public class L3 extends NCSUnidimensional {
 	
 	private static final long serialVersionUID = 1L;
 
@@ -91,17 +91,17 @@ public class L3 extends LineC0 {
 	}
 
 	@Override
-	public Shape getLineShape() {
+	public NaturalCoordsShape getLineShape() {
 		return new L3();
 	}
 
 	@Override
-	public Shape getAreaShape() {
+	public NaturalCoordsShape getAreaShape() {
 		return new L3();
 	}
 
 	@Override
-	public Shape getVolumeShape() {
+	public NaturalCoordsShape getVolumeShape() {
 		return new L3();
 	}
 

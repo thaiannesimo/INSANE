@@ -40,7 +40,7 @@ import br.ufmg.dees.insane.util.IVector;
  * @author Marcelo Lucas, Samuel Penna, Roque Pitangueira
  * @since August 2004, last modified September 2007
  */
-public class Tetra4 extends TetrahedralC0 {
+public class Tetra4 extends NCSTetrahedral {
 	
 	private static final long serialVersionUID = 1L;
 
@@ -134,17 +134,17 @@ public class Tetra4 extends TetrahedralC0 {
 	}
 
 	@Override
-	public Shape getLineShape() {
+	public NaturalCoordsShape getLineShape() {
 		return new L2();
 	}
 
 	@Override
-	public Shape getAreaShape() {
+	public NaturalCoordsShape getAreaShape() {
 		return new T3();
 	}
 
 	@Override
-	public Shape getVolumeShape() {
+	public NaturalCoordsShape getVolumeShape() {
 		return new Tetra4();
 	}
 
