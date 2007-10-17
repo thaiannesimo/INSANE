@@ -198,22 +198,46 @@ public class UiRichLearn_pt extends ListResourceBundle {
 		//Settings Dialog
 		{"uiComposersSettingsDialog", "Vista"},
 		{"uiGridSettingsDialog", "Grid"},
-		{"uiNodesSettingsDialog", "Nós"},
+		{"uiNodesSettingsDialog", "N\u00f3s"},
 		{"uiGaussSettingsDialog", "Gauss"},
 		{"uiPointsSettingsDialog", "Pontos"},
 		{"uiElementsSettingsDialog", "Elementos"},
-		{"uiEquationsSettingsDialog", "Equações"},
-		{"uiApplySettingsDialog", "Aplicar"},
-		{"uiSettingsDialog", "Diálogo de Configurações"},
+		{"uiEquationsSettingsDialog", "Equa\u00e7\u00f5es"},
 		
 		//Composers Settings Panel
-		{"uiNodesComposersSettings", "Ver Nós (Ligado)"},
+		{"uiNodesComposersSettings", "Ver N\u00f3s (Ligado)"},
 		{"uiGaussComposersSettings", "Ver Gauss (Ligado)"},
 		{"uiPointsComposersSettings", "Ver Pontos (Ligado)"},
 		{"uiElementsComposersSettings", "Ver Elementos (Ligado)"},
-		{"uiEquationsComposersSettings", "Ver Equações (Ligado)"},
-		{"uiRestraintsComposersSettings", "Ver Restrições (Ligado)"},
+		{"uiEquationsComposersSettings", "Ver Equa\u00e7\u00f5es (Ligado)"},
+		{"uiRestraintsComposersSettings", "Ver Restri\u00e7\u00f5es (Ligado)"},
 		
+		//Label Settings Panel
+		{"uilabelLabelSettings", "Nome"},
+		{"uiFontLabelSettings", "Fonte"},
+		{"uiSizeLabelSettings", "Tam."},
+		{"uiPlainLabelSettings", "Plano"},
+		{"uiBoldLabelSettings", "Negrito"},
+		{"uiItalicLabelSettings", "It\u00e1lico"},
+		{"uiLabelOnLabelSettings", "Nome Ligado"},
+		{"uiColorLabelSettings", "Cor"},
+		{"uiChooseLabelColorLabelSettings", "Escolha a Cor do Nome"},
+		
+		//Equations Settings Panel
+		{"uiRxColorEquationsSettings", "Escolha a Cor de Rx"},
+		{"uiRyColorEquationsSettings", "Escolha a Cor de Ry"},
+		{"uiRzColorEquationsSettings", "Escolha a Cor de Rz"},
+		{"uiMxColorEquationsSettings", "Escolha a Cor de Mx"},
+		{"uiMyColorEquationsSettings", "Escolha a Cor de My"},
+		{"uiMzColorEquationsSettings", "Escolha a Cor de Mz"},
+
+		//Axis XYZ Settings Panel
+		{"uiAxisXYZSettings", "Eixos XYZ"},
+		{"uiFeaturesAxisXYZSettings", "Atributos"},
+		{"uiVisibleAxisXYZSettings", "Visível"},
+		{"uiSizeAxisXYZSettings", "Tamanho"},
+		{"uiPositionAxisXYZSettings", "Posição"},
+		{"uiAtModelAxisXYZSettings", "No baricentro do modelo"},
 	};
 	
 }

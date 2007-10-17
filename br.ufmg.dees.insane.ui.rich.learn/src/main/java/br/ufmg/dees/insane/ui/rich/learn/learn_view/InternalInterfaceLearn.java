@@ -180,7 +180,6 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	
 	private Command settingsCmd = new SettingsCommand(this);
 	
-	
 // ****************************************************************************
 //  								Menus
 // ****************************************************************************	

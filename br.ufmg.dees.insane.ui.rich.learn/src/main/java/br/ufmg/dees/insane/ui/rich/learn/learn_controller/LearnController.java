@@ -90,6 +90,10 @@ public class LearnController extends Controller{
 		gaussComposer.setIsOn(false);
 		this.addComposer(gaussComposer);
 		
+		AxisComposer axisComposer = new AxisComposer(this.view, this.assembler);
+		axisComposer.setIsOn(true);
+		this.addComposer(axisComposer);
+		
 		EquationsComposer equationsComposer = new EquationsComposer(this.view,this.assembler);
 		equationsComposer.setIsOn(false);
 		this.addComposer(equationsComposer);

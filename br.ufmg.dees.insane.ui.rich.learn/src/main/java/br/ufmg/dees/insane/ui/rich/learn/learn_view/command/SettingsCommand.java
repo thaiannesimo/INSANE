@@ -29,6 +29,7 @@ import br.ufmg.dees.insane.commons.view.DegenerationSettingsPanel;
 import br.ufmg.dees.insane.commons.view.FaceSettingsPanel;
 import br.ufmg.dees.insane.commons.view.GridPanelSettings;
 import br.ufmg.dees.insane.commons.view.VertexSettingsPanel;
+import br.ufmg.dees.insane.ui.rich.learn.learn_view.AxisPanelSettings;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.ComposerPanelSettings;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.EquationPanelSettings;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.InternalInterfaceLearn;
@@ -49,6 +50,7 @@ public class SettingsCommand implements Command{
 		SettingsDialog dlg = new SettingsDialog(this.parent);
 		dlg.addSettingsPanel(new ComposerPanelSettings(parent));
 		dlg.addSettingsPanel(new GridPanelSettings(parent));
+		dlg.addSettingsPanel(new AxisPanelSettings(parent));
 		dlg.addSettingsPanel(new VertexSettingsPanel(parent, bundle.getString("uiNodesSettingsDialog")));
 		dlg.addSettingsPanel(new DegenerationSettingsPanel(parent, bundle.getString("uiGaussSettingsDialog")));
 		dlg.addSettingsPanel(new PointsSettingsPanel(parent,  bundle.getString("uiPointsSettingsDialog")));

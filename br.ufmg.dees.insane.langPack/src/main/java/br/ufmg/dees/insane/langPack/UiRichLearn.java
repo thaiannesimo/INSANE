@@ -232,6 +232,14 @@ public class UiRichLearn extends ListResourceBundle {
 		{"uiMyColorEquationsSettings", "Choose My Color"},
 		{"uiMzColorEquationsSettings", "Choose Mz Color"},
 		
+		//Axis XYZ Settings Panel
+		{"uiAxisXYZSettings", "Axis XYZ"},
+		{"uiFeaturesAxisXYZSettings", "Features"},
+		{"uiVisibleAxisXYZSettings", "Visible"},
+		{"uiSizeAxisXYZSettings", "Size"},
+		{"uiPositionAxisXYZSettings", "Position"},
+		{"uiAtModelAxisXYZSettings", "At model's baricenter"},
+		
 	};
 	
 }
