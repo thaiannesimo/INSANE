@@ -212,8 +212,10 @@ public class SmearedCrackingConstModel implements ConstitutiveModel {
 		A.mulTransposeLeft(Te,Dlocal);
 		IMatrix Dglobal = new IMatrix(A);
 		Dglobal.mul(A,Te);
-        //calculates the Vector Stress
-		return Dglobal.mul(eP);
+		 //calculates the Vector Stress
+		IVector T = new IVector(eP);
+		T.mul(eP, Dglobal);
+		return T;
 
 	}
 
