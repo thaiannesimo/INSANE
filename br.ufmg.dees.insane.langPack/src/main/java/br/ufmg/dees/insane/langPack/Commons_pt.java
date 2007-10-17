@@ -99,9 +99,50 @@ public class Commons_pt extends ListResourceBundle {
 //------------------------------------------------------------------------------					
 		
 		{"btnOk", "Aceitar"},
-		{"btnCancel", "Cancelar"},				
+		{"btnCancel", "Cancelar"},
+		{"btnApply", "Aplicar"},	
 			
-				
+//------------------------------------------------------------------------------
+//                        Settings Dialog
+//------------------------------------------------------------------------------	
+	
+		//Settings Dialod
+		{"uiSettingsDialog", "Di\u00e1logo de Configura\u00e7\u00f5es"},
+		
+		//Label Settings Panel
+		{"uilabelLabelSettings", "Nome"},
+		{"uiFontLabelSettings", "Fonte"},
+		{"uiSizeLabelSettings", "Tam."},
+		{"uiPlainLabelSettings", "Plano"},
+		{"uiBoldLabelSettings", "Negrito"},
+		{"uiItalicLabelSettings", "It\u00e1lico"},
+		{"uiLabelOnLabelSettings", "Nome Ligado"},
+		{"uiColorLabelSettings", "Cor"},
+		{"uiChooseLabelColorLabelSettings", "Escolha a Cor do Nome"},
+		
+		//Mark Settings Panel
+		{"uiMarkTypeSettings", "Tipo Marca"},
+		{"uiChooseMarkColorSettings", "Escolha a Cor da Marca"},
+		
+		//Mark Settings Panel
+		{"uiFillTypeFaceSettings", "Tipo Preench."},
+		{"uiIntensityFaceSettings", "Intens."},
+		{"uiColorFaceSettings", "Escolha a Cor da Face"},
+		
+		//Grid Settings Panel
+		{"uiGridSettings", "Gride"},
+		{"uiLimitsGridSettings", "Limites"},
+		{"uiXinitialGridSettings", "X inicial"},
+		{"uiYinitialGridSettings", "Y inicial"},
+		{"uiHeightGridSettings", "Altura"}, 
+		{"uiWidthGridSettings", "Largura"},
+		{"uiDimensionsGridSettings", "Dimensões"},
+		{"uiColorsGridSettings", "Cores"},
+		{"uiBackGroundGridSettings", "Fundo"},
+		{"uiBackGroundColorGridSettings", "Escolha a Cor do Fundo"},
+		{"uiGridColorGridSettings", "Escolha a Cor da Grade"},
+		
+		
 		// END OF LOCALIZED KEY/VALUE PAIRS
 	};
 }

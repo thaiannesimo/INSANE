@@ -1,9 +1,10 @@
-package PROVISORIO;
+package br.ufmg.dees.insane.commons.view;
 
 import java.awt.Font;
 import java.awt.Insets;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.DefaultComboBoxModel;
@@ -18,14 +19,14 @@ import javax.swing.JRadioButton;
 import javax.swing.JTextField;
 import javax.swing.LayoutStyle;
 
-import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.visualizable.FaceVisualizable;
 
-public class ElementPanelSettings extends JPanel{
+public class FaceSettingsPanel extends SettingsPanel{
 	
 	private static final long serialVersionUID = 1L;
 	
 	private FaceVisualizable faceVisualizable;
+	private ResourceBundle bundle;
 	
 	private JPanel labelPanel = new JPanel();
 	private JLabel fontLabel = new JLabel();
@@ -39,48 +40,50 @@ public class ElementPanelSettings extends JPanel{
 	private JLabel colorLabel = new JLabel();
 	private JButton colorButton = new JButton();
 
-	private JPanel elementPanel = new JPanel();
+	private JPanel facePanel = new JPanel();
 	private JLabel fillTypeLabel = new JLabel();
 	private JComboBox fillTypeComboBox = new JComboBox();
 	private JLabel intensityLabel = new JLabel();
 	private JTextField intensityTextField = new JTextField();
-	private JButton colorElementButton = new JButton();
-	private JLabel colorElementLabel = new JLabel();
+	private JButton colorFaceButton = new JButton();
+	private JLabel colorFaceLabel = new JLabel();
 
-	public ElementPanelSettings(InternalInterface parent){
+	public FaceSettingsPanel(InternalInterface parent, String label){
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.Commons", parent.getOwner().getLocale());
 		this.faceVisualizable = parent.getView().getViewState().getFaceVisualizable();
+		this.setLabel(label);
 		
 		mountLabelPanel();
-		mountElementPanel();
+		mountFacePanel();
 		GroupLayout layout = new GroupLayout(this);
 		this.setLayout(layout);
 		layout.setHorizontalGroup(
 				layout.createParallelGroup(GroupLayout.Alignment.LEADING)
 				.addComponent(labelPanel, GroupLayout.DEFAULT_SIZE, 338, Short.MAX_VALUE)
-				.addComponent(elementPanel, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+				.addComponent(facePanel, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
 		);
 		layout.setVerticalGroup(
 				layout.createParallelGroup(GroupLayout.Alignment.LEADING)
 				.addGroup(layout.createSequentialGroup()
 						.addComponent(labelPanel, GroupLayout.PREFERRED_SIZE, 135, GroupLayout.PREFERRED_SIZE)
 						.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)
-						.addComponent(elementPanel, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+						.addComponent(facePanel, GroupLayout.DEFAULT_SIZE, GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
 		);
 	}
 
 	private void mountLabelPanel(){
-		labelPanel.setBorder(BorderFactory.createTitledBorder("Label"));
+		labelPanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("uilabelLabelSettings")));
 		
-		fontLabel.setText("Font");
+		fontLabel.setText(bundle.getString("uiFontLabelSettings"));
 		fontComboBox.setModel(new DefaultComboBoxModel(new String[] { "Arial", "Monospaced", "SansSerif", "Time" }));
 		fontComboBox.setSelectedItem(faceVisualizable.getLabelFontType());
 		
-		sizeLabel.setText("Size");
+		sizeLabel.setText(bundle.getString("uiSizeLabelSettings"));
 		sizeComboBox.setEditable(true);
 		sizeComboBox.setModel(new DefaultComboBoxModel(new String[] { "2", "4", "6", "8", "10", "12", "14", "16", "18", "20", "22", "24" }));
 		sizeComboBox.setSelectedItem(faceVisualizable.getLabelSize()+"");
 		
-		plainRadioButton.setText("Plain");
+		plainRadioButton.setText(bundle.getString("uiPlainLabelSettings"));
 		plainRadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		plainRadioButton.setMargin(new java.awt.Insets(0, 0, 0, 0));
 		plainRadioButton.addActionListener(new ActionListener(){
@@ -93,7 +96,7 @@ public class ElementPanelSettings extends JPanel{
 			}
 		});
 		
-		boldRadioButton.setText("Bold");
+		boldRadioButton.setText(bundle.getString("uiBoldLabelSettings"));
 		boldRadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		boldRadioButton.setMargin(new Insets(0, 0, 0, 0));
 		boldRadioButton.addActionListener(new ActionListener(){
@@ -106,11 +109,11 @@ public class ElementPanelSettings extends JPanel{
 			}
 		});
 		
-		italicRadioButton.setText("Italic");
+		italicRadioButton.setText(bundle.getString("uiItalicLabelSettings"));
 		italicRadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		italicRadioButton.setMargin(new Insets(0, 0, 0, 0));
 
-		labelOnCheckBox.setText("Label On");
+		labelOnCheckBox.setText(bundle.getString("uiLabelOnLabelSettings"));
 		labelOnCheckBox.setSelected(faceVisualizable.isLabelOn());
 		labelOnCheckBox.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		labelOnCheckBox.setMargin(new Insets(0, 0, 0, 0));
@@ -136,12 +139,12 @@ public class ElementPanelSettings extends JPanel{
 			italicRadioButton.setSelected(true);
 		}
 		
-		colorLabel.setText("Color");
+		colorLabel.setText(bundle.getString("uiColorLabelSettings"));
 		colorButton.setText(" ");
 		colorButton.setBackground(faceVisualizable.getLabelColor());
 		colorButton.addActionListener(new ActionListener(){
 			public void actionPerformed(ActionEvent e){
-				colorButton.setBackground(JColorChooser.showDialog(null, "Choose Label Color", colorButton.getBackground()));
+				colorButton.setBackground(JColorChooser.showDialog(null, bundle.getString("uiChooseLabelColorLabelSettings"), colorButton.getBackground()));
 			}
 		});
 		
@@ -201,27 +204,27 @@ public class ElementPanelSettings extends JPanel{
 		);
 	}
 	
-	private void mountElementPanel(){
-		elementPanel.setBorder(BorderFactory.createTitledBorder("Nodes"));
+	private void mountFacePanel(){
+		facePanel.setBorder(BorderFactory.createTitledBorder(this.getLabel()));
 		
-		fillTypeLabel.setText("Fill Type");
+		fillTypeLabel.setText(bundle.getString("uiFillTypeFaceSettings"));
 		fillTypeComboBox.setModel(new DefaultComboBoxModel(new String[] { "NONE", "Transparent", "Opaque" }));
 		fillTypeComboBox.setSelectedItem(faceVisualizable.getFillType());
 		
-		intensityLabel.setText("Intensity");
-		colorElementLabel.setText("Color");
-		colorElementButton.setText(" ");
-		colorElementButton.setBackground(faceVisualizable.getColor());
-		colorElementButton.addActionListener(new ActionListener(){
+		intensityLabel.setText(bundle.getString("uiIntensityFaceSettings"));
+		colorFaceLabel.setText(bundle.getString("uiColorLabelSettings"));
+		colorFaceButton.setText(" ");
+		colorFaceButton.setBackground(faceVisualizable.getColor());
+		colorFaceButton.addActionListener(new ActionListener(){
 			public void actionPerformed(ActionEvent e){
-				colorElementButton.setBackground(JColorChooser.showDialog(null, "Choose Label Color", colorElementButton.getBackground()));
+				colorFaceButton.setBackground(JColorChooser.showDialog(null, bundle.getString("uiColorFaceSettings"), colorFaceButton.getBackground()));
 			}
 		});
 		
 		intensityTextField.setText("0.50");
 
-		GroupLayout elementPanelLayout = new GroupLayout(elementPanel);
-		elementPanel.setLayout(elementPanelLayout);
+		GroupLayout elementPanelLayout = new GroupLayout(facePanel);
+		facePanel.setLayout(elementPanelLayout);
 		elementPanelLayout.setHorizontalGroup(
 				elementPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING)
 				.addGroup(elementPanelLayout.createSequentialGroup()
@@ -231,12 +234,12 @@ public class ElementPanelSettings extends JPanel{
 						.addComponent(fillTypeComboBox, GroupLayout.PREFERRED_SIZE, 87, GroupLayout.PREFERRED_SIZE)
 						.addGap(32, 32, 32)
 						.addGroup(elementPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING)
-								.addComponent(colorElementLabel)
+								.addComponent(colorFaceLabel)
 								.addComponent(intensityLabel))
 								.addPreferredGap(LayoutStyle.ComponentPlacement.RELATED)
 								.addGroup(elementPanelLayout.createParallelGroup(GroupLayout.Alignment.TRAILING, false)
 										.addComponent(intensityTextField)
-										.addComponent(colorElementButton, GroupLayout.DEFAULT_SIZE, 73, Short.MAX_VALUE))
+										.addComponent(colorFaceButton, GroupLayout.DEFAULT_SIZE, 73, Short.MAX_VALUE))
 										.addContainerGap(30, Short.MAX_VALUE))
 		);
 		elementPanelLayout.setVerticalGroup(
@@ -250,8 +253,8 @@ public class ElementPanelSettings extends JPanel{
 								.addComponent(intensityTextField, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))
 								.addGap(14, 14, 14)
 								.addGroup(elementPanelLayout.createParallelGroup(GroupLayout.Alignment.BASELINE)
-										.addComponent(colorElementLabel)
-										.addComponent(colorElementButton))
+										.addComponent(colorFaceLabel)
+										.addComponent(colorFaceButton))
 										.addContainerGap(GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
 		);
 	}
@@ -293,7 +296,6 @@ public class ElementPanelSettings extends JPanel{
 		intensityTextField.setText(aux+"");
 		faceVisualizable.setIntensity(aux);
 		
-		faceVisualizable.setColor(colorElementButton.getBackground());
+		faceVisualizable.setColor(colorFaceButton.getBackground());
 	}
-
 }

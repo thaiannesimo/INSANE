@@ -1,9 +1,10 @@
-package PROVISORIO;
+package br.ufmg.dees.insane.ui.rich.learn.learn_view;
 
 import java.awt.Font;
 import java.awt.Insets;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.DefaultComboBoxModel;
@@ -18,13 +19,15 @@ import javax.swing.JRadioButton;
 import javax.swing.LayoutStyle;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.commons.view.SettingsPanel;
 import br.ufmg.dees.insane.commons.visualizable.NodalLoadVisualizable;
 
-public class EquationPanelSettings extends JPanel{
+public class EquationPanelSettings extends SettingsPanel{
 	
 	private static final long serialVersionUID = 1L;
 	
 	private NodalLoadVisualizable nodalLoadVisualizable;
+	private ResourceBundle bundle;
 	
 	private JPanel labelPanel = new JPanel();
 	private JLabel fontLabel = new JLabel();
@@ -54,6 +57,8 @@ public class EquationPanelSettings extends JPanel{
 	
 	public EquationPanelSettings(InternalInterface parent){
 		this.nodalLoadVisualizable = parent.getView().getViewState().getNodalLoadVisualizable();
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
+		this.setLabel(bundle.getString("uiEquationsSettingsDialog"));
 		
 		mountLabelPanel();
 		mountEquationPanel();
@@ -74,18 +79,18 @@ public class EquationPanelSettings extends JPanel{
 	}
 
 	private void mountLabelPanel(){
-		labelPanel.setBorder(BorderFactory.createTitledBorder("Label"));
+		labelPanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("uilabelLabelSettings")));
 		
-		fontLabel.setText("Font");
+		fontLabel.setText(bundle.getString("uiFontLabelSettings"));
 		fontComboBox.setModel(new DefaultComboBoxModel(new String[] { "Arial", "Monospaced", "SansSerif", "Time" }));
 		fontComboBox.setSelectedItem(nodalLoadVisualizable.getLabelFontType());
 		
-		sizeLabel.setText("Size");
+		sizeLabel.setText(bundle.getString("uiSizeLabelSettings"));
 		sizeComboBox.setEditable(true);
 		sizeComboBox.setModel(new DefaultComboBoxModel(new String[] { "2", "4", "6", "8", "10", "12", "14", "16", "18", "20", "22", "24" }));
 		sizeComboBox.setSelectedItem(nodalLoadVisualizable.getLabelSize()+"");
 		
-		plainRadioButton.setText("Plain");
+		plainRadioButton.setText(bundle.getString("uiPlainLabelSettings"));
 		plainRadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		plainRadioButton.setMargin(new java.awt.Insets(0, 0, 0, 0));
 		plainRadioButton.addActionListener(new ActionListener(){
@@ -98,7 +103,7 @@ public class EquationPanelSettings extends JPanel{
 			}
 		});
 		
-		boldRadioButton.setText("Bold");
+		boldRadioButton.setText(bundle.getString("uiBoldLabelSettings"));
 		boldRadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		boldRadioButton.setMargin(new Insets(0, 0, 0, 0));
 		boldRadioButton.addActionListener(new ActionListener(){
@@ -111,11 +116,11 @@ public class EquationPanelSettings extends JPanel{
 			}
 		});
 		
-		italicRadioButton.setText("Italic");
+		italicRadioButton.setText(bundle.getString("uiItalicLabelSettings"));
 		italicRadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		italicRadioButton.setMargin(new Insets(0, 0, 0, 0));
 
-		labelOnCheckBox.setText("Label On");
+		labelOnCheckBox.setText(bundle.getString("uiLabelOnLabelSettings"));
 		labelOnCheckBox.setSelected(nodalLoadVisualizable.isLabelOn());
 		labelOnCheckBox.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		labelOnCheckBox.setMargin(new Insets(0, 0, 0, 0));
@@ -141,12 +146,12 @@ public class EquationPanelSettings extends JPanel{
 			italicRadioButton.setSelected(true);
 		}
 		
-		colorLabel.setText("Color");
+		colorLabel.setText(bundle.getString("uiColorLabelSettings"));
 		colorButton.setText(" ");
 		colorButton.setBackground(nodalLoadVisualizable.getLabelColor());
 		colorButton.addActionListener(new ActionListener(){
 			public void actionPerformed(ActionEvent e){
-				colorButton.setBackground(JColorChooser.showDialog(null, "Choose Label Color", colorButton.getBackground()));
+				colorButton.setBackground(JColorChooser.showDialog(null, bundle.getString("uiChooseLabelColorLabelSettings"), colorButton.getBackground()));
 			}
 		});
 		
@@ -207,7 +212,7 @@ public class EquationPanelSettings extends JPanel{
 	}
 	
 	private void mountEquationPanel(){
-		equationPanel.setBorder(javax.swing.BorderFactory.createTitledBorder("Equations"));
+		equationPanel.setBorder(javax.swing.BorderFactory.createTitledBorder(bundle.getString("uiEquationsSettingsDialog")));
         rxLabel.setText("Rx");
 
         mxLabel.setText("Mx");
@@ -224,7 +229,7 @@ public class EquationPanelSettings extends JPanel{
         rxButton.setBackground(nodalLoadVisualizable.getColorRX());
         rxButton.addActionListener(new ActionListener(){
 			public void actionPerformed(ActionEvent e){
-				rxButton.setBackground(JColorChooser.showDialog(null, "Choose Label Color", rxButton.getBackground()));
+				rxButton.setBackground(JColorChooser.showDialog(null, bundle.getString("uiRxColorEquationsSettings"), rxButton.getBackground()));
 			}
 		});
         
@@ -232,7 +237,7 @@ public class EquationPanelSettings extends JPanel{
         ryButton.setBackground(nodalLoadVisualizable.getColorRY());
         ryButton.addActionListener(new ActionListener(){
 			public void actionPerformed(ActionEvent e){
-				ryButton.setBackground(JColorChooser.showDialog(null, "Choose Label Color", ryButton.getBackground()));
+				ryButton.setBackground(JColorChooser.showDialog(null, bundle.getString("uiRyColorEquationsSettings"), ryButton.getBackground()));
 			}
 		});
 		
@@ -240,7 +245,7 @@ public class EquationPanelSettings extends JPanel{
 		rzButton.setBackground(nodalLoadVisualizable.getColorRZ());
 		rzButton.addActionListener(new ActionListener(){
 			public void actionPerformed(ActionEvent e){
-				rzButton.setBackground(JColorChooser.showDialog(null, "Choose Label Color", rzButton.getBackground()));
+				rzButton.setBackground(JColorChooser.showDialog(null, bundle.getString("uiRzColorEquationsSettings"), rzButton.getBackground()));
 			}
 		});
 		
@@ -248,7 +253,7 @@ public class EquationPanelSettings extends JPanel{
         mxButton.setBackground(nodalLoadVisualizable.getColorMX());
         mxButton.addActionListener(new ActionListener(){
 			public void actionPerformed(ActionEvent e){
-				mxButton.setBackground(JColorChooser.showDialog(null, "Choose Label Color", mxButton.getBackground()));
+				mxButton.setBackground(JColorChooser.showDialog(null, bundle.getString("uiMxColorEquationsSettings"), mxButton.getBackground()));
 			}
 		});
 		
@@ -256,7 +261,7 @@ public class EquationPanelSettings extends JPanel{
         myButton.setBackground(nodalLoadVisualizable.getColorMY());
         myButton.addActionListener(new ActionListener(){
 			public void actionPerformed(ActionEvent e){
-				myButton.setBackground(JColorChooser.showDialog(null, "Choose Label Color", myButton.getBackground()));
+				myButton.setBackground(JColorChooser.showDialog(null, bundle.getString("uiMyColorEquationsSettings"), myButton.getBackground()));
 			}
 		});
 		
@@ -264,7 +269,7 @@ public class EquationPanelSettings extends JPanel{
         mzButton.setBackground(nodalLoadVisualizable.getColorMZ());
         mzButton.addActionListener(new ActionListener(){
 			public void actionPerformed(ActionEvent e){
-				mzButton.setBackground(JColorChooser.showDialog(null, "Choose Label Color", mzButton.getBackground()));
+				mzButton.setBackground(JColorChooser.showDialog(null, bundle.getString("uiMzColorEquationsSettings"), mzButton.getBackground()));
 			}
 		});
 		
@@ -367,5 +372,4 @@ public class EquationPanelSettings extends JPanel{
 		nodalLoadVisualizable.setColorMY(myButton.getBackground());
 		nodalLoadVisualizable.setColorMZ(mzButton.getBackground());
 	}
-
 }

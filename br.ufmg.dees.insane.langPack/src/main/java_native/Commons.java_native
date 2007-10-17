@@ -98,7 +98,26 @@ public class Commons extends ListResourceBundle {
 //------------------------------------------------------------------------------					
 		
 		{"btnOk", "Ok"},
-		{"btnCancel", "Cancel"},		
+		{"btnCancel", "Cancel"},	
+		
+//------------------------------------------------------------------------------
+//                        Settings Dialog
+//------------------------------------------------------------------------------	
+	
+		//Label Settings Panel
+		{"uilabelLabelSettings", "Nome"},
+		{"uiFontLabelSettings", "Fonte"},
+		{"uiSizeLabelSettings", "Tam."},
+		{"uiPlainLabelSettings", "Plano"},
+		{"uiBoldLabelSettings", "Negrito"},
+		{"uiItalicLabelSettings", "Itálico"},
+		{"uiLabelOnLabelSettings", "Nome Ligado"},
+		{"uiColorLabelSettings", "Cor"},
+		{"uiChooseLabelColorLabelSettings", "Escolha a Cor do Nome"},
+		
+		//Mark Settings Panel
+		{"uiMarkTypeSettings", "Tipo Marca"},
+		{"uiChooseMarkColorSettings", "Escolha a Cor da Marca"},	
 				
 		// END OF LOCALIZED KEY/VALUE PAIRS
 	};

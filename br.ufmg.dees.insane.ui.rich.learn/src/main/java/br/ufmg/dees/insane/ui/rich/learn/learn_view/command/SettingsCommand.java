@@ -19,22 +19,41 @@
  * 1307, USA.
  */
 
-package PROVISORIO;
+package br.ufmg.dees.insane.ui.rich.learn.learn_view.command;
+
+import java.util.ResourceBundle;
 
 import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.dialogs.SettingsDialog;
+import br.ufmg.dees.insane.commons.view.DegenerationSettingsPanel;
+import br.ufmg.dees.insane.commons.view.FaceSettingsPanel;
+import br.ufmg.dees.insane.commons.view.GridPanelSettings;
+import br.ufmg.dees.insane.commons.view.VertexSettingsPanel;
+import br.ufmg.dees.insane.ui.rich.learn.learn_view.ComposerPanelSettings;
+import br.ufmg.dees.insane.ui.rich.learn.learn_view.EquationPanelSettings;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.InternalInterfaceLearn;
+import br.ufmg.dees.insane.ui.rich.learn.learn_view.PointsSettingsPanel;
 
 public class SettingsCommand implements Command{
 	
-	private InternalInterfaceLearn intFrame;
+	private InternalInterfaceLearn parent;
 	
 	/** Creates new MeshStateListCommand */
 	public SettingsCommand(InternalInterfaceLearn parent){
-		this.intFrame = parent;
+		this.parent = parent;
 	}
 	
 	public void execute(){
-		SettingsDialog dlg = new SettingsDialog(this.intFrame);
+		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
+		
+		SettingsDialog dlg = new SettingsDialog(this.parent);
+		dlg.addSettingsPanel(new ComposerPanelSettings(parent));
+		dlg.addSettingsPanel(new GridPanelSettings(parent));
+		dlg.addSettingsPanel(new VertexSettingsPanel(parent, bundle.getString("uiNodesSettingsDialog")));
+		dlg.addSettingsPanel(new DegenerationSettingsPanel(parent, bundle.getString("uiGaussSettingsDialog")));
+		dlg.addSettingsPanel(new PointsSettingsPanel(parent,  bundle.getString("uiPointsSettingsDialog")));
+		dlg.addSettingsPanel(new FaceSettingsPanel(parent, bundle.getString("uiElementsSettingsDialog")));
+		dlg.addSettingsPanel(new EquationPanelSettings(parent));
 		dlg.showDialog();
 	}
 	

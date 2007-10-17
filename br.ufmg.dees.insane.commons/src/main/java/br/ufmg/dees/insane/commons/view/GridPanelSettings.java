@@ -1,9 +1,11 @@
-package PROVISORIO;
+package br.ufmg.dees.insane.commons.view;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.geom.Rectangle2D;
+import java.util.ResourceBundle;
 
+import javax.swing.BorderFactory;
 import javax.swing.GroupLayout;
 import javax.swing.JButton;
 import javax.swing.JColorChooser;
@@ -11,13 +13,14 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 
-import br.ufmg.dees.insane.commons.view.InternalInterface;
 
-public class GridPanelSettings extends JPanel{
+public class GridPanelSettings extends SettingsPanel{
 
 	private static final long serialVersionUID = 1L;
 
 	private InternalInterface parent;
+	private ResourceBundle bundle;
+	
 	private JPanel gridPanel = new JPanel();
 	private JButton backgroundButton = new JButton();
 	private JLabel backgroundLabel = new JLabel();
@@ -40,7 +43,10 @@ public class GridPanelSettings extends JPanel{
 	private JTextField yinitTextField = new JTextField();
 
 	public GridPanelSettings(InternalInterface parent){
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.Commons", parent.getOwner().getLocale());
 		this.parent = parent;
+		this.setLabel(bundle.getString("uiGridSettings"));
+		
 		mountGridPanel();
 		GroupLayout layout = new GroupLayout(this);
 		this.setLayout(layout);
@@ -56,43 +62,43 @@ public class GridPanelSettings extends JPanel{
 	}
 
 	private void mountGridPanel(){
-		gridPanel.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createTitledBorder("Grid")));
+		gridPanel.setBorder(BorderFactory.createTitledBorder(BorderFactory.createTitledBorder(bundle.getString("uiGridSettings"))));
 
-		limitsLabel.setText("Limites");
+		limitsLabel.setText(bundle.getString("uiLimitsGridSettings"));
 
-		xinitLabel.setText("X inicial");
+		xinitLabel.setText(bundle.getString("uiXinitialGridSettings"));
 
-		yinitLabel.setText("Y inicial");
+		yinitLabel.setText(bundle.getString("uiYinitialGridSettings"));
 
-		heightLabel.setText("Altura");
+		heightLabel.setText(bundle.getString("uiHeightGridSettings"));
 
-		widthLabel.setText("Largura");
+		widthLabel.setText(bundle.getString("uiWidthGridSettings"));
 
-		dimensionLabel.setText("Dimens\u00f5es");
+		dimensionLabel.setText(bundle.getString("uiDimensionsGridSettings"));
 
-		heightDimensionLabel.setText("Altura");
+		heightDimensionLabel.setText(bundle.getString("uiHeightGridSettings"));
 
-		widthDimensionLabel.setText("Largura");
+		widthDimensionLabel.setText(bundle.getString("uiWidthGridSettings"));
 
-		colorLabel.setText("Cores");
+		colorLabel.setText(bundle.getString("uiColorsGridSettings"));
 
-		backgroundLabel.setText("Fundo");
+		backgroundLabel.setText(bundle.getString("uiBackGroundGridSettings"));
 
-		gridLabel.setText("Grade");
+		gridLabel.setText(bundle.getString("uiGridSettings"));
 
 		gridButton.setText(" ");
-		gridButton.setBackground(parent.getView().getViewState().getGridColor());
+		gridButton.setBackground(parent.getView().getDrawingArea().getGridColor());
 		gridButton.addActionListener(new ActionListener(){
 			public void actionPerformed(ActionEvent e){
-				gridButton.setBackground(JColorChooser.showDialog(null, "Choose Label Color", gridButton.getBackground()));
+				gridButton.setBackground(JColorChooser.showDialog(null, bundle.getString("uiBackGroundColorGridSettings"), gridButton.getBackground()));
 			}
 		});
 
 		backgroundButton.setText(" ");
-		backgroundButton.setBackground(parent.getView().getViewState().getBgColor());
+		backgroundButton.setBackground(parent.getView().getDrawingArea().getBackground());
 		backgroundButton.addActionListener(new ActionListener(){
 			public void actionPerformed(ActionEvent e){
-				backgroundButton.setBackground(JColorChooser.showDialog(null, "Choose Label Color", backgroundButton.getBackground()));
+				backgroundButton.setBackground(JColorChooser.showDialog(null, bundle.getString("uiGridColorGridSettings"), backgroundButton.getBackground()));
 			}
 		});
 
@@ -211,5 +217,4 @@ public class GridPanelSettings extends JPanel{
 		parent.getView().getDrawingArea().setBackground(backgroundButton.getBackground());
 		parent.getView().getDrawingArea().setGridColor(gridButton.getBackground());
 	}
-
 }

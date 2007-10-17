@@ -37,9 +37,9 @@ import javax.swing.BorderFactory;
 import javax.swing.SwingConstants;
 
 import PROVISORIO.HypothesisPanel;
-import PROVISORIO.MatrixPanel;
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.dialogs.TabbedDialog;
+import br.ufmg.dees.insane.commons.view.MatrixPanel;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.learn.learn_controller.LearnController;

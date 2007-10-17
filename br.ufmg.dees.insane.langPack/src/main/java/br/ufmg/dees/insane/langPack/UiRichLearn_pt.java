@@ -41,7 +41,7 @@ public class UiRichLearn_pt extends ListResourceBundle {
 		{"uiItemWindow", "Janela"}, 
 		{"uiItemZoomIn", "Mais Zoom"}, 
 		{"uiItemZoomOut", "Menos Zoom"}, 
-		{"uiItemExtents", "Extens\ufffdo"}, 
+		{"uiItemExtents", "Extens\u00e3o"}, 
 		{"uiItemAll", "Tudo"}, 
 		{"uiItemLastZoom", "\u00daltimo Zoom"}, 
 		{"uiItemRedraw", "Redesenhar"}, 
@@ -203,8 +203,6 @@ public class UiRichLearn_pt extends ListResourceBundle {
 		{"uiPointsSettingsDialog", "Pontos"},
 		{"uiElementsSettingsDialog", "Elementos"},
 		{"uiEquationsSettingsDialog", "Equa\u00e7\u00f5es"},
-		{"uiApplySettingsDialog", "Aplicar"},
-		{"uiSettingsDialog", "Di\u00e1logo de Configura\u00e7\u00f5es"},
 		
 		//Composers Settings Panel
 		{"uiNodesComposersSettings", "Ver N\u00f3s (Ligado)"},
@@ -225,9 +223,14 @@ public class UiRichLearn_pt extends ListResourceBundle {
 		{"uiColorLabelSettings", "Cor"},
 		{"uiChooseLabelColorLabelSettings", "Escolha a Cor do Nome"},
 		
-		//Gauss Settings Panel
-		{"uiMarkTypeGaussSettings", "Tipo Marca"},
-		{"uiChooseMarkColorGaussSettings", "Escolha a Cor da Marca"},
+		//Equations Settings Panel
+		{"uiRxColorEquationsSettings", "Escolha a Cor de Rx"},
+		{"uiRyColorEquationsSettings", "Escolha a Cor de Ry"},
+		{"uiRzColorEquationsSettings", "Escolha a Cor de Rz"},
+		{"uiMxColorEquationsSettings", "Escolha a Cor de Mx"},
+		{"uiMyColorEquationsSettings", "Escolha a Cor de My"},
+		{"uiMzColorEquationsSettings", "Escolha a Cor de Mz"},
+		
 	};
 	
 }

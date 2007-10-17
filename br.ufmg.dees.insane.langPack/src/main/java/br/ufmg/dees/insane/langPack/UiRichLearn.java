@@ -204,8 +204,6 @@ public class UiRichLearn extends ListResourceBundle {
 		{"uiPointsSettingsDialog", "Points"},
 		{"uiElementsSettingsDialog", "Elements"},
 		{"uiEquationsSettingsDialog", "Equations"},
-		{"uiApplySettingsDialog", "Apply"},
-		{"uiSettingsDialog", "Settings Dialog"},
 		
 		//Composers Settings Panel
 		{"uiNodesComposersSettings", "View Nodes (On)"},
@@ -223,13 +221,17 @@ public class UiRichLearn extends ListResourceBundle {
 		{"uiBoldLabelSettings", "Bold"},
 		{"uiItalicLabelSettings", "Italic"},
 		{"uiLabelOnLabelSettings", "Label On"},
-		{"uiColorLabelSettings", "Color"},
+		{"uiColorLabelSettings", "Colos"},
 		{"uiChooseLabelColorLabelSettings", "Choose Label Color"},
-
-		//Gauss Settings Panel
-		{"uiMarkTypeGaussSettings", "Mark Type"},
-		{"uiChooseMarkColorGaussSettings", "Choose Mark Color"},
-
+		
+		//Equations Settings Panel
+		{"uiRxColorEquationsSettings", "Choose Rx Color"},
+		{"uiRyColorEquationsSettings", "Choose Ry Color"},
+		{"uiRzColorEquationsSettings", "Choose Rz Color"},
+		{"uiMxColorEquationsSettings", "Choose Mx Color"},
+		{"uiMyColorEquationsSettings", "Choose My Color"},
+		{"uiMzColorEquationsSettings", "Choose Mz Color"},
+		
 	};
 	
 }

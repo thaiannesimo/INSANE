@@ -1,4 +1,4 @@
-package PROVISORIO;
+package br.ufmg.dees.insane.ui.rich.learn.learn_view;
 
 import java.util.ResourceBundle;
 
@@ -7,6 +7,7 @@ import javax.swing.JCheckBox;
 import javax.swing.JPanel;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.commons.view.SettingsPanel;
 import br.ufmg.dees.insane.ui.rich.learn.learn_controller.ElementsComposer;
 import br.ufmg.dees.insane.ui.rich.learn.learn_controller.EquationsComposer;
 import br.ufmg.dees.insane.ui.rich.learn.learn_controller.GaussComposer;
@@ -14,12 +15,13 @@ import br.ufmg.dees.insane.ui.rich.learn.learn_controller.NodesComposer;
 import br.ufmg.dees.insane.ui.rich.learn.learn_controller.PointsComposer;
 import br.ufmg.dees.insane.ui.rich.learn.learn_controller.RestraintsComposer;
 
-public class ComposerPanelSettings extends JPanel{
+public class ComposerPanelSettings extends SettingsPanel{
 	
 	private static final long serialVersionUID = 1L;
 	
 	private InternalInterface parent;
 	private ResourceBundle bundle;
+	
 	private JPanel composersPanel= new JPanel();
     private JCheckBox elementsCheckBox = new JCheckBox();
     private JCheckBox equationsCheckBox = new JCheckBox();
@@ -31,6 +33,8 @@ public class ComposerPanelSettings extends JPanel{
 	public ComposerPanelSettings(InternalInterface parent){
 		this.parent = parent;
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
+		this.setLabel(bundle.getString("uiComposersSettingsDialog"));
+		
 		mountComposersPanel();
 		GroupLayout layout = new GroupLayout(this);
 		this.setLayout(layout);

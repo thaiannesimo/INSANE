@@ -1,4 +1,4 @@
-package PROVISORIO;
+package br.ufmg.dees.insane.commons.view;
 
 import java.awt.Font;
 import java.awt.Insets;
@@ -18,16 +18,15 @@ import javax.swing.JPanel;
 import javax.swing.JRadioButton;
 import javax.swing.LayoutStyle;
 
-import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.visualizable.DegenerationVisualizable;
 
-public class GaussPanelSettings extends JPanel{
+public class DegenerationSettingsPanel extends SettingsPanel{
 	
 	private static final long serialVersionUID = 1L;
 	
 	private DegenerationVisualizable degenerationVisualizable;
-	
 	private ResourceBundle bundle;
+	
 	private JPanel labelPanel = new JPanel();
 	private JLabel fontLabel = new JLabel();
 	private JComboBox fontComboBox = new JComboBox();
@@ -40,36 +39,37 @@ public class GaussPanelSettings extends JPanel{
 	private JLabel colorLabel = new JLabel();
 	private JButton colorButton = new JButton();
 
-	private JPanel gaussPanel = new JPanel();
-	private JLabel markTypeLabel = new JLabel();
-	private JComboBox markTypeComboBox = new JComboBox();
-	private JLabel sizeMarkLabel = new JLabel();
-	private JComboBox sizeMarkComboBox = new JComboBox();
-	private JButton colorGaussButton = new JButton();
-	private JLabel colorGaussLabel = new JLabel();
+	private JPanel degenerationPanel = new JPanel();
+	private JLabel degenerationTypeLabel = new JLabel();
+	private JComboBox degenerationTypeComboBox = new JComboBox();
+	private JLabel sizeDegenerationLabel = new JLabel();
+	private JComboBox sizeDegenerationComboBox = new JComboBox();
+	private JButton colorDegenerationButton = new JButton();
+	private JLabel colorDegenerationLabel = new JLabel();
 
-	public GaussPanelSettings(InternalInterface parent){
+	public DegenerationSettingsPanel(InternalInterface parent, String label){
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.Commons", parent.getOwner().getLocale());
 		this.degenerationVisualizable = parent.getView().getViewState().getDegenerationVisualizable();
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
+		this.setLabel(label);
 		
 		mountLabelPanel();
-		mountNodePanel();
+		mountDegenerationPanel();
 		GroupLayout layout = new GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(labelPanel, javax.swing.GroupLayout.DEFAULT_SIZE, 340, Short.MAX_VALUE)
-            .addComponent(gaussPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(degenerationPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addComponent(labelPanel, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(gaussPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addComponent(degenerationPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 	}
-	
+
 	private void mountLabelPanel(){
 		labelPanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("uilabelLabelSettings")));
 		
@@ -203,95 +203,95 @@ public class GaussPanelSettings extends JPanel{
 		);
 	}
 	
-	private void mountNodePanel(){
-		gaussPanel.setBorder(javax.swing.BorderFactory.createTitledBorder("Gauss"));
+	private void mountDegenerationPanel(){
+		degenerationPanel.setBorder(javax.swing.BorderFactory.createTitledBorder(this.getLabel()));
 		
-        markTypeLabel.setText(bundle.getString("uiMarkTypeGaussSettings"));
-        markTypeComboBox.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "VLINE", "HLINE", "PLUS", "TIMES", "STAR", "CIRC", "SQUARE", "TRIANGLE", "DIAMOND", "POINT", "NONE" }));
+        degenerationTypeLabel.setText(bundle.getString("uiMarkTypeSettings"));
+        degenerationTypeComboBox.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "VLINE", "HLINE", "PLUS", "TIMES", "STAR", "CIRC", "SQUARE", "TRIANGLE", "DIAMOND", "POINT", "NONE" }));
         switch (degenerationVisualizable.getMarkType()) {
 		case 0:
-			markTypeComboBox.setSelectedItem("VLINE");
+			degenerationTypeComboBox.setSelectedItem("VLINE");
 			break;
 		case 1:
-			markTypeComboBox.setSelectedItem("HLINE");
+			degenerationTypeComboBox.setSelectedItem("HLINE");
 			break;
 		case 2:
-			markTypeComboBox.setSelectedItem("PLUS");
+			degenerationTypeComboBox.setSelectedItem("PLUS");
 			break;
 		case 3:
-			markTypeComboBox.setSelectedItem("TIMES");
+			degenerationTypeComboBox.setSelectedItem("TIMES");
 			break;
 		case 4:
-			markTypeComboBox.setSelectedItem("STAR");
+			degenerationTypeComboBox.setSelectedItem("STAR");
 			break;
 		case 5:
-			markTypeComboBox.setSelectedItem("CIRC");
+			degenerationTypeComboBox.setSelectedItem("CIRC");
 			break;
 		case 6:
-			markTypeComboBox.setSelectedItem("SQUARE");
+			degenerationTypeComboBox.setSelectedItem("SQUARE");
 			break;
 		case 7:
-			markTypeComboBox.setSelectedItem("TRIANGLE");
+			degenerationTypeComboBox.setSelectedItem("TRIANGLE");
 			break;
 		case 8:
-			markTypeComboBox.setSelectedItem("DIAMOND");
+			degenerationTypeComboBox.setSelectedItem("DIAMOND");
 			break;
 		case 9:
-			markTypeComboBox.setSelectedItem("POINT");
+			degenerationTypeComboBox.setSelectedItem("POINT");
 			break;
 		case 10:
-			markTypeComboBox.setSelectedItem("NONE");
+			degenerationTypeComboBox.setSelectedItem("NONE");
 			break;
 		default:
 			break;
 		}
         
-        sizeMarkLabel.setText(bundle.getString("uiSizeLabelSettings"));
-        sizeMarkComboBox.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "2", "4", "6", "8", "10", "12", "14", "16", "18", "20", "22", "24" }));
-        sizeMarkComboBox.setEditable(true);
-        sizeMarkComboBox.setSelectedItem(degenerationVisualizable.getMarkSize()+"");
+        sizeDegenerationLabel.setText(bundle.getString("uiSizeLabelSettings"));
+        sizeDegenerationComboBox.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "2", "4", "6", "8", "10", "12", "14", "16", "18", "20", "22", "24" }));
+        sizeDegenerationComboBox.setEditable(true);
+        sizeDegenerationComboBox.setSelectedItem(degenerationVisualizable.getMarkSize()+"");
         
-        colorGaussLabel.setText(bundle.getString("uiColorLabelSettings"));
-        colorGaussButton.setText(" ");
-        colorGaussButton.setBackground(degenerationVisualizable.getColor());
-        colorGaussButton.addActionListener(new ActionListener(){
+        colorDegenerationLabel.setText(bundle.getString("uiColorLabelSettings"));
+        colorDegenerationButton.setText(" ");
+        colorDegenerationButton.setBackground(degenerationVisualizable.getColor());
+        colorDegenerationButton.addActionListener(new ActionListener(){
 			public void actionPerformed(ActionEvent e){
-				colorGaussButton.setBackground(JColorChooser.showDialog(null, bundle.getString("uiChooseLabelColorLabelSettings"), colorGaussButton.getBackground()));
+				colorDegenerationButton.setBackground(JColorChooser.showDialog(null, bundle.getString("uiChooseMarkColorSettings"), colorDegenerationButton.getBackground()));
 			}
 		});
         
-        javax.swing.GroupLayout gaussPanelLayout = new javax.swing.GroupLayout(gaussPanel);
-        gaussPanel.setLayout(gaussPanelLayout);
-        gaussPanelLayout.setHorizontalGroup(
-            gaussPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(gaussPanelLayout.createSequentialGroup()
+        javax.swing.GroupLayout degenerationPanelLayout = new javax.swing.GroupLayout(degenerationPanel);
+        degenerationPanel.setLayout(degenerationPanelLayout);
+        degenerationPanelLayout.setHorizontalGroup(
+            degenerationPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(degenerationPanelLayout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(markTypeLabel)
+                .addComponent(degenerationTypeLabel)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(markTypeComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, 87, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(degenerationTypeComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, 87, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(32, 32, 32)
-                .addGroup(gaussPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(colorGaussLabel)
-                    .addComponent(sizeMarkLabel))
+                .addGroup(degenerationPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(colorDegenerationLabel)
+                    .addComponent(sizeDegenerationLabel))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(gaussPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(colorGaussButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(sizeMarkComboBox, 0, 78, Short.MAX_VALUE))
+                .addGroup(degenerationPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(colorDegenerationButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(sizeDegenerationComboBox, 0, 78, Short.MAX_VALUE))
                 .addContainerGap(34, Short.MAX_VALUE))
         );
-        gaussPanelLayout.setVerticalGroup(
-            gaussPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(gaussPanelLayout.createSequentialGroup()
+        degenerationPanelLayout.setVerticalGroup(
+            degenerationPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(degenerationPanelLayout.createSequentialGroup()
                 .addContainerGap()
-                .addGroup(gaussPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(markTypeLabel)
-                    .addComponent(sizeMarkLabel)
-                    .addComponent(markTypeComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(sizeMarkComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGroup(degenerationPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(degenerationTypeLabel)
+                    .addComponent(sizeDegenerationLabel)
+                    .addComponent(degenerationTypeComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(sizeDegenerationComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(14, 14, 14)
-                .addGroup(gaussPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(colorGaussLabel)
-                    .addComponent(colorGaussButton))
+                .addGroup(degenerationPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(colorDegenerationLabel)
+                    .addComponent(colorDegenerationButton))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 	}
@@ -322,43 +322,42 @@ public class GaussPanelSettings extends JPanel{
 		
 		degenerationVisualizable.setLabelColor(colorButton.getBackground());
 
-		if(markTypeComboBox.getSelectedItem().equals("VLINE")){
+		if(degenerationTypeComboBox.getSelectedItem().equals("VLINE")){
 			degenerationVisualizable.setMarkType((byte)0);
 		}
-		if(markTypeComboBox.getSelectedItem().equals("HLINE")){
+		if(degenerationTypeComboBox.getSelectedItem().equals("HLINE")){
 			degenerationVisualizable.setMarkType((byte)1);
 		}
-		if(markTypeComboBox.getSelectedItem().equals("PLUS")){
+		if(degenerationTypeComboBox.getSelectedItem().equals("PLUS")){
 			degenerationVisualizable.setMarkType((byte)2);
 		}
-		if(markTypeComboBox.getSelectedItem().equals("TIMES")){
+		if(degenerationTypeComboBox.getSelectedItem().equals("TIMES")){
 			degenerationVisualizable.setMarkType((byte)3);
 		}
-		if(markTypeComboBox.getSelectedItem().equals("STAR")){
+		if(degenerationTypeComboBox.getSelectedItem().equals("STAR")){
 			degenerationVisualizable.setMarkType((byte)4);
 		}
-		if(markTypeComboBox.getSelectedItem().equals("CIRC")){
+		if(degenerationTypeComboBox.getSelectedItem().equals("CIRC")){
 			degenerationVisualizable.setMarkType((byte)5);
 		}
-		if(markTypeComboBox.getSelectedItem().equals("SQUARE")){
+		if(degenerationTypeComboBox.getSelectedItem().equals("SQUARE")){
 			degenerationVisualizable.setMarkType((byte)6);
 		}
-		if(markTypeComboBox.getSelectedItem().equals("TRIANGLE")){
+		if(degenerationTypeComboBox.getSelectedItem().equals("TRIANGLE")){
 			degenerationVisualizable.setMarkType((byte)7);
 		}
-		if(markTypeComboBox.getSelectedItem().equals("DIAMOND")){
+		if(degenerationTypeComboBox.getSelectedItem().equals("DIAMOND")){
 			degenerationVisualizable.setMarkType((byte)8);
 		}
-		if(markTypeComboBox.getSelectedItem().equals("POINT")){
+		if(degenerationTypeComboBox.getSelectedItem().equals("POINT")){
 			degenerationVisualizable.setMarkType((byte)9);
 		}
-		if(markTypeComboBox.getSelectedItem().equals("NONE")){
+		if(degenerationTypeComboBox.getSelectedItem().equals("NONE")){
 			degenerationVisualizable.setMarkType((byte)10);
 		}
 		
-		degenerationVisualizable.setMarkSize(Integer.parseInt((String)sizeMarkComboBox.getSelectedItem()));
+		degenerationVisualizable.setMarkSize(Integer.parseInt((String)sizeDegenerationComboBox.getSelectedItem()));
 		
-		degenerationVisualizable.setColor(colorGaussButton.getBackground());
+		degenerationVisualizable.setColor(colorDegenerationButton.getBackground());
 	}
-
 }

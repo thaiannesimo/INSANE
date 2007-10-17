@@ -41,7 +41,7 @@ public class UiRichLearn_pt extends ListResourceBundle {
 		{"uiItemWindow", "Janela"}, 
 		{"uiItemZoomIn", "Mais Zoom"}, 
 		{"uiItemZoomOut", "Menos Zoom"}, 
-		{"uiItemExtents", "Extens�o"}, 
+		{"uiItemExtents", "Extensão"}, 
 		{"uiItemAll", "Tudo"}, 
 		{"uiItemLastZoom", "Último Zoom"}, 
 		{"uiItemRedraw", "Redesenhar"}, 
@@ -214,20 +214,6 @@ public class UiRichLearn_pt extends ListResourceBundle {
 		{"uiEquationsComposersSettings", "Ver Equações (Ligado)"},
 		{"uiRestraintsComposersSettings", "Ver Restrições (Ligado)"},
 		
-		//Label Settings Panel
-		{"uilabelLabelSettings", "Nome"},
-		{"uiFontLabelSettings", "Fonte"},
-		{"uiSizeLabelSettings", "Tam."},
-		{"uiPlainLabelSettings", "Plano"},
-		{"uiBoldLabelSettings", "Negrito"},
-		{"uiItalicLabelSettings", "Itálico"},
-		{"uiLabelOnLabelSettings", "Nome Ligado"},
-		{"uiColorLabelSettings", "Cor"},
-		{"uiChooseLabelColorLabelSettings", "Escolha a Cor do Nome"},
-		
-		//Gauss Settings Panel
-		{"uiMarkTypeGaussSettings", "Tipo Marca"},
-		{"uiChooseMarkColorGaussSettings", "Escolha a Cor da Marca"},
 	};
 	
 }

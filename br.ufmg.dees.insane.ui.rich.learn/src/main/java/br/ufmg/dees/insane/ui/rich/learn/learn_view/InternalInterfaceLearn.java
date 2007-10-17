@@ -21,7 +21,6 @@ import javax.swing.JToolBar;
 import javax.swing.KeyStroke;
 import javax.swing.WindowConstants;
 
-import PROVISORIO.SettingsCommand;
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.InsaneProperties;
@@ -60,6 +59,7 @@ import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.SetRotationXCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.SetRotationYCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.SetRotationZCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.SetSelectetPointsCommand;
+import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.SettingsCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.displacements_command.MatricialShapeCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.displacements_command.UCommand;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.element_command.ElementCompleteForcesCommand;

@@ -98,8 +98,50 @@ public class Commons extends ListResourceBundle {
 //------------------------------------------------------------------------------					
 		
 		{"btnOk", "Ok"},
-		{"btnCancel", "Cancel"},		
+		{"btnCancel", "Cancel"},	
+		{"btnApply", "Apply"},
+		
+//------------------------------------------------------------------------------
+//                        Settings Dialog
+//------------------------------------------------------------------------------	
+		
+		//Settings Dialod
+		{"uiSettingsDialog", "Settings Dialog"},
+		
+		//Label Settings Panel
+		{"uilabelLabelSettings", "Label"},
+		{"uiFontLabelSettings", "Font"},
+		{"uiSizeLabelSettings", "Size"},
+		{"uiPlainLabelSettings", "Plain"},
+		{"uiBoldLabelSettings", "Bold"},
+		{"uiItalicLabelSettings", "Italic"},
+		{"uiLabelOnLabelSettings", "Label On"},
+		{"uiColorLabelSettings", "Colos"},
+		{"uiChooseLabelColorLabelSettings", "Choose Label Color"},
+		
+		//Mark Settings Panel
+		{"uiMarkTypeSettings", "Mark Type"},
+		{"uiChooseMarkColorSettings", "Choose Mark Color"},	
 				
+		//Face Settings Panel
+		{"uiFillTypeFaceSettings", "Fill Type"},
+		{"uiIntensityFaceSettings", "Intensity"},
+		{"uiColorFaceSettings", "Choose Face Color"},
+		
+		//Grid Settings Panel
+		{"uiGridSettings", "Grid"},
+		{"uiLimitsGridSettings", "Limits"},
+		{"uiXinitialGridSettings", "X initial"},
+		{"uiYinitialGridSettings", "Y initial"},
+		{"uiHeightGridSettings", "Height"}, 
+		{"uiWidthGridSettings", "Width"},
+		{"uiDimensionsGridSettings", "Dimensions"},
+		{"uiColorsGridSettings", "Colors"},
+		{"uiBackGroundGridSettings", "BackGround"},
+		{"uiBackGroundColorGridSettings", "Choose BackGround Color"},
+		{"uiGridColorGridSettings", "Choose Grid Color"},
+		
+		
 		// END OF LOCALIZED KEY/VALUE PAIRS
 	};
 }

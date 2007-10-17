@@ -1,9 +1,10 @@
-package PROVISORIO;
+package br.ufmg.dees.insane.ui.rich.learn.learn_view;
 
 import java.awt.Font;
 import java.awt.Insets;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.DefaultComboBoxModel;
@@ -18,14 +19,15 @@ import javax.swing.JRadioButton;
 import javax.swing.LayoutStyle;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.commons.view.SettingsPanel;
 import br.ufmg.dees.insane.commons.visualizable.VertexVisualizable;
-import br.ufmg.dees.insane.ui.rich.learn.learn_view.LearnViewState;
 
-public class PointPanelSettings extends JPanel{
+public class PointsSettingsPanel extends SettingsPanel{
 	
 	private static final long serialVersionUID = 1L;
 	
 	private VertexVisualizable vertexVisualizable;
+	private ResourceBundle bundle;
 	
 	private JPanel labelPanel = new JPanel();
 	private JLabel fontLabel = new JLabel();
@@ -39,48 +41,50 @@ public class PointPanelSettings extends JPanel{
 	private JLabel colorLabel = new JLabel();
 	private JButton colorButton = new JButton();
 
-	private JPanel pointPanel = new JPanel();
-	private JLabel markTypeLabel = new JLabel();
-	private JComboBox markTypeComboBox = new JComboBox();
-	private JLabel sizeMarkLabel = new JLabel();
-	private JComboBox sizeMarkComboBox = new JComboBox();
-	private JButton colorPointButton = new JButton();
-	private JLabel colorPointLabel = new JLabel();
+	private JPanel vertexPanel = new JPanel();
+	private JLabel vertexTypeLabel = new JLabel();
+	private JComboBox vertexTypeComboBox = new JComboBox();
+	private JLabel sizeVertexLabel = new JLabel();
+	private JComboBox sizeVertexComboBox = new JComboBox();
+	private JButton colorVertexButton = new JButton();
+	private JLabel colorVertexLabel = new JLabel();
 
-	public PointPanelSettings(InternalInterface parent){
+	public PointsSettingsPanel(InternalInterface parent, String label){
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.Commons", parent.getOwner().getLocale());
 		this.vertexVisualizable = ((LearnViewState)parent.getView().getViewState()).getPointVisualizable();
+		this.setLabel(label);
 		
 		mountLabelPanel();
-		mountNodePanel();
+		mountVertexPanel();
 		GroupLayout layout = new GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(labelPanel, javax.swing.GroupLayout.DEFAULT_SIZE, 340, Short.MAX_VALUE)
-            .addComponent(pointPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(vertexPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addComponent(labelPanel, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(pointPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addComponent(vertexPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 	}
 
 	private void mountLabelPanel(){
-		labelPanel.setBorder(BorderFactory.createTitledBorder("Label"));
+		labelPanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("uilabelLabelSettings")));
 		
-		fontLabel.setText("Font");
+		fontLabel.setText(bundle.getString("uiFontLabelSettings"));
 		fontComboBox.setModel(new DefaultComboBoxModel(new String[] { "Arial", "Monospaced", "SansSerif", "Time" }));
 		fontComboBox.setSelectedItem(vertexVisualizable.getLabelFontType());
 		
-		sizeLabel.setText("Size");
+		sizeLabel.setText(bundle.getString("uiSizeLabelSettings"));
 		sizeComboBox.setEditable(true);
 		sizeComboBox.setModel(new DefaultComboBoxModel(new String[] { "2", "4", "6", "8", "10", "12", "14", "16", "18", "20", "22", "24" }));
 		sizeComboBox.setSelectedItem(vertexVisualizable.getLabelSize()+"");
 		
-		plainRadioButton.setText("Plain");
+		plainRadioButton.setText(bundle.getString("uiPlainLabelSettings"));
 		plainRadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		plainRadioButton.setMargin(new java.awt.Insets(0, 0, 0, 0));
 		plainRadioButton.addActionListener(new ActionListener(){
@@ -93,7 +97,7 @@ public class PointPanelSettings extends JPanel{
 			}
 		});
 		
-		boldRadioButton.setText("Bold");
+		boldRadioButton.setText(bundle.getString("uiBoldLabelSettings"));
 		boldRadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		boldRadioButton.setMargin(new Insets(0, 0, 0, 0));
 		boldRadioButton.addActionListener(new ActionListener(){
@@ -106,11 +110,11 @@ public class PointPanelSettings extends JPanel{
 			}
 		});
 		
-		italicRadioButton.setText("Italic");
+		italicRadioButton.setText(bundle.getString("uiItalicLabelSettings"));
 		italicRadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		italicRadioButton.setMargin(new Insets(0, 0, 0, 0));
 
-		labelOnCheckBox.setText("Label On");
+		labelOnCheckBox.setText(bundle.getString("uiLabelOnLabelSettings"));
 		labelOnCheckBox.setSelected(vertexVisualizable.isLabelOn());
 		labelOnCheckBox.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		labelOnCheckBox.setMargin(new Insets(0, 0, 0, 0));
@@ -136,12 +140,12 @@ public class PointPanelSettings extends JPanel{
 			italicRadioButton.setSelected(true);
 		}
 		
-		colorLabel.setText("Color");
+		colorLabel.setText(bundle.getString("uiColorLabelSettings"));
 		colorButton.setText(" ");
 		colorButton.setBackground(vertexVisualizable.getLabelColor());
 		colorButton.addActionListener(new ActionListener(){
 			public void actionPerformed(ActionEvent e){
-				colorButton.setBackground(JColorChooser.showDialog(null, "Choose Label Color", colorButton.getBackground()));
+				colorButton.setBackground(JColorChooser.showDialog(null, bundle.getString("uiChooseLabelColorLabelSettings"), colorButton.getBackground()));
 			}
 		});
 		
@@ -201,95 +205,95 @@ public class PointPanelSettings extends JPanel{
 		);
 	}
 	
-	private void mountNodePanel(){
-		pointPanel.setBorder(javax.swing.BorderFactory.createTitledBorder("Nodes"));
+	private void mountVertexPanel(){
+		vertexPanel.setBorder(javax.swing.BorderFactory.createTitledBorder(this.getLabel()));
 		
-        markTypeLabel.setText("Mark Type");
-        markTypeComboBox.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "VLINE", "HLINE", "PLUS", "TIMES", "STAR", "CIRC", "SQUARE", "TRIANGLE", "DIAMOND", "POINT", "NONE" }));
+        vertexTypeLabel.setText(bundle.getString("uiMarkTypeSettings"));
+        vertexTypeComboBox.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "VLINE", "HLINE", "PLUS", "TIMES", "STAR", "CIRC", "SQUARE", "TRIANGLE", "DIAMOND", "POINT", "NONE" }));
         switch (vertexVisualizable.getMarkType()) {
 		case 0:
-			markTypeComboBox.setSelectedItem("VLINE");
+			vertexTypeComboBox.setSelectedItem("VLINE");
 			break;
 		case 1:
-			markTypeComboBox.setSelectedItem("HLINE");
+			vertexTypeComboBox.setSelectedItem("HLINE");
 			break;
 		case 2:
-			markTypeComboBox.setSelectedItem("PLUS");
+			vertexTypeComboBox.setSelectedItem("PLUS");
 			break;
 		case 3:
-			markTypeComboBox.setSelectedItem("TIMES");
+			vertexTypeComboBox.setSelectedItem("TIMES");
 			break;
 		case 4:
-			markTypeComboBox.setSelectedItem("STAR");
+			vertexTypeComboBox.setSelectedItem("STAR");
 			break;
 		case 5:
-			markTypeComboBox.setSelectedItem("CIRC");
+			vertexTypeComboBox.setSelectedItem("CIRC");
 			break;
 		case 6:
-			markTypeComboBox.setSelectedItem("SQUARE");
+			vertexTypeComboBox.setSelectedItem("SQUARE");
 			break;
 		case 7:
-			markTypeComboBox.setSelectedItem("TRIANGLE");
+			vertexTypeComboBox.setSelectedItem("TRIANGLE");
 			break;
 		case 8:
-			markTypeComboBox.setSelectedItem("DIAMOND");
+			vertexTypeComboBox.setSelectedItem("DIAMOND");
 			break;
 		case 9:
-			markTypeComboBox.setSelectedItem("POINT");
+			vertexTypeComboBox.setSelectedItem("POINT");
 			break;
 		case 10:
-			markTypeComboBox.setSelectedItem("NONE");
+			vertexTypeComboBox.setSelectedItem("NONE");
 			break;
 		default:
 			break;
 		}
         
-        sizeMarkLabel.setText("Size");
-        sizeMarkComboBox.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "2", "4", "6", "8", "10", "12", "14", "16", "18", "20", "22", "24" }));
-        sizeMarkComboBox.setEditable(true);
-        sizeMarkComboBox.setSelectedItem(vertexVisualizable.getMarkSize()+"");
+        sizeVertexLabel.setText(bundle.getString("uiSizeLabelSettings"));
+        sizeVertexComboBox.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "2", "4", "6", "8", "10", "12", "14", "16", "18", "20", "22", "24" }));
+        sizeVertexComboBox.setEditable(true);
+        sizeVertexComboBox.setSelectedItem(vertexVisualizable.getMarkSize()+"");
         
-        colorPointLabel.setText("Color");
-        colorPointButton.setText(" ");
-        colorPointButton.setBackground(vertexVisualizable.getColor());
-        colorPointButton.addActionListener(new ActionListener(){
+        colorVertexLabel.setText(bundle.getString("uiColorLabelSettings"));
+        colorVertexButton.setText(" ");
+        colorVertexButton.setBackground(vertexVisualizable.getColor());
+        colorVertexButton.addActionListener(new ActionListener(){
 			public void actionPerformed(ActionEvent e){
-				colorPointButton.setBackground(JColorChooser.showDialog(null, "Choose Label Color", colorPointButton.getBackground()));
+				colorVertexButton.setBackground(JColorChooser.showDialog(null, bundle.getString("uiChooseMarkColorSettings"), colorVertexButton.getBackground()));
 			}
 		});
         
-        javax.swing.GroupLayout pointPanelLayout = new javax.swing.GroupLayout(pointPanel);
-        pointPanel.setLayout(pointPanelLayout);
-        pointPanelLayout.setHorizontalGroup(
-            pointPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(pointPanelLayout.createSequentialGroup()
+        javax.swing.GroupLayout vertexPanelLayout = new javax.swing.GroupLayout(vertexPanel);
+        vertexPanel.setLayout(vertexPanelLayout);
+        vertexPanelLayout.setHorizontalGroup(
+            vertexPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(vertexPanelLayout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(markTypeLabel)
+                .addComponent(vertexTypeLabel)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(markTypeComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, 87, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(vertexTypeComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, 87, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(32, 32, 32)
-                .addGroup(pointPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(colorPointLabel)
-                    .addComponent(sizeMarkLabel))
+                .addGroup(vertexPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(colorVertexLabel)
+                    .addComponent(sizeVertexLabel))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(pointPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(colorPointButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(sizeMarkComboBox, 0, 78, Short.MAX_VALUE))
+                .addGroup(vertexPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(colorVertexButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(sizeVertexComboBox, 0, 78, Short.MAX_VALUE))
                 .addContainerGap(34, Short.MAX_VALUE))
         );
-        pointPanelLayout.setVerticalGroup(
-            pointPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(pointPanelLayout.createSequentialGroup()
+        vertexPanelLayout.setVerticalGroup(
+            vertexPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(vertexPanelLayout.createSequentialGroup()
                 .addContainerGap()
-                .addGroup(pointPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(markTypeLabel)
-                    .addComponent(sizeMarkLabel)
-                    .addComponent(markTypeComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(sizeMarkComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGroup(vertexPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(vertexTypeLabel)
+                    .addComponent(sizeVertexLabel)
+                    .addComponent(vertexTypeComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(sizeVertexComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(14, 14, 14)
-                .addGroup(pointPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(colorPointLabel)
-                    .addComponent(colorPointButton))
+                .addGroup(vertexPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(colorVertexLabel)
+                    .addComponent(colorVertexButton))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 	}
@@ -320,43 +324,42 @@ public class PointPanelSettings extends JPanel{
 		
 		vertexVisualizable.setLabelColor(colorButton.getBackground());
 
-		if(markTypeComboBox.getSelectedItem().equals("VLINE")){
+		if(vertexTypeComboBox.getSelectedItem().equals("VLINE")){
 			vertexVisualizable.setMarkType((byte)0);
 		}
-		if(markTypeComboBox.getSelectedItem().equals("HLINE")){
+		if(vertexTypeComboBox.getSelectedItem().equals("HLINE")){
 			vertexVisualizable.setMarkType((byte)1);
 		}
-		if(markTypeComboBox.getSelectedItem().equals("PLUS")){
+		if(vertexTypeComboBox.getSelectedItem().equals("PLUS")){
 			vertexVisualizable.setMarkType((byte)2);
 		}
-		if(markTypeComboBox.getSelectedItem().equals("TIMES")){
+		if(vertexTypeComboBox.getSelectedItem().equals("TIMES")){
 			vertexVisualizable.setMarkType((byte)3);
 		}
-		if(markTypeComboBox.getSelectedItem().equals("STAR")){
+		if(vertexTypeComboBox.getSelectedItem().equals("STAR")){
 			vertexVisualizable.setMarkType((byte)4);
 		}
-		if(markTypeComboBox.getSelectedItem().equals("CIRC")){
+		if(vertexTypeComboBox.getSelectedItem().equals("CIRC")){
 			vertexVisualizable.setMarkType((byte)5);
 		}
-		if(markTypeComboBox.getSelectedItem().equals("SQUARE")){
+		if(vertexTypeComboBox.getSelectedItem().equals("SQUARE")){
 			vertexVisualizable.setMarkType((byte)6);
 		}
-		if(markTypeComboBox.getSelectedItem().equals("TRIANGLE")){
+		if(vertexTypeComboBox.getSelectedItem().equals("TRIANGLE")){
 			vertexVisualizable.setMarkType((byte)7);
 		}
-		if(markTypeComboBox.getSelectedItem().equals("DIAMOND")){
+		if(vertexTypeComboBox.getSelectedItem().equals("DIAMOND")){
 			vertexVisualizable.setMarkType((byte)8);
 		}
-		if(markTypeComboBox.getSelectedItem().equals("POINT")){
+		if(vertexTypeComboBox.getSelectedItem().equals("POINT")){
 			vertexVisualizable.setMarkType((byte)9);
 		}
-		if(markTypeComboBox.getSelectedItem().equals("NONE")){
+		if(vertexTypeComboBox.getSelectedItem().equals("NONE")){
 			vertexVisualizable.setMarkType((byte)10);
 		}
 		
-		vertexVisualizable.setMarkSize(Integer.parseInt((String)sizeMarkComboBox.getSelectedItem()));
+		vertexVisualizable.setMarkSize(Integer.parseInt((String)sizeVertexComboBox.getSelectedItem()));
 		
-		vertexVisualizable.setColor(colorPointButton.getBackground());
+		vertexVisualizable.setColor(colorVertexButton.getBackground());
 	}
-
 }
