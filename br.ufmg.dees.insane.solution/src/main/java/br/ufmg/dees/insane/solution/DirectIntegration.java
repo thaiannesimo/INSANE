@@ -74,15 +74,17 @@ public class DirectIntegration extends DynamicEquilibriumPath {
 			}
 			else {
 				buu = new IMatrix(cuu.getNumRow(), cuu.getNumCol());
+				buu.setZero();
 			}
 
 			System.out.println("Solving for Load Combination "+ loadCombination.getLabel());
 
 			//Persisting initial conditions
 			assembler.setXp();
+			assembler.setDerivedXp();
 			this.currentStep = 0;
-			timeVector.setElement(0, 0.0);
-			timeVector.setElement(1, 0.0);
+			timeVector[0] = 0.0;
+			timeVector[1] = 0.0;
 			assembler.update();
 			this.hasChanged();
 			this.setChanged();
@@ -94,23 +96,22 @@ public class DirectIntegration extends DynamicEquilibriumPath {
 			numMaxSteps=(int)(this.getEndTime()/this.getTimeStepLength());
 
 			//The first step is performed out of the "for" loop in order to initialize the acceleration
-			timeVector.setElement(0, 0.0);
-			timeVector.setElement(1, this.getTimeStepLength());
+			timeVector[0] = 0.0;
+			timeVector[1] = this.getTimeStepLength();
 
 			assembler.initLoading();
-			assembler.addLoading(loadCombination, timeVector.getElement(0));
+			assembler.addLoading(loadCombination, timeVector[0]);
 			aux = assembler.getNp();
 			aux.add(assembler.getEp());
 			aux.add(this.getPrescribedStateVarEqForces());
 			this.forces.setColumn(0, aux);
 			assembler.initLoading();
-			assembler.addLoading(loadCombination, timeVector.getElement(1));
+			assembler.addLoading(loadCombination, timeVector[1]);
 			aux = assembler.getNp();
 			aux.add(assembler.getEp());
 			aux.add(this.getPrescribedStateVarEqForces());
 			this.forces.setColumn(1, aux);
-
-			//assembler.setXp();
+			
 			this.x = assembler.getXu();
 			this.derivedX = assembler.getDerivedXu();
 			//initializes the acceleration in the first step only
@@ -132,17 +133,17 @@ public class DirectIntegration extends DynamicEquilibriumPath {
 			//End of the first integration step
 
 			for(currentStep=2; currentStep<=numMaxSteps; currentStep++)	{
-				timeVector.setElement(0,timeVector.getElement(1));
-				timeVector.setElement(1,currentStep*this.getTimeStepLength());
+				timeVector[0] = timeVector[1];
+				timeVector[1] = currentStep*this.getTimeStepLength();
 
 				assembler.initLoading();
-				assembler.addLoading(loadCombination, timeVector.getElement(0));
+				assembler.addLoading(loadCombination, timeVector[0]);
 				aux = assembler.getNp();
 				aux.add(assembler.getEp());
 				aux.add(this.getPrescribedStateVarEqForces());
 				this.forces.setColumn(0, aux);
 				assembler.initLoading();
-				assembler.addLoading(loadCombination, timeVector.getElement(1));
+				assembler.addLoading(loadCombination, timeVector[1]);
 				aux = assembler.getNp();
 				aux.add(assembler.getEp());
 				aux.add(this.getPrescribedStateVarEqForces());
@@ -176,7 +177,7 @@ public class DirectIntegration extends DynamicEquilibriumPath {
 	private void kinematicSolver() {
 		IVector deltaF = new IVector(forces.getColumn(1));
 		deltaF.sub(forces.getColumn(0));
-		double deltaT = timeVector.getElement(1) - timeVector.getElement(0);
+		double deltaT = timeVector[1] - timeVector[0];
 		this.qVector(deltaT);		//initializes the Q vector
 		this.rVector(deltaT);		//initializes the R vector
 
@@ -262,7 +263,7 @@ public class DirectIntegration extends DynamicEquilibriumPath {
 	 * Calculates the first acceleration of this solution.
 	 */
 	private void initialAcceleration() {
-		f = new IVector(forces.getColumn(0));
+		IVector f = new IVector(forces.getColumn(0));
 		IVector aux = new IVector(f.getSize());
 		aux.mul(buu, derivedX);
 		f.sub(aux);

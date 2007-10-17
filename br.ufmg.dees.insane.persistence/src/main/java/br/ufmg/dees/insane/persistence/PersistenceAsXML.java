@@ -2521,13 +2521,13 @@ public class PersistenceAsXML implements Persistence, Observer {
 				// Creating element "StepStartTime"
 				OMElement elmStepStartTime = fac.createOMElement("StepStartTime", null);
 				fmt.applyPattern("0.0000");
-				elmStepStartTime.addChild(fac.createOMText(fmt.format(((DynamicEquilibriumPath) solution).getTimeVector().getElement(0))));
+				elmStepStartTime.addChild(fac.createOMText(fmt.format(((DynamicEquilibriumPath) solution).getTimeVector()[0])));
 				elmSolution.addChild(elmStepStartTime);
 				
 				// Creating element "StepEndTime"
 				OMElement elmStepEndTime = fac.createOMElement("StepEndTime", null);
 				fmt.applyPattern("0.0000");
-				elmStepEndTime.addChild(fac.createOMText(fmt.format(((DynamicEquilibriumPath) solution).getTimeVector().getElement(1))));
+				elmStepEndTime.addChild(fac.createOMText(fmt.format(((DynamicEquilibriumPath) solution).getTimeVector()[1])));
 				elmSolution.addChild(elmStepEndTime);
 				
 				// Creating element "EndTime"
@@ -3930,7 +3930,8 @@ public class PersistenceAsXML implements Persistence, Observer {
 			File newdir2;
 			
 			if (solution instanceof DynamicEquilibriumPath) {
-				newdir2 = new File(newdir1.getAbsolutePath() + File.separator + "LoadCombination" + ((DynamicEquilibriumPath)solution).getLoadCombination().getLabel());
+				int loadCombNumber = Integer.parseInt(((DynamicEquilibriumPath)solution).getLoadCombination().getLabel());
+				newdir2 = new File(newdir1.getAbsolutePath() + File.separator + "LoadCombination" + fmt.format(loadCombNumber));
 			} else {
 				newdir2 = newdir1;
 			}

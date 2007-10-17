@@ -211,7 +211,8 @@ public class PersistenceAsInsane implements Persistence, Observer {
 			File newdir2;
 			
 			if (solution instanceof DynamicEquilibriumPath) {
-				newdir2 = new File(newdir1.getAbsolutePath() + File.separator + "LoadCombination" + ((DynamicEquilibriumPath)solution).getLoadCombination().getLabel());
+				int loadCombNumber = Integer.parseInt(((DynamicEquilibriumPath)solution).getLoadCombination().getLabel());
+				newdir2 = new File(newdir1.getAbsolutePath() + File.separator + "LoadCombination" + fmt.format(loadCombNumber));
 			} else {
 				newdir2 = newdir1;
 			}

@@ -49,7 +49,7 @@ public abstract class DynamicEquilibriumPath extends EquilibriumPath {
 	protected double actualDeltaTime;
 	
 	/** The time vector of this solution.*/
-	protected IVector timeVector = new IVector(2);
+	protected double[] timeVector = new double[2];
 	
 	/** The end time of this solution.*/
 	protected double endTime;
@@ -79,7 +79,6 @@ public abstract class DynamicEquilibriumPath extends EquilibriumPath {
 	protected IVector derivedX;
 	protected IVector secondDerivedX;
 	protected IMatrix forces;
-	protected IVector f;
 	
 	/**
 	 * @return the actualDeltaTime
@@ -98,14 +97,14 @@ public abstract class DynamicEquilibriumPath extends EquilibriumPath {
 	/**
 	 * @return the timeVector
 	 */
-	public IVector getTimeVector() {
+	public double[] getTimeVector() {
 		return timeVector;
 	}
 
 	/**
 	 * @param timeVector the timeVector to set
 	 */
-	public void setTimeVector(IVector timeVector) {
+	public void setTimeVector(double[] timeVector) {
 		this.timeVector = timeVector;
 	}
 
