@@ -26,7 +26,12 @@
 package br.ufmg.dees.insane.model.femModel.shape;
 
 import java.io.Serializable;
+import java.util.ArrayList;
 
+import br.ufmg.dees.insane.model.femModel.node.ElementArea;
+import br.ufmg.dees.insane.model.femModel.node.ElementLine;
+import br.ufmg.dees.insane.model.femModel.node.ElementNode;
+import br.ufmg.dees.insane.model.femModel.node.ElementVolume;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.IVector;
@@ -98,6 +103,26 @@ public abstract class CCSUnidimensional implements CartesianCoordsShape, Seriali
 	@Override
 	public int getIntegrationOrder() {
 		return 2;
+	}
+	
+	@Override
+	public ArrayList<ElementArea> getAreas(ArrayList<ElementNode> incidence) {
+		return null;
+	}
+
+	@Override
+	public ArrayList<ElementLine> getLines(ArrayList<ElementNode> incidence) {
+		ArrayList<ElementLine> lines = new ArrayList<ElementLine>();
+		ElementLine L = new ElementLine();
+		L.setNodes(incidence);
+		L.setShape(this.getLineShape());
+		lines.add(L);
+		return lines;
+	}
+
+	@Override
+	public ArrayList<ElementVolume> getVolumes(ArrayList<ElementNode> incidence) {
+		return null;
 	}
 	
 }

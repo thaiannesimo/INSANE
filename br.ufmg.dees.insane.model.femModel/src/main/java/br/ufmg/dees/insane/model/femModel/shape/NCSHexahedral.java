@@ -6,8 +6,6 @@ package br.ufmg.dees.insane.model.femModel.shape;
 import java.io.Serializable;
 import java.util.ArrayList;
 
-import br.ufmg.dees.insane.model.femModel.node.ElementArea;
-import br.ufmg.dees.insane.model.femModel.node.ElementLine;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.ElementVolume;
 import br.ufmg.dees.insane.util.IMatrix;
@@ -70,21 +68,15 @@ public abstract class NCSHexahedral implements NaturalCoordsShape, Serializable 
 	}
 
 	@Override
-	public ArrayList<ElementArea> getAreas(ArrayList<ElementNode> incidence) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
-	public ArrayList<ElementLine> getLines(ArrayList<ElementNode> incidence) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
 	public ArrayList<ElementVolume> getVolumes(ArrayList<ElementNode> incidence) {
-		// TODO Auto-generated method stub
-		return null;
+		ArrayList<ElementVolume> volume = new ArrayList<ElementVolume>();
+		ElementVolume v = new ElementVolume();
+		v.setNodes(incidence);
+		v.setIntegrationPoints(this.getIntegrationPointsNaturalCoords());
+		v.setShape(this);
+		v.setIntegrationWeights(this.getIntegrationPointsWeights());
+		volume.add(v);
+		return volume;
 	}
 
 }

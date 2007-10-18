@@ -26,7 +26,11 @@
 package br.ufmg.dees.insane.model.femModel.shape;
 
 import java.io.Serializable;
+import java.util.ArrayList;
 
+import br.ufmg.dees.insane.model.femModel.node.ElementArea;
+import br.ufmg.dees.insane.model.femModel.node.ElementLine;
+import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
 
@@ -343,6 +347,18 @@ public class H20 extends NCSHexahedral implements Serializable  {
 	@Override
 	public int getNumberOfNodes() {
 		return 20;
+	}
+
+	@Override
+	public ArrayList<ElementArea> getAreas(ArrayList<ElementNode> incidence) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public ArrayList<ElementLine> getLines(ArrayList<ElementNode> incidence) {
+		// TODO Auto-generated method stub
+		return null;
 	}
 
 }

@@ -4,7 +4,10 @@
 package br.ufmg.dees.insane.model.femModel.shape;
 
 import java.io.Serializable;
+import java.util.ArrayList;
 
+import br.ufmg.dees.insane.model.femModel.node.ElementNode;
+import br.ufmg.dees.insane.model.femModel.node.ElementVolume;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
 import br.ufmg.dees.insane.util.numericalIntegration.GaussPoint;
@@ -46,4 +49,15 @@ public abstract class NCSTetrahedral implements NaturalCoordsShape, Serializable
 		return weight;
 	}
 
+	@Override
+	public ArrayList<ElementVolume> getVolumes(ArrayList<ElementNode> incidence) {
+		ArrayList<ElementVolume> volume = new ArrayList<ElementVolume>();
+		ElementVolume v = new ElementVolume();
+		v.setNodes(incidence);
+		v.setIntegrationPoints(this.getIntegrationPointsNaturalCoords());
+		v.setShape(this);
+		v.setIntegrationWeights(this.getIntegrationPointsWeights());
+		volume.add(v);
+		return volume;
+	}
 }

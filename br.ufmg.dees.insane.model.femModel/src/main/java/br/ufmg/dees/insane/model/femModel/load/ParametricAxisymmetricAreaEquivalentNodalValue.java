@@ -63,8 +63,8 @@ public class ParametricAxisymmetricAreaEquivalentNodalValue extends ParametricAr
 		IMatrix ft = new IMatrix(nNos,ngdl);
 		ft.setZero();
 
-		IMatrix integrationPointsNaturalCoords = this.geometricShape.getIntegrationPointsNaturalCoords(); 
-		IVector integrationPointsWeights = this.geometricShape.getIntegrationPointsWeights(); 
+		IMatrix integrationPointsNaturalCoords = ((NaturalCoordsShape)this.geometricShape).getIntegrationPointsNaturalCoords(); 
+		IVector integrationPointsWeights = ((NaturalCoordsShape)this.geometricShape).getIntegrationPointsWeights(); 
 
 
 		this.fillVectorX(vectorX);

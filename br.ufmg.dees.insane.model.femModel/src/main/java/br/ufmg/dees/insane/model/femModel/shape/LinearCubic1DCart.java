@@ -181,5 +181,19 @@ public class LinearCubic1DCart extends CCSUnidimensional implements Serializable
 	public String getType() {
 		return "LinearCubic1DCart";
 	}
-	
+
+	@Override
+	public Shape getAreaShape() {
+		return this;
+	}
+
+	@Override
+	public Shape getLineShape() {
+		return this;
+	}
+
+	@Override
+	public Shape getVolumeShape() {
+		return this;
+	}
 }

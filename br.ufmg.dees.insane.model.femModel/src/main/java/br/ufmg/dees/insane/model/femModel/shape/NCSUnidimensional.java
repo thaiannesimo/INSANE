@@ -64,7 +64,7 @@ public abstract class NCSUnidimensional implements NaturalCoordsShape, Serializa
 		ElementLine L = new ElementLine();
 		L.setNodes(incidence);
 		L.setIntegrationPoints(this.getIntegrationPointsNaturalCoords());
-		L.setShape(this);
+		L.setShape(this.getLineShape());
 		L.setIntegrationWeights(this.getIntegrationPointsWeights());
 		lines.add(L);
 		return lines;

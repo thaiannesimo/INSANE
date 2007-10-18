@@ -68,7 +68,7 @@ public abstract class NCSQuadrilateral implements NaturalCoordsShape, Serializab
 		ElementArea a = new ElementArea();
 		a.setNodes(incidence);
 		a.setIntegrationPoints(this.getIntegrationPointsNaturalCoords());
-		a.setShape(this);
+		a.setShape(this.getAreaShape());
 		a.setIntegrationWeights(this.getIntegrationPointsWeights());
 		areas.add(a);
 		return areas;
@@ -77,7 +77,7 @@ public abstract class NCSQuadrilateral implements NaturalCoordsShape, Serializab
 	@Override
 	public ArrayList<ElementLine> getLines(ArrayList<ElementNode> incidence) {
 		ArrayList<ElementLine> lines = new ArrayList<ElementLine>(4);
-		NaturalCoordsShape lineShape = this.getLineShape();
+		NaturalCoordsShape lineShape = (NaturalCoordsShape)this.getLineShape();
 		IVector weigts = lineShape.getIntegrationPointsWeights();
 		ArrayList<Double> integrationCoords = lineShape.getIntegrationPointsNaturalCoords().getRow(0);
 		int numberOfGaussPoints = integrationCoords.size();

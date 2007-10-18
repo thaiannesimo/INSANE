@@ -25,6 +25,12 @@
  */
 package br.ufmg.dees.insane.model.femModel.shape;
 
+import java.util.ArrayList;
+
+import br.ufmg.dees.insane.model.femModel.node.ElementArea;
+import br.ufmg.dees.insane.model.femModel.node.ElementLine;
+import br.ufmg.dees.insane.model.femModel.node.ElementNode;
+import br.ufmg.dees.insane.model.femModel.node.ElementVolume;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
 
@@ -90,5 +96,44 @@ public interface Shape {
 	 * @return The number of nodes of this shape.
 	 */
 	public abstract int getNumberOfNodes();
+	
+	/**
+	 * Returns the lines that describes this shape.
+	 * @param incidence The element nodes
+	 * @return The lines that describes this shape.
+	 */
+	public abstract ArrayList<ElementLine> getLines(ArrayList<ElementNode> incidence);
+	
+	/**
+	 * Returns the areas that describes this shape.
+	 * @param incidence The element nodes
+	 * @return The areas that describes this shape.
+	 */
+	public abstract ArrayList<ElementArea> getAreas(ArrayList<ElementNode> incidence);
+	
+	/** 
+	 * Returns the volumes that describes this shape.
+	 * @param incidence The element nodes
+	 * @return The volumes that describes this shape.
+	 */
+	public abstract ArrayList<ElementVolume> getVolumes(ArrayList<ElementNode> incidence);
+	
+	/** 
+	 * Returns the shape that describes the volume geometry of this shape.
+	 * @return The volume shape of this shape.
+	 */
+	public abstract Shape getVolumeShape();
+	
+	/** 
+	 * Returns the shape that describes the area geometry of this shape.
+	 * @return The area shape of this shape.
+	 */
+	public abstract Shape getAreaShape();
+	
+	/** 
+	 * Returns the shape that describes the line geometry of this shape.
+	 * @return The line shape of this shape.
+	 */
+	public abstract Shape getLineShape();
 	 
 }

@@ -31,7 +31,6 @@ import java.util.ArrayList;
 import br.ufmg.dees.insane.model.femModel.node.ElementArea;
 import br.ufmg.dees.insane.model.femModel.node.ElementLine;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
-import br.ufmg.dees.insane.model.femModel.node.ElementVolume;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
 
@@ -168,12 +167,6 @@ public class Tetra4 extends NCSTetrahedral implements Serializable{
 
 	@Override
 	public ArrayList<ElementLine> getLines(ArrayList<ElementNode> incidence) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
-	public ArrayList<ElementVolume> getVolumes(ArrayList<ElementNode> incidence) {
 		// TODO Auto-generated method stub
 		return null;
 	}

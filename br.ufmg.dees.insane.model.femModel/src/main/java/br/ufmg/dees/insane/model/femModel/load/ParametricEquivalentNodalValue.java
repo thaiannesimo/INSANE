@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.model.femModel.load;
 import java.util.ListIterator;
 
 import br.ufmg.dees.insane.model.femModel.shape.NaturalCoordsShape;
+import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
 
@@ -39,7 +40,7 @@ import br.ufmg.dees.insane.util.IVector;
  */
 public abstract class ParametricEquivalentNodalValue {
 
-	protected NaturalCoordsShape geometricShape;
+	protected Shape geometricShape;
 	protected ElementLoad elmLoad;
 
 	/**
@@ -58,8 +59,8 @@ public abstract class ParametricEquivalentNodalValue {
 		IMatrix ft = new IMatrix(nNos,ngdl);
 		ft.setZero();
 
-		IMatrix integrationPointsNaturalCoords = this.geometricShape.getIntegrationPointsNaturalCoords(); 
-		IVector integrationPointsWeights = this.geometricShape.getIntegrationPointsWeights(); 
+		IMatrix integrationPointsNaturalCoords = ((NaturalCoordsShape)this.geometricShape).getIntegrationPointsNaturalCoords(); 
+		IVector integrationPointsWeights = ((NaturalCoordsShape)this.geometricShape).getIntegrationPointsWeights(); 
 
 		for(int c = 0; c <integrationPointsNaturalCoords.getNumCol();c++){
 			double[] naturalCoords = integrationPointsNaturalCoords.getColumn(c).toDoubleArray();
@@ -103,7 +104,7 @@ public abstract class ParametricEquivalentNodalValue {
 	 * The method returns the shape function of this parametric equivalent node value.
 	 * @return The shape function of this parametric equivalent node value.
 	 */
-	public NaturalCoordsShape getGeometricShape() {
+	public Shape getGeometricShape() {
 		return geometricShape;
 	}
 
