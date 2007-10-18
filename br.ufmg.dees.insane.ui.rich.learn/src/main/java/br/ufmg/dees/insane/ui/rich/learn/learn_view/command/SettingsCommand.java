@@ -25,11 +25,11 @@ import java.util.ResourceBundle;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.dialogs.SettingsDialog;
+import br.ufmg.dees.insane.commons.view.AxisPanelSettings;
 import br.ufmg.dees.insane.commons.view.DegenerationSettingsPanel;
 import br.ufmg.dees.insane.commons.view.FaceSettingsPanel;
 import br.ufmg.dees.insane.commons.view.GridPanelSettings;
 import br.ufmg.dees.insane.commons.view.VertexSettingsPanel;
-import br.ufmg.dees.insane.ui.rich.learn.learn_view.AxisPanelSettings;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.ComposerPanelSettings;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.EquationPanelSettings;
 import br.ufmg.dees.insane.ui.rich.learn.learn_view.InternalInterfaceLearn;

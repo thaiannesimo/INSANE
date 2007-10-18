@@ -6,24 +6,20 @@ import java.awt.geom.Point2D;
 import java.util.ArrayList;
 import java.util.ListIterator;
 
-import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.draw.AxisDrawLocal;
 import br.ufmg.dees.insane.draw.Draw;
-import br.ufmg.dees.insane.ui.rich.learn.learn_view.LearnViewState;
 import br.ufmg.dees.insane.util.IPoint3d;
 
 //********************************************************************************************************
 
 public class AxisComposer implements Composable{
 
-	private Assembler assembler;
 	private IView view;
 	private ArrayList<Draw> axis  = new ArrayList<Draw>();
 	private boolean isOn = true;
 	public static final String AXIS_COMPOSER = "AXIS_COMPOSER";
-	private LearnViewState viewState;
 
 //	********************************************************************************************************	
 
@@ -32,10 +28,8 @@ public class AxisComposer implements Composable{
 
 //	********************************************************************************************************
 
-	public AxisComposer(IView view, Assembler assembler){
+	public AxisComposer(IView view){
 		this.view = view;
-		this.assembler = assembler;
-		this.viewState = (LearnViewState)view.getViewState();
 	}
 
 //	********************************************************************************************************
@@ -44,7 +38,7 @@ public class AxisComposer implements Composable{
 		axis = new ArrayList<Draw>();
 		double x, y, z;
 
-        if (viewState.getAxisAtBaricenter())
+        if (view.getViewState().getAxisAtBaricenter())
         {
             x = view.getController().getBarycenter().getCoords().x;
             y = view.getController().getBarycenter().getCoords().y;
@@ -52,9 +46,9 @@ public class AxisComposer implements Composable{
         }
         else
         {
-            x = viewState.getAxisXPosition();
-            y = viewState.getAxisYPosition();
-            z = viewState.getAxisZPosition();
+            x = view.getViewState().getAxisXPosition();
+            y = view.getViewState().getAxisYPosition();
+            z = view.getViewState().getAxisZPosition();
         }
 
         IPoint3d pt = new IPoint3d(x, y, z);
@@ -67,7 +61,7 @@ public class AxisComposer implements Composable{
 		ListIterator<Draw> pts = axis.listIterator();
 		while(pts.hasNext()) {
 			AxisDrawLocal ed = (AxisDrawLocal) pts.next();
-			ed.setScale(viewState.getAxisMarkSize());
+			ed.setScale(view.getViewState().getAxisMarkSize());
 			ed.draw(g);
 		}
 
@@ -87,18 +81,6 @@ public class AxisComposer implements Composable{
 
 	public boolean contains(Point2D p2d){
 		return false;
-	}
-
-//	********************************************************************************************************
-
-	public Assembler getAssembler() {
-		return assembler;
-	}
-
-//	********************************************************************************************************
-
-	public void setAssembler(Assembler assembler) {
-		this.assembler = assembler;
 	}
 
 //	********************************************************************************************************

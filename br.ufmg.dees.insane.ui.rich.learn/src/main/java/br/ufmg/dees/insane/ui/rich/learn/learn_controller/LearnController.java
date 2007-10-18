@@ -90,7 +90,7 @@ public class LearnController extends Controller{
 		gaussComposer.setIsOn(false);
 		this.addComposer(gaussComposer);
 		
-		AxisComposer axisComposer = new AxisComposer(this.view, this.assembler);
+		AxisComposer axisComposer = new AxisComposer(this.view);
 		axisComposer.setIsOn(true);
 		this.addComposer(axisComposer);
 		

@@ -54,13 +54,6 @@ public class LearnViewState extends ViewState implements Serializable {
 
 	private VertexVisualizable pointVisualizable = new VertexVisualizable();
 	
-	private double axisMarkSize;
-    private Boolean axisVisible;
-    private Boolean axisAtBaricenter;
-    private double axisXPosition;
-    private double axisYPosition;
-    private double axisZPosition;
-
 //	********************************************************************************************************
 
 	public LearnViewState(){
@@ -73,12 +66,11 @@ public class LearnViewState extends ViewState implements Serializable {
 		super.setLimits(new Rectangle2D.Double(0.0, 0.0, 15.0, 15.0));
 		super.setLimitsInitial(new Rectangle2D.Double(0.0, 0.0, 15.0, 15.0));
 
-		axisMarkSize = 0.5;
-        axisVisible = true;
-        axisAtBaricenter = true;
-        axisXPosition = 0.0;
-        axisYPosition = 0.0;
-        axisZPosition = 0.0;
+		super.setAxisMarkSize(0.5);
+        super.setAxisAtBaricenter(true);
+        super.setAxisXPosition(0.0);
+        super.setAxisYPosition(0.0);
+        super.setAxisZPosition(0.0);
         
 		initVisualizables();
 	}
@@ -115,54 +107,6 @@ public class LearnViewState extends ViewState implements Serializable {
 
 	public void setPointVisualizable(VertexVisualizable pointVisualizable) {
 		this.pointVisualizable = pointVisualizable;
-	}
-
-	public double getAxisMarkSize() {
-		return axisMarkSize;
-	}
-
-	public void setAxisMarkSize(double axisMarkSize) {
-		this.axisMarkSize = axisMarkSize;
-	}
-
-	public Boolean getAxisVisible() {
-		return axisVisible;
-	}
-
-	public void setAxisVisible(Boolean axisVisible) {
-		this.axisVisible = axisVisible;
-	}
-
-	public Boolean getAxisAtBaricenter() {
-		return axisAtBaricenter;
-	}
-
-	public void setAxisAtBaricenter(Boolean axisAtBaricenter) {
-		this.axisAtBaricenter = axisAtBaricenter;
-	}
-
-	public double getAxisXPosition() {
-		return axisXPosition;
-	}
-
-	public void setAxisXPosition(double axisXPosition) {
-		this.axisXPosition = axisXPosition;
-	}
-
-	public double getAxisYPosition() {
-		return axisYPosition;
-	}
-
-	public void setAxisYPosition(double axisYPosition) {
-		this.axisYPosition = axisYPosition;
-	}
-
-	public double getAxisZPosition() {
-		return axisZPosition;
-	}
-
-	public void setAxisZPosition(double axisZPosition) {
-		this.axisZPosition = axisZPosition;
 	}
 
 //	********************************************************************************************************

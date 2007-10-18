@@ -113,6 +113,13 @@ public class ViewState implements Serializable {
     private GeometricTransformation geoTransform;
     private final Projection projection = new Axonometric(0,0);
     private double angleStep = 5;
+    
+    //The position of Axis XYZ and its properties
+    private Boolean axisAtBaricenter;
+    private double axisMarkSize;
+    private double axisXPosition;
+    private double axisYPosition;
+    private double axisZPosition;
 
     private boolean isInAction = false;
 
@@ -429,6 +436,46 @@ public class ViewState implements Serializable {
 
 	public void setGridColor(Color gridColor) {
 		this.gridColor = gridColor;
+	}
+
+	public Boolean getAxisAtBaricenter() {
+		return axisAtBaricenter;
+	}
+
+	public void setAxisAtBaricenter(Boolean axisAtBaricenter) {
+		this.axisAtBaricenter = axisAtBaricenter;
+	}
+
+	public double getAxisXPosition() {
+		return axisXPosition;
+	}
+
+	public void setAxisXPosition(double axisXPosition) {
+		this.axisXPosition = axisXPosition;
+	}
+
+	public double getAxisYPosition() {
+		return axisYPosition;
+	}
+
+	public void setAxisYPosition(double axisYPosition) {
+		this.axisYPosition = axisYPosition;
+	}
+
+	public double getAxisZPosition() {
+		return axisZPosition;
+	}
+
+	public void setAxisZPosition(double axisZPosition) {
+		this.axisZPosition = axisZPosition;
+	}
+
+	public double getAxisMarkSize() {
+		return axisMarkSize;
+	}
+
+	public void setAxisMarkSize(double axisMarkSize) {
+		this.axisMarkSize = axisMarkSize;
 	}
 
 

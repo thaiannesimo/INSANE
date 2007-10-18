@@ -118,6 +118,14 @@ public class Commons extends ListResourceBundle {
 		//Mark Settings Panel
 		{"uiMarkTypeSettings", "Tipo Marca"},
 		{"uiChooseMarkColorSettings", "Escolha a Cor da Marca"},	
+		
+		//Axis XYZ Settings Panel
+		{"uiAxisXYZSettings", "Axis XYZ"},
+		{"uiFeaturesAxisXYZSettings", "Features"},
+		{"uiVisibleAxisXYZSettings", "Visible"},
+		{"uiSizeAxisXYZSettings", "Size"},
+		{"uiPositionAxisXYZSettings", "Position"},
+		{"uiAtModelAxisXYZSettings", "At model's baricenter"},
 				
 		// END OF LOCALIZED KEY/VALUE PAIRS
 	};

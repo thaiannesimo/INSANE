@@ -99,16 +99,12 @@ public class Commons_pt extends ListResourceBundle {
 //------------------------------------------------------------------------------					
 		
 		{"btnOk", "Aceitar"},
-		{"btnCancel", "Cancelar"},
-		{"btnApply", "Aplicar"},	
+		{"btnCancel", "Cancelar"},				
 			
 //------------------------------------------------------------------------------
 //                        Settings Dialog
 //------------------------------------------------------------------------------	
 	
-		//Settings Dialod
-		{"uiSettingsDialog", "Di\u00e1logo de Configura\u00e7\u00f5es"},
-		
 		//Label Settings Panel
 		{"uilabelLabelSettings", "Nome"},
 		{"uiFontLabelSettings", "Fonte"},
@@ -124,25 +120,14 @@ public class Commons_pt extends ListResourceBundle {
 		{"uiMarkTypeSettings", "Tipo Marca"},
 		{"uiChooseMarkColorSettings", "Escolha a Cor da Marca"},
 		
-		//Mark Settings Panel
-		{"uiFillTypeFaceSettings", "Tipo Preench."},
-		{"uiIntensityFaceSettings", "Intens."},
-		{"uiColorFaceSettings", "Escolha a Cor da Face"},
-		
-		//Grid Settings Panel
-		{"uiGridSettings", "Gride"},
-		{"uiLimitsGridSettings", "Limites"},
-		{"uiXinitialGridSettings", "X inicial"},
-		{"uiYinitialGridSettings", "Y inicial"},
-		{"uiHeightGridSettings", "Altura"}, 
-		{"uiWidthGridSettings", "Largura"},
-		{"uiDimensionsGridSettings", "Dimensões"},
-		{"uiColorsGridSettings", "Cores"},
-		{"uiBackGroundGridSettings", "Fundo"},
-		{"uiBackGroundColorGridSettings", "Escolha a Cor do Fundo"},
-		{"uiGridColorGridSettings", "Escolha a Cor da Grade"},
-		
-		
+		//Axis XYZ Settings Panel
+		{"uiAxisXYZSettings", "Eixos XYZ"},
+		{"uiFeaturesAxisXYZSettings", "Atributos"},
+		{"uiVisibleAxisXYZSettings", "Vis\u00edvel"},
+		{"uiSizeAxisXYZSettings", "Tamanho"},
+		{"uiPositionAxisXYZSettings", "Posi\u00e7\u00e3o"},
+		{"uiAtModelAxisXYZSettings", "No baricentro do modelo"},
+				
 		// END OF LOCALIZED KEY/VALUE PAIRS
 	};
 }

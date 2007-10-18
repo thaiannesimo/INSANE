@@ -1,4 +1,4 @@
-package br.ufmg.dees.insane.ui.rich.learn.learn_view;
+package br.ufmg.dees.insane.commons.view;
 
 import java.util.ResourceBundle;
 
@@ -7,9 +7,6 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 
-import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.SettingsPanel;
-import br.ufmg.dees.insane.ui.rich.learn.learn_controller.AxisComposer;
 
 public class AxisPanelSettings extends SettingsPanel{
 
@@ -35,7 +32,7 @@ public class AxisPanelSettings extends SettingsPanel{
 
 	public AxisPanelSettings(InternalInterface parent){
 		this.parent = parent;
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.Commons", parent.getOwner().getLocale());
 		this.setLabel(bundle.getString("uiAxisXYZSettings"));
 
 		mountFeaturesPanel();
@@ -61,12 +58,12 @@ public class AxisPanelSettings extends SettingsPanel{
 		visibleCheckBox.setText(bundle.getString("uiVisibleAxisXYZSettings"));
 		visibleCheckBox.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		visibleCheckBox.setMargin(new java.awt.Insets(0, 0, 0, 0));
-		visibleCheckBox.setSelected(parent.getView().getController().getComposer(AxisComposer.AXIS_COMPOSER).isOn());
+		visibleCheckBox.setSelected(parent.getView().getController().getComposer("AXIS_COMPOSER").isOn());
 
 		sizeLabel.setText(bundle.getString("uiSizeAxisXYZSettings"));
 
 		sizeTextField.setText("0.5");
-		sizeTextField.setText(((LearnViewState)parent.getView().getViewState()).getAxisMarkSize()+"");
+		sizeTextField.setText(parent.getView().getViewState().getAxisMarkSize()+"");
 
 		javax.swing.GroupLayout axisPanelLayout = new javax.swing.GroupLayout(axisPanel);
         axisPanel.setLayout(axisPanelLayout);
@@ -98,26 +95,26 @@ public class AxisPanelSettings extends SettingsPanel{
 		positionCheckBox.setText(bundle.getString("uiAtModelAxisXYZSettings"));
 		positionCheckBox.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		positionCheckBox.setMargin(new java.awt.Insets(0, 0, 0, 0));
-		positionCheckBox.setSelected(((LearnViewState)parent.getView().getViewState()).getAxisAtBaricenter());
+		positionCheckBox.setSelected(parent.getView().getViewState().getAxisAtBaricenter());
 		
 		XYZLabel.setText("(X,Y,Z) =");
 
 		p1Label.setText("(");
 
 		XTextField.setText("0.0");
-		XTextField.setText(((LearnViewState)parent.getView().getViewState()).getAxisXPosition()+"");
+		XTextField.setText(parent.getView().getViewState().getAxisXPosition()+"");
 		XTextField.setEnabled(!positionCheckBox.isSelected());
 
 		v1Label.setText(",");
 
 		YTextField.setText("0.0");
-		YTextField.setText(((LearnViewState)parent.getView().getViewState()).getAxisYPosition()+"");
+		YTextField.setText(parent.getView().getViewState().getAxisYPosition()+"");
 		YTextField.setEnabled(!positionCheckBox.isSelected());
 		
 		v2Label.setText(",");
 
 		ZTextField.setText("0.0");
-		ZTextField.setText(((LearnViewState)parent.getView().getViewState()).getAxisZPosition()+"");
+		ZTextField.setText(parent.getView().getViewState().getAxisZPosition()+"");
 		ZTextField.setEnabled(!positionCheckBox.isSelected());
 		
 		p2Label.setText(")");
@@ -168,17 +165,17 @@ public class AxisPanelSettings extends SettingsPanel{
 	}
 
 	public void approvedPerform(){
-		parent.getView().getController().getComposer(AxisComposer.AXIS_COMPOSER).setIsOn(visibleCheckBox.isSelected());
+		parent.getView().getController().getComposer("AXIS_COMPOSER").setIsOn(visibleCheckBox.isSelected());
 		
-		((LearnViewState)parent.getView().getViewState()).setAxisMarkSize(Double.parseDouble((String)sizeTextField.getText()));
+		parent.getView().getViewState().setAxisMarkSize(Double.parseDouble((String)sizeTextField.getText()));
 		
-		((LearnViewState)parent.getView().getViewState()).setAxisAtBaricenter(positionCheckBox.isSelected());
+		parent.getView().getViewState().setAxisAtBaricenter(positionCheckBox.isSelected());
 		
-		((LearnViewState)parent.getView().getViewState()).setAxisXPosition(Double.parseDouble((String)XTextField.getText()));
+		parent.getView().getViewState().setAxisXPosition(Double.parseDouble((String)XTextField.getText()));
 		
-		((LearnViewState)parent.getView().getViewState()).setAxisYPosition(Double.parseDouble((String)YTextField.getText()));
+		parent.getView().getViewState().setAxisYPosition(Double.parseDouble((String)YTextField.getText()));
 		
-		((LearnViewState)parent.getView().getViewState()).setAxisZPosition(Double.parseDouble((String)ZTextField.getText()));
+		parent.getView().getViewState().setAxisZPosition(Double.parseDouble((String)ZTextField.getText()));
 
 		XTextField.setEnabled(!positionCheckBox.isSelected());
 		YTextField.setEnabled(!positionCheckBox.isSelected());
