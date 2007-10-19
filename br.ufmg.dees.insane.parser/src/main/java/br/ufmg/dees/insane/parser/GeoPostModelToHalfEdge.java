@@ -34,7 +34,6 @@ import java.util.LinkedList;
 
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.model.postp.Boundary;
 import br.ufmg.dees.insane.model.postp.GeoPostpModel;
 import br.ufmg.dees.insane.model.postp.Patch;
 import br.ufmg.dees.insane.model.postp.PointModel;
@@ -44,7 +43,7 @@ public class GeoPostModelToHalfEdge{
 
     private HalfEdgeDataStructure hEDataStructure;
     private ArrayList<PointModel> points;
-    private ArrayList<Boundary> boundaries;
+   // private ArrayList<Boundary> boundaries;
     private ArrayList<Patch> patches;
     private GeoPostpModel geoPostpModel;
 
@@ -55,7 +54,7 @@ public class GeoPostModelToHalfEdge{
     public GeoPostModelToHalfEdge(GeoPostpModel geoPostpModel){
 	this.points = geoPostpModel.getPoints();
 	this.patches = geoPostpModel.getPatches();
-	this.boundaries = geoPostpModel.getBoundaries();
+	//this.boundaries = geoPostpModel.getBoundaries();
 	this.hEDataStructure = new HalfEdgeDataStructure();
 	this.geoPostpModel = geoPostpModel;		
 	this.fillHalfEdge();

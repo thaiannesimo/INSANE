@@ -26,11 +26,9 @@
 
 package br.ufmg.dees.insane.parser.parserValues;
 
-import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
-import java.util.Locale;
 import java.util.Set;
 
 import br.ufmg.dees.insane.model.femModel.element.Element;
@@ -78,7 +76,7 @@ public abstract class ParserElementValue{
 	return values;
     }
 
-    private String[] getKeys(Set keys){
+    private String[] getKeys(Set<String> keys){
 	String[] result = new String[keys.size()];
 	for(int i=0;i<keys.size();i++){
 	    result[i] = (String)keys.toArray()[i];
@@ -101,9 +99,7 @@ public abstract class ParserElementValue{
     }
 
     private HashMap<String,IVector> getValidValues(ElementLoad elmLoad, StringPointValues keys){
-	NumberFormat f;
-        f = NumberFormat.getNumberInstance(Locale.UK);
-        f.setMaximumFractionDigits(14);
+	double tol = 0.000000000000001;
 	IVector values = new IVector(elmLoad.getPointLoadsList().size());
 	HashMap<String,IVector> result = new HashMap<String, IVector>();
 	for(int k=0;k<keys.getSize();k++){
@@ -111,7 +107,7 @@ public abstract class ParserElementValue{
 	    ArrayList<PointLoad> points = elmLoad.getPointLoadsList();
 	    for(int j=0; j<points.size();j++){
 		PointLoad point = points.get(j);
-		if(f.format(point.getLoad(k))!=f.format(0)){
+		if(Math.abs(point.getLoad(k)) > tol ){
 		    values = getValue(points,k);
 		    result.put(key,values);
 		    break;
