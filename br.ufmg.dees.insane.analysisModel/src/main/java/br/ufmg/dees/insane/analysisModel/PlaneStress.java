@@ -166,6 +166,7 @@ public class PlaneStress extends Plane implements Serializable{
 		Tensor.setElement(0,1,a.getElement(0,1));
 		Tensor.setElement(1,0,a.getElement(1,0));
 		Tensor.setElement(1,1,a.getElement(1,1));
+		Tensor.setElement(3,3,a.getElement(2,2));
 		return Tensor;
 	}
 
@@ -180,6 +181,7 @@ public class PlaneStress extends Plane implements Serializable{
 		Tensor.setElement(0,1,a.getElement(0,1));
 		Tensor.setElement(1,0,a.getElement(1,0));
 		Tensor.setElement(1,1,a.getElement(1,1));
+		Tensor.setElement(2,2,a.getElement(3,3));
 		return Tensor;
 	}
 

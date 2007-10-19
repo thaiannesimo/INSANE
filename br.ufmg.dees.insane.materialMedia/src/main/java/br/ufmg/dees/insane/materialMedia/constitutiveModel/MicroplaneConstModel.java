@@ -143,7 +143,7 @@ public class MicroplaneConstModel implements ConstitutiveModel ,Serializable {
 	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#check(br.ufmg.dees.insane.materialMedia.material.Material)
 	 */
 	public void check(Material mat) throws MaterialNotValid {
-		if (!(mat instanceof Kuhl)) {
+		if (!(mat instanceof Kuhl) ) {
 			throw new MaterialNotValid(this.getLabel()+" and "+mat.getClass());
 		}
 	} 
@@ -209,11 +209,17 @@ public class MicroplaneConstModel implements ConstitutiveModel ,Serializable {
 		Ct.setZero();
 		double dfdkv = ((MicroplaneDamageMaterial)mat).volDamageGrad(((Double)cv.get(MicroplaneConstModel.VOL_DAMAGE_MULTIPLIER)),((IVector)cv.get(MicroplaneConstModel.STRAINS)).getElement(0));
 		double frac1 = (((IVector)cv.get(MicroplaneConstModel.STRESS)).getElement(0)*((IVector)cv.get(MicroplaneConstModel.STRESS)).getElement(0))/((1.0 - ((Double)cv.get(MicroplaneConstModel.VOLUMETRIC_DAMAGE)))*(1.0 - ((Double)cv.get(MicroplaneConstModel.VOLUMETRIC_DAMAGE))));
-		IMatrix aux1 = ((MicroplanePointModel)am).getVolInternalVariableOperator().toMatrix().kroneckerProduct(((MicroplanePointModel)am).getVolInternalVariableOperator().toMatrix());
+		IMatrix aux11 = new IMatrix(6,1);
+		IMatrix aux12 = ((MicroplanePointModel)am).getVolInternalVariableOperator().toMatrix();
+		aux11.transpose(aux12);	
+		IMatrix aux1 = aux12.kroneckerProduct(aux11);
 		aux1.scale(dfdkv*frac1);
 		double dfdkd = ((MicroplaneDamageMaterial)mat).devDamageGrad(((Double)cv.get(MicroplaneConstModel.DEV_DAMAGE_MULTIPLIER)),((IVector)cv.get(MicroplaneConstModel.STRAINS)).getElement(1));
 		double frac2 = (((IVector)cv.get(MicroplaneConstModel.STRESS)).getElement(1)*((IVector)cv.get(MicroplaneConstModel.STRESS)).getElement(1))/((1.0 - ((Double)cv.get(MicroplaneConstModel.DEVIATORIC_DAMAGE)))*(1.0 - ((Double)cv.get(MicroplaneConstModel.DEVIATORIC_DAMAGE))));
-		IMatrix aux2 = ((MicroplanePointModel)am).getDevInternalVariableOperator((IVector)cv.get(MicroplaneConstModel.NORMAL)).toMatrix().kroneckerProduct(((MicroplanePointModel)am).getDevInternalVariableOperator((IVector)cv.get(MicroplaneConstModel.NORMAL)).toMatrix());
+		IMatrix aux22 = new IMatrix(6,1);
+		IMatrix aux21 = ((MicroplanePointModel)am).getDevInternalVariableOperator((IVector)cv.get(MicroplaneConstModel.NORMAL)).toMatrix();
+		aux22.transpose(aux21);
+		IMatrix aux2 = aux21.kroneckerProduct(aux22);
 		aux2.scale(dfdkd*frac2);
 		Ct.add(aux1,aux2);
 		double dfdkt = ((MicroplaneDamageMaterial)mat).shearDamageGrad(((Double)cv.get(MicroplaneConstModel.SHEAR_DAMAGE_MULTIPLIER)));
@@ -221,7 +227,10 @@ public class MicroplaneConstModel implements ConstitutiveModel ,Serializable {
 		shearStress.setElement(0,((IVector)cv.get(MicroplaneConstModel.STRESS)).getElement(2));
 		shearStress.setElement(1,((IVector)cv.get(MicroplaneConstModel.STRESS)).getElement(3));
 		shearStress.setElement(2,((IVector)cv.get(MicroplaneConstModel.STRESS)).getElement(4));
-		IMatrix H = shearStress.toMatrix().kroneckerProduct(shearStress.toMatrix());
+		IMatrix aux33 = new IMatrix(6,1);
+		IMatrix aux13 = shearStress.toMatrix();
+		aux33.transpose(aux13);	
+		IMatrix H = aux13.kroneckerProduct(aux33);
 		H.scale(1.0/((1.0 - ((Double)cv.get(MicroplaneConstModel.SHEAR_DAMAGE)))*(1.0 - ((Double)cv.get(MicroplaneConstModel.SHEAR_DAMAGE)))));
 		IMatrix aux3 = this.mulTEtT(H,am, mat, cv);
 		aux3.scale(dfdkt);
@@ -237,10 +246,18 @@ public class MicroplaneConstModel implements ConstitutiveModel ,Serializable {
 		this.check(am,mat);
 		IMatrix Cs = new IMatrix(6,6);
 		Cs.setZero();
-		IMatrix aux1 = ((MicroplanePointModel)am).getVolInternalVariableOperator().toMatrix().kroneckerProduct(((MicroplanePointModel)am).getVolInternalVariableOperator().toMatrix());
-		aux1.scale((1.0 - (Double)cv.get(MicroplaneConstModel.VOLUMETRIC_DAMAGE) * ((MicroplaneDamageMaterial)mat).getEvo()));
-		IMatrix aux2 = ((MicroplanePointModel)am).getDevInternalVariableOperator((IVector)cv.get(MicroplaneConstModel.NORMAL)).toMatrix().kroneckerProduct(((MicroplanePointModel)am).getDevInternalVariableOperator((IVector)cv.get(MicroplaneConstModel.NORMAL)).toMatrix());
-		aux2.scale((1.0 - (Double)cv.get(MicroplaneConstModel.DEVIATORIC_DAMAGE) * ((MicroplaneDamageMaterial)mat).getEdo()));
+		IMatrix aux11 = new IMatrix(6,1);
+		IMatrix aux12 = ((MicroplanePointModel)am).getVolInternalVariableOperator().toMatrix();
+		aux11.transpose(aux12);	
+		IMatrix aux1 = aux12.kroneckerProduct(aux11);
+		double f1 = (1.0 - (Double)cv.get(MicroplaneConstModel.VOLUMETRIC_DAMAGE) * ((MicroplaneDamageMaterial)mat).getEvo());
+		aux1.scale(f1);
+		IMatrix aux22 = new IMatrix(6,1);
+		IMatrix aux21 = ((MicroplanePointModel)am).getDevInternalVariableOperator((IVector)cv.get(MicroplaneConstModel.NORMAL)).toMatrix();
+		aux22.transpose(aux21);
+		IMatrix aux2 = aux21.kroneckerProduct(aux22);
+		double f2 = (1.0 - (Double)cv.get(MicroplaneConstModel.DEVIATORIC_DAMAGE) * ((MicroplaneDamageMaterial)mat).getEdo());
+		aux2.scale(f2);
 		Cs.add(aux1,aux2);
 		IMatrix H = ((MicroplaneDamageMaterial)mat).getEto();
 		H.scale(1.0 - ((Double)cv.get(MicroplaneConstModel.SHEAR_DAMAGE)));

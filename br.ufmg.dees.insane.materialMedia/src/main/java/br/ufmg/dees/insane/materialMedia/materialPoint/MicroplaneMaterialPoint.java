@@ -31,6 +31,7 @@ import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModel;
 import br.ufmg.dees.insane.materialMedia.material.Material;
+import br.ufmg.dees.insane.util.IVector;
 
 
 /** A class representing a Microplane as a Material Point.
@@ -42,7 +43,7 @@ public class MicroplaneMaterialPoint extends MaterialPoint{
 	private static final long serialVersionUID = 1L;
 
 	/** The components of normal vector to microplane and the weigth to numeric integration.*/
-	public double n1,n2,n3, wgt;
+	private double n1,n2,n3, wgt;
 	
 	private static final double[][] mtrx21 = new double[21][4];{
 	mtrx21[0][0] = 1.000000000000;   mtrx21[0][1] =0.000000000000;  mtrx21[0][2] =0.000000000000;  mtrx21[0][3] =0.0265214244093;
@@ -142,5 +143,42 @@ public class MicroplaneMaterialPoint extends MaterialPoint{
         this.setConstitutiveVariables(MicroplaneConstModel.MICROPLANE, this);
         this.cm.init(this.previousVariables, this.constitutiveVariables, this.continuousPointModel, this.material);
     }
+    
+    /* (non-Javadoc)
+     * @see java.lang.Object#clone()
+     */
+    @Override
+	public Object clone() throws CloneNotSupportedException {
+    	MicroplaneMaterialPoint mp = new MicroplaneMaterialPoint();
+        mp.label = this.label;
+        mp.material = this.material;
+        mp.cm = this.cm;
+        mp.continuousPointModel=this.continuousPointModel;
+        mp.n1 = this.n1;
+        mp.n2 = this.n2;
+        mp.n3 = this.n3;
+        mp.wgt = this.wgt;
+    	return mp;
+    }
+    
+    public IVector getNormal(){
+    	IVector normal = new IVector(3);
+		normal.setElement(0,this.n1);
+		normal.setElement(1,this.n2);
+		normal.setElement(2,this.n3);
+		return normal;
+    }
+	/**
+	 * @return the wgt
+	 */
+	public double getWgt() {
+		return wgt;
+	}
+	/**
+	 * @param wgt the wgt to set
+	 */
+	public void setWgt(double wgt) {
+		this.wgt = wgt;
+	}
 
 }

@@ -28,8 +28,6 @@ package br.ufmg.dees.insane.model.femModel.element;
 import java.util.ArrayList;
 import java.util.ListIterator;
 
-import br.ufmg.dees.insane.continuousPointModel.MicroplanePointModel;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.CrossSection;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegeneration;
@@ -37,7 +35,6 @@ import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.Representation;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
-import br.ufmg.dees.insane.materialMedia.materialPoint.MicroplaneMaterialPoint;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.util.INaturalCoords;
@@ -85,16 +82,23 @@ public class FrameElement extends Element {
 				e.printStackTrace();
 			}
 		}
-		else{
-			if (dg instanceof MicroplaneDegeneration) {
-				MicroplaneDegeneration mpdg = (MicroplaneDegeneration)dg;
-				for(int i = 0; i<dg.getNumberOfPoints(); i++){
-					MicroplaneConstModel mpcm = mpdg.getMicroplaneCM();
-					MicroplanePointModel mppm =  mpdg.getMicroplanePM();
-					mpdg.add(new MicroplaneMaterialPoint(mpdg.getNumberOfPoints(),i, mpdg.getMaterial(), mpcm, mppm));
+		else if (dg instanceof MicroplaneDegeneration)  {
+			MicroplaneDegeneration dgn = (MicroplaneDegeneration)dg;
+			try {
+				dgn = (MicroplaneDegeneration)((MicroplaneDegeneration)dg).clone();
+				for(int i = 0; i<dg.getMaterialPoints().size(); i++){
+					try {
+						dgn.add((MaterialPoint)(dg.getMaterialPoint(i)).clone());
+					}
+					catch (CloneNotSupportedException e) {
+						e.printStackTrace();
+					}
 				}
-				this.degenerations.add(dg);
+			} catch (CloneNotSupportedException e1) {
+				e1.printStackTrace();
 			}
+			this.degenerations.add(dgn);
+		}
 			//It must be tested for CrossSection Degeneration
 			else {
 				Degeneration dgn = new CrossSection();
@@ -111,7 +115,6 @@ public class FrameElement extends Element {
 				this.degenerations.add(dgn);
 			}
 		}
-	}
 
 	@Override
 	public void initDegenerations(){
