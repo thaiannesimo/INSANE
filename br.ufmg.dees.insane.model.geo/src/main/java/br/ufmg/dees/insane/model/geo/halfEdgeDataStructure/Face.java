@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.model.geo.halfEdgeDataStructure;
 
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.LinkedList;
@@ -44,6 +45,7 @@ public class Face implements Serializable, Cloneable{
 
     private LinkedList<Loop> loopList = new LinkedList<Loop>();
     private HashMap<String,Object> values;
+    private ArrayList<String> keys;
     private PlanarSubdivision planarSubdivision;
     private String id;
 
@@ -52,6 +54,7 @@ public class Face implements Serializable, Cloneable{
      */
     public Face(){
         this.values = new HashMap<String,Object>();
+        this.keys = new ArrayList<String>();
     }
 
     /**
@@ -61,6 +64,7 @@ public class Face implements Serializable, Cloneable{
         this.id = id;
         this.loopList.add(aloop);
         this.values = new HashMap<String,Object>();
+        this.keys = new ArrayList<String>();
     }
 
     /**
@@ -116,7 +120,10 @@ public class Face implements Serializable, Cloneable{
      * @param coords The coords to set.
      */
     public void setValue(String key, Object value){
-        this.values.put(key, value);
+	if(!this.keys.contains(key)){
+	    this.keys.add(key);
+	}
+	this.values.put(key, value);
     }
 
     /**
@@ -191,6 +198,14 @@ public class Face implements Serializable, Cloneable{
         }catch(CloneNotSupportedException e){
             throw new Error("Clonning ERROR - This should never happen!");
         }
+    }
+
+    public ArrayList<String> getKeys() {
+        return keys;
+    }
+
+    public void setKeys(ArrayList<String> keys) {
+        this.keys = keys;
     }
 
     // ****************************************************************************

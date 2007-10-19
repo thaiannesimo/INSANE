@@ -30,6 +30,7 @@
 package br.ufmg.dees.insane.model.postp;
 
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.HashMap;
 
 
@@ -50,12 +51,14 @@ public class Patch implements Serializable{
     private String[] internalPointsLabels;
 
     private HashMap<String, Object> values;
+    private ArrayList<String> keys;
 
     /** 
      * The Default constructor 
      */
     public Patch(){
 	this.values = new HashMap<String, Object>();
+	this.keys = new ArrayList<String>();
     }
 
     /** 
@@ -66,6 +69,7 @@ public class Patch implements Serializable{
     public Patch(String[] pointsLabels){
 	this.pointsLabels = pointsLabels;
 	this.values = new HashMap<String, Object>();
+	this.keys = new ArrayList<String>();
     }
 
     /**
@@ -125,6 +129,9 @@ public class Patch implements Serializable{
      * @param coords The coords to set.
      */
     public void setValue(String key, Object value) {
+	if(!this.keys.contains(key)){
+	    this.keys.add(key);
+	}
 	this.values.put(key, value);
     }
 
@@ -150,6 +157,14 @@ public class Patch implements Serializable{
      */
     public void setValues(HashMap<String, Object> values) {
 	this.values = values;
+    }
+
+    public ArrayList<String> getKeys() {
+        return keys;
+    }
+
+    public void setKeys(ArrayList<String> keys) {
+        this.keys = keys;
     }
 
 //  *******************************************************************************************

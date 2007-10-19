@@ -192,6 +192,14 @@ public class DoublePointValues extends PointValues  implements Serializable{
 	public int getSize() {
 		return this.doublePointValue.size();
 	}
+	
+	public double[] toArray(){
+	    double[] array = new double[this.doublePointValue.size()]; 
+	    for(int i = 0; i < array.length; i++){
+		array[i] = this.doublePointValue.get(i);
+	    }
+	    return array;
+	}
 
 	public void add(DoublePointValues dpv){
 		for (int i = 0; i < this.getDoublePointValue().size(); i++) {

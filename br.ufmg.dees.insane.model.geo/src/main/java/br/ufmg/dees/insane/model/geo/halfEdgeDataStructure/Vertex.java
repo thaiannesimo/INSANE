@@ -47,50 +47,56 @@ public class Vertex implements Serializable, Cloneable{
     private String id;
     private IPoint3d coords;
     private HashMap<String,Object> values;
+    private ArrayList<String> keys;
+
 
     /**
      * Default Constructor
      */
     public Vertex(){
-        this.values = new HashMap<String,Object>();
+	this.values = new HashMap<String,Object>();
+	this.keys = new ArrayList<String>();
     }
 
     /**
      * 
      */
     public Vertex(String index, Object coords){
-        this.id = index;
-        this.values = new HashMap<String,Object>();
-        this.coords = (IPoint3d)coords;
+	this.id = index;
+	this.values = new HashMap<String,Object>();
+	this.keys = new ArrayList<String>();
+	this.coords = (IPoint3d)coords;
     }
 
     /**
      * @return Returns the coords.
      */
     public Object getValue(String key){
-        return this.values.get(key);
+	return this.values.get(key);
     }
 
     /**
      * @param coords The coords to set.
      */
     public void setValue(String key, Object value){
-
-        this.values.put(key, value);
+	if(!this.keys.contains(key)){
+	    this.keys.add(key);
+	}
+	this.values.put(key, value);
     }
 
     /**
      * @return Returns the id.
      */
     public String getId(){
-        return id;
+	return id;
     }
 
     /**
      * @param id The id to set.
      */
     public void setId(String id){
-        this.id = id;
+	this.id = id;
     }
 
     /**
@@ -100,7 +106,7 @@ public class Vertex implements Serializable, Cloneable{
      * @return True if the node has the point values for the key.
      */
     public boolean valuesContainsKey(String key){
-        return this.values.containsKey(key);
+	return this.values.containsKey(key);
     }
 
     /**
@@ -109,16 +115,7 @@ public class Vertex implements Serializable, Cloneable{
      * @return Returns The values.
      */
     public HashMap<String,Object> getValues(){
-        return this.values;
-    }
-
-    /**
-     * The method set the field values from the parameter values.
-     * 
-     * @param values The values to set.
-     */
-    public void setValues(HashMap<String,Object> values){
-        this.values = values;
+	return this.values;
     }
 
     /**
@@ -127,7 +124,7 @@ public class Vertex implements Serializable, Cloneable{
      * @return Returns The coords.
      */
     public IPoint3d getCoords(){
-        return coords;
+	return coords;
     }
 
     /**
@@ -136,37 +133,40 @@ public class Vertex implements Serializable, Cloneable{
      * @param coords The coords to set.
      */
     public void setCoords(IPoint3d coords){
-        this.coords = coords;
+	this.coords = coords;
     }
 
     public ArrayList<String> getKeys(){
-        ArrayList<String> keys = new ArrayList<String>();
-        Iterator<String> itr = this.values.keySet().iterator();
-        while(itr.hasNext()){
-            keys.add(itr.next());
-        }
-        return keys;
+	return keys;
     }
 
     /** Clone method. */
     @Override
     public Object clone(){
-        try{
-            Vertex newVertex = (Vertex)super.clone();
-            newVertex.setId(this.getId());
-            newVertex.setCoords((IPoint3d)this.getCoords().clone());
+	try{
+	    Vertex newVertex = (Vertex)super.clone();
+	    newVertex.setId(this.getId());
+	    newVertex.setCoords((IPoint3d)this.getCoords().clone());
 
-            Iterator<String> itr = this.values.keySet().iterator();
-            while(itr.hasNext()){
-                String key = itr.next();
-                newVertex.values.put(key, this.values.get(key));
-            }
+	    Iterator<String> itr = this.values.keySet().iterator();
+	    while(itr.hasNext()){
+		String key = itr.next();
+		newVertex.values.put(key, this.values.get(key));
+	    }
 
-            return newVertex;
-        }catch(CloneNotSupportedException e){
-            throw new Error("Clonning ERROR - This should never happen!");
-        }
+	    return newVertex;
+	}catch(CloneNotSupportedException e){
+	    throw new Error("Clonning ERROR - This should never happen!");
+	}
     }
 
-// ****************************************************************************
+    public void setKeys(ArrayList<String> keys) {
+	this.keys = keys;
+    }
+
+    public void setValues(HashMap<String, Object> values) {
+	this.values = values;
+    }
+
+//  ****************************************************************************
 }// end of this class

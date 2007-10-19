@@ -32,60 +32,60 @@ import br.ufmg.dees.insane.util.IPoint3d;
 
 public class Value{
 
-	private String label;
-	private ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
-	private ArrayList<Double> values = new ArrayList<Double>();
+    private String label;
+    private ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
+    private ArrayList<Double> values = new ArrayList<Double>();
 
-	public Value(String label, ArrayList<IPoint3d> points,ArrayList<Double> values) {
-		this.label = label;
-		this.points = points;
-		this.values = values;
-	}
+    public Value(String label, ArrayList<IPoint3d> points,ArrayList<Double> values) {
+	this.label = label;
+	this.points = points;
+	this.values = values;
+    }
 
-	public Value(){
-	}
+    public Value(){
+    }
 
-	/**
-	 * @return the label
-	 */
-	public String getLabel() {
-		return label;
-	}
+    /**
+     * @return the label
+     */
+    public String getLabel() {
+	return label;
+    }
 
-	/**
-	 * @param label the label to set
-	 */
-	public void setLabel(String label) {
-		this.label = label;
-	}
+    /**
+     * @param label the label to set
+     */
+    public void setLabel(String label) {
+	this.label = label;
+    }
 
-	/**
-	 * @return the points
-	 */
-	public ArrayList<IPoint3d> getPoints() {
-		return points;
-	}
+    /**
+     * @return the points
+     */
+    public ArrayList<IPoint3d> getPoints() {
+	return points;
+    }
 
-	/**
-	 * @param points the points to set
-	 */
-	public void setPoints(ArrayList<IPoint3d> points) {
-		this.points = points;
-	}
+    /**
+     * @param points the points to set
+     */
+    public void setPoints(ArrayList<IPoint3d> points) {
+	this.points = points;
+    }
 
-	/**
-	 * @return the values
-	 */
-	public ArrayList<Double> getValues() {
-		return values;
-	}
+    /**
+     * @return the values
+     */
+    public ArrayList<Double> getValues() {
+	return values;
+    }
 
-	/**
-	 * @param values the values to set
-	 */
-	public void setValues(ArrayList<Double> values) {
-		this.values = values;
-	}
+    /**
+     * @param values the values to set
+     */
+    public void setValues(ArrayList<Double> values) {
+	this.values = values;
+    }
 
 
 
