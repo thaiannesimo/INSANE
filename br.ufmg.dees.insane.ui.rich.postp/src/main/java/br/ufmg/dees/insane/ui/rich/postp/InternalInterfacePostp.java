@@ -1,25 +1,29 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
- * 
- * Copyright (C) 2003-2006 Universidade Federal de Minas Gerais Escola de Engenharia Departamento de
- * Engenharia de Estruturas
- * 
- * Author's email : insane@dees.ufmg.br Author's Website : http://www.dees.ufmg.br/insane
- * 
- * This program is free software; you can redistribute it and/or modify it under the terms of the
- * GNU General Public License as published by the Free Software Foundation; either version 2 of the
- * License, or any later version.
- * 
- * This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without
- * even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
- * 
- * You should have received a copy of the GNU General Public License along with this program; if
- * not, write to the Free Software Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA
- * 02111-1307, USA.
- * 
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ *
+ * Author's email :     insane@dees.ufmg.br
+ * Author's Website :   http://www.insane.dees.ufmg.br
+ *
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ *
  */
-
 package br.ufmg.dees.insane.ui.rich.postp;
 
 import java.awt.BorderLayout;
@@ -82,53 +86,53 @@ import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.parser.FemModelToPostpModel;
 import br.ufmg.dees.insane.parser.ParserHalfEdge;
-import br.ufmg.dees.insane.ui.rich.postp.postp_controller.PostpController;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpView;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.AnimationStartStepCommand;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.AnimationStopStepCommand;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.DiscontinuosElementsContourSelectionCommand;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.DisplayCommand;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.EdgesSettingsCommand;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.EigenvaluesElementsCommand;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.EigenvaluesNodalsCommand;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.ElementsContourSelectionCommand;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.ElementsSelectionCommand;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.ExportJPEGCommand;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.ExportPNGCommand;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.ExportPSCommand;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.ExportXMLCommand;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.FaceSettingsCommand;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.GaussSelectionCommand;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.GeneralSettingsCommand;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.GraphicCommand;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.InformationCommand;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.ListDataCommand;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.MeshStateListCommand;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.ModelSelectionCommand;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.MoveCommand;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.MoveDownCommand;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.MoveLeftCommand;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.MoveRightCommand;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.MoveUpCommand;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.NodalContourSelectionCommand;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.NodesSelectionCommand;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.OpenCommand;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.PopUpCommand;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.SaveFileAsCommand;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.SaveFileCommand;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.ScaleColorsSettingsCommand;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.SetRotationXCommand;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.SetRotationYCommand;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.SetRotationZCommand;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.SetStepCommand;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.StepBackwardCommand;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.StepForwardCommand;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.VectorResultsElementsCommand;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.VectorResultsNodalsCommand;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.VerticesSettingsCommand;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.ViewGlobalAxisCommand;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.ViewLocalAxisCommand;
+import br.ufmg.dees.insane.ui.rich.postp.controller.PostpController;
+import br.ufmg.dees.insane.ui.rich.postp.view.PostpView;
+import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
+import br.ufmg.dees.insane.ui.rich.postp.view.command.AnimationStartStepCommand;
+import br.ufmg.dees.insane.ui.rich.postp.view.command.AnimationStopStepCommand;
+import br.ufmg.dees.insane.ui.rich.postp.view.command.DiscontinuosElementsContourSelectionCommand;
+import br.ufmg.dees.insane.ui.rich.postp.view.command.DisplayCommand;
+import br.ufmg.dees.insane.ui.rich.postp.view.command.EdgesSettingsCommand;
+import br.ufmg.dees.insane.ui.rich.postp.view.command.EigenvaluesElementsCommand;
+import br.ufmg.dees.insane.ui.rich.postp.view.command.EigenvaluesNodalsCommand;
+import br.ufmg.dees.insane.ui.rich.postp.view.command.ElementsContourSelectionCommand;
+import br.ufmg.dees.insane.ui.rich.postp.view.command.ElementsSelectionCommand;
+import br.ufmg.dees.insane.ui.rich.postp.view.command.ExportJPEGCommand;
+import br.ufmg.dees.insane.ui.rich.postp.view.command.ExportPNGCommand;
+import br.ufmg.dees.insane.ui.rich.postp.view.command.ExportPSCommand;
+import br.ufmg.dees.insane.ui.rich.postp.view.command.ExportXMLCommand;
+import br.ufmg.dees.insane.ui.rich.postp.view.command.FaceSettingsCommand;
+import br.ufmg.dees.insane.ui.rich.postp.view.command.GaussSelectionCommand;
+import br.ufmg.dees.insane.ui.rich.postp.view.command.GraphicCommand;
+import br.ufmg.dees.insane.ui.rich.postp.view.command.InformationCommand;
+import br.ufmg.dees.insane.ui.rich.postp.view.command.ListDataCommand;
+import br.ufmg.dees.insane.ui.rich.postp.view.command.MeshStateListCommand;
+import br.ufmg.dees.insane.ui.rich.postp.view.command.ModelSelectionCommand;
+import br.ufmg.dees.insane.ui.rich.postp.view.command.MoveCommand;
+import br.ufmg.dees.insane.ui.rich.postp.view.command.MoveDownCommand;
+import br.ufmg.dees.insane.ui.rich.postp.view.command.MoveLeftCommand;
+import br.ufmg.dees.insane.ui.rich.postp.view.command.MoveRightCommand;
+import br.ufmg.dees.insane.ui.rich.postp.view.command.MoveUpCommand;
+import br.ufmg.dees.insane.ui.rich.postp.view.command.NodalContourSelectionCommand;
+import br.ufmg.dees.insane.ui.rich.postp.view.command.NodesSelectionCommand;
+import br.ufmg.dees.insane.ui.rich.postp.view.command.OpenCommand;
+import br.ufmg.dees.insane.ui.rich.postp.view.command.PopUpCommand;
+import br.ufmg.dees.insane.ui.rich.postp.view.command.SaveFileAsCommand;
+import br.ufmg.dees.insane.ui.rich.postp.view.command.SaveFileCommand;
+import br.ufmg.dees.insane.ui.rich.postp.view.command.ScaleColorsSettingsCommand;
+import br.ufmg.dees.insane.ui.rich.postp.view.command.SetRotationXCommand;
+import br.ufmg.dees.insane.ui.rich.postp.view.command.SetRotationYCommand;
+import br.ufmg.dees.insane.ui.rich.postp.view.command.SetRotationZCommand;
+import br.ufmg.dees.insane.ui.rich.postp.view.command.SetStepCommand;
+import br.ufmg.dees.insane.ui.rich.postp.view.command.StepBackwardCommand;
+import br.ufmg.dees.insane.ui.rich.postp.view.command.StepForwardCommand;
+import br.ufmg.dees.insane.ui.rich.postp.view.command.VectorResultsElementsCommand;
+import br.ufmg.dees.insane.ui.rich.postp.view.command.VectorResultsNodalsCommand;
+import br.ufmg.dees.insane.ui.rich.postp.view.command.VerticesSettingsCommand;
+import br.ufmg.dees.insane.ui.rich.postp.view.command.ViewGlobalAxisCommand;
+import br.ufmg.dees.insane.ui.rich.postp.view.command.ViewLocalAxisCommand;
+import br.ufmg.dees.insane.xyplot.view.command.GeneralSettingsCommand;
 
 /**
  * @author Penna, Samuel & Pitangueira, Roque.

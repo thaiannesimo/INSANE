@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.parser.FemModelToPostpModel;
 import br.ufmg.dees.insane.persistence.PersistenceAsInsane;
 import br.ufmg.dees.insane.persistence.PersistenceAsXML;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.PostpViewState;
+import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 import br.ufmg.dees.insane.ui.rich.solution.view.SynchronizedSettings;
 
 /**
@@ -46,8 +46,8 @@ import br.ufmg.dees.insane.ui.rich.solution.view.SynchronizedSettings;
 public class ShowMeshValue implements Runnable{
     private FemModelToPostpModel parser;
     private StepPostp postpStep;
-    private InsaneInterface parent;
-    private PersistenceAsXML p;
+    private final InsaneInterface parent;
+    private final PersistenceAsXML p;
     private SynchronizedSettings synchSettings;
     private String modelLabel;
 

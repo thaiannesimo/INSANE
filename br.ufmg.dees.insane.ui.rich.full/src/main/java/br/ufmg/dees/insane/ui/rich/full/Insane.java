@@ -41,12 +41,12 @@ import br.ufmg.dees.insane.commons.view.SplashScreen;
 import br.ufmg.dees.insane.ui.rich.geo.view.command.NewGeoModelCommand;
 import br.ufmg.dees.insane.ui.rich.geo.view.command.OpenGeometryCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.OpenMeshModuleCommand;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.ImportFemBinCommand;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.ImportPostpXMLCommand;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.LoadFemModelBinCommand;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.LoadPostpXMLCommand;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.ModelSelectionCommand;
-import br.ufmg.dees.insane.ui.rich.postp.postp_view.command.OpenResultsCommand;
+import br.ufmg.dees.insane.ui.rich.postp.view.command.ImportFemBinCommand;
+import br.ufmg.dees.insane.ui.rich.postp.view.command.ImportPostpXMLCommand;
+import br.ufmg.dees.insane.ui.rich.postp.view.command.LoadFemModelBinCommand;
+import br.ufmg.dees.insane.ui.rich.postp.view.command.LoadPostpXMLCommand;
+import br.ufmg.dees.insane.ui.rich.postp.view.command.ModelSelectionCommand;
+import br.ufmg.dees.insane.ui.rich.postp.view.command.OpenResultsCommand;
 import br.ufmg.dees.insane.ui.rich.solution.view.command.OpenSolutionCommand;
 
 /**

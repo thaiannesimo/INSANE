@@ -34,7 +34,7 @@ import br.ufmg.dees.insane.parser.FemModelToPostpModel;
 import br.ufmg.dees.insane.parser.XYPlotPathPostp;
 import br.ufmg.dees.insane.persistence.PersistenceAsXML;
 import br.ufmg.dees.insane.ui.rich.solution.view.SynchronizedSettings;
-import br.ufmg.dees.insane.xyplot.xyplot_view.InternalInterfaceXYPlot;
+import br.ufmg.dees.insane.xyplot.view.InternalInterfaceXYPlot;
 
 /**
  * @author Penna, S. S., Pitangueira, Roque

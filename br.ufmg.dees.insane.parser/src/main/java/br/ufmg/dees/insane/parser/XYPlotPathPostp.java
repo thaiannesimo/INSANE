@@ -34,10 +34,10 @@ import java.util.Observer;
 import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.util.IPoint3d;
-import br.ufmg.dees.insane.xyplot.xyplot_model.Axis;
-import br.ufmg.dees.insane.xyplot.xyplot_model.ISequence;
-import br.ufmg.dees.insane.xyplot.xyplot_model.XYPlot;
-import br.ufmg.dees.insane.xyplot.xyplot_view.CaptionState;
+import br.ufmg.dees.insane.xyplot.model.Axis;
+import br.ufmg.dees.insane.xyplot.model.ISequence;
+import br.ufmg.dees.insane.xyplot.model.XYPlot;
+import br.ufmg.dees.insane.xyplot.view.CaptionState;
 
 public class XYPlotPathPostp extends Observable implements Observer {
 	

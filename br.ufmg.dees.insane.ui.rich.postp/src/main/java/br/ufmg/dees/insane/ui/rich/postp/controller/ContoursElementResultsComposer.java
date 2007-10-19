@@ -1,0 +1,577 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ *
+ * Author's email :     insane@dees.ufmg.br
+ * Author's Website :   http://www.insane.dees.ufmg.br
+ *
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ *
+ */
+package br.ufmg.dees.insane.ui.rich.postp.controller;
+
+import java.awt.BasicStroke;
+import java.awt.Color;
+import java.awt.Graphics2D;
+import java.awt.Point;
+import java.awt.Polygon;
+import java.awt.geom.Point2D;
+import java.text.NumberFormat;
+import java.util.ArrayList;
+import java.util.LinkedList;
+import java.util.Locale;
+
+import br.ufmg.dees.insane.commons.controller.Composable;
+import br.ufmg.dees.insane.commons.view.GeometricTransformation;
+import br.ufmg.dees.insane.commons.view.IView;
+import br.ufmg.dees.insane.draw.FaceDraw;
+import br.ufmg.dees.insane.model.geo.computationalGeometry.triangulation.Delaunay;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Loop;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.ui.rich.postp.view.Contour;
+import br.ufmg.dees.insane.ui.rich.postp.view.ContourCalculator;
+import br.ufmg.dees.insane.ui.rich.postp.view.ContoursElementsResultsVisualizable;
+import br.ufmg.dees.insane.ui.rich.postp.view.PostpView;
+import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
+import br.ufmg.dees.insane.ui.rich.postp.view.ScaleColorsVisualizable;
+import br.ufmg.dees.insane.util.IMatrix;
+import br.ufmg.dees.insane.util.IPoint3d;
+
+public class ContoursElementResultsComposer implements Composable{
+
+    private IView view;
+    private boolean isOn = true;
+    public static final String CONTOURS_ELMENTS_RESULTS = "CONTOURS_ELMENTS_RESULTS";
+
+    private HalfEdgeDataStructure modelFemMesh;
+    private HalfEdgeDataStructure modelDegenerationMesh;
+    private String key = "";
+    private LinkedList<Double> resLimits = new LinkedList<Double>();
+    private ArrayList<LinkedList<Contour>> contours = new ArrayList<LinkedList<Contour>>();
+    private LinkedList<HalfEdgeDataStructure> trianglesHalfEdgesList = new LinkedList<HalfEdgeDataStructure>();
+    private PostpViewState postpViewState;
+    private ContoursElementsResultsVisualizable elementsPlotContoursVisualizable;
+    private ScaleColorsVisualizable scaleColorsVisualizable;
+    private GeometricTransformation geoTransform;
+
+    public ContoursElementResultsComposer(){
+
+    }
+
+    public ContoursElementResultsComposer(IView view, HalfEdgeDataStructure modelFemMesh, HalfEdgeDataStructure modelDegenerationMesh){
+	this.view = view;
+	this.postpViewState = ((PostpViewState)view.getViewState());
+	this.scaleColorsVisualizable = ((PostpViewState)view.getViewState()).getScaleColorsViewState();
+	this.elementsPlotContoursVisualizable = ((PostpViewState)view.getViewState()).getElementsPlotContoursViewState();
+	this.modelFemMesh = modelFemMesh;
+	this.modelDegenerationMesh = modelDegenerationMesh;
+	this.geoTransform = view.getViewState().getGeoTransform();
+    }
+
+    public void compose(){
+	if(this.elementsPlotContoursVisualizable.isContourOnOff() && !this.view.getViewState().isInAction()){
+	    this.key = this.elementsPlotContoursVisualizable.getKeyValue();
+	    if(this.elementsPlotContoursVisualizable.isTriangulateWithNodesOnOff()){
+	        contoursElementResultsCompose();
+            }else if(!this.elementsPlotContoursVisualizable.isTriangulateWithNodesOnOff() && !this.elementsPlotContoursVisualizable.isOnMesh()){
+                contoursGaussResultsCompose();
+            }else if(this.elementsPlotContoursVisualizable.isOnMesh()){
+                 contoursNodeResultsCompose();
+            }
+	}
+	
+	if(this.elementsPlotContoursVisualizable.isDiscontinuosContourOnOff() && !this.view.getViewState().isInAction()){
+            this.key = this.elementsPlotContoursVisualizable.getKeyValue();
+            contourElementsDiscontinuosCompose();
+        }
+	
+    }
+    
+    /**
+     * Compute the contours values of node results for elements values; 
+     */
+    private void contoursNodeResultsCompose(){
+	contours = new ArrayList<LinkedList<Contour>>();
+	LinkedList<Face> faces = new LinkedList<Face>();
+	faces = modelFemMesh.getFacesList();
+	double min = this.findMinNodeValue();
+	double max = this.findMaxNodeValue();
+	for(int k = 0;k < faces.size();k++){
+	    Face t = faces.get(k);
+	    Loop loop = t.getLoopList().get(0);
+	    ContourCalculator.setDigits(((PostpViewState)this.view.getViewState()).getFracDigits());
+	    ContourCalculator calc = new ContourCalculator(scaleColorsVisualizable.getColorsPalette(), max, min);
+	    this.resLimits = calc.getRespLimits();
+	    for(int j = 0;j < loop.getHalfEdgeList().size();j++){
+		HalfEdge he = loop.getHalfEdgeList().get(j);
+		calc.addVertex(he.getVertex().getCoords(), (Double)he.getVertex().getValue(key));
+	    }
+	    calc.end();
+	    LinkedList<Contour> contoursList = new LinkedList<Contour>();
+	    contoursList = calc.getContoursMap();
+	    contours.add(contoursList);
+	}
+	((PostpController)this.view.getController()).setResLimits(resLimits);
+    }
+    
+    /**
+     * Compute the contours values of Gauss results for elements values; 
+     */
+    private void contoursGaussResultsCompose(){
+        contours = new ArrayList<LinkedList<Contour>>();
+        // creating a polygon list
+        this.triangulateGaussPoints();
+        LinkedList<Face> facesTriangle = new LinkedList<Face>();
+
+        double min = this.findMinGaussValue();
+        double max = this.findMaxGaussValue();
+        for(int i = 0;i < this.trianglesHalfEdgesList.size();i++){
+            HalfEdgeDataStructure triangulation = trianglesHalfEdgesList.get(i);
+            facesTriangle = triangulation.getFacesList();
+            for(int k = 0;k < facesTriangle.size();k++){
+                Face t = facesTriangle.get(k);
+                Loop loop = t.getLoopList().get(0);
+                ContourCalculator.setDigits(((PostpViewState)this.view.getViewState()).getFracDigits());
+                ContourCalculator calc = new ContourCalculator(this.scaleColorsVisualizable.getColorsPalette(), max, min);
+                this.resLimits = calc.getRespLimits();
+                for(int j = 0;j < loop.getHalfEdgeList().size();j++){
+                    HalfEdge he = loop.getHalfEdgeList().get(j);
+                    calc.addVertex(he.getVertex().getCoords(), (Double)he.getVertex().getValue(key));
+                }
+                calc.end();
+                LinkedList<Contour> contoursList = new LinkedList<Contour>();
+                contoursList = calc.getContoursMap();
+                contours.add(contoursList);
+            }
+            ((PostpController)this.view.getController()).setResLimits(resLimits);
+        }
+    }
+    
+    /**
+     * Compute the contours values of node and Gauss results for elements values; 
+     */
+    private void contoursElementResultsCompose(){
+        contours = new ArrayList<LinkedList<Contour>>();
+        // creating a polygon list
+        this.triangulate();
+        LinkedList<Face> facesTriangle = new LinkedList<Face>();
+
+        double min = this.findMinValue();
+        double max = this.findMaxValue();
+        for(int i = 0;i < this.trianglesHalfEdgesList.size();i++){
+            HalfEdgeDataStructure triangulation = trianglesHalfEdgesList.get(i);
+            facesTriangle = triangulation.getFacesList();
+            for(int k = 0;k < facesTriangle.size();k++){
+                Face t = facesTriangle.get(k);
+                Loop loop = t.getLoopList().get(0);
+                ContourCalculator.setDigits(((PostpViewState)this.view.getViewState()).getFracDigits());
+                ContourCalculator calc = new ContourCalculator(this.scaleColorsVisualizable.getColorsPalette(), max, min);
+                this.resLimits = calc.getRespLimits();
+                for(int j = 0;j < loop.getHalfEdgeList().size();j++){
+                    HalfEdge he = loop.getHalfEdgeList().get(j);
+                    calc.addVertex(he.getVertex().getCoords(), (Double)he.getVertex().getValue(key));
+                }
+                calc.end();
+                LinkedList<Contour> contoursList = new LinkedList<Contour>();
+                contoursList = calc.getContoursMap();
+                contours.add(contoursList);
+            }
+            ((PostpController)this.view.getController()).setResLimits(resLimits);
+        }
+        
+    }
+
+    private void contourElementsDiscontinuosCompose(){
+        contours = new ArrayList<LinkedList<Contour>>();
+        LinkedList<Face> polygons = new LinkedList<Face>();
+        HalfEdgeDataStructure triangulation = modelFemMesh;
+        polygons = triangulation.getFacesList();
+
+        double min = this.findMinDiscontinuosValue();
+        double max = this.findMaxDiscontinuosValue();
+
+        for(int k = 0;k < polygons.size();k++){
+            Face t = polygons.get(k);
+            Loop loop = t.getLoopList().get(0);
+            ContourCalculator.setDigits(((PostpViewState)this.view.getViewState()).getFracDigits());
+            ContourCalculator calc = new ContourCalculator(this.scaleColorsVisualizable.getColorsPalette(), max, min);
+            resLimits = calc.getRespLimits();
+            for(int j = 0;j < loop.getHalfEdgeList().size();j++){
+                HalfEdge he = loop.getHalfEdgeList().get(j);
+                calc.addVertex(he.getVertex().getCoords(), (Double)((ArrayList<?>)t.getValue(key)).get(j));
+            }
+            calc.end();
+            LinkedList<Contour> contoursList = new LinkedList<Contour>();
+            contoursList = calc.getContoursMap();
+            contours.add(contoursList);
+        }
+        ((PostpController)this.view.getController()).setResLimits(resLimits);
+    }
+    
+    public void triangulate(){
+        trianglesHalfEdgesList = new LinkedList<HalfEdgeDataStructure>();
+        NumberFormat f;
+        f = NumberFormat.getNumberInstance(Locale.UK);
+        f.setMaximumFractionDigits(5);
+        HalfEdgeDataStructure fem = modelFemMesh;
+        HalfEdgeDataStructure gauss = modelDegenerationMesh;
+        LinkedList<Face> faces = modelFemMesh.getFacesList();
+        for(int i = 0;i < faces.size();i++){
+            LinkedList<Vertex> vertices = new LinkedList<Vertex>();
+            // adding the first vertex of fem mesh of this face i.
+            Face faceFem = new Face((fem.getFacesList().get(i)).getId(), (fem.getFacesList().get(i)).getLoopList().get(0));
+            Vertex vertexAuxFem = fem.getVerticesFace(faceFem).get(0);
+            IPoint3d pfem = new IPoint3d(new Double(f.format((vertexAuxFem).getCoords().x)), new Double(f.format((vertexAuxFem).getCoords().y)), new Double(f.format((vertexAuxFem).getCoords().z)));
+            Vertex vfem = new Vertex(vertexAuxFem.getId(), pfem);
+            vfem.setValues((vertexAuxFem).getValues());
+            vertices.add(vfem);
+
+            // adding the first vertex of gauss mesh of this face i.
+            Face faceGauss = new Face((gauss.getFacesList().get(i)).getId(), (gauss.getFacesList().get(i)).getLoopList().get(0));
+            Vertex vertexAuxGauss = gauss.getVerticesFace(faceGauss).get(gauss.getVerticesFace(faceGauss).size() - 1);
+            IPoint3d pGauss = new IPoint3d(new Double(f.format((vertexAuxGauss).getCoords().x)), new Double(f.format((vertexAuxGauss).getCoords().y)), new Double(f.format((vertexAuxGauss).getCoords().z)));
+            Vertex vgauss = new Vertex(vertexAuxGauss.getId(), pGauss);
+            vgauss.setValues((vertexAuxGauss).getValues());
+            vertices.add(vgauss);
+
+            // adding the others vertices of the fem mesh
+            Face face = fem.getFacesList().get(i);
+            for(int j = 1;j < fem.getVerticesFace(face).size();j++){
+                LinkedList<Vertex> aux = new LinkedList<Vertex>();
+                aux = fem.getVerticesFace(face);
+                IPoint3d p = new IPoint3d(new Double(f.format((aux.get(j)).getCoords().x)), new Double(f.format((aux.get(j)).getCoords().y)), new Double(f.format((aux.get(j)).getCoords().z)));
+                Vertex v = new Vertex((aux.get(j)).getId(), p);
+                v.setValues((aux.get(j)).getValues());
+                vertices.add(v);
+            }
+
+            // adding the others vertices of the gauss mesh
+            face = gauss.getFacesList().get(i);
+            for(int j = 0;j < gauss.getVerticesFace(face).size() - 1;j++){
+                LinkedList<Vertex> aux = new LinkedList<Vertex>();
+                aux = fem.getVerticesFace(face);
+                IPoint3d p = new IPoint3d(new Double(f.format((aux.get(j)).getCoords().x)), new Double(f.format((aux.get(j)).getCoords().y)), new Double(f.format((aux.get(j)).getCoords().z)));
+                Vertex v = new Vertex((aux.get(j)).getId(), p);
+                v.setValues((aux.get(j)).getValues());
+                vertices.add(v);
+            }
+            Delaunay del = new Delaunay(vertices);
+            del.compute();
+            trianglesHalfEdgesList.add(del.fillHalfEdge());
+        }
+    }
+    
+    public void triangulateGaussPoints(){
+        trianglesHalfEdgesList = new LinkedList<HalfEdgeDataStructure>();
+        NumberFormat f;
+        f = NumberFormat.getNumberInstance(Locale.UK);
+        f.setMaximumFractionDigits(5);
+        HalfEdgeDataStructure fem = modelFemMesh;
+        HalfEdgeDataStructure gauss = modelDegenerationMesh;
+        LinkedList<Face> faces = modelFemMesh.getFacesList();
+        for(int i = 0;i < faces.size();i++){
+            LinkedList<Vertex> vertices = new LinkedList<Vertex>();
+            // adding the first vertex of gauss mesh of this face i.
+            Face faceGauss = new Face((gauss.getFacesList().get(i)).getId(), (gauss.getFacesList().get(i)).getLoopList().get(0));
+            Vertex vertexAuxGauss = gauss.getVerticesFace(faceGauss).get(gauss.getVerticesFace(faceGauss).size() - 1);
+            IPoint3d pGauss = new IPoint3d(new Double(f.format((vertexAuxGauss).getCoords().x)), new Double(f.format((vertexAuxGauss).getCoords().y)), new Double(f.format((vertexAuxGauss).getCoords().z)));
+            Vertex vgauss = new Vertex(vertexAuxGauss.getId(), pGauss);
+            vgauss.setValues((vertexAuxGauss).getValues());
+            vertices.add(vgauss);
+
+            // adding the others vertices of the gauss mesh
+            Face face = gauss.getFacesList().get(i);
+            for(int j = 0;j < gauss.getVerticesFace(face).size() - 1;j++){
+                LinkedList<Vertex> aux = new LinkedList<Vertex>();
+                aux = fem.getVerticesFace(face);
+                IPoint3d p = new IPoint3d(new Double(f.format((aux.get(j)).getCoords().x)), new Double(f.format((aux.get(j)).getCoords().y)), new Double(f.format((aux.get(j)).getCoords().z)));
+                Vertex v = new Vertex((aux.get(j)).getId(), p);
+                v.setValues((aux.get(j)).getValues());
+                vertices.add(v);
+            }
+            Delaunay del = new Delaunay(vertices);
+            del.compute();
+            trianglesHalfEdgesList.add(del.fillHalfEdge());
+        }
+    }
+
+    public boolean contains(Point2D arg0){
+	// TODO Auto-generated method stub
+	return false;
+    }
+    
+    public void draw(Graphics2D g){
+	if(this.elementsPlotContoursVisualizable.isContourOnOff() || this.elementsPlotContoursVisualizable.isDiscontinuosContourOnOff()  && !this.postpViewState.isInAction()){
+	    IMatrix m = geoTransform.getMatrix();
+	    for(int k = 0;k < this.contours.size();k++){
+		LinkedList<Contour> contoursList = new LinkedList<Contour>();
+		contoursList = this.contours.get(k);
+		for(int j = 0;j < contoursList.size() - 2;j++){
+		    Contour contour = contoursList.get(j);
+		    int[] ax = new int[contour.getContoursVertices().size()];
+		    int[] ay = new int[contour.getContoursVertices().size()];
+		    for(int i = 0;i < contour.getContoursVertices().size();i++){
+			IMatrix pt = new IMatrix(1, 4);
+			IMatrix ptL = new IMatrix(1, 4);
+			pt.setElement(0, 0, (contour.getContoursVertices().get(i)).x);
+			pt.setElement(0, 1, (contour.getContoursVertices().get(i)).y);
+			pt.setElement(0, 2, (contour.getContoursVertices().get(i)).z);
+			pt.setElement(0, 3, 1);
+			pt.mul(m);
+			ptL = pt;
+			ax[i] = ((PostpView)this.view).getDrawingArea().getViewPoint(ptL.getElement(0, 0), ptL.getElement(0, 1)).x;
+			ay[i] = ((PostpView)this.view).getDrawingArea().getViewPoint(ptL.getElement(0, 0), ptL.getElement(0, 1)).y;
+		    }
+		    Polygon s = new Polygon(ax, ay, contour.getContoursVertices().size());
+		    Color color = (scaleColorsVisualizable.getColorsPalette().get(j));
+		    g.setColor(color);
+		    g.setStroke(new BasicStroke((float)((PostpViewState)this.view.getViewState()).getRangeWidth(), BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+		    if(!scaleColorsVisualizable.isTransparent()){
+			g.draw(s);
+		    }
+		    g.fill(s);
+		}
+	    }
+	}
+	
+	if(this.elementsPlotContoursVisualizable.isOnMesh() && !this.postpViewState.isInAction()){
+	    drawTriangulation(g);
+	}
+	
+    }
+    
+    private synchronized void drawTriangulation(Graphics2D g){
+      LinkedList<Face> tfaces = new LinkedList<Face>();
+      LinkedList<Vertex> verticesList = new LinkedList<Vertex>();
+      // Drawing the faces
+      ArrayList<IPoint3d> facePoints = new ArrayList<IPoint3d>();
+      int cont = 0;
+      for(int i = 0;i < trianglesHalfEdgesList.size();i++){
+          HalfEdgeDataStructure triangulation = trianglesHalfEdgesList.get(i);
+          tfaces = triangulation.getFacesList();
+          for(int k = 0;k < tfaces.size();k++){
+              verticesList = new LinkedList<Vertex>();
+              verticesList = triangulation.getVerticesFace(tfaces.get(k));
+              facePoints = new ArrayList<IPoint3d>();
+              for(int j = 0;j < verticesList.size();j++){
+                  facePoints.add(verticesList.get(j).getCoords());
+              }
+              FaceDraw face = new FaceDraw(facePoints,this.view, tfaces.get(k));
+              face.setFillType((byte)1);
+              face.setFillOn(false);
+              face.setBoundaryOn(true);
+              g.setStroke(new BasicStroke((float)2.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+              face.draw(g);
+              cont++;
+              if(cont == 36){
+                  cont = 0;
+              }
+          }
+      }
+    }
+  
+    private double findMaxNodeValue(){
+        double vMax = 0;
+        if((this.modelFemMesh.getVerticesList().get(0)).getValues().containsKey(key)){
+            vMax = (Double)(this.modelFemMesh.getVerticesList().get(0)).getValue(key);
+        }else{
+            vMax = (Double)(this.modelFemMesh.getVerticesList().get(1)).getValue(key);
+        }
+        for(int i = 0;i < this.modelFemMesh.getVerticesList().size();i++){
+            if((this.modelFemMesh.getVerticesList().get(i)).valuesContainsKey(key)){
+                double aux = (Double)(this.modelFemMesh.getVerticesList().get(i)).getValue(key);
+                if(vMax < aux){
+                    vMax = aux;
+                }
+            }
+        }
+        return vMax;
+    }
+
+    private double findMinNodeValue(){
+        double vMin = 0;
+        if((this.modelFemMesh.getVerticesList().get(0)).getValues().containsKey(key)){
+            vMin = (Double)(this.modelFemMesh.getVerticesList().get(0)).getValue(key);
+        }else{
+            vMin = (Double)(this.modelFemMesh.getVerticesList().get(1)).getValue(key);
+        }
+        for(int i = 0;i < this.modelFemMesh.getVerticesList().size();i++){
+            if((this.modelFemMesh.getVerticesList().get(i)).valuesContainsKey(key)){
+                double aux = (Double)(this.modelFemMesh.getVerticesList().get(i)).getValue(key);
+                if(vMin > aux){
+                    vMin = aux;
+                }
+            }
+        }
+        return vMin;
+    }
+    
+    private double findMaxGaussValue(){
+        double vMax = 0;
+        if((this.modelDegenerationMesh.getVerticesList().get(0)).getValues().containsKey(key)){
+            vMax = (Double)(this.modelDegenerationMesh.getVerticesList().get(0)).getValue(key);
+        }else{
+            vMax = (Double)(this.modelDegenerationMesh.getVerticesList().get(1)).getValue(key);
+        }
+        for(int i = 0;i < this.modelDegenerationMesh.getVerticesList().size();i++){
+            if((this.modelDegenerationMesh.getVerticesList().get(i)).getValues().containsKey(key)){
+                if(vMax < (Double)(this.modelDegenerationMesh.getVerticesList().get(i)).getValue(key)){
+                    vMax = (Double)(this.modelDegenerationMesh.getVerticesList().get(i)).getValue(key);
+                }
+            }
+        }
+        return vMax;
+    }
+
+    private double findMinGaussValue(){
+        double vMin = 0;
+        if((this.modelDegenerationMesh.getVerticesList().get(0)).getValues().containsKey(key)){
+            vMin = (Double)(this.modelDegenerationMesh.getVerticesList().get(0)).getValue(key);
+        }else{
+            vMin = (Double)(this.modelDegenerationMesh.getVerticesList().get(1)).getValue(key);
+        }
+        for(int i = 0;i < this.modelDegenerationMesh.getVerticesList().size();i++){
+            if((this.modelDegenerationMesh.getVerticesList().get(i)).valuesContainsKey(key)){
+                double aux = (Double)(this.modelDegenerationMesh.getVerticesList().get(i)).getValue(key);
+                if(vMin > aux){
+                    vMin = aux;
+                }
+            }
+        }
+        return vMin;
+    }
+    
+    private double findMaxDiscontinuosValue(){
+        double vMax = 0;
+        for(int i = 0;i < this.modelFemMesh.getFacesList().size();i++){
+            Face face = this.modelFemMesh.getFacesList().get(i);
+            for(int j = 0;j < ((ArrayList<?>)face.getValue(key)).size();j++){
+                double value = (Double)((ArrayList<?>)face.getValue(key)).get(j);
+                if(vMax < value){
+                    vMax = value;
+                }
+            }
+        }
+
+        return vMax;
+    }
+
+    private double findMinDiscontinuosValue(){
+        double vMin = 0;
+        for(int i = 0;i < this.modelFemMesh.getFacesList().size();i++){
+            Face face = this.modelFemMesh.getFacesList().get(i);
+            for(int j = 0;j < ((ArrayList<?>)face.getValue(key)).size();j++){
+                double value = (Double)((ArrayList<?>)face.getValue(key)).get(j);
+                if(vMin > value){
+                    vMin = value;
+                }
+            }
+        }
+        return vMin;
+    }
+    
+    private double findMaxValue(){
+        double vMax = 0;
+        if((this.modelDegenerationMesh.getVerticesList().get(0)).getValues().containsKey(key)){
+            vMax = (Double)(this.modelDegenerationMesh.getVerticesList().get(0)).getValue(key);
+        }else{
+            vMax = (Double)(this.modelDegenerationMesh.getVerticesList().get(1)).getValue(key);
+        }
+        for(int i = 0;i < this.modelDegenerationMesh.getVerticesList().size();i++){
+            if((this.modelDegenerationMesh.getVerticesList().get(i)).getValues().containsKey(key)){
+                if(vMax < (Double)(this.modelDegenerationMesh.getVerticesList().get(i)).getValue(key)){
+                    vMax = (Double)(this.modelDegenerationMesh.getVerticesList().get(i)).getValue(key);
+                }
+            }
+        }
+
+        for(int i = 0;i < this.modelFemMesh.getVerticesList().size();i++){
+            if((this.modelFemMesh.getVerticesList().get(i)).getValues().containsKey(key)){
+                if(vMax < (Double)(this.modelFemMesh.getVerticesList().get(i)).getValue(key)){
+                    vMax = (Double)(this.modelFemMesh.getVerticesList().get(i)).getValue(key);
+                }
+            }
+        }
+
+        return vMax;
+    }
+
+    private double findMinValue(){
+        double vMin = 0;
+        if((this.modelDegenerationMesh.getVerticesList().get(0)).getValues().containsKey(key)){
+            vMin = (Double)(this.modelDegenerationMesh.getVerticesList().get(0)).getValue(key);
+        }else{
+            vMin = (Double)(this.modelDegenerationMesh.getVerticesList().get(1)).getValue(key);
+        }
+        for(int i = 0;i < this.modelDegenerationMesh.getVerticesList().size();i++){
+            if((this.modelDegenerationMesh.getVerticesList().get(i)).valuesContainsKey(key)){
+                double aux = (Double)(this.modelDegenerationMesh.getVerticesList().get(i)).getValue(key);
+                if(vMin > aux){
+                    vMin = aux;
+                }
+            }
+        }
+
+        for(int i = 0;i < this.modelFemMesh.getVerticesList().size();i++){
+            if((this.modelFemMesh.getVerticesList().get(i)).valuesContainsKey(key)){
+                double aux = (Double)(this.modelFemMesh.getVerticesList().get(i)).getValue(key);
+                if(vMin > aux){
+                    vMin = aux;
+                }
+            }
+        }
+
+        return vMin;
+    }
+
+    public void select(Point arg0){
+	// TODO Auto-generated method stub
+    }
+
+    public void selectAll(){
+	// TODO Auto-generated method stub
+    }
+
+    public boolean isOn(){
+	return isOn;
+    }
+
+    public void setIsOn(boolean isOn){
+	this.isOn = isOn;
+    }
+
+    public String getLabel(){
+	return ContoursElementResultsComposer.CONTOURS_ELMENTS_RESULTS;
+    }
+
+    @Override
+    public boolean contains(IPoint3d arg0) {
+	// TODO Auto-generated method stub
+	return false;
+    }
+
+    @Override
+    public void unSelectAll() {
+	// TODO Auto-generated method stub
+    }
+
+}// end of this class

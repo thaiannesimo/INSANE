@@ -1,0 +1,304 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ *
+ * Author's email :     insane@dees.ufmg.br
+ * Author's Website :   http://www.insane.dees.ufmg.br
+ *
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ *
+ */
+package br.ufmg.dees.insane.ui.rich.postp.controller;
+
+import java.awt.BasicStroke;
+import java.awt.Color;
+import java.awt.Graphics2D;
+import java.awt.Point;
+import java.awt.Polygon;
+import java.awt.geom.Point2D;
+import java.util.ArrayList;
+import java.util.LinkedList;
+
+import br.ufmg.dees.insane.commons.controller.Composable;
+import br.ufmg.dees.insane.commons.view.GeometricTransformation;
+import br.ufmg.dees.insane.commons.view.IView;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Loop;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.ui.rich.postp.view.Contour;
+import br.ufmg.dees.insane.ui.rich.postp.view.ContourCalculator;
+import br.ufmg.dees.insane.ui.rich.postp.view.ContoursNodalResultsVisualizable;
+import br.ufmg.dees.insane.ui.rich.postp.view.MeshVisualizable;
+import br.ufmg.dees.insane.ui.rich.postp.view.PostpView;
+import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
+import br.ufmg.dees.insane.ui.rich.postp.view.ScaleColorsVisualizable;
+import br.ufmg.dees.insane.util.IMatrix;
+import br.ufmg.dees.insane.util.IPoint3d;
+
+public class ContoursNodalResultsComposer implements Composable{
+
+    private IView view;
+    private boolean isOn = true;
+    public static final String CONTOURS_NODAL_RESULTS = "CONTOURS_NODAL_RESULTS";
+
+    private HalfEdgeDataStructure modelFemMesh;
+    private String key = "";
+    private LinkedList<Double> resLimits = new LinkedList<Double>();
+    private ArrayList<LinkedList<Contour>> contours = new ArrayList<LinkedList<Contour>>();
+    private ArrayList<LinkedList<Contour>> contoursOnMeshState = new ArrayList<LinkedList<Contour>>();
+    private PostpViewState postpViewState;
+    private MeshVisualizable meshvisualizable;
+    private ScaleColorsVisualizable scaleColorsState;
+    private ContoursNodalResultsVisualizable nodalsPlotContoursState;
+    private GeometricTransformation geoTransform;
+
+    public ContoursNodalResultsComposer(){
+
+    }
+
+    public ContoursNodalResultsComposer(IView view, HalfEdgeDataStructure modelFemMesh){
+	this.view = view;
+	this.postpViewState = ((PostpViewState)view.getViewState());
+	this.scaleColorsState = ((PostpViewState)view.getViewState()).getScaleColorsViewState();
+	this.nodalsPlotContoursState = ((PostpViewState)view.getViewState()).getNodalsPlotContoursViewState();
+	this.meshvisualizable = ((PostpViewState)view.getViewState()).getMeshVisualizable();
+	this.modelFemMesh = modelFemMesh;
+	this.geoTransform = view.getViewState().getGeoTransform();
+    }
+
+    public void compose(){
+	// drawing the nodal plot contours
+	if(this.nodalsPlotContoursState.isContourOnOff() && !this.view.getViewState().isInAction()){
+	    this.key = this.nodalsPlotContoursState.getKeyValue();
+	    contoursNodalResultsCompose();
+	}
+	// drawing the nodal plot contours on deformed shape
+	if(this.nodalsPlotContoursState.isContourMeshStateOnOff() && !this.view.getViewState().isInAction()){
+	    this.key = this.nodalsPlotContoursState.getKeyValue();
+	    contoursNodalResultsOnMeshStateCompose();
+	}
+    }
+
+    private void contoursNodalResultsCompose(){
+	contours = new ArrayList<LinkedList<Contour>>();
+	LinkedList<Face> faces = new LinkedList<Face>();
+	faces = modelFemMesh.getFacesList();
+	double min = this.findMinNodeValue();
+	double max = this.findMaxNodeValue();
+	for(int k = 0;k < faces.size();k++){
+	    Face t = faces.get(k);
+	    Loop loop = t.getLoopList().get(0);
+	    ContourCalculator.setDigits(((PostpViewState)this.view.getViewState()).getFracDigits());
+	    ContourCalculator calc = new ContourCalculator(this.scaleColorsState.getColorsPalette(), max, min);
+	    this.resLimits = calc.getRespLimits();
+	    for(int j = 0;j < loop.getHalfEdgeList().size();j++){
+		HalfEdge he = loop.getHalfEdgeList().get(j);
+		calc.addVertex(he.getVertex().getCoords(), (Double)he.getVertex().getValue(key));
+	    }
+	    calc.end();
+	    LinkedList<Contour> contoursList = new LinkedList<Contour>();
+	    contoursList = calc.getContoursMap();
+	    contours.add(contoursList);
+	}
+	((PostpController)this.view.getController()).setResLimits(resLimits);
+    }
+
+    private void contoursNodalResultsOnMeshStateCompose(){
+	contoursOnMeshState = new ArrayList<LinkedList<Contour>>();
+	LinkedList<Face> faces = new LinkedList<Face>();
+	faces = modelFemMesh.getFacesList();
+
+	double min = this.findMinNodeValue();
+	double max = this.findMaxNodeValue();
+
+	for(int k = 0;k < faces.size();k++){
+	    Face t = faces.get(k);
+	    Loop loop = t.getLoopList().get(0);
+	    ContourCalculator.setDigits(((PostpViewState)this.view.getViewState()).getFracDigits());
+	    ContourCalculator calc = new ContourCalculator(this.scaleColorsState.getColorsPalette(), max, min);
+	    resLimits = calc.getRespLimits();
+	    for(int j = 0;j < loop.getHalfEdgeList().size();j++){
+		HalfEdge he = loop.getHalfEdgeList().get(j);
+		Vertex v = he.getVertex();
+		if(((Double)v.getValue(meshvisualizable.getXKey())) == null){
+		    v.setValue(meshvisualizable.getXKey(), new Double(0));
+		}
+		if(((Double)v.getValue(meshvisualizable.getYKey())) == null){
+		    v.setValue(meshvisualizable.getYKey(), new Double(0));
+		}
+		if(((Double)v.getValue(meshvisualizable.getZKey())) == null){
+		    v.setValue(meshvisualizable.getZKey(), new Double(0));
+		}
+		double x = v.getCoords().x + ((Double)v.getValue(meshvisualizable.getXKey())).doubleValue() * meshvisualizable.getXScale();
+		double y = v.getCoords().y + ((Double)v.getValue(meshvisualizable.getYKey())).doubleValue() * meshvisualizable.getYScale();
+		double z = v.getCoords().z + ((Double)v.getValue(meshvisualizable.getZKey())).doubleValue() * meshvisualizable.getZScale();
+		IPoint3d p = new IPoint3d(x, y, z);
+		calc.addVertex(p, (Double)v.getValue(key));
+	    }
+	    calc.end();
+	    LinkedList<Contour> contoursList = new LinkedList<Contour>();
+	    contoursList = calc.getContoursMap();
+	    contoursOnMeshState.add(contoursList);
+	}
+	((PostpController)this.view.getController()).setResLimits(resLimits);
+    }
+
+    public boolean contains(Point2D arg0){
+	// TODO Auto-generated method stub
+	return false;
+    }
+
+    public void draw(Graphics2D g){
+	if(this.nodalsPlotContoursState.isContourOnOff() && !this.postpViewState.isInAction()){
+	    IMatrix m = geoTransform.getMatrix();
+	    for(int k = 0;k < this.contours.size();k++){
+		LinkedList<Contour> contoursList = new LinkedList<Contour>();
+		contoursList = this.contours.get(k);
+		for(int j = 0;j < contoursList.size() - 2;j++){
+		    Contour contour = contoursList.get(j);
+		    int[] ax = new int[contour.getContoursVertices().size()];
+		    int[] ay = new int[contour.getContoursVertices().size()];
+		    for(int i = 0;i < contour.getContoursVertices().size();i++){
+			IMatrix pt = new IMatrix(1, 4);
+			IMatrix ptL = new IMatrix(1, 4);
+			pt.setElement(0, 0, (contour.getContoursVertices().get(i)).x);
+			pt.setElement(0, 1, (contour.getContoursVertices().get(i)).y);
+			pt.setElement(0, 2, (contour.getContoursVertices().get(i)).z);
+			pt.setElement(0, 3, 1);
+			pt.mul(m);
+			ptL = pt;
+			ax[i] = ((PostpView)this.view).getDrawingArea().getViewPoint(ptL.getElement(0, 0), ptL.getElement(0, 1)).x;
+			ay[i] = ((PostpView)this.view).getDrawingArea().getViewPoint(ptL.getElement(0, 0), ptL.getElement(0, 1)).y;
+		    }
+		    Polygon s = new Polygon(ax, ay, contour.getContoursVertices().size());
+		    Color color = (this.scaleColorsState.getColorsPalette().get(j));
+		    g.setColor(color);
+		    g.setStroke(new BasicStroke((float)((PostpViewState)this.view.getViewState()).getRangeWidth(), BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+		    if(!this.scaleColorsState.isTransparent()){
+			g.draw(s);
+		    }
+		    g.fill(s);
+		}
+	    }
+	}
+
+	if(this.nodalsPlotContoursState.isContourMeshStateOnOff() && !this.postpViewState.isInAction()){
+	    IMatrix m = geoTransform.getMatrix();
+	    for(int k = 0;k < this.contoursOnMeshState.size();k++){
+		LinkedList<Contour> contoursList = new LinkedList<Contour>();
+		contoursList = this.contoursOnMeshState.get(k);
+		for(int j = 0;j < contoursList.size() - 2;j++){
+		    Contour contour = contoursList.get(j);
+		    int[] ax = new int[contour.getContoursVertices().size()];
+		    int[] ay = new int[contour.getContoursVertices().size()];
+		    for(int i = 0;i < contour.getContoursVertices().size();i++){
+			IMatrix pt = new IMatrix(1, 4);
+			IMatrix ptL = new IMatrix(1, 4);
+			pt.setElement(0, 0, (contour.getContoursVertices().get(i)).x);
+			pt.setElement(0, 1, (contour.getContoursVertices().get(i)).y);
+			pt.setElement(0, 2, (contour.getContoursVertices().get(i)).z);
+			pt.setElement(0, 3, 1);
+			pt.mul(m);
+			ptL = pt;
+			ax[i] = ((PostpView)this.view).getDrawingArea().getViewPoint(ptL.getElement(0, 0), ptL.getElement(0, 1)).x;
+			ay[i] = ((PostpView)this.view).getDrawingArea().getViewPoint(ptL.getElement(0, 0), ptL.getElement(0, 1)).y;
+		    }
+		    Polygon s = new Polygon(ax, ay, contour.getContoursVertices().size());
+		    Color color = (this.scaleColorsState.getColorsPalette().get(j));
+		    g.setColor(color);
+		    g.setStroke(new BasicStroke((float)((PostpViewState)this.view.getViewState()).getRangeWidth(), BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+		    if(!this.scaleColorsState.isTransparent()){
+			g.draw(s);
+		    }
+		    g.fill(s);
+		}
+	    }
+	}
+    }
+
+    private double findMaxNodeValue(){
+	double vMax = 0;
+	if((this.modelFemMesh.getVerticesList().get(0)).getValues().containsKey(key)){
+	    vMax = (Double)(this.modelFemMesh.getVerticesList().get(0)).getValue(key);
+	}else{
+	    vMax = (Double)(this.modelFemMesh.getVerticesList().get(1)).getValue(key);
+	}
+	for(int i = 0;i < this.modelFemMesh.getVerticesList().size();i++){
+	    if((this.modelFemMesh.getVerticesList().get(i)).valuesContainsKey(key)){
+		double aux = (Double)(this.modelFemMesh.getVerticesList().get(i)).getValue(key);
+		if(vMax < aux){
+		    vMax = aux;
+		}
+	    }
+	}
+	return vMax;
+    }
+
+    private double findMinNodeValue(){
+	double vMin = 0;
+	if((this.modelFemMesh.getVerticesList().get(0)).getValues().containsKey(key)){
+	    vMin = (Double)(this.modelFemMesh.getVerticesList().get(0)).getValue(key);
+	}else{
+	    vMin = (Double)(this.modelFemMesh.getVerticesList().get(1)).getValue(key);
+	}
+	for(int i = 0;i < this.modelFemMesh.getVerticesList().size();i++){
+	    if((this.modelFemMesh.getVerticesList().get(i)).valuesContainsKey(key)){
+		double aux = (Double)(this.modelFemMesh.getVerticesList().get(i)).getValue(key);
+		if(vMin > aux){
+		    vMin = aux;
+		}
+	    }
+	}
+	return vMin;
+    }
+
+    public void select(Point arg0){
+	// TODO Auto-generated method stub
+    }
+
+    public void selectAll(){
+	// TODO Auto-generated method stub
+    }
+
+    public boolean isOn(){
+	return isOn;
+    }
+
+    public void setIsOn(boolean isOn){
+	this.isOn = isOn;
+    }
+
+    public String getLabel(){
+	return ContoursNodalResultsComposer.CONTOURS_NODAL_RESULTS;
+    }
+
+    @Override
+    public boolean contains(IPoint3d arg0) {
+	// TODO Auto-generated method stub
+	return false;
+    }
+
+    @Override
+    public void unSelectAll() {
+	// TODO Auto-generated method stub
+    }
+
+}// end of this class

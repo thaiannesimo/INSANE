@@ -1,25 +1,29 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
- * 
- * Copyright (C) 2003-2006 Universidade Federal de Minas Gerais Escola de Engenharia Departamento de
- * Engenharia de Estruturas
- * 
- * Author's email : insane@dees.ufmg.br Author's Website : http://www.dees.ufmg.br/insane
- * 
- * This program is free software; you can redistribute it and/or modify it under the terms of the
- * GNU General Public License as published by the Free Software Foundation; either version 2 of the
- * License, or any later version.
- * 
- * This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without
- * even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
- * 
- * You should have received a copy of the GNU General Public License along with this program; if
- * not, write to the Free Software Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA
- * 02111-1307, USA.
- * 
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ *
+ * Author's email :     insane@dees.ufmg.br
+ * Author's Website :   http://www.insane.dees.ufmg.br
+ *
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ *
  */
-
 package br.ufmg.dees.insane.ui.rich.geo.controller;
 
 import java.awt.BasicStroke;
@@ -77,7 +81,7 @@ import br.ufmg.dees.insane.util.IPoint3d;
 public class GeoPrepController extends Controller {
 
     private GeoPrepModel model;
-    private PrepViewState viewState;
+    private final PrepViewState viewState;
 
 
 //  ****************************************************************************
@@ -119,7 +123,8 @@ public class GeoPrepController extends Controller {
 //  ****************************************************************************
 
     /** Draw objects. */
-    public void draw(Graphics2D g) 
+    @Override
+	public void draw(Graphics2D g) 
     {
 		Composable composable;
 		
@@ -172,7 +177,8 @@ public class GeoPrepController extends Controller {
 //  ****************************************************************************
 
     /** Composes the lists of draws. */
-    public void compose()
+    @Override
+	public void compose()
     {
     	Iterator<Composable> it = composers.iterator();
     	while(it.hasNext())
@@ -192,7 +198,8 @@ public class GeoPrepController extends Controller {
 //  ****************************************************************************
 
     /** Adds objects in the half-edge model and in a list of drawings */
-    public void add(Object obj) { }
+    @Override
+	public void add(Object obj) { }
 
 
 //  ****************************************************************************
@@ -328,7 +335,8 @@ public class GeoPrepController extends Controller {
 //  ****************************************************************************  
 
     /** Remove an especified object. */
-    public void remove(Object obj)
+    @Override
+	public void remove(Object obj)
     {
         HalfEdgeDataStructure mdlDataStructure = model.getDataStructure();
 
@@ -359,14 +367,16 @@ public class GeoPrepController extends Controller {
 //  ****************************************************************************
 
     /** Remove all draw elements. */
-    public void removeAll()
+    @Override
+	public void removeAll()
     {
     }    
 
 //  ****************************************************************************
 
     /** Remove the objects that was selected. */
-    public List<ArrayList<Object>> removeSelection()
+    @Override
+	public List<ArrayList<Object>> removeSelection()
     {
         ArrayList<ArrayList<Object>> sel = new ArrayList<ArrayList<Object>>();
 
@@ -509,7 +519,8 @@ public class GeoPrepController extends Controller {
 //  ****************************************************************************
 
     /** Verify if the model already contains one point 3d. */
-    public boolean contains(IPoint3d p3d)
+    @Override
+	public boolean contains(IPoint3d p3d)
     { 	
         IPoint3d pt;
         PlanarSubdivision plnSub = model.getDataStructure().getPlanarSubdivision();
@@ -530,7 +541,8 @@ public class GeoPrepController extends Controller {
 //  ****************************************************************************
 
     /** Without code: this method implements the Interface Controller */
-    public Point pick(Point p)
+    @Override
+	public Point pick(Point p)
     {
         return null;
     }
@@ -542,7 +554,8 @@ public class GeoPrepController extends Controller {
      * @return true if there is any selected draw in the list.
      * @return false if there is no selected draw in the list.
      */
-    public boolean isSelected()
+    @Override
+	public boolean isSelected()
     {
         Draw draw;
 
@@ -659,7 +672,8 @@ public class GeoPrepController extends Controller {
 //  ****************************************************************************
 
     /** Without code: this method implements the Interface Controller */
-    public Object get(Point2D po)
+    @Override
+	public Object get(Point2D po)
     {
         return null;
     }
@@ -739,7 +753,8 @@ public class GeoPrepController extends Controller {
 //  ****************************************************************************    
 
     /** Extends all the drawings in the drawing area. */
-    public void fit()
+    @Override
+	public void fit()
     {
         //Calculating bounds
         if (this.getPointsDraw().size() >= 2){
@@ -790,10 +805,11 @@ public class GeoPrepController extends Controller {
 //  ****************************************************************************	
 
     /** Compute the model barycenter from the vertex list. */
-    public Vertex computeBarycenter() 
+    @Override
+	public Vertex computeBarycenter() 
     {
         PlanarSubdivision plnSub = model.getDataStructure().getPlanarSubdivision();
-        this.barycenter = ComputationalGeometry.barycentre((LinkedList<Vertex>)plnSub.getVertexList());
+        this.barycenter = ComputationalGeometry.barycentre(plnSub.getVertexList());
         return this.barycenter;
     }
 

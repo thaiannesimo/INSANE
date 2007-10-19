@@ -1,0 +1,155 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ *
+ * Author's email :     insane@dees.ufmg.br
+ * Author's Website :   http://www.insane.dees.ufmg.br
+ *
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ *
+ */
+package br.ufmg.dees.insane.ui.rich.postp.view;
+
+import java.awt.Color;
+import java.io.File;
+import java.io.IOException;
+import java.util.Iterator;
+
+import javax.imageio.ImageIO;
+import javax.imageio.ImageWriter;
+import javax.imageio.stream.ImageOutputStream;
+
+import br.ufmg.dees.insane.model.femModel.FemModel;
+import br.ufmg.dees.insane.model.postp.PostpModel;
+import br.ufmg.dees.insane.parser.FemModelToPostpModel;
+import br.ufmg.dees.insane.persistence.StepModel;
+import br.ufmg.dees.insane.solution.Solution;
+import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
+
+/**
+ * This class is an implementation of the interface Command. its unabled to undo
+ * or redo. its "execute" method encodes the current drawing image as a PNG
+ * image in a given file.
+ * @author Penna, Samuel
+ */
+public class CaptureImage{
+	
+	private File figure;
+	private String fileName;
+	private Object isnFile;
+	
+	public CaptureImage(File figure, String fileName, Object isnFile){
+		this.figure = figure;
+		this.fileName = fileName;
+		this.isnFile = isnFile;
+	}
+	
+	public CaptureImage(){
+		figure = new File(fileName);
+	}
+	
+	public void capture(){
+		FemModel femModel = (FemModel)((StepModel)isnFile).getModel();
+		Solution solution = ((StepModel)isnFile).getSolution();
+        FemModelToPostpModel parserPostpModel = new FemModelToPostpModel(femModel, solution);
+		
+		PostpModel postpModel = new PostpModel();
+		try{
+			postpModel.addStep(parserPostpModel.getStepPostp());
+		}catch(Exception e1){
+			// TODO Auto-generated catch block
+			// do nothing!
+		}
+		postpModel.setLabel(figure.getName().replaceAll(".isn", ""));
+		InternalInterfacePostp intFrame = new InternalInterfacePostp();
+		intFrame.setModel(postpModel.getStepList().get(0));
+		intFrame.setPostpModel(postpModel);
+		intFrame.setTitle(postpModel.getLabel());
+		intFrame.getView().getController().init();
+		intFrame.getView().getController().compose();
+		intFrame.getView().getDrawingArea().repaint();
+		
+		PostpViewState state = (PostpViewState)(intFrame).getView().getViewState();
+		intFrame.getView().getDrawingArea().setBackground(Color.WHITE);
+		state.bgcolor = Color.WHITE;
+		state.getFaceVisualizable().setOn(true);
+		state.getEdgeVisualizable().setOn(true);
+		state.getEdgeVisualizable().setColor(new Color(0, 0, 0));
+		(state).getMeshVisualizable().setOn(true);
+		// cor laranja insane=new Color(255,156,0)
+		
+		Iterator<ImageWriter> writers = ImageIO.getImageWritersByFormatName("PNG");
+		ImageWriter writer = writers.next();
+		try{
+			ImageOutputStream ios = ImageIO.createImageOutputStream(figure);
+			writer.setOutput(ios);
+			// getting and writing the buffered image in the output stream
+			if(intFrame instanceof InternalInterfacePostp){
+				writer.write((intFrame).getView().getDrawingArea().getImage());
+			}else{
+				System.out.println("No image to capture");
+			}
+			writer.reset();
+		}catch(IllegalArgumentException e){
+			System.out.println("One of the arguments to write image is null");
+			e.printStackTrace();
+		}catch(IOException ie){
+			System.out.println("Exception occured in I/O");
+			ie.printStackTrace();
+		}
+	}
+	
+	/**
+	 * Impossible to undo - not implemented.
+	 */
+	public void undo(){
+	}
+	
+	/**
+	 * Impossible to redo - not implemented.
+	 */
+	public void redo(){
+	}
+	
+	public String getFileName(){
+		return fileName;
+	}
+	
+	public void setFileName(String fileName){
+		this.fileName = fileName;
+	}
+	
+	public Object getIsnFile(){
+		return isnFile;
+	}
+	
+	public void setIsnFile(Object isnFile){
+		this.isnFile = isnFile;
+	}
+	
+	public File getFigure(){
+		return figure;
+	}
+	
+	public void setFigure(File figure){
+		this.figure = figure;
+	}
+	
+// *****************************************************************************
+}
