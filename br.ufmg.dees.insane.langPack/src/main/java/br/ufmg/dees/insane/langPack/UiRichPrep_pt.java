@@ -266,8 +266,10 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"btnChangeColor", "Alterar..."},
 		{"btnNew", "Novo(a)..."},
 		{"btnModify", "Modificar..."},
-		{"btnRemove", "Remover..."},
+		{"btnRemove", "Remover"},
+		{"btnRemove...", "Remover..."},
 		{"btnAdd", "Adicionar"},
+		{"btnAdd...", "Adicionar..."},
 
 		//Modules buttons
 		{"modGeometry", "Geometria"},
@@ -560,9 +562,9 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		
 		
 		// Loading Dialog
-		{"dlgLoading_msg0", "Carregamentos"},
-		{"dlgLoading_msg1", "Tipo e Nome"},
-		{"dlgLoading_msg2", "Inclu\u00eddos no modelo"},
+		{"dlgLoading_msg0", "Carregamentos e Combina\u00e7\u00f5es"},
+		{"dlgLoading_msg1", "Nome/Descri\u00e7\u00e3o"},
+		{"dlgLoading_msg2", "Escolha..."},
 		{"dlgLoading_msg3", "Op\u00e7\u00f5es"},
 		{"dlgLoading_msg4", "Remover carregamento:  "},
 		{"dlgLoading_msg5", "<< Nenhum >>"},
@@ -574,6 +576,33 @@ public class UiRichPrep_pt extends ListResourceBundle {
   		{"dlgLoading_msg11", "Terremoto"},
   		{"dlgLoading_msg12", "Neve"},
   		{"dlgLoading_msg13", "Outro"},
+  		{"dlgLoading_msg14", "Combina\u00e7\u00f5es"},
+  		{"dlgLoading_msg15", "Nova combina\u00e7\u00e3o"},
+		{"dlgLoading_msg16", "Nome"},
+		{"dlgLoading_msg17", "Comb "},
+		{"dlgLoading_msg18", "J\u00e1 existe uma combina\u00e7\u00e3o com este nome."},
+		{"dlgLoading_msg19", "Remover combina\u00e7\u00e3o:  "},
+		{"dlgLoading_msg20", "Casos de carga da combina\u00e7\u00e3o selecionada"},
+		{"dlgLoading_msg21", "Caso"},
+		{"dlgLoading_msg22", "Caso de carga"},
+		{"dlgLoading_msg23", "Combina\u00e7\u00e3o / Caso de Carga"},
+		{"dlgLoading_msg24", "Tipo de fun\u00e7\u00e3o"},
+		{"dlgLoading_msg25", "Constante"},
+		{"dlgLoading_msg26", "Harm\u00f3nica"},
+		{"dlgLoading_msg27", "Ramp"},
+		{"dlgLoading_msg28", "Passo"},
+		{"dlgLoading_msg29", "Amplitude"},
+		{"dlgLoading_msg30", "Dura\u00e7\u00e3o"},
+		{"dlgLoading_msg31", "Amplitude final"},
+		{"dlgLoading_msg32", "Frequ\u00eancia"},
+		{"dlgLoading_msg33", "Per\u00edodo"},
+		{"dlgLoading_msg34", "\u00c2ngulo da fase"},
+		{"dlgLoading_msg35", "Fun\u00e7\u00e3o Escalar"},
+		{"dlgLoading_msg36", "Carregamento incremental"},
+		{"dlgLoading_msg37", "Escolha um nome!"},
+		{"dlgLoading_msg38", "Modificar caso selecionado..."},
+
+		
 
 		
 //------------------------------------------------------------------------------

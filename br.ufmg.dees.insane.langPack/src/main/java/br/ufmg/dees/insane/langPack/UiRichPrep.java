@@ -263,8 +263,10 @@ public class UiRichPrep extends ListResourceBundle {
 		{"btnChangeColor", "Change..."},
 		{"btnNew", "New..."},
 		{"btnModify", "Modify..."},
-		{"btnRemove", "Remove..."},
-		{"btnAdd", "Add..."},
+		{"btnRemove", "Remove"},
+		{"btnRemove...", "Remove..."},
+		{"btnAdd", "Add"},
+		{"btnAdd...", "Add..."},
 
 		//Modules buttons
 		{"modGeometry", "Geometry"},
@@ -561,9 +563,9 @@ public class UiRichPrep extends ListResourceBundle {
 		
 		
 		// Loading Dialog
-		{"dlgLoading_msg0", "Loadings"},
-		{"dlgLoading_msg1", "Type and Name"},
-		{"dlgLoading_msg2", "Included at model"},
+		{"dlgLoading_msg0", "Loading and Combination"},
+		{"dlgLoading_msg1", "Name/Description"},
+		{"dlgLoading_msg2", "Choose..."},
 		{"dlgLoading_msg3", "Options"},
 		{"dlgLoading_msg4", "Remove loading:  "},
 		{"dlgLoading_msg5", "<< None >>"},
@@ -575,6 +577,31 @@ public class UiRichPrep extends ListResourceBundle {
   		{"dlgLoading_msg11", "Earthquake"},
   		{"dlgLoading_msg12", "Snow"},
   		{"dlgLoading_msg13", "Other"},
+  		{"dlgLoading_msg14", "Combination"},
+  		{"dlgLoading_msg15", "New combination"},
+		{"dlgLoading_msg16", "Name"},
+		{"dlgLoading_msg17", "Comb "},
+		{"dlgLoading_msg18", "Already exist a combination with this name."},
+		{"dlgLoading_msg19", "Remove combination:  "},
+		{"dlgLoading_msg20", "Load cases of the selected combination"},
+		{"dlgLoading_msg21", "Case"},
+		{"dlgLoading_msg22", "Load Case"},
+		{"dlgLoading_msg23", "Combination / Load Case"},
+		{"dlgLoading_msg24", "Function Type"},
+		{"dlgLoading_msg25", "Constante"},
+		{"dlgLoading_msg26", "Harmonic"},
+		{"dlgLoading_msg27", "Ramp"},
+		{"dlgLoading_msg28", "Step"},
+		{"dlgLoading_msg29", "Amplitude"},
+		{"dlgLoading_msg30", "Duration"},
+		{"dlgLoading_msg31", "End amplitude"},
+		{"dlgLoading_msg32", "Frequency"},
+		{"dlgLoading_msg33", "Period"},
+		{"dlgLoading_msg34", "Phase Angle"},
+		{"dlgLoading_msg35", "Scalar Function"},
+		{"dlgLoading_msg36", "Incremental loading"},
+		{"dlgLoading_msg37", "Choose a name!"},
+		{"dlgLoading_msg38", "Change selected case..."},
 
 		
 //------------------------------------------------------------------------------
