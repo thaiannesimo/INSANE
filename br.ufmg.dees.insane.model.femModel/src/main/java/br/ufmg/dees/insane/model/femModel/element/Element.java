@@ -685,8 +685,8 @@ public abstract class Element implements java.io.Serializable {
 	 * @param key The key of the point values.
 	 * @return The node point values.
 	 */
-	public PointValues getElementValues(String key) {
-		return (PointValues)elementValues.get(key);
+	public Object getElementValues(String key) {
+		return elementValues.get(key);
 	}
 
 	/** Returns the given point in natural coordinates.
@@ -728,5 +728,19 @@ public abstract class Element implements java.io.Serializable {
 
 	private boolean convergence(IVector dV, IVector V, double tol){
 		return dV.norm()/V.norm() < tol;
+	}
+
+	/**
+	 * @return the problemDriver
+	 */
+	public ProblemDriver getProblemDriver() {
+		return problemDriver;
+	}
+
+	/**
+	 * @param problemDriver the problemDriver to set
+	 */
+	public void setProblemDriver(ProblemDriver problemDriver) {
+		this.problemDriver = problemDriver;
 	}
 }

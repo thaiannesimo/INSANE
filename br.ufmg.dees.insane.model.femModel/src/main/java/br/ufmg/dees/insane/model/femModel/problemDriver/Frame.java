@@ -44,6 +44,7 @@ import br.ufmg.dees.insane.model.femModel.shape.CCSUnidimensional;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.IVector;
+import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 
 /**
  * Class representing FrameProblemDriver
@@ -279,8 +280,8 @@ public class Frame extends SolidMech {
 			if (elm.getHeight()!=0) {
 				f1.zero();
 				f1 = new IVector(ndf);
-				double factor1 = elm.getElasticity() * elm.getThermalCoefficient() * elm.getArea() * elm.getElementValues(Element.TEMPERATURE_VARIATION).getDoublePointValue(1);
-				double factor2 = elm.getElasticity() * elm.getThermalCoefficient() * elm.getIz() / elm.getHeight() * (elm.getElementValues(Element.TEMPERATURE_VARIATION).getDoublePointValue(2) - elm.getElementValues(Element.TEMPERATURE_VARIATION).getDoublePointValue(0));
+				double factor1 = elm.getElasticity() * elm.getThermalCoefficient() * elm.getArea() * ((DoublePointValues)elm.getElementValues(Element.TEMPERATURE_VARIATION)).getDoublePointValue(1);
+				double factor2 = elm.getElasticity() * elm.getThermalCoefficient() * elm.getIz() / elm.getHeight() * (((DoublePointValues)elm.getElementValues(Element.TEMPERATURE_VARIATION)).getDoublePointValue(2) - ((DoublePointValues)elm.getElementValues(Element.TEMPERATURE_VARIATION)).getDoublePointValue(0));
 				if (anl instanceof SpaceFrame) {
 					f1.setElement(0, -factor1);
 					f1.setElement(5, -factor2);

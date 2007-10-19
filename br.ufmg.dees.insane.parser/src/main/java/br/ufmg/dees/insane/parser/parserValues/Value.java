@@ -26,34 +26,67 @@
 
 package br.ufmg.dees.insane.parser.parserValues;
 
-import java.util.HashMap;
+import java.util.ArrayList;
 
 import br.ufmg.dees.insane.util.IPoint3d;
 
 public class Value{
-    
-    private IPoint3d p;
-    private HashMap<String,Double> values = new HashMap<String, Double>();
-    
-    public Value(IPoint3d p,HashMap<String,Double> values){
-        this.p = p;
-        this.values = values;
-    }
 
-    public IPoint3d getP() {
-        return p;
-    }
+	private String label;
+	private ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
+	private ArrayList<Double> values = new ArrayList<Double>();
 
-    public void setP(IPoint3d p) {
-        this.p = p;
-    }
+	public Value(String label, ArrayList<IPoint3d> points,ArrayList<Double> values) {
+		this.label = label;
+		this.points = points;
+		this.values = values;
+	}
 
-    public HashMap<String, Double> getValues() {
-        return values;
-    }
+	public Value(){
+	}
 
-    public void setValues(HashMap<String, Double> values) {
-        this.values = values;
-    }
+	/**
+	 * @return the label
+	 */
+	public String getLabel() {
+		return label;
+	}
+
+	/**
+	 * @param label the label to set
+	 */
+	public void setLabel(String label) {
+		this.label = label;
+	}
+
+	/**
+	 * @return the points
+	 */
+	public ArrayList<IPoint3d> getPoints() {
+		return points;
+	}
+
+	/**
+	 * @param points the points to set
+	 */
+	public void setPoints(ArrayList<IPoint3d> points) {
+		this.points = points;
+	}
+
+	/**
+	 * @return the values
+	 */
+	public ArrayList<Double> getValues() {
+		return values;
+	}
+
+	/**
+	 * @param values the values to set
+	 */
+	public void setValues(ArrayList<Double> values) {
+		this.values = values;
+	}
+
+
 
 }//end of this class
