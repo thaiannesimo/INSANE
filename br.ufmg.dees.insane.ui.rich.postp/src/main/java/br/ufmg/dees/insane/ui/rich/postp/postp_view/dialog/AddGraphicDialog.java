@@ -626,19 +626,19 @@ public class AddGraphicDialog extends JFrame{
                 yMax = (pointsList.get(i)).y;
         }
 
-        if(yMax == 0){
-            yMax += 0.1;
-        }
-        if(xMax == 0){
-            xMax += 0.1;
-        }
-        
-        if(yMin == 0){
-            yMin -= 0.1;
-        }
-        if(xMin == 0){
-            xMin -= 0.1;
-        }
+//        if(yMax == 0){
+//            yMax += 0.1;
+//        }
+//        if(xMax == 0){
+//            xMax += 0.1;
+//        }
+//        
+//        if(yMin == 0){
+//            yMin -= 0.1;
+//        }
+//        if(xMin == 0){
+//            xMin -= 0.1;
+//        }
 
         if(yMax == yMin){
             yMin -= yMin / 10;
