@@ -250,13 +250,13 @@ public class MicroplaneConstModel implements ConstitutiveModel ,Serializable {
 		IMatrix aux12 = ((MicroplanePointModel)am).getVolInternalVariableOperator().toMatrix();
 		aux11.transpose(aux12);	
 		IMatrix aux1 = aux12.kroneckerProduct(aux11);
-		double f1 = (1.0 - (Double)cv.get(MicroplaneConstModel.VOLUMETRIC_DAMAGE) * ((MicroplaneDamageMaterial)mat).getEvo());
+		double f1 = (1.0 - (Double)cv.get(MicroplaneConstModel.VOLUMETRIC_DAMAGE)) * ((MicroplaneDamageMaterial)mat).getEvo();
 		aux1.scale(f1);
 		IMatrix aux22 = new IMatrix(6,1);
 		IMatrix aux21 = ((MicroplanePointModel)am).getDevInternalVariableOperator((IVector)cv.get(MicroplaneConstModel.NORMAL)).toMatrix();
 		aux22.transpose(aux21);
 		IMatrix aux2 = aux21.kroneckerProduct(aux22);
-		double f2 = (1.0 - (Double)cv.get(MicroplaneConstModel.DEVIATORIC_DAMAGE) * ((MicroplaneDamageMaterial)mat).getEdo());
+		double f2 = (1.0 - (Double)cv.get(MicroplaneConstModel.DEVIATORIC_DAMAGE)) * ((MicroplaneDamageMaterial)mat).getEdo();
 		aux2.scale(f2);
 		Cs.add(aux1,aux2);
 		IMatrix H = ((MicroplaneDamageMaterial)mat).getEto();

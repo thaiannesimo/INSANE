@@ -268,14 +268,16 @@ public class Kuhl extends MicroplaneDamageMaterial {
      */
     @Override
 	public double getEvo(){
-    	return (this.getMaterialValues(Material.ELASTICITY)/(1.0 - 2.0 * this.getMaterialValues(Material.POISSON)));
+    	double Evo = this.getMaterialValues(Material.ELASTICITY)/(1.0 - 2.0 * this.getMaterialValues(Material.POISSON));
+    	return Evo;
     }
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModel#getEdo(br.ufmg.dees.insane.materialMedia.material.Material)
      */
     @Override
 	public double getEdo(){
-    	return (this.getMaterialValues(Material.ELASTICITY)/(1.0 + this.getMaterialValues(Material.POISSON)));
+    	double Edo = this.getMaterialValues(Material.ELASTICITY)/(1.0 + this.getMaterialValues(Material.POISSON));
+    	return Edo;
     }
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModel#getEto(br.ufmg.dees.insane.materialMedia.material.Material)
