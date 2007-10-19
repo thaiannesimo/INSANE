@@ -32,7 +32,6 @@ package br.ufmg.dees.insane.xyplot.xyplot_model;
 
 import java.io.Serializable;
 import java.util.ArrayList;
-import java.util.List;
 import java.util.ListIterator;
 
 
@@ -191,7 +190,7 @@ public class XYPlot implements Serializable{
 	 * @return  The axisList of this graphic.
 	 * @uml.property  name="axisList"
 	 */
-	public List<Axis> getAxisList(){
+	public ArrayList<Axis> getAxisList(){
 		return axisList;
 	}
 	

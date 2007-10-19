@@ -39,41 +39,40 @@ import br.ufmg.dees.insane.xyplot.xyplot_view.InternalInterfaceXYPlot;
  * @since  January 2004
  */
 public class GridCommand implements Command {
-	
-    private InternalInterfaceXYPlot parent;
-    
-//*****************************************************************************
-	
+
+    private final InternalInterfaceXYPlot parent;
+
+//  *****************************************************************************
+
     /** Creates new GridCommand */
     public GridCommand(JInternalFrame parent) {
         this.parent = (InternalInterfaceXYPlot)parent;
     }
-	
-//*****************************************************************************
-	
+
+//  *****************************************************************************
+
     public void execute() {
-    	
+
         if (parent.getView().getViewState().isGridOn()) {
-        	parent.getView().getViewState().setGrid(false);
-			//parent.getView().getDrawingArea().setGrid(false);
+            parent.getView().getViewState().setGrid(false);
+            parent.getView().getDrawingArea().setGrid(false);
         } else {
-        	parent.getView().getViewState().setGrid(true);
-			//parent.getView().getDrawingArea().setGrid(true);
+            parent.getView().getViewState().setGrid(true);
+            parent.getView().getDrawingArea().setGrid(false);
         }
-        
+
         parent.getView().getDrawingArea().repaint();
-		//parent.setStateButtons();
     }
-    
-//*****************************************************************************
-	
+
+//  *****************************************************************************
+
     public void undo() {
     }
-	
-//*****************************************************************************
-	
+
+//  *****************************************************************************
+
     public void redo() {
     }
-    
-//*****************************************************************************
+
+//  *****************************************************************************
 }
