@@ -5,7 +5,10 @@ package br.ufmg.dees.insane.model.femModel.shape;
 
 import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.Iterator;
 
+import br.ufmg.dees.insane.model.femModel.node.ElementArea;
+import br.ufmg.dees.insane.model.femModel.node.ElementLine;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.ElementVolume;
 import br.ufmg.dees.insane.util.IMatrix;
@@ -60,4 +63,56 @@ public abstract class NCSTetrahedral implements NaturalCoordsShape, Serializable
 		volume.add(v);
 		return volume;
 	}
+
+	@Override
+	public ArrayList<ElementArea> getAreas(ArrayList<ElementNode> incidence) {
+			ArrayList<ElementArea> areas = new ArrayList<ElementArea>(4);
+			NaturalCoordsShape areaShape = (NaturalCoordsShape)this.getAreaShape();
+			IVector weigts = areaShape.getIntegrationPointsWeights();
+			IMatrix integrationCoords = areaShape.getIntegrationPointsNaturalCoords();
+			areas.add(this.getA1(incidence, integrationCoords));
+			areas.add(this.getA2(incidence, integrationCoords));
+			areas.add(this.getA3(incidence, integrationCoords));
+			areas.add(this.getA4(incidence, integrationCoords));
+			Iterator<ElementArea> it = areas.iterator();
+			while (it.hasNext()) {
+				ElementArea area = it.next();
+				area.setIntegrationWeights(weigts);
+				area.setShape(areaShape);
+			}
+			return areas;
+		}
+
+	@Override
+	public ArrayList<ElementLine> getLines(ArrayList<ElementNode> incidence) {
+		ArrayList<ElementLine> lines = new ArrayList<ElementLine>(6);
+		NaturalCoordsShape lineShape = (NaturalCoordsShape)this.getLineShape();
+		IVector weigts = lineShape.getIntegrationPointsWeights();
+		IMatrix integrationCoords = lineShape.getIntegrationPointsNaturalCoords();
+		lines.add(this.getL1(incidence, integrationCoords));
+		lines.add(this.getL2(incidence, integrationCoords));
+		lines.add(this.getL3(incidence, integrationCoords));
+		lines.add(this.getL4(incidence, integrationCoords));
+		lines.add(this.getL5(incidence, integrationCoords));
+		lines.add(this.getL6(incidence, integrationCoords));
+		Iterator<ElementLine> it = lines.iterator();
+		while (it.hasNext()) {
+			ElementLine line = it.next();
+			line.setIntegrationWeights(weigts);
+			line.setShape(lineShape);
+		}
+		return lines;
+	}
+	
+	protected abstract ElementArea getA1(ArrayList<ElementNode> incidence, IMatrix integrationCoords);
+	protected abstract ElementArea getA2(ArrayList<ElementNode> incidence, IMatrix integrationCoords);
+	protected abstract ElementArea getA3(ArrayList<ElementNode> incidence, IMatrix integrationCoords);
+	protected abstract ElementArea getA4(ArrayList<ElementNode> incidence, IMatrix integrationCoords);
+	
+	protected abstract ElementLine getL1(ArrayList<ElementNode> incidence, IMatrix integrationCoords);
+	protected abstract ElementLine getL2(ArrayList<ElementNode> incidence, IMatrix integrationCoords);
+	protected abstract ElementLine getL3(ArrayList<ElementNode> incidence, IMatrix integrationCoords);
+	protected abstract ElementLine getL4(ArrayList<ElementNode> incidence, IMatrix integrationCoords);
+	protected abstract ElementLine getL5(ArrayList<ElementNode> incidence, IMatrix integrationCoords);
+	protected abstract ElementLine getL6(ArrayList<ElementNode> incidence, IMatrix integrationCoords);
 }
