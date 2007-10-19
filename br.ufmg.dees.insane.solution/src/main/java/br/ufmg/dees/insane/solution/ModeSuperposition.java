@@ -110,9 +110,10 @@ public abstract class ModeSuperposition extends DynamicEquilibriumPath implement
 			if(solveModalProblem) {
 				this.modalSolver();
 				this.initialAcceleration();
+				assembler.setSecondDerivedXu(this.secondDerivedX);
 				solveModalProblem=false;
 			}
-
+			
 			//Persisting initial conditions
 			this.currentStep = 0;
 			timeVector[0] = 0.0;
@@ -192,7 +193,18 @@ public abstract class ModeSuperposition extends DynamicEquilibriumPath implement
 			principalDampVector.setElement(i, 2*omega.getElement(i)*principalDampVector.getElement(i));
 		}
 	}
-
+	
+	@Override
+	protected IMatrix getRayleighDampingMatrix() {
+		IMatrix aux = new IMatrix(auu.getNumRow(), auu.getNumCol());
+		aux.setIdentity();
+		aux.scale(this.rayleighCoefficientA);
+		IMatrix aux1 = this.globalToPrincipal(cuu);
+		aux1.scale(this.rayleighCoefficientB);
+		aux.add(aux1);
+		return aux;
+	}
+	
 	/**
 	 * Creates damping matrix accordingly to damping type
 	 */
@@ -202,7 +214,6 @@ public abstract class ModeSuperposition extends DynamicEquilibriumPath implement
 		} 
 		else if (this.dampingType.equals(DynamicEquilibriumPath.RAYLEIGH_DAMPING)) {
 			buu = this.getRayleighDampingMatrix();
-			buu = this.principalDirectionProjector(buu);
 			xi = new IVector(buu.getNumRow());
 			for (int i=0; i<buu.getNumRow(); i++) {
 				xi.setElement(i, buu.getElement(i, i));
@@ -390,7 +401,20 @@ public abstract class ModeSuperposition extends DynamicEquilibriumPath implement
 
 		return xp;
 	}
-
+	
+	/**
+	 * Diagonalizes the given matrix to the global directions.
+	 * @return the given matrix diagonalized to the global directions
+	 * @param the matrix to be diagonalized.
+	 */
+	protected IMatrix globalToPrincipal(IMatrix matrix) {
+		IMatrix aux = new IMatrix(myModal.getNumOfModes(), matrix.getNumCol());
+		aux.mulTransposeLeft(myModal.getEigenVectors(), matrix);
+		IMatrix aux1 = new IMatrix(myModal.getNumOfModes(), myModal.getNumOfModes());
+		aux1.mul(aux, myModal.getEigenVectors());
+		return aux1;
+	}
+	
 	/**
 	 * Obtains the projection of a principal vector in the global directions.
 	 * @return aux the projection of the given principal vector in the global directions.

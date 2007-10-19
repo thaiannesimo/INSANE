@@ -276,7 +276,17 @@ public class DirectIntegration extends DynamicEquilibriumPath {
 		aux.LUDBackSolve(lu, f, p);
 		secondDerivedX = new IVector(aux);
 	}
-
+	
+	@Override
+	protected IMatrix getRayleighDampingMatrix() {
+		IMatrix aux = new IMatrix(auu);
+		aux.scale(this.rayleighCoefficientA);
+		IMatrix aux1 = new IMatrix(cuu);
+		aux1.scale(this.rayleighCoefficientB);
+		aux.add(aux1);
+		return aux;
+	}
+	
 	/**
 	 * @return the newmarkFactor
 	 */

@@ -194,14 +194,7 @@ public abstract class DynamicEquilibriumPath extends EquilibriumPath {
 	 * C = ar1*M + ar2*K
 	 * @return The Rayleigh damping matrix
 	 */
-	protected IMatrix getRayleighDampingMatrix() {
-		IMatrix aux = new IMatrix(auu);
-		aux.scale(this.rayleighCoefficientA);
-		IMatrix aux1 = new IMatrix(cuu);
-		aux1.scale(this.rayleighCoefficientB);
-		aux.add(aux1);
-		return aux;
-	}
+	protected abstract IMatrix getRayleighDampingMatrix();
 	
 
 	/** 
