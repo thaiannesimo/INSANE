@@ -49,6 +49,12 @@ import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.InsaneProperties;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.CommandHolder;
+import br.ufmg.dees.insane.commons.command.FitCommand;
+import br.ufmg.dees.insane.commons.command.LastZoomCommand;
+import br.ufmg.dees.insane.commons.command.ZoomAllCommand;
+import br.ufmg.dees.insane.commons.command.ZoomCommand;
+import br.ufmg.dees.insane.commons.command.ZoomInCommand;
+import br.ufmg.dees.insane.commons.command.ZoomOutCommand;
 import br.ufmg.dees.insane.commons.view.CmdButton;
 import br.ufmg.dees.insane.commons.view.CmdMenu;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
@@ -58,18 +64,12 @@ import br.ufmg.dees.insane.xyplot.controller.XYPlotController;
 import br.ufmg.dees.insane.xyplot.model.XYPlot;
 import br.ufmg.dees.insane.xyplot.view.command.AxisSettingsCommand;
 import br.ufmg.dees.insane.xyplot.view.command.CaptionCommand;
-import br.ufmg.dees.insane.xyplot.view.command.FitCommand;
 import br.ufmg.dees.insane.xyplot.view.command.GeneralSettingsCommand;
 import br.ufmg.dees.insane.xyplot.view.command.GridSettingsCommand;
-import br.ufmg.dees.insane.xyplot.view.command.LastZoomCommand;
 import br.ufmg.dees.insane.xyplot.view.command.LimitsSettingsCommand;
 import br.ufmg.dees.insane.xyplot.view.command.ListDataCommand;
 import br.ufmg.dees.insane.xyplot.view.command.SelectCommand;
 import br.ufmg.dees.insane.xyplot.view.command.SequenceSettingsCommand;
-import br.ufmg.dees.insane.xyplot.view.command.ZoomAllCommand;
-import br.ufmg.dees.insane.xyplot.view.command.ZoomCommand;
-import br.ufmg.dees.insane.xyplot.view.command.ZoomInCommand;
-import br.ufmg.dees.insane.xyplot.view.command.ZoomOutCommand;
 
 /**
  * @author  Samuel Silva Penna

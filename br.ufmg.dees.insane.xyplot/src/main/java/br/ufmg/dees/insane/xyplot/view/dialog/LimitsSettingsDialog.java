@@ -37,11 +37,11 @@ import javax.swing.BoxLayout;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
+import br.ufmg.dees.insane.commons.command.ZoomAllCommand;
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.dialogs.SimpleDialog;
 import br.ufmg.dees.insane.commons.view.ViewState;
 import br.ufmg.dees.insane.xyplot.view.InternalInterfaceXYPlot;
-import br.ufmg.dees.insane.xyplot.view.command.ZoomAllCommand;
 
 /**
  * A class representing creation dialog on screen.<br>

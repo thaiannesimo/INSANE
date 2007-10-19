@@ -104,6 +104,7 @@ import br.ufmg.dees.insane.ui.rich.postp.view.command.ExportPSCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.ExportXMLCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.FaceSettingsCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.GaussSelectionCommand;
+import br.ufmg.dees.insane.ui.rich.postp.view.command.GeneralSettingsCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.GraphicCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.InformationCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.ListDataCommand;
@@ -132,7 +133,6 @@ import br.ufmg.dees.insane.ui.rich.postp.view.command.VectorResultsNodalsCommand
 import br.ufmg.dees.insane.ui.rich.postp.view.command.VerticesSettingsCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.ViewGlobalAxisCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.ViewLocalAxisCommand;
-import br.ufmg.dees.insane.xyplot.view.command.GeneralSettingsCommand;
 
 /**
  * @author Penna, Samuel & Pitangueira, Roque.

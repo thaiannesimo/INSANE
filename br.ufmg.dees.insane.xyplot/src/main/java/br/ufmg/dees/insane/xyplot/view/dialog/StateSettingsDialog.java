@@ -43,12 +43,12 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 
+import br.ufmg.dees.insane.commons.command.LastZoomCommand;
+import br.ufmg.dees.insane.commons.command.ZoomAllCommand;
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.dialogs.TabbedDialog;
 import br.ufmg.dees.insane.xyplot.view.InternalInterfaceXYPlot;
 import br.ufmg.dees.insane.xyplot.view.XYPlotViewState;
-import br.ufmg.dees.insane.xyplot.view.command.LastZoomCommand;
-import br.ufmg.dees.insane.xyplot.view.command.ZoomAllCommand;
 
 /**
  * A class representing creation dialog on screen.<br> This dialog is provided by some tabs like limits, grid and General settings.<br>
