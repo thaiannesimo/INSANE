@@ -17,16 +17,19 @@ import java.util.ResourceBundle;
 import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
 import javax.swing.JButton;
-import javax.swing.JComboBox;
 import javax.swing.JDialog;
-import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
-import javax.swing.JTabbedPane;
-import javax.swing.JTextField;
+import javax.swing.JScrollPane;
+import javax.swing.JTable;
+import javax.swing.table.AbstractTableModel;
 
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.femModel.FemModel;
+import br.ufmg.dees.insane.model.femModel.load.Loading;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
+import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 
 /** This class represents a dialog to set nodal attributes.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
@@ -40,58 +43,40 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
     public static final int CANCEL_OPTION = 1;
     private int option_Button = CANCEL_OPTION;
     private JButton btn_Cancel;
-    private JButton btn_Ok;
+    private JButton btn_Apply;
 
-    private JLabel lbl_Fx;
-    private JLabel lbl_Fy;
-    private JLabel lbl_Fz;
-    private JLabel lbl_Mx;
-    private JLabel lbl_My;
-    private JLabel lbl_Mz;
-
-    private JTextField txtf_Fx;
-    private JTextField txtf_Fy;
-    private JTextField txtf_Fz;
-    private JTextField txtf_Mx;
-    private JTextField txtf_My;
-    private JTextField txtf_Mz;
-    
     public double Fx, Fy, Fz, Mx, My, Mz;
 
     private InternalInterfaceMesh intFrame;
     private int w;
     private Container container;
 	private NumberFormat nf;
-    private JTabbedPane tabbedPane;
     private ResourceBundle bundle;
 	private FemModel femModel;
 	private Node firstNode;
 	private ArrayList<Node> nodeList;
 	private String AnalysisType;
+	
+    private JTable tableNodalLoads;
+    private ATableModel nodalLoadsTabModel;
+    private String[] columnName;
 		
 
 //	****************************************************************************  	
     
     public NodalLoadsDialog(InternalInterfaceMesh parent, ArrayList<Node> nodelist)
 	{
-    	//this.intFrame = parent;
-    	//this.nodeList = nodelist;
-    	//this.firstNode = nodelist.get(0);
-    	//this.femModel = intFrame.getController().getMeshModel().getFemModel();
-    	//this.AnalysisType = femModel.getGlobalAnalysisModel().getLabel();
-    	
-    	this.AnalysisType = "SpaceFrame";
-    	
-    	this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", getLocale());
-    	this. w = 350;
+    	this.intFrame = parent;
+    	this.nodeList = nodelist;
+    	this.firstNode = nodelist.get(0);
+    	this.femModel = intFrame.getController().getMeshModel().getFemModel();
+    	this.AnalysisType = femModel.getGlobalAnalysisModel().getLabel();	
+    	this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
+    	this. w = 635;
     	init();
-    	this.setTitle("Cargas nos Nós");
-    	this.setDimensionComponent(this, new Dimension(w,310));
-        
-    	//this.setLocationRelativeTo((InsaneInterface)intFrame.getOwner()); 
-        
-        this.setLocationRelativeTo(null); 
-        this.setResizable(false);
+    	this.setDimensionComponent(this, new Dimension(w,280));
+    	this.setLocationRelativeTo((InsaneInterface)intFrame.getOwner()); 
+    	this.setResizable(false);
         this.setModal(true);
         this.validate();
         this.setAlwaysOnTop(true);
@@ -106,9 +91,36 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
         nf = (DecimalFormat)NumberFormat.getNumberInstance(Locale.UK);
   		nf.setMaximumFractionDigits(3);
   		nf.setMinimumFractionDigits(3);
-
-        //----------------------------------------------------------------------
-        
+  		
+    	String anType = "";
+    	if (AnalysisType.equals("Beam"))
+    	{
+    		anType = bundle.getString("dlgAnalysis_msg1");
+    	}
+    	else if (AnalysisType.equals("PlaneFrame"))
+    	{
+    		anType = bundle.getString("dlgAnalysis_msg2");
+    	}
+    	else if (AnalysisType.equals("PlaneTruss"))
+    	{
+    		anType = bundle.getString("dlgAnalysis_msg3");
+    	}
+    	else if (AnalysisType.equals("Grid"))
+    	{
+    		anType = bundle.getString("dlgAnalysis_msg4");
+    	}
+    	else if (AnalysisType.equals("SpaceFrame"))
+    	{
+    		anType = bundle.getString("dlgAnalysis_msg5");
+    	}
+    	else if (AnalysisType.equals("SpaceTruss"))
+    	{
+    		anType = bundle.getString("dlgAnalysis_msg6");
+    	}
+    	this.setTitle(bundle.getString("dlgNodalLoads_msg0") + "  /  " 
+    			+ bundle.getString("dlgAnalysis_msg0") + ":  " + anType);
+    	
+    	
         container = getContentPane();
         container.add(BorderLayout.NORTH, getMainPanel());
         container.add(BorderLayout.SOUTH, getPanelButtons());
@@ -121,250 +133,87 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
         JPanel mainPanel = new JPanel();
         mainPanel.setLayout(new BoxLayout(mainPanel, BoxLayout.Y_AXIS));
         mainPanel.setBorder(BorderFactory.createEtchedBorder());
-	    this.setDimensionComponent(mainPanel, new Dimension(w,250));
+	    this.setDimensionComponent(mainPanel, new Dimension(w,210));
 	    
 	    mainPanel.add(getNodalLoadsPanel());
-	    mainPanel.add(getLoadingPanel());
-	    
+	    updateFields();
+
 	    return mainPanel;
     }
     
-//  ****************************************************************************  
-    
-    /** Return the tab Forces. */
-    private JPanel getLoadingPanel()
-    {
-    	Dimension dimLoadingPanel  = new Dimension(350, 55);
-    	//Dimension dim_chk          = new Dimension(180,25);
-    	Dimension dimComboBox      = new Dimension(135, 25);
-
-        JPanel loadingPanel = new JPanel();
-        loadingPanel.setLayout(new FlowLayout(FlowLayout.LEFT, 5, 0));
-        loadingPanel.setBorder(BorderFactory.createTitledBorder("Incluir no carregamento"));
-	    this.setDimensionComponent(loadingPanel, dimLoadingPanel);
-	    
-	    JComboBox cmb_Loading = new JComboBox();
-	    cmb_Loading.addItem("Peso Proprio");
-	    cmb_Loading.addItem("Sobrecarga 1");
-	    cmb_Loading.setPreferredSize(dimComboBox);
-
-	    cmb_Loading.setSelectedIndex(0);
-	    
-	    //JCheckBox chk_visible = new JCheckBox("Visível");
-        //this.setDimensionComponent(chk_visible, dim_chk);
-	    
-	    loadingPanel.add(cmb_Loading);
-        //loadingPanel.add(chk_visible);
-
-	    return loadingPanel;
-    }
-        
-//  ****************************************************************************  
-    
-    /** Return the tab Forces. */
-    private JPanel getNodalLoadsPanel()
-    {
-    	Dimension dimPanelC1 = new Dimension(270, 190);
-    	Dimension dim_lbl    = new Dimension(260,20);
-    	
-    	Dimension dimPanelC2 = new Dimension(70, 190);
-    	Dimension dim_txtf   = new Dimension(60,20);
-    	
-        JPanel nodalLoadsPanel = new JPanel();
-        nodalLoadsPanel.setLayout(new BoxLayout(nodalLoadsPanel, BoxLayout.X_AXIS));
-	    this.setDimensionComponent(nodalLoadsPanel, new Dimension(w,190));
-
-        lbl_Fx = new JLabel("Fx: for\u00e7a na dire\u00e7\u00e3o X");
-        this.setDimensionComponent(lbl_Fx, dim_lbl);
-
-        txtf_Fx = new JTextField("0.000");
-        this.setDimensionComponent(txtf_Fx, dim_txtf);
-
-        lbl_Fy = new JLabel("Fy: for\u00e7a na dire\u00e7\u00e3o Y");
-        this.setDimensionComponent(lbl_Fy, dim_lbl);
-
-        txtf_Fy = new JTextField("0.000");
-        this.setDimensionComponent(txtf_Fy, dim_txtf);
-
-        lbl_Fz = new JLabel("Fz: for\u00e7a na dire\u00e7\u00e3o Z");
-        this.setDimensionComponent(lbl_Fz, dim_lbl);
-
-        txtf_Fz = new JTextField("0.000");
-        this.setDimensionComponent(txtf_Fz, dim_txtf);
-
-        lbl_Mx = new JLabel("Mx: momento em torno do eixo X");
-        this.setDimensionComponent(lbl_Mx, dim_lbl);
-
-        txtf_Mx = new JTextField("0.000");
-        this.setDimensionComponent(txtf_Mx, dim_txtf);
-
-        lbl_My = new JLabel("My: momento em torno do eixo Y");
-        this.setDimensionComponent(lbl_My, dim_lbl);
-
-        txtf_My = new JTextField("0.000");
-        this.setDimensionComponent(txtf_My, dim_txtf);
-
-        lbl_Mz = new JLabel("Mz: momento em torno do eixo Z");
-        this.setDimensionComponent(lbl_Mz, dim_lbl);
-
-        txtf_Mz = new JTextField("0.000");
-        this.setDimensionComponent(txtf_Mz, dim_txtf);
-	    
-		FlowLayout flow1;
-        flow1 = new FlowLayout();
-        flow1.setAlignment(FlowLayout.LEFT);
-        flow1.setVgap(10);
-        
-        JPanel panelC1 = new JPanel();
-	    this.setDimensionComponent(panelC1, dimPanelC1);
-        panelC1.setLayout(flow1);
-        panelC1.add(lbl_Fx);
-        panelC1.add(lbl_Fy);
-        panelC1.add(lbl_Fz);
-        panelC1.add(lbl_Mx);
-        panelC1.add(lbl_My);
-        panelC1.add(lbl_Mz);
-        
-        JPanel panelC2 = new JPanel();
-	    this.setDimensionComponent(panelC2, dimPanelC2);
-        panelC2.setLayout(flow1);
-        panelC2.add(txtf_Fx);
-        panelC2.add(txtf_Fy);
-        panelC2.add(txtf_Fz);
-        panelC2.add(txtf_Mx);
-        panelC2.add(txtf_My);
-        panelC2.add(txtf_Mz);   
-        
-        nodalLoadsPanel.add(panelC1);
-        nodalLoadsPanel.add(panelC2);
-        
-        this.enableTextFields();
-
-	    return nodalLoadsPanel;
-    }
-    
-    
 //  ****************************************************************************
     
-    /** Initializes all fields. */
-    private void enableTextFields()
+    /** Return the combination panel. */
+    private JPanel getNodalLoadsPanel()
     {
-    	boolean enableKey[] = new boolean[6];
-    	
-    	if (AnalysisType.equals("Beam"))
-    	{
-    		enableKey[0] = false;
-    		enableKey[1] = true;
-    		enableKey[2] = false;
-    		enableKey[3] = false;
-    		enableKey[4] = false;
-    		enableKey[5] = true;
-    	}
-    	else if (AnalysisType.equals("PlaneFrame"))
-    	{
-    		enableKey[0] = true;
-    		enableKey[1] = true;
-    		enableKey[2] = false;
-    		enableKey[3] = false;
-    		enableKey[4] = false;
-    		enableKey[5] = true;
-    	}
-    	else if (AnalysisType.equals("PlaneTruss"))
-    	{
-    		enableKey[0] = true;
-    		enableKey[1] = true;
-    		enableKey[2] = false;
-    		enableKey[3] = false;
-    		enableKey[4] = false;
-    		enableKey[5] = false;
-    	}
-    	else if (AnalysisType.equals("Grid"))
-    	{
-    		enableKey[0] = false;
-    		enableKey[1] = true;
-    		enableKey[2] = false;
-    		enableKey[3] = true;
-    		enableKey[4] = false;
-    		enableKey[5] = true;
-    	}
-    	else if (AnalysisType.equals("SpaceFrame"))
-    	{
-    		enableKey[0] = true;
-    		enableKey[1] = true;
-    		enableKey[2] = true;
-    		enableKey[3] = true;
-    		enableKey[4] = true;
-    		enableKey[5] = true;
-    	}
-    	else if (AnalysisType.equals("SpaceTruss"))
-    	{
-    		enableKey[0] = true;
-    		enableKey[1] = true;
-    		enableKey[2] = true;
-    		enableKey[3] = false;
-    		enableKey[4] = false;
-    		enableKey[5] = false;
-    	}
-    	
-    	//----------------------------------------------------------------------
-    	// Filling the forces fields
-	    txtf_Fx.setEnabled(enableKey[0]); 
-	    txtf_Fy.setEnabled(enableKey[1]);
-	    txtf_Fz.setEnabled(enableKey[2]);
-	    txtf_Mx.setEnabled(enableKey[3]);
-	    txtf_My.setEnabled(enableKey[4]);
-	    txtf_Mz.setEnabled(enableKey[5]);
-	    
-//	    if (firstNode.getNodeValues(Node.DUAL_VARIABLE) != null)
-//	    {
-//			DoublePointValues dpv = (DoublePointValues)firstNode.getNodeValues(Node.DUAL_VARIABLE);
-//			
-//			txtf_Fx.setText(nf.format(dpv.getDoublePointValue(0)));
-//			txtf_Fy.setText(nf.format(dpv.getDoublePointValue(1)));
-//			txtf_Fz.setText(nf.format(dpv.getDoublePointValue(2)));
-//			txtf_Mx.setText(nf.format(dpv.getDoublePointValue(3)));
-//			txtf_My.setText(nf.format(dpv.getDoublePointValue(4)));
-//			txtf_Mz.setText(nf.format(dpv.getDoublePointValue(5)));
-//	    }
-//	    else
-//	    {
-//	    	Iterator<Node> itr = nodeList.iterator();
-//			while(itr.hasNext())
-//			{
-//				Node node = itr.next();
-//				
-//				DoublePointValues dualVar = new DoublePointValues();
-//				for(int i=0; i<6; i++) 
-//					{ dualVar.addPointValue(0.0); }
-//				node.setNodeValues(Node.DUAL_VARIABLE, dualVar);
-//			}
-//	    }
-    }    
+    	Dimension dimLoadsPanel   = new Dimension(w, 200);
+    	Dimension dimScrollPanel  = new Dimension(w-20, 190);
+    	Dimension dimTable        = new Dimension(w-45, 190);
+    		
+    	JPanel nodalLoadsPanel = new JPanel();
+    	nodalLoadsPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 10));
+  		this.setDimensionComponent(nodalLoadsPanel, dimLoadsPanel);
+  		
+  		int nl = femModel.getLoadingList().size();
+  		Object[][] cells = new Object[nl][8];
+  		columnName = new String[8];
+  		columnName[0] = "N";
+  		columnName[1] = bundle.getString("dlgNodalLoads_msg1");
+  		columnName[2] = "Fx";
+  		columnName[3] = "Fy";
+  		columnName[4] = "Fz";
+  		columnName[5] = "Mx";
+  		columnName[6] = "My";
+  		columnName[7] = "Mz";
+
+  		nodalLoadsTabModel = new ATableModel(cells, columnName);
+  		//nodalLoadsTabModel.setDataVector(cells, columnName);
+  		
+  		tableNodalLoads = new JTable(nodalLoadsTabModel);
+  		tableNodalLoads.setVisible(true);
+  		tableNodalLoads.setRowHeight(25);
+  		tableNodalLoads.setRowSelectionAllowed(true);
+  		tableNodalLoads.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
+  		
+  		this.setTableColumnsSize();
+  		this.setDimensionComponent(tableNodalLoads, dimTable);
+  		
+  		JScrollPane scrollPanel = new JScrollPane(tableNodalLoads);
+  		scrollPanel.setBorder(BorderFactory.createLoweredBevelBorder());
+  		scrollPanel.setAutoscrolls(true);
+  		this.setDimensionComponent(scrollPanel, dimScrollPanel);
         
+  		nodalLoadsPanel.add(scrollPanel);
+
+  		return nodalLoadsPanel;
+    }      
+           
 //  ****************************************************************************    
     
     private JPanel getPanelButtons()
     {
     	Dimension dimButtons = new Dimension(85,25);
     	
-    	btn_Ok = new JButton(bundle.getString("btnOk"));
-        this.setDimensionComponent(btn_Ok, dimButtons);
-        btn_Ok.addActionListener(this);
-        getRootPane().setDefaultButton(btn_Ok);
+        JPanel panelButtons = new JPanel();
+	    this.setDimensionComponent(panelButtons, new Dimension(w, 35));
+        panelButtons.setLayout(new FlowLayout(FlowLayout.CENTER, 15, 3));
+    	
+    	btn_Apply = new JButton(bundle.getString("btnApply"));
+        this.setDimensionComponent(btn_Apply, dimButtons);
+        btn_Apply.addActionListener(this);
+        getRootPane().setDefaultButton(btn_Apply);
+        
+		ArrayList<Loading> loadingList = femModel.getLoadingList();
+		if (loadingList.isEmpty())
+			{ btn_Apply.setEnabled(false); }
+		else
+			{ btn_Apply.setEnabled(true); }
         
         btn_Cancel = new JButton(bundle.getString("btnCancel"));
         this.setDimensionComponent(btn_Cancel, dimButtons);
         btn_Cancel.addActionListener(this);
-    	
-	    FlowLayout flow = new FlowLayout();
-        flow.setAlignment(FlowLayout.CENTER);
-        flow.setHgap(15);
-        
-        JPanel panelButtons = new JPanel();
-	    this.setDimensionComponent(panelButtons, new Dimension(w, 35));
-        panelButtons.setLayout(flow);
-        
-        panelButtons.add(btn_Ok);
+
+        panelButtons.add(btn_Apply);
         panelButtons.add(btn_Cancel);
         
     	return panelButtons;
@@ -394,24 +243,11 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
     /** The actionPerformed method. */
     public void actionPerformed(ActionEvent e) {
 
-    	if (e.getSource() == btn_Ok)
-    	{
-    		try
-    		{			
-    			Fx = Double.valueOf(this.txtf_Fx.getText());
-    			Fy = Double.valueOf(this.txtf_Fy.getText());
-    			Fz = Double.valueOf(this.txtf_Fz.getText());
-    			Mx = Double.valueOf(this.txtf_Mx.getText());
-    			My = Double.valueOf(this.txtf_My.getText());
-    			Mz = Double.valueOf(this.txtf_Mz.getText());
-        		this.option_Button = OK_OPTION;
-        		this.setVisible(false);
-    		}
-    		catch (Exception ex) 
-    		{
-    			Toolkit.getDefaultToolkit().beep();
-    			this.setVisible(false);
-    		}
+    	if (e.getSource() == btn_Apply)
+    	{ 
+    		this.applyLoads();
+    		this.option_Button = OK_OPTION;
+    		this.setVisible(false);
     	}
     	else
     	{
@@ -419,7 +255,186 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
     		this.setVisible(false);
     		this.dispose();
     	}  
+    }
+    
+//  ****************************************************************************
+    
+    /** Applies the loads to each loading. */
+    private void applyLoads()
+    {
+		ArrayList<Loading> loadingList = femModel.getLoadingList();
+		
+		int nl = loadingList.size();
+		for(int i=0; i<nl; i++)
+		{
+			Loading currentLoading = loadingList.get(i);
+			
+			DoublePointValues dpv = new DoublePointValues();
+			
+			for(int j=2; j<8; j++)
+			{
+				Double value = ((Double)tableNodalLoads.getModel().getValueAt(i, j));
+				dpv.addPointValue(value);
+			}
+			
+			for (int k=0; k<nodeList.size(); k++)
+			{
+				Node no = nodeList.get(k);
+				currentLoading.setNodalValues(no, dpv);
+			}
+		}
+    }
+    
+//  ****************************************************************************
+    
+    /** Updates the fields of this dialog. */
+    private void updateFields()
+    {
+    	ArrayList<Loading> loadingList = femModel.getLoadingList();
+    	
+    	if (!loadingList.isEmpty())
+    	{
+    		int nl = loadingList.size();
+
+    		for (int i=0; i<nl; i++)
+    		{
+    			Loading currentLoading = loadingList.get(i);
+    			DoublePointValues dpv = (DoublePointValues)currentLoading.getNodalValues(firstNode);
+
+    			tableNodalLoads.setValueAt(i+1, i, 0);
+    			tableNodalLoads.setValueAt(loadingList.get(i).getLabel(), i, 1);
+
+    			if (dpv == null)
+    			{
+    				tableNodalLoads.setValueAt(0.0, i, 2);
+    				tableNodalLoads.setValueAt(0.0, i, 3);
+    				tableNodalLoads.setValueAt(0.0, i, 4);
+    				tableNodalLoads.setValueAt(0.0, i, 5);
+    				tableNodalLoads.setValueAt(0.0, i, 6);
+    				tableNodalLoads.setValueAt(0.0, i, 7);
+    			}
+    			else
+    			{
+    				tableNodalLoads.setValueAt(dpv.getDoublePointValue().get(0), i, 2);
+    				tableNodalLoads.setValueAt(dpv.getDoublePointValue().get(1), i, 3);
+    				tableNodalLoads.setValueAt(dpv.getDoublePointValue().get(2), i, 4);
+    				tableNodalLoads.setValueAt(dpv.getDoublePointValue().get(3), i, 5);
+    				tableNodalLoads.setValueAt(dpv.getDoublePointValue().get(4), i, 6);
+    				tableNodalLoads.setValueAt(dpv.getDoublePointValue().get(5), i, 7);
+    			}
+    		}
+    		tableNodalLoads.repaint();
+    	}
+    }    
+    
+//	**************************************************************************** 
+    
+    /** Sets the size of all columns table. */
+    private void setTableColumnsSize()
+    {
+  		tableNodalLoads.getColumnModel().getColumn(0).setPreferredWidth(30);
+  		tableNodalLoads.getColumnModel().getColumn(1).setPreferredWidth(200);
+  		tableNodalLoads.getColumnModel().getColumn(2).setPreferredWidth(60);
+  		tableNodalLoads.getColumnModel().getColumn(3).setPreferredWidth(60);
+  		tableNodalLoads.getColumnModel().getColumn(4).setPreferredWidth(60);
+  		tableNodalLoads.getColumnModel().getColumn(5).setPreferredWidth(60);
+  		tableNodalLoads.getColumnModel().getColumn(6).setPreferredWidth(60);
+  		tableNodalLoads.getColumnModel().getColumn(7).setPreferredWidth(60);
     }  
+    
+//	****************************************************************************  
+    
+    /** This class represents a table model. */
+    private class ATableModel extends AbstractTableModel 
+    {
+     	private static final long serialVersionUID = 1L;
+     	private String[] columnNames;
+     	private Object[][] cell;
+
+    	public ATableModel(Object[][] cell, String[] columnNames) 
+    	{
+    		this.cell = cell;
+    		this.columnNames = columnNames;
+    	}
+
+    	public int getColumnCount() {
+     		return columnNames.length;
+     	}
+
+     	public int getRowCount() {
+     		return cell.length;
+     	}
+
+     	public Object getValueAt(int row, int col) {
+     		return cell[row][col];
+     	}
+
+     	@Override
+     	public String getColumnName(int col) {
+     		return columnNames[col];
+     	}
+     	
+     	@Override
+     	public boolean isCellEditable(int r, int c) 
+     	{
+        	if (AnalysisType.equals("Beam"))
+        	{
+        		// Only Fy, Mz
+        		return c==3 || c==7;
+        	}
+        	else if (AnalysisType.equals("PlaneFrame"))
+        	{
+        		// Only Fx, Fy, Mz
+        		return c==2 || c==3 || c==7;
+        	}
+        	else if (AnalysisType.equals("PlaneTruss"))
+        	{
+        		// Only Fx, Fy
+        		return c==2 || c==3;
+        	}
+        	else if (AnalysisType.equals("Grid"))
+        	{
+        		// Only Fy, Mx, Mz
+        		return c==3 || c==5 || c==7;
+        	}
+        	else if (AnalysisType.equals("SpaceFrame"))
+        	{
+        		// Only Fx, Fy, Fz, Mx, My, Mz
+        		return c==3 || c==4 ||  c==5 || c==6 || c==7;
+        	}
+        	else if (AnalysisType.equals("SpaceTruss"))
+        	{
+        		// Only Fx, Fy, Fz
+        		return c==2 || c==3 || c==4;
+        	}
+        	return false;
+     	}
+     	
+     	
+     	@Override
+     	public void setValueAt(Object value, int row, int col)
+     	{
+     		if ((col > 1) && (value instanceof String))
+     		{
+     			try 
+     			{
+     				cell[row][col] = (Double.parseDouble((String)value)); 
+     			}
+        		catch (Exception ex) 
+        		{
+        			Toolkit.getDefaultToolkit().beep();
+        			String msg = bundle.getString("dlgMaterial_msg11");
+        			JOptionPane.showMessageDialog(null, msg,
+        				bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
+        		}
+     		}
+     		else
+     		{
+     	 		cell[row][col] = value;
+     		}
+     		fireTableCellUpdated(row, col);
+     	}     	
+    }     
     
 //	****************************************************************************
     

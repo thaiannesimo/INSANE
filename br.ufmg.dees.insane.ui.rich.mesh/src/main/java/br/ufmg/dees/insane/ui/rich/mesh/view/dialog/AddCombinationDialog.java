@@ -59,6 +59,7 @@ public class AddCombinationDialog extends JDialog implements ActionListener{
     private JTable tableComb;
     private FemModel femModel;
     private LoadCombination currentComb;
+    private JComboBox loadCombo;
     
 //-----------------------------------------------------------------------------
 // Constructor
@@ -170,17 +171,18 @@ public class AddCombinationDialog extends JDialog implements ActionListener{
         tableComb.getColumnModel().getColumn(1).setPreferredWidth(200);
   		this.setDimensionComponent(tableComb, dimTable);
         
-  		JComboBox combo = new JComboBox();
+  		loadCombo = new JComboBox();
         
     	ArrayList<Loading> loadingList = femModel.getLoadingList();
         for (int i=0; i<loadingList.size(); i++)
         {
-        	combo.addItem(loadingList.get(i).getLabel());
+        	loadCombo.addItem(loadingList.get(i).getLabel());
         }
-        combo.setSelectedIndex(0);
+        loadCombo.setSelectedIndex(0);
         
         TableColumnModel columnModel = tableComb.getColumnModel();
-        columnModel.getColumn(1).setCellEditor(new DefaultCellEditor(combo));
+        columnModel.getColumn(1).setCellEditor(new DefaultCellEditor(loadCombo));
+
         
   		//----------------------------------------------------------------------
 
@@ -350,16 +352,15 @@ public class AddCombinationDialog extends JDialog implements ActionListener{
     /** Removes the selected line at load cases table */
     private void removeLoadCase()
     {
-    	int selected = tableComb.getSelectedRow();
-        combTabModel.removeRow(selected);
-        
+    	int sel = tableComb.getSelectedRow();
+        combTabModel.removeRow(sel);
+
         tableComb.repaint();
-        
+
         for (int i=0; i<tableComb.getRowCount(); i++)
         { 
         	combTabModel.setValueAt(i+1, i, 0); 
         }
-
         tableComb.repaint();
     }       
     

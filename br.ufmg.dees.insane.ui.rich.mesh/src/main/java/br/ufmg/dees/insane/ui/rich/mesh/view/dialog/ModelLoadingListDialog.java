@@ -387,9 +387,9 @@ public class ModelLoadingListDialog extends JDialog implements ActionListener {
   		columnName = new String[5];
   		columnName[0] = "N";
   		columnName[1] = bundle.getString("dlgLoading_msg1");
-  		columnName[2] = "Inc";
-  		columnName[3] = "Func";
-  		columnName[4] = "Ampl";
+  		columnName[2] = "Ampl";
+  		columnName[3] = "Inc";
+  		columnName[4] = "Func";
 
   		loadCaseTabModel = new DTableModel(0, 5);
   		loadCaseTabModel.setDataVector(cells, columnName);
@@ -507,9 +507,9 @@ public class ModelLoadingListDialog extends JDialog implements ActionListener {
 
 		  		cells[i][0] = i + 1;
 		  		cells[i][1] = loadCase.getLabel();
-		  		cells[i][2] = loadCase.isIncremental();
-		  		cells[i][3] = sfName;
-		  		cells[i][4] = sf.getAmplitude();
+		  		cells[i][2] = sf.getAmplitude();
+		  		cells[i][3] = loadCase.isIncremental();
+		  		cells[i][4] = sfName;
 	    	}
 	  		loadCaseTabModel = new DTableModel(nlc, 5);
 	  		loadCaseTabModel.setDataVector(cells, columnName);
@@ -575,6 +575,7 @@ public class ModelLoadingListDialog extends JDialog implements ActionListener {
 			if (value == JOptionPane.YES_OPTION)
 			{
 				femModel.getLoadingList().remove(loadingIndex);
+				intFrame.getController().getMeshModel().update();
 				loadingList.setListData(this.updateLoadingList());
 				loadingList.repaint();
 				loadingList.setSelectedIndex(0);
@@ -788,9 +789,9 @@ public class ModelLoadingListDialog extends JDialog implements ActionListener {
     {
   		tableLoadCase.getColumnModel().getColumn(0).setPreferredWidth(30);
   		tableLoadCase.getColumnModel().getColumn(1).setPreferredWidth(185);
-  		tableLoadCase.getColumnModel().getColumn(2).setPreferredWidth(30);
-  		tableLoadCase.getColumnModel().getColumn(3).setPreferredWidth(70);
-  		tableLoadCase.getColumnModel().getColumn(4).setPreferredWidth(40);
+  		tableLoadCase.getColumnModel().getColumn(2).setPreferredWidth(40);
+  		tableLoadCase.getColumnModel().getColumn(3).setPreferredWidth(30);
+  		tableLoadCase.getColumnModel().getColumn(4).setPreferredWidth(70);
     }
     
 //	****************************************************************************

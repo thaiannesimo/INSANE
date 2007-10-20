@@ -62,8 +62,8 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.command.ModelCrossSectionCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ModelLoadinglListCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ModelMaterialListCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.NewViewCommand;
+import br.ufmg.dees.insane.ui.rich.mesh.view.command.NodalLoadsCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.NodeAttributesCommand;
-import br.ufmg.dees.insane.ui.rich.mesh.view.command.NodeForcesCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.NotImplementedCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.OpenMeshCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.SaveFileAsCommand;
@@ -166,7 +166,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	
 	// Node Attribute Commands
 	private Command nodeAttributesCmd = new NodeAttributesCommand(this);
-	private Command nodeForcesCmd = new NodeForcesCommand(this);
+	private Command nodeForcesCmd = new NodalLoadsCommand(this);
 	
 	
 	// Inquiry Commands

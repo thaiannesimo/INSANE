@@ -31,21 +31,19 @@ import java.util.ResourceBundle;
 import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.dialogs.SimpleDialog;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
-import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.NodeForcesDialog;
-import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
+import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.NodalLoadsDialog;
 
 /** This command sets forces to selected nodes.
  * @author Ferreira, Reginaldo, & Pitangueira, Roque
- * @since 12/09/2007
- * @version 19/09/2009
+ * @since 20/10/2007
+ * @version 20/10/2007
  */
-public class NodeForcesCommand implements Command, Cloneable {
+public class NodalLoadsCommand implements Command, Cloneable {
 	
 	private InternalInterfaceMesh intFrame;
 	private InsaneInterface frame;
@@ -57,7 +55,7 @@ public class NodeForcesCommand implements Command, Cloneable {
 //*****************************************************************************
 	
 	/** Creates new SetNodeForcesCommand */
-	public NodeForcesCommand(InternalInterfaceMesh parent) 
+	public NodalLoadsCommand(InternalInterfaceMesh parent) 
 	{
 		this.intFrame = parent;
 	}
@@ -82,8 +80,6 @@ public class NodeForcesCommand implements Command, Cloneable {
 				if (obj instanceof Node)
 				{ 
 					Node node = (Node)obj;
-					if (node.getNodeValues(Node.DUAL_VARIABLE) == null)
-						{ this.initNodeValues(node); }
 					nodeList.add(node); 
 				}
 			}
@@ -93,25 +89,10 @@ public class NodeForcesCommand implements Command, Cloneable {
 		{
 			frame.getStatusBar().addText(bundle.getString("cmdNodalAttributes_msg1"));
 			
-			NodeForcesDialog dlg = new NodeForcesDialog(intFrame, nodeList.get(0));
-			int retVal = dlg.showDialog();
+			NodalLoadsDialog dlg = new NodalLoadsDialog(intFrame, nodeList);
 
-			if (retVal == SimpleDialog.OK_OPTION)
+			if (dlg.getOptionButton() == 0)
 			{
-				for (int i=0; i<nodeList.size(); i++)
-				{
-					Node node = nodeList.get(i);
-
-					DoublePointValues dpv = new DoublePointValues();
-					dpv.addPointValue(dlg.Fx);
-					dpv.addPointValue(dlg.Fy);
-					dpv.addPointValue(dlg.Fz);
-					dpv.addPointValue(dlg.Mx);
-					dpv.addPointValue(dlg.My);
-					dpv.addPointValue(dlg.Mz);
-					node.setNodeValues(Node.DUAL_VARIABLE, dpv);
-
-				}// for
 				controller.getMeshModel().update();
 				selected.clear();
 				frame.getStatusBar().addText(bundle.getString("cmdNodalAttributes_msg4"));	
@@ -132,17 +113,6 @@ public class NodeForcesCommand implements Command, Cloneable {
 		}
 	}
 	
-//  ****************************************************************************
-	
-	/** Initializing the NodeValues at the Key "DUAL_VARIABLE" */
-	private void initNodeValues(Node node)
-	{
-		DoublePointValues dualVar = new DoublePointValues();
-		
-		for(int i=0; i<6; i++) { dualVar.addPointValue(0.0); }
-		
-		node.setNodeValues(Node.DUAL_VARIABLE, dualVar);
-	}	
 	
 //*****************************************************************************
 	
@@ -161,7 +131,7 @@ public class NodeForcesCommand implements Command, Cloneable {
 	/** Clone method. */
 	public Object clone() {
 		try {
-			NodeForcesCommand cmd = (NodeForcesCommand)super.clone();
+			NodalLoadsCommand cmd = (NodalLoadsCommand)super.clone();
 			return cmd;
 		}catch (CloneNotSupportedException e) {
 			throw new Error("Clonning ERROR - This should never happen!");

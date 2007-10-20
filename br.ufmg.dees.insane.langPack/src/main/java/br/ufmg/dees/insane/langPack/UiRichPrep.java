@@ -602,6 +602,11 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgLoading_msg36", "Incremental loading"},
 		{"dlgLoading_msg37", "Choose a name!"},
 		{"dlgLoading_msg38", "Change selected case..."},
+		
+		
+		// Nodal Loads Dialog
+		{"dlgNodalLoads_msg0", "Loadings at node."},
+		{"dlgNodalLoads_msg1", "Loading"},
 
 		
 //------------------------------------------------------------------------------

@@ -601,8 +601,10 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgLoading_msg36", "Carregamento incremental"},
 		{"dlgLoading_msg37", "Escolha um nome!"},
 		{"dlgLoading_msg38", "Modificar caso selecionado..."},
-
 		
+		// Nodal Loads Dialog
+		{"dlgNodalLoads_msg0", "Carregamentos no nó."},
+		{"dlgNodalLoads_msg1", "Carregamento"},
 
 		
 //------------------------------------------------------------------------------

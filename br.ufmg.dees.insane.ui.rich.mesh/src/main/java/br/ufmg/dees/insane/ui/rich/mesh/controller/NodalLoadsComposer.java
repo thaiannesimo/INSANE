@@ -13,6 +13,7 @@ import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.NodalLoadDraw;
 import br.ufmg.dees.insane.model.femModel.FemModel;
+import br.ufmg.dees.insane.model.femModel.load.Loading;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
@@ -21,7 +22,7 @@ import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
  * The vertex composer for the Mesh/FEM model.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 02/10/2007
- * @version 06/10/2007
+ * @version 20/10/2007
  */
 
 //  ****************************************************************************
@@ -56,91 +57,100 @@ public class NodalLoadsComposer implements Composable{
 	public void compose() 
 	{
 		nodalLoadsDrawList = new ArrayList<Draw>(); 
-        
+		
+		ArrayList<Loading> loadingList = femModel.getLoadingList();
+		
         ListIterator<Node> itr_node = femModel.getNodesList().listIterator();
 		while(itr_node.hasNext())
 		{
 			Node node = itr_node.next();
-			DoublePointValues dpv = (DoublePointValues)node.getNodeValues(Node.DUAL_VARIABLE);
-			if( dpv != null)
+			
+			int nl = loadingList.size();
+			for(int i=0; i<nl; i++)
 			{
-	            boolean nLFx = false;
-	            boolean nLFy = false;
-	            boolean nLFz = false;
-	            boolean nLMx = false;
-	            boolean nLMy = false;
-	            boolean nLMz = false;
+				Loading currentLoading = loadingList.get(i);
+				DoublePointValues dpv = (DoublePointValues)currentLoading.getNodalValues(node);
+				
+				if( dpv != null)
+				{
+		            boolean nLFx = false;
+		            boolean nLFy = false;
+		            boolean nLFz = false;
+		            boolean nLMx = false;
+		            boolean nLMy = false;
+		            boolean nLMz = false;
 
-                if(dpv.getDoublePointValue(0) != 0.0) { nLFx = true; }
-                if(dpv.getDoublePointValue(1) != 0.0) { nLFy = true; }
-                if(dpv.getDoublePointValue(2) != 0.0) { nLFz = true; }
-                if(dpv.getDoublePointValue(3) != 0.0) { nLMx = true; }
-                if(dpv.getDoublePointValue(4) != 0.0) { nLMy = true; }
-                if(dpv.getDoublePointValue(5) != 0.0) { nLMz = true; }
-                
-                IPoint3d p3d = node.getPoint();
+	                if(dpv.getDoublePointValue(0) != 0.0) { nLFx = true; }
+	                if(dpv.getDoublePointValue(1) != 0.0) { nLFy = true; }
+	                if(dpv.getDoublePointValue(2) != 0.0) { nLFz = true; }
+	                if(dpv.getDoublePointValue(3) != 0.0) { nLMx = true; }
+	                if(dpv.getDoublePointValue(4) != 0.0) { nLMy = true; }
+	                if(dpv.getDoublePointValue(5) != 0.0) { nLMz = true; }
+	                
+	                IPoint3d p3d = node.getPoint();
 
-                if(nLFx)
-                {
-                	Draw draw = new NodalLoadDraw.FX(p3d, this.view,node);
-                	draw.setRepresents(node);
-                	if(dpv.getDoublePointValue(0) > 0)
-                		{ draw.setAngle(0); }
-                	else
-                		{ draw.setAngle(Math.PI); }
-                	nodalLoadsDrawList.add(draw);
-                }
-                if(nLFy)
-                {
-                	Draw draw = new NodalLoadDraw.FY(p3d, this.view,node);
-                	draw.setRepresents(node);
-                	if(dpv.getDoublePointValue(1) > 0)
-                		{ draw.setAngle(0); }
-                	else
-                		{ draw.setAngle(Math.PI); }
-                	nodalLoadsDrawList.add(draw);
-                }
-                if(nLFz)
-                {
-                	Draw draw = new NodalLoadDraw.FZ(p3d, this.view,node);
-                	draw.setRepresents(node);
-                	if(dpv.getDoublePointValue(2) > 0)
-                		{ draw.setAngle(0); }
-                	else
-                		{ draw.setAngle(Math.PI); }
-                	nodalLoadsDrawList.add(draw);
-                }
-                if(nLMx)
-                {
-                	Draw draw = new NodalLoadDraw.MX(p3d, this.view,node);
-                	draw.setRepresents(node);
-                	if(dpv.getDoublePointValue(3) > 0)
-                		{ draw.setAngle(0); }
-                	else
-                		{ draw.setAngle(Math.PI); }
-                	nodalLoadsDrawList.add(draw);
-                }
-                if(nLMy)
-                {
-                	Draw draw = new NodalLoadDraw.MY(p3d, this.view,node);
-                	draw.setRepresents(node);
-                	if(dpv.getDoublePointValue(4) > 0)
-                		{ draw.setAngle(0); }
-                	else
-                		{ draw.setAngle(Math.PI); }
-                	nodalLoadsDrawList.add(draw);
-                }
-                if(nLMz)
-                {
-                	Draw draw = new NodalLoadDraw.MZ(p3d, this.view,node);
-                	draw.setRepresents(node);
-                	if(dpv.getDoublePointValue(5) > 0)
-                		{ draw.setAngle(0); }
-                	else
-                		{ draw.setAngle(Math.PI); }
-                	nodalLoadsDrawList.add(draw);
-                }
-			} // if
+	                if(nLFx)
+	                {
+	                	Draw draw = new NodalLoadDraw.FX(p3d, this.view,node);
+	                	draw.setRepresents(node);
+	                	if(dpv.getDoublePointValue(0) > 0)
+	                		{ draw.setAngle(0); }
+	                	else
+	                		{ draw.setAngle(Math.PI); }
+	                	nodalLoadsDrawList.add(draw);
+	                }
+	                if(nLFy)
+	                {
+	                	Draw draw = new NodalLoadDraw.FY(p3d, this.view,node);
+	                	draw.setRepresents(node);
+	                	if(dpv.getDoublePointValue(1) > 0)
+	                		{ draw.setAngle(0); }
+	                	else
+	                		{ draw.setAngle(Math.PI); }
+	                	nodalLoadsDrawList.add(draw);
+	                }
+	                if(nLFz)
+	                {
+	                	Draw draw = new NodalLoadDraw.FZ(p3d, this.view,node);
+	                	draw.setRepresents(node);
+	                	if(dpv.getDoublePointValue(2) > 0)
+	                		{ draw.setAngle(0); }
+	                	else
+	                		{ draw.setAngle(Math.PI); }
+	                	nodalLoadsDrawList.add(draw);
+	                }
+	                if(nLMx)
+	                {
+	                	Draw draw = new NodalLoadDraw.MX(p3d, this.view,node);
+	                	draw.setRepresents(node);
+	                	if(dpv.getDoublePointValue(3) > 0)
+	                		{ draw.setAngle(0); }
+	                	else
+	                		{ draw.setAngle(Math.PI); }
+	                	nodalLoadsDrawList.add(draw);
+	                }
+	                if(nLMy)
+	                {
+	                	Draw draw = new NodalLoadDraw.MY(p3d, this.view,node);
+	                	draw.setRepresents(node);
+	                	if(dpv.getDoublePointValue(4) > 0)
+	                		{ draw.setAngle(0); }
+	                	else
+	                		{ draw.setAngle(Math.PI); }
+	                	nodalLoadsDrawList.add(draw);
+	                }
+	                if(nLMz)
+	                {
+	                	Draw draw = new NodalLoadDraw.MZ(p3d, this.view,node);
+	                	draw.setRepresents(node);
+	                	if(dpv.getDoublePointValue(5) > 0)
+	                		{ draw.setAngle(0); }
+	                	else
+	                		{ draw.setAngle(Math.PI); }
+	                	nodalLoadsDrawList.add(draw);
+	                }
+				} // if dpv != null
+			}
         }// While		
 	}
 	
