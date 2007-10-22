@@ -50,7 +50,7 @@ import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.model.postp.StepPostp;
-import br.ufmg.dees.insane.ui.rich.learn.learn_view.command.OpenLearnCommand;
+import br.ufmg.dees.insane.ui.rich.learn.view.command.OpenLearnCommand;
 import br.ufmg.dees.insane.ui.rich.solution.view.SolutionView;
 import br.ufmg.dees.insane.ui.rich.solution.view.command.LoadSolverCommand;
 import br.ufmg.dees.insane.ui.rich.solution.view.command.LoadSolverRemoteCommand;
@@ -66,13 +66,13 @@ public class InternalInterfaceSolution extends InsaneInternalInterface{
 	 */
 	private static final long serialVersionUID = 1L;
 	private IView view = new SolutionView(this);
-	private InsaneProperties properties = new InsaneProperties();
+	private final InsaneProperties properties = new InsaneProperties();
 	private NumberFormat numberFormat;
 	
 	// Commands
-	private Command openCmd = new OpenLearnCommand(this);
-	private Command loadSolverCmd = new LoadSolverCommand(this);
-	private Command loadSolverRemoteCmd = new LoadSolverRemoteCommand(this);
+	private final Command openCmd = new OpenLearnCommand(this);
+	private final Command loadSolverCmd = new LoadSolverCommand(this);
+	private final Command loadSolverRemoteCmd = new LoadSolverRemoteCommand(this);
 	
 	// Menu Solution
 	private static JMenu menuSolution = new JMenu("Solution");
