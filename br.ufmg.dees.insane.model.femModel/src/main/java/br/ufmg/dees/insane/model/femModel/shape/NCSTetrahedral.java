@@ -104,15 +104,149 @@ public abstract class NCSTetrahedral implements NaturalCoordsShape, Serializable
 		return lines;
 	}
 	
-	protected abstract ElementArea getA1(ArrayList<ElementNode> incidence, IMatrix integrationCoords);
-	protected abstract ElementArea getA2(ArrayList<ElementNode> incidence, IMatrix integrationCoords);
-	protected abstract ElementArea getA3(ArrayList<ElementNode> incidence, IMatrix integrationCoords);
-	protected abstract ElementArea getA4(ArrayList<ElementNode> incidence, IMatrix integrationCoords);
+	//The following private methods generate the six lines of any tetrahedral shape
+	private ElementLine getL1(ArrayList<ElementNode> incidence, IMatrix integrationCoords) {
+		IMatrix coords = new IMatrix(4,integrationCoords.getNumCol());
+		for (int k = 0; k < integrationCoords.getNumCol(); k++) {
+			coords.setElement(0, k, 0.5*(1-integrationCoords.getElement(0,k)));
+			coords.setElement(1, k, 0.5*(1+integrationCoords.getElement(0,k)));
+			coords.setElement(2, k, 0.0);
+			coords.setElement(3, k, 0.0);
+		}
+		ElementLine L = new ElementLine();
+		L.setNodes(this.getNodesOfL1(incidence));
+		L.setIntegrationPoints(coords);
+		return L;
+	}
+	private ElementLine getL2(ArrayList<ElementNode> incidence, IMatrix integrationCoords) {
+		IMatrix coords = new IMatrix(4,integrationCoords.getNumCol());
+		for (int k = 0; k < integrationCoords.getNumCol(); k++) {
+			coords.setElement(0, k, 0.0);
+			coords.setElement(1, k, 0.5*(1-integrationCoords.getElement(0,k)));
+			coords.setElement(2, k, 0.0);
+			coords.setElement(3, k, 0.5*(1+integrationCoords.getElement(0,k)));
+		}
+		ElementLine L = new ElementLine();
+		L.setNodes(this.getNodesOfL2(incidence));
+		L.setIntegrationPoints(coords);
+		return L;
+	}
+	private ElementLine getL3(ArrayList<ElementNode> incidence, IMatrix integrationCoords) {
+		IMatrix coords = new IMatrix(4,integrationCoords.getNumCol());
+		for (int k = 0; k < integrationCoords.getNumCol(); k++) {
+			coords.setElement(0, k, 0.5*(1+integrationCoords.getElement(0,k)));
+			coords.setElement(1, k, 0.0);
+			coords.setElement(2, k, 0.0);
+			coords.setElement(3, k, 0.5*(1-integrationCoords.getElement(0,k)));
+		}
+		ElementLine L = new ElementLine();
+		L.setNodes(this.getNodesOfL3(incidence));
+		L.setIntegrationPoints(coords);
+		return L;
+	}
+	private ElementLine getL4(ArrayList<ElementNode> incidence, IMatrix integrationCoords) {
+		IMatrix coords = new IMatrix(4,integrationCoords.getNumCol());
+		for (int k = 0; k < integrationCoords.getNumCol(); k++) {
+			coords.setElement(0, k, 0.0);
+			coords.setElement(1, k, 0.0);
+			coords.setElement(2, k, 0.5*(1-integrationCoords.getElement(0,k)));
+			coords.setElement(3, k, 0.5*(1+integrationCoords.getElement(0,k)));
+		}
+		ElementLine L = new ElementLine();
+		L.setNodes(this.getNodesOfL4(incidence));
+		L.setIntegrationPoints(coords);
+		return L;
+	}
+	private ElementLine getL5(ArrayList<ElementNode> incidence, IMatrix integrationCoords) {
+		IMatrix coords = new IMatrix(4,integrationCoords.getNumCol());
+		for (int k = 0; k < integrationCoords.getNumCol(); k++) {
+			coords.setElement(0, k, 0.0);
+			coords.setElement(1, k, 0.5*(1-integrationCoords.getElement(0,k)));
+			coords.setElement(2, k, 0.5*(1+integrationCoords.getElement(0,k)));
+			coords.setElement(3, k, 0.0);
+		}
+		ElementLine L = new ElementLine();
+		L.setNodes(this.getNodesOfL5(incidence));
+		L.setIntegrationPoints(coords);
+		return L;
+	}
+	private ElementLine getL6(ArrayList<ElementNode> incidence, IMatrix integrationCoords) {
+		IMatrix coords = new IMatrix(4,integrationCoords.getNumCol());
+		for (int k = 0; k < integrationCoords.getNumCol(); k++) {
+			coords.setElement(0, k, 0.5*(1+integrationCoords.getElement(0,k)));
+			coords.setElement(1, k, 0.0);
+			coords.setElement(2, k, 0.5*(1-integrationCoords.getElement(0,k)));
+			coords.setElement(3, k, 0.0);
+		}
+		ElementLine L = new ElementLine();
+		L.setNodes(this.getNodesOfL6(incidence));
+		L.setIntegrationPoints(coords);
+		return L;
+	}
 	
-	protected abstract ElementLine getL1(ArrayList<ElementNode> incidence, IMatrix integrationCoords);
-	protected abstract ElementLine getL2(ArrayList<ElementNode> incidence, IMatrix integrationCoords);
-	protected abstract ElementLine getL3(ArrayList<ElementNode> incidence, IMatrix integrationCoords);
-	protected abstract ElementLine getL4(ArrayList<ElementNode> incidence, IMatrix integrationCoords);
-	protected abstract ElementLine getL5(ArrayList<ElementNode> incidence, IMatrix integrationCoords);
-	protected abstract ElementLine getL6(ArrayList<ElementNode> incidence, IMatrix integrationCoords);
+	//The following private methods generate the six areas of any tetrahedral shape
+	private ElementArea getA1(ArrayList<ElementNode> incidence, IMatrix integrationCoords) {
+		IMatrix coords = new IMatrix(4,integrationCoords.getNumCol());
+		for (int k = 0; k < integrationCoords.getNumCol(); k++) {
+			coords.setElement(0, k, integrationCoords.getElement(0,k));
+			coords.setElement(1, k, integrationCoords.getElement(1,k));
+			coords.setElement(2, k, 0.0);
+			coords.setElement(3, k, integrationCoords.getElement(2,k));
+		}
+		ElementArea A = new ElementArea();
+		A.setNodes(this.getNodesOfA1(incidence));
+		A.setIntegrationPoints(coords);
+		return A;
+	}
+	private ElementArea getA2(ArrayList<ElementNode> incidence, IMatrix integrationCoords) {
+		IMatrix coords = new IMatrix(4,integrationCoords.getNumCol());
+		for (int k = 0; k < integrationCoords.getNumCol(); k++) {
+			coords.setElement(0, k, 0.0);
+			coords.setElement(1, k, integrationCoords.getElement(0,k));
+			coords.setElement(2, k, integrationCoords.getElement(1,k));
+			coords.setElement(3, k, integrationCoords.getElement(2,k));
+		}
+		ElementArea A = new ElementArea();
+		A.setNodes(this.getNodesOfA2(incidence));
+		A.setIntegrationPoints(coords);
+		return A;
+	}
+	private ElementArea getA3(ArrayList<ElementNode> incidence, IMatrix integrationCoords) {
+		IMatrix coords = new IMatrix(3,integrationCoords.getNumCol());
+		for (int k = 0; k < integrationCoords.getNumCol(); k++) {
+			coords.setElement(0, k, integrationCoords.getElement(0,k));
+			coords.setElement(1, k, 0.0);
+			coords.setElement(2, k, integrationCoords.getElement(2,k));
+			coords.setElement(3, k, integrationCoords.getElement(1,k));
+		}
+		ElementArea A = new ElementArea();
+		A.setNodes(this.getNodesOfA3(incidence));
+		A.setIntegrationPoints(coords);
+		return A;
+	}
+	private ElementArea getA4(ArrayList<ElementNode> incidence, IMatrix integrationCoords) {
+		IMatrix coords = new IMatrix(3,integrationCoords.getNumCol());
+		for (int k = 0; k < integrationCoords.getNumCol(); k++) {
+			coords.setElement(0, k, integrationCoords.getElement(0,k));
+			coords.setElement(1, k, integrationCoords.getElement(2,k));
+			coords.setElement(2, k, integrationCoords.getElement(1,k));
+			coords.setElement(3, k, 0.0);
+		}
+		ElementArea A = new ElementArea();
+		A.setNodes(this.getNodesOfA4(incidence));
+		A.setIntegrationPoints(coords);
+		return A;
+	}
+	
+	protected abstract ArrayList<ElementNode> getNodesOfA1(ArrayList<ElementNode> incidence);
+	protected abstract ArrayList<ElementNode> getNodesOfA2(ArrayList<ElementNode> incidence);
+	protected abstract ArrayList<ElementNode> getNodesOfA3(ArrayList<ElementNode> incidence);
+	protected abstract ArrayList<ElementNode> getNodesOfA4(ArrayList<ElementNode> incidence);
+	protected abstract ArrayList<ElementNode> getNodesOfL1(ArrayList<ElementNode> incidence);
+	protected abstract ArrayList<ElementNode> getNodesOfL2(ArrayList<ElementNode> incidence);
+	protected abstract ArrayList<ElementNode> getNodesOfL3(ArrayList<ElementNode> incidence);
+	protected abstract ArrayList<ElementNode> getNodesOfL4(ArrayList<ElementNode> incidence);
+	protected abstract ArrayList<ElementNode> getNodesOfL5(ArrayList<ElementNode> incidence);
+	protected abstract ArrayList<ElementNode> getNodesOfL6(ArrayList<ElementNode> incidence);
+	
 }
