@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2006
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -30,30 +30,27 @@ import java.io.Serializable;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
 
-/** A class representing PlaneStressPoint
- * @author Jamile Fuina, Flavio
- * @since October, 2006
+/** 
+ * A class representing PlaneStressPoint
+ * @author Jamile Fuina, Flavio Fonseca
+ * @since October 2006, last modified October 2007
  */
 public class PlaneStressPoint implements ContinuousPointModel, Serializable {
 
 	private static final long serialVersionUID = 1L;
 
-	/**Constructs a Plane Stress Analysis Model.*/
-	public PlaneStressPoint()
-	{
-		super();
+	/**
+	 * Constructs a Plane Stress Analysis Model.
+	 */
+	public PlaneStressPoint() {
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getLabel()
-	 */
+	@Override
 	public String getLabel() {
 		return "PlaneStressPoint";
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getDualInternalVariableOperator(br.ufmg.dees.insane.util.IMatrix)
-	 */
+	@Override
 	public IMatrix getDualInternalVariableOperator(IMatrix e){
 		IMatrix d = new IMatrix(3,3);
 		d.setZero();
@@ -80,39 +77,31 @@ public class PlaneStressPoint implements ContinuousPointModel, Serializable {
 		return(d);
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getNumberOfInternalVariables()
-	 */
+	@Override
 	public int getNumberOfInternalVariables(){
 		return 3;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getNumberOfDualInternalVariables()
-	 */
+	@Override
 	public int getNumberOfDualInternalVariables(){
 		return 3;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getInternalVariablesDirLabels()
-	 */
+	@Override
 	public String[] getInternalVariablesLabels(){
-		String[] Dlabels = {"xx", "yy", "xy"};
+		//EPSILONxx, EPSILONyy, GAMAxy
+		String[] Dlabels = {"\u03b5xx", "\u03b5yy", "\u03b3xy"};
 		return Dlabels;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getInternalDualVariablesDirLabels()
-	 */
+	@Override
 	public String[] getDualInternalVariablesLabels(){
-		String[] Dlabels = {"xx", "yy", "xy"};
+		//SIGMAxx, SIGMAyy, TAUxy
+		String[] Dlabels = {"\u03c3xx", "\u03c3yy", "\u03c4xy"};
 		return Dlabels;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#expandVector(br.ufmg.dees.insane.util.IVector)
-	 */
+	@Override
 	public IVector expandVector(IVector a){
 		IVector Vector = new IVector(6);
 		Vector.setElement(0,a.getElement(0));
@@ -121,9 +110,7 @@ public class PlaneStressPoint implements ContinuousPointModel, Serializable {
 		return Vector;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#expandTensor(br.ufmg.dees.insane.util.IVector)
-	 */
+	@Override
 	public IMatrix toTensor(IVector a){
 		IMatrix Tensor = new IMatrix(3,3);
 		Tensor.setElement(0,0,a.getElement(0));
@@ -133,9 +120,7 @@ public class PlaneStressPoint implements ContinuousPointModel, Serializable {
 		return Tensor;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#reduceVector(br.ufmg.dees.insane.util.IVector)
-	 */
+	@Override
 	public IVector reducedVector(IVector a){
 		IVector Vector = new IVector(3);
 		Vector.setElement(0,a.getElement(0));
@@ -144,9 +129,7 @@ public class PlaneStressPoint implements ContinuousPointModel, Serializable {
 		return Vector;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#reduceTensor(br.ufmg.dees.insane.util.IMatrix)
-	 */
+	@Override
 	public IVector toVector(IMatrix a){
 		IVector Vector = new IVector(3);
 		Vector.setElement(0,a.getElement(0,0));
@@ -155,12 +138,14 @@ public class PlaneStressPoint implements ContinuousPointModel, Serializable {
 		return Vector;
 	}
 
+	@Override
 	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
 		IMatrix l = new IMatrix(3,3);
 		l.setIdentity();
 		return l;
 	}
 
+	@Override
 	public IMatrix modifyInternalVariableOperator(IMatrix e, IMatrix p) {
 		return e;
 	}
@@ -175,6 +160,5 @@ public class PlaneStressPoint implements ContinuousPointModel, Serializable {
 		Tensor.setElement(2,2,(-b.getElement(2,0)/(1.0 - b.getElement(2,0)))*(a.getElement(0)+a.getElement(1)));
 		return Tensor;
 	}
-
 
 }

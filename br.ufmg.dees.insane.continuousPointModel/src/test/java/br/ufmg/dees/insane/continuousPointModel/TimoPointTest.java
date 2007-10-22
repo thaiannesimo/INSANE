@@ -1,3 +1,28 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
 package br.ufmg.dees.insane.continuousPointModel;
 
 import junit.framework.TestCase;
@@ -67,41 +92,7 @@ public class TimoPointTest extends TestCase {
 		resp.setElement(2,3,2.0);
 		assertEquals(resp, tp.getInternalVariableOperator(null,null,null,coord.toMatrix()));
 	}
-
-	/*
-	 * Test method for 'br.ufmg.dees.insane.continuousPointModel.TimoPoint.getInternalVariableOperator(IMatrix, IVector, IMatrix, IMatrix)'
-	 */
-	public void testGetInternalVariableOperatorIMatrixIVectorIMatrixIMatrix() {
-		IMatrix resp = new IMatrix(3,6);
-		resp.setElement(0,0,1.0);
-		resp.setElement(1,1,1.0);
-		resp.setElement(2,2,1.0);
-		resp.setElement(0,4,3.0);
-		resp.setElement(0,5,-2.0);
-		resp.setElement(1,3,-3.0);
-		resp.setElement(2,3,2.0);
-		assertEquals(resp, tp.getInternalVariableOperator(null,null,null, coord.toMatrix(),null));
-
-	}
     
-    /*
-     * Class under test for IMatrix modifiyInternalVariableOperator(IMatrix, IMatrix)
-     */
-    public void testModifiyInternalVariableOperatorIMatrixIMatrix() {
-        IMatrix resp = new IMatrix(3,6);
-        resp.setElement(0,0,1.0);
-        resp.setElement(1,1,5.0/6.0);
-        resp.setElement(2,2,5.0/6.0);
-        resp.setElement(0,4,3.0);
-        resp.setElement(0,5,-2.0);
-        resp.setElement(1,3,-3.0);
-        resp.setElement(2,3,2.0);
-        IMatrix mat = new IMatrix(6,6);
-        mat.setIdentity();
-        mat.setElement(3,4,5.0/6.0);
-        assertEquals(resp, tp.modifyInternalVariableOperator(tp.getInternalVariableOperator(null,null,null,coord.toMatrix(),null),mat));
-    }
-
 	/*
 	 * Test method for 'br.ufmg.dees.insane.continuousPointModel.TimoPoint.getDualInternalVariableOperator(IMatrix)'
 	 */
@@ -111,21 +102,6 @@ public class TimoPointTest extends TestCase {
         C.setElement(1,1,0.4);
         C.setElement(2,2,0.5);
         assertEquals(C, tp.getDualInternalVariableOperator(ep));
-	}
-
-	/*
-	 * Test method for 'br.ufmg.dees.insane.continuousPointModel.TimoPoint.getStateVariableOperator(IVector)'
-	 */
-	public void testGetStateVariableOperator() {
-		IMatrix resp = new IMatrix(3,6);
-		resp.setElement(0,0,1.0);
-		resp.setElement(1,1,1.0);
-		resp.setElement(2,2,1.0);
-		resp.setElement(0,4,3.0);
-		resp.setElement(0,5,-2.0);
-		resp.setElement(1,3,-3.0);
-		resp.setElement(2,3,2.0);
-		assertEquals(resp, tp.getStateVariableOperator(null, null, coord.toMatrix()));
 	}
 
 	/*
@@ -143,20 +119,6 @@ public class TimoPointTest extends TestCase {
 	}
 
 	/*
-	 * Test method for 'br.ufmg.dees.insane.continuousPointModel.TimoPoint.getInternalVariablesVector(IVector, IMatrix)'
-	 */
-	public void testGetInternalVariablesVector() {
-		assertEquals(v3, tp.getInternalVariablesVector(v3,null));
-	}
-
-	/*
-	 * Test method for 'br.ufmg.dees.insane.continuousPointModel.TimoPoint.getDualInternalVariablesVector(IVector, IMatrix)'
-	 */
-	public void testGetDualInternalVariablesVector() {
-		assertEquals(v3, tp.getDualInternalVariablesVector(v3,null));
-	}
-
-	/*
 	 * Test method for 'br.ufmg.dees.insane.continuousPointModel.TimoPoint.getInternalVariablesTensor(IVector, IMatrix)'
 	 */
 	public void testGetInternalVariablesTensor() {
@@ -165,17 +127,6 @@ public class TimoPointTest extends TestCase {
         assertEquals("error", 300.0, tp.getInternalVariablesTensor(v3,null).getElement(0,2),0);
         assertEquals("error", 200.0, tp.getInternalVariablesTensor(v3,null).getElement(1,0),0);
         assertEquals("error", 300.0, tp.getInternalVariablesTensor(v3,null).getElement(2,0),0);
-	}
-
-	/*
-	 * Test method for 'br.ufmg.dees.insane.continuousPointModel.TimoPoint.getDualInternalVariablesTensor(IVector, IMatrix)'
-	 */
-	public void testGetDualInternalVariablesTensor() {
-		assertEquals("error", 100.0, tp.getDualInternalVariablesTensor(v3,null).getElement(0,0),0);
-        assertEquals("error", 200.0, tp.getDualInternalVariablesTensor(v3,null).getElement(0,1),0);
-        assertEquals("error", 300.0, tp.getDualInternalVariablesTensor(v3,null).getElement(0,2),0);
-        assertEquals("error", 200.0, tp.getDualInternalVariablesTensor(v3,null).getElement(1,0),0);
-        assertEquals("error", 300.0, tp.getDualInternalVariablesTensor(v3,null).getElement(2,0),0);
 	}
 
 	/*
