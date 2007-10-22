@@ -2485,6 +2485,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 						// Creating element "NodeControl"
 						OMElement elmNodeControl = fac.createOMElement("NodeControl", null);
 						elmNodeControl.addChild(fac.createOMText(String.valueOf(((DisplacementControl) ((StaticEquilibriumPath) solution).getIterativeStrategy()[i]).getNodeControl())));
+						elmIterativeStrategy.addChild(elmNodeControl);
 
 						// Creating element "DirectionControl"
 						OMElement elmDirectionControl = fac.createOMElement("DirectionControl", null);
@@ -2995,7 +2996,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 				while (pnts.hasNext()) {
 					degenerationPoint = pnts.next();
 
-					if(pnts instanceof MicroplaneMaterialPoint){
+					if(degenerationPoint instanceof MicroplaneMaterialPoint){
 						break;
 					} else{
 						OMElement elmDegenerationPoint = fac.createOMElement("DegenerationPoint", null);

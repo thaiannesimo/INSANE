@@ -191,7 +191,7 @@ public class MicroplaneDegeneration extends Degeneration {
 		IVector aux3 = new IVector(this.getRepresentation().getAnalysisModel().getNumberOfDualInternalVariables());
 		IVector stress = new IVector(this.getRepresentation().getAnalysisModel().getNumberOfDualInternalVariables());
 		IVector shearStress = new IVector(3);
-		double factor = 3.0/this.radius;
+		double factor = 6.0/this.radius;
 		ListIterator<MaterialPoint> mps = materialPoints.listIterator();
 		while(mps.hasNext()) {
 			MicroplaneMaterialPoint mpt = (MicroplaneMaterialPoint)mps.next();
@@ -243,7 +243,7 @@ public class MicroplaneDegeneration extends Degeneration {
 	public IMatrix mountC() throws Exception {
 		IMatrix C = new IMatrix(this.representation.getAnalysisModel().getNumberOfDualInternalVariables(),this.representation.getAnalysisModel().getNumberOfInternalVariables());
 		C.setZero();
-		double factor = 3.0/this.radius;
+		double factor = 6.0/this.radius;
 		ListIterator<MaterialPoint> mps = this.materialPoints.listIterator();
 		while(mps.hasNext()) {
 			MicroplaneMaterialPoint mpt = (MicroplaneMaterialPoint)mps.next();
@@ -263,7 +263,7 @@ public class MicroplaneDegeneration extends Degeneration {
 	public IMatrix mountCt() throws Exception {
 		IMatrix Ct = new IMatrix(this.representation.getAnalysisModel().getNumberOfDualInternalVariables(),this.representation.getAnalysisModel().getNumberOfInternalVariables());
 		Ct.setZero();
-		double factor = 3.0/this.radius;
+		double factor = 6.0/this.radius;
 		ListIterator<MaterialPoint> mps = this.materialPoints.listIterator();
 		while(mps.hasNext()) {
 			MicroplaneMaterialPoint mpt = (MicroplaneMaterialPoint)mps.next();
@@ -283,7 +283,7 @@ public class MicroplaneDegeneration extends Degeneration {
 	public IMatrix mountCs() throws Exception {
 		IMatrix Cs = new IMatrix(this.representation.getAnalysisModel().getNumberOfDualInternalVariables(),this.representation.getAnalysisModel().getNumberOfInternalVariables());
 		Cs.setZero();
-		double factor = 3.0/this.radius;
+		double factor = 6.0/this.radius;
 		ListIterator<MaterialPoint> mps = this.materialPoints.listIterator();
 		while(mps.hasNext()) {
 			MicroplaneMaterialPoint mpt = (MicroplaneMaterialPoint)mps.next();
