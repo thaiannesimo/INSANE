@@ -33,6 +33,7 @@ import java.io.Serializable;
 
 import br.ufmg.dees.insane.commons.visualizable.DegenerationVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.EdgeVisualizable;
+import br.ufmg.dees.insane.commons.visualizable.ElementLoadVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.FaceVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.GeneralVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.NodalLoadVisualizable;
@@ -59,7 +60,8 @@ public class ViewState implements Serializable {
     private EdgeVisualizable edgeVisualizable = new EdgeVisualizable();
     private FaceVisualizable faceVisualizable = new FaceVisualizable();
     private DegenerationVisualizable degenerationVisualizable = new DegenerationVisualizable();
-    private NodalLoadVisualizable NodalLoadVisualizable = new NodalLoadVisualizable();
+    private NodalLoadVisualizable nodalLoadVisualizable = new NodalLoadVisualizable();
+    private ElementLoadVisualizable elementLoadVisualizable = new ElementLoadVisualizable();
     private RestraintsVisualizable restraintsVisualizable = new RestraintsVisualizable();
     
     
@@ -398,11 +400,11 @@ public class ViewState implements Serializable {
     }
 
     public NodalLoadVisualizable getNodalLoadVisualizable() {
-        return NodalLoadVisualizable;
+        return nodalLoadVisualizable;
     }
 
     public void setNodalLoadVisualizable(NodalLoadVisualizable nodalLoadVisualizable) {
-        NodalLoadVisualizable = nodalLoadVisualizable;
+	this.nodalLoadVisualizable = nodalLoadVisualizable;
     }
 
     public RestraintsVisualizable getRestraintsVisualizable() {
@@ -476,6 +478,15 @@ public class ViewState implements Serializable {
 
 	public void setAxisMarkSize(double axisMarkSize) {
 		this.axisMarkSize = axisMarkSize;
+	}
+
+	public ElementLoadVisualizable getElementLoadVisualizable() {
+	    return elementLoadVisualizable;
+	}
+
+	public void setElementLoadVisualizable(
+		ElementLoadVisualizable elementLoadVisualizable) {
+	    this.elementLoadVisualizable = elementLoadVisualizable;
 	}
 
 

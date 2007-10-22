@@ -35,19 +35,21 @@ import java.util.LinkedList;
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.draw.Draw;
+import br.ufmg.dees.insane.draw.ElementLoadDraw;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.parser.parserValues.Value;
 import br.ufmg.dees.insane.util.IPoint3d;
 
 public class ElementValuesComposer implements Composable{
 
-  //  private IView view;
+    private IView view;
     private ArrayList<Draw> elementValuesDraw = new ArrayList<Draw>();
     private boolean isOn = true;
 
     private HalfEdgeDataStructure modelFemMesh;
-  //  private FaceVisualizable faceVisualizable;
-    
+    //  private FaceVisualizable faceVisualizable;
+
     public static final String ELEMENT_VALUE_COMPOSER = "ELEMENT_VALUE_COMPOSER";
 
     public ElementValuesComposer(){
@@ -55,30 +57,46 @@ public class ElementValuesComposer implements Composable{
     }
 
     public ElementValuesComposer(IView view, HalfEdgeDataStructure model){
-//	this.view = view;
+	this.view = view;
 	this.modelFemMesh = model;
 //	this.faceVisualizable = ((PostpViewState)view.getViewState()).getFaceVisualizable();
     }
 
     public void compose(){
-	//if(meshVisualizable.isMeshOnOff()){
+	if(this.view.getViewState().getElementLoadVisualizable().isOn()&& !this.view.getViewState().isInAction()){
 	    elementValueCompose();
-	//}
+	}
     }
 
+    @SuppressWarnings("unchecked")
     private void elementValueCompose(){
 	elementValuesDraw = new ArrayList<Draw>();
 	LinkedList<Face> faces = this.modelFemMesh.getFacesList();
 	for(int k = 0;k < faces.size();k++){
 	    Face face = faces.get(k);
 	    if(face.getKeys().contains("LINE_DUAL_VARIABLE")){
-		//ElementLoadDraw draw = new ElementLoadDraw(face.getValue("LINE_DUAL_VARIABLE")); 
+		ArrayList<Value> valueList = (ArrayList<Value>)face.getValue("LINE_DUAL_VARIABLE");
+		for(int i=0;i<valueList.size();i++){
+		    Value value = valueList.get(i);
+		    ElementLoadDraw draw = new ElementLoadDraw(value,this.view);
+		    elementValuesDraw.add(draw);
+		}
 	    }
 	    if(face.getKeys().contains("AREA_DUAL_VARIABLE")){
-		//ElementLoadDraw draw = new ElementLoadDraw(face.getValue("AREA_DUAL_VARIABLE")); 
+		ArrayList<Value> valueList = (ArrayList<Value>)face.getValue("AREA_DUAL_VARIABLE");
+		for(int i=0;i<valueList.size();i++){
+		    Value value = valueList.get(i);
+		    ElementLoadDraw draw = new ElementLoadDraw(value,this.view);
+		    elementValuesDraw.add(draw);
+		} 
 	    }
 	    if(face.getKeys().contains("VOLUME_DUAL_VARIABLE")){
-		//ElementLoadDraw draw = new ElementLoadDraw(face.getValue("VOLUME_DUAL_VARIABLE")); 
+		ArrayList<Value> valueList = (ArrayList<Value>)face.getValue("VOLUME_DUAL_VARIABLE");
+		for(int i=0;i<valueList.size();i++){
+		    Value value = valueList.get(i);
+		    ElementLoadDraw draw = new ElementLoadDraw(value,this.view);
+		    elementValuesDraw.add(draw);
+		}
 	    }
 	}
     }
@@ -89,19 +107,23 @@ public class ElementValuesComposer implements Composable{
     }
 
     public void draw(Graphics2D g){
-	    elementValuesDraw(g);
+	elementValuesDraw(g);
     }
 
     private void elementValuesDraw(Graphics2D g){
-	//Draw draw;
-	for(int k = 0;k < this.elementValuesDraw.size();k++){
-	    //FaceDraw face = ((FaceDraw)this.elementValuesDraw.get(k));
+	if(this.view.getViewState().getElementLoadVisualizable().isOn()&& !this.view.getViewState().isInAction()){
+	    Draw draw;
+	    for(int k = 0;k < this.elementValuesDraw.size();k++){
+		draw = (ElementLoadDraw)elementValuesDraw.get(k);
+		draw.draw(g);
+	    }
 	}
+
     }
 
-   
+
     public void select(Point p){
-	
+
     }
 
     public void selectAll(){
@@ -127,10 +149,10 @@ public class ElementValuesComposer implements Composable{
 	return false;
     }
 
-	@Override
-	public void unSelectAll() {
-		// TODO Auto-generated method stub
-		
-	}
+    @Override
+    public void unSelectAll() {
+	// TODO Auto-generated method stub
+
+    }
 
 }// end of this class

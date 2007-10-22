@@ -42,9 +42,9 @@ public class ParserElementLineValue extends ParserElementValue{
     @Override
     public ArrayList<Double> getValues(Shape shape,IVector values){
 	ArrayList<Double> result = new ArrayList<Double>();
-	double delta = 0.2;
+	double delta = 0.1;
 	double qsi1 = -1.0;
-	for(int i = 0; i <11;i++){
+	for(int i = 0; i <21;i++){
 	    double[] nC = {qsi1};
 	    result.add(computeValue(shape,values,nC));
 	    qsi1+=delta;

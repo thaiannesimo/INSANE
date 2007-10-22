@@ -208,7 +208,7 @@ public class DisplayDialog extends JFrame{
         nodalsLoadsCheckBox.setBounds(10, 20, 150, 15);
 
         elementsLoadsCheckBox = new JCheckBox();
-        elementsLoadsCheckBox.setText("Elements Loads");
+        elementsLoadsCheckBox.setText("Element Loads");
         attributesPanel.add(elementsLoadsCheckBox);
         elementsLoadsCheckBox.setBounds(10, 40, 150, 15);
 
@@ -280,6 +280,7 @@ public class DisplayDialog extends JFrame{
         this.state.getVertexVisualizable().setCoordsOn(this.nodesCoordsCheckBox.isSelected());
         this.state.getRestraintsVisualizable().setOn(this.restraintsCheckBox.isSelected());
         this.state.getNodalLoadVisualizable().setOn(this.nodalsLoadsCheckBox.isSelected());
+        this.state.getElementLoadVisualizable().setOn(this.elementsLoadsCheckBox.isSelected());
 
         this.state.getDegenerationVisualizable().setOn(this.gaussMarksOnOffCheckBox.isSelected());
         this.state.getDegenerationVisualizable().setMeshOn(this.gaussMeshOnOffCheckBox.isSelected());

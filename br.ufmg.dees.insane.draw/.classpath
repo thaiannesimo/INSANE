@@ -7,5 +7,6 @@
 	<classpathentry kind="var" path="M2_REPO/br/ufmg/dees/insane/commons/1.0-SNAPSHOT/commons-1.0-SNAPSHOT.jar" sourcepath="/INSANE_SRC"/>
 	<classpathentry kind="var" path="M2_REPO/br/ufmg/dees/insane/util/1.0-SNAPSHOT/util-1.0-SNAPSHOT.jar"/>
 	<classpathentry kind="var" path="M2_REPO/br/ufmg/dees/insane/model.geo/1.0-SNAPSHOT/model.geo-1.0-SNAPSHOT.jar"/>
+	<classpathentry kind="var" path="M2_REPO/br/ufmg/dees/insane/parser/1.0-SNAPSHOT/parser-1.0-SNAPSHOT.jar" sourcepath="/INSANE_SRC/br.ufmg.dees.insane.parser"/>
 	<classpathentry kind="output" path="target/classes"/>
 </classpath>

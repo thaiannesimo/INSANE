@@ -53,6 +53,7 @@ public class ParserElementAreaValue extends ParserElementValue{
 		eta+=delta2;
 	    }
 	    qsi+=delta1;
+	    eta=-1.0;
 	} 
 	return result;
     }

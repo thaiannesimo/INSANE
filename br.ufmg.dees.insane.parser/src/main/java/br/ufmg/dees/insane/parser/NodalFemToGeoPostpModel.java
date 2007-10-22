@@ -227,12 +227,12 @@ public class NodalFemToGeoPostpModel implements  ParserPostpModel {
 		 patch.setValue("LINE_DUAL_VARIABLE",values);
 	    }
 	    if(element.getElementValues().containsKey(Element.AREA_DUAL_VARIABLE)){
-		 ParserElementAreaValue parserElementLineValue = new ParserElementAreaValue(element.getShape().getLineShape());
+		 ParserElementAreaValue parserElementLineValue = new ParserElementAreaValue(element.getShape().getAreaShape());
 		 ArrayList<Value> values = parserElementLineValue.computeValues(element);
 		 patch.setValue("AREA_DUAL_VARIABLE",values);
 	    }
 	    if(element.getElementValues().containsKey(Element.VOLUME_DUAL_VARIABLE)){
-		 ParserElementVolumeValue parserElementLineValue = new ParserElementVolumeValue(element.getShape().getLineShape());
+		 ParserElementVolumeValue parserElementLineValue = new ParserElementVolumeValue(element.getShape().getVolumeShape());
 		 ArrayList<Value> values = parserElementLineValue.computeValues(element);
 		 patch.setValue("VOLUME_DUAL_VARIABLE",values);
 	    }
@@ -242,7 +242,6 @@ public class NodalFemToGeoPostpModel implements  ParserPostpModel {
 		incidence.add((element).getNode(j).getLabel());
 	    }
 	    patch.setValue("Incidence",incidence);
-	    //patch.setValues(patchValues);
 	    patches.add(patch);
 	}//end of filling patches elements
 	ArrayList<PointModel> newPoints = setPointModel(points);

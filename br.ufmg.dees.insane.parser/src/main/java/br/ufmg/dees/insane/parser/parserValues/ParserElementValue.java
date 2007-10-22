@@ -60,14 +60,7 @@ public abstract class ParserElementValue{
 	Shape shape = geometricShape;
 	ArrayList<ElementLoad> dualVariables = (ArrayList<ElementLoad>)element.getElementValues().get(elementValues);
 	StringPointValues doflabels = (StringPointValues)element.getIncidence().get(0).getNodeValues(Node.DOF_LABELS);
-	
-	
-//	String dualVariableslabels = element.getIncidence().get(0).getNodeLabels(Node.DUAL_VARIABLE);
-//	System.out.print(""+dualVariableslabels);
-	
-	
 	ArrayList<Value> values = new ArrayList<Value>();
-
 	Iterator<ElementLoad> it = dualVariables.iterator();
 	while (it.hasNext()){
 	    ElementLoad elmLoad = it.next();

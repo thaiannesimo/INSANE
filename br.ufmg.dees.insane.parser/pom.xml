@@ -61,12 +61,6 @@
     </dependency>
     <dependency>
       <groupId>br.ufmg.dees.insane</groupId>
-      <artifactId>xyplot</artifactId>
-      <version>1.0-SNAPSHOT</version>
-      <type>jar</type>
-    </dependency>
-    <dependency>
-      <groupId>br.ufmg.dees.insane</groupId>
       <artifactId>model.postp</artifactId>
       <version>1.0-SNAPSHOT</version>
       <type>jar</type>

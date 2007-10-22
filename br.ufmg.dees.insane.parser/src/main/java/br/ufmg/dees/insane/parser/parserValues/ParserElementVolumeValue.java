@@ -57,8 +57,11 @@ public class ParserElementVolumeValue extends ParserElementValue{
 		    eta+=delta2;
 		}
 		qsi+=delta1;
+		eta=-1.0;
 	    } 
 	    zeta+=delta3;
+	    qsi=-1.0;
+	    eta=-1.0;
 	}
 	return result;
     }
