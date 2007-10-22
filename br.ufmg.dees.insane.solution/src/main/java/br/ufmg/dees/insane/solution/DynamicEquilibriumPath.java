@@ -252,28 +252,15 @@ public abstract class DynamicEquilibriumPath extends EquilibriumPath {
 		return (fed);
 	}
 	
-	protected void staticSolver() throws Exception {
-		IMatrix a = assembler.getAup();
-		IMatrix b = assembler.getBup();
-		IMatrix c = assembler.getCup();
-		IVector x = assembler.getXu();
-		IVector x1 = assembler.getDerivedXu();
-		IVector x2 = assembler.getSecondDerivedXu();
-		
-		IVector f = new IVector(assembler.getSizeOfXp());
-		
-		f.mul(a, x2);
-		f.add(b.mul(x1));
-		f.add(c.mul(x));
-		
-		f.sub(assembler.getNu());
-		f.sub(assembler.getEu());
-		f.sub(this.getReactionsPrescribedStateVarEqForces());
-		
-		assembler.setNu(f);
-		assembler.setXp();
+	protected IMatrix getReactionsRayleighDampingMatrix() throws Exception	{
+		IMatrix aux = new IMatrix(assembler.getApu());
+		aux.scale(this.rayleighCoefficientA);
+		IMatrix aux1 = new IMatrix(assembler.getCpu());
+		aux1.scale(this.rayleighCoefficientB);
+		aux.add(aux1);
+		return aux;
 	}
-
+	
 	@Override
 	public LoadCombination getLoadCombination() {
 		return loadCombination;
@@ -283,4 +270,5 @@ public abstract class DynamicEquilibriumPath extends EquilibriumPath {
 	public void setLoadCombination(LoadCombination loadCombination) {
 		this.loadCombination = loadCombination;
 	}
+	
 }

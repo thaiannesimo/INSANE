@@ -30,7 +30,9 @@ import java.util.Iterator;
 import br.ufmg.dees.insane.model.femModel.load.LoadCombination;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
+import br.ufmg.dees.insane.util.imodal.IIIModal;
 import br.ufmg.dees.insane.util.imodal.IModal;
+import br.ufmg.dees.insane.util.imodal.ISIModal;
 import br.ufmg.dees.insane.util.numericalIntegration.GaussPoint;
 import br.ufmg.dees.insane.util.numericalIntegration.IntegrationPoint;
 
@@ -46,6 +48,9 @@ public abstract class ModeSuperposition extends DynamicEquilibriumPath implement
 	/**The modal problem of this solution.*/
 	protected IModal myModal;
 
+	/**The modal problem of this solution used for reactions calculus.*/
+	protected IModal myModal2;
+	
 	/**The principal displacements of this solution.*/
 	protected IVector principalDisplacements;
 
@@ -88,6 +93,11 @@ public abstract class ModeSuperposition extends DynamicEquilibriumPath implement
 
 	/**The number of integration points.*/
 	protected int numOfIntegrationPoints;
+	
+	//Matrices used
+	private IMatrix cp;
+	private IMatrix bp;
+	private IMatrix ap;
 
 	@Override
 	public void execute() throws Exception{
@@ -112,6 +122,16 @@ public abstract class ModeSuperposition extends DynamicEquilibriumPath implement
 				this.initialAcceleration();
 				assembler.setSecondDerivedXu(this.secondDerivedX);
 				solveModalProblem=false;
+				
+				if (myModal instanceof IIIModal) {
+					myModal2 = new IIIModal();
+				} else if (myModal instanceof ISIModal) {
+					myModal2 = new ISIModal();
+				}
+				myModal2.setNumOfModes(myModal.getNumOfModes());
+				myModal2.setPrecision(myModal.getPrecision());
+				myModal2.setModalProblem(assembler.getApp(), assembler.getCpp());
+				myModal2.modalSolver();
 			}
 			
 			//Persisting initial conditions
@@ -126,7 +146,16 @@ public abstract class ModeSuperposition extends DynamicEquilibriumPath implement
 			this.timeIntegrationSteps(this.getEndTime());
 
 			IVector aux = new IVector(assembler.getSizeOfXu());
-
+			
+			//Setting matrices used in reactions calculus
+			cp = reactionsGlobalToPrincipal(assembler.getCpp());
+			ap = new IMatrix(myModal2.getNumOfModes(), myModal2.getNumOfModes());
+			ap.setIdentity();
+			bp = new IMatrix(myModal2.getNumOfModes(), myModal2.getNumOfModes());
+			for (int i=0; i<myModal2.getNumOfModes(); i++) {
+				bp.setElement(i, i, principalDampVector.getElement(i));
+			}
+			
 			for(currentStep=1; currentStep<=numMaxSteps; currentStep++) {
 
 				this.updateTimeVectors(this.stepTimeVector());
@@ -155,7 +184,9 @@ public abstract class ModeSuperposition extends DynamicEquilibriumPath implement
 				assembler.setXu(x);
 				assembler.setDerivedXu(derivedX);
 				assembler.setSecondDerivedXu(secondDerivedX);
-
+				
+				this.staticSolver();
+				
 				assembler.update();
 				this.hasChanged();
 				this.setChanged();
@@ -175,7 +206,7 @@ public abstract class ModeSuperposition extends DynamicEquilibriumPath implement
 	 * Calculates the solution of the kinematic problem of this fem model.
 	 */
 	protected abstract void kinematicSolver();
-
+	
 	/**
 	 * Calculates the solution of the modal problem of this fem model.
 	 * The natural frequencies and damped natural frequencies are obtained here.
@@ -193,7 +224,7 @@ public abstract class ModeSuperposition extends DynamicEquilibriumPath implement
 			principalDampVector.setElement(i, 2*omega.getElement(i)*principalDampVector.getElement(i));
 		}
 	}
-	
+		
 	@Override
 	protected IMatrix getRayleighDampingMatrix() {
 		IMatrix aux = new IMatrix(auu.getNumRow(), auu.getNumCol());
@@ -416,6 +447,46 @@ public abstract class ModeSuperposition extends DynamicEquilibriumPath implement
 	}
 	
 	/**
+	 * Obtains the projection of the vector in the reactions principal directions.
+	 * @return the projection of the given vector in the reactions principal directions.
+	 * @param the vectors to be projected.
+	 */
+	protected IVector reactionsGlobalToPrincipal(IVector vector) {
+		int size = myModal2.getNumOfModes();
+		IVector xp = new IVector(size);
+
+		for(int i=0; i<size; i++)
+			xp.setElement(i, (myModal2.getEigenVectors().getColumn(i).dot(vector))/
+					myModal2.getEigenVectors().getColumn(i).dot(myModal2.getEigenVectors().getColumn(i)));
+
+		return xp;
+	}
+	
+	/**
+	 * Diagonalizes the given matrix to the reactions global directions.
+	 * @return the given matrix diagonalized to the reactions global directions
+	 * @param the matrix to be diagonalized.
+	 */
+	protected IMatrix reactionsGlobalToPrincipal(IMatrix matrix) {
+		IMatrix aux = new IMatrix(myModal2.getNumOfModes(), matrix.getNumCol());
+		aux.mulTransposeLeft(myModal2.getEigenVectors(), matrix);
+		IMatrix aux1 = new IMatrix(myModal2.getNumOfModes(), myModal2.getNumOfModes());
+		aux1.mul(aux, myModal2.getEigenVectors());
+		return aux1;
+	}
+	
+	/**
+	 * Obtains the projection of a principal vector in the reactions global directions.
+	 * @return aux the projection of the given principal vector in the reactions global directions.
+	 * @param vector which is to be projected in the reactions global direction.
+	 */
+	protected IVector reactionsGlobalDirectionProjector(IVector vector) {
+		IVector aux = new IVector(myModal2.getEigenVectors().getNumRow());
+		aux.mul(myModal2.getEigenVectors(), vector);
+		return aux;
+	}
+	
+	/**
 	 * Obtains the projection of a principal vector in the global directions.
 	 * @return aux the projection of the given principal vector in the global directions.
 	 * @param vector which is to be projected in the global direction.
@@ -552,6 +623,30 @@ public abstract class ModeSuperposition extends DynamicEquilibriumPath implement
 		}
 
 		return aux1;
+	}
+
+	/**
+	 * Calculates the solution of the static problem of this fem model.
+	 */
+	public void staticSolver() throws Exception{
+		IVector f = new IVector(myModal.getNumOfModes());
+		
+		IVector reactionsPrincipalDisplacements = new IVector(this.reactionsGlobalToPrincipal(x));
+		IVector reactionsPrincipalVelocities = new IVector(this.reactionsGlobalToPrincipal(derivedX));
+		IVector reactionsPrincipalAccelerations = new IVector(this.reactionsGlobalToPrincipal(secondDerivedX));
+		
+		f.mul(ap, reactionsPrincipalAccelerations);
+		f.add(bp.mul(reactionsPrincipalVelocities));
+		f.add(cp.mul(reactionsPrincipalDisplacements));
+		
+		IVector f2 = new IVector(reactionsGlobalDirectionProjector(f));
+		
+		f2.sub(assembler.getNu());
+		f2.sub(assembler.getEu());
+		f2.sub(this.getReactionsPrescribedStateVarEqForces());
+		
+		assembler.setNu(f2);
+		assembler.setXp();
 	}
 
 	@Override

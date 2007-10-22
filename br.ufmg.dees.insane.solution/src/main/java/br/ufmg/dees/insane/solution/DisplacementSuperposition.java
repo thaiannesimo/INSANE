@@ -53,11 +53,10 @@ public class DisplacementSuperposition extends ModeSuperposition {
 			disp= new IVector(myModal.getEigenVectors().getColumn(i));
 			disp.scale(principalDisplacements.getElement(i));
 			x.add(disp);
-			//x.set(disp);
 		}
 
 		this.derivedX = new IVector(globalDirectionProjector(principalVelocities));
 		this.secondDerivedX = new IVector(globalDirectionProjector(principalAccelerations));
 	}
-
+	
 }
