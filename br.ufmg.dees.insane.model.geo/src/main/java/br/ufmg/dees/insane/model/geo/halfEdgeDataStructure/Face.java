@@ -145,15 +145,6 @@ public class Face implements Serializable, Cloneable{
         return this.values;
     }
 
-    /**
-     * The method set the field values from the parameter values.
-     * 
-     * @param values The values to set.
-     */
-    public void setValues(HashMap<String,Object> values){
-        this.values = values;
-    }
-
     /** Clone method. */
     @Override
     public Object clone(){

@@ -48,75 +48,101 @@ public class GraphicCommand implements Command{
 
     /** Creates new MeshStateListCommand */
     public GraphicCommand(InternalInterfacePostp parent){
-        this.intFrame = parent;
+	this.intFrame = parent;
     }
 
     public void execute(){
-        if(this.intFrame != null){
-            ArrayList<String> keys = new ArrayList<String>();
-            this.vs = this.intFrame.getView().getViewState();
-            this.model = this.intFrame.getModel();
-            this.postpModel = this.intFrame.getPostpModel();
-            
-            for(int i = 0;i < (this.model.getGeoPostpModelList().get(0)).getPoints().size();i++){
-                PointModel p = (this.model.getGeoPostpModelList().get(0)).getPoints().get(i);
-                for(int j = 0;j < p.getKeys().size();j++){
-                    String key = (p).getKeys().get(j);
-                    if(p.getValue(key) instanceof Double){
-                        // add the keys if only the keys wasn't add yet.
-                        if(!this.checkKey(keys, key)){
-                            keys.add(key);
-                        }
-                    }
-                }
-            }
-            
-            for(int i=0;i<postpModel.getStepList().size();i++){
-                StepPostp step = postpModel.getStepList().get(i);
-                for(int j = 0;j < step.getKeys().size();j++){
-                    String key = step.getKeys().get(j);
-                    if(step.getStepValue(key) instanceof Double){
-                        // add the keys if only the keys wasn't add yet.
-                        if(!this.checkKey(keys, key)){
-                            keys.add(key);
-                        }
-                    }
-                }
-            }
-            
-            String[] keysString = new String[keys.size() + 1];
-            for(int k = 0;k < keys.size();k++){
-                keysString[k] = keys.get(k);
-            }
-            this.vs = this.intFrame.getView().getViewState();
+	if(this.intFrame != null){
+	    ArrayList<String> keys = new ArrayList<String>();
+	    ArrayList<String> keysDG = new ArrayList<String>();
+	    this.vs = this.intFrame.getView().getViewState();
+	    this.model = this.intFrame.getModel();
+	    this.postpModel = this.intFrame.getPostpModel();
 
-            ArrayList<Object> aux = this.intFrame.getView().getController().getSelection();
-            ArrayList<Vertex> selection = new ArrayList<Vertex>();
-            for(int i = 0;i < aux.size();i++){
-                if(aux.get(i) instanceof Vertex){
-                    selection.add((Vertex)aux.get(i));
-                }
-            }
-            AddGraphicDialog dlg = new AddGraphicDialog(this.intFrame, this.vs);
-            dlg.setPostpModel(this.postpModel);
-            dlg.setKeysValues(keysString);
-            dlg.setSelection(selection);
-            dlg.init();
+	    //nodes list
+	    for(int i = 0;i < (this.model.getGeoPostpModelList().get(0)).getPoints().size();i++){
+		PointModel p = (this.model.getGeoPostpModelList().get(0)).getPoints().get(i);
+		for(int j = 0;j < p.getKeys().size();j++){
+		    String key = (p).getKeys().get(j);
+		    if(p.getValue(key) instanceof Double){
+			// add the keys if only the keys wasn't add yet.
+			if(!this.checkKey(keys, key)){
+			    keys.add(key);
+			}
+		    }
+		}
+	    }
 
-        }else{
-            String message = "Select a Frame!";
-            JOptionPane.showMessageDialog(this.intFrame.getOwner(), message, "Error Message", JOptionPane.ERROR_MESSAGE);
-        }
+	    //degenerations list
+	    for(int i = 0;i < (this.model.getGeoPostpModelList().get(1)).getPoints().size();i++){
+		PointModel p = (this.model.getGeoPostpModelList().get(1)).getPoints().get(i);
+		for(int j = 0;j < p.getKeys().size();j++){
+		    String key = (p).getKeys().get(j);
+		    if(p.getValue(key) instanceof Double){
+			// add the keys if only the keys wasn't add yet.
+			if(!this.checkKey(keysDG, key)){
+			    keysDG.add(key);
+			}
+		    }
+		}
+	    }
+
+	    for(int i=0;i<postpModel.getStepList().size();i++){
+		StepPostp step = postpModel.getStepList().get(i);
+		for(int j = 0;j < step.getKeys().size();j++){
+		    String key = step.getKeys().get(j);
+		    if(step.getStepValue(key) instanceof Double){
+			// add the keys if only the keys wasn't add yet.
+			if(!this.checkKey(keys, key)){
+			    keys.add(key);
+			    keysDG.add(key);
+			}
+		    }
+		}
+	    }
+
+	    //nodes list
+	    String[] keysString = new String[keys.size() + 1];
+	    for(int k = 0;k < keys.size();k++){
+		keysString[k] = keys.get(k);
+	    }
+	    
+	    //degenerations list
+	    String[] keysStringDG = new String[keysDG.size() + 1];
+	    for(int k = 0;k < keysDG.size();k++){
+		keysStringDG[k] = keysDG.get(k);
+	    }
+
+	    this.vs = this.intFrame.getView().getViewState();
+
+	    ArrayList<Object> aux = this.intFrame.getView().getController().getSelection();
+	    ArrayList<Vertex> selection = new ArrayList<Vertex>();
+	    for(int i = 0;i < aux.size();i++){
+		if(aux.get(i) instanceof Vertex){
+		    selection.add((Vertex)aux.get(i));
+		}
+	    }
+	    AddGraphicDialog dlg = new AddGraphicDialog(this.intFrame, this.vs);
+	    dlg.setPostpModel(this.postpModel);
+	    dlg.setKeysValues(keysString);
+	    dlg.setKeysValuesDG(keysStringDG);
+	    dlg.setSelection(selection);
+	    dlg.init();
+
+	}else{
+	    String message = "Select a Frame!";
+	    JOptionPane.showMessageDialog(this.intFrame.getOwner(), message, "Error Message", JOptionPane.ERROR_MESSAGE);
+	}
 
     }
 
     public boolean checkKey(ArrayList<String> list, String s){
-        for(int i = 0;i < list.size();i++){
-            if((list.get(i)).equals(s)){
-                return true;
-            }
-        }
-        return false;
+	for(int i = 0;i < list.size();i++){
+	    if((list.get(i)).equals(s)){
+		return true;
+	    }
+	}
+	return false;
     }
 
     public void undo(){
@@ -130,7 +156,7 @@ public class GraphicCommand implements Command{
      * @return Returns The model.
      */
     public StepPostp getModel(){
-        return model;
+	return model;
     }
 
     /**
@@ -138,7 +164,7 @@ public class GraphicCommand implements Command{
      * @param model The model to set.
      */
     public void setModel(StepPostp model){
-        this.model = model;
+	this.model = model;
     }
 
     /**
@@ -146,7 +172,7 @@ public class GraphicCommand implements Command{
      * @return Returns The postpModel.
      */
     public PostpModel getPostpModel(){
-        return postpModel;
+	return postpModel;
     }
 
     /**
@@ -154,7 +180,7 @@ public class GraphicCommand implements Command{
      * @param postpModel The postpModel to set.
      */
     public void setPostpModel(PostpModel postpModel){
-        this.postpModel = postpModel;
+	this.postpModel = postpModel;
     }
 
 //  *************************************************************************************************************

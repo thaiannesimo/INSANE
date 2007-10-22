@@ -96,6 +96,7 @@ public class PostpController extends Controller{
     private VerticesComposer verticesComposer;
     private DegenerationComposer degenerationComposer;
     private ModalAnalysisComposer modalAnalysisComposer;
+    private ElementValuesComposer elementValuesComposer;
 
     /**
      * The constructor method initializes the models of this controller.
@@ -163,6 +164,10 @@ public class PostpController extends Controller{
         degenerationComposer = new DegenerationComposer(this.view,this.gaussVertex);
         degenerationComposer.setIsOn(true);
         this.addComposer(degenerationComposer);
+        
+        elementValuesComposer = new ElementValuesComposer(this.view,this.modelFemMesh);
+        elementValuesComposer.setIsOn(true);
+        this.addComposer(elementValuesComposer);
 
     }
 

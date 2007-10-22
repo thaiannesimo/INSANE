@@ -93,7 +93,10 @@ public class GeoPostModelToHalfEdge{
 		vertices.add(v);
 	    }
 	    this.hEDataStructure.fillModelFromAFace(vertices,patch.getLabel());
-	    this.hEDataStructure.getFace(patch.getLabel()).setValues(patch.getValues());
+	    for(int j=0;j<patch.getKeys().size();j++){
+		String key = patch.getKeys().get(j);
+		this.hEDataStructure.getFace(patch.getLabel()).setValue(key, patch.getValue(key));
+	    }
 	}
 
     }

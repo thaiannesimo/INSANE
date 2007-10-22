@@ -151,14 +151,6 @@ public class Patch implements Serializable{
 	return this.values;
     }
 
-    /**
-     * The method set the field values from the parameter values.
-     * @param values The values to set.
-     */
-    public void setValues(HashMap<String, Object> values) {
-	this.values = values;
-    }
-
     public ArrayList<String> getKeys() {
         return keys;
     }

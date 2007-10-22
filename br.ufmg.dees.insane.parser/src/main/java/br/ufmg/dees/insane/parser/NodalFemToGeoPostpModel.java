@@ -26,7 +26,6 @@
 package br.ufmg.dees.insane.parser;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.Iterator;
 import java.util.ListIterator;
 import java.util.Set;
@@ -111,7 +110,7 @@ public class NodalFemToGeoPostpModel implements  ParserPostpModel {
 	for(int i=0;i<elements.size();i++){
 	    Element element = elements.get(i);
 	    Shape shape = this.fem.getElementsList().get(i).getShape();
-	    HashMap<String,Object> patchValues = new HashMap<String,Object>();
+	   // HashMap<String,Object> patchValues = new HashMap<String,Object>();
 
 	    //This if test the shape of element. The shapes Q9, Q9h, T10 has diferent treat
 	    if(shape instanceof Q9 || shape instanceof Q9H ||shape instanceof RMCIQ9 || shape instanceof T10){
@@ -141,6 +140,10 @@ public class NodalFemToGeoPostpModel implements  ParserPostpModel {
 		    patchLabels[m] =  element.getNode(m).getNode().getLabel();
 		}
 	    }
+	    
+	    patch = new Patch(patchLabels);
+	    patch.setLabel((element).getLabel());
+	    
 	    for(int j=0;j<element.getIncidence().size();j++){
 		ElementNode node = element.getNode(j);
 		Node n = node.getNode();
@@ -210,39 +213,36 @@ public class NodalFemToGeoPostpModel implements  ParserPostpModel {
 //			pointModel.putValue(keyTE,value);
 //			}
 
-			patchValues.put(keyS,element.getNodalPointInternalVariables().getRow(m));
-			patchValues.put(keyT,element.getNodalPointDualInternalVariables().getRow(m));
+			patch.setValue(keyS,element.getNodalPointInternalVariables().getRow(m));
+			patch.setValue(keyT,element.getNodalPointDualInternalVariables().getRow(m));
 			//patchValues.put(keySE,((Element)element).getExtrapolatedNodalPointInternalVariables().getRow(m));
 			//patchValues.put(keyTE,((Element)element).getExtrapolatedNodalPointDualInternalVariables().getRow(m));
 		    }//end of internal variables values
 		}
 	    }
 	    
-	    patch = new Patch(patchLabels);
-	    patch.setLabel((element).getLabel());
-	    
 	    if(element.getElementValues().containsKey(Element.LINE_DUAL_VARIABLE)){
 		 ParserElementLineValue parserElementLineValue = new ParserElementLineValue(element.getShape().getLineShape());
 		 ArrayList<Value> values = parserElementLineValue.computeValues(element);
-		 patchValues.put("LINE_DUAL_VARIABLE",values);
+		 patch.setValue("LINE_DUAL_VARIABLE",values);
 	    }
 	    if(element.getElementValues().containsKey(Element.AREA_DUAL_VARIABLE)){
 		 ParserElementAreaValue parserElementLineValue = new ParserElementAreaValue(element.getShape().getLineShape());
 		 ArrayList<Value> values = parserElementLineValue.computeValues(element);
-		 patchValues.put("AREA_DUAL_VARIABLE",values);
+		 patch.setValue("AREA_DUAL_VARIABLE",values);
 	    }
 	    if(element.getElementValues().containsKey(Element.VOLUME_DUAL_VARIABLE)){
 		 ParserElementVolumeValue parserElementLineValue = new ParserElementVolumeValue(element.getShape().getLineShape());
 		 ArrayList<Value> values = parserElementLineValue.computeValues(element);
-		 patchValues.put("VOLUME_DUAL_VARIABLE",values);
+		 patch.setValue("VOLUME_DUAL_VARIABLE",values);
 	    }
 	    
 	    ArrayList<String> incidence = new ArrayList<String>();
 	    for(int j=0;j<(element).getIncidence().size();j++){
 		incidence.add((element).getNode(j).getLabel());
 	    }
-	    patchValues.put("Incidence",incidence);
-	    patch.setValues(patchValues);
+	    patch.setValue("Incidence",incidence);
+	    //patch.setValues(patchValues);
 	    patches.add(patch);
 	}//end of filling patches elements
 	ArrayList<PointModel> newPoints = setPointModel(points);
