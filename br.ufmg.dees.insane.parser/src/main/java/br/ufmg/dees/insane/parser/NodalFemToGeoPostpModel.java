@@ -48,9 +48,9 @@ import br.ufmg.dees.insane.model.postp.PointModel;
 import br.ufmg.dees.insane.parser.parserValues.ParserElementAreaValue;
 import br.ufmg.dees.insane.parser.parserValues.ParserElementLineValue;
 import br.ufmg.dees.insane.parser.parserValues.ParserElementVolumeValue;
-import br.ufmg.dees.insane.parser.parserValues.Value;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.util.IPoint3d;
+import br.ufmg.dees.insane.util.IValue;
 import br.ufmg.dees.insane.util.IVector;
 import br.ufmg.dees.insane.util.pointValues.PointValues;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
@@ -223,17 +223,17 @@ public class NodalFemToGeoPostpModel implements  ParserPostpModel {
 	    
 	    if(element.getElementValues().containsKey(Element.LINE_DUAL_VARIABLE)){
 		 ParserElementLineValue parserElementLineValue = new ParserElementLineValue(element.getShape().getLineShape());
-		 ArrayList<Value> values = parserElementLineValue.computeValues(element);
+		 ArrayList<IValue> values = parserElementLineValue.computeValues(element);
 		 patch.setValue("LINE_DUAL_VARIABLE",values);
 	    }
 	    if(element.getElementValues().containsKey(Element.AREA_DUAL_VARIABLE)){
 		 ParserElementAreaValue parserElementLineValue = new ParserElementAreaValue(element.getShape().getAreaShape());
-		 ArrayList<Value> values = parserElementLineValue.computeValues(element);
+		 ArrayList<IValue> values = parserElementLineValue.computeValues(element);
 		 patch.setValue("AREA_DUAL_VARIABLE",values);
 	    }
 	    if(element.getElementValues().containsKey(Element.VOLUME_DUAL_VARIABLE)){
 		 ParserElementVolumeValue parserElementLineValue = new ParserElementVolumeValue(element.getShape().getVolumeShape());
-		 ArrayList<Value> values = parserElementLineValue.computeValues(element);
+		 ArrayList<IValue> values = parserElementLineValue.computeValues(element);
 		 patch.setValue("VOLUME_DUAL_VARIABLE",values);
 	    }
 	    

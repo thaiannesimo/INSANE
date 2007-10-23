@@ -37,6 +37,7 @@ import br.ufmg.dees.insane.model.femModel.load.PointLoad;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.util.IPoint3d;
+import br.ufmg.dees.insane.util.IValue;
 import br.ufmg.dees.insane.util.IVector;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
@@ -56,11 +57,11 @@ public abstract class ParserElementValue{
     protected abstract ArrayList<Double> getValues(Shape shape,IVector values);
 
     @SuppressWarnings("unchecked")
-    public ArrayList<Value> computeValues(Element element){
+    public ArrayList<IValue> computeValues(Element element){
 	Shape shape = geometricShape;
 	ArrayList<ElementLoad> dualVariables = (ArrayList<ElementLoad>)element.getElementValues().get(elementValues);
 	StringPointValues doflabels = (StringPointValues)element.getIncidence().get(0).getNodeValues(Node.DOF_LABELS);
-	ArrayList<Value> values = new ArrayList<Value>();
+	ArrayList<IValue> values = new ArrayList<IValue>();
 	Iterator<ElementLoad> it = dualVariables.iterator();
 	while (it.hasNext()){
 	    ElementLoad elmLoad = it.next();
@@ -69,7 +70,7 @@ public abstract class ParserElementValue{
 	    HashMap<String,IVector> validValues = getValidValues(elmLoad,doflabels);
 	    String[] keys = getKeys(validValues.keySet());
 	    for(int i=0;i<validValues.size();i++){
-		values.add(new Value(keys[i],coords,getValues(shape,validValues.get(keys[i]))));
+		values.add(new IValue(keys[i],coords,getValues(shape,validValues.get(keys[i]))));
 	    }
 	}
 	return values;

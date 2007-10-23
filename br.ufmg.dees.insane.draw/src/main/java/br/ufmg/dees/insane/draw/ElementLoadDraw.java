@@ -38,8 +38,8 @@ import java.util.ArrayList;
 import java.util.Vector;
 
 import br.ufmg.dees.insane.commons.view.IView;
-import br.ufmg.dees.insane.parser.parserValues.Value;
 import br.ufmg.dees.insane.util.IPoint3d;
+import br.ufmg.dees.insane.util.IValue;
 
 /**
  * @author Penna, Samuel
@@ -48,10 +48,10 @@ import br.ufmg.dees.insane.util.IPoint3d;
 public class ElementLoadDraw extends Draw{
 
     protected Color loadColor = Color.red;
-    protected Value value;
+    protected IValue value;
     private ArrayList<Draw> drawList = new ArrayList<Draw>();
 
-    public ElementLoadDraw(Value value, IView view){
+    public ElementLoadDraw(IValue value, IView view){
 	this.value = value;
 	this.setView(view);
 	this.setRepresents(value);

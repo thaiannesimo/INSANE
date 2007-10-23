@@ -38,8 +38,8 @@ import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.ElementLoadDraw;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.parser.parserValues.Value;
 import br.ufmg.dees.insane.util.IPoint3d;
+import br.ufmg.dees.insane.util.IValue;
 
 public class ElementValuesComposer implements Composable{
 
@@ -75,25 +75,25 @@ public class ElementValuesComposer implements Composable{
 	for(int k = 0;k < faces.size();k++){
 	    Face face = faces.get(k);
 	    if(face.getKeys().contains("LINE_DUAL_VARIABLE")){
-		ArrayList<Value> valueList = (ArrayList<Value>)face.getValue("LINE_DUAL_VARIABLE");
+		ArrayList<IValue> valueList = (ArrayList<IValue>)face.getValue("LINE_DUAL_VARIABLE");
 		for(int i=0;i<valueList.size();i++){
-		    Value value = valueList.get(i);
+		    IValue value = valueList.get(i);
 		    ElementLoadDraw draw = new ElementLoadDraw(value,this.view);
 		    elementValuesDraw.add(draw);
 		}
 	    }
 	    if(face.getKeys().contains("AREA_DUAL_VARIABLE")){
-		ArrayList<Value> valueList = (ArrayList<Value>)face.getValue("AREA_DUAL_VARIABLE");
+		ArrayList<IValue> valueList = (ArrayList<IValue>)face.getValue("AREA_DUAL_VARIABLE");
 		for(int i=0;i<valueList.size();i++){
-		    Value value = valueList.get(i);
+		    IValue value = valueList.get(i);
 		    ElementLoadDraw draw = new ElementLoadDraw(value,this.view);
 		    elementValuesDraw.add(draw);
 		} 
 	    }
 	    if(face.getKeys().contains("VOLUME_DUAL_VARIABLE")){
-		ArrayList<Value> valueList = (ArrayList<Value>)face.getValue("VOLUME_DUAL_VARIABLE");
+		ArrayList<IValue> valueList = (ArrayList<IValue>)face.getValue("VOLUME_DUAL_VARIABLE");
 		for(int i=0;i<valueList.size();i++){
-		    Value value = valueList.get(i);
+		    IValue value = valueList.get(i);
 		    ElementLoadDraw draw = new ElementLoadDraw(value,this.view);
 		    elementValuesDraw.add(draw);
 		}
