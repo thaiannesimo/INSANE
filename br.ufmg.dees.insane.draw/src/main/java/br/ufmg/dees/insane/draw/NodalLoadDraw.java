@@ -196,7 +196,7 @@ public abstract class NodalLoadDraw extends Draw{
             IPoint3d aux2 = new IPoint3d(this.getView().getDrawingArea().getWorldPoint(auxView2));
             double delta = n * aux2.distance(aux);
 
-            IPoint3d pw0 = new IPoint3d(vo.x, vo.y - delta*scale, vo.z);
+            IPoint3d pw0 = new IPoint3d(vo.x, vo.y - delta*scale*l, vo.z);
             IPoint3d pw1 = new IPoint3d(vo.x, vo.y, vo.z);
             IPoint3d pw2 = new IPoint3d(vo.x + delta / o, vo.y - delta / h, vo.z);
             IPoint3d pw3 = new IPoint3d(vo.x - delta / o, vo.y - delta / h, vo.z);
@@ -305,7 +305,7 @@ public abstract class NodalLoadDraw extends Draw{
             IPoint3d aux2 = new IPoint3d(this.getView().getDrawingArea().getWorldPoint(auxView2));
             double delta = n * aux2.distance(aux);
 
-            IPoint3d pw0 = new IPoint3d(vo.x, vo.y, vo.z - delta*scale);
+            IPoint3d pw0 = new IPoint3d(vo.x, vo.y, vo.z - delta*scale*l);
             IPoint3d pw1 = new IPoint3d(vo.x, vo.y, vo.z);
             IPoint3d pw2 = new IPoint3d(vo.x + delta / o, vo.y, vo.z - delta / h);
             IPoint3d pw3 = new IPoint3d(vo.x - delta / o, vo.y, vo.z - delta / h);
@@ -414,7 +414,7 @@ public abstract class NodalLoadDraw extends Draw{
             IPoint3d aux2 = new IPoint3d(this.getView().getDrawingArea().getWorldPoint(auxView2));
             double delta = n * aux2.distance(aux);
 
-            IPoint3d pw0 = new IPoint3d(vo.x - delta*scale, vo.y, vo.z);
+            IPoint3d pw0 = new IPoint3d(vo.x - delta*scale*l, vo.y, vo.z);
             IPoint3d pw1 = new IPoint3d(vo.x, vo.y, vo.z);
             IPoint3d pw2 = new IPoint3d(vo.x - delta / h, vo.y + delta / o, vo.z);
             IPoint3d pw3 = new IPoint3d(vo.x - delta / h, vo.y - delta / o, vo.z);
@@ -562,7 +562,7 @@ public abstract class NodalLoadDraw extends Draw{
             IPoint3d aux2 = new IPoint3d(this.getView().getDrawingArea().getWorldPoint(auxView2));
             double delta = n * aux2.distance(aux);
 
-            IPoint3d pw0 = new IPoint3d(vo.x, vo.y - delta*scale, vo.z);
+            IPoint3d pw0 = new IPoint3d(vo.x, vo.y - delta*scale*l, vo.z);
             IPoint3d pw1 = new IPoint3d(vo.x, vo.y, vo.z);
             IPoint3d pw2 = new IPoint3d(vo.x + delta / o, vo.y - delta / h, vo.z);
             IPoint3d pw3 = new IPoint3d(vo.x - delta / o, vo.y - delta / h, vo.z);
@@ -709,7 +709,7 @@ public abstract class NodalLoadDraw extends Draw{
             IPoint3d aux2 = new IPoint3d(this.getView().getDrawingArea().getWorldPoint(auxView2));
             double delta = n * aux2.distance(aux);
 
-            IPoint3d pw0 = new IPoint3d(vo.x, vo.y, vo.z - delta*scale);
+            IPoint3d pw0 = new IPoint3d(vo.x, vo.y, vo.z - delta*scale*l);
             IPoint3d pw1 = new IPoint3d(vo.x, vo.y, vo.z);
             IPoint3d pw2 = new IPoint3d(vo.x + delta / o, vo.y, vo.z - delta / h);
             IPoint3d pw3 = new IPoint3d(vo.x - delta / o, vo.y, vo.z - delta / h);

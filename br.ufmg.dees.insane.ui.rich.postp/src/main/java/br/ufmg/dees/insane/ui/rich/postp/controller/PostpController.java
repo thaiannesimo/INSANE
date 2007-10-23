@@ -79,7 +79,7 @@ public class PostpController extends Controller{
     private LinkedList<Vertex> vertices;
     private LinkedList<Vertex> gaussVertex;
 
-    private final String key = "";
+    private String key = "";
     private LinkedList<Double> resLimits = new LinkedList<Double>();
 
     private ScaleColorsVisualizable scaleColorsVisualizable;
@@ -823,10 +823,10 @@ public class PostpController extends Controller{
                 yMax = pt.getElement(0, 1);
         }
 
-        yMin -= 0.05;
-        yMax += 0.05;
-        xMin -= 0.05;
-        xMax += 0.05;
+        yMin -= 0.000005;
+        yMax += 0.000005;
+        xMin -= 0.000005;
+        xMax += 0.000005;
 
         Rectangle2D.Double limits = new Rectangle2D.Double(xMin, yMin, xMax, yMax);
         return limits;

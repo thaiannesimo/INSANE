@@ -54,7 +54,7 @@ public class ScaleColorsVisualizable  implements Visualizable, Serializable{
 
     private boolean isScaleContoursOnOff = false;
 
-    private boolean isBackgroundOnOff = true;
+    private boolean isBackgroundOnOff = false;
 
     private boolean isBoundaryOnOff = true;
 

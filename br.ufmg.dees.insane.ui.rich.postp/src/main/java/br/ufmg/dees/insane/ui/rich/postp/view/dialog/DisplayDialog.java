@@ -337,6 +337,7 @@ public class DisplayDialog extends JFrame{
         this.gaussMarksOnOffCheckBox.setSelected(this.state.getDegenerationVisualizable().isOn());
         this.gaussMeshOnOffCheckBox.setSelected(this.state.getDegenerationVisualizable().isMeshOn());
         this.elementsLabelsCheckBox.setSelected(this.state.getFaceVisualizable().isLabelOn());
+        this.elementsLoadsCheckBox.setSelected(this.state.getElementLoadVisualizable().isOn());
         if(this.state.getFaceVisualizable().getFillType() == "Transparent" || this.state.getFaceVisualizable().getFillType() == "Opaque"){
             this.materialOnOffCheckBox.setSelected(true);
         }

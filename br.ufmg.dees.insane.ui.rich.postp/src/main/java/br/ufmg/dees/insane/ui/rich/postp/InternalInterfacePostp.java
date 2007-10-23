@@ -347,17 +347,17 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
         setUpFormat();
         this.setTitle("INSANE POSTP " + this.getProperties().getVersion());
         this.setFonts();
-        this.setSize(new Dimension(800, 640));
+        //this.setSize(new Dimension(800, 640));
         this.setMaximizable(true);
         this.setClosable(true);
         this.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
         this.getContentPane().setLayout(new BorderLayout());
 
-        this.getView().getDrawingArea().setSize(this.getSize());
-        this.getView().getDrawingArea().setPreferredSize(this.getSize());
-        this.getView().getDrawingArea().setMaximumSize(this.getSize());
-        this.getView().getDrawingArea().setMinimumSize(this.getSize());
-        this.getView().getDrawingArea().setSize(this.getSize());
+//        this.getView().getDrawingArea().setSize(this.getSize());
+//        this.getView().getDrawingArea().setPreferredSize(this.getSize());
+//        this.getView().getDrawingArea().setMaximumSize(this.getSize());
+//        this.getView().getDrawingArea().setMinimumSize(this.getSize());
+//        this.getView().getDrawingArea().setSize(this.getSize());
 
         this.drawArea.setLayout(new BorderLayout());
         this.drawArea.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));

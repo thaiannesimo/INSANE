@@ -133,12 +133,12 @@ public class NodalLoadsComposer implements Composable{
                 draw.setRepresents(vertex);
                 if(((Double)vertex.getValue("Load-Dx")) > 0){
                     draw.setAngle(0);
-                    draw.setLabelOn(true);
+                    draw.setLabelOn(false);
                     draw.setLabel(""+(vertex.getValue("Load-Dx")));
                     
                 }else if(((Double)vertex.getValue("Load-Dx")) < 0){
                     draw.setAngle(Math.PI);
-                    draw.setLabelOn(true);
+                    draw.setLabelOn(false);
                     draw.setLabel(""+(vertex.getValue("Load-Dx")));
                 }
                 nodalLoadsDraw.add(draw);
@@ -149,11 +149,11 @@ public class NodalLoadsComposer implements Composable{
                 draw.setRepresents(vertex);
                 if(((Double)vertex.getValue("Load-Dy")) > 0){
                     draw.setAngle(0);
-                    draw.setLabelOn(true);
+                    draw.setLabelOn(false);
                     draw.setLabel(""+(vertex.getValue("Load-Dy")));
                 }else if(((Double)vertex.getValue("Load-Dy")) < 0){
                     draw.setAngle(Math.PI);
-                    draw.setLabelOn(true);
+                    draw.setLabelOn(false);
                     draw.setLabel(""+(vertex.getValue("Load-Dy")));
                 }
                 nodalLoadsDraw.add(draw);
@@ -164,11 +164,11 @@ public class NodalLoadsComposer implements Composable{
                 draw.setRepresents(vertex);
                 if(((Double)vertex.getValue("Load-Dz")) > 0){
                     draw.setAngle(0);
-                    draw.setLabelOn(true);
+                    draw.setLabelOn(false);
                     draw.setLabel(""+(vertex.getValue("Load-Dz")));
                 }else if(((Double)vertex.getValue("Load-Dz")) < 0){
                     draw.setAngle(Math.PI);
-                    draw.setLabelOn(true);
+                    draw.setLabelOn(false);
                     draw.setLabel(""+(vertex.getValue("Load-Dz")));
                 }
                 nodalLoadsDraw.add(draw);
