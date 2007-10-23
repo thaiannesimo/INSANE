@@ -28,6 +28,8 @@ package br.ufmg.dees.insane.model.femModel.load;
 import java.util.ArrayList;
 import java.util.ListIterator;
 
+import br.ufmg.dees.insane.model.femModel.shape.Shape;
+
 /**
  * A class representing a distributed load.<br>
  * It may be a constant distributed load, a trapezoidal distributed load or a triangular distributed load.
@@ -40,14 +42,17 @@ public class ElementLoad implements java.io.Serializable {
 
 	/** An ArrayList containing the multiple PointLoads which form this ElementLoad. */
 	protected ArrayList<PointLoad> pointLoads;
-	
+
+	/** An function that describe the variation of this ElementLoad. */
+	protected Shape function;
+
 	/**
 	 * Constructs a new ElementLoad.
 	 */
 	public ElementLoad(){
 		pointLoads = new ArrayList<PointLoad>();
 	}
-	
+
 	/**
 	 * Constructs a new ElementLoad as a copy of the given one.
 	 * @param pl the ElementLoad to be copied
@@ -60,7 +65,7 @@ public class ElementLoad implements java.io.Serializable {
 			pointLoads.add(pl);
 		}
 	}
-	
+
 	/** 
 	 * Returns the number of loads of this ElementLoad.
 	 * @return The number of loads of this ElementLoad.
@@ -96,6 +101,22 @@ public class ElementLoad implements java.io.Serializable {
 			PointLoad pl = pls.next();
 			pl.scale(factor);
 		}
+	}
+
+	/**
+	 * Returns the function that describes the variation of this ElementLoad
+	 * @return the function that describes the variation of this ElementLoad
+	 */
+	public Shape getShape() {
+		return function;
+	}
+
+	/**
+	 * Sets the function that describes the variation of this ElementLoad
+	 * @param shape the function to set
+	 */
+	public void setShape(Shape shape) {
+		this.function = shape;
 	}
 
 }
