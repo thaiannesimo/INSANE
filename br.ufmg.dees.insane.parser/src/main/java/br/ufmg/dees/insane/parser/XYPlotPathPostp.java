@@ -26,16 +26,12 @@
 
 package br.ufmg.dees.insane.parser;
 
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Observable;
 import java.util.Observer;
 
 import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.util.IPoint3d;
-import br.ufmg.dees.insane.xyplot.model.Axis;
-import br.ufmg.dees.insane.xyplot.model.ISequence;
 import br.ufmg.dees.insane.xyplot.model.XYPlot;
 import br.ufmg.dees.insane.xyplot.view.CaptionState;
 
@@ -67,46 +63,46 @@ public class XYPlotPathPostp extends Observable implements Observer {
 	}
 	
 	public void initXYPlot(){
-		//creating x axis    
-		IPoint3d originX = new IPoint3d(0, 0);  
-		IPoint3d endX= new IPoint3d(0, 0);
-		Axis x = new Axis(this.xAxisTitle,originX,endX);
-		x.setMainMark(1);
-		
-		//creating y axis    
-		IPoint3d originY = new IPoint3d(0, 0); 
-		IPoint3d endY= new IPoint3d(0, 0);  
-		Axis y = new Axis(this.yAxisTitle,originY,endY);
-		y.setMainMark(1);
-		
-		//creating the axis list 
-		ArrayList<Axis> axisList = new ArrayList<Axis>();
-		axisList.add(x);
-		axisList.add(y);
-		
-		List<IPoint3d> pointsListOne = new ArrayList<IPoint3d>();
-		
-		IPoint3d pt = new IPoint3d(0,0);
-		pointsListOne.add(pt);
-		
-		//definindo limites superior e inferior da sequencia
-		IPoint3d inf1 = new IPoint3d(0.0,0.0);
-		IPoint3d sup1= new IPoint3d(10.0,10.0);
-		
-		//creating a sequence
-		ISequence sequenceOne = 
-			new ISequence(this.sequenceTitle,pointsListOne, inf1,sup1);
-		
-		//fill the sequence list
-		ArrayList<ISequence> sequenceList = new ArrayList<ISequence>();
-		sequenceList.add(sequenceOne);
-		
-		//creating the graph
-		XYPlotModel = new XYPlot(this.graphTitle, axisList, sequenceList);
-		CaptionState state = new CaptionState();
-		state.setXPosition(endX.x);
-		state.setYPosition(endY.y);
-		
+//		//creating x axis    
+//		IPoint3d originX = new IPoint3d(0, 0);  
+//		IPoint3d endX= new IPoint3d(0, 0);
+//		Axis x = new Axis(this.xAxisTitle,originX,endX);
+//		x.setMainMark(1);
+//		
+//		//creating y axis    
+//		IPoint3d originY = new IPoint3d(0, 0); 
+//		IPoint3d endY= new IPoint3d(0, 0);  
+//		Axis y = new Axis(this.yAxisTitle,originY,endY);
+//		y.setMainMark(1);
+//		
+//		//creating the axis list 
+//		ArrayList<Axis> axisList = new ArrayList<Axis>();
+//		axisList.add(x);
+//		axisList.add(y);
+//		
+//		List<IPoint3d> pointsListOne = new ArrayList<IPoint3d>();
+//		
+//		IPoint3d pt = new IPoint3d(0,0);
+//		pointsListOne.add(pt);
+//		
+//		//definindo limites superior e inferior da sequencia
+//		IPoint3d inf1 = new IPoint3d(0.0,0.0);
+//		IPoint3d sup1= new IPoint3d(10.0,10.0);
+//		
+//		//creating a sequence
+//		ISequence sequenceOne = 
+//			new ISequence(this.sequenceTitle,pointsListOne, inf1,sup1);
+//		
+//		//fill the sequence list
+//		ArrayList<ISequence> sequenceList = new ArrayList<ISequence>();
+//		sequenceList.add(sequenceOne);
+//		
+//		//creating the graph
+//		XYPlotModel = new XYPlot(this.graphTitle, axisList, sequenceList);
+//		CaptionState state = new CaptionState();
+//		state.setXPosition(endX.x);
+//		state.setYPosition(endY.y);
+//		
 		
 	}
 	
