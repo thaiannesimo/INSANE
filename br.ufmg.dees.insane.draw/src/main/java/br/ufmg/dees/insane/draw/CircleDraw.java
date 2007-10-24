@@ -50,29 +50,29 @@ public class CircleDraw extends Draw{
     private Color color;
     private float width;	
 
-    /** The default constructor. */
-    public CircleDraw(){
-    }
-
-    /**
-     * This constructor receives three parameters:
-     * 
-     * @param c: the center of the circle;
-     * @param r: the radius of the circle;
-     * @param obj: the object that this class represents.
-     */
-    public CircleDraw(Point c, Point ps, Object represents){
-        this.setLocation(c);
-        this.center = c;
-        this.pStart = ps;
-        this.setRepresents(represents);
-    }
+//    /** The default constructor. */
+//    public CircleDraw(){
+//    }
+//
+//    /**
+//     * This constructor receives three parameters:
+//     * 
+//     * @param c: the center of the circle;
+//     * @param ps: the start point;
+//     * @param obj: the object that this class represents.
+//     */
+//    public CircleDraw(Point c, Point ps, Object represents){
+//        this.setLocation(c);
+//        this.center = c;
+//        this.pStart = ps;
+//        this.setRepresents(represents);
+//    }
 
     /**
      * This constructor receives four parameters:
      * 
      * @param c: the center of the circle;
-     * @param r: the radius of the circle;
+     * @param ps: the start point;
      * @param Point[]: a array of the auxiliar points.
      * @param obj: the object that this class represents.
      */
@@ -142,99 +142,99 @@ public class CircleDraw extends Draw{
         g2.draw(gPath);
     }
 
-    /**
-     * Draws in a given Graphics.
-     * 
-     * @see java.awt.Graphics
-     */
-    public void draw2(Graphics2D g2){
-        double a = Math.pow(pStart.x - center.x, 2);
-        double b = Math.pow(pStart.y - center.y, 2);
-        double sum = a + b;
-        int radius = (int)Math.sqrt(sum);
+//    /**
+//     * Draws in a given Graphics.
+//     * 
+//     * @see java.awt.Graphics
+//     */
+//    public void draw2(Graphics2D g2){
+//        double a = Math.pow(pStart.x - center.x, 2);
+//        double b = Math.pow(pStart.y - center.y, 2);
+//        double sum = a + b;
+//        int radius = (int)Math.sqrt(sum);
+//
+//        int centreX = center.x;
+//        int centreY = center.y;
+//
+//        int param = 3 - 2 * radius;
+//
+//        int x = 0;
+//        int y = radius;
+//        drawCircleOctant(g2, x, y, centreX, centreY, 1);
+//        drawCircleOctant(g2, x, y, centreX, centreY, 2);
+//        drawCircleOctant(g2, x, y, centreX, centreY, 4);
+//        drawCircleOctant(g2, x, y, centreX, centreY, 7);
+//        while(x <= y){
+//            if(param < 0){
+//                param += 4 * x + 6;
+//                x++;
+//            }else{
+//                param += 4 * (x - y) + 10;
+//                x++;
+//                y--;
+//            }
+//            for(int i = 1;i < 9;i++){
+//                drawCircleOctant(g2, x, y, centreX, centreY, i);
+//            }
+//        }
+//
+//        Color currentColor = g2.getColor();
+//
+//        if(isSelected()){
+//            g2.setColor(new Color(255, 0, 0));
+//            double w, h;
+//            if(pStart.getX() != center.getX()){
+//                w = Math.abs((pStart.getX() - this.center.getX())) * 2;
+//                h = w;
+//            }else{
+//                h = Math.abs((pStart.getY() - this.center.getY())) * 2;
+//                w = h;
+//            }
+//            double xo = this.center.getX() - w / 2;
+//            double yo = this.center.getY() - h / 2;
+//            g2.draw(new Ellipse2D.Double(xo, yo, w, h));
+//        }
+//
+//        g2.setColor(currentColor);
+//    }
 
-        int centreX = center.x;
-        int centreY = center.y;
-
-        int param = 3 - 2 * radius;
-
-        int x = 0;
-        int y = radius;
-        drawCircleOctant(g2, x, y, centreX, centreY, 1);
-        drawCircleOctant(g2, x, y, centreX, centreY, 2);
-        drawCircleOctant(g2, x, y, centreX, centreY, 4);
-        drawCircleOctant(g2, x, y, centreX, centreY, 7);
-        while(x <= y){
-            if(param < 0){
-                param += 4 * x + 6;
-                x++;
-            }else{
-                param += 4 * (x - y) + 10;
-                x++;
-                y--;
-            }
-            for(int i = 1;i < 9;i++){
-                drawCircleOctant(g2, x, y, centreX, centreY, i);
-            }
-        }
-
-        Color currentColor = g2.getColor();
-
-        if(isSelected()){
-            g2.setColor(new Color(255, 0, 0));
-            double w, h;
-            if(pStart.getX() != center.getX()){
-                w = Math.abs((pStart.getX() - this.center.getX())) * 2;
-                h = w;
-            }else{
-                h = Math.abs((pStart.getY() - this.center.getY())) * 2;
-                w = h;
-            }
-            double xo = this.center.getX() - w / 2;
-            double yo = this.center.getY() - h / 2;
-            g2.draw(new Ellipse2D.Double(xo, yo, w, h));
-        }
-
-        g2.setColor(currentColor);
-    }
-
-    /** Draw the circle octant. */
-    private void drawCircleOctant(Graphics2D g2, int x, int y, int centreX, int centreY, int octant){
-        switch(octant){
-            case 1: {
-                g2.drawLine(y + centreX, x + centreY, y + centreX, x + centreY);
-                break;
-            }
-            case 2: {
-                g2.drawLine(x + centreX, y + centreY, x + centreX, y + centreY);
-                break;
-            }
-            case 3: {
-                g2.drawLine(-x + centreX, y + centreY, -x + centreX, y + centreY);
-                break;
-            }
-            case 4: {
-                g2.drawLine(-y + centreX, x + centreY, -y + centreX, x + centreY);
-                break;
-            }
-            case 5: {
-                g2.drawLine(-y + centreX, -x + centreY, -y + centreX, -x + centreY);
-                break;
-            }
-            case 6: {
-                g2.drawLine(-x + centreX, -y + centreY, -x + centreX, -y + centreY);
-                break;
-            }
-            case 7: {
-                g2.drawLine(x + centreX, -y + centreY, x + centreX, -y + centreY);
-                break;
-            }
-            case 8: {
-                g2.drawLine(y + centreX, -x + centreY, y + centreX, -x + centreY);
-                break;
-            }
-        }
-    }
+//    /** Draw the circle octant. */
+//    private void drawCircleOctant(Graphics2D g2, int x, int y, int centreX, int centreY, int octant){
+//        switch(octant){
+//            case 1: {
+//                g2.drawLine(y + centreX, x + centreY, y + centreX, x + centreY);
+//                break;
+//            }
+//            case 2: {
+//                g2.drawLine(x + centreX, y + centreY, x + centreX, y + centreY);
+//                break;
+//            }
+//            case 3: {
+//                g2.drawLine(-x + centreX, y + centreY, -x + centreX, y + centreY);
+//                break;
+//            }
+//            case 4: {
+//                g2.drawLine(-y + centreX, x + centreY, -y + centreX, x + centreY);
+//                break;
+//            }
+//            case 5: {
+//                g2.drawLine(-y + centreX, -x + centreY, -y + centreX, -x + centreY);
+//                break;
+//            }
+//            case 6: {
+//                g2.drawLine(-x + centreX, -y + centreY, -x + centreX, -y + centreY);
+//                break;
+//            }
+//            case 7: {
+//                g2.drawLine(x + centreX, -y + centreY, x + centreX, -y + centreY);
+//                break;
+//            }
+//            case 8: {
+//                g2.drawLine(y + centreX, -x + centreY, y + centreX, -x + centreY);
+//                break;
+//            }
+//        }
+//    }
 
     /**
      * Returns the draw bounds in device units.

@@ -34,8 +34,8 @@ import br.ufmg.dees.insane.util.IVector;
 
 public class ParserElementLineValue extends ParserElementValue{
 
-    public ParserElementLineValue(Shape geometricShape){
-	super(geometricShape);
+    public ParserElementLineValue(Element element){
+	super(element);
 	this.elementValues = Element.LINE_DUAL_VARIABLE;
     }
     

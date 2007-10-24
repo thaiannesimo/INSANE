@@ -34,8 +34,8 @@ import br.ufmg.dees.insane.util.IVector;
 
 public class ParserElementAreaValue extends ParserElementValue{
 
-    public ParserElementAreaValue(Shape geometricShape){
-	super(geometricShape);
+    public ParserElementAreaValue(Element element){
+	super(element);
 	this.elementValues = Element.AREA_DUAL_VARIABLE;
     }
 

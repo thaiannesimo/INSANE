@@ -43,11 +43,12 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 public abstract class ParserElementValue{
 
+    protected Element element;
     protected Shape geometricShape;
     protected String elementValues;
 
-    public ParserElementValue(Shape geometricShape){
-	this.geometricShape = geometricShape;
+    public ParserElementValue(Element element){
+	this.element = element;
     }
 
     public ParserElementValue(){
@@ -57,20 +58,20 @@ public abstract class ParserElementValue{
     protected abstract ArrayList<Double> getValues(Shape shape,IVector values);
 
     @SuppressWarnings("unchecked")
-    public ArrayList<IValue> computeValues(Element element){
-	Shape shape = geometricShape;
+    public ArrayList<IValue> computeValues(){
 	ArrayList<ElementLoad> dualVariables = (ArrayList<ElementLoad>)element.getElementValues().get(elementValues);
 	StringPointValues doflabels = (StringPointValues)element.getIncidence().get(0).getNodeValues(Node.DOF_LABELS);
 	ArrayList<IValue> values = new ArrayList<IValue>();
 	Iterator<ElementLoad> it = dualVariables.iterator();
 	while (it.hasNext()){
 	    ElementLoad elmLoad = it.next();
+	    geometricShape = elmLoad.getShape();
 	    ArrayList<PointLoad> pointLoads = elmLoad.getPointLoadsList();
-	    ArrayList<IPoint3d> coords = computeCoords(shape, pointLoads);
+	    ArrayList<IPoint3d> coords = computeCoords(geometricShape, pointLoads);
 	    HashMap<String,IVector> validValues = getValidValues(elmLoad,doflabels);
 	    String[] keys = getKeys(validValues.keySet());
 	    for(int i=0;i<validValues.size();i++){
-		values.add(new IValue(keys[i],coords,getValues(shape,validValues.get(keys[i]))));
+		values.add(new IValue(keys[i],coords,getValues(geometricShape,validValues.get(keys[i]))));
 	    }
 	}
 	return values;
@@ -84,8 +85,8 @@ public abstract class ParserElementValue{
 	return result;
     }
     
-    protected double computeValue(Shape shape,IVector values, double[] natCorods){
-	IVector N = shape.getShapeFunction(natCorods, null);
+    protected double computeValue(Shape shape,IVector values, double[] natCoords){
+	IVector N = shape.getShapeFunction(natCoords, null);
 	return N.dot(values);
     }
 

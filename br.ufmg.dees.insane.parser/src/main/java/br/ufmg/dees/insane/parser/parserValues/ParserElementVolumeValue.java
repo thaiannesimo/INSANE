@@ -34,8 +34,8 @@ import br.ufmg.dees.insane.util.IVector;
 
 public class ParserElementVolumeValue extends ParserElementValue{
 
-    public ParserElementVolumeValue(Shape geometricShape){
-	super(geometricShape);
+    public ParserElementVolumeValue(Element element){
+	super(element);
 	this.elementValues = Element.VOLUME_DUAL_VARIABLE;
     }
 
