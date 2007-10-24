@@ -75,7 +75,7 @@ public class VerticesComposer implements Composable{
         if(vertexVisualizable.isOn()){
             composeVerticesDraw();
         }
-        if(vertexVisualizable.isStateOn() && meshVisualizable.isMeshStateOnOff()){
+        if(this.meshVisualizable.isMeshStateOnOff() && vertexVisualizable.isStateOn() && meshVisualizable.isMeshStateOnOff()){
             composeVerticesStateDraw();
         }
     }

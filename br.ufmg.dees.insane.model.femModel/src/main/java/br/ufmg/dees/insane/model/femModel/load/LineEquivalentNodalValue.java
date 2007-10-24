@@ -32,14 +32,18 @@ import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
 
 /**
- * A class to obtain Equivalent Nodal Values associated with the line distributed values
- * @author Marcelo Lucas, Samuel Penna, Roque Pitangueira
- * @since September 2007, last modified September 2007
+ * A class to obtain the equivalente nodal values associated with a dual value prescribed in a line of an element
+ * @author Samuel Penna, Roque Pitangueira
+ * @since October 2007, last modified October 2007
  *
  */
 public class LineEquivalentNodalValue extends EquivalentNodalValue{
 
-	
+	/**
+	 * The constructor
+	 * @param element The element that contains the prescribed dual value
+	 * @param load The dual value prescribed in a line of the element
+	 */
 	public LineEquivalentNodalValue(Element element, ElementLoad load) {
 		super(element, load);
 	}
@@ -75,4 +79,4 @@ public class LineEquivalentNodalValue extends EquivalentNodalValue{
 		return (Math.sqrt((delX*delX)+(delY*delY)+(delZ*delZ)));
 	}
 
-}
+}//end of this class

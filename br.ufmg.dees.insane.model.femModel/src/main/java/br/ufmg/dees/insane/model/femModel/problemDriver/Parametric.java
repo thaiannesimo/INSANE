@@ -30,24 +30,18 @@ import java.util.Iterator;
 import java.util.ListIterator;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.analysisModel.Axisymmetric;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.element.ParametricElement;
+import br.ufmg.dees.insane.model.femModel.load.AreaEquivalentNodalValue;
 import br.ufmg.dees.insane.model.femModel.load.ElementLoad;
-import br.ufmg.dees.insane.model.femModel.load.ParametricAreaEquivalentNodalValue;
-import br.ufmg.dees.insane.model.femModel.load.ParametricAxisymmetricAreaEquivalentNodalValue;
-import br.ufmg.dees.insane.model.femModel.load.ParametricAxisymmetricLineEquivalentNodalValue;
-import br.ufmg.dees.insane.model.femModel.load.ParametricEquivalentNodalValue;
-import br.ufmg.dees.insane.model.femModel.load.ParametricLineEquivalentNodalValue;
-import br.ufmg.dees.insane.model.femModel.load.ParametricVolumeEquivalentNodalValue;
-import br.ufmg.dees.insane.model.femModel.load.PointLoad;
-import br.ufmg.dees.insane.model.femModel.node.ElementNode;
+import br.ufmg.dees.insane.model.femModel.load.EquivalentNodalValue;
+import br.ufmg.dees.insane.model.femModel.load.LineEquivalentNodalValue;
+import br.ufmg.dees.insane.model.femModel.load.VolumeEquivalentNodalValue;
 import br.ufmg.dees.insane.model.femModel.shape.NaturalCoordsShape;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.util.IMatrix;
-import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.IVector;
 import br.ufmg.dees.insane.util.MismatchedSizeException;
 
@@ -106,16 +100,10 @@ public class Parametric extends SolidMech {
 		if(e.elementValuesContainsKey(Element.LINE_DUAL_VARIABLE)){
 			ArrayList<ElementLoad> dualVariables = (ArrayList<ElementLoad>)e.getElementValues().get(Element.LINE_DUAL_VARIABLE);
 			Iterator<ElementLoad> it = dualVariables.iterator();
-			while (it.hasNext()){
-				ParametricEquivalentNodalValue equivalenteNodalValues;
-				if (e.getAnalysisModel() instanceof Axisymmetric) {
-					equivalenteNodalValues = new  ParametricAxisymmetricLineEquivalentNodalValue((NaturalCoordsShape)e.getShape());
-				}else{
-					equivalenteNodalValues = new ParametricLineEquivalentNodalValue((NaturalCoordsShape)e.getShape());	
-				}
-				ElementLoad el = it.next();
-				equivalenteNodalValues.setElmLoads(el);
-				E.add(this.putEquivalentNodalValueIntoE(e,equivalenteNodalValues.getEquivalentNodalValues(), el));
+			while (it.hasNext()){	
+			ElementLoad el = it.next();
+				EquivalentNodalValue equivalenteNodalValues = new LineEquivalentNodalValue(e,el);
+				E.add(equivalenteNodalValues.getEquivalentNodalValues());
 			}
 		}
 
@@ -124,15 +112,9 @@ public class Parametric extends SolidMech {
 			ArrayList<ElementLoad> dualVariables = (ArrayList<ElementLoad>)e.getElementValues().get(Element.AREA_DUAL_VARIABLE);
 			Iterator<ElementLoad> it = dualVariables.iterator();
 			while (it.hasNext()){
-				ParametricEquivalentNodalValue equivalenteNodalValues;
-				if (e.getAnalysisModel() instanceof Axisymmetric) {
-					equivalenteNodalValues = new  ParametricAxisymmetricAreaEquivalentNodalValue((NaturalCoordsShape)e.getShape());
-				}else{
-					equivalenteNodalValues = new ParametricAreaEquivalentNodalValue((NaturalCoordsShape)e.getShape());	
-				}
 				ElementLoad el = it.next();
-				equivalenteNodalValues.setElmLoads(el);
-				E.add(this.putEquivalentNodalValueIntoE(e,equivalenteNodalValues.getEquivalentNodalValues(), el));
+				EquivalentNodalValue equivalenteNodalValues = new AreaEquivalentNodalValue(e,el);
+				E.add(equivalenteNodalValues.getEquivalentNodalValues());
 			}
 		}
 
@@ -141,10 +123,9 @@ public class Parametric extends SolidMech {
 			ArrayList<ElementLoad> dualVariables = (ArrayList<ElementLoad>)e.getElementValues().get(Element.VOLUME_DUAL_VARIABLE);
 			Iterator<ElementLoad> it = dualVariables.iterator();
 			while (it.hasNext()){
-				ParametricEquivalentNodalValue equivalenteNodalValues = new ParametricVolumeEquivalentNodalValue((NaturalCoordsShape)e.getShape());
 				ElementLoad el = it.next();
-				equivalenteNodalValues.setElmLoads(el);
-				E.add(this.putEquivalentNodalValueIntoE(e,equivalenteNodalValues.getEquivalentNodalValues(), el));
+				EquivalentNodalValue equivalenteNodalValues = new VolumeEquivalentNodalValue(e,el);
+				E.add(equivalenteNodalValues.getEquivalentNodalValues());
 			}
 		}
 		return E;
@@ -291,32 +272,4 @@ public class Parametric extends SolidMech {
 		return null;
 	}
 
-	private IVector putEquivalentNodalValueIntoE(Element e, IMatrix loads, ElementLoad elmLoad){
-		ArrayList<ElementNode> inc = e.getIncidence(); 
-		IVector feq = new IVector(e.getNumberOfDegreesOfFreedom());
-		feq.zero();
-
-
-		for(int i=0;i<elmLoad.getNumberOfLoads();i++){
-			int cont = 0;
-			Iterator<ElementNode> it = inc.iterator();
-			while(it.hasNext()){
-				ElementNode n = it.next();
-				int ndof = n.getNumberOfDegreesOfFreedom();
-				IPoint3d p = n.getPoint();
-				PointLoad pl = elmLoad.getPointLoadsList().get(i);
-				if(pl.getCoord().x==p.x && pl.getCoord().y==p.y && pl.getCoord().z==p.z){
-					ArrayList<Double> temp = loads.getRow(i);
-					for(int j=0;j<ndof;j++){
-						feq.setElement(cont, temp.get(j).doubleValue());
-						cont++;
-					}
-					break;
-				}else{
-					cont = cont+ndof;
-				}
-			}
-		}
-		return feq;
-	}
 }

@@ -76,7 +76,7 @@ public class RestraintsComposer implements Composable{
             restraintsCompose();
         }
 
-        if(this.restraintsVisualizable.isStateOn() && !this.postpViewState.isInAction()){
+        if(this.meshVisualizable.isMeshStateOnOff() && this.restraintsVisualizable.isStateOn() && !this.postpViewState.isInAction()){
             restraintsOnMeshStateCompose();
         }
 

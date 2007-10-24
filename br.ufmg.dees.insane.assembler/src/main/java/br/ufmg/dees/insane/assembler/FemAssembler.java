@@ -41,6 +41,20 @@ import br.ufmg.dees.insane.model.femModel.load.LoadCombination;
 import br.ufmg.dees.insane.model.femModel.load.PointLoad;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
+import br.ufmg.dees.insane.model.femModel.shape.H20;
+import br.ufmg.dees.insane.model.femModel.shape.H8;
+import br.ufmg.dees.insane.model.femModel.shape.L2;
+import br.ufmg.dees.insane.model.femModel.shape.L3;
+import br.ufmg.dees.insane.model.femModel.shape.L4;
+import br.ufmg.dees.insane.model.femModel.shape.Q4;
+import br.ufmg.dees.insane.model.femModel.shape.Q8;
+import br.ufmg.dees.insane.model.femModel.shape.Q9;
+import br.ufmg.dees.insane.model.femModel.shape.Shape;
+import br.ufmg.dees.insane.model.femModel.shape.T10;
+import br.ufmg.dees.insane.model.femModel.shape.T3;
+import br.ufmg.dees.insane.model.femModel.shape.T6;
+import br.ufmg.dees.insane.model.femModel.shape.Tetra10;
+import br.ufmg.dees.insane.model.femModel.shape.Tetra4;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
 import br.ufmg.dees.insane.util.MismatchedSizeException;
@@ -945,11 +959,14 @@ public class FemAssembler implements Assembler, Serializable {
 				Element elm = elmLineIter.next();
 				ArrayList<ElementLoad> elList = elmap.get(elm);
 				ListIterator<ElementLoad> elIter = elList.listIterator();
+				ArrayList<ElementLoad> elLineList = new ArrayList<ElementLoad>(); 
 				while (elIter.hasNext()) {
 					ElementLoad el = new ElementLoad(elIter.next());
+					el.setShape(this.getLineLoadFunction(el.getNumberOfLoads()));
 					el.scale(lcase.getValue(time));
+					elLineList.add(el);
 				}
-				elm.getElementValues().put(Element.LINE_DUAL_VARIABLE, elList);
+				elm.getElementValues().put(Element.LINE_DUAL_VARIABLE, elLineList);
 			}
 
 			//Setting element area loads
@@ -960,11 +977,14 @@ public class FemAssembler implements Assembler, Serializable {
 				Element elm = elmAreaIter.next();
 				ArrayList<ElementLoad> elList = eamap.get(elm);
 				ListIterator<ElementLoad> elIter = elList.listIterator();
+				ArrayList<ElementLoad> elAreaList = new ArrayList<ElementLoad>(); 
 				while (elIter.hasNext()) {
 					ElementLoad el = new ElementLoad(elIter.next());
+					el.setShape(this.getAreaLoadFunction(el.getNumberOfLoads()));
 					el.scale(lcase.getValue(time));
+					elAreaList.add(el);
 				}
-				elm.getElementValues().put(Element.AREA_DUAL_VARIABLE, elList);
+				elm.getElementValues().put(Element.AREA_DUAL_VARIABLE, elAreaList);
 			}
 			
 			//Setting element volume loads
@@ -975,11 +995,14 @@ public class FemAssembler implements Assembler, Serializable {
 				Element elm = elmVolumeIter.next();
 				ArrayList<ElementLoad> elList = evmap.get(elm);
 				ListIterator<ElementLoad> elIter = elList.listIterator();
+				ArrayList<ElementLoad> elVolumeList = new ArrayList<ElementLoad>(); 
 				while (elIter.hasNext()) {
 					ElementLoad el = new ElementLoad(elIter.next());
+					el.setShape(this.getVolumeLoadFunction(el.getNumberOfLoads()));
 					el.scale(lcase.getValue(time));
+					elVolumeList.add(el);
 				}
-				elm.getElementValues().put(Element.VOLUME_DUAL_VARIABLE, elList);
+				elm.getElementValues().put(Element.VOLUME_DUAL_VARIABLE, elVolumeList);
 			}
 			
 			//Setting thermal loads
@@ -2542,5 +2565,68 @@ public class FemAssembler implements Assembler, Serializable {
 		return(k);
 
 	}
+	
+	private Shape getLineLoadFunction(int numberOfLoads) {
+		switch (numberOfLoads) {
+		case 2:{
+			return new L2();
+		}
+		case 3:{
+			return new L3();
+		}
+		case 4:{
+			return new L4();
+		}
+		default:
+			break;
+		}
+		return null;
+	}
+	
+	private  Shape getAreaLoadFunction(int numberOfLoads) {
+		switch (numberOfLoads) {
+		case 3:{
+			return new T3();
+		}
+		case 4:{
+			return new Q4();
+		}
+		case 6:{
+			return new T6();
+		}
+		case 8:{
+			return new Q8();
+		}
+		case 9:{
+			return new Q9();
+		}case 10:{
+			return new T10();
+		}
+		default:
+			break;
+		}
+		return null;
+	}
+	
+	private Shape getVolumeLoadFunction(int numberOfLoads) {
+		switch (numberOfLoads) {
+		case 4:{
+			return new Tetra4();
+		}
+		case 8:{
+			return new H8();
+		}
+		case 10:{
+			return new Tetra10();
+		}
+		case 20:{
+			return new H20();
+		}
+		default:
+			break;
+		}
+		return null;
 
-}
+	}
+	
+}//end of this class

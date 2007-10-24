@@ -25,74 +25,48 @@
  */
 package br.ufmg.dees.insane.model.femModel.load;
 
-import java.util.ListIterator;
-
 import br.ufmg.dees.insane.model.femModel.element.Element;
-import br.ufmg.dees.insane.model.femModel.shape.NaturalCoordsShape;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
+import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 
 /**
- * A class to obtain Equivalent Nodal Values associated with the line distributed values
- * @author Marcelo Lucas, Samuel Penna, Roque Pitangueira
- * @since September 2007, last modified September 2007
+ * A class to obtain the equivalente nodal values associated with a dual value prescribed in point of an element
+ * @author Samuel Penna, Roque Pitangueira
+ * @since October 2007, last modified October 2007
  *
  */
 public class PointEquivalentNodalValue extends EquivalentNodalValue{
+	private PointLoad load;
 
-	public PointEquivalentNodalValue(Element element, ElementLoad load) {
-		super(element, load);
+	/**
+	 * The Constructor
+	 * @param element The element that contains the prescribed dual value
+	 * @param load The dual value prescribed in a point of the element
+	 */
+	public PointEquivalentNodalValue(Element element, PointLoad load) {
+		super(element, null);
+		this.load = load;
 	}
 
-	@Override
-	protected double getTransformationFactor(double[] naturalCoords){
-		return 1.0;
-	}
-
-	@Override
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.model.femModel.load.EquivalentNodalValue#getEquivalentNodalValues()
+	 */
 	public IVector getEquivalentNodalValues() {
-
-		PointLoad pf;
-		int nNos = this.elmLoad.getPointLoadsList().size();
-		double L;
-		IVector gs;
-		int ngdl = this.elmLoad.getPointLoadsList().get(0).getSize();
-		IMatrix ftip = new IMatrix(nNos,ngdl);
-		ftip.setZero();
-		IMatrix ft = new IMatrix(nNos,ngdl);
-		ft.setZero();
-
-		IMatrix integrationPointsNaturalCoords = ((NaturalCoordsShape)this.elmLoad.getShape()).getIntegrationPointsNaturalCoords(); 
-		IVector integrationPointsWeights = ((NaturalCoordsShape)this.elmLoad.getShape()).getIntegrationPointsWeights(); 
-
-		for(int c = 0; c <integrationPointsNaturalCoords.getNumCol();c++){
-			double[] naturalCoords = integrationPointsNaturalCoords.getColumn(c).toDoubleArray();
-
-			L = this.getTransformationFactor(naturalCoords);
-			gs = (this.elmLoad.getShape()).getShapeFunction(naturalCoords,null);
-			for(int i = 0; i < ngdl; i++) // for all degrees of freedom (DOF)
-			{
-				IVector tNi = new IVector(nNos);//for each DOF, stores the values of  all point loads
-				IVector fti = new IVector(gs);//stores N into fti
-
-				ListIterator<PointLoad> pfs = this.elmLoad.getPointLoadsList().listIterator();
-				int k = 0;
-				while(pfs.hasNext())
-				{
-					pf = pfs.next();
-					tNi.setElement(k, ((pf.getLoads()).getDoublePointValue(i)));// for all point loads, puts in k position of tNi the values associated with DOF i
-					k++;
-				}
-				double nTNi = gs.dot(tNi);//dot product n*tNi
-				fti.scale(((nTNi)*(integrationPointsWeights.getElement(c))*(L)));// (fti = n) * nTNi * Gauss point weight * L
-				ftip.setColumn(i, fti);//each column of ftip represents the contribution of DOF i of one  Gauss point
-			}
-			//each line of ft represents a pointLoad
-			ft.add(ftip);//adds the contribution of each Gauss point
-		}
-
-		return null;
+		double [] rst = this.element.getNaturalCoords(load.getCoord()).getCoords();//natural coordinates in the parent element system
+		IMatrix N = this.getStateVariableFunctionMatrix(rst);
+		IVector P = getLoad();
+		N.transpose();
+		return N.mul(P);
 	}
-	
-	
+
+	//Putting the double values into a vector
+	private IVector getLoad(){
+		DoublePointValues loadArray = this.load.getLoads();
+		IVector P = new IVector(loadArray.getSize());
+		for (int j = 0; j < loadArray.getSize(); j++) {
+			P.setElement(j, loadArray.getDoublePointValue(j));
+		}
+		return P;
+	}
 }

@@ -59,7 +59,8 @@ public class ElementLoad implements java.io.Serializable {
 	 */
 	public ElementLoad(ElementLoad el){
 		pointLoads = new ArrayList<PointLoad>();
-		ListIterator<PointLoad> pls = pointLoads.listIterator();
+		ArrayList<PointLoad> points = el.getPointLoadsList();
+		ListIterator<PointLoad> pls = points.listIterator();
 		while (pls.hasNext()) {
 			PointLoad pl = new PointLoad(pls.next());
 			pointLoads.add(pl);

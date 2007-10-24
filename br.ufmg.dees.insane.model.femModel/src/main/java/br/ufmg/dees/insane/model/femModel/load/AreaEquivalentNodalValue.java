@@ -33,15 +33,17 @@ import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.IVector;
 
 /**
- * A class to obtain Equivalent Nodal Values associated with the area distributed values
- * @author Marcelo Lucas, Samuel Penna, Roque Pitangueira
- * @since September 2007, last modified September 2007
+ * A class to obtain the equivalente nodal values associated with a dual value prescribed in an area of an element
+ * @author Samuel Penna, Roque Pitangueira
+ * @since October 2007, last modified October 2007
+ * 
  */
 public class AreaEquivalentNodalValue extends EquivalentNodalValue{
 
 	/**
 	 * The constructor
-	 * @param shape The shape function associated with the State Variable
+	 * @param element The element that contains the prescribed dual value
+	 * @param load The dual value prescribed in an area of the element
 	 */
 	public AreaEquivalentNodalValue(Element element, ElementLoad load) {
 		super(element, load);
@@ -88,4 +90,4 @@ public class AreaEquivalentNodalValue extends EquivalentNodalValue{
 		return (Math.sqrt((aVecB.x*aVecB.x)+(aVecB.y*aVecB.y)+(aVecB.z*aVecB.z)));
 	}
 
-}
+}//end of this class
