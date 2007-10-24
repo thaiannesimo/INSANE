@@ -69,7 +69,7 @@ public class RestraintsVisualizable implements Visualizable, Serializable{
         labelStyle = Font.PLAIN;
         isLabelOn = false;
         isOn = true;
-        isStateOn = false;
+        isStateOn = true;
     }
 
     public Color getColor() {

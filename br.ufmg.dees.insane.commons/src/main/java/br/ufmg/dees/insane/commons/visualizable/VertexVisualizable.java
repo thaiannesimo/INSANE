@@ -80,7 +80,7 @@ public class VertexVisualizable implements Visualizable, Serializable{
         labelStyle = Font.PLAIN;
         isLabelOn = false;
         isOn = true;
-        isStateOn = false;
+        isStateOn = true;
         isCoordsOn = false;
         markType = (byte)9;
         markSize = 2;
