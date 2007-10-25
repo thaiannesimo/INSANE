@@ -214,14 +214,27 @@ public abstract class ModeSuperposition extends DynamicEquilibriumPath implement
 	protected void modalSolver() {
 		myModal.setModalProblem(cuu, auu);
 		myModal.modalSolver();
-		this.calculateXi();
 		omega = new IVector(myModal.getEigenValues());
 		omegad = new IVector(myModal.getEigenValues());
-		principalDampVector = new IVector(xi);
-		for (int i=0; i<myModal.getNumOfModes(); i++) {
-			omega.setElement(i, Math.sqrt(omega.getElement(i)));
-			omegad.setElement(i, omega.getElement(i)*Math.sqrt(1-Math.pow(xi.getElement(i), 2)));
-			principalDampVector.setElement(i, 2*omega.getElement(i)*principalDampVector.getElement(i));
+		principalDampVector = new IVector(myModal.getNumOfModes());
+		
+		if (this.dampingType.equals(DynamicEquilibriumPath.PRESCRIBED_DAMPING)) {
+			for (int i=0; i<myModal.getNumOfModes(); i++) {
+				omega.setElement(i, Math.sqrt(omega.getElement(i)));
+				omegad.setElement(i, omega.getElement(i)*Math.sqrt(1-Math.pow(xi.getElement(i), 2)));
+				principalDampVector.setElement(i, 2*omega.getElement(i)*xi.getElement(i));
+			}
+			
+		}
+		else if (this.dampingType.equals(DynamicEquilibriumPath.RAYLEIGH_DAMPING)) {
+			buu = this.getRayleighDampingMatrix();
+			xi = new IVector(myModal.getNumOfModes());
+			for (int i=0; i<buu.getNumRow(); i++) {
+				omega.setElement(i, Math.sqrt(omega.getElement(i)));
+				principalDampVector.setElement(i, buu.getElement(i, i));
+				xi.setElement(i, principalDampVector.getElement(i)/(2*omega.getElement(i)));
+				omegad.setElement(i, omega.getElement(i)*Math.sqrt(1-Math.pow(xi.getElement(i), 2)));
+			}
 		}
 	}
 		
@@ -236,25 +249,6 @@ public abstract class ModeSuperposition extends DynamicEquilibriumPath implement
 		return aux;
 	}
 	
-	/**
-	 * Creates damping matrix accordingly to damping type
-	 */
-	protected void calculateXi() {
-		if (this.dampingType.equals(DynamicEquilibriumPath.PRESCRIBED_DAMPING)) {
-			//xi has been already set by persistence
-		} 
-		else if (this.dampingType.equals(DynamicEquilibriumPath.RAYLEIGH_DAMPING)) {
-			buu = this.getRayleighDampingMatrix();
-			xi = new IVector(buu.getNumRow());
-			for (int i=0; i<buu.getNumRow(); i++) {
-				xi.setElement(i, buu.getElement(i, i));
-			}	
-		}
-		else {
-			xi = new IVector(this.myModal.getNumOfModes());
-		}
-	}
-
 	/** 
 	 * Solves the static problems of the driver.
 	 */
