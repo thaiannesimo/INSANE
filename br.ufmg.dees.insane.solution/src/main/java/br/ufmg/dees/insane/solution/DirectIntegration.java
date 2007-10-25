@@ -58,17 +58,13 @@ public class DirectIntegration extends DynamicEquilibriumPath {
 	/**The R vector of the direct integration solution.*/
 	private IVector rVector;
 	
-	//Matrices used
-	private IMatrix apu;
-	private IMatrix bpu;
-	private IMatrix cpu;
-	
 	@Override
 	public void execute() throws Exception {
 		if (assembler.getSizeOfXu()!=0)	{
 
 			cuu = assembler.getCuu();
 			auu = assembler.getAuu();
+			cpu = assembler.getCpu();
 
 			//Creating damping matrix accordingly to damping type 
 			if (this.dampingType.equals(DynamicEquilibriumPath.MATERIAL_DAMPING)) {
@@ -127,10 +123,6 @@ public class DirectIntegration extends DynamicEquilibriumPath {
 			assembler.setXu(x);
 			assembler.setDerivedXu(derivedX);
 			assembler.setSecondDerivedXu(secondDerivedX);
-			
-			apu = assembler.getApu();
-			cpu = assembler.getCpu();
-			bpu = this.getBpu();
 			
 			this.staticSolver();
 
@@ -338,43 +330,4 @@ public class DirectIntegration extends DynamicEquilibriumPath {
 		this.hilberFactor = hilberFactor;
 	}
 	
-	/**
-	 * Calculates the solution of the static problem of this fem model.
-	 */
-	private void staticSolver() throws Exception {
-		IVector x = assembler.getXu();
-		IVector x1 = assembler.getDerivedXu();
-		IVector x2 = assembler.getSecondDerivedXu();
-		
-		IVector f = new IVector(assembler.getSizeOfXp());
-		
-		f.mul(apu, x2);
-		f.add(bpu.mul(x1));
-		f.add(cpu.mul(x));
-		
-		f.sub(assembler.getNu());
-		f.sub(assembler.getEu());
-		f.sub(this.getReactionsPrescribedStateVarEqForces());
-		
-		assembler.setNu(f);
-		assembler.setXp();
-	}
-	
-	/**
-	 * Returns the correct bup matrix for this solution.
-	 * @return The correct bup matrix for this solution.
-	 * @throws Exception
-	 */
-	private IMatrix getBpu() throws Exception {
-		IMatrix bpu = new IMatrix (assembler.getSizeOfXp(), assembler.getSizeOfXu());
-		//Creating damping matrix accordingly to damping type 
-		if (this.dampingType.equals(DynamicEquilibriumPath.MATERIAL_DAMPING)) {
-			bpu = assembler.getBpu();
-		} 
-		else if (this.dampingType.equals(DynamicEquilibriumPath.RAYLEIGH_DAMPING)) {
-			bpu = this.getReactionsRayleighDampingMatrix();
-		}
-		return bpu;
-	}
-
 }

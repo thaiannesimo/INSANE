@@ -59,38 +59,4 @@ public class DisplacementSuperposition extends ModeSuperposition {
 		this.secondDerivedX = new IVector(globalDirectionProjector(principalAccelerations));
 	}
 	
-	@Override
-	public void staticSolver() throws Exception {
-		
-		IVector f = new IVector(myModal2.getNumOfModes());
-		
-		IVector reactionsOmega = myModal2.getEigenValues();
-		IVector reactionsPrincipalDampVector  = new IVector(xi);
-		IVector reactionsOmegaInverse = myModal2.getEigenValues();
-		
-		for (int i=0; i<myModal2.getNumOfModes(); i++) {
-			reactionsOmega.setElement(i, Math.sqrt(reactionsOmega.getElement(i)));
-			reactionsOmegaInverse.setElement(i, 1/reactionsOmega.getElement(i));
-			principalDampVector = new IVector(xi);
-			reactionsPrincipalDampVector.setElement(i, 2*reactionsOmega.getElement(i)*principalDampVector.getElement(i));
-		}
-		
-		for(int i=0; i<myModal2.getNumOfModes(); i++) {
-			//double accelerationContrib = principalAccelerations.getElement(i);
-			//double velocityContrib = 2*reactionsOmega.getElement(i)*reactionsPrincipalDampVector.getElement(i)*principalVelocities.getElement(i); 
-			double displacementContrib = reactionsOmegaInverse.getElement(i)*principalDisplacements.getElement(i); 
-			//f.setElement(i, -accelerationContrib - velocityContrib - displacementContrib);
-			f.setElement(i, -displacementContrib);
-			
-		}
-		
-		IVector f2 = new IVector(reactionsGlobalDirectionProjector(f));
-		
-		f2.sub(assembler.getNu());
-		f2.sub(assembler.getEu());
-		f2.sub(this.getReactionsPrescribedStateVarEqForces());
-		
-		assembler.setNu(f2);
-		assembler.setXp();
-	}
 }

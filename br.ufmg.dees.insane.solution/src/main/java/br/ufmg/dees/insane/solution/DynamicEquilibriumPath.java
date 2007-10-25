@@ -75,6 +75,7 @@ public abstract class DynamicEquilibriumPath extends EquilibriumPath {
 	protected IMatrix auu;
 	protected IMatrix buu;
 	protected IMatrix cuu;
+	protected IMatrix cpu;
 	protected IVector x;
 	protected IVector derivedX;
 	protected IVector secondDerivedX;
@@ -252,13 +253,22 @@ public abstract class DynamicEquilibriumPath extends EquilibriumPath {
 		return (fed);
 	}
 	
-	protected IMatrix getReactionsRayleighDampingMatrix() throws Exception	{
-		IMatrix aux = new IMatrix(assembler.getApu());
-		aux.scale(this.rayleighCoefficientA);
-		IMatrix aux1 = new IMatrix(assembler.getCpu());
-		aux1.scale(this.rayleighCoefficientB);
-		aux.add(aux1);
-		return aux;
+	/**
+	 * Calculates the solution of the static problem of this fem model.
+	 */
+	protected void staticSolver() throws Exception {
+		IVector x = assembler.getXu();
+		
+		IVector f = new IVector(assembler.getSizeOfXp());
+		
+		f.mul(cpu, x);
+		
+		f.sub(assembler.getNu());
+		f.sub(assembler.getEu());
+		f.sub(this.getReactionsPrescribedStateVarEqForces());
+		
+		assembler.setNu(f);
+		assembler.setXp();
 	}
 	
 	@Override
