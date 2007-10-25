@@ -134,6 +134,15 @@ public class Beam extends FrameElmAnalysis {
 	}
 	
 	@Override
+	public IMatrix getRotationMatrix(IMatrix dl, IMatrix cN){
+	  //"Default" transformation matrix
+		IMatrix t = new IMatrix (3, 3);
+		t.setIdentity();
+		
+		return t;
+	}
+	
+	@Override
 	public ArrayList<StringPointValues> getDOFLabels(int n) {
 		ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
 		StringPointValues spv = new StringPointValues();

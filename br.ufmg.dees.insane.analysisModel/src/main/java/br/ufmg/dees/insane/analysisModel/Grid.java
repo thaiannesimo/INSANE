@@ -159,6 +159,26 @@ public class Grid extends FrameElmAnalysis {
 	}
 	
 	@Override
+	public IMatrix getRotationMatrix(IMatrix dl, IMatrix cN){
+	  //Calculating element length, cos and sin
+		IPoint3d point1 = new IPoint3d(cN.getElement(0,0), cN.getElement(0,1), cN.getElement(0,2));
+		IPoint3d point2 = new IPoint3d(cN.getElement(1,0), cN.getElement(1,1), cN.getElement(1,2));
+		double l = point1.distance(point2);
+		double sin = (cN.getElement(1,2) - cN.getElement(0,2)) / l;
+		double cos = (cN.getElement(1,0) - cN.getElement(0,0)) / l;
+		
+		//"Default" transformation matrix
+		IMatrix t = new IMatrix (6, 6);
+		t.setElement(0, 0, 1.0);
+		t.setElement(1, 1, cos);
+		t.setElement(1, 2, sin);
+		t.setElement(2, 1, -sin);
+		t.setElement(2, 2, cos);
+		
+		return t;
+	}
+	
+	@Override
 	public ArrayList<StringPointValues> getDOFLabels(int n) {
 		ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
 		StringPointValues spv = new StringPointValues();

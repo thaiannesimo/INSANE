@@ -743,4 +743,9 @@ public abstract class Element implements java.io.Serializable {
 	public void setProblemDriver(ProblemDriver problemDriver) {
 		this.problemDriver = problemDriver;
 	}
+	
+	public abstract IPoint3d toLocal(IPoint3d p);
+	    
+	public abstract IPoint3d toGlobal(IPoint3d p);
+	
 }

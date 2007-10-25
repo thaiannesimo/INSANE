@@ -47,115 +47,125 @@ import br.ufmg.dees.insane.util.numericalIntegration.IntegrationPoint;
  */
 public class ThinPlateElement extends Element {
 
-	private static final long serialVersionUID = 1L;
+    private static final long serialVersionUID = 1L;
 
-	/**
-	 * Constructs a ThinPlateElement.
-	 */	
-	public ThinPlateElement(){
-	}
+    /**
+     * Constructs a ThinPlateElement.
+     */	
+    public ThinPlateElement(){
+    }
 
-	@Override
-	public void update(){
-		ListIterator<Degeneration> mps = degenerations.listIterator();
-		while(mps.hasNext()) {
-			Degeneration degeneration = mps.next();
-			degeneration.update();
-		}
+    @Override
+    public void update(){
+	ListIterator<Degeneration> mps = degenerations.listIterator();
+	while(mps.hasNext()) {
+	    Degeneration degeneration = mps.next();
+	    degeneration.update();
 	}
+    }
 
-	@Override
-	public double getElmCoefficient(){
-		return 1;
+    @Override
+    public double getElmCoefficient(){
+	return 1;
+    }
+
+    @Override
+    public void init(){
+	//creating correct number of degenerations
+	int[] integrationOrder = this.shape.getDerivedIntegrationOrder();
+	int dgNumber = 1;
+	for (int i=0; i<integrationOrder.length; i++) {
+	    dgNumber = dgNumber * integrationOrder[i];
 	}
-	
-	@Override
-	public void init(){
-		//creating correct number of degenerations
-		int[] integrationOrder = this.shape.getDerivedIntegrationOrder();
-		int dgNumber = 1;
-		for (int i=0; i<integrationOrder.length; i++) {
-			dgNumber = dgNumber * integrationOrder[i];
-		}
-		for(int i=1; i<dgNumber; i++) {
-			this.addDegeneration(this.getDegenerations().get(0));
-		}
-		
-		super.init();
-	}
-	
-	@Override
-	public void addDegeneration(Degeneration dg){
-		try {
-			this.degenerations.add((PrescribedDegeneration)(((PrescribedDegeneration)dg).clone()));
-		} catch (CloneNotSupportedException e) {
-			e.printStackTrace();
-		}
+	for(int i=1; i<dgNumber; i++) {
+	    this.addDegeneration(this.getDegenerations().get(0));
 	}
 
-	@Override
-	public void initDegenerations(){
-		int k = 1;
-		IntegrationPoint ip = new GaussPoint();
-		int cont = (int)Math.sqrt(this.degenerations.size());
-		for(int i = 0; i < cont; i++) {
-			for(int j = 0; j < cont; j++) {
-				Representation representation = new Representation();
-				INaturalCoords nc = new INaturalCoords();
-				nc.setCsi1(ip.getCoord((cont-1),i));
-				nc.setCsi2(ip.getCoord((cont-1),j));
-				representation.setNaturalcoords(nc);
-				representation.setWeight(ip.getWeight((cont-1),i)* ip.getWeight((cont-1),j));
-				representation.setAnalysisModel(this.getAnalysisModel());
-				representation.setCm(this.getConstitutiveModel());
-				(this.getDegenerations().get(k-1)).setRepresentation(representation);
-				(this.getDegenerations().get(k-1)).setLabel("IP-"+k);
-				k++;
-			}
-		}
-	}
+	super.init();
+    }
 
-	/**
-	 * Returns this FrameElement's PrescribedDegeneration's Height
-	 * @return This FrameElement's PrescribedDegeneration's Height
-	 */
-	public double getThickness(){
-		return (((PrescribedDegeneration)this.getDegenerations().get(0)).getThickness());
+    @Override
+    public void addDegeneration(Degeneration dg){
+	try {
+	    this.degenerations.add((PrescribedDegeneration)(((PrescribedDegeneration)dg).clone()));
+	} catch (CloneNotSupportedException e) {
+	    e.printStackTrace();
 	}
+    }
 
-	public double getYoungsModulus(){
-		Material mat = (((PrescribedDegeneration)this.getDegenerations().get(0)).getMaterial());
-		return mat.getPs().getElement(0,0);
+    @Override
+    public void initDegenerations(){
+	int k = 1;
+	IntegrationPoint ip = new GaussPoint();
+	int cont = (int)Math.sqrt(this.degenerations.size());
+	for(int i = 0; i < cont; i++) {
+	    for(int j = 0; j < cont; j++) {
+		Representation representation = new Representation();
+		INaturalCoords nc = new INaturalCoords();
+		nc.setCsi1(ip.getCoord((cont-1),i));
+		nc.setCsi2(ip.getCoord((cont-1),j));
+		representation.setNaturalcoords(nc);
+		representation.setWeight(ip.getWeight((cont-1),i)* ip.getWeight((cont-1),j));
+		representation.setAnalysisModel(this.getAnalysisModel());
+		representation.setCm(this.getConstitutiveModel());
+		(this.getDegenerations().get(k-1)).setRepresentation(representation);
+		(this.getDegenerations().get(k-1)).setLabel("IP-"+k);
+		k++;
+	    }
 	}
+    }
 
-	public double getPoissonsRatio(){
-		Material mat = (((PrescribedDegeneration)this.getDegenerations().get(0)).getMaterial());
-		return mat.getPs().getElement(0,1);	
-	}
-		
-	public double getDensity(){
-		Material mat = (((PrescribedDegeneration)this.getDegenerations().get(0)).getMaterial());
-		return mat.getMaterialValues(Material.DENSITY);
-	}
+    /**
+     * Returns this FrameElement's PrescribedDegeneration's Height
+     * @return This FrameElement's PrescribedDegeneration's Height
+     */
+    public double getThickness(){
+	return (((PrescribedDegeneration)this.getDegenerations().get(0)).getThickness());
+    }
 
-	@Override
-	public IVector getCartesianPointCoords(double[] point) {
-		IMatrix MatrixN = this.analysisModel.getGeometricOperator(this.shape.getShapeFunction(point,this.getCartesianNodalCoordsMatrix()));
-		IVector pointCoords = new IVector(MatrixN.getNumRow());
-		pointCoords.mul(MatrixN, this.getCartesianNodalCoordsVector());
-		return pointCoords;
-	}
+    public double getYoungsModulus(){
+	Material mat = (((PrescribedDegeneration)this.getDegenerations().get(0)).getMaterial());
+	return mat.getPs().getElement(0,0);
+    }
 
-	@Override
-	public IVector extrapolatesToNodes(ArrayList<INaturalCoords> natCoords, ArrayList<Double> value) {
-		LagrangeanExtrapolation2D extra = new LagrangeanExtrapolation2D(natCoords,value);
-		IMatrix nodeNatCoords = this.shape.getNaturalNodalCoords();
-		IVector values = new IVector(nodeNatCoords.getNumCol());
-		for (int i = 0; i < nodeNatCoords.getNumCol(); i++) {
-			IPoint3d p = new IPoint3d(nodeNatCoords.getElement(0,i),nodeNatCoords.getElement(1,i));
-			values.setElement(i,extra.extrapolateTo(p));
-		}
-		return values;
+    public double getPoissonsRatio(){
+	Material mat = (((PrescribedDegeneration)this.getDegenerations().get(0)).getMaterial());
+	return mat.getPs().getElement(0,1);	
+    }
+
+    public double getDensity(){
+	Material mat = (((PrescribedDegeneration)this.getDegenerations().get(0)).getMaterial());
+	return mat.getMaterialValues(Material.DENSITY);
+    }
+
+    @Override
+    public IVector getCartesianPointCoords(double[] point) {
+	IMatrix MatrixN = this.analysisModel.getGeometricOperator(this.shape.getShapeFunction(point,this.getCartesianNodalCoordsMatrix()));
+	IVector pointCoords = new IVector(MatrixN.getNumRow());
+	pointCoords.mul(MatrixN, this.getCartesianNodalCoordsVector());
+	return pointCoords;
+    }
+
+    @Override
+    public IVector extrapolatesToNodes(ArrayList<INaturalCoords> natCoords, ArrayList<Double> value) {
+	LagrangeanExtrapolation2D extra = new LagrangeanExtrapolation2D(natCoords,value);
+	IMatrix nodeNatCoords = this.shape.getNaturalNodalCoords();
+	IVector values = new IVector(nodeNatCoords.getNumCol());
+	for (int i = 0; i < nodeNatCoords.getNumCol(); i++) {
+	    IPoint3d p = new IPoint3d(nodeNatCoords.getElement(0,i),nodeNatCoords.getElement(1,i));
+	    values.setElement(i,extra.extrapolateTo(p));
 	}
+	return values;
+    }
+
+    public IPoint3d toLocal(IPoint3d p){
+	//TODO
+	return p;
+    }
+
+    public IPoint3d toGlobal(IPoint3d p){
+	//TODO
+	return p;
+    }
 
 }

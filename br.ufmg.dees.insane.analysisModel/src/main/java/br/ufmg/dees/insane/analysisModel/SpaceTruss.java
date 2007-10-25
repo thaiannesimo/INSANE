@@ -178,6 +178,41 @@ public class SpaceTruss extends FrameElmAnalysis {
 		
 		return t;
 	}
+	
+	@Override
+	public IMatrix getRotationMatrix(IMatrix dl, IMatrix cN){
+	  //Calculating element length, cx, cy, cz and cxz
+		IPoint3d point1 = new IPoint3d(cN.getElement(0,0), cN.getElement(0,1), cN.getElement(0,2));
+		IPoint3d point2 = new IPoint3d(cN.getElement(1,0), cN.getElement(1,1), cN.getElement(1,2));
+		double l = point1.distance(point2);
+		double cx = (cN.getElement(1,0) - cN.getElement(0,0)) / l;
+		double cy = (cN.getElement(1,1) - cN.getElement(0,1)) / l;
+		double cz = (cN.getElement(1,2) - cN.getElement(0,2)) / l;
+		double cxz = java.lang.Math.sqrt(cx * cx + cz * cz);
+		
+		//"Default" transformation matrix
+		IMatrix t = new IMatrix(3,3);
+		//Setting the value of the matrix for a non-vertical element
+		if (cy!=1 && cy!=-1) {
+			t.setElement(0, 0, cx);
+			t.setElement(0, 1, cy);
+			t.setElement(0, 2, cz);
+			t.setElement(1, 0, -cx * cy / cxz);
+			t.setElement(1, 1, cxz);
+			t.setElement(1, 2, -cy * cz / cxz);
+			t.setElement(2, 0, -cz / cxz);
+			t.setElement(2, 2, cx / cxz);
+		}
+		
+		//Setting the value of the matrix for a vertical element
+		else {
+			t.setElement(0, 1, cy);
+			t.setElement(1, 0, -cy);
+			t.setElement(2, 2, 1);
+		}
+		
+		return t;
+	}
 
 	@Override
 	public ArrayList<StringPointValues> getDOFLabels(int n) {

@@ -499,8 +499,8 @@ public class TensorResultsNodalsDialog extends JFrame{
 	    this.state.getNodalsPlotContoursViewState().setNodalsContoursComputed(true);
 	    this.state.getNodalsPlotContoursViewState().setKeyValue((String)this.tensorList.getSelectedValue());
 	    this.state.getScaleColorsViewState().setScaleContoursOnOff(true);
-	  //  ((PostpController)(this.intFrame).getView().getController()).width = 2;
-	    (intFrame).getView().getDrawingArea().repaint();
+	    intFrame.getView().getController().compose();
+	    intFrame.getView().getDrawingArea().repaint();
 	}else{
 	    this.state = (PostpViewState)(intFrame).getView().getViewState();
 	    this.state.getEdgeVisualizable().setColor(Color.WHITE);
@@ -511,7 +511,7 @@ public class TensorResultsNodalsDialog extends JFrame{
 	    this.state.getNodalsPlotContoursViewState().setNodalsContoursComputed(true);
 	    this.state.getNodalsPlotContoursViewState().setKeyValue((String)this.tensorList.getSelectedValue());
 	    this.state.getScaleColorsViewState().setScaleContoursOnOff(true);
-	//    ((PostpController)this.intFrame.getView().getController()).width = 2;
+	    this.intFrame.getView().getController().compose();
 	    this.intFrame.getView().getDrawingArea().repaint();
 	}
     }

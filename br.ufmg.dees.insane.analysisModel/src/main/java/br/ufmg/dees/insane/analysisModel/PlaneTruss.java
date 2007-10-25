@@ -149,6 +149,27 @@ public class PlaneTruss extends FrameElmAnalysis {
 		
 		return t;
 	}
+	
+	@Override
+	public IMatrix getRotationMatrix(IMatrix dl, IMatrix cN){
+	  //Calculating element length, cos and sin
+		IPoint3d point1 = new IPoint3d(cN.getElement(0,0), cN.getElement(0,1), cN.getElement(0,2));
+		IPoint3d point2 = new IPoint3d(cN.getElement(1,0), cN.getElement(1,1), cN.getElement(1,2));
+		double l = point1.distance(point2);
+		double sin = (cN.getElement(1,1) - cN.getElement(0,1)) / l;
+		double cos = (cN.getElement(1,0) - cN.getElement(0,0)) / l;
+		
+		//"Default" transformation matrix
+		IMatrix t = new IMatrix (3, 3);
+		t.setElement(0,0, cos);
+		t.setElement(0,1, sin);
+		t.setElement(1,0, -sin);
+		t.setElement(1,1, cos);
+		t.setElement(2,2, 1);
+		
+		return t;
+	}
+	
 
 	@Override
 	public ArrayList<StringPointValues> getDOFLabels(int n) {

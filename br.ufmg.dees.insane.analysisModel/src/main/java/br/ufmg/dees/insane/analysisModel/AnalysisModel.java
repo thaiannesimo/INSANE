@@ -236,6 +236,14 @@ public interface AnalysisModel {
 	 */
 	public abstract IMatrix getRotationMatrix(IMatrix dl, IMatrix cN);
 	
+	/**
+	 * Returns the translation matrix for a frame in the space.
+	 * @param dl The matrix containing the values of shape function derived and evalueted in provided points.
+	 * @param cN The matrix containing nodal coordinates in cartesian system.
+	 * @return The local stiffness matrix for the type of FrameAnalysisModel.
+	 */
+	public abstract IMatrix getTranslationMatrix(IMatrix dl, IMatrix cN);
+	
 	/** 
 	 * Returns the second invariant of deviatoric stress of a given stress tensor.
 	 * @param s The stress tensor.

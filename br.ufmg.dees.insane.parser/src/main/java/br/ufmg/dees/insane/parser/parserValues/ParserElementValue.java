@@ -133,7 +133,8 @@ public abstract class ParserElementValue{
 	ArrayList<Double> coordY =  getValues(shape,y);
 	ArrayList<Double> coordZ = getValues(shape,z);
 	for(int i=0;i<coordX.size();i++){
-	    coords.add(new IPoint3d(coordX.get(i),coordY.get(i),coordZ.get(i)));
+	    IPoint3d p = element.toGlobal(new IPoint3d(coordX.get(i),coordY.get(i),coordZ.get(i)));
+	    coords.add(p);
 	}
 	return coords;
     }
