@@ -360,6 +360,10 @@ public class Solid implements AnalysisModel, Serializable {
         return transf;
     }
     
+    public IMatrix getRotationMatrix(IMatrix dl, IMatrix cN){
+		return null;
+	}
+    
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getDeviatoricDualInternalVariable(br.ufmg.dees.insane.util.IMatrix)
      */

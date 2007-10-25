@@ -305,6 +305,10 @@ public class TimoSpaceFrame implements AnalysisModel, Serializable {
 		return (transf);
 	}
 
+	public IMatrix getRotationMatrix(IMatrix dl, IMatrix cN){
+		return null;
+	}
+	
 	@Override
 	public double getJ2(IVector s) {
 		// TODO Auto-generated method stub

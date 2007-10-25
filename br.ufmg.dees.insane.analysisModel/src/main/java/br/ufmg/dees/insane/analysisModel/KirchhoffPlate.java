@@ -92,6 +92,10 @@ public abstract class KirchhoffPlate implements AnalysisModel {
 
 	@Override
 	public abstract IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN);
+	
+	public IMatrix getRotationMatrix(IMatrix dl, IMatrix cN){
+		return null;
+	}
 
 	@Override
 	public IMatrix getDualInternalVariableOperator(IMatrix e){

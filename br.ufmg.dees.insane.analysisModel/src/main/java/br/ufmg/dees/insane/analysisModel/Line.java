@@ -152,6 +152,10 @@ public abstract class Line implements Serializable, AnalysisModel {
 		return Dlabels;
 	}
 
+	public IMatrix getRotationMatrix(IMatrix dl, IMatrix cN){
+		return null;
+	}
+	
 	@Override
 	public double getJacobianTransformation(IMatrix dl, IMatrix cN) {
 		IVector n_Xi = new IVector(dl.getNumCol());

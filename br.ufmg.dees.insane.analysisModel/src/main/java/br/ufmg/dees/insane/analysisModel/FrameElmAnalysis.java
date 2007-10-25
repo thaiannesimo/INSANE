@@ -28,14 +28,15 @@ package br.ufmg.dees.insane.analysisModel;
 import java.io.Serializable;
 
 import br.ufmg.dees.insane.util.IMatrix;
+import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.IVector;
 import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
 
 /**
 *A class representing an analysis model of a FrameElement.
 *
-*@author Flavio Fonseca, Roque Pitangueira
-*@since September 2003, lasst modified August 2007
+*@author Flavio Fonseca, Roque Pitangueira, Samuel Penna
+*@since September 2003, last modified October 2007
 */
 public abstract class FrameElmAnalysis implements AnalysisModel, Serializable {
 	
@@ -67,6 +68,45 @@ public abstract class FrameElmAnalysis implements AnalysisModel, Serializable {
 	 * @return The local stiffness matrix for the type of FrameAnalysisModel.
 	 */
 	public abstract IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN);
+	
+	/**
+	 * Returns the rotation matrix for a Frame in the space.
+	 * @param dl The matrix containing the values of shape function derived and evalueted in provided points.
+	 * @param cN The matrix containing nodal coordinates in cartesian system.
+	 * @return The local stiffness matrix for the type of FrameAnalysisModel.
+	 */
+	public IMatrix getRotationMatrix(IMatrix dl, IMatrix cN){
+		//Calculating element length, cx, cy, cz and cxz
+		IPoint3d point1 = new IPoint3d(cN.getElement(0,0), cN.getElement(0,1), cN.getElement(0,2));
+		IPoint3d point2 = new IPoint3d(cN.getElement(1,0), cN.getElement(1,1), cN.getElement(1,2));
+		double l = point1.distance(point2);
+		double cx = (cN.getElement(1,0) - cN.getElement(0,0)) / l;
+		double cy = (cN.getElement(1,1) - cN.getElement(0,1)) / l;
+		double cz = (cN.getElement(1,2) - cN.getElement(0,2)) / l;
+		double cxz = java.lang.Math.sqrt(cx * cx + cz * cz);
+		
+		//"Default" rotation matrix
+		IMatrix r = new IMatrix(3,3);
+		//Setting the value of the matrix for a non-vertical element
+		if (cy!=1 && cy!=-1) {
+			r.setElement(0, 0, cx);
+			r.setElement(0, 1, cy);
+			r.setElement(0, 2, cz);
+			r.setElement(1, 0, -cx * cy / cxz);
+			r.setElement(1, 1, cxz);
+			r.setElement(1, 2, -cy * cz / cxz);
+			r.setElement(2, 0, -cz / cxz);
+			r.setElement(2, 2, cx / cxz);
+		}
+		//Setting the value of the matrix for a vertical element
+		else {
+			r.setElement(0, 1, cy);
+			r.setElement(1, 0, -cy);
+			r.setElement(2, 2, 1);
+		}
+		
+		return r;
+	}
 	
 	/** Returns the nodal rotation matrix of the specified FrameElement, accordingly to this AnalysisModel type.
 	*@param angle1 The angle of the initial node.

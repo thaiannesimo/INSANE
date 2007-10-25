@@ -316,6 +316,10 @@ public class EulerSpaceFrame implements AnalysisModel, Serializable {
 		}
 		return (transf);
 	}
+	
+	public IMatrix getRotationMatrix(IMatrix dl, IMatrix cN){
+		return null;
+	}
 
 	@Override
 	public double getJ2(IVector s) {

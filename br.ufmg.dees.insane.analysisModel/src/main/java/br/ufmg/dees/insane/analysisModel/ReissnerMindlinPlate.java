@@ -335,6 +335,10 @@ public class ReissnerMindlinPlate implements AnalysisModel, Serializable {
     	transf.setIdentity();
         return transf;
     }
+    
+    public IMatrix getRotationMatrix(IMatrix dl, IMatrix cN){
+		return null;
+	}
 
     /** Return the jacobian matrix.
 	*@param dl The matrix of local derivates.

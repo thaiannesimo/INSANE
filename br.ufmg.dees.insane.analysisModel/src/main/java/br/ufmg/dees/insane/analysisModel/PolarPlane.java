@@ -141,6 +141,9 @@ public abstract class PolarPlane implements AnalysisModel {
 	        return transf;
 	    } 
 	    
+	    public IMatrix getRotationMatrix(IMatrix dl, IMatrix cN){
+			return null;
+		}
 	    
 	    /* (non-Javadoc)
 	     * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getDOFLabels(int)

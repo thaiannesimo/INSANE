@@ -35,8 +35,8 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 /**
  * A class representing an analysis model.
  *
- * @author Flavio Fonseca, Marcelo Lucas, Roque Pitangueira, Luciana Camara, Marcos Fonseca, Jamile Fuina
- * @since September 2003, last modified September 2007
+ * @author Flavio Fonseca, Marcelo Lucas, Roque Pitangueira, Luciana Camara, Marcos Fonseca, Jamile Fuina, Samuel Penna
+ * @since September 2003, last modified October 2007
  */
 
 public interface AnalysisModel {
@@ -228,6 +228,14 @@ public interface AnalysisModel {
 	 */
 	public abstract IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN);
 
+	/**
+	 * Returns the rotation matrix for a frame in the space.
+	 * @param dl The matrix containing the values of shape function derived and evalueted in provided points.
+	 * @param cN The matrix containing nodal coordinates in cartesian system.
+	 * @return The local stiffness matrix for the type of FrameAnalysisModel.
+	 */
+	public abstract IMatrix getRotationMatrix(IMatrix dl, IMatrix cN);
+	
 	/** 
 	 * Returns the second invariant of deviatoric stress of a given stress tensor.
 	 * @param s The stress tensor.

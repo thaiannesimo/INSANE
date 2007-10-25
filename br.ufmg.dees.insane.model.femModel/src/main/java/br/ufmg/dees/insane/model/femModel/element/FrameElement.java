@@ -37,14 +37,15 @@ import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
+import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.INaturalCoords;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.IVector;
 
 /**
  * A class representing a frame element.
- * @author Flavio Fonseca, Roque Pitangueira, Samir Silva
- * @since September 2003, last modified September 2007
+ * @author Flavio Fonseca, Roque Pitangueira, Samir Silva, Samuel Penna
+ * @since September 2003, last modified October 2007
  */
 
 public class FrameElement extends Element {
@@ -459,4 +460,28 @@ public class FrameElement extends Element {
 		
 		return (new IPoint3d(ksi,0.0,0.0));
 	}
-}
+	
+	public IPoint3d toWorld(IPoint3d p){
+		//Cartesian coordinates matrix
+		IPoint3d point1 = ((Node)this.getIncidence().get(0)).getPoint();
+		IPoint3d point2 = ((Node)this.getIncidence().get(1)).getPoint();
+		IMatrix cn = new IMatrix(3,3);
+		cn.setElement(0, 0, point1.getX());
+		cn.setElement(0, 1, point1.getY());
+		cn.setElement(0, 2, point1.getZ());
+		cn.setElement(1, 0, point2.getX());
+		cn.setElement(1, 1, point2.getY());
+		cn.setElement(1, 2, point2.getZ());
+
+		IMatrix r = this.getAnalysisModel().getTransformationMatrix(null, cn);
+		
+		double[] aux = {p.x,p.y,p.z};
+		IVector v = new IVector(aux);
+		IVector temp = r.mul(v);
+		IPoint3d pAux = new IPoint3d(temp.getElement(0),temp.getElement(1),temp.getElement(2));
+		IPoint3d pRes = new IPoint3d(point1.x+pAux.x,point1.y+pAux.y,point1.z+pAux.z);
+		
+		return pRes;
+	}
+	
+}//End of this class

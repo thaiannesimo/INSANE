@@ -288,6 +288,12 @@ public abstract class Plane implements AnalysisModel {
     	transf.setIdentity();
         return transf;
     }
+    /* (non-Javadoc)
+     * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getTransformationMatrix(br.ufmg.dees.insane.util.IMatrix, br.ufmg.dees.insane.util.IMatrix)
+     */
+    public IMatrix getRotationMatrix(IMatrix dl, IMatrix cN) {
+        return null;
+    }
     
     public ArrayList<StringPointValues> getDOFLabels(int n){
 		ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
