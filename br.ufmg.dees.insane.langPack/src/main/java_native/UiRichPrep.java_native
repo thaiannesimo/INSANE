@@ -109,7 +109,7 @@ public class UiRichPrep extends ListResourceBundle {
 		
 	    // Menu Mesh
 	    {"uiMesh", "Mesh"},
-		{"uiMesh_TransfToFEM", "Transform to FEM..."},
+		{"uiMesh_SetAttributes", "Define attributes..."},
 		{"uiMesh_MkCurve", "Define curv"},
 		{"uiMesh_MkRegion2", "Region Lofting"},
 		{"uiMesh_MkRegion3", "Region Trilinear"},
@@ -183,6 +183,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"uiCubicCurve", "Cubic Curve"},
 		{"uiCircle", "Circle"},
 		{"uiArc", "Arc (Center, Start, End"},
+		{"uiBeam", "Beam..."},
 		{"uiFrame", "Frame..."},
 		{"uiGrid", "Grid..."},
 		{"uiZPlane", "Lock Z= "},
@@ -543,7 +544,36 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgCrossSec_msg6", "Remove the section:  "},
 		{"dlgCrossSec_msg7", "New section"},
 		{"dlgCrossSec_msg8", "Already exist a section with this name."},
-		{"dlgCrossSec_msg9", "Mode"},
+		{"dlgCrossSec_msg9", "Create section by the following way..."},
+		{"dlgCrossSec_msg10", "Define a generic section."},
+		{"dlgCrossSec_msg11", "Choose a pre-defined section ( Rectangle, Circle... )."},
+		{"dlgCrossSec_msg12", "Discrete a section using an editor."},
+		{"dlgCrossSec_msg13", "Define a thickness ( t = ? )."},
+		{"dlgCrossSec_msg14", "Discrete a thickness in layers ( t = t1+t2+...tn )."},
+		{"dlgCrossSec_msg15", "Type"},
+		{"dlgCrossSec_msg16", "Generic"},
+		{"dlgCrossSec_msg17", "Predefined"},
+		{"dlgCrossSec_msg18", "Discrete"},
+		{"dlgCrossSec_msg19", "Tickness"},
+		{"dlgCrossSec_msg20", "Layers"},
+		
+
+		// Section Generic Dialog
+		{"dlgSecGeneric_msg1", "Section Area"},
+		{"dlgSecGeneric_msg2", "Torsion's moment of inertia ( Ix )"},
+		{"dlgSecGeneric_msg3", "Bend's moment of inertia ( Iy )"},
+		{"dlgSecGeneric_msg4", "Bend's moment of inertia ( Iz )"},
+		{"dlgSecGeneric_msg5", "Height of section"},
+		{"dlgSecGeneric_msg6", "Form factor related to Y"},
+		{"dlgSecGeneric_msg7", "Form factor related to Z"},
+		
+		
+		// Section Thickness Dialog
+		{"dlgSecThickness_msg1", "Thickness"},
+		
+		// Section Layers Dialog
+		{"dlgSecLayers_msg1", "L"},
+		{"dlgSecLayers_msg2", "Layers"},
 		
 		
 		// Material Dialog
@@ -560,6 +590,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgMaterial_msg10", "Already exist a material with this name."},
 		{"dlgMaterial_msg11", "This field needs a real number."},
 		{"dlgMaterial_msg12", "Not defined yet."},
+		{"dlgMaterial_msg13", "The materials wasn't defined yet!"},
 		
 		
 		// Loading Dialog
@@ -607,6 +638,17 @@ public class UiRichPrep extends ListResourceBundle {
 		// Nodal Loads Dialog
 		{"dlgNodalLoads_msg0", "Loadings at node."},
 		{"dlgNodalLoads_msg1", "Loading"},
+		{"dlgNodalLoads_msg3", "Remove loads of all loadings?"},
+		
+		
+		// Bean Generator Dialog
+		{"dlgBeanGenerator_msg0", "Continuous Bean Generator."},
+		{"dlgBeanGenerator_msg1", "Example"},
+		{"dlgBeanGenerator_msg2", "Bay dimensions"},
+		{"dlgBeanGenerator_msg3", "Add bay"},
+		{"dlgBeanGenerator_msg4", "Remove bay"},
+		{"dlgBeanGenerator_msg5", "Length"},
+		{"dlgBeanGenerator_msg6", "The beam's geometry has been generated."},
 
 		
 //------------------------------------------------------------------------------
@@ -851,6 +893,12 @@ public class UiRichPrep extends ListResourceBundle {
 		{"cmdTransfTo_msg3", "The Finite Elements Model has been removed."},
 		{"cmdTransfTo_msg4", "Now the mesh can be edited again."},
 		{"cmdTransfTo_msg5", "Use the command [ Mesh >> Transform to FEM... ]."},
+		
+		// Command SetAttributesToMesh
+		{"cmdSetAttributesTo_msg1", "The mesh is prepared to receive attributes."},
+		{"cmdSetAttributesTo_msg2", "The attributes definition has been canceled."},
+		{"cmdSetAttributesTo_msg3", "Now the mesh can be edited again."},
+		{"cmdSetAttributesTo_msg4", "Use the command [ Mesh >> Define attributes... ]."},
 		
 		
 		// Command Divide

@@ -110,7 +110,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		
 		// Menu Mesh
 	    {"uiMesh", "Malha"},
-		{"uiMesh_TransfToFEM", "Transformar para FEM..."},
+		{"uiMesh_SetAttributes", "Definir atributos..."},
 		{"uiMesh_MkCurve", "Definir curva"},
 		{"uiMesh_MkRegion2", "Regi\u00e3o Lofting"},
 		{"uiMesh_MkRegion3", "Regi\u00e3o Trilinear"},
@@ -184,6 +184,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"uiCubicCurve", "Curva C\u00fabica"},
 		{"uiCircle", "C\u00edrculo"},
 		{"uiArc", "Arco (Centro, In\u00edcio, Fim)"},
+		{"uiBeam", "Viga..."},
 		{"uiFrame", "P\u00f3rtico..."},
 		{"uiGrid", "Grelha..."},
 		{"uiZPlane", "Fixar Z= "},
@@ -270,6 +271,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"btnRemove...", "Remover..."},
 		{"btnAdd", "Adicionar"},
 		{"btnAdd...", "Adicionar..."},
+		{"btnClearLoads...", "Limpar..."},
 
 		//Modules buttons
 		{"modGeometry", "Geometria"},
@@ -542,7 +544,37 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgCrossSec_msg6", "Remover a se\u00e7\u00e3o:  "},
 		{"dlgCrossSec_msg7", "Nova se\u00e7\u00e3o"},
 		{"dlgCrossSec_msg8", "J\u00e1 existe uma se\u00e7\u00e3o com este nome."},
-		{"dlgCrossSec_msg9", "Modo"},
+		{"dlgCrossSec_msg9", "Criar se\u00e7\u00e3o da seguinte maneira..."},
+		{"dlgCrossSec_msg10", "Definir uma se\u00e7\u00e3o ger\u00e9rica."},
+		{"dlgCrossSec_msg11", "Escolher uma se\u00e7\u00e3o pr\u00e9-definida ( Ret\u00e2ngulo, Circulo...)."},
+		{"dlgCrossSec_msg12", "Discretizar uma se\u00e7\u00e3o usando um editor."},
+		{"dlgCrossSec_msg13", "Definir uma espessura ( t = ? )."},
+		{"dlgCrossSec_msg14", "Discretizar uma espessura em camadas ( t = t1+t2+...tn )."},
+		{"dlgCrossSec_msg15", "Tipo"},
+		{"dlgCrossSec_msg16", "Gen\u00e9rica"},
+		{"dlgCrossSec_msg17", "Predefinida"},
+		{"dlgCrossSec_msg18", "Discreta"},
+		{"dlgCrossSec_msg19", "Espessura"},
+		{"dlgCrossSec_msg20", "Camadas"},
+		
+
+		// Section Generic Dialog
+		{"dlgSecGeneric_msg1", "Area da se\u00e7\u00e3o"},
+		{"dlgSecGeneric_msg2", "Mom. de In\u00e9rcia \u00e0 tors\u00e3o ( Ix )"},
+		{"dlgSecGeneric_msg3", "Mom. de In\u00e9rcia \u00e0 flex\u00e3o y ( Iy )"},
+		{"dlgSecGeneric_msg4", "Mom. de In\u00e9rcia \u00e0 flex\u00e3o z ( Iz )"},
+		{"dlgSecGeneric_msg5", "Altura da se\u00e7\u00e3o"},
+		{"dlgSecGeneric_msg6", "Fator de forma Y"},
+		{"dlgSecGeneric_msg7", "Fator de forma Z"},
+		
+		
+		// Section Thickness Dialog
+		{"dlgSecThickness_msg1", "Espessura"},
+		
+		
+		// Section Layers Dialog
+		{"dlgSecLayers_msg1", "C"},
+		{"dlgSecLayers_msg2", "Camadas"},
 		
 		
 		// Material Dialog
@@ -559,6 +591,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgMaterial_msg10", "J\u00e1 existe um material com este nome."},
 		{"dlgMaterial_msg11", "Esse campo precisa de um n\u00famero real."},
 		{"dlgMaterial_msg12", "Ainda n\u00e3o definidos."},
+		{"dlgMaterial_msg13", "Os materiais ainda n\u00e3o foram definidos!"},
 		
 		
 		// Loading Dialog
@@ -605,6 +638,17 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		// Nodal Loads Dialog
 		{"dlgNodalLoads_msg0", "Carregamentos no n\u00f3."},
 		{"dlgNodalLoads_msg1", "Carregamento"},
+		{"dlgNodalLoads_msg3", "Remover cargas de todos os carregamentos?"},
+		
+		
+		// Bean Generator Dialog
+		{"dlgBeanGenerator_msg0", "Gerador de Viga Cont\u00ednua."},
+		{"dlgBeanGenerator_msg1", "Exemplo"},
+		{"dlgBeanGenerator_msg2", "Dimens\u00e3o dos v\u00e3os"},
+		{"dlgBeanGenerator_msg3", "Adicionar v\u00e3o"},
+		{"dlgBeanGenerator_msg4", "Remover v\u00e3o"},
+		{"dlgBeanGenerator_msg5", "Compr"},
+		{"dlgBeanGenerator_msg6", "A geometria de uma viga foi gerada."},
 
 		
 //------------------------------------------------------------------------------
@@ -855,6 +899,13 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"cmdTransfTo_msg3", "O Modelo de Elementos Finitos foi removido."},
 		{"cmdTransfTo_msg4", "Agora a malha pode ser editada novamente."},
 		{"cmdTransfTo_msg5", "Use o comando [ Malha >> Transformar para FEM... ]."},
+		
+		
+		// Command SetAttributesToMesh
+		{"cmdSetAttributesTo_msg1", "A malha est\u00e1 pronta para receber atributos."},
+		{"cmdSetAttributesTo_msg2", "A defini\u00e7\u00e3o dos atributos foi cancelada."},
+		{"cmdSetAttributesTo_msg3", "Agora a malha pode ser editada novamente."},
+		{"cmdSetAttributesTo_msg4", "Use o comando [ Malha >> Definir attributos... ]."},
 		
 		
 		// Command Divide

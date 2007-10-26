@@ -1,7 +1,6 @@
 package br.ufmg.dees.insane.ui.rich.mesh.view;
 
 import java.awt.BorderLayout;
-import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
@@ -47,6 +46,7 @@ import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.model.prep.PrepModel;
+import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
 import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.AxisSettingsCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.BreakRelativeCommand;
@@ -57,7 +57,6 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.command.ExitCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.HideSelectedCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ListElementsCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.MeshModelListCommand;
-import br.ufmg.dees.insane.ui.rich.mesh.view.command.MeshToFramedMdlCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ModelCrossSectionCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ModelLoadinglListCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ModelMaterialListCommand;
@@ -72,6 +71,7 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.command.SelectAllEdgesCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.SelectAllFacesCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.SelectAllVertexCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.SelectClearCommand;
+import br.ufmg.dees.insane.ui.rich.mesh.view.command.SetAttributesToMeshCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.SetDistanceCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.SetRotationXCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.SetRotationYCommand;
@@ -181,7 +181,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 		
 		
     // Mesh Commands
-	private Command cmdTransformToFem = new MeshToFramedMdlCommand(this);
+	private Command cmdSetAttributes = new SetAttributesToMeshCommand(this);
 	private Command cmdCrossSectionList = new ModelCrossSectionCommand(this);
 	private Command cmdMaterialList = new ModelMaterialListCommand(this);
 	private Command cmdLoadingList = new ModelLoadinglListCommand(this);
@@ -277,7 +277,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
     private static JMenu menuMesh = new JMenu();
     private static CmdMenu itemBreak = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Break16.gif")));
     private static CmdMenu itemDivide = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Divide16.gif")));
-    private static CmdMenu itemTransformToFEM = new CmdMenu();
+    private static CmdMenu itemSetAttributes = new CmdMenu();
     private static CmdMenu itemMkCurve = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/AddCurve16.gif")));
 	private static CmdMenu itemMkRegion2 = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Lofting16.gif")));
 	private static CmdMenu itemMkRegion3 = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Trilinear16.gif")));
@@ -454,7 +454,9 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
         	
 		// Updates the DrawingArea
         DrawingArea da = ((MeshView)this.view).getDrawingArea();
-		da.setBackground(Color.black);
+        
+        da.setBackground(this.view.getViewState().bgcolor);
+        da.setGridColor(this.view.getViewState().gridColor);
         da.removeAllCommands();
         da.setWheelCommand(cmdZoomWheel);
         da.setMouseWheelDraggedCmd(new SetWheelMoveMouseB2Command(this));
@@ -498,10 +500,10 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 //	****************************************************************************
 
 	/** Gets the Geometric Model. */
-	public PrepModel getModel()
+	public MeshPrepModel getModel()
 	{
-		PrepModel mdl;
-        mdl = ((MeshPrepController)this.view.getController()).getModel();
+		MeshPrepModel mdl;
+        mdl = ((MeshPrepController)this.view.getController()).getMeshModel();
         return mdl;
 	}	
 	
@@ -547,7 +549,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	public ArrayList<JMenu> getMenuList()
 	{
 		ArrayList<JMenu> menus = new ArrayList<JMenu>();
-		if (this.getController().getMeshModel().getFemModel() == null)
+		if (this.getController().getMeshModel().hasAttributes() == false)
 		{
 			menus.add(getMenuEdit());
 			menus.add(getMenuView());
@@ -581,7 +583,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	public ArrayList<JToolBar> getNorthToolBarList()
 	{
 		ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
-		if (this.getController().getMeshModel().getFemModel() == null)
+		if (this.getController().getMeshModel().hasAttributes() == false)
 		{
 			tbs.add(getToolBarFile());
 			tbs.add(getToolBarSettings());
@@ -723,7 +725,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 		btnDivide.setToolTipText(bundle.getString("uiDivide"));
 		btnBreak.setToolTipText(bundle.getString("uiBreak"));
 		
-		itemTransformToFEM.setText(bundle.getString("uiMesh_TransfToFEM"));
+		itemSetAttributes.setText(bundle.getString("uiMesh_SetAttributes"));
 		
 		itemMkCurve.setText(bundle.getString("uiMesh_MkCurve")); 
 		itemMkRegion2.setText(bundle.getString("uiMesh_MkRegion2"));
@@ -834,7 +836,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 		btnSelectFace.setToolTipText(bundle.getString("cmdSelect_msg22"));
 		btnSelectClear.setToolTipText(bundle.getString("uiUnselectAll"));
 		
-		if (this.getController().getMeshModel().getFemModel() == null)
+		if (this.getController().getMeshModel().hasAttributes() == true)
 		{
 			itemSelAllVertex.setText(bundle.getString("uiSelectAllVertex"));
 			itemSelAllEdges.setText(bundle.getString("uiSelectAllEdges"));
@@ -1283,10 +1285,10 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
     	
   	    menuMesh.addSeparator();
   	     
-  	    menuMesh.add(itemTransformToFEM);
-		   	itemTransformToFEM.removeListeners();
-		   	itemTransformToFEM.setCommand(cmdTransformToFem);
-		   	itemTransformToFEM.addActionListener(this);  
+  	    menuMesh.add(itemSetAttributes);
+		   	itemSetAttributes.removeListeners();
+		   	itemSetAttributes.setCommand(cmdSetAttributes);
+		   	itemSetAttributes.addActionListener(this);  
 		   
 		menuMesh.addSeparator();		
 		

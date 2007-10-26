@@ -32,10 +32,10 @@ import javax.swing.event.ListSelectionListener;
 import javax.swing.table.DefaultTableModel;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.model.femModel.FemModel;
-import br.ufmg.dees.insane.model.femModel.load.LoadCase;
-import br.ufmg.dees.insane.model.femModel.load.LoadCombination;
-import br.ufmg.dees.insane.model.femModel.load.Loading;
+import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
+import br.ufmg.dees.insane.model.prep.mesh.load.MeshLoadCase;
+import br.ufmg.dees.insane.model.prep.mesh.load.MeshLoadCombination;
+import br.ufmg.dees.insane.model.prep.mesh.load.MeshLoading;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 import br.ufmg.dees.insane.util.scalarFunction.ConstantFunction;
 import br.ufmg.dees.insane.util.scalarFunction.HarmonicFunction;
@@ -64,9 +64,10 @@ public class ModelLoadingListDialog extends JDialog implements ActionListener {
     private Container container;
 	private NumberFormat nf;
     private ResourceBundle bundle;
-	private FemModel femModel;
+	private MeshPrepModel meshModel;
 	private int loadingIndex = 0;
 	private int combIndex = 0;
+	private int loadCaseIndex = 0;
     private JComboBox cmb_LoadType;
     private JTable tableLoadCase;
     private DTableModel loadCaseTabModel;
@@ -78,7 +79,7 @@ public class ModelLoadingListDialog extends JDialog implements ActionListener {
 	{
     	this.intFrame = parent;
     	this.frame = (InsaneInterface)intFrame.getOwner();
-    	this.femModel = intFrame.getController().getMeshModel().getFemModel();
+    	this.meshModel = intFrame.getController().getMeshModel();
     	this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
     	this.w = 400;
     	this.setTitle(bundle.getString("dlgLoading_msg0"));
@@ -237,7 +238,7 @@ public class ModelLoadingListDialog extends JDialog implements ActionListener {
         panel2b.add(btn_RemoveLoading);
         
         
-        if (femModel.getLoadingList().isEmpty())
+        if (meshModel.getLoadingList().isEmpty())
     	{ 
         	btn_RemoveLoading.setEnabled(false); 
         }
@@ -321,17 +322,14 @@ public class ModelLoadingListDialog extends JDialog implements ActionListener {
     	btn_ModifyComb = new JButton(bundle.getString("btnModify"));
         this.setDimensionComponent(btn_ModifyComb, dimCombButtons);
         btn_ModifyComb.addActionListener(this);
-        
-        JLabel space = new JLabel();
-        this.setDimensionComponent(space, new Dimension(10, 10));
-           
+             
         combPanel1b.add(btn_AddComb);
         combPanel1b.add(this.includeSpace());
         combPanel1b.add(btn_ModifyComb);
         combPanel1b.add(this.includeSpace());
         combPanel1b.add(btn_RemoveComb);
         
-        if (femModel.getLoadingList().isEmpty())
+        if (meshModel.getLoadingList().isEmpty())
     	{
         	btn_AddComb.setEnabled(false);
         	btn_RemoveComb.setEnabled(false);
@@ -342,7 +340,7 @@ public class ModelLoadingListDialog extends JDialog implements ActionListener {
         	btn_AddComb.setEnabled(true);
         }
         
-        if (femModel.getLoadCombinationsList().isEmpty())
+        if (meshModel.getLoadCombinationsList().isEmpty())
     	{ 
             btn_RemoveComb.setEnabled(false);
             btn_ModifyComb.setEnabled(false); 
@@ -447,7 +445,7 @@ public class ModelLoadingListDialog extends JDialog implements ActionListener {
     /** Updates the name of the loadings. */
     private String[] updateLoadingList()
     {    	    	
-    	ArrayList<Loading> loadingList = femModel.getLoadingList();
+    	ArrayList<MeshLoading> loadingList = meshModel.getLoadingList();
 
     	int nL = loadingList.size();
     	String[] loadsName = new String[nL];
@@ -465,7 +463,7 @@ public class ModelLoadingListDialog extends JDialog implements ActionListener {
     /** Updates the name of the combinations. */
     private String[] updateCombinationList()
     {    	    	
-    	ArrayList<LoadCombination> combList = femModel.getLoadCombinationsList();
+    	ArrayList<MeshLoadCombination> combList = meshModel.getLoadCombinationsList();
     	
     	int nc = combList.size();
     	String[] combNames = new String[nc];
@@ -483,15 +481,15 @@ public class ModelLoadingListDialog extends JDialog implements ActionListener {
     /** Updates the name of the load cases by combination. */
     private void updateLoadCaseTable()
     { 
-    	if (!femModel.getLoadCombinationsList().isEmpty())
+    	if (!meshModel.getLoadCombinationsList().isEmpty())
 	    {
-    		LoadCombination currentComb = femModel.getLoadCombinationsList().get(this.combIndex);
+    		MeshLoadCombination currentComb = meshModel.getLoadCombinationsList().get(this.combIndex);
 	    	int nlc = currentComb.getNumberOfLoadCases();
 	  		Object[][] cells = new Object[nlc][5];
 	    	
 	    	for (int i=0; i<nlc; i++)
 	    	{
-	    		LoadCase loadCase = currentComb.getLoadCasesList().get(i);
+	    		MeshLoadCase loadCase = currentComb.getLoadCasesList().get(i);
 
 		    	ScalarFunction sf = loadCase.getScalarFunction();
 		    	String sfName = bundle.getString("dlgLoading_msg25");
@@ -537,10 +535,10 @@ public class ModelLoadingListDialog extends JDialog implements ActionListener {
     	
     	if (!label.equalsIgnoreCase(bundle.getString("dlgLoading_msg5")))
     	{
-        	Loading newLoading = new Loading();
+    		MeshLoading newLoading = new MeshLoading();
 	    	newLoading.setLabel(label);
-	    	
-	    	femModel.getLoadingList().add(newLoading);
+
+	    	meshModel.getLoadingList().add(newLoading);
 	    	
 			loadingList.setListData(this.updateLoadingList());
 			loadingList.repaint();
@@ -566,7 +564,7 @@ public class ModelLoadingListDialog extends JDialog implements ActionListener {
     {
 		if(loadingList.getSelectedValues().length != 0)
 		{
-			String loadingLabel = femModel.getLoadingList().get(loadingIndex).getLabel();
+			String loadingLabel = meshModel.getLoadingList().get(loadingIndex).getLabel();
 			
 			int value;
 			value = JOptionPane.showConfirmDialog(this,
@@ -574,34 +572,34 @@ public class ModelLoadingListDialog extends JDialog implements ActionListener {
 				bundle.getString("dlgAlertMsg1"), JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
 			if (value == JOptionPane.YES_OPTION)
 			{
-				femModel.getLoadingList().remove(loadingIndex);
+				meshModel.getLoadingList().remove(loadingIndex);
 				intFrame.getController().getMeshModel().update();
 				loadingList.setListData(this.updateLoadingList());
 				loadingList.repaint();
 				loadingList.setSelectedIndex(0);
 				
-				ArrayList<LoadCombination> loadCombList = femModel.getLoadCombinationsList();
+				ArrayList<MeshLoadCombination> loadCombList = meshModel.getLoadCombinationsList();
 				if (!loadCombList.isEmpty())
 				{
 					for (int i=0; i<loadCombList.size(); i++)
 					{
 						combIndex = i;
-						LoadCombination loadComb = loadCombList.get(i);
-						LoadCase lc = loadComb.getLoadCase(loadingLabel);
+						MeshLoadCombination loadComb = loadCombList.get(i);
+						MeshLoadCase lc = loadComb.getLoadCase(loadingLabel);
 						loadComb.getLoadCasesList().remove(lc);
 						this.updateLoadCaseTable();
 					} 	
 				}
 			}
 			
-			if (femModel.getLoadingList().isEmpty())
+			if (meshModel.getLoadingList().isEmpty())
 			{
 				this.btn_RemoveLoading.setEnabled(false);
 				this.btn_AddComb.setEnabled(false);
 				this.btn_ModifyComb.setEnabled(false);
 				this.btn_RemoveComb.setEnabled(false);
 				
-				femModel.getLoadCombinationsList().clear();
+				meshModel.getLoadCombinationsList().clear();
 				
 				combinationList.setListData(this.updateCombinationList());
 				combinationList.repaint();
@@ -615,7 +613,7 @@ public class ModelLoadingListDialog extends JDialog implements ActionListener {
     /** Adds a new combination to a FEM Model*/
     private void addCombination()
     {
-    	ArrayList<LoadCombination> combList = femModel.getLoadCombinationsList();
+    	ArrayList<MeshLoadCombination> combList = meshModel.getLoadCombinationsList();
     	
     	ArrayList<String> labelList = new ArrayList<String>();
     	for (int i=0; i<combList.size(); i++)
@@ -623,7 +621,7 @@ public class ModelLoadingListDialog extends JDialog implements ActionListener {
     		labelList.add(combList.get(i).getLabel());
     	}
     		
-    	AddCombinationDialog dlg = new AddCombinationDialog(frame, femModel, labelList, null);
+    	AddCombinationDialog dlg = new AddCombinationDialog(frame, meshModel, labelList, null);
     	
 		if (dlg.getOptionButton() == 0)
 		{
@@ -645,7 +643,7 @@ public class ModelLoadingListDialog extends JDialog implements ActionListener {
     {
 		if(combinationList.getSelectedValues().length != 0)
 		{
-			String loadingLabel = femModel.getLoadCombinationsList().get(combIndex).getLabel();
+			String loadingLabel = meshModel.getLoadCombinationsList().get(combIndex).getLabel();
 			
 			int value;
 			value = JOptionPane.showConfirmDialog(this,
@@ -653,14 +651,14 @@ public class ModelLoadingListDialog extends JDialog implements ActionListener {
 				bundle.getString("dlgAlertMsg1"), JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
 			if (value == JOptionPane.YES_OPTION)
 			{
-				femModel.getLoadCombinationsList().remove(combIndex);
+				meshModel.getLoadCombinationsList().remove(combIndex);
 				combinationList.setListData(this.updateCombinationList());
 				combinationList.repaint();
 				combinationList.setSelectedIndex(0);
 				this.updateLoadCaseTable();
 			}
 			
-			if (femModel.getLoadCombinationsList().isEmpty())
+			if (meshModel.getLoadCombinationsList().isEmpty())
 			{
 				this.updateLoadCaseTable();
 				this.btn_ModifyComb.setEnabled(false);
@@ -674,7 +672,7 @@ public class ModelLoadingListDialog extends JDialog implements ActionListener {
     /** Modifies the selected combination.*/
     private void modifyCombination()
     {
-    	ArrayList<LoadCombination> combList = femModel.getLoadCombinationsList();
+    	ArrayList<MeshLoadCombination> combList = meshModel.getLoadCombinationsList();
     	
     	ArrayList<String> labelList = new ArrayList<String>();
     	for (int i=0; i<combList.size(); i++)
@@ -682,8 +680,8 @@ public class ModelLoadingListDialog extends JDialog implements ActionListener {
     		labelList.add(combList.get(i).getLabel());
     	}
     		
-    	LoadCombination currentComb = femModel.getLoadCombinationsList().get(combIndex);
-    	AddCombinationDialog dlg = new AddCombinationDialog(frame, femModel, labelList, currentComb);
+    	MeshLoadCombination currentComb = meshModel.getLoadCombinationsList().get(combIndex);
+    	AddCombinationDialog dlg = new AddCombinationDialog(frame, meshModel, labelList, currentComb);
     	
 		if (dlg.getOptionButton() == 0)
 		{
@@ -699,10 +697,11 @@ public class ModelLoadingListDialog extends JDialog implements ActionListener {
     /** Modifies the selected load case.*/
     private void modifyLoadCase()
     {	
-    	if (this.tableLoadCase.getRowCount() >= 1)
+    	loadCaseIndex = tableLoadCase.getSelectedRow();
+    	if (loadCaseIndex >= 0)
     	{
-	    	LoadCombination currentComb = femModel.getLoadCombinationsList().get(combIndex);
-	    	LoadCase currentLoadCase    = currentComb.getLoadCasesList().get(tableLoadCase.getSelectedRow());
+    		MeshLoadCombination currentComb = meshModel.getLoadCombinationsList().get(combIndex);
+    		MeshLoadCase currentLoadCase    = currentComb.getLoadCasesList().get(loadCaseIndex);
 	    	ModifyLoadCaseDialog dlg = new ModifyLoadCaseDialog(this, frame, currentComb, currentLoadCase);
 	    	
 			if (dlg.getOptionButton() == 0)

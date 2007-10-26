@@ -31,10 +31,22 @@
     </dependency>
     <dependency>
       <groupId>br.ufmg.dees.insane</groupId>
-      <artifactId>model.femModel</artifactId>
+      <artifactId>materialMedia</artifactId>
       <version>1.0-SNAPSHOT</version>
       <type>jar</type>
-    </dependency>    
+    </dependency>
+    <dependency>
+      <groupId>br.ufmg.dees.insane</groupId>
+      <artifactId>analysisModel</artifactId>
+      <version>1.0-SNAPSHOT</version>
+      <type>jar</type>
+    </dependency>
+    <dependency>
+      <groupId>br.ufmg.dees.insane</groupId>
+      <artifactId>continuousPointModel</artifactId>
+      <version>1.0-SNAPSHOT</version>
+      <type>jar</type>
+    </dependency> 
   </dependencies>
   
   <!-- More Project Information -->

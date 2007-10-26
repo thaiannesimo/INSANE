@@ -12,9 +12,9 @@ import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.NodalLoadDraw;
-import br.ufmg.dees.insane.model.femModel.FemModel;
-import br.ufmg.dees.insane.model.femModel.load.Loading;
-import br.ufmg.dees.insane.model.femModel.node.Node;
+import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
+import br.ufmg.dees.insane.model.prep.mesh.load.MeshLoading;
+import br.ufmg.dees.insane.model.prep.mesh.node.MeshNode;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 
@@ -30,7 +30,7 @@ import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 public class NodalLoadsComposer implements Composable{
 	
 	private IView view;
-	private FemModel femModel;
+	private MeshPrepModel meshPrepModel;
 	private ArrayList<Draw> nodalLoadsDrawList;
 	private boolean isOn = true;
 	public static final String NODELOADS_COMPOSER = "NODELOADS_COMPOSER";
@@ -43,10 +43,10 @@ public class NodalLoadsComposer implements Composable{
 //	****************************************************************************
 	
 	/** This constructor receives the view and the meshModel. */ 
-	public NodalLoadsComposer(IView view, FemModel mdl)
+	public NodalLoadsComposer(IView view, MeshPrepModel mdl)
 	{
 		this.view = view;
-		this.femModel = mdl;
+		this.meshPrepModel = mdl;
 	}
 	
 //	****************************************************************************
@@ -58,17 +58,17 @@ public class NodalLoadsComposer implements Composable{
 	{
 		nodalLoadsDrawList = new ArrayList<Draw>(); 
 		
-		ArrayList<Loading> loadingList = femModel.getLoadingList();
+		ArrayList<MeshLoading> loadingList = meshPrepModel.getLoadingList();
 		
-        ListIterator<Node> itr_node = femModel.getNodesList().listIterator();
+        ListIterator<MeshNode> itr_node = meshPrepModel.getNodesList().listIterator();
 		while(itr_node.hasNext())
 		{
-			Node node = itr_node.next();
+			MeshNode node = itr_node.next();
 			
 			int nl = loadingList.size();
 			for(int i=0; i<nl; i++)
 			{
-				Loading currentLoading = loadingList.get(i);
+				MeshLoading currentLoading = loadingList.get(i);
 				DoublePointValues dpv = (DoublePointValues)currentLoading.getNodalValues(node);
 				
 				if( dpv != null)

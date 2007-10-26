@@ -41,8 +41,8 @@ import br.ufmg.dees.insane.commons.command.PreviewLineCommand;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.draw.Draw;
-import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
+import br.ufmg.dees.insane.model.prep.mesh.element.MeshElement;
 import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
@@ -80,7 +80,7 @@ public class SelectByLineCommand implements Command {
     	this.controller = (MeshPrepController)this.intFrame.getView().getController();
     	this.selection = this.controller.getSelection();
     	
-		if (intFrame.getController().getMeshModel().getFemModel() == null)
+		if (intFrame.getController().getMeshModel().getElementsList().isEmpty())
 		{
 	    	this.linesDrawList = this.controller.getLinesDraw();
 	    	this.quadDrawList  = this.controller.getQuadsDraw();
@@ -169,7 +169,7 @@ public class SelectByLineCommand implements Command {
     {
     	int index;
     	
-    	if (controller.getMeshModel().getFemModel() == null)
+    	if (controller.getMeshModel().getElementsList().isEmpty())
     	{
     		Edge edge = (Edge)draw.getRepresents();
     		Point p1 = InquiryView.getPointTransformed(intFrame.getView(), edge.getVStart().getCoords());
@@ -178,7 +178,7 @@ public class SelectByLineCommand implements Command {
     	}
     	else
     	{
-    		Element elem = (Element)draw.getRepresents();
+    		MeshElement elem = (MeshElement)draw.getRepresents();
     		Point p1 = InquiryView.getPointTransformed(intFrame.getView(), elem.getNode(0).getPoint());
     		Point p2 = InquiryView.getPointTransformed(intFrame.getView(), elem.getNode(1).getPoint());
     		ln2d = new Line2D.Double(da.getWorldPoint(p1), da.getWorldPoint(p2));

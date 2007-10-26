@@ -25,6 +25,7 @@ import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.ui.rich.prep.view.dialog.ShowImageDialog;
 
 /** 
  * This class represents a dialog to input grid dimensions.

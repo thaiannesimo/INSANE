@@ -25,9 +25,9 @@ import javax.swing.JTable;
 import javax.swing.table.AbstractTableModel;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.model.femModel.FemModel;
-import br.ufmg.dees.insane.model.femModel.load.Loading;
-import br.ufmg.dees.insane.model.femModel.node.Node;
+import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
+import br.ufmg.dees.insane.model.prep.mesh.load.MeshLoading;
+import br.ufmg.dees.insane.model.prep.mesh.node.MeshNode;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 
@@ -43,7 +43,7 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
     public static final int CANCEL_OPTION = 1;
     private int option_Button = CANCEL_OPTION;
     private JButton btn_Cancel;
-    private JButton btn_Apply;
+    private JButton btn_Apply, btn_Remove;
 
     public double Fx, Fy, Fz, Mx, My, Mz;
 
@@ -52,26 +52,29 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
     private Container container;
 	private NumberFormat nf;
     private ResourceBundle bundle;
-	private FemModel femModel;
-	private Node firstNode;
-	private ArrayList<Node> nodeList;
+	private MeshPrepModel meshModel;
+	private MeshNode firstNode;
+	private ArrayList<MeshNode> nodeList;
 	private String AnalysisType;
 	
     private JTable tableNodalLoads;
     private ATableModel nodalLoadsTabModel;
     private String[] columnName;
+    
+    private JDialog thisDlg;
 		
 
 //	****************************************************************************  	
     
-    public NodalLoadsDialog(InternalInterfaceMesh parent, ArrayList<Node> nodelist)
+    public NodalLoadsDialog(InternalInterfaceMesh parent, ArrayList<MeshNode> nodelist)
 	{
     	this.intFrame = parent;
     	this.nodeList = nodelist;
     	this.firstNode = nodelist.get(0);
-    	this.femModel = intFrame.getController().getMeshModel().getFemModel();
-    	this.AnalysisType = femModel.getGlobalAnalysisModel().getLabel();	
+    	this.meshModel = intFrame.getController().getMeshModel();
+    	this.AnalysisType = meshModel.getGlobalAnalysisModel().getLabel();	
     	this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
+    	thisDlg = this;
     	this. w = 635;
     	init();
     	this.setDimensionComponent(this, new Dimension(w,280));
@@ -79,7 +82,6 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
     	this.setResizable(false);
         this.setModal(true);
         this.validate();
-        this.setAlwaysOnTop(true);
         this.setVisible(true);
 	}
     
@@ -154,7 +156,7 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
     	nodalLoadsPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 10));
   		this.setDimensionComponent(nodalLoadsPanel, dimLoadsPanel);
   		
-  		int nl = femModel.getLoadingList().size();
+  		int nl = meshModel.getLoadingList().size();
   		Object[][] cells = new Object[nl][8];
   		columnName = new String[8];
   		columnName[0] = "N";
@@ -192,27 +194,38 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
     
     private JPanel getPanelButtons()
     {
-    	Dimension dimButtons = new Dimension(85,25);
+    	Dimension dimButtons = new Dimension(100,25);
     	
         JPanel panelButtons = new JPanel();
 	    this.setDimensionComponent(panelButtons, new Dimension(w, 35));
-        panelButtons.setLayout(new FlowLayout(FlowLayout.CENTER, 15, 3));
+        panelButtons.setLayout(new FlowLayout(FlowLayout.CENTER, 20, 3));
     	
     	btn_Apply = new JButton(bundle.getString("btnApply"));
         this.setDimensionComponent(btn_Apply, dimButtons);
         btn_Apply.addActionListener(this);
         getRootPane().setDefaultButton(btn_Apply);
         
-		ArrayList<Loading> loadingList = femModel.getLoadingList();
+    	btn_Remove = new JButton(bundle.getString("btnRemove..."));
+        this.setDimensionComponent(btn_Remove, dimButtons);
+        btn_Remove.addActionListener(this);
+
+		ArrayList<MeshLoading> loadingList = meshModel.getLoadingList();
 		if (loadingList.isEmpty())
-			{ btn_Apply.setEnabled(false); }
+		{ 
+			btn_Apply.setEnabled(false);
+			btn_Remove.setEnabled(false);
+		}
 		else
-			{ btn_Apply.setEnabled(true); }
+		{ 
+			btn_Apply.setEnabled(true); 
+			btn_Remove.setEnabled(true);
+		}
         
         btn_Cancel = new JButton(bundle.getString("btnCancel"));
         this.setDimensionComponent(btn_Cancel, dimButtons);
         btn_Cancel.addActionListener(this);
 
+        panelButtons.add(btn_Remove);
         panelButtons.add(btn_Apply);
         panelButtons.add(btn_Cancel);
         
@@ -249,6 +262,7 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
     		this.option_Button = OK_OPTION;
     		this.setVisible(false);
     	}
+    	else if (e.getSource() == btn_Remove) { clearLoads(); }
     	else
     	{
     		this.option_Button = CANCEL_OPTION;
@@ -259,15 +273,39 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
     
 //  ****************************************************************************
     
+    /** Removes the loads of each loading. */
+    private void clearLoads()
+    {
+		int value;
+		value = JOptionPane.showConfirmDialog(this,
+			bundle.getString("dlgNodalLoads_msg3"),
+			bundle.getString("dlgNodalLoads_msg0"), JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+		if (value == JOptionPane.YES_OPTION)
+			{
+			ArrayList<MeshLoading> loadingList = meshModel.getLoadingList();
+			
+			int nl = loadingList.size();
+			for(int i=0; i<nl; i++)
+			{
+				for(int j=2; j<8; j++)
+				{
+					tableNodalLoads.setValueAt(0.0, i, j);
+				}
+			}
+		}
+    }    
+    
+//  ****************************************************************************
+    
     /** Applies the loads to each loading. */
     private void applyLoads()
     {
-		ArrayList<Loading> loadingList = femModel.getLoadingList();
+		ArrayList<MeshLoading> loadingList = meshModel.getLoadingList();
 		
 		int nl = loadingList.size();
 		for(int i=0; i<nl; i++)
 		{
-			Loading currentLoading = loadingList.get(i);
+			MeshLoading currentLoading = loadingList.get(i);
 			
 			DoublePointValues dpv = new DoublePointValues();
 			
@@ -279,7 +317,7 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
 			
 			for (int k=0; k<nodeList.size(); k++)
 			{
-				Node no = nodeList.get(k);
+				MeshNode no = nodeList.get(k);
 				currentLoading.setNodalValues(no, dpv);
 			}
 		}
@@ -290,7 +328,7 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
     /** Updates the fields of this dialog. */
     private void updateFields()
     {
-    	ArrayList<Loading> loadingList = femModel.getLoadingList();
+    	ArrayList<MeshLoading> loadingList = meshModel.getLoadingList();
     	
     	if (!loadingList.isEmpty())
     	{
@@ -298,7 +336,7 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
 
     		for (int i=0; i<nl; i++)
     		{
-    			Loading currentLoading = loadingList.get(i);
+    			MeshLoading currentLoading = loadingList.get(i);
     			DoublePointValues dpv = (DoublePointValues)currentLoading.getNodalValues(firstNode);
 
     			tableNodalLoads.setValueAt(i+1, i, 0);
@@ -424,7 +462,7 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
         		{
         			Toolkit.getDefaultToolkit().beep();
         			String msg = bundle.getString("dlgMaterial_msg11");
-        			JOptionPane.showMessageDialog(null, msg,
+        			JOptionPane.showMessageDialog(thisDlg, msg,
         				bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
         		}
      		}

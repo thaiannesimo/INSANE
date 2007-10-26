@@ -185,7 +185,6 @@ public class CrossSectionNameDialog extends JDialog implements ActionListener{
     		}// end for
     	}
     	return this.existName;
-
     }
     
 //  ****************************************************************************    

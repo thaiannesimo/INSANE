@@ -40,8 +40,8 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 
 import br.ufmg.dees.insane.commons.dialogs.SimpleDialog;
-import br.ufmg.dees.insane.model.femModel.FemModel;
-import br.ufmg.dees.insane.model.femModel.node.Node;
+import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
+import br.ufmg.dees.insane.model.prep.mesh.node.MeshNode;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 import br.ufmg.dees.insane.util.pointValues.BooleanPointValues;
 
@@ -82,16 +82,16 @@ public class NodeRestraintsDialog extends SimpleDialog {
 	private JLabel figuraRrx;
 	private JLabel figuraRry;
 	private JLabel figuraRrz;
-	private FemModel femModel;
-	private Node firstNode;
+	private MeshPrepModel meshModel;
+	private MeshNode firstNode;
 	
 //*****************************************************************************
 	
-	public NodeRestraintsDialog(InternalInterfaceMesh parent, Node no) 
+	public NodeRestraintsDialog(InternalInterfaceMesh parent, MeshNode no) 
 	{
 		intFrame = parent;
-		femModel = intFrame.getController().getMeshModel().getFemModel();
-		gAnlType = femModel.getGlobalAnalysisModel().getLabel();
+		meshModel = intFrame.getController().getMeshModel();
+		gAnlType = meshModel.getGlobalAnalysisModel().getLabel();
 		firstNode = no;
 		
 		setUpFormat();
@@ -252,7 +252,7 @@ public class NodeRestraintsDialog extends SimpleDialog {
 	{
 		if (this.intFrame.getController().getSelection().size() == 1 )
 		{
-			BooleanPointValues bpv = (BooleanPointValues)firstNode.getNodeValues(Node.RESTRAINTS);			
+			BooleanPointValues bpv = (BooleanPointValues)firstNode.getNodeValues(MeshNode.RESTRAINTS);			
 			restraintRdx.setSelected(bpv.getBooleanPointValue(0));
 			restraintRdy.setSelected(bpv.getBooleanPointValue(1));
 			restraintRdz.setSelected(bpv.getBooleanPointValue(2));

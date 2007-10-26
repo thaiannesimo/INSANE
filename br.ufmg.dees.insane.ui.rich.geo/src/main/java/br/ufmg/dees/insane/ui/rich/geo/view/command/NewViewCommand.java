@@ -30,7 +30,7 @@ import java.util.ResourceBundle;
 import br.ufmg.dees.insane.commons.command.CascadeViewCommand;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.TileViewCommand;
-import br.ufmg.dees.insane.model.prep.GeoPrepModel;
+import br.ufmg.dees.insane.model.prep.geo.GeoPrepModel;
 import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
 
 /** This class makes a new view to the current model.

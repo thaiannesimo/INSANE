@@ -32,14 +32,14 @@ import java.util.ListIterator;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.model.femModel.FemModel;
-import br.ufmg.dees.insane.model.femModel.element.Element;
-import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
+import br.ufmg.dees.insane.model.prep.mesh.element.MeshElement;
+import br.ufmg.dees.insane.model.prep.mesh.node.MeshNode;
 import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
@@ -59,7 +59,7 @@ public class ShowOnlyCommand implements Command {
     private HalfEdgeDataStructure dataStructure;
     private ArrayList<Object> selected;
     private LinkedList<HalfEdge> halfEdgesList;
-    private ArrayList<Node> nodeList;
+    private ArrayList<MeshNode> nodeList;
     private ArrayList<Vertex> vertexList;
     private ArrayList<Edge> edgeList;
     
@@ -79,7 +79,7 @@ public class ShowOnlyCommand implements Command {
         selected = new ArrayList<Object>();
         halfEdgesList = new LinkedList<HalfEdge>();
         vertexList = new ArrayList<Vertex>();
-        nodeList = new ArrayList<Node>();
+        nodeList = new ArrayList<MeshNode>();
         edgeList = new ArrayList<Edge>();
     	
     	this.frame = (InsaneInterface)intFrame.getOwner();
@@ -114,13 +114,13 @@ public class ShowOnlyCommand implements Command {
         			this.vertexFilter((Edge)obj);
         		}
         		
-        		if (obj instanceof Element)
+        		if (obj instanceof MeshElement)
         		{
         			((PrepViewState)this.intFrame.getView().getViewState()).getEdgeVisualizable().getInvisibleList().remove(obj);
-        			this.nodeFilter((Element)obj);
+        			this.nodeFilter((MeshElement)obj);
         		}
         		
-        		if ((obj instanceof Vertex) || (obj instanceof Node))
+        		if ((obj instanceof Vertex) || (obj instanceof MeshNode))
         		{
         			((PrepViewState)this.intFrame.getView().getViewState()).getVertexVisualizable().getInvisibleList().remove(obj);
         		}
@@ -136,7 +136,7 @@ public class ShowOnlyCommand implements Command {
         	
         	for (int k=0; k<nodeList.size(); k++)
         	{
-        		Node no = nodeList.get(k);
+        		MeshNode no = nodeList.get(k);
         	    ((PrepViewState)this.intFrame.getView().getViewState()).getVertexVisualizable().getInvisibleList().remove(no);
         	}
         	
@@ -192,9 +192,9 @@ public class ShowOnlyCommand implements Command {
 //  ****************************************************************************    
     
     /** Stores the node of the selected element in a list. */
-    private void nodeFilter(Element elem)
+    private void nodeFilter(MeshElement elem)
     {
-    	Node n0, n1;
+    	MeshNode n0, n1;
 
 		n0 = elem.getIncidence().get(0).getNode();
 		if (!nodeList.contains(n0)) { nodeList.add(n0); }
@@ -207,20 +207,20 @@ public class ShowOnlyCommand implements Command {
 		
     private void turnAllInvisible()
     {
-    	FemModel femModel = controller.getMeshModel().getFemModel();
+    	MeshPrepModel meshModel = controller.getMeshModel();
     	
     	// Turn all faces invisible
-		if (femModel == null)
-		{ 
-			ListIterator<Face> itrf = dataStructure.getPlanarSubdivision().getFaceList().listIterator(); 
-			while (itrf.hasNext())
-			{
-				((PrepViewState)this.intFrame.getView().getViewState()).getFaceVisualizable().getInvisibleList().add(itrf.next());
-			}
-		}
+//		if (meshModel == null)
+//		{ 
+//			ListIterator<Face> itrf = dataStructure.getPlanarSubdivision().getFaceList().listIterator(); 
+//			while (itrf.hasNext())
+//			{
+//				((PrepViewState)this.intFrame.getView().getViewState()).getFaceVisualizable().getInvisibleList().add(itrf.next());
+//			}
+//		}
 		
 		// Turn all edges or elements  invisible
-		if (femModel == null)
+		if (meshModel.getElementsList().isEmpty())
 		{ 
 			ListIterator<Edge> itre = dataStructure.getPlanarSubdivision().getEdgeList().listIterator(); 
 			while (itre.hasNext())
@@ -230,7 +230,7 @@ public class ShowOnlyCommand implements Command {
 		}
 		else
 		{ 
-			ListIterator<Element> itre = femModel.getElementsList().listIterator();
+			ListIterator<MeshElement> itre = meshModel.getElementsList().listIterator();
 			while (itre.hasNext())
 			{
 				((PrepViewState)this.intFrame.getView().getViewState()).getEdgeVisualizable().getInvisibleList().add(itre.next());
@@ -239,7 +239,7 @@ public class ShowOnlyCommand implements Command {
 
     	
 		// Turn all vertex or nodes invisible
-		if (femModel == null)
+		if (meshModel.getNodesList().isEmpty())
 		{ 
 			ListIterator<Vertex> itrv = dataStructure.getPlanarSubdivision().getVertexList().listIterator(); 
 			while (itrv.hasNext())
@@ -249,7 +249,7 @@ public class ShowOnlyCommand implements Command {
 		}
 		else
 		{ 
-			ListIterator<Node> itrn = femModel.getNodesList().listIterator();
+			ListIterator<MeshNode> itrn = meshModel.getNodesList().listIterator();
 			while (itrn.hasNext())
 			{
 				((PrepViewState)this.intFrame.getView().getViewState()).getVertexVisualizable().getInvisibleList().add(itrn.next());

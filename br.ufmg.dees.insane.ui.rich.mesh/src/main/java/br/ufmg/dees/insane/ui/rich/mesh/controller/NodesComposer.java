@@ -15,8 +15,8 @@ import br.ufmg.dees.insane.commons.visualizable.VertexVisualizable;
 import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.MarkDraw;
 import br.ufmg.dees.insane.draw.StringDraw;
-import br.ufmg.dees.insane.model.femModel.FemModel;
-import br.ufmg.dees.insane.model.femModel.node.Node;
+import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
+import br.ufmg.dees.insane.model.prep.mesh.node.MeshNode;
 import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 import br.ufmg.dees.insane.util.IPoint3d;
@@ -33,7 +33,7 @@ import br.ufmg.dees.insane.util.IPoint3d;
 public class NodesComposer implements Composable{
 	
 	private IView view;
-	private FemModel femModel;
+	private MeshPrepModel meshPrepModel;
 	private ArrayList<Draw> pointsDrawList;
 	private boolean isOn = true;
 	private VertexVisualizable vertexViewState;
@@ -46,11 +46,11 @@ public class NodesComposer implements Composable{
 	
 //	****************************************************************************
 	
-	/** This constructor receives the view and the femModel. */ 
-	public NodesComposer(IView view, FemModel mdl)
+	/** This constructor receives the view and the MeshPrepModel. */ 
+	public NodesComposer(IView view, MeshPrepModel mdl)
 	{
 		this.view = view;
-		this.femModel = mdl;
+		this.meshPrepModel = mdl;
         this.vertexViewState = ((PrepViewState)view.getViewState()).getVertexVisualizable();
 	}
 	
@@ -63,10 +63,10 @@ public class NodesComposer implements Composable{
 	{
 		pointsDrawList = new ArrayList<Draw>(); 
 		
-		ListIterator<Node> itr_node = femModel.getNodesList().listIterator();
+		ListIterator<MeshNode> itr_node = meshPrepModel.getNodesList().listIterator();
 		while (itr_node.hasNext())
 		{
-			Node node = itr_node.next();
+			MeshNode node = itr_node.next();
 			if(!this.vertexViewState.getInvisibleList().contains(node))
 			{
 				Point p = InquiryView.getPointTransformed(this.view,node.getPoint());
@@ -95,7 +95,7 @@ public class NodesComposer implements Composable{
 		while(pts.hasNext())
 		{
 			MarkDraw mark = (MarkDraw)pts.next();
-			Node no = (Node)mark.getRepresents();
+			MeshNode no = (MeshNode)mark.getRepresents();
 
 			if (this.vertexViewState.isLabelOn())
 			{

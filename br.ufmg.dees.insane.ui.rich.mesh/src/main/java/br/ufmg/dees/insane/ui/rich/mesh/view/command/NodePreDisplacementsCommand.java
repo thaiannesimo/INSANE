@@ -34,7 +34,7 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.dialogs.SimpleDialog;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.model.femModel.node.Node;
+import br.ufmg.dees.insane.model.prep.mesh.node.MeshNode;
 import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.NodePreDisplacementsDialog;
@@ -73,16 +73,16 @@ public class NodePreDisplacementsCommand implements Command, Cloneable {
 		this.controller = (MeshPrepController)this.intFrame.getController();
 		this.selected = controller.getSelection();
 		
-		ArrayList<Node> nodeList = new ArrayList<Node>();
+		ArrayList<MeshNode> nodeList = new ArrayList<MeshNode>();
 		if (!selected.isEmpty())
 		{
 			for (int i=0; i<selected.size(); i++)
 			{
 				Object obj = selected.get(i);
-				if (obj instanceof Node)
+				if (obj instanceof MeshNode)
 				{ 
-					Node node = (Node)obj;
-					if (node.getNodeValues(Node.PRE_STATE_VARIABLE) == null)
+					MeshNode node = (MeshNode)obj;
+					if (node.getNodeValues(MeshNode.PRE_STATE_VARIABLE) == null)
 						{ this.initNodeValues(node); }
 					nodeList.add(node); 
 				}
@@ -100,7 +100,7 @@ public class NodePreDisplacementsCommand implements Command, Cloneable {
 			{
 				for (int i=0; i<nodeList.size(); i++)
 				{
-					Node node = nodeList.get(i);
+					MeshNode node = nodeList.get(i);
 
 					DoublePointValues dpv = new DoublePointValues();
 					dpv.addPointValue(dlg.Dx);
@@ -109,7 +109,7 @@ public class NodePreDisplacementsCommand implements Command, Cloneable {
 					dpv.addPointValue(dlg.Rx);
 					dpv.addPointValue(dlg.Ry);
 					dpv.addPointValue(dlg.Rz);
-					node.setNodeValues(Node.PRE_STATE_VARIABLE, dpv);
+					node.setNodeValues(MeshNode.PRE_STATE_VARIABLE, dpv);
 
 				}// for
 				controller.getMeshModel().update();
@@ -136,13 +136,13 @@ public class NodePreDisplacementsCommand implements Command, Cloneable {
 //  ****************************************************************************
 	
 	/** Initializing the NodeValues at the Key "PRE_STATE_VARIABLE" */
-	private void initNodeValues(Node node)
+	private void initNodeValues(MeshNode node)
 	{
 		DoublePointValues preStateVar = new DoublePointValues();
 		
 		for(int i=0; i<6; i++) { preStateVar.addPointValue(0.0); }
 		
-		node.setNodeValues(Node.PRE_STATE_VARIABLE, preStateVar);
+		node.setNodeValues(MeshNode.PRE_STATE_VARIABLE, preStateVar);
 	}		
 	
 //*****************************************************************************

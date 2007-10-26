@@ -47,8 +47,8 @@ import br.ufmg.dees.insane.commons.view.CmdMenu;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
-import br.ufmg.dees.insane.model.prep.GeoPrepModel;
 import br.ufmg.dees.insane.model.prep.PrepModel;
+import br.ufmg.dees.insane.model.prep.geo.GeoPrepModel;
 import br.ufmg.dees.insane.ui.rich.geo.controller.GeoPrepController;
 import br.ufmg.dees.insane.ui.rich.geo.view.command.AxisSettingsCommand;
 import br.ufmg.dees.insane.ui.rich.geo.view.command.BreakAtCommand;
@@ -59,6 +59,7 @@ import br.ufmg.dees.insane.ui.rich.geo.view.command.ColorsSettingsCommand;
 import br.ufmg.dees.insane.ui.rich.geo.view.command.DeleteCommand;
 import br.ufmg.dees.insane.ui.rich.geo.view.command.DivideEdgesCommand;
 import br.ufmg.dees.insane.ui.rich.geo.view.command.DrawArcCommand;
+import br.ufmg.dees.insane.ui.rich.geo.view.command.DrawBeamCommand;
 import br.ufmg.dees.insane.ui.rich.geo.view.command.DrawCircleCommand;
 import br.ufmg.dees.insane.ui.rich.geo.view.command.DrawCubicCurveCommand;
 import br.ufmg.dees.insane.ui.rich.geo.view.command.DrawFaceCirCommand;
@@ -205,6 +206,7 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
     private Command cmdRegion = new DrawRegionCommand(this);
     private Command cmdFace = new DrawFaceCommand(this);
     private Command cmdFaceCir = new DrawFaceCirCommand(this);
+    private Command cmdDrawBeam = new DrawBeamCommand(this);
     private Command cmdDrawFrame = new DrawFrameCommand(this);
     private Command cmdDrawGrid = new DrawGridCommand(this);
     private Command cmdDrawRectangle = new DrawRectangleCommand(this);
@@ -314,6 +316,7 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 	private static CmdMenu itemCubic      = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Cubic16.gif")));
 	private static CmdMenu itemDrawCircle = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Circle.gif")));
 	private static CmdMenu itemDrawArc    = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ArcCSE.gif")));
+	private static CmdMenu itemDrawBeam   = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/VigaCont16.gif")));
 	private static CmdMenu itemDrawFrame  = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Frame.gif")));
 	private static CmdMenu itemDrawGrid  = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Grid16.gif")));
 	
@@ -419,7 +422,8 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
     private static CmdButton btnRectangle  = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Rectangle.gif")));
     private static CmdButton btnRegion     = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MakeFace.gif")));
     private static CmdButton btnFrame      = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Frame.gif")));
-    private static CmdButton btnGrid     = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Grid16.gif")));
+    private static CmdButton btnBeam       = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/VigaCont16.gif")));
+    private static CmdButton btnGrid       = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Grid16.gif")));
     private static CmdButton btnQuadCurve  = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Quad16.gif")));
     private static CmdButton btnCubicCurve = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Cubic16.gif")));
     private static CmdButton btnCircle     = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Circle.gif")));
@@ -879,8 +883,10 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 		itemDrawArc.setText(bundle.getString("uiArc"));
 		btnArc.setToolTipText(bundle.getString("uiArc"));
 		
+		itemDrawBeam.setText(bundle.getString("uiBeam"));
 		itemDrawFrame.setText(bundle.getString("uiFrame"));
 		itemDrawGrid.setText(bundle.getString("uiGrid"));
+		btnBeam.setToolTipText(bundle.getString("uiBeam"));
 		btnFrame.setToolTipText(bundle.getString("uiFrame"));
 		btnGrid.setToolTipText(bundle.getString("uiGrid"));
 		lbl_zCoord.setText(bundle.getString("uiZPlane"));
@@ -1465,6 +1471,12 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
   	        
   	    menuDraw.addSeparator();
   	    
+	  	menuDraw.add(itemDrawBeam);
+	  	itemDrawBeam.removeListeners();
+	  	itemDrawBeam.setCommand(cmdDrawBeam);
+	  	itemDrawBeam.setEnabled(true);
+	  	itemDrawBeam.addActionListener(this);   	    
+  	    
   	  	menuDraw.add(itemDrawFrame);
   	  		itemDrawFrame.removeListeners();
   	  		itemDrawFrame.setCommand(cmdDrawFrame);
@@ -1978,11 +1990,17 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 			btnFace.setCommand(cmdFace);
 			btnFace.addActionListener(this);
 			
+		drawToolBar.add(btnBeam);
+			setDimensionButtons(btnBeam);
+			btnBeam.removeListeners();
+			btnBeam.setCommand(cmdDrawBeam);
+			btnBeam.addActionListener(this); 			
+			
 		drawToolBar.add(btnFrame);
 			setDimensionButtons(btnFrame);
 		    btnFrame.removeListeners();
     		btnFrame.setCommand(cmdDrawFrame);
-    		btnFrame.addActionListener(this);  
+    		btnFrame.addActionListener(this);
     		
     	drawToolBar.add(btnGrid);
 			setDimensionButtons(btnGrid);

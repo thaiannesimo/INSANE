@@ -32,6 +32,9 @@ package br.ufmg.dees.insane.model.prep;
 import java.io.Serializable;
 import java.util.ArrayList;
 
+import br.ufmg.dees.insane.model.prep.geo.GeoPrepModel;
+import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
+
 
 
 /**

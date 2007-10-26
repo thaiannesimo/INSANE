@@ -51,7 +51,6 @@ import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.LineDraw;
 import br.ufmg.dees.insane.draw.MarkDraw;
 import br.ufmg.dees.insane.draw.QuadCurveDraw;
-import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.geo.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
@@ -62,8 +61,8 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerKF;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerKVFS;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.model.prep.MeshPrepModel;
 import br.ufmg.dees.insane.model.prep.PrepModel;
+import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
 import br.ufmg.dees.insane.ui.rich.mesh.view.MeshView;
 import br.ufmg.dees.insane.ui.rich.prep.controller.EdgesComposer;
 import br.ufmg.dees.insane.ui.rich.prep.controller.FacesComposer;
@@ -76,7 +75,7 @@ import br.ufmg.dees.insane.util.IPoint3d;
  * The geometric controller for the  model.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since february 2007
- * @version 06/10/2007
+ * @version 22/10/2007
  */
 
 public class MeshPrepController extends Controller {
@@ -107,23 +106,22 @@ public class MeshPrepController extends Controller {
     {
     	this.clearComposers();
     	
-	 	if (meshModel.getFemModel() != null)
+	 	if (meshModel.hasAttributes() == true)
 		{ 
-	 		FemModel femModel = meshModel.getFemModel();
 
-			ElementsComposer elementsComposer = new ElementsComposer(this.view,femModel);
+			ElementsComposer elementsComposer = new ElementsComposer(this.view,meshModel);
 			elementsComposer.setIsOn(true);
 			this.addComposer(elementsComposer);
 			
-			NodesComposer nodesComposer = new NodesComposer(this.view,femModel);
+			NodesComposer nodesComposer = new NodesComposer(this.view,meshModel);
 			nodesComposer.setIsOn(true);
 			this.addComposer(nodesComposer);
 			
-			RestraintsComposer restraintsComposer = new RestraintsComposer(this.view,femModel);
+			RestraintsComposer restraintsComposer = new RestraintsComposer(this.view,meshModel);
 			restraintsComposer.setIsOn(true);
 			this.addComposer(restraintsComposer);
 			
-			NodalLoadsComposer nodalLoadsComposer = new NodalLoadsComposer(this.view,femModel);
+			NodalLoadsComposer nodalLoadsComposer = new NodalLoadsComposer(this.view,meshModel);
 			nodalLoadsComposer.setIsOn(true);
 			this.addComposer(nodalLoadsComposer);
 	 	}
@@ -158,14 +156,6 @@ public class MeshPrepController extends Controller {
     
     /** Returns the MeshModel. */
     public MeshPrepModel getMeshModel()
-    {
-        return this.meshModel;	
-    }   
-    
-//  ****************************************************************************
-    
-    /** Returns the MeshModel. */
-    public PrepModel getModel()
     {
         return this.meshModel;	
     }     
@@ -723,7 +713,7 @@ public class MeshPrepController extends Controller {
     /** Return the pointsDrawList. */
     public ArrayList<Draw> getPointsDraw()
     {
-	 	if (meshModel.getFemModel() == null)
+	 	if (meshModel.getNodesList().isEmpty())
 		{ 
 	    	VertexComposer composer = (VertexComposer)this.getComposer(VertexComposer.VERTEX_COMPOSER);
 	        return composer.getPointsDrawList();
@@ -740,7 +730,7 @@ public class MeshPrepController extends Controller {
     /** Return the linesDrawList. */
     public ArrayList<Draw> getLinesDraw()
     {
-	 	if (meshModel.getFemModel() == null)
+	 	if (meshModel.getElementsList().isEmpty())
 		{ 
 	    	EdgesComposer composer = (EdgesComposer)this.getComposer(EdgesComposer.EDGES_COMPOSER);
 	        return composer.getLinesDrawList();
@@ -911,7 +901,7 @@ public class MeshPrepController extends Controller {
     /** Select only all edges. */
     public void selectAllEdges()
     {
-	 	if (meshModel.getFemModel() == null)
+	 	if (meshModel.getElementsList().isEmpty())
 		{
 	    	EdgesComposer composer = (EdgesComposer)this.getComposer(EdgesComposer.EDGES_COMPOSER);
 	        composer.selectAll();
@@ -928,7 +918,7 @@ public class MeshPrepController extends Controller {
     /** Select only all vertex. */
     public void selectAllVertex()
     {
-	 	if (meshModel.getFemModel() == null)
+	 	if (meshModel.getNodesList().isEmpty())
 		{
 	    	VertexComposer composer = (VertexComposer)this.getComposer(VertexComposer.VERTEX_COMPOSER);
 	    	composer.selectAll();

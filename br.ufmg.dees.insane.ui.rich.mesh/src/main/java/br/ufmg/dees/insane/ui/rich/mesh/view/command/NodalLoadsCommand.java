@@ -33,7 +33,7 @@ import javax.swing.JOptionPane;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.model.femModel.node.Node;
+import br.ufmg.dees.insane.model.prep.mesh.node.MeshNode;
 import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.NodalLoadsDialog;
@@ -71,15 +71,15 @@ public class NodalLoadsCommand implements Command, Cloneable {
 		this.controller = (MeshPrepController)this.intFrame.getController();
 		this.selected = controller.getSelection();
 		
-		ArrayList<Node> nodeList = new ArrayList<Node>();
+		ArrayList<MeshNode> nodeList = new ArrayList<MeshNode>();
 		if (!selected.isEmpty())
 		{
 			for (int i=0; i<selected.size(); i++)
 			{
 				Object obj = selected.get(i);
-				if (obj instanceof Node)
+				if (obj instanceof MeshNode)
 				{ 
-					Node node = (Node)obj;
+					MeshNode node = (MeshNode)obj;
 					nodeList.add(node); 
 				}
 			}

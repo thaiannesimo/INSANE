@@ -34,7 +34,7 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.dialogs.SimpleDialog;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.model.femModel.node.Node;
+import br.ufmg.dees.insane.model.prep.mesh.node.MeshNode;
 import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.NodeRestraintsDialog;
@@ -72,16 +72,16 @@ public class NodeRestraintsCommand implements Command, Cloneable {
 		this.controller = (MeshPrepController)this.intFrame.getController();
 		this.selected = controller.getSelection();
 		
-		ArrayList<Node> nodeList = new ArrayList<Node>();
+		ArrayList<MeshNode> nodeList = new ArrayList<MeshNode>();
 		if (!selected.isEmpty())
 		{
 			for (int i=0; i<selected.size(); i++)
 			{
 				Object obj = selected.get(i);
-				if (obj instanceof Node)
+				if (obj instanceof MeshNode)
 				{ 
-					Node node = (Node)obj;
-					if (node.getNodeValues(Node.RESTRAINTS) == null)
+					MeshNode node = (MeshNode)obj;
+					if (node.getNodeValues(MeshNode.RESTRAINTS) == null)
 						{ this.initNodeValues(node); }
 					nodeList.add(node); 
 				}
@@ -99,7 +99,7 @@ public class NodeRestraintsCommand implements Command, Cloneable {
 			{
 				for (int i=0; i<nodeList.size(); i++)
 				{
-					Node node = nodeList.get(i);
+					MeshNode node = nodeList.get(i);
 
 					BooleanPointValues bpv = new BooleanPointValues();
 					bpv.addPointValue(dlg.Rdx);
@@ -108,7 +108,7 @@ public class NodeRestraintsCommand implements Command, Cloneable {
 					bpv.addPointValue(dlg.Rrx);
 					bpv.addPointValue(dlg.Rry);
 					bpv.addPointValue(dlg.Rrz);
-					node.setNodeValues(Node.RESTRAINTS, bpv);
+					node.setNodeValues(MeshNode.RESTRAINTS, bpv);
 
 				}// for
 				controller.getMeshModel().update();
@@ -134,13 +134,13 @@ public class NodeRestraintsCommand implements Command, Cloneable {
 //  ****************************************************************************
 	
 	/** Initializing the NodeValues at the Key "RESTRAINTS" */
-	private void initNodeValues(Node node)
+	private void initNodeValues(MeshNode node)
 	{
 		BooleanPointValues restrVar = new BooleanPointValues();
 		
 		for(int i=0; i<6; i++) { restrVar.addPointValue(false); }
 		
-		node.setNodeValues(Node.RESTRAINTS, restrVar);
+		node.setNodeValues(MeshNode.RESTRAINTS, restrVar);
 	}
 	
 //  ****************************************************************************

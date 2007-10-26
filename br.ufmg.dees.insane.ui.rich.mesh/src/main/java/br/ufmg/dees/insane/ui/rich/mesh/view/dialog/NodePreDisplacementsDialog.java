@@ -37,8 +37,8 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 
 import br.ufmg.dees.insane.commons.dialogs.SimpleDialog;
-import br.ufmg.dees.insane.model.femModel.FemModel;
-import br.ufmg.dees.insane.model.femModel.node.Node;
+import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
+import br.ufmg.dees.insane.model.prep.mesh.node.MeshNode;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 
@@ -67,16 +67,16 @@ public class NodePreDisplacementsDialog extends SimpleDialog {
 	public double Rx;
 	public double Ry;
 	public double Rz;
-	private FemModel femModel;
-	private Node firstNode;
+	private MeshPrepModel meshModel;
+	private MeshNode firstNode;
 	
 //*****************************************************************************
 	
-	public NodePreDisplacementsDialog(InternalInterfaceMesh parent, Node no) 
+	public NodePreDisplacementsDialog(InternalInterfaceMesh parent, MeshNode no) 
 	{
 		intFrame = parent;
-		femModel = intFrame.getController().getMeshModel().getFemModel();
-		gAnlType = femModel.getGlobalAnalysisModel().getLabel();
+		meshModel = intFrame.getController().getMeshModel();
+		gAnlType = meshModel.getGlobalAnalysisModel().getLabel();
 		firstNode = no;
 		
 		setUpFormat();
@@ -203,7 +203,7 @@ public class NodePreDisplacementsDialog extends SimpleDialog {
 	{
 		if (this.intFrame.getController().getSelection().size() == 1 )
 		{
-			DoublePointValues dpv = (DoublePointValues)firstNode.getNodeValues(Node.PRE_STATE_VARIABLE);
+			DoublePointValues dpv = (DoublePointValues)firstNode.getNodeValues(MeshNode.PRE_STATE_VARIABLE);
 			
 			DxField = new DecimalField(dpv.getDoublePointValue(0), 7, numberFormat);
 			DyField = new DecimalField(dpv.getDoublePointValue(1), 7, numberFormat);

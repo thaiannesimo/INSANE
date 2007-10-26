@@ -32,15 +32,14 @@ import javax.swing.JOptionPane;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.model.femModel.FemModel;
-import br.ufmg.dees.insane.model.femModel.element.Element;
-import br.ufmg.dees.insane.model.femModel.element.FrameElement;
-import br.ufmg.dees.insane.model.femModel.node.Node;
-import br.ufmg.dees.insane.model.femModel.problemDriver.Frame;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.model.prep.MeshPrepModel;
+import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
+import br.ufmg.dees.insane.model.prep.mesh.element.MeshElement;
+import br.ufmg.dees.insane.model.prep.mesh.element.MeshFrameElement;
+import br.ufmg.dees.insane.model.prep.mesh.node.MeshNode;
+import br.ufmg.dees.insane.model.prep.mesh.problemDriver.MeshFrame;
 import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.GlobalAnalysisModelDialog;
@@ -53,24 +52,24 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
  * @since 22/08/2007
  * @version 19/09/2007
  */
-public class MeshToFramedMdlCommand implements Command, Cloneable {
+public class SetAttributesToMeshCommand implements Command, Cloneable {
     
     private InternalInterfaceMesh intFrame;
     private InsaneInterface frame;
     private DrawingArea da;
     private MeshPrepController controller;
-    private FemModel femModel;
+    private MeshPrepModel meshModel;
     private ResourceBundle bundle;
     
-//*****************************************************************************
+//  ****************************************************************************
 	
     /** Constructor method */
-    public MeshToFramedMdlCommand(InternalInterfaceMesh parent)
+    public SetAttributesToMeshCommand(InternalInterfaceMesh parent)
     { 
         this.intFrame = parent;
     }
     
-//*****************************************************************************
+// *****************************************************************************
     
 	/** The execute method */
     public void execute()
@@ -87,17 +86,12 @@ public class MeshToFramedMdlCommand implements Command, Cloneable {
         if (retVal == 0)
         {
         	// Geting the PlanarSubdivision from the MeshModel.
-        	MeshPrepModel meshModel = intFrame.getController().getMeshModel();
+        	meshModel = intFrame.getController().getMeshModel();
         	PlanarSubdivision meshPlnSub = meshModel.getDataStructure().getPlanarSubdivision();
 
-        	
-        	//..................................................................        	
-        	// Making a FemModel
-        	femModel = new FemModel();
-        	femModel.setGlobalAnalysisModel(dlg.getAnalysisModel());
-        	femModel.add(dlg.getAnalysisModel());
-        	femModel.setProblemDriver(new Frame());
-        	
+        	meshModel.setGlobalAnalysisModel(dlg.getAnalysisModel());
+        	meshModel.getAnalysisModelsList().add(dlg.getAnalysisModel());
+        	meshModel.setProblemDriver(new MeshFrame());
         	
         	//..................................................................
         	// Initing DOFLabels
@@ -149,12 +143,12 @@ public class MeshToFramedMdlCommand implements Command, Cloneable {
         	for (int i=0; i<meshPlnSub.getVertexList().size(); i++)
         	{
         		Vertex v = meshPlnSub.getVertexList().get(i);
-        		Node no = new Node();
+        		MeshNode no = new MeshNode();
         		no.setLabel(v.getId());
         		no.setPoint(v.getCoords());
-        		no.setNodeValues(Node.DOF_LABELS, dofLabels);
-        		no.setNodeValues(Node.RESTRAINTS, restrVar);
-        		femModel.add(no);
+        		no.setNodeValues(MeshNode.DOF_LABELS, dofLabels);
+        		no.setNodeValues(MeshNode.RESTRAINTS, restrVar);
+        		meshModel.getNodesList().add(no);
         	}
 
         	
@@ -163,30 +157,17 @@ public class MeshToFramedMdlCommand implements Command, Cloneable {
         	for (int i=0; i<meshPlnSub.getEdgeList().size(); i++)
         	{
         		Edge edge = meshPlnSub.getEdgeList().get(i);
-        		Element elem = new FrameElement();
+        		MeshElement elem = new MeshFrameElement();
         		elem.setLabel(edge.getId());
-        		elem.addNode(femModel.getNode(edge.getVStart().getId()));
-        		elem.addNode(femModel.getNode(edge.getVEnd().getId()));
-        		elem.setAnalysisModel(femModel.getGlobalAnalysisModel());
-        		elem.setMyProblemDriver(femModel.getProblemDriver());
-        		femModel.add(elem);
+        		elem.addNode(meshModel.getNode(edge.getVStart().getId()));
+        		elem.addNode(meshModel.getNode(edge.getVEnd().getId()));
+        		elem.setAnalysisModel(meshModel.getGlobalAnalysisModel());
+        		elem.setMyProblemDriver(meshModel.getProblemDriver());
+        		meshModel.getElementsList().add(elem);
         	}
+        	
+        	meshModel.setHasAttributes(true);
 
-        	
-        	//..................................................................
-        	// Setting the FemModel to the view/controller.
-        	intFrame.getController().getMeshModel().setFemModel(femModel);
-        	
-        	
-        	//..................................................................        	
-        	// Adding observer and updating the model
-//        	femModel.addObserver(intFrame);
-//        	try {
-//				femModel.update();
-//			} catch (Exception e) {
-//				e.printStackTrace();
-//			}
-        	
         	//..................................................................			
         	// Finalizing this command.
         	PrepViewState state = (PrepViewState)intFrame.getView().getViewState();
@@ -200,8 +181,7 @@ public class MeshToFramedMdlCommand implements Command, Cloneable {
         	intFrame.updateOwner();
         	
         	
-        	String msg = bundle.getString("cmdTransfTo_msg1") + "\n" +
-        	             bundle.getString("cmdTransfTo_msg2");
+        	String msg = bundle.getString("cmdSetAttributesTo_msg1");
         	frame.getStatusBar().setText(msg);
         	JOptionPane.showMessageDialog(null, msg,
             		bundle.getString("dlgInfoMsg"), JOptionPane.INFORMATION_MESSAGE);
@@ -216,12 +196,12 @@ public class MeshToFramedMdlCommand implements Command, Cloneable {
     /** The undo command. */
     public void undo() 
     {
-    	femModel.clearAll();
-    	femModel.deleteObservers();
-    	
-    	intFrame.getController().getMeshModel().setFemModel(null);
+    	meshModel.clearAll();
+    	meshModel.setHasAttributes(false);
     	intFrame.updateOwner();
-    	intFrame.getController().compose();
+    	controller.init();
+    	controller.getMeshModel().update();
+    	
     	InternalInterfaceMesh.itemSelAllVertex.setText(bundle.getString("uiSelectAllVertex"));
     	InternalInterfaceMesh.itemSelAllEdges.setText(bundle.getString("uiSelectAllEdges"));
     	InternalInterfaceMesh.itemSelAllFaces.setText(bundle.getString("uiSelectAllFaces"));
@@ -230,8 +210,8 @@ public class MeshToFramedMdlCommand implements Command, Cloneable {
     	state.getVertexVisualizable().setLabelOn(false);
     	da.repaint();
     	
-    	String msg = bundle.getString("cmdTransfTo_msg3") + "\n" +
-        bundle.getString("cmdTransfTo_msg4");
+    	String msg = bundle.getString("cmdSetAttributesTo_msg2") + "\n" +
+        bundle.getString("cmdSetAttributesTo_msg3");
     	frame.getStatusBar().setText(msg);
     	JOptionPane.showMessageDialog(null, msg,
     			bundle.getString("dlgInfoMsg"), JOptionPane.INFORMATION_MESSAGE);
@@ -242,7 +222,8 @@ public class MeshToFramedMdlCommand implements Command, Cloneable {
     /** The redo command. */
     public void redo() 
     {
-    	String msg = bundle.getString("cmdTransfTo_msg5");
+    	meshModel.setHasAttributes(true);
+    	String msg = bundle.getString("cmdSetAttributesTo_msg4");
     	frame.getStatusBar().setText(msg);
     	JOptionPane.showMessageDialog(null, msg,
     			bundle.getString("dlgInfoMsg"), JOptionPane.INFORMATION_MESSAGE);
@@ -254,7 +235,7 @@ public class MeshToFramedMdlCommand implements Command, Cloneable {
 	@Override
 	public Object clone() {
         try {
-        	MeshToFramedMdlCommand cmd = (MeshToFramedMdlCommand)super.clone();
+        	SetAttributesToMeshCommand cmd = (SetAttributesToMeshCommand)super.clone();
             return cmd;
         } catch (CloneNotSupportedException e) {
             throw new Error("Clonning ERROR - This should never happen!");

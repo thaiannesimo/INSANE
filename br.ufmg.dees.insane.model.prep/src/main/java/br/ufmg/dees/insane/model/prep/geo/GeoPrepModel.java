@@ -27,7 +27,9 @@
  *
  */
 
-package br.ufmg.dees.insane.model.prep;
+package br.ufmg.dees.insane.model.prep.geo;
+
+import br.ufmg.dees.insane.model.prep.PrepModel;
 
 /** This class represents the geometric model for the pre-processor.
  * @author Ferreira, Reginaldo & Pitangueira, Roque

@@ -136,6 +136,7 @@ public class PrepModel extends Observable implements Serializable{
 	/** Updates the model */
     public void update(){
         this.setChanged();
+        this.hasChanged();
         this.notifyObservers();
     }
     

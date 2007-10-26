@@ -89,7 +89,7 @@ public class SelectByWindowCommand implements Command {
     	this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 		this.selection = this.controller.getSelection();
 		
-		if (intFrame.getController().getMeshModel().getFemModel() == null)
+		if (intFrame.getController().getMeshModel().getElementsList().isEmpty())
 		{
 	    	this.pointsDrawList  = this.controller.getPointsDraw();
 	    	this.linesDrawList   = this.controller.getLinesDraw();

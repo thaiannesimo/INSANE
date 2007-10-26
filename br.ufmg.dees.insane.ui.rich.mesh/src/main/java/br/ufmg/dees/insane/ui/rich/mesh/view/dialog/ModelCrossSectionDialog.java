@@ -20,27 +20,21 @@ import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JDialog;
 import javax.swing.JLabel;
-import javax.swing.JList;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
-import javax.swing.JTextField;
-import javax.swing.ListSelectionModel;
-import javax.swing.event.ListSelectionEvent;
-import javax.swing.event.ListSelectionListener;
+import javax.swing.JTable;
+import javax.swing.table.DefaultTableModel;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.materialMedia.degeneration.CrossSection;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
-import br.ufmg.dees.insane.materialMedia.degeneration.Thickness;
-import br.ufmg.dees.insane.model.femModel.FemModel;
+import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 
-/** This class represents a dialog to set a cross section in a FEM Model.
+/** This class represents a dialog to set a cross section to MeshModel.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
- * @since 24/09/2007
- * @version 27/09/2007
+ * @since 23/10/2007
+ * @version 23/10/2007
  */
 public class ModelCrossSectionDialog extends JDialog implements ActionListener {    
 	
@@ -49,37 +43,18 @@ public class ModelCrossSectionDialog extends JDialog implements ActionListener {
     public static final int CANCEL_OPTION = 1;
     private JButton Btn_Close;
     private JButton btn_Add, btn_Remove, btn_Modify, btn_Apply;
-    
-    private JLabel lbl_Area;
-    private JLabel lbl_Ix;
-    private JLabel lbl_Iy;
-    private JLabel lbl_Iz;
-    private JLabel lbl_H;
-    private JLabel lbl_Th;
-    private JLabel lbl_FormFactorY;
-    private JLabel lbl_FormFactorZ;
-
-    private JTextField txtf_Area;
-    private JTextField txtf_Ix;
-    private JTextField txtf_Iy;
-    private JTextField txtf_Iz;
-    private JTextField txtf_H;
-    private JTextField txtf_Th;
-    private JTextField txtf_FormFactorY;
-    private JTextField txtf_FormFactorZ;
-    
-    private JList listPanel;
     private InternalInterfaceMesh intFrame;
     private InsaneInterface frame;
     private int w;
     private Container container;
 	private NumberFormat nf;
     private ResourceBundle bundle;
-	private FemModel femModel;
-	private int newSecIndex;
-	
+	private MeshPrepModel meshModel;
+	private int secIndex;
     private JComboBox cmb_Degeneration;
-    private JPanel propertiesPanel, materialPanel;
+    private JTable tableSection;
+    private DTableModel sectionTabModel;
+    private String[] columnName;
 
 	
 //	****************************************************************************  	
@@ -88,12 +63,12 @@ public class ModelCrossSectionDialog extends JDialog implements ActionListener {
 	{
     	this.intFrame = parent;
     	this.frame = (InsaneInterface)intFrame.getOwner();
-    	this.femModel = intFrame.getController().getMeshModel().getFemModel();
+    	this.meshModel = intFrame.getController().getMeshModel();
     	this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
-    	this.w = 500;
+    	this.w = 485;
     	init();
     	this.setTitle(bundle.getString("dlgCrossSec_msg0"));
-    	this.setDimensionComponent(this, new Dimension(w,455)); 
+    	this.setDimensionComponent(this, new Dimension(w,400)); 
         this.setLocationRelativeTo(frame); 
         this.setResizable(false);
         this.setModal(true);
@@ -109,439 +84,116 @@ public class ModelCrossSectionDialog extends JDialog implements ActionListener {
         nf = (DecimalFormat)NumberFormat.getNumberInstance(Locale.UK);
   		nf.setMaximumFractionDigits(3);
   		nf.setMinimumFractionDigits(3);
-  		
-  		this.initMaterialPanel();	
 
         container = getContentPane();
-        container.add(BorderLayout.NORTH,  getSectionPanel());
+        container.add(BorderLayout.NORTH,  getMainPanel());
         container.add(BorderLayout.SOUTH,  getButtonsPanel());
 	} 
     
-//  ****************************************************************************
-    
-    private JPanel initMaterialPanel()
-    {
-    	materialPanel = new JPanel();
-    	materialPanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgMaterial_msg0")));
-    	materialPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 0 , 0));
-  		this.setDimensionComponent(materialPanel, new Dimension(275,55));
-  		
-  		JComboBox cmb_Material = new JComboBox();
-
-  		if (femModel.getMaterialsList().size() != 0)
-  		{
-  			for (int i=0; i<femModel.getMaterialsList().size(); i++)
-  			{
-  				cmb_Material.addItem(femModel.getMaterialsList().get(i).getLabel());
-  			}
-  		}
-  		else
-  		{
-  			cmb_Material.addItem(bundle.getString("dlgMaterial_msg12"));
-  		}
-  		
-		cmb_Material.setPreferredSize(new Dimension(255,25));
-  		cmb_Material.setSelectedIndex(0);
-  		materialPanel.add(cmb_Material);
-  		
-  		return materialPanel;
-    }
-
 //  ****************************************************************************  
     
     /** Return the tab Restraints. */
-    private JPanel getSectionPanel()
+    private JPanel getMainPanel()
     {
-        JPanel sectionPanel = new JPanel();
-	    this.setDimensionComponent(sectionPanel, new Dimension(w,320));
-	    sectionPanel.setLayout(new BoxLayout(sectionPanel, BoxLayout.X_AXIS));
-        sectionPanel.add(getSectionsListPanel());
-        sectionPanel.add(getPropertiesPanel());
+        JPanel mainPanel = new JPanel();
+	    this.setDimensionComponent(mainPanel, new Dimension(w,330));
+	    mainPanel.setLayout(new BoxLayout(mainPanel, BoxLayout.Y_AXIS));
+	    
+	    mainPanel.add(getSectionsModePanel());
+	    mainPanel.add(getSectionsPanel());
 
-    	return sectionPanel;
-    }    
+    	return mainPanel;
+    }
     
 //  ****************************************************************************
     
-    private JPanel getSectionsListPanel()
+    private JPanel getSectionsModePanel()
     {
-    	Dimension dimSectionsPanel = new Dimension(200, 320);
-    	Dimension dimPanelCombo    = new Dimension(200, 60);
-    	Dimension dimComboBox      = new Dimension(180, 25);
-    	Dimension dimPanelList     = new Dimension(200, 260);
-    	Dimension dimScrollPanel   = new Dimension(180, 225);
+    	Dimension dimPanel         = new Dimension(w, 55);
+    	Dimension dimComboBox      = new Dimension(w-20, 25);
     	
-    	// ---------------------------------------------------------------------
-    	
-    	JPanel panel1 = new JPanel();
-    	panel1.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgCrossSec_msg9")));
-    	panel1.setLayout(new FlowLayout(FlowLayout.CENTER, 0 , 5));
-  		this.setDimensionComponent(panel1, dimPanelCombo);
+    	JPanel sectionsModePanel = new JPanel();
+    	sectionsModePanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgCrossSec_msg9")));
+    	sectionsModePanel.setLayout(new FlowLayout(FlowLayout.CENTER, 0 , 0));
+  		this.setDimensionComponent(sectionsModePanel, dimPanel);
   		
   		// ComboBox
   		cmb_Degeneration = new JComboBox();
-  		cmb_Degeneration.addItem("Prescrever Seção");
-  		cmb_Degeneration.addItem("Escolher Seção");
-  		cmb_Degeneration.addItem("Discretizar Seção");
-  		cmb_Degeneration.addItem("Prescrever Espessura");
-  		cmb_Degeneration.addItem("Discretizar Espessura");
+  		cmb_Degeneration.addItem(bundle.getString("dlgCrossSec_msg10"));
+  		cmb_Degeneration.addItem(bundle.getString("dlgCrossSec_msg11"));
+  		cmb_Degeneration.addItem(bundle.getString("dlgCrossSec_msg12"));
+  		cmb_Degeneration.addItem(bundle.getString("dlgCrossSec_msg13"));
+  		cmb_Degeneration.addItem(bundle.getString("dlgCrossSec_msg14"));
   		cmb_Degeneration.setPreferredSize(dimComboBox);
   		cmb_Degeneration.setSelectedIndex(0);
-  		cmb_Degeneration.addActionListener(this);
   		
-  		panel1.add(cmb_Degeneration);
-    	
-  		//----------------------------------------------------------------------
-    			
-    	JPanel panel2 = new JPanel();
-    	panel2.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgCrossSec_msg1")));
-    	panel2.setLayout(new FlowLayout(FlowLayout.CENTER, 0 , 5));
-  		this.setDimensionComponent(panel2, dimPanelList);
-    	
-    	listPanel = new JList(updatesSectionNames());
-    	listPanel.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-    	listPanel.setSelectedIndex(0);
-    	listPanel.setVisibleRowCount(10);
-    	listPanel.setFixedCellHeight(20);
-    	listPanel.setAutoscrolls(true);
-    	listPanel.addListSelectionListener(
-                new ListSelectionListener() {
-             	   public void valueChanged(ListSelectionEvent e) {
-
- 						if(listPanel.getSelectedValues().length!=0)
- 					    {
- 							enablePropertiesFields(false);
- 						    
- 							btn_Apply.setEnabled(false);
- 						    btn_Add.setEnabled(true);
- 						    btn_Remove.setEnabled(true);
- 						    btn_Modify.setEnabled(true);
- 							
- 							newSecIndex  = listPanel.getSelectedIndex();
- 							//setCurrentPropertiesPanel2();
- 						}
- 					}
- 				});
+  		sectionsModePanel.add(cmb_Degeneration); 
   		
-  		JScrollPane scrollPanel = new JScrollPane(listPanel);
-  		scrollPanel.setBorder(BorderFactory.createLoweredBevelBorder());
-  		this.setDimensionComponent(scrollPanel, dimScrollPanel);
-  		
-  		panel2.add(scrollPanel);
-  		
-  		//----------------------------------------------------------------------
-  		
-  		JPanel sectionsPanel = new JPanel();
-  		sectionsPanel.setLayout(new BoxLayout(sectionsPanel, BoxLayout.Y_AXIS));
-  		this.setDimensionComponent(sectionsPanel, dimSectionsPanel);
-  		
-  		sectionsPanel.add(panel1);
-  		sectionsPanel.add(panel2);
-    	
-  		return sectionsPanel;
+  		return sectionsModePanel;
     }
     
 //  ****************************************************************************
     
-    private JPanel getPropertiesPanel()
+    private JPanel getSectionsPanel()
     {
-    	Dimension dimPropertiesPanel  = new Dimension(295, 320);
+    	Dimension dimSectionsPanel = new Dimension(w, 275);
     	
-    	propertiesPanel = new JPanel();
-    	propertiesPanel.setLayout(new BoxLayout(propertiesPanel, BoxLayout.Y_AXIS));
-    	propertiesPanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgCrossSec_msg2")));
-  		this.setDimensionComponent(propertiesPanel, dimPropertiesPanel);
+    	Dimension dimPanel1a       = new Dimension(345, 245);
+    	Dimension dimScrollPanel   = new Dimension(345, 245);
+    	Dimension dimTable         = new Dimension(320, 245);
+    	
+    	Dimension dimPanel1b       = new Dimension(100, 245);
+    	Dimension dimButtons       = new Dimension(100, 25);
+		
+    	JPanel sectionsPanel = new JPanel();
+    	sectionsPanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgCrossSec_msg1")));
+    	sectionsPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 10 , 0));
+  		this.setDimensionComponent(sectionsPanel, dimSectionsPanel);
   		
-  		propertiesPanel.add(getPrescribedSectionPanel());
+  		//----------------------------------------------------------------------
   		
-  		return propertiesPanel;
-    }  
-    
-//  ****************************************************************************       
- 
-    private JPanel getPrescribedSectionPanel()
-    {
-    	Dimension dimPanel      = new Dimension(280, 290);
-    	Dimension dimLbl        = new Dimension(205, 20);
-    	Dimension dimTxtf       = new Dimension(60, 20);
-    	Dimension dimPanelLine  = new Dimension(280, 30);
-    	
-    	JPanel PrescribedSectionPanel = new JPanel();
-    	PrescribedSectionPanel.setLayout(new BoxLayout(PrescribedSectionPanel, BoxLayout.Y_AXIS));
-  		this.setDimensionComponent(PrescribedSectionPanel, dimPanel);
-    	
- 		lbl_Area = new JLabel("Area da seção");
-		this.setDimensionComponent(lbl_Area, dimLbl);
-		
-		lbl_Ix = new JLabel("Mom. de Inércia à torsão ( Ix )");
-		this.setDimensionComponent(lbl_Ix, dimLbl);
-		
-		lbl_Iy = new JLabel("Mom. de Inércia à flexão y ( Iy )");
-		this.setDimensionComponent(lbl_Iy, dimLbl);
-		
-		lbl_Iz = new JLabel("Mom. de Inércia à flexão z ( Iz )");
-		this.setDimensionComponent(lbl_Iz, dimLbl);
-		
-		lbl_H = new JLabel("Altura da seção");
-		this.setDimensionComponent(lbl_H, dimLbl);
-		
-		lbl_FormFactorY = new JLabel("Fator de forma Y");
-		this.setDimensionComponent(lbl_FormFactorY, dimLbl);
-		
-		lbl_FormFactorZ = new JLabel("Fator de forma Z");
-		this.setDimensionComponent(lbl_FormFactorZ, dimLbl);
-		
-  	    //----------------------------------------------------------------------
-		
-	    txtf_Area = new JTextField("");
-		this.setDimensionComponent(txtf_Area, dimTxtf);
-	    
-	    txtf_Ix = new JTextField("");
-		this.setDimensionComponent(txtf_Ix, dimTxtf);
-	    
-	    txtf_Iy = new JTextField("");
-		this.setDimensionComponent(txtf_Iy, dimTxtf);
-	    
-	    txtf_Iz = new JTextField("");
-		this.setDimensionComponent(txtf_Iz, dimTxtf);
-	    
-	    txtf_H = new JTextField("");
-		this.setDimensionComponent(txtf_H, dimTxtf);
-	    
-	    txtf_FormFactorY = new JTextField("");
-		this.setDimensionComponent(txtf_FormFactorY, dimTxtf);
-	    
-	    txtf_FormFactorZ = new JTextField("");
-		this.setDimensionComponent(txtf_FormFactorZ, dimTxtf);
-		
-		ArrayList<Degeneration> dgList = femModel.getDegenerationsList();
-
-		if (!dgList.isEmpty())
-		{
-			PrescribedDegeneration pdg = (PrescribedDegeneration)dgList.get(0);
-			txtf_Area.setText(nf.format(pdg.getArea()));
-			txtf_Ix.setText(nf.format(pdg.getIx()));
-			txtf_Iy.setText(nf.format(pdg.getIy()));
-			txtf_Iz.setText(nf.format(pdg.getIz()));
-			txtf_H.setText(nf.format(pdg.getHeight()));
-			txtf_FormFactorY.setText(nf.format(pdg.getFormFactorY()));
-			txtf_FormFactorZ.setText(nf.format(pdg.getFormFactorZ()));
-		}
-				
-		//----------------------------------------------------------------------
-		
-		FlowLayout flow1;
-        flow1 = new FlowLayout();
-        flow1.setAlignment(FlowLayout.LEFT);
-        flow1.setVgap(10);
-        
-        JPanel panelL1 = new JPanel();
-	    this.setDimensionComponent(panelL1, dimPanelLine);
-        panelL1.setLayout(flow1);
-        panelL1.add(lbl_Area);
-        panelL1.add(txtf_Area);
-        
-        JPanel panelL2 = new JPanel();
-	    this.setDimensionComponent(panelL2, dimPanelLine);
-        panelL2.setLayout(flow1);
-        panelL2.add(lbl_Ix);
-        panelL2.add(txtf_Ix);
-        
-        JPanel panelL3 = new JPanel();
-	    this.setDimensionComponent(panelL3, dimPanelLine);
-        panelL3.setLayout(flow1);
-        panelL3.add(lbl_Iy);
-        panelL3.add(txtf_Iy);
-        
-        JPanel panelL4 = new JPanel();
-	    this.setDimensionComponent(panelL4, dimPanelLine);
-        panelL4.setLayout(flow1);
-        panelL4.add(lbl_Iz);
-        panelL4.add(txtf_Iz);
-        
-        JPanel panelL5 = new JPanel();
-	    this.setDimensionComponent(panelL5, dimPanelLine);
-        panelL5.setLayout(flow1);
-        panelL5.add(lbl_H);
-        panelL5.add(txtf_H);
-        
-        JPanel panelL6 = new JPanel();
-	    this.setDimensionComponent(panelL6, dimPanelLine);
-        panelL6.setLayout(flow1);
-        panelL6.add(lbl_FormFactorY);
-        panelL6.add(txtf_FormFactorY);
-        
-        JPanel panelL7 = new JPanel();
-	    this.setDimensionComponent(panelL7, dimPanelLine);
-        panelL7.setLayout(flow1);
-        panelL7.add(lbl_FormFactorZ);
-        panelL7.add(txtf_FormFactorZ);
-        
-        JPanel panelL8 = new JPanel();
-	    this.setDimensionComponent(panelL8, new Dimension(280, 65));
-        panelL8.setLayout(new FlowLayout(FlowLayout.LEFT, 0, 10));
-        panelL8.add(materialPanel);  
-    	
-        PrescribedSectionPanel.add(panelL1);
-        PrescribedSectionPanel.add(panelL2);
-        PrescribedSectionPanel.add(panelL3);
-        PrescribedSectionPanel.add(panelL4);
-        PrescribedSectionPanel.add(panelL5);
-        PrescribedSectionPanel.add(panelL6);
-        PrescribedSectionPanel.add(panelL7);
-        PrescribedSectionPanel.add(panelL8);
-        
-        this.enablePropertiesFields(false);
-    	
-    	return PrescribedSectionPanel;
-    }
-        
-//  ****************************************************************************       
-    
-    private JPanel getPreDefinedSectionPanel()
-    {
-    	Dimension dimPanel      = new Dimension(280, 240);
-    	//Dimension dimLbl        = new Dimension(205, 20);
-    	//Dimension dimTxtf       = new Dimension(60, 20);
-    	Dimension dimPanelLine  = new Dimension(290, 30);
-    	
-    	JPanel PreDefinedSectionPanel = new JPanel();
-    	PreDefinedSectionPanel.setLayout(new BoxLayout(PreDefinedSectionPanel, BoxLayout.Y_AXIS));
-  		this.setDimensionComponent(PreDefinedSectionPanel, dimPanel);
+    	JPanel panel1a = new JPanel();
+    	panel1a.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
+  		this.setDimensionComponent(panel1a, dimPanel1a);
   		
-		FlowLayout flow1;
-        flow1 = new FlowLayout();
-        flow1.setAlignment(FlowLayout.LEFT);
-        flow1.setVgap(10);
-		
-        JPanel panelL1 = new JPanel();
-	    this.setDimensionComponent(panelL1, dimPanelLine);
-        panelL1.setLayout(flow1);
-        panelL1.add(new JLabel("Pre DefinedSection"));
-        
-        PreDefinedSectionPanel.add(panelL1);
-    	
-  		return PreDefinedSectionPanel;
-    }
-    
-//  ****************************************************************************       
-    
-    private JPanel getDiscribedSectionPanel()
-    {
-    	Dimension dimPanel      = new Dimension(280, 240);
-    	//Dimension dimLbl        = new Dimension(205, 20);
-    	//Dimension dimTxtf       = new Dimension(60, 20);
-    	Dimension dimPanelLine  = new Dimension(290, 30);
-    	
-    	JPanel DiscribedSectionPanel = new JPanel();
-    	DiscribedSectionPanel.setLayout(new BoxLayout(DiscribedSectionPanel, BoxLayout.Y_AXIS));
-  		this.setDimensionComponent(DiscribedSectionPanel, dimPanel);
+  		Object[][] cells = new Object[0][3];
+  		columnName = new String[3];
+  		columnName[0] = "N";
+  		columnName[1] = bundle.getString("dlgCrossSec_msg4");
+  		columnName[2] = bundle.getString("dlgCrossSec_msg15");
+
+  		sectionTabModel = new DTableModel(0, 3);
+  		sectionTabModel.setDataVector(cells, columnName);
   		
-
-		FlowLayout flow1;
-        flow1 = new FlowLayout();
-        flow1.setAlignment(FlowLayout.LEFT);
-        flow1.setVgap(10);
-		
-        JPanel panelL1 = new JPanel();
-	    this.setDimensionComponent(panelL1, dimPanelLine);
-        panelL1.setLayout(flow1);
-        panelL1.add(new JLabel("Discribed Section"));
-
-        
-        DiscribedSectionPanel.add(panelL1);
-    	
-  		return DiscribedSectionPanel;
-    }      
-    
-//  ****************************************************************************       
-    
-    private JPanel getPrescribedThicknessPanel()
-    {
-    	Dimension dimPanel      = new Dimension(280, 240);
-    	Dimension dimLbl        = new Dimension(205, 20);
-    	Dimension dimTxtf       = new Dimension(60, 20);
-    	Dimension dimPanelLine  = new Dimension(290, 30);
-    	
-    	JPanel PrescribedThicknessPanel = new JPanel();
-    	PrescribedThicknessPanel.setLayout(new BoxLayout(PrescribedThicknessPanel, BoxLayout.Y_AXIS));
-  		this.setDimensionComponent(PrescribedThicknessPanel, dimPanel);
+  		tableSection = new JTable(sectionTabModel);
+  		tableSection.setVisible(true);
+  		tableSection.setRowHeight(20);
+  		tableSection.setRowSelectionAllowed(true);
+  		tableSection.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
+	
+  		this.setTableColumnsSize();
+  		this.setDimensionComponent(tableSection, dimTable);
   		
-		lbl_Th = new JLabel("Espessura");
-		this.setDimensionComponent(lbl_Th, dimLbl);
-		
-	    txtf_Th = new JTextField("");
-		this.setDimensionComponent(txtf_Th, dimTxtf);
-		
-		FlowLayout flow1;
-        flow1 = new FlowLayout();
-        flow1.setAlignment(FlowLayout.LEFT);
-        flow1.setVgap(10);
-		
-        JPanel panelL1 = new JPanel();
-	    this.setDimensionComponent(panelL1, dimPanelLine);
-        panelL1.setLayout(flow1);
-        panelL1.add(lbl_Th);
-        panelL1.add(txtf_Th);
-           
-        JPanel panelL2 = new JPanel();
-	    this.setDimensionComponent(panelL2, new Dimension(280, 65));
-	    panelL2.setLayout(new FlowLayout(FlowLayout.LEFT, 0, 10));
-	    panelL2.add(materialPanel); 
- 
-        PrescribedThicknessPanel.add(panelL1);
-        PrescribedThicknessPanel.add(panelL2);
-    	
-  		return PrescribedThicknessPanel;
-    }     
-    
-//  ****************************************************************************       
-    
-    private JPanel getDiscribedThicknessPanel()
-    {
-    	Dimension dimPanel      = new Dimension(280, 240);
-    	//Dimension dimLbl        = new Dimension(205, 20);
-    	//Dimension dimTxtf       = new Dimension(60, 20);
-    	Dimension dimPanelLine  = new Dimension(290, 30);
-    	
-    	JPanel DiscribedThicknessPanel = new JPanel();
-    	DiscribedThicknessPanel.setLayout(new BoxLayout(DiscribedThicknessPanel, BoxLayout.Y_AXIS));
-  		this.setDimensionComponent(DiscribedThicknessPanel, dimPanel);
+  		JScrollPane scrollPanel = new JScrollPane(tableSection);  		
+  		scrollPanel.setBorder(BorderFactory.createLoweredBevelBorder());
+  		scrollPanel.setAutoscrolls(true);
+  		this.setDimensionComponent(scrollPanel, dimScrollPanel);
   		
-
-		FlowLayout flow1;
-        flow1 = new FlowLayout();
-        flow1.setAlignment(FlowLayout.LEFT);
-        flow1.setVgap(10);
-		
-        JPanel panelL1 = new JPanel();
-	    this.setDimensionComponent(panelL1, dimPanelLine);
-        panelL1.setLayout(flow1);
-        panelL1.add(new JLabel("Discribed Thickness"));
-
-        
-        DiscribedThicknessPanel.add(panelL1);
-    	
-  		return DiscribedThicknessPanel;
-    }
-   
-
-//  ****************************************************************************    
-    
-    private JPanel getButtonsPanel()
-    {
-        JPanel panelButtons = new JPanel();
-        panelButtons.setLayout(new BoxLayout(panelButtons, BoxLayout.Y_AXIS));
-        this.setDimensionComponent(panelButtons, new Dimension(w,100));
-  
-        //----------------------------------------------------------------------
-    	Dimension dimButtons  = new Dimension(100, 25);
-
-    	btn_Add = new JButton(bundle.getString("btnNew"));
+  		panel1a.add(scrollPanel);
+  		
+  		this.updateSectionTable();
+  		
+  		//----------------------------------------------------------------------
+  		
+  		JPanel panel1b = new JPanel();
+  		panel1b.setLayout(new BoxLayout(panel1b, BoxLayout.Y_AXIS));
+  		this.setDimensionComponent(panel1b, dimPanel1b);
+  		
+    	btn_Add = new JButton(bundle.getString("btnAdd..."));
         this.setDimensionComponent(btn_Add, dimButtons);
         btn_Add.addActionListener(this);
         
-    	btn_Remove = new JButton(bundle.getString("btnRemove"));
+    	btn_Remove = new JButton(bundle.getString("btnRemove..."));
         this.setDimensionComponent(btn_Remove, dimButtons);
         btn_Remove.addActionListener(this);
         
@@ -549,145 +201,116 @@ public class ModelCrossSectionDialog extends JDialog implements ActionListener {
         this.setDimensionComponent(btn_Modify, dimButtons);
         btn_Modify.addActionListener(this);
         
-    	JPanel panelButtons1 = new JPanel();
-    	panelButtons1.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgCrossSec_msg3")));
-    	panelButtons1.setLayout(new FlowLayout(FlowLayout.CENTER, 15 , 0));
-	    this.setDimensionComponent(panelButtons1, new Dimension(w, 60));
-	    
-    	btn_Apply = new JButton(bundle.getString("btnApply"));
-        this.setDimensionComponent(btn_Apply, dimButtons);
-        btn_Apply.addActionListener(this);
-        getRootPane().setDefaultButton(btn_Apply);
+        if (meshModel.getDegenerationsList().isEmpty())
+        {
+        	btn_Add.setEnabled(true);
+        	btn_Remove.setEnabled(false);
+        	btn_Modify.setEnabled(false);
+        }
+        else
+        {
+        	btn_Add.setEnabled(true);
+        	btn_Remove.setEnabled(true);
+        	btn_Modify.setEnabled(true);
+        }
         
-	    panelButtons1.add(btn_Add);
-	    panelButtons1.add(btn_Remove);
-	    panelButtons1.add(btn_Modify);
-	    panelButtons1.add(btn_Apply);
-	    
-	    btn_Apply.setEnabled(false);
-	    btn_Add.setEnabled(true);
-	    btn_Remove.setEnabled(true);
-	    btn_Modify.setEnabled(true);
-	    
-    	//----------------------------------------------------------------------
-
+        panel1b.add(btn_Add);
+        panel1b.add(this.includeSpace());
+        panel1b.add(btn_Modify);
+        panel1b.add(this.includeSpace());
+        panel1b.add(btn_Remove);
+  		
+  		//----------------------------------------------------------------------
+  		
+  		sectionsPanel.add(panel1a);
+  		sectionsPanel.add(panel1b);
+    	
+  		return sectionsPanel;
+    }
+          
+//  ****************************************************************************    
+    
+    private JPanel getButtonsPanel()
+    {
+    	Dimension dimButtons  = new Dimension(100, 25);
+    	
         Btn_Close = new JButton(bundle.getString("btnClose"));
         this.setDimensionComponent(Btn_Close, dimButtons);
         Btn_Close.addActionListener(this);
         getRootPane().setDefaultButton(Btn_Close);
     	        
-        JPanel panelButtons2 = new JPanel();
-	    this.setDimensionComponent(panelButtons2, new Dimension(w, 35));
-        panelButtons2.setLayout(new FlowLayout(FlowLayout.CENTER, 15 , 5));
-
-        panelButtons2.add(Btn_Close);
-        
-        //----------------------------------------------------------------------
-        
-        panelButtons.add(panelButtons1);
-        panelButtons.add(panelButtons2);
+        JPanel panelButtons = new JPanel();
+	    this.setDimensionComponent(panelButtons, new Dimension(w, 35));
+	    panelButtons.setLayout(new FlowLayout(FlowLayout.CENTER, 0 , 5));
+        panelButtons.add(Btn_Close);
         
     	return panelButtons;
-    }  
-    
-//  ****************************************************************************  
-    
-    /** Updates the names CrossSections. */
-    private String[] updatesSectionNames()
-    {    	    	
-    	ArrayList<Degeneration> degenerationList = femModel.getDegenerationsList();
-           
-    	int nSec = degenerationList.size();
-    	String[] sectionsName = new String[nSec];
+    }     
 
-    	for(int i=0; i<nSec; i++)
-    	{ 
-    		sectionsName[i] = degenerationList.get(i).getLabel();
-    	}
-           
-         return sectionsName;
-   }      
-    
 //	****************************************************************************
     
     /** Adds a new cross section to a FEM Model*/
     private void addCrossSection()
     {
-    	ArrayList<Degeneration> degen = femModel.getDegenerationsList();
-    	
-    	ArrayList<String> labelList = new ArrayList<String>();
-    	for (int i=0; i<degen.size(); i++)
+    	if (!meshModel.getMaterialsList().isEmpty())
     	{
-    		labelList.add(degen.get(i).getLabel());
-    	}
-    		
-    	CrossSectionNameDialog dlg = new CrossSectionNameDialog(frame, this, labelList);
-    	
-
-		if (dlg.getOptionButton() == 0)
-		{
-			String sec_name = dlg.getName();
-			
 			switch (cmb_Degeneration.getSelectedIndex())
 			{
-				case 0: // Prescribed Section
+				case 0: // Generic (PrescribedDegenetation)
 				{
-					PrescribedDegeneration pdg = new PrescribedDegeneration();
-					pdg.setLabel(sec_name);
-					femModel.getDegenerationsList().add(pdg);
-					
-					this.enablePropertiesFields(true);
-	
-				    txtf_Area.setText("0.");
-				    txtf_Ix.setText("0.");
-				    txtf_Iy.setText("0.");
-				    txtf_Iz.setText("0.");
-				    txtf_H.setText("1.");
-				    txtf_FormFactorY.setText("0.");
-				    txtf_FormFactorZ.setText("0.");
-				}
-				case 1: // PreDefinedSection
-				{
-					PrescribedDegeneration pdg = new PrescribedDegeneration();
-					pdg.setLabel(sec_name);
-					femModel.getDegenerationsList().add(pdg);
+					SectionGenericDialog dlg = new SectionGenericDialog(frame, meshModel, null);
+					if (dlg.getOptionButton() == 0) 
+					{ 
+						updateSectionTable(); 
+			        	btn_Remove.setEnabled(true);
+			        	btn_Modify.setEnabled(true);
+					}
 					break;
 				}
-				case 2: // DiscribedSection
+				case 1: // Predefined (PrescribedDegenetation)
 				{
-					CrossSection pdg = new CrossSection();
-					pdg.setLabel(sec_name);
-					femModel.getDegenerationsList().add(pdg);
+					JOptionPane.showMessageDialog(this, "Not implemented yet",
+			        	    bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
 					break;
 				}
-				case 3: // PrescribedThickness
+				case 2: // Discrete (CrossSection)
 				{
-					PrescribedDegeneration pdg = new PrescribedDegeneration();
-					pdg.setLabel(sec_name);
-					femModel.getDegenerationsList().add(pdg);
+					JOptionPane.showMessageDialog(this, "Not implemented yet",
+			        	    bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
 					break;
 				}
-				case 4: // DiscribedThickness
+				case 3: // Thickness (PrescribedDegenetation)
 				{
-					Thickness pdg = new Thickness();
-					pdg.setLabel(sec_name);
-					femModel.getDegenerationsList().add(pdg);
+					SectionThicknessDialog dlg = new SectionThicknessDialog(frame, meshModel, null);
+					if (dlg.getOptionButton() == 0) 
+					{ 
+						updateSectionTable(); 
+			        	btn_Remove.setEnabled(true);
+			        	btn_Modify.setEnabled(true);
+					}
+					break;
+				}	
+				case 4: // Layers (Thickness)
+				{
+					SectionLayersDialog dlg = new SectionLayersDialog(frame, meshModel, null);
+					if (dlg.getOptionButton() == 0) 
+					{ 
+						updateSectionTable(); 
+			        	btn_Remove.setEnabled(true);
+			        	btn_Modify.setEnabled(true);
+					}
 					break;
 				}
-			} // fim do switch
-			
-
-			listPanel.setListData(this.updatesSectionNames());
-			listPanel.repaint();
-			listPanel.setSelectedValue(sec_name, true);
-			newSecIndex = listPanel.getSelectedIndex();
-			
-
-		    btn_Apply.setEnabled(true);
-		    btn_Add.setEnabled(false);
-		    btn_Remove.setEnabled(false);
-		    btn_Modify.setEnabled(false);
-		}
+			}
+    	}
+    	else
+    	{
+			Toolkit.getDefaultToolkit().beep();
+			String msg = bundle.getString("dlgMaterial_msg13");
+			frame.getStatusBar().addText(msg);
+			JOptionPane.showMessageDialog(this, msg,
+				bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
+    	}
     }
     
 //	****************************************************************************
@@ -695,10 +318,10 @@ public class ModelCrossSectionDialog extends JDialog implements ActionListener {
     /** Removes a cross section from a FEM Model*/
     private void removeCrossSection()
     {
-		if(listPanel.getSelectedValues().length != 0)
+		if(!meshModel.getDegenerationsList().isEmpty())
 		{
-			int i = listPanel.getSelectedIndex();
-			String secName = femModel.getDegenerationsList().get(i).getLabel();
+			secIndex  = tableSection.getSelectedRow();
+			String secName = meshModel.getDegenerationsList().get(secIndex).getLabel();
 			
 			int value;
 			value = JOptionPane.showConfirmDialog(this,
@@ -706,21 +329,15 @@ public class ModelCrossSectionDialog extends JDialog implements ActionListener {
 				bundle.getString("dlgAlertMsg1"), JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
 			if (value == JOptionPane.YES_OPTION)
 			{
-				femModel.getDegenerationsList().remove(i);
-				listPanel.setListData(this.updatesSectionNames());
-				listPanel.repaint();
-				listPanel.setSelectedIndex(0);
+				meshModel.getDegenerationsList().remove(secIndex);
+				updateSectionTable();
+				
+				if (meshModel.getDegenerationsList().isEmpty())
+				{
+		        	btn_Remove.setEnabled(false);
+		        	btn_Modify.setEnabled(false);
+				}
 			}
-		}
-		if(listPanel.getSelectedValues().length == 0)
-		{
-		    txtf_Area.setText("");
-		    txtf_Ix.setText("");
-		    txtf_Iy.setText("");
-		    txtf_Iz.setText("");
-		    txtf_H.setText("");
-		    txtf_FormFactorY.setText("");
-		    txtf_FormFactorZ.setText("");
 		}
     }
     
@@ -729,33 +346,30 @@ public class ModelCrossSectionDialog extends JDialog implements ActionListener {
     /** Modifies a cross section from a FEM Model*/
     private void modifyCrossSection()
     {
-		if(listPanel.getSelectedValues().length != 0)
-		{
-			newSecIndex = listPanel.getSelectedIndex();
-			
-			this.enablePropertiesFields(true);
-			
-		    btn_Apply.setEnabled(true);
-		    btn_Add.setEnabled(false);
-		    btn_Remove.setEnabled(false);
-		    btn_Modify.setEnabled(false);
-		}
+    	secIndex = tableSection.getSelectedRow();
+    	
+    	if (secIndex >= 0)
+    	{
+	    	Degeneration degen = meshModel.getDegenerationsList().get(secIndex);
+	    	
+	    	if (degen.getOriginalLabel().equalsIgnoreCase(bundle.getString("dlgCrossSec_msg16")))
+	    	{
+				SectionGenericDialog dlg = new SectionGenericDialog(frame, meshModel, degen);
+				if (dlg.getOptionButton() == 0) { updateSectionTable(); }
+	    	}
+	    	else if (degen.getOriginalLabel().equalsIgnoreCase(bundle.getString("dlgCrossSec_msg19")))
+	    	{
+				SectionThicknessDialog dlg = new SectionThicknessDialog(frame, meshModel, degen);
+				if (dlg.getOptionButton() == 0) { updateSectionTable(); }
+	    	}
+	    	else if (degen.getOriginalLabel().equalsIgnoreCase(bundle.getString("dlgCrossSec_msg20")))
+	    	{
+				SectionLayersDialog dlg = new SectionLayersDialog(frame, meshModel, degen);
+				if (dlg.getOptionButton() == 0) { updateSectionTable(); }
+	    	}
+    	}
     }
-    
-//  ****************************************************************************
-    
-    /** This method is used to enable or disable the properties fields. */
-    private void enablePropertiesFields(boolean op)
-    {
-		txtf_Area.setEditable(op);
-	    txtf_Ix.setEditable(op);
-	    txtf_Iy.setEditable(op);
-	    txtf_Iz.setEditable(op);
-	    txtf_H.setEditable(op);
-	    txtf_FormFactorY.setEditable(op);
-	    txtf_FormFactorZ.setEditable(op);
-    }
-     
+
 //  ****************************************************************************
     	
     /** Sets the dimensions for the components. */
@@ -774,146 +388,91 @@ public class ModelCrossSectionDialog extends JDialog implements ActionListener {
 
     	if (e.getSource() == btn_Apply)
     	{
-    		try {
-    			ArrayList<Degeneration> degen = femModel.getDegenerationsList();
-    			PrescribedDegeneration pdg = (PrescribedDegeneration)degen.get(this.newSecIndex);
-
-    			pdg.setArea(Double.valueOf(this.txtf_Area.getText()));
-    			pdg.setIx(Double.valueOf(this.txtf_Ix.getText()));
-    			pdg.setIy(Double.valueOf(this.txtf_Iy.getText()));
-    			pdg.setIz(Double.valueOf(this.txtf_Iz.getText()));
-    			pdg.setHeight(Double.valueOf(this.txtf_H.getText()));
-    			pdg.setFormFactorY(Double.valueOf(this.txtf_FormFactorY.getText()));
-    			pdg.setFormFactorZ(Double.valueOf(this.txtf_FormFactorZ.getText()));
-    			
-    			this.enablePropertiesFields(false);
-        		
-			    btn_Apply.setEnabled(false);
-			    btn_Add.setEnabled(true);
-			    btn_Remove.setEnabled(true);
-			    btn_Modify.setEnabled(true);
-        		this.setVisible(true);
-    		} 
-    		catch (Exception ex) 
-    		{
-    			Toolkit.getDefaultToolkit().beep();
-    			String msg = bundle.getString("dlgAlertMsg2");
-    			JOptionPane.showMessageDialog(this, msg,
-    				bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
-    			this.setVisible(true);
-    		}
+    		this.setVisible(false);
     	}
-    	else if (e.getSource() == cmb_Degeneration) { this.setCurrentPropertiesPanel(); }
     	else if (e.getSource() == btn_Add)          { this.addCrossSection(); }
     	else if (e.getSource() == btn_Remove)       { this.removeCrossSection(); }
     	else if (e.getSource() == btn_Modify)       { this.modifyCrossSection(); }
-    	else { this.setVisible(false); }  
+    	else 
+    	{ 
+    		this.setVisible(false); 
+    		this.dispose();
+    	}  
     } 
     
-//	****************************************************************************
+//  ****************************************************************************  
     
-    private void setCurrentPropertiesPanel()
-    {
-		switch (cmb_Degeneration.getSelectedIndex())
-		{
-			case 0: // Prescribed Section
-			{
-				propertiesPanel.removeAll();
-				propertiesPanel.add(this.getPrescribedSectionPanel());
-				propertiesPanel.repaint();
-				propertiesPanel.updateUI();
-				break;
-			}
-			case 1: // PreDefinedSection
-			{
-				propertiesPanel.removeAll();
-				propertiesPanel.add(this.getPreDefinedSectionPanel());
-				propertiesPanel.repaint();
-				propertiesPanel.updateUI();
-				break;
-			}
-			case 2: // DiscribedSection
-			{
-				propertiesPanel.removeAll();
-				propertiesPanel.add(this.getDiscribedSectionPanel());
-				propertiesPanel.repaint();
-				propertiesPanel.updateUI();
-				break;
-			}
-			case 3: // PrescribedThickness
-			{
-				propertiesPanel.removeAll();
-				propertiesPanel.add(this.getPrescribedThicknessPanel());
-				propertiesPanel.repaint();
-				propertiesPanel.updateUI();
-				break;
-			}
-			case 4: // DiscribedThickness
-			{
-				propertiesPanel.removeAll();
-				propertiesPanel.add(this.getDiscribedThicknessPanel());
-				propertiesPanel.repaint();
-				propertiesPanel.updateUI();
-				break;
-			}
-		} // fim do switch
-    }
-    
-//	****************************************************************************
-    
-    private void setCurrentPropertiesPanel2()
-    {
-    	ArrayList<Degeneration> dgList = femModel.getDegenerationsList();
-
-    	Degeneration degenType = dgList.get(newSecIndex);
-
-	    if (degenType instanceof PrescribedDegeneration) // Prescribed Section
+    /** Updates the name of the load cases by combination. */
+    private void updateSectionTable()
+    { 
+    	if (!meshModel.getDegenerationsList().isEmpty())
 	    {
-	    	PrescribedDegeneration pdg = (PrescribedDegeneration)dgList.get(newSecIndex);
-	
-	    	propertiesPanel.removeAll();
-	    	propertiesPanel.add(this.getPrescribedSectionPanel());
-	    	propertiesPanel.repaint();
-	    	propertiesPanel.updateUI();
-	
-	    	txtf_Area.setText(nf.format(pdg.getArea()));
-	    	txtf_Ix.setText(nf.format(pdg.getIx()));
-	    	txtf_Iy.setText(nf.format(pdg.getIy()));
-	    	txtf_Iz.setText(nf.format(pdg.getIz()));
-	    	txtf_H.setText(nf.format(pdg.getHeight()));
-	    	txtf_FormFactorY.setText(nf.format(pdg.getFormFactorY()));
-	    	txtf_FormFactorZ.setText(nf.format(pdg.getFormFactorZ()));
+        	ArrayList<Degeneration> degenerationList = meshModel.getDegenerationsList();
+            
+        	int nDg = degenerationList.size();
+	  		Object[][] cells = new Object[nDg][3];
+	    	
+	    	for (int i=0; i<nDg; i++)
+	    	{
+		  		cells[i][0] = i + 1;
+		  		cells[i][1] = degenerationList.get(i).getLabel();
+		  		cells[i][2] = degenerationList.get(i).getOriginalLabel();
+	    	}
+	    	sectionTabModel = new DTableModel(nDg, 3);
+	    	sectionTabModel.setDataVector(cells, columnName);
+	    	tableSection.setModel(sectionTabModel);
+	  		this.setTableColumnsSize();
+	  		tableSection.repaint();
 	    }
-//	    else if (degenType instanceof PrescribedDegeneration) // PreDefinedSection
-//	    {
-//	    	propertiesPanel.removeAll();
-//	    	propertiesPanel.add(this.getPreDefinedSectionPanel());
-//	    	propertiesPanel.repaint();
-//	    	propertiesPanel.updateUI();
-//	    }
-	    else if (degenType instanceof CrossSection) // DiscribedSection
-	    {
-	    	propertiesPanel.removeAll();
-	    	propertiesPanel.add(this.getDiscribedSectionPanel());
-	    	propertiesPanel.repaint();
-	    	propertiesPanel.updateUI();
-	    }
-//	    else if (degenType instanceof PrescribedDegeneration) // PrescribedThickness
-//	    {
-//	    	propertiesPanel.removeAll();
-//	    	propertiesPanel.add(this.getPrescribedThicknessPanel());
-//	    	propertiesPanel.repaint();
-//	    	propertiesPanel.updateUI();
-//	    }
-	    else if (degenType instanceof Thickness) // DiscribedThickness
-	    {
-	    	propertiesPanel.removeAll();
-	    	propertiesPanel.add(this.getDiscribedThicknessPanel());
-	    	propertiesPanel.repaint();
-	    	propertiesPanel.updateUI();
-	    }
-
+    	else
+    	{
+    		Object[][] cells = new Object[0][3];
+	  		sectionTabModel = new DTableModel(0, 3);
+	  		sectionTabModel.setDataVector(cells, columnName);
+	  		tableSection.setModel(sectionTabModel);
+	  		this.setTableColumnsSize();
+	  		tableSection.repaint();
+    	}
     }    
+    
+//	**************************************************************************** 
+    
+    /** Sets the size of all columns table. */
+    private void setTableColumnsSize()
+    {
+    	tableSection.getColumnModel().getColumn(0).setPreferredWidth(30);
+    	tableSection.getColumnModel().getColumn(1).setPreferredWidth(200);
+    	tableSection.getColumnModel().getColumn(2).setPreferredWidth(90);
+    }    
+    
+//	****************************************************************************  
+    
+    /** This class represents a table model. */
+    private class DTableModel extends DefaultTableModel {
+     	   
+     	private static final long serialVersionUID = 1L;
+
+     	public DTableModel(int nRows, int nColumns)
+    	{
+     		super.setRowCount(nRows);
+     		super.setColumnCount(nColumns);
+    	}
+     	
+     	@Override
+     	public boolean isCellEditable(int row, int col) {
+     		return false; 
+     	}
+    }     
+    
+//	****************************************************************************
+    
+    /** Return a JLabel called space and put it between the buttons. */
+    private JLabel includeSpace()
+    {
+        JLabel space = new JLabel();
+        this.setDimensionComponent(space, new Dimension(10, 10));
+    	return space;
+    }        
     
 //	****************************************************************************
     

@@ -25,8 +25,8 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.model.prep.MeshPrepModel;
 import br.ufmg.dees.insane.model.prep.ModelList;
+import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
 
 /** A dialog to read the model name <br>
  * @author Ferreira, Reginaldo & Pitangueira, Roque

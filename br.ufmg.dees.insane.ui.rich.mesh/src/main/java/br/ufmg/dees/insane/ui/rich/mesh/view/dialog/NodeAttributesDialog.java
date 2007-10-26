@@ -29,8 +29,8 @@ import javax.swing.JTabbedPane;
 import javax.swing.JTextField;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.model.femModel.FemModel;
-import br.ufmg.dees.insane.model.femModel.node.Node;
+import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
+import br.ufmg.dees.insane.model.prep.mesh.node.MeshNode;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 import br.ufmg.dees.insane.util.pointValues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
@@ -133,9 +133,9 @@ public class NodeAttributesDialog extends JDialog implements ActionListener {
 	private NumberFormat nf;
     private JTabbedPane tabbedPane;
     private ResourceBundle bundle;
-	private FemModel femModel;
-	private Node firstNode;
-	private ArrayList<Node> nodeList;
+	private MeshPrepModel meshModel;
+	private MeshNode firstNode;
+	private ArrayList<MeshNode> nodeList;
 	private String AnalysisType;
 	
 	private static Dimension dimPanelC1  = new Dimension(270, 190);
@@ -148,13 +148,13 @@ public class NodeAttributesDialog extends JDialog implements ActionListener {
 
 //	****************************************************************************  	
     
-    public NodeAttributesDialog(InternalInterfaceMesh parent, ArrayList<Node> nodelist)
+    public NodeAttributesDialog(InternalInterfaceMesh parent, ArrayList<MeshNode> nodelist)
 	{
     	this.intFrame = parent;
     	this.nodeList = nodelist;
     	this.firstNode = nodelist.get(0);
-    	this.femModel = intFrame.getController().getMeshModel().getFemModel();
-    	this.AnalysisType = femModel.getGlobalAnalysisModel().getLabel();
+    	this.meshModel = intFrame.getController().getMeshModel();
+    	this.AnalysisType = meshModel.getGlobalAnalysisModel().getLabel();
     	this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
     	this. w = 520;
     	init();
@@ -276,9 +276,9 @@ public class NodeAttributesDialog extends JDialog implements ActionListener {
 		restraintRry.setEnabled(enableKey[4]);
 		restraintRrz.setEnabled(enableKey[5]);
     	
-		if (firstNode.getNodeValues(Node.RESTRAINTS) != null)
+		if (firstNode.getNodeValues(MeshNode.RESTRAINTS) != null)
 		{
-			BooleanPointValues bpv = (BooleanPointValues)firstNode.getNodeValues(Node.RESTRAINTS);
+			BooleanPointValues bpv = (BooleanPointValues)firstNode.getNodeValues(MeshNode.RESTRAINTS);
 			restraintRdx.setSelected(bpv.getBooleanPointValue(0));
 			restraintRdy.setSelected(bpv.getBooleanPointValue(1));
 			restraintRdz.setSelected(bpv.getBooleanPointValue(2));
@@ -297,9 +297,9 @@ public class NodeAttributesDialog extends JDialog implements ActionListener {
 	    txtf_Ry.setEnabled(enableKey[4]);
 	    txtf_Rz.setEnabled(enableKey[5]);
 	    
-	    if (firstNode.getNodeValues(Node.PRE_STATE_VARIABLE) != null)
+	    if (firstNode.getNodeValues(MeshNode.PRE_STATE_VARIABLE) != null)
 	    {
-			DoublePointValues dpv = (DoublePointValues)firstNode.getNodeValues(Node.PRE_STATE_VARIABLE);
+			DoublePointValues dpv = (DoublePointValues)firstNode.getNodeValues(MeshNode.PRE_STATE_VARIABLE);
 			
 			txtf_Dx.setText(nf.format(dpv.getDoublePointValue(0)));
 			txtf_Dy.setText(nf.format(dpv.getDoublePointValue(1)));
@@ -310,15 +310,15 @@ public class NodeAttributesDialog extends JDialog implements ActionListener {
 	    }
 	    else
 	    {
-	    	Iterator<Node> itr = nodeList.iterator();
+	    	Iterator<MeshNode> itr = nodeList.iterator();
 			while(itr.hasNext())
 			{
-				Node node = itr.next();
+				MeshNode node = itr.next();
 				
 				DoublePointValues dualVar = new DoublePointValues();
 				for(int i=0; i<6; i++) 
 					{ dualVar.addPointValue(0.0); }
-				node.setNodeValues(Node.PRE_STATE_VARIABLE, dualVar);
+				node.setNodeValues(MeshNode.PRE_STATE_VARIABLE, dualVar);
 			}
 	    }
 	    
@@ -332,9 +332,9 @@ public class NodeAttributesDialog extends JDialog implements ActionListener {
 	    txtf_Msry.setEnabled(enableKey[4]);
 	    txtf_Msrz.setEnabled(enableKey[5]);
 	    
-	    if (firstNode.getNodeValues(Node.COEFFICIENTS_A) != null)
+	    if (firstNode.getNodeValues(MeshNode.COEFFICIENTS_A) != null)
 	    {
-			DoublePointValues dpv = (DoublePointValues)firstNode.getNodeValues(Node.COEFFICIENTS_A);
+			DoublePointValues dpv = (DoublePointValues)firstNode.getNodeValues(MeshNode.COEFFICIENTS_A);
 			
 			txtf_Msx.setText(nf.format(dpv.getDoublePointValue(0)));
 			txtf_Msy.setText(nf.format(dpv.getDoublePointValue(1)));
@@ -345,15 +345,15 @@ public class NodeAttributesDialog extends JDialog implements ActionListener {
 	    }
 	    else
 	    {
-	    	Iterator<Node> itr = nodeList.iterator();
+	    	Iterator<MeshNode> itr = nodeList.iterator();
 			while(itr.hasNext())
 			{
-				Node node = itr.next();
+				MeshNode node = itr.next();
 				
 				DoublePointValues dualVar = new DoublePointValues();
 				for(int i=0; i<6; i++) 
 					{ dualVar.addPointValue(0.0); }
-				node.setNodeValues(Node.COEFFICIENTS_A, dualVar);
+				node.setNodeValues(MeshNode.COEFFICIENTS_A, dualVar);
 			}
 	    }	    
 	    
@@ -367,9 +367,9 @@ public class NodeAttributesDialog extends JDialog implements ActionListener {
 	    txtf_Cry.setEnabled(enableKey[4]);
 	    txtf_Crz.setEnabled(enableKey[5]);
 	    
-	    if (firstNode.getNodeValues(Node.COEFFICIENTS_B) != null)
+	    if (firstNode.getNodeValues(MeshNode.COEFFICIENTS_B) != null)
 	    {
-			DoublePointValues dpv = (DoublePointValues)firstNode.getNodeValues(Node.COEFFICIENTS_B);
+			DoublePointValues dpv = (DoublePointValues)firstNode.getNodeValues(MeshNode.COEFFICIENTS_B);
 			
 			txtf_Cx.setText(nf.format(dpv.getDoublePointValue(0)));
 			txtf_Cy.setText(nf.format(dpv.getDoublePointValue(1)));
@@ -380,15 +380,15 @@ public class NodeAttributesDialog extends JDialog implements ActionListener {
 	    }
 	    else
 	    {
-	    	Iterator<Node> itr = nodeList.iterator();
+	    	Iterator<MeshNode> itr = nodeList.iterator();
 			while(itr.hasNext())
 			{
-				Node node = itr.next();
+				MeshNode node = itr.next();
 				
 				DoublePointValues dualVar = new DoublePointValues();
 				for(int i=0; i<6; i++) 
 					{ dualVar.addPointValue(0.0); }
-				node.setNodeValues(Node.COEFFICIENTS_B, dualVar);
+				node.setNodeValues(MeshNode.COEFFICIENTS_B, dualVar);
 			}
 	    }
 	    
@@ -402,11 +402,11 @@ public class NodeAttributesDialog extends JDialog implements ActionListener {
 	    txtf_Kry.setEnabled(enableKey[4]);
 	    txtf_Krz.setEnabled(enableKey[5]);
 	    
-		if ((firstNode.getNodeValues(Node.RESTRAINTS) != null) && 
-		   (firstNode.getNodeValues(Node.COEFFICIENTS_C) != null))
+		if ((firstNode.getNodeValues(MeshNode.RESTRAINTS) != null) && 
+		   (firstNode.getNodeValues(MeshNode.COEFFICIENTS_C) != null))
 		{
-			BooleanPointValues bpv = (BooleanPointValues)firstNode.getNodeValues(Node.RESTRAINTS);
-			DoublePointValues  dpv = (DoublePointValues)firstNode.getNodeValues(Node.COEFFICIENTS_C);
+			BooleanPointValues bpv = (BooleanPointValues)firstNode.getNodeValues(MeshNode.RESTRAINTS);
+			DoublePointValues  dpv = (DoublePointValues)firstNode.getNodeValues(MeshNode.COEFFICIENTS_C);
 
 			txtf_Kx.setText(nf.format(dpv.getDoublePointValue(0)));
 			txtf_Ky.setText(nf.format(dpv.getDoublePointValue(1)));
@@ -430,15 +430,15 @@ public class NodeAttributesDialog extends JDialog implements ActionListener {
 		}
 	    else
 	    {
-	    	Iterator<Node> itr = nodeList.iterator();
+	    	Iterator<MeshNode> itr = nodeList.iterator();
 			while(itr.hasNext())
 			{
-				Node node = itr.next();
+				MeshNode node = itr.next();
 				
 				DoublePointValues dualVar = new DoublePointValues();
 				for(int i=0; i<6; i++) 
 					{ dualVar.addPointValue(0.0); }
-				node.setNodeValues(Node.COEFFICIENTS_C, dualVar);
+				node.setNodeValues(MeshNode.COEFFICIENTS_C, dualVar);
 			}
 	    }
     }

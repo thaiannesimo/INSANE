@@ -37,8 +37,8 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 
 import br.ufmg.dees.insane.commons.dialogs.SimpleDialog;
-import br.ufmg.dees.insane.model.femModel.FemModel;
-import br.ufmg.dees.insane.model.femModel.node.Node;
+import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
+import br.ufmg.dees.insane.model.prep.mesh.node.MeshNode;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 import br.ufmg.dees.insane.util.pointValues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
@@ -68,16 +68,16 @@ public class NodeSpringDialog extends SimpleDialog {
 	public double Krx;
 	public double Kry;
 	public double Krz;
-	private FemModel femModel;
-	private Node firstNode;
+	private MeshPrepModel meshModel;
+	private MeshNode firstNode;
 	
 //*****************************************************************************
 	
-	public NodeSpringDialog(InternalInterfaceMesh parent, Node no) 
+	public NodeSpringDialog(InternalInterfaceMesh parent, MeshNode no) 
 	{
 		intFrame = parent;
-		femModel = intFrame.getController().getMeshModel().getFemModel();
-		gAnlType = femModel.getGlobalAnalysisModel().getLabel();
+		meshModel = intFrame.getController().getMeshModel();
+		gAnlType = meshModel.getGlobalAnalysisModel().getLabel();
 		firstNode = no;
 		
 		setUpFormat();
@@ -204,8 +204,8 @@ public class NodeSpringDialog extends SimpleDialog {
 	{
 		if (this.intFrame.getController().getSelection().size() == 1 )
 		{
-			BooleanPointValues bpv = (BooleanPointValues)firstNode.getNodeValues(Node.RESTRAINTS);
-			DoublePointValues dpv = (DoublePointValues)firstNode.getNodeValues(Node.COEFFICIENTS_C);
+			BooleanPointValues bpv = (BooleanPointValues)firstNode.getNodeValues(MeshNode.RESTRAINTS);
+			DoublePointValues dpv = (DoublePointValues)firstNode.getNodeValues(MeshNode.COEFFICIENTS_C);
 	
 			KxField  = new DecimalField(dpv.getDoublePointValue(0), 7, numberFormat);
 			KyField  = new DecimalField(dpv.getDoublePointValue(1), 7, numberFormat);

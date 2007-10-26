@@ -49,8 +49,7 @@ import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.material.PolarLinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.PolarVonMises;
 import br.ufmg.dees.insane.materialMedia.material.VonMises;
-import br.ufmg.dees.insane.model.femModel.FemModel;
-import br.ufmg.dees.insane.model.prep.MeshPrepModel;
+import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 
 /** This class represents a dialog to set a material in a FEM Model.
@@ -76,7 +75,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
     private Container container;
 	private NumberFormat nf;
     private ResourceBundle bundle;
-	private FemModel femModel;
+	private MeshPrepModel meshModel;
 
 	private int matIndex;
 		
@@ -92,7 +91,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 	{
     	this.intFrame = parent;
     	this.frame = (InsaneInterface)intFrame.getOwner();
-    	this.femModel = intFrame.getController().getMeshModel().getFemModel();
+    	this.meshModel = intFrame.getController().getMeshModel();
     	this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
     	this.w = 500;
   		columnName  = new String[2]; 
@@ -200,7 +199,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
  							
  						    matIndex = listPanel.getSelectedIndex();
  							
- 							ArrayList<Material> matList = femModel.getMaterialsList();
+ 							ArrayList<Material> matList = meshModel.getMaterialsList();
  							Material mat = matList.get(matIndex);
  							updateMatPropertiesPanel(mat);
  						}
@@ -262,7 +261,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
         
         propertiesPanel.add(scrollPanel);
         
-		ArrayList<Material> matList = femModel.getMaterialsList();
+		ArrayList<Material> matList = meshModel.getMaterialsList();
 		if (!matList.isEmpty())
 		{
 			Material mat = matList.get(0);
@@ -342,7 +341,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
     /** Updates the material names. */
     private String[] updatesMaterialNames()
     {    	      	
-    	ArrayList<Material> materialList = femModel.getMaterialsList();
+    	ArrayList<Material> materialList = meshModel.getMaterialsList();
            
     	int nMat = materialList.size();
     	materialNames = new String[nMat];
@@ -411,84 +410,84 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
     			// ( elast, shearmod, ni, shearfactor, thermalcoeff )
     			mat = new LinearElasticIsotropic(0, 0, 0.2, 1, 0);
     			mat.setLabel(newName);
-    			femModel.getMaterialsList().add(mat);
+    			meshModel.getMaterialsList().add(mat);
     		}    	
     		else if (currentMatMedia.equals("PolarLinearElasticIsotropic"))
     		{
     			// ( elast, shearmod, ni, thermalcoeff, alpha, eta, lf, lt )
     			mat = new PolarLinearElasticIsotropic(0, 0, 0.2, 0, 0, 0, 0, 0);
     			mat.setLabel(newName);
-    			femModel.getMaterialsList().add(mat);
+    			meshModel.getMaterialsList().add(mat);
     		}
     		else if (currentMatMedia.equals("LinearElasticOrthotropic")) 
     		{
     			// ( E1, E2, E3, nu12, nu13, nu23, G12, G13, G23, thermalcoeff, shearfactor ) 
     			mat = new LinearElasticOrthotropic(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1);
     			mat.setLabel(newName);
-    			femModel.getMaterialsList().add(mat);
+    			meshModel.getMaterialsList().add(mat);
     		}
     		else if (currentMatMedia.equals("LinearPlasticIsotropic"))
     		{
     			// ( elast, shearmod, ni, fy, thermalcoeff, shearfactor )
     			mat = new LinearPlasticIsotropic(0, 0, 0.2, 0, 0, 1);
     			mat.setLabel(newName);
-    			femModel.getMaterialsList().add(mat);
+    			meshModel.getMaterialsList().add(mat);
     		}
     		else if (currentMatMedia.equals("BilinearPlasticIsotropic"))
     		{
     			// ( elast, shearmod, ni, fy, thermalcoeff )
     			mat = new BilinearPlasticIsotropic(0, 0, 0.2, 0, 0);
     			mat.setLabel(newName);
-    			femModel.getMaterialsList().add(mat);
+    			meshModel.getMaterialsList().add(mat);
     		}
     		else if (currentMatMedia.equals("ConcreteNB1"))
     		{
     			// ( fck, ni, shearfactor )
     			mat = new ConcreteNB1(20.0, 0.2, 1);
     			mat.setLabel(newName);
-    			femModel.getMaterialsList().add(mat);
+    			meshModel.getMaterialsList().add(mat);
     		}
     		else if (currentMatMedia.equals("ConcreteEC2"))
     		{
     			// ( Ecm, Fcm, Dc1, Dcu, ni, shearfactor )
     			mat = new ConcreteEC2(0, 0, 0, 0, 0.2, 1);
     			mat.setLabel(newName);
-    			femModel.getMaterialsList().add(mat);
+    			meshModel.getMaterialsList().add(mat);
     		}
     		else if (currentMatMedia.equals("ConcreteCarreira"))
     		{
     			// ( E0, Fc, ec, Ft, et, ni, shearfactor)
     			mat = new ConcreteCarreira(0, 0, 0, 0, 0, 0.2, 1);
     			mat.setLabel(newName);
-    			femModel.getMaterialsList().add(mat);
+    			meshModel.getMaterialsList().add(mat);
     		}
     		else if (currentMatMedia.equals("ConcreteIzzudin2002"))
     		{
     			// ( Fc, Ec0, ni, shearfactor )
     			mat = new ConcreteIzzudin2002(0, 0, 0.2, 1);
     			mat.setLabel(newName);
-    			femModel.getMaterialsList().add(mat);
+    			meshModel.getMaterialsList().add(mat);
     		}
     		else if (currentMatMedia.equals("ConcreteSun1993"))
     		{
     			// ( Fc, ni, shearfactor )
     			mat = new ConcreteSun1993(0, 0.2, 1);
     			mat.setLabel(newName);
-    			femModel.getMaterialsList().add(mat);
+    			meshModel.getMaterialsList().add(mat);
     		}
     		else if (currentMatMedia.equals("VonMises"))
     		{
     			// (elast, hardening, ni, fy )
     			mat = new VonMises(0, 0, 0.2, 0);
     			mat.setLabel(newName);
-    			femModel.getMaterialsList().add(mat);
+    			meshModel.getMaterialsList().add(mat);
     		}
     		else if (currentMatMedia.equals("PolarVonMises"))
     		{
     			// (elast, hardening, ni, fy, alpha, eta, lf, lt)
     			mat = new PolarVonMises(0, 0, 0.2, 0, 0, 0, 0, 0);
     			mat.setLabel(newName);
-    			femModel.getMaterialsList().add(mat);
+    			meshModel.getMaterialsList().add(mat);
     		}
 
     		listPanel.setListData(this.updatesMaterialNames());
@@ -515,7 +514,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 		if(listPanel.getSelectedValues().length != 0)
 		{
 			//matIndex = listPanel.getSelectedIndex();
-			String matName = femModel.getMaterialsList().get(matIndex).getLabel();
+			String matName = meshModel.getMaterialsList().get(matIndex).getLabel();
 			
 			int value;
 			value = JOptionPane.showConfirmDialog(this,
@@ -523,7 +522,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 				bundle.getString("dlgAlertMsg1"), JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
 			if (value == JOptionPane.YES_OPTION)
 			{
-				femModel.getMaterialsList().remove(matIndex);
+				meshModel.getMaterialsList().remove(matIndex);
 				listPanel.setListData(this.updatesMaterialNames());
 				listPanel.repaint();
 				listPanel.setSelectedIndex(0);
@@ -575,7 +574,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 
     	if (e.getSource() == btn_Apply)
     	{
-    		Material mat = femModel.getMaterialsList().get(this.matIndex);
+    		Material mat = meshModel.getMaterialsList().get(this.matIndex);
 
     		ArrayList<String> keys = new ArrayList<String>();
     		Iterator<String> itr = mat.getMaterialValues().keySet().iterator();

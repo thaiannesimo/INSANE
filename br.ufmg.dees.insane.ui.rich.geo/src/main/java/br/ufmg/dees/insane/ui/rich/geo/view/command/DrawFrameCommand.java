@@ -236,7 +236,7 @@ public class DrawFrameCommand implements Command, Cloneable {
 	
 //  ****************************************************************************
 	
-    /** Impossible to redo - not implemented yet */
+    /** Restores the frame drawing. */
     public void redo()
     {
 		OpEulerMVFS opMVFS = new OpEulerMVFS(dataStructure);

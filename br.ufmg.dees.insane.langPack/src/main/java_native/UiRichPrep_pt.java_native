@@ -110,7 +110,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		
 		// Menu Mesh
 	    {"uiMesh", "Malha"},
-		{"uiMesh_TransfToFEM", "Transformar para FEM..."},
+		{"uiMesh_SetAttributes", "Definir atributos..."},
 		{"uiMesh_MkCurve", "Definir curva"},
 		{"uiMesh_MkRegion2", "Região Lofting"},
 		{"uiMesh_MkRegion3", "Região Trilinear"},
@@ -184,6 +184,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"uiCubicCurve", "Curva C\u00fabica"},
 		{"uiCircle", "C\u00edrculo"},
 		{"uiArc", "Arco (Centro, In\u00edcio, Fim)"},
+		{"uiBeam", "Viga..."},
 		{"uiFrame", "Pórtico..."},
 		{"uiGrid", "Grelha..."},
 		{"uiZPlane", "Fixar Z= "},
@@ -542,7 +543,37 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgCrossSec_msg6", "Remover a seção:  "},
 		{"dlgCrossSec_msg7", "Nova seção"},
 		{"dlgCrossSec_msg8", "Já existe uma seção com este nome."},
-		{"dlgCrossSec_msg9", "Modo"},
+		{"dlgCrossSec_msg9", "Criar seção da seguinte maneira..."},
+		{"dlgCrossSec_msg10", "Definir uma seção gerérica."},
+		{"dlgCrossSec_msg11", "Escolher uma seção pré-definida ( Retângulo, Circulo...)."},
+		{"dlgCrossSec_msg12", "Discretizar uma seção usando um editor."},
+		{"dlgCrossSec_msg13", "Definir uma espessura ( t = ? )."},
+		{"dlgCrossSec_msg14", "Discretizar uma espessura em camadas ( t = t1+t2+...tn )."},
+		{"dlgCrossSec_msg15", "Tipo"},
+		{"dlgCrossSec_msg16", "Genérica"},
+		{"dlgCrossSec_msg17", "Predefinida"},
+		{"dlgCrossSec_msg18", "Discreta"},
+		{"dlgCrossSec_msg19", "Espessura"},
+		{"dlgCrossSec_msg20", "Camadas"},
+		
+
+		// Section Generic Dialog
+		{"dlgSecGeneric_msg1", "Area da seção"},
+		{"dlgSecGeneric_msg2", "Mom. de Inércia à torsão ( Ix )"},
+		{"dlgSecGeneric_msg3", "Mom. de Inércia à flexão y ( Iy )"},
+		{"dlgSecGeneric_msg4", "Mom. de Inércia à flexão z ( Iz )"},
+		{"dlgSecGeneric_msg5", "Altura da seção"},
+		{"dlgSecGeneric_msg6", "Fator de forma Y"},
+		{"dlgSecGeneric_msg7", "Fator de forma Z"},
+		
+		
+		// Section Thickness Dialog
+		{"dlgSecThickness_msg1", "Espessura"},
+		
+		
+		// Section Layers Dialog
+		{"dlgSecLayers_msg1", "C"},
+		{"dlgSecLayers_msg2", "Camadas"},
 		
 		
 		// Material Dialog
@@ -559,6 +590,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgMaterial_msg10", "Já existe um material com este nome."},
 		{"dlgMaterial_msg11", "Esse campo precisa de um número real."},
 		{"dlgMaterial_msg12", "Ainda não definidos."},
+		{"dlgMaterial_msg13", "Os materiais ainda não foram definidos!"},
 		
 		
 		// Loading Dialog
@@ -605,6 +637,17 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		// Nodal Loads Dialog
 		{"dlgNodalLoads_msg0", "Carregamentos no nó."},
 		{"dlgNodalLoads_msg1", "Carregamento"},
+		{"dlgNodalLoads_msg3", "Remover cargas de todos os carregamentos?"},
+		
+		
+		// Bean Generator Dialog
+		{"dlgBeanGenerator_msg0", "Gerador de Viga Contínua."},
+		{"dlgBeanGenerator_msg1", "Exemplo"},
+		{"dlgBeanGenerator_msg2", "Dimensão dos vãos"},
+		{"dlgBeanGenerator_msg3", "Adicionar vão"},
+		{"dlgBeanGenerator_msg4", "Remover vão"},
+		{"dlgBeanGenerator_msg5", "Compr"},
+		{"dlgBeanGenerator_msg6", "A geometria de uma viga foi gerada."},
 
 		
 //------------------------------------------------------------------------------
@@ -855,6 +898,13 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"cmdTransfTo_msg3", "O Modelo de Elementos Finitos foi removido."},
 		{"cmdTransfTo_msg4", "Agora a malha pode ser editada novamente."},
 		{"cmdTransfTo_msg5", "Use o comando [ Malha >> Transformar para FEM... ]."},
+		
+		
+		// Command SetAttributesToMesh
+		{"cmdSetAttributesTo_msg1", "A malha está pronta para receber atributos."},
+		{"cmdSetAttributesTo_msg2", "A definição dos atributos foi cancelada."},
+		{"cmdSetAttributesTo_msg3", "Agora a malha pode ser editada novamente."},
+		{"cmdSetAttributesTo_msg4", "Use o comando [ Malha >> Definir attributos... ]."},
 		
 		
 		// Command Divide

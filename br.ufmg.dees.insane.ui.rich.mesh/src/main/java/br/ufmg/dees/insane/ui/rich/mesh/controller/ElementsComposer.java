@@ -13,8 +13,8 @@ import br.ufmg.dees.insane.commons.visualizable.EdgeVisualizable;
 import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.LineDraw;
 import br.ufmg.dees.insane.draw.StringDraw;
-import br.ufmg.dees.insane.model.femModel.FemModel;
-import br.ufmg.dees.insane.model.femModel.element.Element;
+import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
+import br.ufmg.dees.insane.model.prep.mesh.element.MeshElement;
 import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 import br.ufmg.dees.insane.util.IPoint3d;
@@ -31,7 +31,7 @@ import br.ufmg.dees.insane.util.IPoint3d;
 public class ElementsComposer implements Composable{
 	
 	private IView view;
-	private FemModel femModel;
+	private MeshPrepModel meshPrepModel;
 	private ArrayList<Draw> linesDrawList;
 	private boolean isOn = true;
 	private EdgeVisualizable edgeViewState;
@@ -45,10 +45,10 @@ public class ElementsComposer implements Composable{
 //	****************************************************************************
 	
 	/** This constructor receives the view and the femModel. */ 
-	public ElementsComposer(IView view, FemModel mdl)
+	public ElementsComposer(IView view, MeshPrepModel mdl)
 	{
 		this.view = view;
-		this.femModel = mdl;
+		this.meshPrepModel = mdl;
         this.edgeViewState = ((PrepViewState)view.getViewState()).getEdgeVisualizable();
 	}
 	
@@ -61,10 +61,10 @@ public class ElementsComposer implements Composable{
 	{
         linesDrawList   = new ArrayList<Draw>();
         
-        ListIterator<Element> itr_elem = femModel.getElementsList().listIterator();
+        ListIterator<MeshElement> itr_elem = meshPrepModel.getElementsList().listIterator();
         while (itr_elem.hasNext())
         {
-        	Element elem = itr_elem.next();
+        	MeshElement elem = itr_elem.next();
         	if(!this.edgeViewState.getInvisibleList().contains(elem))
         	{
         		LineDraw lnDraw = new LineDraw(elem.getNode(0).getPoint(),elem.getNode(1).getPoint(),this.view, elem);  
@@ -92,7 +92,7 @@ public class ElementsComposer implements Composable{
         while(lns.hasNext())
         {
         	LineDraw drawLine = (LineDraw)lns.next();
-        	Element elem = (Element)drawLine.getRepresents();
+        	MeshElement elem = (MeshElement)drawLine.getRepresents();
 
             drawLine.setLabelOn(false);
             drawLine.setColor(this.edgeViewState.getColor());

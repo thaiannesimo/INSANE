@@ -26,10 +26,10 @@ import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumnModel;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.model.femModel.FemModel;
-import br.ufmg.dees.insane.model.femModel.load.LoadCase;
-import br.ufmg.dees.insane.model.femModel.load.LoadCombination;
-import br.ufmg.dees.insane.model.femModel.load.Loading;
+import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
+import br.ufmg.dees.insane.model.prep.mesh.load.MeshLoadCase;
+import br.ufmg.dees.insane.model.prep.mesh.load.MeshLoadCombination;
+import br.ufmg.dees.insane.model.prep.mesh.load.MeshLoading;
 import br.ufmg.dees.insane.util.scalarFunction.ConstantFunction;
 import br.ufmg.dees.insane.util.scalarFunction.ScalarFunction;
 
@@ -57,8 +57,8 @@ public class AddCombinationDialog extends JDialog implements ActionListener{
     private int w;
     private DTableModel combTabModel;
     private JTable tableComb;
-    private FemModel femModel;
-    private LoadCombination currentComb;
+    private MeshPrepModel meshModel;
+    private MeshLoadCombination currentComb;
     private JComboBox loadCombo;
     
 //-----------------------------------------------------------------------------
@@ -66,10 +66,10 @@ public class AddCombinationDialog extends JDialog implements ActionListener{
 //-----------------------------------------------------------------------------
     
 	/** The default Constructor. */
-    public AddCombinationDialog(InsaneInterface frame, FemModel femModel, 
-    		                    ArrayList<String> listNames, LoadCombination current)
+    public AddCombinationDialog(InsaneInterface frame, MeshPrepModel meshModel, 
+    		                    ArrayList<String> listNames, MeshLoadCombination current)
     {
-        this.femModel = femModel;
+        this.meshModel = meshModel;
         this.listNames = listNames;
         this.currentComb = current;
         this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
@@ -173,7 +173,7 @@ public class AddCombinationDialog extends JDialog implements ActionListener{
         
   		loadCombo = new JComboBox();
         
-    	ArrayList<Loading> loadingList = femModel.getLoadingList();
+    	ArrayList<MeshLoading> loadingList = meshModel.getLoadingList();
         for (int i=0; i<loadingList.size(); i++)
         {
         	loadCombo.addItem(loadingList.get(i).getLabel());
@@ -182,7 +182,6 @@ public class AddCombinationDialog extends JDialog implements ActionListener{
         
         TableColumnModel columnModel = tableComb.getColumnModel();
         columnModel.getColumn(1).setCellEditor(new DefaultCellEditor(loadCombo));
-
         
   		//----------------------------------------------------------------------
 
@@ -306,18 +305,18 @@ public class AddCombinationDialog extends JDialog implements ActionListener{
     	
     	if (this.currentComb == null)
     	{
-    		LoadCombination newLoadComb = new LoadCombination();
+    		MeshLoadCombination newLoadComb = new MeshLoadCombination();
     		newLoadComb.setLabel(txtf_Name.getText());
 
     		for (int i=0; i<tableComb.getRowCount(); i++)
     		{
-    			LoadCase loadCase = new LoadCase();
+    			MeshLoadCase loadCase = new MeshLoadCase();
     			loadCase.setLabel((String)combTabModel.getValueAt(i, 1));
     			loadCase.setIsIncremental(false);
     			loadCase.setScalarFunction(function);
     			newLoadComb.add(loadCase);
     		}
-    		femModel.getLoadCombinationsList().add(newLoadComb);
+    		meshModel.getLoadCombinationsList().add(newLoadComb);
     	}
     	else
     	{
@@ -326,7 +325,7 @@ public class AddCombinationDialog extends JDialog implements ActionListener{
     		
     		for (int i=0; i<tableComb.getRowCount(); i++)
     		{
-    			LoadCase loadCase = new LoadCase();
+    			MeshLoadCase loadCase = new MeshLoadCase();
     			loadCase.setLabel((String)combTabModel.getValueAt(i, 1));
     			loadCase.setIsIncremental(false);
     			loadCase.setScalarFunction(function);
@@ -352,16 +351,20 @@ public class AddCombinationDialog extends JDialog implements ActionListener{
     /** Removes the selected line at load cases table */
     private void removeLoadCase()
     {
+        TableColumnModel columnModel = tableComb.getColumnModel();
+        columnModel.getColumn(1).getCellEditor().stopCellEditing();
+    	
     	int sel = tableComb.getSelectedRow();
-        combTabModel.removeRow(sel);
-
-        tableComb.repaint();
-
-        for (int i=0; i<tableComb.getRowCount(); i++)
-        { 
-        	combTabModel.setValueAt(i+1, i, 0); 
-        }
-        tableComb.repaint();
+    	
+    	if (sel >=0)
+    	{
+	        combTabModel.removeRow(sel);
+	        
+	        for (int i=0; i<tableComb.getRowCount(); i++)
+	        { 
+	        	combTabModel.setValueAt(i+1, i, 0); 
+	        }
+    	}
     }       
     
 //  ****************************************************************************

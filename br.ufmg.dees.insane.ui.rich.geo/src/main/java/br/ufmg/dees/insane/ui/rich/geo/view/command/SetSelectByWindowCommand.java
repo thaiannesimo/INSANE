@@ -62,6 +62,7 @@ public class SetSelectByWindowCommand implements Command {
     {
     	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
     	((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdSelect_msg6"));
+    	
     	intFrame.getView().getDrawingArea().removeAllCommands();
     	ClickCmd = new SelectByWindowCommand(intFrame);
     	intFrame.getView().getDrawingArea().setClickedCommand(ClickCmd);

@@ -34,7 +34,7 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.dialogs.SimpleDialog;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.model.femModel.node.Node;
+import br.ufmg.dees.insane.model.prep.mesh.node.MeshNode;
 import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.NodeSpringDialog;
@@ -73,16 +73,16 @@ public class NodeSpringCommand implements Command, Cloneable {
 		this.controller = (MeshPrepController)this.intFrame.getController();
 		this.selected = controller.getSelection();
 		
-		ArrayList<Node> nodeList = new ArrayList<Node>();
+		ArrayList<MeshNode> nodeList = new ArrayList<MeshNode>();
 		if (!selected.isEmpty())
 		{
 			for (int i=0; i<selected.size(); i++)
 			{
 				Object obj = selected.get(i);
-				if (obj instanceof Node)
+				if (obj instanceof MeshNode)
 				{ 
-					Node node = (Node)obj;
-					if (node.getNodeValues(Node.COEFFICIENTS_C) == null)
+					MeshNode node = (MeshNode)obj;
+					if (node.getNodeValues(MeshNode.COEFFICIENTS_C) == null)
 						{ this.initNodeValues(node); }
 					nodeList.add(node); 
 				}
@@ -100,7 +100,7 @@ public class NodeSpringCommand implements Command, Cloneable {
 			{
 				for (int i=0; i<nodeList.size(); i++)
 				{
-					Node node = nodeList.get(i);
+					MeshNode node = nodeList.get(i);
 
 					DoublePointValues dpv = new DoublePointValues();
 					dpv.addPointValue(dlg.Kx);
@@ -109,7 +109,7 @@ public class NodeSpringCommand implements Command, Cloneable {
 					dpv.addPointValue(dlg.Krx);
 					dpv.addPointValue(dlg.Kry);
 					dpv.addPointValue(dlg.Krz);
-					node.setNodeValues(Node.COEFFICIENTS_C, dpv);
+					node.setNodeValues(MeshNode.COEFFICIENTS_C, dpv);
 
 				}// for
 				controller.getMeshModel().update();
@@ -135,13 +135,13 @@ public class NodeSpringCommand implements Command, Cloneable {
 //  ****************************************************************************
 	
 	/** Initializing the NodeValues at the Key "COEFFICIENTS_C" */
-	private void initNodeValues(Node node)
+	private void initNodeValues(MeshNode node)
 	{
 		DoublePointValues coefC = new DoublePointValues();
 		
 		for(int i=0; i<6; i++) { coefC.addPointValue(0.0); }
 
-		node.setNodeValues(Node.COEFFICIENTS_C, coefC);
+		node.setNodeValues(MeshNode.COEFFICIENTS_C, coefC);
 	}	
 	
 //*****************************************************************************

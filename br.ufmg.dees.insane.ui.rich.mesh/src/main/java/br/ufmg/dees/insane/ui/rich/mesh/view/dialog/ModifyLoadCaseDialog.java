@@ -24,8 +24,8 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.model.femModel.load.LoadCase;
-import br.ufmg.dees.insane.model.femModel.load.LoadCombination;
+import br.ufmg.dees.insane.model.prep.mesh.load.MeshLoadCase;
+import br.ufmg.dees.insane.model.prep.mesh.load.MeshLoadCombination;
 import br.ufmg.dees.insane.util.scalarFunction.ConstantFunction;
 import br.ufmg.dees.insane.util.scalarFunction.HarmonicFunction;
 import br.ufmg.dees.insane.util.scalarFunction.RampFunction;
@@ -64,14 +64,14 @@ public class ModifyLoadCaseDialog extends JDialog implements ActionListener {
     private Container container;
 	private NumberFormat nf;
     private ResourceBundle bundle;
-    private LoadCombination loadComb;
-    private LoadCase loadCase;
+    private MeshLoadCombination loadComb;
+    private MeshLoadCase loadCase;
 
 		
 //	****************************************************************************  	
     
     public ModifyLoadCaseDialog(JDialog owner, InsaneInterface parent, 
-    		                    LoadCombination loadComb, LoadCase loadCase)
+    		 MeshLoadCombination loadComb, MeshLoadCase loadCase)
 	{
     	this.frame = parent;
     	this.loadComb = loadComb;

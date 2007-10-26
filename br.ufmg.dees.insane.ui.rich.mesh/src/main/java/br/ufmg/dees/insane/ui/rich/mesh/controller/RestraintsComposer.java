@@ -12,8 +12,8 @@ import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.RestraintsDraw;
-import br.ufmg.dees.insane.model.femModel.FemModel;
-import br.ufmg.dees.insane.model.femModel.node.Node;
+import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
+import br.ufmg.dees.insane.model.prep.mesh.node.MeshNode;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.pointValues.PointValues;
 
@@ -29,7 +29,7 @@ import br.ufmg.dees.insane.util.pointValues.PointValues;
 public class RestraintsComposer implements Composable{
 	
 	private IView view;
-	private FemModel femModel;
+	private MeshPrepModel meshPrepModel;
 	private ArrayList<Draw> restraintsDrawList;
 	private boolean isOn = true;
 	public static final String RESTRAINTS_COMPOSER = "RESTRAINTS_COMPOSER";
@@ -42,10 +42,10 @@ public class RestraintsComposer implements Composable{
 //	****************************************************************************
 	
 	/** This constructor receives the view and the meshModel. */ 
-	public RestraintsComposer(IView view, FemModel mdl)
+	public RestraintsComposer(IView view, MeshPrepModel mdl)
 	{
 		this.view = view;
-		this.femModel = mdl;
+		this.meshPrepModel = mdl;
 	}
 	
 //	****************************************************************************
@@ -58,11 +58,11 @@ public class RestraintsComposer implements Composable{
 		restraintsDrawList = new ArrayList<Draw>(); 
 		
 		Draw draw;
-        ListIterator<Node> itr_node = femModel.getNodesList().listIterator();
+        ListIterator<MeshNode> itr_node = meshPrepModel.getNodesList().listIterator();
 		while(itr_node.hasNext())
 		{
-			Node node = itr_node.next();
-			PointValues restraints = node.getNodeValues(Node.RESTRAINTS);
+			MeshNode node = itr_node.next();
+			PointValues restraints = node.getNodeValues(MeshNode.RESTRAINTS);
 			if(restraints!=null)
 			{
 					IPoint3d p3d = node.getPoint();

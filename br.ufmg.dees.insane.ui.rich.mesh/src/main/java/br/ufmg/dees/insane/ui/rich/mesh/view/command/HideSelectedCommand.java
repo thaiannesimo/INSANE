@@ -32,14 +32,14 @@ import java.util.ListIterator;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.model.femModel.FemModel;
-import br.ufmg.dees.insane.model.femModel.element.Element;
-import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
+import br.ufmg.dees.insane.model.prep.mesh.element.MeshElement;
+import br.ufmg.dees.insane.model.prep.mesh.node.MeshNode;
 import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
@@ -57,7 +57,7 @@ public class HideSelectedCommand implements Command {
     private HalfEdgeDataStructure HalfEdgeDataStructure;
     private ArrayList<Object> selected;
     private ArrayList<Edge> edgeList;
-    private ArrayList<Element> elementList;
+    private ArrayList<MeshElement> elementList;
     private ArrayList<Face> faceList;
    
 // *****************************************************************************
@@ -76,7 +76,7 @@ public class HideSelectedCommand implements Command {
         selected = new ArrayList<Object>();
         edgeList = new ArrayList<Edge>();
         faceList = new ArrayList<Face>();
-        elementList = new ArrayList<Element>();
+        elementList = new ArrayList<MeshElement>();
     	
     	this.frame = (InsaneInterface)intFrame.getOwner();
     	this.controller = (MeshPrepController)this.intFrame.getView().getController();
@@ -103,9 +103,9 @@ public class HideSelectedCommand implements Command {
         			this.facesToHidden(edge);
         		}
         		
-        		if (obj instanceof Element)
+        		if (obj instanceof MeshElement)
         		{
-        			Element elem = (Element)obj;
+        			MeshElement elem = (MeshElement)obj;
         			((PrepViewState)this.intFrame.getView().getViewState()).getEdgeVisualizable().getInvisibleList().add(elem);
         		}
         		
@@ -116,9 +116,9 @@ public class HideSelectedCommand implements Command {
         			this.edgesToHidden(v);
         		}
         		
-        		if (obj instanceof Node)
+        		if (obj instanceof MeshNode)
         		{
-        			Node no = (Node)obj;
+        			MeshNode no = (MeshNode)obj;
         			((PrepViewState)this.intFrame.getView().getViewState()).getVertexVisualizable().getInvisibleList().add(no);
         			this.elementsToHidden(no);
         		}
@@ -147,7 +147,7 @@ public class HideSelectedCommand implements Command {
         	// Hide the edges the contains the hidden vertex.
         	for (int m=0; m<elementList.size(); m++)
         	{
-        		Element elem = elementList.get(m);
+        		MeshElement elem = elementList.get(m);
         		((PrepViewState)this.intFrame.getView().getViewState()).getEdgeVisualizable().getInvisibleList().add(elem);
         	}
         	
@@ -203,14 +203,14 @@ public class HideSelectedCommand implements Command {
 //  *****************************************************************************		
 	
     /** Stores the elements that must be hidden. */
-    private void elementsToHidden(Node no)
+    private void elementsToHidden(MeshNode no)
     {
-    	FemModel femModel = this.intFrame.getController().getMeshModel().getFemModel();
+    	MeshPrepModel meshModel = this.intFrame.getController().getMeshModel();
 
-		ListIterator<Element> itr = femModel.getElementsList().listIterator();
+		ListIterator<MeshElement> itr = meshModel.getElementsList().listIterator();
 		while (itr.hasNext())
 		{
-			Element elem = itr.next();
+			MeshElement elem = itr.next();
 			if(elem.getNode(no.getLabel()) != null) { elementList.add(elem); }
 		}
     }    
