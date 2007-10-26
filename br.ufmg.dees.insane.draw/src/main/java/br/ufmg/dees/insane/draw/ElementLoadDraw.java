@@ -35,6 +35,7 @@ import java.util.ArrayList;
 import java.util.Vector;
 
 import br.ufmg.dees.insane.commons.view.IView;
+import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.IValue;
 
@@ -47,10 +48,13 @@ public class ElementLoadDraw extends Draw{
     protected Color loadColor = Color.red;
     protected IValue value;
     private ArrayList<Draw> drawList = new ArrayList<Draw>();
-
+    protected IMatrix rotationMatrix;
+    
+    
     public ElementLoadDraw(IValue value, IView view){
 	this.value = value;
 	this.setView(view);
+	this.rotationMatrix = new IMatrix(3,3);
 	this.setRepresents(value);
     }
 
@@ -63,6 +67,7 @@ public class ElementLoadDraw extends Draw{
 	    for(int i=0;i<value.getPoints().size();i++){
 		IPoint3d pnt = value.getPoints().get(i);
 		NodalLoadDraw draw = new NodalLoadDraw.FX(pnt,this.getView(),pnt);
+		draw.setRotationMatrix(rotationMatrix);
 		//FXDS draw = new FXDS(pnt,this.getView());
 		if(value.getValues().get(i)>0.0000000001){
 		    draw.setScale(value.getValues().get(i)/minMax[1]);
@@ -90,6 +95,7 @@ public class ElementLoadDraw extends Draw{
 	    for(int i=0;i<value.getPoints().size();i++){
 		IPoint3d pnt = value.getPoints().get(i);
 		NodalLoadDraw draw = new NodalLoadDraw.FY(pnt,this.getView(),pnt);
+		draw.setRotationMatrix(rotationMatrix);
 		//FYDS draw = new FYDS(pnt,this.getView());
 		if(Math.abs(value.getValues().get(i))>0.0000000001){
 		    draw.setScale(Math.abs(value.getValues().get(i))/minMax[1]);
@@ -113,6 +119,7 @@ public class ElementLoadDraw extends Draw{
 	    for(int i=0;i<value.getPoints().size();i++){
 		IPoint3d pnt = value.getPoints().get(i);
 		NodalLoadDraw draw = new NodalLoadDraw.FZ(pnt,this.getView(),pnt);
+		draw.setRotationMatrix(rotationMatrix);
 		draw.h = 10;
 		draw.o = 15;
 		//FZDS draw = new FZDS(pnt,this.getView());
@@ -162,6 +169,14 @@ public class ElementLoadDraw extends Draw{
     public Vector<Object> getShapes() {
 	// TODO Auto-generated method stub
 	return null;
+    }
+
+    public IMatrix getRotationMatrix() {
+        return rotationMatrix;
+    }
+
+    public void setRotationMatrix(IMatrix rotationMatrix) {
+        this.rotationMatrix = rotationMatrix;
     }
 
 }// end of the NodalLoadDraw class

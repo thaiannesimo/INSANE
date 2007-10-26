@@ -500,19 +500,14 @@ public class FrameElement extends Element {
 
 	IMatrix rt = ((FrameElmAnalysis)this.getAnalysisModel()).getRotationMatrix(null, cn);
 	rt.transpose();
-//	IMatrix t = this.getAnalysisModel().getTranslationMatrix(null, cn);
-//	IMatrix ti = new IMatrix(3,3);
-//	ti.setElement(0,0,1/t.getElement(0,0));
-//	ti.setElement(1,1,1/t.getElement(1,1));
-//	ti.setElement(2,2,1/t.getElement(2,2));
-	
+	IMatrix t = this.getAnalysisModel().getTranslationMatrix(null, cn);
 	
 	double[] aux = {p.x,p.y,p.z};
 	IVector v = new IVector(aux);
 	IVector temp = rt.mul(v);
-	//IVector res = ti.mul(temp);
-	IPoint3d pRes = new IPoint3d(point1.x+temp.getElement(0),point1.y+temp.getElement(1),point1.z+temp.getElement(2));
-	//IPoint3d pRes = new IPoint3d(temp.getElement(0),temp.getElement(1),temp.getElement(2));
+	IPoint3d pRes = new IPoint3d(t.getElement(0, 0)+temp.getElement(0),
+			t.getElement(1, 1)+temp.getElement(1),
+			t.getElement(2, 2)+temp.getElement(2));
 	return pRes;
     }
 

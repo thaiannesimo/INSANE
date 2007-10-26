@@ -40,7 +40,9 @@ import java.awt.Stroke;
 import java.util.Vector;
 
 import br.ufmg.dees.insane.commons.view.IView;
+import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IPoint3d;
+import br.ufmg.dees.insane.util.IVector;
 
 /**
  * @author Fonseca, Flavio & Pitangueira, Roque & Penna, Samuel
@@ -60,11 +62,15 @@ public abstract class NodalLoadDraw extends Draw{
     //arrow length
     public double l = 1;
 
+    protected IMatrix rotationMatrix;
+    
     public static class FX extends NodalLoadDraw{
 
         public FX(IPoint3d vo, IView view, Object represents){
             this.vo = vo;
             this.setView(view);
+            this.rotationMatrix = new IMatrix(3,3);
+            this.rotationMatrix.setZero();
             this.setRepresents(represents);
         }
 
@@ -86,7 +92,7 @@ public abstract class NodalLoadDraw extends Draw{
             Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
             IPoint3d aux2 = new IPoint3d(this.getView().getDrawingArea().getWorldPoint(auxView2));
             double delta = n * aux2.distance(aux);
-
+            
             IPoint3d pw0 = new IPoint3d(vo.x - delta*scale*l, vo.y, vo.z);
             IPoint3d pw1 = new IPoint3d(vo.x, vo.y, vo.z);
             IPoint3d pw2 = new IPoint3d(vo.x - delta / h, vo.y + delta / o, vo.z);
@@ -95,6 +101,14 @@ public abstract class NodalLoadDraw extends Draw{
             IPoint3d pw5 = new IPoint3d(vo.x - delta / h, vo.y, vo.z - delta / o);
             IPoint3d pw6 = new IPoint3d(vo.x - delta / h, vo.y, vo.z);
 
+//            pw0 = this.rotate(pw0);
+//            pw1 = this.rotate(pw1);
+//            pw2 = this.rotate(pw2);
+//            pw3 = this.rotate(pw3);
+//            pw4 = this.rotate(pw4);
+//            pw5 = this.rotate(pw5);
+//            pw6 = this.rotate(pw6);
+            
             Point p0 = this.transform(pw0);
             Point p1 = this.transform(pw1);
             Point p2 = this.transform(pw2);
@@ -174,6 +188,8 @@ public abstract class NodalLoadDraw extends Draw{
         public FY(IPoint3d vo, IView view, Object represents){
             this.vo = vo;
             this.setView(view);
+            this.rotationMatrix = new IMatrix(3,3);
+            this.rotationMatrix.setZero();
             this.setRepresents(represents);
         }
 
@@ -196,6 +212,22 @@ public abstract class NodalLoadDraw extends Draw{
             IPoint3d aux2 = new IPoint3d(this.getView().getDrawingArea().getWorldPoint(auxView2));
             double delta = n * aux2.distance(aux);
 
+//            double[] deltaAux = {0,0,delta};
+//            IVector vd = new IVector(deltaAux);
+//            vd = rotateVector(vd);
+//            
+//            double vdx = vd.getElement(0);
+//            double vdy = vd.getElement(1);
+//            double vdz = vd.getElement(2);
+//            
+//            IPoint3d pw0 = new IPoint3d(vo.x +vdx, vo.y +vdy - delta*scale*l, vo.z +vdz);
+//            IPoint3d pw1 = new IPoint3d(vo.x +vdx, vo.y +vdy , vo.z);
+//            IPoint3d pw2 = new IPoint3d(vo.x +vdx + delta / o, vo.y +vdy  - delta / h, vo.z +vdz);
+//            IPoint3d pw3 = new IPoint3d(vo.x +vdx - delta / o, vo.y +vdy  - delta / h, vo.z +vdz);
+//            IPoint3d pw4 = new IPoint3d(vo.x +vdx, vo.y +vdy  - delta / h, vo.z + delta / o +vdz);
+//            IPoint3d pw5 = new IPoint3d(vo.x +vdx, vo.y +vdy  - delta / h, vo.z - delta / o +vdz);
+//            IPoint3d pw6 = new IPoint3d(vo.x +vdx, vo.y +vdy  - delta / h, vo.z +vdz);
+            
             IPoint3d pw0 = new IPoint3d(vo.x, vo.y - delta*scale*l, vo.z);
             IPoint3d pw1 = new IPoint3d(vo.x, vo.y, vo.z);
             IPoint3d pw2 = new IPoint3d(vo.x + delta / o, vo.y - delta / h, vo.z);
@@ -203,6 +235,14 @@ public abstract class NodalLoadDraw extends Draw{
             IPoint3d pw4 = new IPoint3d(vo.x, vo.y - delta / h, vo.z + delta / o);
             IPoint3d pw5 = new IPoint3d(vo.x, vo.y - delta / h, vo.z - delta / o);
             IPoint3d pw6 = new IPoint3d(vo.x, vo.y - delta / h, vo.z);
+
+//            pw0 = this.rotate(pw0);
+//            pw1 = this.rotate(pw1);
+//            pw2 = this.rotate(pw2);
+//            pw3 = this.rotate(pw3);
+//            pw4 = this.rotate(pw4);
+//            pw5 = this.rotate(pw5);
+//            pw6 = this.rotate(pw6);
 
             Point p0 = this.transform(pw0);
             Point p1 = this.transform(pw1);
@@ -283,6 +323,8 @@ public abstract class NodalLoadDraw extends Draw{
         public FZ(IPoint3d vo, IView view, Object represents){
             this.vo = vo;
             this.setView(view);
+            this.rotationMatrix = new IMatrix(3,3);
+            this.rotationMatrix.setZero();
             this.setRepresents(represents);
         }
         
@@ -304,6 +346,24 @@ public abstract class NodalLoadDraw extends Draw{
             Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
             IPoint3d aux2 = new IPoint3d(this.getView().getDrawingArea().getWorldPoint(auxView2));
             double delta = n * aux2.distance(aux);
+            
+//            double[] deltaAux = {0,0,delta};
+//            
+//            IVector vd = new IVector(deltaAux);
+//            vd = rotateVector(vd);
+//            
+//            double vdx = vd.getElement(0);
+//            double vdy = vd.getElement(0);
+//            double vdz = vd.getElement(0);
+//            
+//            
+//            IPoint3d pw0 = new IPoint3d(vo.x +vdx, vo.y+vdy, vo.z - delta*scale*l +vdz*scale*l);
+//            IPoint3d pw1 = new IPoint3d(vo.x, vo.y, vo.z);
+//            IPoint3d pw2 = new IPoint3d(vo.x +vdx + delta / o, vo.y+vdy, vo.z - delta / h +vdz);
+//            IPoint3d pw3 = new IPoint3d(vo.x +vdx - delta / o, vo.y+vdy, vo.z - delta / h +vdz);
+//            IPoint3d pw4 = new IPoint3d(vo.x +vdx, vo.y + delta / o+vdy, vo.z - delta / h +vdz);
+//            IPoint3d pw5 = new IPoint3d(vo.x +vdx, vo.y - delta / o+vdy, vo.z - delta / h +vdz);
+//            IPoint3d pw6 = new IPoint3d(vo.x +vdx, vo.y +vdy, vo.z - delta / h +vdz);
 
             IPoint3d pw0 = new IPoint3d(vo.x, vo.y, vo.z - delta*scale*l);
             IPoint3d pw1 = new IPoint3d(vo.x, vo.y, vo.z);
@@ -313,6 +373,14 @@ public abstract class NodalLoadDraw extends Draw{
             IPoint3d pw5 = new IPoint3d(vo.x, vo.y - delta / o, vo.z - delta / h);
             IPoint3d pw6 = new IPoint3d(vo.x, vo.y, vo.z - delta / h);
 
+//            pw0 = this.rotate(pw0);
+//            pw1 = this.rotate(pw1);
+//            pw2 = this.rotate(pw2);
+//            pw3 = this.rotate(pw3);
+//            pw4 = this.rotate(pw4);
+//            pw5 = this.rotate(pw5);
+//            pw6 = this.rotate(pw6);
+            
             Point p0 = this.transform(pw0);
             Point p1 = this.transform(pw1);
             Point p2 = this.transform(pw2);
@@ -392,6 +460,7 @@ public abstract class NodalLoadDraw extends Draw{
         public MX(IPoint3d vo, IView view, Object represents){
             this.vo = vo;
             this.setView(view);
+            this.rotationMatrix = new IMatrix(3,3);
             this.setRepresents(represents);
         }
 
@@ -427,6 +496,19 @@ public abstract class NodalLoadDraw extends Draw{
             IPoint3d pw10 = new IPoint3d(vo.x - 2 * delta / h, vo.y, vo.z - delta / o);
             IPoint3d pw11 = new IPoint3d(vo.x - 2 * delta / h, vo.y, vo.z);
 
+//            pw0 = this.rotate(pw0);
+//            pw1 = this.rotate(pw1);
+//            pw2 = this.rotate(pw2);
+//            pw3 = this.rotate(pw3);
+//            pw4 = this.rotate(pw4);
+//            pw5 = this.rotate(pw5);
+//            pw6 = this.rotate(pw6);
+//            pw7 = this.rotate(pw7);
+//            pw8 = this.rotate(pw8);
+//            pw9 = this.rotate(pw9);
+//            pw10 = this.rotate(pw10);
+//            pw11 = this.rotate(pw11);
+            
             Point p0 = this.transform(pw0);
             Point p1 = this.transform(pw1);
             Point p2 = this.transform(pw2);
@@ -540,6 +622,7 @@ public abstract class NodalLoadDraw extends Draw{
         public MY(IPoint3d vo, IView view, Object represents){
             this.vo = vo;
             this.setView(view);
+            this.rotationMatrix = new IMatrix(3,3);
             this.setRepresents(represents);
         }
 
@@ -575,6 +658,19 @@ public abstract class NodalLoadDraw extends Draw{
             IPoint3d pw10 = new IPoint3d(vo.x, vo.y - 2 * delta / h, vo.z - delta / o);
             IPoint3d pw11 = new IPoint3d(vo.x, vo.y - 2 * delta / h, vo.z);
 
+//            pw0 = this.rotate(pw0);
+//            pw1 = this.rotate(pw1);
+//            pw2 = this.rotate(pw2);
+//            pw3 = this.rotate(pw3);
+//            pw4 = this.rotate(pw4);
+//            pw5 = this.rotate(pw5);
+//            pw6 = this.rotate(pw6);
+//            pw7 = this.rotate(pw7);
+//            pw8 = this.rotate(pw8);
+//            pw9 = this.rotate(pw9);
+//            pw10 = this.rotate(pw10);
+//            pw11 = this.rotate(pw11);
+            
             Point p0 = this.transform(pw0);
             Point p1 = this.transform(pw1);
             Point p2 = this.transform(pw2);
@@ -687,6 +783,7 @@ public abstract class NodalLoadDraw extends Draw{
         public MZ(IPoint3d vo, IView view, Object represents){
             this.vo = vo;
             this.setView(view);
+            this.rotationMatrix = new IMatrix(3,3);
             this.setRepresents(represents);
         }
 
@@ -722,6 +819,19 @@ public abstract class NodalLoadDraw extends Draw{
             IPoint3d pw10 = new IPoint3d(vo.x, vo.y - delta / o, vo.z - 2 * delta / h);
             IPoint3d pw11 = new IPoint3d(vo.x, vo.y, vo.z - 2 * delta / h);
 
+//            pw0 = this.rotate(pw0);
+//            pw1 = this.rotate(pw1);
+//            pw2 = this.rotate(pw2);
+//            pw3 = this.rotate(pw3);
+//            pw4 = this.rotate(pw4);
+//            pw5 = this.rotate(pw5);
+//            pw6 = this.rotate(pw6);
+//            pw7 = this.rotate(pw7);
+//            pw8 = this.rotate(pw8);
+//            pw9 = this.rotate(pw9);
+//            pw10 = this.rotate(pw10);
+//            pw11 = this.rotate(pw11);
+            
             Point p0 = this.transform(pw0);
             Point p1 = this.transform(pw1);
             Point p2 = this.transform(pw2);
@@ -878,5 +988,46 @@ public abstract class NodalLoadDraw extends Draw{
     public void setScale(double scale) {
         this.scale = scale;
     }
+
+    protected IPoint3d rotate(IPoint3d p){
+	//double[] aux = {p.x, p.y, p.z};
+	IMatrix v = new IMatrix(1,3);
+	v.setElement(0,0,p.x);
+	v.setElement(0,1,p.y);
+	v.setElement(0,2,p.z);
+	//this.rotationMatrix.transpose();
+	
+	//this.rotationMatrix.mul(v);
+	
+	v.mul(this.rotationMatrix);
+	//IVector res = v;
+	p = new IPoint3d(v.getElement(0,0),v.getElement(0,1),v.getElement(0,2));
+	return p;
+    }
+    
+    protected IVector rotateVector(IVector v){
+	//double[] aux = {p.x, p.y, p.z};
+	//IMatrix v = new IMatrix(1,3);
+	//v.setElement(0,0,p.x);
+	//v.setElement(0,1,p.y);
+	//v.setElement(0,2,p.z);
+	//this.rotationMatrix.transpose();
+	
+	//this.rotationMatrix.mul(v);
+	
+	v.mul(this.rotationMatrix,v);
+	//IVector res = v;
+	//p = new IPoint3d(v.getElement(0,0),v.getElement(0,1),v.getElement(0,2));
+	return v;
+    }
+    
+    public IMatrix getRotationMatrix() {
+        return rotationMatrix;
+    }
+
+    public void setRotationMatrix(IMatrix rotationMatrix) {
+        this.rotationMatrix = rotationMatrix;
+    }
+
 
 }// end of the NodalLoadDraw class

@@ -32,6 +32,7 @@ import java.util.Set;
 
 import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.femModel.element.Element;
+import br.ufmg.dees.insane.model.femModel.element.FrameElement;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.femModel.shape.L3;
@@ -49,6 +50,7 @@ import br.ufmg.dees.insane.parser.parserValues.ParserElementAreaValue;
 import br.ufmg.dees.insane.parser.parserValues.ParserElementLineValue;
 import br.ufmg.dees.insane.parser.parserValues.ParserElementVolumeValue;
 import br.ufmg.dees.insane.solution.Solution;
+import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.IValue;
 import br.ufmg.dees.insane.util.IVector;
@@ -243,6 +245,23 @@ public class NodalFemToGeoPostpModel implements  ParserPostpModel {
 			} 
 		    }
 		}
+	    }
+
+	    if(element instanceof FrameElement){
+		// the rotation matrix in this case is the rotation matrix of this element.
+		IPoint3d point1 = ((Node)element.getIncidence().get(0)).getPoint();
+		IPoint3d point2 = ((Node)element.getIncidence().get(1)).getPoint();
+		IMatrix cn = new IMatrix(3,3);
+		cn.setElement(0, 0, point1.getX());
+		cn.setElement(0, 1, point1.getY());
+		cn.setElement(0, 2, point1.getZ());
+		cn.setElement(1, 0, point2.getX());
+		cn.setElement(1, 1, point2.getY());
+		cn.setElement(1, 2, point2.getZ());
+		patch.setValue("RotationMatrix",element.getAnalysisModel().getRotationMatrix(null, cn));
+	    }else{
+		// the rotation matrix in this case is the identity matrix.
+		patch.setValue("RotationMatrix",new IMatrix(3,3));
 	    }
 
 	    if(element.getElementValues().containsKey(Element.LINE_DUAL_VARIABLE)){
