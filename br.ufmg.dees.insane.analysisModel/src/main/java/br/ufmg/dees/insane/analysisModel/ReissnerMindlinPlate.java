@@ -353,6 +353,11 @@ public class ReissnerMindlinPlate implements AnalysisModel, Serializable {
 	r.setIdentity();
 	return r;
     }
+    
+    public double[] getSpaceAngles(IMatrix dl, IMatrix cN){
+	double[] angles = {0,0,0};
+	return angles;
+    }
 
     /** Return the jacobian matrix.
      *@param dl The matrix of local derivates.

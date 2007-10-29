@@ -306,6 +306,11 @@ public abstract class Plane implements AnalysisModel {
         return r;
     }
     
+    public double[] getSpaceAngles(IMatrix dl, IMatrix cN){
+	double[] angles = {0,0,0};
+	return angles;
+    }
+    
     public ArrayList<StringPointValues> getDOFLabels(int n){
 		ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
 		StringPointValues spv = new StringPointValues();

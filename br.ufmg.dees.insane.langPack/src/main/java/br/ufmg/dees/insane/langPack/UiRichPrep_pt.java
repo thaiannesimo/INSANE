@@ -271,7 +271,6 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"btnRemove...", "Remover..."},
 		{"btnAdd", "Adicionar"},
 		{"btnAdd...", "Adicionar..."},
-		{"btnClearLoads...", "Limpar..."},
 
 		//Modules buttons
 		{"modGeometry", "Geometria"},

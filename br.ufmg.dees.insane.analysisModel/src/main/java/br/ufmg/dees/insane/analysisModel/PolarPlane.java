@@ -158,6 +158,11 @@ public abstract class PolarPlane implements AnalysisModel {
 	r.setIdentity();
 	return r;
     }
+    
+    public double[] getSpaceAngles(IMatrix dl, IMatrix cN){
+	double[] angles = {0,0,0};
+	return angles;
+    }
 
     /* (non-Javadoc)
      * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getDOFLabels(int)

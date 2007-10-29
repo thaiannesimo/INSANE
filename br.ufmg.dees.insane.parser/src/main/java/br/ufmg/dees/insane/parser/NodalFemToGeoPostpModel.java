@@ -259,9 +259,11 @@ public class NodalFemToGeoPostpModel implements  ParserPostpModel {
 		cn.setElement(1, 1, point2.getY());
 		cn.setElement(1, 2, point2.getZ());
 		patch.setValue("RotationMatrix",element.getAnalysisModel().getRotationMatrix(null, cn));
+		patch.setValue("Angles",element.getAnalysisModel().getSpaceAngles(null, cn));
 	    }else{
 		// the rotation matrix in this case is the identity matrix.
 		patch.setValue("RotationMatrix",new IMatrix(3,3));
+		patch.setValue("Angles",element.getAnalysisModel().getSpaceAngles(null, null));
 	    }
 
 	    if(element.getElementValues().containsKey(Element.LINE_DUAL_VARIABLE)){

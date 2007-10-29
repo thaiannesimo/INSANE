@@ -111,6 +111,11 @@ public abstract class KirchhoffPlate implements AnalysisModel {
 	return r;
     }
 
+    public double[] getSpaceAngles(IMatrix dl, IMatrix cN){
+	double[] angles = {0,0,0};
+	return angles;
+    }
+
     @Override
     public IMatrix getDualInternalVariableOperator(IMatrix e){
 	IMatrix d = new IMatrix(3,3);

@@ -89,6 +89,67 @@ public abstract class FrameElmAnalysis implements AnalysisModel, Serializable {
 	r.setElement(2,2,point1.z);
 	return r;
     }
+    
+    public double[] getSpaceAngles(IMatrix dl, IMatrix cN){
+	double[] angles = {0,0,0};
+	//Calculating element length, cos and sin
+	IPoint3d point1 = new IPoint3d(cN.getElement(0,0), cN.getElement(0,1), cN.getElement(0,2));
+	IPoint3d point2 = new IPoint3d(cN.getElement(1,0), cN.getElement(1,1), cN.getElement(1,2));
+	//double l = point1.distance(point2);
+	double vx = point2.x-point1.x;
+	double vy = point2.y-point1.y;
+	double vz = point2.z-point1.z;
+
+	// In XY plane
+	if(vz==0){
+	    angles[0] = 0;
+	    angles[1] = 0;
+	    if(vy>0&&vx<0){
+		angles[2] = Math.PI/2+Math.atan(Math.abs(vy/vx));
+	    }else if(vy<0&&vx<0){
+		angles[2] = Math.PI+Math.atan(Math.abs(vy/vx));
+	    }else if(vy<0&&vx>0){
+		angles[2] = 3*Math.PI/2+Math.atan(Math.abs(vy/vx));
+	    }else{
+		angles[2] = Math.atan(vy/vx);
+	    }
+	}else
+	// In XZ plane
+	if(vy==0){
+	    angles[0] = 0;
+	    if(vz>0&&vx<0){
+		angles[1] = Math.PI/2+Math.atan(Math.abs(vx/vz));
+	    }else if(vz<0&&vx<0){
+		angles[1] = Math.PI+Math.atan(Math.abs(vx/vz));
+	    }else if(vz<0&&vx>0){
+		angles[2] = 3*Math.PI/2+Math.atan(Math.abs(vx/vz));
+	    }else{
+		angles[1] = Math.atan(vx/vz);
+	    }
+	    angles[2] = 0;
+	}else
+	//In ZY plane
+	if(vz==0){
+	    if(vy>0&&vz<0){
+		angles[0] = Math.PI/2+Math.atan(Math.abs(vy/vz));
+	    }else if(vy<0&&vz<0){
+		angles[0] = Math.PI/2+Math.atan(Math.abs(vy/vz));
+	    }else if(vy<0&&vz>0){
+		angles[2] = 3*Math.PI/2+Math.atan(Math.abs(vy/vz));
+	    }else{
+		angles[0] = Math.atan(vy/vz);
+	    }
+	    angles[0] = Math.atan(vy/vz);
+	    angles[1] = 0;
+	    angles[2] = 0;
+	}else{
+	    angles[0] = Math.atan(vy/vz);
+	    angles[1] = Math.atan(vx/vz);
+	    angles[2] = Math.atan(vy/vx);
+	}
+	
+	return angles;
+    }
 
     /** Returns the nodal rotation matrix of the specified FrameElement, accordingly to this AnalysisModel type.
      *@param angle1 The angle of the initial node.

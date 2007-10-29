@@ -467,6 +467,7 @@ public class FrameElement extends Element {
 	IPoint3d point1 = ((Node)this.getIncidence().get(0)).getPoint();
 	IPoint3d point2 = ((Node)this.getIncidence().get(1)).getPoint();
 	IMatrix cn = new IMatrix(3,3);
+	cn.setZero();
 	cn.setElement(0, 0, point1.getX());
 	cn.setElement(0, 1, point1.getY());
 	cn.setElement(0, 2, point1.getZ());
@@ -490,7 +491,8 @@ public class FrameElement extends Element {
 	//Cartesian coordinates matrix
 	IPoint3d point1 = ((Node)this.getIncidence().get(0)).getPoint();
 	IPoint3d point2 = ((Node)this.getIncidence().get(1)).getPoint();
-	IMatrix cn = new IMatrix(3,3);
+	IMatrix cn = new IMatrix(2,3);
+	cn.setZero();
 	cn.setElement(0, 0, point1.getX());
 	cn.setElement(0, 1, point1.getY());
 	cn.setElement(0, 2, point1.getZ());
