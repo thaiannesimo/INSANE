@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -30,31 +30,27 @@ import java.io.Serializable;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
 
-/** A class representing PlaneStress
- * @author Jamile Fuina / Carvalho, Alda Carolina
+/** 
+ * A class representing PlaneStress
+ * @author Jamile Fuina, Alda Carolina Carvalho
  * @since 06/05/2005
  */
 public class PlaneStrain extends Plane implements Serializable{
 
 	private static final long serialVersionUID = 1L;
 
-	/**Constructs a Plane Strain Analysis Model.*/
-	public PlaneStrain()
-	{
+	/**
+	 * Constructs a Plane Strain Analysis Model.
+	 */
+	public PlaneStrain() {
 		super();
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getLabel()
-	 */
 	@Override
 	public String getLabel() {
 		return "PlaneStrain";
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getDualInternalVariableOperator(br.ufmg.dees.insane.util.IMatrix)
-	 */
 	@Override
 	public IMatrix getDualInternalVariableOperator(IMatrix e){
 		IMatrix D = new IMatrix(4,4);
@@ -112,25 +108,16 @@ public class PlaneStrain extends Plane implements Serializable{
 		return (D);
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getInternalVariablesTensor(br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.util.IMatrix)
-	 */
 	@Override
 	public IMatrix getInternalVariablesTensor(IVector a, IMatrix b){
 		return toTensor(a); 	
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getInternalDualVariablesTensor(br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.util.IMatrix)
-	 */
 	@Override
 	public IMatrix getDualInternalVariablesTensor(IVector a, IMatrix b){
 		return toTensor(a);   
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#expandVector(br.ufmg.dees.insane.util.IVector)
-	 */
 	@Override
 	public IVector expandVector(IVector a){
 		IVector Vector = new IVector(6);
@@ -141,9 +128,6 @@ public class PlaneStrain extends Plane implements Serializable{
 		return Vector;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#toTensor(br.ufmg.dees.insane.util.IVector)
-	 */
 	@Override
 	public IMatrix toTensor(IVector a){
 		IMatrix Tensor = new IMatrix(3,3);
@@ -155,9 +139,6 @@ public class PlaneStrain extends Plane implements Serializable{
 		return Tensor;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#reduceVector(br.ufmg.dees.insane.util.IVector)
-	 */
 	@Override
 	public IVector reducedVector(IVector a){
 		IVector Vector = new IVector(4);
@@ -168,9 +149,6 @@ public class PlaneStrain extends Plane implements Serializable{
 		return Vector;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#toVector(br.ufmg.dees.insane.util.IMatrix)
-	 */
 	@Override
 	public IVector toVector(IMatrix a){
 		IVector Vector = new IVector(4);
@@ -181,9 +159,6 @@ public class PlaneStrain extends Plane implements Serializable{
 		return Vector;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#expandTensor(br.ufmg.dees.insane.util.IMatrix)
-	 */
 	@Override
 	public IMatrix expandTensor(IMatrix a) {
 		IMatrix Tensor = new IMatrix(6,6);
@@ -196,9 +171,6 @@ public class PlaneStrain extends Plane implements Serializable{
 		return Tensor;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#reduceTensor(br.ufmg.dees.insane.util.IMatrix)
-	 */
 	@Override
 	public IMatrix reducedTensor(IMatrix a) {
 		IMatrix Tensor = new IMatrix(3,3);
@@ -211,9 +183,6 @@ public class PlaneStrain extends Plane implements Serializable{
 		return Tensor;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getDeviatoricDualInternalVariable(br.ufmg.dees.insane.util.IMatrix)
-	 */
 	@Override
 	public IVector getDeviatoricDualInternalVariable(IVector s){
 		IVector deviatoric = new IVector(4);            
@@ -225,9 +194,6 @@ public class PlaneStrain extends Plane implements Serializable{
 		return deviatoric;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getDeviatoricInternalVariable(br.ufmg.dees.insane.util.IMatrix)
-	 */
 	@Override
 	public IVector getDeviatoricInternalVariable(IVector e,IMatrix b){	
 		IVector deviatoric = new IVector(4);
@@ -239,9 +205,6 @@ public class PlaneStrain extends Plane implements Serializable{
 		return deviatoric;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getJ2(br.ufmg.dees.insane.util.IMatrix)
-	 */
 	@Override
 	public double getJ2(IVector s){
 		IVector dev = this.getDeviatoricDualInternalVariable(s);
@@ -249,9 +212,6 @@ public class PlaneStrain extends Plane implements Serializable{
 		return(J2);
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getdJ2dSIG(br.ufmg.dees.insane.util.IMatrix)
-	 */
 	@Override
 	public IVector getdJ2dSIG (IVector s){
 		IVector derivate = new IVector(4);
@@ -262,9 +222,6 @@ public class PlaneStrain extends Plane implements Serializable{
 		return derivate;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getJ3(br.ufmg.dees.insane.util.IMatrix)
-	 */
 	@Override
 	public double getJ3(IVector s){
 		IVector dev = this.getDeviatoricDualInternalVariable(s);
@@ -272,9 +229,6 @@ public class PlaneStrain extends Plane implements Serializable{
 		return(J3);
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getdJ3dSIG(br.ufmg.dees.insane.util.IMatrix)
-	 */
 	@Override
 	public IVector getdJ3dSIG (IVector s){
 		IVector derivate = new IVector(4);
@@ -289,17 +243,11 @@ public class PlaneStrain extends Plane implements Serializable{
 		return derivate;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getI1(br.ufmg.dees.insane.util.IMatrix)
-	 */
 	@Override
 	public double getI1(IVector s){
 		return(s.getElement(0) + s.getElement(1)+ s.getElement(2));
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getdI1dSIG(br.ufmg.dees.insane.util.IMatrix)
-	 */
 	@Override
 	public IVector getdI1dSIG (IVector s){
 		IVector derivate = new IVector(3);
@@ -309,17 +257,11 @@ public class PlaneStrain extends Plane implements Serializable{
 		return derivate;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getI2(br.ufmg.dees.insane.util.IMatrix)
-	 */
 	@Override
 	public double getI2(IVector s){
 		return(s.getElement(0) * s.getElement(1)+ s.getElement(0) * s.getElement(2)+ s.getElement(1) * s.getElement(2) - s.getElement(3) * s.getElement(3));
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getdI2dSIG(br.ufmg.dees.insane.util.IMatrix)
-	 */
 	@Override
 	public IVector getdI2dSIG (IVector s){
 		IVector derivate = new IVector(4);
@@ -330,17 +272,11 @@ public class PlaneStrain extends Plane implements Serializable{
 		return derivate;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getI3(br.ufmg.dees.insane.util.IMatrix)
-	 */
 	@Override
 	public double getI3(IVector s){
 		return (s.getElement(0) * s.getElement(1)* s.getElement(2)- s.getElement(2) * s.getElement(3)* s.getElement(3));
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getdI3dSIG(br.ufmg.dees.insane.util.IMatrix)
-	 */
 	@Override
 	public IVector getdI3dSIG (IVector s){
 		IVector derivate = new IVector(4);
@@ -351,37 +287,26 @@ public class PlaneStrain extends Plane implements Serializable{
 		return derivate;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#modifyInternalVariableOperator(br.ufmg.dees.insane.util.IMatrix, br.ufmg.dees.insane.util.IMatrix)
-	 */
 	public IMatrix modifyInternalVariableOperator(IMatrix e, IMatrix p) {
 		return e;
 	}
 
+	@Override
 	public IMatrix getPMatrix() {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getNumberOfInternalVariables()
-	 */
 	@Override
 	public int getNumberOfInternalVariables(){
 		return 4;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getNumberOfDualInternalVariables()
-	 */
 	@Override
 	public int getNumberOfDualInternalVariables(){
 		return 4;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getInternalVariableOperator(br.ufmg.dees.insane.util.IMatrix, br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.util.IMatrix)
-	 */
 	@Override
 	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
 		int nNos = d.getNumCol();
@@ -391,8 +316,7 @@ public class PlaneStrain extends Plane implements Serializable{
 		b.setZero();
 		IMatrix J1 = this.invertJacobian(this.getJacobian(d, c));
 		dG.mul(J1,d);
-		for(int i=0; i<nNos; i++) 
-		{
+		for(int i=0; i<nNos; i++) {
 			b.setElement(0,(2*i),dG.getElement(0,i));
 			b.setElement(1,((2*i)+1),dG.getElement(1,i));
 			b.setElement(2,(2*i),dG.getElement(1,i));
@@ -401,18 +325,12 @@ public class PlaneStrain extends Plane implements Serializable{
 		return(b);
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getInternalVariablesDirLabels()
-	 */
 	@Override
 	public String[] getInternalVariablesLabels(){
 		String[] Dlabels = {"\u03b5xx", "\u03b5yy", "\u03b3xy", "\u03b5zz"};
 		return Dlabels;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.analysisModel.AnalysisModel#getInternalDualVariablesDirLabels()
-	 */
 	@Override
 	public String[] getDualInternalVariablesLabels(){
 		String[] Dlabels = {"\u03c3xx", "\u03c3yy", "\u03c4xy", "\u03c3zz"};
