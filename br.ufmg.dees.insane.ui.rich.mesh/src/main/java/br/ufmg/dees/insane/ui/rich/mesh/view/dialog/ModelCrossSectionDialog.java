@@ -167,7 +167,7 @@ public class ModelCrossSectionDialog extends JDialog implements ActionListener {
   		
   		tableSection = new JTable(sectionTabModel);
   		tableSection.setVisible(true);
-  		tableSection.setRowHeight(20);
+  		tableSection.setRowHeight(25);
   		tableSection.setRowSelectionAllowed(true);
   		tableSection.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 	

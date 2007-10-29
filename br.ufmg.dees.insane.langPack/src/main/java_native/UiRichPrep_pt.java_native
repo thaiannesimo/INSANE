@@ -271,6 +271,8 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"btnRemove...", "Remover..."},
 		{"btnAdd", "Adicionar"},
 		{"btnAdd...", "Adicionar..."},
+		{"btnCoords...", "X,Y,Z..."},
+		{"btnClearLoads...", "Limpar..."},
 
 		//Modules buttons
 		{"modGeometry", "Geometria"},
@@ -633,11 +635,37 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgLoading_msg36", "Carregamento incremental"},
 		{"dlgLoading_msg37", "Escolha um nome!"},
 		{"dlgLoading_msg38", "Modificar caso selecionado..."},
+		{"dlgLoading_msg39", "Os carregamentos ainda não foram definidos."},
+		
 		
 		// Nodal Loads Dialog
 		{"dlgNodalLoads_msg0", "Carregamentos no nó."},
 		{"dlgNodalLoads_msg1", "Carregamento"},
 		{"dlgNodalLoads_msg3", "Remover cargas de todos os carregamentos?"},
+		
+		
+		// Element Point Loads Dialog
+		{"dlgElPtLoads_msg0", "Cargas pontuais no elemento"},
+		{"dlgElPtLoads_msg1", "Carregamentos"},
+		{"dlgElPtLoads_msg2", "Cargas pontuais para o carregamento selecionado"},
+		{"dlgElPtLoads_msg3", "Exemplo"},
+		{"dlgElPtLoads_msg4", "Selecione uma carga na tabela."},
+
+		
+		// ReferencePoint Dialog
+		{"dlgRefPoint_msg1", "Ponto de aplicação"},
+		{"dlgRefPoint_msg2", "Informações"},
+		{"dlgRefPoint_msg3", "Características"},
+		{"dlgRefPoint_msg4", "Comprimento"},
+		{"dlgRefPoint_msg5", "Início"},
+		{"dlgRefPoint_msg6", "Fim"},
+		{"dlgRefPoint_msg7", "Distância"},
+		{"dlgRefPoint_msg8", "Meio"},
+		{"dlgRefPoint_msg9", "Referência"},
+		{"dlgRefPoint_msg10", "Nó Inicial"},
+		{"dlgRefPoint_msg11", "Nó Final"},
+		{"dlgRefPoint_msg12", "Distância relativa > comprimento do elemento."},
+		{"dlgRefPoint_msg13", "O valor não é válido. Verifique."},
 		
 		
 		// Bean Generator Dialog
@@ -922,6 +950,10 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"cmdNodalAttributes_msg3", "Algumas molas foram definidas."},
 		{"cmdNodalAttributes_msg4", "Carregamento aplicado."},
 		{"cmdNodalAttributes_msg5", "Alguns deslocamentos foram impostos."},
+		
+		// ElementAttributes
+		{"cmdElemAttributes_msg1", "Definindo atributos para os elementos..."},
+		{"cmdElemAttributes_msg2", "Carregamento aplicado."},
 
 	
 //------------------------------------------------------------------------------				

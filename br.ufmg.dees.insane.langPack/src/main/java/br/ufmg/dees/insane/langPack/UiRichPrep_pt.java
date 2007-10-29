@@ -271,6 +271,8 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"btnRemove...", "Remover..."},
 		{"btnAdd", "Adicionar"},
 		{"btnAdd...", "Adicionar..."},
+		{"btnCoords...", "X,Y,Z..."},
+		{"btnClearLoads...", "Limpar..."},
 
 		//Modules buttons
 		{"modGeometry", "Geometria"},
@@ -633,11 +635,37 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgLoading_msg36", "Carregamento incremental"},
 		{"dlgLoading_msg37", "Escolha um nome!"},
 		{"dlgLoading_msg38", "Modificar caso selecionado..."},
+		{"dlgLoading_msg39", "Os carregamentos ainda n\u00e3o foram definidos."},
+		
 		
 		// Nodal Loads Dialog
 		{"dlgNodalLoads_msg0", "Carregamentos no n\u00f3."},
 		{"dlgNodalLoads_msg1", "Carregamento"},
 		{"dlgNodalLoads_msg3", "Remover cargas de todos os carregamentos?"},
+		
+		
+		// Element Point Loads Dialog
+		{"dlgElPtLoads_msg0", "Cargas pontuais no elemento"},
+		{"dlgElPtLoads_msg1", "Carregamentos"},
+		{"dlgElPtLoads_msg2", "Cargas pontuais para o carregamento selecionado"},
+		{"dlgElPtLoads_msg3", "Exemplo"},
+		{"dlgElPtLoads_msg4", "Selecione uma carga na tabela."},
+
+		
+		// ReferencePoint Dialog
+		{"dlgRefPoint_msg1", "Ponto de aplica\u00e7\u00e3o"},
+		{"dlgRefPoint_msg2", "Informa\u00e7\u00f5es"},
+		{"dlgRefPoint_msg3", "Caracter\u00edsticas"},
+		{"dlgRefPoint_msg4", "Comprimento"},
+		{"dlgRefPoint_msg5", "In\u00edcio"},
+		{"dlgRefPoint_msg6", "Fim"},
+		{"dlgRefPoint_msg7", "Dist\u00e2ncia"},
+		{"dlgRefPoint_msg8", "Meio"},
+		{"dlgRefPoint_msg9", "Refer\u00eancia"},
+		{"dlgRefPoint_msg10", "N\u00f3 Inicial"},
+		{"dlgRefPoint_msg11", "N\u00f3 Final"},
+		{"dlgRefPoint_msg12", "Dist\u00e2ncia relativa > comprimento do elemento."},
+		{"dlgRefPoint_msg13", "O valor n\u00e3o \u00e9 v\u00e1lido. Verifique."},
 		
 		
 		// Bean Generator Dialog
@@ -922,6 +950,10 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"cmdNodalAttributes_msg3", "Algumas molas foram definidas."},
 		{"cmdNodalAttributes_msg4", "Carregamento aplicado."},
 		{"cmdNodalAttributes_msg5", "Alguns deslocamentos foram impostos."},
+		
+		// ElementAttributes
+		{"cmdElemAttributes_msg1", "Definindo atributos para os elementos..."},
+		{"cmdElemAttributes_msg2", "Carregamento aplicado."},
 
 	
 //------------------------------------------------------------------------------				

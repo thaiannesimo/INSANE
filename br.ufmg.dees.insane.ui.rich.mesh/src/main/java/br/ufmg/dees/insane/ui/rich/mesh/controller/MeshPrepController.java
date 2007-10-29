@@ -124,6 +124,10 @@ public class MeshPrepController extends Controller {
 			NodalLoadsComposer nodalLoadsComposer = new NodalLoadsComposer(this.view,meshModel);
 			nodalLoadsComposer.setIsOn(true);
 			this.addComposer(nodalLoadsComposer);
+			
+			ElemPointLoadsComposer elPointLoadsComposer = new ElemPointLoadsComposer(this.view,meshModel);
+			elPointLoadsComposer.setIsOn(true);
+			this.addComposer(elPointLoadsComposer);
 	 	}
 	 	else 
 		{ 

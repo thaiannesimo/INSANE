@@ -268,6 +268,8 @@ public class UiRichPrep extends ListResourceBundle {
 		{"btnRemove...", "Remove..."},
 		{"btnAdd", "Add"},
 		{"btnAdd...", "Add..."},
+		{"btnCoords...", "X,Y,Z..."},
+		{"btnClearLoads...", "Clear..."},
 
 		//Modules buttons
 		{"modGeometry", "Geometry"},
@@ -633,6 +635,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgLoading_msg36", "Incremental loading"},
 		{"dlgLoading_msg37", "Choose a name!"},
 		{"dlgLoading_msg38", "Change selected case..."},
+		{"dlgLoading_msg39", "The loadings wasn't defined yet."},
 		
 		
 		// Nodal Loads Dialog
@@ -641,6 +644,30 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgNodalLoads_msg3", "Remove loads of all loadings?"},
 		
 		
+		// Element Point Loads Dialog
+		{"dlgElPtLoads_msg0", "Point loads at element"},
+		{"dlgElPtLoads_msg1", "Loadings."},
+		{"dlgElPtLoads_msg2", "Point loads to the selected loading"},
+		{"dlgElPtLoads_msg3", "Example"},
+		{"dlgElPtLoads_msg4", "Select one load at table."},
+		
+		
+		// ReferencePoint Dialog
+		{"dlgRefPoint_msg1", "Application point"},
+		{"dlgRefPoint_msg2", "Information"},
+		{"dlgRefPoint_msg3", "Features"},
+		{"dlgRefPoint_msg4", "Lenght"},
+		{"dlgRefPoint_msg5", "Start"},
+		{"dlgRefPoint_msg6", "End"},
+		{"dlgRefPoint_msg7", "Distance"},
+		{"dlgRefPoint_msg8", "Half"},
+		{"dlgRefPoint_msg9", "Reference"},
+		{"dlgRefPoint_msg10", "Start node"},
+		{"dlgRefPoint_msg11", "End node"},
+		{"dlgRefPoint_msg12", "Relative distance > edge's lenght."},
+		{"dlgRefPoint_msg13", "The value in not valid. Verify."},
+		
+
 		// Bean Generator Dialog
 		{"dlgBeanGenerator_msg0", "Continuous Bean Generator."},
 		{"dlgBeanGenerator_msg1", "Example"},
@@ -917,6 +944,10 @@ public class UiRichPrep extends ListResourceBundle {
 		{"cmdNodalAttributes_msg3", "Some springs has been defined."},
 		{"cmdNodalAttributes_msg4", "Load apllied."},
 		{"cmdNodalAttributes_msg5", "Some displacements has been defined."},
+		
+		// ElementAttributes
+		{"cmdElemAttributes_msg1", "Definindo atributos para os elementos..."},
+		{"cmdElemAttributes_msg2", "Carregamento aplicado."},
 		
 		
 //------------------------------------------------------------------------------		

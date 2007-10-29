@@ -363,9 +363,9 @@ public class SectionLayersDialog extends JDialog implements ActionListener {
     {
     	Object[] newLine = new Object[5];
     	newLine[0] = table.getRowCount() + 1;
-    	newLine[1] = 0.0;
-    	newLine[2] = 0.0;
-    	newLine[3] = 0.0;
+    	newLine[1] = ""+0.0;
+    	newLine[2] = ""+0.0;
+    	newLine[3] = ""+0.0;
     	newLine[4] = "";
     	this.tabModel.addRow(newLine);
     }

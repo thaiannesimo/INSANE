@@ -1,6 +1,7 @@
 package br.ufmg.dees.insane.ui.rich.mesh.view.dialog;
 
 import java.awt.BorderLayout;
+import java.awt.Color;
 import java.awt.Component;
 import java.awt.Container;
 import java.awt.Dimension;
@@ -16,13 +17,16 @@ import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
+import javax.swing.DefaultCellEditor;
 import javax.swing.JButton;
 import javax.swing.JDialog;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
+import javax.swing.JTextField;
 import javax.swing.table.AbstractTableModel;
+import javax.swing.table.TableColumnModel;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
@@ -43,7 +47,7 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
     public static final int CANCEL_OPTION = 1;
     private int option_Button = CANCEL_OPTION;
     private JButton btn_Cancel;
-    private JButton btn_Apply, btn_Remove;
+    private JButton btn_Apply, btn_ClearLoads;
 
     public double Fx, Fy, Fz, Mx, My, Mz;
 
@@ -169,17 +173,28 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
   		columnName[7] = "Mz";
 
   		nodalLoadsTabModel = new ATableModel(cells, columnName);
-  		//nodalLoadsTabModel.setDataVector(cells, columnName);
-  		
+
   		tableNodalLoads = new JTable(nodalLoadsTabModel);
   		tableNodalLoads.setVisible(true);
   		tableNodalLoads.setRowHeight(25);
   		tableNodalLoads.setRowSelectionAllowed(true);
   		tableNodalLoads.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
   		
-  		this.setTableColumnsSize();
-  		this.setDimensionComponent(tableNodalLoads, dimTable);
+        TableColumnModel columnModel = tableNodalLoads.getColumnModel();
+        for (int i=2; i<=7; i++)
+        { 
+        	JTextField txtf = new JTextField("");
+        	txtf.setBackground(new Color(255,255,204));
+        	columnModel.getColumn(i).setCellEditor(new DefaultCellEditor(txtf)); 
+        }
   		
+  		tableNodalLoads.getColumnModel().getColumn(0).setPreferredWidth(30);
+  		tableNodalLoads.getColumnModel().getColumn(1).setPreferredWidth(200);
+        for (int i=2; i<=7; i++)
+        	{ tableNodalLoads.getColumnModel().getColumn(i).setPreferredWidth(60); }
+
+  		this.setDimensionComponent(tableNodalLoads, dimTable);
+  	
   		JScrollPane scrollPanel = new JScrollPane(tableNodalLoads);
   		scrollPanel.setBorder(BorderFactory.createLoweredBevelBorder());
   		scrollPanel.setAutoscrolls(true);
@@ -205,27 +220,27 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
         btn_Apply.addActionListener(this);
         getRootPane().setDefaultButton(btn_Apply);
         
-    	btn_Remove = new JButton(bundle.getString("btnRemove..."));
-        this.setDimensionComponent(btn_Remove, dimButtons);
-        btn_Remove.addActionListener(this);
+    	btn_ClearLoads = new JButton(bundle.getString("btnClearLoads..."));
+        this.setDimensionComponent(btn_ClearLoads, dimButtons);
+        btn_ClearLoads.addActionListener(this);
 
 		ArrayList<MeshLoading> loadingList = meshModel.getLoadingList();
 		if (loadingList.isEmpty())
 		{ 
 			btn_Apply.setEnabled(false);
-			btn_Remove.setEnabled(false);
+			btn_ClearLoads.setEnabled(false);
 		}
 		else
 		{ 
 			btn_Apply.setEnabled(true); 
-			btn_Remove.setEnabled(true);
+			btn_ClearLoads.setEnabled(true);
 		}
         
         btn_Cancel = new JButton(bundle.getString("btnCancel"));
         this.setDimensionComponent(btn_Cancel, dimButtons);
         btn_Cancel.addActionListener(this);
 
-        panelButtons.add(btn_Remove);
+        panelButtons.add(btn_ClearLoads);
         panelButtons.add(btn_Apply);
         panelButtons.add(btn_Cancel);
         
@@ -262,7 +277,7 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
     		this.option_Button = OK_OPTION;
     		this.setVisible(false);
     	}
-    	else if (e.getSource() == btn_Remove) { clearLoads(); }
+    	else if (e.getSource() == btn_ClearLoads) { clearLoads(); }
     	else
     	{
     		this.option_Button = CANCEL_OPTION;
@@ -276,6 +291,12 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
     /** Removes the loads of each loading. */
     private void clearLoads()
     {
+        TableColumnModel columnModel = tableNodalLoads.getColumnModel();
+        for (int i=2; i<=7; i++)
+        {
+        	columnModel.getColumn(i).getCellEditor().stopCellEditing();
+        }
+    	
 		int value;
 		value = JOptionPane.showConfirmDialog(this,
 			bundle.getString("dlgNodalLoads_msg3"),
@@ -300,6 +321,12 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
     /** Applies the loads to each loading. */
     private void applyLoads()
     {
+        TableColumnModel columnModel = tableNodalLoads.getColumnModel();
+        for (int i=2; i<=7; i++)
+        {
+        	columnModel.getColumn(i).getCellEditor().stopCellEditing();
+        }
+        
 		ArrayList<MeshLoading> loadingList = meshModel.getLoadingList();
 		
 		int nl = loadingList.size();
@@ -364,22 +391,7 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
     		tableNodalLoads.repaint();
     	}
     }    
-    
-//	**************************************************************************** 
-    
-    /** Sets the size of all columns table. */
-    private void setTableColumnsSize()
-    {
-  		tableNodalLoads.getColumnModel().getColumn(0).setPreferredWidth(30);
-  		tableNodalLoads.getColumnModel().getColumn(1).setPreferredWidth(200);
-  		tableNodalLoads.getColumnModel().getColumn(2).setPreferredWidth(60);
-  		tableNodalLoads.getColumnModel().getColumn(3).setPreferredWidth(60);
-  		tableNodalLoads.getColumnModel().getColumn(4).setPreferredWidth(60);
-  		tableNodalLoads.getColumnModel().getColumn(5).setPreferredWidth(60);
-  		tableNodalLoads.getColumnModel().getColumn(6).setPreferredWidth(60);
-  		tableNodalLoads.getColumnModel().getColumn(7).setPreferredWidth(60);
-    }  
-    
+      
 //	****************************************************************************  
     
     /** This class represents a table model. */
@@ -438,7 +450,7 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
         	else if (AnalysisType.equals("SpaceFrame"))
         	{
         		// Only Fx, Fy, Fz, Mx, My, Mz
-        		return c==3 || c==4 ||  c==5 || c==6 || c==7;
+        		return c==2 || c==3 || c==4 ||  c==5 || c==6 || c==7;
         	}
         	else if (AnalysisType.equals("SpaceTruss"))
         	{

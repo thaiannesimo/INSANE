@@ -155,7 +155,7 @@ public class BeamGeneratorDialog extends JDialog implements ActionListener{
   		
   	    tableBeam = new JTable(beanTabModel);
   		tableBeam.setVisible(true);
-  		tableBeam.setRowHeight(20);
+  		tableBeam.setRowHeight(25);
   		tableBeam.setRowSelectionAllowed(true);
   		tableBeam.setAutoResizeMode(JTable.AUTO_RESIZE_ALL_COLUMNS);
   		tableBeam.getColumnModel().getColumn(0).setPreferredWidth(30);
@@ -359,7 +359,7 @@ public class BeamGeneratorDialog extends JDialog implements ActionListener{
     {
     	Object[] newLine = new Object[2];
     	newLine[0] = tableBeam.getRowCount() + 1;
-    	newLine[1] = 0.0;
+    	newLine[1] = "0.0";
     	this.beanTabModel.addRow(newLine);
     }
     

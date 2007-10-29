@@ -12,6 +12,7 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Loop;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.model.prep.mesh.node.MeshNode;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.Arc;
@@ -30,6 +31,16 @@ public class InquiryView {
       		  + v.getCoords().y + " , " + v.getCoords().z + " )";
 		return strP3d;
 	}
+	
+//  ****************************************************************************	
+	
+	/** Returns a string with the node coordinates. */
+	public static String getNodeInfo(MeshNode no, ResourceBundle bundle)
+	{
+		String strP3d = bundle.getString("cmdInquiry_msg1") + no.getLabel() + " ( " + no.getPoint().x + " , "
+      		  + no.getPoint().y + " , " + no.getPoint().z + " )";
+		return strP3d;
+	}	
 	
 //  ****************************************************************************	
 	

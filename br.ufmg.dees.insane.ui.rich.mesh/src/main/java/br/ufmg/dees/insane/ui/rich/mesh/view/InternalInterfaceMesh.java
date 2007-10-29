@@ -53,6 +53,7 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.command.BreakRelativeCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.CloseCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ColorsSettingsCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.DivideEdgesCommand;
+import br.ufmg.dees.insane.ui.rich.mesh.view.command.ElementPointLoadsCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ExitCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.HideSelectedCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ListElementsCommand;
@@ -167,6 +168,10 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	// Node Attribute Commands
 	private Command nodeAttributesCmd = new NodeAttributesCommand(this);
 	private Command nodeForcesCmd = new NodalLoadsCommand(this);
+	
+	
+	// Element Attribute Commands
+	private Command elemPointLoads = new ElementPointLoadsCommand(this);
 	
 	
 	// Inquiry Commands
@@ -403,8 +408,8 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	private static JToolBar loadsToolBar = new JToolBar();	
 	private static CmdButton btnLoadings = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadComb16.gif")));
 	private static CmdButton btnForces = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadNC16.gif")));
-	private static CmdButton btnCForces = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadEC16.gif")));
-	private static CmdButton btnDForces = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadED16.gif")));
+	private static CmdButton btnECForces = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadEC16.gif")));
+	private static CmdButton btnEDForces = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadED16.gif")));
 
 	private static JToolBar secmatToolBar = new JToolBar();	
 	private static CmdButton btnSectionList = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SectionList.gif")));
@@ -781,8 +786,8 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 		loadsToolBar.setName(bundle.getString("uiFem_Load"));
 		btnLoadings.setToolTipText(bundle.getString("uiFem_Combin"));
 		btnForces.setToolTipText(bundle.getString("uiFem_NForces"));
-		btnCForces.setToolTipText(bundle.getString("uiFem_ECForces"));
-		btnDForces.setToolTipText(bundle.getString("uiFem_EDForces"));
+		btnECForces.setToolTipText(bundle.getString("uiFem_ECForces"));
+		btnEDForces.setToolTipText(bundle.getString("uiFem_EDForces"));
 
 		
 		// Menu Window
@@ -1392,7 +1397,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
         	itemNForces.addActionListener(this);
  		
  		menuLoads.add(itemECForces);
- 			itemECForces.setCommand(cmdInformation);//elmConcForcesCmd);
+ 			itemECForces.setCommand(elemPointLoads);
  			itemECForces.addActionListener(this);
 		
         menuLoads.add(itemEDForces);
@@ -1652,17 +1657,17 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	  		btnForces.setCommand(nodeForcesCmd);
 	  		btnForces.addActionListener(this);
 	  		
-	  	loadsToolBar.add(btnCForces);
-			setDimensionButtons(btnCForces);
-			btnCForces.removeListeners();
-	  		btnCForces.setCommand(cmdInformation);//btnConcForcesCmd);
-	  		btnCForces.addActionListener(this);
+	  	loadsToolBar.add(btnECForces);
+			setDimensionButtons(btnECForces);
+			btnECForces.removeListeners();
+	  		btnECForces.setCommand(elemPointLoads);//btnConcForcesCmd);
+	  		btnECForces.addActionListener(this);
   		
-	  	loadsToolBar.add(btnDForces);
-			setDimensionButtons(btnDForces);
-			btnDForces.removeListeners();
-	  		btnDForces.setCommand(cmdInformation);//btnDistForcesCmd);
-	  		btnDForces.addActionListener(this);	
+	  	loadsToolBar.add(btnEDForces);
+			setDimensionButtons(btnEDForces);
+			btnEDForces.removeListeners();
+	  		btnEDForces.setCommand(cmdInformation);//btnDistForcesCmd);
+	  		btnEDForces.addActionListener(this);	
   		
   		return loadsToolBar;
   	}
