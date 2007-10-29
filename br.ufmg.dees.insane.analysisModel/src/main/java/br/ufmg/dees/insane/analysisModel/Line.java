@@ -51,55 +51,31 @@ public abstract class Line implements Serializable, AnalysisModel {
 	 * @return The number of degrees of freedom for this analysis model.
 	 */
 	protected abstract int getNdf();
-
-	/** 
-	 * Returns the normal vector according this analysis model.
-	 * @param a The IMatrix of local derivates.
-	 * @param b The IMatrix of nodal coordinates.
-	 * @return The normal vector according this analysis model.
-	 */
-	protected abstract IVector getNormalVector(IMatrix a, IMatrix b);
-
-	@Override
-	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
-		IMatrix invertJacobian;
-		IMatrix dG = new IMatrix(1,d.getNumCol());
-		IMatrix b = new IMatrix(1,(this.getNdf()*dG.getNumCol()));
-		IMatrix normal = new IMatrix(1,this.getNdf());
-		IVector aux = new IVector(dG.getNumCol());
-
-		dG.setZero();
-		b.setZero();
-		normal.setZero();
-		aux.zero();
-
-		invertJacobian = this.invertJacobian(this.getJacobian(d, c));
-		dG.mul(invertJacobian, d);
-		dG.getRow(0,aux);
-		normal.setRow(0,this.getNormalVector(d, c));
-		b.mul(normal, this.getStateVariableOperator(null, aux, null));
-
-		return(b);
-	}
-
+	
 	@Override
 	public IMatrix getDualInternalVariableOperator(IMatrix e) {
-		IMatrix d = new IMatrix(1, 1);
+		IMatrix d = new IMatrix(this.getNdf(), this.getNdf());
 		d.setZero();
-		d.setElement(0, 0, e.getElement(0, 0));
+		for (int i=0; i<d.getNumRow(); i++) {
+			d.setElement(i, i, e.getElement(0, 0));
+		}
 		return d;
 	}
 
 	@Override
 	public IMatrix modifyDualInternalVariableOperator(IMatrix e, GeometricProperties gps) {
-		e.setElement(0,0,e.getElement(0,0)*gps.getArea());
+		for (int i=0; i<e.getNumRow(); i++) {
+			e.setElement(i,i,e.getElement(0,0)*gps.getArea());
+		}
 		return e;
 	}
 
 
 	@Override
 	public IVector modifyDualInternalVariableVector(IVector s, GeometricProperties gps) {
-		s.setElement(0,s.getElement(0)*gps.getArea());
+		for (int i=0; i<s.getSize(); i++) {
+			s.setElement(i,s.getElement(0)*gps.getArea());
+		}
 		return s;
 	}
 

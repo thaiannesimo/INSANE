@@ -46,41 +46,6 @@ public class Line_3D extends Line {
 	}
 
 	@Override
-	protected IVector getNormalVector(IMatrix a, IMatrix b) {
-		int nNos = (a.getNumCol());
-		IVector normal = new IVector(3);
-		IVector vectorX = new IVector(nNos);
-		IVector vectorY = new IVector(nNos);
-		IVector vectorZ = new IVector(nNos);
-		IVector n_Xi = new IVector(nNos);
-
-		normal.zero();
-		vectorX.zero();
-		vectorY.zero();
-		vectorZ.zero();
-		n_Xi.zero();
-
-		for(int i = 0; i < nNos; i++) {
-			vectorX.setElement(i,b.getElement(i,0));
-			vectorY.setElement(i,b.getElement(i,1));
-			vectorZ.setElement(i,b.getElement(i,2));
-		}
-
-		a.getRow(0,n_Xi);
-
-		double dX_dXi = n_Xi.dot(vectorX);
-		double dY_dXi = n_Xi.dot(vectorY);
-		double dZ_dXi = n_Xi.dot(vectorZ);
-		double dXi_dS = 1/(Math.sqrt((dX_dXi*dX_dXi)+(dY_dXi*dY_dXi)+(dZ_dXi*dZ_dXi)));
-
-		normal.setElement(0,(dX_dXi*dXi_dS));
-		normal.setElement(1,(dY_dXi*dXi_dS));
-		normal.setElement(2,(dZ_dXi*dXi_dS));
-
-		return normal;
-	}
-
-	@Override
 	public String getLabel() {
 		return "Line_3D";
 	}
@@ -156,5 +121,22 @@ public class Line_3D extends Line {
 		}
 		return (transf);
 	}
-
+	
+	@Override
+	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
+		
+		IMatrix b = new IMatrix(3, 3*d.getNumCol());
+		b.setZero();
+		for (int i=0; i<d.getNumCol(); i++){
+			b.setElement(0, 3*i, d.getElement(0, i));
+			b.setElement(1, 3*i+1, d.getElement(0, i));
+			b.setElement(2, 3*i+2, d.getElement(0, i));
+		}
+				
+		double jacobian = this.getJacobianTransformation(d, c);
+		b.scale(1/jacobian);
+		
+		return b;
+	}
+	
 }

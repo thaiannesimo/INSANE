@@ -116,8 +116,8 @@ public class DirectIntegration extends DynamicEquilibriumPath {
 			this.x = assembler.getXu();
 			this.derivedX = assembler.getDerivedXu();
 			//initializes the acceleration in the first step only
-			this.initialAcceleration();	
-
+			this.initialAcceleration();
+			
 			this.kinematicSolver();
 
 			assembler.setXu(x);

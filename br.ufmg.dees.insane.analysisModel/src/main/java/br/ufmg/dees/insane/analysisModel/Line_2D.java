@@ -47,36 +47,6 @@ public class Line_2D extends Line {
 	}
 
 	@Override
-	protected IVector getNormalVector(IMatrix a, IMatrix b) {
-		int nNos = (a.getNumCol());
-		IVector normal = new IVector(2);
-		IVector vectorX = new IVector(nNos);
-		IVector vectorY = new IVector(nNos);
-		IVector n_Xi = new IVector(nNos);
-		
-		normal.zero();
-		vectorX.zero();
-		vectorY.zero();
-		n_Xi.zero();
-		
-		for(int i = 0; i < nNos; i++) {
-			vectorX.setElement(i,b.getElement(i,0));
-			vectorY.setElement(i,b.getElement(i,1));
-		}
-		
-		a.getRow(0,n_Xi);
-		
-		double dX_dXi = n_Xi.dot(vectorX);
-		double dY_dXi = n_Xi.dot(vectorY);
-		double dXi_dS = 1/(Math.sqrt((dX_dXi*dX_dXi)+(dY_dXi*dY_dXi)));
-		
-		normal.setElement(0,(dX_dXi*dXi_dS));
-		normal.setElement(1,(dY_dXi*dXi_dS));
-		
-		return normal;
-	}
-	
-	@Override
 	public String getLabel() {
 		return "Line_2D";
 	}
@@ -117,10 +87,26 @@ public class Line_2D extends Line {
 		r.setElement(1,1, cos);
 		
 		for (int i=0; i<cn.getNumRow(); i++) {
-			r.copySubMatrix(0, 0, 1, 1, 2*i, 2*i, t);
+			r.copySubMatrix(0, 0, 2, 2, 2*i, 2*i, t);
 		}
 		
 		return t;
+	}
+	
+	@Override
+	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
+		
+		IMatrix b = new IMatrix(2, 2*d.getNumCol());
+		b.setZero();
+		for (int i=0; i<d.getNumCol(); i++){
+			b.setElement(0, 2*i, d.getElement(0, i));
+			b.setElement(1, 2*i+1, d.getElement(0, i));
+		}
+				
+		double jacobian = this.getJacobianTransformation(d, c);
+		b.scale(1/jacobian);
+		
+		return b;
 	}
 
 }

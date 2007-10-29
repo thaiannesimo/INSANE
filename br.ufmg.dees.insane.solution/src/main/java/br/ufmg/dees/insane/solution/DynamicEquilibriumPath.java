@@ -268,7 +268,6 @@ public abstract class DynamicEquilibriumPath extends EquilibriumPath {
 		f.sub(this.getReactionsPrescribedStateVarEqForces());
 		
 		assembler.setNu(f);
-		assembler.setXp();
 	}
 	
 	@Override

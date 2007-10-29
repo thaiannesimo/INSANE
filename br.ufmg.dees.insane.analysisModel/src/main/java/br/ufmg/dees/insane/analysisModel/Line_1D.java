@@ -44,30 +44,7 @@ public class Line_1D extends Line {
 	protected int getNdf() {
 		return 1;
 	}
-
-	@Override
-	protected IVector getNormalVector(IMatrix a, IMatrix b) {
-		int nNos = (a.getNumCol());
-		IVector normal = new IVector(1);
-		IVector vectorX = new IVector(nNos);
-		IVector n_Xi = new IVector(nNos);
-		
-		normal.zero();
-		vectorX.zero();
-		n_Xi.zero();
- 
-		b.getColumn(0,vectorX);
-
-		a.getRow(0,n_Xi);
-		
-		double dX_dXi = n_Xi.dot(vectorX);
-		double dXi_dS = 1/(Math.sqrt((dX_dXi*dX_dXi)));
-		
-		normal.setElement(0,(dX_dXi*dXi_dS));
-		
-		return normal;
-	}
-
+	
 	@Override
 	public String getLabel() {
 		return "Line_1D";
@@ -94,6 +71,21 @@ public class Line_1D extends Line {
 		IMatrix t = new IMatrix(this.getNdf()*cn.getNumRow(), this.getNdf()*cn.getNumRow());
 		t.setIdentity();
 		return t;
+	}
+	
+	@Override
+	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
+		
+		IMatrix b = new IMatrix(1, d.getNumCol());
+		b.setZero();
+		for (int i=0; i<b.getNumCol(); i++){
+			b.setElement(0, i, d.getElement(0, i));
+		}
+				
+		double jacobian = this.getJacobianTransformation(d, c);
+		b.scale(1/jacobian);
+		
+		return b;
 	}
 	
 }
