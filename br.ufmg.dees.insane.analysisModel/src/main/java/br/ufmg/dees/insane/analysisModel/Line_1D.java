@@ -95,6 +95,5 @@ public class Line_1D extends Line {
 		t.setIdentity();
 		return t;
 	}
-
 	
 }

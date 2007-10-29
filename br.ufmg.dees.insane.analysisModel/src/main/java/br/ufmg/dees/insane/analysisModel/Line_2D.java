@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.analysisModel;
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.util.IMatrix;
+import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.IVector;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
@@ -58,10 +59,9 @@ public class Line_2D extends Line {
 		vectorY.zero();
 		n_Xi.zero();
 		
-		for(int i = 0; i < nNos; i++)
-		{
-			vectorX.setElement(i,b.getElement(2*i,0));
-			vectorY.setElement(i,b.getElement(2*i+1,0));
+		for(int i = 0; i < nNos; i++) {
+			vectorX.setElement(i,b.getElement(i,0));
+			vectorY.setElement(i,b.getElement(i,1));
 		}
 		
 		a.getRow(0,n_Xi);
@@ -100,8 +100,27 @@ public class Line_2D extends Line {
 
 	@Override
 	public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cn) {
-		// TODO Auto-generated method stub
-		return null;
+		IMatrix t = new IMatrix(2*cn.getNumRow(), 2*cn.getNumRow());
+		t.setZero();
+		
+		IPoint3d point1 = new IPoint3d(cn.getElement(0,0), cn.getElement(0,1));
+		IPoint3d point2 = new IPoint3d(cn.getElement(1,0), cn.getElement(1,1));
+		double l = point1.distance(point2);
+		double sin = (cn.getElement(1,1) - cn.getElement(0,1)) / l;
+		double cos = (cn.getElement(1,0) - cn.getElement(0,0)) / l;
+		
+		//One node transformation matrix
+		IMatrix r = new IMatrix(2,2);
+		r.setElement(0,0, cos);
+		r.setElement(0,1, sin);
+		r.setElement(1,0, -sin);
+		r.setElement(1,1, cos);
+		
+		for (int i=0; i<cn.getNumRow(); i++) {
+			r.copySubMatrix(0, 0, 1, 1, 2*i, 2*i, t);
+		}
+		
+		return t;
 	}
 
 }

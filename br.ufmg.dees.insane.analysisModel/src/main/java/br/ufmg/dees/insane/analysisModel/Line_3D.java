@@ -60,11 +60,10 @@ public class Line_3D extends Line {
 		vectorZ.zero();
 		n_Xi.zero();
 
-		for(int i = 0; i < nNos; i++)
-		{
-			vectorX.setElement(i,b.getElement(3*i,0));
-			vectorY.setElement(i,b.getElement(3*i+1,0));
-			vectorZ.setElement(i,b.getElement(3*i+2,0));
+		for(int i = 0; i < nNos; i++) {
+			vectorX.setElement(i,b.getElement(i,0));
+			vectorY.setElement(i,b.getElement(i,1));
+			vectorZ.setElement(i,b.getElement(i,2));
 		}
 
 		a.getRow(0,n_Xi);
@@ -98,7 +97,7 @@ public class Line_3D extends Line {
 		}
 		return al;
 	}
-	
+
 	@Override
 	public int getDominion() {
 		return 3;
@@ -106,8 +105,56 @@ public class Line_3D extends Line {
 
 	@Override
 	public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cn) {
-		// TODO Auto-generated method stub
-		return null;
+		IMatrix transf = new IMatrix(3*cn.getNumRow(), 3*cn.getNumRow());
+		
+		transf.setZero();
+		IMatrix r = new IMatrix(1,3);
+		r.mul(dl,cn);
+		double moduloR = Math.sqrt(Math.pow(r.getElement(0,0),2.0)+Math.pow(r.getElement(0,1),2.0)+Math.pow(r.getElement(0,2),2.0)); 
+		double n = (r.getElement(0,2) / moduloR);
+		IMatrix aux = new IMatrix(3,3);
+		aux.setZero();
+
+		//Setting the value of the matrix for an element whose local x axis is not parallel to the global z axis
+		if (n!=1 && n!=-1) {
+
+			//Setting the value of the variable l, m, n and d
+			double l = (r.getElement(0,0)/ moduloR);
+			double m = (r.getElement(0,1) / moduloR);
+			double d = Math.sqrt(Math.pow(l, 2) + Math.pow(m, 2));
+
+			//Setting the value of the aux matrix
+			aux.setElement(0, 0, l);
+			aux.setElement(0, 1, m);
+			aux.setElement(0, 2, n);
+			aux.setElement(1, 0, -m/d);
+			aux.setElement(1, 1, l/d);
+			aux.setElement(2, 0, -l*n/d);
+			aux.setElement(2, 1, -m*n/d);
+			aux.setElement(2, 2, d);
+		}
+
+		//Setting the value of the matrix for an element whose positive local x axis is parallel to the global positive z axis
+		else if(n==1) {
+			//Setting the value of the aux matrix
+			aux.setElement(0, 2, 1);
+			aux.setElement(1, 1, 1);
+			aux.setElement(2, 0, -1);
+		}
+
+		//Setting the value of the matrix for an element whose positive local x axis opposites the global positive z axis
+		else {
+			//Setting the value of the aux matrix
+			aux.setElement(0, 2, -1);
+			aux.setElement(1, 1, 1);
+			aux.setElement(2, 0, 1);
+		}
+
+		//Inserting the aux matrix at the correct positions
+		for (int i = 0; i <cn.getNumRow(); i++) {
+			aux.copySubMatrix(0, 0, 2, 2, 3*i, 3*i, transf);
+		}
+		return (transf);
 	}
 
 }

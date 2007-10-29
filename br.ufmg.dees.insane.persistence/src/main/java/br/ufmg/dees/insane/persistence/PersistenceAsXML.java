@@ -1733,7 +1733,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 								model.add(shp);
 							}
 							elm = new Bar();
-							elm.setShape(model.getShape("L2"));
+							elm.setShape(model.getShape("L4"));
 							elm.setMyProblemDriver(model.getProblemDriver());
 						}
 						else if (elementNode.getAttributeValue(new QName(null,"class")).trim().equals("ParametricElement.Bar.HermiteL2")
@@ -1744,16 +1744,6 @@ public class PersistenceAsXML implements Persistence, Observer {
 							}
 							elm = new Bar();
 							elm.setShape(model.getShape("HermiteL2"));
-							elm.setMyProblemDriver(model.getProblemDriver());
-						}
-						else if (elementNode.getAttributeValue(new QName(null,"class")).trim().equals("ParametricElement.Bar.L4")
-								|| elementNode.getAttributeValue(new QName(null,"class")).trim().equals("L4")) {
-							if (model.getShape("L4") == null) {
-								shp = new L4();
-								model.add(shp);
-							}
-							elm = new Bar();
-							elm.setShape(model.getShape("L4"));
 							elm.setMyProblemDriver(model.getProblemDriver());
 						}
 						else if (elementNode.getAttributeValue(new QName(null,"class")).trim().equals("ThinPlateElement.MZC")
