@@ -1138,6 +1138,21 @@ public class FemAssembler implements Assembler, Serializable {
 			}
 			node.setNodeValues(Node.DUAL_VARIABLE, dualVar);
 		}
+		
+		Iterator<Element> iteratorElm = this.getModel().getElementsList().iterator();
+		while (iteratorElm.hasNext()) {
+			Element elm = iteratorElm.next();
+			elm.getElementValues().remove(Element.POINT_DUAL_VARIABLE);
+			elm.getElementValues().remove(Element.LINE_DUAL_VARIABLE);
+			elm.getElementValues().remove(Element.AREA_DUAL_VARIABLE);
+			elm.getElementValues().remove(Element.VOLUME_DUAL_VARIABLE);
+			elm.getElementValues().remove(Element.TEMPERATURE_VARIATION);
+			Iterator<ElementNode> iteratorElmNode = elm.getIncidence().iterator();
+			while (iteratorElm.hasNext()) {
+				ElementNode elmNode = iteratorElmNode.next();
+				elmNode.getElementNodeValues().remove(ElementNode.INITIAL_EQUIVALENT_NODAL_DUAL_STATE_VARIABLE);
+			}
+		}
 	}
 
 	/** 
