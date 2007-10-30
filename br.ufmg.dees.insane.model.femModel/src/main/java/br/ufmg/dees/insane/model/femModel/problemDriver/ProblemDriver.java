@@ -40,19 +40,22 @@ import br.ufmg.dees.insane.util.MismatchedSizeException;
 public interface ProblemDriver {
 
 	/** 
-	 * Mount the problem equation's matrix A
+	 * Mounts the problem equation's matrix A
+	 * @param e The element for which the matrix will be mounted
 	 * @return a matrix with the A values
 	 */
 	public IMatrix getA(Element e);
 
 	/** 
-	 * Mount the problem equation's matrix B
+	 * Mounts the problem equation's matrix B
+	 * @param e The element for which the matrix will be mounted
 	 * @return a matrix with the B values
 	 */
 	public IMatrix getB(Element e);
 
 	/** 
-	 * Mount the problem equation's matrix C
+	 * Mounts the problem equation's matrix C
+	 * @param e The element for which the matrix will be mounted
 	 * @return a matrix with the C values
 	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
 	 * by web Service - substitution of system.exit)
@@ -60,14 +63,16 @@ public interface ProblemDriver {
 	public IMatrix getC(Element e) throws Exception;
 
 	/** 
-	 * Mount the problem equation's matrix R
+	 * Mounts the problem equation's matrix R
+	 * @param e The element for which the matrix will be mounted
 	 * @return a matrix with the R values
 	 */
 	public IVector getE(Element e);
 
 	/** 
-	 * Mount the problem equation's matrix F
+	 * Mounts the problem equation's matrix F
 	 * @return a matrix with the F values
+	 * @param e The element for which the matrix will be mounted
 	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
 	 * by web Service - substitution of system.exit)
 	 * @throws MismatchedSizeException 
@@ -75,19 +80,22 @@ public interface ProblemDriver {
 	public IVector getF(Element e) throws MismatchedSizeException, Exception;
 
 	/** 
-	 * Mount the problem equation's incremental matrix A
+	 * Mounts the problem equation's incremental matrix A
+	 * @param e The element for which the matrix will be mounted
 	 * @return a matrix with the A values
 	 */
 	public IMatrix getIncrementalA(Element e);
 
 	/** 
-	 * Mount the problem equation's incremental matrix B
+	 * Mounts the problem equation's incremental matrix B
+	 * @param e The element for which the matrix will be mounted
 	 * @return a matrix with the B values
 	 */
 	public IMatrix getIncrementalB(Element e);
 
 	/** 
-	 * Mount the problem equation's incremental matrix C
+	 * Mounts the problem equation's incremental matrix C
+	 * @param e The element for which the matrix will be mounted
 	 * @return a matrix with the C values
 	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
 	 * by web Service - substitution of system.exit)
@@ -95,19 +103,22 @@ public interface ProblemDriver {
 	public IMatrix getIncrementalC(Element e) throws Exception;
 
 	/** 
-	 * Mount the problem equation's total matrix A
+	 * Mounts the problem equation's total matrix A
+	 * @param e The element for which the matrix will be mounted
 	 * @return a matrix with the A values
 	 */  
 	public IMatrix getTotalA(Element e);
 
 	/** 
-	 * Mount the problem equation's total matrix B
+	 * Mounts the problem equation's total matrix B
+	 * @param e The element for which the matrix will be mounted
 	 * @return a matrix with the B values
 	 */
 	public IMatrix getTotalB(Element e);
 
 	/** 
-	 * Mount the problem equation's total matrix C
+	 * Mounts the problem equation's total matrix C
+	 * @param e The element for which the matrix will be mounted
 	 * @return a matrix with the C values
 	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
 	 * by web Service - substitution of system.exit)

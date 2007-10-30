@@ -1,28 +1,28 @@
 /*
-* INSANE - Interactive Structural Analysis Environment
-*
-* Copyright (C) 2003-2006
-* Universidade Federal de Minas Gerais
-* Escola de Engenharia
-* Departamento de Engenharia de Estruturas
-* 
-* Author's email :    insane@dees.ufmg.br
-* Author's website :  http://www.dees.ufmg.br/insane
-* 
-* This program is free software; you can redistribute it and/or
-* modify it under the terms of the GNU General Public License
-* as published by the Free Software Foundation; either version 2
-* of the License, or any later version.
-* 
-* This program is distributed in the hope that it will be useful,
-* but WITHOUT ANY WARRANTY; without even the implied warranty of
-* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-* GNU General Public License for more details.
-* 
-* You should have received a copy of the GNU General Public License
-* along with this program; if not, write to the Free Software
-* Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
-*/
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
 package br.ufmg.dees.insane.analysisModel;
 
 import java.util.ArrayList;
@@ -34,18 +34,18 @@ import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /**
-* A class representing a PlaneTruss analysis model of a FrameElement.
-*
-* @author Flavio Fonseca, Roque Pitangueira
-* @since September 2003, last modified September 2007
-*/
+ * A class representing a PlaneTruss analysis model of a FrameElement.
+ *
+ * @author Flavio Fonseca, Roque Pitangueira
+ * @since September 2003, last modified September 2007
+ */
 public class SpaceTruss extends FrameElmAnalysis {
 
 	private static final long serialVersionUID = 1L;
 
 	public SpaceTruss() {
 	}
-	
+
 	@Override
 	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
 		IMatrix b = new IMatrix(3,6);
@@ -57,12 +57,12 @@ public class SpaceTruss extends FrameElmAnalysis {
 		b.setElement(2,5, d.getElement(3,0));
 		return b;
 	}
-		
+
 	@Override
 	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
 		return getInternalVariableOperator(d, d2, n, c);
 	}
-	
+
 	@Override
 	public IMatrix getDualInternalVariableOperator(IMatrix e) {
 		IMatrix d = new IMatrix(3,3);
@@ -79,7 +79,7 @@ public class SpaceTruss extends FrameElmAnalysis {
 		e.setElement(2, 2, e.getElement(2, 2)*gps.getArea());
 		return e;
 	}
-	
+
 	@Override
 	public IVector modifyDualInternalVariableVector(IVector s, GeometricProperties gps) {
 		s.setElement(0,s.getElement(0)*gps.getArea());
@@ -87,7 +87,7 @@ public class SpaceTruss extends FrameElmAnalysis {
 		s.setElement(2,s.getElement(2)*gps.getArea());
 		return s;
 	}
-	
+
 	@Override
 	public IMatrix getStateVariableOperator(IMatrix n2, IVector n1, IMatrix c) {
 		if (n2 == null) {
@@ -118,13 +118,13 @@ public class SpaceTruss extends FrameElmAnalysis {
 	public String[] getInternalVariablesLabels() {
 		//EPSILONa, GAMAy, GAMAz
 		String[] Dlabels = {"\u03b5a", "\u03b3y", "\u03b3z"};
-        return Dlabels;
+		return Dlabels;
 	}
 
 	@Override
 	public String[] getDualInternalVariablesLabels() {
 		String[] Dlabels = {"Nx", "Vy", "Vz"};
-        return Dlabels;
+		return Dlabels;
 	}
 
 	@Override
@@ -134,7 +134,7 @@ public class SpaceTruss extends FrameElmAnalysis {
 
 	@Override
 	public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
-		
+
 		//Calculating element length, cx, cy, cz and cxz
 		IPoint3d point1 = new IPoint3d(cN.getElement(0,0), cN.getElement(0,1), cN.getElement(0,2));
 		IPoint3d point2 = new IPoint3d(cN.getElement(1,0), cN.getElement(1,1), cN.getElement(1,2));
@@ -143,7 +143,7 @@ public class SpaceTruss extends FrameElmAnalysis {
 		double cy = (cN.getElement(1,1) - cN.getElement(0,1)) / l;
 		double cz = (cN.getElement(1,2) - cN.getElement(0,2)) / l;
 		double cxz = java.lang.Math.sqrt(cx * cx + cz * cz);
-		
+
 		//"Default" transformation matrix
 		IMatrix t = new IMatrix(6,6);
 		//Setting the value of the matrix for a non-vertical element
@@ -165,7 +165,7 @@ public class SpaceTruss extends FrameElmAnalysis {
 			t.setElement(5, 3, -cz / cxz);
 			t.setElement(5, 5, cx / cxz);
 		}
-		
+
 		//Setting the value of the matrix for a vertical element
 		else {
 			t.setElement(0, 1, cy);
@@ -175,13 +175,13 @@ public class SpaceTruss extends FrameElmAnalysis {
 			t.setElement(4, 3, -cy);
 			t.setElement(5, 5, 1);
 		}
-		
+
 		return t;
 	}
-	
+
 	@Override
 	public IMatrix getRotationMatrix(IMatrix dl, IMatrix cN){
-	  //Calculating element length, cx, cy, cz and cxz
+		//Calculating element length, cx, cy, cz and cxz
 		IPoint3d point1 = new IPoint3d(cN.getElement(0,0), cN.getElement(0,1), cN.getElement(0,2));
 		IPoint3d point2 = new IPoint3d(cN.getElement(1,0), cN.getElement(1,1), cN.getElement(1,2));
 		double l = point1.distance(point2);
@@ -189,7 +189,7 @@ public class SpaceTruss extends FrameElmAnalysis {
 		double cy = (cN.getElement(1,1) - cN.getElement(0,1)) / l;
 		double cz = (cN.getElement(1,2) - cN.getElement(0,2)) / l;
 		double cxz = java.lang.Math.sqrt(cx * cx + cz * cz);
-		
+
 		//"Default" transformation matrix
 		IMatrix t = new IMatrix(3,3);
 		//Setting the value of the matrix for a non-vertical element
@@ -203,14 +203,14 @@ public class SpaceTruss extends FrameElmAnalysis {
 			t.setElement(2, 0, -cz / cxz);
 			t.setElement(2, 2, cx / cxz);
 		}
-		
+
 		//Setting the value of the matrix for a vertical element
 		else {
 			t.setElement(0, 1, cy);
 			t.setElement(1, 0, -cy);
 			t.setElement(2, 2, 1);
 		}
-		
+
 		return t;
 	}
 
@@ -218,9 +218,9 @@ public class SpaceTruss extends FrameElmAnalysis {
 	public ArrayList<StringPointValues> getDOFLabels(int n) {
 		ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
 		StringPointValues spv = new StringPointValues();
-	    spv.addPointValue("Dx");
-	    spv.addPointValue("Dy");
-	    spv.addPointValue("Dz");
+		spv.addPointValue("Dx");
+		spv.addPointValue("Dy");
+		spv.addPointValue("Dz");
 		for(int i=0; i<n; i++) {
 			al.add(i,spv);
 		}
@@ -231,35 +231,35 @@ public class SpaceTruss extends FrameElmAnalysis {
 	public IMatrix getLocalStiffnessMatrix(double[] properties) {
 		IMatrix mat = new IMatrix(6,6);
 		mat.setZero();
-		
+
 		double l = properties [0];
 		double e = properties[1];
 		double a = properties[7];
-		
+
 		//Setting the value of factor = (A*E/L)
 		double factor = a * e / l;
-		
+
 		//Setting the value of the matrix
 		mat.setElement(0, 0, factor);
 		mat.setElement(0, 3, -factor);
 		mat.setElement(3, 0, -factor);
 		mat.setElement(3, 3, factor);
-		
+
 		return(mat);
 	}
-	
+
 	@Override
 	public IMatrix getLocalMassMatrix(double[] properties) {
 		IMatrix mat = new IMatrix(6,6);
 		mat.setZero();
-		
+
 		double l = properties [0];
 		double a = properties[7];
 		double rho = properties[11];
-		
+
 		//Setting the value of factor = (rho*A*L/6)
 		double factor = rho * a * l / 6;
-		
+
 		//Setting the value of the matrix
 		mat.setElement(0, 0, 2*factor);
 		mat.setElement(1, 1, 2*factor);
@@ -267,29 +267,29 @@ public class SpaceTruss extends FrameElmAnalysis {
 		mat.setElement(3, 3, 2*factor);
 		mat.setElement(4, 4, 2*factor);
 		mat.setElement(5, 5, 2*factor);
-		
+
 		mat.setElement(0, 3, factor);
 		mat.setElement(1, 4, factor);
 		mat.setElement(2, 5, factor);
 		mat.setElement(3, 0, factor);
 		mat.setElement(4, 1, factor);
 		mat.setElement(5, 2, factor);
-		
+
 		return (mat);
 	}
-	
+
 	@Override
 	public IMatrix getLocalDampingMatrix(double[] properties) {
 		IMatrix mat = new IMatrix(6,6);
 		mat.setZero();
-		
+
 		double l = properties [0];
 		double a = properties[7];
 		double damp = properties[12];
-		
+
 		//Setting the value of factor = (damp*A*L/6)
 		double factor = damp * a * l / 6;
-		
+
 		//Setting the value of the matrix
 		mat.setElement(0, 0, 2*factor);
 		mat.setElement(1, 1, 2*factor);
@@ -297,17 +297,17 @@ public class SpaceTruss extends FrameElmAnalysis {
 		mat.setElement(3, 3, 2*factor);
 		mat.setElement(4, 4, 2*factor);
 		mat.setElement(5, 5, 2*factor);
-		
+
 		mat.setElement(0, 3, factor);
 		mat.setElement(1, 4, factor);
 		mat.setElement(2, 5, factor);
 		mat.setElement(3, 0, factor);
 		mat.setElement(4, 1, factor);
 		mat.setElement(5, 2, factor);
-		
+
 		return (mat);
 	}
-	
+
 	@Override
 	public IMatrix nodalRotationMatrix(double angle1, double angle2) {
 		//A SpaceTruss element do not accept inclined supports (in this program)

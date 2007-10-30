@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -61,7 +61,17 @@ public interface AnalysisModel {
      * @return The matrix representing the transformation between internal variable and state variable (B)
      */
     public abstract IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u);
-
+    
+    /** 
+     * Returns the Non-Linear Internal Variable Operator matrix related to analysis model type (Ex: matrix B)
+     * @param d The matrix containing local derivates of shape functions.
+     * @param d2 The matrix containing local second derivates of shape functions.
+     * @param n The vector containing shape functions in natural coordinates.
+     * @param c The matrix containing nodal coordinates in cartesian system.
+     * @return The matrix representing the transformation between internal variable and state variable (B) 
+     */
+    public abstract IMatrix getNonLinearInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c);
+    
     /** 
      * Mounts the matrix of the material properties for the analysis model type.
      * @param e The matrix of material properties.
@@ -70,7 +80,7 @@ public interface AnalysisModel {
     public abstract IMatrix getDualInternalVariableOperator(IMatrix e);
 
     /** 
-     * Modify matrix of the Internal Variable Operator for the analysis model type.
+     * Modifies matrix of the Internal Variable Operator for the analysis model type.
      * @param e The matrix representing the transformation between internal variable and state variable (B).
      * @param p The matrix of material properties.
      * @return The matrix B modified.
@@ -78,7 +88,15 @@ public interface AnalysisModel {
     public abstract IMatrix modifyInternalVariableOperator(IMatrix e, IMatrix p);
 
     /** 
-     * Modify matrix of the Dual Internal Variable Operator for the analysis model type.
+     * Modifies matrix of the Non-Linear Internal Variable Operator for the analysis model type.
+     * @param e The matrix representing the transformation between internal variable and state variable (B).
+     * @param p The matrix of material properties.
+     * @return The matrix B modified.
+     */
+    public abstract IMatrix modifyNonLinearInternalVariableOperator(IMatrix e, IMatrix p);
+    
+    /** 
+     * Modifies matrix of the Dual Internal Variable Operator for the analysis model type.
      * @param e The matrix representing the transformation between dual internal variable and the internal variable (D).
      * @param gps The GeometricProperties of Degeneration.
      * @return The Dual Internal Variable Operator modified.
@@ -86,7 +104,7 @@ public interface AnalysisModel {
     public abstract IMatrix modifyDualInternalVariableOperator(IMatrix e, GeometricProperties gps);
 
     /** 
-     * Modify vector of the Dual Internal Variable Vector for the analysis model type.
+     * Modifies vector of the Dual Internal Variable Vector for the analysis model type.
      * @param e The Dual Internal Variable Vector.
      * @param gps The GeometricProperties of Degeneration.
      * @return The Dual Internal Variable Vector modified.

@@ -7,7 +7,7 @@
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -49,7 +49,6 @@ import br.ufmg.dees.insane.util.MismatchedSizeException;
 
 /** 
  * A class defining a parametric solid mech problem driver
- *
  * @author Flavio Fonseca, Roque Pitangueira, Marcos Fonseca 
  * @since September 2007
  */
@@ -251,37 +250,31 @@ public class Parametric extends SolidMech {
 
 	@Override
 	public IMatrix getIncrementalA(Element e) {
-		// TODO Auto-generated method stub
 		return null;
 	}
 
 	@Override
 	public IMatrix getIncrementalB(Element e) {
-		// TODO Auto-generated method stub
 		return null;
 	}
 
 	@Override
 	public IMatrix getIncrementalC(Element e) throws Exception {
-		// TODO Auto-generated method stub
 		return null;
 	}
 
 	@Override
 	public IMatrix getTotalA(Element e) {
-		// TODO Auto-generated method stub
 		return null;
 	}
 
 	@Override
 	public IMatrix getTotalB(Element e) {
-		// TODO Auto-generated method stub
 		return null;
 	}
 
 	@Override
 	public IMatrix getTotalC(Element e) throws Exception {
-		// TODO Auto-generated method stub
 		return null;
 	}
 

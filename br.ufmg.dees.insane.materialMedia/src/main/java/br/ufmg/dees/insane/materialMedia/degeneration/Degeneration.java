@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -36,7 +36,6 @@ import br.ufmg.dees.insane.util.IVector;
 import br.ufmg.dees.insane.util.geometricProperties.DomainDiscretizedGeometricProperties;
 import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
 import br.ufmg.dees.insane.util.geometricProperties.IGeometricPoint;
-
 
 /**
  * Class representing Degeneration
@@ -231,6 +230,15 @@ public class Degeneration implements Serializable{
 	public IMatrix internalVariableOperatorModifier(IMatrix B){
 		return B;
 	}
+	
+	/** 
+	 * Modifies matrix of the Non-Linear Internal Variable Operator according to the material properties.
+	 * @param B The matrix representing the transformation between internal variable and state variable (B).
+	 * @return The matrix B modified.
+	 */
+	public IMatrix nonLinearInternalVariableOperatorModifier(IMatrix B){
+		return B;
+	}
 
 	/** 
 	 * Returns the Internal Variables in a provided material point.
@@ -283,4 +291,5 @@ public class Degeneration implements Serializable{
 		GeometricProperties gp = new DomainDiscretizedGeometricProperties(this.getGeometricPoints());
 		return gp;
 	}
+	
 }
