@@ -38,10 +38,8 @@ import javax.swing.table.TableColumnModel;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
-import br.ufmg.dees.insane.model.prep.mesh.element.MeshElement;
 import br.ufmg.dees.insane.model.prep.mesh.load.MeshLoading;
 import br.ufmg.dees.insane.model.prep.mesh.load.MeshPointLoad;
-import br.ufmg.dees.insane.model.prep.mesh.node.MeshNode;
 import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;

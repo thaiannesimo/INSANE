@@ -13,7 +13,6 @@ import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.NodalLoadDraw;
 import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
-import br.ufmg.dees.insane.model.prep.mesh.element.MeshElement;
 import br.ufmg.dees.insane.model.prep.mesh.load.MeshLoading;
 import br.ufmg.dees.insane.model.prep.mesh.load.MeshPointLoad;
 import br.ufmg.dees.insane.util.IPoint3d;

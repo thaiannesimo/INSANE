@@ -25,9 +25,6 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
-import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
 
 /** This class represents a dialog to set a cross section in a FEM Model.

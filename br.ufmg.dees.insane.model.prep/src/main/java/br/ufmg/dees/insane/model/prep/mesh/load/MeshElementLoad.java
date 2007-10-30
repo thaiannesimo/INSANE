@@ -26,7 +26,6 @@
 package br.ufmg.dees.insane.model.prep.mesh.load;
 
 import java.util.ArrayList;
-import java.util.ListIterator;
 
 /**
  * A class representing a distributed load.<br>
@@ -46,19 +45,6 @@ public class MeshElementLoad implements java.io.Serializable {
 	 */
 	public MeshElementLoad(){
 		pointLoads = new ArrayList<MeshPointLoad>();
-	}
-	
-	/**
-	 * Constructs a new ElementLoad as a copy of the given one.
-	 * @param pl the ElementLoad to be copied
-	 */
-	public MeshElementLoad(MeshElementLoad el){
-		pointLoads = new ArrayList<MeshPointLoad>();
-		ListIterator<MeshPointLoad> pls = pointLoads.listIterator();
-		while (pls.hasNext()) {
-			MeshPointLoad pl = new MeshPointLoad(pls.next());
-			pointLoads.add(pl);
-		}
 	}
 	
 	/** 
@@ -84,18 +70,6 @@ public class MeshElementLoad implements java.io.Serializable {
 	 */
 	public void add(MeshPointLoad a) {
 		pointLoads.add(a);
-	}
-
-	/** 
-	 * Scales the load value of this PointLoad.
-	 * @param factor The scaling factor.
-	 */
-	public void scale(double factor) {
-		ListIterator<MeshPointLoad> pls = pointLoads.listIterator();
-		while (pls.hasNext()) {
-			MeshPointLoad pl = pls.next();
-			pl.scale(factor);
-		}
 	}
 
 }

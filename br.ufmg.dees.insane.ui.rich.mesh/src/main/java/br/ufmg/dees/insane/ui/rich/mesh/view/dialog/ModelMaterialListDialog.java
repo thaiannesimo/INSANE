@@ -36,19 +36,6 @@ import javax.swing.table.TableColumn;
 import javax.swing.table.TableModel;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.materialMedia.material.BilinearPlasticIsotropic;
-import br.ufmg.dees.insane.materialMedia.material.ConcreteCarreira;
-import br.ufmg.dees.insane.materialMedia.material.ConcreteEC2;
-import br.ufmg.dees.insane.materialMedia.material.ConcreteIzzudin2002;
-import br.ufmg.dees.insane.materialMedia.material.ConcreteNB1;
-import br.ufmg.dees.insane.materialMedia.material.ConcreteSun1993;
-import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
-import br.ufmg.dees.insane.materialMedia.material.LinearElasticOrthotropic;
-import br.ufmg.dees.insane.materialMedia.material.LinearPlasticIsotropic;
-import br.ufmg.dees.insane.materialMedia.material.Material;
-import br.ufmg.dees.insane.materialMedia.material.PolarLinearElasticIsotropic;
-import br.ufmg.dees.insane.materialMedia.material.PolarVonMises;
-import br.ufmg.dees.insane.materialMedia.material.VonMises;
 import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 

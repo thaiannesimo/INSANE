@@ -11,8 +11,6 @@
 	<classpathentry kind="var" path="M2_REPO/br/ufmg/dees/insane/draw/1.0-SNAPSHOT/draw-1.0-SNAPSHOT.jar"/>
 	<classpathentry kind="var" path="M2_REPO/br/ufmg/dees/insane/model.prep/1.0-SNAPSHOT/model.prep-1.0-SNAPSHOT.jar"/>
 	<classpathentry kind="var" path="M2_REPO/br/ufmg/dees/insane/langPack/1.0-SNAPSHOT/langPack-1.0-SNAPSHOT.jar"/>
-	<classpathentry kind="var" path="M2_REPO/br/ufmg/dees/insane/analysisModel/1.0-SNAPSHOT/analysisModel-1.0-SNAPSHOT.jar" sourcepath="/INSANE_SOURCE"/>
-	<classpathentry kind="var" path="M2_REPO/br/ufmg/dees/insane/materialMedia/1.0-SNAPSHOT/materialMedia-1.0-SNAPSHOT.jar" sourcepath="/INSANE_SOURCE"/>
 	<classpathentry kind="var" path="M2_REPO/br/ufmg/dees/insane/ui.rich.prep/1.0-SNAPSHOT/ui.rich.prep-1.0-SNAPSHOT.jar"/>
 	<classpathentry kind="output" path="target/classes"/>
 </classpath>

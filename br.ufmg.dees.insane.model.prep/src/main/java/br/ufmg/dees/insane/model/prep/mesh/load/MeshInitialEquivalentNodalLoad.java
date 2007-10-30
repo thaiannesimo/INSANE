@@ -25,7 +25,6 @@
  */
 package br.ufmg.dees.insane.model.prep.mesh.load;
 
-import br.ufmg.dees.insane.model.prep.mesh.element.MeshElement;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 
 /**
@@ -36,12 +35,6 @@ import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 public class MeshInitialEquivalentNodalLoad implements java.io.Serializable {
 
 	private static final long serialVersionUID = 1L;
-
-	/** The element.*/
-	private MeshElement elm;
-	
-	/** The label of the node.*/
-	private String nodeLabel;
 
 	/** The forces of this lLoad.*/
 	private DoublePointValues load;
@@ -58,7 +51,6 @@ public class MeshInitialEquivalentNodalLoad implements java.io.Serializable {
 	 * @param pl the PointLoad to be copied
 	 */
 	public MeshInitialEquivalentNodalLoad(MeshInitialEquivalentNodalLoad pl){
-		this.nodeLabel = pl.getNodeLabel();
 		this.setLoad(new DoublePointValues(pl.getLoads()));
 	}
 
@@ -104,47 +96,4 @@ public class MeshInitialEquivalentNodalLoad implements java.io.Serializable {
 		load = a;
 	}
 
-	/** 
-	 * Set the value of force to the sum of itself and a.
-	 * @param a The IVector that will be added.
-	 */
-	public void addLoad(DoublePointValues a) {
-		load.add(a);
-	}
-
-	/** 
-	 * Scales the load value of this PointLoad.
-	 * @param factor The scaling factor.
-	 */
-	public void scale(double factor) {
-		load.scale(factor);
-	}
-
-	/**
-	 * @return the nodeLabel
-	 */
-	public String getNodeLabel() {
-		return nodeLabel;
-	}
-
-	/**
-	 * @param nodeLabel the nodeLabel to set
-	 */
-	public void setNodeLabel(String nodeLabel) {
-		this.nodeLabel = nodeLabel;
-	}
-
-	/**
-	 * @return the element
-	 */
-	public MeshElement getElement() {
-		return elm;
-	}
-
-	/**
-	 * @param elm the element to set
-	 */
-	public void setElement(MeshElement elm) {
-		this.elm = elm;
-	}
 }

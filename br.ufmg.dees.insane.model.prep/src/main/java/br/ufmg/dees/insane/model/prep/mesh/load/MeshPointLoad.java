@@ -132,11 +132,4 @@ public class MeshPointLoad implements java.io.Serializable {
 		IPoint3d aux = new IPoint3d(x, y, z);
 		coord = aux;
 	}
-	
-	/** Scales the load value of this PointLoad.
-	*@param factor The scaling factor.
-	*/
-	public void scale(double factor) {
-		load.scale(factor);
-	}
 }

@@ -32,13 +32,6 @@ import java.util.ResourceBundle;
 import javax.swing.JComboBox;
 import javax.swing.JPanel;
 
-import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.analysisModel.Beam;
-import br.ufmg.dees.insane.analysisModel.Grid;
-import br.ufmg.dees.insane.analysisModel.PlaneFrame;
-import br.ufmg.dees.insane.analysisModel.PlaneTruss;
-import br.ufmg.dees.insane.analysisModel.SpaceFrame;
-import br.ufmg.dees.insane.analysisModel.SpaceTruss;
 import br.ufmg.dees.insane.commons.dialogs.SimpleDialog;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 

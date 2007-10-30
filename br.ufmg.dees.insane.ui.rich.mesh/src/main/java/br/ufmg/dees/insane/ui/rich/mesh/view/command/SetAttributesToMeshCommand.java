@@ -36,10 +36,6 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
-import br.ufmg.dees.insane.model.prep.mesh.element.MeshElement;
-import br.ufmg.dees.insane.model.prep.mesh.element.MeshFrameElement;
-import br.ufmg.dees.insane.model.prep.mesh.node.MeshNode;
-import br.ufmg.dees.insane.model.prep.mesh.problemDriver.MeshFrame;
 import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.GlobalAnalysisModelDialog;
@@ -143,12 +139,14 @@ public class SetAttributesToMeshCommand implements Command, Cloneable {
         	for (int i=0; i<meshPlnSub.getVertexList().size(); i++)
         	{
         		Vertex v = meshPlnSub.getVertexList().get(i);
-        		MeshNode no = new MeshNode();
-        		no.setLabel(v.getId());
-        		no.setPoint(v.getCoords());
-        		no.setNodeValues(MeshNode.DOF_LABELS, dofLabels);
-        		no.setNodeValues(MeshNode.RESTRAINTS, restrVar);
-        		meshModel.getNodesList().add(no);
+        		v.setValue("DOF_LABELS", dofLabels);
+        		
+//        		MeshNode no = new MeshNode();
+//        		no.setLabel(v.getId());
+//        		no.setPoint(v.getCoords());
+//        		no.setNodeValues(MeshNode.DOF_LABELS, dofLabels);
+//        		no.setNodeValues(MeshNode.RESTRAINTS, restrVar);
+//        		meshModel.getNodesList().add(no);
         	}
 
         	

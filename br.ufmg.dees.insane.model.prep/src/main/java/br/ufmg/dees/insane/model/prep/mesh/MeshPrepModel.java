@@ -32,19 +32,11 @@ package br.ufmg.dees.insane.model.prep.mesh;
 import java.util.ArrayList;
 import java.util.ListIterator;
 
-import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
-import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.materialMedia.material.Material;
-import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
 import br.ufmg.dees.insane.model.prep.PrepModel;
-import br.ufmg.dees.insane.model.prep.mesh.element.MeshElement;
 import br.ufmg.dees.insane.model.prep.mesh.load.MeshLoadCombination;
 import br.ufmg.dees.insane.model.prep.mesh.load.MeshLoading;
-import br.ufmg.dees.insane.model.prep.mesh.node.MeshNode;
-import br.ufmg.dees.insane.model.prep.mesh.problemDriver.MeshProblemDriver;
-import br.ufmg.dees.insane.model.prep.mesh.shape.Shape;
+import br.ufmg.dees.insane.model.prep.mesh.material.MeshMaterial;
+import br.ufmg.dees.insane.model.prep.mesh.section.MeshSection;
 
 /** This class represents the mesh model for the pre-processor.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
@@ -55,21 +47,9 @@ public class MeshPrepModel extends PrepModel {
 	private static final long serialVersionUID = 1L;
 	
 	private Boolean hasAttributes;
-	
-	/** This Model's Nodes list. */
-	private ArrayList<MeshNode> nodes = new ArrayList<MeshNode>();
-
-	/** This Model's Elements list. */
-	private ArrayList<MeshElement> elements = new ArrayList<MeshElement>();
 
 	/** This Model's AnalysisModel list. */
-	private ArrayList<AnalysisModel> analysisModels = new ArrayList<AnalysisModel>();
-
-	/** This Model's ContinuousPointModel list. */
-	private ArrayList<ContinuousPointModel> continuousPointModels = new ArrayList<ContinuousPointModel>();
-
-	/** This Model's Shapes list. */
-	private ArrayList<Shape> shapes = new ArrayList<Shape>();
+	private ArrayList<String> analysisModels = new ArrayList<String>(); // modificado em 30/10
 
 	/** This Model's loadCombination list. */
 	private ArrayList<MeshLoadCombination> loadCombinations = new ArrayList<MeshLoadCombination>();
@@ -77,20 +57,20 @@ public class MeshPrepModel extends PrepModel {
 	/** This Model's loading list. */
 	private ArrayList<MeshLoading> loadings = new ArrayList<MeshLoading>();
 
-	/** This Model's ProblemDriver. */
-	private MeshProblemDriver probDriver;
+	/** This Model's ProblemDriver. */  // modificado em 30/10
+	private String probDriver;
 
-	/** This Model's global AnalysisModel. */
-	private AnalysisModel globalAnalysisModel;
+	/** This Model's global AnalysisModel. */   // modificado em 30/10
+	private String globalAnalysisModel;
 
 	/** This Model's Degeneration list.*/
-	private ArrayList<Degeneration> degenerations = new ArrayList<Degeneration>();
+	private ArrayList<MeshSection> sections = new ArrayList<MeshSection>();
 
 	/** This Model's Materials list.*/
-	private ArrayList<Material> materials = new ArrayList<Material>();
+	private ArrayList<MeshMaterial> materials = new ArrayList<MeshMaterial>();
 
 	/** This Model's ConstitutiveModel list.*/
-	private ArrayList<ConstitutiveModel> constitutiveModels = new ArrayList<ConstitutiveModel>();
+	private ArrayList<String> constitutiveModels = new ArrayList<String>();
 
 //  ****************************************************************************
 	
@@ -136,138 +116,40 @@ public class MeshPrepModel extends PrepModel {
 		return (null);
 	}
 
-
 //  ****************************************************************************
 
-	public ArrayList<MeshElement> getElementsList(){
-		return (elements);
-	}
-
-	public MeshElement getElement(String a) {
-		MeshElement elm;
-		ListIterator<MeshElement> elms = elements.listIterator();
-		while (elms.hasNext()) {
-			elm = elms.next();
-			if (elm.getLabel().equals(a)) {
-				return (elm);
-			}
-		}
-		return (null);
-	}
-
-//  ****************************************************************************
-
-	public ArrayList<MeshNode> getNodesList(){
-		return (nodes);
-	}
-
-
-	public MeshNode getNode(String a) {
-		MeshNode node;
-		ListIterator<MeshNode> nds = nodes.listIterator();
-		while (nds.hasNext()) {
-			node = nds.next();
-			if (node.getLabel().equals(a)) {
-				return (node);
-			}
-		}
-		return (null);
-	}
-
-//  ****************************************************************************
-
-	public ArrayList<AnalysisModel> getAnalysisModelsList(){
+	public ArrayList<String> getAnalysisModelsList(){
 		return (analysisModels);
 	}
 
-	public AnalysisModel getAnalysisModel(String a) {
-		AnalysisModel am;
-		ListIterator<AnalysisModel> ams = analysisModels.listIterator();
-		while (ams.hasNext()) {
-			am = ams.next();
-			if (am.getLabel().equals(a)) {
-				return (am);
-			}
-		}
-		return (null);
-	}
-
-//  ****************************************************************************
-
-	public ArrayList<ContinuousPointModel> getContinuousPointModelsList(){
-		return (continuousPointModels);
-	}
-
-	public ContinuousPointModel getContinuousPointModel(String a) {
-		ContinuousPointModel am;
-		ListIterator<ContinuousPointModel> ams = continuousPointModels.listIterator();
-		while (ams.hasNext()) {
-			am = ams.next();
-			if (am.getLabel().equals(a)) {
-				return (am);
-			}
-		}
-		return (null);
-	}
-
-//  ****************************************************************************
-
-	public ArrayList<Shape> getShapesList(){
-		return (shapes);
-	}
-	
-	public Shape getShape(String a)	{
-		Shape shape;
-		ListIterator<Shape> shps = shapes.listIterator();
-		while (shps.hasNext()) {
-			shape = shps.next();
-			if (shape.getType().equals(a)) {
-				return (shape);
-			}
-		}
-		return (null);
-	}
-
 //  ****************************************************************************
 	
-	public AnalysisModel getGlobalAnalysisModel(){
+	public String getGlobalAnalysisModel(){
 		return (globalAnalysisModel);
 	}
 
 
-	public void setGlobalAnalysisModel(AnalysisModel a){
+	public void setGlobalAnalysisModel(String a){
 		globalAnalysisModel = a;
 	}
 
 //  ****************************************************************************
 	
-	public MeshProblemDriver getProblemDriver(){
+	public String getProblemDriver(){
 		return (probDriver);
 	}
 
 
-	public void setProblemDriver(MeshProblemDriver a){
+	public void setProblemDriver(String a){
 		probDriver = a;
 	}
 
 //  ****************************************************************************
 	
-	public ArrayList<Degeneration> getDegenerationsList() {
-		return (degenerations);
+	public ArrayList<MeshSection> getDegenerationsList() {
+		return (sections);
 	}
 
-	public Degeneration getDegeneration(String label) {
-		ListIterator<Degeneration> degenerations = this.getDegenerationsList().listIterator();
-		while (degenerations.hasNext()) {
-			Degeneration dg = degenerations.next();
-			if (dg.getOriginalLabel().equals(label)) {
-				return dg;
-			}
-		}
-		return null;
-	}
-	
-	
 	public ArrayList<String> getDegenerationLabels()
 	{
     	ArrayList<String> labelList = new ArrayList<String>();
@@ -279,33 +161,17 @@ public class MeshPrepModel extends PrepModel {
     	return labelList;
 	}
 	
-//  ****************************************************************************
-
-	public ArrayList<ConstitutiveModel> getConstitutiveModelsList() {
-		return this.constitutiveModels;
-	}
-	
-	public ConstitutiveModel getConstitutiveModel(String label) {
-		ListIterator<ConstitutiveModel> cms = this.getConstitutiveModelsList().listIterator();
-		while (cms.hasNext()) {
-			ConstitutiveModel cm = cms.next();
-			if (cm.getLabel().equals(label)) {
-				return cm;
-			}
-		}
-		return null;
-	}
 
 //  ****************************************************************************
 
-	public ArrayList<Material> getMaterialsList() {
+	public ArrayList<MeshMaterial> getMaterialsList() {
 		return this.materials;
 	}
 	
-	public Material getMaterial(String label) {
-		ListIterator<Material> mats = this.getMaterialsList().listIterator();
+	public MeshMaterial getMaterial(String label) {
+		ListIterator<MeshMaterial> mats = this.getMaterialsList().listIterator();
 		while (mats.hasNext()) {
-			Material mat = mats.next();
+			MeshMaterial mat = mats.next();
 			if (mat.getLabel().equals(label)) {
 				return mat;
 			}
@@ -313,43 +179,46 @@ public class MeshPrepModel extends PrepModel {
 		return null;
 	}
 	
-	// >>> Verificar esse método com Roque (24/10/2007) <<<
-	public void removeMaterial(Material mat)
-	{
-		ArrayList<Degeneration> dgList = this.getDegenerationsList();
-		if (!dgList.isEmpty())
-		{
-			for (int i=0; i<dgList.size(); i++)
-			{
-				Degeneration dg = dgList.get(i);
-
-				ArrayList<MaterialPoint> matPointsList = dg.getMaterialPoints();
-				for (int j=0; j<matPointsList.size(); j++)
-				{
-					MaterialPoint matPoint = matPointsList.get(j);
-					
-					if (matPoint.getMaterial().getLabel().equalsIgnoreCase(mat.getLabel()))
-					{
-						matPoint.setMaterial(null);
-					}
-				}
-			}
-		this.getMaterialsList().remove(mat);
-		}
-	}
+	// >>> Verificar esse mï¿½todo com Roque (24/10/2007) <<<
+//	public void removeMaterial(MeshMaterial mat)
+//	{
+//		ArrayList<MeshSection> dgList = this.sections;
+//		if (!dgList.isEmpty())
+//		{
+//			
+//			
+//			for (int i=0; i<dgList.size(); i++)
+//			{
+//				MeshSection dg = dgList.get(i);
+//				if (dg.contains(mat))
+//				{
+//					this.getMaterialsList().remove(mat);
+//				}
+//				
+////
+////				ArrayList<MaterialPoint> matPointsList = dg.getMaterialPoints();
+////				for (int j=0; j<matPointsList.size(); j++)
+////				{
+////					MaterialPoint matPoint = matPointsList.get(j);
+////					
+////					if (matPoint.getMaterial().getLabel().equalsIgnoreCase(mat.getLabel()))
+////					{
+////						matPoint.setMaterial(null);
+////					}
+////				}
+////			}
+//
+//		}
+//	}
 
 //  ****************************************************************************
 	
 	public void clearAll() 
 	{
-		nodes.clear();	
-		elements.clear();
 	  	analysisModels.clear();
-		continuousPointModels.clear();
-		shapes.clear();
 		loadCombinations.clear();
 		loadings.clear();
-		degenerations.clear();	
+		sections.clear();	
 		materials.clear();
 		constitutiveModels.clear();
 	}
@@ -369,6 +238,40 @@ public class MeshPrepModel extends PrepModel {
 	 */
 	public void setHasAttributes(Boolean hasAttributes) {
 		this.hasAttributes = hasAttributes;
+	}
+	
+//  ****************************************************************************	
+	
+	public ArrayList<String> getNodeKeys()
+	{
+		ArrayList<String> nodekeys = new ArrayList<String>(10);
+		nodekeys.add("RESTRAINTS");
+		nodekeys.add("ANGLE");
+		nodekeys.add("PRE_STATE_VARIABLE");
+		nodekeys.add("PRE_DERIVED_STATE_VARIABLE");
+		nodekeys.add("PRE_SECOND_DERIVED_STATE_VARIABLE");
+		nodekeys.add("PRE_DUAL_VARIABLE");
+		nodekeys.add("DOF_LABELS");
+		nodekeys.add("COEFFICIENTS_A");
+		nodekeys.add("COEFFICIENTS_B");
+		nodekeys.add("COEFFICIENTS_C");
+		return nodekeys;
+	}
+	
+//  ****************************************************************************
+	
+	public ArrayList<String> getElementKeys()
+	{
+		ArrayList<String> elementkeys = new ArrayList<String>(8);
+		elementkeys.add("ANALYSISMODEL");
+		elementkeys.add("CONSTITUTIVEMODEL");
+		elementkeys.add("SECTION");
+		elementkeys.add("POINT_DUAL_VARIABLE");
+		elementkeys.add("LINE_DUAL_VARIABLE");
+		elementkeys.add("AREA_DUAL_VARIABLE");
+		elementkeys.add("VOLUME_DUAL_VARIABLE");
+		elementkeys.add("TEMPERATURE_VARIATION");
+		return elementkeys;
 	}
 	
 
