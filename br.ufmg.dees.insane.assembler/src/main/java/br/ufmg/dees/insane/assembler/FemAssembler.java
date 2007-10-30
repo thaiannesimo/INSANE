@@ -909,10 +909,12 @@ public class FemAssembler implements Assembler, Serializable {
 	
 	@Override
 	public void addLoading(LoadCombination lc, double time){
+		this.initLoading();
+		
 		Iterator<LoadCase> iterator = lc.getLoadCasesList().iterator();
 		while (iterator.hasNext()) {
 			LoadCase lcase = iterator.next();
-
+			
 			//Setting nodal loads
 			HashMap<Node, PointValues> lmap = this.getModel().getLoading(lcase.getLabel()).getNodalValues();
 			Set<Node> keys = lmap.keySet();
@@ -1026,6 +1028,9 @@ public class FemAssembler implements Assembler, Serializable {
 	
 	@Override
 	public void setLoading(LoadCase lcase, double time){
+		
+		this.initLoading();
+		
 		//Setting nodal loads
 		HashMap<Node, PointValues> lmap = this.getModel().getLoading(lcase.getLabel()).getNodalValues();
 		Set<Node> keys = lmap.keySet();
