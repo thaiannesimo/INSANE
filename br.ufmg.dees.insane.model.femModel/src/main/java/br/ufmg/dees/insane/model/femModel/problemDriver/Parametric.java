@@ -38,6 +38,8 @@ import br.ufmg.dees.insane.model.femModel.load.AreaEquivalentNodalValue;
 import br.ufmg.dees.insane.model.femModel.load.ElementLoad;
 import br.ufmg.dees.insane.model.femModel.load.EquivalentNodalValue;
 import br.ufmg.dees.insane.model.femModel.load.LineEquivalentNodalValue;
+import br.ufmg.dees.insane.model.femModel.load.PointEquivalentNodalValue;
+import br.ufmg.dees.insane.model.femModel.load.PointLoad;
 import br.ufmg.dees.insane.model.femModel.load.VolumeEquivalentNodalValue;
 import br.ufmg.dees.insane.model.femModel.shape.NaturalCoordsShape;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
@@ -96,6 +98,17 @@ public class Parametric extends SolidMech {
 	@Override
 	public IVector getE(Element e) {
 		IVector E = new IVector(e.getNumberOfDegreesOfFreedom());
+		//add Point Equivalent Node Values
+		if(e.elementValuesContainsKey(Element.POINT_DUAL_VARIABLE)){
+			ArrayList<PointLoad> dualVariables = (ArrayList<PointLoad>)e.getElementValues().get(Element.POINT_DUAL_VARIABLE);
+			Iterator<PointLoad> it = dualVariables.iterator();
+			while (it.hasNext()){	
+				PointLoad el = it.next();
+				EquivalentNodalValue equivalenteNodalValues = new PointEquivalentNodalValue(e,el);
+				E.add(equivalenteNodalValues.getEquivalentNodalValues());
+			}
+		}
+		
 		//add Line Equivalent Node Values
 		if(e.elementValuesContainsKey(Element.LINE_DUAL_VARIABLE)){
 			ArrayList<ElementLoad> dualVariables = (ArrayList<ElementLoad>)e.getElementValues().get(Element.LINE_DUAL_VARIABLE);
