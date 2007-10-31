@@ -28,8 +28,6 @@ package br.ufmg.dees.insane.model.femModel.node;
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
-import br.ufmg.dees.insane.util.IMatrix;
-import br.ufmg.dees.insane.util.IVector;
 
 /**
  * A class representing a element Volume.
@@ -53,11 +51,9 @@ public class ElementVolume extends ElementGeometricEntity implements java.io.Ser
 	 * Constructs a ElementVolume and sets its attributes
 	 * @param nodes The nodes of this Volume
 	 * @param shape The shape function of this Volume
-	 * @param integrationPoints The integration points natural coordinates of this Volume in the parent element coordinates system
-	 * @param weights The integration points weights of this Volume
 	 */
-	public ElementVolume(ArrayList<ElementNode> nodes, Shape shape, IMatrix integrationPoints, IVector weights){
-		super(nodes, shape, integrationPoints, weights);
+	public ElementVolume(ArrayList<ElementNode> nodes, Shape shape){
+		super(nodes, shape);
 	}
 
 	public ElementVolume() {

@@ -26,7 +26,7 @@ public abstract class NCSQuadrilateral implements NaturalCoordsShape, Serializab
 	public IMatrix getSecondDerivedShapeFunction(double[] g, IMatrix cN) {
 		return null;
 	}
-	
+
 	@Override
 	public IMatrix getIntegrationPointsNaturalCoords(){
 
@@ -67,9 +67,7 @@ public abstract class NCSQuadrilateral implements NaturalCoordsShape, Serializab
 		ArrayList<ElementArea> areas = new ArrayList<ElementArea>();
 		ElementArea a = new ElementArea();
 		a.setNodes(incidence);
-		a.setIntegrationPoints(this.getIntegrationPointsNaturalCoords());
 		a.setShape(this.getAreaShape());
-		a.setIntegrationWeights(this.getIntegrationPointsWeights());
 		areas.add(a);
 		return areas;
 	}
@@ -78,9 +76,6 @@ public abstract class NCSQuadrilateral implements NaturalCoordsShape, Serializab
 	public ArrayList<ElementLine> getLines(ArrayList<ElementNode> incidence) {
 		ArrayList<ElementLine> lines = new ArrayList<ElementLine>(4);
 		NaturalCoordsShape lineShape = (NaturalCoordsShape)this.getLineShape();
-		IVector weigts = lineShape.getIntegrationPointsWeights();
-		ArrayList<Double> integrationCoords = lineShape.getIntegrationPointsNaturalCoords().getRow(0);
-		int numberOfGaussPoints = integrationCoords.size();
 		int numberOfNodesPerLine = lineShape.getNumberOfNodes();
 		int cont =0;
 		for (int i = 0; i < 4; i++) {
@@ -92,41 +87,8 @@ public abstract class NCSQuadrilateral implements NaturalCoordsShape, Serializab
 			}
 			cont+=numberOfNodesPerLine-1;
 			L.setNodes(nodes);
-			L.setIntegrationWeights(weigts);
 			lines.add(L);
 		}
-
-		IMatrix coords1 = new IMatrix(3,numberOfGaussPoints);
-		for (int k = 0; k < numberOfGaussPoints; k++) {
-			coords1.setElement(0, k, integrationCoords.get(k));
-			coords1.setElement(1, k, -1.0);
-			coords1.setElement(2, k, 0.0);
-		}
-		lines.get(0).setIntegrationPoints(coords1);
-
-		IMatrix coords2 = new IMatrix(3,numberOfGaussPoints);
-		for (int k = 0; k < numberOfGaussPoints; k++) {
-			coords2.setElement(0, k, 1.0);
-			coords2.setElement(1, k, integrationCoords.get(k));
-			coords2.setElement(2, k, 0.0);
-		}
-		lines.get(1).setIntegrationPoints(coords2);
-
-		IMatrix coords3 = new IMatrix(3,numberOfGaussPoints);
-		for (int k = 0; k < numberOfGaussPoints; k++) {
-			coords3.setElement(0, k, integrationCoords.get(k));
-			coords3.setElement(1, k, 1.0);
-			coords3.setElement(2, k, 0.0);
-		}
-		lines.get(2).setIntegrationPoints(coords3);
-
-		IMatrix coords4 = new IMatrix(3,numberOfGaussPoints);
-		for (int k = 0; k < numberOfGaussPoints; k++) {
-			coords4.setElement(0, k, -1.0);
-			coords4.setElement(1, k, integrationCoords.get(k));
-			coords4.setElement(2, k, 0.0);
-		}
-		lines.get(3).setIntegrationPoints(coords4);
 
 		return lines;
 	}

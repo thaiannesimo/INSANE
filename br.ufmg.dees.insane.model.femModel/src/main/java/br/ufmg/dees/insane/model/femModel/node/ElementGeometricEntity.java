@@ -28,8 +28,6 @@ package br.ufmg.dees.insane.model.femModel.node;
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
-import br.ufmg.dees.insane.util.IMatrix;
-import br.ufmg.dees.insane.util.IVector;
 
 /**
  * A class representing a element geometric entity (Ex.: an Line, an Area or a Volume).
@@ -47,12 +45,6 @@ public abstract class ElementGeometricEntity implements java.io.Serializable {
 	/**The shape function of this geometric entity*/
 	protected Shape shape;
 	
-	/**The integration points natural coordinates of this geometric entity in the parent element coordinates system*/
-	protected IMatrix integrationPoints;
-	
-	/**The integration points weights of this geometric entity*/
-	protected IVector integrationWeights;
-	
 	/**
 	 * Constructs a ElementGeometricEntity and sets its list of nodes.
 	 * @param nodes The nodes of this ElementGeometricEntity.
@@ -65,14 +57,10 @@ public abstract class ElementGeometricEntity implements java.io.Serializable {
 	 * Constructs a ElementGeometricEntity and sets its attributes
 	 * @param nodes The nodes of this geometric entity
 	 * @param shape The shape function of this geometric entity
-	 * @param integrationPoints The integration points natural coordinates of this geometric entity in the parent element coordinates system
-	 * @param weights The integration points weights of this geometric entity
 	 */
-	public ElementGeometricEntity(ArrayList<ElementNode> nodes, Shape shape, IMatrix integrationPoints, IVector weights){
+	public ElementGeometricEntity(ArrayList<ElementNode> nodes, Shape shape){
 		this.nodes = nodes;
 		this.shape = shape;
-		this.integrationPoints = integrationPoints;
-		this.integrationWeights = weights;
 	}
 	
 	public ElementGeometricEntity() {
@@ -106,32 +94,4 @@ public abstract class ElementGeometricEntity implements java.io.Serializable {
 		this.shape = shape;
 	}
 
-	/**
-	 * @return the integrationPoints
-	 */
-	public IMatrix getIntegrationPoints() {
-		return integrationPoints;
-	}
-
-	/**
-	 * @param integrationPoints the integrationPoints to set
-	 */
-	public void setIntegrationPoints(IMatrix integrationPoints) {
-		this.integrationPoints = integrationPoints;
-	}
-
-	/**
-	 * @return the integrationWeights
-	 */
-	public IVector getIntegrationWeights() {
-		return integrationWeights;
-	}
-
-	/**
-	 * @param integrationWeights the integrationWeights to set
-	 */
-	public void setIntegrationWeights(IVector integrationWeights) {
-		this.integrationWeights = integrationWeights;
-	}
-	
 }

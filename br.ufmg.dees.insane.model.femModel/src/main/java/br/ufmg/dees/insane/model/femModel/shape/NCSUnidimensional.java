@@ -23,12 +23,12 @@ import br.ufmg.dees.insane.util.numericalIntegration.IntegrationPoint;
  *
  */
 public abstract class NCSUnidimensional implements NaturalCoordsShape, Serializable  {
-	
+
 	@Override
 	public IMatrix getSecondDerivedShapeFunction(double[] g, IMatrix cN) {
 		return null;
 	}
-	
+
 	@Override
 	public IMatrix getIntegrationPointsNaturalCoords(){
 
@@ -63,9 +63,7 @@ public abstract class NCSUnidimensional implements NaturalCoordsShape, Serializa
 		ArrayList<ElementLine> lines = new ArrayList<ElementLine>();
 		ElementLine L = new ElementLine();
 		L.setNodes(incidence);
-		L.setIntegrationPoints(this.getIntegrationPointsNaturalCoords());
 		L.setShape(this.getLineShape());
-		L.setIntegrationWeights(this.getIntegrationPointsWeights());
 		lines.add(L);
 		return lines;
 	}

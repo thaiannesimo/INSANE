@@ -28,8 +28,6 @@ package br.ufmg.dees.insane.model.femModel.node;
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
-import br.ufmg.dees.insane.util.IMatrix;
-import br.ufmg.dees.insane.util.IVector;
 
 /**
  * A class representing a element Edge.
@@ -53,11 +51,9 @@ public class ElementLine extends ElementGeometricEntity implements java.io.Seria
 	 * Constructs a ElementLine and sets its attributes
 	 * @param nodes The nodes of this Line
 	 * @param shape The shape function of this Line
-	 * @param integrationPoints The integration points natural coordinates of this Line in the parent element coordinates system
-	 * @param weights The integration points weights of this Line
 	 */
-	public ElementLine(ArrayList<ElementNode> nodes, Shape shape, IMatrix integrationPoints, IVector weights){
-		super(nodes, shape, integrationPoints, weights);
+	public ElementLine(ArrayList<ElementNode> nodes, Shape shape){
+		super(nodes, shape);
 	}
 	
 	public ElementLine() {
