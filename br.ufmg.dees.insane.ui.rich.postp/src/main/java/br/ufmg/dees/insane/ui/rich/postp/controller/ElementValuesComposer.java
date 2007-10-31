@@ -38,7 +38,6 @@ import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.ElementLoadDraw;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.IValue;
 
@@ -80,8 +79,7 @@ public class ElementValuesComposer implements Composable{
 		for(int i=0;i<valueList.size();i++){
 		    IValue value = valueList.get(i);
 		    ElementLoadDraw draw = new ElementLoadDraw(value,this.view);
-		    IMatrix rotationMatrix = (IMatrix)face.getValue("RotationMatrix");
-		    draw.setRotationMatrix(rotationMatrix);
+		    draw.setAngles((double[])face.getValue("Angles"));
 		    elementValuesDraw.add(draw);
 		}
 	    }
@@ -90,6 +88,7 @@ public class ElementValuesComposer implements Composable{
 		for(int i=0;i<valueList.size();i++){
 		    IValue value = valueList.get(i);
 		    ElementLoadDraw draw = new ElementLoadDraw(value,this.view);
+		    draw.setAngles((double[])face.getValue("Angles"));
 		    elementValuesDraw.add(draw);
 		} 
 	    }
@@ -98,6 +97,7 @@ public class ElementValuesComposer implements Composable{
 		for(int i=0;i<valueList.size();i++){
 		    IValue value = valueList.get(i);
 		    ElementLoadDraw draw = new ElementLoadDraw(value,this.view);
+		    draw.setAngles((double[])face.getValue("Angles"));
 		    elementValuesDraw.add(draw);
 		}
 	    }

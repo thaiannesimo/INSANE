@@ -28,14 +28,11 @@ package br.ufmg.dees.insane.draw;
 
 import java.awt.Color;
 import java.awt.Graphics2D;
-import java.awt.Point;
 import java.awt.Rectangle;
-import java.awt.geom.Ellipse2D;
 import java.util.ArrayList;
 import java.util.Vector;
 
 import br.ufmg.dees.insane.commons.view.IView;
-import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.IValue;
 
@@ -48,13 +45,12 @@ public class ElementLoadDraw extends Draw{
     protected Color loadColor = Color.red;
     protected IValue value;
     private ArrayList<Draw> drawList = new ArrayList<Draw>();
-    protected IMatrix rotationMatrix;
-    
-    
+    protected double[] angles = {0,0,0};
+
+
     public ElementLoadDraw(IValue value, IView view){
 	this.value = value;
 	this.setView(view);
-	this.rotationMatrix = new IMatrix(3,3);
 	this.setRepresents(value);
     }
 
@@ -67,8 +63,7 @@ public class ElementLoadDraw extends Draw{
 	    for(int i=0;i<value.getPoints().size();i++){
 		IPoint3d pnt = value.getPoints().get(i);
 		NodalLoadDraw draw = new NodalLoadDraw.FX(pnt,this.getView(),pnt);
-		draw.setRotationMatrix(rotationMatrix);
-		//FXDS draw = new FXDS(pnt,this.getView());
+		draw.setAngles(this.angles);
 		if(value.getValues().get(i)>0.0000000001){
 		    draw.setScale(value.getValues().get(i)/minMax[1]);
 		    drawList.add(draw);
@@ -95,8 +90,7 @@ public class ElementLoadDraw extends Draw{
 	    for(int i=0;i<value.getPoints().size();i++){
 		IPoint3d pnt = value.getPoints().get(i);
 		NodalLoadDraw draw = new NodalLoadDraw.FY(pnt,this.getView(),pnt);
-		draw.setRotationMatrix(rotationMatrix);
-		//FYDS draw = new FYDS(pnt,this.getView());
+		draw.setAngles(this.angles);
 		if(Math.abs(value.getValues().get(i))>0.0000000001){
 		    draw.setScale(Math.abs(value.getValues().get(i))/minMax[1]);
 		    draw.h = 10;
@@ -119,11 +113,10 @@ public class ElementLoadDraw extends Draw{
 	    for(int i=0;i<value.getPoints().size();i++){
 		IPoint3d pnt = value.getPoints().get(i);
 		NodalLoadDraw draw = new NodalLoadDraw.FZ(pnt,this.getView(),pnt);
-		draw.setRotationMatrix(rotationMatrix);
-		draw.h = 10;
-		draw.o = 15;
-		//FZDS draw = new FZDS(pnt,this.getView());
+		draw.setAngles(this.angles);
 		if(Math.abs(value.getValues().get(i))>0.0000000001){
+		    draw.h = 10;
+		    draw.o = 15;
 		    draw.setScale(Math.abs(value.getValues().get(i))/minMax[1]);
 		    drawList.add(draw);
 		    if(value.getValues().get(i) > 0){
@@ -139,6 +132,76 @@ public class ElementLoadDraw extends Draw{
 		}
 	    }
 	}
+	if(key.equals("Mx")){
+	    for(int i=0;i<value.getPoints().size();i++){
+		IPoint3d pnt = value.getPoints().get(i);
+		NodalLoadDraw draw = new NodalLoadDraw.MX(pnt,this.getView(),pnt);
+		draw.setAngles(this.angles);
+		if(Math.abs(value.getValues().get(i))>0.0000000001){
+		    draw.h = 10;
+		    draw.o = 15;
+		    draw.setScale(Math.abs(value.getValues().get(i))/minMax[1]);
+		    drawList.add(draw);
+		    if(value.getValues().get(i) > 0){
+			draw.setAngle(0);
+		    }else if(value.getValues().get(i) < 0){
+			draw.setAngle(Math.PI);
+		    }
+		    draw.draw(g);
+		}else{
+		    MarkDraw pds = new MarkDraw(this.transform(pnt),"",3,(byte)1,(byte)9);
+		    pds.setMarkColor(((NodalLoadDraw)draw).getLoadColor());
+		    pds.draw(g);
+		}
+	    }
+	}
+	if(key.equals("My")){
+	    for(int i=0;i<value.getPoints().size();i++){
+		IPoint3d pnt = value.getPoints().get(i);
+		NodalLoadDraw draw = new NodalLoadDraw.MY(pnt,this.getView(),pnt);
+		draw.setAngles(this.angles);
+		if(Math.abs(value.getValues().get(i))>0.0000000001){
+		    draw.h = 10;
+		    draw.o = 15;
+		    draw.setScale(Math.abs(value.getValues().get(i))/minMax[1]);
+		    drawList.add(draw);
+		    if(value.getValues().get(i) > 0){
+			draw.setAngle(0);
+		    }else if(value.getValues().get(i) < 0){
+			draw.setAngle(Math.PI);
+		    }
+		    draw.draw(g);
+		}else{
+		    MarkDraw pds = new MarkDraw(this.transform(pnt),"",3,(byte)1,(byte)9);
+		    pds.setMarkColor(((NodalLoadDraw)draw).getLoadColor());
+		    pds.draw(g);
+		}
+	    }
+	}
+	if(key.equals("Mz")){
+	    for(int i=0;i<value.getPoints().size();i++){
+		IPoint3d pnt = value.getPoints().get(i);
+		NodalLoadDraw draw = new NodalLoadDraw.MZ(pnt,this.getView(),pnt);
+		draw.setAngles(this.angles);
+		if(Math.abs(value.getValues().get(i))>0.0000000001){
+		    draw.h = 10;
+		    draw.o = 15;
+		    draw.setScale(Math.abs(value.getValues().get(i))/minMax[1]);
+		    drawList.add(draw);
+		    if(value.getValues().get(i) > 0){
+			draw.setAngle(0);
+		    }else if(value.getValues().get(i) < 0){
+			draw.setAngle(Math.PI);
+		    }
+		    draw.draw(g);
+		}else{
+		    MarkDraw pds = new MarkDraw(this.transform(pnt),"",3,(byte)1,(byte)9);
+		    pds.setMarkColor(((NodalLoadDraw)draw).getLoadColor());
+		    pds.draw(g);
+		}
+	    }
+	}
+	
     }
 
     private double[] computeScaleFactor(){
@@ -171,77 +234,12 @@ public class ElementLoadDraw extends Draw{
 	return null;
     }
 
-    public IMatrix getRotationMatrix() {
-        return rotationMatrix;
+    public double[] getAngles() {
+        return angles;
     }
 
-    public void setRotationMatrix(IMatrix rotationMatrix) {
-        this.rotationMatrix = rotationMatrix;
+    public void setAngles(double[] angles) {
+        this.angles = angles;
     }
 
-}// end of the NodalLoadDraw class
-
-
-class PointDS extends Draw{
-    protected Color loadColor = Color.red;
-    IPoint3d vo;
-    IPoint3d vf;
-    double scale = 1.0;
-
-    public PointDS(IPoint3d vo, IView view){
-	this.vo = vo;
-	this.setView(view);
-    }
-
-    /**
-     * Draws in a given Graphics.
-     * 
-     * @see java.awt.Graphics
-     */
-    public void draw(Graphics2D g2){
-	// compute the delta value
-	IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
-	Point auxView = this.getView().getDrawingArea().getViewPoint(aux.x, aux.y);
-	Point auxView2 = new Point(auxView.x + 1, auxView.y + 1);
-	IPoint3d aux2 = new IPoint3d(this.getView().getDrawingArea().getWorldPoint(auxView2));
-	double delta = 3 * aux2.distance(aux);
-
-	vf = new IPoint3d(vo.x - delta*scale, vo.y, vo.z);
-
-	Point p = this.transform(vf);
-	
-	g2.fill(new Ellipse2D.Double(p.x, p.y, 2 * 1, 2 * 1));
-        g2.drawArc(p.x, p.y, 2, 2, 0, 360);
-
-
-
-	//drawLabel(g2, p0);
-    }
-
-    /**
-     * Returns the draw bounds in device units.
-     * 
-     * @return the draw bounds
-     */
-    @Override
-    public Rectangle getBounds(){
-	return null;
-    }
-
-    @Override
-    public Vector<Object> getShapes() {
-	// TODO Auto-generated method stub
-	return null;
-    }
-
-    public double getScale() {
-	return scale;
-    }
-
-    public void setScale(double scale) {
-	this.scale = scale;
-    }
-
-}// end of this class
-
-
+}// end of the ElementLoadDraw class

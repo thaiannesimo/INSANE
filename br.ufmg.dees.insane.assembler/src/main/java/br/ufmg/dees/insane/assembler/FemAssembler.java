@@ -1148,7 +1148,7 @@ public class FemAssembler implements Assembler, Serializable {
 			elm.getElementValues().remove(Element.VOLUME_DUAL_VARIABLE);
 			elm.getElementValues().remove(Element.TEMPERATURE_VARIATION);
 			Iterator<ElementNode> iteratorElmNode = elm.getIncidence().iterator();
-			while (iteratorElm.hasNext()) {
+			while (iteratorElmNode.hasNext()) {
 				ElementNode elmNode = iteratorElmNode.next();
 				elmNode.getElementNodeValues().remove(ElementNode.INITIAL_EQUIVALENT_NODAL_DUAL_STATE_VARIABLE);
 			}
