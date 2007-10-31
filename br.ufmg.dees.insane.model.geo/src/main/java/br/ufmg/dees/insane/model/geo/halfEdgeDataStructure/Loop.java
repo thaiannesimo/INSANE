@@ -36,7 +36,7 @@ import java.util.List;
  * @author Penna, Samuel & Pitangueira, Roque.
  * @since august 2005
  */
-public class Loop implements Serializable, Cloneable{
+public class Loop implements Serializable {
 
     /**   */
     private static final long serialVersionUID = 1L;
@@ -100,19 +100,4 @@ public class Loop implements Serializable, Cloneable{
     public void setId(String id){
         this.id = id;
     }
-
-    // ****************************************************************************
-
-    /** Clone method. */
-    @Override
-    public Object clone(){
-        try{
-            Loop newLoop = (Loop)super.clone();
-            return newLoop;
-        }catch(CloneNotSupportedException e){
-            throw new Error("Clonning ERROR - This should never happen!");
-        }
-    }
-
-    // ****************************************************************************
 }

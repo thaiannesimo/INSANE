@@ -29,7 +29,6 @@ package br.ufmg.dees.insane.model.geo.halfEdgeDataStructure;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.Iterator;
 import java.util.LinkedList;
 
 /**
@@ -38,7 +37,7 @@ import java.util.LinkedList;
  * @author Penna, Samuel & Pitangueira, Roque.
  * @since august 2005
  */
-public class Face implements Serializable, Cloneable{
+public class Face implements Serializable {
 
     /**   */
     private static final long serialVersionUID = 1L;
@@ -145,52 +144,6 @@ public class Face implements Serializable, Cloneable{
         return this.values;
     }
 
-    /** Clone method. */
-    @Override
-    public Object clone(){
-        try{
-            Face newFace = (Face)super.clone();
-
-            LinkedList<HalfEdge> halfEdgesLoop;
-            LinkedList<HalfEdge> newHalfEdgesList;
-            LinkedList<Loop> newLoopList = new LinkedList<Loop>();
-
-            Iterator<Loop> itr_loop = this.getLoopList().iterator();
-            while(itr_loop.hasNext()){
-                Loop loop = itr_loop.next();
-                halfEdgesLoop = (LinkedList<HalfEdge>)loop.getHalfEdgeList();
-
-                newHalfEdgesList = new LinkedList<HalfEdge>();
-
-                for(int j = 0;j < halfEdgesLoop.size();j++){
-                    HalfEdge he = halfEdgesLoop.get(j);
-                    Edge oldEdge = he.getEdge();
-                    Edge newEdge = (Edge)oldEdge.clone();
-
-                    int nc = he.getId().length() - 1;
-                    if(he.getId().charAt(nc) == 'L'){
-                        newHalfEdgesList.add(newEdge.getLeftHalfEdge());
-                    }else{
-                        newHalfEdgesList.add(newEdge.getRightHalfEdge());
-                    }
-                }
-                Loop newLoop = new Loop();
-                newLoop.setHalfEdgeList(newHalfEdgesList);
-                newLoop.setFace(newFace);
-                newLoop.setId(loop.getId());
-
-                newLoopList.add(newLoop);
-            }
-
-            newFace.setIndex(this.getId());
-            newFace.setLoopList(newLoopList);
-
-            return newFace;
-        }catch(CloneNotSupportedException e){
-            throw new Error("Clonning ERROR - This should never happen!");
-        }
-    }
-
     public ArrayList<String> getKeys() {
         return keys;
     }
@@ -198,6 +151,4 @@ public class Face implements Serializable, Cloneable{
     public void setKeys(ArrayList<String> keys) {
         this.keys = keys;
     }
-
-    // ****************************************************************************
 }

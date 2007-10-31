@@ -125,7 +125,9 @@ public class NewMeshModelCommand implements Command {
 		for (int i=0; i<geoPlnSub.getVertexList().size(); i++)
 		{
 			Vertex vert = geoPlnSub.getVertexList().get(i);
-			Vertex newV = (Vertex)vert.clone();
+			Vertex newV = new Vertex();
+			newV.setId(vert.getId());
+			newV.setCoords(vert.getCoords());
 			meshDataStructure.addVertexInPSList(newV);
 		}
 		

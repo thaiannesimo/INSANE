@@ -29,7 +29,6 @@ package br.ufmg.dees.insane.model.geo.halfEdgeDataStructure;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.Iterator;
 
 import br.ufmg.dees.insane.util.IPoint3d;
 
@@ -39,7 +38,7 @@ import br.ufmg.dees.insane.util.IPoint3d;
  * @author Penna, Samuel & Pitangueira, Roque.
  * @since august 2005
  */
-public class Vertex implements Serializable, Cloneable{
+public class Vertex implements Serializable {
 
     /**   */
     private static final long serialVersionUID = 1L;
@@ -138,26 +137,6 @@ public class Vertex implements Serializable, Cloneable{
 
     public ArrayList<String> getKeys(){
 	return keys;
-    }
-
-    /** Clone method. */
-    @Override
-    public Object clone(){
-	try{
-	    Vertex newVertex = (Vertex)super.clone();
-	    newVertex.setId(this.getId());
-	    newVertex.setCoords((IPoint3d)this.getCoords().clone());
-
-	    Iterator<String> itr = this.values.keySet().iterator();
-	    while(itr.hasNext()){
-		String key = itr.next();
-		newVertex.values.put(key, this.values.get(key));
-	    }
-
-	    return newVertex;
-	}catch(CloneNotSupportedException e){
-	    throw new Error("Clonning ERROR - This should never happen!");
-	}
     }
 
     public void setKeys(ArrayList<String> keys) {

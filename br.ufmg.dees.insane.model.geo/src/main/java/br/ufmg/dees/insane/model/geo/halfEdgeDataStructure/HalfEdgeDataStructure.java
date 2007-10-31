@@ -42,7 +42,7 @@ import br.ufmg.dees.insane.util.geometry.Circle;
  * @since 2006
  * @version 11/09/2007
  */
-public class HalfEdgeDataStructure implements Serializable, Cloneable{
+public class HalfEdgeDataStructure implements Serializable {
 
     /**   */
     private static final long serialVersionUID = 1L;

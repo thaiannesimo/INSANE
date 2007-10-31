@@ -34,7 +34,7 @@ import java.io.Serializable;
  * @author Penna, Samuel & Pitangueira, Roque.
  * @since august 2005
  */
-public class HalfEdge implements Serializable, Cloneable{
+public class HalfEdge implements Serializable {
 
     /**   */
     private static final long serialVersionUID = 1L;
@@ -119,17 +119,4 @@ public class HalfEdge implements Serializable, Cloneable{
     public void setId(String id){
         this.id = id;
     }
-
-    /** Clone method. */
-    @Override
-    public Object clone(){
-        try{
-            HalfEdge newHe = (HalfEdge)super.clone();
-            return newHe;
-        }catch(CloneNotSupportedException e){
-            throw new Error("Clonning ERROR - This should never happen!");
-        }
-    }
-
-    // ****************************************************************************
 }

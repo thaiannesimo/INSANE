@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.util.geometry.Curve;
  * @author Penna, Samuel & Pitangueira, Roque.
  * @since august 2005
  */
-public class Edge implements Serializable, Cloneable{
+public class Edge implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
@@ -189,35 +189,4 @@ public class Edge implements Serializable, Cloneable{
     public void setShapeCurve(Curve shapeCurve){
         this.shapeCurve = shapeCurve;
     }
-
-    /** Clone method. */
-    @Override
-    public Object clone(){
-        try{
-            Edge newEdge = (Edge)super.clone();
-            newEdge.setId(this.getId());
-            newEdge.setVStart((Vertex)this.getVStart().clone());
-            newEdge.setVEnd((Vertex)this.getVEnd().clone());
-            newEdge.setShapeCurve(this.getShapeCurve());
-
-            HalfEdge heL = new HalfEdge();
-            heL.setId("he" + newEdge.getId() + "L");
-            heL.setEdge(newEdge);
-            heL.setVertex(newEdge.getVStart());
-
-            HalfEdge heR = new HalfEdge();
-            heR.setId("he" + newEdge.getId() + "R");
-            heR.setEdge(newEdge);
-            heR.setVertex(newEdge.getVEnd());
-
-            newEdge.setLeftHalfEdge(heL);
-            newEdge.setRightHalfEdge(heR);
-
-            return newEdge;
-        }catch(CloneNotSupportedException e){
-            throw new Error("Clonning ERROR - This should never happen!");
-        }
-    }
-
-//  ****************************************************************************
 }
