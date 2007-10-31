@@ -92,10 +92,13 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.LinearElasticConstMod
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.OnePointConstModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.PolarVonMisesConstModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.SmearedCrackingConstModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.VonMisesConstModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
+import br.ufmg.dees.insane.materialMedia.material.BilinearDamage;
+import br.ufmg.dees.insane.materialMedia.material.CarreiraIngraffea;
 import br.ufmg.dees.insane.materialMedia.material.BilinearPlasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.Concrete;
 import br.ufmg.dees.insane.materialMedia.material.ConcreteCarreira;
@@ -993,6 +996,13 @@ public class PersistenceAsXML implements Persistence, Observer {
 						else if (materialNode.getAttributeValue(new QName(null,"class")).trim().equals("Kuhl")) {
 							mat = new Kuhl();
 						}
+						else if (materialNode.getAttributeValue(new QName(null,"class")).trim().equals("BilinearDamage")) {
+							mat = new BilinearDamage();
+						}
+						else if (materialNode.getAttributeValue(new QName(null,"class")).trim().equals("CarreiraIngraffea")) {
+							mat = new CarreiraIngraffea();
+						}
+						
 						else throw new Exception("Invalid Material Class");
 						mat.setLabel(materialNode.getAttributeValue(new QName(null,"label")).trim());
 						// read Material elements
@@ -1176,6 +1186,25 @@ public class PersistenceAsXML implements Persistence, Observer {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(Concrete.E0, Double.parseDouble(text)); 
 						}	
+//						Read "<Es ...>"
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"Es"));
+						if (!(xmlElement==null)){
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues(Concrete.Es, Double.parseDouble(text)); 
+						}	
+						
+//						Read "<gf ...>"
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"gf"));
+						if (!(xmlElement==null)){
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues(Concrete.gf, Double.parseDouble(text)); 
+						}	
+//						Read "<beta ...>"
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"BETA"));
+						if (!(xmlElement==null)){
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues(Concrete.BETA, Double.parseDouble(text)); 
+						}	
 						// Read "<Alpha ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"Alpha"));
 						if (!(xmlElement==null)){
@@ -1326,6 +1355,12 @@ public class PersistenceAsXML implements Persistence, Observer {
 									else if (text.equals("MicroplaneConstModel")) {
 										if (model.getConstitutiveModel(text) == null) {
 											cm = new MicroplaneConstModel();
+											model.add(cm);
+										}
+									}
+									else if (text.equals("SmearedCrackingConstModel")) {
+										if (model.getConstitutiveModel(text) == null) {
+											cm = new SmearedCrackingConstModel();
 											model.add(cm);
 										}
 									}
@@ -1841,6 +1876,13 @@ public class PersistenceAsXML implements Persistence, Observer {
 									model.add(cm);
 								}
 							}
+							else if (text.equals("SmearedCrackingConstModel")) {
+								if (model.getConstitutiveModel(text) == null) {
+									cm = new SmearedCrackingConstModel();
+									model.add(cm);
+								}
+							}
+							
 							else throw new Exception("Invalid ConstitutiveModel");
 							cm = model.getConstitutiveModel(text);
 							elm.setConstitutiveModel(cm);							
@@ -2828,6 +2870,25 @@ public class PersistenceAsXML implements Persistence, Observer {
 					OMElement elmE0 = fac.createOMElement("E0", null);
 					elmE0.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Concrete.E0))));
 					elmMaterial.addChild(elmE0);										
+				}
+				if (material.getMaterialValues().containsKey(Concrete.Es)) {
+					// Creating element "Es"
+					OMElement elmEs = fac.createOMElement("Es", null);
+					elmEs.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Concrete.Es))));
+					elmMaterial.addChild(elmEs);										
+				}
+				
+				if (material.getMaterialValues().containsKey(Concrete.gf)) {
+					// Creating element "gf"
+					OMElement elmgf = fac.createOMElement("gf", null);
+					elmgf.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Concrete.gf))));
+					elmMaterial.addChild(elmgf);										
+				}
+				if (material.getMaterialValues().containsKey(Concrete.BETA)) {
+					// Creating element "Beta"
+					OMElement elmBETA = fac.createOMElement("BETA", null);
+					elmBETA.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Concrete.BETA))));
+					elmMaterial.addChild(elmBETA);										
 				}
 
 				if (material.getMaterialValues().containsKey(Concrete.Ec0)) {
