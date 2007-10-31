@@ -28,8 +28,6 @@ package br.ufmg.dees.insane.util;
 
 import java.util.ArrayList;
 
-import br.ufmg.dees.insane.util.IPoint3d;
-
 public class IValue{
 
     private String label;
@@ -87,6 +85,45 @@ public class IValue{
 	this.values = values;
     }
 
+
+    public static class PontualValue extends IValue{
+
+
+	private String label;
+	private IPoint3d point;
+	private double value; 
+
+	public PontualValue(String label,IPoint3d point,double value) {
+	    this.label = label;
+	    this.point = point;
+	    this.value = value;
+	}
+
+	public String getLabel() {
+	    return label;
+	}
+
+	public void setLabel(String label) {
+	    this.label = label;
+	}
+
+	public IPoint3d getPoint() {
+	    return point;
+	}
+
+	public void setPoint(IPoint3d point) {
+	    this.point = point;
+	}
+
+	public double getValue() {
+	    return value;
+	}
+
+	public void setValue(double value) {
+	    this.value = value;
+	}
+
+    }
 
 
 }//end of this class

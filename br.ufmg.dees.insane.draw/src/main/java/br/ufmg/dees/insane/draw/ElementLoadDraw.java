@@ -64,21 +64,17 @@ public class ElementLoadDraw extends Draw{
 		IPoint3d pnt = value.getPoints().get(i);
 		NodalLoadDraw draw = new NodalLoadDraw.FX(pnt,this.getView(),pnt);
 		draw.setAngles(this.angles);
-		if(value.getValues().get(i)>0.0000000001){
-		    draw.setScale(value.getValues().get(i)/minMax[1]);
+		if(Math.abs(value.getValues().get(i))>0.0000000001){
+		    draw.setScale(Math.abs(value.getValues().get(i))/minMax[1]);
+		    draw.h = 10;
+		    draw.o = 15;
 		    drawList.add(draw);
-		    if(Math.abs(value.getValues().get(i))>0.0000000001){
-			draw.setScale(Math.abs(value.getValues().get(i))/minMax[1]);
-			draw.h = 10;
-			draw.o = 15;
-			drawList.add(draw);
-			if(value.getValues().get(i) > 0){
-			    draw.setAngle(0);
-			}else if(value.getValues().get(i) < 0){
-			    draw.setAngle(Math.PI);
-			}
-			draw.draw(g);
+		    if(value.getValues().get(i) > 0){
+			draw.setAngle(0);
+		    }else if(value.getValues().get(i) < 0){
+			draw.setAngle(Math.PI);
 		    }
+		    draw.draw(g);
 		}else{
 		    MarkDraw pds = new MarkDraw(this.transform(pnt),"",3,(byte)1,(byte)9);
 		    pds.setMarkColor(((NodalLoadDraw)draw).getLoadColor());
@@ -201,7 +197,7 @@ public class ElementLoadDraw extends Draw{
 		}
 	    }
 	}
-	
+
     }
 
     private double[] computeScaleFactor(){
@@ -235,11 +231,30 @@ public class ElementLoadDraw extends Draw{
     }
 
     public double[] getAngles() {
-        return angles;
+	return angles;
     }
 
     public void setAngles(double[] angles) {
-        this.angles = angles;
+	this.angles = angles;
     }
+
+    public static class PontualLoadDraw extends ElementLoadDraw{
+
+	public PontualLoadDraw(IValue value, IView view) {
+	    super(value, view);
+	}
+
+	public void draw(Graphics2D g){
+	    String key = value.getLabel();
+
+	    if(key.equals("Dx")){
+		IPoint3d pnt = ((IValue.PontualValue)this.value).getPoint();
+		NodalLoadDraw draw = new NodalLoadDraw.FX(pnt,this.getView(),pnt);
+		draw.setAngles(this.angles);
+		draw.draw(g);
+	    }
+	}
+    }
+
 
 }// end of the ElementLoadDraw class

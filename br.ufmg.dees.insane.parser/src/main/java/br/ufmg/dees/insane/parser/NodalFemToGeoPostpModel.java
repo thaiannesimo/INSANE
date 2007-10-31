@@ -33,6 +33,7 @@ import java.util.Set;
 import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.element.FrameElement;
+import br.ufmg.dees.insane.model.femModel.load.PointLoad;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.femModel.shape.L3;
@@ -266,20 +267,33 @@ public class NodalFemToGeoPostpModel implements  ParserPostpModel {
 		patch.setValue("Angles",element.getAnalysisModel().getSpaceAngles(null, null));
 	    }
 
+	    if(element.getElementValues().containsKey(Element.POINT_DUAL_VARIABLE)){
+		StringPointValues doflabels = (StringPointValues)element.getIncidence().get(0).getNodeValues(Node.DOF_LABELS);
+		ArrayList<PointLoad> loads = (ArrayList<PointLoad>)element.getElementValues().get(Element.POINT_DUAL_VARIABLE);
+		ArrayList<IValue> values = new ArrayList<IValue>();
+		for(int l=0;l<loads.size();l++){
+		   PointLoad pointload = loads.get(l);
+		    for(int k=0;k<pointload.getSize();k++){
+			IValue value = new IValue.PontualValue(doflabels.getStringPointValue(k),pointload.getCoord(),pointload.getLoad(k));
+			values.add(value);
+		    }
+		}
+		patch.setValue(Element.POINT_DUAL_VARIABLE,values);
+	    }
 	    if(element.getElementValues().containsKey(Element.LINE_DUAL_VARIABLE)){
 		ParserElementLineValue parserElementLineValue = new ParserElementLineValue(element);
 		ArrayList<IValue> values = parserElementLineValue.computeValues();
-		patch.setValue("LINE_DUAL_VARIABLE",values);
+		patch.setValue(Element.LINE_DUAL_VARIABLE,values);
 	    }
 	    if(element.getElementValues().containsKey(Element.AREA_DUAL_VARIABLE)){
 		ParserElementAreaValue parserElementLineValue = new ParserElementAreaValue(element);
 		ArrayList<IValue> values = parserElementLineValue.computeValues();
-		patch.setValue("AREA_DUAL_VARIABLE",values);
+		patch.setValue(Element.AREA_DUAL_VARIABLE,values);
 	    }
 	    if(element.getElementValues().containsKey(Element.VOLUME_DUAL_VARIABLE)){
 		ParserElementVolumeValue parserElementLineValue = new ParserElementVolumeValue(element);
 		ArrayList<IValue> values = parserElementLineValue.computeValues();
-		patch.setValue("VOLUME_DUAL_VARIABLE",values);
+		patch.setValue(Element.VOLUME_DUAL_VARIABLE,values);
 	    }
 
 	    ArrayList<String> incidence = new ArrayList<String>();

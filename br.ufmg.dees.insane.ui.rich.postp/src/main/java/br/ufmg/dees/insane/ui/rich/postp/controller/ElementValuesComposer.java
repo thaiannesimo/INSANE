@@ -74,6 +74,15 @@ public class ElementValuesComposer implements Composable{
 	LinkedList<Face> faces = this.modelFemMesh.getFacesList();
 	for(int k = 0;k < faces.size();k++){
 	    Face face = faces.get(k);
+	    if(face.getKeys().contains("POINT_DUAL_VARIABLE")){
+		ArrayList<IValue> valueList = (ArrayList<IValue>)face.getValue("POINT_DUAL_VARIABLE");
+		for(int i=0;i<valueList.size();i++){
+		    IValue value = valueList.get(i);
+		    ElementLoadDraw.PontualLoadDraw draw = new ElementLoadDraw.PontualLoadDraw(value,this.view);
+		    draw.setAngles((double[])face.getValue("Angles"));
+		    elementValuesDraw.add(draw);
+		}
+	    }
 	    if(face.getKeys().contains("LINE_DUAL_VARIABLE")){
 		ArrayList<IValue> valueList = (ArrayList<IValue>)face.getValue("LINE_DUAL_VARIABLE");
 		for(int i=0;i<valueList.size();i++){
