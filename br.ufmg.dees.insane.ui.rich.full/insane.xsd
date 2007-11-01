@@ -168,6 +168,9 @@
 				<xs:element minOccurs="0" ref="Fck"/>
 				<xs:element minOccurs="0" ref="Fc"/>
 				<xs:element minOccurs="0" ref="Ft"/>
+				<xs:element minOccurs="0" ref="Es"/>
+				<xs:element minOccurs="0" ref="gf"/>
+				<xs:element minOccurs="0" ref="BETA"/>
 				<xs:element minOccurs="0" ref="ec"/>
 				<xs:element minOccurs="0" ref="et"/>
 				<xs:element minOccurs="0" ref="E0"/>
