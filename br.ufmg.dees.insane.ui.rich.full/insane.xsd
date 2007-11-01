@@ -217,6 +217,9 @@
 	<xs:element name="Fck" type="xs:double"/>
 	<xs:element name="Fc" type="xs:double"/>
 	<xs:element name="Ft" type="xs:double"/>
+	<xs:element name="Es" type="xs:double"/>
+	<xs:element name="gf" type="xs:double"/>
+	<xs:element name="BETA" type="xs:double"/>
 	<xs:element name="ec" type="xs:double"/>
 	<xs:element name="et" type="xs:double"/>
 	<xs:element name="E0" type="xs:double"/>

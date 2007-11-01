@@ -98,8 +98,8 @@ import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.material.BilinearDamage;
-import br.ufmg.dees.insane.materialMedia.material.CarreiraIngraffea;
 import br.ufmg.dees.insane.materialMedia.material.BilinearPlasticIsotropic;
+import br.ufmg.dees.insane.materialMedia.material.CarreiraIngraffea;
 import br.ufmg.dees.insane.materialMedia.material.Concrete;
 import br.ufmg.dees.insane.materialMedia.material.ConcreteCarreira;
 import br.ufmg.dees.insane.materialMedia.material.ConcreteEC2;
@@ -193,6 +193,7 @@ import br.ufmg.dees.insane.solution.iterativeStrategy.LoadControl;
 import br.ufmg.dees.insane.solution.iterativeStrategy.OrthogonalResidueControl;
 import br.ufmg.dees.insane.solution.iterativeStrategy.UpdateOrthogonalArcLengthControl;
 import br.ufmg.dees.insane.solution.iterativeStrategy.WorkControl;
+import br.ufmg.dees.insane.solution.step.ModifiedNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.OrthogonalResidueStandardNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.StandardNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.Step;
@@ -401,6 +402,9 @@ public class PersistenceAsXML implements Persistence, Observer {
 				step=null;
 				if ((stepElement.getAttributeValue(new QName(null,"class"))).trim().equals("StandardNewtonRaphson")){
 					step = new StandardNewtonRaphson();
+				}
+				else if ((stepElement.getAttributeValue(new QName(null,"class"))).trim().equals("ModifiedNewtonRaphson")){
+					step = new ModifiedNewtonRaphson();
 				}
 				else if ((stepElement.getAttributeValue(new QName(null,"class"))).trim().equals("OrthogonalResidueStandardNewtonRaphson")){
 					step = new OrthogonalResidueStandardNewtonRaphson();

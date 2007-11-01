@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.util.MismatchedSizeException;
 /** 
  * A class defining a Standard Newton-Rapson
  * @author Jamile Fuina, Roque Pitangueira
- * @since March 2005
+ * @since March 2005, last modified November 2007
  */
 public class StandardNewtonRaphson extends Observable implements Step, Cloneable, Serializable{
 
@@ -106,8 +106,8 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 	}
 
 	public IVector getUnbalancedX() throws MismatchedSizeException, Exception{
-		unbalancedForce.sub(r,this.f);	
-		dxq = sel.solverX(this.cuu,unbalancedForce);
+		unbalancedForce.sub(r, this.f);	
+		dxq = sel.solverX(this.cuu, unbalancedForce);
 		return dxq;
 	}
 
@@ -117,7 +117,7 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 		aux1.scale(lambda,p);
 		r.add(r, aux1);
 		IVector aux2 = new IVector (numEq);
-		aux2.scale(lambda,dxp);
+		aux2.scale(lambda, dxp);
 		dx.add(aux2, dxq);
 		x.add(x, dx);    
 		assembler.setXu(x);	
@@ -129,21 +129,16 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 
 	public void setConvergence(){
 		Convergence conv = new Convergence(tolerance);
-		switch(convType){
-			case FORCE:	{
-				convResult = conv.checkConvergence(unbalancedForce,r);
-				break;
-			}
-			case DISPLACEMENT: {
-				convResult = conv.checkConvergence(dx,x);
-				break;
-			}
-			case BOTH: {
-				convResult = conv.checkConvergence(unbalancedForce,r) && conv.checkConvergence(dx,x);
-				break;
-			}
+		
+		if (convType == FORCE) {
+			convResult = conv.checkConvergence(unbalancedForce, r);
+		} else if (convType == DISPLACEMENT) {
+			convResult = conv.checkConvergence(dx, x);
+		} else if (convType == BOTH) {
+			convResult = conv.checkConvergence(unbalancedForce, r) && conv.checkConvergence(dx, x);
 		}
-		this.currentError=conv.getError();
+		
+		this.currentError = conv.getError();
 	}
 
 	public void setNumMaxInterations(int nmi){
@@ -192,7 +187,7 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 		this.initialX=this.x;
 
 		this.p = this.getProportionalLoad();
-		this.r.scale(this.loadFactorTotal,p);
+		this.r.scale(this.loadFactorTotal, p);
 		this.r.add(this.getConstantLoad());
 
 		dxq.zero();			  	
@@ -210,7 +205,7 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 			else{
 				this.f=assembler.getFp();
 				this.cuu = assembler.getIncrementalCuu();
-				getUnbalancedX();
+				this.getUnbalancedX();
 			}
 			assignStepState(is.getCorrector());
 			setConvergence();
@@ -224,12 +219,12 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 				this.hasChanged();
 				this.setChanged();
 				this.notifyObservers();
-				this.initialLoadFactor=this.loadFactorTotal;
-				this.initialX=this.x;
+				this.initialLoadFactor = this.loadFactorTotal;
+				this.initialX = this.x;
 				return;
 			}
 		}
-		this.loadFactorTotal=this.initialLoadFactor;
+		this.loadFactorTotal = this.initialLoadFactor;
 		this.assembler.setXu(this.initialX);
 		this.f=assembler.getFp();
 	}

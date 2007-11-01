@@ -1,0 +1,296 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+package br.ufmg.dees.insane.solution.step;
+
+import java.io.Serializable;
+import java.util.Observable;
+
+import br.ufmg.dees.insane.assembler.Assembler;
+import br.ufmg.dees.insane.solution.iterativeStrategy.IterativeStrategy;
+import br.ufmg.dees.insane.util.IMatrix;
+import br.ufmg.dees.insane.util.IVector;
+import br.ufmg.dees.insane.util.LinearEquationSystems;
+import br.ufmg.dees.insane.util.MismatchedSizeException;
+
+/** 
+ * A class defining a Standard Newton-Rapson
+ * @author Flavio Fonseca, Jamile Fuina, Roque Pitangueira
+ * @since November 2007
+ */
+public class ModifiedNewtonRaphson extends Observable implements Step, Cloneable, Serializable{
+
+	private static final long serialVersionUID = 1L;
+
+	protected Assembler assembler; 
+	protected LinearEquationSystems sel;
+	protected int numMaxIterations;
+	protected int currentIteration;
+	protected double currentError;
+	protected IVector dx;
+	protected IVector x;
+	protected IVector initialX;
+	protected IVector dxp;
+	protected IVector dxq;
+	protected IVector p;
+	protected IVector r;
+	protected IVector proportionalLoad;
+	protected IVector constantLoad;
+	private IMatrix cuu;
+	protected IVector f;
+	protected IVector unbalancedForce;
+	protected double loadFactorTotal;
+	protected double initialLoadFactor;
+	protected int numEq;
+	protected double tolerance;
+	protected IterativeStrategy is;
+	protected boolean convResult;
+	protected byte convType;
+	private int label;
+	public static final byte FORCE = 1;
+	public static final byte DISPLACEMENT = 2;
+	public static final byte BOTH = 3;
+
+	public ModifiedNewtonRaphson() {
+		this.loadFactorTotal = 0.0;
+		this.sel = new LinearEquationSystems();             
+		this.convResult = false;
+	}    
+
+	public ModifiedNewtonRaphson(int numMaxIterations, double tolerance, byte convType ) {
+		this.numMaxIterations = numMaxIterations;
+		this.tolerance = tolerance;
+		this.convType = convType;
+		this.loadFactorTotal = 0.0;
+		this.sel = new LinearEquationSystems();				
+		this.convResult = false;
+	}    
+
+	public IVector getXP(){	
+		dxp = sel.solverX(this.cuu,p);	
+		return dxp;
+	}
+
+	public int getCurrentIteration(){
+		return currentIteration;	
+	}
+
+	public int getNumMaxIterations() {
+		return numMaxIterations;
+	}
+
+	public void setNumMaxIterations(int numMI){
+		numMaxIterations = numMI;
+	}
+
+	public IVector getUnbalancedX() throws MismatchedSizeException, Exception{
+		unbalancedForce.sub(r, this.f);	
+		dxq = sel.solverX(this.cuu, unbalancedForce);
+		return dxq;
+	}
+
+	public void assignStepState(double lambda){
+		loadFactorTotal += lambda;
+		IVector aux1 = new IVector (this.numEq);
+		aux1.scale(lambda, p);
+		r.add(r, aux1);
+		IVector aux2 = new IVector (numEq);
+		aux2.scale(lambda, dxp);
+		dx.add(aux2, dxq);
+		x.add(x, dx);    
+		assembler.setXu(x);	
+	}
+
+	public boolean getConvergence(){
+		return convResult;
+	}
+
+	public void setConvergence(){
+		Convergence conv = new Convergence(tolerance);
+		
+		if (convType == FORCE) {
+			convResult = conv.checkConvergence(unbalancedForce, r);
+		} else if (convType == DISPLACEMENT) {
+			convResult = conv.checkConvergence(dx, x);
+		} else if (convType == BOTH) {
+			convResult = conv.checkConvergence(unbalancedForce, r) && conv.checkConvergence(dx, x);
+		}
+		
+		this.currentError = conv.getError();
+	}
+
+	public void setNumMaxInterations(int nmi){
+		numMaxIterations = nmi;
+	}
+
+	public void setAssembler(Assembler ass){
+		this.assembler = ass;
+	}
+
+	public Assembler getAssembler( ){
+		return this.assembler;
+	}
+
+	public LinearEquationSystems getSel( ){
+		return this.sel;
+	}
+
+	public double getTolerance() {
+		return tolerance;
+	}
+
+	public void setTolerance(double tol){
+		tolerance = tol;
+	}    
+
+	public void setIterativeStrategy(IterativeStrategy itestr){
+		is = itestr;
+	}
+
+	public IterativeStrategy getIterativeStrategy( ){
+		return this.is;
+	}
+	
+	@Override
+	public void execute() throws Exception{
+		this.numEq = assembler.getSizeOfXu();
+		this.dxq = new IVector(numEq);
+		this.dxp = new IVector(numEq);
+		this.dx = new IVector(numEq);
+		this.r = new IVector(numEq);
+		this.p = new IVector(numEq);
+		this.f= new IVector(numEq);
+		this.unbalancedForce= new IVector(numEq);
+		this.x = this.assembler.getXu();
+		this.initialX=this.x;
+
+		this.p = this.getProportionalLoad();
+		this.r.scale(this.loadFactorTotal, p);
+		this.r.add(this.getConstantLoad());
+
+		dxq.zero();			  	
+		currentIteration = 1;
+		this.cuu = assembler.getIncrementalCuu();
+		
+		for ( int j = 0; j < numMaxIterations; j++ ){
+
+			this.getXP();
+			if ( currentIteration == 1 ){
+				this.assignStepState(is.getPredictor());
+				this.f=assembler.getFp();
+				this.getUnbalancedX();
+			}
+			else{
+				this.f=assembler.getFp();
+				this.getUnbalancedX();
+			}
+			assignStepState(is.getCorrector());
+			setConvergence();
+			if (!convResult) {
+				this.hasChanged();
+				this.setChanged();
+				this.notifyObservers();
+				currentIteration++;
+			}
+			else {
+				this.hasChanged();
+				this.setChanged();
+				this.notifyObservers();
+				this.initialLoadFactor = this.loadFactorTotal;
+				this.initialX = this.x;
+				return;
+			}
+		}
+		this.loadFactorTotal = this.initialLoadFactor;
+		this.assembler.setXu(this.initialX);
+		this.f = assembler.getFp();
+	}
+
+	@Override
+	public int getLabel() {
+		return this.label;
+	}
+
+	@Override
+	public void setLabel(int lb) {
+		this.label = lb;
+	}
+
+	@Override
+	public double getLoadFactorTotal() {
+		return loadFactorTotal;
+	}
+
+	@Override
+	public byte getConvType() {
+		return convType;
+	}
+
+	@Override
+	public void setConvType(byte convType) {
+		this.convType = convType;
+	}
+
+	@Override
+	public double getCurrentError() {
+		return currentError;
+	}
+
+	@Override
+	public double getInitialLoadFactor() {
+		return initialLoadFactor;
+	}
+
+	@Override
+	public void setInitialLoadFactor(double initialLoadFactor) {
+		this.initialLoadFactor = initialLoadFactor;
+	}
+	
+	@Override
+	public void setLoadFactorTotal(double loadFactorTotal) {
+		this.loadFactorTotal = loadFactorTotal;
+	}
+
+	@Override
+	public IVector getProportionalLoad() {
+		return proportionalLoad;
+	}
+
+	@Override
+	public void setProportionalLoad(IVector proportionalLoad) {
+		this.proportionalLoad = proportionalLoad;
+	}
+
+	@Override
+	public IVector getConstantLoad() {
+		return constantLoad;
+	}
+
+	@Override
+	public void setConstantLoad(IVector constantLoad) {
+		this.constantLoad = constantLoad;
+	}
+	
+}  
