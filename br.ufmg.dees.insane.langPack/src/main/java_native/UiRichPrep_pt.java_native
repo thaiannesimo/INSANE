@@ -547,18 +547,21 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgCrossSec_msg8", "Já existe uma seção com este nome."},
 		{"dlgCrossSec_msg9", "Tipo"},
 		{"dlgCrossSec_msg10", "Genérica"},
-		{"dlgCrossSec_msg11", "Predefinida"},
+		{"dlgCrossSec_msg11", "Retangular"},
 		{"dlgCrossSec_msg12", "Discreta"},
 		{"dlgCrossSec_msg13", "Espessura"},
 		{"dlgCrossSec_msg14", "Camadas"},
 		{"dlgCrossSec_msg15", "Opções"},
 		{"dlgCrossSec_msg16", "Seção gerérica."},
-		{"dlgCrossSec_msg17", "Seção retângular"},
-		{"dlgCrossSec_msg18", "Seção circular"},
-		{"dlgCrossSec_msg19", "Seção tipo I"},
+		{"dlgCrossSec_msg17", "Seção retângular ( b e h = ? )"},
+		{"dlgCrossSec_msg18", "Seção circular ( R = ? )"},
+		{"dlgCrossSec_msg19", "Seção tipo I ( bf, tf, h, tw = ? )"},
 		{"dlgCrossSec_msg20", "Seção gerada através de um editor."},
 		{"dlgCrossSec_msg21", "Seção com apenas uma camada ( t = ? )."},
 		{"dlgCrossSec_msg22", "Seção com várias camadas ( t = t1+t2+...tn )."},
+		{"dlgCrossSec_msg23", "Dimensões"},
+		{"dlgCrossSec_msg24", "Circular"},
+		{"dlgCrossSec_msg25", "Perfil I"},
 
 		
 
@@ -579,6 +582,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		// Section Layers Dialog
 		{"dlgSecLayers_msg1", "C"},
 		{"dlgSecLayers_msg2", "Camadas"},
+		{"dlgSecLayers_msg3", "Escolha..."},
 		
 		
 		// Material Dialog

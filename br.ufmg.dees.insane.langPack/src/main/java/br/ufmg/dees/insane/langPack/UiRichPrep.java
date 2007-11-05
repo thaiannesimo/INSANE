@@ -548,18 +548,21 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgCrossSec_msg8", "Already exist a section with this name."},
 		{"dlgCrossSec_msg9", "Type"},
 		{"dlgCrossSec_msg10", "Generic"},
-		{"dlgCrossSec_msg11", "Predefined"},
+		{"dlgCrossSec_msg11", "Retangular"},
 		{"dlgCrossSec_msg12", "Discrete"},
 		{"dlgCrossSec_msg13", "Tickness"},
 		{"dlgCrossSec_msg14", "Layers"},
 		{"dlgCrossSec_msg15", "Options"},
 		{"dlgCrossSec_msg16", "Generic section."},
-		{"dlgCrossSec_msg17", "Retangular section"},
-		{"dlgCrossSec_msg18", "Circular section"},
-		{"dlgCrossSec_msg19", "Shape I"},
+		{"dlgCrossSec_msg17", "Retangular section ( b e h = ? )"},
+		{"dlgCrossSec_msg18", "Circular section ( R = ? )"},
+		{"dlgCrossSec_msg19", "Shape I ( bf, tf, h, tw = ? )"},
 		{"dlgCrossSec_msg20", "Section generate by an editor."},
 		{"dlgCrossSec_msg21", "Section with only one layer ( t = ? )."},
 		{"dlgCrossSec_msg22", "Section with more layers ( t = t1+t2+...tn )."},
+		{"dlgCrossSec_msg23", "Dimensions"},
+		{"dlgCrossSec_msg24", "Circular"},
+		{"dlgCrossSec_msg25", "Shape I"},
 		
 
 		// Section Generic Dialog
@@ -578,6 +581,7 @@ public class UiRichPrep extends ListResourceBundle {
 		// Section Layers Dialog
 		{"dlgSecLayers_msg1", "L"},
 		{"dlgSecLayers_msg2", "Layers"},
+		{"dlgSecLayers_msg3", "Choose..."},
 		
 		
 		// Material Dialog

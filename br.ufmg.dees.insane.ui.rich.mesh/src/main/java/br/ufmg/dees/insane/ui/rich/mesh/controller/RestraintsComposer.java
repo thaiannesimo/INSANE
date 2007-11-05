@@ -16,7 +16,7 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
 import br.ufmg.dees.insane.util.IPoint3d;
-import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
+import br.ufmg.dees.insane.util.pointValues.BooleanPointValues;
 
 /**
  * The vertex composer for the Mesh/FEM model.
@@ -65,7 +65,7 @@ public class RestraintsComposer implements Composable{
 		while(itr_node.hasNext())
 		{
 			Vertex node = itr_node.next();
-			DoublePointValues restraints = (DoublePointValues)node.getValue("RESTRAINTS");
+			BooleanPointValues restraints = (BooleanPointValues)node.getValue("RESTRAINTS");
 			if(restraints!=null)
 			{
 					IPoint3d p3d = node.getCoords();

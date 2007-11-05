@@ -27,6 +27,8 @@ package br.ufmg.dees.insane.model.prep.mesh.section;
 
 import java.util.ArrayList;
 
+import br.ufmg.dees.insane.model.prep.mesh.material.MeshMaterial;
+
 /** 
  * A class representing a MeshLayersSection
  * @author Ferreira, Reginaldo & Pitangueira, Roque
@@ -39,6 +41,8 @@ public class MeshLayersSection extends MeshSection {
 	private double b = 1.0;
 	
 	private ArrayList<Double> h_layers = new ArrayList<Double>();
+	
+	private ArrayList<MeshMaterial> layerMaterial = new ArrayList<MeshMaterial>();
 
 	/**
 	 * @return the b
@@ -66,6 +70,20 @@ public class MeshLayersSection extends MeshSection {
 	 */
 	public void setH_layers(ArrayList<Double> h_layers) {
 		this.h_layers = h_layers;
+	}
+
+	/**
+	 * @return the layerMaterial
+	 */
+	public ArrayList<MeshMaterial> getLayerMaterial() {
+		return layerMaterial;
+	}
+
+	/**
+	 * @param layerMaterial the layerMaterial to set
+	 */
+	public void setLayerMaterial(ArrayList<MeshMaterial> layerMaterial) {
+		this.layerMaterial = layerMaterial;
 	}
 	
 	

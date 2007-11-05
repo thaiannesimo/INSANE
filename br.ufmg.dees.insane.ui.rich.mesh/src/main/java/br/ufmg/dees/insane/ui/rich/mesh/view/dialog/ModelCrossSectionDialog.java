@@ -271,8 +271,13 @@ public class ModelCrossSectionDialog extends JDialog implements ActionListener {
 				}
 				case 1: // Retangular
 				{
-					JOptionPane.showMessageDialog(this, "Not implemented yet",
-			        	    bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
+					SectionRetangularDialog dlg = new SectionRetangularDialog(frame, meshModel, null);
+					if (dlg.getOptionButton() == 0) 
+					{ 
+						updateSectionTable(); 
+			        	btn_Remove.setEnabled(true);
+			        	btn_Modify.setEnabled(true);
+					}
 					break;
 				}
 				case 2: // Circular
@@ -369,6 +374,11 @@ public class ModelCrossSectionDialog extends JDialog implements ActionListener {
 	    	if (section.getType().equalsIgnoreCase(bundle.getString("dlgCrossSec_msg10")))
 	    	{
 				SectionGenericDialog dlg = new SectionGenericDialog(frame, meshModel, section);
+				if (dlg.getOptionButton() == 0) { updateSectionTable(); }
+	    	}
+	    	else if (section.getType().equalsIgnoreCase(bundle.getString("dlgCrossSec_msg11")))
+	    	{
+	    		SectionRetangularDialog dlg = new SectionRetangularDialog(frame, meshModel, section);
 				if (dlg.getOptionButton() == 0) { updateSectionTable(); }
 	    	}
 	    	else if (section.getType().equalsIgnoreCase(bundle.getString("dlgCrossSec_msg13")))

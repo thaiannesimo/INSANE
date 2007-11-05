@@ -335,7 +335,6 @@ public class SectionGenericDialog extends JDialog implements ActionListener {
     		try 
     		{	
     			newSection.setLabel(txtf_Name.getText());
-    			newSection.setType(bundle.getString("dlgCrossSec_msg16")); // Generic
     			newSection.setArea(Double.valueOf(this.txtf_Area.getText()));
     			newSection.setIx(Double.valueOf(this.txtf_Ix.getText()));
     			newSection.setIy(Double.valueOf(this.txtf_Iy.getText()));
@@ -381,12 +380,13 @@ public class SectionGenericDialog extends JDialog implements ActionListener {
     	if (this.currentSection == null)
 		{ 
     		newSection = new MeshSection();
+			newSection.setType(bundle.getString("dlgCrossSec_msg10")); // Generic
         	txtf_Name.setText(bundle.getString("dlgCrossSec_msg5") + (listNames.size() + 1));
-        	txtf_Area.setText(nf.format(0.0));
-        	txtf_Ix.setText(nf.format(0.0));
-        	txtf_Iy.setText(nf.format(0.0));
-        	txtf_Iz.setText(nf.format(0.0));
-        	txtf_H.setText(nf.format(0.0));
+        	txtf_Area.setText(nf.format(1.0));
+        	txtf_Ix.setText(nf.format(1.0));
+        	txtf_Iy.setText(nf.format(1.0));
+        	txtf_Iz.setText(nf.format(1.0));
+        	txtf_H.setText(nf.format(1.0));
         	txtf_FormFactorY.setText(nf.format(0.0));
         	txtf_FormFactorZ.setText(nf.format(0.0));
 		}

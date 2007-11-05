@@ -25,6 +25,7 @@
  */
 package br.ufmg.dees.insane.model.prep.mesh.material;
 
+import java.io.Serializable;
 import java.util.HashMap;
 
 /**
@@ -33,8 +34,10 @@ import java.util.HashMap;
  * @author Marcos Fonseca, Jamile Fuina, Flavio Fonseca
  * @since 04/05/2005, last modified September 2007
  */
-public class MeshMaterial {
+public class MeshMaterial implements Serializable {
 	
+	private static final long serialVersionUID = 1L;
+
 	/** The label of this Material.*/
 	protected String label;
 

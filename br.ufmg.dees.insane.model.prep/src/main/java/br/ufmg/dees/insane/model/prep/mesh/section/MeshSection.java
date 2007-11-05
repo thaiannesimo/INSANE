@@ -48,19 +48,19 @@ public class MeshSection implements java.io.Serializable{
 	private MeshMaterial material;
 
 	/** The area of this Section. */
-	private double area = 0.0;
+	private double area = 1.0;
 
 	/** 
 	 * The moment of inertia about the local X axis of this Section.
 	 * It is also known as the torsional moment of the Section.
 	 */
-	private double ix = 0.0;
+	private double ix = 1.0;
 
 	/** The moment of inertia about the local Y axis of this Section.*/
-	private double iy = 0.0;
+	private double iy = 1.0;
 
 	/** The moment of inertia about the local Z axis of this Section.*/
-	private double iz = 0.0;
+	private double iz = 1.0;
 
 	/** 
 	 * The height of the Section.<p>

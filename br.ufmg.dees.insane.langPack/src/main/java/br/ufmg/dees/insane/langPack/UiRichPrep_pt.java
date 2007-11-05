@@ -547,18 +547,21 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgCrossSec_msg8", "J\u00e1 existe uma se\u00e7\u00e3o com este nome."},
 		{"dlgCrossSec_msg9", "Tipo"},
 		{"dlgCrossSec_msg10", "Gen\u00e9rica"},
-		{"dlgCrossSec_msg11", "Predefinida"},
+		{"dlgCrossSec_msg11", "Retangular"},
 		{"dlgCrossSec_msg12", "Discreta"},
 		{"dlgCrossSec_msg13", "Espessura"},
 		{"dlgCrossSec_msg14", "Camadas"},
 		{"dlgCrossSec_msg15", "Op\u00e7\u00f5es"},
 		{"dlgCrossSec_msg16", "Se\u00e7\u00e3o ger\u00e9rica."},
-		{"dlgCrossSec_msg17", "Se\u00e7\u00e3o ret\u00e2ngular"},
-		{"dlgCrossSec_msg18", "Se\u00e7\u00e3o circular"},
-		{"dlgCrossSec_msg19", "Se\u00e7\u00e3o tipo I"},
+		{"dlgCrossSec_msg17", "Se\u00e7\u00e3o ret\u00e2ngular ( b e h = ? )"},
+		{"dlgCrossSec_msg18", "Se\u00e7\u00e3o circular ( R = ? )"},
+		{"dlgCrossSec_msg19", "Se\u00e7\u00e3o tipo I ( bf, tf, h, tw = ? )"},
 		{"dlgCrossSec_msg20", "Se\u00e7\u00e3o gerada atrav\u00e9s de um editor."},
 		{"dlgCrossSec_msg21", "Se\u00e7\u00e3o com apenas uma camada ( t = ? )."},
 		{"dlgCrossSec_msg22", "Se\u00e7\u00e3o com v\u00e1rias camadas ( t = t1+t2+...tn )."},
+		{"dlgCrossSec_msg23", "Dimens\u00f5es"},
+		{"dlgCrossSec_msg24", "Circular"},
+		{"dlgCrossSec_msg25", "Perfil I"},
 
 		
 
@@ -579,6 +582,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		// Section Layers Dialog
 		{"dlgSecLayers_msg1", "C"},
 		{"dlgSecLayers_msg2", "Camadas"},
+		{"dlgSecLayers_msg3", "Escolha..."},
 		
 		
 		// Material Dialog

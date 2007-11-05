@@ -25,16 +25,18 @@
  */
 package br.ufmg.dees.insane.model.prep.mesh.material;
 
+import java.io.Serializable;
+
 /**
  * A class representing MicroplaneMaterial.
  *
  * @author Flavio Fonseca, Roque Pitangueira
  * @since September 2007
  */
-public class MeshConcrete extends MeshMaterial {
+public class MeshConcrete extends MeshMaterial implements Serializable {
 	
-	/* The keys for the Map. */
-	
+	private static final long serialVersionUID = 1L;
+
 	/** The Concrete Fck (MPa). */
 	public static final String Fck = "Fck";
 	

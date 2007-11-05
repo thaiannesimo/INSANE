@@ -32,12 +32,25 @@ package br.ufmg.dees.insane.model.prep.mesh.section;
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 30/10/2006
  */
+/**
+ * @author Reginaldo
+ *
+ */
+/**
+ * @author Reginaldo
+ *
+ */
+/**
+ * @author Reginaldo
+ *
+ */
 public class MeshRetangularSection extends MeshSection {
 
 	private static final long serialVersionUID = 1L;
 	
 	private double b;
 	private double h;
+	
 	/**
 	 * @return the b
 	 */
@@ -61,5 +74,44 @@ public class MeshRetangularSection extends MeshSection {
 	 */
 	public void setH(double h) {
 		this.h = h;
+	}
+	
+
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.model.prep.mesh.section.MeshSection#getArea()
+	 */
+	public double getArea()
+	{
+	    double area = b * h;
+	    return area;
+	}
+
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.model.prep.mesh.section.MeshSection#getIx()
+	 */
+	public double getIx()
+	{
+	    double Ix = ((b * h) / 12) * ( Math.pow(b,2) + Math.pow(h,2) );
+	    return Ix;
+	}
+	  
+
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.model.prep.mesh.section.MeshSection#getIy()
+	 */
+	public double getIy()
+	{
+	    double Iy = h * Math.pow(b,3) / 12;
+	    return Iy;
+	} 
+	
+
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.model.prep.mesh.section.MeshSection#getIz()
+	 */
+	public double getIz()
+	{
+	    double Iz = b * Math.pow(h,3) / 12;
+	    return Iz;
 	}
 }
