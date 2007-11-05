@@ -3,6 +3,7 @@
  */
 package br.ufmg.dees.insane.materialMedia.constitutiveModel;
 
+import java.io.Serializable;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
@@ -24,7 +25,7 @@ import br.ufmg.dees.insane.util.imodal.IModal;
  * @author Carvalho, Alda Carolina
  * 20/10/2007.
  */
-public class SmearedCrackingConstModel implements ConstitutiveModel {
+public class SmearedCrackingConstModel implements ConstitutiveModel,Serializable {
 
 	private static final long serialVersionUID = 1L;
 
