@@ -88,6 +88,12 @@ public abstract class PolarPlane implements AnalysisModel {
 	}
 
 	@Override
+	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+	
+	@Override
 	public IMatrix getGeometricOperator(IVector n1) {    	
 		IMatrix matrixN = new IMatrix(3,(3*(n1.getSize())));
 		matrixN.setZero();

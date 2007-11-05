@@ -419,14 +419,19 @@ public class Axisymmetric extends Plane implements Serializable {
 	}
 
 	@Override
-	public IMatrix getNonLinearInternalVariableOperator(IMatrix d, IMatrix d2,
-			IVector n, IMatrix c) {
+	public IMatrix getNonLinearInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
 	@Override
 	public IMatrix modifyNonLinearInternalVariableOperator(IMatrix e, IMatrix p) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
 		// TODO Auto-generated method stub
 		return null;
 	}

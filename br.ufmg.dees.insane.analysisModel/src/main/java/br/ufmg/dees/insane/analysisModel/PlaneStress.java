@@ -290,14 +290,41 @@ public class PlaneStress extends Plane implements Serializable{
 
 	@Override
 	public String[] getInternalVariablesLabels(){
+		//EPSILONxx, EPSILONyy, GAMMAxy
 		String[] Dlabels = {"\u03b5xx", "\u03b5yy", "\u03b3xy"};
 		return Dlabels;
 	}
 
 	@Override
 	public String[] getDualInternalVariablesLabels(){
+		//SIGMAxx, SIGMAyy, TAUxy
 		String[] Dlabels = {"\u03c3xx", "\u03c3yy", "\u03c4xy"};
 		return Dlabels;
+	}
+
+	@Override
+	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
+		int nNos = d.getNumCol();
+		IMatrix dG = new IMatrix(2,d.getNumCol());
+		IMatrix b = new IMatrix(3,(2*nNos));
+		dG.setZero();
+		b.setZero();
+		IMatrix J1 = this.invertJacobian(this.getJacobian(d, c));
+		dG.mul(J1,d);
+		
+		IMatrix l = new IMatrix(2,2);
+		l.mul(dG, u);
+		l.transpose();
+		
+		for(int i=0; i<nNos; i++) {
+			b.setElement(0, 2*i, dG.getElement(0,i)*l.getElement(0,0));
+			b.setElement(0, 2*i+1, dG.getElement(0,i)*l.getElement(1,0));
+			b.setElement(1, 2*i, dG.getElement(1,i)*l.getElement(0,1));
+			b.setElement(1, 2*i+1, dG.getElement(1,i)*l.getElement(1,1));
+			b.setElement(2, 2*i, dG.getElement(0,i)*l.getElement(0,1)+ dG.getElement(1,i)*l.getElement(0,0));
+			b.setElement(2, 2*i+1, dG.getElement(0,i)*l.getElement(1,1)+dG.getElement(1,i)*l.getElement(1,0));
+		}
+		return(b);
 	}
 
 }

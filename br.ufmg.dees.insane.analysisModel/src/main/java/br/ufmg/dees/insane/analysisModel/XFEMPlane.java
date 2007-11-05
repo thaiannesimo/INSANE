@@ -98,8 +98,7 @@ public class XFEMPlane extends Plane implements Serializable{
 	}
 
 	@Override
-	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2,
-			IVector n, IMatrix c) {
+	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
 		// TODO Auto-generated method stub
 		return null;
 	}
@@ -206,6 +205,12 @@ public class XFEMPlane extends Plane implements Serializable{
 
 	@Override
 	public IMatrix reducedTensor(IMatrix a) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
 		// TODO Auto-generated method stub
 		return null;
 	}

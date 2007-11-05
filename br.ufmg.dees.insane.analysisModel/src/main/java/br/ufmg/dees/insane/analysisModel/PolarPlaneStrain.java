@@ -74,12 +74,6 @@ public class PolarPlaneStrain extends PolarPlane implements Serializable {
 	}
 
 	@Override
-	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
 	public IMatrix getDualInternalVariableOperator(IMatrix e) {
 		IMatrix d = new IMatrix(7,7);
 		d.setZero();

@@ -57,7 +57,7 @@ public interface AnalysisModel {
      * @param d2 The matrix containing local second derivates of shape functions.
      * @param n The vector containing shape functions.
      * @param c The matrix containing nodal coordinates.
-     * @param u The matrix containing the nodal state variables
+     * @param u The vector containing the nodal state variables
      * @return The matrix representing the transformation between internal variable and state variable (B)
      */
     public abstract IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u);

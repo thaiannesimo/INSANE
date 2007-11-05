@@ -46,15 +46,6 @@ public abstract class Plane implements AnalysisModel {
 	}
 
 	@Override
-	public abstract IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c); 
-
-	@Override
-	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
 	public IMatrix getStateVariableOperator(IMatrix d, IVector n, IMatrix c) {
 		IMatrix matrixN = new IMatrix(2,(2*(n.getSize())));
 		matrixN.setZero();
@@ -93,12 +84,6 @@ public abstract class Plane implements AnalysisModel {
 	}
 
 	@Override
-	public abstract String getLabel();
-
-	@Override
-	public abstract IMatrix getDualInternalVariableOperator(IMatrix e);
-
-	@Override
 	public IMatrix modifyDualInternalVariableOperator(IMatrix e, GeometricProperties gps){
 		e.setScale(gps.getThickness());
 		return e;
@@ -110,69 +95,9 @@ public abstract class Plane implements AnalysisModel {
 		return s;
 	}
 
-	@Override
-	public abstract int getNumberOfInternalVariables();
-
-	@Override
-	public abstract int getNumberOfDualInternalVariables();
-
-	@Override
-	public abstract IMatrix getInternalVariablesTensor(IVector a, IMatrix b);
-
-	@Override
-	public abstract IMatrix getDualInternalVariablesTensor(IVector a, IMatrix b);
-
-	@Override
-	public abstract String[] getInternalVariablesLabels();
-	
-	@Override
-	public abstract String[] getDualInternalVariablesLabels();
-	
-	@Override
-	public abstract IVector expandVector(IVector a);
-
-	@Override
-	public abstract IMatrix toTensor(IVector a);
-
-	@Override
-	public abstract IVector reducedVector(IVector a);
-
-	@Override
-	public abstract IVector toVector(IMatrix a);
-
 	public abstract IVector getDeviatoricDualInternalVariable(IVector s);
 
 	public abstract IVector getDeviatoricInternalVariable(IVector e, IMatrix b);
-
-	@Override
-	public abstract double getJ2(IVector s);
-
-	@Override
-	public abstract IVector getdJ2dSIG (IVector s);
-
-	@Override
-	public abstract double getJ3(IVector s);
-
-	@Override
-	public abstract IVector getdJ3dSIG (IVector s);
-
-	@Override
-	public abstract double getI1(IVector s);
-
-	@Override
-	public abstract IVector getdI1dSIG (IVector s);
-
-	@Override
-	public abstract double getI2(IVector s);
-
-	@Override
-	public abstract IVector getdI2dSIG (IVector s);
-
-	@Override
-	public abstract double getI3(IVector s);
-
-	@Override
-	public abstract IVector getdI3dSIG (IVector s);
 
 	@Override
 	public double getJacobianTransformation(IMatrix dl, IMatrix cN)	{
@@ -251,18 +176,28 @@ public abstract class Plane implements AnalysisModel {
 		}
 		return al;
 	}
-
+	
 	@Override
-	public IMatrix getNonLinearInternalVariableOperator(IMatrix d, IMatrix d2,
-			IVector n, IMatrix c) {
-		// TODO Auto-generated method stub
-		return null;
+	public IMatrix getNonLinearInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
+		int nNos = d.getNumCol();
+		IMatrix dG = new IMatrix(2,d.getNumCol());
+		IMatrix b = new IMatrix(4,(2*nNos));
+		dG.setZero();
+		b.setZero();
+		IMatrix J1 = this.invertJacobian(this.getJacobian(d, c));
+		dG.mul(J1,d);
+		for(int i=0; i<nNos; i++) {
+			b.setElement(0,(2*i),dG.getElement(0,i));
+			b.setElement(1,(2*i),dG.getElement(1,i));
+			b.setElement(2,(2*i)+1,dG.getElement(0,i));
+			b.setElement(2,((2*i)+1),dG.getElement(1,i));
+		}
+		return(b);
 	}
 	
 	@Override
 	public IMatrix modifyNonLinearInternalVariableOperator(IMatrix e, IMatrix p) {
-		// TODO Auto-generated method stub
-		return null;
+		return e;
 	}
 	
 }

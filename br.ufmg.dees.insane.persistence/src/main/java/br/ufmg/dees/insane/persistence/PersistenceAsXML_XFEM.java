@@ -65,7 +65,6 @@ import br.ufmg.dees.insane.analysisModel.CKZKirchhoffPlate;
 import br.ufmg.dees.insane.analysisModel.CowperKirchhoffPlate;
 import br.ufmg.dees.insane.analysisModel.EulerSpaceFrame;
 import br.ufmg.dees.insane.analysisModel.Grid;
-import br.ufmg.dees.insane.analysisModel.HCTKirchhoffPlate;
 import br.ufmg.dees.insane.analysisModel.Heterosis;
 import br.ufmg.dees.insane.analysisModel.Line_1D;
 import br.ufmg.dees.insane.analysisModel.Line_2D;
@@ -82,7 +81,6 @@ import br.ufmg.dees.insane.analysisModel.Solid;
 import br.ufmg.dees.insane.analysisModel.SpaceFrame;
 import br.ufmg.dees.insane.analysisModel.SpaceTruss;
 import br.ufmg.dees.insane.analysisModel.TimoSpaceFrame;
-import br.ufmg.dees.insane.analysisModel.VeubekeKirchhoffPlate;
 import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
 import br.ufmg.dees.insane.continuousPointModel.EulerPoint;
 import br.ufmg.dees.insane.continuousPointModel.KirchhoffPlatePoint;
@@ -134,7 +132,8 @@ import br.ufmg.dees.insane.model.femModel.problemDriver.BFSThinPlate;
 import br.ufmg.dees.insane.model.femModel.problemDriver.CKZThinPlate;
 import br.ufmg.dees.insane.model.femModel.problemDriver.CowperThinPlate;
 import br.ufmg.dees.insane.model.femModel.problemDriver.Frame;
-import br.ufmg.dees.insane.model.femModel.problemDriver.GeometricallyNonLinear;
+import br.ufmg.dees.insane.model.femModel.problemDriver.GeometricallyNonLinearTL;
+import br.ufmg.dees.insane.model.femModel.problemDriver.GeometricallyNonLinearUL;
 import br.ufmg.dees.insane.model.femModel.problemDriver.MZCThinPlate;
 import br.ufmg.dees.insane.model.femModel.problemDriver.PhysicallyNonLinear;
 import br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver;
@@ -1454,10 +1453,12 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
                         else if (content.toString().trim().equals("Frame")) {
                             probDriver = new Frame();
                         }
-                        else if (content.toString().trim().equals("GeometricallyNonLinear")) {
-                            probDriver = new GeometricallyNonLinear();
+                        else if (content.toString().trim().equals("GeometricallyNonLinearUL")) {
+                            probDriver = new GeometricallyNonLinearUL();
                         }
-
+                        else if (content.toString().trim().equals("GeometricallyNonLinearTL")) {
+                            probDriver = new GeometricallyNonLinearTL();
+                        }
 //                      XFEM -->
                         else if (content.toString().trim().equals("CohesiveCrackProblemDriver")) {
                             probDriver = new CohesiveCrackProblemDriver();
@@ -1526,18 +1527,6 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
                         else if (content.toString().trim().equals("CowperKirchhoffPlate")) {
                             if (model.getAnalysisModel(content.toString().trim()) == null) {
                                 globAnl = new CowperKirchhoffPlate();
-                                model.add(globAnl);
-                            }
-                        }
-                        else if (content.toString().trim().equals("HCTKirchhoffPlate")) {
-                            if (model.getAnalysisModel(content.toString().trim()) == null) {
-                                globAnl = new HCTKirchhoffPlate();
-                                model.add(globAnl);
-                            }
-                        }
-                        else if (content.toString().trim().equals("VeubekeKirchhoffPlate")) {
-                            if (model.getAnalysisModel(content.toString().trim()) == null) {
-                                globAnl = new VeubekeKirchhoffPlate();
                                 model.add(globAnl);
                             }
                         }
@@ -2190,20 +2179,6 @@ public class PersistenceAsXML_XFEM implements Persistence, Observer {
                         else if (content.toString().trim().equals("CowperKirchhoffPlate")) {
                             if (model.getAnalysisModel(content.toString().trim()) == null) {
                                 anl = new CowperKirchhoffPlate();
-                                model.add(anl);
-                            }
-                        }
-
-                        else if (content.toString().trim().equals("HCTKirchhoffPlate")) {
-                            if (model.getAnalysisModel(content.toString().trim()) == null) {
-                                anl = new HCTKirchhoffPlate();
-                                model.add(anl);
-                            }
-                        }
-
-                        else if (content.toString().trim().equals("VeubekeKirchhoffPlate")) {
-                            if (model.getAnalysisModel(content.toString().trim()) == null) {
-                                anl = new VeubekeKirchhoffPlate();
                                 model.add(anl);
                             }
                         }

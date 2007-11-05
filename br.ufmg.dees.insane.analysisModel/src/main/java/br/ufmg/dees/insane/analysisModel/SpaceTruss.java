@@ -59,11 +59,6 @@ public class SpaceTruss extends FrameElmAnalysis {
 	}
 
 	@Override
-	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
-		return getInternalVariableOperator(d, d2, n, c);
-	}
-
-	@Override
 	public IMatrix getDualInternalVariableOperator(IMatrix e) {
 		IMatrix d = new IMatrix(3,3);
 		d.setElement(0, 0, e.getElement(0, 0));

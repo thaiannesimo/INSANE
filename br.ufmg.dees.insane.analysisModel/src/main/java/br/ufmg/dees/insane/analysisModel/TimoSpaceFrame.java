@@ -67,8 +67,7 @@ public class TimoSpaceFrame implements AnalysisModel, Serializable {
 	}
 
 	@Override
-	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c,
-			IMatrix u) {
+	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c,	IMatrix u) {
 		d.setScale((1.0/this.getJacobianTransformation(d,c)));
 		IMatrix B = new IMatrix(6,6*d.getNumCol());
 		B.setZero();

@@ -35,57 +35,56 @@ import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
 
 /** 
- * A class defining a parametric geometrically non-linear solid mech problem driver
- *
- * @author Flavio, Fonseca, Roque Pitangueira
- * @since October 2005
+ * A class defining a parametric geometrically non-linear solid mech 
+ * problem driver for updated Lagrangean formulation
+ * @author Flavio Fonseca, Roque Pitangueira
+ * @since October 2005, last modified November 2007
  */
-public class GeometricallyNonLinear extends Parametric {
+public class GeometricallyNonLinearUL extends Parametric {
 
 	private static final long serialVersionUID = 1L;
 	
 	@Override
-	public IMatrix getC(Element e) throws Exception {
-		IMatrix cLinear = this.getLinearC(e);
-		IMatrix cNonLinear = this.getNonLinearC(e);
+	public IMatrix getIncrementalC(Element e) throws Exception {
+		IMatrix cLinear = this.getLinearIncrementalC(e);
+		IMatrix cNonLinear = this.getNonLinearIncrementalC(e);
 		cLinear.add(cNonLinear);
 		return cLinear;
 	}
 	
 	/**
-	 * Mounts the linear contribution to matrix C
+	 * Mounts the linear contribution to matrix incremental C
 	 * @param e The element for which the matrix will be mounted
-	 * @return The linear contribution to matrix C
+	 * @return The linear contribution to matrix incremental C
 	 */
-	private IMatrix getLinearC(Element e) throws Exception {
-		//For Updated Lagrangean
-		int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
-		IMatrix stiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom,numberOfDegreesOfFreedom);
+	private IMatrix getLinearIncrementalC(Element e) throws Exception {
+		int ndf = e.getNumberOfDegreesOfFreedom();
+		IMatrix stiffnessMatrix = new IMatrix(ndf,ndf);
 		stiffnessMatrix.setZero();
-		IMatrix finalStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom,numberOfDegreesOfFreedom);
+		IMatrix finalStiffnessMatrix = new IMatrix(ndf,ndf);
 		finalStiffnessMatrix.setZero();
 		ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
 		AnalysisModel analysisModel = e.getAnalysisModel();
 		Shape shape = e.getShape();    
-		IMatrix cartesianNodalCoordsMatrix = e.getCartesianNodalCoordsMatrix();
+		IMatrix updatedCartesianNodalCoordsMatrix = e.getUpdatedCartesianNodalCoordsMatrix();
 		while(gns.hasNext()) {
 			Degeneration degeneration = gns.next();
 			double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
-			IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-			IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-			IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-			IMatrix matrixB = analysisModel.getInternalVariableOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
+			IVector shapeFunction = shape.getShapeFunction(naturalCoords, updatedCartesianNodalCoordsMatrix);
+			IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, updatedCartesianNodalCoordsMatrix);
+			IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords, updatedCartesianNodalCoordsMatrix);
+			IMatrix matrixB = analysisModel.getInternalVariableOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, updatedCartesianNodalCoordsMatrix);
 			matrixB = degeneration.internalVariableOperatorModifier(matrixB);
 			IMatrix matrixC = degeneration.mountC();
-			IMatrix k1= new IMatrix(numberOfDegreesOfFreedom, matrixC.getNumCol());
+			IMatrix k1= new IMatrix(ndf, matrixC.getNumCol());
 			k1.mulTransposeLeft(matrixB, matrixC);
 			stiffnessMatrix.mul(k1,matrixB);
 			double weight = degeneration.getRepresentation().getWeight();
-			double jac = analysisModel.getJacobianTransformation(derivedShapeFunction,cartesianNodalCoordsMatrix);
-			double integrationFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties()); 
+			double jac = analysisModel.getJacobianTransformation(derivedShapeFunction,updatedCartesianNodalCoordsMatrix);
+			double integrationFactor = analysisModel.getIntegrationFactor(shapeFunction, updatedCartesianNodalCoordsMatrix, degeneration.getGeometricProperties()); 
 			double coeff = e.getElmCoefficient()*integrationFactor;
 			stiffnessMatrix.setScale(weight*jac*coeff);
-			IMatrix matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction,cartesianNodalCoordsMatrix);
+			IMatrix matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction,updatedCartesianNodalCoordsMatrix);
 			stiffnessMatrix.mul(matrixT);
 			matrixT.transpose();
 			matrixT.mul(stiffnessMatrix);
@@ -94,7 +93,12 @@ public class GeometricallyNonLinear extends Parametric {
 		return(finalStiffnessMatrix);
 	}
 	
-	private IMatrix getNonLinearC(Element e) throws Exception{
+	/**
+	 * Mounts the non-linear contribution to matrix incremental C
+	 * @param e The element for which the matrix will be mounted
+	 * @return The non-linear contribution to matrix incremental C
+	 */
+	private IMatrix getNonLinearIncrementalC(Element e) throws Exception{
 		int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
 		IMatrix stiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom,numberOfDegreesOfFreedom);
 		stiffnessMatrix.setZero();
@@ -103,25 +107,25 @@ public class GeometricallyNonLinear extends Parametric {
 		ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
 		AnalysisModel analysisModel = e.getAnalysisModel();
 		Shape shape = e.getShape();    
-		IMatrix cartesianNodalCoordsMatrix = e.getCartesianNodalCoordsMatrix();
+		IMatrix updatedCartesianNodalCoordsMatrix = e.getUpdatedCartesianNodalCoordsMatrix();
 		while(gns.hasNext()) {
 			Degeneration degeneration = gns.next();
 			double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
-			IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-			IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-			IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-			IMatrix matrixB = analysisModel.getNonLinearInternalVariableOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
+			IVector shapeFunction = shape.getShapeFunction(naturalCoords, updatedCartesianNodalCoordsMatrix);
+			IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, updatedCartesianNodalCoordsMatrix);
+			IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords, updatedCartesianNodalCoordsMatrix);
+			IMatrix matrixB = analysisModel.getNonLinearInternalVariableOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, updatedCartesianNodalCoordsMatrix);
 			matrixB = degeneration.nonLinearInternalVariableOperatorModifier(matrixB);
 			IMatrix matrixC = degeneration.mountC();
 			IMatrix k1= new IMatrix(numberOfDegreesOfFreedom, matrixC.getNumCol());
 			k1.mulTransposeLeft(matrixB, matrixC);
 			stiffnessMatrix.mul(k1,matrixB);
 			double weight = degeneration.getRepresentation().getWeight();
-			double jac = analysisModel.getJacobianTransformation(derivedShapeFunction,cartesianNodalCoordsMatrix);
-			double integrationFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties()); 
+			double jac = analysisModel.getJacobianTransformation(derivedShapeFunction,updatedCartesianNodalCoordsMatrix);
+			double integrationFactor = analysisModel.getIntegrationFactor(shapeFunction, updatedCartesianNodalCoordsMatrix, degeneration.getGeometricProperties()); 
 			double coeff = e.getElmCoefficient()*integrationFactor;
 			stiffnessMatrix.setScale(weight*jac*coeff);
-			IMatrix matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction,cartesianNodalCoordsMatrix);
+			IMatrix matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction,updatedCartesianNodalCoordsMatrix);
 			stiffnessMatrix.mul(matrixT);
 			matrixT.transpose();
 			matrixT.mul(stiffnessMatrix);
@@ -130,34 +134,4 @@ public class GeometricallyNonLinear extends Parametric {
 		return(finalStiffnessMatrix);
 	}
 	
-	@Override
-	public IMatrix getIncrementalA(Element e) {
-        return null;
-    }
-
-    @Override
-	public IMatrix getIncrementalB(Element e) {
-        return null;
-    }
-
-    @Override
-	public IMatrix getIncrementalC(Element e) {
-        return null;
-    }
-    
-    @Override
-	public IMatrix getTotalA(Element e) {
-        return null;
-    }
-
-    @Override
-	public IMatrix getTotalB(Element e) {
-        return null;
-    }
-
-    @Override
-	public IMatrix getTotalC(Element e) {
-        return null;
-    }
-
 }

@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -40,34 +40,33 @@ import br.ufmg.dees.insane.materialMedia.materialPoint.MicroplaneMaterialPoint;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
 
-
 public class MicroplaneDegeneration extends Degeneration {
-	
+
 	private static final long serialVersionUID = 1L;
-	
+
 	/** The generalized strain of the MicroplaneDegeneration.*/
 	public static final String GENERALIZED_STRAINS = "GENERALIZED_STRAINS";
-	
+
 	/** The maximum number of microplanes.*/
 	private int numMaxMicroplanes;
 
 	/** The radius of the sphere of microplanes.*/
 	private double radius;
-	
+
 	/** The material of this Degeneration.*/
 	private Material material;
-	
+
 	/** The constitutive model of this Degeneration.*/
 	public MicroplaneConstModel MicroplaneCM;
-	
+
 	/** The analysis model of this Degeneration.*/
 	public MicroplanePointModel MicroplanePM;
-	
+
 	public MicroplaneDegeneration(){
 		MicroplaneCM = new MicroplaneConstModel();
 		MicroplanePM = new MicroplanePointModel();
 	}
-	
+
 	/**
 	 * @return the constitutive model of this Degeneration.
 	 */
@@ -96,40 +95,39 @@ public class MicroplaneDegeneration extends Degeneration {
 		MicroplanePM = microplanePM;
 	}
 
-	/** Returns the maximum number of microplanes of the Degeneration.
-	 *@return The maximum number of microplanes of the Degeneration.
+	/** 
+	 * Returns the maximum number of microplanes of the Degeneration.
+	 * @return The maximum number of microplanes of the Degeneration.
 	 */
-	public int getNumMaxMicroplanes()
-	{
+	public int getNumMaxMicroplanes() {
 		return (numMaxMicroplanes);
 	}
 
-	/** Sets the maximum number of microplanes of the Degeneration.
-	 *@param a The maximum number of microplanes of the Degeneration.
+	/** 
+	 * Sets the maximum number of microplanes of the Degeneration.
+	 * @param a The maximum number of microplanes of the Degeneration.
 	 */
-	public void setNumMaxMicroplanes(int a)
-	{
+	public void setNumMaxMicroplanes(int a) {
 		numMaxMicroplanes = a;
 	}
-	/** Returns the sphere radius of microplanes of the Degeneration.
-	 *@return The sphere radius of microplanes of the Degeneration.
+	
+	/** 
+	 * Returns the sphere radius of microplanes of the Degeneration.
+	 * @return The sphere radius of microplanes of the Degeneration.
 	 */
-	public double getRadius()
-	{
+	public double getRadius() {
 		return (radius);
 	}
 
-	/** Sets the sphere radius of microplanes of the Degeneration.
-	 *@param a The sphere radius of microplanes of the Degeneration.
+	/** 
+	 * Sets the sphere radius of microplanes of the Degeneration.
+	 * @param a The sphere radius of microplanes of the Degeneration.
 	 */
-	public void setRadius(double a)
-	{
+	public void setRadius(double a) {
 		radius = a;
 	}
-	
-	/**
-	 * @return the material
-	 */
+
+	@Override
 	public Material getMaterial() {
 		return material;
 	}
@@ -140,17 +138,12 @@ public class MicroplaneDegeneration extends Degeneration {
 	public void setMaterial(Material material) {
 		this.material = material;
 	}
-	
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.degeneration.Degeneration#getNumberOfPoints()
-	 */
+
 	@Override
 	public int getNumberOfPoints(){
 		return this.numMaxMicroplanes;
 	}
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.degeneration.Degeneration#init()
-	 */
+
 	@Override
 	public void init() {
 		this.getRepresentation().setConstitutiveVariables(new HashMap<Object, Object>(1));
@@ -161,9 +154,7 @@ public class MicroplaneDegeneration extends Degeneration {
 			mp.init();
 		}
 	}
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.degeneration.Degeneration#update()
-	 */
+
 	@Override
 	public void update(){
 		ListIterator<MaterialPoint> mps = materialPoints.listIterator();
@@ -172,17 +163,12 @@ public class MicroplaneDegeneration extends Degeneration {
 			mp.update();
 		}
 	}
-	
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.degeneration.Degeneration#modifyInternalVariableOperator(br.ufmg.dees.insane.util.IMatrix)
-	 */
+
 	@Override
 	public IMatrix internalVariableOperatorModifier(IMatrix B) {
 		return this.getRepresentation().getAnalysisModel().modifyInternalVariableOperator(B,this.getMaterial().getPt());
 	}
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.degeneration.Degeneration#mountDualInternalVariableVector(br.ufmg.dees.insane.util.IVector)
-	 */
+
 	@Override
 	public IVector mountDualInternalVariableVector(IVector v) throws Exception {
 		this.getRepresentation().getConstitutiveVariables().put(MicroplaneDegeneration.GENERALIZED_STRAINS, v);
@@ -214,9 +200,7 @@ public class MicroplaneDegeneration extends Degeneration {
 		stress.scale(factor);
 		return stress;
 	}
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.degeneration.Degeneration#getMPInternalVariables(String,br.ufmg.dees.insane.util.IVector)
-	 */
+
 	@Override
 	public IVector getMPInternalVariables(String mplabel, IVector dgintvar) {
 		IVector mpintvar = new IVector(5);
@@ -238,7 +222,7 @@ public class MicroplaneDegeneration extends Degeneration {
 		mp.setConstitutiveVariables(MicroplaneConstModel.STRAINS, mpintvar);
 		return mpintvar;
 	}
-	
+
 	@Override
 	public IMatrix mountC() throws Exception {
 		IMatrix C = new IMatrix(this.representation.getAnalysisModel().getNumberOfDualInternalVariables(),this.representation.getAnalysisModel().getNumberOfInternalVariables());
@@ -258,7 +242,7 @@ public class MicroplaneDegeneration extends Degeneration {
 		C.scale(factor);
 		return C;
 	}
-	
+
 	@Override
 	public IMatrix mountCt() throws Exception {
 		IMatrix Ct = new IMatrix(this.representation.getAnalysisModel().getNumberOfDualInternalVariables(),this.representation.getAnalysisModel().getNumberOfInternalVariables());
@@ -278,7 +262,7 @@ public class MicroplaneDegeneration extends Degeneration {
 		Ct.scale(factor);
 		return Ct;
 	}
-	
+
 	@Override
 	public IMatrix mountCs() throws Exception {
 		IMatrix Cs = new IMatrix(this.representation.getAnalysisModel().getNumberOfDualInternalVariables(),this.representation.getAnalysisModel().getNumberOfInternalVariables());
@@ -298,10 +282,8 @@ public class MicroplaneDegeneration extends Degeneration {
 		Cs.scale(factor);
 		return Cs;
 	}
-	
-	/* (non-Javadoc)
-	 * @see java.lang.Object#clone()
-	 */
+
+
 	@Override
 	public Object clone() throws CloneNotSupportedException {
 		MicroplaneDegeneration mpdg = new MicroplaneDegeneration();
@@ -314,5 +296,4 @@ public class MicroplaneDegeneration extends Degeneration {
 		return mpdg;
 	}
 
-	
 }

@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -44,13 +44,11 @@ import br.ufmg.dees.insane.util.MismatchedSizeException;
 import br.ufmg.dees.insane.util.pointValues.PointValues;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
-
 /**
  * A class representing an element.
  * @author Flavio Fonseca, Roque Pitangueira
- * @since  September 2003, last modified August 2007
+ * @since  September 2003, last modified November 2007
  */
-
 public abstract class Element implements java.io.Serializable {
 
 	/**The label of this Element.*/
@@ -413,8 +411,7 @@ public abstract class Element implements java.io.Serializable {
 		IMatrix cN = new IMatrix(this.getIncidence().size(),this.getAnalysisModel().getDominion());
 		ListIterator<ElementNode> nds = this.getIncidence().listIterator();
 		int position = 0;
-		while (nds.hasNext()) 
-		{
+		while (nds.hasNext()) {
 			Node node = nds.next();
 			for (int i = 0; i < this.getAnalysisModel().getDominion(); i++) {
 				cN.setElement((position),i,node.getCoords()[i]);
@@ -440,6 +437,78 @@ public abstract class Element implements java.io.Serializable {
 			j = j + 3;
 		}
 		return(elmNodeCoords);
+	}
+
+	/** 
+	 * Returns the updated cartesian nodal coordinates matrix of this Element
+	 * @return The updated cartesian nodal coordinates matrix.
+	 */
+	public IMatrix getUpdatedCartesianNodalCoordsMatrix(){
+		IMatrix cN = new IMatrix(this.getIncidence().size(),this.getAnalysisModel().getDominion());
+		ListIterator<ElementNode> nds = this.getIncidence().listIterator();
+		int position = 0;
+		while (nds.hasNext()) {
+			Node node = nds.next();
+			for (int i = 0; i < this.getAnalysisModel().getDominion(); i++) {
+				cN.setElement((position),i,node.getCoords()[i] + node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i));
+			}
+			position++;
+		}
+		return(cN);
+	}
+	
+	/** 
+	 * Returns the cartesian nodal coordinates vector of this Element
+	 * @return The cartesian nodal coordinates vector.
+	 */
+	public IVector getUpdatedCartesianNodalCoordsVector(){
+		IVector elmNodeCoords = new IVector(3*this.getIncidence().size());
+		ListIterator<ElementNode> nodes = incidence.listIterator();
+		int j = 0;
+		while(nodes.hasNext()) {
+			ElementNode node = nodes.next();
+			for(int i=0; i< 3; i++) {
+				elmNodeCoords.setElement(i+j,node.getCoords()[i] + node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i));
+			}
+			j = j + 3;
+		}
+		return(elmNodeCoords);
+	}
+	
+	/** 
+	 * Returns the cartesian nodal displacements matrix of this Element
+	 * @return The cartesian nodal displacements matrix.
+	 */
+	public IMatrix getCartesianNodalDisplacementsMatrix(){
+		IMatrix cN = new IMatrix(this.getIncidence().size(),this.getAnalysisModel().getDominion());
+		ListIterator<ElementNode> nds = this.getIncidence().listIterator();
+		int position = 0;
+		while (nds.hasNext()) {
+			Node node = nds.next();
+			for (int i = 0; i < this.getAnalysisModel().getDominion(); i++) {
+				cN.setElement((position),i,node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i));
+			}
+			position++;
+		}
+		return(cN);
+	}
+
+	/** 
+	 * Returns the cartesian nodal displacements vector of this Element
+	 * @return The cartesian nodal displacements vector.
+	 */
+	public IVector getCartesianNodalDisplacementsVector(){
+		IVector elmNodeDisp = new IVector(3*this.getIncidence().size());
+		ListIterator<ElementNode> nodes = incidence.listIterator();
+		int j = 0;
+		while(nodes.hasNext()) {
+			ElementNode node = nodes.next();
+			for(int i=0; i< 3; i++) {
+				elmNodeDisp.setElement(i+j, node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i));
+			}
+			j = j + 3;
+		}
+		return(elmNodeDisp);
 	}
 
 	/**
@@ -536,10 +605,10 @@ public abstract class Element implements java.io.Serializable {
 		IMatrix natCoords = shape.getNaturalNodalCoords();
 		IMatrix nodalInternalVar = new IMatrix(analysisModel.getNumberOfInternalVariables(), natCoords.getNumCol());
 		double[]  aNodeNatCoord = new double[natCoords.getNumRow()];
-		for(int i = 0; i < natCoords.getNumCol(); i++)//to nodal points
-		{
-			for(int j = 0; j < natCoords.getNumRow(); j++)//to natural coords. (xi, eta, zeta)
-			{
+		//to nodal points
+		for(int i = 0; i < natCoords.getNumCol(); i++) {
+			//to natural coords. (xi, eta, zeta)
+			for(int j = 0; j < natCoords.getNumRow(); j++) {
 				aNodeNatCoord[j] = natCoords.getElement(j,i);
 			}
 			nodalInternalVar.setColumn(i,this.getPointInternalVariables(aNodeNatCoord));
@@ -557,10 +626,10 @@ public abstract class Element implements java.io.Serializable {
 		IMatrix natCoords = shape.getNaturalNodalCoords();
 		IMatrix nodalDualInternalVar = new IMatrix(analysisModel.getNumberOfDualInternalVariables(), natCoords.getNumCol());
 		double[]  aNodeNatCoord = new double[natCoords.getNumRow()];
-		for(int i = 0; i < natCoords.getNumCol(); i++)//this for is to look for all nodal points
-		{
-			for(int j = 0; j < natCoords.getNumRow(); j++)//this for is to look for the coordinates xi, eta, zeta.
-			{
+		//this for is to look for all nodal points
+		for(int i = 0; i < natCoords.getNumCol(); i++) {
+			//this for is to look for the coordinates xi, eta, zeta.
+			for(int j = 0; j < natCoords.getNumRow(); j++) {
 				aNodeNatCoord[j] = natCoords.getElement(j,i);
 			}
 			nodalDualInternalVar.setColumn(i,this.getPointDualInternalVariables(aNodeNatCoord));
@@ -743,9 +812,9 @@ public abstract class Element implements java.io.Serializable {
 	public void setProblemDriver(ProblemDriver problemDriver) {
 		this.problemDriver = problemDriver;
 	}
-	
+
 	public abstract IPoint3d toLocal(IPoint3d p);
-	    
+
 	public abstract IPoint3d toGlobal(IPoint3d p);
-	
+
 }

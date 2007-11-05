@@ -61,7 +61,6 @@ import br.ufmg.dees.insane.analysisModel.CKZKirchhoffPlate;
 import br.ufmg.dees.insane.analysisModel.CowperKirchhoffPlate;
 import br.ufmg.dees.insane.analysisModel.EulerSpaceFrame;
 import br.ufmg.dees.insane.analysisModel.Grid;
-import br.ufmg.dees.insane.analysisModel.HCTKirchhoffPlate;
 import br.ufmg.dees.insane.analysisModel.Heterosis;
 import br.ufmg.dees.insane.analysisModel.Line_1D;
 import br.ufmg.dees.insane.analysisModel.Line_2D;
@@ -78,7 +77,6 @@ import br.ufmg.dees.insane.analysisModel.Solid;
 import br.ufmg.dees.insane.analysisModel.SpaceFrame;
 import br.ufmg.dees.insane.analysisModel.SpaceTruss;
 import br.ufmg.dees.insane.analysisModel.TimoSpaceFrame;
-import br.ufmg.dees.insane.analysisModel.VeubekeKirchhoffPlate;
 import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
 import br.ufmg.dees.insane.continuousPointModel.EulerPoint;
 import br.ufmg.dees.insane.continuousPointModel.KirchhoffPlatePoint;
@@ -142,7 +140,8 @@ import br.ufmg.dees.insane.model.femModel.problemDriver.BFSThinPlate;
 import br.ufmg.dees.insane.model.femModel.problemDriver.CKZThinPlate;
 import br.ufmg.dees.insane.model.femModel.problemDriver.CowperThinPlate;
 import br.ufmg.dees.insane.model.femModel.problemDriver.Frame;
-import br.ufmg.dees.insane.model.femModel.problemDriver.GeometricallyNonLinear;
+import br.ufmg.dees.insane.model.femModel.problemDriver.GeometricallyNonLinearTL;
+import br.ufmg.dees.insane.model.femModel.problemDriver.GeometricallyNonLinearUL;
 import br.ufmg.dees.insane.model.femModel.problemDriver.MZCThinPlate;
 import br.ufmg.dees.insane.model.femModel.problemDriver.Parametric;
 import br.ufmg.dees.insane.model.femModel.problemDriver.PhysicallyNonLinear;
@@ -653,8 +652,11 @@ public class PersistenceAsXML implements Persistence, Observer {
 				else if (text.equals("Frame")) {
 					probDriver = new Frame();
 				}
-				else if (text.equals("GeometricallyNonLinear")) {
-					probDriver = new GeometricallyNonLinear();
+				else if (text.equals("GeometricallyNonLinearUL")) {
+					probDriver = new GeometricallyNonLinearUL();
+				}
+				else if (text.equals("GeometricallyNonLinearTL")) {
+					probDriver = new GeometricallyNonLinearTL();
 				}
 				else throw new Exception("Invalid ProblemDriver");
 				model.setProblemDriver(probDriver);
@@ -721,18 +723,6 @@ public class PersistenceAsXML implements Persistence, Observer {
 				else if (text.equals("CowperKirchhoffPlate")) {
 					if (model.getAnalysisModel(text) == null) {
 						globAnl = new CowperKirchhoffPlate();
-						model.add(globAnl);
-					}
-				}
-				else if (text.equals("HCTKirchhoffPlate")) {
-					if (model.getAnalysisModel(text) == null) {
-						globAnl = new HCTKirchhoffPlate();
-						model.add(globAnl);
-					}
-				}
-				else if (text.equals("VeubekeKirchhoffPlate")) {
-					if (model.getAnalysisModel(text) == null) {
-						globAnl = new VeubekeKirchhoffPlate();
 						model.add(globAnl);
 					}
 				}
@@ -1973,20 +1963,6 @@ public class PersistenceAsXML implements Persistence, Observer {
 							else if (text.equals("CowperKirchhoffPlate")) {
 								if (model.getAnalysisModel(text) == null) {
 									anl = new CowperKirchhoffPlate();
-									model.add(anl);
-								}
-							}
-
-							else if (text.equals("HCTKirchhoffPlate")) {
-								if (model.getAnalysisModel(text) == null) {
-									anl = new HCTKirchhoffPlate();
-									model.add(anl);
-								}
-							}
-
-							else if (text.equals("VeubekeKirchhoffPlate")) {
-								if (model.getAnalysisModel(text) == null) {
-									anl = new VeubekeKirchhoffPlate();
 									model.add(anl);
 								}
 							}

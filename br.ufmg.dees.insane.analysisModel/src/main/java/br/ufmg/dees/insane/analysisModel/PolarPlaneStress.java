@@ -80,13 +80,6 @@ public class PolarPlaneStress extends PolarPlane implements Serializable{
 	}
 
 	@Override
-	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c,
-			IMatrix u) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
 	public IMatrix getDualInternalVariableOperator(IMatrix e) {
 		IMatrix d = new IMatrix(6,6);
 		d.setZero();
