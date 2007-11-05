@@ -58,9 +58,7 @@ public class FrameElementLocalStiffnessCommand implements Command {
 		
 		if ( ((LearnController)parent.getView().getController()).getPoints().size() > 0 ) {
 			try{
-				parent.getView().getViewState().getFaceVisualizable().setSelectable(true);
 				FrameElementLocalStiffnessDialog dlg = new FrameElementLocalStiffnessDialog(parent);
-				parent.getView().getViewState().getFaceVisualizable().setSelectable(false);
 				if (dlg.getNumberOfTabs()>0){
 					dlg.showDialog();
 				} else {

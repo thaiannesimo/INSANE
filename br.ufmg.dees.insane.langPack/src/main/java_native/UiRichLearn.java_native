@@ -169,7 +169,13 @@ public class UiRichLearn extends ListResourceBundle {
 //								Dialogs
 // ****************************************************************************
 		
-		
+		// Open Learn Dialog
+		{"uiMsgOpenLearn", "INSANE-Learn Warning!"},
+		{"uiMsg1OpenLearn", "INSANE-Learn was designed to solve only Steady State problems."},
+		{"uiMsg2OpenLearn", "This is a "},
+		{"uiMsg3OpenLearn", " problem."},
+		{"uiMsg4OpenLearn", "Would you like to continue anyway?"},
+
 		{"uiBMatrixDialog", "B Matrix"},
 		{"uiDMatrixDialog", "D Matrix"},
 		{"uiStrainDialog", "\u03B5 = B * d"},
@@ -204,6 +210,7 @@ public class UiRichLearn extends ListResourceBundle {
 		{"uiPointsSettingsDialog", "Points"},
 		{"uiElementsSettingsDialog", "Elements"},
 		{"uiEquationsSettingsDialog", "Equations"},
+		{"uiNodalLoadSettingsDialog", "Nodal Load"},
 		
 		//Composers Settings Panel
 		{"uiNodesComposersSettings", "View Nodes (On)"},
@@ -212,6 +219,9 @@ public class UiRichLearn extends ListResourceBundle {
 		{"uiElementsComposersSettings", "View Elements (On)"},
 		{"uiEquationsComposersSettings", "View Equations (On)"},
 		{"uiRestraintsComposersSettings", "View Restraints (On)"},
+		{"uiAxisComposersSettings", "View Axis XYZ (On)"},
+		{"uiNodalLoadsComposersSettings", "View Nodal Loads (On)"},
+		{"uiElementLoadsComposersSettings", "View Element Loads (On)"},
 
 		//Label Settings Panel
 		{"uilabelLabelSettings", "Label"},
@@ -222,7 +232,7 @@ public class UiRichLearn extends ListResourceBundle {
 		{"uiItalicLabelSettings", "Italic"},
 		{"uiLabelOnLabelSettings", "Label On"},
 		{"uiColorLabelSettings", "Colos"},
-		{"uiChooseLabelColorLabelSettings", "Choose Label Color"},
+		{"uiChooseLabelColorLabelSettings", "Choose Label's Color"},
 		
 		//Equations Settings Panel
 		{"uiRxColorEquationsSettings", "Choose Rx Color"},

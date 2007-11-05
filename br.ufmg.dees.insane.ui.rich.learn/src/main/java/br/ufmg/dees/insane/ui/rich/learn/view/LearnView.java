@@ -67,14 +67,14 @@ public class LearnView extends IView{
 
 //********************************************************************************************************
 		
-	public InternalInterfaceLearn getParent2() {
+	public InternalInterfaceLearn getParent() {
 		return parent;
 	}
 
 //********************************************************************************************************
 		
-	public void setParent(InternalInterfaceLearn parent2) {
-		this.parent = parent2;
+	public void setParent(InternalInterfaceLearn parent) {
+		this.parent = parent;
 	}
 	
 

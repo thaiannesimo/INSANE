@@ -1,5 +1,7 @@
 package br.ufmg.dees.insane.commons.view;
 
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.util.ResourceBundle;
 
 import javax.swing.JCheckBox;
@@ -96,7 +98,13 @@ public class AxisPanelSettings extends SettingsPanel{
 		positionCheckBox.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		positionCheckBox.setMargin(new java.awt.Insets(0, 0, 0, 0));
 		positionCheckBox.setSelected(parent.getView().getViewState().getAxisAtBaricenter());
-		
+		positionCheckBox.addActionListener(new ActionListener(){
+			public void actionPerformed(ActionEvent event){
+				XTextField.setEnabled(!positionCheckBox.isSelected());
+				YTextField.setEnabled(!positionCheckBox.isSelected());
+				ZTextField.setEnabled(!positionCheckBox.isSelected());
+			}
+		});
 		XYZLabel.setText("(X,Y,Z) =");
 
 		p1Label.setText("(");

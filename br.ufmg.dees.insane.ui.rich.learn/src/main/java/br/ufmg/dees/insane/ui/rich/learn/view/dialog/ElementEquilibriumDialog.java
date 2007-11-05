@@ -79,10 +79,7 @@ public class ElementEquilibriumDialog {
 		ListIterator<Vertex> it = ((LearnController)parent.getView().getController()).getPoints().listIterator();
 		while (it.hasNext()){
 			Vertex point = it.next();
-			parent.getView().getController().unSelectAll();
-			Point p = parent.getView().getDrawingArea().getViewPoint(point.getCoords());
-			parent.getView().getController().select(p);
-			ArrayList<Element> elmList = ((LearnController)parent.getView().getController()).getElementsSelection();
+			ArrayList<Element> elmList = ((LearnController)parent.getView().getController()).containsElements(point.getCoords());
 			ListIterator<Element> elmIt = elmList.listIterator();
 			while(elmIt.hasNext()){
 				Element elm = elmIt.next();

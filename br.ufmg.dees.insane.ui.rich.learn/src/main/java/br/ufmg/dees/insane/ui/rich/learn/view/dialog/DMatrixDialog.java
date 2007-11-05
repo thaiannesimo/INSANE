@@ -26,7 +26,6 @@
 
 package br.ufmg.dees.insane.ui.rich.learn.view.dialog;
 
-import java.awt.Point;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.text.NumberFormat;
@@ -66,13 +65,17 @@ public class DMatrixDialog {
 		
 	private void execute() {
 		ListIterator<Vertex> it = ((LearnController)parent.getView().getController()).getPoints().listIterator();
+		ArrayList<Element> elmList = new ArrayList<Element>();
 		while (it.hasNext()){
 			Vertex point = it.next();
-			Point p = parent.getView().getDrawingArea().getViewPoint(point.getCoords());
-			parent.getView().getController().select(p);
+			ArrayList<Element> containsElements = ((LearnController)parent.getView().getController()).containsElements(point.getCoords());
+			for (int i = 0; i < containsElements.size(); i++) {
+				if (!elmList.contains(containsElements.get(i))) {
+					elmList.add(containsElements.get(i));
+				}
+			}
 		}
 
-		ArrayList<Element> elmList = ((LearnController)parent.getView().getController()).getElementsSelection();
 		ListIterator<Element> elmIt = elmList.listIterator();
 		while(elmIt.hasNext()){
 			Element elm = elmIt.next();

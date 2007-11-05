@@ -90,6 +90,14 @@ public class LearnController extends Controller{
 		gaussComposer.setIsOn(false);
 		this.addComposer(gaussComposer);
 		
+		ElementLoadsComposer elementLoadComposer = new ElementLoadsComposer(this.view,this.assembler);
+		elementLoadComposer.setIsOn(true);
+		this.addComposer(elementLoadComposer);
+	
+		NodalLoadsComposer nodalLoadsComposer = new NodalLoadsComposer(this.view, this.assembler);
+		nodalLoadsComposer.setIsOn(true);
+		this.addComposer(nodalLoadsComposer);
+		
 		AxisComposer axisComposer = new AxisComposer(this.view);
 		axisComposer.setIsOn(true);
 		this.addComposer(axisComposer);
@@ -123,8 +131,8 @@ public class LearnController extends Controller{
 	
 	}
 	
-	public boolean contains(IPoint3d p3d) {
-		return false;
+	public ArrayList<Element> containsElements(IPoint3d p3d) {
+		return ((ElementsComposer) this.getComposer(ElementsComposer.ELEMENTS_COMPOSER)).containsElements(p3d);
 	}
 	
 	public void draw(Graphics2D g) {

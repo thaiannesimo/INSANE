@@ -56,7 +56,7 @@ public class EquationPanelSettings extends SettingsPanel{
 	private JButton mzButton = new JButton();
 	
 	public EquationPanelSettings(InternalInterface parent){
-		this.nodalLoadVisualizable = parent.getView().getViewState().getNodalLoadVisualizable();
+		this.nodalLoadVisualizable = ((LearnViewState)parent.getView().getViewState()).getEquationsVisualizable();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
 		this.setLabel(bundle.getString("uiEquationsSettingsDialog"));
 		

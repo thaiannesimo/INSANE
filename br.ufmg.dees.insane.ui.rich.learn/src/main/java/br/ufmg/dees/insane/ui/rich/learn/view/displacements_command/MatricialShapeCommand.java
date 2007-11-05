@@ -60,9 +60,7 @@ public class MatricialShapeCommand implements Command {
 		
 		if ( ((LearnController)parent.getView().getController()).getPoints().size() > 0 ) {
 			try{
-				parent.getView().getViewState().getFaceVisualizable().setSelectable(true);
 				MatricialShapeDialog dlg = new MatricialShapeDialog(parent);
-				parent.getView().getViewState().getFaceVisualizable().setSelectable(false);
 				if (dlg.getNumberOfTabs()>0){
 					dlg.showDialog();
 				} else {

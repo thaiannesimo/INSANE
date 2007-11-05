@@ -58,9 +58,7 @@ public class ElementCompleteStiffnessCommand implements Command {
 		
 		if ( ((LearnController)parent.getView().getController()).getPoints().size() > 0 ) {
 			try{
-				parent.getView().getViewState().getFaceVisualizable().setSelectable(true);
 				ElementCompleteStiffnessDialog dlg = new ElementCompleteStiffnessDialog(parent);
-				parent.getView().getViewState().getFaceVisualizable().setSelectable(false);
 				if (dlg.getNumberOfTabs()>0){
 					dlg.showDialog();
 				} else {

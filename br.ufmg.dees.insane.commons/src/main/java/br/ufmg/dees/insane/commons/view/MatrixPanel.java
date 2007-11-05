@@ -27,6 +27,7 @@ package br.ufmg.dees.insane.commons.view;
 
 import java.awt.Component;
 import java.awt.Dimension;
+import java.awt.Font;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Image;
@@ -67,8 +68,9 @@ public final class MatrixPanel {
 		for(int i=0; i < cells.length; i++){
 			for(int j=0; j < cells[0].length; j++){
 				cons.gridy = i+1;   
-		        cons.gridx = j+1;  
-				cells[i][j].setPreferredSize(new Dimension(110,25));
+		        cons.gridx = j+1; 
+		        cells[i][j].setFont(new Font(Font.SERIF, Font.PLAIN, 11));
+				cells[i][j].setPreferredSize(new Dimension(95,20));
 				matrixPanel.add(cells[i][j], cons);
 			}
 		}
@@ -78,16 +80,16 @@ public final class MatrixPanel {
 		ImageIcon imgDireita;
 		if(cells[0].length>1){
 			ImageIcon tmpImgEsquerdaImage = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ColcheteEsquerda.png"));
-			imgEsquerda = new ImageIcon(tmpImgEsquerdaImage.getImage().getScaledInstance(10, 25*cells.length, Image.SCALE_DEFAULT));
+			imgEsquerda = new ImageIcon(tmpImgEsquerdaImage.getImage().getScaledInstance(10, 20*cells.length, Image.SCALE_DEFAULT));
 			
 			ImageIcon tmpImgDireitaImage = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ColcheteDireita.png"));
-			imgDireita = new ImageIcon(tmpImgDireitaImage.getImage().getScaledInstance(10, 25*cells.length, Image.SCALE_DEFAULT));
+			imgDireita = new ImageIcon(tmpImgDireitaImage.getImage().getScaledInstance(10, 20*cells.length, Image.SCALE_DEFAULT));
 		} else {
 			ImageIcon tmpImgEsquerdaImage = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ChaveEsquerda.gif"));
-			imgEsquerda = new ImageIcon(tmpImgEsquerdaImage.getImage().getScaledInstance(10, 25*cells.length, Image.SCALE_DEFAULT));
+			imgEsquerda = new ImageIcon(tmpImgEsquerdaImage.getImage().getScaledInstance(10, 20*cells.length, Image.SCALE_DEFAULT));
 			
 			ImageIcon tmpImgDireitaImage = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ChaveDireita.gif"));
-			imgDireita = new ImageIcon(tmpImgDireitaImage.getImage().getScaledInstance(10, 25*cells.length, Image.SCALE_DEFAULT));
+			imgDireita = new ImageIcon(tmpImgDireitaImage.getImage().getScaledInstance(10, 20*cells.length, Image.SCALE_DEFAULT));
 		}
 		
 		cons.fill = GridBagConstraints.VERTICAL;

@@ -26,8 +26,10 @@
 package br.ufmg.dees.insane.ui.rich.learn.view.command;
 
 import java.io.File;
+import java.util.ResourceBundle;
 
 import javax.swing.JFileChooser;
+import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.assembler.FemAssembler;
@@ -37,6 +39,7 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.persistence.PersistenceAsXML;
+import br.ufmg.dees.insane.solution.SteadyState;
 import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
 
 //********************************************************************************************************
@@ -55,6 +58,7 @@ public class OpenLearnCommand implements Command {
 
 	private InsaneInternalInterface parent;
 	private InsaneInterface owner;
+	private ResourceBundle bundle;
 	private JFileChooser fileChooser = new JFileChooser();
 	private ExtensionFileFilter filter = new ExtensionFileFilter(new String[]{"xml"}, "INSANE Files");
 
@@ -109,13 +113,29 @@ public class OpenLearnCommand implements Command {
 			e.printStackTrace();
 		}
 		
-		FemModel model = (FemModel)persistence.getModel();
+		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
+		int solve = JOptionPane.YES_OPTION;
 		
+		if (!(persistence.getSolution() instanceof SteadyState)) {
+			solve = JOptionPane.showConfirmDialog(owner,
+					bundle.getString("uiMsg1OpenLearn")+"\n"
+					+ bundle.getString("uiMsg2OpenLearn")
+					+persistence.getSolution().getClass().getSimpleName()
+					+bundle.getString("uiMsg3OpenLearn")+"\n"
+				    + bundle.getString("uiMsg4OpenLearn"),
+				    bundle.getString("uiMsgOpenLearn"),
+				    JOptionPane.YES_NO_OPTION,
+				    JOptionPane.WARNING_MESSAGE,
+				    null);
+		}
 		
-		Assembler a = new FemAssembler();
-        a.setModel(model);
-		intFrame.setAssembler(a);
-		this.owner.addInternalFrame(intFrame);
+		if (solve == JOptionPane.YES_OPTION) {
+			FemModel model = (FemModel)persistence.getModel();
+			Assembler a = new FemAssembler();
+	        a.setModel(model);
+			intFrame.setAssembler(a);
+			this.owner.addInternalFrame(intFrame);
+		}
 	}
 
 //********************************************************************************************************

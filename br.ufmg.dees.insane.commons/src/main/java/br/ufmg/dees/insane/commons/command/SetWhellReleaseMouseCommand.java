@@ -50,7 +50,7 @@ public class SetWhellReleaseMouseCommand implements Command {
     /** The execute method.<br> */
     public void execute()
     {
-	intFrame.getView().getDrawingArea().removeAllCommands();
+	//intFrame.getView().getDrawingArea().removeAllCommands();
 	intFrame.getView().getDrawingArea().setCursor();
 	intFrame.getView().getDrawingArea().setWheelCommand(new ZoomWheelCommand(intFrame));
 	intFrame.getView().getDrawingArea().setMouseWheelDraggedCmd(new SetWheelMoveMouseB2Command(intFrame));

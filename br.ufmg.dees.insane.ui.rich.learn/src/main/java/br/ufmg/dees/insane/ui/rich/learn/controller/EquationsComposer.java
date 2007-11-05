@@ -14,6 +14,7 @@ import br.ufmg.dees.insane.commons.visualizable.NodalLoadVisualizable;
 import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.NodalLoadDraw;
 import br.ufmg.dees.insane.model.femModel.node.Node;
+import br.ufmg.dees.insane.ui.rich.learn.view.LearnViewState;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.pointValues.PointValues;
 
@@ -38,7 +39,7 @@ public class EquationsComposer implements Composable{
 	public EquationsComposer(IView view, Assembler assembler){
 		this.view = view;
 		this.assembler = assembler; 
-		this.nodalLoadVisualizable = view.getViewState().getNodalLoadVisualizable();
+		this.nodalLoadVisualizable = ((LearnViewState)view.getViewState()).getEquationsVisualizable();
 	}
 
 //	********************************************************************************************************

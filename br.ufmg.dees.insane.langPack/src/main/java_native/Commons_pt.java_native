@@ -99,11 +99,15 @@ public class Commons_pt extends ListResourceBundle {
 //------------------------------------------------------------------------------					
 		
 		{"btnOk", "Aceitar"},
-		{"btnCancel", "Cancelar"},				
+		{"btnCancel", "Cancelar"},	
+		{"btnApply", "Aplicar"},			
 			
 //------------------------------------------------------------------------------
 //                        Settings Dialog
 //------------------------------------------------------------------------------	
+	
+		//Settings Dialod 
+		{"uiSettingsDialog", "Di\u00e1logo de Configura\u00e7\u00f5es"}, 
 	
 		//Label Settings Panel
 		{"uilabelLabelSettings", "Nome"},
@@ -127,6 +131,25 @@ public class Commons_pt extends ListResourceBundle {
 		{"uiSizeAxisXYZSettings", "Tamanho"},
 		{"uiPositionAxisXYZSettings", "Posição"},
 		{"uiAtModelAxisXYZSettings", "No baricentro do modelo"},
+				
+		//Grid Settings Panel 
+		{"uiGridSettings", "Gride"}, 
+		{"uiLimitsGridSettings", "Limites"}, 
+		{"uiXinitialGridSettings", "X inicial"}, 
+		{"uiYinitialGridSettings", "Y inicial"}, 
+		{"uiHeightGridSettings", "Altura"}, 
+		{"uiWidthGridSettings", "Largura"}, 
+		{"uiDimensionsGridSettings", "DimensÃµes"}, 
+		{"uiColorsGridSettings", "Cores"}, 
+		{"uiBackGroundGridSettings", "Fundo"}, 
+		{"uiBackGroundColorGridSettings", "Escolha a Cor do Fundo"}, 
+		{"uiGridColorGridSettings", "Escolha a Cor da Grade"}, 
+				
+		//Face Settings Panel 
+		{"uiFillTypeFaceSettings", "Tipo Preench."}, 
+		{"uiIntensityFaceSettings", "Intens."}, 
+		{"uiColorFaceSettings", "Escolha a Cor da Face"}, 
+
 				
 		// END OF LOCALIZED KEY/VALUE PAIRS
 	};

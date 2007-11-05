@@ -38,6 +38,7 @@ import br.ufmg.dees.insane.commons.view.VertexSettingsPanel;
 import br.ufmg.dees.insane.ui.rich.learn.view.ComposerPanelSettings;
 import br.ufmg.dees.insane.ui.rich.learn.view.EquationPanelSettings;
 import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
+import br.ufmg.dees.insane.ui.rich.learn.view.NodalLoadPanelSettings;
 import br.ufmg.dees.insane.ui.rich.learn.view.PointsSettingsPanel;
 
 public class SettingsCommand implements Command{
@@ -60,6 +61,7 @@ public class SettingsCommand implements Command{
 		dlg.addSettingsPanel(new DegenerationSettingsPanel(parent, bundle.getString("uiGaussSettingsDialog")));
 		dlg.addSettingsPanel(new PointsSettingsPanel(parent,  bundle.getString("uiPointsSettingsDialog")));
 		dlg.addSettingsPanel(new FaceSettingsPanel(parent, bundle.getString("uiElementsSettingsDialog")));
+		dlg.addSettingsPanel(new NodalLoadPanelSettings(parent));
 		dlg.addSettingsPanel(new EquationPanelSettings(parent));
 		dlg.showDialog();
 	}

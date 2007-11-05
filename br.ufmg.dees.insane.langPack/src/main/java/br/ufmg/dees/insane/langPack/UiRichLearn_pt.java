@@ -168,6 +168,13 @@ public class UiRichLearn_pt extends ListResourceBundle {
 //								Dialogs
 // ****************************************************************************
 		
+		// Open Learn Dialog
+		{"uiMsgOpenLearn", "INSANE-Learn Aviso!"},
+		{"uiMsg1OpenLearn", "INSANE-Learn foi desenvolvido para solucionar problemas de Steady State."},
+		{"uiMsg2OpenLearn", "Esse problema \u00e9 do tipo "},
+		{"uiMsg3OpenLearn", "."},
+		{"uiMsg4OpenLearn", "Deseja continuar mesmo assim?"},
+		
 		
 		{"uiBMatrixDialog", "Matriz B"},
 		{"uiDMatrixDialog", "Matriz D"},
@@ -203,6 +210,7 @@ public class UiRichLearn_pt extends ListResourceBundle {
 		{"uiPointsSettingsDialog", "Pontos"},
 		{"uiElementsSettingsDialog", "Elementos"},
 		{"uiEquationsSettingsDialog", "Equa\u00e7\u00f5es"},
+		{"uiNodalLoadSettingsDialog", "Carreg. Nodal"},
 		
 		//Composers Settings Panel
 		{"uiNodesComposersSettings", "Ver N\u00f3s (Ligado)"},
@@ -211,6 +219,9 @@ public class UiRichLearn_pt extends ListResourceBundle {
 		{"uiElementsComposersSettings", "Ver Elementos (Ligado)"},
 		{"uiEquationsComposersSettings", "Ver Equa\u00e7\u00f5es (Ligado)"},
 		{"uiRestraintsComposersSettings", "Ver Restri\u00e7\u00f5es (Ligado)"},
+		{"uiAxisComposersSettings", "Ver Eixos XYZ (Ligado)"},
+		{"uiNodalLoadsComposersSettings", "Ver Carregamento Nodal (Ligado)"},
+		{"uiElementLoadsComposersSettings", "Ver Carregamento no Elemento (Ligado)"},
 		
 		//Label Settings Panel
 		{"uilabelLabelSettings", "Nome"},

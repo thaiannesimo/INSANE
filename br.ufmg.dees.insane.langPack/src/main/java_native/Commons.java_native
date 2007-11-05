@@ -99,25 +99,29 @@ public class Commons extends ListResourceBundle {
 		
 		{"btnOk", "Ok"},
 		{"btnCancel", "Cancel"},	
+		{"btnApply", "Apply"},
 		
 //------------------------------------------------------------------------------
 //                        Settings Dialog
 //------------------------------------------------------------------------------	
 	
+		//Settings Dialod 
+		{"uiSettingsDialog", "Settings Dialog"}, 
+	
 		//Label Settings Panel
-		{"uilabelLabelSettings", "Nome"},
-		{"uiFontLabelSettings", "Fonte"},
-		{"uiSizeLabelSettings", "Tam."},
-		{"uiPlainLabelSettings", "Plano"},
-		{"uiBoldLabelSettings", "Negrito"},
-		{"uiItalicLabelSettings", "Itálico"},
-		{"uiLabelOnLabelSettings", "Nome Ligado"},
-		{"uiColorLabelSettings", "Cor"},
-		{"uiChooseLabelColorLabelSettings", "Escolha a Cor do Nome"},
+		{"uilabelLabelSettings", "Label"},
+		{"uiFontLabelSettings", "Font"},
+		{"uiSizeLabelSettings", "Size"},
+		{"uiPlainLabelSettings", "Plain"},
+		{"uiBoldLabelSettings", "Bold"},
+		{"uiItalicLabelSettings", "Italic"},
+		{"uiLabelOnLabelSettings", "Label On"},
+		{"uiColorLabelSettings", "Color"},
+		{"uiChooseLabelColorLabelSettings", "Choose Label's Color"},
 		
 		//Mark Settings Panel
-		{"uiMarkTypeSettings", "Tipo Marca"},
-		{"uiChooseMarkColorSettings", "Escolha a Cor da Marca"},	
+		{"uiMarkTypeSettings", "Mark Type"},
+		{"uiChooseMarkColorSettings", "Choose Mark's Color"},	
 		
 		//Axis XYZ Settings Panel
 		{"uiAxisXYZSettings", "Axis XYZ"},
@@ -126,6 +130,24 @@ public class Commons extends ListResourceBundle {
 		{"uiSizeAxisXYZSettings", "Size"},
 		{"uiPositionAxisXYZSettings", "Position"},
 		{"uiAtModelAxisXYZSettings", "At model's baricenter"},
+		
+		//Grid Settings Panel 
+		{"uiGridSettings", "Grid"}, 
+		{"uiLimitsGridSettings", "Limits"}, 
+		{"uiXinitialGridSettings", "X initial"}, 
+		{"uiYinitialGridSettings", "Y initial"}, 
+		{"uiHeightGridSettings", "Height"}, 
+		{"uiWidthGridSettings", "Width"}, 
+		{"uiDimensionsGridSettings", "Dimensions"}, 
+		{"uiColorsGridSettings", "Colors"}, 
+		{"uiBackGroundGridSettings", "BackGround"}, 
+		{"uiBackGroundColorGridSettings", "Choose BackGround's Color"}, 
+		{"uiGridColorGridSettings", "Choose Grid's Color"}, 
+		
+		//Face Settings Panel 
+		{"uiFillTypeFaceSettings", "Fill Type"}, 
+		{"uiIntensityFaceSettings", "Intensity"}, 
+		{"uiColorFaceSettings", "Choose Face's Color"}, 
 				
 		// END OF LOCALIZED KEY/VALUE PAIRS
 	};

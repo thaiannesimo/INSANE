@@ -34,6 +34,7 @@ import java.awt.geom.Rectangle2D;
 import java.io.Serializable;
 
 import br.ufmg.dees.insane.commons.view.ViewState;
+import br.ufmg.dees.insane.commons.visualizable.NodalLoadVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.VertexVisualizable;
 
 //********************************************************************************************************
@@ -53,6 +54,7 @@ public class LearnViewState extends ViewState implements Serializable {
 	private static final long serialVersionUID = 1L;
 
 	private VertexVisualizable pointVisualizable = new VertexVisualizable();
+	private NodalLoadVisualizable equationsVisualizable = new NodalLoadVisualizable();
 	
 //	********************************************************************************************************
 
@@ -91,9 +93,16 @@ public class LearnViewState extends ViewState implements Serializable {
 		this.getVertexVisualizable().setMarkSize(5);
 		this.getVertexVisualizable().setLabelOn(true);
 		this.getVertexVisualizable().setLabelColor(Color.RED);
+		
+		this.getNodalLoadVisualizable().setColorMX(Color.GREEN);
+		this.getNodalLoadVisualizable().setColorMY(Color.GREEN);
+		this.getNodalLoadVisualizable().setColorMZ(Color.GREEN);
+		this.getNodalLoadVisualizable().setColorRX(Color.GREEN);
+		this.getNodalLoadVisualizable().setColorRY(Color.GREEN);
+		this.getNodalLoadVisualizable().setColorRZ(Color.GREEN);
 
-		this.getNodalLoadVisualizable().setLabelOn(true);
-		this.getNodalLoadVisualizable().setLabelSize(10);
+		this.equationsVisualizable.setLabelOn(true);
+		this.equationsVisualizable.setLabelSize(10);
 
 		this.pointVisualizable.setMarkType((byte)9);
 		this.pointVisualizable.setLabelOn(true);
@@ -105,8 +114,8 @@ public class LearnViewState extends ViewState implements Serializable {
 		return pointVisualizable;
 	}
 
-	public void setPointVisualizable(VertexVisualizable pointVisualizable) {
-		this.pointVisualizable = pointVisualizable;
+	public NodalLoadVisualizable getEquationsVisualizable() {
+		return equationsVisualizable;
 	}
 
 //	********************************************************************************************************
