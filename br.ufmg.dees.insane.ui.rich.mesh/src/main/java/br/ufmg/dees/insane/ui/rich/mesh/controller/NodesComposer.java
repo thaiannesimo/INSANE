@@ -15,6 +15,8 @@ import br.ufmg.dees.insane.commons.visualizable.VertexVisualizable;
 import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.MarkDraw;
 import br.ufmg.dees.insane.draw.StringDraw;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
 import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
@@ -62,13 +64,15 @@ public class NodesComposer implements Composable{
 	{
 		pointsDrawList = new ArrayList<Draw>(); 
 		
-		ListIterator<MeshNode> itr_node = meshPrepModel.getNodesList().listIterator();
+        PlanarSubdivision plnSub = meshPrepModel.getDataStructure().getPlanarSubdivision();
+        
+		ListIterator<Vertex> itr_node = plnSub.getVertexList().listIterator();
 		while (itr_node.hasNext())
 		{
-			MeshNode node = itr_node.next();
+			Vertex node = itr_node.next();
 			if(!this.vertexViewState.getInvisibleList().contains(node))
 			{
-				Point p = InquiryView.getPointTransformed(this.view,node.getPoint());
+				Point p = InquiryView.getPointTransformed(this.view,node.getCoords());
 				int size =  vertexViewState.getMarkSize();
 				byte type = vertexViewState.getMarkType();
 				MarkDraw mark = new MarkDraw (p,"",size,(byte)1,type,node);
@@ -94,12 +98,12 @@ public class NodesComposer implements Composable{
 		while(pts.hasNext())
 		{
 			MarkDraw mark = (MarkDraw)pts.next();
-			MeshNode no = (MeshNode)mark.getRepresents();
+			Vertex no = (Vertex)mark.getRepresents();
 
 			if (this.vertexViewState.isLabelOn())
 			{
 				mark.setLabelOn(true);
-				mark.setLabel(no.getLabel());
+				mark.setLabel(no.getId());
 				mark.setLabelSize(vertexViewState.getLabelSize());
 				mark.setLabelFont(vertexViewState.getLabelFontType());
 				mark.setLabelStyle(vertexViewState.getLabelStyle());
@@ -115,7 +119,7 @@ public class NodesComposer implements Composable{
 			if (this.vertexViewState.isLabelOn() && this.vertexViewState.isCoordsOn())
 			{
 				StringDraw label = new StringDraw();
-				IPoint3d p3d = no.getPoint();
+				IPoint3d p3d = no.getCoords();
 
 				label.setString(" (" + nf.format(p3d.x) + "," + nf.format(p3d.y) + "," + nf.format(p3d.z) + ")");
 				label.setFontSize(vertexViewState.getLabelSize());

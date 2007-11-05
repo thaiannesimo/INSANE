@@ -56,7 +56,7 @@ import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 /** This command is used to select elements by window.
  * @author Ferreira, Reginaldo & Pitangueira, Roque & Penna, Samuel
  * @since 07/05/2007
- * @version 16/08/2007
+ * @version 30/10/2007
  */
 public class SelectByWindowCommand implements Command {
     
@@ -88,27 +88,14 @@ public class SelectByWindowCommand implements Command {
     	this.controller = (MeshPrepController)this.intFrame.getView().getController();
     	this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 		this.selection = this.controller.getSelection();
-		
-		if (intFrame.getController().getMeshModel().getElementsList().isEmpty())
-		{
-	    	this.pointsDrawList  = this.controller.getPointsDraw();
-	    	this.linesDrawList   = this.controller.getLinesDraw();
-	    	this.quadsDrawList   = this.controller.getQuadsDraw();
-	    	this.cubicsDrawList  = this.controller.getCubicsDraw();
-	    	this.circleDrawList  = this.controller.getCircleDraw();
-	    	this.arcDrawList     = this.controller.getArcDraw();
-	    	this.facesDrawList   = this.controller.getFacesDraw();
-		}
-		else
-		{
-	    	this.pointsDrawList  = this.controller.getPointsDraw();
-	    	this.linesDrawList   = this.controller.getLinesDraw();
-	    	this.quadsDrawList   = new ArrayList<Draw>();
-	    	this.cubicsDrawList  = new ArrayList<Draw>();
-	    	this.circleDrawList  = new ArrayList<Draw>();
-	    	this.arcDrawList     = new ArrayList<Draw>();
-	    	this.facesDrawList   = new ArrayList<Draw>();
-		}
+		this.pointsDrawList  = this.controller.getPointsDraw();
+		this.linesDrawList   = this.controller.getLinesDraw();
+		this.quadsDrawList   = this.controller.getQuadsDraw();
+		this.cubicsDrawList  = this.controller.getCubicsDraw();
+		this.circleDrawList  = this.controller.getCircleDraw();
+		this.arcDrawList     = this.controller.getArcDraw();
+		this.facesDrawList   = this.controller.getFacesDraw();
+
     }
 	
 //  ****************************************************************************

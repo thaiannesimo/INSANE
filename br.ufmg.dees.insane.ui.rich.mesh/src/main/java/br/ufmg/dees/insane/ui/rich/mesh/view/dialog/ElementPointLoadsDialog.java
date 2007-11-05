@@ -37,6 +37,8 @@ import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumnModel;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
 import br.ufmg.dees.insane.model.prep.mesh.load.MeshLoading;
 import br.ufmg.dees.insane.model.prep.mesh.load.MeshPointLoad;
@@ -70,27 +72,29 @@ public class ElementPointLoadsDialog extends JDialog implements ActionListener {
 	private NumberFormat nf;
     private ResourceBundle bundle;
 	private MeshPrepModel meshModel;
-	private MeshElement firstElem;
+	private Edge firstElem;
 	private MeshPrepController controller;
-	private ArrayList<MeshElement> elementList;
+	private ArrayList<Edge> elementList;
 	private String AnalysisType;
 	private int loadingIndex = 0;
-	private double dist;
 	private int vRef = 1;
-	
     private JTable tablePointLoads;
     private DTableModel tableModel;
     private String[] columnName;
+    private double lenght;
+    private double dist;
     
+
 //	****************************************************************************  	
     
-    public ElementPointLoadsDialog(InternalInterfaceMesh parent, ArrayList<MeshElement> elementList)
+    public ElementPointLoadsDialog(InternalInterfaceMesh parent, ArrayList<Edge> elementList, double lenght)
 	{
     	this.intFrame = parent;
     	this.elementList = elementList;
     	this.firstElem = elementList.get(0);
+    	this.lenght = lenght;
     	this.meshModel = intFrame.getController().getMeshModel();
-    	this.AnalysisType = meshModel.getGlobalAnalysisModel().getLabel();
+    	this.AnalysisType = meshModel.getGlobalAnalysisModel();
     	this.controller = (MeshPrepController)this.intFrame.getController();
     	this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
     	this. w = 635;
@@ -457,36 +461,26 @@ public class ElementPointLoadsDialog extends JDialog implements ActionListener {
     /** Adds a new line at point load table */
     private void addPointLoad()
     {
-    	MeshNode n1 = firstElem.getIncidence().get(0).getNode();
-    	MeshNode n2 = firstElem.getIncidence().get(1).getNode();
-
-		double deltaX = n2.getPoint().x - n1.getPoint().x;
-		double deltaY = n2.getPoint().y - n1.getPoint().y;
-		double deltaZ = n2.getPoint().z - n1.getPoint().z;
-		double lenght = n1.getPoint().distance(n2.getPoint());
-
-		double px = deltaX / lenght;
-		double py = deltaY / lenght;
-		double pz = deltaZ / lenght;
+    	dist = lenght / 2;
     	
-		this.dist = lenght / 2 ;
-		double a = px * dist;
-		double b = py * dist;
-		double c = pz * dist;
+    	ArrayList<IPoint3d> loadCoords = new ArrayList<IPoint3d>();
+        
+    	for (int m=0; m<this.elementList.size(); m++)
+        {
+        	Edge el = elementList.get(m);
+    		double delta[] = this.getDelta(el, dist);
+        	IPoint3d p3d = new IPoint3d(el.getVStart().getCoords().x + delta[0], 
+        								el.getVStart().getCoords().y + delta[1], 
+        								el.getVStart().getCoords().z + delta[2]);
+        	loadCoords.add(p3d);
+        }
 
-		IPoint3d p3d = new IPoint3d(n1.getPoint().x + a, n1.getPoint().y + b, n1.getPoint().z + c);
-
-		double x0 = p3d.getX();
-		double y0 = p3d.getY();
-		double z0 = p3d.getZ();
-
-		
         // Updates the Table
     	Object[] newLine = new Object[10];
     	newLine[0] = tablePointLoads.getRowCount() + 1;
-    	newLine[1] = ""+x0;
-    	newLine[2] = ""+y0;
-    	newLine[3] = ""+z0;
+    	newLine[1] = ""+loadCoords.get(0).getX();
+    	newLine[2] = ""+loadCoords.get(0).getY();
+    	newLine[3] = ""+loadCoords.get(0).getZ();
     	newLine[4] = "0.0";
     	newLine[5] = "0.0";
     	newLine[6] = "0.0";
@@ -511,10 +505,11 @@ public class ElementPointLoadsDialog extends JDialog implements ActionListener {
     	MeshLoading currentLoading = meshModel.getLoadingList().get(loadingIndex);
         for (int k=0; k<this.elementList.size(); k++)
         {
-        	MeshElement elem = elementList.get(k);
+        	Edge elem = elementList.get(k);
         	MeshPointLoad mpl = new MeshPointLoad();
         	mpl.setLoad(dpv);
-        	this.updatesLoadCoords(elem, mpl);
+        	mpl.setRelativeDistance(dist);
+        	mpl.setCoord(loadCoords.get(k));
         	currentLoading.addPointLoad(elem, mpl);
         }
     	
@@ -522,7 +517,7 @@ public class ElementPointLoadsDialog extends JDialog implements ActionListener {
     	btn_ClearLoads.setEnabled(true);
     	btn_Apply.setEnabled(true);
     }
-    
+       
 //  ****************************************************************************
     
     /** Removes the point load of the selected line table */
@@ -536,7 +531,7 @@ public class ElementPointLoadsDialog extends JDialog implements ActionListener {
         
         for (int k=0; k<this.elementList.size(); k++)
         {
-        	MeshElement elem = elementList.get(k);
+        	Edge elem = elementList.get(k);
         	ArrayList<MeshPointLoad>  ptLoadlist = currentLoading.getElmPointLoads().get(elem);
             if (!ptLoadlist.isEmpty()) 
             { 
@@ -568,10 +563,10 @@ public class ElementPointLoadsDialog extends JDialog implements ActionListener {
     	this.closeCellEditor();
         
         MeshLoading currentLoading = meshModel.getLoadingList().get(loadingIndex);
-        
+
         for (int k=0; k<this.elementList.size(); k++)
         {
-        	MeshElement elem = elementList.get(k);
+        	Edge elem = elementList.get(k);
             
         	ArrayList<MeshPointLoad> ptLoadlist = currentLoading.getElmPointLoads().get(elem);
 
@@ -588,8 +583,7 @@ public class ElementPointLoadsDialog extends JDialog implements ActionListener {
     	        		dpv.addPointValue(value);
     	        	}
     	        	mpl.setLoad(dpv);
-    	
-    	        	this.updatesLoadCoords(elem, mpl);
+    	        	mpl.setCoord(this.updatesLoadCoordsByElement(elem, mpl.getRelativeDistance()));
     	        }
     		}
     		catch (Exception ex) 
@@ -703,115 +697,100 @@ public class ElementPointLoadsDialog extends JDialog implements ActionListener {
 		  		tablePointLoads.repaint();
 			}
     	}
-    } 
+    }
     
 //  ****************************************************************************
     
-    /** Calculates the coordinates of each point load. */
-    private void updatesLoadCoords(MeshElement elem, MeshPointLoad mpl)
+    /** Returns the increments that will be added to each coordinate of a point. */
+    private double[] getDelta(Edge elem, double dist)
     {
-    	MeshNode n1, n2;
-    	IPoint3d p3d;
-
-    	n1 = elem.getIncidence().get(0).getNode();
-    	n2 = elem.getIncidence().get(1).getNode();
-
-    	double deltaX = n2.getPoint().x - n1.getPoint().x;
-    	double deltaY = n2.getPoint().y - n1.getPoint().y;
-    	double deltaZ = n2.getPoint().z - n1.getPoint().z;
-    	double lenght = n1.getPoint().distance(n2.getPoint());
+    	Vertex v1 = elem.getVStart();
+    	Vertex v2 = elem.getVEnd();
+    	
+    	double deltaX = v2.getCoords().x - v1.getCoords().x;
+    	double deltaY = v2.getCoords().y - v1.getCoords().y;
+    	double deltaZ = v2.getCoords().z - v1.getCoords().z;
 
     	double px = deltaX / lenght;
     	double py = deltaY / lenght;
     	double pz = deltaZ / lenght;
 
-    	double a = px * dist;
-    	double b = py * dist;
-    	double c = pz * dist;
-
-    	if (vRef == 1)
-    	{
-    		p3d = new IPoint3d(n1.getPoint().x + a, 
-    				n1.getPoint().y + b, n1.getPoint().z + c);
-    	}
-    	else
-    	{
-    		p3d = new IPoint3d(n2.getPoint().x + -a, 
-    				n2.getPoint().y + -b, n2.getPoint().z + -c);
-    	}
-
-    	mpl.setCoord(p3d.getX(), p3d.getY(), p3d.getZ());
-    }
+    	double[] delta = new double[3];
+    	delta[0] = px * dist;
+    	delta[1] = py * dist;
+    	delta[2] = pz * dist;
+    	
+    	return delta;
+    }     
     
-  
 //  ****************************************************************************
     
-    /** Calculates the coordinates to the load point. */
+    /** Updates the coordinates of each point load by element. */
+    private IPoint3d updatesLoadCoordsByElement(Edge elem, double dist)
+    {
+    	IPoint3d p3d;
+    	
+    	Vertex v1 = elem.getVStart();
+    	Vertex v2 = elem.getVEnd();
+    	
+    	double delta[] = this.getDelta(elem, dist);
+
+		if (vRef == 1)
+		{
+        	 p3d = new IPoint3d(v1.getCoords().x + delta[0], 
+        			 			v1.getCoords().y + delta[1], 
+        			 			v1.getCoords().z + delta[2]);
+		}
+		else
+		{
+        	 p3d = new IPoint3d(v2.getCoords().x - delta[0], 
+        			 			v2.getCoords().y - delta[1], 
+        			 			v2.getCoords().z - delta[2]);
+		}
+
+    	return p3d;
+    }
+
+//  ****************************************************************************
+    
+    /** Calculates and changes the coordinates of the load. */
     private void changeLoadCoords()
     {	
     	if (tablePointLoads.getSelectedRow() >=0)
     	{
 	    	this.closeCellEditor();
 	    	
-	    	MeshNode n1, n2;
-	    	IPoint3d p3d;
-	
-			n1 = firstElem.getIncidence().get(0).getNode();
-			n2 = firstElem.getIncidence().get(1).getNode();
-	
-			double deltaX = n2.getPoint().x - n1.getPoint().x;
-			double deltaY = n2.getPoint().y - n1.getPoint().y;
-			double deltaZ = n2.getPoint().z - n1.getPoint().z;
-			double lenght = n1.getPoint().distance(n2.getPoint());
-	
-			double px = deltaX / lenght;
-			double py = deltaY / lenght;
-			double pz = deltaZ / lenght;
-	
-			this.intFrame.getView().getDrawingArea().repaint();
-	
+	    	int current_pl = tablePointLoads.getSelectedRow();
+
 			ReferencePointDialog dlg = new ReferencePointDialog(intFrame, this);
 			
 			dlg.setElementLenght(""+lenght);
-			dlg.setStartNode(InquiryView.getNodeInfo(n1, bundle));
-			dlg.setEndNode(InquiryView.getNodeInfo(n2, bundle));
+			dlg.setStartNode(InquiryView.getVertexInfo(firstElem.getVStart(), bundle));
+			dlg.setEndNode(InquiryView.getVertexInfo(firstElem.getVEnd(), bundle));
 			dlg.setVisible(true);
 	
 			if (dlg.getOptionButton() == 0)
 			{
 				this.dist = dlg.getRelativeDistance();
-				double a = px * dist;
-				double b = py * dist;
-				double c = pz * dist;
-	
 				this.vRef = dlg.getReferenceNode();
-				if (vRef == 1)
-				{
-					p3d = new IPoint3d(n1.getPoint().x + a, 
-							  n1.getPoint().y + b, n1.getPoint().z + c);
-				}
-				else
-				{
-					p3d = new IPoint3d(n2.getPoint().x + -a, 
-							  n2.getPoint().y + -b, n2.getPoint().z + -c);
-				}
 				
+		        MeshLoading currentLoading = meshModel.getLoadingList().get(loadingIndex);
+		        for (int i=0; i<this.elementList.size(); i++)
+		        {
+		        	Edge elem = elementList.get(i);
+			        ArrayList<MeshPointLoad> ptLoadlist = currentLoading.getElmPointLoads().get(elem);
+			        MeshPointLoad mpl = ptLoadlist.get(current_pl);
+			        mpl.setRelativeDistance(dist);
+		        }
+				
+		        IPoint3d p3d = updatesLoadCoordsByElement(firstElem, dist);
+		      
 				// update the table and the model
-				int i = tablePointLoads.getSelectedRow();
-				tablePointLoads.setValueAt(""+p3d.getX(), i, 1);
-				tablePointLoads.setValueAt(""+p3d.getY(), i, 2);
-				tablePointLoads.setValueAt(""+p3d.getZ(), i, 3);	
+				tablePointLoads.setValueAt(""+p3d.getX(), current_pl, 1);
+				tablePointLoads.setValueAt(""+p3d.getY(), current_pl, 2);
+				tablePointLoads.setValueAt(""+p3d.getZ(), current_pl, 3);
 				
-//		        MeshLoading currentLoading = meshModel.getLoadingList().get(loadingIndex);
-//		        ArrayList<MeshPointLoad> ptLoadlist = currentLoading.getElmPointLoads().get(firstElem);
-//		        MeshPointLoad mpl = ptLoadlist.get(i);
-//		        
-//		        double x = Double.parseDouble((String)tablePointLoads.getModel().getValueAt(i, 1));
-//	        	double y = Double.parseDouble((String)tablePointLoads.getModel().getValueAt(i, 2));
-//	        	double z = Double.parseDouble((String)tablePointLoads.getModel().getValueAt(i, 3));
-//	        	mpl.setCoord(x, y, z);
-//
-//	    		controller.getMeshModel().update();
+				this.applyLoads();
 			}
     	}
     	else
@@ -893,7 +872,6 @@ public class ElementPointLoadsDialog extends JDialog implements ActionListener {
      	}
     	
     }
-    
-       	
+        	
 //  ****************************************************************************
 }

@@ -27,49 +27,47 @@ package br.ufmg.dees.insane.model.prep.mesh.section;
 
 import br.ufmg.dees.insane.model.prep.mesh.material.MeshMaterial;
 
-
 /**
  * A class representing a cross section whose properties are given by the user.
- * @author Flavio Fonseca, Roque Pitangueira, Samir Silva, Marcos Fonseca
- * @since 20/09/2006, last modified October 2007
+ * @author Ferreira, Reginaldo & Pitangueira, Roque
+ * @since 30/10/2006
  */
 
 public class MeshSection implements java.io.Serializable{
 
 	private static final long serialVersionUID = 1L;
 	
-	/** The label of this Degeneration. */
+	/** The label of this Section. */
 	private String label;
 	
-	/** The material of this Degeneration.*/
+	/** The type of this Section. */
+	private String sectionType;
+	
+	
+	/** The material of this Section.*/
 	private MeshMaterial material;
 
-	/** The area of this Degeneration. */
+	/** The area of this Section. */
 	private double area = 0.0;
 
 	/** 
-	 * The moment of inertia about the local X axis of this Degeneration.
-	 * It is also known as the torsional moment of the Degeneration.
+	 * The moment of inertia about the local X axis of this Section.
+	 * It is also known as the torsional moment of the Section.
 	 */
 	private double ix = 0.0;
 
-	/** The moment of inertia about the local Y axis of this Degeneration.*/
+	/** The moment of inertia about the local Y axis of this Section.*/
 	private double iy = 0.0;
 
-	/** The moment of inertia about the local Z axis of this Degeneration.*/
+	/** The moment of inertia about the local Z axis of this Section.*/
 	private double iz = 0.0;
 
 	/** 
-	 * The height of the Degeneration.<p>
+	 * The height of the Section.<p>
 	 * It's is initialized with the value 1 to avoid problems when calculating the equivalent nodal force for temperature changes.
 	 */
 	private double height = 1.0;
 	
-	/** 
-	 * The thickness of the Degeneration.<p>
-	 * It's is initialized with the value 1 to avoid problems when calculating the equivalent nodal force for temperature changes.
-	 */
-	private double thickness = 1.0;
 
 	/** 
 	 * The form factor related to displament in y direction.<p>
@@ -84,129 +82,115 @@ public class MeshSection implements java.io.Serializable{
 	private double formFactorZ = 0;
 
 	/** 
-	 * Returns the area of this Degeneration.
-	 * @return The area of this Degeneration.
+	 * Returns the area of this Section.
+	 * @return The area of this Section.
 	 */
 	public double getArea()	{
 		return (area);
 	}
 
 	/** 
-	 * Sets the area of this Degeneration.
-	 * @param a The area of this Degeneration.
+	 * Sets the area of this Section.
+	 * @param a The area of this Section.
 	 */
 	public void setArea(double a) {
 		area = a;
 	}
 
 	/** 
-	 * Returns the moment of inertia about the local X axis of this Degeneration.
-	 * @return The moment of inertia about the local X axis of this Degeneration.
+	 * Returns the moment of inertia about the local X axis of this Section.
+	 * @return The moment of inertia about the local X axis of this Section.
 	 */
 	public double getIx() {
 		return (ix);
 	}
 
 	/** 
-	 * Sets the moment of inertia about the local X axis of this Degeneration.
-	 * @param a The moment of inertia about the local X axis of this Degeneration.
+	 * Sets the moment of inertia about the local X axis of this Section.
+	 * @param a The moment of inertia about the local X axis of this Section.
 	 */
 	public void setIx(double a)	{
 		ix = a;
 	}
 
 	/** 
-	 * Returns the moment of inertia about the local Y axis of this Degeneration.
-	 * @return The moment of inertia about the local Y axis of this Degeneration.
+	 * Returns the moment of inertia about the local Y axis of this Section.
+	 * @return The moment of inertia about the local Y axis of this Section.
 	 */
 	public double getIy() {
 		return (iy);
 	}
 
 	/** 
-	 * Sets the moment of inertia about the local Y axis of this Degeneration.
-	 * @param a The moment of inertia about the local Y axis of this Degeneration.
+	 * Sets the moment of inertia about the local Y axis of this Section.
+	 * @param a The moment of inertia about the local Y axis of this Section.
 	 */
 	public void setIy(double a)	{
 		iy = a;
 	}
 
 	/** 
-	 * Returns the moment of inertia about the local Z axis of this Degeneration.
-	 * @return The moment of inertia about the local Z axis of this Degeneration.
+	 * Returns the moment of inertia about the local Z axis of this Section.
+	 * @return The moment of inertia about the local Z axis of this Section.
 	 */
 	public double getIz() {
 		return (iz);
 	}
 
 	/** 
-	 * Sets the moment of inertia about the local Z axis of this Degeneration.
-	 * @param a The moment of inertia about the local Z axis of this Degeneration.
+	 * Sets the moment of inertia about the local Z axis of this Section.
+	 * @param a The moment of inertia about the local Z axis of this Section.
 	 */
 	public void setIz(double a)	{
 		iz = a;
 	}
 
 	/** 
-	 * Returns the height of the Degeneration.
-	 * @return The height of the Degeneration.
+	 * Returns the height of the Section.
+	 * @return The height of the Section.
 	 */
 	public double getHeight() {
 		return (height);
 	}
 
 	/** 
-	 * Sets the height of the Degeneration.
-	 * @param a The height of the Degeneration.
+	 * Sets the height of the Section.
+	 * @param a The height of the Section.
 	 */
 	public void setHeight(double a)	{
 		height = a;
 	}
 
 	/** 
-	 * Returns the form factor related to displacement in y direction of the Degeneration.
-	 * @return The form factor related to displacement in y direction of the Degeneration.
+	 * Returns the form factor related to displacement in y direction of the Section.
+	 * @return The form factor related to displacement in y direction of the Section.
 	 */
 	public double getFormFactorY() {
 		return (formFactorY);
 	}
 
 	/** 
-	 * Sets the form factor related to displacement in y direction of the Degeneration.
-	 * @param a The form factor related to displacement in y direction of the Degeneration.
+	 * Sets the form factor related to displacement in y direction of the Section.
+	 * @param a The form factor related to displacement in y direction of the Section.
 	 */
 	public void setFormFactorY(double a) {
 		formFactorY = a;
 	}
 
 	/** 
-	 * Returns the form factor related to displacement in z direction of the Degeneration.
-	 * @return The form factor related to displacement in z direction of the Degeneration.
+	 * Returns the form factor related to displacement in z direction of the Section.
+	 * @return The form factor related to displacement in z direction of the Section.
 	 */
 	public double getFormFactorZ() {
 		return (formFactorZ);
 	}
 
 	/** 
-	 * Sets the form factor related to displacement in z direction of the Degeneration.
-	 * @param a The form factor related to displacement in z direction of the Degeneration.
+	 * Sets the form factor related to displacement in z direction of the Section.
+	 * @param a The form factor related to displacement in z direction of the Section.
 	 */
 	public void setFormFactorZ(double a) {
 		formFactorZ = a;
-	}
-
-	/**
-	 * @return the thickness
-	 */
-	public double getThickness() {
-		return thickness;
-	}
-
-	/**
-	 * @param thickness the thickness to set
-	 */
-	public void setThickness(double thickness) {
-		this.thickness = thickness;
 	}
 
 	/**
@@ -237,4 +221,18 @@ public class MeshSection implements java.io.Serializable{
 		this.material = material;
 	}
 
+	/**
+	 * @return the sectionType
+	 */
+	public String getType() {
+		return sectionType;
+	}
+
+	/**
+	 * @param sectionType the sectionType to set
+	 */
+	public void setType(String sectionType) {
+		this.sectionType = sectionType;
+	}
+	
 }

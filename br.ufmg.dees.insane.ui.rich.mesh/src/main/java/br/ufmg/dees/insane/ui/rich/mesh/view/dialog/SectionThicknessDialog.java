@@ -26,11 +26,14 @@ import javax.swing.JTextField;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
+import br.ufmg.dees.insane.model.prep.mesh.material.MeshMaterial;
+import br.ufmg.dees.insane.model.prep.mesh.section.MeshSection;
+import br.ufmg.dees.insane.model.prep.mesh.section.MeshThicknessSection;
 
-/** This class represents a dialog to set a cross section in a FEM Model.
+/** This class represents a dialog to set a thickness section to a MesModel.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 24/09/2007
- * @version 27/09/2007
+ * @version 31/10/2007
  */
 public class SectionThicknessDialog extends JDialog implements ActionListener {    
 	
@@ -51,15 +54,14 @@ public class SectionThicknessDialog extends JDialog implements ActionListener {
 	private MeshPrepModel meshModel;
 	private ArrayList<String> listNames;
     private JPanel materialPanel;
-    private Degeneration currentDegen;
-    private PrescribedDegeneration pdg;
+    private MeshThicknessSection currentSection, newSection;
     private JComboBox cmb_Material;
 
 //	****************************************************************************  	
     
-    public SectionThicknessDialog(InsaneInterface frame, MeshPrepModel meshModel, Degeneration currentDegen)
+    public SectionThicknessDialog(InsaneInterface frame, MeshPrepModel meshModel, MeshSection currentSection)
 	{
-    	this.currentDegen = currentDegen;
+    	this.currentSection = (MeshThicknessSection)currentSection;
     	this.meshModel = meshModel;
     	this.listNames = meshModel.getDegenerationLabels();
     	this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
@@ -242,15 +244,15 @@ public class SectionThicknessDialog extends JDialog implements ActionListener {
     	{
     		try 
     		{	
-    			pdg.setLabel(txtf_Name.getText());
-    			pdg.setOriginalLabel(bundle.getString("dlgCrossSec_msg19")); // Thickness
-    			pdg.setArea(Double.valueOf(this.txtf_t.getText()));
+    			newSection.setLabel(txtf_Name.getText());
+    			newSection.setType(bundle.getString("dlgCrossSec_msg19")); // Thickness
+    			newSection.setThickness(Double.valueOf(this.txtf_t.getText()));
     			
-    			Material mat = meshModel.getMaterialsList().get(this.cmb_Material.getSelectedIndex());
-    			pdg.setMaterial(mat);
+    			MeshMaterial mat = meshModel.getMaterialsList().get(this.cmb_Material.getSelectedIndex());
+    			newSection.setMaterial(mat);
 
-    			if (this.currentDegen == null) 
-    			{ meshModel.getDegenerationsList().add(pdg); }
+    			if (this.currentSection == null) 
+    			{ meshModel.getSectionsList().add(newSection); }
 
     			this.setVisible(false);
     			this.option_Button = OK_OPTION;
@@ -280,18 +282,18 @@ public class SectionThicknessDialog extends JDialog implements ActionListener {
   		nf.setMaximumFractionDigits(3);
   		nf.setMinimumFractionDigits(1);
   		
-    	if (this.currentDegen == null)
+    	if (this.currentSection == null)
 		{ 
-    		pdg = new PrescribedDegeneration();
+    		newSection = new MeshThicknessSection();
         	txtf_Name.setText(bundle.getString("dlgCrossSec_msg5") + (listNames.size() + 1));
         	txtf_t.setText(nf.format(0.0));
 		}
     	else
 		{ 
-    		pdg = (PrescribedDegeneration)currentDegen; 
-        	txtf_Name.setText(pdg.getLabel());
-        	txtf_t.setText(nf.format(pdg.getArea()));
-        	cmb_Material.setSelectedItem(pdg.getMaterial().getLabel());
+    		newSection = currentSection; 
+        	txtf_Name.setText(currentSection.getLabel());
+        	txtf_t.setText(nf.format(currentSection.getThickness()));
+        	cmb_Material.setSelectedItem(currentSection.getMaterial().getLabel());
     	}
     }    
 

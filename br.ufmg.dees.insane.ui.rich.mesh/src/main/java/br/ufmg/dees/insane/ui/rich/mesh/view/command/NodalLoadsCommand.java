@@ -33,6 +33,7 @@ import javax.swing.JOptionPane;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.NodalLoadsDialog;
@@ -40,7 +41,7 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.NodalLoadsDialog;
 /** This command sets forces to selected nodes.
  * @author Ferreira, Reginaldo, & Pitangueira, Roque
  * @since 20/10/2007
- * @version 20/10/2007
+ * @version 31/10/2007
  */
 public class NodalLoadsCommand implements Command, Cloneable {
 	
@@ -70,25 +71,25 @@ public class NodalLoadsCommand implements Command, Cloneable {
 		this.controller = (MeshPrepController)this.intFrame.getController();
 		this.selected = controller.getSelection();
 		
-		ArrayList<MeshNode> nodeList = new ArrayList<MeshNode>();
+		ArrayList<Vertex> vertexList = new ArrayList<Vertex>();
 		if (!selected.isEmpty())
 		{
 			for (int i=0; i<selected.size(); i++)
 			{
 				Object obj = selected.get(i);
-				if (obj instanceof MeshNode)
+				if (obj instanceof Vertex)
 				{ 
-					MeshNode node = (MeshNode)obj;
-					nodeList.add(node); 
+					Vertex vertex = (Vertex)obj;
+					vertexList.add(vertex); 
 				}
 			}
 		}
 
-		if (!nodeList.isEmpty())
+		if (!vertexList.isEmpty())
 		{
 			frame.getStatusBar().addText(bundle.getString("cmdNodalAttributes_msg1"));
 			
-			NodalLoadsDialog dlg = new NodalLoadsDialog(intFrame, nodeList);
+			NodalLoadsDialog dlg = new NodalLoadsDialog(intFrame, vertexList);
 
 			if (dlg.getOptionButton() == 0)
 			{

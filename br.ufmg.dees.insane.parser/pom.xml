@@ -31,6 +31,12 @@
     </dependency>
     <dependency>
       <groupId>br.ufmg.dees.insane</groupId>
+      <artifactId>model.prep</artifactId>
+      <version>1.0-SNAPSHOT</version>
+      <type>jar</type>
+    </dependency>
+    <dependency>
+      <groupId>br.ufmg.dees.insane</groupId>
       <artifactId>model.femModel</artifactId>
       <version>1.0-SNAPSHOT</version>
       <type>jar</type>

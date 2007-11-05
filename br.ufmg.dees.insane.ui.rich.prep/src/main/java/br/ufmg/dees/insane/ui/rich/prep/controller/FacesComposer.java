@@ -198,7 +198,7 @@ public class FacesComposer implements Composable{
                     }
                 }
             }	
-        }// selection faces
+        } // selection faces
 
         HoleGPDraw drawHole;
         ListIterator<Draw> hls = holesDrawList.listIterator();

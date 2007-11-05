@@ -471,6 +471,7 @@ public class MeshSettingsDialog extends JDialog implements ActionListener {
 			state.getEdgeVisualizable().setLabelSize(Integer.valueOf(txtfFontE.getText()));
 
 			state.getFaceVisualizable().setSelectable(chkFaceSel.isSelected());
+			state.getFaceVisualizable().setLabelOn(chkFaceId.isSelected());
 			state.getFaceVisualizable().setColor(btnColorF.getBackground());
 			state.getFaceVisualizable().setLabelSize(Integer.valueOf(txtfFontF.getText()));
 			

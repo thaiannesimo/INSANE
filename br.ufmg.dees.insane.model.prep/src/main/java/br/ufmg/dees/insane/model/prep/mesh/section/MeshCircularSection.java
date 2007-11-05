@@ -27,6 +27,11 @@
 
 package br.ufmg.dees.insane.model.prep.mesh.section;
 
+/** 
+ * A class representing a MeshCircularSection
+ * @author Ferreira, Reginaldo & Pitangueira, Roque
+ * @since 30/10/2006
+ */
 public class MeshCircularSection extends MeshSection {
 
 	private static final long serialVersionUID = 1L;

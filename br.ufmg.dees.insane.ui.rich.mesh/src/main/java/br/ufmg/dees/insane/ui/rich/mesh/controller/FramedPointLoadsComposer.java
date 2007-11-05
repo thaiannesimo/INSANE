@@ -12,6 +12,8 @@ import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.NodalLoadDraw;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
 import br.ufmg.dees.insane.model.prep.mesh.load.MeshLoading;
 import br.ufmg.dees.insane.model.prep.mesh.load.MeshPointLoad;
@@ -27,23 +29,23 @@ import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 
 //  ****************************************************************************
 
-public class ElemPointLoadsComposer implements Composable{
+public class FramedPointLoadsComposer implements Composable{
 	
 	private IView view;
 	private MeshPrepModel meshPrepModel;
 	private ArrayList<Draw> elemPointLoadsDrawList;
 	private boolean isOn = true;
-	public static final String ELPOINTLOADS_COMPOSER = "ELPOINTLOADS_COMPOSER";
+	public static final String FRAMEDPTLOADS_COMPOSER = "FRAMEDPTLOADS_COMPOSER";
 	
 //	****************************************************************************	
 	
     /** The default constructor. */
-	public ElemPointLoadsComposer() {}
+	public FramedPointLoadsComposer() {}
 	
 //	****************************************************************************
 	
 	/** This constructor receives the view and the meshModel. */ 
-	public ElemPointLoadsComposer(IView view, MeshPrepModel mdl)
+	public FramedPointLoadsComposer(IView view, MeshPrepModel mdl)
 	{
 		this.view = view;
 		this.meshPrepModel = mdl;
@@ -58,12 +60,14 @@ public class ElemPointLoadsComposer implements Composable{
 	{
 		elemPointLoadsDrawList = new ArrayList<Draw>(); 
 		
+        PlanarSubdivision plnSub = meshPrepModel.getDataStructure().getPlanarSubdivision();
+        
 		ArrayList<MeshLoading> loadingList = meshPrepModel.getLoadingList();
 		
-        ListIterator<MeshElement> itr_el = meshPrepModel.getElementsList().listIterator();
+        ListIterator<Edge> itr_el = plnSub.getEdgeList().listIterator();
 		while(itr_el.hasNext())
 		{
-			MeshElement elem = itr_el.next();
+			Edge elem = itr_el.next();
 			
 			int nl = loadingList.size();
 			for(int i=0; i<nl; i++)
@@ -92,7 +96,7 @@ public class ElemPointLoadsComposer implements Composable{
 //	****************************************************************************
 	
 	/** Composes the elemPointLoadsDrawList to each MeshPointLoad. */
-	private void composePointLoad(MeshElement elem, IPoint3d pt, DoublePointValues dpv)
+	private void composePointLoad(Edge elem, IPoint3d pt, DoublePointValues dpv)
 	{
         boolean nLFx = false;
         boolean nLFy = false;
@@ -245,7 +249,7 @@ public class ElemPointLoadsComposer implements Composable{
 	 */
 	public String getLabel() 
 	{
-		return ElemPointLoadsComposer.ELPOINTLOADS_COMPOSER;
+		return FramedPointLoadsComposer.FRAMEDPTLOADS_COMPOSER;
 	}
 	
 //	****************************************************************************

@@ -33,6 +33,7 @@ import javax.swing.JOptionPane;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.NodeAttributesDialog;
@@ -71,31 +72,31 @@ public class NodeAttributesCommand implements Command, Cloneable {
 		this.controller = (MeshPrepController)this.intFrame.getController();
 		this.selected = controller.getSelection();
 		
-		ArrayList<MeshNode> nodeList = new ArrayList<MeshNode>();
+		ArrayList<Vertex> vertexList = new ArrayList<Vertex>();
 		if (!selected.isEmpty())
 		{
 			for (int i=0; i<selected.size(); i++)
 			{
 				Object obj = selected.get(i);
-				if (obj instanceof MeshNode)
+				if (obj instanceof Vertex)
 				{ 
-					MeshNode node = (MeshNode)obj;
-					nodeList.add(node); 
+					Vertex vertex = (Vertex)obj;
+					vertexList.add(vertex); 
 				}
 			}
 		}
 
-		if (!nodeList.isEmpty())
+		if (!vertexList.isEmpty())
 		{
 			frame.getStatusBar().addText(bundle.getString("cmdNodalAttributes_msg1"));
 
-			NodeAttributesDialog dlg = new NodeAttributesDialog(intFrame, nodeList);
+			NodeAttributesDialog dlg = new NodeAttributesDialog(intFrame, vertexList);
 			
 			if (dlg.getOptionButton() == 0)
 			{
-				for (int i=0; i<nodeList.size(); i++)
+				for (int i=0; i<vertexList.size(); i++)
 				{
-					MeshNode node = nodeList.get(i);
+					Vertex vertex = vertexList.get(i);
 
 					BooleanPointValues bpv = new BooleanPointValues();
 					bpv.addPointValue(dlg.Rdx);
@@ -104,17 +105,8 @@ public class NodeAttributesCommand implements Command, Cloneable {
 					bpv.addPointValue(dlg.Rrx);
 					bpv.addPointValue(dlg.Rry);
 					bpv.addPointValue(dlg.Rrz);
-					node.setNodeValues(MeshNode.RESTRAINTS, bpv);
-					
-//					DoublePointValues dpv = new DoublePointValues();
-//					dpv.addPointValue(dlg.Fx);
-//					dpv.addPointValue(dlg.Fy);
-//					dpv.addPointValue(dlg.Fz);
-//					dpv.addPointValue(dlg.Mx);
-//					dpv.addPointValue(dlg.My);
-//					dpv.addPointValue(dlg.Mz);
-//					node.setNodeValues(Node.DUAL_VARIABLE, dpv);
-					
+					vertex.setValue("RESTRAINTS", bpv);
+
 					DoublePointValues dpv = new DoublePointValues();
 					dpv.addPointValue(dlg.Dx);
 					dpv.addPointValue(dlg.Dy);
@@ -122,7 +114,7 @@ public class NodeAttributesCommand implements Command, Cloneable {
 					dpv.addPointValue(dlg.Rx);
 					dpv.addPointValue(dlg.Ry);
 					dpv.addPointValue(dlg.Rz);
-					node.setNodeValues(MeshNode.PRE_STATE_VARIABLE, dpv);
+					vertex.setValue("PRE_STATE_VARIABLE", dpv);
 					
 					
 					dpv = new DoublePointValues();
@@ -132,7 +124,7 @@ public class NodeAttributesCommand implements Command, Cloneable {
 					dpv.addPointValue(dlg.Msrx);
 					dpv.addPointValue(dlg.Msry);
 					dpv.addPointValue(dlg.Msrz);
-					node.setNodeValues(MeshNode.COEFFICIENTS_A, dpv);
+					vertex.setValue("COEFFICIENTS_A", dpv);
 					
 					
 					dpv = new DoublePointValues();
@@ -142,7 +134,7 @@ public class NodeAttributesCommand implements Command, Cloneable {
 					dpv.addPointValue(dlg.Crx);
 					dpv.addPointValue(dlg.Cry);
 					dpv.addPointValue(dlg.Crz);
-					node.setNodeValues(MeshNode.COEFFICIENTS_B, dpv);
+					vertex.setValue("COEFFICIENTS_B", dpv);
 					
 					
 					dpv = new DoublePointValues();
@@ -152,7 +144,15 @@ public class NodeAttributesCommand implements Command, Cloneable {
 					dpv.addPointValue(dlg.Krx);
 					dpv.addPointValue(dlg.Kry);
 					dpv.addPointValue(dlg.Krz);
-					node.setNodeValues(MeshNode.COEFFICIENTS_C, dpv);
+					vertex.setValue("COEFFICIENTS_C", dpv);
+					
+					
+					dpv = new DoublePointValues();
+					dpv.addPointValue(dlg.AngX);
+					dpv.addPointValue(dlg.AngY);
+					dpv.addPointValue(dlg.AngZ);
+					vertex.setValue("ANGLE", dpv);
+
 
 				}// for
 				controller.getMeshModel().update();

@@ -500,6 +500,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	{
 		this.getController().setMeshModel(mdl); 
 		this.getController().init();
+		this.getController().compose();
 	}
 	
 //	****************************************************************************

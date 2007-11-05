@@ -573,6 +573,7 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 	{
         this.getController().setModel(mdl);
         this.getController().init();
+        this.getController().compose();
 	}
 	
 //	****************************************************************************

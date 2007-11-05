@@ -37,7 +37,6 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
 import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
@@ -55,7 +54,6 @@ public class HideSelectedCommand implements Command {
     private HalfEdgeDataStructure HalfEdgeDataStructure;
     private ArrayList<Object> selected;
     private ArrayList<Edge> edgeList;
-    private ArrayList<MeshElement> elementList;
     private ArrayList<Face> faceList;
    
 // *****************************************************************************
@@ -74,7 +72,6 @@ public class HideSelectedCommand implements Command {
         selected = new ArrayList<Object>();
         edgeList = new ArrayList<Edge>();
         faceList = new ArrayList<Face>();
-        elementList = new ArrayList<MeshElement>();
     	
     	this.frame = (InsaneInterface)intFrame.getOwner();
     	this.controller = (MeshPrepController)this.intFrame.getView().getController();
@@ -100,25 +97,12 @@ public class HideSelectedCommand implements Command {
         			((PrepViewState)this.intFrame.getView().getViewState()).getEdgeVisualizable().getInvisibleList().add(edge);
         			this.facesToHidden(edge);
         		}
-        		
-        		if (obj instanceof MeshElement)
-        		{
-        			MeshElement elem = (MeshElement)obj;
-        			((PrepViewState)this.intFrame.getView().getViewState()).getEdgeVisualizable().getInvisibleList().add(elem);
-        		}
-        		
+	
         		if (obj instanceof Vertex)
         		{
         			Vertex v = (Vertex)obj;
         			((PrepViewState)this.intFrame.getView().getViewState()).getVertexVisualizable().getInvisibleList().add(v);
         			this.edgesToHidden(v);
-        		}
-        		
-        		if (obj instanceof MeshNode)
-        		{
-        			MeshNode no = (MeshNode)obj;
-        			((PrepViewState)this.intFrame.getView().getViewState()).getVertexVisualizable().getInvisibleList().add(no);
-        			this.elementsToHidden(no);
         		}
         	}// end for i
         	
@@ -139,16 +123,7 @@ public class HideSelectedCommand implements Command {
         		Edge edge = edgeList.get(l);
         		((PrepViewState)this.intFrame.getView().getViewState()).getEdgeVisualizable().getInvisibleList().add(edge);
         	}
-        	
-        	
-        	//------------------------------------------------------------------
-        	// Hide the edges the contains the hidden vertex.
-        	for (int m=0; m<elementList.size(); m++)
-        	{
-        		MeshElement elem = elementList.get(m);
-        		((PrepViewState)this.intFrame.getView().getViewState()).getEdgeVisualizable().getInvisibleList().add(elem);
-        	}
-        	
+	
         	//------------------------------------------------------------------
     		controller.unSelectAll();
     		controller.getMeshModel().update();
@@ -198,21 +173,6 @@ public class HideSelectedCommand implements Command {
 		}
     }   
     
-//  *****************************************************************************		
-	
-    /** Stores the elements that must be hidden. */
-    private void elementsToHidden(MeshNode no)
-    {
-    	MeshPrepModel meshModel = this.intFrame.getController().getMeshModel();
-
-		ListIterator<MeshElement> itr = meshModel.getElementsList().listIterator();
-		while (itr.hasNext())
-		{
-			MeshElement elem = itr.next();
-			if(elem.getNode(no.getLabel()) != null) { elementList.add(elem); }
-		}
-    }    
-	
 // *****************************************************************************
 	
 	/** Impossible to redo - Not implemented */

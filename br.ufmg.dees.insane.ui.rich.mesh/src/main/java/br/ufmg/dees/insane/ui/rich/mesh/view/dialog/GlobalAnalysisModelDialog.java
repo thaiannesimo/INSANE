@@ -41,14 +41,14 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
  * @author Ferreira, Reginaldo & Fonseca, Flavio & Pitangueira, Roque
  * @see gui.Interface
  * @since April 2004
- * @version 22/08/2007
+ * @version 30/10/2007
  */
 public class GlobalAnalysisModelDialog extends SimpleDialog {
 	
 	private static final long serialVersionUID = 1L;
 	private InsaneInterface frame;
-	public AnalysisModel analysisModel;
 	private JComboBox analysisType = new JComboBox();
+	private String analysisModel;
 	private ResourceBundle bundle;
 	
 //  ****************************************************************************
@@ -95,19 +95,19 @@ public class GlobalAnalysisModelDialog extends SimpleDialog {
 	{
 		switch (analysisType.getSelectedIndex())
 		{	
-			case 0: { analysisModel = new Beam(); 		break; }
-			case 1: { analysisModel = new PlaneFrame(); break; }
-			case 2: { analysisModel = new PlaneTruss(); break; }
-			case 3: { analysisModel = new Grid(); 		break; }
-			case 4: { analysisModel = new SpaceFrame(); break; }
-			case 5: { analysisModel = new SpaceTruss(); break; }
+			case 0: { analysisModel = "Beam"; 		break; }
+			case 1: { analysisModel = "PlaneFrame"; break; }
+			case 2: { analysisModel = "PlaneTruss"; break; }
+			case 3: { analysisModel = "Grid"; 		break; }
+			case 4: { analysisModel = "SpaceFrame"; break; }
+			case 5: { analysisModel = "SpaceTruss"; break; }
 		}
 	}
 	
 //  ****************************************************************************	
 	
 	/** Returns the analysisModel variable. */
-	public AnalysisModel getAnalysisModel()
+	public String getAnalysisModel()
 	{
 		return this.analysisModel;
 	}

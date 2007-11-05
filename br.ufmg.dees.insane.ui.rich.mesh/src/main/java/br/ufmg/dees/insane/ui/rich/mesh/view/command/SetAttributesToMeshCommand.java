@@ -32,7 +32,7 @@ import javax.swing.JOptionPane;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
@@ -46,7 +46,7 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 /** This command transform a Planar Subdivision from a Mesh Model to a FemModel.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 22/08/2007
- * @version 19/09/2007
+ * @version 31/10/2007
  */
 public class SetAttributesToMeshCommand implements Command, Cloneable {
     
@@ -87,12 +87,12 @@ public class SetAttributesToMeshCommand implements Command, Cloneable {
 
         	meshModel.setGlobalAnalysisModel(dlg.getAnalysisModel());
         	meshModel.getAnalysisModelsList().add(dlg.getAnalysisModel());
-        	meshModel.setProblemDriver(new MeshFrame());
+        	meshModel.setProblemDriver("Frame");
         	
         	//..................................................................
         	// Initing DOFLabels
         	StringPointValues dofLabels = new StringPointValues();
-        	String gAnlType = dlg.getAnalysisModel().getLabel();
+        	String gAnlType = dlg.getAnalysisModel();
         	
         	if (gAnlType.equals("Beam"))
         	{
@@ -138,30 +138,17 @@ public class SetAttributesToMeshCommand implements Command, Cloneable {
         	
         	for (int i=0; i<meshPlnSub.getVertexList().size(); i++)
         	{
-        		Vertex v = meshPlnSub.getVertexList().get(i);
-        		v.setValue("DOF_LABELS", dofLabels);
-        		
-//        		MeshNode no = new MeshNode();
-//        		no.setLabel(v.getId());
-//        		no.setPoint(v.getCoords());
-//        		no.setNodeValues(MeshNode.DOF_LABELS, dofLabels);
-//        		no.setNodeValues(MeshNode.RESTRAINTS, restrVar);
-//        		meshModel.getNodesList().add(no);
+        		Vertex vertex = meshPlnSub.getVertexList().get(i);
+        		vertex.setValue("DOF_LABELS", dofLabels);
         	}
 
         	
         	//..................................................................
         	// Transforming each Edge in an Element.
-        	for (int i=0; i<meshPlnSub.getEdgeList().size(); i++)
+        	for (int i=0; i<meshPlnSub.getFaceList().size(); i++)
         	{
-        		Edge edge = meshPlnSub.getEdgeList().get(i);
-        		MeshElement elem = new MeshFrameElement();
-        		elem.setLabel(edge.getId());
-        		elem.addNode(meshModel.getNode(edge.getVStart().getId()));
-        		elem.addNode(meshModel.getNode(edge.getVEnd().getId()));
-        		elem.setAnalysisModel(meshModel.getGlobalAnalysisModel());
-        		elem.setMyProblemDriver(meshModel.getProblemDriver());
-        		meshModel.getElementsList().add(elem);
+        		Face elem = meshPlnSub.getFaceList().get(i);
+        		elem.setValue("ANALYSISMODEL", meshModel.getGlobalAnalysisModel());
         	}
         	
         	meshModel.setHasAttributes(true);

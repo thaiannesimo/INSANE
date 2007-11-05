@@ -12,6 +12,8 @@ import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.NodalLoadDraw;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
 import br.ufmg.dees.insane.model.prep.mesh.load.MeshLoading;
 import br.ufmg.dees.insane.util.IPoint3d;
@@ -57,12 +59,14 @@ public class NodalLoadsComposer implements Composable{
 	{
 		nodalLoadsDrawList = new ArrayList<Draw>(); 
 		
+        PlanarSubdivision plnSub = meshPrepModel.getDataStructure().getPlanarSubdivision();
+		
 		ArrayList<MeshLoading> loadingList = meshPrepModel.getLoadingList();
 		
-        ListIterator<MeshNode> itr_node = meshPrepModel.getNodesList().listIterator();
+        ListIterator<Vertex> itr_node = plnSub.getVertexList().listIterator();
 		while(itr_node.hasNext())
 		{
-			MeshNode node = itr_node.next();
+			Vertex node = itr_node.next();
 			
 			int nl = loadingList.size();
 			for(int i=0; i<nl; i++)
@@ -86,7 +90,7 @@ public class NodalLoadsComposer implements Composable{
 	                if(dpv.getDoublePointValue(4) != 0.0) { nLMy = true; }
 	                if(dpv.getDoublePointValue(5) != 0.0) { nLMz = true; }
 	                
-	                IPoint3d p3d = node.getPoint();
+	                IPoint3d p3d = node.getCoords();
 
 	                if(nLFx)
 	                {

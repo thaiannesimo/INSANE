@@ -3,6 +3,8 @@ package br.ufmg.dees.insane.ui.rich.mesh.controller;
 import java.awt.BasicStroke;
 import java.awt.Graphics2D;
 import java.awt.Point;
+import java.awt.Polygon;
+import java.awt.geom.GeneralPath;
 import java.awt.geom.Point2D;
 import java.util.ArrayList;
 import java.util.ListIterator;
@@ -10,19 +12,23 @@ import java.util.ListIterator;
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.visualizable.EdgeVisualizable;
+import br.ufmg.dees.insane.commons.visualizable.FaceVisualizable;
+import br.ufmg.dees.insane.draw.AreaGPDraw;
 import br.ufmg.dees.insane.draw.Draw;
-import br.ufmg.dees.insane.draw.LineDraw;
+import br.ufmg.dees.insane.draw.HoleGPDraw;
 import br.ufmg.dees.insane.draw.StringDraw;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
-import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.auxiliar.FaceTools;
 import br.ufmg.dees.insane.util.IPoint3d;
 
 /**
- * The edges composer for the geometric model.
+ * The elements composer for the mesh model.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 03/10/2007
- * @version 05/10/2007
+ * @version 01/11/2007
  */
 
 //  ****************************************************************************
@@ -31,9 +37,11 @@ public class ElementsComposer implements Composable{
 	
 	private IView view;
 	private MeshPrepModel meshPrepModel;
-	private ArrayList<Draw> linesDrawList;
+	private ArrayList<Draw> facesDrawList;
+    private ArrayList<Draw> holesDrawList;
 	private boolean isOn = true;
 	private EdgeVisualizable edgeViewState;
+	private FaceVisualizable faceViewState;
 	public static final String ELEMENTS_COMPOSER = "ELEMENTS_COMPOSER";
 	
 //	****************************************************************************	
@@ -49,6 +57,7 @@ public class ElementsComposer implements Composable{
 		this.view = view;
 		this.meshPrepModel = mdl;
         this.edgeViewState = ((PrepViewState)view.getViewState()).getEdgeVisualizable();
+        this.faceViewState = ((PrepViewState)view.getViewState()).getFaceVisualizable();
 	}
 	
 //	****************************************************************************
@@ -58,21 +67,33 @@ public class ElementsComposer implements Composable{
 	 */
 	public void compose() 
 	{
-        linesDrawList   = new ArrayList<Draw>();
-        
-        ListIterator<MeshElement> itr_elem = meshPrepModel.getElementsList().listIterator();
-        while (itr_elem.hasNext())
-        {
-        	MeshElement elem = itr_elem.next();
-        	if(!this.edgeViewState.getInvisibleList().contains(elem))
-        	{
-        		LineDraw lnDraw = new LineDraw(elem.getNode(0).getPoint(),elem.getNode(1).getPoint(),this.view, elem);  
-        		lnDraw.setColor(this.edgeViewState.getColor());
-        		lnDraw.setWidth(1f);
-        		linesDrawList.add(lnDraw);  
-        	}
-        }  
+		facesDrawList = new ArrayList<Draw>();
+		holesDrawList = new ArrayList<Draw>();
+		
+		PlanarSubdivision plnSub = meshPrepModel.getDataStructure().getPlanarSubdivision();
 
+		ListIterator<Face> itr_face = plnSub.getFaceList().listIterator();
+		while (itr_face.hasNext())
+		{
+			Face face = itr_face.next();
+
+			if(!this.faceViewState.getInvisibleList().contains(face))
+			{
+				ArrayList<GeneralPath> facePaths = new ArrayList<GeneralPath>();
+				facePaths = FaceTools.getFacePaths(view, face);
+
+				ArrayList<Polygon> facePolygons = new ArrayList<Polygon>();
+				facePolygons = FaceTools.getFacePolygons(view, face, meshPrepModel);
+
+				facesDrawList.add(new AreaGPDraw(facePolygons, facePaths, face));
+
+				for (int i=1; i<facePaths.size(); i++)
+				{
+					HoleGPDraw hole = new HoleGPDraw(face, facePaths.get(i), i);
+					holesDrawList.add(hole);
+				}  
+			}
+		}
 	}
 	
 //	****************************************************************************
@@ -82,39 +103,61 @@ public class ElementsComposer implements Composable{
 	 */
 	public void draw(Graphics2D g) 
 	{
-        Draw drawLbl;
-        StringDraw label;
-		
-        //Draw the Lines
-        g.setStroke(new BasicStroke(1f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-        ListIterator<Draw> lns = linesDrawList.listIterator();
-        while(lns.hasNext())
-        {
-        	LineDraw drawLine = (LineDraw)lns.next();
-        	MeshElement elem = (MeshElement)drawLine.getRepresents();
+		g.setStroke(new BasicStroke(1f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+		Face face;
 
-            drawLine.setLabelOn(false);
-            drawLine.setColor(this.edgeViewState.getColor());
-            drawLine.setWidth(this.edgeViewState.getWidth());
-            drawLine.draw(g);
-            
-            if (this.edgeViewState.isLabelOn())
-            {
-                g.setColor(this.edgeViewState.getLabelColor());
-                label = new StringDraw();
-                label.setString(elem.getLabel());
-                label.setFontSize(edgeViewState.getLabelSize());
-                Point pv1 = InquiryView.getPointTransformed(this.view,elem.getNode(0).getPoint());
-                Point pv2 = InquiryView.getPointTransformed(this.view,elem.getNode(1).getPoint());
-                Point pc = new Point( ((pv2.x + pv1.x)/ 2), ((pv2.y + pv1.y)/ 2) );
-                label.setCentre(pc);
-                label.setLocation(new Point(pc.x+10, pc.y-5));
-                drawLbl = label;
-                drawLbl.draw(g);
-            }
-        }
-	}
-	
+		ListIterator<Draw> fcs = facesDrawList.listIterator();
+		while(fcs.hasNext())
+		{
+			AreaGPDraw areaDraw = (AreaGPDraw)fcs.next();
+			face = (Face)areaDraw.getRepresents();
+
+			areaDraw.setFaceColor(edgeViewState.getColor());
+			areaDraw.setFillColor(faceViewState.getColor());
+			areaDraw.setLineWidth(0.0f);
+
+			if(faceViewState.getFillType() == "NONE")
+			{
+				areaDraw.setFillType((byte)1);
+				areaDraw.setLineWidth(edgeViewState.getWidth());
+				areaDraw.setFaceColor(faceViewState.getLabelColor());
+			}
+			if(faceViewState.getFillType() == "TRANSPARENT")
+			{
+				areaDraw.setFillType((byte)2);
+				areaDraw.setIntensity(faceViewState.getIntensity());
+			}
+			if(faceViewState.getFillType() == "OPAQUE")
+			{
+				areaDraw.setFillType((byte)3);
+			}
+
+			areaDraw.draw(g);
+
+			if (this.faceViewState.isLabelOn())
+			{
+				g.setColor(this.faceViewState.getLabelColor());
+				StringDraw label = new StringDraw();
+				label.setString(face.getId());
+				label.setFontSize(faceViewState.getLabelSize());
+				Point pc = FaceTools.getCenterFace(view, face, meshPrepModel);
+				label.setCentre(pc);
+				label.setLocation(new Point(pc.x, pc.y));
+				Draw drawLbl = label;
+				drawLbl.draw(g);
+			}
+		}
+
+		//Drawing the holes
+		g.setStroke(new BasicStroke(1f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+
+		ListIterator<Draw> hls = holesDrawList.listIterator();
+		while(hls.hasNext())
+		{
+			HoleGPDraw drawHole = (HoleGPDraw)hls.next();
+			drawHole.draw(g);
+		}		
+	}	
 
 //	****************************************************************************
 	
@@ -127,13 +170,13 @@ public class ElementsComposer implements Composable{
         ArrayList<Object> selections = this.view.getController().getSelection();
         Draw draw;
         int index;
-        
-        if (edgeViewState.isSelectable())
+
+        if (faceViewState.isSelectable())
         {
-            ListIterator<Draw> lns = linesDrawList.listIterator();
-            while(lns.hasNext())
+            ListIterator<Draw> fcs = facesDrawList.listIterator();
+            while(fcs.hasNext())
             {
-                draw = lns.next();
+                draw = fcs.next();
                 if (draw.contains(p))
                 {
                     if (draw.isSelected())
@@ -150,8 +193,31 @@ public class ElementsComposer implements Composable{
                         return;
                     }
                 }
+            }	
+        } // selection faces
+
+        HoleGPDraw drawHole;
+        ListIterator<Draw> hls = holesDrawList.listIterator();
+        while(hls.hasNext())
+        {
+            drawHole = (HoleGPDraw)hls.next();
+            if (drawHole.contains(p))
+            {
+                if (drawHole.isSelected())
+                {
+                    drawHole.setSelected(false);
+                    index = selections.indexOf(drawHole);
+                    selections.remove(index);
+                    return;
+                }
+                else
+                {
+                    drawHole.setSelected(true);
+                    selections.add(drawHole);
+                    return;
+                }
             }
-        }// selection edges
+        }
 	}
 
 //	****************************************************************************
@@ -165,29 +231,34 @@ public class ElementsComposer implements Composable{
         ArrayList<Object> selections = this.view.getController().getSelection();
         Draw draw;
 
-        ListIterator<Draw> it_lns = linesDrawList.listIterator();
-        while(it_lns.hasNext())
+        ListIterator<Draw> it_fcs = facesDrawList.listIterator();
+        while(it_fcs.hasNext())
         {
-            draw = it_lns.next();
+        	draw = it_fcs.next();
             draw.setSelected(true);
             selections.add(draw.getRepresents());
-        }	
+        }
 	}
-	
+
 //	****************************************************************************	
 
 	@Override
 	public void unSelectAll() 
 	{
 		ArrayList<Object> selections = this.view.getController().getSelection();
-       
 	    Draw draw;
 
-	    ListIterator<Draw> lns = linesDrawList.listIterator();
-	    while(lns.hasNext()) {
-	    	draw = lns.next();
-	    	draw.setSelected(false);
-	    }
+        ListIterator<Draw> fcs = facesDrawList.listIterator();
+        while(fcs.hasNext()) {
+            draw = fcs.next();
+            draw.setSelected(false);
+        }
+
+        ListIterator<Draw> hls = holesDrawList.listIterator();
+        while(hls.hasNext()) {
+            draw = hls.next();
+            draw.setSelected(false);
+        }
 	    
         selections.clear();
 	}	
@@ -246,11 +317,18 @@ public class ElementsComposer implements Composable{
 //	****************************************************************************	
 	
 	/**
-	 * @return the linesDrawList
+	 * @return the facesDrawList
 	 */
-	public ArrayList<Draw> getLinesDrawList() {
-		return linesDrawList;
+	public ArrayList<Draw> getFacesDrawList() {
+		return facesDrawList;
 	}
+
+	/**
+	 * @return the holesDrawList
+	 */
+	public ArrayList<Draw> getHolesDrawList() {
+		return holesDrawList;
+	}	
 
 //  ****************************************************************************
 }

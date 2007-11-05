@@ -25,11 +25,10 @@
  */
 package br.ufmg.dees.insane.model.prep.mesh.section;
 
-
 /** 
- * A class representing Thickness Degeneration
- * @author Marcos Fonseca
- * @since 02/12/2005
+ * A class representing a MeshThicknessSection
+ * @author Ferreira, Reginaldo & Pitangueira, Roque
+ * @since 30/10/2006
  */
 public class MeshThicknessSection extends MeshSection {
 

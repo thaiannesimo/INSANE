@@ -37,7 +37,6 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
 import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
@@ -46,7 +45,7 @@ import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
  *
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 16/03/2007
- * @version 10/10/2007
+ * @version 30/10/2007
  */
 public class ShowOnlyCommand implements Command {
 	
@@ -57,7 +56,6 @@ public class ShowOnlyCommand implements Command {
     private HalfEdgeDataStructure dataStructure;
     private ArrayList<Object> selected;
     private LinkedList<HalfEdge> halfEdgesList;
-    private ArrayList<MeshNode> nodeList;
     private ArrayList<Vertex> vertexList;
     private ArrayList<Edge> edgeList;
     
@@ -77,7 +75,6 @@ public class ShowOnlyCommand implements Command {
         selected = new ArrayList<Object>();
         halfEdgesList = new LinkedList<HalfEdge>();
         vertexList = new ArrayList<Vertex>();
-        nodeList = new ArrayList<MeshNode>();
         edgeList = new ArrayList<Edge>();
     	
     	this.frame = (InsaneInterface)intFrame.getOwner();
@@ -111,14 +108,9 @@ public class ShowOnlyCommand implements Command {
         			((PrepViewState)this.intFrame.getView().getViewState()).getEdgeVisualizable().getInvisibleList().remove(obj);
         			this.vertexFilter((Edge)obj);
         		}
+
         		
-        		if (obj instanceof MeshElement)
-        		{
-        			((PrepViewState)this.intFrame.getView().getViewState()).getEdgeVisualizable().getInvisibleList().remove(obj);
-        			this.nodeFilter((MeshElement)obj);
-        		}
-        		
-        		if ((obj instanceof Vertex) || (obj instanceof MeshNode))
+        		if (obj instanceof Vertex)
         		{
         			((PrepViewState)this.intFrame.getView().getViewState()).getVertexVisualizable().getInvisibleList().remove(obj);
         		}
@@ -130,12 +122,6 @@ public class ShowOnlyCommand implements Command {
         	{
         		Edge edge = edgeList.get(j);
         		((PrepViewState)this.intFrame.getView().getViewState()).getEdgeVisualizable().getInvisibleList().remove(edge);
-        	}
-        	
-        	for (int k=0; k<nodeList.size(); k++)
-        	{
-        		MeshNode no = nodeList.get(k);
-        	    ((PrepViewState)this.intFrame.getView().getViewState()).getVertexVisualizable().getInvisibleList().remove(no);
         	}
         	
         	for (int l=0; l<vertexList.size(); l++)
@@ -187,72 +173,33 @@ public class ShowOnlyCommand implements Command {
 		if (!vertexList.contains(v2)) { vertexList.add(v2); }
     }
     
-//  ****************************************************************************    
-    
-    /** Stores the node of the selected element in a list. */
-    private void nodeFilter(MeshElement elem)
-    {
-    	MeshNode n0, n1;
 
-		n0 = elem.getIncidence().get(0).getNode();
-		if (!nodeList.contains(n0)) { nodeList.add(n0); }
-	
-		n1 = elem.getIncidence().get(1).getNode();
-		if (!nodeList.contains(n1)) { nodeList.add(n1); }	
-    }      
-    
 //  *****************************************************************************		
 		
     private void turnAllInvisible()
     {
-    	MeshPrepModel meshModel = controller.getMeshModel();
-    	
     	// Turn all faces invisible
-//		if (meshModel == null)
-//		{ 
-//			ListIterator<Face> itrf = dataStructure.getPlanarSubdivision().getFaceList().listIterator(); 
-//			while (itrf.hasNext())
-//			{
-//				((PrepViewState)this.intFrame.getView().getViewState()).getFaceVisualizable().getInvisibleList().add(itrf.next());
-//			}
-//		}
-		
-		// Turn all edges or elements  invisible
-		if (meshModel.getElementsList().isEmpty())
-		{ 
-			ListIterator<Edge> itre = dataStructure.getPlanarSubdivision().getEdgeList().listIterator(); 
-			while (itre.hasNext())
-			{
-				((PrepViewState)this.intFrame.getView().getViewState()).getEdgeVisualizable().getInvisibleList().add(itre.next());
-			}
-		}
-		else
-		{ 
-			ListIterator<MeshElement> itre = meshModel.getElementsList().listIterator();
-			while (itre.hasNext())
-			{
-				((PrepViewState)this.intFrame.getView().getViewState()).getEdgeVisualizable().getInvisibleList().add(itre.next());
-			}
-		}
+    	ListIterator<Face> itrf = dataStructure.getPlanarSubdivision().getFaceList().listIterator(); 
+    	while (itrf.hasNext())
+    	{
+    		((PrepViewState)this.intFrame.getView().getViewState()).getFaceVisualizable().getInvisibleList().add(itrf.next());
+    	}
 
     	
-		// Turn all vertex or nodes invisible
-		if (meshModel.getNodesList().isEmpty())
-		{ 
-			ListIterator<Vertex> itrv = dataStructure.getPlanarSubdivision().getVertexList().listIterator(); 
-			while (itrv.hasNext())
-			{
-				((PrepViewState)this.intFrame.getView().getViewState()).getVertexVisualizable().getInvisibleList().add(itrv.next());
-			}
-		}
-		else
-		{ 
-			ListIterator<MeshNode> itrn = meshModel.getNodesList().listIterator();
-			while (itrn.hasNext())
-			{
-				((PrepViewState)this.intFrame.getView().getViewState()).getVertexVisualizable().getInvisibleList().add(itrn.next());
-			}
-		}
+    	// Turn all edges or elements  invisible
+    	ListIterator<Edge> itre = dataStructure.getPlanarSubdivision().getEdgeList().listIterator(); 
+    	while (itre.hasNext())
+    	{
+    		((PrepViewState)this.intFrame.getView().getViewState()).getEdgeVisualizable().getInvisibleList().add(itre.next());
+    	}
+
+
+    	// Turn all vertex or nodes invisible
+    	ListIterator<Vertex> itrv = dataStructure.getPlanarSubdivision().getVertexList().listIterator(); 
+    	while (itrv.hasNext())
+    	{
+    		((PrepViewState)this.intFrame.getView().getViewState()).getVertexVisualizable().getInvisibleList().add(itrv.next());
+    	}
 
 		da.repaint();
     }

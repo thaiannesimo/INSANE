@@ -33,6 +33,7 @@ import javax.swing.JOptionPane;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
 import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
@@ -54,6 +55,7 @@ public class ElementPointLoadsCommand implements Command, Cloneable {
 	private ArrayList<Object> selected;
 	private ResourceBundle bundle;
 	private PrepViewState state;
+	private double lenght_Ref = 0;
 	
 //*****************************************************************************
 	
@@ -76,18 +78,28 @@ public class ElementPointLoadsCommand implements Command, Cloneable {
 		this.selected = controller.getSelection();
 		this.state = (PrepViewState)this.intFrame.getView().getViewState();
 		
-		ArrayList<MeshElement> elementList = new ArrayList<MeshElement>();
+		ArrayList<Edge> elementList = new ArrayList<Edge>();
 		if (!selected.isEmpty())
 		{
 			for (int i=0; i<selected.size(); i++)
 			{
 				Object obj = selected.get(i);
-				if (obj instanceof MeshElement)
+				if (obj instanceof Edge)
 				{ 
-					MeshElement elem = (MeshElement)obj;
-					elementList.add(elem); 
-				}
-			}
+					Edge el = (Edge)obj;
+					
+					if (i==0)
+					{
+				    	lenght_Ref = el.getVStart().getCoords().distance(el.getVEnd().getCoords());
+						elementList.add(el);
+					}
+					else
+					{
+				    	double lenght_i = el.getVStart().getCoords().distance(el.getVEnd().getCoords());
+				    	if (lenght_i == lenght_Ref) { elementList.add(el); }
+					}
+				} // if instance of Edge
+			} // for
 		}
 
 		if (!elementList.isEmpty())
@@ -99,7 +111,7 @@ public class ElementPointLoadsCommand implements Command, Cloneable {
 				state.getVertexVisualizable().setCoordsOn(true);
 				da.repaint();
 				
-				ElementPointLoadsDialog dlg = new ElementPointLoadsDialog(intFrame, elementList);
+				ElementPointLoadsDialog dlg = new ElementPointLoadsDialog(intFrame, elementList, lenght_Ref);
 
 				if (dlg.getOptionButton() == 1) // Btn_Fechar
 				{

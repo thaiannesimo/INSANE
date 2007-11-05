@@ -26,11 +26,13 @@ import javax.swing.JTextField;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
+import br.ufmg.dees.insane.model.prep.mesh.material.MeshMaterial;
+import br.ufmg.dees.insane.model.prep.mesh.section.MeshSection;
 
-/** This class represents a dialog to set a cross section in a FEM Model.
+/** This class represents a dialog to set a generic section to MeshModel.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 24/09/2007
- * @version 27/09/2007
+ * @version 31/10/2007
  */
 public class SectionGenericDialog extends JDialog implements ActionListener {    
 	
@@ -65,15 +67,14 @@ public class SectionGenericDialog extends JDialog implements ActionListener {
 	private MeshPrepModel meshModel;
 	private ArrayList<String> listNames;
     private JPanel materialPanel;
-    private Degeneration currentDegen;
-    private PrescribedDegeneration pdg;
+    private MeshSection currentSection, newSection;
     private JComboBox cmb_Material;
 
 //	****************************************************************************  	
     
-    public SectionGenericDialog(InsaneInterface frame, MeshPrepModel meshModel, Degeneration currentDegen)
+    public SectionGenericDialog(InsaneInterface frame, MeshPrepModel meshModel, MeshSection currentDegen)
 	{
-    	this.currentDegen = currentDegen;
+    	this.currentSection = currentDegen;
     	this.meshModel = meshModel;
     	this.listNames = meshModel.getDegenerationLabels();
     	this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
@@ -333,21 +334,21 @@ public class SectionGenericDialog extends JDialog implements ActionListener {
     	{
     		try 
     		{	
-    			pdg.setLabel(txtf_Name.getText());
-    			pdg.setOriginalLabel(bundle.getString("dlgCrossSec_msg16")); // Generic
-    			pdg.setArea(Double.valueOf(this.txtf_Area.getText()));
-    			pdg.setIx(Double.valueOf(this.txtf_Ix.getText()));
-    			pdg.setIy(Double.valueOf(this.txtf_Iy.getText()));
-    			pdg.setIz(Double.valueOf(this.txtf_Iz.getText()));
-    			pdg.setHeight(Double.valueOf(this.txtf_H.getText()));
-    			pdg.setFormFactorY(Double.valueOf(this.txtf_FormFactorY.getText()));
-    			pdg.setFormFactorZ(Double.valueOf(this.txtf_FormFactorZ.getText()));
+    			newSection.setLabel(txtf_Name.getText());
+    			newSection.setType(bundle.getString("dlgCrossSec_msg16")); // Generic
+    			newSection.setArea(Double.valueOf(this.txtf_Area.getText()));
+    			newSection.setIx(Double.valueOf(this.txtf_Ix.getText()));
+    			newSection.setIy(Double.valueOf(this.txtf_Iy.getText()));
+    			newSection.setIz(Double.valueOf(this.txtf_Iz.getText()));
+    			newSection.setHeight(Double.valueOf(this.txtf_H.getText()));
+    			newSection.setFormFactorY(Double.valueOf(this.txtf_FormFactorY.getText()));
+    			newSection.setFormFactorZ(Double.valueOf(this.txtf_FormFactorZ.getText()));
     			
-    			Material mat = meshModel.getMaterialsList().get(this.cmb_Material.getSelectedIndex());
-    			pdg.setMaterial(mat);
+    			MeshMaterial mat = meshModel.getMaterialsList().get(this.cmb_Material.getSelectedIndex());
+    			newSection.setMaterial(mat);
 
-    			if (this.currentDegen == null) 
-    			{ meshModel.getDegenerationsList().add(pdg); }
+    			if (this.currentSection == null) 
+    			{ meshModel.getSectionsList().add(newSection); }
 
     			this.setVisible(false);
     			this.option_Button = OK_OPTION;
@@ -377,9 +378,9 @@ public class SectionGenericDialog extends JDialog implements ActionListener {
   		nf.setMaximumFractionDigits(3);
   		nf.setMinimumFractionDigits(1);
   		
-    	if (this.currentDegen == null)
+    	if (this.currentSection == null)
 		{ 
-    		pdg = new PrescribedDegeneration();
+    		newSection = new MeshSection();
         	txtf_Name.setText(bundle.getString("dlgCrossSec_msg5") + (listNames.size() + 1));
         	txtf_Area.setText(nf.format(0.0));
         	txtf_Ix.setText(nf.format(0.0));
@@ -391,16 +392,16 @@ public class SectionGenericDialog extends JDialog implements ActionListener {
 		}
     	else
 		{ 
-    		pdg = (PrescribedDegeneration)currentDegen; 
-        	txtf_Name.setText(pdg.getLabel());
-        	txtf_Area.setText(nf.format(pdg.getArea()));
-        	txtf_Ix.setText(nf.format(pdg.getIx()));
-        	txtf_Iy.setText(nf.format(pdg.getIy()));
-        	txtf_Iz.setText(nf.format(pdg.getIz()));
-        	txtf_H.setText(nf.format(pdg.getHeight()));
-        	txtf_FormFactorY.setText(nf.format(pdg.getFormFactorY()));
-        	txtf_FormFactorZ.setText(nf.format(pdg.getFormFactorZ()));
-        	cmb_Material.setSelectedItem(pdg.getMaterial().getLabel());
+    		newSection = currentSection; 
+        	txtf_Name.setText(currentSection.getLabel());
+        	txtf_Area.setText(nf.format(currentSection.getArea()));
+        	txtf_Ix.setText(nf.format(currentSection.getIx()));
+        	txtf_Iy.setText(nf.format(currentSection.getIy()));
+        	txtf_Iz.setText(nf.format(currentSection.getIz()));
+        	txtf_H.setText(nf.format(currentSection.getHeight()));
+        	txtf_FormFactorY.setText(nf.format(currentSection.getFormFactorY()));
+        	txtf_FormFactorZ.setText(nf.format(currentSection.getFormFactorZ()));
+        	cmb_Material.setSelectedItem(currentSection.getMaterial().getLabel());
     	}
     }    
 
@@ -419,14 +420,6 @@ public class SectionGenericDialog extends JDialog implements ActionListener {
     {
     	return this.txtf_Name.getText();
     }  
-        
-//	****************************************************************************
-    
-    /** The main method to test this dialog. */
-    public static void main(String[]args)
-    {
-    	new SectionGenericDialog(null, null, null);
-    }    
-    	
+        	
 //  ****************************************************************************
 }

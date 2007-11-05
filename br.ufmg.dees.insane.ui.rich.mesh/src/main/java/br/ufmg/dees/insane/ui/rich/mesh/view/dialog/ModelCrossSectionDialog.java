@@ -28,6 +28,7 @@ import javax.swing.table.DefaultTableModel;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
+import br.ufmg.dees.insane.model.prep.mesh.section.MeshSection;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 
 /** This class represents a dialog to set a cross section to MeshModel.
@@ -112,17 +113,19 @@ public class ModelCrossSectionDialog extends JDialog implements ActionListener {
     	Dimension dimComboBox      = new Dimension(w-20, 25);
     	
     	JPanel sectionsModePanel = new JPanel();
-    	sectionsModePanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgCrossSec_msg9")));
+    	sectionsModePanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgCrossSec_msg15")));
     	sectionsModePanel.setLayout(new FlowLayout(FlowLayout.CENTER, 0 , 0));
   		this.setDimensionComponent(sectionsModePanel, dimPanel);
   		
   		// ComboBox
   		cmb_Degeneration = new JComboBox();
-  		cmb_Degeneration.addItem(bundle.getString("dlgCrossSec_msg10"));
-  		cmb_Degeneration.addItem(bundle.getString("dlgCrossSec_msg11"));
-  		cmb_Degeneration.addItem(bundle.getString("dlgCrossSec_msg12"));
-  		cmb_Degeneration.addItem(bundle.getString("dlgCrossSec_msg13"));
-  		cmb_Degeneration.addItem(bundle.getString("dlgCrossSec_msg14"));
+  		cmb_Degeneration.addItem(bundle.getString("dlgCrossSec_msg16"));
+  		cmb_Degeneration.addItem(bundle.getString("dlgCrossSec_msg17"));
+  		cmb_Degeneration.addItem(bundle.getString("dlgCrossSec_msg18"));
+  		cmb_Degeneration.addItem(bundle.getString("dlgCrossSec_msg19"));
+  		cmb_Degeneration.addItem(bundle.getString("dlgCrossSec_msg20"));
+  		cmb_Degeneration.addItem(bundle.getString("dlgCrossSec_msg21"));
+  		cmb_Degeneration.addItem(bundle.getString("dlgCrossSec_msg22"));
   		cmb_Degeneration.setPreferredSize(dimComboBox);
   		cmb_Degeneration.setSelectedIndex(0);
   		
@@ -159,7 +162,7 @@ public class ModelCrossSectionDialog extends JDialog implements ActionListener {
   		columnName = new String[3];
   		columnName[0] = "N";
   		columnName[1] = bundle.getString("dlgCrossSec_msg4");
-  		columnName[2] = bundle.getString("dlgCrossSec_msg15");
+  		columnName[2] = bundle.getString("dlgCrossSec_msg9");
 
   		sectionTabModel = new DTableModel(0, 3);
   		sectionTabModel.setDataVector(cells, columnName);
@@ -200,7 +203,7 @@ public class ModelCrossSectionDialog extends JDialog implements ActionListener {
         this.setDimensionComponent(btn_Modify, dimButtons);
         btn_Modify.addActionListener(this);
         
-        if (meshModel.getDegenerationsList().isEmpty())
+        if (meshModel.getSectionsList().isEmpty())
         {
         	btn_Add.setEnabled(true);
         	btn_Remove.setEnabled(false);
@@ -255,7 +258,7 @@ public class ModelCrossSectionDialog extends JDialog implements ActionListener {
     	{
 			switch (cmb_Degeneration.getSelectedIndex())
 			{
-				case 0: // Generic (PrescribedDegenetation)
+				case 0: // Generic
 				{
 					SectionGenericDialog dlg = new SectionGenericDialog(frame, meshModel, null);
 					if (dlg.getOptionButton() == 0) 
@@ -266,19 +269,31 @@ public class ModelCrossSectionDialog extends JDialog implements ActionListener {
 					}
 					break;
 				}
-				case 1: // Predefined (PrescribedDegenetation)
+				case 1: // Retangular
 				{
 					JOptionPane.showMessageDialog(this, "Not implemented yet",
 			        	    bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
 					break;
 				}
-				case 2: // Discrete (CrossSection)
+				case 2: // Circular
 				{
 					JOptionPane.showMessageDialog(this, "Not implemented yet",
 			        	    bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
 					break;
 				}
-				case 3: // Thickness (PrescribedDegenetation)
+				case 3: // Shape I
+				{
+					JOptionPane.showMessageDialog(this, "Not implemented yet",
+			        	    bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
+					break;
+				}
+				case 4: // Discrete
+				{
+					JOptionPane.showMessageDialog(this, "Not implemented yet",
+			        	    bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
+					break;
+				}
+				case 5: // Thickness
 				{
 					SectionThicknessDialog dlg = new SectionThicknessDialog(frame, meshModel, null);
 					if (dlg.getOptionButton() == 0) 
@@ -289,7 +304,7 @@ public class ModelCrossSectionDialog extends JDialog implements ActionListener {
 					}
 					break;
 				}	
-				case 4: // Layers (Thickness)
+				case 6: // Layers (Thickness)
 				{
 					SectionLayersDialog dlg = new SectionLayersDialog(frame, meshModel, null);
 					if (dlg.getOptionButton() == 0) 
@@ -317,10 +332,10 @@ public class ModelCrossSectionDialog extends JDialog implements ActionListener {
     /** Removes a cross section from a FEM Model*/
     private void removeCrossSection()
     {
-		if(!meshModel.getDegenerationsList().isEmpty())
+		if(!meshModel.getSectionsList().isEmpty())
 		{
 			secIndex  = tableSection.getSelectedRow();
-			String secName = meshModel.getDegenerationsList().get(secIndex).getLabel();
+			String secName = meshModel.getSectionsList().get(secIndex).getLabel();
 			
 			int value;
 			value = JOptionPane.showConfirmDialog(this,
@@ -328,10 +343,10 @@ public class ModelCrossSectionDialog extends JDialog implements ActionListener {
 				bundle.getString("dlgAlertMsg1"), JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
 			if (value == JOptionPane.YES_OPTION)
 			{
-				meshModel.getDegenerationsList().remove(secIndex);
+				meshModel.getSectionsList().remove(secIndex);
 				updateSectionTable();
 				
-				if (meshModel.getDegenerationsList().isEmpty())
+				if (meshModel.getSectionsList().isEmpty())
 				{
 		        	btn_Remove.setEnabled(false);
 		        	btn_Modify.setEnabled(false);
@@ -349,21 +364,21 @@ public class ModelCrossSectionDialog extends JDialog implements ActionListener {
     	
     	if (secIndex >= 0)
     	{
-	    	Degeneration degen = meshModel.getDegenerationsList().get(secIndex);
+	    	MeshSection section = meshModel.getSectionsList().get(secIndex);
 	    	
-	    	if (degen.getOriginalLabel().equalsIgnoreCase(bundle.getString("dlgCrossSec_msg16")))
+	    	if (section.getType().equalsIgnoreCase(bundle.getString("dlgCrossSec_msg10")))
 	    	{
-				SectionGenericDialog dlg = new SectionGenericDialog(frame, meshModel, degen);
+				SectionGenericDialog dlg = new SectionGenericDialog(frame, meshModel, section);
 				if (dlg.getOptionButton() == 0) { updateSectionTable(); }
 	    	}
-	    	else if (degen.getOriginalLabel().equalsIgnoreCase(bundle.getString("dlgCrossSec_msg19")))
+	    	else if (section.getType().equalsIgnoreCase(bundle.getString("dlgCrossSec_msg13")))
 	    	{
-				SectionThicknessDialog dlg = new SectionThicknessDialog(frame, meshModel, degen);
+				SectionThicknessDialog dlg = new SectionThicknessDialog(frame, meshModel, section);
 				if (dlg.getOptionButton() == 0) { updateSectionTable(); }
 	    	}
-	    	else if (degen.getOriginalLabel().equalsIgnoreCase(bundle.getString("dlgCrossSec_msg20")))
+	    	else if (section.getType().equalsIgnoreCase(bundle.getString("dlgCrossSec_msg14")))
 	    	{
-				SectionLayersDialog dlg = new SectionLayersDialog(frame, meshModel, degen);
+				SectionLayersDialog dlg = new SectionLayersDialog(frame, meshModel, section);
 				if (dlg.getOptionButton() == 0) { updateSectionTable(); }
 	    	}
     	}
@@ -404,20 +419,20 @@ public class ModelCrossSectionDialog extends JDialog implements ActionListener {
     /** Updates the name of the load cases by combination. */
     private void updateSectionTable()
     { 
-    	if (!meshModel.getDegenerationsList().isEmpty())
+    	if (!meshModel.getSectionsList().isEmpty())
 	    {
-        	ArrayList<Degeneration> degenerationList = meshModel.getDegenerationsList();
+        	ArrayList<MeshSection> sectionList = meshModel.getSectionsList();
             
-        	int nDg = degenerationList.size();
-	  		Object[][] cells = new Object[nDg][3];
+        	int nSec = sectionList.size();
+	  		Object[][] cells = new Object[nSec][3];
 	    	
-	    	for (int i=0; i<nDg; i++)
+	    	for (int i=0; i<nSec; i++)
 	    	{
 		  		cells[i][0] = i + 1;
-		  		cells[i][1] = degenerationList.get(i).getLabel();
-		  		cells[i][2] = degenerationList.get(i).getOriginalLabel();
+		  		cells[i][1] = sectionList.get(i).getLabel();
+		  		cells[i][2] = sectionList.get(i).getType();
 	    	}
-	    	sectionTabModel = new DTableModel(nDg, 3);
+	    	sectionTabModel = new DTableModel(nSec, 3);
 	    	sectionTabModel.setDataVector(cells, columnName);
 	    	tableSection.setModel(sectionTabModel);
 	  		this.setTableColumnsSize();

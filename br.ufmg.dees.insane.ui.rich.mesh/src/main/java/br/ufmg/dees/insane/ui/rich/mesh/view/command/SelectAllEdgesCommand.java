@@ -56,7 +56,7 @@ public class SelectAllEdgesCommand implements Command {
     {
     	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
     	((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdSelect_msg9"));
-    	((MeshPrepController)intFrame.getView().getController()).selectAllEdges();
+    	((MeshPrepController)intFrame.getView().getController()).selectAllFramedElements();
     	intFrame.getView().getDrawingArea().repaint();
     }
 	

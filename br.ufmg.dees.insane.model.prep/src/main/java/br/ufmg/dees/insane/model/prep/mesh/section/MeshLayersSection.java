@@ -27,11 +27,10 @@ package br.ufmg.dees.insane.model.prep.mesh.section;
 
 import java.util.ArrayList;
 
-
 /** 
- * A class representing Thickness Degeneration
- * @author Marcos Fonseca
- * @since 02/12/2005
+ * A class representing a MeshLayersSection
+ * @author Ferreira, Reginaldo & Pitangueira, Roque
+ * @since 30/10/2006
  */
 public class MeshLayersSection extends MeshSection {
 
@@ -39,8 +38,7 @@ public class MeshLayersSection extends MeshSection {
 	
 	private double b = 1.0;
 	
-	private ArrayList<Double> h_layers;
-
+	private ArrayList<Double> h_layers = new ArrayList<Double>();
 
 	/**
 	 * @return the b

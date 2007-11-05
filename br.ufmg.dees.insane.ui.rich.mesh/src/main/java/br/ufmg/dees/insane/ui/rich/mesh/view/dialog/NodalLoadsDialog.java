@@ -28,6 +28,8 @@ import javax.swing.JTextField;
 import javax.swing.table.AbstractTableModel;
 import javax.swing.table.TableColumnModel;
 
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
 import br.ufmg.dees.insane.model.prep.mesh.load.MeshLoading;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
@@ -55,8 +57,8 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
 	private NumberFormat nf;
     private ResourceBundle bundle;
 	private MeshPrepModel meshModel;
-	private MeshNode firstNode;
-	private ArrayList<MeshNode> nodeList;
+	private Vertex firstVertex;
+	private ArrayList<Vertex> nodeList;
 	private String AnalysisType;
 	
     private JTable tableNodalLoads;
@@ -68,13 +70,13 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
 
 //	****************************************************************************  	
     
-    public NodalLoadsDialog(InternalInterfaceMesh parent, ArrayList<MeshNode> nodelist)
+    public NodalLoadsDialog(InternalInterfaceMesh parent, ArrayList<Vertex> nodelist)
 	{
     	this.intFrame = parent;
     	this.nodeList = nodelist;
-    	this.firstNode = nodelist.get(0);
+    	this.firstVertex = nodelist.get(0);
     	this.meshModel = intFrame.getController().getMeshModel();
-    	this.AnalysisType = meshModel.getGlobalAnalysisModel().getLabel();	
+    	this.AnalysisType = meshModel.getGlobalAnalysisModel();	
     	this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
     	thisDlg = this;
     	this. w = 635;
@@ -342,7 +344,7 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
 			
 			for (int k=0; k<nodeList.size(); k++)
 			{
-				MeshNode no = nodeList.get(k);
+				Vertex no = nodeList.get(k);
 				currentLoading.setNodalValues(no, dpv);
 			}
 		}
@@ -362,7 +364,7 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
     		for (int i=0; i<nl; i++)
     		{
     			MeshLoading currentLoading = loadingList.get(i);
-    			DoublePointValues dpv = (DoublePointValues)currentLoading.getNodalValues(firstNode);
+    			DoublePointValues dpv = (DoublePointValues)currentLoading.getNodalValues(firstVertex);
 
     			tableNodalLoads.setValueAt(i+1, i, 0);
     			tableNodalLoads.setValueAt(loadingList.get(i).getLabel(), i, 1);

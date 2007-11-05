@@ -30,6 +30,8 @@ import javax.swing.table.TableColumnModel;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
+import br.ufmg.dees.insane.model.prep.mesh.section.MeshLayersSection;
+import br.ufmg.dees.insane.model.prep.mesh.section.MeshSection;
 import br.ufmg.dees.insane.ui.rich.prep.view.dialog.ShowImageDialog;
 
 /** This class represents a dialog to set a cross section in a FEM Model.
@@ -52,17 +54,18 @@ public class SectionLayersDialog extends JDialog implements ActionListener {
     private ResourceBundle bundle;
 	private MeshPrepModel meshModel;
 	private ArrayList<String> listNames;
-    private Degeneration currentDegen;
-    private Thickness th;
+    private MeshLayersSection currentSection, newSection;
     private JComboBox cmb_Material;
     private DTableModel tabModel;
     private JTable table;
+    
+    private JButton btn_teste;
 
 //	****************************************************************************  	
     
-    public SectionLayersDialog(InsaneInterface frame, MeshPrepModel meshModel, Degeneration currentDegen)
+    public SectionLayersDialog(InsaneInterface frame, MeshPrepModel meshModel, MeshSection currentSection)
 	{
-    	this.currentDegen = currentDegen;
+    	this.currentSection = (MeshLayersSection)currentSection;
     	this.meshModel = meshModel;
     	this.listNames = meshModel.getDegenerationLabels();
     	this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
@@ -276,10 +279,10 @@ public class SectionLayersDialog extends JDialog implements ActionListener {
 
     	if (e.getSource() == btn_Ok)
     	{
-			th.setLabel(txtf_Name.getText());
-			th.setOriginalLabel(bundle.getString("dlgCrossSec_msg20")); // Layers
-			if (this.currentDegen == null) 
-				{ meshModel.getDegenerationsList().add(th); }
+    		newSection.setLabel(txtf_Name.getText());
+    		newSection.setType(bundle.getString("dlgCrossSec_msg20")); // Layers
+			if (this.currentSection == null) 
+				{ meshModel.getSectionsList().add(newSection); }
 			
 			this.setVisible(false);
 			this.option_Button = OK_OPTION;
@@ -324,15 +327,15 @@ public class SectionLayersDialog extends JDialog implements ActionListener {
   		nf.setMaximumFractionDigits(3);
   		nf.setMinimumFractionDigits(1);
   		
-    	if (this.currentDegen == null)
+    	if (this.currentSection == null)
 		{ 
-    		th = new Thickness();
+    		newSection = new MeshLayersSection();
         	txtf_Name.setText(bundle.getString("dlgCrossSec_msg5") + (listNames.size() + 1));
 		}
     	else
 		{ 
-    		th = (Thickness)currentDegen; 
-        	txtf_Name.setText(th.getLabel());
+    		newSection = currentSection;
+        	txtf_Name.setText(currentSection.getLabel());
         	//cmb_Material.setSelectedItem(th.getMaterial().getLabel());
     	}
     }    
@@ -425,14 +428,6 @@ public class SectionLayersDialog extends JDialog implements ActionListener {
      			{ return true; }
      	}  	
     }      
-        
-//	****************************************************************************
-    
-    /** The main method to test this dialog. */
-    public static void main(String[]args)
-    {
-    	new SectionLayersDialog(null, null, null);
-    }    
-    	
+        	
 //  ****************************************************************************
 }

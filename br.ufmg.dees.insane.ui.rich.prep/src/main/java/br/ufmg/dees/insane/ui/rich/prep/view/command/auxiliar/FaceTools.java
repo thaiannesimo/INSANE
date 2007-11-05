@@ -239,10 +239,9 @@ public class FaceTools {
 		while(itr1.hasNext())
 		{
 			loop = new Loop();
-			loop =itr1.next();
-
+			loop = itr1.next();
 			
-			if (loop.getHalfEdgeList().size() >= 3)
+			if (loop.getHalfEdgeList().size() >= 2)
 			{
 				shape = new Polygon();
 				verticesLoop = model.getDataStructure().getVertexFromLoop(loop);

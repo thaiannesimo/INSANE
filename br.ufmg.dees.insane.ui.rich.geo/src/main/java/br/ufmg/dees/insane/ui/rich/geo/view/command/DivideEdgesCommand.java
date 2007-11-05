@@ -407,6 +407,9 @@ public class DivideEdgesCommand implements Command, Cloneable {
     /** Divides a curve edge in nParts and creates new edges.*/
     private void divideAndBreakCurve(Edge edge, Curve cv)
     { 
+    	// Store the curve
+    	controller.getModel().getTempCurveList().add(cv);
+    	
 	    // Discretes the curve
     	cv.setNParts(this.nParts);
     	
@@ -522,6 +525,11 @@ public class DivideEdgesCommand implements Command, Cloneable {
     	for (int p=0; p<edgesRemoved.size(); p++)
 		{
 			edge = edgesRemoved.get(p);
+			if (edge.getShapeCurve() != null)
+			{ 
+				Curve cv = edge.getShapeCurve();
+				controller.getModel().getTempCurveList().remove(cv);
+			}
 			opMEV.addEdge(edge);
 		}    	
     	

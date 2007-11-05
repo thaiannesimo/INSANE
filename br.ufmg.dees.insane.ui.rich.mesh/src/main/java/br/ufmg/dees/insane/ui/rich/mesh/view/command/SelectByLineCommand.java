@@ -51,7 +51,7 @@ import br.ufmg.dees.insane.util.IPoint3d;
 /**
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 07/05/2007
- * @version 27/08/2007
+ * @version 30/10/2007
  */
 public class SelectByLineCommand implements Command {
     
@@ -78,22 +78,10 @@ public class SelectByLineCommand implements Command {
     	this.da = this.intFrame.getView().getDrawingArea();
     	this.controller = (MeshPrepController)this.intFrame.getView().getController();
     	this.selection = this.controller.getSelection();
-    	
-		if (intFrame.getController().getMeshModel().getElementsList().isEmpty())
-		{
-	    	this.linesDrawList = this.controller.getLinesDraw();
-	    	this.quadDrawList  = this.controller.getQuadsDraw();
-	    	this.cubicDrawList = this.controller.getCubicsDraw();
-	    	this.arcDrawList   = this.controller.getArcDraw();
-		}
-		else
-		{
-	    	this.linesDrawList = this.controller.getLinesDraw();
-	    	this.quadDrawList  = new ArrayList<Draw>();
-	    	this.cubicDrawList = new ArrayList<Draw>();
-	    	this.arcDrawList   = new ArrayList<Draw>();
-		}
-
+    	this.linesDrawList = this.controller.getLinesDraw();
+    	this.quadDrawList  = this.controller.getQuadsDraw();
+    	this.cubicDrawList = this.controller.getCubicsDraw();
+    	this.arcDrawList   = this.controller.getArcDraw();
     	this.cont = 0;
     	bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
     }
@@ -167,22 +155,11 @@ public class SelectByLineCommand implements Command {
     private void verifyDraw(Draw draw)
     {
     	int index;
-    	
-    	if (controller.getMeshModel().getElementsList().isEmpty())
-    	{
-    		Edge edge = (Edge)draw.getRepresents();
-    		Point p1 = InquiryView.getPointTransformed(intFrame.getView(), edge.getVStart().getCoords());
-    		Point p2 = InquiryView.getPointTransformed(intFrame.getView(), edge.getVEnd().getCoords());
-    		ln2d = new Line2D.Double(da.getWorldPoint(p1), da.getWorldPoint(p2));
-    	}
-    	else
-    	{
-    		MeshElement elem = (MeshElement)draw.getRepresents();
-    		Point p1 = InquiryView.getPointTransformed(intFrame.getView(), elem.getNode(0).getPoint());
-    		Point p2 = InquiryView.getPointTransformed(intFrame.getView(), elem.getNode(1).getPoint());
-    		ln2d = new Line2D.Double(da.getWorldPoint(p1), da.getWorldPoint(p2));
-    	}
 
+    	Edge edge = (Edge)draw.getRepresents();
+    	Point p1 = InquiryView.getPointTransformed(intFrame.getView(), edge.getVStart().getCoords());
+    	Point p2 = InquiryView.getPointTransformed(intFrame.getView(), edge.getVEnd().getCoords());
+    	ln2d = new Line2D.Double(da.getWorldPoint(p1), da.getWorldPoint(p2));
 
 		if (ln2d_temp.intersectsLine(ln2d) == true)	
 		{

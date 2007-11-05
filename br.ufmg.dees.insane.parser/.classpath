@@ -15,5 +15,6 @@
 	<classpathentry kind="var" path="M2_REPO/br/ufmg/dees/insane/model.femModel/1.0-SNAPSHOT/model.femModel-1.0-SNAPSHOT.jar"/>
 	<classpathentry kind="var" path="M2_REPO/br/ufmg/dees/insane/assembler/1.0-SNAPSHOT/assembler-1.0-SNAPSHOT.jar" sourcepath="/INSANE_SRC"/>
 	<classpathentry kind="var" path="M2_REPO/br/ufmg/dees/insane/model.postp/1.0-SNAPSHOT/model.postp-1.0-SNAPSHOT.jar"/>
+	<classpathentry kind="var" path="M2_REPO/br/ufmg/dees/insane/model.prep/1.0-SNAPSHOT/model.prep-1.0-SNAPSHOT.jar"/>
 	<classpathentry kind="output" path="target/classes"/>
 </classpath>

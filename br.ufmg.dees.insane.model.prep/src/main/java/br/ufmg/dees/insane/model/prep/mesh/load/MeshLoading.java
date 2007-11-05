@@ -29,7 +29,6 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
 
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointValues.PointValues;
@@ -46,20 +45,20 @@ public class MeshLoading implements Serializable{
 	private String label;
 	private HashMap<Vertex, PointValues> nodalLoads;
 	private ArrayList<MeshInitialEquivalentNodalLoad> iniEqNodalLoads;
-	private HashMap<Face, ArrayList<MeshPointLoad>> elmPointLoads;
-	private HashMap<Face, ArrayList<MeshElementLoad>> elmLineLoads;
-	private HashMap<Face, ArrayList<MeshElementLoad>> elmAreaLoads;
-	private HashMap<Face, ArrayList<MeshElementLoad>> elmVolumeLoads;
-	private HashMap<Face, DoublePointValues> elmThermalLoad;
+	private HashMap<Object, ArrayList<MeshPointLoad>> elmPointLoads;
+	private HashMap<Object, ArrayList<MeshElementLoad>> elmLineLoads;
+	private HashMap<Object, ArrayList<MeshElementLoad>> elmAreaLoads;
+	private HashMap<Object, ArrayList<MeshElementLoad>> elmVolumeLoads;
+	private HashMap<Object, DoublePointValues> elmThermalLoad;
 
 	public MeshLoading() {
 		this.nodalLoads = new HashMap<Vertex, PointValues>(2);
 		this.iniEqNodalLoads = new ArrayList<MeshInitialEquivalentNodalLoad>(2);
-		this.elmPointLoads = new HashMap<Face, ArrayList<MeshPointLoad>>(2);
-		this.elmLineLoads = new HashMap<Face, ArrayList<MeshElementLoad>>(2);
-		this.elmAreaLoads = new HashMap<Face, ArrayList<MeshElementLoad>>(2);
-		this.elmVolumeLoads = new HashMap<Face, ArrayList<MeshElementLoad>>(2);
-		this.elmThermalLoad = new HashMap<Face, DoublePointValues>(2);
+		this.elmPointLoads = new HashMap<Object, ArrayList<MeshPointLoad>>(2);
+		this.elmLineLoads = new HashMap<Object, ArrayList<MeshElementLoad>>(2);
+		this.elmAreaLoads = new HashMap<Object, ArrayList<MeshElementLoad>>(2);
+		this.elmVolumeLoads = new HashMap<Object, ArrayList<MeshElementLoad>>(2);
+		this.elmThermalLoad = new HashMap<Object, DoublePointValues>(2);
 	}
 
 	/**
@@ -146,7 +145,7 @@ public class MeshLoading implements Serializable{
 	 * The method returns the elmPointLoads.
 	 * @return  Returns the elmPointLoads.
 	 */
-	public HashMap<Face, ArrayList<MeshPointLoad>> getElmPointLoads() {
+	public HashMap<Object, ArrayList<MeshPointLoad>> getElmPointLoads() {
 		return this.elmPointLoads;
 	}
 
@@ -154,7 +153,7 @@ public class MeshLoading implements Serializable{
 	 * The method set the field elmPointLoads from the parameter elmPointLoads.
 	 * @param elmPointLoads  The elmPointLoads to set.
 	 */
-	public void setElmPointLoads(HashMap<Face, ArrayList<MeshPointLoad>> elmPointLoads) {
+	public void setElmPointLoads(HashMap<Object, ArrayList<MeshPointLoad>> elmPointLoads) {
 		this.elmPointLoads = elmPointLoads;
 	}
 
@@ -163,7 +162,7 @@ public class MeshLoading implements Serializable{
 	 * @param key An element.
 	 * @return The corresponding point loads list.
 	 */
-	public ArrayList<MeshPointLoad> getElmPointLoad(Face key) {
+	public ArrayList<MeshPointLoad> getElmPointLoad(Object key) {
 		return elmPointLoads.get(key);
 	}
 
@@ -172,7 +171,7 @@ public class MeshLoading implements Serializable{
 	 * @param key An element.
 	 * @return True if the map has the element as key.
 	 */
-	public boolean elmPointLoadContainsKey(Face key) {
+	public boolean elmPointLoadContainsKey(Object key) {
 		return elmPointLoads.containsKey(key);
 	}
 
@@ -181,7 +180,7 @@ public class MeshLoading implements Serializable{
 	 * @param key An element.
 	 * @param pv The ArrayList of PointLoad to set.
 	 */
-	public void setElmPointLoad(Face key, ArrayList<MeshPointLoad> obj) {
+	public void setElmPointLoad(Object key, ArrayList<MeshPointLoad> obj) {
 		this.elmPointLoads.put(key, obj);
 	}
 
@@ -190,7 +189,7 @@ public class MeshLoading implements Serializable{
 	 * @param key The key corresponding to the ArrayList in ElementValues.
 	 * @param value The object to be added to the ArrayList.
 	 */
-	public void addPointLoad(Face key, MeshPointLoad value) {
+	public void addPointLoad(Object key, MeshPointLoad value) {
 		ArrayList<MeshPointLoad> list;
 		if (elmPointLoads.containsKey(key)) {
 			list = elmPointLoads.get(key);
@@ -205,7 +204,7 @@ public class MeshLoading implements Serializable{
 	 * The method returns the nodalValues.
 	 * @return  Returns the nodalValues.
 	 */
-	public HashMap<Face, ArrayList<MeshElementLoad>> getElmLineLoads() {
+	public HashMap<Object, ArrayList<MeshElementLoad>> getElmLineLoads() {
 		return this.elmLineLoads;
 	}
 
@@ -213,7 +212,7 @@ public class MeshLoading implements Serializable{
 	 * The method returns the nodalValues.
 	 * @return  Returns the nodalValues.
 	 */
-	public HashMap<Face, ArrayList<MeshElementLoad>> getElmAreaLoads() {
+	public HashMap<Object, ArrayList<MeshElementLoad>> getElmAreaLoads() {
 		return this.elmAreaLoads;
 	}
 
@@ -221,7 +220,7 @@ public class MeshLoading implements Serializable{
 	 * The method returns the nodalValues.
 	 * @return  Returns the nodalValues.
 	 */
-	public HashMap<Face, ArrayList<MeshElementLoad>> getElmVolumeLoads() {
+	public HashMap<Object, ArrayList<MeshElementLoad>> getElmVolumeLoads() {
 		return this.elmVolumeLoads;
 	}
 
@@ -229,7 +228,7 @@ public class MeshLoading implements Serializable{
 	 * The method set the field elmLineLoads from the parameter elmLineLoads.
 	 * @param elmPointLoads  The elmLineLoads to set.
 	 */
-	public void setElmLineLoads(HashMap<Face, ArrayList<MeshElementLoad>> elmLineLoads) {
+	public void setElmLineLoads(HashMap<Object, ArrayList<MeshElementLoad>> elmLineLoads) {
 		this.elmLineLoads = elmLineLoads;
 	}
 
@@ -238,7 +237,7 @@ public class MeshLoading implements Serializable{
 	 * @param key An element.
 	 * @return The corresponding line loads list.
 	 */
-	public ArrayList<MeshElementLoad> getElmLineLoad(Face key) {
+	public ArrayList<MeshElementLoad> getElmLineLoad(Object key) {
 		return elmLineLoads.get(key);
 	}
 
@@ -247,7 +246,7 @@ public class MeshLoading implements Serializable{
 	 * @param key An element.
 	 * @return True if the map has the element as key.
 	 */
-	public boolean elmLineLoadContainsKey(Face key) {
+	public boolean elmLineLoadContainsKey(Object key) {
 		return elmLineLoads.containsKey(key);
 	}
 
@@ -256,7 +255,7 @@ public class MeshLoading implements Serializable{
 	 * @param key An element.
 	 * @param pv The ArrayList of ElementLoad to set.
 	 */
-	public void setElmLineLoad(Face key, ArrayList<MeshElementLoad> obj) {
+	public void setElmLineLoad(Object key, ArrayList<MeshElementLoad> obj) {
 		this.elmLineLoads.put(key, obj);
 	}
 
@@ -265,7 +264,7 @@ public class MeshLoading implements Serializable{
 	 * @param key The key corresponding to the ArrayList in ElementValues.
 	 * @param value The object to be added to the ArrayList.
 	 */
-	public void addLineLoad(Face key, MeshElementLoad value) {
+	public void addLineLoad(Object key, MeshElementLoad value) {
 		ArrayList<MeshElementLoad> list;
 		if (elmLineLoads.containsKey(key)) {
 			list = elmLineLoads.get(key);
@@ -280,7 +279,7 @@ public class MeshLoading implements Serializable{
 	 * The method set the field elmAreaLoads from the parameter elmLineLoads.
 	 * @param elmPointLoads  The elmAreaLoads to set.
 	 */
-	public void setElmAreaLoads(HashMap<Face, ArrayList<MeshElementLoad>> elmAreaLoads) {
+	public void setElmAreaLoads(HashMap<Object, ArrayList<MeshElementLoad>> elmAreaLoads) {
 		this.elmAreaLoads = elmAreaLoads;
 	}
 
@@ -289,7 +288,7 @@ public class MeshLoading implements Serializable{
 	 * @param key An element.
 	 * @return The corresponding Area loads list.
 	 */
-	public ArrayList<MeshElementLoad> getElmAreaLoad(Face key) {
+	public ArrayList<MeshElementLoad> getElmAreaLoad(Object key) {
 		return elmAreaLoads.get(key);
 	}
 
@@ -298,7 +297,7 @@ public class MeshLoading implements Serializable{
 	 * @param key An element.
 	 * @return True if the map has the element as key.
 	 */
-	public boolean elmAreaLoadContainsKey(Face key) {
+	public boolean elmAreaLoadContainsKey(Object key) {
 		return elmAreaLoads.containsKey(key);
 	}
 
@@ -307,7 +306,7 @@ public class MeshLoading implements Serializable{
 	 * @param key An element.
 	 * @param pv The ArrayList of ElementLoad to set.
 	 */
-	public void setElmAreaLoad(Face key, ArrayList<MeshElementLoad> obj) {
+	public void setElmAreaLoad(Object key, ArrayList<MeshElementLoad> obj) {
 		this.elmAreaLoads.put(key, obj);
 	}
 
@@ -316,7 +315,7 @@ public class MeshLoading implements Serializable{
 	 * @param key The key corresponding to the ArrayList in ElementValues.
 	 * @param value The object to be added to the ArrayList.
 	 */
-	public void addAreaLoad(Face key, MeshElementLoad value) {
+	public void addAreaLoad(Object key, MeshElementLoad value) {
 		ArrayList<MeshElementLoad> list;
 		if (elmAreaLoads.containsKey(key)) {
 			list = elmAreaLoads.get(key);
@@ -331,7 +330,7 @@ public class MeshLoading implements Serializable{
 	 * The method set the field elmVolumeLoads from the parameter elmVolumeLoads.
 	 * @param elmPointLoads  The elmVolumeLoads to set.
 	 */
-	public void setElmVolumeLoads(HashMap<Face, ArrayList<MeshElementLoad>> elmVolumeLoads) {
+	public void setElmVolumeLoads(HashMap<Object, ArrayList<MeshElementLoad>> elmVolumeLoads) {
 		this.elmVolumeLoads = elmVolumeLoads;
 	}
 
@@ -340,7 +339,7 @@ public class MeshLoading implements Serializable{
 	 * @param key An element.
 	 * @return The corresponding Volume loads list.
 	 */
-	public ArrayList<MeshElementLoad> getElmVolumeLoad(Face key) {
+	public ArrayList<MeshElementLoad> getElmVolumeLoad(Object key) {
 		return elmVolumeLoads.get(key);
 	}
 
@@ -349,7 +348,7 @@ public class MeshLoading implements Serializable{
 	 * @param key An element.
 	 * @return True if the map has the element as key.
 	 */
-	public boolean elmVolumeLoadContainsKey(Face key) {
+	public boolean elmVolumeLoadContainsKey(Object key) {
 		return elmVolumeLoads.containsKey(key);
 	}
 
@@ -358,7 +357,7 @@ public class MeshLoading implements Serializable{
 	 * @param key An element.
 	 * @param pv The ArrayList of ElementLoad to set.
 	 */
-	public void setElmVolumeLoad(Face key, ArrayList<MeshElementLoad> obj) {
+	public void setElmVolumeLoad(Object key, ArrayList<MeshElementLoad> obj) {
 		this.elmVolumeLoads.put(key, obj);
 	}
 
@@ -367,7 +366,7 @@ public class MeshLoading implements Serializable{
 	 * @param key The key corresponding to the ArrayList in ElementValues.
 	 * @param value The object to be added to the ArrayList.
 	 */
-	public void addVolumeLoad(Face key, MeshElementLoad value) {
+	public void addVolumeLoad(Object key, MeshElementLoad value) {
 		ArrayList<MeshElementLoad> list;
 		if (elmVolumeLoads.containsKey(key)) {
 			list = elmVolumeLoads.get(key);
@@ -382,7 +381,7 @@ public class MeshLoading implements Serializable{
 	 * The method returns the elmThermalLoad.
 	 * @return  Returns the elmThermalLoad.
 	 */
-	public HashMap<Face, DoublePointValues> getThermalLoads() {
+	public HashMap<Object, DoublePointValues> getThermalLoads() {
 		return this.elmThermalLoad;
 	}
 
@@ -390,7 +389,7 @@ public class MeshLoading implements Serializable{
 	 * The method set the field elmThermalLoad from the parameter elmThermalLoad.
 	 * @param elmThermalLoad  The elmThermalLoad to set.
 	 */
-	public void setElmThermalLoad(HashMap<Face, DoublePointValues> elmThermalLoad) {
+	public void setElmThermalLoad(HashMap<Object, DoublePointValues> elmThermalLoad) {
 		this.elmThermalLoad = elmThermalLoad;
 	}
 
@@ -399,7 +398,7 @@ public class MeshLoading implements Serializable{
 	 * @param key An element.
 	 * @return The corresponding line loads list.
 	 */
-	public DoublePointValues getElmThermalLoad(Face key) {
+	public DoublePointValues getElmThermalLoad(Object key) {
 		return elmThermalLoad.get(key);
 	}
 
@@ -408,7 +407,7 @@ public class MeshLoading implements Serializable{
 	 * @param key An element.
 	 * @return True if the map has the element as key.
 	 */
-	public boolean elmThermalLoadContainsKey(Face key) {
+	public boolean elmThermalLoadContainsKey(Object key) {
 		return elmThermalLoad.containsKey(key);
 	}
 
@@ -417,7 +416,7 @@ public class MeshLoading implements Serializable{
 	 * @param key An element.
 	 * @param pv The DoublePointValues to set.
 	 */
-	public void setElmThermalLoad(Face key, DoublePointValues obj) {
+	public void setElmThermalLoad(Object key, DoublePointValues obj) {
 		this.elmThermalLoad.put(key, obj);
 	}
 

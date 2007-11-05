@@ -317,8 +317,12 @@ public class HalfEdgeDataStructure implements Serializable {
 	while (it1.hasNext()) {
 	    loop = it1.next();
 	    Iterator<HalfEdge> it2 = loop.getHalfEdgeList().iterator();
-	    while (it2.hasNext()) {
-		edgesFace.add(it2.next().getEdge());
+	    while (it2.hasNext())
+	    {
+	    	Edge edge = it2.next().getEdge();
+	    	if (!edgesFace.contains(edge)) {
+	    		edgesFace.add(edge);
+	    	}
 	    }
 	}
 	return edgesFace;

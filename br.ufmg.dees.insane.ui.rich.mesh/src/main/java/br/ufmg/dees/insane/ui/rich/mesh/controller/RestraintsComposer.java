@@ -12,9 +12,11 @@ import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.RestraintsDraw;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
 import br.ufmg.dees.insane.util.IPoint3d;
-import br.ufmg.dees.insane.util.pointValues.PointValues;
+import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 
 /**
  * The vertex composer for the Mesh/FEM model.
@@ -56,15 +58,17 @@ public class RestraintsComposer implements Composable{
 	{
 		restraintsDrawList = new ArrayList<Draw>(); 
 		
+        PlanarSubdivision plnSub = meshPrepModel.getDataStructure().getPlanarSubdivision();
+		
 		Draw draw;
-        ListIterator<MeshNode> itr_node = meshPrepModel.getNodesList().listIterator();
+        ListIterator<Vertex> itr_node = plnSub.getVertexList().listIterator();
 		while(itr_node.hasNext())
 		{
-			MeshNode node = itr_node.next();
-			PointValues restraints = node.getNodeValues(MeshNode.RESTRAINTS);
+			Vertex node = itr_node.next();
+			DoublePointValues restraints = (DoublePointValues)node.getValue("RESTRAINTS");
 			if(restraints!=null)
 			{
-					IPoint3d p3d = node.getPoint();
+					IPoint3d p3d = node.getCoords();
 					
 					if(restraints.getBooleanPointValue(0))
 					{

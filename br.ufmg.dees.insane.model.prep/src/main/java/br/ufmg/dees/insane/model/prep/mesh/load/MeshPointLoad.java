@@ -42,6 +42,9 @@ public class MeshPointLoad implements java.io.Serializable {
 	/** The coord of the application point of this PointLoad. */
 	private IPoint3d coord = new IPoint3d();
 	
+	/** The relative distance  from a point. */
+	private double relativeDistance;
+	
 	/** The six possible forces of this PointLoad.<br>*/
 	private DoublePointValues load;
 		
@@ -132,4 +135,20 @@ public class MeshPointLoad implements java.io.Serializable {
 		IPoint3d aux = new IPoint3d(x, y, z);
 		coord = aux;
 	}
+
+	/**
+	 * @return the relativeDistance
+	 */
+	public double getRelativeDistance() {
+		return relativeDistance;
+	}
+
+	/**
+	 * @param relativeDistance the relativeDistance to set
+	 */
+	public void setRelativeDistance(double relativeDistance) {
+		this.relativeDistance = relativeDistance;
+	}
+	
+	
 }

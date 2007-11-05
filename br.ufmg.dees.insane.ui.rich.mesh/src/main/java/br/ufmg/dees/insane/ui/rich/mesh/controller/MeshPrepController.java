@@ -64,9 +64,6 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.PrepModel;
 import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
 import br.ufmg.dees.insane.ui.rich.mesh.view.MeshView;
-import br.ufmg.dees.insane.ui.rich.prep.controller.EdgesComposer;
-import br.ufmg.dees.insane.ui.rich.prep.controller.FacesComposer;
-import br.ufmg.dees.insane.ui.rich.prep.controller.VertexComposer;
 import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 import br.ufmg.dees.insane.util.IPoint3d;
@@ -75,7 +72,7 @@ import br.ufmg.dees.insane.util.IPoint3d;
  * The geometric controller for the  model.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since february 2007
- * @version 22/10/2007
+ * @version 01/11/2007
  */
 
 public class MeshPrepController extends Controller {
@@ -108,10 +105,15 @@ public class MeshPrepController extends Controller {
     	
 	 	if (meshModel.hasAttributes() == true)
 		{ 
-
+	 		meshModel.getTempCurveList().clear();
+	 		
 			ElementsComposer elementsComposer = new ElementsComposer(this.view,meshModel);
 			elementsComposer.setIsOn(true);
 			this.addComposer(elementsComposer);
+			
+			FramedElementsComposer framedElementsComposer = new FramedElementsComposer(this.view,meshModel);
+			framedElementsComposer.setIsOn(true);
+			this.addComposer(framedElementsComposer);
 			
 			NodesComposer nodesComposer = new NodesComposer(this.view,meshModel);
 			nodesComposer.setIsOn(true);
@@ -125,25 +127,24 @@ public class MeshPrepController extends Controller {
 			nodalLoadsComposer.setIsOn(true);
 			this.addComposer(nodalLoadsComposer);
 			
-			ElemPointLoadsComposer elPointLoadsComposer = new ElemPointLoadsComposer(this.view,meshModel);
+			FramedPointLoadsComposer elPointLoadsComposer = new FramedPointLoadsComposer(this.view,meshModel);
 			elPointLoadsComposer.setIsOn(true);
 			this.addComposer(elPointLoadsComposer);
 	 	}
 	 	else 
 		{ 
-			FacesComposer facesComposer = new FacesComposer(this.view,this.meshModel);
-			facesComposer.setIsOn(true);
-			this.addComposer(facesComposer);
+			ElementsComposer elementsComposer = new ElementsComposer(this.view,meshModel);
+			elementsComposer.setIsOn(true);
+			this.addComposer(elementsComposer);
 			
-			EdgesComposer edgesComposer = new EdgesComposer(this.view,this.meshModel);
-			edgesComposer.setIsOn(true);
-			this.addComposer(edgesComposer);
+			FramedElementsComposer framedElementsComposer = new FramedElementsComposer(this.view,meshModel);
+			framedElementsComposer.setIsOn(true);
+			this.addComposer(framedElementsComposer);
 			
-			VertexComposer vertexComposer = new VertexComposer(this.view,this.meshModel);
-			vertexComposer.setIsOn(true);
-			this.addComposer(vertexComposer);
+			NodesComposer nodesComposer = new NodesComposer(this.view,meshModel);
+			nodesComposer.setIsOn(true);
+			this.addComposer(nodesComposer);
 		}
-    	
     }   
     
 //  ****************************************************************************
@@ -711,22 +712,23 @@ public class MeshPrepController extends Controller {
     {
         return null;
     }
+    
+//  ****************************************************************************
+
+    /** Return the linesDrawList. */
+    public ArrayList<Draw> getFacesDraw()
+    {
+    	ElementsComposer composer = (ElementsComposer)this.getComposer(ElementsComposer.ELEMENTS_COMPOSER);
+        return composer.getFacesDrawList();
+    }    
 
 //  ****************************************************************************
 
     /** Return the pointsDrawList. */
     public ArrayList<Draw> getPointsDraw()
     {
-	 	if (meshModel.getNodesList().isEmpty())
-		{ 
-	    	VertexComposer composer = (VertexComposer)this.getComposer(VertexComposer.VERTEX_COMPOSER);
-	        return composer.getPointsDrawList();
-		}
-	 	else
-	 	{
-	    	NodesComposer composer = (NodesComposer)this.getComposer(NodesComposer.NODES_COMPOSER);
-	        return composer.getPointsDrawList();
-	 	}
+    	NodesComposer composer = (NodesComposer)this.getComposer(NodesComposer.NODES_COMPOSER);
+    	return composer.getPointsDrawList();
     } 
 
 //  ****************************************************************************
@@ -734,33 +736,16 @@ public class MeshPrepController extends Controller {
     /** Return the linesDrawList. */
     public ArrayList<Draw> getLinesDraw()
     {
-	 	if (meshModel.getElementsList().isEmpty())
-		{ 
-	    	EdgesComposer composer = (EdgesComposer)this.getComposer(EdgesComposer.EDGES_COMPOSER);
-	        return composer.getLinesDrawList();
-		}
-	 	else
-	 	{
-	    	ElementsComposer composer = (ElementsComposer)this.getComposer(ElementsComposer.ELEMENTS_COMPOSER);
-	        return composer.getLinesDrawList();
-	 	}
+    	FramedElementsComposer composer = (FramedElementsComposer)this.getComposer(FramedElementsComposer.FRAMED_COMPOSER);
+    	return composer.getLinesDrawList();
     }  
-    
-//  ****************************************************************************
 
-    /** Return the linesDrawList. */
-    public ArrayList<Draw> getFacesDraw()
-    {
-    	FacesComposer composer = (FacesComposer)this.getComposer(FacesComposer.FACES_COMPOSER);
-        return composer.getFacesDrawList();
-    }       
-    
 //  ****************************************************************************
 
     /** Return the quadsDrawList. */
     public ArrayList<Draw> getQuadsDraw()
     {
-    	EdgesComposer composer = (EdgesComposer)this.getComposer(EdgesComposer.EDGES_COMPOSER);
+    	FramedElementsComposer composer = (FramedElementsComposer)this.getComposer(FramedElementsComposer.FRAMED_COMPOSER);
         return composer.getQuadsDrawList();
     } 
 
@@ -769,7 +754,7 @@ public class MeshPrepController extends Controller {
     /** Return the cubicsDrawList. */
     public ArrayList<Draw> getCubicsDraw()
     {
-    	EdgesComposer composer = (EdgesComposer)this.getComposer(EdgesComposer.EDGES_COMPOSER);
+    	FramedElementsComposer composer = (FramedElementsComposer)this.getComposer(FramedElementsComposer.FRAMED_COMPOSER);
         return composer.getCubicsDrawList();
     }
 
@@ -778,7 +763,7 @@ public class MeshPrepController extends Controller {
     /** Return the circleDrawList. */
     public ArrayList<Draw> getCircleDraw()
     {
-    	EdgesComposer composer = (EdgesComposer)this.getComposer(EdgesComposer.EDGES_COMPOSER);
+    	FramedElementsComposer composer = (FramedElementsComposer)this.getComposer(FramedElementsComposer.FRAMED_COMPOSER);
         return composer.getCircleDrawList();
     }   
 
@@ -787,7 +772,7 @@ public class MeshPrepController extends Controller {
     /** Return the arcDrawList. */
     public ArrayList<Draw> getArcDraw()
     {
-    	EdgesComposer composer = (EdgesComposer)this.getComposer(EdgesComposer.EDGES_COMPOSER);
+    	FramedElementsComposer composer = (FramedElementsComposer)this.getComposer(FramedElementsComposer.FRAMED_COMPOSER);
         return composer.getArcDrawList();
     }      
     
@@ -899,49 +884,33 @@ public class MeshPrepController extends Controller {
 		
 		return r;
     }
-    
-//  ****************************************************************************
-
-    /** Select only all edges. */
-    public void selectAllEdges()
-    {
-	 	if (meshModel.getElementsList().isEmpty())
-		{
-	    	EdgesComposer composer = (EdgesComposer)this.getComposer(EdgesComposer.EDGES_COMPOSER);
-	        composer.selectAll();
-		}
-	 	else
-	 	{
-	    	ElementsComposer composer = (ElementsComposer)this.getComposer(ElementsComposer.ELEMENTS_COMPOSER);
-	    	composer.selectAll();
-	 	}
-    } 
 
 //  ****************************************************************************
 
     /** Select only all vertex. */
     public void selectAllVertex()
     {
-	 	if (meshModel.getNodesList().isEmpty())
-		{
-	    	VertexComposer composer = (VertexComposer)this.getComposer(VertexComposer.VERTEX_COMPOSER);
-	    	composer.selectAll();
-		}
-	 	else
-	 	{
-	    	NodesComposer composer = (NodesComposer)this.getComposer(NodesComposer.NODES_COMPOSER);
-	        composer.selectAll();
-	 	}
+    	NodesComposer composer = (NodesComposer)this.getComposer(NodesComposer.NODES_COMPOSER);
+    	composer.selectAll();
     } 
-
+    
 //  ****************************************************************************
 
-    /** Select only all faces. */
-    public void selectAllFaces()
+    /** Select only all vertex. */
+    public void selectAllFramedElements()
     {
-    	FacesComposer composer = (FacesComposer)this.getComposer(FacesComposer.FACES_COMPOSER);
+    	FramedElementsComposer composer = (FramedElementsComposer)this.getComposer(FramedElementsComposer.FRAMED_COMPOSER);
     	composer.selectAll();
-    }      
+    } 
+    
+//  ****************************************************************************
 
+    /** Select only all vertex. */
+    public void selectAllParametricElements()
+    {
+    	ElementsComposer composer = (ElementsComposer)this.getComposer(ElementsComposer.ELEMENTS_COMPOSER);
+    	composer.selectAll();
+    }       
+   
 //  ****************************************************************************
 }// end of this class

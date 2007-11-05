@@ -146,16 +146,16 @@ public class MeshPrepModel extends PrepModel {
 
 //  ****************************************************************************
 	
-	public ArrayList<MeshSection> getDegenerationsList() {
+	public ArrayList<MeshSection> getSectionsList() {
 		return (sections);
 	}
 
 	public ArrayList<String> getDegenerationLabels()
 	{
     	ArrayList<String> labelList = new ArrayList<String>();
-    	for (int i=0; i<this.getDegenerationsList().size(); i++)
+    	for (int i=0; i<this.getSectionsList().size(); i++)
     	{
-    		labelList.add(this.getDegenerationsList().get(i).getLabel());
+    		labelList.add(this.getSectionsList().get(i).getLabel());
     	}
     	
     	return labelList;
@@ -247,14 +247,14 @@ public class MeshPrepModel extends PrepModel {
 		ArrayList<String> nodekeys = new ArrayList<String>(10);
 		nodekeys.add("RESTRAINTS");
 		nodekeys.add("ANGLE");
-		nodekeys.add("PRE_STATE_VARIABLE");
+		nodekeys.add("PRE_STATE_VARIABLE"); // used to set PreDisplacements
 		nodekeys.add("PRE_DERIVED_STATE_VARIABLE");
 		nodekeys.add("PRE_SECOND_DERIVED_STATE_VARIABLE");
 		nodekeys.add("PRE_DUAL_VARIABLE");
 		nodekeys.add("DOF_LABELS");
-		nodekeys.add("COEFFICIENTS_A");
-		nodekeys.add("COEFFICIENTS_B");
-		nodekeys.add("COEFFICIENTS_C");
+		nodekeys.add("COEFFICIENTS_A"); // used to set Mass
+		nodekeys.add("COEFFICIENTS_B"); // used to set Constraints
+		nodekeys.add("COEFFICIENTS_C"); // used to set Springs
 		return nodekeys;
 	}
 	
