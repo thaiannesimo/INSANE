@@ -68,7 +68,7 @@ public class InsaneProperties {
 		aboutText += "Kelson Pothin Wolff" + "||";
 		aboutText += "Krishna Caldas" + "||";
 		aboutText += "Leibnitz Germânio" + "||";
-		aboutText += "Luciana Sampaio Câmara" + "||";
+		aboutText += "Luciana Sampaio Camara" + "||";
 		aboutText += "Marco Ant\u00F4nio Brugiolo" + "||";
 		aboutText += "Marcos Torres da Fonseca" + "||";
 		aboutText += "Rafaela Ferraz" + "||";
