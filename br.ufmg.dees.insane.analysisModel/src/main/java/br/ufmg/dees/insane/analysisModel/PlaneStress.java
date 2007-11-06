@@ -327,4 +327,19 @@ public class PlaneStress extends Plane implements Serializable{
 		return(b);
 	}
 
+	@Override
+	public IMatrix getNonLinearDualInternalVariablesMatrix(IVector a) {
+		IMatrix mat = new IMatrix(4,4);
+		mat.setZero();
+		mat.setElement(0,0,a.getElement(0));
+		mat.setElement(0,1,a.getElement(2));
+		mat.setElement(1,1,a.getElement(1));
+		mat.setElement(1,0,a.getElement(2));
+		mat.setElement(2,2,a.getElement(0));
+		mat.setElement(2,3,a.getElement(2));
+		mat.setElement(3,3,a.getElement(1));
+		mat.setElement(3,2,a.getElement(2));
+		return mat;
+	}
+
 }

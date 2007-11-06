@@ -437,4 +437,10 @@ public class TimoSpaceFrame implements AnalysisModel, Serializable {
 		return null;
 	}
 
+	@Override
+	public IMatrix getNonLinearDualInternalVariablesMatrix(IVector a) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+	
 }

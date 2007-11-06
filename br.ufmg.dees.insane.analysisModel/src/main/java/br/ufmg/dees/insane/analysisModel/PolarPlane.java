@@ -254,5 +254,10 @@ public abstract class PolarPlane implements AnalysisModel {
 		return null;
 	}
 	
+	@Override
+	public IMatrix getNonLinearDualInternalVariablesMatrix(IVector a) {
+		// TODO Auto-generated method stub
+		return null;
+	}
 
 }

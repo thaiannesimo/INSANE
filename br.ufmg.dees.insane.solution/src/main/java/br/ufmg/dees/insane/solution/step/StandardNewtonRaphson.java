@@ -226,7 +226,7 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 		}
 		this.loadFactorTotal = this.initialLoadFactor;
 		this.assembler.setXu(this.initialX);
-		this.f=assembler.getFp();
+		this.f = assembler.getFp();
 	}
 
 	@Override

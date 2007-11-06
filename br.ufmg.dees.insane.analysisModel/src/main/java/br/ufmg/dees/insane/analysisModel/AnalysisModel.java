@@ -34,9 +34,8 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /**
  * A class representing an analysis model.
- *
  * @author Flavio Fonseca, Marcelo Lucas, Roque Pitangueira, Luciana Camara, Marcos Fonseca, Jamile Fuina, Samuel Penna
- * @since September 2003, last modified October 2007
+ * @since September 2003, last modified November 2007
  */
 
 public interface AnalysisModel {
@@ -129,99 +128,106 @@ public interface AnalysisModel {
     public abstract IMatrix getGeometricOperator(IVector n1);
 
     /** 
-     * Return the number of internal variables according to this Analysis model type.
+     * Returns the number of internal variables according to this Analysis model type.
      */
     public abstract int getNumberOfInternalVariables();
 
     /** 
-     * Return the number of dual internal variables according to this Analysis model type.
+     * Returns the number of dual internal variables according to this Analysis model type.
      */
     public abstract int getNumberOfDualInternalVariables();
 
     /** 
-     * Return the non zero internal variables tensor that perform in one point. 
+     * Returns the non zero internal variables tensor that performs in one point. 
      * @param a The IVector containing internal variables tensor of the point.
      * @param b The Material that will be used to obtain material properties.
-     * @return internalVariablesTensor The IVector according this Analysis Model.
+     * @return The IVector according this Analysis Model.
      */
     public abstract IMatrix getInternalVariablesTensor(IVector a, IMatrix b);
 
     /** 
-     * Return the non zero internal dual variables tensor that perform in one point. 
+     * Returns the non zero internal dual variables tensor that performs in one point. 
      * @param a The IVector containing dual internal variables tensor of the point.
      * @param b The Material that will be used to obtain material properties.
-     * @return InternalDualVariablesTensorVector The IVector according this Analysis Model.
+     * @return The IVector according this Analysis Model.
      */
     public abstract IMatrix getDualInternalVariablesTensor(IVector a, IMatrix b);
-
+    
     /** 
-     * Return the String representing the non zero internal variables labels of this Analysis Model.
+     * Returns the dual internal variables matrix for a point used in non-linear analysis. 
+     * @param a The IVector containing dual internal variables in the point.
+     * @return The dual internal variables matrix for a point used in non-linear analysis.
+     */
+    public abstract IMatrix getNonLinearDualInternalVariablesMatrix(IVector a);
+    
+    /** 
+     * Returns the String representing the non zero internal variables labels of this Analysis Model.
      * @return The string containing the label of non zero internal labels direction of this Analysis Model.
      */
     public abstract String[] getInternalVariablesLabels();
 
     /** 
-     * Return the String representing the non zero internal dual variables labels of this Analysis Model.
+     * Returns the String representing the non zero internal dual variables labels of this Analysis Model.
      * @return The string containing the label of non zero internal dual variables labels of this Analysis Model.
      */
     public abstract String[] getDualInternalVariablesLabels();
 
     /** 
-     * Expand the vector containing internal variables to a vector(6). 
+     * Expands the vector containing internal variables to a vector(6). 
      * @param a The IVector containing internal variables of the point.
-     * @return Vector The IVector(6) according this Analysis Model.
+     * @return The IVector(6) according this Analysis Model.
      */
     public abstract IVector expandVector(IVector a);
 
     /** 
-     * Expand the tensor containing internal variables to a tensor(6x6). 
+     * Expands the tensor containing internal variables to a tensor(6x6). 
      * @param a The tensor containing internal variables of the point.
-     * @return Tensor The tensor(6x6) according this Analysis Model.
+     * @return The tensor(6x6) according this Analysis Model.
      */
     public abstract IMatrix expandTensor(IMatrix a);
 
     /** 
-     * Reduce the tensor(6x6) to the tensor containing internal variables. 
+     * Reduces the tensor(6x6) to the tensor containing internal variables. 
      * @param a The tensor(6x6) containing internal variables of the point.
-     * @return Tensor The tensor according this Analysis Model.
+     * @return The tensor according this Analysis Model.
      */
     public abstract IMatrix reducedTensor(IMatrix a);
 
     /** 
-     * Reduce the vector(6) to the vector containing internal variables. 
+     * Reduces the vector(6) to the vector containing internal variables. 
      * @param a The IVector(6) containing internal variables of the point.
-     * @return Vector The IVector according this Analysis Model.
+     * @return The IVector according this Analysis Model.
      */
     public abstract IVector reducedVector(IVector a);
 
     /** 
-     * Expand the vector containing internal variables to a tensor(3x3). 
+     * Expands the vector containing internal variables to a tensor(3x3). 
      * @param a The IVector containing internal variables of the point.
-     * @return Tensor The IMatrix(3x3) according this Analysis Model.
+     * @return The IMatrix(3x3) according this Analysis Model.
      */
     public abstract IMatrix toTensor(IVector a);
 
     /**
-     * Reduce the Tensor(3x3) to the vector containing internal variables. 
+     * Reduces the Tensor(3x3) to the vector containing internal variables. 
      * @param a The IMatrix(3x3) containing internal variables of the point.
-     * @return Vector The IVector according this Analysis Model.
+     * @return The IVector according this Analysis Model.
      */
     public abstract IVector toVector(IMatrix a);
 
     /** 
      * Returns the type of this Analysis Model.
-     * @return a The type of this Analysis Model.
+     * @return The type of this Analysis Model.
      */
     public abstract String getLabel();
 
     /** 
      * Returns the Dominion of this Analysis Model.
-     * @return a The Dominio of this Analysis Model.
+     * @return The Dominion of this Analysis Model.
      */
     public abstract int getDominion();
 
     /** 
-     * Return the integration factor according to analysis model type.
+     * Returns the integration factor according to analysis model type.
      * @param n The vector containing the shape functions.
      * @param cN The matrix containing the nodal coordinates in cartesian system.
      * @param gps The GeometricProperties of Degeneration.
@@ -230,7 +236,7 @@ public interface AnalysisModel {
     public abstract double getIntegrationFactor(IVector n, IMatrix cN, GeometricProperties gps);
 
     /** 
-     * Return the jacobian transformation according to analysis model type.
+     * Returns the jacobian transformation according to analysis model type.
      * @param dl The matrix containing local derivates of shape functions.
      * @param cN The matrix containing the nodal coordinates in cartesian system.
      * @return The jacobian transformation according to analysis model type.

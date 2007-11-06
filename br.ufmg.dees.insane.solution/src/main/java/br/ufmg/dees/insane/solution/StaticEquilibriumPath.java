@@ -55,7 +55,7 @@ public class StaticEquilibriumPath extends EquilibriumPath {
 
 		this.step.setProportionalLoad(this.getAssembler().setProportionalLoad());
 		this.step.setConstantLoad(this.getAssembler().setConstantLoad());
-
+		
 		do{
 			iterativeStrategy[cont].setStep(step);
 			step.setLabel(this.currentStep);

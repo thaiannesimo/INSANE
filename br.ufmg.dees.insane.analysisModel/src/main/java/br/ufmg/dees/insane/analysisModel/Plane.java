@@ -190,7 +190,7 @@ public abstract class Plane implements AnalysisModel {
 			b.setElement(0,(2*i),dG.getElement(0,i));
 			b.setElement(1,(2*i),dG.getElement(1,i));
 			b.setElement(2,(2*i)+1,dG.getElement(0,i));
-			b.setElement(2,((2*i)+1),dG.getElement(1,i));
+			b.setElement(3,((2*i)+1),dG.getElement(1,i));
 		}
 		return(b);
 	}

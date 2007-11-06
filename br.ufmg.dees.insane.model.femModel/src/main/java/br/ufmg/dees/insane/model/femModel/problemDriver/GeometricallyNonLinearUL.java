@@ -30,6 +30,7 @@ import java.util.ListIterator;
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femModel.element.Element;
+import br.ufmg.dees.insane.model.femModel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
@@ -116,7 +117,7 @@ public class GeometricallyNonLinearUL extends Parametric {
 			IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords, updatedCartesianNodalCoordsMatrix);
 			IMatrix matrixB = analysisModel.getNonLinearInternalVariableOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, updatedCartesianNodalCoordsMatrix);
 			matrixB = degeneration.nonLinearInternalVariableOperatorModifier(matrixB);
-			IMatrix matrixC = degeneration.mountC();
+			IMatrix matrixC = analysisModel.getNonLinearDualInternalVariablesMatrix(((ParametricElement)e).getDegenerationDualInternalVariables(degeneration));
 			IMatrix k1= new IMatrix(numberOfDegreesOfFreedom, matrixC.getNumCol());
 			k1.mulTransposeLeft(matrixB, matrixC);
 			stiffnessMatrix.mul(k1,matrixB);

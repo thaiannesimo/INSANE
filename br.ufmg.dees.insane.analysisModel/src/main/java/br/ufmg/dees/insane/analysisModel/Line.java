@@ -332,4 +332,10 @@ public abstract class Line implements Serializable, AnalysisModel {
 		return null;
 	}
 	
+	@Override
+	public IMatrix getNonLinearDualInternalVariablesMatrix(IVector a) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+	
 }

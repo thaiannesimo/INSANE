@@ -436,4 +436,10 @@ public class Axisymmetric extends Plane implements Serializable {
 		return null;
 	}
 
+	@Override
+	public IMatrix getNonLinearDualInternalVariablesMatrix(IVector a) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+	
 }
