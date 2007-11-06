@@ -74,88 +74,97 @@ public class ElementEquilibriumDialog {
 	}
 
 	private void execute() {
-		int count = 0;
+
 		dialog.removeAllTabs();
+
 		ListIterator<Vertex> it = ((LearnController)parent.getView().getController()).getPoints().listIterator();
+		ArrayList<Element> elmList = new ArrayList<Element>();
 		while (it.hasNext()){
 			Vertex point = it.next();
-			ArrayList<Element> elmList = ((LearnController)parent.getView().getController()).containsElements(point.getCoords());
-			ListIterator<Element> elmIt = elmList.listIterator();
-			while(elmIt.hasNext()){
-				Element elm = elmIt.next();
-				//Stiffness Matrix
-				IMatrix kMatrix = null;
-				try {
-					kMatrix = elm.getC(); 
-				} catch (Exception e) {
-					e.printStackTrace();
-				} 
-
-				ListIterator<ElementNode> nodsList = elm.getIncidence().listIterator();
-				int[] label = new int[kMatrix.getNumCol()];
-				int cont = 0;
-				while(nodsList.hasNext()){
-					Node node = nodsList.next();
-					IntPointValues equations = (IntPointValues) node.getNodeValues(Node.EQUATIONS);
-					for(int i = 0; i < equations.getSize(); i++){
-						label[cont] = equations.getIntPointValue(i);
-						cont++;
-					}
+			ArrayList<Element> containsElements = ((LearnController)parent.getView().getController()).containsElements(point.getCoords());
+			for (int i = 0; i < containsElements.size(); i++) {
+				if (!elmList.contains(containsElements.get(i))) {
+					elmList.add(containsElements.get(i));
 				}
-
-				DecimalField[][] kField = new DecimalField[kMatrix.getNumRow()][kMatrix.getNumCol()];
-				for(int i =0; i< kMatrix.getNumRow(); i++){
-					for(int j=0; j< kMatrix.getNumCol(); j++){
-						kField[i][j] = new DecimalField(kMatrix.getElement(i,j), 7, formatNumber());
-						kField[i][j].setToolTipText(bundle.getString("uiMsgEquation")+" ["+label[i]+"]["+label[j]+"] "+bundle.getString("uiMsgOfTheElement")+" "+bundle.getString("uiMsgElement")+" "+elm.getLabel()+" "+bundle.getString("uiMsgStiffnessMatrix"));
-						kField[i][j].setBorder(BorderFactory.createEmptyBorder());
-						kField[i][j].setHorizontalAlignment(SwingConstants.CENTER);
-						kField[i][j].setEditable(false);
-					}
-				}
-
-				//Forces Vector
-				IMatrix fVector = null;
-				try {
-					fVector = elm.getE().toMatrix();
-				} catch (MismatchedSizeException e) {
-					e.printStackTrace();
-				} catch (Exception e) {
-					e.printStackTrace();
-				}
-
-				DecimalField[][] feField = new DecimalField[fVector.getNumRow()][fVector.getNumCol()];
-				for(int i =0; i< fVector.getNumRow(); i++){
-					feField[i][0] = new DecimalField(fVector.getElement(i,0), 7, formatNumber());
-					feField[i][0].setToolTipText(bundle.getString("uiMsgEquation")+" ["+label[i]+"][1] "+bundle.getString("uiMsgOfTheElement")+" "+bundle.getString("uiMsgElement")+" "+elm.getLabel()+" "+bundle.getString("uiMsgForcesVector"));
-					feField[i][0].setBorder(BorderFactory.createEmptyBorder());
-					feField[i][0].setHorizontalAlignment(SwingConstants.CENTER);
-					feField[i][0].setEditable(false);
-				}
-
-				kMatrix.mul(displacementMatrix.get(count));
-
-				kMatrix.sub(fVector);
-
-				DecimalField[][] pField = new DecimalField[kMatrix.getNumRow()][kMatrix.getNumCol()];
-				for(int i =0; i< kMatrix.getNumRow(); i++){
-					pField[i][0] = new DecimalField(kMatrix.getElement(i,0), 7, formatNumber());
-					pField[i][0].setToolTipText(bundle.getString("uiMsgEquation")+" ["+label[i]+"][1] "+bundle.getString("uiMsgOfTheElement")+" "+bundle.getString("uiMsgElement")+" "+elm.getLabel()+" "+bundle.getString("uiMsgForcesVector"));
-					pField[i][0].setBorder(BorderFactory.createEmptyBorder());
-					pField[i][0].setHorizontalAlignment(SwingConstants.CENTER);
-					pField[i][0].setEditable(false);
-				}
-
-				MatrixPanel dlgK = new MatrixPanel(kField);
-				MatrixPanel dlgF = new MatrixPanel(feField);
-				MatrixPanel dlgD = new MatrixPanel(displacementField.get(count));
-				MatrixPanel dlgP = new MatrixPanel(pField);
-
-				HypothesisPanel f = new HypothesisPanel(dlgP, "p", "=", dlgK, "k", "*", dlgD, "d", "-", dlgF, "fe");
-				dialog.addTab(bundle.getString("uiMsgElement")+" "+elm.getLabel(), f);
-				
-				count++;
 			}
+		}
+
+		int count = 0;
+		ListIterator<Element> elmIt = elmList.listIterator();
+		while(elmIt.hasNext()){
+			Element elm = elmIt.next();
+			//Stiffness Matrix
+			IMatrix kMatrix = null;
+			try {
+				kMatrix = elm.getC(); 
+			} catch (Exception e) {
+				e.printStackTrace();
+			} 
+
+			ListIterator<ElementNode> nodsList = elm.getIncidence().listIterator();
+			int[] label = new int[kMatrix.getNumCol()];
+			int cont = 0;
+			while(nodsList.hasNext()){
+				Node node = nodsList.next();
+				IntPointValues equations = (IntPointValues) node.getNodeValues(Node.EQUATIONS);
+				for(int i = 0; i < equations.getSize(); i++){
+					label[cont] = equations.getIntPointValue(i);
+					cont++;
+				}
+			}
+
+			DecimalField[][] kField = new DecimalField[kMatrix.getNumRow()][kMatrix.getNumCol()];
+			for(int i =0; i< kMatrix.getNumRow(); i++){
+				for(int j=0; j< kMatrix.getNumCol(); j++){
+					kField[i][j] = new DecimalField(kMatrix.getElement(i,j), 7, formatNumber());
+					kField[i][j].setToolTipText(bundle.getString("uiMsgEquation")+" ["+label[i]+"]["+label[j]+"] "+bundle.getString("uiMsgOfTheElement")+" "+bundle.getString("uiMsgElement")+" "+elm.getLabel()+" "+bundle.getString("uiMsgStiffnessMatrix"));
+					kField[i][j].setBorder(BorderFactory.createEmptyBorder());
+					kField[i][j].setHorizontalAlignment(SwingConstants.CENTER);
+					kField[i][j].setEditable(false);
+				}
+			}
+
+			//Forces Vector
+			IMatrix fVector = null;
+			try {
+				fVector = elm.getE().toMatrix();
+			} catch (MismatchedSizeException e) {
+				e.printStackTrace();
+			} catch (Exception e) {
+				e.printStackTrace();
+			}
+
+			DecimalField[][] feField = new DecimalField[fVector.getNumRow()][fVector.getNumCol()];
+			for(int i =0; i< fVector.getNumRow(); i++){
+				feField[i][0] = new DecimalField(fVector.getElement(i,0), 7, formatNumber());
+				feField[i][0].setToolTipText(bundle.getString("uiMsgEquation")+" ["+label[i]+"][1] "+bundle.getString("uiMsgOfTheElement")+" "+bundle.getString("uiMsgElement")+" "+elm.getLabel()+" "+bundle.getString("uiMsgForcesVector"));
+				feField[i][0].setBorder(BorderFactory.createEmptyBorder());
+				feField[i][0].setHorizontalAlignment(SwingConstants.CENTER);
+				feField[i][0].setEditable(false);
+			}
+
+			kMatrix.mul(displacementMatrix.get(count));
+
+			kMatrix.sub(fVector);
+
+			DecimalField[][] pField = new DecimalField[kMatrix.getNumRow()][kMatrix.getNumCol()];
+			for(int i =0; i< kMatrix.getNumRow(); i++){
+				pField[i][0] = new DecimalField(kMatrix.getElement(i,0), 7, formatNumber());
+				pField[i][0].setToolTipText(bundle.getString("uiMsgEquation")+" ["+label[i]+"][1] "+bundle.getString("uiMsgOfTheElement")+" "+bundle.getString("uiMsgElement")+" "+elm.getLabel()+" "+bundle.getString("uiMsgForcesVector"));
+				pField[i][0].setBorder(BorderFactory.createEmptyBorder());
+				pField[i][0].setHorizontalAlignment(SwingConstants.CENTER);
+				pField[i][0].setEditable(false);
+			}
+
+			MatrixPanel dlgK = new MatrixPanel(kField);
+			MatrixPanel dlgF = new MatrixPanel(feField);
+			MatrixPanel dlgD = new MatrixPanel(displacementField.get(count));
+			MatrixPanel dlgP = new MatrixPanel(pField);
+
+			HypothesisPanel f = new HypothesisPanel(dlgP, "p", "=", dlgK, "k", "*", dlgD, "d", "-", dlgF, "fe");
+			dialog.addTab(bundle.getString("uiMsgElement")+" "+elm.getLabel(), f);
+
+			count++;
 		}
 	}
 
