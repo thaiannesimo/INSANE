@@ -25,6 +25,8 @@
  */
 package br.ufmg.dees.insane.model.prep.mesh.section;
 
+import java.io.Serializable;
+
 import br.ufmg.dees.insane.model.prep.mesh.material.MeshMaterial;
 
 /**
@@ -33,7 +35,7 @@ import br.ufmg.dees.insane.model.prep.mesh.material.MeshMaterial;
  * @since 30/10/2006
  */
 
-public class MeshSection implements java.io.Serializable{
+public class MeshSection implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 	

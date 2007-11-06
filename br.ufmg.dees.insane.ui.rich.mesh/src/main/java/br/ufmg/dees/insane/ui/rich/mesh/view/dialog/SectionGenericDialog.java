@@ -346,9 +346,6 @@ public class SectionGenericDialog extends JDialog implements ActionListener {
     			MeshMaterial mat = meshModel.getMaterialsList().get(this.cmb_Material.getSelectedIndex());
     			newSection.setMaterial(mat);
 
-    			if (this.currentSection == null) 
-    			{ meshModel.getSectionsList().add(newSection); }
-
     			this.setVisible(false);
     			this.option_Button = OK_OPTION;
     		} 
@@ -381,6 +378,7 @@ public class SectionGenericDialog extends JDialog implements ActionListener {
 		{ 
     		newSection = new MeshSection();
 			newSection.setType(bundle.getString("dlgCrossSec_msg10")); // Generic
+			meshModel.getSectionsList().add(newSection);
         	txtf_Name.setText(bundle.getString("dlgCrossSec_msg5") + (listNames.size() + 1));
         	txtf_Area.setText(nf.format(1.0));
         	txtf_Ix.setText(nf.format(1.0));

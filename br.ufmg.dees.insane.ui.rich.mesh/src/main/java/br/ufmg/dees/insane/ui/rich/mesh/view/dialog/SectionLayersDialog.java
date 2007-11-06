@@ -1,6 +1,7 @@
 package br.ufmg.dees.insane.ui.rich.mesh.view.dialog;
 
 import java.awt.BorderLayout;
+import java.awt.Color;
 import java.awt.Component;
 import java.awt.Container;
 import java.awt.Dimension;
@@ -276,7 +277,7 @@ public class SectionLayersDialog extends JDialog implements ActionListener {
     private void applyChanges()
     {
     	this.closeTableEditors();
-        	
+    	
 		newSection.setLabel(txtf_Name.getText());
 
 		try 
@@ -285,17 +286,9 @@ public class SectionLayersDialog extends JDialog implements ActionListener {
 	        {
         		double h = Double.parseDouble((String)table.getModel().getValueAt(i, 1));
         		MeshMaterial mat = meshModel.getMaterial(((String)table.getModel().getValueAt(i, 2)));
-
-        		if (this.currentSection == null) 
-        		{ 
-            		newSection.getH_layers().add(h);
-            		newSection.getLayerMaterial().add(mat); 
-        		}
-        		else
-        		{
-        			newSection.getH_layers().set(i, h);
-        			newSection.getLayerMaterial().set(i, mat);
-        		}
+        		
+    			newSection.getH_layers().set(i, h);
+    			newSection.getLayerMaterial().set(i, mat);
 	        }
 	        
 	        double hTotal = 0;
@@ -372,6 +365,7 @@ public class SectionLayersDialog extends JDialog implements ActionListener {
 		{ 
     		newSection = new MeshLayersSection();
     		newSection.setType(bundle.getString("dlgCrossSec_msg14")); // Layers
+    		meshModel.getSectionsList().add(newSection);
         	txtf_Name.setText(bundle.getString("dlgCrossSec_msg5") + (listNames.size() + 1));
 		}
     	else
@@ -386,7 +380,7 @@ public class SectionLayersDialog extends JDialog implements ActionListener {
 		  		cells[i][0] = i + 1;
 		  		cells[i][1] = ""+currentSection.getH_layers().get(i);
 		  		cells[i][2] = ""+currentSection.getLayerMaterial().get(i).getLabel();
-	    	}
+	    	}	    	
 	  		tabModel = new DTableModel(nL, 3);
 	  		tabModel.setDataVector(cells, columnName);
 	  		table.setModel(tabModel);
@@ -410,9 +404,14 @@ public class SectionLayersDialog extends JDialog implements ActionListener {
     /** The actionPerformed method. */
     public void actionPerformed(ActionEvent e) {
 
-    	if (e.getSource() == btn_Ok)              { this.applyChanges(); }
-        else if (e.getSource() == btn_Add)        { this.addLayer(); }
-        else if (e.getSource() == btn_Remove)     { this.removeLayer(); }
+    	if (e.getSource() == btn_Ok)              
+    	{ this.applyChanges(); }
+        else if (e.getSource() == btn_Add)        
+        	{ this.addLayer(); }
+    	
+        else if (e.getSource() == btn_Remove)     
+        	{ this.removeLayer(); }
+    	
         else if (e.getSource() == btn_Example)
         {
 	    	String titulo = bundle.getString("dlgSecLayers_msg2");
@@ -454,7 +453,10 @@ public class SectionLayersDialog extends JDialog implements ActionListener {
         table.getColumnModel().getColumn(2).setPreferredWidth(220);	
         
         TableColumnModel columnModel = table.getColumnModel();
-        columnModel.getColumn(1).setCellEditor(new DefaultCellEditor(new JTextField("")));
+        
+  		JTextField txtf = new JTextField("");
+    	txtf.setBackground(new Color(255,255,204));
+        columnModel.getColumn(1).setCellEditor(new DefaultCellEditor(txtf));
         columnModel.getColumn(2).setCellEditor(new DefaultCellEditor(this.cmb_Material));
     }
     

@@ -70,7 +70,7 @@ public class MeshSettingsDialog extends JDialog implements ActionListener {
     	this.state = (PrepViewState)this.intFrame.getView().getViewState();
     	initialize();
     	this.setTitle(bundle.getString("dlgVEF_msg0"));
-        int w = 510;
+        int w = 540;
         int h = 250;
         this.setSize(w, h);
         this.setPreferredSize(new Dimension(w, h));
@@ -109,7 +109,7 @@ public class MeshSettingsDialog extends JDialog implements ActionListener {
     	// CheckBox
     	chkVertexId = new JCheckBox();
     	chkVertexId.setSelected(state.getVertexVisualizable().isLabelOn());
-    	chkVertexId.setPreferredSize(new Dimension(80, 20));
+    	chkVertexId.setPreferredSize(new Dimension(85, 20));
     	chkVertexId.setText(bundle.getString("dlgVEF_msg4"));
     	
     	chkCoords = new JCheckBox();
@@ -119,12 +119,12 @@ public class MeshSettingsDialog extends JDialog implements ActionListener {
     	
     	chkEdgeId = new JCheckBox();
     	chkEdgeId.setSelected(state.getEdgeVisualizable().isLabelOn());
-    	chkEdgeId.setPreferredSize(new Dimension(80, 20));
+    	chkEdgeId.setPreferredSize(new Dimension(85, 20));
     	chkEdgeId.setText(bundle.getString("dlgVEF_msg4"));
     	
     	chkFaceId = new JCheckBox();
     	chkFaceId.setSelected(state.getFaceVisualizable().isLabelOn());
-    	chkFaceId.setPreferredSize(new Dimension(80, 20));
+    	chkFaceId.setPreferredSize(new Dimension(85, 20));
     	chkFaceId.setText(bundle.getString("dlgVEF_msg4"));
     	
     	chkVertexSel = new JCheckBox();
@@ -209,7 +209,7 @@ public class MeshSettingsDialog extends JDialog implements ActionListener {
         
         //----------------------------------------------------------------------
         // Labels 
-        int lblW = 70;
+        int lblW = 80;
         int lblH = 20;
 
 		lblFontV = new JLabel();

@@ -81,7 +81,7 @@ public class SectionRetangularDialog extends JDialog implements ActionListener {
     	this.meshModel = meshModel;
     	this.listNames = meshModel.getDegenerationLabels();
     	this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
-    	this.w = 485;
+    	this.w = 520;
     	init();
     	this.setTitle(bundle.getString("dlgCrossSec_msg11"));
     	this.setDimensionComponent(this, new Dimension(w,370)); 
@@ -186,7 +186,7 @@ public class SectionRetangularDialog extends JDialog implements ActionListener {
     private JPanel getColumn2Panel()
     {
         JPanel column2Panel = new JPanel();
-	    this.setDimensionComponent(column2Panel, new Dimension(300,300));
+	    this.setDimensionComponent(column2Panel, new Dimension(325,300));
 	    column2Panel.setLayout(new BoxLayout(column2Panel, BoxLayout.Y_AXIS));
 	    
 	    column2Panel.add(getNamePanel());
@@ -200,8 +200,8 @@ public class SectionRetangularDialog extends JDialog implements ActionListener {
     /** Initializes the components of the dialog. */
     public JPanel getNamePanel()
     {   
-        Dimension dimPanel 		= new Dimension(300,55);
-        Dimension dimTxtf 	    = new Dimension(280,25);
+        Dimension dimPanel 		= new Dimension(325,55);
+        Dimension dimTxtf 	    = new Dimension(305,25);
         
         JPanel namePanel = new JPanel();
         namePanel.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
@@ -223,7 +223,7 @@ public class SectionRetangularDialog extends JDialog implements ActionListener {
     	Dimension dimPanel      = new Dimension(w, 245);
     	Dimension dimPanelLine  = new Dimension(w-20, 25);
     	Dimension dimLbl        = new Dimension(200, 20);
-    	Dimension dimTxtf       = new Dimension(80, 20);
+    	Dimension dimTxtf       = new Dimension(105, 20);
     	
     	JPanel sectionPanel = new JPanel();
     	sectionPanel.setLayout(new BoxLayout(sectionPanel, BoxLayout.Y_AXIS));
@@ -318,7 +318,7 @@ public class SectionRetangularDialog extends JDialog implements ActionListener {
         panelL7.add(txtf_FormFactorZ);
         
         JPanel panelL8 = new JPanel();
-	    this.setDimensionComponent(panelL8, new Dimension(280, 65));
+	    this.setDimensionComponent(panelL8, new Dimension(305, 65));
         panelL8.setLayout(new FlowLayout(FlowLayout.LEFT, 0, 10));
         panelL8.add(this.initMaterialPanel());  
     	
@@ -370,7 +370,7 @@ public class SectionRetangularDialog extends JDialog implements ActionListener {
     	materialPanel = new JPanel();
     	materialPanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgMaterial_msg0")));
     	materialPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 0 , 0));
-  		this.setDimensionComponent(materialPanel, new Dimension(275,55));
+  		this.setDimensionComponent(materialPanel, new Dimension(300,55));
   		
   		cmb_Material = new JComboBox();
 
@@ -386,7 +386,7 @@ public class SectionRetangularDialog extends JDialog implements ActionListener {
   			cmb_Material.addItem(bundle.getString("dlgMaterial_msg12"));
   		}
   		
-		cmb_Material.setPreferredSize(new Dimension(255,25));
+		cmb_Material.setPreferredSize(new Dimension(280,25));
   		cmb_Material.setSelectedIndex(0);
   		materialPanel.add(cmb_Material);
   		
@@ -425,9 +425,6 @@ public class SectionRetangularDialog extends JDialog implements ActionListener {
     			
     			MeshMaterial mat = meshModel.getMaterialsList().get(this.cmb_Material.getSelectedIndex());
     			newSection.setMaterial(mat);
-
-    			if (this.currentSection == null) 
-    			{ meshModel.getSectionsList().add(newSection); }
 
     			this.setVisible(false);
     			this.option_Button = OK_OPTION;
@@ -471,6 +468,7 @@ public class SectionRetangularDialog extends JDialog implements ActionListener {
 		{ 
     		newSection = new MeshRetangularSection();
 			newSection.setType(bundle.getString("dlgCrossSec_msg11")); // Retangular
+			meshModel.getSectionsList().add(newSection);
         	txtf_Name.setText(bundle.getString("dlgCrossSec_msg5") + (listNames.size() + 1));
         	txtf_b.setText(nf.format(1.0));
         	txtf_h.setText(nf.format(1.0));

@@ -250,9 +250,6 @@ public class SectionThicknessDialog extends JDialog implements ActionListener {
     			MeshMaterial mat = meshModel.getMaterialsList().get(this.cmb_Material.getSelectedIndex());
     			newSection.setMaterial(mat);
 
-    			if (this.currentSection == null) 
-    			{ meshModel.getSectionsList().add(newSection); }
-
     			this.setVisible(false);
     			this.option_Button = OK_OPTION;
     		} 
@@ -285,6 +282,7 @@ public class SectionThicknessDialog extends JDialog implements ActionListener {
 		{ 
     		newSection = new MeshThicknessSection();
 			newSection.setType(bundle.getString("dlgCrossSec_msg13")); // Thickness
+			meshModel.getSectionsList().add(newSection);
         	txtf_Name.setText(bundle.getString("dlgCrossSec_msg5") + (listNames.size() + 1));
         	txtf_t.setText(nf.format(0.0));
 		}
