@@ -408,7 +408,7 @@
 					<td><b><xsl:value-of select="@label" /></b></td>
 					<xsl:call-template name="StrSplitTd">
 						<xsl:with-param name="str">
-								<xsl:value-of select="concat(Coord,' ')" />
+								<xsl:value-of select="concat(normalize-space(Coord),' ')" />
 							</xsl:with-param>
 					</xsl:call-template>	
 				</tr>
@@ -430,8 +430,7 @@
 								</td>
 								<xsl:call-template name="StrSplitTd">
 									<xsl:with-param name="str">
-										<xsl:value-of
-											select="concat($DOFLabels,' ')" />
+									<xsl:value-of select="concat(normalize-space($DOFLabels),' ')" />
 									</xsl:with-param>
 								</xsl:call-template>
 							</tr>
@@ -442,7 +441,7 @@
 									<td><b><xsl:value-of select="@label" /></b></td>
 									<xsl:call-template name="StrSplitTd">
 										<xsl:with-param name="str">
-												<xsl:value-of select="concat(NodeValues/Restraints,' ')" />
+										<xsl:value-of select="concat(normalize-space(NodeValues/Restraints),' ')" />
 											</xsl:with-param>
 									</xsl:call-template>	
 								</tr>
@@ -462,8 +461,7 @@
 								</td>
 								<xsl:call-template name="StrSplitTd">
 									<xsl:with-param name="str">
-										<xsl:value-of
-											select="concat($DOFLabels,' ')" />
+									<xsl:value-of select="concat(normalize-space($DOFLabels),' ')" />
 									</xsl:with-param>
 								</xsl:call-template>
 							</tr>
@@ -474,7 +472,7 @@
 									<td><b><xsl:value-of select="@label" /></b></td>
 									<xsl:call-template name="StrSplitTd">
 										<xsl:with-param name="str">
-												<xsl:value-of select="concat(NodeValues/PreDisplacements,' ')" />
+										<xsl:value-of select="concat(normalize-space(NodeValues/PreDisplacements),' ')" />												
 											</xsl:with-param>
 									</xsl:call-template>	
 								</tr>
@@ -493,9 +491,8 @@
 									<b>Node</b>
 								</td>
 								<xsl:call-template name="StrSplitTd">
-									<xsl:with-param name="str">
-										<xsl:value-of
-											select="concat($DOFLabels,' ')" />
+									<xsl:with-param name="str">									
+										<xsl:value-of select="concat(normalize-space($DOFLabels),' ')" />		
 									</xsl:with-param>
 								</xsl:call-template>
 							</tr>
@@ -506,7 +503,7 @@
 									<td><b><xsl:value-of select="@label" /></b></td>
 									<xsl:call-template name="StrSplitTd">
 										<xsl:with-param name="str">
-												<xsl:value-of select="concat(NodeValues/Coeficients,' ')" />
+										<xsl:value-of select="concat(normalize-space(NodeValues/Coeficients),' ')" />		
 											</xsl:with-param>
 									</xsl:call-template>	
 								</tr>
@@ -633,7 +630,7 @@
 								<td><b>Node</b></td> 
 								<xsl:call-template name="StrSplitTdTitles">
 									<xsl:with-param name="str">
-											<xsl:value-of select="concat($DOFLabels,' ')" />
+									<xsl:value-of select="concat(normalize-space($DOFLabels),' ')" />
 										</xsl:with-param>
 								</xsl:call-template>	
 							</tr>
@@ -642,8 +639,8 @@
 							<tr>
 									<td><xsl:value-of select="@node" /></td>
 									<xsl:call-template name="StrSplitTd">
-									<xsl:with-param name="str">
-											<xsl:value-of select="concat(.,' ')" />
+									<xsl:with-param name="str">									
+									<xsl:value-of select="concat(normalize-space(.),' ')" />
 										</xsl:with-param>
 								</xsl:call-template>	
 								</tr>
@@ -700,8 +697,7 @@
 								</td>
 								<xsl:call-template name="StrSplitTd">
 									<xsl:with-param name="str">
-										<xsl:value-of
-											select="concat($DOFLabels,' ')" />
+									<xsl:value-of select="concat(normalize-space($DOFLabels),' ')" />
 									</xsl:with-param>
 								</xsl:call-template>
 							</tr>
@@ -711,7 +707,7 @@
 								<td><b><xsl:value-of select="@label" /></b></td>
 								<xsl:call-template name="StrSplitTd">
 									<xsl:with-param name="str">
-											<xsl:value-of select="concat(NodeValues/Displacements,' ')" />
+									<xsl:value-of select="concat(normalize-space(NodeValues/Displacements),' ')" />
 										</xsl:with-param>
 								</xsl:call-template>	
 							</tr>
@@ -730,8 +726,7 @@
 								</td>
 								<xsl:call-template name="StrSplitTd">
 									<xsl:with-param name="str">
-										<xsl:value-of
-											select="concat($DOFLabels,' ')" />
+									<xsl:value-of select="concat(normalize-space($DOFLabels),' ')" />
 									</xsl:with-param>
 								</xsl:call-template>
 							</tr>
@@ -741,7 +736,7 @@
 								<td><b><xsl:value-of select="@label" /></b></td>
 								<xsl:call-template name="StrSplitTd">
 									<xsl:with-param name="str">
-											<xsl:value-of select="concat(NodeValues/Reactions,' ')" />
+									<xsl:value-of select="concat(normalize-space(NodeValues/Reactions),' ')" />
 										</xsl:with-param>
 								</xsl:call-template>	
 							</tr>
@@ -771,8 +766,7 @@
 									<td><xsl:value-of select="@label" /></td>
 									<xsl:call-template name="StrSplitTd">
 										<xsl:with-param name="str">
-											<xsl:value-of
-												select="IPCoord" />
+									<xsl:value-of select="concat(normalize-space(IPCoord),' ')" />
 										</xsl:with-param>
 									</xsl:call-template>
 							</tr>
@@ -788,8 +782,7 @@
 									<td><b>Degeneration</b></td> 
 									<xsl:call-template name="StrSplitTd">
 										<xsl:with-param name="str">
-											<xsl:value-of
-												select="concat(IntVarLabels,' ')" />
+									<xsl:value-of select="concat(normalize-space(IntVarLabels),' ')" />
 										</xsl:with-param>
 									</xsl:call-template>
 								</tr>
@@ -799,7 +792,7 @@
 										<td><xsl:value-of select="@label" /></td>
 										<xsl:call-template name="StrSplitTd">
 											<xsl:with-param name="str">
-												<xsl:value-of select="GeneralizedStrains" />
+												<xsl:value-of select="concat(normalize-space(GeneralizedStrains),' ')" />
 											</xsl:with-param>
 										</xsl:call-template>
 								</tr>
@@ -818,8 +811,7 @@
 									<td><b>Degeneration</b></td> 
 									<xsl:call-template name="StrSplitTd">
 										<xsl:with-param name="str">
-											<xsl:value-of
-												select="concat(DualIntVarLabels,' ')" />
+												<xsl:value-of select="concat(normalize-space(DualIntVarLabels),' ')" />
 										</xsl:with-param>
 									</xsl:call-template>
 								</tr>
@@ -829,7 +821,7 @@
 										<td><xsl:value-of select="@label" /></td>
 										<xsl:call-template name="StrSplitTd">
 											<xsl:with-param name="str">
-												<xsl:value-of select="GeneralizedStresses" />
+												<xsl:value-of select="concat(normalize-space(GeneralizedStresses),' ')" />
 											</xsl:with-param>
 										</xsl:call-template>
 								</tr>
@@ -892,7 +884,7 @@
 										<td><xsl:value-of select="@label" /></td>
 										<xsl:call-template name="StrSplitTd">
 											<xsl:with-param name="str">
-												<xsl:value-of select="Stresses" />
+												<xsl:value-of select="concat(normalize-space(Stresses),' ')" />
 											</xsl:with-param>
 										</xsl:call-template>
 								</tr>
