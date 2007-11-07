@@ -56,6 +56,7 @@ public class LearnController extends Controller{
 	
 	private Assembler assembler;
 	private ArrayList<Vertex> points = new ArrayList<Vertex>();
+	private ArrayList<Element> elementsSelection = new ArrayList<Element>();
 	
 	public LearnController(){
 	
@@ -197,17 +198,6 @@ public class LearnController extends Controller{
 		return nodesSelection;
 	}
 	
-	public ArrayList<Element> getElementsSelection() {
-		ArrayList<Element> elementsSelection = new ArrayList<Element>();
-		for(int count = 0; count < selections.size(); count++) 
-		{
-			if (selections.get(count) instanceof Element){
-				elementsSelection.add((Element) selections.get(count));
-			}
-		}
-		return elementsSelection;
-	}
-	
 	public ArrayList<Degeneration> getGaussSelection() {
 		ArrayList<Degeneration> gaussSelection = new ArrayList<Degeneration>();
 		for(int count = 0; count < selections.size(); count++) 
@@ -269,4 +259,9 @@ public class LearnController extends Controller{
 	public void addPoint(Vertex point) {
 		points.add(point);
 	}
+	
+	public ArrayList<Element> getElementsSelection() {
+		return elementsSelection;
+	}
+		
 }//End of this class

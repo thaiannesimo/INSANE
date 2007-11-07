@@ -58,6 +58,7 @@ public class SetShowSelectedEquationsCommand implements Command{
 	/** Execute method. */
     public void execute() {
     	parent.getView().getViewState().getVertexVisualizable().setSelectable(true);
+    	parent.getView().getViewState().getFaceVisualizable().setSelectable(true);
     	
     	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
     	

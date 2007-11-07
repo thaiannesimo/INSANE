@@ -172,7 +172,7 @@ public class FemAssembler implements Assembler, Serializable {
 		IMatrix Cup = this.getCup();
 		row = 0;
 		for(int i = 0; i<Cup.getNumRow(); i++){
-			col = Cuu.getNumCol()-1;
+			col = Cuu.getNumCol();
 			for(int j = 0; j<Cup.getNumCol(); j++){
 				k.setElement(row, col, Cup.getElement(i, j));
 				col++;
@@ -181,9 +181,9 @@ public class FemAssembler implements Assembler, Serializable {
 		}
 
 		IMatrix Cpu = this.getCpu();
+		row = Cuu.getNumRow();
 		for(int i = 0; i<Cpu.getNumRow(); i++){
 			col = 0;
-			row = Cuu.getNumRow()-1;
 			for(int j = 0; j<Cpu.getNumCol(); j++){
 				k.setElement(row, col, Cpu.getElement(i, j));
 				col++;
@@ -192,9 +192,9 @@ public class FemAssembler implements Assembler, Serializable {
 		}
 
 		IMatrix Cpp = this.getCpp();
+		row = Cuu.getNumRow();
 		for(int i = 0; i<Cpp.getNumRow(); i++){
-			row = Cuu.getNumRow()-1;
-			col = Cuu.getNumCol()-1;
+			col = Cuu.getNumCol();
 			for(int j = 0; j<Cpp.getNumCol(); j++){
 				k.setElement(row, col, Cpp.getElement(i, j));
 				col++;
