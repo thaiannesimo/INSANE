@@ -104,6 +104,26 @@ public abstract class ParametricElement extends Element {
 		return dg.mountDualInternalVariableVector(this.getPointInternalVariables(dg));
 	}
 
+	/** 
+	 * Returns the Cacuhy Dual Internal Variables in a degeneration.
+	 * @param dg The degeneration.
+	 * @return The IVector containing the Cauchy Dual Internal Variables in a material point
+	 * @throws Exception 
+	 */
+	public IVector getDegenerationCauchyDualInternalVariables(Degeneration dg) throws Exception {
+		return dg.mountDualInternalVariableVector(this.getPointAlmansiInternalVariables(dg));
+	}
+	
+	/** 
+	 * Returns the Second Piola-Kirchhoff Dual Internal Variables in a degeneration.
+	 * @param dg The degeneration.
+	 * @return The IVector containing the Second Piola-Kirchhoff Dual Internal Variables in a material point
+	 * @throws Exception 
+	 */
+	public IVector getDegenerationPiolaDualInternalVariables(Degeneration dg) throws Exception {
+		return dg.mountDualInternalVariableVector(this.getPointGreenInternalVariables(dg));
+	}
+	
 	@Override
 	public IVector getMPInternalVariables(Degeneration dg, String mplabel) {
 		return dg.getMPInternalVariables(mplabel,this.getDegenerationInternalVariables(dg));
@@ -189,11 +209,13 @@ public abstract class ParametricElement extends Element {
 		}
 	}
 
+	@Override
 	public IPoint3d toLocal(IPoint3d p){
 		//TODO
 		return p;
 	}
 
+	@Override
 	public IPoint3d toGlobal(IPoint3d p){
 		//TODO
 		return p;

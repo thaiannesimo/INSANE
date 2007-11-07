@@ -541,8 +541,8 @@ public abstract class Element implements java.io.Serializable {
 
 	/** 
 	 * Return the Internal Variables in a provided point.
-	 * @param a The array containing the three coordinates of point.
-	 * @return The IVector containing the InternalVariables in a provided point
+	 * @param dg The Degeneration located in the point.
+	 * @return The IVector containing the Internal Variables in a provided point
 	 */
 	public IVector getPointInternalVariables(Degeneration dg) {
 		double[] a = dg.getRepresentation().getNaturalcoords().toDouble();
@@ -553,6 +553,52 @@ public abstract class Element implements java.io.Serializable {
 		return (matrixB.mul(T.mul(displ)));
 	}
 
+	/** 
+	 * Return the Almansi Internal Variables in a provided point.
+	 * @param dg The Degeneration located in the point.
+	 * @return The IVector containing the Almansi Internal Variables in a provided point
+	 */
+	public IVector getPointAlmansiInternalVariables(Degeneration dg) {
+		double[] a = dg.getRepresentation().getNaturalcoords().toDouble();
+		IVector displ = new IVector(this.getStateVariables());
+		IMatrix T = analysisModel.getTransformationMatrix(shape.getDerivedShapeFunction(a,this.getUpdatedCartesianNodalCoordsMatrix()),this.getUpdatedCartesianNodalCoordsMatrix());
+		IMatrix matrixB = analysisModel.getInternalVariableOperator(shape.getDerivedShapeFunction(a,this.getUpdatedCartesianNodalCoordsMatrix()), shape.getSecondDerivedShapeFunction(a,this.getUpdatedCartesianNodalCoordsMatrix()), shape.getShapeFunction(a,this.getUpdatedCartesianNodalCoordsMatrix()), this.getUpdatedCartesianNodalCoordsMatrix());
+		matrixB = dg.internalVariableOperatorModifier(matrixB);
+		IMatrix matrixB1 = analysisModel.getInternalVariableOperator(shape.getDerivedShapeFunction(a,this.getUpdatedCartesianNodalCoordsMatrix()), shape.getSecondDerivedShapeFunction(a,this.getUpdatedCartesianNodalCoordsMatrix()), shape.getShapeFunction(a,this.getUpdatedCartesianNodalCoordsMatrix()), this.getUpdatedCartesianNodalCoordsMatrix(), this.getCartesianNodalDisplacementsMatrix());
+		matrixB1 = dg.internalVariableOperatorModifier(matrixB1);
+		IVector d = T.mul(displ);
+		IVector linearIntVar = new IVector(matrixB.getNumRow());
+		linearIntVar = matrixB.mul(d);
+		IVector nonLinearIntVar = new IVector(matrixB.getNumRow());
+		nonLinearIntVar = matrixB1.mul(d);
+		nonLinearIntVar.scale(-0.5);
+		linearIntVar.add(nonLinearIntVar);
+		return linearIntVar;
+	}
+	
+	/** 
+	 * Return the Green Internal Variables in a provided point.
+	 * @param dg The Degeneration located in the point.
+	 * @return The IVector containing the Gree Internal Variables in a provided point
+	 */
+	public IVector getPointGreenInternalVariables(Degeneration dg) {
+		double[] a = dg.getRepresentation().getNaturalcoords().toDouble();
+		IVector displ = new IVector(this.getStateVariables());
+		IMatrix T = analysisModel.getTransformationMatrix(shape.getDerivedShapeFunction(a,this.getCartesianNodalCoordsMatrix()),this.getCartesianNodalCoordsMatrix());
+		IMatrix matrixB = analysisModel.getInternalVariableOperator(shape.getDerivedShapeFunction(a,this.getCartesianNodalCoordsMatrix()), shape.getSecondDerivedShapeFunction(a,this.getCartesianNodalCoordsMatrix()), shape.getShapeFunction(a,this.getCartesianNodalCoordsMatrix()), this.getCartesianNodalCoordsMatrix());
+		matrixB = dg.internalVariableOperatorModifier(matrixB);
+		IMatrix matrixB1 = analysisModel.getInternalVariableOperator(shape.getDerivedShapeFunction(a,this.getCartesianNodalCoordsMatrix()), shape.getSecondDerivedShapeFunction(a,this.getCartesianNodalCoordsMatrix()), shape.getShapeFunction(a,this.getCartesianNodalCoordsMatrix()), this.getCartesianNodalCoordsMatrix(), this.getCartesianNodalDisplacementsMatrix());
+		matrixB1 = dg.internalVariableOperatorModifier(matrixB1);
+		IVector d = T.mul(displ);
+		IVector linearIntVar = new IVector(matrixB.getNumRow());
+		linearIntVar = matrixB.mul(d);
+		IVector nonLinearIntVar = new IVector(matrixB.getNumRow());
+		nonLinearIntVar = matrixB1.mul(d);
+		nonLinearIntVar.scale(0.5);
+		linearIntVar.add(nonLinearIntVar);
+		return linearIntVar;
+	}
+	
 	/**
 	 * Return the nodal state variable of this Element.
 	 */
