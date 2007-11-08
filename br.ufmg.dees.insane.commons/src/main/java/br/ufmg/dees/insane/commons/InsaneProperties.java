@@ -63,11 +63,12 @@ public class InsaneProperties {
 		aboutText += "Departamento de Engenharia de Estruturas" + "||";
 		aboutText += " || || ||";
 		aboutText += bundle.getString("about2") + "|| ||";
+		aboutText += "Alda Carolina de Carvalho" + "||";
 		aboutText += "Flavio Torres da Fonseca" + "||";
 		aboutText += "Jamile Salim Fuina" + "||";
 		aboutText += "Kelson Pothin Wolff" + "||";
 		aboutText += "Krishna Caldas" + "||";
-		aboutText += "Leibnitz Germ\u00E2nio" + "||";
+		aboutText += "Leibnitz Germanio" + "||";
 		aboutText += "Luciana Sampaio Camara" + "||";
 		aboutText += "Luiz Henrique da Silva Fern\u00E1ndez" + "||";
 		aboutText += "Marco Ant\u00F4nio Brugiolo" + "||";

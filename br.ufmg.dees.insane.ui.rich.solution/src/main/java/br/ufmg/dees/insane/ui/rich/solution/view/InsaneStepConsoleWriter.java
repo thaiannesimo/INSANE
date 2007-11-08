@@ -166,7 +166,7 @@ public class InsaneStepConsoleWriter extends JFrame implements Observer {
 			
 			s += "STEP-"+nbStep;
 			s += "\tLOAD FACTOR="+String.valueOf(fmt.format(((StaticEquilibriumPath)arg).getStep().getLoadFactorTotal()));
-			s += "\tITERACTION-"+String.valueOf(fmt2.format(((StaticEquilibriumPath)arg).getStep().getCurrentIteration()));
+			s += "\tITERATION-"+String.valueOf(fmt2.format(((StaticEquilibriumPath)arg).getStep().getCurrentIteration()));
 			s += "\tERROR="+String.valueOf(fmt.format(((StaticEquilibriumPath)arg).getStep().getCurrentError()));
 			s += "\n";
 
