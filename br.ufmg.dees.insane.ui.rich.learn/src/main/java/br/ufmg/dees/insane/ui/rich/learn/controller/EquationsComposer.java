@@ -48,10 +48,6 @@ public class EquationsComposer implements Composable{
 		equationsDraw = new ArrayList<Draw>();
 		ArrayList<Node> nodes = ((LearnController) view.getController()).getNodesSelection();
 
-		if (nodes.size() < 1){
-			return;
-		}
-
 		Iterator<Node> it = nodes.iterator();
 		while(it.hasNext()){
 			Node node = it.next();

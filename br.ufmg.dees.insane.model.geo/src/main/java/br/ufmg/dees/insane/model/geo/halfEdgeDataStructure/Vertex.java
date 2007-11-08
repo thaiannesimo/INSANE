@@ -134,6 +134,15 @@ public class Vertex implements Serializable {
     public void setCoords(IPoint3d coords){
 	this.coords = coords;
     }
+    
+    /**
+     * The method set the field coords from the parameter coords.
+     * 
+     * @param coords The coords to set.
+     */
+    public void setCoords(double[] coords){
+	this.coords = new IPoint3d(coords);
+    }
 
     public ArrayList<String> getKeys(){
 	return keys;

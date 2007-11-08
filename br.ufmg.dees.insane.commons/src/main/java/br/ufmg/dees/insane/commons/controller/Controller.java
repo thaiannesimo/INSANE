@@ -148,10 +148,9 @@ public abstract class Controller {
 	 * Draw the componding model - The draws list.
 	 */
 	public void draw(Graphics2D g){
-		Composable composable;
 		Iterator<Composable> it = composers.iterator();
 		while(it.hasNext()){
-			composable = it.next();
+			Composable composable = it.next();
 			if(composable.isOn()){
 				composable.draw(g);
 			}

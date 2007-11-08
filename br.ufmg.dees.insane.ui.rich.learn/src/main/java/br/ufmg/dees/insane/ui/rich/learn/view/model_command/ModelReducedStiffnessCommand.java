@@ -44,8 +44,6 @@ public class ModelReducedStiffnessCommand implements Command {
 	}
 	
 	public void execute() {
-		parent.getView().getController().compose();
-		parent.getView().getDrawingArea().repaint();
 		try{
 			ModelReducedStiffnessDialog dlg = new ModelReducedStiffnessDialog(parent);
 			dlg.showDialog();

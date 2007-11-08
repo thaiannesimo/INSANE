@@ -28,16 +28,16 @@
  */
 package br.ufmg.dees.insane.ui.rich.learn.controller;
 
-import java.awt.Graphics2D;
 import java.awt.Point;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
+import java.util.ListIterator;
 
 import br.ufmg.dees.insane.assembler.Assembler;
-import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.controller.Controller;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
@@ -53,65 +53,92 @@ import br.ufmg.dees.insane.util.IPoint3d;
  * @since july 2007
  */
 public class LearnController extends Controller{
-	
+
 	private Assembler assembler;
 	private ArrayList<Vertex> points = new ArrayList<Vertex>();
-	private ArrayList<Element> elementsSelection = new ArrayList<Element>();
-	
+	private HashMap<Element, ArrayList<Object>> elementsData = new HashMap<Element, ArrayList<Object>>();
+
 	public LearnController(){
-	
+
 	}
-	
+
 	public LearnController(IView view,Assembler assembler) {
 		this.view = view;
 		this.assembler = assembler;
 		computeBarycenter();
+		init();
+		initData();
 	}
-	
+
 	public LearnController(IView view) {
 		this.view = view;
 	}
-	
+
+	public Assembler getAssembler() {
+		return assembler;
+	}
+
+	public void setAssembler(Assembler assembler) {
+		this.assembler = assembler;
+		computeBarycenter();
+		init();
+		initData();
+	}
+
 	public void init(){
 		this.clearComposers();
-		
+
 		RestraintsComposer restraintsComposer = new RestraintsComposer(this.view,this.assembler);
 		restraintsComposer.setIsOn(true);
 		this.addComposer(restraintsComposer);
-		
+
 		ElementsComposer elementsComposer = new ElementsComposer(this.view,this.assembler);
 		elementsComposer.setIsOn(true);
 		this.addComposer(elementsComposer);
-		
+
 		NodesComposer nodesComposer = new NodesComposer(this.view,this.assembler);
 		nodesComposer.setIsOn(true);
 		this.addComposer(nodesComposer);
-		
+
 		GaussComposer gaussComposer = new GaussComposer(this.view,this.assembler);
-		gaussComposer.setIsOn(false);
+		gaussComposer.setIsOn(true);
 		this.addComposer(gaussComposer);
-		
+
 		ElementLoadsComposer elementLoadComposer = new ElementLoadsComposer(this.view,this.assembler);
 		elementLoadComposer.setIsOn(true);
 		this.addComposer(elementLoadComposer);
-	
+
 		NodalLoadsComposer nodalLoadsComposer = new NodalLoadsComposer(this.view, this.assembler);
 		nodalLoadsComposer.setIsOn(true);
 		this.addComposer(nodalLoadsComposer);
-		
+
 		AxisComposer axisComposer = new AxisComposer(this.view);
 		axisComposer.setIsOn(true);
 		this.addComposer(axisComposer);
-		
+
 		EquationsComposer equationsComposer = new EquationsComposer(this.view,this.assembler);
 		equationsComposer.setIsOn(false);
 		this.addComposer(equationsComposer);
-		
+
 		PointsComposer pointsComposer = new PointsComposer(this.view,this.assembler);
 		pointsComposer.setIsOn(true);
 		this.addComposer(pointsComposer);
 	}
-	
+
+	public void initData(){
+		ListIterator<Element> elmIt = assembler.getModel().getElementsList().listIterator();
+		while (elmIt.hasNext()) {
+			Element element = elmIt.next();
+			ArrayList<Object> data = new ArrayList<Object>();
+			for (int i = 0; i < element.getIncidence().size(); i++) {
+				data.add(element.getIncidence().get(i));
+			}
+			for (int j = 0; j < element.getDegenerations().size(); j++) {
+				data.add(element.getDegenerations().get(j));
+			}
+			elementsData.put(element, data);
+		}
+	}
 
 	public Vertex computeBarycenter(){
 		ArrayList<Node> nodes = this.getAssembler().getModel().getNodesList();
@@ -124,51 +151,31 @@ public class LearnController extends Controller{
 			vertices.add(v);
 		}
 		this.barycenter = ComputationalGeometry.barycentre(vertices);
-		 
+
 		return this.barycenter;
 	}
-	
-	public void add(Object arg0) {
-	
-	}
-	
-	public ArrayList<Element> containsElements(IPoint3d p3d) {
-		return ((ElementsComposer) this.getComposer(ElementsComposer.ELEMENTS_COMPOSER)).containsElements(p3d);
-	}
-	
-	public void draw(Graphics2D g) {
-		Composable composable;
-		Iterator<Composable> it = composers.iterator();
-		while(it.hasNext()){
-			composable = it.next();
-			if(composable.isOn()){
-				composable.draw(g);
-			}
-		}
-	}
-	
+
 	protected Rectangle2D.Double findMinMax(){
-		
 		ArrayList<Node> nodesList = this.assembler.getModel().getNodesList();
 		IPoint3d pI = nodesList.get(0).getPoint();
-		
+
 		double xMin = pI.x;
 		double yMin = pI.y;
 		double xMax = pI.x;
 		double yMax = pI.y;
-		
+
 		Iterator<Node> it = nodesList.iterator();
 		while(it.hasNext()){
-			
+
 			Node temp = it.next();
-			
+
 			if(temp.getPoint().x>xMax){
 				xMax = temp.getPoint().x;
 			}
 			if(temp.getPoint().y>yMax){
 				yMax = temp.getPoint().y;
 			}
-			
+
 			if(temp.getPoint().x<xMin){
 				xMin = temp.getPoint().x;
 			}
@@ -176,92 +183,126 @@ public class LearnController extends Controller{
 				yMin = temp.getPoint().y;
 			}
 		}
-		
+
 		Rectangle2D.Double r = new Rectangle2D.Double(xMin, yMin, Math.abs(xMax-xMin), Math.abs(yMax-yMin));
-		
+
 		return r;
 	}
-	
-	public Object get(Point2D arg0) {
-		// TODO Auto-generated method stub
-		return null;
+
+	public ArrayList<Element> containsElements(IPoint3d p3d) {
+		return ((ElementsComposer) this.getComposer(ElementsComposer.ELEMENTS_COMPOSER)).containsElements(p3d);
 	}
-	
+
+	public ArrayList<Vertex> getVertexSelection(Element element){
+		ArrayList<Vertex> vertexSelection = new ArrayList<Vertex>();
+
+		ArrayList<Object> data = elementsData.get(element);
+		for(int j = 0; j < selections.size(); j++) {
+			if (data.contains(selections.get(j))){
+				Vertex vertex = new Vertex();
+				if (selections.get(j) instanceof Node){
+					vertex.setCoords(element.getNaturalCoords(((Node)selections.get(j)).getPoint()));
+					vertex.setId("Node "+((Node)selections.get(j)).getLabel());
+				} else if (selections.get(j) instanceof Degeneration) {
+					vertex.setCoords(((Degeneration)selections.get(j)).getRepresentation().getNaturalcoords().toDouble());
+					vertex.setId("Gauss "+((Node)selections.get(j)).getLabel());
+				} else if (selections.get(j) instanceof Vertex){
+					vertex.setCoords(element.getNaturalCoords(((Vertex)selections.get(j)).getCoords()));
+					vertex.setId(((Vertex)selections.get(j)).getId());
+				}
+				vertexSelection.add(vertex);
+			}
+		}
+		return vertexSelection;
+	}
+
+	public ArrayList<Element> getElementsSelection() {
+		ArrayList<Element> elementsSelection = new ArrayList<Element>();
+		for(int count = 0; count < selections.size(); count++) {
+			if (selections.get(count) instanceof Element){
+				elementsSelection.add((Element)selections.get(count));
+			}
+		}
+		return elementsSelection;
+	}
+
 	public ArrayList<Node> getNodesSelection() {
 		ArrayList<Node> nodesSelection = new ArrayList<Node>();
-		for(int count = 0; count < selections.size(); count++) 
-		{
+		for(int count = 0; count < selections.size(); count++) {
 			if (selections.get(count) instanceof Node){
 				nodesSelection.add((Node)selections.get(count));
 			}
 		}
 		return nodesSelection;
 	}
-	
-	public ArrayList<Degeneration> getGaussSelection() {
-		ArrayList<Degeneration> gaussSelection = new ArrayList<Degeneration>();
-		for(int count = 0; count < selections.size(); count++) 
-		{
-			if (selections.get(count) instanceof Degeneration){
-				gaussSelection.add((Degeneration) selections.get(count));
-			}
-		}
-		return gaussSelection;
-	}
-	
+
 	public ArrayList<Vertex> getPointsSelection() {
 		ArrayList<Vertex> pointsSelection = new ArrayList<Vertex>();
-		for(int count = 0; count < selections.size(); count++) 
-		{
+		for(int count = 0; count < selections.size(); count++) {
 			if (selections.get(count) instanceof Vertex){
-				pointsSelection.add((Vertex) selections.get(count));
+				pointsSelection.add((Vertex)selections.get(count));
 			}
 		}
 		return pointsSelection;
 	}
-	
-	public boolean isSelected() {
-		// TODO Auto-generated method stub
-		return false;
-	}
-	
-	public Point pick(Point arg0) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-	
-	public void remove(Object arg0) {
-		// TODO Auto-generated method stub
-	}
-	
-	public void removeAll() {
-		// TODO Auto-generated method stub
-	}
-	
-	public List<ArrayList<Object>> removeSelection() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-	
-	public Assembler getAssembler() {
-		return assembler;
-	}
 
-	public void setAssembler(Assembler assembler) {
-		this.assembler = assembler;
-		computeBarycenter();
-	}
-
-	public ArrayList<Vertex> getPoints() {
+	public ArrayList<Vertex> getPoints(){
 		return points;
 	}
 
 	public void addPoint(Vertex point) {
-		points.add(point);
+		ArrayList<Element> elements = containsElements(point.getCoords());
+		for (int i = 0; i < elements.size(); i++) {
+			points.add(point);
+			ArrayList<Object> data = elementsData.get(elements.get(i));
+			data.add(point);
+		}
+	}
+
+	public void removePoint(Vertex point) {
+		ArrayList<Element> elements = containsElements(point.getCoords());
+		for (int i = 0; i < elements.size(); i++) {
+			points.remove(point);
+			ArrayList<Object> data = elementsData.get(elements.get(i));
+			data.remove(point);
+		}
 	}
 	
-	public ArrayList<Element> getElementsSelection() {
-		return elementsSelection;
+	public void unSelectAllElements(){
+		this.getComposer(ElementsComposer.ELEMENTS_COMPOSER).unSelectAll();
 	}
-		
+	
+	public void unSelectAllPoints(){
+		this.getComposer(PointsComposer.POINTS_COMPOSER).unSelectAll();
+		this.getComposer(GaussComposer.GAUSS_COMPOSER).unSelectAll();
+		this.getComposer(NodesComposer.NODES_COMPOSER).unSelectAll();
+	}
+	
+	public void unSelecAll(){
+	}
+
+	public void add(Object arg0) {
+	}
+
+	public Object get(Point2D arg0) {
+		return null;
+	}
+
+	public boolean isSelected() {
+		return false;
+	}
+
+	public Point pick(Point arg0) {
+		return null;
+	}
+
+	public void remove(Object arg0) {
+	}
+
+	public void removeAll() {
+	}
+
+	public List<ArrayList<Object>> removeSelection() {
+		return null;
+	}
 }//End of this class

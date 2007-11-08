@@ -151,6 +151,7 @@ public class UiRichLearn extends ListResourceBundle {
 // ****************************************************************************
 		
 		
+		{"uiMsgNoPointsOnSelectedElements", "There where no points on any selected elements."},
 		{"uiMsgNoSelectedElements", "There are no selected elements."},
 		{"uiMsgNoSelectedNodes", "There are no selected nodes."},
 		{"uiMsgCommand", "Command: "},

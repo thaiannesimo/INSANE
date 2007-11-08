@@ -44,8 +44,6 @@ public class ModelCompleteStiffnessCommand implements Command {
 	}
 	
 	public void execute() {
-		parent.getView().getController().compose();
-		parent.getView().getDrawingArea().repaint();
     	try {
     		ModelCompleteStiffnessDialog dlg = new ModelCompleteStiffnessDialog(parent);
     		dlg.showDialog();

@@ -51,6 +51,9 @@ public class PointsComposer implements Composable{
 			Vertex point = it.next();
 			
 			MarkDraw draw = new MarkDraw();
+			if(view.getController().getSelection().contains(point)) {
+				draw.setSelected(true);
+			}
 			draw.setLocation(transform(point.getCoords()));
 		    draw.setLabel(point.getId());
 		    draw.setRepresents(point);
@@ -97,49 +100,37 @@ public class PointsComposer implements Composable{
 //	********************************************************************************************************
 
 	public void select(Point p) {
-		if(vertexVisualizable.isSelectable()){
-			ArrayList<Object> selections = this.view.getController().getSelection();
-			ListIterator<Draw> pts = points.listIterator();
-			while(pts.hasNext()) 
-			{
-				Draw draw = pts.next();
-				if (draw.contains(p))
-				{ 
-					if (draw.isSelected())
-					{
+		if (vertexVisualizable.isSelectable()) {
+			ListIterator<Draw> nodesDrawIt = points.listIterator();
+			while(nodesDrawIt.hasNext()) {
+				Draw draw = nodesDrawIt.next();
+				if (draw.contains(p)) {
+					if(view.getController().getSelection().contains(draw.getRepresents())) {
+						view.getController().getSelection().remove(draw.getRepresents());
 						draw.setSelected(false);
-						int index = selections.indexOf(draw.getRepresents());
-						selections.remove(index);
-					}
-					else
-					{
+					} else {
+						view.getController().getSelection().add(draw.getRepresents());
 						draw.setSelected(true);
-						selections.add(draw.getRepresents());
 					}
 				}
 			}
-		}
+		}// selection points
 	}
 
 //	********************************************************************************************************
 
 	public void selectAll() {
-		ArrayList<Object> selections = this.view.getController().getSelection();
-		Draw draw;
-
 		ListIterator<Draw> pts = points.listIterator();
-		while(pts.hasNext()) 
-		{
-			draw = pts.next();
+		while(pts.hasNext()) {
+			Draw draw = pts.next();
 			draw.setSelected(true);
-			selections.add(draw.getRepresents());
+			view.getController().getSelection().add(draw.getRepresents());
 		}
 	}
 
 //	********************************************************************************************************
 
 	public boolean contains(Point2D p2d){
-
 		Point p = view.getDrawingArea().getViewPoint(p2d);
 
 		ListIterator<Draw> pts = points.listIterator();
@@ -203,14 +194,11 @@ public class PointsComposer implements Composable{
 
 	@Override
 	public void unSelectAll() {
-		ArrayList<Object> selections = this.view.getController().getSelection();
-		Draw draw;
 		ListIterator<Draw> pts = points.listIterator();
-		while(pts.hasNext()) 
-		{
-			draw = pts.next();
+		while(pts.hasNext()) {
+			Draw draw = pts.next();
 			draw.setSelected(false);
-			selections.remove(draw.getRepresents());
+			view.getController().getSelection().remove(draw.getRepresents());
 		}
 	}
 

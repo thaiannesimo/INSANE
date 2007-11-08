@@ -62,12 +62,15 @@ import br.ufmg.dees.insane.model.femModel.element.FrameElement;
 import br.ufmg.dees.insane.solution.SteadyState;
 import br.ufmg.dees.insane.ui.rich.learn.controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.view.command.CancelCommand;
+import br.ufmg.dees.insane.ui.rich.learn.view.command.RemoveElementsSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.command.RemovePointsCommand;
+import br.ufmg.dees.insane.ui.rich.learn.view.command.RemovePointsSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.command.SetAddPointsCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.command.SetRotationXCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.command.SetRotationYCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.command.SetRotationZCommand;
-import br.ufmg.dees.insane.ui.rich.learn.view.command.SetSelectetPointsCommand;
+import br.ufmg.dees.insane.ui.rich.learn.view.command.SetSelectElementsCommand;
+import br.ufmg.dees.insane.ui.rich.learn.view.command.SetSelectPointsCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.command.SettingsCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.displacements_command.MatricialShapeCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.displacements_command.UCommand;
@@ -158,8 +161,12 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	private Command solutionCmd = new SolutionCommand(this);
 
 	private Command setAddPointsCmd = new SetAddPointsCommand(this);
-	private Command setSelectetPointsCmd = new SetSelectetPointsCommand(this);
 	private Command removePointsCmd = new RemovePointsCommand(this);
+	
+	private Command setSelectetPointsCmd = new SetSelectPointsCommand(this);
+	private Command setSelectetElementsCmd = new SetSelectElementsCommand(this);
+	private Command removePointsSelectionCmd = new RemovePointsSelectionCommand(this);
+	private Command removeElementsSelectionCmd = new RemoveElementsSelectionCommand(this);
 
 	private Command redrawCmd = new RedrawCommand(this);
 	private Command zoomCmd = new ZoomCommand(this);
@@ -249,7 +256,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	private static CmdButton btnSaveAs = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SaveAs16.gif")));
 	private static CmdButton btnUndo = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Undo16.gif")));
 	private static CmdButton btnRedo = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Redo16.gif")));
-	private static CmdButton btnSettings = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Colors16.gif")));
+	private static CmdButton btnSettings = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Settings16.gif")));
 
 	private static JToolBar toolBarZoom = new JToolBar();
 	private static CmdButton btnRedraw = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Redraw16.gif")));
@@ -261,9 +268,14 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	private static CmdButton btnZoomPrevious = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomPrevious16.gif")));
 
 	private static JToolBar toolBarPoints = new JToolBar();
-	private static CmdButton btnAddPoints = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionV16.gif")));
-	private static CmdButton btnSelectPoints = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Selection.gif")));
+	private static CmdButton btnAddPoints = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Point.gif")));
 	private static CmdButton btnRemovePoints = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Delete16.gif")));
+
+	private static JToolBar toolBarSelection = new JToolBar();
+	private static CmdButton btnSelectPoints = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Point.gif")));
+	private static CmdButton btnSelectElements = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Face.gif")));
+	private static CmdButton btnRemovePointsSelection = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PointDSelection.gif")));
+	private static CmdButton btnRemoveElementsSelection = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/FaceDSelection.gif")));
 
 	private static JToolBar toolBarView = new JToolBar();
 	private static CmdButton btnXY = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Project-XY.gif")));
@@ -405,7 +417,8 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		//North ToolBars
 		setNorthToolBarList(getToolBarFile());
 		setNorthToolBarList(getToolBarLearn());
-		setNorthToolBarList(getToolBarPoint());
+		setNorthToolBarList(getToolBarPoints());
+		setNorthToolBarList(getToolBarSelection());
 		setNorthToolBarList(getToolBarLoadCombinations());
 		
 		//East ToolBars
@@ -1102,7 +1115,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	/** Makes the ToolBar Point with its components. 
 	 * @return toolBarPoints Point ToolBar 
 	 */
-	private JToolBar getToolBarPoint() {   
+	private JToolBar getToolBarPoints() {   
 		toolBarPoints.removeAll();
 		toolBarPoints.setFloatable(true);
 
@@ -1111,17 +1124,43 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		btnAddPoints.removeListeners();
 		btnAddPoints.addActionListener(this);
 
-		toolBarPoints.add(btnSelectPoints);
-		btnSelectPoints.setCommand(setSelectetPointsCmd);
-		btnSelectPoints.removeListeners();
-		btnSelectPoints.addActionListener(this);
-
 		toolBarPoints.add(btnRemovePoints);
 		btnRemovePoints.setCommand(removePointsCmd);
 		btnRemovePoints.removeListeners();
 		btnRemovePoints.addActionListener(this);
 
 		return toolBarPoints;
+
+	}
+	
+	/** Makes the ToolBar Selection with its components. 
+	 * @return toolBarSelection Selection ToolBar 
+	 */
+	private JToolBar getToolBarSelection() {   
+		toolBarSelection.removeAll();
+		toolBarSelection.setFloatable(true);
+
+		toolBarSelection.add(btnSelectPoints);
+		btnSelectPoints.setCommand(setSelectetPointsCmd);
+		btnSelectPoints.removeListeners();
+		btnSelectPoints.addActionListener(this);
+
+		toolBarSelection.add(btnSelectElements);
+		btnSelectElements.setCommand(setSelectetElementsCmd);
+		btnSelectElements.removeListeners();
+		btnSelectElements.addActionListener(this);
+
+		toolBarSelection.add(btnRemovePointsSelection);
+		btnRemovePointsSelection.setCommand(removePointsSelectionCmd);
+		btnRemovePointsSelection.removeListeners();
+		btnRemovePointsSelection.addActionListener(this);
+		
+		toolBarSelection.add(btnRemoveElementsSelection);
+		btnRemoveElementsSelection.setCommand(removeElementsSelectionCmd);
+		btnRemoveElementsSelection.removeListeners();
+		btnRemoveElementsSelection.addActionListener(this);
+
+		return toolBarSelection;
 
 	}
 

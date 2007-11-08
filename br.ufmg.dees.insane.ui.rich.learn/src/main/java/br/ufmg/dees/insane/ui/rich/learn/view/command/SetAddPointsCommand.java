@@ -31,8 +31,8 @@ package br.ufmg.dees.insane.ui.rich.learn.view.command;
 import java.awt.Cursor;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
+import br.ufmg.dees.insane.ui.rich.learn.view.LearnViewState;
 
 //********************************************************************************************************
 	
@@ -55,12 +55,13 @@ public class SetAddPointsCommand implements Command{
   	
 	/** Execute method. */
     public void execute() {
-    	parent.getView().getViewState().getDegenerationVisualizable().setSelectable(true);
-    	parent.getView().getViewState().getVertexVisualizable().setSelectable(true);
+    	parent.getView().getViewState().getDegenerationVisualizable().setSelectable(false);
+    	parent.getView().getViewState().getVertexVisualizable().setSelectable(false);
+    	parent.getView().getViewState().getFaceVisualizable().setSelectable(false);
+    	((LearnViewState)parent.getView().getViewState()).getPointVisualizable().setSelectable(false);
     	
 		parent.getView().getDrawingArea().setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
-		parent.getView().getController().unSelectAll();
-		parent.getView().getDrawingArea().setRightClickedCommand(new DoesNothingCommand());
+		parent.getView().getDrawingArea().setRightClickedCommand(new CancelCommand(parent));
 		parent.getView().getDrawingArea().setClickedCommand(new AddPointsCommand(parent));
 	}
     	

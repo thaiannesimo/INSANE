@@ -28,7 +28,6 @@ package br.ufmg.dees.insane.ui.rich.learn.view.command;
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.learn.controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
@@ -51,17 +50,12 @@ public class RemovePointsCommand implements Command {
 	 * Prepares the Interface to receive data to add points.
 	 */
 	public void execute(){
-
 		ArrayList<Vertex> pointsSelection = ((LearnController)parent.getView().getController()).getPointsSelection();
 		
 		for(int count = 0; count < pointsSelection.size(); count++) {
 			((LearnController)parent.getView().getController()).getPoints().remove(pointsSelection.get(count));
 		}
 		
-		parent.getView().getDrawingArea().setCursor();
-		parent.getView().getController().unSelectAll();
-		parent.getView().getDrawingArea().setRightClickedCommand(new DoesNothingCommand());
-		parent.getView().getDrawingArea().setClickedCommand(new DoesNothingCommand());
 		parent.getView().getController().compose();
 		parent.getView().getDrawingArea().repaint();
 	}

@@ -29,7 +29,6 @@ package br.ufmg.dees.insane.ui.rich.learn.view.dialog;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.text.NumberFormat;
-import java.util.ArrayList;
 import java.util.ListIterator;
 import java.util.ResourceBundle;
 
@@ -45,7 +44,6 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.learn.controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
 import br.ufmg.dees.insane.util.IMatrix;
-import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.IVector;
 
 /**
@@ -66,14 +64,13 @@ public class BMatrixDialog {
 	}
 
 	private void execute() {
-		ListIterator<Vertex> it = ((LearnController)parent.getView().getController()).getPoints().listIterator();
-		while (it.hasNext()){
-			Vertex point = it.next();
-			ArrayList<Element> elmList = ((LearnController)parent.getView().getController()).containsElements(point.getCoords());
-			ListIterator<Element> elmIt = elmList.listIterator();
-			while(elmIt.hasNext()){
-				Element elm = elmIt.next();
-				double[] nc = elm.getNaturalCoords(new IPoint3d(point.getCoords())).getCoords();
+		ListIterator<Element> elmIt = ((LearnController)parent.getView().getController()).getElementsSelection().listIterator();
+		while(elmIt.hasNext()){
+			Element elm = elmIt.next();
+			ListIterator<Vertex> pointIt = ((LearnController)parent.getView().getController()).getVertexSelection(elm).listIterator();
+			while (pointIt.hasNext()) {
+				Vertex point = pointIt.next();
+				double[] nc = point.getCoords().getCoords();
 				IVector shape = elm.getShape().getShapeFunction(nc, elm.getCartesianNodalCoordsMatrix());
 				IMatrix derivedShape = elm.getShape().getDerivedShapeFunction(nc, elm.getCartesianNodalCoordsMatrix());
 				IMatrix secondDerivedShape = elm.getShape().getSecondDerivedShapeFunction(nc, elm.getCartesianNodalCoordsMatrix());

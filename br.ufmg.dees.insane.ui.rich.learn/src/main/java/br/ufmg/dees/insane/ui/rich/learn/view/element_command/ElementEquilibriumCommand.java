@@ -55,13 +55,13 @@ public class ElementEquilibriumCommand implements Command {
     public void execute() {
     	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
 		
-		if ( ((LearnController)parent.getView().getController()).getPoints().size() > 0 ) {
+		if ( ((LearnController)parent.getView().getController()).getElementsSelection().size() > 0 ) {
 			try{
 				ElementEquilibriumDialog dlg = new ElementEquilibriumDialog(parent);
 				if (dlg.getNumberOfTabs()>0){
 					dlg.showDialog();
 				} else {
-					((InsaneInterface)parent.getOwner()).getStatusBar().addText("There where no points on any element.");
+					((InsaneInterface)parent.getOwner()).getStatusBar().addText((bundle.getString("uiMsgNoPointsOnSelectedElements")));
 				}
 			} catch (OutOfMemoryError e) {
 				ErrorDialog dlg = new ErrorDialog(parent);
@@ -69,12 +69,9 @@ public class ElementEquilibriumCommand implements Command {
 			}
 		}
 		else{
-			parent.getView().getController().compose();
-			parent.getView().getDrawingArea().repaint();
 			((InsaneInterface)parent.getOwner()).getStatusBar().addText(bundle.getString("uiMsgNoSelectedElements"));
 		}
 		
-		parent.getView().getController().unSelectAll();
 		((InsaneInterface)parent.getOwner()).getStatusBar().addText(bundle.getString("uiMsgCommand"));
 	}
     

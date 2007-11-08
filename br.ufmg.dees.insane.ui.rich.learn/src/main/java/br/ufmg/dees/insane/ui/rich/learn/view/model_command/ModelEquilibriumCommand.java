@@ -49,8 +49,6 @@ public class ModelEquilibriumCommand implements Command {
 	
 	/** Execute method. */
     public void execute() {
-		parent.getView().getController().compose();
-		parent.getView().getDrawingArea().repaint();
 		try{
 			ModelEquilibriumDialog dlg = new ModelEquilibriumDialog(parent);
 			dlg.showDialog();

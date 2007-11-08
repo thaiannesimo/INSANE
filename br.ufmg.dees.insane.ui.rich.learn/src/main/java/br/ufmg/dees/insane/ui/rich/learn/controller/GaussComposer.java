@@ -49,8 +49,7 @@ public class GaussComposer implements Composable {
 
 	public void compose() {
 		gaussMarks = new ArrayList<Draw>();
-		ArrayList<Element> elmList = ((FemModel) assembler.getModel()).getElementsList();
-		Iterator<Element> elms = elmList.iterator();
+		Iterator<Element> elms = ((FemModel) assembler.getModel()).getElementsList().iterator();
 		while(elms.hasNext()){
 			Element el = elms.next();
 			IVector coordsVector = el.getCartesianNodalCoordsVector(); 
@@ -64,6 +63,9 @@ public class GaussComposer implements Composable {
 				IPoint3d po = new IPoint3d(ipCoords.toDoubleArray());
 
 				MarkDraw draw = new MarkDraw();
+				if(view.getController().getSelection().contains(ip)) {
+					draw.setSelected(true);
+				}
 				draw.setLocation(transform(po));
 				draw.setRepresents(ip);
 				draw.setLabel(ip.getLabel());
@@ -120,37 +122,31 @@ public class GaussComposer implements Composable {
 //	********************************************************************************************************
 
 	public void select(Point p) {
-		if(degenerationVisualizable.isSelectable()){
-			ArrayList<Object> selections = this.view.getController().getSelection();
-			ListIterator<Draw> gpts = gaussMarks.listIterator();
-			while(gpts.hasNext()) {
-				Draw draw = gpts.next();
-				if (draw.contains(p)) { 
-					if (draw.isSelected()) {
+		if (degenerationVisualizable.isSelectable()) {
+			ListIterator<Draw> gaussDrawIt = gaussMarks.listIterator();
+			while(gaussDrawIt.hasNext()) {
+				Draw draw = gaussDrawIt.next();
+				if (draw.contains(p)) {
+					if(view.getController().getSelection().contains(draw.getRepresents())) {
+						view.getController().getSelection().remove(draw.getRepresents());
 						draw.setSelected(false);
-						int index = selections.indexOf(draw.getRepresents());
-						selections.remove(index);
 					} else {
+						view.getController().getSelection().add(draw.getRepresents());
 						draw.setSelected(true);
-						selections.add(draw.getRepresents());
 					}
 				}
 			}
-		}
+		}// selection gauss
 	}
 
 //	********************************************************************************************************
 
 	public void selectAll() {
-		ArrayList<Object> selections = this.view.getController().getSelection();
-		Draw draw;
-
 		ListIterator<Draw> pts = gaussMarks.listIterator();
-		while(pts.hasNext()) 
-		{
-			draw = pts.next();
+		while(pts.hasNext()) {
+			Draw draw = pts.next();
 			draw.setSelected(true);
-			selections.add(draw);
+			view.getController().getSelection().add(draw.getRepresents());
 		}
 	}
 
@@ -180,15 +176,11 @@ public class GaussComposer implements Composable {
 
 	@Override
 	public void unSelectAll() {
-		ArrayList<Object> selections = this.view.getController().getSelection();
-		Draw draw;
-
 		ListIterator<Draw> pts = gaussMarks.listIterator();
-		while(pts.hasNext()) 
-		{
-			draw = pts.next();
+		while(pts.hasNext()) {
+			Draw draw = pts.next();
 			draw.setSelected(false);
-			selections.remove(draw.getRepresents());
+			view.getController().getSelection().remove(draw.getRepresents());
 		}
 	}
 

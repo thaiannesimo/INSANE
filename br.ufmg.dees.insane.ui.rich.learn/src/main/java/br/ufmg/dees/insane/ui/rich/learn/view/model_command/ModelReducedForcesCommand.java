@@ -49,8 +49,6 @@ public class ModelReducedForcesCommand implements Command {
 	
 	/** Execute method. */
     public void execute() {
-		parent.getView().getController().compose();
-		parent.getView().getDrawingArea().repaint();
 		try{
 			ModelReducedForcesDialog dlg = new ModelReducedForcesDialog(parent);
 			dlg.showDialog();

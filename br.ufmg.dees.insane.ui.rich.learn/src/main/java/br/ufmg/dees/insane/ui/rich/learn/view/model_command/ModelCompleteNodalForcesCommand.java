@@ -49,8 +49,6 @@ public class ModelCompleteNodalForcesCommand implements Command {
 	
 	/** Execute method. */
     public void execute() {
-		parent.getView().getController().compose();
-		parent.getView().getDrawingArea().repaint();
 		try{
 			ModelCompleteNodalForcesDialog dlg = new ModelCompleteNodalForcesDialog(parent);
 			dlg.showDialog();

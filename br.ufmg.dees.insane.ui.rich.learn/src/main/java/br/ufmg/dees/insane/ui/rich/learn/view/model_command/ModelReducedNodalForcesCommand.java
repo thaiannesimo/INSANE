@@ -49,8 +49,6 @@ public class ModelReducedNodalForcesCommand implements Command {
 	
 	/** Execute method. */
     public void execute() {
-		parent.getView().getController().compose();
-		parent.getView().getDrawingArea().repaint();
 		try{
 			ModelReducedNodalForcesDialog dlg = new ModelReducedNodalForcesDialog(parent);
 			dlg.showDialog();
