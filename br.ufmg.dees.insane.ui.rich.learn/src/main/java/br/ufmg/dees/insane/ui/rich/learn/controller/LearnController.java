@@ -59,7 +59,6 @@ public class LearnController extends Controller{
 	private HashMap<Element, ArrayList<Object>> elementsData = new HashMap<Element, ArrayList<Object>>();
 
 	public LearnController(){
-
 	}
 
 	public LearnController(IView view,Assembler assembler) {
@@ -131,7 +130,7 @@ public class LearnController extends Controller{
 			Element element = elmIt.next();
 			ArrayList<Object> data = new ArrayList<Object>();
 			for (int i = 0; i < element.getIncidence().size(); i++) {
-				data.add(element.getIncidence().get(i));
+				data.add(element.getIncidence().get(i).getNode());
 			}
 			for (int j = 0; j < element.getDegenerations().size(); j++) {
 				data.add(element.getDegenerations().get(j));
@@ -205,7 +204,7 @@ public class LearnController extends Controller{
 					vertex.setId("Node "+((Node)selections.get(j)).getLabel());
 				} else if (selections.get(j) instanceof Degeneration) {
 					vertex.setCoords(((Degeneration)selections.get(j)).getRepresentation().getNaturalcoords().toDouble());
-					vertex.setId("Gauss "+((Node)selections.get(j)).getLabel());
+					vertex.setId("Gauss "+((Degeneration)selections.get(j)).getLabel());
 				} else if (selections.get(j) instanceof Vertex){
 					vertex.setCoords(element.getNaturalCoords(((Vertex)selections.get(j)).getCoords()));
 					vertex.setId(((Vertex)selections.get(j)).getId());
@@ -254,8 +253,7 @@ public class LearnController extends Controller{
 		ArrayList<Element> elements = containsElements(point.getCoords());
 		for (int i = 0; i < elements.size(); i++) {
 			points.add(point);
-			ArrayList<Object> data = elementsData.get(elements.get(i));
-			data.add(point);
+			elementsData.get(elements.get(i)).add(point);
 		}
 	}
 
@@ -263,8 +261,7 @@ public class LearnController extends Controller{
 		ArrayList<Element> elements = containsElements(point.getCoords());
 		for (int i = 0; i < elements.size(); i++) {
 			points.remove(point);
-			ArrayList<Object> data = elementsData.get(elements.get(i));
-			data.remove(point);
+			elementsData.get(elements.get(i)).remove(point);
 		}
 	}
 	

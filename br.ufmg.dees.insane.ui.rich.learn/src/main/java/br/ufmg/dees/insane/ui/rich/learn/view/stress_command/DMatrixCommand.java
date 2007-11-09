@@ -57,7 +57,7 @@ public class DMatrixCommand implements Command {
     public void execute() {
     	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
 		
-		if ( ((LearnController)parent.getView().getController()).getPoints().size() > 0 ) {
+		if ( ((LearnController)parent.getView().getController()).getElementsSelection().size() > 0 ) {
 			try{
 				DMatrixDialog dlg = new DMatrixDialog(parent);
 				if (dlg.getNumberOfTabs()>0){

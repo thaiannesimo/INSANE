@@ -26,7 +26,6 @@
 
 package br.ufmg.dees.insane.ui.rich.learn.view.dialog;
 
-import java.awt.Point;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.text.DecimalFormat;
@@ -50,7 +49,6 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.learn.controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
 import br.ufmg.dees.insane.util.IMatrix;
-import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.IVector;
 
 /**
@@ -77,14 +75,13 @@ public class UDialog {
 	private void execute() {
 		int count = 0;
 		dialog.removeAllTabs();
-		ListIterator<Vertex> it = ((LearnController)parent.getView().getController()).getPoints().listIterator();
-		while (it.hasNext()){
-			Vertex point = it.next();
-			ArrayList<Element> elmList = ((LearnController)parent.getView().getController()).containsElements(point.getCoords());
-			ListIterator<Element> elmIt = elmList.listIterator();
-			while(elmIt.hasNext()){
-				Element elm = elmIt.next();
-				double[] nc = elm.getNaturalCoords(new IPoint3d(point.getCoords())).getCoords();
+		ListIterator<Element> elmIt = ((LearnController)parent.getView().getController()).getElementsSelection().listIterator();
+		while(elmIt.hasNext()){
+			Element elm = elmIt.next();
+			ListIterator<Vertex> it = ((LearnController)parent.getView().getController()).getVertexSelection(elm).listIterator();
+			while (it.hasNext()){
+				Vertex point = it.next();
+				double[] nc = point.getCoords().getCoords();
 				IVector shape = elm.getShape().getShapeFunction(nc, elm.getCartesianNodalCoordsMatrix());
 				IMatrix N = elm.getAnalysisModel().getStateVariableOperator(elm.getShape().getDerivedShapeFunction(nc, elm.getCartesianNodalCoordsMatrix()), shape, elm.getCartesianNodalCoordsMatrix());
 
@@ -123,16 +120,10 @@ public class UDialog {
 	}
 
 	private void initDisplacementMatrix(){
-		ListIterator<Vertex> it = ((LearnController)parent.getView().getController()).getPoints().listIterator();
-		while (it.hasNext()){
-			Vertex point = it.next();
-			parent.getView().getController().unSelectAll();
-			Point p = parent.getView().getDrawingArea().getViewPoint(point.getCoords());
-			parent.getView().getController().select(p);
-			ArrayList<Element> elmList = ((LearnController)parent.getView().getController()).getElementsSelection();
-			ListIterator<Element> elmIt = elmList.listIterator();
-			while(elmIt.hasNext()){
-				Element elm = elmIt.next();
+		ListIterator<Element> elmIt = ((LearnController)parent.getView().getController()).getElementsSelection().listIterator();
+		while(elmIt.hasNext()){
+			Element elm = elmIt.next();
+			for (int i = 0; i < ((LearnController)parent.getView().getController()).getVertexSelection(elm).size(); i++) {
 				IMatrix displacement = new IMatrix(elm.getNumberOfDegreesOfFreedom(), 1);
 				displacement.setZero();
 				if (parent.isSolved()){

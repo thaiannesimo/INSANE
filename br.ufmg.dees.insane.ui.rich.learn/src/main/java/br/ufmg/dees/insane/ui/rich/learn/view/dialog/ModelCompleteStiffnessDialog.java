@@ -59,25 +59,25 @@ public class ModelCompleteStiffnessDialog {
 	
 	private void execute() {
 		//Stiffness Matrix
-		IMatrix kredMatrix = null;
+		IMatrix kMatrix = null;
 		try {
-			kredMatrix = parent.getAssembler().getC(); 
+			kMatrix = parent.getAssembler().getC(); 
 		} catch (Exception e) {
 			e.printStackTrace();
 		} 
 		
-		DecimalField[][] kredMatrixField = new DecimalField[kredMatrix.getNumRow()][kredMatrix.getNumCol()];
-		for(int i =0; i< kredMatrix.getNumRow(); i++){
-			for(int j=0; j< kredMatrix.getNumCol(); j++){
-				kredMatrixField[i][j] = new DecimalField(kredMatrix.getElement(i,j), 7, formatNumber());
-				kredMatrixField[i][j].setBorder(BorderFactory.createEmptyBorder());
-				kredMatrixField[i][j].setHorizontalAlignment(SwingConstants.CENTER);
-				kredMatrixField[i][j].setEditable(false);
+		DecimalField[][] kMatrixField = new DecimalField[kMatrix.getNumRow()][kMatrix.getNumCol()];
+		for(int i =0; i< kMatrix.getNumRow(); i++){
+			for(int j=0; j< kMatrix.getNumCol(); j++){
+				kMatrixField[i][j] = new DecimalField(kMatrix.getElement(i,j), 7, formatNumber());
+				kMatrixField[i][j].setBorder(BorderFactory.createEmptyBorder());
+				kMatrixField[i][j].setHorizontalAlignment(SwingConstants.CENTER);
+				kMatrixField[i][j].setEditable(false);
 			}
 		}
 		
-		MatrixPanel kredMatrixDlg = new MatrixPanel(kredMatrixField);
-		HypothesisPanel f = new HypothesisPanel(kredMatrixDlg, "K", "=");
+		MatrixPanel kMatrixDlg = new MatrixPanel(kMatrixField);
+		HypothesisPanel f = new HypothesisPanel(kMatrixDlg, "K", "=");
 		dlg.addTab(bundle.getString("uiMsgModel"), f);
 	}
 	

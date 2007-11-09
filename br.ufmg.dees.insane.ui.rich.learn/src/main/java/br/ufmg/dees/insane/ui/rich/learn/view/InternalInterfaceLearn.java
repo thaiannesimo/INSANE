@@ -441,15 +441,15 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	 */
 	public void setAssembler(Assembler a) {
 		this.assembler = a;
-		LearnController controller = (LearnController)this.view.getController();
-		controller.setAssembler(a);
-		controller.setView(this.view);
-		controller.init();
-
 		SteadyState sol = new SteadyState();
 		sol.setAssembler(a);
 		((SolutionCommand) solutionCmd).setSolution(sol);	
 
+		LearnController controller = (LearnController)this.view.getController();
+		controller.setAssembler(a);
+		controller.setView(this.view);
+		controller.init();
+		
 		((LearnView)this.view).getDrawingArea().setZoom(((LearnViewState)this.view.getViewState()).getLimits());
 		((LearnView)this.view).getDrawingArea().setPrecision(((LearnViewState)this.view.getViewState()).getPrecision());
 		((LearnView)this.view).getDrawingArea().setSnap(false);

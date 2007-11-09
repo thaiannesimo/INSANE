@@ -25,7 +25,6 @@
  */
 package br.ufmg.dees.insane.ui.rich.learn.view.dialog;
 
-import java.awt.Point;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.text.DecimalFormat;
@@ -45,7 +44,6 @@ import br.ufmg.dees.insane.commons.view.MatrixPanel;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.learn.controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
 import br.ufmg.dees.insane.util.IMatrix;
@@ -74,23 +72,10 @@ public class ElementEquilibriumDialog {
 	}
 
 	private void execute() {
-
 		dialog.removeAllTabs();
 
-		ListIterator<Vertex> it = ((LearnController)parent.getView().getController()).getPoints().listIterator();
-		ArrayList<Element> elmList = new ArrayList<Element>();
-		while (it.hasNext()){
-			Vertex point = it.next();
-			ArrayList<Element> containsElements = ((LearnController)parent.getView().getController()).containsElements(point.getCoords());
-			for (int i = 0; i < containsElements.size(); i++) {
-				if (!elmList.contains(containsElements.get(i))) {
-					elmList.add(containsElements.get(i));
-				}
-			}
-		}
-
 		int count = 0;
-		ListIterator<Element> elmIt = elmList.listIterator();
+		ListIterator<Element> elmIt = ((LearnController)parent.getView().getController()).getElementsSelection().listIterator();
 		while(elmIt.hasNext()){
 			Element elm = elmIt.next();
 			//Stiffness Matrix
@@ -169,31 +154,23 @@ public class ElementEquilibriumDialog {
 	}
 
 	private void initDisplacementMatrix(){
-		ListIterator<Vertex> it = ((LearnController)parent.getView().getController()).getPoints().listIterator();
-		while (it.hasNext()){
-			Vertex point = it.next();
-			parent.getView().getController().unSelectAll();
-			Point p = parent.getView().getDrawingArea().getViewPoint(point.getCoords());
-			parent.getView().getController().select(p);
-			ArrayList<Element> elmList = ((LearnController)parent.getView().getController()).getElementsSelection();
-			ListIterator<Element> elmIt = elmList.listIterator();
-			while(elmIt.hasNext()){
-				Element elm = elmIt.next();
-				IMatrix displacement = new IMatrix(elm.getNumberOfDegreesOfFreedom(), 1);
-				displacement.setZero();
-				if (parent.isSolved()){
-					ListIterator<ElementNode> nodeList = elm.getIncidence().listIterator();
-					int cont = 0;
-					while(nodeList.hasNext()){
-						Node node = nodeList.next();
-						for(int j = 0; j<node.getNumberOfDegreesOfFreedom(); j++){
-							displacement.setElement(cont, 0, node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(j));
-							cont++;
-						}
+		ListIterator<Element> elmIt = ((LearnController)parent.getView().getController()).getElementsSelection().listIterator();
+		while(elmIt.hasNext()){
+			Element elm = elmIt.next();
+			IMatrix displacement = new IMatrix(elm.getNumberOfDegreesOfFreedom(), 1);
+			displacement.setZero();
+			if (parent.isSolved()){
+				ListIterator<ElementNode> nodeList = elm.getIncidence().listIterator();
+				int cont = 0;
+				while(nodeList.hasNext()){
+					Node node = nodeList.next();
+					for(int j = 0; j<node.getNumberOfDegreesOfFreedom(); j++){
+						displacement.setElement(cont, 0, node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(j));
+						cont++;
 					}
 				}
-				displacementMatrix.add(displacement);
 			}
+			displacementMatrix.add(displacement);
 		}
 	}
 

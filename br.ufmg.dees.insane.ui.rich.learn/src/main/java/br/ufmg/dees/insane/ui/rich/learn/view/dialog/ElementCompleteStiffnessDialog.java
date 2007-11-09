@@ -28,7 +28,6 @@ package br.ufmg.dees.insane.ui.rich.learn.view.dialog;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.text.NumberFormat;
-import java.util.ArrayList;
 import java.util.ListIterator;
 import java.util.ResourceBundle;
 
@@ -42,7 +41,6 @@ import br.ufmg.dees.insane.commons.view.MatrixPanel;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.learn.controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
 import br.ufmg.dees.insane.util.IMatrix;
@@ -66,19 +64,7 @@ public class ElementCompleteStiffnessDialog {
 	}
 
 	private void execute() {
-		ListIterator<Vertex> it = ((LearnController)parent.getView().getController()).getPoints().listIterator();
-		ArrayList<Element> elmList = new ArrayList<Element>();
-		while (it.hasNext()){
-			Vertex point = it.next();
-			ArrayList<Element> containsElements = ((LearnController)parent.getView().getController()).containsElements(point.getCoords());
-			for (int i = 0; i < containsElements.size(); i++) {
-				if (!elmList.contains(containsElements.get(i))) {
-					elmList.add(containsElements.get(i));
-				}
-			}
-		}
-
-		ListIterator<Element> elmIt = elmList.listIterator();
+		ListIterator<Element> elmIt = ((LearnController)parent.getView().getController()).getElementsSelection().listIterator();
 		while(elmIt.hasNext()){
 			Element elm = elmIt.next();
 
