@@ -29,12 +29,21 @@
 
 package br.ufmg.dees.insane.ui.rich.mesh.view.command;
 
+import java.util.LinkedList;
+
 import javax.swing.JTextArea;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.dialogs.TextAreaDialog;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.StatusBar;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Loop;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 
 /** This command lists the elements of the half-edge structure.
@@ -46,6 +55,7 @@ public class ListElementsCommand implements Command {
 	 
 
 	private InternalInterfaceMesh intFrame;
+	private HalfEdgeDataStructure dataStructure;
 	
 //  ****************************************************************************
 	
@@ -59,14 +69,97 @@ public class ListElementsCommand implements Command {
 	
 	public void execute()
 	{
-		StatusBar statusBar = ((InsaneInterface)intFrame.getOwner()).getStatusBar();
-		String resumeDataStructure = this.intFrame.getController().getMeshModel().getDataStructure().getResume();
+		this.dataStructure = (this.intFrame.getController().getMeshModel()).getDataStructure();
 		
-		statusBar.addText(resumeDataStructure);
+		StatusBar statusBar = ((InsaneInterface)intFrame.getOwner()).getStatusBar();
+
+		statusBar.addText(this.getResume());
 		JTextArea results = statusBar.getTextArea().getTextArea();
 
     	new TextAreaDialog(intFrame.getOwner(), true, results);
 	}
+
+//  ****************************************************************************	
+	
+	/** Returns a report about model's elements. */
+    public String getResume() 
+    {
+    	PlanarSubdivision plnSub = dataStructure.getPlanarSubdivision();
+    	
+    	String resume = "\n------------------------------------------------------------";
+    	resume+= "\nInformation:";
+
+    	resume += "\n Nodes: "     + plnSub.getVertexList().size();
+    	resume += "\n Elements:  " + plnSub.getFaceList().size();
+
+    	resume += "\n";
+    	resume += "\n The Nodes: ";
+
+    	Vertex v;
+    	for (int i = 0; i < dataStructure.getNumberOfVertex(); i++) {
+    		v = (plnSub.getVertexList().get(i));
+    		resume += "\n Node " + v.getId() + " ( " + v.getCoords().x
+    		+ " , " + v.getCoords().y + " , " + v.getCoords().z + " )";
+    	}
+
+
+    	// ----------------------------------------------------------------------
+    	// Resume Faces
+    	resume += "\n";
+    	resume += "\n The Elements: ";
+
+    	Face fc;
+    	HalfEdge he;
+    	LinkedList<HalfEdge> heList;
+    	LinkedList<Loop> loopList;
+
+    	for (int k = 0; k < dataStructure.getNumberOfFaces(); k++) 
+    	{
+    		fc = (plnSub.getFaceList().get(k));
+    		resume += "\n Elem " + fc.getId() + "   type: " + (String)fc.getValue("ELEMTYPE");;
+
+    		loopList = fc.getLoopList();
+
+    		for (int i = 0; i < loopList.size(); i++) 
+    		{
+    			Loop loop = loopList.get(i);
+    			heList = (LinkedList<HalfEdge>) loop.getHalfEdgeList();
+    			if (i == 0 ) 
+    				{ resume += "\t"; } 
+    			else 
+    				{ resume += "\t\t"; } 
+    			resume += loop.getId() + " [   ";
+    			for (int j = 0; j < heList.size(); j++) {
+    				he = heList.get(j);
+    				resume += he.getId() + " (v" + he.getVertex().getId()
+    				+ ")   ";
+    			}
+    			resume += "]\n";
+    		}
+    	}
+    	
+    	
+    	// ----------------------------------------------------------------------
+    	// Resume Edges
+    	resume += "\n The Edges: ";
+
+    	Edge ed;
+    	Vertex vI, vF;
+    	for (int j = 0; j < dataStructure.getNumberOfEdge(); j++) 
+    	{
+    		ed = (plnSub.getEdgeList().get(j));
+    		vI = ed.getVStart();
+    		vF = ed.getVEnd();
+    		resume += "\n Edge " + ed.getId() + "  [ v" + vI.getId() + " ( "
+    		+ vI.getCoords().x + " , " + vI.getCoords().y + " , "
+    		+ vI.getCoords().z + " )" + "  v" + vF.getId() + " ( "
+    		+ vF.getCoords().x + " , " + vF.getCoords().y + " , "
+    		+ vF.getCoords().z + " ) ] ";
+    	}
+    	resume += "\n";
+
+    	return resume;
+    }	
 	
 //  ****************************************************************************
 	

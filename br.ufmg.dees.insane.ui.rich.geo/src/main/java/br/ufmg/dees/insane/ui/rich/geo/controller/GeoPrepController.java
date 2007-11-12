@@ -56,9 +56,9 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Loop;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerKEV;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerKE;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerKF;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerKVFS;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerKV;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.PrepModel;
@@ -261,11 +261,11 @@ public class GeoPrepController extends Controller {
         while (itrF.hasNext())
         {
             face = itrF.next();
-            face.setIndex("F" + cont);
+            face.setIndex("R" + cont);
             for (int i=0; i<face.getLoopList().size(); i++)
             {
                 Loop loop = face.getLoopList().get(i);
-                loop.setId("L" + i + "-F" + cont);
+                loop.setId("L" + i + "-R" + cont);
             }
             cont++;
         }    	
@@ -342,14 +342,14 @@ public class GeoPrepController extends Controller {
 
         if (obj instanceof Vertex)
         {
-            OpEulerKVFS Op1 = new OpEulerKVFS(mdlDataStructure);
+            OpEulerKV Op1 = new OpEulerKV(mdlDataStructure);
             Op1.removeVertex((Vertex)obj);
 
         }  
 
         if (obj instanceof Edge)
         {
-            OpEulerKEV  Op2 = new OpEulerKEV(mdlDataStructure); 
+            OpEulerKE  Op2 = new OpEulerKE(mdlDataStructure); 
             Op2.removeEdge((Edge)obj);
         }
 
@@ -381,8 +381,8 @@ public class GeoPrepController extends Controller {
         ArrayList<ArrayList<Object>> sel = new ArrayList<ArrayList<Object>>();
 
         HalfEdgeDataStructure mdlDataStructure = model.getDataStructure();
-        OpEulerKVFS opKVFS = new OpEulerKVFS(mdlDataStructure);
-        OpEulerKEV  opKEV= new OpEulerKEV(mdlDataStructure);
+        OpEulerKV opKVFS = new OpEulerKV(mdlDataStructure);
+        OpEulerKE  opKEV= new OpEulerKE(mdlDataStructure);
         OpEulerKF   opKF = new OpEulerKF(mdlDataStructure);
         Object obj = null;
         int index;

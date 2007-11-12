@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.ui.rich.mesh.view.command;
 
 import java.util.ArrayList;
+import java.util.LinkedList;
 import java.util.ResourceBundle;
 
 import javax.swing.JOptionPane;
@@ -34,6 +35,8 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
 import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
@@ -56,6 +59,8 @@ public class ElementPointLoadsCommand implements Command, Cloneable {
 	private ResourceBundle bundle;
 	private PrepViewState state;
 	private double lenght_Ref = 0;
+    private ArrayList<Face> facesSelected;
+    private HalfEdgeDataStructure dataStructure;
 	
 //*****************************************************************************
 	
@@ -73,45 +78,56 @@ public class ElementPointLoadsCommand implements Command, Cloneable {
 		this.frame = (InsaneInterface)intFrame.getOwner();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 		this.da = this.intFrame.getView().getDrawingArea();
+		this.dataStructure = (this.intFrame.getController().getMeshModel()).getDataStructure();
 		this.controller = (MeshPrepController)this.intFrame.getController();
 		this.meshModel = intFrame.getController().getMeshModel();
 		this.selected = controller.getSelection();
 		this.state = (PrepViewState)this.intFrame.getView().getViewState();
+        this.facesSelected = new ArrayList<Face>();
 		
-		ArrayList<Edge> elementList = new ArrayList<Edge>();
+		ArrayList<Edge> framedElemList = new ArrayList<Edge>();
+		
 		if (!selected.isEmpty())
 		{
 			for (int i=0; i<selected.size(); i++)
 			{
 				Object obj = selected.get(i);
-				if (obj instanceof Edge)
+				if (obj instanceof Face) { facesSelected.add((Face)obj); }
+			}
+			
+			for (int i=0; i<facesSelected.size(); i++)
+			{
+				Face face = facesSelected.get(i);						
+				String elemType = (String)face.getValue("ELEMTYPE");
+				
+				if (elemType.equalsIgnoreCase("L2"))
 				{ 
-					Edge el = (Edge)obj;
+					LinkedList<Edge> edgesFaceList = dataStructure.getEdgesFace(face);
+					Edge el = edgesFaceList.get(0);
 					
 					if (i==0)
 					{
 				    	lenght_Ref = el.getVStart().getCoords().distance(el.getVEnd().getCoords());
-						elementList.add(el);
+						framedElemList.add(el);
 					}
 					else
 					{
 				    	double lenght_i = el.getVStart().getCoords().distance(el.getVEnd().getCoords());
-				    	if (lenght_i == lenght_Ref) { elementList.add(el); }
+				    	if (lenght_i == lenght_Ref) { framedElemList.add(el); }
 					}
-				} // if instance of Edge
-			} // for
+				}
+			}
 		}
-
-		if (!elementList.isEmpty())
+		if (!framedElemList.isEmpty())
 		{
 			frame.getStatusBar().addText(bundle.getString("cmdElemAttributes_msg1"));
-			
+
 			if (!meshModel.getLoadingList().isEmpty())
 			{
 				state.getVertexVisualizable().setCoordsOn(true);
 				da.repaint();
-				
-				ElementPointLoadsDialog dlg = new ElementPointLoadsDialog(intFrame, elementList, lenght_Ref);
+
+				ElementPointLoadsDialog dlg = new ElementPointLoadsDialog(intFrame, framedElemList, lenght_Ref);
 
 				if (dlg.getOptionButton() == 1) // Btn_Fechar
 				{
@@ -123,35 +139,34 @@ public class ElementPointLoadsCommand implements Command, Cloneable {
 			}
 			else
 			{
-	        	String msg = bundle.getString("dlgLoading_msg39");
-	        	JOptionPane.showMessageDialog(null, msg,
-	            	    bundle.getString("dlgInfoMsg"), JOptionPane.INFORMATION_MESSAGE);
+				String msg = bundle.getString("dlgLoading_msg39");
+				JOptionPane.showMessageDialog(null, msg,
+						bundle.getString("dlgInfoMsg"), JOptionPane.INFORMATION_MESSAGE);
 			}
 		}
 		else
 		{
-        	String msg = bundle.getString("dlgSelectMsg");
+        	String msg = bundle.getString("dlgSelectFramedEl");
         	JOptionPane.showMessageDialog(null, msg,
             	    bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
 			controller.unSelectAll();
 			da.repaint();
 		}
-	}
-	
-	
-//*****************************************************************************
+	}		
+
+//  ****************************************************************************
 	
 	/** Impossible to undo - not implemented. */
 	public void undo() {
 	}
 	
-//*****************************************************************************
+//  ****************************************************************************
 	
 	/** Impossible to redo - not implemented. */
 	public void redo() {
 	}
 	
-//*****************************************************************************
+//  ****************************************************************************
 	
 	/** Clone method. */
 	public Object clone() {
@@ -163,5 +178,5 @@ public class ElementPointLoadsCommand implements Command, Cloneable {
 		}
 	}
 	
-//*****************************************************************************
+//  ****************************************************************************
 }

@@ -33,6 +33,7 @@ import java.awt.Point;
 import java.awt.geom.Line2D;
 import java.awt.geom.Point2D;
 import java.util.ArrayList;
+import java.util.LinkedList;
 import java.util.ListIterator;
 import java.util.ResourceBundle;
 
@@ -42,6 +43,8 @@ import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
@@ -59,14 +62,14 @@ public class SelectByLineCommand implements Command {
     private InsaneInterface frame;
     private MeshPrepController controller;
     private DrawingArea da;
-    private ArrayList<Draw> linesDrawList;
-    private ArrayList<Draw> arcDrawList, quadDrawList, cubicDrawList;
+    private ArrayList<Draw> facesDrawList;
     private ArrayList<Object> selection;
 	private Line2D.Double ln2d, ln2d_temp;
     private int clicks = 0;
 	private Point2D lnP1, lnP2;
 	private ResourceBundle bundle;
 	private int cont;
+	private HalfEdgeDataStructure dataStructure;
     
 //  *****************************************************************************
     
@@ -76,12 +79,10 @@ public class SelectByLineCommand implements Command {
         this.intFrame = parent;
     	this.frame = (InsaneInterface)intFrame.getOwner();
     	this.da = this.intFrame.getView().getDrawingArea();
+    	this.dataStructure = (this.intFrame.getController().getMeshModel()).getDataStructure();
     	this.controller = (MeshPrepController)this.intFrame.getView().getController();
     	this.selection = this.controller.getSelection();
-    	this.linesDrawList = this.controller.getLinesDraw();
-    	this.quadDrawList  = this.controller.getQuadsDraw();
-    	this.cubicDrawList = this.controller.getCubicsDraw();
-    	this.arcDrawList   = this.controller.getArcDraw();
+    	this.facesDrawList = this.controller.getOpenedFacesDraw();
     	this.cont = 0;
     	bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
     }
@@ -126,22 +127,11 @@ public class SelectByLineCommand implements Command {
     {
     	PrepViewState state = (PrepViewState)intFrame.getView().getViewState();
     	
-    	if (state.getEdgeVisualizable().isSelectable())
+    	if (state.getFaceVisualizable().isSelectable())
     	{
     		ListIterator<Draw> itr;
-
-    		itr = linesDrawList.listIterator();
+    		itr = facesDrawList.listIterator();
     		while (itr.hasNext()) { verifyDraw(itr.next()); } 
-    		
-    		itr = arcDrawList.listIterator();
-    		while (itr.hasNext()) { verifyDraw(itr.next()); } 
-    		
-    		itr = quadDrawList.listIterator();
-    		while (itr.hasNext()) { verifyDraw(itr.next()); }   
-    		
-    		itr = cubicDrawList.listIterator();
-    		while (itr.hasNext()) { verifyDraw(itr.next()); } 
-    		
     	}
     	if (cont > 0) 
     		{ frame.getStatusBar().addText(cont + bundle.getString("cmdSelect_msg4")); }
@@ -156,26 +146,33 @@ public class SelectByLineCommand implements Command {
     {
     	int index;
 
-    	Edge edge = (Edge)draw.getRepresents();
-    	Point p1 = InquiryView.getPointTransformed(intFrame.getView(), edge.getVStart().getCoords());
-    	Point p2 = InquiryView.getPointTransformed(intFrame.getView(), edge.getVEnd().getCoords());
-    	ln2d = new Line2D.Double(da.getWorldPoint(p1), da.getWorldPoint(p2));
+    	Face face = (Face)draw.getRepresents();
+    	
+    	LinkedList<Edge> edgesFromFace = dataStructure.getEdgesFace(face);
+    	
+    	for (int i=0; i<edgesFromFace.size(); i++)
+    	{
+    		Edge edge = dataStructure.getEdgesFace(face).get(i);
+        	Point p1 = InquiryView.getPointTransformed(intFrame.getView(), edge.getVStart().getCoords());
+        	Point p2 = InquiryView.getPointTransformed(intFrame.getView(), edge.getVEnd().getCoords());
+        	ln2d = new Line2D.Double(da.getWorldPoint(p1), da.getWorldPoint(p2));
 
-		if (ln2d_temp.intersectsLine(ln2d) == true)	
-		{
-			if (draw.isSelected())
-			{ 
-		        draw.setSelected(false);
-		        index = selection.indexOf(draw.getRepresents());
-		        selection.remove(index);
-			}
-			else
-			{ 
-		        draw.setSelected(true);
-		        selection.add(draw.getRepresents());
-			}
-			cont++;
-		}
+    		if (ln2d_temp.intersectsLine(ln2d) == true)	
+    		{
+    			if (draw.isSelected())
+    			{ 
+    		        draw.setSelected(false);
+    		        index = selection.indexOf(draw.getRepresents());
+    		        selection.remove(index);
+    			}
+    			else
+    			{ 
+    		        draw.setSelected(true);
+    		        selection.add(draw.getRepresents());
+    			}
+    			cont++;
+    		}
+    	}
     }
 
 //  ****************************************************************************

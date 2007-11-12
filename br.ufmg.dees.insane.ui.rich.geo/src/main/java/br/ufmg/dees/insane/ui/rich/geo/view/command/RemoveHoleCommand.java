@@ -42,7 +42,7 @@ import br.ufmg.dees.insane.draw.HoleGPDraw;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Loop;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMFKRH;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMFKH;
 import br.ufmg.dees.insane.ui.rich.geo.controller.GeoPrepController;
 import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
@@ -102,7 +102,7 @@ public class RemoveHoleCommand implements Command, Cloneable {
 	    	Loop loop1 = loopList.get(hole.getLoopNumber());
     	
 	    	// remove o furo
-	    	OpEulerMFKRH opMFKRH = new OpEulerMFKRH(dataStructure);
+	    	OpEulerMFKH opMFKRH = new OpEulerMFKH(dataStructure);
 	    	opMFKRH.removeHole(face1, loop1);
 	    	
 	    	controller.getModel().update();

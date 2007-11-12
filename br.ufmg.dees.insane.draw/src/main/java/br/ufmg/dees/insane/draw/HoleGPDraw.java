@@ -68,10 +68,13 @@ public class HoleGPDraw extends Draw{
     {
 		if (isSelected())
 		{ 
-			GeneralPath shape = this.faceGenPath;
-			Color trans = new Color(0.0f,1.0f,1.0f,0.5f);
-			g2.setPaint(trans);
-			g2.fill(shape);
+			Color color = Color.YELLOW;
+			float red   = (color.getRed()/255f);
+			float green = (color.getGreen()/255f);
+			float blue  = (color.getBlue()/255f);
+			Color selectColor = new Color(red,green,blue,0.5f);
+			g2.setPaint(selectColor);
+			g2.fill(faceGenPath);
 		}
     } 
 	

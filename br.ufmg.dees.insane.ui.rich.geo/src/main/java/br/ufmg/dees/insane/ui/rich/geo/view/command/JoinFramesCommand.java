@@ -38,8 +38,8 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMEV;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMVFS;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerME;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMV;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.geo.controller.GeoPrepController;
@@ -128,7 +128,7 @@ public class JoinFramesCommand implements Command, Cloneable {
       	e2Vi = edge2.getVStart();
     	e2Vf = edge2.getVEnd();
     	
-    	OpEulerMEV opMEV = new OpEulerMEV(dataStructure);
+    	OpEulerME opMEV = new OpEulerME(dataStructure);
     	
     	if ( e1Vi.equals(e2Vi) )
     	{
@@ -163,7 +163,7 @@ public class JoinFramesCommand implements Command, Cloneable {
 		controller.remove(vertexRemoved);
 		
     	PlanarSubdivision plnSub = dataStructure.getPlanarSubdivision();
-    	opMEV = new OpEulerMEV(dataStructure);
+    	opMEV = new OpEulerME(dataStructure);
     	if (!plnSub.getEdgeList().contains(newEdge)) { opMEV.addEdge(newEdge); }
     }
         
@@ -173,8 +173,8 @@ public class JoinFramesCommand implements Command, Cloneable {
     public void undo()
     {
     	PlanarSubdivision plnSub = dataStructure.getPlanarSubdivision();
-    	OpEulerMEV opMEV = new OpEulerMEV(dataStructure);
-    	OpEulerMVFS opMVFS = new OpEulerMVFS(dataStructure);
+    	OpEulerME opMEV = new OpEulerME(dataStructure);
+    	OpEulerMV opMVFS = new OpEulerMV(dataStructure);
     	
 		controller.remove(newEdge);
 		
@@ -197,8 +197,8 @@ public class JoinFramesCommand implements Command, Cloneable {
 		controller.remove(vertexRemoved);
 		
     	PlanarSubdivision plnSub = dataStructure.getPlanarSubdivision();
-    	OpEulerMEV opMEV = new OpEulerMEV(dataStructure);
-    	opMEV = new OpEulerMEV(dataStructure);
+    	OpEulerME opMEV = new OpEulerME(dataStructure);
+    	opMEV = new OpEulerME(dataStructure);
     	if (!plnSub.getEdgeList().contains(newEdge)) { opMEV.addEdge(newEdge); }
 
 		controller.renumElements();

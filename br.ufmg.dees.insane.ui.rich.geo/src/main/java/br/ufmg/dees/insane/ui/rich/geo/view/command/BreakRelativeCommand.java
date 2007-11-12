@@ -43,9 +43,9 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMEV;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerME;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMF;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMVFS;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMV;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.geo.controller.GeoPrepController;
@@ -145,7 +145,7 @@ public class BreakRelativeCommand implements Command, Cloneable {
 								v2.getCoords().z + -c);
 					}
 
-					OpEulerMVFS opMVFS = new OpEulerMVFS(this.dataStructure);
+					OpEulerMV opMVFS = new OpEulerMV(this.dataStructure);
 					newVertex = opMVFS.makeVertex(p3d);
 
 					this.breakAtIntersection(edge, newVertex);
@@ -193,7 +193,7 @@ public class BreakRelativeCommand implements Command, Cloneable {
     	eV1 = edge.getVStart();
     	eV2 = edge.getVEnd();
     	
-		OpEulerMEV opMEV = new OpEulerMEV(dataStructure);
+		OpEulerME opMEV = new OpEulerME(dataStructure);
 		newEdge1 = opMEV.makeEdge(eV1, vn);
 		newEdge2 = opMEV.makeEdge(vn, eV2);
 		
@@ -282,7 +282,7 @@ public class BreakRelativeCommand implements Command, Cloneable {
 		controller.remove(newEdge2);
 		controller.remove(newVertex);
 		
-    	OpEulerMEV opMEV = new OpEulerMEV(dataStructure);
+    	OpEulerME opMEV = new OpEulerME(dataStructure);
 		if (!plnSub.getEdgeList().contains(oldEdge)) { opMEV.addEdge(oldEdge); }
     	
 		if (!originalFaces.isEmpty())

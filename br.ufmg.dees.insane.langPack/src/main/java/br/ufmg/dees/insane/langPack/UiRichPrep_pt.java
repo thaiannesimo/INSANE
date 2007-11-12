@@ -99,7 +99,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"uiRotation", "Rotacionar..."},
 		{"uiScale", "Escalar..."},
 		{"uiStretch", "Esticar / Mover"},
-		{"uiRegion", "Criar Face"},
+		{"uiRegion", "Criar Regi\u00e3o"},
 		{"uiMakeHole", "Inserir furo poligonal"},
 		{"uiMakeHoleCir", "Inserir furo circular"},
 		{"uiMakeHoleRet", "Inserir furo retangular"},
@@ -114,7 +114,8 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"uiMesh_MkCurve", "Definir curva"},
 		{"uiMesh_MkRegion2", "Regi\u00e3o Lofting"},
 		{"uiMesh_MkRegion3", "Regi\u00e3o Trilinear"},
-		{"uiMesh_MkRegion4", "Regi\u00e3o Bilinear"},	
+		{"uiMesh_MkRegion4", "Regi\u00e3o Bilinear"},
+		{"uiMesh_L2ToL3OrL4", "Elemento L3 ou L4..."},
 		
 		
 		// Menu Node
@@ -156,7 +157,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"uiMnuInquiry", "Investigar"},
 		{"uiSelectElement", "Listar"},
 		{"uiDistance", "Dist\u00e2ncia"},
-		{"uiPlanarSubdivision", "Subdivis\u00e3o Planar..."},
+		{"uiPlanarSubdivision", "Dados do Modelo..."},
 		
 		//Menu Window
 		{"uiMnuWindow", "Janela"},
@@ -176,8 +177,8 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"uiMnuDraw", "Desenhar"},
 		{"uiVertex", "Ponto"},
 		{"uiEdge", "Linha"},
-		{"uiFace", "Face Poligonal"},
-		{"uiFaceC", "Face Circular"},
+		{"uiFace", "Regi\u00e3o Poligonal"},
+		{"uiFaceC", "Regi\u00e3o Circular"},
 		{"uiPolyline", "MultiLinha"},
 		{"uiRectangle", "Ret\u00e2ngulo"},
 		{"uiQuadraticCurve", "Curva Quadr\u00e1tica"},
@@ -204,12 +205,12 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"uiSelect", "Um por um"},
 		{"uiSelectByLine", "Atrav\u00e9s de uma linha"},
 		{"uiSelectByWindow", "Atrav\u00e9s de uma janela"},
-		{"uiSelectAllFaces", "Todas as faces"},
+		{"uiSelectAllFaces", "Todas as regi\u00f5es"},
 		{"uiSelectAllEdges", "Todas as arestas"},
 		{"uiSelectAllVertex", "Todos os v\u00e9rtices"},
 		{"uiSelectAllNodes", "Todos os n\u00f3s"},
 		{"uiSelectAllBarElem", "Todos os elem. de barra"},
-		{"uiSelectAllParElem", "Todos os elem. param\u00e9tricos"},
+		{"uiSelectAllParElem", "Todos os elem. planos"},
 		{"uiSelectAll", "Todos os elementos"},
 		{"uiUnselectAll", "Remove sele\u00e7\u00e3o"},
 		
@@ -290,6 +291,8 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgErrorMsg", "Mensagem de Erro."},
 		{"dlgInfoMsg", "Informa\u00e7\u00e3o"},
 		{"dlgSelectMsg", "Selecione alguns elementos."},
+		{"dlgSelectFramedEl", "Selecione alguns elementos de barra."},
+		{"dlgSelectPlaneEl", "Selecione alguns elementos planos."},
 		{"dlgSelectNode", "Selecione alguns n\u00f3s."},
 		{"dlgSelectFace", "Selecione duas faces para criar um furo."},
 		{"dlgSelectHole", "Selecione o furo a ser removido."},
@@ -482,6 +485,14 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgDivide_msg7", "O valor n\u00e3o \u00e9 um inteiro."},
 		
 		
+		// DivideInL3OrL4 Dialog
+		{"dlgL3OrL4_msg1", "Tranformar L2"},
+		{"dlgL3OrL4_msg2", "Novo elemento"},
+		{"dlgL3OrL4_msg3", "com 3 n\u00f3s"},
+		{"dlgL3OrL4_msg4", "com 4 n\u00f3s"},
+		{"dlgL3OrL4_msg5", "O elemento selecionado n\u00e3o \u00e9 um L2!"},
+
+		
 		// Draw Circle Dialog
 		{"dlgCircle_msg1", "C\u00edrculo"},
 		{"dlgCircle_msg2", "Raio ="},
@@ -555,7 +566,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgCrossSec_msg16", "Se\u00e7\u00e3o ger\u00e9rica."},
 		{"dlgCrossSec_msg17", "Se\u00e7\u00e3o ret\u00e2ngular ( b e h = ? )"},
 		{"dlgCrossSec_msg18", "Se\u00e7\u00e3o circular ( R = ? )"},
-		{"dlgCrossSec_msg19", "Se\u00e7\u00e3o tipo I ( bf, tf, h, tw = ? )"},
+		{"dlgCrossSec_msg19", "Se\u00e7\u00e3o tipo I ( bf, tf, d, tw = ? )"},
 		{"dlgCrossSec_msg20", "Se\u00e7\u00e3o gerada atrav\u00e9s de um editor."},
 		{"dlgCrossSec_msg21", "Se\u00e7\u00e3o com apenas uma camada ( t = ? )."},
 		{"dlgCrossSec_msg22", "Se\u00e7\u00e3o com v\u00e1rias camadas ( t = t1+t2+...tn )."},
@@ -784,9 +795,12 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"cmdSelect_msg17", "Selecione objetos antes de aplicar o comando."},
 		{"cmdSelect_msg18", "Selecione alguns v\u00e9rtices..."},
 		{"cmdSelect_msg19", "Selecione algumas arestas..."},
-		{"cmdSelect_msg20", "Selecionar apenas V\u00e9rtice / N\u00f3"},
-		{"cmdSelect_msg21", "Selecionar apenas Aresta / Elemento de Barra"},
-		{"cmdSelect_msg22", "Selecionar apenas Face / Elemento"},
+		{"cmdSelect_msg20", "Selecionar apenas V\u00e9rtice"},
+		{"cmdSelect_msg21", "Selecionar apenas Aresta"},
+		{"cmdSelect_msg22", "Selecionar apenas Regi\u00e3o"},
+		{"cmdSelect_msg23", "Selecionar apenas N\u00f3"},
+		{"cmdSelect_msg24", "Selecionar apenas Elemento de Barra"},
+		{"cmdSelect_msg25", "Selecionar apenas Elemento Plano"},
 		
 		
 		// Command New
@@ -916,6 +930,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"cmdBreak_msg3", "A interse\u00e7\u00e3o destas arestas est\u00e1 no ponto: "},
 		{"cmdBreak_msg4", "N\u00e3o \u00e9 poss\u00edvel quebrar arestas curvas."},
 		{"cmdBreak_msg5", "A quebra na interse\u00e7\u00e3o vale somente para arestas sem curva."},
+		{"cmdBreak_msg6", "O elemento selecionado n\u00e3o \u00e9 um L2."},
 		
 		
 		// Command Move Vertex
@@ -946,6 +961,12 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"cmdDivide_msg1", "A aresta foi dividida em [ "},
 		{"cmdDivide_msg2", " ] partes."},
 		{"cmdDivide_msg3", " novos v\u00e9rtices foram inseridos sobre a aresta."},
+		
+		
+		// Command Show/Hide
+		{"cmdShow_msg1", "Todos os elementos est\u00e3o vis\u00edveis agora."},
+		{"cmdShow_msg2", "Alguns elementos foram definidos como invis\u00edveis."},
+		{"cmdShow_msg3", "Alguns elementos foram definidos como vis\u00edveis."},
 		
 //------------------------------------------------------------------------------
 //                  Commands to FEM Model

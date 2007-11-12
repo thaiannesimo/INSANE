@@ -1,13 +1,14 @@
 package br.ufmg.dees.insane.model.geo.halfEdgeDataStructure;
 
 
+
 /**
  * This class represents the Euler operator KFMRH (Kill Face Make Ring Hole).
  * @author Ferreira, Reginaldo & Pitangueira, Roque.
  * @since 13/06/2007
  * @version 11/09/2007
  */
-public class OpEulerKFMRH {
+public class OpEulerKFMH {
 	
 	private HalfEdgeDataStructure dataStructure;
 
@@ -18,7 +19,7 @@ public class OpEulerKFMRH {
 	/** This operator adds a new face in the model.
 	 * @param mdlHE: the half-edge data structure of the model.
 	 */
-	public OpEulerKFMRH(HalfEdgeDataStructure mdlHE)
+	public OpEulerKFMH(HalfEdgeDataStructure mdlHE)
 	{
 		this.dataStructure = mdlHE;
 	}

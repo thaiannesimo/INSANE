@@ -38,8 +38,8 @@ import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMEV;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMVFS;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerME;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMV;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.geo.controller.GeoPrepController;
 import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
@@ -141,7 +141,7 @@ public class AddPolyLineMouseCommand implements Command, Cloneable {
     		Point2D po = da.getWorldPoint();
     		p3d = new IPoint3d(po.getX(), po.getY(), intFrame.getZCoord());
     		msg = bundle.getString("cmdLine_msg5") + ":  (" + p3d.x + " , "+ p3d.y + " , " + p3d.z + " ) " + mouseOptions;
-    		OpEulerMVFS opMVFS = new OpEulerMVFS(this.dataStructure);
+    		OpEulerMV opMVFS = new OpEulerMV(this.dataStructure);
     		vert = opMVFS.makeVertex(p3d);
     		controller.getModel().update();
     		if (!newVertex.contains(vert)) { newVertex.add(vert); }
@@ -207,7 +207,7 @@ public class AddPolyLineMouseCommand implements Command, Cloneable {
     			}
     			else
     			{
-    				OpEulerMVFS opMVFS = new OpEulerMVFS(this.dataStructure);
+    				OpEulerMV opMVFS = new OpEulerMV(this.dataStructure);
     				vert = opMVFS.makeVertex(p3d);
     				controller.getModel().update();
     				if (!newVertex.contains(vert)) { newVertex.add(vert); }
@@ -258,7 +258,7 @@ public class AddPolyLineMouseCommand implements Command, Cloneable {
 	            da.repaint();
 				
 	            
-				OpEulerMEV opMEV = new OpEulerMEV(dataStructure);
+				OpEulerME opMEV = new OpEulerME(dataStructure);
 				newEdge = opMEV.makeEdge(v1, v2);
 				((InsaneInterface)intFrame.getOwner()).addToUndo((Command)this.clone());
 					
@@ -295,7 +295,7 @@ public class AddPolyLineMouseCommand implements Command, Cloneable {
     	eV1 = edge.getVStart();
     	eV2 = edge.getVEnd();
     	
-		OpEulerMEV op = new OpEulerMEV(dataStructure);
+		OpEulerME op = new OpEulerME(dataStructure);
 		op.makeEdge(eV1, vn);
 		op.makeEdge(vn, eV2);
 	
@@ -318,7 +318,7 @@ public class AddPolyLineMouseCommand implements Command, Cloneable {
 	/** The redo method */
     public void redo()
     {
-		OpEulerMEV opMEV = new OpEulerMEV(dataStructure);
+		OpEulerME opMEV = new OpEulerME(dataStructure);
 		opMEV.addEdge(newEdge);
 		controller.renumElements();
 		controller.compose();

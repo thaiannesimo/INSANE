@@ -40,9 +40,9 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMEV;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerME;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMF;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMVFS;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMV;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.geo.controller.GeoPrepController;
@@ -109,7 +109,7 @@ public class AddFaceCirMouseCommand implements Command, Cloneable {
 	    	else
 	    	{
 				p3d1 = new IPoint3d(po.getX(), po.getY(), intFrame.getZCoord());
-	    		OpEulerMVFS opMVFS = new OpEulerMVFS(this.dataStructure);
+	    		OpEulerMV opMVFS = new OpEulerMV(this.dataStructure);
 	    		vTemp = opMVFS.makeVertex(p3d1); // ponto central
 	    	}
     		controller.getModel().update();
@@ -160,7 +160,7 @@ public class AddFaceCirMouseCommand implements Command, Cloneable {
 	{
 		if(p3d2.getX()!=p3d1.getX() || p3d2.getY()!=p3d1.getY() || p3d2.getZ()!=p3d1.getZ() )
 		{
-	    	OpEulerMVFS opMVFS = new OpEulerMVFS(this.dataStructure);
+	    	OpEulerMV opMVFS = new OpEulerMV(this.dataStructure);
 	    	vIni = opMVFS.makeVertex(p3d2);
 	    	if (opMVFS.isNewVertex()) { newVertex = vIni; } else {newVertex = null; }
 	        vFin = vIni;
@@ -170,15 +170,12 @@ public class AddFaceCirMouseCommand implements Command, Cloneable {
 			Curve circleCurve = new Circle(p3d1, p3d2, workPlane);
 			if (removeVtemp) { controller.remove(vTemp); }
 		
+			OpEulerME opME = new OpEulerME(dataStructure);
+			edgeCurve = opME.makeEdge(vIni, vFin, circleCurve);
 			
-			// cria��o da aresta circular
-			OpEulerMEV opMEV = new OpEulerMEV(dataStructure);
-			edgeCurve = opMEV.makeEdge(vIni, vFin, circleCurve);
-			
-			
-			// cria��o da face
         	LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
         	heList.add(edgeCurve.getLeftHalfEdge());
+        	heList.add(edgeCurve.getRightHalfEdge());
         	
 			OpEulerMF opMF = new OpEulerMF(dataStructure);
 			newFace = opMF.makeFace(heList);
@@ -225,10 +222,10 @@ public class AddFaceCirMouseCommand implements Command, Cloneable {
 	{
 		PlanarSubdivision plnSub = dataStructure.getPlanarSubdivision();
 		
-		OpEulerMVFS opMVFS = new OpEulerMVFS(dataStructure);
+		OpEulerMV opMVFS = new OpEulerMV(dataStructure);
 		if (!plnSub.getVertexList().contains(vIni)) { opMVFS.addVertex(vIni); }
 		
-		OpEulerMEV opMEV = new OpEulerMEV(dataStructure);
+		OpEulerME opMEV = new OpEulerME(dataStructure);
 		if (!plnSub.getEdgeList().contains(edgeCurve)) { opMEV.addEdge(edgeCurve); }
 		
 		OpEulerMF opMF = new OpEulerMF(dataStructure);

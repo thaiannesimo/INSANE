@@ -42,10 +42,10 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerKFMRH;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMEV;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerKFMH;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerME;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMF;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMVFS;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMV;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.geo.controller.GeoPrepController;
 import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
@@ -110,7 +110,7 @@ public class MakeHoleCir2Command implements Command, Cloneable {
 	    	else
 	    	{
 	    		p3d1 = new IPoint3d(po);
-	    		OpEulerMVFS opMVFS = new OpEulerMVFS(this.dataStructure);
+	    		OpEulerMV opMVFS = new OpEulerMV(this.dataStructure);
 	    		vTemp = opMVFS.makeVertex(p3d1); // ponto central
 	    	}
     		controller.getModel().update();
@@ -162,7 +162,7 @@ public class MakeHoleCir2Command implements Command, Cloneable {
 	{
 		if(p3d2.getX()!=p3d1.getX() || p3d2.getY()!=p3d1.getY() || p3d2.getZ()!=p3d1.getZ() )
 		{
-	    	OpEulerMVFS opMVFS = new OpEulerMVFS(this.dataStructure);
+	    	OpEulerMV opMVFS = new OpEulerMV(this.dataStructure);
 	    	vIni = opMVFS.makeVertex(p3d2);
 	        vFin = vIni;
 			da.setMovedCommand(null);
@@ -171,19 +171,20 @@ public class MakeHoleCir2Command implements Command, Cloneable {
 			Curve circleCurve = new Circle(p3d1, p3d2, workPlane);
 			if (removeVtemp) { controller.remove(vTemp); }
 		
-			// cria��o da aresta circular
-			OpEulerMEV opMEV = new OpEulerMEV(dataStructure);
-			edgeCurve = opMEV.makeEdge(vIni, vFin, circleCurve);
+
+			OpEulerME opME = new OpEulerME(dataStructure);
+			edgeCurve = opME.makeEdge(vIni, vFin, circleCurve);
 			
-			// cria��o da face
+
         	LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
         	heList.add(edgeCurve.getLeftHalfEdge());
+        	heList.add(edgeCurve.getRightHalfEdge());
 			OpEulerMF opMF = new OpEulerMF(dataStructure);
 			face2 = opMF.makeFace(heList);
 			
-			// cria��o do furo
-			OpEulerKFMRH opKFMRH = new OpEulerKFMRH(this.dataStructure);
-			opKFMRH.makeHole(face1, face2);
+
+			OpEulerKFMH opKFMH = new OpEulerKFMH(this.dataStructure);
+			opKFMH.makeHole(face1, face2);
 			
 			controller.compose();
 			controller.renumElements();

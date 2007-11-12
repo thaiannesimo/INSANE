@@ -38,11 +38,11 @@ public class OpEulerMF {
 		
 		// Make an empty face.
 		Face newFace = new Face();
-		newFace.setIndex("F" + nf);
+		newFace.setIndex("R" + nf);
 		
 		// Make the loop
 		Loop loop = new Loop();
-		loop.setId("L0-F" + nf);
+		loop.setId("L0-R" + nf);
 		loop.setFace(newFace);
 		loop.setHalfEdgeList(heList);
 		

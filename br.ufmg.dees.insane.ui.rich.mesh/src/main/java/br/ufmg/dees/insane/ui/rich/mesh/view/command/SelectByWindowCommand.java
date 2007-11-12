@@ -31,8 +31,6 @@ package br.ufmg.dees.insane.ui.rich.mesh.view.command;
 
 import java.awt.Point;
 import java.awt.Rectangle;
-import java.awt.geom.Line2D;
-import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
 import java.util.ArrayList;
 import java.util.ListIterator;
@@ -42,13 +40,8 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.PreviewZoomCommand;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.draw.ArcDraw;
 import br.ufmg.dees.insane.draw.AreaGPDraw;
-import br.ufmg.dees.insane.draw.CircleDraw;
-import br.ufmg.dees.insane.draw.CubicCurveDraw;
 import br.ufmg.dees.insane.draw.Draw;
-import br.ufmg.dees.insane.draw.LineDraw;
-import br.ufmg.dees.insane.draw.QuadCurveDraw;
 import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
@@ -65,11 +58,6 @@ public class SelectByWindowCommand implements Command {
     private MeshPrepController controller;
     private DrawingArea da;
     private ArrayList<Draw> pointsDrawList;
-    private ArrayList<Draw> linesDrawList;
-    private ArrayList<Draw> quadsDrawList;
-    private ArrayList<Draw> cubicsDrawList;
-    private ArrayList<Draw> circleDrawList;
-    private ArrayList<Draw> arcDrawList;
     private ArrayList<Draw> facesDrawList;
     private ArrayList<Object> selection;
 	private Rectangle2D rec2d;
@@ -89,13 +77,7 @@ public class SelectByWindowCommand implements Command {
     	this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 		this.selection = this.controller.getSelection();
 		this.pointsDrawList  = this.controller.getPointsDraw();
-		this.linesDrawList   = this.controller.getLinesDraw();
-		this.quadsDrawList   = this.controller.getQuadsDraw();
-		this.cubicsDrawList  = this.controller.getCubicsDraw();
-		this.circleDrawList  = this.controller.getCircleDraw();
-		this.arcDrawList     = this.controller.getArcDraw();
 		this.facesDrawList   = this.controller.getFacesDraw();
-
     }
 	
 //  ****************************************************************************
@@ -160,98 +142,7 @@ public class SelectByWindowCommand implements Command {
     			}
     		}
     	}
-    	
-    	// verifica as arestas dentro da janela.
-    	if (state.getEdgeVisualizable().isSelectable())
-    	{
-    		Line2D ln2d;
-    		
-    		ListIterator<Draw> itrL = linesDrawList.listIterator();
-    		while (itrL.hasNext())
-    		{
-    			draw = itrL.next();
-    			ln2d = new Line2D.Double(new Point2D.Double(((LineDraw)draw).getX1(),((LineDraw)draw).getY1()),
-    					new Point2D.Double(((LineDraw)draw).getX2(),((LineDraw)draw).getY2()));
-    			if (rec2d.intersectsLine(ln2d) == true)	
-    			{
-    				if (draw.isSelected())
-    				{ this.removeSelect(draw); }
-    				else
-    				{ this.addSelect(draw); }
-    				cont++;
-    			}
-    		}
 
-    		QuadCurveDraw quadDraw;
-    		ListIterator<Draw> itrQ = quadsDrawList.listIterator();
-    		while (itrQ.hasNext())
-    		{
-    			quadDraw = (QuadCurveDraw)itrQ.next();
-    			ln2d = new Line2D.Double(new Point2D.Double(quadDraw.getX1(),quadDraw.getY1()),
-    					new Point2D.Double(quadDraw.getX2(),quadDraw.getY2()));
-    			if (rec2d.intersectsLine(ln2d) == true)	
-    			{
-    				if (quadDraw.isSelected())
-    				{ this.removeSelect(quadDraw); }
-    				else
-    				{ this.addSelect(quadDraw); }
-    				cont++;
-    			}
-    		}
-    		
-    		CubicCurveDraw cubicDraw;
-    		ListIterator<Draw> itrCb = cubicsDrawList.listIterator();
-    		while (itrCb.hasNext())
-    		{
-    			cubicDraw = (CubicCurveDraw)itrCb.next();
-    			ln2d = new Line2D.Double(new Point2D.Double(cubicDraw.getX1(),cubicDraw.getY1()),
-    					new Point2D.Double(cubicDraw.getX2(),cubicDraw.getY2()));
-    			if (rec2d.intersectsLine(ln2d) == true)	
-    			{
-    				if (cubicDraw.isSelected())
-    				{ this.removeSelect(cubicDraw); }
-    				else
-    				{ this.addSelect(cubicDraw); }
-    				cont++;
-    			}
-    		}
-    		
-    		ArcDraw arcDraw;
-    		ListIterator<Draw> itrAr = arcDrawList.listIterator();
-    		while (itrAr.hasNext())
-    		{
-    			arcDraw = (ArcDraw)itrAr.next();
-    			ln2d = new Line2D.Double(new Point2D.Double(arcDraw.getStart().x,arcDraw.getStart().y),
-    					new Point2D.Double(arcDraw.getEnd().x,arcDraw.getEnd().y));
-    			if (rec2d.intersectsLine(ln2d) == true)	
-    			{
-    				if (arcDraw.isSelected())
-    				{ this.removeSelect(arcDraw); }
-    				else
-    				{ this.addSelect(arcDraw); }
-    				cont++;
-    			}
-    		}
-    		
-    		CircleDraw circleDraw;
-    		ListIterator<Draw> itrCir = circleDrawList.listIterator();
-    		while (itrCir.hasNext())
-    		{
-    			circleDraw = (CircleDraw)itrCir.next();
-    			ln2d = new Line2D.Double(new Point2D.Double(circleDraw.getCenter().x,circleDraw.getCenter().y),
-    					new Point2D.Double(circleDraw.getPStart().x,circleDraw.getPStart().y));
-    			if (rec2d.intersectsLine(ln2d) == true)	
-    			{
-    				if (circleDraw.isSelected())
-    				{ this.removeSelect(circleDraw); }
-    				else
-    				{ this.addSelect(circleDraw); }
-    				cont++;
-    			}
-    		}
-    	}
-    	
-    	
     	// verifica os vertices das faces.
     	if (state.getFaceVisualizable().isSelectable())
     	{

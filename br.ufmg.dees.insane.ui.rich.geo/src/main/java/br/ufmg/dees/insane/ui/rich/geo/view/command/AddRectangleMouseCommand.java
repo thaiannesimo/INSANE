@@ -36,8 +36,8 @@ import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMEV;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMVFS;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerME;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMV;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.geo.controller.GeoPrepController;
 import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
@@ -150,12 +150,12 @@ public class AddRectangleMouseCommand implements Command, Cloneable {
     	// cria os v�rtices
     	for (int i=0; i<points3d.size(); i++)
     	{
-    		OpEulerMVFS opMVFS = new OpEulerMVFS(HalfEdgeDataStructure);
+    		OpEulerMV opMVFS = new OpEulerMV(HalfEdgeDataStructure);
     		vert = opMVFS.makeVertex(points3d.get(i));
     		vertexList.add(vert);
     	}
     	
-		OpEulerMEV opMEV = new OpEulerMEV(HalfEdgeDataStructure);
+		OpEulerME opMEV = new OpEulerME(HalfEdgeDataStructure);
 		
 		edge = opMEV.makeEdge(vertexList.get(0), vertexList.get(1));
 		if (opMEV.isNewEdge()) {edgesList.add(edge); }
@@ -196,13 +196,13 @@ public class AddRectangleMouseCommand implements Command, Cloneable {
 	/** The redo method - not implemented yet. */
     public void redo()
     {
-		OpEulerMVFS opMVFS = new OpEulerMVFS(HalfEdgeDataStructure);
+		OpEulerMV opMVFS = new OpEulerMV(HalfEdgeDataStructure);
     	for (int i=0; i<vertexList.size(); i++)
     	{
     		opMVFS.addVertex(vertexList.get(i));
     	}
     	
-		OpEulerMEV opMEV = new OpEulerMEV(HalfEdgeDataStructure);
+		OpEulerME opMEV = new OpEulerME(HalfEdgeDataStructure);
     	for (int i=0; i<edgesList.size(); i++)
     	{
     		opMEV.addEdge(edgesList.get(i));

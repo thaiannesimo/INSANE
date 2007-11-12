@@ -39,8 +39,8 @@ import br.ufmg.dees.insane.commons.command.SetPerspectiveSECommand;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMEV;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMVFS;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerME;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMV;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.geo.controller.GeoPrepController;
 import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
@@ -117,7 +117,7 @@ public class DrawFrameCommand implements Command, Cloneable {
         			for (int c=0; c<columns; c++)
         			{
         				p3d = new IPoint3d( (x0 + c*lx), (y0 + l*ly), z0 + zp*lz);
-                		OpEulerMVFS opMVFS = new OpEulerMVFS(dataStructure);
+                		OpEulerMV opMVFS = new OpEulerMV(dataStructure);
                 		newV = opMVFS.makeVertex(p3d);
         				arrayVertex[l][c][zp] = newV;
         				vertexList.add(newV);
@@ -154,7 +154,7 @@ public class DrawFrameCommand implements Command, Cloneable {
     private void drawEdges()
     {
     	Edge newEdge;
-    	OpEulerMEV opMEV = new OpEulerMEV(dataStructure);
+    	OpEulerME opMEV = new OpEulerME(dataStructure);
     	
 		// Make the horizontal edges
 		for (int zp=0; zp<zPlane; zp++)
@@ -239,13 +239,13 @@ public class DrawFrameCommand implements Command, Cloneable {
     /** Restores the frame drawing. */
     public void redo()
     {
-		OpEulerMVFS opMVFS = new OpEulerMVFS(dataStructure);
+		OpEulerMV opMVFS = new OpEulerMV(dataStructure);
     	for (int i=0; i<vertexList.size(); i++)
     	{
     		opMVFS.addVertex(vertexList.get(i));
     	}
     	
-    	OpEulerMEV opMEV = new OpEulerMEV(dataStructure);
+    	OpEulerME opMEV = new OpEulerME(dataStructure);
     	for (int i=0; i<edgesList.size(); i++)
     	{
     		opMEV.addEdge(edgesList.get(i));

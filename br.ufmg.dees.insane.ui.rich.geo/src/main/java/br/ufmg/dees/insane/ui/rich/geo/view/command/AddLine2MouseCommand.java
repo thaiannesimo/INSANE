@@ -38,8 +38,8 @@ import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMEV;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMVFS;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerME;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMV;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.geo.controller.GeoPrepController;
@@ -140,7 +140,7 @@ public class AddLine2MouseCommand implements Command, Cloneable {
     	if ((obj == null) || (obj instanceof Vertex))
     	{
     		p3d = new IPoint3d(da.getSpacePoint());
-			OpEulerMVFS opMVFS = new OpEulerMVFS(this.dataStructure);
+			OpEulerMV opMVFS = new OpEulerMV(this.dataStructure);
 			vert = opMVFS.makeVertex(p3d);
 			
 			if (opMVFS.isNewVertex()) 
@@ -205,7 +205,7 @@ public class AddLine2MouseCommand implements Command, Cloneable {
     			msg = bundle.getString("cmdLine_msg5") + ":  (" + p3d.x + " , "+ p3d.y + " , " + p3d.z + " ) " 
     			+ mouseOptions;
 
-    			OpEulerMVFS opMVFS = new OpEulerMVFS(this.dataStructure);
+    			OpEulerMV opMVFS = new OpEulerMV(this.dataStructure);
     			vert = opMVFS.makeVertex(p3d);
     			controller.getModel().update();
     			if (!newVertex.contains(vert)) { newVertex.add(vert); }
@@ -252,7 +252,7 @@ public class AddLine2MouseCommand implements Command, Cloneable {
 				da.setRepainting(false);
 				da.setShape(null);
 				
-				OpEulerMEV opMEV = new OpEulerMEV(dataStructure);
+				OpEulerME opMEV = new OpEulerME(dataStructure);
 				newEdge = opMEV.makeEdge(v1, v2);
 				controller.getModel().update();
 				((InsaneInterface)intFrame.getOwner()).addToUndo((Command)this.clone());
@@ -286,7 +286,7 @@ public class AddLine2MouseCommand implements Command, Cloneable {
     	eV1 = edge.getVStart();
     	eV2 = edge.getVEnd();
     	
-		OpEulerMEV opMEV = new OpEulerMEV(dataStructure);
+		OpEulerME opMEV = new OpEulerME(dataStructure);
 		opMEV.makeEdge(eV1, vn);
 		opMEV.makeEdge(vn, eV2);
 		
@@ -325,8 +325,8 @@ public class AddLine2MouseCommand implements Command, Cloneable {
     public void redo()
     {
     	PlanarSubdivision plnSub = dataStructure.getPlanarSubdivision();
-    	OpEulerMVFS opMVFS = new OpEulerMVFS(this.dataStructure);
-    	OpEulerMEV opMEV = new OpEulerMEV(dataStructure);
+    	OpEulerMV opMVFS = new OpEulerMV(this.dataStructure);
+    	OpEulerME opMEV = new OpEulerME(dataStructure);
     	
     	if (!removedVertex.isEmpty())
     	{	

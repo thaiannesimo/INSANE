@@ -14,7 +14,7 @@ import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
  * @since 14/02/2007
  * @version 11/09/2007
  */
-public class OpEulerMEV {
+public class OpEulerME {
 	
 	private HalfEdgeDataStructure dataStructure;
 	private Edge newEdge;
@@ -29,7 +29,7 @@ public class OpEulerMEV {
 	/** This operator adds a new edge and a new vertex in the model.
 	 * @param mdlHE: the half-edge data structure of the model.
 	 */
-	public OpEulerMEV(HalfEdgeDataStructure mdlHE)
+	public OpEulerME(HalfEdgeDataStructure mdlHE)
 	{
 		this.dataStructure = mdlHE;
 	}
@@ -74,14 +74,14 @@ public class OpEulerMEV {
 	/** Make an new edge using two vertex that already exist. 
 	 * @return edgeToReturn: the new edge or one that already exist.
 	 */
-	public Edge makeEdge(Vertex v1, Vertex v2, Curve c)
+	public Edge makeEdge(Vertex v1, Vertex v2, Curve curve)
 	{
 		// Make the edge
 		newEdge = new Edge();
 		newEdge.setId("" + (dataStructure.getNumberOfEdge() + 1));
 		newEdge.setVStart(v1);
 		newEdge.setVEnd(v2);
-		newEdge.setShapeCurve(c);
+		newEdge.setShapeCurve(curve);
 				
     	if (this.contains(newEdge))
 		{
@@ -92,9 +92,10 @@ public class OpEulerMEV {
     		// Make the half-edges
     		leftHe = new HalfEdge(v1, newEdge);
     		leftHe.setId("he" + newEdge.getId() + "L");
-    		rightHe = new HalfEdge(v2, newEdge);
-    		rightHe.setId("he" + newEdge.getId() + "R");
-    		
+        	rightHe = new HalfEdge(v2, newEdge);
+        	rightHe.setId("he" + newEdge.getId() + "R");
+
+
     		// Set the half-edges to the edge.
     		newEdge.setLeftHalfEdge(leftHe);
     		newEdge.setRightHalfEdge(rightHe);

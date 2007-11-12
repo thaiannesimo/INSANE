@@ -29,6 +29,7 @@ import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.ListIterator;
+import java.util.ResourceBundle;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
@@ -55,6 +56,7 @@ public class HideSelectedCommand implements Command {
     private ArrayList<Object> selected;
     private ArrayList<Edge> edgeList;
     private ArrayList<Face> faceList;
+    private ResourceBundle bundle;
    
 // *****************************************************************************
 
@@ -76,6 +78,7 @@ public class HideSelectedCommand implements Command {
     	this.frame = (InsaneInterface)intFrame.getOwner();
     	this.controller = (MeshPrepController)this.intFrame.getView().getController();
     	this.HalfEdgeDataStructure = (this.intFrame.getController().getMeshModel()).getDataStructure();
+    	this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
         this.selected = controller.getSelection();
         
         if (!selected.isEmpty())
@@ -128,10 +131,10 @@ public class HideSelectedCommand implements Command {
     		controller.unSelectAll();
     		controller.getMeshModel().update();
     		selected.clear();
-    		frame.getStatusBar().addText("\nSome elements are invisible.");
+    		frame.getStatusBar().addText("\n"+bundle.getString("cmdShow_msg2"));
      	}
         else
-        	frame.getStatusBar().addText("\nSelect some elements.");
+        	frame.getStatusBar().addText("\n"+bundle.getString("cmdSelect_msg13"));
 	}
     
    

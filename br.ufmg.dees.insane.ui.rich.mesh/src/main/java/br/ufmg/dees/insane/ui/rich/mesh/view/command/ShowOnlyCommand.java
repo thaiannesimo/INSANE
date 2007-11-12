@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.ui.rich.mesh.view.command;
 import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.ListIterator;
+import java.util.ResourceBundle;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
@@ -58,6 +59,7 @@ public class ShowOnlyCommand implements Command {
     private LinkedList<HalfEdge> halfEdgesList;
     private ArrayList<Vertex> vertexList;
     private ArrayList<Edge> edgeList;
+    private ResourceBundle bundle;
     
 // *****************************************************************************
     
@@ -81,6 +83,7 @@ public class ShowOnlyCommand implements Command {
     	this.controller = (MeshPrepController)this.intFrame.getView().getController();
     	this.dataStructure = (this.intFrame.getController().getMeshModel()).getDataStructure();
         this.da = this.intFrame.getView().getDrawingArea();
+        this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
         this.selected = controller.getSelection();
         
         if (!selected.isEmpty())
@@ -135,10 +138,10 @@ public class ShowOnlyCommand implements Command {
     		controller.unSelectAll();
     		controller.getMeshModel().update();
     		selected.clear();
-    		frame.getStatusBar().addText("\nSome elements are invisible.");
+    		frame.getStatusBar().addText("\n"+bundle.getString("cmdShow_msg3"));
      	}
         else
-        	frame.getStatusBar().addText("\nSelect some elements.");
+        	frame.getStatusBar().addText("\n"+bundle.getString("cmdSelect_msg13"));
 	}
         
 //  ****************************************************************************    

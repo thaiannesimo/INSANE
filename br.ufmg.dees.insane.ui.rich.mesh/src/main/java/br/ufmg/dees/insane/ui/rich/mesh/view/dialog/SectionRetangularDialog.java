@@ -1,10 +1,12 @@
 package br.ufmg.dees.insane.ui.rich.mesh.view.dialog;
 
 import java.awt.BorderLayout;
+import java.awt.Color;
 import java.awt.Component;
 import java.awt.Container;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
+import java.awt.GridLayout;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -16,6 +18,7 @@ import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
+import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JDialog;
@@ -84,7 +87,7 @@ public class SectionRetangularDialog extends JDialog implements ActionListener {
     	this.w = 520;
     	init();
     	this.setTitle(bundle.getString("dlgCrossSec_msg11"));
-    	this.setDimensionComponent(this, new Dimension(w,370)); 
+    	this.setDimensionComponent(this, new Dimension(w,380)); 
         this.setLocationRelativeTo(frame); 
         this.setResizable(false);
         this.setModal(true);
@@ -108,7 +111,7 @@ public class SectionRetangularDialog extends JDialog implements ActionListener {
     private JPanel getMainPanel()
     {
         JPanel mainPanel = new JPanel();
-	    this.setDimensionComponent(mainPanel, new Dimension(w,300));
+	    this.setDimensionComponent(mainPanel, new Dimension(w,310));
 	    mainPanel.setLayout(new BoxLayout(mainPanel, BoxLayout.X_AXIS));
 	    
 	    mainPanel.add(getColumn1Panel());
@@ -124,10 +127,10 @@ public class SectionRetangularDialog extends JDialog implements ActionListener {
     private JPanel getColumn1Panel()
     {
     	int wc1 = 185;
-    	Dimension dimC1Panel    = new Dimension(wc1, 300);
-    	Dimension dimImgPanel   = new Dimension(wc1-20, 150);
+    	Dimension dimC1Panel    = new Dimension(wc1, 310);
+    	Dimension dimImgPanel   = new Dimension(wc1-20, 180);
     	Dimension dimLbl        = new Dimension(100, 20);
-    	Dimension dimTxtf       = new Dimension(60, 20);
+    	Dimension dimTxtf       = new Dimension(65, 20);
     	Dimension dimPanelLine  = new Dimension(wc1-20, 25);
     	
         JPanel column1Panel = new JPanel();
@@ -135,12 +138,11 @@ public class SectionRetangularDialog extends JDialog implements ActionListener {
 	    column1Panel.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgCrossSec_msg23")));
 	    this.setDimensionComponent(column1Panel, dimC1Panel);
 	    
-	    
         JPanel imagePanel = new JPanel();
-        imagePanel.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
-        imagePanel.setBorder(BorderFactory.createEtchedBorder());
 	    this.setDimensionComponent(imagePanel, dimImgPanel);
-	    
+        imagePanel.setLayout(new GridLayout(1,1,2,2));
+        imagePanel.setBackground(Color.BLACK);
+	    imagePanel.add(new JLabel(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SectionR.gif"))));
 	    
 		FlowLayout flow1;
         flow1 = new FlowLayout();
@@ -186,7 +188,7 @@ public class SectionRetangularDialog extends JDialog implements ActionListener {
     private JPanel getColumn2Panel()
     {
         JPanel column2Panel = new JPanel();
-	    this.setDimensionComponent(column2Panel, new Dimension(325,300));
+	    this.setDimensionComponent(column2Panel, new Dimension(325,310));
 	    column2Panel.setLayout(new BoxLayout(column2Panel, BoxLayout.Y_AXIS));
 	    
 	    column2Panel.add(getNamePanel());
@@ -220,7 +222,7 @@ public class SectionRetangularDialog extends JDialog implements ActionListener {
  
     private JPanel getSectionPanel()
     {
-    	Dimension dimPanel      = new Dimension(w, 245);
+    	Dimension dimPanel      = new Dimension(w, 255);
     	Dimension dimPanelLine  = new Dimension(w-20, 25);
     	Dimension dimLbl        = new Dimension(200, 20);
     	Dimension dimTxtf       = new Dimension(105, 20);
@@ -318,8 +320,8 @@ public class SectionRetangularDialog extends JDialog implements ActionListener {
         panelL7.add(txtf_FormFactorZ);
         
         JPanel panelL8 = new JPanel();
-	    this.setDimensionComponent(panelL8, new Dimension(305, 65));
-        panelL8.setLayout(new FlowLayout(FlowLayout.LEFT, 0, 10));
+	    this.setDimensionComponent(panelL8, new Dimension(305, 75));
+        panelL8.setLayout(new FlowLayout(FlowLayout.LEFT, 0, 15));
         panelL8.add(this.initMaterialPanel());  
     	
         sectionPanel.add(panelL1);
@@ -468,6 +470,7 @@ public class SectionRetangularDialog extends JDialog implements ActionListener {
 		{ 
     		newSection = new MeshRetangularSection();
 			newSection.setType(bundle.getString("dlgCrossSec_msg11")); // Retangular
+			newSection.setMaterial(meshModel.getMaterialsList().get(0));
 			meshModel.getSectionsList().add(newSection);
         	txtf_Name.setText(bundle.getString("dlgCrossSec_msg5") + (listNames.size() + 1));
         	txtf_b.setText(nf.format(1.0));

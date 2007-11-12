@@ -378,6 +378,7 @@ public class SectionGenericDialog extends JDialog implements ActionListener {
 		{ 
     		newSection = new MeshSection();
 			newSection.setType(bundle.getString("dlgCrossSec_msg10")); // Generic
+			newSection.setMaterial(meshModel.getMaterialsList().get(0));
 			meshModel.getSectionsList().add(newSection);
         	txtf_Name.setText(bundle.getString("dlgCrossSec_msg5") + (listNames.size() + 1));
         	txtf_Area.setText(nf.format(1.0));

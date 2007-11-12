@@ -39,10 +39,10 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerKFMRH;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMEV;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerKFMH;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerME;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMF;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMVFS;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMV;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.geo.controller.GeoPrepController;
 import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
@@ -160,13 +160,13 @@ public class MakeHoleRect2Command implements Command, Cloneable {
     	// cria os v�rtices
     	for (int i=0; i<points3d.size(); i++)
     	{
-    		OpEulerMVFS opMVFS = new OpEulerMVFS(dataStructure);
+    		OpEulerMV opMVFS = new OpEulerMV(dataStructure);
     		vert = opMVFS.makeVertex(points3d.get(i));
     		vertexList.add(vert);
     	}
     	
     	// cria arestas
-		OpEulerMEV opMEV= new OpEulerMEV(dataStructure);
+		OpEulerME opMEV= new OpEulerME(dataStructure);
 		edgeList.add(opMEV.makeEdge(vertexList.get(0), vertexList.get(1)));
 		edgeList.add(opMEV.makeEdge(vertexList.get(1), vertexList.get(2)));
 		edgeList.add(opMEV.makeEdge(vertexList.get(2), vertexList.get(3)));
@@ -179,7 +179,7 @@ public class MakeHoleRect2Command implements Command, Cloneable {
 		face2 = opMF.makeFace(heList);
 		
 		// cria��o do furo
-		OpEulerKFMRH opKFMRH = new OpEulerKFMRH(this.dataStructure);
+		OpEulerKFMH opKFMRH = new OpEulerKFMH(this.dataStructure);
 		opKFMRH.makeHole(face1, face2);
 
 		controller.renumElements();

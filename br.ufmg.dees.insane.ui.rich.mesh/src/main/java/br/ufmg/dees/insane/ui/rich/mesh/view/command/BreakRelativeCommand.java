@@ -30,6 +30,8 @@
 package br.ufmg.dees.insane.ui.rich.mesh.view.command;
 
 import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.LinkedList;
 import java.util.ResourceBundle;
 
 import javax.swing.JOptionPane;
@@ -38,9 +40,13 @@ import br.ufmg.dees.insane.commons.command.CancelCommand;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMEV;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMVFS;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Loop;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerME;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMF;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMV;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
@@ -62,9 +68,12 @@ public class BreakRelativeCommand implements Command, Cloneable {
     private MeshPrepController controller;
     private ArrayList<Object> selected = new ArrayList<Object>();
     private HalfEdgeDataStructure dataStructure;
-    private Edge oldEdge, newEdge1, newEdge2;
+    private Edge oldEdge;
+    private ArrayList<Edge> tempEdgesAdded;
+    private ArrayList<Face> originalFaces, facesToUpdate;
     private Vertex newVertex;
     private ResourceBundle bundle;
+    private Face currentFace;
     
 //  ****************************************************************************
 	
@@ -79,138 +88,315 @@ public class BreakRelativeCommand implements Command, Cloneable {
     /** The execute method. */
     public void execute()
     {
-    	Vertex v1, v2;
-    	IPoint3d p3d;
     	String msg = "";
     	this.frame = (InsaneInterface)intFrame.getOwner();
         this.controller = (MeshPrepController)this.intFrame.getView().getController();
         this.dataStructure = (this.intFrame.getController().getMeshModel()).getDataStructure();
+        this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
         this.selected = controller.getSelection();
-        bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
-
-    	if ((selected.size() == 1) && (selected.get(0) instanceof Edge))
+        this.originalFaces = new ArrayList<Face>();
+        this.facesToUpdate = new ArrayList<Face>();
+        
+    	if ((selected.size() == 1) && (selected.get(0) instanceof Face))
     	{	
-            Object obj = selected.get(0);
-			Edge edge = (Edge)obj;
-			if (edge.getShapeCurve() == null)
+    		currentFace = (Face)selected.get(0);
+			String elemType = (String)currentFace.getValue("ELEMTYPE");
+			Edge edge;
+			
+			if (elemType.equalsIgnoreCase("L2"))
 			{
-				v1 = edge.getVStart();
-				v2 = edge.getVEnd();
+				edge = dataStructure.getEdgesFace(currentFace).get(0);	
 
-				double deltaX = v2.getCoords().x - v1.getCoords().x;
-				double deltaY = v2.getCoords().y - v1.getCoords().y;
-				double deltaZ = v2.getCoords().z - v1.getCoords().z;
-				double lenght = v1.getCoords().distance(v2.getCoords());
-
-				double px = deltaX / lenght;
-				double py = deltaY / lenght;
-				double pz = deltaZ / lenght;
-
-				this.intFrame.getView().getDrawingArea().repaint();
-
-				BreakAtDialog dlg = new BreakAtDialog(intFrame);
-
-				// {"dlgBreakAt_msg0", "Quebrar a aresta "},
-				dlg.setTitle(bundle.getString("dlgBreakAt_msg0") + edge.getId());
-				dlg.setEdgeLenght(""+lenght);
-				dlg.setEdgeVStart(InquiryView.getVertexInfo(v1, bundle));
-				dlg.setEdgeVEnd(InquiryView.getVertexInfo(v2, bundle));
-				dlg.setVisible(true);
-
-				if (dlg.getOptionButton() == 0)
+				if (edge.getShapeCurve() == null)
 				{
-					double dst = dlg.getRelativeDistance();
-					double a = px * dst;
-					double b = py * dst;
-					double c = pz * dst;
-
-					int vRef = dlg.getReferenceVertex();
-					if (vRef == 1)
-					{
-						p3d = new IPoint3d(v1.getCoords().x + a, 
-								v1.getCoords().y + b,
-								v1.getCoords().z + c);
-					}
-					else
-					{
-						p3d = new IPoint3d(v2.getCoords().x + -a,
-								v2.getCoords().y + -b,
-								v2.getCoords().z + -c);
-					}
-
-					OpEulerMVFS opMVFS = new OpEulerMVFS(this.dataStructure);
-					newVertex = opMVFS.makeVertex(p3d);
-
-					this.breakAtIntersection(edge, newVertex);
-
-					// {"dlgBreakAt_msg14", "A aresta foi quebrada."},
+					this.storeFacesWithTheEdge(edge);
+					this.breakAt(edge);
+		    		frame.addToUndo((Command)this.clone());
 					frame.getStatusBar().addText(bundle.getString("dlgBreakAt_msg14"));
-
 					CancelCommand cmd = new CancelCommand(intFrame);
 					cmd.execute();
-				}
+				} // if (edge.getShapeCurve() == null)
+				
 				else
 				{
-					CancelCommand cmd = new CancelCommand(intFrame);
-					cmd.execute();
+		    		msg = bundle.getString("cmdBreak_msg4");
+		    		frame.getStatusBar().addText(msg);
+		    		JOptionPane.showMessageDialog(frame, msg,
+		    				bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
 				}
-			}
+			} // if (elemType.equalsIgnoreCase("L2"))
+			
 			else
 			{
-	    		msg = bundle.getString("cmdBreak_msg4");
+	    		msg = bundle.getString("cmdBreak_msg6");
 	    		frame.getStatusBar().addText(msg);
 	    		JOptionPane.showMessageDialog(frame, msg,
 	    				bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
 			}
-    	}
+    	} // if ((selected.size() == 1) && (selected.get(0) instanceof Face))
+    	
     	else
     	{
-    		// {"dlgBreakAt_msg15", "Selecione a aresta a ser quebrada."},
     		msg = bundle.getString("dlgBreakAt_msg15");
     		frame.getStatusBar().addText(msg);
     		JOptionPane.showMessageDialog(frame, msg,
     				bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
     	}
-    	controller.renumElements();
-		controller.getMeshModel().update();
 		selected.clear();
     }
     
 //  ****************************************************************************
     
-    /** Break de edge at vertex intersection. */
-    private void breakAtIntersection(Edge edge, Vertex vn)
+    /** Stores the original faces. */
+    private void storeFacesWithTheEdge(Edge edge)
     {
-    	Vertex eV1, eV2;
+		ArrayList<Face> faceList = dataStructure.getFacesWithTheEdge(edge);
+
+		for (int j=0; j<faceList.size(); j++)
+		{
+			Face face = faceList.get(j);
+			
+			if (!originalFaces.contains(face))
+			{
+				originalFaces.add(face);
+				if (!face.equals(currentFace)) 
+					{ facesToUpdate.add(face); }
+			}
+		}
+    } 
+    
+//  ****************************************************************************
+    
+    /** Breaks the edge at a relative position. */
+    private void breakAt(Edge edge)
+    {
+    	this.tempEdgesAdded = new ArrayList<Edge>();
     	
-    	eV1 = edge.getVStart();
-    	eV2 = edge.getVEnd();
+    	Vertex v1, v2;
+    	IPoint3d p3d;
     	
-		OpEulerMEV opMEV = new OpEulerMEV(dataStructure);
-		newEdge1 = opMEV.makeEdge(eV1, vn);
-		newEdge2 = opMEV.makeEdge(vn, eV2);
+    	v1 = edge.getVStart();
+    	v2 = edge.getVEnd();
+
+    	double deltaX = v2.getCoords().x - v1.getCoords().x;
+    	double deltaY = v2.getCoords().y - v1.getCoords().y;
+    	double deltaZ = v2.getCoords().z - v1.getCoords().z;
+    	double lenght = v1.getCoords().distance(v2.getCoords());
+
+    	double px = deltaX / lenght;
+    	double py = deltaY / lenght;
+    	double pz = deltaZ / lenght;
+
+    	this.intFrame.getView().getDrawingArea().repaint();
+
+    	BreakAtDialog dlg = new BreakAtDialog(intFrame);
+
+    	dlg.setTitle(bundle.getString("dlgBreakAt_msg0") + edge.getId());
+    	dlg.setEdgeLenght(""+lenght);
+    	dlg.setEdgeVStart(InquiryView.getVertexInfo(v1, bundle));
+    	dlg.setEdgeVEnd(InquiryView.getVertexInfo(v2, bundle));
+    	dlg.setVisible(true);
+
+    	if (dlg.getOptionButton() == 0)
+    	{
+    		double dst = dlg.getRelativeDistance();
+    		double a = px * dst;
+    		double b = py * dst;
+    		double c = pz * dst;
+
+    		int vRef = dlg.getReferenceVertex();
+    		if (vRef == 1)
+    		{
+    			p3d = new IPoint3d(v1.getCoords().x + a, 
+    					v1.getCoords().y + b,
+    					v1.getCoords().z + c);
+    		}
+    		else
+    		{
+    			p3d = new IPoint3d(v2.getCoords().x + -a,
+    					v2.getCoords().y + -b,
+    					v2.getCoords().z + -c);
+    		}
+    		
+    		oldEdge = edge;
+    		controller.remove(edge);
+
+    		OpEulerMV opMV = new OpEulerMV(this.dataStructure);
+    		newVertex = opMV.makeVertex(p3d);
+
+        	Vertex eV1 = edge.getVStart();
+        	Vertex eV2 = edge.getVEnd();
+        	
+    		OpEulerME opMEV = new OpEulerME(dataStructure);
+    		tempEdgesAdded.add(opMEV.makeEdge(eV1, newVertex));
+    		tempEdgesAdded.add(opMEV.makeEdge(newVertex, eV2));
+
+    		// Verify if this edge is a boundary of some face.
+    		if (!originalFaces.isEmpty()) { this.updateFaces(edge); }
+    		
+    		// Making new faces with the new edges
+    		this.makeNewfaces();
+    		
+    		// Renumerate all elements of the Planar-Subdivision.
+    		controller.renumElements();	
+
+    	    // Updates the model.
+    		controller.getMeshModel().update();
+    		
+		} // if (dlg.getOptionButton() == 0)
 		
-		oldEdge = edge;
-		controller.remove(edge);
-		controller.compose();
-		frame.addToUndo((Command)this.clone());
-    }    
-  
+		else
+		{
+			CancelCommand cmd = new CancelCommand(intFrame);
+			cmd.execute();
+		}
+	}
+    
+//  ****************************************************************************
+    
+    /** Updates the faces using the new edges. */
+	private void updateFaces(Edge edge)
+	{
+		OpEulerMF opMF = new OpEulerMF(dataStructure);
+		HalfEdge heL = edge.getLeftHalfEdge();
+		HalfEdge heR = edge.getRightHalfEdge();
+		LinkedList<HalfEdge> newHalfEdges;
+		LinkedList<Loop> newLoopList;
+		Boolean faceChanged;
+
+		for (int i=0; i<facesToUpdate.size(); i++)
+		{
+			Face face = facesToUpdate.get(i);
+			String elemType = (String)face.getValue("ELEMTYPE");
+
+			faceChanged = false;
+			newLoopList = new LinkedList<Loop>();
+
+			Iterator<Loop> itr_loop = face.getLoopList().iterator();
+			while(itr_loop.hasNext())
+			{
+				Loop loop = itr_loop.next();
+				LinkedList<HalfEdge> halfEdgesLoop = (LinkedList<HalfEdge>)loop.getHalfEdgeList(); 
+				
+				// Making a copy of each half-edge to a new list. 
+				newHalfEdges = new LinkedList<HalfEdge>();
+				for (int k=0; k<halfEdgesLoop.size(); k++)
+				{
+					newHalfEdges.add(halfEdgesLoop.get(k));
+				}
+
+				// Making a new loop.
+				Loop newLoop = new Loop();
+			
+				// Verify if the new loop will receive new half-edges.
+				if ( (newHalfEdges.contains(heL)) || (newHalfEdges.contains(heR)) )
+				{
+					if (newHalfEdges.contains(heL))
+					{ 
+						int index = newHalfEdges.indexOf(heL);
+						newHalfEdges.remove(index);
+						
+						for (int j=0; j<tempEdgesAdded.size(); j++)
+						{
+							Edge ed = tempEdgesAdded.get(j);
+							newHalfEdges.add(index, ed.getLeftHalfEdge());
+							newLoop.setHalfEdgeList((LinkedList<HalfEdge>)newHalfEdges);
+							index++;
+						}
+					}
+					else if (newHalfEdges.contains(heR))
+					{ 
+						int index = newHalfEdges.indexOf(heR);
+						newHalfEdges.remove(index);
+						
+						for (int j=tempEdgesAdded.size()-1; j>=0; j--)
+						{
+							Edge ed = tempEdgesAdded.get(j);
+							newHalfEdges.add(index, ed.getRightHalfEdge());
+							
+							newLoop.setHalfEdgeList((LinkedList<HalfEdge>)newHalfEdges);
+							index++;
+						}
+					}
+					
+					newLoop.setId(loop.getId());
+					newLoopList.add(newLoop);
+					faceChanged = true;
+					
+				} // if
+				else
+				{
+					newLoop.setHalfEdgeList(newHalfEdges);
+					newLoop.setId(loop.getId());
+					newLoopList.add(newLoop);
+				}
+			}// while
+			
+			// Makes a new face.
+			if (faceChanged)
+			{
+				Face newFace = new Face();
+				newFace.setIndex(face.getId());
+				newFace.setPlanarSubdivision(face.getPlanarSubdivision());
+				newFace.setLoopList(newLoopList);
+				newFace.setValue("ELEMTYPE", elemType);
+				opMF.addFace(newFace);
+				facesToUpdate.set(i, newFace);
+			}
+			
+		}// for
+	}        
+    
+//  ****************************************************************************
+    
+    /** Makes new faces with each new edge. */
+    private void makeNewfaces()
+    {
+		// Making new faces with the new edges.
+		for (int k=0; k<tempEdgesAdded.size(); k++)
+		{
+			Edge edge = tempEdgesAdded.get(k);
+			HalfEdge heL = edge.getLeftHalfEdge(); 
+			HalfEdge heR = edge.getRightHalfEdge(); 
+			
+    		// Making a HalfEdge List
+    		LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
+    		heList.add(heL);
+    		heList.add(heR);
+			
+    		OpEulerMF opMF = new OpEulerMF(dataStructure);
+    		Face newFace = opMF.makeFace(heList);
+    		newFace.setValue("ELEMTYPE", "L2");
+    		newFace.setIndex("E" + dataStructure.getNumberOfFaces());
+    		newFace.getLoopList().get(0).setId("L0-E" + dataStructure.getNumberOfFaces());
+		}
+    }
+    
 //  ****************************************************************************
 	
     /** Remake the old edge. */
     public void undo()
     {
     	PlanarSubdivision plnSub = dataStructure.getPlanarSubdivision();
+    	OpEulerMF opMF = new OpEulerMF(dataStructure);
+		
+    	controller.remove(newVertex);
     	
-    	OpEulerMEV opMEV = new OpEulerMEV(dataStructure);
-		if (!plnSub.getEdgeList().contains(oldEdge)) { opMEV.addEdge(oldEdge); }
+    	OpEulerME opME = new OpEulerME(dataStructure);
+		if (!plnSub.getEdgeList().contains(oldEdge)) { opME.addEdge(oldEdge); }
+		
 
-		controller.remove(newEdge1);
-		controller.remove(newEdge2);
-		controller.remove(newVertex);
+    	// Composes the original faces.
+		if (!originalFaces.isEmpty())
+    	{
+    		for (int i=0; i<originalFaces.size(); i++)
+    		{
+    			Face face = originalFaces.get(i);
+    			opMF.addFace(face);
+    		}
+    	}
+    	
 		controller.renumElements();
-		controller.compose();
 		controller.getMeshModel().update();
     }
 	

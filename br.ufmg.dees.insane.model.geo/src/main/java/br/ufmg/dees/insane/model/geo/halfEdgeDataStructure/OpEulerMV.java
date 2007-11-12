@@ -11,7 +11,7 @@ import br.ufmg.dees.insane.util.IPoint3d;
  * @since 07/02/2007
  * @version 11/09/2007
  */
-public class OpEulerMVFS {
+public class OpEulerMV {
 	
 	private HalfEdgeDataStructure dataStructure;
 	private IPoint3d p3d;
@@ -26,7 +26,7 @@ public class OpEulerMVFS {
 	 * @param mdlHE: the half-edge data structure of the model.
 	 * @param pt: the 3d point that will compose the vertex.
 	 */
-	public OpEulerMVFS(HalfEdgeDataStructure mdlHE)
+	public OpEulerMV(HalfEdgeDataStructure mdlHE)
 	{
 		this.dataStructure = mdlHE;
 	}

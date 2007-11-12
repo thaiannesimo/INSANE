@@ -36,8 +36,8 @@ import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMEV;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMVFS;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerME;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMV;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.geo.controller.GeoPrepController;
 import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
@@ -93,7 +93,7 @@ public class AddQuadMouseCommand implements Command, Cloneable {
 		if (clicks % 3 == 1) 
 		{
 			p3d1 = new IPoint3d(po.getX(), po.getY(), intFrame.getZCoord());
-    		OpEulerMVFS opMVFS = new OpEulerMVFS(this.dataStructure);
+    		OpEulerMV opMVFS = new OpEulerMV(this.dataStructure);
     		vIni = opMVFS.makeVertex(p3d1);
     		if (opMVFS.isNewVertex()) { newVertex.add(vIni); }
 			PreviewLineCommand pl = new PreviewLineCommand(intFrame);
@@ -109,7 +109,7 @@ public class AddQuadMouseCommand implements Command, Cloneable {
 		else if (clicks % 3 == 2) 
 		{
 			p3d = new IPoint3d(po.getX(), po.getY(), intFrame.getZCoord());
-    		OpEulerMVFS opMVFS = new OpEulerMVFS(this.dataStructure);
+    		OpEulerMV opMVFS = new OpEulerMV(this.dataStructure);
     		vTemp = opMVFS.makeVertex(p3d);
     		controller.getModel().update();
 			
@@ -138,7 +138,7 @@ public class AddQuadMouseCommand implements Command, Cloneable {
 			p3d2 = new IPoint3d(po.getX(), po.getY(), intFrame.getZCoord());
 			if(p3d2.getX()!=p3d1.getX() || p3d2.getY()!=p3d1.getY() || p3d2.getZ()!=p3d1.getZ() )
 			{
-		    	OpEulerMVFS opMVFS = new OpEulerMVFS(this.dataStructure);
+		    	OpEulerMV opMVFS = new OpEulerMV(this.dataStructure);
 		    	vFin = opMVFS.makeVertex(p3d2);
 		    	if (opMVFS.isNewVertex()) { newVertex.add(vFin); }
 				da.setMovedCommand(null);
@@ -146,7 +146,7 @@ public class AddQuadMouseCommand implements Command, Cloneable {
 				da.setShape(null);
 				quadCurve = new QuadraticCurve(p3d1, ctrl, p3d2);
 				
-				OpEulerMEV opMEV = new OpEulerMEV(dataStructure);
+				OpEulerME opMEV = new OpEulerME(dataStructure);
 				edgeCurve = opMEV.makeEdge(vIni, vFin, quadCurve);
 				
 				if (opMEV.isNewEdge() == false)
@@ -193,11 +193,11 @@ public class AddQuadMouseCommand implements Command, Cloneable {
 	/** Redo method.*/
 	public void redo() 
 	{
-		OpEulerMVFS opMVFS = new OpEulerMVFS(dataStructure);
+		OpEulerMV opMVFS = new OpEulerMV(dataStructure);
 		for (int i=0; i<newVertex.size(); i++)
 			{ opMVFS.addVertex(newVertex.get(i)); }
 		
-		OpEulerMEV opMEV = new OpEulerMEV(dataStructure);
+		OpEulerME opMEV = new OpEulerME(dataStructure);
 		opMEV.addEdge(edgeCurve);
 		
 		controller.compose();

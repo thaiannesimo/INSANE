@@ -34,9 +34,9 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMEV;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerME;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMF;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMVFS;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMV;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.geo.controller.GeoPrepController;
@@ -95,8 +95,8 @@ public class DeleteCommand implements Command, Cloneable {
     	ArrayList<Object> subListObj;
     	Object obj;
     	PlanarSubdivision plnSub = dataStructure.getPlanarSubdivision();
-		OpEulerMVFS opMVFS = new OpEulerMVFS(dataStructure);
-		OpEulerMEV opMEV = new OpEulerMEV(dataStructure);
+		OpEulerMV opMVFS = new OpEulerMV(dataStructure);
+		OpEulerME opMEV = new OpEulerME(dataStructure);
 		OpEulerMF opMF = new OpEulerMF(dataStructure);
     	
         ListIterator<ArrayList<Object>> itr1 = objectsRemoved.listIterator();

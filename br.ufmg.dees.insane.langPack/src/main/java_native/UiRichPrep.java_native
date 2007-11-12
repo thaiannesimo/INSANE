@@ -98,7 +98,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"uiRotation", "Rotation..."},
 		{"uiScale", "Scale..."},
 		{"uiStretch", "Stretch / Move"},
-		{"uiRegion", "Make Face"},
+		{"uiRegion", "Make Region"},
 		{"uiMakeHole", "Insert poligonal hole"},
 		{"uiMakeHoleCir", "Insert circular hole"},
 		{"uiMakeHoleRet", "Inserir retangular hole"},
@@ -113,7 +113,8 @@ public class UiRichPrep extends ListResourceBundle {
 		{"uiMesh_MkCurve", "Define curv"},
 		{"uiMesh_MkRegion2", "Region Lofting"},
 		{"uiMesh_MkRegion3", "Region Trilinear"},
-		{"uiMesh_MkRegion4", "Region Bilinear"},	
+		{"uiMesh_MkRegion4", "Region Bilinear"},
+		{"uiMesh_L2ToL3OrL4", "Element L3 ou L4..."},
 		
 		
 		// Menu Node
@@ -155,7 +156,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"uiMnuInquiry", "Inquiry"},
 		{"uiSelectElement", "List"},
 		{"uiDistance", "Distance"},
-		{"uiPlanarSubdivision", "Planar Subdivision..."},
+		{"uiPlanarSubdivision", "Data of the Model..."},
 		
 		//Menu Window
 		{"uiMnuWindow", "Window"},
@@ -175,8 +176,8 @@ public class UiRichPrep extends ListResourceBundle {
 		{"uiMnuDraw", "Draw"},
 		{"uiVertex", "Point"},
 		{"uiEdge", "Line"},
-		{"uiFace", "Poligonal face"},
-		{"uiFaceC", "Circular face"},
+		{"uiFace", "Poligonal region"},
+		{"uiFaceC", "Circular region"},
 		{"uiPolyline", "PolyLine"},
 		{"uiRectangle", "Rectangle"},
 		{"uiQuadraticCurve", "Quadratic Curve"},
@@ -203,12 +204,12 @@ public class UiRichPrep extends ListResourceBundle {
 		{"uiSelect", "One by one"},
 		{"uiSelectByLine", "Select by Line"},
 		{"uiSelectByWindow", "Select by window"},
-		{"uiSelectAllFaces", "Select all faces"},
+		{"uiSelectAllFaces", "Select all regions"},
 		{"uiSelectAllEdges", "Select all Edges"},
 		{"uiSelectAllVertex", "Select all vertex"},
 		{"uiSelectAllNodes", "All nodes"},
 		{"uiSelectAllBarElem", "All frame elements"},
-		{"uiSelectAllParElem", "All parametric elements."},
+		{"uiSelectAllParElem", "All plane elements."},
 		{"uiSelectAll", "Select all"},
 		{"uiUnselectAll", "Remove Selection"},
 		
@@ -288,6 +289,8 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgInfoMsg", "Information"},
 		{"dlgSelectMsg", "Select some elements."},
 		{"dlgSelectNode", "Select some nodes."},
+		{"dlgSelectFramedEl", "Select any framed elements."},
+		{"dlgSelectPlaneEl", "Select any plane elements."},
 		{"dlgSelectFace", "Select two faces to make a hole."},
 		{"dlgSelectHole", "Select the hole that will be removed."},
 		{"dlgExistFace", "Already exist a face ot hole inside this bondary."},
@@ -482,6 +485,13 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgDivide_msg7", "The value is not an integer."},
 		
 		
+		// DivideInL3OrL4 Dialog
+		{"dlgL3OrL4_msg1", "Tranform L2"},
+		{"dlgL3OrL4_msg2", "New element"},
+		{"dlgL3OrL4_msg3", "with 3 nodes"},
+		{"dlgL3OrL4_msg4", "with 4 nodes"},
+		{"dlgL3OrL4_msg5", "The selected element isn't a L2!"},
+
 		
 		// Draw Circle Dialog
 		{"dlgCircle_msg1", "Circle"},
@@ -784,9 +794,12 @@ public class UiRichPrep extends ListResourceBundle {
 		{"cmdSelect_msg17", "Select objets before apply the command."},
 		{"cmdSelect_msg18", "Select some vertex..."},
 		{"cmdSelect_msg19", "Select some edges..."},
-		{"cmdSelect_msg20", "Select only Vertex / Node"},
-		{"cmdSelect_msg21", "Select only Edge / Frame Element"},
-		{"cmdSelect_msg22", "Select only Face / Element"},
+		{"cmdSelect_msg20", "Select only Vertex"},
+		{"cmdSelect_msg21", "Select only Edge"},
+		{"cmdSelect_msg22", "Select only Region"},
+		{"cmdSelect_msg23", "Select only Node"},
+		{"cmdSelect_msg24", "Select only Frame Element"},
+		{"cmdSelect_msg25", "Select only Plane Element"},
 		
 		
 		// Command New
@@ -909,6 +922,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"cmdBreak_msg3", "The intersection of this edges is at point: "},
 		{"cmdBreak_msg4", "It's not possible to break curve edges."},
 		{"cmdBreak_msg5", "The break at intersection is only valid to edges without curve."},
+		{"cmdBreak_msg6", "The selected element is not a L2."},
 		
 		
 		// Command Move Vertex / Edge
@@ -939,6 +953,10 @@ public class UiRichPrep extends ListResourceBundle {
 		{"cmdDivide_msg2", " ] parts."},
 		{"cmdDivide_msg3", " new vertex was inserted on the edge."},
 		
+		// Command Show/Hide
+		{"cmdShow_msg1", "All elements are visible now."},
+		{"cmdShow_msg2", "Any elements has been setted to invisible."},
+		{"cmdShow_msg3", "Any elements has been setted to visible."},
 		
 //------------------------------------------------------------------------------
 //                  Commands to FEM Model

@@ -50,24 +50,6 @@ public class CircleDraw extends Draw{
     private Color color;
     private float width;	
 
-//    /** The default constructor. */
-//    public CircleDraw(){
-//    }
-//
-//    /**
-//     * This constructor receives three parameters:
-//     * 
-//     * @param c: the center of the circle;
-//     * @param ps: the start point;
-//     * @param obj: the object that this class represents.
-//     */
-//    public CircleDraw(Point c, Point ps, Object represents){
-//        this.setLocation(c);
-//        this.center = c;
-//        this.pStart = ps;
-//        this.setRepresents(represents);
-//    }
-
     /**
      * This constructor receives four parameters:
      * 

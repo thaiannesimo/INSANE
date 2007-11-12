@@ -83,7 +83,6 @@ public class ElementPointLoadsDialog extends JDialog implements ActionListener {
     private String[] columnName;
     private double lenght;
     private double dist;
-    
 
 //	****************************************************************************  	
     
@@ -340,14 +339,6 @@ public class ElementPointLoadsDialog extends JDialog implements ActionListener {
         for (int i=4; i<=9; i++)
         	{ tablePointLoads.getColumnModel().getColumn(i).setPreferredWidth(65); }
         
-//  		TableColumnModel columnModel = tablePointLoads.getColumnModel();
-//    	for (int i=1; i<=9; i++)
-//        { 
-//      		JTextField txtf = new JTextField("");
-//        	txtf.setBackground(new Color(255,255,204));
-//        	columnModel.getColumn(i).setCellEditor(new DefaultCellEditor(txtf)); 
-//        }
-
   		JScrollPane scrollPanel = new JScrollPane(tablePointLoads);
   		scrollPanel.setBorder(BorderFactory.createLoweredBevelBorder());
   		scrollPanel.setAutoscrolls(true);

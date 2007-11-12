@@ -36,8 +36,8 @@ import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMEV;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMVFS;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerME;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMV;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.geo.controller.GeoPrepController;
 import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
@@ -92,7 +92,7 @@ public class AddArcMouseCommand implements Command, Cloneable {
 		if (clicks == 1) 
 		{
 			p3d1 = new IPoint3d(po.getX(), po.getY(), intFrame.getZCoord());
-    		OpEulerMVFS opMVFS = new OpEulerMVFS(this.dataStructure);
+    		OpEulerMV opMVFS = new OpEulerMV(this.dataStructure);
     		vTemp = opMVFS.makeVertex(p3d1);
     		controller.getModel().update();
     		PreviewLineCommand pl = new PreviewLineCommand(intFrame);
@@ -107,7 +107,7 @@ public class AddArcMouseCommand implements Command, Cloneable {
 		else if (clicks == 2) 
 		{
 			p3d2 = new IPoint3d(po.getX(), po.getY(), intFrame.getZCoord());
-    		OpEulerMVFS opMVFS = new OpEulerMVFS(this.dataStructure);
+    		OpEulerMV opMVFS = new OpEulerMV(this.dataStructure);
     		vIni = opMVFS.makeVertex(p3d2);
 			if (opMVFS.isNewVertex()) { newVertex.add(vIni); }
 			PreviewArcCommand par = new PreviewArcCommand(intFrame);
@@ -139,12 +139,12 @@ public class AddArcMouseCommand implements Command, Cloneable {
 				Arc arc = new Arc(p3d1, p3d2, p3d3, pAxis);
 				
 				// Recupera o final do arco para criar o v�rtice
-		    	OpEulerMVFS opMVFS = new OpEulerMVFS(this.dataStructure);
+		    	OpEulerMV opMVFS = new OpEulerMV(this.dataStructure);
 		    	vFin = opMVFS.makeVertex(arc.getEnd());
 		    	if (opMVFS.isNewVertex()) { newVertex.add(vFin); }
 				
 				// cria a aresta
-				OpEulerMEV opMEV = new OpEulerMEV(dataStructure);
+				OpEulerME opMEV = new OpEulerME(dataStructure);
 				edgeCurve = opMEV.makeEdge(vIni, vFin, arc);
 				
 				if (opMEV.isNewEdge() == false)
@@ -194,11 +194,11 @@ public class AddArcMouseCommand implements Command, Cloneable {
 	/** Redo method.*/
 	public void redo() 
 	{		
-		OpEulerMVFS opMVFS = new OpEulerMVFS(dataStructure);
+		OpEulerMV opMVFS = new OpEulerMV(dataStructure);
 		for (int i=0; i<newVertex.size(); i++)
 			{ opMVFS.addVertex(newVertex.get(i)); }
 		
-		OpEulerMEV opMEV = new OpEulerMEV(dataStructure);
+		OpEulerME opMEV = new OpEulerME(dataStructure);
 		opMEV.addEdge(edgeCurve);
 		
 		controller.compose();

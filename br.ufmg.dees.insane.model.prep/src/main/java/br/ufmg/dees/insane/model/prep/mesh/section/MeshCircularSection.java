@@ -52,5 +52,37 @@ public class MeshCircularSection extends MeshSection {
 		this.raio = raio;
 	}
 
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.model.prep.mesh.section.MeshSection#getArea()
+	 */
+	public double getArea()
+	{
+	    return Math.PI * raio * raio;
+	}
 
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.model.prep.mesh.section.MeshSection#getIx()
+	 */
+	public double getIx()
+	{
+		return Math.PI * Math.pow(raio,4) / 2;
+	}
+	  
+
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.model.prep.mesh.section.MeshSection#getIy()
+	 */
+	public double getIy()
+	{
+	    return Math.PI * Math.pow(raio,4) / 4;
+	} 
+	
+
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.model.prep.mesh.section.MeshSection#getIz()
+	 */
+	public double getIz()
+	{
+	    return Math.PI * Math.pow(raio,4) / 4;
+	}	
 }

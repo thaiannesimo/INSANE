@@ -926,6 +926,9 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 		
 		selectToolBar.setName(bundle.getString("uiSelectToolBar"));
 		btnSelect.setToolTipText(bundle.getString("uiMnuSelect"));
+		btnSelectVertex.setToolTipText(bundle.getString("cmdSelect_msg20"));
+		btnSelectEdge.setToolTipText(bundle.getString("cmdSelect_msg21"));
+		btnSelectFace.setToolTipText(bundle.getString("cmdSelect_msg22"));
 		btnSelectClear.setToolTipText(bundle.getString("uiUnselectAll"));
 
 

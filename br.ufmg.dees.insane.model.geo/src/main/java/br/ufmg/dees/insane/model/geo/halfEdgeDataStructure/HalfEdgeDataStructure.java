@@ -40,7 +40,7 @@ import br.ufmg.dees.insane.util.geometry.Circle;
  * 
  * @author Penna, Samuel & Ferreira, Reginaldo & Pitangueira, Roque.
  * @since 2006
- * @version 11/09/2007
+ * @version 08/11/2007
  */
 public class HalfEdgeDataStructure implements Serializable {
 
@@ -361,8 +361,10 @@ public class HalfEdgeDataStructure implements Serializable {
 	while (it1.hasNext()) {
 	    loop = it1.next();
 	    Iterator<HalfEdge> it2 = (loop.getHalfEdgeList()).iterator();
-	    while (it2.hasNext()) {
-		verticesFace.add(it2.next().getVertex());
+	    while (it2.hasNext()) 
+	    {
+	    	Vertex v = it2.next().getVertex();
+	    	if (!verticesFace.contains(v)) { verticesFace.add(v); } 	
 	    }
 	}
 	return verticesFace;

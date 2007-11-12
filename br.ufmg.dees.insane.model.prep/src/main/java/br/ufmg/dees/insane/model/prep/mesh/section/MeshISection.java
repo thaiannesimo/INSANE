@@ -37,9 +37,10 @@ public class MeshISection extends MeshSection {
 	private static final long serialVersionUID = 1L;
 	
 	private double bf;
-	private double h;
+	private double d;
 	private double tf;
 	private double tw;
+	private double h1;
 	/**
 	 * @return the bf
 	 */
@@ -55,14 +56,14 @@ public class MeshISection extends MeshSection {
 	/**
 	 * @return the h
 	 */
-	public double getH() {
-		return h;
+	public double getD() {
+		return d;
 	}
 	/**
 	 * @param h the h to set
 	 */
-	public void setH(double h) {
-		this.h = h;
+	public void setD(double d) {
+		this.d = d;
 	}
 	/**
 	 * @return the tf
@@ -88,6 +89,49 @@ public class MeshISection extends MeshSection {
 	public void setTw(double tw) {
 		this.tw = tw;
 	}
+	
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.model.prep.mesh.section.MeshSection#getArea()
+	 */
+	public double getArea()
+	{
+		h1 = d - 2 * tf;
+	    double area = (bf * d) - (h1 * (bf - tw));
+	    return area;
+	}
 
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.model.prep.mesh.section.MeshSection#getIx()
+	 */
+	public double getIx()
+	{
+	    double Ix = 0.0;
+	    return Ix;
+	}
+	  
 
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.model.prep.mesh.section.MeshSection#getIy()
+	 */
+	public double getIy()
+	{
+		h1 = d - 2 * tf;
+	    double t1, t2, t3;
+	    t1 = tw*Math.pow(h1,3)/12;
+	    t2 = bf*Math.pow(tf,3)/12;
+	    t3 = (h1 + tf) / 2;
+	    double Iy = t1 + 2*(t2 + bf*tf*Math.pow(t3,2));    
+	    return Iy;
+	} 
+	
+
+	/* (non-Javadoc)
+	 * @see br.ufmg.dees.insane.model.prep.mesh.section.MeshSection#getIz()
+	 */
+	public double getIz()
+	{
+		h1 = d - 2 * tf;
+	    double Iz = (2*tf*Math.pow(bf,3)/12) + (h1*Math.pow(tw,3)/12);
+	    return Iz;
+	}	
 }

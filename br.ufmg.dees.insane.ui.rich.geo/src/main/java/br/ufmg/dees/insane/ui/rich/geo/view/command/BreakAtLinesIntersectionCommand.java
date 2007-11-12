@@ -39,8 +39,8 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMEV;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMVFS;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerME;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMV;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.geo.controller.GeoPrepController;
@@ -97,7 +97,7 @@ public class BreakAtLinesIntersectionCommand implements Command, Cloneable {
 
 				if (po != null)
 				{
-					OpEulerMVFS opMVFS = new OpEulerMVFS(this.dataStructure);
+					OpEulerMV opMVFS = new OpEulerMV(this.dataStructure);
 					IPoint3d p3d = new IPoint3d(po.getX(), po.getY(), edge1.getVStart().getCoords().getZ());
 					newVertex = opMVFS.makeVertex(p3d);
 					this.breakAtIntersection(edge1, newVertex);
@@ -196,7 +196,7 @@ public class BreakAtLinesIntersectionCommand implements Command, Cloneable {
     	eV1 = edge.getVStart();
     	eV2 = edge.getVEnd();
     	
-		OpEulerMEV opMEV = new OpEulerMEV(dataStructure);
+		OpEulerME opMEV = new OpEulerME(dataStructure);
 		newEdge1 = opMEV.makeEdge(eV1, vn);
 		newEdge2 = opMEV.makeEdge(vn, eV2);
 		
@@ -213,7 +213,7 @@ public class BreakAtLinesIntersectionCommand implements Command, Cloneable {
     {
     	PlanarSubdivision plnSub = dataStructure.getPlanarSubdivision();
     	
-    	OpEulerMEV opMEV = new OpEulerMEV(dataStructure);
+    	OpEulerME opMEV = new OpEulerME(dataStructure);
 		if (!plnSub.getEdgeList().contains(oldEdge)) { opMEV.addEdge(oldEdge); }
 
 		controller.remove(newEdge1);

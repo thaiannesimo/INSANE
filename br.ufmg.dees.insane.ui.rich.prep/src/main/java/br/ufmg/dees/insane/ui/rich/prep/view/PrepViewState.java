@@ -84,20 +84,21 @@ public class PrepViewState extends ViewState implements Serializable {
     /** Initializes the state of the MeshPrepModel elements. */
     public void initMeshVisualizables()
     {
-    	this.getVertexVisualizable().setColor(Color.WHITE);
-    	this.getVertexVisualizable().setLabelColor(Color.WHITE);
+    	this.getVertexVisualizable().setColor(Color.YELLOW);
+    	this.getVertexVisualizable().setLabelColor(Color.YELLOW);
     	this.getVertexVisualizable().setCtrlPointsColor(Color.MAGENTA);
     	this.getVertexVisualizable().setCtrlPtsOn(false);
     	this.getVertexVisualizable().setLabelOn(true);
     	this.getVertexVisualizable().setMarkSize(6);
     	this.getVertexVisualizable().setMarkType((byte)9);
     	
-    	this.getEdgeVisualizable().setColor(Color.YELLOW);
-    	this.getEdgeVisualizable().setLabelColor(Color.YELLOW);
-    	this.getEdgeVisualizable().setLabelOn(true);
+    	this.getEdgeVisualizable().setColor(Color.CYAN);
+    	this.getEdgeVisualizable().setLabelColor(Color.CYAN);
+    	this.getEdgeVisualizable().setLabelOn(false);
+    	this.getEdgeVisualizable().setWidth(1.0f);
     	
-    	this.getFaceVisualizable().setColor(new Color(150,0,0));
-    	this.getFaceVisualizable().setLabelColor(Color.GREEN);
+    	this.getFaceVisualizable().setColor(new Color(0,204,204));
+    	this.getFaceVisualizable().setLabelColor(Color.WHITE);
     	this.getFaceVisualizable().setLabelOn(false);
     	this.getFaceVisualizable().setFillType("TRANSPARENT");
     }
@@ -118,6 +119,7 @@ public class PrepViewState extends ViewState implements Serializable {
     	this.getEdgeVisualizable().setColor(Color.WHITE);
     	this.getEdgeVisualizable().setLabelColor(Color.WHITE);
     	this.getEdgeVisualizable().setLabelOn(true);
+    	this.getEdgeVisualizable().setWidth(1.0f);
     	
     	this.getFaceVisualizable().setColor(new Color(153,255,153));
     	this.getFaceVisualizable().setLabelColor(Color.GREEN);

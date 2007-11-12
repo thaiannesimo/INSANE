@@ -35,12 +35,17 @@ import java.awt.Stroke;
 import java.awt.geom.Area;
 import java.awt.geom.GeneralPath;
 import java.util.ArrayList;
+import java.util.LinkedList;
 import java.util.Vector;
+
+import br.ufmg.dees.insane.model.geo.computationalGeometry.ComputationalGeometry;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
 
 /**
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since	13/06/2007
- * @version 03/10/2007
+ * @version 08/11/2007
  */
 public class AreaGPDraw extends Draw {
 	
@@ -55,9 +60,10 @@ public class AreaGPDraw extends Draw {
 	public static final byte OPAQUE	= 3;
 	private byte fillType = 2;
 	private float intensity = 0.5f;
-	private Float lineWidth = 2.0f;
-	private Color faceColor = Color.GREEN;
-	private Color fillColor = Color.GREEN;
+	private Float lineWidth = 1.0f;
+	private Color faceColor = Color.BLUE;
+	private Color fillColor = Color.MAGENTA;
+	private Face face;
 	
 //	****************************************************************************
 	
@@ -67,7 +73,7 @@ public class AreaGPDraw extends Draw {
 		this.facePolygons = facePolygons;
 		this.faceGenPaths = faceGenPaths;
 		this.setRepresents(represents);
-		this.getPoints();
+		this.face = (Face)represents;
 	}
 	
 //	****************************************************************************
@@ -89,50 +95,48 @@ public class AreaGPDraw extends Draw {
 	{
 		faceArea = new Area();
 		faceArea.add(new Area(faceGenPaths.get(0)));
-
-		if (this.faceGenPaths.size() > 1)
+		
+		if (faceArea.isEmpty())
 		{
-			for (int i=1; i<faceGenPaths.size(); i++)
-			{
-				Area ar = new Area(faceGenPaths.get(i));
-				faceArea.subtract(ar);
-			}
-		}
-
-		switch (this.fillType)
-		{
-		case NONE:
-		{ 
-			g2.setStroke(new BasicStroke(lineWidth+2, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+			g2.setStroke(new BasicStroke(lineWidth, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
 			g2.setColor(faceColor);
-			
-			for (int k=0; k<faceGenPaths.size(); k++)
+			GeneralPath gPath = (faceGenPaths.get(0));
+			g2.draw(gPath);
+		}
+		else
+		{
+			// Verifica se existem geometrias internas (= furos)
+			if (this.faceGenPaths.size() > 1)
 			{
-				GeneralPath gPath = (faceGenPaths.get(k));
+				for (int i=1; i<faceGenPaths.size(); i++)
+				{
+					Area ar = new Area(faceGenPaths.get(i));
+					faceArea.subtract(ar);
+					
+					g2.setStroke(new BasicStroke(lineWidth, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+					g2.setColor(faceColor);
+					GeneralPath gPath = (faceGenPaths.get(i));
+					g2.draw(gPath);
+				}
+			}
+
+			// verifica se representa a geometria de um círculo.
+			LinkedList<HalfEdge> heLoop = (LinkedList<HalfEdge>)face.getLoopList().get(0).getHalfEdgeList();
+			int nHe = heLoop.size();
+			if ((nHe == 2) && (heLoop.get(0).getVertex() == heLoop.get(1).getVertex()))
+			{
+				g2.setStroke(new BasicStroke(lineWidth, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+				g2.setColor(faceColor);
+				GeneralPath gPath = (faceGenPaths.get(0));
 				g2.draw(gPath);
 			}
-			break; 
-		}
-		case TRANSPARENT:
-		{
-			Color color = this.fillColor;
-			float red = (color.getRed()/255f);
-			float green = (color.getGreen()/255f);
-			float blue = (color.getBlue()/255f);
-			Color trans = new Color(red,green,blue,intensity);
-			g2.setPaint(trans);
-			g2.setStroke(new BasicStroke(0.0f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-			g2.fill(faceArea);
-			break;
-		}
-		case OPAQUE:
-		{
-			Color color = this.fillColor;
-			g2.setPaint(color);
-			g2.fill(faceArea);
-			break;
-		}
-		}
+			else
+			{
+				this.fillArea(g2);
+			}
+			
+
+		} // else closed area
 
 		Stroke currentStroke = g2.getStroke();
 
@@ -142,13 +146,67 @@ public class AreaGPDraw extends Draw {
 	
 //	****************************************************************************
 	
+	/** Fills the area. */
+	private void fillArea(Graphics2D g2)
+	{
+		switch (this.fillType)
+		{
+			case NONE:
+			{ 
+				g2.setStroke(new BasicStroke(lineWidth*2, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+				g2.setColor(faceColor);
+				
+				for (int k=0; k<faceGenPaths.size(); k++)
+				{
+					GeneralPath gPath = (faceGenPaths.get(k));
+					g2.draw(gPath);
+				}
+				break; 
+			}
+			case TRANSPARENT:
+			{
+				Color color = this.fillColor;
+				float red = (color.getRed()/255f);
+				float green = (color.getGreen()/255f);
+				float blue = (color.getBlue()/255f);
+				Color trans = new Color(red,green,blue,intensity);
+				g2.setPaint(trans);
+				g2.fill(faceArea);
+				break;
+			}
+			case OPAQUE:
+			{
+				Color color = this.fillColor;
+				g2.setPaint(color);
+				g2.fill(faceArea);
+				break;
+			}
+		}
+	}
+	
+//	****************************************************************************
+	
 	/** Fills the selected area. */
 	private void selectedDraw(Graphics2D g2)
 	{
-		Color trans = new Color(0.0f,1.0f,1.0f,0.5f);
-		g2.setPaint(trans);
-		g2.fill(faceArea);
-		g2.draw(faceArea);
+		if (faceArea.isEmpty())
+		{
+			g2.setStroke(new BasicStroke(lineWidth+1, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+			g2.setColor(Color.RED);
+			GeneralPath gPath = (faceGenPaths.get(0));
+			g2.draw(gPath);
+		}
+		else
+		{	
+			Color color = Color.RED;
+			float red   = (color.getRed()/255f);
+			float green = (color.getGreen()/255f);
+			float blue  = (color.getBlue()/255f);
+			Color selectColor = new Color(red,green,blue,0.5f);
+			g2.setPaint(selectColor);
+			g2.fill(faceArea);
+		}
+
 	}
 	
 //	****************************************************************************
@@ -191,43 +249,40 @@ public class AreaGPDraw extends Draw {
 		Polygon shape = this.facePolygons.get(0);
 		double xCenter = shape.getBounds().getCenterX();
 		double yCenter = shape.getBounds().getCenterY();
-		
 		double w = shape.getBounds().getWidth();
 		double h = shape.getBounds().getHeight();
 		
-		if(w==0) { w=h; }
-		if(h==0) { h=w; }
-		if(w==0 && h==0) { w=1; h=1; }
-		
-		Polygon shape2 = new Polygon();
-		
-		shape2.addPoint((int)(xCenter-w*0.15),(int)(yCenter-h*0.15));
-		shape2.addPoint((int)(xCenter+w*0.15),(int)(yCenter-h*0.15));
-		shape2.addPoint((int)(xCenter+w*0.15),(int)(yCenter+h*0.15));
-		shape2.addPoint((int)(xCenter-w*0.15),(int)(yCenter+h*0.15));
-		return shape2.contains(p);
-				
-//		Polygon shape = this.facePolygons.get(0);
-//		if(shape.npoints<3){
-//    		double xCenter = shape.getBounds().getCenterX(); 
-//    		double yCenter = shape.getBounds().getCenterY(); 
-//    		double w = shape.getBounds().getWidth(); 
-//    		double h = shape.getBounds().getHeight(); 
-//    		if(w == 0){ 
-//    			w = 4; 
-//    		} 
-//    		if(h == 0){ 
-//    			h = 4; 
-//    		} 
-//    		shape = new Polygon(); 
-//    		shape.addPoint((int)(xCenter - w/2 ), (int)(yCenter - h/2 )); 
-//    		shape.addPoint((int)(xCenter + w/2 ), (int)(yCenter - h/2 )); 
-//    		shape.addPoint((int)(xCenter + w/2 ), (int)(yCenter + h/2 )); 
-//    		shape.addPoint((int)(xCenter - w/2 ), (int)(yCenter + h/2 )); 
-//    		return ComputationalGeometry.pointInPolygon(p, shape);
-//    	} else {
-//    		return ComputationalGeometry.pointInPolygon(p, shape);
-//    	}
+		if (this.getFaceArea().isEmpty())
+		{
+			Rectangle bounds = faceGenPaths.get(0).getBounds();
+			
+			if (bounds.getWidth() == 0 || bounds.getHeight() == 0)
+			{
+				if(w == 0) { w = 20; }
+				if(h == 0) { h = 20; }
+	
+				Polygon shape2 = new Polygon();
+				shape2.addPoint((int)(xCenter - w/2),(int)(yCenter - h/2));
+				shape2.addPoint((int)(xCenter + w/2),(int)(yCenter - h/2));
+				shape2.addPoint((int)(xCenter + w/2),(int)(yCenter + h/2));
+				shape2.addPoint((int)(xCenter - w/2),(int)(yCenter + h/2));
+				return ComputationalGeometry.pointInPolygon(p, shape2);
+			}
+			else
+			{
+				return bounds.contains(p);
+			}
+		}
+		else
+		{
+			double factor = 0.20;
+			Polygon shape2 = new Polygon();
+			shape2.addPoint((int)(xCenter - w*factor),(int)(yCenter - h*factor));
+			shape2.addPoint((int)(xCenter + w*factor),(int)(yCenter - h*factor));
+			shape2.addPoint((int)(xCenter + w*factor),(int)(yCenter + h*factor));
+			shape2.addPoint((int)(xCenter - w*factor),(int)(yCenter + h*factor));
+			return shape2.contains(p);	
+		}
 	}
 
 	
@@ -236,6 +291,7 @@ public class AreaGPDraw extends Draw {
 	/** Return the list of points by polygon. */
 	public ArrayList<Point> getPolygonPoints(Polygon poly)
 	{
+		this.getPoints();
 		ArrayList<Point> polygonPoints = new ArrayList<Point>();
 		Point p;
 		
@@ -254,21 +310,42 @@ public class AreaGPDraw extends Draw {
 	public ArrayList<Point> getPoints()
 	{
 		this.points = new ArrayList<Point>();
-		Polygon poly;
-		Point p;
-		
-		for (int i=0; i<facePolygons.size(); i++)
-		{
-			poly = new Polygon();
-			poly = facePolygons.get(i);
 
-			for (int j=0; j<poly.npoints; j++)
+		if (this.getFaceArea().isEmpty())
+		{
+			Rectangle rec = faceGenPaths.get(0).getBounds();
+
+			double xCenter = rec.getBounds().getCenterX();
+			double yCenter = rec.getBounds().getCenterY();
+			double w = rec.getBounds().getWidth();
+			double h = rec.getBounds().getHeight();
+
+			if(rec.getWidth() == 0)  { w = 20; }
+			if(rec.getHeight() == 0) { h = 20; }
+
+			points.add(new Point((int)(xCenter - w/2),(int)(yCenter - h/2)));
+			points.add(new Point((int)(xCenter + w/2),(int)(yCenter - h/2)));
+			points.add(new Point((int)(xCenter + w/2),(int)(yCenter + h/2)));
+			points.add(new Point((int)(xCenter - w/2),(int)(yCenter + h/2)));
+		}
+		else
+		{
+			Polygon poly;
+			Point p;
+			for (int i=0; i<facePolygons.size(); i++)
 			{
-				p = new Point(poly.xpoints[j], poly.ypoints[j]);
-				points.add(p);
+				poly = new Polygon();
+				poly = facePolygons.get(i);
+
+				for (int j=0; j<poly.npoints; j++)
+				{
+					p = new Point(poly.xpoints[j], poly.ypoints[j]);
+					points.add(p);
+				}
 			}
 		}
 		return points;
+		
 	}		
 	
 //	****************************************************************************
@@ -276,8 +353,6 @@ public class AreaGPDraw extends Draw {
 	public Color getFaceColor() {
 		return faceColor;
 	}
-	
-//	****************************************************************************	
 	
 	public void setFaceColor(Color faceColor) {
 		this.faceColor = faceColor;
@@ -287,9 +362,7 @@ public class AreaGPDraw extends Draw {
 	
 	public Color getFillColor() {
 		return fillColor;
-	}
-	
-//	****************************************************************************	
+	}	
 	
 	public void setFillColor(Color fillColor) {
 		this.fillColor = fillColor;
@@ -299,9 +372,7 @@ public class AreaGPDraw extends Draw {
 	
 	public byte getFillType() {
 		return fillType;
-	}
-	
-//	****************************************************************************	
+	}	
 	
 	public void setFillType(byte fillType) {
 		this.fillType = fillType;
@@ -313,8 +384,6 @@ public class AreaGPDraw extends Draw {
 		return intensity;
 	}
 	
-//	****************************************************************************	
-	
 	public void setIntensity(float intensity) {
 		this.intensity = intensity;
 	}
@@ -323,9 +392,7 @@ public class AreaGPDraw extends Draw {
 	
 	public boolean isFillOn() {
 		return isFillOn;
-	}
-	
-//	****************************************************************************	
+	}	
 	
 	public void setFillOn(boolean isFill) {
 		this.isFillOn = isFill;
@@ -336,9 +403,7 @@ public class AreaGPDraw extends Draw {
 	public Float getLineWidth() {
 		return lineWidth;
 	}
-	
-//	****************************************************************************	
-	
+		
 	public void setLineWidth(Float lineWidth) {
 		this.lineWidth = lineWidth;
 	}
@@ -348,12 +413,11 @@ public class AreaGPDraw extends Draw {
 	public boolean isBoundaryOn() {
 		return isBoundaryOn;
 	}
-	
-//	****************************************************************************	
+		
 	
 	public void setBoundaryOn(boolean isBoundaryOn) {
 		this.isBoundaryOn = isBoundaryOn;
 	}
-	
+
 //	*****************************************************************************
 }

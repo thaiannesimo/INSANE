@@ -44,9 +44,9 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Loop;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMEV;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerME;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMF;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMVFS;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMV;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.geo.controller.GeoPrepController;
 import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
@@ -211,7 +211,7 @@ public class DivideEdgesCommand implements Command, Cloneable {
 	    	p3d = new IPoint3d(xEnd, yEnd, zEnd);
 	    	
 	    	// cria o novo v�rtice final
-			OpEulerMVFS opMVFS = new OpEulerMVFS(dataStructure);
+			OpEulerMV opMVFS = new OpEulerMV(dataStructure);
 			newV = opMVFS.makeVertex(p3d);
 			
 			if (opMVFS.isNewVertex()) { vertexAdded.add(newV); }
@@ -237,8 +237,8 @@ public class DivideEdgesCommand implements Command, Cloneable {
 	    this.tempEdgesAdded = new ArrayList<Edge>();
 	           	
     	// Make the Euler operators to make new edges and vertex.
-    	OpEulerMEV opMEV = new OpEulerMEV(dataStructure);
-    	OpEulerMVFS opMVFS = new OpEulerMVFS(dataStructure);
+    	OpEulerME opMEV = new OpEulerME(dataStructure);
+    	OpEulerMV opMVFS = new OpEulerMV(dataStructure);
 
     	
 		// Remove the edge.
@@ -418,8 +418,8 @@ public class DivideEdgesCommand implements Command, Cloneable {
 	    controller.remove(edge);
 
     	// make the Euler Operators.
-    	OpEulerMEV opMEV = new OpEulerMEV(dataStructure);
-    	OpEulerMVFS opMVFS = new OpEulerMVFS(dataStructure);
+    	OpEulerME opMEV = new OpEulerME(dataStructure);
+    	OpEulerMV opMVFS = new OpEulerMV(dataStructure);
 
     	ArrayList<Vertex> vertexList = new ArrayList<Vertex>();
 		this.tempEdgesAdded = new ArrayList<Edge>();
@@ -494,7 +494,7 @@ public class DivideEdgesCommand implements Command, Cloneable {
     { 
     	cv.setNParts(this.nParts);
 
-    	OpEulerMVFS opMVFS = new OpEulerMVFS(dataStructure);
+    	OpEulerMV opMVFS = new OpEulerMV(dataStructure);
 
     	for (int i=1; i<cv.getDiscrete().length-1; i++)
     	{ 
@@ -514,7 +514,7 @@ public class DivideEdgesCommand implements Command, Cloneable {
     public void undo()
     {    	
     	Edge edge;
-    	OpEulerMEV opMEV = new OpEulerMEV(dataStructure);
+    	OpEulerME opMEV = new OpEulerME(dataStructure);
 		OpEulerMF opMF = new OpEulerMF(dataStructure);
 		
     	// Remove the vertex that was created to the new edges.

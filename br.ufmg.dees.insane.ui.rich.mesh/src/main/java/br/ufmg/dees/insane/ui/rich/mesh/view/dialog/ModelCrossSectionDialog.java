@@ -282,14 +282,24 @@ public class ModelCrossSectionDialog extends JDialog implements ActionListener {
 				}
 				case 2: // Circular
 				{
-					JOptionPane.showMessageDialog(this, "Not implemented yet",
-			        	    bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
+					SectionCircularDialog dlg = new SectionCircularDialog(frame, meshModel, null);
+					if (dlg.getOptionButton() == 0) 
+					{ 
+						updateSectionTable(); 
+			        	btn_Remove.setEnabled(true);
+			        	btn_Modify.setEnabled(true);
+					}
 					break;
 				}
 				case 3: // Shape I
 				{
-					JOptionPane.showMessageDialog(this, "Not implemented yet",
-			        	    bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
+					SectionShapeIDialog dlg = new SectionShapeIDialog(frame, meshModel, null);
+					if (dlg.getOptionButton() == 0) 
+					{ 
+						updateSectionTable(); 
+			        	btn_Remove.setEnabled(true);
+			        	btn_Modify.setEnabled(true);
+					}
 					break;
 				}
 				case 4: // Discrete
@@ -381,6 +391,16 @@ public class ModelCrossSectionDialog extends JDialog implements ActionListener {
 	    		SectionRetangularDialog dlg = new SectionRetangularDialog(frame, meshModel, section);
 				if (dlg.getOptionButton() == 0) { updateSectionTable(); }
 	    	}
+	    	else if (section.getType().equalsIgnoreCase(bundle.getString("dlgCrossSec_msg24")))
+	    	{
+	    		SectionCircularDialog dlg = new SectionCircularDialog(frame, meshModel, section);
+				if (dlg.getOptionButton() == 0) { updateSectionTable(); }
+	    	}
+	    	else if (section.getType().equalsIgnoreCase(bundle.getString("dlgCrossSec_msg25")))
+	    	{
+	    		SectionShapeIDialog dlg = new SectionShapeIDialog(frame, meshModel, section);
+				if (dlg.getOptionButton() == 0) { updateSectionTable(); }
+	    	}
 	    	else if (section.getType().equalsIgnoreCase(bundle.getString("dlgCrossSec_msg13")))
 	    	{
 				SectionThicknessDialog dlg = new SectionThicknessDialog(frame, meshModel, section);
@@ -412,6 +432,7 @@ public class ModelCrossSectionDialog extends JDialog implements ActionListener {
 
     	if (e.getSource() == btn_Apply)
     	{
+    		//updateSectionTable();
     		this.setVisible(false);
     	}
     	else if (e.getSource() == btn_Add)          { this.addCrossSection(); }

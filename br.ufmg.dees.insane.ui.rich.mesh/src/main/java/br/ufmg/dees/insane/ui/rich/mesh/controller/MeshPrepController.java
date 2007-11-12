@@ -41,24 +41,18 @@ import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.controller.Controller;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.IView;
-import br.ufmg.dees.insane.draw.ArcDraw;
-import br.ufmg.dees.insane.draw.AreaGPDraw;
 import br.ufmg.dees.insane.draw.AxisDraw3D;
 import br.ufmg.dees.insane.draw.AxisDrawGlobal;
-import br.ufmg.dees.insane.draw.CircleDraw;
-import br.ufmg.dees.insane.draw.CubicCurveDraw;
 import br.ufmg.dees.insane.draw.Draw;
-import br.ufmg.dees.insane.draw.LineDraw;
 import br.ufmg.dees.insane.draw.MarkDraw;
-import br.ufmg.dees.insane.draw.QuadCurveDraw;
 import br.ufmg.dees.insane.model.geo.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Loop;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerKEV;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerKE;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerKF;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerKVFS;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerKV;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.PrepModel;
@@ -110,11 +104,7 @@ public class MeshPrepController extends Controller {
 			ElementsComposer elementsComposer = new ElementsComposer(this.view,meshModel);
 			elementsComposer.setIsOn(true);
 			this.addComposer(elementsComposer);
-			
-			FramedElementsComposer framedElementsComposer = new FramedElementsComposer(this.view,meshModel);
-			framedElementsComposer.setIsOn(true);
-			this.addComposer(framedElementsComposer);
-			
+				
 			NodesComposer nodesComposer = new NodesComposer(this.view,meshModel);
 			nodesComposer.setIsOn(true);
 			this.addComposer(nodesComposer);
@@ -136,11 +126,7 @@ public class MeshPrepController extends Controller {
 			ElementsComposer elementsComposer = new ElementsComposer(this.view,meshModel);
 			elementsComposer.setIsOn(true);
 			this.addComposer(elementsComposer);
-			
-			FramedElementsComposer framedElementsComposer = new FramedElementsComposer(this.view,meshModel);
-			framedElementsComposer.setIsOn(true);
-			this.addComposer(framedElementsComposer);
-			
+
 			NodesComposer nodesComposer = new NodesComposer(this.view,meshModel);
 			nodesComposer.setIsOn(true);
 			this.addComposer(nodesComposer);
@@ -296,11 +282,11 @@ public class MeshPrepController extends Controller {
         while (itrF.hasNext())
         {
             face = itrF.next();
-            face.setIndex("F" + cont);
+            face.setIndex("E" + cont);
             for (int i=0; i<face.getLoopList().size(); i++)
             {
                 Loop loop = face.getLoopList().get(i);
-                loop.setId("L" + i + "-F" + cont);
+                loop.setId("L" + i + "-E" + cont);
             }
             cont++;
         }    	
@@ -355,11 +341,11 @@ public class MeshPrepController extends Controller {
             while (itrF.hasNext())
             {
                 face = itrF.next();
-                face.setIndex("F" + cont);
+                face.setIndex("E" + cont);
                 for (int i=0; i<face.getLoopList().size(); i++)
                 {
                     Loop loop = face.getLoopList().get(i);
-                    loop.setId("L" + i + "-F" + cont);
+                    loop.setId("L" + i + "-E" + cont);
                 }
                 cont++;
             }
@@ -377,14 +363,14 @@ public class MeshPrepController extends Controller {
 
         if (obj instanceof Vertex)
         {
-            OpEulerKVFS Op1 = new OpEulerKVFS(mdlDataStructure);
+            OpEulerKV Op1 = new OpEulerKV(mdlDataStructure);
             Op1.removeVertex((Vertex)obj);
 
         }  
 
         if (obj instanceof Edge)
         {
-            OpEulerKEV  Op2 = new OpEulerKEV(mdlDataStructure); 
+            OpEulerKE  Op2 = new OpEulerKE(mdlDataStructure); 
             Op2.removeEdge((Edge)obj);
         }
 
@@ -413,132 +399,134 @@ public class MeshPrepController extends Controller {
     @Override
 	public List<ArrayList<Object>> removeSelection()
     {
-        ArrayList<ArrayList<Object>> sel = new ArrayList<ArrayList<Object>>();
-
-        HalfEdgeDataStructure mdlDataStructure = meshModel.getDataStructure();
-        OpEulerKVFS opKVFS = new OpEulerKVFS(mdlDataStructure);
-        OpEulerKEV  opKEV= new OpEulerKEV(mdlDataStructure);
-        OpEulerKF   opKF = new OpEulerKF(mdlDataStructure);
-        Object obj = null;
-        int index;
-
-        if (!this.getPointsDraw().isEmpty())
-        {
-        	ListIterator<Draw> it_pt = this.getPointsDraw().listIterator();
-        	while(it_pt.hasNext())
-        	{
-        		MarkDraw pd = (MarkDraw)it_pt.next();
-        		if (pd.isSelected())
-        		{
-        			Vertex vert = (Vertex)pd.getRepresents();
-        			index = selections.indexOf(pd.getRepresents());
-        			selections.remove(index);
-        			opKVFS.removeVertex(vert);
-        			sel.add(opKVFS.getObjectsRemoved());
-        			obj = vert;
-        		}
-        	} 
-        }
-        
-        ListIterator<Draw> it_lns = this.getLinesDraw().listIterator();
-        while(it_lns.hasNext())
-        {
-            LineDraw ld = (LineDraw)it_lns.next();
-            if (ld.isSelected())
-            {
-                Edge edge = (Edge)ld.getRepresents();
-                index = selections.indexOf(ld.getRepresents());
-                selections.remove(index);
-                opKEV.removeEdge(edge);
-                sel.add(opKEV.getObjectsRemoved());
-                obj = edge;
-            }
-        }
-
-
-        ListIterator<Draw> it_qds = this.getQuadsDraw().listIterator();
-        while(it_qds.hasNext())
-        {
-            QuadCurveDraw qd = (QuadCurveDraw)it_qds.next();
-            if (qd.isSelected())
-            {
-                Edge edge = (Edge)qd.getRepresents();
-                index = selections.indexOf(qd.getRepresents());
-                selections.remove(index);
-                opKEV.removeEdge(edge);
-                sel.add(opKEV.getObjectsRemoved());
-                obj = edge;
-            }
-        }
-
-
-        ListIterator<Draw> it_cbs = this.getCubicsDraw().listIterator();
-        while(it_cbs.hasNext())
-        {
-            CubicCurveDraw cb = (CubicCurveDraw)it_cbs.next();
-            if (cb.isSelected())
-            {
-                Edge edge = (Edge)cb.getRepresents();
-                index = selections.indexOf(cb.getRepresents());
-                selections.remove(index);
-                opKEV.removeEdge(edge);
-                sel.add(opKEV.getObjectsRemoved());
-                obj = edge;
-            }
-        }
-
-
-        ListIterator<Draw> it_cir = this.getCircleDraw().listIterator();
-        while(it_cir.hasNext())
-        {
-            CircleDraw cd = (CircleDraw)it_cir.next();
-            if (cd.isSelected())
-            {
-                Edge edge = (Edge)cd.getRepresents();
-                index = selections.indexOf(cd.getRepresents());
-                selections.remove(index);
-                opKEV.removeEdge(edge);
-                sel.add(opKEV.getObjectsRemoved());
-                obj = edge;
-            }
-        }	
-
-
-        ListIterator<Draw> it_arc = this.getArcDraw().listIterator();
-        while(it_arc.hasNext())
-        {
-            ArcDraw ard = (ArcDraw)it_arc.next();
-            if (ard.isSelected())
-            {
-                Edge edge = (Edge)ard.getRepresents();
-                index = selections.indexOf(ard.getRepresents());
-                selections.remove(index);
-                opKEV.removeEdge(edge);
-                sel.add(opKEV.getObjectsRemoved());
-                obj = edge;
-            }
-        }		
-
-
-        ListIterator<Draw> it_fcs = this.getFacesDraw().listIterator();
-        while(it_fcs.hasNext())
-        {
-            AreaGPDraw fd = (AreaGPDraw)it_fcs.next();
-            if (fd.isSelected())
-            {
-                Face face = (Face)fd.getRepresents();
-                index = selections.indexOf(fd.getRepresents());
-                selections.remove(index);
-                opKF.removeFace(face);
-                sel.add(opKF.getObjectsRemoved());
-                obj = face;
-            }
-        } 		
-        
-	
-        this.renumerate(obj);
-        this.compose();
-        return sel;
+//        ArrayList<ArrayList<Object>> sel = new ArrayList<ArrayList<Object>>();
+//
+//        HalfEdgeDataStructure mdlDataStructure = meshModel.getDataStructure();
+//        OpEulerKVFS opKVFS = new OpEulerKVFS(mdlDataStructure);
+//        OpEulerKEV  opKEV= new OpEulerKEV(mdlDataStructure);
+//        OpEulerKF   opKF = new OpEulerKF(mdlDataStructure);
+//        Object obj = null;
+//        int index;
+//
+//        if (!this.getPointsDraw().isEmpty())
+//        {
+//        	ListIterator<Draw> it_pt = this.getPointsDraw().listIterator();
+//        	while(it_pt.hasNext())
+//        	{
+//        		MarkDraw pd = (MarkDraw)it_pt.next();
+//        		if (pd.isSelected())
+//        		{
+//        			Vertex vert = (Vertex)pd.getRepresents();
+//        			index = selections.indexOf(pd.getRepresents());
+//        			selections.remove(index);
+//        			opKVFS.removeVertex(vert);
+//        			sel.add(opKVFS.getObjectsRemoved());
+//        			obj = vert;
+//        		}
+//        	} 
+//        }
+//        
+//        ListIterator<Draw> it_lns = this.getLinesDraw().listIterator();
+//        while(it_lns.hasNext())
+//        {
+//            LineDraw ld = (LineDraw)it_lns.next();
+//            if (ld.isSelected())
+//            {
+//                Edge edge = (Edge)ld.getRepresents();
+//                index = selections.indexOf(ld.getRepresents());
+//                selections.remove(index);
+//                opKEV.removeEdge(edge);
+//                sel.add(opKEV.getObjectsRemoved());
+//                obj = edge;
+//            }
+//        }
+//
+//
+//        ListIterator<Draw> it_qds = this.getQuadsDraw().listIterator();
+//        while(it_qds.hasNext())
+//        {
+//            QuadCurveDraw qd = (QuadCurveDraw)it_qds.next();
+//            if (qd.isSelected())
+//            {
+//                Edge edge = (Edge)qd.getRepresents();
+//                index = selections.indexOf(qd.getRepresents());
+//                selections.remove(index);
+//                opKEV.removeEdge(edge);
+//                sel.add(opKEV.getObjectsRemoved());
+//                obj = edge;
+//            }
+//        }
+//
+//
+//        ListIterator<Draw> it_cbs = this.getCubicsDraw().listIterator();
+//        while(it_cbs.hasNext())
+//        {
+//            CubicCurveDraw cb = (CubicCurveDraw)it_cbs.next();
+//            if (cb.isSelected())
+//            {
+//                Edge edge = (Edge)cb.getRepresents();
+//                index = selections.indexOf(cb.getRepresents());
+//                selections.remove(index);
+//                opKEV.removeEdge(edge);
+//                sel.add(opKEV.getObjectsRemoved());
+//                obj = edge;
+//            }
+//        }
+//
+//
+//        ListIterator<Draw> it_cir = this.getCircleDraw().listIterator();
+//        while(it_cir.hasNext())
+//        {
+//            CircleDraw cd = (CircleDraw)it_cir.next();
+//            if (cd.isSelected())
+//            {
+//                Edge edge = (Edge)cd.getRepresents();
+//                index = selections.indexOf(cd.getRepresents());
+//                selections.remove(index);
+//                opKEV.removeEdge(edge);
+//                sel.add(opKEV.getObjectsRemoved());
+//                obj = edge;
+//            }
+//        }	
+//
+//
+//        ListIterator<Draw> it_arc = this.getArcDraw().listIterator();
+//        while(it_arc.hasNext())
+//        {
+//            ArcDraw ard = (ArcDraw)it_arc.next();
+//            if (ard.isSelected())
+//            {
+//                Edge edge = (Edge)ard.getRepresents();
+//                index = selections.indexOf(ard.getRepresents());
+//                selections.remove(index);
+//                opKEV.removeEdge(edge);
+//                sel.add(opKEV.getObjectsRemoved());
+//                obj = edge;
+//            }
+//        }		
+//
+//
+//        ListIterator<Draw> it_fcs = this.getFacesDraw().listIterator();
+//        while(it_fcs.hasNext())
+//        {
+//            AreaGPDraw fd = (AreaGPDraw)it_fcs.next();
+//            if (fd.isSelected())
+//            {
+//                Face face = (Face)fd.getRepresents();
+//                index = selections.indexOf(fd.getRepresents());
+//                selections.remove(index);
+//                opKF.removeFace(face);
+//                sel.add(opKF.getObjectsRemoved());
+//                obj = face;
+//            }
+//        } 		
+//        
+//	
+//        this.renumerate(obj);
+//        this.compose();
+//        return sel;
+//        
+        return null;
     }
 
 
@@ -557,18 +545,6 @@ public class MeshPrepController extends Controller {
     @Override
 	public boolean contains(IPoint3d p3d)
     { 	
-        IPoint3d pt;
-        PlanarSubdivision plnSub = meshModel.getDataStructure().getPlanarSubdivision();
-        ListIterator<Vertex> itr = plnSub.getVertexList().listIterator();
-        while(itr.hasNext())
-        {
-            pt = (itr.next()).getCoords();
-            if ((pt.x == p3d.x) & (pt.y == p3d.y) & (pt.z == p3d.z))
-            {
-                return true;
-            }
-        }
-
         return false;
     }
 
@@ -603,45 +579,45 @@ public class MeshPrepController extends Controller {
         }
        
 
-        ListIterator<Draw> it_lns = this.getLinesDraw().listIterator();
-        while(it_lns.hasNext()) {
-            draw = it_lns.next();
-            if (draw.isSelected()) {
-                return true;
-            }
-        }
-
-        ListIterator<Draw> it_qds = this.getQuadsDraw().listIterator();
-        while(it_qds.hasNext()) {
-            draw = it_qds.next();
-            if (draw.isSelected()) {
-                return true;
-            }
-        }
-
-        ListIterator<Draw> it_cbs = this.getCubicsDraw().listIterator();
-        while(it_cbs.hasNext()) {
-            draw = it_cbs.next();
-            if (draw.isSelected()) {
-                return true;
-            }
-        }	
-
-        ListIterator<Draw> it_cir = this.getCircleDraw().listIterator();
-        while(it_cir.hasNext()) {
-            draw = it_cir.next();
-            if (draw.isSelected()) {
-                return true;
-            }
-        }
-
-        ListIterator<Draw> it_arc = this.getArcDraw().listIterator();
-        while(it_arc.hasNext()) {
-            draw = it_arc.next();
-            if (draw.isSelected()) {
-                return true;
-            }
-        }
+//        ListIterator<Draw> it_lns = this.getLinesDraw().listIterator();
+//        while(it_lns.hasNext()) {
+//            draw = it_lns.next();
+//            if (draw.isSelected()) {
+//                return true;
+//            }
+//        }
+//
+//        ListIterator<Draw> it_qds = this.getQuadsDraw().listIterator();
+//        while(it_qds.hasNext()) {
+//            draw = it_qds.next();
+//            if (draw.isSelected()) {
+//                return true;
+//            }
+//        }
+//
+//        ListIterator<Draw> it_cbs = this.getCubicsDraw().listIterator();
+//        while(it_cbs.hasNext()) {
+//            draw = it_cbs.next();
+//            if (draw.isSelected()) {
+//                return true;
+//            }
+//        }	
+//
+//        ListIterator<Draw> it_cir = this.getCircleDraw().listIterator();
+//        while(it_cir.hasNext()) {
+//            draw = it_cir.next();
+//            if (draw.isSelected()) {
+//                return true;
+//            }
+//        }
+//
+//        ListIterator<Draw> it_arc = this.getArcDraw().listIterator();
+//        while(it_arc.hasNext()) {
+//            draw = it_arc.next();
+//            if (draw.isSelected()) {
+//                return true;
+//            }
+//        }
 
 
         ListIterator<Draw> it_fcs = this.getFacesDraw().listIterator();
@@ -673,19 +649,7 @@ public class MeshPrepController extends Controller {
                 return drawObj.getRepresents();
             }
         }
-        
-        
-        // Lines
-        ListIterator<Draw> lns = this.getLinesDraw().listIterator();
-        while(lns.hasNext())
-        {
-            drawObj = lns.next();
-            if (drawObj.contains(pView))
-            {
-                drawObj.setSelected(true);
-                return drawObj.getRepresents();
-            }
-        }
+
 
         // Faces
         ListIterator<Draw> fcs = this.getFacesDraw().listIterator();
@@ -712,16 +676,7 @@ public class MeshPrepController extends Controller {
     {
         return null;
     }
-    
-//  ****************************************************************************
-
-    /** Return the linesDrawList. */
-    public ArrayList<Draw> getFacesDraw()
-    {
-    	ElementsComposer composer = (ElementsComposer)this.getComposer(ElementsComposer.ELEMENTS_COMPOSER);
-        return composer.getFacesDrawList();
-    }    
-
+ 
 //  ****************************************************************************
 
     /** Return the pointsDrawList. */
@@ -730,59 +685,33 @@ public class MeshPrepController extends Controller {
     	NodesComposer composer = (NodesComposer)this.getComposer(NodesComposer.NODES_COMPOSER);
     	return composer.getPointsDrawList();
     } 
-
-//  ****************************************************************************
-
-    /** Return the linesDrawList. */
-    public ArrayList<Draw> getLinesDraw()
-    {
-    	FramedElementsComposer composer = (FramedElementsComposer)this.getComposer(FramedElementsComposer.FRAMED_COMPOSER);
-    	return composer.getLinesDrawList();
-    }  
-
-//  ****************************************************************************
-
-    /** Return the quadsDrawList. */
-    public ArrayList<Draw> getQuadsDraw()
-    {
-    	FramedElementsComposer composer = (FramedElementsComposer)this.getComposer(FramedElementsComposer.FRAMED_COMPOSER);
-        return composer.getQuadsDrawList();
-    } 
-
-//  ****************************************************************************
-
-    /** Return the cubicsDrawList. */
-    public ArrayList<Draw> getCubicsDraw()
-    {
-    	FramedElementsComposer composer = (FramedElementsComposer)this.getComposer(FramedElementsComposer.FRAMED_COMPOSER);
-        return composer.getCubicsDrawList();
-    }
-
-//  ****************************************************************************
-
-    /** Return the circleDrawList. */
-    public ArrayList<Draw> getCircleDraw()
-    {
-    	FramedElementsComposer composer = (FramedElementsComposer)this.getComposer(FramedElementsComposer.FRAMED_COMPOSER);
-        return composer.getCircleDrawList();
-    }   
-
-//  ****************************************************************************
-
-    /** Return the arcDrawList. */
-    public ArrayList<Draw> getArcDraw()
-    {
-    	FramedElementsComposer composer = (FramedElementsComposer)this.getComposer(FramedElementsComposer.FRAMED_COMPOSER);
-        return composer.getArcDrawList();
-    }      
     
 //  ****************************************************************************
 
-    /** Return the holesDrawList. */
-    public ArrayList<Draw> getHolesDraw()
+    /** Return the facesDrawList. */
+    public ArrayList<Draw> getFacesDraw()
     {
-    	return null;
+    	ElementsComposer composer = (ElementsComposer)this.getComposer(ElementsComposer.ELEMENTS_COMPOSER);
+        return composer.getFacesDrawList();
+    } 
+    
+//  ****************************************************************************
+
+    /** Return the openedDrawList. */
+    public ArrayList<Draw> getOpenedFacesDraw()
+    {
+    	ElementsComposer composer = (ElementsComposer)this.getComposer(ElementsComposer.ELEMENTS_COMPOSER);
+        return composer.getOpenFacesDrawList();
     }     
+    
+//  ****************************************************************************
+
+    /** Return the closedDrawList. */
+    public ArrayList<Draw> getClosedFacesDraw()
+    {
+    	ElementsComposer composer = (ElementsComposer)this.getComposer(ElementsComposer.ELEMENTS_COMPOSER);
+        return composer.getClosedFacesDrawList();
+    }      
 
 //  ****************************************************************************    
 
@@ -899,8 +828,8 @@ public class MeshPrepController extends Controller {
     /** Select only all vertex. */
     public void selectAllFramedElements()
     {
-    	FramedElementsComposer composer = (FramedElementsComposer)this.getComposer(FramedElementsComposer.FRAMED_COMPOSER);
-    	composer.selectAll();
+    	ElementsComposer composer = (ElementsComposer)this.getComposer(ElementsComposer.ELEMENTS_COMPOSER);
+    	composer.selectAllOpendedFaces();
     } 
     
 //  ****************************************************************************
@@ -909,7 +838,7 @@ public class MeshPrepController extends Controller {
     public void selectAllParametricElements()
     {
     	ElementsComposer composer = (ElementsComposer)this.getComposer(ElementsComposer.ELEMENTS_COMPOSER);
-    	composer.selectAll();
+    	composer.selectAllClosedFaces();
     }       
    
 //  ****************************************************************************

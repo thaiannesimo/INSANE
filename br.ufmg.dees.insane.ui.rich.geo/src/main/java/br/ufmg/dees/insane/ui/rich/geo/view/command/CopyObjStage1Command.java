@@ -42,10 +42,10 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerKFMRH;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMEV;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerKFMH;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerME;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMF;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMVFS;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMV;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.geo.controller.GeoPrepController;
 import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
@@ -142,7 +142,7 @@ public class CopyObjStage1Command implements Command, Cloneable {
     	IPoint3d p2n = changePointCoords(p2e);
 
     	// Making the new vertex and adding it to Planar Subdivision.
-		OpEulerMVFS opMVFS = new OpEulerMVFS(dataStructure);
+		OpEulerMV opMVFS = new OpEulerMV(dataStructure);
 		
 		Vertex newV1 = opMVFS.makeVertex(p1n);
 		if (!vertexList.contains(newV1)) { vertexList.add(newV1); }
@@ -151,7 +151,7 @@ public class CopyObjStage1Command implements Command, Cloneable {
 		if (!vertexList.contains(newV2)) { vertexList.add(newV2); }
 		
 		// Making the new edge  and adding it to Planar Subdivision.
-		OpEulerMEV opMEV = new OpEulerMEV(dataStructure);
+		OpEulerME opMEV = new OpEulerME(dataStructure);
 		Edge newEdge = opMEV.makeEdge(newV1, newV2);
 		
 		// Verify if the edge contain a curve.
@@ -241,7 +241,7 @@ public class CopyObjStage1Command implements Command, Cloneable {
     	}// end for
     	    	
     	// cria os furos
-    	OpEulerKFMRH opKFMRH = new OpEulerKFMRH(this.dataStructure);
+    	OpEulerKFMH opKFMRH = new OpEulerKFMH(this.dataStructure);
     	if (nLoop > 1)
 		{
 			for (int n=1; n<tempFaceList.size(); n++)

@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.ui.rich.mesh.view.command;
 
 import java.util.ArrayList;
+import java.util.ResourceBundle;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
@@ -45,6 +46,7 @@ public class ShowAllCommand implements Command {
     private InsaneInterface frame;
     private DrawingArea da;
     private MeshPrepController controller;
+    private ResourceBundle bundle;
    
 // *****************************************************************************
     
@@ -62,6 +64,7 @@ public class ShowAllCommand implements Command {
     	this.frame = (InsaneInterface)intFrame.getOwner();
         this.da = this.intFrame.getView().getDrawingArea();
         this.controller = (MeshPrepController)this.intFrame.getView().getController();
+        this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
         
         ((PrepViewState)this.intFrame.getView().getViewState()).getVertexVisualizable().setInvisibleList(new ArrayList<Object>());
         ((PrepViewState)this.intFrame.getView().getViewState()).getEdgeVisualizable().setInvisibleList(new ArrayList<Object>());
@@ -69,7 +72,7 @@ public class ShowAllCommand implements Command {
 		
 		controller.getMeshModel().update();
 		da.repaint();
-		frame.getStatusBar().addText("\nAll elements are visible.");   		
+		frame.getStatusBar().addText(bundle.getString("cmdShow_msg1"));   		
 	}
 	
 //*****************************************************************************

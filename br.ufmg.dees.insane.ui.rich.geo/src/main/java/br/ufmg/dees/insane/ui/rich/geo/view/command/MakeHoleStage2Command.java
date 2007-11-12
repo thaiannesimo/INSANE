@@ -42,9 +42,9 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerKFMRH;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerKFMH;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMF;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMFKRH;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMFKH;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.geo.controller.GeoPrepController;
 import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
@@ -88,7 +88,7 @@ public class MakeHoleStage2Command implements Command, Cloneable {
         this.selected = controller.getSelection();
         this.dataStructure = (this.intFrame.getModel()).getDataStructure();
         
-        OpEulerKFMRH opKFMRH = new OpEulerKFMRH(this.dataStructure);
+        OpEulerKFMH opKFMRH = new OpEulerKFMH(this.dataStructure);
         
     	if (!selected.isEmpty() && (selected.size()>=2))
     	{	
@@ -221,7 +221,7 @@ public class MakeHoleStage2Command implements Command, Cloneable {
 	 /** The [redo] command - Not implemented yet. */
     public void undo()
     {
-		OpEulerMFKRH opMFKRH = new OpEulerMFKRH(this.dataStructure);
+		OpEulerMFKH opMFKRH = new OpEulerMFKH(this.dataStructure);
 		opMFKRH.removeHole(face1, face2);
 		controller.compose();
 		controller.renumElements();

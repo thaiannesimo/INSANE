@@ -33,7 +33,7 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMVFS;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMV;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.geo.controller.GeoPrepController;
 import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
@@ -75,7 +75,7 @@ public class AddPointDialogCommand implements Command, Cloneable {
     	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 		if (!controller.contains(p3d))
 		{
-            OpEulerMVFS opMVFS = new OpEulerMVFS(this.dataStructure);
+            OpEulerMV opMVFS = new OpEulerMV(this.dataStructure);
             newVertex = opMVFS.makeVertex(p3d);
     		controller.compose();
     		controller.getModel().update();
@@ -106,7 +106,7 @@ public class AddPointDialogCommand implements Command, Cloneable {
 	/** The redo method. */
     public void redo()
     {
-    	OpEulerMVFS opMVFS = new OpEulerMVFS(this.dataStructure);
+    	OpEulerMV opMVFS = new OpEulerMV(this.dataStructure);
     	opMVFS.addVertex(newVertex);
 		controller.renumElements();
 		controller.compose();

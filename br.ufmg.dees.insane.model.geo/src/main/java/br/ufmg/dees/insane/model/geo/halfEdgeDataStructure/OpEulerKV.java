@@ -6,16 +6,18 @@ import java.util.List;
 import java.util.ListIterator;
 
 
+
 /**
  * This class represents the Euler operator KVFS (Kill Vertex, Face, SubdivPlanar).
  * @author Ferreira, Reginaldo
  * @since 14/02/2007
- * @version 11/09/2007
+ * @version 12/11/2007
  */
-public class OpEulerKVFS {
+public class OpEulerKV {
 	
 	private HalfEdgeDataStructure dataStructure;
 	private ArrayList<Object> objectsRemoved;
+	private ArrayList<Face> facesToRemove;
 
 //  ****************************************************************************
 //  Constructor(s)
@@ -24,10 +26,11 @@ public class OpEulerKVFS {
 	/** This operator remove one vertex of the model.
 	 * @param mdlHE: the half-edge data structure of the model.
 	 */
-	public OpEulerKVFS(HalfEdgeDataStructure mdlHE)
+	public OpEulerKV(HalfEdgeDataStructure mdlHE)
 	{
 		this.dataStructure = mdlHE;
 		this.objectsRemoved = new ArrayList<Object>();
+		this.facesToRemove = new ArrayList<Face>();
 	}
 
 //  ****************************************************************************
@@ -44,8 +47,8 @@ public class OpEulerKVFS {
 			if ((edge.getVStart().equals(v)) || (edge.getVEnd().equals(v)))
 			{
 				objectsRemoved.add(edge);
-				itr.remove();
 				verifyFacesToRemove(edge);
+				itr.remove();
 			}
 		}
 		objectsRemoved.add(v);
@@ -71,9 +74,15 @@ public class OpEulerKVFS {
 			if ( (halfEdgesFace.contains(heL)) || (halfEdgesFace.contains(heR)) )
 			{
 				objectsRemoved.add(face);
-				dataStructure.removeFaceList(face);
+				facesToRemove.add(face);
 			}
-		}	
+		}
+		
+		for (int i=0; i<facesToRemove.size(); i++)
+		{
+			dataStructure.removeFaceList(facesToRemove.get(i));
+		}
+
 	}
 	
 //  ****************************************************************************

@@ -215,8 +215,9 @@ public class FaceTools {
 		{
 			Edge edge = model.getDataStructure().getEdgesFace(face).get(0);
 			Point pc = InquiryView.getPointTransformed(view,((Circle)edge.getShapeCurve()).getCenter());
-			Point ps = InquiryView.getPointTransformed(view,((Circle)edge.getShapeCurve()).getPStart());
-			centerFace = new Point( ((pc.x + ps.x)/ 2), ((pc.y + ps.y)/ 2) );
+			//Point ps = InquiryView.getPointTransformed(view,((Circle)edge.getShapeCurve()).getPStart());
+			//centerFace = new Point( ((pc.x + ps.x)/ 2), ((pc.y + ps.y)/ 2) );
+			centerFace = pc;
 		}
 		
 		return centerFace;
@@ -240,8 +241,27 @@ public class FaceTools {
 		{
 			loop = new Loop();
 			loop = itr1.next();
-			
-			if (loop.getHalfEdgeList().size() >= 2)
+
+			Vertex vi = loop.getHalfEdgeList().get(0).getVertex();
+			Vertex vf = loop.getHalfEdgeList().get(1).getVertex();
+			if (vi.equals(vf)) // aresta possui uma curva circular.
+			{
+				Edge edge = loop.getHalfEdgeList().get(0).getEdge();
+				Point pc = InquiryView.getPointTransformed(view,((Circle)edge.getShapeCurve()).getCenter());
+				Point ps = InquiryView.getPointTransformed(view,((Circle)edge.getShapeCurve()).getPStart());
+
+				int w = Math.abs(ps.x -pc.x) * 2;
+				int h = w;
+
+				shape = new Polygon();
+				shape.addPoint(pc.x - w/2, pc.y - h/2);
+				shape.addPoint(pc.x - w/2, pc.y + h/2);
+				shape.addPoint(pc.x + w/2, pc.y + h/2);
+				shape.addPoint(pc.x + w/2, pc.y - h/2);
+
+				polygonList.add(shape);
+			}
+			else
 			{
 				shape = new Polygon();
 				verticesLoop = model.getDataStructure().getVertexFromLoop(loop);
@@ -251,23 +271,6 @@ public class FaceTools {
 					p = InquiryView.getPointTransformed(view, v.getCoords());
 					shape.addPoint(p.x, p.y);
 				}
-				polygonList.add(shape);
-			}
-			else
-			{
-				Edge edge = loop.getHalfEdgeList().get(0).getEdge();
-				Point pc = InquiryView.getPointTransformed(view,((Circle)edge.getShapeCurve()).getCenter());
-				Point ps = InquiryView.getPointTransformed(view,((Circle)edge.getShapeCurve()).getPStart());
-
-		    	int w = Math.abs(ps.x -pc.x) * 2;
-		    	int h = w;
-
-		    	shape = new Polygon();
-				shape.addPoint(pc.x - w/2, pc.y - h/2);
-				shape.addPoint(pc.x - w/2, pc.y + h/2);
-				shape.addPoint(pc.x + w/2, pc.y + h/2);
-				shape.addPoint(pc.x + w/2, pc.y - h/2);
-
 				polygonList.add(shape);
 			}
 		}

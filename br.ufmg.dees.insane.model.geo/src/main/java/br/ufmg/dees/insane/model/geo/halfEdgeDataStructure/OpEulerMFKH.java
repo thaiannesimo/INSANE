@@ -3,13 +3,14 @@ package br.ufmg.dees.insane.model.geo.halfEdgeDataStructure;
 import java.util.LinkedList;
 
 
+
 /**
  * This class represents the Euler operator KFMRH (Kill Face Make Ring Hole).
  * @author Ferreira, Reginaldo & Pitangueira, Roque.
  * @since 17/06/2007
  * @version 11/09/2007
  */
-public class OpEulerMFKRH {
+public class OpEulerMFKH {
 	
 	private HalfEdgeDataStructure dataStructure;
 	
@@ -19,7 +20,7 @@ public class OpEulerMFKRH {
 //  ****************************************************************************
 
 	/** This operator removes a hole from a face.*/
-	public OpEulerMFKRH(HalfEdgeDataStructure mdlHE) 
+	public OpEulerMFKH(HalfEdgeDataStructure mdlHE) 
 	{
 		this.dataStructure = mdlHE;
 	}
@@ -33,7 +34,7 @@ public class OpEulerMFKRH {
 
 		LinkedList<Vertex> vertexList =  dataStructure.getVertexFromLoop(loop);
 		
-		OpEulerKVFS opKVFS = new OpEulerKVFS(dataStructure);
+		OpEulerKV opKVFS = new OpEulerKV(dataStructure);
 		
 		for (int j=0; j<vertexList.size(); j++)
 		{

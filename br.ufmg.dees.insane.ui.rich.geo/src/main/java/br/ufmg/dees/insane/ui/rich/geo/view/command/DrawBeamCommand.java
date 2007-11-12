@@ -32,8 +32,8 @@ import br.ufmg.dees.insane.commons.command.CancelCommand;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMEV;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMVFS;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerME;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMV;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.geo.controller.GeoPrepController;
 import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
@@ -77,7 +77,7 @@ public class DrawBeamCommand implements Command, Cloneable {
         	ArrayList<Double> bayList = dlg.getComprVaos();
         	
 			IPoint3d p0 = new IPoint3d(dlg.Xini, dlg.Yini, dlg.Zini);
-    		OpEulerMVFS opMVFS = new OpEulerMVFS(dataStructure);
+    		OpEulerMV opMVFS = new OpEulerMV(dataStructure);
     		
     		vertexList = new ArrayList<Vertex>();
     		vertexList.add(opMVFS.makeVertex(p0));
@@ -89,7 +89,7 @@ public class DrawBeamCommand implements Command, Cloneable {
     			p0 = p;
         	}
         	
-        	OpEulerMEV opMEV = new OpEulerMEV(dataStructure);
+        	OpEulerME opMEV = new OpEulerME(dataStructure);
         	for(int i=0; i<bayList.size(); i++)
         	{
 				opMEV.makeEdge(vertexList.get(i), vertexList.get(i+1));

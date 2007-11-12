@@ -5,13 +5,14 @@ import java.util.LinkedList;
 import java.util.List;
 
 
+
 /**
  * This class represents the Euler operator KEV (Kill Edge, Vertex).
  * @author Ferreira, Reginaldo
  * @since 19/02/2007
  * @version 11/09/2007
  */
-public class OpEulerKEV {
+public class OpEulerKE {
 	
 	private HalfEdgeDataStructure dataStructure;
 	private ArrayList<Object> objectsRemoved;
@@ -23,7 +24,7 @@ public class OpEulerKEV {
 	/** This operator removes one edge of the model.
 	 * @param mdlHE: the half-edge data structure of the model.
 	 */
-	public OpEulerKEV(HalfEdgeDataStructure mdlHE)
+	public OpEulerKE(HalfEdgeDataStructure mdlHE)
 	{
 		this.dataStructure = mdlHE;
 		this.objectsRemoved = new ArrayList<Object>();

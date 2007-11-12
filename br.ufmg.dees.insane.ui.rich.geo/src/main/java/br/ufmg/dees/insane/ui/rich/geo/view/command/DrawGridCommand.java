@@ -38,8 +38,8 @@ import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMEV;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMVFS;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerME;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMV;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.geo.controller.GeoPrepController;
 import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
@@ -110,7 +110,7 @@ public class DrawGridCommand implements Command, Cloneable {
 	
         	arrayVertex = new Vertex[nvX][nvZ];
         	
-			OpEulerMVFS opMVFS = new OpEulerMVFS(dataStructure);
+			OpEulerMV opMVFS = new OpEulerMV(dataStructure);
 
         	// Make the vertex
         	for (int i=0; i<nvX; i++)
@@ -151,7 +151,7 @@ public class DrawGridCommand implements Command, Cloneable {
     private void drawGrid()
     {
     	Edge newEdge;
-    	OpEulerMEV opMEV = new OpEulerMEV(dataStructure);
+    	OpEulerME opMEV = new OpEulerME(dataStructure);
     	
 		// Making the vertical edges
     	for (int i=0; i<nvX; i++)
@@ -197,13 +197,13 @@ public class DrawGridCommand implements Command, Cloneable {
     /** Impossible to redo - not implemented yet */
     public void redo()
     {
-		OpEulerMVFS opMVFS = new OpEulerMVFS(dataStructure);
+		OpEulerMV opMVFS = new OpEulerMV(dataStructure);
     	for (int i=0; i<vertexList.size(); i++)
     	{
     		opMVFS.addVertex(vertexList.get(i));
     	}
     	
-    	OpEulerMEV opMEV = new OpEulerMEV(dataStructure);
+    	OpEulerME opMEV = new OpEulerME(dataStructure);
     	for (int i=0; i<edgesList.size(); i++)
     	{
     		opMEV.addEdge(edgesList.get(i));
