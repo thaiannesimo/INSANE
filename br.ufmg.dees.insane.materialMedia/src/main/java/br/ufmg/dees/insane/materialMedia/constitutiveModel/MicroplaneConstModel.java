@@ -33,6 +33,7 @@ import br.ufmg.dees.insane.analysisModel.PlaneStrain;
 import br.ufmg.dees.insane.analysisModel.PlaneStress;
 import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
 import br.ufmg.dees.insane.continuousPointModel.MicroplanePointModel;
+import br.ufmg.dees.insane.materialMedia.material.Carol;
 import br.ufmg.dees.insane.materialMedia.material.Kuhl;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.material.MicroplaneDamageMaterial;
@@ -143,7 +144,8 @@ public class MicroplaneConstModel implements ConstitutiveModel ,Serializable {
 	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#check(br.ufmg.dees.insane.materialMedia.material.Material)
 	 */
 	public void check(Material mat) throws MaterialNotValid {
-		if (!(mat instanceof Kuhl) ) {
+		if (!(mat instanceof Kuhl || mat instanceof Carol) ) 
+		{
 			throw new MaterialNotValid(this.getLabel()+" and "+mat.getClass());
 		}
 	} 
@@ -166,7 +168,7 @@ public class MicroplaneConstModel implements ConstitutiveModel ,Serializable {
 		double tanEnergy = ((MicroplaneDamageMaterial)mat).tanEnergy(((IVector)cv.get(MicroplaneConstModel.STRAINS)).getElement(2),((IVector)cv.get(MicroplaneConstModel.STRAINS)).getElement(3),((IVector)cv.get(MicroplaneConstModel.STRAINS)).getElement(4), cv);
 		double fv = this.volLoadFunction(volEnergy,((IVector)cv.get(MicroplaneConstModel.STRAINS)).getElement(0), mat, dv);
 		double fd = this.devLoadFunction(devEnergy, ((IVector)cv.get(MicroplaneConstModel.STRAINS)).getElement(1), mat, dd);
-		double fs = this.shearLoadFunction(tanEnergy, mat, dt);
+		double fs = this.shearLoadFunction(tanEnergy, mat, dt,((IVector)cv.get(MicroplaneConstModel.STRAINS)).getElement(0) );
 		if(fv > this.MD_TOL){
 			if (volEnergy > kv) 
 				cv.put(MicroplaneConstModel.VOL_DAMAGE_MULTIPLIER, volEnergy);
@@ -222,7 +224,7 @@ public class MicroplaneConstModel implements ConstitutiveModel ,Serializable {
 		IMatrix aux2 = aux21.kroneckerProduct(aux22);
 		aux2.scale(dfdkd*frac2);
 		Ct.add(aux1,aux2);
-		double dfdkt = ((MicroplaneDamageMaterial)mat).shearDamageGrad(((Double)cv.get(MicroplaneConstModel.SHEAR_DAMAGE_MULTIPLIER)));
+		double dfdkt = ((MicroplaneDamageMaterial)mat).shearDamageGrad(((Double)cv.get(MicroplaneConstModel.SHEAR_DAMAGE_MULTIPLIER)), ((IVector)cv.get(MicroplaneConstModel.STRAINS)).getElement(0));
 		IVector shearStress = new IVector(3);
 		shearStress.setElement(0,((IVector)cv.get(MicroplaneConstModel.STRESS)).getElement(2));
 		shearStress.setElement(1,((IVector)cv.get(MicroplaneConstModel.STRESS)).getElement(3));
@@ -295,7 +297,7 @@ public class MicroplaneConstModel implements ConstitutiveModel ,Serializable {
 	 * @param am The ContinuousPointModel to check.
 	 * @param mat The Material to check.
 	 */
-	private void check(ContinuousPointModel am, Material mat) throws Exception{
+	public void check(ContinuousPointModel am, Material mat) throws Exception{
 		try {
 			this.check(am);
 			this.check(mat);
@@ -311,7 +313,7 @@ public class MicroplaneConstModel implements ConstitutiveModel ,Serializable {
 	/** Returns the result of multiplying the third-order transposed tensor with a second-order tensor with a third-order tensor. 
      * @return The result of multiplying the third-order transposed tensor with a second-order tensor with a third-order tensor.
      */
-	private IMatrix mulTEtT(IMatrix H, ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) {
+	public IMatrix mulTEtT(IMatrix H, ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) {
 		IMatrix TET = new IMatrix(6,6);
 		TET.setZero();
 		double n1 = ((IVector)cv.get(MicroplaneConstModel.NORMAL)).getElement(0);
@@ -588,8 +590,8 @@ public class MicroplaneConstModel implements ConstitutiveModel ,Serializable {
 	 * Returns the shear damage loading function value. 
 	 * @return The shear damage loading function value.
 	 */
-    public double shearLoadFunction(double var, Material mat, double dt){
-        double fs = ((MicroplaneDamageMaterial)mat).tanDamage(var) - dt;
+    public double shearLoadFunction(double var, Material mat, double dt, double ev){
+        double fs = ((MicroplaneDamageMaterial)mat).tanDamage(var,ev ) - dt;
         return fs;
      }
 

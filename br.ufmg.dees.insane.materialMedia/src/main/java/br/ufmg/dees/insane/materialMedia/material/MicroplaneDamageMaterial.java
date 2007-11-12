@@ -88,11 +88,11 @@ public abstract class MicroplaneDamageMaterial implements MicroplaneMaterial, Se
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs(br.ufmg.dees.insane.util.IMatrix)
 	 */
-	public IMatrix getPs(IMatrix e) {
+	public IMatrix getPs(IMatrix m) {
 		IMatrix Ps = new IMatrix(3,2);
-		Ps.setElement(0,0, this.volDamage(e.getElement(0,1), e.getElement(0,0)));
-		Ps.setElement(1,0, this.devDamage(e.getElement(1,1), e.getElement(1,0)));
-		Ps.setElement(2,0, this.tanDamage(e.getElement(2,3)));
+		Ps.setElement(0,0, this.volDamage(m.getElement(0,1), m.getElement(0,0)));
+		Ps.setElement(1,0, this.devDamage(m.getElement(1,1), m.getElement(1,0)));
+		Ps.setElement(2,0, this.tanDamage(m.getElement(2,3),m.getElement(0,0)));
 		Ps.setElement(0,1, this.getEvo());
 		Ps.setElement(1,1, this.getEdo());
 		Ps.setElement(2,1, this.getEto().getElement(0,0));
@@ -176,7 +176,7 @@ public abstract class MicroplaneDamageMaterial implements MicroplaneMaterial, Se
 	 * Returns the partial derivative of the shear damage loading function w.r.t. their history parameters. 
 	 * @return The partial derivative of the shear damage loading function w.r.t. their history parameters.
 	 */
-	public abstract double shearDamageGrad(double var);
+	public abstract double shearDamageGrad(double var, double ev);
 	
 	/** 
 	 * Returns the volumetric damage. 
@@ -192,7 +192,7 @@ public abstract class MicroplaneDamageMaterial implements MicroplaneMaterial, Se
 	 * Returns the shear damage. 
 	 * @return The shear damage.
 	 */
-	public abstract double tanDamage(double var);
+	public abstract double tanDamage(double var, double ev);
 	/** 
 	 * Returns the volumetric strain energy. 
 	 * @return The volumetric strain energy.

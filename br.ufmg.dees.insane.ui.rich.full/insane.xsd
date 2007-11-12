@@ -193,6 +193,9 @@
 				<xs:element minOccurs="0" ref="p2"/>
 				<xs:element minOccurs="0" ref="a3"/>
 				<xs:element minOccurs="0" ref="p3"/>
+				<xs:element minOccurs="0" ref="etaO"/>
+				<xs:element minOccurs="0" ref="ka"/>
+				<xs:element minOccurs="0" ref="a30"/>
             </xs:all>
             <xs:attribute name="class" type="xs:NCName" use="required"/>
             <xs:attribute name="label" type="xs:NCName" use="required"/>
@@ -242,6 +245,9 @@
 	<xs:element name="p2" type="xs:double"/>
 	<xs:element name="a3" type="xs:double"/>
 	<xs:element name="p3" type="xs:double"/>
+	<xs:element name="etaO" type="xs:double"/>
+	<xs:element name="ka" type="xs:double"/>
+	<xs:element name="a30" type="xs:double"/>
     
 <!-- XML Schema for DEGENERATION_LIST -->
 	

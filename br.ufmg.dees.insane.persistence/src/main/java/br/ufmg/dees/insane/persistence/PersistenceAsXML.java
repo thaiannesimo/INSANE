@@ -97,6 +97,7 @@ import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.material.BilinearDamage;
 import br.ufmg.dees.insane.materialMedia.material.BilinearPlasticIsotropic;
+import br.ufmg.dees.insane.materialMedia.material.Carol;
 import br.ufmg.dees.insane.materialMedia.material.CarreiraIngraffea;
 import br.ufmg.dees.insane.materialMedia.material.Concrete;
 import br.ufmg.dees.insane.materialMedia.material.ConcreteCarreira;
@@ -990,6 +991,9 @@ public class PersistenceAsXML implements Persistence, Observer {
 						else if (materialNode.getAttributeValue(new QName(null,"class")).trim().equals("Kuhl")) {
 							mat = new Kuhl();
 						}
+						else if (materialNode.getAttributeValue(new QName(null,"class")).trim().equals("Carol")) {
+							mat = new Carol();
+						}
 						else if (materialNode.getAttributeValue(new QName(null,"class")).trim().equals("BilinearDamage")) {
 							mat = new BilinearDamage();
 						}
@@ -1282,6 +1286,24 @@ public class PersistenceAsXML implements Persistence, Observer {
 						if (!(xmlElement==null)){
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(MicroplaneMaterial.p3, Double.parseDouble(text)); 
+						}
+						// Read "<etaO ...>"
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"etaO"));
+						if (!(xmlElement==null)){
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues(MicroplaneMaterial.etaO, Double.parseDouble(text)); 
+						}
+						// Read "<ka ...>"
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"ka"));
+						if (!(xmlElement==null)){
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues(MicroplaneMaterial.ka, Double.parseDouble(text)); 
+						}
+						// Read "<a3O ...>"
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"a30"));
+						if (!(xmlElement==null)){
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues(MicroplaneMaterial.a30, Double.parseDouble(text)); 
 						}
 
 						model.add(mat);
@@ -3002,6 +3024,28 @@ public class PersistenceAsXML implements Persistence, Observer {
 					elmP3.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicroplaneMaterial.p3))));
 					elmMaterial.addChild(elmP3);										
 				}
+				
+				if (material.getMaterialValues().containsKey(MicroplaneMaterial.etaO)) {
+					// Creating element "etaO"
+					OMElement elmEtaO = fac.createOMElement("etaO", null);
+					elmEtaO.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicroplaneMaterial.etaO))));
+					elmMaterial.addChild(elmEtaO);										
+				}
+				
+				if (material.getMaterialValues().containsKey(MicroplaneMaterial.ka)) {
+					// Creating element "ka"
+					OMElement elmka = fac.createOMElement("ka", null);
+					elmka.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicroplaneMaterial.ka))));
+					elmMaterial.addChild(elmka);										
+				}
+				
+				if (material.getMaterialValues().containsKey(MicroplaneMaterial.a30)) {
+					// Creating element "a3O"
+					OMElement elma3O = fac.createOMElement("a30", null);
+					elma3O.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicroplaneMaterial.a30))));
+					elmMaterial.addChild(elma3O);										
+				}
+				
 			}
 
 			// ***DEGENERATIONS TREE***

@@ -44,7 +44,7 @@ public class Kuhl extends MicroplaneDamageMaterial {
 	 */
 	public Kuhl() {
 		label = "Kuhl";
-		this.materialValues = new HashMap<String, Double>(13);
+		this.materialValues = new HashMap<String, Double>(12);
 	}
 
 	/**
@@ -95,7 +95,7 @@ public class Kuhl extends MicroplaneDamageMaterial {
 		Pt.setElement(3,1,(this.getMaterialValues(MicroplaneMaterial.p1).doubleValue()));
 		Pt.setElement(3,2,(this.getMaterialValues(MicroplaneMaterial.a).doubleValue()));
 		Pt.setElement(3,3,this.getShearModulus(this.getMaterialValues(Material.ELASTICITY).doubleValue(),this.getMaterialValues(Material.POISSON).doubleValue()));
-		Pt.setElement(3,4,this.getMaterialValues(MicroplaneMaterial.q).doubleValue());
+		Pt.setElement(3,4,this.getMaterialValues(MicroplaneMaterial.q).doubleValue());		
 		Pt.setElement(4,0,(this.getMaterialValues(MicroplaneMaterial.a2).doubleValue()));
 		Pt.setElement(4,1,(this.getMaterialValues(MicroplaneMaterial.p2).doubleValue()));
 		Pt.setElement(4,2,(this.getMaterialValues(MicroplaneMaterial.b).doubleValue()));
@@ -103,7 +103,7 @@ public class Kuhl extends MicroplaneDamageMaterial {
 		Pt.setElement(4,4,this.getShearModulus(this.getMaterialValues(Material.ELASTICITY).doubleValue(),this.getMaterialValues(Material.POISSON).doubleValue()));
 		Pt.setElement(5,0,(this.getMaterialValues(MicroplaneMaterial.a3).doubleValue()));
 		Pt.setElement(5,1,(this.getMaterialValues(MicroplaneMaterial.p3).doubleValue()));
-		Pt.setElement(5,2,(this.getMaterialValues(MicroplaneMaterial.p).doubleValue()));
+		Pt.setElement(5,2,(this.getMaterialValues(MicroplaneMaterial.p).doubleValue()));		
 		Pt.setElement(5,5,this.getShearModulus(this.getMaterialValues(Material.ELASTICITY).doubleValue(),this.getMaterialValues(Material.POISSON).doubleValue()));
 		return Pt;
 	}
@@ -188,7 +188,7 @@ public class Kuhl extends MicroplaneDamageMaterial {
     
     
     @Override
-	public double tanDamage(double var){
+	public double tanDamage(double var, double ev){
     	double dt = 0.0;
     	double A = Math.pow(var/this.getMaterialValues(MicroplaneMaterial.a3),this.getMaterialValues(MicroplaneMaterial.p3));
     	dt = 1.0 -  Math.exp(-A); 
@@ -222,14 +222,14 @@ public class Kuhl extends MicroplaneDamageMaterial {
     	if ( ev >= 0 )
     	{
     		double A = Math.pow(var/this.getMaterialValues(MicroplaneMaterial.a1),this.getMaterialValues(MicroplaneMaterial.p1));
-    		volGrad = Math.exp(-A)* Math.pow(1.0/this.getMaterialValues(MicroplaneMaterial.a1),this.getMaterialValues(MicroplaneMaterial.p1)) * Math.pow(var,this.getMaterialValues(MicroplaneMaterial.p1)-1.0) * this.getMaterialValues(MicroplaneMaterial.p1); 
+    		volGrad = Math.exp(-A)* (Math.pow(1.0/this.getMaterialValues(MicroplaneMaterial.a1),this.getMaterialValues(MicroplaneMaterial.p1)) * Math.pow(var,this.getMaterialValues(MicroplaneMaterial.p1)-1.0) * this.getMaterialValues(MicroplaneMaterial.p1)); 
     	} 
     	// compression
     	if ( ev < 0 )
     	{
     		double A2 = Math.pow(1-var/this.getMaterialValues(MicroplaneMaterial.a),-this.getMaterialValues(MicroplaneMaterial.p)-1.0);
     		double B2 = Math.pow(-var/this.getMaterialValues(MicroplaneMaterial.b),this.getMaterialValues(MicroplaneMaterial.q)-1.0);
-    		volGrad = (A2 * this.getMaterialValues(MicroplaneMaterial.p)/this.getMaterialValues(MicroplaneMaterial.a)) - (B2 * this.getMaterialValues(MicroplaneMaterial.q)/this.getMaterialValues(MicroplaneMaterial.b));
+    		volGrad = (-A2 * this.getMaterialValues(MicroplaneMaterial.p)/this.getMaterialValues(MicroplaneMaterial.a)) + (B2 * this.getMaterialValues(MicroplaneMaterial.q)/this.getMaterialValues(MicroplaneMaterial.b));
     	} 
     return volGrad;
 }
@@ -243,13 +243,13 @@ public class Kuhl extends MicroplaneDamageMaterial {
     	if ( ed >= 0 )
     	{
     		double A = Math.pow(var/this.getMaterialValues(MicroplaneMaterial.a1),this.getMaterialValues(MicroplaneMaterial.p1));
-    		devGrad = Math.exp(-A)* Math.pow(1.0/this.getMaterialValues(MicroplaneMaterial.a1),this.getMaterialValues(MicroplaneMaterial.p1)) * Math.pow(var,this.getMaterialValues(MicroplaneMaterial.p1)-1.0) * this.getMaterialValues(MicroplaneMaterial.p1); 
+    		devGrad = Math.exp(-A)* (Math.pow(1.0/this.getMaterialValues(MicroplaneMaterial.a1),this.getMaterialValues(MicroplaneMaterial.p1)) * Math.pow(var,this.getMaterialValues(MicroplaneMaterial.p1)-1.0) * this.getMaterialValues(MicroplaneMaterial.p1)); 
     	} 
     	// compression
     	if ( ed < 0 )
     	{
     		double A = Math.pow(var/this.getMaterialValues(MicroplaneMaterial.a2),this.getMaterialValues(MicroplaneMaterial.p2));
-    		devGrad = Math.exp(-A)* Math.pow(1.0/this.getMaterialValues(MicroplaneMaterial.a2),this.getMaterialValues(MicroplaneMaterial.p2)) * Math.pow(var,this.getMaterialValues(MicroplaneMaterial.p2)-1.0) * this.getMaterialValues(MicroplaneMaterial.p2); 
+    		devGrad = Math.exp(-A)* (Math.pow(1.0/this.getMaterialValues(MicroplaneMaterial.a2),this.getMaterialValues(MicroplaneMaterial.p2)) * Math.pow(var,this.getMaterialValues(MicroplaneMaterial.p2)-1.0) * this.getMaterialValues(MicroplaneMaterial.p2)); 
     	} 
     	return devGrad;
     }
@@ -257,7 +257,7 @@ public class Kuhl extends MicroplaneDamageMaterial {
      * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModel#shearDamageGrad(br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.materialMedia.material.Material)
      */
     @Override
-	public double shearDamageGrad(double var) {
+	public double shearDamageGrad(double var, double ev) {
     	double shearGrad = 0.0;
     	double A = Math.pow(var/this.getMaterialValues(MicroplaneMaterial.a3),this.getMaterialValues(MicroplaneMaterial.p3));
     	shearGrad = Math.exp(-A)* Math.pow(1.0/this.getMaterialValues(MicroplaneMaterial.a3),this.getMaterialValues(MicroplaneMaterial.p3)) * Math.pow(var,this.getMaterialValues(MicroplaneMaterial.p3)-1.0) * this.getMaterialValues(MicroplaneMaterial.p3);
@@ -286,9 +286,10 @@ public class Kuhl extends MicroplaneDamageMaterial {
 	public IMatrix getEto(){
     	IMatrix Eto = new IMatrix(3,3);
     	Eto.setZero();
-    	Eto.setElement(0, 0, this.getMaterialValues(Material.ELASTICITY)/(1.0 + this.getMaterialValues(Material.POISSON)));
-    	Eto.setElement(1, 1, this.getMaterialValues(Material.ELASTICITY)/(1.0 + this.getMaterialValues(Material.POISSON)));
-    	Eto.setElement(2, 2, this.getMaterialValues(Material.ELASTICITY)/(1.0 + this.getMaterialValues(Material.POISSON)));
+    	double aux = this.getMaterialValues(Material.ELASTICITY)/(1.0 + this.getMaterialValues(Material.POISSON));
+    	Eto.setElement(0, 0, aux);
+    	Eto.setElement(1, 1, aux);
+    	Eto.setElement(2, 2, aux);
     	return Eto;
     }
 }
