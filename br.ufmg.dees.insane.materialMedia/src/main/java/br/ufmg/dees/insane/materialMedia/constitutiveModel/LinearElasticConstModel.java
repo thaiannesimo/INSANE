@@ -45,6 +45,7 @@ import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
 import br.ufmg.dees.insane.continuousPointModel.KirchhoffPlatePoint;
 import br.ufmg.dees.insane.continuousPointModel.PolarPlaneStressPoint;
 import br.ufmg.dees.insane.continuousPointModel.ReissnerMindlinPlatePoint;
+import br.ufmg.dees.insane.materialMedia.material.BilinearDamage;
 import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.LinearElasticOrthotropic;
 import br.ufmg.dees.insane.materialMedia.material.Material;
@@ -156,6 +157,7 @@ public class LinearElasticConstModel implements ConstitutiveModel ,Serializable 
 	public void check(Material mat) throws MaterialNotValid {
 		if (!(mat instanceof LinearElasticIsotropic || 
 				mat instanceof LinearElasticOrthotropic ||
+				mat instanceof BilinearDamage ||
 				mat instanceof PolarLinearElasticIsotropic)) {
 			throw new MaterialNotValid(this.getLabel()+" and "+mat.getClass());
 		}

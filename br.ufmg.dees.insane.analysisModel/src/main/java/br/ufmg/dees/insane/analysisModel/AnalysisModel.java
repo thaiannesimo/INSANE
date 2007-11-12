@@ -352,6 +352,20 @@ public interface AnalysisModel {
      * Returns the P matrix used to calculate J2 and the gradient of yield surface w.r.t. the stress components in associative plasticity. 
      * @return The P matrix used to calculate J2 and the gradient of yield surface w.r.t. the stress components in associative plasticity. 
      */
-    public abstract IMatrix getPMatrix();	       
+    public abstract IMatrix getPMatrix();
+    
+    /** 
+     * Returns the vector with the eigenvalues associates with  the variable (internal or dual) vector accordingly to this AnalysisModel type.
+     * @param variable The vector containing internal or dual variables in global coordinate system.
+     * @return The vector containing the variable eigenvalues.
+     */
+    //public abstract IVector getEigenValues(IVector variable);
+    
+    /** 
+     * Returns the matrix with the eigenvectors associates with the variable (internal or dual) vector accordingly to this AnalysisModel type.
+     * @param variable The vector containing internal or dual variables in global coordinate system.
+     * @return The matrix containing the variable eigenvectors per column.
+     */
+   // public abstract IMatrix getEigenVectors(IVector variable);
 
 }

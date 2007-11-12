@@ -18,8 +18,7 @@ import br.ufmg.dees.insane.materialMedia.material.CarreiraIngraffea;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
-import br.ufmg.dees.insane.util.imodal.IIIModal;
-import br.ufmg.dees.insane.util.imodal.IModal;
+import br.ufmg.dees.insane.util.xfem.IEigenvalueDecomposition;
 
 /**
  * @author Carvalho, Alda Carolina
@@ -180,42 +179,42 @@ public class SmearedCrackingConstModel implements ConstitutiveModel,Serializable
 		//Transforms the deformation vector e into a tensor
 		IMatrix def = am.toTensor(e);
 		//Calculates the eigen values and eigen vector associated to def
-		IModal im = new IIIModal();
-		im.setModalProblem(def, new IMatrix(def.getNumRow(),def.getNumCol()));
-		im.setNumOfModes(3);
-		im.setPrecision(0.00001);
-		im.modalSolver();
-		IVector eP = im.getEigenValues();
-		//eP.setElement(0, -0.002);
-		//eP.setElement(1, 0.001);
-		//eP.setElement(2, 0);
-
-		IMatrix Te = im.getEigenVectors();
+//		IModal im = new IIIModal();
+//		im.setModalProblem(def, new IMatrix(def.getNumRow(),def.getNumCol()));
+//		im.setNumOfModes(3);
+//		im.setPrecision(0.00001);
+//		im.modalSolver();
 		
-		//Te = new IMatrix (3,3);
-		//Te.setElement(0,0,0.8);
-		//Te.setElement(0,1,-0.6);
-		//Te.setElement(0,2,0);
+		IMatrix d = new IMatrix(2,2);
+		d.setElement(0, 0, def.getElement(0, 0));
+		d.setElement(1, 1, def.getElement(1,1));
+		IEigenvalueDecomposition ievd = new IEigenvalueDecomposition(d);
+		IVector eP = new IVector (ievd.getRealEigenvalues());
 		
-		//Te.setElement(1,0,0.6);
-		//Te.setElement(1,1,0.8);
-		//Te.setElement(1,2,0);
+		IMatrix aux = ievd.getV();
+		IMatrix Te = new IMatrix(3,3);
+		Te.setElement(0, 0, aux.getElement(0, 0));
+		Te.setElement(1, 0, aux.getElement(1, 0));
+		Te.setElement(0, 1, aux.getElement(0, 1));
+		Te.setElement(1, 1, aux.getElement(1, 1));
 		
-		//Te.setElement(2,0,0);
-		//Te.setElement(2,1,0);
-		//Te.setElement(2,2,1);
+		IVector defP = new IVector(3);
+		defP.setElement(0, eP.getElement(0));
+		defP.setElement(1, eP.getElement(1));
+		defP.setElement(2, 0.0);
+		
 		
 		cv.put(SmearedCrackingConstModel.LOCAL_DIRECTIONS, Te);
-		cv.put(SmearedCrackingConstModel.LOCAL_STRAINS, eP);
+		cv.put(SmearedCrackingConstModel.LOCAL_STRAINS, defP);
 
-		IMatrix Dlocal = am.getDualInternalVariableOperator(mat.getPs(am.toTensor(eP)));
+		IMatrix Dlocal = am.getDualInternalVariableOperator(mat.getPs(am.toTensor(defP)));
 		IMatrix A = new IMatrix(Dlocal);
 		A.mulTransposeLeft(Te,Dlocal);
 		IMatrix Dglobal = new IMatrix(A);
 		Dglobal.mul(A,Te);
 		 //calculates the Vector Stress
-		IVector T = new IVector(eP);
-		T.mul(eP, Dglobal);
+		IVector T = new IVector(e);
+		T.mul(e, Dglobal);
 		return T;
 
 	}

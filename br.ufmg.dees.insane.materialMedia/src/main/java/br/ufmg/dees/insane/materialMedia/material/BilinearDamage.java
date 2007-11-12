@@ -265,7 +265,7 @@ public class BilinearDamage implements Concrete, Serializable {
 			}
 		}
 		else{
-			double epsilon = fc/E0;
+			double epsilon = Math.abs(fc/E0);
 			if(Math.abs(e) < epsilon){
 				Esec = E0;
 			}
