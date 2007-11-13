@@ -18,7 +18,7 @@ import br.ufmg.dees.insane.materialMedia.material.CarreiraIngraffea;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
-import br.ufmg.dees.insane.util.xfem.IEigenvalueDecomposition;
+
 
 /**
  * @author Carvalho, Alda Carolina
@@ -176,26 +176,9 @@ public class SmearedCrackingConstModel implements ConstitutiveModel,Serializable
 
 	public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 		this.check(am,mat);
-		//Transforms the deformation vector e into a tensor
-		IMatrix def = am.toTensor(e);
-		IMatrix d = new IMatrix(2,2);
-		d.setElement(0, 0, def.getElement(0, 0));
-		d.setElement(1, 1, def.getElement(1,1));
-		IEigenvalueDecomposition ievd = new IEigenvalueDecomposition(d);
-		IVector eP = new IVector (ievd.getRealEigenvalues());
 		
-		IMatrix aux = ievd.getV();
-		IMatrix Te = new IMatrix(3,3);
-		Te.setElement(0, 0, aux.getElement(0, 0));
-		Te.setElement(1, 0, aux.getElement(1, 0));
-		Te.setElement(0, 1, aux.getElement(0, 1));
-		Te.setElement(1, 1, aux.getElement(1, 1));
-		
-		IVector defP = new IVector(3);
-		defP.setElement(0, eP.getElement(0));
-		defP.setElement(1, eP.getElement(1));
-		defP.setElement(2, 0.0);
-		
+		IMatrix Te = am.getEigenVectors(e);
+	    IVector defP = am.getEigenValues(e);
 		
 		cv.put(SmearedCrackingConstModel.LOCAL_DIRECTIONS, Te);
 		cv.put(SmearedCrackingConstModel.LOCAL_STRAINS, defP);
