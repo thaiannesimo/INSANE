@@ -178,13 +178,6 @@ public class SmearedCrackingConstModel implements ConstitutiveModel,Serializable
 		this.check(am,mat);
 		//Transforms the deformation vector e into a tensor
 		IMatrix def = am.toTensor(e);
-		//Calculates the eigen values and eigen vector associated to def
-//		IModal im = new IIIModal();
-//		im.setModalProblem(def, new IMatrix(def.getNumRow(),def.getNumCol()));
-//		im.setNumOfModes(3);
-//		im.setPrecision(0.00001);
-//		im.modalSolver();
-		
 		IMatrix d = new IMatrix(2,2);
 		d.setElement(0, 0, def.getElement(0, 0));
 		d.setElement(1, 1, def.getElement(1,1));
