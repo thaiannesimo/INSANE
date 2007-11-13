@@ -508,5 +508,13 @@ public class SpaceFrame extends FrameElmAnalysis {
 		IMatrix mat = new IMatrix(12, 12);
 		return (mat);
 	}
+	public  IVector getEigenValues(IVector e){
+
+		return null;	
+	}
+
+	public  IMatrix getEigenVectors(IVector e){
+		return null;
+	}
 
 }

@@ -344,4 +344,12 @@ public class Grid extends FrameElmAnalysis {
 		return (mat);
 	}
 
+	public  IVector getEigenValues(IVector e){
+
+		return null;	
+	}
+
+	public  IMatrix getEigenVectors(IVector e){
+		return null;
+	}
 }

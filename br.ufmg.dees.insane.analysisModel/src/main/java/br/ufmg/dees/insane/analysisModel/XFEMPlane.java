@@ -221,4 +221,13 @@ public class XFEMPlane extends Plane implements Serializable{
 		return null;
 	}
 	
+	public  IVector getEigenValues(IVector e){
+
+		return null;	
+	}
+
+	public  IMatrix getEigenVectors(IVector e){
+		return null;
+	}
+	
 }

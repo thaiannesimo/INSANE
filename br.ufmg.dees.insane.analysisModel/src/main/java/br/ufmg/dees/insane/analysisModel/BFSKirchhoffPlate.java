@@ -83,5 +83,14 @@ public class BFSKirchhoffPlate extends KirchhoffPlate implements Serializable {
 		}
 		return n;
 	}
+	
+	public  IVector getEigenValues(IVector e){
+
+		return null;	
+	}
+
+	public  IMatrix getEigenVectors(IVector e){
+		return null;
+	}
 
 }

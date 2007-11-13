@@ -102,5 +102,13 @@ public class CowperKirchhoffPlate extends KirchhoffPlate implements Serializable
 		}
 		return al;
 	}
+ 
+	public  IVector getEigenValues(IVector e){
 
+		return null;	
+	}
+
+	public  IMatrix getEigenVectors(IVector e){
+		return null;
+	}
 }

@@ -576,5 +576,14 @@ public class Solid implements AnalysisModel, Serializable {
 		// TODO Auto-generated method stub
 		return null;
 	}
+	
+	public  IVector getEigenValues(IVector e){
+
+		return null;	
+	}
+
+	public  IMatrix getEigenVectors(IVector e){
+		return null;
+	}
 
 }

@@ -309,5 +309,14 @@ public class SpaceTruss extends FrameElmAnalysis {
 		IMatrix mat = new IMatrix(6, 6);
 		return (mat);
 	}
+	
+	public  IVector getEigenValues(IVector e){
+
+		return null;	
+	}
+
+	public  IMatrix getEigenVectors(IVector e){
+		return null;
+	}
 
 }

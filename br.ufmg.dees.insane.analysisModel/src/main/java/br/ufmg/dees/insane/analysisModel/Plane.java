@@ -99,6 +99,10 @@ public abstract class Plane implements AnalysisModel {
 
 	public abstract IVector getDeviatoricInternalVariable(IVector e, IMatrix b);
 
+	public abstract IMatrix getEigenVectors(IVector e);
+	
+    public abstract IVector getEigenValues(IVector e);
+    
 	@Override
 	public double getJacobianTransformation(IMatrix dl, IMatrix cN)	{
 		IMatrix jacobian = new IMatrix(this.getDominion(),this.getDominion());

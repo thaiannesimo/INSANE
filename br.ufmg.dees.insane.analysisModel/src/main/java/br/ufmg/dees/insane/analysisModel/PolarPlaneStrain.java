@@ -312,4 +312,12 @@ public class PolarPlaneStrain extends PolarPlane implements Serializable {
 		return P;
 	}
 
+	public  IVector getEigenValues(IVector e){
+
+		return null;	
+	}
+
+	public  IMatrix getEigenVectors(IVector e){
+		return null;
+	}
 }
