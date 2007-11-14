@@ -322,14 +322,6 @@ public class PolarPlaneStress extends PolarPlane implements Serializable{
 		P.setElement(4,4, 1.0);
 		P.setElement(5,5, 1.0);
 		return P;
-	}   
-
-	public  IVector getEigenValues(IVector e){
-
-		return null;	
 	}
-
-	public  IMatrix getEigenVectors(IVector e){
-		return null;
-	}
+	
 }

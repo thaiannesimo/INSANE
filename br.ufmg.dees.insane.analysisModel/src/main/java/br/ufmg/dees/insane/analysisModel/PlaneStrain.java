@@ -379,6 +379,8 @@ public class PlaneStrain extends Plane implements Serializable{
 		mat.setElement(3,2,a.getElement(2));
 		return mat;
 	}
+	
+	@Override
 	public  IMatrix getEigenVectors(IVector e){
 		IMatrix def = toTensor(e);	
 		IMatrix d = new IMatrix(2,2);
@@ -401,7 +403,7 @@ public class PlaneStrain extends Plane implements Serializable{
 		return Te;
 	}
 
-
+	@Override
 	public IVector getEigenValues(IVector e){
 		IMatrix def = toTensor(e);
 		IMatrix d = new IMatrix(2,2);
@@ -415,4 +417,5 @@ public class PlaneStrain extends Plane implements Serializable{
 		defP.setElement(2, 0.0);
 		return defP;
 	}
+	
 }

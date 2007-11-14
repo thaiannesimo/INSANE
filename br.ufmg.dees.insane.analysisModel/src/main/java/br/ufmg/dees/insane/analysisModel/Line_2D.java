@@ -109,12 +109,4 @@ public class Line_2D extends Line {
 		return b;
 	}
 
-	public  IVector getEigenValues(IVector e){
-
-		return null;	
-	}
-
-	public  IMatrix getEigenVectors(IVector e){
-		return null;
-	}
 }

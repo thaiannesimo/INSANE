@@ -443,11 +443,12 @@ public class TimoSpaceFrame implements AnalysisModel, Serializable {
 		return null;
 	}
 	
+	@Override
 	public  IVector getEigenValues(IVector e){
-
 		return null;	
 	}
 
+	@Override
 	public  IMatrix getEigenVectors(IVector e){
 		return null;
 	}

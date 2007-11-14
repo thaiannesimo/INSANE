@@ -338,4 +338,14 @@ public abstract class Line implements Serializable, AnalysisModel {
 		return null;
 	}
 	
+	@Override
+	public  IVector getEigenValues(IVector e){
+		return null;	
+	}
+
+	@Override
+	public  IMatrix getEigenVectors(IVector e){
+		return null;
+	}
+	
 }

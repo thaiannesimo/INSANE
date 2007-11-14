@@ -458,11 +458,13 @@ public class ReissnerMindlinPlate implements AnalysisModel, Serializable {
 		// TODO Auto-generated method stub
 		return null;
 	}
+	
+	@Override
 	public  IVector getEigenValues(IVector e){
-
 		return null;	
 	}
 
+	@Override
 	public  IMatrix getEigenVectors(IVector e){
 		return null;
 	}
