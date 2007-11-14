@@ -222,6 +222,11 @@ public class LearnController extends Controller{
 				elementsSelection.add((Element)selections.get(count));
 			}
 		}
+		
+		if (elementsSelection.size() < 1){
+		    elementsSelection = assembler.getModel().getElementsList();
+		}
+		
 		return elementsSelection;
 	}
 

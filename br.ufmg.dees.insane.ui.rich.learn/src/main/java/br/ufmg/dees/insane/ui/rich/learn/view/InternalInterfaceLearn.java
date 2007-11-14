@@ -65,6 +65,7 @@ import br.ufmg.dees.insane.ui.rich.learn.view.command.CancelCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.command.RemoveElementsSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.command.RemovePointsCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.command.RemovePointsSelectionCommand;
+import br.ufmg.dees.insane.ui.rich.learn.view.command.SaveFileAsCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.command.SetAddPointsCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.command.SetRotationXCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.command.SetRotationYCommand;
@@ -191,6 +192,8 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	private Command setMoveMouseCmd = new SetMoveMouseCommand(this);
 
 	private Command settingsCmd = new SettingsCommand(this);
+	
+	private Command saveFileAsCmd = new SaveFileAsCommand(this);
 
 //	****************************************************************************
 //	Menus
@@ -1040,6 +1043,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 
 		toolBarFile.add(btnSaveAs);
 		btnSaveAs.removeListeners();
+		btnSaveAs.setCommand(saveFileAsCmd);
 		btnSaveAs.addActionListener(this);
 
 		toolBarFile.addSeparator();
