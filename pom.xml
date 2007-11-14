@@ -61,6 +61,17 @@
       </testResource>
     </testResources>
 	<plugins>
+	  <!--<plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-checkstyle-plugin</artifactId>
+        <executions>
+          <execution>
+            <goals>
+              <goal>check</goal>
+            </goals>
+          </execution>
+        </executions>
+      </plugin>--> 
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-compiler-plugin</artifactId>
@@ -94,7 +105,7 @@
   <distributionManagement>
     <site>
       <id>website</id>
-      <url>scp://150.164.42.19/var/www/html/dees/insane/proj/</url>
+      <url>scp://150.164.42.123/var/www/html/dees/insane/proj/</url>
     </site>
   </distributionManagement>
 
@@ -196,7 +207,7 @@
     <pluginRepository>
     	<id>agilejava</id>
     	<name>AgileJava</name>
-    	<url>http://agilejava.com/maven/</url>
+    	<url>http://agilejava.com/maven</url>
   	</pluginRepository>
   </pluginRepositories>
   
@@ -234,7 +245,7 @@
       <email>flaviotf@dees.ufmg.br</email>
       <url>http://lattes.cnpq.br/7155975198068287</url>
       <organization>DEES-EEUFMG</organization>
-      <organizationUrl>http://www.dees.ufmg.br</organizationUrl>
+      <organizationUrl>http://www.insane.dees.ufmg.br</organizationUrl>
       <roles>
         <role>Developer</role>
       </roles>
@@ -245,7 +256,7 @@
       <email>jamile@dees.ufmg.br</email>
       <url>http://lattes.cnpq.br/4038178495224810</url>
       <organization>DEES-EEUFMG</organization>
-      <organizationUrl>http://www.dees.ufmg.br</organizationUrl>
+      <organizationUrl>http://www.insane.dees.ufmg.br</organizationUrl>
       <roles>
         <role>Developer</role>
       </roles>
@@ -256,7 +267,7 @@
       <email>kelson@dees.ufmg.br</email>
       <url>http://buscatextual.cnpq.br/buscatextual/visualizacv.jsp?id=K4765643E4</url>
       <organization>DEES-EEUFMG</organization>
-      <organizationUrl>http://www.dees.ufmg.br</organizationUrl>
+      <organizationUrl>http://www.insane.dees.ufmg.br</organizationUrl>
       <roles>
         <role>Developer</role>
       </roles>
@@ -275,7 +286,7 @@
       <name>Leibnitz Germanio</name>
       <url>http://lattes.cnpq.br/2155390440890754</url>
       <organization>DEES-EEUFMG</organization>
-      <organizationUrl>http://www.dees.ufmg.br</organizationUrl>
+      <organizationUrl>http://www.insane.dees.ufmg.br</organizationUrl>
       <roles>
         <role>Developer</role>
       </roles>
@@ -286,7 +297,7 @@
       <email>lucamara@ebicalho.com.br</email>
       <url>http://lattes.cnpq.br/1697073693600168</url>
       <organization>DEES-EEUFMG</organization>
-      <organizationUrl>http://www.dees.ufmg.br</organizationUrl>
+      <organizationUrl>http://www.insane.dees.ufmg.br</organizationUrl>
       <roles>
         <role>Developer</role>
       </roles>
@@ -296,17 +307,17 @@
       <name>Marcelo Lucas de Almeida</name>
       <url>http://lattes.cnpq.br/4280734507027087</url>
       <organization>DEES-EEUFMG</organization>
-      <organizationUrl>http://www.dees.ufmg.br</organizationUrl>
+      <organizationUrl>http://www.insane.dees.ufmg.br</organizationUrl>
       <roles>
         <role>Developer</role>
       </roles>
     </developer>
 	<developer>
       <id>8</id>
-      <name>Marco Ant�nio Brugiolo</name>
+      <name>Marco Antonio Brugiolo</name>
       <url>http://lattes.cnpq.br/8389743848478067</url>
       <organization>DEES-EEUFMG</organization>
-      <organizationUrl>http://www.dees.ufmg.br</organizationUrl>
+      <organizationUrl>http://www.insane.dees.ufmg.br</organizationUrl>
       <roles>
         <role>Developer</role>
       </roles>
@@ -317,7 +328,7 @@
       <email>cenoura@dees.ufmg.br</email>
       <url>http://lattes.cnpq.br/4669968216145562 </url>
       <organization>DEES-EEUFMG</organization>
-      <organizationUrl>http://www.dees.ufmg.br</organizationUrl>
+      <organizationUrl>http://www.insane.dees.ufmg.br</organizationUrl>
       <roles>
         <role>Developer</role>
       </roles>
@@ -327,7 +338,7 @@
       <name>Reginaldo Lopes Ferreira</name>
       <url>http://lattes.cnpq.br/1861744668946583</url>
       <organization>DEES-EEUFMG</organization>
-      <organizationUrl>http://www.dees.ufmg.br</organizationUrl>
+      <organizationUrl>http://www.insane.dees.ufmg.br</organizationUrl>
       <roles>
         <role>Developer</role>
       </roles>
@@ -337,7 +348,7 @@
       <name>Renata Nicoliello Moreira</name>
       <url>http://lattes.cnpq.br/1171015274142831</url>
       <organization>DEES-EEUFMG</organization>
-      <organizationUrl>http://www.dees.ufmg.br</organizationUrl>
+      <organizationUrl>http://www.insane.dees.ufmg.br</organizationUrl>
       <roles>
         <role>Developer</role>
       </roles>
@@ -348,7 +359,7 @@
       <email>roque@dees.ufmg.br</email>
       <url>http://lattes.cnpq.br/6350941947291905</url>
       <organization>DEES-EEUFMG</organization>
-      <organizationUrl>http://www.dees.ufmg.br</organizationUrl>
+      <organizationUrl>http://www.insane.dees.ufmg.br</organizationUrl>
       <roles>
         <role>Professor</role>
 		<role>Developer</role>
@@ -360,7 +371,7 @@
       <email>samir@dees.ufmg.br</email>
       <url>http://lattes.cnpq.br/4055835074600430</url>
       <organization>DEES-EEUFMG</organization>
-      <organizationUrl>http://www.dees.ufmg.br</organizationUrl>
+      <organizationUrl>http://www.insane.dees.ufmg.br</organizationUrl>
       <roles>
         <role>Developer</role>
       </roles>
@@ -371,7 +382,7 @@
       <email>spenna@dees.ufmg.br</email>
       <url>http://lattes.cnpq.br/2922153309101187</url>
       <organization>DEES-EEUFMG</organization>
-      <organizationUrl>http://www.dees.ufmg.br</organizationUrl>
+      <organizationUrl>http://www.insane.dees.ufmg.br</organizationUrl>
       <roles>
         <role>Developer</role>
       </roles>
@@ -382,7 +393,7 @@
     <contributor>
       <name>Estevao Bicalho</name>
       <organization>DEES-EEUFMG</organization>
-      <organizationUrl>http://www.dees.ufmg.br</organizationUrl>
+      <organizationUrl>http://www.insane.dees.ufmg.br</organizationUrl>
       <roles>
         <role>Professor</role>
 		<role>Tester</role>
@@ -391,7 +402,7 @@
 	<contributor>
       <name>Jacqueline Flor</name>
       <organization>DEES-EEUFMG</organization>
-      <organizationUrl>http://www.dees.ufmg.br</organizationUrl>
+      <organizationUrl>http://www.insane.dees.ufmg.br</organizationUrl>
       <roles>
         <role>Professor</role>
 		<role>Tester</role>
@@ -400,15 +411,15 @@
 	<contributor>
       <name>Rafaela Ferraz</name>
       <organization>DEES-EEUFMG</organization>
-      <organizationUrl>http://www.dees.ufmg.br</organizationUrl>
+      <organizationUrl>http://www.insane.dees.ufmg.br</organizationUrl>
       <roles>
 		<role>Contributor</role>
       </roles>
     </contributor>
 	<contributor>
-      <name>Tobias Jos� Ceolim</name>
+      <name>Tobias Jose Ceolim</name>
       <organization>DEES-EEUFMG</organization>
-      <organizationUrl>http://www.dees.ufmg.br</organizationUrl>
+      <organizationUrl>http://www.insane.dees.ufmg.br</organizationUrl>
       <roles>
 		<role>Contributor</role>
       </roles>

@@ -33,36 +33,36 @@ import br.ufmg.dees.insane.util.IVector;
 import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
 
 /**
- *A class representing an analysis model of a FrameElement.
- *@author Flavio Fonseca, Roque Pitangueira, Samuel Penna
- *@since September 2003, last modified October 2007
+ * A class representing an analysis model of a FrameElement.
+ * @author Flavio Fonseca, Roque Pitangueira, Samuel Penna
+ * @since September 2003, last modified October 2007
  */
 public abstract class FrameElmAnalysis implements AnalysisModel, Serializable {
 
 	/**
 	 * Returns the local stiffness matrix for the type of FrameAnalysisModel.
-	 * @param gp The properties array for the element.
+	 * @param properties The properties array for the element.
 	 * @return The local stiffness matrix for the type of FrameAnalysisModel.
 	 */
 	public abstract IMatrix getLocalStiffnessMatrix(double[] properties);
 
 	/**
 	 * Returns the local mass matrix for the type of FrameAnalysisModel.
-	 * @param gp The properties array for the element.
+	 * @param properties The properties array for the element.
 	 * @return The local mass matrix for the type of FrameAnalysisModel.
 	 */
 	public abstract IMatrix getLocalMassMatrix(double[] properties);
 
 	/**
 	 * Returns the local damp matrix for the type of FrameAnalysisModel.
-	 * @param gp The properties array for the element.
+	 * @param properties The properties array for the element.
 	 * @return The local damp matrix for the type of FrameAnalysisModel.
 	 */
 	public abstract IMatrix getLocalDampingMatrix(double[] properties);
 
 	/**
 	 * Returns the transformation matrix for the type of FrameAnalysisModel.
-	 * @param dl The matrix containing the values of shape function derived and evalueted in provided points.
+	 * @param dl The matrix containing the values of shape function derived and evaluated in provided points.
 	 * @param cN The matrix containing nodal coordinates in cartesian system.
 	 * @return The local stiffness matrix for the type of FrameAnalysisModel.
 	 */
@@ -76,97 +76,99 @@ public abstract class FrameElmAnalysis implements AnalysisModel, Serializable {
 	 */
 	public abstract IMatrix getRotationMatrix(IMatrix dl, IMatrix cN);
 
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix getTranslationMatrix(IMatrix dl, IMatrix cN) {
-		IPoint3d point1 = new IPoint3d(cN.getElement(0,0), cN.getElement(0,1), cN.getElement(0,2));
-		IMatrix r = new IMatrix(3,3);
+		IPoint3d point1 = new IPoint3d(cN.getElement(0, 0), cN.getElement(0, 1), cN.getElement(0, 2));
+		IMatrix r = new IMatrix(3, 3);
 		r.setIdentity();
-		r.setElement(0,0,point1.x);
-		r.setElement(1,1,point1.y);
-		r.setElement(2,2,point1.z);
+		r.setElement(0, 0, point1.x);
+		r.setElement(1, 1, point1.y);
+		r.setElement(2, 2, point1.z);
 		return r;
 	}
-
+	
+	/** {@inheritDoc} */
 	@Override
-	public double[] getSpaceAngles(IMatrix dl, IMatrix cN){
-		double[] angles = {0,0,0};
+	public double[] getSpaceAngles(IMatrix dl, IMatrix cN) {
+		double[] angles = {0, 0, 0};
 		//Calculating element length, cos and sin
-		IPoint3d point1 = new IPoint3d(cN.getElement(0,0), cN.getElement(0,1), cN.getElement(0,2));
-		IPoint3d point2 = new IPoint3d(cN.getElement(1,0), cN.getElement(1,1), cN.getElement(1,2));
+		IPoint3d point1 = new IPoint3d(cN.getElement(0, 0), cN.getElement(0, 1), cN.getElement(0, 2));
+		IPoint3d point2 = new IPoint3d(cN.getElement(1, 0), cN.getElement(1, 1), cN.getElement(1, 2));
 		//double l = point1.distance(point2);
-		double vx = point2.x-point1.x;
-		double vy = point2.y-point1.y;
-		double vz = point2.z-point1.z;
+		double vx = point2.x - point1.x;
+		double vy = point2.y - point1.y;
+		double vz = point2.z - point1.z;
 
-		if(vz==0){
+		if (vz == 0) {
 			// In XY plane
 			angles[0] = 0;
 			angles[1] = 0;
-			if(vy>0&&vx<0){
-				angles[2] = Math.PI/2+Math.atan(Math.abs(vy/vx));
-			}else if(vy<0&&vx<0){
-				angles[2] = Math.PI+Math.atan(Math.abs(vy/vx));
-			}else if(vy<0&&vx>0){
-				angles[2] = 3*Math.PI/2+Math.atan(Math.abs(vy/vx));
-			}else{
-				angles[2] = Math.atan(vy/vx);
+			if (vy > 0 && vx < 0) {
+				angles[2] = Math.PI / 2 + Math.atan(Math.abs(vy / vx));
+			} else if (vy < 0 && vx < 0) {
+				angles[2] = Math.PI + Math.atan(Math.abs(vy / vx));
+			} else if (vy < 0 && vx > 0) {
+				angles[2] = 3 * Math.PI / 2 + Math.atan(Math.abs(vy / vx));
+			} else {
+				angles[2] = Math.atan(vy / vx);
 			}
-		}else if(vy==0){
+		} else if (vy == 0) {
 			// In XZ plane
 			angles[0] = 0;
-			if(vz>0&&vx<0){
-				angles[1] = Math.PI/2+Math.atan(Math.abs(vx/vz));
-			}else if(vz<0&&vx<0){
-				angles[1] = Math.PI+Math.atan(Math.abs(vx/vz));
-			}else if(vz<0&&vx>0){
-				angles[1] = 3*Math.PI/2+Math.atan(Math.abs(vx/vz));
-			}else{
-				angles[1] = Math.atan(vx/vz);
+			if (vz > 0 && vx < 0) {
+				angles[1] = Math.PI / 2 + Math.atan(Math.abs(vx / vz));
+			} else if (vz < 0 && vx < 0) {
+				angles[1] = Math.PI + Math.atan(Math.abs(vx / vz));
+			} else if (vz < 0 && vx > 0) {
+				angles[1] = 3 * Math.PI / 2 + Math.atan(Math.abs(vx / vz));
+			} else {
+				angles[1] = Math.atan(vx / vz);
 			}
 			angles[2] = 0;
-		}else if(vz==0){
+		} else if (vz == 0) {
 			//In ZY plane
-			if(vy>0&&vz<0){
-				angles[0] = Math.PI/2+Math.atan(Math.abs(vy/vz));
-			}else if(vy<0&&vz<0){
-				angles[0] = Math.PI+Math.atan(Math.abs(vy/vz));
-			}else if(vy<0&&vz>0){
-				angles[0] = 3*Math.PI/2+Math.atan(Math.abs(vy/vz));
-			}else{
-				angles[0] = Math.atan(vy/vz);
+			if (vy > 0 && vz < 0) {
+				angles[0] = Math.PI / 2 + Math.atan(Math.abs(vy / vz));
+			} else if (vy < 0 && vz < 0) {
+				angles[0] = Math.PI + Math.atan(Math.abs(vy / vz));
+			} else if (vy < 0 && vz > 0) {
+				angles[0] = 3 * Math.PI / 2 + Math.atan(Math.abs(vy / vz));
+			} else {
+				angles[0] = Math.atan(vy / vz);
 			}
 			angles[1] = 0;
 			angles[2] = 0;
-		}else{
+		} else {
 			//in the space
-			if(vy>0&&vz<0){
-				angles[0] = Math.PI/2+Math.atan(Math.abs(vy/vz));
-			}else if(vy<0&&vz<0){
-				angles[0] = Math.PI+Math.atan(Math.abs(vy/vz));
-			}else if(vy<0&&vz>0){
-				angles[0] = 3*Math.PI/2+Math.atan(Math.abs(vy/vz));
-			}else{
-				angles[0] = Math.atan(vy/vz);
+			if (vy > 0 && vz < 0) {
+				angles[0] = Math.PI / 2 + Math.atan(Math.abs(vy / vz));
+			} else if (vy < 0 && vz < 0) {
+				angles[0] = Math.PI + Math.atan(Math.abs(vy / vz));
+			} else if (vy < 0 && vz > 0) {
+				angles[0] = 3 * Math.PI / 2 + Math.atan(Math.abs(vy / vz));
+			} else {
+				angles[0] = Math.atan(vy / vz);
 			}
 
-			if(vz>0&&vx<0){
-				angles[1] = Math.PI/2+Math.atan(Math.abs(vx/vz));
-			}else if(vz<0&&vx<0){
-				angles[1] = Math.PI+Math.atan(Math.abs(vx/vz));
-			}else if(vz<0&&vx>0){
-				angles[1] = 3*Math.PI/2+Math.atan(Math.abs(vx/vz));
-			}else{
-				angles[1] = Math.atan(vx/vz);
+			if (vz > 0 && vx < 0) {
+				angles[1] = Math.PI / 2 + Math.atan(Math.abs(vx / vz));
+			} else if (vz < 0 && vx < 0) {
+				angles[1] = Math.PI + Math.atan(Math.abs(vx / vz));
+			} else if (vz < 0 && vx > 0) {
+				angles[1] = 3 * Math.PI / 2 + Math.atan(Math.abs(vx / vz));
+			} else {
+				angles[1] = Math.atan(vx / vz);
 			}
 
-			if(vy>0&&vx<0){
-				angles[2] = Math.PI/2+Math.atan(Math.abs(vy/vx));
-			}else if(vy<0&&vx<0){
-				angles[2] = Math.PI+Math.atan(Math.abs(vy/vx));
-			}else if(vy<0&&vx>0){
-				angles[2] = 3*Math.PI/2+Math.atan(Math.abs(vy/vx));
-			}else{
-				angles[2] = Math.atan(vy/vx);
+			if (vy > 0 && vx < 0) {
+				angles[2] = Math.PI / 2 + Math.atan(Math.abs(vy / vx));
+			} else if (vy < 0 && vx < 0) {
+				angles[2] = Math.PI + Math.atan(Math.abs(vy / vx));
+			} else if (vy < 0 && vx > 0) {
+				angles[2] = 3 * Math.PI / 2 + Math.atan(Math.abs(vy / vx));
+			} else {
+				angles[2] = Math.atan(vy / vx);
 			}
 
 		}
@@ -182,30 +184,29 @@ public abstract class FrameElmAnalysis implements AnalysisModel, Serializable {
 	 */
 	public abstract IMatrix nodalRotationMatrix(double angle1, double angle2);
 
+	/** {@inheritDoc} */
 	@Override
 	public int getDominion() {
 		return 3;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix modifyInternalVariableOperator(IMatrix e, IMatrix p) {
 		//Does not modify the specified IMatrix
 		return e;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
 		return this.getInternalVariableOperator(d, d2, n, c);
 	}
 
-	/** 
-	 * Mounts the Geometric operator matrix accordingly to the AnalysisModel.
-	 * The geometric operator is a matrix that transforms the nodal coordinates into a given point coordinates
-	 * @param n1 A IVector containing the shape functions values.
-	 * @return The Geometric operator matrix accordingly to the AnalysisModel type.
-	 */
+	/** {@inheritDoc} */
+	@Override
 	public IMatrix getGeometricOperator(IVector n1) {
-		IMatrix geoOp = new IMatrix(3,6);
+		IMatrix geoOp = new IMatrix(3, 6);
 		geoOp.setZero();
 		geoOp.setElement(0, 0, n1.getElement(0));
 		geoOp.setElement(1, 1, n1.getElement(0));
@@ -215,159 +216,184 @@ public abstract class FrameElmAnalysis implements AnalysisModel, Serializable {
 		geoOp.setElement(2, 5, n1.getElement(3));
 		return geoOp;
 	}
-
+	
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix toTensor(IVector a) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IVector expandVector(IVector a) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix getDualInternalVariablesTensor(IVector a, IMatrix b) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public double getI1(IVector s) {
 		// TODO Auto-generated method stub
 		return 0;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public double getI2(IVector s) {
 		// TODO Auto-generated method stub
 		return 0;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public double getI3(IVector s) {
 		// TODO Auto-generated method stub
 		return 0;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public double getIntegrationFactor(IVector n, IMatrix cn, GeometricProperties gps) {
 		// TODO Auto-generated method stub
 		return 0;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix getInternalVariablesTensor(IVector a, IMatrix b) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public double getJ2(IVector s) {
 		// TODO Auto-generated method stub
 		return 0;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public double getJ3(IVector s) {
 		// TODO Auto-generated method stub
 		return 0;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public double getJacobianTransformation(IMatrix dl, IMatrix cn) {
 		// TODO Auto-generated method stub
 		return 0;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix getPMatrix() {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IVector getdI1dSIG(IVector s) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IVector getdI2dSIG(IVector s) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IVector getdI3dSIG(IVector s) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IVector getdJ2dSIG(IVector s) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IVector getdJ3dSIG(IVector s) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IVector toVector(IMatrix a) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IVector reducedVector(IVector a) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix expandTensor(IMatrix a) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix reducedTensor(IMatrix a) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public IMatrix getNonLinearInternalVariableOperator(IMatrix d, IMatrix d2,
-			IVector n, IMatrix c) {
+	public IMatrix getNonLinearInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix modifyNonLinearInternalVariableOperator(IMatrix e, IMatrix p) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 	
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix getNonLinearDualInternalVariablesMatrix(IVector a) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 	
+	/** {@inheritDoc} */
 	@Override
-	public  IVector getEigenValues(IVector e){
+	public  IVector getEigenValues(IVector e) {
 		return null;	
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public  IMatrix getEigenVectors(IVector e){
+	public  IMatrix getEigenVectors(IVector e) {
 		return null;
 	}
 	
