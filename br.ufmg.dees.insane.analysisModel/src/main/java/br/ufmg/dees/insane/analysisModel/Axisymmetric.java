@@ -34,7 +34,7 @@ import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /**
- *A class representing an axisymmetric analysis model
+ *A class representing an axisymmetric analysis model.
  *@author Flavio Fonseca, Marco Brugiolo, Marcelo Lucas, Roque Pitangueira, Ramon Silva
  *@since September 2004, last modified October 2007
  */
@@ -44,119 +44,124 @@ public class Axisymmetric extends Plane implements Serializable {
 	private static final double ZERO = 1.0e-10;
 
 	/** 
-	 * Constructs an Axisymmetric analysis model
+	 * Constructs an Axisymmetric analysis model.
 	 */
 	public Axisymmetric() {
 		super();
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public String getLabel() {
 		return "Axisymmetric";
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
 		int nNos = n.getSize();
 		IMatrix invertJacobian;
-		IMatrix dG = new IMatrix(2,nNos);
-		IMatrix b = new IMatrix(4,(2*nNos));
+		IMatrix dG = new IMatrix(2, nNos);
+		IMatrix b = new IMatrix(4, (2 * nNos));
 		IVector x = new IVector(nNos);
 		dG.setZero();
 		b.setZero();
 		x.zero();
 
-		invertJacobian = this.invertJacobian(this.getJacobian(d,c));
+		invertJacobian = this.invertJacobian(this.getJacobian(d, c));
 		dG.mul(invertJacobian, d);
 
 		c.getColumn(0, x);    // nodal x-coordinates
 		double r = x.dot(n);  // radius at the integration point
 
-		for(int i = 0; i < nNos; i++) 
-		{
-			b.setElement(0,(2*i),     dG.getElement(0,i));     // du/dr
-			b.setElement(1,((2*i)+1), dG.getElement(1,i));     // dv/dy
+		for (int i = 0; i < nNos; i++) {
+			b.setElement(0, (2 * i), dG.getElement(0, i));     // du/dr
+			b.setElement(1, ((2 * i) + 1), dG.getElement(1, i));     // dv/dy
 			// u/r -> hoop strain
-			if(r < ZERO){
-				b.setElement(2,(2*i),     b.getElement(0, (2*i)));  
-			}else{
-				b.setElement(2,(2*i),     (n.getElement(i))/r);
+			if (r < ZERO) {
+				b.setElement(2, (2 * i), b.getElement(0, (2 * i)));  
+			} else {
+				b.setElement(2, (2 * i), (n.getElement(i)) / r);
 			}
-			b.setElement(3,(2*i),     dG.getElement(1,i));     // du/dy
-			b.setElement(3,((2*i)+1), dG.getElement(0,i));     // dv/dr
+			b.setElement(3, (2 * i), dG.getElement(1, i));     // du/dy
+			b.setElement(3, ((2 * i) + 1), dG.getElement(0, i));     // dv/dr
 		}
 
-		return(b);
+		return (b);
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix getDualInternalVariableOperator(IMatrix e) {
-		IMatrix D = new IMatrix(4,4);
+		IMatrix d = new IMatrix(4, 4);
 
-		double Ex  = e.getElement(0,0);
-		double vxy = e.getElement(0,1);
-		double vxz = e.getElement(0,2);
+		double ex  = e.getElement(0, 0);
+		double vxy = e.getElement(0, 1);
+		double vxz = e.getElement(0, 2);
 
-		double vyx = e.getElement(1,0);
-		double Ey  = e.getElement(1,1);
-		double vyz = e.getElement(1,2);
+		double vyx = e.getElement(1, 0);
+		double ey  = e.getElement(1, 1);
+		double vyz = e.getElement(1, 2);
 
-		double vzx = e.getElement(2,0);
-		double vzy = e.getElement(2,1);
-		double Ez  = e.getElement(2,2);
+		double vzx = e.getElement(2, 0);
+		double vzy = e.getElement(2, 1);
+		double ez  = e.getElement(2, 2);
 
-		double Gxy = e.getElement(3,3);
+		double gxy = e.getElement(3, 3);
 
-		double ax = 1.0 - vyz*vzy;
-		double ay = vxy + vxz*vzy;
-		double az = vxz + vyz*vxy;
+		double ax = 1.0 - vyz * vzy;
+		double ay = vxy + vxz * vzy;
+		double az = vxz + vyz * vxy;
 
-		double bx = vyx + vyz*vzx; 
-		double by = 1.0 - vxz*vzx;
-		double bz = vyz + vxz*vyx;
+		double bx = vyx + vyz * vzx; 
+		double by = 1.0 - vxz * vzx;
+		double bz = vyz + vxz * vyx;
 
-		double cx = vzx + vyx*vzy;
-		double cy = vzy + vxy*vzx;
-		double cz = 1.0 - vxy*vyx;
+		double cx = vzx + vyx * vzy;
+		double cy = vzy + vxy * vzx;
+		double cz = 1.0 - vxy * vyx;
 
-		double k = 1.0 /(ax*by - ay*bx);
+		double k = 1.0 / (ax * by - ay * bx);
 
-		D.setElement(0,0, ax*Ex);
-		D.setElement(0,1, ay*Ex);
-		D.setElement(0,2, az*Ex);
-		D.setElement(0,3, 0.0);
-		D.setElement(1,0, bx*Ey);
-		D.setElement(1,1, by*Ey);
-		D.setElement(1,2, bz*Ey);
-		D.setElement(1,3, 0.0);
-		D.setElement(2,0, cx*Ez);
-		D.setElement(2,1, cy*Ez);
-		D.setElement(2,2, cz*Ez);
-		D.setElement(2,3, 0.0);
-		D.setElement(3,0, 0.0);
-		D.setElement(3,1, 0.0);
-		D.setElement(3,2, 0.0);
-		D.setElement(3,3, Gxy/k);
+		d.setElement(0, 0, ax * ex);
+		d.setElement(0, 1, ay * ex);
+		d.setElement(0, 2, az * ex);
+		d.setElement(0, 3, 0.0);
+		d.setElement(1, 0, bx * ey);
+		d.setElement(1, 1, by * ey);
+		d.setElement(1, 2, bz * ey);
+		d.setElement(1, 3, 0.0);
+		d.setElement(2, 0, cx * ez);
+		d.setElement(2, 1, cy * ez);
+		d.setElement(2, 2, cz * ez);
+		d.setElement(2, 3, 0.0);
+		d.setElement(3, 0, 0.0);
+		d.setElement(3, 1, 0.0);
+		d.setElement(3, 2, 0.0);
+		d.setElement(3, 3, gxy / k);
 
-		D.setScale(k);
+		d.setScale(k);
 
-		return (D);
+		return (d);
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public String[] getDualInternalVariablesLabels() {
 		// Sigma_rr, Sigma_yy, Sigma_theta_theta, Sigma_ry
-		String[] Dlabels = {"\u03c3xx", "\u03c3yy", "\u03c3\u03b8\u03b8", "\u03c3xy"};
-		return Dlabels;
+		String[] dLabels = {"\u03c3xx", "\u03c3yy", "\u03c3\u03b8\u03b8", "\u03c3xy"};
+		return dLabels;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public String[] getInternalVariablesLabels() {
 		// Epsilon_rr, Epsilon_yy, Epsilon_theta_theta, 2*Epsilon_ry
-		String[] Dlabels = {"\u03b5xx", "\u03b5yy", "\u03b5\u03b8\u03b8", "2\u03b5xy"};
-		return Dlabels;
+		String[] dLabels = {"\u03b5xx", "\u03b5yy", "\u03b5\u03b8\u03b8", "2\u03b5xy"};
+		return dLabels;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public double getIntegrationFactor(IVector n, IMatrix cN, GeometricProperties gps) {
 		int nNos = n.getSize();
@@ -168,141 +173,154 @@ public class Axisymmetric extends Plane implements Serializable {
 		return (r);
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public ArrayList<StringPointValues> getDOFLabels(int n){
+	public ArrayList<StringPointValues> getDOFLabels(int n) {
 		ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
 		StringPointValues spv = new StringPointValues();
 		spv.addPointValue("Dx");
 		spv.addPointValue("Dy");
-		for(int i=0; i<n; i++) {
-			al.add(i,spv);
+		for (int i = 0; i < n; i++) {
+			al.add(i, spv);
 		}
 		return al;
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public IMatrix getInternalVariablesTensor(IVector a, IMatrix b){
+	public IMatrix getInternalVariablesTensor(IVector a, IMatrix b) {
 		return toTensor(a); 	
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public IMatrix getDualInternalVariablesTensor(IVector a, IMatrix b){
+	public IMatrix getDualInternalVariablesTensor(IVector a, IMatrix b) {
 		return toTensor(a);   
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public IVector expandVector(IVector a){
-		IVector Vector = new IVector(6);
-		Vector.setElement(0, a.getElement(0));
-		Vector.setElement(1, a.getElement(1));
-		Vector.setElement(2, a.getElement(2));
-		Vector.setElement(3, a.getElement(3));
-		Vector.setElement(4, 0.0);
-		Vector.setElement(5, 0.0);
-		return Vector;
+	public IVector expandVector(IVector a) {
+		IVector vector = new IVector(6);
+		vector.setElement(0, a.getElement(0));
+		vector.setElement(1, a.getElement(1));
+		vector.setElement(2, a.getElement(2));
+		vector.setElement(3, a.getElement(3));
+		vector.setElement(4, 0.0);
+		vector.setElement(5, 0.0);
+		return vector;
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public IMatrix toTensor(IVector a){
-		IMatrix Tensor = new IMatrix(3,3);
-		Tensor.setZero();
-		Tensor.setElement(0,0, a.getElement(0));
-		Tensor.setElement(1,1, a.getElement(1));
-		Tensor.setElement(2,2, a.getElement(2));
-		Tensor.setElement(0,1, a.getElement(3));
-		Tensor.setElement(1,0, a.getElement(3));
-		return Tensor;
+	public IMatrix toTensor(IVector a) {
+		IMatrix tensor = new IMatrix(3, 3);
+		tensor.setZero();
+		tensor.setElement(0, 0, a.getElement(0));
+		tensor.setElement(1, 1, a.getElement(1));
+		tensor.setElement(2, 2, a.getElement(2));
+		tensor.setElement(0, 1, a.getElement(3));
+		tensor.setElement(1, 0, a.getElement(3));
+		return tensor;
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public IVector reducedVector(IVector a){
-		IVector Vector = new IVector(4);
-		Vector.setElement(0, a.getElement(0));
-		Vector.setElement(1, a.getElement(1));
-		Vector.setElement(2, a.getElement(2));
-		Vector.setElement(3, a.getElement(3));
-		return Vector;
+	public IVector reducedVector(IVector a) {
+		IVector vector = new IVector(4);
+		vector.setElement(0, a.getElement(0));
+		vector.setElement(1, a.getElement(1));
+		vector.setElement(2, a.getElement(2));
+		vector.setElement(3, a.getElement(3));
+		return vector;
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public IVector toVector(IMatrix a){
-		IVector Vector = new IVector(4);
-		Vector.setElement(0, a.getElement(0,0));
-		Vector.setElement(1, a.getElement(1,1));
-		Vector.setElement(2, a.getElement(2,2));
-		Vector.setElement(3, a.getElement(0,1));
-		return Vector;
+	public IVector toVector(IMatrix a) {
+		IVector vector = new IVector(4);
+		vector.setElement(0, a.getElement(0, 0));
+		vector.setElement(1, a.getElement(1, 1));
+		vector.setElement(2, a.getElement(2, 2));
+		vector.setElement(3, a.getElement(0, 1));
+		return vector;
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public IVector getDeviatoricDualInternalVariable(IVector s){
+	public IVector getDeviatoricDualInternalVariable(IVector s) {
 		IVector deviatoric = new IVector(4);            
-		double p = (s.getElement(0) + s.getElement(1) + s.getElement(2))/3.0;
-		deviatoric.setElement(0, s.getElement(0)- p);
-		deviatoric.setElement(1, s.getElement(1)- p);
-		deviatoric.setElement(2, s.getElement(2)- p);
+		double p = (s.getElement(0) + s.getElement(1) + s.getElement(2)) / 3.0;
+		deviatoric.setElement(0, s.getElement(0) - p);
+		deviatoric.setElement(1, s.getElement(1) - p);
+		deviatoric.setElement(2, s.getElement(2) - p);
 		deviatoric.setElement(3, s.getElement(3));
 		return deviatoric;
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public IVector getDeviatoricInternalVariable(IVector e, IMatrix b){	
+	public IVector getDeviatoricInternalVariable(IVector e, IMatrix b) {	
 		IVector deviatoric = new IVector(4);
-		double p = (e.getElement(0) + e.getElement(1) + e.getElement(2))/3.0;
-		deviatoric.setElement(0, e.getElement(0)- p);
-		deviatoric.setElement(1, e.getElement(1)- p);
-		deviatoric.setElement(2, e.getElement(2)- p);
+		double p = (e.getElement(0) + e.getElement(1) + e.getElement(2)) / 3.0;
+		deviatoric.setElement(0, e.getElement(0) - p);
+		deviatoric.setElement(1, e.getElement(1) - p);
+		deviatoric.setElement(2, e.getElement(2) - p);
 		deviatoric.setElement(3, e.getElement(3));
 		return deviatoric;
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public double getJ2(IVector s){
+	public double getJ2(IVector s) {
 		IVector dev = this.getDeviatoricDualInternalVariable(s);
 		double s0 = dev.getElement(0);
 		double s1 = dev.getElement(1);
 		double s2 = dev.getElement(2);
 		double s3 = dev.getElement(3);
-		return (-s0*s1 - s0*s2 - s1*s2 + s3*s3);
+		return (-s0 * s1 - s0 * s2 - s1 * s2 + s3 * s3);
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public IVector getdJ2dSIG (IVector s){
+	public IVector getdJ2dSIG(IVector s) {
 		IVector derivate = new IVector(4);
 		double s0 = s.getElement(0);
 		double s1 = s.getElement(1);
 		double s2 = s.getElement(2);
 		double s3 = s.getElement(3);
 
-		derivate.setElement(0, (2.0*s0 - s1 - s2)/3.0);
-		derivate.setElement(1, (2.0*s1 - s0 - s2)/3.0);        
-		derivate.setElement(2, (2.0*s2 - s0 - s1)/3.0);
-		derivate.setElement(3, (2.0*s3));
+		derivate.setElement(0, (2.0 * s0 - s1 - s2) / 3.0);
+		derivate.setElement(1, (2.0 * s1 - s0 - s2) / 3.0);
+		derivate.setElement(2, (2.0 * s2 - s0 - s1) / 3.0);
+		derivate.setElement(3, (2.0 * s3));
 		return derivate;
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public double getJ3(IVector s){
+	public double getJ3(IVector s) {
 		IVector dev = this.getDeviatoricDualInternalVariable(s);
 		double s0 = dev.getElement(0);
 		double s1 = dev.getElement(1);
 		double s2 = dev.getElement(2);
 		double s3 = dev.getElement(3);
-		return (s0*s1*s2 - s2*s3*s3);
+		return (s0 * s1 * s2 - s2 * s3 * s3);
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public IVector getdJ3dSIG (IVector s){
+	public IVector getdJ3dSIG(IVector s) {
 		IVector derivate = new IVector(4);
 		double s0 = s.getElement(0);
 		double s1 = s.getElement(1);
 		double s2 = s.getElement(2);
 		double s3 = s.getElement(3);
 
-		double dJ3dsx  = (4.0*s1*s2 + 2.0*s0*(s0 - s1 - s2) - s1*s1 - s2*s2 + 3.0*s3*s3) / 9.0;
-		double dJ3dsy  = (4.0*s0*s2 + 2.0*s1*(s1 - s0 - s2) - s0*s0 - s2*s2 + 3.0*s3*s3) / 9.0;
-		double dJ3dsz  = (4.0*s0*s1 + 2.0*s2*(s2 - s0 - s1) - s0*s0 - s1*s1 - 6.0*s3*s3) / 9.0;
-		double dJ3dsxy = (s3*(s0 + s1 -2.0*s2)) *2.0/3.0;
+		double dJ3dsx  = (4.0 * s1 * s2 + 2.0 * s0 * (s0 - s1 - s2) - s1 * s1 - s2 * s2 + 3.0 * s3 * s3) / 9.0;
+		double dJ3dsy  = (4.0 * s0 * s2 + 2.0 * s1 * (s1 - s0 - s2) - s0 * s0 - s2 * s2 + 3.0 * s3 * s3) / 9.0;
+		double dJ3dsz  = (4.0 * s0 * s1 + 2.0 * s2 * (s2 - s0 - s1) - s0 * s0 - s1 * s1 - 6.0 * s3 * s3) / 9.0;
+		double dJ3dsxy = (s3 * (s0 + s1 - 2.0 * s2)) * 2.0 / 3.0;
 
 		derivate.setElement(0, dJ3dsx);
 		derivate.setElement(1, dJ3dsy);
@@ -311,13 +329,15 @@ public class Axisymmetric extends Plane implements Serializable {
 		return derivate;
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public double getI1(IVector s){
-		return (s.getElement(0) + s.getElement(1)+ s.getElement(2));
+	public double getI1(IVector s) {
+		return (s.getElement(0) + s.getElement(1) + s.getElement(2));
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public IVector getdI1dSIG (IVector s){
+	public IVector getdI1dSIG(IVector s) {
 		IVector derivate = new IVector(3);
 		derivate.setElement(0, 1.0);
 		derivate.setElement(1, 1.0);
@@ -325,17 +345,19 @@ public class Axisymmetric extends Plane implements Serializable {
 		return derivate;
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public double getI2(IVector s){
+	public double getI2(IVector s) {
 		double s0 = s.getElement(0);
 		double s1 = s.getElement(1);
 		double s2 = s.getElement(2);
 		double s3 = s.getElement(3);
-		return (-s0*s1 - s0*s2 - s1*s2 + s3*s3);
+		return (-s0 * s1 - s0 * s2 - s1 * s2 + s3 * s3);
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public IVector getdI2dSIG (IVector s){
+	public IVector getdI2dSIG(IVector s) {
 		IVector derivate = new IVector(4);
 		double s0 = s.getElement(0);
 		double s1 = s.getElement(1);
@@ -345,110 +367,124 @@ public class Axisymmetric extends Plane implements Serializable {
 		derivate.setElement(0, -(s1 + s2));
 		derivate.setElement(1, -(s0 + s2));        
 		derivate.setElement(2, -(s0 + s1));
-		derivate.setElement(3, 2.0*s3);
+		derivate.setElement(3, 2.0 * s3);
 		return derivate;
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public double getI3(IVector s){
+	public double getI3(IVector s) {
 		double s0 = s.getElement(0);
 		double s1 = s.getElement(1);
 		double s2 = s.getElement(2);
 		double s3 = s.getElement(3);
-		return (s0*s1*s2 - s2*s3*s3);
+		return (s0 * s1 * s2 - s2 * s3 * s3);
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public IVector getdI3dSIG (IVector s){
+	public IVector getdI3dSIG(IVector s) {
 		IVector derivate = new IVector(4);
 		double s0 = s.getElement(0);
 		double s1 = s.getElement(1);
 		double s2 = s.getElement(2);
 		double s3 = s.getElement(3);
 
-		derivate.setElement(0, s1*s2);
-		derivate.setElement(1, s0*s2);
-		derivate.setElement(2, s0*s1 - s3*s3);
-		derivate.setElement(3, -2.0*s2*s3);
+		derivate.setElement(0, s1 * s2);
+		derivate.setElement(1, s0 * s2);
+		derivate.setElement(2, s0 * s1 - s3 * s3);
+		derivate.setElement(3, -2.0 * s2 * s3);
 		return derivate;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix modifyInternalVariableOperator(IMatrix e, IMatrix p) {
 		return e;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix getPMatrix() {
 		// TODO Auto-generated method stub
 		return null;
 	}
-
+	
+	/** {@inheritDoc} */
 	@Override
-	public int getNumberOfInternalVariables(){
+	public int getNumberOfInternalVariables() {
 		return 4;
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public int getNumberOfDualInternalVariables(){
+	public int getNumberOfDualInternalVariables() {
 		return 4;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix expandTensor(IMatrix a) {
-		IMatrix b = new IMatrix(6,6);
+		IMatrix b = new IMatrix(6, 6);
 		b.setZero();
-		b.setElement(0,0, a.getElement(0,0));
-		b.setElement(1,1, a.getElement(1,1));
-		b.setElement(2,2, a.getElement(2,2));
-		b.setElement(0,1, a.getElement(0,1));
-		b.setElement(1,0, a.getElement(1,0));
+		b.setElement(0, 0, a.getElement(0, 0));
+		b.setElement(1, 1, a.getElement(1, 1));
+		b.setElement(2, 2, a.getElement(2, 2));
+		b.setElement(0, 1, a.getElement(0, 1));
+		b.setElement(1, 0, a.getElement(1, 0));
 		return b;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix reducedTensor(IMatrix a) {
-		IMatrix b = new IMatrix(3,3);
+		IMatrix b = new IMatrix(3, 3);
 		b.setZero();
-		b.setElement(0,0, a.getElement(0,0));
-		b.setElement(1,1, a.getElement(1,1));
-		b.setElement(2,2, a.getElement(2,2));
-		b.setElement(0,1, a.getElement(0,1));
-		b.setElement(1,0, a.getElement(1,0));
+		b.setElement(0, 0, a.getElement(0, 0));
+		b.setElement(1, 1, a.getElement(1, 1));
+		b.setElement(2, 2, a.getElement(2, 2));
+		b.setElement(0, 1, a.getElement(0, 1));
+		b.setElement(1, 0, a.getElement(1, 0));
 		return b;	
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix getNonLinearInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix modifyNonLinearInternalVariableOperator(IMatrix e, IMatrix p) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix getNonLinearDualInternalVariablesMatrix(IVector a) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 	
+	/** {@inheritDoc} */
 	@Override
-	public  IVector getEigenValues(IVector e){
+	public  IVector getEigenValues(IVector e) {
 		return null;	
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public  IMatrix getEigenVectors(IVector e){
+	public  IMatrix getEigenVectors(IVector e) {
 		return null;
 	}
 

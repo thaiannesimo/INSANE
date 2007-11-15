@@ -31,20 +31,19 @@ import java.util.ListResourceBundle;
  * Class containig localized settings for package br.dees.ufmg.insane.commons<br>
  * Default (english) version.
  * 
- * @author Flavio
+ * @author Flavio Fonseca
  * @since April 2007
  */
 public class Commons_pt extends ListResourceBundle {
 	
-	/* (non-Javadoc)
-	 * @see java.util.ListResourceBundle#getContents()
-	 */
+	/** {@inheritDoc} */
 	@Override
 	protected Object[][] getContents() {
-		return contents;
+		return CONTENTS;
 	}
 	
-	static final Object[][] contents = {
+	/** The contents of the ListResourceBundle. */
+	static final Object[][] CONTENTS = {
 		
 		// Insert key/value pairs here
 		

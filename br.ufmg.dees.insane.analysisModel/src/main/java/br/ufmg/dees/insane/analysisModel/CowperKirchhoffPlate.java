@@ -44,51 +44,58 @@ public class CowperKirchhoffPlate extends KirchhoffPlate implements Serializable
 
 	private static final long serialVersionUID = 1L;
 
-	public CowperKirchhoffPlate(){
+	/**
+	 * Constructs a new CowperKirchhoffPlate.
+	 */
+	public CowperKirchhoffPlate() {
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public String getLabel() {
 		return "CowperKirchhoffPlate";
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix getGeometricOperator(IVector n1) {
 		IMatrix n = new IMatrix(3, 9);
 		n.setZero();
-		if(n1.getSize()==18){
-			n.setElement(0,0,n1.getElement(0));
-			n.setElement(1,1,n1.getElement(0));
-			n.setElement(2,2,n1.getElement(0));
-			n.setElement(0,3,n1.getElement(6));
-			n.setElement(1,4,n1.getElement(6));
-			n.setElement(2,5,n1.getElement(6));
-			n.setElement(0,6,n1.getElement(12));
-			n.setElement(1,7,n1.getElement(12));
-			n.setElement(2,8,n1.getElement(12));
+		if (n1.getSize() == 18) {
+			n.setElement(0, 0, n1.getElement(0));
+			n.setElement(1, 1, n1.getElement(0));
+			n.setElement(2, 2, n1.getElement(0));
+			n.setElement(0, 3, n1.getElement(6));
+			n.setElement(1, 4, n1.getElement(6));
+			n.setElement(2, 5, n1.getElement(6));
+			n.setElement(0, 6, n1.getElement(12));
+			n.setElement(1, 7, n1.getElement(12));
+			n.setElement(2, 8, n1.getElement(12));
 		} else {
-			n.setElement(0,0,n1.getElement(0));
-			n.setElement(1,1,n1.getElement(0));
-			n.setElement(2,2,n1.getElement(0));
-			n.setElement(0,3,n1.getElement(1));
-			n.setElement(1,4,n1.getElement(1));
-			n.setElement(2,5,n1.getElement(1));
-			n.setElement(0,6,n1.getElement(2));
-			n.setElement(1,7,n1.getElement(2));
-			n.setElement(2,8,n1.getElement(2));
+			n.setElement(0, 0, n1.getElement(0));
+			n.setElement(1, 1, n1.getElement(0));
+			n.setElement(2, 2, n1.getElement(0));
+			n.setElement(0, 3, n1.getElement(1));
+			n.setElement(1, 4, n1.getElement(1));
+			n.setElement(2, 5, n1.getElement(1));
+			n.setElement(0, 6, n1.getElement(2));
+			n.setElement(1, 7, n1.getElement(2));
+			n.setElement(2, 8, n1.getElement(2));
 		}
 		return n;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
-		IMatrix transf = new IMatrix(18,18);
+		IMatrix transf = new IMatrix(18, 18);
 		transf.setIdentity();
 		return transf;
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public ArrayList<StringPointValues> getDOFLabels(int n){
+	public ArrayList<StringPointValues> getDOFLabels(int n) {
 		ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
 		StringPointValues spv = new StringPointValues();
 		spv.addPointValue("Dz");
@@ -97,8 +104,8 @@ public class CowperKirchhoffPlate extends KirchhoffPlate implements Serializable
 		spv.addPointValue("Wxx");
 		spv.addPointValue("Wxy");
 		spv.addPointValue("Wyy");
-		for(int i=0; i<n; i++) {
-			al.add(i,spv);
+		for (int i = 0; i < n; i++) {
+			al.add(i, spv);
 		}
 		return al;
 	}

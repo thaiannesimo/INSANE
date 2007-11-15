@@ -7,7 +7,7 @@
 * Departamento de Engenharia de Estruturas
 * 
 * Author's email :    insane@dees.ufmg.br
-* Author's website :  http://www.dees.ufmg.br/insane
+* Author's website :  http://www.insane.dees.ufmg.br
 * 
 * This program is free software; you can redistribute it and/or
 * modify it under the terms of the GNU General Public License
@@ -31,23 +31,20 @@ import java.util.ListResourceBundle;
  * Class containig localized settings for package br.dees.ufmg.insane.ui.rich.prep<br>
  * Default (english) version.
  * 
- * @author Reginaldo
+ * @author Reginaldo Ferreira
  * @since 04/08/2007
  * @version 11/08/2007
  */
 public class UiRichPrep_pt extends ListResourceBundle {
 	
-	/* (non-Javadoc)
-	 * @see java.util.ListResourceBundle#getContents()
-	 */
+	/** {@inheritDoc} */
+	@Override
 	protected Object[][] getContents() {
-		return contents;
+		return CONTENTS;
 	}
 	
-	/**
-	 * 
-	 */
-	static final Object[][] contents = {
+	/** The contents of the ListResourceBundle. */
+	static final Object[][] CONTENTS = {
 		
 		// Insert key/value pairs here
 		
@@ -170,7 +167,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"uiToolBars", "Barras de Ferramentas"},
 		{"uiGridSpacing", "Grade..."},
 		{"uiDrawingArea", "\u00c1rea de desenho..." },
-		{"uiVEF","V\u00e9rtices / Arestas / Faces..." },
+		{"uiVEF", "V\u00e9rtices / Arestas / Faces..." },
 		{"uiColors", "Cores..."},
 		
 		// Menu Draw

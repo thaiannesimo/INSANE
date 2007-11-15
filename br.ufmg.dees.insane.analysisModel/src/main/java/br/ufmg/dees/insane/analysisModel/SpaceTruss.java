@@ -43,50 +43,58 @@ public class SpaceTruss extends FrameElmAnalysis {
 
 	private static final long serialVersionUID = 1L;
 
+	/**
+	 * Constructs a new SpaceTruss.
+	 */
 	public SpaceTruss() {
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
-		IMatrix b = new IMatrix(3,6);
-		b.setElement(0,0, d.getElement(0,0));
-		b.setElement(0,3, d.getElement(3,0));
-		b.setElement(1,1, d.getElement(0,0));
-		b.setElement(1,4, d.getElement(3,0));
-		b.setElement(2,2, d.getElement(0,0));
-		b.setElement(2,5, d.getElement(3,0));
+		IMatrix b = new IMatrix(3,  6);
+		b.setElement(0, 0, d.getElement(0, 0));
+		b.setElement(0, 3, d.getElement(3, 0));
+		b.setElement(1, 1, d.getElement(0, 0));
+		b.setElement(1, 4, d.getElement(3, 0));
+		b.setElement(2, 2, d.getElement(0, 0));
+		b.setElement(2, 5, d.getElement(3, 0));
 		return b;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix getDualInternalVariableOperator(IMatrix e) {
-		IMatrix d = new IMatrix(3,3);
+		IMatrix d = new IMatrix(3, 3);
 		d.setElement(0, 0, e.getElement(0, 0));
 		d.setElement(1, 1, e.getElement(0, 0));
 		d.setElement(2, 2, e.getElement(0, 0));
 		return d;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix modifyDualInternalVariableOperator(IMatrix e, GeometricProperties gps) {
-		e.setElement(0, 0, e.getElement(0, 0)*gps.getArea());
-		e.setElement(1, 1, e.getElement(1, 1)*gps.getArea());
-		e.setElement(2, 2, e.getElement(2, 2)*gps.getArea());
+		e.setElement(0, 0, e.getElement(0, 0) * gps.getArea());
+		e.setElement(1, 1, e.getElement(1, 1) * gps.getArea());
+		e.setElement(2, 2, e.getElement(2, 2) * gps.getArea());
 		return e;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IVector modifyDualInternalVariableVector(IVector s, GeometricProperties gps) {
-		s.setElement(0,s.getElement(0)*gps.getArea());
-		s.setElement(1,s.getElement(1)*gps.getArea());
-		s.setElement(2,s.getElement(2)*gps.getArea());
+		s.setElement(0, s.getElement(0) * gps.getArea());
+		s.setElement(1, s.getElement(1) * gps.getArea());
+		s.setElement(2, s.getElement(2) * gps.getArea());
 		return s;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix getStateVariableOperator(IMatrix n2, IVector n1, IMatrix c) {
 		if (n2 == null) {
-			n2 = new IMatrix(2,1);
+			n2 = new IMatrix(2, 1);
 		}
 		IMatrix n = new IMatrix(3, 6);
 		n.setZero();
@@ -99,50 +107,56 @@ public class SpaceTruss extends FrameElmAnalysis {
 		return (n);
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public int getNumberOfInternalVariables() {
 		return 3;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public int getNumberOfDualInternalVariables() {
 		return 3;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public String[] getInternalVariablesLabels() {
 		//EPSILONa, GAMAy, GAMAz
-		String[] Dlabels = {"\u03b5a", "\u03b3y", "\u03b3z"};
-		return Dlabels;
+		String[] dLabels = {"\u03b5a", "\u03b3y", "\u03b3z"};
+		return dLabels;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public String[] getDualInternalVariablesLabels() {
-		String[] Dlabels = {"Nx", "Vy", "Vz"};
-		return Dlabels;
+		String[] dLabels = {"Nx", "Vy", "Vz"};
+		return dLabels;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public String getLabel() {
 		return "SpaceTruss";
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
 
 		//Calculating element length, cx, cy, cz and cxz
-		IPoint3d point1 = new IPoint3d(cN.getElement(0,0), cN.getElement(0,1), cN.getElement(0,2));
-		IPoint3d point2 = new IPoint3d(cN.getElement(1,0), cN.getElement(1,1), cN.getElement(1,2));
+		IPoint3d point1 = new IPoint3d(cN.getElement(0, 0), cN.getElement(0, 1), cN.getElement(0, 2));
+		IPoint3d point2 = new IPoint3d(cN.getElement(1, 0), cN.getElement(1, 1), cN.getElement(1, 2));
 		double l = point1.distance(point2);
-		double cx = (cN.getElement(1,0) - cN.getElement(0,0)) / l;
-		double cy = (cN.getElement(1,1) - cN.getElement(0,1)) / l;
-		double cz = (cN.getElement(1,2) - cN.getElement(0,2)) / l;
+		double cx = (cN.getElement(1, 0) - cN.getElement(0, 0)) / l;
+		double cy = (cN.getElement(1, 1) - cN.getElement(0, 1)) / l;
+		double cz = (cN.getElement(1, 2) - cN.getElement(0, 2)) / l;
 		double cxz = java.lang.Math.sqrt(cx * cx + cz * cz);
 
 		//"Default" transformation matrix
-		IMatrix t = new IMatrix(6,6);
+		IMatrix t = new IMatrix(6, 6);
 		//Setting the value of the matrix for a non-vertical element
-		if (cy!=1 && cy!=-1) {
+		if (cy != 1 && cy != -1) {
 			t.setElement(0, 0, cx);
 			t.setElement(0, 1, cy);
 			t.setElement(0, 2, cz);
@@ -159,10 +173,9 @@ public class SpaceTruss extends FrameElmAnalysis {
 			t.setElement(4, 5, -cy * cz / cxz);
 			t.setElement(5, 3, -cz / cxz);
 			t.setElement(5, 5, cx / cxz);
-		}
-
+		
 		//Setting the value of the matrix for a vertical element
-		else {
+		} else {
 			t.setElement(0, 1, cy);
 			t.setElement(1, 0, -cy);
 			t.setElement(2, 2, 1);
@@ -174,21 +187,22 @@ public class SpaceTruss extends FrameElmAnalysis {
 		return t;
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public IMatrix getRotationMatrix(IMatrix dl, IMatrix cN){
+	public IMatrix getRotationMatrix(IMatrix dl, IMatrix cN) {
 		//Calculating element length, cx, cy, cz and cxz
-		IPoint3d point1 = new IPoint3d(cN.getElement(0,0), cN.getElement(0,1), cN.getElement(0,2));
-		IPoint3d point2 = new IPoint3d(cN.getElement(1,0), cN.getElement(1,1), cN.getElement(1,2));
+		IPoint3d point1 = new IPoint3d(cN.getElement(0, 0), cN.getElement(0, 1), cN.getElement(0, 2));
+		IPoint3d point2 = new IPoint3d(cN.getElement(1, 0), cN.getElement(1, 1), cN.getElement(1, 2));
 		double l = point1.distance(point2);
-		double cx = (cN.getElement(1,0) - cN.getElement(0,0)) / l;
-		double cy = (cN.getElement(1,1) - cN.getElement(0,1)) / l;
-		double cz = (cN.getElement(1,2) - cN.getElement(0,2)) / l;
+		double cx = (cN.getElement(1, 0) - cN.getElement(0, 0)) / l;
+		double cy = (cN.getElement(1, 1) - cN.getElement(0, 1)) / l;
+		double cz = (cN.getElement(1, 2) - cN.getElement(0, 2)) / l;
 		double cxz = java.lang.Math.sqrt(cx * cx + cz * cz);
 
 		//"Default" transformation matrix
-		IMatrix t = new IMatrix(3,3);
+		IMatrix t = new IMatrix(3, 3);
 		//Setting the value of the matrix for a non-vertical element
-		if (cy!=1 && cy!=-1) {
+		if (cy != 1 && cy != -1) {
 			t.setElement(0, 0, cx);
 			t.setElement(0, 1, cy);
 			t.setElement(0, 2, cz);
@@ -197,10 +211,9 @@ public class SpaceTruss extends FrameElmAnalysis {
 			t.setElement(1, 2, -cy * cz / cxz);
 			t.setElement(2, 0, -cz / cxz);
 			t.setElement(2, 2, cx / cxz);
-		}
-
+		
 		//Setting the value of the matrix for a vertical element
-		else {
+		} else {
 			t.setElement(0, 1, cy);
 			t.setElement(1, 0, -cy);
 			t.setElement(2, 2, 1);
@@ -209,6 +222,7 @@ public class SpaceTruss extends FrameElmAnalysis {
 		return t;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public ArrayList<StringPointValues> getDOFLabels(int n) {
 		ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
@@ -216,15 +230,16 @@ public class SpaceTruss extends FrameElmAnalysis {
 		spv.addPointValue("Dx");
 		spv.addPointValue("Dy");
 		spv.addPointValue("Dz");
-		for(int i=0; i<n; i++) {
-			al.add(i,spv);
+		for (int i = 0; i < n; i++) {
+			al.add(i, spv);
 		}
 		return al;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix getLocalStiffnessMatrix(double[] properties) {
-		IMatrix mat = new IMatrix(6,6);
+		IMatrix mat = new IMatrix(6, 6);
 		mat.setZero();
 
 		double l = properties [0];
@@ -240,12 +255,13 @@ public class SpaceTruss extends FrameElmAnalysis {
 		mat.setElement(3, 0, -factor);
 		mat.setElement(3, 3, factor);
 
-		return(mat);
+		return mat;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix getLocalMassMatrix(double[] properties) {
-		IMatrix mat = new IMatrix(6,6);
+		IMatrix mat = new IMatrix(6, 6);
 		mat.setZero();
 
 		double l = properties [0];
@@ -256,12 +272,12 @@ public class SpaceTruss extends FrameElmAnalysis {
 		double factor = rho * a * l / 6;
 
 		//Setting the value of the matrix
-		mat.setElement(0, 0, 2*factor);
-		mat.setElement(1, 1, 2*factor);
-		mat.setElement(2, 2, 2*factor);
-		mat.setElement(3, 3, 2*factor);
-		mat.setElement(4, 4, 2*factor);
-		mat.setElement(5, 5, 2*factor);
+		mat.setElement(0, 0, 2 * factor);
+		mat.setElement(1, 1, 2 * factor);
+		mat.setElement(2, 2, 2 * factor);
+		mat.setElement(3, 3, 2 * factor);
+		mat.setElement(4, 4, 2 * factor);
+		mat.setElement(5, 5, 2 * factor);
 
 		mat.setElement(0, 3, factor);
 		mat.setElement(1, 4, factor);
@@ -270,12 +286,13 @@ public class SpaceTruss extends FrameElmAnalysis {
 		mat.setElement(4, 1, factor);
 		mat.setElement(5, 2, factor);
 
-		return (mat);
+		return mat;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix getLocalDampingMatrix(double[] properties) {
-		IMatrix mat = new IMatrix(6,6);
+		IMatrix mat = new IMatrix(6, 6);
 		mat.setZero();
 
 		double l = properties [0];
@@ -286,12 +303,12 @@ public class SpaceTruss extends FrameElmAnalysis {
 		double factor = damp * a * l / 6;
 
 		//Setting the value of the matrix
-		mat.setElement(0, 0, 2*factor);
-		mat.setElement(1, 1, 2*factor);
-		mat.setElement(2, 2, 2*factor);
-		mat.setElement(3, 3, 2*factor);
-		mat.setElement(4, 4, 2*factor);
-		mat.setElement(5, 5, 2*factor);
+		mat.setElement(0, 0, 2 * factor);
+		mat.setElement(1, 1, 2 * factor);
+		mat.setElement(2, 2, 2 * factor);
+		mat.setElement(3, 3, 2 * factor);
+		mat.setElement(4, 4, 2 * factor);
+		mat.setElement(5, 5, 2 * factor);
 
 		mat.setElement(0, 3, factor);
 		mat.setElement(1, 4, factor);
@@ -303,6 +320,7 @@ public class SpaceTruss extends FrameElmAnalysis {
 		return (mat);
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix nodalRotationMatrix(double angle1, double angle2) {
 		//A SpaceTruss element do not accept inclined supports (in this program)

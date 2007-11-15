@@ -41,7 +41,7 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 public interface AnalysisModel {
 
     /** 
-     * Returns the Internal Variable Operator matrix related to analysis model type (Ex: matrix B)
+     * Returns the Internal Variable Operator matrix related to analysis model type (Ex: matrix B).
      * @param d The matrix containing local derivates of shape functions.
      * @param d2 The matrix containing local second derivates of shape functions.
      * @param n The vector containing shape functions in natural coordinates.
@@ -51,7 +51,7 @@ public interface AnalysisModel {
     public abstract IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c);
 
     /** 
-     * Returns the Internal Variable operator matrix related to analysis model type 
+     * Returns the Internal Variable operator matrix related to analysis model type.
      * @param d The matrix containing derivates of the shape functions.
      * @param d2 The matrix containing local second derivates of shape functions.
      * @param n The vector containing shape functions.
@@ -62,7 +62,7 @@ public interface AnalysisModel {
     public abstract IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u);
     
     /** 
-     * Returns the Non-Linear Internal Variable Operator matrix related to analysis model type (Ex: matrix B)
+     * Returns the Non-Linear Internal Variable Operator matrix related to analysis model type (Ex: matrix B).
      * @param d The matrix containing local derivates of shape functions.
      * @param d2 The matrix containing local second derivates of shape functions.
      * @param n The vector containing shape functions in natural coordinates.
@@ -104,7 +104,7 @@ public interface AnalysisModel {
 
     /** 
      * Modifies vector of the Dual Internal Variable Vector for the analysis model type.
-     * @param e The Dual Internal Variable Vector.
+     * @param s The Dual Internal Variable Vector.
      * @param gps The GeometricProperties of Degeneration.
      * @return The Dual Internal Variable Vector modified.
      */
@@ -129,11 +129,13 @@ public interface AnalysisModel {
 
     /** 
      * Returns the number of internal variables according to this Analysis model type.
+     * @return the number of internal variables according to this Analysis model type.
      */
     public abstract int getNumberOfInternalVariables();
 
     /** 
      * Returns the number of dual internal variables according to this Analysis model type.
+     * @return the number of dual internal variables according to this Analysis model type.
      */
     public abstract int getNumberOfDualInternalVariables();
 
@@ -280,71 +282,77 @@ public interface AnalysisModel {
     /** 
      * Returns the second invariant of deviatoric stress of a given stress tensor.
      * @param s The stress tensor.
+     * @return the second invariant of deviatoric stress of a given stress tensor.
      */
-    public abstract double getJ2 (IVector s);
+    public abstract double getJ2(IVector s);
 
     /** 
      * Returns the derivative of the second invariant of deviatoric stresses w.r.t. the stress components.
      * @param s The stress tensor.
      * @return The derivative of the second invariant of deviatoric stresses.
      */
-    public abstract IVector getdJ2dSIG (IVector s);
+    public abstract IVector getdJ2dSIG(IVector s);
 
     /** 
      * Returns the third invariant of deviatoric stress of a given stress tensor.
      * @param s The stress tensor.
+     * @return the third invariant of deviatoric stress of a given stress tensor.
      */
-    public abstract double getJ3 (IVector s);
+    public abstract double getJ3(IVector s);
 
     /** 
      * Returns the derivative of the third invariant of deviatoric stresses w.r.t. the stress components.
      * @param s The stress tensor.
      * @return The derivative of the third invariant of deviatoric stresses.
      */
-    public abstract IVector getdJ3dSIG (IVector s);
+    public abstract IVector getdJ3dSIG(IVector s);
 
     /** 
      * Returns the first invariant of stress of a given stress tensor.
      * @param s The stress tensor.
+     * @return the first invariant of stress of a given stress tensor.
      */
-    public abstract double getI1 (IVector s);
+    public abstract double getI1(IVector s);
 
     /** 
      * Returns the derivative of the first invariant of stresses w.r.t. the stress components.
      * @param s The stress tensor.
      * @return The derivative of the first invariant of stresses.
      */
-    public abstract IVector getdI1dSIG (IVector s);
+    public abstract IVector getdI1dSIG(IVector s);
 
     /** 
      * Returns the second invariant of stress of a given stress tensor.
      * @param s The stress tensor.
+     * @return the first invariant of stress of a given stress tensor.
      */
-    public abstract double getI2 (IVector s);
+    public abstract double getI2(IVector s);
 
     /** 
      * Returns the derivative of the second invariant of stresses w.r.t. the stress components.
      * @param s The stress tensor.
      * @return The derivative of the second invariant of stresses.
      */
-    public abstract IVector getdI2dSIG (IVector s);
+    public abstract IVector getdI2dSIG(IVector s);
 
     /** 
      * Returns the third invariant of stress of a given stress tensor.
      * @param s The stress tensor.
+     * @return the third invariant of stress of a given stress tensor.
      */
-    public abstract double getI3 (IVector s);
+    public abstract double getI3(IVector s);
 
     /** 
      * Returns the derivative of the third invariant of stresses w.r.t. the stress components.
      * @param s The stress tensor.
      * @return The derivative of the third invariant of stresses.
      */
-    public abstract IVector getdI3dSIG (IVector s);
+    public abstract IVector getdI3dSIG(IVector s);
 
     /** 
      * Returns the labels of this analysis model degrees of freedom.
      * @param n The number of nodes.
+     * @return the labels of this analysis model degrees of freedom.
      */
     public abstract ArrayList<StringPointValues> getDOFLabels(int n);
 

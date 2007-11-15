@@ -43,43 +43,50 @@ public class BFSKirchhoffPlate extends KirchhoffPlate implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
-	public BFSKirchhoffPlate(){
+	/** 
+	 * Constructs a new BFSKirchhoffPlate.
+	 */
+	public BFSKirchhoffPlate() {
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public String getLabel() {
 		return "BFSKirchhoffPlate";
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
-		IMatrix transf = new IMatrix(16,16);
+		IMatrix transf = new IMatrix(16, 16);
 		transf.setIdentity();
 		return transf;
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public ArrayList<StringPointValues> getDOFLabels(int n){
+	public ArrayList<StringPointValues> getDOFLabels(int n) {
 		ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
 		StringPointValues spv = new StringPointValues();
 		spv.addPointValue("Dz");
 		spv.addPointValue("Rx");
 		spv.addPointValue("Ry");
 		spv.addPointValue("Rxy");
-		for(int i=0; i<n; i++) {
-			al.add(i,spv);
+		for (int i = 0; i < n; i++) {
+			al.add(i, spv);
 		}
 		return al;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix getGeometricOperator(IVector n1) {
 		IMatrix n = new IMatrix(3, 12);
 		n.setZero();
-		for(int i = 0; i < 4; i++){
-			n.setElement(0, (i*3), n1.getElement(i*4));
-			n.setElement(1, ((i*3)+1), n1.getElement(i*4));
-			n.setElement(2, ((i*3)+1), n1.getElement(i*4));
+		for (int i = 0; i < 4; i++) {
+			n.setElement(0, (i * 3), n1.getElement(i * 4));
+			n.setElement(1, ((i * 3) + 1), n1.getElement(i * 4));
+			n.setElement(2, ((i * 3) + 1), n1.getElement(i * 4));
 		}
 		return n;
 	}

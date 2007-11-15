@@ -1,28 +1,28 @@
 /*
-* INSANE - Interactive Structural Analysis Environment
-*
-* Copyright (C) 2003-2007
-* Universidade Federal de Minas Gerais
-* Escola de Engenharia
-* Departamento de Engenharia de Estruturas
-* 
-* Author's email :    insane@dees.ufmg.br
-* Author's website :  http://www.insane.dees.ufmg.br
-* 
-* This program is free software; you can redistribute it and/or
-* modify it under the terms of the GNU General Public License
-* as published by the Free Software Foundation; either version 2
-* of the License, or any later version.
-* 
-* This program is distributed in the hope that it will be useful,
-* but WITHOUT ANY WARRANTY; without even the implied warranty of
-* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-* GNU General Public License for more details.
-* 
-* You should have received a copy of the GNU General Public License
-* along with this program; if not, write to the Free Software
-* Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
-*/
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
 package br.ufmg.dees.insane.analysisModel;
 
 import java.util.ArrayList;
@@ -33,52 +33,60 @@ import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /**
-* A class representing a Beam analysis model of a FrameElement.
-* @author Flavio Fonseca, Roque Pitangueira
-* @since September 2003, last modified September 2007
-*/
+ * A class representing a Beam analysis model of a FrameElement.
+ * @author Flavio Fonseca, Roque Pitangueira
+ * @since September 2003, last modified September 2007
+ */
 public class Beam extends FrameElmAnalysis {
 
 	private static final long serialVersionUID = 1L;
-	
+
+	/**
+	 * Constructs a new Beam.
+	 */
 	public Beam() {
 	}
-	
+
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
-		IMatrix b = new IMatrix(2,4);
-		b.setElement(0,0, d.getElement(1,0));
-		b.setElement(0,1, d.getElement(2,0));
-		b.setElement(0,2, d.getElement(4,0));
-		b.setElement(0,3, d.getElement(5,0));
-		
-		b.setElement(1,0, d2.getElement(1,0));
-		b.setElement(1,1, d2.getElement(2,0));
-		b.setElement(1,2, d2.getElement(4,0));
-		b.setElement(1,3, d2.getElement(5,0));
+		IMatrix b = new IMatrix(2, 4);
+		b.setElement(0, 0, d.getElement(1, 0));
+		b.setElement(0, 1, d.getElement(2, 0));
+		b.setElement(0, 2, d.getElement(4, 0));
+		b.setElement(0, 3, d.getElement(5, 0));
+
+		b.setElement(1, 0, d2.getElement(1, 0));
+		b.setElement(1, 1, d2.getElement(2, 0));
+		b.setElement(1, 2, d2.getElement(4, 0));
+		b.setElement(1, 3, d2.getElement(5, 0));
 		return b;
 	}
-	
+
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix getDualInternalVariableOperator(IMatrix e) {
-		IMatrix d = new IMatrix(2,2);
-		d.setElement(1, 1, e.getElement(0,0));
+		IMatrix d = new IMatrix(2, 2);
+		d.setElement(1, 1, e.getElement(0, 0));
 		return d;
 	}
-	
+
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix modifyDualInternalVariableOperator(IMatrix e, GeometricProperties gps) {
-		e.setElement(1, 1, e.getElement(1,1) * gps.getInertiaZ());
+		e.setElement(1, 1, e.getElement(1, 1) * gps.getInertiaZ());
 		return e;
 	}
-	
+
+	/** {@inheritDoc} */
 	@Override
 	public IVector modifyDualInternalVariableVector(IVector s, GeometricProperties gps) {
 		s.setElement(0, 0);
-		s.setElement(1,s.getElement(1)*gps.getInertiaZ());
+		s.setElement(1, s.getElement(1) * gps.getInertiaZ());
 		return s;
 	}
-	
+
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix getStateVariableOperator(IMatrix n2, IVector n1, IMatrix c) {
 		IMatrix n = new IMatrix(2, 4);
@@ -93,191 +101,215 @@ public class Beam extends FrameElmAnalysis {
 		n.setElement(1, 3, n2.getElement(5, 0));
 		return (n);
 	}
-	
+
+	/** {@inheritDoc} */
 	@Override
 	public int getNumberOfInternalVariables() {
 		return 2;
 	}
-	
+
+	/** {@inheritDoc} */
 	@Override
 	public int getNumberOfDualInternalVariables() {
 		return 2;
 	}
-	
+
+	/** {@inheritDoc} */
 	@Override
 	public String[] getInternalVariablesLabels() {
 		//GAMAy, KAPAz
-		String[] Dlabels = {"\u03b3y", "\u03baz"};
-        return Dlabels;
+		String[] dLabels = {"\u03b3y", "\u03baz"};
+		return dLabels;
 	}
-	
+
+	/** {@inheritDoc} */
 	@Override
 	public String[] getDualInternalVariablesLabels() {
-		String[] Dlabels = {"Vy", "Mz"};
-        return Dlabels;
+		String[] dLabels = {"Vy", "Mz"};
+		return dLabels;
 	}
-	
+
+	/** {@inheritDoc} */
 	@Override
 	public String getLabel() {
 		return "Beam";
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
-		
+
 		//"Default" transformation matrix
-		IMatrix t = new IMatrix (4, 4);
+		IMatrix t = new IMatrix(4, 4);
 		t.setIdentity();
-		
+
 		return t;
 	}
-	
+
+	/** {@inheritDoc} */
 	@Override
-	public IMatrix getRotationMatrix(IMatrix dl, IMatrix cN){
-	  //"Default" transformation matrix
-		IMatrix t = new IMatrix (3, 3);
+	public IMatrix getRotationMatrix(IMatrix dl, IMatrix cN) {
+		//"Default" transformation matrix
+		IMatrix t = new IMatrix(3, 3);
 		t.setIdentity();
-		
+
 		return t;
 	}
-	
+
+	/** {@inheritDoc} */
 	@Override
 	public ArrayList<StringPointValues> getDOFLabels(int n) {
 		ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
 		StringPointValues spv = new StringPointValues();
-	    spv.addPointValue("Dy");
-	    spv.addPointValue("Rz");
-		for(int i=0; i<n; i++) {
-			al.add(i,spv);
+		spv.addPointValue("Dy");
+		spv.addPointValue("Rz");
+		for (int i = 0; i < n; i++) {
+			al.add(i, spv);
 		}
 		return al;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix getLocalStiffnessMatrix(double[] properties) {
-		IMatrix mat = new IMatrix(4,4);
+		IMatrix mat = new IMatrix(4, 4);
 		mat.setZero();
-		
+
 		double l = properties [0];
 		double e = properties[1];
 		double iz = properties[6];
-		
+
 		//Setting the value of ei = (E*Iz)
 		double ei = e * iz;
 		//Setting the value of l3 = l^3 and l2 = l^2
 		double l3 = Math.pow(l, 3);
 		double l2 = Math.pow(l, 2);
-		
+
 		//Setting the initial value of the upper triangular matrix
-		mat.setElement(0, 0, 12.0/l3);
-		mat.setElement(0, 1, 6.0/l2);
-		mat.setElement(0, 2, -12.0/l3);
-		mat.setElement(0, 3, 6.0/l2);
-		mat.setElement(1, 1, 4.0/l);
-		mat.setElement(1, 2, -6.0/l2);
-		mat.setElement(1, 3, 2/l);
-		mat.setElement(2, 2, 12.0/l3);
-		mat.setElement(2, 3, -6.0/l2);
-		mat.setElement(3, 3, 4.0/l);
-		
+		mat.setElement(0, 0, 12.0 / l3);
+		mat.setElement(0, 1, 6.0 / l2);
+		mat.setElement(0, 2, -12.0 / l3);
+		mat.setElement(0, 3, 6.0 / l2);
+		mat.setElement(1, 1, 4.0 / l);
+		mat.setElement(1, 2, -6.0 / l2);
+		mat.setElement(1, 3, 2 / l);
+		mat.setElement(2, 2, 12.0 / l3);
+		mat.setElement(2, 3, -6.0 / l2);
+		mat.setElement(3, 3, 4.0 / l);
+
 		//Multiplying the matrix by the factor EIz
-		for (int i=0; i<4; i++)
-			for (int j=i; j<4; j++)
-				mat.setElement(i, j, ei*mat.getElement(i, j));
-		
+		for (int i = 0; i < 4; i++) {
+			for (int j = i; j < 4; j++) {
+				mat.setElement(i, j, ei * mat.getElement(i, j));
+			}
+		}
+
 		//Setting the value of the lower triangular part of the matrix (symmetry)
-		for (int i=0; i<4; i++)
-			for (int j=0; j<i; j++)
+		for (int i = 0; i < 4; i++) {
+			for (int j = 0; j < i; j++) {
 				mat.setElement(i, j, mat.getElement(j, i));
-		
+			}
+		}
+
 		return (mat);
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix getLocalMassMatrix(double[] properties) {
-		IMatrix mat = new IMatrix(4,4);
+		IMatrix mat = new IMatrix(4, 4);
 		mat.setZero();
-		
+
 		double l = properties [0];
 		double a = properties[7];
 		double rho = properties[11];
-				
+
 		//Setting the value of factor = (rho*A*L/420)
 		double factor = rho * a * l / 420;
-		
+
 		//Setting the initial value of the lower triangular matrix
 		mat.setElement(0, 0, 156);
-		
-		mat.setElement(1, 0, 22*l);
-		mat.setElement(1, 1, 4*l*l);
-		
+
+		mat.setElement(1, 0, 22 * l);
+		mat.setElement(1, 1, 4 * l * l);
+
 		mat.setElement(2, 0, 54);
-		mat.setElement(2, 1, 13*l);
+		mat.setElement(2, 1, 13 * l);
 		mat.setElement(2, 2, 156);
-		
-		mat.setElement(3, 0, -13*l);
-		mat.setElement(3, 1, -3*l*l);
-		mat.setElement(3, 2, -22*l);
-		mat.setElement(3, 3, 4*l*l);
-		
+
+		mat.setElement(3, 0, -13 * l);
+		mat.setElement(3, 1, -3 * l * l);
+		mat.setElement(3, 2, -22 * l);
+		mat.setElement(3, 3, 4 * l * l);
+
 		//Multiplying the matrix by the factor
-		for (int i=0; i<4; i++)
-			for (int j=0; j<=i; j++)
-				mat.setElement(i, j, factor*mat.getElement(i, j));
-		
+		for (int i = 0; i < 4; i++) {
+			for (int j = 0; j <= i; j++) {
+				mat.setElement(i, j, factor * mat.getElement(i, j));
+			}
+		}
+
 		//Setting the value of the upper triangular part of the matrix (symmetry)
-		for (int i=0; i<4; i++)
-			for (int j=0; j<i; j++)
+		for (int i = 0; i < 4; i++) {
+			for (int j = 0; j < i; j++) {
 				mat.setElement(j, i, mat.getElement(i, j));
-		
+			}
+		}
+
 		return (mat);
 	}
-	
+
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix getLocalDampingMatrix(double[] properties) {
-		IMatrix mat = new IMatrix(4,4);
+		IMatrix mat = new IMatrix(4, 4);
 		mat.setZero();
-		
+
 		double l = properties [0];
 		double a = properties[7];
 		double damp = properties[12];
-				
+
 		//Setting the value of factor = (damp*A*L/420)
 		double factor = damp * a * l / 420;
-		
+
 		//Setting the initial value of the lower triangular matrix
 		mat.setElement(0, 0, 156);
-		
-		mat.setElement(1, 0, 22*l);
-		mat.setElement(1, 1, 4*l*l);
-		
+
+		mat.setElement(1, 0, 22 * l);
+		mat.setElement(1, 1, 4 * l * l);
+
 		mat.setElement(2, 0, 54);
-		mat.setElement(2, 1, 13*l);
+		mat.setElement(2, 1, 13 * l);
 		mat.setElement(2, 2, 156);
-		
-		mat.setElement(3, 0, -13*l);
-		mat.setElement(3, 1, -3*l*l);
-		mat.setElement(3, 2, -22*l);
-		mat.setElement(3, 3, 4*l*l);
-		
+
+		mat.setElement(3, 0, -13 * l);
+		mat.setElement(3, 1, -3 * l * l);
+		mat.setElement(3, 2, -22 * l);
+		mat.setElement(3, 3, 4 * l * l);
+
 		//Multiplying the matrix by the factor
-		for (int i=0; i<4; i++)
-			for (int j=0; j<=i; j++)
-				mat.setElement(i, j, factor*mat.getElement(i, j));
-		
+		for (int i = 0; i < 4; i++) {
+			for (int j = 0; j <= i; j++) {
+				mat.setElement(i, j, factor * mat.getElement(i, j));
+			}
+		}
+
 		//Setting the value of the upper triangular part of the matrix (symmetry)
-		for (int i=0; i<4; i++)
-			for (int j=0; j<i; j++)
+		for (int i = 0; i < 4; i++) {
+			for (int j = 0; j < i; j++) {
 				mat.setElement(j, i, mat.getElement(i, j));
-		
+			}
+		}
+
 		return (mat);
 	}
-	
+
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix nodalRotationMatrix(double angle1, double angle2) {
 		//A Beam element does not accept inclined supports
 		IMatrix mat = new IMatrix(4, 4);
 		return (mat);
 	}
-	
+
 }

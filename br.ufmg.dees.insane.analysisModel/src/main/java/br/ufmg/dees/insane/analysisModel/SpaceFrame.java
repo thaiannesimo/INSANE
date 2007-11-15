@@ -43,37 +43,46 @@ public class SpaceFrame extends FrameElmAnalysis {
 
 	private static final long serialVersionUID = 1L;
 
+	/**
+	 * Constructs a new SpaceFrame.
+	 */
 	public SpaceFrame() {
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public String getLabel() {
 		return "SpaceFrame";
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public String[] getInternalVariablesLabels() {
 		//EPSILONa, GAMAy, GAMAz, PSIx, KAPAy, KAPAz
-		String[] Dlabels = {"\u03b5a", "\u03b3y", "\u03b3z", "\u03c8x", "\u03bay", "\u03baz"};
-		return Dlabels;
+		String[] dLabels = {"\u03b5a", "\u03b3y", "\u03b3z", "\u03c8x", "\u03bay", "\u03baz"};
+		return dLabels;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public String[] getDualInternalVariablesLabels() {
-		String[] Dlabels = {"Nx", "Vy", "Vz", "Tx", "My", "Mz"};
-		return Dlabels;
+		String[] dLabels = {"Nx", "Vy", "Vz", "Tx", "My", "Mz"};
+		return dLabels;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public int getNumberOfInternalVariables() {
 		return 6;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public int getNumberOfDualInternalVariables() {
 		return 6;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public ArrayList<StringPointValues> getDOFLabels(int n) {
 		ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
@@ -84,79 +93,84 @@ public class SpaceFrame extends FrameElmAnalysis {
 		spv.addPointValue("Rx");
 		spv.addPointValue("Ry");
 		spv.addPointValue("Rz");
-		for(int i=0; i<n; i++) {
-			al.add(i,spv);
+		for (int i = 0; i < n; i++) {
+			al.add(i, spv);
 		}
 		return al;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
-		IMatrix b = new IMatrix(6,12);
+		IMatrix b = new IMatrix(6, 12);
 
-		b.setElement(0,0, d.getElement(0,0));
-		b.setElement(0,6, d.getElement(3,0));
+		b.setElement(0, 0, d.getElement(0, 0));
+		b.setElement(0, 6, d.getElement(3, 0));
 
-		b.setElement(1,1, d.getElement(1,0));
-		b.setElement(1,5, d.getElement(2,0));
-		b.setElement(1,7, d.getElement(4,0));
-		b.setElement(1,11, d.getElement(5,0));
+		b.setElement(1, 1, d.getElement(1, 0));
+		b.setElement(1, 5, d.getElement(2, 0));
+		b.setElement(1, 7, d.getElement(4, 0));
+		b.setElement(1, 11, d.getElement(5, 0));
 
-		b.setElement(2,2, -d.getElement(1,0));
-		b.setElement(2,4, d.getElement(2,0));
-		b.setElement(2,8, -d.getElement(4,0));
-		b.setElement(2,10, d.getElement(5,0));
+		b.setElement(2, 2, -d.getElement(1, 0));
+		b.setElement(2, 4, d.getElement(2, 0));
+		b.setElement(2, 8, -d.getElement(4, 0));
+		b.setElement(2, 10, d.getElement(5, 0));
 
-		b.setElement(3,3, d.getElement(0,0));
-		b.setElement(3,9, d.getElement(3,0));
+		b.setElement(3, 3, d.getElement(0, 0));
+		b.setElement(3, 9, d.getElement(3, 0));
 
-		b.setElement(4,2, -d2.getElement(1,0));
-		b.setElement(4,4, d2.getElement(2,0));
-		b.setElement(4,8, -d2.getElement(4,0));
-		b.setElement(4,10, d2.getElement(5,0));
+		b.setElement(4, 2, -d2.getElement(1, 0));
+		b.setElement(4, 4, d2.getElement(2, 0));
+		b.setElement(4, 8, -d2.getElement(4, 0));
+		b.setElement(4, 10, d2.getElement(5, 0));
 
-		b.setElement(5,1, d2.getElement(1,0));
-		b.setElement(5,5, d2.getElement(2,0));
-		b.setElement(5,7, d2.getElement(4,0));
-		b.setElement(5,11, d2.getElement(5,0));
+		b.setElement(5, 1, d2.getElement(1, 0));
+		b.setElement(5, 5, d2.getElement(2, 0));
+		b.setElement(5, 7, d2.getElement(4, 0));
+		b.setElement(5, 11, d2.getElement(5, 0));
 
 		return b;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix getDualInternalVariableOperator(IMatrix e) {
-		IMatrix d = new IMatrix(6,6);
+		IMatrix d = new IMatrix(6, 6);
 		d.setElement(0, 0, e.getElement(0, 0));
-		d.setElement(3, 3, e.getElement(3,3));
+		d.setElement(3, 3, e.getElement(3, 3));
 		d.setElement(4, 4, e.getElement(0, 0));
 		d.setElement(5, 5, e.getElement(0, 0));
 		return d;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix modifyDualInternalVariableOperator(IMatrix e, GeometricProperties gps) {
-		e.setElement(0,0, e.getElement(0,0) * gps.getArea());
-		e.setElement(3,3, e.getElement(3,3) * gps.getInertiaX());
-		e.setElement(4,4, e.getElement(4,4) * gps.getInertiaY());
-		e.setElement(4,4, e.getElement(4,4) * gps.getInertiaZ());
+		e.setElement(0, 0, e.getElement(0, 0) * gps.getArea());
+		e.setElement(3, 3, e.getElement(3, 3) * gps.getInertiaX());
+		e.setElement(4, 4, e.getElement(4, 4) * gps.getInertiaY());
+		e.setElement(4, 4, e.getElement(4, 4) * gps.getInertiaZ());
 		return e;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IVector modifyDualInternalVariableVector(IVector s, GeometricProperties gps) {
-		s.setElement(0,s.getElement(0)*gps.getArea());
-		s.setElement(1,0);
-		s.setElement(2,0);
-		s.setElement(3,s.getElement(3)*gps.getInertiaX());
-		s.setElement(4,s.getElement(4)*gps.getInertiaY());
-		s.setElement(5,s.getElement(5)*gps.getInertiaZ());
+		s.setElement(0, s.getElement(0) * gps.getArea());
+		s.setElement(1, 0);
+		s.setElement(2, 0);
+		s.setElement(3, s.getElement(3) * gps.getInertiaX());
+		s.setElement(4, s.getElement(4) * gps.getInertiaY());
+		s.setElement(5, s.getElement(5) * gps.getInertiaZ());
 		return s;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix getStateVariableOperator(IMatrix n2, IVector n1, IMatrix c) {
 		if (n2 == null) {
-			n2 = new IMatrix(6,1);
+			n2 = new IMatrix(6, 1);
 		}
 		IMatrix n = new IMatrix(6, 12);
 		n.setZero();
@@ -183,19 +197,21 @@ public class SpaceFrame extends FrameElmAnalysis {
 		return (n);
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public int getDominion() {
 		return 3;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
-		IMatrix mat = new IMatrix(12,12);
+		IMatrix mat = new IMatrix(12, 12);
 		mat.setZero();
-		IMatrix aux = new IMatrix(3,3);
+		IMatrix aux = new IMatrix(3, 3);
 		aux.setZero();
-		IPoint3d point1 = new IPoint3d(cN.getElement(0,0), cN.getElement(0,1), cN.getElement(0,2));
-		IPoint3d point2 = new IPoint3d(cN.getElement(1,0), cN.getElement(1,1), cN.getElement(1,2));
+		IPoint3d point1 = new IPoint3d(cN.getElement(0, 0), cN.getElement(0, 1), cN.getElement(0, 2));
+		IPoint3d point2 = new IPoint3d(cN.getElement(1, 0), cN.getElement(1, 1), cN.getElement(1, 2));
 		double lenght = point1.distance(point2);
 
 		//Setting the value of the variable l, m, n and d
@@ -205,15 +221,15 @@ public class SpaceFrame extends FrameElmAnalysis {
 		double d = Math.sqrt(Math.pow(l, 2) + Math.pow(m, 2));
 
 		//Setting the value of the matrix for an element whose local x axis is not parallel to the global z axis
-		if (n!=1 && n!=-1) {
+		if (n != 1 && n != -1) {
 			//Setting the value of the aux matrix
 			aux.setElement(0, 0, l);
 			aux.setElement(0, 1, m);
 			aux.setElement(0, 2, n);
-			aux.setElement(1, 0, -m/d);
-			aux.setElement(1, 1, l/d);
-			aux.setElement(2, 0, -l*n/d);
-			aux.setElement(2, 1, -m*n/d);
+			aux.setElement(1, 0, -m / d);
+			aux.setElement(1, 1, l / d);
+			aux.setElement(2, 0, -l * n / d);
+			aux.setElement(2, 1, -m * n / d);
 			aux.setElement(2, 2, d);
 
 			//Inserting the aux matrix at the postions (0,0), (3,3), (6,6) and (9,9) of the matrix
@@ -221,10 +237,9 @@ public class SpaceFrame extends FrameElmAnalysis {
 			aux.copySubMatrix(0, 0, 3, 3, 3, 3, mat);
 			aux.copySubMatrix(0, 0, 3, 3, 6, 6, mat);
 			aux.copySubMatrix(0, 0, 3, 3, 9, 9, mat);
-		}
-
+		
 		//Setting the value of the matrix for an element whose positive local x axis is parallel to the global positive z axis
-		else if(n==1) {
+		} else if (n == 1) {
 			//Setting the value of the aux matrix
 			aux.setElement(0, 2, 1);
 			aux.setElement(1, 1, 1);
@@ -235,10 +250,9 @@ public class SpaceFrame extends FrameElmAnalysis {
 			aux.copySubMatrix(0, 0, 3, 3, 3, 3, mat);
 			aux.copySubMatrix(0, 0, 3, 3, 6, 6, mat);
 			aux.copySubMatrix(0, 0, 3, 3, 9, 9, mat);
-		}
-
+		
 		//Setting the value of the matrix for an element whose positive local x axis opposites the global positive z axis
-		else {
+		} else {
 			//Setting the value of the aux matrix
 			aux.setElement(0, 2, -1);
 			aux.setElement(1, 1, 1);
@@ -249,16 +263,17 @@ public class SpaceFrame extends FrameElmAnalysis {
 			aux.copySubMatrix(0, 0, 3, 3, 3, 3, mat);
 			aux.copySubMatrix(0, 0, 3, 3, 6, 6, mat);
 			aux.copySubMatrix(0, 0, 3, 3, 9, 9, mat);
-		};
+		}
 
 		return (mat);
 
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public IMatrix getRotationMatrix(IMatrix dl, IMatrix cN){
-		IPoint3d point1 = new IPoint3d(cN.getElement(0,0), cN.getElement(0,1), cN.getElement(0,2));
-		IPoint3d point2 = new IPoint3d(cN.getElement(1,0), cN.getElement(1,1), cN.getElement(1,2));
+	public IMatrix getRotationMatrix(IMatrix dl, IMatrix cN) {
+		IPoint3d point1 = new IPoint3d(cN.getElement(0, 0), cN.getElement(0, 1), cN.getElement(0, 2));
+		IPoint3d point2 = new IPoint3d(cN.getElement(1, 0), cN.getElement(1, 1), cN.getElement(1, 2));
 		double lenght = point1.distance(point2);
 
 		//Setting the value of the variable l, m, n and d
@@ -267,43 +282,42 @@ public class SpaceFrame extends FrameElmAnalysis {
 		double n = (point2.getZ() - point1.getZ()) / lenght;
 		double d = Math.sqrt(Math.pow(l, 2) + Math.pow(m, 2));
 
-		IMatrix R = new IMatrix(3,3);
-		R.setZero();
+		IMatrix r = new IMatrix(3, 3);
+		r.setZero();
 
 		//Setting the value of the matrix for an element whose local x axis is not parallel to the global z axis
-		if (n!=1 && n!=-1) {
-			R.setElement(0, 0, l);
-			R.setElement(0, 1, m);
-			R.setElement(0, 2, n);
-			R.setElement(1, 0, -m/d);
-			R.setElement(1, 1, l/d);
-			R.setElement(2, 0, -l*n/d);
-			R.setElement(2, 1, -m*n/d);
-			R.setElement(2, 2, d);
-		}
-
+		if (n != 1 && n != -1) {
+			r.setElement(0, 0, l);
+			r.setElement(0, 1, m);
+			r.setElement(0, 2, n);
+			r.setElement(1, 0, -m / d);
+			r.setElement(1, 1, l / d);
+			r.setElement(2, 0, -l * n / d);
+			r.setElement(2, 1, -m * n / d);
+			r.setElement(2, 2, d);
+		
 		//Setting the value of the matrix for an element whose positive local x axis is parallel to the global positive z axis
-		else if(n==1) {
+		} else if (n == 1) {
 			//Setting the value of the aux matrix
-			R.setElement(0, 2, 1);
-			R.setElement(1, 1, 1);
-			R.setElement(2, 0, -1);
-		}
+			r.setElement(0, 2, 1);
+			r.setElement(1, 1, 1);
+			r.setElement(2, 0, -1);
 		//Setting the value of the matrix for an element whose positive local x axis opposites the global positive z axis
-		else{
+		} else {
 			//Setting the value of the aux matrix
-			R.setElement(0, 2, -1);
-			R.setElement(1, 1, 1);
-			R.setElement(2, 0, 1);
-		};
+			r.setElement(0, 2, -1);
+			r.setElement(1, 1, 1);
+			r.setElement(2, 0, 1);
+		}
 
-		return (R);
+		return (r);
 
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix getLocalStiffnessMatrix(double[] properties) {
-		IMatrix mat = new IMatrix(12,12);
+		IMatrix mat = new IMatrix(12, 12);
 		mat.setZero();
 
 		double l = properties [0];
@@ -327,7 +341,7 @@ public class SpaceFrame extends FrameElmAnalysis {
 		double l2 = Math.pow(l, 2);
 
 		//Setting the value of the upper triangular part of the matrix
-		mat.setElement(0, 0, ae/l);
+		mat.setElement(0, 0, ae / l);
 		mat.setElement(0, 6, -ae / l);
 
 		mat.setElement(1, 1, 12 * eiz / l3);
@@ -335,9 +349,9 @@ public class SpaceFrame extends FrameElmAnalysis {
 		mat.setElement(1, 7, -12 * eiz / l3);
 		mat.setElement(1, 11, 6 * eiz / l2);
 
-		mat.setElement(2, 2, 12 * eiy /l3);
+		mat.setElement(2, 2, 12 * eiy / l3);
 		mat.setElement(2, 4, -6 * eiy / l2);
-		mat.setElement(2, 8, -12 * eiy /l3);
+		mat.setElement(2, 8, -12 * eiy / l3);
 		mat.setElement(2, 10, -6 * eiy / l2);
 
 		mat.setElement(3, 3, gj / l);
@@ -345,7 +359,7 @@ public class SpaceFrame extends FrameElmAnalysis {
 
 		mat.setElement(4, 4, 4 * eiy / l);
 		mat.setElement(4, 8, 6 * eiy / l2);
-		mat.setElement(4, 10, 2 * eiy /l);
+		mat.setElement(4, 10, 2 * eiy / l);
 
 		mat.setElement(5, 5, 4 * eiz / l);
 		mat.setElement(5, 7, -6 * eiz / l2);
@@ -361,20 +375,23 @@ public class SpaceFrame extends FrameElmAnalysis {
 
 		mat.setElement(9, 9, gj / l);
 
-		mat.setElement(10, 10, 4 * eiy /l);
+		mat.setElement(10, 10, 4 * eiy / l);
 
 		mat.setElement(11, 11, 4 * e * iz / l);
 
 		//Setting the value of the lower triangular part od the matrix (symmetry)
-		for (int i=0; i<12; i++)
-			for (int j=0; j<i; j++)
+		for (int i = 0; i < 12; i++) {
+			for (int j = 0; j < i; j++) {
 				mat.setElement(i, j, mat.getElement(j, i));
+			}
+		}
 		return (mat);
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix getLocalMassMatrix(double[] properties) {
-		IMatrix mat = new IMatrix(12,12);
+		IMatrix mat = new IMatrix(12, 12);
 		mat.setZero();
 
 		double l = properties [0];
@@ -382,7 +399,7 @@ public class SpaceFrame extends FrameElmAnalysis {
 		double a = properties[7];
 		double rho = properties[11];
 
-		double rg = ix/a;
+		double rg = ix / a;
 
 		//Setting the value of factor = (rho*A*L/420)
 		double factor = rho * a * l / 420;
@@ -392,54 +409,59 @@ public class SpaceFrame extends FrameElmAnalysis {
 
 		mat.setElement(1, 1, 156);
 		mat.setElement(2, 2, 156);
-		mat.setElement(3, 3, 140*rg);
+		mat.setElement(3, 3, 140 * rg);
 
-		mat.setElement(4, 2, -22*l);
-		mat.setElement(4, 4, 4*l*l);
+		mat.setElement(4, 2, -22 * l);
+		mat.setElement(4, 4, 4 * l * l);
 
-		mat.setElement(5, 1, 22*l);
-		mat.setElement(5, 5, 4*l*l);
+		mat.setElement(5, 1, 22 * l);
+		mat.setElement(5, 5, 4 * l * l);
 
 		mat.setElement(6, 0, 70);
 		mat.setElement(6, 6, 140);
 
 		mat.setElement(7, 1, 54);
-		mat.setElement(7, 5, 13*l);
+		mat.setElement(7, 5, 13 * l);
 		mat.setElement(7, 7, 156);
 
 		mat.setElement(8, 2, 54);
-		mat.setElement(8, 4, -13*l);
+		mat.setElement(8, 4, -13 * l);
 		mat.setElement(8, 8, 156);
 
-		mat.setElement(9, 3, 70*rg);
-		mat.setElement(9, 9, 140*rg);
+		mat.setElement(9, 3, 70 * rg);
+		mat.setElement(9, 9, 140 * rg);
 
-		mat.setElement(10, 2, 13*l);
-		mat.setElement(10, 4, -3*l*l);
-		mat.setElement(10, 8, 22*l);
-		mat.setElement(10, 10, 4*l*l);
+		mat.setElement(10, 2, 13 * l);
+		mat.setElement(10, 4, -3 * l * l);
+		mat.setElement(10, 8, 22 * l);
+		mat.setElement(10, 10, 4 * l * l);
 
-		mat.setElement(11, 1, -13*l);
-		mat.setElement(11, 5, -3*l*l);
-		mat.setElement(11, 7, -22*l);
-		mat.setElement(11, 11, 4*l*l);
+		mat.setElement(11, 1, -13 * l);
+		mat.setElement(11, 5, -3 * l * l);
+		mat.setElement(11, 7, -22 * l);
+		mat.setElement(11, 11, 4 * l * l);
 
 		//Multiplying the matrix by the factor
-		for (int i=0; i<12; i++)
-			for (int j=0; j<=i; j++)
-				mat.setElement(i, j, factor*mat.getElement(i, j));
+		for (int i = 0; i < 12; i++) {
+			for (int j = 0; j <= i; j++) {
+				mat.setElement(i, j, factor * mat.getElement(i, j));
+			}
+		}
 
 		//Setting the value of the upper triangular part of the matrix (symmetry)
-		for (int i=0; i<12; i++)
-			for (int j=0; j<i; j++)
+		for (int i = 0; i < 12; i++) {
+			for (int j = 0; j < i; j++) {
 				mat.setElement(j, i, mat.getElement(i, j));
+			}
+		}
 
 		return (mat);
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix getLocalDampingMatrix(double[] properties) {
-		IMatrix mat = new IMatrix(12,12);
+		IMatrix mat = new IMatrix(12, 12);
 		mat.setZero();
 
 		double l = properties [0];
@@ -447,7 +469,7 @@ public class SpaceFrame extends FrameElmAnalysis {
 		double a = properties[7];
 		double damp = properties[12];
 
-		double rg = ix/a;
+		double rg = ix / a;
 
 		//Setting the value of factor = (damp*A*L/420)
 		double factor = damp * a * l / 420;
@@ -457,51 +479,56 @@ public class SpaceFrame extends FrameElmAnalysis {
 
 		mat.setElement(1, 1, 156);
 		mat.setElement(2, 2, 156);
-		mat.setElement(3, 3, 140*rg);
+		mat.setElement(3, 3, 140 * rg);
 
-		mat.setElement(4, 2, -22*l);
-		mat.setElement(4, 4, 4*l*l);
+		mat.setElement(4, 2, -22 * l);
+		mat.setElement(4, 4, 4 * l * l);
 
-		mat.setElement(5, 1, 22*l);
-		mat.setElement(5, 5, 4*l*l);
+		mat.setElement(5, 1, 22 * l);
+		mat.setElement(5, 5, 4 * l * l);
 
 		mat.setElement(6, 0, 70);
 		mat.setElement(6, 6, 140);
 
 		mat.setElement(7, 1, 54);
-		mat.setElement(7, 5, 13*l);
+		mat.setElement(7, 5, 13 * l);
 		mat.setElement(7, 7, 156);
 
 		mat.setElement(8, 2, 54);
-		mat.setElement(8, 4, -13*l);
+		mat.setElement(8, 4, -13 * l);
 		mat.setElement(8, 8, 156);
 
-		mat.setElement(9, 3, 70*rg);
-		mat.setElement(9, 9, 140*rg);
+		mat.setElement(9, 3, 70 * rg);
+		mat.setElement(9, 9, 140 * rg);
 
-		mat.setElement(10, 2, 13*l);
-		mat.setElement(10, 4, -3*l*l);
-		mat.setElement(10, 8, 22*l);
-		mat.setElement(10, 10, 4*l*l);
+		mat.setElement(10, 2, 13 * l);
+		mat.setElement(10, 4, -3 * l * l);
+		mat.setElement(10, 8, 22 * l);
+		mat.setElement(10, 10, 4 * l * l);
 
-		mat.setElement(11, 1, -13*l);
-		mat.setElement(11, 5, -3*l*l);
-		mat.setElement(11, 7, -22*l);
-		mat.setElement(11, 11, 4*l*l);
+		mat.setElement(11, 1, -13 * l);
+		mat.setElement(11, 5, -3 * l * l);
+		mat.setElement(11, 7, -22 * l);
+		mat.setElement(11, 11, 4 * l * l);
 
 		//Multiplying the matrix by the factor
-		for (int i=0; i<12; i++)
-			for (int j=0; j<=i; j++)
-				mat.setElement(i, j, factor*mat.getElement(i, j));
+		for (int i = 0; i < 12; i++) {
+			for (int j = 0; j <= i; j++) {
+				mat.setElement(i, j, factor * mat.getElement(i, j));
+			}
+		}
 
 		//Setting the value of the upper triangular part of the matrix (symmetry)
-		for (int i=0; i<12; i++)
-			for (int j=0; j<i; j++)
+		for (int i = 0; i < 12; i++) {
+			for (int j = 0; j < i; j++) {
 				mat.setElement(j, i, mat.getElement(i, j));
+			}
+		}
 
 		return (mat);
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix nodalRotationMatrix(double angle1, double angle2) {
 		//A SpaceFrame element do not accept inclined supports (in this program)

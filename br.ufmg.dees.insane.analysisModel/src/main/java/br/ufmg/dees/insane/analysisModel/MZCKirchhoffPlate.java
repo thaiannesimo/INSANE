@@ -44,66 +44,75 @@ public class MZCKirchhoffPlate extends KirchhoffPlate implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
-	public MZCKirchhoffPlate(){
+	/** 
+	 * Constructs a new MZCKirchhoffPlate. 
+	 */
+	public MZCKirchhoffPlate() {
 	}
 
+	/** {@inheritDoc}*/
 	@Override
-	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c){
-		IMatrix B = new IMatrix(3, n.getSize());
-		B.setZero();
-		for(int i = 0; i < n.getSize(); i++){
-			B.setElement(0,i,(-d2.getElement(0,i)));
-			B.setElement(1,i,(-d2.getElement(1,i)));
-			B.setElement(2,i,(-2.0*d2.getElement(2,i)));
+	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
+		IMatrix b = new IMatrix(3, n.getSize());
+		b.setZero();
+		for (int i = 0; i < n.getSize(); i++) {
+			b.setElement(0, i, -d2.getElement(0, i));
+			b.setElement(1, i, -d2.getElement(1, i));
+			b.setElement(2, i, -2.0 * d2.getElement(2, i));
 		}
-		return(B);
+		return b;
 	}
 
+	/** {@inheritDoc}*/
 	@Override
-	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u){
-		IMatrix B = new IMatrix(3, n.getSize());
-		B.setZero();
-		for(int i = 0; i < n.getSize(); i++){
-			B.setElement(0,i,(-d2.getElement(0,i)));
-			B.setElement(1,i,(-d2.getElement(1,i)));
-			B.setElement(2,i,(-2*d2.getElement(2,i)));
+	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
+		IMatrix b = new IMatrix(3, n.getSize());
+		b.setZero();
+		for (int i = 0; i < n.getSize(); i++) {
+			b.setElement(0, i, -d2.getElement(0, i));
+			b.setElement(1, i, -d2.getElement(1, i));
+			b.setElement(2, i, -2 * d2.getElement(2, i));
 		}
-		return(B);
+		return b;
 	}
 
+	/** {@inheritDoc}*/
 	@Override
 	public String getLabel() {
 		return "MZCKirchhoffPlate";
 	}
 
+	/** {@inheritDoc}*/
 	@Override
 	public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
-		IMatrix transf = new IMatrix(12,12);
+		IMatrix transf = new IMatrix(12, 12);
 		transf.setIdentity();
 		return transf;
 	}
 
+	/** {@inheritDoc}*/
 	@Override
-	public ArrayList<StringPointValues> getDOFLabels(int n){
+	public ArrayList<StringPointValues> getDOFLabels(int n) {
 		ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
 		StringPointValues spv = new StringPointValues();
 		spv.addPointValue("Dz");
 		spv.addPointValue("Rx");
 		spv.addPointValue("Ry");
-		for(int i=0; i<n; i++) {
-			al.add(i,spv);
+		for (int i = 0; i < n; i++) {
+			al.add(i, spv);
 		}
 		return al;
 	}
 
+	/** {@inheritDoc}*/
 	@Override
 	public IMatrix getGeometricOperator(IVector n1) {
 		IMatrix n = new IMatrix(3, 12);
 		n.setZero();
-		for(int i = 0; i < 4; i++){
-			n.setElement(0, (i*3), n1.getElement(i*3));
-			n.setElement(1, ((i*3)+1), n1.getElement(i*3));
-			n.setElement(2, ((i*3)+2), n1.getElement(i*3));
+		for (int i = 0; i < 4; i++) {
+			n.setElement(0, i * 3, n1.getElement(i * 3));
+			n.setElement(1, (i * 3) + 1, n1.getElement(i * 3));
+			n.setElement(2, (i * 3) + 2, n1.getElement(i * 3));
 		}
 		return n;
 	}

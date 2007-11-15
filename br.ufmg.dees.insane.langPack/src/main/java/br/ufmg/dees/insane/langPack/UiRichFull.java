@@ -7,7 +7,7 @@
 * Departamento de Engenharia de Estruturas
 * 
 * Author's email :    insane@dees.ufmg.br
-* Author's website :  http://www.dees.ufmg.br/insane
+* Author's website :  http://www.insane.dees.ufmg.br
 * 
 * This program is free software; you can redistribute it and/or
 * modify it under the terms of the GNU General Public License
@@ -30,20 +30,19 @@ import java.util.ListResourceBundle;
 /**
  * Class containig localized settings for package br.dees.ufmg.insane.ui.rich.full<br>
  * Default (english) version.
- * 
- * @author Flavio
+ * @author Flavio Fonseca
  * @since April 2007
  */
 public class UiRichFull extends ListResourceBundle {
 	
-	/* (non-Javadoc)
-	 * @see java.util.ListResourceBundle#getContents()
-	 */
+	/** {@inheritDoc} */
+	@Override
 	protected Object[][] getContents() {
-		return contents;
+		return CONTENTS;
 	}
 	
-	static final Object[][] contents = {
+	/** The contents of the ListResourceBundle. */
+	static final Object[][] CONTENTS = {
 		
 		// Insert key/value pairs here
 		

@@ -1,27 +1,27 @@
 /*
- *  INSANE - Interactive Structural Analysis Environment
+ * INSANE - Interactive Structural Analysis Environment
  *
- *  Copyright (C) 2003-2007
- *  Universidade Federal de Minas Gerais
- *  Escola de Engenharia
- *  Departamento de Engenharia de Estruturas
- *
- *  Author's email :    insane@dees.ufmg.br
- *  Author's website :  http://www.insane.dees.ufmg.br
- *
- *  This program is free software; you can redistribute it and/or
- *  modify it under the terms of the GNU General Public License
- *  as published by the Free Software Foundation; either version 2
- *  of the License, or any later version.
- *
- *  This program is distributed in the hope that it will be useful,
- *  but WITHOUT ANY WARRANTY; without even the implied warranty of
- *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- *  GNU General Public License for more details.
- *
- *  You should have received a copy of the GNU General Public License
- *  along with this program; if not, write to the Free Software
- *  Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 package br.ufmg.dees.insane.persistence;
 
@@ -1000,7 +1000,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 						else if (materialNode.getAttributeValue(new QName(null,"class")).trim().equals("CarreiraIngraffea")) {
 							mat = new CarreiraIngraffea();
 						}
-						
+
 						else throw new Exception("Invalid Material Class");
 						mat.setLabel(materialNode.getAttributeValue(new QName(null,"label")).trim());
 						// read Material elements
@@ -1190,7 +1190,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(Concrete.Es, Double.parseDouble(text)); 
 						}	
-						
+
 //						Read "<gf ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"gf"));
 						if (!(xmlElement==null)){
@@ -1898,7 +1898,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 									model.add(cm);
 								}
 							}
-							
+
 							else throw new Exception("Invalid ConstitutiveModel");
 							cm = model.getConstitutiveModel(text);
 							elm.setConstitutiveModel(cm);							
@@ -2879,7 +2879,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 					elmEs.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Concrete.Es))));
 					elmMaterial.addChild(elmEs);										
 				}
-				
+
 				if (material.getMaterialValues().containsKey(Concrete.gf)) {
 					// Creating element "gf"
 					OMElement elmgf = fac.createOMElement("gf", null);
@@ -3024,28 +3024,28 @@ public class PersistenceAsXML implements Persistence, Observer {
 					elmP3.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicroplaneMaterial.p3))));
 					elmMaterial.addChild(elmP3);										
 				}
-				
+
 				if (material.getMaterialValues().containsKey(MicroplaneMaterial.etaO)) {
 					// Creating element "etaO"
 					OMElement elmEtaO = fac.createOMElement("etaO", null);
 					elmEtaO.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicroplaneMaterial.etaO))));
 					elmMaterial.addChild(elmEtaO);										
 				}
-				
+
 				if (material.getMaterialValues().containsKey(MicroplaneMaterial.ka)) {
 					// Creating element "ka"
 					OMElement elmka = fac.createOMElement("ka", null);
 					elmka.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicroplaneMaterial.ka))));
 					elmMaterial.addChild(elmka);										
 				}
-				
+
 				if (material.getMaterialValues().containsKey(MicroplaneMaterial.a30)) {
 					// Creating element "a3O"
 					OMElement elma3O = fac.createOMElement("a30", null);
 					elma3O.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicroplaneMaterial.a30))));
 					elmMaterial.addChild(elma3O);										
 				}
-				
+
 			}
 
 			// ***DEGENERATIONS TREE***
@@ -4100,9 +4100,8 @@ public class PersistenceAsXML implements Persistence, Observer {
 			OMElement elem =  builder.getDocumentElement(); 
 			//docElement=builder.getDocument();
 			return elem;
-		}
-		catch (Exception e) {
+		} catch (Exception e) {
 			throw new Exception(e.getLocalizedMessage());
 		}
-	}// end of readXmlFile
+	} // end of readXmlFile
 }

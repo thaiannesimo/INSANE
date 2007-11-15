@@ -33,7 +33,7 @@ import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /** 
- * A class representing a PolarPlaneStrain
+ * A class representing a PolarPlaneStrain.
  * @author Jamile Fuina
  * @since 17/11/2005
  */
@@ -42,7 +42,7 @@ public abstract class PolarPlane implements AnalysisModel {
 	/**
 	 * Constructs a Polar Plane Analysis Model.
 	 */
-	public PolarPlane(){
+	public PolarPlane() {
 	}
 
 	/** 
@@ -52,10 +52,10 @@ public abstract class PolarPlane implements AnalysisModel {
 	 * @return dl * cN The jacobian matrix.
 	 */
 	protected IMatrix getJacobian(IMatrix dl, IMatrix cN) {
-		IMatrix jacobian = new IMatrix(this.getDominion(),this.getDominion());
+		IMatrix jacobian = new IMatrix(this.getDominion(), this.getDominion());
 		jacobian.setZero();
 		jacobian.mul(dl, cN);
-		return(jacobian);
+		return jacobian;
 	}
 
 	/** 
@@ -64,209 +64,161 @@ public abstract class PolarPlane implements AnalysisModel {
 	 * @return the inverse of jacobian matrix.
 	 */
 	protected IMatrix invertJacobian(IMatrix a)	{
-		IMatrix b = new IMatrix(2,2);
+		IMatrix b = new IMatrix(2, 2);
 		b.setZero();
-		b.setElement(0,0,a.getElement(1,1));
-		b.setElement(0,1,((-1)*(a.getElement(1,0))));
-		b.setElement(1,0,((-1)*(a.getElement(0,1))));
-		b.setElement(1,1,a.getElement(0,0));
+		b.setElement(0, 0, a.getElement(1, 1));
+		b.setElement(0, 1, ((-1) * (a.getElement(1, 0))));
+		b.setElement(1, 0, ((-1) * (a.getElement(0, 1))));
+		b.setElement(1, 1, a.getElement(0, 0));
 		b.transpose();
-		b.setScale(1.0/a.determinantLU());
+		b.setScale(1.0 / a.determinantLU());
 		return (b);
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix getStateVariableOperator(IMatrix d, IVector n, IMatrix c) {
-		IMatrix matrixN = new IMatrix(3,(3*(n.getSize())));
+		IMatrix matrixN = new IMatrix(3, (3 * (n.getSize())));
 		matrixN.setZero();
-		for(int i = 0; i < (n.getSize()); i++)		{
-			for(int j = 0; j < 3; j++)			{
-				matrixN.setElement( j, (3*i)+j, (n.getElement(i)));
+		for (int i = 0; i < (n.getSize()); i++) {
+			for (int j = 0; j < 3; j++) {
+				matrixN.setElement(j, (3 * i) + j, (n.getElement(i)));
 			}
 		}
 		return matrixN;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 	
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix getGeometricOperator(IVector n1) {    	
-		IMatrix matrixN = new IMatrix(3,(3*(n1.getSize())));
+		IMatrix matrixN = new IMatrix(3, (3 * (n1.getSize())));
 		matrixN.setZero();
-		for(int i = 0; i < (n1.getSize()); i++)		{
-			for(int j = 0; j < 3; j++)			{
-				matrixN.setElement( j, (3*i)+j, (n1.getElement(i)));
+		for (int i = 0; i < (n1.getSize()); i++) {
+			for (int j = 0; j < 3; j++) {
+				matrixN.setElement(j, (3 * i) + j, (n1.getElement(i)));
 			}
 		}
 		return matrixN;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public int getDominion() {
 		return 2;
 	}	    
 
+	/** {@inheritDoc} */
 	@Override
 	public double getIntegrationFactor(IVector n, IMatrix cN, GeometricProperties gps) {
 		return 1.0;
 	}
 	
+	/** {@inheritDoc} */
 	@Override
 	public double getJacobianTransformation(IMatrix dl, IMatrix cN) {
-		IMatrix jacobian = new IMatrix(this.getDominion(),this.getDominion());
+		IMatrix jacobian = new IMatrix(this.getDominion(), this.getDominion());
 		jacobian.setZero();
 		jacobian.mul(dl, cN);
 		double detJ = jacobian.determinantLU();
-		return(detJ);
+		return detJ;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
-		IMatrix transf = new IMatrix(dl.getNumCol()*3,dl.getNumCol()*3);
+		IMatrix transf = new IMatrix(dl.getNumCol() * 3, dl.getNumCol() * 3);
 		transf.setIdentity();
 		return transf;
 	} 
 
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix getRotationMatrix(IMatrix dl, IMatrix cN) {
-		IMatrix r = new IMatrix(3,3);
+		IMatrix r = new IMatrix(3, 3);
 		r.setIdentity();
 		return r;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix getTranslationMatrix(IMatrix dl, IMatrix cN) {
-		IMatrix r = new IMatrix(3,3);
+		IMatrix r = new IMatrix(3, 3);
 		r.setIdentity();
 		return r;
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public double[] getSpaceAngles(IMatrix dl, IMatrix cN){
-		double[] angles = {0,0,0};
+	public double[] getSpaceAngles(IMatrix dl, IMatrix cN) {
+		double[] angles = {0, 0, 0};
 		return angles;
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public ArrayList<StringPointValues> getDOFLabels(int n){
+	public ArrayList<StringPointValues> getDOFLabels(int n) {
 		ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
 		StringPointValues spv = new StringPointValues();
 		spv.addPointValue("Dx");
 		spv.addPointValue("Dy");
 		spv.addPointValue("MRz");
-		for(int i=0; i<n; i++) {
-			al.add(i,spv);
+		for (int i = 0; i < n; i++) {
+			al.add(i, spv);
 		}
 		return al;
 	}
 
-	@Override    
-	public abstract String getLabel();
-
+	/** {@inheritDoc} */
 	@Override
-	public abstract IMatrix getDualInternalVariableOperator(IMatrix e);
-
-	@Override
-	public IMatrix modifyDualInternalVariableOperator(IMatrix e, GeometricProperties gps){
+	public IMatrix modifyDualInternalVariableOperator(IMatrix e, GeometricProperties gps) {
 		e.setScale(gps.getThickness());
 		return e;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IVector modifyDualInternalVariableVector(IVector s, GeometricProperties gps) {
 		s.scale(gps.getThickness());
 		return s;
 	}
-
-	@Override
-	public abstract int getNumberOfInternalVariables();
-
-	@Override
-	public abstract int getNumberOfDualInternalVariables();
-
-	@Override
-	public abstract IMatrix getInternalVariablesTensor(IVector a, IMatrix b);
-
-	@Override
-	public abstract IMatrix getDualInternalVariablesTensor(IVector a, IMatrix b);
-
-	@Override
-	public abstract String[] getInternalVariablesLabels();
-
-	@Override
-	public abstract String[] getDualInternalVariablesLabels();
-
-	@Override
-	public abstract IVector expandVector(IVector a);
-
-	@Override
-	public abstract IMatrix toTensor(IVector a);
-
-	@Override
-	public abstract IVector reducedVector(IVector a);
-
-	@Override
-	public abstract IVector toVector(IMatrix a);	        
-
-	@Override
-	public abstract double getJ2(IVector s);
-
-	@Override
-	public abstract IVector getdJ2dSIG (IVector s);
-
-	@Override
-	public abstract double getJ3(IVector s);
-
-	@Override
-	public abstract IVector getdJ3dSIG (IVector s);
-
-	@Override
-	public abstract double getI1(IVector s);
-
-	@Override
-	public abstract IVector getdI1dSIG (IVector s);
-
-	@Override
-	public abstract double getI2(IVector s);
-
-	@Override
-	public abstract IVector getdI2dSIG (IVector s);
-
-	@Override
-	public abstract double getI3(IVector s);
-
-	@Override
-	public abstract IVector getdI3dSIG (IVector s);
-
+	
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix getNonLinearInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 	
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix modifyNonLinearInternalVariableOperator(IMatrix e, IMatrix p) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 	
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix getNonLinearDualInternalVariablesMatrix(IVector a) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 	
+	/** {@inheritDoc} */
 	@Override
-	public  IVector getEigenValues(IVector e){
+	public  IVector getEigenValues(IVector e) {
 		return null;	
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public  IMatrix getEigenVectors(IVector e){
+	public  IMatrix getEigenVectors(IVector e) {
 		return null;
 	}
 	

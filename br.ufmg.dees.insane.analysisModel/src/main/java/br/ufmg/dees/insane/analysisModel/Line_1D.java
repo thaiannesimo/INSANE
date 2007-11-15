@@ -7,7 +7,7 @@
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.insane.dees.ufmg.br/
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -40,50 +40,56 @@ public class Line_1D extends Line {
 
 	private static final long serialVersionUID = 1L;
 
+	/** {@inheritDoc}*/
 	@Override
 	protected int getNdf() {
 		return 1;
 	}
 	
+	/** {@inheritDoc}*/
 	@Override
 	public String getLabel() {
 		return "Line_1D";
 	}
 	
+	/** {@inheritDoc}*/
 	@Override
 	public ArrayList<StringPointValues> getDOFLabels(int n) {
 		ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
 		StringPointValues spv = new StringPointValues();
 	    spv.addPointValue("Dx");
-		for(int i=0; i<n; i++) {
-			al.add(i,spv);
+		for (int i = 0; i < n; i++) {
+			al.add(i, spv);
 		}
 		return al;
 	}
 
+	/** {@inheritDoc}*/
 	@Override
 	public int getDominion() {
 		return 1;
 	}
 
+	/** {@inheritDoc}*/
 	@Override
 	public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cn) {
-		IMatrix t = new IMatrix(this.getNdf()*cn.getNumRow(), this.getNdf()*cn.getNumRow());
+		IMatrix t = new IMatrix(this.getNdf() * cn.getNumRow(), this.getNdf() * cn.getNumRow());
 		t.setIdentity();
 		return t;
 	}
 	
+	/** {@inheritDoc}*/
 	@Override
 	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
 		
 		IMatrix b = new IMatrix(1, d.getNumCol());
 		b.setZero();
-		for (int i=0; i<b.getNumCol(); i++){
+		for (int i = 0; i < b.getNumCol(); i++) {
 			b.setElement(0, i, d.getElement(0, i));
 		}
 				
 		double jacobian = this.getJacobianTransformation(d, c);
-		b.scale(1/jacobian);
+		b.scale(1 / jacobian);
 		
 		return b;
 	}
