@@ -222,11 +222,11 @@ public class LearnController extends Controller{
 				elementsSelection.add((Element)selections.get(count));
 			}
 		}
-		
+
 		if (elementsSelection.size() < 1){
-		    elementsSelection = assembler.getModel().getElementsList();
+			elementsSelection = assembler.getModel().getElementsList();
 		}
-		
+
 		return elementsSelection;
 	}
 
@@ -250,6 +250,10 @@ public class LearnController extends Controller{
 		return pointsSelection;
 	}
 
+	public void setPoints(ArrayList<Vertex> points){
+		this.points = points;
+	}
+
 	public ArrayList<Vertex> getPoints(){
 		return points;
 	}
@@ -269,17 +273,17 @@ public class LearnController extends Controller{
 			elementsData.get(elements.get(i)).remove(point);
 		}
 	}
-	
+
 	public void unSelectAllElements(){
 		this.getComposer(ElementsComposer.ELEMENTS_COMPOSER).unSelectAll();
 	}
-	
+
 	public void unSelectAllPoints(){
 		this.getComposer(PointsComposer.POINTS_COMPOSER).unSelectAll();
 		this.getComposer(GaussComposer.GAUSS_COMPOSER).unSelectAll();
 		this.getComposer(NodesComposer.NODES_COMPOSER).unSelectAll();
 	}
-	
+
 	public void unSelecAll(){
 	}
 

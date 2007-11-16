@@ -110,6 +110,9 @@ public class SaveFileAsCommand implements Command{
 			}
 		}
 		save();
+		parent.setTitle(fileChooser.getSelectedFile().getName().replaceAll(".learn", ""));
+		parent.getView().getViewState().setPath(fileChooser.getSelectedFile().getPath());
+		parent.getView().getViewState().setName(fileChooser.getSelectedFile().getName());
 	}
 
 	/**

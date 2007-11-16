@@ -37,9 +37,10 @@ import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.assembler.FemAssembler;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
-import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
+import br.ufmg.dees.insane.ui.rich.learn.controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
+import br.ufmg.dees.insane.ui.rich.learn.view.LearnViewState;
 
 //********************************************************************************************************
 
@@ -55,7 +56,7 @@ import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
  */
 public class OpenLearnCommand implements Command {
 
-	private InsaneInterface owner;
+	private InsaneInternalInterface parent;
 	private JFileChooser fileChooser = new JFileChooser();
 	private ExtensionFileFilter filter = new ExtensionFileFilter(new String[]{"learn"}, "INSANE Files");
 
@@ -68,7 +69,7 @@ public class OpenLearnCommand implements Command {
 	 * @param parent The JFrame parent.
 	 */
 	public OpenLearnCommand(InsaneInternalInterface parent) {
-		this.owner = (InsaneInterface)parent.getOwner();
+		this.parent = parent;
 		fileChooser.setFileFilter(filter);
 	}
 
@@ -80,19 +81,24 @@ public class OpenLearnCommand implements Command {
 	 */
 	public void execute() {
 		fileChooser.setDialogTitle("Open INSANE-Learn File");
-		if (fileChooser.showDialog(owner, null) == JFileChooser.APPROVE_OPTION) {
-			InternalInterfaceLearn intFrame = new InternalInterfaceLearn();
-			intFrame.validate();
+		if (fileChooser.showDialog(parent.getOwner(), null) == JFileChooser.APPROVE_OPTION) {
+			
 			try {
 				ObjectInputStream stream = new ObjectInputStream(new FileInputStream(fileChooser.getSelectedFile()));
 				LearnFile learnFile = (LearnFile) stream.readObject();
-				intFrame.getView().setViewState(learnFile.getViewState());
-				intFrame.getView().getViewState().setPath(fileChooser.getSelectedFile().getPath());
-				intFrame.getView().getViewState().setName(fileChooser.getSelectedFile().getName());
+				LearnViewState viewState = (LearnViewState) learnFile.getViewState();
+				viewState.setPath(fileChooser.getSelectedFile().getPath());
+				viewState.setName(fileChooser.getSelectedFile().getName());
+				InternalInterfaceLearn intFrame = new InternalInterfaceLearn(viewState);
+				((LearnController)intFrame.getView().getController()).setPoints(learnFile.getPoints());
 				Assembler a = new FemAssembler();
 				a.setModel(learnFile.getModel());
 				intFrame.setAssembler(a);
-				this.owner.addInternalFrame(intFrame);
+				intFrame.setSaved(true);
+				intFrame.setTitle(fileChooser.getSelectedFile().getName().replaceAll(".learn", ""));
+				intFrame.getView().getController().compose();
+				intFrame.getView().getDrawingArea().repaint();
+				this.parent.getOwner().addInternalFrame(intFrame);
 			} catch (FileNotFoundException e) {
 				// TODO Auto-generated catch block
 				e.printStackTrace();
@@ -119,18 +125,4 @@ public class OpenLearnCommand implements Command {
 	 * Impossible to redo - not implemented.
 	 */
 	public void redo() {}
-
-//	********************************************************************************************************
-
-	public InsaneInterface getOwner() {
-		return owner;
-	}
-
-//	********************************************************************************************************
-
-	public void setOwner(InsaneInterface owner) {
-		this.owner = owner;
-	}
-
-//	********************************************************************************************************
 }

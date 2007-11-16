@@ -203,6 +203,9 @@ public class GridPanelSettings extends SettingsPanel{
 	}
 
 	public void approvedPerform(){
+		parent.getView().getDrawingArea().setGridIncs(Double.parseDouble((String)widthDimensionTextField.getText()),
+				Double.parseDouble((String)heightDimensionTextField.getText()));
+		
 		parent.getView().getViewState().setGridIncrements(Double.parseDouble((String)widthDimensionTextField.getText()),
 				Double.parseDouble((String)heightDimensionTextField.getText()));
 		

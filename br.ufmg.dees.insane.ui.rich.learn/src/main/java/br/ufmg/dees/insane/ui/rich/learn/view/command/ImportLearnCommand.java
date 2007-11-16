@@ -132,7 +132,8 @@ public class ImportLearnCommand implements Command {
 			FemModel model = (FemModel)persistence.getModel(); 
 			Assembler a = new FemAssembler(); 
 			a.setModel(model); 
-			intFrame.setAssembler(a); 
+			intFrame.setAssembler(a);
+			intFrame.setTitle(fileChooser.getSelectedFile().getName().replaceAll(".learn", ""));
 			this.owner.addInternalFrame(intFrame); 
 		} 
 	}

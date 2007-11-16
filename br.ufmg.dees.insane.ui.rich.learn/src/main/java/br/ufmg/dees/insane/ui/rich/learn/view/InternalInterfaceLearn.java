@@ -85,8 +85,8 @@ import br.ufmg.dees.insane.ui.rich.learn.view.element_command.ElementReducedStif
 import br.ufmg.dees.insane.ui.rich.learn.view.element_command.FrameElementLocalStiffnessCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.element_command.FrameElementTransformationMatrixCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.equations_command.AutomaticEquationsCommand;
-import br.ufmg.dees.insane.ui.rich.learn.view.equations_command.SetNodeByNodeEquationsCommand;
-import br.ufmg.dees.insane.ui.rich.learn.view.equations_command.SetShowSelectedEquationsCommand;
+import br.ufmg.dees.insane.ui.rich.learn.view.equations_command.NodeByNodeEquationsCommand;
+import br.ufmg.dees.insane.ui.rich.learn.view.equations_command.ShowSelectedEquationsCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.learn_command.ElementCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.learn_command.EquationsCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.learn_command.ModelCommand;
@@ -129,8 +129,8 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 //	****************************************************************************	
 
 	private Command automaticEquationsCmd = new AutomaticEquationsCommand(this);
-	private Command setShowSelectedEquationsCmd = new SetShowSelectedEquationsCommand(this);
-	private Command setNodeByNodeEquationsCmd = new SetNodeByNodeEquationsCommand(this);
+	private Command showSelectedEquationsCmd = new ShowSelectedEquationsCommand(this);
+	private Command nodeByNodeEquationsCmd = new NodeByNodeEquationsCommand(this);
 
 	private Command frameElementLocalStiffnessCmd = new FrameElementLocalStiffnessCommand(this);
 	private Command frameElementTransformationMatrixCmd = new FrameElementTransformationMatrixCommand(this);
@@ -364,6 +364,18 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 			e.printStackTrace();
 		}
 	}
+	
+	/**
+	 * The Constructor: construct this internal inteface
+	 */
+	public InternalInterfaceLearn(LearnViewState viewState)	{
+		this.view.setViewState(viewState);
+		try{
+			init();
+		}catch(Exception e) {
+			e.printStackTrace();
+		}
+	}
 
 //	****************************************************************************
 
@@ -372,19 +384,11 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	 *  Sets Panels, components and provides a window listener.
 	 */
 	private void init() throws Exception {
-		this.setTitle("INSANE LEARN " + this.getProperties().getVersion());
 		this.setFonts();
-		this.setSize(new Dimension(800,640));
 		this.setMaximizable(true);
 		this.setClosable(true);
 		this.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 		this.getContentPane().setLayout(new BorderLayout());
-
-		this.getView().getDrawingArea().setSize(this.getSize());
-		this.getView().getDrawingArea().setPreferredSize(this.getSize());
-		this.getView().getDrawingArea().setMaximumSize(this.getSize());
-		this.getView().getDrawingArea().setMinimumSize(this.getSize());
-		this.getView().getDrawingArea().setSize(this.getSize());
 
 		this.drawArea.setLayout(new BorderLayout());
 		this.drawArea.setBorder(BorderFactory.createEmptyBorder(0,0,0,0));
@@ -470,7 +474,12 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		this.getView().getDrawingArea().setDistort(false);
 		this.view.getController().compose();
 		this.view.getController().fit();
-
+		
+		this.view.getViewState().setLimitsInitial(this.view.getViewState().getLimits());
+		double gridInc = this.view.getViewState().getLimitsInitial().getWidth()*0.3;
+		((LearnView)this.view).getDrawingArea().setGridIncs(gridInc, gridInc);
+		this.view.getViewState().setGridIncrements(gridInc, gridInc);
+		
 		this.setInitialToolBars();
 
 	}
@@ -797,12 +806,12 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		itemAutoEquations.addActionListener(this);
 
 		menuEquations.add(itemShowSelEquations);
-		itemShowSelEquations.setCommand(setShowSelectedEquationsCmd);
+		itemShowSelEquations.setCommand(showSelectedEquationsCmd);
 		itemShowSelEquations.removeListeners();
 		itemShowSelEquations.addActionListener(this);
 
 		menuEquations.add(itemNBNEquations);
-		itemNBNEquations.setCommand(setNodeByNodeEquationsCmd);
+		itemNBNEquations.setCommand(nodeByNodeEquationsCmd);
 		itemNBNEquations.removeListeners();
 		itemNBNEquations.addActionListener(this);
 
@@ -1353,12 +1362,12 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		btnAutoEquations.addActionListener(this);
 
 		toolBarEquations.add(btnShowSelEquations);
-		btnShowSelEquations.setCommand(setShowSelectedEquationsCmd);
+		btnShowSelEquations.setCommand(showSelectedEquationsCmd);
 		btnShowSelEquations.removeListeners();
 		btnShowSelEquations.addActionListener(this);
 
 		toolBarEquations.add(btnNBNEquations);
-		btnNBNEquations.setCommand(setNodeByNodeEquationsCmd);
+		btnNBNEquations.setCommand(nodeByNodeEquationsCmd);
 		btnNBNEquations.removeListeners();
 		btnNBNEquations.addActionListener(this);
 
@@ -1679,6 +1688,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		private JMenu menuLoadCombinationLst;
 
 		public void internalFrameActivated(InternalFrameEvent e) {
+			getOwner().getDesktop().setSelectedFrame(e.getInternalFrame());
 			if(firstTime){
 				firstTime = false;
 			} else {

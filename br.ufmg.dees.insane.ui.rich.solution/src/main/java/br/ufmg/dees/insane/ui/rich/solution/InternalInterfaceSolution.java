@@ -243,8 +243,6 @@ public class InternalInterfaceSolution extends InsaneInternalInterface{
 	/** Method which executes the desired action to each command. */
 	@Override
 	public void actionPerformed(ActionEvent evt){
-		((OpenLearnCommand)openCmd).setOwner((InsaneInterface)this.getOwner());
-		
 		CommandHolder obj = (CommandHolder)evt.getSource();
 		obj.getCommand().execute();
 	}

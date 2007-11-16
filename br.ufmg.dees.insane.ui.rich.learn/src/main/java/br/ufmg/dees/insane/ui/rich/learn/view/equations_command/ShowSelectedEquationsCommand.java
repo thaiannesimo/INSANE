@@ -31,7 +31,6 @@ package br.ufmg.dees.insane.ui.rich.learn.view.equations_command;
 import java.util.ResourceBundle;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.ui.rich.learn.controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
@@ -59,18 +58,12 @@ public class ShowSelectedEquationsCommand implements Command {
     public void execute() {
     	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
     	
-    	parent.getView().getDrawingArea().setRightClickedCommand(new DoesNothingCommand());
-    	parent.getView().getDrawingArea().setClickedCommand(new DoesNothingCommand());
-    	parent.getView().getDrawingArea().setCursor();
-    	
     	if(((LearnController)parent.getView().getController()).getNodesSelection().size() > 0){
     		parent.getView().getController().compose();
     		parent.getView().getDrawingArea().repaint();
     		((InsaneInterface)parent.getOwner()).getStatusBar().addText(bundle.getString("uiMsgCommand"));
     	}
     	else{
-    		parent.getView().getController().compose();
-    		parent.getView().getDrawingArea().repaint();
     		((InsaneInterface)parent.getOwner()).getStatusBar().addText(bundle.getString("uiMsgNoSelectedNodes"));
     		((InsaneInterface)parent.getOwner()).getStatusBar().addText(bundle.getString("uiMsgCommand"));
     		return;

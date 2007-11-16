@@ -73,6 +73,9 @@ public class SaveFileCommand implements Command{
 			saveFileAs.execute();
 		}
 		parent.setSaved(true);
+		parent.setTitle(fileChooser.getSelectedFile().getName().replaceAll(".learn", ""));
+		parent.getView().getViewState().setPath(fileChooser.getSelectedFile().getPath());
+		parent.getView().getViewState().setName(fileChooser.getSelectedFile().getName());
 
 	}// end of method
 
@@ -82,7 +85,7 @@ public class SaveFileCommand implements Command{
 	private void save(){
 		try{
 			fileChooser.setSelectedFile(new File(parent.getView().getViewState().getPath()));
-			FileOutputStream serialStream = new FileOutputStream(fileChooser.getSelectedFile());
+			FileOutputStream serialStream = new FileOutputStream(fileChooser.getSelectedFile().getPath());
 			ObjectOutputStream stream = new ObjectOutputStream(serialStream);
 
 			LearnFile file = new LearnFile();

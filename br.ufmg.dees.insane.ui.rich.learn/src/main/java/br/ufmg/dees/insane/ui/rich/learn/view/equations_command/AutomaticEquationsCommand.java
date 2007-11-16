@@ -64,7 +64,6 @@ public class AutomaticEquationsCommand implements Command {
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
 		
 		parent.getAssembler().numberEquations();
-		parent.getView().getController().selectAll();
 		parent.getView().getController().compose();
 		parent.getView().getDrawingArea().repaint();
 		((InsaneInterface)parent.getOwner()).getStatusBar().addText(bundle.getString("uiCmdAutomaticEquations"));
