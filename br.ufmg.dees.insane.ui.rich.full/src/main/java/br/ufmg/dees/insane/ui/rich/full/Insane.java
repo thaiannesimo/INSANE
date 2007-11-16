@@ -59,13 +59,14 @@ import br.ufmg.dees.insane.ui.rich.solution.view.command.OpenSolutionCommand;
  */
 public class Insane {
 
-	static SplashScreen splash;
+	private static SplashScreen splash;
 
 //	*****************************************************************************
 
 	/**
 	 * Constructor method. <br>
 	 * Validates and centers interface
+	 * @param currentLocale the current Locale
 	 */
 	Insane(Locale currentLocale) {
 		InsaneInterface frame = new InsaneInterface(currentLocale);
@@ -77,16 +78,22 @@ public class Insane {
 		//Centers the window
 		Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
 		Dimension frameSize = frame.getSize();
-		if (frameSize.height > screenSize.height)
+		if (frameSize.height > screenSize.height) {
 			frameSize.height = screenSize.height;
-		if (frameSize.width > screenSize.width)
+		}
+		if (frameSize.width > screenSize.width) {
 			frameSize.width = screenSize.width;
+		}
 		frame.setLocation((screenSize.width - frameSize.width) / 2, (screenSize.height - frameSize.height) / 2);
 		frame.setExtendedState(InsaneInterface.MAXIMIZED_BOTH);
 		frame.setVisible(true);
 	}
 
-	private void initMenuFileCommands(InsaneInterface frame){
+	/**
+	 * Inits the menu file.
+	 * @param frame the containing frame
+	 */
+	private void initMenuFileCommands(InsaneInterface frame) {
 		frame.getItemNew().setCommand(new NewGeoModelCommand(frame));
 		frame.getItemOpenGeometry().setCommand(new OpenGeometryCommand(frame));
 		frame.getItemOpenSolution().setCommand(new OpenSolutionCommand(frame));
@@ -106,13 +113,12 @@ public class Insane {
 
 	}
 
-//	*****************************************************************************
-
 	/**
-	 * Sets Look And Feel
+	 * Sets Look And Feel.
 	 * Starts Aplication
+	 * @param args The arguments
 	 */
-	public static void main(String[] args ) {
+	public static void main(String[] args) {
 		Locale currentLocale = getLocale();
 		try {
 			splash = SplashScreen.getInstance();
@@ -164,8 +170,8 @@ public class Insane {
 			//Internationalizing Swing Elements for portuguese
 			if (currentLocale.getLanguage().equals(new Locale("pt", "", "").getLanguage())) {
 				//ColorChooser
-				UIManager.put("ColorChooser.sampleText","Texto Exemplo");
-				UIManager.put("ColorChooser.swatchesNameText","Escolher");
+				UIManager.put("ColorChooser.sampleText", "Texto Exemplo");
+				UIManager.put("ColorChooser.swatchesNameText", "Escolher");
 				UIManager.put("ColorChooser.resetText", "Restaurar");
 				UIManager.put("ColorChooser.previewText", "Pr\u00e9-Visualizar");
 				UIManager.put("ColorChooser.cancelText", "Cancelar");
@@ -208,8 +214,8 @@ public class Insane {
 				UIManager.put("FileChooser.upFolderAccessibleName", "Acima");
 				UIManager.put("FileChooser.upFolderToolTipText", "Um n\u00edvel acima");
 			}
+		} catch (Exception e) {
 		}
-		catch (Exception e){}
 		new Insane(currentLocale);
 	}
 
@@ -224,8 +230,9 @@ public class Insane {
 		try {
 			String userPath = System.getProperty("user.home");
 			File insanePath = new File(userPath, ".insane");
-			if (!insanePath.exists())
+			if (!insanePath.exists()) {
 				insanePath.mkdir();
+			}
 			FileInputStream in = new FileInputStream(new File(insanePath, "Insane.properties"));
 			Properties p = new Properties();
 			p.load(in);
@@ -245,12 +252,13 @@ public class Insane {
 		return locale;
 	}
 
-//	*****************************************************************************
-
+	/**
+	 * Advances splash screen bar.
+	 */
 	public static void advanceSplashProgress() {
-		if(splash != null)
+		if (splash != null) {
 			splash.advance();
+		}
 	}
 
-//	*****************************************************************************
-}//end of this class
+}

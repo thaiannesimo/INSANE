@@ -1,28 +1,28 @@
 /*
-* INSANE - Interactive Structural Analysis Environment
-*
-* Copyright (C) 2003-2007
-* Universidade Federal de Minas Gerais
-* Escola de Engenharia
-* Departamento de Engenharia de Estruturas
-* 
-* Author's email :    insane@dees.ufmg.br
-* Author's website :  http://www.dees.ufmg.br/insane
-* 
-* This program is free software; you can redistribute it and/or
-* modify it under the terms of the GNU General Public License
-* as published by the Free Software Foundation; either version 2
-* of the License, or any later version.
-* 
-* This program is distributed in the hope that it will be useful,
-* but WITHOUT ANY WARRANTY; without even the implied warranty of
-* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-* GNU General Public License for more details.
-* 
-* You should have received a copy of the GNU General Public License
-* along with this program; if not, write to the Free Software
-* Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
-*/
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
 package br.ufmg.dees.insane.langPack;
 
 import java.util.ListResourceBundle;
@@ -31,22 +31,21 @@ import java.util.ListResourceBundle;
  * Class containig localized settings for package br.dees.ufmg.insane.commons<br>
  * Default (english) version.
  * 
- * @author Flavio Fonseca
+ * @author Flavio
  * @since April 2007
  */
 public class Commons_pt extends ListResourceBundle {
-	
+
 	/** {@inheritDoc} */
 	@Override
 	protected Object[][] getContents() {
 		return CONTENTS;
 	}
-	
-	/** The contents of the ListResourceBundle. */
+
 	static final Object[][] CONTENTS = {
-		
+
 		// Insert key/value pairs here
-		
+
 		//GUI
 		{"gLoading", "Carregando"},
 		{"gClear", "Limpar"},
@@ -62,7 +61,7 @@ public class Commons_pt extends ListResourceBundle {
 		{"about6", "Gostar\u00edamos tamb\u00e9m de agradecer aos usu\u00e1rios pela"},
 		{"about7", "ajuda em testar e desenvolver este programa."},
 		{"about8", "Brasil"},
-		
+
 		//Months names
 		{"month1", "Janeiro"},
 		{"month2", "Fevereiro"},
@@ -76,11 +75,11 @@ public class Commons_pt extends ListResourceBundle {
 		{"month10", "Outubro"},
 		{"month11", "Novembro"},
 		{"month12", "Dezembro"},
-		
-		
-//------------------------------------------------------------------------------
-//                        Commands
-//------------------------------------------------------------------------------
+
+
+//		------------------------------------------------------------------------------
+//		Commands
+//		------------------------------------------------------------------------------
 
 		{"cmdZoomWindow_msg1", "Vista c/ janela: Indique um canto..."},
 		{"cmdZoomWindow_msg2", "Vista c/ janela: Indique o outro canto."},
@@ -92,22 +91,22 @@ public class Commons_pt extends ListResourceBundle {
 		{"cmdPan", "Enquadrar: Clique e arraste..."},
 		{"cmdRedraw", "Redesenha. \nComando:"},
 		{"cmdCancel", "Comando:"},
-			
-//------------------------------------------------------------------------------
-//                          Buttons
-//------------------------------------------------------------------------------					
-		
+
+//		------------------------------------------------------------------------------
+//		Buttons
+//		------------------------------------------------------------------------------					
+
 		{"btnOk", "Aceitar"},
 		{"btnCancel", "Cancelar"},	
 		{"btnApply", "Aplicar"},			
-			
-//------------------------------------------------------------------------------
-//                        Settings Dialog
-//------------------------------------------------------------------------------	
-	
+
+//		------------------------------------------------------------------------------
+//		Settings Dialog
+//		------------------------------------------------------------------------------	
+
 		//Settings Dialod 
 		{"uiSettingsDialog", "Di\u00e1logo de Configura\u00e7\u00f5es"}, 
-	
+
 		//Label Settings Panel
 		{"uilabelLabelSettings", "Nome"},
 		{"uiFontLabelSettings", "Fonte"},
@@ -118,11 +117,11 @@ public class Commons_pt extends ListResourceBundle {
 		{"uiLabelOnLabelSettings", "Nome Ligado"},
 		{"uiColorLabelSettings", "Cor"},
 		{"uiChooseLabelColorLabelSettings", "Escolha a Cor do Nome"},
-		
+
 		//Mark Settings Panel
 		{"uiMarkTypeSettings", "Tipo Marca"},
 		{"uiChooseMarkColorSettings", "Escolha a Cor da Marca"},
-		
+
 		//Axis XYZ Settings Panel
 		{"uiAxisXYZSettings", "Eixos XYZ"},
 		{"uiFeaturesAxisXYZSettings", "Atributos"},
@@ -130,7 +129,7 @@ public class Commons_pt extends ListResourceBundle {
 		{"uiSizeAxisXYZSettings", "Tamanho"},
 		{"uiPositionAxisXYZSettings", "Posi\u00e7\u00e3o"},
 		{"uiAtModelAxisXYZSettings", "No baricentro do modelo"},
-				
+
 		//Grid Settings Panel 
 		{"uiGridSettings", "Gride"}, 
 		{"uiLimitsGridSettings", "Limites"}, 
@@ -143,13 +142,13 @@ public class Commons_pt extends ListResourceBundle {
 		{"uiBackGroundGridSettings", "Fundo"}, 
 		{"uiBackGroundColorGridSettings", "Escolha a Cor do Fundo"}, 
 		{"uiGridColorGridSettings", "Escolha a Cor da Grade"}, 
-				
+
 		//Face Settings Panel 
 		{"uiFillTypeFaceSettings", "Tipo Preench."}, 
 		{"uiIntensityFaceSettings", "Intens."}, 
 		{"uiColorFaceSettings", "Escolha a Cor da Face"}, 
 
-				
+
 		// END OF LOCALIZED KEY/VALUE PAIRS
 	};
 }

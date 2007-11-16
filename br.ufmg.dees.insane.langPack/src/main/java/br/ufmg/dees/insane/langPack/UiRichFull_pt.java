@@ -1,28 +1,28 @@
 /*
-* INSANE - Interactive Structural Analysis Environment
-*
-* Copyright (C) 2003-2007
-* Universidade Federal de Minas Gerais
-* Escola de Engenharia
-* Departamento de Engenharia de Estruturas
-* 
-* Author's email :    insane@dees.ufmg.br
-* Author's website :  http://www.insane.dees.ufmg.br
-* 
-* This program is free software; you can redistribute it and/or
-* modify it under the terms of the GNU General Public License
-* as published by the Free Software Foundation; either version 2
-* of the License, or any later version.
-* 
-* This program is distributed in the hope that it will be useful,
-* but WITHOUT ANY WARRANTY; without even the implied warranty of
-* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-* GNU General Public License for more details.
-* 
-* You should have received a copy of the GNU General Public License
-* along with this program; if not, write to the Free Software
-* Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
-*/
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
 package br.ufmg.dees.insane.langPack;
 
 import java.util.ListResourceBundle;
@@ -35,16 +35,14 @@ import java.util.ListResourceBundle;
  * @since April 2007
  */
 public class UiRichFull_pt extends ListResourceBundle {
-	
+
 	/** {@inheritDoc} */
-	@Override
 	protected Object[][] getContents() {
 		return CONTENTS;
 	}
 
-	/** The contents of the ListResourceBundle. */
 	static final Object[][] CONTENTS = {
-		
+
 		// Insert key/value pairs here
 
 		//Menu File
@@ -58,6 +56,7 @@ public class UiRichFull_pt extends ListResourceBundle {
 		{"itmSave", "Salvar"},
 		{"itmSaveAs", "Salvar como"},
 		{"mImport", "Importar"},
+		{"itmLearnSolutionXMLFiles", "Importar Solu\u00e7\u00e3o Learn XML"},
 		{"itmFemBinFiles", "Importar FEM arquivos"},
 		{"itmPostpXMLFiles", "Importar Postp XML"},
 		{"mLoad", "Carregar"},
@@ -66,10 +65,10 @@ public class UiRichFull_pt extends ListResourceBundle {
 		{"itmPostpModelList", "Modelos Postp"},
 		{"itmClose", "Fechar"},
 		{"itmExits", "Sair"},
-		
+
 		//Menu File mnemonics
-		
-		
+
+
 		//Menu Help
 		{"mHelp", "Ajuda"},
 		{"mHelpTopics", "T\u00f3picos da Ajuda"},
@@ -88,11 +87,11 @@ public class UiRichFull_pt extends ListResourceBundle {
 		{"gCoords", "Coordenadas"},
 		{"gGrid", "Grade"},
 		{"gSnap", "Captura"},
-		
+
 		//Menu View
 		{"cmdZoomIn", "Zoom In executado."},
 		{"cmdZoomOut", "Zoom Out executado."},
-		
+
 		//{"gSnap", "Alinhar \u00e0 grade"},
 		{"gKeyboard", "Teclado"},
 		{"gNotFound", "n\u00e3o encontrado."},
@@ -109,7 +108,7 @@ public class UiRichFull_pt extends ListResourceBundle {
 
 		//Save properties file
 		{"cmSavingFile", "Erro gravando arquivo"},
-		
+
 		// Grid, Snap and Keyboard state buttons
 		{"cmGrid1", "Grade desligada."},
 		{"cmGrid2", "Grade ligada."},
@@ -121,7 +120,7 @@ public class UiRichFull_pt extends ListResourceBundle {
 		//AboutDialog
 		{"aboutClose", "Fechar"},
 		{"aboutTitle", "Sobre o INSANE"},
-		
+
 		//Test Interfaces - TO BE DELETED
 		{"uiTest01", "menu1A-PT"},
 		{"uiTest02", "menu1B-PT"},
@@ -141,8 +140,8 @@ public class UiRichFull_pt extends ListResourceBundle {
 		{"uiTest16", "E2A-PT"},
 		{"uiTest17", "W2A-PT"},
 		{"uiTest18", "Janela"},
-		
+
 		// END OF LOCALIZED KEY/VALUE PAIRS
 	};
-	
+
 }

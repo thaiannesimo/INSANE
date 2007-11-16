@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -38,36 +38,32 @@ import br.ufmg.dees.insane.parser.ParserGeoToMesh;
 import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 
-
-
 /**
  * This command makes a new MeshModel using a copy of Planar Subdivision 
  * from the Geometric Model.
- * @author Ferreira, Reginaldo & Pitangueira, Roque
+ * @author Reginaldo Ferreira, Roque Pitangueira
  * @since october 2006
  * @version 17/09/2007
  */
-
 public class NewMeshModelCommand implements Command {
 
 	private InternalInterfaceGeo intFrame;
-	private InsaneInterface frame;
+	private final InsaneInterface frame;
 	private MeshPrepModel meshModel;
 
 	/**
 	 * This constructor receives frame.
+	 * @param owner the owner
 	 */
-	public NewMeshModelCommand(InsaneInterface owner)
-	{
+	public NewMeshModelCommand(InsaneInterface owner) {
 		this.frame = owner;
 	}
 				
 	/**
-	 * Makes the model
+	 * Makes the model.
 	 */
-	public void execute()
-	{		
-		this.intFrame = (InternalInterfaceGeo)this.frame.getActiveInternalFrame();
+	public void execute() {		
+		this.intFrame = (InternalInterfaceGeo) this.frame.getActiveInternalFrame();
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
 		
 		frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_MESH);
@@ -84,8 +80,8 @@ public class NewMeshModelCommand implements Command {
 		
 		meshModel.setIsModified(false);
 		
-		int n_mdl = ModelList.meshModelList.size() + 1;
-		meshModel.setName(geoModel.getName() + "@M" + n_mdl);
+		int nmdl = ModelList.meshModelList.size() + 1;
+		meshModel.setName(geoModel.getName() + "@M" + nmdl);
 		meshModel.setPath(geoModel.getPath());
 		meshModel.setHasAttributes(false);
 

@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -33,7 +33,6 @@ import br.ufmg.dees.insane.model.femModel.load.LoadCombination;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
-import br.ufmg.dees.insane.util.MismatchedSizeException;
 
 /**
  * Assembler is the class responsible for assembling the matrix.
@@ -105,110 +104,105 @@ public interface Assembler {
 	/** 
 	 * Returns the matrix A of this Assembler Model.
 	 * @return The matrix A of this Assembler Model.
-	 * @throws Exception
+	 * @throws Exception An exception can be thrown
 	 */
 	public abstract IMatrix getA() throws Exception;
 
 	/** 
 	 * Returns the submatrix Apu of this Assembler Model.
 	 * @return The submatrix Apu of this Assembler Model.
-	 * @throws Exception 
+	 * @throws Exception An exception can be thrown
 	 */
 	public abstract IMatrix getApu() throws Exception;
 
 	/** 
 	 * Returns the submatrix Aup of this Assembler Model.
 	 * @return The submatrix Aup of this Assembler Model.
-	 * @throws Exception
+	 * @throws Exception An exception can be thrown
 	 */
 	public abstract IMatrix getAup() throws Exception;
 
 	/** 
 	 * Returns the submatrix App of this Assembler Model.
 	 * @return The submatrix App of this Assembler Model.
-	 * @throws Exception
+	 * @throws Exception An exception can be thrown
 	 */
 	public abstract IMatrix getApp() throws Exception;
 
 	/** 
 	 * Returns the reduced matrix Auu of this Assembler Model.
 	 * @return The reduced matrix Auu of this Assembler Model.
-	 * @throws Exception
+	 * @throws Exception An exception can be thrown
 	 */
 	public abstract IMatrix getAuu() throws Exception;
 
 	/** 
 	 * Returns the matrix B of this Assembler Model.
 	 * @return The matrix B of this Assembler Model.
-	 * @throws Exception
+	 * @throws Exception An exception can be thrown
 	 */
 	public abstract IMatrix getB() throws Exception;
 
 	/** 
 	 * Returns the submatrix Bpu of this Assembler Model.
 	 * @return The submatrix Bpu of this Assembler Model.
-	 * @throws Exception 
+	 * @throws Exception  An exception can be thrown
 	 */
 	public abstract IMatrix getBpu() throws Exception;
 
 	/** 
 	 * Returns the submatrix Bup of this Assembler Model.
 	 * @return The submatrix Bup of this Assembler Model.
-	 * @throws Exception
+	 * @throws Exception An exception can be thrown
 	 */
 	public abstract IMatrix getBup() throws Exception;
 
 	/** 
 	 * Returns the submatrix Bpp of this Assembler Model.
 	 * @return The submatrix Bpp of this Assembler Model.
-	 * @throws Exception
+	 * @throws Exception An exception can be thrown
 	 */
 	public abstract IMatrix getBpp() throws Exception;
 
 	/** 
 	 * Returns the reduced matrix Buu of this Assembler Model.
 	 * @return The reduced matrix Buu of this Assembler Model.
-	 * @throws Exception
+	 * @throws Exception An exception can be thrown
 	 */
 	public abstract IMatrix getBuu() throws Exception;
 
 	/** 
 	 * Returns the matrix C of this Assembler Model.
 	 * @return The matrix C of this Assembler Model.
-	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
-	 * by web Service - substitution of system.exit)
+	 * @throws Exception  An exception can be thrown
 	 */
 	public abstract IMatrix getC() throws Exception;
 
 	/** 
 	 * Returns the submatrix Cpu of this Assembler Model.
 	 * @return The submatrix Cpu of this Assembler Model.
-	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
-	 * by web Service - substitution of system.exit)
+	 * @throws Exception  An exception can be thrown
 	 */
 	public abstract IMatrix getCpu() throws Exception;
 
 	/** 
 	 * Returns the submatrix Cup of this Assembler Model.
 	 * @return The submatrix Cup of this Assembler Model.
-	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
-	 * by web Service - substitution of system.exit)
+	 * @throws Exception  An exception can be thrown
 	 */
 	public abstract IMatrix getCup() throws Exception;
 
 	/** 
 	 * Returns the submatrix Cpp of this Assembler Model.
 	 * @return The submatrix Cpp of this Assembler Model.
-	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
-	 * by web Service - substitution of system.exit)
+	 * @throws Exception  An exception can be thrown
 	 */
 	public abstract IMatrix getCpp() throws Exception;
 
 	/** 
 	 * Returns the reduced matrix Cuu of this Assembler Model.
 	 * @return The reduced matrix Cuu of this Assembler Model.
-	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
-	 * by web Service - substitution of system.exit)
+	 * @throws Exception  An exception can be thrown
 	 */
 	public abstract IMatrix getCuu() throws Exception;
 
@@ -224,9 +218,9 @@ public interface Assembler {
 	 * Sets the specified State Variables to their Nodes.<p>
 	 * The data in input vector must be stored in the same order of equations.<br>
 	 * Ex.: Xu[0] is related to equation 1.
-	 * @param Xu A IVector containing the state variables.
+	 * @param xu A IVector containing the state variables.
 	 */
-	public abstract void setXu(IVector Xu);
+	public abstract void setXu(IVector xu);
 
 	/** 
 	 * Returns the Xu of this Assembler Model.<p>
@@ -261,9 +255,9 @@ public interface Assembler {
 	 * Sets the specified State Variables Derivatives to their Nodes.<p>
 	 * The data in input vector must be stored in the same order of equations.<br>
 	 * Ex.: X'u[0] is related to equation 1.
-	 * @param X'u A IVector containing the state variables derivatives.
+	 * @param xu A IVector containing the state variables derivatives.
 	 */
-	public abstract void setDerivedXu(IVector Xu);
+	public abstract void setDerivedXu(IVector xu);
 
 	/** 
 	 * Returns the X'u of this Assembler Model.<p>
@@ -298,9 +292,9 @@ public interface Assembler {
 	 * Sets the specified State Variables Second Derivatives to their Nodes.<p>
 	 * The data in input vector must be stored in the same order of equations.<br>
 	 * Ex.: X"u[0] is related to equation 1.
-	 * @param X"u A IVector containing the state variables second derivatives.
+	 * @param xu A IVector containing the state variables second derivatives.
 	 */
-	public abstract void setSecondDerivedXu(IVector Xu);
+	public abstract void setSecondDerivedXu(IVector xu);
 
 	/** 
 	 * Returns the X"u of this Assembler Model.<p>
@@ -342,9 +336,9 @@ public interface Assembler {
 	 * Sets the specified Dual Variables to their Nodes.<p>
 	 * The data in input vector must be stored in the same order of equations.<br>
 	 * Ex.: Ru[0] is related to equation -1.
-	 * @param Ru A IVector containing the Dual Variables.
+	 * @param ru A IVector containing the Dual Variables.
 	 */
-	public abstract void setNu(IVector Ru);
+	public abstract void setNu(IVector ru);
 
 	/** 
 	 * Returns the Ru of this Assembler Model.<p>
@@ -380,230 +374,220 @@ public interface Assembler {
 	 * The data is stored in the same order of equations.<br>
 	 * Ex.: Fp[0] is related to equation 1.
 	 * @return The Fp of this Assembler Model.
-	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
-	 * by web Service - substitution of system.exit)
-	 * @throws MismatchedSizeException 
+	 * @throws Exception An exception can be thrown 
 	 */
-	public abstract IVector getFp() throws MismatchedSizeException, Exception;
+	public abstract IVector getFp() throws Exception;
 
 	/** 
 	 * Returns the matrix C of this Assembler Model.
 	 * @return The matrix C of this Assembler Model.
-	 * @throws Exception
+	 * @throws Exception An exception can be thrown
 	 */
 	public abstract IMatrix getIncrementalC() throws Exception;
-	
+
 	/** 
 	 * Returns the submatrix Cpu of this Assembler Model.
 	 * @return The submatrix Cpu of this Assembler Model.
-	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
-	 * by web Service - substitution of system.exit)
+	 * @throws Exception An exception can be thrown
 	 */
 	public abstract IMatrix getIncrementalCpu() throws Exception;
 
 	/** 
 	 * Returns the submatrix Cup of this Assembler Model.
 	 * @return The submatrix Cup of this Assembler Model.
-	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
-	 * by web Service - substitution of system.exit)
+	 * @throws Exception An exception can be thrown
 	 */
 	public abstract IMatrix getIncrementalCup() throws Exception;
 
 	/** 
 	 * Returns the submatrix Cpp of this Assembler Model.
 	 * @return The submatrix Cpp of this Assembler Model.
-	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
-	 * by web Service - substitution of system.exit)
+	 * @throws Exception An exception can be thrown
 	 */
 	public abstract IMatrix getIncrementalCpp() throws Exception;
 
 	/** 
 	 * Returns the reduced matrix Cuu of this Assembler Model.
 	 * @return The reduced matrix Cuu of this Assembler Model.
-	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
-	 * by web Service - substitution of system.exit)
+	 * @throws Exception An exception can be thrown
 	 */
 	public abstract IMatrix getIncrementalCuu() throws Exception;
 
 	/** 
 	 * Returns the submatrix C of this Assembler Model.
 	 * @return The submatrix C of this Assembler Model.
-	 * @throws Exception
+	 * @throws Exception An exception can be thrown
 	 */
 	public abstract IMatrix getTotalC() throws Exception;
-	
+
 	/** 
 	 * Returns the submatrix Cpu of this Assembler Model.
 	 * @return The submatrix Cpu of this Assembler Model.
-	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
-	 * by web Service - substitution of system.exit)
+	 * @throws Exception An exception can be thrown
 	 */
 	public abstract IMatrix getTotalCpu() throws Exception;
 
 	/** 
 	 * Returns the submatrix Cup of this Assembler Model.
 	 * @return The submatrix Cup of this Assembler Model.
-	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
-	 * by web Service - substitution of system.exit)
+	 * @throws Exception An exception can be thrown
 	 */
 	public abstract IMatrix getTotalCup() throws Exception;
 
 	/** 
 	 * Returns the submatrix Cpp of this Assembler Model.
 	 * @return The submatrix Cpp of this Assembler Model.
-	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
-	 * by web Service - substitution of system.exit)
+	 * @throws Exception An exception can be thrown
 	 */
 	public abstract IMatrix getTotalCpp() throws Exception;
 
 	/** 
 	 * Returns the reduced matrix Cuu of this Assembler Model.
 	 * @return The reduced matrix Cuu of this Assembler Model.
-	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
-	 * by web Service - substitution of system.exit)
+	 * @throws Exception An exception can be thrown
 	 */
 	public abstract IMatrix getTotalCuu() throws Exception;
-	
+
 	/** 
 	 * Returns the matrix A of this Assembler Model.
 	 * @return The matrix A of this Assembler Model.
-	 * @throws Exception
+	 * @throws Exception An exception can be thrown
 	 */
 	public abstract IMatrix getIncrementalA() throws Exception;
-	
+
 	/** 
 	 * Returns the submatrix Apu of this Assembler Model.
 	 * @return The submatrix Apu of this Assembler Model.
-	 * @throws Exception 
+	 * @throws Exception An exception can be thrown
 	 */
 	public abstract IMatrix getIncrementalApu() throws Exception;
 
 	/** 
 	 * Returns the submatrix Aup of this Assembler Model.
 	 * @return The submatrix Aup of this Assembler Model.
-	 * @throws Exception 
+	 * @throws Exception An exception can be thrown
 	 */
 	public abstract IMatrix getIncrementalAup() throws Exception;
 
 	/** 
 	 * Returns the submatrix App of this Assembler Model.
 	 * @return The submatrix App of this Assembler Model.
-	 * @throws Exception
+	 * @throws Exception An exception can be thrown
 	 */
 	public abstract IMatrix getIncrementalApp() throws Exception;
 
 	/** 
 	 * Returns the reduced matrix Auu of this Assembler Model.
 	 * @return The reduced matrix Auu of this Assembler Model.
-	 * @throws Exception
+	 * @throws Exception An exception can be thrown
 	 */
 	public abstract IMatrix getIncrementalAuu() throws Exception;
 
 	/** 
 	 * Returns the submatrix A of this Assembler Model.
 	 * @return The submatrix A of this Assembler Model.
-	 * @throws Exception
+	 * @throws Exception An exception can be thrown
 	 */
 	public abstract IMatrix getTotalA() throws Exception;
-	
+
 	/** 
 	 * Returns the submatrix Apu of this Assembler Model.
 	 * @return The submatrix Apu of this Assembler Model.
-	 * @throws Exception
+	 * @throws Exception An exception can be thrown
 	 */
 	public abstract IMatrix getTotalApu() throws Exception;
 
 	/** 
 	 * Returns the submatrix Aup of this Assembler Model.
 	 * @return The submatrix Aup of this Assembler Model.
-	 * @throws Exception
+	 * @throws Exception An exception can be thrown
 	 */
 	public abstract IMatrix getTotalAup() throws Exception;
 
 	/** 
 	 * Returns the submatrix App of this Assembler Model.
 	 * @return The submatrix App of this Assembler Model.
-	 * @throws Exception
+	 * @throws Exception An exception can be thrown
 	 */
 	public abstract IMatrix getTotalApp() throws Exception;
 
 	/** 
 	 * Returns the reduced matrix Auu of this Assembler Model.
 	 * @return The reduced matrix Auu of this Assembler Model.
-	 * @throws Exception
+	 * @throws Exception An exception can be thrown
 	 */
 	public abstract IMatrix getTotalAuu() throws Exception;
-	
+
 	/** 
 	 * Returns the matrix B of this Assembler Model.
 	 * @return The matrix B of this Assembler Model.
-	 * @throws Exception
+	 * @throws Exception An exception can be thrown
 	 */
 	public abstract IMatrix getIncrementalB() throws Exception;
-	
+
 	/** 
 	 * Returns the submatrix Bpu of this Assembler Model.
 	 * @return The submatrix Bpu of this Assembler Model.
-	 * @throws Exception 
+	 * @throws Exception An exception can be thrown
 	 */
 	public abstract IMatrix getIncrementalBpu() throws Exception;
 
 	/** 
 	 * Returns the submatrix Bup of this Assembler Model.
 	 * @return The submatrix Bup of this Assembler Model.
-	 * @throws Exception 
+	 * @throws Exception An exception can be thrown
 	 */
 	public abstract IMatrix getIncrementalBup() throws Exception;
 
 	/** 
 	 * Returns the submatrix Bpp of this Assembler Model.
 	 * @return The submatrix Bpp of this Assembler Model.
-	 * @throws Exception
+	 * @throws Exception An exception can be thrown
 	 */
 	public abstract IMatrix getIncrementalBpp() throws Exception;
 
 	/** 
 	 * Returns the reduced matrix Buu of this Assembler Model.
 	 * @return The reduced matrix Buu of this Assembler Model.
-	 * @throws Exception
+	 * @throws Exception An exception can be thrown
 	 */
 	public abstract IMatrix getIncrementalBuu() throws Exception;
 
 	/** 
 	 * Returns the submatrix B of this Assembler Model.
 	 * @return The submatrix B of this Assembler Model.
-	 * @throws Exception
+	 * @throws Exception An exception can be thrown
 	 */
 	public abstract IMatrix getTotalB() throws Exception;
-	
+
 	/** 
 	 * Returns the submatrix Bpu of this Assembler Model.
 	 * @return The submatrix Bpu of this Assembler Model.
-	 * @throws Exception
+	 * @throws Exception An exception can be thrown
 	 */
 	public abstract IMatrix getTotalBpu() throws Exception;
 
 	/** 
 	 * Returns the submatrix Bup of this Assembler Model.
 	 * @return The submatrix Bup of this Assembler Model.
-	 * @throws Exception
+	 * @throws Exception An exception can be thrown
 	 */
 	public abstract IMatrix getTotalBup() throws Exception;
 
 	/** 
 	 * Returns the submatrix Bpp of this Assembler Model.
 	 * @return The submatrix Bpp of this Assembler Model.
-	 * @throws Exception
+	 * @throws Exception An exception can be thrown
 	 */
 	public abstract IMatrix getTotalBpp() throws Exception;
 
 	/** 
 	 * Returns the reduced matrix Buu of this Assembler Model.
 	 * @return The reduced matrix Buu of this Assembler Model.
-	 * @throws Exception
+	 * @throws Exception An exception can be thrown
 	 */
 	public abstract IMatrix getTotalBuu() throws Exception;
-	
+
 	/** 
 	 * Numbers the equations of the system.<p>
 	 * Positive numbers are related to possible state variables.<br>
@@ -627,6 +611,7 @@ public interface Assembler {
 	 * Positive numbers are related to possible state variables.<br>
 	 * Negative numbers are related to restraints to that state variables.<br>
 	 * Zero is related to invalid state variable to that type of AnalysisModel.
+	 * @param node The node whose equations will be numbered
 	 */
 	public abstract void numberEquations(Node node);
 
@@ -635,31 +620,74 @@ public interface Assembler {
 	 * Positive numbers are related to possible state variables.<br>
 	 * Negative numbers are related to restraints to that state variables.<br>
 	 * Zero is related to invalid state variable to that type of AnalysisModel.
+	 * @param nodesList An ArrayList containing the nodes whose equations will be numbered
 	 */
 	public abstract void numberEquations(ArrayList<Node> nodesList);
 
+	/**
+	 * Inits the loading.
+	 */
 	public abstract void initLoading();
-	
+
+	/**
+	 * Adds the LoadCombination to the loading.
+	 * @param lc The LoadCombination to be added.
+	 */
 	public abstract void addLoading(LoadCombination lc);
 
+	/**
+	 * Set the LoadCase.
+	 * @param lcase The LoadCase to be set.
+	 */
 	public abstract void setLoading(LoadCase lcase);
 
-	public abstract IVector setProportionalLoad() throws MismatchedSizeException, Exception;
+	/**
+	 * Sets the ProportionalLoad.
+	 * @return The proportional load
+	 * @throws Exception An Exception can be thrown.
+	 */
+	public abstract IVector setProportionalLoad() throws Exception;
 
-	public abstract IVector setConstantLoad() throws MismatchedSizeException, Exception;
+	/**
+	 * Sets a constant load.
+	 * @return The constant load.
+	 * @throws Exception An exception can be thrown
+	 */
+	public abstract IVector setConstantLoad() throws Exception;
 
+	/**
+	 * Adds a loading evaluated in the specified time.
+	 * @param lc The LoadingCombination
+	 * @param time The time.
+	 */
 	public abstract void addLoading(LoadCombination lc, double time);
 
+	/**
+	 * Sets a loading evaluated in the specified time.
+	 * @param lcase The LoadCase.
+	 * @param time The time.
+	 */
 	public abstract void setLoading(LoadCase lcase, double time);
 
-	public abstract IVector setProportionalLoad(double time) throws MismatchedSizeException, Exception;
+	/**
+	 * Sets a proportional load evaluated in the specified time.
+	 * @param time The time
+	 * @return The proportional load
+	 * @throws Exception An exception can be thrown
+	 */
+	public abstract IVector setProportionalLoad(double time) throws Exception;
 
-	public abstract IVector setConstantLoad(double time) throws MismatchedSizeException, Exception;
+	/**
+	 * Sets a constant load evaluated in the specified time.
+	 * @param time The time
+	 * @return The constant load.
+	 * @throws Exception An exception can be thrown
+	 */
+	public abstract IVector setConstantLoad(double time) throws Exception;
 
 	/** 
 	 * Updates all variables of Model of this Assembler.
-	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
-	 * by web Service - substitution of system.exit)
+	 * @throws Exception An exception can be thrown
 	 */
 	public abstract void update() throws Exception;
 

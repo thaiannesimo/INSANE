@@ -31,7 +31,7 @@ import java.util.ListResourceBundle;
  * Class containig localized settings for package br.dees.ufmg.insane.commons<br>
  * Default (english) version.
  * 
- * @author Flavio Fonseca
+ * @author Flavio
  * @since April 2007
  */
 public class Commons extends ListResourceBundle {
@@ -42,7 +42,6 @@ public class Commons extends ListResourceBundle {
 		return CONTENTS;
 	}
 
-	/** The contents of the ListResourceBundle. */
 	static final Object[][] CONTENTS = {
 
 		// Insert key/value pairs here

@@ -1,28 +1,28 @@
 /*
-* INSANE - Interactive Structural Analysis Environment
-*
-* Copyright (C) 2003-2007
-* Universidade Federal de Minas Gerais
-* Escola de Engenharia
-* Departamento de Engenharia de Estruturas
-* 
-* Author's email :    insane@dees.ufmg.br
-* Author's website :  http://www.dees.ufmg.br/insane
-* 
-* This program is free software; you can redistribute it and/or
-* modify it under the terms of the GNU General Public License
-* as published by the Free Software Foundation; either version 2
-* of the License, or any later version.
-* 
-* This program is distributed in the hope that it will be useful,
-* but WITHOUT ANY WARRANTY; without even the implied warranty of
-* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-* GNU General Public License for more details.
-* 
-* You should have received a copy of the GNU General Public License
-* along with this program; if not, write to the Free Software
-* Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
-*/
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
 package br.ufmg.dees.insane.langPack;
 
 import java.util.ListResourceBundle;
@@ -35,19 +35,17 @@ import java.util.ListResourceBundle;
  * @since April 2007
  */
 public class Commons extends ListResourceBundle {
-	
-	/* (non-Javadoc)
-	 * @see java.util.ListResourceBundle#getContents()
-	 */
+
+	/** {@inheritDoc} */
 	@Override
 	protected Object[][] getContents() {
-		return contents;
+		return CONTENTS;
 	}
-	
-	static final Object[][] contents = {
-		
+
+	static final Object[][] CONTENTS = {
+
 		// Insert key/value pairs here
-		
+
 		//GUI
 		{"gLoading", "Loading"},
 		{"gClear", "Clear"},
@@ -63,7 +61,7 @@ public class Commons extends ListResourceBundle {
 		{"about6", "We'd also like to thank the users for their"},
 		{"about7", "help in testing and improving this program."},
 		{"about8", "Brazil"},
-		
+
 		//Months names
 		{"month1", "January"},
 		{"month2", "February"},
@@ -77,11 +75,11 @@ public class Commons extends ListResourceBundle {
 		{"month10", "October"},
 		{"month11", "November"},
 		{"month12", "December"},
-		
-//------------------------------------------------------------------------------
-//                        Commands
-//------------------------------------------------------------------------------
-	
+
+//		------------------------------------------------------------------------------
+//		Commands
+//		------------------------------------------------------------------------------
+
 		{"cmdZoomWindow_msg1", "Zoom Window: Specify a corner..."},
 		{"cmdZoomWindow_msg2", "Zoom Window: Specify another corner."},
 		{"cmdZoomIn",  "Zoom In."},
@@ -92,22 +90,22 @@ public class Commons extends ListResourceBundle {
 		{"cmdPan", "Pan: Click and drag..."},
 		{"cmdRedraw", "Redraw. \nCommand:"},
 		{"cmdCancel", "Command:"},
-		
-//------------------------------------------------------------------------------
-//                          Buttons
-//------------------------------------------------------------------------------					
-		
+
+//		------------------------------------------------------------------------------
+//		Buttons
+//		------------------------------------------------------------------------------					
+
 		{"btnOk", "Ok"},
 		{"btnCancel", "Cancel"},	
 		{"btnApply", "Apply"},
-		
-//------------------------------------------------------------------------------
-//                        Settings Dialog
-//------------------------------------------------------------------------------	
-	
+
+//		------------------------------------------------------------------------------
+//		Settings Dialog
+//		------------------------------------------------------------------------------	
+
 		//Settings Dialod 
 		{"uiSettingsDialog", "Settings Dialog"}, 
-	
+
 		//Label Settings Panel
 		{"uilabelLabelSettings", "Label"},
 		{"uiFontLabelSettings", "Font"},
@@ -118,11 +116,11 @@ public class Commons extends ListResourceBundle {
 		{"uiLabelOnLabelSettings", "Label On"},
 		{"uiColorLabelSettings", "Color"},
 		{"uiChooseLabelColorLabelSettings", "Choose Label's Color"},
-		
+
 		//Mark Settings Panel
 		{"uiMarkTypeSettings", "Mark Type"},
 		{"uiChooseMarkColorSettings", "Choose Mark's Color"},	
-		
+
 		//Axis XYZ Settings Panel
 		{"uiAxisXYZSettings", "Axis XYZ"},
 		{"uiFeaturesAxisXYZSettings", "Features"},
@@ -130,7 +128,7 @@ public class Commons extends ListResourceBundle {
 		{"uiSizeAxisXYZSettings", "Size"},
 		{"uiPositionAxisXYZSettings", "Position"},
 		{"uiAtModelAxisXYZSettings", "At model's baricenter"},
-		
+
 		//Grid Settings Panel 
 		{"uiGridSettings", "Grid"}, 
 		{"uiLimitsGridSettings", "Limits"}, 
@@ -143,12 +141,12 @@ public class Commons extends ListResourceBundle {
 		{"uiBackGroundGridSettings", "BackGround"}, 
 		{"uiBackGroundColorGridSettings", "Choose BackGround's Color"}, 
 		{"uiGridColorGridSettings", "Choose Grid's Color"}, 
-		
+
 		//Face Settings Panel 
 		{"uiFillTypeFaceSettings", "Fill Type"}, 
 		{"uiIntensityFaceSettings", "Intensity"}, 
 		{"uiColorFaceSettings", "Choose Face's Color"}, 
-				
+
 		// END OF LOCALIZED KEY/VALUE PAIRS
 	};
 }
