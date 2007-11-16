@@ -60,10 +60,10 @@
       </testResource>
     </testResources>
 	<plugins>
-	  <plugin>
+	  <!--<plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-checkstyle-plugin</artifactId>
-        <!--<configuration>
+        <configuration>
           <configLocation>insaneChecks/InsaneChecks.xml</configLocation>
           <headerLocation>whizbang/LICENSE.txt</headerLocation>
         </configuration>
@@ -73,7 +73,7 @@
             <artifactId>build-tools</artifactId>
             <version>1.0</version>
           </dependency>
-        </dependencies>-->
+        </dependencies>
         <executions>
           <execution>
             <goals>
@@ -81,7 +81,7 @@
             </goals>
           </execution>
         </executions>
-      </plugin>
+      </plugin>-->
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-compiler-plugin</artifactId>
