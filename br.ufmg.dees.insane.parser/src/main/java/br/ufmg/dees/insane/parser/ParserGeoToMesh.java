@@ -28,6 +28,7 @@
  */
 package br.ufmg.dees.insane.parser;
 
+import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.LinkedList;
 
@@ -53,11 +54,16 @@ import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
  * @version 31/10/2007
  */
 public class ParserGeoToMesh {
-
+	
+	private ArrayList<Edge> edgesList;
+	private String combineElements;
+	
 //  ****************************************************************************	
 	
 	/** The default constructor. */
-	public ParserGeoToMesh() {
+	public ParserGeoToMesh()
+	{
+		edgesList = new ArrayList<Edge>();
 	}
 	
 //  ****************************************************************************
@@ -72,7 +78,8 @@ public class ParserGeoToMesh {
 		HalfEdgeDataStructure geoDataStructure = geoModel.getDataStructure();
 		PlanarSubdivision geoPlnSub = geoDataStructure.getPlanarSubdivision();
 
-
+		
+        //.....................................................................
 		// Copying the vertex.
 		for (int i=0; i<geoPlnSub.getVertexList().size(); i++)
 		{
@@ -85,86 +92,95 @@ public class ParserGeoToMesh {
 			newDataStructure.addVertexInPSList(newV);
 		}
 		
+
 		
-		
+		//......................................................................
 		// Copying the edges.
 		for (int i=0; i<geoPlnSub.getEdgeList().size(); i++)
 		{
 			Edge oldEd = geoPlnSub.getEdgeList().get(i);
-			
+
 			Edge newEdge = new Edge();
-			
+
 			newEdge.setId(oldEd.getId());
-            newEdge.setVStart(newDataStructure.getVertex(oldEd.getVStart().getId()));
-            newEdge.setVEnd(newDataStructure.getVertex(oldEd.getVEnd().getId()));
-            
-            if (oldEd.getShapeCurve() != null)
-        	{ 
-            	newEdge.setShapeCurve(copyCurve(oldEd, newEdge));
-            }
-            else
-            { 
-            	newEdge.setShapeCurve(null);
-            }	
+			newEdge.setVStart(newDataStructure.getVertex(oldEd.getVStart().getId()));
+			newEdge.setVEnd(newDataStructure.getVertex(oldEd.getVEnd().getId()));
 
-            // Making new HalfEdges
-            HalfEdge heL = new HalfEdge();
-            heL.setId("he" + newEdge.getId() + "L");
-            heL.setEdge(newEdge);
-            heL.setVertex(newEdge.getVStart());
+			Curve cv = oldEd.getShapeCurve();
+			newEdge.setShapeCurve(copyCurve(cv, newEdge));
 
-            HalfEdge heR = new HalfEdge();
-            heR.setId("he" + newEdge.getId() + "R");
-            heR.setEdge(newEdge);
-            heR.setVertex(newEdge.getVEnd());
+			// Making new HalfEdges
+			HalfEdge heL = new HalfEdge();
+			heL.setId("he" + newEdge.getId() + "L");
+			heL.setEdge(newEdge);
+			heL.setVertex(newEdge.getVStart());
 
-            // Setting the each new HalfEdge to the new Edge
-            newEdge.setLeftHalfEdge(heL);
-            newEdge.setRightHalfEdge(heR);
-            
-            // Adding this edge to the newPlanarSubdivision
-    		newDataStructure.addEdgeInPSList(newEdge);
-            
-    		//..................................................................
-    		// Making a new face
-            int nf = i+1;
-    		Face newFace = new Face();
-    		newFace.setIndex("E" + nf);
-    		
-    		
-    		// Making a new loop
-    		Loop newLoop = new Loop();
-    		newLoop.setId("L0-E" + nf);
-    		newLoop.setFace(newFace);
-    		
-    		
-    		// Setting the newLoop to each HalfEdge
-    		heL.setLoop(newLoop);
-    		heR.setLoop(newLoop);
-    		
-    		
-    		// Making a HalfEdge List
-    		LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
-    		heList.add(heL);
-    		heList.add(heR);
-    		
-    		
-    		// Setting HalfEdge List to the newLoop
-    		newLoop.setHalfEdgeList(heList);
-    		
-    		// Making a loopList
-    		LinkedList<Loop> loopList = new LinkedList<Loop>();
-    		loopList.add(newLoop);
-    		
-    		// Setting the loopList to the newFace
-    		newFace.setLoopList(loopList);
-    		newFace.setValue("ELEMTYPE", "L2");    			
+			HalfEdge heR = new HalfEdge();
+			heR.setId("he" + newEdge.getId() + "R");
+			heR.setEdge(newEdge);
+			heR.setVertex(newEdge.getVEnd());
 
-			// Adding this face to the newPlanarSubdivision
-    		newDataStructure.addFaceInPSList(newFace);
-		}
+			// Setting the each new HalfEdge to the new Edge
+			newEdge.setLeftHalfEdge(heL);
+			newEdge.setRightHalfEdge(heR);
+
+			// Adding this edge to the newPlanarSubdivision
+			edgesList.add(newEdge);
+			newDataStructure.addEdgeInPSList(newEdge);
+
+			if ( combineElements.equalsIgnoreCase("COMB") || combineElements.equalsIgnoreCase("FRAMED"))
+			{
+				if ( (cv == null) || (cv instanceof QuadraticCurve) || 
+						(cv instanceof CubicCurve) || (cv instanceof Arc))
+				{ 
+					// Making a new face
+					int nf = i+1;
+					Face newFace = new Face();
+					newFace.setIndex("E" + nf);
+
+
+					// Making a new loop
+					Loop newLoop = new Loop();
+					newLoop.setId("L0-E" + nf);
+					newLoop.setFace(newFace);
+
+
+					// Setting the newLoop to each HalfEdge
+					heL.setLoop(newLoop);
+					heR.setLoop(newLoop);
+
+
+					// Making a HalfEdge List
+					LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
+					heList.add(heL);
+					heList.add(heR);
+
+
+					// Setting HalfEdge List to the newLoop
+					newLoop.setHalfEdgeList(heList);
+
+					// Making a loopList
+					LinkedList<Loop> loopList = new LinkedList<Loop>();
+					loopList.add(newLoop);
+
+					// Setting the loopList to the newFace
+					newFace.setLoopList(loopList);
+
+					/* Inserting a key to indicate the shape of the face.
+						   In this case the newFace represents a open face. */
+					newFace.setValue("FACETYPE", "L2");    			
+
+					// Adding this face to the newPlanarSubdivision
+					newDataStructure.addFaceInPSList(newFace); 
+					
+				} // end of >> if ( (cv == null) ||
+			} // end of >> if (combineElements == true)
+		} // end of >> for  
+
 		
 		
+		
+		//......................................................................
 		// Copying the faces.
         LinkedList<HalfEdge> halfEdgesOldLoop;
         LinkedList<HalfEdge> newHalfEdgesList;
@@ -176,68 +192,72 @@ public class ParserGeoToMesh {
 
 			Face newFace = new Face();
 
-            newLoopList = new LinkedList<Loop>();
+			newLoopList = new LinkedList<Loop>();
 
-            int nLoop = 0;
-            Iterator<Loop> itr_loop = oldFace.getLoopList().iterator();
-            while(itr_loop.hasNext())
-            {
-                Loop oldLoop = itr_loop.next();
-                halfEdgesOldLoop = (LinkedList<HalfEdge>)oldLoop.getHalfEdgeList();
+			int nLoop = 0;
+			Iterator<Loop> itr_loop = oldFace.getLoopList().iterator();
+			while(itr_loop.hasNext())
+			{
+				Loop oldLoop = itr_loop.next();
+				halfEdgesOldLoop = (LinkedList<HalfEdge>)oldLoop.getHalfEdgeList();
 
-                newHalfEdgesList = new LinkedList<HalfEdge>();
+				newHalfEdgesList = new LinkedList<HalfEdge>();
 
-                // Making the newHalfEdgesList
-                for(int j=0; j < halfEdgesOldLoop.size(); j++)
-                {
-                	HalfEdge oldHe = halfEdgesOldLoop.get(j);
-                	Edge newEdge = newDataStructure.getEdge(oldHe.getEdge().getId());
+				// Making the newHalfEdgesList
+				for(int j=0; j < halfEdgesOldLoop.size(); j++)
+				{
+					HalfEdge oldHe = halfEdgesOldLoop.get(j);
+					Edge newEdge = this.getEdgeWithId(oldHe.getEdge().getId());
 
-                	int pos = oldHe.getId().length() - 1;
-                	if(oldHe.getId().charAt(pos) == 'L')
-                	{
-                		newHalfEdgesList.add(newEdge.getLeftHalfEdge());
-                	}
-                	else 
-                	{
-                		newHalfEdgesList.add(newEdge.getRightHalfEdge());
-                	}
-                }
-                // Making the new loop
-                Loop newLoop = new Loop();
-                newLoop.setHalfEdgeList(newHalfEdgesList);
-                newLoop.setFace(newFace);
-                
-                newLoop.setId("");
+					int pos = oldHe.getId().length() - 1;
+					if(oldHe.getId().charAt(pos) == 'L')
+					{
+						newHalfEdgesList.add(newEdge.getLeftHalfEdge());
+					}
+					else 
+					{
+						newHalfEdgesList.add(newEdge.getRightHalfEdge());
+					}
+				}
+				// Making the new loop
+				Loop newLoop = new Loop();
+				newLoop.setHalfEdgeList(newHalfEdgesList);
+				newLoop.setFace(newFace);
 
-                // Setting the newLoop to each halfEdge
-                for(int k=0; k < newHalfEdgesList.size(); k++)
-                {
-                	HalfEdge he = newHalfEdgesList.get(k);
-                	he.setLoop(newLoop);
-                }
+				newLoop.setId("");
 
-                newLoopList.add(newLoop);
-                
-                nLoop++;
-            }// end while
-            
-            
-            // Setting the newLoopList to the newFace
-            int nf = newDataStructure.getPlanarSubdivision().getFaceList().size();
+				// Setting the newLoop to each halfEdge
+				for(int k=0; k < newHalfEdgesList.size(); k++)
+				{
+					HalfEdge he = newHalfEdgesList.get(k);
+					he.setLoop(newLoop);
+				}
+
+				newLoopList.add(newLoop);
+
+				nLoop++;
+			}// end while
+
+
+			// Setting the newLoopList to the newFace
+			int nf = newDataStructure.getPlanarSubdivision().getFaceList().size();
 			newFace.setIndex("E" + (nf+1));
-            newFace.setLoopList(newLoopList);
-            newFace.setValue("ELEMTYPE", "CLOSED");
-            
-            // Renaming the loops.
-            for(int m=0; m < newLoopList.size(); m++)
-            {
-            	Loop lp = newLoopList.get(m);
-            	lp.setId("L" + m + "-" + newFace.getId());
-            }
-            
-            // Adding each newface to the newPlanarSubdivision
-            newDataStructure.addFaceInPSList(newFace);
+			newFace.setLoopList(newLoopList);
+
+			/* Inserting a key to indicate the shape of the face.
+				   In this case the newFace represents a closed area. */
+			newFace.setValue("FACETYPE", "AREA");
+
+			// Renaming the loops.
+			for(int m=0; m < newLoopList.size(); m++)
+			{
+				Loop lp = newLoopList.get(m);
+				lp.setId("L" + m + "-" + newFace.getId());
+			}
+
+			// Adding each newface to the newPlanarSubdivision
+			newDataStructure.addFaceInPSList(newFace);
+	            
 		}
 		
 		return newDataStructure;
@@ -247,11 +267,10 @@ public class ParserGeoToMesh {
 //  ****************************************************************************	
 	
 	/** Returns a copy of the curve. */
-	private Curve copyCurve(Edge oldEd, Edge newEdge)
+	private Curve copyCurve(Curve shapeCurve, Edge newEdge)
 	{
 		Curve newCurve = null;
-        Curve shapeCurve = oldEd.getShapeCurve();
-    	
+
         IPoint3d p1 = newEdge.getVStart().getCoords();
     	IPoint3d p2 = newEdge.getVEnd().getCoords();
         
@@ -283,6 +302,31 @@ public class ParserGeoToMesh {
 		}
 
 		return newCurve;
+	}
+	
+//  ****************************************************************************
+	
+	/** Returns the edge with the same id. */
+	private Edge getEdgeWithId(String id)
+	{
+		Edge edge = new Edge();
+		for (int i = 0; i < edgesList.size(); i++) 
+		{
+		    if (id.equals( (edgesList.get(i).getId()) ))
+			{
+		    	edge = (edgesList.get(i));
+		    }
+		}
+		return edge;
+	 }
+
+//  ****************************************************************************
+	
+	/** Sets the combineElements.
+	 *  If true the edges are transformed in faces to represents the framed elements. 
+	 */
+	public void setCombineElements(String st) {
+		this.combineElements = st;
 	}
 	
 //  ****************************************************************************	

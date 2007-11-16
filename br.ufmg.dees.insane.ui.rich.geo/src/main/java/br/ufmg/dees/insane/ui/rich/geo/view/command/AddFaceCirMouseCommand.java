@@ -182,6 +182,10 @@ public class AddFaceCirMouseCommand implements Command, Cloneable {
 
 			if (opMF.isNewFace() == true)
 			{
+				/* Inserting a key to indicate the shape of the face.
+				   In this case the newFace represents a circular face. */
+				newFace.setValue("FACETYPE", "CIRCLE");
+				
 				controller.renumElements();
 				controller.compose();
 				controller.getModel().update();

@@ -1,28 +1,28 @@
 /*
- * INSANE - Interactive Structural Analysis Environment
- *
- * Copyright (C) 2003-2007
- * Universidade Federal de Minas Gerais
- * Escola de Engenharia
- * Departamento de Engenharia de Estruturas
- * 
- * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.insane.dees.ufmg.br
- * 
- * This program is free software; you can redistribute it and/or
- * modify it under the terms of the GNU General Public License
- * as published by the Free Software Foundation; either version 2
- * of the License, or any later version.
- * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- * 
- * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
- */
+* INSANE - Interactive Structural Analysis Environment
+*
+* Copyright (C) 2003-2007
+* Universidade Federal de Minas Gerais
+* Escola de Engenharia
+* Departamento de Engenharia de Estruturas
+* 
+* Author's email :    insane@dees.ufmg.br
+* Author's website :  http://www.dees.ufmg.br/insane
+* 
+* This program is free software; you can redistribute it and/or
+* modify it under the terms of the GNU General Public License
+* as published by the Free Software Foundation; either version 2
+* of the License, or any later version.
+* 
+* This program is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+* GNU General Public License for more details.
+* 
+* You should have received a copy of the GNU General Public License
+* along with this program; if not, write to the Free Software
+* Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+*/
 package br.ufmg.dees.insane.langPack;
 
 import java.util.ListResourceBundle;
@@ -36,16 +36,18 @@ import java.util.ListResourceBundle;
  * @version 11/08/2007
  */
 public class UiRichPrep extends ListResourceBundle {
-
-	/** {@inheritDoc} */
+	
+	/* (non-Javadoc)
+	 * @see java.util.ListResourceBundle#getContents()
+	 */
 	protected Object[][] getContents() {
-		return CONTENTS;
+		return contents;
 	}
-
-	static final Object[][] CONTENTS = {
-
+	
+	static final Object[][] contents = {
+		
 		// Insert key/value pairs here
-
+		
 		//Menu Help
 		{"mHelp", "Help"},
 		{"mHelpTopics", "Help Topics"},
@@ -68,12 +70,12 @@ public class UiRichPrep extends ListResourceBundle {
 		{"gNotFound", "not found."},
 		{"gIntFrameGeo", "Geometry:  "},
 		{"gIntFrameMesh", "Mesh:  "},
-
+		
 
 		//Save properties file
 		{"cmSavingFile", "Error saving file"},
-
-
+		
+		
 		//Menu File
 		{"uiMnuFile", "File"},
 		{"uiItemNew", "New"},
@@ -83,7 +85,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"uiClose", "Close"},
 		{"uiPrint", "Print..."},
 		{"uiExit", "Exit"},
-
+		
 		//Menu Modify
 		{"uiMnuModify", "Modify"},
 		{"uiParallel", "Copy in 3D..."},
@@ -102,27 +104,29 @@ public class UiRichPrep extends ListResourceBundle {
 		{"uiMakeHoleRet", "Inserir retangular hole"},
 		{"uiRemoveHole", "Remove hole"},
 		{"uiDivide", "Divide in N parts..."},
-		{"uiBreak", "Break at position..."},
-
-
-		// Menu Mesh
-		{"uiMesh", "Mesh"},
+		{"uiDivideFrame", "Divide frame element..."},
+		{"uiDivideBoundary", "Divide element boundary..."},
+		{"uiBreak", "Break at indicated position..."},
+		
+		
+	    // Menu Mesh
+	    {"uiMesh", "Mesh"},
 		{"uiMesh_SetAttributes", "Define attributes..."},
 		{"uiMesh_MkCurve", "Define curv"},
 		{"uiMesh_MkRegion2", "Region Lofting"},
 		{"uiMesh_MkRegion3", "Region Trilinear"},
 		{"uiMesh_MkRegion4", "Region Bilinear"},
-		{"uiMesh_L2ToL3OrL4", "Element L3 ou L4..."},
-
-
+		{"uiMesh_L2ToL3OrL4", "Transf. L2 at L3/L4..."},
+		
+		
 		// Menu Node
 		{"uiFem_Node", "Node"},
 		{"uiFem_NodeAtt", "Node Attributes..."},
 		{"uiFem_Restraints", "Restraints"},
 		{"uiFem_PreDisplac", "Pre-Displacements"},
 		{"uiFem_Spring", "Springs"},
-
-
+		
+		
 		// Menu Element
 		{"uiFem_Element", "Element"},
 		{"uiFem_Material", "Material..."},
@@ -134,42 +138,42 @@ public class UiRichPrep extends ListResourceBundle {
 		{"uiFem_PreStrains",  "Pre-Strains"},
 		{"uiFem_IniEquiNodeForces", "Initial Equivalent Nodal Forces"},
 		{"uiFem_ElasticConnec", "Elastic Connections"},
-
-
+		
+		
 		// Menu Load
 		{"uiFem_Load", "Loads"},
 		{"uiFem_Combin", "Loadings / Combination..."},
 		{"uiFem_NForces", "Concentrated at Node"},
 		{"uiFem_ECForces", "Concentrated at Element"},
 		{"uiFem_EDForces", "Distributed at Element"},
-
-
+		
+		
 		// Menu Break
 		{"uiMnuBreak", "Break"},
 		{"uiBreakAt", "the edge at vertex indicated."},
 		{"uiBreakRelative", "the edge at indicated position..."},
 		{"uiBreakAtLineInters", "at intersection of two edges."},
-
+		
 		//Menu Inquiry
 		{"uiMnuInquiry", "Inquiry"},
 		{"uiSelectElement", "List"},
 		{"uiDistance", "Distance"},
 		{"uiPlanarSubdivision", "Data of the Model..."},
-
+		
 		//Menu Window
 		{"uiMnuWindow", "Window"},
 		{"uiCascade", "Cascade"},
 		{"uiTile", "Tile"},
-
+		
 		// Menu Settings
 		{"uiMnuSettings", "Settings"},
 		{"uiShowAxis", "XYZ Axis..."},
 		{"uiToolBars", "ToolBars"},
 		{"uiGridSpacing", "Grid..."},
 		{"uiDrawingArea", "Drawing area..." },
-		{"uiVEF", "Vertex / Edge / Face..." },
+		{"uiVEF","Vertex / Edge / Face..." },
 		{"uiColors", "Colors..."},
-
+			
 		// Menu Draw
 		{"uiMnuDraw", "Draw"},
 		{"uiVertex", "Point"},
@@ -186,7 +190,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"uiFrame", "Frame..."},
 		{"uiGrid", "Grid..."},
 		{"uiZPlane", "Lock Z= "},
-
+				
 		// Menu Edit
 		{"uiMnuEdit", "Edit"},
 		{"uiUndo", "Undo"},
@@ -196,7 +200,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"uiPaste", "Paste"},
 		{"uiErase", "Erase"},
 		{"uiCancel", "Cancel"},
-
+		
 		// Menu Select
 		{"uiMnuSelect", "Select"},
 		{"uiSelect", "One by one"},
@@ -210,7 +214,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"uiSelectAllParElem", "All plane elements."},
 		{"uiSelectAll", "Select all"},
 		{"uiUnselectAll", "Remove Selection"},
-
+		
 		// Menu View
 		{"uiMnuView", "View"},
 		{"uiAddView", "Add a View"},
@@ -236,8 +240,8 @@ public class UiRichPrep extends ListResourceBundle {
 		{"uiRotateinZaxis", "Rotate in Z axis"},
 		{"uiTransfor", "Transformations..."},
 		{"uiAngIncr", "Angle increment"},
-
-
+		
+		
 		// ToolBars
 		{"uiFileToolBar", "File"},
 		{"uiSelectToolBar", "Selection"},
@@ -249,11 +253,11 @@ public class UiRichPrep extends ListResourceBundle {
 		{"uiSettingsToolBar", "Settings"},
 		{"uiWorkPlaneToolBar", "Work Plane"},
 		{"uiSecMatToolBar", "Sections/Materials"},
-
-//		------------------------------------------------------------------------------
-//		Buttons
-//		------------------------------------------------------------------------------			
-
+		
+//------------------------------------------------------------------------------
+//                          Buttons
+//------------------------------------------------------------------------------			
+		
 		// Buttons Ok / Cancel
 		{"btnOk", "Ok"},
 		{"btnCancel", "Cancel"},
@@ -275,12 +279,12 @@ public class UiRichPrep extends ListResourceBundle {
 		{"modMesh", "Mesh"},
 		{"modProcessor", "Processor"},
 		{"modPostProcessor", "Post-Processor"},
-
-//		------------------------------------------------------------------------------
-//		Dialogs
-//		------------------------------------------------------------------------------	
-
-		// Dialog messages
+		
+//------------------------------------------------------------------------------
+//                          Dialogs
+//------------------------------------------------------------------------------	
+		
+	    // Dialog messages
 		{"dlgAlertMsg1", "Alert Message"},
 		{"dlgAlertMsg2", "A value is not valid. Verify!"},
 		{"dlgErrorMsg", "Error Message."},
@@ -292,15 +296,15 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgSelectFace", "Select two faces to make a hole."},
 		{"dlgSelectHole", "Select the hole that will be removed."},
 		{"dlgExistFace", "Already exist a face ot hole inside this bondary."},
-
+		
 		//Bug report dialog
 		{"bug1", "For comments, feedback and bug reports, please send a mail to:"},
 		{"bug2", "INSANE Bug Report"},
-
+		
 		//AboutDialog
 		{"aboutClose", "Close"},
 		{"aboutTitle", "About INSANE"},
-
+		
 		// Dialog Model Name
 		{"dlgModelName_msg0", "New folder and new geometric model"},
 		{"dlgModelName_msg1", "Model "},
@@ -309,22 +313,22 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgModelName_msg4", "Mesh "},
 		{"dlgModelName_msg5", "Unnamed"},
 
-
+		
 		// Mirror Dialog
 		{"dlgMirror_msg1", "Mirror"},
 		{"dlgMirror_msg2", "Position the mirror at axis"},
 		{"dlgMirror_msg3", "Delete the original objects."},
 		{"dlgMirror_msg4", "Plane of the Mirror"},
 		{"dlgMirror_msg5", "Details"},
-
-
+		
+		
 		// Work Plane Dialog
 		{"dlgWorkPlane_msg1", "Drawing Plane"},
 		{"dlgWorkPlane_msg2", "Put the plane at"},
 		{"dlgWorkPlane_msg3", "Drawing at plane"},
 		{"dlgWorkPlane_msg4", "Details"},		
-
-
+		
+		
 		// Rotate Dialog
 		{"dlgRotate_msg1", "Rotation"},
 		{"dlgRotate_msg2", "Rotation angle:"},
@@ -333,15 +337,15 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgRotate_msg5", "Axis position"},
 		{"dlgRotate_msg6", "Details"},
 		{"dlgRotate_msg7", "degrees"},
-
-
+		
+		
 		// Scale Dialog
 		{"dlgScale_msg1", "Escale"},
 		{"dlgScale_msg2", "Scale factor"},
 		{"dlgScale_msg3", "Base point"},
 		{"dlgScale_msg4", "Uniform Scale"},
-
-
+	
+		
 		// ModelSelection Dialog
 		{"dlgMdlSelect_msg1", "Models and Views"},
 		{"dlgMdlSelect_msg2", "The current model is  "},
@@ -370,8 +374,8 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgMdlSelect_btn5", "Close All"},
 		{"dlgMdlSelect_btn6", "Close Model"},
 		{"dlgMdlSelect_btn7", "New Modelo..."},
-
-
+		
+		
 		// FrameGenerator Dialog
 		{"dlgFrameGen_msg1", "Frame Generator"},
 		{"dlgFrameGen_msg2", "Number of Columns"},
@@ -385,8 +389,8 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgFrameGen_msg10", "Plane Frame"},
 		{"dlgFrameGen_msg11", "Space Frame"},
 		{"dlgFrameGen_msg12", "Example"},
-
-
+		
+		
 		// GridGenerator Dialog
 		{"dlgGridGen_msg1", "Draw a Grid"},
 		{"dlgGridGen_msg2", "divide at"},
@@ -397,8 +401,8 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgGridGen_msg7", "Start At"},
 		{"dlgGridGen_msg8", "parts.  Esp X ="},
 		{"dlgGridGen_msg9", "parts.  Esp Z ="},
-
-
+		
+		
 		// LimitsSetting Dialog
 		{"dlgLimDialog_msg0", "Drawing Area"},
 		{"dlgLimDialog_msg1", "Limits of the drawing"},
@@ -409,16 +413,16 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgLimDialog_msg6", "Colors"},
 		{"dlgLimDialog_msg7", "Grid"},
 		{"dlgLimDialog_msg8", "Background"},
-
-
+		
+		
 		// Grid Dialog
 		{"dlgGrid_msg1", "Grid"},
 		{"dlgGrid_msg2", "Grid dimension"},
 		{"dlgGrid_msg3", "Color"},
 		{"dlgGrid_msg4", "Width"},
 		{"dlgGrid_msg5", "Height"},
-
-
+		
+		
 		// Axis Dialog
 		{"dlgAxis_msg1", "Axis XYZ"},
 		{"dlgAxis_msg2", "Visible"},
@@ -426,7 +430,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgAxis_msg4", "At model's baricenter"},
 		{"dlgAxis_msg5", "Size"},
 		{"dlgAxis_msg6", "Features"},
-
+		
 		// Colors Dialog
 		{"dlgColors_msg1",  "Colors Settings"},
 		{"dlgColors_msg2",  "Colors"},
@@ -438,9 +442,9 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgColors_msg8",  " Id Faces"},
 		{"dlgColors_msg9",  " Drawing Area"},
 		{"dlgColors_msg10", " Grid"},
-
-
-
+		
+		
+		
 		// BreakAt Dialog
 		{"dlgBreakAt_msg0", "Break at edge "},
 		{"dlgBreakAt_msg1", "Insert"},
@@ -471,8 +475,8 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgOffSet_msg6", " ]  /  Distance [ " },
 		{"dlgOffSet_msg7", "vertex overlap edges."},
 		{"dlgOffSet_msg8", "Axis"},
-
-
+		
+		
 		// Divide Dialog
 		{"dlgDivide_msg1", "Divide"},
 		{"dlgDivide_msg2", "Segments"},
@@ -481,8 +485,8 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgDivide_msg5", "Only insert vertex"},
 		{"dlgDivide_msg6", "Break at intersections"},
 		{"dlgDivide_msg7", "The value is not an integer."},
-
-
+		
+		
 		// DivideInL3OrL4 Dialog
 		{"dlgL3OrL4_msg1", "Tranform L2"},
 		{"dlgL3OrL4_msg2", "New element"},
@@ -490,20 +494,20 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgL3OrL4_msg4", "with 4 nodes"},
 		{"dlgL3OrL4_msg5", "The selected element isn't a L2!"},
 
-
+		
 		// Draw Circle Dialog
 		{"dlgCircle_msg1", "Circle"},
 		{"dlgCircle_msg2", "Radius ="},
 		{"dlgCircle_msg3", "Dimension"},
-
-
+		
+		
 		// Draw Rectangle Dialog
 		{"dlgRectangle_msg1", "Rectangle"},
 		{"dlgRectangle_msg2", "Dimension"},
 		{"dlgRectangle_msg3", "Width"},
 		{"dlgRectangle_msg4", "   Height"},
-
-
+		
+		
 		// Analisys Model Dialog
 		{"dlgAnalysis_msg0", "Global Analysis Mode"},
 		{"dlgAnalysis_msg1", "Beam"},
@@ -512,8 +516,8 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgAnalysis_msg4", "Grid"},
 		{"dlgAnalysis_msg5", "Space Frame"},
 		{"dlgAnalysis_msg6", "Space Truss"},
-
-
+		
+		
 		// Vertex, Edge, Face Dialog
 		{"dlgVEF_msg0", "Element Settings"},
 		{"dlgVEF_msg1", "Vertex / Nodes"},
@@ -533,7 +537,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgVEF_msg15", "Color of the Edes / Frames"},
 		{"dlgVEF_msg16", "Color of the Faces / Elements"},
 		{"dlgVEF_msg17", "Any font size is not valid. Verify."},
-
+		
 		// Node Attributes Dialog
 		{"dlgNodeAttr_msg0", "Node Attributes"},
 		{"dlgNodeAttr_msg1", "Restraints"},
@@ -542,8 +546,8 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgNodeAttr_msg4", "Pre Displacements"},
 		{"dlgNodeAttr_msg5", "Mass"},
 		{"dlgNodeAttr_msg6", "Constraints"},
-
-
+		
+		
 		// Cross Section Dialog
 		{"dlgCrossSec_msg0", "Cross Section"},
 		{"dlgCrossSec_msg1", "Section List"},
@@ -571,7 +575,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgCrossSec_msg23", "Dimensions"},
 		{"dlgCrossSec_msg24", "Circular"},
 		{"dlgCrossSec_msg25", "Shape I"},
-
+		
 
 		// Section Generic Dialog
 		{"dlgSecGeneric_msg1", "Section Area"},
@@ -581,17 +585,17 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgSecGeneric_msg5", "Height of section"},
 		{"dlgSecGeneric_msg6", "Form factor related to Y"},
 		{"dlgSecGeneric_msg7", "Form factor related to Z"},
-
-
+		
+		
 		// Section Thickness Dialog
 		{"dlgSecThickness_msg1", "Thickness"},
-
+		
 		// Section Layers Dialog
 		{"dlgSecLayers_msg1", "L"},
 		{"dlgSecLayers_msg2", "Layers"},
 		{"dlgSecLayers_msg3", "Choose..."},
-
-
+		
+		
 		// Material Dialog
 		{"dlgMaterial_msg0", "Material"},
 		{"dlgMaterial_msg1", "Material Media"},
@@ -607,8 +611,8 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgMaterial_msg11", "This field needs a real number."},
 		{"dlgMaterial_msg12", "Not defined yet."},
 		{"dlgMaterial_msg13", "The materials wasn't defined yet!"},
-
-
+		
+		
 		// Loading Dialog
 		{"dlgLoading_msg0", "Loading and Combination"},
 		{"dlgLoading_msg1", "Name/Description"},
@@ -617,15 +621,15 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgLoading_msg4", "Remove loading:  "},
 		{"dlgLoading_msg5", "<< None >>"},
 		{"dlgLoading_msg6", "Self weight"},
-		{"dlgLoading_msg7", "Permanent"},
-		{"dlgLoading_msg8", "Overload"},
-		{"dlgLoading_msg9", "Wind"},
-		{"dlgLoading_msg10", "Dynamic"},
-		{"dlgLoading_msg11", "Earthquake"},
-		{"dlgLoading_msg12", "Snow"},
-		{"dlgLoading_msg13", "Other"},
-		{"dlgLoading_msg14", "Combination"},
-		{"dlgLoading_msg15", "New combination"},
+  		{"dlgLoading_msg7", "Permanent"},
+  		{"dlgLoading_msg8", "Overload"},
+  		{"dlgLoading_msg9", "Wind"},
+  		{"dlgLoading_msg10", "Dynamic"},
+  		{"dlgLoading_msg11", "Earthquake"},
+  		{"dlgLoading_msg12", "Snow"},
+  		{"dlgLoading_msg13", "Other"},
+  		{"dlgLoading_msg14", "Combination"},
+  		{"dlgLoading_msg15", "New combination"},
 		{"dlgLoading_msg16", "Name"},
 		{"dlgLoading_msg17", "Comb "},
 		{"dlgLoading_msg18", "Already exist a combination with this name."},
@@ -650,22 +654,22 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgLoading_msg37", "Choose a name!"},
 		{"dlgLoading_msg38", "Change selected case..."},
 		{"dlgLoading_msg39", "The loadings wasn't defined yet."},
-
-
+		
+		
 		// Nodal Loads Dialog
 		{"dlgNodalLoads_msg0", "Loadings at node."},
 		{"dlgNodalLoads_msg1", "Loading"},
 		{"dlgNodalLoads_msg3", "Remove loads of all loadings?"},
-
-
+		
+		
 		// Element Point Loads Dialog
 		{"dlgElPtLoads_msg0", "Point loads at element"},
 		{"dlgElPtLoads_msg1", "Loadings."},
 		{"dlgElPtLoads_msg2", "Point loads to the selected loading"},
 		{"dlgElPtLoads_msg3", "Example"},
 		{"dlgElPtLoads_msg4", "Select one load at table."},
-
-
+		
+		
 		// ReferencePoint Dialog
 		{"dlgRefPoint_msg1", "Application point"},
 		{"dlgRefPoint_msg2", "Information"},
@@ -680,7 +684,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgRefPoint_msg11", "End node"},
 		{"dlgRefPoint_msg12", "Relative distance > edge's lenght."},
 		{"dlgRefPoint_msg13", "The value in not valid. Verify."},
-
+		
 
 		// Bean Generator Dialog
 		{"dlgBeanGenerator_msg0", "Continuous Bean Generator."},
@@ -691,11 +695,11 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgBeanGenerator_msg5", "Length"},
 		{"dlgBeanGenerator_msg6", "The beam's geometry has been generated."},
 
-
-//		------------------------------------------------------------------------------
-//		Commands
-//		------------------------------------------------------------------------------	
-
+		
+//------------------------------------------------------------------------------
+//                          Commands
+//------------------------------------------------------------------------------	
+		
 		// Command Draw Line / Polyline
 		{"cmdLine_msg0", "Drawing PolyEdges..."},
 		{"cmdLine_msg1", "Drawing Edges..."},
@@ -709,68 +713,68 @@ public class UiRichPrep extends ListResourceBundle {
 		{"cmdLine_msg9", "Already exist a edge between this vertex!"},
 		{"cmdLine_msg10", "Total of the existent edges: "},
 		{"cmdLine_msg11", "Already exist a curve with this vertex and control points!"},
-
-
+		
+		
 		// Command Draw Circle
 		{"cmdCircle_msg1", "Draw Circle: Specify the center of the circle  or [ right button to end ]."},
 		{"cmdCircle_msg2", "Draw Circle: Specify the radius."},
 		{"cmdCircle_msg3", "Draw Circle: Already exist a circle in this position."},
 		{"cmdCircle_msg4", "Draw Circle: The points for center and radius must be diferent."},
-
-
+		
+		
 		// Command Draw Arc
 		{"cmdArc_msg1", "Draw Arc: Specify the center point or [ right button to end ]."},
 		{"cmdArc_msg2", "Draw Arc: Specify the start point..."},
 		{"cmdArc_msg3", "Draw Arc: Specify the end point (counter-clockwise)."},
 		{"cmdArc_msg4", "Draw Arc: Already exist an arc in this position."},
 		{"cmdArc_msg5", "Draw Arc: The points to center, start and end must be diferent."},
-
-
+		
+		
 		// Command Draw QuadraticCurve
 		{"cmdQuadCurve_msg1", "Draw Quadratic Curve: Specify the start point or [ right button to end ]."},
 		{"cmdQuadCurve_msg2", "Draw Quadratic Curve: Specify the control point..."},
 		{"cmdQuadCurve_msg3", "Draw Quadratic Curve: Specify the end point."},
 		{"cmdQuadCurve_msg4", "Draw Quadratic Curve: The initial and final points must be diferent."},
-
-
+		
+		
 		// Command Draw CubicCurve
 		{"cmdCubicCurve_msg1", "Draw Cubic Curve: Specify the start point or [ right button to end ]."},
 		{"cmdCubicCurve_msg2", "Draw Cubic Curve: Specify the first control point..."},
 		{"cmdCubicCurve_msg3", "Draw Cubic Curve: Specify the second control point..."},
 		{"cmdCubicCurve_msg4", "Draw Cubic Curve: Specify the end point."},
 		{"cmdCubicCurve_msg5", "Draw Cubic Curve: The initial and final points must be diferent."},
-
-
+		
+		
 		// Command Draw Point
 		{"cmdPoint_msg1", "Draw Vertex: one vertex was added at:  "},
 		{"cmdPoint_msg2", "Draw Vertex: This vertex already exist in the model."},
 		{"cmdPoint_msg3", "Draw Vertex: Already exist a vertex in this position."},
 		{"cmdPoint_msg4", "Draw Vertex: Insert a vertex at... "},
-
-
+		
+		
 		//Command Cancel
 		{"cmdCancel_msg1", "Command:"},
 		{"cmdAddPtCancel_msg2",  "  [ left button = Add Point  /  right button = Cancel ]."},
-
-
+		
+		
 		//Command Draw Rectangle
 		{"cmdRectangle_msg1", "Rectangle: First Corner..."},
 		{"cmdRectangle_msg2", "Rectangle: Other Corner (Right Button to Cancel)."},
 		{"cmdRectangle_msg3", "Already exist a edge at this position."},
-
-
+		
+		
 		//Command Draw Face
 		{"cmdFace_msg1", "Face: First Corner..."},
 		{"cmdFace_msg2", "Face: Other Corner (Right Button to Cancel)."},
 		{"cmdFace_msg3", "The selected edges doesn't form a closed polygon."},
 		{"cmdFace_msg4", "Select the edges in a sequence clockwise or counter-clockwise."},
 		{"cmdFace_msg5", "Select at least 3 edges."},
-
-
+		
+		
 		// Command Snap
 		{"cmdSnap_msg1", "The Snap was activated again."},
-
-
+		
+		
 		// Command Select
 		{"cmdSelect_msg0", "[ Right Button = selection by window. ]"},
 		{"cmdSelect_msg1", "[ Right Button = single selection ]"},
@@ -798,21 +802,22 @@ public class UiRichPrep extends ListResourceBundle {
 		{"cmdSelect_msg23", "Select only Node"},
 		{"cmdSelect_msg24", "Select only Frame Element"},
 		{"cmdSelect_msg25", "Select only Plane Element"},
-
-
+		{"cmdSelect_msg26", "Select only the element's boundary"},
+		
+		
 		// Command New
 		{"cmdNew_msg1", "A model  [ "},
 		{"cmdNew_msg2", " ]  was created."},
 		{"cmdNew_msg3", "Command  'New Model'  canceled."},
-
-
+		
+		
 		// Command Distance
 		{"cmdDistance_msg1", "Distance >> Especify the first point:  "},
 		{"cmdDistance_msg2", "Distance >> Especify the second point:  "},
 		{"cmdDistance_msg3", "The point must be diferent..."},
 		{"cmdDistance_msg4", "Distance = "},
 		{"cmdDistance_msg5", "Point:  "},
-
+		
 		// Command Inquiry
 		{"cmdInquiry_msg1", "v"},
 		{"cmdInquiry_msg2", "Edge "},
@@ -829,151 +834,159 @@ public class UiRichPrep extends ListResourceBundle {
 		{"cmdInquiry_msg13", "Arc: "},
 		{"cmdInquiry_msg14", "Line: "},
 		{"cmdInquiry_msg15", "  center: "},
-
-
+		
+		
 		// Command Redraw
 		{"cmdRedraw_msg1", "Command: Redraw."},
-
-
+		
+		
 		// Command MakeHole
 		{"cmdMakeHole_msg0", "Instruction:" + "\n1- Select a face where the hole will be created." 
-			+ "\n2- Select the edges that defines the bounds of the hole." 
-			+ "\n3- After selection, use the right button to finish."},
-			{"cmdMakeHole_msg1", "Select a face where the hole will be created..."},
-			{"cmdMakeHole_msg2", "Select the edges that forms the bounds of the hole..."},
-			{"cmdMakeHole_msg3", "The hole was maked."},
-			{"cmdMakeHole_msg4", "The selection don't define a closed polygon. Select edges at sequence clockwise or counterclockwise)."},
-			{"cmdMakeHole_msg5", "Select at least 2 objects."},
-			{"cmdMakeHole_msg6", "The selected object is not a face."},
-			{"cmdMakeHole_msg7", "The hole was removed."},
-			{"cmdMakeHole_msg8", "Draw the circular hole."},
-			{"cmdMakeHole_msg9", "Instruction:" + "\n1- Select a face where the hole will be created." 
-				+ "\n2- Specify the center and radius of the circle."},
-				{"cmdMakeHole_msg10", "Instruction:" + "\n1- Select a face where the hole will be created." 
-					+ "\n2- Specify the rectangle."},
-					{"cmdMakeHole_msg11", "Rectangular Hole: specify the first corner or [ right button to exit]."},
-					{"cmdMakeHole_msg12", "Rectangular Hole: specify the other corner."},
-					{"cmdMakeHole_msg13", "Circular Hole: specify the center or [ right button to end ]."},
-					{"cmdMakeHole_msg14", "Circular Hole: specify the radius."},
+            + "\n2- Select the edges that defines the bounds of the hole." 
+            + "\n3- After selection, use the right button to finish."},
+		{"cmdMakeHole_msg1", "Select a face where the hole will be created..."},
+		{"cmdMakeHole_msg2", "Select the edges that forms the bounds of the hole..."},
+		{"cmdMakeHole_msg3", "The hole was maked."},
+		{"cmdMakeHole_msg4", "The selection don't define a closed polygon. Select edges at sequence clockwise or counterclockwise)."},
+		{"cmdMakeHole_msg5", "Select at least 2 objects."},
+		{"cmdMakeHole_msg6", "The selected object is not a face."},
+		{"cmdMakeHole_msg7", "The hole was removed."},
+		{"cmdMakeHole_msg8", "Draw the circular hole."},
+		{"cmdMakeHole_msg9", "Instruction:" + "\n1- Select a face where the hole will be created." 
+            + "\n2- Specify the center and radius of the circle."},
+    	{"cmdMakeHole_msg10", "Instruction:" + "\n1- Select a face where the hole will be created." 
+                + "\n2- Specify the rectangle."},
+        {"cmdMakeHole_msg11", "Rectangular Hole: specify the first corner or [ right button to exit]."},
+        {"cmdMakeHole_msg12", "Rectangular Hole: specify the other corner."},
+		{"cmdMakeHole_msg13", "Circular Hole: specify the center or [ right button to end ]."},
+		{"cmdMakeHole_msg14", "Circular Hole: specify the radius."},
+		
+		
+		// Command RemoveHole
+		{"cmdRemoveHole_msg0", "Give a click inside the hole or [ right button to exit]."},
+		{"cmdRemoveHole_msg1", "The hole was removed."},
+		{"cmdRemoveHole_msg2", "The indicated region don't represents a hole."},
+		
+		
+		// Draw Frame
+		{"cmdDrawFrame_msg1", "Frame drawed: Columns= " },
+		{"cmdDrawFrame_msg2", "  Levels= "},
+		{"cmdDrawFrame_msg3", "  Z Planes = "},
+		{"cmdDrawFrame_msg4", "  Width= "},
+		{"cmdDrawFrame_msg5", "  Height= "},
+		{"cmdDrawFrame_msg6", "  Deep= "},
+		{"cmdDrawFrame_msg7", "Edges are overlaping (at all: "},
+		{"cmdDrawFrame_msg8", " ) and won't be generated."},
+		
+		
+	    // Command Draw Grid
+		{"cmdDrawGrid_msg1", "Grid drawed: Lx = " },
+		{"cmdDrawGrid_msg2", "  Lz = " },
+		{"cmdDrawGrid_msg3", "  eX = " },
+		{"cmdDrawGrid_msg4", "  eZ = " },
+		
+		
+		// Command Open
+		{"cmdOpen_msg1", "File opened:  "},
+		{"cmdOpen_msg2", "The file"},
+		{"cmdOpen_msg3", "already is open."},
+		{"cmdOpen_msg4", "The file cant't be opened."},
+		{"cmdOpen_msg5", "dont't exist."},
+		
+		// Command Close
+		{"cmdClose_msg1", "The model "},
 
-
-					// Command RemoveHole
-					{"cmdRemoveHole_msg0", "Give a click inside the hole or [ right button to exit]."},
-					{"cmdRemoveHole_msg1", "The hole was removed."},
-					{"cmdRemoveHole_msg2", "The indicated region don't represents a hole."},
-
-
-					// Draw Frame
-					{"cmdDrawFrame_msg1", "Frame drawed: Columns= " },
-					{"cmdDrawFrame_msg2", "  Levels= "},
-					{"cmdDrawFrame_msg3", "  Z Planes = "},
-					{"cmdDrawFrame_msg4", "  Width= "},
-					{"cmdDrawFrame_msg5", "  Height= "},
-					{"cmdDrawFrame_msg6", "  Deep= "},
-					{"cmdDrawFrame_msg7", "Edges are overlaping (at all: "},
-					{"cmdDrawFrame_msg8", " ) and won't be generated."},
-
-
-					// Command Draw Grid
-					{"cmdDrawGrid_msg1", "Grid drawed: Lx = " },
-					{"cmdDrawGrid_msg2", "  Lz = " },
-					{"cmdDrawGrid_msg3", "  eX = " },
-					{"cmdDrawGrid_msg4", "  eZ = " },
-
-
-					// Command Open
-					{"cmdOpen_msg1", "File opened:  "},
-					{"cmdOpen_msg2", "The file"},
-					{"cmdOpen_msg3", "already is open."},
-					{"cmdOpen_msg4", "The file cant't be opened."},
-					{"cmdOpen_msg5", "dont't exist."},
-
-					// Command Close
-					{"cmdClose_msg1", "The model "},
-
-					// Command Pan
-					{"cmdPan_msg1", "Pan: click and move [ right button to cancel ]."},
-
-
-					// Command Stretch
-					{"cmdStretch_msg0", "Stretch / Move:  Select one edge [ right button to cancel ]."},
-					{"cmdStretch_msg1", "Stretch / Move:  Specify a base point (at edge or a vertex or another point)..."},
-					{"cmdStretch_msg2", "Stretch / Move:  Move and specify the destination point."},
-
-					// Command CopyObj
-					{"cmdCopyObj_msg0", "Copy:  Specify a base point [ right button to cancel ]."},
-					{"cmdCopyObj_msg1", "Copy:  Move and specify the destination point [ right button to cancel ]."},
-
-
-					// Command MoveObj
-					{"cmdMoveObj_msg0", "Move:  Specify a base point [ right button to cancel ]."},
-					{"cmdMoveObj_msg0", "Move:  Move and specify the destination point [ right button to cancel ]."},
-
-
-					// Command SetWorkPlane
-					{"cmdSetWorkPlane_msg1", "Plane"},
-
-					// Command Break
-					{"cmdBreak_msg0", "Select two edes that intersection themselves."},
-					{"cmdBreak_msg1", "The selected edges are parallel."},
-					{"cmdBreak_msg2", "The selected edges are coincident."},
-					{"cmdBreak_msg3", "The intersection of this edges is at point: "},
-					{"cmdBreak_msg4", "It's not possible to break curve edges."},
-					{"cmdBreak_msg5", "The break at intersection is only valid to edges without curve."},
-					{"cmdBreak_msg6", "The selected element is not a L2."},
-
-
-					// Command Move Vertex / Edge
-					{"cmdMove_msg1", "the vertex "},
-					{"cmdMove_msg2", "can't be moved. Already exist another with the same coordinates."},
-					{"cmdMove_msg3", "Comando Mover desfeito."},
-					{"cmdMove_msg4", "Displacements used >>"},
-					{"cmdMove_msg5", "Move Vertex"},
-					{"cmdMove_msg6", "Move Edges"},
-
-
-					// Command TransformToFemModel
-					{"cmdTransfTo_msg1", "The mesh has been trasformed into a Finite Elements Model."},
-					{"cmdTransfTo_msg2", "Now define attibutes to the elements."},
-					{"cmdTransfTo_msg3", "The Finite Elements Model has been removed."},
-					{"cmdTransfTo_msg4", "Now the mesh can be edited again."},
-					{"cmdTransfTo_msg5", "Use the command [ Mesh >> Transform to FEM... ]."},
-
-					// Command SetAttributesToMesh
-					{"cmdSetAttributesTo_msg1", "The mesh is prepared to receive attributes."},
-					{"cmdSetAttributesTo_msg2", "The attributes definition has been canceled."},
-					{"cmdSetAttributesTo_msg3", "Now the mesh can be edited again."},
-					{"cmdSetAttributesTo_msg4", "Use the command [ Mesh >> Define attributes... ]."},
-
-
-					// Command Divide
-					{"cmdDivide_msg1", "The edge was divided into [ "},
-					{"cmdDivide_msg2", " ] parts."},
-					{"cmdDivide_msg3", " new vertex was inserted on the edge."},
-
-					// Command Show/Hide
-					{"cmdShow_msg1", "All elements are visible now."},
-					{"cmdShow_msg2", "Any elements has been setted to invisible."},
-					{"cmdShow_msg3", "Any elements has been setted to visible."},
-
-//					------------------------------------------------------------------------------
-//					Commands to FEM Model
-//					------------------------------------------------------------------------------
-
-					// NodalAttributes
-					{"cmdNodalAttributes_msg1", "Setting attributes to nodes..."},
-					{"cmdNodalAttributes_msg2", "Some restraints has been apllied."},
-					{"cmdNodalAttributes_msg3", "Some springs has been defined."},
-					{"cmdNodalAttributes_msg4", "Load apllied."},
-					{"cmdNodalAttributes_msg5", "Some displacements has been defined."},
-
-					// ElementAttributes
-					{"cmdElemAttributes_msg1", "Definindo atributos para os elementos..."},
-					{"cmdElemAttributes_msg2", "Carregamento aplicado."},
-
-
-//					------------------------------------------------------------------------------		
-					// END OF LOCALIZED KEY/VALUE PAIRS
+		// Command Pan
+		{"cmdPan_msg1", "Pan: click and move [ right button to cancel ]."},
+		
+		
+		// Command Stretch
+		{"cmdStretch_msg0", "Stretch / Move:  Select one edge [ right button to cancel ]."},
+		{"cmdStretch_msg1", "Stretch / Move:  Specify a base point (at edge or a vertex or another point)..."},
+		{"cmdStretch_msg2", "Stretch / Move:  Move and specify the destination point."},
+		
+		// Command CopyObj
+		{"cmdCopyObj_msg0", "Copy:  Specify a base point [ right button to cancel ]."},
+		{"cmdCopyObj_msg1", "Copy:  Move and specify the destination point [ right button to cancel ]."},
+		
+		
+		// Command MoveObj
+		{"cmdMoveObj_msg0", "Move:  Specify a base point [ right button to cancel ]."},
+		{"cmdMoveObj_msg0", "Move:  Move and specify the destination point [ right button to cancel ]."},
+		
+		
+		// Command SetWorkPlane
+		{"cmdSetWorkPlane_msg1", "Plane"},
+		
+		// Command Break
+		{"cmdBreak_msg0", "Select two edes that intersection themselves."},
+		{"cmdBreak_msg1", "The selected edges are parallel."},
+		{"cmdBreak_msg2", "The selected edges are coincident."},
+		{"cmdBreak_msg3", "The intersection of this edges is at point: "},
+		{"cmdBreak_msg4", "It's not possible to break curve edges."},
+		{"cmdBreak_msg5", "The break at intersection is only valid to edges without curve."},
+		{"cmdBreak_msg6", "The selected element is not a L2."},
+		
+		
+		// Command Move Vertex / Edge
+		{"cmdMove_msg1", "the vertex "},
+		{"cmdMove_msg2", "can't be moved. Already exist another with the same coordinates."},
+		{"cmdMove_msg3", "Comando Mover desfeito."},
+		{"cmdMove_msg4", "Displacements used >>"},
+		{"cmdMove_msg5", "Move Vertex"},
+		{"cmdMove_msg6", "Move Edges"},
+		
+		
+		// Command TransformToFemModel
+		{"cmdTransfTo_msg1", "The mesh has been trasformed into a Finite Elements Model."},
+		{"cmdTransfTo_msg2", "Now define attibutes to the elements."},
+		{"cmdTransfTo_msg3", "The Finite Elements Model has been removed."},
+		{"cmdTransfTo_msg4", "Now the mesh can be edited again."},
+		{"cmdTransfTo_msg5", "Use the command [ Mesh >> Transform to FEM... ]."},
+		
+		// Command SetAttributesToMesh
+		{"cmdSetAttributesTo_msg1", "The mesh is prepared to receive attributes."},
+		{"cmdSetAttributesTo_msg2", "The attributes definition has been canceled."},
+		{"cmdSetAttributesTo_msg3", "Now the mesh can be edited again."},
+		{"cmdSetAttributesTo_msg4", "Use the command [ Mesh >> Define attributes... ]."},
+		
+		
+		// Command Divide
+		{"cmdDivide_msg1", "The edge was divided into [ "},
+		{"cmdDivide_msg2", " ] parts."},
+		{"cmdDivide_msg3", " new vertex was inserted on the edge."},
+		
+		// Command Show/Hide
+		{"cmdShow_msg1", "All elements are visible now."},
+		{"cmdShow_msg2", "Any elements has been setted to invisible."},
+		{"cmdShow_msg3", "Any elements has been setted to visible."},
+		
+		
+		// ParserGeoToMesh
+		{"cmdParserGM_msg0", "Parser: GeoToMesh"},
+		{"cmdParserGM_msg1", "Edges = "},
+		{"cmdParserGM_msg2", "Regions = "},
+		{"cmdParserGM_msg3", "Combine elements (frame + plane) ?"},
+		{"cmdParserGM_msg4", "The geometric model has:"},
+		
+//------------------------------------------------------------------------------
+//                  Commands to FEM Model
+//------------------------------------------------------------------------------
+		
+		// NodalAttributes
+		{"cmdNodalAttributes_msg1", "Setting attributes to nodes..."},
+		{"cmdNodalAttributes_msg2", "Some restraints has been apllied."},
+		{"cmdNodalAttributes_msg3", "Some springs has been defined."},
+		{"cmdNodalAttributes_msg4", "Load apllied."},
+		{"cmdNodalAttributes_msg5", "Some displacements has been defined."},
+		
+		// ElementAttributes
+		{"cmdElemAttributes_msg1", "Definindo atributos para os elementos..."},
+		{"cmdElemAttributes_msg2", "Carregamento aplicado."},
+		
+		
+//------------------------------------------------------------------------------		
+		// END OF LOCALIZED KEY/VALUE PAIRS
 	};
-
+	
 }

@@ -54,6 +54,7 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.command.CloseCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ColorsSettingsCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.DivideElemL2Command;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.DivideFaceBoundaryCommand;
+import br.ufmg.dees.insane.ui.rich.mesh.view.command.DivideFramedCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ElementPointLoadsCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ExitCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.HideSelectedCommand;
@@ -163,7 +164,8 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	
 	// Mesh Command
 	private Command cmdBreakRelative = new BreakRelativeCommand(this);
-	private Command cmdDivideFaceBondary = new DivideFaceBoundaryCommand(this);
+	private Command cmdDivideOpenFace = new DivideFramedCommand(this);
+	private Command cmdDivideFaceBoundary = new DivideFaceBoundaryCommand(this);
 	private Command cmdL2ToL3OrL4 = new DivideElemL2Command(this);
 	
 	
@@ -283,8 +285,9 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	// Menu Mesh
     private static JMenu menuMesh = new JMenu();
     private static CmdMenu itemBreak = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Break16.gif")));
-    private static CmdMenu itemDivide = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Divide16.gif")));
-    private static CmdMenu itemL2ToL3OrL4 = new CmdMenu();    
+    private static CmdMenu itemDivideFramed = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Divide16.gif")));
+    private static CmdMenu itemDivideBoundary = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/DivideFace16.gif")));
+    private static CmdMenu itemL2ToL3OrL4 = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ElemL3L4.gif")));    
     private static CmdMenu itemSetAttributes = new CmdMenu();
     private static CmdMenu itemMkCurve = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/AddCurve16.gif")));
 	private static CmdMenu itemMkRegion2 = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Lofting16.gif")));
@@ -386,7 +389,8 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
     // ToolBar Mesh
     private static JToolBar meshToolBar = new JToolBar(); 
     private static CmdButton btnBreak = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Break16.gif")));
-    private static CmdButton btnDivide = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Divide16.gif")));
+    private static CmdButton btnDivideFramed = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Divide16.gif")));
+    private static CmdButton btnDivideBoundary = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/DivideFace16.gif")));
     private static CmdButton btnL3L4 = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ElemL3L4.gif")));
 	private static CmdButton btnMkCurve = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/AddCurve16.gif")));
 	private static CmdButton btnMkRegion2 = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Lofting16.gif")));
@@ -565,6 +569,20 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 			menus.add(getMenuSettings());
 			menus.add(getMenuMesh());
 			menus.add(getMenuWindow());
+	  		if (this.getModel().getCombinedElemType().equalsIgnoreCase("PLANE"))
+	  		{
+	  			itemDivideFramed.setEnabled(false);
+	  			itemBreak.setEnabled(false);
+	  			itemL2ToL3OrL4.setEnabled(false);
+	  			itemDivideBoundary.setEnabled(true);
+	  		}
+	  		else
+	  		{
+	  			itemDivideFramed.setEnabled(true);	
+	  			itemBreak.setEnabled(true);
+	  			itemL2ToL3OrL4.setEnabled(true);
+	  			itemDivideBoundary.setEnabled(false);
+	  		}
 		}
 		else
 		{
@@ -596,6 +614,20 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 			tbs.add(getToolBarFile());
 			tbs.add(getToolBarSettings());
 			tbs.add(getToolBarMesh());
+	  		if (this.getModel().getCombinedElemType().equalsIgnoreCase("PLANE"))
+	  		{
+	  			btnDivideFramed.setEnabled(false);
+	  			btnBreak.setEnabled(false);
+	  			btnL3L4.setEnabled(false);
+	  			btnDivideBoundary.setEnabled(true);
+	  		}
+	  		else
+	  		{
+	  			btnDivideFramed.setEnabled(true);
+	  			btnBreak.setEnabled(true);
+	  			btnL3L4.setEnabled(true);
+	  			btnDivideBoundary.setEnabled(false);
+	  		}
 		}
 		else
 		{
@@ -727,11 +759,13 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 		// Menu Mesh
 		menuMesh.setText(bundle.getString("uiMesh"));
 		
-		itemDivide.setText(bundle.getString("uiDivide"));
+		itemDivideFramed.setText(bundle.getString("uiDivideFrame"));
+		itemDivideBoundary.setText(bundle.getString("uiDivideBoundary"));
 		itemL2ToL3OrL4.setText(bundle.getString("uiMesh_L2ToL3OrL4"));
 		itemBreak.setText(bundle.getString("uiBreak"));
 		
-		btnDivide.setToolTipText(bundle.getString("uiDivide"));
+		btnDivideFramed.setToolTipText(bundle.getString("uiDivideFrame"));
+		btnDivideBoundary.setToolTipText(bundle.getString("uiDivideBoundary"));
 		btnL3L4.setToolTipText(bundle.getString("uiMesh_L2ToL3OrL4"));
 		btnBreak.setToolTipText(bundle.getString("uiBreak"));
 		
@@ -1252,20 +1286,24 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
     	menuMesh.add(itemBreak);
 	     	itemBreak.removeListeners();
 	     	itemBreak.setCommand(cmdBreakRelative);
-	     	itemBreak.addActionListener(this);   
-		 
-		menuMesh.add(itemDivide);
-    		itemDivide.removeListeners();
-    		itemDivide.setCommand(cmdDivideFaceBondary);
-    		itemDivide.addActionListener(this);
-    		
-       menuMesh.addSeparator();    		
-    		
-    	menuMesh.add(itemL2ToL3OrL4);
+	     	itemBreak.addActionListener(this);  
+	     	
+	    menuMesh.add(itemL2ToL3OrL4);
     		itemL2ToL3OrL4.removeListeners();
     		itemL2ToL3OrL4.setCommand(cmdL2ToL3OrL4);
-    		itemL2ToL3OrL4.addActionListener(this);    		
-    			
+    		itemL2ToL3OrL4.addActionListener(this); 	     	
+		 
+		menuMesh.add(itemDivideFramed);
+    		itemDivideFramed.removeListeners();
+    		itemDivideFramed.setCommand(cmdDivideOpenFace);
+    		itemDivideFramed.addActionListener(this);
+    	
+    		
+    	menuMesh.add(itemDivideBoundary);
+    		itemDivideBoundary.removeListeners();
+    		itemDivideBoundary.setCommand(cmdDivideFaceBoundary);
+    		itemDivideBoundary.addActionListener(this);    		
+    		  			
     	menuMesh.addSeparator();  
     	
     	menuMesh.add(itemMkCurve);
@@ -1480,18 +1518,24 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 			btnBreak.removeListeners();
 			btnBreak.setCommand(cmdBreakRelative);
 			btnBreak.addActionListener(this);
-		
-		meshToolBar.add(btnDivide);
-			setDimensionButtons(btnDivide);
-			btnDivide.removeListeners();
-			btnDivide.setCommand(cmdDivideFaceBondary);
-			btnDivide.addActionListener(this); 
 			
 		meshToolBar.add(btnL3L4);
 			setDimensionButtons(btnL3L4);
 			btnL3L4.removeListeners();
 			btnL3L4.setCommand(cmdL2ToL3OrL4);
-			btnL3L4.addActionListener(this); 			
+			btnL3L4.addActionListener(this);			
+		
+		meshToolBar.add(btnDivideFramed);
+			setDimensionButtons(btnDivideFramed);
+			btnDivideFramed.removeListeners();
+			btnDivideFramed.setCommand(cmdDivideOpenFace);
+			btnDivideFramed.addActionListener(this); 
+			
+		meshToolBar.add(btnDivideBoundary);
+			setDimensionButtons(btnDivideBoundary);
+			btnDivideBoundary.removeListeners();
+			btnDivideBoundary.setCommand(cmdDivideFaceBoundary);
+			btnDivideBoundary.addActionListener(this); 			
 			
 		meshToolBar.addSeparator();	
 
@@ -1531,7 +1575,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
   			btnMkRegion3.setEnabled(true);
   			btnMkRegion4.setEnabled(true);
   		}
-  	
+
   		return meshToolBar;
   	}
   	

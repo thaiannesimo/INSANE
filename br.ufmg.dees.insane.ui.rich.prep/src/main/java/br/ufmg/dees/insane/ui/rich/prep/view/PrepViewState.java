@@ -92,8 +92,8 @@ public class PrepViewState extends ViewState implements Serializable {
     	this.getVertexVisualizable().setMarkSize(6);
     	this.getVertexVisualizable().setMarkType((byte)9);
     	
-    	this.getEdgeVisualizable().setColor(Color.CYAN);
-    	this.getEdgeVisualizable().setLabelColor(Color.CYAN);
+    	this.getEdgeVisualizable().setColor(Color.WHITE);
+    	this.getEdgeVisualizable().setLabelColor(Color.WHITE);
     	this.getEdgeVisualizable().setLabelOn(false);
     	this.getEdgeVisualizable().setWidth(1.0f);
     	

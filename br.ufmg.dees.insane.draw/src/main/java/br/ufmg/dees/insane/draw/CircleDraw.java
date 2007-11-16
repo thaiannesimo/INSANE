@@ -94,12 +94,16 @@ public class CircleDraw extends Draw{
      * @see java.awt.Graphics
      */
     @Override
-    public void draw(Graphics2D g2){
+    public void draw(Graphics2D g2)
+    {
+    	g2.setStroke(new BasicStroke(this.width, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
         this.drawCircle(g2);
 
         Color currentColor = g2.getColor();
 
-        if(isSelected()){
+        if(isSelected())
+        {
+        	g2.setStroke(new BasicStroke(this.width+2, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
             this.setColor(new Color(255, 0, 0));
             this.drawCircle(g2);
         }
@@ -119,7 +123,6 @@ public class CircleDraw extends Draw{
                 gPath.closePath();
             }
         }
-        g2.setStroke(new BasicStroke(this.width, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
         g2.setColor(color);
         g2.draw(gPath);
     }

@@ -123,8 +123,8 @@ public class DivideElemL2Command implements Command, Cloneable {
 				for (int i=0; i<facesSelected.size(); i++)
 				{
 					Face face = facesSelected.get(i);						
-					String elemType = (String)face.getValue("ELEMTYPE");
-					if (elemType.equalsIgnoreCase("L2"))
+					String faceType = (String)face.getValue("FACETYPE");
+					if (faceType.equalsIgnoreCase("L2"))
 					{
 						LinkedList<Edge> edgesFaceList = dataStructure.getEdgesFace(face);
 						Edge edge = edgesFaceList.get(0);
@@ -271,7 +271,7 @@ public class DivideElemL2Command implements Command, Cloneable {
 		for (int i=0; i<facesToUpdate.size(); i++)
 		{
 			Face face = facesToUpdate.get(i);
-			String elemType = (String)face.getValue("ELEMTYPE");
+			String faceType = (String)face.getValue("FACETYPE");
 
 			faceChanged = false;
 			newLoopList = new LinkedList<Loop>();
@@ -308,7 +308,7 @@ public class DivideElemL2Command implements Command, Cloneable {
 							index++;
 						}
 
-						if (elemType.equalsIgnoreCase("L2"))
+						if (faceType.equalsIgnoreCase("L2"))
 						{
 							newHalfEdges.remove(newHalfEdges.getLast());
 					    	for (int j=tempEdgesAdded.size()-1; j>=0; j--)
@@ -331,7 +331,7 @@ public class DivideElemL2Command implements Command, Cloneable {
 							newLoop.setHalfEdgeList((LinkedList<HalfEdge>)newHalfEdges);
 							index++;
 						}
-						if (elemType.equalsIgnoreCase("L2"))
+						if (faceType.equalsIgnoreCase("L2"))
 						{
 							newHalfEdges.remove(newHalfEdges.getLast());
 					    	for (int j=tempEdgesAdded.size()-1; j>=0; j--)
@@ -362,14 +362,14 @@ public class DivideElemL2Command implements Command, Cloneable {
 				newFace.setPlanarSubdivision(face.getPlanarSubdivision());
 				newFace.setLoopList(newLoopList);
 				
-				if (( nParts == 2 ) && (elemType.equalsIgnoreCase("L2")))
-					{ newFace.setValue("ELEMTYPE", "L3"); }
+				if (( nParts == 2 ) && (faceType.equalsIgnoreCase("L2")))
+					{ newFace.setValue("FACETYPE", "L3"); }
 				
-				else if (( nParts == 3 ) && (elemType.equalsIgnoreCase("L2")))
-					{ newFace.setValue("ELEMTYPE", "L4"); }
+				else if (( nParts == 3 ) && (faceType.equalsIgnoreCase("L2")))
+					{ newFace.setValue("FACETYPE", "L4"); }
 				
 				else
-					{ newFace.setValue("ELEMTYPE", "CLOSED"); }
+					{ newFace.setValue("FACETYPE", "AREA"); }
 				
 				opMF.addFace(newFace);
 				facesToUpdate.set(i, newFace);
@@ -423,7 +423,7 @@ public class DivideElemL2Command implements Command, Cloneable {
     		for (int i=0; i<originalFaces.size(); i++)
     		{
     			Face face = originalFaces.get(i);
-    			face.setValue("ELEMTYPE", "L2");
+    			face.setValue("FACETYPE", "L2");
     			opMF.addFace(face);
     		}
     	}

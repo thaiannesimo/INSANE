@@ -35,12 +35,9 @@ import java.awt.Stroke;
 import java.awt.geom.Area;
 import java.awt.geom.GeneralPath;
 import java.util.ArrayList;
-import java.util.LinkedList;
 import java.util.Vector;
 
 import br.ufmg.dees.insane.model.geo.computationalGeometry.ComputationalGeometry;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
 
 /**
  * @author Ferreira, Reginaldo & Pitangueira, Roque
@@ -63,7 +60,6 @@ public class AreaGPDraw extends Draw {
 	private Float lineWidth = 1.0f;
 	private Color faceColor = Color.BLUE;
 	private Color fillColor = Color.MAGENTA;
-	private Face face;
 	
 //	****************************************************************************
 	
@@ -73,7 +69,6 @@ public class AreaGPDraw extends Draw {
 		this.facePolygons = facePolygons;
 		this.faceGenPaths = faceGenPaths;
 		this.setRepresents(represents);
-		this.face = (Face)represents;
 	}
 	
 //	****************************************************************************
@@ -105,45 +100,31 @@ public class AreaGPDraw extends Draw {
 		}
 		else
 		{
-			// Verifica se existem geometrias internas (= furos)
 			if (this.faceGenPaths.size() > 1)
 			{
 				for (int i=1; i<faceGenPaths.size(); i++)
 				{
 					Area ar = new Area(faceGenPaths.get(i));
 					faceArea.subtract(ar);
-					
-					g2.setStroke(new BasicStroke(lineWidth, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-					g2.setColor(faceColor);
-					GeneralPath gPath = (faceGenPaths.get(i));
-					g2.draw(gPath);
 				}
 			}
-
-			// verifica se representa a geometria de um círculo.
-			LinkedList<HalfEdge> heLoop = (LinkedList<HalfEdge>)face.getLoopList().get(0).getHalfEdgeList();
-			int nHe = heLoop.size();
-			if ((nHe == 2) && (heLoop.get(0).getVertex() == heLoop.get(1).getVertex()))
-			{
+			this.fillArea(g2);
+			
+			if (isBoundaryOn == true)
+			{ 
 				g2.setStroke(new BasicStroke(lineWidth, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
 				g2.setColor(faceColor);
 				GeneralPath gPath = (faceGenPaths.get(0));
 				g2.draw(gPath);
 			}
-			else
-			{
-				this.fillArea(g2);
-			}
-			
-
-		} // else closed area
+		}
 
 		Stroke currentStroke = g2.getStroke();
 
 		if (isSelected()) { selectedDraw(g2); }
 		g2.setStroke(currentStroke);
 	}
-	
+
 //	****************************************************************************
 	
 	/** Fills the area. */
@@ -191,7 +172,7 @@ public class AreaGPDraw extends Draw {
 	{
 		if (faceArea.isEmpty())
 		{
-			g2.setStroke(new BasicStroke(lineWidth+1, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+			g2.setStroke(new BasicStroke(lineWidth+2, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
 			g2.setColor(Color.RED);
 			GeneralPath gPath = (faceGenPaths.get(0));
 			g2.draw(gPath);

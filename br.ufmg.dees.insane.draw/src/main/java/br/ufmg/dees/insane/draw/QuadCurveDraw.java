@@ -190,7 +190,9 @@ public class QuadCurveDraw extends Draw {
 		
 		Color currentColor = g2.getColor();
 		
-		if (isSelected()) {
+		if (isSelected()) 
+		{
+			g2.setStroke(new BasicStroke(this.width+2, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
 			g2.setColor(new Color(255, 0, 0));
 			g2.draw(new QuadCurve2D.Double(x1, y1, cx, cy, x2, y2));
 		}

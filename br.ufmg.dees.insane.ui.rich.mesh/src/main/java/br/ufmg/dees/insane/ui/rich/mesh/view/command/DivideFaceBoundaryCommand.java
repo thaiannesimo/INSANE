@@ -76,7 +76,6 @@ public class DivideFaceBoundaryCommand implements Command, Cloneable {
     private HalfEdgeDataStructure dataStructure;
     private Edge newEdge;
     private int nParts;
-    private Face currentFace;
     private ResourceBundle bundle;
     
 //  ****************************************************************************
@@ -111,48 +110,56 @@ public class DivideFaceBoundaryCommand implements Command, Cloneable {
 			{		
 				this.nParts = dlg.getNumDivisions();
 				
-				ArrayList<Edge> edgesToEdit = new ArrayList<Edge>();
-				
-				
-				// Montando uma lista com as arestas de todas as faces selecionadas.
+				ArrayList<Edge> edgesSelected = new ArrayList<Edge>();
 				for (int i=0; i<selected.size(); i++)
 				{
 					obj = selected.get(i);
+					if (obj instanceof Edge) 
+					{
+						Edge edge = (Edge)obj;
+						if (!edgesSelected.contains(edge))
+							{ edgesSelected.add(edge); }
+						this.storeFacesWithTheEdge(edge);
+					}
 					if (obj instanceof Face) 
 					{
-						currentFace = (Face)obj;
-						LinkedList<Edge> edgesFaceList = dataStructure.getEdgesFace(currentFace);
-						Edge edge;
-						
-						String elemType = (String)currentFace.getValue("ELEMTYPE");
-						
-						if ( elemType.equalsIgnoreCase("L2"))
+						Face face = (Face)obj;
+						LinkedList<Edge> edgesFaceList = dataStructure.getEdgesFace(face);
+						for (int j=0; j<edgesFaceList.size(); j++)
 						{
-							for (int j=0; j<edgesFaceList.size(); j++)
-							{
-								edge = edgesFaceList.get(j);
-								edgesToEdit.add(edge);
-								this.storeFacesWithTheEdge(edge);
-							}
-						} // if
-					} // if
-				} // for
+							Edge edge = edgesFaceList.get(j);
+							if (!edgesSelected.contains(edge))
+								{ edgesSelected.add(edge); }
+							this.storeFacesWithTheEdge(edge);
+						}
+					}
+				} // end of >> for (int i=0; i<selected.size(); i++)
 				
-
-				// Inserindo novos vértices nas arestas selecionadas
-				for (int i=0; i<edgesToEdit.size(); i++)
+				if (!edgesSelected.isEmpty())
 				{
-					Edge edge = edgesToEdit.get(i);
-					Curve curve = edge.getShapeCurve();
-					if (curve == null)
-						{ this.divideEdge(edge); }
-					else
-						{ this.divideEdgeWithCurve(edge, curve); }
-				} // for
-				
-				selected.clear();
-				frame.addToUndo((Command)this.clone());
-			}
+					for (int i=0; i<edgesSelected.size(); i++)
+					{
+						Edge edge = edgesSelected.get(i);
+						Curve curve = edge.getShapeCurve();
+						if (curve == null)
+							{ this.divideEdge(edge); }
+						else
+							{ this.divideEdgeWithCurve(edge, curve); }
+					}
+					selected.clear();
+					frame.addToUndo((Command)this.clone());
+				} // end of >> if (!edgesSelected.isEmpty())
+				else
+				{
+					msg = bundle.getString("cmdSelect_msg26");
+					frame.getStatusBar().addText(msg);
+					JOptionPane.showMessageDialog(frame, msg,
+			        	    bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
+					
+					CancelCommand cmd = new CancelCommand(intFrame);
+					cmd.execute();
+				}
+			} // end of >> if (dlg.getOptionButton() == 0 )
 			else
 			{
 				CancelCommand cmd = new CancelCommand(intFrame);
@@ -161,7 +168,7 @@ public class DivideFaceBoundaryCommand implements Command, Cloneable {
 		} // end of >> if (!selected.isEmpty())
 		else
 		{
-			msg = bundle.getString("cmdSelect_msg19");
+			msg = bundle.getString("cmdSelect_msg26");
 			frame.getStatusBar().addText(msg);
 			JOptionPane.showMessageDialog(frame, msg,
 	        	    bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
@@ -178,12 +185,10 @@ public class DivideFaceBoundaryCommand implements Command, Cloneable {
 		for (int j=0; j<faceList.size(); j++)
 		{
 			Face face = faceList.get(j);
-			
 			if (!originalFaces.contains(face))
 			{
 				originalFaces.add(face);
-				if (!face.equals(currentFace)) 
-					{ facesToUpdate.add(face); }
+				facesToUpdate.add(face);
 			}
 		}
     }    
@@ -245,18 +250,12 @@ public class DivideFaceBoundaryCommand implements Command, Cloneable {
 		newEdge = opME.makeEdge(lastV, vf);
 		tempEdgesAdded.add(newEdge);
 		
-		
 		// Verify if this edge is a boundary of some face.
 		if (!originalFaces.isEmpty()) { this.updateFaces(edge); }
 		
-		
-		// Making new faces with the new edges
-		this.makeNewfaces();
-		
-		
 		// Renumerate all elements of the Planar-Subdivision.
-		controller.renumElements();	
-
+		controller.renumElements();
+		
 	    // Finish the command.
 		controller.getMeshModel().update();
 		
@@ -264,33 +263,6 @@ public class DivideFaceBoundaryCommand implements Command, Cloneable {
 		frame.getStatusBar().addText(msg);		
     }
     
-    
-//  ****************************************************************************
-    
-    /** Makes new faces with each new edge. */
-    private void makeNewfaces()
-    {
-		// Making new faces with the new edges.
-		for (int k=0; k<tempEdgesAdded.size(); k++)
-		{
-			Edge edge = tempEdgesAdded.get(k);
-			HalfEdge heL = edge.getLeftHalfEdge(); 
-			HalfEdge heR = edge.getRightHalfEdge(); 
-			
-    		// Making a HalfEdge List
-    		LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
-    		heList.add(heL);
-    		heList.add(heR);
-			
-    		OpEulerMF opMF = new OpEulerMF(dataStructure);
-    		Face newFace = opMF.makeFace(heList);
-    		newFace.setValue("ELEMTYPE", "L2");
-    		newFace.setIndex("E" + dataStructure.getNumberOfFaces());
-    		newFace.getLoopList().get(0).setId("L0-E" + dataStructure.getNumberOfFaces());
-		}
-    }
-    
-
 //  ****************************************************************************
     
     /** Updates the faces using the new edges. */
@@ -306,8 +278,7 @@ public class DivideFaceBoundaryCommand implements Command, Cloneable {
 		for (int i=0; i<facesToUpdate.size(); i++)
 		{
 			Face face = facesToUpdate.get(i);
-			String elemType = (String)face.getValue("ELEMTYPE");
-
+			
 			faceChanged = false;
 			newLoopList = new LinkedList<Loop>();
 
@@ -339,6 +310,7 @@ public class DivideFaceBoundaryCommand implements Command, Cloneable {
 						{
 							Edge ed = tempEdgesAdded.get(j);
 							newHalfEdges.add(index, ed.getLeftHalfEdge());
+							
 							newLoop.setHalfEdgeList((LinkedList<HalfEdge>)newHalfEdges);
 							index++;
 						}
@@ -362,7 +334,7 @@ public class DivideFaceBoundaryCommand implements Command, Cloneable {
 					newLoopList.add(newLoop);
 					faceChanged = true;
 					
-				} // if
+				}// if
 				else
 				{
 					newLoop.setHalfEdgeList(newHalfEdges);
@@ -378,7 +350,6 @@ public class DivideFaceBoundaryCommand implements Command, Cloneable {
 				newFace.setIndex(face.getId());
 				newFace.setPlanarSubdivision(face.getPlanarSubdivision());
 				newFace.setLoopList(newLoopList);
-				newFace.setValue("ELEMTYPE", elemType);
 				opMF.addFace(newFace);
 				facesToUpdate.set(i, newFace);
 			}
@@ -402,8 +373,8 @@ public class DivideFaceBoundaryCommand implements Command, Cloneable {
 	    controller.remove(edge);
 
     	// make the Euler Operators.
-    	OpEulerME opMEV = new OpEulerME(dataStructure);
-    	OpEulerMV opMVFS = new OpEulerMV(dataStructure);
+    	OpEulerME opME = new OpEulerME(dataStructure);
+    	OpEulerMV opMV = new OpEulerMV(dataStructure);
 
     	ArrayList<Vertex> vertexList = new ArrayList<Vertex>();
 		this.tempEdgesAdded = new ArrayList<Edge>();
@@ -414,8 +385,8 @@ public class DivideFaceBoundaryCommand implements Command, Cloneable {
     		vertexList.add(edge.getVStart());
     		for (int i=1; i<cv.getDiscrete().length-1; i++)
     		{ 
-    			Vertex newV = opMVFS.makeVertex(cv.getDiscrete()[i]);
-    			if (opMVFS.isNewVertex()) { vertexAdded.add(newV); } 
+    			Vertex newV = opMV.makeVertex(cv.getDiscrete()[i]);
+    			if (opMV.isNewVertex()) { vertexAdded.add(newV); } 
     			vertexList.add(newV);	
     		}
     		vertexList.add(edge.getVEnd());
@@ -425,7 +396,7 @@ public class DivideFaceBoundaryCommand implements Command, Cloneable {
     		{
     			Vertex v1 = vertexList.get(i);
     			Vertex v2 = vertexList.get(i+1);
-    			newEdge = opMEV.makeEdge(v1, v2);
+    			newEdge = opME.makeEdge(v1, v2);
     			tempEdgesAdded.add(newEdge);
     		}
     	}
@@ -438,8 +409,8 @@ public class DivideFaceBoundaryCommand implements Command, Cloneable {
     		//vertexList.add(edge.getVStart());
     		for (int i=0; i<cv.getDiscrete().length; i++)
     		{ 
-    			Vertex newV = opMVFS.makeVertex(cv.getDiscrete()[i]);
-    			if (opMVFS.isNewVertex()) { vertexAdded.add(newV); } 
+    			Vertex newV = opMV.makeVertex(cv.getDiscrete()[i]);
+    			if (opMV.isNewVertex()) { vertexAdded.add(newV); } 
     			vertexList.add(newV);	
     		}
     		
@@ -448,24 +419,21 @@ public class DivideFaceBoundaryCommand implements Command, Cloneable {
     		{
     			Vertex v1 = vertexList.get(i);
     			Vertex v2 = vertexList.get(i+1);
-    			newEdge = opMEV.makeEdge(v1, v2);
+    			newEdge = opME.makeEdge(v1, v2);
     			tempEdgesAdded.add(newEdge);
     		}
     		
 			Vertex v1 = vertexList.get(vertexList.size()-1);
 			Vertex v2 = vertexList.get(0);
-			newEdge = opMEV.makeEdge(v1, v2);
+			newEdge = opME.makeEdge(v1, v2);
 			tempEdgesAdded.add(newEdge);
     	}
     	
-		// Verify if this edge is a boundary of some face.
-		if (!originalFaces.isEmpty()) { this.updateFaces(edge); }
-		
-		// Making new faces with the new edges
-		this.makeNewfaces();
-		
 		// Renumerate all elements of the Planar-Subdivision.
 		controller.renumElements();
+    	
+		// Verify if this edge is a boundary of some face.
+		if (!originalFaces.isEmpty()) { this.updateFaces(edge); }
 
 	    // Finish the command.
 		controller.getMeshModel().update();
@@ -476,17 +444,16 @@ public class DivideFaceBoundaryCommand implements Command, Cloneable {
     
 //  ****************************************************************************
 	
-    /** The undo for this command. */
+    /** Remake the old edge. */
     public void undo()
     {    	
     	Edge edge;
-    	OpEulerME opMEV = new OpEulerME(dataStructure);
+    	OpEulerME opME = new OpEulerME(dataStructure);
 		OpEulerMF opMF = new OpEulerMF(dataStructure);
 		
     	// Remove the vertex that was created to the new edges.
     	for (int m=0; m<vertexAdded.size(); m++)
     	{ controller.remove(vertexAdded.get(m)); }
-    	
     	
     	// Recompose the original edges.
     	for (int p=0; p<edgesRemoved.size(); p++)
@@ -497,10 +464,10 @@ public class DivideFaceBoundaryCommand implements Command, Cloneable {
 				Curve cv = edge.getShapeCurve();
 				controller.getMeshModel().getTempCurveList().remove(cv);
 			}
-			opMEV.addEdge(edge);
-		}      	
-
-    	// Composes the original faces.
+			opME.addEdge(edge);
+		}    	
+    	
+    	// restaura as faces originais.
 		if (!originalFaces.isEmpty())
     	{
     		for (int i=0; i<originalFaces.size(); i++)

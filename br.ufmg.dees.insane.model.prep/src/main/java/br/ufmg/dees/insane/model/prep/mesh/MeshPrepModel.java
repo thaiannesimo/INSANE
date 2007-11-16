@@ -46,7 +46,11 @@ public class MeshPrepModel extends PrepModel {
 
 	private static final long serialVersionUID = 1L;
 	
+	/** This is a key to know if the model already has attributes. */
 	private Boolean hasAttributes;
+	
+	/** This is a key to know if the model has combined elements.*/
+	private String combinedElemType;
 
 	/** This Model's AnalysisModel list. */
 	private ArrayList<String> analysisModels = new ArrayList<String>(); // modificado em 30/10
@@ -241,6 +245,24 @@ public class MeshPrepModel extends PrepModel {
 	}
 	
 //  ****************************************************************************	
+
+
+	/**
+	 * @return the combinedElemType
+	 */
+	public String getCombinedElemType() {
+		return combinedElemType;
+	}
+
+	/**
+	 * @param combinedElemType the combinedElemType to set
+	 */
+	public void setCombinedElemType(String combinedElemType) {
+		this.combinedElemType = combinedElemType;
+	}
+	
+
+//  ****************************************************************************
 	
 	public ArrayList<String> getNodeKeys()
 	{
@@ -273,7 +295,6 @@ public class MeshPrepModel extends PrepModel {
 		elementkeys.add("TEMPERATURE_VARIATION");
 		return elementkeys;
 	}
-	
 
 //  ****************************************************************************	
 }//end of this class

@@ -89,11 +89,11 @@ public class ListElementsCommand implements Command {
     	String resume = "\n------------------------------------------------------------";
     	resume+= "\nInformation:";
 
-    	resume += "\n Nodes: "     + plnSub.getVertexList().size();
-    	resume += "\n Elements:  " + plnSub.getFaceList().size();
+    	resume += "\n Vertex: " + plnSub.getVertexList().size();
+    	resume += "\n Faces:  " + plnSub.getFaceList().size();
 
     	resume += "\n";
-    	resume += "\n The Nodes: ";
+    	resume += "\n The Vertex: ";
 
     	Vertex v;
     	for (int i = 0; i < dataStructure.getNumberOfVertex(); i++) {
@@ -106,7 +106,7 @@ public class ListElementsCommand implements Command {
     	// ----------------------------------------------------------------------
     	// Resume Faces
     	resume += "\n";
-    	resume += "\n The Elements: ";
+    	resume += "\n The Faces: ";
 
     	Face fc;
     	HalfEdge he;
@@ -116,7 +116,7 @@ public class ListElementsCommand implements Command {
     	for (int k = 0; k < dataStructure.getNumberOfFaces(); k++) 
     	{
     		fc = (plnSub.getFaceList().get(k));
-    		resume += "\n Elem " + fc.getId() + "   type: " + (String)fc.getValue("ELEMTYPE");;
+    		resume += "\n Face " + fc.getId();
 
     		loopList = fc.getLoopList();
 
@@ -127,7 +127,7 @@ public class ListElementsCommand implements Command {
     			if (i == 0 ) 
     				{ resume += "\t"; } 
     			else 
-    				{ resume += "\t\t"; } 
+    				{ resume += "\t"; } 
     			resume += loop.getId() + " [   ";
     			for (int j = 0; j < heList.size(); j++) {
     				he = heList.get(j);

@@ -78,8 +78,9 @@ public class TextAreaDialog extends JDialog {
         tela.setLayout(new BorderLayout());
         tela.add(BorderLayout.CENTER,  scroller);
 
-        setSize(parent.getDesktop().getWidth()-100, parent.getDesktop().getHeight()-50);
+        setSize(parent.getDesktop().getWidth()/2, parent.getDesktop().getHeight()/2);
         setLocationRelativeTo(parent);
+        setResizable(true);
         setVisible(true);   
 		
 	}

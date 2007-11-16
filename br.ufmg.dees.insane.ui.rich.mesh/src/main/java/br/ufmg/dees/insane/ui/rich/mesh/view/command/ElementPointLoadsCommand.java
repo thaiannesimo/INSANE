@@ -98,9 +98,9 @@ public class ElementPointLoadsCommand implements Command, Cloneable {
 			for (int i=0; i<facesSelected.size(); i++)
 			{
 				Face face = facesSelected.get(i);						
-				String elemType = (String)face.getValue("ELEMTYPE");
+				String faceType = (String)face.getValue("FACETYPE");
 				
-				if (elemType.equalsIgnoreCase("L2"))
+				if (faceType.equalsIgnoreCase("L2"))
 				{ 
 					LinkedList<Edge> edgesFaceList = dataStructure.getEdgesFace(face);
 					Edge el = edgesFaceList.get(0);

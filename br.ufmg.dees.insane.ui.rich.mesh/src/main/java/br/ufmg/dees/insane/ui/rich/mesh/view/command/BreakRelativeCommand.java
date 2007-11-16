@@ -100,10 +100,10 @@ public class BreakRelativeCommand implements Command, Cloneable {
     	if ((selected.size() == 1) && (selected.get(0) instanceof Face))
     	{	
     		currentFace = (Face)selected.get(0);
-			String elemType = (String)currentFace.getValue("ELEMTYPE");
+			String faceType = (String)currentFace.getValue("FACETYPE");
 			Edge edge;
 			
-			if (elemType.equalsIgnoreCase("L2"))
+			if (faceType.equalsIgnoreCase("L2"))
 			{
 				edge = dataStructure.getEdgesFace(currentFace).get(0);	
 
@@ -267,7 +267,7 @@ public class BreakRelativeCommand implements Command, Cloneable {
 		for (int i=0; i<facesToUpdate.size(); i++)
 		{
 			Face face = facesToUpdate.get(i);
-			String elemType = (String)face.getValue("ELEMTYPE");
+			String faceType = (String)face.getValue("FACETYPE");
 
 			faceChanged = false;
 			newLoopList = new LinkedList<Loop>();
@@ -339,7 +339,7 @@ public class BreakRelativeCommand implements Command, Cloneable {
 				newFace.setIndex(face.getId());
 				newFace.setPlanarSubdivision(face.getPlanarSubdivision());
 				newFace.setLoopList(newLoopList);
-				newFace.setValue("ELEMTYPE", elemType);
+				newFace.setValue("FACETYPE", faceType);
 				opMF.addFace(newFace);
 				facesToUpdate.set(i, newFace);
 			}
@@ -366,7 +366,7 @@ public class BreakRelativeCommand implements Command, Cloneable {
 			
     		OpEulerMF opMF = new OpEulerMF(dataStructure);
     		Face newFace = opMF.makeFace(heList);
-    		newFace.setValue("ELEMTYPE", "L2");
+    		newFace.setValue("FACETYPE", "L2");
     		newFace.setIndex("E" + dataStructure.getNumberOfFaces());
     		newFace.getLoopList().get(0).setId("L0-E" + dataStructure.getNumberOfFaces());
 		}
