@@ -51,8 +51,7 @@ public class LearnFile implements Serializable {
     private ArrayList<Vertex> points;
     private ViewState viewState;
 
-
-    /**
+	/**
      * The class constructor 
      */
     public LearnFile() {
@@ -87,6 +86,5 @@ public class LearnFile implements Serializable {
     public void setViewState(ViewState viewState) {
 	this.viewState = viewState;
     }
-
 
 }

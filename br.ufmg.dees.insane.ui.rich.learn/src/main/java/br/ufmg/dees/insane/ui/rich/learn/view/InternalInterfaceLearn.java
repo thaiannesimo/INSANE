@@ -62,10 +62,12 @@ import br.ufmg.dees.insane.model.femModel.element.FrameElement;
 import br.ufmg.dees.insane.solution.SteadyState;
 import br.ufmg.dees.insane.ui.rich.learn.controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.view.command.CancelCommand;
+import br.ufmg.dees.insane.ui.rich.learn.view.command.OpenLearnCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.command.RemoveElementsSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.command.RemovePointsCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.command.RemovePointsSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.command.SaveFileAsCommand;
+import br.ufmg.dees.insane.ui.rich.learn.view.command.SaveFileCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.command.SetAddPointsCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.command.SetRotationXCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.command.SetRotationYCommand;
@@ -115,8 +117,8 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	private InsaneProperties properties = new InsaneProperties();
 	private JPanel drawArea = new JPanel();
 	private Assembler assembler;
-	
 	private boolean isSolved = false;
+	private boolean isSaved = false;
 
 	private ArrayList<JToolBar> tbsNorth = new ArrayList<JToolBar>();
 	private ArrayList<JToolBar> tbsWest = new ArrayList<JToolBar>();
@@ -193,6 +195,8 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 
 	private Command settingsCmd = new SettingsCommand(this);
 	
+	private Command openFileCmd = new OpenLearnCommand(this);
+	private Command saveFileCmd = new SaveFileCommand(this);
 	private Command saveFileAsCmd = new SaveFileAsCommand(this);
 
 //	****************************************************************************
@@ -1035,10 +1039,12 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 
 		toolBarFile.add(btnOpen);
 		btnOpen.removeListeners();
+		btnOpen.setCommand(openFileCmd);
 		btnOpen.addActionListener(this);
 
 		toolBarFile.add(btnSave);
 		btnSave.removeListeners();
+		btnSave.setCommand(saveFileCmd);
 		btnSave.addActionListener(this);
 
 		toolBarFile.add(btnSaveAs);
@@ -1641,6 +1647,14 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 
 	public void clearEastToolBarList() {
 		this.tbsEast.clear();
+	}
+	
+	public boolean isSaved() {
+		return isSaved;
+	}
+
+	public void setSaved(boolean isSaved) {
+		this.isSaved = isSaved;
 	}
 
 	public boolean isSolved() {

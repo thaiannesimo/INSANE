@@ -51,107 +51,102 @@ import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
  */
 public class SaveFileAsCommand implements Command{
 
-    private InternalInterfaceLearn parent;
-    private final JFileChooser fileChooser = new JFileChooser();
-    private final ExtensionFileFilter filter = new ExtensionFileFilter("isn", "INSANE-Learn Files");
-    private boolean validFile;
+	private InternalInterfaceLearn parent;
+	private final JFileChooser fileChooser = new JFileChooser();
+	private final ExtensionFileFilter filter = new ExtensionFileFilter("learn", "INSANE-Learn Files");
+	private boolean validFile;
 
-    /**
-     * Creates new SaveAsFileCommand and sets the FileFilter to FileChooser.
-     * @param parent The JFrame parent.
-     */
-    public SaveFileAsCommand(InternalInterfaceLearn parent){
-	this.parent = parent;
-	fileChooser.setFileFilter(filter);
-    }
+	/**
+	 * Creates new SaveAsFileCommand and sets the FileFilter to FileChooser.
+	 * @param parent The JFrame parent.
+	 */
+	public SaveFileAsCommand(InternalInterfaceLearn parent){
+		this.parent = parent;
+		fileChooser.setFileFilter(filter);
+	}
 
-    /**
-     * Saves the current model accordding to ModelState name. Prompts a dialog
-     * to choose another model name.
-     * @see gui.command.Command#execute()
-     */
-    public void execute(){
-	if(this.parent.getAssembler().getModel() != null){
-	    validFile = false;
-	    while(!validFile){
-		fileChooser.setCurrentDirectory(new File(this.parent.getView().getViewState().getPath()));
-		fileChooser.setDialogTitle("Save as");
-		int retVal = fileChooser.showSaveDialog(parent);
-		if(retVal == JFileChooser.APPROVE_OPTION){
-		    // Getting the file name
-		    String s = fileChooser.getSelectedFile().getName();
-		    // Getting the file extension
-		    String ext = new String();
-		    int i = s.lastIndexOf('.');
-		    if(i > 0 && i < s.length() - 1){
-			ext = s.substring(i + 1).toLowerCase();
-		    }
-		    // Comparing the extension
-		    if(!ext.equals("isn")){
-			s = s + ".isn";
-			File file = fileChooser.getSelectedFile();
-			// Changing the file in case of no good extensions
-			fileChooser.setSelectedFile(new File(file.getParent() + File.separator + s));
-		    }
-		    // Checks if the file exists
-		    if(fileChooser.getSelectedFile().exists()){
-			if(this.parent.getView().getViewState().getPath().equals(fileChooser.getSelectedFile().getPath())){
-			    validFile = true;
+	/**
+	 * Saves the current model accordding to ModelState name. Prompts a dialog
+	 * to choose another model name.
+	 * @see gui.command.Command#execute()
+	 */
+	public void execute(){
+		validFile = false;
+		while(!validFile){
+			fileChooser.setCurrentDirectory(new File(this.parent.getView().getViewState().getPath()));
+			fileChooser.setDialogTitle("Save as");
+			if(fileChooser.showSaveDialog(parent) == JFileChooser.APPROVE_OPTION){
+				// Getting the file name
+				String s = fileChooser.getSelectedFile().getName();
+				// Getting the file extension
+				String ext = new String();
+				int i = s.lastIndexOf('.');
+				if(i > 0 && i < s.length() - 1){
+					ext = s.substring(i + 1).toLowerCase();
+				}
+				// Comparing the extension
+				if(ext.equals("")){
+					s = s + ".learn";
+					File file = fileChooser.getSelectedFile();
+					// Changing the file in case of no good extensions
+					fileChooser.setSelectedFile(new File(file.getParent() + File.separator + s));
+				}
+				// Checks if the file exists
+				if(fileChooser.getSelectedFile().exists()){
+					if(this.parent.getView().getViewState().getPath().equals(fileChooser.getSelectedFile().getPath())){
+						validFile = true;
+					}else{
+						int value = 10;
+						value = JOptionPane.showConfirmDialog(parent, "File \"" + fileChooser.getSelectedFile().getPath() + "\" exists.\nDo you want to replace it?", "Warning", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+						if(value == JOptionPane.YES_OPTION){
+							validFile = true;
+						}
+					}
+				}else{
+					validFile = true;
+				}
 			}else{
-			    int value = 10;
-			    value = JOptionPane.showConfirmDialog(parent, "File \"" + fileChooser.getSelectedFile().getPath() + "\" exists.\nDo you want to replace it?", "Warning", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
-			    if(value == JOptionPane.YES_OPTION){
-				validFile = true;
-			    }
+				return;
 			}
-		    }else{
-			validFile = true;
-		    }
-		}else
-		    return;
-	    }
-	    if(this.parent.getView().getViewState().getName().equals("untitled.ipp")){
-		this.parent.getView().getViewState().setName(fileChooser.getSelectedFile().getName());
-	    }
-	    save();
+		}
+		save();
 	}
-    }
 
-    /**
-     * Writes model on disc using a FileOutputStream and an ObjectOutputStream.
-     */
-    private void save(){
-	try{
-	    FileOutputStream serialStream = new FileOutputStream(fileChooser.getSelectedFile());
-	    ObjectOutputStream stream = new ObjectOutputStream(serialStream);
+	/**
+	 * Writes model on disc using a FileOutputStream and an ObjectOutputStream.
+	 */
+	private void save(){
+		try{
+			FileOutputStream serialStream = new FileOutputStream(fileChooser.getSelectedFile());
+			ObjectOutputStream stream = new ObjectOutputStream(serialStream);
 
-	    LearnFile file = new LearnFile();
-	    file.setModel(this.parent.getAssembler().getModel());
-	    file.setPoints(((LearnController)this.parent.getView().getController()).getPoints());
-	    file.setViewState(this.parent.getView().getViewState());
-	    
-	    stream.writeObject(file);
-	    serialStream.flush();
-	}catch(Exception exc){
+			LearnFile file = new LearnFile();
+			file.setModel(this.parent.getAssembler().getModel());
+			file.setPoints(((LearnController)this.parent.getView().getController()).getPoints());
+			file.setViewState(this.parent.getView().getViewState());
 
-	    System.out.print(exc);
+			stream.writeObject(file);
+			serialStream.flush();
+		}catch(Exception exc){
 
-	    Toolkit.getDefaultToolkit().beep();
-	    JOptionPane.showMessageDialog(parent, "Couldn't save file!", "ERROR Message", JOptionPane.ERROR_MESSAGE);
+			System.out.print(exc);
+
+			Toolkit.getDefaultToolkit().beep();
+			JOptionPane.showMessageDialog(parent, "Couldn't save file!", "ERROR Message", JOptionPane.ERROR_MESSAGE);
+		}
 	}
-    }
 
-    /**
-     * Impossible to undo - not implemented.
-     */
-    public void undo(){
-    }
+	/**
+	 * Impossible to undo - not implemented.
+	 */
+	public void undo(){
+	}
 
-    /**
-     * Impossible to redo - not implemented.
-     */
-    public void redo(){
-    }
+	/**
+	 * Impossible to redo - not implemented.
+	 */
+	public void redo(){
+	}
 
-//  *****************************************************************************
+//	*****************************************************************************
 }

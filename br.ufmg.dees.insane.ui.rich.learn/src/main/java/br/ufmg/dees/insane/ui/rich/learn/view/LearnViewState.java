@@ -52,7 +52,7 @@ public class LearnViewState extends ViewState implements Serializable {
 	 * Comment for <code>serialVersionUID</code>
 	 */
 	private static final long serialVersionUID = 1L;
-
+	
 	private VertexVisualizable pointVisualizable = new VertexVisualizable();
 	private NodalLoadVisualizable equationsVisualizable = new NodalLoadVisualizable();
 	

@@ -87,6 +87,7 @@ public class InsaneInterface extends Interface {
 	private CmdMenu itemSave = new CmdMenu("Save", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Save16.gif")));
 	private CmdMenu itemSaveAs = new CmdMenu("Save as", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Save16.gif")));
 	private JMenu menuImport = new JMenu("Import");
+	private static CmdMenu itemLearnSolutionXMLFiles = new CmdMenu("Learn Solution XML File", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Import16.gif")));
 	private static CmdMenu itemFemBinaryFiles = new CmdMenu("Fem Model Binary File", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Import16.gif")));
 	private static CmdMenu itemPostpXMLFiles = new CmdMenu("Postp Model XML File", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Import16.gif")));
 	private JMenu menuLoad = new JMenu("Load Data");
@@ -440,6 +441,7 @@ public class InsaneInterface extends Interface {
 		itemOpenResults.setText(bundle.getString("itmOpenResults"));
 		itemSave.setText(bundle.getString("itmSave"));
 		itemSaveAs.setText(bundle.getString("itmSaveAs"));
+		itemLearnSolutionXMLFiles.setText(bundle.getString("itmLearnSolutionXMLFiles"));
 		itemFemBinaryFiles.setText(bundle.getString("itmFemBinFiles"));
 		itemPostpXMLFiles.setText(bundle.getString("itmPostpXMLFiles"));
 		itemLoadFemBinFiles.setText(bundle.getString("itmLoadFemBinFiles"));
@@ -511,7 +513,12 @@ public class InsaneInterface extends Interface {
 		itemSaveAs.setMnemonic(KeyEvent.VK_A);
 
 		menuFile.addSeparator();
-
+		
+		menuImport.add(itemLearnSolutionXMLFiles);
+		itemLearnSolutionXMLFiles.addActionListener(this);
+		itemLearnSolutionXMLFiles.setMnemonic(KeyEvent.VK_Q);
+		
+		
 		menuImport.add(itemFemBinaryFiles);
 		itemFemBinaryFiles.addActionListener(this);
 		itemFemBinaryFiles.setMnemonic(KeyEvent.VK_F);
@@ -694,6 +701,15 @@ public class InsaneInterface extends Interface {
 	public CmdMenu getItemSaveAs() {
 		return itemSaveAs;
 	}
+	
+	public CmdMenu getitemLearnSolutionXMLFiles() {
+		return itemLearnSolutionXMLFiles;
+	}
+
+	public void setitemLearnSolutionXMLFiles(CmdMenu itemLearnSolutionXMLFiles) {
+		InsaneInterface.itemLearnSolutionXMLFiles = itemLearnSolutionXMLFiles;
+	}
+	
 
 	public CmdMenu getItemFemBinaryFiles() {
 		return itemFemBinaryFiles;

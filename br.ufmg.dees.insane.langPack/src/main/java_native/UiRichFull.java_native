@@ -58,11 +58,13 @@ public class UiRichFull extends ListResourceBundle {
 		{"itmSave", "Save"},
 		{"itmSaveAs", "Save as"},
 		{"mImport", "Import"},
+		{"itmLearnSolutionXMLFiles", "Import Learn Solution XML"},
 		{"itmFemBinFiles", "Import FEM File"},
 		{"itmPostpXMLFiles", "Import Postp XML"},
 		{"mLoad", "Load"},
 		{"itmLoadFemBinFiles", "Load FEM Files"},
 		{"itmLoadPostpXMLFiles", "Load Postp XML"},
+		{"itmPostpModelList", "Postp Models"},
 		{"itmClose", "Close"},
 		{"itmExits", "Exit"},
 		

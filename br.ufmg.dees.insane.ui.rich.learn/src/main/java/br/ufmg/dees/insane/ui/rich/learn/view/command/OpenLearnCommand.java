@@ -25,7 +25,6 @@
  */
 package br.ufmg.dees.insane.ui.rich.learn.view.command;
 
-import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
@@ -56,102 +55,82 @@ import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
  */
 public class OpenLearnCommand implements Command {
 
-    private InsaneInternalInterface parent;
-    private InsaneInterface owner;
-    private JFileChooser fileChooser = new JFileChooser();
-    private ExtensionFileFilter filter = new ExtensionFileFilter(new String[]{"learn"}, "INSANE Files");
+	private InsaneInterface owner;
+	private JFileChooser fileChooser = new JFileChooser();
+	private ExtensionFileFilter filter = new ExtensionFileFilter(new String[]{"learn"}, "INSANE Files");
 
-//  ********************************************************************************************************
+//	********************************************************************************************************
 
-    /**
-     * Creates new ImportXMLCommand
-     * and sets the FileFilter of FileChooser.
-     *
-     * @param parent The JFrame parent.
-     */
-    public OpenLearnCommand(InsaneInternalInterface parent) {
-	this.parent = parent;
-	this.owner = (InsaneInterface)this.parent.getOwner();
-	fileChooser.setFileFilter(filter);
-    }
-
-//  ********************************************************************************************************
-
-    /**
-     * Calls the file chooser an encode the fem model as a XML file.
-     * @see gui.command.Command#execute()
-     */
-    public void execute() {
-	fileChooser.setDialogTitle("Open INSANE-Learn File");
-	if (fileChooser.showDialog(owner, null) == JFileChooser.APPROVE_OPTION) {
-	    //Getting the file name
-	    String s = fileChooser.getSelectedFile().getName();
-	    //Getting the file extension
-	    String ext = new String();
-	    int i = s.lastIndexOf('.');
-	    if (i > 0 &&  i < s.length() - 1) {
-		ext = s.substring(i+1).toLowerCase();
-	    }
-	    //Comparing the extension
-	    if (!ext.equals("learn")) {
-		s = s + ".learn";
-		File file = fileChooser.getSelectedFile();
-		//Changing the file in case of no good extensions
-		fileChooser.setSelectedFile(new File(file.getParent() + File.separator + s));
-	    }
+	/**
+	 * Creates new ImportXMLCommand
+	 * and sets the FileFilter of FileChooser.
+	 *
+	 * @param parent The JFrame parent.
+	 */
+	public OpenLearnCommand(InsaneInternalInterface parent) {
+		this.owner = (InsaneInterface)parent.getOwner();
+		fileChooser.setFileFilter(filter);
 	}
 
-	InternalInterfaceLearn intFrame = new InternalInterfaceLearn();
+//	********************************************************************************************************
 
-	ObjectInputStream stream = null;
-	try {
-	    stream = new ObjectInputStream(new FileInputStream(fileChooser.getSelectedFile()));
-	    LearnFile learnFile = (LearnFile) stream.readObject();
-	    intFrame.getView().setViewState(learnFile.getViewState());
-
-	    Assembler a = new FemAssembler();
-	    a.setModel(learnFile.getModel());
-	    intFrame.setAssembler(a);
-	    this.owner.addInternalFrame(intFrame);
-	} catch (FileNotFoundException e) {
-	    // TODO Auto-generated catch block
-	    e.printStackTrace();
-	} catch (IOException e) {
-	    // TODO Auto-generated catch block
-	    e.printStackTrace();
-	} catch (ClassNotFoundException e) {
-	    // TODO Auto-generated catch block
-	    e.printStackTrace();
+	/**
+	 * Calls the file chooser an encode the fem model as a XML file.
+	 * @see gui.command.Command#execute()
+	 */
+	public void execute() {
+		fileChooser.setDialogTitle("Open INSANE-Learn File");
+		if (fileChooser.showDialog(owner, null) == JFileChooser.APPROVE_OPTION) {
+			InternalInterfaceLearn intFrame = new InternalInterfaceLearn();
+			intFrame.validate();
+			try {
+				ObjectInputStream stream = new ObjectInputStream(new FileInputStream(fileChooser.getSelectedFile()));
+				LearnFile learnFile = (LearnFile) stream.readObject();
+				intFrame.getView().setViewState(learnFile.getViewState());
+				intFrame.getView().getViewState().setPath(fileChooser.getSelectedFile().getPath());
+				intFrame.getView().getViewState().setName(fileChooser.getSelectedFile().getName());
+				Assembler a = new FemAssembler();
+				a.setModel(learnFile.getModel());
+				intFrame.setAssembler(a);
+				this.owner.addInternalFrame(intFrame);
+			} catch (FileNotFoundException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			} catch (IOException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			} catch (ClassNotFoundException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
+		}
 	}
 
+//	********************************************************************************************************
 
-    }
+	/**
+	 * Impossible to undo - not implemented.
+	 */
+	public void undo() {}
 
-//  ********************************************************************************************************
+//	********************************************************************************************************
 
-    /**
-     * Impossible to undo - not implemented.
-     */
-    public void undo() {}
+	/**
+	 * Impossible to redo - not implemented.
+	 */
+	public void redo() {}
 
-//  ********************************************************************************************************
+//	********************************************************************************************************
 
-    /**
-     * Impossible to redo - not implemented.
-     */
-    public void redo() {}
+	public InsaneInterface getOwner() {
+		return owner;
+	}
 
-//  ********************************************************************************************************
+//	********************************************************************************************************
 
-    public InsaneInterface getOwner() {
-	return owner;
-    }
+	public void setOwner(InsaneInterface owner) {
+		this.owner = owner;
+	}
 
-//  ********************************************************************************************************
-
-    public void setOwner(InsaneInterface owner) {
-	this.owner = owner;
-    }
-
-//  ********************************************************************************************************
+//	********************************************************************************************************
 }

@@ -47,104 +47,68 @@ import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
  */
 public class SaveFileCommand implements Command{
 
-    private final InternalInterfaceLearn parent;
-    private final JFileChooser fileChooser = new JFileChooser();
-    private final ExtensionFileFilter filter = new ExtensionFileFilter("isn", "INSANE-Learn Files");
-    private boolean validFile;
+	private final InternalInterfaceLearn parent;
+	private final JFileChooser fileChooser = new JFileChooser();
+	private final ExtensionFileFilter filter = new ExtensionFileFilter("learn", "INSANE-Learn Files");
 
-    /**
-     * Creates new SaveFileCommand and sets the FileFilter do FileChooser.
-     * @param parent The JFrame parent.
-     */
-    public SaveFileCommand(InternalInterfaceLearn parent){
-	this.parent = parent;
-	fileChooser.setFileFilter(filter);
-    }
-
-    /**
-     * Saves the current model accordding to ModelState name. If ModelState has
-     * its initial name it prompts a dialog to choose another name.
-     * @see gui.command.Command#execute()
-     */
-    public void execute(){
-	if(this.parent.getAssembler().getModel() != null){
-	    validFile = false;
-	    while(!validFile){
-		int retVal = fileChooser.showSaveDialog(parent);
-		if(retVal == JFileChooser.APPROVE_OPTION){
-		    // Getting the file name
-		    String s = fileChooser.getSelectedFile().getName();
-		    // Getting the file extension
-		    String ext = new String();
-		    int i = s.lastIndexOf('.');
-		    if(i > 0 && i < s.length() - 1){
-			ext = s.substring(i + 1).toLowerCase();
-		    }
-		    // Comparing the extension
-		    if(!ext.equals("isn")){
-			s = s + ".isn";
-			File file = fileChooser.getSelectedFile();
-			// Changing the file in case of no good
-			// extensions
-			fileChooser.setSelectedFile(new File(file.getParent() + File.separator + s));
-		    }
-		    // Checks if the file exists
-		    if(fileChooser.getSelectedFile().exists()){
-			int value = 10;
-			value = JOptionPane.showConfirmDialog(parent, "File \"" + fileChooser.getSelectedFile().getPath() + "\" exists.\nDo you want to replace it?", "Warning", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
-			if(value == JOptionPane.YES_OPTION){
-			    validFile = true;
-			}
-		    }else{
-			validFile = true;
-		    }
-		}else
-		    return;
-	    }
-	    this.parent.getView().getViewState().setName(fileChooser.getSelectedFile().getName());
-	    this.parent.getView().getViewState().setPath(fileChooser.getSelectedFile().getPath());
-	    save();
-	}else{
-	    fileChooser.setSelectedFile(new File(this.parent.getView().getViewState().getPath()));
-	    save();
+	/**
+	 * Creates new SaveFileCommand and sets the FileFilter do FileChooser.
+	 * @param parent The JFrame parent.
+	 */
+	public SaveFileCommand(InternalInterfaceLearn parent){
+		this.parent = parent;
+		fileChooser.setFileFilter(filter);
 	}
 
-    }// end of method
+	/**
+	 * Saves the current model accordding to ModelState name. If ModelState has
+	 * its initial name it prompts a dialog to choose another name.
+	 * @see gui.command.Command#execute()
+	 */
+	public void execute(){
+		if(this.parent.isSaved()){
+			save();
+		}else{
+			SaveFileAsCommand saveFileAs = new SaveFileAsCommand(this.parent);
+			saveFileAs.execute();
+		}
+		parent.setSaved(true);
 
-    /**
-     * Writes model on disc using a FileOutputStream and an ObjectOutputStream.
-     */
-    private void save(){
-	try{
-	    this.parent.getView().getViewState().setCurrentZoom(this.parent.getView().getDrawingArea().getCurrentZoom());
-	    FileOutputStream serialStream = new FileOutputStream(fileChooser.getSelectedFile());
-	    ObjectOutputStream stream = new ObjectOutputStream(serialStream);
-	    
-	    LearnFile file = new LearnFile();
-	    file.setModel(this.parent.getAssembler().getModel());
-	    file.setPoints(((LearnController)this.parent.getView().getController()).getPoints());
-	    file.setViewState(this.parent.getView().getViewState());
-	    
-	    stream.writeObject(file);
-	    serialStream.flush();
-	    parent.setTitle("INSANE " + this.parent.getProperties().getVersion() + " - " + this.parent.getView().getViewState().getName());
-	}catch(Exception exc){
-	    Toolkit.getDefaultToolkit().beep();
-	    JOptionPane.showMessageDialog(parent, "Couldn't save file!", "Error Message", JOptionPane.ERROR_MESSAGE);
+	}// end of method
+
+	/**
+	 * Writes model on disc using a FileOutputStream and an ObjectOutputStream.
+	 */
+	private void save(){
+		try{
+			fileChooser.setSelectedFile(new File(parent.getView().getViewState().getPath()));
+			FileOutputStream serialStream = new FileOutputStream(fileChooser.getSelectedFile());
+			ObjectOutputStream stream = new ObjectOutputStream(serialStream);
+
+			LearnFile file = new LearnFile();
+			file.setModel(this.parent.getAssembler().getModel());
+			file.setPoints(((LearnController)this.parent.getView().getController()).getPoints());
+			file.setViewState(this.parent.getView().getViewState());
+
+			stream.writeObject(file);
+			serialStream.flush();
+		}catch(Exception exc){
+			Toolkit.getDefaultToolkit().beep();
+			JOptionPane.showMessageDialog(parent, "Couldn't save file!", "Error Message", JOptionPane.ERROR_MESSAGE);
+		}
 	}
-    }
 
-    /**
-     * Impossible to undo - not implemented.
-     */
-    public void undo(){
-    }
+	/**
+	 * Impossible to undo - not implemented.
+	 */
+	public void undo(){
+	}
 
-    /**
-     * Impossible to redo - not implemented.
-     */
-    public void redo(){
-    }
+	/**
+	 * Impossible to redo - not implemented.
+	 */
+	public void redo(){
+	}
 
-//  *****************************************************************************
+//	*****************************************************************************
 }

@@ -58,11 +58,13 @@ public class UiRichFull_pt extends ListResourceBundle {
 		{"itmSave", "Salvar"},
 		{"itmSaveAs", "Salvar como"},
 		{"mImport", "Importar"},
+		{"itmLearnSolutionXMLFiles", "Importar Solução Learn XML"},
 		{"itmFemBinFiles", "Importar FEM arquivos"},
 		{"itmPostpXMLFiles", "Importar Postp XML"},
 		{"mLoad", "Carregar"},
 		{"itmLoadFemBinFiles", "Carregar FEM arquivos"},
 		{"itmLoadPostpXMLFiles", "Carregar Postp XML"},
+		{"itmPostpModelList", "Modelos Postp"},
 		{"itmClose", "Fechar"},
 		{"itmExits", "Sair"},
 		
