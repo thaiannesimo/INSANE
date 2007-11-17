@@ -12,6 +12,7 @@ import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.visualizable.EdgeVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.VertexVisualizable;
+import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.draw.ArcDraw;
 import br.ufmg.dees.insane.draw.CircleDraw;
 import br.ufmg.dees.insane.draw.CubicCurveDraw;
@@ -52,7 +53,6 @@ public class EdgesComposer implements Composable{
     private ArrayList<Draw> arcDrawList;
     private ArrayList<Draw> ctrlptDrawList;
     private ArrayList<Draw> curveDrawList;
-	private boolean isOn = true;
 	private VertexVisualizable vertexViewState;
 	private EdgeVisualizable edgeViewState;
 	public static final String EDGES_COMPOSER = "EDGES_COMPOSER";
@@ -778,28 +778,6 @@ public class EdgesComposer implements Composable{
 
 //	****************************************************************************
 		
-	/** */
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.commons.controller.Composable#isOn()
-	 */
-	public boolean isOn() 
-	{
-		return isOn;
-	}
-
-//	****************************************************************************
-		
-	/** */
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.commons.controller.Composable#setIsOn(boolean)
-	 */
-	public void setIsOn(boolean isOn)
-	{
-		this.isOn = isOn;
-	}
-
-//	****************************************************************************
-		
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.commons.controller.Composable#getLabel()
 	 */
@@ -865,12 +843,26 @@ public class EdgesComposer implements Composable{
 		return arcDrawList;
 	}
 
+	@Override
+	public Visualizable getVisualizable() {
+		// TODO Auto-generated method stub
+		return edgeViewState;
+	}
+
+	@Override
+	public void setVisualizable(Visualizable visualizable) {
+		this.edgeViewState = (EdgeVisualizable) visualizable;
+		
+	}
+
 	/**
 	 * @return the curveDrawList
 	 */
 	public ArrayList<Draw> getCurveDrawList() {
 		return curveDrawList;
 	}
+	
+	
 	
 //  ****************************************************************************
 }

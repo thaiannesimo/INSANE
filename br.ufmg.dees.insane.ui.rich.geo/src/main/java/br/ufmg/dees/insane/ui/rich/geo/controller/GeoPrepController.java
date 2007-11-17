@@ -108,15 +108,15 @@ public class GeoPrepController extends Controller {
     	this.clearComposers();
 
 		FacesComposer facesComposer = new FacesComposer(this.view,this.model);
-		facesComposer.setIsOn(true);
+		facesComposer.getVisualizable().setIsOn(true);
 		this.addComposer(facesComposer);
     	
 		EdgesComposer edgesComposer = new EdgesComposer(this.view,this.model);
-		edgesComposer.setIsOn(true);
+		edgesComposer.getVisualizable().setIsOn(true);
 		this.addComposer(edgesComposer);
 		
 		VertexComposer vertexComposer = new VertexComposer(this.view,this.model);
-		vertexComposer.setIsOn(true);
+		vertexComposer.getVisualizable().setIsOn(true);
 		this.addComposer(vertexComposer);
     }    
 
@@ -132,7 +132,7 @@ public class GeoPrepController extends Controller {
 		while(it.hasNext())
 		{
 			composable = it.next();
-			if(composable.isOn()) { composable.draw(g); }
+			if(composable.getVisualizable().isOn()) { composable.draw(g); }
 		}
 
         //----------------------------------------------------------------------
@@ -184,7 +184,7 @@ public class GeoPrepController extends Controller {
     	while(it.hasNext())
     	{
     	    Composable composable = it.next();
-    	    if(composable.isOn()) { composable.compose(); }
+    	    if(composable.getVisualizable().isOn()) { composable.compose(); }
     	}
         
         barycenter = new Vertex();
@@ -636,7 +636,7 @@ public class GeoPrepController extends Controller {
             if (draw.isSelected()) {
                 return true;
             }
-        }	
+        }		
 
         return false;
     }    
