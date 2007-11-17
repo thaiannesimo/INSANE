@@ -88,39 +88,30 @@ public class LearnController extends Controller{
 		this.clearComposers();
 
 		RestraintsComposer restraintsComposer = new RestraintsComposer(this.view,this.assembler);
-		restraintsComposer.setIsOn(true);
 		this.addComposer(restraintsComposer);
 
 		ElementsComposer elementsComposer = new ElementsComposer(this.view,this.assembler);
-		elementsComposer.setIsOn(true);
 		this.addComposer(elementsComposer);
 
 		NodesComposer nodesComposer = new NodesComposer(this.view,this.assembler);
-		nodesComposer.setIsOn(true);
 		this.addComposer(nodesComposer);
 
 		GaussComposer gaussComposer = new GaussComposer(this.view,this.assembler);
-		gaussComposer.setIsOn(true);
 		this.addComposer(gaussComposer);
 
 		ElementLoadsComposer elementLoadComposer = new ElementLoadsComposer(this.view,this.assembler);
-		elementLoadComposer.setIsOn(true);
 		this.addComposer(elementLoadComposer);
 
 		NodalLoadsComposer nodalLoadsComposer = new NodalLoadsComposer(this.view, this.assembler);
-		nodalLoadsComposer.setIsOn(true);
 		this.addComposer(nodalLoadsComposer);
 
 		AxisComposer axisComposer = new AxisComposer(this.view);
-		axisComposer.setIsOn(true);
 		this.addComposer(axisComposer);
 
 		EquationsComposer equationsComposer = new EquationsComposer(this.view,this.assembler);
-		equationsComposer.setIsOn(false);
 		this.addComposer(equationsComposer);
 
 		PointsComposer pointsComposer = new PointsComposer(this.view,this.assembler);
-		pointsComposer.setIsOn(true);
 		this.addComposer(pointsComposer);
 	}
 

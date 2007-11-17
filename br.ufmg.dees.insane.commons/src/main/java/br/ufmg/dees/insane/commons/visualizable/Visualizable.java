@@ -67,6 +67,6 @@ public interface Visualizable{
 
     public boolean isOn();
 
-    public void setOn(boolean isOn);
+    public void setIsOn(boolean isOn);
 
 }//End of This Interface

@@ -133,7 +133,7 @@ public class ContoursElementsResultsVisualizable implements Visualizable, Serial
         return isOn;
     }
 
-    public void setOn(boolean isOn) {
+    public void setIsOn(boolean isOn) {
         this.isOn = isOn;
     }
 

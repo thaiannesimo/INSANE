@@ -273,16 +273,16 @@ public class DisplayDialog extends JFrame{
     public void view(ActionEvent event){
         this.state.getMeshVisualizable().setMeshOnOff(this.meshOnOffCheckBox.isSelected());
         this.state.getMeshVisualizable().setMeshStateOnOff(this.meshStateOnOffCheckBox.isSelected());
-        this.state.getEdgeVisualizable().setOn(this.meshOnOffCheckBox.isSelected());
+        this.state.getEdgeVisualizable().setIsOn(this.meshOnOffCheckBox.isSelected());
         this.state.getEdgeVisualizable().setStateOn(this.meshStateOnOffCheckBox.isSelected());
-        this.state.getVertexVisualizable().setOn(this.nodesOnOffCheckBox.isSelected());
+        this.state.getVertexVisualizable().setIsOn(this.nodesOnOffCheckBox.isSelected());
         this.state.getVertexVisualizable().setLabelOn(this.nodeLabelsCheckBox.isSelected());
         this.state.getVertexVisualizable().setCoordsOn(this.nodesCoordsCheckBox.isSelected());
-        this.state.getRestraintsVisualizable().setOn(this.restraintsCheckBox.isSelected());
-        this.state.getNodalLoadVisualizable().setOn(this.nodalsLoadsCheckBox.isSelected());
-        this.state.getElementLoadVisualizable().setOn(this.elementsLoadsCheckBox.isSelected());
+        this.state.getRestraintsVisualizable().setIsOn(this.restraintsCheckBox.isSelected());
+        this.state.getNodalLoadVisualizable().setIsOn(this.nodalsLoadsCheckBox.isSelected());
+        this.state.getElementLoadVisualizable().setIsOn(this.elementsLoadsCheckBox.isSelected());
 
-        this.state.getDegenerationVisualizable().setOn(this.gaussMarksOnOffCheckBox.isSelected());
+        this.state.getDegenerationVisualizable().setIsOn(this.gaussMarksOnOffCheckBox.isSelected());
         this.state.getDegenerationVisualizable().setMeshOn(this.gaussMeshOnOffCheckBox.isSelected());
 
         this.state.getFaceVisualizable().setLabelOn(this.elementsLabelsCheckBox.isSelected());

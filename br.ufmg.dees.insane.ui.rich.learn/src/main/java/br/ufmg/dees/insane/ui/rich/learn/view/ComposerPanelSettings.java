@@ -57,42 +57,42 @@ public class ComposerPanelSettings extends SettingsPanel{
 		nodesCheckBox.setText(bundle.getString("uiNodesComposersSettings"));
 		nodesCheckBox.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		nodesCheckBox.setMargin(new java.awt.Insets(0, 0, 0, 0));
-		nodesCheckBox.setSelected(parent.getView().getController().getComposer(NodesComposer.NODES_COMPOSER).isOn());
+		nodesCheckBox.setSelected(parent.getView().getController().getComposer(NodesComposer.NODES_COMPOSER).getVisualizable().isOn());
 
 		gaussCheckBox.setText(bundle.getString("uiGaussComposersSettings"));
 		gaussCheckBox.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		gaussCheckBox.setMargin(new java.awt.Insets(0, 0, 0, 0));
-		gaussCheckBox.setSelected(parent.getView().getController().getComposer(GaussComposer.GAUSS_COMPOSER).isOn());
+		gaussCheckBox.setSelected(parent.getView().getController().getComposer(GaussComposer.GAUSS_COMPOSER).getVisualizable().isOn());
 
 		pointsCheckBox.setText(bundle.getString("uiPointsComposersSettings"));
 		pointsCheckBox.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		pointsCheckBox.setMargin(new java.awt.Insets(0, 0, 0, 0));
-		pointsCheckBox.setSelected(parent.getView().getController().getComposer(PointsComposer.POINTS_COMPOSER).isOn());
+		pointsCheckBox.setSelected(parent.getView().getController().getComposer(PointsComposer.POINTS_COMPOSER).getVisualizable().isOn());
 
 		elementsCheckBox.setText(bundle.getString("uiElementsComposersSettings"));
 		elementsCheckBox.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		elementsCheckBox.setMargin(new java.awt.Insets(0, 0, 0, 0));
-		elementsCheckBox.setSelected(parent.getView().getController().getComposer(ElementsComposer.ELEMENTS_COMPOSER).isOn());
+		elementsCheckBox.setSelected(parent.getView().getController().getComposer(ElementsComposer.ELEMENTS_COMPOSER).getVisualizable().isOn());
 
 		equationsCheckBox.setText(bundle.getString("uiEquationsComposersSettings"));
 		equationsCheckBox.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		equationsCheckBox.setMargin(new java.awt.Insets(0, 0, 0, 0));
-		equationsCheckBox.setSelected(parent.getView().getController().getComposer(EquationsComposer.EQUATIONS_COMPOSER).isOn());
+		equationsCheckBox.setSelected(parent.getView().getController().getComposer(EquationsComposer.EQUATIONS_COMPOSER).getVisualizable().isOn());
 
 		restraintsCheckBox.setText(bundle.getString("uiRestraintsComposersSettings"));
 		restraintsCheckBox.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		restraintsCheckBox.setMargin(new java.awt.Insets(0, 0, 0, 0));
-		restraintsCheckBox.setSelected(parent.getView().getController().getComposer(RestraintsComposer.RESTRAINTS_COMPOSER).isOn());
+		restraintsCheckBox.setSelected(parent.getView().getController().getComposer(RestraintsComposer.RESTRAINTS_COMPOSER).getVisualizable().isOn());
 
 		nodalLoadsCheckBox.setText(bundle.getString("uiNodalLoadsComposersSettings"));
 		nodalLoadsCheckBox.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		nodalLoadsCheckBox.setMargin(new java.awt.Insets(0, 0, 0, 0));
-		nodalLoadsCheckBox.setSelected(parent.getView().getController().getComposer(NodalLoadsComposer.NODAL_LOADS_COMPOSER).isOn());
+		nodalLoadsCheckBox.setSelected(parent.getView().getController().getComposer(NodalLoadsComposer.NODAL_LOADS_COMPOSER).getVisualizable().isOn());
 
 		elementLoadsCheckBox.setText(bundle.getString("uiElementLoadsComposersSettings"));
 		elementLoadsCheckBox.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		elementLoadsCheckBox.setMargin(new java.awt.Insets(0, 0, 0, 0));
-		elementLoadsCheckBox.setSelected(parent.getView().getController().getComposer(ElementLoadsComposer.ELEMENT_LOAD_COMPOSER).isOn());
+		elementLoadsCheckBox.setSelected(parent.getView().getController().getComposer(ElementLoadsComposer.ELEMENT_LOAD_COMPOSER).getVisualizable().isOn());
 
 
 		javax.swing.GroupLayout composersPanelLayout = new javax.swing.GroupLayout(composersPanel);
@@ -136,22 +136,21 @@ public class ComposerPanelSettings extends SettingsPanel{
 	}
 
 	public void approvedPerform(){
-		parent.getView().getController().getComposer(NodesComposer.NODES_COMPOSER).setIsOn(nodesCheckBox.isSelected());
+		parent.getView().getController().getComposer(NodesComposer.NODES_COMPOSER).getVisualizable().setIsOn(nodesCheckBox.isSelected());
 
-		parent.getView().getController().getComposer(GaussComposer.GAUSS_COMPOSER).setIsOn(gaussCheckBox.isSelected());
+		parent.getView().getController().getComposer(GaussComposer.GAUSS_COMPOSER).getVisualizable().setIsOn(gaussCheckBox.isSelected());
 
-		parent.getView().getController().getComposer(PointsComposer.POINTS_COMPOSER).setIsOn(pointsCheckBox.isSelected());
+		parent.getView().getController().getComposer(PointsComposer.POINTS_COMPOSER).getVisualizable().setIsOn(pointsCheckBox.isSelected());
 
-		parent.getView().getController().getComposer(ElementsComposer.ELEMENTS_COMPOSER).setIsOn(elementsCheckBox.isSelected());
+		parent.getView().getController().getComposer(ElementsComposer.ELEMENTS_COMPOSER).getVisualizable().setIsOn(elementsCheckBox.isSelected());
 
-		parent.getView().getController().getComposer(EquationsComposer.EQUATIONS_COMPOSER).setIsOn(equationsCheckBox.isSelected());
+		parent.getView().getController().getComposer(EquationsComposer.EQUATIONS_COMPOSER).getVisualizable().setIsOn(equationsCheckBox.isSelected());
 
-		parent.getView().getController().getComposer(RestraintsComposer.RESTRAINTS_COMPOSER).setIsOn(restraintsCheckBox.isSelected());
+		parent.getView().getController().getComposer(RestraintsComposer.RESTRAINTS_COMPOSER).getVisualizable().setIsOn(restraintsCheckBox.isSelected());
 
+		parent.getView().getController().getComposer(ElementLoadsComposer.ELEMENT_LOAD_COMPOSER).getVisualizable().setIsOn(elementLoadsCheckBox.isSelected());
 
-		parent.getView().getController().getComposer(ElementLoadsComposer.ELEMENT_LOAD_COMPOSER).setIsOn(elementLoadsCheckBox.isSelected());
-
-		parent.getView().getController().getComposer(NodalLoadsComposer.NODAL_LOADS_COMPOSER).setIsOn(nodalLoadsCheckBox.isSelected());
+		parent.getView().getController().getComposer(NodalLoadsComposer.NODAL_LOADS_COMPOSER).getVisualizable().setIsOn(nodalLoadsCheckBox.isSelected());
 	}
 
 }

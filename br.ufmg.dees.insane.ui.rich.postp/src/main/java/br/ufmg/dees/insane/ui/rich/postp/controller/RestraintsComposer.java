@@ -39,6 +39,7 @@ import java.util.ListIterator;
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.visualizable.RestraintsVisualizable;
+import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.RestraintsDraw;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
@@ -51,7 +52,6 @@ public class RestraintsComposer implements Composable{
     private IView view;
     private ArrayList<Draw> restraintsDraw = new ArrayList<Draw>();
     private ArrayList<Draw> restraintsOnMeshStateDraw = new ArrayList<Draw>();
-    private boolean isOn = true;
     public static final String RESTRAINTS_COMPOSER = "RESTRAINTS_COMPOSER";
     private LinkedList<Vertex> vertices;
 
@@ -299,14 +299,6 @@ public class RestraintsComposer implements Composable{
 
     }
 
-    public boolean isOn(){
-	return isOn;
-    }
-
-    public void setIsOn(boolean isOn){
-	this.isOn = isOn;
-    }
-
     public String getLabel(){
 	return RestraintsComposer.RESTRAINTS_COMPOSER;
     }
@@ -322,5 +314,17 @@ public class RestraintsComposer implements Composable{
 	// TODO Auto-generated method stub
 
     }
+
+	@Override
+	public Visualizable getVisualizable() {
+		// TODO Auto-generated method stub
+		return restraintsVisualizable;
+	}
+
+	@Override
+	public void setVisualizable(Visualizable visualizable) {
+		this.restraintsVisualizable = (RestraintsVisualizable) visualizable;
+		
+	}
 
 }// end of this class

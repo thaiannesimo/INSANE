@@ -39,6 +39,7 @@ import java.util.ListIterator;
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.visualizable.VertexVisualizable;
+import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.MarkDraw;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
@@ -53,7 +54,6 @@ public class VerticesComposer implements Composable{
     private IView view;
     private ArrayList<Draw> verticesDraw = new ArrayList<Draw>();
     private ArrayList<Draw> verticesStateDraw = new ArrayList<Draw>();
-    private boolean isOn = true;
     public static final String VERTICES_COMPOSER = "VERTICES_COMPOSER";
     private LinkedList<Vertex> vertices;
     private VertexVisualizable vertexVisualizable;
@@ -229,14 +229,6 @@ public class VerticesComposer implements Composable{
         // TODO Auto-generated method stub
     }
 
-    public boolean isOn(){
-        return isOn;
-    }
-
-    public void setIsOn(boolean isOn){
-        this.isOn = isOn;
-    }
-
     public String getLabel(){
         return VerticesComposer.VERTICES_COMPOSER;
     }
@@ -275,5 +267,17 @@ public class VerticesComposer implements Composable{
         return false;
 
     }
+
+	@Override
+	public Visualizable getVisualizable() {
+		// TODO Auto-generated method stub
+		return vertexVisualizable;
+	}
+
+	@Override
+	public void setVisualizable(Visualizable visualizable) {
+		this.vertexVisualizable = (VertexVisualizable)visualizable;
+		
+	}
     
 }// end of this class

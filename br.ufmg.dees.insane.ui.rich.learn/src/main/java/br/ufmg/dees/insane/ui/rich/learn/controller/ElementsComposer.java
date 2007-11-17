@@ -10,6 +10,7 @@ import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.visualizable.FaceVisualizable;
+import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.ElementDraw;
 import br.ufmg.dees.insane.model.femModel.element.Element;
@@ -24,7 +25,6 @@ public class ElementsComposer implements Composable{
 	private Assembler assembler;
 	private IView view;
 	private ArrayList<Draw> elements  = new ArrayList<Draw>();
-	private boolean isOn = true;
 	private FaceVisualizable faceVisualizable;
 	public static final String ELEMENTS_COMPOSER = "ELEMENTS_COMPOSER";
 
@@ -176,18 +176,6 @@ public class ElementsComposer implements Composable{
 
 //	********************************************************************************************************
 
-	public boolean isOn() {
-		return isOn;
-	}
-
-//	********************************************************************************************************
-
-	public void setIsOn(boolean isOn){
-		this.isOn = isOn;
-	}
-
-//	********************************************************************************************************
-
 	public String getLabel() {
 		return ElementsComposer.ELEMENTS_COMPOSER;
 	}
@@ -199,6 +187,18 @@ public class ElementsComposer implements Composable{
 			draw.setSelected(false);
 			view.getController().getSelection().remove(draw.getRepresents());
 		}
+	}
+
+	@Override
+	public Visualizable getVisualizable() {
+		// TODO Auto-generated method stub
+		return faceVisualizable;
+	}
+
+	@Override
+	public void setVisualizable(Visualizable visualizable) {
+		this.faceVisualizable = (FaceVisualizable) visualizable;
+		
 	}
 
 

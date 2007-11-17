@@ -40,6 +40,7 @@ import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.visualizable.EdgeVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.VertexVisualizable;
+import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.LineDraw;
 import br.ufmg.dees.insane.draw.MarkDraw;
@@ -57,7 +58,6 @@ public class ModalAnalysisComposer implements Composable{
     private IView view;
     private ArrayList<Draw> verticesStateDraw = new ArrayList<Draw>();
     private ArrayList<Draw> edgesOnMeshStateDraw = new ArrayList<Draw>();
-    private boolean isOn = true;
     public static final String EDGES_COMPOSER = "EDGES_COMPOSER";
     private LinkedList<Edge> edges;
     private LinkedList<Vertex> vertices;
@@ -229,14 +229,6 @@ public class ModalAnalysisComposer implements Composable{
 	// TODO Auto-generated method stub
     }
 
-    public boolean isOn(){
-	return isOn;
-    }
-
-    public void setIsOn(boolean isOn){
-	this.isOn = isOn;
-    }
-
     public String getLabel(){
 	return ModalAnalysisComposer.EDGES_COMPOSER;
     }
@@ -251,5 +243,17 @@ public class ModalAnalysisComposer implements Composable{
     public void unSelectAll(){
 	// TODO Auto-generated method stub
     }
+
+	@Override
+	public Visualizable getVisualizable() {
+		// TODO Auto-generated method stub
+		return meshVisualizable;
+	}
+
+	@Override
+	public void setVisualizable(Visualizable visualizable) {
+		this.meshVisualizable = (MeshVisualizable) visualizable;
+		
+	}
 
 }// end of this class

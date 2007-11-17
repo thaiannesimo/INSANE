@@ -8,6 +8,8 @@ import java.util.ListIterator;
 
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.view.IView;
+import br.ufmg.dees.insane.commons.visualizable.AxisVisualizable;
+import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.draw.AxisDrawLocal;
 import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.util.IPoint3d;
@@ -17,8 +19,8 @@ import br.ufmg.dees.insane.util.IPoint3d;
 public class AxisComposer implements Composable{
 
 	private IView view;
+	private AxisVisualizable axisVisualizable;
 	private ArrayList<Draw> axis  = new ArrayList<Draw>();
-	private boolean isOn = true;
 	public static final String AXIS_COMPOSER = "AXIS_COMPOSER";
 
 //	********************************************************************************************************	
@@ -30,6 +32,7 @@ public class AxisComposer implements Composable{
 
 	public AxisComposer(IView view){
 		this.view = view;
+		this.axisVisualizable = view.getViewState().getAxisVisualizable();
 	}
 
 //	********************************************************************************************************
@@ -97,18 +100,6 @@ public class AxisComposer implements Composable{
 
 //	********************************************************************************************************
 
-	public boolean isOn() {
-		return isOn;
-	}
-
-//	********************************************************************************************************
-
-	public void setIsOn(boolean isOn){
-		this.isOn = isOn;
-	}
-
-//	********************************************************************************************************
-
 	public String getLabel() {
 		return AxisComposer.AXIS_COMPOSER;
 	}
@@ -119,6 +110,18 @@ public class AxisComposer implements Composable{
 
 	public void unSelectAll() {
 	}
+
+	@Override
+	public Visualizable getVisualizable() {
+		// TODO Auto-generated method stub
+		return axisVisualizable;
+	}
+
+	@Override
+	public void setVisualizable(Visualizable visualizable) {
+		this.axisVisualizable = (AxisVisualizable) visualizable;		
+	}
+
 
 
 //	********************************************************************************************************

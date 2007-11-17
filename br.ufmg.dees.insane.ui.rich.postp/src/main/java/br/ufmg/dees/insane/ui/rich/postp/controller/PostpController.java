@@ -129,44 +129,44 @@ public class PostpController extends Controller{
         this.clearComposers();
 
         restraintsComposer = new RestraintsComposer(this.view,this.vertices);
-        restraintsComposer.setIsOn(true);
+        restraintsComposer.getVisualizable().setIsOn(true);
         this.addComposer(restraintsComposer);
 
         facesComposer = new FacesComposer(this.view,this.modelFemMesh);
-        facesComposer.setIsOn(true);
+        facesComposer.getVisualizable().setIsOn(true);
         this.addComposer(facesComposer);
 
         contoursNodalResultsComposer = new ContoursNodalResultsComposer(this.view,this.modelFemMesh);
-        contoursNodalResultsComposer.setIsOn(true);
+        contoursNodalResultsComposer.getVisualizable().setIsOn(true);
         this.addComposer(contoursNodalResultsComposer);
 
         contoursElementResultsComposer = new ContoursElementResultsComposer(this.view,this.modelFemMesh, this.modelDegenerationMesh);
-        contoursElementResultsComposer.setIsOn(true);
+        contoursElementResultsComposer.getVisualizable().setIsOn(true);
         this.addComposer(contoursElementResultsComposer);
 
         nodalLoadsComposer = new NodalLoadsComposer(this.view,this.vertices);
-        nodalLoadsComposer.setIsOn(true);
+        nodalLoadsComposer.getVisualizable().setIsOn(true);
         this.addComposer(nodalLoadsComposer);
 
         edgesComposer = new EdgesComposer(this.view,this.edges);
-        edgesComposer.setIsOn(true);
+        edgesComposer.getVisualizable().setIsOn(true);
         this.addComposer(edgesComposer);
 
         verticesComposer = new VerticesComposer(this.view,this.vertices);
-        verticesComposer.setIsOn(true);
+        verticesComposer.getVisualizable().setIsOn(true);
         this.addComposer(verticesComposer);
 
         modalAnalysisComposer = new ModalAnalysisComposer(this.view,this.modelFemMesh);
         modalAnalysisComposer.reset();
-        modalAnalysisComposer.setIsOn(false);
+        modalAnalysisComposer.getVisualizable().setIsOn(false);
         this.addComposer(modalAnalysisComposer);
 
         degenerationComposer = new DegenerationComposer(this.view,this.gaussVertex);
-        degenerationComposer.setIsOn(true);
+        degenerationComposer.getVisualizable().setIsOn(true);
         this.addComposer(degenerationComposer);
         
         elementValuesComposer = new ElementValuesComposer(this.view,this.modelFemMesh);
-        elementValuesComposer.setIsOn(true);
+        elementValuesComposer.getVisualizable().setIsOn(true);
         this.addComposer(elementValuesComposer);
 
     }
@@ -225,7 +225,7 @@ public class PostpController extends Controller{
         Iterator<Composable> it = composers.iterator();
         while(it.hasNext()){
             composable = it.next();
-            if(composable.isOn()){
+            if(composable.getVisualizable().isOn()){
                 composable.draw(g);
             }
         }
@@ -748,7 +748,7 @@ public class PostpController extends Controller{
         Iterator<Composable> it = composers.iterator();
         while(it.hasNext()){
             Composable composable = it.next();
-            if(composable.isOn()){
+            if(composable.getVisualizable().isOn()){
                 composable.compose();
             }
         }

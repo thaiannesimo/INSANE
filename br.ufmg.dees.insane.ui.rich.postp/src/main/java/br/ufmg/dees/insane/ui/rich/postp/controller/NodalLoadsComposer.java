@@ -39,6 +39,7 @@ import java.util.ListIterator;
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.visualizable.NodalLoadVisualizable;
+import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.NodalLoadDraw;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
@@ -51,7 +52,6 @@ public class NodalLoadsComposer implements Composable{
     private IView view;
     private ArrayList<Draw> nodalLoadsDraw = new ArrayList<Draw>();
     private ArrayList<Draw> nodalLoadsOnMeshStateDraw = new ArrayList<Draw>();
-    private boolean isOn = true;
     public static final String NODAL_LOADS_COMPOSER = "NODAL_LOADS_COMPOSER";
     private LinkedList<Vertex> vertices;
 
@@ -371,14 +371,6 @@ public class NodalLoadsComposer implements Composable{
 
     }
 
-    public boolean isOn(){
-        return isOn;
-    }
-
-    public void setIsOn(boolean isOn){
-        this.isOn = isOn;
-    }
-
     public String getLabel(){
         return NodalLoadsComposer.NODAL_LOADS_COMPOSER;
     }
@@ -392,6 +384,18 @@ public class NodalLoadsComposer implements Composable{
 	@Override
 	public void unSelectAll() {
 		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public Visualizable getVisualizable() {
+		// TODO Auto-generated method stub
+		return nodalLoadVisualizable;
+	}
+
+	@Override
+	public void setVisualizable(Visualizable visualizable) {
+		this.nodalLoadVisualizable = (NodalLoadVisualizable) visualizable;
 		
 	}
 

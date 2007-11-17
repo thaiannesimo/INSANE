@@ -12,6 +12,7 @@ import java.util.Locale;
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.visualizable.VertexVisualizable;
+import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.MarkDraw;
 import br.ufmg.dees.insane.draw.StringDraw;
@@ -36,7 +37,6 @@ public class NodesComposer implements Composable{
 	private IView view;
 	private MeshPrepModel meshPrepModel;
 	private ArrayList<Draw> pointsDrawList;
-	private boolean isOn = true;
 	private VertexVisualizable vertexViewState;
 	public static final String NODES_COMPOSER = "NODES_COMPOSER";
 	
@@ -205,28 +205,6 @@ public class NodesComposer implements Composable{
 
 //	****************************************************************************
 		
-	/** */
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.commons.controller.Composable#isOn()
-	 */
-	public boolean isOn() 
-	{
-		return isOn;
-	}
-
-//	****************************************************************************
-		
-	/** */
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.commons.controller.Composable#setIsOn(boolean)
-	 */
-	public void setIsOn(boolean isOn)
-	{
-		this.isOn = isOn;
-	}
-
-//	****************************************************************************
-		
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.commons.controller.Composable#getLabel()
 	 */
@@ -261,6 +239,18 @@ public class NodesComposer implements Composable{
 	 */
 	public ArrayList<Draw> getPointsDrawList() {
 		return pointsDrawList;
+	}
+
+	@Override
+	public Visualizable getVisualizable() {
+		// TODO Auto-generated method stub
+		return vertexViewState;
+	}
+
+	@Override
+	public void setVisualizable(Visualizable visualizable) {
+		this.vertexViewState = (VertexVisualizable) visualizable;
+		
 	}
 	
 //  ****************************************************************************

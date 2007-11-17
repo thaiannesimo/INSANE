@@ -13,6 +13,7 @@ import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.visualizable.EdgeVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.FaceVisualizable;
+import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.draw.AreaGPDraw;
 import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.HoleGPDraw;
@@ -39,7 +40,6 @@ public class FacesComposer implements Composable{
 	private PrepModel prepModel;
 	private ArrayList<Draw> facesDrawList;
     private ArrayList<Draw> holesDrawList;
-	private boolean isOn = true;
 	private EdgeVisualizable edgeViewState;
 	private FaceVisualizable faceViewState;
 	public static final String FACES_COMPOSER = "FACES_COMPOSER";
@@ -268,28 +268,6 @@ public class FacesComposer implements Composable{
 
 //	****************************************************************************
 		
-	/** */
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.commons.controller.Composable#isOn()
-	 */
-	public boolean isOn() 
-	{
-		return isOn;
-	}
-
-//	****************************************************************************
-		
-	/** */
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.commons.controller.Composable#setIsOn(boolean)
-	 */
-	public void setIsOn(boolean isOn)
-	{
-		this.isOn = isOn;
-	}
-
-//	****************************************************************************
-		
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.commons.controller.Composable#getLabel()
 	 */
@@ -332,6 +310,18 @@ public class FacesComposer implements Composable{
 	 */
 	public ArrayList<Draw> getHolesDrawList() {
 		return holesDrawList;
+	}
+
+	@Override
+	public Visualizable getVisualizable() {
+		// TODO Auto-generated method stub
+		return faceViewState;
+	}
+
+	@Override
+	public void setVisualizable(Visualizable visualizable) {
+		this.faceViewState = (FaceVisualizable) visualizable;
+		
 	}
 	
 //  ****************************************************************************

@@ -35,6 +35,8 @@ import java.util.ListIterator;
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.view.IView;
+import br.ufmg.dees.insane.commons.visualizable.ElementLoadVisualizable;
+import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.ElementLoadDraw;
 import br.ufmg.dees.insane.model.femModel.element.Element;
@@ -53,8 +55,8 @@ public class ElementLoadsComposer implements Composable{
 
 	private IView view;
 	private ArrayList<Draw> elementValuesDraw = new ArrayList<Draw>();
-	private boolean isOn = true;
 	private Assembler assembler;
+	private ElementLoadVisualizable elementLoadVisualizable;
 	public static final String ELEMENT_LOAD_COMPOSER = "ELEMENT_LOAD_COMPOSER";
 
 	public ElementLoadsComposer(){
@@ -63,6 +65,7 @@ public class ElementLoadsComposer implements Composable{
 	public ElementLoadsComposer(IView view, Assembler assembler){
 		this.view = view;
 		this.assembler = assembler;
+		this.elementLoadVisualizable = view.getViewState().getElementLoadVisualizable();
 	}
 
 	@SuppressWarnings("unchecked")
@@ -161,14 +164,6 @@ public class ElementLoadsComposer implements Composable{
 
 	}
 
-	public boolean isOn(){
-		return isOn;
-	}
-
-	public void setIsOn(boolean isOn){
-		this.isOn = isOn;
-	}
-
 	public String getLabel(){
 		return ElementLoadsComposer.ELEMENT_LOAD_COMPOSER;
 	}
@@ -183,6 +178,18 @@ public class ElementLoadsComposer implements Composable{
 	public void unSelectAll() {
 		// TODO Auto-generated method stub
 
+	}
+
+	@Override
+	public Visualizable getVisualizable() {
+		// TODO Auto-generated method stub
+		return elementLoadVisualizable;
+	}
+
+	@Override
+	public void setVisualizable(Visualizable visualizable) {
+		this.elementLoadVisualizable = (ElementLoadVisualizable)visualizable;
+		
 	}
 
 }// end of this class

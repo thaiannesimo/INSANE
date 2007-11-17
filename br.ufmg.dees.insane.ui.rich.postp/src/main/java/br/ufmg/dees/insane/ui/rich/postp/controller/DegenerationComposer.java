@@ -39,6 +39,7 @@ import java.util.ListIterator;
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.visualizable.DegenerationVisualizable;
+import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.MarkDraw;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
@@ -51,7 +52,6 @@ public class DegenerationComposer implements Composable{
 
     private IView view;
     private ArrayList<Draw> degenerationDraw = new ArrayList<Draw>();
-    private boolean isOn = true;
     public static final String DEGENERATION_COMPOSER = "DEGENERATION_COMPOSER";
     private LinkedList<Vertex> degenerations;
     private DegenerationVisualizable degenerationVisualizable;
@@ -179,14 +179,6 @@ public class DegenerationComposer implements Composable{
         // TODO Auto-generated method stub
     }
 
-    public boolean isOn(){
-        return isOn;
-    }
-
-    public void setIsOn(boolean isOn){
-        this.isOn = isOn;
-    }
-
     public String getLabel(){
         return DegenerationComposer.DEGENERATION_COMPOSER;
     }
@@ -202,5 +194,17 @@ public class DegenerationComposer implements Composable{
         // TODO Auto-generated method stub
         
     }
+
+	@Override
+	public Visualizable getVisualizable() {
+		// TODO Auto-generated method stub
+		return degenerationVisualizable;
+	}
+
+	@Override
+	public void setVisualizable(Visualizable visualizable) {
+		this.degenerationVisualizable = (DegenerationVisualizable) visualizable;
+		
+	}
 
 }// end of this class

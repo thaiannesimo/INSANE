@@ -12,6 +12,7 @@ import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.visualizable.DegenerationVisualizable;
+import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.MarkDraw;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
@@ -28,7 +29,6 @@ public class GaussComposer implements Composable {
 	private Assembler assembler;
 	private IView view;
 	private ArrayList<Draw> gaussMarks  = new ArrayList<Draw>();
-	private boolean isOn = true;
 	private DegenerationVisualizable degenerationVisualizable;
 	public static final String GAUSS_COMPOSER = "GAUSS_COMPOSER";
 
@@ -158,16 +158,6 @@ public class GaussComposer implements Composable {
 
 //	********************************************************************************************************
 
-	public boolean isOn() {
-		return isOn;
-	}
-
-//	********************************************************************************************************
-
-	public void setIsOn(boolean isOn){
-		this.isOn = isOn;
-	}
-
 	@Override
 	public boolean contains(IPoint3d arg0) {
 		// TODO Auto-generated method stub
@@ -182,6 +172,16 @@ public class GaussComposer implements Composable {
 			draw.setSelected(false);
 			view.getController().getSelection().remove(draw.getRepresents());
 		}
+	}
+
+	@Override
+	public Visualizable getVisualizable() {
+		return degenerationVisualizable;
+	}
+
+	@Override
+	public void setVisualizable(Visualizable visualizable) {
+		this.degenerationVisualizable = (DegenerationVisualizable) visualizable;
 	}
 
 //	********************************************************************************************************

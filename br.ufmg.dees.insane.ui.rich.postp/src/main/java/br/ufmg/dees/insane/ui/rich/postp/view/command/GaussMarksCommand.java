@@ -46,10 +46,10 @@ public class GaussMarksCommand implements Command{
 	public void execute(){
 		
 		if(((PostpViewState)parent.getView().getViewState()).getDegenerationVisualizable().isOn()){
-			((PostpViewState)parent.getView().getViewState()).getDegenerationVisualizable().setOn(false);
+			((PostpViewState)parent.getView().getViewState()).getDegenerationVisualizable().setIsOn(false);
 			parent.getView().getDrawingArea().setRepainting(false);
 		}else{
-			((PostpViewState)parent.getView().getViewState()).getDegenerationVisualizable().setOn(true);
+			((PostpViewState)parent.getView().getViewState()).getDegenerationVisualizable().setIsOn(true);
 			parent.getView().getDrawingArea().setRepainting(true);
 			parent.getView().getDrawingArea().repaint();
 		}

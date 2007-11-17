@@ -88,10 +88,10 @@ public class CaptureImage{
 		PostpViewState state = (PostpViewState)(intFrame).getView().getViewState();
 		intFrame.getView().getDrawingArea().setBackground(Color.WHITE);
 		state.bgcolor = Color.WHITE;
-		state.getFaceVisualizable().setOn(true);
-		state.getEdgeVisualizable().setOn(true);
+		state.getFaceVisualizable().setIsOn(true);
+		state.getEdgeVisualizable().setIsOn(true);
 		state.getEdgeVisualizable().setColor(new Color(0, 0, 0));
-		(state).getMeshVisualizable().setOn(true);
+		(state).getMeshVisualizable().setIsOn(true);
 		// cor laranja insane=new Color(255,156,0)
 		
 		Iterator<ImageWriter> writers = ImageIO.getImageWritersByFormatName("PNG");

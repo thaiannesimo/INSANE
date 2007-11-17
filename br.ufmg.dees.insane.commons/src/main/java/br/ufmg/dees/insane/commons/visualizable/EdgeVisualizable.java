@@ -124,7 +124,7 @@ public class EdgeVisualizable implements Visualizable, Serializable{
 	public boolean isOn() {
 		return isOn;
 	}
-	public void setOn(boolean isOn) {
+	public void setIsOn(boolean isOn) {
 		this.isOn = isOn;
 	}
 	public float getWidth() {

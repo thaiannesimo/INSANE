@@ -38,6 +38,7 @@ import java.util.LinkedList;
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.view.GeometricTransformation;
 import br.ufmg.dees.insane.commons.view.IView;
+import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
@@ -56,7 +57,6 @@ import br.ufmg.dees.insane.util.IPoint3d;
 public class ContoursNodalResultsComposer implements Composable{
 
     private IView view;
-    private boolean isOn = true;
     public static final String CONTOURS_NODAL_RESULTS = "CONTOURS_NODAL_RESULTS";
 
     private HalfEdgeDataStructure modelFemMesh;
@@ -278,14 +278,6 @@ public class ContoursNodalResultsComposer implements Composable{
 	// TODO Auto-generated method stub
     }
 
-    public boolean isOn(){
-	return isOn;
-    }
-
-    public void setIsOn(boolean isOn){
-	this.isOn = isOn;
-    }
-
     public String getLabel(){
 	return ContoursNodalResultsComposer.CONTOURS_NODAL_RESULTS;
     }
@@ -300,5 +292,17 @@ public class ContoursNodalResultsComposer implements Composable{
     public void unSelectAll() {
 	// TODO Auto-generated method stub
     }
+
+	@Override
+	public Visualizable getVisualizable() {
+		// TODO Auto-generated method stub
+		return meshvisualizable;
+	}
+
+	@Override
+	public void setVisualizable(Visualizable visualizable) {
+		this.meshvisualizable = (MeshVisualizable) visualizable;
+		
+	}
 
 }// end of this class

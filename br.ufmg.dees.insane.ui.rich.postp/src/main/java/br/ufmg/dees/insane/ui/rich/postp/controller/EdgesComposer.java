@@ -38,6 +38,7 @@ import java.util.ListIterator;
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.visualizable.EdgeVisualizable;
+import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.LineDraw;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
@@ -55,7 +56,6 @@ public class EdgesComposer implements Composable{
     private EdgeVisualizable edgeVisualizable;
     private MeshVisualizable meshVisualizable;
 
-    private boolean isOn = true;
     public static final String EDGES_COMPOSER = "EDGES_COMPOSER";
 
     public EdgesComposer(){
@@ -177,14 +177,6 @@ public class EdgesComposer implements Composable{
 
     }
 
-    public boolean isOn(){
-	return isOn;
-    }
-
-    public void setIsOn(boolean isOn){
-	this.isOn = isOn;
-    }
-
     public String getLabel(){
 	return EdgesComposer.EDGES_COMPOSER;
     }
@@ -200,5 +192,17 @@ public class EdgesComposer implements Composable{
 	// TODO Auto-generated method stub
 
     }
+
+	@Override
+	public Visualizable getVisualizable() {
+		// TODO Auto-generated method stub
+		return edgeVisualizable;
+	}
+
+	@Override
+	public void setVisualizable(Visualizable visualizable) {
+		this.edgeVisualizable = (EdgeVisualizable) visualizable;
+		
+	}
 
 }// end of this class

@@ -12,6 +12,7 @@ import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.visualizable.VertexVisualizable;
+import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.MarkDraw;
 import br.ufmg.dees.insane.model.femModel.node.Node;
@@ -25,7 +26,6 @@ public class NodesComposer implements Composable{
 	private Assembler assembler;
 	private IView view;
 	private ArrayList<Draw> nodes  = new ArrayList<Draw>();
-	private boolean isOn = true;
 	private VertexVisualizable vertexVisualizable;
 	public static final String NODES_COMPOSER = "NODES_COMPOSER";
 
@@ -172,18 +172,6 @@ public class NodesComposer implements Composable{
 
 //	********************************************************************************************************
 
-	public boolean isOn() {
-		return isOn;
-	}
-
-//	********************************************************************************************************
-
-	public void setIsOn(boolean isOn){
-		this.isOn = isOn;
-	}
-
-//	********************************************************************************************************
-
 	public String getLabel() {
 		return NodesComposer.NODES_COMPOSER;
 	}
@@ -202,6 +190,18 @@ public class NodesComposer implements Composable{
 			draw.setSelected(false);
 			view.getController().getSelection().remove(draw.getRepresents());
 		}
+	}
+
+	@Override
+	public Visualizable getVisualizable() {
+		// TODO Auto-generated method stub
+		return vertexVisualizable;
+	}
+
+	@Override
+	public void setVisualizable(Visualizable visualizable) {
+		this.vertexVisualizable = (VertexVisualizable) visualizable;
+		
 	}
 
 

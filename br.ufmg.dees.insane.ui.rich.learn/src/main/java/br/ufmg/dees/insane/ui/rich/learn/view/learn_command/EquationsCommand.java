@@ -30,7 +30,6 @@ import java.util.ResourceBundle;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.ui.rich.learn.controller.EquationsComposer;
 import br.ufmg.dees.insane.ui.rich.learn.controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
 
@@ -104,7 +103,7 @@ public class EquationsCommand implements Command, Cloneable {
 	
 	public void setVisibleComposers(){
 		((LearnController)parent.getView().getController()).init();
-		((LearnController)parent.getView().getController()).getComposer(EquationsComposer.EQUATIONS_COMPOSER).setIsOn(true);
+		//((LearnController)parent.getView().getController()).getComposer(EquationsComposer.EQUATIONS_COMPOSER).setIsOn(true);
 	}
 
 //********************************************************************************************************

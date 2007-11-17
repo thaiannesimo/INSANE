@@ -93,15 +93,15 @@ public class XYPlotController extends Controller{
         this.clearComposers();
 
         axisComposer = new AxisComposer(this.view, this.axis);
-        axisComposer.setIsOn(true);
+        axisComposer.getVisualizable().setIsOn(true);
         this.addComposer(axisComposer);
 
         markComposer = new MarkComposer(this.view, this.sequences);
-        markComposer.setIsOn(true);
+        markComposer.getVisualizable().setIsOn(true);
         this.addComposer(markComposer);
 
         sequenceComposer = new SequenceComposer(this.view, this.sequences);
-        sequenceComposer.setIsOn(true);
+        sequenceComposer.getVisualizable().setIsOn(true);
         this.addComposer(sequenceComposer);
 
     }
@@ -230,7 +230,7 @@ public class XYPlotController extends Controller{
         Iterator<Composable> it = composers.iterator();
         while (it.hasNext()) {
             composable = it.next();
-            if (composable.isOn()) {
+            if (composable.getVisualizable().isOn()) {
                 composable.draw(g);
             }
         }
@@ -389,7 +389,7 @@ public class XYPlotController extends Controller{
         Iterator<Composable> it = composers.iterator();
         while (it.hasNext()) {
             Composable composable = it.next();
-            if (composable.isOn()) {
+            if (composable.getVisualizable().isOn()) {
                 composable.compose();
             }
         }

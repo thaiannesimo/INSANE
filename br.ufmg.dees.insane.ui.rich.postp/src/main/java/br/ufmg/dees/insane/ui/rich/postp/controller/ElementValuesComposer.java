@@ -34,6 +34,8 @@ import java.util.LinkedList;
 
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.view.IView;
+import br.ufmg.dees.insane.commons.visualizable.ElementLoadVisualizable;
+import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.ElementLoadDraw;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
@@ -45,10 +47,9 @@ public class ElementValuesComposer implements Composable{
 
     private IView view;
     private ArrayList<Draw> elementValuesDraw = new ArrayList<Draw>();
-    private boolean isOn = true;
 
     private HalfEdgeDataStructure modelFemMesh;
-    //  private FaceVisualizable faceVisualizable;
+    private ElementLoadVisualizable elementLoadVisualizable;
 
     public static final String ELEMENT_VALUE_COMPOSER = "ELEMENT_VALUE_COMPOSER";
 
@@ -59,7 +60,7 @@ public class ElementValuesComposer implements Composable{
     public ElementValuesComposer(IView view, HalfEdgeDataStructure model){
 	this.view = view;
 	this.modelFemMesh = model;
-//	this.faceVisualizable = ((PostpViewState)view.getViewState()).getFaceVisualizable();
+	this.elementLoadVisualizable = view.getViewState().getElementLoadVisualizable();
     }
 
     public void compose(){
@@ -143,14 +144,6 @@ public class ElementValuesComposer implements Composable{
 
     }
 
-    public boolean isOn(){
-	return isOn;
-    }
-
-    public void setIsOn(boolean isOn){
-	this.isOn = isOn;
-    }
-
     public String getLabel(){
 	return ElementValuesComposer.ELEMENT_VALUE_COMPOSER;
     }
@@ -166,5 +159,17 @@ public class ElementValuesComposer implements Composable{
 	// TODO Auto-generated method stub
 
     }
+
+	@Override
+	public Visualizable getVisualizable() {
+		// TODO Auto-generated method stub
+		return elementLoadVisualizable;
+	}
+
+	@Override
+	public void setVisualizable(Visualizable visualizable) {
+		this.elementLoadVisualizable = (ElementLoadVisualizable) visualizable;
+		
+	}
 
 }// end of this class

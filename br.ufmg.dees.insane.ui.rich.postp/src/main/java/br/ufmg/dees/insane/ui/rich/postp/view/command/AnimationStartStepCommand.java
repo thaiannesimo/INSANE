@@ -70,7 +70,7 @@ public class AnimationStartStepCommand implements Command{
                 thread.start();
             }else if(this.parent.getModel().getStepValue(StepPostp.SOLUTION_TYPE).equals("ModalVibration")){
                // ((PostpController)this.parent.getView().getController()).getModalAnalysisComposer().reset();
-                ((PostpController)this.parent.getView().getController()).getModalAnalysisComposer().setIsOn(true);
+                ((PostpController)this.parent.getView().getController()).getModalAnalysisComposer().getVisualizable().setIsOn(true);
                 ((PostpViewState)this.parent.getView().getViewState()).getMeshVisualizable().setMeshStateOnOff(false);
                 ((PostpViewState)this.parent.getView().getViewState()).setAnimationActiveted(true);
                 StartModalVibration start = new StartModalVibration(this.parent);

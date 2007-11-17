@@ -192,7 +192,7 @@ public class ScaleColorsVisualizable  implements Visualizable, Serializable{
         return isOn;
     }
 
-    public void setOn(boolean isOn) {
+    public void setIsOn(boolean isOn) {
         this.isOn = isOn;
     }
 
@@ -305,7 +305,5 @@ public class ScaleColorsVisualizable  implements Visualizable, Serializable{
 		// TODO Auto-generated method stub
 		
 	}
-
-
 
 }// end of this class

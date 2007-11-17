@@ -10,6 +10,8 @@ import java.util.ListIterator;
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.view.IView;
+import br.ufmg.dees.insane.commons.visualizable.RestraintsVisualizable;
+import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.RestraintsDraw;
 import br.ufmg.dees.insane.model.femModel.node.Node;
@@ -23,7 +25,7 @@ public class RestraintsComposer implements Composable{
 	private Assembler assembler;
 	private IView view;
 	private ArrayList<Draw> restraintsDraw  = new ArrayList<Draw>();
-	private boolean isOn = true;
+	private RestraintsVisualizable restraintsVisualizable;
 	public static final String RESTRAINTS_COMPOSER = "RESTRAINTS_COMPOSER";
 
 //********************************************************************************************************
@@ -36,6 +38,7 @@ public class RestraintsComposer implements Composable{
 	public RestraintsComposer(IView view, Assembler assembler){
 		this.view = view;
 		this.assembler = assembler; 
+		this.restraintsVisualizable = view.getViewState().getRestraintsVisualizable();
 	}
 
 //********************************************************************************************************
@@ -198,18 +201,6 @@ public class RestraintsComposer implements Composable{
 
 //********************************************************************************************************
 		
-	public boolean isOn() {
-		return isOn;
-	}
-
-//********************************************************************************************************
-		
-	public void setIsOn(boolean isOn){
-		this.isOn = isOn;
-	}
-
-//********************************************************************************************************
-		
 	public String getLabel() {
 		return RestraintsComposer.RESTRAINTS_COMPOSER;
 	}
@@ -231,6 +222,16 @@ public class RestraintsComposer implements Composable{
 			draw.setSelected(false);
 			selections.remove(draw.getRepresents());
 		}
+	}
+
+	@Override
+	public Visualizable getVisualizable() {
+		return restraintsVisualizable;
+	}
+
+	@Override
+	public void setVisualizable(Visualizable visualizable) {
+		this.restraintsVisualizable = (RestraintsVisualizable) visualizable;
 	}
 
 //***********************************************************************************************************************

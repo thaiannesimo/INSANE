@@ -46,10 +46,10 @@ public class VertexCommand implements Command{
 	
 	public void execute(){
 		if(((PostpViewState)parent.getView().getViewState()).getVertexVisualizable().isOn()){
-			((PostpViewState)parent.getView().getViewState()).getVertexVisualizable().setOn(false);
+			((PostpViewState)parent.getView().getViewState()).getVertexVisualizable().setIsOn(false);
 			parent.getView().getDrawingArea().setRepainting(false);
 		}else{
-			((PostpViewState)parent.getView().getViewState()).getVertexVisualizable().setOn(true);
+			((PostpViewState)parent.getView().getViewState()).getVertexVisualizable().setIsOn(true);
 			parent.getView().getDrawingArea().setRepainting(true);
 			parent.getView().getDrawingArea().repaint();
 		}

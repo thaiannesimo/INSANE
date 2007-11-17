@@ -60,7 +60,7 @@ public class AxisPanelSettings extends SettingsPanel{
 		visibleCheckBox.setText(bundle.getString("uiVisibleAxisXYZSettings"));
 		visibleCheckBox.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		visibleCheckBox.setMargin(new java.awt.Insets(0, 0, 0, 0));
-		visibleCheckBox.setSelected(parent.getView().getController().getComposer("AXIS_COMPOSER").isOn());
+		visibleCheckBox.setSelected(parent.getView().getController().getComposer("AXIS_COMPOSER").getVisualizable().isOn());
 
 		sizeLabel.setText(bundle.getString("uiSizeAxisXYZSettings"));
 
@@ -173,7 +173,7 @@ public class AxisPanelSettings extends SettingsPanel{
 	}
 
 	public void approvedPerform(){
-		parent.getView().getController().getComposer("AXIS_COMPOSER").setIsOn(visibleCheckBox.isSelected());
+		parent.getView().getController().getComposer("AXIS_COMPOSER").getVisualizable().setIsOn(visibleCheckBox.isSelected());
 		
 		parent.getView().getViewState().setAxisMarkSize(Double.parseDouble((String)sizeTextField.getText()));
 		

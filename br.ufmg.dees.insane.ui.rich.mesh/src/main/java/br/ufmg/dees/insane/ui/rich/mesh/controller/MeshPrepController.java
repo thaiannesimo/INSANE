@@ -102,33 +102,33 @@ public class MeshPrepController extends Controller {
 	 		meshModel.getTempCurveList().clear();
 	 		
 			ElementsComposer elementsComposer = new ElementsComposer(this.view,meshModel);
-			elementsComposer.setIsOn(true);
+			elementsComposer.getVisualizable().setIsOn(true);
 			this.addComposer(elementsComposer);
 				
 			NodesComposer nodesComposer = new NodesComposer(this.view,meshModel);
-			nodesComposer.setIsOn(true);
+			nodesComposer.getVisualizable().setIsOn(true);
 			this.addComposer(nodesComposer);
 			
 			RestraintsComposer restraintsComposer = new RestraintsComposer(this.view,meshModel);
-			restraintsComposer.setIsOn(true);
+			restraintsComposer.getVisualizable().setIsOn(true);
 			this.addComposer(restraintsComposer);
 			
 			NodalLoadsComposer nodalLoadsComposer = new NodalLoadsComposer(this.view,meshModel);
-			nodalLoadsComposer.setIsOn(true);
+			nodalLoadsComposer.getVisualizable().setIsOn(true);
 			this.addComposer(nodalLoadsComposer);
 			
 			FramedPointLoadsComposer elPointLoadsComposer = new FramedPointLoadsComposer(this.view,meshModel);
-			elPointLoadsComposer.setIsOn(true);
+			elPointLoadsComposer.getVisualizable().setIsOn(true);
 			this.addComposer(elPointLoadsComposer);
 	 	}
 	 	else 
 		{ 
 			ElementsComposer elementsComposer = new ElementsComposer(this.view,meshModel);
-			elementsComposer.setIsOn(true);
+			elementsComposer.getVisualizable().setIsOn(true);
 			this.addComposer(elementsComposer);
 
 			NodesComposer nodesComposer = new NodesComposer(this.view,meshModel);
-			nodesComposer.setIsOn(true);
+			nodesComposer.getVisualizable().setIsOn(true);
 			this.addComposer(nodesComposer);
 		}
     }   
@@ -163,7 +163,7 @@ public class MeshPrepController extends Controller {
 		while(it.hasNext())
 		{
 			composable = it.next();
-			if(composable.isOn()) { composable.draw(g); }
+			if(composable.getVisualizable().isOn()) { composable.draw(g); }
 		}
 
         //----------------------------------------------------------------------
@@ -224,7 +224,7 @@ public class MeshPrepController extends Controller {
     	while(it.hasNext())
     	{
     	    Composable composable = it.next();
-    	    if(composable.isOn()) { composable.compose(); }
+    	    if(composable.getVisualizable().isOn()) { composable.compose(); }
     	}
         
         barycenter = new Vertex();

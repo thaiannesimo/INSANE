@@ -37,6 +37,8 @@ import java.util.ListIterator;
 
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.view.IView;
+import br.ufmg.dees.insane.commons.visualizable.VertexVisualizable;
+import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.MarkDraw;
 import br.ufmg.dees.insane.util.IPoint3d;
@@ -50,12 +52,13 @@ public class MarkComposer implements Composable{
     private final IView view;
     private ArrayList<ISequence> sequences = new ArrayList<ISequence>();
     private ArrayList<ArrayList<MarkDraw>> marksDrawList = new ArrayList<ArrayList<MarkDraw>>();
-    private boolean isOn = true;
+    private VertexVisualizable vertexVisualizable;
     public static final String MARK_COMPOSER = "MARK_COMPOSER";
 
     public MarkComposer(IView view, ArrayList<ISequence> sequences){
         this.view = view;
         this.sequences = sequences;
+        this.vertexVisualizable = view.getViewState().getVertexVisualizable();
     }
 
     public synchronized void compose(){
@@ -121,14 +124,6 @@ public class MarkComposer implements Composable{
         // TODO Auto-generated method stub
     }
 
-    public boolean isOn(){
-        return isOn;
-    }
-
-    public void setIsOn(boolean isOn){
-        this.isOn = isOn;
-    }
-
     public String getLabel(){
         return MarkComposer.MARK_COMPOSER;
     }
@@ -148,5 +143,17 @@ public class MarkComposer implements Composable{
     public boolean isSelected(){
         return false;
     }
+
+	@Override
+	public Visualizable getVisualizable() {
+		// TODO Auto-generated method stub
+		return vertexVisualizable;
+	}
+
+	@Override
+	public void setVisualizable(Visualizable visualizable) {
+		this.vertexVisualizable = (VertexVisualizable) visualizable;
+		
+	}
 
 }// end of this class

@@ -40,6 +40,7 @@ import java.util.Locale;
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.view.GeometricTransformation;
 import br.ufmg.dees.insane.commons.view.IView;
+import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.draw.FaceDraw;
 import br.ufmg.dees.insane.model.geo.computationalGeometry.triangulation.Delaunay;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
@@ -59,7 +60,6 @@ import br.ufmg.dees.insane.util.IPoint3d;
 public class ContoursElementResultsComposer implements Composable{
 
     private IView view;
-    private boolean isOn = true;
     public static final String CONTOURS_ELMENTS_RESULTS = "CONTOURS_ELMENTS_RESULTS";
 
     private HalfEdgeDataStructure modelFemMesh;
@@ -551,14 +551,6 @@ public class ContoursElementResultsComposer implements Composable{
 	// TODO Auto-generated method stub
     }
 
-    public boolean isOn(){
-	return isOn;
-    }
-
-    public void setIsOn(boolean isOn){
-	this.isOn = isOn;
-    }
-
     public String getLabel(){
 	return ContoursElementResultsComposer.CONTOURS_ELMENTS_RESULTS;
     }
@@ -573,5 +565,17 @@ public class ContoursElementResultsComposer implements Composable{
     public void unSelectAll() {
 	// TODO Auto-generated method stub
     }
+
+	@Override
+	public Visualizable getVisualizable() {
+		// TODO Auto-generated method stub
+		return elementsPlotContoursVisualizable;
+	}
+
+	@Override
+	public void setVisualizable(Visualizable visualizable) {
+		this.elementsPlotContoursVisualizable = (ContoursElementsResultsVisualizable) visualizable;
+		
+	}
 
 }// end of this class

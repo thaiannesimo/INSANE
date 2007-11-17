@@ -3,6 +3,7 @@ package br.ufmg.dees.insane.commons.controller;
 import java.awt.Graphics2D;
 import java.awt.Point;
 
+import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.util.IPoint3d;
 
 /**
@@ -11,7 +12,7 @@ import br.ufmg.dees.insane.util.IPoint3d;
  * @since 12/07/07
  */
 public interface Composable {
-
+	
     /**
      * 
      */
@@ -29,8 +30,7 @@ public interface Composable {
 
     public boolean contains(IPoint3d p3d);
 
-    public boolean isOn();
-
-    public void setIsOn(boolean isOn);
-
+    public void setVisualizable(Visualizable visualizable);
+    
+    public Visualizable getVisualizable();
 }

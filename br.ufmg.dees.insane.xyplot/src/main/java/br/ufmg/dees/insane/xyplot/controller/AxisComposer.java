@@ -36,6 +36,8 @@ import java.util.ArrayList;
 
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.view.IView;
+import br.ufmg.dees.insane.commons.visualizable.AxisVisualizable;
+import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.MarkDraw;
 import br.ufmg.dees.insane.draw.StringDraw;
@@ -52,12 +54,13 @@ public class AxisComposer implements Composable{
     private XYPlotAxisDraw xAxis;
     private XYPlotAxisDraw yAxis;
     //private final ArrayList<ArrayList<MarkDraw>> axisDraw = new ArrayList<ArrayList<MarkDraw>>();
-    private boolean isOn = true;
     public static final String AXIS_COMPOSER = "AXIS_COMPOSER";
-
+    private AxisVisualizable axisVisualizable;
+    
     public AxisComposer(IView view, ArrayList<Axis> axis){
         this.view = view;
         this.axis = axis;
+        this.axisVisualizable = view.getViewState().getAxisVisualizable();
     }
 
     public synchronized void compose(){
@@ -492,14 +495,6 @@ public class AxisComposer implements Composable{
         // TODO Auto-generated method stub
     }
 
-    public boolean isOn(){
-        return isOn;
-    }
-
-    public void setIsOn(boolean isOn){
-        this.isOn = isOn;
-    }
-
     public String getLabel(){
         return AxisComposer.AXIS_COMPOSER;
     }
@@ -519,5 +514,17 @@ public class AxisComposer implements Composable{
     public boolean isSelected(){
         return false;
     }
+
+	@Override
+	public Visualizable getVisualizable() {
+		// TODO Auto-generated method stub
+		return axisVisualizable;
+	}
+
+	@Override
+	public void setVisualizable(Visualizable visualizable) {
+		this.axisVisualizable = (AxisVisualizable) visualizable;
+		
+	}
 
 }// end of this class

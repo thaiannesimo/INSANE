@@ -10,6 +10,8 @@ import java.util.ListIterator;
 
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.view.IView;
+import br.ufmg.dees.insane.commons.visualizable.RestraintsVisualizable;
+import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.RestraintsDraw;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
@@ -32,7 +34,7 @@ public class RestraintsComposer implements Composable{
 	private IView view;
 	private MeshPrepModel meshPrepModel;
 	private ArrayList<Draw> restraintsDrawList;
-	private boolean isOn = true;
+	private RestraintsVisualizable restraintsVisualizable;
 	public static final String RESTRAINTS_COMPOSER = "RESTRAINTS_COMPOSER";
 	
 //	****************************************************************************	
@@ -47,6 +49,7 @@ public class RestraintsComposer implements Composable{
 	{
 		this.view = view;
 		this.meshPrepModel = mdl;
+		this.restraintsVisualizable = view.getViewState().getRestraintsVisualizable();
 	}
 	
 //	****************************************************************************
@@ -157,28 +160,6 @@ public class RestraintsComposer implements Composable{
 
 //	****************************************************************************
 		
-	/** */
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.commons.controller.Composable#isOn()
-	 */
-	public boolean isOn() 
-	{
-		return isOn;
-	}
-
-//	****************************************************************************
-		
-	/** */
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.commons.controller.Composable#setIsOn(boolean)
-	 */
-	public void setIsOn(boolean isOn)
-	{
-		this.isOn = isOn;
-	}
-
-//	****************************************************************************
-		
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.commons.controller.Composable#getLabel()
 	 */
@@ -213,6 +194,18 @@ public class RestraintsComposer implements Composable{
 	 */
 	public ArrayList<Draw> getRestraintsDrawList() {
 		return restraintsDrawList;
+	}
+
+	@Override
+	public Visualizable getVisualizable() {
+		// TODO Auto-generated method stub
+		return restraintsVisualizable;
+	}
+
+	@Override
+	public void setVisualizable(Visualizable visualizable) {
+		this.restraintsVisualizable = (RestraintsVisualizable) visualizable;
+		
 	}
 	
 //  ****************************************************************************

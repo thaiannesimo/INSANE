@@ -31,6 +31,7 @@ import java.awt.Color;
 import java.awt.geom.Rectangle2D;
 import java.io.Serializable;
 
+import br.ufmg.dees.insane.commons.visualizable.AxisVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.DegenerationVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.EdgeVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.ElementLoadVisualizable;
@@ -63,7 +64,7 @@ public class ViewState implements Serializable {
     private NodalLoadVisualizable nodalLoadVisualizable = new NodalLoadVisualizable();
     private ElementLoadVisualizable elementLoadVisualizable = new ElementLoadVisualizable();
     private RestraintsVisualizable restraintsVisualizable = new RestraintsVisualizable();
-    
+    private AxisVisualizable axisVisualizable = new AxisVisualizable();
     
     //the model file path
     private transient String path = new String();
@@ -487,6 +488,14 @@ public class ViewState implements Serializable {
 	public void setElementLoadVisualizable(
 		ElementLoadVisualizable elementLoadVisualizable) {
 	    this.elementLoadVisualizable = elementLoadVisualizable;
+	}
+
+	public AxisVisualizable getAxisVisualizable() {
+		return axisVisualizable;
+	}
+
+	public void setAxisVisualizable(AxisVisualizable axisVisualizable) {
+		this.axisVisualizable = axisVisualizable;
 	}
 
 

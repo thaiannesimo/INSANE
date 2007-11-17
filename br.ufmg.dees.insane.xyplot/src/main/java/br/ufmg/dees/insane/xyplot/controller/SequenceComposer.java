@@ -36,6 +36,8 @@ import java.util.ListIterator;
 
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.view.IView;
+import br.ufmg.dees.insane.commons.visualizable.GeneralVisualizable;
+import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.XYPlotSequenceDraw;
 import br.ufmg.dees.insane.util.IPoint3d;
@@ -49,12 +51,13 @@ public class SequenceComposer implements Composable{
     private final IView view;
     private ArrayList<ISequence> sequences = new ArrayList<ISequence>();
     private ArrayList<Draw> sequencesDraw = new ArrayList<Draw>();
-    private boolean isOn = true;
+    private GeneralVisualizable generalVisualizable;
     public static final String SEQUENCE_COMPOSER = "SEQUENCE_COMPOSER";
    
     public SequenceComposer(IView view, ArrayList<ISequence> sequences){
         this.view = view;
         this.sequences = sequences;
+        this.generalVisualizable = view.getViewState().getGeneralVisualizable();
     }
 
     public synchronized void compose(){
@@ -115,14 +118,6 @@ public class SequenceComposer implements Composable{
         // TODO Auto-generated method stub
     }
 
-    public boolean isOn(){
-        return isOn;
-    }
-
-    public void setIsOn(boolean isOn){
-        this.isOn = isOn;
-    }
-
     public String getLabel(){
         return SequenceComposer.SEQUENCE_COMPOSER;
     }
@@ -142,5 +137,17 @@ public class SequenceComposer implements Composable{
     public boolean isSelected(){
         return false;
     }
+
+	@Override
+	public Visualizable getVisualizable() {
+		// TODO Auto-generated method stub
+		return generalVisualizable;
+	}
+
+	@Override
+	public void setVisualizable(Visualizable visualizable) {
+		this.generalVisualizable = (GeneralVisualizable) visualizable;
+		
+	}
 
 }// end of this class

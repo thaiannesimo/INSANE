@@ -36,6 +36,7 @@ import java.util.ListIterator;
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.visualizable.FaceVisualizable;
+import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.FaceDraw;
 import br.ufmg.dees.insane.draw.StringDraw;
@@ -53,7 +54,6 @@ public class FacesComposer implements Composable{
     private IView view;
     private ArrayList<Draw> facesDraw = new ArrayList<Draw>();
     private ArrayList<Draw> faceOnMeshStateDraw = new ArrayList<Draw>();
-    private boolean isOn = true;
 
     private HalfEdgeDataStructure modelFemMesh;
     private FaceVisualizable faceVisualizable;
@@ -316,14 +316,6 @@ public class FacesComposer implements Composable{
 
     }
 
-    public boolean isOn(){
-	return isOn;
-    }
-
-    public void setIsOn(boolean isOn){
-	this.isOn = isOn;
-    }
-
     public String getLabel(){
 	return FacesComposer.FACES_COMPOSER;
     }
@@ -337,6 +329,18 @@ public class FacesComposer implements Composable{
 	@Override
 	public void unSelectAll() {
 		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public Visualizable getVisualizable() {
+		// TODO Auto-generated method stub
+		return faceVisualizable;
+	}
+
+	@Override
+	public void setVisualizable(Visualizable visualizable) {
+		this.faceVisualizable = (FaceVisualizable) visualizable;
 		
 	}
 

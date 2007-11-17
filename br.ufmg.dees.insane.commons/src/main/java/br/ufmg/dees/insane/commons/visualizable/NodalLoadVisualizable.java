@@ -155,7 +155,7 @@ public class NodalLoadVisualizable implements Visualizable, Serializable{
         return isOn;
     }
 
-    public void setOn(boolean isOn) {
+    public void setIsOn(boolean isOn) {
         this.isOn = isOn;
     }
 

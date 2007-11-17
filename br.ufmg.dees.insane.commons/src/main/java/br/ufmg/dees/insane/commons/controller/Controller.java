@@ -138,7 +138,7 @@ public abstract class Controller {
 		Iterator<Composable> it = composers.iterator();
 		while(it.hasNext()){
 			Composable composable = it.next();
-			if(composable.isOn()){
+			if(composable.getVisualizable().isOn()){
 				composable.compose();
 			}
 		}
@@ -151,7 +151,7 @@ public abstract class Controller {
 		Iterator<Composable> it = composers.iterator();
 		while(it.hasNext()){
 			Composable composable = it.next();
-			if(composable.isOn()){
+			if(composable.getVisualizable().isOn()){
 				composable.draw(g);
 			}
 		}

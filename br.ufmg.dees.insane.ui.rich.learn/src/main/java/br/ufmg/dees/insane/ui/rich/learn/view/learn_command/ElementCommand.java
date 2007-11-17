@@ -29,7 +29,6 @@ import java.util.ResourceBundle;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.ui.rich.learn.controller.GaussComposer;
 import br.ufmg.dees.insane.ui.rich.learn.controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
 
@@ -105,7 +104,7 @@ public class ElementCommand implements Command, Cloneable {
 	
 	public void setVisibleComposers(){
 		((LearnController)parent.getView().getController()).init();
-		((LearnController)parent.getView().getController()).getComposer(GaussComposer.GAUSS_COMPOSER).setIsOn(true);
+		//((LearnController)parent.getView().getController()).getComposer(GaussComposer.GAUSS_COMPOSER).setIsOn(true);
 	}
 
 //********************************************************************************************************

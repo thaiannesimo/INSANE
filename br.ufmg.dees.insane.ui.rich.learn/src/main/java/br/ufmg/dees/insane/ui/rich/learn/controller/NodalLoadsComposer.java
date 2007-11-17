@@ -36,6 +36,7 @@ import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.visualizable.NodalLoadVisualizable;
+import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.NodalLoadDraw;
 import br.ufmg.dees.insane.model.femModel.node.Node;
@@ -47,7 +48,6 @@ public class NodalLoadsComposer implements Composable{
 	private IView view;
 	private Assembler assembler;
 	private NodalLoadVisualizable nodalLoadVisualizable;
-	private boolean isOn = true;
 	private ArrayList<Draw> nodalLoadsDraw = new ArrayList<Draw>();
 	public static final String NODAL_LOADS_COMPOSER = "NODAL_LOADS_COMPOSER";
 
@@ -190,14 +190,6 @@ public class NodalLoadsComposer implements Composable{
 	public void selectAll(){
 	}
 
-	public boolean isOn(){
-		return isOn;
-	}
-
-	public void setIsOn(boolean isOn){
-		this.isOn = isOn;
-	}
-
 	public String getLabel(){
 		return NodalLoadsComposer.NODAL_LOADS_COMPOSER;
 	}
@@ -207,6 +199,18 @@ public class NodalLoadsComposer implements Composable{
 	}
 
 	public void unSelectAll() {
+	}
+
+	@Override
+	public Visualizable getVisualizable() {
+		// TODO Auto-generated method stub
+		return nodalLoadVisualizable;
+	}
+
+	@Override
+	public void setVisualizable(Visualizable visualizable) {
+		this.nodalLoadVisualizable = (NodalLoadVisualizable) visualizable;
+		
 	}
 
 }// end of this class
