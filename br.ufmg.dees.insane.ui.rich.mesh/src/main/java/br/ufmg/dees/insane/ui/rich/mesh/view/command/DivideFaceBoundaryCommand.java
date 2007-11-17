@@ -274,6 +274,11 @@ public class DivideFaceBoundaryCommand implements Command, Cloneable {
 		LinkedList<HalfEdge> newHalfEdges;
 		LinkedList<Loop> newLoopList;
 		Boolean faceChanged;
+		Boolean isCircular = false;
+		
+		Vertex vi = edge.getVStart();
+		Vertex vf = edge.getVEnd();
+		if (vi.equals(vf)) { isCircular = true; }
 
 		for (int i=0; i<facesToUpdate.size(); i++)
 		{
@@ -306,6 +311,8 @@ public class DivideFaceBoundaryCommand implements Command, Cloneable {
 						int index = newHalfEdges.indexOf(heL);
 						newHalfEdges.remove(index);
 						
+						if (isCircular) { newHalfEdges.clear(); }
+						
 						for (int j=0; j<tempEdgesAdded.size(); j++)
 						{
 							Edge ed = tempEdgesAdded.get(j);
@@ -319,6 +326,8 @@ public class DivideFaceBoundaryCommand implements Command, Cloneable {
 					{ 
 						int index = newHalfEdges.indexOf(heR);
 						newHalfEdges.remove(index);
+						
+						if (isCircular) { newHalfEdges.clear(); }
 						
 						for (int j=tempEdgesAdded.size()-1; j>=0; j--)
 						{

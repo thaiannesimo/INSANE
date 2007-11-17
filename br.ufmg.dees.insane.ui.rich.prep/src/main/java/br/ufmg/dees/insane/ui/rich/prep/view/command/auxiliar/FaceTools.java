@@ -284,7 +284,7 @@ public class FaceTools {
     public static ArrayList<GeneralPath> getFacePaths(IView view, Face face)
 	{
     	ArrayList<GeneralPath> pathsList = new ArrayList<GeneralPath>();
-		LinkedList<HalfEdge> halfEdgesLoop = new LinkedList<HalfEdge>();
+    	LinkedList<HalfEdge> halfEdgesLoop;
 		
 		Loop loop;
 		Edge edge;
@@ -295,6 +295,7 @@ public class FaceTools {
 		while(itr1.hasNext())
 		{
 			loop =itr1.next();
+			halfEdgesLoop = new LinkedList<HalfEdge>();
 			halfEdgesLoop = (LinkedList<HalfEdge>)loop.getHalfEdgeList();
 	
 			Point p0 = InquiryView.getPointTransformed(view,halfEdgesLoop.get(0).getVertex().getCoords());

@@ -166,12 +166,10 @@ public class DivideEdgesCommand implements Command, Cloneable {
 		for (int j=0; j<faceList.size(); j++)
 		{
 			Face face = faceList.get(j);
-			System.out.println(face.getId() + " = " + face);
 			if (!originalFaces.contains(face))
 			{
 				originalFaces.add(face);
 				facesToUpdate.add(face);
-				System.out.println("Face added to facesToUpdate.\n");
 			}
 		}
     }    
@@ -306,16 +304,17 @@ public class DivideEdgesCommand implements Command, Cloneable {
 		LinkedList<HalfEdge> newHalfEdges;
 		LinkedList<Loop> newLoopList;
 		Boolean faceChanged;
+		Boolean isCircular = false;
 		
-		System.out.println("\n--------------------------------------------------");
-		System.out.println("Verifing " + edge);
+		Vertex vi = edge.getVStart();
+		Vertex vf = edge.getVEnd();
+		if (vi.equals(vf)) { isCircular = true; }
 		
 		for (int i=0; i<facesToUpdate.size(); i++)
 		{
 			Face face = facesToUpdate.get(i);
 			
 			faceChanged = false;
-			System.out.println("\nUpdating: " + face);
 
 			newLoopList = new LinkedList<Loop>();
 
@@ -324,7 +323,6 @@ public class DivideEdgesCommand implements Command, Cloneable {
 			while(itr_loop.hasNext())
 			{
 				Loop loop = itr_loop.next();
-				System.out.println("Loop nº " + loop_counter);
 				LinkedList<HalfEdge> halfEdgesLoop = (LinkedList<HalfEdge>)loop.getHalfEdgeList(); 
 				
 				// Making a copy of each half-edge to a new list. 
@@ -344,11 +342,11 @@ public class DivideEdgesCommand implements Command, Cloneable {
 					{ 
 						int index = newHalfEdges.indexOf(heL);
 						newHalfEdges.remove(index);
-						
+						if (isCircular) { newHalfEdges.clear(); }
+
 						for (int j=0; j<tempEdgesAdded.size(); j++)
 						{
 							Edge ed = tempEdgesAdded.get(j);
-							System.out.println("Adding " + ed.getLeftHalfEdge().getId());
 							newHalfEdges.add(index, ed.getLeftHalfEdge());
 							
 							newLoop.setHalfEdgeList((LinkedList<HalfEdge>)newHalfEdges);
@@ -360,10 +358,11 @@ public class DivideEdgesCommand implements Command, Cloneable {
 						int index = newHalfEdges.indexOf(heR);
 						newHalfEdges.remove(index);
 						
+						if (isCircular) { newHalfEdges.clear(); }
+						
 						for (int j=tempEdgesAdded.size()-1; j>=0; j--)
 						{
 							Edge ed = tempEdgesAdded.get(j);
-							System.out.println("Adding " + ed.getRightHalfEdge().getId());
 							newHalfEdges.add(index, ed.getRightHalfEdge());
 							
 							newLoop.setHalfEdgeList((LinkedList<HalfEdge>)newHalfEdges);
@@ -375,15 +374,13 @@ public class DivideEdgesCommand implements Command, Cloneable {
 					newLoopList.add(newLoop);
 					faceChanged = true;
 					
-				}// if
+				} // end of >> if ( (newHalfEdges.contains(heL)) || (newHalfEdges.contains(heR)) )
 				else
 				{
 					newLoop.setHalfEdgeList(newHalfEdges);
 					newLoop.setId(loop.getId());
 					newLoopList.add(newLoop);
 				}
-				
-			    System.out.println();
 				loop_counter ++;
 			}// while
 			
@@ -396,7 +393,6 @@ public class DivideEdgesCommand implements Command, Cloneable {
 				newFace.setLoopList(newLoopList);
 				opMF.addFace(newFace);
 				facesToUpdate.set(i, newFace);
-				System.out.println("Face added: " + newFace);
 			}
 			
 		}// for

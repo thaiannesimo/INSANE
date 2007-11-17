@@ -632,7 +632,29 @@ public class EdgesComposer implements Composable{
                         return;
                     }
                 }
-            }  
+            } 
+            
+            ListIterator<Draw> oldCv = curveDrawList.listIterator();
+            while(oldCv.hasNext())
+            {
+                draw = oldCv.next();
+                if (draw.contains(p))
+                {
+                    if (draw.isSelected())
+                    {
+                        draw.setSelected(false);
+                        index = selections.indexOf(draw.getRepresents());
+                        selections.remove(index);
+                        return;
+                    }
+                    else
+                    {
+                        draw.setSelected(true);
+                        selections.add(draw.getRepresents());
+                        return;
+                    }
+                }
+            } 
         }// selection edges
 
 	}
@@ -688,7 +710,15 @@ public class EdgesComposer implements Composable{
             draw = it_arc.next();
             draw.setSelected(true);
             selections.add(draw.getRepresents());
-        }		
+        }	
+        
+        ListIterator<Draw> it_cv = curveDrawList.listIterator();
+        while(it_cv.hasNext())
+        {
+            draw = it_cv.next();
+            draw.setSelected(true);
+            selections.add(draw.getRepresents());
+        }	        
 
 	}
 	
@@ -733,6 +763,13 @@ public class EdgesComposer implements Composable{
 	    while(it_arc.hasNext())
 	    {
 	    	draw = it_arc.next();
+	    	draw.setSelected(false);
+	    }
+	    
+	    ListIterator<Draw> it_cv = curveDrawList.listIterator();
+	    while(it_cv.hasNext())
+	    {
+	    	draw = it_cv.next();
 	    	draw.setSelected(false);
 	    }
 	    
@@ -827,8 +864,13 @@ public class EdgesComposer implements Composable{
 	public ArrayList<Draw> getArcDrawList() {
 		return arcDrawList;
 	}
-	
-	
+
+	/**
+	 * @return the curveDrawList
+	 */
+	public ArrayList<Draw> getCurveDrawList() {
+		return curveDrawList;
+	}
 	
 //  ****************************************************************************
 }

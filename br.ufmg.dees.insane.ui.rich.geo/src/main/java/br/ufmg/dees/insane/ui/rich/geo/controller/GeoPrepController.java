@@ -498,7 +498,20 @@ public class GeoPrepController extends Controller {
                 sel.add(opKF.getObjectsRemoved());
                 obj = face;
             }
-        } 		
+        } 
+        
+        ListIterator<Draw> it_cv = this.getOldCurveDraw().listIterator();
+        while(it_cv.hasNext())
+        {
+            Draw dr = it_cv.next();
+            if (dr.isSelected())
+            {
+                index = selections.indexOf(dr.getRepresents());
+                selections.remove(index);
+                this.getModel().getTempCurveList().remove(index);
+                obj = null;
+            }
+        }
         
 	
         this.renumerate(obj);
@@ -615,7 +628,15 @@ public class GeoPrepController extends Controller {
             if (draw.isSelected()) {
                 return true;
             }
-        }		
+        }
+        
+        ListIterator<Draw> it_oldCv = this.getOldCurveDraw().listIterator();
+        while(it_oldCv.hasNext()) {
+            draw = it_oldCv.next();
+            if (draw.isSelected()) {
+                return true;
+            }
+        }	
 
         return false;
     }    
@@ -740,6 +761,15 @@ public class GeoPrepController extends Controller {
     {
     	EdgesComposer composer = (EdgesComposer)this.getComposer(EdgesComposer.EDGES_COMPOSER);
         return composer.getArcDrawList();
+    } 
+    
+//  ****************************************************************************
+
+    /** Return the arcDrawList. */
+    public ArrayList<Draw> getOldCurveDraw()
+    {
+    	EdgesComposer composer = (EdgesComposer)this.getComposer(EdgesComposer.EDGES_COMPOSER);
+        return composer.getCurveDrawList();
     }      
     
 //  ****************************************************************************
