@@ -119,6 +119,8 @@ public class ImportFemBinCommand implements Command{
             postpModelMesh.setLabel(fileChooser.getSelectedFile().getName().replaceAll(".isn", ""));
 
             InternalInterfacePostp intFrame = new InternalInterfacePostp();
+            intFrame.getView().getViewState().setPath(fileChooser.getSelectedFile().getPath());
+    		intFrame.getView().getViewState().setName(fileChooser.getSelectedFile().getName());
             intFrame.validate();
             intFrame.setPostpModel(postpModelMesh);
             intFrame.setModel(postpModelMesh.getStepList().get(0));

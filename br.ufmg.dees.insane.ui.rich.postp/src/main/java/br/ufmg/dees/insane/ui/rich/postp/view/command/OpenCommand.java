@@ -39,6 +39,7 @@ import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.view.ModelList;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.view.PostpFile;
 import br.ufmg.dees.insane.xyplot.model.XYPlot;
 import br.ufmg.dees.insane.xyplot.view.FileSave;
 import br.ufmg.dees.insane.xyplot.view.InternalInterfaceXYPlot;
@@ -96,8 +97,11 @@ public class OpenCommand implements Command{
 			JOptionPane.showMessageDialog(parent, "Couldn't open file!", "Error Message", JOptionPane.ERROR_MESSAGE);
 		}
 		
-		if(objAux instanceof PostpModel){
-			PostpModel postpModel = (PostpModel)objAux;
+		if(objAux instanceof PostpFile){
+			PostpFile file = (PostpFile)objAux;
+			
+			PostpModel postpModel = file.getModel();
+			
 			postpModel.setLabel(fileChooser.getSelectedFile().getName().replaceAll(".ipp", ""));
 			
 			if(ModelList.modelList.containsKey(postpModel.getLabel())){
@@ -108,6 +112,7 @@ public class OpenCommand implements Command{
 				intFrame.setPostpModel(postpModel);
 				intFrame.setModel(postpModel.getStepList().get(0));
 				intFrame.setTitle(postpModel.getLabel());
+				intFrame.getView().setViewState(file.getViewState());
 				parent.getOwner().addInternalFrame(intFrame);
 				intFrame.toFront();
 				

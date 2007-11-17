@@ -40,6 +40,7 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.SplashScreen;
 import br.ufmg.dees.insane.ui.rich.geo.view.command.NewGeoModelCommand;
 import br.ufmg.dees.insane.ui.rich.geo.view.command.OpenGeometryCommand;
+import br.ufmg.dees.insane.ui.rich.learn.view.command.ImportLearnCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.OpenMeshModuleCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.ImportFemBinCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.ImportPostpXMLCommand;
@@ -99,7 +100,7 @@ public class Insane {
 		frame.getItemOpenResults().setCommand(new OpenResultsCommand(frame));
 		frame.getItemOpenMesh().setCommand(new OpenMeshModuleCommand(frame));
 
-		//frame.getItemLearnSolutionXMLFiles().setCommand(new ImportLearnCommand(frame));
+		frame.getitemLearnSolutionXMLFiles().setCommand(new ImportLearnCommand(frame));
 		frame.getItemFemBinaryFiles().setCommand(new ImportFemBinCommand(frame));
 		frame.getItemPostpXMLFiles().setCommand(new ImportPostpXMLCommand(frame));
 

@@ -26,11 +26,16 @@
 
 package br.ufmg.dees.insane.util;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 
-public class IValue{
+public class IValue implements Serializable{
 
-    private String label;
+    /**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
+	private String label;
     private ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
     private ArrayList<Double> values = new ArrayList<Double>();
 
@@ -86,9 +91,13 @@ public class IValue{
     }
 
 
-    public static class PontualValue extends IValue{
+    public static class PontualValue extends IValue implements Serializable{
 
 
+	/**
+		 * 
+		 */
+		private static final long serialVersionUID = 1L;
 	private String label;
 	private IPoint3d point;
 	private double value; 

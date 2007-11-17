@@ -39,6 +39,7 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
 import br.ufmg.dees.insane.ui.rich.learn.controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
+import br.ufmg.dees.insane.ui.rich.learn.view.LearnViewState;
 
 /**
  * This class is a implementation of the interface Command. its unabled to undo
@@ -126,7 +127,7 @@ public class SaveFileAsCommand implements Command{
 			LearnFile file = new LearnFile();
 			file.setModel(this.parent.getAssembler().getModel());
 			file.setPoints(((LearnController)this.parent.getView().getController()).getPoints());
-			file.setViewState(this.parent.getView().getViewState());
+			file.setViewState((LearnViewState)this.parent.getView().getViewState());
 
 			stream.writeObject(file);
 			serialStream.flush();

@@ -39,6 +39,8 @@ import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.view.PostpFile;
+import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 import br.ufmg.dees.insane.xyplot.view.FileSave;
 import br.ufmg.dees.insane.xyplot.view.InternalInterfaceXYPlot;
 import br.ufmg.dees.insane.xyplot.view.XYPlotViewState;
@@ -176,11 +178,17 @@ public class SaveFileAsCommand implements Command{
 			try{
 				FileOutputStream serialStream = new FileOutputStream(fileChooser.getSelectedFile());
 				ObjectOutputStream stream = new ObjectOutputStream(serialStream);
-				stream.writeObject(((InternalInterfacePostp)this.parent).getPostpModel());
+				
+				PostpFile file = new PostpFile();
+				file.setModel(((InternalInterfacePostp)this.parent).getPostpModel());
+				file.setViewState((PostpViewState)((InternalInterfacePostp)this.parent).getView().getViewState());
+				
+				
+				stream.writeObject(file);
 				serialStream.flush();
 			}catch(Exception exc){
 				Toolkit.getDefaultToolkit().beep();
-				JOptionPane.showMessageDialog(parent, "Couldn't save file!", "ERROR Message", JOptionPane.ERROR_MESSAGE);
+				JOptionPane.showMessageDialog(parent, exc.getMessage(), "ERROR Message", JOptionPane.ERROR_MESSAGE);
 			}
 		}else if(this.parent instanceof InternalInterfaceXYPlot){
 			try{

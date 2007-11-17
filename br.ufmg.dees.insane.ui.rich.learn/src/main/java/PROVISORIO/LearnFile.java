@@ -29,9 +29,9 @@ package PROVISORIO;
 import java.io.Serializable;
 import java.util.ArrayList;
 
-import br.ufmg.dees.insane.commons.view.ViewState;
 import br.ufmg.dees.insane.model.femModel.Model;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.ui.rich.learn.view.LearnViewState;
 
 /**
  * A class representing the state of the model.
@@ -49,7 +49,7 @@ public class LearnFile implements Serializable {
 
     private Model model;
     private ArrayList<Vertex> points;
-    private ViewState viewState;
+    private LearnViewState viewState;
 
 	/**
      * The class constructor 
@@ -76,14 +76,14 @@ public class LearnFile implements Serializable {
     /**
      * @return the viewState
      */
-    public ViewState getViewState() {
+    public LearnViewState getViewState() {
 	return viewState;
     }
 
     /**
      * @param viewState the viewState to set
      */
-    public void setViewState(ViewState viewState) {
+    public void setViewState(LearnViewState viewState) {
 	this.viewState = viewState;
     }
 
