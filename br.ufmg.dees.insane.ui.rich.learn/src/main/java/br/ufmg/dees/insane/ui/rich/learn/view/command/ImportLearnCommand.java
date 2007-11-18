@@ -100,42 +100,44 @@ public class ImportLearnCommand implements Command {
 				//Changing the file in case of no good extensions 
 				fileChooser.setSelectedFile(new File(file.getParent() + File.separator + s)); 
 			} 
-		} 
-		InternalInterfaceLearn intFrame = new InternalInterfaceLearn(); 
-		intFrame.getView().getViewState().setPath(fileChooser.getSelectedFile().getPath());
-		intFrame.getView().getViewState().setName(fileChooser.getSelectedFile().getName());
-		PersistenceAsXML persistence = new PersistenceAsXML(); 
-		try { 
-			persistence.fillInsaneFromFile(fileChooser.getSelectedFile().getPath()); 
-		} catch (Exception e) { 
-			// TODO Auto-generated catch block 
-			e.printStackTrace(); 
+			
+			InternalInterfaceLearn intFrame = new InternalInterfaceLearn(); 
+			intFrame.getView().getViewState().setPath(fileChooser.getSelectedFile().getPath());
+			intFrame.getView().getViewState().setName(fileChooser.getSelectedFile().getName());
+			PersistenceAsXML persistence = new PersistenceAsXML(); 
+			try { 
+				persistence.fillInsaneFromFile(fileChooser.getSelectedFile().getPath()); 
+			} catch (Exception e) { 
+				// TODO Auto-generated catch block 
+				e.printStackTrace(); 
+			} 
+
+			bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", owner.getLocale()); 
+			int solve = JOptionPane.YES_OPTION; 
+
+			if (!(persistence.getSolution() instanceof SteadyState)) { 
+				solve = JOptionPane.showConfirmDialog(owner, 
+						bundle.getString("uiMsg1OpenLearn")+"\n" 
+						+ bundle.getString("uiMsg2OpenLearn") 
+						+persistence.getSolution().getClass().getSimpleName() 
+						+bundle.getString("uiMsg3OpenLearn")+"\n" 
+						+ bundle.getString("uiMsg4OpenLearn"), 
+						bundle.getString("uiMsgOpenLearn"), 
+						JOptionPane.YES_NO_OPTION, 
+						JOptionPane.WARNING_MESSAGE, 
+						null); 
+			} 
+
+			if (solve == JOptionPane.YES_OPTION) { 
+				FemModel model = (FemModel)persistence.getModel(); 
+				Assembler a = new FemAssembler(); 
+				a.setModel(model); 
+				intFrame.setAssembler(a);
+				intFrame.setTitle(fileChooser.getSelectedFile().getName().replaceAll(".learn", ""));
+				this.owner.addInternalFrame(intFrame); 
+			} 
 		} 
 
-		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", owner.getLocale()); 
-		int solve = JOptionPane.YES_OPTION; 
-
-		if (!(persistence.getSolution() instanceof SteadyState)) { 
-			solve = JOptionPane.showConfirmDialog(owner, 
-					bundle.getString("uiMsg1OpenLearn")+"\n" 
-					+ bundle.getString("uiMsg2OpenLearn") 
-					+persistence.getSolution().getClass().getSimpleName() 
-					+bundle.getString("uiMsg3OpenLearn")+"\n" 
-					+ bundle.getString("uiMsg4OpenLearn"), 
-					bundle.getString("uiMsgOpenLearn"), 
-					JOptionPane.YES_NO_OPTION, 
-					JOptionPane.WARNING_MESSAGE, 
-					null); 
-		} 
-
-		if (solve == JOptionPane.YES_OPTION) { 
-			FemModel model = (FemModel)persistence.getModel(); 
-			Assembler a = new FemAssembler(); 
-			a.setModel(model); 
-			intFrame.setAssembler(a);
-			intFrame.setTitle(fileChooser.getSelectedFile().getName().replaceAll(".learn", ""));
-			this.owner.addInternalFrame(intFrame); 
-		} 
 	}
 
 
