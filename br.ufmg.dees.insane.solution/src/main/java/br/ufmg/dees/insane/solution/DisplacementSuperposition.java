@@ -36,7 +36,8 @@ import br.ufmg.dees.insane.util.IVector;
 public class DisplacementSuperposition extends ModeSuperposition {
 
 	private static final long serialVersionUID = 1L;
-		
+	
+	/** {@inheritDoc} */
 	@Override
 	public void kinematicSolver() {
 		
@@ -45,18 +46,18 @@ public class DisplacementSuperposition extends ModeSuperposition {
 
 		//Rigid Body Motion
 		this.rigidBodyIntegral();
-		disp = new IVector(this.globalDirectionProjector(principalDisplacements));
+		disp = new IVector(this.globalDirectionProjector(this.getPrincipalDisplacements()));
 
 		//Elastic Body Motion
 		this.duhamel();
-		for(int i=myModal.getNumOfNullEigenValues(); i<myModal.getNumOfModes(); i++) {
-			disp= new IVector(myModal.getEigenVectors().getColumn(i));
-			disp.scale(principalDisplacements.getElement(i));
-			x.add(disp);
+		for (int i = this.getMyModal().getNumOfNullEigenValues(); i < this.getMyModal().getNumOfModes(); i++) {
+			disp = new IVector(this.getMyModal().getEigenVectors().getColumn(i));
+			disp.scale(this.getPrincipalDisplacements().getElement(i));
+			this.getX().add(disp);
 		}
 
-		this.derivedX = new IVector(globalDirectionProjector(principalVelocities));
-		this.secondDerivedX = new IVector(globalDirectionProjector(principalAccelerations));
+		this.setDerivedX(new IVector(globalDirectionProjector(this.getPrincipalVelocities())));
+		this.setSecondDerivedX(new IVector(globalDirectionProjector(this.getPrincipalAccelerations())));
 	}
 	
 }

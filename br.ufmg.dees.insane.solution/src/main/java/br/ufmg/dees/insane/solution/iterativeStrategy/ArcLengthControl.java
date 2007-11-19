@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -30,21 +30,24 @@ import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
 
 /** 
- * A class defining a
+ * A class defining an Arc Length Control.
  *
- * @author Fuina, Jamile & Pitangueira, Roque
+ * @author Jamile Fuina, Roque Pitangueira
  * @since July 2005
  */
 public abstract class ArcLengthControl implements IterativeStrategy {
 
-	protected Step step;
+	private Step step;
 	private double loadFactor;
-	protected double arcLength;
-	protected double lambda;
-	protected IVector incXinicial;
-	protected IVector incX;
-	int q =1;
+	private double arcLength;
+	private double lambda;
+	private IVector incXinicial;
+	private IVector incX;
+	private int q = 1;
 
+	/**
+	 * Constructor method.
+	 */
 	public ArcLengthControl() {
 	} 
 
@@ -54,13 +57,14 @@ public abstract class ArcLengthControl implements IterativeStrategy {
 	public ArcLengthControl(double loadFactor) {
 		this.loadFactor = loadFactor;
 	}  
-
+	
+	/** {@inheritDoc} */
 	@Override
-	public double getPredictor() throws Exception{
-		incXinicial = new IVector (this.step.getAssembler().getSizeOfXu());
-		incX = new IVector (this.step.getAssembler().getSizeOfXu());
+	public double getPredictor() throws Exception {
+		incXinicial = new IVector(this.step.getAssembler().getSizeOfXu());
+		incX = new IVector(this.step.getAssembler().getSizeOfXu());
 		IVector xp = this.step.getXP();
-		if (q == 1){
+		if (q == 1) {
 			this.arcLength = this.loadFactor * Math.sqrt(xp.dot(xp));
 		}
 
@@ -72,44 +76,118 @@ public abstract class ArcLengthControl implements IterativeStrategy {
 		return lambda;			
 	}	
 
-	@Override
-	public abstract double getCorrector() throws Exception;		
-
+	/** {@inheritDoc} */
 	@Override
 	public double getLoadFactor() {
 		return loadFactor;
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public void setLoadFactor(double lf){
+	public void setLoadFactor(double lf) {
 		this.loadFactor = lf;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public double getLambda() {
 		return lambda;
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public void setStep(Step sp){
+	public void setStep(Step sp) {
 		this.step = sp;
 	}
-
+	
+	/** {@inheritDoc} */
 	@Override
-	public Step getStep(){
+	public Step getStep() {
 		return step;
 	}
 
-	private double getPivot(IMatrix c){
-		double min = c.getElement(0,0);
-		for (int i=1; i< this.step.getAssembler().getSizeOfXu(); i++) {
-			if (c.getElement(i,i) < min)
-				min = c.getElement(i,i);
+	/**
+	 * Returns pivot.
+	 * @param c the matrix
+	 * @return the pivot
+	 */
+	private double getPivot(IMatrix c) {
+		double min = c.getElement(0, 0);
+		for (int i = 1; i < this.step.getAssembler().getSizeOfXu(); i++) {
+			if (c.getElement(i, i) < min) {
+				min = c.getElement(i, i);
+			}
 		}
-		if (min < 0.0) min = -1.0;
-		else min = 1.0;
+		if (min < 0.0) {
+			min = -1.0;
+		} else {
+			min = 1.0;
+		}
 
 		return min;
+	}
+
+	/**
+	 * @return the arcLength
+	 */
+	public double getArcLength() {
+		return arcLength;
+	}
+
+	/**
+	 * @param arcLength the arcLength to set
+	 */
+	public void setArcLength(double arcLength) {
+		this.arcLength = arcLength;
+	}
+
+	/**
+	 * @return the incXinicial
+	 */
+	public IVector getIncXinicial() {
+		return incXinicial;
+	}
+
+	/**
+	 * @param incXinicial the incXinicial to set
+	 */
+	public void setIncXinicial(IVector incXinicial) {
+		this.incXinicial = incXinicial;
+	}
+
+	/**
+	 * @return the incX
+	 */
+	public IVector getIncX() {
+		return incX;
+	}
+
+	/**
+	 * @param incX the incX to set
+	 */
+	public void setIncX(IVector incX) {
+		this.incX = incX;
+	}
+
+	/**
+	 * @return the q
+	 */
+	public int getQ() {
+		return q;
+	}
+
+	/**
+	 * @param q the q to set
+	 */
+	public void setQ(int q) {
+		this.q = q;
+	}
+
+	/**
+	 * @param lambda the lambda to set
+	 */
+	public void setLambda(double lambda) {
+		this.lambda = lambda;
 	}
 
 }

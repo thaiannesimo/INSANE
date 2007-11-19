@@ -31,7 +31,7 @@ import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
 
 /** 
- * A class defining a Dynamic Equilibrium Path
+ * A class defining a Dynamic Equilibrium Path.
  * @author Flavio Fonseca, Roque Pitangueira
  * @since October 2007
  */
@@ -40,31 +40,31 @@ public abstract class DynamicEquilibriumPath extends EquilibriumPath {
 	protected static final long serialVersionUID = 1L;
 	
 	/** The assembler for this solution.*/
-	protected Assembler assembler;
+	private Assembler assembler;
 	
 	/** The time step lenght of this solution.*/
-	protected double timeStepLength;
+	private double timeStepLength;
 	
 	/** The current time step lenght of this solution.*/
-	protected double actualDeltaTime;
+	private double actualDeltaTime;
 	
 	/** The time vector of this solution.*/
-	protected double[] timeVector = new double[2];
+	private double[] timeVector = new double[2];
 	
 	/** The end time of this solution.*/
-	protected double endTime;
+	private double endTime;
 	
 	/**The first Rayleigh Coefficient.*/
-	protected double rayleighCoefficientA;
+	private double rayleighCoefficientA;
 	
 	/**The second Rayleigh Coefficient.*/
-	protected double rayleighCoefficientB;
+	private double rayleighCoefficientB;
 	
 	/**The damping type.*/
-	protected String dampingType;
+	private String dampingType;
 	
 	/**The current load combination.*/
-	protected LoadCombination loadCombination;
+	private LoadCombination loadCombination;
 	
 	/*The damping keys */
 	public static final String PRESCRIBED_DAMPING = "prescribed";
@@ -72,14 +72,14 @@ public abstract class DynamicEquilibriumPath extends EquilibriumPath {
 	public static final String RAYLEIGH_DAMPING = "rayleigh";
 	
 	/* The matrices and vectors used */
-	protected IMatrix auu;
-	protected IMatrix buu;
-	protected IMatrix cuu;
-	protected IMatrix cpu;
-	protected IVector x;
-	protected IVector derivedX;
-	protected IVector secondDerivedX;
-	protected IMatrix forces;
+	private IMatrix auu;
+	private IMatrix buu;
+	private IMatrix cuu;
+	private IMatrix cpu;
+	private IVector x;
+	private IVector derivedX;
+	private IVector secondDerivedX;
+	private IMatrix forces;
 	
 	/**
 	 * @return the actualDeltaTime
@@ -109,11 +109,13 @@ public abstract class DynamicEquilibriumPath extends EquilibriumPath {
 		this.timeVector = timeVector;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public Assembler getAssembler() {
 		return assembler;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public void setAssembler(Assembler assembler) {
 		this.assembler = assembler;
@@ -201,7 +203,7 @@ public abstract class DynamicEquilibriumPath extends EquilibriumPath {
 	/** 
 	 * Returns the Equivalent Nodal Force caused by prescribed displacements, velocities and accelerations.
 	 * @return the Equivalent Nodal Force caused by prescribed displacements, velocities and accelerations
-	 * @throws Exception
+	 * @throws Exception An exception can be thrown
 	 */
 	protected IVector getPrescribedStateVarEqForces() throws Exception {
 		//Prescribed displacements
@@ -229,12 +231,12 @@ public abstract class DynamicEquilibriumPath extends EquilibriumPath {
 	 * Returns the Equivalent Nodal Force caused by prescribed displacements,
 	 * velocities and accelerations needed for cumputing nodal reactions.
 	 * @return the Equivalent Nodal Force caused by prescribed displacements, velocities and accelerations needed for cumputing nodal reactions.
-	 * @throws Exception
+	 * @throws Exception An exception can be thrown
 	 */
 	protected IVector getReactionsPrescribedStateVarEqForces() throws Exception	{
 		//Prescribed displacements
 		IMatrix mpp = assembler.getCpp();
-		IVector fed = new IVector (mpp.getNumRow());
+		IVector fed = new IVector(mpp.getNumRow());
 		fed.mul(mpp, assembler.getXp());
 		fed.negate();
 		
@@ -255,6 +257,7 @@ public abstract class DynamicEquilibriumPath extends EquilibriumPath {
 	
 	/**
 	 * Calculates the solution of the static problem of this fem model.
+	 * @throws Exception An exception can be thrown
 	 */
 	protected void staticSolver() throws Exception {
 		IVector x = assembler.getXu();
@@ -270,14 +273,144 @@ public abstract class DynamicEquilibriumPath extends EquilibriumPath {
 		assembler.setNu(f);
 	}
 	
+	/** {@inheritDoc} */
 	@Override
 	public LoadCombination getLoadCombination() {
 		return loadCombination;
 	}
-
+	
+	/** {@inheritDoc} */
 	@Override
 	public void setLoadCombination(LoadCombination loadCombination) {
 		this.loadCombination = loadCombination;
+	}
+
+	/**
+	 * Returns Auu matrix.
+	 * @return the auu
+	 */
+	public IMatrix getAuu() {
+		return auu;
+	}
+
+	/**
+	 * Sets Auu matrix.
+	 * @param auu the auu to set
+	 */
+	public void setAuu(IMatrix auu) {
+		this.auu = auu;
+	}
+
+	/**
+	 * Returns Buu matrix.
+	 * @return the buu
+	 */
+	public IMatrix getBuu() {
+		return buu;
+	}
+
+	/**
+	 * Sets Buu matrix.
+	 * @param buu the buu to set
+	 */
+	public void setBuu(IMatrix buu) {
+		this.buu = buu;
+	}
+
+	/**
+	 * Returns Cuu matrix.
+	 * @return the cuu
+	 */
+	public IMatrix getCuu() {
+		return cuu;
+	}
+
+	/**
+	 * Sets Cuu matrix.
+	 * @param cuu the cuu to set
+	 */
+	public void setCuu(IMatrix cuu) {
+		this.cuu = cuu;
+	}
+
+	/**
+	 * Returns Cpu matrix.
+	 * @return the cpu
+	 */
+	public IMatrix getCpu() {
+		return cpu;
+	}
+
+	/**
+	 * Sets Cpu matrix.
+	 * @param cpu the cpu to set
+	 */
+	public void setCpu(IMatrix cpu) {
+		this.cpu = cpu;
+	}
+
+	/**
+	 * Return X vector.
+	 * @return the x
+	 */
+	public IVector getX() {
+		return x;
+	}
+
+	/**
+	 * Sets X vector.
+	 * @param x the x to set
+	 */
+	public void setX(IVector x) {
+		this.x = x;
+	}
+
+	/**
+	 * Return X' vector.
+	 * @return the derivedX
+	 */
+	public IVector getDerivedX() {
+		return derivedX;
+	}
+
+	/**
+	 * Set X' vector.
+	 * @param derivedX the derivedX to set
+	 */
+	public void setDerivedX(IVector derivedX) {
+		this.derivedX = derivedX;
+	}
+
+	/**
+	 * Returns X" vector.
+	 * @return the secondDerivedX
+	 */
+	public IVector getSecondDerivedX() {
+		return secondDerivedX;
+	}
+
+	/**
+	 * Sets X" vector.
+	 * @param secondDerivedX the secondDerivedX to set
+	 */
+	public void setSecondDerivedX(IVector secondDerivedX) {
+		this.secondDerivedX = secondDerivedX;
+	}
+
+	/**
+	 * Returns forces matrix.
+	 * @return the forces
+	 */
+	public IMatrix getForces() {
+		return forces;
+	}
+
+	/**
+	 * Sets forces matrix.
+	 * @param forces the forces to set
+	 */
+	public void setForces(IMatrix forces) {
+		this.forces = forces;
 	}
 	
 }

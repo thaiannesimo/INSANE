@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -30,9 +30,8 @@ import br.ufmg.dees.insane.solution.step.Step;
 
 
 /** 
- * A class defining a
- *
- * @author Fuina, Jamile & Pitangueira, Roque
+ * A class defining a Orthogonal Residue Control.
+ * @author Jamile Fuina, Roque Pitangueira
  * @since July 2005
  */
 public class OrthogonalResidueControl implements IterativeStrategy {
@@ -42,6 +41,9 @@ public class OrthogonalResidueControl implements IterativeStrategy {
 	private double loadFactor;
 	private double lambda;
 
+	/**
+	 * Constructor method.
+	 */
 	public OrthogonalResidueControl() {
 	} 
 
@@ -52,40 +54,47 @@ public class OrthogonalResidueControl implements IterativeStrategy {
 		this.loadFactor = loadFactor;
 	}  
 
+	/** {@inheritDoc} */
 	@Override
-	public double getPredictor(){
+	public double getPredictor() {
 		lambda = this.loadFactor;    	
 		return lambda;			
 	}	
 
+	/** {@inheritDoc} */
 	@Override
-	public double getCorrector(){
+	public double getCorrector() {
 		lambda = ((OrthogonalResidueStandardNewtonRaphson) this.step).getCsi() * ((OrthogonalResidueStandardNewtonRaphson) this.step).getdIncFactor();
 		return lambda;    	
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public double getLoadFactor() {
 		return loadFactor;
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public void setLoadFactor(double lf){
+	public void setLoadFactor(double lf) {
 		this.loadFactor = lf;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public double getLambda() {
 		return lambda;
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public void setStep(Step sp){
+	public void setStep(Step sp) {
 		this.step = sp;
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public Step getStep(){
+	public Step getStep() {
 		return step;
 	}
 

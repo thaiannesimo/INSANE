@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -30,9 +30,9 @@ import java.io.Serializable;
 import br.ufmg.dees.insane.solution.step.Step;
 
 /** 
- * A class defining a
+ * A class defining a Load Control.
  *
- * @author Fuina, Jamile & Pitangueira, Roque
+ * @author Jamile Fuina, Roque Pitangueira
  * @since March 2005
  */
 public class LoadControl implements IterativeStrategy, Serializable {
@@ -41,6 +41,9 @@ public class LoadControl implements IterativeStrategy, Serializable {
 
 	private double loadFactor;
 
+	/**
+	 * Constructor method.
+	 */
 	public LoadControl() {
 	} 
 
@@ -51,37 +54,44 @@ public class LoadControl implements IterativeStrategy, Serializable {
 		this.loadFactor = loadFactor;			
 	}  
 
+	/** {@inheritDoc} */
 	@Override
-	public double getPredictor(){
+	public double getPredictor() {
 		return loadFactor;	
 	}	
 
+	/** {@inheritDoc} */
 	@Override
-	public double getCorrector(){
+	public double getCorrector() {
 		return 0.0;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public double getLoadFactor() {
 		return loadFactor;
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public void setLoadFactor(double lf){
+	public void setLoadFactor(double lf) {
 		this.loadFactor = lf;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public double getLambda() {
 		return loadFactor;
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public void setStep(Step sp){
+	public void setStep(Step sp) {
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public Step getStep(){
+	public Step getStep() {
 		return null;
 	}
 

@@ -104,12 +104,12 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 
 
 	@Override
-	public int getNumberOfLoadCombinations(){
+	public int getNumberOfLoadCombinations() {
 		return (loadCombinations.size());
 	}
 
 	@Override
-	public ArrayList<LoadCombination> getLoadCombinationsList(){
+	public ArrayList<LoadCombination> getLoadCombinationsList() {
 		return (loadCombinations);
 	}
 

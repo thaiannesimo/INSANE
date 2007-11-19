@@ -37,32 +37,33 @@ public class AccelerationSuperposition extends ModeSuperposition {
 
 	private static final long serialVersionUID = 1L;
 	
+	/** {@inheritDoc} */
 	@Override
 	public void kinematicSolver() {
 		
 		IVector disp;
-		IVector pseudoStatic = new IVector(cuu.getNumRow());
-		IMatrix L = new IMatrix(cuu.getNumRow(), cuu.getNumCol());
-		IVector vec = new IVector(cuu.getNumRow());
+		IVector pseudoStatic = new IVector(this.getCuu().getNumRow());
+		IMatrix l = new IMatrix(this.getCuu().getNumRow(), this.getCuu().getNumCol());
+		IVector vec = new IVector(this.getCuu().getNumRow());
 
 		//Rigid Body Motion
 		this.rigidBodyIntegral();
-		disp = new IVector(this.globalDirectionProjector(principalDisplacements));
+		disp = new IVector(this.globalDirectionProjector(this.getPrincipalDisplacements()));
 		
 		//Elastic Body Motion
 		this.duhamel();
 		//The pseudostatic calculation that follows should be removed in the final program (Leibnitz)
-		cuu.LUD(L,vec);
-		pseudoStatic.LUDBackSolve(L, endForces, vec);
-		x.set(pseudoStatic);
-		for(int i=myModal.getNumOfNullEigenValues(); i<myModal.getNumOfModes(); i++) {
-			disp= new IVector(myModal.getEigenVectors().getColumn(i));
-			disp.scale(-principalVelocities.getElement(i)*2*xi.getElement(i)/omega.getElement(i)-1/Math.pow(omega.getElement(i),2)*principalAccelerations.getElement(i));
-			x.add(disp);			
+		this.getCuu().LUD(l, vec);
+		pseudoStatic.LUDBackSolve(l, this.getEndForces(), vec);
+		this.getX().set(pseudoStatic);
+		for (int i = this.getMyModal().getNumOfNullEigenValues(); i < this.getMyModal().getNumOfModes(); i++) {
+			disp = new IVector(this.getMyModal().getEigenVectors().getColumn(i));
+			disp.scale(-this.getPrincipalVelocities().getElement(i) * 2 * this.getXi().getElement(i) / this.getOmega().getElement(i) - 1 / Math.pow(this.getOmega().getElement(i), 2) * this.getPrincipalAccelerations().getElement(i));
+			this.getX().add(disp);			
 		}
 
-		this.derivedX = new IVector(globalDirectionProjector(principalVelocities));
-		this.secondDerivedX = new IVector(globalDirectionProjector(principalAccelerations));
+		this.setDerivedX(new IVector(globalDirectionProjector(this.getPrincipalVelocities())));
+		this.setSecondDerivedX(new IVector(globalDirectionProjector(this.getPrincipalAccelerations())));
 		
 	}
 	

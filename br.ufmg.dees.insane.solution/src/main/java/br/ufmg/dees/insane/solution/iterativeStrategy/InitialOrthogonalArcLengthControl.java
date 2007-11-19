@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -25,32 +25,35 @@
  */
 package br.ufmg.dees.insane.solution.iterativeStrategy;
 
-import br.ufmg.dees.insane.util.MismatchedSizeException;
 
-/**
- * @author jamile
+/** 
+ * A class defining an Initial Orthogonal Arc Length Control.
  *
- * TODO To change the template for this generated type comment go to
- * Window - Preferences - Java - Code Style - Code Templates
+ * @author Jamile Fuina, Roque Pitangueira
+ * @since July 2005
  */
 public class InitialOrthogonalArcLengthControl extends ArcLengthControl {
 
 	private static final long serialVersionUID = 1L;
 
+	/**
+	 * Constructor method.
+	 */
 	public InitialOrthogonalArcLengthControl() {
 	}
 
 	/**
-	 * @param loadFactor
+	 * @param loadFactor laod factor
 	 */
 	public InitialOrthogonalArcLengthControl(double loadFactor) {
 		super(loadFactor);
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public double getCorrector() throws MismatchedSizeException, Exception {
-		lambda = - incXinicial.dot(step.getUnbalancedX()) / incXinicial.dot(step.getXP());
-		return lambda;
+	public double getCorrector() throws Exception {
+		this.setLambda(-this.getIncXinicial().dot(this.getStep().getUnbalancedX()) / this.getIncXinicial().dot(this.getStep().getXP()));
+		return this.getLambda();
 	}
 
 }

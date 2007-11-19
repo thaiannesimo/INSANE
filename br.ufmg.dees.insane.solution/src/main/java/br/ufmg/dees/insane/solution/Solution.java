@@ -31,14 +31,14 @@ import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.model.femModel.load.LoadCombination;
 
 /** 
- * An interface defining a solution for the discretized equation Ax" + Bx' + Cx = R - F;
+ * An interface defining a solution for the discretized equation Ax" + Bx' + Cx = R - F.
  * @author Jamile Fuina, Roque Pitangueira
  * @since March 2005
  */
-public interface Solution{
+public interface Solution {
 
 	/** 
-	 * Solves the discretized equation Ax" + Bx' + Cx = R - F;
+	 * Solves the discretized equation Ax" + Bx' + Cx = R - F.
 	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
 	 * by web Service - substitution of system.exit)
 	 */
@@ -50,7 +50,8 @@ public interface Solution{
 	public Assembler getAssembler();
 
 	/**
-	 * @param assembler
+	 * Sets the assembler.
+	 * @param assembler the assmbler to set.
 	 */
 	public void setAssembler(Assembler assembler);
 
@@ -64,6 +65,10 @@ public interface Solution{
 	 */
 	public String getLabel();
 	
+	/**
+	 * Adds an observer.
+	 * @param arg0 the observer to add
+	 */
 	public abstract void addObserver(Observer arg0);
 	
 	/**

@@ -31,7 +31,7 @@ import br.ufmg.dees.insane.solution.iterativeStrategy.IterativeStrategy;
 import br.ufmg.dees.insane.solution.step.Step;
 
 /** 
- * A class defining a Static Equilibrium Path
+ * A class defining a Static Equilibrium Path.
  *
  * @author Jamile Fuina, Roque Pitangueira, Flavio Fonseca
  * @since March 2005, last modified October 2007
@@ -46,111 +46,152 @@ public class StaticEquilibriumPath extends EquilibriumPath {
 	private int changeNumMaxIterations;
 	private LoadCombination loadCombination;
 	
+	/** {@inheritDoc} */
 	@Override
-	public void execute() throws Exception{
+	public void execute() throws Exception {
 		int cont = 0;
-		currentStep = 1;
+		this.setCurrentStep(1);
 		step.getAssembler().init();
 		step.addObserver(this);
 		step.setIterativeStrategy(iterativeStrategy[cont]);
 		
-		System.out.println("Solving for Load Combination "+ loadCombination.getLabel());
+		System.out.println("Solving for Load Combination " + loadCombination.getLabel());
 		step.getAssembler().addLoading(loadCombination);
 
 		this.step.setProportionalLoad(this.getAssembler().setProportionalLoad());
 		this.step.setConstantLoad(this.getAssembler().setConstantLoad());
 		
-		do{
+		do {
 			iterativeStrategy[cont].setStep(step);
-			step.setLabel(this.currentStep);
+			step.setLabel(this.getCurrentStep());
 			step.execute();
-			if (!(step.getConvergence())){
-				if(cont < (iterativeStrategy.length)-1){
+			if (!(step.getConvergence())) {
+				if (cont < (iterativeStrategy.length) - 1) {
 					cont++;
 					step.setIterativeStrategy(iterativeStrategy[cont]);
 				}
 				step.setNumMaxIterations(this.changeNumMaxIterations);
 				step.setTolerance(this.changeTolerance);
-			}
-			else{
+			} else {
 				LoadCombination lcomb = step.getAssembler().getModel().getLoadCombinationsList().get(0);
 				step.getAssembler().addLoading(lcomb);
 				step.getAssembler().update();
-				currentStep++;
+				this.setCurrentStep(this.getCurrentStep() + 1);
 			}
 		}
-		while(currentStep <= numMaxSteps);	
+		while(this.getCurrentStep() <= this.getNumMaxSteps());	
 	}
 	
 	/**
 	 * @param changeNMI the new umber of maximum iteration
 	 */
-	public void setChangeNumMaxIterations(int changeNMI){
+	public void setChangeNumMaxIterations(int changeNMI) {
 		changeNumMaxIterations = changeNMI;
 	}
 
 	/**
 	 * @return the current maximum number of iterations
 	 */
-	public int getChangeNumMaxIterations(){
+	public int getChangeNumMaxIterations() {
 		return changeNumMaxIterations;
 	}
 
-	public void setChangeTolerance(double changeTol){
+	/**
+	 * Sets change tolerance.
+	 * @param changeTol the change tolerance to set
+	 */
+	public void setChangeTolerance(double changeTol) {
 		changeTolerance = changeTol;
 	}
 
-	public double getChangeTolerance(){
+	/** {@inheritDoc} */
+	public double getChangeTolerance() {
 		return changeTolerance;
 	}
 
-	public void setChangeLoadFactor(double changeLF){
+	/**
+	 * Sets change load factor.
+	 * @param changeLF the change load factor to set
+	 */
+	public void setChangeLoadFactor(double changeLF) {
 		changeLoadFactor = changeLF;
 	}
 
-	public double getChangeLoadFactor(){
+	/**
+	 * Returns change load factor.
+	 * @return change load factor
+	 */
+	public double getChangeLoadFactor() {
 		return changeLoadFactor;
 	}
 	
+	/**
+	 * Returns iterative strategy array.
+	 * @return iterative strategy array
+	 */
 	public IterativeStrategy[] getIterativeStrategy() {
 		return iterativeStrategy;
 	}
 
-	public void setIterativeStrategy(IterativeStrategy[] itestr){
+	/**
+	 * Sets iterative strategy array.
+	 * @param itestr the iterative strategy array.
+	 */
+	public void setIterativeStrategy(IterativeStrategy[] itestr) {
 		iterativeStrategy = itestr;
 	}
 
-	public void setNumMaxInterations(int nmi){
+	/**
+	 * Sets the maximum number of iterations.
+	 * @param nmi the maximum number of iterations
+	 */
+	public void setNumMaxIterations(int nmi) {
 		this.step.setNumMaxIterations(nmi);
 	}
 
-	public void setTolerance(double tol){
+	/**
+	 * Sets tolerance.
+	 * @param tol the tolerance to set
+	 */
+	public void setTolerance(double tol) {
 		this.step.setTolerance(tol);
 	}
 
-	public Step getStep(){
+	/**
+	 * Returns the step.
+	 * @return the step
+	 */
+	public Step getStep() {
 		return step;
 	}
 
-	public void setStep(Step sp){
+	/**
+	 * Sets the step.
+	 * @param sp the step to set
+	 */
+	public void setStep(Step sp) {
 		this.step = sp;
 	}
 	
+	/** {@inheritDoc} */
 	@Override
 	public Assembler getAssembler() {
 		return this.step.getAssembler();
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public void setAssembler(Assembler assembler) {
 		this.step.setAssembler(assembler);
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public LoadCombination getLoadCombination() {
 		return loadCombination;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public void setLoadCombination(LoadCombination loadCombination) {
 		this.loadCombination = loadCombination;

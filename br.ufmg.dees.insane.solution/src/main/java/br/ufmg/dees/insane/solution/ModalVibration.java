@@ -40,11 +40,11 @@ import br.ufmg.dees.insane.util.imodal.IModal;
  * @author Flavio Fonseca, Roque Pitangueira
  * @since September 2007, last modified October 2007
  */
-public class ModalVibration extends Observable implements Solution, ModalSolution, Observer, Serializable{
+public class ModalVibration extends Observable implements Solution, ModalSolution, Observer, Serializable {
 
 	private static final long serialVersionUID = 1L;
 
-	Assembler assembler;
+	private Assembler assembler;
 	private String label;
 	private IModal modalSolver;
 
@@ -63,6 +63,7 @@ public class ModalVibration extends Observable implements Solution, ModalSolutio
 	/**The natural vibration modes.*/
 	private IMatrix naturalVibrationModes;
 
+	/** {@inheritDoc} */
 	@Override
 	public void execute() throws Exception {
 		currentMode = 0;
@@ -73,14 +74,14 @@ public class ModalVibration extends Observable implements Solution, ModalSolutio
 		modalSolver.setPrecision(precision);
 		modalSolver.modalSolver();
 		naturalFrequencies = new IVector(modalSolver.getEigenValues());
-		for (int i=0; i<numberOfModes; i++) {
+		for (int i = 0; i < numberOfModes; i++) {
 			naturalFrequencies.setElement(i, Math.sqrt(naturalFrequencies.getElement(i)));
 		}
 		naturalVibrationModes = modalSolver.getEigenVectors();
 
 		//Setting mode displacements to each degree of freedom
 		//and persisting it in many files
-		for (int i=0; i<numberOfModes; i++) {
+		for (int i = 0; i < numberOfModes; i++) {
 			currentMode++;
 			assembler.setXu(naturalVibrationModes.getColumn(i));
 			assembler.update();
@@ -90,50 +91,59 @@ public class ModalVibration extends Observable implements Solution, ModalSolutio
 		}
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public Assembler getAssembler() {
 		return this.assembler;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public String getLabel() {
 		return label;
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public void setAssembler(Assembler assembler) {
-		this.assembler = assembler;
-		assembler.init();
+	public void setAssembler(Assembler asb) {
+		this.assembler = asb;
+		asb.init();
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public void setLabel(String label) {
-		this.label = label;
+	public void setLabel(String lbl) {
+		this.label = lbl;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IModal getModalSolver() {
 		return modalSolver;
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public void setModalSolver(IModal modalSolver) {
-		this.modalSolver = modalSolver;
+	public void setModalSolver(IModal modSolver) {
+		this.modalSolver = modSolver;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IVector getNaturalFrequencies() {
 		return naturalFrequencies;
 	}
 
 	/**
-	 * @param naturalFrequencies the naturalFrequencies to set
+	 * Sets the natural frequencies.
+	 * @param natFreq the naturalFrequencies to set
 	 */
-	public void setNaturalFrequencies(IVector naturalFrequencies) {
-		this.naturalFrequencies = naturalFrequencies;
+	public void setNaturalFrequencies(IVector natFreq) {
+		this.naturalFrequencies = natFreq;
 	}
 
 	/**
+	 * Returns the natural vibration modes.
 	 * @return the naturalVibrationModes
 	 */
 	public IMatrix getNaturalVibrationModes() {
@@ -141,22 +151,26 @@ public class ModalVibration extends Observable implements Solution, ModalSolutio
 	}
 
 	/**
-	 * @param naturalVibrationModes the naturalVibrationModes to set
+	 * Sets the natural vibration modes.
+	 * @param natVibModes the naturalVibrationModes to set
 	 */
-	public void setNaturalVibrationModes(IMatrix naturalVibrationModes) {
-		this.naturalVibrationModes = naturalVibrationModes;
+	public void setNaturalVibrationModes(IMatrix natVibModes) {
+		this.naturalVibrationModes = natVibModes;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public int getNumberOfModes() {
 		return numberOfModes;
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public void setNumberOfModes(int numberOfModes) {
-		this.numberOfModes = numberOfModes;
+	public void setNumberOfModes(int numModes) {
+		this.numberOfModes = numModes;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public void update(Observable o, Object arg) {
 		this.hasChanged();
@@ -164,17 +178,20 @@ public class ModalVibration extends Observable implements Solution, ModalSolutio
 		this.notifyObservers(this);
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public double getPrecision() {
 		return precision;
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public void setPrecision(double precision) {
-		this.precision = precision;
+	public void setPrecision(double prec) {
+		this.precision = prec;
 	}
 
 	/**
+	 * Returns the current mode.
 	 * @return the currentMode
 	 */
 	public int getCurrentMode() {
@@ -182,18 +199,21 @@ public class ModalVibration extends Observable implements Solution, ModalSolutio
 	}
 
 	/**
-	 * @param currentMode the currentMode to set
+	 * Sets the current mode.
+	 * @param cm the currentMode to set
 	 */
-	public void setCurrentMode(int currentMode) {
-		this.currentMode = currentMode;
+	public void setCurrentMode(int cm) {
+		this.currentMode = cm;
 	}
-
+	
+	/** {@inheritDoc} */
 	@Override
 	public LoadCombination getLoadCombination() {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public void setLoadCombination(LoadCombination loadCombination) {
 		// TODO Auto-generated method stub

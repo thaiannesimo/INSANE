@@ -41,42 +41,54 @@ import br.ufmg.dees.insane.util.LinearEquationSystems;
  * @author Jamile Fuina, Roque Pitangueira, Flavio Fonseca
  * @since July 2005, last modified October 2007
  */
-public class SteadyState extends Observable implements Solution, Observer, Serializable{
+public class SteadyState extends Observable implements Solution, Observer, Serializable {
 
 	private static final long serialVersionUID = 1L;
 
-	LinearEquationSystems sel = new LinearEquationSystems();
-	Assembler assembler;
+	private final LinearEquationSystems sel = new LinearEquationSystems();
+	private Assembler assembler;
 	private String label;
 	private LoadCombination loadCombination;
 
+	/** {@inheritDoc} */
+	@Override
 	public String getLabel() {
 		return label;
 	}
 
-	public void setLabel(String label) {
-		this.label = label;
+	/** {@inheritDoc} */
+	@Override
+	public void setLabel(String lbl) {
+		this.label = lbl;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public Assembler getAssembler() {
 		return this.assembler;
 	}
 
-	public void setAssembler(Assembler assembler) {
-		this.assembler = assembler;
-		assembler.init();
+	/** {@inheritDoc} */
+	@Override
+	public void setAssembler(Assembler asb) {
+		this.assembler = asb;
+		asb.init();
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void update(Observable o, Object arg) {
 		this.hasChanged();
 		this.setChanged();
 		this.notifyObservers(this);
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void execute() throws Exception {
-		if (assembler.getSizeOfXu()!=0)	{
+		if (assembler.getSizeOfXu() != 0) {
 			IMatrix cuu = assembler.getCuu();
-			System.out.println("Solving for Load Combination "+ loadCombination.getLabel());
+			System.out.println("Solving for Load Combination " + loadCombination.getLabel());
 			sel.setAMatrix(cuu);
 			sel.setBVector(new IVector(assembler.getSizeOfXu()));
 			assembler.addLoading(loadCombination);
@@ -98,12 +110,11 @@ public class SteadyState extends Observable implements Solution, Observer, Seria
 			assembler.setNu(sel.getBVector());
 			assembler.setXp();
 			assembler.update();
-		}
-		else {
+		} else {
 			Iterator<LoadCombination> it = this.assembler.getModel().getLoadCombinationsList().iterator();
-			while (it.hasNext()){
+			while (it.hasNext()) {
 				assembler.initLoading();
-				System.out.println("Solving for Load Combination "+ loadCombination.getLabel());
+				System.out.println("Solving for Load Combination " + loadCombination.getLabel());
 				sel.setBVector(new IVector(assembler.getSizeOfXp()));
 				sel.setAMatrix(assembler.getCpu());
 				sel.setXVector(assembler.getXu());
@@ -147,23 +158,26 @@ public class SteadyState extends Observable implements Solution, Observer, Seria
 	 */
 	private IVector getCppXp() throws Exception	{
 		IMatrix cpp = assembler.getCpp();
-		IVector fed = new IVector (cpp.getNumRow());
+		IVector fed = new IVector(cpp.getNumRow());
 		fed.mul(cpp, assembler.getXp());
 		return (fed);
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public void addObserver(Observer arg0) {
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public LoadCombination getLoadCombination() {
 		return loadCombination;
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public void setLoadCombination(LoadCombination loadCombination) {
-		this.loadCombination = loadCombination;
+	public void setLoadCombination(LoadCombination lc) {
+		this.loadCombination = lc;
 	}
 
 }

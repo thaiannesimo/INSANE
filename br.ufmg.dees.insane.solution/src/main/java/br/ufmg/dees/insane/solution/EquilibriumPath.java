@@ -30,35 +30,41 @@ import java.util.Observable;
 import java.util.Observer;
 
 /** 
- * A class defining an Equilibrium Path
+ * A class defining an Equilibrium Path.
  *
  * @author Jamile Fuina, Roque Pitangueira, Flavio Fonseca
  * @since March 2005, last modified September 2007
  */
 public abstract class EquilibriumPath extends Observable implements Solution, Observer, Serializable {
 
-	protected static final long serialVersionUID = 1L;
-	protected int numMaxSteps;
-	protected int currentStep;
-	protected String label;
+	private static final long serialVersionUID = 1L;
+	private int numMaxSteps;
+	private int currentStep;
+	private String label;
 	
+	/** {@inheritDoc} */
 	@Override
 	public String getLabel() {
 		return label;
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public void setLabel(String label) {
-		this.label = label;
+	public void setLabel(String lbl) {
+		this.label = lbl;
 	}
 
 	/**
-	 * The constructor method
+	 * The constructor method.
 	 */
 	public EquilibriumPath() {
 	}    
 	
-	public int getCurrentStep(){
+	/**
+	 * Returns the current step.
+	 * @return The current step.
+	 */
+	public int getCurrentStep() {
 		return currentStep;
 	}
 
@@ -69,17 +75,27 @@ public abstract class EquilibriumPath extends Observable implements Solution, Ob
 		return numMaxSteps;
 	}
 
-	public void setNumMaxSteps(int numMS){
+	/**
+	 * Sets the maximum number of steps.
+	 * @param numMS the maximum number of steps
+	 */
+	public void setNumMaxSteps(int numMS) {
 		numMaxSteps = numMS;
 	}
-	
-	public abstract void execute() throws Exception;
 
+	/** {@inheritDoc} */
 	@Override
 	public void update(Observable o, Object arg) {
 		this.hasChanged();
 		this.setChanged();
 		this.notifyObservers(this);
+	}
+
+	/**
+	 * @param cStep the currentStep to set
+	 */
+	public void setCurrentStep(int cStep) {
+		this.currentStep = cStep;
 	}
 
 }
