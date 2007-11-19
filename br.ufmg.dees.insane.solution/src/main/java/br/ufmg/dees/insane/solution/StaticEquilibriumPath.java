@@ -44,6 +44,7 @@ public class StaticEquilibriumPath extends EquilibriumPath {
 	private double changeLoadFactor;
 	private double changeTolerance;
 	private int changeNumMaxIterations;
+	private LoadCombination loadCombination;
 	
 	@Override
 	public void execute() throws Exception{
@@ -52,6 +53,9 @@ public class StaticEquilibriumPath extends EquilibriumPath {
 		step.getAssembler().init();
 		step.addObserver(this);
 		step.setIterativeStrategy(iterativeStrategy[cont]);
+		
+		System.out.println("Solving for Load Combination "+ loadCombination.getLabel());
+		step.getAssembler().addLoading(loadCombination);
 
 		this.step.setProportionalLoad(this.getAssembler().setProportionalLoad());
 		this.step.setConstantLoad(this.getAssembler().setConstantLoad());
@@ -144,13 +148,11 @@ public class StaticEquilibriumPath extends EquilibriumPath {
 
 	@Override
 	public LoadCombination getLoadCombination() {
-		// TODO Auto-generated method stub
-		return null;
+		return loadCombination;
 	}
 
 	@Override
 	public void setLoadCombination(LoadCombination loadCombination) {
-		// TODO Auto-generated method stub
-		
+		this.loadCombination = loadCombination;
 	}
 }

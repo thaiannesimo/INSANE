@@ -1117,15 +1117,18 @@ public class FemAssembler implements Assembler, Serializable {
 		HashMap<Element, ArrayList<ElementLoad>> elmap = this.getModel().getLoading(lcase.getLabel()).getElmLineLoads();
 		Set<Element> elmLineKeys = elmap.keySet();
 		Iterator<Element> elmLineIter = elmLineKeys.iterator();
+		ArrayList<ElementLoad> elLineList = new ArrayList<ElementLoad>(); 
 		while (elmLineIter.hasNext()) {
 			Element elm = elmLineIter.next();
 			ArrayList<ElementLoad> elList = elmap.get(elm);
 			ListIterator<ElementLoad> elIter = elList.listIterator();
 			while (elIter.hasNext()) {
 				ElementLoad el = new ElementLoad(elIter.next());
+				el.setShape(this.getLineLoadFunction(el.getNumberOfLoads()));
 				el.scale(lcase.getValue(time));
+				elLineList.add(el);
 			}
-			elm.getElementValues().put(Element.LINE_DUAL_VARIABLE, elList);
+			elm.getElementValues().put(Element.LINE_DUAL_VARIABLE, elLineList);
 		}
 
 		//Setting element area loads
