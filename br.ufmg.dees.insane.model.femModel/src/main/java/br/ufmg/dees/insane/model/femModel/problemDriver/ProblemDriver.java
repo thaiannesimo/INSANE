@@ -7,7 +7,7 @@
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -28,10 +28,9 @@ package br.ufmg.dees.insane.model.femModel.problemDriver;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
-import br.ufmg.dees.insane.util.MismatchedSizeException;
 
 /**  
- * A class defining a problem driver
+ * A class defining a problem driver.
  * AX" + BX' + CX = R - F
  *
  * @author Luciana Camara, Roque Pitangueira, Flavio Fonseca
@@ -40,159 +39,154 @@ import br.ufmg.dees.insane.util.MismatchedSizeException;
 public interface ProblemDriver {
 
 	/** 
-	 * Mounts the problem equation's matrix A
+	 * Mounts the problem equation's matrix A.
 	 * @param e The element for which the matrix will be mounted
 	 * @return a matrix with the A values
 	 */
 	public IMatrix getA(Element e);
 
 	/** 
-	 * Mounts the problem equation's matrix B
+	 * Mounts the problem equation's matrix B.
 	 * @param e The element for which the matrix will be mounted
 	 * @return a matrix with the B values
 	 */
 	public IMatrix getB(Element e);
 
 	/** 
-	 * Mounts the problem equation's matrix C
+	 * Mounts the problem equation's matrix C.
 	 * @param e The element for which the matrix will be mounted
 	 * @return a matrix with the C values
-	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
-	 * by web Service - substitution of system.exit)
+	 * @throws Exception An Exception can be thrown
 	 */
 	public IMatrix getC(Element e) throws Exception;
 
 	/** 
-	 * Mounts the problem equation's matrix R
+	 * Mounts the problem equation's matrix R.
 	 * @param e The element for which the matrix will be mounted
 	 * @return a matrix with the R values
 	 */
 	public IVector getE(Element e);
 
 	/** 
-	 * Mounts the problem equation's matrix F
+	 * Mounts the problem equation's matrix F.
 	 * @return a matrix with the F values
 	 * @param e The element for which the matrix will be mounted
-	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
-	 * by web Service - substitution of system.exit)
-	 * @throws MismatchedSizeException 
+	 * @throws Exception An Exception can be thrown
 	 */
-	public IVector getF(Element e) throws MismatchedSizeException, Exception;
+	public IVector getF(Element e) throws Exception;
 
 	/** 
-	 * Mounts the problem equation's incremental matrix A
+	 * Mounts the problem equation's incremental matrix A.
 	 * @param e The element for which the matrix will be mounted
 	 * @return a matrix with the A values
 	 */
 	public IMatrix getIncrementalA(Element e);
 
 	/** 
-	 * Mounts the problem equation's incremental matrix B
+	 * Mounts the problem equation's incremental matrix B.
 	 * @param e The element for which the matrix will be mounted
 	 * @return a matrix with the B values
 	 */
 	public IMatrix getIncrementalB(Element e);
 
 	/** 
-	 * Mounts the problem equation's incremental matrix C
+	 * Mounts the problem equation's incremental matrix C.
 	 * @param e The element for which the matrix will be mounted
 	 * @return a matrix with the C values
-	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
-	 * by web Service - substitution of system.exit)
+	 * @throws Exception An Exception can be thrown
 	 */  
 	public IMatrix getIncrementalC(Element e) throws Exception;
 
 	/** 
-	 * Mounts the problem equation's total matrix A
+	 * Mounts the problem equation's total matrix A.
 	 * @param e The element for which the matrix will be mounted
 	 * @return a matrix with the A values
 	 */  
 	public IMatrix getTotalA(Element e);
 
 	/** 
-	 * Mounts the problem equation's total matrix B
+	 * Mounts the problem equation's total matrix B.
 	 * @param e The element for which the matrix will be mounted
 	 * @return a matrix with the B values
 	 */
 	public IMatrix getTotalB(Element e);
 
 	/** 
-	 * Mounts the problem equation's total matrix C
+	 * Mounts the problem equation's total matrix C.
 	 * @param e The element for which the matrix will be mounted
 	 * @return a matrix with the C values
-	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
-	 * by web Service - substitution of system.exit)
+	 * @throws Exception An Exception can be thrown
 	 */
 	public IMatrix getTotalC(Element e) throws Exception;
 
 	/** 
-	 * A method to obtain a descritive text for the state variable
+	 * A method to obtain a descritive text for the state variable.
 	 * @return a String with the State Variable
 	 */
 	public String getStateVariableLabel();
 
 	/** 
-	 * A method to obtain a descritive text for the derived state variable
+	 * A method to obtain a descritive text for the derived state variable.
 	 * @return a String with the Derived State Variable
 	 */
 	public String getDerivedStateVariableLabel();
 
 	/** 
-	 * A method to obtain a descritive text for the second derived state variable
+	 * A method to obtain a descritive text for the second derived state variable.
 	 * @return a String with the Second Derived State Variable
 	 */
 	public String getSecondDerivedStateVariableLabel();
 
 	/** 
-	 * A method to obtain a descritive text for the dual variable
+	 * A method to obtain a descritive text for the dual variable.
 	 * @return a String with the Dual Variable
 	 */
 	public String getDualVariableLabel();
 
 	/** 
-	 * A method to obtain a descritive text for the internal variable
+	 * A method to obtain a descritive text for the internal variable.
 	 * @return a String with the internal Variable
 	 */
 	public String getInternalVariableLabel();
 
 	/** 
-	 * A method to obtain a descritive text for the internal dual variable
+	 * A method to obtain a descritive text for the internal dual variable.
 	 * @return a String with the internal dual Variable
 	 */
 	public String getInternalDualVariableLabel();
 
 	/** 
-	 * A method to obtain a descritive text for the material point internal variable
+	 * A method to obtain a descritive text for the material point internal variable.
 	 * @return a String with the material point internal Variable
 	 */
 	public String getMPInternalVariableLabel();
 
 	/** 
-	 * A method to obtain a descritive text for the material point internal dual variable
+	 * A method to obtain a descritive text for the material point internal dual variable.
 	 * @return a String with the material point internal dual Variable
 	 */
 	public String getMPInternalDualVariableLabel();
 
 	/** 
-	 * A method to obtain a descritive text for the unknown dual variable
+	 * A method to obtain a descritive text for the unknown dual variable.
 	 * @return a String with the unknown dual state variable
 	 */
 	public String getUnknownDualVariableLabel();
 	
 	/** 
-	 * A method to obtain a descritive text for the coefficient A
+	 * A method to obtain a descritive text for the coefficient A.
 	 * @return a String with the coefficient A
 	 */
 	public String getCoefficientALabel();
 	
 	/** 
-	 * A method to obtain a descritive text for the coefficient B
+	 * A method to obtain a descritive text for the coefficient B.
 	 * @return a String with the coefficient B
 	 */
 	public String getCoefficientBLabel();
 	
 	/** 
-	 * A method to obtain a descritive text for the coefficient C
+	 * A method to obtain a descritive text for the coefficient C.
 	 * @return a String with the coefficient C
 	 */
 	public String getCoefficientCLabel();

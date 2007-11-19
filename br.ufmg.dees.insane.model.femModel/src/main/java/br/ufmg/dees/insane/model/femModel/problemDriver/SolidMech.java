@@ -7,7 +7,7 @@
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -28,67 +28,79 @@ package br.ufmg.dees.insane.model.femModel.problemDriver;
 import java.io.Serializable;
 
 /**
- * Class representing a solid mech problem driver
+ * Class representing a solid mech problem driver.
  * @author Flavio Fonseca, Roque Pitangueira
  * @since September 2007
  */
 public abstract class SolidMech implements ProblemDriver, Serializable {
 	
+	/** {@inheritDoc} */
 	@Override
 	public String getStateVariableLabel() {
 		return "Displacement";
 	}
-	
+
+	/** {@inheritDoc} */
 	@Override
 	public String getDerivedStateVariableLabel() {
 		return "Velocity";
 	}
-	
+
+	/** {@inheritDoc} */
 	@Override
 	public String getSecondDerivedStateVariableLabel() {
 		return "Acceleration";
 	}
-	
+
+	/** {@inheritDoc} */
 	@Override
 	public String getDualVariableLabel() {
 		return "Load";
 	}
-	
+
+	/** {@inheritDoc} */
 	@Override
 	public String getUnknownDualVariableLabel() {
 		return "Reaction";
 	}
-	
+
+	/** {@inheritDoc} */
 	@Override
 	public String getInternalVariableLabel() {
 		return "Generalized Strain";
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public String getInternalDualVariableLabel() {
 		return "Generalized Stress";
 	}
-	
+
+	/** {@inheritDoc} */
 	@Override
 	public String getMPInternalVariableLabel() {
 		return "Strain";
 	}
-	
+
+	/** {@inheritDoc} */
 	@Override
 	public String getMPInternalDualVariableLabel() {
 		return "Stress";
 	}
-	
+
+	/** {@inheritDoc} */
 	@Override
 	public String getCoefficientALabel() {
 		return "Nodal Mass";
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public String getCoefficientBLabel() {
 		return "Nodal Damping";
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public String getCoefficientCLabel() {
 		return "Nodal Stiffness";

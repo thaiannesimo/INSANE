@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -47,7 +47,7 @@ import br.ufmg.dees.insane.util.IVector;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 
 /**
- * Class representing FrameProblemDriver
+ * Class representing FrameProblemDriver.
  * @author Flavio Fonseca, Roque Pitangueira, Samir Silva
  * @since September 2006, last modified August 2007
  */
@@ -55,15 +55,16 @@ public class Frame extends SolidMech {
 
 	private static final long serialVersionUID = 1L;
 
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix getC(Element e) {
 
-		FrameElement e1 = (FrameElement)e;
+		FrameElement e1 = (FrameElement) e;
 
 		//Cartesian coordinates matrix
-		IPoint3d point1 = ((Node)e1.getIncidence().get(0)).getPoint();
-		IPoint3d point2 = ((Node)e1.getIncidence().get(1)).getPoint();
-		IMatrix cn = new IMatrix(3,3);
+		IPoint3d point1 = ((Node) e1.getIncidence().get(0)).getPoint();
+		IPoint3d point2 = ((Node) e1.getIncidence().get(1)).getPoint();
+		IMatrix cn = new IMatrix(3, 3);
 		cn.setElement(0, 0, point1.getX());
 		cn.setElement(0, 1, point1.getY());
 		cn.setElement(0, 2, point1.getZ());
@@ -72,12 +73,12 @@ public class Frame extends SolidMech {
 		cn.setElement(1, 2, point2.getZ());
 
 		//Nodal angles
-		double ang1 = ((Node)e1.getIncidence().get(0)).getAngle();
-		double ang2 = ((Node)e1.getIncidence().get(1)).getAngle();
+		double ang1 = ((Node) e1.getIncidence().get(0)).getAngle();
+		double ang2 = ((Node) e1.getIncidence().get(1)).getAngle();
 
 		IMatrix t = e1.getAnalysisModel().getTransformationMatrix(null, cn);
 		IMatrix k = this.localCorrectedStiffnessMatrix(e1);
-		IMatrix r = ((FrameElmAnalysis)e1.getAnalysisModel()).nodalRotationMatrix(ang1, ang2);
+		IMatrix r = ((FrameElmAnalysis) e1.getAnalysisModel()).nodalRotationMatrix(ang1, ang2);
 		IMatrix aux1 = new IMatrix(r.getNumCol(), t.getNumCol());
 		aux1.mulTransposeRight(r, t);
 		IMatrix aux2 = new IMatrix(aux1.getNumCol(), k.getNumRow());
@@ -88,23 +89,25 @@ public class Frame extends SolidMech {
 		return (aux2);
 
 	}
-	
+
+	/** {@inheritDoc} */
 	@Override
 	public IVector getF(Element e) {
-		IVector E = new IVector(((FrameElement)e).getNumberOfDegreesOfFreedom());
-		return E;
+		IVector e1 = new IVector(((FrameElement) e).getNumberOfDegreesOfFreedom());
+		return e1;
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public IVector getE(Element e){
+	public IVector getE(Element e) {
 
-		FrameElement e1 = (FrameElement)e;
-		FrameElmAnalysis anl = (FrameElmAnalysis)e1.getAnalysisModel();
+		FrameElement e1 = (FrameElement) e;
+		FrameElmAnalysis anl = (FrameElmAnalysis) e1.getAnalysisModel();
 
 		//Cartesian coordinates matrix
-		IPoint3d point1 = ((Node)e1.getIncidence().get(0)).getPoint();
-		IPoint3d point2 = ((Node)e1.getIncidence().get(1)).getPoint();
-		IMatrix cn = new IMatrix(3,3);
+		IPoint3d point1 = ((Node) e1.getIncidence().get(0)).getPoint();
+		IPoint3d point2 = ((Node) e1.getIncidence().get(1)).getPoint();
+		IMatrix cn = new IMatrix(3, 3);
 		cn.setElement(0, 0, point1.getX());
 		cn.setElement(0, 1, point1.getY());
 		cn.setElement(0, 2, point1.getZ());
@@ -113,8 +116,8 @@ public class Frame extends SolidMech {
 		cn.setElement(1, 2, point2.getZ());
 
 		//Nodal angles
-		double ang1 = ((Node)e1.getIncidence().get(0)).getAngle();
-		double ang2 = ((Node)e1.getIncidence().get(1)).getAngle();
+		double ang1 = ((Node) e1.getIncidence().get(0)).getAngle();
+		double ang2 = ((Node) e1.getIncidence().get(1)).getAngle();
 
 		IMatrix t = anl.getTransformationMatrix(null, cn);
 		IVector f = this.localCorrectedEquivalentForceVector(e1);
@@ -124,7 +127,7 @@ public class Frame extends SolidMech {
 		aux.mul(t, f);
 		IVector aux1 = new IVector(f.getSize());
 		aux1.mul(r, aux);
-		return(aux1);
+		return (aux1);
 
 	}
 
@@ -135,29 +138,29 @@ public class Frame extends SolidMech {
 	 * @return The corrected local stiffness matrix of the specified FrameElement, accordingly to this AnalysisModel type.
 	 */
 	public IMatrix localCorrectedStiffnessMatrix(FrameElement elm) {
-		FrameElmAnalysis anl = (FrameElmAnalysis)elm.getAnalysisModel();
+		FrameElmAnalysis anl = (FrameElmAnalysis) elm.getAnalysisModel();
 		double[] prop = elm.getPropertiesArray();
 		IMatrix mat = anl.getLocalStiffnessMatrix(prop);
 
 		if (elm.hasLiberations()) {
 
-			int ndf = elm.getAnalysisModel().getDOFLabels(1).get(0).getSize()*2;
+			int ndf = elm.getAnalysisModel().getDOFLabels(1).get(0).getSize() * 2;
 
 			IMatrix mat2 = new IMatrix(ndf, ndf);
 			mat2.setZero();
 
 			//Changing stiffness matrix because of liberations at extremity
-			int l=-1;
+			int l = -1;
 			double kmj, klj, kll, kml;
 			boolean[] liberations = elm.getLiberations();
-			for (int i=0; i<ndf; i++) {
+			for (int i = 0; i < ndf; i++) {
 				l++;
 				if (liberations[i]) {
 					kll = mat.getElement(l, l);
-					for (int j=0; j<ndf; j++) {
-						for (int m=0; m<ndf; m++) {
+					for (int j = 0; j < ndf; j++) {
+						for (int m = 0; m < ndf; m++) {
 							kmj = mat.getElement(m, j);
-							klj = mat.getElement(l ,j);
+							klj = mat.getElement(l, j);
 							kml = mat.getElement(m, l);
 							mat2.setElement(m, j, kmj - (klj / kll) * kml);
 						}
@@ -178,15 +181,15 @@ public class Frame extends SolidMech {
 	 */
 	@SuppressWarnings("unchecked")
 	public IVector localEquivalentForceVector(FrameElement elm) {
-		int ndf = elm.getAnalysisModel().getDOFLabels(1).get(0).getSize()*2;
+		int ndf = elm.getAnalysisModel().getDOFLabels(1).get(0).getSize() * 2;
 		int ndfByNode = elm.getAnalysisModel().getDOFLabels(1).get(0).getSize();
-		FrameElmAnalysis anl = (FrameElmAnalysis)elm.getAnalysisModel();
-		CCSUnidimensional shp = (CCSUnidimensional)elm.getShape();
+		FrameElmAnalysis anl = (FrameElmAnalysis) elm.getAnalysisModel();
+		CCSUnidimensional shp = (CCSUnidimensional) elm.getShape();
 
 		//Cartesian coordinates matrix
-		IPoint3d point1 = ((Node)elm.getIncidence().get(0)).getPoint();
-		IPoint3d point2 = ((Node)elm.getIncidence().get(1)).getPoint();
-		IMatrix cn = new IMatrix(2,3);
+		IPoint3d point1 = ((Node) elm.getIncidence().get(0)).getPoint();
+		IPoint3d point2 = ((Node) elm.getIncidence().get(1)).getPoint();
+		IMatrix cn = new IMatrix(2, 3);
 		cn.setElement(0, 0, point1.getX());
 		cn.setElement(0, 1, point1.getY());
 		cn.setElement(0, 2, point1.getZ());
@@ -210,12 +213,12 @@ public class Frame extends SolidMech {
 		//Calculating equivalent forces for elmPointForces
 		if (elm.elementValuesContainsKey(Element.POINT_DUAL_VARIABLE)) {
 			PointLoad elmPF;
-			ListIterator<PointLoad> elmPFs = ((ArrayList<PointLoad>)elm.getElementValues().get(Element.POINT_DUAL_VARIABLE)).listIterator();
+			ListIterator<PointLoad> elmPFs = ((ArrayList<PointLoad>) elm.getElementValues().get(Element.POINT_DUAL_VARIABLE)).listIterator();
 			while (elmPFs.hasNext()) {
 				elmPF = elmPFs.next();
 
 				//Setting the values for vector a: (fe = N * a)
-				for (int i=0; i<ndfByNode; i++) {
+				for (int i = 0; i < ndfByNode; i++) {
 					a.setElement(i, elmPF.getLoad(i));
 				}
 
@@ -237,14 +240,14 @@ public class Frame extends SolidMech {
 			ElementLoad bf;
 			PointLoad pf1;
 			PointLoad pf2;
-			ListIterator<ElementLoad> bfs = ((ArrayList)elm.getElementValues().get(Element.LINE_DUAL_VARIABLE)).listIterator();
+			ListIterator<ElementLoad> bfs = ((ArrayList) elm.getElementValues().get(Element.LINE_DUAL_VARIABLE)).listIterator();
 			while (bfs.hasNext()) {
 				bf = bfs.next();
 				pf1 = bf.getPointLoadsList().get(0);
 				pf2 = bf.getPointLoadsList().get(1);
 
 				//Setting the values of the vectors a and b (lEFV = IntegratedShapeFunctionMultX * a + IntegratedShapeFunction * b)
-				for (int i=0; i<ndfByNode; i++) {
+				for (int i = 0; i < ndfByNode; i++) {
 					a.setElement(i, (pf2.getLoad(i) - pf1.getLoad(i)) / (pf2.getCoord().x - pf1.getCoord().x));
 					b.setElement(i, -(a.getElement(i)) * pf2.getCoord().x + pf2.getLoad(i));
 				}
@@ -277,36 +280,31 @@ public class Frame extends SolidMech {
 
 		//Calculating equivalent forces for temperature changes
 		if (elm.elementValuesContainsKey(Element.TEMPERATURE_VARIATION)) {
-			if (elm.getHeight()!=0) {
+			if (elm.getHeight() != 0) {
 				f1.zero();
 				f1 = new IVector(ndf);
-				double factor1 = elm.getElasticity() * elm.getThermalCoefficient() * elm.getArea() * ((DoublePointValues)elm.getElementValues(Element.TEMPERATURE_VARIATION)).getDoublePointValue(1);
-				double factor2 = elm.getElasticity() * elm.getThermalCoefficient() * elm.getIz() / elm.getHeight() * (((DoublePointValues)elm.getElementValues(Element.TEMPERATURE_VARIATION)).getDoublePointValue(2) - ((DoublePointValues)elm.getElementValues(Element.TEMPERATURE_VARIATION)).getDoublePointValue(0));
+				double factor1 = elm.getElasticity() * elm.getThermalCoefficient() * elm.getArea() * ((DoublePointValues) elm.getElementValues(Element.TEMPERATURE_VARIATION)).getDoublePointValue(1);
+				double factor2 = elm.getElasticity() * elm.getThermalCoefficient() * elm.getIz() / elm.getHeight() * (((DoublePointValues) elm.getElementValues(Element.TEMPERATURE_VARIATION)).getDoublePointValue(2) - ((DoublePointValues) elm.getElementValues(Element.TEMPERATURE_VARIATION)).getDoublePointValue(0));
 				if (anl instanceof SpaceFrame) {
 					f1.setElement(0, -factor1);
 					f1.setElement(5, -factor2);
 					f1.setElement(6, factor1);
 					f1.setElement(11, factor2);
-				}
-				else if (anl instanceof SpaceTruss) {
+				} else if (anl instanceof SpaceTruss) {
 					f1.setElement(0, -factor1);
 					f1.setElement(3, factor2);
-				}
-				else if (anl instanceof Grid) {
+				} else if (anl instanceof Grid) {
 					f1.setElement(2, -factor2);
 					f1.setElement(5, factor2);
-				}
-				else if (anl instanceof Beam) {
+				} else if (anl instanceof Beam) {
 					f1.setElement(1, -factor2);
 					f1.setElement(3, factor2);
-				}
-				else if (anl instanceof PlaneFrame) {
+				} else if (anl instanceof PlaneFrame) {
 					f1.setElement(0, -factor1);
 					f1.setElement(2, -factor2);
 					f1.setElement(3, factor1);
 					f1.setElement(5, factor2);
-				}
-				else if (anl instanceof PlaneTruss) {
+				} else if (anl instanceof PlaneTruss) {
 					f1.setElement(0, -factor1);
 					f1.setElement(3, factor1);
 				}
@@ -320,7 +318,7 @@ public class Frame extends SolidMech {
 			n1 = localCorrectedStiffnessMatrix(elm);
 			v1 = elm.getElmPreDisplacements();
 			f2.zero();
-			for (int i=0; i<ndf; i++) {
+			for (int i = 0; i < ndf; i++) {
 				f2.setElement(i, v1.getElement(i));
 			}
 			f1.mul(n1, f2);
@@ -331,7 +329,7 @@ public class Frame extends SolidMech {
 		if (elm.hasInitialEquivalentNodalForces()) {
 			f1 = new IVector(ndf);
 			double[] iniEqforces = elm.getInitialEquivalentNodalForces();
-			for (int i=0; i<ndf; i++) {
+			for (int i = 0; i < ndf; i++) {
 				f1.setElement(i, iniEqforces[i]);
 			}
 
@@ -352,33 +350,33 @@ public class Frame extends SolidMech {
 		IVector vec = this.localEquivalentForceVector(elm);
 
 		if (elm.hasLiberations()) {
-			int ndf = elm.getAnalysisModel().getDOFLabels(1).get(0).getSize()*2;
-			FrameElmAnalysis anl = (FrameElmAnalysis)elm.getAnalysisModel();
+			int ndf = elm.getAnalysisModel().getDOFLabels(1).get(0).getSize() * 2;
+			FrameElmAnalysis anl = (FrameElmAnalysis) elm.getAnalysisModel();
 
 			IVector vec2 = new IVector(ndf);
 
 			//FrameElement properties
 			double[] prop = elm.getPropertiesArray();
 
-			IMatrix mat = new IMatrix (ndf, ndf);
+			IMatrix mat = new IMatrix(ndf, ndf);
 			mat = anl.getLocalStiffnessMatrix(prop);
 
 			IMatrix mat2 = new IMatrix(ndf, ndf);
 			mat2.setZero();
 
-			int l=-1;
+			int l = -1;
 			double kmj, klj, kll, kml, fl, fm;
 			boolean[] liberations = elm.getLiberations();
-			for (int i=0; i<ndf; i++) {
+			for (int i = 0; i < ndf; i++) {
 				l++;
 				if (liberations[i]) {
 					kll = mat.getElement(l, l);
 					fl = vec.getElement(l);
 
-					for (int j=0; j<ndf; j++) {
-						for (int m=0; m<ndf; m++) {
+					for (int j = 0; j < ndf; j++) {
+						for (int m = 0; m < ndf; m++) {
 							kmj = mat.getElement(m, j);
-							klj = mat.getElement(l ,j);
+							klj = mat.getElement(l, j);
 							kml = mat.getElement(m, l);
 							fm = vec.getElement(m);
 							vec2.setElement(m, kml / kll * fl - fm);
@@ -393,16 +391,17 @@ public class Frame extends SolidMech {
 		}
 		return (vec);	
 	}
-	
+
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix getA(Element e) {
 
-		FrameElement e1 = (FrameElement)e;
+		FrameElement e1 = (FrameElement) e;
 
 		//Cartesian coordinates matrix
-		IPoint3d point1 = ((Node)e1.getIncidence().get(0)).getPoint();
-		IPoint3d point2 = ((Node)e1.getIncidence().get(1)).getPoint();
-		IMatrix cn = new IMatrix(3,3);
+		IPoint3d point1 = ((Node) e1.getIncidence().get(0)).getPoint();
+		IPoint3d point2 = ((Node) e1.getIncidence().get(1)).getPoint();
+		IMatrix cn = new IMatrix(3, 3);
 		cn.setElement(0, 0, point1.getX());
 		cn.setElement(0, 1, point1.getY());
 		cn.setElement(0, 2, point1.getZ());
@@ -411,7 +410,7 @@ public class Frame extends SolidMech {
 		cn.setElement(1, 2, point2.getZ());
 
 		IMatrix t = e1.getAnalysisModel().getTransformationMatrix(null, cn);
-		IMatrix m = ((FrameElmAnalysis)e1.getAnalysisModel()).getLocalMassMatrix(e1.getPropertiesArray());
+		IMatrix m = ((FrameElmAnalysis) e1.getAnalysisModel()).getLocalMassMatrix(e1.getPropertiesArray());
 
 		IMatrix aux1 = new IMatrix(t.getNumCol(), m.getNumRow());
 		IMatrix aux2 = new IMatrix(aux1.getNumCol(), t.getNumCol());
@@ -422,15 +421,16 @@ public class Frame extends SolidMech {
 		return (aux2);
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix getB(Element e) {
 
-		FrameElement e1 = (FrameElement)e;
+		FrameElement e1 = (FrameElement) e;
 
 		//Cartesian coordinates matrix
-		IPoint3d point1 = ((Node)e1.getIncidence().get(0)).getPoint();
-		IPoint3d point2 = ((Node)e1.getIncidence().get(1)).getPoint();
-		IMatrix cn = new IMatrix(3,3);
+		IPoint3d point1 = ((Node) e1.getIncidence().get(0)).getPoint();
+		IPoint3d point2 = ((Node) e1.getIncidence().get(1)).getPoint();
+		IMatrix cn = new IMatrix(3, 3);
 		cn.setElement(0, 0, point1.getX());
 		cn.setElement(0, 1, point1.getY());
 		cn.setElement(0, 2, point1.getZ());
@@ -439,7 +439,7 @@ public class Frame extends SolidMech {
 		cn.setElement(1, 2, point2.getZ());
 
 		IMatrix t = e1.getAnalysisModel().getTransformationMatrix(null, cn);
-		IMatrix c = ((FrameElmAnalysis)e1.getAnalysisModel()).getLocalDampingMatrix(e1.getPropertiesArray());
+		IMatrix c = ((FrameElmAnalysis) e1.getAnalysisModel()).getLocalDampingMatrix(e1.getPropertiesArray());
 
 		IMatrix aux1 = new IMatrix(t.getNumCol(), c.getNumRow());
 		IMatrix aux2 = new IMatrix(aux1.getNumCol(), t.getNumCol());
@@ -450,31 +450,44 @@ public class Frame extends SolidMech {
 		return (aux2);
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public IMatrix getIncrementalA(Element e) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public IMatrix getIncrementalB(Element e) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public IMatrix getIncrementalC(Element e) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public IMatrix getTotalA(Element e) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
+
+	/** {@inheritDoc} */
+	@Override
 	public IMatrix getTotalB(Element e) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public IMatrix getTotalC(Element e) {
 		// TODO Auto-generated method stub
 		return null;

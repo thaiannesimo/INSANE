@@ -45,10 +45,9 @@ import br.ufmg.dees.insane.model.femModel.shape.NaturalCoordsShape;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
-import br.ufmg.dees.insane.util.MismatchedSizeException;
 
 /** 
- * A class defining a parametric solid mech problem driver
+ * A class defining a parametric solid mech problem driver.
  * @author Flavio Fonseca, Roque Pitangueira, Marcos Fonseca 
  * @since September 2007
  */
@@ -56,18 +55,19 @@ public class Parametric extends SolidMech {
 
 	private static final long serialVersionUID = 1L;
 
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix getC(Element e) throws Exception {
 		int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
-		IMatrix stiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom,numberOfDegreesOfFreedom);
+		IMatrix stiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
 		stiffnessMatrix.setZero();
-		IMatrix finalStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom,numberOfDegreesOfFreedom);
+		IMatrix finalStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
 		finalStiffnessMatrix.setZero();
 		ListIterator<Degeneration> gns = e.getDegenerations().listIterator();
 		AnalysisModel analysisModel = e.getAnalysisModel();
 		Shape shape = e.getShape();    
 		IMatrix cartesianNodalCoordsMatrix = e.getCartesianNodalCoordsMatrix();
-		while(gns.hasNext()) {
+		while (gns.hasNext()) {
 			Degeneration degeneration = gns.next();
 			double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
 			IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
@@ -76,76 +76,78 @@ public class Parametric extends SolidMech {
 			IMatrix matrixB = analysisModel.getInternalVariableOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
 			matrixB = degeneration.internalVariableOperatorModifier(matrixB);
 			IMatrix matrixC = degeneration.mountC();
-			IMatrix k1= new IMatrix(numberOfDegreesOfFreedom, matrixC.getNumCol());
+			IMatrix k1 = new IMatrix(numberOfDegreesOfFreedom, matrixC.getNumCol());
 			k1.mulTransposeLeft(matrixB, matrixC);
-			stiffnessMatrix.mul(k1,matrixB);
+			stiffnessMatrix.mul(k1, matrixB);
 			double weight = degeneration.getRepresentation().getWeight();
-			double jac = analysisModel.getJacobianTransformation(derivedShapeFunction,cartesianNodalCoordsMatrix);
+			double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
 			double integrationFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties()); 
-			double coeff = e.getElmCoefficient()*integrationFactor;
-			stiffnessMatrix.setScale(weight*jac*coeff);
-			IMatrix matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction,cartesianNodalCoordsMatrix);
+			double coeff = e.getElmCoefficient() * integrationFactor;
+			stiffnessMatrix.setScale(weight * jac * coeff);
+			IMatrix matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix);
 			stiffnessMatrix.mul(matrixT);
 			matrixT.transpose();
 			matrixT.mul(stiffnessMatrix);
 			finalStiffnessMatrix.add(matrixT);
 		}
-		return(finalStiffnessMatrix);
+		return (finalStiffnessMatrix);
 	}
 
+	/** {@inheritDoc} */
 	@SuppressWarnings("unchecked")
 	@Override
 	public IVector getE(Element e) {
-		IVector E = new IVector(e.getNumberOfDegreesOfFreedom());
+		IVector e1 = new IVector(e.getNumberOfDegreesOfFreedom());
 		//add Point Equivalent Node Values
-		if(e.elementValuesContainsKey(Element.POINT_DUAL_VARIABLE)){
-			ArrayList<PointLoad> dualVariables = (ArrayList<PointLoad>)e.getElementValues().get(Element.POINT_DUAL_VARIABLE);
+		if (e.elementValuesContainsKey(Element.POINT_DUAL_VARIABLE)) {
+			ArrayList<PointLoad> dualVariables = (ArrayList<PointLoad>) e.getElementValues().get(Element.POINT_DUAL_VARIABLE);
 			Iterator<PointLoad> it = dualVariables.iterator();
-			while (it.hasNext()){	
+			while (it.hasNext()) {
 				PointLoad el = it.next();
-				EquivalentNodalValue equivalenteNodalValues = new PointEquivalentNodalValue(e,el);
-				E.add(equivalenteNodalValues.getEquivalentNodalValues());
+				EquivalentNodalValue equivalenteNodalValues = new PointEquivalentNodalValue(e, el);
+				e1.add(equivalenteNodalValues.getEquivalentNodalValues());
 			}
 		}
 		
 		//add Line Equivalent Node Values
-		if(e.elementValuesContainsKey(Element.LINE_DUAL_VARIABLE)){
-			ArrayList<ElementLoad> dualVariables = (ArrayList<ElementLoad>)e.getElementValues().get(Element.LINE_DUAL_VARIABLE);
+		if (e.elementValuesContainsKey(Element.LINE_DUAL_VARIABLE)) {
+			ArrayList<ElementLoad> dualVariables = (ArrayList<ElementLoad>) e.getElementValues().get(Element.LINE_DUAL_VARIABLE);
 			Iterator<ElementLoad> it = dualVariables.iterator();
-			while (it.hasNext()){	
-			ElementLoad el = it.next();
-				EquivalentNodalValue equivalenteNodalValues = new LineEquivalentNodalValue(e,el);
-				E.add(equivalenteNodalValues.getEquivalentNodalValues());
+			while (it.hasNext()) {
+				ElementLoad el = it.next();
+				EquivalentNodalValue equivalenteNodalValues = new LineEquivalentNodalValue(e, el);
+				e1.add(equivalenteNodalValues.getEquivalentNodalValues());
 			}
 		}
 
 		//add Area Equivalent Node Values
-		if(e.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE)){
-			ArrayList<ElementLoad> dualVariables = (ArrayList<ElementLoad>)e.getElementValues().get(Element.AREA_DUAL_VARIABLE);
+		if (e.elementValuesContainsKey(Element.AREA_DUAL_VARIABLE)) {
+			ArrayList<ElementLoad> dualVariables = (ArrayList<ElementLoad>) e.getElementValues().get(Element.AREA_DUAL_VARIABLE);
 			Iterator<ElementLoad> it = dualVariables.iterator();
-			while (it.hasNext()){
+			while (it.hasNext()) {
 				ElementLoad el = it.next();
-				EquivalentNodalValue equivalenteNodalValues = new AreaEquivalentNodalValue(e,el);
-				E.add(equivalenteNodalValues.getEquivalentNodalValues());
+				EquivalentNodalValue equivalenteNodalValues = new AreaEquivalentNodalValue(e, el);
+				e1.add(equivalenteNodalValues.getEquivalentNodalValues());
 			}
 		}
 
 		//add Volume Equivalent Node Values
-		if(e.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE)){
-			ArrayList<ElementLoad> dualVariables = (ArrayList<ElementLoad>)e.getElementValues().get(Element.VOLUME_DUAL_VARIABLE);
+		if (e.elementValuesContainsKey(Element.VOLUME_DUAL_VARIABLE)) {
+			ArrayList<ElementLoad> dualVariables = (ArrayList<ElementLoad>) e.getElementValues().get(Element.VOLUME_DUAL_VARIABLE);
 			Iterator<ElementLoad> it = dualVariables.iterator();
-			while (it.hasNext()){
+			while (it.hasNext()) {
 				ElementLoad el = it.next();
-				EquivalentNodalValue equivalenteNodalValues = new VolumeEquivalentNodalValue(e,el);
-				E.add(equivalenteNodalValues.getEquivalentNodalValues());
+				EquivalentNodalValue equivalenteNodalValues = new VolumeEquivalentNodalValue(e, el);
+				e1.add(equivalenteNodalValues.getEquivalentNodalValues());
 			}
 		}
-		return E;
+		return e1;
 
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public IVector getF(Element e) throws MismatchedSizeException, Exception {
+	public IVector getF(Element e) throws Exception {
 		int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
 		IVector internalForce = new IVector(numberOfDegreesOfFreedom);
 		internalForce.zero();
@@ -153,41 +155,42 @@ public class Parametric extends SolidMech {
 		AnalysisModel analysisModel = e.getAnalysisModel();
 		Shape shape = e.getShape();
 		IMatrix cartesianNodalCoordsMatrix = e.getCartesianNodalCoordsMatrix();
-		while(gns.hasNext()) {
+		while (gns.hasNext()) {
 			Degeneration degeneration = gns.next();
 			double[] naturalCoords = degeneration.getRepresentation().getNaturalcoords().toDouble();
 			IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
 			IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
 			IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
 			IVector f = new IVector(numberOfDegreesOfFreedom);
-			double intFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix,degeneration.getGeometricProperties());
-			IMatrix matrixB = analysisModel.getInternalVariableOperator(derivedShapeFunction, secondDerivedShapeFunction,shapeFunction, cartesianNodalCoordsMatrix);
+			double intFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
+			IMatrix matrixB = analysisModel.getInternalVariableOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
 			matrixB = degeneration.internalVariableOperatorModifier(matrixB);
 			matrixB.transpose();
-			f.mul(matrixB,((ParametricElement)e).getDegenerationDualInternalVariables(degeneration));
-			double jac = analysisModel.getJacobianTransformation(derivedShapeFunction,cartesianNodalCoordsMatrix);
+			f.mul(matrixB, ((ParametricElement) e).getDegenerationDualInternalVariables(degeneration));
+			double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
 			double weight = degeneration.getRepresentation().getWeight();
-			double integrationCoef = (weight*jac*intFactor*(e.getElmCoefficient()));
+			double integrationCoef = (weight * jac * intFactor * (e.getElmCoefficient()));
 			f.scale(integrationCoef);
-			IMatrix matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction,cartesianNodalCoordsMatrix);
+			IMatrix matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix);
 			matrixT.transpose();
 			internalForce.add(matrixT.mul(f));
 		}
 		return internalForce;	
 	}
-
+	
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix getA(Element e) {
 		int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
-		IMatrix finalMassMatrix = new IMatrix(numberOfDegreesOfFreedom,numberOfDegreesOfFreedom);
+		IMatrix finalMassMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
 		finalMassMatrix.setZero();
 		AnalysisModel analysisModel = e.getAnalysisModel();
-		NaturalCoordsShape shape = (NaturalCoordsShape)e.getShape();    
-		IMatrix cartesianNodalCoordsMatrix = e.getCartesianNodalCoordsMatrix ();
+		NaturalCoordsShape shape = (NaturalCoordsShape) e.getShape();
+		IMatrix cartesianNodalCoordsMatrix = e.getCartesianNodalCoordsMatrix();
 		IMatrix points = shape.getIntegrationPointsNaturalCoords();
 		IVector weights = shape.getIntegrationPointsWeights();
 
-		for(int i=0; i<weights.getSize(); i++) {
+		for (int i = 0; i < weights.getSize(); i++) {
 			double weight = weights.getElement(i);
 			double[] naturalCoords = new double[points.getNumRow()];
 			points.getColumn(i, naturalCoords);
@@ -198,32 +201,33 @@ public class Parametric extends SolidMech {
 			IMatrix massMatrix = new IMatrix(matrixN.getNumCol(), matrixN.getNumCol());
 			massMatrix.mulTransposeLeft(matrixN, matrixN);
 			//rotating from local axis to global axis
-			IMatrix matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction,cartesianNodalCoordsMatrix);
+			IMatrix matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix);
 			massMatrix.mul(matrixT);
 			matrixT.transpose();
-			matrixT.mul (massMatrix);
+			matrixT.mul(massMatrix);
 			//scaling by jacobian, rho and weight
-			double jac = analysisModel.getJacobianTransformation(derivedShapeFunction,cartesianNodalCoordsMatrix);
+			double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
 			double rho = e.getDegenerations().get(0).getMaterial().getMaterialValues(Material.DENSITY);
-			matrixT.scale(jac*rho*weight);
+			matrixT.scale(jac * rho * weight);
 			//adding to element's matrix
 			finalMassMatrix.add(matrixT);
 		}
-		return(finalMassMatrix);
+		return (finalMassMatrix);
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix getB(Element e) {
 		int numberOfDegreesOfFreedom = e.getNumberOfDegreesOfFreedom();
-		IMatrix finalDampMatrix = new IMatrix(numberOfDegreesOfFreedom,numberOfDegreesOfFreedom);
+		IMatrix finalDampMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
 		finalDampMatrix.setZero();
 		AnalysisModel analysisModel = e.getAnalysisModel();
-		NaturalCoordsShape shape = (NaturalCoordsShape)e.getShape();    
-		IMatrix cartesianNodalCoordsMatrix = e.getCartesianNodalCoordsMatrix ();
+		NaturalCoordsShape shape = (NaturalCoordsShape) e.getShape();
+		IMatrix cartesianNodalCoordsMatrix = e.getCartesianNodalCoordsMatrix();
 		IMatrix points = shape.getIntegrationPointsNaturalCoords();
 		IVector weights = shape.getIntegrationPointsWeights();
 
-		for(int i=0; i<weights.getSize(); i++) {
+		for (int i = 0; i < weights.getSize(); i++) {
 			double weight = weights.getElement(i);
 			double[] naturalCoords = new double[points.getNumRow()];
 			points.getColumn(i, naturalCoords);
@@ -234,45 +238,51 @@ public class Parametric extends SolidMech {
 			IMatrix dampMatrix = new IMatrix(matrixN.getNumCol(), matrixN.getNumCol());
 			dampMatrix.mulTransposeLeft(matrixN, matrixN);
 			//rotating from local axis to global axis
-			IMatrix matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction,cartesianNodalCoordsMatrix);
+			IMatrix matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix);
 			dampMatrix.mul(matrixT);
 			matrixT.transpose();
-			matrixT.mul (dampMatrix);
+			matrixT.mul(dampMatrix);
 			//scaling by jacobian, damp factor and weight
-			double jac = analysisModel.getJacobianTransformation(derivedShapeFunction,cartesianNodalCoordsMatrix);
+			double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
 			double dampFactor = e.getDegenerations().get(0).getMaterial().getMaterialValues(Material.DAMPING_FACTOR);
-			matrixT.scale(jac*dampFactor*weight);
+			matrixT.scale(jac * dampFactor * weight);
 			//adding to element's matrix
 			finalDampMatrix.add(matrixT);
 		}
-		return(finalDampMatrix);
+		return finalDampMatrix;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix getIncrementalA(Element e) {
 		return null;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix getIncrementalB(Element e) {
 		return null;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix getIncrementalC(Element e) throws Exception {
 		return null;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix getTotalA(Element e) {
 		return null;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix getTotalB(Element e) {
 		return null;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix getTotalC(Element e) throws Exception {
 		return null;

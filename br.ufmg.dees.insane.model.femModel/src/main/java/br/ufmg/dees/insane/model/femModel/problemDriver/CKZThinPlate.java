@@ -7,7 +7,7 @@
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -48,44 +48,45 @@ public class CKZThinPlate extends KirchhoffThinPlate implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix getC(Element e) {
-		int numberOfDegreesOfFreedom = ((ThinPlateElement)e).getNumberOfDegreesOfFreedom();
-		IMatrix finalStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom,numberOfDegreesOfFreedom);
+		int numberOfDegreesOfFreedom = ((ThinPlateElement) e).getNumberOfDegreesOfFreedom();
+		IMatrix finalStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
 		finalStiffnessMatrix.setZero();
-		IMatrix cartesianNodalCoordsMatrix = ((ThinPlateElement)e).getCartesianNodalCoordsMatrix();
+		IMatrix cartesianNodalCoordsMatrix = ((ThinPlateElement) e).getCartesianNodalCoordsMatrix();
 		IVector centroid = this.getCentroid(cartesianNodalCoordsMatrix);
 
-		double x1 = cartesianNodalCoordsMatrix.getElement(0,0) - centroid.getElement(0);
-		double x2 = cartesianNodalCoordsMatrix.getElement(1,0) - centroid.getElement(0);
-		double x3 = cartesianNodalCoordsMatrix.getElement(2,0) - centroid.getElement(0);
+		double x1 = cartesianNodalCoordsMatrix.getElement(0, 0) - centroid.getElement(0);
+		double x2 = cartesianNodalCoordsMatrix.getElement(1, 0) - centroid.getElement(0);
+		double x3 = cartesianNodalCoordsMatrix.getElement(2, 0) - centroid.getElement(0);
 
-		double y1 = cartesianNodalCoordsMatrix.getElement(0,1) - centroid.getElement(1);
-		double y2 = cartesianNodalCoordsMatrix.getElement(1,1) - centroid.getElement(1);
-		double y3 = cartesianNodalCoordsMatrix.getElement(2,1) - centroid.getElement(1);
+		double y1 = cartesianNodalCoordsMatrix.getElement(0, 1) - centroid.getElement(1);
+		double y2 = cartesianNodalCoordsMatrix.getElement(1, 1) - centroid.getElement(1);
+		double y3 = cartesianNodalCoordsMatrix.getElement(2, 1) - centroid.getElement(1);
 
-		double t = ((ThinPlateElement)e).getThickness();
-		double E = ((ThinPlateElement)e).getYoungsModulus();
-		double v = ((ThinPlateElement)e).getPoissonsRatio();
+		double t = ((ThinPlateElement) e).getThickness();
+		double elast = ((ThinPlateElement) e).getYoungsModulus();
+		double v = ((ThinPlateElement) e).getPoissonsRatio();
 
-		IMatrix B = this.getB(x1,x2,x3,y1,y2,y3);
-		IMatrix T = this.getT(x1,x2,x3,y1,y2,y3);
-		IMatrix ADA = this.getADA(x1,x2,x3,y1,y2,y3,E,v,t);
+		IMatrix b = this.getB(x1, x2, x3, y1, y2, y3);
+		IMatrix t1 = this.getT(x1, x2, x3, y1, y2, y3);
+		IMatrix ada = this.getADA(x1, x2, x3, y1, y2, y3, elast, v, t);
 
-		double A = 0.5*(x2*y3+x3*y1+x1*y2-x2*y1-x1*y3-x3*y2);
-		double cte = 1/(64*Math.pow(A,6));
+		double a = 0.5 * (x2 * y3 + x3 * y1 + x1 * y2 - x2 * y1 - x1 * y3 - x3 * y2);
+		double cte = 1 / (64 * Math.pow(a, 6));
 
-		IMatrix BT = new IMatrix(B.getNumRow(),T.getNumCol());
-		BT.setZero();
-		BT.mul(B,T);
+		IMatrix bt = new IMatrix(b.getNumRow(), t1.getNumCol());
+		bt.setZero();
+		bt.mul(b, t1);
 
-		IMatrix K1 = new IMatrix(BT.getNumCol(),ADA.getNumCol());
-		K1.mulTransposeLeft(BT,ADA);
+		IMatrix k1 = new IMatrix(bt.getNumCol(), ada.getNumCol());
+		k1.mulTransposeLeft(bt, ada);
 
-		finalStiffnessMatrix.mul(K1,BT);
+		finalStiffnessMatrix.mul(k1, bt);
 		finalStiffnessMatrix.setScale(cte);
 
-		return(this.signal(this.adjustMatrix(finalStiffnessMatrix)));
+		return (this.signal(this.adjustMatrix(finalStiffnessMatrix)));
 	}
 
 	/**
@@ -98,138 +99,138 @@ public class CKZThinPlate extends KirchhoffThinPlate implements Serializable {
 	 * @param y3 nodal coordinate of the corner 3 in direction y in cartesian system. 
 	 * @return B matrix.
 	 */
-	private IMatrix getB(double x1, double x2, double x3, double y1, double y2, double y3){
+	private IMatrix getB(double x1, double x2, double x3, double y1, double y2, double y3) {
 		double b1 = y2 - y3;   double b2 = y3 - y1;   double b3 = y1 - y2;
 		double c1 = x3 - x2;   double c2 = x1 - x3;   double c3 = x2 - x1;
 
-		double A = 0.5*(x2*y3+x3*y1+x1*y2-x2*y1-x1*y3-x3*y2);
-		double a = A/1.5;
+		double a1 = 0.5 * (x2 * y3 + x3 * y1 + x1 * y2 - x2 * y1 - x1 * y3 - x3 * y2);
+		double a = a1 / 1.5;
 
-		double X11 = b1*b1*a + 2*a*b1*b2;
-		double X21 = 2*b1*c1*a + 2*b2*c1*a + 2*b1*c2*a;
-		double X31 = c1*c1*a + 2*a*c1*c2;
-		double X41 = b1*b1*b2;
-		double X51 = 2*b1*c1*b2 + b1*b1*c2;
-		double X61 = c1*c1*b2 + 2*b1*c1*c2;
-		double X71 = c1*c1*c2;
+		double x11 = b1 * b1 * a + 2 * a * b1 * b2;
+		double x21 = 2 * b1 * c1 * a + 2 * b2 * c1 * a + 2 * b1 * c2 * a;
+		double x31 = c1 * c1 * a + 2 * a * c1 * c2;
+		double x41 = b1 * b1 * b2;
+		double x51 = 2 * b1 * c1 * b2 + b1 * b1 * c2;
+		double x61 = c1 * c1 * b2 + 2 * b1 * c1 * c2;
+		double x71 = c1 * c1 * c2;
 
-		double X12 = b2*b2*a + 2*a*b2*b3;
-		double X22 = 2*b2*c2*a + 2*b3*c2*a + 2*b2*c3*a;
-		double X32 = c2*c2*a + 2*a*c2*c3;
-		double X42 = b2*b2*b3;
-		double X52 = 2*b2*c2*b3 + b2*b2*c3;
-		double X62 = c2*c2*b3 + 2*b2*c2*c3;
-		double X72 = c2*c2*c3;
+		double x12 = b2 * b2 * a + 2 * a * b2 * b3;
+		double x22 = 2 * b2 * c2 * a + 2 * b3 * c2 * a + 2 * b2 * c3 * a;
+		double x32 = c2 * c2 * a + 2 * a * c2 * c3;
+		double x42 = b2 * b2 * b3;
+		double x52 = 2 * b2 * c2 * b3 + b2 * b2 * c3;
+		double x62 = c2 * c2 * b3 + 2 * b2 * c2 * c3;
+		double x72 = c2 * c2 * c3;
 
-		double X13 = b3*b3*a + 2*a*b3*b1;
-		double X23 = 2*b3*c3*a + 2*b1*c3*a + 2*b3*c1*a;
-		double X33 = c3*c3*a + 2*a*c3*c1;
-		double X43 = b3*b3*b1;
-		double X53 = 2*b3*c3*b1 + b3*b3*c1;
-		double X63 = c3*c3*b1 + 2*b3*c3*c1;
-		double X73 = c3*c3*c1;
+		double x13 = b3 * b3 * a + 2 * a * b3 * b1;
+		double x23 = 2 * b3 * c3 * a + 2 * b1 * c3 * a + 2 * b3 * c1 * a;
+		double x33 = c3 * c3 * a + 2 * a * c3 * c1;
+		double x43 = b3 * b3 * b1;
+		double x53 = 2 * b3 * c3 * b1 + b3 * b3 * c1;
+		double x63 = c3 * c3 * b1 + 2 * b3 * c3 * c1;
+		double x73 = c3 * c3 * c1;
 
-		double Y11 = b1*b1*a + 2*a*b1*b3;
-		double Y21 = 2*b1*c1*a + 2*b3*c1*a + 2*b1*c3*a;
-		double Y31 = c1*c1*a + 2*a*c1*c3;
-		double Y41 = b1*b1*b3;
-		double Y51 = 2*b1*c1*b3 + b1*b1*c3;
-		double Y61 = c1*c1*b3 + 2*b1*c1*c3;
-		double Y71 = c1*c1*c3;
+		double y11 = b1 * b1 * a + 2 * a * b1 * b3;
+		double y21 = 2 * b1 * c1 * a + 2 * b3 * c1 * a + 2 * b1 * c3 * a;
+		double y31 = c1 * c1 * a + 2 * a * c1 * c3;
+		double y41 = b1 * b1 * b3;
+		double y51 = 2 * b1 * c1 * b3 + b1 * b1 * c3;
+		double y61 = c1 * c1 * b3 + 2 * b1 * c1 * c3;
+		double y71 = c1 * c1 * c3;
 
-		double Y12 = b2*b2*a + 2*a*b2*b1;
-		double Y22 = 2*b2*c2*a + 2*b1*c2*a + 2*b2*c1*a;
-		double Y32 = c2*c2*a + 2*a*c2*c1;
-		double Y42 = b2*b2*b1;
-		double Y52 = 2*b2*c2*b1 + b2*b2*c1;
-		double Y62 = c2*c2*b1 + 2*b2*c2*c1;
-		double Y72 = c2*c2*c1;
+		double y12 = b2 * b2 * a + 2 * a * b2 * b1;
+		double y22 = 2 * b2 * c2 * a + 2 * b1 * c2 * a + 2 * b2 * c1 * a;
+		double y32 = c2 * c2 * a + 2 * a * c2 * c1;
+		double y42 = b2 * b2 * b1;
+		double y52 = 2 * b2 * c2 * b1 + b2 * b2 * c1;
+		double y62 = c2 * c2 * b1 + 2 * b2 * c2 * c1;
+		double y72 = c2 * c2 * c1;
 
-		double Y13 = b3*b3*a + 2*a*b3*b2;
-		double Y23 = 2*b3*c3*a + 2*b2*c3*a + 2*b3*c2*a;
-		double Y33 = c3*c3*a + 2*a*c3*c2;
-		double Y43 = b3*b3*b2;
-		double Y53 = 2*b3*c3*b2 + b3*b3*c2;
-		double Y63 = c3*c3*b2 + 2*b3*c3*c2;
-		double Y73 = c3*c3*c2;
+		double y13 = b3 * b3 * a + 2 * a * b3 * b2;
+		double y23 = 2 * b3 * c3 * a + 2 * b2 * c3 * a + 2 * b3 * c2 * a;
+		double y33 = c3 * c3 * a + 2 * a * c3 * c2;
+		double y43 = b3 * b3 * b2;
+		double y53 = 2 * b3 * c3 * b2 + b3 * b3 * c2;
+		double y63 = c3 * c3 * b2 + 2 * b3 * c3 * c2;
+		double y73 = c3 * c3 * c2;
 
-		double E1 = a*(b1*b2 + b2*b3 + b3*b1);
-		double E2 = a*((c1*b2 + b1*c2) + (c2*b3 + b2*c3) + (c3*b1 + b3*c1));
-		double E3 = a*(c1*c2 + c2*c3 + c3*c1);
-		double E4 = b1*b2*b3;
-		double E5 = c1*b2*b3 + c2*b3*b1 + c3*b1*b2;
-		double E6 = c1*c2*b3 + c2*c3*b1 + c3*c1*b2;
-		double E7 = c1*c2*c3;
+		double e1 = a * (b1 * b2 + b2 * b3 + b3 * b1);
+		double e2 = a * ((c1 * b2 + b1 * c2) + (c2 * b3 + b2 * c3) + (c3 * b1 + b3 * c1));
+		double e3 = a * (c1 * c2 + c2 * c3 + c3 * c1);
+		double e4 = b1 * b2 * b3;
+		double e5 = c1 * b2 * b3 + c2 * b3 * b1 + c3 * b1 * b2;
+		double e6 = c1 * c2 * b3 + c2 * c3 * b1 + c3 * c1 * b2;
+		double e7 = c1 * c2 * c3;
 
-		double F1 = 0.5*(b3-b2);
-		double G1 = 0.5*(c3-c2);
+		double f1 = 0.5 * (b3 - b2);
+		double g1 = 0.5 * (c3 - c2);
 
-		double F2 = 0.5*(b1-b3);
-		double G2 = 0.5*(c1-c3);
+		double f2 = 0.5 * (b1 - b3);
+		double g2 = 0.5 * (c1 - c3);
 
-		double F3 = 0.5*(b2-b1);
-		double G3 = 0.5*(c2-c1);
+		double f3 = 0.5 * (b2 - b1);
+		double g3 = 0.5 * (c2 - c1);
 
-		double BX11 = X11*b3 - Y11*b2 + E1*F1;
-		double BX21 = X21*b3 - Y21*b2 + E2*F1;
-		double BX31 = X31*b3 - Y31*b2 + E3*F1;
-		double BX41 = X41*b3 - Y41*b2 + E4*F1;
-		double BX51 = X51*b3 - Y51*b2 + E5*F1;
-		double BX61 = X61*b3 - Y61*b2 + E6*F1;
-		double BX71 = X71*b3 - Y71*b2 + E7*F1;
+		double bx11 = x11 * b3 - y11 * b2 + e1 * f1;
+		double bx21 = x21 * b3 - y21 * b2 + e2 * f1;
+		double bx31 = x31 * b3 - y31 * b2 + e3 * f1;
+		double bx41 = x41 * b3 - y41 * b2 + e4 * f1;
+		double bx51 = x51 * b3 - y51 * b2 + e5 * f1;
+		double bx61 = x61 * b3 - y61 * b2 + e6 * f1;
+		double bx71 = x71 * b3 - y71 * b2 + e7 * f1;
 
-		double BX12 = X12*b1 - Y12*b3 + E1*F2;
-		double BX22 = X22*b1 - Y22*b3 + E2*F2;
-		double BX32 = X32*b1 - Y32*b3 + E3*F2;
-		double BX42 = X42*b1 - Y42*b3 + E4*F2;
-		double BX52 = X52*b1 - Y52*b3 + E5*F2;
-		double BX62 = X62*b1 - Y62*b3 + E6*F2;
-		double BX72 = X72*b1 - Y72*b3 + E7*F2;
+		double bx12 = x12 * b1 - y12 * b3 + e1 * f2;
+		double bx22 = x22 * b1 - y22 * b3 + e2 * f2;
+		double bx32 = x32 * b1 - y32 * b3 + e3 * f2;
+		double bx42 = x42 * b1 - y42 * b3 + e4 * f2;
+		double bx52 = x52 * b1 - y52 * b3 + e5 * f2;
+		double bx62 = x62 * b1 - y62 * b3 + e6 * f2;
+		double bx72 = x72 * b1 - y72 * b3 + e7 * f2;
 
-		double BX13 = X13*b2 - Y13*b1 + E1*F3;
-		double BX23 = X23*b2 - Y23*b1 + E2*F3;
-		double BX33 = X33*b2 - Y33*b1 + E3*F3;
-		double BX43 = X43*b2 - Y43*b1 + E4*F3;
-		double BX53 = X53*b2 - Y53*b1 + E5*F3;
-		double BX63 = X63*b2 - Y63*b1 + E6*F3;
-		double BX73 = X73*b2 - Y73*b1 + E7*F3;
+		double bx13 = x13 * b2 - y13 * b1 + e1 * f3;
+		double bx23 = x23 * b2 - y23 * b1 + e2 * f3;
+		double bx33 = x33 * b2 - y33 * b1 + e3 * f3;
+		double bx43 = x43 * b2 - y43 * b1 + e4 * f3;
+		double bx53 = x53 * b2 - y53 * b1 + e5 * f3;
+		double bx63 = x63 * b2 - y63 * b1 + e6 * f3;
+		double bx73 = x73 * b2 - y73 * b1 + e7 * f3;
 
-		double BY11 = X11*c3 - Y11*c2 + E1*G1;
-		double BY21 = X21*c3 - Y21*c2 + E2*G1;
-		double BY31 = X31*c3 - Y31*c2 + E3*G1;
-		double BY41 = X41*c3 - Y41*c2 + E4*G1;
-		double BY51 = X51*c3 - Y51*c2 + E5*G1;
-		double BY61 = X61*c3 - Y61*c2 + E6*G1;
-		double BY71 = X71*c3 - Y71*c2 + E7*G1;
+		double by11 = x11 * c3 - y11 * c2 + e1 * g1;
+		double by21 = x21 * c3 - y21 * c2 + e2 * g1;
+		double by31 = x31 * c3 - y31 * c2 + e3 * g1;
+		double by41 = x41 * c3 - y41 * c2 + e4 * g1;
+		double by51 = x51 * c3 - y51 * c2 + e5 * g1;
+		double by61 = x61 * c3 - y61 * c2 + e6 * g1;
+		double by71 = x71 * c3 - y71 * c2 + e7 * g1;
 
-		double BY12 = X12*c1 - Y12*c3 + E1*G2;
-		double BY22 = X22*c1 - Y22*c3 + E2*G2;
-		double BY32 = X32*c1 - Y32*c3 + E3*G2;
-		double BY42 = X42*c1 - Y42*c3 + E4*G2;
-		double BY52 = X52*c1 - Y52*c3 + E5*G2;
-		double BY62 = X62*c1 - Y62*c3 + E6*G2;
-		double BY72 = X72*c1 - Y72*c3 + E7*G2;
+		double by12 = x12 * c1 - y12 * c3 + e1 * g2;
+		double by22 = x22 * c1 - y22 * c3 + e2 * g2;
+		double by32 = x32 * c1 - y32 * c3 + e3 * g2;
+		double by42 = x42 * c1 - y42 * c3 + e4 * g2;
+		double by52 = x52 * c1 - y52 * c3 + e5 * g2;
+		double by62 = x62 * c1 - y62 * c3 + e6 * g2;
+		double by72 = x72 * c1 - y72 * c3 + e7 * g2;
 
-		double BY13 = X13*c2 - Y13*c1 + E1*G3;
-		double BY23 = X23*c2 - Y23*c1 + E2*G3;
-		double BY33 = X33*c2 - Y33*c1 + E3*G3;
-		double BY43 = X43*c2 - Y43*c1 + E4*G3;
-		double BY53 = X53*c2 - Y53*c1 + E5*G3;
-		double BY63 = X63*c2 - Y63*c1 + E6*G3;
-		double BY73 = X73*c2 - Y73*c1 + E7*G3;
+		double by13 = x13 * c2 - y13 * c1 + e1 * g3;
+		double by23 = x23 * c2 - y23 * c1 + e2 * g3;
+		double by33 = x33 * c2 - y33 * c1 + e3 * g3;
+		double by43 = x43 * c2 - y43 * c1 + e4 * g3;
+		double by53 = x53 * c2 - y53 * c1 + e5 * g3;
+		double by63 = x63 * c2 - y63 * c1 + e6 * g3;
+		double by73 = x73 * c2 - y73 * c1 + e7 * g3;
 
-		IMatrix B = new IMatrix(7,6);
-		B.setZero();
+		IMatrix b = new IMatrix(7, 6);
+		b.setZero();
 
-		B.setElement(0,0,BX11); B.setElement(0,1,BY11); B.setElement(0,2,BX12); B.setElement(0,3,BY12); B.setElement(0,4,BX13); B.setElement(0,5,BY13);
-		B.setElement(1,0,BX21); B.setElement(1,1,BY21); B.setElement(1,2,BX22); B.setElement(1,3,BY22); B.setElement(1,4,BX23); B.setElement(1,5,BY23);
-		B.setElement(2,0,BX31); B.setElement(2,1,BY31); B.setElement(2,2,BX32); B.setElement(2,3,BY32); B.setElement(2,4,BX33); B.setElement(2,5,BY33);
-		B.setElement(3,0,BX41); B.setElement(3,1,BY41); B.setElement(3,2,BX42); B.setElement(3,3,BY42); B.setElement(3,4,BX43); B.setElement(3,5,BY43);
-		B.setElement(4,0,BX51); B.setElement(4,1,BY51); B.setElement(4,2,BX52); B.setElement(4,3,BY52); B.setElement(4,4,BX53); B.setElement(4,5,BY53);
-		B.setElement(5,0,BX61); B.setElement(5,1,BY61); B.setElement(5,2,BX62); B.setElement(5,3,BY62); B.setElement(5,4,BX63); B.setElement(5,5,BY63);
-		B.setElement(6,0,BX71); B.setElement(6,1,BY71); B.setElement(6,2,BX72); B.setElement(6,3,BY72); B.setElement(6,4,BX73); B.setElement(6,5,BY73);
+		b.setElement(0, 0, bx11); b.setElement(0, 1, by11); b.setElement(0, 2, bx12); b.setElement(0, 3, by12); b.setElement(0, 4, bx13); b.setElement(0, 5, by13);
+		b.setElement(1, 0, bx21); b.setElement(1, 1, by21); b.setElement(1, 2, bx22); b.setElement(1, 3, by22); b.setElement(1, 4, bx23); b.setElement(1, 5, by23);
+		b.setElement(2, 0, bx31); b.setElement(2, 1, by31); b.setElement(2, 2, bx32); b.setElement(2, 3, by32); b.setElement(2, 4, bx33); b.setElement(2, 5, by33);
+		b.setElement(3, 0, bx41); b.setElement(3, 1, by41); b.setElement(3, 2, bx42); b.setElement(3, 3, by42); b.setElement(3, 4, bx43); b.setElement(3, 5, by43);
+		b.setElement(4, 0, bx51); b.setElement(4, 1, by51); b.setElement(4, 2, bx52); b.setElement(4, 3, by52); b.setElement(4, 4, bx53); b.setElement(4, 5, by53);
+		b.setElement(5, 0, bx61); b.setElement(5, 1, by61); b.setElement(5, 2, bx62); b.setElement(5, 3, by62); b.setElement(5, 4, bx63); b.setElement(5, 5, by63);
+		b.setElement(6, 0, bx71); b.setElement(6, 1, by71); b.setElement(6, 2, bx72); b.setElement(6, 3, by72); b.setElement(6, 4, bx73); b.setElement(6, 5, by73);
 
-		return B;
+		return b;
 	}
 
 	/**
@@ -242,25 +243,25 @@ public class CKZThinPlate extends KirchhoffThinPlate implements Serializable {
 	 * @param y3 nodal coordinate of the corner 3 in direction y in cartesian system. 
 	 * @return T matrix.
 	 */
-	private IMatrix getT(double x1, double x2, double x3, double y1, double y2, double y3){
+	private IMatrix getT(double x1, double x2, double x3, double y1, double y2, double y3) {
 		double b1 = y2 - y3;   double b2 = y3 - y1;   double b3 = y1 - y2;
 		double c1 = x3 - x2;   double c2 = x1 - x3;   double c3 = x2 - x1;
 
-		double A = 0.5*(x2*y3+x3*y1+x1*y2-x2*y1-x1*y3-x3*y2);
+		double a = 0.5 * (x2 * y3 + x3 * y1 + x1 * y2 - x2 * y1 - x1 * y3 - x3 * y2);
 
-		IMatrix T = new IMatrix(6,9);
-		T.setZero();
+		IMatrix t = new IMatrix(6, 9);
+		t.setZero();
 
-		T.setElement(0,0,(c1/(2*A)));  T.setElement(0,1,1); T.setElement(0,3,(c2/(2*A)));  T.setElement(0,6,(c3/(2*A)));
-		T.setElement(1,0,(-b1/(2*A))); T.setElement(1,2,1); T.setElement(1,3,(-b2/(2*A))); T.setElement(1,6,(-b3/(2*A)));
+		t.setElement(0, 0, (c1 / (2 * a)));  t.setElement(0, 1, 1); t.setElement(0, 3, (c2 / (2 * a)));  t.setElement(0, 6, (c3 / (2 * a)));
+		t.setElement(1, 0, (-b1 / (2 * a))); t.setElement(1, 2, 1); t.setElement(1, 3, (-b2 / (2 * a))); t.setElement(1, 6, (-b3 / (2 * a)));
 
-		T.setElement(2,0,(c1/(2*A)));  T.setElement(2,3,(c2/(2*A)));  T.setElement(2,4,1); T.setElement(2,6,(c3/(2*A)));
-		T.setElement(3,0,(-b1/(2*A))); T.setElement(3,3,(-b2/(2*A))); T.setElement(3,5,1); T.setElement(3,6,(-b3/(2*A)));
+		t.setElement(2, 0, (c1 / (2 * a)));  t.setElement(2, 3, (c2 / (2 * a)));  t.setElement(2, 4, 1); t.setElement(2, 6, (c3 / (2 * a)));
+		t.setElement(3, 0, (-b1 / (2 * a))); t.setElement(3, 3, (-b2 / (2 * a))); t.setElement(3, 5, 1); t.setElement(3, 6, (-b3 / (2 * a)));
 
-		T.setElement(4,0,(c1/(2*A)));  T.setElement(4,3,(c2/(2*A)));  T.setElement(4,6,(c3/(2*A)));  T.setElement(4,7,1); 
-		T.setElement(5,0,(-b1/(2*A))); T.setElement(5,3,(-b2/(2*A))); T.setElement(5,6,(-b3/(2*A))); T.setElement(5,8,1); 
+		t.setElement(4, 0, (c1 / (2 * a)));  t.setElement(4, 3, (c2 / (2 * a)));  t.setElement(4, 6, (c3 / (2 * a)));  t.setElement(4, 7, 1); 
+		t.setElement(5, 0, (-b1 / (2 * a))); t.setElement(5, 3, (-b2 / (2 * a))); t.setElement(5, 6, (-b3 / (2 * a))); t.setElement(5, 8, 1); 
 
-		return T;
+		return t;
 	}
 
 	/**
@@ -271,87 +272,87 @@ public class CKZThinPlate extends KirchhoffThinPlate implements Serializable {
 	 * @param y1 nodal coordinate of the corner 1 in direction y in cartesian system. 
 	 * @param y2 nodal coordinate of the corner 2 in direction y in cartesian system. 
 	 * @param y3 nodal coordinate of the corner 3 in direction y in cartesian system.
-	 * @param E young's modulus.
+	 * @param e young's modulus.
 	 * @param v Poisson's ratio.
 	 * @param t thickness of the plate. 
 	 * @return B matrix.
 	 */
-	private IMatrix getADA(double x1, double x2, double x3, double y1, double y2, double y3, double E, double v, double t){
-		IMatrix ADA = new IMatrix(7,7); 
-		ADA.setZero();
+	private IMatrix getADA(double x1, double x2, double x3, double y1, double y2, double y3, double e, double v, double t) {
+		IMatrix ada = new IMatrix(7, 7); 
+		ada.setZero();
 
-		double A = 0.5*(x2*y3+x3*y1+x1*y2-x2*y1-x1*y3-x3*y2);
-		double D0 = (E*t*t*t)/(12*(1-v*v));   double D1 = v*D0;   double Dxy = D0*(1-v)/2; 
-		double i1 = A*(x1*x1 + x2*x2 + x3*x3)/12;
-		double i2 = A*(y1*y1 + y2*y2 + y3*y3)/12;
-		double i3 = A*(x1*y1 + x2*y2 + x3*y3)/12;
+		double a = 0.5 * (x2 * y3 + x3 * y1 + x1 * y2 - x2 * y1 - x1 * y3 - x3 * y2);
+		double d0 = (e * t * t * t) / (12 * (1 - v * v));   double d1 = v * d0;   double dxy = d0 * (1 - v) / 2; 
+		double i1 = a * (x1 * x1 + x2 * x2 + x3 * x3) / 12;
+		double i2 = a * (y1 * y1 + y2 * y2 + y3 * y3) / 12;
+		double i3 = a * (x1 * y1 + x2 * y2 + x3 * y3) / 12;
 
-		ADA.setElement(0,0,4*D0*A);
-		ADA.setElement(1,0,0);
-		ADA.setElement(2,0,4*D1*A);
-		ADA.setElement(3,0,0);
-		ADA.setElement(4,0,0);
-		ADA.setElement(5,0,0);
-		ADA.setElement(6,0,0);
+		ada.setElement(0, 0, 4 * d0 * a);
+		ada.setElement(1, 0, 0);
+		ada.setElement(2, 0, 4 * d1 * a);
+		ada.setElement(3, 0, 0);
+		ada.setElement(4, 0, 0);
+		ada.setElement(5, 0, 0);
+		ada.setElement(6, 0, 0);
 
-		ADA.setElement(0,1,0);
-		ADA.setElement(1,1,4*Dxy*A);
-		ADA.setElement(2,1,0);
-		ADA.setElement(3,1,0);
-		ADA.setElement(4,1,0);
-		ADA.setElement(5,1,0);
-		ADA.setElement(6,1,0);
+		ada.setElement(0, 1, 0);
+		ada.setElement(1, 1, 4 * dxy * a);
+		ada.setElement(2, 1, 0);
+		ada.setElement(3, 1, 0);
+		ada.setElement(4, 1, 0);
+		ada.setElement(5, 1, 0);
+		ada.setElement(6, 1, 0);
 
-		ADA.setElement(0,2,4*D1*A);
-		ADA.setElement(1,2,0);
-		ADA.setElement(2,2,4*D0*A);
-		ADA.setElement(3,2,0);
-		ADA.setElement(4,2,0);
-		ADA.setElement(5,2,0);
-		ADA.setElement(6,2,0);
+		ada.setElement(0, 2, 4 * d1 * a);
+		ada.setElement(1, 2, 0);
+		ada.setElement(2, 2, 4 * d0 * a);
+		ada.setElement(3, 2, 0);
+		ada.setElement(4, 2, 0);
+		ada.setElement(5, 2, 0);
+		ada.setElement(6, 2, 0);
 
-		ADA.setElement(0,3,0);
-		ADA.setElement(1,3,0);
-		ADA.setElement(2,3,0);
-		ADA.setElement(3,3,36*D0*i1);
-		ADA.setElement(4,3,12*D0*i3);
-		ADA.setElement(5,3,12*D1*i1);
-		ADA.setElement(6,3,36*D1*i3);
+		ada.setElement(0, 3, 0);
+		ada.setElement(1, 3, 0);
+		ada.setElement(2, 3, 0);
+		ada.setElement(3, 3, 36 * d0 * i1);
+		ada.setElement(4, 3, 12 * d0 * i3);
+		ada.setElement(5, 3, 12 * d1 * i1);
+		ada.setElement(6, 3, 36 * d1 * i3);
 
-		ADA.setElement(0,4,0);
-		ADA.setElement(1,4,0);
-		ADA.setElement(2,4,0);
-		ADA.setElement(3,4,12*D0*i3);
-		ADA.setElement(4,4,(4*D0*i2+16*Dxy*i1));
-		ADA.setElement(5,4,(4*D1+16*Dxy)*i3);
-		ADA.setElement(6,4,12*D1*i2);
+		ada.setElement(0, 4, 0);
+		ada.setElement(1, 4, 0);
+		ada.setElement(2, 4, 0);
+		ada.setElement(3, 4, 12 * d0 * i3);
+		ada.setElement(4, 4, (4 * d0 * i2 + 16 * dxy * i1));
+		ada.setElement(5, 4, (4 * d1 + 16 * dxy) * i3);
+		ada.setElement(6, 4, 12 * d1 * i2);
 
-		ADA.setElement(0,5,0);
-		ADA.setElement(1,5,0);
-		ADA.setElement(2,5,0);
-		ADA.setElement(3,5,12*D1*i1);
-		ADA.setElement(4,5,(4*D1+16*Dxy)*i3);
-		ADA.setElement(5,5,(4*D0*i1+16*Dxy*i2));
-		ADA.setElement(6,5,12*D0*i3);
+		ada.setElement(0, 5, 0);
+		ada.setElement(1, 5, 0);
+		ada.setElement(2, 5, 0);
+		ada.setElement(3, 5, 12 * d1 * i1);
+		ada.setElement(4, 5, (4 * d1 + 16 * dxy) * i3);
+		ada.setElement(5, 5, (4 * d0 * i1 + 16 * dxy * i2));
+		ada.setElement(6, 5, 12 * d0 * i3);
 
-		ADA.setElement(0,6,0);
-		ADA.setElement(1,6,0);
-		ADA.setElement(2,6,0);
-		ADA.setElement(3,6,36*D1*i3);
-		ADA.setElement(4,6,12*D1*i2);
-		ADA.setElement(5,6,12*D0*i3);
-		ADA.setElement(6,6,36*D0*i2);
+		ada.setElement(0, 6, 0);
+		ada.setElement(1, 6, 0);
+		ada.setElement(2, 6, 0);
+		ada.setElement(3, 6, 36 * d1 * i3);
+		ada.setElement(4, 6, 12 * d1 * i2);
+		ada.setElement(5, 6, 12 * d0 * i3);
+		ada.setElement(6, 6, 36 * d0 * i2);
 
-		return ADA;
+		return ada;
 	}
 
 	/**
 	 * Correct the stiffness matrix for INSANE standard (dz, Rx, Ry).
-	 * @param K stiffness matrix.
+	 * @param k stiffness matrix.
 	 * @return k2 correct stiffness matrix.
 	 */
-	private IMatrix adjustMatrix(IMatrix K){
-		IMatrix k1 = new IMatrix(9,9);
+	private IMatrix adjustMatrix(IMatrix k) {
+		IMatrix k1 = new IMatrix(9, 9);
 		k1.setZero();
 
 		IVector c1 = new IVector(9);
@@ -364,7 +365,7 @@ public class CKZThinPlate extends KirchhoffThinPlate implements Serializable {
 		IVector c8 = new IVector(9);
 		IVector c9 = new IVector(9);
 
-		IMatrix k2 = new IMatrix(9,9);
+		IMatrix k2 = new IMatrix(9, 9);
 		k2.setZero();
 
 		IVector l1 = new IVector(9);
@@ -378,66 +379,76 @@ public class CKZThinPlate extends KirchhoffThinPlate implements Serializable {
 		IVector l9 = new IVector(9);
 
 		for (int i = 0; i < 9; i++) {
-			c1.setElement(i,K.getElement(i,0));
-			c2.setElement(i,K.getElement(i,1));
-			c3.setElement(i,K.getElement(i,2));
-			c4.setElement(i,K.getElement(i,3));
-			c5.setElement(i,K.getElement(i,4));
-			c6.setElement(i,K.getElement(i,5));
-			c7.setElement(i,K.getElement(i,6));
-			c8.setElement(i,K.getElement(i,7));
-			c9.setElement(i,K.getElement(i,8));
+			c1.setElement(i, k.getElement(i, 0));
+			c2.setElement(i, k.getElement(i, 1));
+			c3.setElement(i, k.getElement(i, 2));
+			c4.setElement(i, k.getElement(i, 3));
+			c5.setElement(i, k.getElement(i, 4));
+			c6.setElement(i, k.getElement(i, 5));
+			c7.setElement(i, k.getElement(i, 6));
+			c8.setElement(i, k.getElement(i, 7));
+			c9.setElement(i, k.getElement(i, 8));
 		}
 
 		for (int i = 0; i < 9; i++) {
-			k1.setElement(i,0,c1.getElement(i));
-			k1.setElement(i,1,c3.getElement(i));
-			k1.setElement(i,2,c2.getElement(i));
-			k1.setElement(i,3,c4.getElement(i));
-			k1.setElement(i,4,c6.getElement(i));
-			k1.setElement(i,5,c5.getElement(i));
-			k1.setElement(i,6,c7.getElement(i));
-			k1.setElement(i,7,c9.getElement(i));
-			k1.setElement(i,8,c8.getElement(i));
+			k1.setElement(i, 0, c1.getElement(i));
+			k1.setElement(i, 1, c3.getElement(i));
+			k1.setElement(i, 2, c2.getElement(i));
+			k1.setElement(i, 3, c4.getElement(i));
+			k1.setElement(i, 4, c6.getElement(i));
+			k1.setElement(i, 5, c5.getElement(i));
+			k1.setElement(i, 6, c7.getElement(i));
+			k1.setElement(i, 7, c9.getElement(i));
+			k1.setElement(i, 8, c8.getElement(i));
 		}
 
 		for (int i = 0; i < 9; i++) {
-			l1.setElement(i,k1.getElement(0,i));
-			l2.setElement(i,k1.getElement(1,i));
-			l3.setElement(i,k1.getElement(2,i));
-			l4.setElement(i,k1.getElement(3,i));
-			l5.setElement(i,k1.getElement(4,i));
-			l6.setElement(i,k1.getElement(5,i));
-			l7.setElement(i,k1.getElement(6,i));
-			l8.setElement(i,k1.getElement(7,i));
-			l9.setElement(i,k1.getElement(8,i));
+			l1.setElement(i, k1.getElement(0, i));
+			l2.setElement(i, k1.getElement(1, i));
+			l3.setElement(i, k1.getElement(2, i));
+			l4.setElement(i, k1.getElement(3, i));
+			l5.setElement(i, k1.getElement(4, i));
+			l6.setElement(i, k1.getElement(5, i));
+			l7.setElement(i, k1.getElement(6, i));
+			l8.setElement(i, k1.getElement(7, i));
+			l9.setElement(i, k1.getElement(8, i));
 		}
 
 		for (int i = 0; i < 9; i++) {
-			k2.setElement(0,i,l1.getElement(i));
-			k2.setElement(1,i,l3.getElement(i));
-			k2.setElement(2,i,l2.getElement(i));
-			k2.setElement(3,i,l4.getElement(i));
-			k2.setElement(4,i,l6.getElement(i));
-			k2.setElement(5,i,l5.getElement(i));
-			k2.setElement(6,i,l7.getElement(i));
-			k2.setElement(7,i,l9.getElement(i));
-			k2.setElement(8,i,l8.getElement(i));
+			k2.setElement(0, i, l1.getElement(i));
+			k2.setElement(1, i, l3.getElement(i));
+			k2.setElement(2, i, l2.getElement(i));
+			k2.setElement(3, i, l4.getElement(i));
+			k2.setElement(4, i, l6.getElement(i));
+			k2.setElement(5, i, l5.getElement(i));
+			k2.setElement(6, i, l7.getElement(i));
+			k2.setElement(7, i, l9.getElement(i));
+			k2.setElement(8, i, l8.getElement(i));
 		}
 
 		return k2;
 	}
 
-	private IMatrix signal(IMatrix K){
-		IMatrix k = new IMatrix(9,9);	k.setZero();
-		IMatrix l = new IMatrix(9,9);	l.setIdentity();
-		l.setElement(2,2,-1);	l.setElement(5,5,-1);	l.setElement(8,8,-1);
+	/**
+	 * 
+	 * @param k k
+	 * @return signal
+	 */
+	private IMatrix signal(IMatrix k) {
+		IMatrix k1 = new IMatrix(9, 9);
+		k1.setZero();
+		IMatrix l = new IMatrix(9, 9);
+		l.setIdentity();
+		l.setElement(2, 2, -1);
+		l.setElement(5, 5, -1);
+		l.setElement(8, 8, -1);
 
-		IMatrix aux = new IMatrix(9,9);	aux.setZero();
-		aux.mulTransposeLeft(K,l);
-		k.mulTransposeLeft(aux,l);
+		IMatrix aux = new IMatrix(9, 9);
+		aux.setZero();
+		aux.mulTransposeLeft(k, l);
+		k1.mulTransposeLeft(aux, l);
 
-		return k;
+		return k1;
 	}
 
 }
