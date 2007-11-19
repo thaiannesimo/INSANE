@@ -29,7 +29,7 @@ import br.ufmg.dees.insane.util.IVector;
 
 
 /**
- * A class representing Convergence
+ * A class representing Convergence.
  * @author Jamile Fuina, Roque Pitangueira
  * @since March 2005
  */
@@ -39,19 +39,28 @@ public class Convergence {
 	private boolean conv;
 	private double error;
 
-	public Convergence(double tolerance) {
-		this.tolerance = tolerance;
+	/**
+	 * Creates a new Convergence.
+	 * @param tol the tolerance
+	 */
+	public Convergence(double tol) {
+		this.tolerance = tol;
 	}
 
-	public boolean getConvergence(){
-
+	/**
+	 * Returns if convergence occurs.
+	 * @return if convergence occurs
+	 */
+	public boolean getConvergence() {
 		return conv;
 	}
 
-	public void setConvergence(double tol){
-
+	/**
+	 * Sets the tolerance.
+	 * @param tol the tolerance
+	 */
+	public void setConvergence(double tol) {
 		tolerance = tol;
-
 	}
 
 	/**
@@ -61,16 +70,22 @@ public class Convergence {
 		return error;
 	}
 
-	public boolean checkConvergence(IVector v1, IVector v2){
+	/**
+	 * Checks if the convergence occurs.
+	 * @param v1 first vector
+	 * @param v2 second vector
+	 * @return if the convergence occurs
+	 */
+	public boolean checkConvergence(IVector v1, IVector v2) {
 		double aux1 = v1.dot(v1);		
 		double aux2 = v2.dot(v2);
 
 		aux1 = Math.sqrt(aux1);
 		aux2 = Math.sqrt(aux2);
 
-		this.error=aux1/aux2;
+		this.error = aux1 / aux2;
 
-		if( aux1 < (aux2 * tolerance)) return true;
-		else return false;    	
+		return (aux1 < (aux2 * tolerance));
 	}
+	
 }

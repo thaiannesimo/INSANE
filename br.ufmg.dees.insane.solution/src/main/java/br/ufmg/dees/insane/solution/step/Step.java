@@ -34,11 +34,11 @@ import br.ufmg.dees.insane.util.LinearEquationSystems;
 import br.ufmg.dees.insane.util.MismatchedSizeException;
 
 /** 
- * A class defining a Step
+ * A class defining a Step.
  * @author Jamile Fuina, Roque Pitangueira
  * @since March 2005
  */
-public interface Step{
+public interface Step {
 
 	public IVector getXP();
 
@@ -115,6 +115,10 @@ public interface Step{
 	 */
 	public void setInitialLoadFactor(double initialLoadFactor);
 
+	/**
+	 * Adds an observer.
+	 * @param arg0 the observer to add
+	 */
 	public abstract void addObserver(Observer arg0);
 
 	/**
