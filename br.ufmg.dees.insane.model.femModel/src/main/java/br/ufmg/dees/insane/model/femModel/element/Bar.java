@@ -96,13 +96,13 @@ public class Bar extends ParametricElement {
 	public void initDegenerations()	{
 		int k = 1;
 		IntegrationPoint ip = new GaussPoint();
-		for(int i = 0; i < (this.integrationOrder[0]); i++) 
+		for(int i = 0; i < (this.getIntegrationOrder()[0]); i++) 
 		{
 			Representation representation = new Representation();
 			INaturalCoords nc = new INaturalCoords();
-			nc.setCsi1(ip.getCoord(this.integrationOrder[0]-1,i));
+			nc.setCsi1(ip.getCoord(this.getIntegrationOrder()[0]-1,i));
 			representation.setNaturalcoords(nc);
-			representation.setWeight(ip.getWeight(this.integrationOrder[0]-1,i));
+			representation.setWeight(ip.getWeight(this.getIntegrationOrder()[0]-1,i));
 			representation.setAnalysisModel(this.getAnalysisModel());
 			representation.setCm(this.getConstitutiveModel());
 			(this.getDegenerations().get(k-1)).setRepresentation(representation);

@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -42,7 +42,7 @@ import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.util.scalarFunction.ScalarFunction;
 
 /**
- * Class representing Model
+ * Class representing Model.
  * @author Flavio Fonseca, Roque Pitangueira
  * @since September 2003, last modified August 2007
  */
@@ -339,7 +339,7 @@ public interface Model {
 
 	/** 
 	 * Add a degeneration to this Model.
-	 * @param a The degeneration of this Model.
+	 * @param dg The degeneration of this Model.
 	 */
 	public abstract void add(Degeneration dg); 
 
@@ -358,7 +358,7 @@ public interface Model {
 
 	/** 
 	 * Add a material to this Model.
-	 * @param a The material of this Model.
+	 * @param mat The material of this Model.
 	 */
 	public abstract void add(Material mat); 
 
@@ -377,7 +377,7 @@ public interface Model {
 
 	/** 
 	 * Add a ConstitutiveModel to this Model.
-	 * @param a The ConstitutiveModel of this Model.
+	 * @param cm The ConstitutiveModel of this Model.
 	 */
 	public abstract void add(ConstitutiveModel cm); 
 
@@ -414,7 +414,11 @@ public interface Model {
 	 * Cleans this model. 
 	 */
 	public abstract void clean();
-
+	
+	/**
+	 * Adds an observer.
+	 * @param arg0 The observer to add.
+	 */
 	public abstract void addObserver(Observer arg0);
 
 }

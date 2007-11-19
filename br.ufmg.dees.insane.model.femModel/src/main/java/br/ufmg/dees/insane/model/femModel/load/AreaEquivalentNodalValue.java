@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -33,15 +33,15 @@ import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.IVector;
 
 /**
- * A class to obtain the equivalente nodal values associated with a dual value prescribed in an area of an element
+ * A class to obtain the equivalente nodal values associated with a dual value prescribed in an area of an element.
  * @author Samuel Penna, Roque Pitangueira
  * @since October 2007, last modified October 2007
  * 
  */
-public class AreaEquivalentNodalValue extends EquivalentNodalValue{
+public class AreaEquivalentNodalValue extends EquivalentNodalValue {
 
 	/**
-	 * The constructor
+	 * The constructor.
 	 * @param element The element that contains the prescribed dual value
 	 * @param load The dual value prescribed in an area of the element
 	 */
@@ -49,33 +49,33 @@ public class AreaEquivalentNodalValue extends EquivalentNodalValue{
 		super(element, load);
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	protected double getTransformationFactor(double[] naturalCoords){
+	protected double getTransformationFactor(double[] naturalCoords) {
 
 		PointLoad pf;
 		IMatrix n;
 		IPoint3d a = new IPoint3d();
 		IPoint3d b = new IPoint3d();
 		IPoint3d aVecB = new IPoint3d();
-		IVector vectorX = new IVector(this.elmLoad.getPointLoadsList().size());
-		IVector vectorY = new IVector(this.elmLoad.getPointLoadsList().size());
-		IVector vectorZ = new IVector(this.elmLoad.getPointLoadsList().size());
-		IVector nXi = new IVector(this.elmLoad.getPointLoadsList().size());
-		IVector nEta = new IVector(this.elmLoad.getPointLoadsList().size());
+		IVector vectorX = new IVector(this.getElmLoad().getPointLoadsList().size());
+		IVector vectorY = new IVector(this.getElmLoad().getPointLoadsList().size());
+		IVector vectorZ = new IVector(this.getElmLoad().getPointLoadsList().size());
+		IVector nXi = new IVector(this.getElmLoad().getPointLoadsList().size());
+		IVector nEta = new IVector(this.getElmLoad().getPointLoadsList().size());
 
-		ListIterator<PointLoad> pfs = this.elmLoad.getPointLoadsList().listIterator();
+		ListIterator<PointLoad> pfs = this.getElmLoad().getPointLoadsList().listIterator();
 		int i = 0;
-		while(pfs.hasNext())
-		{
+		while (pfs.hasNext()) {
 			pf = pfs.next();
-			vectorX.setElement(i,((pf.getCoord()).x));
-			vectorY.setElement(i,((pf.getCoord()).y));
-			vectorZ.setElement(i,((pf.getCoord()).z));
+			vectorX.setElement(i, ((pf.getCoord()).x));
+			vectorY.setElement(i, ((pf.getCoord()).y));
+			vectorZ.setElement(i, ((pf.getCoord()).z));
 			i++;
 		}
-		n = (this.elmLoad.getShape()).getDerivedShapeFunction(naturalCoords, null);
-		n.getRow(0,nXi);
-		n.getRow(1,nEta);
+		n = (this.getElmLoad().getShape()).getDerivedShapeFunction(naturalCoords, null);
+		n.getRow(0, nXi);
+		n.getRow(1, nEta);
 		a.x = nXi.dot(vectorX);
 		a.y = nXi.dot(vectorY);
 		a.z = nXi.dot(vectorZ);
@@ -83,11 +83,11 @@ public class AreaEquivalentNodalValue extends EquivalentNodalValue{
 		b.y = nEta.dot(vectorY);
 		b.z = nEta.dot(vectorZ);
 
-		aVecB.x = (a.y*b.z)-(a.z*b.y);
-		aVecB.y = (a.z*b.x)-(a.x*b.z);
-		aVecB.z = (a.x*b.y)-(a.y*b.x);
+		aVecB.x = (a.y * b.z) - (a.z * b.y);
+		aVecB.y = (a.z * b.x) - (a.x * b.z);
+		aVecB.z = (a.x * b.y) - (a.y * b.x);
 
-		return (Math.sqrt((aVecB.x*aVecB.x)+(aVecB.y*aVecB.y)+(aVecB.z*aVecB.z)));
+		return (Math.sqrt((aVecB.x * aVecB.x) + (aVecB.y * aVecB.y) + (aVecB.z * aVecB.z)));
 	}
 
-}//end of this class
+}

@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -31,15 +31,15 @@ import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.util.IMatrix;
 
 /**
- * A class to obtain the equivalente nodal values associated with a dual value prescribed in a volume of an element
+ * A class to obtain the equivalente nodal values associated with a dual value prescribed in a volume of an element.
  * @author Samuel Penna, Roque Pitangueira
  * @since October 2007, last modified October 2007
  *
  */
-public class VolumeEquivalentNodalValue extends EquivalentNodalValue{
+public class VolumeEquivalentNodalValue extends EquivalentNodalValue {
 
 	/**
-	 * The constructor
+	 * The constructor.
 	 * @param element The element that contains the prescribed dual value
 	 * @param load The dual value prescribed in a volume of the element
 	 */
@@ -47,30 +47,30 @@ public class VolumeEquivalentNodalValue extends EquivalentNodalValue{
 		super(element, load);
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	protected double getTransformationFactor(double[] naturalCoords){
+	protected double getTransformationFactor(double[] naturalCoords) {
 
 		PointLoad pf;
 		IMatrix dL;
-		IMatrix cN = new IMatrix(this.elmLoad.getPointLoadsList().size(),3);
-		IMatrix jacob = new IMatrix(3,3);
+		IMatrix cN = new IMatrix(this.getElmLoad().getPointLoadsList().size(), 3);
+		IMatrix jacob = new IMatrix(3, 3);
 		cN.setZero();
 		jacob.setZero();
 
-		ListIterator<PointLoad> pfs = this.elmLoad.getPointLoadsList().listIterator();
+		ListIterator<PointLoad> pfs = this.getElmLoad().getPointLoadsList().listIterator();
 		int i = 0;
-		while(pfs.hasNext())
-		{
+		while (pfs.hasNext()) {
 			pf = pfs.next();
-			cN.setElement(i,0,((pf.getCoord()).x));
-			cN.setElement(i,1,((pf.getCoord()).y));
-			cN.setElement(i,2,((pf.getCoord()).z));
+			cN.setElement(i, 0, ((pf.getCoord()).x));
+			cN.setElement(i, 1, ((pf.getCoord()).y));
+			cN.setElement(i, 2, ((pf.getCoord()).z));
 			i++;
 		}
-		dL = (this.elmLoad.getShape()).getDerivedShapeFunction(naturalCoords,null);
-		jacob.mul(dL,cN);
+		dL = (this.getElmLoad().getShape()).getDerivedShapeFunction(naturalCoords, null);
+		jacob.mul(dL, cN);
 
 		return (jacob.determinantLU());
 	}
 	
-}//end of this class
+}

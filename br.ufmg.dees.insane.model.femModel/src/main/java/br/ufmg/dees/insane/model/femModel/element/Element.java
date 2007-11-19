@@ -40,7 +40,6 @@ import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.INaturalCoords;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.IVector;
-import br.ufmg.dees.insane.util.MismatchedSizeException;
 import br.ufmg.dees.insane.util.pointValues.PointValues;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
@@ -94,7 +93,7 @@ public abstract class Element implements java.io.Serializable {
 	 * Returns the label of this Element.
 	 * @return  The label of this Element.
 	 */
-	public String getLabel(){
+	public String getLabel() {
 		return (label);
 	}
 
@@ -102,7 +101,7 @@ public abstract class Element implements java.io.Serializable {
 	 * Sets the label of this Element.
 	 * @param a  The label of this Element.
 	 */
-	public void setLabel(String a){
+	public void setLabel(String a) {
 		label = a;
 	}
 
@@ -155,7 +154,7 @@ public abstract class Element implements java.io.Serializable {
 	}
 
 	/** 
-	 * Gets the problem driver of this element
+	 * Gets the problem driver of this element.
 	 * @return Returns the problem driver of this element. 
 	 */
 	public ProblemDriver getMyProblemDriver() {
@@ -163,7 +162,7 @@ public abstract class Element implements java.io.Serializable {
 	}
 
 	/** 
-	 * Sets the problem driver of this element
+	 * Sets the problem driver of this element.
 	 * @param myProblemDriver The ProblemDriver to set. 
 	 */
 	public void setMyProblemDriver(ProblemDriver myProblemDriver) {
@@ -217,12 +216,11 @@ public abstract class Element implements java.io.Serializable {
 	 * @param a A Node a in a specified position b.
 	 * @param b The position of the Node in the incidence.
 	 */
-	public void setNode(ElementNode a, int b){
+	public void setNode(ElementNode a, int b) {
 		if (incidence.size() != b) {
 			incidence.remove(b);
 			incidence.add(b, a);
-		}
-		else{
+		} else {
 			incidence.add(a);
 		}
 	}
@@ -261,7 +259,7 @@ public abstract class Element implements java.io.Serializable {
 
 	/** 
 	 * Add a degeneration to this Element(cloned from model).
-	 * @param a The Degeneration to clone.
+	 * @param dg The Degeneration to clone.
 	 */
 	public abstract void addDegeneration(Degeneration dg);
 
@@ -274,7 +272,7 @@ public abstract class Element implements java.io.Serializable {
 	 * @param d The values of a set of points.
 	 * @return values The extrapolated values to the element nodes.
 	 */
-	public abstract IVector extrapolatesToNodes(ArrayList<INaturalCoords> a,ArrayList<Double> d);
+	public abstract IVector extrapolatesToNodes(ArrayList<INaturalCoords> a, ArrayList<Double> d);
 
 	/** 
 	 * Updates all variables of this element based on the nodal variables state.
@@ -284,10 +282,10 @@ public abstract class Element implements java.io.Serializable {
 	/** 
 	 * Inits this element.
 	 */
-	public void init(){
+	public void init() {
 		this.initDegenerations();
 		ListIterator<Degeneration> dgs = this.degenerations.listIterator();
-		while(dgs.hasNext()){
+		while (dgs.hasNext()) {
 			Degeneration dgn = dgs.next();
 			dgn.init();
 		}
@@ -298,7 +296,7 @@ public abstract class Element implements java.io.Serializable {
 	 * Returns the matrix A of this Element in the global coords.
 	 * @return The matrix A of this Element in the global coords.
 	 */
-	public IMatrix getA(){
+	public IMatrix getA() {
 		return this.problemDriver.getA(this);
 	}
 
@@ -306,16 +304,16 @@ public abstract class Element implements java.io.Serializable {
 	 * Returns the matrix B of this Element in the global coords.
 	 * @return The matrix B of this Element in the global coords.
 	 */
-	public IMatrix getB(){
+	public IMatrix getB() {
 		return this.problemDriver.getB(this);
 	}
 
 	/** 
 	 * Returns the matrix C of this Element in the global coords.
 	 * @return The matrix C of this Element in the global coords.
-	 * @throws Exception 
+	 * @throws Exception An Exception can be thrown 
 	 */
-	public IMatrix getC() throws Exception{
+	public IMatrix getC() throws Exception {
 		return this.problemDriver.getC(this);
 	}
 
@@ -323,18 +321,16 @@ public abstract class Element implements java.io.Serializable {
 	 * Returns the vector E of this Element in the global coords.
 	 * @return The vector E of this Element in the global coords.
 	 */
-	public IVector getE(){
+	public IVector getE() {
 		return this.problemDriver.getE(this);
 	}
 
 	/** 
 	 * Returns the vector F of this Element in the global coords.
 	 * @return The vector F of this Element in the global coords.
-	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
-	 * by web Service - substitution of system.exit)
-	 * @throws MismatchedSizeException 
+	 * @throws Exception An Exception can be thrown
 	 */
-	public IVector getF() throws MismatchedSizeException, Exception{
+	public IVector getF() throws Exception {
 		return this.problemDriver.getF(this);
 	}
 
@@ -342,7 +338,7 @@ public abstract class Element implements java.io.Serializable {
 	 * Returns the incremental form of matrix A of this Element in the global coords.
 	 * @return The incremental form of matrix A of this Element in the global coords.
 	 */
-	public IMatrix getIncrementalA( ) {
+	public IMatrix getIncrementalA() {
 		return this.problemDriver.getIncrementalA(this);
 	}
 
@@ -350,16 +346,16 @@ public abstract class Element implements java.io.Serializable {
 	 * Returns the incremental form of matrix B of this Element in the global coords.
 	 * @return The incremental form of matrix B of this Element in the global coords.
 	 */
-	public IMatrix getIncrementalB( ) {
+	public IMatrix getIncrementalB() {
 		return this.problemDriver.getIncrementalB(this);
 	}
 
 	/** 
 	 * Returns the incremental form of matrix C of this Element in the global coords.
 	 * @return The incremental form of matrix C of this Element in the global coords.
-	 * @throws Exception 
+	 * @throws Exception An Exception can be thrown
 	 */
-	public IMatrix getIncrementalC( ) throws Exception {
+	public IMatrix getIncrementalC() throws Exception {
 		return this.problemDriver.getIncrementalC(this);
 	}
 
@@ -367,7 +363,7 @@ public abstract class Element implements java.io.Serializable {
 	 * Returns the total form of matrix A of this Element in the global coords.
 	 * @return The total form of matrix A of this Element in the global coords.
 	 */
-	public IMatrix getTotalA( ) {
+	public IMatrix getTotalA() {
 		return this.problemDriver.getTotalA(this);
 	}
 
@@ -375,16 +371,16 @@ public abstract class Element implements java.io.Serializable {
 	 * Returns the total form of matrix B of this Element in the global coords.
 	 * @return The total form of matrix B of this Element in the global coords.
 	 */
-	public IMatrix getTotalB( ) {
+	public IMatrix getTotalB() {
 		return this.problemDriver.getTotalB(this);
 	}
 
 	/** 
 	 * Returns the total form of matrix C of this Element in the global coords.
 	 * @return The total form of matrix C of this Element in the global coords.
-	 * @throws Exception 
+	 * @throws Exception An Exception can be thrown
 	 */
-	public IMatrix getTotalC( ) throws Exception {
+	public IMatrix getTotalC() throws Exception {
 		return this.problemDriver.getTotalC(this);
 	}
 
@@ -395,8 +391,7 @@ public abstract class Element implements java.io.Serializable {
 	public int getNumberOfDegreesOfFreedom() {
 		ListIterator<ElementNode> nds = this.getIncidence().listIterator();
 		int ndf = 0;
-		while (nds.hasNext()) 
-		{
+		while (nds.hasNext()) {
 			Node node = nds.next();
 			ndf += node.getNumberOfDegreesOfFreedom();
 		}
@@ -404,120 +399,123 @@ public abstract class Element implements java.io.Serializable {
 	}
 
 	/** 
-	 * Returns the cartesian nodal coordinates matrix of this Element
+	 * Returns the cartesian nodal coordinates matrix of this Element.
 	 * @return The cartesian nodal coordinates matrix.
 	 */
-	public IMatrix getCartesianNodalCoordsMatrix(){
-		IMatrix cN = new IMatrix(this.getIncidence().size(),this.getAnalysisModel().getDominion());
+	public IMatrix getCartesianNodalCoordsMatrix() {
+		IMatrix cN = new IMatrix(this.getIncidence().size(), this.getAnalysisModel().getDominion());
 		ListIterator<ElementNode> nds = this.getIncidence().listIterator();
 		int position = 0;
 		while (nds.hasNext()) {
 			Node node = nds.next();
 			for (int i = 0; i < this.getAnalysisModel().getDominion(); i++) {
-				cN.setElement((position),i,node.getCoords()[i]);
+				cN.setElement((position), i, node.getCoords()[i]);
 			}
 			position++;
 		}
-		return(cN);
+		return (cN);
 	}
 
 	/** 
-	 * Returns the cartesian nodal coordinates vector of this Element
+	 * Returns the cartesian nodal coordinates vector of this Element.
 	 * @return The cartesian nodal coordinates vector.
 	 */
-	public IVector getCartesianNodalCoordsVector(){
-		IVector elmNodeCoords = new IVector(3*this.getIncidence().size());
+	public IVector getCartesianNodalCoordsVector() {
+		IVector elmNodeCoords = new IVector(3 * this.getIncidence().size());
 		ListIterator<ElementNode> nodes = incidence.listIterator();
 		int j = 0;
-		while(nodes.hasNext()) {
+		while (nodes.hasNext()) {
 			ElementNode node = nodes.next();
-			for(int i=0; i< 3; i++) {
-				elmNodeCoords.setElement(i+j,node.getCoords()[i]);
+			for (int i = 0; i < 3; i++) {
+				elmNodeCoords.setElement(i + j, node.getCoords()[i]);
 			}
 			j = j + 3;
 		}
-		return(elmNodeCoords);
+		return (elmNodeCoords);
 	}
 
 	/** 
-	 * Returns the updated cartesian nodal coordinates matrix of this Element
+	 * Returns the updated cartesian nodal coordinates matrix of this Element.
 	 * @return The updated cartesian nodal coordinates matrix.
 	 */
-	public IMatrix getUpdatedCartesianNodalCoordsMatrix(){
-		IMatrix cN = new IMatrix(this.getIncidence().size(),this.getAnalysisModel().getDominion());
+	public IMatrix getUpdatedCartesianNodalCoordsMatrix() {
+		IMatrix cN = new IMatrix(this.getIncidence().size(), this.getAnalysisModel().getDominion());
 		ListIterator<ElementNode> nds = this.getIncidence().listIterator();
 		int position = 0;
 		while (nds.hasNext()) {
 			Node node = nds.next();
 			for (int i = 0; i < this.getAnalysisModel().getDominion(); i++) {
-				cN.setElement((position),i,node.getCoords()[i] + node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i));
+				cN.setElement((position), i, node.getCoords()[i] + node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i));
 			}
 			position++;
 		}
-		return(cN);
+		return (cN);
 	}
 	
 	/** 
-	 * Returns the cartesian nodal coordinates vector of this Element
+	 * Returns the cartesian nodal coordinates vector of this Element.
 	 * @return The cartesian nodal coordinates vector.
 	 */
-	public IVector getUpdatedCartesianNodalCoordsVector(){
-		IVector elmNodeCoords = new IVector(3*this.getIncidence().size());
+	public IVector getUpdatedCartesianNodalCoordsVector() {
+		IVector elmNodeCoords = new IVector(3 * this.getIncidence().size());
 		ListIterator<ElementNode> nodes = incidence.listIterator();
 		int j = 0;
-		while(nodes.hasNext()) {
+		while (nodes.hasNext()) {
 			ElementNode node = nodes.next();
-			for(int i=0; i< 3; i++) {
-				elmNodeCoords.setElement(i+j,node.getCoords()[i] + node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i));
+			for (int i = 0; i < 3; i++) {
+				elmNodeCoords.setElement(i + j, node.getCoords()[i] + node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i));
 			}
 			j = j + 3;
 		}
-		return(elmNodeCoords);
+		return (elmNodeCoords);
 	}
 	
 	/** 
-	 * Returns the cartesian nodal displacements matrix of this Element
+	 * Returns the cartesian nodal displacements matrix of this Element.
 	 * @return The cartesian nodal displacements matrix.
 	 */
-	public IMatrix getCartesianNodalDisplacementsMatrix(){
-		IMatrix cN = new IMatrix(this.getIncidence().size(),this.getAnalysisModel().getDominion());
+	public IMatrix getCartesianNodalDisplacementsMatrix() {
+		IMatrix cN = new IMatrix(this.getIncidence().size(), this.getAnalysisModel().getDominion());
 		ListIterator<ElementNode> nds = this.getIncidence().listIterator();
 		int position = 0;
 		while (nds.hasNext()) {
 			Node node = nds.next();
 			for (int i = 0; i < this.getAnalysisModel().getDominion(); i++) {
-				cN.setElement((position),i,node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i));
+				cN.setElement((position), i, node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i));
 			}
 			position++;
 		}
-		return(cN);
+		return (cN);
 	}
 
 	/** 
-	 * Returns the cartesian nodal displacements vector of this Element
+	 * Returns the cartesian nodal displacements vector of this Element.
 	 * @return The cartesian nodal displacements vector.
 	 */
-	public IVector getCartesianNodalDisplacementsVector(){
-		IVector elmNodeDisp = new IVector(3*this.getIncidence().size());
+	public IVector getCartesianNodalDisplacementsVector() {
+		IVector elmNodeDisp = new IVector(3 * this.getIncidence().size());
 		ListIterator<ElementNode> nodes = incidence.listIterator();
 		int j = 0;
-		while(nodes.hasNext()) {
+		while (nodes.hasNext()) {
 			ElementNode node = nodes.next();
-			for(int i=0; i< 3; i++) {
-				elmNodeDisp.setElement(i+j, node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i));
+			for (int i = 0; i < 3; i++) {
+				elmNodeDisp.setElement(i + j, node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i));
 			}
 			j = j + 3;
 		}
-		return(elmNodeDisp);
+		return (elmNodeDisp);
 	}
 
 	/**
-	 * Return the element integration coefficient
-	 * @return thickness * (1 or 1/2) for plane elements and (1 or 1/6) for solid elements.<br> 
+	 * Return the element integration coefficient.
 	 * For frame elements returns the area of transversal section.
+	 * @return thickness * (1 or 1/2) for plane elements and (1 or 1/6) for solid elements.<br>
 	 */
 	public abstract double getElmCoefficient();
 
+	/**
+	 * Sets DOF labels.
+	 */
 	private void setDOFLabels() {
 		ArrayList<StringPointValues> nodalDOFlabels = this.getAnalysisModel().getDOFLabels(incidence.size());
 		ListIterator<ElementNode> dofLabels = incidence.listIterator();
@@ -547,10 +545,10 @@ public abstract class Element implements java.io.Serializable {
 	public IVector getPointInternalVariables(Degeneration dg) {
 		double[] a = dg.getRepresentation().getNaturalcoords().toDouble();
 		IVector displ = new IVector(this.getStateVariables());
-		IMatrix T = analysisModel.getTransformationMatrix(shape.getDerivedShapeFunction(a,this.getCartesianNodalCoordsMatrix()),this.getCartesianNodalCoordsMatrix()); 
-		IMatrix matrixB = analysisModel.getInternalVariableOperator(shape.getDerivedShapeFunction(a,this.getCartesianNodalCoordsMatrix()), shape.getSecondDerivedShapeFunction(a,this.getCartesianNodalCoordsMatrix()), shape.getShapeFunction(a,this.getCartesianNodalCoordsMatrix()), this.getCartesianNodalCoordsMatrix());
+		IMatrix t = analysisModel.getTransformationMatrix(shape.getDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), this.getCartesianNodalCoordsMatrix()); 
+		IMatrix matrixB = analysisModel.getInternalVariableOperator(shape.getDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), shape.getSecondDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), shape.getShapeFunction(a, this.getCartesianNodalCoordsMatrix()), this.getCartesianNodalCoordsMatrix());
 		matrixB = dg.internalVariableOperatorModifier(matrixB);
-		return (matrixB.mul(T.mul(displ)));
+		return (matrixB.mul(t.mul(displ)));
 	}
 
 	/** 
@@ -561,12 +559,12 @@ public abstract class Element implements java.io.Serializable {
 	public IVector getPointAlmansiInternalVariables(Degeneration dg) {
 		double[] a = dg.getRepresentation().getNaturalcoords().toDouble();
 		IVector displ = new IVector(this.getStateVariables());
-		IMatrix T = analysisModel.getTransformationMatrix(shape.getDerivedShapeFunction(a,this.getUpdatedCartesianNodalCoordsMatrix()),this.getUpdatedCartesianNodalCoordsMatrix());
-		IMatrix matrixB = analysisModel.getInternalVariableOperator(shape.getDerivedShapeFunction(a,this.getUpdatedCartesianNodalCoordsMatrix()), shape.getSecondDerivedShapeFunction(a,this.getUpdatedCartesianNodalCoordsMatrix()), shape.getShapeFunction(a,this.getUpdatedCartesianNodalCoordsMatrix()), this.getUpdatedCartesianNodalCoordsMatrix());
+		IMatrix t = analysisModel.getTransformationMatrix(shape.getDerivedShapeFunction(a, this.getUpdatedCartesianNodalCoordsMatrix()), this.getUpdatedCartesianNodalCoordsMatrix());
+		IMatrix matrixB = analysisModel.getInternalVariableOperator(shape.getDerivedShapeFunction(a, this.getUpdatedCartesianNodalCoordsMatrix()), shape.getSecondDerivedShapeFunction(a, this.getUpdatedCartesianNodalCoordsMatrix()), shape.getShapeFunction(a, this.getUpdatedCartesianNodalCoordsMatrix()), this.getUpdatedCartesianNodalCoordsMatrix());
 		matrixB = dg.internalVariableOperatorModifier(matrixB);
-		IMatrix matrixB1 = analysisModel.getInternalVariableOperator(shape.getDerivedShapeFunction(a,this.getUpdatedCartesianNodalCoordsMatrix()), shape.getSecondDerivedShapeFunction(a,this.getUpdatedCartesianNodalCoordsMatrix()), shape.getShapeFunction(a,this.getUpdatedCartesianNodalCoordsMatrix()), this.getUpdatedCartesianNodalCoordsMatrix(), this.getCartesianNodalDisplacementsMatrix());
+		IMatrix matrixB1 = analysisModel.getInternalVariableOperator(shape.getDerivedShapeFunction(a, this.getUpdatedCartesianNodalCoordsMatrix()), shape.getSecondDerivedShapeFunction(a, this.getUpdatedCartesianNodalCoordsMatrix()), shape.getShapeFunction(a, this.getUpdatedCartesianNodalCoordsMatrix()), this.getUpdatedCartesianNodalCoordsMatrix(), this.getCartesianNodalDisplacementsMatrix());
 		matrixB1 = dg.internalVariableOperatorModifier(matrixB1);
-		IVector d = T.mul(displ);
+		IVector d = t.mul(displ);
 		IVector linearIntVar = new IVector(matrixB.getNumRow());
 		linearIntVar = matrixB.mul(d);
 		IVector nonLinearIntVar = new IVector(matrixB.getNumRow());
@@ -584,12 +582,12 @@ public abstract class Element implements java.io.Serializable {
 	public IVector getPointGreenInternalVariables(Degeneration dg) {
 		double[] a = dg.getRepresentation().getNaturalcoords().toDouble();
 		IVector displ = new IVector(this.getStateVariables());
-		IMatrix T = analysisModel.getTransformationMatrix(shape.getDerivedShapeFunction(a,this.getCartesianNodalCoordsMatrix()),this.getCartesianNodalCoordsMatrix());
-		IMatrix matrixB = analysisModel.getInternalVariableOperator(shape.getDerivedShapeFunction(a,this.getCartesianNodalCoordsMatrix()), shape.getSecondDerivedShapeFunction(a,this.getCartesianNodalCoordsMatrix()), shape.getShapeFunction(a,this.getCartesianNodalCoordsMatrix()), this.getCartesianNodalCoordsMatrix());
+		IMatrix t = analysisModel.getTransformationMatrix(shape.getDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), this.getCartesianNodalCoordsMatrix());
+		IMatrix matrixB = analysisModel.getInternalVariableOperator(shape.getDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), shape.getSecondDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), shape.getShapeFunction(a, this.getCartesianNodalCoordsMatrix()), this.getCartesianNodalCoordsMatrix());
 		matrixB = dg.internalVariableOperatorModifier(matrixB);
-		IMatrix matrixB1 = analysisModel.getInternalVariableOperator(shape.getDerivedShapeFunction(a,this.getCartesianNodalCoordsMatrix()), shape.getSecondDerivedShapeFunction(a,this.getCartesianNodalCoordsMatrix()), shape.getShapeFunction(a,this.getCartesianNodalCoordsMatrix()), this.getCartesianNodalCoordsMatrix(), this.getCartesianNodalDisplacementsMatrix());
+		IMatrix matrixB1 = analysisModel.getInternalVariableOperator(shape.getDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), shape.getSecondDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), shape.getShapeFunction(a, this.getCartesianNodalCoordsMatrix()), this.getCartesianNodalCoordsMatrix(), this.getCartesianNodalDisplacementsMatrix());
 		matrixB1 = dg.internalVariableOperatorModifier(matrixB1);
-		IVector d = T.mul(displ);
+		IVector d = t.mul(displ);
 		IVector linearIntVar = new IVector(matrixB.getNumRow());
 		linearIntVar = matrixB.mul(d);
 		IVector nonLinearIntVar = new IVector(matrixB.getNumRow());
@@ -601,22 +599,23 @@ public abstract class Element implements java.io.Serializable {
 	
 	/**
 	 * Return the nodal state variable of this Element.
+	 * @return state variables array
 	 */
 	public double[] getStateVariables() {
 		double[] elmNodeStateVariables = new double[(this.getNumberOfDegreesOfFreedom())];
 		ListIterator<ElementNode> nodes = incidence.listIterator();
 		int j = 0;
-		while(nodes.hasNext()) {
+		while (nodes.hasNext()) {
 			int k = 0;
 			ElementNode node = nodes.next();
 			PointValues pv = node.getNodeValues(Node.DOF_LABELS);
-			for(int i=0; i<pv.getSize(); i++) {
-				elmNodeStateVariables[k+j] = node.getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i);
+			for (int i = 0; i < pv.getSize(); i++) {
+				elmNodeStateVariables[k + j] = node.getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i);
 				k++;
 			}
 			j = (j + pv.getSize());
 		}
-		return(elmNodeStateVariables);
+		return (elmNodeStateVariables);
 	}
 
 	/** 
@@ -626,17 +625,17 @@ public abstract class Element implements java.io.Serializable {
 	 */
 	public IVector getPointInternalVariables(double[] a) {
 		IVector displ = new IVector(this.getStateVariables());
-		IMatrix T = analysisModel.getTransformationMatrix(shape.getDerivedShapeFunction(a,this.getCartesianNodalCoordsMatrix()),this.getCartesianNodalCoordsMatrix()); 
-		IMatrix matrixB = analysisModel.getInternalVariableOperator(shape.getDerivedShapeFunction(a,this.getCartesianNodalCoordsMatrix()), shape.getSecondDerivedShapeFunction(a,this.getCartesianNodalCoordsMatrix()), shape.getShapeFunction(a,this.getCartesianNodalCoordsMatrix()), this.getCartesianNodalCoordsMatrix());
+		IMatrix t = analysisModel.getTransformationMatrix(shape.getDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), this.getCartesianNodalCoordsMatrix()); 
+		IMatrix matrixB = analysisModel.getInternalVariableOperator(shape.getDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), shape.getSecondDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), shape.getShapeFunction(a, this.getCartesianNodalCoordsMatrix()), this.getCartesianNodalCoordsMatrix());
 		matrixB = this.degenerations.get(0).internalVariableOperatorModifier(matrixB);
-		return (matrixB.mul(T.mul(displ)));
+		return (matrixB.mul(t.mul(displ)));
 	}
 
 	/** 
 	 * Return the Stresses in a provided point.
 	 * @param a The array containing the tree natural coordinates of point.
 	 * @return sigma The IVector containing the dual internal variables in a provided point
-	 * @throws Exception 
+	 * @throws Exception An Exception can be thrown 
 	 */
 	public IVector getPointDualInternalVariables(double[] a) throws Exception {
 		return degenerations.get(0).mountDualInternalVariableVector(this.getPointInternalVariables(a));
@@ -647,17 +646,17 @@ public abstract class Element implements java.io.Serializable {
 	 * This method places all Internal Variables at each node in one column of output matrix.
 	 * @return nodalInternalVar The Internal Variables in all element nodes.
 	 */
-	public IMatrix getNodalPointInternalVariables(){
+	public IMatrix getNodalPointInternalVariables() {
 		IMatrix natCoords = shape.getNaturalNodalCoords();
 		IMatrix nodalInternalVar = new IMatrix(analysisModel.getNumberOfInternalVariables(), natCoords.getNumCol());
 		double[]  aNodeNatCoord = new double[natCoords.getNumRow()];
 		//to nodal points
-		for(int i = 0; i < natCoords.getNumCol(); i++) {
+		for (int i = 0; i < natCoords.getNumCol(); i++) {
 			//to natural coords. (xi, eta, zeta)
-			for(int j = 0; j < natCoords.getNumRow(); j++) {
-				aNodeNatCoord[j] = natCoords.getElement(j,i);
+			for (int j = 0; j < natCoords.getNumRow(); j++) {
+				aNodeNatCoord[j] = natCoords.getElement(j, i);
 			}
-			nodalInternalVar.setColumn(i,this.getPointInternalVariables(aNodeNatCoord));
+			nodalInternalVar.setColumn(i, this.getPointInternalVariables(aNodeNatCoord));
 		}
 		return nodalInternalVar;
 	}
@@ -666,19 +665,19 @@ public abstract class Element implements java.io.Serializable {
 	 * Return the IMatrix containing the Internal Variables in all element nodes.
 	 * This method places all Internal Variables at each node in one column of output matrix.
 	 * @return nodalInternalVar The Internal Variables in all element nodes.
-	 * @throws Exception 
+	 * @throws Exception An Exception can be thrown
 	 */	
-	public IMatrix getNodalPointDualInternalVariables() throws Exception{
+	public IMatrix getNodalPointDualInternalVariables() throws Exception {
 		IMatrix natCoords = shape.getNaturalNodalCoords();
 		IMatrix nodalDualInternalVar = new IMatrix(analysisModel.getNumberOfDualInternalVariables(), natCoords.getNumCol());
 		double[]  aNodeNatCoord = new double[natCoords.getNumRow()];
 		//this for is to look for all nodal points
-		for(int i = 0; i < natCoords.getNumCol(); i++) {
+		for (int i = 0; i < natCoords.getNumCol(); i++) {
 			//this for is to look for the coordinates xi, eta, zeta.
-			for(int j = 0; j < natCoords.getNumRow(); j++) {
-				aNodeNatCoord[j] = natCoords.getElement(j,i);
+			for (int j = 0; j < natCoords.getNumRow(); j++) {
+				aNodeNatCoord[j] = natCoords.getElement(j, i);
 			}
-			nodalDualInternalVar.setColumn(i,this.getPointDualInternalVariables(aNodeNatCoord));
+			nodalDualInternalVar.setColumn(i, this.getPointDualInternalVariables(aNodeNatCoord));
 		}
 		return nodalDualInternalVar;
 	}
@@ -688,22 +687,22 @@ public abstract class Element implements java.io.Serializable {
 	 * This method places all Extrapolated Internal Variables at each node in one column of output matrix.
 	 * @return nodalInternalVar The Extrapolated Internal Variables in all element nodes.
 	 */
-	public IMatrix getExtrapolatedNodalPointInternalVariables(){
+	public IMatrix getExtrapolatedNodalPointInternalVariables() {
 		ArrayList<INaturalCoords> coords = new ArrayList<INaturalCoords>();
-		IMatrix allValues = new IMatrix(this.analysisModel.getNumberOfInternalVariables(),this.degenerations.size());
+		IMatrix allValues = new IMatrix(this.analysisModel.getNumberOfInternalVariables(), this.degenerations.size());
 		for (int i = 0; i < this.degenerations.size(); i++) {
 			Degeneration dg = (this.degenerations.get(i));
 			coords.add(dg.getRepresentation().getNaturalcoords());
 			IVector iv = this.getPointInternalVariables(dg);
 			for (int j = 0; j < iv.getSize(); j++) {
-				allValues.setElement(j,i,iv.getElement(j));
+				allValues.setElement(j, i, iv.getElement(j));
 			}
 		}
-		IMatrix values = new IMatrix(this.analysisModel.getNumberOfInternalVariables(),this.incidence.size());
+		IMatrix values = new IMatrix(this.analysisModel.getNumberOfInternalVariables(), this.incidence.size());
 		for (int i = 0; i < allValues.getNumRow(); i++) {
 			ArrayList<Double> a = allValues.getRow(i);
-			IVector extrapolated = extrapolatesToNodes(coords,a);
-			values.setRow(i,extrapolated);
+			IVector extrapolated = extrapolatesToNodes(coords, a);
+			values.setRow(i, extrapolated);
 		}
 		return values;
 	}
@@ -712,24 +711,24 @@ public abstract class Element implements java.io.Serializable {
 	 * Return the IMatrix containing the Extrapolated Internal Variables in all element nodes.
 	 * This method places all Extrapolated Internal Variables at each node in one column of output matrix.
 	 * @return nodalInternalVar The Extrapolated Internal Variables in all element nodes.
-	 * @throws Exception 
+	 * @throws Exception An Exception can be thrown 
 	 */
-	public IMatrix getExtrapolatedNodalPointDualInternalVariables() throws Exception{
+	public IMatrix getExtrapolatedNodalPointDualInternalVariables() throws Exception {
 		ArrayList<INaturalCoords> coords = new ArrayList<INaturalCoords>();
-		IMatrix allValues = new IMatrix(this.analysisModel.getNumberOfInternalVariables(),this.degenerations.size());
+		IMatrix allValues = new IMatrix(this.analysisModel.getNumberOfInternalVariables(), this.degenerations.size());
 		for (int i = 0; i < this.degenerations.size(); i++) {
 			Degeneration dg = (this.degenerations.get(i));
 			coords.add(dg.getRepresentation().getNaturalcoords());
 			IVector iv = this.getPointDualInternalVariables(dg.getRepresentation().getNaturalcoords().toDouble());
 			for (int j = 0; j < iv.getSize(); j++) {
-				allValues.setElement(j,i,iv.getElement(j));
+				allValues.setElement(j, i, iv.getElement(j));
 			}
 		}
-		IMatrix values = new IMatrix(this.analysisModel.getNumberOfInternalVariables(),this.incidence.size());
+		IMatrix values = new IMatrix(this.analysisModel.getNumberOfInternalVariables(), this.incidence.size());
 		for (int i = 0; i < allValues.getNumRow(); i++) {
 			ArrayList<Double> a = allValues.getRow(i);
-			IVector extrapolated = extrapolatesToNodes(coords,a);
-			values.setRow(i,extrapolated);
+			IVector extrapolated = extrapolatesToNodes(coords, a);
+			values.setRow(i, extrapolated);
 		}
 		return values;
 	}
@@ -750,7 +749,7 @@ public abstract class Element implements java.io.Serializable {
 	 * @return The IVector containing the InternalVariables in a provided material point of a degeneration.
 	 */
 	public IVector getMPInternalVariables(Degeneration dg, String mplabel) {
-		return dg.getMPInternalVariables(mplabel,this.getDegenerationInternalVariables(dg));
+		return dg.getMPInternalVariables(mplabel, this.getDegenerationInternalVariables(dg));
 	}
 
 	/**
@@ -758,10 +757,10 @@ public abstract class Element implements java.io.Serializable {
 	 * @param dg The degeneration.
 	 * @param mplabel The material point label.
 	 * @return sigma The IVector containing the DualInternalVariables in a provided material point of a degeneration.
-	 * @throws Exception 
+	 * @throws Exception An Exception can be thrown
 	 */
 	public IVector getMPDualInternalVariables(Degeneration dg, String mplabel) throws Exception {
-		return dg.getMPDualInternalVariables(mplabel,this.getMPInternalVariables(dg,mplabel));
+		return dg.getMPDualInternalVariables(mplabel, this.getMPInternalVariables(dg, mplabel));
 	}
 
 	/**
@@ -808,23 +807,23 @@ public abstract class Element implements java.io.Serializable {
 	 * @param aPoint The XYZ coordinates of the point.
 	 * @return natCoord The natural coordinates of the point.
 	 */
-	public IPoint3d getNaturalCoords(IPoint3d aPoint){
-		IMatrix Cn = this.getCartesianNodalCoordsMatrix();//Nodes Coordinates
-		IMatrix Dl = shape.getDerivedShapeFunction(new double[3], Cn);//Local derivatives
-		int numberOfComponents = Dl.getNumRow();
+	public IPoint3d getNaturalCoords(IPoint3d aPoint) {
+		IMatrix cn = this.getCartesianNodalCoordsMatrix(); //Nodes Coordinates
+		IMatrix dl = shape.getDerivedShapeFunction(new double[3], cn); //Local derivatives
+		int numberOfComponents = dl.getNumRow();
 		IVector stepXYZ = aPoint.toVector(); //Cartesian coordinates
 		stepXYZ.setSize(numberOfComponents);
-		IVector stepRST = new IVector(numberOfComponents);//Natural coordinates
-		IVector rstInc = new IVector(numberOfComponents);// Natural coordinates increment
+		IVector stepRST = new IVector(numberOfComponents); //Natural coordinates
+		IVector rstInc = new IVector(numberOfComponents); // Natural coordinates increment
 
-		double TOL = 1.0e-8; //Tolerance for convergence
+		double tol = 1.0e-8; //Tolerance for convergence
 		int numberOfIterations = 100;
-		for(int j = 0; j < numberOfIterations; j++ ) { 
-			IMatrix tangent = shape.getDerivedShapeFunction(stepRST.toDoubleArray(), Cn);
-			tangent.mul(Cn);
+		for (int j = 0; j < numberOfIterations; j++) { 
+			IMatrix tangent = shape.getDerivedShapeFunction(stepRST.toDoubleArray(), cn);
+			tangent.mul(cn);
 			double detOfTangent = tangent.determinantLU();
 			IMatrix inverseOfTangent = tangent.pseudoInverse();
-			if (detOfTangent == 0.0){
+			if (detOfTangent == 0.0) {
 				rstInc.zero();
 			} else {
 				IVector iterationXYZ = this.getCartesianPointCoords(stepRST.toDoubleArray());
@@ -834,15 +833,24 @@ public abstract class Element implements java.io.Serializable {
 				inverseOfTangent.transpose();
 				rstInc = inverseOfTangent.mul(xyzInc);
 				stepRST.add(rstInc);
-				if(convergence(rstInc, stepRST, TOL) && convergence(xyzInc,stepXYZ, TOL)) break;
+				if (convergence(rstInc, stepRST, tol) && convergence(xyzInc, stepXYZ, tol)) {
+					break;
+				}
 			}
 		}
 		stepRST.setSize(3);
-		return (new IPoint3d(stepRST.getElement(0),stepRST.getElement(1),stepRST.getElement(2))) ;
+		return (new IPoint3d(stepRST.getElement(0), stepRST.getElement(1), stepRST.getElement(2)));
 	}
 
-	private boolean convergence(IVector dV, IVector V, double tol){
-		return dV.norm()/V.norm() < tol;
+	/**
+	 * 
+	 * @param dV dv
+	 * @param v v
+	 * @param tol tol
+	 * @return convergence
+	 */
+	private boolean convergence(IVector dV, IVector v, double tol) {
+		return dV.norm() / v.norm() < tol;
 	}
 
 	/**
@@ -859,8 +867,18 @@ public abstract class Element implements java.io.Serializable {
 		this.problemDriver = problemDriver;
 	}
 
+	/**
+	 * 
+	 * @param p IPoint3D
+	 * @return toLocal
+	 */
 	public abstract IPoint3d toLocal(IPoint3d p);
 
+	/**
+	 * 
+	 * @param p IPoint3d
+	 * @return toGlobal
+	 */
 	public abstract IPoint3d toGlobal(IPoint3d p);
 
 }

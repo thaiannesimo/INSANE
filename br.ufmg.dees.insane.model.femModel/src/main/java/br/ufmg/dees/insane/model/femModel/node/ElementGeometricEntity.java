@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -39,11 +39,11 @@ public abstract class ElementGeometricEntity implements java.io.Serializable {
 
 	private static final long serialVersionUID = 1L;
 
-	/**The nodes of this geometric entity.*/
-	protected ArrayList<ElementNode> nodes = new ArrayList<ElementNode>();
+	/** The nodes of this geometric entity. */
+	private ArrayList<ElementNode> nodes = new ArrayList<ElementNode>();
 	
-	/**The shape function of this geometric entity*/
-	protected Shape shape;
+	/** The shape function of this geometric entity. */
+	private Shape shape;
 	
 	/**
 	 * Constructs a ElementGeometricEntity and sets its list of nodes.
@@ -54,15 +54,18 @@ public abstract class ElementGeometricEntity implements java.io.Serializable {
 	}
 	
 	/**
-	 * Constructs a ElementGeometricEntity and sets its attributes
+	 * Constructs a ElementGeometricEntity and sets its attributes.
 	 * @param nodes The nodes of this geometric entity
 	 * @param shape The shape function of this geometric entity
 	 */
-	public ElementGeometricEntity(ArrayList<ElementNode> nodes, Shape shape){
+	public ElementGeometricEntity(ArrayList<ElementNode> nodes, Shape shape) {
 		this.nodes = nodes;
 		this.shape = shape;
 	}
 	
+	/**
+	 * Constructor method.
+	 */
 	public ElementGeometricEntity() {
 	}
 

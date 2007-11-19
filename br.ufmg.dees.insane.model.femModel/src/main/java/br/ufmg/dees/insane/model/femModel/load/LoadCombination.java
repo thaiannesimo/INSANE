@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -29,7 +29,12 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.ListIterator;
 
-public class LoadCombination implements Serializable{
+/**
+ * Class representing a load combination.
+ * @author Flavio Fonseca, Roque Pitangueira
+ * @since 2006
+ */
+public class LoadCombination implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
@@ -51,22 +56,22 @@ public class LoadCombination implements Serializable{
 	}
 
 	/**
-	 * @return
+	 * @return number of load cases
 	 */
-	public int getNumberOfLoadCases(){
+	public int getNumberOfLoadCases() {
 		return (loadCases.size());
 	}
 
 	/**
-	 * @return
+	 * @return load cases list
 	 */
-	public ArrayList<LoadCase> getLoadCasesList(){
+	public ArrayList<LoadCase> getLoadCasesList() {
 		return (loadCases);
 	}
 
 	/**
-	 * @param a
-	 * @return
+	 * @param a LoadCase label
+	 * @return load case with specified label
 	 */
 	public LoadCase getLoadCase(String a) {
 		LoadCase lc;
@@ -81,14 +86,14 @@ public class LoadCombination implements Serializable{
 	}
 
 	/**
-	 * @param lc
+	 * @param lc LoadCase to add
 	 */
 	public void add(LoadCase lc) {
 		loadCases.add(lc);
 	}
 
 	/**
-	 * @param l
+	 * @param l LoadCase to remove
 	 */
 	public void remove(LoadCase l) {
 		LoadCase lc;

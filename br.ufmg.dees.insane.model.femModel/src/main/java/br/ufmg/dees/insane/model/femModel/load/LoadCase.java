@@ -34,7 +34,7 @@ import br.ufmg.dees.insane.util.scalarFunction.ScalarFunction;
  * @author Roque Pitangueira, Flavio Fonseca
  * @since 2006, last modified October 2007
  */
-public class LoadCase implements Serializable{
+public class LoadCase implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
@@ -50,7 +50,7 @@ public class LoadCase implements Serializable{
 	}
 
 	/**
-	 * @param factor The factor to set.
+	 * @param function The function to set.
 	 */
 	public void setScalarFunction(ScalarFunction function) {
 		this.function = function;

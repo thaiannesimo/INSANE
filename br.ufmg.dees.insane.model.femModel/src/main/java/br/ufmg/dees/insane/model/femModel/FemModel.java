@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -64,55 +64,57 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 	private static final long serialVersionUID = 1L;
 
 	/** This FemModel's Nodes list. */
-	protected ArrayList<Node> nodes = new ArrayList<Node>();
+	private final ArrayList<Node> nodes = new ArrayList<Node>();
 
 	/** This FemModel's Elements list. */
-	protected ArrayList<Element> elements = new ArrayList<Element>();
+	private final ArrayList<Element> elements = new ArrayList<Element>();
 
 	/** This FemModel's AnalysisModel list. */
-	protected ArrayList<AnalysisModel> analysisModels = new ArrayList<AnalysisModel>();
+	private final ArrayList<AnalysisModel> analysisModels = new ArrayList<AnalysisModel>();
 
 	/** This FemModel's ContinuousPointModel list. */
-	protected ArrayList<ContinuousPointModel> continuousPointModels = new ArrayList<ContinuousPointModel>();
+	private final ArrayList<ContinuousPointModel> continuousPointModels = new ArrayList<ContinuousPointModel>();
 
 	/** This FemModel's Shapes list. */
-	protected ArrayList<Shape> shapes = new ArrayList<Shape>();
+	private final ArrayList<Shape> shapes = new ArrayList<Shape>();
 
 	/** This FemModel's loadCombination list. */
-	protected ArrayList<LoadCombination> loadCombinations = new ArrayList<LoadCombination>();
+	private final ArrayList<LoadCombination> loadCombinations = new ArrayList<LoadCombination>();
 
 	/** This FemModel's loading list. */
-	protected ArrayList<Loading> loadings = new ArrayList<Loading>();
+	private final ArrayList<Loading> loadings = new ArrayList<Loading>();
 
 	/** This FemModel's scalarFunction list. */
-	protected ArrayList<ScalarFunction> scalarFunctions = new ArrayList<ScalarFunction>();
+	private final ArrayList<ScalarFunction> scalarFunctions = new ArrayList<ScalarFunction>();
 	
 	/** This FemModel's ProblemDriver. */
-	protected ProblemDriver probDriver;
+	private ProblemDriver probDriver;
 
 	/** This FemModel's global AnalysisModel. */
-	protected AnalysisModel globalAnalysisModel;
+	private AnalysisModel globalAnalysisModel;
 
 	/** This FemModel's Degeneration list.*/
-	protected ArrayList<Degeneration> degenerations = new ArrayList<Degeneration>();
+	private final ArrayList<Degeneration> degenerations = new ArrayList<Degeneration>();
 
 	/** This FemModel's Materials list.*/
-	protected ArrayList<Material> materials = new ArrayList<Material>();
+	private final ArrayList<Material> materials = new ArrayList<Material>();
 
 	/** This FemModel's ConstitutiveModel list.*/
-	protected ArrayList<ConstitutiveModel> constitutiveModels = new ArrayList<ConstitutiveModel>();
+	private final ArrayList<ConstitutiveModel> constitutiveModels = new ArrayList<ConstitutiveModel>();
 
-
+	/** {@inheritDoc} */
 	@Override
 	public int getNumberOfLoadCombinations() {
 		return (loadCombinations.size());
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public ArrayList<LoadCombination> getLoadCombinationsList() {
 		return (loadCombinations);
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public LoadCombination getLoadCombination(String a) {
 		LoadCombination lc;
@@ -126,11 +128,13 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 		return (null);
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public void add(LoadCombination a) {
 		loadCombinations.add(a);
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public void remove(LoadCombination a) {
 		LoadCombination lc;
@@ -143,16 +147,19 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 		}
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public int getNumberOfScalarFunctions(){
+	public int getNumberOfScalarFunctions() {
 		return (scalarFunctions.size());
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public ArrayList<ScalarFunction> getScalarFunctionsList(){
+	public ArrayList<ScalarFunction> getScalarFunctionsList() {
 		return (scalarFunctions);
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public ScalarFunction getScalarFunction(String a) {
 		ScalarFunction sf;
@@ -166,11 +173,13 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 		return (null);
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public void add(ScalarFunction a) {
 		scalarFunctions.add(a);
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public void remove(ScalarFunction a) {
 		ScalarFunction sf;
@@ -183,16 +192,19 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 		}
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public int getNumberOfLoading(){
+	public int getNumberOfLoading() {
 		return (loadings.size());
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public ArrayList<Loading> getLoadingList(){
+	public ArrayList<Loading> getLoadingList() {
 		return (loadings);
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public Loading getLoading(String a) {
 		Loading loading;
@@ -206,13 +218,13 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 		return (null);
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public void add(Loading a) {
 		if (loadings.isEmpty()) {
 			loadings.add(a);
 			return;
-		}
-		else {
+		} else {
 			Loading lc;
 			ListIterator<Loading> lcs = loadings.listIterator();
 			while (lcs.hasNext()) {
@@ -225,6 +237,7 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 		}
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public void remove(Loading a) {
 		Loading lc;
@@ -237,16 +250,19 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 		}
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public int getNumberOfElements(){
+	public int getNumberOfElements() {
 		return (elements.size());
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public ArrayList<Element> getElementsList(){
+	public ArrayList<Element> getElementsList() {
 		return (elements);
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public Element getElement(String a) {
 		Element elm;
@@ -260,11 +276,13 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 		return (null);
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public void add(Element a) {
 		elements.add(a);
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public void remove(Element a) {
 		Element elm;
@@ -277,16 +295,19 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 		}
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public int getNumberOfNodes(){
+	public int getNumberOfNodes() {
 		return (nodes.size());
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public ArrayList<Node> getNodesList(){
+	public ArrayList<Node> getNodesList() {
 		return (nodes);
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public Node getNode(String a) {
 		Node node;
@@ -300,6 +321,7 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 		return (null);
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public Node getNode(double x, double y) {
 		Node node;
@@ -313,6 +335,7 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 		return (null);
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public Node getNode(double x, double y, double z) {
 		Node node;
@@ -326,11 +349,13 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 		return (null);
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public void add(Node a) {
 		nodes.add(a);
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public void remove(Node a) {
 		Node node;
@@ -343,26 +368,31 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 		}
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public int getNumberOfAnalysisModels(){
+	public int getNumberOfAnalysisModels() {
 		return (analysisModels.size());
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public int getNumberOfContinuousPointModels(){
+	public int getNumberOfContinuousPointModels() {
 		return (continuousPointModels.size());
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public ArrayList<AnalysisModel> getAnalysisModelsList(){
+	public ArrayList<AnalysisModel> getAnalysisModelsList() {
 		return (analysisModels);
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public ArrayList<ContinuousPointModel> getContinuousPointModelsList(){
+	public ArrayList<ContinuousPointModel> getContinuousPointModelsList() {
 		return (continuousPointModels);
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public AnalysisModel getAnalysisModel(String a) {
 		AnalysisModel am;
@@ -376,6 +406,7 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 		return (null);
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public ContinuousPointModel getContinuousPointModel(String a) {
 		ContinuousPointModel am;
@@ -389,42 +420,46 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 		return (null);
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public void add(AnalysisModel a) {
 		AnalysisModel anl;
 		ListIterator<AnalysisModel> anls = analysisModels.listIterator();
 
-		if(!anls.hasNext())
+		if (!anls.hasNext()) {
 			analysisModels.add(a);
-		else
-		{
-			while (anls.hasNext())
-			{
+		} else {
+			while (anls.hasNext()) {
 				anl = anls.next();
-
-				if (anl.getLabel().equals(a.getLabel()))return;
+				if (anl.getLabel().equals(a.getLabel())) {
+					return;
+				}
 			}
 			analysisModels.add(a);
 		}
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public void add(ContinuousPointModel a)	{
 		ContinuousPointModel anl;
 		ListIterator<ContinuousPointModel> anls = continuousPointModels.listIterator();
 
-		if(!anls.hasNext())
+		if (!anls.hasNext()) {
 			continuousPointModels.add(a);
-		else {
+		} else {
 			while (anls.hasNext()) {
 				anl = anls.next();
 
-				if (anl.getLabel().equals(a.getLabel()))return;
+				if (anl.getLabel().equals(a.getLabel())) {
+					return;
+				}
 			}
 			continuousPointModels.add(a);
 		}
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public void remove(AnalysisModel a) {
 		AnalysisModel anl;
@@ -437,6 +472,7 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 		}
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public void remove(ContinuousPointModel a) {
 		ContinuousPointModel anl;
@@ -449,11 +485,13 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 		}
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public int getNumberOfShapes(){
+	public int getNumberOfShapes() {
 		return (shapes.size());
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public Shape getShape(String a)	{
 		Shape shape;
@@ -467,58 +505,69 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 		return (null);
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public ArrayList<Shape> getShapesList(){
+	public ArrayList<Shape> getShapesList() {
 		return (shapes);
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public void add(Shape a) {
 		Shape shp;
 		ListIterator<Shape> shps = shapes.listIterator();
 
-		if(!shps.hasNext())
+		if (!shps.hasNext()) {
 			shapes.add(a);
-		else {
+		} else {
 			while (shps.hasNext()) {
 				shp = shps.next();
 
-				if (shp.getType().equals(a.getType()))return;
+				if (shp.getType().equals(a.getType())) {
+					return;
+				}
 			}
 			shapes.add(a);
 		}
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public AnalysisModel getGlobalAnalysisModel(){
+	public AnalysisModel getGlobalAnalysisModel() {
 		return (globalAnalysisModel);
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public void setGlobalAnalysisModel(AnalysisModel a){
+	public void setGlobalAnalysisModel(AnalysisModel a) {
 		globalAnalysisModel = a;
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public ProblemDriver getProblemDriver(){
+	public ProblemDriver getProblemDriver() {
 		return (probDriver);
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public void setProblemDriver(ProblemDriver a){
+	public void setProblemDriver(ProblemDriver a) {
 		probDriver = a;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public ArrayList<Degeneration> getDegenerationsList() {
 		return (degenerations);
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public void add(Degeneration dg) {
 		this.degenerations.add(dg);
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public Degeneration getDegeneration(String label) {
 		ListIterator<Degeneration> degenerations = this.getDegenerationsList().listIterator();
@@ -531,16 +580,19 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 		return null;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public void add(ConstitutiveModel cm) {
 		this.constitutiveModels.add(cm);
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public void add(Material mat) {
 		this.materials.add(mat);
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public ConstitutiveModel getConstitutiveModel(String label) {
 		ListIterator<ConstitutiveModel> cms = this.getConstitutiveModelsList().listIterator();
@@ -553,11 +605,13 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 		return null;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public ArrayList<ConstitutiveModel> getConstitutiveModelsList() {
 		return this.constitutiveModels;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public Material getMaterial(String label) {
 		ListIterator<Material> mats = this.getMaterialsList().listIterator();
@@ -570,11 +624,13 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 		return null;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public ArrayList<Material> getMaterialsList() {
 		return this.materials;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public void clearAll() {
 		nodes.clear();
@@ -583,6 +639,7 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 		shapes.clear();
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public void cleanResults() {
 		ListIterator<Node> i = nodes.listIterator();
@@ -592,8 +649,9 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 		}
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public void update() throws Exception{
+	public void update() throws Exception {
 		this.setChanged();
 		this.hasChanged();
 		this.notifyObservers(this);
@@ -604,52 +662,65 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 		} 
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public synchronized void addObserver(Observer arg0) {
 		super.addObserver(arg0);
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public synchronized void deleteObserver(Observer arg0) {
 		super.deleteObserver(arg0);
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public synchronized void deleteObservers() {
 		super.deleteObservers();
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public synchronized boolean hasChanged() {
 		return super.hasChanged();
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public void notifyObservers() {
 		super.notifyObservers();
 	}
 
+	/**
+	 * Returns the keys for nodal values.
+	 * @return the keys for nodal values
+	 */
 	public ArrayList<String> getNodeKeys() {
 		ArrayList<String> keys = new ArrayList<String>();
 		for (int i = 0; i < this.analysisModels.size(); i++) {
 			AnalysisModel anl = this.analysisModels.get(i);
 			StringPointValues dofLabels = anl.getDOFLabels(1).get(0);
-			for (int j = 0; j <dofLabels.getSize(); j++) {
-				keys.add(this.probDriver.getStateVariableLabel()+"-"+dofLabels.getPointValue(j));
-				keys.add(this.probDriver.getDualVariableLabel()+"-"+dofLabels.getPointValue(j));
+			for (int j = 0; j < dofLabels.getSize(); j++) {
+				keys.add(this.probDriver.getStateVariableLabel() + "-" + dofLabels.getPointValue(j));
+				keys.add(this.probDriver.getDualVariableLabel() + "-" + dofLabels.getPointValue(j));
 			}
 		}
 		return keys;
 	}
 
+	/**
+	 * Returns the keys for element values.
+	 * @return the keys for element values
+	 */
 	public ArrayList<String> getElementKeys() {
 		ArrayList<String> keys = new ArrayList<String>();
 		for (int i = 0; i < this.analysisModels.size(); i++) {
 			AnalysisModel anl = this.analysisModels.get(i);
-			for (int j = 0; j <anl.getInternalVariablesLabels().length; j++) {
+			for (int j = 0; j < anl.getInternalVariablesLabels().length; j++) {
 				keys.add(anl.getInternalVariablesLabels()[j]);
 			}
-			for (int j = 0; j <anl.getDualInternalVariablesLabels().length; j++) {
+			for (int j = 0; j < anl.getDualInternalVariablesLabels().length; j++) {
 				keys.add(anl.getDualInternalVariablesLabels()[j]);
 			}
 		}
@@ -657,23 +728,24 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 	}
 
 	/**
-	 * Inits the static varibles of the node, according the Model Problem Driver 
+	 * Inits the static varibles of the node, according the Model Problem Driver. 
 	 */
-	public void initKeys(){
+	public void initKeys() {
 		Node.setNodeLabels(Node.STATE_VARIABLE, this.getProblemDriver().getStateVariableLabel());
 		Node.setNodeLabels(Node.DERIVED_STATE_VARIABLE, this.getProblemDriver().getDerivedStateVariableLabel());
 		Node.setNodeLabels(Node.SECOND_DERIVED_STATE_VARIABLE, this.getProblemDriver().getSecondDerivedStateVariableLabel());
 		Node.setNodeLabels(Node.DUAL_VARIABLE, this.getProblemDriver().getDualVariableLabel());
-		Node.setNodeLabels(Node.PRE_STATE_VARIABLE, "Prescribed "+this.getProblemDriver().getStateVariableLabel());
-		Node.setNodeLabels(Node.PRE_DERIVED_STATE_VARIABLE, "Prescribed "+this.getProblemDriver().getDerivedStateVariableLabel());
-		Node.setNodeLabels(Node.PRE_SECOND_DERIVED_STATE_VARIABLE, "Prescribed "+this.getProblemDriver().getSecondDerivedStateVariableLabel());
-		Node.setNodeLabels(Node.PRE_DUAL_VARIABLE, "Prescribed "+this.getProblemDriver().getDualVariableLabel());
-		Node.setNodeLabels(Node.UNKNOWN_DUAL_VARIABLE, "Unknown "+this.getProblemDriver().getDualVariableLabel());
+		Node.setNodeLabels(Node.PRE_STATE_VARIABLE, "Prescribed " + this.getProblemDriver().getStateVariableLabel());
+		Node.setNodeLabels(Node.PRE_DERIVED_STATE_VARIABLE, "Prescribed " + this.getProblemDriver().getDerivedStateVariableLabel());
+		Node.setNodeLabels(Node.PRE_SECOND_DERIVED_STATE_VARIABLE, "Prescribed " + this.getProblemDriver().getSecondDerivedStateVariableLabel());
+		Node.setNodeLabels(Node.PRE_DUAL_VARIABLE, "Prescribed " + this.getProblemDriver().getDualVariableLabel());
+		Node.setNodeLabels(Node.UNKNOWN_DUAL_VARIABLE, "Unknown " + this.getProblemDriver().getDualVariableLabel());
 		Node.setNodeLabels(Node.COEFFICIENTS_A, this.getProblemDriver().getCoefficientALabel());
 		Node.setNodeLabels(Node.COEFFICIENTS_B, this.getProblemDriver().getCoefficientBLabel());
 		Node.setNodeLabels(Node.COEFFICIENTS_C, this.getProblemDriver().getCoefficientCLabel());
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public void init() {
 		this.initKeys();
@@ -684,6 +756,7 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 		}
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public void clean() {
 	}

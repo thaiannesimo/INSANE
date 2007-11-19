@@ -98,21 +98,21 @@ public class Hexahedral extends ParametricElement {
 	{
 		int k = 1;
 		IntegrationPoint ip = new GaussPoint();
-		for(int i = 0; i < (this.integrationOrder[0]); i++) 
+		for(int i = 0; i < (this.getIntegrationOrder()[0]); i++) 
 		{
-			for(int j = 0; j < (this.integrationOrder[1]); j++)
+			for(int j = 0; j < (this.getIntegrationOrder()[1]); j++)
 			{
-				for(int m = 0; m < (this.integrationOrder[2]); m++)
+				for(int m = 0; m < (this.getIntegrationOrder()[2]); m++)
 				{
 					Representation representation = new Representation();
 					INaturalCoords nc = new INaturalCoords();
-					nc.setCsi1(ip.getCoord(this.integrationOrder[0]-1,i));
-					nc.setCsi2(ip.getCoord(this.integrationOrder[0]-1,j));
-					nc.setCsi3(ip.getCoord(this.integrationOrder[0]-1,m));
+					nc.setCsi1(ip.getCoord(this.getIntegrationOrder()[0]-1,i));
+					nc.setCsi2(ip.getCoord(this.getIntegrationOrder()[0]-1,j));
+					nc.setCsi3(ip.getCoord(this.getIntegrationOrder()[0]-1,m));
 					representation.setNaturalcoords(nc);
-					representation.setWeight(ip.getWeight(this.integrationOrder[0]-1,i)*
-							ip.getWeight(this.integrationOrder[0]-1,j)*
-							ip.getWeight(this.integrationOrder[0]-1,m));
+					representation.setWeight(ip.getWeight(this.getIntegrationOrder()[0]-1,i)*
+							ip.getWeight(this.getIntegrationOrder()[0]-1,j)*
+							ip.getWeight(this.getIntegrationOrder()[0]-1,m));
 					representation.setAnalysisModel(this.getAnalysisModel());
 					representation.setCm(this.getConstitutiveModel());
 					(this.getDegenerations().get(k-1)).setRepresentation(representation);

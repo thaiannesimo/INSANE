@@ -7,7 +7,7 @@
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -43,47 +43,50 @@ import br.ufmg.dees.insane.util.numericalIntegration.IntegrationPoint;
  * @author Samir Silva, Roque Pitangueira
  * @since 13/09/2006
  */
-public class TriangularThinPlate extends ThinPlateElement{
+public class TriangularThinPlate extends ThinPlateElement {
 
-	private final static long serialVersionUID = 1L;
+	private static final long serialVersionUID = 1L;
 
+	/** {@inheritDoc} */
 	@Override
 	public void initDegenerations()	{
 		int k = 1;
 		IntegrationPoint ip = new AreaGaussPoint();
 		int cont = this.degenerations.size();
-		for(int i = 0; i < cont; i++) {
+		for (int i = 0; i < cont; i++) {
 			Representation representation = new Representation();
 			INaturalCoords nc = new INaturalCoords();
-			nc.setCsi1(ip.getCoord(cont-1,(3*i)));
-			nc.setCsi2(ip.getCoord(cont-1,(3*i+1)));
+			nc.setCsi1(ip.getCoord(cont - 1, (3 * i)));
+			nc.setCsi2(ip.getCoord(cont - 1, (3 * i + 1)));
 			representation.setNaturalcoords(nc);
-			representation.setWeight(ip.getWeight(cont-1,i));
+			representation.setWeight(ip.getWeight(cont - 1, i));
 			representation.setAnalysisModel(this.getAnalysisModel());
 			representation.setCm(this.getConstitutiveModel());
-			(this.getDegenerations().get(k-1)).setRepresentation(representation);
-			(this.getDegenerations().get(k-1)).setLabel("IP-"+k);
+			(this.getDegenerations().get(k - 1)).setRepresentation(representation);
+			(this.getDegenerations().get(k - 1)).setLabel("IP-" + k);
 			k++;
 		}
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IVector getCartesianPointCoords(double[] point) {
 		Shape shp = new T3();
-		IMatrix MatrixN = this.analysisModel.getGeometricOperator(shp.getShapeFunction(point,this.getCartesianNodalCoordsMatrix()));
-		IVector pointCoords = new IVector(MatrixN.getNumRow());
-		pointCoords.mul(MatrixN, this.getCartesianNodalCoordsVector());
+		IMatrix matrixN = this.analysisModel.getGeometricOperator(shp.getShapeFunction(point, this.getCartesianNodalCoordsMatrix()));
+		IVector pointCoords = new IVector(matrixN.getNumRow());
+		pointCoords.mul(matrixN, this.getCartesianNodalCoordsVector());
 		return pointCoords;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IVector extrapolatesToNodes(ArrayList<INaturalCoords> natCoords, ArrayList<Double> value) {
-		TriangularLagrangeanExtrapolation2D extra = new TriangularLagrangeanExtrapolation2D(natCoords,value);
+		TriangularLagrangeanExtrapolation2D extra = new TriangularLagrangeanExtrapolation2D(natCoords, value);
 		IMatrix nodeNatCoords = this.shape.getNaturalNodalCoords();
 		IVector values = new IVector(nodeNatCoords.getNumCol());
 		for (int i = 0; i < nodeNatCoords.getNumCol(); i++) {
-			IPoint3d p = new IPoint3d(nodeNatCoords.getElement(0,i),nodeNatCoords.getElement(1,i));
-			values.setElement(i,extra.extrapolateTo(p));
+			IPoint3d p = new IPoint3d(nodeNatCoords.getElement(0, i), nodeNatCoords.getElement(1, i));
+			values.setElement(i, extra.extrapolateTo(p));
 		}
 		return values;
 	}

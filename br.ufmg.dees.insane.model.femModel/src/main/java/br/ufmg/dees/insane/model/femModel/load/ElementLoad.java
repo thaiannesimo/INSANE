@@ -41,23 +41,23 @@ public class ElementLoad implements java.io.Serializable {
 	private static final long serialVersionUID = 1L;
 
 	/** An ArrayList containing the multiple PointLoads which form this ElementLoad. */
-	protected ArrayList<PointLoad> pointLoads;
+	private final ArrayList<PointLoad> pointLoads;
 
 	/** An function that describe the variation of this ElementLoad. */
-	protected Shape function;
+	private Shape function;
 
 	/**
 	 * Constructs a new ElementLoad.
 	 */
-	public ElementLoad(){
+	public ElementLoad() {
 		pointLoads = new ArrayList<PointLoad>();
 	}
 
 	/**
 	 * Constructs a new ElementLoad as a copy of the given one.
-	 * @param pl the ElementLoad to be copied
+	 * @param el the ElementLoad to be copied
 	 */
-	public ElementLoad(ElementLoad el){
+	public ElementLoad(ElementLoad el) {
 		pointLoads = new ArrayList<PointLoad>();
 		ArrayList<PointLoad> points = el.getPointLoadsList();
 		ListIterator<PointLoad> pls = points.listIterator();
@@ -71,7 +71,7 @@ public class ElementLoad implements java.io.Serializable {
 	 * Returns the number of loads of this ElementLoad.
 	 * @return The number of loads of this ElementLoad.
 	 */
-	public int getNumberOfLoads(){
+	public int getNumberOfLoads() {
 		return (pointLoads.size());
 	}
 
@@ -105,7 +105,7 @@ public class ElementLoad implements java.io.Serializable {
 	}
 
 	/**
-	 * Returns the function that describes the variation of this ElementLoad
+	 * Returns the function that describes the variation of this ElementLoad.
 	 * @return the function that describes the variation of this ElementLoad
 	 */
 	public Shape getShape() {
@@ -113,7 +113,7 @@ public class ElementLoad implements java.io.Serializable {
 	}
 
 	/**
-	 * Sets the function that describes the variation of this ElementLoad
+	 * Sets the function that describes the variation of this ElementLoad.
 	 * @param shape the function to set
 	 */
 	public void setShape(Shape shape) {

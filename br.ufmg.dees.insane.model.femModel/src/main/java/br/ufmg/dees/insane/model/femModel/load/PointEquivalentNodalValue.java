@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -31,16 +31,17 @@ import br.ufmg.dees.insane.util.IVector;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 
 /**
- * A class to obtain the equivalente nodal values associated with a dual value prescribed in point of an element
+ * A class to obtain the equivalente nodal values associated with a dual value prescribed in point of an element.
  * @author Samuel Penna, Roque Pitangueira
  * @since October 2007, last modified October 2007
  *
  */
-public class PointEquivalentNodalValue extends EquivalentNodalValue{
-	private PointLoad load;
+public class PointEquivalentNodalValue extends EquivalentNodalValue {
+	
+	private final PointLoad load;
 
 	/**
-	 * The Constructor
+	 * The Constructor.
 	 * @param element The element that contains the prescribed dual value
 	 * @param load The dual value prescribed in a point of the element
 	 */
@@ -49,24 +50,27 @@ public class PointEquivalentNodalValue extends EquivalentNodalValue{
 		this.load = load;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.femModel.load.EquivalentNodalValue#getEquivalentNodalValues()
-	 */
+	/** {@inheritDoc} */
+	@Override
 	public IVector getEquivalentNodalValues() {
-		double [] rst = this.element.getNaturalCoords(load.getCoord()).getCoords();//natural coordinates in the parent element system
-		IMatrix N = this.getStateVariableFunctionMatrix(rst);
-		IVector P = getLoad();
-		N.transpose();
-		return N.mul(P);
+		double [] rst = this.getElement().getNaturalCoords(load.getCoord()).getCoords(); //natural coordinates in the parent element system
+		IMatrix n = this.getStateVariableFunctionMatrix(rst);
+		IVector p = getLoad();
+		n.transpose();
+		return n.mul(p);
 	}
 
-	//Putting the double values into a vector
-	private IVector getLoad(){
+	/**
+	 * Putting the double values into a vector.
+	 * @return vector
+	 */
+	private IVector getLoad() {
 		DoublePointValues loadArray = this.load.getLoads();
-		IVector P = new IVector(loadArray.getSize());
+		IVector p = new IVector(loadArray.getSize());
 		for (int j = 0; j < loadArray.getSize(); j++) {
-			P.setElement(j, loadArray.getDoublePointValue(j));
+			p.setElement(j, loadArray.getDoublePointValue(j));
 		}
-		return P;
+		return p;
 	}
+	
 }

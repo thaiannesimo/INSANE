@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -41,16 +41,16 @@ public class Node extends IPoint3d implements java.io.Serializable {
 	private static final long serialVersionUID = 1L;
 
 	/** The label of this Node. */
-	protected String label;
+	private String label;
 
 	/** The point of this Node.*/
-	protected IPoint3d point;
+	private IPoint3d point;
 
 	/** The values of this Node.  */
-	protected HashMap<String, Object> nodeValues;
+	private HashMap<String, Object> nodeValues;
 
 	/** The labels of this Node. */
-	protected static HashMap<String, String> nodeLabels = new HashMap<String, String>(3);;
+	private static HashMap<String, String> nodeLabels = new HashMap<String, String>(3);;
 
 	/* The possible keys for the Map. */
 	
@@ -109,13 +109,13 @@ public class Node extends IPoint3d implements java.io.Serializable {
 	/** The possible DOF Labels of this Node.*/
 	public static final String DOF_LABELS = "DOF_LABELS";
 
-	/** The coefficient A */
+	/** The coefficient A. */
 	public static final String COEFFICIENTS_A = "COEFFICIENTS_A";
 
-	/** The coefficient B */
+	/** The coefficient B. */
 	public static final String COEFFICIENTS_B = "COEFFICIENTS_B";
 
-	/** The coefficient C */
+	/** The coefficient C. */
 	public static final String COEFFICIENTS_C = "COEFFICIENTS_C";
 
 
@@ -123,14 +123,14 @@ public class Node extends IPoint3d implements java.io.Serializable {
 	 * The angle between the local X axis and the global X axis.<p>
 	 * It is positive in the counter-clockwise way.
 	 */
-	protected double angle;
+	private double angle;
 
 	/**
 	 * Constructs a Node and sets its Point and initalize the map.
 	 * @param p The point of this Node.
 	 */
 	public Node(IPoint3d p) {
-		this.point=p;
+		this.point = p;
 		this.nodeValues = new HashMap<String, Object>(3);
 	}
 
@@ -145,7 +145,7 @@ public class Node extends IPoint3d implements java.io.Serializable {
 	 * Returns the label of this Node.
 	 * @return  The label of this Node.
 	 */
-	public String getLabel(){
+	public String getLabel() {
 		return (label);
 	}
 
@@ -153,7 +153,7 @@ public class Node extends IPoint3d implements java.io.Serializable {
 	 * Sets the label of this Node.
 	 * @param a  The label of this Node.
 	 */
-	public void setLabel(String a){
+	public void setLabel(String a) {
 		label = a;
 	}
 
@@ -177,7 +177,7 @@ public class Node extends IPoint3d implements java.io.Serializable {
 	 * Returns this Node's angle.
 	 * @return  This Node's angle.
 	 */
-	public double getAngle(){
+	public double getAngle() {
 		return (angle);
 	}
 
@@ -185,7 +185,7 @@ public class Node extends IPoint3d implements java.io.Serializable {
 	 * Sets this Node's angle.
 	 * @param a  This Node's angle.
 	 */
-	public void setAngle(double a){
+	public void setAngle(double a) {
 		angle = a;
 	}
 
@@ -201,7 +201,7 @@ public class Node extends IPoint3d implements java.io.Serializable {
 	 * @return The node point values.
 	 */
 	public PointValues getNodeValues(String key) {
-		return (PointValues)nodeValues.get(key);
+		return (PointValues) nodeValues.get(key);
 	}
 
 	/** 
@@ -227,17 +227,17 @@ public class Node extends IPoint3d implements java.io.Serializable {
 	 * @param key The key to set the point values.
 	 * @param hm The node hashMap to set.
 	 */
-	public void setNodeValues(String key, HashMap<?,?> hm) {
+	public void setNodeValues(String key, HashMap< ? , ? > hm) {
 		nodeValues.put(key, hm);
 	}
 
 	/** 
 	 * Adds a point value at a key of Node Values.
 	 * @param key The key to set the point values.
-	 * @param pv The node point values to set.
+	 * @param dpv The node point values to set.
 	 */
 	public void addNodeValues(String key, DoublePointValues dpv) {
-		DoublePointValues pv = (DoublePointValues)this.getNodeValues(key);
+		DoublePointValues pv = (DoublePointValues) this.getNodeValues(key);
 		pv.add(dpv);
 		this.setNodeValues(key, pv);
 	}
@@ -245,10 +245,10 @@ public class Node extends IPoint3d implements java.io.Serializable {
 	/** 
 	 * Adds a point value at a key of Node Values.
 	 * @param key The key to set the point values.
-	 * @param pv The node point values to set.
+	 * @param dpv The node point values to set.
 	 */
 	public void initNodeValues(String key, DoublePointValues dpv) {
-		DoublePointValues pv = (DoublePointValues)this.getNodeValues(key);
+		DoublePointValues pv = (DoublePointValues) this.getNodeValues(key);
 		pv.set(dpv);
 		this.setNodeValues(key, pv);
 	}
@@ -274,27 +274,31 @@ public class Node extends IPoint3d implements java.io.Serializable {
 	/** 
 	 * Sets a label at a key of Node Labels.
 	 * @param key The key to set the label.
-	 * @param pv The node label to set.
+	 * @param label The node label to set.
 	 */
 	public static void setNodeLabels(String key, String label) {
 		nodeLabels.put(key, label);
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public double[] getCoords() {
 		return this.getPoint().getCoords();
 	}
-
+	
+	/** {@inheritDoc} */
 	@Override
 	public double getX() {
 		return this.getPoint().getX();
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public double getY() {
 		return this.getPoint().getY();
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public double getZ() {
 		return this.getPoint().getZ();
@@ -337,7 +341,7 @@ public class Node extends IPoint3d implements java.io.Serializable {
 		DoublePointValues dualVar = new DoublePointValues();
 		DoublePointValues unknowDualVar = new DoublePointValues();
 		IntPointValues  equations = new IntPointValues();
-		for(int i=0; i<dofLabels.getSize(); i++){
+		for (int i = 0; i < dofLabels.getSize(); i++) {
 			stateVar.addPointValue(0.0);
 			derivedStateVar.addPointValue(0.0);
 			secondDerivedStateVar.addPointValue(0.0);
@@ -351,6 +355,20 @@ public class Node extends IPoint3d implements java.io.Serializable {
 		this.setNodeValues(Node.UNKNOWN_DUAL_VARIABLE, unknowDualVar);
 		this.setNodeValues(Node.EQUATIONS, equations);
 		this.setNodeValues(Node.DUAL_VARIABLE, dualVar);
+	}
+
+	/**
+	 * @return the nodeLabels
+	 */
+	public static HashMap<String, String> getNodeLabels() {
+		return nodeLabels;
+	}
+
+	/**
+	 * @param nodeLabels the nodeLabels to set
+	 */
+	public static void setNodeLabels(HashMap<String, String> nodeLabels) {
+		Node.nodeLabels = nodeLabels;
 	}
 
 }

@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -43,17 +43,17 @@ import br.ufmg.dees.insane.util.pointValues.PointValues;
 public abstract class ParametricElement extends Element {
 
 	/** The Integration Order of this Element. */
-	protected int[] integrationOrder;
+	private int[] integrationOrder;
 
 	/**
 	 * Constructs a Parametric Element.
 	 */	
-	public ParametricElement(){
+	public ParametricElement() {
 		integrationOrder = new int[3];
 	}
 
 	/**
-	 * Gets the integration order of this element
+	 * Gets the integration order of this element.
 	 * @return Returns the integration order of this element.
 	 */
 	public int[] getIntegrationOrder() {
@@ -61,34 +61,37 @@ public abstract class ParametricElement extends Element {
 	}
 
 	/**
-	 * Sets the integration order of this element
-	 * @param myIntegrationOrder  The IntegrationOrder to set.
+	 * Sets the integration order of this element.
+	 * @param io The IntegrationOrder to set.
 	 */
 	public void setIntegrationOrder(int[] io) {
 		this.integrationOrder = io;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public abstract void initDegenerations();
 
+	/** {@inheritDoc} */
 	@Override
 	public double[] getStateVariables() {
 		double[] elmNodeStateVariables = new double[(this.getNumberOfDegreesOfFreedom())];
 		ListIterator<ElementNode> nodes = incidence.listIterator();
 		int j = 0;
-		while(nodes.hasNext()) {
+		while (nodes.hasNext()) {
 			int k = 0;
 			ElementNode node = nodes.next();
 			PointValues pv = node.getNodeValues(Node.DOF_LABELS);
-			for(int i=0; i<pv.getSize(); i++) {
-				elmNodeStateVariables[k+j] = node.getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i);
+			for (int i = 0; i < pv.getSize(); i++) {
+				elmNodeStateVariables[k + j] = node.getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i);
 				k++;
 			}
 			j = (j + pv.getSize());
 		}
-		return(elmNodeStateVariables);
+		return (elmNodeStateVariables);
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IVector getDegenerationInternalVariables(Degeneration dg) {
 		return this.getPointInternalVariables(dg);
@@ -98,7 +101,7 @@ public abstract class ParametricElement extends Element {
 	 * Returns the Dual Internal Variables in a degeneration.
 	 * @param dg The degeneration.
 	 * @return The IVector containing the Dual Internal Variables in a material point
-	 * @throws Exception 
+	 * @throws Exception An Exception can be thrown
 	 */
 	public IVector getDegenerationDualInternalVariables(Degeneration dg) throws Exception {
 		return dg.mountDualInternalVariableVector(this.getPointInternalVariables(dg));
@@ -108,7 +111,7 @@ public abstract class ParametricElement extends Element {
 	 * Returns the Cacuhy Dual Internal Variables in a degeneration.
 	 * @param dg The degeneration.
 	 * @return The IVector containing the Cauchy Dual Internal Variables in a material point
-	 * @throws Exception 
+	 * @throws Exception An Exception can be thrown
 	 */
 	public IVector getDegenerationCauchyDualInternalVariables(Degeneration dg) throws Exception {
 		return dg.mountDualInternalVariableVector(this.getPointAlmansiInternalVariables(dg));
@@ -118,35 +121,37 @@ public abstract class ParametricElement extends Element {
 	 * Returns the Second Piola-Kirchhoff Dual Internal Variables in a degeneration.
 	 * @param dg The degeneration.
 	 * @return The IVector containing the Second Piola-Kirchhoff Dual Internal Variables in a material point
-	 * @throws Exception 
+	 * @throws Exception An Exception can be thrown
 	 */
 	public IVector getDegenerationPiolaDualInternalVariables(Degeneration dg) throws Exception {
 		return dg.mountDualInternalVariableVector(this.getPointGreenInternalVariables(dg));
 	}
-	
+
+	/** {@inheritDoc} */
 	@Override
 	public IVector getMPInternalVariables(Degeneration dg, String mplabel) {
-		return dg.getMPInternalVariables(mplabel,this.getDegenerationInternalVariables(dg));
+		return dg.getMPInternalVariables(mplabel, this.getDegenerationInternalVariables(dg));
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IVector getMPDualInternalVariables(Degeneration dg, String mplabel) throws Exception {
-		return dg.getMPDualInternalVariables(mplabel,this.getMPInternalVariables(dg,mplabel));
+		return dg.getMPDualInternalVariables(mplabel, this.getMPInternalVariables(dg, mplabel));
 	}
 
 	/** 
 	 * Returns the array containing the DualInternalVariables in all degenerations. 
 	 * @return mpDualInternalVariables The active stress in all degenerations.
-	 * @throws Exception 
+	 * @throws Exception An Exception can be thrown
 	 */
-	public double[][] getDegenerationsDualInternalVariables() throws Exception{
+	public double[][] getDegenerationsDualInternalVariables() throws Exception {
 		Degeneration degeneration;
 		double[][] dgDualInternalVariables = new double[degenerations.size()][(analysisModel.getNumberOfDualInternalVariables())];
 		ListIterator<Degeneration> dgs = degenerations.listIterator();
 		int i = 0;
-		while(dgs.hasNext()){
+		while (dgs.hasNext()) {
 			degeneration = dgs.next();
-			for(int j = 0; j < (analysisModel.getNumberOfDualInternalVariables()); j++){
+			for (int j = 0; j < (analysisModel.getNumberOfDualInternalVariables()); j++) {
 				dgDualInternalVariables[i][j] = (this.getDegenerationDualInternalVariables(degeneration)).getElement(j);
 			}
 			i++;
@@ -154,41 +159,48 @@ public abstract class ParametricElement extends Element {
 		return dgDualInternalVariables;
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public void update(){
+	public void update() {
 		ListIterator<Degeneration> mps = degenerations.listIterator();
-		while(mps.hasNext()) {
+		while (mps.hasNext()) {
 			Degeneration degeneration = mps.next();
 			degeneration.update();
 		}
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IVector getCartesianPointCoords(double[] point) {
-		IMatrix MatrixN = this.analysisModel.getGeometricOperator(this.shape.getShapeFunction(point,this.getCartesianNodalCoordsMatrix()));
-		IVector pointCoords = new IVector(MatrixN.getNumRow());
-		pointCoords.mul(MatrixN, this.getCartesianNodalCoordsVector());
+		IMatrix matrixN = this.analysisModel.getGeometricOperator(this.shape.getShapeFunction(point, this.getCartesianNodalCoordsMatrix()));
+		IVector pointCoords = new IVector(matrixN.getNumRow());
+		pointCoords.mul(matrixN, this.getCartesianNodalCoordsVector());
 		return pointCoords;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public abstract double getElmCoefficient();
 
+	/** {@inheritDoc} */
 	@Override
 	public abstract void addDegeneration(Degeneration dg);
 
+	/** {@inheritDoc} */
 	@Override
-	public void init(){
+	public void init() {
 		//initializing integration order
 		this.initIntegrationOrder();
 
 		//creating correct number of degenerations
 		int dgNumber = this.integrationOrder[0];
-		if (this.integrationOrder[1] !=0)
+		if (this.integrationOrder[1] != 0) {
 			dgNumber = dgNumber * this.integrationOrder[1]; 
-		if (this.integrationOrder[2] !=0)
+		}
+		if (this.integrationOrder[2] != 0) {
 			dgNumber = dgNumber * this.integrationOrder[2];
-		for(int i=1; i<dgNumber; i++) {
+		}
+		for (int i = 1; i < dgNumber; i++) {
 			this.addDegeneration(this.getDegenerations().get(0));
 		}
 
@@ -200,23 +212,25 @@ public abstract class ParametricElement extends Element {
 	 * informed by the shape. If another integration order was previously informed,
 	 * as to reduce it, this method does nothing.
 	 */
-	private void initIntegrationOrder(){
+	private void initIntegrationOrder() {
 		if (integrationOrder[0] == 0) {
 			int[] defaultIO = this.shape.getDerivedIntegrationOrder();
-			for (int i=0; i<defaultIO.length; i++) {
+			for (int i = 0; i < defaultIO.length; i++) {
 				integrationOrder[i] = defaultIO[i];
 			}
 		}
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public IPoint3d toLocal(IPoint3d p){
+	public IPoint3d toLocal(IPoint3d p) {
 		//TODO
 		return p;
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public IPoint3d toGlobal(IPoint3d p){
+	public IPoint3d toGlobal(IPoint3d p) {
 		//TODO
 		return p;
 	}

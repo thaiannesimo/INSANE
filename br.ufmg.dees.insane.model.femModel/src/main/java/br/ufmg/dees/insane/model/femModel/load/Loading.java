@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -39,7 +39,7 @@ import br.ufmg.dees.insane.util.pointValues.PointValues;
  * @author Flavio Fonseca, Roque Pitangueira
  * @since 2006, last modified October 2007
  */
-public class Loading implements Serializable{
+public class Loading implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
@@ -52,6 +52,9 @@ public class Loading implements Serializable{
 	private HashMap<Element, ArrayList<ElementLoad>> elmVolumeLoads;
 	private HashMap<Element, DoublePointValues> elmThermalLoad;
 
+	/**
+	 * Constructor method.
+	 */
 	public Loading() {
 		this.nodalLoads = new HashMap<Node, PointValues>(2);
 		this.iniEqNodalLoads = new ArrayList<InitialEquivalentNodalLoad>(2);
@@ -179,7 +182,7 @@ public class Loading implements Serializable{
 	/** 
 	 * Sets an ArrayList of PointLoad at a key of elmValues.
 	 * @param key An element.
-	 * @param pv The ArrayList of PointLoad to set.
+	 * @param obj The ArrayList of PointLoad to set.
 	 */
 	public void setElmPointLoad(Element key, ArrayList<PointLoad> obj) {
 		this.elmPointLoads.put(key, obj);
@@ -227,7 +230,7 @@ public class Loading implements Serializable{
 
 	/**
 	 * The method set the field elmLineLoads from the parameter elmLineLoads.
-	 * @param elmPointLoads  The elmLineLoads to set.
+	 * @param elmLineLoads The elmLineLoads to set.
 	 */
 	public void setElmLineLoads(HashMap<Element, ArrayList<ElementLoad>> elmLineLoads) {
 		this.elmLineLoads = elmLineLoads;
@@ -254,7 +257,7 @@ public class Loading implements Serializable{
 	/** 
 	 * Sets an ArrayList of ElementLoad at a key of elmValues.
 	 * @param key An element.
-	 * @param pv The ArrayList of ElementLoad to set.
+	 * @param obj The ArrayList of ElementLoad to set.
 	 */
 	public void setElmLineLoad(Element key, ArrayList<ElementLoad> obj) {
 		this.elmLineLoads.put(key, obj);
@@ -278,7 +281,7 @@ public class Loading implements Serializable{
 
 	/**
 	 * The method set the field elmAreaLoads from the parameter elmLineLoads.
-	 * @param elmPointLoads  The elmAreaLoads to set.
+	 * @param elmAreaLoads The elmAreaLoads to set.
 	 */
 	public void setElmAreaLoads(HashMap<Element, ArrayList<ElementLoad>> elmAreaLoads) {
 		this.elmAreaLoads = elmAreaLoads;
@@ -305,7 +308,7 @@ public class Loading implements Serializable{
 	/** 
 	 * Sets an ArrayList of ElementLoad at a key of elmValues.
 	 * @param key An element.
-	 * @param pv The ArrayList of ElementLoad to set.
+	 * @param obj The ArrayList of ElementLoad to set.
 	 */
 	public void setElmAreaLoad(Element key, ArrayList<ElementLoad> obj) {
 		this.elmAreaLoads.put(key, obj);
@@ -329,7 +332,7 @@ public class Loading implements Serializable{
 
 	/**
 	 * The method set the field elmVolumeLoads from the parameter elmVolumeLoads.
-	 * @param elmPointLoads  The elmVolumeLoads to set.
+	 * @param elmVolumeLoads The elmVolumeLoads to set.
 	 */
 	public void setElmVolumeLoads(HashMap<Element, ArrayList<ElementLoad>> elmVolumeLoads) {
 		this.elmVolumeLoads = elmVolumeLoads;
@@ -356,7 +359,7 @@ public class Loading implements Serializable{
 	/** 
 	 * Sets an ArrayList of ElementLoad at a key of elmValues.
 	 * @param key An element.
-	 * @param pv The ArrayList of ElementLoad to set.
+	 * @param obj The ArrayList of ElementLoad to set.
 	 */
 	public void setElmVolumeLoad(Element key, ArrayList<ElementLoad> obj) {
 		this.elmVolumeLoads.put(key, obj);
@@ -415,7 +418,7 @@ public class Loading implements Serializable{
 	/** 
 	 * Sets an DoublePointValues at a key of elmThermalLoad.
 	 * @param key An element.
-	 * @param pv The DoublePointValues to set.
+	 * @param obj The DoublePointValues to set.
 	 */
 	public void setElmThermalLoad(Element key, DoublePointValues obj) {
 		this.elmThermalLoad.put(key, obj);

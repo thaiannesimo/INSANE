@@ -49,7 +49,7 @@ public class InitialEquivalentNodalLoad implements java.io.Serializable {
 	/**
 	 * Constructs a new PointLoad.
 	 */
-	public InitialEquivalentNodalLoad(){
+	public InitialEquivalentNodalLoad() {
 		load = new DoublePointValues();
 	}
 
@@ -57,7 +57,7 @@ public class InitialEquivalentNodalLoad implements java.io.Serializable {
 	 * Constructs a new PointLoad as a copy of the given one.
 	 * @param pl the PointLoad to be copied
 	 */
-	public InitialEquivalentNodalLoad(InitialEquivalentNodalLoad pl){
+	public InitialEquivalentNodalLoad(InitialEquivalentNodalLoad pl) {
 		this.nodeLabel = pl.getNodeLabel();
 		this.setLoad(new DoublePointValues(pl.getLoads()));
 	}
@@ -66,7 +66,7 @@ public class InitialEquivalentNodalLoad implements java.io.Serializable {
 	 * Returns the size of this PointLoad.
 	 * @return The size for this PointLoad
 	 */
-	public int getSize(){
+	public int getSize() {
 		return load.getSize();
 	}
 
@@ -75,7 +75,7 @@ public class InitialEquivalentNodalLoad implements java.io.Serializable {
 	 * @param a The position of the load.
 	 * @return The force at the specified position.
 	 */
-	public double getLoad(int a){
+	public double getLoad(int a) {
 		return (load.getDoublePointValue(a));
 	}
 
@@ -92,7 +92,7 @@ public class InitialEquivalentNodalLoad implements java.io.Serializable {
 	 * @param a The position of the force.
 	 * @param b The force at the specified position.
 	 */
-	public void setLoad(int a, double b){
+	public void setLoad(int a, double b) {
 		load.setPointValueAsDouble(a, b);
 	}
 
@@ -100,7 +100,7 @@ public class InitialEquivalentNodalLoad implements java.io.Serializable {
 	 * Set the force of this PointLoad.
 	 * @param a  The DoublePointValues with all possible forces of this PointLoad.
 	 */
-	public void setLoad(DoublePointValues a){
+	public void setLoad(DoublePointValues a) {
 		load = a;
 	}
 
@@ -147,4 +147,5 @@ public class InitialEquivalentNodalLoad implements java.io.Serializable {
 	public void setElement(Element elm) {
 		this.elm = elm;
 	}
+	
 }

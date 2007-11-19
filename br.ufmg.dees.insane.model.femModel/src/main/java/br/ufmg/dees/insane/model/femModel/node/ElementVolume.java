@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -48,14 +48,17 @@ public class ElementVolume extends ElementGeometricEntity implements java.io.Ser
 	}
 
 	/**
-	 * Constructs a ElementVolume and sets its attributes
+	 * Constructs a ElementVolume and sets its attributes.
 	 * @param nodes The nodes of this Volume
 	 * @param shape The shape function of this Volume
 	 */
-	public ElementVolume(ArrayList<ElementNode> nodes, Shape shape){
+	public ElementVolume(ArrayList<ElementNode> nodes, Shape shape) {
 		super(nodes, shape);
 	}
 
+	/**
+	 * Contructor method.
+	 */
 	public ElementVolume() {
 	}
 
