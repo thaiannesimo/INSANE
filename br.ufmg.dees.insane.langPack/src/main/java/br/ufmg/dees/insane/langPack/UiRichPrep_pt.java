@@ -958,6 +958,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"cmdSetAttributesTo_msg2", "A defini\u00e7\u00e3o dos atributos foi cancelada."},
 		{"cmdSetAttributesTo_msg3", "Agora a malha pode ser editada novamente."},
 		{"cmdSetAttributesTo_msg4", "Use o comando [ Malha >> Definir attributos... ]."},
+		{"cmdSetAttributesTo_msg5", "Verifique as curvas que ainda n\u00e3o foram discretizadas."},
 		
 		
 		// Command Divide
@@ -978,6 +979,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"cmdParserGM_msg2", "Regi\u00f5es = "},
 		{"cmdParserGM_msg3", "Combinar elementos (barras + planos) ?"},
 		{"cmdParserGM_msg4", "O modelo geom\u00e9trico possui:"},
+		{"cmdParserGM_msg5", "Primeiro voc\u00ea deve usar o comando DIVIDE sobre os c\u00edrculos."},
 		
 		
 //------------------------------------------------------------------------------

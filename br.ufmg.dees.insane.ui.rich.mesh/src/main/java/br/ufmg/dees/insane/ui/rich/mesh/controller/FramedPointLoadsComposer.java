@@ -51,6 +51,7 @@ public class FramedPointLoadsComposer implements Composable{
 	{
 		this.view = view;
 		this.meshPrepModel = mdl;
+		this.nodalLoadVisualizable = view.getViewState().getNodalLoadVisualizable();
 	}
 	
 //	****************************************************************************

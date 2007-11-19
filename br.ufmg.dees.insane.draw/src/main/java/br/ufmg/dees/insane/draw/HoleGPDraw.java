@@ -68,7 +68,7 @@ public class HoleGPDraw extends Draw{
     {
 		if (isSelected())
 		{ 
-			Color color = Color.YELLOW;
+			Color color = Color.RED;
 			float red   = (color.getRed()/255f);
 			float green = (color.getGreen()/255f);
 			float blue  = (color.getBlue()/255f);

@@ -25,6 +25,8 @@
  */
 package br.ufmg.dees.insane.ui.rich.full;
 
+import java.util.ArrayList;
+import java.util.LinkedList;
 import java.util.ResourceBundle;
 
 import javax.swing.JOptionPane;
@@ -32,6 +34,7 @@ import javax.swing.JOptionPane;
 import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.prep.ModelList;
 import br.ufmg.dees.insane.model.prep.geo.GeoPrepModel;
@@ -39,14 +42,15 @@ import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
 import br.ufmg.dees.insane.parser.ParserGeoToMesh;
 import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
-
+import br.ufmg.dees.insane.util.geometry.Circle;
+import br.ufmg.dees.insane.util.geometry.Curve;
 
 /**
  * This command makes a new MeshModel using a copy of Planar Subdivision 
  * from the Geometric Model.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since october 2006
- * @version 17/09/2007
+ * @version 19/11/2007
  */
 
 public class NewMeshModelCommand implements Command {
@@ -54,6 +58,7 @@ public class NewMeshModelCommand implements Command {
 	private InternalInterfaceGeo intFrame;
 	private InsaneInterface frame;
 	private MeshPrepModel meshModel;
+	private ResourceBundle bundle;
 
 	/**
 	 * This constructor receives frame.
@@ -62,87 +67,113 @@ public class NewMeshModelCommand implements Command {
 	{
 		this.frame = owner;
 	}
-				
+
 	/**
 	 * Makes the model
 	 */
 	public void execute()
 	{		
 		this.intFrame = (InternalInterfaceGeo)this.frame.getActiveInternalFrame();
-		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
-		frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_MESH);
-		
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
+		String combOption = null;
+
 		// Making a new MeshPrepModel
 		meshModel = new MeshPrepModel();
-		
+
 		// Preparing the parser 
 		ParserGeoToMesh parser = new ParserGeoToMesh();
-		
-		
-		// Opening a dialog to show the GeoDataStructure. 
+
+		// Getting the GeoDataStructure. 
 		GeoPrepModel geoModel = intFrame.getModel();
 		HalfEdgeDataStructure geoDataStructure = geoModel.getDataStructure();
+
+		// Verifying if exist edges in the GeoDataStructure that represents a circle.
+		ArrayList<Curve> circleList = new ArrayList<Curve>();
+		LinkedList<Edge> edgeList = geoDataStructure.getEdgesList();
+		for (int i=0; i<edgeList.size(); i++)
+		{
+			Edge edge = edgeList.get(i);
+			Curve curve = edge.getShapeCurve();
+			if (curve instanceof Circle) { circleList.add(curve); } 
+		}
+
+		// Opening a dialog to show the GeoDataStructure.
 		if (geoDataStructure.getNumberOfFaces() != 0)
 		{
 			String geoDataTxt = bundle.getString("cmdParserGM_msg4");
 			geoDataTxt += "\n"  + bundle.getString("cmdParserGM_msg1") + geoDataStructure.getNumberOfEdge() + 
-			              "   " + bundle.getString("cmdParserGM_msg2") + geoDataStructure.getNumberOfFaces() + "\n";
+			"   " + bundle.getString("cmdParserGM_msg2") + geoDataStructure.getNumberOfFaces() + "\n";
 			geoDataTxt += "\n"  + bundle.getString("cmdParserGM_msg3");
 
 			int value = JOptionPane.showConfirmDialog(frame, geoDataTxt,
 					bundle.getString("cmdParserGM_msg0"), JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE);
 			if (value == JOptionPane.YES_OPTION)
-				{ 
-				 	// The edges and regions will be transformed in a face.
-					parser.setCombineElements("COMB"); 
-					meshModel.setCombinedElemType("COMB");
-				}
+			{ 
+				// The edges and regions will be transformed in a face.
+				if (!circleList.isEmpty()) { this.showMessage(); }
+				else { combOption = "COMB"; }
+			}
 			else
-				{ 
-				  	// Only the regions will be transformed in a face.
-					parser.setCombineElements("PLANE");
-					meshModel.setCombinedElemType("PLANE");
-				}
+			{ 
+				// Only the regions will be transformed in a face.
+				combOption = "PLANE";
+			}
 		}
 		else
 		{
 			// This is a especial case where exists only framed elements.
-			parser.setCombineElements("FRAMED");
-			meshModel.setCombinedElemType("FRAMED");
+			if (!circleList.isEmpty()) { this.showMessage(); }
+			else { combOption = "FRAMED"; }
 		}
 
-		
-		// Copying the GeoDataStructure
-		HalfEdgeDataStructure copyDataStructure = parser.copyDataStructure(geoModel);
-		
-		
-		// Setting the copy of GeoDataStructure to the MeshModel
-		meshModel.setDataStructure(copyDataStructure);
-		
-		
-		// Setting another attributes
-		meshModel.setIsModified(false);
-		int n_mdl = ModelList.meshModelList.size() + 1;
-		meshModel.setName(geoModel.getName() + "@M" + n_mdl);
-		meshModel.setPath(geoModel.getPath());
-		meshModel.setHasAttributes(false);
+		if (combOption != null)
+		{
+			parser.setCombineElements(combOption); 
+			meshModel.setCombinedElemType(combOption);
 
-		
-		// Makes the Internal Interface Mesh
-		InternalInterfaceMesh newIntFrame = new InternalInterfaceMesh();
-		newIntFrame.setMeshModel(meshModel);
-		newIntFrame.setTitle(bundle.getString("gIntFrameMesh") + meshModel.getName() + " - v1");
-		newIntFrame.setName("v1");
+			// Copying the GeoDataStructure
+			HalfEdgeDataStructure copyDataStructure = parser.copyDataStructure(geoModel);
 
-		
-		// Adding the observer and the internal frame.
-		meshModel.addObserver(newIntFrame);
-		frame.addInternalFrame(newIntFrame);
-		ModelList.meshModelList.add(meshModel);
-		
-		frame.getStatusBar().addText(bundle.getString("cmdNew_msg1") + meshModel.getName() + bundle.getString("cmdNew_msg2"));
+			// Setting the copy of GeoDataStructure to the MeshModel
+			meshModel.setDataStructure(copyDataStructure);
+
+			// Setting another attributes
+			meshModel.setIsModified(false);
+			int n_mdl = ModelList.meshModelList.size() + 1;
+			meshModel.setName(geoModel.getName() + "@M" + n_mdl);
+			meshModel.setPath(geoModel.getPath());
+			meshModel.setHasAttributes(false);
+
+			// Makes the Internal Interface Mesh
+			InternalInterfaceMesh newIntFrame = new InternalInterfaceMesh();
+			newIntFrame.setMeshModel(meshModel);
+			newIntFrame.setTitle(bundle.getString("gIntFrameMesh") + meshModel.getName() + " - v1");
+			newIntFrame.setName("v1");
+
+			// Adding the observer and the internal frame.
+			meshModel.addObserver(newIntFrame);
+			frame.addInternalFrame(newIntFrame);
+			ModelList.meshModelList.add(meshModel);
+
+			frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_MESH);
+			frame.getStatusBar().addText(bundle.getString("cmdNew_msg1") + meshModel.getName() + bundle.getString("cmdNew_msg2"));
+		}
+		else
+		{
+			frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_GEOMETRY);
+		}
 	}
 	
+	
+	/** Shows a message to indicate that exist circles */
+	private void showMessage()
+	{
+		String msg = bundle.getString("cmdParserGM_msg5");
+		frame.getStatusBar().addText(msg);
+		JOptionPane.showMessageDialog(frame, msg,
+        	    bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
+	}
+
 	/**
 	 * Impossible to undo - Not implemented.
 	 */

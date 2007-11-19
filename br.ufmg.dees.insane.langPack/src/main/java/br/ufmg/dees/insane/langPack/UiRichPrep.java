@@ -949,6 +949,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"cmdSetAttributesTo_msg2", "The attributes definition has been canceled."},
 		{"cmdSetAttributesTo_msg3", "Now the mesh can be edited again."},
 		{"cmdSetAttributesTo_msg4", "Use the command [ Mesh >> Define attributes... ]."},
+		{"cmdSetAttributesTo_msg5", "Verify the curves that wasn't discribed yet."},
 		
 		
 		// Command Divide
@@ -968,6 +969,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"cmdParserGM_msg2", "Regions = "},
 		{"cmdParserGM_msg3", "Combine elements (frame + plane) ?"},
 		{"cmdParserGM_msg4", "The geometric model has:"},
+		{"cmdParserGM_msg5", "First you must use the DIVIDE command over the circles."},
 		
 //------------------------------------------------------------------------------
 //                  Commands to FEM Model
