@@ -1117,11 +1117,11 @@ public class FemAssembler implements Assembler, Serializable {
 		HashMap<Element, ArrayList<ElementLoad>> elmap = this.getModel().getLoading(lcase.getLabel()).getElmLineLoads();
 		Set<Element> elmLineKeys = elmap.keySet();
 		Iterator<Element> elmLineIter = elmLineKeys.iterator();
-		ArrayList<ElementLoad> elLineList = new ArrayList<ElementLoad>(); 
 		while (elmLineIter.hasNext()) {
 			Element elm = elmLineIter.next();
 			ArrayList<ElementLoad> elList = elmap.get(elm);
 			ListIterator<ElementLoad> elIter = elList.listIterator();
+			ArrayList<ElementLoad> elLineList = new ArrayList<ElementLoad>(); 
 			while (elIter.hasNext()) {
 				ElementLoad el = new ElementLoad(elIter.next());
 				el.setShape(this.getLineLoadFunction(el.getNumberOfLoads()));
@@ -1139,11 +1139,14 @@ public class FemAssembler implements Assembler, Serializable {
 			Element elm = elmAreaIter.next();
 			ArrayList<ElementLoad> elList = eamap.get(elm);
 			ListIterator<ElementLoad> elIter = elList.listIterator();
+			ArrayList<ElementLoad> elAreaList = new ArrayList<ElementLoad>(); 
 			while (elIter.hasNext()) {
 				ElementLoad el = new ElementLoad(elIter.next());
+				el.setShape(this.getAreaLoadFunction(el.getNumberOfLoads()));
 				el.scale(lcase.getValue(time));
+				elAreaList.add(el);
 			}
-			elm.getElementValues().put(Element.AREA_DUAL_VARIABLE, elList);
+			elm.getElementValues().put(Element.AREA_DUAL_VARIABLE, elAreaList);
 		}
 		
 		//Setting element volume loads
@@ -1154,11 +1157,15 @@ public class FemAssembler implements Assembler, Serializable {
 			Element elm = elmVolumeIter.next();
 			ArrayList<ElementLoad> elList = evmap.get(elm);
 			ListIterator<ElementLoad> elIter = elList.listIterator();
+			ArrayList<ElementLoad> elVolumeList = new ArrayList<ElementLoad>(); 
 			while (elIter.hasNext()) {
 				ElementLoad el = new ElementLoad(elIter.next());
+				el.setShape(this.getVolumeLoadFunction(el.getNumberOfLoads()));
 				el.scale(lcase.getValue(time));
+				elVolumeList.add(el);
 			}
-			elm.getElementValues().put(Element.VOLUME_DUAL_VARIABLE, elList);
+			elm.getElementValues().put(Element.VOLUME_DUAL_VARIABLE, elVolumeList);
+
 		}
 		
 		//Setting thermal loads
