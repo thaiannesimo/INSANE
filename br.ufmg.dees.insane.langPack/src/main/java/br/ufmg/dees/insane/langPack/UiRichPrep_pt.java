@@ -36,17 +36,16 @@ import java.util.ListResourceBundle;
  * @version 11/08/2007
  */
 public class UiRichPrep_pt extends ListResourceBundle {
-
+	
 	/** {@inheritDoc} */
-	@Override
 	protected Object[][] getContents() {
 		return CONTENTS;
 	}
-
+	
 	static final Object[][] CONTENTS = {
-
+		
 		// Insert key/value pairs here
-
+		
 		//Menu Help
 		{"mHelp", "Ajuda"},
 		{"mHelpTopics", "T\u00f3picos da Ajuda"},
@@ -69,7 +68,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"gNotFound", "n\u00e3o encontrado."},
 		{"gIntFrameGeo", "Geometria:  "},
 		{"gIntFrameMesh", "Malha:  "},
-
+		
 		//Save properties file
 		{"cmSavingFile", "Erro gravando arquivo"},
 
@@ -82,7 +81,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"uiClose", "Fechar"},
 		{"uiPrint", "Imprimir..."},
 		{"uiExit", "Sair"},
-
+		
 		//Menu Modify
 		{"uiMnuModify", "Modificar"},
 		{"uiParallel", "Copiar em 3D..."},
@@ -104,26 +103,26 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"uiDivideFrame", "Dividir elemento de barra..."},
 		{"uiDivideBoundary", "Dividir contorno do elemetno..."},
 		{"uiBreak", "Quebrar na posi\u00e7\u00e3o indicada..."},
-
-
+		
+		
 		// Menu Mesh
-		{"uiMesh", "Malha"},
+	    {"uiMesh", "Malha"},
 		{"uiMesh_SetAttributes", "Definir atributos..."},
 		{"uiMesh_MkCurve", "Definir curva"},
 		{"uiMesh_MkRegion2", "Regi\u00e3o Lofting"},
 		{"uiMesh_MkRegion3", "Regi\u00e3o Trilinear"},
 		{"uiMesh_MkRegion4", "Regi\u00e3o Bilinear"},
 		{"uiMesh_L2ToL3OrL4", "Transf. L2 em L3/L4..."},
-
-
+		
+		
 		// Menu Node
 		{"uiFem_Node", "N\u00f3"},
 		{"uiFem_NodeAtt", "Atributos dos n\u00f3s..."},
 		{"uiFem_Restraints", "Restri\u00e7\u00f5es..."},
 		{"uiFem_PreDisplac", "Deslocamentos pr\u00e9-definidos..."},
 		{"uiFem_Spring", "Molas..."},
-
-
+		
+		
 		// Menu Element
 		{"uiFem_Element", "Elemento"},
 		{"uiFem_Material", "Material..."},
@@ -135,28 +134,28 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"uiFem_PreStrains",  "Deforma\u00e7\u00f5es pr\u00e9-definidas..."},
 		{"uiFem_IniEquiNodeForces", "For\u00e7a nodal equivalente inicial..."},
 		{"uiFem_ElasticConnec", "Conec\u00e7\u00f5es el\u00e1ticas..."},
-
-
+		
+		
 		// Menu Load
 		{"uiFem_Load", "Cargas"},
 		{"uiFem_Combin", "Carregamentos / Combina\u00e7\u00f5es..."},
 		{"uiFem_NForces", "Concentradas no N\u00f3"},
 		{"uiFem_ECForces", "Concentradas no Elemento"},
 		{"uiFem_EDForces", "Distribu\u00eddas no Elemento"},
-
-
+		
+		
 		// Menu Break
 		{"uiMnuBreak", "Quebrar"},
 		{"uiBreakAt", "a aresta no v\u00e9rtice indicado."},
 		{"uiBreakRelative", "a aresta na posi\u00e7\u00e3o indicada..."},
 		{"uiBreakAtLineInters", "na interse\u00e7\u00e3o de duas arestas."},
-
+		
 		//Menu Inquiry
 		{"uiMnuInquiry", "Investigar"},
 		{"uiSelectElement", "Listar"},
 		{"uiDistance", "Dist\u00e2ncia"},
 		{"uiPlanarSubdivision", "Dados do Modelo..."},
-
+		
 		//Menu Window
 		{"uiMnuWindow", "Janela"},
 		{"uiCascade", "Cascata"},
@@ -170,7 +169,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"uiDrawingArea", "\u00c1rea de desenho..." },
 		{"uiVEF", "V\u00e9rtices / Arestas / Faces..." },
 		{"uiColors", "Cores..."},
-
+		
 		// Menu Draw
 		{"uiMnuDraw", "Desenhar"},
 		{"uiVertex", "Ponto"},
@@ -187,7 +186,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"uiFrame", "P\u00f3rtico..."},
 		{"uiGrid", "Grelha..."},
 		{"uiZPlane", "Fixar Z= "},
-
+		
 		// Menu Edit
 		{"uiMnuEdit", "Editar"},
 		{"uiUndo", "Desfazer"},
@@ -197,7 +196,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"uiPaste", "Colar"},
 		{"uiErase", "Apagar"},
 		{"uiCancel", "Cancelar"},
-
+		
 		// Menu Select
 		{"uiMnuSelect", "Selecionar"},
 		{"uiSelect", "Um por um"},
@@ -211,8 +210,8 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"uiSelectAllParElem", "Todos os elem. planos"},
 		{"uiSelectAll", "Todos os elementos"},
 		{"uiUnselectAll", "Remove sele\u00e7\u00e3o"},
-
-
+		
+		
 		// Menu View
 		{"uiMnuView", "Vista"},
 		{"uiAddView", "Adiciona uma vista"},
@@ -238,8 +237,8 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"uiRotateinZaxis", "Rota\u00e7\u00e3o no eixo Z"},
 		{"uiTransfor", "Transforma\u00e7\u00f5es..."},
 		{"uiAngIncr", "Incremento do \u00e2ngulo"},
-
-
+		
+		
 		// ToolBars
 		{"uiFileToolBar", "Arquivo"},
 		{"uiSelectToolBar", "Sele\u00e7\u00e3o"},
@@ -251,12 +250,12 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"uiSettingsToolBar", "Atribuir"},
 		{"uiWorkPlaneToolBar", "Plano de Trabalho"},
 		{"uiSecMatToolBar", "Se\u00e7\u00f5es/Materiais"},
-
-
-//		------------------------------------------------------------------------------
-//		Buttons
-//		------------------------------------------------------------------------------		
-
+		
+		
+//------------------------------------------------------------------------------
+//                          Buttons
+//------------------------------------------------------------------------------		
+		
 		// Buttons Ok / Cancel
 		{"btnOk", "Aceitar"},
 		{"btnCancel", "Cancelar"},
@@ -268,22 +267,25 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"btnModify", "Modificar..."},
 		{"btnRemove", "Remover"},
 		{"btnRemove...", "Remover..."},
+		{"btnRemovePtLoad", "Remover carga pontual"},
 		{"btnAdd", "Adicionar"},
 		{"btnAdd...", "Adicionar..."},
+		{"btnAddPtLoad", "Adicionar carga pontual"},
 		{"btnCoords...", "X,Y,Z..."},
 		{"btnClearLoads...", "Limpar..."},
+
 
 		//Modules buttons
 		{"modGeometry", "Geometria"},
 		{"modMesh", "Malha"},
 		{"modProcessor", "Processador"},
 		{"modPostProcessor", "P\u00f3s-Processador"},
+		
+//------------------------------------------------------------------------------
+//                           Dialogs
+//------------------------------------------------------------------------------
 
-//		------------------------------------------------------------------------------
-//		Dialogs
-//		------------------------------------------------------------------------------
-
-		// Dialog messages
+	    // Dialog messages
 		{"dlgAlertMsg1", "Mensagem de Alerta"},
 		{"dlgAlertMsg2", "Um valor n\u00e3o \u00e9 v\u00e1lido. Verifique!"},
 		{"dlgErrorMsg", "Mensagem de Erro."},
@@ -295,15 +297,15 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgSelectFace", "Selecione duas faces para criar um furo."},
 		{"dlgSelectHole", "Selecione o furo a ser removido."},
 		{"dlgExistFace", "J\u00e1 existe uma face ou furo dentro desta regi\u00e3o."},
-
+		
 		//Bug report dialog
 		{"bug1", "Para fazer coment\u00e1rios e sugest\u00f5es ou relatar erros, por favor envie um e-mail para:"},
 		{"bug2", "Relatar Erro INSANE"},
-
+		
 		//AboutDialog
 		{"aboutClose", "Fechar"},
 		{"aboutTitle", "Sobre o INSANE"},
-
+		
 		// Model Name Dialog
 		{"dlgModelName_msg0", "Nova pasta e novo modelo geom\u00e9trico"},
 		{"dlgModelName_msg1", "Modelo "},
@@ -311,22 +313,22 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgModelName_msg3", "J\u00e1 existe um modelo com este nome."},
 		{"dlgModelName_msg4", "Malha "},
 		{"dlgModelName_msg5", "Sem Nome"},
-
+		
 		// Mirror Dialog
 		{"dlgMirror_msg1", "Espelhar"},
 		{"dlgMirror_msg2", "Posicionar espelho no eixo"},
 		{"dlgMirror_msg3", "Apagar objetos selecionados."},
 		{"dlgMirror_msg4", "Plano do Espelho"},
 		{"dlgMirror_msg5", "Detalhes"},
-
-
+		
+		
 		// Work Plane Dialog
 		{"dlgWorkPlane_msg1", "Plano de Desenho"},
 		{"dlgWorkPlane_msg2", "Posicionar o plano em"},
 		{"dlgWorkPlane_msg3", "Desenhar no plano"},
 		{"dlgWorkPlane_msg4", "Detalhes"},
-
-
+		
+		
 		// Rotate Dialog
 		{"dlgRotate_msg1", "Rotacionar"},
 		{"dlgRotate_msg2", "\u00c2ngulo de rota\u00e7\u00e3o:"},
@@ -335,7 +337,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgRotate_msg5", "Posi\u00e7\u00e3o do eixo"},
 		{"dlgRotate_msg6", "Detalhes"},
 		{"dlgRotate_msg7", "graus"},
-
+		
 		// Scale Dialog
 		{"dlgScale_msg1", "Escalar"},
 		{"dlgScale_msg2", "Fator de escala"},
@@ -370,8 +372,8 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgMdlSelect_btn5", "Fechar Todas"},
 		{"dlgMdlSelect_btn6", "Fechar Modelo"},
 		{"dlgMdlSelect_btn7", "Novo Modelo..."},
-
-
+		
+		
 		// FrameGenerator Dialog
 		{"dlgFrameGen_msg1", "Gerador de P\u00f3rtico"},
 		{"dlgFrameGen_msg2", "N\u00famero de Colunas"},
@@ -385,8 +387,8 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgFrameGen_msg10", "P\u00f3rtico Plano"},
 		{"dlgFrameGen_msg11", "P\u00f3rtico Espacial"},
 		{"dlgFrameGen_msg12", "Exemplo"},
-
-
+		
+		
 		// GridGenerator Dialog
 		{"dlgGridGen_msg1", "Desenha uma grelha"},
 		{"dlgGridGen_msg2", "dividir em"},
@@ -397,9 +399,9 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgGridGen_msg7", "Posicionar em"},
 		{"dlgGridGen_msg8", "partes.  Esp X ="},
 		{"dlgGridGen_msg9", "partes.  Esp Z ="},
-
-
-
+		
+		
+		
 		// LimitsSetting Dialog
 		{"dlgLimDialog_msg0", "\u00c1rea de Desenho"},
 		{"dlgLimDialog_msg1", "Limites do desenho"},
@@ -410,16 +412,16 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgLimDialog_msg6", "Cores"},
 		{"dlgLimDialog_msg7", "Grade"},
 		{"dlgLimDialog_msg8", "Fundo"},
-
-
+		
+		
 		// Grid Dialog
 		{"dlgGrid_msg1", "Grid"},
 		{"dlgGrid_msg2", "Dimens\u00f5es do grid"},
 		{"dlgGrid_msg3", "Cor"},
 		{"dlgGrid_msg4", "Largura"},
 		{"dlgGrid_msg5", "Altura"},
-
-
+		
+		
 		// Axis Dialog
 		{"dlgAxis_msg1", "Eixos XYZ"},
 		{"dlgAxis_msg2", "Vis\u00edvel"},
@@ -427,8 +429,8 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgAxis_msg4", "No baricentro do modelo"},
 		{"dlgAxis_msg5", "Tamanho"},
 		{"dlgAxis_msg6", "Caracter\u00edsticas"},
-
-
+		
+		
 		// Colors Dialog
 		{"dlgColors_msg1", "Atribui\u00e7\u00e3o de Cores"},
 		{"dlgColors_msg2",  "Cores"},
@@ -440,8 +442,8 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgColors_msg8",  " Id Faces"},
 		{"dlgColors_msg9",  " \u00c1rea de desenho"},
 		{"dlgColors_msg10", " Grade"},
-
-
+		
+		
 		// BreakAt Dialog
 		{"dlgBreakAt_msg0", "Quebrar a aresta "},
 		{"dlgBreakAt_msg1", "Inserir"},
@@ -461,7 +463,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgBreakAt_msg15", "Selecione a aresta a ser quebrada."},
 		{"dlgBreakAt_msg16", "Quebrar esta aresta na interse\u00e7\u00e3o."},
 		{"dlgBreakAt_msg17", "Selecione a aresta a ser quebrada e um v\u00e9rtice sobre a mesma."},
-
+		
 		// OffSet Dialog
 		{"dlgOffSet_msg1", "C\u00f3pia Paralela"},
 		{"dlgOffSet_msg2", "Dist\u00e2ncia (+/-)"},
@@ -471,8 +473,8 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgOffSet_msg6", " ]  /  Dist\u00e2ncia [ " },
 		{"dlgOffSet_msg7", "v\u00e9rtices sobrepostos em arestas."},
 		{"dlgOffSet_msg8", "Eixo"},
-
-
+		
+		
 		// Divide Dialog
 		{"dlgDivide_msg1", "Dividir"},
 		{"dlgDivide_msg2", "Segmentos"},
@@ -481,8 +483,8 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgDivide_msg5", "Apenas inserir v\u00e9rtices"},
 		{"dlgDivide_msg6", "Quebrar nas interse\u00e7\u00f5es"},
 		{"dlgDivide_msg7", "O valor n\u00e3o \u00e9 um inteiro."},
-
-
+		
+		
 		// DivideInL3OrL4 Dialog
 		{"dlgL3OrL4_msg1", "Tranformar L2"},
 		{"dlgL3OrL4_msg2", "Novo elemento"},
@@ -490,20 +492,20 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgL3OrL4_msg4", "com 4 n\u00f3s"},
 		{"dlgL3OrL4_msg5", "O elemento selecionado n\u00e3o \u00e9 um L2!"},
 
-
+		
 		// Draw Circle Dialog
 		{"dlgCircle_msg1", "C\u00edrculo"},
 		{"dlgCircle_msg2", "Raio ="},
 		{"dlgCircle_msg3", "Dimens\u00e3o"},
-
-
+		
+		
 		// Draw Rectangle Dialog
 		{"dlgRectangle_msg1", "Ret\u00e2ngulo"},
 		{"dlgRectangle_msg2", "Dimens\u00f5es"},
 		{"dlgRectangle_msg3", "Largura"},
 		{"dlgRectangle_msg4", "   Altura"},
-
-
+		
+		
 		// Analisys Model Dialog
 		{"dlgAnalysis_msg0", "Modelo de An\u00e1lise Global"},
 		{"dlgAnalysis_msg1", "Viga"},
@@ -512,8 +514,8 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgAnalysis_msg4", "Grelha"},
 		{"dlgAnalysis_msg5", "P\u00f3rtico Espacial"},
 		{"dlgAnalysis_msg6", "Treli\u00e7a Espacial"},
-
-
+		
+		
 		// Vertex, Edge, Face Dialog
 		{"dlgVEF_msg0", "Configura\u00e7\u00e3o dos elementos"},
 		{"dlgVEF_msg1", "V\u00e9rtices / N\u00f3s"},
@@ -533,7 +535,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgVEF_msg15", "Cor das Arestas / Barras"},
 		{"dlgVEF_msg16", "Cor das Faces / Elementos"},
 		{"dlgVEF_msg17", "Algum tamanho de fonte n\u00e3o \u00e9 v\u00e1lido. Verifique."},
-
+		
 		// Node Attributes Dialog
 		{"dlgNodeAttr_msg0", "Atributos dos N\u00f3s"},
 		{"dlgNodeAttr_msg1", "Restri\u00e7\u00f5es"},
@@ -542,8 +544,8 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgNodeAttr_msg4", "Desloc Prescritos"},
 		{"dlgNodeAttr_msg5", "Massa"},
 		{"dlgNodeAttr_msg6", "Amortecimento"},
-
-
+		
+		
 		// Cross Section Dialog
 		{"dlgCrossSec_msg0", "Se\u00e7\u00e3o Transversal"},
 		{"dlgCrossSec_msg1", "Lista de Se\u00e7\u00f5es"},
@@ -572,7 +574,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgCrossSec_msg24", "Circular"},
 		{"dlgCrossSec_msg25", "Perfil I"},
 
-
+		
 
 		// Section Generic Dialog
 		{"dlgSecGeneric_msg1", "Area da se\u00e7\u00e3o"},
@@ -582,18 +584,18 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgSecGeneric_msg5", "Altura da se\u00e7\u00e3o"},
 		{"dlgSecGeneric_msg6", "Fator de forma Y"},
 		{"dlgSecGeneric_msg7", "Fator de forma Z"},
-
-
+		
+		
 		// Section Thickness Dialog
 		{"dlgSecThickness_msg1", "Espessura"},
-
-
+		
+		
 		// Section Layers Dialog
 		{"dlgSecLayers_msg1", "C"},
 		{"dlgSecLayers_msg2", "Camadas"},
 		{"dlgSecLayers_msg3", "Escolha..."},
-
-
+		
+		
 		// Material Dialog
 		{"dlgMaterial_msg0", "Material"},
 		{"dlgMaterial_msg1", "Meio material"},
@@ -609,8 +611,8 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgMaterial_msg11", "Esse campo precisa de um n\u00famero real."},
 		{"dlgMaterial_msg12", "Ainda n\u00e3o definidos."},
 		{"dlgMaterial_msg13", "Os materiais ainda n\u00e3o foram definidos!"},
-
-
+		
+		
 		// Loading Dialog
 		{"dlgLoading_msg0", "Carregamentos e Combina\u00e7\u00f5es"},
 		{"dlgLoading_msg1", "Nome/Descri\u00e7\u00e3o"},
@@ -619,15 +621,15 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgLoading_msg4", "Remover carregamento:  "},
 		{"dlgLoading_msg5", "<< Nenhum >>"},
 		{"dlgLoading_msg6", "Peso Pr\u00f3prio"},
-		{"dlgLoading_msg7", "Permanente"},
-		{"dlgLoading_msg8", "Sobrecarga"},
-		{"dlgLoading_msg9", "Vento"},
-		{"dlgLoading_msg10", "Din\u00e1mico"},
-		{"dlgLoading_msg11", "Terremoto"},
-		{"dlgLoading_msg12", "Neve"},
-		{"dlgLoading_msg13", "Outro"},
-		{"dlgLoading_msg14", "Combina\u00e7\u00f5es"},
-		{"dlgLoading_msg15", "Nova combina\u00e7\u00e3o"},
+  		{"dlgLoading_msg7", "Permanente"},
+  		{"dlgLoading_msg8", "Sobrecarga"},
+  		{"dlgLoading_msg9", "Vento"},
+  		{"dlgLoading_msg10", "Din\u00e1mico"},
+  		{"dlgLoading_msg11", "Terremoto"},
+  		{"dlgLoading_msg12", "Neve"},
+  		{"dlgLoading_msg13", "Outro"},
+  		{"dlgLoading_msg14", "Combina\u00e7\u00f5es"},
+  		{"dlgLoading_msg15", "Nova combina\u00e7\u00e3o"},
 		{"dlgLoading_msg16", "Nome"},
 		{"dlgLoading_msg17", "Comb "},
 		{"dlgLoading_msg18", "J\u00e1 existe uma combina\u00e7\u00e3o com este nome."},
@@ -652,22 +654,31 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgLoading_msg37", "Escolha um nome!"},
 		{"dlgLoading_msg38", "Modificar caso selecionado..."},
 		{"dlgLoading_msg39", "Os carregamentos ainda n\u00e3o foram definidos."},
-
-
+		
+		
 		// Nodal Loads Dialog
 		{"dlgNodalLoads_msg0", "Carregamentos no n\u00f3."},
 		{"dlgNodalLoads_msg1", "Carregamento"},
 		{"dlgNodalLoads_msg3", "Remover cargas de todos os carregamentos?"},
-
-
+		
+		
 		// Element Point Loads Dialog
 		{"dlgElPtLoads_msg0", "Cargas pontuais no elemento"},
 		{"dlgElPtLoads_msg1", "Carregamentos"},
 		{"dlgElPtLoads_msg2", "Cargas pontuais para o carregamento selecionado"},
 		{"dlgElPtLoads_msg3", "Exemplo"},
 		{"dlgElPtLoads_msg4", "Selecione uma carga na tabela."},
+		
+		
+		// Element Line Loads Dialog
+		{"dlgElLineLoads_msg0", "Cargas lineares no elemento"},
+		{"dlgElLineLoads_msg1", "Carregamentos"},
+		{"dlgElLineLoads_msg2", "Cargas pontuais para a carga de linha selecionada"},
+		{"dlgElLineLoads_msg3", "Exemplo"},
+		{"dlgElLineLoads_msg4", "Selecione um ponto na tabela."},
+		{"dlgElLineLoads_msg5", "Cargas de linha."},
 
-
+		
 		// ReferencePoint Dialog
 		{"dlgRefPoint_msg1", "Ponto de aplica\u00e7\u00e3o"},
 		{"dlgRefPoint_msg2", "Informa\u00e7\u00f5es"},
@@ -682,8 +693,8 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgRefPoint_msg11", "N\u00f3 Final"},
 		{"dlgRefPoint_msg12", "Dist\u00e2ncia relativa > comprimento do elemento."},
 		{"dlgRefPoint_msg13", "O valor n\u00e3o \u00e9 v\u00e1lido. Verifique."},
-
-
+		
+		
 		// Bean Generator Dialog
 		{"dlgBeanGenerator_msg0", "Gerador de Viga Cont\u00ednua."},
 		{"dlgBeanGenerator_msg1", "Exemplo"},
@@ -693,11 +704,11 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgBeanGenerator_msg5", "Compr"},
 		{"dlgBeanGenerator_msg6", "A geometria de uma viga foi gerada."},
 
-
-//		------------------------------------------------------------------------------
-//		Commands
-//		------------------------------------------------------------------------------
-
+		
+//------------------------------------------------------------------------------
+//                            Commands
+//------------------------------------------------------------------------------
+		
 		// Command Draw Line / Polyline
 		{"cmdLine_msg0", "Desenhando M\u00faltiplas Arestas..."},
 		{"cmdLine_msg1", "Desenhando Arestas..."},
@@ -711,67 +722,67 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"cmdLine_msg9", "J\u00e1 existe uma aresta entre estes v\u00e9rtices!"},
 		{"cmdLine_msg10", "Total de arestas existentes: "},
 		{"cmdLine_msg11", "J\u00e1 existe uma curva com esses v\u00e9rtices e pontos de controle!"},
-
-
+		
+		
 		// Command Draw Circle
 		{"cmdCircle_msg1", "Desenhar Circulo: Indique o centro do c\u00edrculo ou [ bot\u00e3o direito para finalizar ]."},
 		{"cmdCircle_msg2", "Desenhar Circulo: Indique o raio."},
 		{"cmdCircle_msg3", "Desenhar Circulo: J\u00e1 existe um c\u00edrculo nesta posi\u00e7\u00e3o."},
 		{"cmdCircle_msg4", "Desenhar Circulo: Os pontos para centro e raio devem ser diferentes."},
-
-
+		
+		
 		// Command Draw Arc
 		{"cmdArc_msg1", "Desenhar Arco: Indique o centro do arco ou [ bot\u00e3o direito para finalizar ]"},
 		{"cmdArc_msg2", "Desenhar Arco: Indique o ponto de partida..."},
 		{"cmdArc_msg3", "Desenhar Arco: Indique o ponto de chegada (anti-hor\u00e1rio)."},
 		{"cmdArc_msg4", "Desenhar Arco: J\u00e1 existe um arco nesta posi\u00e7\u00e3o."},
 		{"cmdArc_msg5", "Desenhar Arco: Os pontos para centro, in\u00edcio e fim devem ser diferentes."},
-
-
+		
+		
 		// Command Draw QuadraticCurve
 		{"cmdQuadCurve_msg1", "Desenhar Curva Quadr\u00e1tica: Indique o primeiro ponto ou [ bot\u00e3o direito para finalizar ]."},
 		{"cmdQuadCurve_msg2", "Desenhar Curva Quadr\u00e1tica: Indique um ponto de controle."},
 		{"cmdQuadCurve_msg3", "Desenhar Curva Quadr\u00e1tica: Indique o ponto final."},
 		{"cmdQuadCurve_msg4", "Desenhar Curva Quadr\u00e1tica: Os pontos inicial e final devem ser diferentes."},
-
-
+		
+		
 		// Command Draw CubicCurve
 		{"cmdCubicCurve_msg1", "Desenhar Curva C\u00fabica: Indique o primeiro ponto ou [ bot\u00e3o direito para finalizar ]."},
 		{"cmdCubicCurve_msg2", "Desenhar Curva C\u00fabica: Indique o primeiro ponto de controle."},
 		{"cmdCubicCurve_msg3", "Desenhar Curva C\u00fabica: Indique o segundo ponto de controle."},
 		{"cmdCubicCurve_msg4", "Desenhar Curva C\u00fabica: Indique o ponto final."},
 		{"cmdCubicCurve_msg5", "Desenhar Curva C\u00fabica: Os pontos inicial e final devem ser diferentes."},
-
-
+		
+		
 		// Command Draw Point
 		{"cmdPoint_msg1", "Desenhar V\u00e9rtice: um v\u00e9rtice foi adicionado em:  "},
 		{"cmdPoint_msg2", "Desenhar V\u00e9rtice: Este v\u00e9rtice j\u00e1 existe no modelo."},
 		{"cmdPoint_msg3", "Desenhar V\u00e9rtice: J\u00e1 existe um v\u00e9rtice nesta posi\u00e7\u00e3o."},
 		{"cmdPoint_msg4", "Desenhar V\u00e9rtice: Inserindo v\u00e9rtices... "},
-
-
+		
+		
 		//Command Cancel
 		{"cmdCancel_msg1", "Comando:"},
 		{"cmdAddPtCancel_msg2",  "  [ bot\u00e3o esquerdo = Adiciona Ponto  /  bot\u00e3o direito = Cancela ]."},		
-
-
+		
+		
 		//Command Draw Rectangle
 		{"cmdRectangle_msg1", "Ret\u00e2ngulo: Primeiro Canto..."},
 		{"cmdRectangle_msg2", "Ret\u00e2ngulo: Outro Canto (Bot\u00e3o Direito para Cancelar)."},
 		{"cmdRectangle_msg3", "J\u00e1 existe uma aresta nesta posi\u00e7\u00e3o."},
-
-
+		
+		
 		//Command Draw Face / Draw Region
 		{"cmdFace_msg1", "Face: Primeiro Canto..."},
 		{"cmdFace_msg2", "Face: Outro Canto (Bot\u00e3o Direito para Cancelar)."},
 		{"cmdFace_msg3", "As arestas selecionadas n\u00e3o formam um pol\u00edgono fechado."},
 		{"cmdFace_msg4", "Selecione as arestas numa sequ\u00eancia hor\u00e1ria ou anti-hor\u00e1ria."},
 		{"cmdFace_msg5", "Selecione pelo menos 3 arestas."},
-
+		
 		// Command Snap
 		{"cmdSnap_msg1", "A captura foi ativada novamente."},
-
-
+				
+		
 		// Command Select
 		{"cmdSelect_msg0", "[ Bot\u00e3o Direito = sele\u00e7\u00e3o por janela ]"},
 		{"cmdSelect_msg1", "[ Bot\u00e3o Direito = sele\u00e7\u00e3o individual ]"},
@@ -800,23 +811,23 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"cmdSelect_msg24", "Selecionar apenas Elemento de Barra"},
 		{"cmdSelect_msg25", "Selecionar apenas Elemento Plano"},
 		{"cmdSelect_msg26", "Selecione apenas o contorno do elemento."},
-
-
+		
+		
 		// Command New
 		{"cmdNew_msg1", "Um modelo  [ "},
 		{"cmdNew_msg2", " ]  foi criado."},
 		{"cmdNew_msg3", "Comando  'Novo Modelo'  cancelado."},
-
-
-
+		
+		
+		
 		// Command Distance
 		{"cmdDistance_msg1", "Dist\u00e2ncia >> Indique o primeiro ponto:  "},
 		{"cmdDistance_msg2", "Dist\u00e2ncia >> Indique o segundo ponto:  "},
 		{"cmdDistance_msg3", "O ponto deve ser diferente..."},
 		{"cmdDistance_msg4", "Dist\u00e2ncia = "},
 		{"cmdDistance_msg5", "Ponto:  "},
-
-
+		
+		
 		// Command Inquiry
 		{"cmdInquiry_msg1", "v"},
 		{"cmdInquiry_msg2", "Aresta "},
@@ -834,168 +845,167 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"cmdInquiry_msg14", "Linha: "},
 		{"cmdInquiry_msg15", "  centro: "},
 
-
+		
 		// Command Redraw
 		{"cmdRedraw_msg1", "Comando: Redesenha."},
-
-
+		
+		
 		// Command MakeHole
 		{"cmdMakeHole_msg0", "Instru\u00e7\u00f5es:" + "\n1- Selecione a face onde o furo ser\u00e1 criado. " 
-			+ "\n2- Selecione as arestas que definem o contorno do furo." 
-			+ "\n3- Ap\u00f3s a sele\u00e7\u00e3o, use o bot\u00e3o direito para finalizar."},
-			{"cmdMakeHole_msg1", "Selecione a face onde o furo ser\u00e1 criado..."},
-			{"cmdMakeHole_msg2", "Selecione as arestas que definem o contorno do furo..."},
-			{"cmdMakeHole_msg3", "O furo foi criado."},
-			{"cmdMakeHole_msg4", "A sele\u00e7\u00e3o n\u00e3o define um poligono fechado. Selecione as arestas no sentido hor\u00e1rio ou anti-hor\u00e1rio."},
-			{"cmdMakeHole_msg5", "Selecione pelo menos 2 objetos."},
-			{"cmdMakeHole_msg6", "O objeto selecionado n\u00e3o \u00e9 uma face."},
-			{"cmdMakeHole_msg7", "O furo foi removido."},
-			{"cmdMakeHole_msg8", "Desenhe o furo circular..."},
-			{"cmdMakeHole_msg9", "Instru\u00e7\u00f5es:" + "\n1- Selecione a face onde o furo ser\u00e1 criado. " 
-				+ "\n2- Indique o centro e raio do c\u00edrculo."},    
-				{"cmdMakeHole_msg10", "Instru\u00e7\u00f5es:" + "\n1- Selecione a face onde o furo ser\u00e1 criado. " 
-					+ "\n2- Desenhe o ret\u00e2ngulo."},
-					{"cmdMakeHole_msg11", "Desenhe o furo retangular..."},
-					{"cmdMakeHole_msg12", "Furo Retangular: indique um canto ou [ bot\u00e3o direito para sair]. "},
-					{"cmdMakeHole_msg13", "Furo Retangular: indique o outro canto."},
-					{"cmdMakeHole_msg14", "Furo Circular: indique o centro ou [ bot\u00e3o direito para finalizar ]."},
-					{"cmdMakeHole_msg15", "Furo Circular: indique o raio."},
+			                 + "\n2- Selecione as arestas que definem o contorno do furo." 
+			                 + "\n3- Ap\u00f3s a sele\u00e7\u00e3o, use o bot\u00e3o direito para finalizar."},
+		{"cmdMakeHole_msg1", "Selecione a face onde o furo ser\u00e1 criado..."},
+		{"cmdMakeHole_msg2", "Selecione as arestas que definem o contorno do furo..."},
+		{"cmdMakeHole_msg3", "O furo foi criado."},
+		{"cmdMakeHole_msg4", "A sele\u00e7\u00e3o n\u00e3o define um poligono fechado. Selecione as arestas no sentido hor\u00e1rio ou anti-hor\u00e1rio."},
+		{"cmdMakeHole_msg5", "Selecione pelo menos 2 objetos."},
+		{"cmdMakeHole_msg6", "O objeto selecionado n\u00e3o \u00e9 uma face."},
+		{"cmdMakeHole_msg7", "O furo foi removido."},
+		{"cmdMakeHole_msg8", "Desenhe o furo circular..."},
+		{"cmdMakeHole_msg9", "Instru\u00e7\u00f5es:" + "\n1- Selecione a face onde o furo ser\u00e1 criado. " 
+            + "\n2- Indique o centro e raio do c\u00edrculo."},    
+    	{"cmdMakeHole_msg10", "Instru\u00e7\u00f5es:" + "\n1- Selecione a face onde o furo ser\u00e1 criado. " 
+                + "\n2- Desenhe o ret\u00e2ngulo."},
+        {"cmdMakeHole_msg11", "Desenhe o furo retangular..."},
+        {"cmdMakeHole_msg12", "Furo Retangular: indique um canto ou [ bot\u00e3o direito para sair]. "},
+        {"cmdMakeHole_msg13", "Furo Retangular: indique o outro canto."},
+		{"cmdMakeHole_msg14", "Furo Circular: indique o centro ou [ bot\u00e3o direito para finalizar ]."},
+		{"cmdMakeHole_msg15", "Furo Circular: indique o raio."},
+        
+		
+		
+		// Command RemoveHole
+		{"cmdRemoveHole_msg0", "D\u00ea um clique dentro do furo ou [ bot\u00e3o direito para sair]."},
+		{"cmdRemoveHole_msg1", "Furo Removido "},
+		{"cmdRemoveHole_msg2", "A regi\u00e3o indicada n\u00e3o representa um furo."},
+		
+		
+		// Command Draw Frame
+		{"cmdDrawFrame_msg1", "Quadro desenhado: Colunas= " },
+		{"cmdDrawFrame_msg2", "  N\u00edveis= "},
+		{"cmdDrawFrame_msg3", "  Planos Z = "},
+		{"cmdDrawFrame_msg4", "  Largura= "},
+		{"cmdDrawFrame_msg5", "  Altura= "},
+		{"cmdDrawFrame_msg6", "  Profundidade= "},
+		{"cmdDrawFrame_msg7", "Arestas est\u00e3o se sobrepondo (ao todo: "},
+		{"cmdDrawFrame_msg8", " ) e n\u00e3o ser\u00e3o geradas."},
+		
+		
+	    // Command Draw Grid
+		{"cmdDrawGrid_msg1", "Grelha desenhada: Lx = " },
+		{"cmdDrawGrid_msg2", "  Lz = " },
+		{"cmdDrawGrid_msg3", "  eX = " },
+		{"cmdDrawGrid_msg4", "  eZ = " },
+		
 
+		// Command Open
+		{"cmdOpen_msg1", "Arquivo aberto:  "},
+		{"cmdOpen_msg2", "O arquivo"},
+		{"cmdOpen_msg3", "j\u00e1 est\u00e1 aberto."},
+		{"cmdOpen_msg4", "O arquivo n\u00e3o pode ser aberto."},
+		{"cmdOpen_msg5", "n\u00e3o existe."},
+		
+		// Command Close
+		{"cmdClose_msg1", "O modelo "},
+		{"cmdClose_msg2", "foi fechado. "},
 
+		// Command Pan
+		{"cmdPan_msg1", "Mover vista: clique e arraste [ bot\u00e3o direito para cancelar ]."},
+		
+		
+		// Command Stretch
+		{"cmdStretch_msg0", "Esticar / Mover:  Selecione uma aresta [ bot\u00e3o direito para cancelar ]."},
+		{"cmdStretch_msg1", "Esticar / Mover:  Indique um ponto base (na aresta ou um v\u00e9rtice ou outro ponto)..."},
+		{"cmdStretch_msg2", "Esticar / Mover:  Mova e indique o ponto de destino."},
+		
+		
+		// Command CopyObj
+		{"cmdCopyObj_msg0", "Copiar:  Indique um ponto base [ bot\u00e3o direito para cancelar ]."},
+		{"cmdCopyObj_msg1", "Copiar:  Mova e indique o ponto de destino [ bot\u00e3o direito para cancelar ]."},
+		
+		
+		// Command MoveObj
+		{"cmdMoveObj_msg0", "Mover:  Indique um ponto base [ bot\u00e3o direito para cancelar ]."},
+		{"cmdMoveObj_msg1", "Mover:  Mova e indique o ponto de destino [ bot\u00e3o direito para cancelar ]."},
+		
+		
+		// Command SetWorkPlane
+		{"cmdSetWorkPlane_msg1", "Plano"},
+		
+		
+		// Command Break
+		{"cmdBreak_msg0", "Selecione duas arestas que se interceptam."},
+		{"cmdBreak_msg1", "As arestas selecionadas s\u00e3o parallelas."},
+		{"cmdBreak_msg2", "As arestas selecionadas s\u00e3o coincidentes."},
+		{"cmdBreak_msg3", "A interse\u00e7\u00e3o destas arestas est\u00e1 no ponto: "},
+		{"cmdBreak_msg4", "N\u00e3o \u00e9 poss\u00edvel quebrar arestas curvas."},
+		{"cmdBreak_msg5", "A quebra na interse\u00e7\u00e3o vale somente para arestas sem curva."},
+		{"cmdBreak_msg6", "O elemento selecionado n\u00e3o \u00e9 um L2."},
+		
+		
+		// Command Move Vertex
+		{"cmdMove_msg1", "O v\u00e9rtice "},
+		{"cmdMove_msg2", "n\u00e3o pode ser movido. J\u00e1 existe outro com as mesmas coordenadas."},
+		{"cmdMove_msg3", "Comando Mover desfeito."},
+		{"cmdMove_msg4", "Deslocamentos adotados >>"},
+		{"cmdMove_msg5", "Mover V\u00e9rtices"},
+		{"cmdMove_msg6", "Mover Arestas"},
+		
+		
+		// Command TransformToFemModel
+		{"cmdTransfTo_msg1", "A malha foi transformada em um Modelo de Elementos Finitos."},
+		{"cmdTransfTo_msg2", "Agora defina atributos para os elementos."},
+		{"cmdTransfTo_msg3", "O Modelo de Elementos Finitos foi removido."},
+		{"cmdTransfTo_msg4", "Agora a malha pode ser editada novamente."},
+		{"cmdTransfTo_msg5", "Use o comando [ Malha >> Transformar para FEM... ]."},
+		
+		
+		// Command SetAttributesToMesh
+		{"cmdSetAttributesTo_msg1", "A malha est\u00e1 pronta para receber atributos."},
+		{"cmdSetAttributesTo_msg2", "A defini\u00e7\u00e3o dos atributos foi cancelada."},
+		{"cmdSetAttributesTo_msg3", "Agora a malha pode ser editada novamente."},
+		{"cmdSetAttributesTo_msg4", "Use o comando [ Malha >> Definir attributos... ]."},
+		{"cmdSetAttributesTo_msg5", "Verifique as curvas que ainda n\u00e3o foram discretizadas."},
+		
+		
+		// Command Divide
+		{"cmdDivide_msg1", "A aresta foi dividida em [ "},
+		{"cmdDivide_msg2", " ] partes."},
+		{"cmdDivide_msg3", " novos v\u00e9rtices foram inseridos sobre a aresta."},
+		
+		
+		// Command Show/Hide
+		{"cmdShow_msg1", "Todos os elementos est\u00e3o vis\u00edveis agora."},
+		{"cmdShow_msg2", "Alguns elementos foram definidos como invis\u00edveis."},
+		{"cmdShow_msg3", "Alguns elementos foram definidos como vis\u00edveis."},
+		
+		
+		// ParserGeoToMesh
+		{"cmdParserGM_msg0", "Parser: Geometria/Malha"},
+		{"cmdParserGM_msg1", "Arestas = "},
+		{"cmdParserGM_msg2", "Regi\u00f5es = "},
+		{"cmdParserGM_msg3", "Combinar elementos (barras + planos) ?"},
+		{"cmdParserGM_msg4", "O modelo geom\u00e9trico possui:"},
+		{"cmdParserGM_msg5", "Primeiro voc\u00ea deve usar o comando DIVIDE sobre os c\u00edrculos."},
+		
+		
+//------------------------------------------------------------------------------
+//                  Commands to FEM Model
+//------------------------------------------------------------------------------
+		
+		// NodalAttributes
+		{"cmdNodalAttributes_msg1", "Definindo atributos para os n\u00f3s..."},
+		{"cmdNodalAttributes_msg2", "Algumas restri\u00e7\u00f5es foram aplicadas."},
+		{"cmdNodalAttributes_msg3", "Algumas molas foram definidas."},
+		{"cmdNodalAttributes_msg4", "Carregamento aplicado."},
+		{"cmdNodalAttributes_msg5", "Alguns deslocamentos foram impostos."},
+		
+		// ElementAttributes
+		{"cmdElemAttributes_msg1", "Definindo atributos para os elementos..."},
+		{"cmdElemAttributes_msg2", "Carregamento aplicado."},
 
-					// Command RemoveHole
-					{"cmdRemoveHole_msg0", "D\u00ea um clique dentro do furo ou [ bot\u00e3o direito para sair]."},
-					{"cmdRemoveHole_msg1", "Furo Removido "},
-					{"cmdRemoveHole_msg2", "A regi\u00e3o indicada n\u00e3o representa um furo."},
-
-
-					// Command Draw Frame
-					{"cmdDrawFrame_msg1", "Quadro desenhado: Colunas= " },
-					{"cmdDrawFrame_msg2", "  N\u00edveis= "},
-					{"cmdDrawFrame_msg3", "  Planos Z = "},
-					{"cmdDrawFrame_msg4", "  Largura= "},
-					{"cmdDrawFrame_msg5", "  Altura= "},
-					{"cmdDrawFrame_msg6", "  Profundidade= "},
-					{"cmdDrawFrame_msg7", "Arestas est\u00e3o se sobrepondo (ao todo: "},
-					{"cmdDrawFrame_msg8", " ) e n\u00e3o ser\u00e3o geradas."},
-
-
-					// Command Draw Grid
-					{"cmdDrawGrid_msg1", "Grelha desenhada: Lx = " },
-					{"cmdDrawGrid_msg2", "  Lz = " },
-					{"cmdDrawGrid_msg3", "  eX = " },
-					{"cmdDrawGrid_msg4", "  eZ = " },
-
-
-					// Command Open
-					{"cmdOpen_msg1", "Arquivo aberto:  "},
-					{"cmdOpen_msg2", "O arquivo"},
-					{"cmdOpen_msg3", "j\u00e1 est\u00e1 aberto."},
-					{"cmdOpen_msg4", "O arquivo n\u00e3o pode ser aberto."},
-					{"cmdOpen_msg5", "n\u00e3o existe."},
-
-					// Command Close
-					{"cmdClose_msg1", "O modelo "},
-					{"cmdClose_msg2", "foi fechado. "},
-
-					// Command Pan
-					{"cmdPan_msg1", "Mover vista: clique e arraste [ bot\u00e3o direito para cancelar ]."},
-
-
-					// Command Stretch
-					{"cmdStretch_msg0", "Esticar / Mover:  Selecione uma aresta [ bot\u00e3o direito para cancelar ]."},
-					{"cmdStretch_msg1", "Esticar / Mover:  Indique um ponto base (na aresta ou um v\u00e9rtice ou outro ponto)..."},
-					{"cmdStretch_msg2", "Esticar / Mover:  Mova e indique o ponto de destino."},
-
-
-					// Command CopyObj
-					{"cmdCopyObj_msg0", "Copiar:  Indique um ponto base [ bot\u00e3o direito para cancelar ]."},
-					{"cmdCopyObj_msg1", "Copiar:  Mova e indique o ponto de destino [ bot\u00e3o direito para cancelar ]."},
-
-
-					// Command MoveObj
-					{"cmdMoveObj_msg0", "Mover:  Indique um ponto base [ bot\u00e3o direito para cancelar ]."},
-					{"cmdMoveObj_msg1", "Mover:  Mova e indique o ponto de destino [ bot\u00e3o direito para cancelar ]."},
-
-
-					// Command SetWorkPlane
-					{"cmdSetWorkPlane_msg1", "Plano"},
-
-
-					// Command Break
-					{"cmdBreak_msg0", "Selecione duas arestas que se interceptam."},
-					{"cmdBreak_msg1", "As arestas selecionadas s\u00e3o parallelas."},
-					{"cmdBreak_msg2", "As arestas selecionadas s\u00e3o coincidentes."},
-					{"cmdBreak_msg3", "A interse\u00e7\u00e3o destas arestas est\u00e1 no ponto: "},
-					{"cmdBreak_msg4", "N\u00e3o \u00e9 poss\u00edvel quebrar arestas curvas."},
-					{"cmdBreak_msg5", "A quebra na interse\u00e7\u00e3o vale somente para arestas sem curva."},
-					{"cmdBreak_msg6", "O elemento selecionado n\u00e3o \u00e9 um L2."},
-
-
-					// Command Move Vertex
-					{"cmdMove_msg1", "O v\u00e9rtice "},
-					{"cmdMove_msg2", "n\u00e3o pode ser movido. J\u00e1 existe outro com as mesmas coordenadas."},
-					{"cmdMove_msg3", "Comando Mover desfeito."},
-					{"cmdMove_msg4", "Deslocamentos adotados >>"},
-					{"cmdMove_msg5", "Mover V\u00e9rtices"},
-					{"cmdMove_msg6", "Mover Arestas"},
-
-
-					// Command TransformToFemModel
-					{"cmdTransfTo_msg1", "A malha foi transformada em um Modelo de Elementos Finitos."},
-					{"cmdTransfTo_msg2", "Agora defina atributos para os elementos."},
-					{"cmdTransfTo_msg3", "O Modelo de Elementos Finitos foi removido."},
-					{"cmdTransfTo_msg4", "Agora a malha pode ser editada novamente."},
-					{"cmdTransfTo_msg5", "Use o comando [ Malha >> Transformar para FEM... ]."},
-
-
-					// Command SetAttributesToMesh
-					{"cmdSetAttributesTo_msg1", "A malha est\u00e1 pronta para receber atributos."},
-					{"cmdSetAttributesTo_msg2", "A defini\u00e7\u00e3o dos atributos foi cancelada."},
-					{"cmdSetAttributesTo_msg3", "Agora a malha pode ser editada novamente."},
-					{"cmdSetAttributesTo_msg4", "Use o comando [ Malha >> Definir attributos... ]."},
-					{"cmdSetAttributesTo_msg5", "Verifique as curvas que ainda n\u00e3o foram discretizadas."},
-
-
-					// Command Divide
-					{"cmdDivide_msg1", "A aresta foi dividida em [ "},
-					{"cmdDivide_msg2", " ] partes."},
-					{"cmdDivide_msg3", " novos v\u00e9rtices foram inseridos sobre a aresta."},
-
-
-					// Command Show/Hide
-					{"cmdShow_msg1", "Todos os elementos est\u00e3o vis\u00edveis agora."},
-					{"cmdShow_msg2", "Alguns elementos foram definidos como invis\u00edveis."},
-					{"cmdShow_msg3", "Alguns elementos foram definidos como vis\u00edveis."},
-
-
-					// ParserGeoToMesh
-					{"cmdParserGM_msg0", "Parser: Geometria/Malha"},
-					{"cmdParserGM_msg1", "Arestas = "},
-					{"cmdParserGM_msg2", "Regi\u00f5es = "},
-					{"cmdParserGM_msg3", "Combinar elementos (barras + planos) ?"},
-					{"cmdParserGM_msg4", "O modelo geom\u00e9trico possui:"},
-					{"cmdParserGM_msg5", "Primeiro voc\u00ea deve usar o comando DIVIDE sobre os c\u00edrculos."},
-
-
-//					------------------------------------------------------------------------------
-//					Commands to FEM Model
-//					------------------------------------------------------------------------------
-
-					// NodalAttributes
-					{"cmdNodalAttributes_msg1", "Definindo atributos para os n\u00f3s..."},
-					{"cmdNodalAttributes_msg2", "Algumas restri\u00e7\u00f5es foram aplicadas."},
-					{"cmdNodalAttributes_msg3", "Algumas molas foram definidas."},
-					{"cmdNodalAttributes_msg4", "Carregamento aplicado."},
-					{"cmdNodalAttributes_msg5", "Alguns deslocamentos foram impostos."},
-
-					// ElementAttributes
-					{"cmdElemAttributes_msg1", "Definindo atributos para os elementos..."},
-					{"cmdElemAttributes_msg2", "Carregamento aplicado."},
-
-
-//					------------------------------------------------------------------------------				
-					// END OF LOCALIZED KEY/VALUE PAIRS
+	
+//------------------------------------------------------------------------------				
+		// END OF LOCALIZED KEY/VALUE PAIRS
 	};
-
 }

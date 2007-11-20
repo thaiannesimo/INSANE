@@ -1,3 +1,28 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
 package br.ufmg.dees.insane.ui.rich.mesh.controller;
 
 import java.awt.Color;
@@ -70,17 +95,21 @@ public class ElementsComposer implements Composable{
 //	****************************************************************************	
 	
     /** The default constructor. */
-	public ElementsComposer() {}
+	public ElementsComposer() {
+	}
 	
 //	****************************************************************************
 	
-	/** This constructor receives the view and the femModel. */ 
-	public ElementsComposer(IView view, MeshPrepModel mdl)
-	{
+	/** 
+	 * This constructor receives the view and the femModel.
+	 * @param view
+	 * @param mdl
+	 */
+	public ElementsComposer(IView view, MeshPrepModel mdl) {
 		this.view = view;
 		this.meshPrepModel = mdl;
-        this.edgeViewState = ((PrepViewState)view.getViewState()).getEdgeVisualizable();
-        this.faceViewState = ((PrepViewState)view.getViewState()).getFaceVisualizable();
+        this.edgeViewState = ((PrepViewState) view.getViewState()).getEdgeVisualizable();
+        this.faceViewState = ((PrepViewState) view.getViewState()).getFaceVisualizable();
 	}
 	
 //	****************************************************************************
@@ -128,13 +157,14 @@ public class ElementsComposer implements Composable{
 				else if (meshPrepModel.getCombinedElemType().equalsIgnoreCase("COMB"))
 				{
 					String elemType = (String)face.getValue("FACETYPE");
-					if (elemType == "AREA")
-						{ closedFacesDrawList.add(faceDraw); }
-					else
+					if ((elemType.equalsIgnoreCase("L2")) ||
+						(elemType.equalsIgnoreCase("L3")) ||
+						(elemType.equalsIgnoreCase("L4")))
 						{ openedFacesDrawList.add(faceDraw); }
+					else
+						{ closedFacesDrawList.add(faceDraw); }
 				}
-				else
-				{
+				else {
 					{ openedFacesDrawList.add(faceDraw); }
 				}
 			}

@@ -26,7 +26,6 @@
 package br.ufmg.dees.insane.ui.rich.mesh.view.command;
 
 import java.util.ArrayList;
-import java.util.LinkedList;
 import java.util.ResourceBundle;
 
 import javax.swing.JOptionPane;
@@ -37,16 +36,17 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
 import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
-import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.ElementPointLoadsDialog;
+import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.ElementLineLoadsDialog;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 
-/** This command sets forces to selected frame element.
+/** This command sets line loads to elements.
  * @author Ferreira, Reginaldo, & Pitangueira, Roque
  * @since 27/10/2007
- * @version 27/10/2007
+ * @version 19/11/2007
  */
 public class ElementLineLoadsCommand implements Command, Cloneable {
 	
@@ -60,6 +60,7 @@ public class ElementLineLoadsCommand implements Command, Cloneable {
 	private PrepViewState state;
 	private double lenght_Ref = 0;
     private ArrayList<Face> facesSelected;
+    private ArrayList<Edge> elemList,edgesSelected;
     private HalfEdgeDataStructure dataStructure;
 	
 //*****************************************************************************
@@ -84,67 +85,21 @@ public class ElementLineLoadsCommand implements Command, Cloneable {
 		this.selected = controller.getSelection();
 		this.state = (PrepViewState)this.intFrame.getView().getViewState();
         this.facesSelected = new ArrayList<Face>();
-		
-		ArrayList<Edge> framedElemList = new ArrayList<Edge>();
-		
+
 		if (!selected.isEmpty())
 		{
 			for (int i=0; i<selected.size(); i++)
 			{
 				Object obj = selected.get(i);
 				if (obj instanceof Face) { facesSelected.add((Face)obj); }
-			}
-			
-			for (int i=0; i<facesSelected.size(); i++)
-			{
-				Face face = facesSelected.get(i);						
-				String faceType = (String)face.getValue("FACETYPE");
-				
-				if ((faceType.equalsIgnoreCase("L2")) || 
-					(faceType.equalsIgnoreCase("L3")) ||
-					(faceType.equalsIgnoreCase("L4")))
-				{ 
-					LinkedList<Edge> edgesFaceList = dataStructure.getEdgesFace(face);
-					Edge el = edgesFaceList.get(0);
-					
-					if (i==0)
-					{
-				    	lenght_Ref = el.getVStart().getCoords().distance(el.getVEnd().getCoords());
-						framedElemList.add(el);
-					}
-					else
-					{
-				    	double lenght_i = el.getVStart().getCoords().distance(el.getVEnd().getCoords());
-				    	if (lenght_i == lenght_Ref) { framedElemList.add(el); }
-					}
-				}
+				if (obj instanceof Edge) { edgesSelected.add((Edge)obj); }
 			}
 		}
-		if (!framedElemList.isEmpty())
-		{
-			frame.getStatusBar().addText(bundle.getString("cmdElemAttributes_msg1"));
-
-			if (!meshModel.getLoadingList().isEmpty())
-			{
-				state.getVertexVisualizable().setCoordsOn(true);
-				da.repaint();
-
-				ElementPointLoadsDialog dlg = new ElementPointLoadsDialog(intFrame, framedElemList, lenght_Ref);
-
-				if (dlg.getOptionButton() == 1) // Btn_Fechar
-				{
-					state.getVertexVisualizable().setCoordsOn(false);
-					controller.getMeshModel().update();
-					selected.clear();
-					frame.getStatusBar().addText(bundle.getString("cmdElemAttributes_msg2"));	
-				}
-			}
-			else
-			{
-				String msg = bundle.getString("dlgLoading_msg39");
-				JOptionPane.showMessageDialog(null, msg,
-						bundle.getString("dlgInfoMsg"), JOptionPane.INFORMATION_MESSAGE);
-			}
+		elemList = new ArrayList<Edge>();
+		this.filterElement();
+		if (!elemList.isEmpty()) 
+		{ 
+			addLineLoadToElem(); 
 		}
 		else
 		{
@@ -154,7 +109,87 @@ public class ElementLineLoadsCommand implements Command, Cloneable {
 			controller.unSelectAll();
 			da.repaint();
 		}
-	}		
+	}
+	
+//  ****************************************************************************
+	
+	private void filterElement()
+	{
+		Vertex vStart = null;
+		Vertex vEnd = null;
+		
+		for (int i=0; i<facesSelected.size(); i++)
+		{
+			Face face = facesSelected.get(i);						
+			String faceType = (String)face.getValue("FACETYPE");
+			
+			if (faceType.equalsIgnoreCase("L2"))
+			{
+				vStart = dataStructure.getVerticesFace(face).get(0);
+				vEnd   = dataStructure.getVerticesFace(face).get(1);
+			}
+			else if (faceType.equalsIgnoreCase("L3")) 
+			{ 
+				vStart = dataStructure.getVerticesFace(face).get(0);
+				vEnd   = dataStructure.getVerticesFace(face).get(2);
+			}
+			else if (faceType.equalsIgnoreCase("L4")) 
+			{
+				vStart = dataStructure.getVerticesFace(face).get(0);
+				vEnd   = dataStructure.getVerticesFace(face).get(3);
+			}
+				
+			Edge auxEdge = new Edge(vStart, vEnd);
+			auxEdge.setId(face.getId());
+
+			if (i==0)
+			{
+				lenght_Ref = auxEdge.getVStart().getCoords().distance(auxEdge.getVEnd().getCoords());
+				elemList.add(auxEdge);
+			}
+			else
+			{
+				double lenght_i = auxEdge.getVStart().getCoords().distance(auxEdge.getVEnd().getCoords());
+				if (lenght_i == lenght_Ref) { elemList.add(auxEdge); }
+			}
+		}
+		
+		for (int i=0; i<edgesSelected.size(); i++)
+		{
+			Edge el = edgesSelected.get(i);						
+			double lenght_i = el.getVStart().getCoords().distance(el.getVEnd().getCoords());
+			if (lenght_i == lenght_Ref) { elemList.add(el); }
+		}
+	}
+
+//  ****************************************************************************
+	
+	private void addLineLoadToElem()
+	{
+		frame.getStatusBar().addText(bundle.getString("cmdElemAttributes_msg1"));
+
+		if (!meshModel.getLoadingList().isEmpty())
+		{
+			state.getVertexVisualizable().setCoordsOn(true);
+			da.repaint();
+
+			ElementLineLoadsDialog dlg = new ElementLineLoadsDialog(intFrame, elemList, lenght_Ref);
+
+			if (dlg.getOptionButton() == 1) // Btn_Fechar
+			{
+				state.getVertexVisualizable().setCoordsOn(false);
+				controller.getMeshModel().update();
+				selected.clear();
+				frame.getStatusBar().addText(bundle.getString("cmdElemAttributes_msg2"));	
+			}
+		}
+		else
+		{
+			String msg = bundle.getString("dlgLoading_msg39");
+			JOptionPane.showMessageDialog(null, msg,
+					bundle.getString("dlgInfoMsg"), JOptionPane.INFORMATION_MESSAGE);
+		}
+	}
 
 //  ****************************************************************************
 	

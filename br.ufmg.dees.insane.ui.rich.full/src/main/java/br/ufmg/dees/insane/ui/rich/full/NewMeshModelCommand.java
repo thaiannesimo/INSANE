@@ -71,9 +71,8 @@ public class NewMeshModelCommand implements Command {
 	/**
 	 * Makes the model
 	 */
-	public void execute()
-	{		
-		this.intFrame = (InternalInterfaceGeo)this.frame.getActiveInternalFrame();
+	public void execute() {		
+		this.intFrame = (InternalInterfaceGeo) this.frame.getActiveInternalFrame();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
 		String combOption = null;
 
@@ -90,8 +89,7 @@ public class NewMeshModelCommand implements Command {
 		// Verifying if exist edges in the GeoDataStructure that represents a circle.
 		ArrayList<Curve> circleList = new ArrayList<Curve>();
 		LinkedList<Edge> edgeList = geoDataStructure.getEdgesList();
-		for (int i=0; i<edgeList.size(); i++)
-		{
+		for (int i = 0; i < edgeList.size(); i++) {
 			Edge edge = edgeList.get(i);
 			Curve curve = edge.getShapeCurve();
 			if (curve instanceof Circle) { circleList.add(curve); } 

@@ -28,11 +28,10 @@ package br.ufmg.dees.insane.model.prep.mesh.load;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 
-
 /**
  * A class representing a concentrated load.
- * @author  Fonseca, Flavio & Pitangueira, Roque
- * @since  September 2003, modified August 2007
+ * @author  Ferreira, Reginaldo & Pitangueira, Roque
+ * @since  September 2003, modified October 2007
  */
 
 public class MeshPointLoad implements java.io.Serializable {

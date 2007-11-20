@@ -55,6 +55,7 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.command.ColorsSettingsCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.DivideElemL2Command;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.DivideFaceBoundaryCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.DivideFramedCommand;
+import br.ufmg.dees.insane.ui.rich.mesh.view.command.ElementLineLoadsCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ElementPointLoadsCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ExitCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.HideSelectedCommand;
@@ -176,6 +177,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	
 	// Element Attribute Commands
 	private Command elemPointLoads = new ElementPointLoadsCommand(this);
+	private Command elemLineLoads = new ElementLineLoadsCommand(this);
 	
 	
 	// Inquiry Commands
@@ -1439,7 +1441,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
  			itemECForces.addActionListener(this);
 		
         menuLoads.add(itemEDForces);
-        	itemEDForces.setCommand(cmdInformation);//elmDistForcesCmd);
+        	itemEDForces.setCommand(elemLineLoads);
         	itemEDForces.addActionListener(this);
  		
    		return menuLoads;
@@ -1698,13 +1700,13 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	  	loadsToolBar.add(btnECForces);
 			setDimensionButtons(btnECForces);
 			btnECForces.removeListeners();
-	  		btnECForces.setCommand(elemPointLoads);//btnConcForcesCmd);
+	  		btnECForces.setCommand(elemPointLoads);
 	  		btnECForces.addActionListener(this);
   		
 	  	loadsToolBar.add(btnEDForces);
 			setDimensionButtons(btnEDForces);
 			btnEDForces.removeListeners();
-	  		btnEDForces.setCommand(cmdInformation);//btnDistForcesCmd);
+	  		btnEDForces.setCommand(elemLineLoads);
 	  		btnEDForces.addActionListener(this);	
   		
   		return loadsToolBar;
