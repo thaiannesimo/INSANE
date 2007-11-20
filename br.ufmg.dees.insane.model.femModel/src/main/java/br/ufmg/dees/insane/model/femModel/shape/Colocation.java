@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -27,6 +27,11 @@ package br.ufmg.dees.insane.model.femModel.shape;
 
 import br.ufmg.dees.insane.util.IMatrix;
 
+/**
+ * Class representing a colocation.
+ * @author Samir Silva
+ *
+ */
 public interface Colocation {
 
 	/** 
@@ -37,6 +42,10 @@ public interface Colocation {
 	 */
 	public abstract IMatrix getAPT(double[] g, IMatrix cN);
 
+	/**
+	 * 
+	 * @return samplingPoints
+	 */
 	public abstract IMatrix samplingPoints();
 
 }
