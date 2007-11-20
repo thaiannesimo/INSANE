@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -45,21 +45,23 @@ import br.ufmg.dees.insane.util.IVector;
 public abstract class CCSUnidimensional implements CartesianCoordsShape, Serializable {
 
 	/**
-	 * Returns the lenght of an 1D element
+	 * Returns the lenght of an 1D element.
 	 * @param cN A matrix containing the nodal cartesian coordinates of the initial and final nodes
 	 * @return the length of the 1D element (ex.: FrameElement)
 	 */
 	protected double getLenght(IMatrix cN) {
-		IPoint3d point1 = new IPoint3d(cN.getElement(0,0), cN.getElement(0,1), cN.getElement(0,2));
-		IPoint3d point2 = new IPoint3d(cN.getElement(1,0), cN.getElement(1,1), cN.getElement(1,2));
+		IPoint3d point1 = new IPoint3d(cN.getElement(0, 0), cN.getElement(0, 1), cN.getElement(0, 2));
+		IPoint3d point2 = new IPoint3d(cN.getElement(1, 0), cN.getElement(1, 1), cN.getElement(1, 2));
 		double length = point1.distance(point2);
 		return length;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public IMatrix getNaturalNodalCoords() {
-		IMatrix natCoords = new IMatrix(1,2);
-		natCoords.setElement(0,0,-1);
-		natCoords.setElement(0,1,1);
+		IMatrix natCoords = new IMatrix(1, 2);
+		natCoords.setElement(0, 0, -1);
+		natCoords.setElement(0, 1, 1);
 		return natCoords;
 	}
 	
@@ -70,56 +72,64 @@ public abstract class CCSUnidimensional implements CartesianCoordsShape, Seriali
 	 * @param cN A matrix containing the nodal cartesian coordinates of the initial and final nodes
 	 * @return the cartesian coordinates
 	 */
-	private IPoint3d getCartesianCoords(double[] natCoords, IMatrix cN){
+	private IPoint3d getCartesianCoords(double[] natCoords, IMatrix cN) {
 		IPoint3d cc = new IPoint3d();
 			cc.x = (1 + natCoords[0]) * getLenght(cN) / 2;
 		return cc;
 	}
-
+	
+	/** {@inheritDoc} */
 	@Override
 	public IVector getShapeFunction(double[] g, IMatrix cn) {
 		IPoint3d pt = this.getCartesianCoords(g, cn);
 		return this.getShapeFunction(pt, cn);
 	}
 	
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix getDerivedShapeFunction(double[] g, IMatrix cn) {
 		IPoint3d pt = this.getCartesianCoords(g, cn);
 		return this.getDerivedShapeFunction(pt, cn);
 	}
-
+	
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix getSecondDerivedShapeFunction(double[] g, IMatrix cn) {
 		IPoint3d pt = this.getCartesianCoords(g, cn);
 		return this.getSecondDerivedShapeFunction(pt, cn);
 	}
 	
+	/** {@inheritDoc} */
 	@Override
 	public int[] getDerivedIntegrationOrder() {
 		int[] a = {2};
 		return a;
 	}
-
+	
+	/** {@inheritDoc} */
 	@Override
 	public int getIntegrationOrder() {
 		return 2;
 	}
 	
+	/** {@inheritDoc} */
 	@Override
 	public ArrayList<ElementArea> getAreas(ArrayList<ElementNode> incidence) {
 		return null;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public ArrayList<ElementLine> getLines(ArrayList<ElementNode> incidence) {
 		ArrayList<ElementLine> lines = new ArrayList<ElementLine>();
-		ElementLine L = new ElementLine();
-		L.setNodes(incidence);
-		L.setShape(this.getLineShape());
-		lines.add(L);
+		ElementLine l = new ElementLine();
+		l.setNodes(incidence);
+		l.setShape(this.getLineShape());
+		lines.add(l);
 		return lines;
 	}
-
+	
+	/** {@inheritDoc} */
 	@Override
 	public ArrayList<ElementVolume> getVolumes(ArrayList<ElementNode> incidence) {
 		return null;

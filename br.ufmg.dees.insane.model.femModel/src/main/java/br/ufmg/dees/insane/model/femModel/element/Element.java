@@ -51,28 +51,28 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 public abstract class Element implements java.io.Serializable {
 
 	/**The label of this Element.*/
-	protected String label;
+	private String label;
 
 	/**The incidence of this Element.*/
-	protected ArrayList<ElementNode> incidence = new ArrayList<ElementNode>();
+	private ArrayList<ElementNode> incidence = new ArrayList<ElementNode>();
 
 	/**The AnalysisModel of this Element.*/
-	protected AnalysisModel analysisModel;
+	private AnalysisModel analysisModel;
 
 	/**The ConstitutiveModel of this Element.*/
-	protected ConstitutiveModel constitutiveModel;
+	private ConstitutiveModel constitutiveModel;
 
 	/**The Shape of this Element.*/
-	protected Shape shape;
+	private Shape shape;
 
 	/**The Problem drive of this Element.*/
-	protected ProblemDriver problemDriver;
+	private ProblemDriver problemDriver;
 
 	/**The Degeneration list of this Element.*/
-	protected ArrayList<Degeneration> degenerations = new ArrayList<Degeneration>();
+	private final ArrayList<Degeneration> degenerations = new ArrayList<Degeneration>();
 
 	/** The values of this Element. */
-	protected HashMap<String, Object> elementValues = new HashMap<String, Object>(10);
+	private HashMap<String, Object> elementValues = new HashMap<String, Object>(10);
 
 	/** The key for point dual variable (Ex.: Concentrated loads on structural analysis) of this Element.*/
 	public static final String POINT_DUAL_VARIABLE = "POINT_DUAL_VARIABLE";

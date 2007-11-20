@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -35,8 +35,7 @@ import br.ufmg.dees.insane.util.IVector;
  * @author Flavio Fonseca, Roque Pitangueira
  * @since September 2003, last modified August 2007
  */
-
-public interface NaturalCoordsShape extends Shape{
+public interface NaturalCoordsShape extends Shape {
 
 	/** 
 	 * Returns the natural coordinates of the points to exact integration of this shape function times itself.

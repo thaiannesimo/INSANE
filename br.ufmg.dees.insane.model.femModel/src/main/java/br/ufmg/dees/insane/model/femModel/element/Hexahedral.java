@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -48,95 +48,89 @@ import br.ufmg.dees.insane.util.numericalIntegration.IntegrationPoint;
  */
 public class Hexahedral extends ParametricElement {
 
-	private final static long serialVersionUID = 1L;
+	private static final long serialVersionUID = 1L;
 
+	/** {@inheritDoc} */
 	@Override
-	public void addDegeneration(Degeneration dg){
+	public void addDegeneration(Degeneration dg) {
 		if (dg instanceof PrescribedDegeneration) {
 			try {
-				this.degenerations.add((PrescribedDegeneration)(((PrescribedDegeneration)dg).clone()));
-			}
-			catch (CloneNotSupportedException e) {
+				this.getDegenerations().add((PrescribedDegeneration) (((PrescribedDegeneration) dg).clone()));
+			} catch (CloneNotSupportedException e) {
 				e.printStackTrace();
 			}
-		}
-		else if (dg instanceof MicroplaneDegeneration)  {
-			MicroplaneDegeneration dgn = (MicroplaneDegeneration)dg;
+		} else if (dg instanceof MicroplaneDegeneration)  {
+			MicroplaneDegeneration dgn = (MicroplaneDegeneration) dg;
 			try {
-				dgn = (MicroplaneDegeneration)((MicroplaneDegeneration)dg).clone();
-				for(int i = 0; i<dg.getMaterialPoints().size(); i++){
+				dgn = (MicroplaneDegeneration) ((MicroplaneDegeneration) dg).clone();
+				for (int i = 0; i < dg.getMaterialPoints().size(); i++) {
 					try {
-						dgn.add((MaterialPoint)(dg.getMaterialPoint(i)).clone());
-					}
-					catch (CloneNotSupportedException e) {
+						dgn.add((MaterialPoint) (dg.getMaterialPoint(i)).clone());
+					} catch (CloneNotSupportedException e) {
 						e.printStackTrace();
 					}
 				}
 			} catch (CloneNotSupportedException e1) {
 				e1.printStackTrace();
 			}
-			this.degenerations.add(dgn);
-		}
-			else {
+			this.getDegenerations().add(dgn);
+		} else {
 				Degeneration dgn = new Solid();
 				dgn.setOriginalLabel(dg.getOriginalLabel());
 
-				for(int i = 0; i<dg.getMaterialPoints().size(); i++){
+				for (int i = 0; i < dg.getMaterialPoints().size(); i++) {
 					try {
-						(dgn).add((MaterialPoint)(dg.getMaterialPoint(i)).clone());
-					}
-					catch (CloneNotSupportedException e) {
+						(dgn).add((MaterialPoint) (dg.getMaterialPoint(i)).clone());
+					} catch (CloneNotSupportedException e) {
 						e.printStackTrace();
 					}
 				}
-				this.degenerations.add(dgn);
+				this.getDegenerations().add(dgn);
 			}
 		}
 
+	/** {@inheritDoc} */
 	@Override
-	public void initDegenerations()
-	{
+	public void initDegenerations() {
 		int k = 1;
 		IntegrationPoint ip = new GaussPoint();
-		for(int i = 0; i < (this.getIntegrationOrder()[0]); i++) 
-		{
-			for(int j = 0; j < (this.getIntegrationOrder()[1]); j++)
-			{
-				for(int m = 0; m < (this.getIntegrationOrder()[2]); m++)
-				{
+		for (int i = 0; i < (this.getIntegrationOrder()[0]); i++) {
+			for (int j = 0; j < (this.getIntegrationOrder()[1]); j++) {
+				for (int m = 0; m < (this.getIntegrationOrder()[2]); m++) {
 					Representation representation = new Representation();
 					INaturalCoords nc = new INaturalCoords();
-					nc.setCsi1(ip.getCoord(this.getIntegrationOrder()[0]-1,i));
-					nc.setCsi2(ip.getCoord(this.getIntegrationOrder()[0]-1,j));
-					nc.setCsi3(ip.getCoord(this.getIntegrationOrder()[0]-1,m));
+					nc.setCsi1(ip.getCoord(this.getIntegrationOrder()[0] - 1, i));
+					nc.setCsi2(ip.getCoord(this.getIntegrationOrder()[0] - 1, j));
+					nc.setCsi3(ip.getCoord(this.getIntegrationOrder()[0] - 1, m));
 					representation.setNaturalcoords(nc);
-					representation.setWeight(ip.getWeight(this.getIntegrationOrder()[0]-1,i)*
-							ip.getWeight(this.getIntegrationOrder()[0]-1,j)*
-							ip.getWeight(this.getIntegrationOrder()[0]-1,m));
+					representation.setWeight(ip.getWeight(this.getIntegrationOrder()[0] - 1, i)
+							* ip.getWeight(this.getIntegrationOrder()[0] - 1, j)
+							* ip.getWeight(this.getIntegrationOrder()[0] - 1, m));
 					representation.setAnalysisModel(this.getAnalysisModel());
 					representation.setCm(this.getConstitutiveModel());
-					(this.getDegenerations().get(k-1)).setRepresentation(representation);
-					(this.getDegenerations().get(k-1)).setLabel("IP-"+k);
+					(this.getDegenerations().get(k - 1)).setRepresentation(representation);
+					(this.getDegenerations().get(k - 1)).setLabel("IP-" + k);
 					k++;
 				}
 			}
 		}
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public double getElmCoefficient() 
-	{
+	public double getElmCoefficient() {
 		return (1.0);
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IVector extrapolatesToNodes(ArrayList<INaturalCoords> natCoords, ArrayList<Double> value) {
-		LagrangeanExtrapolation3D extra = new LagrangeanExtrapolation3D(natCoords,value);
-		IMatrix nodeNatCoords = this.shape.getNaturalNodalCoords();
+		LagrangeanExtrapolation3D extra = new LagrangeanExtrapolation3D(natCoords, value);
+		IMatrix nodeNatCoords = this.getShape().getNaturalNodalCoords();
 		IVector values = new IVector(nodeNatCoords.getNumCol());
 		for (int i = 0; i < nodeNatCoords.getNumCol(); i++) {
-			IPoint3d p = new IPoint3d(nodeNatCoords.getElement(0,i),nodeNatCoords.getElement(1,i));
-			values.setElement(i,extra.extrapolateTo(p));
+			IPoint3d p = new IPoint3d(nodeNatCoords.getElement(0, i), nodeNatCoords.getElement(1, i));
+			values.setElement(i, extra.extrapolateTo(p));
 		}
 		return values;
 	}

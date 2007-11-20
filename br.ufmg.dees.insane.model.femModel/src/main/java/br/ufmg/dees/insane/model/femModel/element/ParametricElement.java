@@ -76,7 +76,7 @@ public abstract class ParametricElement extends Element {
 	@Override
 	public double[] getStateVariables() {
 		double[] elmNodeStateVariables = new double[(this.getNumberOfDegreesOfFreedom())];
-		ListIterator<ElementNode> nodes = incidence.listIterator();
+		ListIterator<ElementNode> nodes = this.getIncidence().listIterator();
 		int j = 0;
 		while (nodes.hasNext()) {
 			int k = 0;
@@ -146,12 +146,12 @@ public abstract class ParametricElement extends Element {
 	 */
 	public double[][] getDegenerationsDualInternalVariables() throws Exception {
 		Degeneration degeneration;
-		double[][] dgDualInternalVariables = new double[degenerations.size()][(analysisModel.getNumberOfDualInternalVariables())];
-		ListIterator<Degeneration> dgs = degenerations.listIterator();
+		double[][] dgDualInternalVariables = new double[getDegenerations().size()][(this.getAnalysisModel().getNumberOfDualInternalVariables())];
+		ListIterator<Degeneration> dgs = getDegenerations().listIterator();
 		int i = 0;
 		while (dgs.hasNext()) {
 			degeneration = dgs.next();
-			for (int j = 0; j < (analysisModel.getNumberOfDualInternalVariables()); j++) {
+			for (int j = 0; j < (this.getAnalysisModel().getNumberOfDualInternalVariables()); j++) {
 				dgDualInternalVariables[i][j] = (this.getDegenerationDualInternalVariables(degeneration)).getElement(j);
 			}
 			i++;
@@ -162,7 +162,7 @@ public abstract class ParametricElement extends Element {
 	/** {@inheritDoc} */
 	@Override
 	public void update() {
-		ListIterator<Degeneration> mps = degenerations.listIterator();
+		ListIterator<Degeneration> mps = getDegenerations().listIterator();
 		while (mps.hasNext()) {
 			Degeneration degeneration = mps.next();
 			degeneration.update();
@@ -172,7 +172,7 @@ public abstract class ParametricElement extends Element {
 	/** {@inheritDoc} */
 	@Override
 	public IVector getCartesianPointCoords(double[] point) {
-		IMatrix matrixN = this.analysisModel.getGeometricOperator(this.shape.getShapeFunction(point, this.getCartesianNodalCoordsMatrix()));
+		IMatrix matrixN = this.getAnalysisModel().getGeometricOperator(this.getShape().getShapeFunction(point, this.getCartesianNodalCoordsMatrix()));
 		IVector pointCoords = new IVector(matrixN.getNumRow());
 		pointCoords.mul(matrixN, this.getCartesianNodalCoordsVector());
 		return pointCoords;
@@ -214,7 +214,7 @@ public abstract class ParametricElement extends Element {
 	 */
 	private void initIntegrationOrder() {
 		if (integrationOrder[0] == 0) {
-			int[] defaultIO = this.shape.getDerivedIntegrationOrder();
+			int[] defaultIO = this.getShape().getDerivedIntegrationOrder();
 			for (int i = 0; i < defaultIO.length; i++) {
 				integrationOrder[i] = defaultIO[i];
 			}

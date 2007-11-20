@@ -1,28 +1,28 @@
 /*
-* INSANE - Interactive Structural Analysis Environment
-*
-* Copyright (C) 2003-2005
-* Universidade Federal de Minas Gerais
-* Escola de Engenharia
-* Departamento de Engenharia de Estruturas
-* 
-* Author's email :    insane@dees.ufmg.br
-* Author's website :  http://www.dees.ufmg.br/insane
-* 
-* This program is free software; you can redistribute it and/or
-* modify it under the terms of the GNU General Public License
-* as published by the Free Software Foundation; either version 2
-* of the License, or any later version.
-* 
-* This program is distributed in the hope that it will be useful,
-* but WITHOUT ANY WARRANTY; without even the implied warranty of
-* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-* GNU General Public License for more details.
-* 
-* You should have received a copy of the GNU General Public License
-* along with this program; if not, write to the Free Software
-* Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
-*/
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
 package br.ufmg.dees.insane.model.femModel.element;
 
 import java.util.ArrayList;
@@ -40,87 +40,85 @@ import br.ufmg.dees.insane.util.numericalIntegration.GaussPoint;
 import br.ufmg.dees.insane.util.numericalIntegration.IntegrationPoint;
 
 /**
-* A class representing a bar parametric element.
-* @author Marcelo Lucas, Roque Pitangueira
-* @since September 2004
-*/
+ * A class representing a bar parametric element.
+ * @author Marcelo Lucas, Roque Pitangueira
+ * @since September 2004
+ */
 
 public class Bar extends ParametricElement {
-	
+
 	private static final long serialVersionUID = 1L;
 
+	/** {@inheritDoc} */
 	@Override
 	public void addDegeneration(Degeneration dg) {
 		if (dg instanceof PrescribedDegeneration) {
 			try {
-				this.degenerations.add((PrescribedDegeneration)(((PrescribedDegeneration)dg).clone()));
-			}
-			catch (CloneNotSupportedException e) {
+				this.getDegenerations().add((PrescribedDegeneration) (((PrescribedDegeneration) dg).clone()));
+			} catch (CloneNotSupportedException e) {
 				e.printStackTrace();
 			}
-		}
-		else if (dg instanceof MicroplaneDegeneration)  {
-			MicroplaneDegeneration dgn = (MicroplaneDegeneration)dg;
+		} else if (dg instanceof MicroplaneDegeneration)  {
+			MicroplaneDegeneration dgn = (MicroplaneDegeneration) dg;
 			try {
-				dgn = (MicroplaneDegeneration)((MicroplaneDegeneration)dg).clone();
-				for(int i = 0; i<dg.getMaterialPoints().size(); i++){
+				dgn = (MicroplaneDegeneration) ((MicroplaneDegeneration) dg).clone();
+				for (int i = 0; i < dg.getMaterialPoints().size(); i++) {
 					try {
-						dgn.add((MaterialPoint)(dg.getMaterialPoint(i)).clone());
-					}
-					catch (CloneNotSupportedException e) {
+						dgn.add((MaterialPoint) (dg.getMaterialPoint(i)).clone());
+					} catch (CloneNotSupportedException e) {
 						e.printStackTrace();
 					}
 				}
 			} catch (CloneNotSupportedException e1) {
 				e1.printStackTrace();
 			}
-			this.degenerations.add(dgn);
-		}
-			else {
-				Degeneration dgn = new CrossSection();
-				dgn.setOriginalLabel(dg.getOriginalLabel());
+			this.getDegenerations().add(dgn);
+		} else {
+			Degeneration dgn = new CrossSection();
+			dgn.setOriginalLabel(dg.getOriginalLabel());
 
-				for(int i = 0; i<dg.getMaterialPoints().size(); i++){
-					try {
-						dgn.add((MaterialPoint)(dg.getMaterialPoint(i)).clone());
-					}
-					catch (CloneNotSupportedException e) {
-						e.printStackTrace();
-					}
+			for (int i = 0; i < dg.getMaterialPoints().size(); i++) {
+				try {
+					dgn.add((MaterialPoint) (dg.getMaterialPoint(i)).clone());
+				} catch (CloneNotSupportedException e) {
+					e.printStackTrace();
 				}
-				this.degenerations.add(dgn);
 			}
+			this.getDegenerations().add(dgn);
 		}
-    
+	}
+	
+	/** {@inheritDoc} */
 	@Override
 	public void initDegenerations()	{
 		int k = 1;
 		IntegrationPoint ip = new GaussPoint();
-		for(int i = 0; i < (this.getIntegrationOrder()[0]); i++) 
-		{
+		for (int i = 0; i < (this.getIntegrationOrder()[0]); i++) {
 			Representation representation = new Representation();
 			INaturalCoords nc = new INaturalCoords();
-			nc.setCsi1(ip.getCoord(this.getIntegrationOrder()[0]-1,i));
+			nc.setCsi1(ip.getCoord(this.getIntegrationOrder()[0] - 1, i));
 			representation.setNaturalcoords(nc);
-			representation.setWeight(ip.getWeight(this.getIntegrationOrder()[0]-1,i));
+			representation.setWeight(ip.getWeight(this.getIntegrationOrder()[0] - 1, i));
 			representation.setAnalysisModel(this.getAnalysisModel());
 			representation.setCm(this.getConstitutiveModel());
-			(this.getDegenerations().get(k-1)).setRepresentation(representation);
-            (this.getDegenerations().get(k-1)).setLabel("IP-"+k);
+			(this.getDegenerations().get(k - 1)).setRepresentation(representation);
+			(this.getDegenerations().get(k - 1)).setLabel("IP-" + k);
 			k++;
 		}
 	}
-
+	
+	/** {@inheritDoc} */
 	@Override
 	public double getElmCoefficient() {
-	    return 1.0;
+		return 1.0;
 	}
-
+	
+	/** {@inheritDoc} */
 	@Override
 	public IVector extrapolatesToNodes(ArrayList<INaturalCoords> natCoords, ArrayList<Double> value) {
-		IMatrix nodeNatCoords = this.shape.getNaturalNodalCoords();
+		IMatrix nodeNatCoords = this.getShape().getNaturalNodalCoords();
 		IVector values = new IVector(nodeNatCoords.getNumCol());
 		return values;
 	}
-	
+
 }

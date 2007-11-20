@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -64,6 +64,7 @@ public class LineEquivalentNodalValueTest extends TestCase {
 
 	private EquivalentNodalValue eqNodalvalue;
 
+	/** {@inheritDoc} */
 	@Override
 	protected void setUp() throws Exception {
 		element = new Quadrilateral();
@@ -71,21 +72,21 @@ public class LineEquivalentNodalValueTest extends TestCase {
 		am = new PlaneStress();
 		dl = am.getDOFLabels(4);
 
-		n1 = new Node(new IPoint3d(0,0));
+		n1 = new Node(new IPoint3d(0, 0));
 		n1.setLabel("1");
-		n1.setNodeValues(Node.DOF_LABELS,dl.get(0));
+		n1.setNodeValues(Node.DOF_LABELS, dl.get(0));
 
-		n2 = new Node(new IPoint3d(2,0));
+		n2 = new Node(new IPoint3d(2, 0));
 		n2.setLabel("2");
-		n2.setNodeValues(Node.DOF_LABELS,dl.get(1));
+		n2.setNodeValues(Node.DOF_LABELS, dl.get(1));
 
-		n3 = new Node(new IPoint3d(2,2));
+		n3 = new Node(new IPoint3d(2, 2));
 		n3.setLabel("3");
-		n3.setNodeValues(Node.DOF_LABELS,dl.get(2));
+		n3.setNodeValues(Node.DOF_LABELS, dl.get(2));
 
-		n4 = new Node(new IPoint3d(0,2));
+		n4 = new Node(new IPoint3d(0, 2));
 		n4.setLabel("4");
-		n4.setNodeValues(Node.DOF_LABELS,dl.get(3));
+		n4.setNodeValues(Node.DOF_LABELS, dl.get(3));
 
 		shp = new Q4();
 
@@ -112,11 +113,11 @@ public class LineEquivalentNodalValueTest extends TestCase {
 		l2.addDoublePointValue(1, 0.0);
 
 		pl1 = new PointLoad();
-		pl1.setCoord(2.0,0.0,0.0);
+		pl1.setCoord(2.0, 0.0, 0.0);
 		pl1.setLoad(l1);
 
 		pl2 = new PointLoad();
-		pl2.setCoord(2.0,2.0, 0.0);
+		pl2.setCoord(2.0, 2.0, 0.0);
 		pl2.setLoad(l2);
 
 		load = new ElementLoad();
@@ -127,6 +128,9 @@ public class LineEquivalentNodalValueTest extends TestCase {
 		eqNodalvalue = new LineEquivalentNodalValue(element, load);
 	}
 
+	/**
+	 * testGetEquivalentNodalValues.
+	 */
 	public void testGetEquivalentNodalValues() {
 		IVector feq = new IVector(8);
 		feq.zero();
@@ -141,7 +145,7 @@ public class LineEquivalentNodalValueTest extends TestCase {
 
 		IVector feqcalc = eqNodalvalue.getEquivalentNodalValues();
 		for (int i = 0; i < 8; i++) {
-			assertEquals("error",feq.getElement(i),feqcalc.getElement(i),0.00000001);
+			assertEquals("error", feq.getElement(i), feqcalc.getElement(i), 0.00000001);
 		}
 	}
 }

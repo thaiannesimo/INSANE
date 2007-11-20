@@ -58,7 +58,7 @@ public class ThinPlateElement extends Element {
 	/** {@inheritDoc} */
 	@Override
 	public void update() {
-		ListIterator<Degeneration> mps = degenerations.listIterator();
+		ListIterator<Degeneration> mps = getDegenerations().listIterator();
 		while (mps.hasNext()) {
 			Degeneration degeneration = mps.next();
 			degeneration.update();
@@ -75,7 +75,7 @@ public class ThinPlateElement extends Element {
 	@Override
 	public void init() {
 		//creating correct number of degenerations
-		int[] integrationOrder = this.shape.getDerivedIntegrationOrder();
+		int[] integrationOrder = this.getShape().getDerivedIntegrationOrder();
 		int dgNumber = 1;
 		for (int i = 0; i < integrationOrder.length; i++) {
 			dgNumber = dgNumber * integrationOrder[i];
@@ -91,7 +91,7 @@ public class ThinPlateElement extends Element {
 	@Override
 	public void addDegeneration(Degeneration dg) {
 		try {
-			this.degenerations.add((PrescribedDegeneration) (((PrescribedDegeneration) dg).clone()));
+			this.getDegenerations().add((PrescribedDegeneration) (((PrescribedDegeneration) dg).clone()));
 		} catch (CloneNotSupportedException e) {
 			e.printStackTrace();
 		}
@@ -102,7 +102,7 @@ public class ThinPlateElement extends Element {
 	public void initDegenerations() {
 		int k = 1;
 		IntegrationPoint ip = new GaussPoint();
-		int cont = (int) Math.sqrt(this.degenerations.size());
+		int cont = (int) Math.sqrt(this.getDegenerations().size());
 		for (int i = 0; i < cont; i++) {
 			for (int j = 0; j < cont; j++) {
 				Representation representation = new Representation();
@@ -155,7 +155,7 @@ public class ThinPlateElement extends Element {
 	/** {@inheritDoc} */
 	@Override
 	public IVector getCartesianPointCoords(double[] point) {
-		IMatrix matrixN = this.analysisModel.getGeometricOperator(this.shape.getShapeFunction(point, this.getCartesianNodalCoordsMatrix()));
+		IMatrix matrixN = this.getAnalysisModel().getGeometricOperator(this.getShape().getShapeFunction(point, this.getCartesianNodalCoordsMatrix()));
 		IVector pointCoords = new IVector(matrixN.getNumRow());
 		pointCoords.mul(matrixN, this.getCartesianNodalCoordsVector());
 		return pointCoords;
@@ -165,7 +165,7 @@ public class ThinPlateElement extends Element {
 	@Override
 	public IVector extrapolatesToNodes(ArrayList<INaturalCoords> natCoords, ArrayList<Double> value) {
 		LagrangeanExtrapolation2D extra = new LagrangeanExtrapolation2D(natCoords, value);
-		IMatrix nodeNatCoords = this.shape.getNaturalNodalCoords();
+		IMatrix nodeNatCoords = this.getShape().getNaturalNodalCoords();
 		IVector values = new IVector(nodeNatCoords.getNumCol());
 		for (int i = 0; i < nodeNatCoords.getNumCol(); i++) {
 			IPoint3d p = new IPoint3d(nodeNatCoords.getElement(0, i), nodeNatCoords.getElement(1, i));

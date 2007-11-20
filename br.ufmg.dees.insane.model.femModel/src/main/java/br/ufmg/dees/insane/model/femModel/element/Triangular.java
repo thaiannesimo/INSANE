@@ -55,7 +55,7 @@ public class Triangular extends ParametricElement {
 	public void addDegeneration(Degeneration dg) {
 		if (dg instanceof PrescribedDegeneration) {
 			try {
-				this.degenerations.add((PrescribedDegeneration) (((PrescribedDegeneration) dg).clone()));
+				this.getDegenerations().add((PrescribedDegeneration) (((PrescribedDegeneration) dg).clone()));
 			} catch (CloneNotSupportedException e) {
 				e.printStackTrace();
 			}
@@ -73,7 +73,7 @@ public class Triangular extends ParametricElement {
 			} catch (CloneNotSupportedException e1) {
 				e1.printStackTrace();
 			}
-			this.degenerations.add(dgn);
+			this.getDegenerations().add(dgn);
 		} else {
 				Degeneration dgn = new Thickness();
 				dgn.setOriginalLabel(dg.getOriginalLabel());
@@ -85,7 +85,7 @@ public class Triangular extends ParametricElement {
 						e.printStackTrace();
 					}
 				}
-				this.degenerations.add(dgn);
+				this.getDegenerations().add(dgn);
 			}
 		}
 
@@ -119,7 +119,7 @@ public class Triangular extends ParametricElement {
 	@Override
 	public IVector extrapolatesToNodes(ArrayList<INaturalCoords> natCoords, ArrayList<Double> value) {
 		TriangularLagrangeanExtrapolation2D extra = new TriangularLagrangeanExtrapolation2D(natCoords, value);
-		IMatrix nodeNatCoords = this.shape.getNaturalNodalCoords();
+		IMatrix nodeNatCoords = this.getShape().getNaturalNodalCoords();
 		IVector values = new IVector(nodeNatCoords.getNumCol());
 		for (int i = 0; i < nodeNatCoords.getNumCol(); i++) {
 			IPoint3d p = new IPoint3d(nodeNatCoords.getElement(0, i), nodeNatCoords.getElement(1, i));

@@ -52,7 +52,7 @@ public class Tetrahedral extends ParametricElement {
 	public void addDegeneration(Degeneration dg) {
 		if (dg instanceof PrescribedDegeneration) {
 			try {
-				this.degenerations.add((PrescribedDegeneration) (((PrescribedDegeneration) dg).clone()));
+				this.getDegenerations().add((PrescribedDegeneration) (((PrescribedDegeneration) dg).clone()));
 			} catch (CloneNotSupportedException e) {
 				e.printStackTrace();
 			}
@@ -70,7 +70,7 @@ public class Tetrahedral extends ParametricElement {
 			} catch (CloneNotSupportedException e1) {
 				e1.printStackTrace();
 			}
-			this.degenerations.add(dgn);
+			this.getDegenerations().add(dgn);
 		} else {
 			Degeneration dgn = new Solid();
 			dgn.setOriginalLabel(dg.getOriginalLabel());
@@ -82,7 +82,7 @@ public class Tetrahedral extends ParametricElement {
 					e.printStackTrace();
 				}
 			}
-			this.degenerations.add(dgn);
+			this.getDegenerations().add(dgn);
 		}
 	}
 

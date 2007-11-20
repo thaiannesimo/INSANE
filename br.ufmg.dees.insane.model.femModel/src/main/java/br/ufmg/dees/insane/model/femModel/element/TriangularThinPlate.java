@@ -52,7 +52,7 @@ public class TriangularThinPlate extends ThinPlateElement {
 	public void initDegenerations()	{
 		int k = 1;
 		IntegrationPoint ip = new AreaGaussPoint();
-		int cont = this.degenerations.size();
+		int cont = this.getDegenerations().size();
 		for (int i = 0; i < cont; i++) {
 			Representation representation = new Representation();
 			INaturalCoords nc = new INaturalCoords();
@@ -72,7 +72,7 @@ public class TriangularThinPlate extends ThinPlateElement {
 	@Override
 	public IVector getCartesianPointCoords(double[] point) {
 		Shape shp = new T3();
-		IMatrix matrixN = this.analysisModel.getGeometricOperator(shp.getShapeFunction(point, this.getCartesianNodalCoordsMatrix()));
+		IMatrix matrixN = this.getAnalysisModel().getGeometricOperator(shp.getShapeFunction(point, this.getCartesianNodalCoordsMatrix()));
 		IVector pointCoords = new IVector(matrixN.getNumRow());
 		pointCoords.mul(matrixN, this.getCartesianNodalCoordsVector());
 		return pointCoords;
@@ -82,7 +82,7 @@ public class TriangularThinPlate extends ThinPlateElement {
 	@Override
 	public IVector extrapolatesToNodes(ArrayList<INaturalCoords> natCoords, ArrayList<Double> value) {
 		TriangularLagrangeanExtrapolation2D extra = new TriangularLagrangeanExtrapolation2D(natCoords, value);
-		IMatrix nodeNatCoords = this.shape.getNaturalNodalCoords();
+		IMatrix nodeNatCoords = this.getShape().getNaturalNodalCoords();
 		IVector values = new IVector(nodeNatCoords.getNumCol());
 		for (int i = 0; i < nodeNatCoords.getNumCol(); i++) {
 			IPoint3d p = new IPoint3d(nodeNatCoords.getElement(0, i), nodeNatCoords.getElement(1, i));
