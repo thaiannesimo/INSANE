@@ -23,7 +23,6 @@
 	<module>br.ufmg.dees.insane.model.geo</module>
 	<module>br.ufmg.dees.insane.model.postp</module>
 	<module>br.ufmg.dees.insane.model.prep</module>
-	<module>br.ufmg.dees.insane.model.xfemModel</module>
 	<module>br.ufmg.dees.insane.parser</module>
 	<module>br.ufmg.dees.insane.persistence</module>
 	<module>br.ufmg.dees.insane.solution</module>
