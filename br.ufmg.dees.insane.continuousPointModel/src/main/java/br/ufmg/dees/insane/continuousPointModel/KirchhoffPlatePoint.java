@@ -32,7 +32,7 @@ import br.ufmg.dees.insane.util.IVector;
 
 /** 
  * A class representing analysis model referring to the
- * elements of Kirchhoff Plate
+ * elements of Kirchhoff Plate.
  * @author Samir Silva
  * @since 19/09/2006, last modified October 2007
  */
@@ -43,112 +43,125 @@ public class KirchhoffPlatePoint implements ContinuousPointModel, Serializable  
 	/**
 	 * Constructs a KirchhoffPlate AnalysisModel.
 	 */
-	public KirchhoffPlatePoint(){
+	public KirchhoffPlatePoint() {
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c){
-		IMatrix l = new IMatrix(3,3);
+	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
+		IMatrix l = new IMatrix(3, 3);
 		l.setZero();
-		l.setElement(0,0,c.getElement(2,0));
-		l.setElement(1,1,c.getElement(2,0));
-		l.setElement(2,2,c.getElement(2,0));
+		l.setElement(0, 0, c.getElement(2, 0));
+		l.setElement(1, 1, c.getElement(2, 0));
+		l.setElement(2, 2, c.getElement(2, 0));
 		return l;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix modifyInternalVariableOperator(IMatrix e, IMatrix p) {
 		return e;
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public IMatrix getDualInternalVariableOperator(IMatrix e){
-		IMatrix d = new IMatrix(3,3);
+	public IMatrix getDualInternalVariableOperator(IMatrix e) {
+		IMatrix d = new IMatrix(3, 3);
 		d.setZero();
-		double Ex = e.getElement(0,0);
-		double Ey = e.getElement(1,1);
-		double vxy = e.getElement(0,1);
-		double vyx = e.getElement(1,0);
-		double Gxy = e.getElement(3,3);
-		double k = (1/(1-(vxy*vyx)));
+		double ex = e.getElement(0, 0);
+		double ey = e.getElement(1, 1);
+		double vxy = e.getElement(0, 1);
+		double vyx = e.getElement(1, 0);
+		double gxy = e.getElement(3, 3);
+		double k = (1 / (1 - (vxy * vyx)));
 
-		d.setElement(0,0,(k*Ex));
-		d.setElement(0,1,(k*vxy*Ex));
-		d.setElement(1,0,(k*vyx*Ex));
-		d.setElement(1,1,(k*Ey));
-		d.setElement(2,2,(k*(1-(vyx*vxy))*Gxy));
-		return(d); 
+		d.setElement(0, 0, (k * ex));
+		d.setElement(0, 1, (k * vxy * ex));
+		d.setElement(1, 0, (k * vyx * ex));
+		d.setElement(1, 1, (k * ey));
+		d.setElement(2, 2, (k * (1 - (vyx * vxy)) * gxy));
+		return (d);
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public int getNumberOfInternalVariables(){
+	public int getNumberOfInternalVariables() {
 		return 3; 
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public int getNumberOfDualInternalVariables(){
+	public int getNumberOfDualInternalVariables() {
 		return 3; 
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public IMatrix getInternalVariablesTensor(IVector a, IMatrix b){
+	public IMatrix getInternalVariablesTensor(IVector a, IMatrix b) {
 		return toTensor(a);	
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public String[] getInternalVariablesLabels(){
+	public String[] getInternalVariablesLabels() {
 		//EPSILONxx, EPSILONyy, GAMAxy
-		String[] Dlabels = {"\u03b5xx", "\u03b5yy", "\u03b3xy"};
-		return Dlabels;
+		String[] dLabels = {"\u03b5xx", "\u03b5yy", "\u03b3xy"};
+		return dLabels;
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public String[] getDualInternalVariablesLabels(){
+	public String[] getDualInternalVariablesLabels() {
 		//SIGMAxx, SIGMAyy, TAUxy
-		String[] Dlabels = {"\u03c3xx", "\u03c3yy", "\u03c4xy"};
-		return Dlabels;
+		String[] dLabels = {"\u03c3xx", "\u03c3yy", "\u03c4xy"};
+		return dLabels;
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public IVector expandVector(IVector a){
-		IVector Vector = new IVector(6);
-		Vector.setElement(0,a.getElement(0));
-		Vector.setElement(1,a.getElement(1));
-		Vector.setElement(2,a.getElement(2));
-		return Vector;
+	public IVector expandVector(IVector a) {
+		IVector vector = new IVector(6);
+		vector.setElement(0, a.getElement(0));
+		vector.setElement(1, a.getElement(1));
+		vector.setElement(2, a.getElement(2));
+		return vector;
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public IMatrix toTensor(IVector a){
-		IMatrix Tensor = new IMatrix(3,3);
-		Tensor.setZero();
-		Tensor.setElement(0,0,a.getElement(0));
-		Tensor.setElement(0,1,a.getElement(2));
-		Tensor.setElement(1,0,a.getElement(2));
-		Tensor.setElement(1,1,a.getElement(1));
-		return Tensor;
+	public IMatrix toTensor(IVector a) {
+		IMatrix tensor = new IMatrix(3, 3);
+		tensor.setZero();
+		tensor.setElement(0, 0, a.getElement(0));
+		tensor.setElement(0, 1, a.getElement(2));
+		tensor.setElement(1, 0, a.getElement(2));
+		tensor.setElement(1, 1, a.getElement(1));
+		return tensor;
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public IVector reducedVector(IVector a){
-		IVector Vector = new IVector(3);
-		Vector.setElement(0,a.getElement(0));
-		Vector.setElement(1,a.getElement(1));
-		Vector.setElement(2,a.getElement(2));
-		return Vector;
+	public IVector reducedVector(IVector a) {
+		IVector vector = new IVector(3);
+		vector.setElement(0, a.getElement(0));
+		vector.setElement(1, a.getElement(1));
+		vector.setElement(2, a.getElement(2));
+		return vector;
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public IVector toVector(IMatrix a){
-		IVector Vector = new IVector(3);
-		Vector.setElement(0,a.getElement(0,0));
-		Vector.setElement(1,a.getElement(1,1));
-		Vector.setElement(2,a.getElement(0,1));
-		return Vector;
+	public IVector toVector(IMatrix a) {
+		IVector vector = new IVector(3);
+		vector.setElement(0, a.getElement(0, 0));
+		vector.setElement(1, a.getElement(1, 1));
+		vector.setElement(2, a.getElement(0, 1));
+		return vector;
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public String getLabel(){
+	public String getLabel() {
 		return "KirchhoffPlatePoint";
 	}
 

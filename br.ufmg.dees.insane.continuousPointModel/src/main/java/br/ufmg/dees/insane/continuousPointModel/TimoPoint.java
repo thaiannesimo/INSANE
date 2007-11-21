@@ -31,7 +31,7 @@ import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
 
 /** 
- * A class representing TimoPoint
+ * A class representing TimoPoint.
  * @author Marcos Fonseca
  * @since 31/05/2005, last modified October 2007
  */
@@ -42,119 +42,132 @@ public class TimoPoint implements ContinuousPointModel, Serializable  {
 	/**
 	 * Constructs a Timo Point Analysis Model.
 	 */
-	public TimoPoint(){
+	public TimoPoint() {
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
-		IMatrix l = new IMatrix(3,6);
+		IMatrix l = new IMatrix(3, 6);
 		l.setZero();
-		l.setElement(0,0,1);
-		l.setElement(1,1,1);
-		l.setElement(2,2,1);
-		l.setElement(0,4,c.getElement(2,0));
-		l.setElement(0,5,-c.getElement(1,0));
-		l.setElement(1,3,-c.getElement(2,0));
-		l.setElement(2,3,c.getElement(1,0));
+		l.setElement(0, 0, 1);
+		l.setElement(1, 1, 1);
+		l.setElement(2, 2, 1);
+		l.setElement(0, 4, c.getElement(2, 0));
+		l.setElement(0, 5, -c.getElement(1, 0));
+		l.setElement(1, 3, -c.getElement(2, 0));
+		l.setElement(2, 3, c.getElement(1, 0));
 		return l;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix modifyInternalVariableOperator(IMatrix e, IMatrix m) {
-		double shearFactor = m.getElement(3,4);
-		e.setElement(1,1,shearFactor*e.getElement(1,1));
-		e.setElement(2,2,shearFactor*e.getElement(2,2));
+		double shearFactor = m.getElement(3, 4);
+		e.setElement(1, 1, shearFactor * e.getElement(1, 1));
+		e.setElement(2, 2, shearFactor * e.getElement(2, 2));
 		return e;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix getDualInternalVariableOperator(IMatrix e) {
-		IMatrix D = new IMatrix (3,3);
-		D.setZero();
-		D.setElement(0,0,e.getElement(0,0));
-		D.setElement(1,1,e.getElement(3,3));
-		D.setElement(2,2,e.getElement(4,4));
-		return D;
+		IMatrix d = new IMatrix(3, 3);
+		d.setZero();
+		d.setElement(0, 0, e.getElement(0, 0));
+		d.setElement(1, 1, e.getElement(3, 3));
+		d.setElement(2, 2, e.getElement(4, 4));
+		return d;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public int getNumberOfInternalVariables() {
 		return 3;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public int getNumberOfDualInternalVariables() {
 		return 3;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix getInternalVariablesTensor(IVector a, IMatrix b) {
-		IMatrix epsilonTensor = new IMatrix(3,3);
+		IMatrix epsilonTensor = new IMatrix(3, 3);
 		epsilonTensor.setZero();
-		epsilonTensor.setElement(0,0,a.getElement(0));
-		epsilonTensor.setElement(0,1,a.getElement(1));
-		epsilonTensor.setElement(0,2,a.getElement(2));
-		epsilonTensor.setElement(1,0,a.getElement(1));
-		epsilonTensor.setElement(2,0,a.getElement(2));
+		epsilonTensor.setElement(0, 0, a.getElement(0));
+		epsilonTensor.setElement(0, 1, a.getElement(1));
+		epsilonTensor.setElement(0, 2, a.getElement(2));
+		epsilonTensor.setElement(1, 0, a.getElement(1));
+		epsilonTensor.setElement(2, 0, a.getElement(2));
 		return epsilonTensor; 
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public String[] getInternalVariablesLabels() {
 		//EPSILONxx, GAMAxy, GAMAxz
-		String[] Dlabels = {"\uu03b5xx", "\u03b3xy", "\u03b3xz"};
-		return Dlabels;
+		String[] dLabels = {"\uu03b5xx", "\u03b3xy", "\u03b3xz"};
+		return dLabels;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public String[] getDualInternalVariablesLabels() {
 		//SIGMAxx, TAUxy, TAUxz
-		String[] Tlabels =  {"\u03c3xx", "\u03c4xy", "\u03c4xz"};
-		return Tlabels;
+		String[] tLabels =  {"\u03c3xx", "\u03c4xy", "\u03c4xz"};
+		return tLabels;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IVector expandVector(IVector a) {
-		IVector Vector = new IVector(6);
-		Vector.zero();
-		Vector.setElement(0,a.getElement(0));
-		Vector.setElement(3,a.getElement(1));
-		Vector.setElement(4,a.getElement(2));
-		return Vector;
+		IVector vector = new IVector(6);
+		vector.zero();
+		vector.setElement(0, a.getElement(0));
+		vector.setElement(3, a.getElement(1));
+		vector.setElement(4, a.getElement(2));
+		return vector;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix toTensor(IVector a) {
-		IMatrix Tensor = new IMatrix(3,3);
-		Tensor.setZero();
-		Tensor.setElement(0,0,a.getElement(0));
-		Tensor.setElement(0,1,a.getElement(1));
-		Tensor.setElement(0,2,a.getElement(2));
-		Tensor.setElement(1,0,a.getElement(1));
-		Tensor.setElement(2,0,a.getElement(2));
-		return Tensor;
+		IMatrix tensor = new IMatrix(3, 3);
+		tensor.setZero();
+		tensor.setElement(0, 0, a.getElement(0));
+		tensor.setElement(0, 1, a.getElement(1));
+		tensor.setElement(0, 2, a.getElement(2));
+		tensor.setElement(1, 0, a.getElement(1));
+		tensor.setElement(2, 0, a.getElement(2));
+		return tensor;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IVector reducedVector(IVector a) {
-		IVector Vector = new IVector(3);
-		Vector.zero();
-		Vector.setElement(0,a.getElement(0));
-		Vector.setElement(1,a.getElement(3));
-		Vector.setElement(2,a.getElement(4));
-		return Vector;
+		IVector vector = new IVector(3);
+		vector.zero();
+		vector.setElement(0, a.getElement(0));
+		vector.setElement(1, a.getElement(3));
+		vector.setElement(2, a.getElement(4));
+		return vector;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IVector toVector(IMatrix a) {
-		IVector Vector = new IVector(3);
-		Vector.zero();
-		Vector.setElement(0,a.getElement(0,0));
-		Vector.setElement(1,a.getElement(0,1));
-		Vector.setElement(2,a.getElement(0,2));
-		return Vector;
+		IVector vector = new IVector(3);
+		vector.zero();
+		vector.setElement(0, a.getElement(0, 0));
+		vector.setElement(1, a.getElement(0, 1));
+		vector.setElement(2, a.getElement(0, 2));
+		return vector;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public String getLabel() {
 		return "TimoshenkoPoint";

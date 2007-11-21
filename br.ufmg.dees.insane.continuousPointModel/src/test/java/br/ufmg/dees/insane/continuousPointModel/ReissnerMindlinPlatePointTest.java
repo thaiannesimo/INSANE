@@ -42,110 +42,185 @@ public class ReissnerMindlinPlatePointTest extends TestCase {
 
 	private final IVector iV = new IVector(5);
 	private final IVector a = new IVector(6);
-	private IMatrix A;
+	private IMatrix a1;
 
+	/** {@inheritDoc} */
 	@Override
 	protected void setUp() throws Exception {
 		rMPP = new ReissnerMindlinPlatePoint();
 
-		e = new IMatrix(6,6);
+		e = new IMatrix(6, 6);
 		e.setZero();
-		e.setElement(0,0,1);  e.setElement(0,1,0.25);  e.setElement(1,0,0.25);  e.setElement(1,1,1);
-		e.setElement(2,2,1);   e.setElement(3,3,0.4); e.setElement(4,4,0.4); e.setElement(5,5,0.4);  
+		e.setElement(0, 0, 1);
+		e.setElement(0, 1, 0.25);
+		e.setElement(1, 0, 0.25);
+		e.setElement(1, 1, 1);
+		e.setElement(2, 2, 1);
+		e.setElement(3, 3, 0.4);
+		e.setElement(4, 4, 0.4);
+		e.setElement(5, 5, 0.4);
 
-		c = new IMatrix(3,1);
+		c = new IMatrix(3, 1);
 		c.setZero();
-		c.setElement(0,0,0);      c.setElement(1,0,0);     c.setElement(2,0,0.1);
+		c.setElement(0, 0, 0);
+		c.setElement(1, 0, 0);
+		c.setElement(2, 0, 0.1);
 
-		iV.setElement(0,1);  iV.setElement(1,2);  iV.setElement(2,3);  iV.setElement(3,4);  iV.setElement(4,5);
+		iV.setElement(0, 1);
+		iV.setElement(1, 2);
+		iV.setElement(2, 3);
+		iV.setElement(3, 4);
+		iV.setElement(4, 5);
 
-		a.setElement(0,1);  a.setElement(1,2);  a.setElement(2,3);  
-		a.setElement(3,4);  a.setElement(4,5);  a.setElement(5,0);
+		a.setElement(0, 1);
+		a.setElement(1, 2);
+		a.setElement(2, 3);
+		a.setElement(3, 4);
+		a.setElement(4, 5);
+		a.setElement(5, 0);
 
-		A  = new IMatrix(3,3);
-		A.setZero();
-		A.setElement(0,0,1);  A.setElement(0,1,3);  A.setElement(0,2,4);
-		A.setElement(1,0,3);  A.setElement(1,1,2);  A.setElement(1,2,5);
-		A.setElement(2,0,4);  A.setElement(2,1,5);  
+		a1 = new IMatrix(3, 3);
+		a1.setZero();
+		a1.setElement(0, 0, 1);
+		a1.setElement(0, 1, 3);
+		a1.setElement(0, 2, 4);
+		a1.setElement(1, 0, 3);
+		a1.setElement(1, 1, 2);
+		a1.setElement(1, 2, 5);
+		a1.setElement(2, 0, 4);
+		a1.setElement(2, 1, 5);  
 
 	}
 
-	public void testGetInternalVariableOperator(){
-		IMatrix l = new IMatrix(5,5);
+	/**
+	 * testGetInternalVariableOperator.
+	 */
+	public void testGetInternalVariableOperator() {
+		IMatrix l = new IMatrix(5, 5);
 		l.setZero();
-		l.setElement(0,0,0.1);
-		l.setElement(1,1,0.1);
-		l.setElement(2,2,0.1);
-		l.setElement(3,3,1);
-		l.setElement(4,4,1);
+		l.setElement(0, 0, 0.1);
+		l.setElement(1, 1, 0.1);
+		l.setElement(2, 2, 0.1);
+		l.setElement(3, 3, 1);
+		l.setElement(4, 4, 1);
 
-		assertEquals(l, rMPP.getInternalVariableOperator(null,null,null,c)); 
+		assertEquals(l, rMPP.getInternalVariableOperator(null, null, null, c));
 	}
 
-	public void testGetDualInternalVariableOperator(){
-		IMatrix D = new IMatrix(5,5);
-		D.setZero();
+	/**
+	 * testGetDualInternalVariableOperator.
+	 */
+	public void testGetDualInternalVariableOperator() {
+		IMatrix d = new IMatrix(5, 5);
+		d.setZero();
 
-		double E = 1;  double v = 0.25;  double G = 0.4;  double cte = 1/(1-v*v);
+		double elast = 1;
+		double v = 0.25;
+		double g = 0.4;
+		double cte = 1 / (1 - v * v);
 
-		D.setElement(0,0,(E*cte));    D.setElement(0,1,(E*v*cte));
-		D.setElement(1,0,(E*v*cte));  D.setElement(1,1,(E*cte));
-		D.setElement(2,2,G);
-		D.setElement(3,3,(5*G/6));
-		D.setElement(4,4,(5*G/6));
+		d.setElement(0, 0, (elast * cte));
+		d.setElement(0, 1, (elast * v * cte));
+		d.setElement(1, 0, (elast * v * cte));
+		d.setElement(1, 1, (elast * cte));
+		d.setElement(2, 2, g);
+		d.setElement(3, 3, (5 * g / 6));
+		d.setElement(4, 4, (5 * g / 6));
 
-		assertEquals(D, rMPP.getDualInternalVariableOperator(e)); 
+		assertEquals(d, rMPP.getDualInternalVariableOperator(e)); 
 	}
 
+	/**
+	 * testGetNumberOfInternalVariables.
+	 */
 	public void testGetNumberOfInternalVariables() {
-		assertEquals("error", 5, rMPP.getNumberOfInternalVariables(),0);
+		assertEquals("error", 5, rMPP.getNumberOfInternalVariables(), 0);
 	}
 
+	/**
+	 * testGetNumberOfDualInternalVariables.
+	 */
 	public void testGetNumberOfDualInternalVariables() {
-		assertEquals("error", 5, rMPP.getNumberOfDualInternalVariables(),0);
+		assertEquals("error", 5, rMPP.getNumberOfDualInternalVariables(), 0);
 	}
 
-	public void testGetInternalVariablesTensor(){
+	/**
+	 * testGetInternalVariablesTensor.
+	 */
+	public void testGetInternalVariablesTensor() {
 		IVector v = new IVector(6);
 
-		v.setElement(0,1);  v.setElement(1,2);  v.setElement(2,3);  v.setElement(3,4);  v.setElement(4,5);
+		v.setElement(0, 1);
+		v.setElement(1, 2);
+		v.setElement(2, 3);
+		v.setElement(3, 4);
+		v.setElement(4, 5);
 
 		assertEquals(v, rMPP.getInternalVariablesTensor(iV, null));
 	}
 
-	public void testExpandVector(){
+	/**
+	 * testExpandVector.
+	 */
+	public void testExpandVector() {
 		IVector v = new IVector(6);
 
-		v.setElement(0,1);  v.setElement(1,2);  v.setElement(2,3);  v.setElement(3,4);  v.setElement(4,5);
+		v.setElement(0, 1);
+		v.setElement(1, 2);
+		v.setElement(2, 3);
+		v.setElement(3, 4);
+		v.setElement(4, 5);
 
 		assertEquals(v, rMPP.expandVector(iV));
 	}
 
-	public void testExpandTensor(){
-		IMatrix m = new IMatrix(3,3);
+	/**
+	 * testExpandTensor.
+	 */
+	public void testExpandTensor() {
+		IMatrix m = new IMatrix(3, 3);
 		m.setZero();
 
-		m.setElement(0,0,1);  m.setElement(0,1,3);  m.setElement(0,2,4);
-		m.setElement(1,0,3);  m.setElement(1,1,2);  m.setElement(1,2,5);
-		m.setElement(2,0,4);  m.setElement(2,1,5);
+		m.setElement(0, 0, 1);
+		m.setElement(0, 1, 3);
+		m.setElement(0, 2, 4);
+		m.setElement(1, 0, 3);
+		m.setElement(1, 1, 2);
+		m.setElement(1, 2, 5);
+		m.setElement(2, 0, 4);
+		m.setElement(2, 1, 5);
 
 		assertEquals(m, rMPP.toTensor(iV));
 	}
 
-	public void testReduceVector(){
+	/**
+	 * testReduceVector.
+	 */
+	public void testReduceVector() {
 		IVector v = new IVector(5);
 
-		v.setElement(0,1);  v.setElement(1,2);  v.setElement(2,3);  v.setElement(3,4);  v.setElement(4,5);
+		v.setElement(0, 1);
+		v.setElement(1, 2);
+		v.setElement(2, 3);
+		v.setElement(3, 4);
+		v.setElement(4, 5);
 
 		assertEquals(v, rMPP.reducedVector(a));
 	}
 
-	public void testReduceTensor(){
+	/**
+	 * testReduceTensor.
+	 */
+	public void testReduceTensor() {
 		IVector v = new IVector(5);
 
-		v.setElement(0,1);  v.setElement(1,2);  v.setElement(2,3);  v.setElement(3,4);  v.setElement(4,5);
+		v.setElement(0, 1);
+		v.setElement(1, 2);
+		v.setElement(2, 3);
+		v.setElement(3, 4);
+		v.setElement(4, 5);
 
-		assertEquals(v, rMPP.toVector(A));
+		assertEquals(v, rMPP.toVector(a1));
 	}
 	
 }

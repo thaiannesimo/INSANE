@@ -39,124 +39,137 @@ public class ReissnerMindlinPlatePoint implements ContinuousPointModel, Serializ
 
 	private static final long serialVersionUID = 1L;
 
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
-		IMatrix l = new IMatrix(5,5);
+		IMatrix l = new IMatrix(5, 5);
 		l.setZero();
-		l.setElement(0,0,c.getElement(2,0));
-		l.setElement(1,1,c.getElement(2,0));
-		l.setElement(2,2,c.getElement(2,0));
-		l.setElement(3,3,1);
-		l.setElement(4,4,1);
+		l.setElement(0, 0, c.getElement(2, 0));
+		l.setElement(1, 1, c.getElement(2, 0));
+		l.setElement(2, 2, c.getElement(2, 0));
+		l.setElement(3, 3, 1);
+		l.setElement(4, 4, 1);
 		return l;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix modifyInternalVariableOperator(IMatrix e, IMatrix m) {
 		return e;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix getDualInternalVariableOperator(IMatrix e) {
-		IMatrix d = new IMatrix(5,5);
+		IMatrix d = new IMatrix(5, 5);
 		d.setZero();
-		double Ex = e.getElement(0,0);
-		double Ey = e.getElement(1,1);
-		double vxy = e.getElement(0,1);
-		double vyx = e.getElement(1,0);
-		double Gxy = e.getElement(3,3);
-		double Gxz = e.getElement(4,4);
-		double Gyz = e.getElement(5,5);
-		double k = (1/(1-(vxy*vyx)));
+		double ex = e.getElement(0, 0);
+		double ey = e.getElement(1, 1);
+		double vxy = e.getElement(0, 1);
+		double vyx = e.getElement(1, 0);
+		double gxy = e.getElement(3, 3);
+		double gxz = e.getElement(4, 4);
+		double gyz = e.getElement(5, 5);
+		double k = (1 / (1 - (vxy * vyx)));
 
-		d.setElement(0,0,(k*Ex));
-		d.setElement(0,1,(k*vxy*Ex));
-		d.setElement(1,0,(k*vyx*Ex));
-		d.setElement(1,1,(k*Ey));
-		d.setElement(2,2,(k*(1-(vyx*vxy))*Gxy));
+		d.setElement(0, 0, (k * ex));
+		d.setElement(0, 1, (k * vxy * ex));
+		d.setElement(1, 0, (k * vyx * ex));
+		d.setElement(1, 1, (k * ey));
+		d.setElement(2, 2, (k * (1 - (vyx * vxy)) * gxy));
 
-		d.setElement(3,3,(5*Gxz/6));
-		d.setElement(4,4,(5*Gyz/6));
-		return(d); 
+		d.setElement(3, 3, (5 * gxz / 6));
+		d.setElement(4, 4, (5 * gyz / 6));
+		return (d);
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public int getNumberOfInternalVariables(){
+	public int getNumberOfInternalVariables() {
 		return 5; 
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public int getNumberOfDualInternalVariables(){
+	public int getNumberOfDualInternalVariables() {
 		return 5; 
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public IMatrix getInternalVariablesTensor(IVector a, IMatrix b){
+	public IMatrix getInternalVariablesTensor(IVector a, IMatrix b) {
 		return toTensor(a);	
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public String[] getInternalVariablesLabels() {
 		//EPSILONxx, EPSILONyy, EPSILONxy, GAMAxz, GAMAyz
-		String[] Dlabels = {"\u03b5xx", "\u03b5yy", "\u03b5xy", "\u03b3xz", "\u03b3yz"};
-		return Dlabels;
+		String[] dLabels = {"\u03b5xx", "\u03b5yy", "\u03b5xy", "\u03b3xz", "\u03b3yz"};
+		return dLabels;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public String[] getDualInternalVariablesLabels() {
 		//SIGMAxx, SIGMAyy, TAUxy, TAUxz, TAUyz
-		String[] Dlabels = {"\u03c3xx", "\u03c3yy", "\u03c4xy", "\u03c4xz", "\u03c4yz"};
-		return Dlabels;
+		String[] dLabels = {"\u03c3xx", "\u03c3yy", "\u03c4xy", "\u03c4xz", "\u03c4yz"};
+		return dLabels;
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public IVector expandVector(IVector a){
-		IVector Vector = new IVector(6);
-		Vector.setElement(0,a.getElement(0));
-		Vector.setElement(1,a.getElement(1));
-		Vector.setElement(2,a.getElement(2));
-		Vector.setElement(3,a.getElement(3));
-		Vector.setElement(4,a.getElement(4));
-		return Vector;
+	public IVector expandVector(IVector a) {
+		IVector vector = new IVector(6);
+		vector.setElement(0, a.getElement(0));
+		vector.setElement(1, a.getElement(1));
+		vector.setElement(2, a.getElement(2));
+		vector.setElement(3, a.getElement(3));
+		vector.setElement(4, a.getElement(4));
+		return vector;
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public IMatrix toTensor(IVector a){
-		IMatrix Tensor = new IMatrix(3,3);
-		Tensor.setZero();
-		Tensor.setElement(0,0,a.getElement(0));
-		Tensor.setElement(0,1,a.getElement(2));
-		Tensor.setElement(0,2,a.getElement(3));
-		Tensor.setElement(1,0,a.getElement(2));
-		Tensor.setElement(1,1,a.getElement(1));
-		Tensor.setElement(1,2,a.getElement(4));
-		Tensor.setElement(2,0,a.getElement(3));
-		Tensor.setElement(2,1,a.getElement(4));
-		return Tensor;
+	public IMatrix toTensor(IVector a) {
+		IMatrix tensor = new IMatrix(3, 3);
+		tensor.setZero();
+		tensor.setElement(0, 0, a.getElement(0));
+		tensor.setElement(0, 1, a.getElement(2));
+		tensor.setElement(0, 2, a.getElement(3));
+		tensor.setElement(1, 0, a.getElement(2));
+		tensor.setElement(1, 1, a.getElement(1));
+		tensor.setElement(1, 2, a.getElement(4));
+		tensor.setElement(2, 0, a.getElement(3));
+		tensor.setElement(2, 1, a.getElement(4));
+		return tensor;
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public IVector reducedVector(IVector a){
-		IVector Vector = new IVector(5);
-		Vector.setElement(0,a.getElement(0));
-		Vector.setElement(1,a.getElement(1));
-		Vector.setElement(2,a.getElement(2));
-		Vector.setElement(3,a.getElement(3));
-		Vector.setElement(4,a.getElement(4));
-		return Vector;
+	public IVector reducedVector(IVector a) {
+		IVector vector = new IVector(5);
+		vector.setElement(0, a.getElement(0));
+		vector.setElement(1, a.getElement(1));
+		vector.setElement(2, a.getElement(2));
+		vector.setElement(3, a.getElement(3));
+		vector.setElement(4, a.getElement(4));
+		return vector;
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public IVector toVector(IMatrix a){
-		IVector Vector = new IVector(5);
-		Vector.setElement(0,a.getElement(0,0));
-		Vector.setElement(1,a.getElement(1,1));
-		Vector.setElement(2,a.getElement(0,1));
-		Vector.setElement(3,a.getElement(0,2));
-		Vector.setElement(4,a.getElement(1,2));
-		return Vector;
+	public IVector toVector(IMatrix a) {
+		IVector vector = new IVector(5);
+		vector.setElement(0, a.getElement(0, 0));
+		vector.setElement(1, a.getElement(1, 1));
+		vector.setElement(2, a.getElement(0, 1));
+		vector.setElement(3, a.getElement(0, 2));
+		vector.setElement(4, a.getElement(1, 2));
+		return vector;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public String getLabel() {
 		return "ReissnerMindlinPlatePoint";
