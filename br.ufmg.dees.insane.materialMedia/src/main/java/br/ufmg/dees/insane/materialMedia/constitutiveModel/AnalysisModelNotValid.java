@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -26,7 +26,7 @@
 package br.ufmg.dees.insane.materialMedia.constitutiveModel;
 
 /**
- * Class representing AnalysisModelNotValid
+ * Class representing AnalysisModelNotValid.
  * @author Roque Pitangueira
  * @since Nov 17, 2005
  */
@@ -35,18 +35,18 @@ public class AnalysisModelNotValid extends Exception {
 	private static final long serialVersionUID = 1L;
 
 	/**
-	 * Constructs a new AnalysisModelNotValid
+	 * Constructs a new AnalysisModelNotValid.
 	 */
 	public AnalysisModelNotValid() {
 		super();
 	}
 
 	/**
-	 * Constructs a new AnalysisModelNotValid
-	 * @param message
+	 * Constructs a new AnalysisModelNotValid.
+	 * @param message The Analysis not valid message
 	 */
 	public AnalysisModelNotValid(String message) {
-		super(message+" is not a valid combination between Analysis Model and Constitutive Model");
+		super(message + " is not a valid combination between Analysis Model and Constitutive Model");
 	}
 
 }
