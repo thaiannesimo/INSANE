@@ -141,6 +141,7 @@ import br.ufmg.dees.insane.model.femModel.problemDriver.BFSThinPlate;
 import br.ufmg.dees.insane.model.femModel.problemDriver.CKZThinPlate;
 import br.ufmg.dees.insane.model.femModel.problemDriver.CowperThinPlate;
 import br.ufmg.dees.insane.model.femModel.problemDriver.Frame;
+import br.ufmg.dees.insane.model.femModel.problemDriver.FrameGeometricallyNonLinear;
 import br.ufmg.dees.insane.model.femModel.problemDriver.GeometricallyNonLinearTL;
 import br.ufmg.dees.insane.model.femModel.problemDriver.GeometricallyNonLinearUL;
 import br.ufmg.dees.insane.model.femModel.problemDriver.MZCThinPlate;
@@ -215,7 +216,7 @@ import br.ufmg.dees.insane.util.scalarFunction.StepFunction;
 
 /**
  * A class representing PersistenceAsXML using XML Schema for validation
- * and Axiom (Axis2) to handle xml files
+ * and Axiom (Axis2) to handle xml files.
  *  
  * The Class ValidateSAXStream, validates the xml file against the Insane XML Schema
  * 
@@ -224,22 +225,22 @@ import br.ufmg.dees.insane.util.scalarFunction.StepFunction;
  */
 public class PersistenceAsXML implements Persistence, Observer {
 
-	private final static long serialVersionUID = 1L;
+	private static final long serialVersionUID = 1L;
 
 	/** The Model of this persistence.*/
-	protected static Model model;
+	private static Model model;
 
 	private int q = 0;
 
 	/** The Solution of this persistence.*/
-	protected static Solution solution;
+	private static Solution solution;
 
-	public static String path = "";
+	private static String path = "";
 
-	public static String fileName = "model";
+	private static String fileName = "model";
 
 	/**  The OMElement (root xml element=insane) which will be serialized.*/
-	protected static OMElement docOutput;	
+	private static OMElement docOutput;
 
 	/**
 	 * Returns the Model of this application.
@@ -274,13 +275,13 @@ public class PersistenceAsXML implements Persistence, Observer {
 	}
 
 	/**
-	 * Generates an Insane Model Object from  a XML file
+	 * Generates an Insane Model Object from  a XML file.
 	 * The AXIOM (Axis2 api) is used to handle the reading of the xml
-	 *  
-	 * Modified by Luciana at 22/05/07
+	 * @param fileName The output file name
+	 * @throws Exception An Exception can be thrown
 	 */	
 	@SuppressWarnings({"unchecked" })	 
-	public void fillInsaneFromFile(String fileName) throws Exception{	    	
+	public void fillInsaneFromFile(String fileName) throws Exception {
 
 		// All the classes which will be instantiated are declared here
 
@@ -339,33 +340,29 @@ public class PersistenceAsXML implements Persistence, Observer {
 		try {
 			// getting the root element: "Insane"
 			OMElement root = readXmlFile(fileName);
-			PersistenceAsXML.fileName=fileName;
+			PersistenceAsXML.fileName = fileName;
 
 			// ns= main namespace: needed when finding getFirstChildWithName;
-			String ns=root.getNamespace().getNamespaceURI();
+			String ns = root.getNamespace().getNamespaceURI();
 
 			// ***TAGS FOR SOLUTION DATA INPUT***						
 			// Read "<Solution ...>"
-			OMElement solElement = root.getFirstChildWithName(new QName(ns,"Solution"));
-			if ((solElement.getAttributeValue(new QName(null,"class"))).trim().equals("SteadyState")){
+			OMElement solElement = root.getFirstChildWithName(new QName(ns, "Solution"));
+			if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("SteadyState")) {
 				solution = new SteadyState();
-			}
-			else if ((solElement.getAttributeValue(new QName(null,"class"))).trim().equals("StaticEquilibriumPath")){
+			} else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("StaticEquilibriumPath")) {
 				solution = new StaticEquilibriumPath();
-			}
-			else if ((solElement.getAttributeValue(new QName(null,"class"))).trim().equals("ModalVibration")){
+			} else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("ModalVibration")) {
 				solution = new ModalVibration();
-			}
-			else if ((solElement.getAttributeValue(new QName(null,"class"))).trim().equals("DirectIntegration")){
+			} else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("DirectIntegration")) {
 				solution = new DirectIntegration();
-			}
-			else if ((solElement.getAttributeValue(new QName(null,"class"))).trim().equals("AccelerationSuperposition")){
+			} else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("AccelerationSuperposition")) {
 				solution = new AccelerationSuperposition();
-			}
-			else if ((solElement.getAttributeValue(new QName(null,"class"))).trim().equals("DisplacementSuperposition")){
+			} else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("DisplacementSuperposition")) {
 				solution = new DisplacementSuperposition();
+			} else {
+				throw new Exception("Invalid Solution Class");
 			}
-			else throw new Exception("Invalid Solution Class");
 			String text;
 			// Read "<NumMaxSteps ...>"
 			OMElement xmlElement = solElement.getFirstChildWithName(new QName(ns,"NumMaxSteps"));
@@ -652,6 +649,9 @@ public class PersistenceAsXML implements Persistence, Observer {
 				}
 				else if (text.equals("Frame")) {
 					probDriver = new Frame();
+				}
+				else if (text.equals("FrameGeometricallyNonLinear")) {
+					probDriver = new FrameGeometricallyNonLinear();
 				}
 				else if (text.equals("GeometricallyNonLinearUL")) {
 					probDriver = new GeometricallyNonLinearUL();
@@ -4104,4 +4104,32 @@ public class PersistenceAsXML implements Persistence, Observer {
 			throw new Exception(e.getLocalizedMessage());
 		}
 	} // end of readXmlFile
+
+	/**
+	 * @return the path
+	 */
+	public static String getPath() {
+		return path;
+	}
+
+	/**
+	 * @param path the path to set
+	 */
+	public static void setPath(String path) {
+		PersistenceAsXML.path = path;
+	}
+
+	/**
+	 * @return the fileName
+	 */
+	public static String getFileName() {
+		return fileName;
+	}
+
+	/**
+	 * @param fileName the fileName to set
+	 */
+	public static void setFileName(String fileName) {
+		PersistenceAsXML.fileName = fileName;
+	}
 }

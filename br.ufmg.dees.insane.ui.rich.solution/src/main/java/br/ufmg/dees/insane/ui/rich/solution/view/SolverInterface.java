@@ -366,8 +366,9 @@ public class SolverInterface extends JFrame{
 			if(path!=null){
 				PersistenceAsInsane o = new PersistenceAsInsane();
 				String aux = saveName.replace(".xml","");
-				PersistenceAsXML.path = savePath;
-				PersistenceAsXML.fileName = aux;
+				
+				PersistenceAsXML.setPath(savePath);
+				PersistenceAsXML.setFileName(aux);
 				PersistenceAsInsane.path = savePath;
 				PersistenceAsInsane.fileName = aux;
 				PersistenceAsInsane.simpleName = aux;
@@ -497,8 +498,8 @@ public class SolverInterface extends JFrame{
 		PersistenceAsInsane o = new PersistenceAsInsane();
 		if(isPathSet){
 			String aux = saveName.replace(".xml","");
-			PersistenceAsXML.path = savePath;
-			PersistenceAsXML.fileName = aux;
+			PersistenceAsXML.setPath(savePath);
+			PersistenceAsXML.setFileName(aux);
 			PersistenceAsInsane.path = savePath;
 			PersistenceAsInsane.fileName = aux;
 			PersistenceAsInsane.simpleName = aux;

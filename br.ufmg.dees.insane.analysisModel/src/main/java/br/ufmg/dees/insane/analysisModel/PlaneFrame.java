@@ -50,6 +50,12 @@ public class PlaneFrame extends FrameElmAnalysis {
 
 	/** {@inheritDoc} */
 	@Override
+	public int getDominion() {
+		return 2;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
 	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
 		IMatrix b = new IMatrix(3, 6);
 
@@ -369,7 +375,14 @@ public class PlaneFrame extends FrameElmAnalysis {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getLocalGeoNonLinearStiffnessMatrix(double[] properties) {
+	public IMatrix getLocalGeoNonLinearStiffnessMatrix(double[] properties, IMatrix u) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public IVector getLocalInternalForceVector(double[] properties, IMatrix u) {
 		// TODO Auto-generated method stub
 		return null;
 	}

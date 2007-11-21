@@ -172,7 +172,7 @@ public class InsaneStepConsoleWriter extends JFrame implements Observer {
 
 			if(((StaticEquilibriumPath)arg).getStep().getConvergence()) {
 				s+="*** CONVERGENCE ***\n";
-				s+= "File \"" + PersistenceAsXML.fileName + "-STEP-" + nbStep + "\" successfully saved.\n\n";
+				s+= "File \"" + PersistenceAsXML.getFileName() + "-STEP-" + nbStep + "\" successfully saved.\n\n";
 			}
 			
 			this.textAreaScrollPane.getVerticalScrollBar().setValue(textArea.getHeight()+50);
@@ -192,7 +192,7 @@ public class InsaneStepConsoleWriter extends JFrame implements Observer {
 			s += "Load Combination N\u00ba " + nbLc;
 			s += "\tSTEP-"+nbStep;
 			s += "\n";
-			s+= "File \"" + PersistenceAsXML.fileName + "-STEP-" + nbStep + "\" successfully saved.\n\n";
+			s+= "File \"" + PersistenceAsXML.getFileName() + "-STEP-" + nbStep + "\" successfully saved.\n\n";
 			
 			this.textAreaScrollPane.getVerticalScrollBar().setValue(textArea.getHeight()+50);
 			this.textArea.append(s);
@@ -206,7 +206,7 @@ public class InsaneStepConsoleWriter extends JFrame implements Observer {
 				s += "Solving for "+ ((ModalVibration)arg).getNumberOfModes() +" vibration modes.\n";
 			}
 			
-			s+= "File \"" + PersistenceAsXML.fileName + "-MODE-"+ fmt2.format(((ModalVibration)arg).getCurrentMode()) + "\" successfully saved.\n";
+			s+= "File \"" + PersistenceAsXML.getFileName() + "-MODE-"+ fmt2.format(((ModalVibration)arg).getCurrentMode()) + "\" successfully saved.\n";
 
 			this.textAreaScrollPane.getVerticalScrollBar().setValue(textArea.getHeight()+50);
 			this.textArea.append(s);
@@ -216,7 +216,7 @@ public class InsaneStepConsoleWriter extends JFrame implements Observer {
 		else{
 			s = "Steady State \n";
 			s+= "Solving for Load Combination N\u00ba "+((FemModel)o).getLoadCombinationsList().get(cont).getLabel()+"\n";
-			s+= "File \"" + PersistenceAsXML.fileName + "-LoadComb"+ ((FemModel)o).getLoadCombinationsList().get(cont).getLabel() + "\" successfully saved.\n\n";
+			s+= "File \"" + PersistenceAsXML.getFileName() + "-LoadComb"+ ((FemModel)o).getLoadCombinationsList().get(cont).getLabel() + "\" successfully saved.\n\n";
 
 			this.textAreaScrollPane.getVerticalScrollBar().setValue(textArea.getHeight()+50);
 			this.textArea.append(s);

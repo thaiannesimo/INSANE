@@ -49,9 +49,10 @@ public abstract class FrameElmAnalysis implements AnalysisModel, Serializable {
 	/**
 	 * Returns the local geometrically non-linear stiffness matrix for the type of FrameAnalysisModel.
 	 * @param properties The properties array for the element.
+	 * @param u A matrix containing nodal displacements in local coordinates.
 	 * @return The local geometrically non-linear stiffness matrix for the type of FrameAnalysisModel.
 	 */
-	public abstract IMatrix getLocalGeoNonLinearStiffnessMatrix(double[] properties);
+	public abstract IMatrix getLocalGeoNonLinearStiffnessMatrix(double[] properties, IMatrix u);
 	
 	/**
 	 * Returns the local mass matrix for the type of FrameAnalysisModel.
@@ -67,6 +68,14 @@ public abstract class FrameElmAnalysis implements AnalysisModel, Serializable {
 	 */
 	public abstract IMatrix getLocalDampingMatrix(double[] properties);
 
+	/**
+	 * Returns the local internal force vector for the type of FrameAnalysisModel.
+	 * @param properties The properties array for the element.
+	 * @param u A matrix containing nodal displacements in local coordinates.
+	 * @return The local internal force vector for the type of FrameAnalysisModel.
+	 */
+	public abstract IVector getLocalInternalForceVector(double[] properties, IMatrix u);
+	
 	/**
 	 * Returns the transformation matrix for the type of FrameAnalysisModel.
 	 * @param dl The matrix containing the values of shape function derived and evaluated in provided points.
@@ -190,12 +199,6 @@ public abstract class FrameElmAnalysis implements AnalysisModel, Serializable {
 	 * @return The nodal rotation matrix of the specified FrameElement, accordingly to this AnalysisModel type.
 	 */
 	public abstract IMatrix nodalRotationMatrix(double angle1, double angle2);
-
-	/** {@inheritDoc} */
-	@Override
-	public int getDominion() {
-		return 3;
-	}
 
 	/** {@inheritDoc} */
 	@Override

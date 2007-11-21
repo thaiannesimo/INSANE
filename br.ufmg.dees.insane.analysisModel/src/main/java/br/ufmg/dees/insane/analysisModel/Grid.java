@@ -42,6 +42,12 @@ public class Grid extends FrameElmAnalysis {
 
 	private static final long serialVersionUID = 1L;
 
+	/** {@inheritDoc} */
+	@Override
+	public int getDominion() {
+		return 2;
+	}
+	
 	/**
 	 * Constructs a new Grid.
 	 */
@@ -376,7 +382,14 @@ public class Grid extends FrameElmAnalysis {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getLocalGeoNonLinearStiffnessMatrix(double[] properties) {
+	public IMatrix getLocalGeoNonLinearStiffnessMatrix(double[] properties, IMatrix u) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public IVector getLocalInternalForceVector(double[] properties, IMatrix u) {
 		// TODO Auto-generated method stub
 		return null;
 	}

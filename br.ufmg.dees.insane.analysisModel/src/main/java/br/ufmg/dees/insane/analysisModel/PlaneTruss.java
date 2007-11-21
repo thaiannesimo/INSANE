@@ -50,6 +50,12 @@ public class PlaneTruss extends FrameElmAnalysis {
 
 	/** {@inheritDoc} */
 	@Override
+	public int getDominion() {
+		return 2;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
 	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
 		IMatrix b = new IMatrix(2, 4);
 		b.setElement(0, 0, d.getElement(0, 0));
@@ -157,7 +163,7 @@ public class PlaneTruss extends FrameElmAnalysis {
 
 		return t;
 	}
-
+	
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getRotationMatrix(IMatrix dl, IMatrix cN) {
@@ -287,9 +293,124 @@ public class PlaneTruss extends FrameElmAnalysis {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getLocalGeoNonLinearStiffnessMatrix(double[] properties) {
-		// TODO Auto-generated method stub
-		return null;
+	public IMatrix getLocalGeoNonLinearStiffnessMatrix(double[] properties, IMatrix u) {
+		
+		IMatrix ke = new IMatrix(4, 4);
+		IMatrix kg = new IMatrix(4, 4);
+		IMatrix s1 = new IMatrix(4, 4);
+		IMatrix s2 = new IMatrix(4, 4);
+		IMatrix s3 = new IMatrix(4, 4);
+		ke.setZero();
+		kg.setZero();
+		s1.setZero();
+		s2.setZero();
+		s3.setZero();
+		
+		double l = properties [0];
+		double e = properties[1];
+		double a = properties[7];
+
+		double deltaU = u.getElement(1, 0) - u.getElement(0, 0);
+		double deltaV = u.getElement(1, 1) - u.getElement(0, 1);
+		double deltaU2 = deltaU * deltaU;
+		double deltaV2 = deltaV * deltaV;
+		
+		//Setting the value of factor = (A*E/L)
+		double factor = a * e / l;
+		//Setting the value of factor1 = (Fxb/L)
+		double fxb = -e * a * deltaU / l - 0.5 * e * a * (deltaU2 / l + deltaV2 / l);
+		double factor1 = fxb / l;
+		//Setting the value of factor2 = (A*E/2L^2)
+		double factor2 = a * e / (2 * l * l);
+		//Setting the value of factor3 = (A*E/6L^3)
+		double factor3 = a * e / (6 * l * l * l);
+		
+		//Setting the value of ke
+		ke.setElement(0, 0, factor);
+		ke.setElement(0, 2, -factor);
+		ke.setElement(2, 0, -factor);
+		ke.setElement(2, 2, factor);
+
+		//Setting the value of kg
+		kg.setElement(0, 0, factor1);
+		kg.setElement(0, 2, -factor1);
+		kg.setElement(1, 1, factor1);
+		kg.setElement(1, 3, -factor1);
+		kg.setElement(2, 0, -factor1);
+		kg.setElement(2, 2, factor1);
+		kg.setElement(3, 1, -factor1);
+		kg.setElement(3, 3, factor1);
+		
+		//Setting the value of s1
+		s1.setElement(0, 0, deltaU);
+		s1.setElement(0, 1, deltaV);
+		s1.setElement(0, 2, -deltaU);
+		s1.setElement(0, 3, -deltaV);
+		s1.setElement(2, 0, -deltaU);
+		s1.setElement(2, 1, -deltaV);
+		s1.setElement(2, 2, deltaU);
+		s1.setElement(2, 3, deltaV);
+		s1.scale(factor2);
+		
+		//Setting the value of s2
+		s2.setElement(0, 0, 2 * deltaU);
+		s2.setElement(0, 2, -2 * deltaU);
+		s2.setElement(1, 0, deltaV);
+		s2.setElement(1, 1, deltaU);
+		s2.setElement(1, 2, -deltaV);
+		s2.setElement(1, 3, -deltaU);
+		s2.setElement(2, 0, -2 * deltaU);
+		s2.setElement(2, 2, 2 * deltaU);
+		s2.setElement(3, 0, -deltaV);
+		s2.setElement(3, 1, -deltaU);
+		s2.setElement(3, 2, deltaV);
+		s2.setElement(3, 3, deltaU);
+		s2.scale(factor2);
+		
+		//Setting the value of s3
+		s3.setElement(0, 0, 3 * deltaU2 + deltaV2);
+		s3.setElement(0, 1, 2 * deltaU * deltaV);
+		s3.setElement(0, 2, -3 * deltaU2 - deltaV2);
+		s3.setElement(0, 3, -2 * deltaU * deltaV);
+		s3.setElement(1, 0, 2 * deltaU * deltaV);
+		s3.setElement(1, 1, 3 * deltaV2 * deltaU2);
+		s3.setElement(1, 2, -2 * deltaU * deltaV);
+		s3.setElement(1, 3, -3 * deltaV2 - deltaU2);
+		s3.setElement(2, 0, -3 * deltaU2 - deltaV2);
+		s3.setElement(2, 1, -2 * deltaU * deltaV);
+		s3.setElement(2, 2, 3 * deltaU2 * deltaV2);
+		s3.setElement(2, 3, 2 * deltaU * deltaV);
+		s3.setElement(3, 0, -2 * deltaU * deltaV);
+		s3.setElement(3, 1, -3 * deltaV2 - deltaU2);
+		s3.setElement(3, 2, 2 * deltaU * deltaV);
+		s3.setElement(3, 3, 3 * deltaV2 + deltaU2);
+		s3.scale(factor3);
+		
+		IMatrix mat = new IMatrix(4, 4);
+		mat.setZero();
+		mat.add(ke, kg);
+		mat.add(s1);
+		mat.add(s2);
+		mat.add(s3);
+		
+		return mat;
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public IVector getLocalInternalForceVector(double[] properties, IMatrix u) {
+		IVector f = new IVector(4);
+		double l = properties [0];
+		double e = properties[1];
+		double a = properties[7];
+		double deltaU = u.getElement(1, 0) - u.getElement(0, 0);
+		double deltaV = u.getElement(1, 1) - u.getElement(0, 1);
+		double fxa = e * a * deltaU / l + 0.5 * e * a * (deltaU * deltaU / l + deltaV * deltaV / l);
+		f.setElement(0, fxa);
+		f.setElement(1, 0);
+		f.setElement(2, -fxa);
+		f.setElement(3, 0);
+		return f;
 	}
 
 }

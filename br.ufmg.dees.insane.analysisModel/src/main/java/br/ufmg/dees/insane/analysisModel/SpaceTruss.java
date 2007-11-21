@@ -51,6 +51,12 @@ public class SpaceTruss extends FrameElmAnalysis {
 
 	/** {@inheritDoc} */
 	@Override
+	public int getDominion() {
+		return 3;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
 	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
 		IMatrix b = new IMatrix(3,  6);
 		b.setElement(0, 0, d.getElement(0, 0));
@@ -330,9 +336,16 @@ public class SpaceTruss extends FrameElmAnalysis {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getLocalGeoNonLinearStiffnessMatrix(double[] properties) {
+	public IMatrix getLocalGeoNonLinearStiffnessMatrix(double[] properties, IMatrix u) {
 		// TODO Auto-generated method stub
 		return null;
 	}
-	
+
+	/** {@inheritDoc} */
+	@Override
+	public IVector getLocalInternalForceVector(double[] properties, IMatrix u) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
 }

@@ -30,7 +30,6 @@ import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.element.FrameElement;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.util.IMatrix;
-import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.IVector;
 
 /**
@@ -47,22 +46,12 @@ public class FrameGeometricallyNonLinear extends Frame {
 	public IMatrix getIncrementalC(Element e) throws Exception {
 		FrameElement e1 = (FrameElement) e;
 
-		//Cartesian coordinates matrix
-		IPoint3d point1 = ((Node) e1.getIncidence().get(0)).getPoint();
-		IPoint3d point2 = ((Node) e1.getIncidence().get(1)).getPoint();
-		IMatrix cn = new IMatrix(3, 3);
-		cn.setElement(0, 0, point1.getX());
-		cn.setElement(0, 1, point1.getY());
-		cn.setElement(0, 2, point1.getZ());
-		cn.setElement(1, 0, point2.getX());
-		cn.setElement(1, 1, point2.getY());
-		cn.setElement(1, 2, point2.getZ());
-
 		//Nodal angles
 		double ang1 = ((Node) e1.getIncidence().get(0)).getAngle();
 		double ang2 = ((Node) e1.getIncidence().get(1)).getAngle();
-
-		IMatrix t = e1.getAnalysisModel().getTransformationMatrix(null, cn);
+		
+		IMatrix ucn = e.getUpdatedCartesianNodalCoordsMatrix();
+		IMatrix t = e1.getAnalysisModel().getTransformationMatrix(null, ucn);
 		
 		IMatrix k = this.localCorrectedGeoNonLinearStiffnessMatrix(e1);
 		
@@ -79,8 +68,50 @@ public class FrameGeometricallyNonLinear extends Frame {
 	
 	/** {@inheritDoc} */
 	@Override
+	public IVector getE(Element e) {
+
+		FrameElement e1 = (FrameElement) e;
+		FrameElmAnalysis anl = (FrameElmAnalysis) e1.getAnalysisModel();
+		
+		IMatrix cn = e.getUpdatedCartesianNodalCoordsMatrix();
+
+		//Nodal angles
+		double ang1 = ((Node) e1.getIncidence().get(0)).getAngle();
+		double ang2 = ((Node) e1.getIncidence().get(1)).getAngle();
+
+		IMatrix t = anl.getTransformationMatrix(null, cn);
+		IVector f = this.localCorrectedEquivalentForceVector(e1);
+		IMatrix r = anl.nodalRotationMatrix(ang1, ang2);
+		IVector aux = new IVector(f.getSize());
+		t.transpose();
+		aux.mul(t, f);
+		IVector aux1 = new IVector(f.getSize());
+		aux1.mul(r, aux);
+		return (aux1);
+
+	}
+	
+	/** {@inheritDoc} */
+	@Override
 	public IVector getF(Element e) throws Exception {
-		return null;
+		FrameElement e1 = (FrameElement) e;
+		FrameElmAnalysis anl = (FrameElmAnalysis) e1.getAnalysisModel();
+		
+		IMatrix cn = e.getUpdatedCartesianNodalCoordsMatrix();
+
+		//Nodal angles
+		double ang1 = ((Node) e1.getIncidence().get(0)).getAngle();
+		double ang2 = ((Node) e1.getIncidence().get(1)).getAngle();
+
+		IMatrix t = anl.getTransformationMatrix(null, cn);
+		IVector f = this.localCorrectedInternalForceVector(e1);
+		IMatrix r = anl.nodalRotationMatrix(ang1, ang2);
+		IVector aux = new IVector(f.getSize());
+		t.transpose();
+		aux.mul(t, f);
+		IVector aux1 = new IVector(f.getSize());
+		aux1.mul(r, aux);
+		return (aux1);
 	}
 
 	/** 
@@ -89,11 +120,12 @@ public class FrameGeometricallyNonLinear extends Frame {
 	 * @param elm The FrameElement whose corrected local stiffness matrix is desired.
 	 * @return The corrected local stiffness matrix of the specified FrameElement, accordingly to this AnalysisModel type.
 	 */
-	public IMatrix localCorrectedGeoNonLinearStiffnessMatrix(FrameElement elm) {
+	private IMatrix localCorrectedGeoNonLinearStiffnessMatrix(FrameElement elm) {
 		FrameElmAnalysis anl = (FrameElmAnalysis) elm.getAnalysisModel();
-		double[] prop = elm.getPropertiesArray();
 		
-		IMatrix mat = anl.getLocalGeoNonLinearStiffnessMatrix(prop);
+		IMatrix u = elm.getCartesianNodalDisplacementsMatrix();
+		
+		IMatrix mat = anl.getLocalGeoNonLinearStiffnessMatrix(elm.getPropertiesArray(), u);
 
 		if (elm.hasLiberations()) {
 
@@ -124,6 +156,59 @@ public class FrameGeometricallyNonLinear extends Frame {
 		}
 		return (mat);
 
+	}
+	
+	/** 
+	 * Returns the corrected local internal nodal force vector of the specified FrameElement, accordingly to this AnalysisModel type.
+	 * This matrix is corrected to consider the liberations at the extremities of the FrameElement.
+	 * @param elm The FrameElement whose corrected local internal nodal force vector is desired.
+	 * @return The corrected local internal nodal force vector of the specified FrameElement, accordingly to this AnalysisModel type.
+	 */
+	protected IVector localCorrectedInternalForceVector(FrameElement elm) {
+		FrameElmAnalysis anl = (FrameElmAnalysis) elm.getAnalysisModel();
+		double[] prop = elm.getPropertiesArray();
+		
+		IMatrix u = elm.getCartesianNodalDisplacementsMatrix();
+		
+		IVector vec = anl.getLocalInternalForceVector(prop, u);
+
+		if (elm.hasLiberations()) {
+			int ndf = elm.getAnalysisModel().getDOFLabels(1).get(0).getSize() * 2;
+
+			IVector vec2 = new IVector(ndf);
+
+			IMatrix mat = new IMatrix(ndf, ndf);
+			mat = anl.getLocalGeoNonLinearStiffnessMatrix(prop, u);
+
+			IMatrix mat2 = new IMatrix(ndf, ndf);
+			mat2.setZero();
+
+			int l = -1;
+			double kmj, klj, kll, kml, fl, fm;
+			boolean[] liberations = elm.getLiberations();
+			for (int i = 0; i < ndf; i++) {
+				l++;
+				if (liberations[i]) {
+					kll = mat.getElement(l, l);
+					fl = vec.getElement(l);
+
+					for (int j = 0; j < ndf; j++) {
+						for (int m = 0; m < ndf; m++) {
+							kmj = mat.getElement(m, j);
+							klj = mat.getElement(l, j);
+							kml = mat.getElement(m, l);
+							fm = vec.getElement(m);
+							vec2.setElement(m, kml / kll * fl - fm);
+							mat2.setElement(m, j, kmj - (klj / kll) * kml);
+						}
+					}
+					vec2.negate();
+					vec.set(vec2);
+					mat.set(mat2);
+				}
+			}
+		}
+		return (vec);	
 	}
 	
 }

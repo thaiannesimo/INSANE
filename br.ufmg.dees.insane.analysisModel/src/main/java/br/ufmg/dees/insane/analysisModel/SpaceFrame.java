@@ -51,6 +51,12 @@ public class SpaceFrame extends FrameElmAnalysis {
 
 	/** {@inheritDoc} */
 	@Override
+	public int getDominion() {
+		return 3;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
 	public String getLabel() {
 		return "SpaceFrame";
 	}
@@ -195,12 +201,6 @@ public class SpaceFrame extends FrameElmAnalysis {
 		n.setElement(4, 10, -n2.getElement(5, 0));
 		n.setElement(5, 11, n2.getElement(5, 0));
 		return (n);
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public int getDominion() {
-		return 3;
 	}
 
 	/** {@inheritDoc} */
@@ -538,9 +538,16 @@ public class SpaceFrame extends FrameElmAnalysis {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getLocalGeoNonLinearStiffnessMatrix(double[] properties) {
+	public IMatrix getLocalGeoNonLinearStiffnessMatrix(double[] properties, IMatrix u) {
 		// TODO Auto-generated method stub
 		return null;
 	}
-	
+
+	/** {@inheritDoc} */
+	@Override
+	public IVector getLocalInternalForceVector(double[] properties, IMatrix u) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
 }

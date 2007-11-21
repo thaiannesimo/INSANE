@@ -61,17 +61,8 @@ public class Frame extends SolidMech {
 
 		FrameElement e1 = (FrameElement) e;
 
-		//Cartesian coordinates matrix
-		IPoint3d point1 = ((Node) e1.getIncidence().get(0)).getPoint();
-		IPoint3d point2 = ((Node) e1.getIncidence().get(1)).getPoint();
-		IMatrix cn = new IMatrix(3, 3);
-		cn.setElement(0, 0, point1.getX());
-		cn.setElement(0, 1, point1.getY());
-		cn.setElement(0, 2, point1.getZ());
-		cn.setElement(1, 0, point2.getX());
-		cn.setElement(1, 1, point2.getY());
-		cn.setElement(1, 2, point2.getZ());
-
+		IMatrix cn = e.getCartesianNodalCoordsMatrix();
+		
 		//Nodal angles
 		double ang1 = ((Node) e1.getIncidence().get(0)).getAngle();
 		double ang2 = ((Node) e1.getIncidence().get(1)).getAngle();
@@ -103,17 +94,8 @@ public class Frame extends SolidMech {
 
 		FrameElement e1 = (FrameElement) e;
 		FrameElmAnalysis anl = (FrameElmAnalysis) e1.getAnalysisModel();
-
-		//Cartesian coordinates matrix
-		IPoint3d point1 = ((Node) e1.getIncidence().get(0)).getPoint();
-		IPoint3d point2 = ((Node) e1.getIncidence().get(1)).getPoint();
-		IMatrix cn = new IMatrix(3, 3);
-		cn.setElement(0, 0, point1.getX());
-		cn.setElement(0, 1, point1.getY());
-		cn.setElement(0, 2, point1.getZ());
-		cn.setElement(1, 0, point2.getX());
-		cn.setElement(1, 1, point2.getY());
-		cn.setElement(1, 2, point2.getZ());
+		
+		IMatrix cn = e.getCartesianNodalCoordsMatrix();
 
 		//Nodal angles
 		double ang1 = ((Node) e1.getIncidence().get(0)).getAngle();
@@ -137,7 +119,7 @@ public class Frame extends SolidMech {
 	 * @param elm The FrameElement whose corrected local stiffness matrix is desired.
 	 * @return The corrected local stiffness matrix of the specified FrameElement, accordingly to this AnalysisModel type.
 	 */
-	public IMatrix localCorrectedStiffnessMatrix(FrameElement elm) {
+	private IMatrix localCorrectedStiffnessMatrix(FrameElement elm) {
 		FrameElmAnalysis anl = (FrameElmAnalysis) elm.getAnalysisModel();
 		double[] prop = elm.getPropertiesArray();
 		IMatrix mat = anl.getLocalStiffnessMatrix(prop);
@@ -180,23 +162,14 @@ public class Frame extends SolidMech {
 	 * @return The local equivalent nodal force vector of the specified FrameElement, accordingly to this AnalysisModel type.
 	 */
 	@SuppressWarnings("unchecked")
-	public IVector localEquivalentForceVector(FrameElement elm) {
+	private IVector localEquivalentForceVector(FrameElement elm) {
 		int ndf = elm.getAnalysisModel().getDOFLabels(1).get(0).getSize() * 2;
 		int ndfByNode = elm.getAnalysisModel().getDOFLabels(1).get(0).getSize();
 		FrameElmAnalysis anl = (FrameElmAnalysis) elm.getAnalysisModel();
 		CCSUnidimensional shp = (CCSUnidimensional) elm.getShape();
-
-		//Cartesian coordinates matrix
-		IPoint3d point1 = ((Node) elm.getIncidence().get(0)).getPoint();
-		IPoint3d point2 = ((Node) elm.getIncidence().get(1)).getPoint();
-		IMatrix cn = new IMatrix(2, 3);
-		cn.setElement(0, 0, point1.getX());
-		cn.setElement(0, 1, point1.getY());
-		cn.setElement(0, 2, point1.getZ());
-		cn.setElement(1, 0, point2.getX());
-		cn.setElement(1, 1, point2.getY());
-		cn.setElement(1, 2, point2.getZ());
-
+		
+		IMatrix cn = elm.getCartesianNodalCoordsMatrix();
+		
 		IVector lEqForce = new IVector(ndf);
 		IVector a = new IVector(ndfByNode);
 		IVector b = new IVector(ndfByNode);
@@ -346,7 +319,7 @@ public class Frame extends SolidMech {
 	 * @param elm The FrameElement whose corrected local equivalent nodal force vector is desired.
 	 * @return The corrected local equivalent nodal force vector of the specified FrameElement, accordingly to this AnalysisModel type.
 	 */
-	public IVector localCorrectedEquivalentForceVector(FrameElement elm) {
+	protected IVector localCorrectedEquivalentForceVector(FrameElement elm) {
 		IVector vec = this.localEquivalentForceVector(elm);
 
 		if (elm.hasLiberations()) {
@@ -398,17 +371,8 @@ public class Frame extends SolidMech {
 
 		FrameElement e1 = (FrameElement) e;
 
-		//Cartesian coordinates matrix
-		IPoint3d point1 = ((Node) e1.getIncidence().get(0)).getPoint();
-		IPoint3d point2 = ((Node) e1.getIncidence().get(1)).getPoint();
-		IMatrix cn = new IMatrix(3, 3);
-		cn.setElement(0, 0, point1.getX());
-		cn.setElement(0, 1, point1.getY());
-		cn.setElement(0, 2, point1.getZ());
-		cn.setElement(1, 0, point2.getX());
-		cn.setElement(1, 1, point2.getY());
-		cn.setElement(1, 2, point2.getZ());
-
+		IMatrix cn = e.getCartesianNodalCoordsMatrix();
+		
 		IMatrix t = e1.getAnalysisModel().getTransformationMatrix(null, cn);
 		IMatrix m = ((FrameElmAnalysis) e1.getAnalysisModel()).getLocalMassMatrix(e1.getPropertiesArray());
 
@@ -427,17 +391,8 @@ public class Frame extends SolidMech {
 
 		FrameElement e1 = (FrameElement) e;
 
-		//Cartesian coordinates matrix
-		IPoint3d point1 = ((Node) e1.getIncidence().get(0)).getPoint();
-		IPoint3d point2 = ((Node) e1.getIncidence().get(1)).getPoint();
-		IMatrix cn = new IMatrix(3, 3);
-		cn.setElement(0, 0, point1.getX());
-		cn.setElement(0, 1, point1.getY());
-		cn.setElement(0, 2, point1.getZ());
-		cn.setElement(1, 0, point2.getX());
-		cn.setElement(1, 1, point2.getY());
-		cn.setElement(1, 2, point2.getZ());
-
+		IMatrix cn = e.getCartesianNodalCoordsMatrix();
+		
 		IMatrix t = e1.getAnalysisModel().getTransformationMatrix(null, cn);
 		IMatrix c = ((FrameElmAnalysis) e1.getAnalysisModel()).getLocalDampingMatrix(e1.getPropertiesArray());
 
