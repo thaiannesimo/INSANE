@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -23,7 +23,6 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-
 package br.ufmg.dees.insane.commons.command;
 
 import javax.swing.JInternalFrame;
@@ -47,7 +46,7 @@ import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.Tr
  * @author Penna, Samuel & Pitangueira, Roque
  * @see br.ufmg.dees.insane.commons.command.Commad
  */
-public class SetPlanYZCommand implements Command{
+public class SetPlanYZCommand implements Command {
 	
 	private InternalInterface parent;
 	
@@ -55,21 +54,24 @@ public class SetPlanYZCommand implements Command{
 	 * @see gui.command.Command#execute()
 	 * @param parent The JFrame parent.
 	 */
-	public SetPlanYZCommand(JInternalFrame parent){
-		this.parent = (InternalInterface)parent;
+	public SetPlanYZCommand(JInternalFrame parent) {
+		this.parent = (InternalInterface) parent;
 	}
-	
-	public SetPlanYZCommand(){
+
+	/**
+	 * @see gui.command.Command#execute()
+	 */
+	public SetPlanYZCommand() {
 	}
 	
 	/**
 	 * Closes the model and exits the system.
 	 */
-	public void execute(){
-		((ViewState)parent.getView().getViewState()).getGeoTransform().clearTransformation();
-		((ViewState)parent.getView().getViewState()).getGeoTransform().addTransformation(new Axonometric(0, 0));
+	public void execute() {
+		((ViewState) parent.getView().getViewState()).getGeoTransform().clearTransformation();
+		((ViewState) parent.getView().getViewState()).getGeoTransform().addTransformation(new Axonometric(0, 0));
 		
-		Controller controller = ((Controller)parent.getView().getController());
+		Controller controller = ((Controller) parent.getView().getController());
 		
 		double t1 = controller.getBarycenter().getCoords().x;
 		double t2 = controller.getBarycenter().getCoords().y;
@@ -79,9 +81,9 @@ public class SetPlanYZCommand implements Command{
 		RotationInY rotation1 = new RotationInY(90);
 		Translation translation2 = new Translation(t1, t2, t3);
 		
-		((ViewState)parent.getView().getViewState()).getGeoTransform().addTransformation(translation1);
-		((ViewState)parent.getView().getViewState()).getGeoTransform().addTransformation(rotation1);
-		((ViewState)parent.getView().getViewState()).getGeoTransform().addTransformation(translation2);
+		((ViewState) parent.getView().getViewState()).getGeoTransform().addTransformation(translation1);
+		((ViewState) parent.getView().getViewState()).getGeoTransform().addTransformation(rotation1);
+		((ViewState) parent.getView().getViewState()).getGeoTransform().addTransformation(translation2);
 		
 		parent.getView().getController().compose();
 		parent.getView().getDrawingArea().repaint();
@@ -91,22 +93,29 @@ public class SetPlanYZCommand implements Command{
 	/**
 	 * Impossible to undo - Not implemented.
 	 */
-	public void undo(){
+	public void undo() {
 	}
 	
 	/**
 	 * Impossible to redo - Not implemented.
 	 */
-	public void redo(){
+	public void redo() {
 	}
 	
-	public InternalInterface getParent(){
+	/**
+	 * Gets the parent InternalInterface of the command.
+	 * @return return the parent InternalInterface of the command
+	 */
+	public InternalInterface getParent() {
 		return parent;
 	}
 	
-	public void setParent(InternalInterface parent){
+	/**
+	 * Sets the parent InternalInterface of the command.
+	 * @param parent The parent InternalInterface to be set
+	 */
+	public void setParent(InternalInterface parent) {
 		this.parent = parent;
 	}
 	
-// *****************************************************************************
 }

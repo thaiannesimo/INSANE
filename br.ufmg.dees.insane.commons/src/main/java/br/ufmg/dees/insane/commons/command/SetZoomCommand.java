@@ -1,32 +1,28 @@
 /*
- * > /*
->  * INSANE - Interactive Structural Analysis Environment
->  *
->  * Copyright (C) 2003-2004
->  * Universidade Federal de Minas Gerais
->  * Escola de Engenharia
->  * Departamento de Engenharia de Estruturas
->  *
->  * Author's email :     insane@dees.ufmg.br
->  * Author's Website :   http://www.dees.ufmg.br/insane
->  *
->  * This program is free software; you can redistribute it and/or
->  * modify it under the terms of the GNU General Public License
->  * as published by the Free Software Foundation; either version 2
->  * of the License, or any later version.
->  *
->  * This program is distributed in the hope that it will be useful,
->  * but WITHOUT ANY WARRANTY; without even the implied warranty of
->  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
->  * GNU General Public License for more details.
->  *
->  * You should have received a copy of the GNU General Public License
->  * along with this program; if not, write to the Free Software
->  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-
-> 1307, USA.
+ * INSANE - Interactive Structural Analysis Environment
  *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-
 package br.ufmg.dees.insane.commons.command;
 
 import java.awt.geom.Point2D;
@@ -49,11 +45,11 @@ public class SetZoomCommand implements Command {
 	private int click = 0;
 	private Point2D po;
 
-	/** 
-	 * Constructor method. 
+	/** Creates new SetZoomCommand.
+	 * @param parent The parent JInternalFrame
 	 */
 	public SetZoomCommand(JInternalFrame parent) {
-		this.parent = (InternalInterface)parent;
+		this.parent = (InternalInterface) parent;
 	}
 
 	/** 
@@ -63,15 +59,15 @@ public class SetZoomCommand implements Command {
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.Commons", parent.getOwner().getLocale());
 		
 		Point2D point = parent.getView().getDrawingArea().getWorldPoint();
-		click ++;
-		if (click % 2 != 0){
+		click++;
+		if (click % 2 != 0) {
 			po = point;
 			PreviewZoomCommand pz = new PreviewZoomCommand(parent);
 			pz.setInitialPoint(parent.getView().getDrawingArea().getViewPoint());
 			parent.getView().getDrawingArea().setMovedCommand(pz);
 			parent.getView().getDrawingArea().setRepainting(true);
-			((InsaneInterface)parent.getOwner()).getStatusBar().addText(bundle.getString("cmdZoomWindow_msg2"));
-		}else{
+			((InsaneInterface) parent.getOwner()).getStatusBar().addText(bundle.getString("cmdZoomWindow_msg2"));
+		} else {
 			
 			Rectangle2D.Double ret = new Rectangle2D.Double(Math.min(po.getX(), point.getX()),
 					Math.min(po.getY(), point.getY()),
@@ -97,16 +93,15 @@ public class SetZoomCommand implements Command {
 	/**
 	 * Impossible to undo - not implemented.
 	 */
-	public void undo(){
+	public void undo() {
 
 	}
 
 	/**
 	 * Impossible to redo - not implemented.
 	 */
-	public void redo(){
+	public void redo() {
 
 	}
 
-//	*****************************************************************************
 }

@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -23,7 +23,6 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-
 package br.ufmg.dees.insane.commons.command;
 
 import br.ufmg.dees.insane.commons.controller.Controller;
@@ -41,7 +40,7 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
  * @since 04/08/2007
  * @version 15/08/2007
  */
-public class SetPerspectiveSWCommand implements Command{
+public class SetPerspectiveSWCommand implements Command {
 	
 	private InternalInterface intFrame;
 	private InsaneInterface frame;
@@ -50,8 +49,9 @@ public class SetPerspectiveSWCommand implements Command{
 	
 	/**
 	 * Sets a Axonometric Projection (angle 1: 45, angle 2: 35.26).
+	 * @param parent The parent InternalInterface
 	 */
-	public SetPerspectiveSWCommand(InternalInterface parent){
+	public SetPerspectiveSWCommand(InternalInterface parent) {
 		this.intFrame = parent;
 	}
 	
@@ -60,11 +60,11 @@ public class SetPerspectiveSWCommand implements Command{
 	/**
 	 * The execute method.
 	 */
-	public void execute(){
-		this.frame = (InsaneInterface)intFrame.getOwner();
+	public void execute() {
+		this.frame = (InsaneInterface) intFrame.getOwner();
 		
-		Controller controller = (Controller)intFrame.getView().getController();
-		ViewState viewState = (ViewState)intFrame.getView().getViewState();
+		Controller controller = (Controller) intFrame.getView().getController();
+		ViewState viewState = (ViewState) intFrame.getView().getViewState();
 		
 		Vertex baricenter = controller.computeBarycenter();
 		
@@ -90,21 +90,16 @@ public class SetPerspectiveSWCommand implements Command{
 		frame.getStatusBar().setStateButtons();
 	}
 	
-// ****************************************************************************
-	
 	/**
 	 * Impossible to undo - Not implemented.
 	 */
-	public void undo(){
+	public void undo() {
 	}
-	
-// ****************************************************************************
 	
 	/**
 	 * Impossible to redo - Not implemented.
 	 */
-	public void redo(){
+	public void redo() {
 	}
 	
-// ****************************************************************************
 }

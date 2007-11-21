@@ -227,7 +227,7 @@ public class XYPlotController extends Controller{
         }
 
         Composable composable;
-        Iterator<Composable> it = composers.iterator();
+        Iterator<Composable> it = this.getComposers().iterator();
         while (it.hasNext()) {
             composable = it.next();
             if (composable.getVisualizable().isOn()) {
@@ -386,7 +386,7 @@ public class XYPlotController extends Controller{
 
     @Override
     public void compose() {
-        Iterator<Composable> it = composers.iterator();
+        Iterator<Composable> it = this.getComposers().iterator();
         while (it.hasNext()) {
             Composable composable = it.next();
             if (composable.getVisualizable().isOn()) {

@@ -1,30 +1,28 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2006
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
- *
- * Author's email :     insane@dees.ufmg.br
- * Author's Website :   http://www.dees.ufmg.br/insane
- *
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation; either version 2
  * of the License, or any later version.
- *
+ * 
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
- *
+ * 
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
- *
  */
-
 package br.ufmg.dees.insane.commons.command;
 
 import java.io.File;
@@ -48,15 +46,15 @@ public class SetToEnglishCommand implements Command {
 	
 	private InsaneInterface parent;
 	
-//	*****************************************************************************
-	
-	/** Creates new settingCommand */
+	/** 
+	 * Creates new GridCommand.
+	 * @param parent The parent JFrame
+	 */
 	public SetToEnglishCommand(JFrame parent) {
-		this.parent = (InsaneInterface)parent;
+		this.parent = (InsaneInterface) parent;
 	}
 	
-//	*****************************************************************************
-	
+	/** {@inheritDoc} */
 	public void execute() {
 		parent.setLocale(new Locale("", "", ""));
 		parent.setAllLabels();
@@ -65,22 +63,19 @@ public class SetToEnglishCommand implements Command {
 		parent.addOutputText("Language changed to English.");
 	}
 	
-//	*****************************************************************************
-	
+	/** {@inheritDoc} */
 	public void undo() {
 	}
 	
-//	*****************************************************************************
-	
+	/** {@inheritDoc} */
 	public void redo() {
 	}
 	
-//	*****************************************************************************
-	
-	public void updateUI(){
+	/** {@inheritDoc} */
+	public void updateUI() {
 		
-		UIManager.put("ColorChooser.sampleText","Sample Text");
-		UIManager.put("ColorChooser.swatchesNameText","Choose");
+		UIManager.put("ColorChooser.sampleText", "Sample Text");
+		UIManager.put("ColorChooser.swatchesNameText", "Choose");
 		UIManager.put("ColorChooser.resetText", "Reset");
 		UIManager.put("ColorChooser.previewText", "Preview");
 		UIManager.put("ColorChooser.cancelText", "Cancel");
@@ -125,14 +120,16 @@ public class SetToEnglishCommand implements Command {
 		
 	}
 	
-//	*****************************************************************************
-	
+	/**
+	 * Save the file properties.
+	 */
 	public void savePropertiesFile() {
 		try { 
 			String userPath = System.getProperty("user.home");
 			File insanePath = new File(userPath, ".insane");
-			if (!insanePath.exists())
+			if (!insanePath.exists()) {
 				insanePath.mkdir();
+			}
 			Properties properties = new Properties();
 			properties.setProperty("language", "english");
 			File propertiesFile = new File(insanePath, "Insane.properties");
@@ -143,5 +140,4 @@ public class SetToEnglishCommand implements Command {
 		}
 	}
 	
-//	*****************************************************************************
 }

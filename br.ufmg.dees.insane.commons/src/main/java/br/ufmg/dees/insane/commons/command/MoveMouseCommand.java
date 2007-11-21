@@ -39,30 +39,30 @@ import br.ufmg.dees.insane.util.IPoint3d;
  * @since november 2006
  * @version 15/05/2007
  */
-public class MoveMouseCommand implements Command{
+public class MoveMouseCommand implements Command {
 	
 	private InternalInterface intFrame;
-	double iniX;
-	double iniY;
-	double cX;
-	double cY;
-	double cZ;
-	boolean first = true;
+	private double iniX;
+	private double iniY;
+	private double cX;
+	private double cY;
+	private double cZ;
+	private boolean first = true;
 	
 // *****************************************************************************
 	
-	/** Cancel all commands and sets the cursor to the selection mode. */
-	public MoveMouseCommand(InternalInterface parent){
+	/** Cancel all commands and sets the cursor to the selection mode.
+	 *  @param parent The parent InternalInterface
+	 */
+	public MoveMouseCommand(InternalInterface parent) {
 		this.intFrame = parent;
-		cX = ((Controller)intFrame.getView().getController()).getBarycenter().getCoords().x;
-		cY = ((Controller)intFrame.getView().getController()).getBarycenter().getCoords().y;
-		cZ = ((Controller)intFrame.getView().getController()).getBarycenter().getCoords().z;
+		cX = ((Controller) intFrame.getView().getController()).getBarycenter().getCoords().x;
+		cY = ((Controller) intFrame.getView().getController()).getBarycenter().getCoords().y;
+		cZ = ((Controller) intFrame.getView().getController()).getBarycenter().getCoords().z;
 	}
 	
-// *****************************************************************************
-	
-	/** The execute method. */
-	public void execute(){
+	/** {@inheritDoc} */
+	public void execute() {
 		intFrame.getView().getDrawingArea().setRepainting(true);
 		
 		IPoint3d p = new IPoint3d();
@@ -71,7 +71,7 @@ public class MoveMouseCommand implements Command{
 		
 		intFrame.getView().getViewState().setInAction(true);
 		
-		if(first){
+		if (first) {
 			
 			IPoint3d pIni = new IPoint3d(intFrame.getView().getDrawingArea().getWorldPoint(new Point(intFrame.getView().getDrawingArea().getPCX(), intFrame.getView().getDrawingArea().getPCY())));
 			
@@ -92,13 +92,13 @@ public class MoveMouseCommand implements Command{
 			intFrame.getView().getDrawingArea().repaint();
 			
 			first = false;
-		}else{
+		} else {
 			p = new IPoint3d(intFrame.getView().getDrawingArea().getWorldPoint(new Point(intFrame.getView().getDrawingArea().getDCX(), intFrame.getView().getDrawingArea().getDCY())));
 			
 			th = p.x;
 			tv = p.y;
 			
-			IPoint3d b = ((Controller)intFrame.getView().getController()).computeBarycenter().getCoords();
+			IPoint3d b = ((Controller) intFrame.getView().getController()).computeBarycenter().getCoords();
 			cX = b.x;
 			cY = b.y;
 			cZ = b.z;
@@ -108,34 +108,24 @@ public class MoveMouseCommand implements Command{
 			intFrame.getView().getViewState().setLimits(new Rectangle2D.Double(ret.getX() - th + iniX, ret.getY() - tv + iniY, ret.getWidth() - th + iniX, ret.getHeight() - tv + iniY));
 			intFrame.getView().getDrawingArea().setZoom(new Rectangle2D.Double(ret.getX() - th + iniX, ret.getY() - tv + iniY, ret.getWidth() - th + iniX, ret.getHeight() - tv + iniY));
 			
-			// Using geometrical transformations...
-			// ((PostpViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(
-			// new Translation(-cX,-cY,-cZ));
-			// ((PostpViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(
-			// new Translation(th-iniX,tv-iniY,0));
-			// ((PostpViewState)intFrame.getView().getViewState()).getGeoTransformViewState().getGeoTransform().addTransformation(
-			// new Translation(cX,cY,cZ));
-			
 			p = new IPoint3d(intFrame.getView().getDrawingArea().getWorldPoint(new Point(intFrame.getView().getDrawingArea().getDCX(), intFrame.getView().getDrawingArea().getDCY())));
 			iniX = p.x;
 			iniY = p.y;
 			
-			// intFrame.getView().getController().compose();
 		}
 		intFrame.getView().getDrawingArea().repaint();
 	}
 	
-// *****************************************************************************
-	
-	/** Impossible to redo - Not implemented */
-	public void redo(){
+	/** 
+	 * Impossible to redo - Not implemented.
+	 */
+	public void redo() {
 	}
 	
-// *****************************************************************************
-	
-	/** Impossible to undo - Not implemented */
-	public void undo(){
+	/** 
+	 * Impossible to undo - Not implemented.
+	 */
+	public void undo() {
 	}
 	
-// ****************************************************************************
 }

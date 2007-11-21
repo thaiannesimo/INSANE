@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -23,7 +23,6 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-
 package br.ufmg.dees.insane.commons.command;
 
 import java.awt.Image;
@@ -38,48 +37,44 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
  * @since november 2006
  * @version 15/05/2007
  */
-public class SetMoveMouseCommand implements Command{
+public class SetMoveMouseCommand implements Command {
 
-    private InternalInterface intFrame;
+	private InternalInterface intFrame;
 
-//  ****************************************************************************
 
-    /** This constructor receives a desktop */
-    public SetMoveMouseCommand(InternalInterface parent){
-	this.intFrame = parent;
-    }
-
-//  ****************************************************************************
-
-    /**
-     * The execute method.<br>
-     * Prepares the Interface to receive data to add lines.
-     */
-    public void execute(){
-	Image img = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PanOpenCursor.gif"));
-	try{
-	    intFrame.getView().getDrawingArea().setCursor(Toolkit.getDefaultToolkit().createCustomCursor(img, new Point(0, 0), new String()));
-	}catch(IndexOutOfBoundsException obe){
-	    System.out.println(obe.toString());
+	/** 
+	 * This constructor receives a desktop.
+	 * @param parent The parent InternalInterface
+	 */
+	public SetMoveMouseCommand(InternalInterface parent) {
+		this.intFrame = parent;
 	}
-	intFrame.getView().getDrawingArea().setPressedCommand(new PanCursorCommand(intFrame));
-	intFrame.getView().getDrawingArea().setDraggedCommand(new MoveMouseCommand(intFrame));
-	intFrame.getView().getDrawingArea().setMouseReleasedCmd(new SetMoveMouseCommand(intFrame));
-	SetRelasedMouseCommand rlsCmd = new SetRelasedMouseCommand(intFrame, new SetMoveMouseCommand(intFrame));
-	rlsCmd.execute();
-    }
 
-//  ****************************************************************************
 
-    /** Impossible to undo - not implemented. */
-    public void undo(){
-    }
+	/**
+	 * The execute method.<br>
+	 * Prepares the Interface to receive data to add lines.
+	 */
+	public void execute() {
+		Image img = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PanOpenCursor.gif"));
+		try {
+			intFrame.getView().getDrawingArea().setCursor(Toolkit.getDefaultToolkit().createCustomCursor(img, new Point(0, 0), new String()));
+		} catch (IndexOutOfBoundsException obe) {
+			System.out.println(obe.toString());
+		}
+		intFrame.getView().getDrawingArea().setPressedCommand(new PanCursorCommand(intFrame));
+		intFrame.getView().getDrawingArea().setDraggedCommand(new MoveMouseCommand(intFrame));
+		intFrame.getView().getDrawingArea().setMouseReleasedCmd(new SetMoveMouseCommand(intFrame));
+		SetRelasedMouseCommand rlsCmd = new SetRelasedMouseCommand(intFrame, new SetMoveMouseCommand(intFrame));
+		rlsCmd.execute();
+	}
 
-//  ****************************************************************************
+	/** Impossible to undo - not implemented. */
+	public void undo() {
+	}
 
-    /** Impossible to redo - not implemented. */
-    public void redo(){
-    }
+	/** Impossible to redo - not implemented. */
+	public void redo() {
+	}
 
-//  ****************************************************************************
 }

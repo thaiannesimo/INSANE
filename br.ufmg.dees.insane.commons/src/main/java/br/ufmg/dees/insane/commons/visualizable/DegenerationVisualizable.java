@@ -5,24 +5,23 @@
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
- *
- * Author's email :     insane@dees.ufmg.br
- * Author's Website :   http://www.insane.dees.ufmg.br
- *
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation; either version 2
  * of the License, or any later version.
- *
+ * 
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
- *
+ * 
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
- *
  */
 package br.ufmg.dees.insane.commons.visualizable;
 
@@ -31,170 +30,247 @@ import java.awt.Font;
 import java.io.Serializable;
 
 /**
- * A class representing the visualization properties
- * @author Penna, Samuel & Pitangueira, Roque & Fern�ndez, Luiz
+ * A class representing the visualization properties.
+ * @author Penna, Samuel & Pitangueira, Roque & Fernandez, Luiz
  * @since October 2007
  */
-public class DegenerationVisualizable implements Visualizable, Serializable{
+public class DegenerationVisualizable implements Visualizable, Serializable {
 
-    /**
-     * Comment for <code>serialVersionUID</code>
-     */
-    private static final long serialVersionUID = 1L;
-   
-    private Color color;
-    private String label;
-    private Color labelColor;
-    private String labelFontType;
-    private int labelSize;
-    private byte labelStyle;
-    private boolean isLabelOn;
-    private boolean isOn;
-    private byte labelPlace;
+	private static final long serialVersionUID = 1L;
 
-    private boolean isCoordsOn;
-    private boolean isMeshOn;
-    private boolean isSelectable;
-    
-    private byte markType;
-    private int markSize;
+	private Color color;
+	private String label;
+	private Color labelColor;
+	private String labelFontType;
+	private int labelSize;
+	private byte labelStyle;
+	private boolean isLabelOn;
+	private boolean isOn;
+	private byte labelPlace;
 
-    /**
-     * The class constructor
-     */
-    public DegenerationVisualizable(){
-    	setDefault();
-    }
-    
-    public void setDefault() {
-    	color = Color.YELLOW;
-    	label = "";
-    	labelColor = Color.RED;
-    	labelFontType = "Arial";
-    	labelSize = 10;
-    	labelStyle = Font.PLAIN;
-    	isLabelOn = false;
-    	isOn = false;
-    	labelPlace = (byte)1;
-    	isCoordsOn = false;
-    	isMeshOn = false;
+	private boolean isCoordsOn;
+	private boolean isMeshOn;
+	private boolean isSelectable;
 
-    	isSelectable = true;
-    	markType = (byte)1;
-    	markSize = 10;
-    }
+	private byte markType;
+	private int markSize;
 
-    public Color getColor() {
-        return color;
-    }
+	/**
+	 * The class constructor.
+	 */
+	public DegenerationVisualizable() {
+		setDefault(); 
+	}
 
-    public void setColor(Color color) {
-        this.color = color;
-    }
+	/** {@inheritDoc} */
+	@Override
+	public void setDefault() {
+		color = Color.YELLOW;
+		label = "";
+		labelColor = Color.RED;
+		labelFontType = "Arial";
+		labelSize = 10;
+		labelStyle = Font.PLAIN;
+		isLabelOn = false;
+		isOn = false;
+		labelPlace = (byte) 1;
+		isCoordsOn = false;
+		isMeshOn = false;
 
-    public String getLabel() {
-        return label;
-    }
+		isSelectable = true;
+		markType = (byte) 1;
+		markSize = 10;
+	}
 
-    public void setLabel(String label) {
-        this.label = label;
-    }
+	/** {@inheritDoc} */
+	@Override
+	public Color getColor() {
+		return color;
+	}
 
-    public Color getLabelColor() {
-        return labelColor;
-    }
+	/** {@inheritDoc} */
+	@Override
+	public void setColor(Color color) {
+		this.color = color;
+	}
 
-    public void setLabelColor(Color labelColor) {
-        this.labelColor = labelColor;
-    }
+	/** {@inheritDoc} */
+	@Override
+	public String getLabel() {
+		return label;
+	}
 
-    public String getLabelFontType() {
-        return labelFontType;
-    }
+	/** {@inheritDoc} */
+	@Override
+	public void setLabel(String label) {
+		this.label = label;
+	}
 
-    public void setLabelFontType(String labelFontType) {
-        this.labelFontType = labelFontType;
-    }
+	/** {@inheritDoc} */
+	@Override
+	public Color getLabelColor() {
+		return labelColor;
+	}
 
-    public int getLabelSize() {
-        return labelSize;
-    }
+	/** {@inheritDoc} */
+	@Override
+	public void setLabelColor(Color labelColor) {
+		this.labelColor = labelColor;
+	}
 
-    public void setLabelSize(int labelSize) {
-        this.labelSize = labelSize;
-    }
+	/** {@inheritDoc} */
+	@Override
+	public String getLabelFontType() {
+		return labelFontType;
+	}
 
-    public byte getLabelStyle() {
-        return labelStyle;
-    }
+	/** {@inheritDoc} */
+	@Override
+	public void setLabelFontType(String labelFontType) {
+		this.labelFontType = labelFontType;
+	}
 
-    public void setLabelStyle(byte labelStyle) {
-        this.labelStyle = labelStyle;
-    }
+	/** {@inheritDoc} */
+	@Override
+	public int getLabelSize() {
+		return labelSize;
+	}
 
-    public boolean isLabelOn() {
-        return isLabelOn;
-    }
+	/** {@inheritDoc} */
+	@Override
+	public void setLabelSize(int labelSize) {
+		this.labelSize = labelSize;
+	}
 
-    public void setLabelOn(boolean isLabelOn) {
-        this.isLabelOn = isLabelOn;
-    }
+	/** {@inheritDoc} */
+	@Override
+	public byte getLabelStyle() {
+		return labelStyle;
+	}
 
-    public boolean isOn() {
-        return isOn;
-    }
+	/** {@inheritDoc} */
+	@Override
+	public void setLabelStyle(byte labelStyle) {
+		this.labelStyle = labelStyle;
+	}
 
-    public void setIsOn(boolean isOn) {
-        this.isOn = isOn;
-    }
+	/** {@inheritDoc} */
+	@Override
+	public boolean isLabelOn() {
+		return isLabelOn;
+	}
 
-    public boolean isCoordsOn() {
-        return isCoordsOn;
-    }
+	/** {@inheritDoc} */
+	@Override
+	public void setLabelOn(boolean isLabelOn) {
+		this.isLabelOn = isLabelOn;
+	}
+	/** {@inheritDoc} */
+	@Override
+	public boolean isOn() {
+		return isOn;
+	}
 
-    public void setCoordsOn(boolean isCoordsOn) {
-        this.isCoordsOn = isCoordsOn;
-    }
+	/** {@inheritDoc} */
+	@Override
+	public void setIsOn(boolean isOn) {
+		this.isOn = isOn;
+	}
 
-    public boolean isMeshOn() {
-        return isMeshOn;
-    }
+	/**
+	 * Gets the view state of the coordinates.
+	 * @return true if visible or false if not
+	 */
+	public boolean isCoordsOn() {
+		return isCoordsOn;
+	}
 
-    public void setMeshOn(boolean isMeshOn) {
-        this.isMeshOn = isMeshOn;
-    }
+	/**
+	 * Sets the view state of the coordinates.
+	 * @param isCoordsOn True if visible or false if not
+	 */
+	public void setCoordsOn(boolean isCoordsOn) {
+		this.isCoordsOn = isCoordsOn;
+	}
 
-    public byte getMarkType() {
-        return markType;
-    }
+	/**
+	 * Gets the view state of the mesh.
+	 * @return true if visible or false if not
+	 */
+	public boolean isMeshOn() {
+		return isMeshOn;
+	}
 
-    public void setMarkType(byte markType) {
-        this.markType = markType;
-    }
+	/**
+	 * Sets the view state of the mesh.
+	 * @param isMeshOn True if visible or false if not
+	 */
+	public void setMeshOn(boolean isMeshOn) {
+		this.isMeshOn = isMeshOn;
+	}
 
-    public int getMarkSize() {
-        return markSize;
-    }
+	/**
+	 * Gets the type of the mark that represents the degeneration.
+	 * @return The type of the mark that represents the degeneration
+	 */
+	public byte getMarkType() {
+		return markType;
+	}
 
-    public void setMarkSize(int markSize) {
-        this.markSize = markSize;
-    }
+	/**
+	 * Sets the type of the mark that represents the degeneration.
+	 * @param markType The type of the mark that represents the degeneration.
+	 */
+	public void setMarkType(byte markType) {
+		this.markType = markType;
+	}
 
+	/**
+	 * Gets the size of the mark that represents the degeneration.
+	 * @return The size of the mark that represents the degeneration
+	 */
+	public int getMarkSize() {
+		return markSize;
+	}
+
+	/**
+	 * Sets the size of the mark that represents the degeneration.
+	 * @param markSize The mark size
+	 */
+	public void setMarkSize(int markSize) {
+		this.markSize = markSize;
+	}
+
+	/**
+	 * Gets the location of the label.
+	 * @return The location of the label
+	 */
 	public byte getLabelPlace() {
 		return labelPlace;
 	}
 
+	/**
+	 * Sets the location of the label.
+	 * @param labelPlace The location of the label
+	 */
 	public void setLabelPlace(byte labelPlace) {
 		this.labelPlace = labelPlace;
 	}
 
+	/**
+	 * Gets the select state.
+	 * @return true if selected
+	 */
 	public boolean isSelectable() {
 		return isSelectable;
 	}
 
+	/**
+	 * Sets the select state.
+	 * @param isSelectable True if selected or false if not
+	 */
 	public void setSelectable(boolean isSelectable) {
 		this.isSelectable = isSelectable;
 	}
 
-
-}//End Of This Class
+}

@@ -77,16 +77,16 @@ public class MeshPrepController extends Controller {
 //  ****************************************************************************
 
     /**
-     * The constructor method xyplot_controller, initializes IView 
+     * The constructor method xyplot_controller, initializes IView. 
      * @param vs a IView
      * @see XYPlotInterface
      */
     public MeshPrepController(IView vs) 
     {
-        this.view = vs;
-        this.selections  = new ArrayList<Object>();
-        this.barycenter = new Vertex("", new IPoint3d(0,0,0));
-        this.viewState = (PrepViewState)this.view.getViewState();
+        this.setView(vs);
+        this.setSelections(new ArrayList<Object>());
+        this.setBarycenter(new Vertex("", new IPoint3d(0, 0, 0)));
+        this.viewState = (PrepViewState) this.getView().getViewState();
     	viewState.initMeshVisualizables();
     }
 
@@ -101,33 +101,33 @@ public class MeshPrepController extends Controller {
 		{ 
 	 		meshModel.getTempCurveList().clear();
 	 		
-			ElementsComposer elementsComposer = new ElementsComposer(this.view,meshModel);
+			ElementsComposer elementsComposer = new ElementsComposer(this.getView(),meshModel);
 			elementsComposer.getVisualizable().setIsOn(true);
 			this.addComposer(elementsComposer);
 				
-			NodesComposer nodesComposer = new NodesComposer(this.view,meshModel);
+			NodesComposer nodesComposer = new NodesComposer(this.getView(),meshModel);
 			nodesComposer.getVisualizable().setIsOn(true);
 			this.addComposer(nodesComposer);
 			
-			RestraintsComposer restraintsComposer = new RestraintsComposer(this.view,meshModel);
+			RestraintsComposer restraintsComposer = new RestraintsComposer(this.getView(),meshModel);
 			restraintsComposer.getVisualizable().setIsOn(true);
 			this.addComposer(restraintsComposer);
 			
-			NodalLoadsComposer nodalLoadsComposer = new NodalLoadsComposer(this.view,meshModel);
+			NodalLoadsComposer nodalLoadsComposer = new NodalLoadsComposer(this.getView(),meshModel);
 			nodalLoadsComposer.getVisualizable().setIsOn(true);
 			this.addComposer(nodalLoadsComposer);
 			
-			FramedPointLoadsComposer elPointLoadsComposer = new FramedPointLoadsComposer(this.view,meshModel);
+			FramedPointLoadsComposer elPointLoadsComposer = new FramedPointLoadsComposer(this.getView(),meshModel);
 			elPointLoadsComposer.getVisualizable().setIsOn(true);
 			this.addComposer(elPointLoadsComposer);
 	 	}
 	 	else 
 		{ 
-			ElementsComposer elementsComposer = new ElementsComposer(this.view,meshModel);
+			ElementsComposer elementsComposer = new ElementsComposer(this.getView(),meshModel);
 			elementsComposer.getVisualizable().setIsOn(true);
 			this.addComposer(elementsComposer);
 
-			NodesComposer nodesComposer = new NodesComposer(this.view,meshModel);
+			NodesComposer nodesComposer = new NodesComposer(this.getView(),meshModel);
 			nodesComposer.getVisualizable().setIsOn(true);
 			this.addComposer(nodesComposer);
 		}
@@ -139,8 +139,8 @@ public class MeshPrepController extends Controller {
     public void setMeshModel(PrepModel mdl)
     {
     	this.meshModel = (MeshPrepModel)mdl;
-		barycenter = new Vertex();
-    	barycenter = this.computeBarycenter();
+		this.setBarycenter(new Vertex());
+		this.setBarycenter(this.computeBarycenter());
     }
  
 //  ****************************************************************************
@@ -159,7 +159,7 @@ public class MeshPrepController extends Controller {
     {
 		Composable composable;
 		
-		Iterator<Composable> it = composers.iterator();
+		Iterator<Composable> it = this.getComposers().iterator();
 		while(it.hasNext())
 		{
 			composable = it.next();
@@ -174,7 +174,7 @@ public class MeshPrepController extends Controller {
         ((AxisDrawGlobal)drawObj).setLabel1("X");
         ((AxisDrawGlobal)drawObj).setLabel2("Y");
         ((AxisDrawGlobal)drawObj).setLabel3("Z");
-        drawObj.setLocation(new Point(25,((MeshView)this.view).getDrawingArea().getHeight()-25));
+        drawObj.setLocation(new Point(25,((MeshView)this.getView()).getDrawingArea().getHeight()-25));
         drawObj.draw(g);
 
 
@@ -187,9 +187,9 @@ public class MeshPrepController extends Controller {
 
             if (viewState.getAxisAtBaricenter())
             {
-                x = this.barycenter.getCoords().x;
-                y = this.barycenter.getCoords().y;
-                z = this.barycenter.getCoords().z;
+                x = this.getBarycenter().getCoords().x;
+                y = this.getBarycenter().getCoords().y;
+                z = this.getBarycenter().getCoords().z;
             }
             else
             {
@@ -203,10 +203,10 @@ public class MeshPrepController extends Controller {
             IPoint3d p2  = new IPoint3d(x, y + inc, z);
             IPoint3d p3  = new IPoint3d(x, y, z + inc);
 
-            Point pc =  InquiryView.getPointTransformed(view, cen);
-            Point pv1 = InquiryView.getPointTransformed(view, p1);
-            Point pv2 = InquiryView.getPointTransformed(view, p2);
-            Point pv3 = InquiryView.getPointTransformed(view, p3);
+            Point pc =  InquiryView.getPointTransformed(this.getView(), cen);
+            Point pv1 = InquiryView.getPointTransformed(this.getView(), p1);
+            Point pv2 = InquiryView.getPointTransformed(this.getView(), p2);
+            Point pv3 = InquiryView.getPointTransformed(this.getView(), p3);
 
             AxisDraw3D drawAxis = new AxisDraw3D(pc, pv1, pv2, pv3);
             drawAxis.setPenWidth(2.0f);
@@ -220,17 +220,17 @@ public class MeshPrepController extends Controller {
     @Override
 	public void compose()
     {
-    	Iterator<Composable> it = composers.iterator();
+    	Iterator<Composable> it = this.getComposers().iterator();
     	while(it.hasNext())
     	{
     	    Composable composable = it.next();
     	    if(composable.getVisualizable().isOn()) { composable.compose(); }
     	}
         
-        barycenter = new Vertex();
-        barycenter = this.computeBarycenter();
-        IPoint3d p3d = barycenter.getCoords();
-        this.barycenter.setCoords(InquiryView.getPoint3dTransformed(view, p3d));  
+        this.setBarycenter(new Vertex());
+        this.setBarycenter(this.computeBarycenter());
+        IPoint3d p3d = this.getBarycenter().getCoords();
+        this.getBarycenter().setCoords(InquiryView.getPoint3dTransformed(this.getView(), p3d));  
 
     }// end Compose
 
@@ -750,7 +750,7 @@ public class MeshPrepController extends Controller {
             }
 
             //Adding some border
-            DrawingArea da = view.getDrawingArea();
+            DrawingArea da = this.getView().getDrawingArea();
 
             leftUp.x = leftUp.x - 15;
             leftUp.y = leftUp.y - 15;
@@ -772,8 +772,8 @@ public class MeshPrepController extends Controller {
 	public Vertex computeBarycenter() 
     {
         PlanarSubdivision plnSub = meshModel.getDataStructure().getPlanarSubdivision();
-        this.barycenter = ComputationalGeometry.barycentre(plnSub.getVertexList());
-        return this.barycenter;
+        this.setBarycenter(ComputationalGeometry.barycentre(plnSub.getVertexList()));
+        return this.getBarycenter();
     }
 
 //  ****************************************************************************

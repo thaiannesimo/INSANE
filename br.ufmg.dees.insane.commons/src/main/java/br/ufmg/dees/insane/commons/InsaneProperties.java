@@ -1,54 +1,51 @@
 /*
- * > /*
- >  * INSANE - Interactive Structural Analysis Environment
- >  *
- >  * Copyright (C) 2003-2004
- >  * Universidade Federal de Minas Gerais
- >  * Escola de Engenharia
- >  * Departamento de Engenharia de Estruturas
- >  *
- >  * Author's email :     insane@dees.ufmg.br
- >  * Author's Website :   http://www.dees.ufmg.br/insane
- >  *
- >  * This program is free software; you can redistribute it and/or
- >  * modify it under the terms of the GNU General Public License
- >  * as published by the Free Software Foundation; either version 2
- >  * of the License, or any later version.
- >  *
- >  * This program is distributed in the hope that it will be useful,
- >  * but WITHOUT ANY WARRANTY; without even the implied warranty of
- >  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- >  * GNU General Public License for more details.
- >  *
- >  * You should have received a copy of the GNU General Public License
- >  * along with this program; if not, write to the Free Software
- >  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-
- > 1307, USA.
+ * INSANE - Interactive Structural Analysis Environment
  *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-
 package br.ufmg.dees.insane.commons;
 
 import java.util.Locale;
 import java.util.ResourceBundle;
 
 /**
- * A class containing the properties of INSANE
+ * A class containing the properties of INSANE.
  * 
  * @author Fonseca, Flavio & Pitangueira, Roque
  * @since August 2004 - Last Modified: April 2007 
  */
 public class InsaneProperties {
 	
-//*****************************************************************************
 	
-	/** Constructor */
+	/** 
+	 * The Constructor. 
+	 * */
 	public InsaneProperties() {
 	}
 	
-//*****************************************************************************
 	
 	/** Returns the about text.
+	* @param currentLocale The Locale
 	* @return The aboutText.
 	*/
 	public String getAboutText(Locale currentLocale) {
@@ -94,31 +91,27 @@ public class InsaneProperties {
 		aboutText += bundle.getString("about6") + "||";
 		aboutText += bundle.getString("about7") + "||";
 		aboutText += " || || ||";
-		aboutText += "Belo Horizonte, Minas Gerais, "+ bundle.getString("about8") + "||";
+		aboutText += "Belo Horizonte, Minas Gerais, " + bundle.getString("about8") + "||";
 		aboutText += this.getDate(currentLocale) + "||";
 		return aboutText;
 	}
 	
-//*****************************************************************************
-	
 	/** Returns the version of INSANE.
 	* @return The version of INSANE.
 	*/
-	public String getVersion(){
+	public String getVersion() {
 		String version = "2.0 BETA";
 		return version;
 	}
 	
-//*****************************************************************************
-	
 	/** Returns the date of INSANE.
+	* @param currentLocale The Locale
 	* @return The date of INSANE.
 	*/
-	public String getDate(Locale currentLocale){
+	public String getDate(Locale currentLocale) {
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.Commons", currentLocale);
 		String date = bundle.getString("month4") + " 2007";
 		return date;
 	}
 	
-//*****************************************************************************
 }

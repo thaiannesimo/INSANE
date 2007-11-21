@@ -91,12 +91,11 @@ public class GeoPrepController extends Controller {
      * @param vs a IView
      * @see XYPlotInterface
      */
-    public GeoPrepController(IView vs) 
-    {
-        this.view = vs;
-        this.selections  = new ArrayList<Object>();
-        this.barycenter = new Vertex("", new IPoint3d(0,0,0));
-        this.viewState = (PrepViewState)this.view.getViewState();
+    public GeoPrepController(IView vs)  {
+        this.setView(vs);
+        this.setSelections(new ArrayList<Object>());
+        this.setBarycenter(new Vertex("", new IPoint3d(0, 0, 0)));
+        this.viewState = (PrepViewState) this.getView().getViewState();
     	viewState.initGeoVisualizables();
     }
 
@@ -107,15 +106,15 @@ public class GeoPrepController extends Controller {
     {
     	this.clearComposers();
 
-		FacesComposer facesComposer = new FacesComposer(this.view,this.model);
+		FacesComposer facesComposer = new FacesComposer(this.getView(), this.model);
 		facesComposer.getVisualizable().setIsOn(true);
 		this.addComposer(facesComposer);
     	
-		EdgesComposer edgesComposer = new EdgesComposer(this.view,this.model);
+		EdgesComposer edgesComposer = new EdgesComposer(this.getView(),this.model);
 		edgesComposer.getVisualizable().setIsOn(true);
 		this.addComposer(edgesComposer);
 		
-		VertexComposer vertexComposer = new VertexComposer(this.view,this.model);
+		VertexComposer vertexComposer = new VertexComposer(this.getView(),this.model);
 		vertexComposer.getVisualizable().setIsOn(true);
 		this.addComposer(vertexComposer);
     }    
@@ -128,7 +127,7 @@ public class GeoPrepController extends Controller {
     {
 		Composable composable;
 		
-		Iterator<Composable> it = composers.iterator();
+		Iterator<Composable> it = this.getComposers().iterator();
 		while(it.hasNext())
 		{
 			composable = it.next();
@@ -143,7 +142,7 @@ public class GeoPrepController extends Controller {
         ((AxisDrawGlobal)drawObj).setLabel1("X");
         ((AxisDrawGlobal)drawObj).setLabel2("Y");
         ((AxisDrawGlobal)drawObj).setLabel3("Z");
-        drawObj.setLocation(new Point(25,((GeoView)this.view).getDrawingArea().getHeight()-25));
+        drawObj.setLocation(new Point(25,((GeoView)this.getView()).getDrawingArea().getHeight()-25));
         drawObj.draw(g);
 
 
@@ -155,9 +154,9 @@ public class GeoPrepController extends Controller {
 
             if (viewState.getAxisAtBaricenter())
             {
-                x = this.barycenter.getCoords().x;
-                y = this.barycenter.getCoords().y;
-                z = this.barycenter.getCoords().z;
+                x = this.getBarycenter().getCoords().x;
+                y = this.getBarycenter().getCoords().y;
+                z = this.getBarycenter().getCoords().z;
             }
             else
             {
@@ -168,7 +167,7 @@ public class GeoPrepController extends Controller {
 
             IPoint3d pt = new IPoint3d(x, y, z);
             
-            AxisDrawLocal axisDrawLocal = new AxisDrawLocal(pt,this.view,pt);
+            AxisDrawLocal axisDrawLocal = new AxisDrawLocal(pt,this.getView(),pt);
             axisDrawLocal.draw(g);
         }
     } // end Draw
@@ -180,17 +179,17 @@ public class GeoPrepController extends Controller {
     @Override
 	public void compose()
     {
-    	Iterator<Composable> it = composers.iterator();
+    	Iterator<Composable> it = this.getComposers().iterator();
     	while(it.hasNext())
     	{
     	    Composable composable = it.next();
     	    if(composable.getVisualizable().isOn()) { composable.compose(); }
     	}
         
-        barycenter = new Vertex();
-        barycenter = this.computeBarycenter();
-        IPoint3d p3d = barycenter.getCoords();
-        this.barycenter.setCoords(InquiryView.getPoint3dTransformed(view, p3d));  
+        this.setBarycenter(new Vertex());
+        this.setBarycenter(this.computeBarycenter());
+        IPoint3d p3d = this.getBarycenter().getCoords();
+        this.getBarycenter().setCoords(InquiryView.getPoint3dTransformed(this.getView(), p3d));  
 
     }// end Compose
 
@@ -205,11 +204,10 @@ public class GeoPrepController extends Controller {
 //  ****************************************************************************
 
     /** Sets the model and calculates its baricenter. */
-    public void setModel(PrepModel mdl)
-    {
-        this.model = (GeoPrepModel)mdl;
-        barycenter = new Vertex();
-        barycenter = this.computeBarycenter();
+    public void setModel(PrepModel mdl) {
+        this.model = (GeoPrepModel) mdl;
+        this.setBarycenter(new Vertex());
+        this.setBarycenter(this.computeBarycenter());
     }
 
 //  ****************************************************************************
@@ -396,8 +394,8 @@ public class GeoPrepController extends Controller {
         		if (pd.isSelected())
         		{
         			Vertex vert = (Vertex)pd.getRepresents();
-        			index = selections.indexOf(pd.getRepresents());
-        			selections.remove(index);
+        			index = this.getSelections().indexOf(pd.getRepresents());
+        			this.getSelections().remove(index);
         			opKVFS.removeVertex(vert);
         			sel.add(opKVFS.getObjectsRemoved());
         			obj = vert;
@@ -412,8 +410,8 @@ public class GeoPrepController extends Controller {
             if (ld.isSelected())
             {
                 Edge edge = (Edge)ld.getRepresents();
-                index = selections.indexOf(ld.getRepresents());
-                selections.remove(index);
+                index = this.getSelections().indexOf(ld.getRepresents());
+                this.getSelections().remove(index);
                 opKEV.removeEdge(edge);
                 sel.add(opKEV.getObjectsRemoved());
                 obj = edge;
@@ -428,8 +426,8 @@ public class GeoPrepController extends Controller {
             if (qd.isSelected())
             {
                 Edge edge = (Edge)qd.getRepresents();
-                index = selections.indexOf(qd.getRepresents());
-                selections.remove(index);
+                index = this.getSelections().indexOf(qd.getRepresents());
+                this.getSelections().remove(index);
                 opKEV.removeEdge(edge);
                 sel.add(opKEV.getObjectsRemoved());
                 obj = edge;
@@ -444,8 +442,8 @@ public class GeoPrepController extends Controller {
             if (cb.isSelected())
             {
                 Edge edge = (Edge)cb.getRepresents();
-                index = selections.indexOf(cb.getRepresents());
-                selections.remove(index);
+                index = this.getSelections().indexOf(cb.getRepresents());
+                this.getSelections().remove(index);
                 opKEV.removeEdge(edge);
                 sel.add(opKEV.getObjectsRemoved());
                 obj = edge;
@@ -460,8 +458,8 @@ public class GeoPrepController extends Controller {
             if (cd.isSelected())
             {
                 Edge edge = (Edge)cd.getRepresents();
-                index = selections.indexOf(cd.getRepresents());
-                selections.remove(index);
+                index = this.getSelections().indexOf(cd.getRepresents());
+                this.getSelections().remove(index);
                 opKEV.removeEdge(edge);
                 sel.add(opKEV.getObjectsRemoved());
                 obj = edge;
@@ -476,8 +474,8 @@ public class GeoPrepController extends Controller {
             if (ard.isSelected())
             {
                 Edge edge = (Edge)ard.getRepresents();
-                index = selections.indexOf(ard.getRepresents());
-                selections.remove(index);
+                index = this.getSelections().indexOf(ard.getRepresents());
+                this.getSelections().remove(index);
                 opKEV.removeEdge(edge);
                 sel.add(opKEV.getObjectsRemoved());
                 obj = edge;
@@ -492,8 +490,8 @@ public class GeoPrepController extends Controller {
             if (fd.isSelected())
             {
                 Face face = (Face)fd.getRepresents();
-                index = selections.indexOf(fd.getRepresents());
-                selections.remove(index);
+                index = this.getSelections().indexOf(fd.getRepresents());
+                this.getSelections().remove(index);
                 opKF.removeFace(face);
                 sel.add(opKF.getObjectsRemoved());
                 obj = face;
@@ -506,8 +504,8 @@ public class GeoPrepController extends Controller {
             Draw dr = it_cv.next();
             if (dr.isSelected())
             {
-                index = selections.indexOf(dr.getRepresents());
-                selections.remove(index);
+                index = this.getSelections().indexOf(dr.getRepresents());
+                this.getSelections().remove(index);
                 this.getModel().getTempCurveList().remove(index);
                 obj = null;
             }
@@ -817,7 +815,7 @@ public class GeoPrepController extends Controller {
             }
 
             //Adding some border
-            DrawingArea da = view.getDrawingArea();
+            DrawingArea da = this.getView().getDrawingArea();
 
             leftUp.x = leftUp.x - 15;
             leftUp.y = leftUp.y - 15;
@@ -839,8 +837,8 @@ public class GeoPrepController extends Controller {
 	public Vertex computeBarycenter() 
     {
         PlanarSubdivision plnSub = model.getDataStructure().getPlanarSubdivision();
-        this.barycenter = ComputationalGeometry.barycentre(plnSub.getVertexList());
-        return this.barycenter;
+        this.setBarycenter(ComputationalGeometry.barycentre(plnSub.getVertexList()));
+        return this.getBarycenter();
     }
 
 //  ****************************************************************************

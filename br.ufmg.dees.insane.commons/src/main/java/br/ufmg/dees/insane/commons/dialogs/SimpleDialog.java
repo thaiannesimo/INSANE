@@ -1,28 +1,28 @@
 /*
-* INSANE - Interactive Structural Analysis Environment
-*
-* Copyright (C) 2003-2005
-* Universidade Federal de Minas Gerais
-* Escola de Engenharia
-* Departamento de Engenharia de Estruturas
-* 
-* Author's email :    insane@dees.ufmg.br
-* Author's website :  http://www.dees.ufmg.br/insane
-* 
-* This program is free software; you can redistribute it and/or
-* modify it under the terms of the GNU General Public License
-* as published by the Free Software Foundation; either version 2
-* of the License, or any later version.
-* 
-* This program is distributed in the hope that it will be useful,
-* but WITHOUT ANY WARRANTY; without even the implied warranty of
-* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-* GNU General Public License for more details.
-* 
-* You should have received a copy of the GNU General Public License
-* along with this program; if not, write to the Free Software
-* Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
-*/
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
 package br.ufmg.dees.insane.commons.dialogs;
 
 import java.awt.BorderLayout;
@@ -56,13 +56,17 @@ public abstract class SimpleDialog extends JComponent implements ActionListener 
 	private JPanel mainPane = new JPanel();
 	private JDialog dlg;
 	private JPanel confirmationPane = new JPanel();
-    private JButton btn_Ok, btn_Cancel;
+    private JButton btnOk;
+    private JButton btnCancel;
     private ResourceBundle bundle;
 	
-//*****************************************************************************
-
-    public int showDialog(InternalInterface parent, String title) 
-    {
+    /** 
+     * Shows this dialog.
+	* @param parent This dialog's parent
+	* @param title The title of this dialog
+	* @return The associated command
+	*/
+    public int showDialog(InternalInterface parent, String title) {
     	bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.Commons", parent.getLocale());
     	
 		dlg = new JDialog(parent.getOwner(), title, true);
@@ -76,22 +80,22 @@ public abstract class SimpleDialog extends JComponent implements ActionListener 
         dlg.getContentPane().setLayout(new BorderLayout());
         dlg.getContentPane().add(mainPane, BorderLayout.CENTER);
         dlg.getContentPane().add(confirmationPane, BorderLayout.SOUTH);
-        dlg.getRootPane().setDefaultButton(btn_Ok);
+        dlg.getRootPane().setDefaultButton(btnOk);
 		
         // Buttons
-        Dimension dimButtons = new Dimension(85,25);
+        Dimension dimButtons = new Dimension(85, 25);
         
-        btn_Ok = new JButton(bundle.getString("btnOk"));
-        this.setDimensionComponent(btn_Ok, dimButtons);
-        btn_Ok.addActionListener(this);
+        btnOk = new JButton(bundle.getString("btnOk"));
+        this.setDimensionComponent(btnOk, dimButtons);
+        btnOk.addActionListener(this);
 
-        btn_Cancel = new JButton(bundle.getString("btnCancel"));
-        this.setDimensionComponent(btn_Cancel, dimButtons);
-        btn_Cancel.addActionListener(this);
+        btnCancel = new JButton(bundle.getString("btnCancel"));
+        this.setDimensionComponent(btnCancel, dimButtons);
+        btnCancel.addActionListener(this);
         
         //Sets up confirmation pane
-        confirmationPane.add(btn_Ok);
-        confirmationPane.add(btn_Cancel);
+        confirmationPane.add(btnOk);
+        confirmationPane.add(btnCancel);
 
 		dlg.pack();
         dlg.setVisible(true);
@@ -102,9 +106,9 @@ public abstract class SimpleDialog extends JComponent implements ActionListener 
 	/** Shows this dialog.
 	* @param parent This dialog's parent
 	* @param title The title of this dialog
+	* @return The associated command
 	*/
-	public int showDialog(JFrame parent, String title) 
-	{
+	public int showDialog(JFrame parent, String title) {
 		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", parent.getLocale());
 		
 		dlg = new JDialog(parent, title, true);
@@ -116,71 +120,70 @@ public abstract class SimpleDialog extends JComponent implements ActionListener 
         dlg.getContentPane().setLayout(new BorderLayout());
         dlg.getContentPane().add(mainPane, BorderLayout.CENTER);
         dlg.getContentPane().add(confirmationPane, BorderLayout.SOUTH);
-        dlg.getRootPane().setDefaultButton(btn_Ok);
+        dlg.getRootPane().setDefaultButton(btnOk);
 		
         // Buttons
-        Dimension dimButtons = new Dimension(85,25);
+        Dimension dimButtons = new Dimension(85, 25);
         
-        btn_Ok = new JButton(bundle.getString("btnOk"));
-        this.setDimensionComponent(btn_Ok, dimButtons);
-        btn_Ok.addActionListener(this);
+        btnOk = new JButton(bundle.getString("btnOk"));
+        this.setDimensionComponent(btnOk, dimButtons);
+        btnOk.addActionListener(this);
 
-        btn_Cancel = new JButton(bundle.getString("btnCancel"));
-        this.setDimensionComponent(btn_Cancel, dimButtons);
-        btn_Cancel.addActionListener(this);
+        btnCancel = new JButton(bundle.getString("btnCancel"));
+        this.setDimensionComponent(btnCancel, dimButtons);
+        btnCancel.addActionListener(this);
         
         //Sets up confirmation pane
-        confirmationPane.add(btn_Ok);
-        confirmationPane.add(btn_Cancel);
+        confirmationPane.add(btnOk);
+        confirmationPane.add(btnCancel);
 
 		dlg.pack();
         dlg.setVisible(true);
         return command;
     }
 	
-//*****************************************************************************
-	
-	/** Implements method actionPerformed(ActionEvent e) of ActionListener class.
-	* @see ActionListener
-	*/
+	/** {@inheritDoc} */
 	public void actionPerformed(ActionEvent e) {
-        if (e.getSource() == btn_Ok) {
+        if (e.getSource() == btnOk) {
             command = OK_OPTION;
             approvedPerform();
-        }else{
+        } else {
             command = CANCEL_OPTION;
         }
         dlg.setVisible(false);
     }
 	
-//*****************************************************************************
-	
 	/** Does something when OK button is pressed. */
     public abstract void approvedPerform();
 	
-//*****************************************************************************
-	
+    
+	/**
+  	 * Sets the JPane for the dialog.
+	 * @param pane The pane
+	 */
 	public void setPane(JPanel pane) {
 		mainPane = pane;
 	}
 	
-//*****************************************************************************
-	
+	/**
+	 * Sets the button Enabled.
+	 * @param val True = enabled or false = disabled
+	 */
 	public void setButtonsEnabled(boolean val) {
-		btn_Cancel.setEnabled(val);
-		btn_Cancel.setEnabled(val);
+		btnCancel.setEnabled(val);
+		btnCancel.setEnabled(val);
 	}
 	
-//*****************************************************************************
-  	
-  	/** Sets the dimensions for the components. */
-  	private void setDimensionComponent(Component comp, Dimension dim)
-  	{
+  	/** 
+  	 * Sets the dimensions for the components.
+  	 * @param comp The component
+  	 * @param dim The dimension
+  	 */
+  	private void setDimensionComponent(Component comp, Dimension dim) {
   		comp.setSize(dim);
   		comp.setPreferredSize(dim);
   		comp.setMinimumSize(dim);
   		comp.setMaximumSize(dim);
   	}  	
 	
-//*****************************************************************************
 }

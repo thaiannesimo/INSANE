@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -42,14 +42,12 @@ public class SetRotationMouseCommand implements Command {
 
 	private InternalInterface intFrame;
 
-	// ****************************************************************************
-
-	/** This constructor receives a desktop */
+	/** Creates new SetRotationMouseCommand.
+	 * @param parent The parent InternalInterface
+	 */
 	public SetRotationMouseCommand(InternalInterface parent) {
 		this.intFrame = parent;
 	}
-
-	// ****************************************************************************
 
 	/**
 	 * The execute method.<br>
@@ -77,17 +75,12 @@ public class SetRotationMouseCommand implements Command {
 		rlsCmd.execute();
 	}
 
-	// ****************************************************************************
-
 	/** Impossible to undo - not implemented. */
 	public void undo() {
 	}
-
-	// ****************************************************************************
 
 	/** Impossible to redo - not implemented. */
 	public void redo() {
 	}
 
-	// ****************************************************************************
 }

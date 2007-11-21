@@ -32,12 +32,12 @@ import java.io.Serializable;
 import java.util.ArrayList;
 
 /**
- * A class representing the visualization properties
- * @author Penna, Samuel & Pitangueira, Roque & Fern�ndez, Luiz
+ * A class representing the visualization properties.
+ * @author Penna, Samuel & Pitangueira, Roque & Fernandez, Luiz
  * @since October 2007
  * @version 03/10/2007 (RLF)
  */
-public class EdgeVisualizable implements Visualizable, Serializable{
+public class EdgeVisualizable implements Visualizable, Serializable {
 	/**
 	 * 
 	 */
@@ -58,10 +58,15 @@ public class EdgeVisualizable implements Visualizable, Serializable{
 	private boolean isSelectable;
 	private ArrayList<Object> invisibleList;
 
-	public EdgeVisualizable(){
+	/**
+	 * 
+	 */
+	public EdgeVisualizable() {
 		setDefault();
 	}
-
+	
+	/** {@inheritDoc} */
+	@Override
 	public void setDefault() {
 		color = Color.YELLOW;
 		label = "";
@@ -76,72 +81,132 @@ public class EdgeVisualizable implements Visualizable, Serializable{
 		stateColor = Color.RED;
 		isSelectable = true;
 		invisibleList = new ArrayList<Object>();
-		labelPlace = (byte)1;
+		labelPlace = (byte) 1;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public Color getColor() {
 		return color;
 	}
+	
+	/** {@inheritDoc} */
+	@Override
 	public void setColor(Color color) {
 		this.color = color;
 	}
+	
+	/** {@inheritDoc} */
+	@Override
 	public String getLabel() {
 		return label;
 	}
+	
+	/** {@inheritDoc} */
+	@Override
 	public void setLabel(String label) {
 		this.label = label;
 	}
+	
+	/** {@inheritDoc} */
+	@Override
 	public Color getLabelColor() {
 		return labelColor;
 	}
+	
+	/** {@inheritDoc} */
+	@Override
 	public void setLabelColor(Color labelColor) {
 		this.labelColor = labelColor;
 	}
+	
+	/** {@inheritDoc} */
+	@Override
 	public String getLabelFontType() {
 		return labelFontType;
 	}
+	
+	/** {@inheritDoc} */
+	@Override
 	public void setLabelFontType(String labelFontType) {
 		this.labelFontType = labelFontType;
 	}
+	
+	/** {@inheritDoc} */
+	@Override
 	public int getLabelSize() {
 		return labelSize;
 	}
+	
+	/** {@inheritDoc} */
+	@Override
 	public void setLabelSize(int labelSize) {
 		this.labelSize = labelSize;
 	}
+	
+	/** {@inheritDoc} */
+	@Override
 	public byte getLabelStyle() {
 		return labelStyle;
 	}
+	
+	/** {@inheritDoc} */
+	@Override
 	public void setLabelStyle(byte labelStyle) {
 		this.labelStyle = labelStyle;
 	}
+	
+	/** {@inheritDoc} */
+	@Override
 	public boolean isLabelOn() {
 		return isLabelOn;
 	}
+	/** {@inheritDoc} */
+	@Override
 	public void setLabelOn(boolean isLabelOn) {
 		this.isLabelOn = isLabelOn;
 	}
+	
+	/** {@inheritDoc} */
+	@Override
 	public boolean isOn() {
 		return isOn;
 	}
+	
+	/** {@inheritDoc} */ 
+	@Override
 	public void setIsOn(boolean isOn) {
 		this.isOn = isOn;
 	}
+	
+	/**
+	 * Gets the width of the edge.
+	 * @return The width of the edge
+	 */
 	public float getWidth() {
 		return width;
 	}
+	
+	/**
+	 * Sets the width of the edge.
+	 * @param  width The width of the edge
+	 */
 	public void setWidth(float width) {
 		this.width = width;
 	}
+	
 	public boolean isStateOn() {
 		return isStateOn;
 	}
+	
 	public void setStateOn(boolean isStateOn) {
 		this.isStateOn = isStateOn;
 	}
+	
 	public Color getStateColor() {
 		return stateColor;
 	}
+	
 	public void setStateColor(Color stateColor) {
 		this.stateColor = stateColor;
 	}
@@ -170,4 +235,4 @@ public class EdgeVisualizable implements Visualizable, Serializable{
 		this.labelPlace = labelPlace;
 	}
 
-}//End Of This Class
+}

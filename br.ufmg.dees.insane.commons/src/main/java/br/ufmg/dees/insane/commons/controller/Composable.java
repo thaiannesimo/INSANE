@@ -1,3 +1,28 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
 package br.ufmg.dees.insane.commons.controller;
 
 import java.awt.Graphics2D;
@@ -12,25 +37,55 @@ import br.ufmg.dees.insane.util.IPoint3d;
  * @since 12/07/07
  */
 public interface Composable {
-	
-    /**
-     * 
-     */
-    public void compose();
 
-    public String getLabel();
+	/**
+	 * Composes a set of draws representing part of the graphical insane system.
+	 */
+	public void compose();
 
-    public void draw(Graphics2D g2);
+	/**
+	 * @return The compose label
+	 */
+	public String getLabel();
 
-    public void select(Point p);
+	/**
+	 * Draws the draw set into the java Graphics2D.
+	 * @param g2 The Java Graphics2D
+	 */
+	public void draw(Graphics2D g2);
 
-    public void selectAll();
-    
-    public void unSelectAll();
+	/**
+	 * Selects the draws that contains a given point.
+	 * @param p The given point
+	 */
+	public void select(Point p);
 
-    public boolean contains(IPoint3d p3d);
+	/**
+	 * Selects all the draw objects of the compose.
+	 */
+	public void selectAll();
 
-    public void setVisualizable(Visualizable visualizable);
-    
-    public Visualizable getVisualizable();
+	/**
+	 * selects all the draw objects of the compose.
+	 */
+	public void unSelectAll();
+
+	/**
+	 * Verifies if any draw contains a given point.
+	 * @param p3d The given point
+	 * @return true if contains and false if else
+	 */
+	public boolean contains(IPoint3d p3d);
+
+	/**
+	 * Sets the view characteristics of the compose.
+	 * @param visualizable A object representing the view characteristic of the compose
+	 */
+	public void setVisualizable(Visualizable visualizable);
+
+	/**
+	 * Gets the view characteristics of the compose.
+	 * @return A object representing the view characteristic of the compose
+	 */
+	public Visualizable getVisualizable();
 }

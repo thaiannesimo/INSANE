@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -23,7 +23,6 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-
 package br.ufmg.dees.insane.commons.command;
 
 import java.awt.Point;
@@ -42,31 +41,28 @@ import br.ufmg.dees.insane.util.IPoint3d;
  * @since november 2006
  * @version 15/05/2007
  */
-public class RotationMouseCommand implements Command{
+public class RotationMouseCommand implements Command {
 	
 	private InternalInterface intFrame;
-	double iniX;
-	double iniY;
-	double cX;
-	double cY;
-	double cZ;
-	boolean first = true;
+	private double iniX;
+	private double iniY;
+	private double cX;
+	private double cY;
+	private double cZ;
+	private boolean first = true;
 	
-	/**
-	 * @param parent
+	/** Creates new RotationMouseCommand.
+	 * @param parent The parent InternalInterface
 	 */
-	public RotationMouseCommand(InternalInterface parent){
+	public RotationMouseCommand(InternalInterface parent) {
 		this.intFrame = parent;
-		cX = ((Controller)intFrame.getView().getController()).getBarycenter().getCoords().x;
-		cY = ((Controller)intFrame.getView().getController()).getBarycenter().getCoords().y;
-		cZ = ((Controller)intFrame.getView().getController()).getBarycenter().getCoords().z;
+		cX = ((Controller) intFrame.getView().getController()).getBarycenter().getCoords().x;
+		cY = ((Controller) intFrame.getView().getController()).getBarycenter().getCoords().y;
+		cZ = ((Controller) intFrame.getView().getController()).getBarycenter().getCoords().z;
 	}
 	
-	/*
-	 * (non-Javadoc)
-	 * @see br.ufmg.dees.insane.commons.command.Command#execute()
-	 */
-	public void execute(){
+	/** {@inheritDoc} */
+	public void execute() {
 		intFrame.getView().getDrawingArea().setRepainting(true);
 		
 		IPoint3d p = new IPoint3d();
@@ -75,7 +71,7 @@ public class RotationMouseCommand implements Command{
 		
 		intFrame.getView().getViewState().setInAction(true);
 		
-		if(first){
+		if (first) {
 			IPoint3d pIni = new IPoint3d(intFrame.getView().getDrawingArea().getWorldPoint(new Point(intFrame.getView().getDrawingArea().getPCX(), intFrame.getView().getDrawingArea().getPCY())));
 			
 			iniX = pIni.x;
@@ -95,24 +91,24 @@ public class RotationMouseCommand implements Command{
 			intFrame.getView().getDrawingArea().repaint();
 			
 			first = false;
-		}else{
+		} else {
 			p = new IPoint3d(intFrame.getView().getDrawingArea().getWorldPoint(new Point(intFrame.getView().getDrawingArea().getDCX(), intFrame.getView().getDrawingArea().getDCY())));
 			
 			th = p.x;
 			tv = p.y;
 			
-			IPoint3d b = ((Controller)intFrame.getView().getController()).computeBarycenter().getCoords();
+			IPoint3d b = ((Controller) intFrame.getView().getController()).computeBarycenter().getCoords();
 			cX = b.x;
 			cY = b.y;
 			cZ = b.z;
 			
-			((ViewState)intFrame.getView().getViewState()).getGeoTransform().addTransformation(new Translation(-cX, -cY, -cZ));
+			((ViewState) intFrame.getView().getViewState()).getGeoTransform().addTransformation(new Translation(-cX, -cY, -cZ));
 			
-			((ViewState)intFrame.getView().getViewState()).getGeoTransform().addTransformation(new RotationInX(20 * (-tv + iniY)));
+			((ViewState) intFrame.getView().getViewState()).getGeoTransform().addTransformation(new RotationInX(20 * (-tv + iniY)));
 			
-			((ViewState)intFrame.getView().getViewState()).getGeoTransform().addTransformation(new RotationInY((20 * (th - iniX))));
+			((ViewState) intFrame.getView().getViewState()).getGeoTransform().addTransformation(new RotationInY((20 * (th - iniX))));
 			
-			((ViewState)intFrame.getView().getViewState()).getGeoTransform().addTransformation(new Translation(cX, cY, cZ));
+			((ViewState) intFrame.getView().getViewState()).getGeoTransform().addTransformation(new Translation(cX, cY, cZ));
 			
 			p = new IPoint3d(intFrame.getView().getDrawingArea().getWorldPoint(new Point(intFrame.getView().getDrawingArea().getDCX(), intFrame.getView().getDrawingArea().getDCY())));
 			iniX = p.x;
@@ -124,17 +120,12 @@ public class RotationMouseCommand implements Command{
 		}
 	}
 	
-	// *****************************************************************************
-	
-	/** Impossible to redo - Not implemented */
-	public void redo(){
+	/** Impossible to redo - Not implemented. */
+	public void redo() {
 	}
 	
-	// *****************************************************************************
-	
-	/** Impossible to undo - Not implemented */
-	public void undo(){
+	/** Impossible to undo - Not implemented. */
+	public void undo() {
 	}
 	
-	// ****************************************************************************
 }

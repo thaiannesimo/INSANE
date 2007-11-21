@@ -62,7 +62,7 @@ public class LearnController extends Controller{
 	}
 
 	public LearnController(IView view,Assembler assembler) {
-		this.view = view;
+		this.setView(view);
 		this.assembler = assembler;
 		computeBarycenter();
 		init();
@@ -70,7 +70,7 @@ public class LearnController extends Controller{
 	}
 
 	public LearnController(IView view) {
-		this.view = view;
+		this.setView(view);
 	}
 
 	public Assembler getAssembler() {
@@ -87,31 +87,31 @@ public class LearnController extends Controller{
 	public void init(){
 		this.clearComposers();
 
-		RestraintsComposer restraintsComposer = new RestraintsComposer(this.view,this.assembler);
+		RestraintsComposer restraintsComposer = new RestraintsComposer(this.getView(),this.assembler);
 		this.addComposer(restraintsComposer);
 
-		ElementsComposer elementsComposer = new ElementsComposer(this.view,this.assembler);
+		ElementsComposer elementsComposer = new ElementsComposer(this.getView(),this.assembler);
 		this.addComposer(elementsComposer);
 
-		NodesComposer nodesComposer = new NodesComposer(this.view,this.assembler);
+		NodesComposer nodesComposer = new NodesComposer(this.getView(),this.assembler);
 		this.addComposer(nodesComposer);
 
-		GaussComposer gaussComposer = new GaussComposer(this.view,this.assembler);
+		GaussComposer gaussComposer = new GaussComposer(this.getView(),this.assembler);
 		this.addComposer(gaussComposer);
 
-		ElementLoadsComposer elementLoadComposer = new ElementLoadsComposer(this.view,this.assembler);
+		ElementLoadsComposer elementLoadComposer = new ElementLoadsComposer(this.getView(),this.assembler);
 		this.addComposer(elementLoadComposer);
 
-		NodalLoadsComposer nodalLoadsComposer = new NodalLoadsComposer(this.view, this.assembler);
+		NodalLoadsComposer nodalLoadsComposer = new NodalLoadsComposer(this.getView(), this.assembler);
 		this.addComposer(nodalLoadsComposer);
 
-		AxisComposer axisComposer = new AxisComposer(this.view);
+		AxisComposer axisComposer = new AxisComposer(this.getView());
 		this.addComposer(axisComposer);
 
-		EquationsComposer equationsComposer = new EquationsComposer(this.view,this.assembler);
+		EquationsComposer equationsComposer = new EquationsComposer(this.getView(),this.assembler);
 		this.addComposer(equationsComposer);
 
-		PointsComposer pointsComposer = new PointsComposer(this.view,this.assembler);
+		PointsComposer pointsComposer = new PointsComposer(this.getView(),this.assembler);
 		this.addComposer(pointsComposer);
 	}
 
@@ -140,9 +140,9 @@ public class LearnController extends Controller{
 			Vertex v = new Vertex(""+cont++,node.getPoint());
 			vertices.add(v);
 		}
-		this.barycenter = ComputationalGeometry.barycentre(vertices);
+		this.setBarycenter(ComputationalGeometry.barycentre(vertices));
 
-		return this.barycenter;
+		return this.getBarycenter();
 	}
 
 	protected Rectangle2D.Double findMinMax(){
@@ -187,18 +187,18 @@ public class LearnController extends Controller{
 		ArrayList<Vertex> vertexSelection = new ArrayList<Vertex>();
 
 		ArrayList<Object> data = elementsData.get(element);
-		for(int j = 0; j < selections.size(); j++) {
-			if (data.contains(selections.get(j))){
+		for(int j = 0; j < this.getSelections().size(); j++) {
+			if (data.contains(this.getSelections().get(j))){
 				Vertex vertex = new Vertex();
-				if (selections.get(j) instanceof Node){
-					vertex.setCoords(element.getNaturalCoords(((Node)selections.get(j)).getPoint()));
-					vertex.setId("Node "+((Node)selections.get(j)).getLabel());
-				} else if (selections.get(j) instanceof Degeneration) {
-					vertex.setCoords(((Degeneration)selections.get(j)).getRepresentation().getNaturalcoords().toDouble());
-					vertex.setId("Gauss "+((Degeneration)selections.get(j)).getLabel());
-				} else if (selections.get(j) instanceof Vertex){
-					vertex.setCoords(element.getNaturalCoords(((Vertex)selections.get(j)).getCoords()));
-					vertex.setId(((Vertex)selections.get(j)).getId());
+				if (this.getSelections().get(j) instanceof Node){
+					vertex.setCoords(element.getNaturalCoords(((Node)this.getSelections().get(j)).getPoint()));
+					vertex.setId("Node "+((Node)this.getSelections().get(j)).getLabel());
+				} else if (this.getSelections().get(j) instanceof Degeneration) {
+					vertex.setCoords(((Degeneration)this.getSelections().get(j)).getRepresentation().getNaturalcoords().toDouble());
+					vertex.setId("Gauss "+((Degeneration)this.getSelections().get(j)).getLabel());
+				} else if (this.getSelections().get(j) instanceof Vertex){
+					vertex.setCoords(element.getNaturalCoords(((Vertex)this.getSelections().get(j)).getCoords()));
+					vertex.setId(((Vertex)this.getSelections().get(j)).getId());
 				}
 				vertexSelection.add(vertex);
 			}
@@ -208,9 +208,9 @@ public class LearnController extends Controller{
 
 	public ArrayList<Element> getElementsSelection() {
 		ArrayList<Element> elementsSelection = new ArrayList<Element>();
-		for(int count = 0; count < selections.size(); count++) {
-			if (selections.get(count) instanceof Element){
-				elementsSelection.add((Element)selections.get(count));
+		for(int count = 0; count < this.getSelections().size(); count++) {
+			if (this.getSelections().get(count) instanceof Element){
+				elementsSelection.add((Element)this.getSelections().get(count));
 			}
 		}
 
@@ -223,9 +223,9 @@ public class LearnController extends Controller{
 
 	public ArrayList<Node> getNodesSelection() {
 		ArrayList<Node> nodesSelection = new ArrayList<Node>();
-		for(int count = 0; count < selections.size(); count++) {
-			if (selections.get(count) instanceof Node){
-				nodesSelection.add((Node)selections.get(count));
+		for(int count = 0; count < this.getSelections().size(); count++) {
+			if (this.getSelections().get(count) instanceof Node){
+				nodesSelection.add((Node)this.getSelections().get(count));
 			}
 		}
 		return nodesSelection;
@@ -233,9 +233,9 @@ public class LearnController extends Controller{
 
 	public ArrayList<Vertex> getPointsSelection() {
 		ArrayList<Vertex> pointsSelection = new ArrayList<Vertex>();
-		for(int count = 0; count < selections.size(); count++) {
-			if (selections.get(count) instanceof Vertex){
-				pointsSelection.add((Vertex)selections.get(count));
+		for(int count = 0; count < this.getSelections().size(); count++) {
+			if (this.getSelections().get(count) instanceof Vertex){
+				pointsSelection.add((Vertex)this.getSelections().get(count));
 			}
 		}
 		return pointsSelection;

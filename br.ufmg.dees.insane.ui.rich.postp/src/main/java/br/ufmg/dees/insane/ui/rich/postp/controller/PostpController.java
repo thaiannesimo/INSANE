@@ -740,12 +740,12 @@ public class PostpController extends Controller{
 
     @Override
     public ArrayList<Object> getSelection(){
-        return selections;
+        return this.getSelections();
     }
 
     @Override
     public synchronized void compose(){
-        Iterator<Composable> it = composers.iterator();
+        Iterator<Composable> it = this.getComposers().iterator();
         while(it.hasNext()){
             Composable composable = it.next();
             if(composable.getVisualizable().isOn()){

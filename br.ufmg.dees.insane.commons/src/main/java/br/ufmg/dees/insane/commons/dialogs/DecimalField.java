@@ -1,28 +1,28 @@
 /*
-* INSANE - Interactive Structural Analysis Environment
-*
-* Copyright (C) 2003-2005
-* Universidade Federal de Minas Gerais
-* Escola de Engenharia
-* Departamento de Engenharia de Estruturas
-* 
-* Author's email :    insane@dees.ufmg.br
-* Author's website :  http://www.dees.ufmg.br/insane
-* 
-* This program is free software; you can redistribute it and/or
-* modify it under the terms of the GNU General Public License
-* as published by the Free Software Foundation; either version 2
-* of the License, or any later version.
-* 
-* This program is distributed in the hope that it will be useful,
-* but WITHOUT ANY WARRANTY; without even the implied warranty of
-* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-* GNU General Public License for more details.
-* 
-* You should have received a copy of the GNU General Public License
-* along with this program; if not, write to the Free Software
-* Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
-*/
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
 package br.ufmg.dees.insane.commons.dialogs;
 
 import java.awt.Toolkit;
@@ -46,11 +46,9 @@ public class DecimalField extends JTextField {
 	private static final long serialVersionUID = 1L;
 	
 	/**
-     * The number formater
+     * The number formater.
      */
     private NumberFormat format;
-	
-//*****************************************************************************
 	
     /**
      * Constructor method.
@@ -65,10 +63,11 @@ public class DecimalField extends JTextField {
         setValue(value);
     }
     
+    /**
+     * Constructor method.
+     */
     public DecimalField() {
     }
-	
-//*****************************************************************************
 	
     /**
      * Returns the field value - A double.
@@ -83,8 +82,9 @@ public class DecimalField extends JTextField {
 			String str = getText();
 			int ePos = 0;
 			ePos = str.indexOf('e');
-			if (ePos == -1)
+			if (ePos == -1) {
 				ePos = str.indexOf('E');
+			}
 			if (ePos == -1) {
 				retVal = format.parse(getText()).doubleValue();
 			} else if (ePos == 0) {
@@ -92,9 +92,9 @@ public class DecimalField extends JTextField {
 				double val = Math.pow(10, Integer.parseInt(str2));
 				String str3 = String.valueOf(val);
 				retVal = format.parse(str3).doubleValue();
-			}else {
+			} else {
 				String str1 = str.substring(0, ePos);
-				String str2 = str.substring(ePos+1);
+				String str2 = str.substring(ePos + 1);
 				double val = Double.parseDouble(str1) * Math.pow(10, Integer.parseInt(str2));
 				String str3 = String.valueOf(val);
 				retVal = format.parse(str3).doubleValue();
@@ -110,8 +110,6 @@ public class DecimalField extends JTextField {
         return retVal;
     }
 	
-//*****************************************************************************
-	
     /**
      * Sets the field value - A double.
      *
@@ -122,17 +120,28 @@ public class DecimalField extends JTextField {
     }
 	
     
-    public void removeListeners(){
-    	for(int i = 0;i<this.getActionListeners().length;i++){
+    /**
+     * Removes all the listeners.
+     */
+    public void removeListeners() {
+    	for (int i = 0; i < this.getActionListeners().length; i++) {
     		this.removeActionListener(this.getActionListeners()[i]);
     	}
     }
-//*****************************************************************************
 
-	public NumberFormat getFormat() {
+    
+    /**
+     * Gets the number format.
+     * @return The number format
+     */
+    public NumberFormat getFormat() {
 		return format;
 	}
 
+    /**
+     * Sets the number format.
+     * @param format The number format
+     */
 	public void setFormat(NumberFormat format) {
 		this.format = format;
 	}
