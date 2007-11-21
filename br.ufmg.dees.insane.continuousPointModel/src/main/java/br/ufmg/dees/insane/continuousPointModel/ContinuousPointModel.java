@@ -29,36 +29,101 @@ import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
 
 /**
- * A class representing an analysis model.
+ * A class representing an analysis model for a point.
  * @author Roque Pitangueira, Marcos Fonseca, Jamile Fuina
  * @since September 2006, last modified October 2007
  */
 public interface ContinuousPointModel {
 
+	/**
+	 * Obtains the matrix that transform the state variable to internal variable.  
+	 * @param d The matrix with the first derivatives of the shape function
+	 * @param d2 The matrix with the second derivatives of the shape function
+	 * @param n The vector with the shape functions
+	 * @param c The matrix with the coordinates
+	 * @return The matrix that transform the state variable to internal variable
+	 */
 	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c);
 
+	/**
+	 * Obtains the matrix that transform the internal variable to dual internal variable.  
+	 * @param e The material properties
+	 * @return The matrix that transform the internal variable to dual internal variable. 
+	 */
 	public IMatrix getDualInternalVariableOperator(IMatrix e);
 
+	/**
+	 * Modifies the internal variable operator accordingly the material properties.
+	 * @param e The material properties
+	 * @param p The geometric properties
+	 * @return The modified internal variable operator accordingly the material properties
+	 */
 	public IMatrix modifyInternalVariableOperator(IMatrix e, IMatrix p);
 
+	/**
+	 * Returns the number of internal variables.
+	 * @return The number of internal variables
+	 */
 	public int getNumberOfInternalVariables();
 
+	/**
+	 * Returns the number of dual internal variables.
+	 * @return The number of dual internal variables
+	 */
 	public int getNumberOfDualInternalVariables();
 
+	/**
+	 * Returns the labels of the internal variables.
+	 * @return The labels of the internal variables
+	 */
 	public String[] getInternalVariablesLabels();
 
+	/**
+	 * Returns the labels of the dual internal variables.
+	 * @return The labels of the dual internal variables
+	 */
 	public String[] getDualInternalVariablesLabels();
 
+	/**
+	 * Expands a variable vector to the 3D size.
+	 * @param a A variable vector to be expanded
+	 * @return The expanded vector
+	 */
 	public IVector expandVector(IVector a);
 
+	/**
+	 * Put a variable into a Tensor format.
+	 * @param a A variable in the vector format 
+	 * @return The tensor format
+	 */
 	public IMatrix toTensor(IVector a);
 
+	/**
+	 * Reduces a variable vector to the smaller size.
+	 * @param a The 3D vector to be reduced
+	 * @return The reduced vector
+	 */
 	public IVector reducedVector(IVector a);
 
+	/**
+	 * Put a variable into a Vector format.
+	 * @param a A variable in the Tensor format 
+	 * @return The vector format
+	 */
 	public IVector toVector(IMatrix a);
 
+	/**
+	 * Returns the Label of the point model.
+	 * @return The Label of the point model
+	 */
 	public String getLabel();
 
+	/**
+	 * Obtains the internal variable in tensor format.
+	 * @param a The state variable vector
+	 * @param b The internal variable operator
+	 * @return The internal variable tensor
+	 */
 	public IMatrix getInternalVariablesTensor(IVector a, IMatrix b);
 
 }

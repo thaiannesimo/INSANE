@@ -229,5 +229,4 @@ public class MicroplanePointModel implements ContinuousPointModel, Serializable 
 		tSimMulStress.setElement(5, (-normal.getElement(1) * normal.getElement(0) * normal.getElement(2)) * s.getElement(0) + 0.5 * (normal.getElement(2) - 2.0 * normal.getElement(1) * normal.getElement(1) * normal.getElement(2)) * s.getElement(1) + 0.5 * (normal.getElement(1) - 2.0 * normal.getElement(1) * normal.getElement(2) * normal.getElement(2)) * s.getElement(2));	//s23
 		return tSimMulStress;
 	}
-
 }

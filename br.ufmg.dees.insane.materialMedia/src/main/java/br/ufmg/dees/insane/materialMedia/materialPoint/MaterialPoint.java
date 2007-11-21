@@ -1,28 +1,28 @@
 /*
-* INSANE - Interactive Structural Analysis Environment
-*
-* Copyright (C) 2003-2005
-* Universidade Federal de Minas Gerais
-* Escola de Engenharia
-* Departamento de Engenharia de Estruturas
-* 
-* Author's email :    insane@dees.ufmg.br
-* Author's website :  http://www.dees.ufmg.br/insane
-* 
-* This program is free software; you can redistribute it and/or
-* modify it under the terms of the GNU General Public License
-* as published by the Free Software Foundation; either version 2
-* of the License, or any later version.
-* 
-* This program is distributed in the hope that it will be useful,
-* but WITHOUT ANY WARRANTY; without even the implied warranty of
-* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-* GNU General Public License for more details.
-* 
-* You should have received a copy of the GNU General Public License
-* along with this program; if not, write to the Free Software
-* Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
-*/
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
 package br.ufmg.dees.insane.materialMedia.materialPoint;
 
 import java.io.Serializable;
@@ -43,32 +43,39 @@ import br.ufmg.dees.insane.util.geometricProperties.IGeometricPoint;
  *@version 1.0
  *@since 04/05/2005
  */
-public class MaterialPoint implements Cloneable, Serializable{
+public class MaterialPoint implements Cloneable, Serializable {
 
 	private static final long serialVersionUID = 1L;
 	
 	/** The label of this MaterialPoint. */
-	protected String label;
+	private String label;
+	
     /** The IPoint3d of this MaterialPoint.*/
-	protected IPoint3d point;
+	private IPoint3d point;
+	
     /** The Material of this MaterialPoint.*/
-	protected Material material;
+	private Material material;
+	
     /** The ConstitutiveModel of this MaterialPoint.*/
-	protected ConstitutiveModel cm;
+	private ConstitutiveModel cm;
+	
     /** The ContinuousPointModel of this MaterialPoint.*/
-	protected ContinuousPointModel continuousPointModel;
+	private ContinuousPointModel continuousPointModel;
+	
     /** The Volume of this MaterialPoint.*/
-	protected IVolume volume;
+	private IVolume volume;
+	
     /** The map with constitutive variables of this MaterialPoint.*/
-	protected HashMap<Object, Object> constitutiveVariables;
+	private HashMap<Object, Object> constitutiveVariables;
+	
     /** The map with previous variables of this MaterialPoint used in nonlinear analysis.*/
-	protected HashMap<Object, Object> previousVariables;
+	private HashMap<Object, Object> previousVariables;
 
     /**Constructs a MaterialPoint and sets its Ipoint3d.
      * @param p The IPoint3d of this MaterialPoint.
      */
     public MaterialPoint(IPoint3d p) {
-        this.point=p;
+        this.point = p;
         this.volume = new IVolume();
     }
     
@@ -77,8 +84,8 @@ public class MaterialPoint implements Cloneable, Serializable{
      * @param constm The constitutiveModel of this MaterialPoint.
      */
     public MaterialPoint(IPoint3d p, ConstitutiveModel constm) {
-        this.point=p;
-        this.cm=constm;
+        this.point = p;
+        this.cm = constm;
         this.volume = new IVolume();
     }
     
@@ -88,9 +95,9 @@ public class MaterialPoint implements Cloneable, Serializable{
      * @param mat The material of this MaterialPoint.
      */
     public MaterialPoint(IPoint3d p, ConstitutiveModel constm, Material mat) {
-        this.point=p;
-        this.cm=constm;
-        this.material=mat;
+        this.point = p;
+        this.cm = constm;
+        this.material = mat;
         this.volume = new IVolume();
     }
     
@@ -101,10 +108,10 @@ public class MaterialPoint implements Cloneable, Serializable{
      * @param mat The material of this MaterialPoint.
      */
     public MaterialPoint(IPoint3d p, ConstitutiveModel constm, ContinuousPointModel am, Material mat) {
-        this.point=p;
-        this.cm=constm;
-        this.material=mat;
-        this.continuousPointModel=am;
+        this.point = p;
+        this.cm = constm;
+        this.material = mat;
+        this.continuousPointModel = am;
         this.volume = new IVolume();
     }
     
@@ -114,8 +121,8 @@ public class MaterialPoint implements Cloneable, Serializable{
      * @param d2 Other side of this MaterialPoint area.
      */
     public MaterialPoint(IPoint3d p, double d1, double d2) {
-        this.point=p;
-        this.setArea(d1,d2);
+        this.point = p;
+        this.setArea(d1, d2);
     }
     
     /**Constructs a MaterialPoint and sets its Ipoint3d, its area and its constitutiveModel.
@@ -125,9 +132,9 @@ public class MaterialPoint implements Cloneable, Serializable{
      * @param d2 Other side of this MaterialPoint area.
      */
     public MaterialPoint(IPoint3d p, ConstitutiveModel constm, double d1, double d2) {
-        this.point=p;
-        this.cm=constm;
-        this.setArea(d1,d2);
+        this.point = p;
+        this.cm = constm;
+        this.setArea(d1, d2);
     }
     
     /**Constructs a MaterialPoint and sets its Ipoint3d, its area, its material and its constitutiveModel.
@@ -138,10 +145,10 @@ public class MaterialPoint implements Cloneable, Serializable{
      * @param mat The material of this MaterialPoint.
      */
     public MaterialPoint(IPoint3d p, ConstitutiveModel constm,  Material mat, double d1, double d2) {
-        this.point=p;
-        this.cm=constm;
-        this.setArea(d1,d2);
-        this.material=mat;
+        this.point = p;
+        this.cm = constm;
+        this.setArea(d1, d2);
+        this.material = mat;
     }
     
     /**Constructs a MaterialPoint and sets its Ipoint3d, its area, its material and its constitutiveModel.
@@ -153,11 +160,11 @@ public class MaterialPoint implements Cloneable, Serializable{
      * @param mat The material of this MaterialPoint.
      */
     public MaterialPoint(IPoint3d p, ConstitutiveModel constm, ContinuousPointModel am, Material mat, double d1, double d2) {
-        this.point=p;
-        this.cm=constm;
-        this.setArea(d1,d2);
-        this.material=mat;
-        this.continuousPointModel=am;
+        this.point = p;
+        this.cm = constm;
+        this.setArea(d1, d2);
+        this.material = mat;
+        this.continuousPointModel = am;
     }
     
     /**Constructs a MaterialPoint without fields.*/
@@ -230,12 +237,14 @@ public class MaterialPoint implements Cloneable, Serializable{
         this.point = p;
     }
 
-    /** Sets the coordinates of this MaterialPoint.
-     * @param p The array with this MaterialPoint coordinates.
+    /** 
+     * Sets the coordinates of this MaterialPoint.
+     * @param y The Y coordinate of the point
+     * @param z The Z coordinate of the point
      */
     public void setPoint(double y, double z) {
         IPoint3d p = new IPoint3d(0, y, z);
-        this.point=p;
+        this.point = p;
     }
     /** Returns the Volume of this MaterialPoint.
      * @return The Volume.
@@ -251,22 +260,26 @@ public class MaterialPoint implements Cloneable, Serializable{
         return this.volume.volume();
     }
     
-    /** Sets the volume of this MaterialPoint.
-     * @param volume The volume of this MaterialPoint.
+    /** 
+     * Sets the volume of this MaterialPoint.
+     * @param dx The X size of the volume
+     * @param dy The Y size of the volume
+     * @param dz The Z size of the volume
      */
     public void setVolume(double dx, double dy, double dz) {
         this.volume = new IVolume(dx, dy, dz);
     }
     
-    /** Sets the volume of this MaterialPoint.
-     * @param volume The volume of this MaterialPoint.
+    /** 
+     * Sets the volume of this MaterialPoint.
+     * @param v The volume of this MaterialPoint.
      */
     public void setVolume(IVolume v) {
         this.volume = v;
     }
     /** Sets the area of this MaterialPoint.
-     * @param dx One side of this MaterialPoint area.
-     * @param dy Other side of this MaterialPoint area.
+     * @param dy The Y size of the area.
+     * @param dz The Z size of the area.
      */
     public void setArea(double dy, double dz) {
         this.volume = new IVolume(dy, dz);
@@ -310,6 +323,20 @@ public class MaterialPoint implements Cloneable, Serializable{
         previousVariables.put(key, obj);
     }
     
+    /** Sets a hashMap to the previous variables.
+     * @param pv A HashMap The key to set the point object.
+     */
+    public void setPreviousVariablesMap(HashMap<Object, Object> pv) {
+        previousVariables = pv;
+    }
+    
+    /** 
+     * Gets a hashMap with the previous variables.
+     * @return A hashMap with the previous variables
+     */
+    public HashMap<Object, Object> getPreviousVariablesMap() {
+        return previousVariables;
+    }
     /** Returns the Constitutive variables object of this MaterialPoint.
      * @param key The key of the Constitutive variables object of this MaterialPoint.
      * @return The Constitutive variables object of this MaterialPoint.
@@ -334,7 +361,25 @@ public class MaterialPoint implements Cloneable, Serializable{
         constitutiveVariables.put(key, obj);
     }
     
-    /**Inits a MaterialPoint's HashMap*/
+    /** Sets a HashMap to the Constitutive variables.
+     * @param cv The HasMap to be set.
+     */
+    public void setConstitutiveVariablesMap(HashMap<Object, Object> cv) {
+        constitutiveVariables = cv;
+    }
+    
+    /** 
+     * Gets the HashMap with the Constitutive variables.
+     * @return The HashMap with the Constitutive variables.
+     */
+    public HashMap<Object, Object>  getConstitutiveVariablesMap() {
+        return constitutiveVariables;
+    }
+    
+    /**
+     * Inits the MaterialPoint's HashMap.
+     *
+     */
     public void init() {
         this.constitutiveVariables = new HashMap<Object, Object>(this.cm.getNumberOfVariables());
         this.previousVariables = new HashMap<Object, Object>(this.cm.getNumberOfPreviousVariables());
@@ -343,13 +388,11 @@ public class MaterialPoint implements Cloneable, Serializable{
     
     /** Asks to the constitutive model to update the internal variables of this material point.
     */
-    public void update(){
+    public void update() {
         this.cm.update(this.previousVariables, this.constitutiveVariables);
     }
     
-    /* (non-Javadoc)
-     * @see java.lang.Object#clone()
-     */
+    /** {@inheritDoc} */
     @Override
 	public Object clone() throws CloneNotSupportedException {
         MaterialPoint mp = new MaterialPoint();
@@ -357,7 +400,7 @@ public class MaterialPoint implements Cloneable, Serializable{
         mp.point = this.point;
         mp.material = this.material;
         mp.cm = this.cm;
-        mp.continuousPointModel=this.continuousPointModel;
+        mp.continuousPointModel = this.continuousPointModel;
         mp.volume = this.volume;
     	return mp;
     }
@@ -365,7 +408,7 @@ public class MaterialPoint implements Cloneable, Serializable{
     /** Returns the DualInternalVariable of this MaterialPoint.
      * @param v the InternalVariable of this MaterialPoint.
      * @return The DualInternalVariable of this MaterialPoint.
-     * @throws Exception 
+     * @throws Exception To prevent invalid data
      */
     public IVector getDualInternalVariables(IVector v) throws Exception {
         return this.getCm().mountDualInternalVariableVector(v, this.getContinuousPointModel(), this.getMaterial(), this.getConstitutiveVariables(), this.getPreviousVariables());
