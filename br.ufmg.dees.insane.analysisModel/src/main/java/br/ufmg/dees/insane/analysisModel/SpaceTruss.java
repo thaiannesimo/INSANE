@@ -327,5 +327,12 @@ public class SpaceTruss extends FrameElmAnalysis {
 		IMatrix mat = new IMatrix(6, 6);
 		return (mat);
 	}
+
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getLocalGeoNonLinearStiffnessMatrix(double[] properties) {
+		// TODO Auto-generated method stub
+		return null;
+	}
 	
 }

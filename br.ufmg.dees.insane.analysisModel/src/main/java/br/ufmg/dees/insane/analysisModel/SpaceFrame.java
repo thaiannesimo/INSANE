@@ -535,5 +535,12 @@ public class SpaceFrame extends FrameElmAnalysis {
 		IMatrix mat = new IMatrix(12, 12);
 		return (mat);
 	}
+
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getLocalGeoNonLinearStiffnessMatrix(double[] properties) {
+		// TODO Auto-generated method stub
+		return null;
+	}
 	
 }

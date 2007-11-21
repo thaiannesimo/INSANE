@@ -57,7 +57,7 @@ public class Frame extends SolidMech {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getC(Element e) {
+	public IMatrix getC(Element e) throws Exception {
 
 		FrameElement e1 = (FrameElement) e;
 
@@ -92,7 +92,7 @@ public class Frame extends SolidMech {
 
 	/** {@inheritDoc} */
 	@Override
-	public IVector getF(Element e) {
+	public IVector getF(Element e) throws Exception {
 		IVector e1 = new IVector(((FrameElement) e).getNumberOfDegreesOfFreedom());
 		return e1;
 	}
@@ -466,7 +466,7 @@ public class Frame extends SolidMech {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getIncrementalC(Element e) {
+	public IMatrix getIncrementalC(Element e) throws Exception {
 		// TODO Auto-generated method stub
 		return null;
 	}

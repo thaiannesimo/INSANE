@@ -47,6 +47,13 @@ public abstract class FrameElmAnalysis implements AnalysisModel, Serializable {
 	public abstract IMatrix getLocalStiffnessMatrix(double[] properties);
 
 	/**
+	 * Returns the local geometrically non-linear stiffness matrix for the type of FrameAnalysisModel.
+	 * @param properties The properties array for the element.
+	 * @return The local geometrically non-linear stiffness matrix for the type of FrameAnalysisModel.
+	 */
+	public abstract IMatrix getLocalGeoNonLinearStiffnessMatrix(double[] properties);
+	
+	/**
 	 * Returns the local mass matrix for the type of FrameAnalysisModel.
 	 * @param properties The properties array for the element.
 	 * @return The local mass matrix for the type of FrameAnalysisModel.
