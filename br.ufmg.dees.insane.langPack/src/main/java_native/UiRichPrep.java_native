@@ -292,10 +292,11 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgSelectMsg", "Select some elements."},
 		{"dlgSelectNode", "Select some nodes."},
 		{"dlgSelectFramedEl", "Select any framed elements."},
+		{"dlgSelectEl", "Select framed elements or \nboundaries of plane elements."},
 		{"dlgSelectPlaneEl", "Select any plane elements."},
 		{"dlgSelectFace", "Select two faces to make a hole."},
 		{"dlgSelectHole", "Select the hole that will be removed."},
-		{"dlgExistFace", "Already exist a face ot hole inside this bondary."},
+		{"dlgExistFace", "Already exist a face or hole inside this bondary."},
 
 		//Bug report dialog
 		{"bug1", "For comments, feedback and bug reports, please send a mail to:"},
@@ -664,7 +665,7 @@ public class UiRichPrep extends ListResourceBundle {
 
 		// Element Point Loads Dialog
 		{"dlgElPtLoads_msg0", "Point loads at element"},
-		{"dlgElPtLoads_msg1", "Loadings."},
+		{"dlgElPtLoads_msg1", "Point load by loading."},
 		{"dlgElPtLoads_msg2", "Point loads to the selected loading"},
 		{"dlgElPtLoads_msg3", "Example"},
 		{"dlgElPtLoads_msg4", "Select one load at table."},
@@ -672,11 +673,15 @@ public class UiRichPrep extends ListResourceBundle {
 
 		// Element Line Loads Dialog
 		{"dlgElLineLoads_msg0", "Line loads at element"},
-		{"dlgElLineLoads_msg1", "Loadings"},
+		{"dlgElLineLoads_msg1", "Line loads by loadings"},
 		{"dlgElLineLoads_msg2", "Point loads to the selected line loading"},
 		{"dlgElLineLoads_msg3", "Example"},
 		{"dlgElLineLoads_msg4", "Select one load at table."},
 		{"dlgElLineLoads_msg5", "Line loads."},
+		{"dlgElLineLoads_msg6", "Elem: "},
+		{"dlgElLineLoads_msg7", "Load nº "},
+		{"dlgElLineLoads_msg8", "Segment: "},
+		
 
 
 		// ReferencePoint Dialog

@@ -77,7 +77,7 @@ public class FramedPointLoadsComposer implements Composable{
 			{
 				MeshLoading currentLoading = loadingList.get(i);
     			
-				ArrayList<MeshPointLoad> mplList = currentLoading.getElmPointLoad(elem);
+				ArrayList<MeshPointLoad> mplList = currentLoading.getElmPointLoad(elem.getId());
 				
 				if (mplList != null)
 				{

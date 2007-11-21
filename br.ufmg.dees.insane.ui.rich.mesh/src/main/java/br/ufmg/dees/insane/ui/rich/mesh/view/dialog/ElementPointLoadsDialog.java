@@ -63,9 +63,6 @@ public class ElementPointLoadsDialog extends JDialog implements ActionListener {
     private JButton btn_AddPointLoad, btn_RemovePointLoad;
     private JList loadingList; 
 
-    public double Fx, Fy, Fz, Mx, My, Mz;
-    public double x, y, z;
-
     private InternalInterfaceMesh intFrame;
     private int w;
     private Container container;
@@ -75,7 +72,7 @@ public class ElementPointLoadsDialog extends JDialog implements ActionListener {
 	private Edge firstElem;
 	private MeshPrepController controller;
 	private ArrayList<Edge> elementList;
-	private String AnalysisType;
+	private String analysisType;
 	private int loadingIndex = 0;
 	private int vRef = 1;
     private JTable tablePointLoads;
@@ -93,7 +90,7 @@ public class ElementPointLoadsDialog extends JDialog implements ActionListener {
     	this.firstElem = elementList.get(0);
     	this.lenght = lenght;
     	this.meshModel = intFrame.getController().getMeshModel();
-    	this.AnalysisType = meshModel.getGlobalAnalysisModel();
+    	this.analysisType = meshModel.getGlobalAnalysisModel();
     	this.controller = (MeshPrepController)this.intFrame.getController();
     	this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
     	this. w = 635;
@@ -116,27 +113,27 @@ public class ElementPointLoadsDialog extends JDialog implements ActionListener {
   		nf.setMinimumFractionDigits(3);
   		
     	String anType = "";
-    	if (AnalysisType.equals("Beam"))
+    	if (analysisType.equals("Beam"))
     	{
     		anType = bundle.getString("dlgAnalysis_msg1");
     	}
-    	else if (AnalysisType.equals("PlaneFrame"))
+    	else if (analysisType.equals("PlaneFrame"))
     	{
     		anType = bundle.getString("dlgAnalysis_msg2");
     	}
-    	else if (AnalysisType.equals("PlaneTruss"))
+    	else if (analysisType.equals("PlaneTruss"))
     	{
     		anType = bundle.getString("dlgAnalysis_msg3");
     	}
-    	else if (AnalysisType.equals("Grid"))
+    	else if (analysisType.equals("Grid"))
     	{
     		anType = bundle.getString("dlgAnalysis_msg4");
     	}
-    	else if (AnalysisType.equals("SpaceFrame"))
+    	else if (analysisType.equals("SpaceFrame"))
     	{
     		anType = bundle.getString("dlgAnalysis_msg5");
     	}
-    	else if (AnalysisType.equals("SpaceTruss"))
+    	else if (analysisType.equals("SpaceTruss"))
     	{
     		anType = bundle.getString("dlgAnalysis_msg6");
     	}
@@ -401,7 +398,14 @@ public class ElementPointLoadsDialog extends JDialog implements ActionListener {
     	
     	for(int i=0; i<nL; i++)
     	{ 
-    		loadsName[i] = loadingList.get(i).getLabel();
+    		MeshLoading currentLoading = loadingList.get(i);
+    		
+    		int nPointLoads = 0;
+    		ArrayList<MeshPointLoad> mpl = currentLoading.getElmPointLoad(firstElem.getId());
+    		if (mpl != null) {
+    			nPointLoads = mpl.size();
+    		}
+    		loadsName[i] = currentLoading.getLabel() + " ( " + nPointLoads + " )";
     	}
 
     	 return loadsName;
@@ -456,10 +460,9 @@ public class ElementPointLoadsDialog extends JDialog implements ActionListener {
     	
     	ArrayList<IPoint3d> loadCoords = new ArrayList<IPoint3d>();
         
-    	for (int m=0; m<this.elementList.size(); m++)
-        {
+    	for (int m = 0; m < this.elementList.size(); m++) {
         	Edge el = elementList.get(m);
-    		double delta[] = this.getDelta(el, dist);
+    		double[] delta = this.getDelta(el, dist);
         	IPoint3d p3d = new IPoint3d(el.getVStart().getCoords().x + delta[0], 
         								el.getVStart().getCoords().y + delta[1], 
         								el.getVStart().getCoords().z + delta[2]);
@@ -469,9 +472,9 @@ public class ElementPointLoadsDialog extends JDialog implements ActionListener {
         // Updates the Table
     	Object[] newLine = new Object[10];
     	newLine[0] = tablePointLoads.getRowCount() + 1;
-    	newLine[1] = ""+loadCoords.get(0).getX();
-    	newLine[2] = ""+loadCoords.get(0).getY();
-    	newLine[3] = ""+loadCoords.get(0).getZ();
+    	newLine[1] = "" + loadCoords.get(0).getX();
+    	newLine[2] = "" + loadCoords.get(0).getY();
+    	newLine[3] = "" + loadCoords.get(0).getZ();
     	newLine[4] = "0.0";
     	newLine[5] = "0.0";
     	newLine[6] = "0.0";
@@ -501,9 +504,13 @@ public class ElementPointLoadsDialog extends JDialog implements ActionListener {
         	mpl.setLoad(dpv);
         	mpl.setRelativeDistance(dist);
         	mpl.setCoord(loadCoords.get(k));
-        	currentLoading.addPointLoad(elem, mpl);
+        	currentLoading.addPointLoad(elem.getId(), mpl);
         }
     	
+		loadingList.setListData(this.updateLoadingList());
+		loadingList.repaint();
+		loadingList.setSelectedIndex(loadingIndex);
+        
     	btn_CalcCoords.setEnabled(true);
     	btn_ClearLoads.setEnabled(true);
     	btn_Apply.setEnabled(true);
@@ -518,31 +525,43 @@ public class ElementPointLoadsDialog extends JDialog implements ActionListener {
     	
         int sel = tablePointLoads.getSelectedRow();
         
-        MeshLoading currentLoading = meshModel.getLoadingList().get(loadingIndex);
-        
-        for (int k=0; k<this.elementList.size(); k++)
-        {
-        	Edge elem = elementList.get(k);
-        	ArrayList<MeshPointLoad>  ptLoadlist = currentLoading.getElmPointLoads().get(elem);
-            if (!ptLoadlist.isEmpty()) 
-            { 
-            	ptLoadlist.remove(sel);
+        if (sel >= 0) {
+            MeshLoading currentLoading = meshModel.getLoadingList().get(loadingIndex);
+            
+            for (int k=0; k<this.elementList.size(); k++)
+            {
+            	Edge elem = elementList.get(k);
+            	ArrayList<MeshPointLoad>  ptLoadlist = currentLoading.getElmPointLoads().get(elem.getId());
+                if (!ptLoadlist.isEmpty()) 
+                { 
+                	ptLoadlist.remove(sel);
+                }
             }
-        }
-        controller.getMeshModel().update();
-    	
-        tableModel.removeRow(sel);
+            controller.getMeshModel().update();
+        	
+            tableModel.removeRow(sel);
 
-        for (int k=0; k<tablePointLoads.getRowCount(); k++)
-        { 
-        	tableModel.setValueAt(k+1, k, 0); 
-        }
+            for (int k=0; k<tablePointLoads.getRowCount(); k++)
+            { 
+            	tableModel.setValueAt(k+1, k, 0); 
+            }
 
-        if (tablePointLoads.getRowCount() < 0) 
-        {
-	    	btn_CalcCoords.setEnabled(false);
-	    	btn_ClearLoads.setEnabled(false);
-	    	btn_Apply.setEnabled(false);
+            if (tablePointLoads.getRowCount() < 0) 
+            {
+    	    	btn_CalcCoords.setEnabled(false);
+    	    	btn_ClearLoads.setEnabled(false);
+    	    	btn_Apply.setEnabled(false);
+            }	
+            
+    		loadingList.setListData(this.updateLoadingList());
+    		loadingList.repaint();
+    		loadingList.setSelectedIndex(loadingIndex);
+        }
+        else {
+			Toolkit.getDefaultToolkit().beep();
+			String msg = bundle.getString("dlgElPtLoads_msg4");
+			JOptionPane.showMessageDialog(this, msg,
+					bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
         }
     }
         
@@ -559,7 +578,7 @@ public class ElementPointLoadsDialog extends JDialog implements ActionListener {
         {
         	Edge elem = elementList.get(k);
             
-        	ArrayList<MeshPointLoad> ptLoadlist = currentLoading.getElmPointLoads().get(elem);
+        	ArrayList<MeshPointLoad> ptLoadlist = currentLoading.getElmPointLoads().get(elem.getId());
 
     		try 
     		{
@@ -600,7 +619,7 @@ public class ElementPointLoadsDialog extends JDialog implements ActionListener {
 		{
 	    	MeshLoading currentLoading = meshModel.getLoadingList().get(loadingIndex);
 	    	
-	    	ArrayList<MeshPointLoad> pointloadList = currentLoading.getElmPointLoad(firstElem);
+	    	ArrayList<MeshPointLoad> pointloadList = currentLoading.getElmPointLoad(firstElem.getId());
 			
 	    	if (pointloadList != null)
 			{
@@ -627,7 +646,7 @@ public class ElementPointLoadsDialog extends JDialog implements ActionListener {
     	{
 	    	MeshLoading currentLoading = meshModel.getLoadingList().get(loadingIndex);
 	    	
-	    	ArrayList<MeshPointLoad> pointloadList = currentLoading.getElmPointLoad(firstElem);
+	    	ArrayList<MeshPointLoad> pointloadList = currentLoading.getElmPointLoad(firstElem.getId());
 			if (pointloadList != null)
 			{
 		        if (pointloadList.isEmpty()) 
@@ -769,7 +788,7 @@ public class ElementPointLoadsDialog extends JDialog implements ActionListener {
 		        for (int i=0; i<this.elementList.size(); i++)
 		        {
 		        	Edge elem = elementList.get(i);
-			        ArrayList<MeshPointLoad> ptLoadlist = currentLoading.getElmPointLoads().get(elem);
+			        ArrayList<MeshPointLoad> ptLoadlist = currentLoading.getElmPointLoads().get(elem.getId());
 			        MeshPointLoad mpl = ptLoadlist.get(current_pl);
 			        mpl.setRelativeDistance(dist);
 		        }
@@ -829,32 +848,32 @@ public class ElementPointLoadsDialog extends JDialog implements ActionListener {
      	@Override
      	public boolean isCellEditable(int r, int c) 
      	{
-        	if (AnalysisType.equals("Beam"))
+        	if (analysisType.equals("Beam"))
         	{
         		// Only Fy, Mz
         		return c==5 || c==9;
         	}
-        	else if (AnalysisType.equals("PlaneFrame"))
+        	else if (analysisType.equals("PlaneFrame"))
         	{
         		// Only Fx, Fy, Mz
         		return c==4 || c==5 || c==9;
         	}
-        	else if (AnalysisType.equals("PlaneTruss"))
+        	else if (analysisType.equals("PlaneTruss"))
         	{
         		// Only Fx, Fy
         		return c==4 || c==5;
         	}
-        	else if (AnalysisType.equals("Grid"))
+        	else if (analysisType.equals("Grid"))
         	{
         		// Only Fy, Mx, Mz
         		return c==5 || c==7 || c==9;
         	}
-        	else if (AnalysisType.equals("SpaceFrame"))
+        	else if (analysisType.equals("SpaceFrame"))
         	{
         		// Only Fx, Fy, Fz, Mx, My, Mz
         		return c==4 || c==5 || c==6 ||  c==7 || c==8 || c==9;
         	}
-        	else if (AnalysisType.equals("SpaceTruss"))
+        	else if (analysisType.equals("SpaceTruss"))
         	{
         		// Only Fx, Fy, Fz
         		return c==4 || c==5 || c==6;

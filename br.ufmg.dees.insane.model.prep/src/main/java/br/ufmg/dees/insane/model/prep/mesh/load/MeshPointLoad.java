@@ -1,29 +1,31 @@
 /*
-* INSANE - Interactive Structural Analysis Environment
-*
-* Copyright (C) 2003-2005
-* Universidade Federal de Minas Gerais
-* Escola de Engenharia
-* Departamento de Engenharia de Estruturas
-* 
-* Author's email :    insane@dees.ufmg.br
-* Author's website :  http://www.dees.ufmg.br/insane
-* 
-* This program is free software; you can redistribute it and/or
-* modify it under the terms of the GNU General Public License
-* as published by the Free Software Foundation; either version 2
-* of the License, or any later version.
-* 
-* This program is distributed in the hope that it will be useful,
-* but WITHOUT ANY WARRANTY; without even the implied warranty of
-* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-* GNU General Public License for more details.
-* 
-* You should have received a copy of the GNU General Public License
-* along with this program; if not, write to the Free Software
-* Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
-*/
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
 package br.ufmg.dees.insane.model.prep.mesh.load;
+
+import java.io.Serializable;
 
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
@@ -34,7 +36,7 @@ import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
  * @since  September 2003, modified October 2007
  */
 
-public class MeshPointLoad implements java.io.Serializable {
+public class MeshPointLoad implements Serializable {
 	
 	private static final long serialVersionUID = 1L;
 
@@ -50,7 +52,7 @@ public class MeshPointLoad implements java.io.Serializable {
 	/**
 	 * Constructs a new PointLoad.
 	 */
-	public MeshPointLoad(){
+	public MeshPointLoad() {
 		load = new DoublePointValues();
 	}
 	
@@ -58,7 +60,7 @@ public class MeshPointLoad implements java.io.Serializable {
 	 * Constructs a new PointLoad as a copy of the given one.
 	 * @param pl the PointLoad to be copied
 	 */
-	public MeshPointLoad(MeshPointLoad pl){
+	public MeshPointLoad(MeshPointLoad pl) {
 		this.setCoord(pl.getCoord().x, pl.getCoord().y, pl.getCoord().z);
 		this.setLoad(new DoublePointValues(pl.getLoads()));
 	}
@@ -67,7 +69,7 @@ public class MeshPointLoad implements java.io.Serializable {
 	 * Returns the size of this PointLoad.
 	 * @return The size for this PointLoad
 	 */
-	public int getSize(){
+	public int getSize() {
 		return load.getSize();
 	}
 	
@@ -75,7 +77,7 @@ public class MeshPointLoad implements java.io.Serializable {
 	*@param a The position of the load.
 	*@return The force at the specified position.
 	*/
-	public double getLoad(int a){
+	public double getLoad(int a) {
 		return (load.getDoublePointValue(a));
 	}
 	
@@ -90,7 +92,7 @@ public class MeshPointLoad implements java.io.Serializable {
 	*@param a The position of the force.
 	*@param b The force at the specified position.
 	*/
-	public void setLoad(int a, double b){
+	public void setLoad(int a, double b) {
 		load.setPointValueAsDouble(a, b);
 	}
 	
@@ -98,7 +100,7 @@ public class MeshPointLoad implements java.io.Serializable {
 	 * Set the force of this PointLoad.
 	 * @param a  The DoublePointValues with all possible forces of this PointLoad.
 	 */
-	public void setLoad(DoublePointValues a){
+	public void setLoad(DoublePointValues a) {
 		load = a;
 	}
 	
@@ -147,7 +149,5 @@ public class MeshPointLoad implements java.io.Serializable {
 	 */
 	public void setRelativeDistance(double relativeDistance) {
 		this.relativeDistance = relativeDistance;
-	}
-	
-	
+	}	
 }

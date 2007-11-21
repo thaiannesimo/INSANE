@@ -25,6 +25,8 @@
  */
 package br.ufmg.dees.insane.model.prep.mesh.load;
 
+import java.io.Serializable;
+
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 
 /**
@@ -32,7 +34,7 @@ import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
  * @author Flavio Fonseca, Roque Pitangueira
  * @since  October 2007
  */
-public class MeshInitialEquivalentNodalLoad implements java.io.Serializable {
+public class MeshInitialEquivalentNodalLoad implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 

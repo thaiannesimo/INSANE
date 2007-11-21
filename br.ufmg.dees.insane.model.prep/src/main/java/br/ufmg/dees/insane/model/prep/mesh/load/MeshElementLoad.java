@@ -25,25 +25,26 @@
  */
 package br.ufmg.dees.insane.model.prep.mesh.load;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 
 /**
  * A class representing a distributed load.<br>
  * It may be a constant distributed load, a trapezoidal distributed load or a triangular distributed load.
- * @author  Flavio Fonseca, Roque Pitangueira
- * @since  September 2003, modified August 2007
+ * @author  Ferreira, Reginaldo & Roque Pitangueira
+ * @since  September 2003, modified November 2007
  */
-public class MeshElementLoad implements java.io.Serializable {
+public class MeshElementLoad implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
 	/** An ArrayList containing the multiple PointLoads which form this ElementLoad. */
-	protected ArrayList<MeshPointLoad> pointLoads;
+	private ArrayList<MeshPointLoad> pointLoads;
 	
 	/**
 	 * Constructs a new ElementLoad.
 	 */
-	public MeshElementLoad(){
+	public MeshElementLoad() {
 		pointLoads = new ArrayList<MeshPointLoad>();
 	}
 	
@@ -51,7 +52,7 @@ public class MeshElementLoad implements java.io.Serializable {
 	 * Returns the number of loads of this ElementLoad.
 	 * @return The number of loads of this ElementLoad.
 	 */
-	public int getNumberOfLoads(){
+	public int getNumberOfLoads() {
 		return (pointLoads.size());
 	}
 
