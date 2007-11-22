@@ -33,12 +33,13 @@ import java.util.Observer;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 
 /** 
- * A class representing ConsoleNonLinearWriter
+ * A class representing ConsoleNonLinearWriter.
  * @author Marcos Fonseca
  * @since 18/11/2005, last modified October 2007
  */
-public class ConsoleNonLinearWriter implements Observer{
+public class ConsoleNonLinearWriter implements Observer {
 
+	/** {@inheritDoc} */
 	@Override
 	public void update(Observable o, Object arg) {
 
@@ -50,13 +51,13 @@ public class ConsoleNonLinearWriter implements Observer{
 		DecimalFormat fmt2 = new DecimalFormat();
 		fmt2.applyPattern("000");
 
-		String s = "STEP-"+String.valueOf(fmt2.format(((StaticEquilibriumPath)arg).getStep().getLabel()))
-			+ "\tLOAD_FACTOR="+String.valueOf(fmt.format(((StaticEquilibriumPath)arg).getStep().getLoadFactorTotal()))
-				+"\tINTERACTION-"+String.valueOf(fmt2.format(((StaticEquilibriumPath)arg).getStep().getCurrentIteration()))
-					+"\tERROR="+String.valueOf(fmt.format(((StaticEquilibriumPath)arg).getStep().getCurrentError()));
+		String s = "STEP-" + String.valueOf(fmt2.format(((StaticEquilibriumPath) arg).getStep().getLabel()))
+			+ "\tLOAD_FACTOR=" + String.valueOf(fmt.format(((StaticEquilibriumPath) arg).getStep().getLoadFactorTotal()))
+				+ "\tINTERACTION-" + String.valueOf(fmt2.format(((StaticEquilibriumPath) arg).getStep().getCurrentIteration()))
+					+ "\tERROR=" + String.valueOf(fmt.format(((StaticEquilibriumPath) arg).getStep().getCurrentError()));
 
-		if(((StaticEquilibriumPath)arg).getStep().getConvergence()) {
-			s+="\t***CONVERGENCE***\n";
+		if (((StaticEquilibriumPath) arg).getStep().getConvergence()) {
+			s += "\t***CONVERGENCE***\n";
 		}
 		System.out.println(s);
 	}

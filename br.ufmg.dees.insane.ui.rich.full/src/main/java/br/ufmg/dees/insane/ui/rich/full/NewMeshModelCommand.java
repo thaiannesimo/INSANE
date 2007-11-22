@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -62,14 +62,14 @@ public class NewMeshModelCommand implements Command {
 
 	/**
 	 * This constructor receives frame.
+	 * @param owner The owner InsaneInterface
 	 */
-	public NewMeshModelCommand(InsaneInterface owner)
-	{
+	public NewMeshModelCommand(InsaneInterface owner) {
 		this.frame = owner;
 	}
 
 	/**
-	 * Makes the model
+	 * Makes the model.
 	 */
 	public void execute() {		
 		this.intFrame = (InternalInterfaceGeo) this.frame.getActiveInternalFrame();
@@ -96,36 +96,35 @@ public class NewMeshModelCommand implements Command {
 		}
 
 		// Opening a dialog to show the GeoDataStructure.
-		if (geoDataStructure.getNumberOfFaces() != 0)
-		{
+		if (geoDataStructure.getNumberOfFaces() != 0) {
 			String geoDataTxt = bundle.getString("cmdParserGM_msg4");
-			geoDataTxt += "\n"  + bundle.getString("cmdParserGM_msg1") + geoDataStructure.getNumberOfEdge() + 
-			"   " + bundle.getString("cmdParserGM_msg2") + geoDataStructure.getNumberOfFaces() + "\n";
+			geoDataTxt += "\n"  + bundle.getString("cmdParserGM_msg1") + geoDataStructure.getNumberOfEdge()
+			+ "   " + bundle.getString("cmdParserGM_msg2") + geoDataStructure.getNumberOfFaces() + "\n";
 			geoDataTxt += "\n"  + bundle.getString("cmdParserGM_msg3");
 
 			int value = JOptionPane.showConfirmDialog(frame, geoDataTxt,
 					bundle.getString("cmdParserGM_msg0"), JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE);
-			if (value == JOptionPane.YES_OPTION)
-			{ 
+			if (value == JOptionPane.YES_OPTION) { 
 				// The edges and regions will be transformed in a face.
-				if (!circleList.isEmpty()) { this.showMessage(); }
-				else { combOption = "COMB"; }
-			}
-			else
-			{ 
+				if (!circleList.isEmpty()) {
+					this.showMessage(); 
+				} else {
+					combOption = "COMB"; 
+				}
+			} else { 
 				// Only the regions will be transformed in a face.
 				combOption = "PLANE";
 			}
-		}
-		else
-		{
+		} else {
 			// This is a especial case where exists only framed elements.
-			if (!circleList.isEmpty()) { this.showMessage(); }
-			else { combOption = "FRAMED"; }
+			if (!circleList.isEmpty()) {
+				this.showMessage(); 
+			} else {
+				combOption = "FRAMED"; 
+			}
 		}
 
-		if (combOption != null)
-		{
+		if (combOption != null) {
 			parser.setCombineElements(combOption); 
 			meshModel.setCombinedElemType(combOption);
 
@@ -137,8 +136,8 @@ public class NewMeshModelCommand implements Command {
 
 			// Setting another attributes
 			meshModel.setIsModified(false);
-			int n_mdl = ModelList.meshModelList.size() + 1;
-			meshModel.setName(geoModel.getName() + "@M" + n_mdl);
+			int nMdl = ModelList.meshModelList.size() + 1;
+			meshModel.setName(geoModel.getName() + "@M" + nMdl);
 			meshModel.setPath(geoModel.getPath());
 			meshModel.setHasAttributes(false);
 
@@ -155,21 +154,18 @@ public class NewMeshModelCommand implements Command {
 
 			frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_MESH);
 			frame.getStatusBar().addText(bundle.getString("cmdNew_msg1") + meshModel.getName() + bundle.getString("cmdNew_msg2"));
-		}
-		else
-		{
+		} else {
 			frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_GEOMETRY);
 		}
 	}
-	
-	
-	/** Shows a message to indicate that exist circles */
-	private void showMessage()
-	{
+
+
+	/** Shows a message to indicate that exist circles. */
+	private void showMessage() {
 		String msg = bundle.getString("cmdParserGM_msg5");
 		frame.getStatusBar().addText(msg);
 		JOptionPane.showMessageDialog(frame, msg,
-        	    bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
+				bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
 	}
 
 	/**
