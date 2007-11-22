@@ -144,8 +144,8 @@ public class PlaneTruss extends FrameElmAnalysis {
 	public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
 
 		//Calculating element length, cos and sin
-		IPoint3d point1 = new IPoint3d(cN.getElement(0, 0), cN.getElement(0, 1), cN.getElement(0, 2));
-		IPoint3d point2 = new IPoint3d(cN.getElement(1, 0), cN.getElement(1, 1), cN.getElement(1, 2));
+		IPoint3d point1 = new IPoint3d(cN.getElement(0, 0), cN.getElement(0, 1));
+		IPoint3d point2 = new IPoint3d(cN.getElement(1, 0), cN.getElement(1, 1));
 		double l = point1.distance(point2);
 		double sin = (cN.getElement(1, 1) - cN.getElement(0, 1)) / l;
 		double cos = (cN.getElement(1, 0) - cN.getElement(0, 0)) / l;

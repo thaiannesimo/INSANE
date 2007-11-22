@@ -365,224 +365,216 @@ public class PersistenceAsXML implements Persistence, Observer {
 			}
 			String text;
 			// Read "<NumMaxSteps ...>"
-			OMElement xmlElement = solElement.getFirstChildWithName(new QName(ns,"NumMaxSteps"));
-			if (!(xmlElement==null)){
+			OMElement xmlElement = solElement.getFirstChildWithName(new QName(ns, "NumMaxSteps"));
+			if (!(xmlElement == null)) {
 				text = xmlElement.getText().trim();
 				((EquilibriumPath) solution).setNumMaxSteps(Integer.parseInt(text));
 			}
 			// Read "<ChangeLoadFactor ...>"
-			xmlElement = solElement.getFirstChildWithName(new QName(ns,"ChangeLoadFactor"));
-			if (!(xmlElement==null)){
+			xmlElement = solElement.getFirstChildWithName(new QName(ns, "ChangeLoadFactor"));
+			if (!(xmlElement == null)) {
 				text = xmlElement.getText().trim();
 				((StaticEquilibriumPath) solution).setChangeLoadFactor(Double.parseDouble(text));
 			}
 			// Read "<ChangeTolerance ...>"
-			xmlElement = solElement.getFirstChildWithName(new QName(ns,"ChangeTolerance"));
-			if (!(xmlElement==null)){
+			xmlElement = solElement.getFirstChildWithName(new QName(ns, "ChangeTolerance"));
+			if (!(xmlElement == null)) {
 				text = xmlElement.getText().trim();
 				((StaticEquilibriumPath) solution).setChangeTolerance(Double.parseDouble(text));
 			}
 
 			// Read "<ChangeNumMaxIterations ...>"
-			xmlElement = solElement.getFirstChildWithName(new QName(ns,"ChangeNumMaxIterations"));
-			if (!(xmlElement==null)){
+			xmlElement = solElement.getFirstChildWithName(new QName(ns, "ChangeNumMaxIterations"));
+			if (!(xmlElement == null)) {
 				text = xmlElement.getText().trim();
 				((StaticEquilibriumPath) solution).setChangeNumMaxIterations(Integer.parseInt(text));
 			}
 			// ================================ doubt note: ====================================
-			// missing following handlers for insane.xsd elements: "StepNumber" and "FinalLoadFactor"
+			// missing following handlers for insane.xsd elements: "StepNumber"and "FinalLoadFactor"
 			// Should this happen at the results only?
 
 			// Read "<Step ...>"
-			OMElement stepElement = solElement.getFirstChildWithName(new QName(ns,"Step"));
-			if (!(stepElement==null)){
-				step=null;
-				if ((stepElement.getAttributeValue(new QName(null,"class"))).trim().equals("StandardNewtonRaphson")){
+			OMElement stepElement = solElement.getFirstChildWithName(new QName(ns, "Step"));
+			if (!(stepElement == null)) {
+				step = null;
+				if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("StandardNewtonRaphson")) {
 					step = new StandardNewtonRaphson();
-				}
-				else if ((stepElement.getAttributeValue(new QName(null,"class"))).trim().equals("ModifiedNewtonRaphson")){
+				} else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("ModifiedNewtonRaphson")) {
 					step = new ModifiedNewtonRaphson();
-				}
-				else if ((stepElement.getAttributeValue(new QName(null,"class"))).trim().equals("OrthogonalResidueStandardNewtonRaphson")){
+				} else if ((stepElement.getAttributeValue(new QName(null, "class"))).trim().equals("OrthogonalResidueStandardNewtonRaphson")) {
 					step = new OrthogonalResidueStandardNewtonRaphson();
+				} else {
+					throw new Exception("Invalid Step Class");
 				}
-				else throw new Exception("Invalid Step Class");
-				xmlElement = stepElement.getFirstChildWithName(new QName(ns,"NumMaxIterations"));
-				if (!(xmlElement==null)){
+				xmlElement = stepElement.getFirstChildWithName(new QName(ns, "NumMaxIterations"));
+				if (!(xmlElement == null)) {
 					text = xmlElement.getText().trim();
 					step.setNumMaxIterations(Integer.parseInt(text));
 				}
 
 				// Read "<Tolerance ...>"
-				xmlElement = stepElement.getFirstChildWithName(new QName(ns,"Tolerance"));
-				if (!(xmlElement==null)){
+				xmlElement = stepElement.getFirstChildWithName(new QName(ns, "Tolerance"));
+				if (!(xmlElement == null)) {
 					text = xmlElement.getText().trim();
 					step.setTolerance(Double.parseDouble(text));
 				}
 
 				// Read "<ConvergenceType ...>"
-				xmlElement = stepElement.getFirstChildWithName(new QName(ns,"ConvergenceType"));
-				if (!(xmlElement==null)){
+				xmlElement = stepElement.getFirstChildWithName(new QName(ns, "ConvergenceType"));
+				if (!(xmlElement == null)) {
 					text = xmlElement.getText().trim();
 					step.setConvType(Byte.parseByte(text));
 				}
 
 				// ================================ doubt note: ====================================
 				// Read "<DisplacementMax ...>"
-				// DisplacementMax DOES NOT EXIST AT insane.xsd
-				// is it a step element or solution element?
+				// DisplacementMax DOES NOT EXIST AT insane.xsd is it a step element or solution element?
 				// ================================ doubt note: ====================================
 
-				xmlElement = stepElement.getFirstChildWithName(new QName(ns,"DisplacementMax"));
-				if (!(xmlElement==null)){
+				xmlElement = stepElement.getFirstChildWithName(new QName(ns, "DisplacementMax"));
+				if (!(xmlElement == null)) {
 					text = xmlElement.getText().trim();
 					((OrthogonalResidueStandardNewtonRaphson) step).setDXmax(Double.parseDouble(text));
 				}
 				((StaticEquilibriumPath) solution).setStep(step);
-			}// end of reading step
+			} // end of reading step
 
-			//	Read "<IterativeStrategyList ...>"
-			OMElement iterStragListElement = solElement.getFirstChildWithName(new QName(ns,"IterativeStrategyList"));
-			if (!(iterStragListElement==null)){
+			// Read "<IterativeStrategyList ...>"
+			OMElement iterStragListElement = solElement.getFirstChildWithName(new QName(ns, "IterativeStrategyList"));
+			if (!(iterStragListElement == null)) {
 				isList = new ArrayList<IterativeStrategy>();
 				// read each IterativeStrategy
 				Iterator<OMElement> iterStragListIter = iterStragListElement.getChildElements();
 				while (iterStragListIter.hasNext()) {
 					OMElement isNode = iterStragListIter.next();
-					if (!(isNode==null)&&(isNode.getLocalName().trim().equals("IterativeStrategy"))){
-						is=null;
-						String isClass =(isNode.getAttributeValue(new QName(null,"class"))).trim();
-						String isLoadFactor =(isNode.getAttributeValue(new QName(null,"LoadFactor"))).trim();
+					if (!(isNode == null) && (isNode.getLocalName().trim().equals("IterativeStrategy"))) {
+						is = null;
+						String isClass = (isNode.getAttributeValue(new QName(null, "class"))).trim();
+						String isLoadFactor = (isNode.getAttributeValue(new QName(null, "LoadFactor"))).trim();
 						if (isClass.equals("CilindricalArcLengthControl")) {
 							is = new CilindricalArcLengthControl();
-						}
-						else if (isClass.equals("InitialOrthogonalArcLengthControl")) {
+						} else if (isClass.equals("InitialOrthogonalArcLengthControl")) {
 							is = new InitialOrthogonalArcLengthControl();
-						}
-						else if (isClass.equals("UpdateOrthogonalArcLengthControl")) {
+						} else if (isClass.equals("UpdateOrthogonalArcLengthControl")) {
 							is = new UpdateOrthogonalArcLengthControl();
-						}
-						else if (isClass.equals("DisplacementControl")) {
+						} else if (isClass.equals("DisplacementControl")) {
 							is = new DisplacementControl();
-						}
-						else if (isClass.equals("GeneralizedDisplacementControl")) {
+						} else if (isClass.equals("GeneralizedDisplacementControl")) {
 							is = new GeneralizedDisplacementControl();
-						}
-						else if (isClass.equals("LoadControl")) {
+						} else if (isClass.equals("LoadControl")) {
 							is = new LoadControl();
-						}
-						else if (isClass.equals("OrthogonalResidueControl")) {
+						} else if (isClass.equals("OrthogonalResidueControl")) {
 							is = new OrthogonalResidueControl();
-						}
-						else if (isClass.equals("WorkControl")) {
+						} else if (isClass.equals("WorkControl")) {
 							is = new WorkControl();
+						} else {
+							throw new Exception("Invalid IterativeStrategy Class");
 						}
-						else throw new Exception("Invalid IterativeStrategy Class");
 
 						// ================================ doubt note: ====================================
-						//	Read "<LoadFactor ...>"
-						//  The element LoadFactor does not exist at insane.xsd
+						// Read "<LoadFactor ...>"
+						// The element LoadFactor does not exist at insane.xsd
 						// ================================ doubt note: ====================================
-						xmlElement = isNode.getFirstChildWithName(new QName(ns,"LoadFactor"));
-						if (!(xmlElement==null)){}
+						xmlElement = isNode.getFirstChildWithName(new QName(ns, "LoadFactor"));
+						if (!(xmlElement == null)) {
+						}
 
-						//	Read "<NodeControl ...>"
-						xmlElement = isNode.getFirstChildWithName(new QName(ns,"NodeControl"));
-						if (!(xmlElement==null)){
+						// Read "<NodeControl ...>"
+						xmlElement = isNode.getFirstChildWithName(new QName(ns, "NodeControl"));
+						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							((DisplacementControl) is).setNodeControl(text);
 						}
 
-						//	Read "<DirectionControl ...>"
-						xmlElement = isNode.getFirstChildWithName(new QName(ns,"DirectionControl"));
-						if (!(xmlElement==null)){
+						// Read "<DirectionControl ...>"
+						xmlElement = isNode.getFirstChildWithName(new QName(ns, "DirectionControl"));
+						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							((DisplacementControl) is).setDirectionControl(Integer.parseInt(text));
 						}
 						is.setLoadFactor(Double.parseDouble(isLoadFactor));
-						isList.add(is);								
-					}// end of if (!(isNode==null)&&(isNode.getLocalName().trim().equals("IterativeStrategy")))						
-				}// enf of while (iterStragListIter.hasNext())
+						isList.add(is);
+					} // end of if
+					// (!(isNode==null)&&(isNode.getLocalName().trim().equals("IterativeStrategy")))
+				} // enf of while (iterStragListIter.hasNext())
 
 				isVector = new IterativeStrategy[isList.size()];
 				for (int i = 0; i < isList.size(); i++) {
 					isVector[i] = isList.get(i);
 				}
 				((StaticEquilibriumPath) solution).setIterativeStrategy(isVector);
-			}// end of if (!(iterStragListElement==null)){
-
+			} // end of if (!(iterStragListElement==null)){
 
 			// Read "<ModalProblem ...>"
-			xmlElement = solElement.getFirstChildWithName(new QName(ns,"ModalProblem"));
-			if (!(xmlElement==null)){
-				if ((xmlElement.getAttributeValue(new QName(null,"type"))).trim().equals("InverseIteration")){
+			xmlElement = solElement.getFirstChildWithName(new QName(ns, "ModalProblem"));
+			if (!(xmlElement == null)) {
+				if ((xmlElement.getAttributeValue(new QName(null, "type"))).trim().equals("InverseIteration")) {
 					((ModalSolution) solution).setModalSolver(new IIIModal());
-				}
-				else if ((xmlElement.getAttributeValue(new QName(null,"type"))).trim().equals("SubspaceIteration")){
+				} else if ((xmlElement.getAttributeValue(new QName(null, "type"))).trim().equals("SubspaceIteration")) {
 					((ModalSolution) solution).setModalSolver(new ISIModal());
+				} else {
+					throw new Exception("Invalid IterationType Class");
 				}
-				else throw new Exception("Invalid IterationType Class");
 				// Read "<NumberOfModes ...>"
-				OMElement xmlNumberOfModes = xmlElement.getFirstChildWithName(new QName(ns,"NumberOfModes"));
-				if (!(xmlNumberOfModes==null)){
+				OMElement xmlNumberOfModes = xmlElement.getFirstChildWithName(new QName(ns, "NumberOfModes"));
+				if (!(xmlNumberOfModes == null)) {
 					text = xmlNumberOfModes.getText().trim();
 					((ModalSolution) solution).setNumberOfModes(Integer.parseInt(text));
 				}
 				// Read "<Precision ...>"
-				xmlNumberOfModes = xmlElement.getFirstChildWithName(new QName(ns,"Precision"));
-				if (!(xmlNumberOfModes==null)){
+				xmlNumberOfModes = xmlElement.getFirstChildWithName(new QName(ns, "Precision"));
+				if (!(xmlNumberOfModes == null)) {
 					text = xmlNumberOfModes.getText().trim();
 					((ModalSolution) solution).setPrecision(Double.parseDouble(text));
 				}
 			}
 
 			// Read "<EndTime ...>"
-			xmlElement = solElement.getFirstChildWithName(new QName(ns,"EndTime"));
-			if (!(xmlElement == null)){
+			xmlElement = solElement.getFirstChildWithName(new QName(ns, "EndTime"));
+			if (!(xmlElement == null)) {
 				text = xmlElement.getText().trim();
 				((DynamicEquilibriumPath) solution).setEndTime(Double.parseDouble(text));
 			}
 
 			// Read "<TimeStepLength ...>"
-			xmlElement = solElement.getFirstChildWithName(new QName(ns,"TimeStepLength"));
-			if (!(xmlElement == null)){
+			xmlElement = solElement.getFirstChildWithName(new QName(ns, "TimeStepLength"));
+			if (!(xmlElement == null)) {
 				text = xmlElement.getText().trim();
 				((DynamicEquilibriumPath) solution).setTimeStepLength(Double.parseDouble(text));
 			}
 
 			// Read "<HilberFactor ...>"
-			xmlElement = solElement.getFirstChildWithName(new QName(ns,"HilberFactor"));
-			if (!(xmlElement == null)){
+			xmlElement = solElement.getFirstChildWithName(new QName(ns, "HilberFactor"));
+			if (!(xmlElement == null)) {
 				text = xmlElement.getText().trim();
 				((DirectIntegration) solution).setHilberFactor(Double.parseDouble(text));
 			}
 
 			// Read "<NewmarkFactor ...>"
-			xmlElement = solElement.getFirstChildWithName(new QName(ns,"NewmarkFactor"));
-			if (!(xmlElement == null)){
+			xmlElement = solElement.getFirstChildWithName(new QName(ns, "NewmarkFactor"));
+			if (!(xmlElement == null)) {
 				text = xmlElement.getText().trim();
 				((DirectIntegration) solution).setNewmarkFactor(Double.parseDouble(text));
 			}
 
 			// Read "<NumericalDampingFactor ...>"
-			xmlElement = solElement.getFirstChildWithName(new QName(ns,"NumericalDampingFactor"));
-			if (!(xmlElement == null)){
+			xmlElement = solElement.getFirstChildWithName(new QName(ns, "NumericalDampingFactor"));
+			if (!(xmlElement == null)) {
 				text = xmlElement.getText().trim();
 				((DirectIntegration) solution).setNumericalDampingFactor(Double.parseDouble(text));
 			}
 
 			// Read "<DampingType ...>"
-			xmlElement = solElement.getFirstChildWithName(new QName(ns,"DampingType"));
-			if (!(xmlElement == null)){
-				text = xmlElement.getAttributeValue(new QName(null,"type")).trim();
+			xmlElement = solElement.getFirstChildWithName(new QName(ns, "DampingType"));
+			if (!(xmlElement == null)) {
+				text = xmlElement.getAttributeValue(new QName(null, "type")).trim();
 				if (text.equals(DynamicEquilibriumPath.MATERIAL_DAMPING)) {
 					((DynamicEquilibriumPath) solution).setDampingType(DynamicEquilibriumPath.MATERIAL_DAMPING);
-				}
-				else if (text.equals(DynamicEquilibriumPath.PRESCRIBED_DAMPING)) {
+				} else if (text.equals(DynamicEquilibriumPath.PRESCRIBED_DAMPING)) {
 					((DynamicEquilibriumPath) solution).setDampingType(DynamicEquilibriumPath.PRESCRIBED_DAMPING);
 					// Read "<ModalDampingVector ...>"
-					OMElement xmlModalDamping = xmlElement.getFirstChildWithName(new QName(ns,"ModalDampingVector"));
-					if (!(xmlModalDamping == null)){
+					OMElement xmlModalDamping = xmlElement.getFirstChildWithName(new QName(ns, "ModalDampingVector"));
+					if (!(xmlModalDamping == null)) {
 						text = xmlModalDamping.getText().trim();
 						StringTokenizer stk = new StringTokenizer(text, " ");
 						int cont = stk.countTokens();
@@ -592,220 +584,190 @@ public class PersistenceAsXML implements Persistence, Observer {
 						}
 						((ModeSuperposition) solution).setXi(modalDamping);
 					}
-				}
-				else if (text.equals(DynamicEquilibriumPath.RAYLEIGH_DAMPING)) {
+				} else if (text.equals(DynamicEquilibriumPath.RAYLEIGH_DAMPING)) {
 					((DynamicEquilibriumPath) solution).setDampingType(DynamicEquilibriumPath.RAYLEIGH_DAMPING);
 					// Read "<RayleighCoefficients ...>"
-					OMElement xmlRayleighCoeff = xmlElement.getFirstChildWithName(new QName(ns,"RayleighCoefficients"));
-					if (!(xmlRayleighCoeff == null)){
+					OMElement xmlRayleighCoeff = xmlElement.getFirstChildWithName(new QName(ns, "RayleighCoefficients"));
+					if (!(xmlRayleighCoeff == null)) {
 						text = xmlRayleighCoeff.getText().trim();
 						StringTokenizer stk = new StringTokenizer(text, " ");
-						((DynamicEquilibriumPath)solution).setRayleighCoefficientA(Double.parseDouble(stk.nextToken()));
-						((DynamicEquilibriumPath)solution).setRayleighCoefficientB(Double.parseDouble(stk.nextToken()));
+						((DynamicEquilibriumPath) solution).setRayleighCoefficientA(Double.parseDouble(stk.nextToken()));
+						((DynamicEquilibriumPath) solution).setRayleighCoefficientB(Double.parseDouble(stk.nextToken()));
 					}
+				} else {
+					throw new Exception("Invalid Damping Type");
 				}
-				else throw new Exception("Invalid Damping Type");
 			}
 
 			// ***TAGS FOR MODEL DATA INPUT***
 
 			// Read "<Model ...>"
-			OMElement modelElement = root.getFirstChildWithName(new QName(ns,"Model"));
-			if (!(modelElement==null)){
-				if ((modelElement.getAttributeValue(new QName(null,"class"))).trim().equals("FemModel")){					
+			OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
+			if (!(modelElement == null)) {
+				if ((modelElement.getAttributeValue(new QName(null, "class"))).trim().equals("FemModel")) {
 					model = new FemModel();
+				} else {
+					throw new Exception("Invalid Model Class");
 				}
-				else throw new Exception("Invalid Model Class");
-			}// end of if (!(modelElement==null)){
+			} // end of if (!(modelElement==null)){
 
 			// Read "<ProblemDriver ...>"
-			xmlElement = modelElement.getFirstChildWithName(new QName(ns,"ProblemDriver"));
-			if (!(xmlElement==null)){
-				probDriver=null;
+			xmlElement = modelElement.getFirstChildWithName(new QName(ns, "ProblemDriver"));
+			if (!(xmlElement == null)) {
+				probDriver = null;
 				text = xmlElement.getText().trim();
 				if (text.equals("Parametric")) {
 					probDriver = new Parametric();
-				}
-				else if (text.equals("PhysicallyNonLinear")) {
+				} else if (text.equals("PhysicallyNonLinear")) {
 					probDriver = new PhysicallyNonLinear();
-				}
-				else if (text.equals("ReissnerMindlinThinPlate")) {
+				} else if (text.equals("ReissnerMindlinThinPlate")) {
 					probDriver = new ReissnerMindlinThinPlate();
-				}
-				else if (text.equals("RMThinPlateSubstituteShearStrain")) {
+				} else if (text.equals("RMThinPlateSubstituteShearStrain")) {
 					probDriver = new RMThinPlateSubstituteShearStrain();
-				}
-				else if (text.equals("MZCThinPlate")) {
+				} else if (text.equals("MZCThinPlate")) {
 					probDriver = new MZCThinPlate();
-				}
-				else if (text.equals("BFSThinPlate")) {
+				} else if (text.equals("BFSThinPlate")) {
 					probDriver = new BFSThinPlate();
-				}
-				else if (text.equals("CKZThinPlate")) {
+				} else if (text.equals("CKZThinPlate")) {
 					probDriver = new CKZThinPlate();
-				}
-				else if (text.equals("CowperThinPlate")) {
+				} else if (text.equals("CowperThinPlate")) {
 					probDriver = new CowperThinPlate();
-				}
-				else if (text.equals("Frame")) {
+				} else if (text.equals("Frame")) {
 					probDriver = new Frame();
-				}
-				else if (text.equals("FrameGeometricallyNonLinear")) {
+				} else if (text.equals("FrameGeometricallyNonLinear")) {
 					probDriver = new FrameGeometricallyNonLinear();
-				}
-				else if (text.equals("GeometricallyNonLinearUL")) {
+				} else if (text.equals("GeometricallyNonLinearUL")) {
 					probDriver = new GeometricallyNonLinearUL();
-				}
-				else if (text.equals("GeometricallyNonLinearTL")) {
+				} else if (text.equals("GeometricallyNonLinearTL")) {
 					probDriver = new GeometricallyNonLinearTL();
+				} else {
+					throw new Exception("Invalid ProblemDriver");
 				}
-				else throw new Exception("Invalid ProblemDriver");
 				model.setProblemDriver(probDriver);
-			}// end of if (!(xmlElement==null))
+			} // end of if (!(xmlElement==null))
 
 			// Read "<GlobalAnalysisModel>"
-			xmlElement = modelElement.getFirstChildWithName(new QName(ns,"GlobalAnalysisModel"));
-			if (!(xmlElement==null)){
+			xmlElement = modelElement.getFirstChildWithName(new QName(ns, "GlobalAnalysisModel"));
+			if (!(xmlElement == null)) {
 				text = xmlElement.getText().trim();
 				if (text.equals("ReissnerMindlinPlate")) {
 					if (model.getAnalysisModel(text) == null) {
 						globAnl = new ReissnerMindlinPlate();
 						model.add(globAnl);
 					}
-				}
-				else if (text.equals("Axisymmetric")) {
+				} else if (text.equals("Axisymmetric")) {
 					if (model.getAnalysisModel(text) == null) {
 						globAnl = new Axisymmetric();
 						model.add(globAnl);
 					}
-				}
-				else if (text.equals("Line_1D")) {
+				} else if (text.equals("Line_1D")) {
 					if (model.getAnalysisModel(text) == null) {
 						globAnl = new Line_1D();
 						model.add(globAnl);
 					}
-				}
-				else if (text.equals("Line_2D")) {
+				} else if (text.equals("Line_2D")) {
 					if (model.getAnalysisModel(text) == null) {
 						globAnl = new Line_2D();
 						model.add(globAnl);
 					}
-				}
-				else if (text.equals("Line_3D")) {
+				} else if (text.equals("Line_3D")) {
 					if (model.getAnalysisModel(text) == null) {
 						globAnl = new Line_3D();
 						model.add(globAnl);
 					}
-				}
-				else if (text.equals("Heterosis")) {
+				} else if (text.equals("Heterosis")) {
 					if (model.getAnalysisModel(text) == null) {
 						globAnl = new Heterosis();
 						model.add(globAnl);
 					}
-				}
-				else if (text.equals("MZCKirchhoffPlate")) {
+				} else if (text.equals("MZCKirchhoffPlate")) {
 					if (model.getAnalysisModel(text) == null) {
 						globAnl = new MZCKirchhoffPlate();
 						model.add(globAnl);
 					}
-				}
-				else if (text.equals("BFSKirchhoffPlate")) {
+				} else if (text.equals("BFSKirchhoffPlate")) {
 					if (model.getAnalysisModel(text) == null) {
 						globAnl = new BFSKirchhoffPlate();
 						model.add(globAnl);
 					}
-				}
-				else if (text.equals("CKZKirchhoffPlate")) {
+				} else if (text.equals("CKZKirchhoffPlate")) {
 					if (model.getAnalysisModel(text) == null) {
 						globAnl = new CKZKirchhoffPlate();
 						model.add(globAnl);
 					}
-				}
-				else if (text.equals("CowperKirchhoffPlate")) {
+				} else if (text.equals("CowperKirchhoffPlate")) {
 					if (model.getAnalysisModel(text) == null) {
 						globAnl = new CowperKirchhoffPlate();
 						model.add(globAnl);
 					}
-				}
-				else if (text.equals("TimoshenkoSpaceFrame")) {
+				} else if (text.equals("TimoshenkoSpaceFrame")) {
 					if (model.getAnalysisModel(text) == null) {
 						globAnl = new TimoSpaceFrame();
 						model.add(globAnl);
 					}
-				}
-				else if (text.equals("EulerSpaceFrame")) {
+				} else if (text.equals("EulerSpaceFrame")) {
 					if (model.getAnalysisModel(text) == null) {
 						globAnl = new EulerSpaceFrame();
 						model.add(globAnl);
 					}
-				}
-				else if (text.equals("PolarPlaneStrain")) {
+				} else if (text.equals("PolarPlaneStrain")) {
 					if (model.getAnalysisModel(text) == null) {
 						globAnl = new PolarPlaneStrain();
 						model.add(globAnl);
 					}
-				}
-				else if (text.equals("PolarPlaneStress")) {
+				} else if (text.equals("PolarPlaneStress")) {
 					if (model.getAnalysisModel(text) == null) {
 						globAnl = new PolarPlaneStress();
 						model.add(globAnl);
 					}
-				}
-				else if (text.equals("PlaneStrain")) {
+				} else if (text.equals("PlaneStrain")) {
 					if (model.getAnalysisModel(text) == null) {
 						globAnl = new PlaneStrain();
 						model.add(globAnl);
 					}
-				}
-				else if (text.equals("PlaneStress")) {
+				} else if (text.equals("PlaneStress")) {
 					if (model.getAnalysisModel(text) == null) {
 						globAnl = new PlaneStress();
 						model.add(globAnl);
 					}
-				}
-				else if (text.equals("PlaneTruss")) {
+				} else if (text.equals("PlaneTruss")) {
 					if (model.getAnalysisModel(text) == null) {
 						globAnl = new PlaneTruss();
 						model.add(globAnl);
 					}
-				}
-				else if (text.equals("Beam")) {
+				} else if (text.equals("Beam")) {
 					if (model.getAnalysisModel(text) == null) {
 						globAnl = new Beam();
 						model.add(globAnl);
 					}
-				}
-				else if (text.equals("Grid")) {
+				} else if (text.equals("Grid")) {
 					if (model.getAnalysisModel(text) == null) {
 						globAnl = new Grid();
 						model.add(globAnl);
 					}
-				}
-				else if (text.equals("PlaneFrame")) {
+				} else if (text.equals("PlaneFrame")) {
 					if (model.getAnalysisModel(text) == null) {
 						globAnl = new PlaneFrame();
 						model.add(globAnl);
 					}
-				}
-				else if (text.equals("SpaceTruss")) {
+				} else if (text.equals("SpaceTruss")) {
 					if (model.getAnalysisModel(text) == null) {
 						globAnl = new SpaceTruss();
 						model.add(globAnl);
 					}
-				}
-				else if (text.equals("SpaceFrame")) {
+				} else if (text.equals("SpaceFrame")) {
 					if (model.getAnalysisModel(text) == null) {
 						globAnl = new SpaceFrame();
 						model.add(globAnl);
 					}
-				}
-				else if (text.equals("Solid")) {
+				} else if (text.equals("Solid")) {
 					if (model.getAnalysisModel(text) == null) {
 						globAnl = new Solid();
 						model.add(globAnl);
 					}
+				} else {
+					throw new Exception("Invalid GlobalAnalysisModel");
 				}
-				else throw new Exception("Invalid GlobalAnalysisModel");
 				globAnl = model.getAnalysisModel(text);
 				model.setGlobalAnalysisModel(globAnl);
 			} // end of if (!(xmlElement==null))
@@ -813,19 +775,19 @@ public class PersistenceAsXML implements Persistence, Observer {
 			// ***TAGS FOR NODES DATA INPUT***
 
 			// Read "<NodeList ...>"
-			OMElement nodeListElement = modelElement.getFirstChildWithName(new QName(ns,"NodeList"));
-			if (!(nodeListElement==null)){
+			OMElement nodeListElement = modelElement.getFirstChildWithName(new QName(ns, "NodeList"));
+			if (!(nodeListElement == null)) {
 				Iterator nodeListIter = nodeListElement.getChildElements();
 				while (nodeListIter.hasNext()) {
 					OMElement isNode = (OMElement) nodeListIter.next();
-					//	read each node							
-					if (!(isNode==null)&&(isNode.getLocalName().trim().equals("Node"))){
+					// read each node
+					if (!(isNode == null) && (isNode.getLocalName().trim().equals("Node"))) {
 						node = new Node();
-						node.setLabel((isNode.getAttributeValue(new QName(null,"label"))).trim());
+						node.setLabel((isNode.getAttributeValue(new QName(null, "label"))).trim());
 						// Each node has "Coord" and "NodeValues" elements
 						// Read "<Coord ...>"
-						xmlElement = isNode.getFirstChildWithName(new QName(ns,"Coord"));
-						if (!(xmlElement==null)){
+						xmlElement = isNode.getFirstChildWithName(new QName(ns, "Coord"));
+						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							coord = new IPoint3d();
 							StringTokenizer stk = new StringTokenizer(text, " ");
@@ -835,25 +797,25 @@ public class PersistenceAsXML implements Persistence, Observer {
 								coord.z = Double.parseDouble(stk.nextToken());
 							}
 							node.setPoint(coord);
-						}// end of Read "<Coord ...>"
+						} // end of Read "<Coord ...>"
 						//	Read all the Node children
 						Iterator nodeValuesIter = isNode.getChildElements();
 						while (nodeValuesIter.hasNext()) {
 							OMElement nodeValuesElement = (OMElement) nodeValuesIter.next();
-							//	read each NodeValues							
-							if (!(nodeValuesElement==null)&&(nodeValuesElement.getLocalName().trim().equals("NodeValues"))){
-								// read the nodevalues: DOFLabels Restraints PreDisplacements Coefficients 
+							// read each NodeValues
+							if (!(nodeValuesElement == null) && (nodeValuesElement.getLocalName().trim().equals("NodeValues"))) {
+								// read the nodevalues: DOFLabels Restraints PreDisplacements Coefficients
 
 								// Read "<Angle ...>"
-								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns,"Angle"));
-								if (!(xmlElement==null)){
+								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "Angle"));
+								if (!(xmlElement == null)) {
 									text = xmlElement.getText().trim();
 									node.setAngle(Double.parseDouble(text));
 								} // end of Read "<Angle ...>"
 
 								// Read "<DOFLabels ...>"
-								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns,"DOFLabels"));
-								if (!(xmlElement==null)){
+								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "DOFLabels"));
+								if (!(xmlElement == null)) {
 									text = xmlElement.getText().trim();
 									StringPointValues spv = new StringPointValues();
 									StringTokenizer stk = new StringTokenizer(text, " ");
@@ -866,8 +828,8 @@ public class PersistenceAsXML implements Persistence, Observer {
 								} // end of Read "<DOFLabels ...>"
 
 								// Read "<Restraints ...>"
-								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns,"Restraints"));
-								if (!(xmlElement==null)){
+								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "Restraints"));
+								if (!(xmlElement == null)) {
 									text = xmlElement.getText().trim();
 									BooleanPointValues bpv = new BooleanPointValues();
 									StringTokenizer stk = new StringTokenizer(text, " ");
@@ -880,11 +842,11 @@ public class PersistenceAsXML implements Persistence, Observer {
 										}
 									}
 									node.setNodeValues(Node.RESTRAINTS, bpv);
-								}// end of Read "<Restraints ...>"
+								} // end of Read "<Restraints ...>"
 
 								// Read "<Stiffness ...>"
-								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns,"Stiffness"));
-								if (!(xmlElement==null)){
+								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "Stiffness"));
+								if (!(xmlElement == null)) {
 									text = xmlElement.getText().trim();
 									DoublePointValues dpv = new DoublePointValues();
 									StringTokenizer stk = new StringTokenizer(text, " ");
@@ -896,8 +858,8 @@ public class PersistenceAsXML implements Persistence, Observer {
 								} // end of Read "<Stiffness ...>"
 
 								// Read "<Mass ...>"
-								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns,"Mass"));
-								if (!(xmlElement==null)){
+								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "Mass"));
+								if (!(xmlElement == null)) {
 									text = xmlElement.getText().trim();
 									DoublePointValues dpv = new DoublePointValues();
 									StringTokenizer stk = new StringTokenizer(text, " ");
@@ -909,8 +871,8 @@ public class PersistenceAsXML implements Persistence, Observer {
 								} // end of Read "<Mass ...>"
 
 								// Read "<Damping ...>"
-								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns,"Damping"));
-								if (!(xmlElement==null)){
+								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "Damping"));
+								if (!(xmlElement == null)) {
 									text = xmlElement.getText().trim();
 									DoublePointValues dpv = new DoublePointValues();
 									StringTokenizer stk = new StringTokenizer(text, " ");
@@ -921,9 +883,9 @@ public class PersistenceAsXML implements Persistence, Observer {
 									node.setNodeValues(Node.COEFFICIENTS_B, dpv);
 								} // end of Read "<Damping ...>"
 
-								//	Read "<PreDisplacements ...>"
-								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns,"PreDisplacements"));
-								if (!(xmlElement==null)){
+								// Read "<PreDisplacements ...>"
+								xmlElement = nodeValuesElement.getFirstChildWithName(new QName(ns, "PreDisplacements"));
+								if (!(xmlElement == null)) {
 									text = xmlElement.getText().trim();
 									DoublePointValues dpv = new DoublePointValues();
 									StringTokenizer stk = new StringTokenizer(text, " ");
@@ -934,523 +896,498 @@ public class PersistenceAsXML implements Persistence, Observer {
 									node.setNodeValues(Node.PRE_STATE_VARIABLE, dpv);
 								} // end of Read "<PreDisplacements ...>"
 
-							}// end of Read "<NodeValues ...>	
-						}// end of while (nodeValuesIter.hasNext())
+							} // end of Read "<NodeValues ...>
+						} // end of while (nodeValuesIter.hasNext())
 						model.add(node);
 					} // end of each node
 				} // end of node list
-			}// end of if (!(nodeListElement==null)){
+			} // end of if (!(nodeListElement==null)){
 
 			// ***TAGS FOR MATERIALS DATA INPUT***
 
-			// Read "<MaterialList ...>"					
-			OMElement MaterialListElement = modelElement.getFirstChildWithName(new QName(ns,"MaterialList"));
-			if (!(MaterialListElement==null)){
-				Iterator materialListIter = MaterialListElement.getChildElements();
+			// Read "<MaterialList ...>"
+			OMElement materialListElement = modelElement.getFirstChildWithName(new QName(ns, "MaterialList"));
+			if (!(materialListElement == null)) {
+				Iterator materialListIter = materialListElement.getChildElements();
 				while (materialListIter.hasNext()) {
 					OMElement materialNode = (OMElement) materialListIter.next();
-					//	read each Material							
-					if (!(materialNode==null)&&(materialNode.getLocalName().trim().equals("Material"))){
-						mat=null;
-						if (materialNode.getAttributeValue(new QName(null,"class")).trim().equals("LinearElasticIsotropic")) {
+					// read each Material
+					if (!(materialNode == null) && (materialNode.getLocalName().trim().equals("Material"))) {
+						mat = null;
+						if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("LinearElasticIsotropic")) {
 							mat = new LinearElasticIsotropic();
-						}
-						else if (materialNode.getAttributeValue(new QName(null,"class")).trim().equals("PolarLinearElasticIsotropic")) {
+						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("PolarLinearElasticIsotropic")) {
 							mat = new PolarLinearElasticIsotropic();
-						}
-						else if (materialNode.getAttributeValue(new QName(null,"class")).trim().equals("LinearElasticOrthotropic")) {
+						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("LinearElasticOrthotropic")) {
 							mat = new LinearElasticOrthotropic();
-						}
-						else if (materialNode.getAttributeValue(new QName(null,"class")).trim().equals("LinearPlasticIsotropic")) {
+						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("LinearPlasticIsotropic")) {
 							mat = new LinearPlasticIsotropic();
-						}
-						else if (materialNode.getAttributeValue(new QName(null,"class")).trim().equals("BilinearPlasticIsotropic")) {
+						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("BilinearPlasticIsotropic")) {
 							mat = new BilinearPlasticIsotropic();
-						}
-						else if (materialNode.getAttributeValue(new QName(null,"class")).trim().equals("ConcreteNB1")) {
+						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("ConcreteNB1")) {
 							mat = new ConcreteNB1();
-						}
-						else if (materialNode.getAttributeValue(new QName(null,"class")).trim().equals("ConcreteEC2")) {
+						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("ConcreteEC2")) {
 							mat = new ConcreteEC2();
-						}
-						else if (materialNode.getAttributeValue(new QName(null,"class")).trim().equals("ConcreteCarreira")) {
+						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("ConcreteCarreira")) {
 							mat = new ConcreteCarreira();
-						}
-						else if (materialNode.getAttributeValue(new QName(null,"class")).trim().equals("ConcreteIzzudin2002")) {
+						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("ConcreteIzzudin2002")) {
 							mat = new ConcreteIzzudin2002();
-						}
-						else if (materialNode.getAttributeValue(new QName(null,"class")).trim().equals("ConcreteSun1993")) {
+						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("ConcreteSun1993")) {
 							mat = new ConcreteSun1993();
-						}
-						else if (materialNode.getAttributeValue(new QName(null,"class")).trim().equals("VonMises")) {
+						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("VonMises")) {
 							mat = new VonMises();
-						}
-						else if (materialNode.getAttributeValue(new QName(null,"class")).trim().equals("PolarVonMises")) {
+						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("PolarVonMises")) {
 							mat = new PolarVonMises();
-						}
-						else if (materialNode.getAttributeValue(new QName(null,"class")).trim().equals("Kuhl")) {
+						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("Kuhl")) {
 							mat = new Kuhl();
-						}
-						else if (materialNode.getAttributeValue(new QName(null,"class")).trim().equals("Carol")) {
+						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("Carol")) {
 							mat = new Carol();
-						}
-						else if (materialNode.getAttributeValue(new QName(null,"class")).trim().equals("BilinearDamage")) {
+						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("BilinearDamage")) {
 							mat = new BilinearDamage();
-						}
-						else if (materialNode.getAttributeValue(new QName(null,"class")).trim().equals("CarreiraIngraffea")) {
+						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("CarreiraIngraffea")) {
 							mat = new CarreiraIngraffea();
+						} else {
+							throw new Exception("Invalid Material Class");
 						}
-
-						else throw new Exception("Invalid Material Class");
-						mat.setLabel(materialNode.getAttributeValue(new QName(null,"label")).trim());
+						mat.setLabel(materialNode.getAttributeValue(new QName(null, "label")).trim());
 						// read Material elements
 						// Read "<Elasticity ...>"
-						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"Elasticity"));
-						if (!(xmlElement==null)){
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Elasticity"));
+						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(Material.ELASTICITY, Double.parseDouble(text));
 						}
 						// Read "<Elasticity22 ...>"
-						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"Elasticity22"));
-						if (!(xmlElement==null)){
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Elasticity22"));
+						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(Material.ELASTICITY22, Double.parseDouble(text));
-						}		
+						}
 						// Read "<Elasticity33 ...>"
-						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"Elasticity33"));
-						if (!(xmlElement==null)){
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Elasticity33"));
+						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(Material.ELASTICITY33, Double.parseDouble(text));
-						}		
+						}
 						// Read "<Poisson ...>"
-						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"Poisson"));
-						if (!(xmlElement==null)){
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Poisson"));
+						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(Material.POISSON, Double.parseDouble(text));
-						}		
+						}
 						// Read "<Poisson12 ...>"
-						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"Poisson12"));
-						if (!(xmlElement==null)){
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Poisson12"));
+						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(Material.POISSON12, Double.parseDouble(text));
-						}		
+						}
 						// Read "<Poisson13 ...>"
-						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"Poisson13"));
-						if (!(xmlElement==null)){
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Poisson13"));
+						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(Material.POISSON13, Double.parseDouble(text));
 						}
 						// Read "<Poisson21 ...>"
-						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"Poisson21"));
-						if (!(xmlElement==null)){
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Poisson21"));
+						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(Material.POISSON21, Double.parseDouble(text));
 						}
 						// Read "<Poisson23 ...>"
-						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"Poisson23"));
-						if (!(xmlElement==null)){
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Poisson23"));
+						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(Material.POISSON23, Double.parseDouble(text));
 						}
 						// Read "<Poisson31 ...>"
-						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"Poisson31"));
-						if (!(xmlElement==null)){
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Poisson31"));
+						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(Material.POISSON31, Double.parseDouble(text));
 						}
 						// Read "<Poisson32 ...>"
-						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"Poisson32"));
-						if (!(xmlElement==null)){
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Poisson32"));
+						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(Material.POISSON32, Double.parseDouble(text));
 						}
 						// Read "<ThermalCoeff ...>"
-						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"ThermalCoeff"));
-						if (!(xmlElement==null)){
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "ThermalCoeff"));
+						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(Material.THERMAL_COEFF, Double.parseDouble(text));
 						}
 						// Read "<Density ...>"
-						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"Density"));
-						if (!(xmlElement==null)){
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Density"));
+						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(Material.DENSITY, Double.parseDouble(text));
 						}
 						// Read "<DampingFactor ...>"
-						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"DampingFactor"));
-						if (!(xmlElement==null)){
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "DampingFactor"));
+						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(Material.DAMPING_FACTOR, Double.parseDouble(text));
 						}
 						// Read "<Ec0 ...>"
-						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"Ec0"));
-						if (!(xmlElement==null)){
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Ec0"));
+						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(Concrete.Ec0, Double.parseDouble(text));
-						}								
+						}
 						// Read "<Ecm ...>"
-						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"Ecm"));
-						if (!(xmlElement==null)){
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Ecm"));
+						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(Concrete.Ecm, Double.parseDouble(text)); 
-						}								
+							mat.setMaterialValues(Concrete.Ecm, Double.parseDouble(text));
+						}
 						// Read "<Fcm ...>"
-						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"Fcm"));
-						if (!(xmlElement==null)){
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Fcm"));
+						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(Concrete.Fcm, Double.parseDouble(text)); 
-						}								
+							mat.setMaterialValues(Concrete.Fcm, Double.parseDouble(text));
+						}
 						// Read "<Dc1 ...>"
-						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"Dc1"));
-						if (!(xmlElement==null)){
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Dc1"));
+						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(Concrete.Dc1, Double.parseDouble(text)); 
-						}								
+							mat.setMaterialValues(Concrete.Dc1, Double.parseDouble(text));
+						}
 						// Read "<Dcu ...>"
-						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"Dcu"));
-						if (!(xmlElement==null)){
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Dcu"));
+						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(Concrete.Dcu, Double.parseDouble(text)); 
-						}								
-						// Read "<ShearModulus ...>"
-						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"ShearModulus"));
-						if (!(xmlElement==null)){
-							text = xmlElement.getText().trim();
-							mat.setMaterialValues(Material.SHEAR_MODULUS, Double.parseDouble(text)); 
+							mat.setMaterialValues(Concrete.Dcu, Double.parseDouble(text));
 						}
 						// Read "<ShearModulus ...>"
-						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"ShearModulus13"));
-						if (!(xmlElement==null)){
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "ShearModulus"));
+						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(Material.SHEAR_MODULUS13, Double.parseDouble(text)); 
+							mat.setMaterialValues(Material.SHEAR_MODULUS, Double.parseDouble(text));
 						}
 						// Read "<ShearModulus ...>"
-						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"ShearModulus23"));
-						if (!(xmlElement==null)){
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "ShearModulus13"));
+						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(Material.SHEAR_MODULUS23, Double.parseDouble(text)); 
+							mat.setMaterialValues(Material.SHEAR_MODULUS13, Double.parseDouble(text));
+						}
+						// Read "<ShearModulus ...>"
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "ShearModulus23"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues(Material.SHEAR_MODULUS23, Double.parseDouble(text));
 						}
 						// Read "<ShearFactor ...>"
-						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"ShearFactor"));
-						if (!(xmlElement==null)){
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "ShearFactor"));
+						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(Material.SHEAR_FACTOR, Double.parseDouble(text)); 
+							mat.setMaterialValues(Material.SHEAR_FACTOR, Double.parseDouble(text));
 						}
 						// Read "<Yielding ...>"
-						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"Yielding"));
-						if (!(xmlElement==null)){
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Yielding"));
+						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(Material.YIELDING, Double.parseDouble(text)); 
-						}								
+							mat.setMaterialValues(Material.YIELDING, Double.parseDouble(text));
+						}
 						// Read "<HardeningModulus ...>"
-						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"HardeningModulus"));
-						if (!(xmlElement==null)){
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "HardeningModulus"));
+						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(VonMises.HARDENING_MODULUS, Double.parseDouble(text)); 
-						}								
+							mat.setMaterialValues(VonMises.HARDENING_MODULUS, Double.parseDouble(text));
+						}
 						// Read "<Fck ...>"
-						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"Fck"));
-						if (!(xmlElement==null)){
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Fck"));
+						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(Concrete.Fck, Double.parseDouble(text)); 
-						}								
+							mat.setMaterialValues(Concrete.Fck, Double.parseDouble(text));
+						}
 						// Read "<Fc ...>"
-						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"Fc"));
-						if (!(xmlElement==null)){
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Fc"));
+						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(Concrete.Fc, Double.parseDouble(text)); 
+							mat.setMaterialValues(Concrete.Fc, Double.parseDouble(text));
 						}
-						//	Read "<Ft ...>"
-						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"Ft"));
-						if (!(xmlElement==null)){
+						// Read "<Ft ...>"
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Ft"));
+						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(Concrete.Ft, Double.parseDouble(text)); 
+							mat.setMaterialValues(Concrete.Ft, Double.parseDouble(text));
 						}
-						//	Read "<ec ...>"
-						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"ec"));
-						if (!(xmlElement==null)){
+						// Read "<ec ...>"
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "ec"));
+						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(Concrete.ec, Double.parseDouble(text)); 
+							mat.setMaterialValues(Concrete.ec, Double.parseDouble(text));
 						}
-						//	Read "<et ...>"
-						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"et"));
-						if (!(xmlElement==null)){
+						// Read "<et ...>"
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "et"));
+						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(Concrete.et, Double.parseDouble(text)); 
+							mat.setMaterialValues(Concrete.et, Double.parseDouble(text));
 						}
-						//	Read "<E0 ...>"
-						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"E0"));
-						if (!(xmlElement==null)){
+						// Read "<E0 ...>"
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "E0"));
+						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(Concrete.E0, Double.parseDouble(text)); 
-						}	
-//						Read "<Es ...>"
-						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"Es"));
-						if (!(xmlElement==null)){
+							mat.setMaterialValues(Concrete.E0, Double.parseDouble(text));
+						}
+						// Read "<Es ...>"
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Es"));
+						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(Concrete.Es, Double.parseDouble(text)); 
-						}	
-
-//						Read "<gf ...>"
-						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"gf"));
-						if (!(xmlElement==null)){
+							mat.setMaterialValues(Concrete.Es, Double.parseDouble(text));
+						}
+						// Read "<gf ...>"
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "gf"));
+						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(Concrete.gf, Double.parseDouble(text)); 
-						}	
-//						Read "<beta ...>"
-						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"BETA"));
-						if (!(xmlElement==null)){
+							mat.setMaterialValues(Concrete.gf, Double.parseDouble(text));
+						}
+						// Read "<beta ...>"
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "BETA"));
+						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(Concrete.BETA, Double.parseDouble(text)); 
-						}	
+							mat.setMaterialValues(Concrete.BETA, Double.parseDouble(text));
+						}
 						// Read "<Alpha ...>"
-						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"Alpha"));
-						if (!(xmlElement==null)){
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Alpha"));
+						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(PolarMaterial.ALPHA, Double.parseDouble(text)); 
-						}								
+							mat.setMaterialValues(PolarMaterial.ALPHA, Double.parseDouble(text));
+						}
 						// Read "<Eta ...>"
-						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"Eta"));
-						if (!(xmlElement==null)){
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Eta"));
+						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(PolarMaterial.ETA, Double.parseDouble(text)); 
-						}								
+							mat.setMaterialValues(PolarMaterial.ETA, Double.parseDouble(text));
+						}
 						// Read "<LengthBending ...>"
-						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"LengthBending"));
-						if (!(xmlElement==null)){
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "LengthBending"));
+						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(PolarMaterial.LENGTH_BENDING, Double.parseDouble(text)); 
-						}								
+							mat.setMaterialValues(PolarMaterial.LENGTH_BENDING, Double.parseDouble(text));
+						}
 						// Read "<LengthTorsion ...>"
-						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"LengthTorsion"));
-						if (!(xmlElement==null)){
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "LengthTorsion"));
+						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(PolarMaterial.LENGTH_TORSION, Double.parseDouble(text)); 
+							mat.setMaterialValues(PolarMaterial.LENGTH_TORSION, Double.parseDouble(text));
 						}
 						// Read "<a1 ...>"
-						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"a1"));
-						if (!(xmlElement==null)){
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "a1"));
+						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(MicroplaneMaterial.a1, Double.parseDouble(text)); 
+							mat.setMaterialValues(MicroplaneMaterial.a1, Double.parseDouble(text));
 						}
 						// Read "<p1 ...>"
-						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"p1"));
-						if (!(xmlElement==null)){
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "p1"));
+						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(MicroplaneMaterial.p1, Double.parseDouble(text)); 
+							mat.setMaterialValues(MicroplaneMaterial.p1, Double.parseDouble(text));
 						}
 						// Read "<a ...>"
-						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"a"));
-						if (!(xmlElement==null)){
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "a"));
+						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(MicroplaneMaterial.a, Double.parseDouble(text)); 
+							mat.setMaterialValues(MicroplaneMaterial.a, Double.parseDouble(text));
 						}
 						// Read "<b ...>"
-						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"b"));
-						if (!(xmlElement==null)){
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "b"));
+						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(MicroplaneMaterial.b, Double.parseDouble(text)); 
+							mat.setMaterialValues(MicroplaneMaterial.b, Double.parseDouble(text));
 						}
 						// Read "<p ...>"
-						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"p"));
-						if (!(xmlElement==null)){
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "p"));
+						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(MicroplaneMaterial.p, Double.parseDouble(text)); 
+							mat.setMaterialValues(MicroplaneMaterial.p, Double.parseDouble(text));
 						}
 						// Read "<q ...>"
-						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"q"));
-						if (!(xmlElement==null)){
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "q"));
+						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(MicroplaneMaterial.q, Double.parseDouble(text)); 
+							mat.setMaterialValues(MicroplaneMaterial.q, Double.parseDouble(text));
 						}
 						// Read "<a2 ...>"
-						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"a2"));
-						if (!(xmlElement==null)){
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "a2"));
+						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(MicroplaneMaterial.a2, Double.parseDouble(text)); 
+							mat.setMaterialValues(MicroplaneMaterial.a2, Double.parseDouble(text));
 						}
 						// Read "<p2 ...>"
-						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"p2"));
-						if (!(xmlElement==null)){
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "p2"));
+						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(MicroplaneMaterial.p2, Double.parseDouble(text)); 
+							mat.setMaterialValues(MicroplaneMaterial.p2, Double.parseDouble(text));
 						}
 						// Read "<a3 ...>"
-						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"a3"));
-						if (!(xmlElement==null)){
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "a3"));
+						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(MicroplaneMaterial.a3, Double.parseDouble(text)); 
+							mat.setMaterialValues(MicroplaneMaterial.a3, Double.parseDouble(text));
 						}
 						// Read "<p3 ...>"
-						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"p3"));
-						if (!(xmlElement==null)){
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "p3"));
+						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(MicroplaneMaterial.p3, Double.parseDouble(text)); 
+							mat.setMaterialValues(MicroplaneMaterial.p3, Double.parseDouble(text));
 						}
 						// Read "<etaO ...>"
-						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"etaO"));
-						if (!(xmlElement==null)){
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "etaO"));
+						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(MicroplaneMaterial.etaO, Double.parseDouble(text)); 
+							mat.setMaterialValues(MicroplaneMaterial.etaO, Double.parseDouble(text));
 						}
 						// Read "<ka ...>"
-						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"ka"));
-						if (!(xmlElement==null)){
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "ka"));
+						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(MicroplaneMaterial.ka, Double.parseDouble(text)); 
+							mat.setMaterialValues(MicroplaneMaterial.ka, Double.parseDouble(text));
 						}
 						// Read "<a3O ...>"
-						xmlElement = materialNode.getFirstChildWithName(new QName(ns,"a30"));
-						if (!(xmlElement==null)){
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "a30"));
+						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(MicroplaneMaterial.a30, Double.parseDouble(text)); 
+							mat.setMaterialValues(MicroplaneMaterial.a30, Double.parseDouble(text));
 						}
 
 						model.add(mat);
-					}// end of read each Material	
-				}// end of while (materialListIter.hasNext()) 
-			}// end of MaterialListElement
+					} // end of read each Material
+				} // end of while (materialListIter.hasNext())
+			} // end of MaterialListElement
 
 
 			// ***TAGS FOR CROSSSECTIONS DATA INPUT***
 
 			// Read "<DegenerationList ...>"
-			OMElement DegenerationListElement = modelElement.getFirstChildWithName(new QName(ns,"DegenerationList"));
-			if (!(DegenerationListElement==null)){
-				Iterator DegenerationListIter = DegenerationListElement.getChildElements();
-				while (DegenerationListIter.hasNext()) {
-					OMElement degenerationNode = (OMElement) DegenerationListIter.next();
-					//	read each Degeneration							
-					if (!(degenerationNode==null)&&(degenerationNode.getLocalName().trim().equals("Degeneration"))){
-						if (degenerationNode.getAttributeValue(new QName(null,"class")).trim().equals("PrescribedDegeneration")) {
+			OMElement degenerationListElement = modelElement.getFirstChildWithName(new QName(ns, "DegenerationList"));
+			if (!(degenerationListElement == null)) {
+				Iterator degenerationListIter = degenerationListElement.getChildElements();
+				while (degenerationListIter.hasNext()) {
+					OMElement degenerationNode = (OMElement) degenerationListIter.next();
+					// read each Degeneration
+					if (!(degenerationNode == null) && (degenerationNode.getLocalName().trim().equals("Degeneration"))) {
+						if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("PrescribedDegeneration")) {
 							PrescribedDegeneration pdg = new PrescribedDegeneration();
 							dg = pdg;
-						}
-						else if (degenerationNode.getAttributeValue(new QName(null,"class")).trim().equals("MicroplaneDegeneration")) {
+						} else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("MicroplaneDegeneration")) {
 							MicroplaneDegeneration mdg = new MicroplaneDegeneration();
 							dg = mdg;
-						}else {
+						} else {
 							dg = new Degeneration();
 						}
-						dg.setOriginalLabel(degenerationNode.getAttributeValue(new QName(null,"label")).trim());
-						dg.setLabel(degenerationNode.getAttributeValue(new QName(null,"label")).trim());
+						dg.setOriginalLabel(degenerationNode.getAttributeValue(new QName(null, "label")).trim());
+						dg.setLabel(degenerationNode.getAttributeValue(new QName(null, "label")).trim());
 
 						// Read all the "<DegenerationPoint ...>"
-						Iterator DegenerationPointListIter = degenerationNode.getChildElements();
-						while (DegenerationPointListIter.hasNext()) {
-							OMElement dpElement = (OMElement) DegenerationPointListIter.next();
-							//	read each Degeneration Point							
-							if (!(dpElement==null)&&(dpElement.getLocalName().trim().equals("DegenerationPoint"))){
+						Iterator degenerationPointListIter = degenerationNode.getChildElements();
+						while (degenerationPointListIter.hasNext()) {
+							OMElement dpElement = (OMElement) degenerationPointListIter.next();
+							// read each Degeneration Point
+							if (!(dpElement == null) && (dpElement.getLocalName().trim().equals("DegenerationPoint"))) {
 								text = dpElement.getText().trim();
 								degenerationPoint = new MaterialPoint();
-								degenerationPoint.setLabel("MP-" + dpElement.getAttributeValue(new QName(null,"label")).trim());
-								StringTokenizer stk = new StringTokenizer(dpElement.getAttributeValue(new QName(null,"SectionCoord")).trim(), " ");
+								degenerationPoint.setLabel("MP-" + dpElement.getAttributeValue(new QName(null, "label")).trim());
+								StringTokenizer stk = new StringTokenizer(dpElement.getAttributeValue(new QName(null, "SectionCoord")).trim(), " ");
 								degenerationPoint.setPoint(Double.parseDouble(stk.nextToken()), Double.parseDouble(stk.nextToken()));
 								// Read "<PointConstitutiveModel ...>"
-								xmlElement = dpElement.getFirstChildWithName(new QName(ns,"PointConstitutiveModel"));
-								if (!(xmlElement==null)){
-									text = xmlElement.getText().trim(); 
+								xmlElement = dpElement.getFirstChildWithName(new QName(ns, "PointConstitutiveModel"));
+								if (!(xmlElement == null)) {
+									text = xmlElement.getText().trim();
 									if (text.equals("LinearElasticConstModel")) {
 										if (model.getConstitutiveModel(text) == null) {
 											cm = new LinearElasticConstModel();
 											model.add(cm);
 										}
-									}
-									else if (text.equals("OnePointConstModel")) {
+									} else if (text.equals("OnePointConstModel")) {
 										if (model.getConstitutiveModel(text) == null) {
 											cm = new OnePointConstModel();
 											model.add(cm);
 										}
-									}
-									else if (text.equals("VonMisesConstModel")) {
+									} else if (text.equals("VonMisesConstModel")) {
 										if (model.getConstitutiveModel(text) == null) {
 											cm = new VonMisesConstModel();
 											model.add(cm);
 										}
-									}
-									else if (text.equals("MicroplaneConstModel")) {
+									} else if (text.equals("MicroplaneConstModel")) {
 										if (model.getConstitutiveModel(text) == null) {
 											cm = new MicroplaneConstModel();
 											model.add(cm);
 										}
-									}
-									else if (text.equals("SmearedCrackingConstModel")) {
+									} else if (text.equals("SmearedCrackingConstModel")) {
 										if (model.getConstitutiveModel(text) == null) {
 											cm = new SmearedCrackingConstModel();
 											model.add(cm);
 										}
+									} else {
+										throw new Exception("Invalid PointConstitutiveModel");
 									}
-									else throw new Exception("Invalid PointConstitutiveModel");
 									degenerationPoint.setCm(model.getConstitutiveModel(text));
-								} // end of Read "<PointConstitutiveModel ...>"
+								} // end of Read "<PointConstitutiveModel...>"
 								// Read "<PointAnalysisModel ...>"
-								xmlElement = dpElement.getFirstChildWithName(new QName(ns,"PointAnalysisModel"));
-								if (!(xmlElement==null)){
-									text = xmlElement.getText().trim(); 
+								xmlElement = dpElement.getFirstChildWithName(new QName(ns, "PointAnalysisModel"));
+								if (!(xmlElement == null)) {
+									text = xmlElement.getText().trim();
 									if (text.equals("TimoshenkoPoint")) {
 										if (model.getAnalysisModel(text) == null) {
 											cpm = new TimoPoint();
 											model.add(cpm);
 										}
-									}
-									else if (text.equals("EulerPoint")) {
+									} else if (text.equals("EulerPoint")) {
 										if (model.getAnalysisModel(text) == null) {
 											cpm = new EulerPoint();
 											model.add(cpm);
 										}
-									}
-									else if (text.equals("PlaneStressPoint")) {
+									} else if (text.equals("PlaneStressPoint")) {
 										if (model.getAnalysisModel(text) == null) {
 											cpm = new PlaneStressPoint();
 											model.add(cpm);
 										}
-									}
-									else if (text.equals("PolarPlaneStressPoint")) {
+									} else if (text.equals("PolarPlaneStressPoint")) {
 										if (model.getAnalysisModel(text) == null) {
 											cpm = new PolarPlaneStressPoint();
 											model.add(cpm);
 										}
-									}
-									else if (text.equals("ReissnerMindlinPlatePoint")) {
+									} else if (text.equals("ReissnerMindlinPlatePoint")) {
 										if (model.getAnalysisModel(text) == null) {
 											cpm = new ReissnerMindlinPlatePoint();
 											model.add(cpm);
 										}
-									}
-									else if (text.equals("KirchhoffPlatePoint")) {
+									} else if (text.equals("KirchhoffPlatePoint")) {
 										if (model.getAnalysisModel(text) == null) {
 											cpm = new KirchhoffPlatePoint();
 											model.add(cpm);
 										}
-									}
-									else if (text.equals("MicroplanePointModel")) {
+									} else if (text.equals("MicroplanePointModel")) {
 										if (model.getAnalysisModel(text) == null) {
 											cpm = new MicroplanePointModel();
 											model.add(cpm);
 										}
+									} else {
+										throw new Exception("Invalid PointAnalysisModel");
 									}
-									else throw new Exception("Invalid PointAnalysisModel");
 									degenerationPoint.setContinuousPointModel(model.getContinuousPointModel(text));											
 								} // end of Read "<PointAnalysisModel ...>"
 								// Read "<PointMaterial ...>"
-								xmlElement = dpElement.getFirstChildWithName(new QName(ns,"PointMaterial"));
-								if (!(xmlElement==null)){
-									text = xmlElement.getText().trim(); 
+								xmlElement = dpElement.getFirstChildWithName(new QName(ns, "PointMaterial"));
+								if (!(xmlElement == null)) {
+									text = xmlElement.getText().trim();
 									degenerationPoint.setMaterial(model.getMaterial(text));
 								} // end of Read "<PointMaterial ...>"
 								// Read "<Area ...>"
 								// ================================ doubt note: ====================================
 								// doubt: its referenced at degenerationPoint but has no definition after that.
 								// confirm the attributions at degeneration Point ADN degeneration!!! Both have Area element!
-								xmlElement = dpElement.getFirstChildWithName(new QName(ns,"Area"));
-								if (!(xmlElement==null)){
-									text = xmlElement.getText().trim(); 									
+								xmlElement = dpElement.getFirstChildWithName(new QName(ns, "Area"));
+								if (!(xmlElement == null)) {
+									text = xmlElement.getText().trim();
 									StringTokenizer stk1 = new StringTokenizer(text, " ");
 									double dy = Double.parseDouble(stk1.nextToken());
 									double dz = Double.parseDouble(stk1.nextToken());
 									area = new IVolume(dy, dz);
-									degenerationPoint.setVolume(area);									
-								} // end of Read "<Area ...>"		
+									degenerationPoint.setVolume(area);
+								} // end of Read "<Area ...>"
 								dg.add(degenerationPoint);
 							} // end of Read each "<DegenerationPoint ...>"
 						} // end of while (DegenerationPointListIter.hasNext())
@@ -1458,108 +1395,108 @@ public class PersistenceAsXML implements Persistence, Observer {
 						// ================================ doubt note: ====================================
 						// doubt: its referenced at degenerationPoint but has no definition after that.
 						// confirm the attributions at degeneration Point ADN degeneration!!! Both have Area element!
-						xmlElement = degenerationNode.getFirstChildWithName(new QName(ns,"Area"));
-						if (!(xmlElement==null)){
-							text = xmlElement.getText().trim(); 
+						xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "Area"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
 							if (dg instanceof PrescribedDegeneration) {
 								((PrescribedDegeneration) dg).setArea(Double.parseDouble(text));
-							} 
-						} // end of Read "<Area ...>"	
+							}
+						} // end of Read "<Area ...>"
 						// Read "<Ix ...>"
-						xmlElement = degenerationNode.getFirstChildWithName(new QName(ns,"Ix"));
-						if (!(xmlElement==null)){
-							text = xmlElement.getText().trim(); 
+						xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "Ix"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
 							if (dg instanceof PrescribedDegeneration) {
 								((PrescribedDegeneration) dg).setIx(Double.parseDouble(text));
 							}
-						}// end of Read "<Ix ...>"
+						} // end of Read "<Ix ...>"
 
 						// Read "<Iy ...>"
-						xmlElement = degenerationNode.getFirstChildWithName(new QName(ns,"Iy"));
-						if (!(xmlElement==null)){
-							text = xmlElement.getText().trim(); 
+						xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "Iy"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
 							if (dg instanceof PrescribedDegeneration) {
 								((PrescribedDegeneration) dg).setIy(Double.parseDouble(text));
 							}
-						}// end of Read "<Iy ...>"
+						} // end of Read "<Iy ...>"
 
 						// Read "<Iz ...>"
-						xmlElement = degenerationNode.getFirstChildWithName(new QName(ns,"Iz"));
-						if (!(xmlElement==null)){
-							text = xmlElement.getText().trim(); 
+						xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "Iz"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
 							if (dg instanceof PrescribedDegeneration) {
 								((PrescribedDegeneration) dg).setIz(Double.parseDouble(text));
 							}
-						}// end of Read "<Iz ...>"
+						} // end of Read "<Iz ...>"
 
 						// Read "<Height ...>"
-						xmlElement = degenerationNode.getFirstChildWithName(new QName(ns,"Height"));
-						if (!(xmlElement==null)){
-							text = xmlElement.getText().trim(); 
+						xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "Height"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
 							if (dg instanceof PrescribedDegeneration) {
 								((PrescribedDegeneration) dg).setHeight(Double.parseDouble(text));
 							}
-						}// end of Read "<Height ...>"
+						} // end of Read "<Height ...>"
 
 						// Read "<Thickness ...>"
-						xmlElement = degenerationNode.getFirstChildWithName(new QName(ns,"Thickness"));
-						if (!(xmlElement==null)){
-							text = xmlElement.getText().trim(); 
+						xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "Thickness"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
 							if (dg instanceof PrescribedDegeneration) {
 								((PrescribedDegeneration) dg).setThickness(Double.parseDouble(text));
 							}
-						}// end of Read "<Thickness ...>"
+						} // end of Read "<Thickness ...>"
 
 						// Read "<CSMaterial ...>"
-						xmlElement = degenerationNode.getFirstChildWithName(new QName(ns,"CSMaterial"));
-						if (!(xmlElement==null)){
-							text = xmlElement.getText().trim(); 
+						xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "CSMaterial"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
 							if (dg instanceof PrescribedDegeneration) {
 								((PrescribedDegeneration) dg).setMaterial(model.getMaterial(text));
 							}
-						}// end of Read "<CSMaterial ...>"
+						} // end of Read "<CSMaterial ...>"
 
 						// Read "<FormFactorY ...>"
-						xmlElement = degenerationNode.getFirstChildWithName(new QName(ns,"FormFactorY"));
-						if (!(xmlElement==null)){
-							text = xmlElement.getText().trim(); 
+						xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "FormFactorY"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
 							if (dg instanceof PrescribedDegeneration) {
 								((PrescribedDegeneration) dg).setFormFactorY(Double.parseDouble(text));
 							}
-						}// end of Read "<FormFactorY ...>"
+						} // end of Read "<FormFactorY ...>"
 
 						// Read "<FormFactorZ ...>"
-						xmlElement = degenerationNode.getFirstChildWithName(new QName(ns,"FormFactorZ"));
-						if (!(xmlElement==null)){
-							text = xmlElement.getText().trim(); 
+						xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "FormFactorZ"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
 							if (dg instanceof PrescribedDegeneration) {
 								((PrescribedDegeneration) dg).setFormFactorZ(Double.parseDouble(text));
 							}
-						}// end of Read "<FormFactorZ ...>"
+						} // end of Read "<FormFactorZ ...>"
 
 						// Read "<numMaxMicroplanes ...>"
-						xmlElement = degenerationNode.getFirstChildWithName(new QName(ns,"numMaxMicroplanes"));
-						if (!(xmlElement==null)){
-							text = xmlElement.getText().trim(); 
+						xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "numMaxMicroplanes"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
 							if (dg instanceof MicroplaneDegeneration) {
 								((MicroplaneDegeneration) dg).setNumMaxMicroplanes(Integer.parseInt(text));
 
 							}
-						}// end of Read "<numMaxMicroplanes ...>"
+						} // end of Read "<numMaxMicroplanes ...>"
 
 						// Read "<radius ...>"
-						xmlElement = degenerationNode.getFirstChildWithName(new QName(ns,"radius"));
-						if (!(xmlElement==null)){
-							text = xmlElement.getText().trim(); 
+						xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "radius"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
 							if (dg instanceof MicroplaneDegeneration) {
 								((MicroplaneDegeneration) dg).setRadius(Double.parseDouble(text));
 							}
-						}// end of Read "<radius ...>"
+						} // end of Read "<radius ...>"
 
 						// Read "<material ...>"
-						xmlElement = degenerationNode.getFirstChildWithName(new QName(ns,"MPmaterial"));
-						if (!(xmlElement==null)){
-							text = xmlElement.getText().trim(); 
+						xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "MPmaterial"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
 							if (dg instanceof MicroplaneDegeneration) {
 								((MicroplaneDegeneration) dg).setMaterial(model.getMaterial(text));
 								int nmp = dg.getNumberOfPoints();
@@ -1567,26 +1504,24 @@ public class PersistenceAsXML implements Persistence, Observer {
 									dg.add(new MicroplaneMaterialPoint(nmp, i, dg.getMaterial(), new MicroplaneConstModel(), new MicroplanePointModel()));
 								}
 							}
-						}// end of Read "<material ...>"
+						} // end of Read "<material ...>"
 
 						model.add(dg);
-					}// end of each Degeneration
-				}// end of while (DegenerationListIter.hasNext())
-			}// end of DegenerationListElement
+					} // end of each Degeneration
+				} // end of while (DegenerationListIter.hasNext())
+			} // end of DegenerationListElement
 
 			// ***TAGS FOR ELEMENTS DATA INPUT***
-			//	Read "<ElementList ...>"
-			OMElement ElementListElement = modelElement.getFirstChildWithName(new QName(ns,"ElementList"));
-			if (!(ElementListElement==null)){
-				elm=null;
-				Iterator ElementListIter = ElementListElement.getChildElements();
-				while (ElementListIter.hasNext()) {
-					OMElement elementNode = (OMElement) ElementListIter.next();
-					//	read each Element							
-					if (!(elementNode==null)&&(elementNode.getLocalName().trim().equals("Element"))){
-						if (elementNode.getAttributeValue(new QName(null,"class")).trim().equals("ParametricElement.Quadrilateral.Q4")||
-								elementNode.getAttributeValue(new QName(null,"class")).trim().equals("ParametricElement.Quadrilateral.AxiQ4")||
-								elementNode.getAttributeValue(new QName(null,"class")).trim().equals("Q4")	) {
+			// Read "<ElementList ...>"
+			OMElement elementListElement = modelElement.getFirstChildWithName(new QName(ns, "ElementList"));
+			if (!(elementListElement == null)) {
+				elm = null;
+				Iterator elementListIter = elementListElement.getChildElements();
+				while (elementListIter.hasNext()) {
+					OMElement elementNode = (OMElement) elementListIter.next();
+					// read each Element
+					if (!(elementNode == null) && (elementNode.getLocalName().trim().equals("Element"))) {
+						if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.Q4") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.AxiQ4") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Q4")) {
 							if (model.getShape("Q4") == null) {
 								shp = new Q4();
 								model.add(shp);
@@ -1594,9 +1529,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 							elm = new Quadrilateral();
 							elm.setShape(model.getShape("Q4"));
 							elm.setMyProblemDriver(model.getProblemDriver());
-						}
-						else if (elementNode.getAttributeValue(new QName(null,"class")).trim().equals("ParametricElement.Quadrilateral.RMCIQ4")
-								|| elementNode.getAttributeValue(new QName(null,"class")).trim().equals("RMCIQ4")	) {
+						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.RMCIQ4") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("RMCIQ4")) {
 							if (model.getShape("RMCIQ4") == null) {
 								shp = new RMCIQ4();
 								model.add(shp);
@@ -1604,10 +1537,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 							elm = new Quadrilateral();
 							elm.setShape(model.getShape("RMCIQ4"));
 							elm.setMyProblemDriver(model.getProblemDriver());
-						}
-						else if (elementNode.getAttributeValue(new QName(null,"class")).trim().equals("ParametricElement.Quadrilateral.Q8")
-								|| elementNode.getAttributeValue(new QName(null,"class")).trim().equals("ParametricElement.Quadrilateral.AxiQ8")
-								|| elementNode.getAttributeValue(new QName(null,"class")).trim().equals("Q8")) {
+						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.Q8") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.AxiQ8") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Q8")) {
 							if (model.getShape("Q8") == null) {
 								shp = new Q8();
 								model.add(shp);
@@ -1615,9 +1545,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 							elm = new Quadrilateral();
 							elm.setShape(model.getShape("Q8"));
 							elm.setMyProblemDriver(model.getProblemDriver());
-						}
-						else if (elementNode.getAttributeValue(new QName(null,"class")).trim().equals("ParametricElement.Quadrilateral.RMCIQ8")
-								|| elementNode.getAttributeValue(new QName(null,"class")).trim().equals("RMCIQ8")) {
+						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.RMCIQ8") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("RMCIQ8")) {
 							if (model.getShape("RMCIQ8") == null) {
 								shp = new RMCIQ8();
 								model.add(shp);
@@ -1625,10 +1553,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 							elm = new Quadrilateral();
 							elm.setShape(model.getShape("RMCIQ8"));
 							elm.setMyProblemDriver(model.getProblemDriver());
-						}
-						else if (elementNode.getAttributeValue(new QName(null,"class")).trim().equals("ParametricElement.Quadrilateral.Q9")
-								|| elementNode.getAttributeValue(new QName(null,"class")).trim().equals("ParametricElement.Quadrilateral.AxiQ9")
-								|| elementNode.getAttributeValue(new QName(null,"class")).trim().equals("Q9")) {
+						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.Q9") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.AxiQ9") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Q9")) {
 							if (model.getShape("Q9") == null) {
 								shp = new Q9();
 								model.add(shp);
@@ -1636,9 +1561,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 							elm = new Quadrilateral();
 							elm.setShape(model.getShape("Q9"));
 							elm.setMyProblemDriver(model.getProblemDriver());
-						}
-						else if (elementNode.getAttributeValue(new QName(null,"class")).trim().equals("ParametricElement.Quadrilateral.RMCIQ9")
-								|| elementNode.getAttributeValue(new QName(null,"class")).trim().equals("RMCIQ9")) {
+						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.RMCIQ9") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("RMCIQ9")) {
 							if (model.getShape("RMCIQ9") == null) {
 								shp = new RMCIQ9();
 								model.add(shp);
@@ -1646,9 +1569,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 							elm = new Quadrilateral();
 							elm.setShape(model.getShape("RMCIQ9"));
 							elm.setMyProblemDriver(model.getProblemDriver());
-						}
-						else if (elementNode.getAttributeValue(new QName(null,"class")).trim().equals("ParametricElement.Quadrilateral.Q9H")
-								|| elementNode.getAttributeValue(new QName(null,"class")).trim().equals("Q9H")) {
+						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.Q9H") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Q9H")) {
 							if (model.getShape("Q9H") == null) {
 								shp = new Q9H();
 								model.add(shp);
@@ -1656,9 +1577,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 							elm = new Quadrilateral();
 							elm.setShape(model.getShape("Q9H"));
 							elm.setMyProblemDriver(model.getProblemDriver());
-						}
-						else if (elementNode.getAttributeValue(new QName(null,"class")).trim().equals("ParametricElement.Quadrilateral.MZC")
-								|| elementNode.getAttributeValue(new QName(null,"class")).trim().equals("MZC")) {
+						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.MZC") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("MZC")) {
 							if (model.getShape("MZC") == null) {
 								shp = new MZC();
 								model.add(shp);
@@ -1666,9 +1585,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 							elm = new Quadrilateral();
 							elm.setShape(model.getShape("MZC"));
 							elm.setMyProblemDriver(model.getProblemDriver());
-						}
-						else if (elementNode.getAttributeValue(new QName(null,"class")).trim().equals("ParametricElement.Quadrilateral.BFS")
-								|| elementNode.getAttributeValue(new QName(null,"class")).trim().equals("BFS")) {
+						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.BFS") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("BFS")) {
 							if (model.getShape("BFS") == null) {
 								shp = new BFS();
 								model.add(shp);
@@ -1676,9 +1593,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 							elm = new Quadrilateral();
 							elm.setShape(model.getShape("BFS"));
 							elm.setMyProblemDriver(model.getProblemDriver());
-						}
-						else if (elementNode.getAttributeValue(new QName(null,"class")).trim().equals("ParametricElement.Triangular.T3")
-								|| elementNode.getAttributeValue(new QName(null,"class")).trim().equals("T3")) {
+						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Triangular.T3") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("T3")) {
 							if (model.getShape("T3") == null) {
 								shp = new T3();
 								model.add(shp);
@@ -1686,9 +1601,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 							elm = new Triangular();
 							elm.setShape(model.getShape("T3"));
 							elm.setMyProblemDriver(model.getProblemDriver());
-						}
-						else if (elementNode.getAttributeValue(new QName(null,"class")).trim().equals("ParametricElement.Triangular.T6")
-								|| elementNode.getAttributeValue(new QName(null,"class")).trim().equals("T6")) {
+						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Triangular.T6") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("T6")) {
 							if (model.getShape("T6") == null) {
 								shp = new T6();
 								model.add(shp);
@@ -1696,9 +1609,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 							elm = new Triangular();
 							elm.setShape(model.getShape("T6"));
 							elm.setMyProblemDriver(model.getProblemDriver());
-						}
-						else if (elementNode.getAttributeValue(new QName(null,"class")).trim().equals("ParametricElement.Triangular.RMCIT6")
-								|| elementNode.getAttributeValue(new QName(null,"class")).trim().equals("RMCIT6")) {
+						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Triangular.RMCIT6") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("RMCIT6")) {
 							if (model.getShape("RMCIT6") == null) {
 								shp = new RMCIT6();
 								model.add(shp);
@@ -1706,9 +1617,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 							elm = new Triangular();
 							elm.setShape(model.getShape("RMCIT6"));
 							elm.setMyProblemDriver(model.getProblemDriver());
-						}
-						else if (elementNode.getAttributeValue(new QName(null,"class")).trim().equals("ParametricElement.Triangular.T10")
-								|| elementNode.getAttributeValue(new QName(null,"class")).trim().equals("T10")) {
+						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Triangular.T10") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("T10")) {
 							if (model.getShape("T10") == null) {
 								shp = new T10();
 								model.add(shp);
@@ -1716,9 +1625,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 							elm = new Triangular();
 							elm.setShape(model.getShape("T10"));
 							elm.setMyProblemDriver(model.getProblemDriver());
-						}
-						else if (elementNode.getAttributeValue(new QName(null,"class")).trim().equals("ParametricElement.Triangular.CKZ")
-								|| elementNode.getAttributeValue(new QName(null,"class")).trim().equals("CKZ")) {
+						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Triangular.CKZ") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("CKZ")) {
 							if (model.getShape("CKZ") == null) {
 								shp = new CKZ();
 								model.add(shp);
@@ -1726,9 +1633,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 							elm = new Triangular();
 							elm.setShape(model.getShape("CKZ"));
 							elm.setMyProblemDriver(model.getProblemDriver());
-						}
-						else if (elementNode.getAttributeValue(new QName(null,"class")).trim().equals("ParametricElement.Hexahedral.H8")
-								|| elementNode.getAttributeValue(new QName(null,"class")).trim().equals("H8")) {
+						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Hexahedral.H8") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("H8")) {
 							if (model.getShape("H8") == null) {
 								shp = new H8();
 								model.add(shp);
@@ -1736,9 +1641,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 							elm = new Hexahedral();
 							elm.setShape(model.getShape("H8"));
 							elm.setMyProblemDriver(model.getProblemDriver());
-						}
-						else if (elementNode.getAttributeValue(new QName(null,"class")).trim().equals("ParametricElement.Hexahedral.H20")
-								|| elementNode.getAttributeValue(new QName(null,"class")).trim().equals("H20")) {
+						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Hexahedral.H20") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("H20")) {
 							if (model.getShape("H20") == null) {
 								shp = new H20();
 								model.add(shp);
@@ -1746,9 +1649,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 							elm = new Hexahedral();
 							elm.setShape(model.getShape("H20"));
 							elm.setMyProblemDriver(model.getProblemDriver());
-						}
-						else if (elementNode.getAttributeValue(new QName(null,"class")).trim().equals("ParametricElement.Tetrahedral.Tetra4")
-								|| elementNode.getAttributeValue(new QName(null,"class")).trim().equals("Tetra4")) {
+						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Tetrahedral.Tetra4") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Tetra4")) {
 							if (model.getShape("Tetra4") == null) {
 								shp = new Tetra4();
 								model.add(shp);
@@ -1756,9 +1657,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 							elm = new Tetrahedral();
 							elm.setShape(model.getShape("Tetra4"));
 							elm.setMyProblemDriver(model.getProblemDriver());
-						}
-						else if (elementNode.getAttributeValue(new QName(null,"class")).trim().equals("ParametricElement.Bar.L2")
-								|| elementNode.getAttributeValue(new QName(null,"class")).trim().equals("L2")) {
+						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Bar.L2") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("L2")) {
 							if (model.getShape("L2") == null) {
 								shp = new L2();
 								model.add(shp);
@@ -1766,9 +1665,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 							elm = new Bar();
 							elm.setShape(model.getShape("L2"));
 							elm.setMyProblemDriver(model.getProblemDriver());
-						}
-						else if (elementNode.getAttributeValue(new QName(null,"class")).trim().equals("ParametricElement.Bar.L3")
-								|| elementNode.getAttributeValue(new QName(null,"class")).trim().equals("L3")) {
+						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Bar.L3") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("L3")) {
 							if (model.getShape("L3") == null) {
 								shp = new L3();
 								model.add(shp);
@@ -1776,9 +1673,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 							elm = new Bar();
 							elm.setShape(model.getShape("L3"));
 							elm.setMyProblemDriver(model.getProblemDriver());
-						}
-						else if (elementNode.getAttributeValue(new QName(null,"class")).trim().equals("ParametricElement.Bar.L4")
-								|| elementNode.getAttributeValue(new QName(null,"class")).trim().equals("L4")) {
+						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Bar.L4") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("L4")) {
 							if (model.getShape("L4") == null) {
 								shp = new L4();
 								model.add(shp);
@@ -1786,9 +1681,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 							elm = new Bar();
 							elm.setShape(model.getShape("L4"));
 							elm.setMyProblemDriver(model.getProblemDriver());
-						}
-						else if (elementNode.getAttributeValue(new QName(null,"class")).trim().equals("ParametricElement.Bar.HermiteL2")
-								|| elementNode.getAttributeValue(new QName(null,"class")).trim().equals("HermiteL2")) {
+						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Bar.HermiteL2") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("HermiteL2")) {
 							if (model.getShape("HermiteL2") == null) {
 								shp = new HermiteL2();
 								model.add(shp);
@@ -1796,9 +1689,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 							elm = new Bar();
 							elm.setShape(model.getShape("HermiteL2"));
 							elm.setMyProblemDriver(model.getProblemDriver());
-						}
-						else if (elementNode.getAttributeValue(new QName(null,"class")).trim().equals("ThinPlateElement.MZC")
-								|| elementNode.getAttributeValue(new QName(null,"class")).trim().equals("MZC")) {
+						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ThinPlateElement.MZC") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("MZC")) {
 							if (model.getShape("MZC") == null) {
 								shp = new MZC();
 								model.add(shp);
@@ -1806,9 +1697,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 							elm = new ThinPlateElement();
 							elm.setShape(model.getShape("MZC"));
 							elm.setMyProblemDriver(model.getProblemDriver());
-						}
-						else if (elementNode.getAttributeValue(new QName(null,"class")).trim().equals("ThinPlateElement.BFS")
-								|| elementNode.getAttributeValue(new QName(null,"class")).trim().equals("BFS")) {
+						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ThinPlateElement.BFS") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("BFS")) {
 							if (model.getShape("BFS") == null) {
 								shp = new BFS();
 								model.add(shp);
@@ -1816,9 +1705,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 							elm = new ThinPlateElement();
 							elm.setShape(model.getShape("BFS"));
 							elm.setMyProblemDriver(model.getProblemDriver());
-						}
-						else if (elementNode.getAttributeValue(new QName(null,"class")).trim().equals("ThinPlateElement.CKZ")
-								|| elementNode.getAttributeValue(new QName(null,"class")).trim().equals("CKZ")) {
+						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ThinPlateElement.CKZ") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("CKZ")) {
 							if (model.getShape("CKZ") == null) {
 								shp = new CKZ();
 								model.add(shp);
@@ -1826,9 +1713,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 							elm = new TriangularThinPlate();
 							elm.setShape(model.getShape("CKZ"));
 							elm.setMyProblemDriver(model.getProblemDriver());
-						}
-						else if (elementNode.getAttributeValue(new QName(null,"class")).trim().equals("ThinPlateElement.Cowper")
-								|| elementNode.getAttributeValue(new QName(null,"class")).trim().equals("Cowper")) {
+						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ThinPlateElement.Cowper") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Cowper")) {
 							if (model.getShape("Cowper") == null) {
 								shp = new Cowper();
 								model.add(shp);
@@ -1836,8 +1721,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 							elm = new TriangularThinPlate();
 							elm.setShape(model.getShape("Cowper"));
 							elm.setMyProblemDriver(model.getProblemDriver());
-						}
-						else if (elementNode.getAttributeValue(new QName(null,"class")).trim().equals("FrameElement")) {
+						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("FrameElement")) {
 							if (model.getShape("LinearCubic1DCart") == null) {
 								shp = new LinearCubic1DCart();
 								model.add(shp);
@@ -1845,22 +1729,23 @@ public class PersistenceAsXML implements Persistence, Observer {
 							elm = new FrameElement();
 							elm.setShape(model.getShape("LinearCubic1DCart"));
 							elm.setMyProblemDriver(model.getProblemDriver());
+						} else {
+							throw new Exception("Invalid Element Class");
 						}
-						else throw new Exception("Invalid Element Class");
-						elm.setLabel(elementNode.getAttributeValue(new QName(null,"label")).trim());
-						//	Read "<Incidence ...>"
-						xmlElement = elementNode.getFirstChildWithName(new QName(ns,"Incidence"));
-						if (!(xmlElement==null)){
-							text = xmlElement.getText().trim(); 
+						elm.setLabel(elementNode.getAttributeValue(new QName(null, "label")).trim());
+						// Read "<Incidence ...>"
+						xmlElement = elementNode.getFirstChildWithName(new QName(ns, "Incidence"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
 							StringTokenizer stk = new StringTokenizer(text, " ");
 							while (stk.hasMoreTokens()) {
 								elm.addNode(model.getNode(stk.nextToken()));
 							}
-						}// end of Read "<Incidence ...>"						
+						} // end of Read "<Incidence ...>"
 						// Read "<IntegrationOrder>"
-						xmlElement = elementNode.getFirstChildWithName(new QName(ns,"IntegrationOrder"));
-						if (!(xmlElement==null)){
-							text = xmlElement.getText().trim(); 
+						xmlElement = elementNode.getFirstChildWithName(new QName(ns, "IntegrationOrder"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
 							StringTokenizer stk = new StringTokenizer(text, " ");
 							int[] io = new int[stk.countTokens()];
 							int i = 0;
@@ -1868,212 +1753,181 @@ public class PersistenceAsXML implements Persistence, Observer {
 								io[i] = Integer.parseInt(stk.nextToken());
 								i++;
 							}
-							((ParametricElement) elm).setIntegrationOrder(io);								
-						}// end of Read "<IntegrationOrder>"
+							((ParametricElement) elm).setIntegrationOrder(io);
+						} // end of Read "<IntegrationOrder>"
 						// Read "<ConstitutiveModel>"
-						xmlElement = elementNode.getFirstChildWithName(new QName(ns,"ConstitutiveModel"));
-						if (!(xmlElement==null)){
-							text = xmlElement.getText().trim(); 
+						xmlElement = elementNode.getFirstChildWithName(new QName(ns, "ConstitutiveModel"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
 							if (text.equals("LinearElasticConstModel")) {
 								if (model.getConstitutiveModel(text) == null) {
 									cm = new LinearElasticConstModel();
 									model.add(cm);
 								}
-							}
-							else if (text.equals("VonMisesConstModel")) {
+							} else if (text.equals("VonMisesConstModel")) {
 								if (model.getConstitutiveModel(text) == null) {
 									cm = new VonMisesConstModel();
 									model.add(cm);
 								}
-							}
-							else if (text.equals("PolarVonMisesConstModel")) {
+							} else if (text.equals("PolarVonMisesConstModel")) {
 								if (model.getConstitutiveModel(text) == null) {
 									cm = new PolarVonMisesConstModel();
 									model.add(cm);
 								}
-							}
-							else if (text.equals("SmearedCrackingConstModel")) {
+							} else if (text.equals("SmearedCrackingConstModel")) {
 								if (model.getConstitutiveModel(text) == null) {
 									cm = new SmearedCrackingConstModel();
 									model.add(cm);
 								}
+							} else {
+								throw new Exception("Invalid ConstitutiveModel");
 							}
-
-							else throw new Exception("Invalid ConstitutiveModel");
 							cm = model.getConstitutiveModel(text);
-							elm.setConstitutiveModel(cm);							
-						}// end of Read "<ConstitutiveModel>"
+							elm.setConstitutiveModel(cm);
+						} // end of Read "<ConstitutiveModel>"
 
 						// Read "<ElmDegenerations>"
-						xmlElement = elementNode.getFirstChildWithName(new QName(ns,"ElmDegenerations"));
-						if (!(xmlElement==null)){
+						xmlElement = elementNode.getFirstChildWithName(new QName(ns, "ElmDegenerations"));
+						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							elm.addDegeneration(model.getDegeneration(text));
-						}// end of Read "<ElmDegenerations>"
+						} // end of Read "<ElmDegenerations>"
 
 						// Read "<AnalysisModel ...>"
-						xmlElement = elementNode.getFirstChildWithName(new QName(ns,"AnalysisModel"));
-						if (!(xmlElement==null)){
+						xmlElement = elementNode.getFirstChildWithName(new QName(ns, "AnalysisModel"));
+						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
 							if (text.equals("TimoshenkoSpaceFrame")) {
 								if (model.getAnalysisModel(text) == null) {
 									anl = new TimoSpaceFrame();
 									model.add(anl);
 								}
-							}
-							else if (text.equals("EulerSpaceFrame")) {
+							} else if (text.equals("EulerSpaceFrame")) {
 								if (model.getAnalysisModel(text) == null) {
 									anl = new EulerSpaceFrame();
 									model.add(anl);
 								}
-							}
-							else if (text.equals("Axisymmetric")) {
+							} else if (text.equals("Axisymmetric")) {
 								if (model.getAnalysisModel(text) == null) {
 									anl = new Axisymmetric();
 									model.add(anl);
 								}
-							}
-							else if (text.equals("PlaneStress")) {
+							} else if (text.equals("PlaneStress")) {
 								if (model.getAnalysisModel(text) == null) {
 									anl = new PlaneStress();
 									model.add(anl);
 								}
-							}
-
-							else if (text.equals("PlaneStrain")) {
+							} else if (text.equals("PlaneStrain")) {
 								if (model.getAnalysisModel(text) == null) {
 									anl = new PlaneStrain();
 									model.add(anl);
 								}
-							}
-
-							else if (text.equals("ReissnerMindlinPlate")) {
+							} else if (text.equals("ReissnerMindlinPlate")) {
 								if (model.getAnalysisModel(text) == null) {
 									anl = new ReissnerMindlinPlate();
 									model.add(anl);
 								}
-							}
-
-							else if (text.equals("Heterosis")) {
+							} else if (text.equals("Heterosis")) {
 								if (model.getAnalysisModel(text) == null) {
 									anl = new Heterosis();
 									model.add(anl);
 								}
-							}
-
-							else if (text.equals("MZCKirchhoffPlate")) {
+							} else if (text.equals("MZCKirchhoffPlate")) {
 								if (model.getAnalysisModel(text) == null) {
 									anl = new MZCKirchhoffPlate();
 									model.add(anl);
 								}
-							}
-
-							else if (text.equals("BFSKirchhoffPlate")) {
+							} else if (text.equals("BFSKirchhoffPlate")) {
 								if (model.getAnalysisModel(text) == null) {
 									anl = new BFSKirchhoffPlate();
 									model.add(anl);
 								}
-							}
-
-							else if (text.equals("CKZKirchhoffPlate")) {
+							} else if (text.equals("CKZKirchhoffPlate")) {
 								if (model.getAnalysisModel(text) == null) {
 									anl = new CKZKirchhoffPlate();
 									model.add(anl);
 								}
-							}
-
-							else if (text.equals("CowperKirchhoffPlate")) {
+							} else if (text.equals("CowperKirchhoffPlate")) {
 								if (model.getAnalysisModel(text) == null) {
 									anl = new CowperKirchhoffPlate();
 									model.add(anl);
 								}
-							}
-							else if (text.equals("PolarPlaneStrain")) {
+							} else if (text.equals("PolarPlaneStrain")) {
 								if (model.getAnalysisModel(text) == null) {
 									anl = new PolarPlaneStrain();
 									model.add(anl);
 								}
-							}
-							else if (text.equals("PolarPlaneStress")) {
+							} else if (text.equals("PolarPlaneStress")) {
 								if (model.getAnalysisModel(text) == null) {
 									anl = new PolarPlaneStress();
 									model.add(anl);
 								}
-							}
-							else if (text.equals("PlaneTruss")) {
+							} else if (text.equals("PlaneTruss")) {
 								if (model.getAnalysisModel(text) == null) {
 									anl = new PlaneTruss();
 									model.add(anl);
 								}
-							}
-							else if (text.equals("Beam")) {
+							} else if (text.equals("Beam")) {
 								if (model.getAnalysisModel(text) == null) {
 									anl = new Beam();
 									model.add(anl);
 								}
-							}
-							else if (text.equals("Grid")) {
+							} else if (text.equals("Grid")) {
 								if (model.getAnalysisModel(text) == null) {
 									anl = new Grid();
 									model.add(anl);
 								}
-							}
-							else if (text.equals("PlaneFrame")) {
+							} else if (text.equals("PlaneFrame")) {
 								if (model.getAnalysisModel(text) == null) {
 									anl = new PlaneFrame();
 									model.add(anl);
 								}
-							}
-							else if (text.equals("SpaceTruss")) {
+							} else if (text.equals("SpaceTruss")) {
 								if (model.getAnalysisModel(text) == null) {
 									anl = new SpaceTruss();
 									model.add(anl);
 								}
-							}
-							else if (text.equals("SpaceFrame")) {
+							} else if (text.equals("SpaceFrame")) {
 								if (model.getAnalysisModel(text) == null) {
 									anl = new SpaceFrame();
 									model.add(anl);
 								}
-							}
-							else if (text.equals("Solid")) {
+							} else if (text.equals("Solid")) {
 								if (model.getAnalysisModel(text) == null) {
 									anl = new Solid();
 									model.add(anl);
 								}
-							}
-							else if (text.equals("Line_1D")) {
+							} else if (text.equals("Line_1D")) {
 								if (model.getAnalysisModel(text) == null) {
 									anl = new Line_1D();
 									model.add(anl);
 								}
-							}
-							else if (text.equals("Line_2D")) {
+							} else if (text.equals("Line_2D")) {
 								if (model.getAnalysisModel(text) == null) {
 									anl = new Line_2D();
 									model.add(anl);
 								}
-							}
-							else if (text.equals("Line_3D")) {
+							} else if (text.equals("Line_3D")) {
 								if (model.getAnalysisModel(text) == null) {
 									anl = new Line_3D();
 									model.add(anl);
 								}
+							} else {
+								throw new Exception("Invalid AnalysisModel Element");
 							}
-							else throw new Exception("Invalid AnalysisModel Element");
 							elm.setAnalysisModel(model.getAnalysisModel(text));
-						}// end of Read "<AnalysisModel>"
+						} // end of Read "<AnalysisModel>"
 
 						// Read <ElementNodeValues>
-						xmlElement = elementNode.getFirstChildWithName(new QName(ns,"ElementNodeValues"));
-						if (!(xmlElement==null)){
+						xmlElement = elementNode.getFirstChildWithName(new QName(ns, "ElementNodeValues"));
+						if (!(xmlElement == null)) {
 							Iterator elmNodeValIter = xmlElement.getChildElements();
 							while (elmNodeValIter.hasNext()) {
 								OMElement elmNodeVal = (OMElement) elmNodeValIter.next();
 
 								// Read <Liberations>
-								if (!(elmNodeVal==null)&&(elmNodeVal.getLocalName().trim().equals("Liberations"))){
-									ElementNode elmNode = elm.getNode(elmNodeVal.getAttributeValue(new QName(null,"node")).trim()); 
+								if (!(elmNodeVal == null) && (elmNodeVal.getLocalName().trim().equals("Liberations"))) {
+									ElementNode elmNode = elm.getNode(elmNodeVal.getAttributeValue(new QName(null, "node")).trim());
 									text = elmNodeVal.getText().trim();
 									StringTokenizer stk = new StringTokenizer(text, " ");
 									BooleanPointValues bpv = new BooleanPointValues();
@@ -2082,11 +1936,11 @@ public class PersistenceAsXML implements Persistence, Observer {
 										bpv.addPointValue(Boolean.parseBoolean(stk.nextToken()));
 									}
 									elmNode.getElementNodeValues().put(ElementNode.LIBERATIONS, bpv);
-								}//End of <Liberations>
+								} // End of <Liberations>
 
 								// Read <ElmPreDisplacements>
-								if (!(elmNodeVal==null)&&(elmNodeVal.getLocalName().trim().equals("ElmPreDisplacements"))){
-									ElementNode elmNode = elm.getNode(elmNodeVal.getAttributeValue(new QName(null,"node")).trim()); 
+								if (!(elmNodeVal == null) && (elmNodeVal.getLocalName().trim().equals("ElmPreDisplacements"))) {
+									ElementNode elmNode = elm.getNode(elmNodeVal.getAttributeValue(new QName(null, "node")).trim());
 									text = elmNodeVal.getText().trim();
 									StringTokenizer stk = new StringTokenizer(text, " ");
 									DoublePointValues dpv = new DoublePointValues();
@@ -2095,34 +1949,34 @@ public class PersistenceAsXML implements Persistence, Observer {
 										dpv.addPointValue(Double.parseDouble(stk.nextToken()));
 									}
 									elmNode.getElementNodeValues().put(ElementNode.ELEMENT_PRE_STATE_VARIABLE, dpv);
-								}//End of <ElmPreDisplacements>
+								} // End of <ElmPreDisplacements>
 
-							}								
-						}// end of Read "<ElementNodeValues>"
+							}
+						} // end of Read "<ElementNodeValues>"
 						model.add(elm);
-					}// end of each Element
-				}// end of while (ElementListIter.hasNext())
-			}// end of ElementListElement
+					} // end of each Element
+				} // end of while (ElementListIter.hasNext())
+			} // end of ElementListElement
 
-			//***TAGS FOR LOADING DATA INPUT***
-			//	Read "<LoadingList ...>"
-			OMElement LoadingListElement = root.getFirstChildWithName(new QName(ns,"LoadingList"));
-			if (!(LoadingListElement==null)){
-				Iterator LoadingListIter = LoadingListElement.getChildElements();
-				while (LoadingListIter.hasNext()) {
-					OMElement loadingNode = (OMElement) LoadingListIter.next();
-					//	read each Loading							
-					if (!(loadingNode==null)&&(loadingNode.getLocalName().trim().equals("Loading"))){
+			// ***TAGS FOR LOADING DATA INPUT***
+			// Read "<LoadingList ...>"
+			OMElement loadingListElement = root.getFirstChildWithName(new QName(ns, "LoadingList"));
+			if (!(loadingListElement == null)) {
+				Iterator loadingListIter = loadingListElement.getChildElements();
+				while (loadingListIter.hasNext()) {
+					OMElement loadingNode = (OMElement) loadingListIter.next();
+					// read each Loading
+					if (!(loadingNode == null) && (loadingNode.getLocalName().trim().equals("Loading"))) {
 						load = new Loading();
-						load.setLabel(loadingNode.getAttributeValue(new QName(null,"label")).trim());
-						//read all Loads
+						load.setLabel(loadingNode.getAttributeValue(new QName(null, "label")).trim());
+						// read all Loads
 						Iterator loadIter = loadingNode.getChildElements();
 						while (loadIter.hasNext()) {
 							// Read each "<NodeLoad ...>"
 							xmlElement = (OMElement) loadIter.next();
-							if (!(xmlElement==null)&&(xmlElement.getLocalName().trim().equals("NodeLoad"))){
+							if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("NodeLoad"))) {
 								text = xmlElement.getText().trim();
-								node = model.getNode(xmlElement.getAttributeValue(new QName(null,"node")).trim());
+								node = model.getNode(xmlElement.getAttributeValue(new QName(null, "node")).trim());
 								StringTokenizer stk = new StringTokenizer(text, " ");
 								DoublePointValues dpv = new DoublePointValues();
 								int cont = stk.countTokens();
@@ -2130,14 +1984,14 @@ public class PersistenceAsXML implements Persistence, Observer {
 									dpv.addPointValue(Double.parseDouble(stk.nextToken()));
 								}
 								load.setNodalValues(node, dpv);
-							}// end of Read each "<NodeLoad ...>"
+							} // end of Read each "<NodeLoad ...>"
 
 							// Read <InitialEquivalentNodalLoad>
-							if (!(xmlElement==null)&&(xmlElement.getLocalName().trim().equals("InitialEquivalentNodalLoad"))){
-								Element elmElm = model.getElement(xmlElement.getAttributeValue(new QName(null,"elm")).trim());
+							if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("InitialEquivalentNodalLoad"))) {
+								Element elmElm = model.getElement(xmlElement.getAttributeValue(new QName(null, "elm")).trim());
 								InitialEquivalentNodalLoad iniEqLoad = new InitialEquivalentNodalLoad();
 								iniEqLoad.setElement(elmElm);
-								iniEqLoad.setNodeLabel(xmlElement.getAttributeValue(new QName(null,"node")).trim());
+								iniEqLoad.setNodeLabel(xmlElement.getAttributeValue(new QName(null, "node")).trim());
 								text = xmlElement.getText().trim();
 								StringTokenizer stk = new StringTokenizer(text, " ");
 								DoublePointValues dpv = new DoublePointValues();
@@ -2147,15 +2001,15 @@ public class PersistenceAsXML implements Persistence, Observer {
 								}
 								iniEqLoad.setLoad(dpv);
 								load.addInitialEquivalentNodalLoad(iniEqLoad);
-							}//End of <InitialEquivalentNodalLoad>
+							} // End of <InitialEquivalentNodalLoad>
 
 							// Read each "<PointLoad ...>"
-							if (!(xmlElement==null)&&(xmlElement.getLocalName().trim().equals("PointLoad"))){
+							if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("PointLoad"))) {
 								text = xmlElement.getText().trim();
-								elm = model.getElement(xmlElement.getAttributeValue(new QName(null,"elm")).trim());
+								elm = model.getElement(xmlElement.getAttributeValue(new QName(null, "elm")).trim());
 								ptLoad = new PointLoad();
-								OMElement coords = xmlElement.getFirstChildWithName(new QName(ns,"Point"));
-								if (!(coords==null)){
+								OMElement coords = xmlElement.getFirstChildWithName(new QName(ns, "Point"));
+								if (!(coords == null)) {
 									text = coords.getText().trim();
 									StringTokenizer stk = new StringTokenizer(text, " ");
 									double x = Double.parseDouble(stk.nextToken());
@@ -2163,8 +2017,8 @@ public class PersistenceAsXML implements Persistence, Observer {
 									double z = Double.parseDouble(stk.nextToken());
 									ptLoad.setCoord(new IPoint3d(x, y, z));
 								}
-								OMElement loadValue = xmlElement.getFirstChildWithName(new QName(ns,"Load"));
-								if (!(loadValue==null)){
+								OMElement loadValue = xmlElement.getFirstChildWithName(new QName(ns, "Load"));
+								if (!(loadValue == null)) {
 									text = loadValue.getText().trim();
 									StringTokenizer stk = new StringTokenizer(text, " ");
 									DoublePointValues dpv = new DoublePointValues();
@@ -2175,21 +2029,21 @@ public class PersistenceAsXML implements Persistence, Observer {
 									ptLoad.setLoad(dpv);
 								}
 								load.addPointLoad(elm, ptLoad);
-							}// end of Read each "<PointLoad ...>"
+							} // end of Read each "<PointLoad ...>"
 
 							// Read each "<LineLoad ...>"
-							if (!(xmlElement==null)&&(xmlElement.getLocalName().trim().equals("LineLoad"))){
+							if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("LineLoad"))) {
 								text = xmlElement.getText().trim();
-								elm = model.getElement(xmlElement.getAttributeValue(new QName(null,"elm")).trim());
+								elm = model.getElement(xmlElement.getAttributeValue(new QName(null, "elm")).trim());
 								elmLoad = new ElementLoad();
 								Iterator elmLoadIter = xmlElement.getChildElements();
 								while (elmLoadIter.hasNext()) {
 									OMElement xmlElement2 = (OMElement) elmLoadIter.next();
-									if (!(xmlElement2==null)&&(xmlElement2.getLocalName().trim().equals("PointLoad"))){
+									if (!(xmlElement2 == null) && (xmlElement2.getLocalName().trim().equals("PointLoad"))) {
 										text = xmlElement2.getText().trim();
 										ptLoad = new PointLoad();
-										OMElement coords = xmlElement2.getFirstChildWithName(new QName(ns,"Point"));
-										if (!(coords==null)){
+										OMElement coords = xmlElement2.getFirstChildWithName(new QName(ns, "Point"));
+										if (!(coords == null)) {
 											text = coords.getText().trim();
 											StringTokenizer stk = new StringTokenizer(text, " ");
 											double x = Double.parseDouble(stk.nextToken());
@@ -2197,8 +2051,8 @@ public class PersistenceAsXML implements Persistence, Observer {
 											double z = Double.parseDouble(stk.nextToken());
 											ptLoad.setCoord(new IPoint3d(x, y, z));
 										}
-										OMElement loadValue = xmlElement2.getFirstChildWithName(new QName(ns,"Load"));
-										if (!(loadValue==null)){
+										OMElement loadValue = xmlElement2.getFirstChildWithName(new QName(ns, "Load"));
+										if (!(loadValue == null)) {
 											text = loadValue.getText().trim();
 											StringTokenizer stk = new StringTokenizer(text, " ");
 											DoublePointValues dpv = new DoublePointValues();
@@ -2212,22 +2066,21 @@ public class PersistenceAsXML implements Persistence, Observer {
 									}
 								}
 								load.addLineLoad(elm, elmLoad);
-							}// end of Read each "<LineLoad ...>"
-
+							} // end of Read each "<LineLoad ...>"
 
 							// Read each "<AreaLoad ...>"
-							if (!(xmlElement==null)&&(xmlElement.getLocalName().trim().equals("AreaLoad"))){
+							if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("AreaLoad"))) {
 								text = xmlElement.getText().trim();
-								elm = model.getElement(xmlElement.getAttributeValue(new QName(null,"elm")).trim());
+								elm = model.getElement(xmlElement.getAttributeValue(new QName(null, "elm")).trim());
 								elmLoad = new ElementLoad();
 								Iterator elmLoadIter = xmlElement.getChildElements();
 								while (elmLoadIter.hasNext()) {
 									OMElement xmlElement2 = (OMElement) elmLoadIter.next();
-									if (!(xmlElement2==null)&&(xmlElement2.getLocalName().trim().equals("PointLoad"))){
+									if (!(xmlElement2 == null) && (xmlElement2.getLocalName().trim().equals("PointLoad"))) {
 										text = xmlElement2.getText().trim();
 										ptLoad = new PointLoad();
-										OMElement coords = xmlElement2.getFirstChildWithName(new QName(ns,"Point"));
-										if (!(coords==null)){
+										OMElement coords = xmlElement2.getFirstChildWithName(new QName(ns, "Point"));
+										if (!(coords == null)) {
 											text = coords.getText().trim();
 											StringTokenizer stk = new StringTokenizer(text, " ");
 											double x = Double.parseDouble(stk.nextToken());
@@ -2235,8 +2088,8 @@ public class PersistenceAsXML implements Persistence, Observer {
 											double z = Double.parseDouble(stk.nextToken());
 											ptLoad.setCoord(new IPoint3d(x, y, z));
 										}
-										OMElement loadValue = xmlElement2.getFirstChildWithName(new QName(ns,"Load"));
-										if (!(loadValue==null)){
+										OMElement loadValue = xmlElement2.getFirstChildWithName(new QName(ns, "Load"));
+										if (!(loadValue == null)) {
 											text = loadValue.getText().trim();
 											StringTokenizer stk = new StringTokenizer(text, " ");
 											DoublePointValues dpv = new DoublePointValues();
@@ -2250,21 +2103,21 @@ public class PersistenceAsXML implements Persistence, Observer {
 									}
 								}
 								load.addAreaLoad(elm, elmLoad);
-							}// end of Read each "<AreaLoad ...>"
+							} // end of Read each "<AreaLoad ...>"
 
 							// Read each "<VolumeLoad ...>"
-							if (!(xmlElement==null)&&(xmlElement.getLocalName().trim().equals("VolumeLoad"))){
+							if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("VolumeLoad"))) {
 								text = xmlElement.getText().trim();
-								elm = model.getElement(xmlElement.getAttributeValue(new QName(null,"elm")).trim());
+								elm = model.getElement(xmlElement.getAttributeValue(new QName(null, "elm")).trim());
 								elmLoad = new ElementLoad();
 								Iterator elmLoadIter = xmlElement.getChildElements();
 								while (elmLoadIter.hasNext()) {
 									OMElement xmlElement2 = (OMElement) elmLoadIter.next();
-									if (!(xmlElement2==null)&&(xmlElement2.getLocalName().trim().equals("PointLoad"))){
+									if (!(xmlElement2 == null) && (xmlElement2.getLocalName().trim().equals("PointLoad"))) {
 										text = xmlElement2.getText().trim();
 										ptLoad = new PointLoad();
-										OMElement coords = xmlElement2.getFirstChildWithName(new QName(ns,"Point"));
-										if (!(coords==null)){
+										OMElement coords = xmlElement2.getFirstChildWithName(new QName(ns, "Point"));
+										if (!(coords == null)) {
 											text = coords.getText().trim();
 											StringTokenizer stk = new StringTokenizer(text, " ");
 											double x = Double.parseDouble(stk.nextToken());
@@ -2272,8 +2125,8 @@ public class PersistenceAsXML implements Persistence, Observer {
 											double z = Double.parseDouble(stk.nextToken());
 											ptLoad.setCoord(new IPoint3d(x, y, z));
 										}
-										OMElement loadValue = xmlElement2.getFirstChildWithName(new QName(ns,"Load"));
-										if (!(loadValue==null)){
+										OMElement loadValue = xmlElement2.getFirstChildWithName(new QName(ns, "Load"));
+										if (!(loadValue == null)) {
 											text = loadValue.getText().trim();
 											StringTokenizer stk = new StringTokenizer(text, " ");
 											DoublePointValues dpv = new DoublePointValues();
@@ -2287,12 +2140,12 @@ public class PersistenceAsXML implements Persistence, Observer {
 									}
 								}
 								load.addVolumeLoad(elm, elmLoad);
-							}// end of Read each "<AreaLoad ...>"
+							} // end of Read each "<AreaLoad ...>"
 
 							// Read each "<ThermalLoad ...>"
-							if (!(xmlElement==null)&&(xmlElement.getLocalName().trim().equals("ThermalLoad"))){
+							if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("ThermalLoad"))) {
 								text = xmlElement.getText().trim();
-								elm = model.getElement(xmlElement.getAttributeValue(new QName(null,"elm")).trim());
+								elm = model.getElement(xmlElement.getAttributeValue(new QName(null, "elm")).trim());
 								StringTokenizer stk = new StringTokenizer(text, " ");
 								DoublePointValues dpv = new DoublePointValues();
 								int cont = stk.countTokens();
@@ -2300,126 +2153,124 @@ public class PersistenceAsXML implements Persistence, Observer {
 									dpv.addPointValue(Double.parseDouble(stk.nextToken()));
 								}
 								load.setElmThermalLoad(elm, dpv);
-							}// end of Read each "<ThermalLoad ...>"
+							} // end of Read each "<ThermalLoad ...>"
 
-						}// end of while (loadIter.hasNext())
+						} // end of while (loadIter.hasNext())
 						model.add(load);
-					}// end of each Loading
-				}// end of while (LoadingListIter.hasNext())
-			}// end of LoadingListElement	
+					} // end of each Loading
+				} // end of while (LoadingListIter.hasNext())
+			} // end of LoadingListElement
 
 
 			// ***TAGS FOR LOADCOMBINATIONS DATA INPUT***
 
 			// Read "<ScalarFunctions ...>"
-			OMElement scalarFunctionsElement = root.getFirstChildWithName(new QName(ns,"ScalarFunctions"));
-			if (!(scalarFunctionsElement==null)){
+			OMElement scalarFunctionsElement = root.getFirstChildWithName(new QName(ns, "ScalarFunctions"));
+			if (!(scalarFunctionsElement == null)) {
 				Iterator scalarFunctionsIter = scalarFunctionsElement.getChildElements();
 				while (scalarFunctionsIter.hasNext()) {
 					OMElement scalarFunctionNode = (OMElement) scalarFunctionsIter.next();
-					// read each ScalarFunction							
-					if (!(scalarFunctionNode==null)&&(scalarFunctionNode.getLocalName().trim().equals("ScalarFunction"))){
-						text = scalarFunctionNode.getAttributeValue(new QName(null,"type")).trim();
-						String label = scalarFunctionNode.getAttributeValue(new QName(null,"label")).trim();
+					// read each ScalarFunction
+					if (!(scalarFunctionNode == null) && (scalarFunctionNode.getLocalName().trim().equals("ScalarFunction"))) {
+						text = scalarFunctionNode.getAttributeValue(new QName(null, "type")).trim();
+						String label = scalarFunctionNode.getAttributeValue(new QName(null, "label")).trim();
 						scalarFunction = null;
 						if (text.equals("ConstantFunction")) {
 							if (model.getScalarFunction(label) == null) {
 								scalarFunction = new ConstantFunction();
 							}
-						}
-						else if (text.equals("StepFunction")) {
+						} else if (text.equals("StepFunction")) {
 							if (model.getScalarFunction(label) == null) {
 								scalarFunction = new StepFunction();
 							}
-						}
-						else if (text.equals("RampFunction")) {
+						} else if (text.equals("RampFunction")) {
 							if (model.getScalarFunction(label) == null) {
 								scalarFunction = new RampFunction();
 							}
-						}
-						else if (text.equals("HarmonicFunction")) {
+						} else if (text.equals("HarmonicFunction")) {
 							if (model.getScalarFunction(label) == null) {
 								scalarFunction = new HarmonicFunction();
 							}
+						} else {
+							throw new Exception("Invalid ScalarFunction Element");
 						}
-						else throw new Exception("Invalid ScalarFunction Element");
 						scalarFunction.setLabel(label);
 
 						// Read "<Amplitude>"
-						xmlElement = scalarFunctionNode.getFirstChildWithName(new QName(ns,"Amplitude"));
-						if (!(xmlElement==null)){
+						xmlElement = scalarFunctionNode.getFirstChildWithName(new QName(ns, "Amplitude"));
+						if (!(xmlElement == null)) {
 							scalarFunction.setAmplitude(Double.parseDouble(xmlElement.getText().trim()));
-						}// end of Read "<Amplitude>"
+						} // end of Read "<Amplitude>"
 
 						// Read "<PhaseAngle>"
-						xmlElement = scalarFunctionNode.getFirstChildWithName(new QName(ns,"PhaseAngle"));
-						if (!(xmlElement==null)){
+						xmlElement = scalarFunctionNode.getFirstChildWithName(new QName(ns, "PhaseAngle"));
+						if (!(xmlElement == null)) {
 							scalarFunction.setPhaseAngle(Double.parseDouble(xmlElement.getText().trim()));
-						}// end of Read "<PhaseAngle>"
+						} // end of Read "<PhaseAngle>"
 
 						// Read "<Period>"
-						xmlElement = scalarFunctionNode.getFirstChildWithName(new QName(ns,"Period"));
-						if (!(xmlElement==null)){
+						xmlElement = scalarFunctionNode.getFirstChildWithName(new QName(ns, "Period"));
+						if (!(xmlElement == null)) {
 							scalarFunction.setPeriod(Double.parseDouble(xmlElement.getText().trim()));
-						}// end of Read "<Period>"
+						} // end of Read "<Period>"
 
 						// Read "<Frequency>"
-						xmlElement = scalarFunctionNode.getFirstChildWithName(new QName(ns,"Frequency"));
+						xmlElement = scalarFunctionNode.getFirstChildWithName(new QName(ns, "Frequency"));
 						if (!(xmlElement == null)) {
 							((HarmonicFunction) scalarFunction).setFrequency(Double.parseDouble(xmlElement.getText().trim()));
-						}// end of Read "<Frequency>"
+						} // end of Read "<Frequency>"
 
 						// Read "<EndAmplitude>"
-						xmlElement = scalarFunctionNode.getFirstChildWithName(new QName(ns,"EndAmplitude"));
+						xmlElement = scalarFunctionNode.getFirstChildWithName(new QName(ns, "EndAmplitude"));
 						if (!(xmlElement == null)) {
 							((RampFunction) scalarFunction).setEndAmplitude(Double.parseDouble(xmlElement.getText().trim()));
-						}// end of Read "<EndAmplitude>"
+						} // end of Read "<EndAmplitude>"
 
 						// Read "<Duration>"
-						xmlElement = scalarFunctionNode.getFirstChildWithName(new QName(ns,"Duration"));
+						xmlElement = scalarFunctionNode.getFirstChildWithName(new QName(ns, "Duration"));
 						if (!(xmlElement == null)) {
 							((RampFunction) scalarFunction).setDuration(Double.parseDouble(xmlElement.getText().trim()));
-						}// end of Read "<Duration>"
+						} // end of Read "<Duration>"
 
 						model.add(scalarFunction);
-					}// end of read each ScalarFunction
-				}// end of while (scalarFunctionsIter.hasNext())
-			}// end of scalarFunctionsElement		
+					} // end of read each ScalarFunction
+				} // end of while (scalarFunctionsIter.hasNext())
+			} // end of scalarFunctionsElement
 
 			// Read "<LoadCombinations ...>"
-			OMElement LoadCombinationsElement = root.getFirstChildWithName(new QName(ns,"LoadCombinations"));
-			if (!(LoadCombinationsElement==null)){
-				Iterator LoadCombinationIter = LoadCombinationsElement.getChildElements();
-				while (LoadCombinationIter.hasNext()) {
-					OMElement LoadCombinationNode = (OMElement) LoadCombinationIter.next();
-					//	read each LoadCombination							
-					if (!(LoadCombinationNode==null)&&(LoadCombinationNode.getLocalName().trim().equals("LoadCombination"))){
-						loadCas=null;
+			OMElement loadCombinationsElement = root.getFirstChildWithName(new QName(ns, "LoadCombinations"));
+			if (!(loadCombinationsElement == null)) {
+				Iterator loadCombinationIter = loadCombinationsElement.getChildElements();
+				while (loadCombinationIter.hasNext()) {
+					OMElement loadCombinationNode = (OMElement) loadCombinationIter.next();
+					// read each LoadCombination
+					if (!(loadCombinationNode == null) && (loadCombinationNode.getLocalName().trim().equals("LoadCombination"))) {
+						loadCas = null;
 						loadComb = new LoadCombination();
-						loadComb.setLabel(LoadCombinationNode.getAttributeValue(new QName(null,"label")).trim());
-						//read all LoadCases
-						Iterator LoadCaseIter = LoadCombinationNode.getChildElements();
-						while (LoadCaseIter.hasNext()) {
+						loadComb.setLabel(loadCombinationNode.getAttributeValue(new QName(null, "label")).trim());
+						// read all LoadCases
+						Iterator loadCaseIter = loadCombinationNode.getChildElements();
+						while (loadCaseIter.hasNext()) {
 							// Read each "<LoadCase ...>"
-							xmlElement = (OMElement) LoadCaseIter.next();
-							if (!(xmlElement==null)&&(xmlElement.getLocalName().trim().equals("LoadCase"))){
+							xmlElement = (OMElement) loadCaseIter.next();
+							if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("LoadCase"))) {
 								text = xmlElement.getText().trim();
 								loadCas = new LoadCase();
-								loadCas.setLabel(xmlElement.getAttributeValue(new QName(null,"loading")).trim());
-								loadCas.setIsIncremental(Boolean.parseBoolean(xmlElement.getAttributeValue(new QName(null,"inc")).trim()));
-								loadCas.setScalarFunction(model.getScalarFunction(xmlElement.getAttributeValue(new QName(null,"scalarFunction")).trim()));
+								loadCas.setLabel(xmlElement.getAttributeValue(new QName(null, "loading")).trim());
+								loadCas.setIsIncremental(Boolean.parseBoolean(xmlElement.getAttributeValue(new QName(null, "inc")).trim()));
+								loadCas.setScalarFunction(model.getScalarFunction(xmlElement.getAttributeValue(new QName(null, "scalarFunction")).trim()));
 								loadComb.add(loadCas);
-							}// end of Read each "<LoadCase ...>"
-						}// end of while (LoadCaseIter.hasNext()) {
+							} // end of Read each "<LoadCase ...>"
+						} // end of while (LoadCaseIter.hasNext()) {
 						model.add(loadComb);
-					}// end of each LoadCombination
-				}// end of while (LoadCombinationIter.hasNext()) {
-			}// end of LoadCombinationsElement		
+					} // end of each LoadCombination
+				} // end of while (LoadCombinationIter.hasNext()) {
+			} // end of LoadCombinationsElement
 
 		} catch (Exception e) {
 			System.out.println("Error at the xml file.");
 			System.out.println(e.getLocalizedMessage());
-			throw new Exception("Error at the xml file.\n"+e.getLocalizedMessage());
+			throw new Exception("Error at the xml file.\n" + e.getLocalizedMessage());
 		}
 	}
 //	END OF FILLMODELFROMFILE**********************************************************
@@ -2428,10 +2279,8 @@ public class PersistenceAsXML implements Persistence, Observer {
 //	***********************************************************************************************************
 
 	/**
-	 * Generates a XML file from the Insane Model Object
-	 * The AXIOM (Axis2 api) is used to handle the creation of the xml
-	 *  
-	 * Modified by Luciana at 17/05/07
+	 * Generates a XML file from the Insane Model Object.
+	 * The AXIOM (Axis2 api) is used to handle the creation of the xml.
 	 */
 	public void fillFileFromModel() {
 
@@ -2458,15 +2307,15 @@ public class PersistenceAsXML implements Persistence, Observer {
 			ElementLoad elLoad;
 
 			// creating the axiom factory
-			OMFactory fac = OMAbstractFactory.getOMFactory(); 
+			OMFactory fac = OMAbstractFactory.getOMFactory();
 
-			//	creating a namespace
+			// creating a namespace
 			OMNamespace omNs = fac.createOMNamespace("http://www.dees.ufmg.br", "ns");
 
-			//	Creating root element "Insane"
-			OMElement root = fac.createOMElement("Insane", null); 
+			// Creating root element "Insane"
+			OMElement root = fac.createOMElement("Insane", null);
 			root.declareNamespace(omNs);
-			root.declareNamespace("http://www.w3.org/2001/XMLSchema-instance","xsi");
+			root.declareNamespace("http://www.w3.org/2001/XMLSchema-instance", "xsi");
 			root.addAttribute("xsi:schemaLocation", "http://www.dees.ufmg.br insane.xsd", null);
 
 			// ***SOLUTION TREE***
@@ -2555,9 +2404,8 @@ public class PersistenceAsXML implements Persistence, Observer {
 				fmt.applyPattern("0.000E00");
 				elmFinalLoadFactor.addChild(fac.createOMText(String.valueOf(fmt.format(((StaticEquilibriumPath) solution).getStep().getLoadFactorTotal()))));
 				elmSolution.addChild(elmFinalLoadFactor);					
-			}
-
-			else if (solution instanceof DynamicEquilibriumPath) {
+			
+			} else if (solution instanceof DynamicEquilibriumPath) {
 
 				// Creating element "StepStartTime"
 				OMElement elmStepStartTime = fac.createOMElement("StepStartTime", null);
@@ -2590,9 +2438,9 @@ public class PersistenceAsXML implements Persistence, Observer {
 					// Creating element "ModalDampingVector"
 					OMElement elmModalDamping = fac.createOMElement("ModalDampingVector", null);
 					fmt.applyPattern("0.000E00");
-					for(int i=0; i<((ModeSuperposition)solution).getXi().getSize(); i++){
-						elmModalDamping.addChild(fac.createOMText(String.valueOf(fmt.format(((ModeSuperposition)solution).getXi().getElement(i)))));
-						if (i!=((ModeSuperposition)solution).getXi().getSize()-1) {
+					for (int i = 0; i < ((ModeSuperposition) solution).getXi().getSize(); i++) {
+						elmModalDamping.addChild(fac.createOMText(String.valueOf(fmt.format(((ModeSuperposition) solution).getXi().getElement(i)))));
+						if (i != ((ModeSuperposition) solution).getXi().getSize() - 1) {
 							elmModalDamping.addChild(fac.createOMText(" "));
 						}
 					}
@@ -2603,9 +2451,9 @@ public class PersistenceAsXML implements Persistence, Observer {
 					// Creating element "RayleighCoefficients"
 					OMElement elmRayleighCoefficients = fac.createOMElement("RayleighCoefficients", null);
 					fmt.applyPattern("0.000E00");
-					elmRayleighCoefficients.addChild(fac.createOMText(String.valueOf(fmt.format(((DynamicEquilibriumPath)solution).getRayleighCoefficientA()))));
+					elmRayleighCoefficients.addChild(fac.createOMText(String.valueOf(fmt.format(((DynamicEquilibriumPath) solution).getRayleighCoefficientA()))));
 					elmRayleighCoefficients.addChild(fac.createOMText(" "));
-					elmRayleighCoefficients.addChild(fac.createOMText(String.valueOf(fmt.format(((DynamicEquilibriumPath)solution).getRayleighCoefficientB()))));
+					elmRayleighCoefficients.addChild(fac.createOMText(String.valueOf(fmt.format(((DynamicEquilibriumPath) solution).getRayleighCoefficientB()))));
 					elmDampingType.addChild(elmRayleighCoefficients);
 				}
 
@@ -2632,12 +2480,12 @@ public class PersistenceAsXML implements Persistence, Observer {
 
 			if (solution instanceof ModalSolution) {
 
-				//Creating element "ModalProblem"
+				// Creating element "ModalProblem"
 				OMElement elmModalProblem = fac.createOMElement("ModalProblem", null);
 				String txt = "";
-				if (((ModalSolution)solution).getModalSolver() instanceof ISIModal) {
+				if (((ModalSolution) solution).getModalSolver() instanceof ISIModal) {
 					txt = "SubspaceIteration";
-				} else if (((ModalSolution)solution).getModalSolver() instanceof IIIModal) {
+				} else if (((ModalSolution) solution).getModalSolver() instanceof IIIModal) {
 					txt = "InverseIteration";
 				}
 				elmModalProblem.addAttribute("type", "" + txt, null);
@@ -2656,9 +2504,9 @@ public class PersistenceAsXML implements Persistence, Observer {
 				// Creating elements "NaturalFrequencies"
 				OMElement elmNaturalFrequencies = fac.createOMElement("NaturalFrequencies", null);
 				fmt.applyPattern("0.000E00");
-				for(int i=0; i<((ModalSolution)solution).getNumberOfModes(); i++){
-					elmNaturalFrequencies.addChild(fac.createOMText(String.valueOf(fmt.format(((ModalSolution)solution).getNaturalFrequencies().getElement(i)))));
-					if (i!=((ModalSolution)solution).getNumberOfModes()-1) {
+				for (int i = 0; i < ((ModalSolution) solution).getNumberOfModes(); i++) {
+					elmNaturalFrequencies.addChild(fac.createOMText(String.valueOf(fmt.format(((ModalSolution) solution).getNaturalFrequencies().getElement(i)))));
+					if (i != ((ModalSolution) solution).getNumberOfModes() - 1) {
 						elmNaturalFrequencies.addChild(fac.createOMText(" "));
 					}
 				}
@@ -3071,9 +2919,9 @@ public class PersistenceAsXML implements Persistence, Observer {
 				while (pnts.hasNext()) {
 					degenerationPoint = pnts.next();
 
-					if(degenerationPoint instanceof MicroplaneMaterialPoint){
+					if (degenerationPoint instanceof MicroplaneMaterialPoint) {
 						break;
-					} else{
+					} else {
 						OMElement elmDegenerationPoint = fac.createOMElement("DegenerationPoint", null);
 						elmDegenerationPoint.addAttribute("SectionCoord", "" + (String.valueOf(fmt.format(degenerationPoint.getPoint().y))) + " " + (String.valueOf(fmt.format(degenerationPoint.getPoint().z))), null);
 						elmDegenerationPoint.addAttribute("label", "" + k, null);
@@ -3107,7 +2955,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 				if (dg instanceof PrescribedDegeneration) {
 
 					// Creating elements "Area"
-					if (((PrescribedDegeneration) dg).getArea() != 0 ) {
+					if (((PrescribedDegeneration) dg).getArea() != 0) {
 						OMElement elmArea = fac.createOMElement("Area", null);
 						fmt.applyPattern("##0.000");
 						elmArea.addChild(fac.createOMText(String.valueOf(fmt.format(((PrescribedDegeneration) dg).getArea()))));
@@ -3115,7 +2963,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 					}
 
 					// Creating elements "Ix"
-					if (((PrescribedDegeneration) dg).getIx() != 0 ) {
+					if (((PrescribedDegeneration) dg).getIx() != 0) {
 						OMElement elmIx = fac.createOMElement("Ix", null);
 						fmt.applyPattern("0.000E00");
 						elmIx.addChild(fac.createOMText(String.valueOf(fmt.format(((PrescribedDegeneration) dg).getIx()))));
@@ -3123,7 +2971,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 					}
 
 					// Creating elements "Iy"
-					if (((PrescribedDegeneration) dg).getIy() != 0 ) {
+					if (((PrescribedDegeneration) dg).getIy() != 0) {
 						OMElement elmIy = fac.createOMElement("Iy", null);
 						fmt.applyPattern("0.000E00");
 						elmIy.addChild(fac.createOMText(String.valueOf(fmt.format(((PrescribedDegeneration) dg).getIy()))));
@@ -3131,7 +2979,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 					}
 
 					// Creating elements "Iz"
-					if (((PrescribedDegeneration) dg).getIz() != 0 ) {
+					if (((PrescribedDegeneration) dg).getIz() != 0) {
 						OMElement elmIz = fac.createOMElement("Iz", null);
 						fmt.applyPattern("0.000E00");
 						elmIz.addChild(fac.createOMText(String.valueOf(fmt.format(((PrescribedDegeneration) dg).getIz()))));
@@ -3139,7 +2987,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 					}
 
 					// Creating elements "Height"
-					if (((PrescribedDegeneration) dg).getHeight() != 0 ) {
+					if (((PrescribedDegeneration) dg).getHeight() != 0) {
 						OMElement elmHeight = fac.createOMElement("Height", null);
 						fmt.applyPattern("##0.000");
 						elmHeight.addChild(fac.createOMText(String.valueOf(fmt.format(((PrescribedDegeneration) dg).getHeight()))));
@@ -3152,40 +3000,40 @@ public class PersistenceAsXML implements Persistence, Observer {
 					elmDegeneration.addChild(elmCSMaterial);
 
 					// Creating elements "Thickness"
-					if (((PrescribedDegeneration) dg).getHeight() != 0 ) {
+					if (((PrescribedDegeneration) dg).getHeight() != 0) {
 						OMElement elmThickness = fac.createOMElement("Thickness", null);
 						fmt.applyPattern("##0.000");
 						elmThickness.addChild(fac.createOMText(String.valueOf(fmt.format(((PrescribedDegeneration) dg).getThickness()))));
-						elmDegeneration.addChild(elmThickness);						
+						elmDegeneration.addChild(elmThickness);
 					}
 
 					// Creating elements "FormFactorY"
-					if (((PrescribedDegeneration) dg).getFormFactorY() != 0 ) {
+					if (((PrescribedDegeneration) dg).getFormFactorY() != 0) {
 						OMElement elmFy = fac.createOMElement("FormFactorY", null);
 						fmt.applyPattern("##0.000");
 						elmFy.addChild(fac.createOMText(String.valueOf(fmt.format(((PrescribedDegeneration) dg).getFormFactorY()))));
-						elmDegeneration.addChild(elmFy);					
+						elmDegeneration.addChild(elmFy);
 					}
 
 					// Creating elements "FormFactorZ"
-					if (((PrescribedDegeneration) dg).getFormFactorZ() != 0 ) {
+					if (((PrescribedDegeneration) dg).getFormFactorZ() != 0) {
 						OMElement elmFz = fac.createOMElement("FormFactorZ", null);
 						fmt.applyPattern("##0.000");
 						elmFz.addChild(fac.createOMText(String.valueOf(fmt.format(((PrescribedDegeneration) dg).getFormFactorZ()))));
 						elmDegeneration.addChild(elmFz);
 					}
 
-				} else if(dg instanceof MicroplaneDegeneration){
+				} else if (dg instanceof MicroplaneDegeneration) {
 
 					// Creating elements "numMaxMicroplanes"
-					if (((MicroplaneDegeneration) dg).getNumMaxMicroplanes() != 0 ) {
+					if (((MicroplaneDegeneration) dg).getNumMaxMicroplanes() != 0) {
 						OMElement elmNumMaxMicroplanes = fac.createOMElement("numMaxMicroplanes", null);
 						elmNumMaxMicroplanes.addChild(fac.createOMText(String.valueOf(((MicroplaneDegeneration) dg).getNumMaxMicroplanes())));
 						elmDegeneration.addChild(elmNumMaxMicroplanes);
 					}
 
 					// Creating elements "radius"
-					if (((MicroplaneDegeneration) dg).getRadius() != 0 ) {
+					if (((MicroplaneDegeneration) dg).getRadius() != 0) {
 						OMElement elmRadius = fac.createOMElement("radius", null);
 						fmt.applyPattern("##0.000");
 						elmRadius.addChild(fac.createOMText(String.valueOf(fmt.format(((MicroplaneDegeneration) dg).getRadius()))));
@@ -3280,7 +3128,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 				elmNode.addChild(elmNodeValues);
 
 				// Creating elements "Angle"
-				if (node.getAngle()!=0) {
+				if (node.getAngle() != 0) {
 					OMElement elmAngle = fac.createOMElement("Angle", null);
 					elmAngle.addChild(fac.createOMText(String.valueOf(node.getAngle())));
 					elmNodeValues.addChild(elmAngle);
@@ -3432,10 +3280,10 @@ public class PersistenceAsXML implements Persistence, Observer {
 				if (elm instanceof ParametricElement) {
 					OMElement elmIntegOrder = fac.createOMElement("IntegrationOrder", null);
 					int[] io = ((ParametricElement) elm).getIntegrationOrder();
-					if (io[0]!=0) {
-						for (int i=0; i<io.length; i++) {
+					if (io[0] != 0) {
+						for (int i = 0; i < io.length; i++) {
 							elmIntegOrder.addChild(fac.createOMText(String.valueOf(io[i])));
-							if (i != io.length-1) {
+							if (i != io.length - 1) {
 								elmIntegOrder.addChild(fac.createOMText(" "));
 							}
 						}
@@ -3510,16 +3358,16 @@ public class PersistenceAsXML implements Persistence, Observer {
 				}
 				elmElement.addChild(elmIntVarLabels);
 
-				//Creating elements "DualIntVarLabels"
-				OMElement DualIntVarLabels = fac.createOMElement("DualIntVarLabels", null);
+				// Creating elements "DualIntVarLabels"
+				OMElement dualIntVarLabels = fac.createOMElement("DualIntVarLabels", null);
 				String[] labels2 = elm.getAnalysisModel().getDualInternalVariablesLabels();
 				for (int i = 0; i < elm.getAnalysisModel().getNumberOfDualInternalVariables(); i++) {
-					DualIntVarLabels.addChild(fac.createOMText(labels2[i]));
+					dualIntVarLabels.addChild(fac.createOMText(labels2[i]));
 					if (i != elm.getAnalysisModel().getNumberOfDualInternalVariables() - 1) {
-						DualIntVarLabels.addChild(fac.createOMText(" "));
+						dualIntVarLabels.addChild(fac.createOMText(" "));
 					}
 				}
-				elmElement.addChild(DualIntVarLabels);
+				elmElement.addChild(dualIntVarLabels);
 
 				if (!(solution instanceof ModalVibration)) {
 					if (elm.getDegenerations().size() != 0) {
@@ -3536,8 +3384,8 @@ public class PersistenceAsXML implements Persistence, Observer {
 
 							if (!(dg instanceof PrescribedDegeneration)) {
 
-								OMElement elmElmDegeneration = fac.createOMElement("ElmDegeneration",null);
-								elmElmDegeneration.addAttribute("label", ""+ dg.getLabel(), null);
+								OMElement elmElmDegeneration = fac.createOMElement("ElmDegeneration", null);
+								elmElmDegeneration.addAttribute("label", "" + dg.getLabel(), null);
 
 								elmElmDegenerationList.addChild(elmElmDegeneration);
 
@@ -3554,7 +3402,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 								elmElmDegeneration.addChild(elmIPCoord);
 
 								// Creating elements "GeneralizedStrains"
-								OMElement elmSectionStrain = fac.createOMElement("GeneralizedStrains",null);
+								OMElement elmSectionStrain = fac.createOMElement("GeneralizedStrains", null);
 								fmt.applyPattern("0.000E00");
 								IVector intvar = elm.getPointInternalVariables(dg);
 								for (int i = 0; i < elm.getAnalysisModel().getNumberOfInternalVariables(); i++) {
@@ -3566,7 +3414,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 								elmElmDegeneration.addChild(elmSectionStrain);
 
 								// Creating elements "GeneralizedStresses"
-								OMElement elmSectionStress = fac.createOMElement("GeneralizedStresses",null);
+								OMElement elmSectionStress = fac.createOMElement("GeneralizedStresses", null);
 								fmt.applyPattern("0.000E00");
 								IVector dualintvar = dg.mountDualInternalVariableVector(intvar);
 								for (int i = 0; i < elm.getAnalysisModel().getNumberOfDualInternalVariables(); i++) {
@@ -3577,7 +3425,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 								}
 								elmElmDegeneration.addChild(elmSectionStress);
 
-								//Creating elements "MPIntVarLabels"
+								// Creating elements "MPIntVarLabels"
 								OMElement elmMPIntVarLabels = fac.createOMElement("MPIntVarLabels", null);
 								String[] labels3 = dg.getMaterialPoint(0).getContinuousPointModel().getInternalVariablesLabels();
 								for (int i = 0; i < dg.getMaterialPoint(0).getContinuousPointModel().getNumberOfInternalVariables(); i++) {
@@ -3588,13 +3436,13 @@ public class PersistenceAsXML implements Persistence, Observer {
 								}
 								elmElmDegeneration.addChild(elmMPIntVarLabels);
 
-								//Creating elements "MPDualIntVarLabels"
-								OMElement MPDualIntVarLabels = fac.createOMElement("MPDualIntVarLabels",null);
+								// Creating elements "MPDualIntVarLabels"
+								OMElement mpDualIntVarLabels = fac.createOMElement("MPDualIntVarLabels", null);
 								String[] labels4 = dg.getMaterialPoint(0).getContinuousPointModel().getDualInternalVariablesLabels();
 								for (int i = 0; i < dg.getMaterialPoint(0).getContinuousPointModel().getNumberOfDualInternalVariables(); i++) {
-									MPDualIntVarLabels.addChild(fac.createOMText((labels4[i] + " ")));
+									mpDualIntVarLabels.addChild(fac.createOMText((labels4[i] + " ")));
 								}
-								elmElmDegeneration.addChild(MPDualIntVarLabels);
+								elmElmDegeneration.addChild(mpDualIntVarLabels);
 
 								// Creating elements "SectionPoint"
 								ListIterator<MaterialPoint> pnts = dg.getMaterialPoints().listIterator();
@@ -3607,7 +3455,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 									// Creating elements "Strains"
 									OMElement elmPointStrain = fac.createOMElement("Strains", null);
 									fmt.applyPattern("0.000E00");
-									IVector strain = elm.getMPInternalVariables(dg,elemDegenerationPoint.getLabel());
+									IVector strain = elm.getMPInternalVariables(dg, elemDegenerationPoint.getLabel());
 									for (int i = 0; i < elemDegenerationPoint.getContinuousPointModel().getNumberOfInternalVariables(); i++) {
 										elmPointStrain.addChild(fac.createOMText(String.valueOf(fmt.format(strain.getElement(i)))));
 										if (i != elemDegenerationPoint.getContinuousPointModel().getNumberOfInternalVariables() - 1) {
@@ -3630,7 +3478,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 								}
 
 							} else {
-								OMElement elmElmDegeneration = fac.createOMElement("ElmDegeneration",null);
+								OMElement elmElmDegeneration = fac.createOMElement("ElmDegeneration", null);
 								elmElmDegeneration.addAttribute("label", "" + dg.getLabel(), null);
 
 								elmElmDegenerationList.addChild(elmElmDegeneration);
@@ -3647,7 +3495,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 								elmElmDegeneration.addChild(elmSectionStrain);
 
 								// Creating elements "GeneralizedStresses"
-								OMElement elmSectionStress = fac.createOMElement("GeneralizedStresses",null);
+								OMElement elmSectionStress = fac.createOMElement("GeneralizedStresses", null);
 								fmt.applyPattern("0.000E00");
 								IVector dualintvar = dg.mountDualInternalVariableVector(intvar);
 								for (int i = 0; i < elm.getAnalysisModel().getNumberOfDualInternalVariables(); i++) {
@@ -3660,7 +3508,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 
 							}
 
-						}//End of creating elements "Degeneration"
+						} // End of creating elements "Degeneration"
 					}
 					// End of creating elements "DegenerationList"
 				}
@@ -3670,7 +3518,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 
 			// ***LOADINGLIST TREE***
 
-			//Creating element "LoadingList"
+			// Creating element "LoadingList"
 			OMElement elmLoadingList = fac.createOMElement("LoadingList", null);
 			root.addChild(elmLoadingList);
 
@@ -3681,10 +3529,10 @@ public class PersistenceAsXML implements Persistence, Observer {
 
 				// Creating element "Loading"
 				OMElement elmLoading = fac.createOMElement("Loading", null);
-				elmLoading.addAttribute("label", "" + loading.getLabel(), null);								
+				elmLoading.addAttribute("label", "" + loading.getLabel(), null);
 				elmLoadingList.addChild(elmLoading);
 
-				//Creating DOM element "NodeLoad"
+				// Creating DOM element "NodeLoad"
 				nodes = model.getNodesList().listIterator();
 				int ndf = model.getGlobalAnalysisModel().getDOFLabels(1).get(0).getSize();
 				while (nodes.hasNext()) {
@@ -3694,7 +3542,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 
 					if (loading.nodalValuesContainsKey(node)) {
 						OMElement elmNodeLoad = fac.createOMElement("NodeLoad", null);
-						elmNodeLoad.addAttribute("node", "" + node.getLabel(), null);								
+						elmNodeLoad.addAttribute("node", "" + node.getLabel(), null);
 						for (int i = 0; i < ndf; i++) {
 							elmNodeLoad.addChild(fac.createOMText(String.valueOf(fmt.format(loading.getNodalValues(node).getDoublePointValue(i)))));
 							if (i != ndf - 1) {
@@ -3723,18 +3571,18 @@ public class PersistenceAsXML implements Persistence, Observer {
 					}
 				}
 
-				//Creating DOM element "ElmPointLoad"
+				// Creating DOM element "ElmPointLoad"
 				elms = model.getElementsList().listIterator();
 				while (elms.hasNext()) {
 					elm = elms.next();
 					if (loading.elmPointLoadContainsKey(elm)) {
-						ListIterator<PointLoad> ptLoads=  loading.getElmPointLoad(elm).listIterator();
+						ListIterator<PointLoad> ptLoads = loading.getElmPointLoad(elm).listIterator();
 						while (ptLoads.hasNext()) {
 							OMElement elmElmPointLoad = fac.createOMElement("PointLoad", null);
 							elmElmPointLoad.addAttribute("elm", "" + elm.getLabel(), null);
 							ptLoad = ptLoads.next();
 
-							//Creating DOM element LoadPoint
+							// Creating DOM element LoadPoint
 							OMElement elmLoadPoint = fac.createOMElement("Point", null);
 							fmt.applyPattern("###0.000");
 							elmLoadPoint.addChild(fac.createOMText(String.valueOf(fmt.format(ptLoad.getCoord().x))));
@@ -3742,9 +3590,9 @@ public class PersistenceAsXML implements Persistence, Observer {
 							elmLoadPoint.addChild(fac.createOMText(String.valueOf(fmt.format(ptLoad.getCoord().y))));
 							elmLoadPoint.addChild(fac.createOMText(" "));
 							elmLoadPoint.addChild(fac.createOMText(String.valueOf(fmt.format(ptLoad.getCoord().z))));
-							elmElmPointLoad.addChild(elmLoadPoint);			
+							elmElmPointLoad.addChild(elmLoadPoint);
 
-							//Creating DOM element Load
+							// Creating DOM element Load
 							OMElement elmLoad = fac.createOMElement("Load", null);
 							fmt.applyPattern("0.000E00");
 							int elmNdf = elm.getAnalysisModel().getDOFLabels(1).get(0).getSize();
@@ -3758,14 +3606,14 @@ public class PersistenceAsXML implements Persistence, Observer {
 							elmLoading.addChild(elmElmPointLoad);
 						}
 					}
-				}//End of <ElmPointLoad>
+				} // End of <ElmPointLoad>
 
-				//Creating DOM element "ElmLineLoad"
+				// Creating DOM element "ElmLineLoad"
 				elms = model.getElementsList().listIterator();
 				while (elms.hasNext()) {
 					elm = elms.next();
 					if (loading.elmLineLoadContainsKey(elm)) {
-						ListIterator<ElementLoad> elmLoads=  loading.getElmLineLoad(elm).listIterator();
+						ListIterator<ElementLoad> elmLoads = loading.getElmLineLoad(elm).listIterator();
 						while (elmLoads.hasNext()) {
 							OMElement elmElmLineLoad = fac.createOMElement("LineLoad", null);
 							elmElmLineLoad.addAttribute("elm", "" + elm.getLabel(), null);
@@ -3776,7 +3624,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 								OMElement elmLinePtLoad = fac.createOMElement("PointLoad", null);
 								ptLoad = linePtLoads.next();
 
-								//Creating DOM element LineLoadPoint
+								// Creating DOM element LineLoadPoint
 								OMElement elmLoadPoint = fac.createOMElement("Point", null);
 								fmt.applyPattern("###0.000");
 								elmLoadPoint.addChild(fac.createOMText(String.valueOf(fmt.format(ptLoad.getCoord().x))));
@@ -3784,9 +3632,9 @@ public class PersistenceAsXML implements Persistence, Observer {
 								elmLoadPoint.addChild(fac.createOMText(String.valueOf(fmt.format(ptLoad.getCoord().y))));
 								elmLoadPoint.addChild(fac.createOMText(" "));
 								elmLoadPoint.addChild(fac.createOMText(String.valueOf(fmt.format(ptLoad.getCoord().z))));
-								elmLinePtLoad.addChild(elmLoadPoint);		
+								elmLinePtLoad.addChild(elmLoadPoint);
 
-								//Creating DOM element LineLoad
+								// Creating DOM element LineLoad
 								OMElement elmLoad = fac.createOMElement("Load", null);
 								fmt.applyPattern("0.000E00");
 								int elmNdf = elm.getAnalysisModel().getDOFLabels(1).get(0).getSize();
@@ -3802,9 +3650,9 @@ public class PersistenceAsXML implements Persistence, Observer {
 							elmLoading.addChild(elmElmLineLoad);
 						}
 					}
-				}//End of <ElmLineLoad>
+				} // End of <ElmLineLoad>
 
-				//Creating DOM element "ThermalLoad"
+				// Creating DOM element "ThermalLoad"
 				elms = model.getElementsList().listIterator();
 				while (elms.hasNext()) {
 
@@ -3845,45 +3693,45 @@ public class PersistenceAsXML implements Persistence, Observer {
 				elmScalarFunction.addAttribute("type", scalarFunction.getClass().getSimpleName(), null);
 				elmScalarFunction.addAttribute("label", "" + scalarFunction.getLabel(), null);
 
-				//Creating element "Amplitude"
+				// Creating element "Amplitude"
 				if (scalarFunction.getAmplitude() != 0) {
 					OMElement elmAmplitude = fac.createOMElement("Amplitude", null);
 					elmAmplitude.addChild(fac.createOMText(String.valueOf(fmt.format(scalarFunction.getAmplitude()))));
 					elmScalarFunction.addChild(elmAmplitude);
 				}
 
-				//Creating element "PhaseAngle"
+				// Creating element "PhaseAngle"
 				if (scalarFunction.getPhaseAngle() != 0) {
 					OMElement elmPhaseAngle = fac.createOMElement("PhaseAngle", null);
 					elmPhaseAngle.addChild(fac.createOMText(String.valueOf(fmt.format(scalarFunction.getPhaseAngle()))));
 					elmScalarFunction.addChild(elmPhaseAngle);
 				}
 
-				//Creating element "Period"
+				// Creating element "Period"
 				if (scalarFunction.getPeriod() != 0) {
 					OMElement elmPeriod = fac.createOMElement("Period", null);
 					elmPeriod.addChild(fac.createOMText(String.valueOf(fmt.format(scalarFunction.getPeriod()))));
 					elmScalarFunction.addChild(elmPeriod);
 				}
 
-				//Creating element "Frequency"
-				if (scalarFunction instanceof HarmonicFunction && ((HarmonicFunction)scalarFunction).getFrequency() != 0) {
+				// Creating element "Frequency"
+				if (scalarFunction instanceof HarmonicFunction && ((HarmonicFunction) scalarFunction).getFrequency() != 0) {
 					OMElement elmFrequency = fac.createOMElement("Frequency", null);
-					elmFrequency.addChild(fac.createOMText(String.valueOf(fmt.format(((HarmonicFunction)scalarFunction).getFrequency()))));
+					elmFrequency.addChild(fac.createOMText(String.valueOf(fmt.format(((HarmonicFunction) scalarFunction).getFrequency()))));
 					elmScalarFunction.addChild(elmFrequency);
 				}
 
-				//Creating element "EndAmplitude"
-				if (scalarFunction instanceof RampFunction && ((RampFunction)scalarFunction).getEndAmplitude() != 0) {
+				// Creating element "EndAmplitude"
+				if (scalarFunction instanceof RampFunction && ((RampFunction) scalarFunction).getEndAmplitude() != 0) {
 					OMElement elmEndAmplitude = fac.createOMElement("EndAmplitude", null);
-					elmEndAmplitude.addChild(fac.createOMText(String.valueOf(fmt.format(((RampFunction)scalarFunction).getEndAmplitude()))));
+					elmEndAmplitude.addChild(fac.createOMText(String.valueOf(fmt.format(((RampFunction) scalarFunction).getEndAmplitude()))));
 					elmScalarFunction.addChild(elmEndAmplitude);
 				}
 
-				//Creating element "Duration"
-				if (scalarFunction instanceof RampFunction && ((RampFunction)scalarFunction).getDuration() != 0) {
+				// Creating element "Duration"
+				if (scalarFunction instanceof RampFunction && ((RampFunction) scalarFunction).getDuration() != 0) {
 					OMElement elmDuration = fac.createOMElement("Duration", null);
-					elmDuration.addChild(fac.createOMText(String.valueOf(fmt.format(((RampFunction)scalarFunction).getDuration()))));
+					elmDuration.addChild(fac.createOMText(String.valueOf(fmt.format(((RampFunction) scalarFunction).getDuration()))));
 					elmScalarFunction.addChild(elmDuration);
 				}
 
@@ -3891,7 +3739,6 @@ public class PersistenceAsXML implements Persistence, Observer {
 			}
 
 			// End of creating elements "LoadCombination"
-
 
 			// ***LOADCOMBINATIONS TREE***
 
@@ -3903,7 +3750,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 
 			// Creating DOM element "LoadCombination"
 			OMElement elmLoadCombination = fac.createOMElement("LoadCombination", null);
-			elmLoadCombination.addAttribute("label", "" + lcomb.getLabel(), null);	
+			elmLoadCombination.addAttribute("label", "" + lcomb.getLabel(), null);
 			elmLoadCombinations.addChild(elmLoadCombination);
 
 			ListIterator<LoadCase> loadCases = lcomb.getLoadCasesList().listIterator();
@@ -3923,18 +3770,17 @@ public class PersistenceAsXML implements Persistence, Observer {
 			// End of creating elements "LoadCombination"
 
 			docOutput = root;
-		}
-		// end of try
-		catch (Exception e) {
+		} catch (Exception e) {
 			System.out.println("Problems creating the OMElement.");
 			System.out.println(e.getMessage());
 			System.exit(4);
-			// can't set the exception, because of update method. 
-			//throw new Exception("Problems when coverting InsaneModel to OMElement.\n"+e.getLocalizedMessage());
+			// can't set the exception, because of update method.
+			// throw new Exception("Problems when coverting InsaneModel to OMElement.\n"+e.getLocalizedMessage());
 		}
 
 	}
-//	END OF FILLFILEFROMMODEL
+
+	// END OF FILLFILEFROMMODEL
 
 	/**
 	 * Serializes the root OMElement into a XML file.
@@ -3954,12 +3800,12 @@ public class PersistenceAsXML implements Persistence, Observer {
 			OMFactory fac = OMAbstractFactory.getOMFactory();
 
 			// creating a new documentelement
-			OMDocument doc= fac.createOMDocument();
+			OMDocument doc = fac.createOMDocument();
 
-			//	 filling the document (xml header)
+			// filling the document (xml header)
 			doc.setXMLVersion("1.0");
 			doc.setCharsetEncoding("UTF-8");
-			doc.setOMDocumentElement(docOutput); 
+			doc.setOMDocumentElement(docOutput);
 
 			// write the xml headers
 			doc.serialize(os);
@@ -3969,136 +3815,114 @@ public class PersistenceAsXML implements Persistence, Observer {
 
 			// close the file
 			os.flush();
-			os.close();	
-		}
-		catch (Exception e) {
+			os.close();
+		} catch (Exception e) {
 			System.out.println("Problem serializing The Insane OMElement ");
 			System.out.println(e.getLocalizedMessage());
 			System.exit(1);
 		}
-	}// end of serializeTreeIntoXMLDocument
+	} // end of serializeTreeIntoXMLDocument
 
 	/**
 	 * This method is actioned by Observable class when any insane parameters changes.
 	 * The "newdir" indicates the full path to the result file.
+	 * @param o observable
+	 * @param arg object
 	 */
 	public void update(Observable o, Object arg) {
 		Solver_XSD_WS.endTime = System.currentTimeMillis();
-		if(path.equals("")){
+		if (path.equals("")) {
 			File newdir0 = new File("RESULTS");
-			if (newdir0.mkdir()) {
-				;
-			}
+			newdir0.mkdir();
 			File newdir1 = new File(newdir0.getAbsolutePath() + File.separator + solution.getLabel());
-			if (newdir1.mkdir()) {
-				;
-			}
+			newdir1.mkdir();
 			File newdir = new File(newdir1.getAbsolutePath() + File.separator + "XMLs");
-			if (newdir.mkdir()) {
-				;
-			}
-
+			newdir.mkdir();
 			this.fillFileFromModel();
+			
 			if (solution instanceof StaticEquilibriumPath) {
 				DecimalFormat fmt = new DecimalFormat();
 				fmt.applyPattern("000");
 				this.serializeTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + solution.getLabel() + "-STEP-" + fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel()) + ".xml");
-			}
-			else if (solution instanceof DynamicEquilibriumPath) {
+			} else if (solution instanceof DynamicEquilibriumPath) {
 				DecimalFormat fmt = new DecimalFormat();
 				fmt.applyPattern("000");
 				this.serializeTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + solution.getLabel() + "-STEP-" + fmt.format(((DynamicEquilibriumPath) solution).getCurrentStep()) + ".xml");
-			}
-			else if (solution instanceof SteadyState) {
+			} else if (solution instanceof SteadyState) {
 				this.serializeTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + solution.getLabel() + "-LoadComb" + (model.getLoadCombinationsList().get(q)).getLabel() + ".xml");
 				q++;
-			}
-			else if (solution instanceof ModalVibration) {
+			} else if (solution instanceof ModalVibration) {
 				DecimalFormat fmt = new DecimalFormat();
 				fmt.applyPattern("000");
 				this.serializeTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + solution.getLabel() + "-MODE-" + fmt.format(((ModalVibration) solution).getCurrentMode()) + ".xml");
 			}
-		}else{
+		} else {
 			File newdirPath = new File(path);
-			if (newdirPath.mkdir()) {
-				;
-			}
-
-			File newdir0 = new File(newdirPath.getAbsolutePath()+ File.separator+"RESULTS");
-			if (newdir0.mkdir()) {
-				;
-			}
+			newdirPath.mkdir();
+			File newdir0 = new File(newdirPath.getAbsolutePath() + File.separator + "RESULTS");
+			newdir0.mkdir();
 			File newdir1 = new File(newdir0.getAbsolutePath() + File.separator + fileName);
-			if (newdir1.mkdir()) {
-				;
-			}
+			newdir1.mkdir();
 
 			DecimalFormat fmt = new DecimalFormat();
 			fmt.applyPattern("000");
 			File newdir2;
 
 			if (solution instanceof DynamicEquilibriumPath) {
-				int loadCombNumber = Integer.parseInt(((DynamicEquilibriumPath)solution).getLoadCombination().getLabel());
+				int loadCombNumber = Integer.parseInt(((DynamicEquilibriumPath) solution).getLoadCombination().getLabel());
 				newdir2 = new File(newdir1.getAbsolutePath() + File.separator + "LoadCombination" + fmt.format(loadCombNumber));
 			} else {
 				newdir2 = newdir1;
 			}
-			if (newdir2.mkdir()) {
-				;
-			}
-
+			newdir2.mkdir();
 			File newdir = new File(newdir2.getAbsolutePath() + File.separator + "XMLs");
-			if (newdir.mkdir()) {
-				;
-			}
+			newdir.mkdir();
 
 			this.fillFileFromModel();
 			if (solution instanceof StaticEquilibriumPath) {
 				fmt = new DecimalFormat();
 				fmt.applyPattern("000");
 				this.serializeTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + fileName + "-STEP-" + fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel()) + ".xml");
-			}
-			else if (solution instanceof DynamicEquilibriumPath) {
+			} else if (solution instanceof DynamicEquilibriumPath) {
 				fmt = new DecimalFormat();
 				fmt.applyPattern("000");
 				this.serializeTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + fileName + "-STEP-" + fmt.format(((DynamicEquilibriumPath) solution).getCurrentStep()) + ".xml");
-			}
-			else if (solution instanceof SteadyState) {
+			} else if (solution instanceof SteadyState) {
 				this.serializeTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + fileName + "-LoadComb" + (model.getLoadCombinationsList().get(q)).getLabel() + ".xml");
 				q++;
-			}
-			else if (solution instanceof ModalVibration) {
+			} else if (solution instanceof ModalVibration) {
 				fmt = new DecimalFormat();
 				fmt.applyPattern("000");
 				this.serializeTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + fileName + "-MODE-" + fmt.format(((ModalVibration) solution).getCurrentMode()) + ".xml");
 			}
-		} // end of else		
-	}// end of update	
+		} // end of else
+	} // end of update	
 
 	/** 
-	 * Reads the root element from a xml file 
+	 * Reads the root element from a xml file.
 	 * @param filename The File Name that will be read
 	 * @return The xml file root element - an Axiom OMElement object
+	 * @throws Exception An Exception can be thrown
 	 */
-	public OMElement readXmlFile(String filename) throws Exception{    	
+	public OMElement readXmlFile(String filename) throws Exception {
 		// create the parser
 		XMLStreamReader parser;
 		try {
 			// Validates The XML file
-			String validationMsg = ValidateSAXStream.validateXml("file:///"+filename);
-			if (validationMsg.startsWith("Not validated!")) throw new Exception(validationMsg);
-			parser = XMLInputFactory.newInstance().createXMLStreamReader(new FileInputStream(filename)); 
+			String validationMsg = ValidateSAXStream.validateXml("file:///" + filename);
+			if (validationMsg.startsWith("Not validated!")) {
+				throw new Exception(validationMsg);
+			}
+			parser = XMLInputFactory.newInstance().createXMLStreamReader(new FileInputStream(filename));
 
 			// create the builder
-			StAXOMBuilder builder = new StAXOMBuilder(parser);	
-			/* todo: discover how to use schema with this parser
-			// load a W3C XML Schema
-			Schema schema = schemaFac.newSchema(new File("myschema.xsd")); 
-			 */
-
+			StAXOMBuilder builder = new StAXOMBuilder(parser);
+			// todo: discover how to use schema with this parser
+			// load a W3C XML Schema Schema schema = schemaFac.newSchema(new File("myschema.xsd"));
+			
 			// create the document element to send to the webservice (read from the file)!
-			OMElement elem =  builder.getDocumentElement(); 
-			//docElement=builder.getDocument();
+			OMElement elem = builder.getDocumentElement();
+			// docElement=builder.getDocument();
 			return elem;
 		} catch (Exception e) {
 			throw new Exception(e.getLocalizedMessage());
@@ -4132,4 +3956,5 @@ public class PersistenceAsXML implements Persistence, Observer {
 	public static void setFileName(String fileName) {
 		PersistenceAsXML.fileName = fileName;
 	}
+	
 }

@@ -76,7 +76,7 @@ public class LagrangeanExtrapolation3D extends LagrangeanExtrapolation{
      * @return fi The matrix with the polynomial terms.
      */
     private IMatrix fiQsiEta(INaturalCoords p){
-    	int num = this.naturalCoords.size();
+    	int num = this.getNaturalCoords().size();
     	IMatrix fiQsiEta = new IMatrix(1,num);
     	IMatrix aux = fiQsiEtaAux(p);
     	for (int i = 0; i < num; i++) {
@@ -111,7 +111,7 @@ public class LagrangeanExtrapolation3D extends LagrangeanExtrapolation{
      */
     @Override
 	protected IMatrix fi(INaturalCoords p){
-    	int num = this.naturalCoords.size();
+    	int num = this.getNaturalCoords().size();
     	IMatrix fi = new IMatrix(1,num);
     	IMatrix aux = fiAux(p);
     	for (int i = 0; i < aux.getNumRow(); i++) {

@@ -175,6 +175,7 @@ public class IMatrix implements Serializable, Cloneable {
 	 * @param o1 The object with which the comparison is made
 	 * @return true or false
 	 */
+	@Override
 	public boolean equals(Object o1) {
 		if (o1 instanceof IMatrix) {
 			if (this.numRow != ((IMatrix) o1).getNumRow()) {
@@ -427,39 +428,44 @@ public class IMatrix implements Serializable, Cloneable {
 				det = 0;
 			}
 		}
-		det = det * LU.getElement(n,n);
+		det = det * LU.getElement(n, n);
 	}
 
 	/**
-	 * Cholesky Decomposition: this matrix must be a symetric square matrix and the L IMatrix parameter must be the same size as this matrix.
-	 * The matrix L will be overwritten as the lower diagonal matrix obtained from the decompostion of this matrix;
-	 * The upper diagonal matrix is the transpose of the lower diagonal one.
+	 * Cholesky Decomposition: this matrix must be a symetric square matrix and
+	 * the L IMatrix parameter must be the same size as this matrix. The matrix
+	 * L will be overwritten as the lower diagonal matrix obtained from the
+	 * decompostion of this matrix; The upper diagonal matrix is the transpose
+	 * of the lower diagonal one.
+	 * 
 	 * @param L The matrix into which the lower decomposition will be placed.
 	 */
-	public final void choleskyD(IMatrix L) throws MismatchedSizeException, SingularMatrixException{
+	public final void choleskyD(IMatrix L) throws MismatchedSizeException, SingularMatrixException {
 
-		if (this.numRow!=this.numCol){
+		if (this.numRow != this.numCol) {
 			throw (new MismatchedSizeException("IMatrix.choleskyD() demands a square matrix."));
 		}
-		if (this.numRow!=L.getNumRow() || this.numCol!=L.getNumCol()) {
+		if (this.numRow != L.getNumRow() || this.numCol != L.getNumCol()) {
 			throw (new MismatchedSizeException());
 		}
 
 		L.setZero();
 
 		double det = 1;
-		int n = L.getNumRow()-1;
+		int n = L.getNumRow() - 1;
 
-		for (int j=0; j<=n; j++) {
+		for (int j = 0; j <= n; j++) {
 			double sum = 0;
-			for (int k=0; k<=(j-1); k++)
-				sum = sum + Math.pow(L.getElement(j,k),2);
-			double t = this.getElement(j,j) - sum;
+			for (int k = 0; k <= (j - 1); k++) {
+				sum = sum + Math.pow(L.getElement(j, k), 2);
+			}
+			double t = this.getElement(j, j) - sum;
 			det = det * t;
 			boolean error = false;
 			double r;
-			if (t<=0)
+			if (t <= 0) {
 				error = true;
+			}
 			if (error) {
 				throw new SingularMatrixException();
 			}

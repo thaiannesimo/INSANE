@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.util.LinearEquationSystems;
 import br.ufmg.dees.insane.util.MismatchedSizeException;
 
 /** 
- * A class defining a Standard Newton-Rapson
+ * A class defining a Standard Newton-Rapson.
  * @author Jamile Fuina, Roque Pitangueira
  * @since March 2005, last modified November 2007
  */
@@ -73,12 +73,21 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 	public static final byte DISPLACEMENT = 2;
 	public static final byte BOTH = 3;
 
+	/**
+	 * Constructor method.
+	 */
 	public StandardNewtonRaphson() {
 		this.loadFactorTotal = 0.0;
 		this.sel = new LinearEquationSystems();             
 		this.convResult = false;
 	}    
 
+	/**
+	 * Constructor method.
+	 * @param numMaxIterations numMaxIterations
+	 * @param tolerance tolerance
+	 * @param convType convType
+	 */
 	public StandardNewtonRaphson(int numMaxIterations, double tolerance, byte convType ) {
 		this.numMaxIterations = numMaxIterations;
 		this.tolerance = tolerance;

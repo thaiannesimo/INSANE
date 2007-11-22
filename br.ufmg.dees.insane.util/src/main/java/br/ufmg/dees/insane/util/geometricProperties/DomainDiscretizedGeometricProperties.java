@@ -1,50 +1,50 @@
 /*
-* INSANE - Interactive Structural Analysis Environment
-*
-* Copyright (C) 2003-2005
-* Universidade Federal de Minas Gerais
-* Escola de Engenharia
-* Departamento de Engenharia de Estruturas
-* 
-* Author's email :    insane@dees.ufmg.br
-* Author's website :  http://www.dees.ufmg.br/insane
-* 
-* This program is free software; you can redistribute it and/or
-* modify it under the terms of the GNU General Public License
-* as published by the Free Software Foundation; either version 2
-* of the License, or any later version.
-* 
-* This program is distributed in the hope that it will be useful,
-* but WITHOUT ANY WARRANTY; without even the implied warranty of
-* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-* GNU General Public License for more details.
-* 
-* You should have received a copy of the GNU General Public License
-* along with this program; if not, write to the Free Software
-* Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
-*/
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2005
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.dees.ufmg.br/insane
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
 package br.ufmg.dees.insane.util.geometricProperties;
 
 import java.util.ArrayList;
 import java.util.ListIterator;
 
-/** A class representing DomainDiscretizedGeometricProperties
-* @author CENOURA!!!, Pitangueira, Fuina
-* @since 22/11/2006
-*/
+/** 
+ * A class representing DomainDiscretizedGeometricProperties
+ * @author Marcos Fonseca, Roque Pitangueira, Jamile Fuina
+ * @since 22/11/2006
+ */
 
-public class DomainDiscretizedGeometricProperties implements
-		GeometricProperties {
-	
+public class DomainDiscretizedGeometricProperties implements GeometricProperties {
+
 	private ArrayList<IGeometricPoint> geomPoints;
-	
+
 	public DomainDiscretizedGeometricProperties(){
 	}
-	
+
 	public DomainDiscretizedGeometricProperties(ArrayList<IGeometricPoint> a){
 		this.setGeomPoints(a);
 	}
-	
+
 	/**
 	 * @return Returns the geomPoints.
 	 */
@@ -58,11 +58,11 @@ public class DomainDiscretizedGeometricProperties implements
 	public void setGeomPoints(ArrayList<IGeometricPoint> geomPoints) {
 		this.geomPoints = geomPoints;
 	}
-	
+
 	public int getNumberOfGeometricPoints(){
 		return (geomPoints.size());
 	};
-	
+
 	public IGeometricPoint getGeometricPoint(double y, double z) {
 		IGeometricPoint g;
 		ListIterator<IGeometricPoint> gs = this.geomPoints.listIterator();
@@ -74,7 +74,7 @@ public class DomainDiscretizedGeometricProperties implements
 		};
 		return (null);
 	};
-    
+
 	public IGeometricPoint getGeometricPoint(double x, double y, double z) {
 		IGeometricPoint g;
 		ListIterator<IGeometricPoint> gs = this.geomPoints.listIterator();
@@ -86,11 +86,11 @@ public class DomainDiscretizedGeometricProperties implements
 		};
 		return (null);
 	};
-	
+
 	public void add(IGeometricPoint a) {
 		geomPoints.add(a);
 	};
-	
+
 	public void remove(IGeometricPoint a) {
 		geomPoints.remove(a);
 	};
@@ -108,7 +108,7 @@ public class DomainDiscretizedGeometricProperties implements
 		};
 		return (volume);
 	};
-	
+
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.util.geometricProperties.GeometricProperties#getInertiaY()
 	 */
@@ -122,7 +122,7 @@ public class DomainDiscretizedGeometricProperties implements
 		};
 		return (inertiaY);
 	};
-	
+
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.util.geometricProperties.GeometricProperties#getInertiaZ()
 	 */
@@ -136,7 +136,7 @@ public class DomainDiscretizedGeometricProperties implements
 		};
 		return (inertiaZ);
 	};
-	
+
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.util.geometricProperties.GeometricProperties#getInertiaX()
 	 */
@@ -145,7 +145,7 @@ public class DomainDiscretizedGeometricProperties implements
 		inertiaPolar = this.getInertiaY()+this.getInertiaZ();
 		return (inertiaPolar);
 	};
-	
+
 	/* (non-Javadoc)
 	 * @see br.ufmg.dees.insane.util.geometricProperties.GeometricProperties#getThickness()
 	 */
@@ -162,19 +162,19 @@ public class DomainDiscretizedGeometricProperties implements
 		// TODO Auto-generated method stub
 		return 1;
 	}
-	
+
 //	/** Returns the volume of this geometricPoint.
-//	 *  @return the volume of this geometricPoint.
-//	 */
+//	*  @return the volume of this geometricPoint.
+//	*/
 //	public double getVolume(){
-//		IGeometricPoint g;
-//		double volume=0.0;
-//		ListIterator gs = this.geomPoints.listIterator();
-//		while (gs.hasNext()) {
-//			g = (IGeometricPoint) gs.next();
-//			volume+=g.getVolume().volume();
-//		};
-//		return (volume);
+//	IGeometricPoint g;
+//	double volume=0.0;
+//	ListIterator gs = this.geomPoints.listIterator();
+//	while (gs.hasNext()) {
+//	g = (IGeometricPoint) gs.next();
+//	volume+=g.getVolume().volume();
+//	};
+//	return (volume);
 //	};
 
 }

@@ -63,7 +63,7 @@ public class TriangularLagrangeanExtrapolation2D extends LagrangeanExtrapolation
      */
     @Override
 	protected IMatrix fiQsi(INaturalCoords p){
-        int num = this.naturalCoords.size();
+        int num = this.getNaturalCoords().size();
         IMatrix fiQsi = new IMatrix(1,num);
         
         switch (num) {
@@ -111,12 +111,12 @@ public class TriangularLagrangeanExtrapolation2D extends LagrangeanExtrapolation
      */
     @Override
 	public IMatrix mountG(){
-        int num = this.naturalCoords.size();
+        int num = this.getNaturalCoords().size();
         IMatrix g = new IMatrix(num,num); 
         int cont =0;
         for(int i=0;i<num;i++){
             for(int j=0;j<num;j++){
-                g.setElement(i,j,fi(this.naturalCoords.get(cont)).getElement(0,j));
+                g.setElement(i,j,fi(this.getNaturalCoords().get(cont)).getElement(0,j));
             }
             cont++;
         }
@@ -141,9 +141,9 @@ public class TriangularLagrangeanExtrapolation2D extends LagrangeanExtrapolation
     @Override
 	public double extrapolateTo(IPoint3d p){
         INaturalCoords in = new INaturalCoords();
-        in.csi1 = p.x;
-        in.csi2 = p.y;
-        in.csi3 = p.z;
+        in.setCsi1(p.x);
+        in.setCsi2(p.y);
+        in.setCsi3(p.z);
         double value = 0.0;
         IMatrix fi = this.fi(in);
         IMatrix invG = this.invG(); 
@@ -160,11 +160,11 @@ public class TriangularLagrangeanExtrapolation2D extends LagrangeanExtrapolation
      * @return valuesMatrix The Value matrix of this extrapolation.
      */
     @Override
-	public IMatrix valuesMatrix(){
-        int num = this.values.size();
-        IMatrix valuesMatrix =  new IMatrix(num,1);
+	public IMatrix valuesMatrix() {
+        int num = this.getValues().size();
+        IMatrix valuesMatrix =  new IMatrix(num, 1);
         for (int i = 0; i < num; i++) {
-            valuesMatrix.setElement(i,0,this.values.get(i));
+            valuesMatrix.setElement(i, 0, this.getValues().get(i));
         }
         return valuesMatrix;
     }

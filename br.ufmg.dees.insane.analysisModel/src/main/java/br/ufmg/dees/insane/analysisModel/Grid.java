@@ -45,7 +45,7 @@ public class Grid extends FrameElmAnalysis {
 	/** {@inheritDoc} */
 	@Override
 	public int getDominion() {
-		return 2;
+		return 3;
 	}
 	
 	/**
