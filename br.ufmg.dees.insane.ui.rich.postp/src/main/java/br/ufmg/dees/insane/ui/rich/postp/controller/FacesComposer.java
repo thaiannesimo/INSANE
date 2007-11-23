@@ -58,7 +58,7 @@ public class FacesComposer implements Composable{
     private HalfEdgeDataStructure modelFemMesh;
     private FaceVisualizable faceVisualizable;
     private MeshVisualizable meshVisualizable;
-    
+
     public static final String FACES_COMPOSER = "FACES_COMPOSER";
 
     public FacesComposer(){
@@ -219,6 +219,9 @@ public class FacesComposer implements Composable{
 	Draw draw;
 	LinkedList<Face> faces = this.modelFemMesh.getFacesList();
 	// Drawing the faces state
+	
+	System.out.println("Passou face State");
+	
 	if(meshVisualizable.isMeshStateOnOff()){
 	    for(int k = 0;k < this.faceOnMeshStateDraw.size();k++){
 		FaceDraw face = ((FaceDraw)this.faceOnMeshStateDraw.get(k));
@@ -326,22 +329,22 @@ public class FacesComposer implements Composable{
 	return false;
     }
 
-	@Override
-	public void unSelectAll() {
-		// TODO Auto-generated method stub
-		
-	}
+    @Override
+    public void unSelectAll() {
+	// TODO Auto-generated method stub
 
-	@Override
-	public Visualizable getVisualizable() {
-		// TODO Auto-generated method stub
-		return faceVisualizable;
-	}
+    }
 
-	@Override
-	public void setVisualizable(Visualizable visualizable) {
-		this.faceVisualizable = (FaceVisualizable) visualizable;
-		
-	}
+    @Override
+    public Visualizable getVisualizable() {
+	// TODO Auto-generated method stub
+	return faceVisualizable;
+    }
+
+    @Override
+    public void setVisualizable(Visualizable visualizable) {
+	this.faceVisualizable = (FaceVisualizable) visualizable;
+
+    }
 
 }// end of this class

@@ -73,7 +73,6 @@ public class EdgesComposer implements Composable{
 	if(this.edgeVisualizable.isOn()){
 	    edgesCompose();
 	}
-
 	if(this.edgeVisualizable.isStateOn() && meshVisualizable.isMeshStateOnOff()&& !this.view.getViewState().isInAction()){
 	    edgesOnMeshStateCompose();
 	}
@@ -153,10 +152,10 @@ public class EdgesComposer implements Composable{
 	    }
 	}
 
-	if(this.edgeVisualizable.isStateOn() && meshVisualizable.isMeshStateOnOff() && !this.view.getViewState().isInAction()){
+	if (this.edgeVisualizable.isStateOn() && meshVisualizable.isMeshStateOnOff() && !this.view.getViewState().isInAction()) {
 	    Draw draw;
 	    g.setColor(Color.GREEN);
-	    g.setStroke(new BasicStroke((float)1.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+	    g.setStroke(new BasicStroke((float) 1.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
 	    ListIterator<Draw> sts = edgesOnMeshStateDraw.listIterator();
 	    while(sts.hasNext()){
 		draw = sts.next();
@@ -193,16 +192,16 @@ public class EdgesComposer implements Composable{
 
     }
 
-	@Override
-	public Visualizable getVisualizable() {
-		// TODO Auto-generated method stub
-		return edgeVisualizable;
-	}
+    @Override
+    public Visualizable getVisualizable() {
+	// TODO Auto-generated method stub
+	return edgeVisualizable;
+    }
 
-	@Override
-	public void setVisualizable(Visualizable visualizable) {
-		this.edgeVisualizable = (EdgeVisualizable) visualizable;
-		
-	}
+    @Override
+    public void setVisualizable(Visualizable visualizable) {
+	this.edgeVisualizable = (EdgeVisualizable) visualizable;
+
+    }
 
 }// end of this class

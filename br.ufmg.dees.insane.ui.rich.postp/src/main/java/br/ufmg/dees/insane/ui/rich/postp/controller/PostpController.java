@@ -71,7 +71,7 @@ public class PostpController extends Controller{
     private HalfEdgeDataStructure modelDegenerationMesh;
     private IView view;
 
-    private final ArrayList<Composable> composers = new ArrayList<Composable>();
+    //private final ArrayList<Composable> composers = new ArrayList<Composable>();
 
     @SuppressWarnings("unused")
     private LinkedList<Face> faces;
@@ -129,44 +129,34 @@ public class PostpController extends Controller{
         this.clearComposers();
 
         restraintsComposer = new RestraintsComposer(this.view,this.vertices);
-        restraintsComposer.getVisualizable().setIsOn(true);
         this.addComposer(restraintsComposer);
 
         facesComposer = new FacesComposer(this.view,this.modelFemMesh);
-        facesComposer.getVisualizable().setIsOn(true);
         this.addComposer(facesComposer);
 
         contoursNodalResultsComposer = new ContoursNodalResultsComposer(this.view,this.modelFemMesh);
-        contoursNodalResultsComposer.getVisualizable().setIsOn(true);
         this.addComposer(contoursNodalResultsComposer);
 
         contoursElementResultsComposer = new ContoursElementResultsComposer(this.view,this.modelFemMesh, this.modelDegenerationMesh);
-        contoursElementResultsComposer.getVisualizable().setIsOn(true);
         this.addComposer(contoursElementResultsComposer);
 
         nodalLoadsComposer = new NodalLoadsComposer(this.view,this.vertices);
-        nodalLoadsComposer.getVisualizable().setIsOn(true);
         this.addComposer(nodalLoadsComposer);
 
         edgesComposer = new EdgesComposer(this.view,this.edges);
-        edgesComposer.getVisualizable().setIsOn(true);
         this.addComposer(edgesComposer);
 
         verticesComposer = new VerticesComposer(this.view,this.vertices);
-        verticesComposer.getVisualizable().setIsOn(true);
         this.addComposer(verticesComposer);
 
         modalAnalysisComposer = new ModalAnalysisComposer(this.view,this.modelFemMesh);
         modalAnalysisComposer.reset();
-        modalAnalysisComposer.getVisualizable().setIsOn(false);
         this.addComposer(modalAnalysisComposer);
 
         degenerationComposer = new DegenerationComposer(this.view,this.gaussVertex);
-        degenerationComposer.getVisualizable().setIsOn(true);
         this.addComposer(degenerationComposer);
         
         elementValuesComposer = new ElementValuesComposer(this.view,this.modelFemMesh);
-        elementValuesComposer.getVisualizable().setIsOn(true);
         this.addComposer(elementValuesComposer);
 
     }
@@ -222,7 +212,7 @@ public class PostpController extends Controller{
         this.barycenter.setCoords(new IPoint3d(x, y, z));
 
         Composable composable;
-        Iterator<Composable> it = composers.iterator();
+        Iterator<Composable> it = this.getComposers().iterator();
         while(it.hasNext()){
             composable = it.next();
             if(composable.getVisualizable().isOn()){
@@ -695,6 +685,7 @@ public class PostpController extends Controller{
     public void remove(Object obj){
     }
 
+    
     @Override
     public List<ArrayList<Object>> removeSelection(){
         return null;
@@ -724,7 +715,7 @@ public class PostpController extends Controller{
 
     @Override
     public void select(Point p){
-        Iterator<Composable> it = this.composers.iterator();
+        Iterator<Composable> it = this.getComposers().iterator();
         while(it.hasNext()) {
             it.next().select(p);
         }
@@ -899,21 +890,21 @@ public class PostpController extends Controller{
 
     @Override
     public void clearComposers(){
-        this.composers.clear();
+	this.getComposers().clear();
     }
 
     @Override
     public void addComposer(Composable c){
-        this.composers.add(c);
+	this.getComposers().add(c);
     }
 
     @Override
     public void removeComposer(String label){
-        Iterator<Composable> it = this.composers.iterator();
+        Iterator<Composable> it = this.getComposers().iterator();
         while(it.hasNext()){
             Composable c = it.next();
             if(c.getLabel().trim().equals(label)){
-                this.composers.remove(c);
+        	this.getComposers().remove(c);
                 break;
             }
         }

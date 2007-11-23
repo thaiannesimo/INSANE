@@ -160,16 +160,16 @@ public class ElementValuesComposer implements Composable{
 
     }
 
-	@Override
-	public Visualizable getVisualizable() {
-		// TODO Auto-generated method stub
-		return elementLoadVisualizable;
-	}
+    @Override
+    public Visualizable getVisualizable() {
+	// TODO Auto-generated method stub
+	return elementLoadVisualizable;
+    }
 
-	@Override
-	public void setVisualizable(Visualizable visualizable) {
-		this.elementLoadVisualizable = (ElementLoadVisualizable) visualizable;
-		
-	}
+    @Override
+    public void setVisualizable(Visualizable visualizable) {
+	this.elementLoadVisualizable = (ElementLoadVisualizable) visualizable;
+
+    }
 
 }// end of this class

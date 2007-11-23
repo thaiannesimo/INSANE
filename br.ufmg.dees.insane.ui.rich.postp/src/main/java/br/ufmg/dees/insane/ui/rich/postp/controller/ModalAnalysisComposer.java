@@ -62,7 +62,7 @@ public class ModalAnalysisComposer implements Composable{
     private LinkedList<Edge> edges;
     private LinkedList<Vertex> vertices;
     private PostpViewState postpViewState;
-    
+
     private MeshVisualizable meshVisualizable;
 
     private double param = 1.0;
@@ -244,16 +244,16 @@ public class ModalAnalysisComposer implements Composable{
 	// TODO Auto-generated method stub
     }
 
-	@Override
-	public Visualizable getVisualizable() {
-		// TODO Auto-generated method stub
-		return meshVisualizable;
-	}
+    @Override
+    public Visualizable getVisualizable() {
+	// TODO Auto-generated method stub
+	return meshVisualizable;
+    }
 
-	@Override
-	public void setVisualizable(Visualizable visualizable) {
-		this.meshVisualizable = (MeshVisualizable) visualizable;
-		
-	}
+    @Override
+    public void setVisualizable(Visualizable visualizable) {
+	this.meshVisualizable = (MeshVisualizable) visualizable;
+
+    }
 
 }// end of this class

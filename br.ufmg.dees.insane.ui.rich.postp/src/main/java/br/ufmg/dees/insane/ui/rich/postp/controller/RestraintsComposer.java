@@ -315,16 +315,16 @@ public class RestraintsComposer implements Composable{
 
     }
 
-	@Override
-	public Visualizable getVisualizable() {
-		// TODO Auto-generated method stub
-		return restraintsVisualizable;
-	}
+    @Override
+    public Visualizable getVisualizable() {
+	// TODO Auto-generated method stub
+	return restraintsVisualizable;
+    }
 
-	@Override
-	public void setVisualizable(Visualizable visualizable) {
-		this.restraintsVisualizable = (RestraintsVisualizable) visualizable;
-		
-	}
+    @Override
+    public void setVisualizable(Visualizable visualizable) {
+	this.restraintsVisualizable = (RestraintsVisualizable) visualizable;
+
+    }
 
 }// end of this class
