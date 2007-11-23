@@ -78,7 +78,7 @@ public class FaceVisualizable implements Visualizable, Serializable{
     	isOn = true;
     	fillType = "NONE";
     	intensity = 0.5f;
-    	isStateOn = true;
+    	isStateOn = false;
     	fillStateType = "NONE";
     	stateColor = Color.GRAY;
     	isSelectable = true;

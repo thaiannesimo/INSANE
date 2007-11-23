@@ -70,7 +70,7 @@ public class EdgesComposer implements Composable{
     }
 
     public void compose(){
-	if(this.edgeVisualizable.isOn()){
+	if(meshVisualizable.isMeshOnOff()){
 	    edgesCompose();
 	}
 	if(this.edgeVisualizable.isStateOn() && meshVisualizable.isMeshStateOnOff()&& !this.view.getViewState().isInAction()){

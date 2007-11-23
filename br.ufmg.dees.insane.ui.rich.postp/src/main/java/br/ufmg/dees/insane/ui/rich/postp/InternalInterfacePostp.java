@@ -409,7 +409,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
     
     public void setDefault(){
 	
-	((PostpViewState)this.view.getViewState()).getMeshVisualizable().setIsOn(true);
+	((PostpViewState)this.view.getViewState()).getMeshVisualizable().setIsOn(false);
 	((PostpViewState)this.view.getViewState()).getMeshVisualizable().setMeshOnOff(true);
 	((PostpViewState)this.view.getViewState()).getMeshVisualizable().setMeshStateOnOff(false);
 	

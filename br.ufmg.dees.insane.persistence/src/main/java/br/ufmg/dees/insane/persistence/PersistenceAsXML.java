@@ -2945,7 +2945,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 						// Creating elements "Area"
 						OMElement elmPointArea = fac.createOMElement("Area", null);
 						fmt.applyPattern("0.000E00");
-						elmPointArea.addChild(fac.createOMText(String.valueOf(fmt.format(degenerationPoint.getVolume().dy)) + " " + String.valueOf(fmt.format(degenerationPoint.getVolume().dz))));
+						elmPointArea.addChild(fac.createOMText(String.valueOf(fmt.format(degenerationPoint.getVolume().getDy())) + " " + String.valueOf(fmt.format(degenerationPoint.getVolume().getDz()))));
 						elmDegenerationPoint.addChild(elmPointArea);
 
 						k++;
