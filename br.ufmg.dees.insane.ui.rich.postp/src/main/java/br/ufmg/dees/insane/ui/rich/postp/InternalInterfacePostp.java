@@ -387,6 +387,8 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
         ((PostpController)this.view.getController()).setIntFrame(this);
         ((PostpController)this.view.getController()).setView(this.view);
         ((PostpController)this.view.getController()).init();
+        this.setDefault();
+        
         (this.view).getDrawingArea().setRightClickedCommand(new PopUpCommand(this));
         (this.view).getDrawingArea().setClickedCommand(new SelectCommand(this));
         (this.view).getDrawingArea().setWheelCommand(new ZoomWheelCommand(this));
@@ -404,6 +406,39 @@ public class InternalInterfacePostp extends InsaneInternalInterface{
         this.view.getController().compose();
         this.view.getController().fit();
     }
+    
+    public void setDefault(){
+	
+	((PostpViewState)this.view.getViewState()).getMeshVisualizable().setIsOn(true);
+	((PostpViewState)this.view.getViewState()).getMeshVisualizable().setMeshOnOff(true);
+	((PostpViewState)this.view.getViewState()).getMeshVisualizable().setMeshStateOnOff(false);
+	
+	((PostpViewState)this.view.getViewState()).getFaceVisualizable().setIsOn(true);
+	((PostpViewState)this.view.getViewState()).getFaceVisualizable().setStateOn(false);
+	
+	((PostpViewState)this.view.getViewState()).getEdgeVisualizable().setIsOn(true);
+	((PostpViewState)this.view.getViewState()).getEdgeVisualizable().setStateOn(false);
+	
+	((PostpViewState)this.view.getViewState()).getVertexVisualizable().setIsOn(true);
+	((PostpViewState)this.view.getViewState()).getVertexVisualizable().setStateOn(false);
+	
+	((PostpViewState)this.view.getViewState()).getRestraintsVisualizable().setIsOn(true);
+	((PostpViewState)this.view.getViewState()).getRestraintsVisualizable().setStateOn(false);
+	
+	((PostpViewState)this.view.getViewState()).getNodalLoadVisualizable().setIsOn(false);
+	((PostpViewState)this.view.getViewState()).getNodalLoadVisualizable().setStateOn(false);
+	
+	((PostpViewState)this.view.getViewState()).getElementLoadVisualizable().setIsOn(false);
+	
+	((PostpViewState)this.view.getViewState()).getDegenerationVisualizable().setIsOn(false);
+	
+	((PostpViewState)this.view.getViewState()).getElementsPlotContoursViewState().setIsOn(false);
+	
+	((PostpViewState)this.view.getViewState()).getNodalsPlotContoursViewState().setIsOn(false);
+	((PostpViewState)this.view.getViewState()).getNodalsPlotContoursViewState().setContourMeshStateOnOff(false);
+	
+    }
+    
 
     public synchronized void setStep(StepPostp stepPostp){
         this.stepPostp = stepPostp;

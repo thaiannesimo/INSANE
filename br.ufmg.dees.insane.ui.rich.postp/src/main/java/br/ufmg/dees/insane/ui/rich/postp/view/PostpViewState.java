@@ -48,10 +48,10 @@ public class PostpViewState extends ViewState implements Serializable{
      */
     private static final long serialVersionUID = 1L;
 
-    private ContoursElementsResultsVisualizable elementsPlotContoursViewState = new ContoursElementsResultsVisualizable();
-    private ContoursNodalResultsVisualizable nodalsPlotContoursViewState = new ContoursNodalResultsVisualizable();
-    private ScaleColorsVisualizable scaleColorsViewState = new ScaleColorsVisualizable();
-    private MeshVisualizable meshVisualizable = new MeshVisualizable();
+    private ContoursElementsResultsVisualizable elementsPlotContoursViewState;
+    private ContoursNodalResultsVisualizable nodalsPlotContoursViewState;
+    private ScaleColorsVisualizable scaleColorsViewState;
+    private MeshVisualizable meshVisualizable;
 
     private boolean isElementsSelected = false;
     private boolean isNodesSelected = true;
@@ -86,6 +86,10 @@ public class PostpViewState extends ViewState implements Serializable{
 	super.setGridIncrements(0.5, 0.5);
 	super.setSnap(true);
 	super.setGrid(true);
+	elementsPlotContoursViewState = new ContoursElementsResultsVisualizable();
+	nodalsPlotContoursViewState = new ContoursNodalResultsVisualizable();
+	scaleColorsViewState = new ScaleColorsVisualizable();
+	meshVisualizable = new MeshVisualizable();
     }
 
     public boolean isDeformedOn(){

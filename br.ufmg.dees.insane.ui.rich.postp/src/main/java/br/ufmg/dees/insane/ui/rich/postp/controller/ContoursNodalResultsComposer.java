@@ -293,16 +293,16 @@ public class ContoursNodalResultsComposer implements Composable{
 	// TODO Auto-generated method stub
     }
 
-	@Override
-	public Visualizable getVisualizable() {
-		// TODO Auto-generated method stub
-		return meshvisualizable;
-	}
+    @Override
+    public Visualizable getVisualizable() {
+	// TODO Auto-generated method stub
+	return nodalsPlotContoursState;
+    }
 
-	@Override
-	public void setVisualizable(Visualizable visualizable) {
-		this.meshvisualizable = (MeshVisualizable) visualizable;
-		
-	}
+    @Override
+    public void setVisualizable(Visualizable visualizable) {
+	this.nodalsPlotContoursState = (ContoursNodalResultsVisualizable) visualizable;
+
+    }
 
 }// end of this class
