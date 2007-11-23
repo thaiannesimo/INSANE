@@ -136,6 +136,7 @@ public class MicroplaneMaterialPoint extends MaterialPoint {
 	}
 
 	/** {@inheritDoc} */
+	@Override
 	public void init() {
 		this.setConstitutiveVariablesMap(new HashMap<Object, Object>(this.getCm().getNumberOfVariables()));
 		this.setPreviousVariablesMap(new HashMap<Object, Object>(this.getCm().getNumberOfPreviousVariables()));

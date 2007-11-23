@@ -3047,7 +3047,6 @@ public class PersistenceAsXML implements Persistence, Observer {
 
 				} else {
 
-
 					// Creating elements "GeometricProperties"
 					OMElement elmSectionProps = fac.createOMElement("GeometricProperties", null);
 					elmDegeneration.addChild(elmSectionProps);						

@@ -37,114 +37,86 @@ import br.ufmg.dees.insane.util.IVector;
  * @author Kelson Wolff
  *
  */
-public abstract class CrackingConstModel implements ConstitutiveModel, Serializable{
+public abstract class CrackingConstModel implements ConstitutiveModel, Serializable {
 	
 	private static final long serialVersionUID = 1L;
 
-//	protected double crackLimit;
-	
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountC(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
-	 */
+	/** {@inheritDoc} */
+	@Override
 	public IMatrix mountC(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountCt(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
-	 */
+	/** {@inheritDoc} */
+	@Override
 	public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountCs(br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
-	 */
+	/** {@inheritDoc} */
+	@Override
 	public IMatrix mountCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#mountDualInternalVariableVector(br.ufmg.dees.insane.util.IVector, br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material, java.util.HashMap)
-	 */
+	/** {@inheritDoc} */
+	@Override
 	public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am,
 			Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> pr) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#check(br.ufmg.dees.insane.analysisModel.AnalysisModel)
-	 */
+	/** {@inheritDoc} */
+	@Override
 	public void check(AnalysisModel am) throws AnalysisModelNotValid {
 		// TODO Auto-generated method stub
 
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#check(br.ufmg.dees.insane.materialMedia.material.Material)
-	 */
+	/** {@inheritDoc} */
+	@Override
 	public void check(Material mat) throws MaterialNotValid {
 		// TODO Auto-generated method stub
 
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#getLabel()
-	 */
+	/** {@inheritDoc} */
+	@Override
 	public String getLabel() {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#update(java.util.HashMap, java.util.HashMap)
-	 */
+	/** {@inheritDoc} */
+	@Override
 	public void update(HashMap<Object, Object> previous, HashMap<Object, Object> vm) {
 		// TODO Auto-generated method stub
 
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#init(java.util.HashMap, java.util.HashMap, br.ufmg.dees.insane.analysisModel.AnalysisModel, br.ufmg.dees.insane.materialMedia.material.Material)
-	 */
-	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am,
-			Material mat) {
+	/** {@inheritDoc} */
+	@Override
+	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
 		// TODO Auto-generated method stub
 
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#getNumberOfVariables()
-	 */
+	/** {@inheritDoc} */
+	@Override
 	public int getNumberOfVariables() {
 		// TODO Auto-generated method stub
 		return 0;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel#getNumberOfPreviousVariables()
-	 */
+	/** {@inheritDoc} */
+	@Override
 	public int getNumberOfPreviousVariables() {
 		// TODO Auto-generated method stub
 		return 0;
 	}
-
-//	/**
-//	 * @return Returns the crackLimit.
-//	 */
-//	public double getCrackLimit() {
-//		return crackLimit;
-//	}
-//
-//	/**
-//	 * @param crackLimit The crackLimit to set.
-//	 */
-//	public void setCrackLimit(double crackLimit) {
-//		this.crackLimit = crackLimit;
-//	}
 
 }

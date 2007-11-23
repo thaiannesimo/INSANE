@@ -445,11 +445,7 @@ public abstract class Element implements java.io.Serializable {
 		while (nds.hasNext()) {
 			Node node = nds.next();
 			for (int i = 0; i < this.getAnalysisModel().getDominion(); i++) {
-				double disp = 0;
-				if (node.nodeValuesContainsKey(Node.STATE_VARIABLE)) {
-					disp = node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i);
-				}
-				cN.setElement((position), i, node.getCoords()[i] + disp);
+				cN.setElement((position), i, node.getCoords()[i] + node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i));
 			}
 			position++;
 		}
@@ -467,11 +463,7 @@ public abstract class Element implements java.io.Serializable {
 		while (nodes.hasNext()) {
 			ElementNode node = nodes.next();
 			for (int i = 0; i < 3; i++) {
-				double disp = 0;
-				if (node.nodeValuesContainsKey(Node.STATE_VARIABLE)) {
-					disp = node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i);
-				}
-				elmNodeCoords.setElement(i + j, node.getCoords()[i] + disp);
+				elmNodeCoords.setElement(i + j, node.getCoords()[i] + node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i));
 			}
 			j = j + 3;
 		}

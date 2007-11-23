@@ -552,10 +552,10 @@ public class MicroplaneConstModel implements ConstitutiveModel , Serializable {
 
 	/** 
 	 * Returns the volumetric damage loading function value.
-	 * @param var  
-	 * @param ev 
-	 * @param mat 
-	 * @param dv  
+	 * @param var var
+	 * @param ev ev
+	 * @param mat mat 
+	 * @param dv dv
 	 * @return The volumetric damage loading function value.
 	 */
 	public double volLoadFunction(double var, double ev, Material mat, double dv) {
@@ -565,10 +565,10 @@ public class MicroplaneConstModel implements ConstitutiveModel , Serializable {
 
 	/** 
 	 * Returns the deviatoric damage loading function value. 
-	 * * @param var 
-	 * @param ed
-	 * @param mat
-	 * @param dd 
+	 * @param var var
+	 * @param ed ed
+	 * @param mat mat
+	 * @param dd dd
 	 * @return The deviatoric damage loading function value.
 	 */
 	public double devLoadFunction(double var, double ed, Material mat, double dd) {
@@ -578,13 +578,13 @@ public class MicroplaneConstModel implements ConstitutiveModel , Serializable {
 
 	/** 
 	 * Returns the shear damage loading function value. 
-	 * @param var 
-	 * @param mat
-	 * @param dt 
-	 * @param ev 
+	 * @param var var
+	 * @param mat mat
+	 * @param dt dt
+	 * @param ev ev
 	 * @return The shear damage loading function value.
 	 */
-	public double shearLoadFunction(double var, Material mat, double dt, double ev){
+	public double shearLoadFunction(double var, Material mat, double dt, double ev) {
 		double fs = ((MicroplaneDamageMaterial) mat).tanDamage(var, ev) - dt;
 		return fs;
 	}

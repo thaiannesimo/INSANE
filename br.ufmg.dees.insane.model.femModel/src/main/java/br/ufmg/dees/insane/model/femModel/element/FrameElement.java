@@ -42,6 +42,7 @@ import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.INaturalCoords;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.IVector;
+import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /**
  * A class representing a frame element.
@@ -518,4 +519,78 @@ public class FrameElement extends Element {
 		return pRes;
 	}
 
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getCartesianNodalCoordsMatrix() {
+		IMatrix cN = new IMatrix(this.getIncidence().size(), 3);
+		ListIterator<ElementNode> nds = this.getIncidence().listIterator();
+		int position = 0;
+		while (nds.hasNext()) {
+			Node node = nds.next();
+			for (int i = 0; i < 3; i++) {
+				cN.setElement((position), i, node.getCoords()[i]);
+			}
+			position++;
+		}
+		return (cN);
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getUpdatedCartesianNodalCoordsMatrix() {
+		IMatrix cN = new IMatrix(this.getIncidence().size(), 3);
+		ListIterator<ElementNode> nds = this.getIncidence().listIterator();
+		int position = 0;
+		
+		StringPointValues dof = this.getAnalysisModel().getDOFLabels(1).get(0);
+		int indexDx = -1;
+		int indexDy = -1;
+		int indexDz = -1;
+		for (int i = 0; i < dof.getSize(); i++) {
+			if (dof.getStringPointValue(i).equals("dx")) {
+				indexDx = i;
+			} else if (dof.getStringPointValue(i).equals("dy")) {
+				indexDy = i;
+			} else if (dof.getStringPointValue(i).equals("dz")) {
+				indexDz = i;
+			} 
+		}
+		while (nds.hasNext()) {
+			Node node = nds.next();
+			double dx = 0;
+			double dy = 0;
+			double dz = 0;
+			if (indexDx >= 0) {
+				dx = node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(indexDx);
+			}
+			if (indexDy >= 0) {
+				dy = node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(indexDy);
+			}
+			if (indexDz >= 0) {
+				dz = node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(indexDz);
+			}
+			cN.setElement((position), 0, node.getCoords()[0] + dx);
+			cN.setElement((position), 1, node.getCoords()[1] + dy);
+			cN.setElement((position), 2, node.getCoords()[2] + dz);
+			position++;
+		}
+		return (cN);
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IVector getUpdatedCartesianNodalCoordsVector() {
+		IVector elmNodeCoords = new IVector(3 * this.getIncidence().size());
+		ListIterator<ElementNode> nodes = this.getIncidence().listIterator();
+		int j = 0;
+		while (nodes.hasNext()) {
+			ElementNode node = nodes.next();
+			for (int i = 0; i < 3; i++) {
+				elmNodeCoords.setElement(i + j, node.getCoords()[i] + node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i));
+			}
+			j = j + 3;
+		}
+		return (elmNodeCoords);
+	}
+	
 }
