@@ -123,7 +123,7 @@ public class PostpController extends Controller {
     }
 
     @Override
-    public void init() {
+    public synchronized void init() {
 	this.clearComposers();
 
 	restraintsComposer = new RestraintsComposer(this.view,this.vertices);
@@ -188,7 +188,7 @@ public class PostpController extends Controller {
       * 
       * @param newView a new
       */
-     public void setView(PostpView newView){
+     public synchronized void setView(PostpView newView){
 	 this.view = newView;
 	 scaleColorsVisualizable = ((PostpViewState)((PostpView)this.view).getViewState()).getScaleColorsViewState();
      }

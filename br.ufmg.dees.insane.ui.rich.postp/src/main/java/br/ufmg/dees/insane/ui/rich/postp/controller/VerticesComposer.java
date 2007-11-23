@@ -75,9 +75,9 @@ public class VerticesComposer implements Composable{
 	if(vertexVisualizable.isOn()){
 	    composeVerticesDraw();
 	}
-//	if(this.meshVisualizable.isMeshStateOnOff() && vertexVisualizable.isStateOn() && meshVisualizable.isMeshStateOnOff()){
-//	    composeVerticesStateDraw();
-//	}
+	if(this.meshVisualizable.isMeshStateOnOff() && vertexVisualizable.isStateOn() && meshVisualizable.isMeshStateOnOff()){
+	    composeVerticesStateDraw();
+	}
     }
 
     private synchronized void composeVerticesDraw(){
@@ -145,9 +145,9 @@ public class VerticesComposer implements Composable{
 	if(this.vertexVisualizable.isOn() && !this.view.getViewState().isInAction()){
 	    verticesDraw(g);
 	}
-//	if(this.vertexVisualizable.isStateOn() && meshVisualizable.isMeshStateOnOff() && !this.view.getViewState().isInAction()){
-//	    verticesStateDraw(g);
-//	}
+	if(this.vertexVisualizable.isStateOn() && meshVisualizable.isMeshStateOnOff() && !this.view.getViewState().isInAction()){
+	    verticesStateDraw(g);
+	}
     }
 
     private synchronized void verticesDraw(Graphics2D g){

@@ -72,7 +72,7 @@ public class FacesComposer implements Composable{
 	this.meshVisualizable = ((PostpViewState)view.getViewState()).getMeshVisualizable();
     }
 
-    public void compose(){
+    public synchronized void compose(){
 	if(meshVisualizable.isMeshOnOff()){
 	    facesCompose();
 	}
@@ -81,7 +81,7 @@ public class FacesComposer implements Composable{
 	}
     }
 
-    private void facesCompose(){
+    private synchronized void facesCompose(){
 	facesDraw = new ArrayList<Draw>();
 	LinkedList<Face> faces = this.modelFemMesh.getFacesList();
 	for(int k = 0;k < faces.size();k++){
@@ -97,7 +97,7 @@ public class FacesComposer implements Composable{
 
     }
 
-    private void facesOnMeshStateCompose(){
+    private synchronized void facesOnMeshStateCompose(){
 	String keyX = meshVisualizable.getXKey();
 	String keyY = meshVisualizable.getYKey();
 	String keyZ = meshVisualizable.getZKey();
@@ -136,7 +136,7 @@ public class FacesComposer implements Composable{
 	return false;
     }
 
-    public void draw(Graphics2D g){
+    public synchronized void draw(Graphics2D g){
 	if(meshVisualizable.isMeshOnOff()){
 	    facesDraw(g);
 	}
@@ -145,7 +145,7 @@ public class FacesComposer implements Composable{
 	}
     }
 
-    private void facesDraw(Graphics2D g){
+    private synchronized void facesDraw(Graphics2D g){
 	Draw draw;
 	// Drawing the faces
 	ArrayList<Face> selectedFaces = new ArrayList<Face>();
@@ -215,13 +215,10 @@ public class FacesComposer implements Composable{
 	}
     }
 
-    private void facesStateDraw(Graphics2D g){
+    private synchronized void facesStateDraw(Graphics2D g){
 	Draw draw;
 	LinkedList<Face> faces = this.modelFemMesh.getFacesList();
 	// Drawing the faces state
-	
-	System.out.println("Passou face State");
-	
 	if(meshVisualizable.isMeshStateOnOff()){
 	    for(int k = 0;k < this.faceOnMeshStateDraw.size();k++){
 		FaceDraw face = ((FaceDraw)this.faceOnMeshStateDraw.get(k));

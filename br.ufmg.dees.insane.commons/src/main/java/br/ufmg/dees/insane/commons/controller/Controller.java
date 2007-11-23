@@ -143,7 +143,7 @@ public abstract class Controller {
 	/**
 	 * Creates all drawings necessary to display the model.
 	 */
-	public void compose() {
+	public synchronized void compose() {
 		Iterator<Composable> it = composers.iterator();
 		while (it.hasNext()) {
 			Composable composable = it.next();
@@ -157,7 +157,7 @@ public abstract class Controller {
 	 * Draw the composed model - The draws list.
 	 * @param g The Java Graphics2D 
 	 */
-	public void draw(Graphics2D g) {
+	public synchronized void draw(Graphics2D g) {
 		Iterator<Composable> it = composers.iterator();
 		while (it.hasNext()) {
 			Composable composable = it.next();

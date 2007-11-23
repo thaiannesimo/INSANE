@@ -69,7 +69,7 @@ public class EdgesComposer implements Composable{
 	this.meshVisualizable = ((PostpViewState)view.getViewState()).getMeshVisualizable();
     }
 
-    public void compose(){
+    public synchronized void compose(){
 	if(meshVisualizable.isMeshOnOff()){
 	    edgesCompose();
 	}
@@ -79,7 +79,7 @@ public class EdgesComposer implements Composable{
 
     }
 
-    private void edgesCompose(){
+    private synchronized void edgesCompose(){
 	edgesDraw = new ArrayList<Draw>();
 	for(int i=0;i<this.edges.size();i++){
 	    Edge edge = this.edges.get(i);
@@ -88,7 +88,7 @@ public class EdgesComposer implements Composable{
 	}
     }
 
-    private void edgesOnMeshStateCompose(){
+    private synchronized void edgesOnMeshStateCompose(){
 	String keyX = meshVisualizable.getXKey();
 	String keyY = meshVisualizable.getYKey();
 	String keyZ = meshVisualizable.getZKey();
@@ -138,7 +138,7 @@ public class EdgesComposer implements Composable{
 	return false;
     }
 
-    public void draw(Graphics2D g){
+    public synchronized void draw(Graphics2D g){
 	if(this.edgeVisualizable.isOn()){
 	    Draw draw;
 	    g.setColor(Color.GREEN);
