@@ -38,25 +38,25 @@ import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
 import br.ufmg.dees.insane.util.geometricProperties.IGeometricPoint;
 
 /**
- * Class representing Degeneration
+ * Class representing Degeneration.
  * @author Roque Pitangueira, Marcos Fonseca
  * @since Aug 2, 2005
  */
-public class Degeneration implements Serializable{
+public abstract class Degeneration implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
 	/** The label of this Degeneration. */
-	protected String label;
+	private String label;
 
 	/** The original label of this Degeneration. */
-	protected String originalLabel;
+	private String originalLabel;
 
 	/** The point which represents this Degeneration. */
-	protected Representation representation;
+	private Representation representation;
 
 	/** The list of material points of this Degeneration.*/
-	protected ArrayList<MaterialPoint> materialPoints = new ArrayList<MaterialPoint>();
+	private ArrayList<MaterialPoint> materialPoints = new ArrayList<MaterialPoint>();
 
 	/** 
 	 * Returns the label of this Degeneration.
@@ -71,7 +71,7 @@ public class Degeneration implements Serializable{
 	 * @param a The label of this Degeneration.
 	 */
 	public void setLabel(String a) {
-		this.label=a;
+		this.label = a;
 	}
 
 	/** 
@@ -87,7 +87,7 @@ public class Degeneration implements Serializable{
 	 * @param a The OriginalLabel of this Degeneration.
 	 */
 	public void setOriginalLabel(String a) {
-		this.originalLabel=a;
+		this.originalLabel = a;
 	}
 
 	/** 
@@ -110,7 +110,7 @@ public class Degeneration implements Serializable{
 	 * Adds a material point to the list of this Degeneration.
 	 * @param mp The material point to be added to the list of this Degeneration.
 	 */
-	public void add(MaterialPoint mp){
+	public void add(MaterialPoint mp) {
 		this.materialPoints.add(mp);
 	}
 
@@ -118,7 +118,7 @@ public class Degeneration implements Serializable{
 	 * Removes a material point from the list of this Degeneration.
 	 * @param i The index of the material point to be removed from the list of this Degeneration.
 	 */
-	public void remove(int i){
+	public void remove(int i) {
 		this.materialPoints.remove(i);
 	}
 
@@ -126,12 +126,12 @@ public class Degeneration implements Serializable{
 	 * Returns the number of materialpoints of this Degeneration.
 	 * @return The number of materialpoints of this Degeneration.
 	 */
-	public int getNumberOfPoints(){
+	public int getNumberOfPoints() {
 		return this.materialPoints.size();
 	}
 
 	/** 
-	 * Returns the materialPoints list
+	 * Returns the materialPoints list.
 	 * @return Returns the materialPoints list.
 	 */
 	public ArrayList<MaterialPoint> getMaterialPoints() {
@@ -159,11 +159,15 @@ public class Degeneration implements Serializable{
 	 * @param i The index of the material point.
 	 * @return A materialpoint of this Degeneration.
 	 */
-	public MaterialPoint getMaterialPoint(int i){
+	public MaterialPoint getMaterialPoint(int i) {
 		return this.materialPoints.get(i);
 	}
 
-	public Material getMaterial(){
+	/**
+	 * Returns the material of first material point.
+	 * @return the material of first material point
+	 */
+	public Material getMaterial() {
 		return this.getMaterialPoint(0).getMaterial();
 	}
 
@@ -184,81 +188,69 @@ public class Degeneration implements Serializable{
 	/** 
 	 * Mounts the constitutive matrix.
 	 * @return The constitutive matrix.
-	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
-	 * by web Service - substitution of system.exit)
+	 * @throws Exception An Exception can be thrown
 	 */
-	public IMatrix mountC() throws Exception {
-		return null;
-	}
+	public abstract IMatrix mountC() throws Exception;
 
 	/** 
 	 * Mounts the tangent constitutive matrix.
 	 * @return The tangent constitutive matrix.
-	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
-	 * by web Service - substitution of system.exit)
+	 * @throws Exception An Exception can be thrown
 	 */
-	public IMatrix mountCt() throws Exception {
-		return null;
-	}
+	public abstract IMatrix mountCt() throws Exception;
 
 	/** 
 	 * Mounts the secant constitutive matrix.
 	 * @return The secant constitutive matrix.
-	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
-	 * by web Service - substitution of system.exit)
+	 * @throws Exception An Exception can be thrown
 	 */
-	public IMatrix mountCs () throws Exception {
-		return null;
-	}
+	public abstract IMatrix mountCs() throws Exception;
 
 	/** 
 	 * Mounts the DualInternalVariable Vector.
 	 * @param v the InternalVariable of this Degeneration.
 	 * @return The DualInternalVariable Vector of this Degeneration.
-	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
-	 * by web Service - substitution of system.exit)
+	 * @throws Exception An Exception can be thrown
 	 */
-	public IVector mountDualInternalVariableVector(IVector v) throws Exception {
-		return null;
-	}
+	public abstract IVector mountDualInternalVariableVector(IVector v) throws Exception;
 
 	/** 
 	 * Modifies matrix of the Internal Variable Operator according to the material properties.
-	 * @param B The matrix representing the transformation between internal variable and state variable (B).
+	 * @param b The matrix representing the transformation between internal variable and state variable (B).
 	 * @return The matrix B modified.
 	 */
-	public IMatrix internalVariableOperatorModifier(IMatrix B){
-		return B;
+	public IMatrix internalVariableOperatorModifier(IMatrix b) {
+		return b;
 	}
 	
 	/** 
 	 * Modifies matrix of the Non-Linear Internal Variable Operator according to the material properties.
-	 * @param B The matrix representing the transformation between internal variable and state variable (B).
+	 * @param b The matrix representing the transformation between internal variable and state variable (B).
 	 * @return The matrix B modified.
 	 */
-	public IMatrix nonLinearInternalVariableOperatorModifier(IMatrix B){
-		return B;
+	public IMatrix nonLinearInternalVariableOperatorModifier(IMatrix b) {
+		return b;
 	}
 
 	/** 
 	 * Returns the Internal Variables in a provided material point.
-	 * @param mp The material point.
+	 * @param mplabel The material point.
 	 * @param dgintvar The degeneration internal variables vector.
 	 * @return sigma The IVector containing the InternalVariables in a provided material point.
 	 */
 	public IVector getMPInternalVariables(String mplabel, IVector dgintvar) {
-		MaterialPoint mp=this.getMaterialPoint(mplabel);
-		IMatrix pointCoords = new IMatrix(3,1);
-		pointCoords.setElement(0,0,mp.getPoint().x);
-		pointCoords.setElement(1,0,mp.getPoint().y);
-		pointCoords.setElement(2,0,mp.getPoint().z);
-		IMatrix aux2=mp.getContinuousPointModel().getInternalVariableOperator(null,null,null,pointCoords);
+		MaterialPoint mp = this.getMaterialPoint(mplabel);
+		IMatrix pointCoords = new IMatrix(3, 1);
+		pointCoords.setElement(0, 0, mp.getPoint().x);
+		pointCoords.setElement(1, 0, mp.getPoint().y);
+		pointCoords.setElement(2, 0, mp.getPoint().z);
+		IMatrix aux2 = mp.getContinuousPointModel().getInternalVariableOperator(null, null, null, pointCoords);
 		return aux2.mul(dgintvar);
 	}
 
 	/** 
 	 * Returns the Dual Internal Variables in a provided material point.
-	 * @param mp The material point.
+	 * @param mplabel The material point.
 	 * @param mpintvar The material point internal variables vector.
 	 * @return sigma The IVector containing the DualInternalVariables in a provided material point.
 	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
@@ -271,7 +263,7 @@ public class Degeneration implements Serializable{
 	/** 
 	 * Updates this degeneration.
 	 */
-	public void update(){
+	public void update() {
 	}
 
 	/**
@@ -287,9 +279,16 @@ public class Degeneration implements Serializable{
 	 * Returns the GeometricProperties of this Degeneration.
 	 * @return Returns the GeometricProperties of this Degeneration.
 	 */
-	public GeometricProperties getGeometricProperties () {
+	public GeometricProperties getGeometricProperties() {
 		GeometricProperties gp = new DomainDiscretizedGeometricProperties(this.getGeometricPoints());
 		return gp;
+	}
+
+	/**
+	 * @param materialPoints the materialPoints to set
+	 */
+	public void setMaterialPoints(ArrayList<MaterialPoint> materialPoints) {
+		this.materialPoints = materialPoints;
 	}
 	
 }

@@ -7,7 +7,7 @@
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -36,42 +36,42 @@ public interface MicroplaneMaterial extends Material {
 	/* The keys for the Map. */
 	
 	/** Parameter of the volumetric and deviatoric laws in tension, that depends of the used material.*/
-	public static final String a1 = "a1";
+	public static final String A1 = "a1";
 
 	/** Parameter of the volumetric and deviatoric laws in tension, that depends of the used material.*/
-	public static final String p1 = "p1";
+	public static final String P1 = "p1";
 
 	/** Parameter of the volumetric law in compression, that depends of the used material.*/
-	public static final String a = "a";
+	public static final String A = "a";
 
 	/** Parameter of the volumetric law in compression, that depends of the used material.*/
-	public static final String b = "b";
+	public static final String B = "b";
 
 	/** Parameter of the volumetric law in compression, that depends of the used material.*/
-	public static final String p = "p";
+	public static final String P = "p";
 
 	/** Parameter of the volumetric law in compression, that depends of the used material.*/
-	public static final String q = "q";
+	public static final String Q = "q";
 
 	/** Parameter of the deviatoric law in compression, that depends of the used material.*/
-	public static final String a2 = "a2";
+	public static final String A2 = "a2";
 
 	/** Parameter of the deviatoric law in compression, that depends of the used material.*/
-	public static final String p2 = "p2";
+	public static final String P2 = "p2";
 
 	/** Parameter of the tangential law in tension and compression, that depends of the used material.*/
-	public static final String a3 = "a3";
+	public static final String A3 = "a3";
 
 	/** Parameter of the tangential law in tension and compression, that depends of the used material.*/
-	public static final String p3 = "p3";
+	public static final String P3 = "p3";
 	
 	/** Parameter used to define the deviatoric and tangential initial elasticity modulus, that depends of the used material.*/
-	public static final String etaO = "etaO";
+	public static final String ETAO = "etaO";
 	
 	/** Parameter of the tangential law, that depends of the used material.*/
-	public static final String a30 = "a30";
+	public static final String A30 = "a30";
 	
 	/** Parameter of the tangential law, that depends of the used material.*/
-	public static final String ka = "ka";
+	public static final String KA = "ka";
 	
 }

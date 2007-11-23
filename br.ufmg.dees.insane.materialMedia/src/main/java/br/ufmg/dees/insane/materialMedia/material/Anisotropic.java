@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -44,98 +44,86 @@ public class Anisotropic implements Material, Serializable {
 	private String label = "Anisotropic";
 
 	/** The values of this Material. */
-	protected HashMap<String, Double> materialValues;
+	private HashMap<String, Double> materialValues;
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt()
-	 */
+	/** {@inheritDoc} */
+	@Override
 	public IMatrix getPt() {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt(br.ufmg.dees.insane.util.IMatrix)
-	 */
+	/** {@inheritDoc} */
+	@Override
 	public IMatrix getPt(IMatrix e) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs()
-	 */
+	/** {@inheritDoc} */
+	@Override
 	public IMatrix getPs() {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs(br.ufmg.dees.insane.util.IMatrix)
-	 */
+	/** {@inheritDoc} */
+	@Override
 	public IMatrix getPs(IMatrix e) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getUnload()
-	 */
+	/** {@inheritDoc} */
+	@Override
 	public IMatrix getUnload() {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getUnload(br.ufmg.dees.insane.util.IMatrix)
-	 */
+	/** {@inheritDoc} */
+	@Override
 	public IMatrix getUnload(IMatrix e) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getLabel()
-	 */
+	/** {@inheritDoc} */
+	@Override
 	public String getLabel() {
 		// TODO Auto-generated method stub
 		return label;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#setLabel(java.lang.String)
-	 */
+	/** {@inheritDoc} */
+	@Override
 	public void setLabel(String m) {
 		this.label = m;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getMaterialValues(java.lang.String)
-	 */
+	/** {@inheritDoc} */
+	@Override
 	public Double getMaterialValues(String key) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#materialValuesContainsKey(java.lang.String)
-	 */
+	/** {@inheritDoc} */
+	@Override
 	public boolean materialValuesContainsKey(String key) {
 		// TODO Auto-generated method stub
 		return false;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#setMaterialValues(java.lang.String, double)
-	 */
+	/** {@inheritDoc} */
+	@Override
 	public void setMaterialValues(String key, double d) {
 		// TODO Auto-generated method stub
 
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getMaterialValues()
-	 */
+	/** {@inheritDoc} */
+	@Override
 	public HashMap<String, Double> getMaterialValues() {
 		return this.materialValues;
 	}

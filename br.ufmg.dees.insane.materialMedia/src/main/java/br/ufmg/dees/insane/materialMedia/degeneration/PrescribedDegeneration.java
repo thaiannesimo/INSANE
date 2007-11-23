@@ -40,7 +40,7 @@ import br.ufmg.dees.insane.util.geometricProperties.PrescribedGeometricPropertie
  * @since 20/09/2006, last modified October 2007
  */
 
-public class PrescribedDegeneration extends Degeneration implements java.io.Serializable{
+public class PrescribedDegeneration extends Degeneration implements java.io.Serializable {
 
 	private static final long serialVersionUID = 1L;
 
@@ -198,6 +198,7 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
 		formFactorZ = a;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public Material getMaterial() {
 		return (material);
@@ -221,54 +222,61 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
 
 	/** 
 	 * Sets the thickness of the Degeneration.
-	 * @param thickness
+	 * @param thickness thickness
 	 */
 	public void setThickness(double thickness) {
 		this.thickness = thickness;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IVector mountDualInternalVariableVector(IVector v) throws Exception {
 		Representation repr = this.getRepresentation();
 		AnalysisModel am = repr.getAnalysisModel();
-		IVector aux = repr.getCm().mountDualInternalVariableVector(v, am,this.getMaterial(), repr.getConstitutiveVariables(), repr.getPreviousVariables());
+		IVector aux = repr.getCm().mountDualInternalVariableVector(v, am, this.getMaterial(), repr.getConstitutiveVariables(), repr.getPreviousVariables());
 		aux = am.modifyDualInternalVariableVector(aux, this.getGeometricProperties());
 		return aux;
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public IMatrix mountC() throws Exception{
+	public IMatrix mountC() throws Exception {
 		Representation repr = this.getRepresentation();
 		AnalysisModel am = repr.getAnalysisModel();
-		return am.modifyDualInternalVariableOperator(repr.getCm().mountC(am, this.getMaterial(), repr.getConstitutiveVariables()),this.getGeometricProperties());
+		return am.modifyDualInternalVariableOperator(repr.getCm().mountC(am, this.getMaterial(), repr.getConstitutiveVariables()), this.getGeometricProperties());
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public IMatrix mountCs() throws Exception{
+	public IMatrix mountCs() throws Exception {
 		Representation repr = this.getRepresentation();
 		AnalysisModel am = repr.getAnalysisModel();
-		return am.modifyDualInternalVariableOperator(repr.getCm().mountCs(am, this.getMaterial(), repr.getConstitutiveVariables()),this.getGeometricProperties());
+		return am.modifyDualInternalVariableOperator(repr.getCm().mountCs(am, this.getMaterial(), repr.getConstitutiveVariables()), this.getGeometricProperties());
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public IMatrix mountCt() throws Exception{
+	public IMatrix mountCt() throws Exception {
 		Representation repr = this.getRepresentation();
 		AnalysisModel am = repr.getAnalysisModel();
-		return am.modifyDualInternalVariableOperator(repr.getCm().mountCt(am, this.getMaterial(), repr.getConstitutiveVariables()),this.getGeometricProperties());
+		return am.modifyDualInternalVariableOperator(repr.getCm().mountCt(am, this.getMaterial(), repr.getConstitutiveVariables()), this.getGeometricProperties());
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public IMatrix internalVariableOperatorModifier(IMatrix B) {
-		return this.getRepresentation().getAnalysisModel().modifyInternalVariableOperator(B,this.getMaterial().getPt());
+	public IMatrix internalVariableOperatorModifier(IMatrix b) {
+		return this.getRepresentation().getAnalysisModel().modifyInternalVariableOperator(b, this.getMaterial().getPt());
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public IMatrix nonLinearInternalVariableOperatorModifier(IMatrix B) {
-		return this.getRepresentation().getAnalysisModel().modifyNonLinearInternalVariableOperator(B,this.getMaterial().getPt());
+	public IMatrix nonLinearInternalVariableOperatorModifier(IMatrix b) {
+		return this.getRepresentation().getAnalysisModel().modifyNonLinearInternalVariableOperator(b, this.getMaterial().getPt());
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public GeometricProperties getGeometricProperties () {
+	public GeometricProperties getGeometricProperties() {
 		ArrayList<Double> properties = new ArrayList<Double>();
 		properties.add(this.getArea());
 		properties.add(this.getIx());
@@ -281,13 +289,14 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
 		return gp;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public Object clone() throws CloneNotSupportedException {
 		PrescribedDegeneration pdg = new PrescribedDegeneration();
-		pdg.label = this.label;
-		pdg.originalLabel = this.originalLabel;
-		pdg.representation = this.representation;
-		pdg.materialPoints = this.materialPoints;
+		pdg.setLabel(this.getLabel());
+		pdg.setOriginalLabel(this.getOriginalLabel());
+		pdg.setRepresentation(this.getRepresentation());
+		pdg.setMaterialPoints(this.getMaterialPoints());
 		pdg.area = this.area;
 		pdg.formFactorY = this.formFactorY;
 		pdg.formFactorZ = this.formFactorZ;
@@ -295,12 +304,12 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
 		pdg.ix = this.ix;
 		pdg.iy = this.iy;
 		pdg.iz = this.iz;
-		pdg.label = this.label;
 		pdg.material = this.material;
 		pdg.thickness = this.thickness;
 		return pdg;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public void init() {
 		Representation repr = this.getRepresentation();
@@ -308,8 +317,9 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
 		repr.getCm().init(repr.getPreviousVariables(), repr.getConstitutiveVariables(), repr.getAnalysisModel(), this.getMaterial());
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public void update(){
+	public void update() {
 		Representation repr = this.getRepresentation();
 		repr.update();
 	}

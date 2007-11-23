@@ -7,7 +7,7 @@
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -30,15 +30,20 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.util.IMatrix;
 
+/**
+ * 
+ * @author Jamile Fuina, Roque Pitangueira
+ *
+ */
 public abstract class MicroplaneDamageMaterial implements MicroplaneMaterial, Serializable { 
 	
 	private static final long serialVersionUID = 1L;
 	
 	/** The label of this Material.*/
-	protected String label;
+	private String label;
 
 	/** The values of this Material. */
-	protected HashMap<String, Double> materialValues;
+	private final HashMap<String, Double> materialValues;
 	
 	/**
 	 * Constructs a material used in the microplane constitutive model and sets its type to "MicroplaneDamageMaterial".
@@ -48,96 +53,88 @@ public abstract class MicroplaneDamageMaterial implements MicroplaneMaterial, Se
 		this.materialValues = new HashMap<String, Double>(13);
 	}
 	
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getMaterialValues(java.lang.String)
-	 */
+	/** {@inheritDoc} */
+	@Override
 	public Double getMaterialValues(String key) {
 		return materialValues.get(key);
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#materialValuesContainsKey(java.lang.String)
-	 */
+	/** {@inheritDoc} */
+	@Override
 	public boolean materialValuesContainsKey(String key) {
 		return materialValues.containsKey(key);
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#setMaterialValues(java.lang.String, double)
-	 */
+	/** {@inheritDoc} */
+	@Override
 	public void setMaterialValues(String key, double d) {
 		Double od = new Double(d);
 		materialValues.put(key, od);
 	}
 	
-	/** Returns the shear modulus of this Material.
+	/**
+	 * Returns the shear modulus of this Material.
+	 * @param e e
+	 * @param nu nu
 	 * @return The shear modulus.
 	 */
-	public double getShearModulus(double E,double nu){
-		double shearModulus = E / (2.0 *(1.0 + nu));
+	public double getShearModulus(double e, double nu) {
+		double shearModulus = e / (2.0 * (1.0 + nu));
 		return shearModulus;
 	}
-	
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt(br.ufmg.dees.insane.util.IMatrix)
-	 */
+
+	/** {@inheritDoc} */
+	@Override
 	public IMatrix getPt(IMatrix e) {
 		return this.getPt();        
 	}
-	
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs(br.ufmg.dees.insane.util.IMatrix)
-	 */
+
+	/** {@inheritDoc} */
+	@Override
 	public IMatrix getPs(IMatrix m) {
-		IMatrix Ps = new IMatrix(3,2);
-		Ps.setElement(0,0, this.volDamage(m.getElement(0,1), m.getElement(0,0)));
-		Ps.setElement(1,0, this.devDamage(m.getElement(1,1), m.getElement(1,0)));
-		Ps.setElement(2,0, this.tanDamage(m.getElement(2,3),m.getElement(0,0)));
-		Ps.setElement(0,1, this.getEvo());
-		Ps.setElement(1,1, this.getEdo());
-		Ps.setElement(2,1, this.getEto().getElement(0,0));
-		return Ps;
-	}
-	
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getUnload()
-	 */
-	public IMatrix getUnload() {
-		IMatrix Unload = new IMatrix(6,6);
-		Unload.setElement(0,0,this.getMaterialValues(Material.ELASTICITY).doubleValue());
-		Unload.setElement(1,1,this.getMaterialValues(Material.ELASTICITY).doubleValue());
-		Unload.setElement(2,2,this.getMaterialValues(Material.ELASTICITY).doubleValue());
-		Unload.setElement(3,3,this.getShearModulus(this.getMaterialValues(Material.ELASTICITY).doubleValue(),this.getMaterialValues(Material.POISSON).doubleValue()));
-		Unload.setElement(4,4,this.getShearModulus(this.getMaterialValues(Material.ELASTICITY).doubleValue(),this.getMaterialValues(Material.POISSON).doubleValue()));
-		Unload.setElement(5,5,this.getShearModulus(this.getMaterialValues(Material.ELASTICITY).doubleValue(),this.getMaterialValues(Material.POISSON).doubleValue()));        
-		return Unload;
+		IMatrix ps = new IMatrix(3, 2);
+		ps.setElement(0, 0, this.volDamage(m.getElement(0, 1), m.getElement(0, 0)));
+		ps.setElement(1, 0, this.devDamage(m.getElement(1, 1), m.getElement(1, 0)));
+		ps.setElement(2, 0, this.tanDamage(m.getElement(2, 3), m.getElement(0, 0)));
+		ps.setElement(0, 1, this.getEvo());
+		ps.setElement(1, 1, this.getEdo());
+		ps.setElement(2, 1, this.getEto().getElement(0, 0));
+		return ps;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getUnload(br.ufmg.dees.insane.util.IMatrix)
-	 */
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getUnload() {
+		IMatrix unload = new IMatrix(6, 6);
+		unload.setElement(0, 0, this.getMaterialValues(Material.ELASTICITY).doubleValue());
+		unload.setElement(1, 1, this.getMaterialValues(Material.ELASTICITY).doubleValue());
+		unload.setElement(2, 2, this.getMaterialValues(Material.ELASTICITY).doubleValue());
+		unload.setElement(3, 3, this.getShearModulus(this.getMaterialValues(Material.ELASTICITY).doubleValue(), this.getMaterialValues(Material.POISSON).doubleValue()));
+		unload.setElement(4, 4, this.getShearModulus(this.getMaterialValues(Material.ELASTICITY).doubleValue(), this.getMaterialValues(Material.POISSON).doubleValue()));
+		unload.setElement(5, 5, this.getShearModulus(this.getMaterialValues(Material.ELASTICITY).doubleValue(), this.getMaterialValues(Material.POISSON).doubleValue()));
+		return unload;
+	}
+
+	/** {@inheritDoc} */
+	@Override
 	public IMatrix getUnload(IMatrix e) {
 		return this.getUnload();
 	}
-	
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getLabel()
-	 */
+
+	/** {@inheritDoc} */
+	@Override
 	public String getLabel() {
 		return label;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#setLabel(java.lang.String)
-	 */
+	/** {@inheritDoc} */
+	@Override
 	public void setLabel(String m) {
 		this.label = m;
 	}
 
-
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getMaterialValues()
-	 */
+	/** {@inheritDoc} */
+	@Override
 	public HashMap<String, Double> getMaterialValues() {
 		return this.materialValues;
 	}
@@ -161,56 +158,77 @@ public abstract class MicroplaneDamageMaterial implements MicroplaneMaterial, Se
 	public abstract IMatrix getEto();
 
 	/** 
-	 * Returns the partial derivative of the volumetric damage loading function w.r.t. their history parameters. 
+	 * Returns the partial derivative of the volumetric damage loading function w.r.t. their history parameters.
+	 * @param var var
+	 * @param ev ev  
 	 * @return The partial derivative of the volumetric damage loading function w.r.t. their history parameters.
 	 */
-	public abstract double volDamageGrad(double var,double ev);
+	public abstract double volDamageGrad(double var, double ev);
 
 	/** 
-	 * Returns the partial derivative of the deviatoric damage loading function w.r.t. their history parameters. 
+	 * Returns the partial derivative of the deviatoric damage loading function w.r.t. their history parameters.
+	 * @param var var 
+	 * @param ed ed
 	 * @return The partial derivative of the deviatoric damage loading function w.r.t. their history parameters.
 	 */
-	public abstract double devDamageGrad(double var,double ed);
+	public abstract double devDamageGrad(double var, double ed);
 
 	/** 
-	 * Returns the partial derivative of the shear damage loading function w.r.t. their history parameters. 
+	 * Returns the partial derivative of the shear damage loading function w.r.t. their history parameters.
+	 * @param var var
+	 * @param ev ev 
 	 * @return The partial derivative of the shear damage loading function w.r.t. their history parameters.
 	 */
 	public abstract double shearDamageGrad(double var, double ev);
 	
 	/** 
-	 * Returns the volumetric damage. 
+	 * Returns the volumetric damage.
+	 * @param var var
+	 * @param ev ev
 	 * @return The volumetric damage.
 	 */
 	public abstract double volDamage(double var, double ev);
+	
 	/** 
-	 * Returns the deviatoric damage. 
+	 * Returns the deviatoric damage.
+	 * @param var var
+	 * @param ed ed 
 	 * @return The deviatoric damage.
 	 */
 	public abstract double devDamage(double var, double ed);
+	
 	/** 
-	 * Returns the shear damage. 
+	 * Returns the shear damage.
+	 * @param var var
+	 * @param ev ev 
 	 * @return The shear damage.
 	 */
 	public abstract double tanDamage(double var, double ev);
+	
 	/** 
-	 * Returns the volumetric strain energy. 
+	 * Returns the volumetric strain energy.
+	 * @param ev ev
+	 * @param cv cv
 	 * @return The volumetric strain energy.
 	 */
 	public abstract double volEnergy(double ev, HashMap<Object, Object> cv);
+	
 	/** 
-	 * Returns the deviatoric strain energy. 
+	 * Returns the deviatoric strain energy.
+	 * @param ed ed
+	 * @param mp mp 
 	 * @return The deviatoric strain energy.
 	 */
 	public abstract double devEnergy(double ed, HashMap<Object, Object> mp);
+	
 	/** 
-	 * Returns the shear strain energy. 
+	 * Returns the shear strain energy.
+	 * @param et1 et1
+	 * @param et2 et2
+	 * @param et3 et3
+	 * @param mp mp
 	 * @return The shear strain energy.
 	 */
-	public abstract double tanEnergy(double et1, double et2,double et3, HashMap<Object, Object> mp);
-
-
-
-
+	public abstract double tanEnergy(double et1, double et2, double et3, HashMap<Object, Object> mp);
 
 }

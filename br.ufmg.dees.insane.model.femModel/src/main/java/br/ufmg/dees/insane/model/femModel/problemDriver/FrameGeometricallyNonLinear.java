@@ -125,7 +125,7 @@ public class FrameGeometricallyNonLinear extends Frame {
 		
 		IMatrix u = elm.getCartesianNodalDisplacementsMatrix();
 		
-		IMatrix mat = anl.getLocalGeoNonLinearStiffnessMatrix(elm.getPropertiesArray(), u);
+		IMatrix mat = anl.getLocalGeoNonLinearStiffnessMatrix(elm.getUpdatedPropertiesArray(), u);
 
 		if (elm.hasLiberations()) {
 

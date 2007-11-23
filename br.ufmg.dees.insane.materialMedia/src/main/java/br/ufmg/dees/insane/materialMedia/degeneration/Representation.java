@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.util.INaturalCoords;
  * @author Marcos Fonseca
  * @since 04/05/2005
  */
-public class Representation implements Serializable{
+public class Representation implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
@@ -65,7 +65,7 @@ public class Representation implements Serializable{
 	 * @param constm The constitutiveModel of this Representation.
 	 */
 	public Representation(ConstitutiveModel constm) {
-		this.cm=constm;
+		this.cm = constm;
 	}
 
 	/**
@@ -74,8 +74,8 @@ public class Representation implements Serializable{
 	 * @param am The AnalysisModel of this Representation.
 	 */
 	public Representation(ConstitutiveModel constm, AnalysisModel am) {
-		this.cm=constm;
-		this.am=am;
+		this.cm = constm;
+		this.am = am;
 	}
 
 	/**
@@ -201,7 +201,7 @@ public class Representation implements Serializable{
 	}
 
 	/**
-	 * Inits a Representation's HashMap
+	 * Inits a Representation's HashMap.
 	 */
 	public void init() {
 		this.constitutiveVariables = new HashMap<Object, Object>(this.cm.getNumberOfVariables());
@@ -211,7 +211,7 @@ public class Representation implements Serializable{
 	/** 
 	 * Asks to the constitutive model to update the internal variables of this material point.
 	 */
-	public void update(){
+	public void update() {
 		this.cm.update(this.previousVariables, this.constitutiveVariables);
 	}
 
@@ -242,4 +242,5 @@ public class Representation implements Serializable{
 	public void setPreviousVariables(HashMap<Object, Object> previousVariables) {
 		this.previousVariables = previousVariables;
 	}
+	
 }

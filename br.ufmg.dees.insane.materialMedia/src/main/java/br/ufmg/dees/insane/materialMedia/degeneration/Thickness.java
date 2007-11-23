@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -34,7 +34,7 @@ import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
 
 /** 
- * A class representing Thickness Degeneration
+ * A class representing Thickness Degeneration.
  * @author Marcos Fonseca
  * @since 02/12/2005
  */
@@ -45,15 +45,16 @@ public class Thickness extends Degeneration {
 	/** The generalized strain of the CrossSection.*/
 	public static final String GENERALIZED_STRAINS = "GENERALIZED_STRAINS";
 
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix mountC() throws Exception {
-		IMatrix aux = new IMatrix(this.representation.getAnalysisModel().getNumberOfDualInternalVariables(),this.representation.getAnalysisModel().getNumberOfInternalVariables());
+		IMatrix aux = new IMatrix(this.getRepresentation().getAnalysisModel().getNumberOfDualInternalVariables(), this.getRepresentation().getAnalysisModel().getNumberOfInternalVariables());
 		aux.setZero();
 		ListIterator<MaterialPoint> mps = this.getMaterialPoints().listIterator();
-		while(mps.hasNext()) {
+		while (mps.hasNext()) {
 			MaterialPoint mpt = mps.next();
 			mpt.setConstitutiveVariables(OnePointConstModel.COORDS, mpt.getPoint());
-			mpt.setConstitutiveVariables(OnePointConstModel.STRAINS, this.getMPInternalVariables(mpt.getLabel(), (IVector)this.getRepresentation().getConstitutiveVariables().get(Thickness.GENERALIZED_STRAINS)));
+			mpt.setConstitutiveVariables(OnePointConstModel.STRAINS, this.getMPInternalVariables(mpt.getLabel(), (IVector) this.getRepresentation().getConstitutiveVariables().get(Thickness.GENERALIZED_STRAINS)));
 			IMatrix aux4 = mpt.getCm().mountC(mpt.getContinuousPointModel(), mpt.getMaterial(), mpt.getConstitutiveVariables());
 			aux4.setScale(mpt.getVolume().getDz());
 			aux.add(aux4);
@@ -61,15 +62,16 @@ public class Thickness extends Degeneration {
 		return aux;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix mountCt() throws Exception {
-		IMatrix aux = new IMatrix(this.representation.getAnalysisModel().getNumberOfDualInternalVariables(),this.representation.getAnalysisModel().getNumberOfInternalVariables());
+		IMatrix aux = new IMatrix(this.getRepresentation().getAnalysisModel().getNumberOfDualInternalVariables(), this.getRepresentation().getAnalysisModel().getNumberOfInternalVariables());
 		aux.setZero();
 		ListIterator<MaterialPoint> mps = this.getMaterialPoints().listIterator();
-		while(mps.hasNext()) {
+		while (mps.hasNext()) {
 			MaterialPoint mpt = mps.next();
 			mpt.setConstitutiveVariables(OnePointConstModel.COORDS, mpt.getPoint());
-			mpt.setConstitutiveVariables(OnePointConstModel.STRAINS, this.getMPInternalVariables(mpt.getLabel(), (IVector)this.getRepresentation().getConstitutiveVariables().get(Thickness.GENERALIZED_STRAINS)));
+			mpt.setConstitutiveVariables(OnePointConstModel.STRAINS, this.getMPInternalVariables(mpt.getLabel(), (IVector) this.getRepresentation().getConstitutiveVariables().get(Thickness.GENERALIZED_STRAINS)));
 			IMatrix aux4 = mpt.getCm().mountCt(mpt.getContinuousPointModel(), mpt.getMaterial(), mpt.getConstitutiveVariables());
 			aux4.setScale(mpt.getVolume().getDz());
 			aux.add(aux4);
@@ -77,15 +79,16 @@ public class Thickness extends Degeneration {
 		return aux;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix mountCs() throws Exception {
-		IMatrix aux = new IMatrix(this.representation.getAnalysisModel().getNumberOfDualInternalVariables(),this.representation.getAnalysisModel().getNumberOfInternalVariables());
+		IMatrix aux = new IMatrix(this.getRepresentation().getAnalysisModel().getNumberOfDualInternalVariables(), this.getRepresentation().getAnalysisModel().getNumberOfInternalVariables());
 		aux.setZero();
 		ListIterator<MaterialPoint> mps = this.getMaterialPoints().listIterator();
-		while(mps.hasNext()) {
+		while (mps.hasNext()) {
 			MaterialPoint mpt = mps.next();
 			mpt.setConstitutiveVariables(OnePointConstModel.COORDS, mpt.getPoint());
-			mpt.setConstitutiveVariables(OnePointConstModel.STRAINS, this.getMPInternalVariables(mpt.getLabel(), (IVector)this.getRepresentation().getConstitutiveVariables().get(Thickness.GENERALIZED_STRAINS)));
+			mpt.setConstitutiveVariables(OnePointConstModel.STRAINS, this.getMPInternalVariables(mpt.getLabel(), (IVector) this.getRepresentation().getConstitutiveVariables().get(Thickness.GENERALIZED_STRAINS)));
 			IMatrix aux4 = mpt.getCm().mountCs(mpt.getContinuousPointModel(), mpt.getMaterial(), mpt.getConstitutiveVariables());
 			aux4.setScale(mpt.getVolume().getDz());
 			aux.add(aux4);
@@ -93,6 +96,7 @@ public class Thickness extends Degeneration {
 		return aux;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IVector mountDualInternalVariableVector(IVector v) throws Exception {
 		this.getRepresentation().getConstitutiveVariables().put(Thickness.GENERALIZED_STRAINS, v);
@@ -100,24 +104,26 @@ public class Thickness extends Degeneration {
 		return aux.mul(v);
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public void update(){
+	public void update() {
 		this.getRepresentation().getPreviousVariables().put(Thickness.GENERALIZED_STRAINS, this.getRepresentation().getConstitutiveVariables().get(Thickness.GENERALIZED_STRAINS));
-		ListIterator<MaterialPoint> mps = materialPoints.listIterator();
-		while(mps.hasNext()) {
+		ListIterator<MaterialPoint> mps = this.getMaterialPoints().listIterator();
+		while (mps.hasNext()) {
 			MaterialPoint mp = mps.next();
 			mp.update();
 		}
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public void init() {
 		this.getRepresentation().setConstitutiveVariables(new HashMap<Object, Object>(1));
 		this.getRepresentation().setPreviousVariables(new HashMap<Object, Object>(1));
 		this.getRepresentation().getPreviousVariables().put(Thickness.GENERALIZED_STRAINS, new IVector(this.getRepresentation().getAnalysisModel().getNumberOfInternalVariables()));
 		this.getRepresentation().getConstitutiveVariables().put(Thickness.GENERALIZED_STRAINS, new IVector(this.getRepresentation().getAnalysisModel().getNumberOfInternalVariables()));
-		ListIterator<MaterialPoint> mps = materialPoints.listIterator();
-		while(mps.hasNext()) {
+		ListIterator<MaterialPoint> mps = this.getMaterialPoints().listIterator();
+		while (mps.hasNext()) {
 			MaterialPoint mp = mps.next();
 			mp.init();
 		}

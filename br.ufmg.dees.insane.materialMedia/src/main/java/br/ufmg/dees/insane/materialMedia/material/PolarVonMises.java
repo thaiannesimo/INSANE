@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -25,16 +25,14 @@
  */
 package br.ufmg.dees.insane.materialMedia.material;
 
-import java.util.HashMap;
-
 import br.ufmg.dees.insane.util.IMatrix;
 
 /** 
- * A class representing Material's Polar Von Mises 
+ * A class representing Material's Polar Von Mises.
  * @author Jamile Fuina, Flavio Fonseca
  * @since 15/11/2005, last modified September 2007
  */
-public class PolarVonMises extends VonMises implements PolarMaterial{
+public class PolarVonMises extends VonMises implements PolarMaterial {
 
 	private static final long serialVersionUID = 1L;
 
@@ -42,8 +40,8 @@ public class PolarVonMises extends VonMises implements PolarMaterial{
 	 * Constructs a Polar Von Mises Material and sets its type to "PolarVonMises".
 	 */
 	public PolarVonMises() {
-		label = "PolarVonMises";
-		this.materialValues = new HashMap<String, Double>(8);	
+		super();
+		this.setLabel("PolarVonMises");	
 	}
 
 	/**
@@ -58,8 +56,8 @@ public class PolarVonMises extends VonMises implements PolarMaterial{
 	 * @param lt The characteristic length of the Material to the torsion.
 	 */
 	public PolarVonMises(double elast, double hardening, double ni, double fy, double alpha, double eta, double lf, double lt) {
-		label = "PolarVonMises";
-		this.materialValues = new HashMap<String, Double>(8);
+		super();
+		this.setLabel("PolarVonMises");
 		this.setMaterialValues(VonMises.ELASTICITY, elast);
 		this.setMaterialValues(VonMises.HARDENING_MODULUS, hardening);
 		this.setMaterialValues(VonMises.POISSON, ni);
@@ -70,76 +68,78 @@ public class PolarVonMises extends VonMises implements PolarMaterial{
 		this.setMaterialValues(PolarMaterial.LENGTH_TORSION, lt);
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix getPt() {
-		IMatrix Pt = new IMatrix(6,6);
-		Pt.setElement(0,0,(this.getMaterialValues(VonMises.ELASTICITY).doubleValue()));
-		Pt.setElement(0,1,(this.getMaterialValues(VonMises.POISSON).doubleValue()));
-		Pt.setElement(0,2,(this.getMaterialValues(VonMises.POISSON).doubleValue()));
-		Pt.setElement(0,3,(this.getMaterialValues(PolarMaterial.LENGTH_TORSION).doubleValue()));
-		Pt.setElement(0,4,(this.getMaterialValues(PolarMaterial.ETA).doubleValue()));
-		Pt.setElement(0,5,(this.getMaterialValues(PolarMaterial.ETA).doubleValue()));
-		Pt.setElement(1,0,(this.getMaterialValues(VonMises.POISSON).doubleValue()));
-		Pt.setElement(1,1,(this.getMaterialValues(VonMises.ELASTICITY).doubleValue()));
-		Pt.setElement(1,2,(this.getMaterialValues(VonMises.POISSON).doubleValue()));
-		Pt.setElement(1,3,(this.getMaterialValues(PolarMaterial.ETA).doubleValue()));
-		Pt.setElement(1,4,(this.getMaterialValues(PolarMaterial.LENGTH_TORSION).doubleValue()));
-		Pt.setElement(1,5,(this.getMaterialValues(PolarMaterial.ETA).doubleValue()));
-		Pt.setElement(2,0,(this.getMaterialValues(VonMises.POISSON).doubleValue()));
-		Pt.setElement(2,1,(this.getMaterialValues(VonMises.POISSON).doubleValue()));
-		Pt.setElement(2,2,(this.getMaterialValues(VonMises.ELASTICITY).doubleValue()));
-		Pt.setElement(2,3,(this.getMaterialValues(PolarMaterial.ETA).doubleValue()));
-		Pt.setElement(2,4,(this.getMaterialValues(PolarMaterial.ETA).doubleValue()));
-		Pt.setElement(2,5,(this.getMaterialValues(PolarMaterial.LENGTH_TORSION).doubleValue()));
-		Pt.setElement(3,0,(this.getMaterialValues(PolarMaterial.LENGTH_BENDING).doubleValue()));
-		Pt.setElement(3,1,(this.getMaterialValues(PolarMaterial.ALPHA).doubleValue()));
-		Pt.setElement(3,2,(this.getMaterialValues(PolarMaterial.ALPHA).doubleValue()));
-		Pt.setElement(3,3,this.getShearModulus());
-		Pt.setElement(4,0,(this.getMaterialValues(PolarMaterial.ALPHA).doubleValue()));
-		Pt.setElement(4,1,(this.getMaterialValues(PolarMaterial.LENGTH_BENDING).doubleValue()));
-		Pt.setElement(4,2,(this.getMaterialValues(PolarMaterial.ALPHA).doubleValue()));
-		Pt.setElement(4,4,this.getShearModulus());
-		Pt.setElement(5,0,(this.getMaterialValues(PolarMaterial.ALPHA).doubleValue()));
-		Pt.setElement(5,1,(this.getMaterialValues(PolarMaterial.ALPHA).doubleValue()));
-		Pt.setElement(5,2,(this.getMaterialValues(PolarMaterial.LENGTH_BENDING).doubleValue()));
-		Pt.setElement(5,5,this.getShearModulus());
-		return Pt;
+		IMatrix pt = new IMatrix(6, 6);
+		pt.setElement(0, 0, (this.getMaterialValues(VonMises.ELASTICITY).doubleValue()));
+		pt.setElement(0, 1, (this.getMaterialValues(VonMises.POISSON).doubleValue()));
+		pt.setElement(0, 2, (this.getMaterialValues(VonMises.POISSON).doubleValue()));
+		pt.setElement(0, 3, (this.getMaterialValues(PolarMaterial.LENGTH_TORSION).doubleValue()));
+		pt.setElement(0, 4, (this.getMaterialValues(PolarMaterial.ETA).doubleValue()));
+		pt.setElement(0, 5, (this.getMaterialValues(PolarMaterial.ETA).doubleValue()));
+		pt.setElement(1, 0, (this.getMaterialValues(VonMises.POISSON).doubleValue()));
+		pt.setElement(1, 1, (this.getMaterialValues(VonMises.ELASTICITY).doubleValue()));
+		pt.setElement(1, 2, (this.getMaterialValues(VonMises.POISSON).doubleValue()));
+		pt.setElement(1, 3, (this.getMaterialValues(PolarMaterial.ETA).doubleValue()));
+		pt.setElement(1, 4, (this.getMaterialValues(PolarMaterial.LENGTH_TORSION).doubleValue()));
+		pt.setElement(1, 5, (this.getMaterialValues(PolarMaterial.ETA).doubleValue()));
+		pt.setElement(2, 0, (this.getMaterialValues(VonMises.POISSON).doubleValue()));
+		pt.setElement(2, 1, (this.getMaterialValues(VonMises.POISSON).doubleValue()));
+		pt.setElement(2, 2, (this.getMaterialValues(VonMises.ELASTICITY).doubleValue()));
+		pt.setElement(2, 3, (this.getMaterialValues(PolarMaterial.ETA).doubleValue()));
+		pt.setElement(2, 4, (this.getMaterialValues(PolarMaterial.ETA).doubleValue()));
+		pt.setElement(2, 5, (this.getMaterialValues(PolarMaterial.LENGTH_TORSION).doubleValue()));
+		pt.setElement(3, 0, (this.getMaterialValues(PolarMaterial.LENGTH_BENDING).doubleValue()));
+		pt.setElement(3, 1, (this.getMaterialValues(PolarMaterial.ALPHA).doubleValue()));
+		pt.setElement(3, 2, (this.getMaterialValues(PolarMaterial.ALPHA).doubleValue()));
+		pt.setElement(3, 3, this.getShearModulus());
+		pt.setElement(4, 0, (this.getMaterialValues(PolarMaterial.ALPHA).doubleValue()));
+		pt.setElement(4, 1, (this.getMaterialValues(PolarMaterial.LENGTH_BENDING).doubleValue()));
+		pt.setElement(4, 2, (this.getMaterialValues(PolarMaterial.ALPHA).doubleValue()));
+		pt.setElement(4, 4, this.getShearModulus());
+		pt.setElement(5, 0, (this.getMaterialValues(PolarMaterial.ALPHA).doubleValue()));
+		pt.setElement(5, 1, (this.getMaterialValues(PolarMaterial.ALPHA).doubleValue()));
+		pt.setElement(5, 2, (this.getMaterialValues(PolarMaterial.LENGTH_BENDING).doubleValue()));
+		pt.setElement(5, 5, this.getShearModulus());
+		return pt;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix getPs() {
-		IMatrix Pt = new IMatrix(6,6);
-		Pt.setElement(0,0,(this.getMaterialValues(VonMises.ELASTICITY).doubleValue()));
-		Pt.setElement(0,1,(this.getMaterialValues(VonMises.POISSON).doubleValue()));
-		Pt.setElement(0,2,(this.getMaterialValues(VonMises.POISSON).doubleValue()));
-		Pt.setElement(0,3,(this.getMaterialValues(PolarMaterial.LENGTH_TORSION).doubleValue()));
-		Pt.setElement(0,4,(this.getMaterialValues(PolarMaterial.ETA).doubleValue()));
-		Pt.setElement(0,5,(this.getMaterialValues(PolarMaterial.ETA).doubleValue()));
-		Pt.setElement(1,0,(this.getMaterialValues(VonMises.POISSON).doubleValue()));
-		Pt.setElement(1,1,(this.getMaterialValues(VonMises.ELASTICITY).doubleValue()));
-		Pt.setElement(1,2,(this.getMaterialValues(VonMises.POISSON).doubleValue()));
-		Pt.setElement(1,3,(this.getMaterialValues(PolarMaterial.ETA).doubleValue()));
-		Pt.setElement(1,4,(this.getMaterialValues(PolarMaterial.LENGTH_TORSION).doubleValue()));
-		Pt.setElement(1,5,(this.getMaterialValues(PolarMaterial.ETA).doubleValue()));
-		Pt.setElement(2,0,(this.getMaterialValues(VonMises.POISSON).doubleValue()));
-		Pt.setElement(2,1,(this.getMaterialValues(VonMises.POISSON).doubleValue()));
-		Pt.setElement(2,2,(this.getMaterialValues(VonMises.ELASTICITY).doubleValue()));
-		Pt.setElement(2,3,(this.getMaterialValues(PolarMaterial.ETA).doubleValue()));
-		Pt.setElement(2,4,(this.getMaterialValues(PolarMaterial.ETA).doubleValue()));
-		Pt.setElement(2,5,(this.getMaterialValues(PolarMaterial.LENGTH_TORSION).doubleValue()));
-		Pt.setElement(3,0,(this.getMaterialValues(PolarMaterial.LENGTH_BENDING).doubleValue()));
-		Pt.setElement(3,1,(this.getMaterialValues(PolarMaterial.ALPHA).doubleValue()));
-		Pt.setElement(3,2,(this.getMaterialValues(PolarMaterial.ALPHA).doubleValue()));
-		Pt.setElement(3,3,this.getShearModulus());
-		Pt.setElement(4,0,(this.getMaterialValues(PolarMaterial.ALPHA).doubleValue()));
-		Pt.setElement(4,1,(this.getMaterialValues(PolarMaterial.LENGTH_BENDING).doubleValue()));
-		Pt.setElement(4,2,(this.getMaterialValues(PolarMaterial.ALPHA).doubleValue()));
-		Pt.setElement(4,4,this.getShearModulus());
-		Pt.setElement(5,0,(this.getMaterialValues(PolarMaterial.ALPHA).doubleValue()));
-		Pt.setElement(5,1,(this.getMaterialValues(PolarMaterial.ALPHA).doubleValue()));
-		Pt.setElement(5,2,(this.getMaterialValues(PolarMaterial.LENGTH_BENDING).doubleValue()));
-		Pt.setElement(5,5,this.getShearModulus());
-		return Pt;
+		IMatrix pt = new IMatrix(6, 6);
+		pt.setElement(0, 0, (this.getMaterialValues(VonMises.ELASTICITY).doubleValue()));
+		pt.setElement(0, 1, (this.getMaterialValues(VonMises.POISSON).doubleValue()));
+		pt.setElement(0, 2, (this.getMaterialValues(VonMises.POISSON).doubleValue()));
+		pt.setElement(0, 3, (this.getMaterialValues(PolarMaterial.LENGTH_TORSION).doubleValue()));
+		pt.setElement(0, 4, (this.getMaterialValues(PolarMaterial.ETA).doubleValue()));
+		pt.setElement(0, 5, (this.getMaterialValues(PolarMaterial.ETA).doubleValue()));
+		pt.setElement(1, 0, (this.getMaterialValues(VonMises.POISSON).doubleValue()));
+		pt.setElement(1, 1, (this.getMaterialValues(VonMises.ELASTICITY).doubleValue()));
+		pt.setElement(1, 2, (this.getMaterialValues(VonMises.POISSON).doubleValue()));
+		pt.setElement(1, 3, (this.getMaterialValues(PolarMaterial.ETA).doubleValue()));
+		pt.setElement(1, 4, (this.getMaterialValues(PolarMaterial.LENGTH_TORSION).doubleValue()));
+		pt.setElement(1, 5, (this.getMaterialValues(PolarMaterial.ETA).doubleValue()));
+		pt.setElement(2, 0, (this.getMaterialValues(VonMises.POISSON).doubleValue()));
+		pt.setElement(2, 1, (this.getMaterialValues(VonMises.POISSON).doubleValue()));
+		pt.setElement(2, 2, (this.getMaterialValues(VonMises.ELASTICITY).doubleValue()));
+		pt.setElement(2, 3, (this.getMaterialValues(PolarMaterial.ETA).doubleValue()));
+		pt.setElement(2, 4, (this.getMaterialValues(PolarMaterial.ETA).doubleValue()));
+		pt.setElement(2, 5, (this.getMaterialValues(PolarMaterial.LENGTH_TORSION).doubleValue()));
+		pt.setElement(3, 0, (this.getMaterialValues(PolarMaterial.LENGTH_BENDING).doubleValue()));
+		pt.setElement(3, 1, (this.getMaterialValues(PolarMaterial.ALPHA).doubleValue()));
+		pt.setElement(3, 2, (this.getMaterialValues(PolarMaterial.ALPHA).doubleValue()));
+		pt.setElement(3, 3, this.getShearModulus());
+		pt.setElement(4, 0, (this.getMaterialValues(PolarMaterial.ALPHA).doubleValue()));
+		pt.setElement(4, 1, (this.getMaterialValues(PolarMaterial.LENGTH_BENDING).doubleValue()));
+		pt.setElement(4, 2, (this.getMaterialValues(PolarMaterial.ALPHA).doubleValue()));
+		pt.setElement(4, 4, this.getShearModulus());
+		pt.setElement(5, 0, (this.getMaterialValues(PolarMaterial.ALPHA).doubleValue()));
+		pt.setElement(5, 1, (this.getMaterialValues(PolarMaterial.ALPHA).doubleValue()));
+		pt.setElement(5, 2, (this.getMaterialValues(PolarMaterial.LENGTH_BENDING).doubleValue()));
+		pt.setElement(5, 5, this.getShearModulus());
+		return pt;
 	}
 
 }

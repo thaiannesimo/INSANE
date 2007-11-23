@@ -33,14 +33,13 @@ import br.ufmg.dees.insane.solution.iterativeStrategy.IterativeStrategy;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
 import br.ufmg.dees.insane.util.LinearEquationSystems;
-import br.ufmg.dees.insane.util.MismatchedSizeException;
 
 /** 
- * A class defining a Standard Newton-Rapson
+ * A class defining a Standard Newton-Rapson.
  * @author Flavio Fonseca, Jamile Fuina, Roque Pitangueira
  * @since November 2007
  */
-public class ModifiedNewtonRaphson extends Observable implements Step, Cloneable, Serializable{
+public class ModifiedNewtonRaphson extends Observable implements Step, Cloneable, Serializable {
 
 	private static final long serialVersionUID = 1L;
 
@@ -88,12 +87,12 @@ public class ModifiedNewtonRaphson extends Observable implements Step, Cloneable
 		this.convResult = false;
 	}    
 
-	public IVector getXP(){	
-		dxp = sel.solverX(this.cuu,p);	
+	public IVector getXP() {
+		dxp = sel.solverX(this.cuu,p);
 		return dxp;
 	}
 
-	public int getCurrentIteration(){
+	public int getCurrentIteration() {
 		return currentIteration;	
 	}
 
@@ -101,33 +100,33 @@ public class ModifiedNewtonRaphson extends Observable implements Step, Cloneable
 		return numMaxIterations;
 	}
 
-	public void setNumMaxIterations(int numMI){
+	public void setNumMaxIterations(int numMI) {
 		numMaxIterations = numMI;
 	}
 
-	public IVector getUnbalancedX() throws MismatchedSizeException, Exception{
+	public IVector getUnbalancedX() throws Exception {
 		unbalancedForce.sub(r, this.f);	
 		dxq = sel.solverX(this.cuu, unbalancedForce);
 		return dxq;
 	}
 
-	public void assignStepState(double lambda){
+	public void assignStepState(double lambda) {
 		loadFactorTotal += lambda;
-		IVector aux1 = new IVector (this.numEq);
+		IVector aux1 = new IVector(this.numEq);
 		aux1.scale(lambda, p);
 		r.add(r, aux1);
-		IVector aux2 = new IVector (numEq);
+		IVector aux2 = new IVector(numEq);
 		aux2.scale(lambda, dxp);
 		dx.add(aux2, dxq);
 		x.add(x, dx);    
 		assembler.setXu(x);	
 	}
 
-	public boolean getConvergence(){
+	public boolean getConvergence() {
 		return convResult;
 	}
 
-	public void setConvergence(){
+	public void setConvergence() {
 		Convergence conv = new Convergence(tolerance);
 		
 		if (convType == FORCE) {
@@ -141,19 +140,19 @@ public class ModifiedNewtonRaphson extends Observable implements Step, Cloneable
 		this.currentError = conv.getError();
 	}
 
-	public void setNumMaxInterations(int nmi){
+	public void setNumMaxInterations(int nmi) {
 		numMaxIterations = nmi;
 	}
 
-	public void setAssembler(Assembler ass){
+	public void setAssembler(Assembler ass) {
 		this.assembler = ass;
 	}
 
-	public Assembler getAssembler( ){
+	public Assembler getAssembler() {
 		return this.assembler;
 	}
 
-	public LinearEquationSystems getSel( ){
+	public LinearEquationSystems getSel() {
 		return this.sel;
 	}
 
@@ -161,51 +160,48 @@ public class ModifiedNewtonRaphson extends Observable implements Step, Cloneable
 		return tolerance;
 	}
 
-	public void setTolerance(double tol){
+	public void setTolerance(double tol) {
 		tolerance = tol;
 	}    
 
-	public void setIterativeStrategy(IterativeStrategy itestr){
+	public void setIterativeStrategy(IterativeStrategy itestr) {
 		is = itestr;
 	}
 
-	public IterativeStrategy getIterativeStrategy( ){
+	public IterativeStrategy getIterativeStrategy() {
 		return this.is;
 	}
-	
+
+	/** {@inheritDoc} */
 	@Override
-	public void execute() throws Exception{
+	public void execute() throws Exception {
 		this.numEq = assembler.getSizeOfXu();
 		this.dxq = new IVector(numEq);
 		this.dxp = new IVector(numEq);
 		this.dx = new IVector(numEq);
 		this.r = new IVector(numEq);
 		this.p = new IVector(numEq);
-		this.f= new IVector(numEq);
-		this.unbalancedForce= new IVector(numEq);
+		this.f = new IVector(numEq);
+		this.unbalancedForce = new IVector(numEq);
 		this.x = this.assembler.getXu();
-		this.initialX=this.x;
+		this.initialX = this.x;
 
 		this.p = this.getProportionalLoad();
 		this.r.scale(this.loadFactorTotal, p);
 		this.r.add(this.getConstantLoad());
 
-		dxq.zero();			  	
+		dxq.zero();
 		currentIteration = 1;
 		this.cuu = assembler.getIncrementalCuu();
-		
-		for ( int j = 0; j < numMaxIterations; j++ ){
+
+		for (int j = 0; j < numMaxIterations; j++) {
 
 			this.getXP();
-			if ( currentIteration == 1 ){
+			this.f = assembler.getFp();
+			if (currentIteration == 1) {
 				this.assignStepState(is.getPredictor());
-				this.f=assembler.getFp();
-				this.getUnbalancedX();
 			}
-			else{
-				this.f=assembler.getFp();
-				this.getUnbalancedX();
-			}
+			this.getUnbalancedX();
 			assignStepState(is.getCorrector());
 			setConvergence();
 			if (!convResult) {
@@ -213,8 +209,7 @@ public class ModifiedNewtonRaphson extends Observable implements Step, Cloneable
 				this.setChanged();
 				this.notifyObservers();
 				currentIteration++;
-			}
-			else {
+			} else {
 				this.hasChanged();
 				this.setChanged();
 				this.notifyObservers();
@@ -228,69 +223,82 @@ public class ModifiedNewtonRaphson extends Observable implements Step, Cloneable
 		this.f = assembler.getFp();
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public int getLabel() {
 		return this.label;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public void setLabel(int lb) {
 		this.label = lb;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public double getLoadFactorTotal() {
 		return loadFactorTotal;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public byte getConvType() {
 		return convType;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public void setConvType(byte convType) {
 		this.convType = convType;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public double getCurrentError() {
 		return currentError;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public double getInitialLoadFactor() {
 		return initialLoadFactor;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public void setInitialLoadFactor(double initialLoadFactor) {
 		this.initialLoadFactor = initialLoadFactor;
 	}
-	
+
+	/** {@inheritDoc} */
 	@Override
 	public void setLoadFactorTotal(double loadFactorTotal) {
 		this.loadFactorTotal = loadFactorTotal;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IVector getProportionalLoad() {
 		return proportionalLoad;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public void setProportionalLoad(IVector proportionalLoad) {
 		this.proportionalLoad = proportionalLoad;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IVector getConstantLoad() {
 		return constantLoad;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public void setConstantLoad(IVector constantLoad) {
 		this.constantLoad = constantLoad;
 	}
 	
-}  
+}

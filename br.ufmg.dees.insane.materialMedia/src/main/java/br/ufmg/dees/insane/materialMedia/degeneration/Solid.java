@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -29,7 +29,7 @@ import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
 
 /** 
- * A class representing Solid Degeneration
+ * A class representing Solid Degeneration.
  * @author Marcos Fonseca
  * @since 02/12/2005
  */
@@ -37,35 +37,41 @@ public class Solid extends Degeneration {
 
 	private static final long serialVersionUID = 1L;
 
+	/** {@inheritDoc} */
 	@Override
 	public void init() {
 		// TODO
 		super.init();
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix mountC() throws Exception {
 		// TODO
-		return super.mountC();
+		return null;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix mountCs() throws Exception {
 		// TODO
-		return super.mountCs();
+		return null;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IMatrix mountCt() throws Exception {
 		// TODO
-		return super.mountCt();
+		return null;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public IVector mountDualInternalVariableVector(IVector v) throws Exception {
-		return super.mountDualInternalVariableVector(v);
+		return null;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public void update() {
 		// TODO

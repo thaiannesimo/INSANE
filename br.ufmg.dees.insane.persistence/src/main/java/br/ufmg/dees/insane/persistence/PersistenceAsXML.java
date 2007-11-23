@@ -1275,7 +1275,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 							MicroplaneDegeneration mdg = new MicroplaneDegeneration();
 							dg = mdg;
 						} else {
-							dg = new Degeneration();
+							throw new Exception("Invalid Degeneration Class");
 						}
 						dg.setOriginalLabel(degenerationNode.getAttributeValue(new QName(null, "label")).trim());
 						dg.setLabel(degenerationNode.getAttributeValue(new QName(null, "label")).trim());

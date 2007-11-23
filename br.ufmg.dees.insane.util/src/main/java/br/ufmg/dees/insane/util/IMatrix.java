@@ -125,9 +125,8 @@ public class IMatrix implements Serializable, Cloneable {
 	 * Sets the value of this matrix to the matrix sum of matrices m1 and m2.
 	 * @param m1 the first matrix
 	 * @param m2 the second matrix
-	 * @throws MismatchedSizeException To guarantee the conform operation
 	 */
-	public final void add(IMatrix m1, IMatrix m2) throws MismatchedSizeException {
+	public final void add(IMatrix m1, IMatrix m2) {
 		if (m1.getNumRow() != this.numRow || m1.getNumCol() != this.numCol) {
 			throw (new MismatchedSizeException());
 		}

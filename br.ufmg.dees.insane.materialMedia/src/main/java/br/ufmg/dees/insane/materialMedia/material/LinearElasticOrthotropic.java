@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -31,7 +31,7 @@ import java.util.HashMap;
 import br.ufmg.dees.insane.util.IMatrix;
 
 /** 
- * A class representing LinearElasticOrthotropic
+ * A class representing LinearElasticOrthotropic.
  * @author Marcos Fonseca, Flavio Fonseca, Ramon P Silva
  * @since 04/05/2005, last modified September 2007
  */
@@ -40,10 +40,10 @@ public class LinearElasticOrthotropic implements Material, Serializable {
 	private static final long serialVersionUID = 1L;
 
 	/** The label of this Material.*/
-	protected String label;
+	private String label;
 
 	/** The values of this Material. */
-	protected HashMap<String, Double> materialValues;
+	private final HashMap<String, Double> materialValues;
 
 	/**
 	 * Constructs a Linear Elastic Orthotropic Material and sets its type to 
@@ -55,26 +55,37 @@ public class LinearElasticOrthotropic implements Material, Serializable {
 		this.setMaterialValues(Material.SHEAR_FACTOR, 1.0);
 	}
 
+
 	/**
 	 * Constructs a Linear Elastic Orthotropic Material and sets its type to 
 	 * "Linear Elastic Orthotropic", its elasticity {11, 22, 33} modulus to 
 	 * E_{1, 2, 3}, its poisson ratio {12, 13, 23} to nu_{12, 13, 23},
 	 * its shear modulus {12, 13, 23} to G_{12, 13, 23} and its SHEAR_FACTOR to 1.
+	 * @param e1 e1
+	 * @param e2 e2
+	 * @param e3 e3
+	 * @param nu12 nu12
+	 * @param nu13 nu13
+	 * @param nu23 nu23
+	 * @param g12 g12
+	 * @param g13 g13
+	 * @param g23 g23
 	 */
-	public LinearElasticOrthotropic(double E1, double E2, double E3, double nu12, double nu13, double nu23, double G12, double G13, double G23) {
+	public LinearElasticOrthotropic(double e1, double e2, double e3, double nu12, double nu13, double nu23, double g12, double g13, double g23) {
 		this.label = "LinearElasticOrthotropic";
 		this.materialValues = new HashMap<String, Double>(9);
-		this.setMaterialValues(Material.ELASTICITY, E1);
-		this.setMaterialValues(Material.ELASTICITY22, E2);
-		this.setMaterialValues(Material.ELASTICITY33, E3);
+		this.setMaterialValues(Material.ELASTICITY, e1);
+		this.setMaterialValues(Material.ELASTICITY22, e2);
+		this.setMaterialValues(Material.ELASTICITY33, e3);
 		this.setMaterialValues(Material.POISSON12, nu12);
 		this.setMaterialValues(Material.POISSON13, nu13);
 		this.setMaterialValues(Material.POISSON23, nu23);
-		this.setMaterialValues(Material.SHEAR_MODULUS, G12);
-		this.setMaterialValues(Material.SHEAR_MODULUS13, G13);
-		this.setMaterialValues(Material.SHEAR_MODULUS23, G23);
+		this.setMaterialValues(Material.SHEAR_MODULUS, g12);
+		this.setMaterialValues(Material.SHEAR_MODULUS13, g13);
+		this.setMaterialValues(Material.SHEAR_MODULUS23, g23);
 		this.setMaterialValues(Material.SHEAR_FACTOR, 1.0);
 	}
+
 
 	/**
 	 * Constructs a Linear Elastic Orthotropic Material and sets its type to 
@@ -82,19 +93,29 @@ public class LinearElasticOrthotropic implements Material, Serializable {
 	 * E_{1, 2, 3}, its poisson ratio {12, 13, 23} to nu_{12, 13, 23},
 	 * its shear modulus {12, 13, 23} to G_{12, 13, 23}, its THERMAL_COEFF
 	 * and its SHEAR_FACTOR to 1.
+	 * @param e1 e1
+	 * @param e2 e2
+	 * @param e3 e3
+	 * @param nu12 nu12
+	 * @param nu13 nu13
+	 * @param nu23 nu23
+	 * @param g12 g12
+	 * @param g13 g13
+	 * @param g23 g23
+	 * @param thermalcoeff thermalcoeff
 	 */
-	public LinearElasticOrthotropic(double E1, double E2, double E3, double nu12, double nu13, double nu23, double G12, double G13, double G23, double thermalcoeff) {
+	public LinearElasticOrthotropic(double e1, double e2, double e3, double nu12, double nu13, double nu23, double g12, double g13, double g23, double thermalcoeff) {
 		this.label = "LinearElasticOrthotropic";
 		this.materialValues = new HashMap<String, Double>(10);
-		this.setMaterialValues(Material.ELASTICITY, E1);
-		this.setMaterialValues(Material.ELASTICITY22, E2);
-		this.setMaterialValues(Material.ELASTICITY33, E3);
+		this.setMaterialValues(Material.ELASTICITY, e1);
+		this.setMaterialValues(Material.ELASTICITY22, e2);
+		this.setMaterialValues(Material.ELASTICITY33, e3);
 		this.setMaterialValues(Material.POISSON12, nu12);
 		this.setMaterialValues(Material.POISSON13, nu13);
 		this.setMaterialValues(Material.POISSON23, nu23);
-		this.setMaterialValues(Material.SHEAR_MODULUS, G12);
-		this.setMaterialValues(Material.SHEAR_MODULUS13, G13);
-		this.setMaterialValues(Material.SHEAR_MODULUS23, G23);
+		this.setMaterialValues(Material.SHEAR_MODULUS, g12);
+		this.setMaterialValues(Material.SHEAR_MODULUS13, g13);
+		this.setMaterialValues(Material.SHEAR_MODULUS23, g23);
 		this.setMaterialValues(Material.THERMAL_COEFF, thermalcoeff);
 		this.setMaterialValues(Material.SHEAR_FACTOR, 1.0);
 	}
@@ -105,275 +126,259 @@ public class LinearElasticOrthotropic implements Material, Serializable {
 	 * E_{1, 2, 3}, its poisson ratio {12, 13, 23} to nu_{12, 13, 23},
 	 * its shear modulus {12, 13, 23} to G_{12, 13, 23}, its THERMAL_COEFF,
 	 * and its SHEAR_FACTOR.
+	 * @param e1 e1
+	 * @param e2 e2
+	 * @param e3 e3
+	 * @param nu12 nu12
+	 * @param nu13 nu13
+	 * @param nu23 nu23
+	 * @param g12 g12
+	 * @param g13 g13
+	 * @param g23 g23
+	 * @param thermalcoeff thermalcoeff
+	 * @param shearfactor shearfactor
 	 */
-	public LinearElasticOrthotropic(double E1, double E2, double E3, double nu12, double nu13, double nu23, double G12, double G13, double G23, double thermalcoeff, double shearfactor) {
+	public LinearElasticOrthotropic(double e1, double e2, double e3, double nu12, double nu13, double nu23, double g12, double g13, double g23, double thermalcoeff, double shearfactor) {
 		this.label = "LinearElasticOrthotropic";
 		this.materialValues = new HashMap<String, Double>(11);
-		this.setMaterialValues(Material.ELASTICITY, E1);
-		this.setMaterialValues(Material.ELASTICITY22, E2);
-		this.setMaterialValues(Material.ELASTICITY33, E3);
+		this.setMaterialValues(Material.ELASTICITY, e1);
+		this.setMaterialValues(Material.ELASTICITY22, e2);
+		this.setMaterialValues(Material.ELASTICITY33, e3);
 		this.setMaterialValues(Material.POISSON12, nu12);
 		this.setMaterialValues(Material.POISSON13, nu13);
 		this.setMaterialValues(Material.POISSON23, nu23);
-		this.setMaterialValues(Material.SHEAR_MODULUS, G12);
-		this.setMaterialValues(Material.SHEAR_MODULUS13, G13);
-		this.setMaterialValues(Material.SHEAR_MODULUS23, G23);
+		this.setMaterialValues(Material.SHEAR_MODULUS, g12);
+		this.setMaterialValues(Material.SHEAR_MODULUS13, g13);
+		this.setMaterialValues(Material.SHEAR_MODULUS23, g23);
 		this.setMaterialValues(Material.THERMAL_COEFF, thermalcoeff);
 		this.setMaterialValues(Material.SHEAR_FACTOR, shearfactor);
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getMaterialValues(java.lang.String)
-	 */
+	/** {@inheritDoc} */
+	@Override
 	public Double getMaterialValues(String key) {
 		return materialValues.get(key);
 	}
-
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#materialValuesContainsKey(java.lang.String)
-	 */
+	
+	/** {@inheritDoc} */
+	@Override
 	public boolean materialValuesContainsKey(String key) {
 		return materialValues.containsKey(key);
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#setMaterialValues(java.lang.String, double)
-	 */
+	/** {@inheritDoc} */
+	@Override
 	public void setMaterialValues(String key, double d) {
 		Double od = new Double(d);
 		materialValues.put(key, od);
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt()
-	 */
+	/** {@inheritDoc} */
+	@Override
 	public IMatrix getPt() {
-		IMatrix Pt = new IMatrix(6,6);
-		double Ex  = this.getMaterialValues(Material.ELASTICITY).doubleValue();
-		double Ey  = this.getMaterialValues(Material.ELASTICITY22).doubleValue();
-		double Ez  = this.getMaterialValues(Material.ELASTICITY33).doubleValue();
+		IMatrix pt = new IMatrix(6, 6);
+		double ex = this.getMaterialValues(Material.ELASTICITY).doubleValue();
+		double ey = this.getMaterialValues(Material.ELASTICITY22).doubleValue();
+		double ez = this.getMaterialValues(Material.ELASTICITY33).doubleValue();
 		double vxy = this.getMaterialValues(Material.POISSON12).doubleValue();
 		double vxz = this.getMaterialValues(Material.POISSON13).doubleValue();
 		double vyz = this.getMaterialValues(Material.POISSON23).doubleValue();
-		double vyx = Ex/Ey*vxy;
-		double vzx = Ex/Ez*vxz;
-		double vzy = Ey/Ez*vyz;
-		double Gxy = this.getMaterialValues(Material.SHEAR_MODULUS).doubleValue();
-		double Gxz = this.getMaterialValues(Material.SHEAR_MODULUS13).doubleValue();
-		double Gyz = this.getMaterialValues(Material.SHEAR_MODULUS23).doubleValue();
-		double sf  = this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue();
-		
-		//double Gxy = (Ex*Ey) / (Ex*(1.0 + vxy) + Ey*(1.0 + vyx));
-		//double Gxz = (Ex*Ez) / (Ex*(1.0 + vxz) + Ez*(1.0 + vzx));
-		//double Gyz = (Ey*Ez) / (Ey*(1.0 + vyz) + Ez*(1.0 + vzy));
-		
-		Pt.setElement(0,0, Ex);
-		Pt.setElement(0,1, vxy);
-		Pt.setElement(0,2, vxz);
-		Pt.setElement(1,0, vyx);
-		Pt.setElement(1,1, Ey);
-		Pt.setElement(1,2, vyz);
-		Pt.setElement(2,0, vzx);
-		Pt.setElement(2,1, vzy);
-		Pt.setElement(2,2, Ez);
-		Pt.setElement(3,3, Gxy);
-		Pt.setElement(4,4, Gxz);
-		Pt.setElement(5,5, Gyz);
-		Pt.setElement(3,4, sf);
-		Pt.setElement(3,5, sf);
-		Pt.setElement(4,3, sf);
-		Pt.setElement(4,5, sf);
-		Pt.setElement(5,3, sf);
-		Pt.setElement(5,4, sf);
-		return Pt;
+		double vyx = ex / ey * vxy;
+		double vzx = ex / ez * vxz;
+		double vzy = ey / ez * vyz;
+		double gxy = this.getMaterialValues(Material.SHEAR_MODULUS).doubleValue();
+		double gxz = this.getMaterialValues(Material.SHEAR_MODULUS13).doubleValue();
+		double gyz = this.getMaterialValues(Material.SHEAR_MODULUS23).doubleValue();
+		double sf = this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue();
+
+		pt.setElement(0, 0, ex);
+		pt.setElement(0, 1, vxy);
+		pt.setElement(0, 2, vxz);
+		pt.setElement(1, 0, vyx);
+		pt.setElement(1, 1, ey);
+		pt.setElement(1, 2, vyz);
+		pt.setElement(2, 0, vzx);
+		pt.setElement(2, 1, vzy);
+		pt.setElement(2, 2, ez);
+		pt.setElement(3, 3, gxy);
+		pt.setElement(4, 4, gxz);
+		pt.setElement(5, 5, gyz);
+		pt.setElement(3, 4, sf);
+		pt.setElement(3, 5, sf);
+		pt.setElement(4, 3, sf);
+		pt.setElement(4, 5, sf);
+		pt.setElement(5, 3, sf);
+		pt.setElement(5, 4, sf);
+		return pt;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt(br.ufmg.dees.insane.util.IMatrix)
-	 */
+	/** {@inheritDoc} */
+	@Override
 	public IMatrix getPt(IMatrix e) {
-		IMatrix Pt = new IMatrix(6,6);
-		double Ex  = this.getMaterialValues(Material.ELASTICITY).doubleValue();
-		double Ey  = this.getMaterialValues(Material.ELASTICITY22).doubleValue();
-		double Ez  = this.getMaterialValues(Material.ELASTICITY33).doubleValue();
+		IMatrix pt = new IMatrix(6, 6);
+		double ex = this.getMaterialValues(Material.ELASTICITY).doubleValue();
+		double ey = this.getMaterialValues(Material.ELASTICITY22).doubleValue();
+		double ez = this.getMaterialValues(Material.ELASTICITY33).doubleValue();
 		double vxy = this.getMaterialValues(Material.POISSON12).doubleValue();
 		double vxz = this.getMaterialValues(Material.POISSON13).doubleValue();
 		double vyz = this.getMaterialValues(Material.POISSON23).doubleValue();
-		double vyx = Ex/Ey*vxy;
-		double vzx = Ex/Ez*vxz;
-		double vzy = Ey/Ez*vyz;
-		double Gxy = this.getMaterialValues(Material.SHEAR_MODULUS).doubleValue();
-		double Gxz = this.getMaterialValues(Material.SHEAR_MODULUS13).doubleValue();
-		double Gyz = this.getMaterialValues(Material.SHEAR_MODULUS23).doubleValue();
-		double sf  = this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue();
-		
-		//double Gxy = (Ex*Ey) / (Ex*(1.0 + vxy) + Ey*(1.0 + vyx));
-		//double Gxz = (Ex*Ez) / (Ex*(1.0 + vxz) + Ez*(1.0 + vzx));
-		//double Gyz = (Ey*Ez) / (Ey*(1.0 + vyz) + Ez*(1.0 + vzy));
-		
-		Pt.setElement(0,0, Ex);
-		Pt.setElement(0,1, vxy);
-		Pt.setElement(0,2, vxz);
-		Pt.setElement(1,0, vyx);
-		Pt.setElement(1,1, Ey);
-		Pt.setElement(1,2, vyz);
-		Pt.setElement(2,0, vzx);
-		Pt.setElement(2,1, vzy);
-		Pt.setElement(2,2, Ez);
-		Pt.setElement(3,3, Gxy);
-		Pt.setElement(4,4, Gxz);
-		Pt.setElement(5,5, Gyz);
-		Pt.setElement(3,4, sf);
-		Pt.setElement(3,5, sf);
-		Pt.setElement(4,3, sf);
-		Pt.setElement(4,5, sf);
-		Pt.setElement(5,3, sf);
-		Pt.setElement(5,4, sf);
-		return Pt;
+		double vyx = ex / ey * vxy;
+		double vzx = ex / ez * vxz;
+		double vzy = ey / ez * vyz;
+		double gxy = this.getMaterialValues(Material.SHEAR_MODULUS).doubleValue();
+		double gxz = this.getMaterialValues(Material.SHEAR_MODULUS13).doubleValue();
+		double gyz = this.getMaterialValues(Material.SHEAR_MODULUS23).doubleValue();
+		double sf = this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue();
+
+		pt.setElement(0, 0, ex);
+		pt.setElement(0, 1, vxy);
+		pt.setElement(0, 2, vxz);
+		pt.setElement(1, 0, vyx);
+		pt.setElement(1, 1, ey);
+		pt.setElement(1, 2, vyz);
+		pt.setElement(2, 0, vzx);
+		pt.setElement(2, 1, vzy);
+		pt.setElement(2, 2, ez);
+		pt.setElement(3, 3, gxy);
+		pt.setElement(4, 4, gxz);
+		pt.setElement(5, 5, gyz);
+		pt.setElement(3, 4, sf);
+		pt.setElement(3, 5, sf);
+		pt.setElement(4, 3, sf);
+		pt.setElement(4, 5, sf);
+		pt.setElement(5, 3, sf);
+		pt.setElement(5, 4, sf);
+		return pt;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs()
-	 */
+	/** {@inheritDoc} */
+	@Override
 	public IMatrix getPs() {
-		IMatrix Pt = new IMatrix(6,6);
-		double Ex  = this.getMaterialValues(Material.ELASTICITY).doubleValue();
-		double Ey  = this.getMaterialValues(Material.ELASTICITY22).doubleValue();
-		double Ez  = this.getMaterialValues(Material.ELASTICITY33).doubleValue();
+		IMatrix pt = new IMatrix(6, 6);
+		double ex = this.getMaterialValues(Material.ELASTICITY).doubleValue();
+		double ey = this.getMaterialValues(Material.ELASTICITY22).doubleValue();
+		double ez = this.getMaterialValues(Material.ELASTICITY33).doubleValue();
 		double vxy = this.getMaterialValues(Material.POISSON12).doubleValue();
 		double vxz = this.getMaterialValues(Material.POISSON13).doubleValue();
 		double vyz = this.getMaterialValues(Material.POISSON23).doubleValue();
-		double vyx = Ex/Ey*vxy;
-		double vzx = Ex/Ez*vxz;
-		double vzy = Ey/Ez*vyz;
-		double Gxy = this.getMaterialValues(Material.SHEAR_MODULUS).doubleValue();
-		double Gxz = this.getMaterialValues(Material.SHEAR_MODULUS13).doubleValue();
-		double Gyz = this.getMaterialValues(Material.SHEAR_MODULUS23).doubleValue();
-		double sf  = this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue();
-		
-		//double Gxy = (Ex*Ey) / (Ex*(1.0 + vxy) + Ey*(1.0 + vyx));
-		//double Gxz = (Ex*Ez) / (Ex*(1.0 + vxz) + Ez*(1.0 + vzx));
-		//double Gyz = (Ey*Ez) / (Ey*(1.0 + vyz) + Ez*(1.0 + vzy));
-		
-		Pt.setElement(0,0, Ex);
-		Pt.setElement(0,1, vxy);
-		Pt.setElement(0,2, vxz);
-		Pt.setElement(1,0, vyx);
-		Pt.setElement(1,1, Ey);
-		Pt.setElement(1,2, vyz);
-		Pt.setElement(2,0, vzx);
-		Pt.setElement(2,1, vzy);
-		Pt.setElement(2,2, Ez);
-		Pt.setElement(3,3, Gxy);
-		Pt.setElement(4,4, Gxz);
-		Pt.setElement(5,5, Gyz);
-		Pt.setElement(3,4, sf);
-		Pt.setElement(3,5, sf);
-		Pt.setElement(4,3, sf);
-		Pt.setElement(4,5, sf);
-		Pt.setElement(5,3, sf);
-		Pt.setElement(5,4, sf);
-		return Pt;
+		double vyx = ex / ey * vxy;
+		double vzx = ex / ez * vxz;
+		double vzy = ey / ez * vyz;
+		double gxy = this.getMaterialValues(Material.SHEAR_MODULUS).doubleValue();
+		double gxz = this.getMaterialValues(Material.SHEAR_MODULUS13).doubleValue();
+		double gyz = this.getMaterialValues(Material.SHEAR_MODULUS23).doubleValue();
+		double sf = this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue();
+
+		pt.setElement(0, 0, ex);
+		pt.setElement(0, 1, vxy);
+		pt.setElement(0, 2, vxz);
+		pt.setElement(1, 0, vyx);
+		pt.setElement(1, 1, ey);
+		pt.setElement(1, 2, vyz);
+		pt.setElement(2, 0, vzx);
+		pt.setElement(2, 1, vzy);
+		pt.setElement(2, 2, ez);
+		pt.setElement(3, 3, gxy);
+		pt.setElement(4, 4, gxz);
+		pt.setElement(5, 5, gyz);
+		pt.setElement(3, 4, sf);
+		pt.setElement(3, 5, sf);
+		pt.setElement(4, 3, sf);
+		pt.setElement(4, 5, sf);
+		pt.setElement(5, 3, sf);
+		pt.setElement(5, 4, sf);
+		return pt;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs(br.ufmg.dees.insane.util.IMatrix)
-	 */
+	/** {@inheritDoc} */
+	@Override
 	public IMatrix getPs(IMatrix e) {
-		IMatrix Pt = new IMatrix(6,6);
-		double Ex  = this.getMaterialValues(Material.ELASTICITY).doubleValue();
-		double Ey  = this.getMaterialValues(Material.ELASTICITY22).doubleValue();
-		double Ez  = this.getMaterialValues(Material.ELASTICITY33).doubleValue();
+		IMatrix pt = new IMatrix(6, 6);
+		double ex = this.getMaterialValues(Material.ELASTICITY).doubleValue();
+		double ey = this.getMaterialValues(Material.ELASTICITY22).doubleValue();
+		double ez = this.getMaterialValues(Material.ELASTICITY33).doubleValue();
 		double vxy = this.getMaterialValues(Material.POISSON12).doubleValue();
 		double vxz = this.getMaterialValues(Material.POISSON13).doubleValue();
 		double vyz = this.getMaterialValues(Material.POISSON23).doubleValue();
-		double vyx = Ex/Ey*vxy;
-		double vzx = Ex/Ez*vxz;
-		double vzy = Ey/Ez*vyz;
-		double Gxy = this.getMaterialValues(Material.SHEAR_MODULUS).doubleValue();
-		double Gxz = this.getMaterialValues(Material.SHEAR_MODULUS13).doubleValue();
-		double Gyz = this.getMaterialValues(Material.SHEAR_MODULUS23).doubleValue();
-		double sf  = this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue();
-		
-		//double Gxy = (Ex*Ey) / (Ex*(1.0 + vxy) + Ey*(1.0 + vyx));
-		//double Gxz = (Ex*Ez) / (Ex*(1.0 + vxz) + Ez*(1.0 + vzx));
-		//double Gyz = (Ey*Ez) / (Ey*(1.0 + vyz) + Ez*(1.0 + vzy));
-		
-		Pt.setElement(0,0, Ex);
-		Pt.setElement(0,1, vxy);
-		Pt.setElement(0,2, vxz);
-		Pt.setElement(1,0, vyx);
-		Pt.setElement(1,1, Ey);
-		Pt.setElement(1,2, vyz);
-		Pt.setElement(2,0, vzx);
-		Pt.setElement(2,1, vzy);
-		Pt.setElement(2,2, Ez);
-		Pt.setElement(3,3, Gxy);
-		Pt.setElement(4,4, Gxz);
-		Pt.setElement(5,5, Gyz);
-		Pt.setElement(3,4, sf);
-		Pt.setElement(3,5, sf);
-		Pt.setElement(4,3, sf);
-		Pt.setElement(4,5, sf);
-		Pt.setElement(5,3, sf);
-		Pt.setElement(5,4, sf);
-		return Pt;
+		double vyx = ex / ey * vxy;
+		double vzx = ex / ez * vxz;
+		double vzy = ey / ez * vyz;
+		double gxy = this.getMaterialValues(Material.SHEAR_MODULUS).doubleValue();
+		double gxz = this.getMaterialValues(Material.SHEAR_MODULUS13).doubleValue();
+		double gyz = this.getMaterialValues(Material.SHEAR_MODULUS23).doubleValue();
+		double sf = this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue();
+
+		pt.setElement(0, 0, ex);
+		pt.setElement(0, 1, vxy);
+		pt.setElement(0, 2, vxz);
+		pt.setElement(1, 0, vyx);
+		pt.setElement(1, 1, ey);
+		pt.setElement(1, 2, vyz);
+		pt.setElement(2, 0, vzx);
+		pt.setElement(2, 1, vzy);
+		pt.setElement(2, 2, ez);
+		pt.setElement(3, 3, gxy);
+		pt.setElement(4, 4, gxz);
+		pt.setElement(5, 5, gyz);
+		pt.setElement(3, 4, sf);
+		pt.setElement(3, 5, sf);
+		pt.setElement(4, 3, sf);
+		pt.setElement(4, 5, sf);
+		pt.setElement(5, 3, sf);
+		pt.setElement(5, 4, sf);
+		return pt;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getUnload()
-	 */
+	/** {@inheritDoc} */
+	@Override
 	public IMatrix getUnload() {
-		IMatrix Unload = new IMatrix(6,6);
+		IMatrix unload = new IMatrix(6, 6);
 
-		double Ex  = this.getMaterialValues(Material.ELASTICITY).doubleValue();
-		double Ey  = this.getMaterialValues(Material.ELASTICITY22).doubleValue();
-		double Ez  = this.getMaterialValues(Material.ELASTICITY33).doubleValue();
-		double Gxy = this.getMaterialValues(Material.SHEAR_MODULUS).doubleValue();
-		double Gxz = this.getMaterialValues(Material.SHEAR_MODULUS13).doubleValue();
-		double Gyz = this.getMaterialValues(Material.SHEAR_MODULUS23).doubleValue();
-		double sf  = this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue();
-		
-		Unload.setElement(0,0, Ex);
-		Unload.setElement(1,1, Ey);
-		Unload.setElement(2,2, Ez);
-		Unload.setElement(3,3, Gxy);
-		Unload.setElement(4,4, Gxz);
-		Unload.setElement(5,5, Gyz);
-		Unload.setElement(3,4, sf);
-		Unload.setElement(3,5, sf);
-		Unload.setElement(4,3, sf);
-		Unload.setElement(4,5, sf);
-		Unload.setElement(5,3, sf);
-		Unload.setElement(5,4, sf);
-		return Unload;
+		double ex = this.getMaterialValues(Material.ELASTICITY).doubleValue();
+		double ey = this.getMaterialValues(Material.ELASTICITY22).doubleValue();
+		double ez = this.getMaterialValues(Material.ELASTICITY33).doubleValue();
+		double gxy = this.getMaterialValues(Material.SHEAR_MODULUS).doubleValue();
+		double gxz = this.getMaterialValues(Material.SHEAR_MODULUS13).doubleValue();
+		double gyz = this.getMaterialValues(Material.SHEAR_MODULUS23).doubleValue();
+		double sf = this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue();
+
+		unload.setElement(0, 0, ex);
+		unload.setElement(1, 1, ey);
+		unload.setElement(2, 2, ez);
+		unload.setElement(3, 3, gxy);
+		unload.setElement(4, 4, gxz);
+		unload.setElement(5, 5, gyz);
+		unload.setElement(3, 4, sf);
+		unload.setElement(3, 5, sf);
+		unload.setElement(4, 3, sf);
+		unload.setElement(4, 5, sf);
+		unload.setElement(5, 3, sf);
+		unload.setElement(5, 4, sf);
+		return unload;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getUnload(br.ufmg.dees.insane.util.IMatrix)
-	 */
+	/** {@inheritDoc} */
+	@Override
 	public IMatrix getUnload(IMatrix e) {
 		return this.getUnload();
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getLabel()
-	 */
+	/** {@inheritDoc} */
+	@Override
 	public String getLabel() {
 		return label;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#setLabel(java.lang.String)
-	 */
+	/** {@inheritDoc} */
+	@Override
 	public void setLabel(String m) {
 		this.label = m;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getMaterialValues()
-	 */
+	/** {@inheritDoc} */
+	@Override
 	public HashMap<String, Double> getMaterialValues() {
 		return materialValues;
 	}
+	
 }

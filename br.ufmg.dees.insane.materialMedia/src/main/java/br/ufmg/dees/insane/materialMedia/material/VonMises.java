@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -31,7 +31,7 @@ import java.util.HashMap;
 import br.ufmg.dees.insane.util.IMatrix;
 
 /** 
- * A class representing Material's Von Mises 
+ * A class representing Material's Von Mises.
  * @author Jamile Fuina, Flavio Fonseca
  * @since 04/10/2005, last modified September 2007
  */
@@ -40,10 +40,10 @@ public class VonMises implements Material, Serializable {
 	private static final long serialVersionUID = 1L;
 
 	/** The label of this Material.*/
-	protected String label;
+	private String label;
 
 	/** The values of this Material. */
-	protected HashMap<String, Double> materialValues;
+	private final HashMap<String, Double> materialValues;
 
 	/* The keys for the Map. */
 	/** The isotropic hardening modulus of this Material.*/
@@ -61,6 +61,10 @@ public class VonMises implements Material, Serializable {
 	 * Constructs a Von Mises Material and sets its type to "VonMises",
 	 * its elasticity modulus to elast, its poisson ratio to ni, 
 	 * its yielding stress to fy and its hardening modulus to hardening.
+	 * @param elast elast
+	 * @param hardening hardening
+	 * @param ni ni
+	 * @param fy fy
 	 */
 	public VonMises(double elast, double hardening, double ni, double fy) {
 		label = "VonMises";
@@ -71,23 +75,20 @@ public class VonMises implements Material, Serializable {
 		this.setMaterialValues(VonMises.YIELDING, fy);
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getMaterialValues(java.lang.String)
-	 */
+	/** {@inheritDoc} */
+	@Override
 	public Double getMaterialValues(String key) {
 		return materialValues.get(key);
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#materialValuesContainsKey(java.lang.String)
-	 */
+	/** {@inheritDoc} */
+	@Override
 	public boolean materialValuesContainsKey(String key) {
 		return materialValues.containsKey(key);
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#setMaterialValues(java.lang.String, double)
-	 */
+	/** {@inheritDoc} */
+	@Override
 	public void setMaterialValues(String key, double d) {
 		Double od = new Double(d);
 		materialValues.put(key, od);
@@ -97,336 +98,371 @@ public class VonMises implements Material, Serializable {
 	 * Returns the shear modulus of this Material.
 	 * @return The shear modulus.
 	 */
-	protected double getShearModulus(){
-		double shearModulus = this.getMaterialValues(VonMises.ELASTICITY).doubleValue() / (2.0 *(1.0 + this.getMaterialValues(VonMises.POISSON).doubleValue()));
+	protected double getShearModulus() {
+		double shearModulus = this.getMaterialValues(VonMises.ELASTICITY).doubleValue() / (2.0 * (1.0 + this.getMaterialValues(VonMises.POISSON).doubleValue()));
 		return shearModulus;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt()
-	 */
+	/** {@inheritDoc} */
+	@Override
 	public IMatrix getPt() {
-		IMatrix Pt = new IMatrix(6,6);
-		Pt.setElement(0,0,this.getMaterialValues(VonMises.ELASTICITY).doubleValue());
-		Pt.setElement(0,1,this.getMaterialValues(VonMises.POISSON).doubleValue());
-		Pt.setElement(0,2,this.getMaterialValues(VonMises.POISSON).doubleValue());
-		Pt.setElement(1,0,this.getMaterialValues(VonMises.POISSON).doubleValue());
-		Pt.setElement(1,1,this.getMaterialValues(VonMises.ELASTICITY).doubleValue());
-		Pt.setElement(1,2,this.getMaterialValues(VonMises.POISSON).doubleValue());
-		Pt.setElement(2,0,this.getMaterialValues(VonMises.POISSON).doubleValue());
-		Pt.setElement(2,1,this.getMaterialValues(VonMises.POISSON).doubleValue());
-		Pt.setElement(2,2,this.getMaterialValues(VonMises.ELASTICITY).doubleValue());
-		Pt.setElement(3,3,this.getShearModulus());
-		Pt.setElement(4,4,this.getShearModulus());
-		Pt.setElement(5,5,this.getShearModulus());
-		return Pt;
+		IMatrix pt = new IMatrix(6, 6);
+		pt.setElement(0, 0, this.getMaterialValues(VonMises.ELASTICITY).doubleValue());
+		pt.setElement(0, 1, this.getMaterialValues(VonMises.POISSON).doubleValue());
+		pt.setElement(0, 2, this.getMaterialValues(VonMises.POISSON).doubleValue());
+		pt.setElement(1, 0, this.getMaterialValues(VonMises.POISSON).doubleValue());
+		pt.setElement(1, 1, this.getMaterialValues(VonMises.ELASTICITY).doubleValue());
+		pt.setElement(1, 2, this.getMaterialValues(VonMises.POISSON).doubleValue());
+		pt.setElement(2, 0, this.getMaterialValues(VonMises.POISSON).doubleValue());
+		pt.setElement(2, 1, this.getMaterialValues(VonMises.POISSON).doubleValue());
+		pt.setElement(2, 2, this.getMaterialValues(VonMises.ELASTICITY).doubleValue());
+		pt.setElement(3, 3, this.getShearModulus());
+		pt.setElement(4, 4, this.getShearModulus());
+		pt.setElement(5, 5, this.getShearModulus());
+		return pt;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt(br.ufmg.dees.insane.util.IMatrix)
-	 */
+	/** {@inheritDoc} */
+	@Override
 	public IMatrix getPt(IMatrix e) {
-		IMatrix Pt = new IMatrix(6,6);
-		Pt.setElement(0,0,getPt11(e.getElement(0,0)));
-		Pt.setElement(0,1,getPt12(e.getElement(0,1)));
-		Pt.setElement(0,2,getPt13(e.getElement(0,2)));
-		Pt.setElement(1,0,getPt21(e.getElement(1,0)));
-		Pt.setElement(1,1,getPt22(e.getElement(1,1)));
-		Pt.setElement(1,2,getPt23(e.getElement(1,2)));
-		Pt.setElement(2,0,getPt31(e.getElement(2,0)));
-		Pt.setElement(2,1,getPt32(e.getElement(2,1)));
-		Pt.setElement(2,2,getPt33(e.getElement(2,2)));
-		Pt.setElement(3,3,getPt44(e.getElement(0,1)));
-		Pt.setElement(4,4,getPt55(e.getElement(0,2)));
-		Pt.setElement(5,5,getPt66(e.getElement(1,2)));
-		return Pt;
+		IMatrix pt = new IMatrix(6, 6);
+		pt.setElement(0, 0, getPt11(e.getElement(0, 0)));
+		pt.setElement(0, 1, getPt12(e.getElement(0, 1)));
+		pt.setElement(0, 2, getPt13(e.getElement(0, 2)));
+		pt.setElement(1, 0, getPt21(e.getElement(1, 0)));
+		pt.setElement(1, 1, getPt22(e.getElement(1, 1)));
+		pt.setElement(1, 2, getPt23(e.getElement(1, 2)));
+		pt.setElement(2, 0, getPt31(e.getElement(2, 0)));
+		pt.setElement(2, 1, getPt32(e.getElement(2, 1)));
+		pt.setElement(2, 2, getPt33(e.getElement(2, 2)));
+		pt.setElement(3, 3, getPt44(e.getElement(0, 1)));
+		pt.setElement(4, 4, getPt55(e.getElement(0, 2)));
+		pt.setElement(5, 5, getPt66(e.getElement(1, 2)));
+		return pt;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt11(double)
+	/**
+	 * 
+	 * @param e11 e11
+	 * @return pt11
 	 */
 	private double getPt11(double e11) {
-		double x=0;
-		if (e11>this.getMaterialValues(VonMises.YIELDING).doubleValue()/this.getMaterialValues(VonMises.ELASTICITY).doubleValue()){
-			x=this.getMaterialValues(VonMises.HARDENING_MODULUS).doubleValue();
+		double x = 0;
+		if (e11 > this.getMaterialValues(VonMises.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue()) {
+			x = this.getMaterialValues(VonMises.HARDENING_MODULUS).doubleValue();
 		}
-		if (e11>=-this.getMaterialValues(VonMises.YIELDING).doubleValue()/this.getMaterialValues(VonMises.ELASTICITY).doubleValue()&e11<=this.getMaterialValues(VonMises.YIELDING).doubleValue()/this.getMaterialValues(VonMises.ELASTICITY).doubleValue()){
-			x=this.getMaterialValues(VonMises.ELASTICITY).doubleValue();
+		if (e11 >= -this.getMaterialValues(VonMises.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue() & e11 <= this.getMaterialValues(VonMises.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue()) {
+			x = this.getMaterialValues(VonMises.ELASTICITY).doubleValue();
 		}
-		if (e11<-this.getMaterialValues(VonMises.YIELDING).doubleValue()/this.getMaterialValues(VonMises.ELASTICITY).doubleValue()){
-			x=this.getMaterialValues(VonMises.HARDENING_MODULUS).doubleValue();
+		if (e11 < -this.getMaterialValues(VonMises.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue()) {
+			x = this.getMaterialValues(VonMises.HARDENING_MODULUS).doubleValue();
 		}
 		return x;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt12(double)
+	/**
+	 * 
+	 * @param e12 e12
+	 * @return pt12
 	 */
 	private double getPt12(double e12) {
 		return this.getMaterialValues(VonMises.POISSON).doubleValue();
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt13(double)
+	/**
+	 * 
+	 * @param e13 e13
+	 * @return pt13
 	 */
 	private double getPt13(double e13) {
 		return this.getMaterialValues(VonMises.POISSON).doubleValue();
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt21(double)
+	/**
+	 * 
+	 * @param e21 e21
+	 * @return pt21
 	 */
 	private double getPt21(double e21) {
 		return this.getMaterialValues(VonMises.POISSON).doubleValue();
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt22(double)
+	/**
+	 * 
+	 * @param e22 e22
+	 * @return pt22
 	 */
 	private double getPt22(double e22) {
-		double x=0;
-		if (e22>this.getMaterialValues(VonMises.YIELDING).doubleValue()/this.getMaterialValues(VonMises.ELASTICITY).doubleValue()){
-			x=this.getMaterialValues(VonMises.HARDENING_MODULUS).doubleValue();
+		double x = 0;
+		if (e22 > this.getMaterialValues(VonMises.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue()) {
+			x = this.getMaterialValues(VonMises.HARDENING_MODULUS).doubleValue();
 		}
-		if (e22>=-this.getMaterialValues(VonMises.YIELDING).doubleValue()/this.getMaterialValues(VonMises.ELASTICITY).doubleValue()&e22<=this.getMaterialValues(VonMises.YIELDING).doubleValue()/this.getMaterialValues(VonMises.ELASTICITY).doubleValue()){
-			x=this.getMaterialValues(VonMises.ELASTICITY).doubleValue();
+		if (e22 >= -this.getMaterialValues(VonMises.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue() & e22 <= this.getMaterialValues(VonMises.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue()) {
+			x = this.getMaterialValues(VonMises.ELASTICITY).doubleValue();
 		}
-		if (e22<-this.getMaterialValues(VonMises.YIELDING).doubleValue()/this.getMaterialValues(VonMises.ELASTICITY).doubleValue()){
-			x=this.getMaterialValues(VonMises.HARDENING_MODULUS).doubleValue();
+		if (e22 < -this.getMaterialValues(VonMises.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue()) {
+			x = this.getMaterialValues(VonMises.HARDENING_MODULUS).doubleValue();
 		}
 		return x;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt23(double)
+	/**
+	 * 
+	 * @param e23 e23
+	 * @return pt23
 	 */
 	private double getPt23(double e23) {
 		return this.getMaterialValues(VonMises.POISSON).doubleValue();
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt31(double)
+	/**
+	 * 
+	 * @param e31 e31
+	 * @return pt31
 	 */
 	private double getPt31(double e31) {
 		return this.getMaterialValues(VonMises.POISSON).doubleValue();
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt32(double)
+	/**
+	 * 
+	 * @param e32 e32
+	 * @return pt32
 	 */
 	private double getPt32(double e32) {
 		return this.getMaterialValues(VonMises.POISSON).doubleValue();
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt33(double)
+	/**
+	 * 
+	 * @param e33 e33
+	 * @return pt33
 	 */
 	private double getPt33(double e33) {
-		double x=0;
-		if (e33>this.getMaterialValues(VonMises.YIELDING).doubleValue()/this.getMaterialValues(VonMises.ELASTICITY).doubleValue()){
-			x=this.getMaterialValues(VonMises.HARDENING_MODULUS).doubleValue();
+		double x = 0;
+		if (e33 > this.getMaterialValues(VonMises.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue()) {
+			x = this.getMaterialValues(VonMises.HARDENING_MODULUS).doubleValue();
 		}
-		if (e33>=-this.getMaterialValues(VonMises.YIELDING).doubleValue()/this.getMaterialValues(VonMises.ELASTICITY).doubleValue()&e33<=this.getMaterialValues(VonMises.YIELDING).doubleValue()/this.getMaterialValues(VonMises.ELASTICITY).doubleValue()){
-			x=this.getMaterialValues(VonMises.ELASTICITY).doubleValue();
+		if (e33 >= -this.getMaterialValues(VonMises.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue() & e33 <= this.getMaterialValues(VonMises.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue()) {
+			x = this.getMaterialValues(VonMises.ELASTICITY).doubleValue();
 		}
-		if (e33<-this.getMaterialValues(VonMises.YIELDING).doubleValue()/this.getMaterialValues(VonMises.ELASTICITY).doubleValue()){
-			x=this.getMaterialValues(VonMises.HARDENING_MODULUS).doubleValue();
+		if (e33 < -this.getMaterialValues(VonMises.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue()) {
+			x = this.getMaterialValues(VonMises.HARDENING_MODULUS).doubleValue();
 		}
 		return x;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt44(double)
+	/**
+	 * 
+	 * @param e44 e44
+	 * @return pt44
 	 */
 	private double getPt44(double e44) {
 		return this.getShearModulus();
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt55(double)
+	/**
+	 * 
+	 * @param e55 e55
+	 * @return pt55
 	 */
 	private double getPt55(double e55) {
 		return this.getShearModulus();
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPt66(double)
+	/**
+	 * 
+	 * @param e66 e66
+	 * @return pt66
 	 */
 	private double getPt66(double e66) {
 		return this.getShearModulus();
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs()
-	 */
+	/** {@inheritDoc} */
+	@Override
 	public IMatrix getPs() {
-		IMatrix Pt = new IMatrix(6,6);
-		Pt.setElement(0,0,this.getMaterialValues(VonMises.ELASTICITY).doubleValue());
-		Pt.setElement(0,1,this.getMaterialValues(VonMises.POISSON).doubleValue());
-		Pt.setElement(0,2,this.getMaterialValues(VonMises.POISSON).doubleValue());
-		Pt.setElement(1,0,this.getMaterialValues(VonMises.POISSON).doubleValue());
-		Pt.setElement(1,1,this.getMaterialValues(VonMises.ELASTICITY).doubleValue());
-		Pt.setElement(1,2,this.getMaterialValues(VonMises.POISSON).doubleValue());
-		Pt.setElement(2,0,this.getMaterialValues(VonMises.POISSON).doubleValue());
-		Pt.setElement(2,1,this.getMaterialValues(VonMises.POISSON).doubleValue());
-		Pt.setElement(2,2,this.getMaterialValues(VonMises.ELASTICITY).doubleValue());
-		Pt.setElement(3,3,this.getShearModulus());
-		Pt.setElement(4,4,this.getShearModulus());
-		Pt.setElement(5,5,this.getShearModulus());
-		return Pt;
+		IMatrix pt = new IMatrix(6, 6);
+		pt.setElement(0, 0, this.getMaterialValues(VonMises.ELASTICITY).doubleValue());
+		pt.setElement(0, 1, this.getMaterialValues(VonMises.POISSON).doubleValue());
+		pt.setElement(0, 2, this.getMaterialValues(VonMises.POISSON).doubleValue());
+		pt.setElement(1, 0, this.getMaterialValues(VonMises.POISSON).doubleValue());
+		pt.setElement(1, 1, this.getMaterialValues(VonMises.ELASTICITY).doubleValue());
+		pt.setElement(1, 2, this.getMaterialValues(VonMises.POISSON).doubleValue());
+		pt.setElement(2, 0, this.getMaterialValues(VonMises.POISSON).doubleValue());
+		pt.setElement(2, 1, this.getMaterialValues(VonMises.POISSON).doubleValue());
+		pt.setElement(2, 2, this.getMaterialValues(VonMises.ELASTICITY).doubleValue());
+		pt.setElement(3, 3, this.getShearModulus());
+		pt.setElement(4, 4, this.getShearModulus());
+		pt.setElement(5, 5, this.getShearModulus());
+		return pt;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs(br.ufmg.dees.insane.util.IMatrix)
-	 */
+	/** {@inheritDoc} */
+	@Override
 	public IMatrix getPs(IMatrix e) {
-		IMatrix Pt = new IMatrix(6,6);
-		Pt.setElement(0,0,getPs11(e.getElement(0,0)));
-		Pt.setElement(0,1,getPs12(e.getElement(0,1)));
-		Pt.setElement(0,2,getPs13(e.getElement(0,2)));
-		Pt.setElement(1,0,getPs21(e.getElement(1,0)));
-		Pt.setElement(1,1,getPs22(e.getElement(1,1)));
-		Pt.setElement(1,2,getPs23(e.getElement(1,2)));
-		Pt.setElement(2,0,getPs31(e.getElement(2,0)));
-		Pt.setElement(2,1,getPs32(e.getElement(2,1)));
-		Pt.setElement(2,2,getPs33(e.getElement(2,2)));
-		Pt.setElement(3,3,getPt44(e.getElement(0,1)));
-		Pt.setElement(4,4,getPt55(e.getElement(0,2)));
-		Pt.setElement(5,5,getPt66(e.getElement(1,2)));
-		return Pt;
+		IMatrix pt = new IMatrix(6, 6);
+		pt.setElement(0, 0, getPs11(e.getElement(0, 0)));
+		pt.setElement(0, 1, getPs12(e.getElement(0, 1)));
+		pt.setElement(0, 2, getPs13(e.getElement(0, 2)));
+		pt.setElement(1, 0, getPs21(e.getElement(1, 0)));
+		pt.setElement(1, 1, getPs22(e.getElement(1, 1)));
+		pt.setElement(1, 2, getPs23(e.getElement(1, 2)));
+		pt.setElement(2, 0, getPs31(e.getElement(2, 0)));
+		pt.setElement(2, 1, getPs32(e.getElement(2, 1)));
+		pt.setElement(2, 2, getPs33(e.getElement(2, 2)));
+		pt.setElement(3, 3, getPt44(e.getElement(0, 1)));
+		pt.setElement(4, 4, getPt55(e.getElement(0, 2)));
+		pt.setElement(5, 5, getPt66(e.getElement(1, 2)));
+		return pt;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs11(double)
+	/**
+	 * 
+	 * @param e11 e11
+	 * @return ps11
 	 */
 	private double getPs11(double e11) {
-		double x=0;
-		if (e11>this.getMaterialValues(VonMises.YIELDING).doubleValue()/this.getMaterialValues(VonMises.ELASTICITY).doubleValue()){
-			x=(this.getMaterialValues(VonMises.YIELDING).doubleValue()+(this.getMaterialValues(VonMises.HARDENING_MODULUS).doubleValue()*(e11 - (this.getMaterialValues(VonMises.YIELDING).doubleValue()/this.getMaterialValues(VonMises.ELASTICITY).doubleValue()))))/e11;
+		double x = 0;
+		if (e11 > this.getMaterialValues(VonMises.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue()) {
+			x = (this.getMaterialValues(VonMises.YIELDING).doubleValue() + (this.getMaterialValues(VonMises.HARDENING_MODULUS).doubleValue() * (e11 - (this.getMaterialValues(VonMises.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue())))) / e11;
 		}
-		if (e11>=-this.getMaterialValues(VonMises.YIELDING).doubleValue()/this.getMaterialValues(VonMises.ELASTICITY).doubleValue()&e11<=this.getMaterialValues(VonMises.YIELDING).doubleValue()/this.getMaterialValues(VonMises.ELASTICITY).doubleValue()){
-			x=this.getMaterialValues(VonMises.ELASTICITY).doubleValue();
+		if (e11 >= -this.getMaterialValues(VonMises.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue() & e11 <= this.getMaterialValues(VonMises.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue()) {
+			x = this.getMaterialValues(VonMises.ELASTICITY).doubleValue();
 		}
-		if (e11<-this.getMaterialValues(VonMises.YIELDING).doubleValue()/this.getMaterialValues(VonMises.ELASTICITY).doubleValue()){
-			x=(this.getMaterialValues(VonMises.YIELDING).doubleValue()+(this.getMaterialValues(VonMises.HARDENING_MODULUS).doubleValue()*(-e11 - (this.getMaterialValues(VonMises.YIELDING).doubleValue()/this.getMaterialValues(VonMises.ELASTICITY).doubleValue()))))/-e11;
+		if (e11 < -this.getMaterialValues(VonMises.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue()) {
+			x = (this.getMaterialValues(VonMises.YIELDING).doubleValue() + (this.getMaterialValues(VonMises.HARDENING_MODULUS).doubleValue() * (-e11 - (this.getMaterialValues(VonMises.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue())))) / -e11;
 		}
 		return x;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs12(double)
+	/**
+	 * 
+	 * @param e12 e12
+	 * @return ps12
 	 */
 	private double getPs12(double e12) {
 		return this.getMaterialValues(VonMises.POISSON).doubleValue();
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs13(double)
+	/**
+	 * 
+	 * @param e13 e13
+	 * @return ps13
 	 */
 	private double getPs13(double e13) {
 		return this.getMaterialValues(VonMises.POISSON).doubleValue();
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs21(double)
+	/**
+	 * 
+	 * @param e21 e21
+	 * @return ps21
 	 */
 	private double getPs21(double e21) {
 		return this.getMaterialValues(VonMises.POISSON).doubleValue();
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs22(double)
+	/**
+	 * 
+	 * @param e22 e22
+	 * @return ps22
 	 */
 	private double getPs22(double e22) {
-		double x=0;
-		if (e22>this.getMaterialValues(VonMises.YIELDING).doubleValue()/this.getMaterialValues(VonMises.ELASTICITY).doubleValue()){
-			x=(this.getMaterialValues(VonMises.YIELDING).doubleValue()+(this.getMaterialValues(VonMises.HARDENING_MODULUS).doubleValue()*(e22 - (this.getMaterialValues(VonMises.YIELDING).doubleValue()/this.getMaterialValues(VonMises.ELASTICITY).doubleValue()))))/e22;
+		double x = 0;
+		if (e22 > this.getMaterialValues(VonMises.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue()) {
+			x = (this.getMaterialValues(VonMises.YIELDING).doubleValue() + (this.getMaterialValues(VonMises.HARDENING_MODULUS).doubleValue() * (e22 - (this.getMaterialValues(VonMises.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue())))) / e22;
 		}
-		if (e22>=-this.getMaterialValues(VonMises.YIELDING).doubleValue()/this.getMaterialValues(VonMises.ELASTICITY).doubleValue()&e22<=this.getMaterialValues(VonMises.YIELDING).doubleValue()/this.getMaterialValues(VonMises.ELASTICITY).doubleValue()){
-			x=this.getMaterialValues(VonMises.ELASTICITY).doubleValue();
+		if (e22 >= -this.getMaterialValues(VonMises.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue() & e22 <= this.getMaterialValues(VonMises.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue()) {
+			x = this.getMaterialValues(VonMises.ELASTICITY).doubleValue();
 		}
-		if (e22<-this.getMaterialValues(VonMises.YIELDING).doubleValue()/this.getMaterialValues(VonMises.ELASTICITY).doubleValue()){
-			x=(this.getMaterialValues(VonMises.YIELDING).doubleValue()+(this.getMaterialValues(VonMises.HARDENING_MODULUS).doubleValue()*(e22 - (this.getMaterialValues(VonMises.YIELDING).doubleValue()/this.getMaterialValues(VonMises.ELASTICITY).doubleValue()))))/e22;
+		if (e22 < -this.getMaterialValues(VonMises.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue()) {
+			x = (this.getMaterialValues(VonMises.YIELDING).doubleValue() + (this.getMaterialValues(VonMises.HARDENING_MODULUS).doubleValue() * (e22 - (this.getMaterialValues(VonMises.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue())))) / e22;
 		}
 		return x;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs23(double)
+	/**
+	 * 
+	 * @param e23 e23
+	 * @return ps23
 	 */
 	private double getPs23(double e23) {
 		return this.getMaterialValues(VonMises.POISSON).doubleValue();
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs31(double)
+	/**
+	 * 
+	 * @param e31 e31
+	 * @return ps31
 	 */
 	private double getPs31(double e31) {
 		return this.getMaterialValues(VonMises.POISSON).doubleValue();
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs32(double)
+	/**
+	 * 
+	 * @param e32 e32
+	 * @return ps32
 	 */
 	private double getPs32(double e32) {
-		return this.getMaterialValues(VonMises.POISSON).doubleValue();    }
+		return this.getMaterialValues(VonMises.POISSON).doubleValue();
+	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getPs33(double)
+	/**
+	 * 
+	 * @param e33 e33
+	 * @return ps33
 	 */
 	private double getPs33(double e33) {
-		double x=0;
-		if (e33>this.getMaterialValues(VonMises.YIELDING).doubleValue()/this.getMaterialValues(VonMises.ELASTICITY).doubleValue()){
-			x=(this.getMaterialValues(VonMises.YIELDING).doubleValue()+(this.getMaterialValues(VonMises.HARDENING_MODULUS).doubleValue()*(e33 - (this.getMaterialValues(VonMises.YIELDING).doubleValue()/this.getMaterialValues(VonMises.ELASTICITY).doubleValue()))))/e33;
+		double x = 0;
+		if (e33 > this.getMaterialValues(VonMises.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue()) {
+			x = (this.getMaterialValues(VonMises.YIELDING).doubleValue() + (this.getMaterialValues(VonMises.HARDENING_MODULUS).doubleValue() * (e33 - (this.getMaterialValues(VonMises.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue())))) / e33;
 		}
-		if (e33>=-this.getMaterialValues(VonMises.YIELDING).doubleValue()/this.getMaterialValues(VonMises.ELASTICITY).doubleValue()&e33<=this.getMaterialValues(VonMises.YIELDING).doubleValue()/this.getMaterialValues(VonMises.ELASTICITY).doubleValue()){
-			x=this.getMaterialValues(VonMises.ELASTICITY).doubleValue();
+		if (e33 >= -this.getMaterialValues(VonMises.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue() & e33 <= this.getMaterialValues(VonMises.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue()) {
+			x = this.getMaterialValues(VonMises.ELASTICITY).doubleValue();
 		}
-		if (e33<-this.getMaterialValues(VonMises.YIELDING).doubleValue()/this.getMaterialValues(VonMises.ELASTICITY).doubleValue()){
-			x=(this.getMaterialValues(VonMises.YIELDING).doubleValue()+(this.getMaterialValues(VonMises.HARDENING_MODULUS).doubleValue()*(e33 - (this.getMaterialValues(VonMises.YIELDING).doubleValue()/this.getMaterialValues(VonMises.ELASTICITY).doubleValue()))))/e33;
+		if (e33 < -this.getMaterialValues(VonMises.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue()) {
+			x = (this.getMaterialValues(VonMises.YIELDING).doubleValue() + (this.getMaterialValues(VonMises.HARDENING_MODULUS).doubleValue() * (e33 - (this.getMaterialValues(VonMises.YIELDING).doubleValue() / this.getMaterialValues(VonMises.ELASTICITY).doubleValue())))) / e33;
 		}
 		return x;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getUnload()
-	 */
+	/** {@inheritDoc} */
+	@Override
 	public IMatrix getUnload() {
-		IMatrix Unload = new IMatrix(6,6);
-		Unload.setElement(0,0,this.getMaterialValues(VonMises.ELASTICITY).doubleValue());
-		Unload.setElement(1,1,this.getMaterialValues(VonMises.ELASTICITY).doubleValue());
-		Unload.setElement(2,2,this.getMaterialValues(VonMises.ELASTICITY).doubleValue());
-		Unload.setElement(3,3,this.getShearModulus());
-		Unload.setElement(4,4,this.getShearModulus());
-		Unload.setElement(5,5,this.getShearModulus());        
-		return Unload;
+		IMatrix unload = new IMatrix(6, 6);
+		unload.setElement(0, 0, this.getMaterialValues(VonMises.ELASTICITY).doubleValue());
+		unload.setElement(1, 1, this.getMaterialValues(VonMises.ELASTICITY).doubleValue());
+		unload.setElement(2, 2, this.getMaterialValues(VonMises.ELASTICITY).doubleValue());
+		unload.setElement(3, 3, this.getShearModulus());
+		unload.setElement(4, 4, this.getShearModulus());
+		unload.setElement(5, 5, this.getShearModulus());
+		return unload;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getUnload(br.ufmg.dees.insane.util.IMatrix)
-	 */
+	/** {@inheritDoc} */
+	@Override
 	public IMatrix getUnload(IMatrix e) {
 		return this.getUnload();
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getLabel()
-	 */
+	/** {@inheritDoc} */
+	@Override
 	public String getLabel() {
 		return label;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#setLabel(java.lang.String)
-	 */
+	/** {@inheritDoc} */
+	@Override
 	public void setLabel(String m) {
 		this.label = m;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.materialMedia.material.Material#getMaterialValues()
-	 */
+	/** {@inheritDoc} */
+	@Override
 	public HashMap<String, Double> getMaterialValues() {
 		return this.materialValues;
 	}
+
 }

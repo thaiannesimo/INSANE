@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -127,7 +127,7 @@ public interface Material {
 	/** 
 	 * Sets a material value at a key of material Values.
 	 * @param key The key to set the material values.
-	 * @param pv The material values to set.
+	 * @param d The values to set.
 	 */
 	public abstract void setMaterialValues(String key, double d);
 
@@ -138,7 +138,7 @@ public interface Material {
 	public abstract IMatrix getPt();
 	
 	/** 
-	 * Returns a matrix with the tangent material properties at the informed internal variable e
+	 * Returns a matrix with the tangent material properties at the informed internal variable e.
 	 * @param e a matrix representing the material point internal variable.
 	 * @return a matrix with the tangent material properties at the informed internal variable e.
 	 */
@@ -151,7 +151,7 @@ public interface Material {
 	public abstract IMatrix getPs();
 
 	/** 
-	 * Returns a matrix with the secant material properties at the informed internal variable e
+	 * Returns a matrix with the secant material properties at the informed internal variable e.
 	 * @param e a matrix representing the material point internal variable.
 	 * @return a matrix with the secant material properties at the informed internal variable e.
 	 */
@@ -159,6 +159,7 @@ public interface Material {
 
 	/** 
 	 * Returns the matrix with the material properties for unloading path of this Material at the informed internal variable e.
+	 * @param e matrix
 	 * @return a The matrix with the material properties for unloading path of this Material at the informed internal variable e.
 	 */
 	public abstract IMatrix getUnload(IMatrix e);
