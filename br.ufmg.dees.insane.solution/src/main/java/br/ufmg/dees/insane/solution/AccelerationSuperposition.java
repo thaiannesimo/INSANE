@@ -53,7 +53,7 @@ public class AccelerationSuperposition extends ModeSuperposition {
 		//Elastic Body Motion
 		this.duhamel();
 		//The pseudostatic calculation that follows should be removed in the final program (Leibnitz)
-		this.getCuu().LUD(l, vec);
+		this.getCuu().lud(l, vec);
 		pseudoStatic.LUDBackSolve(l, this.getEndForces(), vec);
 		this.getX().set(pseudoStatic);
 		for (int i = this.getMyModal().getNumOfNullEigenValues(); i < this.getMyModal().getNumOfModes(); i++) {
