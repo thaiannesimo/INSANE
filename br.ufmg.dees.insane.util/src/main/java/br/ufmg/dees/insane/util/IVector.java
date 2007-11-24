@@ -632,7 +632,7 @@ public class IVector implements Serializable, Cloneable {
 		IVector coeficients = new IVector(a);
 		IMatrix lu = new IMatrix(a,a);
 		IVector p = new IVector(a);
-		aux.LUD(lu, p);
+		aux.lud(lu, p);
 		coeficients.LUDBackSolve(lu, this, p);
 		return (coeficients);
 	}
@@ -653,7 +653,7 @@ public class IVector implements Serializable, Cloneable {
 		IVector coeficients = new IVector(a);
 		IMatrix lu = new IMatrix(a,a);
 		IVector p = new IVector(a);
-		aux.LUD(lu, p);
+		aux.lud(lu, p);
 		coeficients.LUDBackSolve(lu, this, p);
 		return (coeficients);
 	}

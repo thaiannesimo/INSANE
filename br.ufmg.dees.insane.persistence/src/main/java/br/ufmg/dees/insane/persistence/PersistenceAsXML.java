@@ -1033,31 +1033,31 @@ public class PersistenceAsXML implements Persistence, Observer {
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Ec0"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(Concrete.Ec0, Double.parseDouble(text));
+							mat.setMaterialValues(Concrete.E_C0, Double.parseDouble(text));
 						}
 						// Read "<Ecm ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Ecm"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(Concrete.Ecm, Double.parseDouble(text));
+							mat.setMaterialValues(Concrete.E_CM, Double.parseDouble(text));
 						}
 						// Read "<Fcm ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Fcm"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(Concrete.Fcm, Double.parseDouble(text));
+							mat.setMaterialValues(Concrete.F_CM, Double.parseDouble(text));
 						}
 						// Read "<Dc1 ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Dc1"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(Concrete.Dc1, Double.parseDouble(text));
+							mat.setMaterialValues(Concrete.D_C1, Double.parseDouble(text));
 						}
 						// Read "<Dcu ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Dcu"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(Concrete.Dcu, Double.parseDouble(text));
+							mat.setMaterialValues(Concrete.D_CU, Double.parseDouble(text));
 						}
 						// Read "<ShearModulus ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "ShearModulus"));
@@ -1099,31 +1099,31 @@ public class PersistenceAsXML implements Persistence, Observer {
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Fck"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(Concrete.Fck, Double.parseDouble(text));
+							mat.setMaterialValues(Concrete.F_CK, Double.parseDouble(text));
 						}
 						// Read "<Fc ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Fc"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(Concrete.Fc, Double.parseDouble(text));
+							mat.setMaterialValues(Concrete.F_C, Double.parseDouble(text));
 						}
 						// Read "<Ft ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Ft"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(Concrete.Ft, Double.parseDouble(text));
+							mat.setMaterialValues(Concrete.F_T, Double.parseDouble(text));
 						}
 						// Read "<ec ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "ec"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(Concrete.ec, Double.parseDouble(text));
+							mat.setMaterialValues(Concrete.E_C, Double.parseDouble(text));
 						}
 						// Read "<et ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "et"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(Concrete.et, Double.parseDouble(text));
+							mat.setMaterialValues(Concrete.E_T, Double.parseDouble(text));
 						}
 						// Read "<E0 ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "E0"));
@@ -1135,13 +1135,13 @@ public class PersistenceAsXML implements Persistence, Observer {
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Es"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(Concrete.Es, Double.parseDouble(text));
+							mat.setMaterialValues(Concrete.E_S, Double.parseDouble(text));
 						}
 						// Read "<gf ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "gf"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(Concrete.gf, Double.parseDouble(text));
+							mat.setMaterialValues(Concrete.GF, Double.parseDouble(text));
 						}
 						// Read "<beta ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "BETA"));
@@ -1177,79 +1177,79 @@ public class PersistenceAsXML implements Persistence, Observer {
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "a1"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(MicroplaneMaterial.a1, Double.parseDouble(text));
+							mat.setMaterialValues(MicroplaneMaterial.A1, Double.parseDouble(text));
 						}
 						// Read "<p1 ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "p1"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(MicroplaneMaterial.p1, Double.parseDouble(text));
+							mat.setMaterialValues(MicroplaneMaterial.P1, Double.parseDouble(text));
 						}
 						// Read "<a ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "a"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(MicroplaneMaterial.a, Double.parseDouble(text));
+							mat.setMaterialValues(MicroplaneMaterial.A, Double.parseDouble(text));
 						}
 						// Read "<b ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "b"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(MicroplaneMaterial.b, Double.parseDouble(text));
+							mat.setMaterialValues(MicroplaneMaterial.B, Double.parseDouble(text));
 						}
 						// Read "<p ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "p"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(MicroplaneMaterial.p, Double.parseDouble(text));
+							mat.setMaterialValues(MicroplaneMaterial.P, Double.parseDouble(text));
 						}
 						// Read "<q ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "q"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(MicroplaneMaterial.q, Double.parseDouble(text));
+							mat.setMaterialValues(MicroplaneMaterial.Q, Double.parseDouble(text));
 						}
 						// Read "<a2 ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "a2"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(MicroplaneMaterial.a2, Double.parseDouble(text));
+							mat.setMaterialValues(MicroplaneMaterial.A2, Double.parseDouble(text));
 						}
 						// Read "<p2 ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "p2"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(MicroplaneMaterial.p2, Double.parseDouble(text));
+							mat.setMaterialValues(MicroplaneMaterial.P2, Double.parseDouble(text));
 						}
 						// Read "<a3 ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "a3"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(MicroplaneMaterial.a3, Double.parseDouble(text));
+							mat.setMaterialValues(MicroplaneMaterial.A3, Double.parseDouble(text));
 						}
 						// Read "<p3 ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "p3"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(MicroplaneMaterial.p3, Double.parseDouble(text));
+							mat.setMaterialValues(MicroplaneMaterial.P3, Double.parseDouble(text));
 						}
 						// Read "<etaO ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "etaO"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(MicroplaneMaterial.etaO, Double.parseDouble(text));
+							mat.setMaterialValues(MicroplaneMaterial.ETAO, Double.parseDouble(text));
 						}
 						// Read "<ka ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "ka"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(MicroplaneMaterial.ka, Double.parseDouble(text));
+							mat.setMaterialValues(MicroplaneMaterial.KA, Double.parseDouble(text));
 						}
 						// Read "<a3O ...>"
 						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "a30"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							mat.setMaterialValues(MicroplaneMaterial.a30, Double.parseDouble(text));
+							mat.setMaterialValues(MicroplaneMaterial.A30, Double.parseDouble(text));
 						}
 
 						model.add(mat);
@@ -2680,38 +2680,38 @@ public class PersistenceAsXML implements Persistence, Observer {
 					elmMaterial.addChild(elmHardeningModulus);										
 				}
 
-				if (material.getMaterialValues().containsKey(Concrete.Fck)) {
+				if (material.getMaterialValues().containsKey(Concrete.F_CK)) {
 					// Creating element "Fck"
 					OMElement elmFck = fac.createOMElement("Fck", null);
-					elmFck.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Concrete.Fck))));
+					elmFck.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Concrete.F_CK))));
 					elmMaterial.addChild(elmFck);										
 				}
 
-				if (material.getMaterialValues().containsKey(Concrete.Fc)) {
+				if (material.getMaterialValues().containsKey(Concrete.F_C)) {
 					// Creating element "Fc"
 					OMElement elmFc = fac.createOMElement("Fc", null);
-					elmFc.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Concrete.Fc))));
+					elmFc.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Concrete.F_C))));
 					elmMaterial.addChild(elmFc);										
 				}
 
-				if (material.getMaterialValues().containsKey(Concrete.Ft)) {
+				if (material.getMaterialValues().containsKey(Concrete.F_T)) {
 					// Creating element "Ft"
 					OMElement elmFt = fac.createOMElement("Ft", null);
-					elmFt.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Concrete.Ft))));
+					elmFt.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Concrete.F_T))));
 					elmMaterial.addChild(elmFt);										
 				}
 
-				if (material.getMaterialValues().containsKey(Concrete.ec)) {
+				if (material.getMaterialValues().containsKey(Concrete.E_C)) {
 					// Creating element "ec"
 					OMElement elmec = fac.createOMElement("ec", null);
-					elmec.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Concrete.ec))));
+					elmec.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Concrete.E_C))));
 					elmMaterial.addChild(elmec);										
 				}
 
-				if (material.getMaterialValues().containsKey(Concrete.et)) {
+				if (material.getMaterialValues().containsKey(Concrete.E_T)) {
 					// Creating element "et"
 					OMElement elmet = fac.createOMElement("et", null);
-					elmet.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Concrete.et))));
+					elmet.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Concrete.E_T))));
 					elmMaterial.addChild(elmet);										
 				}
 
@@ -2721,17 +2721,17 @@ public class PersistenceAsXML implements Persistence, Observer {
 					elmE0.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Concrete.E0))));
 					elmMaterial.addChild(elmE0);										
 				}
-				if (material.getMaterialValues().containsKey(Concrete.Es)) {
+				if (material.getMaterialValues().containsKey(Concrete.E_S)) {
 					// Creating element "Es"
 					OMElement elmEs = fac.createOMElement("Es", null);
-					elmEs.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Concrete.Es))));
+					elmEs.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Concrete.E_S))));
 					elmMaterial.addChild(elmEs);										
 				}
 
-				if (material.getMaterialValues().containsKey(Concrete.gf)) {
+				if (material.getMaterialValues().containsKey(Concrete.GF)) {
 					// Creating element "gf"
 					OMElement elmgf = fac.createOMElement("gf", null);
-					elmgf.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Concrete.gf))));
+					elmgf.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Concrete.GF))));
 					elmMaterial.addChild(elmgf);										
 				}
 				if (material.getMaterialValues().containsKey(Concrete.BETA)) {
@@ -2741,37 +2741,37 @@ public class PersistenceAsXML implements Persistence, Observer {
 					elmMaterial.addChild(elmBETA);										
 				}
 
-				if (material.getMaterialValues().containsKey(Concrete.Ec0)) {
+				if (material.getMaterialValues().containsKey(Concrete.E_C0)) {
 					// Creating element "Ec0"
 					OMElement elmEc0 = fac.createOMElement("Ec0", null);
-					elmEc0.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Concrete.Ec0))));
+					elmEc0.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Concrete.E_C0))));
 					elmMaterial.addChild(elmEc0);										
 				}
-				if (material.getMaterialValues().containsKey(Concrete.Ecm)) {
+				if (material.getMaterialValues().containsKey(Concrete.E_CM)) {
 					// Creating element "Ecm"
 					OMElement elmEcm = fac.createOMElement("Ecm", null);
-					elmEcm.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Concrete.Ecm))));
+					elmEcm.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Concrete.E_CM))));
 					elmMaterial.addChild(elmEcm);										
 				}
 
-				if (material.getMaterialValues().containsKey(Concrete.Fcm)) {
+				if (material.getMaterialValues().containsKey(Concrete.F_CM)) {
 					// Creating element "Fcm"
 					OMElement elmFcm = fac.createOMElement("Fcm", null);
-					elmFcm.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Concrete.Fcm))));
+					elmFcm.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Concrete.F_CM))));
 					elmMaterial.addChild(elmFcm);										
 				}
 
-				if (material.getMaterialValues().containsKey(Concrete.Dc1)) {
+				if (material.getMaterialValues().containsKey(Concrete.D_C1)) {
 					// Creating element "Dc1"
 					OMElement elmDc1 = fac.createOMElement("Dc1", null);
-					elmDc1.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Concrete.Dc1))));
+					elmDc1.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Concrete.D_C1))));
 					elmMaterial.addChild(elmDc1);										
 				}
 
-				if (material.getMaterialValues().containsKey(Concrete.Dcu)) {
+				if (material.getMaterialValues().containsKey(Concrete.D_CU)) {
 					// Creating element "Dcu"
 					OMElement elmDcu = fac.createOMElement("Dcu", null);
-					elmDcu.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Concrete.Dcu))));
+					elmDcu.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(Concrete.D_CU))));
 					elmMaterial.addChild(elmDcu);										
 				}
 
@@ -2803,94 +2803,94 @@ public class PersistenceAsXML implements Persistence, Observer {
 					elmMaterial.addChild(elmEta);										
 				}
 
-				if (material.getMaterialValues().containsKey(MicroplaneMaterial.a1)) {
+				if (material.getMaterialValues().containsKey(MicroplaneMaterial.A1)) {
 					// Creating element "a1"
 					OMElement elmA1 = fac.createOMElement("a1", null);
-					elmA1.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicroplaneMaterial.a1))));
+					elmA1.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicroplaneMaterial.A1))));
 					elmMaterial.addChild(elmA1);										
 				}
 
-				if (material.getMaterialValues().containsKey(MicroplaneMaterial.p1)) {
+				if (material.getMaterialValues().containsKey(MicroplaneMaterial.P1)) {
 					// Creating element "p1"
 					OMElement elmP1 = fac.createOMElement("p1", null);
-					elmP1.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicroplaneMaterial.p1))));
+					elmP1.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicroplaneMaterial.P1))));
 					elmMaterial.addChild(elmP1);										
 				}
 
-				if (material.getMaterialValues().containsKey(MicroplaneMaterial.a)) {
+				if (material.getMaterialValues().containsKey(MicroplaneMaterial.A)) {
 					// Creating element "a"
 					OMElement elmA = fac.createOMElement("a", null);
-					elmA.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicroplaneMaterial.a))));
+					elmA.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicroplaneMaterial.A))));
 					elmMaterial.addChild(elmA);										
 				}
 
-				if (material.getMaterialValues().containsKey(MicroplaneMaterial.b)) {
+				if (material.getMaterialValues().containsKey(MicroplaneMaterial.B)) {
 					// Creating element "b"
 					OMElement elmB = fac.createOMElement("b", null);
-					elmB.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicroplaneMaterial.b))));
+					elmB.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicroplaneMaterial.B))));
 					elmMaterial.addChild(elmB);										
 				}
 
-				if (material.getMaterialValues().containsKey(MicroplaneMaterial.p)) {
+				if (material.getMaterialValues().containsKey(MicroplaneMaterial.P)) {
 					// Creating element "p"
 					OMElement elmP = fac.createOMElement("p", null);
-					elmP.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicroplaneMaterial.p))));
+					elmP.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicroplaneMaterial.P))));
 					elmMaterial.addChild(elmP);										
 				}
 
-				if (material.getMaterialValues().containsKey(MicroplaneMaterial.q)) {
+				if (material.getMaterialValues().containsKey(MicroplaneMaterial.Q)) {
 					// Creating element "q"
 					OMElement elmQ = fac.createOMElement("q", null);
-					elmQ.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicroplaneMaterial.q))));
+					elmQ.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicroplaneMaterial.Q))));
 					elmMaterial.addChild(elmQ);										
 				}
 
-				if (material.getMaterialValues().containsKey(MicroplaneMaterial.a2)) {
+				if (material.getMaterialValues().containsKey(MicroplaneMaterial.A2)) {
 					// Creating element "a2"
 					OMElement elmA2 = fac.createOMElement("a2", null);
-					elmA2.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicroplaneMaterial.a2))));
+					elmA2.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicroplaneMaterial.A2))));
 					elmMaterial.addChild(elmA2);										
 				}
 
-				if (material.getMaterialValues().containsKey(MicroplaneMaterial.p2)) {
+				if (material.getMaterialValues().containsKey(MicroplaneMaterial.P2)) {
 					// Creating element "p2"
 					OMElement elmP2 = fac.createOMElement("p2", null);
-					elmP2.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicroplaneMaterial.p2))));
+					elmP2.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicroplaneMaterial.P2))));
 					elmMaterial.addChild(elmP2);										
 				}
 
-				if (material.getMaterialValues().containsKey(MicroplaneMaterial.a3)) {
+				if (material.getMaterialValues().containsKey(MicroplaneMaterial.A3)) {
 					// Creating element "a3"
 					OMElement elmA3 = fac.createOMElement("a3", null);
-					elmA3.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicroplaneMaterial.a3))));
+					elmA3.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicroplaneMaterial.A3))));
 					elmMaterial.addChild(elmA3);										
 				}
 
-				if (material.getMaterialValues().containsKey(MicroplaneMaterial.p3)) {
+				if (material.getMaterialValues().containsKey(MicroplaneMaterial.P3)) {
 					// Creating element "p3"
 					OMElement elmP3 = fac.createOMElement("p3", null);
-					elmP3.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicroplaneMaterial.p3))));
+					elmP3.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicroplaneMaterial.P3))));
 					elmMaterial.addChild(elmP3);										
 				}
 
-				if (material.getMaterialValues().containsKey(MicroplaneMaterial.etaO)) {
+				if (material.getMaterialValues().containsKey(MicroplaneMaterial.ETAO)) {
 					// Creating element "etaO"
 					OMElement elmEtaO = fac.createOMElement("etaO", null);
-					elmEtaO.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicroplaneMaterial.etaO))));
+					elmEtaO.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicroplaneMaterial.ETAO))));
 					elmMaterial.addChild(elmEtaO);										
 				}
 
-				if (material.getMaterialValues().containsKey(MicroplaneMaterial.ka)) {
+				if (material.getMaterialValues().containsKey(MicroplaneMaterial.KA)) {
 					// Creating element "ka"
 					OMElement elmka = fac.createOMElement("ka", null);
-					elmka.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicroplaneMaterial.ka))));
+					elmka.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicroplaneMaterial.KA))));
 					elmMaterial.addChild(elmka);										
 				}
 
-				if (material.getMaterialValues().containsKey(MicroplaneMaterial.a30)) {
+				if (material.getMaterialValues().containsKey(MicroplaneMaterial.A30)) {
 					// Creating element "a3O"
 					OMElement elma3O = fac.createOMElement("a30", null);
-					elma3O.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicroplaneMaterial.a30))));
+					elma3O.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicroplaneMaterial.A30))));
 					elmMaterial.addChild(elma3O);										
 				}
 

@@ -23,10 +23,6 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-/** A class representing Microplane
- * @author Jamile Fuina
- * @since 19/09/2007
- */
 package br.ufmg.dees.insane.materialMedia.degeneration;
 
 import java.util.HashMap;
@@ -313,5 +309,4 @@ public class MicroplaneDegeneration extends Degeneration {
 		mpdg.radius = this.radius;
 		return mpdg;
 	}
-
 }

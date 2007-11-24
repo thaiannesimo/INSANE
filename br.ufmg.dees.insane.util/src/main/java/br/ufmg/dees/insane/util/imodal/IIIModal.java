@@ -43,7 +43,7 @@ public class IIIModal extends IModal implements java.io.Serializable {
 		randomPhiGenerator();
 		IMatrix LU = new IMatrix(a.getNumRow(), a.getNumCol());
 		IVector p = new IVector(a.getNumRow());
-		a.LUD(LU, p);
+		a.lud(LU, p);
 
 		double dv1 = 0, dv2 = 1;	//deviations
 

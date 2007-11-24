@@ -47,7 +47,7 @@ public class ISIModal extends IModal implements java.io.Serializable {
 	public void modalSolver() {		
 		IMatrix LU = new IMatrix(a.getNumRow(), a.getNumCol());
 		IVector p = new IVector(a.getNumRow());
-		a.LUD(LU,p);
+		a.lud(LU,p);
 
 		if(numOfModes<3 && 2*numOfModes<=a.getNumRow())
 			extendedNumOfModes = 2*numOfModes;

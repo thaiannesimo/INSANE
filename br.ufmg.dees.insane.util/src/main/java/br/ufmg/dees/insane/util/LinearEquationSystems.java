@@ -120,7 +120,7 @@ public class LinearEquationSystems implements Serializable{
 		x = new IVector(a.getNumRow());
 		IMatrix cho = new IMatrix(a.getNumRow(), a.getNumCol());
 		IVector permutation = new IVector(a.getNumRow());
-		a.LUD(cho,permutation);
+		a.lud(cho,permutation);
 		x.LUDBackSolve(cho,b,permutation);
 	}
 
@@ -142,7 +142,7 @@ public class LinearEquationSystems implements Serializable{
 		x = new IVector(m.getNumRow());
 		IMatrix cho = new IMatrix(m.getNumRow(), m.getNumCol());
 		IVector permutation = new IVector(m.getNumRow());
-		m.LUD(cho,permutation);
+		m.lud(cho,permutation);
 		x.LUDBackSolve(cho,v,permutation);
 		return x;
 	}
