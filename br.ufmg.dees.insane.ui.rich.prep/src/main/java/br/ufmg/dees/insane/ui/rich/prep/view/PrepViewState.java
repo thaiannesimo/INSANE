@@ -86,7 +86,7 @@ public class PrepViewState extends ViewState implements Serializable {
     {
     	this.getVertexVisualizable().setColor(Color.YELLOW);
     	this.getVertexVisualizable().setLabelColor(Color.YELLOW);
-    	this.getVertexVisualizable().setCtrlPointsColor(Color.MAGENTA);
+    	this.getVertexVisualizable().setCtrlPtsColor(Color.MAGENTA);
     	this.getVertexVisualizable().setCtrlPtsOn(false);
     	this.getVertexVisualizable().setLabelOn(true);
     	this.getVertexVisualizable().setMarkSize(6);
@@ -110,7 +110,7 @@ public class PrepViewState extends ViewState implements Serializable {
     {
     	this.getVertexVisualizable().setColor(Color.YELLOW);
     	this.getVertexVisualizable().setLabelColor(Color.YELLOW);
-    	this.getVertexVisualizable().setCtrlPointsColor(Color.MAGENTA);
+    	this.getVertexVisualizable().setCtrlPtsColor(Color.MAGENTA);
     	this.getVertexVisualizable().setCtrlPtsOn(true);
     	this.getVertexVisualizable().setLabelOn(true);
     	this.getVertexVisualizable().setMarkSize(7);

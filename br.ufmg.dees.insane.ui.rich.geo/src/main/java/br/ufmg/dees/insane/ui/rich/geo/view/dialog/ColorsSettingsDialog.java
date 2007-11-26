@@ -107,13 +107,13 @@ public class ColorsSettingsDialog extends JDialog implements ActionListener{
         } );
         
         btn_ColorCtrl = new JButton();
-        btn_ColorCtrl.setBackground(state.getVertexVisualizable().getCtrlPointsColor());
+        btn_ColorCtrl.setBackground(state.getVertexVisualizable().getCtrlPtsColor());
         this.setDimensionComponent(btn_ColorCtrl, dimBtnColors);
         btn_ColorCtrl.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) 
             {
             	btn_ColorCtrl.setBackground(JColorChooser.showDialog(intFrame, dlgColorTitle, btn_ColorCtrl.getBackground()));
-            	state.getVertexVisualizable().setCtrlPointsColor(btn_ColorCtrl.getBackground());
+            	state.getVertexVisualizable().setCtrlPtsColor(btn_ColorCtrl.getBackground());
             	intFrame.getView().getDrawingArea().repaint();
             	setVisible(true);
             }

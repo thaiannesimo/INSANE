@@ -1,0 +1,215 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+package br.ufmg.dees.insane.ui.rich.postp.controller;
+
+import java.awt.BasicStroke;
+import java.awt.Dimension;
+import java.awt.Graphics2D;
+import java.awt.Point;
+import java.util.ArrayList;
+import java.util.LinkedList;
+import java.util.ListIterator;
+
+import br.ufmg.dees.insane.commons.controller.Composable;
+import br.ufmg.dees.insane.commons.view.IView;
+import br.ufmg.dees.insane.commons.visualizable.VertexStateVisualizable;
+import br.ufmg.dees.insane.commons.visualizable.Visualizable;
+import br.ufmg.dees.insane.draw.Draw;
+import br.ufmg.dees.insane.draw.MarkDraw;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.ui.rich.postp.view.MeshVisualizable;
+import br.ufmg.dees.insane.ui.rich.postp.view.PostpView;
+import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
+import br.ufmg.dees.insane.util.IMatrix;
+import br.ufmg.dees.insane.util.IPoint3d;
+
+/**
+ * The class compose the vertices state.
+ * @author Samuel Silva Penna
+ * @since September 2007
+ */
+public class VerticesStateComposer implements Composable {
+
+	private IView view;
+	private ArrayList<Draw> verticesStateDraw = new ArrayList<Draw>();
+	public static final String VERTICES_COMPOSER = "VERTICES_COMPOSER";
+	private LinkedList<Vertex> vertices;
+	private VertexStateVisualizable vertexStateVisualizable;
+	private MeshVisualizable meshVisualizable;
+
+	/**
+	 * The Constructor method for this class.
+	 */
+	public VerticesStateComposer() {
+
+	}
+
+	/**
+	 * The Constructor method for this class.
+	 * @param view the view
+	 * @param vertices the vertices
+	 */
+	public VerticesStateComposer(IView view, LinkedList<Vertex> vertices) {
+		this.view = view;
+		this.vertices = vertices;
+		this.vertexStateVisualizable = ((PostpViewState) view.getViewState()).getVertexStateVisualizable();
+		this.meshVisualizable = ((PostpViewState) view.getViewState()).getMeshVisualizable();
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public synchronized void compose() {
+		if (this.meshVisualizable.isMeshStateOnOff() && vertexStateVisualizable.isOn()) {
+			composeVerticesStateDraw();
+		}
+	}
+
+	/**
+	 * The method compose the vertices state draws.
+	 */
+	private synchronized void composeVerticesStateDraw() {
+		String keyX = meshVisualizable.getXKey();
+		String keyY = meshVisualizable.getYKey();
+		String keyZ = meshVisualizable.getZKey();
+		verticesStateDraw = new ArrayList<Draw>();
+		IMatrix m = view.getViewState().getGeoTransform().getMatrix();
+		// Creating the deformed vertices draws
+		for (int i = 0; i < this.vertices.size(); i++) {
+			Vertex vertex = this.vertices.get(i);
+			if ((Double) vertex.getValue(keyX) == null) {
+				vertex.setValue(keyX, new Double(0));
+			}
+			if ((Double) vertex.getValue(keyY) == null) {
+				vertex.setValue(keyY, new Double(0));
+			}
+			if ((Double) vertex.getValue(keyZ) == null) {
+				vertex.setValue(keyZ, new Double(0));
+			}
+
+			double x = vertex.getCoords().x + ((Double) vertex.getValue(meshVisualizable.getXKey())).doubleValue() * meshVisualizable.getXScale();
+			double y = vertex.getCoords().y + ((Double) vertex.getValue(meshVisualizable.getYKey())).doubleValue() * meshVisualizable.getYScale();
+			double z = vertex.getCoords().z + ((Double) vertex.getValue(meshVisualizable.getZKey())).doubleValue() * meshVisualizable.getZScale();
+
+			IMatrix pt = new IMatrix(1, 4);
+			pt.setElement(0, 0, x);
+			pt.setElement(0, 1, y);
+			pt.setElement(0, 2, z);
+			pt.setElement(0, 3, 1);
+			pt.mul(m);
+			MarkDraw point = new MarkDraw(((PostpView) this.view).getDrawingArea().getViewPoint(pt.getElement(0, 0), pt.getElement(0, 1)), "POINT", 3, (byte) 1, (byte) 10);
+			verticesStateDraw.add(point);
+		}
+
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public synchronized void draw(Graphics2D g) {
+		if (this.vertexStateVisualizable.isOn() && meshVisualizable.isMeshStateOnOff() && !this.view.getViewState().isInAction()) {
+			verticesStateDraw(g);
+		}
+	}
+
+	/**
+	 * The method draws the vertices state.
+	 * @param g the java graphics 2D
+	 */
+	private synchronized void verticesStateDraw(Graphics2D g) {
+		// Drawing the vertices
+		for (int i = 0; i < this.verticesStateDraw.size(); i++) {
+			MarkDraw point = ((MarkDraw) verticesStateDraw.get(i));
+			point.setMarkColor(vertexStateVisualizable.getColor());
+			point.setSize(new Dimension(vertexStateVisualizable.getMarkSize(), vertexStateVisualizable.getMarkSize()));
+			g.setStroke(new BasicStroke(3.0f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+			point.setType(vertexStateVisualizable.getMarkType());
+			point.draw(g);
+		}
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public void select(Point p) {
+		// TODO Auto-generated method stub
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public void selectAll() {
+		// TODO Auto-generated method stub
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public String getLabel() {
+		return VerticesStateComposer.VERTICES_COMPOSER;
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public boolean contains(IPoint3d arg0) {
+		// TODO Auto-generated method stub
+		return false;
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public void unSelectAll() {
+		// TODO Auto-generated method stub
+
+	}
+
+	/**
+	 * @return true or false
+	 */
+	public boolean isSelected() {
+		Draw draw;
+		ListIterator<Draw> vtxD = verticesStateDraw.listIterator();
+		while (vtxD.hasNext()) {
+			draw = vtxD.next();
+			if (draw.isSelected()) {
+				return true;
+			}
+		}
+
+		return false;
+
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public Visualizable getVisualizable() {
+		// TODO Auto-generated method stub
+		return vertexStateVisualizable;
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public void setVisualizable(Visualizable visualizable) {
+		this.vertexStateVisualizable = (VertexStateVisualizable) visualizable;
+
+	}
+
+} // end of this class

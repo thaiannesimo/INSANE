@@ -455,7 +455,7 @@ public class EdgesComposer implements Composable{
             while(ctr.hasNext())
             {
                 MarkDraw markCtrl = (MarkDraw)ctr.next();
-                markCtrl.setMarkColor(vertexViewState.getCtrlPointsColor());
+                markCtrl.setMarkColor(vertexViewState.getCtrlPtsColor());
                 markCtrl.draw(g);
             }
         } 

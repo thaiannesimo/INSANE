@@ -5,24 +5,23 @@
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
- *
- * Author's email :     insane@dees.ufmg.br
- * Author's Website :   http://www.insane.dees.ufmg.br
- *
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation; either version 2
  * of the License, or any later version.
- *
+ * 
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
- *
+ * 
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
- *
  */
 package br.ufmg.dees.insane.ui.rich.postp.view.dialog;
 
@@ -55,368 +54,398 @@ import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 
-public class MeshStateListDialog extends JFrame{
+/**
+ * @author Samuel Silva Penna @ since March 2007
+ */
+/**
+ * @author spenna
+ *
+ */
+public class MeshStateListDialog extends JFrame {
 
-    /**   */
-    private static final long serialVersionUID = 1L;
+	/**   */
+	private static final long serialVersionUID = 1L;
 
-    private final InternalInterfacePostp intFrame;
-    private PostpViewState state;
-    private PostpModel postpModel;
-    private StepPostp stepPostp;
+	private final InternalInterfacePostp intFrame;
+	private PostpViewState state;
+	private PostpModel postpModel;
+	private StepPostp stepPostp;
 
-    private Container container;
-    private GridBagLayout layout;
-    private GridBagConstraints constraints;
+	private Container container;
+	private GridBagLayout layout;
+	private GridBagConstraints constraints;
 
-    private JList panelList;
+	private JList panelList;
 
-    private JLabel label1;
-    private JLabel label2;
-    private JLabel label3;
+	private JLabel label1;
+	private JLabel label2;
+	private JLabel label3;
 
-    private JButton copyButton1;
-    private JButton copyButton2;
-    private JButton copyButton3;
-    private JButton setScalesButton;
-    private JButton viewButton;
-    private JButton okButton;
-    private JButton cancelButton;
+	private JButton copyButton1;
+	private JButton copyButton2;
+	private JButton copyButton3;
+	private JButton setScalesButton;
+	private JButton viewButton;
+	private JButton okButton;
+	private JButton cancelButton;
 
-    private JTextField textField1;
-    private JTextField textField2;
-    private JTextField textField3;
+	private JTextField textField1;
+	private JTextField textField2;
+	private JTextField textField3;
 
-    private final JCheckBox openNewWindowCheckBox = new JCheckBox("Open In a New Window");
+	private final JCheckBox openNewWindowCheckBox = new JCheckBox("Open In a New Window");
 
-    private String[] keysList;
+	private String[] keysList;
 
-    private JScrollPane scroll;
+	private JScrollPane scroll;
 
-    public MeshStateListDialog(InternalInterfacePostp parent, String[] keys){
-	super("Mesh State");
-	this.intFrame = parent;
-	this.keysList = new String[keys.length + 1];
-	this.keysList = keys;
-	this.keysList[keysList.length - 1] = "";
-	this.state = (PostpViewState)this.intFrame.getView().getViewState();
-	new Thread(new Runnable(){
-
-	    public void run(){
-		init();
-	    }
-	}).start();
-    }
-
-    public void init(){
-	Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
-	this.setIconImage(ico);
-
-	container = this.getContentPane();
-	this.setResizable(false);
-
-	layout = new GridBagLayout();
-	container.setLayout(layout);
-
-	constraints = new GridBagConstraints();
-
-	JPanel listPane = new JPanel();
-
-	panelList = new JList(keysList);
-	panelList.setSize(100, 100);
-	panelList.setBackground(Color.BLACK);
-	panelList.setForeground(Color.GREEN);
-	panelList.setVisibleRowCount(5);
-	panelList.setFixedCellHeight(20);
-	panelList.setFixedCellWidth(300);
-	panelList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-	panelList.setAutoscrolls(true);
-	scroll = new JScrollPane(panelList);
-	listPane.add(scroll);
-
-	copyButton1 = new JButton(">> Copy   >>");
-	copyButton2 = new JButton(">> Copy   >>");
-	copyButton3 = new JButton(">> Copy   >>");
-	setScalesButton = new JButton("Scales");
-	viewButton = new JButton("View");
-	okButton = new JButton("    OK    ");
-	cancelButton = new JButton("Cancel");
-
-	textField1 = new JTextField();
-	textField1.setBackground(Color.BLACK);
-	textField1.setForeground(Color.GREEN);
-	textField1.setEditable(false);
-	textField1.setPreferredSize(new Dimension(150, 20));
-	textField2 = new JTextField();
-	textField2.setBackground(Color.BLACK);
-	textField2.setForeground(Color.GREEN);
-	textField2.setEditable(false);
-	textField2.setPreferredSize(new Dimension(150, 20));
-	textField3 = new JTextField();
-	textField3.setBackground(Color.BLACK);
-	textField3.setForeground(Color.GREEN);
-	textField3.setEditable(false);
-	textField3.setPreferredSize(new Dimension(150, 20));
-	label1 = new JLabel("      X:  ");
-	label2 = new JLabel("      Y:  ");
-	label3 = new JLabel("      Z:  ");
-
-	// adicionando scroll
-	constraints.fill = GridBagConstraints.BOTH;
-	addComponent(listPane, 0, 0, 4, 6);
-	// adicionando espa�o vertical entre scroll e os buttons
-	constraints.fill = GridBagConstraints.BOTH;
-	addComponent(new JLabel("   "), 0, 5, 1, 6);
-	// adicionando copyButton1
-	constraints.fill = GridBagConstraints.BOTH;
-	addComponent(copyButton1, 0, 6, 1, 1);
-	// adicionando espa�os
-	constraints.fill = GridBagConstraints.BOTH;
-	addComponent(new JLabel("   "), 1, 6, 1, 1);
-	// adicionando copyButton2
-	constraints.fill = GridBagConstraints.BOTH;
-	addComponent(copyButton2, 2, 6, 1, 1);
-	// adicionando espa�os
-	constraints.fill = GridBagConstraints.BOTH;
-	addComponent(new JLabel("   "), 3, 6, 1, 1);
-	// adicionando copyButton3
-	constraints.fill = GridBagConstraints.BOTH;
-	addComponent(copyButton3, 4, 6, 1, 1);
-	// adicionando label1
-	constraints.fill = GridBagConstraints.BOTH;
-	addComponent(label1, 0, 7, 1, 1);
-	// adicionando label2
-	constraints.fill = GridBagConstraints.BOTH;
-	addComponent(label2, 2, 7, 1, 1);
-	// adicionando label3
-	constraints.fill = GridBagConstraints.BOTH;
-	addComponent(label3, 4, 7, 1, 1);
-	// adicionando textField1
-	constraints.fill = GridBagConstraints.BOTH;
-	addComponent(textField1, 0, 8, 3, 1);
-	// adicionando espa�os
-	constraints.fill = GridBagConstraints.BOTH;
-	addComponent(new JLabel("  "), 1, 8, 1, 1);
-	// adicionando textField2
-	constraints.fill = GridBagConstraints.BOTH;
-	addComponent(textField2, 2, 8, 3, 1);
-	// adicionando espa�os
-	constraints.fill = GridBagConstraints.BOTH;
-	addComponent(new JLabel("  "), 3, 8, 1, 1);
-	// adicionando textField3
-	constraints.fill = GridBagConstraints.BOTH;
-	addComponent(textField3, 4, 8, 3, 1);
-	// adicionando espa�os
-	constraints.fill = GridBagConstraints.BOTH;
-	addComponent(new JLabel("  "), 7, 0, 1, 2);
-
-	// adicionando checkBox
-	constraints.fill = GridBagConstraints.BOTH;
-	addComponent(openNewWindowCheckBox, 8, 0, 2, 1);
-	// adicionando espa�os
-	constraints.fill = GridBagConstraints.BOTH;
-	addComponent(new JLabel("  "), 9, 0, 1, 1);
-	// adicionando JLabel Scales Settings
-	constraints.fill = GridBagConstraints.BOTH;
-	addComponent(new JLabel("  Scales Settings: "), 10, 0, 1, 1);
-	// adicionando setScalesButton
-	constraints.fill = GridBagConstraints.BOTH;
-	addComponent(setScalesButton, 10, 1, 1, 1);
-	// adicionando espa�os
-	constraints.fill = GridBagConstraints.BOTH;
-	addComponent(new JLabel("  View Mesh State: "), 10, 2, 1, 1);
-	// adicionando viewButton
-	constraints.fill = GridBagConstraints.BOTH;
-	addComponent(viewButton, 10, 3, 1, 1);
-	// adicionando espa�os
-	constraints.fill = GridBagConstraints.BOTH;
-	addComponent(new JLabel("  "), 10, 4, 1, 1);
-
-	// adicionando espa�os
-	constraints.fill = GridBagConstraints.BOTH;
-	addComponent(new JLabel("  "), 10, 5, 1, 1);
-	// adicionando okButton
-	constraints.fill = GridBagConstraints.BOTH;
-	addComponent(okButton, 10, 8, 1, 1);
-	// adicionando espa�os
-	constraints.fill = GridBagConstraints.BOTH;
-	addComponent(new JLabel("   "), 10, 8, 1, 1);
-	// adicionando cancelButton
-	constraints.fill = GridBagConstraints.BOTH;
-	addComponent(cancelButton, 10, 9, 1, 1);
-
-	copyButton1.addActionListener(new ActionListener(){
-
-	    public void actionPerformed(ActionEvent event){
-		textField1.setText(addText(panelList));
-	    }
-	});
-
-	copyButton2.addActionListener(new ActionListener(){
-
-	    public void actionPerformed(ActionEvent event){
-		textField2.setText(addText(panelList));
-	    }
-	});
-
-	copyButton3.addActionListener(new ActionListener(){
-
-	    public void actionPerformed(ActionEvent event){
-		textField3.setText(addText(panelList));
-	    }
-	});
-
-	setScalesButton.addActionListener(new ActionListener(){
-
-	    public void actionPerformed(ActionEvent event){
-		new MeshStateScalesDialog((InsaneInterface)intFrame.getOwner(), state);
-	    }
-	});
-
-	viewButton.addActionListener(new ActionListener(){
-
-	    public void actionPerformed(ActionEvent event){
-		View(event);
-	    }
-	});
-
-	okButton.addActionListener(new ActionListener(){
-
-	    public void actionPerformed(ActionEvent event){
-		// if(textField1.getText().equals("")||textField2.getText().equals("")){
-		// showErrMessage(event);
-		// }else{
-		approvedPerform();
-		Close(event);
-		// }
-	    }
-	});
-
-	cancelButton.addActionListener(new ActionListener(){
-
-	    public void actionPerformed(ActionEvent event){
-		Close(event);
-	    }
-	});
-
-	this.setSize(675, 250);
-	this.setLocation(200, 200);
-	this.setAlwaysOnTop(true);
-	this.setVisible(true);
-	this.repaint();
-
-    }
-
-    public String addText(JList list){
-	String text = "";
-
-	for(int i = 0;i < list.getSelectedValues().length;i++){
-	    text += ((String)list.getSelectedValues()[i]);
+	/**
+	 * The Constructor method for this class.
+	 * @param parent the parent
+	 * @param keys the keys
+	 */
+	public MeshStateListDialog(InternalInterfacePostp parent, String[] keys) {
+		super("Mesh State");
+		this.intFrame = parent;
+		this.keysList = new String[keys.length + 1];
+		this.keysList = keys;
+		this.keysList[keysList.length - 1] = "";
+		this.state = (PostpViewState) this.intFrame.getView().getViewState();
+		new Thread(new Runnable() {
+			public void run() {
+				init();
+			}
+		}).start();
 	}
 
-	return text;
-    }
+	/**
+     * This method is called from within the constructor to initialize the form.
+     */
+	public void init() {
+		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+		this.setIconImage(ico);
 
-    private void addComponent(Component component, int row, int column, int width, int height){
-	constraints.gridx = column;
-	constraints.gridy = row;
+		container = this.getContentPane();
+		this.setResizable(false);
 
-	constraints.gridwidth = width;
-	constraints.gridheight = height;
+		layout = new GridBagLayout();
+		container.setLayout(layout);
 
-	layout.setConstraints(component, constraints);
-	container.add(component);
+		constraints = new GridBagConstraints();
 
-    }
+		JPanel listPane = new JPanel();
 
-    public void Close(ActionEvent event){
-	this.dispose();
-    }
+		panelList = new JList(keysList);
+		panelList.setSize(100, 100);
+		panelList.setBackground(Color.BLACK);
+		panelList.setForeground(Color.GREEN);
+		panelList.setVisibleRowCount(5);
+		panelList.setFixedCellHeight(20);
+		panelList.setFixedCellWidth(300);
+		panelList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+		panelList.setAutoscrolls(true);
+		scroll = new JScrollPane(panelList);
+		listPane.add(scroll);
 
-    public void View(ActionEvent event){
-	this.state.setDeformedOn(true);
-	this.state.getMeshVisualizable().setMeshStateOnOff(true);
-	this.state.getEdgeVisualizable().setStateOn(true);
-	this.state.getMeshVisualizable().setXKey(this.textField1.getText());
-	this.state.getMeshVisualizable().setYKey(this.textField2.getText());
-	this.state.getMeshVisualizable().setZKey(this.textField3.getText());
-	this.intFrame.getView().getController().compose();
-	this.intFrame.getView().getDrawingArea().repaint();
-	// ((InterfacePostp)((DesktopPostp)this.desktop).getDesktop().getSelectedFrame()).setMeshStateCheckBoxes();
-    }
+		copyButton1 = new JButton(">> Copy   >>");
+		copyButton2 = new JButton(">> Copy   >>");
+		copyButton3 = new JButton(">> Copy   >>");
+		setScalesButton = new JButton("Scales");
+		viewButton = new JButton("View");
+		okButton = new JButton("    OK    ");
+		cancelButton = new JButton("Cancel");
 
-    public void showErrMessage(ActionEvent event){
-	JOptionPane.showMessageDialog(this, "Set the X and Y fields at least!", "Error Message", JOptionPane.ERROR_MESSAGE);
-    }
+		textField1 = new JTextField();
+		textField1.setBackground(Color.BLACK);
+		textField1.setForeground(Color.GREEN);
+		textField1.setEditable(false);
+		textField1.setPreferredSize(new Dimension(150, 20));
+		textField2 = new JTextField();
+		textField2.setBackground(Color.BLACK);
+		textField2.setForeground(Color.GREEN);
+		textField2.setEditable(false);
+		textField2.setPreferredSize(new Dimension(150, 20));
+		textField3 = new JTextField();
+		textField3.setBackground(Color.BLACK);
+		textField3.setForeground(Color.GREEN);
+		textField3.setEditable(false);
+		textField3.setPreferredSize(new Dimension(150, 20));
+		label1 = new JLabel("      X:  ");
+		label2 = new JLabel("      Y:  ");
+		label3 = new JLabel("      Z:  ");
 
-    public void approvedPerform(){
-	this.state.setDeformedOn(true);
-	if(this.openNewWindowCheckBox.isSelected()){
-	    InternalInterfacePostp intFrame = new InternalInterfacePostp();
-	    intFrame.validate();
-	    intFrame.setPostpModel(this.postpModel);
-	    intFrame.setModel(this.stepPostp);
-	    intFrame.setTitle(postpModel.getLabel());
-	    this.intFrame.getOwner().addInternalFrame(intFrame);
-	    intFrame.toFront();
-	    this.state = (PostpViewState)this.intFrame.getView().getViewState();
-	    this.state.getMeshVisualizable().setMeshStateOnOff(true);
-	    this.state.getEdgeVisualizable().setStateOn(true);
-	    this.state.getMeshVisualizable().setXKey(this.textField1.getText());
-	    this.state.getMeshVisualizable().setYKey(this.textField2.getText());
-	    this.state.getMeshVisualizable().setZKey(this.textField3.getText());
-	    intFrame.getView().getController().compose();
-	    intFrame.getView().getDrawingArea().repaint();
-	}else{
-	    this.state.getMeshVisualizable().setMeshStateOnOff(true);
-	    this.state.getEdgeVisualizable().setStateOn(true);
-	    this.state.getMeshVisualizable().setXKey(this.textField1.getText());
-	    this.state.getMeshVisualizable().setYKey(this.textField2.getText());
-	    this.state.getMeshVisualizable().setZKey(this.textField3.getText());
-	    this.intFrame.getView().getController().compose();
-	    this.intFrame.getView().getDrawingArea().repaint();
+		// adding scroll
+		constraints.fill = GridBagConstraints.BOTH;
+		addComponent(listPane, 0, 0, 4, 6);
+		// adding vertical blank in scroll and buttons
+		constraints.fill = GridBagConstraints.BOTH;
+		addComponent(new JLabel("   "), 0, 5, 1, 6);
+		// adding copyButton1
+		constraints.fill = GridBagConstraints.BOTH;
+		addComponent(copyButton1, 0, 6, 1, 1);
+		// adding blanks
+		constraints.fill = GridBagConstraints.BOTH;
+		addComponent(new JLabel("   "), 1, 6, 1, 1);
+		// adding copyButton2
+		constraints.fill = GridBagConstraints.BOTH;
+		addComponent(copyButton2, 2, 6, 1, 1);
+		// adding espacos
+		constraints.fill = GridBagConstraints.BOTH;
+		addComponent(new JLabel("   "), 3, 6, 1, 1);
+		// adding copyButton3
+		constraints.fill = GridBagConstraints.BOTH;
+		addComponent(copyButton3, 4, 6, 1, 1);
+		// adding label1
+		constraints.fill = GridBagConstraints.BOTH;
+		addComponent(label1, 0, 7, 1, 1);
+		// adding label2
+		constraints.fill = GridBagConstraints.BOTH;
+		addComponent(label2, 2, 7, 1, 1);
+		// adding label3
+		constraints.fill = GridBagConstraints.BOTH;
+		addComponent(label3, 4, 7, 1, 1);
+		// adding textField1
+		constraints.fill = GridBagConstraints.BOTH;
+		addComponent(textField1, 0, 8, 3, 1);
+		// adding blanks
+		constraints.fill = GridBagConstraints.BOTH;
+		addComponent(new JLabel("  "), 1, 8, 1, 1);
+		// adding textField2
+		constraints.fill = GridBagConstraints.BOTH;
+		addComponent(textField2, 2, 8, 3, 1);
+		// adding blanks
+		constraints.fill = GridBagConstraints.BOTH;
+		addComponent(new JLabel("  "), 3, 8, 1, 1);
+		// adding textField3
+		constraints.fill = GridBagConstraints.BOTH;
+		addComponent(textField3, 4, 8, 3, 1);
+		// adding blanks
+		constraints.fill = GridBagConstraints.BOTH;
+		addComponent(new JLabel("  "), 7, 0, 1, 2);
+
+		// adding checkBox
+		constraints.fill = GridBagConstraints.BOTH;
+		addComponent(openNewWindowCheckBox, 8, 0, 2, 1);
+		// adding blanks
+		constraints.fill = GridBagConstraints.BOTH;
+		addComponent(new JLabel("  "), 9, 0, 1, 1);
+		// adding JLabel Scales Settings
+		constraints.fill = GridBagConstraints.BOTH;
+		addComponent(new JLabel("  Scales Settings: "), 10, 0, 1, 1);
+		// adding setScalesButton
+		constraints.fill = GridBagConstraints.BOTH;
+		addComponent(setScalesButton, 10, 1, 1, 1);
+		// adicionando blanks
+		constraints.fill = GridBagConstraints.BOTH;
+		addComponent(new JLabel("  View Mesh State: "), 10, 2, 1, 1);
+		// adding viewButton
+		constraints.fill = GridBagConstraints.BOTH;
+		addComponent(viewButton, 10, 3, 1, 1);
+		// adding blanks
+		constraints.fill = GridBagConstraints.BOTH;
+		addComponent(new JLabel("  "), 10, 4, 1, 1);
+
+		// adding blanks
+		constraints.fill = GridBagConstraints.BOTH;
+		addComponent(new JLabel("  "), 10, 5, 1, 1);
+		// adding okButton
+		constraints.fill = GridBagConstraints.BOTH;
+		addComponent(okButton, 10, 8, 1, 1);
+		// adding blanks
+		constraints.fill = GridBagConstraints.BOTH;
+		addComponent(new JLabel("   "), 10, 8, 1, 1);
+		// adding cancelButton
+		constraints.fill = GridBagConstraints.BOTH;
+		addComponent(cancelButton, 10, 9, 1, 1);
+
+		copyButton1.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent event) {
+				textField1.setText(addText(panelList));
+			}
+		});
+
+		copyButton2.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent event) {
+				textField2.setText(addText(panelList));
+			}
+		});
+
+		copyButton3.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent event) {
+				textField3.setText(addText(panelList));
+			}
+		});
+
+		setScalesButton.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent event) {
+				new MeshStateScalesDialog((InsaneInterface) intFrame.getOwner(), state);
+			}
+		});
+
+		viewButton.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent event) {
+				view();
+			}
+		});
+
+		okButton.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent event) {
+				approvedPerform();
+				close();
+			}
+		});
+
+		cancelButton.addActionListener(new ActionListener() {
+
+			public void actionPerformed(ActionEvent event) {
+				close();
+			}
+		});
+
+		this.setSize(675, 250);
+		this.setLocation(200, 200);
+		this.setAlwaysOnTop(true);
+		this.setVisible(true);
+		this.repaint();
+
 	}
-	// ((InterfacePostp)((DesktopPostp)this.desktop).getDesktop().getSelectedFrame()).setMeshStateCheckBoxes();
-    }
 
-    /**
-     * The method return the intFrame.
-     * @return Returns The intFrame.
-     */
-    public JInternalFrame getIntFrame(){
-	return intFrame;
-    }
+	/** The method return a selected text of a JList.
+	 * @param list the Jlist
+	 * @return the text selected
+	 */
+	public String addText(JList list) {
+		String text = "";
 
-    /**
-     * The method return the postpModel.
-     * @return Returns The postpModel.
-     */
-    public PostpModel getPostpModel(){
-	return postpModel;
-    }
+		for (int i = 0; i < list.getSelectedValues().length; i++) {
+			text += ((String) list.getSelectedValues()[i]);
+		}
 
-    /**
-     * The method set the field postpModel from the parameter postpModel.
-     * @param postpModel The postpModel to set.
-     */
-    public void setPostpModel(PostpModel postpModel){
-	this.postpModel = postpModel;
-    }
+		return text;
+	}
 
-    /**
-     * The method return the stePostp.
-     * @return Returns The stePostp.
-     */
-    public StepPostp getStePostp(){
-	return stepPostp;
-    }
+	/**The add a component into a container.
+	 * @param component the component
+	 * @param row the specified row
+	 * @param column the specified column
+	 * @param width the width
+	 * @param height the height
+	 */
+	private void addComponent(Component component, int row, int column, int width, int height) {
+		constraints.gridx = column;
+		constraints.gridy = row;
 
-    /**
-     * The method set the field stePostp from the parameter stePostp.
-     * @param stePostp The stePostp to set.
-     */
-    public void setStePostp(StepPostp stePostp){
-	this.stepPostp = stePostp;
-    }
+		constraints.gridwidth = width;
+		constraints.gridheight = height;
+
+		layout.setConstraints(component, constraints);
+		container.add(component);
+
+	}
+
+	/**
+	 * The method dispose the dialog.
+	 */
+	public void close() {
+		this.dispose();
+	}
+
+	/**
+	 * 
+	 */
+	public void view() {
+		this.state.setDeformedOn(true);
+		this.state.getMeshVisualizable().setMeshStateOnOff(true);
+		this.state.getEdgeStateVisualizable().setIsOn(true);
+		this.state.getMeshVisualizable().setXKey(this.textField1.getText());
+		this.state.getMeshVisualizable().setYKey(this.textField2.getText());
+		this.state.getMeshVisualizable().setZKey(this.textField3.getText());
+		this.intFrame.getView().getController().compose();
+		this.intFrame.getView().getDrawingArea().repaint();
+	}
+
+	/** Show a err message.
+	 * @param event the event
+	 */
+	public void showErrMessage(ActionEvent event) {
+		JOptionPane.showMessageDialog(this, "Set the X and Y fields at least!", "Error Message", JOptionPane.ERROR_MESSAGE);
+	}
+
+	/**
+	 * The method executes the dialog actions.
+	 */
+	public void approvedPerform() {
+		this.state.setDeformedOn(true);
+		if (this.openNewWindowCheckBox.isSelected()) {
+			InternalInterfacePostp intFrame = new InternalInterfacePostp();
+			intFrame.validate();
+			intFrame.setPostpModel(this.postpModel);
+			intFrame.setModel(this.stepPostp);
+			intFrame.setTitle(postpModel.getLabel());
+			this.intFrame.getOwner().addInternalFrame(intFrame);
+			intFrame.toFront();
+			this.state = (PostpViewState) this.intFrame.getView().getViewState();
+			this.state.getMeshVisualizable().setMeshStateOnOff(true);
+			this.state.getEdgeStateVisualizable().setIsOn(true);
+			this.state.getMeshVisualizable().setXKey(this.textField1.getText());
+			this.state.getMeshVisualizable().setYKey(this.textField2.getText());
+			this.state.getMeshVisualizable().setZKey(this.textField3.getText());
+			intFrame.getView().getController().compose();
+			intFrame.getView().getDrawingArea().repaint();
+		} else {
+			this.state.getMeshVisualizable().setMeshStateOnOff(true);
+			this.state.getEdgeStateVisualizable().setIsOn(true);
+			this.state.getMeshVisualizable().setXKey(this.textField1.getText());
+			this.state.getMeshVisualizable().setYKey(this.textField2.getText());
+			this.state.getMeshVisualizable().setZKey(this.textField3.getText());
+			this.intFrame.getView().getController().compose();
+			this.intFrame.getView().getDrawingArea().repaint();
+		}
+	}
+
+	/**
+	 * The method return the intFrame.
+	 * 
+	 * @return Returns The intFrame.
+	 */
+	public JInternalFrame getIntFrame() {
+		return intFrame;
+	}
+
+	/**
+	 * The method return the postpModel.
+	 * 
+	 * @return Returns The postpModel.
+	 */
+	public PostpModel getPostpModel() {
+		return postpModel;
+	}
+
+	/**
+	 * The method set the field postpModel from the parameter postpModel.
+	 * 
+	 * @param postpModel The postpModel to set.
+	 */
+	public void setPostpModel(PostpModel postpModel) {
+		this.postpModel = postpModel;
+	}
+
+	/**
+	 * The method return the stePostp.
+	 * 
+	 * @return Returns The stePostp.
+	 */
+	public StepPostp getStePostp() {
+		return stepPostp;
+	}
+
+	/**
+	 * The method set the field stePostp from the parameter stePostp.
+	 * 
+	 * @param stePostp The stePostp to set.
+	 */
+	public void setStePostp(StepPostp stePostp) {
+		this.stepPostp = stePostp;
+	}
 
 }

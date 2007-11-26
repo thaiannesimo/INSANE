@@ -5,38 +5,48 @@
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
- *
- * Author's email :     insane@dees.ufmg.br
- * Author's Website :   http://www.insane.dees.ufmg.br
- *
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation; either version 2
  * of the License, or any later version.
- *
+ * 
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
- *
+ * 
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
- *
  */
 package br.ufmg.dees.insane.ui.rich.postp.view;
 
 import java.awt.Color;
 import java.util.LinkedList;
 
-public final class ColorsPalette{
-	
-	public static float intesity = 0.75f;
-	
-	public static LinkedList<Color> colorsPaletteFull32(){
+/**
+ * The class sets differents scale colors.
+ * 
+ * @author SamuelSilva Penna
+ * @since december 2006
+ */
+public final class ColorsPalette {
+
+	private static float intesity = 0.75f;
+
+	/**
+	 * The method return a scale color.
+	 * 
+	 * @return the scale color
+	 */
+	public static LinkedList<Color> colorsPaletteFull32() {
 		LinkedList<Color> colorsPalette = new LinkedList<Color>();
 		Color rangeColor;
-		
+
 		// DarkBlue
 		rangeColor = new Color(35, 30, 110);
 		colorsPalette.add(rangeColor);
@@ -109,14 +119,19 @@ public final class ColorsPalette{
 		colorsPalette.add(rangeColor);
 		rangeColor = new Color(115, 30, 45);
 		colorsPalette.add(rangeColor);
-		
+
 		return colorsPalette;
 	}
-	
-	public static LinkedList<Color> colorsPaletteFull32Trans(){
+
+	/**
+	 * The method return a scale color.
+	 * 
+	 * @return the scale color
+	 */
+	public static LinkedList<Color> colorsPaletteFull32Trans() {
 		LinkedList<Color> colorsPalette = new LinkedList<Color>();
 		Color rangeColor;
-		
+
 		// DarkBlue
 		rangeColor = new Color(0.137f, 0.118f, 0.431f, intesity);
 		colorsPalette.add(rangeColor);
@@ -189,14 +204,19 @@ public final class ColorsPalette{
 		colorsPalette.add(rangeColor);
 		rangeColor = new Color(0.451f, 0.118f, 0.176f, intesity);
 		colorsPalette.add(rangeColor);
-		
+
 		return colorsPalette;
 	}
-	
-	public static LinkedList<Color> colorsPaletteFull8(){
+
+	/**
+	 * The method return a scale color.
+	 * 
+	 * @return the scale color
+	 */
+	public static LinkedList<Color> colorsPaletteFull8() {
 		LinkedList<Color> colorsPalette = new LinkedList<Color>();
 		Color rangeColor;
-		
+
 		// Purple
 		rangeColor = new Color(35, 30, 149);
 		colorsPalette.add(rangeColor);
@@ -221,14 +241,19 @@ public final class ColorsPalette{
 		// Dark Red
 		rangeColor = new Color(153, 30, 45);
 		colorsPalette.add(rangeColor);
-		
+
 		return colorsPalette;
 	}
-	
-	public static LinkedList<Color> colorsPaletteFull8Trans(){
+
+	/**
+	 * The method return a scale color.
+	 * 
+	 * @return the scale color
+	 */
+	public static LinkedList<Color> colorsPaletteFull8Trans() {
 		LinkedList<Color> colorsPalette = new LinkedList<Color>();
 		Color rangeColor;
-		
+
 		// Purple
 		rangeColor = new Color(0.137f, 0.118f, 0.584f, intesity);
 		colorsPalette.add(rangeColor);
@@ -253,14 +278,19 @@ public final class ColorsPalette{
 		// Dark Red
 		rangeColor = new Color(0.6f, 0.118f, 0.176f, intesity);
 		colorsPalette.add(rangeColor);
-		
+
 		return colorsPalette;
 	}
-	
-	public static LinkedList<Color> colorsPaletteBWR32(){
+
+	/**
+	 * The method return a scale color.
+	 * 
+	 * @return the scale color
+	 */
+	public static LinkedList<Color> colorsPaletteBWR32() {
 		LinkedList<Color> colorsPalette = new LinkedList<Color>();
 		Color rangeColor;
-		
+
 		// Blue
 		rangeColor = new Color(0, 0, 95);
 		colorsPalette.add(rangeColor);
@@ -278,26 +308,27 @@ public final class ColorsPalette{
 		colorsPalette.add(rangeColor);
 		rangeColor = new Color(0, 0, 235);
 		colorsPalette.add(rangeColor);
-		rangeColor = new Color(10, 10, 255);
+		rangeColor = new Color(5, 5, 255);
 		colorsPalette.add(rangeColor);
-		rangeColor = new Color(40, 40, 255);
+		rangeColor = new Color(32, 32, 255);
 		colorsPalette.add(rangeColor);
-		rangeColor = new Color(70, 70, 255);
+		rangeColor = new Color(59, 59, 255);
 		colorsPalette.add(rangeColor);
-		rangeColor = new Color(100, 100, 255);
+		rangeColor = new Color(86, 86, 255);
 		colorsPalette.add(rangeColor);
-		rangeColor = new Color(130, 130, 255);
+		rangeColor = new Color(113, 113, 255);
 		colorsPalette.add(rangeColor);
-		rangeColor = new Color(175, 175, 255);
+		rangeColor = new Color(140, 140, 255);
 		colorsPalette.add(rangeColor);
-		rangeColor = new Color(200, 200, 255);
+		rangeColor = new Color(167, 167, 255);
 		colorsPalette.add(rangeColor);
 		// White
-		rangeColor = new Color(235, 235, 255);
+		rangeColor = new Color(200, 200, 255);
 		colorsPalette.add(rangeColor);
 		rangeColor = new Color(255, 255, 255);
 		colorsPalette.add(rangeColor);
-		rangeColor = new Color(255, 235, 235);
+		//rangeColor = new Color(255, 235, 235);
+		//colorsPalette.add(rangeColor);
 		// Red
 		rangeColor = new Color(255, 200, 200);
 		colorsPalette.add(rangeColor);
@@ -329,14 +360,19 @@ public final class ColorsPalette{
 		colorsPalette.add(rangeColor);
 		rangeColor = new Color(95, 0, 0);
 		colorsPalette.add(rangeColor);
-		
+
 		return colorsPalette;
 	}
-	
-	public static LinkedList<Color> colorsPaletteBWR32Trans(){
+
+	/**
+	 * The method return a scale color.
+	 * 
+	 * @return the scale color
+	 */
+	public static LinkedList<Color> colorsPaletteBWR32Trans() {
 		LinkedList<Color> colorsPalette = new LinkedList<Color>();
 		Color rangeColor;
-		
+
 		// Blue
 		rangeColor = new Color(0f, 0f, 0.373f, intesity);
 		colorsPalette.add(rangeColor);
@@ -405,14 +441,19 @@ public final class ColorsPalette{
 		colorsPalette.add(rangeColor);
 		rangeColor = new Color(0.373f, 0f, 0f, intesity);
 		colorsPalette.add(rangeColor);
-		
+
 		return colorsPalette;
 	}
-	
-	public static LinkedList<Color> colorsPaletteBWR8(){
+
+	/**
+	 * The method return a scale color.
+	 * 
+	 * @return the scale color
+	 */
+	public static LinkedList<Color> colorsPaletteBWR8() {
 		LinkedList<Color> colorsPalette = new LinkedList<Color>();
 		Color rangeColor;
-		
+
 		// Blue
 		rangeColor = new Color(0, 0, 150);
 		colorsPalette.add(rangeColor);
@@ -432,14 +473,19 @@ public final class ColorsPalette{
 		colorsPalette.add(rangeColor);
 		rangeColor = new Color(150, 0, 0);
 		colorsPalette.add(rangeColor);
-		
+
 		return colorsPalette;
 	}
-	
-	public static LinkedList<Color> colorsPaletteBWR8Trans(){
+
+	/**
+	 * The method return a scale color.
+	 * 
+	 * @return the scale color
+	 */
+	public static LinkedList<Color> colorsPaletteBWR8Trans() {
 		LinkedList<Color> colorsPalette = new LinkedList<Color>();
 		Color rangeColor;
-		
+
 		// Blue
 		rangeColor = new Color(0f, 0f, 0.588f, intesity);
 		colorsPalette.add(rangeColor);
@@ -459,14 +505,19 @@ public final class ColorsPalette{
 		colorsPalette.add(rangeColor);
 		rangeColor = new Color(0.588f, 0f, 0f, intesity);
 		colorsPalette.add(rangeColor);
-		
+
 		return colorsPalette;
 	}
-	
-	public static LinkedList<Color> colorsPaletteGrayScale32(){
+
+	/**
+	 * The method return a scale color.
+	 * 
+	 * @return the scale color
+	 */
+	public static LinkedList<Color> colorsPaletteGrayScale32() {
 		LinkedList<Color> colorsPalette = new LinkedList<Color>();
 		Color rangeColor = new Color(150, 150, 150);
-		
+
 		rangeColor = new Color(255, 255, 255);
 		colorsPalette.add(rangeColor);
 		rangeColor = new Color(245, 245, 245);
@@ -531,14 +582,19 @@ public final class ColorsPalette{
 		colorsPalette.add(rangeColor);
 		rangeColor = new Color(15, 15, 15);
 		colorsPalette.add(rangeColor);
-		
+
 		return colorsPalette;
 	}
-	
-	public static LinkedList<Color> colorsPaletteGrayScale32Trans(){
+
+	/**
+	 * The method return a scale color.
+	 * 
+	 * @return the scale color
+	 */
+	public static LinkedList<Color> colorsPaletteGrayScale32Trans() {
 		LinkedList<Color> colorsPalette = new LinkedList<Color>();
 		Color rangeColor = new Color(150, 150, 150);
-		
+
 		rangeColor = new Color(1.0f, 1.0f, 1.0f, intesity);
 		colorsPalette.add(rangeColor);
 		rangeColor = new Color(0.961f, 0.961f, 0.961f, intesity);
@@ -603,14 +659,19 @@ public final class ColorsPalette{
 		colorsPalette.add(rangeColor);
 		rangeColor = new Color(0.059f, 0.059f, 0.059f, intesity);
 		colorsPalette.add(rangeColor);
-		
+
 		return colorsPalette;
 	}
-	
-	public static LinkedList<Color> colorsPaletteGrayScale8(){
+
+	/**
+	 * The method return a scale color.
+	 * 
+	 * @return the scale color
+	 */
+	public static LinkedList<Color> colorsPaletteGrayScale8() {
 		LinkedList<Color> colorsPalette = new LinkedList<Color>();
 		Color rangeColor = new Color(150, 150, 150);
-		
+
 		rangeColor = new Color(205, 205, 205);
 		colorsPalette.add(rangeColor);
 		rangeColor = new Color(180, 180, 180);
@@ -627,14 +688,19 @@ public final class ColorsPalette{
 		colorsPalette.add(rangeColor);
 		rangeColor = new Color(30, 30, 30);
 		colorsPalette.add(rangeColor);
-		
+
 		return colorsPalette;
 	}
-	
-	public static LinkedList<Color> colorsPaletteGrayScale8Trans(){
+
+	/**
+	 * The method return a scale color.
+	 * 
+	 * @return the scale color
+	 */
+	public static LinkedList<Color> colorsPaletteGrayScale8Trans() {
 		LinkedList<Color> colorsPalette = new LinkedList<Color>();
 		Color rangeColor = new Color(150, 150, 150);
-		
+
 		rangeColor = new Color(0.804f, 0.804f, 0.804f, intesity);
 		colorsPalette.add(rangeColor);
 		rangeColor = new Color(0.706f, 0.706f, 0.706f, intesity);
@@ -651,9 +717,26 @@ public final class ColorsPalette{
 		colorsPalette.add(rangeColor);
 		rangeColor = new Color(0.118f, 0.118f, 0.118f, intesity);
 		colorsPalette.add(rangeColor);
-		
+
 		return colorsPalette;
 	}
-	
-// ************************************************************************************************************
-}// end of this class
+
+	/**
+	 * The method return the getIntesity.
+	 * 
+	 * @return the intesity
+	 */
+	public static float getIntesity() {
+		return intesity;
+	}
+
+	/**
+	 * The method sets the float.
+	 * 
+	 * @param intesity the intesity to set
+	 */
+	public static void setIntesity(float intesity) {
+		ColorsPalette.intesity = intesity;
+	}
+
+} // end of this class

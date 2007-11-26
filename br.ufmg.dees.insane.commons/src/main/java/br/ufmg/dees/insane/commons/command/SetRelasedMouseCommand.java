@@ -29,42 +29,44 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 
 /**
  * Command which prepares the Interface to receive data to add lines.
+ * 
  * @author Penna Samuel & Pitangueira, Roque
  * @since november 2006
  * @version 15/05/2007
  */
 public class SetRelasedMouseCommand implements Command {
 
-    private InternalInterface intFrame;
-    private Command cmd;
+	private InternalInterface intFrame;
+	private Command cmd;
 
-    /** 
-     * Creates new SetRelasedMouseCommand.
+	/**
+	 * Creates new SetRelasedMouseCommand.
+	 * 
 	 * @param parent The parent InternalInterface
 	 * @param cmd The command to be set when the mouse released
 	 */
-    public SetRelasedMouseCommand(InternalInterface parent, Command cmd) {
-	this.intFrame = parent;
-	this.cmd = cmd;
-    }
+	public SetRelasedMouseCommand(InternalInterface parent, Command cmd) {
+		this.intFrame = parent;
+		this.cmd = cmd;
+	}
 
-    /**
-     * The execute method.<br>
-     * Prepares the Interface to receive data to add lines.
-     */
-    public void execute() {
-	intFrame.getView().getDrawingArea().setReleasedCommand(cmd);
-	intFrame.getView().getViewState().setInAction(false);
-	intFrame.getView().getDrawingArea().repaint();
-    }
+	/**
+	 * The execute method.<br>
+	 * Prepares the Interface to receive data to add lines.
+	 */
+	public void execute() {
+		intFrame.getView().getDrawingArea().setReleasedCommand(cmd);
+		intFrame.getView().getViewState().setInAction(false);
+		intFrame.getView().getDrawingArea().repaint();
+	}
 
-    /** Impossible to undo - not implemented. */
-    public void undo() {
-    }
+	/** Impossible to undo - not implemented. */
+	public void undo() {
+	}
 
-    /** Impossible to redo - not implemented. */
-    public void redo() {
-    }
+	/** Impossible to redo - not implemented. */
+	public void redo() {
+	}
 
-//  ****************************************************************************
+	// ****************************************************************************
 }

@@ -29,7 +29,7 @@ package br.ufmg.dees.insane.commons.visualizable;
 import java.awt.Color;
 
 /**
- * A class representing the visualization properties
+ * A class representing the visualization properties.
  * @author Penna, Samuel & Pitangueira, Roque & Fernandez, Luiz
  * @since October 2007
  */

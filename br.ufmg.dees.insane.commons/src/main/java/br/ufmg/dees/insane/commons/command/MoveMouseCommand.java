@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -35,24 +35,30 @@ import br.ufmg.dees.insane.util.IPoint3d;
 
 /**
  * Command which prepares the Interface to receive data to add lines.
+ * 
  * @author Penna, Samuel & Pitangueira, Roque
  * @since november 2006
  * @version 15/05/2007
  */
 public class MoveMouseCommand implements Command {
-	
+
 	private InternalInterface intFrame;
 	private double iniX;
 	private double iniY;
+	@SuppressWarnings("unused")
 	private double cX;
+	@SuppressWarnings("unused")
 	private double cY;
+	@SuppressWarnings("unused")
 	private double cZ;
 	private boolean first = true;
-	
-// *****************************************************************************
-	
-	/** Cancel all commands and sets the cursor to the selection mode.
-	 *  @param parent The parent InternalInterface
+
+	// *****************************************************************************
+
+	/**
+	 * Cancel all commands and sets the cursor to the selection mode.
+	 * 
+	 * @param parent The parent InternalInterface
 	 */
 	public MoveMouseCommand(InternalInterface parent) {
 		this.intFrame = parent;
@@ -60,72 +66,72 @@ public class MoveMouseCommand implements Command {
 		cY = ((Controller) intFrame.getView().getController()).getBarycenter().getCoords().y;
 		cZ = ((Controller) intFrame.getView().getController()).getBarycenter().getCoords().z;
 	}
-	
+
 	/** {@inheritDoc} */
 	public void execute() {
 		intFrame.getView().getDrawingArea().setRepainting(true);
-		
+
 		IPoint3d p = new IPoint3d();
 		double th = p.x;
 		double tv = p.y;
-		
+
 		intFrame.getView().getViewState().setInAction(true);
-		
+
 		if (first) {
-			
+
 			IPoint3d pIni = new IPoint3d(intFrame.getView().getDrawingArea().getWorldPoint(new Point(intFrame.getView().getDrawingArea().getPCX(), intFrame.getView().getDrawingArea().getPCY())));
-			
+
 			iniX = pIni.x;
 			iniY = pIni.y;
-			
+
 			p = new IPoint3d(intFrame.getView().getDrawingArea().getWorldPoint(new Point(intFrame.getView().getDrawingArea().getDCX(), intFrame.getView().getDrawingArea().getDCY())));
-			
+
 			th = p.x;
 			tv = p.y;
-			
+
 			p = new IPoint3d(intFrame.getView().getDrawingArea().getWorldPoint(new Point(intFrame.getView().getDrawingArea().getDCX(), intFrame.getView().getDrawingArea().getDCY())));
-			
+
 			iniX = p.x;
 			iniY = p.y;
-			
+
 			intFrame.getView().getController().compose();
 			intFrame.getView().getDrawingArea().repaint();
-			
+
 			first = false;
 		} else {
 			p = new IPoint3d(intFrame.getView().getDrawingArea().getWorldPoint(new Point(intFrame.getView().getDrawingArea().getDCX(), intFrame.getView().getDrawingArea().getDCY())));
-			
+
 			th = p.x;
 			tv = p.y;
-			
+
 			IPoint3d b = ((Controller) intFrame.getView().getController()).computeBarycenter().getCoords();
 			cX = b.x;
 			cY = b.y;
 			cZ = b.z;
-			
+
 			// Using limits and reseting zoom
 			Rectangle2D.Double ret = intFrame.getView().getViewState().getLimits();
 			intFrame.getView().getViewState().setLimits(new Rectangle2D.Double(ret.getX() - th + iniX, ret.getY() - tv + iniY, ret.getWidth() - th + iniX, ret.getHeight() - tv + iniY));
 			intFrame.getView().getDrawingArea().setZoom(new Rectangle2D.Double(ret.getX() - th + iniX, ret.getY() - tv + iniY, ret.getWidth() - th + iniX, ret.getHeight() - tv + iniY));
-			
+
 			p = new IPoint3d(intFrame.getView().getDrawingArea().getWorldPoint(new Point(intFrame.getView().getDrawingArea().getDCX(), intFrame.getView().getDrawingArea().getDCY())));
 			iniX = p.x;
 			iniY = p.y;
-			
+
 		}
 		intFrame.getView().getDrawingArea().repaint();
 	}
-	
-	/** 
+
+	/**
 	 * Impossible to redo - Not implemented.
 	 */
 	public void redo() {
 	}
-	
-	/** 
+
+	/**
 	 * Impossible to undo - Not implemented.
 	 */
 	public void undo() {
 	}
-	
+
 }
