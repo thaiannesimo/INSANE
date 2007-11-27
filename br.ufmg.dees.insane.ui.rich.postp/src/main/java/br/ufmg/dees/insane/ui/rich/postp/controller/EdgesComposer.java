@@ -156,4 +156,4 @@ public class EdgesComposer implements Composable {
 
 	}
 
-} // end of this class
+}
