@@ -123,9 +123,9 @@ public class FrameGeometricallyNonLinear extends Frame {
 	private IMatrix localCorrectedGeoNonLinearStiffnessMatrix(FrameElement elm) {
 		FrameElmAnalysis anl = (FrameElmAnalysis) elm.getAnalysisModel();
 		
-		IMatrix u = elm.getCartesianNodalDisplacementsMatrix();
+		IVector u = this.toLocal(elm, elm.getCartesianNodalDisplacementsVector());
 		
-		IMatrix mat = anl.getLocalGeoNonLinearStiffnessMatrix(elm.getUpdatedPropertiesArray(), u);
+		IMatrix mat = anl.getLocalGeoNonLinearStiffnessMatrix(elm.getPropertiesArray(), u);
 
 		if (elm.hasLiberations()) {
 
@@ -168,7 +168,7 @@ public class FrameGeometricallyNonLinear extends Frame {
 		FrameElmAnalysis anl = (FrameElmAnalysis) elm.getAnalysisModel();
 		double[] prop = elm.getPropertiesArray();
 		
-		IMatrix u = elm.getCartesianNodalDisplacementsMatrix();
+		IVector u = this.toLocal(elm, elm.getCartesianNodalDisplacementsVector());
 		
 		IVector vec = anl.getLocalInternalForceVector(prop, u);
 
@@ -209,6 +209,32 @@ public class FrameGeometricallyNonLinear extends Frame {
 			}
 		}
 		return (vec);	
+	}
+
+	/**
+	 * Rotates given vector to given element's local axis.
+	 * @param e element defining local axis
+	 * @param v the vector to be rotated
+	 * @return rotated vector
+	 */
+	public IVector toLocal(FrameElement e, IVector v) {
+		FrameElement e1 = e;
+		FrameElmAnalysis anl = (FrameElmAnalysis) e1.getAnalysisModel();
+		
+		IMatrix cn = e.getUpdatedCartesianNodalCoordsMatrix();
+
+		//Nodal angles
+		double ang1 = ((Node) e1.getIncidence().get(0)).getAngle();
+		double ang2 = ((Node) e1.getIncidence().get(1)).getAngle();
+
+		IMatrix t = anl.getTransformationMatrix(null, cn);
+		IMatrix r = anl.nodalRotationMatrix(ang1, ang2);
+		IVector aux = new IVector(v.getSize());
+		r.transpose();
+		aux.mul(r, v);
+		IVector aux1 = new IVector(v.getSize());
+		aux1.mul(t, aux);
+		return (aux1);
 	}
 	
 }

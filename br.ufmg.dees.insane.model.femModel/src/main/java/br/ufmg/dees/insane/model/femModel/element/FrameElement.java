@@ -153,18 +153,6 @@ public class FrameElement extends Element {
 		double length = point1.distance(point2);
 		return length;
 	}
-
-	/**
-	 * Returns this FrameElement's updated length.
-	 * @return This FrameElement's updated length
-	 */
-	public double getUpdatedLength() {
-		IMatrix ucn = this.getUpdatedCartesianNodalCoordsMatrix();
-		IPoint3d point1 = new IPoint3d(ucn.getElement(0, 0), ucn.getElement(0, 1), ucn.getElement(0, 2));
-		IPoint3d point2 = new IPoint3d(ucn.getElement(1, 0), ucn.getElement(1, 1), ucn.getElement(1, 2));
-		double length = point1.distance(point2);
-		return length;
-	}
 	
 	/**
 	 * Returns this FrameElement's PrescribedDegeneration's Ix.
@@ -413,30 +401,8 @@ public class FrameElement extends Element {
 	 * @return An array with this FrameElement's properties
 	 */
 	public double[] getPropertiesArray() {
-		double[] prop = new double[15];
+		double[] prop = new double[13];
 		prop[0] = this.getLength();
-		prop[1] = this.getElasticity();
-		prop[2] = this.getShearModulus();
-		prop[3] = this.getThermalCoefficient();
-		prop[4] = this.getIx();
-		prop[5] = this.getIy();
-		prop[6] = this.getIz();
-		prop[7] = this.getArea();
-		prop[8] = this.getHeight();
-		prop[9] = this.getFormFactorY();
-		prop[10] = this.getFormFactorZ();
-		prop[11] = this.getDensity();
-		prop[12] = this.getDampingFactor();
-		return prop;
-	}
-
-	/**
-	 * Returns an array with this FrameElement's updated properties.
-	 * @return An array with this FrameElement's updated properties
-	 */
-	public double[] getUpdatedPropertiesArray() {
-		double[] prop = new double[15];
-		prop[0] = this.getUpdatedLength();
 		prop[1] = this.getElasticity();
 		prop[2] = this.getShearModulus();
 		prop[3] = this.getThermalCoefficient();

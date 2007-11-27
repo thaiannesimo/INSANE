@@ -293,7 +293,7 @@ public class PlaneTruss extends FrameElmAnalysis {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getLocalGeoNonLinearStiffnessMatrix(double[] properties, IMatrix u) {
+	public IMatrix getLocalGeoNonLinearStiffnessMatrix(double[] properties, IVector u) {
 		
 		IMatrix ke = new IMatrix(4, 4);
 		IMatrix kg = new IMatrix(4, 4);
@@ -310,8 +310,8 @@ public class PlaneTruss extends FrameElmAnalysis {
 		double e = properties[1];
 		double a = properties[7];
 
-		double deltaU = u.getElement(1, 0) - u.getElement(0, 0);
-		double deltaV = u.getElement(1, 1) - u.getElement(0, 1);
+		double deltaU = u.getElement(2) - u.getElement(0);
+		double deltaV = u.getElement(3) - u.getElement(1);
 		double deltaU2 = deltaU * deltaU;
 		double deltaV2 = deltaV * deltaV;
 		
@@ -398,17 +398,17 @@ public class PlaneTruss extends FrameElmAnalysis {
 
 	/** {@inheritDoc} */
 	@Override
-	public IVector getLocalInternalForceVector(double[] properties, IMatrix u) {
+	public IVector getLocalInternalForceVector(double[] properties, IVector u) {
 		IVector f = new IVector(4);
 		double l = properties [0];
 		double e = properties[1];
 		double a = properties[7];
-		double deltaU = u.getElement(1, 0) - u.getElement(0, 0);
-		double deltaV = u.getElement(1, 1) - u.getElement(0, 1);
-		double fxa = e * a * deltaU / l + 0.5 * e * a * (deltaU * deltaU / l + deltaV * deltaV / l);
-		f.setElement(0, fxa);
+		double deltaU = u.getElement(2) - u.getElement(0);
+		double deltaV = u.getElement(3) - u.getElement(1);
+		double fxa = e * a * deltaU / l + 0.5 * e * a * (deltaU * deltaU / (l * l) + deltaV * deltaV / (l * l));
+		f.setElement(0, -fxa);
 		f.setElement(1, 0);
-		f.setElement(2, -fxa);
+		f.setElement(2, fxa);
 		f.setElement(3, 0);
 		return f;
 	}

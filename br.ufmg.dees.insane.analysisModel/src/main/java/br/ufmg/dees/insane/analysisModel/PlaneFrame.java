@@ -375,14 +375,14 @@ public class PlaneFrame extends FrameElmAnalysis {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getLocalGeoNonLinearStiffnessMatrix(double[] properties, IMatrix u) {
+	public IMatrix getLocalGeoNonLinearStiffnessMatrix(double[] properties, IVector u) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
 	/** {@inheritDoc} */
 	@Override
-	public IVector getLocalInternalForceVector(double[] properties, IMatrix u) {
+	public IVector getLocalInternalForceVector(double[] properties, IVector u) {
 		// TODO Auto-generated method stub
 		return null;
 	}

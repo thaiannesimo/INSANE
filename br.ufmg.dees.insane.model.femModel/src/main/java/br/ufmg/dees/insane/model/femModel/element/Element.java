@@ -493,15 +493,15 @@ public abstract class Element implements java.io.Serializable {
 	 * @return The cartesian nodal displacements vector.
 	 */
 	public IVector getCartesianNodalDisplacementsVector() {
-		IVector elmNodeDisp = new IVector(3 * this.getIncidence().size());
+		IVector elmNodeDisp = new IVector(this.getAnalysisModel().getDominion() * this.getIncidence().size());
 		ListIterator<ElementNode> nodes = incidence.listIterator();
 		int j = 0;
 		while (nodes.hasNext()) {
 			ElementNode node = nodes.next();
-			for (int i = 0; i < 3; i++) {
+			for (int i = 0; i < this.getAnalysisModel().getDominion(); i++) {
 				elmNodeDisp.setElement(i + j, node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i));
 			}
-			j = j + 3;
+			j = j + this.getAnalysisModel().getDominion();
 		}
 		return (elmNodeDisp);
 	}
