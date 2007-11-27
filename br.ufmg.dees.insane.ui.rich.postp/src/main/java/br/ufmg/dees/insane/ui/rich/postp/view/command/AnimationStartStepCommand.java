@@ -60,15 +60,15 @@ public class AnimationStartStepCommand implements Command{
 
     public synchronized void execute(){
         if(((PostpViewState)this.parent.getView().getViewState()).isDeformedOn()){
-            if(this.parent.getModel().getStepValue(StepPostp.SOLUTION_TYPE).equals("StaticEquilibriumPath")){
+            if(this.parent.getModel().getStepValue(StepPostp.getSolutionType()).equals("StaticEquilibriumPath")){
                 StartStaticEquilibriumPath start = new StartStaticEquilibriumPath(this.parent);
                 thread = new Thread(start);
                 thread.start();
-            }else if(this.parent.getModel().getStepValue(StepPostp.SOLUTION_TYPE).equals("DirectIntegration")){
+            }else if(this.parent.getModel().getStepValue(StepPostp.getSolutionType()).equals("DirectIntegration")){
                 StartStaticEquilibriumPath start = new StartStaticEquilibriumPath(this.parent);
                 thread = new Thread(start);
                 thread.start();
-            }else if(this.parent.getModel().getStepValue(StepPostp.SOLUTION_TYPE).equals("ModalVibration")){
+            }else if(this.parent.getModel().getStepValue(StepPostp.getSolutionType()).equals("ModalVibration")){
                // ((PostpController)this.parent.getView().getController()).getModalAnalysisComposer().reset();
                 ((PostpController)this.parent.getView().getController()).getModalAnalysisComposer().getVisualizable().setIsOn(true);
                 ((PostpViewState)this.parent.getView().getViewState()).getMeshVisualizable().setMeshStateOnOff(false);

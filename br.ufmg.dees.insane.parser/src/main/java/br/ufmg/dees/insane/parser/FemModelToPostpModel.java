@@ -73,7 +73,7 @@ public class FemModelToPostpModel extends Observable implements Observer {
         if(this.solution instanceof StaticEquilibriumPath){
             StaticEquilibriumPath s = (StaticEquilibriumPath)this.solution;
             this.step.setLabel(""+stepLabel);
-            this.step.putStepValue(StepPostp.SOLUTION_TYPE,s.getClass().getSimpleName());
+            this.step.putStepValue(StepPostp.getSolutionType(),s.getClass().getSimpleName());
             this.step.putStepValue("NumMaxIterations",new Double(s.getChangeNumMaxIterations()));
             this.step.putStepValue("NumMaxSteps",new Double(s.getNumMaxSteps()));
             this.step.putStepValue("ChangeLoadFactor",new Double(s.getChangeLoadFactor()));
@@ -86,7 +86,7 @@ public class FemModelToPostpModel extends Observable implements Observer {
         } else if(this.solution instanceof ModalVibration){
             ModalVibration s = (ModalVibration)this.solution;	    
             this.step.setLabel(""+stepLabel);
-            this.step.putStepValue(StepPostp.SOLUTION_TYPE,s.getClass().getSimpleName());
+            this.step.putStepValue(StepPostp.getSolutionType(),s.getClass().getSimpleName());
             for(int i=0;i<s.getNaturalFrequencies().getSize();i++){
                 this.step.putStepValue("NaturalFrequency-"+(i+1),s.getNaturalFrequencies().getElement(i));
             }
@@ -94,7 +94,7 @@ public class FemModelToPostpModel extends Observable implements Observer {
         } else if(this.solution instanceof DynamicEquilibriumPath){
         	DynamicEquilibriumPath s = (DynamicEquilibriumPath)this.solution;       
         	this.step.setLabel(""+stepLabel);
-            this.step.putStepValue(StepPostp.SOLUTION_TYPE,s.getClass().getSimpleName());
+            this.step.putStepValue(StepPostp.getSolutionType(),s.getClass().getSimpleName());
             this.step.putStepValue("Time",new Double(s.getCurrentStep()*s.getTimeStepLength()));
         }
         if (this.solution instanceof ModeSuperposition) {

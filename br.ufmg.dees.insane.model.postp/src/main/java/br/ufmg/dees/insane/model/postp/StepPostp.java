@@ -1,30 +1,27 @@
 /*
- * > /*
->  * INSANE - Interactive Structural Analysis Environment
->  *
->  * Copyright (C) 2003-2004
->  * Universidade Federal de Minas Gerais
->  * Escola de Engenharia
->  * Departamento de Engenharia de Estruturas
->  *
->  * Author's email :     insane@dees.ufmg.br
->  * Author's Website :   http://www.dees.ufmg.br/insane
->  *
->  * This program is free software; you can redistribute it and/or
->  * modify it under the terms of the GNU General Public License
->  * as published by the Free Software Foundation; either version 2
->  * of the License, or any later version.
->  *
->  * This program is distributed in the hope that it will be useful,
->  * but WITHOUT ANY WARRANTY; without even the implied warranty of
->  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
->  * GNU General Public License for more details.
->  *
->  * You should have received a copy of the GNU General Public License
->  * along with this program; if not, write to the Free Software
->  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-
-> 1307, USA.
+ * INSANE - Interactive Structural Analysis Environment
  *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
 package br.ufmg.dees.insane.model.postp;
@@ -41,147 +38,178 @@ import java.util.ListIterator;
  * @author Samuel Silva Penna
  * @since 13/06/2006
  */
-public class StepPostp implements Serializable{
+public class StepPostp implements Serializable {
 
-    /**   */
-    private static final long serialVersionUID = 1L;
-    /** The label of this PostpModel  */
-    private String label;
-    /** The patches list of this PostpModel */
-    private ArrayList<GeoPostpModel> geoPostpModelList;
-    /** The values of this Step  */
-    private HashMap<String, Object> stepValues ;
+	private static final long serialVersionUID = 1L;
 
-    public static String SOLUTION_TYPE = "SOLUTION_TYPE";  
-    
-    private ArrayList<String> keys;
+	/** 
+	 * The label of this PostpModel.
+	 */
+	private String label;
 
-    /** 
-     * The default constructor 
-     */
-    public StepPostp() {
-	this.geoPostpModelList = new ArrayList<GeoPostpModel>();
-	this.stepValues = new HashMap<String, Object>();
-	this.keys = new ArrayList<String>();
-    }
+	/** 
+	 * The patches list of this PostpModel.
+	 */
+	private ArrayList<GeoPostpModel> geoPostpModelList;
 
-    public void addGeoPostpModel(GeoPostpModel step){
-	this.geoPostpModelList.add(step);
-    }
+	/** 
+	 * The values of this Step.  
+	 */
+	private HashMap<String, Object> stepValues;
 
-    public void addGeoPostpModel(int index,GeoPostpModel step){
-	this.geoPostpModelList.add(index,step);
-    }
+	private static String solutionType = "SOLUTION_TYPE";
 
-    /**
-     * Remove a Step from the list
-     * @param label The label of the step to be removed
-     */
-    public void getGeoPostpModel(String label){
-	ListIterator<GeoPostpModel> i = this.geoPostpModelList.listIterator();
-	while(i.hasNext()){
-	    GeoPostpModel s = i.next();
-	    if(s.getLabel().equals(label)){
-		this.geoPostpModelList.remove(s);
-	    }
+	private ArrayList<String> keys;
+
+	/** 
+	 * The default constructor.
+	 */
+	public StepPostp() {
+		this.geoPostpModelList = new ArrayList<GeoPostpModel>();
+		this.stepValues = new HashMap<String, Object>();
+		this.keys = new ArrayList<String>();
 	}
-    }
 
-    /**
-     * Remove a Step from the list
-     * @param label The label of the step to be removed
-     */
-    public void removeGeoPostpModel(String label){
-	ListIterator<GeoPostpModel> i = this.geoPostpModelList.listIterator();
-	while(i.hasNext()){
-	    GeoPostpModel s = i.next();
-	    if(s.getLabel().equals(label)){
-		this.geoPostpModelList.remove(s);
-	    }
+	/**
+	 * The method add a post processor geometric model into a list.
+	 * @param geoPostpModel The geometric model
+	 */
+	public void addGeoPostpModel(GeoPostpModel geoPostpModel) {
+		this.geoPostpModelList.add(geoPostpModel);
 	}
-    }
 
-    /**
-     * The method return the label.
-     * @return Returns The label.
-     */
-    public String getLabel() {
-	return label;
-    }
+	/**
+	 * The method add a post processor geometric model in a specified position of the list.
+	 * @param index The position.
+	 * @param geoPostpModel The geometric model.
+	 */
+	public void addGeoPostpModel(int index, GeoPostpModel geoPostpModel) {
+		this.geoPostpModelList.add(index, geoPostpModel);
+	}
 
-    /**
-     * The method set the field label from the parameter label.
-     * @param label The label to set.
-     */
-    public void setLabel(String label) {
-	this.label = label;
-    }
+	/**
+	 * Remove a Step from the list.
+	 * @param label The label of the step to be removed
+	 */
+	public void getGeoPostpModel(String label) {
+		ListIterator<GeoPostpModel> i = this.geoPostpModelList.listIterator();
+		while (i.hasNext()) {
+			GeoPostpModel s = i.next();
+			if (s.getLabel().equals(label)) {
+				this.geoPostpModelList.remove(s);
+			}
+		}
+	}
 
-    /**
-     * The method return the stepList.
-     * @return Returns The stepList.
-     */
-    public ArrayList<GeoPostpModel> getGeoPostpModelList() {
-	return geoPostpModelList;
-    }
+	/**
+	 * Remove a Step from the list.
+	 * @param label The label of the step to be removed
+	 */
+	public void removeGeoPostpModel(String label) {
+		ListIterator<GeoPostpModel> i = this.geoPostpModelList.listIterator();
+		while (i.hasNext()) {
+			GeoPostpModel s = i.next();
+			if (s.getLabel().equals(label)) {
+				this.geoPostpModelList.remove(s);
+			}
+		}
+	}
 
-    /**
-     * The method set the field stepList from the parameter stepList.
-     * @param stepList The stepList to set.
-     */
-    public void setGeoPostpModelList(ArrayList<GeoPostpModel> stepList) {
-	this.geoPostpModelList = stepList;
-    }
+	/**
+	 * The method return the label.
+	 * @return Returns The label.
+	 */
+	public String getLabel() {
+		return label;
+	}
 
-    /** 
-     * The method put a value with respective key, in values HashMap.
-     * @param key The key of the value.
-     * @param value The respective value.
-     */
-    public void putStepValue(String key, Object value){
-	this.stepValues.put(key,value);
-	this.keys.add(key);
-    }
+	/**
+	 * The method set the field label from the parameter label.
+	 * @param label The label to set.
+	 */
+	public void setLabel(String label) {
+		this.label = label;
+	}
 
-    /**
-     * The method return a value relative to the passed key
-     * @param key The key of the value that will be the return. 
-     * @return The respective value of the Key.
-     */
-    public Object getStepValue(String key){
-	return this.stepValues.get(key);
-    }
+	/**
+	 * The method return the stepList.
+	 * @return Returns The stepList.
+	 */
+	public ArrayList<GeoPostpModel> getGeoPostpModelList() {
+		return geoPostpModelList;
+	}
 
-    /**
-     * The method return the keys.
-     * @return Returns The keys.
-     */
-    public ArrayList<String> getKeys() {
-	return keys;
-    }
+	/**
+	 * The method set the field stepList from the parameter stepList.
+	 * @param stepList The stepList to set.
+	 */
+	public void setGeoPostpModelList(ArrayList<GeoPostpModel> stepList) {
+		this.geoPostpModelList = stepList;
+	}
 
-    /**
-     * The method set the field keys from the parameter keys.
-     * @param keys The keys to set.
-     */
-    public void setKeys(ArrayList<String> keys) {
-	this.keys = keys;
-    }
-    /**
-     * The method return the values.
-     * @return Returns The values.
-     */
-    public HashMap<String, Object> getStepValues() {
-	return this.stepValues;
-    }
+	/** 
+	 * The method put a value with respective key, in values HashMap.
+	 * @param key The key of the value.
+	 * @param value The respective value.
+	 */
+	public void putStepValue(String key, Object value) {
+		this.stepValues.put(key, value);
+		this.keys.add(key);
+	}
 
-    /**
-     * The method set the field values from the parameter values.
-     * @param values The values to set.
-     */
-    public void setStepValues(HashMap<String, Object> values) {
-	this.stepValues = values;
-    }
+	/**
+	 * The method return a value relative to the passed key.
+	 * @param key The key of the value that will be the return. 
+	 * @return The respective value of the Key.
+	 */
+	public Object getStepValue(String key) {
+		return this.stepValues.get(key);
+	}
 
-//  ***********************************************************************************	
-}//end of this class
+	/**
+	 * The method return the keys.
+	 * @return Returns The keys.
+	 */
+	public ArrayList<String> getKeys() {
+		return keys;
+	}
+
+	/**
+	 * The method set the field keys from the parameter keys.
+	 * @param keys The keys to set.
+	 */
+	public void setKeys(ArrayList<String> keys) {
+		this.keys = keys;
+	}
+
+	/**
+	 * The method return the values.
+	 * @return Returns The values.
+	 */
+	public HashMap<String, Object> getStepValues() {
+		return this.stepValues;
+	}
+
+	/**
+	 * The method set the field values from the parameter values.
+	 * @param values The values to set.
+	 */
+	public void setStepValues(HashMap<String, Object> values) {
+		this.stepValues = values;
+	}
+
+	/**The method return the getSOLUTION_TYPE.
+	 * @return the sOLUTION_TYPE
+	 */
+	public static String getSolutionType() {
+		return solutionType;
+	}
+
+	/**The method sets the String.
+	 * @param solutionType the solution Type to set
+	 */
+	public static void setSolutionType(String solutionType) {
+		StepPostp.solutionType = solutionType;
+	}
+
+} //end of this class
