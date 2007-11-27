@@ -1,27 +1,27 @@
 /*
- *  INSANE - Interactive Structural Analysis Environment
+ * INSANE - Interactive Structural Analysis Environment
  *
- *  Copyright (C) 2003-2007
- *  Universidade Federal de Minas Gerais
- *  Escola de Engenharia
- *  Departamento de Engenharia de Estruturas
- *
- *  Author's email :    insane@dees.ufmg.br
- *  Author's website :  http://www.dees.ufmg.br/insane
- *
- *  This program is free software; you can redistribute it and/or
- *  modify it under the terms of the GNU General Public License
- *  as published by the Free Software Foundation; either version 2
- *  of the License, or any later version.
- *
- *  This program is distributed in the hope that it will be useful,
- *  but WITHOUT ANY WARRANTY; without even the implied warranty of
- *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- *  GNU General Public License for more details.
- *
- *  You should have received a copy of the GNU General Public License
- *  along with this program; if not, write to the Free Software
- *  Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
 package br.ufmg.dees.insane.parser;
@@ -40,150 +40,153 @@ import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.IVector;
 
 /**
- * This class fill a PostpModel from a FemModel.
+ * This class fill a PostpModel from the Gauss points of a FemModel.
  * @author Samuel Silva Penna
  * @since 16/06/2006
  */
 public class GaussFemlToGeoPostpModel implements ParserPostpModel {
-    //observer of the FemModel...
-    // is observed by parserHalfEdge...
-    private FemModel fem;
-    private GeoPostpModel geoPostpModel;
+	//observer of the FemModel...
+	// is observed by parserHalfEdge...
+	private FemModel fem;
+	private GeoPostpModel geoPostpModel;
 
-    /** The constructor
-     * Constructs a PostpModel from a FemModel.
-     * @param fem The fem model to be passed as parameter
-     * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
-     * by web Service - substitution of system.exit)
-     */
-    public GaussFemlToGeoPostpModel(FemModel fem) throws Exception{
-	this.fem = fem;
-	this.fillPostpModel();
-    }
+	/** 
+	 * The constructor: constructs a PostpModel from a FemModel.
+	 * @param fem The fem model to be passed as parameter
+	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
+	 * by web Service - substitution of system.exit)
+	 */
+	public GaussFemlToGeoPostpModel(FemModel fem) throws Exception {
+		this.fem = fem;
+		this.fillPostpModel();
+	}
 
-    public void fillPostpModel() throws Exception{
-	ArrayList<Element> elements = new ArrayList<Element>();
-	ArrayList<PointModel> gaussPoints = new ArrayList<PointModel>();
-	ArrayList<Patch> patches = new ArrayList<Patch>();
-	ArrayList<Boundary> boundaries  = new ArrayList<Boundary>();
-	Patch patch;
-	PointModel gaussPointModel;
-	String[] patchLabels;
+	/** {@inheritDoc} */
+	@Override
+	public void fillPostpModel() throws Exception {
+		ArrayList<Element> elements = new ArrayList<Element>();
+		ArrayList<PointModel> gaussPoints = new ArrayList<PointModel>();
+		ArrayList<Patch> patches = new ArrayList<Patch>();
+		ArrayList<Boundary> boundaries = new ArrayList<Boundary>();
+		Patch patch;
+		PointModel gaussPointModel;
+		String[] patchLabels;
 
-	elements = this.fem.getElementsList();
+		elements = this.fem.getElementsList();
 
-	//Creating the gauss points Model
-	Element element;
-	Degeneration dg;
-	double[] ipCoords;
+		//Creating the gauss points Model
+		Element element;
+		Degeneration dg;
+		double[] ipCoords;
 
-	if((elements.get(0).getDegenerations().get(0)).getRepresentation()!=null){
-	    for(int i=0;i<elements.size();i++){
-		element = elements.get(i);
-		patchLabels = new String[element.getDegenerations().size()];
-		for(int j=0;j<element.getDegenerations().size();j++){
-		    dg = element.getDegenerations().get(j);
-		    ipCoords = (element).getCartesianPointCoords(
-			    dg.getRepresentation().getNaturalcoords().toDouble()).toDoubleArray();
+		if ((elements.get(0).getDegenerations().get(0)).getRepresentation() != null) {
+			for (int i = 0; i < elements.size(); i++) {
+				element = elements.get(i);
+				patchLabels = new String[element.getDegenerations().size()];
+				for (int j = 0; j < element.getDegenerations().size(); j++) {
+					dg = element.getDegenerations().get(j);
+					ipCoords = (element).getCartesianPointCoords(dg.getRepresentation().getNaturalcoords().toDouble()).toDoubleArray();
 
-		    if(ipCoords.length==2){
-			gaussPointModel = new PointModel(new IPoint3d(ipCoords[0],ipCoords[1],0));
-		    }else {
-			gaussPointModel = new PointModel(new IPoint3d(ipCoords[0],ipCoords[1],ipCoords[2]));
-		    }
-		    gaussPointModel.setLabel("E"+element.getLabel()+"-IP-"+(j+1));
-		    //Setting values of  GeneralizedStrains
-		    IVector intVarGS = (element).getPointInternalVariables(dg);
-		    IVector dualIntvarGT = (element).getPointInternalVariables(dg);
-		    IVector r = dg.mountDualInternalVariableVector(dualIntvarGT);
-		    for (int k=0;k<element.getAnalysisModel().getNumberOfInternalVariables(); k++){
-			gaussPointModel.putValue(
-				element.getAnalysisModel().getInternalVariablesLabels()[k],
-				new Double(intVarGS.getElement(k)));
-			gaussPointModel.putValue(
-				element.getAnalysisModel().getDualInternalVariablesLabels()[k],
-				new Double(r.getElement(k)));
-		    }
+					if (ipCoords.length == 2) {
+						gaussPointModel = new PointModel(new IPoint3d(ipCoords[0], ipCoords[1], 0));
+					} else {
+						gaussPointModel = new PointModel(new IPoint3d(ipCoords[0], ipCoords[1], ipCoords[2]));
+					}
+					gaussPointModel.setLabel("E" + element.getLabel() + "-IP-" + (j + 1));
+					//Setting values of  GeneralizedStrains
+					IVector intVarGS = (element).getPointInternalVariables(dg);
+					IVector dualIntvarGT = (element).getPointInternalVariables(dg);
+					IVector r = dg.mountDualInternalVariableVector(dualIntvarGT);
+					for (int k = 0; k < element.getAnalysisModel().getNumberOfInternalVariables(); k++) {
+						gaussPointModel.putValue(element.getAnalysisModel().getInternalVariablesLabels()[k], new Double(intVarGS.getElement(k)));
+						gaussPointModel.putValue(element.getAnalysisModel().getDualInternalVariablesLabels()[k], new Double(r.getElement(k)));
+					}
 
-		    if(!this.checkPointModel(gaussPointModel,gaussPoints)){
-			gaussPoints.add(gaussPointModel);
-			patchLabels[j] = gaussPointModel.getLabel();
-		    }else{
-			patchLabels[j] = gaussPointModel.getLabel();
-		    }
+					if (!this.checkPointModel(gaussPointModel, gaussPoints)) {
+						gaussPoints.add(gaussPointModel);
+						patchLabels[j] = gaussPointModel.getLabel();
+					} else {
+						patchLabels[j] = gaussPointModel.getLabel();
+					}
+				}
+
+				patch = new Patch(patchLabels);
+				patch.setLabel((elements.get(i)).getLabel());
+				patches.add(patch);
+				this.geoPostpModel = new GeoPostpModel(gaussPoints, patches, boundaries);
+				this.geoPostpModel.setLabel("IPGeoPostp");
+			}
 		}
+	} //end of this method
 
-		patch = new Patch(patchLabels);
-		patch.setLabel((elements.get(i)).getLabel());
-		patches.add(patch);
-		this.geoPostpModel = new GeoPostpModel(gaussPoints,patches,boundaries);
-		this.geoPostpModel.setLabel("IPGeoPostp");
-	    }
+	/** 
+	 * The method check if an specified point is in a list passed as parameter.
+	 * @param point The point.
+	 * @param pointList The list of points.
+	 * @return True or False.
+	 */
+	public boolean checkPointModel(PointModel point, ArrayList<PointModel> pointList) {
+		boolean compare = false;
+		ListIterator<PointModel> itr = pointList.listIterator();
+		while (itr.hasNext()) {
+			PointModel p = itr.next();
+			if (p.getLabel().equals(point.getLabel())) {
+				return true;
+			} else {
+				continue;
+			}
+		}
+		return compare;
 	}
-    }//end of this method
 
-    /**The method check if a node exist in a list.
-     * @param vertice 
-     * @param verticesList
-     * @return compare
-     */
-    public boolean checkPointModel(PointModel point, ArrayList<PointModel> pointList){
-	boolean compare = false;
-	ListIterator<PointModel> itr = pointList.listIterator();	
-	while(itr.hasNext()){
-	    PointModel p = itr.next();
-	    if(p.getLabel().equals(point.getLabel())){
-		return true;
-	    }else{
-		continue;
-	    }
+	/** 
+	 * The method search, in a list, a point equals to the point passed as parameter and return it.
+	 * @param point The point.
+	 * @param pointList The list of points.
+	 * @return The point found in the list.
+	 */
+	public PointModel searchPointModel(PointModel point, ArrayList<PointModel> pointList) {
+		PointModel p = new PointModel();
+		ListIterator<PointModel> itr = pointList.listIterator();
+		while (itr.hasNext()) {
+			p = itr.next();
+			if (p.getLabel().equals(point.getLabel())) {
+				return p;
+			} else {
+				continue;
+			}
+		}
+		return null;
 	}
-	return compare;
-    }
 
-    /** The method search, in the model list, a vertex equals to the vertex passed as parameter and return it.
-     * @param vertex
-     * @param verticesList
-     * @return
-     */
-    public PointModel searchPointModel(PointModel point, ArrayList<PointModel> pointList){
-	PointModel p = new PointModel();
-	ListIterator<PointModel> itr = pointList.listIterator();
-	while(itr.hasNext()){
-	    p = itr.next();
-	    if(p.getLabel().equals(point.getLabel())){
-		return  p;
-	    }else{
-		continue;
-	    }
+	/**The method return the getFem.
+	 * @return the fem
+	 */
+	public FemModel getFem() {
+		return fem;
 	}
-	return null;
-    }
 
-    /**
-     * The method return the femModel.
-     * @return Returns The fem.
-     */
-    public FemModel getFem() {
-	return fem;
-    }
+	/**The method sets the FemModel.
+	 * @param fem the fem to set
+	 */
+	public void setFem(FemModel fem) {
+		this.fem = fem;
+	}
 
-    /**
-     * The method set the field fem from the parameter fem.
-     * @param fem The fem to set.
-     */
-    public void setFem(FemModel fem) {
-	this.fem = fem;
-    }
+	/**The method return the getGeoPostpModel.
+	 * @return the geoPostpModel
+	 */
+	public GeoPostpModel getGeoPostpModel() {
+		return geoPostpModel;
+	}
 
-    public GeoPostpModel getGeoPostpModel() {
-	return this.geoPostpModel;
-    }
+	/**The method sets the GeoPostpModel.
+	 * @param geoPostpModel the geoPostpModel to set
+	 */
+	public void setGeoPostpModel(GeoPostpModel geoPostpModel) {
+		this.geoPostpModel = geoPostpModel;
+	}
 
-    public void setGeoPostpModel(GeoPostpModel geoPostpModel) {
-	this.geoPostpModel = geoPostpModel;
-    }
-
-//  ***************************************************************************
-}//end of this class
+	
+} //end of this class
 

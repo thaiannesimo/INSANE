@@ -1,27 +1,27 @@
 /*
- *  INSANE - Interactive Structural Analysis Environment
+ * INSANE - Interactive Structural Analysis Environment
  *
- *  Copyright (C) 2003-2007
- *  Universidade Federal de Minas Gerais
- *  Escola de Engenharia
- *  Departamento de Engenharia de Estruturas
- *
- *  Author's email :    insane@dees.ufmg.br
- *  Author's website :  http://www.dees.ufmg.br/insane
- *
- *  This program is free software; you can redistribute it and/or
- *  modify it under the terms of the GNU General Public License
- *  as published by the Free Software Foundation; either version 2
- *  of the License, or any later version.
- *
- *  This program is distributed in the hope that it will be useful,
- *  but WITHOUT ANY WARRANTY; without even the implied warranty of
- *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- *  GNU General Public License for more details.
- *
- *  You should have received a copy of the GNU General Public License
- *  along with this program; if not, write to the Free Software
- *  Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
 package br.ufmg.dees.insane.parser.parserValues;
@@ -32,38 +32,50 @@ import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.util.IVector;
 
-public class ParserElementVolumeValue extends ParserElementValue{
+/**
+ * The class parser volume element values from information of an element to an array of double
+ * that was obtained from a mapping based on a shape function.
+ * @author Samuel Silva Penna & Roque Pitangueira
+ * @since October 2007
+ *
+ */
+public class ParserElementVolumeValue extends ParserElementValue {
 
-    public ParserElementVolumeValue(Element element){
-	super(element);
-	this.elementValues = Element.VOLUME_DUAL_VARIABLE;
-    }
-
-    @Override
-    public ArrayList<Double> getValues(Shape shape,IVector values){
-	ArrayList<Double> result = new ArrayList<Double>();
-	double delta1 = 0.2;
-	double delta2 = 0.2;
-	double delta3 = 0.2;
-	double qsi = -1.0;
-	double eta = -1.0;
-	double zeta = -1.0;
-
-	for(int m=0;m<11;m++){
-	    for(int i = 0; i <11;i++){
-		for(int j = 0; j <11;j++){
-		    double[] nC = {qsi, eta, zeta};
-		    result.add(computeValue(shape,values,nC));
-		    eta+=delta2;
-		}
-		qsi+=delta1;
-		eta=-1.0;
-	    } 
-	    zeta+=delta3;
-	    qsi=-1.0;
-	    eta=-1.0;
+	/**
+	 * The Constructor method for this class.
+	 * @param element The element
+	 */
+	public ParserElementVolumeValue(Element element) {
+		super(element);
+		this.setElementValues(Element.VOLUME_DUAL_VARIABLE);
 	}
-	return result;
-    }
 
-}//end of this class
+	/** {@inheritDoc} */
+	@Override
+	public ArrayList<Double> getValues(Shape shape, IVector values) {
+		ArrayList<Double> result = new ArrayList<Double>();
+		double delta1 = 0.2;
+		double delta2 = 0.2;
+		double delta3 = 0.2;
+		double qsi = -1.0;
+		double eta = -1.0;
+		double zeta = -1.0;
+
+		for (int m = 0; m < 11; m++) {
+			for (int i = 0; i < 11; i++) {
+				for (int j = 0; j < 11; j++) {
+					double[] nC = { qsi, eta, zeta };
+					result.add(computeValue(shape, values, nC));
+					eta += delta2;
+				}
+				qsi += delta1;
+				eta = -1.0;
+			}
+			zeta += delta3;
+			qsi = -1.0;
+			eta = -1.0;
+		}
+		return result;
+	}
+
+} //end of this class

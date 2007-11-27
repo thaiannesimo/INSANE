@@ -1,30 +1,27 @@
 /*
- * > /*
->  * INSANE - Interactive Structural Analysis Environment
->  *
->  * Copyright (C) 2003-2004
->  * Universidade Federal de Minas Gerais
->  * Escola de Engenharia
->  * Departamento de Engenharia de Estruturas
->  *
->  * Author's email :     insane@dees.ufmg.br
->  * Author's Website :   http://www.dees.ufmg.br/insane
->  *
->  * This program is free software; you can redistribute it and/or
->  * modify it under the terms of the GNU General Public License
->  * as published by the Free Software Foundation; either version 2
->  * of the License, or any later version.
->  *
->  * This program is distributed in the hope that it will be useful,
->  * but WITHOUT ANY WARRANTY; without even the implied warranty of
->  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
->  * GNU General Public License for more details.
->  *
->  * You should have received a copy of the GNU General Public License
->  * along with this program; if not, write to the Free Software
->  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-
-> 1307, USA.
+ * INSANE - Interactive Structural Analysis Environment
  *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
 package br.ufmg.dees.insane.parser;
@@ -39,126 +36,148 @@ import br.ufmg.dees.insane.model.postp.Patch;
 import br.ufmg.dees.insane.model.postp.PointModel;
 import br.ufmg.dees.insane.util.IPoint3d;
 
-public class GeoPostModelToHalfEdge{
+/**
+ * The class creates a half edge model from a post processor geometric model. 
+ * @author Samuel Silva Penna
+ * @since March 2006
+ */
+public class GeoPostModelToHalfEdge {
 
-    private HalfEdgeDataStructure hEDataStructure;
-    private ArrayList<PointModel> points;
-   // private ArrayList<Boundary> boundaries;
-    private ArrayList<Patch> patches;
-    private GeoPostpModel geoPostpModel;
+	private HalfEdgeDataStructure hEDataStructure;
+	private ArrayList<PointModel> points;
+	private ArrayList<Patch> patches;
+	private GeoPostpModel geoPostpModel;
 
-    public GeoPostModelToHalfEdge(){
+	/**
+	 * The Constructor method for this class.
+	 */
+	public GeoPostModelToHalfEdge() {
 
-    }
-
-    public GeoPostModelToHalfEdge(GeoPostpModel geoPostpModel){
-	this.points = geoPostpModel.getPoints();
-	this.patches = geoPostpModel.getPatches();
-	//this.boundaries = geoPostpModel.getBoundaries();
-	this.hEDataStructure = new HalfEdgeDataStructure();
-	this.geoPostpModel = geoPostpModel;		
-	this.fillHalfEdge();
-    }
-
-    public void fillHalfEdge(){
-	if(this.patches!=null){
-	    this.fillHalfEdgeFromPatches();
-	}
-//	if(this.boundaries!=null){
-//	    this.fillHalfEdgeFromBoundaries();
-//	}
-	if(this.points!=null){
-	    this.fillHalfEdgeFromPoints();
-	}
-    }
-
-    public void fillHalfEdgeFromPatches(){
-	LinkedList<Vertex> vertices;
-	this.hEDataStructure.initModel(this.geoPostpModel.getLabel());
-	//percorre todos os patches do modelo
-	for(int i= 0; i<geoPostpModel.getPatches().size();i++){
-	    Patch patch = geoPostpModel.getPatches().get(i);
-	    vertices = new LinkedList<Vertex>();
-	    //percorre todos os pontos do patch criando os vertices e adicionando � LinkedList 
-	    for(int j = 0; j<patch.getPointsLabels().length;j++){
-		PointModel p = geoPostpModel.getPointModel(patch.getPointsLabels()[j]);
-		IPoint3d coords = new IPoint3d(p.getX(),p.getY(),p.getZ());
-		Vertex v = new Vertex();
-		for(int k=0;k<p.getKeys().size();k++){
-		    String key = p.getKeys().get(k);
-		    v.setValue(key,p.getValue(key));
-		}	
-		v.setId(p.getLabel());
-		v.setCoords(coords);
-		vertices.add(v);
-	    }
-	    this.hEDataStructure.fillModelFromAFace(vertices,patch.getLabel());
-	    for(int j=0;j<patch.getKeys().size();j++){
-		String key = patch.getKeys().get(j);
-		this.hEDataStructure.getFace(patch.getLabel()).setValue(key, patch.getValue(key));
-	    }
 	}
 
-    }
+	/**
+	 * The Constructor method for this class.
+	 * @param geoPostpModel The post processor geometric model.
+	 */
+	public GeoPostModelToHalfEdge(GeoPostpModel geoPostpModel) {
+		this.points = geoPostpModel.getPoints();
+		this.patches = geoPostpModel.getPatches();
+		this.hEDataStructure = new HalfEdgeDataStructure();
+		this.geoPostpModel = geoPostpModel;
+		this.fillHalfEdge();
+	}
 
-//    public void fillHalfEdgeFromBoundaries(){
-//	LinkedList<Vertex> vertices;
-//	//percorre todos os patches do modelo
-//	for(int i= 0; i<this.geoPostpModel.getBoundaries().size();i++){
-//	    vertices = new LinkedList<Vertex>();
-//	    //percorre todos os pontos do patch criando os vertices e adicionando � LinkedList 
-//	    for(int j = 0; j<(this.geoPostpModel.getBoundaries().get(i)).getPointsLabels().length;j++){
-//		PointModel p = geoPostpModel.getPointModel((this.geoPostpModel.getBoundaries().get(i)).getPointsLabels()[j]);
-//		IPoint3d coords = new IPoint3d(p.getX(),p.getY(),p.getZ());
-//		Vertex v = new Vertex();
-//		for(int k=0;k<p.getValues().size();k++){
-//		    String key = p.getKeys().get(k);
-//		    v.setValue(key,p.getValue(key));
-//		}	
-//		v.setId(p.getLabel());
-//		v.setCoords(coords);
-//		vertices.add(v);
-//	    }
-//	    this.hEDataStructure.fillModelFromAFace(vertices,(this.geoPostpModel.getBoundaries().get(i)).getLabel());
-//	    this.hEDataStructure.getFace(patch.getLabel()).setValues(patch.getValues());
-//	}
-//	this.hEDataStructure.initModel(this.geoPostpModel.getLabel());
-//
-//	for(int i=0;i<this.points.size();i++){
-//	    vertices = new LinkedList<Vertex>();
-//	    PointModel p = this.points.get(i);
-//	    IPoint3d coords = new IPoint3d(p.getX(),p.getY(),p.getZ());
-//	    Vertex v = new Vertex();
-//	    for(int k=0;k<p.getValues().size();k++){
-//		String key = p.getKeys().get(k);
-//		v.setValue(key,p.getValue(key));
-//	    }	
-//	    v.setId(p.getLabel());
-//	    v.setCoords(coords);
-//	    if(!this.hEDataStructure.checkVertex(v,this.hEDataStructure.getVerticesList())){
-//		this.hEDataStructure.getVerticesList().add(v);
-//	    }
-//	}
-//    }
+	/**
+	 * The call another method to fill the half edge model.
+	 */
+	public void fillHalfEdge() {
+		if (this.patches != null) {
+			this.fillHalfEdgeFromPatches();
+		}
+	}
 
-    public void fillHalfEdgeFromPoints(){
+	/**
+	 * The method fill a half edge model patch by patch.
+	 */
+	public void fillHalfEdgeFromPatches() {
+		LinkedList<Vertex> vertices;
+		this.hEDataStructure.initModel(this.geoPostpModel.getLabel());
+		//run through all patches of the model
+		for (int i = 0; i < geoPostpModel.getPatches().size(); i++) {
+			Patch patch = geoPostpModel.getPatches().get(i);
+			vertices = new LinkedList<Vertex>();
+			//run through all points of the patch and put it on into a LinkedList 
+			for (int j = 0; j < patch.getPointsLabels().length; j++) {
+				PointModel p = geoPostpModel.getPointModel(patch.getPointsLabels()[j]);
+				IPoint3d coords = new IPoint3d(p.getX(), p.getY(), p.getZ());
+				Vertex v = new Vertex();
+				for (int k = 0; k < p.getKeys().size(); k++) {
+					String key = p.getKeys().get(k);
+					v.setValue(key, p.getValue(key));
+				}
+				v.setId(p.getLabel());
+				v.setCoords(coords);
+				vertices.add(v);
+			}
+			this.hEDataStructure.fillModelFromAFace(vertices, patch.getLabel());
+			for (int j = 0; j < patch.getKeys().size(); j++) {
+				String key = patch.getKeys().get(j);
+				this.hEDataStructure.getFace(patch.getLabel()).setValue(key, patch.getValue(key));
+			}
+		}
 
-    }
+	}
 
-    /**
-     * The method return the hEModel.
-     * @return Returns The hEModel.
-     */
-    public HalfEdgeDataStructure getHEModel() {
-	return hEDataStructure;
-    }
+	/**
+	 * The method return the hEModel.
+	 * @return Returns The hEModel.
+	 */
+	public HalfEdgeDataStructure getHEModel() {
+		return hEDataStructure;
+	}
 
-    /**
-     * The method set the field hEModel from the parameter model.
-     * @param model The hEModel to set.
-     */
-    public void setHEModel(HalfEdgeDataStructure model) {
-	hEDataStructure = model;
-    }
+	/**
+	 * The method set the field hEModel from the parameter model.
+	 * @param model The hEModel to set.
+	 */
+	public void setHEModel(HalfEdgeDataStructure model) {
+		hEDataStructure = model;
+	}
 
-}
+	/**The method return the getHEDataStructure.
+	 * @return the hEDataStructure
+	 */
+	public HalfEdgeDataStructure getHEDataStructure() {
+		return hEDataStructure;
+	}
+
+	/**The method sets the HalfEdgeDataStructure.
+	 * @param dataStructure the hEDataStructure to set
+	 */
+	public void setHEDataStructure(HalfEdgeDataStructure dataStructure) {
+		hEDataStructure = dataStructure;
+	}
+
+	/**The method return the getPoints.
+	 * @return the points
+	 */
+	public ArrayList<PointModel> getPoints() {
+		return points;
+	}
+
+	/**The method sets the ArrayList.
+	 * @param points the points to set
+	 */
+	public void setPoints(ArrayList<PointModel> points) {
+		this.points = points;
+	}
+
+	/**The method return the getPatches.
+	 * @return the patches
+	 */
+	public ArrayList<Patch> getPatches() {
+		return patches;
+	}
+
+	/**The method sets the ArrayList.
+	 * @param patches the patches to set
+	 */
+	public void setPatches(ArrayList<Patch> patches) {
+		this.patches = patches;
+	}
+
+	/**The method return the getGeoPostpModel.
+	 * @return the geoPostpModel
+	 */
+	public GeoPostpModel getGeoPostpModel() {
+		return geoPostpModel;
+	}
+
+	/**The method sets the GeoPostpModel.
+	 * @param geoPostpModel the geoPostpModel to set
+	 */
+	public void setGeoPostpModel(GeoPostpModel geoPostpModel) {
+		this.geoPostpModel = geoPostpModel;
+	}
+
+} //end of this class

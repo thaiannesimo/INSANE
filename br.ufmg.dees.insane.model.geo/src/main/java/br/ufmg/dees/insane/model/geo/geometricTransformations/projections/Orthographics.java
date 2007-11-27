@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -31,39 +31,16 @@ import java.io.Serializable;
 import br.ufmg.dees.insane.util.IMatrix;
 
 /**
+ * The class represents an orthographic projection.
  * @author Ferraz, Rafaela & Penna, Samuel
- * @version 1.0
+ * @version 1
  */
-public class OrtographicsXY extends Ortographics implements Serializable{
+public abstract class Orthographics extends Parallels implements Serializable {
 
-	/**
-	 * 
-	 */
 	private static final long serialVersionUID = 1L;
 
-	private double Tz;
-
-	public OrtographicsXY (double Tz){
-		this.Tz = Tz;
-	}
-
-	public double getTz(){
-		return Tz;
-	}
-
-	public void setTz(double Tz){
-		this.Tz = Tz;
-	}
-
+	/** {@inheritDoc} */
 	@Override
-	public IMatrix getMatrix(){
-		IMatrix t = new IMatrix(4,4);
-		t.setElement(0, 0, 1);
-		t.setElement(1, 1, 1);
-		t.setElement(3, 2, Tz);
-		t.setElement(3, 3, 1);
+	public abstract IMatrix getMatrix();
 
-		return t;
-	}
-//	*************************************************************************************    
-}//end of this class
+}

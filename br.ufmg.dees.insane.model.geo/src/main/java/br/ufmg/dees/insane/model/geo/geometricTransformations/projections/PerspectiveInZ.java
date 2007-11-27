@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -31,50 +31,54 @@ import java.io.Serializable;
 import br.ufmg.dees.insane.util.IMatrix;
 
 /**
- * The class Perspective represents perspective projections.
- * 
+ * The class represents a perspective projections in z.
  * @author Ferraz, Rafaela & Penna, Samuel
- * @version 1.0
+ * @version 1
  */
-public class PerspectiveInZ extends Perspective implements Serializable{
+public class PerspectiveInZ extends Perspective implements Serializable {
 
-	/**
-	 * 
-	 */
 	private static final long serialVersionUID = 1L;
 
-	protected double fz;
+	private double fz;
 
 	/**
-	 * Constructor
+	 * The Constructor method for this class.
 	 */
-	public PerspectiveInZ(){
+	public PerspectiveInZ() {
 
 	}
 
 	/**
-	 * Construtor
+	 * The Constructor method for this class.
+	 * @param fz The fz factor.
 	 */
-	public PerspectiveInZ(double fz){
+	public PerspectiveInZ(double fz) {
 		this.fz = fz;
 	}
 
-	public double getFz(){
-		return fz;
-	}
-
-	public void setFz(double fz){
-		this.fz = fz;
-	}
-
+	/** {@inheritDoc} */
 	@Override
-	public IMatrix getMatrix(){
-		IMatrix t = new IMatrix(4,4);
+	public IMatrix getMatrix() {
+		IMatrix t = new IMatrix(4, 4);
 		t.setElement(0, 0, 1);
 		t.setElement(1, 1, 1);
-		t.setElement(2, 3, -1/fz);
+		t.setElement(2, 3, -1 / fz);
 		t.setElement(3, 3, 1);
 		return t;
 	}
-//	*************************************************************************************    
-}//end of this class
+
+	/**The method return the getFz.
+	 * @return the fz
+	 */
+	public double getFz() {
+		return fz;
+	}
+
+	/**The method sets the double.
+	 * @param fz the fz to set
+	 */
+	public void setFz(double fz) {
+		this.fz = fz;
+	}
+	
+} //end of this class

@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -31,39 +31,35 @@ import java.io.Serializable;
 import br.ufmg.dees.insane.util.IMatrix;
 
 /**
+ * The class represents a shear tranformation.
  * @author Ferraz, Rafaela & Penna, Samuel
  * @version 1.0
  */
-public class ShearTransform extends Transformation implements Serializable{
+public class ShearTransform extends Transformation implements Serializable {
 
-	/**
-	 * 
-	 */
 	private static final long serialVersionUID = 1L;
 
-	private double Sy;
+	private double sy;
 
-	public ShearTransform(double Sy){
-		this.Sy = Sy;
+	/**
+	 * The Constructor method for this class.
+	 * @param sy The shear factor.
+	 */
+	public ShearTransform(double sy) {
+		this.sy = sy;
 	}
 
-	public double getSy(){
-		return Sy;      
-	}
 
-	public void setSy(double Sy){
-		this.Sy = Sy;       
-	}
-
+	/** {@inheritDoc} */
 	@Override
-	public IMatrix getMatrix(){
-		IMatrix d = new IMatrix(4,4);
+	public IMatrix getMatrix() {
+		IMatrix d = new IMatrix(4, 4);
 		d.setElement(0, 0, 1);
-		d.setElement(1, 0, Sy);
+		d.setElement(1, 0, sy);
 		d.setElement(1, 1, 1);
 		d.setElement(2, 2, 1);
 		d.setElement(3, 3, 1);
 		return d;
 	}
-//	***************************************************************************************    
-}//end of this class
+
+}

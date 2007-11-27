@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -31,32 +31,35 @@ import java.io.Serializable;
 import br.ufmg.dees.insane.util.IMatrix;
 
 /**
- * @author Rafaela Ferraz
+ * The class represents a rotation in z axis.
+ * @author Ferraz, Rafaela & Penna, Samuel
  * @version 1.0
  */
-public class RotationInZ extends Transformation implements Serializable{
+public class RotationInZ extends Transformation implements Serializable {
 
-	/**
-	 * 
-	 */
 	private static final long serialVersionUID = 1L;
 
-	private double angulo;
+	private double angle;
 
-	public RotationInZ(double angulo){
-		this.angulo = angulo;
+	/**
+	 * The Constructor method for this class.
+	 * @param angle The rotation angle.
+	 */
+	public RotationInZ(double angle) {
+		this.angle = angle;
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public IMatrix getMatrix(){
-		IMatrix t = new IMatrix(4,4);
-		t.setElement(0, 0, Math.cos(Math.toRadians(angulo)));
-		t.setElement(0, 1, Math.sin(Math.toRadians(angulo)));
-		t.setElement(1, 0, -Math.sin(Math.toRadians(angulo)));
-		t.setElement(1, 1, Math.cos(Math.toRadians(angulo)));
+	public IMatrix getMatrix() {
+		IMatrix t = new IMatrix(4, 4);
+		t.setElement(0, 0, Math.cos(Math.toRadians(angle)));
+		t.setElement(0, 1, Math.sin(Math.toRadians(angle)));
+		t.setElement(1, 0, -Math.sin(Math.toRadians(angle)));
+		t.setElement(1, 1, Math.cos(Math.toRadians(angle)));
 		t.setElement(2, 2, 1);
 		t.setElement(3, 3, 1);
 		return t;
 	}
-//	*********************************************************************************
-}//end of this class
+
+}

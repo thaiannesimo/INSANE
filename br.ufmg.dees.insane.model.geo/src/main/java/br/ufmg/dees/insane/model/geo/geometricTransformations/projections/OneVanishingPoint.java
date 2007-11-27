@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -31,18 +31,17 @@ import java.io.Serializable;
 import br.ufmg.dees.insane.util.IMatrix;
 
 /**
+ * This class represents a vanish point projection.
  * @author Ferraz, Rafaela & Penna, Samuel
  * @version 1.0
  */
-public class OneVanishingPoint extends Perspective implements Serializable{
+public class OneVanishingPoint extends Perspective implements Serializable {
 
-	/**
-	 * 
-	 */
 	private static final long serialVersionUID = 1L;
 
+	/** {@inheritDoc} */
 	@Override
-	public IMatrix getMatrix(){
+	public IMatrix getMatrix() {
 		return null;
 	}
 

@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -31,77 +31,34 @@ import java.io.Serializable;
 import br.ufmg.dees.insane.util.IMatrix;
 
 /**
+ * The class represents a translation.
  * @author Ferraz, Rafaela & Penna, Samuel
  * @version 1.0
  */
-public class Translation extends Transformation implements Serializable{
+public class Translation extends Transformation implements Serializable {
 
-	/**
-	 * 
-	 */
 	private static final long serialVersionUID = 1L;
 
 	private double tx;
 	private double ty;
 	private double tz;
 
-	public Translation(double Tx, double Ty, double Tz){
-		this.tx = Tx;
-		this.ty = Ty;
-		this.tz = Tz;
-	}
-
 	/**
-	 * The method return tx the value that will be translate  valor a ser moved in x
-	 * @return tx the value that will be translate  valor a ser moved in x
+	 * The Constructor method for this class.
+	 * @param tx The translation factor in x.
+	 * @param ty The translation factor in y.
+	 * @param tz The translation factor in z.
 	 */
-	public double getTx(){
-		return tx;
-	}
-
-	/**
-	 * The method return ty the value that will be translate  valor a ser moved in y
-	 * @return ty the value that will be translate  valor a ser moved in y
-	 */
-	public double getTy(){
-		return ty;
-	}
-
-	/**
-	 * The method return tz the value that will be translate  valor a ser moved in z
-	 * @return tz the value that will be translate  valor a ser moved in z
-	 */
-	public double getTz(){
-		return tz;
-	}
-
-	/**
-	 * the method sets the value of tx
-	 * @param tx tx the value to be move
-	 */
-	public void setTx(double tx){
+	public Translation(double tx, double ty, double tz) {
 		this.tx = tx;
-	}
-
-	/**
-	 * the method sets the value of ty
-	 * @param ty ty the value to be move
-	 */
-	public void setTy(double ty){
 		this.ty = ty;
-	}
-
-	/**
-	 * the method sets the value of tz
-	 * @param tz tz the value to be move
-	 */
-	public void setTz(double tz){
 		this.tz = tz;
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public IMatrix getMatrix(){
-		IMatrix t = new IMatrix(4,4);
+	public IMatrix getMatrix() {
+		IMatrix t = new IMatrix(4, 4);
 		t.setElement(0, 0, 1);
 		t.setElement(0, 1, 0);
 		t.setElement(0, 2, 0);
@@ -121,5 +78,46 @@ public class Translation extends Transformation implements Serializable{
 		return t;
 	}
 
-//	********************************************************************************** 
-}//end of this class
+	/**The method return the getTx.
+	 * @return the tx
+	 */
+	public double getTx() {
+		return tx;
+	}
+
+	/**The method sets the double.
+	 * @param tx the tx to set
+	 */
+	public void setTx(double tx) {
+		this.tx = tx;
+	}
+
+	/**The method return the getTy.
+	 * @return the ty
+	 */
+	public double getTy() {
+		return ty;
+	}
+
+	/**The method sets the double.
+	 * @param ty the ty to set
+	 */
+	public void setTy(double ty) {
+		this.ty = ty;
+	}
+
+	/**The method return the getTz.
+	 * @return the tz
+	 */
+	public double getTz() {
+		return tz;
+	}
+
+	/**The method sets the double.
+	 * @param tz the tz to set
+	 */
+	public void setTz(double tz) {
+		this.tz = tz;
+	}
+
+}

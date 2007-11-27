@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -31,43 +31,51 @@ import java.io.Serializable;
 import br.ufmg.dees.insane.util.IMatrix;
 
 /**
- * The class represents paralles projections ortogrphics in XZ 
- * 
+ * The class represents an orthogrphics projection in XZ plane.
  * @author Ferraz, Rafaela & Penna, Samuel
  * @version 1.0
  */
-public class OrtographicsXZ extends Ortographics implements Serializable{
+public class OrtographicsXZ extends Orthographics implements Serializable {
 
-	/**
-	 * 
-	 */
 	private static final long serialVersionUID = 1L;
 
-	private double Ty;
+	private double ty;
 
-	public OrtographicsXZ (double Ty){
-		this.Ty = Ty;
+	/**
+	 * The Constructor method for this class.
+	 * @param ty The factro ty.
+	 */
+	public OrtographicsXZ(double ty) {
+		this.ty = ty;
 	}
 
-	public double getTy(){
-		return Ty;
-	}
-
-	public void setTy(double Ty){
-		this.Ty = Ty;
-	}
-
+	/** {@inheritDoc} */
 	@Override
-	public IMatrix getMatrix(){
-		IMatrix t = new IMatrix(4,4);
+	public IMatrix getMatrix() {
+		IMatrix t = new IMatrix(4, 4);
 		t.setElement(0, 0, 1);
 		t.setElement(2, 2, 1);
-		t.setElement(3, 1, Ty);
+		t.setElement(3, 1, ty);
 		t.setElement(3, 3, 1);
 
 		return t;
 	}
-//	**********************************************************************************   
-}//end of this class
 
+	/**The method return the getTy.
+	 * @return the ty
+	 */
+	public double getTy() {
+		return ty;
+	}
+
+
+
+	/**The method sets the double.
+	 * @param ty the ty to set
+	 */
+	public void setTy(double ty) {
+		this.ty = ty;
+	}
+	
+}
 

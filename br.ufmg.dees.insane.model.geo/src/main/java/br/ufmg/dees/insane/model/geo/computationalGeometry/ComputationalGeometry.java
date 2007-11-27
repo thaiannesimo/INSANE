@@ -18,8 +18,6 @@ import br.ufmg.dees.insane.util.IVector;
  * @since 17/10/2006
  */
 public final class ComputationalGeometry{
-	
-    
     
 	/**
 	 * The method sort by coord x the set of vertices passade by parameters 

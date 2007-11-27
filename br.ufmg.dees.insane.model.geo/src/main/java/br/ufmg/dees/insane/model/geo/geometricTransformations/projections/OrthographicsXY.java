@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -31,17 +31,51 @@ import java.io.Serializable;
 import br.ufmg.dees.insane.util.IMatrix;
 
 /**
+ * The class represents an orthogrphics projection in XY plane.
  * @author Ferraz, Rafaela & Penna, Samuel
- * @version 1
+ * @version 1.0
  */
-public abstract class Ortographics extends Parallels implements Serializable{
+public class OrthographicsXY extends Orthographics implements Serializable {
 
 	/**
 	 * 
 	 */
 	private static final long serialVersionUID = 1L;
 
+	private double tz;
+
+	/**
+	 * The Constructor method for this class.
+	 * @param tz The factor tz.
+	 */
+	public OrthographicsXY(double tz) {
+		this.tz = tz;
+	}
+
+	/** {@inheritDoc} */
 	@Override
-	public abstract IMatrix getMatrix();
-	
+	public IMatrix getMatrix() {
+		IMatrix t = new IMatrix(4, 4);
+		t.setElement(0, 0, 1);
+		t.setElement(1, 1, 1);
+		t.setElement(3, 2, tz);
+		t.setElement(3, 3, 1);
+
+		return t;
+	}
+
+	/**The method return the getTz.
+	 * @return the tz
+	 */
+	public double getTz() {
+		return tz;
+	}
+
+	/**The method sets the double.
+	 * @param tz the tz to set
+	 */
+	public void setTz(double tz) {
+		this.tz = tz;
+	}
+	    
 }

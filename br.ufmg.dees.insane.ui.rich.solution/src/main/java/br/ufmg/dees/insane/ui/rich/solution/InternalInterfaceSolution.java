@@ -38,8 +38,6 @@ import java.util.Locale;
 import javax.swing.JMenu;
 import javax.swing.JToolBar;
 import javax.swing.WindowConstants;
-import javax.swing.event.InternalFrameEvent;
-import javax.swing.event.InternalFrameListener;
 
 import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.InsaneProperties;
@@ -257,42 +255,7 @@ public class InternalInterfaceSolution extends InsaneInternalInterface{
 	 * Dimension(40,30); btn.setSize(dim); btn.setPreferredSize(dim);
 	 * btn.setMinimumSize(dim); btn.setMaximumSize(dim); }
 	 */
-
-	/**
-	 * This class add a internal frame listner on this internal interface
-	 * @author Penna, Samuel
-	 */
-	class IntFrameListner implements InternalFrameListener{
-		
-		public void internalFrameOpened(InternalFrameEvent e){
-			
-		}
-		
-		public void internalFrameClosing(InternalFrameEvent e){
-			
-		}
-		
-		public void internalFrameClosed(InternalFrameEvent e){
-			
-		}
-		
-		public void internalFrameIconified(InternalFrameEvent e){
-			
-		}
-		
-		public void internalFrameDeiconified(InternalFrameEvent e){
-			
-		}
-		
-		public void internalFrameActivated(InternalFrameEvent e){
-			
-		}
-		
-		public void internalFrameDeactivated(InternalFrameEvent e){
-			
-		}
-		
-	}// end of this class
+	
 	
 	@Override
 	public IView getView(){

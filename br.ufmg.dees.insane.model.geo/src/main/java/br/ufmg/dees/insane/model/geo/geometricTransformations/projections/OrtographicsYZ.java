@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -31,45 +31,48 @@ import java.io.Serializable;
 import br.ufmg.dees.insane.util.IMatrix;
 
 /**
- * A classe OrtograficasEmYZ representa projecoes paralelas ortograficas 
- * da figura geometrica  para planos paralelos ao plano x (x=Tx)
- * 
+ * The class represents an orthogrphics projection in YZ plane.
  * @author Ferraz, Rafaela & Penna, Samuel
  * @version 1.0
  */
-public class OrtographicsYZ extends Ortographics implements Serializable{
+public class OrtographicsYZ extends Orthographics implements Serializable {
 
-	/**
-	 * 
-	 */
 	private static final long serialVersionUID = 1L;
 
-	private double Tx;
+	private double tx;
 
 	/**
-	 * Construtor 
+	 * The Constructor method for this class.
+	 * @param tx The factor tx.
 	 */
-	public OrtographicsYZ (double Tx){
-		this.Tx = Tx;
+	public OrtographicsYZ(double tx) {
+		this.tx = tx;
 	}
 
-	public double getTx(){
-		return Tx;
-	}
-
-	public void setTx(double Tx){
-		this.Tx = Tx;
-	}
-
+	/** {@inheritDoc} */
 	@Override
-	public IMatrix getMatrix(){
-		IMatrix t = new IMatrix(4,4);
+	public IMatrix getMatrix() {
+		IMatrix t = new IMatrix(4, 4);
 		t.setElement(1, 1, 1);
 		t.setElement(2, 2, 1);
-		t.setElement(3, 0, Tx);
+		t.setElement(3, 0, tx);
 		t.setElement(3, 3, 1);
 
 		return t;
 	}
-//	***************************************************************************************    
-}//end of this class
+
+	/**The method return the getTx.
+	 * @return the tx
+	 */
+	public double getTx() {
+		return tx;
+	}
+
+	/**The method sets the double.
+	 * @param tx the tx to set
+	 */
+	public void setTx(double tx) {
+		this.tx = tx;
+	}
+	
+}

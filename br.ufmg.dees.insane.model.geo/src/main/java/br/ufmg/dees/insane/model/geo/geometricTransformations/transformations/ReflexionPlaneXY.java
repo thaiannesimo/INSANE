@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -31,25 +31,26 @@ import java.io.Serializable;
 import br.ufmg.dees.insane.util.IMatrix;
 
 /**
- * The coordinates Z will be inverted. * 
+ * The class represents a reflexion in plane XY. The coordinates Z will be inverted. * 
  * @author Ferreira, Reginaldo
  * @since 01/06/2007
  * @version 1.0 at 01/06/2007
  */
-public class ReflexionPlaneXY extends Transformation implements Serializable{
+public class ReflexionPlaneXY extends Transformation implements Serializable {
 
-	/**
-	 * 
-	 */
 	private static final long serialVersionUID = 1L;
 
-	public ReflexionPlaneXY(){
+	/**
+	 * The Constructor method for this class.
+	 */
+	public ReflexionPlaneXY() {
 
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public IMatrix getMatrix(){
-		IMatrix r = new IMatrix(4,4);
+	public IMatrix getMatrix() {
+		IMatrix r = new IMatrix(4, 4);
 		r.setElement(0, 0, 1);
 		r.setElement(1, 1, 1);
 		r.setElement(2, 2, -1);
@@ -57,11 +58,11 @@ public class ReflexionPlaneXY extends Transformation implements Serializable{
 
 		// Matriz
 		// [ 1  0  0  0 ]
-		     // [ 0  1  0  0 ]
+		// [ 0  1  0  0 ]
 		// [ 0  0 -1  0 ]
 		// [ 0  0  0  1 ]
 
 		return r;
 	}
-//	*******************************************************************************************    
-}//end of this class
+
+}
