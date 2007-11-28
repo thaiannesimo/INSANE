@@ -69,5 +69,5 @@ public class ParserElementAreaValue extends ParserElementValue {
 		}
 		return result;
 	}
-
-} //end of this class
+	
+}

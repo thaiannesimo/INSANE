@@ -422,4 +422,5 @@ public class NodalLoadsComposer implements Composable {
 		this.nodalLoadVisualizable = (NodalLoadVisualizable) visualizable;
 	}
 
-} // end of this class
+}
+

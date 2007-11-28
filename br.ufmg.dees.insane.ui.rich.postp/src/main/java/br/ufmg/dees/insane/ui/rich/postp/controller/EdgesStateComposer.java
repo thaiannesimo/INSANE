@@ -192,4 +192,5 @@ public class EdgesStateComposer implements Composable {
 
 	}
 
-} // end of this class
+}
+

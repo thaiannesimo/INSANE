@@ -354,4 +354,5 @@ public class RestraintsComposer implements Composable {
 
 	}
 
-} // end of this class
+}
+

@@ -196,4 +196,5 @@ public class ElementValuesComposer implements Composable {
 
 	}
 
-} // end of this class
+}
+

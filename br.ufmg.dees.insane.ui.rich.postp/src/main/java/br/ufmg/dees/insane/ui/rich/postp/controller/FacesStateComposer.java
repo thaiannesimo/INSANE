@@ -244,4 +244,5 @@ public class FacesStateComposer implements Composable {
 
 	}
 
-} // end of this class
+}
+

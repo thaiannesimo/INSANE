@@ -286,4 +286,5 @@ public class FacesComposer implements Composable {
 		this.faceVisualizable = (FaceVisualizable) visualizable;
 	}
 
-} // end of this class
+}
+

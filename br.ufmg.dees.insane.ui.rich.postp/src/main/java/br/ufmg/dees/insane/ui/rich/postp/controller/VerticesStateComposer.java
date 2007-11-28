@@ -212,4 +212,5 @@ public class VerticesStateComposer implements Composable {
 
 	}
 
-} // end of this class
+}
+

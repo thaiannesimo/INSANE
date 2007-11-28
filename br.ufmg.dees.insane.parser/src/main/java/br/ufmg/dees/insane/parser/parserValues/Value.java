@@ -101,6 +101,5 @@ public class Value {
 	public void setValues(ArrayList<Double> values) {
 		this.values = values;
 	}
-	
 
-} //end of this class
+}

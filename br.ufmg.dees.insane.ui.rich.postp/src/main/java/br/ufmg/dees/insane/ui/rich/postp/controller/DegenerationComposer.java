@@ -234,4 +234,5 @@ public class DegenerationComposer implements Composable {
 
 	}
 
-} // end of this class
+}
+

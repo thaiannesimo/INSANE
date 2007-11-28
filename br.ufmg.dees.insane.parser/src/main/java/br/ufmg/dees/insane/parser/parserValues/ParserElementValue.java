@@ -234,4 +234,5 @@ public abstract class ParserElementValue {
 		this.elementValues = elementValues;
 	}
 
-} //end of this class
+}
+

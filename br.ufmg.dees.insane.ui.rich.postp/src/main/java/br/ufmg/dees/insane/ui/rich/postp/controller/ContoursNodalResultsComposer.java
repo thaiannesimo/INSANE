@@ -339,4 +339,5 @@ public class ContoursNodalResultsComposer implements Composable {
 
 	}
 
-} // end of this class
+}
+

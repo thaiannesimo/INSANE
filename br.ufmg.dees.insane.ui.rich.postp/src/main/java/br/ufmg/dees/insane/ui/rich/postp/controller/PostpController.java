@@ -1275,4 +1275,5 @@ public class PostpController extends Controller {
 		this.elementValuesComposer = elementValuesComposer;
 	}
 
-} // end of the controller class
+}
+

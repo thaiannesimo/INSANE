@@ -241,4 +241,5 @@ public class VerticesComposer implements Composable {
 		this.vertexVisualizable = (VertexVisualizable) visualizable;
 	}
 
-} // end of this class
+}
+

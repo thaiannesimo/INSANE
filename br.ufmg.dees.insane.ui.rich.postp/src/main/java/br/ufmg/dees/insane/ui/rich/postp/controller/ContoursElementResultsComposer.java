@@ -646,4 +646,5 @@ public class ContoursElementResultsComposer implements Composable {
 		this.elementsPlotContoursVisualizable = (ContoursElementsResultsVisualizable) visualizable;
 	}
 
-} // end of this class
+}
+

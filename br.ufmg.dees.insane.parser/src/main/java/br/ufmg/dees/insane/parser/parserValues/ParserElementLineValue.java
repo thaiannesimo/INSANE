@@ -64,4 +64,6 @@ public class ParserElementLineValue extends ParserElementValue {
 		return result;
 	}
 
-} //end of this class
+}
+
+

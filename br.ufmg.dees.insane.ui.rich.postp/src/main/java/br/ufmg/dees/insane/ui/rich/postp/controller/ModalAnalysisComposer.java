@@ -297,4 +297,5 @@ public class ModalAnalysisComposer implements Composable {
 
 	}
 
-} // end of this class
+}
+
