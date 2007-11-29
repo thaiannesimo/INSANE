@@ -80,7 +80,7 @@ public class SectionCircularDialog extends JDialog implements ActionListener {
 	{
     	this.currentSection = (MeshCircularSection)currentDegen;
     	this.meshModel = meshModel;
-    	this.listNames = meshModel.getDegenerationLabels();
+    	this.listNames = meshModel.getSectionsLabels();
     	this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
     	this.w = 520;
     	init();

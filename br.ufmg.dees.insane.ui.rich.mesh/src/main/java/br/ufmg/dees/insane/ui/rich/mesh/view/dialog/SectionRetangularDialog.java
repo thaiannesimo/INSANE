@@ -82,7 +82,7 @@ public class SectionRetangularDialog extends JDialog implements ActionListener {
 	{
     	this.currentSection = (MeshRetangularSection)currentDegen;
     	this.meshModel = meshModel;
-    	this.listNames = meshModel.getDegenerationLabels();
+    	this.listNames = meshModel.getSectionsLabels();
     	this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
     	this.w = 520;
     	init();
@@ -463,7 +463,7 @@ public class SectionRetangularDialog extends JDialog implements ActionListener {
     private void updateFields()
     {
         nf = (DecimalFormat)NumberFormat.getNumberInstance(Locale.UK);
-  		nf.setMaximumFractionDigits(3);
+  		nf.setMaximumFractionDigits(8);
   		nf.setMinimumFractionDigits(1);
   		
     	if (this.currentSection == null)

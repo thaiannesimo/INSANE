@@ -72,7 +72,7 @@ public class ElementPointLoadsDialog extends JDialog implements ActionListener {
 	private Edge firstElem;
 	private MeshPrepController controller;
 	private ArrayList<Edge> elementList;
-	private String analysisType;
+	private String gAnalysisType;
 	private int loadingIndex = 0;
 	private int vRef = 1;
     private JTable tablePointLoads;
@@ -90,7 +90,7 @@ public class ElementPointLoadsDialog extends JDialog implements ActionListener {
     	this.firstElem = elementList.get(0);
     	this.lenght = lenght;
     	this.meshModel = intFrame.getController().getMeshModel();
-    	this.analysisType = meshModel.getGlobalAnalysisModel();
+    	this.gAnalysisType = meshModel.getGlobalAnalysisModel();
     	this.controller = (MeshPrepController)this.intFrame.getController();
     	this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
     	this. w = 635;
@@ -112,35 +112,9 @@ public class ElementPointLoadsDialog extends JDialog implements ActionListener {
   		nf.setMaximumFractionDigits(3);
   		nf.setMinimumFractionDigits(3);
   		
-    	String anType = "";
-    	if (analysisType.equals("Beam"))
-    	{
-    		anType = bundle.getString("dlgAnalysis_msg1");
-    	}
-    	else if (analysisType.equals("PlaneFrame"))
-    	{
-    		anType = bundle.getString("dlgAnalysis_msg2");
-    	}
-    	else if (analysisType.equals("PlaneTruss"))
-    	{
-    		anType = bundle.getString("dlgAnalysis_msg3");
-    	}
-    	else if (analysisType.equals("Grid"))
-    	{
-    		anType = bundle.getString("dlgAnalysis_msg4");
-    	}
-    	else if (analysisType.equals("SpaceFrame"))
-    	{
-    		anType = bundle.getString("dlgAnalysis_msg5");
-    	}
-    	else if (analysisType.equals("SpaceTruss"))
-    	{
-    		anType = bundle.getString("dlgAnalysis_msg6");
-    	}
     	this.setTitle(bundle.getString("dlgElPtLoads_msg0") + "  /  " 
-    			+ bundle.getString("dlgAnalysis_msg0") + ":  " + anType);
-    	
-    	
+    			+ bundle.getString("dlgAnalysis_msg0") + ":  " + gAnalysisType);
+   
         container = getContentPane();
         container.add(BorderLayout.NORTH, getMainPanel());
         container.add(BorderLayout.SOUTH, getPanelButtons());
@@ -835,48 +809,44 @@ public class ElementPointLoadsDialog extends JDialog implements ActionListener {
       
 //	****************************************************************************  
     
+    /**
+     * A class to represents the table model.
+     * @author Ferreira, Reginaldo
+     */
     private class DTableModel extends DefaultTableModel {
   	   
      	private static final long serialVersionUID = 1L;
 
-     	public DTableModel(int nRows, int nColumns)
-    	{
+     	/** 
+     	 * The default constructor.
+     	 * @param nRows the number of rows
+     	 * @param nColumns the number of columns
+     	 */
+     	public DTableModel(int nRows, int nColumns) {
      		super.setRowCount(nRows);
      		super.setColumnCount(nColumns);
     	}
      	
-     	@Override
-     	public boolean isCellEditable(int r, int c) 
-     	{
-        	if (analysisType.equals("Beam"))
-        	{
+     	/** {@inheritDoc} */
+     	public boolean isCellEditable(int r, int c) {
+        	if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg1"))) { // Viga
         		// Only Fy, Mz
-        		return c==5 || c==9;
-        	}
-        	else if (analysisType.equals("PlaneFrame"))
-        	{
+        		return c == 5 || c == 9;
+        	} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg2"))) { // Pórtico Plano
         		// Only Fx, Fy, Mz
-        		return c==4 || c==5 || c==9;
-        	}
-        	else if (analysisType.equals("PlaneTruss"))
-        	{
+        		return c == 4  || c == 5 || c == 9;
+        	} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg3"))) { // Treliça Plana
         		// Only Fx, Fy
-        		return c==4 || c==5;
-        	}
-        	else if (analysisType.equals("Grid"))
-        	{
+        		return c == 4 || c == 5;
+        	} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg4"))) { // Grelha
         		// Only Fy, Mx, Mz
-        		return c==5 || c==7 || c==9;
-        	}
-        	else if (analysisType.equals("SpaceFrame"))
-        	{
+        		return c == 5 || c == 7 || c == 9;
+        	} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg5"))) { // Pórtico Espacial
         		// Only Fx, Fy, Fz, Mx, My, Mz
-        		return c==4 || c==5 || c==6 ||  c==7 || c==8 || c==9;
-        	}
-        	else if (analysisType.equals("SpaceTruss"))
-        	{
+        		return c == 4 || c == 5 || c == 6 ||  c == 7 || c == 8 || c == 9;
+        	} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg6"))) { // Treliça Espacial
         		// Only Fx, Fy, Fz
-        		return c==4 || c==5 || c==6;
+        		return c == 4 || c == 5 || c == 6;
         	}
         	return false;
      	}

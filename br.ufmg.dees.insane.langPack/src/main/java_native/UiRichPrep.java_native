@@ -136,6 +136,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"uiFem_PreStrains",  "Pre-Strains"},
 		{"uiFem_IniEquiNodeForces", "Initial Equivalent Nodal Forces"},
 		{"uiFem_ElasticConnec", "Elastic Connections"},
+		{"uiFem_ElemAtt", "Element Attributes..."},
 
 
 		// Menu Load
@@ -289,8 +290,8 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgAlertMsg2", "A value is not valid. Verify!"},
 		{"dlgErrorMsg", "Error Message."},
 		{"dlgInfoMsg", "Information"},
-		{"dlgSelectMsg", "Select some elements."},
-		{"dlgSelectNode", "Select some nodes."},
+		{"dlgSelectMsg", "Select any elements."},
+		{"dlgSelectNode", "Select any nodes."},
 		{"dlgSelectFramedEl", "Select any framed elements."},
 		{"dlgSelectEl", "Select framed elements or \nboundaries of plane elements."},
 		{"dlgSelectPlaneEl", "Select any plane elements."},
@@ -576,6 +577,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgCrossSec_msg23", "Dimensions"},
 		{"dlgCrossSec_msg24", "Circular"},
 		{"dlgCrossSec_msg25", "Shape I"},
+		{"dlgCrossSec_msg26", "None"},
 
 
 		// Section Generic Dialog
@@ -612,6 +614,8 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgMaterial_msg11", "This field needs a real number."},
 		{"dlgMaterial_msg12", "Not defined yet."},
 		{"dlgMaterial_msg13", "The materials wasn't defined yet!"},
+		{"dlgMaterial_msg14", "This material is defined at any sections."},
+		{"dlgMaterial_msg15", "None"},
 
 
 		// Loading Dialog
@@ -768,6 +772,7 @@ public class UiRichPrep extends ListResourceBundle {
 
 		//Command Cancel
 		{"cmdCancel_msg1", "Command:"},
+		{"cmdCancel_msg2", "Command canceled."},
 		{"cmdAddPtCancel_msg2",  "  [ left button = Add Point  /  right button = Cancel ]."},
 
 
@@ -783,6 +788,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"cmdFace_msg3", "The selected edges doesn't form a closed polygon."},
 		{"cmdFace_msg4", "Select the edges in a sequence clockwise or counter-clockwise."},
 		{"cmdFace_msg5", "Select at least 3 edges."},
+		{"cmdFace_msg6", "One region was created."},
 
 
 		// Command Snap
@@ -858,151 +864,163 @@ public class UiRichPrep extends ListResourceBundle {
 		{"cmdMakeHole_msg0", "Instruction:" + "\n1- Select a face where the hole will be created." 
 			+ "\n2- Select the edges that defines the bounds of the hole." 
 			+ "\n3- After selection, use the right button to finish."},
-			{"cmdMakeHole_msg1", "Select a face where the hole will be created..."},
-			{"cmdMakeHole_msg2", "Select the edges that forms the bounds of the hole..."},
-			{"cmdMakeHole_msg3", "The hole was maked."},
-			{"cmdMakeHole_msg4", "The selection don't define a closed polygon. Select edges at sequence clockwise or counterclockwise)."},
-			{"cmdMakeHole_msg5", "Select at least 2 objects."},
-			{"cmdMakeHole_msg6", "The selected object is not a face."},
-			{"cmdMakeHole_msg7", "The hole was removed."},
-			{"cmdMakeHole_msg8", "Draw the circular hole."},
-			{"cmdMakeHole_msg9", "Instruction:" + "\n1- Select a face where the hole will be created." 
-				+ "\n2- Specify the center and radius of the circle."},
-				{"cmdMakeHole_msg10", "Instruction:" + "\n1- Select a face where the hole will be created." 
-					+ "\n2- Specify the rectangle."},
-					{"cmdMakeHole_msg11", "Rectangular Hole: specify the first corner or [ right button to exit]."},
-					{"cmdMakeHole_msg12", "Rectangular Hole: specify the other corner."},
-					{"cmdMakeHole_msg13", "Circular Hole: specify the center or [ right button to end ]."},
-					{"cmdMakeHole_msg14", "Circular Hole: specify the radius."},
+		{"cmdMakeHole_msg1", "Select a face where the hole will be created..."},
+		{"cmdMakeHole_msg2", "Select the edges that forms the bounds of the hole..."},
+		{"cmdMakeHole_msg3", "The hole was maked."},
+		{"cmdMakeHole_msg4", "The selection don't define a closed polygon. Select edges at sequence clockwise or counterclockwise)."},
+		{"cmdMakeHole_msg5", "Select at least 2 objects."},
+		{"cmdMakeHole_msg6", "The selected object is not a face."},
+		{"cmdMakeHole_msg7", "The hole was removed."},
+		{"cmdMakeHole_msg8", "Draw the circular hole."},
+		{"cmdMakeHole_msg9", "Instruction:" + "\n1- Select a face where the hole will be created." 
+			+ "\n2- Specify the center and radius of the circle."},
+		{"cmdMakeHole_msg10", "Instruction:" + "\n1- Select a face where the hole will be created." 
+			+ "\n2- Specify the rectangle."},
+		{"cmdMakeHole_msg11", "Rectangular Hole: specify the first corner or [ right button to exit]."},
+		{"cmdMakeHole_msg12", "Rectangular Hole: specify the other corner."},
+		{"cmdMakeHole_msg13", "Circular Hole: specify the center or [ right button to end ]."},
+		{"cmdMakeHole_msg14", "Circular Hole: specify the radius."},
 
 
-					// Command RemoveHole
-					{"cmdRemoveHole_msg0", "Give a click inside the hole or [ right button to exit]."},
-					{"cmdRemoveHole_msg1", "The hole was removed."},
-					{"cmdRemoveHole_msg2", "The indicated region don't represents a hole."},
+		// Command RemoveHole
+		{"cmdRemoveHole_msg0", "Give a click inside the hole or [ right button to exit]."},
+		{"cmdRemoveHole_msg1", "The hole was removed."},
+		{"cmdRemoveHole_msg2", "The indicated region don't represents a hole."},
 
 
-					// Draw Frame
-					{"cmdDrawFrame_msg1", "Frame drawed: Columns= " },
-					{"cmdDrawFrame_msg2", "  Levels= "},
-					{"cmdDrawFrame_msg3", "  Z Planes = "},
-					{"cmdDrawFrame_msg4", "  Width= "},
-					{"cmdDrawFrame_msg5", "  Height= "},
-					{"cmdDrawFrame_msg6", "  Deep= "},
-					{"cmdDrawFrame_msg7", "Edges are overlaping (at all: "},
-					{"cmdDrawFrame_msg8", " ) and won't be generated."},
+		// Draw Frame
+		{"cmdDrawFrame_msg1", "Frame drawed: Columns= " },
+		{"cmdDrawFrame_msg2", "  Levels= "},
+		{"cmdDrawFrame_msg3", "  Z Planes = "},
+		{"cmdDrawFrame_msg4", "  Width= "},
+		{"cmdDrawFrame_msg5", "  Height= "},
+		{"cmdDrawFrame_msg6", "  Deep= "},
+		{"cmdDrawFrame_msg7", "Edges are overlaping (at all: "},
+		{"cmdDrawFrame_msg8", " ) and won't be generated."},
 
 
-					// Command Draw Grid
-					{"cmdDrawGrid_msg1", "Grid drawed: Lx = " },
-					{"cmdDrawGrid_msg2", "  Lz = " },
-					{"cmdDrawGrid_msg3", "  eX = " },
-					{"cmdDrawGrid_msg4", "  eZ = " },
+		// Command Draw Grid
+		{"cmdDrawGrid_msg1", "Grid drawed: Lx = " },
+		{"cmdDrawGrid_msg2", "  Lz = " },
+		{"cmdDrawGrid_msg3", "  eX = " },
+		{"cmdDrawGrid_msg4", "  eZ = " },
 
 
-					// Command Open
-					{"cmdOpen_msg1", "File opened:  "},
-					{"cmdOpen_msg2", "The file"},
-					{"cmdOpen_msg3", "already is open."},
-					{"cmdOpen_msg4", "The file cant't be opened."},
-					{"cmdOpen_msg5", "dont't exist."},
+		// Command Open
+		{"cmdOpen_msg1", "File opened:  "},
+		{"cmdOpen_msg2", "The file"},
+		{"cmdOpen_msg3", "already is open."},
+		{"cmdOpen_msg4", "The file cant't be opened."},
+		{"cmdOpen_msg5", "dont't exist."},
 
-					// Command Close
-					{"cmdClose_msg1", "The model "},
+		// Command Close
+		{"cmdClose_msg1", "The model "},
 
-					// Command Pan
-					{"cmdPan_msg1", "Pan: click and move [ right button to cancel ]."},
-
-
-					// Command Stretch
-					{"cmdStretch_msg0", "Stretch / Move:  Select one edge [ right button to cancel ]."},
-					{"cmdStretch_msg1", "Stretch / Move:  Specify a base point (at edge or a vertex or another point)..."},
-					{"cmdStretch_msg2", "Stretch / Move:  Move and specify the destination point."},
-
-					// Command CopyObj
-					{"cmdCopyObj_msg0", "Copy:  Specify a base point [ right button to cancel ]."},
-					{"cmdCopyObj_msg1", "Copy:  Move and specify the destination point [ right button to cancel ]."},
+		// Command Pan
+		{"cmdPan_msg1", "Pan: click and move [ right button to cancel ]."},
 
 
-					// Command MoveObj
-					{"cmdMoveObj_msg0", "Move:  Specify a base point [ right button to cancel ]."},
-					{"cmdMoveObj_msg0", "Move:  Move and specify the destination point [ right button to cancel ]."},
+		// Command Stretch
+		{"cmdStretch_msg0", "Stretch / Move:  Select one edge [ right button to cancel ]."},
+		{"cmdStretch_msg1", "Stretch / Move:  Specify a base point (at edge or a vertex or another point)..."},
+		{"cmdStretch_msg2", "Stretch / Move:  Move and specify the destination point."},
+
+		// Command CopyObj
+		{"cmdCopyObj_msg0", "Copy:  Specify a base point [ right button to cancel ]."},
+		{"cmdCopyObj_msg1", "Copy:  Move and specify the destination point [ right button to cancel ]."},
 
 
-					// Command SetWorkPlane
-					{"cmdSetWorkPlane_msg1", "Plane"},
-
-					// Command Break
-					{"cmdBreak_msg0", "Select two edes that intersection themselves."},
-					{"cmdBreak_msg1", "The selected edges are parallel."},
-					{"cmdBreak_msg2", "The selected edges are coincident."},
-					{"cmdBreak_msg3", "The intersection of this edges is at point: "},
-					{"cmdBreak_msg4", "It's not possible to break curve edges."},
-					{"cmdBreak_msg5", "The break at intersection is only valid to edges without curve."},
-					{"cmdBreak_msg6", "The selected element is not a L2."},
+		// Command MoveObj
+		{"cmdMoveObj_msg0", "Move:  Specify a base point [ right button to cancel ]."},
+		{"cmdMoveObj_msg0", "Move:  Move and specify the destination point [ right button to cancel ]."},
 
 
-					// Command Move Vertex / Edge
-					{"cmdMove_msg1", "the vertex "},
-					{"cmdMove_msg2", "can't be moved. Already exist another with the same coordinates."},
-					{"cmdMove_msg3", "Comando Mover desfeito."},
-					{"cmdMove_msg4", "Displacements used >>"},
-					{"cmdMove_msg5", "Move Vertex"},
-					{"cmdMove_msg6", "Move Edges"},
+		// Command SetWorkPlane
+		{"cmdSetWorkPlane_msg1", "Plane"},
+
+		// Command Break
+		{"cmdBreak_msg0", "Select two edes that intersection themselves."},
+		{"cmdBreak_msg1", "The selected edges are parallel."},
+		{"cmdBreak_msg2", "The selected edges are coincident."},
+		{"cmdBreak_msg3", "The intersection of this edges is at point: "},
+		{"cmdBreak_msg4", "It's not possible to break curve edges."},
+		{"cmdBreak_msg5", "The break at intersection is only valid to edges without curve."},
+		{"cmdBreak_msg6", "The selected element is not a L2."},
 
 
-					// Command TransformToFemModel
-					{"cmdTransfTo_msg1", "The mesh has been trasformed into a Finite Elements Model."},
-					{"cmdTransfTo_msg2", "Now define attibutes to the elements."},
-					{"cmdTransfTo_msg3", "The Finite Elements Model has been removed."},
-					{"cmdTransfTo_msg4", "Now the mesh can be edited again."},
-					{"cmdTransfTo_msg5", "Use the command [ Mesh >> Transform to FEM... ]."},
-
-					// Command SetAttributesToMesh
-					{"cmdSetAttributesTo_msg1", "The mesh is prepared to receive attributes."},
-					{"cmdSetAttributesTo_msg2", "The attributes definition has been canceled."},
-					{"cmdSetAttributesTo_msg3", "Now the mesh can be edited again."},
-					{"cmdSetAttributesTo_msg4", "Use the command [ Mesh >> Define attributes... ]."},
-					{"cmdSetAttributesTo_msg5", "Verify the curves that wasn't discribed yet."},
+		// Command Move Vertex / Edge
+		{"cmdMove_msg1", "the vertex "},
+		{"cmdMove_msg2", "can't be moved. Already exist another with the same coordinates."},
+		{"cmdMove_msg3", "Comando Mover desfeito."},
+		{"cmdMove_msg4", "Displacements used >>"},
+		{"cmdMove_msg5", "Move Vertex"},
+		{"cmdMove_msg6", "Move Edges"},
 
 
-					// Command Divide
-					{"cmdDivide_msg1", "The edge was divided into [ "},
-					{"cmdDivide_msg2", " ] parts."},
-					{"cmdDivide_msg3", " new vertex was inserted on the edge."},
+		// Command TransformToFemModel
+		{"cmdTransfTo_msg1", "The mesh has been trasformed into a Finite Elements Model."},
+		{"cmdTransfTo_msg2", "Now define attibutes to the elements."},
+		{"cmdTransfTo_msg3", "The Finite Elements Model has been removed."},
+		{"cmdTransfTo_msg4", "Now the mesh can be edited again."},
+		{"cmdTransfTo_msg5", "Use the command [ Mesh >> Transform to FEM... ]."},
 
-					// Command Show/Hide
-					{"cmdShow_msg1", "All elements are visible now."},
-					{"cmdShow_msg2", "Any elements has been setted to invisible."},
-					{"cmdShow_msg3", "Any elements has been setted to visible."},
-
-
-					// ParserGeoToMesh
-					{"cmdParserGM_msg0", "Parser: GeoToMesh"},
-					{"cmdParserGM_msg1", "Edges = "},
-					{"cmdParserGM_msg2", "Regions = "},
-					{"cmdParserGM_msg3", "Combine elements (frame + plane) ?"},
-					{"cmdParserGM_msg4", "The geometric model has:"},
-					{"cmdParserGM_msg5", "First you must use the DIVIDE command over the circles."},
-
-//					------------------------------------------------------------------------------
-//					Commands to FEM Model
-//					------------------------------------------------------------------------------
-
-					// NodalAttributes
-					{"cmdNodalAttributes_msg1", "Setting attributes to nodes..."},
-					{"cmdNodalAttributes_msg2", "Some restraints has been apllied."},
-					{"cmdNodalAttributes_msg3", "Some springs has been defined."},
-					{"cmdNodalAttributes_msg4", "Load apllied."},
-					{"cmdNodalAttributes_msg5", "Some displacements has been defined."},
-
-					// ElementAttributes
-					{"cmdElemAttributes_msg1", "Definindo atributos para os elementos..."},
-					{"cmdElemAttributes_msg2", "Carregamento aplicado."},
+		// Command SetAttributesToMesh
+		{"cmdSetAttributesTo_msg1", "The mesh is prepared to receive attributes."},
+		{"cmdSetAttributesTo_msg2", "The attributes definition has been canceled."},
+		{"cmdSetAttributesTo_msg3", "Now the mesh can be edited again."},
+		{"cmdSetAttributesTo_msg4", "Use the command [ Mesh >> Define attributes... ]."},
+		{"cmdSetAttributesTo_msg5", "Verify the curves that wasn't discribed yet."},
 
 
-//					------------------------------------------------------------------------------		
-					// END OF LOCALIZED KEY/VALUE PAIRS
+		// Command Divide
+		{"cmdDivide_msg1", "The edge was divided into [ "},
+		{"cmdDivide_msg2", " ] parts."},
+		{"cmdDivide_msg3", " new vertex was inserted on the edge."},
+
+		// Command Show/Hide
+		{"cmdShow_msg1", "All elements are visible now."},
+		{"cmdShow_msg2", "Any elements has been setted to invisible."},
+		{"cmdShow_msg3", "Any elements has been setted to visible."},
+
+
+		// ParserGeoToMesh
+		{"cmdParserGM_msg0", "Parser: Geometry / Mesh"},
+		{"cmdParserGM_msg1", "Geometric Model Date"},
+		{"cmdParserGM_msg2", "Vertex = "},
+		{"cmdParserGM_msg3", "Edges = "},
+		{"cmdParserGM_msg4", "Regions = "},
+		{"cmdParserGM_msg5", "Mesh composition"},
+		{"cmdParserGM_msg6", "Use only framed elements"},
+		{"cmdParserGM_msg7", "Use only plane elements"},
+		{"cmdParserGM_msg8", "Combine elements: framed + plane"},
+		{"cmdParserGM_msg9", "First you must use the DIVIDE command over the circles."},
+
+		
+//------------------------------------------------------------------------------
+//	Commands to FEM Model
+//------------------------------------------------------------------------------
+
+	// NodalAttributes
+	{"cmdNodalAttributes_msg1", "Setting attributes to nodes..."},
+	{"cmdNodalAttributes_msg2", "Some restraints has been apllied."},
+	{"cmdNodalAttributes_msg3", "Some springs has been defined."},
+	{"cmdNodalAttributes_msg4", "Load apllied."},
+	{"cmdNodalAttributes_msg5", "Some displacements has been defined."},
+
+	// ElementAttributes
+	{"cmdElemAttributes_msg0", "Element Attributes"},
+	{"cmdElemAttributes_msg1", "Defining attributes to elements..."},
+	{"cmdElemAttributes_msg2", "Loading applied."},
+	{"cmdElemAttributes_msg3", "Attributes defined to any elements."},
+	{"cmdElemAttributes_msg4", "Element"},
+	{"cmdElemAttributes_msg5", "Section Type"},
+	{"cmdElemAttributes_msg6", "Section Material"},
+	{"cmdElemAttributes_msg7", "Analysis Model"},
+	{"cmdElemAttributes_msg8", "Defined by layer"},
+	{"cmdElemAttributes_msg9", "Cross sections wasn't defined in the model yet."},
+
+//------------------------------------------------------------------------------		
+	// END OF LOCALIZED KEY/VALUE PAIRS
 	};
-	
+
 }

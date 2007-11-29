@@ -59,7 +59,7 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
 	private MeshPrepModel meshModel;
 	private Vertex firstVertex;
 	private ArrayList<Vertex> nodeList;
-	private String AnalysisType;
+	private String gAnalysisType;
 	
     private JTable tableNodalLoads;
     private ATableModel nodalLoadsTabModel;
@@ -76,7 +76,7 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
     	this.nodeList = nodelist;
     	this.firstVertex = nodelist.get(0);
     	this.meshModel = intFrame.getController().getMeshModel();
-    	this.AnalysisType = meshModel.getGlobalAnalysisModel();	
+    	this.gAnalysisType = meshModel.getGlobalAnalysisModel();	
     	this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
     	thisDlg = this;
     	this. w = 635;
@@ -97,35 +97,9 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
         nf = (DecimalFormat)NumberFormat.getNumberInstance(Locale.UK);
   		nf.setMaximumFractionDigits(3);
   		nf.setMinimumFractionDigits(3);
-  		
-    	String anType = "";
-    	if (AnalysisType.equals("Beam"))
-    	{
-    		anType = bundle.getString("dlgAnalysis_msg1");
-    	}
-    	else if (AnalysisType.equals("PlaneFrame"))
-    	{
-    		anType = bundle.getString("dlgAnalysis_msg2");
-    	}
-    	else if (AnalysisType.equals("PlaneTruss"))
-    	{
-    		anType = bundle.getString("dlgAnalysis_msg3");
-    	}
-    	else if (AnalysisType.equals("Grid"))
-    	{
-    		anType = bundle.getString("dlgAnalysis_msg4");
-    	}
-    	else if (AnalysisType.equals("SpaceFrame"))
-    	{
-    		anType = bundle.getString("dlgAnalysis_msg5");
-    	}
-    	else if (AnalysisType.equals("SpaceTruss"))
-    	{
-    		anType = bundle.getString("dlgAnalysis_msg6");
-    	}
+
     	this.setTitle(bundle.getString("dlgNodalLoads_msg0") + "  /  " 
-    			+ bundle.getString("dlgAnalysis_msg0") + ":  " + anType);
-    	
+    			+ bundle.getString("dlgAnalysis_msg0") + ":  " + gAnalysisType);
     	
         container = getContentPane();
         container.add(BorderLayout.NORTH, getMainPanel());
@@ -395,14 +369,12 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
 //	****************************************************************************  
     
     /** This class represents a table model. */
-    private class ATableModel extends AbstractTableModel 
-    {
+    private class ATableModel extends AbstractTableModel {
      	private static final long serialVersionUID = 1L;
      	private String[] columnNames;
      	private Object[][] cell;
 
-    	public ATableModel(Object[][] cell, String[] columnNames) 
-    	{
+    	public ATableModel(Object[][] cell, String[] columnNames) {
     		this.cell = cell;
     		this.columnNames = columnNames;
     	}
@@ -419,80 +391,53 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
      		return cell[row][col];
      	}
 
-     	@Override
+     	/** {@inheritDoc} */
      	public String getColumnName(int col) {
      		return columnNames[col];
      	}
      	
-     	@Override
-     	public boolean isCellEditable(int r, int c) 
-     	{
-        	if (AnalysisType.equals("Beam"))
-        	{
+     	/** {@inheritDoc} */
+     	public boolean isCellEditable(int r, int c) {
+        	if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg1"))) { // Viga
         		// Only Fy, Mz
-        		return c==3 || c==7;
-        	}
-        	else if (AnalysisType.equals("PlaneFrame"))
-        	{
+        		return c == 3 || c == 7;
+        	} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg2"))) { // Pórtico Plano
         		// Only Fx, Fy, Mz
-        		return c==2 || c==3 || c==7;
-        	}
-        	else if (AnalysisType.equals("PlaneTruss"))
-        	{
+        		return c == 2 || c == 3 || c == 7;
+        	} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg3"))) { // Treliça Plana
         		// Only Fx, Fy
-        		return c==2 || c==3;
-        	}
-        	else if (AnalysisType.equals("Grid"))
-        	{
+        		return c == 2 || c == 3;
+        	} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg4"))) { // Grelha
         		// Only Fy, Mx, Mz
-        		return c==3 || c==5 || c==7;
-        	}
-        	else if (AnalysisType.equals("SpaceFrame"))
-        	{
+        		return c == 3 || c == 5 || c == 7;
+        	} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg5"))) { // Pórtico Espacial
         		// Only Fx, Fy, Fz, Mx, My, Mz
-        		return c==2 || c==3 || c==4 ||  c==5 || c==6 || c==7;
-        	}
-        	else if (AnalysisType.equals("SpaceTruss"))
-        	{
+        		return c == 2 || c == 3 || c == 4 ||  c == 5 || c == 6 || c == 7;
+        	} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg6"))) { // Treliça Espacial
         		// Only Fx, Fy, Fz
-        		return c==2 || c==3 || c==4;
+        		return c == 2 || c == 3 || c == 4;
         	}
         	return false;
      	}
      	
      	
-     	@Override
-     	public void setValueAt(Object value, int row, int col)
-     	{
-     		if ((col > 1) && (value instanceof String))
-     		{
-     			try 
-     			{
-     				cell[row][col] = (Double.parseDouble((String)value)); 
-     			}
-        		catch (Exception ex) 
-        		{
+     	/** {@inheritDoc} */
+     	public void setValueAt(Object value, int row, int col) {
+     		if ((col > 1) && (value instanceof String)) {
+     			try {
+     				cell[row][col] = (Double.parseDouble((String) value)); 
+     			} catch (Exception ex) {
         			Toolkit.getDefaultToolkit().beep();
         			String msg = bundle.getString("dlgMaterial_msg11");
         			JOptionPane.showMessageDialog(thisDlg, msg,
         				bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
         		}
-     		}
-     		else
-     		{
+     		} else {
      	 		cell[row][col] = value;
      		}
      		fireTableCellUpdated(row, col);
      	}     	
     }     
-    
-//	****************************************************************************
-    
-    /** The main method to test this dialog. */
-    public static void main(String[]args)
-    {
-    	new NodalLoadsDialog(null, null);
-    }    
-    	
+   
 //  ****************************************************************************
 }

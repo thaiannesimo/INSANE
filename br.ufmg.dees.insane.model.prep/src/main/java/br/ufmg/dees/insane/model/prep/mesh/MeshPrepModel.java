@@ -32,10 +32,13 @@ package br.ufmg.dees.insane.model.prep.mesh;
 import java.util.ArrayList;
 import java.util.ListIterator;
 
+import javax.swing.JOptionPane;
+
 import br.ufmg.dees.insane.model.prep.PrepModel;
 import br.ufmg.dees.insane.model.prep.mesh.load.MeshLoadCombination;
 import br.ufmg.dees.insane.model.prep.mesh.load.MeshLoading;
 import br.ufmg.dees.insane.model.prep.mesh.material.MeshMaterial;
+import br.ufmg.dees.insane.model.prep.mesh.section.MeshLayersSection;
 import br.ufmg.dees.insane.model.prep.mesh.section.MeshSection;
 
 /** This class represents the mesh model for the pre-processor.
@@ -53,7 +56,7 @@ public class MeshPrepModel extends PrepModel {
 	private String combinedElemType;
 
 	/** This Model's AnalysisModel list. */
-	private ArrayList<String> analysisModels = new ArrayList<String>(); // modificado em 30/10
+	private ArrayList<String> analysisModels = new ArrayList<String>();
 
 	/** This Model's loadCombination list. */
 	private ArrayList<MeshLoadCombination> loadCombinations = new ArrayList<MeshLoadCombination>();
@@ -61,10 +64,10 @@ public class MeshPrepModel extends PrepModel {
 	/** This Model's loading list. */
 	private ArrayList<MeshLoading> loadings = new ArrayList<MeshLoading>();
 
-	/** This Model's ProblemDriver. */  // modificado em 30/10
+	/** This Model's ProblemDriver. */
 	private String probDriver;
 
-	/** This Model's global AnalysisModel. */   // modificado em 30/10
+	/** This Model's global AnalysisModel. */
 	private String globalAnalysisModel;
 
 	/** This Model's Degeneration list.*/
@@ -153,8 +156,19 @@ public class MeshPrepModel extends PrepModel {
 	public ArrayList<MeshSection> getSectionsList() {
 		return (sections);
 	}
+	
+	public MeshSection getSection(String label) {
+		ListIterator<MeshSection> secs = this.getSectionsList().listIterator();
+		while (secs.hasNext()) {
+			MeshSection section = secs.next();
+			if (section.getLabel().equals(label)) {
+				return section;
+			}
+		}
+		return null;
+	}
 
-	public ArrayList<String> getDegenerationLabels()
+	public ArrayList<String> getSectionsLabels()
 	{
     	ArrayList<String> labelList = new ArrayList<String>();
     	for (int i=0; i<this.getSectionsList().size(); i++)
@@ -182,43 +196,13 @@ public class MeshPrepModel extends PrepModel {
 		}
 		return null;
 	}
-	
-	// >>> Verificar esse m�todo com Roque (24/10/2007) <<<
-//	public void removeMaterial(MeshMaterial mat)
-//	{
-//		ArrayList<MeshSection> dgList = this.sections;
-//		if (!dgList.isEmpty())
-//		{
-//			
-//			
-//			for (int i=0; i<dgList.size(); i++)
-//			{
-//				MeshSection dg = dgList.get(i);
-//				if (dg.contains(mat))
-//				{
-//					this.getMaterialsList().remove(mat);
-//				}
-//				
-////
-////				ArrayList<MaterialPoint> matPointsList = dg.getMaterialPoints();
-////				for (int j=0; j<matPointsList.size(); j++)
-////				{
-////					MaterialPoint matPoint = matPointsList.get(j);
-////					
-////					if (matPoint.getMaterial().getLabel().equalsIgnoreCase(mat.getLabel()))
-////					{
-////						matPoint.setMaterial(null);
-////					}
-////				}
-////			}
-//
-//		}
-//	}
 
 //  ****************************************************************************
 	
-	public void clearAll() 
-	{
+	/**
+	 * 
+	 */
+	public void clearAll() {
 	  	analysisModels.clear();
 		loadCombinations.clear();
 		loadings.clear();
@@ -264,8 +248,7 @@ public class MeshPrepModel extends PrepModel {
 
 //  ****************************************************************************
 	
-	public ArrayList<String> getNodeKeys()
-	{
+	public ArrayList<String> getNodeKeys() {
 		ArrayList<String> nodekeys = new ArrayList<String>(10);
 		nodekeys.add("RESTRAINTS");
 		nodekeys.add("ANGLE");
@@ -282,8 +265,7 @@ public class MeshPrepModel extends PrepModel {
 	
 //  ****************************************************************************
 	
-	public ArrayList<String> getElementKeys()
-	{
+	public ArrayList<String> getElementKeys() {
 		ArrayList<String> elementkeys = new ArrayList<String>(8);
 		elementkeys.add("ANALYSISMODEL");
 		elementkeys.add("CONSTITUTIVEMODEL");
@@ -297,4 +279,4 @@ public class MeshPrepModel extends PrepModel {
 	}
 
 //  ****************************************************************************	
-}//end of this class
+} //end of this class

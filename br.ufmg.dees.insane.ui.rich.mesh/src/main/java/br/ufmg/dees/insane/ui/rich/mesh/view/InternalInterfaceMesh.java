@@ -1,3 +1,28 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
 package br.ufmg.dees.insane.ui.rich.mesh.view;
 
 import java.awt.BorderLayout;
@@ -55,6 +80,7 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.command.ColorsSettingsCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.DivideElemL2Command;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.DivideFaceBoundaryCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.DivideFramedCommand;
+import br.ufmg.dees.insane.ui.rich.mesh.view.command.ElementAttributesCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ElementLineLoadsCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ElementPointLoadsCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ExitCommand;
@@ -92,19 +118,18 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.command.ShowOnlyCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.DecimalField;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 
-//  ****************************************************************************
 /**
- * This class makes an Intenalframe for a Desktop
+ * This class makes an Intenalframe for a Desktop.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since october 2006
- * @version 11/09/2007
+ * @version 27/11/2007
  */
 public class InternalInterfaceMesh extends InsaneInternalInterface {
 	
 	private static final long serialVersionUID = 1L;
 	
 	private Locale currentLocale;
-	private static DecimalField dcf_angIncr = new DecimalField();
+	private static DecimalField dcfAngIncr = new DecimalField();
 	
 	private Command cmdInformation = new NotImplementedCommand(this);
 	
@@ -171,13 +196,14 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	
 	
 	// Node Attribute Commands
-	private Command nodeAttributesCmd = new NodeAttributesCommand(this);
-	private Command nodeForcesCmd = new NodalLoadsCommand(this);
+	private Command cmdNodeAttributes = new NodeAttributesCommand(this);
+	private Command cmdNodeForces = new NodalLoadsCommand(this);
 	
 	
 	// Element Attribute Commands
-	private Command elemPointLoads = new ElementPointLoadsCommand(this);
-	private Command elemLineLoads = new ElementLineLoadsCommand(this);
+	private Command cmdElPointLoads = new ElementPointLoadsCommand(this);
+	private Command cmdElLineLoads = new ElementLineLoadsCommand(this);
+	private Command cmdElAttributes = new ElementAttributesCommand(this);
 	
 	
 	// Inquiry Commands
@@ -252,9 +278,9 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	private static CmdMenu itemSelect = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Selection.gif")));
 	private static CmdMenu itemSelectByLine = new CmdMenu();
 	private static CmdMenu itemSelectByWindow = new CmdMenu();
-	public static CmdMenu itemSelAllVertex = new CmdMenu();
-	public static CmdMenu itemSelAllEdges = new CmdMenu();
-	public static CmdMenu itemSelAllFaces = new CmdMenu();
+	private static CmdMenu itemSelAllVertex = new CmdMenu();
+	private static CmdMenu itemSelAllEdges = new CmdMenu();
+	private static CmdMenu itemSelAllFaces = new CmdMenu();
 	private static CmdMenu itemSelectAll = new CmdMenu();
 	private static CmdMenu itemUnSelectAll = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionClear16.gif")));
    
@@ -305,22 +331,21 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
     
 	// Menu Element
 	private static JMenu menuElement = new JMenu();
-	//private static CmdMenu itemEAnalysis = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/AnalysisModel16.gif")));
-	private static CmdMenu itemEMaterial = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Material.gif")));
-	private static CmdMenu itemECrossSection = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Section.gif")));
+	private static CmdMenu itemElemAttr = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ElmAttributes16.gif")));
+	private static CmdMenu itemModelMatList = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Material.gif")));
+	private static CmdMenu itemModelSecList = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Section.gif")));
 	private static CmdMenu itemELiberations = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Liberation16.gif")));
 	private static CmdMenu itemETempChanges = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/TempChange16.gif")));
 	private static CmdMenu itemEPreStrains = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PreStrains16.gif")));
 	private static CmdMenu itemEIniEqNForce = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/IniEqForce16.gif")));
-	private static CmdMenu itemEElasticConnections = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ElasticConnections16.gif")));
 	
 	
 	// Menu Loads
 	private static JMenu menuLoads = new JMenu();
 	private static CmdMenu itemLoadings = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadComb16.gif")));
-	private static CmdMenu itemNForces = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadNC16.gif")));
+	private static CmdMenu itemNForces  = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadNC16.gif")));
 	private static CmdMenu itemECForces = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadEC16.gif")));
-	private static CmdMenu itemEDForces= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadED16.gif")));
+	private static CmdMenu itemEDForces = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadED16.gif")));
 	
 	
 //	****************************************************************************
@@ -398,20 +423,16 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	private static CmdButton btnMkRegion2 = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Lofting16.gif")));
 	private static CmdButton btnMkRegion3 = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Trilinear16.gif")));
 	private static CmdButton btnMkRegion4 = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Bilinear16.gif")));
-	//private static CmdButton btnAnalysisModel = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/AnalysisModel16.gif")));
 	
 	private static JToolBar nodeToolBar = new JToolBar();
 	private static CmdButton btnNodeAttributes = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/NodeParameters16.gif")));
 	
 	private static JToolBar elmToolBar = new JToolBar();
-    //private static CmdButton elmAttributes = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ElmAttributes16.gif")));
-	//private static CmdButton elmAnalysisModel = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/AnalysisModel16.gif")));
+    private static CmdButton btnElmAttributes = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ElmAttributes16.gif")));
 	private static CmdButton btnLiberations = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Liberation16.gif")));	
 	private static CmdButton btnTempChanges = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/TempChange16.gif")));
 	private static CmdButton btnPreStrains = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PreStrains16.gif")));
-	private static CmdButton btnIniEqNForce = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/IniEqForce16.gif")));
-	private static CmdButton btnElasticConnections = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ElasticConnections16.gif")));
-	
+	private static CmdButton btnIniEqNForce = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/IniEqForce16.gif")));	
 	
 	private static JToolBar loadsToolBar = new JToolBar();	
 	private static CmdButton btnLoadings = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadComb16.gif")));
@@ -793,20 +814,20 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 
 		// Menu Element
 		menuElement.setText(bundle.getString("uiFem_Element"));
-		itemEMaterial.setText(bundle.getString("uiFem_Material"));
-		itemECrossSection.setText(bundle.getString("uiFem_CrossSection"));
+		itemElemAttr.setText(bundle.getString("uiFem_ElemAtt"));
+		itemModelMatList.setText(bundle.getString("uiFem_Material"));
+		itemModelSecList.setText(bundle.getString("uiFem_CrossSection"));
 		itemELiberations.setText(bundle.getString("uiFem_Liberations"));
 		itemETempChanges.setText(bundle.getString("uiFem_TempChanges"));
 		itemEPreStrains.setText(bundle.getString("uiFem_PreStrains"));
 		itemEIniEqNForce.setText(bundle.getString("uiFem_IniEquiNodeForces"));
-		itemEElasticConnections.setText(bundle.getString("uiFem_ElasticConnec"));
 		
 		elmToolBar.setName(bundle.getString("uiFem_Element"));
+		btnElmAttributes.setToolTipText(bundle.getString("uiFem_ElemAtt"));
 		btnLiberations.setToolTipText(bundle.getString("uiFem_Liberations"));
 		btnTempChanges.setToolTipText(bundle.getString("uiFem_TempChanges"));
 		btnPreStrains.setToolTipText(bundle.getString("uiFem_PreStrains"));
 		btnIniEqNForce.setToolTipText(bundle.getString("uiFem_IniEquiNodeForces"));
-		btnElasticConnections.setToolTipText(bundle.getString("uiFem_ElasticConnec"));
 		
 		
 		// ToolBar Section/Material
@@ -1367,7 +1388,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
         menuNode.setMnemonic(KeyEvent.VK_N);
 
         menuNode.add(itemNodeAttributes);
-        	itemNodeAttributes.setCommand(nodeAttributesCmd);
+        	itemNodeAttributes.setCommand(cmdNodeAttributes);
         	itemNodeAttributes.addActionListener(this);
                 
   		return menuNode;
@@ -1375,24 +1396,27 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
  	 
 //   ****************************************************************************
    	
- 	 /** Makes the Node menu with its components. */
- 	 private JMenu getMenuElement()
- 	 {
+ 	 /** Makes the Element menu with its components. 
+ 	  * @return MenuElement
+ 	  */ 
+ 	 private JMenu getMenuElement() {
  		menuElement.removeAll();
  		menuElement.setMnemonic(KeyEvent.VK_N);
- 		 
-//		menuElement.add(itemEAnalysis);
-//        itemEAnalysis.setCommand(cmdInformation);//elmAnalysisModelCmd);
-//        itemEAnalysis.addActionListener(this);
-//        itemEAnalysis.setMnemonic(KeyEvent.VK_A);
-//		
-		menuElement.add(itemEMaterial);
-        	itemEMaterial.setCommand(cmdMaterialList);
-        	itemEMaterial.addActionListener(this);
 		
-		menuElement.add(itemECrossSection);
-        	itemECrossSection.setCommand(cmdCrossSectionList);
-        	itemECrossSection.addActionListener(this);
+		menuElement.add(itemModelMatList);
+        	itemModelMatList.setCommand(cmdMaterialList);
+        	itemModelMatList.addActionListener(this);
+		
+		menuElement.add(itemModelSecList);
+        	itemModelSecList.setCommand(cmdCrossSectionList);
+        	itemModelSecList.addActionListener(this);
+        	
+        menuElement.addSeparator();	
+    		 
+    	menuElement.add(itemElemAttr);
+	    	itemElemAttr.setCommand(cmdElAttributes);
+	    	itemElemAttr.addActionListener(this);
+	    	itemElemAttr.setMnemonic(KeyEvent.VK_A);        	
 				
 		menuElement.add(itemETempChanges);
         	itemETempChanges.setCommand(cmdInformation);//elmTempChangesCmd);
@@ -1410,11 +1434,6 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
         	itemEIniEqNForce.setCommand(cmdInformation);//elmIniEqNodalForcesCmd);
         	itemEIniEqNForce.addActionListener(this);
 		
-		menuElement.add(itemEElasticConnections);
-        	itemEElasticConnections.setCommand(cmdInformation);//elmElasticConnectionsCmd);
-        	itemEElasticConnections.addActionListener(this);
-        	itemEElasticConnections.setEnabled(false); //Retirar quando corretamente implementado
-		 		
    		return menuElement;
  	 }
  	 
@@ -1433,15 +1452,15 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
  		menuLoads.addSeparator();
  		
  		menuLoads.add(itemNForces);
-        	itemNForces.setCommand(nodeForcesCmd);
+        	itemNForces.setCommand(cmdNodeForces);
         	itemNForces.addActionListener(this);
  		
  		menuLoads.add(itemECForces);
- 			itemECForces.setCommand(elemPointLoads);
+ 			itemECForces.setCommand(cmdElPointLoads);
  			itemECForces.addActionListener(this);
 		
         menuLoads.add(itemEDForces);
-        	itemEDForces.setCommand(elemLineLoads);
+        	itemEDForces.setCommand(cmdElLineLoads);
         	itemEDForces.addActionListener(this);
  		
    		return menuLoads;
@@ -1592,7 +1611,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
   		nodeToolBar.add(btnNodeAttributes);
 			setDimensionButtons(btnNodeAttributes);
 			btnNodeAttributes.removeListeners();
-			btnNodeAttributes.setCommand(nodeAttributesCmd);
+			btnNodeAttributes.setCommand(cmdNodeAttributes);
 			btnNodeAttributes.addActionListener(this);
 
 		return nodeToolBar;
@@ -1606,19 +1625,14 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
   		elmToolBar.removeAll();
   		elmToolBar.setFloatable(true);
 
-//  		elmToolBar.add(btnAttributes);
-//			setDimensionButtons(btnAttributes);
-//			btnAttributes.removeListeners();
-//	  		btnAttributes.setCommand(cmdInformation);//btnAttributesCmd);
-//	  		btnAttributes.addActionListener(this);
-//  		
-//  		elmToolBar.add(btnAnalysisModel);
-//			setDimensionButtons(btnAnalysisModel);
-//			btnAnalysisModel.removeListeners();
-//	  		btnAnalysisModel.setCommand(cmdInformation);//btnAnalysisModelCmd);
-//	  		btnAnalysisModel.addActionListener(this);
-  			  		
-	  		elmToolBar.add(btnTempChanges);
+  		elmToolBar.add(btnElmAttributes);
+			setDimensionButtons(btnElmAttributes);
+			btnElmAttributes.removeListeners();
+			btnElmAttributes.setCommand(cmdElAttributes);
+			btnElmAttributes.addActionListener(this);
+  		
+		
+	  	elmToolBar.add(btnTempChanges);
 			setDimensionButtons(btnTempChanges);
 			btnTempChanges.removeListeners();
 	  		btnTempChanges.setCommand(cmdInformation);//btnTempChangesCmd);
@@ -1641,14 +1655,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 			btnIniEqNForce.removeListeners();
 	  		btnIniEqNForce.setCommand(cmdInformation);//btnIniEqNodalForcesCmd);
 	  		btnIniEqNForce.addActionListener(this);
-  		
-  		elmToolBar.add(btnElasticConnections);
-			setDimensionButtons(btnElasticConnections);
-			btnElasticConnections.removeListeners();
-	  		btnElasticConnections.setCommand(cmdInformation);//btnElasticConnectionsCmd);
-	  		btnElasticConnections.addActionListener(this);
-	  		btnElasticConnections.setEnabled(false); //Retirar quando corretamente implementado
-	
+	  		
   		return elmToolBar;
   	}	
 
@@ -1694,19 +1701,19 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
   		loadsToolBar.add(btnForces);
 			setDimensionButtons(btnForces);
 			btnForces.removeListeners();
-	  		btnForces.setCommand(nodeForcesCmd);
+	  		btnForces.setCommand(cmdNodeForces);
 	  		btnForces.addActionListener(this);
 	  		
 	  	loadsToolBar.add(btnECForces);
 			setDimensionButtons(btnECForces);
 			btnECForces.removeListeners();
-	  		btnECForces.setCommand(elemPointLoads);
+	  		btnECForces.setCommand(cmdElPointLoads);
 	  		btnECForces.addActionListener(this);
   		
 	  	loadsToolBar.add(btnEDForces);
 			setDimensionButtons(btnEDForces);
 			btnEDForces.removeListeners();
-	  		btnEDForces.setCommand(elemLineLoads);
+	  		btnEDForces.setCommand(cmdElLineLoads);
 	  		btnEDForces.addActionListener(this);	
   		
   		return loadsToolBar;
@@ -1871,19 +1878,19 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	  		NumberFormat numberFormat = (DecimalFormat)NumberFormat.getNumberInstance(Locale.UK);
 	  		numberFormat.setMaximumFractionDigits(0);
 	  		Dimension dim = new Dimension(30,30);
-	  		dcf_angIncr.setFormat(numberFormat);
-	  		dcf_angIncr.setColumns(4);
-	  		dcf_angIncr.setValue(10);
-	  		dcf_angIncr.setSize(dim);
-	  		dcf_angIncr.setPreferredSize(dim);
-	  		dcf_angIncr.setMinimumSize(dim);
-	  		dcf_angIncr.setMaximumSize(dim); 
-	  		dcf_angIncr.setAlignmentX(0.0F);
-	  		dcf_angIncr.setAlignmentY(0.0F);
-	  		dcf_angIncr.setHorizontalAlignment(JTextField.CENTER);
-	  		viewToolBar.add(dcf_angIncr);
-	  		dcf_angIncr.removeListeners();
-	  		dcf_angIncr.addActionListener(this); 
+	  		dcfAngIncr.setFormat(numberFormat);
+	  		dcfAngIncr.setColumns(4);
+	  		dcfAngIncr.setValue(10);
+	  		dcfAngIncr.setSize(dim);
+	  		dcfAngIncr.setPreferredSize(dim);
+	  		dcfAngIncr.setMinimumSize(dim);
+	  		dcfAngIncr.setMaximumSize(dim); 
+	  		dcfAngIncr.setAlignmentX(0.0F);
+	  		dcfAngIncr.setAlignmentY(0.0F);
+	  		dcfAngIncr.setHorizontalAlignment(JTextField.CENTER);
+	  		viewToolBar.add(dcfAngIncr);
+	  		dcfAngIncr.removeListeners();
+	  		dcfAngIncr.addActionListener(this); 
 
 	  	viewToolBar.add(btnRotationX);
 	  		setDimensionButtons(btnRotationX);
@@ -1975,7 +1982,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
   	/** Return the angle increment to rotations. */
   	public double getAngIncr()
   	{
-  		return Double.valueOf(dcf_angIncr.getText());
+  		return Double.valueOf(dcfAngIncr.getText());
   	}  	
   	
 //  ****************************************************************************
@@ -2019,6 +2026,29 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	public static CmdButton getBtnSelectVertex() {
 		return btnSelectVertex;
 	}
+
+	/**
+	 * @return the itemSelAllVertex
+	 */
+	public static CmdMenu getItemSelAllVertex() {
+		return itemSelAllVertex;
+	}
+
+	/**
+	 * @return the itemSelAllEdges
+	 */
+	public static CmdMenu getItemSelAllEdges() {
+		return itemSelAllEdges;
+	}
+
+	/**
+	 * @return the itemSelAllFaces
+	 */
+	public static CmdMenu getItemSelAllFaces() {
+		return itemSelAllFaces;
+	}
+	
+	
 
 //  ****************************************************************************
 }//end of this class

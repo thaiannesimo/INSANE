@@ -134,6 +134,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"uiFem_PreStrains",  "Deforma\u00e7\u00f5es pr\u00e9-definidas..."},
 		{"uiFem_IniEquiNodeForces", "For\u00e7a nodal equivalente inicial..."},
 		{"uiFem_ElasticConnec", "Conec\u00e7\u00f5es el\u00e1ticas..."},
+		{"uiFem_ElemAtt", "Atributos do elemento..."},
 		
 		
 		// Menu Load
@@ -574,6 +575,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgCrossSec_msg23", "Dimens\u00f5es"},
 		{"dlgCrossSec_msg24", "Circular"},
 		{"dlgCrossSec_msg25", "Perfil I"},
+		{"dlgCrossSec_msg26", "Nenhuma"},
 
 		
 
@@ -612,6 +614,8 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgMaterial_msg11", "Esse campo precisa de um n\u00famero real."},
 		{"dlgMaterial_msg12", "Ainda n\u00e3o definidos."},
 		{"dlgMaterial_msg13", "Os materiais ainda n\u00e3o foram definidos!"},
+		{"dlgMaterial_msg14", "Este material est\u00e1 definido em algumas se\u00e7\u00f5es."},
+		{"dlgMaterial_msg15", "Nenhum"},
 		
 		
 		// Loading Dialog
@@ -767,6 +771,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		
 		//Command Cancel
 		{"cmdCancel_msg1", "Comando:"},
+		{"cmdCancel_msg2", "Comando cancelado."},
 		{"cmdAddPtCancel_msg2",  "  [ bot\u00e3o esquerdo = Adiciona Ponto  /  bot\u00e3o direito = Cancela ]."},		
 		
 		
@@ -782,6 +787,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"cmdFace_msg3", "As arestas selecionadas n\u00e3o formam um pol\u00edgono fechado."},
 		{"cmdFace_msg4", "Selecione as arestas numa sequ\u00eancia hor\u00e1ria ou anti-hor\u00e1ria."},
 		{"cmdFace_msg5", "Selecione pelo menos 3 arestas."},
+		{"cmdFace_msg6", "Uma regi\u00e3o foi criada."},
 		
 		// Command Snap
 		{"cmdSnap_msg1", "A captura foi ativada novamente."},
@@ -985,12 +991,16 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		
 		
 		// ParserGeoToMesh
-		{"cmdParserGM_msg0", "Parser: Geometria/Malha"},
-		{"cmdParserGM_msg1", "Arestas = "},
-		{"cmdParserGM_msg2", "Regi\u00f5es = "},
-		{"cmdParserGM_msg3", "Combinar elementos (barras + planos) ?"},
-		{"cmdParserGM_msg4", "O modelo geom\u00e9trico possui:"},
-		{"cmdParserGM_msg5", "Primeiro voc\u00ea deve usar o comando DIVIDE sobre os c\u00edrculos."},
+		{"cmdParserGM_msg0", "Parser: Geometria / Malha"},
+		{"cmdParserGM_msg1", "Dados do modelo geom\u00e9trico"},
+		{"cmdParserGM_msg2", "V\u00e9rtices = "},
+		{"cmdParserGM_msg3", "Arestas = "},
+		{"cmdParserGM_msg4", "Regi\u00f5es = "},
+		{"cmdParserGM_msg5", "Composi\u00e7\u00e3o da malha"},
+		{"cmdParserGM_msg6", "Utilizar apenas elementos de barras"},
+		{"cmdParserGM_msg7", "Utilizar apenas elementos planos"},
+		{"cmdParserGM_msg8", "Combinar elementos: barras + planos"},
+		{"cmdParserGM_msg9", "Primeiro voc\u00ea deve usar o comando DIVIDE sobre os c\u00edrculos."},
 		
 		
 //------------------------------------------------------------------------------
@@ -1005,10 +1015,18 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"cmdNodalAttributes_msg5", "Alguns deslocamentos foram impostos."},
 		
 		// ElementAttributes
+		{"cmdElemAttributes_msg0", "Atributos do Elemento"},
 		{"cmdElemAttributes_msg1", "Definindo atributos para os elementos..."},
 		{"cmdElemAttributes_msg2", "Carregamento aplicado."},
+		{"cmdElemAttributes_msg3", "Atributos definidos para alguns elementos."},
+		{"cmdElemAttributes_msg4", "Elemento"},
+		{"cmdElemAttributes_msg5", "Tipo de Se\u00e7\u00e3o"},
+		{"cmdElemAttributes_msg6", "Material da se\u00e7\u00e3o"},
+		{"cmdElemAttributes_msg7", "Modelo de An\u00e1lise"},
+		{"cmdElemAttributes_msg8", "Definido por camada"},
+		{"cmdElemAttributes_msg9", "Se\u00e7\u00f5es transversais ainda n\u00e3o foram definidas no modelo."},
+		
 
-	
 //------------------------------------------------------------------------------				
 		// END OF LOCALIZED KEY/VALUE PAIRS
 	};

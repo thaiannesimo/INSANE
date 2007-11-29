@@ -60,6 +60,8 @@ public class NewMeshModelCommand implements Command {
 	private MeshPrepModel meshModel;
 	private ResourceBundle bundle;
 
+//  ****************************************************************************	
+	
 	/**
 	 * This constructor receives frame.
 	 * @param owner The owner InsaneInterface
@@ -68,13 +70,14 @@ public class NewMeshModelCommand implements Command {
 		this.frame = owner;
 	}
 
+//  ****************************************************************************	
 	/**
 	 * Makes the model.
 	 */
 	public void execute() {		
 		this.intFrame = (InternalInterfaceGeo) this.frame.getActiveInternalFrame();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
-		String combOption = null;
+		String combOption;
 
 		// Making a new MeshPrepModel
 		meshModel = new MeshPrepModel();
@@ -95,88 +98,73 @@ public class NewMeshModelCommand implements Command {
 			if (curve instanceof Circle) { circleList.add(curve); } 
 		}
 
-		// Opening a dialog to show the GeoDataStructure.
-		if (geoDataStructure.getNumberOfFaces() != 0) {
-			String geoDataTxt = bundle.getString("cmdParserGM_msg4");
-			geoDataTxt += "\n"  + bundle.getString("cmdParserGM_msg1") + geoDataStructure.getNumberOfEdge()
-			+ "   " + bundle.getString("cmdParserGM_msg2") + geoDataStructure.getNumberOfFaces() + "\n";
-			geoDataTxt += "\n"  + bundle.getString("cmdParserGM_msg3");
-
-			int value = JOptionPane.showConfirmDialog(frame, geoDataTxt,
-					bundle.getString("cmdParserGM_msg0"), JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE);
-			if (value == JOptionPane.YES_OPTION) { 
-				// The edges and regions will be transformed in a face.
-				if (!circleList.isEmpty()) {
-					this.showMessage(); 
-				} else {
-					combOption = "COMB"; 
-				}
-			} else { 
-				// Only the regions will be transformed in a face.
-				combOption = "PLANE";
-			}
-		} else {
-			// This is a especial case where exists only framed elements.
+		// Opening a dialog to choose the mesh composition.
+		int nV = geoModel.getDataStructure().getNumberOfVertex();
+		int nEd = geoModel.getDataStructure().getNumberOfEdge();
+		int nFc = geoModel.getDataStructure().getNumberOfFaces();
+		NewMeshModelDialog dlg = new NewMeshModelDialog(frame, nV, nEd, nFc);
+		
+		if (dlg.getOptionButton() == 0) {
+			
 			if (!circleList.isEmpty()) {
-				this.showMessage(); 
+				String msg = bundle.getString("cmdParserGM_msg9");
+				frame.getStatusBar().addText(msg);
+				JOptionPane.showMessageDialog(frame, msg,
+						bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE); 
+				frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_GEOMETRY);
 			} else {
-				combOption = "FRAMED"; 
+				combOption = dlg.getCombOption(); 
+				parser.setCombineElements(combOption); 
+				meshModel.setCombinedElemType(combOption);
+
+				// Copying the GeoDataStructure
+				HalfEdgeDataStructure copyDataStructure = parser.copyDataStructure(geoModel);
+
+				// Setting the copy of GeoDataStructure to the MeshModel
+				meshModel.setDataStructure(copyDataStructure);
+
+				// Setting another attributes
+				meshModel.setIsModified(false);
+				int nMdl = ModelList.meshModelList.size() + 1;
+				meshModel.setName(geoModel.getName() + "@M" + nMdl);
+				meshModel.setPath(geoModel.getPath());
+				meshModel.setHasAttributes(false);
+
+				// Makes the Internal Interface Mesh
+				InternalInterfaceMesh newIntFrame = new InternalInterfaceMesh();
+				newIntFrame.setMeshModel(meshModel);
+				newIntFrame.setTitle(bundle.getString("gIntFrameMesh") + meshModel.getName() + " - v1");
+				newIntFrame.setName("v1");
+
+				// Adding the observer and the internal frame.
+				meshModel.addObserver(newIntFrame);
+				frame.addInternalFrame(newIntFrame);
+				ModelList.meshModelList.add(meshModel);
+
+				frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_MESH);
+				frame.getStatusBar().addText(bundle.getString("cmdNew_msg1") + meshModel.getName() + bundle.getString("cmdNew_msg2"));
 			}
-		}
-
-		if (combOption != null) {
-			parser.setCombineElements(combOption); 
-			meshModel.setCombinedElemType(combOption);
-
-			// Copying the GeoDataStructure
-			HalfEdgeDataStructure copyDataStructure = parser.copyDataStructure(geoModel);
-
-			// Setting the copy of GeoDataStructure to the MeshModel
-			meshModel.setDataStructure(copyDataStructure);
-
-			// Setting another attributes
-			meshModel.setIsModified(false);
-			int nMdl = ModelList.meshModelList.size() + 1;
-			meshModel.setName(geoModel.getName() + "@M" + nMdl);
-			meshModel.setPath(geoModel.getPath());
-			meshModel.setHasAttributes(false);
-
-			// Makes the Internal Interface Mesh
-			InternalInterfaceMesh newIntFrame = new InternalInterfaceMesh();
-			newIntFrame.setMeshModel(meshModel);
-			newIntFrame.setTitle(bundle.getString("gIntFrameMesh") + meshModel.getName() + " - v1");
-			newIntFrame.setName("v1");
-
-			// Adding the observer and the internal frame.
-			meshModel.addObserver(newIntFrame);
-			frame.addInternalFrame(newIntFrame);
-			ModelList.meshModelList.add(meshModel);
-
-			frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_MESH);
-			frame.getStatusBar().addText(bundle.getString("cmdNew_msg1") + meshModel.getName() + bundle.getString("cmdNew_msg2"));
 		} else {
+			frame.getStatusBar().addText(bundle.getString("cmdCancel_msg2"));
 			frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_GEOMETRY);
 		}
 	}
 
-
-	/** Shows a message to indicate that exist circles. */
-	private void showMessage() {
-		String msg = bundle.getString("cmdParserGM_msg5");
-		frame.getStatusBar().addText(msg);
-		JOptionPane.showMessageDialog(frame, msg,
-				bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
-	}
-
+//  ****************************************************************************
+	
 	/**
 	 * Impossible to undo - Not implemented.
 	 */
 	public void undo() {
 	}
 
+//  ****************************************************************************
+	
 	/**
 	 * Impossible to redo - Not implemented.
 	 */
 	public void redo() {
 	}
+	
+//  ****************************************************************************	
 }

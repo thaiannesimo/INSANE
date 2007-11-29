@@ -336,13 +336,12 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 	private static CmdMenu itemSelect = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Selection.gif")));
 	private static CmdMenu itemSelectByLine = new CmdMenu();
 	private static CmdMenu itemSelectByWindow = new CmdMenu();
-	private static CmdMenu itemSelAllFaces = new CmdMenu();
-	private static CmdMenu itemSelAllEdges = new CmdMenu();
-	private static CmdMenu itemSelAllVertex = new CmdMenu();
+	private static CmdMenu itemSelAllFaces = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionF16.gif")));
+	private static CmdMenu itemSelAllEdges = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionE16.gif")));
+	private static CmdMenu itemSelAllVertex = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionV16.gif")));
 	private static CmdMenu itemSelectAll = new CmdMenu();
 	private static CmdMenu itemUnSelectAll = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionClear16.gif")));
    
-    
     // Menu View
 	private static JMenu menuView = new JMenu();
 	private static CmdMenu itemAddView = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/AddView16.gif")));
@@ -1572,23 +1571,22 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
   			
   		menuSelect.addSeparator();
   		
-  		
-  		menuSelect.add(itemSelAllFaces);
-  			itemSelAllFaces.removeListeners();
-  			itemSelAllFaces.setCommand(cmdSelectAllFaces);
-  			itemSelAllFaces.addActionListener(this);
-  			  		
+       	menuSelect.add(itemSelAllVertex);
+      		itemSelAllVertex.removeListeners();
+      		itemSelAllVertex.setCommand(cmdSelectAllVertex);
+      		itemSelAllVertex.addActionListener(this); 			  		
   		
   		menuSelect.add(itemSelAllEdges);
   			itemSelAllEdges.removeListeners();
       		itemSelAllEdges.setCommand(cmdSelectAllEdges);
       		itemSelAllEdges.addActionListener(this);
+
+      	menuSelect.add(itemSelAllFaces);
+      		itemSelAllFaces.removeListeners();
+      		itemSelAllFaces.setCommand(cmdSelectAllFaces);
+      		itemSelAllFaces.addActionListener(this);   
       		
-      		
-      	menuSelect.add(itemSelAllVertex);
-      		itemSelAllVertex.removeListeners();
-      		itemSelAllVertex.setCommand(cmdSelectAllVertex);
-      		itemSelAllVertex.addActionListener(this);
+      	menuSelect.addSeparator();      		
       	
       	menuSelect.add(itemSelectAll);
   		itemSelectAll.removeListeners();

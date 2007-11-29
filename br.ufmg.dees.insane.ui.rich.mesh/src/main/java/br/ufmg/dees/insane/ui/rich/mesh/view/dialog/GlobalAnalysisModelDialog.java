@@ -69,7 +69,6 @@ public class GlobalAnalysisModelDialog extends SimpleDialog {
 		analysisType.addItem(bundle.getString("dlgAnalysis_msg4"));
 		analysisType.addItem(bundle.getString("dlgAnalysis_msg5"));
 		analysisType.addItem(bundle.getString("dlgAnalysis_msg6"));
-		
 		analysisType.setPreferredSize(new Dimension (180,26));
 		analysisType.setSelectedIndex(1);
 		
@@ -95,12 +94,12 @@ public class GlobalAnalysisModelDialog extends SimpleDialog {
 	{
 		switch (analysisType.getSelectedIndex())
 		{	
-			case 0: { analysisModel = "Beam"; 		break; }
-			case 1: { analysisModel = "PlaneFrame"; break; }
-			case 2: { analysisModel = "PlaneTruss"; break; }
-			case 3: { analysisModel = "Grid"; 		break; }
-			case 4: { analysisModel = "SpaceFrame"; break; }
-			case 5: { analysisModel = "SpaceTruss"; break; }
+			case 0: { analysisModel = bundle.getString("dlgAnalysis_msg1"); break; } // Viga
+			case 1: { analysisModel = bundle.getString("dlgAnalysis_msg2"); break; } // Pórtico Plano
+			case 2: { analysisModel = bundle.getString("dlgAnalysis_msg3"); break; } // Treliça Plana
+			case 3: { analysisModel = bundle.getString("dlgAnalysis_msg4"); break; } // Grelha
+			case 4: { analysisModel = bundle.getString("dlgAnalysis_msg5"); break; } // Pórtico Espacial
+			case 5: { analysisModel = bundle.getString("dlgAnalysis_msg6"); break; } // Treliça Espacial
 		}
 	}
 	

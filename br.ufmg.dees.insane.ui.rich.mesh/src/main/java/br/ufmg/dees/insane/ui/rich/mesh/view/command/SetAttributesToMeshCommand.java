@@ -50,7 +50,7 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 /** This command transform a Planar Subdivision from a Mesh Model to a FemModel.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 22/08/2007
- * @version 19/11/2007
+ * @version 27/11/2007
  */
 public class SetAttributesToMeshCommand implements Command, Cloneable {
     
@@ -72,38 +72,32 @@ public class SetAttributesToMeshCommand implements Command, Cloneable {
 // *****************************************************************************
     
 	/** The execute method */
-    public void execute()
-    {
-    	this.frame = (InsaneInterface)intFrame.getOwner();
+    public void execute() {
+    	this.frame = (InsaneInterface) intFrame.getOwner();
         this.da = this.intFrame.getView().getDrawingArea(); 
-        this.controller = (MeshPrepController)this.intFrame.getView().getController();
+        this.controller = (MeshPrepController) this.intFrame.getView().getController();
         bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
         
 		// Verifying if exist edges in the MeshDataStructure that represents a circle.
 		ArrayList<Curve> curveList = new ArrayList<Curve>();
 		LinkedList<Edge> edgeList = intFrame.getModel().getDataStructure().getEdgesList();
-		for (int i=0; i<edgeList.size(); i++)
-		{
+		for (int i = 0; i < edgeList.size(); i++) {
 			Edge edge = edgeList.get(i);
 			Curve curve = edge.getShapeCurve();
 			if (curve != null) { curveList.add(curve); } 
 		}
 		
-		if (!curveList.isEmpty())
-		{
+		if (!curveList.isEmpty()) {
 			String msg = bundle.getString("cmdSetAttributesTo_msg5");
 			frame.getStatusBar().addText(msg);
 			JOptionPane.showMessageDialog(frame, msg,
 	        	    bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
-		}
-		else
-		{
+		} else {
 	        // Show a dialog to choose the analysis model.
 	        GlobalAnalysisModelDialog dlg = new GlobalAnalysisModelDialog(frame);
 	        int retVal = dlg.showDialog();
 	        
-	        if (retVal == 0)
-	        {
+	        if (retVal == 0) {
 	        	// Geting the PlanarSubdivision from the MeshModel.
 	        	meshModel = intFrame.getController().getMeshModel();
 	        	PlanarSubdivision meshPlnSub = meshModel.getDataStructure().getPlanarSubdivision();
@@ -117,29 +111,29 @@ public class SetAttributesToMeshCommand implements Command, Cloneable {
 	        	StringPointValues dofLabels = new StringPointValues();
 	        	String gAnlType = dlg.getAnalysisModel();
 	        	
-	        	if (gAnlType.equals("Beam"))
+	        	if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg1"))) // Viga
 	        	{
 	            	dofLabels.addPointValue("Dy");
 	            	dofLabels.addPointValue("Rz");
 	        	}
-	        	else if (gAnlType.equals("PlaneFrame"))
+	        	else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg2"))) // Pórtico Plano
 	        	{
 	            	dofLabels.addPointValue("Dx");
 	            	dofLabels.addPointValue("Dy");
 	            	dofLabels.addPointValue("Rz");
 	        	}
-	        	else if (gAnlType.equals("PlaneTruss"))
+	        	else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg3"))) // Treliça Plana
 	        	{
 	            	dofLabels.addPointValue("Dx");
 	            	dofLabels.addPointValue("Dy");
 	        	}
-	        	else if (gAnlType.equals("Grid"))
+	        	else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg4"))) // Grelha
 	        	{
 	            	dofLabels.addPointValue("Dy");
 	            	dofLabels.addPointValue("Rx");
 	            	dofLabels.addPointValue("Rz");
 	        	}
-	        	else if (gAnlType.equals("SpaceFrame"))
+	        	else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg5"))) // Pórtico Espacial
 	        	{
 	            	dofLabels.addPointValue("Dx");
 	            	dofLabels.addPointValue("Dy");
@@ -148,7 +142,7 @@ public class SetAttributesToMeshCommand implements Command, Cloneable {
 	            	dofLabels.addPointValue("Ry");
 	            	dofLabels.addPointValue("Rz");
 	        	}
-	        	else if (gAnlType.equals("SpaceTruss"))
+	        	else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg6"))) // Treliça Espacial
 	        	{
 	            	dofLabels.addPointValue("Dx");
 	            	dofLabels.addPointValue("Dy");
@@ -157,35 +151,34 @@ public class SetAttributesToMeshCommand implements Command, Cloneable {
 
 	        	// Transforming each vertex in a Node.
 	    		BooleanPointValues restrVar = new BooleanPointValues();
-	    		for(int i=0; i<6; i++) { restrVar.addPointValue(false); }
+	    		for (int i = 0; i < 6; i++) { restrVar.addPointValue(false); }
 	        	
-	        	for (int i=0; i<meshPlnSub.getVertexList().size(); i++)
-	        	{
+	        	for (int i = 0; i < meshPlnSub.getVertexList().size(); i++) {
 	        		Vertex vertex = meshPlnSub.getVertexList().get(i);
 	        		vertex.setValue("DOF_LABELS", dofLabels);
 	        	}
 
 	        	
 	        	//..................................................................
-	        	// Transforming each Edge in an Element.
-	        	for (int i=0; i<meshPlnSub.getFaceList().size(); i++)
-	        	{
-	        		Face elem = meshPlnSub.getFaceList().get(i);
-	        		elem.setValue("ANALYSISMODEL", meshModel.getGlobalAnalysisModel());
+	        	// Setting the analysis model to each face
+	        	for (int i = 0; i < meshPlnSub.getFaceList().size(); i++) {
+	        		Face face = meshPlnSub.getFaceList().get(i);
+	        		face.setValue("ANALYSISMODEL", meshModel.getGlobalAnalysisModel());
+	        		face.setValue("CROSSSECTION", bundle.getString("dlgCrossSec_msg26")); // Nenhuma
 	        	}
 	        	
 	        	meshModel.setHasAttributes(true);
 
 	        	//..................................................................			
 	        	// Finalizing this command.
-	        	PrepViewState state = (PrepViewState)intFrame.getView().getViewState();
+	        	PrepViewState state = (PrepViewState) intFrame.getView().getViewState();
 	        	state.getVertexVisualizable().setLabelOn(true);
 	        	controller.init();
 	        	controller.getMeshModel().update();
 	        	
-	        	InternalInterfaceMesh.itemSelAllVertex.setText(bundle.getString("uiSelectAllNodes"));
-	        	InternalInterfaceMesh.itemSelAllEdges.setText(bundle.getString("uiSelectAllBarElem"));
-	        	InternalInterfaceMesh.itemSelAllFaces.setText(bundle.getString("uiSelectAllParElem"));
+	        	InternalInterfaceMesh.getItemSelAllVertex().setText(bundle.getString("uiSelectAllNodes"));
+	        	InternalInterfaceMesh.getItemSelAllEdges().setText(bundle.getString("uiSelectAllBarElem"));
+	        	InternalInterfaceMesh.getItemSelAllFaces().setText(bundle.getString("uiSelectAllParElem"));
 	        	intFrame.updateOwner();
 	        	
 	        	
@@ -194,7 +187,7 @@ public class SetAttributesToMeshCommand implements Command, Cloneable {
 	        	JOptionPane.showMessageDialog(null, msg,
 	            		bundle.getString("dlgInfoMsg"), JOptionPane.INFORMATION_MESSAGE);
 	        	
-	        	frame.addToUndo((Command)this.clone());
+	        	frame.addToUndo((Command) this.clone());
 	        }
 		}
     }
@@ -211,9 +204,9 @@ public class SetAttributesToMeshCommand implements Command, Cloneable {
     	controller.init();
     	controller.getMeshModel().update();
     	
-    	InternalInterfaceMesh.itemSelAllVertex.setText(bundle.getString("uiSelectAllVertex"));
-    	InternalInterfaceMesh.itemSelAllEdges.setText(bundle.getString("uiSelectAllEdges"));
-    	InternalInterfaceMesh.itemSelAllFaces.setText(bundle.getString("uiSelectAllFaces"));
+    	InternalInterfaceMesh.getItemSelAllVertex().setText(bundle.getString("uiSelectAllVertex"));
+    	InternalInterfaceMesh.getItemSelAllEdges().setText(bundle.getString("uiSelectAllEdges"));
+    	InternalInterfaceMesh.getItemSelAllFaces().setText(bundle.getString("uiSelectAllFaces"));
 
     	PrepViewState state = (PrepViewState)intFrame.getView().getViewState();
     	state.getVertexVisualizable().setLabelOn(false);

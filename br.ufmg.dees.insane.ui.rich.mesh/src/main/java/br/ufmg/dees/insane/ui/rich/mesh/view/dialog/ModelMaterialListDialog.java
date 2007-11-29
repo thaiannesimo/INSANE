@@ -50,6 +50,8 @@ import br.ufmg.dees.insane.model.prep.mesh.material.MeshMaterial;
 import br.ufmg.dees.insane.model.prep.mesh.material.MeshPolarLinearElasticIsotropic;
 import br.ufmg.dees.insane.model.prep.mesh.material.MeshPolarVonMises;
 import br.ufmg.dees.insane.model.prep.mesh.material.MeshVonMises;
+import br.ufmg.dees.insane.model.prep.mesh.section.MeshLayersSection;
+import br.ufmg.dees.insane.model.prep.mesh.section.MeshSection;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 
 /** This class represents a dialog to set a material in a FEM Model.
@@ -508,28 +510,63 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
     
 //	****************************************************************************
     
-    /** Removes a cross section from a FEM Model*/
-    private void removeMaterial()
-    {
-		if(listPanel.getSelectedValues().length != 0)
-		{
-			//matIndex = listPanel.getSelectedIndex();
+    /** 
+     * Removes a cross section from a FEM Model.
+     */
+    private void removeMaterial() {
+		if (listPanel.getSelectedValues().length != 0) {
 			String matName = meshModel.getMaterialsList().get(matIndex).getLabel();
 			
 			int value;
 			value = JOptionPane.showConfirmDialog(this,
 				bundle.getString("dlgMaterial_msg7") + matName,
 				bundle.getString("dlgAlertMsg1"), JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
-			if (value == JOptionPane.YES_OPTION)
-			{
-				meshModel.getMaterialsList().remove(matIndex);
-				listPanel.setListData(this.updatesMaterialNames());
-				listPanel.repaint();
-				listPanel.setSelectedIndex(0);
+			
+			if (value == JOptionPane.YES_OPTION) {
+				int total = 0;
+				ArrayList<MeshSection> sectionList = meshModel.getSectionsList();
+
+				if (!sectionList.isEmpty()) {
+					for (int i = 0; i < sectionList.size(); i++) {
+
+						MeshSection sec = sectionList.get(i);
+
+						if (sec instanceof MeshLayersSection) {
+							
+							MeshLayersSection mLayerSec = (MeshLayersSection) sec;
+							ArrayList<MeshMaterial> matList = mLayerSec.getLayerMaterial();
+							for (int j = 0; j < matList.size(); j++) {
+								MeshMaterial matSearch = matList.get(j);
+								if (matSearch.getLabel().equalsIgnoreCase(matName)) {
+									total++;
+								}
+							}
+						} else {
+							if (sec.getMaterial().getLabel().equalsIgnoreCase(matName)) {
+								total++;
+							}
+						}
+					}
+					if (total != 0) {
+						String msg = bundle.getString("dlgMaterial_msg14");
+						frame.getStatusBar().addText(msg);
+						JOptionPane.showMessageDialog(this, msg,
+								bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
+					} else {
+						meshModel.getMaterialsList().remove(matIndex);
+						listPanel.setListData(this.updatesMaterialNames());
+						listPanel.repaint();
+						listPanel.setSelectedIndex(0);
+					}
+				} else {
+					meshModel.getMaterialsList().remove(matIndex);
+					listPanel.setListData(this.updatesMaterialNames());
+					listPanel.repaint();
+					listPanel.setSelectedIndex(0);
+				}
 			}
 		}
-		if(listPanel.getSelectedValues().length == 0)
-		{
+		if (listPanel.getSelectedValues().length == 0) {
 	    	tabLines = new Object[11][2];
 	    	TableModel tblModel = new MaterialTableModel(tabLines, columnName);
 	    	tableMat.setModel(tblModel);
