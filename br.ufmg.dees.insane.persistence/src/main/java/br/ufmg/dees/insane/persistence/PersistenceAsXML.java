@@ -129,7 +129,10 @@ import br.ufmg.dees.insane.model.femModel.element.Tetrahedral;
 import br.ufmg.dees.insane.model.femModel.element.ThinPlateElement;
 import br.ufmg.dees.insane.model.femModel.element.Triangular;
 import br.ufmg.dees.insane.model.femModel.element.TriangularThinPlate;
+import br.ufmg.dees.insane.model.femModel.load.ElementAreaLoad;
+import br.ufmg.dees.insane.model.femModel.load.ElementLineLoad;
 import br.ufmg.dees.insane.model.femModel.load.ElementLoad;
+import br.ufmg.dees.insane.model.femModel.load.ElementVolumeLoad;
 import br.ufmg.dees.insane.model.femModel.load.InitialEquivalentNodalLoad;
 import br.ufmg.dees.insane.model.femModel.load.LoadCase;
 import br.ufmg.dees.insane.model.femModel.load.LoadCombination;
@@ -2035,7 +2038,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 							if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("LineLoad"))) {
 								text = xmlElement.getText().trim();
 								elm = model.getElement(xmlElement.getAttributeValue(new QName(null, "elm")).trim());
-								elmLoad = new ElementLoad();
+								elmLoad = new ElementLineLoad();
 								Iterator elmLoadIter = xmlElement.getChildElements();
 								while (elmLoadIter.hasNext()) {
 									OMElement xmlElement2 = (OMElement) elmLoadIter.next();
@@ -2065,6 +2068,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 										elmLoad.add(ptLoad);
 									}
 								}
+								elmLoad.initShape();
 								load.addLineLoad(elm, elmLoad);
 							} // end of Read each "<LineLoad ...>"
 
@@ -2072,7 +2076,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 							if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("AreaLoad"))) {
 								text = xmlElement.getText().trim();
 								elm = model.getElement(xmlElement.getAttributeValue(new QName(null, "elm")).trim());
-								elmLoad = new ElementLoad();
+								elmLoad = new ElementAreaLoad();
 								Iterator elmLoadIter = xmlElement.getChildElements();
 								while (elmLoadIter.hasNext()) {
 									OMElement xmlElement2 = (OMElement) elmLoadIter.next();
@@ -2102,6 +2106,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 										elmLoad.add(ptLoad);
 									}
 								}
+								elmLoad.initShape();
 								load.addAreaLoad(elm, elmLoad);
 							} // end of Read each "<AreaLoad ...>"
 
@@ -2109,7 +2114,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 							if (!(xmlElement == null) && (xmlElement.getLocalName().trim().equals("VolumeLoad"))) {
 								text = xmlElement.getText().trim();
 								elm = model.getElement(xmlElement.getAttributeValue(new QName(null, "elm")).trim());
-								elmLoad = new ElementLoad();
+								elmLoad = new ElementVolumeLoad();
 								Iterator elmLoadIter = xmlElement.getChildElements();
 								while (elmLoadIter.hasNext()) {
 									OMElement xmlElement2 = (OMElement) elmLoadIter.next();
@@ -2139,6 +2144,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 										elmLoad.add(ptLoad);
 									}
 								}
+								elmLoad.initShape();
 								load.addVolumeLoad(elm, elmLoad);
 							} // end of Read each "<AreaLoad ...>"
 

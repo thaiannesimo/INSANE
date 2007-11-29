@@ -33,6 +33,9 @@ import java.util.Set;
 import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.element.FrameElement;
+import br.ufmg.dees.insane.model.femModel.load.LoadCase;
+import br.ufmg.dees.insane.model.femModel.load.LoadCombination;
+import br.ufmg.dees.insane.model.femModel.load.Loading;
 import br.ufmg.dees.insane.model.femModel.load.PointLoad;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
@@ -270,34 +273,34 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 				patch.setValue("Angles", element.getAnalysisModel().getSpaceAngles(null, null));
 			}
 
-			if (element.getElementValues().containsKey(Element.POINT_DUAL_VARIABLE)) {
-				StringPointValues doflabels = (StringPointValues) element.getIncidence().get(0).getNodeValues(Node.DOF_LABELS);
-				ArrayList<PointLoad> loads = (ArrayList<PointLoad>) element.getElementValues().get(Element.POINT_DUAL_VARIABLE);
-				ArrayList<IValue> values = new ArrayList<IValue>();
-				for (int l = 0; l < loads.size(); l++) {
-					PointLoad pointload = loads.get(l);
-					for (int k = 0; k < pointload.getSize(); k++) {
-						IValue value = new IValue.PontualValue(doflabels.getStringPointValue(k), pointload.getCoord(), pointload.getLoad(k));
-						values.add(value);
-					}
-				}
-				patch.setValue(Element.POINT_DUAL_VARIABLE, values);
-			}
-			if (element.getElementValues().containsKey(Element.LINE_DUAL_VARIABLE)) {
-				ParserElementLineValue parserElementLineValue = new ParserElementLineValue(element);
-				ArrayList<IValue> values = parserElementLineValue.computeValues();
-				patch.setValue(Element.LINE_DUAL_VARIABLE, values);
-			}
-			if (element.getElementValues().containsKey(Element.AREA_DUAL_VARIABLE)) {
-				ParserElementAreaValue parserElementLineValue = new ParserElementAreaValue(element);
-				ArrayList<IValue> values = parserElementLineValue.computeValues();
-				patch.setValue(Element.AREA_DUAL_VARIABLE, values);
-			}
-			if (element.getElementValues().containsKey(Element.VOLUME_DUAL_VARIABLE)) {
-				ParserElementVolumeValue parserElementLineValue = new ParserElementVolumeValue(element);
-				ArrayList<IValue> values = parserElementLineValue.computeValues();
-				patch.setValue(Element.VOLUME_DUAL_VARIABLE, values);
-			}
+			//						if (element.getElementValues().containsKey(Element.POINT_DUAL_VARIABLE)) {
+			//							StringPointValues doflabels = (StringPointValues) element.getIncidence().get(0).getNodeValues(Node.DOF_LABELS);
+			//							ArrayList<PointLoad> loads = (ArrayList<PointLoad>) element.getElementValues().get(Element.POINT_DUAL_VARIABLE);
+			//							ArrayList<IValue> values = new ArrayList<IValue>();
+			//							for (int l = 0; l < loads.size(); l++) {
+			//								PointLoad pointload = loads.get(l);
+			//								for (int k = 0; k < pointload.getSize(); k++) {
+			//									IValue value = new IValue.PontualValue(doflabels.getStringPointValue(k), pointload.getCoord(), pointload.getLoad(k));
+			//									values.add(value);
+			//								}
+			//							}
+			//							patch.setValue(Element.POINT_DUAL_VARIABLE, values);
+			//						}
+			//						if (element.getElementValues().containsKey(Element.LINE_DUAL_VARIABLE)) {
+			//							ParserElementLineValue parserElementLineValue = new ParserElementLineValue(element);
+			//							ArrayList<IValue> values = parserElementLineValue.computeValues();
+			//							patch.setValue(Element.LINE_DUAL_VARIABLE, values);
+			//						}
+			//			if (element.getElementValues().containsKey(Element.AREA_DUAL_VARIABLE)) {
+			//				ParserElementAreaValue parserElementLineValue = new ParserElementAreaValue(element);
+			//				ArrayList<IValue> values = parserElementLineValue.computeValues();
+			//				patch.setValue(Element.AREA_DUAL_VARIABLE, values);
+			//			}
+			//			if (element.getElementValues().containsKey(Element.VOLUME_DUAL_VARIABLE)) {
+			//				ParserElementVolumeValue parserElementLineValue = new ParserElementVolumeValue(element);
+			//				ArrayList<IValue> values = parserElementLineValue.computeValues();
+			//				patch.setValue(Element.VOLUME_DUAL_VARIABLE, values);
+			//			}
 
 			ArrayList<String> incidence = new ArrayList<String>();
 			for (int j = 0; j < (element).getIncidence().size(); j++) {
@@ -306,10 +309,125 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 			patch.setValue("Incidence", incidence);
 			patches.add(patch);
 		} //end of filling patches elements
+
+		fillLoadCases(this.fem, patches);
+
 		ArrayList<PointModel> newPoints = setPointModel(points);
 		this.geoPostpModel = new GeoPostpModel(newPoints, patches, boundaries);
 		this.geoPostpModel.setLabel("NodalGeoPostp");
 	} //end of this method
+
+	/**
+	 * The method fill patch all loading data from fem model.
+	 * @param fem The fem model used to get loading information. 
+	 * @param patches The patch to be set.
+	 * @return The patch model List with loading data.
+	 */
+	@SuppressWarnings("unchecked")
+	private ArrayList<Patch> fillLoadCases(FemModel fem, ArrayList<Patch> patches) {
+
+		LoadCombination loadComb = fem.getLoadCombination(fem.getCurrentLoadCombination());
+
+		ArrayList<String> elmPointLodasKey = new ArrayList<String>();
+		ArrayList<String> elmLineLodasKey = new ArrayList<String>();
+		ArrayList<String> elmAreaLodasKey = new ArrayList<String>();
+		ArrayList<String> elmVolumeLodasKey = new ArrayList<String>();
+
+		for (int i = 0; i < loadComb.getNumberOfLoadCases(); i++) {
+			LoadCase loadCase = loadComb.getLoadCasesList().get(i);
+
+			String loadCaseLabel = loadCase.getLabel();
+			Loading loading = this.getFem().getLoading(loadCaseLabel);
+
+			Patch patch = new Patch();
+			//Fill the elements point dual variable
+			for (int j = 0; j < loading.getElmPointLoads().keySet().size(); j++) {
+				Element element = ((Element) loading.getElmPointLoads().keySet().toArray()[j]);
+				patch = getPatch(element.getLabel(), patches);
+
+				if (element.getElementValues().containsKey(Element.POINT_DUAL_VARIABLE)) {
+					StringPointValues doflabels = (StringPointValues) element.getIncidence().get(0).getNodeValues(Node.DOF_LABELS);
+					ArrayList<PointLoad> loads = (ArrayList<PointLoad>) loading.getElmPointLoad(element);
+					ArrayList<IValue> values = new ArrayList<IValue>();
+					for (int l = 0; l < loads.size(); l++) {
+						PointLoad pointload = loads.get(l);
+						for (int k = 0; k < pointload.getSize(); k++) {
+							IValue value = new IValue.PontualValue(doflabels.getStringPointValue(k), pointload.getCoord(), pointload.getLoad(k));
+							values.add(value);
+						}
+					}
+					elmPointLodasKey.add((Element.POINT_DUAL_VARIABLE + "-" + loadCaseLabel));
+					patch.setValue((Element.POINT_DUAL_VARIABLE + "-" + loadCaseLabel), values);
+				}
+			}
+
+			patch.setValue((Element.POINT_DUAL_VARIABLE + "-Keys"), elmPointLodasKey);
+
+			//Fill the elements line dual variable
+			for (int j = 0; j < loading.getElmPointLoads().keySet().size(); j++) {
+				Element element = ((Element) loading.getElmPointLoads().keySet().toArray()[j]);
+				patch = getPatch(element.getLabel(), patches);
+
+				if (element.getElementValues().containsKey(Element.LINE_DUAL_VARIABLE)) {
+					ParserElementLineValue parserElementLineValue = new ParserElementLineValue(element, loading.getElmLineLoad(element));
+					ArrayList<IValue> values = parserElementLineValue.computeValues();
+					elmLineLodasKey.add((Element.LINE_DUAL_VARIABLE + "-" + loadCaseLabel));
+					patch.setValue((Element.LINE_DUAL_VARIABLE + "-" + loadCaseLabel), values);
+				}
+			}
+
+			patch.setValue((Element.LINE_DUAL_VARIABLE + "-Keys"), elmLineLodasKey);
+
+			//Fill the elements area dual variable
+			for (int j = 0; j < loading.getElmPointLoads().keySet().size(); j++) {
+				Element element = ((Element) loading.getElmPointLoads().keySet().toArray()[j]);
+				patch = getPatch(element.getLabel(), patches);
+
+				if (element.getElementValues().containsKey(Element.AREA_DUAL_VARIABLE)) {
+					ParserElementAreaValue parserElementLineValue = new ParserElementAreaValue(element, loading.getElmAreaLoad(element));
+					ArrayList<IValue> values = parserElementLineValue.computeValues();
+					elmAreaLodasKey.add((Element.AREA_DUAL_VARIABLE + "-" + loadCaseLabel));
+					patch.setValue((Element.AREA_DUAL_VARIABLE + "-" + loadCaseLabel), values);
+				}
+			}
+
+			patch.setValue((Element.AREA_DUAL_VARIABLE + "-Keys"), elmAreaLodasKey);
+
+			//Fill the elements volume dual variable
+			for (int j = 0; j < loading.getElmPointLoads().keySet().size(); j++) {
+				Element element = ((Element) loading.getElmPointLoads().keySet().toArray()[j]);
+				patch = getPatch(element.getLabel(), patches);
+
+				if (element.getElementValues().containsKey(Element.VOLUME_DUAL_VARIABLE)) {
+					ParserElementVolumeValue parserElementLineValue = new ParserElementVolumeValue(element, loading.getElmVolumeLoad(element));
+					ArrayList<IValue> values = parserElementLineValue.computeValues();
+					elmVolumeLodasKey.add((Element.VOLUME_DUAL_VARIABLE + "-" + loadCaseLabel));
+					patch.setValue((Element.VOLUME_DUAL_VARIABLE + "-" + loadCaseLabel), values);
+				}
+			}
+			patch.setValue((Element.VOLUME_DUAL_VARIABLE + "-Keys"), elmVolumeLodasKey);
+
+		}
+
+		return null;
+	}
+
+	/**
+	 * The method return a patch with an specified label from a list.
+	 * @param label The label.
+	 * @param patches The list of patch.
+	 * @return The patch.
+	 */
+	private Patch getPatch(String label, ArrayList<Patch> patches) {
+		Patch patch = new Patch();
+		for (int i = 0; i < patches.size(); i++) {
+			patch = patches.get(i);
+			if (label.equals(patch.getLabel())) {
+				return patch;
+			}
+		}
+		return null;
+	}
 
 	/**
 	 * The method creates all point models of a post processor geometric model from a list of nodes obtained from the fem model.

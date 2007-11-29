@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.model.femModel.shape.Shape;
  * @author  Flavio Fonseca, Roque Pitangueira
  * @since  September 2003, modified August 2007
  */
-public class ElementLoad implements java.io.Serializable {
+public abstract class ElementLoad implements java.io.Serializable {
 
 	private static final long serialVersionUID = 1L;
 
@@ -116,8 +116,13 @@ public class ElementLoad implements java.io.Serializable {
 	 * Sets the function that describes the variation of this ElementLoad.
 	 * @param shape the function to set
 	 */
-	public void setShape(Shape shape) {
+	protected void setShape(Shape shape) {
 		this.function = shape;
 	}
+	
+	/**
+	 * Sets the function that describes the variation of this ElementLoad.
+	 */
+	public abstract void initShape();
 
 }

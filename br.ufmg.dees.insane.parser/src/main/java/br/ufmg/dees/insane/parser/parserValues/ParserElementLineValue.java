@@ -29,6 +29,7 @@ package br.ufmg.dees.insane.parser.parserValues;
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.model.femModel.element.Element;
+import br.ufmg.dees.insane.model.femModel.load.ElementLoad;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.util.IVector;
 
@@ -44,9 +45,10 @@ public class ParserElementLineValue extends ParserElementValue {
 	/**
 	 * The Constructor method for this class.
 	 * @param element The element.
+	 * @param elementLoadList The list of element loads.
 	 */
-	public ParserElementLineValue(Element element) {
-		super(element);
+	public ParserElementLineValue(Element element, ArrayList<ElementLoad> elementLoadList) {
+		super(element, elementLoadList);
 		this.setElementValues(Element.LINE_DUAL_VARIABLE);
 	}
 
@@ -65,5 +67,3 @@ public class ParserElementLineValue extends ParserElementValue {
 	}
 
 }
-
-

@@ -120,7 +120,7 @@ public class LineEquivalentNodalValueTest extends TestCase {
 		pl2.setCoord(2.0, 2.0, 0.0);
 		pl2.setLoad(l2);
 
-		load = new ElementLoad();
+		load = new ElementLineLoad();
 		load.setShape(new L2());
 		load.add(pl1);
 		load.add(pl2);

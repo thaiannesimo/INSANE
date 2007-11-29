@@ -41,6 +41,7 @@ import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.ElementLoadDraw;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.element.FrameElement;
+import br.ufmg.dees.insane.model.femModel.load.ElementLoad;
 import br.ufmg.dees.insane.model.femModel.load.PointLoad;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.parser.parserValues.ParserElementAreaValue;
@@ -51,7 +52,7 @@ import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.IValue;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
-public class ElementLoadsComposer implements Composable{
+public class ElementLoadsComposer implements Composable {
 
 	private IView view;
 	private ArrayList<Draw> elementValuesDraw = new ArrayList<Draw>();
@@ -59,27 +60,27 @@ public class ElementLoadsComposer implements Composable{
 	private ElementLoadVisualizable elementLoadVisualizable;
 	public static final String ELEMENT_LOAD_COMPOSER = "ELEMENT_LOAD_COMPOSER";
 
-	public ElementLoadsComposer(){
+	public ElementLoadsComposer() {
 	}
 
-	public ElementLoadsComposer(IView view, Assembler assembler){
+	public ElementLoadsComposer(IView view, Assembler assembler) {
 		this.view = view;
 		this.assembler = assembler;
 		this.elementLoadVisualizable = view.getViewState().getElementLoadVisualizable();
 	}
 
 	@SuppressWarnings("unchecked")
-	public void compose(){
+	public void compose() {
 		elementValuesDraw = new ArrayList<Draw>();
 		ArrayList<Element> elements = this.assembler.getModel().getElementsList();
-		for(int k = 0;k < elements.size();k++){
+		for (int k = 0; k < elements.size(); k++) {
 			Element element = elements.get(k);
 			double[] angles;
-			
-			if(element instanceof FrameElement){
-				IPoint3d point1 = ((Node)element.getIncidence().get(0)).getPoint();
-				IPoint3d point2 = ((Node)element.getIncidence().get(1)).getPoint();
-				IMatrix cn = new IMatrix(3,3);
+
+			if (element instanceof FrameElement) {
+				IPoint3d point1 = ((Node) element.getIncidence().get(0)).getPoint();
+				IPoint3d point2 = ((Node) element.getIncidence().get(1)).getPoint();
+				IMatrix cn = new IMatrix(3, 3);
 				cn.setElement(0, 0, point1.getX());
 				cn.setElement(0, 1, point1.getY());
 				cn.setElement(0, 2, point1.getZ());
@@ -87,54 +88,54 @@ public class ElementLoadsComposer implements Composable{
 				cn.setElement(1, 1, point2.getY());
 				cn.setElement(1, 2, point2.getZ());
 				angles = element.getAnalysisModel().getSpaceAngles(null, cn);
-			}else{
+			} else {
 				angles = element.getAnalysisModel().getSpaceAngles(null, null);
 			}
 
-			if(element.getElementValues().containsKey(Element.POINT_DUAL_VARIABLE)){
-				StringPointValues doflabels = (StringPointValues)element.getIncidence().get(0).getNodeValues(Node.DOF_LABELS);
-				ArrayList<PointLoad> loads = (ArrayList<PointLoad>)element.getElementValues().get(Element.POINT_DUAL_VARIABLE);
+			if (element.getElementValues().containsKey(Element.POINT_DUAL_VARIABLE)) {
+				StringPointValues doflabels = (StringPointValues) element.getIncidence().get(0).getNodeValues(Node.DOF_LABELS);
+				ArrayList<PointLoad> loads = (ArrayList<PointLoad>) element.getElementValues().get(Element.POINT_DUAL_VARIABLE);
 				ArrayList<IValue> valueList = new ArrayList<IValue>();
-				for(int i=0;i<loads.size();i++){
+				for (int i = 0; i < loads.size(); i++) {
 					PointLoad pointload = loads.get(i);
-					for(int j=0;j<pointload.getSize();j++){
-						IValue value = new IValue.PontualValue(doflabels.getStringPointValue(j),pointload.getCoord(),pointload.getLoad(j));
+					for (int j = 0; j < pointload.getSize(); j++) {
+						IValue value = new IValue.PontualValue(doflabels.getStringPointValue(j), pointload.getCoord(), pointload.getLoad(j));
 						valueList.add(value);
 					}
 				}
-				for(int i=0;i<valueList.size();i++){
+				for (int i = 0; i < valueList.size(); i++) {
 					IValue value = valueList.get(i);
-					ElementLoadDraw.PontualLoadDraw draw = new ElementLoadDraw.PontualLoadDraw(value,this.view);
+					ElementLoadDraw.PontualLoadDraw draw = new ElementLoadDraw.PontualLoadDraw(value, this.view);
 					draw.setAngles(angles);
 					elementValuesDraw.add(draw);
 				}
 			}
-			if(element.getElementValues().containsKey(Element.LINE_DUAL_VARIABLE)){
-				ParserElementLineValue parserElementLineValue = new ParserElementLineValue(element);
+			if (element.getElementValues().containsKey(Element.LINE_DUAL_VARIABLE)) {
+				ParserElementLineValue parserElementLineValue = new ParserElementLineValue(element, (ArrayList<ElementLoad>) element.getElementValues().get(Element.LINE_DUAL_VARIABLE));
 				ArrayList<IValue> valueList = parserElementLineValue.computeValues();
-				for(int i=0;i<valueList.size();i++){
+				for (int i = 0; i < valueList.size(); i++) {
 					IValue value = valueList.get(i);
-					ElementLoadDraw draw = new ElementLoadDraw(value,this.view);
+					ElementLoadDraw draw = new ElementLoadDraw(value, this.view);
 					draw.setAngles(angles);
 					elementValuesDraw.add(draw);
 				}
 			}
-			if(element.getElementValues().containsKey(Element.AREA_DUAL_VARIABLE)){
-				ParserElementAreaValue parserElementAreaValue = new ParserElementAreaValue(element);
+			if (element.getElementValues().containsKey(Element.AREA_DUAL_VARIABLE)) {
+				ParserElementAreaValue parserElementAreaValue = new ParserElementAreaValue(element, (ArrayList<ElementLoad>) element.getElementValues().get(Element.AREA_DUAL_VARIABLE));
 				ArrayList<IValue> valueList = parserElementAreaValue.computeValues();
-				for(int i=0;i<valueList.size();i++){
+				for (int i = 0; i < valueList.size(); i++) {
 					IValue value = valueList.get(i);
-					ElementLoadDraw draw = new ElementLoadDraw(value,this.view);
+					ElementLoadDraw draw = new ElementLoadDraw(value, this.view);
 					draw.setAngles(angles);
 					elementValuesDraw.add(draw);
-				} 
+				}
 			}
-			if(element.getElementValues().containsKey(Element.VOLUME_DUAL_VARIABLE)){
-				ParserElementVolumeValue parserElementAreaValue = new ParserElementVolumeValue(element);
+			if (element.getElementValues().containsKey(Element.VOLUME_DUAL_VARIABLE)) {
+				ParserElementVolumeValue parserElementAreaValue = new ParserElementVolumeValue(element, (ArrayList<ElementLoad>) element.getElementValues().get(Element.AREA_DUAL_VARIABLE));
 				ArrayList<IValue> valueList = parserElementAreaValue.computeValues();
-				for(int i=0;i<valueList.size();i++){
+				for (int i = 0; i < valueList.size(); i++) {
 					IValue value = valueList.get(i);
-					ElementLoadDraw draw = new ElementLoadDraw(value,this.view);
+					ElementLoadDraw draw = new ElementLoadDraw(value, this.view);
 					draw.setAngles(angles);
 					elementValuesDraw.add(draw);
 				}
@@ -142,29 +143,29 @@ public class ElementLoadsComposer implements Composable{
 		}
 	}
 
-	public boolean contains(Point2D arg0){
+	public boolean contains(Point2D arg0) {
 		// TODO Auto-generated method stub
 		return false;
 	}
 
-	public void draw(Graphics2D g){
+	public void draw(Graphics2D g) {
 		ListIterator<Draw> evd = elementValuesDraw.listIterator();
-		while(evd.hasNext()) {
+		while (evd.hasNext()) {
 			ElementLoadDraw draw = (ElementLoadDraw) evd.next();
 			draw.draw(g);
 		}
 	}
 
-	public void select(Point p){
+	public void select(Point p) {
 
 	}
 
-	public void selectAll(){
+	public void selectAll() {
 		// TODO Auto-generated method stub
 
 	}
 
-	public String getLabel(){
+	public String getLabel() {
 		return ElementLoadsComposer.ELEMENT_LOAD_COMPOSER;
 	}
 
@@ -188,8 +189,8 @@ public class ElementLoadsComposer implements Composable{
 
 	@Override
 	public void setVisualizable(Visualizable visualizable) {
-		this.elementLoadVisualizable = (ElementLoadVisualizable)visualizable;
-		
+		this.elementLoadVisualizable = (ElementLoadVisualizable) visualizable;
+
 	}
 
 }// end of this class

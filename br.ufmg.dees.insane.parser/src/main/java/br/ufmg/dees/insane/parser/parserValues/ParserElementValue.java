@@ -53,13 +53,16 @@ public abstract class ParserElementValue {
 	private Element element;
 	private Shape geometricShape;
 	private String elementValues;
+	private ArrayList<ElementLoad> elementLoadList;
 
 	/**
 	 * The Constructor method for this class.
 	 * @param element The element
+	 * @param elementLoadList The list of element loads
 	 */
-	public ParserElementValue(Element element) {
+	public ParserElementValue(Element element, ArrayList<ElementLoad> elementLoadList) {
 		this.element = element;
+		this.elementLoadList = elementLoadList;
 	}
 
 	/**
@@ -83,7 +86,9 @@ public abstract class ParserElementValue {
 	 */
 	@SuppressWarnings("unchecked")
 	public ArrayList<IValue> computeValues() {
-		ArrayList<ElementLoad> dualVariables = (ArrayList<ElementLoad>) element.getElementValues().get(elementValues);
+		//ArrayList<ElementLoad> dualVariables = (ArrayList<ElementLoad>) element.getElementValues().get(elementValues);
+		//System.out.println(elementLoadList);
+		ArrayList<ElementLoad> dualVariables = elementLoadList;
 		StringPointValues doflabels = (StringPointValues) element.getIncidence().get(0).getNodeValues(Node.DOF_LABELS);
 		ArrayList<IValue> values = new ArrayList<IValue>();
 		Iterator<ElementLoad> it = dualVariables.iterator();
@@ -234,5 +239,18 @@ public abstract class ParserElementValue {
 		this.elementValues = elementValues;
 	}
 
-}
+	/**The method return the getElementLoadList.
+	 * @return the elementLoadList
+	 */
+	public ArrayList<ElementLoad> getElementLoadList() {
+		return elementLoadList;
+	}
 
+	/**The method sets the ArrayList.
+	 * @param elementLoadList the elementLoadList to set
+	 */
+	public void setElementLoadList(ArrayList<ElementLoad> elementLoadList) {
+		this.elementLoadList = elementLoadList;
+	}
+
+}

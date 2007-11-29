@@ -34,27 +34,16 @@ import java.util.Set;
 
 import br.ufmg.dees.insane.model.femModel.Model;
 import br.ufmg.dees.insane.model.femModel.element.Element;
+import br.ufmg.dees.insane.model.femModel.load.ElementAreaLoad;
+import br.ufmg.dees.insane.model.femModel.load.ElementLineLoad;
 import br.ufmg.dees.insane.model.femModel.load.ElementLoad;
+import br.ufmg.dees.insane.model.femModel.load.ElementVolumeLoad;
 import br.ufmg.dees.insane.model.femModel.load.InitialEquivalentNodalLoad;
 import br.ufmg.dees.insane.model.femModel.load.LoadCase;
 import br.ufmg.dees.insane.model.femModel.load.LoadCombination;
 import br.ufmg.dees.insane.model.femModel.load.PointLoad;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
-import br.ufmg.dees.insane.model.femModel.shape.H20;
-import br.ufmg.dees.insane.model.femModel.shape.H8;
-import br.ufmg.dees.insane.model.femModel.shape.L2;
-import br.ufmg.dees.insane.model.femModel.shape.L3;
-import br.ufmg.dees.insane.model.femModel.shape.L4;
-import br.ufmg.dees.insane.model.femModel.shape.Q4;
-import br.ufmg.dees.insane.model.femModel.shape.Q8;
-import br.ufmg.dees.insane.model.femModel.shape.Q9;
-import br.ufmg.dees.insane.model.femModel.shape.Shape;
-import br.ufmg.dees.insane.model.femModel.shape.T10;
-import br.ufmg.dees.insane.model.femModel.shape.T3;
-import br.ufmg.dees.insane.model.femModel.shape.T6;
-import br.ufmg.dees.insane.model.femModel.shape.Tetra10;
-import br.ufmg.dees.insane.model.femModel.shape.Tetra4;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
@@ -1005,8 +994,7 @@ public class FemAssembler implements Assembler, Serializable {
 				ListIterator<ElementLoad> elIter = elList.listIterator();
 				ArrayList<ElementLoad> elLineList = new ArrayList<ElementLoad>(); 
 				while (elIter.hasNext()) {
-					ElementLoad el = new ElementLoad(elIter.next());
-					el.setShape(this.getLineLoadFunction(el.getNumberOfLoads()));
+					ElementLineLoad el = new ElementLineLoad(elIter.next());
 					el.scale(lcase.getValue(time));
 					elLineList.add(el);
 				}
@@ -1023,8 +1011,7 @@ public class FemAssembler implements Assembler, Serializable {
 				ListIterator<ElementLoad> elIter = elList.listIterator();
 				ArrayList<ElementLoad> elAreaList = new ArrayList<ElementLoad>(); 
 				while (elIter.hasNext()) {
-					ElementLoad el = new ElementLoad(elIter.next());
-					el.setShape(this.getAreaLoadFunction(el.getNumberOfLoads()));
+					ElementAreaLoad el = new ElementAreaLoad(elIter.next());
 					el.scale(lcase.getValue(time));
 					elAreaList.add(el);
 				}
@@ -1041,8 +1028,7 @@ public class FemAssembler implements Assembler, Serializable {
 				ListIterator<ElementLoad> elIter = elList.listIterator();
 				ArrayList<ElementLoad> elVolumeList = new ArrayList<ElementLoad>(); 
 				while (elIter.hasNext()) {
-					ElementLoad el = new ElementLoad(elIter.next());
-					el.setShape(this.getVolumeLoadFunction(el.getNumberOfLoads()));
+					ElementVolumeLoad el = new ElementVolumeLoad(elIter.next());
 					el.scale(lcase.getValue(time));
 					elVolumeList.add(el);
 				}
@@ -1123,8 +1109,8 @@ public class FemAssembler implements Assembler, Serializable {
 			ListIterator<ElementLoad> elIter = elList.listIterator();
 			ArrayList<ElementLoad> elLineList = new ArrayList<ElementLoad>(); 
 			while (elIter.hasNext()) {
-				ElementLoad el = new ElementLoad(elIter.next());
-				el.setShape(this.getLineLoadFunction(el.getNumberOfLoads()));
+				ElementLineLoad el = new ElementLineLoad(elIter.next());
+				//el.setShape(this.getLineLoadFunction(el.getNumberOfLoads()));
 				el.scale(lcase.getValue(time));
 				elLineList.add(el);
 			}
@@ -1141,8 +1127,8 @@ public class FemAssembler implements Assembler, Serializable {
 			ListIterator<ElementLoad> elIter = elList.listIterator();
 			ArrayList<ElementLoad> elAreaList = new ArrayList<ElementLoad>(); 
 			while (elIter.hasNext()) {
-				ElementLoad el = new ElementLoad(elIter.next());
-				el.setShape(this.getAreaLoadFunction(el.getNumberOfLoads()));
+				ElementAreaLoad el = new ElementAreaLoad(elIter.next());
+				//el.setShape(this.getAreaLoadFunction(el.getNumberOfLoads()));
 				el.scale(lcase.getValue(time));
 				elAreaList.add(el);
 			}
@@ -1159,8 +1145,8 @@ public class FemAssembler implements Assembler, Serializable {
 			ListIterator<ElementLoad> elIter = elList.listIterator();
 			ArrayList<ElementLoad> elVolumeList = new ArrayList<ElementLoad>(); 
 			while (elIter.hasNext()) {
-				ElementLoad el = new ElementLoad(elIter.next());
-				el.setShape(this.getVolumeLoadFunction(el.getNumberOfLoads()));
+				ElementVolumeLoad el = new ElementVolumeLoad(elIter.next());
+				//el.setShape(this.getVolumeLoadFunction(el.getNumberOfLoads()));
 				el.scale(lcase.getValue(time));
 				elVolumeList.add(el);
 			}
@@ -2672,72 +2658,6 @@ public class FemAssembler implements Assembler, Serializable {
 		}
 		
 		return (k);
-
-	}
-	
-	/**
-	 * Return the shape for line loads. 
-	 * @param numberOfLoads the number of loads
-	 * @return the shape for line loads.
-	 */
-	private Shape getLineLoadFunction(int numberOfLoads) {
-		switch (numberOfLoads) {
-		case 2:
-			return new L2();
-		case 3:
-			return new L3();
-		case 4:
-			return new L4();
-		default:
-			break;
-		}
-		return null;
-	}
-	
-	/**
-	 * Returns the shape for area load.
-	 * @param numberOfLoads the number of loads
-	 * @return the shape for area load
-	 */
-	private  Shape getAreaLoadFunction(int numberOfLoads) {
-		switch (numberOfLoads) {
-		case 3:
-			return new T3();
-		case 4:
-			return new Q4();
-		case 6:
-			return new T6();
-		case 8:
-			return new Q8();
-		case 9:
-			return new Q9();
-		case 10:
-			return new T10();
-		default:
-			break;
-		}
-		return null;
-	}
-	
-	/**
-	 * Returns the shape for volume load.
-	 * @param numberOfLoads the number of loads
-	 * @return the shape for volume load
-	 */
-	private Shape getVolumeLoadFunction(int numberOfLoads) {
-		switch (numberOfLoads) {
-		case 4:
-			return new Tetra4();
-		case 8:
-			return new H8();
-		case 10:
-			return new Tetra10();
-		case 20:
-			return new H20();
-		default:
-			break;
-		}
-		return null;
 
 	}
 	

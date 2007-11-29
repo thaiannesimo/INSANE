@@ -29,6 +29,7 @@ package br.ufmg.dees.insane.parser.parserValues;
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.model.femModel.element.Element;
+import br.ufmg.dees.insane.model.femModel.load.ElementLoad;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.util.IVector;
 
@@ -43,13 +44,14 @@ public class ParserElementVolumeValue extends ParserElementValue {
 
 	/**
 	 * The Constructor method for this class.
-	 * @param element The element
+	 * @param element The element.
+	 * @param elementLoadList The list of element loads.
 	 */
-	public ParserElementVolumeValue(Element element) {
-		super(element);
+	public ParserElementVolumeValue(Element element, ArrayList<ElementLoad> elementLoadList) {
+		super(element, elementLoadList);
 		this.setElementValues(Element.VOLUME_DUAL_VARIABLE);
 	}
-
+	
 	/** {@inheritDoc} */
 	@Override
 	public ArrayList<Double> getValues(Shape shape, IVector values) {

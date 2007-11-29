@@ -29,6 +29,8 @@ package br.ufmg.dees.insane.parser.parserValues;
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.model.femModel.element.Element;
+import br.ufmg.dees.insane.model.femModel.load.ElementLoad;
+import br.ufmg.dees.insane.model.femModel.shape.NCSTriangular;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.util.IVector;
 
@@ -44,9 +46,10 @@ public class ParserElementAreaValue extends ParserElementValue {
 	/**
 	 * The Constructor method for this class.
 	 * @param element The element.
+	 * @param elementLoadList The list of element loads.
 	 */
-	public ParserElementAreaValue(Element element) {
-		super(element);
+	public ParserElementAreaValue(Element element, ArrayList<ElementLoad> elementLoadList) {
+		super(element, elementLoadList);
 		this.setElementValues(Element.AREA_DUAL_VARIABLE);
 	}
 
@@ -54,20 +57,38 @@ public class ParserElementAreaValue extends ParserElementValue {
 	@Override
 	public ArrayList<Double> getValues(Shape shape, IVector values) {
 		ArrayList<Double> result = new ArrayList<Double>();
-		double delta1 = 0.2;
-		double delta2 = 0.2;
-		double qsi = -1.0;
-		double eta = -1.0;
-		for (int i = 0; i < 11; i++) {
-			for (int j = 0; j < 11; j++) {
-				double[] nC = { qsi, eta };
-				result.add(computeValue(shape, values, nC));
-				eta += delta2;
+
+		
+
+		if (shape instanceof NCSTriangular) {
+			double delta1 = 0.1;
+			double delta2 = 0.1;
+			double qsi = 1.0;
+			double eta = 0.0;
+			for (int i = 0; i < 11; i++) {
+				for (int j = 0; j < 11; j++) {
+					double[] nC = { qsi, eta };
+					result.add(computeValue(shape, values, nC));
+					eta += delta2;
+				}
+				qsi -= delta1;
+				eta = -1.0;
 			}
-			qsi += delta1;
-			eta = -1.0;
+		} else {
+			double delta1 = 0.2;
+			double delta2 = 0.2;
+			double qsi = -1.0;
+			double eta = -1.0;
+			for (int i = 0; i < 11; i++) {
+				for (int j = 0; j < 11; j++) {
+					double[] nC = { qsi, eta };
+					result.add(computeValue(shape, values, nC));
+					eta += delta2;
+				}
+				qsi += delta1;
+				eta = -1.0;
+			}
 		}
 		return result;
 	}
-	
 }
