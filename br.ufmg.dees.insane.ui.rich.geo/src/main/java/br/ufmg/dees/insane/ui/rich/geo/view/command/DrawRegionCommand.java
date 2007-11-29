@@ -87,36 +87,28 @@ public class DrawRegionCommand implements Command, Cloneable {
     {
     	
     	bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
-    	this.frame = (InsaneInterface)intFrame.getOwner();
-        this.controller = (GeoPrepController)this.intFrame.getView().getController();
+    	this.frame = (InsaneInterface) intFrame.getOwner();
+        this.controller = (GeoPrepController) this.intFrame.getView().getController();
         this.selected = new ArrayList<Object>();
-        this.selected = controller.getSelection();
-        
+        this.selected = controller.getSelection(); 
         this.da = this.intFrame.getView().getDrawingArea();
         this.dataStructure = (this.intFrame.getModel()).getDataStructure();
-        
         this.vertexList = new LinkedList<Vertex>();
         this.edgeSortedList = new ArrayList<Edge>();
         this.heList = new LinkedList<HalfEdge>();
         
-    	if (!selected.isEmpty() && (selected.size()>=3))
-    	{	
+    	if (!selected.isEmpty() && (selected.size() >= 3)) {	
     		this.putEdgesInOrder();
 
-    		if ( (edgeSortedList.size() >= 3) && (closedPolygon == true))
-    		{
+    		if ((edgeSortedList.size() >= 3) && (closedPolygon == true)) {
     			this.makeTheFace();
-    		}
-    		else
-    		{
+    		} else {
             	String msg = bundle.getString("cmdFace_msg3");
             	this.printMessage(msg);
                 controller.unSelectAll();
                 da.repaint();
     		}	
-    	}
-    	else
-    	{
+    	} else {
         	String msg = bundle.getString("cmdFace_msg5");
         	this.printMessage(msg);
         	controller.unSelectAll();
@@ -219,25 +211,20 @@ public class DrawRegionCommand implements Command, Cloneable {
 //  ****************************************************************************
 	
 	/** Makes the face. */
-	private void makeTheFace()
-	{
+	private void makeTheFace() {
 		this.heList = this.getHalfEdgeList();
 		OpEulerMF opMF = new OpEulerMF(dataStructure);
 		face = opMF.makeFace(heList);
 
-		if (opMF.isNewFace())
-		{
+		if (opMF.isNewFace()) {
 			this.printFaceHalfEdge(heList);
 			updateModel();
 			controller.unSelectAll();
+			da.repaint();
 			selected.clear();
-			frame.addToUndo((Command)this.clone());
-
-			CancelCommand cancel = new CancelCommand(intFrame);
-			cancel.execute();
-		}
-		else
-		{
+			frame.getStatusBar().addText(bundle.getString("cmdFace_msg6"));
+			frame.addToUndo((Command) this.clone());
+		} else {
 			String msg = bundle.getString("dlgExistFace");
 			this.printMessage(msg);
 			controller.unSelectAll();
