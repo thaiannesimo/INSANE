@@ -420,5 +420,18 @@ public interface Model {
 	 * @param arg0 The observer to add.
 	 */
 	public abstract void addObserver(Observer arg0);
+	
+	/** 
+	 * Returns the current Load Combination.
+	 * @return The current LOad Combination label.
+	 */
+	public abstract String getCurrentLoadCombination();
+	
+	/**
+	 * Sets the current Load Combination.
+	 * @param lc  The current Load Combination to be set.
+	 */
+	public abstract void setCurrentLoadCombination(String lc);
+	
 
 }

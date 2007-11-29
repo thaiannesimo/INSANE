@@ -177,6 +177,7 @@ public class SteadyState extends Observable implements Solution, Observer, Seria
 	/** {@inheritDoc} */
 	@Override
 	public void setLoadCombination(LoadCombination lc) {
+		this.getAssembler().getModel().setCurrentLoadCombination(lc.getLabel());
 		this.loadCombination = lc;
 	}
 

@@ -77,6 +77,9 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 
 	/** This FemModel's Shapes list. */
 	private final ArrayList<Shape> shapes = new ArrayList<Shape>();
+	
+	/** This FemModel's current loadCombination. */
+	private String currentLoadCombination;
 
 	/** This FemModel's loadCombination list. */
 	private final ArrayList<LoadCombination> loadCombinations = new ArrayList<LoadCombination>();
@@ -759,6 +762,20 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 	/** {@inheritDoc} */
 	@Override
 	public void clean() {
+	}
+
+	/**
+	 * @return the currentLoadCombination
+	 */
+	public String getCurrentLoadCombination() {
+		return currentLoadCombination;
+	}
+
+	/**
+	 * @param currentLoadCombination the currentLoadCombination to set
+	 */
+	public void setCurrentLoadCombination(String currentLoadCombination) {
+		this.currentLoadCombination = currentLoadCombination;
 	}
 
 }
