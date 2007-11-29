@@ -97,7 +97,8 @@ public class FrameGeometricallyNonLinear extends Frame {
 		FrameElement e1 = (FrameElement) e;
 		FrameElmAnalysis anl = (FrameElmAnalysis) e1.getAnalysisModel();
 		
-		IMatrix cn = e.getUpdatedCartesianNodalCoordsMatrix();
+		//IMatrix cn = e.getUpdatedCartesianNodalCoordsMatrix();
+		IMatrix cn = e.getCartesianNodalCoordsMatrix();
 
 		//Nodal angles
 		double ang1 = ((Node) e1.getIncidence().get(0)).getAngle();

@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.util.IVector;
  */
 public class PlaneTrussTest extends TestCase {
     
-    //private PlaneTruss ptruss;
+    private PlaneTruss ptruss;
     private double[] properties; 
     private IMatrix cN;
     private IVector u;
@@ -44,7 +44,7 @@ public class PlaneTrussTest extends TestCase {
     /** {@inheritDoc} */
     @Override
 	protected void setUp() throws Exception {
-        //ptruss = new PlaneTruss();
+        ptruss = new PlaneTruss();
         
         properties = new double[15];
         properties[0] = 5.0; // this.getLength();
@@ -73,7 +73,7 @@ public class PlaneTrussTest extends TestCase {
 	    u = new IVector(4);
 	    u.setElement(0, 0.0);
 	    u.setElement(1, 0.0);
-	    u.setElement(2, 0.5);
+	    u.setElement(2, 0.25);
 	    u.setElement(3, 0.0);
 	    
     }
@@ -83,11 +83,38 @@ public class PlaneTrussTest extends TestCase {
      */
     public void testGetLocalInternalForceVector() {
         IVector f = new IVector(4);
-        f.setElement(0, -2.1);
+        f.setElement(0, -1.025);
         f.setElement(1, 0.0);
-        f.setElement(2, 2.1);
+        f.setElement(2, 1.025);
         f.setElement(3, 0.0);
-        //assertEquals(f, ptruss.getLocalInternalForceVector(properties, u));
+        assertEquals(f, ptruss.getLocalInternalForceVector(properties, u));
+    }
+    
+    /**
+     * Class under test for IMatrix getLocalGeoNonLinearStiffnessMatrix(double[] properties, IVector u).
+     */
+    public void testGetLocalGeoNonLinearStiffnessMatrix() {
+        IMatrix k = new IMatrix(4, 4);
+        k.setElement(0, 0, 4.51);
+        k.setElement(0, 1, 1.33e-2);
+        k.setElement(0, 2, -4.51);
+        k.setElement(0, 3, -1.33e-2);
+        
+        k.setElement(1, 0, 1.33e-2);
+        k.setElement(1, 1, 3.07e-1);
+        k.setElement(1, 2, -1.33e-2);
+        k.setElement(1, 3, -3.07e-1);
+        
+        k.setElement(2, 0, -4.51);
+        k.setElement(2, 1, -1.33e-2);
+        k.setElement(2, 2, 4.51);
+        k.setElement(2, 3, 1.33e-2);
+        
+        k.setElement(3, 0, -1.33e-2);
+        k.setElement(3, 1, -3.07e-1);
+        k.setElement(3, 2, 1.33e-2);
+        k.setElement(3, 3, 3.07e-1);
+        assertEquals(k, ptruss.getLocalInternalForceVector(properties, u));
     }
     
 }

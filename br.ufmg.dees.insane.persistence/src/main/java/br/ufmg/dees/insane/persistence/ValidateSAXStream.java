@@ -1,27 +1,27 @@
 /*
- *  INSANE - Interactive Structural Analysis Environment
+ * INSANE - Interactive Structural Analysis Environment
  *
- *  Copyright (C) 2003-2006
- *  Universidade Federal de Minas Gerais
- *  Escola de Engenharia
- *  Departamento de Engenharia de Estruturas
- *
- *  Author's email :    insane@dees.ufmg.br
- *  Author's website :  http://www.dees.ufmg.br/insane
- *
- *  This program is free software; you can redistribute it and/or
- *  modify it under the terms of the GNU General Public License
- *  as published by the Free Software Foundation; either version 2
- *  of the License, or any later version.
- *
- *  This program is distributed in the hope that it will be useful,
- *  but WITHOUT ANY WARRANTY; without even the implied warranty of
- *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- *  GNU General Public License for more details.
- *
- *  You should have received a copy of the GNU General Public License
- *  along with this program; if not, write to the Free Software
- *  Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 package br.ufmg.dees.insane.persistence;
 
@@ -40,104 +40,134 @@ import org.xml.sax.SAXException;
 import org.xml.sax.XMLReader;
 
 /**
- *  This class Validates a XML file against The insane.xsd XML Schema
- *
- *@author     Luciana, adapted from http://java.sun.com/developer/EJTechTips/2005/tt1025.html
- *@created    May 26, 2007
+ * This class Validates a XML file against The insane.xsd XML Schema.
+ * @author     Luciana Camara, adapted from http://java.sun.com/developer/EJTechTips/2005/tt1025.html
+ * @created    May 26, 2007
  */
 public class ValidateSAXStream {
-	
-	 private Schema compiledSchema;
-	    
-	    /** Pass the schema against which the SAX Stream needs
-	     * to be validated.
-	     */
-	    public ValidateSAXStream(String schema) throws SAXException{
-	    	SchemaFactory sf = SchemaFactory.newInstance(XMLConstants.W3C_XML_SCHEMA_NS_URI);
-	        this.compiledSchema = sf.newSchema(new File(schema));
-	    }
-	    
-	    /**
-	     * @param args the command line arguments
-	     */
-	    public static String validateXml(String filename) {
-	        
-	        try{
-	        	String s = "insane.xsd";
-	            ValidateSAXStream vss = new ValidateSAXStream(s);
-	            vss.validateSAXStream(vss.getSAXReader(), filename);     
-	            return "The Validation of "+filename+" is ok!";
-	        }catch(Exception ex){
-	        	return "Not validated! \n"+ex.getLocalizedMessage();
-	        }
-	    }
 
-	    /** Validate SAXStream against the given schema. This function makes use 
-	     *  of <code>ValidatorHandler</code> to validate SAX events.
-	     *
-	     *  @param XMLReader SAXDriver
-	     *  @param String path to schema
-	     *  @param String xml path to XML file
-	     */
-	    public void validateSAXStream(XMLReader reader, String xml) throws SAXException, IOException{
-	        ValidatorHandler vh = getValidatorHandler();
-	        //key is to set "ValidatorHandler" as ContentHandler for the 
-	        //SAXDriver so that SAX event can be validated by this "ValidatorHandler"
-	        reader.setContentHandler(vh); 
-	        reader.parse(xml);
-	    }
-	    
-	    /** Return new ValidatorHandler instance.
-	     *
-	     * @return ValidatorHandler New ValidatorHandler instance.
-	     */
-	    public ValidatorHandler getValidatorHandler()throws SAXException, IOException{
-	        //Schema acts as a factory to create Validator or ValidatorHandler
-	        //create ValidatorHandler which is capable of validating SAX events
-	        ValidatorHandler vh = compiledSchema.newValidatorHandler();
-	        //set Error Handler for reporting errors
-	        vh.setErrorHandler(new MyErrorHandler());
-	        //pass the output of ValidatorHandler to registered ContentHandler
-	        //vh.setContentHandler(new ContentHandlerImpl());        
-	        return vh;
-	    }
+	private final Schema compiledSchema;
 
-	    /** Return new Validator instance. 
-	     *
-	     *  @return Validator new Validator instance.
-	     */
-	    public Validator getValidator(){
-	        Validator validator = compiledSchema.newValidator();
-	        validator.setErrorHandler(new MyErrorHandler());
-	        return validator;
-	    }
-	    
-	    protected XMLReader getSAXReader() throws ParserConfigurationException, SAXException{
-	        //create SAXReader                        
-	        SAXParserFactory spf = SAXParserFactory.newInstance();
-	        spf.setNamespaceAware(true);
-	        return spf.newSAXParser().getXMLReader();
-	    }
-	    
-	    public class MyErrorHandler implements org.xml.sax.ErrorHandler{
-	        
-	        /** Creates a new instance of MyErrorHandler */
-	        public MyErrorHandler() {
-	        }	        
+	/** 
+	 * Passes the schema against which the SAX Stream needs
+	 * to be validated.
+	 * @param schema the schema
+	 * @throws SAXException A SAXException can be thrown
+	 */
+	public ValidateSAXStream(String schema) throws SAXException {
+		SchemaFactory sf = SchemaFactory.newInstance(XMLConstants.W3C_XML_SCHEMA_NS_URI);
+		this.compiledSchema = sf.newSchema(new File(schema));
+	}
 
-	        public void error(org.xml.sax.SAXParseException sAXParseException) throws org.xml.sax.SAXException {
-	            throw new org.xml.sax.SAXException("ERROR: " + sAXParseException.toString());
-	        }
+	/**
+	 * @param filename the command line arguments
+	 * @return a message
+	 */
+	public static String validateXml(String filename) {
+		try {
+			String s = "insane.xsd";
+			ValidateSAXStream vss = new ValidateSAXStream(s);
+			vss.validateSAXStream(vss.getSAXReader(), filename);
+			return "The Validation of " + filename + " is ok!";
+		} catch (Exception ex) {
+			return "Not validated! \n" + ex.getLocalizedMessage();
+		}
+	}
 
-	        public void fatalError(org.xml.sax.SAXParseException sAXParseException) throws org.xml.sax.SAXException {
-	        	 throw new org.xml.sax.SAXException("FATAL ERROR: " + sAXParseException.toString());
-	        }
+	/** 
+	 * Validates SAXStream against the given schema. This function makes use 
+	 * of <code>ValidatorHandler</code> to validate SAX events.
+	 * @param reader SAXDriver
+	 * @param xml path to XML file
+	 * @throws SAXException SAXException
+	 * @throws IOException IOException
+	 */
+	public void validateSAXStream(XMLReader reader, String xml) throws SAXException, IOException {
+		ValidatorHandler vh = getValidatorHandler();
+		//key is to set "ValidatorHandler" as ContentHandler for the 
+		//SAXDriver so that SAX event can be validated by this "ValidatorHandler"
+		reader.setContentHandler(vh); 
+		reader.parse(xml);
+	}
 
-	        public void warning(org.xml.sax.SAXParseException sAXParseException) throws org.xml.sax.SAXException {
-	        	 throw new org.xml.sax.SAXException("WARNING: " + sAXParseException.toString());
-	        }
-	        
-	    }
+	/** 
+	 * Returns new ValidatorHandler instance.
+	 * @return ValidatorHandler New ValidatorHandler instance.
+	 * @throws SAXException SAXException
+	 * @throws IOException IOException
+	 */
+	public ValidatorHandler getValidatorHandler() throws SAXException, IOException {
+		// Schema acts as a factory to create Validator or ValidatorHandler
+		// create ValidatorHandler which is capable of validating SAX events
+		ValidatorHandler vh = compiledSchema.newValidatorHandler();
+		// set Error Handler for reporting errors
+		vh.setErrorHandler(new MyErrorHandler());
+		// pass the output of ValidatorHandler to registered ContentHandler
+		// vh.setContentHandler(new ContentHandlerImpl());
+		return vh;
+	}
+
+	/** 
+	 * Returns new Validator instance. 
+	 * @return Validator new Validator instance.
+	 */
+	public Validator getValidator() {
+		Validator validator = compiledSchema.newValidator();
+		validator.setErrorHandler(new MyErrorHandler());
+		return validator;
+	}
+
+	/**
+	 * Returns SAX reader.
+	 * @return SAX reader
+	 * @throws ParserConfigurationException ParserConfigurationException 
+	 * @throws SAXException SAXException
+	 */
+	protected XMLReader getSAXReader() throws ParserConfigurationException, SAXException {
+		// create SAXReader
+		SAXParserFactory spf = SAXParserFactory.newInstance();
+		spf.setNamespaceAware(true);
+		return spf.newSAXParser().getXMLReader();
+	}
+
+	/**
+	 * MyErrorHandler.
+	 * @author Luciana Camara
+	 *
+	 */
+	public class MyErrorHandler implements org.xml.sax.ErrorHandler {
+
+		/** 
+		 * Creates a new instance of MyErrorHandler.
+		 */
+		public MyErrorHandler() {
+		}
+
+		/**
+		 * @param sAXParseException sAXParseException
+		 * @throws org.xml.sax.SAXException org.xml.sax.SAXException
+		 */
+		public void error(org.xml.sax.SAXParseException sAXParseException) throws org.xml.sax.SAXException {
+			throw new org.xml.sax.SAXException("ERROR: " + sAXParseException.toString());
+		}
+
+		/**
+		 * @param sAXParseException sAXParseException
+		 * @throws org.xml.sax.SAXException org.xml.sax.SAXException
+		 */
+		public void fatalError(org.xml.sax.SAXParseException sAXParseException) throws org.xml.sax.SAXException {
+			throw new org.xml.sax.SAXException("FATAL ERROR: " + sAXParseException.toString());
+		}
+
+		/**
+		 * @param sAXParseException sAXParseException
+		 * @throws org.xml.sax.SAXException org.xml.sax.SAXException
+		 */
+		public void warning(org.xml.sax.SAXParseException sAXParseException) throws org.xml.sax.SAXException {
+			throw new org.xml.sax.SAXException("WARNING: " + sAXParseException.toString());
+		}
+
+	}
 
 
 }

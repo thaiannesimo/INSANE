@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -25,30 +25,34 @@
  */
 package br.ufmg.dees.insane.persistence;
 
- /** A class that generates a .isn file from a xml file not yet solved
-  * 
-  * This class was created to be possible draw the model at the InsaneWebService 
-  *  
-  * @author Camara,Luciana
-  * @since 01/07/2007
-  */
+/** 
+ * A class that generates a .isn file from a xml file not yet solved.
+ * This class was created to be possible draw the model at the InsaneWebService 
+ * @author Luciana Camara
+ * @since 01/07/2007
+ */
 public class GenerateIsnNotSolved {
-	
-	public static void generateISN(String xmlFileName,String isnFileName) throws Exception{
-		try{
-		PersistenceAsXML p = new PersistenceAsXML();
-		PersistenceAsInsane o = new PersistenceAsInsane();
-		p.fillInsaneFromFile(xmlFileName+".xml");		
-		p.getSolution().setLabel(xmlFileName);		
-		o.setModel(p.getModel());
-		o.setSolution(p.getSolution());
-		PersistenceAsInsane.fileName = isnFileName;
-		o.fillFileFromModel();
-		}
-		catch (Exception e) {			
-			throw new Exception("ERROR at persistence.generateISN "+e.getLocalizedMessage());
+
+	/**
+	 * Generates isn file.
+	 * @param xmlFileName xml filename
+	 * @param isnFileName  isn filename
+	 * @throws Exception  An Exception can be thrown
+	 */
+	public static void generateISN(String xmlFileName, String isnFileName) throws Exception {
+		try {
+			PersistenceAsXML p = new PersistenceAsXML();
+			PersistenceAsInsane o = new PersistenceAsInsane();
+			p.fillInsaneFromFile(xmlFileName + ".xml");		
+			p.getSolution().setLabel(xmlFileName);		
+			o.setModel(p.getModel());
+			o.setSolution(p.getSolution());
+			PersistenceAsInsane.setFileName(isnFileName);
+			o.fillFileFromModel();
+		} catch (Exception e) {			
+			throw new Exception("ERROR at persistence.generateISN " + e.getLocalizedMessage());
 		}
 
-	}// end of generateISN
+	}
 
 }

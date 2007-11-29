@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -24,7 +24,7 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 package br.ufmg.dees.insane.persistence;
- 
+
 /**
  * An interface containing the Model and the main class of the PersistFromXMLOLD application.
  * @author roque, CENOURA!!!
@@ -34,15 +34,18 @@ package br.ufmg.dees.insane.persistence;
  * by Luciana - 26/05/07
  */
 public interface Persistence {
-    
-    /** Builds the Solution and Model from the data in a file.
-	*@param File The name of the input file.
-     * @throws Exception 
-	*/
+
+	/** 
+	 * Builds the Solution and Model from the data in a file.
+	 * @param file The name of the input file.
+	 * @throws Exception An Exception canbe thrown
+	 */
 	public abstract void fillInsaneFromFile(String file) throws Exception;
-   
-	/** Builds the File from the Model.
-	 * @throws Exception */
+
+	/** 
+	 * Builds the File from the Model.
+	 * @throws Exception An Exception canbe thrown
+	 */
 	public abstract void fillFileFromModel() throws Exception;
-	
+
 }

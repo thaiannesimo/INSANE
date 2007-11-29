@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -28,76 +28,106 @@ package br.ufmg.dees.insane.persistence;
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.assembler.FemAssembler;
 
-/** A class that solves an INSANE XML using the PersistenceAsXML_XSD_Axiom
- * without user prompt and without outputing the solving time
- * 
+/** 
+ * A class that solves an INSANE XML using the PersistenceAsXML_XSD_Axiom
+ * without user prompt and without outputing the solving time.
  * In the future, will overflow Solver_XSD.java * 
- *  
- * @author Camara,Luciana
+ * @author Luciana Camara
  * @since 15/05/2007
  */
 public class Solver_XSD_WS {
-	static long startTime = System.currentTimeMillis();
-	static long endTime = System.currentTimeMillis();
 
-	/** Solves an Insane Xml input file 
-	 * 
+	private static long startTime = System.currentTimeMillis();
+	private static long endTime = System.currentTimeMillis();
+
+	/**
+	 * Solves an Insane Xml input file.
 	 * @param fileName The name of the XML file (without .xml)
+	 * @throws Exception An Exception can be thrown
 	 */
-	public static void solveInsane(String fileName) throws Exception{
-		try{
-		PersistenceAsXML p = new PersistenceAsXML();
-		PersistenceAsInsane o = new PersistenceAsInsane();
-		p.fillInsaneFromFile(fileName+".xml");
-		
-        if(p.getSolution().getClass().getName().equals("br.ufmg.dees.insane.solution.EquilibriumPath")){
-            ConsoleNonLinearWriter c = new ConsoleNonLinearWriter();
-            p.getSolution().addObserver(c);
-        }
-		
-		Assembler a = new FemAssembler();
-		a.setModel(p.getModel());
+	public static void solveInsane(String fileName) throws Exception {
+		try {
+			PersistenceAsXML p = new PersistenceAsXML();
+			PersistenceAsInsane o = new PersistenceAsInsane();
+			p.fillInsaneFromFile(fileName + ".xml");
 
-		p.getModel().addObserver(p);
-		p.getModel().addObserver(o);
-		p.getSolution().setLabel(fileName);
-		p.getSolution().setAssembler(a);
+			if (p.getSolution().getClass().getName().equals("br.ufmg.dees.insane.solution.EquilibriumPath")) {
+				ConsoleNonLinearWriter c = new ConsoleNonLinearWriter();
+				p.getSolution().addObserver(c);
+			}
 
-		o.setModel(p.getModel());
-		o.setSolution(p.getSolution());
+			Assembler a = new FemAssembler();
+			a.setModel(p.getModel());
 
-		p.getSolution().execute();
-		}
-		catch (Exception e) {			
+			p.getModel().addObserver(p);
+			p.getModel().addObserver(o);
+			p.getSolution().setLabel(fileName);
+			p.getSolution().setAssembler(a);
+
+			o.setModel(p.getModel());
+			o.setSolution(p.getSolution());
+
+			p.getSolution().execute();
+		} catch (Exception e) {
 			throw new Exception(e.getLocalizedMessage());
 		}
 
-	}// end of solveInsane
-	
-	// Allows run the solver via prompt
-	 public static void main(String[] args) {
-	        String fileName;
-			if(args.length != 0){
-				fileName = args[0];
-			}
-			else{
-				System.out.println("Informe o nome de arquivo de entrada\n");
-				fileName = Teclado.lerString();
-				fileName = fileName.trim();
-			}
-			startTime = System.currentTimeMillis();
-			try {
-				solveInsane(fileName);
-			} catch (Exception e) {
-				System.out.println();
-				System.out.println("Problems runnig the solver!\n");
-				System.out.println(e.getLocalizedMessage());
-				System.exit(0);
-			}
-			endTime = System.currentTimeMillis();
-			long dif = (endTime - startTime);
-			System.out.println("Solver Done!");
-			System.out.println("Time: "+dif+" miliseconds");
-	       
-	    }// end of main
+	}
+
+	/** 
+	 * Allows to run the solver via prompt.
+	 * @param args arguments
+	 */
+	public static void main(String[] args) {
+		String fileName;
+		if (args.length != 0) {
+			fileName = args[0];
+		} else {
+			System.out.println("Informe o nome de arquivo de entrada\n");
+			fileName = Teclado.lerString();
+			fileName = fileName.trim();
+		}
+		startTime = System.currentTimeMillis();
+		try {
+			solveInsane(fileName);
+		} catch (Exception e) {
+			System.out.println();
+			System.out.println("Problems runnig the solver!\n");
+			System.out.println(e.getLocalizedMessage());
+			System.exit(0);
+		}
+		endTime = System.currentTimeMillis();
+		long dif = (endTime - startTime);
+		System.out.println("Solver Done!");
+		System.out.println("Time: " + dif + " miliseconds");
+
+	}
+
+	/**
+	 * @return the startTime
+	 */
+	public static long getStartTime() {
+		return startTime;
+	}
+
+	/**
+	 * @param startTime the startTime to set
+	 */
+	public static void setStartTime(long startTime) {
+		Solver_XSD_WS.startTime = startTime;
+	}
+
+	/**
+	 * @return the endTime
+	 */
+	public static long getEndTime() {
+		return endTime;
+	}
+
+	/**
+	 * @param endTime the endTime to set
+	 */
+	public static void setEndTime(long endTime) {
+		Solver_XSD_WS.endTime = endTime;
+	}
 }

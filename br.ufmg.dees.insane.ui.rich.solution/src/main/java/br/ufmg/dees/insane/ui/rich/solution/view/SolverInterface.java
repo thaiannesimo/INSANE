@@ -1,31 +1,28 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2004
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
- *
- * Author's email :     insane@dees.ufmg.br
- * Author's Website :   http://www.dees.ufmg.br/insane
- *
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation; either version 2
  * of the License, or any later version.
- *
+ * 
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
- *
+ * 
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to the Free Software
- * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-
- * 1307, USA.
- *
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-
 package br.ufmg.dees.insane.ui.rich.solution.view;
 
 import java.awt.Color;
@@ -63,7 +60,12 @@ import br.ufmg.dees.insane.ui.rich.solution.ShowMeshValue;
 import br.ufmg.dees.insane.ui.rich.solution.SolverClass;
 import br.ufmg.dees.insane.ui.rich.solution.view.dialogs.SynchronizedSolverSettingsDialog;
 
-public class SolverInterface extends JFrame{
+/**
+ * 
+ * @author Samuel Penna
+ *
+ */
+public class SolverInterface extends JFrame {
 
 	private static final long serialVersionUID = 1L;
 
@@ -361,20 +363,20 @@ public class SolverInterface extends JFrame{
 		new SynchronizedSolverSettingsDialog(this).setVisible(true);
 	}
 
-	private void solve(){
-		if(!synchronizedCheckBox.isSelected()){
-			if(path!=null){
+	private void solve() {
+		if (!synchronizedCheckBox.isSelected()) {
+			if (path != null) {
 				PersistenceAsInsane o = new PersistenceAsInsane();
-				String aux = saveName.replace(".xml","");
-				
+				String aux = saveName.replace(".xml", "");
+
 				PersistenceAsXML.setPath(savePath);
 				PersistenceAsXML.setFileName(aux);
-				PersistenceAsInsane.path = savePath;
-				PersistenceAsInsane.fileName = aux;
-				PersistenceAsInsane.simpleName = aux;
-				if(binCheckBox.isSelected() && xmlCheckBox.isSelected()){
-					final ShowConsoleWriter console = new ShowConsoleWriter(this,persistence);
-					SolverClass solver = new SolverClass(persistence,o);
+				PersistenceAsInsane.setPath(savePath);
+				PersistenceAsInsane.setFileName(aux);
+				PersistenceAsInsane.setSimpleName(aux);
+				if (binCheckBox.isSelected() && xmlCheckBox.isSelected()) {
+					final ShowConsoleWriter console = new ShowConsoleWriter(this, persistence);
+					SolverClass solver = new SolverClass(persistence, o);
 					solver.setBinObj(true);
 					solver.setXML(true);
 					Thread t1 = new Thread(console);
@@ -496,13 +498,13 @@ public class SolverInterface extends JFrame{
 
 		PersistenceAsXML p = new PersistenceAsXML();
 		PersistenceAsInsane o = new PersistenceAsInsane();
-		if(isPathSet){
-			String aux = saveName.replace(".xml","");
+		if (isPathSet) {
+			String aux = saveName.replace(".xml", "");
 			PersistenceAsXML.setPath(savePath);
 			PersistenceAsXML.setFileName(aux);
-			PersistenceAsInsane.path = savePath;
-			PersistenceAsInsane.fileName = aux;
-			PersistenceAsInsane.simpleName = aux;
+			PersistenceAsInsane.setPath(savePath);
+			PersistenceAsInsane.setFileName(aux);
+			PersistenceAsInsane.setSimpleName(aux);
 		}
 		try {
 			p.fillInsaneFromFile(path);
@@ -510,25 +512,25 @@ public class SolverInterface extends JFrame{
 			e.printStackTrace();
 		}
 
-		if(p.getSolution() instanceof EquilibriumPath || p.getSolution() instanceof SteadyState){
-			//solutionType = p.getSolution().getClass().getSimpleName();
-			new Thread(new IConsoleWriter(frame, p,o)).start();
-			if(this.synchSettings.isMeshStateOnOff()){
-				ShowMeshState meshState = new ShowMeshState(frame, p,o);
+		if (p.getSolution() instanceof EquilibriumPath || p.getSolution() instanceof SteadyState) {
+			// solutionType = p.getSolution().getClass().getSimpleName();
+			new Thread(new IConsoleWriter(frame, p, o)).start();
+			if (this.synchSettings.isMeshStateOnOff()) {
+				ShowMeshState meshState = new ShowMeshState(frame, p, o);
 				meshState.setSynchSettings(this.synchSettings);
 				new Thread(meshState).start();
 			}
-			if(this.synchSettings.isValueOnOff()){
-				ShowMeshValue meshValue = new ShowMeshValue(frame, p,o);
+			if (this.synchSettings.isValueOnOff()) {
+				ShowMeshValue meshValue = new ShowMeshValue(frame, p, o);
 				meshValue.setSynchSettings(this.synchSettings);
 				new Thread(meshValue).start();
 			}
-			if(this.synchSettings.isGraphicOnOff()){
+			if (this.synchSettings.isGraphicOnOff()) {
 				ShowGraphic graph = new ShowGraphic(frame, p);
 				graph.setSynchSettings(this.synchSettings);
 				new Thread(graph).start();
 			}
-			new Thread(new SolverClass(p,o)).start();
+			new Thread(new SolverClass(p, o)).start();
 		}
 
 	}

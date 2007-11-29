@@ -314,11 +314,12 @@ public class PlaneTruss extends FrameElmAnalysis {
 		double deltaV = u.getElement(3) - u.getElement(1);
 		double deltaU2 = deltaU * deltaU;
 		double deltaV2 = deltaV * deltaV;
+		double l2 = l * l;
 		
 		//Setting the value of factor = (A*E/L)
 		double factor = a * e / l;
 		//Setting the value of factor1 = (Fxb/L)
-		double fxb = -e * a * deltaU / l - 0.5 * e * a * (deltaU2 / l + deltaV2 / l);
+		double fxb = e * a * deltaU / l + 0.5 * e * a * (deltaU2 / l2 + deltaV2 / l2);
 		double factor1 = fxb / l;
 		//Setting the value of factor2 = (A*E/2L^2)
 		double factor2 = a * e / (2 * l * l);
@@ -405,10 +406,10 @@ public class PlaneTruss extends FrameElmAnalysis {
 		double a = properties[7];
 		double deltaU = u.getElement(2) - u.getElement(0);
 		double deltaV = u.getElement(3) - u.getElement(1);
-		double fxa = e * a * deltaU / l + 0.5 * e * a * (deltaU * deltaU / (l * l) + deltaV * deltaV / (l * l));
-		f.setElement(0, -fxa);
+		double fxa = -e * a * deltaU / l - 0.5 * e * a * (deltaU * deltaU / (l * l) + deltaV * deltaV / (l * l));
+		f.setElement(0, fxa);
 		f.setElement(1, 0);
-		f.setElement(2, fxa);
+		f.setElement(2, -fxa);
 		f.setElement(3, 0);
 		return f;
 	}

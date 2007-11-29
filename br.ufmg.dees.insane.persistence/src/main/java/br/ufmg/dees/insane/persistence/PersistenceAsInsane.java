@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -43,24 +43,23 @@ import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.solution.SteadyState;
 
 /**
- * A class representing PersistenceAsObject
- * 
+ * A class representing PersistenceAsObject.
  * @author Marcos Fonseca, Samuel Penna, Roque Pitangueira, Flavio Fonseca
  * @since 25/09/2006, last modified October 2007
  */
 public class PersistenceAsInsane implements Persistence, Observer {
 
-	public static String path = "";
-	public static String fileName = "model";
-	public static String simpleName = "model";
+	private static String path = "";
+	private static String fileName = "model";
+	private static String simpleName = "model";
 	private StepModel stepModel;
 	private int q = 0;
 
 	/** The Model of this persistence. */
-	protected Model model;
+	private Model model;
 
 	/** The Solution of this persistence. */
-	protected Solution solution;
+	private Solution solution;
 
 	/**
 	 * Returns the Model of this application.
@@ -72,7 +71,7 @@ public class PersistenceAsInsane implements Persistence, Observer {
 
 	/**
 	 * Sets the Model of this application.
-	 * @param a The Model of this application.
+	 * @param m The Model of this application.
 	 */
 	public void setModel(Model m) {
 		model = m;
@@ -88,15 +87,16 @@ public class PersistenceAsInsane implements Persistence, Observer {
 
 	/**
 	 * Sets the Solution of this application.
-	 * @param a The Solution of this application.
+	 * @param s The Solution of this application.
 	 */
 	public void setSolution(Solution s) {
 		solution = s;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public void fillInsaneFromFile(String file) {
-		try{
+		try {
 			FileInputStream fin = new FileInputStream(file);
 			ObjectInputStream ois = new ObjectInputStream(fin);
 			Solution s = (Solution) ois.readObject();
@@ -104,171 +104,186 @@ public class PersistenceAsInsane implements Persistence, Observer {
 			fin.close();
 			this.setSolution(s);
 			this.setModel(this.getSolution().getAssembler().getModel());
-			double loadFactor=0;
+			double loadFactor = 0;
 			int stepLabel = 0;
-			if(s instanceof StaticEquilibriumPath){
-				loadFactor  = ((StaticEquilibriumPath)s).getStep().getLoadFactorTotal();
-				stepLabel = ((StaticEquilibriumPath)s).getStep().getLabel();
-			}else{
-				loadFactor =0;
+			if (s instanceof StaticEquilibriumPath) {
+				loadFactor = ((StaticEquilibriumPath) s).getStep().getLoadFactorTotal();
+				stepLabel = ((StaticEquilibriumPath) s).getStep().getLabel();
+			} else {
+				loadFactor = 0;
 				stepLabel = 0;
 			}
-			stepModel = new StepModel(this.getModel(),solution,loadFactor);
+			stepModel = new StepModel(this.getModel(), solution, loadFactor);
 			stepModel.setStepLabel(stepLabel);
-		}
-		catch (IOException e) {
+		} catch (IOException e) {
 			e.printStackTrace();
-		}
-		catch (ClassNotFoundException e) {
+		} catch (ClassNotFoundException e) {
 			e.printStackTrace();
 		}
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public void fillFileFromModel() {
-		try{
+		try {
 			FileOutputStream serialStream = new FileOutputStream(fileName);
 			ObjectOutputStream stream = new ObjectOutputStream(serialStream);
-			double loadFactor=0;
-			if(this.getSolution() instanceof StaticEquilibriumPath){
-				loadFactor  = ((StaticEquilibriumPath)this.getSolution()).getStep().getLoadFactorTotal();
-			}else{
-				loadFactor =0;
+			double loadFactor = 0;
+			if (this.getSolution() instanceof StaticEquilibriumPath) {
+				loadFactor = ((StaticEquilibriumPath) this.getSolution()).getStep().getLoadFactorTotal();
+			} else {
+				loadFactor = 0;
 			}
-			this.setStepModel(new StepModel(this.getModel(),solution,loadFactor));
+			this.setStepModel(new StepModel(this.getModel(), solution, loadFactor));
 			stream.writeObject(this.getStepModel());
 			serialStream.flush();
 			DecimalFormat fmt = new DecimalFormat();
 			fmt.applyPattern("000");
 			System.out.println("File \"" + fileName + "\" successfully saved.\n");
-		}catch (IOException e){
+		} catch (IOException e) {
 			e.printStackTrace();
 		}
 
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public void update(Observable o, Object arg) {
-		if(path.equals("")){
+		if (path.equals("")) {
 			File newdir0 = new File("RESULTS");
-			if (newdir0.mkdir());
+			newdir0.mkdir();
 			File newdir1 = new File(newdir0.getAbsolutePath() + File.separator + solution.getLabel());
-			if (newdir1.mkdir());
+			newdir1.mkdir();
 
 			if (solution instanceof StaticEquilibriumPath) {
 				DecimalFormat fmt = new DecimalFormat();
 				fmt.applyPattern("000");
-				fileName = newdir1.getAbsolutePath()
-				+ File.separator + solution.getLabel()
-				+ "-STEP-"
-				+ fmt.format(((StaticEquilibriumPath) solution).getStep()
-						.getLabel()) + ".isn";
+				fileName = newdir1.getAbsolutePath() + File.separator + solution.getLabel() + "-STEP-" + fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel()) + ".isn";
 			}
 
 			if (solution instanceof DynamicEquilibriumPath) {
 				DecimalFormat fmt = new DecimalFormat();
 				fmt.applyPattern("000");
-				fileName = newdir1.getAbsolutePath()
-				+ File.separator + solution.getLabel()
-				+ "-STEP-"
-				+ fmt.format(((DynamicEquilibriumPath) solution).getCurrentStep()) + ".isn";
+				fileName = newdir1.getAbsolutePath() + File.separator + solution.getLabel() + "-STEP-" + fmt.format(((DynamicEquilibriumPath) solution).getCurrentStep()) + ".isn";
 			}
 
 			if (solution instanceof SteadyState) {
 				File newdir2 = new File(newdir1.getAbsolutePath() + File.separator + "Insane");
-				if (newdir2.mkdir());
-				fileName = newdir1.getAbsolutePath()
-				+ File.separator + solution.getLabel()
-				+ "-LoadComb" + (model.getLoadCombinationsList().get(q)).getLabel()+".isn";
+				newdir2.mkdir();
+				fileName = newdir1.getAbsolutePath() + File.separator + solution.getLabel() + "-LoadComb" + (model.getLoadCombinationsList().get(q)).getLabel() + ".isn";
 				q++;
 			}
 
 			if (solution instanceof ModalVibration) {
 				DecimalFormat fmt = new DecimalFormat();
 				fmt.applyPattern("000");
-				fileName = newdir1.getAbsolutePath()
-				+ File.separator + simpleName + "-MODE-"
-				+ fmt.format(((ModalVibration) solution).getCurrentMode()) + ".isn";
+				fileName = newdir1.getAbsolutePath() + File.separator + simpleName + "-MODE-" + fmt.format(((ModalVibration) solution).getCurrentMode()) + ".isn";
 			}
 
 			this.fillFileFromModel();
-		}else{
+		} else {
 			File newdirPath = new File(path);
-			if (newdirPath.mkdir()) {
-				;
-			}
-			File newdir0 = new File(newdirPath.getAbsolutePath()+ File.separator+"RESULTS");
-			if (newdir0.mkdir()) {
-				;
-			}
+			newdirPath.mkdir();
+			File newdir0 = new File(newdirPath.getAbsolutePath() + File.separator + "RESULTS");
+			newdir0.mkdir();
 			File newdir1 = new File(newdir0.getAbsolutePath() + File.separator + simpleName);
-			if (newdir1.mkdir()) {
-				;
-			}
-			
+			newdir1.mkdir();
 			DecimalFormat fmt = new DecimalFormat();
 			fmt.applyPattern("000");
 			File newdir2;
-			
+
 			if (solution instanceof DynamicEquilibriumPath) {
-				int loadCombNumber = Integer.parseInt(((DynamicEquilibriumPath)solution).getLoadCombination().getLabel());
+				int loadCombNumber = Integer.parseInt(((DynamicEquilibriumPath) solution).getLoadCombination().getLabel());
 				newdir2 = new File(newdir1.getAbsolutePath() + File.separator + "LoadCombination" + fmt.format(loadCombNumber));
 			} else {
 				newdir2 = newdir1;
 			}
-			if (newdir2.mkdir()) {
-				;
-			}
-			
+			newdir2.mkdir();
 			File newdir = new File(newdir2.getAbsolutePath() + File.separator + "InsaneBinObj");
-			if (newdir.mkdir()) {
-				;
-			}
-
+			newdir.mkdir();
 			if (solution instanceof StaticEquilibriumPath) {
 				fmt = new DecimalFormat();
 				fmt.applyPattern("000");
-				fileName = newdir.getAbsolutePath()
-				+ File.separator + simpleName
-				+ "-STEP-"
-				+ fmt.format(((StaticEquilibriumPath) solution).getStep()
-						.getLabel()) + ".isn";
+				fileName = newdir.getAbsolutePath() + File.separator + simpleName + "-STEP-" + fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel()) + ".isn";
 			}
 
 			if (solution instanceof DynamicEquilibriumPath) {
 				fmt = new DecimalFormat();
 				fmt.applyPattern("000");
-				fileName = newdir.getAbsolutePath()
-				+ File.separator + simpleName
-				+ "-STEP-"
-				+ fmt.format(((DynamicEquilibriumPath) solution).getCurrentStep()) + ".isn";
+				fileName = newdir.getAbsolutePath() + File.separator + simpleName + "-STEP-" + fmt.format(((DynamicEquilibriumPath) solution).getCurrentStep()) + ".isn";
 			}
 
 			if (solution instanceof SteadyState) {
-				fileName = newdir.getAbsolutePath()
-				+ File.separator + simpleName
-				+ "-LoadComb" + (model.getLoadCombinationsList().get(q)).getLabel()+".isn";
+				fileName = newdir.getAbsolutePath() + File.separator + simpleName + "-LoadComb" + (model.getLoadCombinationsList().get(q)).getLabel() + ".isn";
 				q++;
 			}
 
 			if (solution instanceof ModalVibration) {
 				fmt = new DecimalFormat();
 				fmt.applyPattern("000");
-				fileName = newdir.getAbsolutePath()
-				+ File.separator + simpleName + "-MODE-"
-				+ fmt.format(((ModalVibration) solution).getCurrentMode()) + ".isn";
+				fileName = newdir.getAbsolutePath() + File.separator + simpleName + "-MODE-" + fmt.format(((ModalVibration) solution).getCurrentMode()) + ".isn";
 			}
 
 			this.fillFileFromModel();
 		}
 	}
 
+	/**
+	 * Returns step model.
+	 * @return step model
+	 */
 	public StepModel getStepModel() {
 		return stepModel;
 	}
 
+	/**
+	 * Sets step model.
+	 * @param stepModel step model
+	 */
 	public void setStepModel(StepModel stepModel) {
 		this.stepModel = stepModel;
+	}
+
+	/**
+	 * @return the path
+	 */
+	public static String getPath() {
+		return path;
+	}
+
+	/**
+	 * @param path the path to set
+	 */
+	public static void setPath(String path) {
+		PersistenceAsInsane.path = path;
+	}
+
+	/**
+	 * @return the fileName
+	 */
+	public static String getFileName() {
+		return fileName;
+	}
+
+	/**
+	 * @param fileName the fileName to set
+	 */
+	public static void setFileName(String fileName) {
+		PersistenceAsInsane.fileName = fileName;
+	}
+
+	/**
+	 * @return the simpleName
+	 */
+	public static String getSimpleName() {
+		return simpleName;
+	}
+
+	/**
+	 * @param simpleName the simpleName to set
+	 */
+	public static void setSimpleName(String simpleName) {
+		PersistenceAsInsane.simpleName = simpleName;
 	}
 
 }

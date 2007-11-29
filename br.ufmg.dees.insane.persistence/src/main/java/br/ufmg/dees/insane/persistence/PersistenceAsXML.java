@@ -3829,7 +3829,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 	 * @param arg object
 	 */
 	public void update(Observable o, Object arg) {
-		Solver_XSD_WS.endTime = System.currentTimeMillis();
+		Solver_XSD_WS.setEndTime(System.currentTimeMillis());
 		if (path.equals("")) {
 			File newdir0 = new File("RESULTS");
 			newdir0.mkdir();
