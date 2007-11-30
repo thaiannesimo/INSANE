@@ -43,30 +43,30 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 
 	private static final long serialVersionUID = 1L;
 
-	protected Assembler assembler; 
-	protected LinearEquationSystems sel;
-	protected int numMaxIterations;
-	protected int currentIteration;
-	protected double currentError;
-	protected IVector dx;
-	protected IVector x;
-	protected IVector initialX;
-	protected IVector dxp;
-	protected IVector dxq;
-	protected IVector p;
-	protected IVector r;
-	protected IVector proportionalLoad;
-	protected IVector constantLoad;
+	private Assembler assembler; 
+	private final LinearEquationSystems sel;
+	private int numMaxIterations;
+	private int currentIteration;
+	private double currentError;
+	private IVector dx;
+	private IVector x;
+	private IVector initialX;
+	private IVector dxp;
+	private IVector dxq;
+	private IVector p;
+	private IVector r;
+	private IVector proportionalLoad;
+	private IVector constantLoad;
 	private IMatrix cuu;
-	protected IVector f;
-	protected IVector unbalancedForce;
-	protected double loadFactorTotal;
-	protected double initialLoadFactor;
-	protected int numEq;
-	protected double tolerance;
-	protected IterativeStrategy is;
-	protected boolean convResult;
-	protected byte convType;
+	private IVector f;
+	private IVector unbalancedForce;
+	private double loadFactorTotal;
+	private double initialLoadFactor;
+	private int numEq;
+	private double tolerance;
+	private IterativeStrategy is;
+	private boolean convResult;
+	private byte convType;
 	private int label;
 	public static final byte FORCE = 1;
 	public static final byte DISPLACEMENT = 2;
@@ -96,29 +96,41 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 		this.convResult = false;
 	}    
 
+	/** {@inheritDoc} */
+	@Override
 	public IVector getXP() {
 		dxp = sel.solverX(this.cuu, p);
 		return dxp;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public int getCurrentIteration() {
 		return currentIteration;	
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public int getNumMaxIterations() {
 		return numMaxIterations;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void setNumMaxIterations(int numMI) {
 		numMaxIterations = numMI;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public IVector getUnbalancedX() throws Exception {
 		unbalancedForce.sub(r, this.f);	
 		dxq = sel.solverX(this.cuu, unbalancedForce);
 		return dxq;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void assignStepState(double lambda) {
 		loadFactorTotal += lambda;
 		IVector aux1 = new IVector(this.numEq);
@@ -131,10 +143,14 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 		assembler.setXu(x);	
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public boolean getConvergence() {
 		return convResult;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void setConvergence() {
 		Convergence conv = new Convergence(tolerance);
 		
@@ -149,34 +165,247 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 		this.currentError = conv.getError();
 	}
 
-	public void setNumMaxInterations(int nmi) {
-		numMaxIterations = nmi;
+	/**
+	 * @return the dx
+	 */
+	public IVector getDx() {
+		return dx;
 	}
 
+	/**
+	 * @param dx the dx to set
+	 */
+	public void setDx(IVector dx) {
+		this.dx = dx;
+	}
+
+	/**
+	 * @return the x
+	 */
+	public IVector getX() {
+		return x;
+	}
+
+	/**
+	 * @param x the x to set
+	 */
+	public void setX(IVector x) {
+		this.x = x;
+	}
+
+	/**
+	 * @return the initialX
+	 */
+	public IVector getInitialX() {
+		return initialX;
+	}
+
+	/**
+	 * @param initialX the initialX to set
+	 */
+	public void setInitialX(IVector initialX) {
+		this.initialX = initialX;
+	}
+
+	/**
+	 * @return the dxp
+	 */
+	public IVector getDxp() {
+		return dxp;
+	}
+
+	/**
+	 * @param dxp the dxp to set
+	 */
+	public void setDxp(IVector dxp) {
+		this.dxp = dxp;
+	}
+
+	/**
+	 * @return the dxq
+	 */
+	public IVector getDxq() {
+		return dxq;
+	}
+
+	/**
+	 * @param dxq the dxq to set
+	 */
+	public void setDxq(IVector dxq) {
+		this.dxq = dxq;
+	}
+
+	/**
+	 * @return the p
+	 */
+	public IVector getP() {
+		return p;
+	}
+
+	/**
+	 * @param p the p to set
+	 */
+	public void setP(IVector p) {
+		this.p = p;
+	}
+
+	/**
+	 * @return the r
+	 */
+	public IVector getR() {
+		return r;
+	}
+
+	/**
+	 * @param r the r to set
+	 */
+	public void setR(IVector r) {
+		this.r = r;
+	}
+
+	/**
+	 * @return the cuu
+	 */
+	public IMatrix getCuu() {
+		return cuu;
+	}
+
+	/**
+	 * @param cuu the cuu to set
+	 */
+	public void setCuu(IMatrix cuu) {
+		this.cuu = cuu;
+	}
+
+	/**
+	 * @return the f
+	 */
+	public IVector getF() {
+		return f;
+	}
+
+	/**
+	 * @param f the f to set
+	 */
+	public void setF(IVector f) {
+		this.f = f;
+	}
+
+	/**
+	 * @return the unbalancedForce
+	 */
+	public IVector getUnbalancedForce() {
+		return unbalancedForce;
+	}
+
+	/**
+	 * @param unbalancedForce the unbalancedForce to set
+	 */
+	public void setUnbalancedForce(IVector unbalancedForce) {
+		this.unbalancedForce = unbalancedForce;
+	}
+
+	/**
+	 * @return the numEq
+	 */
+	public int getNumEq() {
+		return numEq;
+	}
+
+	/**
+	 * @param numEq the numEq to set
+	 */
+	public void setNumEq(int numEq) {
+		this.numEq = numEq;
+	}
+
+	/**
+	 * @return the is
+	 */
+	public IterativeStrategy getIs() {
+		return is;
+	}
+
+	/**
+	 * @param is the is to set
+	 */
+	public void setIs(IterativeStrategy is) {
+		this.is = is;
+	}
+
+	/**
+	 * @return the convResult
+	 */
+	public boolean isConvResult() {
+		return convResult;
+	}
+
+	/**
+	 * @param convResult the convResult to set
+	 */
+	public void setConvResult(boolean convResult) {
+		this.convResult = convResult;
+	}
+
+	/**
+	 * @return the sel
+	 */
+	public LinearEquationSystems getSel() {
+		return sel;
+	}
+
+	/**
+	 * @param currentIteration the currentIteration to set
+	 */
+	public void setCurrentIteration(int currentIteration) {
+		this.currentIteration = currentIteration;
+	}
+
+	/**
+	 * @param currentError the currentError to set
+	 */
+	public void setCurrentError(double currentError) {
+		this.currentError = currentError;
+	}
+
+	/** {@inheritDoc} */
+	@Override
 	public void setAssembler(Assembler ass) {
 		this.assembler = ass;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public Assembler getAssembler() {
 		return this.assembler;
 	}
 
-	public LinearEquationSystems getSel() {
+	/** {@inheritDoc} */
+	@Override
+	public LinearEquationSystems getLES() {
 		return this.sel;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public double getTolerance() {
 		return tolerance;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void setTolerance(double tol) {
 		tolerance = tol;
 	}    
 
+	/** {@inheritDoc} */
+	@Override
 	public void setIterativeStrategy(IterativeStrategy itestr) {
 		is = itestr;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public IterativeStrategy getIterativeStrategy() {
 		return this.is;
 	}

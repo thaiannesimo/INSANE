@@ -64,7 +64,7 @@ public class OrthogonalResidueControl implements IterativeStrategy {
 	/** {@inheritDoc} */
 	@Override
 	public double getCorrector() {
-		lambda = ((OrthogonalResidueStandardNewtonRaphson) this.step).getCsi() * ((OrthogonalResidueStandardNewtonRaphson) this.step).getdIncFactor();
+		lambda = ((OrthogonalResidueStandardNewtonRaphson) this.step).getCsi() * ((OrthogonalResidueStandardNewtonRaphson) this.step).getDIncFactor();
 		return lambda;    	
 	}
 

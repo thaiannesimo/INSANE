@@ -31,7 +31,6 @@ import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.solution.iterativeStrategy.IterativeStrategy;
 import br.ufmg.dees.insane.util.IVector;
 import br.ufmg.dees.insane.util.LinearEquationSystems;
-import br.ufmg.dees.insane.util.MismatchedSizeException;
 
 /** 
  * A class defining a Step.
@@ -40,42 +39,120 @@ import br.ufmg.dees.insane.util.MismatchedSizeException;
  */
 public interface Step {
 
+	/**
+	 * Returns Xp.
+	 * @return  Xp
+	 */
 	public IVector getXP();
 
+	/**
+	 * Returns current iteration.
+	 * @return current iteration.
+	 */
 	public int 	getCurrentIteration();
 
+	/**
+	 * Returns num max iterations.
+	 * @return num max iterations
+	 */
 	public int getNumMaxIterations();
 
+	/**
+	 * Sets num max iterations.
+	 * @param numMI num max iterations
+	 */
 	public void setNumMaxIterations(int numMI);
+	
+	/**
+	 * Returns unbalanced X.
+	 * @return unbalanced X
+	 * @throws Exception An Exception can be thrown
+	 */
+	public IVector getUnbalancedX() throws Exception;
 
-	public IVector getUnbalancedX() throws MismatchedSizeException, Exception;
-
+	/**
+	 * Assigns step state.
+	 * @param lambda lambda
+	 */
 	public void assignStepState(double lambda);
 
+	/**
+	 * Returns convergence.
+	 * @return convergence
+	 */
 	public boolean getConvergence();
 
+	/**
+	 * Sets convergence.
+	 */
 	public void setConvergence();
 
+	/**
+	 * Returns tolerance.
+	 * @return tolerance
+	 */
 	public double getTolerance();
 
+	/**
+	 * Returns current error.
+	 * @return current error
+	 */
 	public double getCurrentError();
 
+	/**
+	 * Sets tolerance.
+	 * @param tol tolerance
+	 */
 	public void setTolerance(double tol);
 
+	/**
+	 * Executes the step.
+	 * @throws Exception An Exception can be thrown
+	 */
 	public void execute() throws Exception;
 
+	/**
+	 * Sets iterative strategy.
+	 * @param itestr iterative strategy
+	 */
 	public void setIterativeStrategy(IterativeStrategy itestr);
 
-	public IterativeStrategy getIterativeStrategy( );
+	/**
+	 * Returns iterative strategy.
+	 * @return iterative strategy
+	 */
+	public IterativeStrategy getIterativeStrategy();
 
+	/**
+	 * Sets assembler.
+	 * @param ass assembler
+	 */
 	public void setAssembler(Assembler ass);
 
-	public Assembler getAssembler( );
+	/**
+	 * Returns assembler.
+	 * @return assembler
+	 */
+	public Assembler getAssembler();
 
-	public IVector getProportionalLoad() throws MismatchedSizeException, Exception;
+	/**
+	 * Returns proportional load.
+	 * @return proportional load.
+	 * @throws Exception An Exception can be thrown
+	 */
+	public IVector getProportionalLoad() throws Exception;
 
-	public IVector getConstantLoad() throws MismatchedSizeException, Exception;
+	/**
+	 * Returns constant load.
+	 * @return constant load.
+	 * @throws Exception An Exception can be thrown
+	 */
+	public IVector getConstantLoad() throws Exception;
 
+	/**
+	 * Returns label.
+	 * @return label
+	 */
 	public int getLabel();
 
 	/**
@@ -84,11 +161,16 @@ public interface Step {
 	public abstract double getLoadFactorTotal();
 
 	/**
-	 * @return Load Factor 
+	 * Sets load factor total.
+	 * @param totalLoadFactor load factor total
 	 */
 	public abstract void setLoadFactorTotal(double totalLoadFactor);
 
-	public LinearEquationSystems getSel( );
+	/**
+	 * Returns Linear Equation System.
+	 * @return Linear Equation System
+	 */
+	public LinearEquationSystems getLES();
 
 	/**
 	 * @param lb the label of the step

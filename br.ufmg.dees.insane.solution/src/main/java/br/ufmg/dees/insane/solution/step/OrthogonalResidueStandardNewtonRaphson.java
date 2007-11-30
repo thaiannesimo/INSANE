@@ -26,10 +26,9 @@
 package br.ufmg.dees.insane.solution.step;
 
 import br.ufmg.dees.insane.util.IVector;
-import br.ufmg.dees.insane.util.MismatchedSizeException;
 
 /**
- * Class representing an Orthogonal Residue Standard Newton-Raphson
+ * Class representing an Orthogonal Residue Standard Newton-Raphson.
  * @author Jamile Fuina, Roque Pitangueira
  */
 public class OrthogonalResidueStandardNewtonRaphson extends StandardNewtonRaphson {
@@ -42,117 +41,143 @@ public class OrthogonalResidueStandardNewtonRaphson extends StandardNewtonRaphso
 	private double dXmax;
 	private double dIncFactor;
 
+	/**
+	 * Constructor.
+	 */
 	public OrthogonalResidueStandardNewtonRaphson() {
 		super();
 	}
 
 	/**
-	 * @param ass
-	 * @param numMaxIterations
-	 * @param tolerance
-	 * @param convType
+	 * Constructor.
+	 * @param numMaxIterations numMaxIterations
+	 * @param tolerance tolerance
+	 * @param convType convType
+	 * @param dXmax dXmax
 	 */
 	public OrthogonalResidueStandardNewtonRaphson(int numMaxIterations, double tolerance, byte convType, double dXmax) {
 		super(numMaxIterations, tolerance, convType);
 		this.dXmax = dXmax;
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public void assignStepState(double lambda){
+	public void assignStepState(double lambda) {
 		this.dIncFactor = lambda;
-		incX.scale(this.dIncFactor, dxp);
+		incX.scale(this.dIncFactor, this.getDxp());
 		this.correct(incX);
 		double aux1 = incX.dot(incXinicial);
-		if(currentIteration == 1 && this.getLabel()==1){
-			loadFactorTotal+=dIncFactor;
+		if (this.getCurrentIteration() == 1 && this.getLabel() == 1) {
+			this.setLoadFactorTotal(this.getLoadFactorTotal() + dIncFactor);
 		}
-		if(aux1 < 0.0){
+		if (aux1 < 0.0) {
 			this.dIncFactor = -1.0 * this.dIncFactor;
 			incX.scale(-1.0);
 		}
-		r.scale(loadFactorTotal,p);
-		incR.scale(this.dIncFactor, p);
-		x.add(x, incX);    
-		assembler.setXu(x);	
+		this.getR().scale(this.getLoadFactorTotal(), this.getP());
+		incR.scale(this.dIncFactor, this.getP());
+		this.getX().add(this.getX(), incX);
+		this.getAssembler().setXu(this.getX());
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public IVector getUnbalancedX() throws MismatchedSizeException, Exception{
-		f=assembler.getFp();
-		IVector aux1 = new IVector (numEq);
-		aux1.sub(r,f);
+	public IVector getUnbalancedX() throws Exception {
+		this.setF(this.getAssembler().getFp());
+		IVector aux1 = new IVector(this.getNumEq());
+		aux1.sub(this.getR(), this.getF());
 		double aux2 = aux1.dot(incX);
 		double aux3 = incR.dot(incX);
-		csi = - aux2/aux3;
+		csi = -aux2 / aux3;
 		incR.scale(csi);
-		unbalancedForce.add(aux1,incR);
-		dx = sel.solverX(assembler.getIncrementalCuu(),unbalancedForce);
-		this.correct(dx);
-		return dx;
+		this.getUnbalancedForce().add(aux1, incR);
+		this.setDx(this.getSel().solverX(this.getAssembler().getIncrementalCuu(), this.getUnbalancedForce()));
+		this.correct(this.getDx());
+		return this.getDx();
 	}
 
-	private void correct(IVector x){
+	/**
+	 * Corrects step.
+	 * @param x x
+	 */
+	private void correct(IVector x) {
 		double normX = x.norm();
-		if (normX > dXmax){
+		if (normX > dXmax) {
 			x.scale(dXmax / normX);
 		}
 	}
 
-	public void setDXmax(double dx){
+	/**
+	 * Sets DXmax.
+	 * @param dx dx
+	 */
+	public void setDXmax(double dx) {
 		this.dXmax = dx;
 	}
 
-	public double getCsi( ){
+	/**
+	 * Returns Csi.
+	 * @return csi
+	 */
+	public double getCsi() {
 		return this.csi;
 	}
 
-	public double getdIncFactor( ){
+	/**
+	 * Returns DIncFactor.
+	 * @return dIncFactor
+	 */
+	public double getDIncFactor() {
 		return this.dIncFactor;
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public void execute() throws Exception{    	
-		this.numEq = assembler.getSizeOfXu();
-		this.incX = new IVector(numEq);
-		this.incR = new IVector(numEq);
-		this.incXinicial = new IVector(numEq);
-		this.dxp = new IVector(numEq);
-		this.dx = new IVector(numEq);
-		this.r = new IVector(numEq);
-		this.p = new IVector(numEq);
-		this.f= new IVector(numEq);
-		this.unbalancedForce= new IVector(numEq);
-		double l_factor;
-		this.x = this.assembler.getXu();
+	public void execute() throws Exception {
+		this.setNumEq(this.getAssembler().getSizeOfXu());
+		this.setDxp(new IVector(this.getNumEq()));
+		this.setDx(new IVector(this.getNumEq()));
+		this.setR(new IVector(this.getNumEq()));
+		this.setP(new IVector(this.getNumEq()));
+		this.setF(new IVector(this.getNumEq()));
+		this.setUnbalancedForce(new IVector(this.getNumEq()));
+		this.setX(this.getAssembler().getXu());
+		
+		this.incX = new IVector(this.getNumEq());
+		this.incR = new IVector(this.getNumEq());
+		this.incXinicial = new IVector(this.getNumEq());
+		double lFactor;
+		
+		this.setP(this.getProportionalLoad());
+		this.getR().scale(this.getLoadFactorTotal(), this.getP());
+		this.getR().add(this.getConstantLoad());
 
-		this.p = this.getProportionalLoad();
-		this.r.scale(this.loadFactorTotal,p);
-		this.r.add(this.getConstantLoad());
-
-		dx.zero();
+		this.getDx().zero();
 		incX.zero();
 		incR.zero();
 		incXinicial.zero();
-		currentIteration = 1;    			
-		for ( int j = 0; j < numMaxIterations; j++ ){
+		this.setCurrentIteration(1);
+		for (int j = 0; j < this.getNumMaxIterations(); j++) {
 			this.getXP();
-			if ( currentIteration == 1 ){
-				this.assignStepState(is.getPredictor());
-				this.getUnbalancedX(); 
+			if (this.getCurrentIteration() == 1) {
+				this.assignStepState(this.getIs().getPredictor());
+				this.getUnbalancedX();
 			}
-			if ( currentIteration == 1 ){
-				this.assignStepState(is.getPredictor());
-				this.getUnbalancedX(); 
+			if (this.getCurrentIteration() == 1) {
+				this.assignStepState(this.getIs().getPredictor());
+				this.getUnbalancedX();
+			} else {
+				this.getUnbalancedX();
 			}
-			else getUnbalancedX(); 
-			l_factor = is.getCorrector();
-			x.add(x, dx);
-			incX.add(incX, dx);
-			assembler.setXu(x);
+			lFactor = this.getIs().getCorrector();
+			this.getX().add(this.getX(), this.getDx());
+			incX.add(incX, this.getDx());
+			this.getAssembler().setXu(this.getX());
 			setConvergence();
-			if (!convResult) currentIteration++;
-			else{
-				loadFactorTotal += l_factor;
+			if (!this.getConvergence()) {
+				this.setCurrentIteration(this.getCurrentIteration() + 1);
+			} else {
+				this.setLoadFactorTotal(this.getLoadFactorTotal() + lFactor);
 				incXinicial = incX;
 				return;
 			}

@@ -43,42 +43,51 @@ public class ModifiedNewtonRaphson extends Observable implements Step, Cloneable
 
 	private static final long serialVersionUID = 1L;
 
-	protected Assembler assembler; 
-	protected LinearEquationSystems sel;
-	protected int numMaxIterations;
-	protected int currentIteration;
-	protected double currentError;
-	protected IVector dx;
-	protected IVector x;
-	protected IVector initialX;
-	protected IVector dxp;
-	protected IVector dxq;
-	protected IVector p;
-	protected IVector r;
-	protected IVector proportionalLoad;
-	protected IVector constantLoad;
+	private Assembler assembler; 
+	private final LinearEquationSystems sel;
+	private int numMaxIterations;
+	private int currentIteration;
+	private double currentError;
+	private IVector dx;
+	private IVector x;
+	private IVector initialX;
+	private IVector dxp;
+	private IVector dxq;
+	private IVector p;
+	private IVector r;
+	private IVector proportionalLoad;
+	private IVector constantLoad;
 	private IMatrix cuu;
-	protected IVector f;
-	protected IVector unbalancedForce;
-	protected double loadFactorTotal;
-	protected double initialLoadFactor;
-	protected int numEq;
-	protected double tolerance;
-	protected IterativeStrategy is;
-	protected boolean convResult;
-	protected byte convType;
+	private IVector f;
+	private IVector unbalancedForce;
+	private double loadFactorTotal;
+	private double initialLoadFactor;
+	private int numEq;
+	private double tolerance;
+	private IterativeStrategy is;
+	private boolean convResult;
+	private byte convType;
 	private int label;
 	public static final byte FORCE = 1;
 	public static final byte DISPLACEMENT = 2;
 	public static final byte BOTH = 3;
 
+	/**
+	 * Constructor.
+	 */
 	public ModifiedNewtonRaphson() {
 		this.loadFactorTotal = 0.0;
 		this.sel = new LinearEquationSystems();             
 		this.convResult = false;
 	}    
 
-	public ModifiedNewtonRaphson(int numMaxIterations, double tolerance, byte convType ) {
+	/**
+	 * Constructor.
+	 * @param numMaxIterations numMaxIterations
+	 * @param tolerance tolerance
+	 * @param convType convType
+	 */
+	public ModifiedNewtonRaphson(int numMaxIterations, double tolerance, byte convType) {
 		this.numMaxIterations = numMaxIterations;
 		this.tolerance = tolerance;
 		this.convType = convType;
@@ -87,29 +96,41 @@ public class ModifiedNewtonRaphson extends Observable implements Step, Cloneable
 		this.convResult = false;
 	}    
 
+	/** {@inheritDoc} */
+	@Override
 	public IVector getXP() {
-		dxp = sel.solverX(this.cuu,p);
+		dxp = sel.solverX(this.cuu, p);
 		return dxp;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public int getCurrentIteration() {
 		return currentIteration;	
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public int getNumMaxIterations() {
 		return numMaxIterations;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void setNumMaxIterations(int numMI) {
 		numMaxIterations = numMI;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public IVector getUnbalancedX() throws Exception {
 		unbalancedForce.sub(r, this.f);	
 		dxq = sel.solverX(this.cuu, unbalancedForce);
 		return dxq;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void assignStepState(double lambda) {
 		loadFactorTotal += lambda;
 		IVector aux1 = new IVector(this.numEq);
@@ -122,10 +143,14 @@ public class ModifiedNewtonRaphson extends Observable implements Step, Cloneable
 		assembler.setXu(x);	
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public boolean getConvergence() {
 		return convResult;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void setConvergence() {
 		Convergence conv = new Convergence(tolerance);
 		
@@ -140,34 +165,44 @@ public class ModifiedNewtonRaphson extends Observable implements Step, Cloneable
 		this.currentError = conv.getError();
 	}
 
-	public void setNumMaxInterations(int nmi) {
-		numMaxIterations = nmi;
-	}
-
+	/** {@inheritDoc} */
+	@Override
 	public void setAssembler(Assembler ass) {
 		this.assembler = ass;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public Assembler getAssembler() {
 		return this.assembler;
 	}
 
-	public LinearEquationSystems getSel() {
+	/** {@inheritDoc} */
+	@Override
+	public LinearEquationSystems getLES() {
 		return this.sel;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public double getTolerance() {
 		return tolerance;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void setTolerance(double tol) {
 		tolerance = tol;
 	}    
 
+	/** {@inheritDoc} */
+	@Override
 	public void setIterativeStrategy(IterativeStrategy itestr) {
 		is = itestr;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public IterativeStrategy getIterativeStrategy() {
 		return this.is;
 	}
