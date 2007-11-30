@@ -58,21 +58,19 @@ public class ParserElementAreaValue extends ParserElementValue {
 	public ArrayList<Double> getValues(Shape shape, IVector values) {
 		ArrayList<Double> result = new ArrayList<Double>();
 
-		
-
 		if (shape instanceof NCSTriangular) {
 			double delta1 = 0.1;
 			double delta2 = 0.1;
 			double qsi = 1.0;
 			double eta = 0.0;
-			for (int i = 0; i < 11; i++) {
-				for (int j = 0; j < 11; j++) {
+			while (qsi > 0) {
+				while (eta < 1 - qsi) {
 					double[] nC = { qsi, eta };
 					result.add(computeValue(shape, values, nC));
 					eta += delta2;
 				}
 				qsi -= delta1;
-				eta = -1.0;
+				eta = 0;
 			}
 		} else {
 			double delta1 = 0.2;
