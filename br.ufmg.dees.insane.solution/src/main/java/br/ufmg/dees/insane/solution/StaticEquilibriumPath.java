@@ -194,6 +194,7 @@ public class StaticEquilibriumPath extends EquilibriumPath {
 	/** {@inheritDoc} */
 	@Override
 	public void setLoadCombination(LoadCombination loadCombination) {
+		this.getAssembler().getModel().setCurrentLoadCombination(loadCombination.getLabel());
 		this.loadCombination = loadCombination;
 	}
 }
