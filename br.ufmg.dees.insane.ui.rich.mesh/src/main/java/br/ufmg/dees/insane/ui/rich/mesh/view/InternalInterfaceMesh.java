@@ -85,6 +85,7 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.command.ElementLineLoadsCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ElementPointLoadsCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ExitCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.HideSelectedCommand;
+import br.ufmg.dees.insane.ui.rich.mesh.view.command.InquiryCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ListElementsCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.MakeBoundaryCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.MapBilinearCommand;
@@ -213,6 +214,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	// Inquiry Commands
 	//  private Command cmdList = new InquiryCommand(this);
 	private Command cmdDistance = new SetDistanceCommand(this);
+	private Command cmdInquiry = new InquiryCommand(this);
 
 
     // Settings Commands
@@ -321,7 +323,8 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
     private static CmdMenu itemDivideBoundary = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/DivideFace16.gif")));
     private static CmdMenu itemL2ToL3OrL4 = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ElemL3L4.gif")));    
     private static CmdMenu itemSetAttributes = new CmdMenu();
-    private static CmdMenu itemMkCurve = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/AddCurve16.gif")));
+    private static CmdMenu itemMkBoundary = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/AddCurve16.gif")));
+    private static CmdMenu itemDelBoundary = new CmdMenu();
 	private static CmdMenu itemMkRegion2 = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Lofting16.gif")));
 	private static CmdMenu itemMkRegion3 = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Trilinear16.gif")));
 	private static CmdMenu itemMkRegion4 = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Bilinear16.gif"))); 
@@ -798,12 +801,14 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 		
 		itemSetAttributes.setText(bundle.getString("uiMesh_SetAttributes"));
 		
-		itemMkCurve.setText(bundle.getString("uiMesh_MkCurve")); 
+		itemMkBoundary.setText(bundle.getString("uiMesh_MkBoundary")); 
+		itemDelBoundary.setText(bundle.getString("uiMesh_DelBoundary"));
 		itemMkRegion2.setText(bundle.getString("uiMesh_MkRegion2"));
 		itemMkRegion3.setText(bundle.getString("uiMesh_MkRegion3"));
 		itemMkRegion4.setText(bundle.getString("uiMesh_MkRegion4"));
 		
-		btnMkBoundary.setToolTipText(bundle.getString("uiMesh_MkCurve"));
+		btnMkBoundary.setToolTipText(bundle.getString("uiMesh_MkBoundary"));
+		//btnDelBoundary.setToolTipText(bundle.getString("uiMesh_DelBoundary"));
 		btnMkRegion2.setToolTipText(bundle.getString("uiMesh_MkRegion2"));
 		btnMkRegion3.setToolTipText(bundle.getString("uiMesh_MkRegion3"));
 		btnMkRegion4.setToolTipText(bundle.getString("uiMesh_MkRegion4"));
@@ -1333,10 +1338,15 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
     		  			
     	menuMesh.addSeparator();  
     	
-    	menuMesh.add(itemMkCurve);
-    		itemMkCurve.removeListeners();
-    		itemMkCurve.setCommand(cmdInformation);
-    		itemMkCurve.addActionListener(this);    
+    	menuMesh.add(itemMkBoundary);
+    		itemMkBoundary.removeListeners();
+    		itemMkBoundary.setCommand(cmdInformation);
+    		itemMkBoundary.addActionListener(this); 
+    		
+        menuMesh.add(itemDelBoundary);
+        	itemDelBoundary.removeListeners();
+        	itemDelBoundary.setCommand(cmdInformation);
+        	itemDelBoundary.addActionListener(this);     		
 
     	menuMesh.add(itemMkRegion2);
     		itemMkRegion2.removeListeners();
@@ -1932,7 +1942,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
   	  	inquiryToolBar.add(btnListObject);
   	  		setDimensionButtons(btnListObject);
   	  		btnListObject.removeListeners();
-  	  		btnListObject.setCommand(cmdInformation);//cmdList);
+  	  		btnListObject.setCommand(cmdInquiry);
   	  		btnListObject.addActionListener(this);  			
 			
   		return inquiryToolBar;

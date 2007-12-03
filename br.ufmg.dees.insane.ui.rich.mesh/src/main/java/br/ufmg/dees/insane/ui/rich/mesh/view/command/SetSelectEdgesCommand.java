@@ -60,6 +60,7 @@ public class SetSelectEdgesCommand implements Command {
     	((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdSelect_msg21") +
     			                    "   " + bundle.getString("cmdSelect_msg0"));
     
+    	intFrame.getView().getViewState().getBoundaryVisualizable().setSelectable(false);
         intFrame.getView().getViewState().getFaceVisualizable().setSelectable(false);
         intFrame.getView().getViewState().getEdgeVisualizable().setSelectable(true);
     	intFrame.getView().getViewState().getVertexVisualizable().setSelectable(false);

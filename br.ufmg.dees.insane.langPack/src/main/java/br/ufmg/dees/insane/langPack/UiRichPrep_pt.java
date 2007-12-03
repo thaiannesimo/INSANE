@@ -108,7 +108,8 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		// Menu Mesh
 	    {"uiMesh", "Malha"},
 		{"uiMesh_SetAttributes", "Definir atributos..."},
-		{"uiMesh_MkCurve", "Definir curva"},
+		{"uiMesh_MkBoundary", "Definir curva"},
+		{"uiMesh_DelBoundary", "Remover curva"},
 		{"uiMesh_MkRegion2", "Regi\u00e3o Lofting"},
 		{"uiMesh_MkRegion3", "Regi\u00e3o Trilinear"},
 		{"uiMesh_MkRegion4", "Regi\u00e3o Bilinear"},
@@ -201,6 +202,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		// Menu Select
 		{"uiMnuSelect", "Selecionar"},
 		{"uiSelect", "Um por um"},
+		{"uiSelectBoundary", "Selecionar fronteira"},
 		{"uiSelectByLine", "Atrav\u00e9s de uma linha"},
 		{"uiSelectByWindow", "Atrav\u00e9s de uma janela"},
 		{"uiSelectAllFaces", "Todas as regi\u00f5es"},
@@ -211,6 +213,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"uiSelectAllParElem", "Todos os elem. planos"},
 		{"uiSelectAll", "Todos os elementos"},
 		{"uiUnselectAll", "Remove sele\u00e7\u00e3o"},
+		
 		
 		
 		// Menu View

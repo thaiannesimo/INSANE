@@ -127,34 +127,55 @@ public class BoundaryComposer implements Composable {
         Draw draw;
         int index;
         
-        ListIterator<Draw> itr = boundaryDrawList.listIterator();
-        while (itr.hasNext()) {
-        	draw = itr.next();
-        	if (draw.contains(p)) {
-        		if (draw.isSelected()) {
-        			draw.setSelected(false);
-        			index = selections.indexOf(draw.getRepresents());
-        			selections.remove(index);
-        			return;
-        		} else {
-        			draw.setSelected(true);
-        			selections.add(draw.getRepresents());
-        			return;
-        		}
-        	}
-        } // selection open faces
+        if (bondaryVisualizable.isSelectable()) {
+            ListIterator<Draw> itr = boundaryDrawList.listIterator();
+            while (itr.hasNext()) {
+            	draw = itr.next();
+            	if (draw.contains(p)) {
+            		if (draw.isSelected()) {
+            			draw.setSelected(false);
+            			index = selections.indexOf(draw.getRepresents());
+            			selections.remove(index);
+            			return;
+            		} else {
+            			draw.setSelected(true);
+            			selections.add(draw.getRepresents());
+            			return;
+            		}
+            	}
+            }
+        }
 	}
 
 //	****************************************************************************
 		
 	/** {@inheritDoc} */
-	public void selectAll() { 
+	public void selectAll() {
+//        ArrayList<Object> selections = this.view.getController().getSelection();
+//        Draw draw;
+//
+//        ListIterator<Draw> itr = boundaryDrawList.listIterator();
+//        while (itr.hasNext()) {
+//        	draw = itr.next();
+//            draw.setSelected(true);
+//            selections.add(draw.getRepresents());
+//        }
 	}
 	
 //	****************************************************************************	
 
 	/** {@inheritDoc} */
 	public void unSelectAll() {
+		ArrayList<Object> selections = this.view.getController().getSelection();
+	    Draw draw;
+
+        ListIterator<Draw> itr = boundaryDrawList.listIterator();
+        while (itr.hasNext()) {
+            draw = itr.next();
+            draw.setSelected(false);
+        }
+        
+        selections.clear();
 	}	
 
 //	****************************************************************************

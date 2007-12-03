@@ -60,6 +60,7 @@ public class SelectClearCommand implements Command {
     	intFrame.getView().getController().unSelectAll();
     	intFrame.getView().getDrawingArea().repaint();
 
+    	intFrame.getView().getViewState().getBoundaryVisualizable().setSelectable(true);
     	intFrame.getView().getViewState().getFaceVisualizable().setSelectable(true);
         intFrame.getView().getViewState().getEdgeVisualizable().setSelectable(true);
     	intFrame.getView().getViewState().getVertexVisualizable().setSelectable(true);

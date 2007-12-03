@@ -123,14 +123,14 @@ public class MeshPrepController extends Controller {
 	 	}
 	 	else 
 		{ 
+			BoundaryComposer boundaryComposer = new BoundaryComposer(this.getView(), meshModel);
+			boundaryComposer.getVisualizable().setIsOn(true);
+			this.addComposer(boundaryComposer);
+			
 			ElementsComposer elementsComposer = new ElementsComposer(this.getView(), meshModel);
 			elementsComposer.getVisualizable().setIsOn(true);
 			this.addComposer(elementsComposer);
 			
-			BoundaryComposer boundaryComposer = new BoundaryComposer(this.getView(), meshModel);
-			boundaryComposer.getVisualizable().setIsOn(true);
-			this.addComposer(boundaryComposer);
-
 			NodesComposer nodesComposer = new NodesComposer(this.getView(), meshModel);
 			nodesComposer.getVisualizable().setIsOn(true);
 			this.addComposer(nodesComposer);
@@ -443,25 +443,32 @@ public class MeshPrepController extends Controller {
      * @return false if there is no selected draw in the list.
      */
     @Override
-	public boolean isSelected()
-    {
+	public boolean isSelected() {
         Draw draw;
 
-        ListIterator<Draw> it_pts = this.getPointsDraw().listIterator();
-        while(it_pts.hasNext()) {
-            draw = it_pts.next();
+        ListIterator<Draw> itPts = this.getPointsDraw().listIterator();
+        while (itPts.hasNext()) {
+            draw = itPts.next();
             if (draw.isSelected()) {
                 return true;
             }
         }
 
-        ListIterator<Draw> it_fcs = this.getFacesDraw().listIterator();
-        while(it_fcs.hasNext()) {
-            draw = it_fcs.next();
+        ListIterator<Draw> itFcs = this.getFacesDraw().listIterator();
+        while (itFcs.hasNext()) {
+            draw = itFcs.next();
             if (draw.isSelected()) {
                 return true;
             }
-        }		
+        }
+        
+        ListIterator<Draw> itr = this.getBoundaryDraw().listIterator();
+        while (itr.hasNext()) {
+            draw = itr.next();
+            if (draw.isSelected()) {
+                return true;
+            }
+        }
 
         return false;
     }    
@@ -528,7 +535,16 @@ public class MeshPrepController extends Controller {
     {
     	ElementsComposer composer = (ElementsComposer)this.getComposer(ElementsComposer.ELEMENTS_COMPOSER);
         return composer.getFacesDrawList();
-    } 
+    }
+    
+//  ****************************************************************************
+
+    /** Return the boundaryDrawList. */
+    public ArrayList<Draw> getBoundaryDraw()
+    {
+    	BoundaryComposer composer = (BoundaryComposer)this.getComposer(BoundaryComposer.BOUNDARY_COMPOSER);
+        return composer.getBoundaryDrawList();
+    }     
     
 //  ****************************************************************************
 

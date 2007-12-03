@@ -60,6 +60,7 @@ public class SetSelectFacesCommand implements Command {
     	((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdSelect_msg22") +
     			                    "   " + bundle.getString("cmdSelect_msg0"));
     
+    	intFrame.getView().getViewState().getBoundaryVisualizable().setSelectable(false);
     	intFrame.getView().getViewState().getFaceVisualizable().setSelectable(true);
         intFrame.getView().getViewState().getEdgeVisualizable().setSelectable(false);
     	intFrame.getView().getViewState().getVertexVisualizable().setSelectable(false);

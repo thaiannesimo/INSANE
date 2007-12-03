@@ -1,6 +1,7 @@
 package br.ufmg.dees.insane.ui.rich.prep.view;
 
 import java.awt.Point;
+import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.ResourceBundle;
 
@@ -12,6 +13,7 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Loop;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.model.prep.mesh.mapping.Boundary;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.Arc;
@@ -129,6 +131,26 @@ public class InquiryView {
 		return msg;
 	}	
 	
+//  ****************************************************************************	
+	
+	/** 
+	 * Returns a string with the face information. 
+	 * @param boundary The boundary to be investigate.
+	 * @param bundle the current ResourceBundle.
+	 * @return msg A message with information about the boundary.
+	 */
+	public static String getBondaryInfo(Boundary boundary, ResourceBundle bundle) {
+		
+		int nPoints = boundary.getVertexBoundary().size();
+		String msg = "This boundary has " + nPoints + " vertex: | ";
+		
+		ArrayList<Vertex> vertexBondary = boundary.getVertexBoundary();
+		
+		for (int i = 0; i < vertexBondary.size(); i++) {
+			msg += vertexBondary.get(i).getId() + " | ";
+		}
+		return msg;
+	}
 	
 //  ****************************************************************************
 	

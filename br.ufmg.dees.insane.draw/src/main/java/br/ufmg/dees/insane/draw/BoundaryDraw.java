@@ -102,7 +102,7 @@ public class BoundaryDraw extends Draw {
             Point p = this.transform(points.get(j));
             shape.addPoint(p.x, p.y);
         }
-		g2.setStroke(new BasicStroke(lineWidth + 2, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+		g2.setStroke(new BasicStroke(lineWidth, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
 		g2.setColor(Color.RED);
 		g2.draw(shape);
     }
@@ -118,7 +118,23 @@ public class BoundaryDraw extends Draw {
     
     /** {@inheritDoc} */
 	public boolean contains(Point p) {
-    		return shape.contains(p);
+		
+		double xCenter = shape.getBounds().getCenterX();
+		double yCenter = shape.getBounds().getCenterY();
+		double w = shape.getBounds().getWidth();
+		double h = shape.getBounds().getHeight();
+		
+		if (w == 0) { w = 20; }
+		if (h == 0) { h = 20; }
+
+		Polygon shape2 = new Polygon();
+		shape2.addPoint((int) (xCenter - w / 2), (int) (yCenter - h / 2));
+		shape2.addPoint((int) (xCenter + w / 2), (int) (yCenter - h / 2));
+		shape2.addPoint((int) (xCenter + w / 2), (int) (yCenter + h / 2));
+		shape2.addPoint((int) (xCenter - w / 2), (int) (yCenter + h / 2));
+		
+		return ComputationalGeometry.pointInPolygon(p, shape2);
+
      }
 
 //  ****************************************************************************
