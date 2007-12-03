@@ -451,40 +451,111 @@ public class Axisymmetric extends Plane implements Serializable {
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getNonLinearInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
-		// TODO Auto-generated method stub
-		return null;
-	}
+		int nNos = n.getSize();
+		IMatrix invertJacobian;
+		IMatrix dG = new IMatrix(2, nNos);
+		IMatrix b = new IMatrix(5, (2 * nNos));
+		IVector x = new IVector(nNos);
+		dG.setZero();
+		b.setZero();
+		x.zero();
 
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix modifyNonLinearInternalVariableOperator(IMatrix e, IMatrix p) {
-		// TODO Auto-generated method stub
-		return null;
+		invertJacobian = this.invertJacobian(this.getJacobian(d, c));
+		dG.mul(invertJacobian, d);
+
+		c.getColumn(0, x);    // nodal x-coordinates
+		double r = x.dot(n);  // radius at the integration point
+
+		for (int i = 0; i < nNos; i++) {
+			b.setElement(0, (2 * i), dG.getElement(0, i));     // du/dr
+			b.setElement(1, (2 * i), dG.getElement(1, i));     // dv/dy
+			// u/r -> hoop strain
+			if (r < ZERO) {
+				b.setElement(2, (2 * i), b.getElement(0, (2 * i)));  
+			} else {
+				b.setElement(2, (2 * i), (n.getElement(i)) / r);
+			}
+			b.setElement(3, ((2 * i) + 1), dG.getElement(0, i));     // dv/dr
+			b.setElement(4, ((2 * i) + 1), dG.getElement(1, i));     // du/dy
+			
+		}
+
+		return (b);
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
-		// TODO Auto-generated method stub
-		return null;
+		int nNos = d.getNumCol();
+		IMatrix dG = new IMatrix(2, d.getNumCol());
+		IMatrix b = new IMatrix(4, (2 * nNos));
+		dG.setZero();
+		b.setZero();
+		IMatrix j1 = this.invertJacobian(this.getJacobian(d, c));
+		dG.mul(j1, d);
+		
+		IMatrix l = new IMatrix(2, 2);
+		l.mul(dG, u);
+		l.transpose();
+		
+		IVector x = new IVector(nNos);
+		IVector deltaX = new IVector(nNos);
+		x.zero();
+		deltaX.zero();
+		c.getColumn(0, x);    // nodal x-coordinates
+		u.getColumn(0, deltaX);    // nodal x-displacements
+		double r = x.dot(n);  // radius at the integration point
+		double l33Up = deltaX.dot(n);
+		double l33 = l33Up / r;
+		
+		for (int i = 0; i < nNos; i++) {
+			b.setElement(0, 2 * i, dG.getElement(0, i) * l.getElement(0, 0));
+			b.setElement(0, 2 * i + 1, dG.getElement(0, i) * l.getElement(1, 0));
+			b.setElement(1, 2 * i, dG.getElement(1, i) * l.getElement(0, 1));
+			b.setElement(1, 2 * i + 1, dG.getElement(1, i) * l.getElement(1, 1));
+			
+			// u/r -> hoop strain
+			if (r < ZERO) {
+				b.setElement(2, 2 * i, l33 * b.getElement(0, (2 * i)));  
+			} else {
+				b.setElement(2, 2 * i, l33 * (n.getElement(i)) / r);
+			}
+						
+			b.setElement(3, 2 * i, dG.getElement(0, i) * l.getElement(0, 1) + dG.getElement(1, i) * l.getElement(0, 0));
+			b.setElement(3, 2 * i + 1, dG.getElement(0, i) * l.getElement(1, 1) + dG.getElement(1, i) * l.getElement(1, 0));
+		}
+		return b;
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getNonLinearDualInternalVariablesMatrix(IVector a) {
-		// TODO Auto-generated method stub
-		return null;
+		IMatrix mat = new IMatrix(5, 5);
+		mat.setZero();
+		mat.setElement(0, 0, a.getElement(0));
+		mat.setElement(0, 1, a.getElement(3));
+		mat.setElement(1, 1, a.getElement(1));
+		mat.setElement(1, 0, a.getElement(3));
+		mat.setElement(2, 2, a.getElement(2));
+		mat.setElement(3, 2, a.getElement(0));
+		mat.setElement(3, 3, a.getElement(3));
+		mat.setElement(4, 3, a.getElement(1));
+		mat.setElement(4, 2, a.getElement(3));
+		
+		return mat;
 	}
 	
 	/** {@inheritDoc} */
 	@Override
 	public  IVector getEigenValues(IVector e) {
+		// TODO Auto-generated method stub
 		return null;	
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public  IMatrix getEigenVectors(IVector e) {
+		// TODO Auto-generated method stub
 		return null;
 	}
 
