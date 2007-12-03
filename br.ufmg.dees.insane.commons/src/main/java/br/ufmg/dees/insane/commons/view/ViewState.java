@@ -31,6 +31,7 @@ import java.awt.geom.Rectangle2D;
 import java.io.Serializable;
 
 import br.ufmg.dees.insane.commons.visualizable.AxisVisualizable;
+import br.ufmg.dees.insane.commons.visualizable.BoundaryVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.DegenerationVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.EdgeStateVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.EdgeVisualizable;
@@ -72,6 +73,7 @@ public class ViewState implements Serializable {
 	private RestraintsVisualizable restraintsVisualizable = new RestraintsVisualizable();
 	private RestraintsStateVisualizable restraintsStateVisualizable = new RestraintsStateVisualizable();
 	private AxisVisualizable axisVisualizable = new AxisVisualizable();
+	private BoundaryVisualizable boundaryVisualizable = new BoundaryVisualizable();
 
 	// the model file path
 	private transient String path = new String();
@@ -554,4 +556,19 @@ public class ViewState implements Serializable {
 		this.vertexStateVisualizable = vertexStateVisualizable;
 	}
 
+	/** The method return the boundaryVisualizable.
+	 * @return the boundaryVisualizable
+	 */
+	public BoundaryVisualizable getBoundaryVisualizable() {
+		return boundaryVisualizable;
+	}
+
+	/**
+	 * The method sets the boundaryVisualizable.
+	 * @param boundaryVisualizable the boundaryVisualizable to set
+	 */
+	public void setBoundaryVisualizable(BoundaryVisualizable boundaryVisualizable) {
+		this.boundaryVisualizable = boundaryVisualizable;
+	}
+	
 } // End Of This Class

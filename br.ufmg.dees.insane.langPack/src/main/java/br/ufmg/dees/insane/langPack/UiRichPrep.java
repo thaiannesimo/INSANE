@@ -994,6 +994,9 @@ public class UiRichPrep extends ListResourceBundle {
 		{"cmdParserGM_msg7", "Use only plane elements"},
 		{"cmdParserGM_msg8", "Combine elements: framed + plane"},
 		{"cmdParserGM_msg9", "First you must use the DIVIDE command over the circles."},
+		
+		// MakeBoundary
+		{"cmdMakeBoundary_msg1", "A new boundary was created: | "},
 
 		
 //------------------------------------------------------------------------------

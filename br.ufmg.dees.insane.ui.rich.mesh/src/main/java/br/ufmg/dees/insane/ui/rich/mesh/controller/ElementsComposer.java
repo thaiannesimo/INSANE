@@ -879,7 +879,6 @@ public class ElementsComposer implements Composable{
 
 	@Override
 	public Visualizable getVisualizable() {
-		// TODO Auto-generated method stub
 		return faceViewState;
 	}
 

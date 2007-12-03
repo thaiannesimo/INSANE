@@ -1002,6 +1002,9 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"cmdParserGM_msg8", "Combinar elementos: barras + planos"},
 		{"cmdParserGM_msg9", "Primeiro voc\u00ea deve usar o comando DIVIDE sobre os c\u00edrculos."},
 		
+		// MakeBoundary
+		{"cmdMakeBoundary_msg1", "Uma nova fronteira foi criada: | "},
+		
 		
 //------------------------------------------------------------------------------
 //                  Commands to FEM Model

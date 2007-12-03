@@ -32,13 +32,11 @@ package br.ufmg.dees.insane.model.prep.mesh;
 import java.util.ArrayList;
 import java.util.ListIterator;
 
-import javax.swing.JOptionPane;
-
 import br.ufmg.dees.insane.model.prep.PrepModel;
 import br.ufmg.dees.insane.model.prep.mesh.load.MeshLoadCombination;
 import br.ufmg.dees.insane.model.prep.mesh.load.MeshLoading;
+import br.ufmg.dees.insane.model.prep.mesh.mapping.Boundary;
 import br.ufmg.dees.insane.model.prep.mesh.material.MeshMaterial;
-import br.ufmg.dees.insane.model.prep.mesh.section.MeshLayersSection;
 import br.ufmg.dees.insane.model.prep.mesh.section.MeshSection;
 
 /** This class represents the mesh model for the pre-processor.
@@ -54,6 +52,9 @@ public class MeshPrepModel extends PrepModel {
 	
 	/** This is a key to know if the model has combined elements.*/
 	private String combinedElemType;
+	
+	/** This Model's Boundary list. */
+	private ArrayList<Boundary> boundaryList = new ArrayList<Boundary>();
 
 	/** This Model's AnalysisModel list. */
 	private ArrayList<String> analysisModels = new ArrayList<String>();
@@ -230,7 +231,6 @@ public class MeshPrepModel extends PrepModel {
 	
 //  ****************************************************************************	
 
-
 	/**
 	 * @return the combinedElemType
 	 */
@@ -245,9 +245,29 @@ public class MeshPrepModel extends PrepModel {
 		this.combinedElemType = combinedElemType;
 	}
 	
+	
+//  ****************************************************************************	
+	
+	/**
+	 * @return the boundaryList
+	 */
+	public ArrayList<Boundary> getBoundaryList() {
+		return boundaryList;
+	}
+
+	/**
+	 * @param b the boundary to be added.
+	 */
+	public void addBoundary(Boundary b) {
+		this.boundaryList.add(b);
+	}	
+	
 
 //  ****************************************************************************
 	
+	/**
+	 * @return nodekeys.
+	 */
 	public ArrayList<String> getNodeKeys() {
 		ArrayList<String> nodekeys = new ArrayList<String>(10);
 		nodekeys.add("RESTRAINTS");
@@ -265,6 +285,9 @@ public class MeshPrepModel extends PrepModel {
 	
 //  ****************************************************************************
 	
+	/**
+	 * @return elementkeys
+	 */
 	public ArrayList<String> getElementKeys() {
 		ArrayList<String> elementkeys = new ArrayList<String>(8);
 		elementkeys.add("ANALYSISMODEL");

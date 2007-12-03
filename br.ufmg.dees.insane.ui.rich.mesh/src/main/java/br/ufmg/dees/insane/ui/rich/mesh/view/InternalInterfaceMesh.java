@@ -86,6 +86,8 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.command.ElementPointLoadsCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ExitCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.HideSelectedCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ListElementsCommand;
+import br.ufmg.dees.insane.ui.rich.mesh.view.command.MakeBoundaryCommand;
+import br.ufmg.dees.insane.ui.rich.mesh.view.command.MapBilinearCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.MeshModelListCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ModelCrossSectionCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ModelLoadinglListCommand;
@@ -193,6 +195,8 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	private Command cmdDivideOpenFace = new DivideFramedCommand(this);
 	private Command cmdDivideFaceBoundary = new DivideFaceBoundaryCommand(this);
 	private Command cmdL2ToL3OrL4 = new DivideElemL2Command(this);
+	private Command cmdBilinearMap = new MapBilinearCommand(this);
+	private Command cmdMakeBoundary = new MakeBoundaryCommand(this);
 	
 	
 	// Node Attribute Commands
@@ -419,7 +423,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
     private static CmdButton btnDivideFramed = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Divide16.gif")));
     private static CmdButton btnDivideBoundary = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/DivideFace16.gif")));
     private static CmdButton btnL3L4 = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ElemL3L4.gif")));
-	private static CmdButton btnMkCurve = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/AddCurve16.gif")));
+	private static CmdButton btnMkBoundary = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/AddCurve16.gif")));
 	private static CmdButton btnMkRegion2 = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Lofting16.gif")));
 	private static CmdButton btnMkRegion3 = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Trilinear16.gif")));
 	private static CmdButton btnMkRegion4 = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Bilinear16.gif")));
@@ -799,7 +803,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 		itemMkRegion3.setText(bundle.getString("uiMesh_MkRegion3"));
 		itemMkRegion4.setText(bundle.getString("uiMesh_MkRegion4"));
 		
-		btnMkCurve.setToolTipText(bundle.getString("uiMesh_MkCurve"));
+		btnMkBoundary.setToolTipText(bundle.getString("uiMesh_MkCurve"));
 		btnMkRegion2.setToolTipText(bundle.getString("uiMesh_MkRegion2"));
 		btnMkRegion3.setToolTipText(bundle.getString("uiMesh_MkRegion3"));
 		btnMkRegion4.setToolTipText(bundle.getString("uiMesh_MkRegion4"));
@@ -1560,11 +1564,11 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 			
 		meshToolBar.addSeparator();	
 
-  		meshToolBar.add(btnMkCurve);
-  			setDimensionButtons(btnMkCurve);
-  			btnMkCurve.removeListeners();
-  			btnMkCurve.setCommand(cmdInformation);
-  			btnMkCurve.addActionListener(this);
+  		meshToolBar.add(btnMkBoundary);
+  			setDimensionButtons(btnMkBoundary);
+  			btnMkBoundary.removeListeners();
+  			btnMkBoundary.setCommand(cmdMakeBoundary);
+  			btnMkBoundary.addActionListener(this);
 
   		meshToolBar.add(btnMkRegion2);
   			setDimensionButtons(btnMkRegion2);
@@ -1581,7 +1585,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
   		meshToolBar.add(btnMkRegion4);
   			setDimensionButtons(btnMkRegion4);
   			btnMkRegion4.removeListeners();
-  			btnMkRegion4.setCommand(cmdInformation);
+  			btnMkRegion4.setCommand(cmdBilinearMap);
   			btnMkRegion4.addActionListener(this);
   			
   		if (this.getController().getMeshModel().getDataStructure().getNumberOfFaces() == 0)
@@ -1589,9 +1593,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
   			btnMkRegion2.setEnabled(false);
   			btnMkRegion3.setEnabled(false);
   			btnMkRegion4.setEnabled(false);
-  		}
-  		else
-  		{
+  		} else {
   			btnMkRegion2.setEnabled(true);
   			btnMkRegion3.setEnabled(true);
   			btnMkRegion4.setEnabled(true);
