@@ -79,42 +79,52 @@ public class MakeBoundaryCommand implements Command {
     	this.vertexList = new ArrayList<Vertex>();
     	this.meshModel = intFrame.getController().getMeshModel();
     	
-    	this.selected = controller.getSelection();
-    	
-		if (!selected.isEmpty()) {  
-			for (int i = 0; i < selected.size(); i++) {
-				Object obj = selected.get(i);
-				if (obj instanceof Vertex) {
-					Vertex v = (Vertex) obj;
-					vertexList.add(v);
-				}
-			}
-		}
+    	if (meshModel.getBoundaryList().size() <= 4) {
+        	
+    		this.selected = controller.getSelection();
+        	
+    		if (!selected.isEmpty()) {  
+    			for (int i = 0; i < selected.size(); i++) {
+    				Object obj = selected.get(i);
+    				if (obj instanceof Vertex) {
+    					Vertex v = (Vertex) obj;
+    					vertexList.add(v);
+    				}
+    			}
+    		}
 
-		if (!vertexList.isEmpty()) {
-			
-			newBoundary = new Boundary();
-			
-			String msg = "";
-			for (int i = 0; i < vertexList.size(); i++) {
-				Vertex v = vertexList.get(i);
-				newBoundary.getVertexBoundary().add(v);
-				msg += v.getId() + " | ";
-			}
-			
-			meshModel.addBoundary(newBoundary);
-			
-			frame.getStatusBar().addText(bundle.getString("cmdMakeBoundary_msg1") + msg);
-			controller.unSelectAll();
-			//da.repaint();
-			controller.getMeshModel().update();
-		} else {
-			String msg = bundle.getString("cmdSelect_msg18");
+    		if (!vertexList.isEmpty()) {
+    			
+    			newBoundary = new Boundary();
+    			
+    			String msg = "";
+    			for (int i = 0; i < vertexList.size(); i++) {
+    				Vertex v = vertexList.get(i);
+    				newBoundary.getVertexBoundary().add(v);
+    				msg += v.getId() + " | ";
+    			}
+    			
+    			meshModel.addBoundary(newBoundary);
+    			
+    			frame.getStatusBar().addText(bundle.getString("cmdMakeBoundary_msg1") + msg);
+    			controller.unSelectAll();
+    			controller.getMeshModel().update();
+    		} else {
+    			String msg = bundle.getString("cmdSelect_msg18");
+    			JOptionPane.showMessageDialog(null, msg,
+    					bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
+    			controller.unSelectAll();
+    			da.repaint();
+    		}
+    	} else {
+			String msg = "Already exist four boundaries defined. Choose a mapping.";//bundle.getString("xxx");
 			JOptionPane.showMessageDialog(null, msg,
 					bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
 			controller.unSelectAll();
 			da.repaint();
-		}
+    	}
+    	
+
     }
     
 //  ****************************************************************************	

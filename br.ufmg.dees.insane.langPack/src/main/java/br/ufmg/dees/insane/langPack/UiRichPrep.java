@@ -110,12 +110,12 @@ public class UiRichPrep extends ListResourceBundle {
 		// Menu Mesh
 		{"uiMesh", "Mesh"},
 		{"uiMesh_SetAttributes", "Define attributes..."},
-		{"uiMesh_MkBoundary", "Define curve"},
-		{"uiMesh_DelBoundary", "Remove curve"},
-		{"uiMesh_MkRegion2", "Region Lofting"},
-		{"uiMesh_MkRegion3", "Region Trilinear"},
-		{"uiMesh_MkRegion4", "Region Bilinear"},
-		{"uiMesh_L2ToL3OrL4", "Transf. L2 at L3/L4..."},
+		{"uiMesh_MkBoundary", "Define boundary to region"},
+		{"uiMesh_DelBoundary", "Remove boundary from region"},
+		{"uiMesh_MkRegion2", "Map. Transfinite Lofting"},
+		{"uiMesh_MkRegion3", "Map. Transfinite Trilinear"},
+		{"uiMesh_MkRegion4", "Map. Transfinite Bilinear"},
+		{"uiMesh_L2ToL3OrL4", "Transform. L2 at L3/L4..."},
 
 
 		// Menu Node

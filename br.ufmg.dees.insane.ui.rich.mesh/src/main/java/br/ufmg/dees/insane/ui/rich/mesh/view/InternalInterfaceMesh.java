@@ -98,6 +98,7 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.command.NodalLoadsCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.NodeAttributesCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.NotImplementedCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.OpenMeshCommand;
+import br.ufmg.dees.insane.ui.rich.mesh.view.command.RemoveBoundaryCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.SaveFileAsCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.SaveFileCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.SelectAllEdgesCommand;
@@ -198,6 +199,8 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	private Command cmdL2ToL3OrL4 = new DivideElemL2Command(this);
 	private Command cmdBilinearMap = new MapBilinearCommand(this);
 	private Command cmdMakeBoundary = new MakeBoundaryCommand(this);
+	private Command cmdDelBoundary = new RemoveBoundaryCommand(this);
+	
 	
 	
 	// Node Attribute Commands
@@ -1340,12 +1343,12 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
     	
     	menuMesh.add(itemMkBoundary);
     		itemMkBoundary.removeListeners();
-    		itemMkBoundary.setCommand(cmdInformation);
+    		itemMkBoundary.setCommand(cmdMakeBoundary);
     		itemMkBoundary.addActionListener(this); 
     		
         menuMesh.add(itemDelBoundary);
         	itemDelBoundary.removeListeners();
-        	itemDelBoundary.setCommand(cmdInformation);
+        	itemDelBoundary.setCommand(cmdDelBoundary);
         	itemDelBoundary.addActionListener(this);     		
 
     	menuMesh.add(itemMkRegion2);

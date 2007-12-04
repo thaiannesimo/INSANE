@@ -123,13 +123,13 @@ public class MeshPrepController extends Controller {
 	 	}
 	 	else 
 		{ 
-			BoundaryComposer boundaryComposer = new BoundaryComposer(this.getView(), meshModel);
-			boundaryComposer.getVisualizable().setIsOn(true);
-			this.addComposer(boundaryComposer);
-			
 			ElementsComposer elementsComposer = new ElementsComposer(this.getView(), meshModel);
 			elementsComposer.getVisualizable().setIsOn(true);
 			this.addComposer(elementsComposer);
+			
+			BoundaryComposer boundaryComposer = new BoundaryComposer(this.getView(), meshModel);
+			boundaryComposer.getVisualizable().setIsOn(true);
+			this.addComposer(boundaryComposer);
 			
 			NodesComposer nodesComposer = new NodesComposer(this.getView(), meshModel);
 			nodesComposer.getVisualizable().setIsOn(true);
