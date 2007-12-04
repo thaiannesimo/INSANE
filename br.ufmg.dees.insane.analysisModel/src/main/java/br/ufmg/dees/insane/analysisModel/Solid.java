@@ -69,15 +69,15 @@ public class Solid implements AnalysisModel, Serializable {
 		dG.mul(invertJacobian, d);
 
 		for (int i = 0; i < nNos; i++) {
-			b.setElement(0, (3 * i),     dG.getElement(0, i));  // du/dx
-			b.setElement(1, ((3 * i) + 1), dG.getElement(1, i));  // dv/dy
-			b.setElement(2, ((3 * i) + 2), dG.getElement(2, i));  // dw/dz
-			b.setElement(3, (3 * i),     dG.getElement(1, i));  // du/dy
-			b.setElement(3, ((3 * i) + 1), dG.getElement(0, i));  // dv/dx
-			b.setElement(4, (3 * i),     dG.getElement(2, i));  // du/dz
-			b.setElement(4, ((3 * i) + 2), dG.getElement(0, i));  // dw/dx
-			b.setElement(5, ((3 * i) + 1), dG.getElement(2, i));  // dv/dz
-			b.setElement(5, ((3 * i) + 2), dG.getElement(1, i));  // dw/dy
+			b.setElement(0, (3 * i), dG.getElement(0, i)); 		 // du/dx
+			b.setElement(1, ((3 * i) + 1), dG.getElement(1, i)); // dv/dy
+			b.setElement(2, ((3 * i) + 2), dG.getElement(2, i)); // dw/dz
+			b.setElement(3, (3 * i), dG.getElement(1, i)); 		 // du/dy
+			b.setElement(3, ((3 * i) + 1), dG.getElement(0, i)); // dv/dx
+			b.setElement(4, (3 * i), dG.getElement(2, i));		 // du/dz
+			b.setElement(4, ((3 * i) + 2), dG.getElement(0, i)); // dw/dx
+			b.setElement(5, ((3 * i) + 1), dG.getElement(2, i)); // dv/dz
+			b.setElement(5, ((3 * i) + 2), dG.getElement(1, i)); // dw/dy
 		}
 		return b;
 	}
@@ -85,7 +85,43 @@ public class Solid implements AnalysisModel, Serializable {
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
-		return getInternalVariableOperator(d, d2, n, c);
+		
+		int nNos = d.getNumCol();
+		IMatrix invertJacobian;
+		IMatrix dG = new IMatrix(3, d.getNumCol());
+		IMatrix b = new IMatrix(6, (3 * nNos));
+		dG.setZero();
+		b.setZero();
+
+		invertJacobian = this.invertJacobian(this.getJacobian(d, c));
+		dG.mul(invertJacobian, d);
+		
+		IMatrix l = new IMatrix(3, 3);
+		l.mul(dG, u);
+		l.transpose();
+		
+		for (int i = 0; i < nNos; i++) {
+			b.setElement(0, 2 * i, dG.getElement(0, i) * l.getElement(0, 0));
+			b.setElement(1, 2 * i, dG.getElement(1, i) * l.getElement(0, 1));
+			b.setElement(2, 2 * i, dG.getElement(2, i) * l.getElement(0, 2));
+			b.setElement(3, 2 * i, dG.getElement(1, i) * l.getElement(0, 0) + dG.getElement(0, i) * l.getElement(0, 1));
+			b.setElement(4, 2 * i, dG.getElement(2, i) * l.getElement(0, 0) + dG.getElement(0, i) * l.getElement(0, 2));
+			b.setElement(5, 2 * i, dG.getElement(2, i) * l.getElement(0, 1) + dG.getElement(1, i) * l.getElement(0, 2));
+			b.setElement(0, (2 * i) + 1, dG.getElement(0, i) * l.getElement(1, 0));
+			b.setElement(1, (2 * i) + 1, dG.getElement(1, i) * l.getElement(1, 1));
+			b.setElement(2, (2 * i) + 1, dG.getElement(2, i) * l.getElement(1, 2));
+			b.setElement(3, (2 * i) + 1, dG.getElement(1, i) * l.getElement(1, 0) + dG.getElement(0, i) * l.getElement(1, 1));
+			b.setElement(4, (2 * i) + 1, dG.getElement(2, i) * l.getElement(1, 0) + dG.getElement(0, i) * l.getElement(1, 2));
+			b.setElement(5, (2 * i) + 1, dG.getElement(2, i) * l.getElement(1, 1) + dG.getElement(1, i) * l.getElement(1, 2));
+			b.setElement(0, (2 * i) + 2, dG.getElement(0, i) * l.getElement(2, 0));
+			b.setElement(1, (2 * i) + 2, dG.getElement(1, i) * l.getElement(2, 1));
+			b.setElement(2, (2 * i) + 2, dG.getElement(2, i) * l.getElement(2, 2));
+			b.setElement(3, (2 * i) + 2, dG.getElement(1, i) * l.getElement(2, 0) + dG.getElement(0, i) * l.getElement(2, 1));
+			b.setElement(4, (2 * i) + 2, dG.getElement(2, i) * l.getElement(2, 0) + dG.getElement(0, i) * l.getElement(2, 2));
+			b.setElement(5, (2 * i) + 2, dG.getElement(2, i) * l.getElement(2, 1) + dG.getElement(1, i) * l.getElement(2, 2));
+		}
+		
+		return b;
 	}
 
 	/** {@inheritDoc} */
@@ -240,21 +276,18 @@ public class Solid implements AnalysisModel, Serializable {
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix modifyInternalVariableOperator(IMatrix e, IMatrix p) {
-		// TODO Auto-generated method stub
 		return e;
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix modifyDualInternalVariableOperator(IMatrix e, GeometricProperties gps) {
-		// TODO Auto-generated method stub
 		return e;
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public IVector modifyDualInternalVariableVector(IVector s, GeometricProperties gps) {
-		// TODO Auto-generated method stub
 		return s;
 	}
 
@@ -384,10 +417,9 @@ public class Solid implements AnalysisModel, Serializable {
 	}
 
 	/**
-	 * completar.
-	 * @param e completar
-	 * @param b completar
-	 * @return completar
+	 * @param e e
+	 * @param b b
+	 * @return deviatoric internal variable
 	 */
 	public IVector getDeviatoricInternalVariable(IVector e, IMatrix b) {
 		IVector deviatoric = new IVector(4);
@@ -603,35 +635,76 @@ public class Solid implements AnalysisModel, Serializable {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getNonLinearInternalVariableOperator(IMatrix d, IMatrix d2,
-			IVector n, IMatrix c) {
-		// TODO Auto-generated method stub
-		return null;
+	public IMatrix getNonLinearInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
+		int nNos = d.getNumCol();
+		IMatrix invertJacobian;
+		IMatrix dG = new IMatrix(3, d.getNumCol());
+		IMatrix b = new IMatrix(9, (3 * nNos));
+		IMatrix bTilde = new IMatrix(3, 3 * nNos - 2);
+		dG.setZero();
+		b.setZero();
+		bTilde.setZero();
+
+		invertJacobian = this.invertJacobian(this.getJacobian(d, c));
+		dG.mul(invertJacobian, d);
+
+		for (int i = 0; i < nNos; i++) {
+			bTilde.setElement(0, 3 * i, dG.getElement(0, i));  // du/dx
+			bTilde.setElement(1, 3 * i, dG.getElement(1, i));  // dv/dy
+			bTilde.setElement(2, 3 * i, dG.getElement(2, i));  // dw/dz
+		}
+		
+		bTilde.copySubMatrix(0, 0, 3, 3 * nNos - 2, 0, 0, b);
+		bTilde.copySubMatrix(0, 0, 3, 3 * nNos - 2, 3, 1, b);
+		bTilde.copySubMatrix(0, 0, 3, 3 * nNos - 2, 6, 2, b);
+		
+		return b;
+
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix modifyNonLinearInternalVariableOperator(IMatrix e, IMatrix p) {
-		// TODO Auto-generated method stub
-		return null;
+		return e;
 	}
 	
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getNonLinearDualInternalVariablesMatrix(IVector a) {
-		// TODO Auto-generated method stub
-		return null;
+		
+		IMatrix mat = new IMatrix(9, 9);
+		IMatrix matTilde = new IMatrix(3, 3);
+		mat.setZero();
+		matTilde.setZero();
+		
+		matTilde.setElement(0, 0, a.getElement(0));
+		matTilde.setElement(0, 1, a.getElement(3));
+		matTilde.setElement(0, 2, a.getElement(4));
+		matTilde.setElement(1, 0, a.getElement(3));
+		matTilde.setElement(1, 1, a.getElement(1));
+		matTilde.setElement(1, 2, a.getElement(5));
+		matTilde.setElement(2, 0, a.getElement(4));
+		matTilde.setElement(2, 1, a.getElement(5));
+		matTilde.setElement(2, 2, a.getElement(2));
+		
+		matTilde.copySubMatrix(0, 0, 3, 3, 0, 0, mat);
+		matTilde.copySubMatrix(0, 0, 3, 3, 3, 3, mat);
+		matTilde.copySubMatrix(0, 0, 3, 3, 6, 6, mat);
+		
+		return mat;
 	}
 	
 	/** {@inheritDoc} */
 	@Override
 	public  IVector getEigenValues(IVector e) {
-		return null;	
+		// TODO
+		return null;
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public  IMatrix getEigenVectors(IVector e) {
+		//TODO
 		return null;
 	}
 
