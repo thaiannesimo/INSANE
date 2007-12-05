@@ -47,6 +47,7 @@ public class ModalVibration extends Observable implements Solution, ModalSolutio
 	private Assembler assembler;
 	private String label;
 	private IModal modalSolver;
+	private LoadCombination loadCombination;
 
 	/**The current mode.*/
 	private int currentMode;
@@ -209,15 +210,13 @@ public class ModalVibration extends Observable implements Solution, ModalSolutio
 	/** {@inheritDoc} */
 	@Override
 	public LoadCombination getLoadCombination() {
-		// TODO Auto-generated method stub
-		return null;
+		return loadCombination;
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public void setLoadCombination(LoadCombination loadCombination) {
-		// TODO Auto-generated method stub
-		
+		this.getAssembler().getModel().setCurrentLoadCombination(loadCombination.getLabel());
 	}
 
 }
