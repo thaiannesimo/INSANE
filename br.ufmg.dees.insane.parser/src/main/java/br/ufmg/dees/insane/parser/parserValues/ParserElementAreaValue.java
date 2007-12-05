@@ -57,7 +57,6 @@ public class ParserElementAreaValue extends ParserElementValue {
 	@Override
 	public ArrayList<Double> getValues(Shape shape, IVector values) {
 		ArrayList<Double> result = new ArrayList<Double>();
-
 		if (shape instanceof NCSTriangular) {
 			double delta1 = 0.1;
 			double delta2 = 0.1;

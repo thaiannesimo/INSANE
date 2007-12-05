@@ -325,7 +325,7 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 	 */
 	@SuppressWarnings("unchecked")
 	private ArrayList<Patch> fillLoadCases(FemModel fem, ArrayList<Patch> patches) {
-
+		System.out.println("Passou 1");
 		LoadCombination loadComb = fem.getLoadCombination(fem.getCurrentLoadCombination());
 
 		ArrayList<String> elmPointLodasKey = new ArrayList<String>();
@@ -364,8 +364,8 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 			patch.setValue((Element.POINT_DUAL_VARIABLE + "-Keys"), elmPointLodasKey);
 
 			//Fill the elements line dual variable
-			for (int j = 0; j < loading.getElmPointLoads().keySet().size(); j++) {
-				Element element = ((Element) loading.getElmPointLoads().keySet().toArray()[j]);
+			for (int j = 0; j < loading.getElmLineLoads().keySet().size(); j++) {
+				Element element = ((Element) loading.getElmLineLoads().keySet().toArray()[j]);
 				patch = getPatch(element.getLabel(), patches);
 
 				if (element.getElementValues().containsKey(Element.LINE_DUAL_VARIABLE)) {
@@ -379,28 +379,28 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 			patch.setValue((Element.LINE_DUAL_VARIABLE + "-Keys"), elmLineLodasKey);
 
 			//Fill the elements area dual variable
-			for (int j = 0; j < loading.getElmPointLoads().keySet().size(); j++) {
-				Element element = ((Element) loading.getElmPointLoads().keySet().toArray()[j]);
+			for (int j = 0; j < loading.getElmAreaLoads().keySet().size(); j++) {
+				Element element = ((Element) loading.getElmAreaLoads().keySet().toArray()[j]);
 				patch = getPatch(element.getLabel(), patches);
 
 				if (element.getElementValues().containsKey(Element.AREA_DUAL_VARIABLE)) {
-					ParserElementAreaValue parserElementLineValue = new ParserElementAreaValue(element, loading.getElmAreaLoad(element));
-					ArrayList<IValue> values = parserElementLineValue.computeValues();
+					ParserElementAreaValue parserElementAreaValue = new ParserElementAreaValue(element, loading.getElmAreaLoad(element));
+					ArrayList<IValue> values = parserElementAreaValue.computeValues();
 					elmAreaLodasKey.add((Element.AREA_DUAL_VARIABLE + "-" + loadCaseLabel));
 					patch.setValue((Element.AREA_DUAL_VARIABLE + "-" + loadCaseLabel), values);
 				}
 			}
 
 			patch.setValue((Element.AREA_DUAL_VARIABLE + "-Keys"), elmAreaLodasKey);
-
+			
 			//Fill the elements volume dual variable
-			for (int j = 0; j < loading.getElmPointLoads().keySet().size(); j++) {
-				Element element = ((Element) loading.getElmPointLoads().keySet().toArray()[j]);
+			for (int j = 0; j < loading.getElmVolumeLoads().keySet().size(); j++) {
+				Element element = ((Element) loading.getElmVolumeLoads().keySet().toArray()[j]);
 				patch = getPatch(element.getLabel(), patches);
 
 				if (element.getElementValues().containsKey(Element.VOLUME_DUAL_VARIABLE)) {
-					ParserElementVolumeValue parserElementLineValue = new ParserElementVolumeValue(element, loading.getElmVolumeLoad(element));
-					ArrayList<IValue> values = parserElementLineValue.computeValues();
+					ParserElementVolumeValue parserElementVolumeValue = new ParserElementVolumeValue(element, loading.getElmVolumeLoad(element));
+					ArrayList<IValue> values = parserElementVolumeValue.computeValues();
 					elmVolumeLodasKey.add((Element.VOLUME_DUAL_VARIABLE + "-" + loadCaseLabel));
 					patch.setValue((Element.VOLUME_DUAL_VARIABLE + "-" + loadCaseLabel), values);
 				}
