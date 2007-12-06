@@ -42,8 +42,8 @@ public class ReissnerMindlinPlateTest extends TestCase {
     private IMatrix e;
     private IMatrix d;  private IVector n;  private IMatrix c;
 
-    private IVector iV = new IVector(5);
-    private IVector a = new IVector(6);
+    private final IVector iV = new IVector(5);
+    private final IVector a = new IVector(6);
     private IMatrix a1;
     
     /** {@inheritDoc} */
@@ -156,7 +156,7 @@ public class ReissnerMindlinPlateTest extends TestCase {
     	b.setElement(4, 8, 0.25);  
     	b.setElement(4, 11, 0.25);
     	
-		assertEquals(b, rMP.getInternalVariableOperator(d, null, n, c)); 
+		assertEquals(b, rMP.getInternalVariablesOperator(d, null, n, c)); 
     }
     
     /**
@@ -179,7 +179,7 @@ public class ReissnerMindlinPlateTest extends TestCase {
     	n1.setElement(2, 8, 0.25);
     	n1.setElement(2, 11, 0.25);
     	
-    	assertEquals(n1, rMP.getStateVariableOperator(d, n, c));
+    	assertEquals(n1, rMP.getStateVariablesOperator(d, n, c));
     }
     
     /**
@@ -225,7 +225,7 @@ public class ReissnerMindlinPlateTest extends TestCase {
 		d1.setElement(3, 3, (5 * g / 6));
 		d1.setElement(4, 4, (5 * g / 6));
 		
-		assertEquals(d1, rMP.getDualInternalVariableOperator(e)); 
+		assertEquals(d1, rMP.getDualInternalVariablesOperator(e)); 
     }
 
     /**
@@ -261,7 +261,7 @@ public class ReissnerMindlinPlateTest extends TestCase {
 		
 		IMatrix auxDM = new IMatrix(5, 5);
 		auxDM.setZero();
-		auxDM = rMP.modifyDualInternalVariableOperator(rMP.getDualInternalVariableOperator(e), gps);
+		auxDM = rMP.modifyDualInternalVariablesOperator(rMP.getDualInternalVariablesOperator(e), gps);
 		
 		assertEquals(dM, auxDM); 
 	}

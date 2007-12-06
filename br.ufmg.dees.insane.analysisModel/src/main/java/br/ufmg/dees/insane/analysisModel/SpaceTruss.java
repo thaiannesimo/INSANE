@@ -57,7 +57,7 @@ public class SpaceTruss extends FrameElmAnalysis {
 	
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
+	public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
 		IMatrix b = new IMatrix(3,  6);
 		b.setElement(0, 0, d.getElement(0, 0));
 		b.setElement(0, 3, d.getElement(3, 0));
@@ -70,7 +70,7 @@ public class SpaceTruss extends FrameElmAnalysis {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getDualInternalVariableOperator(IMatrix e) {
+	public IMatrix getDualInternalVariablesOperator(IMatrix e) {
 		IMatrix d = new IMatrix(3, 3);
 		d.setElement(0, 0, e.getElement(0, 0));
 		d.setElement(1, 1, e.getElement(0, 0));
@@ -80,7 +80,7 @@ public class SpaceTruss extends FrameElmAnalysis {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix modifyDualInternalVariableOperator(IMatrix e, GeometricProperties gps) {
+	public IMatrix modifyDualInternalVariablesOperator(IMatrix e, GeometricProperties gps) {
 		e.setElement(0, 0, e.getElement(0, 0) * gps.getArea());
 		e.setElement(1, 1, e.getElement(1, 1) * gps.getArea());
 		e.setElement(2, 2, e.getElement(2, 2) * gps.getArea());
@@ -89,7 +89,7 @@ public class SpaceTruss extends FrameElmAnalysis {
 
 	/** {@inheritDoc} */
 	@Override
-	public IVector modifyDualInternalVariableVector(IVector s, GeometricProperties gps) {
+	public IVector modifyDualInternalVariablesVector(IVector s, GeometricProperties gps) {
 		s.setElement(0, s.getElement(0) * gps.getArea());
 		s.setElement(1, s.getElement(1) * gps.getArea());
 		s.setElement(2, s.getElement(2) * gps.getArea());
@@ -98,7 +98,7 @@ public class SpaceTruss extends FrameElmAnalysis {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getStateVariableOperator(IMatrix n2, IVector n1, IMatrix c) {
+	public IMatrix getStateVariablesOperator(IMatrix n2, IVector n1, IMatrix c) {
 		if (n2 == null) {
 			n2 = new IMatrix(2, 1);
 		}

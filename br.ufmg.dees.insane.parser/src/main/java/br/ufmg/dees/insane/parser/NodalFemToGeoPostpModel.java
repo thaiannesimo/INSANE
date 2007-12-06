@@ -325,7 +325,6 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 	 */
 	@SuppressWarnings("unchecked")
 	private ArrayList<Patch> fillLoadCases(FemModel fem, ArrayList<Patch> patches) {
-		System.out.println("Passou 1");
 		LoadCombination loadComb = fem.getLoadCombination(fem.getCurrentLoadCombination());
 
 		ArrayList<String> elmPointLodasKey = new ArrayList<String>();
@@ -347,7 +346,7 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 
 				if (element.getElementValues().containsKey(Element.POINT_DUAL_VARIABLE)) {
 					StringPointValues doflabels = (StringPointValues) element.getIncidence().get(0).getNodeValues(Node.DOF_LABELS);
-					ArrayList<PointLoad> loads = (ArrayList<PointLoad>) loading.getElmPointLoad(element);
+					ArrayList<PointLoad> loads = loading.getElmPointLoad(element);
 					ArrayList<IValue> values = new ArrayList<IValue>();
 					for (int l = 0; l < loads.size(); l++) {
 						PointLoad pointload = loads.get(l);

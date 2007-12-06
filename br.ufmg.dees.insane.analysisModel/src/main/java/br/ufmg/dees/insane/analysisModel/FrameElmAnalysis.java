@@ -202,15 +202,15 @@ public abstract class FrameElmAnalysis implements AnalysisModel, Serializable {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix modifyInternalVariableOperator(IMatrix e, IMatrix p) {
+	public IMatrix modifyInternalVariablesOperator(IMatrix e, IMatrix p) {
 		//Does not modify the specified IMatrix
 		return e;
 	}
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
-		return this.getInternalVariableOperator(d, d2, n, c);
+	public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
+		return this.getInternalVariablesOperator(d, d2, n, c);
 	}
 
 	/** {@inheritDoc} */
@@ -376,14 +376,14 @@ public abstract class FrameElmAnalysis implements AnalysisModel, Serializable {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getNonLinearInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
+	public IMatrix getNonLinearInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix modifyNonLinearInternalVariableOperator(IMatrix e, IMatrix p) {
+	public IMatrix modifyNonLinearInternalVariablesOperator(IMatrix e, IMatrix p) {
 		// TODO Auto-generated method stub
 		return null;
 	}
@@ -404,6 +404,19 @@ public abstract class FrameElmAnalysis implements AnalysisModel, Serializable {
 	/** {@inheritDoc} */
 	@Override
 	public  IMatrix getEigenVectors(IVector e) {
+		return null;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix modifyNonLinearDualInternalVariablesMatrix(IMatrix e, GeometricProperties gps) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public IVector modifyNonLinearDualInternalVariablesVector(IVector e, GeometricProperties gps) {
 		return null;
 	}
 	

@@ -57,7 +57,7 @@ public class Heterosis extends ReissnerMindlinPlate implements Serializable {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
+	public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
 		IMatrix dG = new IMatrix(2, d.getNumCol());
 		IMatrix auxB = new IMatrix(5, 27);
 
@@ -109,7 +109,7 @@ public class Heterosis extends ReissnerMindlinPlate implements Serializable {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
+	public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
 		IMatrix dG = new IMatrix(2, d.getNumCol());
 		IMatrix auxB = new IMatrix(5, 27);
 
@@ -161,7 +161,7 @@ public class Heterosis extends ReissnerMindlinPlate implements Serializable {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getStateVariableOperator(IMatrix d, IVector n, IMatrix c) {
+	public IMatrix getStateVariablesOperator(IMatrix d, IVector n, IMatrix c) {
 		IMatrix matrixN = new IMatrix(3, 26);
 		matrixN.setZero();
 		for (int i = 0; i < 8; i++) {

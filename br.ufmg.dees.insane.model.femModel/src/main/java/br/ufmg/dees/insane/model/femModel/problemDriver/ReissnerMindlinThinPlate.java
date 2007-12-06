@@ -81,7 +81,7 @@ public class ReissnerMindlinThinPlate extends Parametric {
 			IVector shapeFunction = shape.getShapeFunction(naturalCoordsBending, cartesianNodalCoordsMatrix);
 			IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoordsBending, cartesianNodalCoordsMatrix);
 			IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoordsBending, cartesianNodalCoordsMatrix);
-			IMatrix matrixB = analysisModel.getInternalVariableOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
+			IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
 			IMatrix bBending = this.getInternalVariableOperatorBending(matrixB);
 			IMatrix matrixC = degeneration.mountC();
 			IMatrix kB = new IMatrix(numberOfDegreesOfFreedom, matrixC.getNumCol());
@@ -123,7 +123,7 @@ public class ReissnerMindlinThinPlate extends Parametric {
 				shapeFunction = shape.getShapeFunction(naturalCoordsShear, cartesianNodalCoordsMatrix);
 				derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoordsShear, cartesianNodalCoordsMatrix);
 				secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoordsShear, cartesianNodalCoordsMatrix);
-				matrixB = analysisModel.getInternalVariableOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
+				matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
 				IMatrix bShear = this.getInternalVariableOperatorShear(matrixB);
 				IMatrix kS = new IMatrix(numberOfDegreesOfFreedom, matrixC.getNumCol());
 				kS.mulTransposeLeft(bShear, matrixC);

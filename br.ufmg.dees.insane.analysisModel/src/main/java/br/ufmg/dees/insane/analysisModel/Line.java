@@ -34,7 +34,7 @@ import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
 /**
  * A class representing a line analysis model.
  * @author Marcelo Lucas, Roque Pitangueira, Flavio Fonseca
- * @since September 2004, last modified September 2007
+ * @since September 2004, last modified December 2007
  */
 public abstract class Line implements Serializable, AnalysisModel {
 
@@ -54,42 +54,36 @@ public abstract class Line implements Serializable, AnalysisModel {
 
 	/** {@inheritDoc}*/
 	@Override
-	public IMatrix getDualInternalVariableOperator(IMatrix e) {
-		IMatrix d = new IMatrix(this.getNdf(), this.getNdf());
+	public IMatrix getDualInternalVariablesOperator(IMatrix e) {
+		IMatrix d = new IMatrix(1, 1);
 		d.setZero();
-		for (int i = 0; i < d.getNumRow(); i++) {
-			d.setElement(i, i, e.getElement(0, 0));
-		}
+		d.setElement(0, 0, e.getElement(0, 0));
 		return d;
 	}
 
 	/** {@inheritDoc}*/
 	@Override
-	public IMatrix modifyDualInternalVariableOperator(IMatrix e, GeometricProperties gps) {
-		for (int i = 0; i < e.getNumRow(); i++) {
-			e.setElement(i, i, e.getElement(0, 0) * gps.getArea());
-		}
+	public IMatrix modifyDualInternalVariablesOperator(IMatrix e, GeometricProperties gps) {
+		e.setElement(0, 0, e.getElement(0, 0) * gps.getArea());
 		return e;
 	}
 
 	/** {@inheritDoc}*/
 	@Override
-	public IVector modifyDualInternalVariableVector(IVector s, GeometricProperties gps) {
-		for (int i = 0; i < s.getSize(); i++) {
-			s.setElement(i, s.getElement(0) * gps.getArea());
-		}
+	public IVector modifyDualInternalVariablesVector(IVector s, GeometricProperties gps) {
+		s.setElement(0, s.getElement(0) * gps.getArea());
 		return s;
 	}
 
 	/** {@inheritDoc}*/
 	@Override
-	public IMatrix modifyInternalVariableOperator(IMatrix e, IMatrix p) {
+	public IMatrix modifyInternalVariablesOperator(IMatrix e, IMatrix p) {
 		return e;
 	}
 
 	/** {@inheritDoc}*/
 	@Override
-	public IMatrix getStateVariableOperator(IMatrix d, IVector n, IMatrix c) {
+	public IMatrix getStateVariablesOperator(IMatrix d, IVector n, IMatrix c) {
 		IMatrix matrixN = new IMatrix(this.getNdf(), this.getNdf() * n.getSize());
 		matrixN.setZero();
 
@@ -258,13 +252,6 @@ public abstract class Line implements Serializable, AnalysisModel {
 
 	/** {@inheritDoc}*/
 	@Override
-	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc}*/
-	@Override
 	public IMatrix getInternalVariablesTensor(IVector a, IMatrix b) {
 		// TODO Auto-generated method stub
 		return null;
@@ -353,37 +340,18 @@ public abstract class Line implements Serializable, AnalysisModel {
 		// TODO Auto-generated method stub
 		return null;
 	}
-
-	/** {@inheritDoc}*/
-	@Override
-	public IMatrix getNonLinearInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-	
-	/** {@inheritDoc}*/
-	@Override
-	public IMatrix modifyNonLinearInternalVariableOperator(IMatrix e, IMatrix p) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-	
-	/** {@inheritDoc}*/
-	@Override
-	public IMatrix getNonLinearDualInternalVariablesMatrix(IVector a) {
-		// TODO Auto-generated method stub
-		return null;
-	}
 	
 	/** {@inheritDoc}*/
 	@Override
 	public  IVector getEigenValues(IVector e) {
+		// TODO Auto-generated method stub
 		return null;	
 	}
 
 	/** {@inheritDoc}*/
 	@Override
 	public  IMatrix getEigenVectors(IVector e) {
+		// TODO Auto-generated method stub
 		return null;
 	}
 	

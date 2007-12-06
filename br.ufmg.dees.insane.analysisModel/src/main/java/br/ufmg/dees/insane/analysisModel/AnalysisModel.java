@@ -48,7 +48,7 @@ public interface AnalysisModel {
      * @param c The matrix containing nodal coordinates in cartesian system.
      * @return The matrix representing the transformation between internal variable and state variable (B) 
      */
-    public abstract IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c);
+    public abstract IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c);
 
     /** 
      * Returns the Internal Variable operator matrix related to analysis model type.
@@ -59,7 +59,7 @@ public interface AnalysisModel {
      * @param u The vector containing the nodal state variables
      * @return The matrix representing the transformation between internal variable and state variable (B)
      */
-    public abstract IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u);
+    public abstract IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u);
     
     /** 
      * Returns the Non-Linear Internal Variable Operator matrix related to analysis model type (Ex: matrix B).
@@ -69,14 +69,14 @@ public interface AnalysisModel {
      * @param c The matrix containing nodal coordinates in cartesian system.
      * @return The matrix representing the transformation between internal variable and state variable (B) 
      */
-    public abstract IMatrix getNonLinearInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c);
+    public abstract IMatrix getNonLinearInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c);
     
     /** 
      * Mounts the matrix of the material properties for the analysis model type.
      * @param e The matrix of material properties.
      * @return The matrix representing the transformation between dual internal variable and the internal variable (D) 
      */
-    public abstract IMatrix getDualInternalVariableOperator(IMatrix e);
+    public abstract IMatrix getDualInternalVariablesOperator(IMatrix e);
 
     /** 
      * Modifies matrix of the Internal Variable Operator for the analysis model type.
@@ -84,7 +84,7 @@ public interface AnalysisModel {
      * @param p The matrix of material properties.
      * @return The matrix B modified.
      */
-    public abstract IMatrix modifyInternalVariableOperator(IMatrix e, IMatrix p);
+    public abstract IMatrix modifyInternalVariablesOperator(IMatrix e, IMatrix p);
 
     /** 
      * Modifies matrix of the Non-Linear Internal Variable Operator for the analysis model type.
@@ -92,7 +92,7 @@ public interface AnalysisModel {
      * @param p The matrix of material properties.
      * @return The matrix B modified.
      */
-    public abstract IMatrix modifyNonLinearInternalVariableOperator(IMatrix e, IMatrix p);
+    public abstract IMatrix modifyNonLinearInternalVariablesOperator(IMatrix e, IMatrix p);
     
     /** 
      * Modifies matrix of the Dual Internal Variable Operator for the analysis model type.
@@ -100,15 +100,31 @@ public interface AnalysisModel {
      * @param gps The GeometricProperties of Degeneration.
      * @return The Dual Internal Variable Operator modified.
      */
-    public abstract IMatrix modifyDualInternalVariableOperator(IMatrix e, GeometricProperties gps);
+    public abstract IMatrix modifyDualInternalVariablesOperator(IMatrix e, GeometricProperties gps);
 
+    /** 
+     * Modifies matrix of the Non Linear Dual Internal Variable for the analysis model type.
+     * @param e The non linear dual internal variabel matrix
+     * @param gps The GeometricProperties of Degeneration.
+     * @return The Non Linear Dual Internal Variable matrix modified.
+     */
+    public abstract IMatrix modifyNonLinearDualInternalVariablesMatrix(IMatrix e, GeometricProperties gps);
+    
+    /** 
+     * Modifies vector of the Non Linear Dual Internal Variable for the analysis model type.
+     * @param e The non linear dual internal variabel vector
+     * @param gps The GeometricProperties of Degeneration.
+     * @return The Non Linear Dual Internal Variable vector modified.
+     */
+    public abstract IVector modifyNonLinearDualInternalVariablesVector(IVector e, GeometricProperties gps);
+    
     /** 
      * Modifies vector of the Dual Internal Variable Vector for the analysis model type.
      * @param s The Dual Internal Variable Vector.
      * @param gps The GeometricProperties of Degeneration.
      * @return The Dual Internal Variable Vector modified.
      */
-    public abstract IVector modifyDualInternalVariableVector(IVector s, GeometricProperties gps);
+    public abstract IVector modifyDualInternalVariablesVector(IVector s, GeometricProperties gps);
 
     /** 
      * Mounts the State Variable operator matrix accordingly to the AnalysisModel.
@@ -117,7 +133,7 @@ public interface AnalysisModel {
      * @param c The matrix containing nodal coordinates in cartesian system.
      * @return The State Variable operator matrix accordingly to the AnalysisModel type.
      */
-    public abstract IMatrix getStateVariableOperator(IMatrix d, IVector n, IMatrix c);
+    public abstract IMatrix getStateVariablesOperator(IMatrix d, IVector n, IMatrix c);
 
     /** 
      * Mounts the Geometric operator matrix accordingly to the AnalysisModel.

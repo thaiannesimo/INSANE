@@ -78,7 +78,7 @@ public class LinearElasticConstModel implements ConstitutiveModel, Serializable 
 	@Override
 	public IMatrix mountC(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
 		this.check(am, mat);
-		return am.getDualInternalVariableOperator(mat.getPs());
+		return am.getDualInternalVariablesOperator(mat.getPs());
 	}
 
 	/** {@inheritDoc} */
@@ -92,7 +92,7 @@ public class LinearElasticConstModel implements ConstitutiveModel, Serializable 
 	@Override
 	public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
 		this.check(am, mat);
-		return am.getDualInternalVariableOperator(mat.getPs());
+		return am.getDualInternalVariablesOperator(mat.getPs());
 	}
 
 	/** {@inheritDoc} */
@@ -106,7 +106,7 @@ public class LinearElasticConstModel implements ConstitutiveModel, Serializable 
 	@Override
 	public IMatrix mountCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
 		this.check(am, mat);
-		return am.getDualInternalVariableOperator(mat.getPs());
+		return am.getDualInternalVariablesOperator(mat.getPs());
 	}
 
 	/** {@inheritDoc} */

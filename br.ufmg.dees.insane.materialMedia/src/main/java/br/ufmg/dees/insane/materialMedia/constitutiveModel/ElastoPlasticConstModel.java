@@ -89,7 +89,7 @@ public abstract class ElastoPlasticConstModel implements ConstitutiveModel, Seri
 	public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> hm) throws Exception {
 		this.check(am, mat);
 		if (Math.abs(((Double) hm.get(ElastoPlasticConstModel.PLASTIC_MULTIPLIER)).doubleValue()) <= epTol) {
-			return (am.getDualInternalVariableOperator(mat.getPt()));
+			return (am.getDualInternalVariablesOperator(mat.getPt()));
 		}
 		IMatrix ct = new IMatrix(am.getNumberOfDualInternalVariables(), am.getNumberOfDualInternalVariables());
 		ct.setZero();
@@ -107,14 +107,14 @@ public abstract class ElastoPlasticConstModel implements ConstitutiveModel, Seri
 	@Override
 	public IMatrix mountCs(AnalysisModel am, Material mat, HashMap<Object, Object> hm) throws Exception {
 		this.check(am, mat);
-		return (am.getDualInternalVariableOperator(mat.getPs()));
+		return (am.getDualInternalVariablesOperator(mat.getPs()));
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> mp, HashMap<Object, Object> previous) throws Exception {
 		this.check(am, mat);
-		IMatrix aux1 = am.getDualInternalVariableOperator(mat.getPs());
+		IMatrix aux1 = am.getDualInternalVariablesOperator(mat.getPs());
 		IMatrix aux2 = aux1.inverse();
 		IVector stress = new IVector(am.getNumberOfDualInternalVariables());
 		try {
@@ -136,7 +136,7 @@ public abstract class ElastoPlasticConstModel implements ConstitutiveModel, Seri
 	@Override
 	public IMatrix mountC(AnalysisModel am, Material mat, HashMap<Object, Object> mp) throws Exception {
 		this.check(am, mat);
-		return (am.getDualInternalVariableOperator(mat.getPs()));
+		return (am.getDualInternalVariablesOperator(mat.getPs()));
 	}
 
 	/** {@inheritDoc} */

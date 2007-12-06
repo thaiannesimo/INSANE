@@ -127,7 +127,7 @@ public class SmearedCrackingConstModel implements ConstitutiveModel, Serializabl
 	@Override
 	public IMatrix mountC(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
 		this.check(am, mat);
-		IMatrix dLocal = am.getDualInternalVariableOperator(mat.getPs());
+		IMatrix dLocal = am.getDualInternalVariablesOperator(mat.getPs());
 		return dLocal;
 	}
 
@@ -143,7 +143,7 @@ public class SmearedCrackingConstModel implements ConstitutiveModel, Serializabl
 	public IMatrix mountCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
 		this.check(am, mat);
 		IMatrix def = am.toTensor((IVector) cv.get(SmearedCrackingConstModel.LOCAL_STRAINS));
-		IMatrix dLocal = am.getDualInternalVariableOperator(mat.getPs(def));
+		IMatrix dLocal = am.getDualInternalVariablesOperator(mat.getPs(def));
 		IMatrix te = (IMatrix) cv.get(SmearedCrackingConstModel.LOCAL_DIRECTIONS);
 		IMatrix a = new IMatrix(dLocal);
 		a.mulTransposeLeft(te, dLocal);
@@ -170,7 +170,7 @@ public class SmearedCrackingConstModel implements ConstitutiveModel, Serializabl
 	public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
 		this.check(am, mat);
 		IMatrix def = am.toTensor((IVector) cv.get(SmearedCrackingConstModel.LOCAL_STRAINS));
-		IMatrix dLocal = am.getDualInternalVariableOperator(mat.getPt(def));
+		IMatrix dLocal = am.getDualInternalVariablesOperator(mat.getPt(def));
 		IMatrix te = (IMatrix) cv.get(SmearedCrackingConstModel.LOCAL_DIRECTIONS);
 		IMatrix a = new IMatrix(dLocal);
 		a.mulTransposeLeft(te, dLocal);
@@ -205,7 +205,7 @@ public class SmearedCrackingConstModel implements ConstitutiveModel, Serializabl
 		cv.put(SmearedCrackingConstModel.LOCAL_DIRECTIONS, te);
 		cv.put(SmearedCrackingConstModel.LOCAL_STRAINS, defP);
 
-		IMatrix dLocal = am.getDualInternalVariableOperator(mat.getPs(am.toTensor(defP)));
+		IMatrix dLocal = am.getDualInternalVariablesOperator(mat.getPs(am.toTensor(defP)));
 		IMatrix a = new IMatrix(dLocal);
 		a.mulTransposeLeft(te, dLocal);
 		IMatrix dGlobal = new IMatrix(a);

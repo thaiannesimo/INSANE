@@ -56,7 +56,7 @@ public class ReissnerMindlinPlate implements AnalysisModel, Serializable {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
+	public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
 		int nNos = d.getNumCol();
 		IMatrix dG = new IMatrix(2, d.getNumCol());
 		IMatrix b = new IMatrix(5, (3 * nNos));
@@ -84,7 +84,7 @@ public class ReissnerMindlinPlate implements AnalysisModel, Serializable {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
+	public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
 		int nNos = d.getNumCol();
 		IMatrix dG = new IMatrix(2, d.getNumCol());
 		IMatrix b = new IMatrix(5, (3 * nNos));
@@ -112,7 +112,7 @@ public class ReissnerMindlinPlate implements AnalysisModel, Serializable {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getStateVariableOperator(IMatrix d, IVector n, IMatrix c) {
+	public IMatrix getStateVariablesOperator(IMatrix d, IVector n, IMatrix c) {
 		int nNos = n.getSize();
 		IMatrix matrixN = new IMatrix(3, (3 * nNos));
 		matrixN.setZero();
@@ -151,7 +151,7 @@ public class ReissnerMindlinPlate implements AnalysisModel, Serializable {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getDualInternalVariableOperator(IMatrix e) {
+	public IMatrix getDualInternalVariablesOperator(IMatrix e) {
 		IMatrix d = new IMatrix(5, 5);
 		d.setZero();
 		double ex = e.getElement(0, 0);
@@ -176,7 +176,7 @@ public class ReissnerMindlinPlate implements AnalysisModel, Serializable {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix modifyDualInternalVariableOperator(IMatrix e, GeometricProperties gps) {
+	public IMatrix modifyDualInternalVariablesOperator(IMatrix e, GeometricProperties gps) {
 		double t = gps.getThickness();
 		double cf = t * t / 12;
 		for (int i = 0; i < 5; i++) {
@@ -194,7 +194,7 @@ public class ReissnerMindlinPlate implements AnalysisModel, Serializable {
 
 	/** {@inheritDoc} */
 	@Override
-	public IVector modifyDualInternalVariableVector(IVector s, GeometricProperties gps) {
+	public IVector modifyDualInternalVariablesVector(IVector s, GeometricProperties gps) {
 		double t = gps.getThickness();
 		double cf = t * t / 12;
 		for (int i = 0; i < 5; i++) {
@@ -439,7 +439,7 @@ public class ReissnerMindlinPlate implements AnalysisModel, Serializable {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix modifyInternalVariableOperator(IMatrix e, IMatrix p) {
+	public IMatrix modifyInternalVariablesOperator(IMatrix e, IMatrix p) {
 		return e;
 	}
 
@@ -480,15 +480,14 @@ public class ReissnerMindlinPlate implements AnalysisModel, Serializable {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getNonLinearInternalVariableOperator(IMatrix d, IMatrix d2,
-			IVector n, IMatrix c) {
+	public IMatrix getNonLinearInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 	
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix modifyNonLinearInternalVariableOperator(IMatrix e, IMatrix p) {
+	public IMatrix modifyNonLinearInternalVariablesOperator(IMatrix e, IMatrix p) {
 		// TODO Auto-generated method stub
 		return null;
 	}
@@ -496,6 +495,20 @@ public class ReissnerMindlinPlate implements AnalysisModel, Serializable {
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getNonLinearDualInternalVariablesMatrix(IVector a) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix modifyNonLinearDualInternalVariablesMatrix(IMatrix e, GeometricProperties gps) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public IVector modifyNonLinearDualInternalVariablesVector(IVector e, GeometricProperties gps) {
 		// TODO Auto-generated method stub
 		return null;
 	}

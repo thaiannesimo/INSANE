@@ -111,7 +111,7 @@ public abstract class EquivalentNodalValue {
 		IMatrix cN = null;
 		IMatrix localDerivates = this.element.getShape().getDerivedShapeFunction(naturalCoords, cN);
 		IVector shape = this.element.getShape().getShapeFunction(naturalCoords, cN);
-		IMatrix n = this.element.getAnalysisModel().getStateVariableOperator(localDerivates, shape, cN);
+		IMatrix n = this.element.getAnalysisModel().getStateVariablesOperator(localDerivates, shape, cN);
 		return n;	
 	}
 	

@@ -42,8 +42,8 @@ public class KirchhoffPlateTest extends TestCase {
     private IMatrix e;
     private IMatrix d;  private IMatrix d2;  private IVector n;  private IMatrix c;
 
-    private IVector iV = new IVector(5);
-    private IVector a = new IVector(6);
+    private final IVector iV = new IVector(5);
+    private final IVector a = new IVector(6);
     private IMatrix a1;
     
     
@@ -169,7 +169,7 @@ public class KirchhoffPlateTest extends TestCase {
     	b.setElement(2, 10, 0.1);
     	b.setElement(2, 11, -0.1);
     	
-		assertEquals(b, kP.getInternalVariableOperator(null, d2, n, c)); 
+		assertEquals(b, kP.getInternalVariablesOperator(null, d2, n, c)); 
     }
     
     /**
@@ -184,7 +184,7 @@ public class KirchhoffPlateTest extends TestCase {
     	n1.setElement(0, 6, 0.25);
     	n1.setElement(0, 9, 0.25);
     	
-    	assertEquals(n1, kP.getStateVariableOperator(null, n, c));
+    	assertEquals(n1, kP.getStateVariablesOperator(null, n, c));
     }
     
     /**
@@ -207,7 +207,7 @@ public class KirchhoffPlateTest extends TestCase {
 		
 		for (int i = 0; i < d1.getNumRow(); i++) {
 			for (int j = 0; j < d1.getNumCol(); j++) {
-				assertEquals("error", d1.getElement(i, j), kP.getDualInternalVariableOperator(e).getElement(i, j), 0.001); 
+				assertEquals("error", d1.getElement(i, j), kP.getDualInternalVariablesOperator(e).getElement(i, j), 0.001); 
 			}
 		}
     }
@@ -242,7 +242,7 @@ public class KirchhoffPlateTest extends TestCase {
 		
 		for (int i = 0; i < dM.getNumRow(); i++) {
 			for (int j = 0; j < dM.getNumCol(); j++) {
-				assertEquals("error", dM.getElement(i, j), kP.modifyDualInternalVariableOperator(kP.getDualInternalVariableOperator(e), gps).getElement(i, j), 0.001); 
+				assertEquals("error", dM.getElement(i, j), kP.modifyDualInternalVariablesOperator(kP.getDualInternalVariablesOperator(e), gps).getElement(i, j), 0.001); 
 			}
 		}
 	}

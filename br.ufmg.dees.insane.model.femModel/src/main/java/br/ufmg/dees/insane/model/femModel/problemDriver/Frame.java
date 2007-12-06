@@ -200,7 +200,7 @@ public class Frame extends SolidMech {
 
 				v1 = shp.getShapeFunction(pt, cn);
 				v3 = shp.getDerivedShapeFunction(pt, cn);
-				n = anl.getStateVariableOperator(v3, v1, null);
+				n = anl.getStateVariablesOperator(v3, v1, null);
 				n.transpose();
 				f1.mul(n, a);
 				lEqForce.add(f1);
@@ -240,8 +240,8 @@ public class Frame extends SolidMech {
 				n0 = new IMatrix(v1.getSize(), 1);
 				n0.setZero();
 
-				n1 = anl.getStateVariableOperator(n0, v1, null);
-				n2 = anl.getStateVariableOperator(n0, v2, null);
+				n1 = anl.getStateVariablesOperator(n0, v1, null);
+				n2 = anl.getStateVariablesOperator(n0, v2, null);
 				n1.transpose();
 				n2.transpose();
 				f1.mul(n1, a);

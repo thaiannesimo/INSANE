@@ -30,12 +30,13 @@ import java.util.ArrayList;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.IVector;
+import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /**
  * A class representing a line analysis model in 2D.
  * @author Marcelo Lucas, Roque Pitangueira, Flavio Fonseca
- * @since September 2004, last modified September 2007
+ * @since September 2004, last modified December 2007
  */
 public class Line_2D extends Line {
 
@@ -100,8 +101,45 @@ public class Line_2D extends Line {
 	
 	/** {@inheritDoc}*/
 	@Override
-	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
+	public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
 		
+		IMatrix b = new IMatrix(1, 2 * d.getNumCol());
+		b.setZero();
+		for (int i = 0; i < d.getNumCol(); i++) {
+			b.setElement(0, 2 * i, d.getElement(0, i));
+		}
+				
+		double jacobian = this.getJacobianTransformation(d, c);
+		b.scale(1 / jacobian);
+		
+		return b;
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
+		IMatrix b = new IMatrix(1, 2 * d.getNumCol());
+		b.setZero();
+		return b;
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getNonLinearDualInternalVariablesMatrix(IVector a) {
+
+		IMatrix mat = new IMatrix(2, 2);
+		mat.setZero();
+		
+		mat.setElement(0, 0, a.getElement(0));
+		mat.setElement(1, 1, a.getElement(0));
+		
+		return mat;
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getNonLinearInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
+
 		IMatrix b = new IMatrix(2, 2 * d.getNumCol());
 		b.setZero();
 		for (int i = 0; i < d.getNumCol(); i++) {
@@ -113,6 +151,27 @@ public class Line_2D extends Line {
 		b.scale(1 / jacobian);
 		
 		return b;
+		
 	}
 
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix modifyNonLinearInternalVariablesOperator(IMatrix e, IMatrix p) {
+		return e;
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix modifyNonLinearDualInternalVariablesMatrix(IMatrix e, GeometricProperties gps) {
+		e.scale(gps.getArea());
+		return e;
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public IVector modifyNonLinearDualInternalVariablesVector(IVector e, GeometricProperties gps) {
+		e.scale(gps.getArea());
+		return e;
+	}
+	
 }

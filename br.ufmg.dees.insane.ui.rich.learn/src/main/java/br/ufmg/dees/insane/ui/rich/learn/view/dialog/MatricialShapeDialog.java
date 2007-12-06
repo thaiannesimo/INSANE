@@ -53,9 +53,9 @@ import br.ufmg.dees.insane.util.IVector;
 
 public class MatricialShapeDialog {
 
-	private InternalInterfaceLearn parent;
-	private TabbedDialog dialog = new TabbedDialog();
-	private ResourceBundle bundle;
+	private final InternalInterfaceLearn parent;
+	private final TabbedDialog dialog = new TabbedDialog();
+	private final ResourceBundle bundle;
 
 	public MatricialShapeDialog(InternalInterfaceLearn parent) {
 		this.parent = parent;
@@ -72,7 +72,7 @@ public class MatricialShapeDialog {
 				Vertex point = pointIt.next();
 				double[] nc = point.getCoords().getCoords();
 				IVector shape = elm.getShape().getShapeFunction(nc, elm.getCartesianNodalCoordsMatrix());
-				IMatrix N = elm.getAnalysisModel().getStateVariableOperator(elm.getShape().getDerivedShapeFunction(nc, elm.getCartesianNodalCoordsMatrix()), shape, elm.getCartesianNodalCoordsMatrix());
+				IMatrix N = elm.getAnalysisModel().getStateVariablesOperator(elm.getShape().getDerivedShapeFunction(nc, elm.getCartesianNodalCoordsMatrix()), shape, elm.getCartesianNodalCoordsMatrix());
 
 				DecimalField[][] nMatrix = new DecimalField[N.getNumRow()][N.getNumCol()];
 				for(int i =0; i< N.getNumRow(); i++){

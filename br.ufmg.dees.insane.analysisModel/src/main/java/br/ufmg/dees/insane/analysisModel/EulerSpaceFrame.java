@@ -50,7 +50,7 @@ public class EulerSpaceFrame implements AnalysisModel, Serializable {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
+	public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
 		double jac = this.getJacobianTransformation(d, c);
 		IMatrix b = new IMatrix(4, 2 * d.getNumCol());
 		b.setZero();
@@ -67,7 +67,7 @@ public class EulerSpaceFrame implements AnalysisModel, Serializable {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
+	public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
 		double jac = this.getJacobianTransformation(d, c);
 		IMatrix b = new IMatrix(4, 2 * d.getNumCol());
 		b.setZero();
@@ -84,7 +84,7 @@ public class EulerSpaceFrame implements AnalysisModel, Serializable {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getDualInternalVariableOperator(IMatrix e) {
+	public IMatrix getDualInternalVariablesOperator(IMatrix e) {
 		IMatrix d = new IMatrix(4, 4);
 		d.setZero();
 		d.setElement(0, 0, e.getElement(0, 0));
@@ -96,7 +96,7 @@ public class EulerSpaceFrame implements AnalysisModel, Serializable {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix modifyDualInternalVariableOperator(IMatrix e, GeometricProperties gps) {
+	public IMatrix modifyDualInternalVariablesOperator(IMatrix e, GeometricProperties gps) {
 		e.setElement(0, 0, e.getElement(0, 0) * gps.getArea());
 		e.setElement(1, 1, e.getElement(1, 1) * gps.getInertiaX());
 		e.setElement(2, 2, e.getElement(2, 2) * gps.getInertiaY());
@@ -106,7 +106,7 @@ public class EulerSpaceFrame implements AnalysisModel, Serializable {
 
 	/** {@inheritDoc} */
 	@Override
-	public IVector modifyDualInternalVariableVector(IVector s, GeometricProperties gps) {
+	public IVector modifyDualInternalVariablesVector(IVector s, GeometricProperties gps) {
 		s.setElement(0, s.getElement(0) * gps.getArea());
 		s.setElement(1, s.getElement(1) * gps.getInertiaX());
 		s.setElement(2, s.getElement(2) * gps.getInertiaY());
@@ -116,7 +116,7 @@ public class EulerSpaceFrame implements AnalysisModel, Serializable {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getStateVariableOperator(IMatrix d, IVector n, IMatrix c) {
+	public IMatrix getStateVariablesOperator(IMatrix d, IVector n, IMatrix c) {
 		double jac = this.getJacobianTransformation(d, c);
 		IMatrix n1 = new IMatrix(6, 2 * n.getSize());
 		n1.setZero();
@@ -430,7 +430,7 @@ public class EulerSpaceFrame implements AnalysisModel, Serializable {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix modifyInternalVariableOperator(IMatrix e, IMatrix p) {
+	public IMatrix modifyInternalVariablesOperator(IMatrix e, IMatrix p) {
 		// TODO Auto-generated method stub
 		return e;
 	}
@@ -475,15 +475,14 @@ public class EulerSpaceFrame implements AnalysisModel, Serializable {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getNonLinearInternalVariableOperator(IMatrix d, IMatrix d2,
-			IVector n, IMatrix c) {
+	public IMatrix getNonLinearInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix modifyNonLinearInternalVariableOperator(IMatrix e, IMatrix p) {
+	public IMatrix modifyNonLinearInternalVariablesOperator(IMatrix e, IMatrix p) {
 		// TODO Auto-generated method stub
 		return null;
 	}
@@ -491,6 +490,20 @@ public class EulerSpaceFrame implements AnalysisModel, Serializable {
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getNonLinearDualInternalVariablesMatrix(IVector a) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix modifyNonLinearDualInternalVariablesMatrix(IMatrix e, GeometricProperties gps) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public IVector modifyNonLinearDualInternalVariablesVector(IVector e, GeometricProperties gps) {
 		// TODO Auto-generated method stub
 		return null;
 	}

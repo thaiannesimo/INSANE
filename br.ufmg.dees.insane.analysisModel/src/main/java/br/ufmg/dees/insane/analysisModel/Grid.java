@@ -56,7 +56,7 @@ public class Grid extends FrameElmAnalysis {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
+	public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
 		IMatrix b = new IMatrix(3, 6);
 		b.setElement(0, 0, d.getElement(1, 0));
 		b.setElement(0, 2, d.getElement(2, 0));
@@ -75,7 +75,7 @@ public class Grid extends FrameElmAnalysis {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getDualInternalVariableOperator(IMatrix e) {
+	public IMatrix getDualInternalVariablesOperator(IMatrix e) {
 		IMatrix d = new IMatrix(3, 3);
 		d.setElement(1, 1, e.getElement(3, 3));
 		d.setElement(2, 2, e.getElement(0, 0));
@@ -84,7 +84,7 @@ public class Grid extends FrameElmAnalysis {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix modifyDualInternalVariableOperator(IMatrix e, GeometricProperties gps) {
+	public IMatrix modifyDualInternalVariablesOperator(IMatrix e, GeometricProperties gps) {
 		e.setElement(1, 1, e.getElement(1, 1) * gps.getInertiaX());
 		e.setElement(2, 2, e.getElement(2, 2) * gps.getInertiaZ());
 		return e;
@@ -92,7 +92,7 @@ public class Grid extends FrameElmAnalysis {
 
 	/** {@inheritDoc} */
 	@Override
-	public IVector modifyDualInternalVariableVector(IVector s, GeometricProperties gps) {
+	public IVector modifyDualInternalVariablesVector(IVector s, GeometricProperties gps) {
 		s.setElement(0, 0);
 		s.setElement(1, s.getElement(1) * gps.getInertiaX());
 		s.setElement(2, s.getElement(2) * gps.getInertiaZ());
@@ -101,7 +101,7 @@ public class Grid extends FrameElmAnalysis {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getStateVariableOperator(IMatrix n2, IVector n1, IMatrix c) {
+	public IMatrix getStateVariablesOperator(IMatrix n2, IVector n1, IMatrix c) {
 		IMatrix n = new IMatrix(3, 6);
 		n.setZero();
 		n.setElement(0, 0, n1.getElement(1));

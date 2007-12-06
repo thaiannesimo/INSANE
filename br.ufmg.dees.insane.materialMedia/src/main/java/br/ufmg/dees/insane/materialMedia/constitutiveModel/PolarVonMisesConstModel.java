@@ -77,11 +77,11 @@ public class PolarVonMisesConstModel implements ConstitutiveModel, Serializable 
 	public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> hm) throws Exception {
 		this.check(am, mat);
 		if (Math.abs(((Double) hm.get(PolarVonMisesConstModel.INC_PLASTIC_MULTIPLIER)).doubleValue()) <= this.pvmTol) {
-			return (am.getDualInternalVariableOperator(mat.getPt()));
+			return (am.getDualInternalVariablesOperator(mat.getPt()));
 		}
 		IMatrix ct = new IMatrix(am.getNumberOfInternalVariables(), am.getNumberOfInternalVariables());
 		ct.setZero();
-		IMatrix c = am.getDualInternalVariableOperator(mat.getPt());
+		IMatrix c = am.getDualInternalVariablesOperator(mat.getPt());
 		IMatrix c1 = c.inverse();
 		IMatrix h1 = new IMatrix(am.getNumberOfInternalVariables(), am.getNumberOfInternalVariables());
 		IMatrix h = new IMatrix(am.getNumberOfInternalVariables(), am.getNumberOfInternalVariables());
@@ -107,7 +107,7 @@ public class PolarVonMisesConstModel implements ConstitutiveModel, Serializable 
 	@Override
 	public IMatrix mountCs(AnalysisModel am, Material mat, HashMap<Object, Object> hm) throws Exception {
 		this.check(am, mat);
-		return (am.getDualInternalVariableOperator(mat.getPs()));
+		return (am.getDualInternalVariablesOperator(mat.getPs()));
 	}
 
 	/** {@inheritDoc} */
@@ -118,7 +118,7 @@ public class PolarVonMisesConstModel implements ConstitutiveModel, Serializable 
 		mp.put(PolarVonMisesConstModel.PLASTIC_MULTIPLIER, previous.get(PolarVonMisesConstModel.PLASTIC_MULTIPLIER));
 		IVector stress = new IVector(am.getNumberOfDualInternalVariables());
 		IVector ee = new IVector(am.getNumberOfDualInternalVariables());
-		IMatrix c = am.getDualInternalVariableOperator(mat.getPs());
+		IMatrix c = am.getDualInternalVariablesOperator(mat.getPs());
 		ee.sub(et, ep);
 		stress.mul(c, ee);
 		double f = this.yieldFunction(stress, am, mat, mp);
@@ -149,7 +149,7 @@ public class PolarVonMisesConstModel implements ConstitutiveModel, Serializable 
 	@Override
 	public IMatrix mountC(AnalysisModel am, Material mat, HashMap<Object, Object> hm) throws Exception {
 		this.check(am, mat);
-		return (am.getDualInternalVariableOperator(mat.getPs()));
+		return (am.getDualInternalVariablesOperator(mat.getPs()));
 	}
 
 	/** {@inheritDoc} */

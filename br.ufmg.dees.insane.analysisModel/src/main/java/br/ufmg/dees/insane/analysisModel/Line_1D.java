@@ -29,12 +29,13 @@ import java.util.ArrayList;
 
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
+import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /**
  * A class representing a line analysis model in 1D.
  * @author Marcelo Lucas, Roque Pitangueira, Flavio Fonseca
- * @since September 2004, last modified September 2007
+ * @since September 2004, last modified December 2007
  */
 public class Line_1D extends Line {
 
@@ -80,7 +81,7 @@ public class Line_1D extends Line {
 	
 	/** {@inheritDoc}*/
 	@Override
-	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
+	public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
 		
 		IMatrix b = new IMatrix(1, d.getNumCol());
 		b.setZero();
@@ -94,4 +95,46 @@ public class Line_1D extends Line {
 		return b;
 	}
 
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
+		// Geometrically non-linear analysis not possible 
+		return null;
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getNonLinearDualInternalVariablesMatrix(IVector a) {
+		// Geometrically non-linear analysis not possible
+		return null;
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getNonLinearInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
+		// Geometrically non-linear analysis not possible
+		return null;
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix modifyNonLinearInternalVariablesOperator(IMatrix e, IMatrix p) {
+		// Geometrically non-linear analysis not possible
+		return null;
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix modifyNonLinearDualInternalVariablesMatrix(IMatrix e, GeometricProperties gps) {
+		// Geometrically non-linear analysis not possible
+		return null;
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public IVector modifyNonLinearDualInternalVariablesVector(IVector e, GeometricProperties gps) {
+		// Geometrically non-linear analysis not possible
+		return null;
+	}
+	
 }

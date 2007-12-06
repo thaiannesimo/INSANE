@@ -51,9 +51,9 @@ import br.ufmg.dees.insane.util.IMatrix;
 
 public class DMatrixDialog {
 	
-	private InternalInterfaceLearn parent;
-	private TabbedDialog dialog = new TabbedDialog();
-	private ResourceBundle bundle;
+	private final InternalInterfaceLearn parent;
+	private final TabbedDialog dialog = new TabbedDialog();
+	private final ResourceBundle bundle;
 	
 	public DMatrixDialog(InternalInterfaceLearn parent) {
 		this.parent = parent;
@@ -65,7 +65,7 @@ public class DMatrixDialog {
 		ListIterator<Element> elmIt = ((LearnController)parent.getView().getController()).getElementsSelection().listIterator();
 		while(elmIt.hasNext()){
 			Element elm = elmIt.next();
-			IMatrix D = elm.getAnalysisModel().getDualInternalVariableOperator(elm.getDegenerations().get(0).getMaterial().getPs());
+			IMatrix D = elm.getAnalysisModel().getDualInternalVariablesOperator(elm.getDegenerations().get(0).getMaterial().getPs());
 
 			DecimalField[][] dMatrixFiedl = new DecimalField[D.getNumRow()][D.getNumCol()];
 			for(int i =0; i< D.getNumRow(); i++){

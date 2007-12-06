@@ -57,11 +57,11 @@ import br.ufmg.dees.insane.util.IVector;
 
 public class StrainDialog{
 
-	private InternalInterfaceLearn parent;
-	private TabbedDialog dialog = new TabbedDialog();
-	private ResourceBundle bundle;
-	private ArrayList<IMatrix> displacementMatrix = new ArrayList<IMatrix>();
-	private ArrayList<DecimalField[][]> displacementField = new ArrayList<DecimalField[][]>();
+	private final InternalInterfaceLearn parent;
+	private final TabbedDialog dialog = new TabbedDialog();
+	private final ResourceBundle bundle;
+	private final ArrayList<IMatrix> displacementMatrix = new ArrayList<IMatrix>();
+	private final ArrayList<DecimalField[][]> displacementField = new ArrayList<DecimalField[][]>();
 
 	public StrainDialog(InternalInterfaceLearn parent) {
 		this.parent = parent;
@@ -84,7 +84,7 @@ public class StrainDialog{
 				IVector shape = elm.getShape().getShapeFunction(nc, elm.getCartesianNodalCoordsMatrix());
 				IMatrix derivedShape = elm.getShape().getDerivedShapeFunction(nc, elm.getCartesianNodalCoordsMatrix());
 				IMatrix secondDerivedShape = elm.getShape().getSecondDerivedShapeFunction(nc, elm.getCartesianNodalCoordsMatrix());
-				IMatrix B = elm.getAnalysisModel().getInternalVariableOperator(derivedShape, secondDerivedShape, shape, elm.getCartesianNodalCoordsMatrix());
+				IMatrix B = elm.getAnalysisModel().getInternalVariablesOperator(derivedShape, secondDerivedShape, shape, elm.getCartesianNodalCoordsMatrix());
 
 				DecimalField[][] bField = new DecimalField[B.getNumRow()][B.getNumCol()];
 				for(int i =0; i< B.getNumRow(); i++)

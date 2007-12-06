@@ -45,7 +45,7 @@ public abstract class KirchhoffPlate implements AnalysisModel {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
+	public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
 		IMatrix b = new IMatrix(3, n.getSize());
 		b.setZero();
 		for (int i = 0; i < n.getSize(); i++) {
@@ -58,7 +58,7 @@ public abstract class KirchhoffPlate implements AnalysisModel {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
+	public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
 		IMatrix b = new IMatrix(3, n.getSize());
 		b.setZero();
 		for (int i = 0; i < n.getSize(); i++) {
@@ -71,7 +71,7 @@ public abstract class KirchhoffPlate implements AnalysisModel {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getStateVariableOperator(IMatrix d, IVector n, IMatrix c) {
+	public IMatrix getStateVariablesOperator(IMatrix d, IVector n, IMatrix c) {
 		IMatrix matrixN = new IMatrix(1, n.getSize());
 		matrixN.setZero();
 		for (int i = 0; i < n.getSize(); i++) {
@@ -117,7 +117,7 @@ public abstract class KirchhoffPlate implements AnalysisModel {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getDualInternalVariableOperator(IMatrix e) {
+	public IMatrix getDualInternalVariablesOperator(IMatrix e) {
 		IMatrix d = new IMatrix(3, 3);
 		d.setZero();
 		double ex = e.getElement(0, 0);
@@ -137,7 +137,7 @@ public abstract class KirchhoffPlate implements AnalysisModel {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix modifyDualInternalVariableOperator(IMatrix e, GeometricProperties gps)	{
+	public IMatrix modifyDualInternalVariablesOperator(IMatrix e, GeometricProperties gps)	{
 		double t = gps.getThickness();
 		double cf = t * t * t / 12;
 		e.setScale(cf);
@@ -146,7 +146,7 @@ public abstract class KirchhoffPlate implements AnalysisModel {
 
 	/** {@inheritDoc} */
 	@Override
-	public IVector modifyDualInternalVariableVector(IVector s, GeometricProperties gps) {
+	public IVector modifyDualInternalVariablesVector(IVector s, GeometricProperties gps) {
 		double t = gps.getThickness();
 		double cf = t * t * t / 12;
 		s.scale(cf);
@@ -315,7 +315,7 @@ public abstract class KirchhoffPlate implements AnalysisModel {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix modifyInternalVariableOperator(IMatrix e, IMatrix p) {
+	public IMatrix modifyInternalVariablesOperator(IMatrix e, IMatrix p) {
 		return e;
 	}
 
@@ -342,14 +342,14 @@ public abstract class KirchhoffPlate implements AnalysisModel {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getNonLinearInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
+	public IMatrix getNonLinearInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 	
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix modifyNonLinearInternalVariableOperator(IMatrix e, IMatrix p) {
+	public IMatrix modifyNonLinearInternalVariablesOperator(IMatrix e, IMatrix p) {
 		// TODO Auto-generated method stub
 		return null;
 	}
@@ -357,6 +357,20 @@ public abstract class KirchhoffPlate implements AnalysisModel {
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getNonLinearDualInternalVariablesMatrix(IVector a) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix modifyNonLinearDualInternalVariablesMatrix(IMatrix e, GeometricProperties gps) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public IVector modifyNonLinearDualInternalVariablesVector(IVector e, GeometricProperties gps) {
 		// TODO Auto-generated method stub
 		return null;
 	}

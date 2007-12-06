@@ -116,7 +116,7 @@ public class HeterosisTest extends TestCase {
     	b.setElement(4, 15, 0.2);
     	b.setElement(4, 25, -1);
 
-    	IMatrix auxB = het.getInternalVariableOperator(d, null, n, c);
+    	IMatrix auxB = het.getInternalVariablesOperator(d, null, n, c);
     	
 		assertEquals(b, auxB); 
     }
@@ -139,7 +139,7 @@ public class HeterosisTest extends TestCase {
     	n1.setElement(1, 24, 1);
     	n1.setElement(2, 25, 1);
 
-    	assertEquals(n1, het.getStateVariableOperator(d, n, c)); 
+    	assertEquals(n1, het.getStateVariablesOperator(d, n, c)); 
     }
 
     /**

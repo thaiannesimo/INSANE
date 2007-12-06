@@ -107,7 +107,7 @@ public class SpaceFrame extends FrameElmAnalysis {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
+	public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
 		IMatrix b = new IMatrix(6, 12);
 
 		b.setElement(0, 0, d.getElement(0, 0));
@@ -141,7 +141,7 @@ public class SpaceFrame extends FrameElmAnalysis {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getDualInternalVariableOperator(IMatrix e) {
+	public IMatrix getDualInternalVariablesOperator(IMatrix e) {
 		IMatrix d = new IMatrix(6, 6);
 		d.setElement(0, 0, e.getElement(0, 0));
 		d.setElement(3, 3, e.getElement(3, 3));
@@ -152,7 +152,7 @@ public class SpaceFrame extends FrameElmAnalysis {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix modifyDualInternalVariableOperator(IMatrix e, GeometricProperties gps) {
+	public IMatrix modifyDualInternalVariablesOperator(IMatrix e, GeometricProperties gps) {
 		e.setElement(0, 0, e.getElement(0, 0) * gps.getArea());
 		e.setElement(3, 3, e.getElement(3, 3) * gps.getInertiaX());
 		e.setElement(4, 4, e.getElement(4, 4) * gps.getInertiaY());
@@ -162,7 +162,7 @@ public class SpaceFrame extends FrameElmAnalysis {
 
 	/** {@inheritDoc} */
 	@Override
-	public IVector modifyDualInternalVariableVector(IVector s, GeometricProperties gps) {
+	public IVector modifyDualInternalVariablesVector(IVector s, GeometricProperties gps) {
 		s.setElement(0, s.getElement(0) * gps.getArea());
 		s.setElement(1, 0);
 		s.setElement(2, 0);
@@ -174,7 +174,7 @@ public class SpaceFrame extends FrameElmAnalysis {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getStateVariableOperator(IMatrix n2, IVector n1, IMatrix c) {
+	public IMatrix getStateVariablesOperator(IMatrix n2, IVector n1, IMatrix c) {
 		if (n2 == null) {
 			n2 = new IMatrix(6, 1);
 		}

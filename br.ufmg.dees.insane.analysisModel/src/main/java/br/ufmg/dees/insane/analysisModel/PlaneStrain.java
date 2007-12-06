@@ -55,7 +55,7 @@ public class PlaneStrain extends Plane implements Serializable {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getDualInternalVariableOperator(IMatrix e) {
+	public IMatrix getDualInternalVariablesOperator(IMatrix e) {
 		IMatrix d = new IMatrix(4, 4);
 
 		double ex  = e.getElement(0, 0);
@@ -208,7 +208,7 @@ public class PlaneStrain extends Plane implements Serializable {
 
 	/** {@inheritDoc} */
 	@Override
-	public IVector getDeviatoricInternalVariable(IVector e, IMatrix b) {	
+	public IVector getDeviatoricInternalVariables(IVector e, IMatrix b) {	
 		IVector deviatoric = new IVector(4);
 		double p = (e.getElement(0) + e.getElement(1)) / 3.0;
 		deviatoric.setElement(0, e.getElement(0) - p);
@@ -312,7 +312,7 @@ public class PlaneStrain extends Plane implements Serializable {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix modifyInternalVariableOperator(IMatrix e, IMatrix p) {
+	public IMatrix modifyInternalVariablesOperator(IMatrix e, IMatrix p) {
 		return e;
 	}
 
@@ -337,7 +337,7 @@ public class PlaneStrain extends Plane implements Serializable {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
+	public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
 		int nNos = d.getNumCol();
 		IMatrix dG = new IMatrix(2, d.getNumCol());
 		IMatrix b = new IMatrix(4, 2 * nNos);
@@ -372,7 +372,7 @@ public class PlaneStrain extends Plane implements Serializable {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
+	public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
 		int nNos = d.getNumCol();
 		IMatrix dG = new IMatrix(2, d.getNumCol());
 		IMatrix b = new IMatrix(4, 2 * nNos);

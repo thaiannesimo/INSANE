@@ -57,7 +57,7 @@ public class Solid implements AnalysisModel, Serializable {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
+	public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
 		int nNos = d.getNumCol();
 		IMatrix invertJacobian;
 		IMatrix dG = new IMatrix(3, d.getNumCol());
@@ -84,7 +84,7 @@ public class Solid implements AnalysisModel, Serializable {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
+	public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
 		
 		int nNos = d.getNumCol();
 		IMatrix invertJacobian;
@@ -126,7 +126,7 @@ public class Solid implements AnalysisModel, Serializable {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getDualInternalVariableOperator(IMatrix e) {
+	public IMatrix getDualInternalVariablesOperator(IMatrix e) {
 		IMatrix d = new IMatrix(6, 6);
 		d.setZero();
 
@@ -184,7 +184,7 @@ public class Solid implements AnalysisModel, Serializable {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getStateVariableOperator(IMatrix d, IVector n, IMatrix c) {
+	public IMatrix getStateVariablesOperator(IMatrix d, IVector n, IMatrix c) {
 		IMatrix matrixN = new IMatrix(3, (3 * (n.getSize())));
 		matrixN.setZero();
 
@@ -275,19 +275,19 @@ public class Solid implements AnalysisModel, Serializable {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix modifyInternalVariableOperator(IMatrix e, IMatrix p) {
+	public IMatrix modifyInternalVariablesOperator(IMatrix e, IMatrix p) {
 		return e;
 	}
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix modifyDualInternalVariableOperator(IMatrix e, GeometricProperties gps) {
+	public IMatrix modifyDualInternalVariablesOperator(IMatrix e, GeometricProperties gps) {
 		return e;
 	}
 
 	/** {@inheritDoc} */
 	@Override
-	public IVector modifyDualInternalVariableVector(IVector s, GeometricProperties gps) {
+	public IVector modifyDualInternalVariablesVector(IVector s, GeometricProperties gps) {
 		return s;
 	}
 
@@ -635,7 +635,7 @@ public class Solid implements AnalysisModel, Serializable {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getNonLinearInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
+	public IMatrix getNonLinearInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
 		int nNos = d.getNumCol();
 		IMatrix invertJacobian;
 		IMatrix dG = new IMatrix(3, d.getNumCol());
@@ -664,7 +664,7 @@ public class Solid implements AnalysisModel, Serializable {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix modifyNonLinearInternalVariableOperator(IMatrix e, IMatrix p) {
+	public IMatrix modifyNonLinearInternalVariablesOperator(IMatrix e, IMatrix p) {
 		return e;
 	}
 	
@@ -692,6 +692,18 @@ public class Solid implements AnalysisModel, Serializable {
 		matTilde.copySubMatrix(0, 0, 3, 3, 6, 6, mat);
 		
 		return mat;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix modifyNonLinearDualInternalVariablesMatrix(IMatrix e, GeometricProperties gps) {
+		return e;
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public IVector modifyNonLinearDualInternalVariablesVector(IVector e, GeometricProperties gps) {
+		return e;
 	}
 	
 	/** {@inheritDoc} */

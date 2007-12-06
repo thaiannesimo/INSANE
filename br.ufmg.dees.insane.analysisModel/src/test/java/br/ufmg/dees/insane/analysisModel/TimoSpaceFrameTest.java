@@ -124,7 +124,7 @@ public class TimoSpaceFrameTest extends TestCase {
         b.setElement(5, 11, 0.5);
         b.setElement(1, 11, -0.5);
         b.setElement(2, 10, 0.5);       
-        assertEquals(b, timo.getInternalVariableOperator(dforL2, null, nforL2, cN));
+        assertEquals(b, timo.getInternalVariablesOperator(dforL2, null, nforL2, cN));
     }
 
     /**
@@ -148,7 +148,7 @@ public class TimoSpaceFrameTest extends TestCase {
         b.setElement(5, 11, 0.5);
         b.setElement(1, 11, -0.5);
         b.setElement(2, 10, 0.5);       
-        assertEquals(b, timo.getInternalVariableOperator(dforL2, null, nforL2, cN, null));
+        assertEquals(b, timo.getInternalVariablesOperator(dforL2, null, nforL2, cN, null));
     }
 
     /**
@@ -162,7 +162,7 @@ public class TimoSpaceFrameTest extends TestCase {
         c.setElement(3, 3, 0.6);
         c.setElement(4, 4, 0.2);
         c.setElement(5, 5, 0.3);
-        assertEquals(c, timo.getDualInternalVariableOperator(ep));
+        assertEquals(c, timo.getDualInternalVariablesOperator(ep));
     }
 
     /**
@@ -182,7 +182,7 @@ public class TimoSpaceFrameTest extends TestCase {
         n.setElement(3, 9, 0.5);
         n.setElement(4, 10, 0.5);
         n.setElement(5, 11, 0.5);
-        assertEquals(n, timo.getStateVariableOperator(null, nforL2, null));
+        assertEquals(n, timo.getStateVariablesOperator(null, nforL2, null));
     }
     
     /**

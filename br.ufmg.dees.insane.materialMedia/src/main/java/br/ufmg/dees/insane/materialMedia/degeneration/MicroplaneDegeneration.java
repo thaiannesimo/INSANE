@@ -175,7 +175,7 @@ public class MicroplaneDegeneration extends Degeneration {
 	/** {@inheritDoc} */ 
 	@Override
 	public IMatrix internalVariableOperatorModifier(IMatrix b) {
-		return this.getRepresentation().getAnalysisModel().modifyInternalVariableOperator(b, this.getMaterial().getPt());
+		return this.getRepresentation().getAnalysisModel().modifyInternalVariablesOperator(b, this.getMaterial().getPt());
 	}
 
 	/** {@inheritDoc} */ 

@@ -69,7 +69,7 @@ public class RMThinPlateSubstituteShearStrain extends Parametric {
 			IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
 			IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
 			IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-			IMatrix matrixB = analysisModel.getInternalVariableOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
+			IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
 			IMatrix j = new IMatrix(2, 2);
 			j.mul(derivedShapeFunction, cartesianNodalCoordsMatrix);
 			IMatrix apt = ((Colocation) shape).getAPT(naturalCoords, cartesianNodalCoordsMatrix);
@@ -138,7 +138,7 @@ public class RMThinPlateSubstituteShearStrain extends Parametric {
 			for (int j = 0; j < sp.getNumCol(); j++) {
 				samplingPoint[j] = sp.getElement(i, j);
 			}
-			IMatrix bc1 = this.getInternalVariableOperatorShear(am.getInternalVariableOperator(shp.getDerivedShapeFunction(samplingPoint, cn), shp.getSecondDerivedShapeFunction(samplingPoint, cn), shp.getShapeFunction(samplingPoint, cn), cn));
+			IMatrix bc1 = this.getInternalVariableOperatorShear(am.getInternalVariablesOperator(shp.getDerivedShapeFunction(samplingPoint, cn), shp.getSecondDerivedShapeFunction(samplingPoint, cn), shp.getShapeFunction(samplingPoint, cn), cn));
 			for (int j = 0; j < bc1.getNumRow(); j++) {
 				for (int k1 = 0; k1 < bc1.getNumCol(); k1++) {
 					bc.setElement(j + k, k1, bc1.getElement(j, k1));

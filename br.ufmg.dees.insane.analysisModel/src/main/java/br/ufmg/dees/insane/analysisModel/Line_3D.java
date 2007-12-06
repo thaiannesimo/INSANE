@@ -29,6 +29,7 @@ import java.util.ArrayList;
 
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
+import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /**
@@ -127,14 +128,12 @@ public class Line_3D extends Line {
 	
 	/** {@inheritDoc}*/
 	@Override
-	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
+	public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
 		
-		IMatrix b = new IMatrix(3, 3 * d.getNumCol());
+		IMatrix b = new IMatrix(1, 3 * d.getNumCol());
 		b.setZero();
 		for (int i = 0; i < d.getNumCol(); i++) {
 			b.setElement(0, 3 * i, d.getElement(0, i));
-			b.setElement(1, 3 * i + 1, d.getElement(0, i));
-			b.setElement(2, 3 * i + 2, d.getElement(0, i));
 		}
 				
 		double jacobian = this.getJacobianTransformation(d, c);
@@ -143,4 +142,46 @@ public class Line_3D extends Line {
 		return b;
 	}
 
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getNonLinearDualInternalVariablesMatrix(IVector a) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getNonLinearInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix modifyNonLinearInternalVariablesOperator(IMatrix e, IMatrix p) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix modifyNonLinearDualInternalVariablesMatrix(IMatrix e, GeometricProperties gps) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public IVector modifyNonLinearDualInternalVariablesVector(IVector e, GeometricProperties gps) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+	
 }

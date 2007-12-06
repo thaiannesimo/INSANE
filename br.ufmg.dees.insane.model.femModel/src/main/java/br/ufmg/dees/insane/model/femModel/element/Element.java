@@ -546,7 +546,7 @@ public abstract class Element implements java.io.Serializable {
 		double[] a = dg.getRepresentation().getNaturalcoords().toDouble();
 		IVector displ = new IVector(this.getStateVariables());
 		IMatrix t = analysisModel.getTransformationMatrix(shape.getDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), this.getCartesianNodalCoordsMatrix()); 
-		IMatrix matrixB = analysisModel.getInternalVariableOperator(shape.getDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), shape.getSecondDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), shape.getShapeFunction(a, this.getCartesianNodalCoordsMatrix()), this.getCartesianNodalCoordsMatrix());
+		IMatrix matrixB = analysisModel.getInternalVariablesOperator(shape.getDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), shape.getSecondDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), shape.getShapeFunction(a, this.getCartesianNodalCoordsMatrix()), this.getCartesianNodalCoordsMatrix());
 		matrixB = dg.internalVariableOperatorModifier(matrixB);
 		return (matrixB.mul(t.mul(displ)));
 	}
@@ -560,9 +560,9 @@ public abstract class Element implements java.io.Serializable {
 		double[] a = dg.getRepresentation().getNaturalcoords().toDouble();
 		IVector displ = new IVector(this.getStateVariables());
 		IMatrix t = analysisModel.getTransformationMatrix(shape.getDerivedShapeFunction(a, this.getUpdatedCartesianNodalCoordsMatrix()), this.getUpdatedCartesianNodalCoordsMatrix());
-		IMatrix matrixB = analysisModel.getInternalVariableOperator(shape.getDerivedShapeFunction(a, this.getUpdatedCartesianNodalCoordsMatrix()), shape.getSecondDerivedShapeFunction(a, this.getUpdatedCartesianNodalCoordsMatrix()), shape.getShapeFunction(a, this.getUpdatedCartesianNodalCoordsMatrix()), this.getUpdatedCartesianNodalCoordsMatrix());
+		IMatrix matrixB = analysisModel.getInternalVariablesOperator(shape.getDerivedShapeFunction(a, this.getUpdatedCartesianNodalCoordsMatrix()), shape.getSecondDerivedShapeFunction(a, this.getUpdatedCartesianNodalCoordsMatrix()), shape.getShapeFunction(a, this.getUpdatedCartesianNodalCoordsMatrix()), this.getUpdatedCartesianNodalCoordsMatrix());
 		matrixB = dg.internalVariableOperatorModifier(matrixB);
-		IMatrix matrixB1 = analysisModel.getInternalVariableOperator(shape.getDerivedShapeFunction(a, this.getUpdatedCartesianNodalCoordsMatrix()), shape.getSecondDerivedShapeFunction(a, this.getUpdatedCartesianNodalCoordsMatrix()), shape.getShapeFunction(a, this.getUpdatedCartesianNodalCoordsMatrix()), this.getUpdatedCartesianNodalCoordsMatrix(), this.getCartesianNodalDisplacementsMatrix());
+		IMatrix matrixB1 = analysisModel.getInternalVariablesOperator(shape.getDerivedShapeFunction(a, this.getUpdatedCartesianNodalCoordsMatrix()), shape.getSecondDerivedShapeFunction(a, this.getUpdatedCartesianNodalCoordsMatrix()), shape.getShapeFunction(a, this.getUpdatedCartesianNodalCoordsMatrix()), this.getUpdatedCartesianNodalCoordsMatrix(), this.getCartesianNodalDisplacementsMatrix());
 		matrixB1 = dg.internalVariableOperatorModifier(matrixB1);
 		IVector d = t.mul(displ);
 		IVector linearIntVar = new IVector(matrixB.getNumRow());
@@ -583,9 +583,9 @@ public abstract class Element implements java.io.Serializable {
 		double[] a = dg.getRepresentation().getNaturalcoords().toDouble();
 		IVector displ = new IVector(this.getStateVariables());
 		IMatrix t = analysisModel.getTransformationMatrix(shape.getDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), this.getCartesianNodalCoordsMatrix());
-		IMatrix matrixB = analysisModel.getInternalVariableOperator(shape.getDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), shape.getSecondDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), shape.getShapeFunction(a, this.getCartesianNodalCoordsMatrix()), this.getCartesianNodalCoordsMatrix());
+		IMatrix matrixB = analysisModel.getInternalVariablesOperator(shape.getDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), shape.getSecondDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), shape.getShapeFunction(a, this.getCartesianNodalCoordsMatrix()), this.getCartesianNodalCoordsMatrix());
 		matrixB = dg.internalVariableOperatorModifier(matrixB);
-		IMatrix matrixB1 = analysisModel.getInternalVariableOperator(shape.getDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), shape.getSecondDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), shape.getShapeFunction(a, this.getCartesianNodalCoordsMatrix()), this.getCartesianNodalCoordsMatrix(), this.getCartesianNodalDisplacementsMatrix());
+		IMatrix matrixB1 = analysisModel.getInternalVariablesOperator(shape.getDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), shape.getSecondDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), shape.getShapeFunction(a, this.getCartesianNodalCoordsMatrix()), this.getCartesianNodalCoordsMatrix(), this.getCartesianNodalDisplacementsMatrix());
 		matrixB1 = dg.internalVariableOperatorModifier(matrixB1);
 		IVector d = t.mul(displ);
 		IVector linearIntVar = new IVector(matrixB.getNumRow());
@@ -626,7 +626,7 @@ public abstract class Element implements java.io.Serializable {
 	public IVector getPointInternalVariables(double[] a) {
 		IVector displ = new IVector(this.getStateVariables());
 		IMatrix t = analysisModel.getTransformationMatrix(shape.getDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), this.getCartesianNodalCoordsMatrix()); 
-		IMatrix matrixB = analysisModel.getInternalVariableOperator(shape.getDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), shape.getSecondDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), shape.getShapeFunction(a, this.getCartesianNodalCoordsMatrix()), this.getCartesianNodalCoordsMatrix());
+		IMatrix matrixB = analysisModel.getInternalVariablesOperator(shape.getDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), shape.getSecondDerivedShapeFunction(a, this.getCartesianNodalCoordsMatrix()), shape.getShapeFunction(a, this.getCartesianNodalCoordsMatrix()), this.getCartesianNodalCoordsMatrix());
 		matrixB = this.degenerations.get(0).internalVariableOperatorModifier(matrixB);
 		return (matrixB.mul(t.mul(displ)));
 	}

@@ -234,7 +234,7 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
 		Representation repr = this.getRepresentation();
 		AnalysisModel am = repr.getAnalysisModel();
 		IVector aux = repr.getCm().mountDualInternalVariableVector(v, am, this.getMaterial(), repr.getConstitutiveVariables(), repr.getPreviousVariables());
-		aux = am.modifyDualInternalVariableVector(aux, this.getGeometricProperties());
+		aux = am.modifyDualInternalVariablesVector(aux, this.getGeometricProperties());
 		return aux;
 	}
 
@@ -243,7 +243,7 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
 	public IMatrix mountC() throws Exception {
 		Representation repr = this.getRepresentation();
 		AnalysisModel am = repr.getAnalysisModel();
-		return am.modifyDualInternalVariableOperator(repr.getCm().mountC(am, this.getMaterial(), repr.getConstitutiveVariables()), this.getGeometricProperties());
+		return am.modifyDualInternalVariablesOperator(repr.getCm().mountC(am, this.getMaterial(), repr.getConstitutiveVariables()), this.getGeometricProperties());
 	}
 
 	/** {@inheritDoc} */
@@ -251,7 +251,7 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
 	public IMatrix mountCs() throws Exception {
 		Representation repr = this.getRepresentation();
 		AnalysisModel am = repr.getAnalysisModel();
-		return am.modifyDualInternalVariableOperator(repr.getCm().mountCs(am, this.getMaterial(), repr.getConstitutiveVariables()), this.getGeometricProperties());
+		return am.modifyDualInternalVariablesOperator(repr.getCm().mountCs(am, this.getMaterial(), repr.getConstitutiveVariables()), this.getGeometricProperties());
 	}
 
 	/** {@inheritDoc} */
@@ -259,19 +259,19 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
 	public IMatrix mountCt() throws Exception {
 		Representation repr = this.getRepresentation();
 		AnalysisModel am = repr.getAnalysisModel();
-		return am.modifyDualInternalVariableOperator(repr.getCm().mountCt(am, this.getMaterial(), repr.getConstitutiveVariables()), this.getGeometricProperties());
+		return am.modifyDualInternalVariablesOperator(repr.getCm().mountCt(am, this.getMaterial(), repr.getConstitutiveVariables()), this.getGeometricProperties());
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix internalVariableOperatorModifier(IMatrix b) {
-		return this.getRepresentation().getAnalysisModel().modifyInternalVariableOperator(b, this.getMaterial().getPt());
+		return this.getRepresentation().getAnalysisModel().modifyInternalVariablesOperator(b, this.getMaterial().getPt());
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix nonLinearInternalVariableOperatorModifier(IMatrix b) {
-		return this.getRepresentation().getAnalysisModel().modifyNonLinearInternalVariableOperator(b, this.getMaterial().getPt());
+		return this.getRepresentation().getAnalysisModel().modifyNonLinearInternalVariablesOperator(b, this.getMaterial().getPt());
 	}
 
 	/** {@inheritDoc} */

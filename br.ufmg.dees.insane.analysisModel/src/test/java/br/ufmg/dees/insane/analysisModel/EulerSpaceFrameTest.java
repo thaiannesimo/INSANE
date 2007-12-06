@@ -155,7 +155,7 @@ public class EulerSpaceFrameTest extends TestCase {
 		 b.setElement(3, 11, -2);
 		 for (int i = 0; i < 4; i++) {
 			 for (int j = 0; j < 12; j++) {
-				 assertEquals("error", b.getElement(i, j), euler.getInternalVariableOperator(dforL2, d2forL2, null, cNa).getElement(i, j), 0.001);
+				 assertEquals("error", b.getElement(i, j), euler.getInternalVariablesOperator(dforL2, d2forL2, null, cNa).getElement(i, j), 0.001);
 			 }
 		 }
 
@@ -175,7 +175,7 @@ public class EulerSpaceFrameTest extends TestCase {
 		 b1.setElement(3, 11, -1);
 		 for (int i = 0; i < 4; i++) {
 			 for (int j = 0; j < 12; j++) {
-				 assertEquals("error", b1.getElement(i, j), euler.getInternalVariableOperator(dforL2, d2forL2, null, cN).getElement(i, j), 0.001);
+				 assertEquals("error", b1.getElement(i, j), euler.getInternalVariablesOperator(dforL2, d2forL2, null, cN).getElement(i, j), 0.001);
 			 }
 		 }
 	 }
@@ -200,7 +200,7 @@ public class EulerSpaceFrameTest extends TestCase {
 		 b.setElement(3, 11, -2);
 		 for (int i = 0; i < 4; i++) {
 			 for (int j = 0; j < 12; j++) {
-				 assertEquals("error", b.getElement(i, j), euler.getInternalVariableOperator(dforL2, d2forL2, null, cNa, null).getElement(i, j), 0.001);
+				 assertEquals("error", b.getElement(i, j), euler.getInternalVariablesOperator(dforL2, d2forL2, null, cNa, null).getElement(i, j), 0.001);
 			 }
 		 }
 
@@ -220,7 +220,7 @@ public class EulerSpaceFrameTest extends TestCase {
 		 b1.setElement(3, 11, -1);
 		 for (int i = 0; i < 4; i++) {
 			 for (int j = 0; j < 12; j++) {
-				 assertEquals("error", b1.getElement(i, j), euler.getInternalVariableOperator(dforL2, d2forL2, null, cN, null).getElement(i, j), 0.001);
+				 assertEquals("error", b1.getElement(i, j), euler.getInternalVariablesOperator(dforL2, d2forL2, null, cN, null).getElement(i, j), 0.001);
 			 }
 		 }
 	 }
@@ -234,7 +234,7 @@ public class EulerSpaceFrameTest extends TestCase {
 		 c.setElement(1, 1, 0.6);
 		 c.setElement(2, 2, 0.2);
 		 c.setElement(3, 3, 0.3);
-		 assertEquals(c, euler.getDualInternalVariableOperator(ep));
+		 assertEquals(c, euler.getDualInternalVariablesOperator(ep));
 	 }
 
 	 /**
@@ -251,7 +251,7 @@ public class EulerSpaceFrameTest extends TestCase {
 		 n1.setElement(5, 5, 1);
 		 for (int i = 0; i < 6; i++) {
 			 for (int j = 0; j < 12; j++) {
-				 assertEquals("error", n1.getElement(i, j), euler.getStateVariableOperator(dforL2, nforL2, cNa).getElement(i, j), 0.0001);
+				 assertEquals("error", n1.getElement(i, j), euler.getStateVariablesOperator(dforL2, nforL2, cNa).getElement(i, j), 0.0001);
 			 }
 		 }
 	 }

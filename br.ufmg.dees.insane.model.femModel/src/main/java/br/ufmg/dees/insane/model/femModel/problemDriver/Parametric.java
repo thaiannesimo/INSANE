@@ -73,7 +73,7 @@ public class Parametric extends SolidMech {
 			IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
 			IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
 			IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-			IMatrix matrixB = analysisModel.getInternalVariableOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
+			IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
 			matrixB = degeneration.internalVariableOperatorModifier(matrixB);
 			IMatrix matrixC = degeneration.mountC();
 			IMatrix k1 = new IMatrix(numberOfDegreesOfFreedom, matrixC.getNumCol());
@@ -163,7 +163,7 @@ public class Parametric extends SolidMech {
 			IMatrix secondDerivedShapeFunction = shape.getSecondDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
 			IVector f = new IVector(numberOfDegreesOfFreedom);
 			double intFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
-			IMatrix matrixB = analysisModel.getInternalVariableOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
+			IMatrix matrixB = analysisModel.getInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
 			matrixB = degeneration.internalVariableOperatorModifier(matrixB);
 			matrixB.transpose();
 			f.mul(matrixB, ((ParametricElement) e).getDegenerationDualInternalVariables(degeneration));
@@ -196,7 +196,7 @@ public class Parametric extends SolidMech {
 			points.getColumn(i, naturalCoords);
 			IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
 			IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-			IMatrix matrixN = analysisModel.getStateVariableOperator(derivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
+			IMatrix matrixN = analysisModel.getStateVariablesOperator(derivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
 			//calculating the {N.transpose() * N} product
 			IMatrix massMatrix = new IMatrix(matrixN.getNumCol(), matrixN.getNumCol());
 			massMatrix.mulTransposeLeft(matrixN, matrixN);
@@ -233,7 +233,7 @@ public class Parametric extends SolidMech {
 			points.getColumn(i, naturalCoords);
 			IVector shapeFunction = shape.getShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
 			IMatrix derivedShapeFunction = shape.getDerivedShapeFunction(naturalCoords, cartesianNodalCoordsMatrix);
-			IMatrix matrixN = analysisModel.getStateVariableOperator(derivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
+			IMatrix matrixN = analysisModel.getStateVariablesOperator(derivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
 			//calculating the {N.transpose() * N} product
 			IMatrix dampMatrix = new IMatrix(matrixN.getNumCol(), matrixN.getNumCol());
 			dampMatrix.mulTransposeLeft(matrixN, matrixN);

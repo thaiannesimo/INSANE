@@ -58,11 +58,11 @@ import br.ufmg.dees.insane.util.IVector;
 
 public class UDialog {
 
-	private InternalInterfaceLearn parent;
-	private TabbedDialog dialog = new TabbedDialog();
-	private ResourceBundle bundle;
-	private ArrayList<IMatrix> displacementMatrix = new ArrayList<IMatrix>();
-	private ArrayList<DecimalField[][]> displacementField = new ArrayList<DecimalField[][]>();
+	private final InternalInterfaceLearn parent;
+	private final TabbedDialog dialog = new TabbedDialog();
+	private final ResourceBundle bundle;
+	private final ArrayList<IMatrix> displacementMatrix = new ArrayList<IMatrix>();
+	private final ArrayList<DecimalField[][]> displacementField = new ArrayList<DecimalField[][]>();
 
 	public UDialog(InternalInterfaceLearn parent) {
 		this.parent = parent;
@@ -83,7 +83,7 @@ public class UDialog {
 				Vertex point = it.next();
 				double[] nc = point.getCoords().getCoords();
 				IVector shape = elm.getShape().getShapeFunction(nc, elm.getCartesianNodalCoordsMatrix());
-				IMatrix N = elm.getAnalysisModel().getStateVariableOperator(elm.getShape().getDerivedShapeFunction(nc, elm.getCartesianNodalCoordsMatrix()), shape, elm.getCartesianNodalCoordsMatrix());
+				IMatrix N = elm.getAnalysisModel().getStateVariablesOperator(elm.getShape().getDerivedShapeFunction(nc, elm.getCartesianNodalCoordsMatrix()), shape, elm.getCartesianNodalCoordsMatrix());
 
 				DecimalField[][] nField = new DecimalField[N.getNumRow()][N.getNumCol()];
 				for(int i =0; i< N.getNumRow(); i++){

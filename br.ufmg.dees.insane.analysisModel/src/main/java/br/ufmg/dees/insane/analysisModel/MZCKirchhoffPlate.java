@@ -52,7 +52,7 @@ public class MZCKirchhoffPlate extends KirchhoffPlate implements Serializable {
 
 	/** {@inheritDoc}*/
 	@Override
-	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
+	public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
 		IMatrix b = new IMatrix(3, n.getSize());
 		b.setZero();
 		for (int i = 0; i < n.getSize(); i++) {
@@ -65,7 +65,7 @@ public class MZCKirchhoffPlate extends KirchhoffPlate implements Serializable {
 
 	/** {@inheritDoc}*/
 	@Override
-	public IMatrix getInternalVariableOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
+	public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
 		IMatrix b = new IMatrix(3, n.getSize());
 		b.setZero();
 		for (int i = 0; i < n.getSize(); i++) {
