@@ -47,14 +47,14 @@ public class Q8QP extends NCSQuadrilateral implements Serializable {
 
 		IVector n = new IVector(8);
 
+		double n0 = 0.25 * (a - 1) * (b - 1) - 0.5 * (a - 1) * (b - 1) * (b + 1) - 0.25 * (a + 1) * (a - 1) * (b - 1);
 		double n1 = 0.5 * (a - 1) * (a + 1) * (b - 1);
-		double n3 = -0.5 * (b - 1) * (b + 1) * (a - 1);
-		double n5 = -0.5 * (a - 1) * (a + 1) * (b - 1);
-		double n7 = 0.5 * (b - 1) * (b + 1) * (a - 1);
-		double n0 = 0.25 * (a - 1) * (b - 1) - 0.5 * n1 - (3 / 4) * n7;
-		double n2 = -0.25 * (a + 1) * (b - 1) - 0.5 * n1 - (3 / 4) * n3;
-		double n4 = 0.25 * (a + 1) * (b + 1) - 0.25 * n3 - 0.5 * n5;
-		double n6 = -0.25 * (a - 1) * (b + 1) - 0.5 * n5 - 0.25 * n7;
+		double n2 = -0.25 * (a + 1) * (b - 1) + 0.5 * (a + 1) * (b - 1) * (b + 1) - 0.25 * (a + 1) * (a - 1) * (b - 1);
+		double n3 = -(0.6666666666) * (a + 1) * (b - 1) * (b + 1);
+		double n4 = 0.25 * (a + 1) * (b + 1) + (0.166666666) * (a + 1) * (b - 1) * (b + 1) + 0.25 * (a + 1) * (a - 1) * (b + 1);
+		double n5 = -0.5 * (a - 1) * (a + 1) * (b + 1);
+		double n6 = -0.25 * (a - 1) * (b + 1) - (0.166666666) * (a - 1) * (b - 1) * (b + 1) + 0.25 * (a + 1) * (a - 1) * (b + 1);
+		double n7 = (0.6666666666) * (a - 1) * (b + 1) * (b - 1);
 
 		n.setElement(0, n0);
 		n.setElement(1, n1);
@@ -77,23 +77,24 @@ public class Q8QP extends NCSQuadrilateral implements Serializable {
 		IMatrix dl = new IMatrix(2, 8);
 
 		//derivadas em relacao a xi (a = xi e b = eta)
-		double dl0 = 0.25 * b - 0.25 - 0.25 * (a + 1) * (b - 1) - 0.5 * (0.5 * a - 0.5) * (b - 1) - (3 / 4) * (0.5 * b - 0.5) * (b + 1);
-		double dl1 = 0.5 * (a + 1) * (b - 1) + (0.5 * a - 0.5) * (b - 1);
-		double dl2 = 0.25 * b + 0.25 - 0.25 * (a + 1) * (b - 1) - 0.5 * (0.5 * a - 0.5) * (b - 1) - (3 / 4) * (-0.5 * b + 0.5) * (b + 1);
-		double dl3 = (-0.5 * b + 0.5) * (b + 1);
-		double dl4 = 0.25 * b + 0.25 - 0.25 * (-0.5 * b + 0.5) * (b + 1) - 0.25 * (a + 1) * (b + 1) - 0.5 * (0.5 * a - 0.5) * (b + 1);
-		double dl5 = -(0.5 * (b + 1) * (a + 1) + (0.5 * a - 0.5) * (b + 1));
-		double dl6 = -0.25 * b - 0.25 - 0.25 * (0.25 * b - 0.5) * (b + 1) - 0.25 * (b + 1) * (a + 1) - 0.5 * (0.5 * a - 0.5) * (b + 1);
-		double dl7 = (0.5 * b - 0.5) * (b + 1);
+		double dl0 = 0.25 * b - 0.25 * (b - 1) * (a + 1) - 0.25 * (a - 1) * (b - 1) - 0.5 * (b - 1) * (b + 1) - 0.25;
+		double dl1 = 0.5 * (a - 1) * (b - 1) + 0.5 * (a + 1) * (b - 1);
+		double dl2 = 0.5 * (b - 1) * (b + 1) - 0.25 * (b - 1) * (a + 1) - 0.25 * (a - 1) * (b - 1) - 0.25 * b + 0.25;
+		double dl3 = -(0.6666666666) * (b - 1) * (b + 1);
+		double dl4 = 0.25 * b + 0.25 * (b + 1) * (a + 1) + 0.25 * (a - 1) * (b + 1) + (0.166666666) * (b - 1) * (b + 1) + 0.25;
+		double dl5 = -0.5 * (a + 1) * (b + 1) - 0.5 * (a - 1) * (b + 1);
+		double dl6 = 0.25 * (b + 1) * (a + 1) + 0.25 * (a - 1) * (b + 1) - (0.166666666) * (b - 1) * (b + 1) - 0.25 * b - 0.25;
+		double dl7 = (0.6666666666) * (b - 1) * (b + 1);
+
 		//derivadas em relacao a eta (a = xi e b = eta)
-		double dl8 = 0.25 * a - 0.25 - 0.5 * (0.5 * a - 0.5) * (a + 1) - (3 / 8) * (b + 1) * (a - 1) - (3 / 4) * (0.5 * b - 0.5) * (a - 1);
-		double dl9 = (0.5 * a - 0.5) * (a + 1);
-		double dl10 = -0.25 * a - 0.25 - 0.5 * (0.5 * a - 0.5) * (a + 1) + (3 / 8) * (b + 1) * (a + 1) - (3 / 4) * (-0.5 * b + 0.5) * (a + 1);
-		double dl11 = -0.5 * (b + 1) * (a + 1) + (-0.5 * b + 0.5);
-		double dl12 = 0.25 * a + 0.25 + (1 / 8) * (b + 1) * (a + 1) - 0.25 * (-0.5 * b + 0.5) * (a + 1) - 0.5 * (0.5 * a - 0.5) * (a + 1);
-		double dl13 = -(0.5 * a - 0.5) * (a + 1);
-		double dl14 = -0.25 * a + 0.25 - (1 / 8) * (b + 1) * (a - 1) - 0.25 * (0.5 * b - 0.5) * (a - 1) - 0.5 * (0.5 * a - 0.5) * (a + 1);
-		double dl15 = 0.5 * (b + 1) * (a - 1) + (0.5 * b - 0.5) * (a - 1);
+		double dl8 = 0.25 * a - 0.25 * (a - 1) * (a + 1) - 0.5 * (b - 1) * (a - 1) - 0.5 * (b + 1) * (a - 1) - 0.25;
+		double dl9 = 0.5 * (a - 1) * (a + 1);
+		double dl10 = 0.5 * (b - 1) * (a + 1) - 0.25 * (a - 1) * (a + 1) - 0.25 * a + 0.5 * (b + 1) * (a + 1) - 0.25;
+		double dl11 = -(0.6666666666) * (b - 1) * (a + 1) - (0.6666666666) * (b + 1) * (a + 1);
+		double dl12 = 0.25 * a + 0.25 * (a - 1) * (a + 1) + (0.166666666) * (b - 1) * (a + 1) + (0.166666666) * (b + 1) * (a + 1) + 0.25;
+		double dl13 = -0.5 * (a - 1) * (a + 1);
+		double dl14 = 0.25 * (a - 1) * (a + 1) - 0.25 * a - (0.166666666) * (b - 1) * (a - 1) - (0.166666666) * (b + 1) * (a - 1) + 0.25;
+		double dl15 = (0.6666666666) * (b - 1) * (a - 1) + (0.6666666666) * (b + 1) * (a - 1);
 
 		//derivadas em relacao a xi na linha 0 da IMatrix
 		dl.setElement(0, 0, dl0);
@@ -136,11 +137,11 @@ public class Q8QP extends NCSQuadrilateral implements Serializable {
 		natCoords.setElement(1, 0, -1);
 		natCoords.setElement(1, 1, -1);
 		natCoords.setElement(1, 2, -1);
-		natCoords.setElement(1, 3, -0.5);
+		natCoords.setElement(1, 3, -0.25);
 		natCoords.setElement(1, 4, 1);
 		natCoords.setElement(1, 5, 1);
 		natCoords.setElement(1, 6, 1);
-		natCoords.setElement(1, 7, -0.5);
+		natCoords.setElement(1, 7, -0.25);
 
 		return natCoords;
 	}
