@@ -162,7 +162,10 @@ public class ElementsComposer implements Composable{
 						(elemType.equalsIgnoreCase("L4")))
 						{ openedFacesDrawList.add(faceDraw); }
 					else
-						{ closedFacesDrawList.add(faceDraw); }
+					{ 
+						closedFacesDrawList.add(faceDraw); 
+						composeFaceBoundary(face);
+					}
 				}
 				else {
 					{ openedFacesDrawList.add(faceDraw); }
@@ -266,6 +269,7 @@ public class ElementsComposer implements Composable{
 		else if (meshPrepModel.getCombinedElemType().equalsIgnoreCase("COMB"))
 		{ 
 			this.drawClosedFaces(g);
+			this.drawFaceBondary(g);
 			this.drawOpeneddFaces(g); 
 		}
 		else

@@ -42,16 +42,15 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
  * This class is used to create a new Boundary.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 04/12/2007
- * @version 04/12/2007
+ * @version 05/12/2007
  */
-public class RemoveBoundaryCommand implements Command {
+public class RemoveBoundaryCommand implements Command, Cloneable {
 	
     private InternalInterfaceMesh intFrame;
     private InsaneInterface frame;
     private MeshPrepController controller;
     private ArrayList<Object> selected;
     private ArrayList<Boundary> boundaryList;
-    private Boundary newBoundary;
     private MeshPrepModel meshModel;
     private DrawingArea da;
     private ResourceBundle bundle;
@@ -96,43 +95,61 @@ public class RemoveBoundaryCommand implements Command {
 				Boundary b = boundaryList.get(i);
 				meshModel.getBoundaryList().remove(b);
 			}
-			frame.getStatusBar().addText("The selected boundaries were removed.");
+			
+			intFrame.updateMapMenuAndBar();
+			frame.getStatusBar().addText(bundle.getString("cmdMakeBoundary_msg2"));
+			frame.addToUndo((Command) this.clone());
 			controller.unSelectAll();
 			controller.getMeshModel().update();
 		} else {
-			String msg = "Select any boundary";//bundle.getString("xxx");
+			String msg = bundle.getString("cmdMakeBoundary_msg0");
 			JOptionPane.showMessageDialog(null, msg,
 					bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
 			controller.unSelectAll();
 			da.repaint();
 		}
     }
-    
-//  ****************************************************************************	
-    
-    /**
-	 * @return the newBoundary
-	 */
-	public Boundary getNewBoundary() {
-		return newBoundary;
-	}
-	
+   
 //  ****************************************************************************
 
 	/**
-     * Impossible to undo - Not implemented.
+     * The undo.
      */
     public void undo() {
+		for (int i = 0; i < boundaryList.size(); i++) {
+			Boundary b = boundaryList.get(i);
+			meshModel.addBoundary(b);
+		}
+		intFrame.updateMapMenuAndBar();
+		controller.getMeshModel().update();
     }
 	
 //*****************************************************************************
 	
     /**
-     * Impossible to redo - Not implemented.
+     * The redo.
      */
     public void redo() {
+		for (int i = 0; i < boundaryList.size(); i++) {
+			Boundary b = boundaryList.get(i);
+			meshModel.getBoundaryList().remove(b);
+		}
+		intFrame.updateMapMenuAndBar();
+		controller.getMeshModel().update();
     }
     
-//*****************************************************************************
+//  ****************************************************************************    
+    
+	/** {@inheritDoc} */
+	public Object clone() {
+        try {
+        	RemoveBoundaryCommand cmd = (RemoveBoundaryCommand) super.clone();
+            return cmd;
+        } catch (CloneNotSupportedException e) {
+            throw new Error("Clonning ERROR - This should never happen!");
+        }
+    }     
+	
+//  ****************************************************************************
 }
 

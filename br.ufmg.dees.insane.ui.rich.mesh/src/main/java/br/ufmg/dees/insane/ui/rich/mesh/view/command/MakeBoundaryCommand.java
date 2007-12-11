@@ -40,12 +40,12 @@ import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 
 /**
- * This class is used to create a new Boundary.
+ * This class is used to create a new boundary for a region.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 03/12/2007
- * @version 03/12/2007
+ * @version 05/12/2007
  */
-public class MakeBoundaryCommand implements Command {
+public class MakeBoundaryCommand implements Command, Cloneable {
 	
     private InternalInterfaceMesh intFrame;
     private InsaneInterface frame;
@@ -79,7 +79,9 @@ public class MakeBoundaryCommand implements Command {
     	this.vertexList = new ArrayList<Vertex>();
     	this.meshModel = intFrame.getController().getMeshModel();
     	
-    	if (meshModel.getBoundaryList().size() <= 4) {
+    	int nBondary = meshModel.getBoundaryList().size();
+    	
+    	if (nBondary < 4) {
         	
     		this.selected = controller.getSelection();
         	
@@ -105,8 +107,10 @@ public class MakeBoundaryCommand implements Command {
     			}
     			
     			meshModel.addBoundary(newBoundary);
+    			intFrame.updateMapMenuAndBar();
     			
     			frame.getStatusBar().addText(bundle.getString("cmdMakeBoundary_msg1") + msg);
+    			frame.addToUndo((Command) this.clone());
     			controller.unSelectAll();
     			controller.getMeshModel().update();
     		} else {
@@ -117,16 +121,17 @@ public class MakeBoundaryCommand implements Command {
     			da.repaint();
     		}
     	} else {
-			String msg = "Already exist four boundaries defined. Choose a mapping.";//bundle.getString("xxx");
+			String msg = bundle.getString("cmdMakeBoundary_msg3");
 			JOptionPane.showMessageDialog(null, msg,
 					bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
-			controller.unSelectAll();
-			da.repaint();
+			
+			SelectClearCommand cmd = new SelectClearCommand(intFrame);
+			cmd.execute();
     	}
     	
 
     }
-    
+
 //  ****************************************************************************	
     
     /**
@@ -139,19 +144,38 @@ public class MakeBoundaryCommand implements Command {
 //  ****************************************************************************
 
 	/**
-     * Impossible to undo - Not implemented.
+     * The undo removes the boundary that was added to the MeshModel.
      */
     public void undo() {
+		meshModel.getBoundaryList().remove(newBoundary);
+		intFrame.updateMapMenuAndBar();
+		controller.getMeshModel().update();
     }
 	
 //*****************************************************************************
 	
     /**
-     * Impossible to redo - Not implemented.
+     * The redo adds the boundary again.
      */
     public void redo() {
+		meshModel.addBoundary(newBoundary);
+		intFrame.updateMapMenuAndBar();
+		controller.getMeshModel().update();
     }
     
-//*****************************************************************************
+    
+//  ****************************************************************************    
+    
+	/** {@inheritDoc} */
+	public Object clone() {
+        try {
+        	MakeBoundaryCommand cmd = (MakeBoundaryCommand) super.clone();
+            return cmd;
+        } catch (CloneNotSupportedException e) {
+            throw new Error("Clonning ERROR - This should never happen!");
+        }
+    }      
+    
+//  ****************************************************************************
 }
 

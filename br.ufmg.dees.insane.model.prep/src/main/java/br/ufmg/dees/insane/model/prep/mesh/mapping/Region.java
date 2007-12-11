@@ -28,17 +28,20 @@ package br.ufmg.dees.insane.model.prep.mesh.mapping;
 import java.io.Serializable;
 
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
+import br.ufmg.dees.insane.util.IPoint3d;
 
 /**
  * A class representing a region.
  * @author	Ferreira, Reginaldo & Pitangueira, Roque
  * @since   03/12/2007
- * @version 03/12/2007
+ * @version 10/12/2007
  */
 public class Region implements Serializable {
 	
 	private static final long serialVersionUID = 1L;
 	private Face faceMap;
+	private IPoint3d firstPoint;
+	private IPoint3d centerPoint;
 	
 //  ****************************************************************************
 	
@@ -61,7 +64,62 @@ public class Region implements Serializable {
 	public void setFaceMap(Face faceMap) {
 		this.faceMap = faceMap;
 	}
+
+	/**
+	 * @return the firstPoint
+	 */
+	public IPoint3d getFirstPoint() {
+		return firstPoint;
+	}
+
+	/**
+	 * @param firstPoint the firstPoint to set
+	 */
+	public void setFirstPoint(IPoint3d firstPoint) {
+		this.firstPoint = firstPoint;
+	}
 	
+	/**
+	 * @return the centerPoint
+	 */
+	public IPoint3d getCenterPoint() {
+		return centerPoint;
+	}
+
+	/**
+	 * @param centerPoint the centerPoint to set
+	 */
+	public void setCenterPoint(IPoint3d centerPoint) {
+		this.centerPoint = centerPoint;
+	}	
 	
+//  ****************************************************************************
+	
+	/**
+	 * This method returns an integer to indicate the plane of this region.
+	 * @return 1= XY Plane or 2= XZ Plane or 3= YZ Plane or 4= slopped plane.
+	 */
+    /** {@inheritDoc} */
+	public int getWorkPlane(Boundary boundary) {
+		int plane = 4;
+		
+		IPoint3d p0 = boundary.getPoints().get(0);
+		double deltaX = p0.x - this.centerPoint.x;
+		double deltaY = p0.y - this.centerPoint.y;
+		double deltaZ = p0.z - this.centerPoint.z;
+		
+		if (deltaZ == 0) {
+			plane = 1; // XY plane
+		} else if (deltaY == 0) {
+			plane = 2; // XZ pnale
+		} else if (deltaX == 0) {
+			plane = 3; // YZ plane
+		} else {
+			plane = 4; // slopped plane
+		}
+
+		return plane;
+	}
+
 //  ****************************************************************************
 }

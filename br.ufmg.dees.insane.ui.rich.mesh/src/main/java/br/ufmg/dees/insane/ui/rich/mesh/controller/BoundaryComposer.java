@@ -35,11 +35,12 @@ import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.visualizable.BoundaryVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
-import br.ufmg.dees.insane.draw.BoundaryDraw;
+import br.ufmg.dees.insane.draw.BoundaryGPDraw;
 import br.ufmg.dees.insane.draw.Draw;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.draw.StringDraw;
 import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
 import br.ufmg.dees.insane.model.prep.mesh.mapping.Boundary;
+import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 import br.ufmg.dees.insane.util.IPoint3d;
 
@@ -86,23 +87,14 @@ public class BoundaryComposer implements Composable {
 		
         ArrayList<Boundary> boundaryList = meshPrepModel.getBoundaryList();
 		
-        BoundaryDraw draw;
+
+        BoundaryGPDraw draw;
         ListIterator<Boundary> itr = boundaryList.listIterator();
 		while (itr.hasNext()) {
-			
 			Boundary boundary = itr.next();
-
-			ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
-			ArrayList<Vertex> vertexBondary = boundary.getVertexBoundary();
-			
-			for (int i = 0; i < vertexBondary.size(); i++) {
-				IPoint3d p3d = vertexBondary.get(i).getCoords();
-				points.add(p3d);
-			}
-			draw = new BoundaryDraw(points, view, boundary);
+			draw = new BoundaryGPDraw(boundary.getPoints(), view, boundary);
 			boundaryDrawList.add(draw);
 		}
-		
 	}
 	
 //	****************************************************************************
@@ -110,12 +102,26 @@ public class BoundaryComposer implements Composable {
 	/** {@inheritDoc} */
 	public void draw(Graphics2D g) {
 
+        int cont = 1;
 		ListIterator<Draw> itr = boundaryDrawList.listIterator();
 		while (itr.hasNext()) {
-			BoundaryDraw bDraw = (BoundaryDraw) itr.next();
+			BoundaryGPDraw bDraw = (BoundaryGPDraw) itr.next();
 			bDraw.setColor(bondaryVisualizable.getColor());
 			bDraw.setLineWidth(bondaryVisualizable.getWidth());
 			bDraw.draw(g);
+			
+			g.setColor(this.bondaryVisualizable.getLabelColor());
+			StringDraw label = new StringDraw();
+			label.setString("B" + cont);
+			label.setFontSize(bondaryVisualizable.getLabelSize());
+			ArrayList<IPoint3d> points = ((Boundary) bDraw.getRepresents()).getPoints();
+            Point pb1 = InquiryView.getPointTransformed(this.view, points.get(0));
+            label.setCentre(pb1);
+            label.setLocation(new Point(pb1.x - 15, pb1.y + 20));
+			Draw drawLbl = label;
+			drawLbl.draw(g);
+			
+			cont++;
 		}
 	}
 
@@ -151,15 +157,15 @@ public class BoundaryComposer implements Composable {
 		
 	/** {@inheritDoc} */
 	public void selectAll() {
-//        ArrayList<Object> selections = this.view.getController().getSelection();
-//        Draw draw;
-//
-//        ListIterator<Draw> itr = boundaryDrawList.listIterator();
-//        while (itr.hasNext()) {
-//        	draw = itr.next();
-//            draw.setSelected(true);
-//            selections.add(draw.getRepresents());
-//        }
+        ArrayList<Object> selections = this.view.getController().getSelection();
+        Draw draw;
+
+        ListIterator<Draw> itr = boundaryDrawList.listIterator();
+        while (itr.hasNext()) {
+        	draw = itr.next();
+            draw.setSelected(true);
+            selections.add(draw.getRepresents());
+        }
 	}
 	
 //	****************************************************************************	

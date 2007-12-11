@@ -32,6 +32,7 @@ import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.ListIterator;
 
+import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.Circle;
 
@@ -547,6 +548,24 @@ public class HalfEdgeDataStructure implements Serializable {
 	}
 	return v;
     }
+    
+ 
+    /**
+     * @param p3dn A point to be search.
+     * @return Returns the vertex.
+     */
+    public Vertex getVertex(IPoint3d p3dn) {
+    	ListIterator<Vertex> itr = planarSubdivision.getVertexList().listIterator();
+    	while (itr.hasNext()) {
+    		Vertex v = itr.next();
+    		IPoint3d p3de = v.getCoords();
+    		if ((p3de.x == p3dn.x) && (p3de.y == p3dn.y) && (p3de.z == p3dn.z)) {
+    			return v;
+    		}
+    	}
+    	return null;
+    }
+    
 
     /**
      * sets vertex

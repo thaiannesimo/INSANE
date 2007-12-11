@@ -213,6 +213,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"uiSelectAllNodes", "All nodes"},
 		{"uiSelectAllBarElem", "All frame elements"},
 		{"uiSelectAllParElem", "All plane elements."},
+		{"uiSelectAllBoundary", "All boundaries"},
 		{"uiSelectAll", "Select all"},
 		{"uiUnselectAll", "Remove Selection"},
 
@@ -806,11 +807,11 @@ public class UiRichPrep extends ListResourceBundle {
 		{"cmdSelect_msg5", "The line don't cross any element."},
 		{"cmdSelect_msg6", "Select by window:  Give the first corner..."},
 		{"cmdSelect_msg7", "Select by window:  Give the other corner."},
-		{"cmdSelect_msg8", "All elements was selected."},
-		{"cmdSelect_msg9", "All edges was selected."},
-		{"cmdSelect_msg10", "All faces was selected."},
-		{"cmdSelect_msg11", "All vertex was selected."},
-		{"cmdSelect_msg12", "The selections was removed."},
+		{"cmdSelect_msg8", "All elements were selected."},
+		{"cmdSelect_msg9", "All edges were selected."},
+		{"cmdSelect_msg10", "All faces were selected."},
+		{"cmdSelect_msg11", "All vertex were selected."},
+		{"cmdSelect_msg12", "The selections were removed."},
 		{"cmdSelect_msg13", "Select objects:  "},
 		{"cmdSelect_msg14", " selected)"},
 		{"cmdSelect_msg15", "Select the edges that forms the bounds of the hole..."},
@@ -825,6 +826,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"cmdSelect_msg24", "Select only Frame Element"},
 		{"cmdSelect_msg25", "Select only Plane Element"},
 		{"cmdSelect_msg26", "Select only the element's boundary"},
+		{"cmdSelect_msg27", "All boundaries were selected."},
 
 
 		// Command New
@@ -998,8 +1000,22 @@ public class UiRichPrep extends ListResourceBundle {
 		{"cmdParserGM_msg9", "First you must use the DIVIDE command over the circles."},
 		
 		// MakeBoundary
-		{"cmdMakeBoundary_msg1", "A new boundary was created: | "},
-
+		{"cmdMakeBoundary_msg0", "Select a boundary."},
+		{"cmdMakeBoundary_msg1", "A boundary was created: | "},
+		{"cmdMakeBoundary_msg2", "A boundary was removed."},
+		{"cmdMakeBoundary_msg3", "The boundaries are defined. Make the mapping."},
+		{"cmdMakeBoundary_msg4", "The boundary ["},
+		{"cmdMakeBoundary_msg5", "] isn't a component of this region."},
+		{"cmdMakeBoundary_msg6", "The boundaries division aren't consistent."},
+		{"cmdMakeBoundary_msg7", "B1 different of B3  ou  B2 different of B4."},
+		{"cmdMakeBoundary_msg8", "B"},
+		{"cmdMakeBoundary_msg9", " point(s)."},
+		
+		
+		// Make Region
+		{"cmdMakeRegion_msg1", "Uma regi\u00e3o Lofting foi criada."},
+		{"cmdMakeRegion_msg2", "Uma regi\u00e3o Trilinear foi criada."},
+		{"cmdMakeRegion_msg3", "Uma regi\u00e3o Bilinear foi criada."},
 		
 //------------------------------------------------------------------------------
 //	Commands to FEM Model

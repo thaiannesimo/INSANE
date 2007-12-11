@@ -43,7 +43,7 @@ public class RegionBilinear extends Region implements Serializable {
 	
 	/** The default constructor. */
 	public RegionBilinear() {
-		this.bilinearBoundary = new ArrayList<Boundary>();
+		this.bilinearBoundary = new ArrayList<Boundary>(4);
 	}
 
 //  ****************************************************************************
@@ -63,10 +63,10 @@ public class RegionBilinear extends Region implements Serializable {
 	}
 
 	/**
-	 * @param bilinearBoundary the bilinearBoundary to set
+	 * @param bilinearList the ArrayList to set
 	 */
-	public void setBilinearBoundary(ArrayList<Boundary> bilinearBoundary) {
-		this.bilinearBoundary = bilinearBoundary;
+	public void setBilinearBoundary(ArrayList<Boundary> bilinearList) {
+		this.bilinearBoundary = bilinearList;
 	}
 
 	
@@ -100,6 +100,5 @@ public class RegionBilinear extends Region implements Serializable {
 		return this.getBilinearBoundary().get(3);
 	}
 
-	
 //  ****************************************************************************
 }

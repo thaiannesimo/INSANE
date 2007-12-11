@@ -82,49 +82,50 @@ public class PrepViewState extends ViewState implements Serializable {
 //  ****************************************************************************
     
     /** Initializes the state of the MeshPrepModel elements. */
-    public void initMeshVisualizables()
-    {
+    public void initMeshVisualizables() {
     	this.getVertexVisualizable().setColor(Color.YELLOW);
     	this.getVertexVisualizable().setLabelColor(Color.YELLOW);
     	this.getVertexVisualizable().setCtrlPtsColor(Color.MAGENTA);
     	this.getVertexVisualizable().setCtrlPtsOn(false);
     	this.getVertexVisualizable().setLabelOn(true);
     	this.getVertexVisualizable().setMarkSize(6);
-    	this.getVertexVisualizable().setMarkType((byte)9);
+    	this.getVertexVisualizable().setMarkType((byte) 9);
     	
     	this.getEdgeVisualizable().setColor(Color.WHITE);
     	this.getEdgeVisualizable().setLabelColor(Color.WHITE);
     	this.getEdgeVisualizable().setLabelOn(false);
     	this.getEdgeVisualizable().setWidth(1.0f);
     	
-    	this.getFaceVisualizable().setColor(new Color(0,204,204));
+    	this.getFaceVisualizable().setColor(new Color(0, 204, 204));
     	this.getFaceVisualizable().setLabelColor(Color.WHITE);
     	this.getFaceVisualizable().setLabelOn(false);
     	this.getFaceVisualizable().setFillType("TRANSPARENT");
     	
     	this.getBoundaryVisualizable().setColor(Color.BLUE);
     	this.getBoundaryVisualizable().setWidth(8.0f);
+    	this.getBoundaryVisualizable().setLabelColor(Color.BLUE);
+    	this.getBoundaryVisualizable().setLabelOn(true);
+    	this.getBoundaryVisualizable().setLabelSize(12);
     }
     
 //  ****************************************************************************
     
     /** Initializes the state of the GeoPrepModel elements. */
-    public void initGeoVisualizables()
-    {
+    public void initGeoVisualizables() {
     	this.getVertexVisualizable().setColor(Color.YELLOW);
     	this.getVertexVisualizable().setLabelColor(Color.YELLOW);
     	this.getVertexVisualizable().setCtrlPtsColor(Color.MAGENTA);
     	this.getVertexVisualizable().setCtrlPtsOn(true);
     	this.getVertexVisualizable().setLabelOn(true);
     	this.getVertexVisualizable().setMarkSize(7);
-    	this.getVertexVisualizable().setMarkType((byte)6);
+    	this.getVertexVisualizable().setMarkType((byte) 6);
     	
     	this.getEdgeVisualizable().setColor(Color.WHITE);
     	this.getEdgeVisualizable().setLabelColor(Color.WHITE);
     	this.getEdgeVisualizable().setLabelOn(true);
     	this.getEdgeVisualizable().setWidth(1.0f);
     	
-    	this.getFaceVisualizable().setColor(new Color(153,255,153));
+    	this.getFaceVisualizable().setColor(new Color(153, 255, 153));
     	this.getFaceVisualizable().setLabelColor(Color.GREEN);
     	this.getFaceVisualizable().setLabelOn(true);
     	this.getFaceVisualizable().setFillType("TRANSPARENT");

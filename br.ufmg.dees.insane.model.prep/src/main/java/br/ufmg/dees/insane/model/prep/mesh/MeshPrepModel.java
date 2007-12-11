@@ -36,12 +36,14 @@ import br.ufmg.dees.insane.model.prep.PrepModel;
 import br.ufmg.dees.insane.model.prep.mesh.load.MeshLoadCombination;
 import br.ufmg.dees.insane.model.prep.mesh.load.MeshLoading;
 import br.ufmg.dees.insane.model.prep.mesh.mapping.Boundary;
+import br.ufmg.dees.insane.model.prep.mesh.mapping.Region;
 import br.ufmg.dees.insane.model.prep.mesh.material.MeshMaterial;
 import br.ufmg.dees.insane.model.prep.mesh.section.MeshSection;
 
 /** This class represents the mesh model for the pre-processor.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 23/10/2007
+ * @version 04/12/2007
  */
 public class MeshPrepModel extends PrepModel {
 
@@ -54,8 +56,8 @@ public class MeshPrepModel extends PrepModel {
 	private String combinedElemType;
 	
 	/** This Model's Boundary list. */
-	private ArrayList<Boundary> boundaryList = new ArrayList<Boundary>();
-
+	private ArrayList<Boundary> boundaryList = new ArrayList<Boundary>(4);
+	
 	/** This Model's AnalysisModel list. */
 	private ArrayList<String> analysisModels = new ArrayList<String>();
 
@@ -260,8 +262,14 @@ public class MeshPrepModel extends PrepModel {
 	 */
 	public void addBoundary(Boundary b) {
 		this.boundaryList.add(b);
-	}	
+	}
 	
+	/**
+	 * @param boundaryList the boundaryList to set
+	 */
+	public void setBoundaryList(ArrayList<Boundary> boundaryList) {
+		this.boundaryList = boundaryList;
+	}	
 
 //  ****************************************************************************
 	

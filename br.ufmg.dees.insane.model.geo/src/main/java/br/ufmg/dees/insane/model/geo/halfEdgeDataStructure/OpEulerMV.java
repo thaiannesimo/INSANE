@@ -23,11 +23,9 @@ public class OpEulerMV {
 //  ****************************************************************************
 
 	/** This operator creates one vertex and add it in the model.
-	 * @param mdlHE: the half-edge data structure of the model.
-	 * @param pt: the 3d point that will compose the vertex.
+	 * @param mdlHE the half-edge data structure of the model.
 	 */
-	public OpEulerMV(HalfEdgeDataStructure mdlHE)
-	{
+	public OpEulerMV(HalfEdgeDataStructure mdlHE) {
 		this.dataStructure = mdlHE;
 	}
 
@@ -72,23 +70,20 @@ public class OpEulerMV {
 //  ****************************************************************************
     
     /** Verify if the model already contains the vertex. */
-    private boolean contains(Vertex newVertex)
-    { 		
+    private boolean contains(Vertex newVertex) { 		
     	Vertex vertexMdl;
     	IPoint3d p3de;
     	IPoint3d p3dn = newVertex.getCoords();
     	
         PlanarSubdivision plnSub = dataStructure.getPlanarSubdivision();
         ListIterator<Vertex> itr = plnSub.getVertexList().listIterator();
-        while(itr.hasNext())
-        {
+        while (itr.hasNext()) {
         	vertexMdl = itr.next();
             p3de = vertexMdl.getCoords();
-            if ((p3de.x == p3dn.x) && (p3de.y == p3dn.y) && (p3de.z == p3dn.z))
-            {
+            if ((p3de.x == p3dn.x) && (p3de.y == p3dn.y) && (p3de.z == p3dn.z)) {
             	vertexToReturn = vertexMdl;
             	return true;
-            }
+            }   
         }
         return false;
     }

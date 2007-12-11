@@ -692,5 +692,14 @@ public class MeshPrepController extends Controller {
     	composer.selectAllClosedFaces();
     }       
    
+    
+//  ****************************************************************************
+
+    /** Select only all Boundaries. */
+    public void selectAllBoundaries() {
+    	BoundaryComposer composer = (BoundaryComposer) this.getComposer(BoundaryComposer.BOUNDARY_COMPOSER);
+    	composer.selectAll();
+    }
+    
 //  ****************************************************************************
 }// end of this class

@@ -215,7 +215,7 @@ public class ParserGeoToMesh {
 
 			// Setting the newLoopList to the newFace
 			int nf = newDataStructure.getPlanarSubdivision().getFaceList().size();
-			newFace.setIndex("E" + (nf + 1));
+			newFace.setIndex("R" + (nf + 1));
 			newFace.setLoopList(newLoopList);
 
 			/* Inserting a key to indicate the shape of the face.

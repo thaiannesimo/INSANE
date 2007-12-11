@@ -135,6 +135,7 @@ public class NewMeshModelCommand implements Command {
 				newIntFrame.setMeshModel(meshModel);
 				newIntFrame.setTitle(bundle.getString("gIntFrameMesh") + meshModel.getName() + " - v1");
 				newIntFrame.setName("v1");
+				newIntFrame.updateMapMenuAndBar();
 
 				// Adding the observer and the internal frame.
 				meshModel.addObserver(newIntFrame);

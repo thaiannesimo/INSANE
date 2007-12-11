@@ -29,6 +29,7 @@ import java.io.Serializable;
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.util.IPoint3d;
 
 /**
  * This class represents a boundary composed by a vertex list.
@@ -62,6 +63,33 @@ public class Boundary implements Serializable {
 	 */
 	public void setVertexBoundary(ArrayList<Vertex> vertexBoundary) {
 		this.vertexBoundary = vertexBoundary;
+	}
+	
+//  ****************************************************************************
+	
+	/**
+	 * This method returns a list with the boundary's points.
+	 * @return points The ArrayList with the 3d points.
+	 */
+	public ArrayList<IPoint3d> getPoints() {
+		ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
+		
+		for (int i = 0; i < vertexBoundary.size(); i++) {
+			IPoint3d p3d = vertexBoundary.get(i).getCoords();
+			points.add(p3d);
+		}
+		return points;
+	}
+	
+//  ****************************************************************************
+	
+	/**
+	 * Returns the number of points in the boundary.
+	 * @return nPoints
+	 */
+	public int getNumberofPoints() {
+		int nPoints = this.vertexBoundary.size();
+		return nPoints;
 	}
 
 //  ****************************************************************************

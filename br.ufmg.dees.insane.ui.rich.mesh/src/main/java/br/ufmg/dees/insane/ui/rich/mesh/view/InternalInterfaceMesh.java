@@ -87,8 +87,8 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.command.ExitCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.HideSelectedCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.InquiryCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ListElementsCommand;
+import br.ufmg.dees.insane.ui.rich.mesh.view.command.MakeBilinearRegionCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.MakeBoundaryCommand;
-import br.ufmg.dees.insane.ui.rich.mesh.view.command.MapBilinearCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.MeshModelListCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ModelCrossSectionCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ModelLoadinglListCommand;
@@ -101,6 +101,7 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.command.OpenMeshCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.RemoveBoundaryCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.SaveFileAsCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.SaveFileCommand;
+import br.ufmg.dees.insane.ui.rich.mesh.view.command.SelectAllBoundariesCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.SelectAllEdgesCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.SelectAllFacesCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.SelectAllVertexCommand;
@@ -119,6 +120,7 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.command.SetSelectVertexCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.SettingsCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ShowAllCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ShowOnlyCommand;
+import br.ufmg.dees.insane.ui.rich.mesh.view.command.SortVertexCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.DecimalField;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 
@@ -177,8 +179,8 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	private Command cmdHideSelected = new HideSelectedCommand(this);
 	private Command cmdShowOnly = new ShowOnlyCommand(this);
 	private Command cmdShowAll = new ShowAllCommand(this);
-
 	
+
     // Select Commands
 	private Command cmdSelectObj = new SetSelectCommand(this);
 	private Command cmdSelectByLine = new SetSelectByLineCommand(this);
@@ -186,6 +188,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	private Command cmdSelectAllFaces = new SelectAllFacesCommand(this);
 	private Command cmdSelectAllEdges = new SelectAllEdgesCommand(this);
 	private Command cmdSelectAllVertex = new SelectAllVertexCommand(this);
+	private Command cmdSelectAllBoundaries = new SelectAllBoundariesCommand(this);
 	private Command cmdSelectAll = new SelectAllCommand(this);
 	private Command cmdSelectClear = new SelectClearCommand(this);
 	private Command cmdSelectOnlyVertex = new SetSelectVertexCommand(this);
@@ -197,7 +200,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	private Command cmdDivideOpenFace = new DivideFramedCommand(this);
 	private Command cmdDivideFaceBoundary = new DivideFaceBoundaryCommand(this);
 	private Command cmdL2ToL3OrL4 = new DivideElemL2Command(this);
-	private Command cmdBilinearMap = new MapBilinearCommand(this);
+	private Command cmdMkBilinearRegion = new MakeBilinearRegionCommand(this);
 	private Command cmdMakeBoundary = new MakeBoundaryCommand(this);
 	private Command cmdDelBoundary = new RemoveBoundaryCommand(this);
 	
@@ -233,6 +236,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	private Command cmdLoadingList = new ModelLoadinglListCommand(this);
 	
     private Command cmdListElements = new ListElementsCommand(this);
+    private Command cmdSortVertex   = new SortVertexCommand(this);
     
     
 //	****************************************************************************
@@ -280,16 +284,17 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
     private static CmdMenu itemCopy = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Copy16.gif")));
     private static CmdMenu itemPaste = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Paste16.gif")));
     private static CmdMenu itemDelete = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Delete16.gif")));
-
+    private static CmdMenu itemSort = new CmdMenu("Test Sort Vertex");
    
     // Menu Select
 	private static JMenu menuSelect = new JMenu();
 	private static CmdMenu itemSelect = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Selection.gif")));
 	private static CmdMenu itemSelectByLine = new CmdMenu();
 	private static CmdMenu itemSelectByWindow = new CmdMenu();
-	private static CmdMenu itemSelAllVertex = new CmdMenu();
-	private static CmdMenu itemSelAllEdges = new CmdMenu();
-	private static CmdMenu itemSelAllFaces = new CmdMenu();
+	private static CmdMenu itemSelAllVertex = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionV16.gif")));
+	private static CmdMenu itemSelAllEdges = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionE16.gif")));
+	private static CmdMenu itemSelAllFaces = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionF16.gif")));
+	private static CmdMenu itemSelAllBoundaries = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Boundary16.gif")));
 	private static CmdMenu itemSelectAll = new CmdMenu();
 	private static CmdMenu itemUnSelectAll = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionClear16.gif")));
    
@@ -326,8 +331,8 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
     private static CmdMenu itemDivideBoundary = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/DivideFace16.gif")));
     private static CmdMenu itemL2ToL3OrL4 = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ElemL3L4.gif")));    
     private static CmdMenu itemSetAttributes = new CmdMenu();
-    private static CmdMenu itemMkBoundary = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/AddCurve16.gif")));
-    private static CmdMenu itemDelBoundary = new CmdMenu();
+    private static CmdMenu itemMkBoundary = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Boundary16.gif")));
+    private static CmdMenu itemDelBoundary = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/DelBoundary16.gif")));
 	private static CmdMenu itemMkRegion2 = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Lofting16.gif")));
 	private static CmdMenu itemMkRegion3 = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Trilinear16.gif")));
 	private static CmdMenu itemMkRegion4 = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Bilinear16.gif"))); 
@@ -429,7 +434,8 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
     private static CmdButton btnDivideFramed = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Divide16.gif")));
     private static CmdButton btnDivideBoundary = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/DivideFace16.gif")));
     private static CmdButton btnL3L4 = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ElemL3L4.gif")));
-	private static CmdButton btnMkBoundary = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/AddCurve16.gif")));
+	private static CmdButton btnMkBoundary  = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Boundary16.gif")));
+	private static CmdButton btnDelBoundary = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/DelBoundary16.gif")));
 	private static CmdButton btnMkRegion2 = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Lofting16.gif")));
 	private static CmdButton btnMkRegion3 = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Trilinear16.gif")));
 	private static CmdButton btnMkRegion4 = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Bilinear16.gif")));
@@ -591,34 +597,29 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 //  ****************************************************************************
 	
 	@Override
-	public ArrayList<JMenu> getMenuList()
-	{
+	public ArrayList<JMenu> getMenuList() {
+		
 		ArrayList<JMenu> menus = new ArrayList<JMenu>();
-		if (this.getController().getMeshModel().hasAttributes() == false)
-		{
+		
+		if (this.getController().getMeshModel().hasAttributes() == false) {
 			menus.add(getMenuEdit());
 			menus.add(getMenuView());
 			menus.add(getMenuSelect());
 			menus.add(getMenuSettings());
 			menus.add(getMenuMesh());
 			menus.add(getMenuWindow());
-	  		if (this.getModel().getCombinedElemType().equalsIgnoreCase("PLANE"))
-	  		{
+	  		if (this.getModel().getCombinedElemType().equalsIgnoreCase("PLANE")) {
 	  			itemDivideFramed.setEnabled(false);
 	  			itemBreak.setEnabled(false);
 	  			itemL2ToL3OrL4.setEnabled(false);
 	  			itemDivideBoundary.setEnabled(true);
-	  		}
-	  		else
-	  		{
+	  		} else {
 	  			itemDivideFramed.setEnabled(true);	
 	  			itemBreak.setEnabled(true);
 	  			itemL2ToL3OrL4.setEnabled(true);
 	  			itemDivideBoundary.setEnabled(false);
 	  		}
-		}
-		else
-		{
+		} else {
 			menus.add(getMenuEdit());
 			menus.add(getMenuView());
 			menus.add(getMenuSelect());
@@ -639,31 +640,26 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 //  ****************************************************************************
 
 	@Override
-	public ArrayList<JToolBar> getNorthToolBarList()
-	{
+	public ArrayList<JToolBar> getNorthToolBarList() {
+		
 		ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
-		if (this.getController().getMeshModel().hasAttributes() == false)
-		{
+		
+		if (this.getController().getMeshModel().hasAttributes() == false) {
 			tbs.add(getToolBarFile());
 			tbs.add(getToolBarSettings());
 			tbs.add(getToolBarMesh());
-	  		if (this.getModel().getCombinedElemType().equalsIgnoreCase("PLANE"))
-	  		{
+	  		if (this.getModel().getCombinedElemType().equalsIgnoreCase("PLANE")) {
 	  			btnDivideFramed.setEnabled(false);
 	  			btnBreak.setEnabled(false);
 	  			btnL3L4.setEnabled(false);
 	  			btnDivideBoundary.setEnabled(true);
-	  		}
-	  		else
-	  		{
+	  		} else {
 	  			btnDivideFramed.setEnabled(true);
 	  			btnBreak.setEnabled(true);
 	  			btnL3L4.setEnabled(true);
 	  			btnDivideBoundary.setEnabled(false);
 	  		}
-		}
-		else
-		{
+		} else {
 			tbs.add(getToolBarFile());
 			tbs.add(getToolBarSettings());
 			tbs.add(getToolBarSecMat());
@@ -908,6 +904,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 		itemSelAllVertex.setText(bundle.getString("uiSelectAllNodes"));
 		itemSelAllEdges.setText(bundle.getString("uiSelectAllBarElem"));
 		itemSelAllFaces.setText(bundle.getString("uiSelectAllParElem"));
+		itemSelAllBoundaries.setText(bundle.getString("uiSelectAllBoundary"));
 		
 		selectToolBar.setName(bundle.getString("uiSelectToolBar"));
 		btnSelect.setToolTipText(bundle.getString("uiMnuSelect"));
@@ -1231,7 +1228,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
           menuEdit.add(itemRedo);
           	itemRedo.removeListeners();
           	itemRedo.setEnabled(true);
-          	itemRedo.setCommand(((InsaneInterface)this.getOwner()).getRedoCmd());
+          	itemRedo.setCommand(((InsaneInterface) this.getOwner()).getRedoCmd());
           	itemRedo.addActionListener(this);
           
           menuEdit.addSeparator();
@@ -1247,7 +1244,15 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
           menuEdit.add(itemPaste);
           	itemPaste.setEnabled(false);
           	itemPaste.addActionListener(this);
-          	          
+          	
+          menuEdit.addSeparator();	
+         	
+          menuEdit.add(itemSort);
+          itemSort.removeListeners();
+          itemSort.setEnabled(true);
+          itemSort.setCommand(cmdSortVertex);
+          itemSort.addActionListener(this);
+        	
   	    return menuEdit;	
   	}
   	
@@ -1292,7 +1297,12 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
       		itemSelAllVertex.removeListeners();
       		itemSelAllVertex.setCommand(cmdSelectAllVertex);
       		itemSelAllVertex.addActionListener(this);
-      		      	
+      		
+        menuSelect.add(itemSelAllBoundaries);
+        	itemSelAllBoundaries.removeListeners();
+        	itemSelAllBoundaries.setCommand(cmdSelectAllBoundaries);
+        	itemSelAllBoundaries.addActionListener(this);      		
+      		
       	menuSelect.add(itemSelectAll);
   		itemSelectAll.removeListeners();
 			itemSelectAll.setCommand(cmdSelectAll);
@@ -1354,17 +1364,17 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
     	menuMesh.add(itemMkRegion2);
     		itemMkRegion2.removeListeners();
     		itemMkRegion2.setCommand(cmdInformation);
-    		itemMkRegion2.addActionListener(this);  
+    		itemMkRegion2.addActionListener(this);
 
     	menuMesh.add(itemMkRegion3);
     		itemMkRegion3.removeListeners();
     		itemMkRegion3.setCommand(cmdInformation);
-    		itemMkRegion3.addActionListener(this);  
+    		itemMkRegion3.addActionListener(this); 
 
     	menuMesh.add(itemMkRegion4);
     		itemMkRegion4.removeListeners();
-    		itemMkRegion4.setCommand(cmdInformation);
-    		itemMkRegion4.addActionListener(this);  
+    		itemMkRegion4.setCommand(cmdMkBilinearRegion);
+    		itemMkRegion4.addActionListener(this); 
     	
   	    menuMesh.addSeparator();
   	     
@@ -1380,18 +1390,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
     		itemListElements.setCommand(cmdListElements); 
     		itemListElements.addActionListener(this);	
     		
-  		if (this.getController().getMeshModel().getDataStructure().getNumberOfFaces() == 0)
-  		{
-  			itemMkRegion2.setEnabled(false);
-  			itemMkRegion3.setEnabled(false);
-  			itemMkRegion4.setEnabled(false);
-  		}
-  		else
-  		{
-  			itemMkRegion3.setEnabled(true);
-  			itemMkRegion3.setEnabled(true);
-  			itemMkRegion4.setEnabled(true);
-  		}    		
+	  	this.updateMapMenuItems();   		
 
 		 return menuMesh;
 	 }
@@ -1582,6 +1581,12 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
   			btnMkBoundary.removeListeners();
   			btnMkBoundary.setCommand(cmdMakeBoundary);
   			btnMkBoundary.addActionListener(this);
+  			
+  	  	meshToolBar.add(btnDelBoundary);
+  			setDimensionButtons(btnDelBoundary);
+  			btnDelBoundary.removeListeners();
+  			btnDelBoundary.setCommand(cmdDelBoundary);
+  			btnDelBoundary.addActionListener(this);  			
 
   		meshToolBar.add(btnMkRegion2);
   			setDimensionButtons(btnMkRegion2);
@@ -1598,20 +1603,11 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
   		meshToolBar.add(btnMkRegion4);
   			setDimensionButtons(btnMkRegion4);
   			btnMkRegion4.removeListeners();
-  			btnMkRegion4.setCommand(cmdBilinearMap);
+  			btnMkRegion4.setCommand(cmdMkBilinearRegion);
   			btnMkRegion4.addActionListener(this);
-  			
-  		if (this.getController().getMeshModel().getDataStructure().getNumberOfFaces() == 0)
-  		{
-  			btnMkRegion2.setEnabled(false);
-  			btnMkRegion3.setEnabled(false);
-  			btnMkRegion4.setEnabled(false);
-  		} else {
-  			btnMkRegion2.setEnabled(true);
-  			btnMkRegion3.setEnabled(true);
-  			btnMkRegion4.setEnabled(true);
-  		}
 
+  		this.updateMapButtons(); 			
+  		
   		return meshToolBar;
   	}
   	
@@ -2062,8 +2058,93 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	public static CmdMenu getItemSelAllFaces() {
 		return itemSelAllFaces;
 	}
-	
-	
 
 //  ****************************************************************************
-}//end of this class
+    
+    /**
+     * This method updates the items and buttons for mapping. 
+     */
+    public void updateMapMenuAndBar() {
+    	this.updateMapMenuItems();
+    	this.updateMapButtons();
+    }
+	
+//  ****************************************************************************
+    
+    /**
+     * This method updates the buttons for mapping. 
+     */
+    private void updateMapButtons() {
+    	
+    	int nb = this.getModel().getBoundaryList().size();
+    	
+    	if (nb == 2) {
+    		btnMkRegion2.setEnabled(true);
+    		btnMkRegion3.setEnabled(false);
+    		btnMkRegion4.setEnabled(false);
+    		btnMkBoundary.setEnabled(true);
+    	} else if (nb == 3) {
+    		btnMkRegion2.setEnabled(false);
+    		btnMkRegion3.setEnabled(true);
+    		btnMkRegion4.setEnabled(false);
+    		btnMkBoundary.setEnabled(true);
+    	} else if (nb == 4) {
+    		btnMkRegion2.setEnabled(false);
+    		btnMkRegion3.setEnabled(false);
+    		btnMkRegion4.setEnabled(true);
+    		btnMkBoundary.setEnabled(false);
+    	} else {
+    		btnMkRegion2.setEnabled(false);
+    		btnMkRegion3.setEnabled(false);
+    		btnMkRegion4.setEnabled(false);	
+    		if (this.getModel().getCombinedElemType().equalsIgnoreCase("FRAMED")) {
+    			btnMkBoundary.setEnabled(false);
+    			btnDelBoundary.setEnabled(false);
+    		} else {
+        		btnMkBoundary.setEnabled(true);	
+        		btnDelBoundary.setEnabled(true);
+    		}
+    	}
+    }
+    
+//  ****************************************************************************
+    
+    /**
+     * This method updates the menu items for mapping. 
+     */
+    private void updateMapMenuItems() {
+    	
+    	int nb = this.getModel().getBoundaryList().size();
+    	
+    	if (nb == 2) {
+    		itemMkRegion2.setEnabled(true);
+    		itemMkRegion3.setEnabled(false);    		
+    		itemMkRegion4.setEnabled(false);
+    		itemMkBoundary.setEnabled(true);
+    	} else if (nb == 3) {
+    		itemMkRegion2.setEnabled(false);
+    		itemMkRegion3.setEnabled(true);    		
+    		itemMkRegion4.setEnabled(false);
+    		itemMkBoundary.setEnabled(true);
+    	} else if (nb == 4) {
+    		itemMkRegion2.setEnabled(false);
+    		itemMkRegion3.setEnabled(false);    		
+    		itemMkRegion4.setEnabled(true);
+    		itemMkBoundary.setEnabled(false);
+    	} else {
+    		itemMkRegion2.setEnabled(false);
+    		itemMkRegion3.setEnabled(false);    		
+    		itemMkRegion4.setEnabled(false);
+    		
+    		if (this.getModel().getCombinedElemType().equalsIgnoreCase("FRAMED")) {
+    			itemMkBoundary.setEnabled(false);
+    			itemDelBoundary.setEnabled(false);
+    		} else {
+    			itemMkBoundary.setEnabled(true);
+    			itemDelBoundary.setEnabled(true);
+    		}
+    	}
+    }
+
+//  ****************************************************************************
+} //end of this class

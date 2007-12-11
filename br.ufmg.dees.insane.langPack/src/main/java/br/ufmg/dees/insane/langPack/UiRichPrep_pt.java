@@ -211,6 +211,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"uiSelectAllNodes", "Todos os n\u00f3s"},
 		{"uiSelectAllBarElem", "Todos os elem. de barra"},
 		{"uiSelectAllParElem", "Todos os elem. planos"},
+		{"uiSelectAllBoundary", "Todas as fronteiras"},
 		{"uiSelectAll", "Todos os elementos"},
 		{"uiUnselectAll", "Remove sele\u00e7\u00e3o"},
 		
@@ -824,6 +825,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"cmdSelect_msg24", "Selecionar apenas Elemento de Barra"},
 		{"cmdSelect_msg25", "Selecionar apenas Elemento Plano"},
 		{"cmdSelect_msg26", "Selecione apenas o contorno do elemento."},
+		{"cmdSelect_msg27", "Todas as fronteiras foram selecionadas."},
 		
 		
 		// Command New
@@ -1006,7 +1008,21 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"cmdParserGM_msg9", "Primeiro voc\u00ea deve usar o comando DIVIDE sobre os c\u00edrculos."},
 		
 		// MakeBoundary
+		{"cmdMakeBoundary_msg0", "Selecione uma fronteira."},
 		{"cmdMakeBoundary_msg1", "Uma nova fronteira foi criada: | "},
+		{"cmdMakeBoundary_msg2", "Uma fronteira foi removida."},
+		{"cmdMakeBoundary_msg3", "As fronteiras est\u00e3o definidas. Fa\u00e7a o mapeamento."},
+		{"cmdMakeBoundary_msg4", "A fronteira ["},
+		{"cmdMakeBoundary_msg5", "] n\u00e3o pertence a esta regi\u00e3o."},
+		{"cmdMakeBoundary_msg6", "A divis\u00e3o das fronteiras n\u00e3o est\u00e1 consistente."},
+		{"cmdMakeBoundary_msg7", "F1 diferente de F3  ou  F2 diferente de F4."},
+		{"cmdMakeBoundary_msg8", "F"},
+		{"cmdMakeBoundary_msg9", " ponto(s)."},
+	
+		// Make Region
+		{"cmdMakeRegion_msg1", "A Lofting region was created."},
+		{"cmdMakeRegion_msg2", "A Trilinear region was created."},
+		{"cmdMakeRegion_msg3", "A Bilinear region was created."},
 		
 		
 //------------------------------------------------------------------------------
