@@ -28,24 +28,30 @@ package br.ufmg.dees.insane.util.geometricProperties;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.IVolume;
 
-/** A class representing IGeometricPoint
- * A Geometric Point that is represented by its IPoint3d and its infinitesimal Volume (sides dx,dy,dz).
- * @author CENOURA!!!
+/**
+ * A class representing IGeometricPoint A Geometric Point that is represented by its
+ * IPoint3d and its infinitesimal Volume (sides dx,dy,dz).
+ * @author Marcos Fonseca
  * @since 20/11/2005
  */
-public class IGeometricPoint extends IPoint3d{
+public class IGeometricPoint extends IPoint3d {
 
 	private static final long serialVersionUID = 1L;
 
-	/** The IPoint3d of this IGeometricPoint.*/
+	/** The IPoint3d of this IGeometricPoint. */
 	private IPoint3d point;
 
-	/** The Volume of this IGeometricPoint.*/
+	/** The Volume of this IGeometricPoint. */
 	private IVolume volume;
 
-	public IGeometricPoint(IPoint3d p, IVolume v){
-		this.point=p;
-		this.volume=v;
+	/**
+	 * Constructor.
+	 * @param p point
+	 * @param v volume
+	 */
+	public IGeometricPoint(IPoint3d p, IVolume v) {
+		this.point = p;
+		this.volume = v;
 	}
 
 	/**
@@ -54,18 +60,21 @@ public class IGeometricPoint extends IPoint3d{
 	public IPoint3d getPoint() {
 		return point;
 	}
+
 	/**
 	 * @param point The point to set.
 	 */
 	public void setPoint(IPoint3d point) {
 		this.point = point;
 	}
+
 	/**
 	 * @return Returns the volume.
 	 */
 	public IVolume getVolume() {
 		return volume;
 	}
+
 	/**
 	 * @param volume The volume to set.
 	 */
@@ -73,30 +82,25 @@ public class IGeometricPoint extends IPoint3d{
 		this.volume = volume;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.util.IPoint3d#getCoords()
-	 */
+	/** {@inheritDoc} */
 	@Override
 	public double[] getCoords() {
 		return this.getPoint().getCoords();
 	}
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.util.IPoint3d#getX()
-	 */
+
+	/** {@inheritDoc} */
 	@Override
 	public double getX() {
 		return this.getPoint().getX();
 	}
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.util.IPoint3d#getY()
-	 */
+
+	/** {@inheritDoc} */
 	@Override
 	public double getY() {
 		return this.getPoint().getY();
 	}
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.util.IPoint3d#getZ()
-	 */
+
+	/** {@inheritDoc} */
 	@Override
 	public double getZ() {
 		return this.getPoint().getZ();

@@ -68,7 +68,7 @@ public class SequenceComposer implements Composable{
             ISequence s = sq.next();
             ArrayList<Point> points = new ArrayList<Point>();
             for (int i = 0; i < s.getPointsList().size(); i++){
-                Point pi = ((XYPlotView)this.view).getDrawingArea().getViewPoint(s.getPoint(i).x, s.getPoint(i).y);
+                Point pi = ((XYPlotView)this.view).getDrawingArea().getViewPoint(s.getPoint(i).getX(), s.getPoint(i).getY());
                 points.add(pi);
             }
             sequencesDraw.add(new XYPlotSequenceDraw(points,s));

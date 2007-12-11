@@ -213,9 +213,9 @@ public class PostpController extends Controller {
 
 		IMatrix m = geoTransform.getMatrix();
 		IMatrix pt = new IMatrix(1, 4);
-		pt.setElement(0, 0, this.barycenter.getCoords().x);
-		pt.setElement(0, 1, this.barycenter.getCoords().y);
-		pt.setElement(0, 2, this.barycenter.getCoords().z);
+		pt.setElement(0, 0, this.barycenter.getCoords().getX());
+		pt.setElement(0, 1, this.barycenter.getCoords().getY());
+		pt.setElement(0, 2, this.barycenter.getCoords().getZ());
 		pt.setElement(0, 3, 1);
 		pt.mul(m);
 		double x = pt.getElement(0, 0);
@@ -811,15 +811,15 @@ public class PostpController extends Controller {
 		m = geoTransform.getMatrix();
 		IMatrix pt = new IMatrix(1, 4);
 
-		double xMin = ((this.vertices.get(0)).getCoords()).x;
-		double yMin = ((this.vertices.get(0)).getCoords()).y;
-		double xMax = ((this.vertices.get(0)).getCoords()).x;
-		double yMax = ((this.vertices.get(0)).getCoords()).y;
+		double xMin = ((this.vertices.get(0)).getCoords()).getX();
+		double yMin = ((this.vertices.get(0)).getCoords()).getY();
+		double xMax = ((this.vertices.get(0)).getCoords()).getX();
+		double yMax = ((this.vertices.get(0)).getCoords()).getY();
 
 		for (int i = 0; i < this.vertices.size(); i++) {
-			pt.setElement(0, 0, ((this.vertices.get(i)).getCoords()).x);
-			pt.setElement(0, 1, ((this.vertices.get(i)).getCoords()).y);
-			pt.setElement(0, 2, ((this.vertices.get(i)).getCoords()).z);
+			pt.setElement(0, 0, ((this.vertices.get(i)).getCoords()).getX());
+			pt.setElement(0, 1, ((this.vertices.get(i)).getCoords()).getY());
+			pt.setElement(0, 2, ((this.vertices.get(i)).getCoords()).getZ());
 			pt.setElement(0, 3, 1);
 			pt.mul(m);
 
@@ -975,6 +975,7 @@ public class PostpController extends Controller {
 	 * The method return the getView.
 	 * @return the view
 	 */
+	@Override
 	public IView getView() {
 		return view;
 	}
@@ -983,6 +984,7 @@ public class PostpController extends Controller {
 	 * The method sets the IView.
 	 * @param view the view to set
 	 */
+	@Override
 	public void setView(IView view) {
 		this.view = view;
 	}

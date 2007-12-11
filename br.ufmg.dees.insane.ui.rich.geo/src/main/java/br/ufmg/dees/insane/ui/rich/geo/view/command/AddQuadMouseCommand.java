@@ -52,19 +52,19 @@ import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
  */
 public class AddQuadMouseCommand implements Command, Cloneable {
 
-	private InternalInterfaceGeo intFrame;
-	private InsaneInterface frame;
-	private GeoPrepController controller;
-	private DrawingArea da;
+	private final InternalInterfaceGeo intFrame;
+	private final InsaneInterface frame;
+	private final GeoPrepController controller;
+	private final DrawingArea da;
 	private int clicks = 0;
 	private IPoint3d p3d1, p3d2, p3d, ctrl;
 	private Vertex vIni, vFin, vTemp;
-	private ArrayList<Vertex> newVertex;
+	private final ArrayList<Vertex> newVertex;
 	private Curve quadCurve;
 	private Edge edgeCurve;
-	private HalfEdgeDataStructure dataStructure;
+	private final HalfEdgeDataStructure dataStructure;
 	private Boolean removeVtemp;
-	private ResourceBundle bundle;
+	private final ResourceBundle bundle;
 
 //*****************************************************************************
 	
@@ -97,7 +97,7 @@ public class AddQuadMouseCommand implements Command, Cloneable {
     		vIni = opMVFS.makeVertex(p3d1);
     		if (opMVFS.isNewVertex()) { newVertex.add(vIni); }
 			PreviewLineCommand pl = new PreviewLineCommand(intFrame);
-			pl.setInitialPoint(da.getViewPoint(p3d1.x, p3d1.y));
+			pl.setInitialPoint(da.getViewPoint(p3d1.getX(), p3d1.getY()));
 			da.setMovedCommand(pl);
 			da.setRepainting(true);
 			da.repaint();
@@ -124,8 +124,8 @@ public class AddQuadMouseCommand implements Command, Cloneable {
 				removeVtemp = false;
 			}
 			PreviewQuadCommand pq = new PreviewQuadCommand(intFrame);
-			pq.setInitialPoint(da.getViewPoint(p3d1.x, p3d1.y));
-			pq.setCtrlPoint(da.getViewPoint(ctrl.x, ctrl.y));
+			pq.setInitialPoint(da.getViewPoint(p3d1.getX(), p3d1.getY()));
+			pq.setCtrlPoint(da.getViewPoint(ctrl.getX(), ctrl.getY()));
 			da.setMovedCommand(pq);
 			da.setRepainting(true);
 			controller.getModel().update();

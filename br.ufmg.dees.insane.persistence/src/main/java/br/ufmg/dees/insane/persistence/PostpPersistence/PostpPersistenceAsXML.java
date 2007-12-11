@@ -220,9 +220,9 @@ public class PostpPersistenceAsXML implements Persistence, Observer {
 						// Read "</coord>"
 					} else if ("Coord".equals(qName)) {
 						StringTokenizer stk = new StringTokenizer(content.toString());
-						coord.x = Double.parseDouble(stk.nextToken());
-						coord.y = Double.parseDouble(stk.nextToken());
-						coord.z = Double.parseDouble(stk.nextToken());
+						coord.setX(Double.parseDouble(stk.nextToken()));
+						coord.setY(Double.parseDouble(stk.nextToken()));
+						coord.setZ(Double.parseDouble(stk.nextToken()));
 						point.setCoord(coord);
 
 						// Read "</value>"

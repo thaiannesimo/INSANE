@@ -67,9 +67,9 @@ public class LineEquivalentNodalValue extends EquivalentNodalValue {
 		int i = 0;
 		while (pfs.hasNext()) {
 			pf = pfs.next();
-			x.setElement(i, ((pf.getCoord()).x));
-			y.setElement(i, ((pf.getCoord()).y));
-			z.setElement(i, ((pf.getCoord()).z));
+			x.setElement(i, ((pf.getCoord()).getX()));
+			y.setElement(i, ((pf.getCoord()).getY()));
+			z.setElement(i, ((pf.getCoord()).getZ()));
 			i++;
 		}
 		delX = n.dot(x); //n x x

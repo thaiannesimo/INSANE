@@ -392,33 +392,33 @@ public class AddGraphicDialog extends JFrame{
 			//Check if pointModel contains the respective value
 			if(pointModel.getValues().containsKey(this.xAxisValuesCombo.getSelectedItem())){
 			    if((pointModel.getValue((String)this.xAxisValuesCombo.getSelectedItem())) instanceof Double){
-				seqPoint.x = (Double)pointModel.getValue((String)this.xAxisValuesCombo.getSelectedItem());
+				seqPoint.setX((Double)pointModel.getValue((String)this.xAxisValuesCombo.getSelectedItem()));
 			    }else{
-				seqPoint.x = 0.0;
+				seqPoint.setX(0.0);
 			    }
 			}
 			if(pointModel.getValues().containsKey(this.yAxisValuesCombo.getSelectedItem())){
 			    if((pointModel.getValue((String)this.yAxisValuesCombo.getSelectedItem())) instanceof Double){
-				seqPoint.y = (Double)pointModel.getValue((String)this.yAxisValuesCombo.getSelectedItem());
+				seqPoint.setY((Double)pointModel.getValue((String)this.yAxisValuesCombo.getSelectedItem()));
 			    }else{
-				seqPoint.y = 0.0;
+				seqPoint.setY(0.0);
 			    }
 			}
 
 			if(step.getStepValues().containsKey(this.xAxisValuesCombo.getSelectedItem())){
 
 			    if((step.getStepValue((String)this.xAxisValuesCombo.getSelectedItem())) instanceof Double){
-				seqPoint.x = (Double)step.getStepValue((String)this.xAxisValuesCombo.getSelectedItem());
+				seqPoint.setX((Double)step.getStepValue((String)this.xAxisValuesCombo.getSelectedItem()));
 			    }else{
-				seqPoint.x = 0.0;
+				seqPoint.setX(0.0);
 			    }
 			}
 			if(step.getStepValues().containsKey(this.yAxisValuesCombo.getSelectedItem())){
 
 			    if((step.getStepValue((String)this.yAxisValuesCombo.getSelectedItem())) instanceof Double){
-				seqPoint.y = (Double)step.getStepValue((String)this.yAxisValuesCombo.getSelectedItem());
+				seqPoint.setY((Double)step.getStepValue((String)this.yAxisValuesCombo.getSelectedItem()));
 			    }else{
-				seqPoint.y = 0.0;
+				seqPoint.setY(0.0);
 			    }
 			}
 			pointList.add(seqPoint);
@@ -432,33 +432,33 @@ public class AddGraphicDialog extends JFrame{
 			//Check if pointModel contains the respective value
 			if(pointModel.getValues().containsKey(this.xAxisValuesCombo.getSelectedItem())){
 			    if((pointModel.getValue((String)this.xAxisValuesCombo.getSelectedItem())) instanceof Double){
-				seqPoint.x = (Double)pointModel.getValue((String)this.xAxisValuesCombo.getSelectedItem());
+				seqPoint.setX((Double)pointModel.getValue((String)this.xAxisValuesCombo.getSelectedItem()));
 			    }else{
-				seqPoint.x = 0.0;
+				seqPoint.setX(0.0);
 			    }
 			}
 			if(pointModel.getValues().containsKey(this.yAxisValuesCombo.getSelectedItem())){
 			    if((pointModel.getValue((String)this.yAxisValuesCombo.getSelectedItem())) instanceof Double){
-				seqPoint.y = (Double)pointModel.getValue((String)this.yAxisValuesCombo.getSelectedItem());
+				seqPoint.setY((Double)pointModel.getValue((String)this.yAxisValuesCombo.getSelectedItem()));
 			    }else{
-				seqPoint.y = 0.0;
+				seqPoint.setY(0.0);
 			    }
 			}
 
 			if(step.getStepValues().containsKey(this.xAxisValuesCombo.getSelectedItem())){
 
 			    if((step.getStepValue((String)this.xAxisValuesCombo.getSelectedItem())) instanceof Double){
-				seqPoint.x = (Double)step.getStepValue((String)this.xAxisValuesCombo.getSelectedItem());
+				seqPoint.setX((Double)step.getStepValue((String)this.xAxisValuesCombo.getSelectedItem()));
 			    }else{
-				seqPoint.x = 0.0;
+				seqPoint.setX(0.0);
 			    }
 			}
 			if(step.getStepValues().containsKey(this.yAxisValuesCombo.getSelectedItem())){
 
 			    if((step.getStepValue((String)this.yAxisValuesCombo.getSelectedItem())) instanceof Double){
-				seqPoint.y = (Double)step.getStepValue((String)this.yAxisValuesCombo.getSelectedItem());
+				seqPoint.setY((Double)step.getStepValue((String)this.yAxisValuesCombo.getSelectedItem()));
 			    }else{
-				seqPoint.y = 0.0;
+				seqPoint.setY(0.0);
 			    }
 			}
 			pointList.add(seqPoint);
@@ -696,20 +696,20 @@ public class AddGraphicDialog extends JFrame{
      */
     public Rectangle2D.Double findMinMax(ArrayList<IPoint3d> pointsList){
 
-	double xMin = pointsList.get(0).x;
-	double yMin = pointsList.get(0).y;
+	double xMin = pointsList.get(0).getX();
+	double yMin = pointsList.get(0).getY();
 	double xMax = 0.0;
 	double yMax = 0.0;
 
 	for(int i = 0;i < pointsList.size();i++){
-	    if((pointsList.get(i)).x <= xMin)
-		xMin = (pointsList.get(i)).x;
-	    if((pointsList.get(i)).y <= yMin)
-		yMin = (pointsList.get(i)).y;
-	    if((pointsList.get(i)).x >= xMax)
-		xMax = (pointsList.get(i)).x;
-	    if((pointsList.get(i)).y >= yMax)
-		yMax = (pointsList.get(i)).y;
+	    if((pointsList.get(i)).getX() <= xMin)
+		xMin = (pointsList.get(i)).getX();
+	    if((pointsList.get(i)).getY() <= yMin)
+		yMin = (pointsList.get(i)).getY();
+	    if((pointsList.get(i)).getX() >= xMax)
+		xMax = (pointsList.get(i)).getX();
+	    if((pointsList.get(i)).getY() >= yMax)
+		yMax = (pointsList.get(i)).getY();
 	}
 
 //	if(yMax == 0){

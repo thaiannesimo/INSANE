@@ -183,9 +183,9 @@ public abstract class ParserElementValue {
 		IVector z = new IVector(pointLoads.size());
 		for (int i = 0; i < pointLoads.size(); i++) {
 			IPoint3d aux = pointLoads.get(i).getCoord();
-			x.setElement(i, aux.x);
-			y.setElement(i, aux.y);
-			z.setElement(i, aux.z);
+			x.setElement(i, aux.getX());
+			y.setElement(i, aux.getY());
+			z.setElement(i, aux.getZ());
 		}
 		ArrayList<Double> coordX = getValues(shape, x);
 		ArrayList<Double> coordY = getValues(shape, y);

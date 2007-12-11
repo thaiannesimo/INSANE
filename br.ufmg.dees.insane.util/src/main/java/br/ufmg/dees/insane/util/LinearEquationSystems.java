@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -32,7 +32,7 @@ import java.io.Serializable;
  * @author Flavio Fonseca, Roque Pitangueira, Jamile Fuina
  * @since September 2003, last modified September 2007
  */
-public class LinearEquationSystems implements Serializable{
+public class LinearEquationSystems implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
@@ -57,7 +57,7 @@ public class LinearEquationSystems implements Serializable{
 	 * Sets the A IMatrix of this Solution.
 	 * @param aux The A IMatrix of this Solution.
 	 */
-	public void setAMatrix(IMatrix aux){
+	public void setAMatrix(IMatrix aux) {
 		a = aux;
 	}
 
@@ -65,7 +65,7 @@ public class LinearEquationSystems implements Serializable{
 	 * Returns the B IVector of this Solution.
 	 * @return The B IVector of this Solution.
 	 */
-	public IVector getBVector(){
+	public IVector getBVector() {
 		return b;
 	}
 
@@ -73,7 +73,7 @@ public class LinearEquationSystems implements Serializable{
 	 * Sets the B IVector of this Solution.
 	 * @param aux The B IVector of this Solution.
 	 */
-	public void setBVector(IVector aux){
+	public void setBVector(IVector aux) {
 		b = aux;
 	}
 
@@ -100,7 +100,7 @@ public class LinearEquationSystems implements Serializable{
 	 * @return The X IVector of this Solution.
 	 */
 	public IVector getXVector() {
-		return(x);
+		return x;
 	}
 
 	/** 
@@ -116,12 +116,12 @@ public class LinearEquationSystems implements Serializable{
 	 * Solves the linear equations system <i>A*X=B</i><br>
 	 * A and B must have been previously set.
 	 */
-	public void solverX() throws SingularMatrixException {
+	public void solverX() {
 		x = new IVector(a.getNumRow());
 		IMatrix cho = new IMatrix(a.getNumRow(), a.getNumCol());
 		IVector permutation = new IVector(a.getNumRow());
-		a.lud(cho,permutation);
-		x.LUDBackSolve(cho,b,permutation);
+		a.lud(cho, permutation);
+		x.ludBackSolve(cho, b, permutation);
 	}
 
 	/** 
@@ -137,13 +137,16 @@ public class LinearEquationSystems implements Serializable{
 	/** 
 	 * Solves the system for the variable X.<br>
 	 * Solves the linear equations system <i>M*X=V</i>
+	 * @param m matrix
+	 * @param v vector
+	 * @return unknown vector
 	 */
-	public IVector solverX(IMatrix m, IVector v) throws SingularMatrixException	{
+	public IVector solverX(IMatrix m, IVector v) {
 		x = new IVector(m.getNumRow());
 		IMatrix cho = new IMatrix(m.getNumRow(), m.getNumCol());
 		IVector permutation = new IVector(m.getNumRow());
-		m.lud(cho,permutation);
-		x.LUDBackSolve(cho,v,permutation);
+		m.lud(cho, permutation);
+		x.ludBackSolve(cho, v, permutation);
 		return x;
 	}
 

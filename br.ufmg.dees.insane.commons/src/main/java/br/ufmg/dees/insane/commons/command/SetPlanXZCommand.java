@@ -30,7 +30,6 @@ import javax.swing.JInternalFrame;
 
 import br.ufmg.dees.insane.commons.controller.Controller;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.commons.view.ViewState;
 import br.ufmg.dees.insane.model.geo.geometricTransformations.projections.Axonometric;
 import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.RotationInX;
 import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.Translation;
@@ -68,22 +67,22 @@ public class SetPlanXZCommand implements Command {
 	 * Closes the model and exits the system.
 	 */
 	public void execute() {
-		((ViewState) parent.getView().getViewState()).getGeoTransform().clearTransformation();
-		((ViewState) parent.getView().getViewState()).getGeoTransform().addTransformation(new Axonometric(0, 0));
+		(parent.getView().getViewState()).getGeoTransform().clearTransformation();
+		(parent.getView().getViewState()).getGeoTransform().addTransformation(new Axonometric(0, 0));
 		
-		Controller controller = ((Controller) parent.getView().getController());
+		Controller controller = (parent.getView().getController());
 		
-		double t1 = controller.getBarycenter().getCoords().x;
-		double t2 = controller.getBarycenter().getCoords().y;
-		double t3 = controller.getBarycenter().getCoords().z;
+		double t1 = controller.getBarycenter().getCoords().getX();
+		double t2 = controller.getBarycenter().getCoords().getY();
+		double t3 = controller.getBarycenter().getCoords().getZ();
 		
 		Translation translation1 = new Translation(-t1, -t2, -t3);
 		RotationInX rotation1 = new RotationInX(-90);
 		Translation translation2 = new Translation(t1, t2, t3);
 		
-		((ViewState) parent.getView().getViewState()).getGeoTransform().addTransformation(translation1);
-		((ViewState) parent.getView().getViewState()).getGeoTransform().addTransformation(rotation1);
-		((ViewState) parent.getView().getViewState()).getGeoTransform().addTransformation(translation2);
+		(parent.getView().getViewState()).getGeoTransform().addTransformation(translation1);
+		(parent.getView().getViewState()).getGeoTransform().addTransformation(rotation1);
+		(parent.getView().getViewState()).getGeoTransform().addTransformation(translation2);
 		
 		parent.getView().getController().compose();
 		parent.getView().getDrawingArea().repaint();

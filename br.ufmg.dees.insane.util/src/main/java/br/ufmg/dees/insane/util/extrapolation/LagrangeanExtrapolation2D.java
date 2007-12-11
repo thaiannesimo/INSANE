@@ -30,63 +30,63 @@ import java.util.ArrayList;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.INaturalCoords;
 
-/** 
+/**
  * The class represents an extrapolation of values in two dimension.
  * @author Penna, Samuel & Pitangueira, Roque
  * @since novenber 2006
  */
 public class LagrangeanExtrapolation2D extends LagrangeanExtrapolation {
-	
-    /**
-     * The default's constructor.
-     */
+
+	/**
+	 * The default's constructor.
+	 */
 	public LagrangeanExtrapolation2D() {
 
-    }
-	
-    /**
-     * Initialize the lagrangean extrapolation to it values and it coords.
-     */
-	public LagrangeanExtrapolation2D(ArrayList<INaturalCoords> natCoords,ArrayList<Double> values) {
-        super(natCoords,values);
-    }
-	
-	/** 
-     * The method return the qsi and Eta terms matrix of lagrangean's polynomial 
-     * respective to it natural coords.
-     * @param p The natural coords.
-     * @return fi The matrix with terms.
-     */
-    private IMatrix fiAux(INaturalCoords p){
-    	IMatrix fiQsi = fiQsi(p);
-    	IMatrix fiEta = fiEta(p);
-        fiQsi.transpose();
-        IMatrix fiAux = fiQsi;
-        fiAux.mul(fiEta);
-        return fiAux;
-    }
-	
-    /** 
-     * The method return the terms matrix of lagrangean's polynomial 
-     * respective to it natural coords.
-     * @param p The natural coords.
-     * @return fi The matrix with the polynomial terms.
-     */
-    @Override
-	protected IMatrix fi(INaturalCoords p){
-        int num = this.getNaturalCoords().size();
-        int numCont = (int)Math.sqrt(this.getNaturalCoords().size());
-    	IMatrix fi = new IMatrix(1,num);
-    	IMatrix aux = fiAux(p);
-        int cont = 0;
-    	for (int i = 0; i < numCont; i++){
-    		for (int j = 0; j < numCont; j++){
-    			fi.setElement(0,cont,aux.getElement(j,i));
-                cont++;
+	}
+
+	/**
+	 * Initializes the lagrangean extrapolation to it values and it coords.
+	 * @param natCoords natural coords
+	 * @param values values
+	 */
+	public LagrangeanExtrapolation2D(ArrayList<INaturalCoords> natCoords, ArrayList<Double> values) {
+		super(natCoords, values);
+	}
+
+	/**
+	 * The method return the qsi and Eta terms matrix of lagrangean's polynomial respective to it natural coords.
+	 * @param p The natural coords.
+	 * @return fi The matrix with terms.
+	 */
+	private IMatrix fiAux(INaturalCoords p) {
+		IMatrix fiQsi = fiQsi(p);
+		IMatrix fiEta = fiEta(p);
+		fiQsi.transpose();
+		IMatrix fiAux = fiQsi;
+		fiAux.mul(fiEta);
+		return fiAux;
+	}
+
+	/**
+	 * The method return the terms matrix of lagrangean's polynomial respective to it natural coords.
+	 * @param p The natural coords.
+	 * @return fi The matrix with the polynomial terms.
+	 */
+	@Override
+	protected IMatrix fi(INaturalCoords p) {
+		int num = this.getNaturalCoords().size();
+		int numCont = (int) Math.sqrt(this.getNaturalCoords().size());
+		IMatrix fi = new IMatrix(1, num);
+		IMatrix aux = fiAux(p);
+		int cont = 0;
+		for (int i = 0; i < numCont; i++) {
+			for (int j = 0; j < numCont; j++) {
+				fi.setElement(0, cont, aux.getElement(j, i));
+				cont++;
 			}
 		}
-        return fi;
-    }
-    
-//*****************************************************************************
+		return fi;
+	}
+
+	// *****************************************************************************
 }

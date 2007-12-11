@@ -196,7 +196,7 @@ public class Frame extends SolidMech {
 				}
 
 				IPoint3d pt = new IPoint3d();
-				pt.x = elmPF.getCoord().getX();
+				pt.setX(elmPF.getCoord().getX());
 
 				v1 = shp.getShapeFunction(pt, cn);
 				v3 = shp.getDerivedShapeFunction(pt, cn);
@@ -221,19 +221,19 @@ public class Frame extends SolidMech {
 
 				//Setting the values of the vectors a and b (lEFV = IntegratedShapeFunctionMultX * a + IntegratedShapeFunction * b)
 				for (int i = 0; i < ndfByNode; i++) {
-					a.setElement(i, (pf2.getLoad(i) - pf1.getLoad(i)) / (pf2.getCoord().x - pf1.getCoord().x));
-					b.setElement(i, -(a.getElement(i)) * pf2.getCoord().x + pf2.getLoad(i));
+					a.setElement(i, (pf2.getLoad(i) - pf1.getLoad(i)) / (pf2.getCoord().getX() - pf1.getCoord().getX()));
+					b.setElement(i, -(a.getElement(i)) * pf2.getCoord().getX() + pf2.getLoad(i));
 				}
 
 				//Setting the arrays which contain the coordinates of the integration limits
 				IPoint3d a1 = new IPoint3d();
-				a1.x = pf1.getCoord().getX();
-				a1.y = pf1.getCoord().getY();
-				a1.z = pf1.getCoord().getZ();
+				a1.setX(pf1.getCoord().getX());
+				a1.setY(pf1.getCoord().getY());
+				a1.setZ(pf1.getCoord().getZ());
 				IPoint3d a2 = new IPoint3d();
-				a2.x = pf2.getCoord().getX();
-				a2.y = pf2.getCoord().getY();
-				a2.z = pf2.getCoord().getZ();
+				a2.setX(pf2.getCoord().getX());
+				a2.setY(pf2.getCoord().getY());
+				a2.setZ(pf2.getCoord().getZ());
 
 				v1 = shp.getIntegratedShapeFunctionTimesX(a1, a2, cn);
 				v2 = shp.getIntegratedShapeFunction(a1, a2, cn);

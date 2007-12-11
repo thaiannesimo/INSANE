@@ -1,83 +1,111 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
 package br.ufmg.dees.insane.util.geometry;
 
 import java.io.Serializable;
 
 import br.ufmg.dees.insane.util.IPoint3d;
 
-/** A class representing a cubic curve.
- * @author	Ferreira, Reginaldo & Pitangueira, Roque
- * @since   30/06/2007
+/**
+ * A class representing a cubic curve.
+ * @author Reginaldo Ferreira, Roque Pitangueira
+ * @since 30/06/2007
  * @version 20/08/2007
  */
 public class CubicCurve extends Curve implements Serializable {
 
-	
 	private static final long serialVersionUID = 1L;
 	private IPoint3d pIni;
 	private IPoint3d pEnd;
 	private IPoint3d ctrl1;
 	private IPoint3d ctrl2;
-	
-//  ****************************************************************************
-	
-	/** The default constructor. */
-	public CubicCurve() {}
 
-	
-	/** This constructor receives four points. */
-	public CubicCurve(IPoint3d p1, IPoint3d ctrl1, IPoint3d ctrl2, IPoint3d p2) 
-	{
+	/** 
+	 * The default constructor. 
+	 */
+	public CubicCurve() {
+	}
+
+	/** 
+	 * This constructor receives four points.
+	 * @param p1 point 1
+	 * @param ctrl1 control point 1
+	 * @param ctrl2 control point 2
+	 * @param p2 point 2
+	 */
+	public CubicCurve(IPoint3d p1, IPoint3d ctrl1, IPoint3d ctrl2, IPoint3d p2) {
 		this.pIni = p1;
 		this.ctrl1 = ctrl1;
 		this.ctrl2 = ctrl2;
 		this.pEnd = p2;
-	}	
-	
-//  ****************************************************************************
-	
-	/** Return the initial point of the curve. */
+	}
+
+	/** 
+	 * Returns the initial point of the curve.
+	 * @return the initial point of the curve
+	 */
 	public IPoint3d getPIni() {
 		return pIni;
 	}
-	
-//  ****************************************************************************
-	
-	/** Return the end point of the curve. */
+
+	/** 
+	 * Returns the end point of the curve.
+	 * @return the end point of the curve
+	 */
 	public IPoint3d getPEnd() {
 		return pEnd;
 	}
 
-//  ****************************************************************************
-	
-	/** Return the first control point of the curve. */
-	public IPoint3d getControlPoint1()
-	{
+	/** 
+	 * Returns the first control point of the curve.
+	 * @return the first control point of the curve
+	 */
+	public IPoint3d getControlPoint1() {
 		return ctrl1;
-	}	
-	
-	
-//  ****************************************************************************
-	
-	/** Return the second control point of the curve. */
-	public IPoint3d getControlPoint2()
-	{
+	}
+
+	/** 
+	 * Returns the second control point of the curve.
+	 * @return the second control point of the curve
+	 */
+	public IPoint3d getControlPoint2() {
 		return ctrl2;
-	}		
-	
-//  ****************************************************************************
-	
-	/** Sets the number of parts to discrete this curve. */
-	public void setNParts(int np) 
-	{
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public void setNParts(int np) {
 		super.setNParts(np);
 		this.discrete();
 	}
-	
-//  ****************************************************************************
-	
-	/** Its discretize this curve. */
-	private void discrete() 
-	{
+
+	/** 
+	 * Discretizes this curve. 
+	 */
+	private void discrete() {
 		double nx, ny, t;
 		double p1x, p1y, p2x, p2y, ctrl1x, ctrl1y, ctrl2x, ctrl2y;
 		p1x = pIni.getX();
@@ -88,16 +116,14 @@ public class CubicCurve extends Curve implements Serializable {
 		ctrl1y = ctrl1.getY();
 		ctrl2x = ctrl2.getX();
 		ctrl2y = ctrl2.getY();
-		IPoint3d[] mapping = new IPoint3d[this.getNParts()+1];
-		for (int count = 0; count <= this.getNParts(); count++) 
-		{
-			t = (double)count/this.getNParts();
-			nx = -p1x*Math.pow(t,3)+3*p1x*Math.pow(t,2)+p1x+p2x*Math.pow(t,3)+3*Math.pow(t,3)*ctrl1x-6*Math.pow(t,2)*ctrl1x-3*t*p1x+3*t*ctrl1x-3*Math.pow(t,3)*ctrl2x+3*Math.pow(t,2)*ctrl2x;
-			ny = -p1y*Math.pow(t,3)+3*p1y*Math.pow(t,2)+p1y+p2y*Math.pow(t,3)+3*Math.pow(t,3)*ctrl1y-6*Math.pow(t,2)*ctrl1y-3*t*p1y+3*t*ctrl1y-3*Math.pow(t,3)*ctrl2y+3*Math.pow(t,2)*ctrl2y;
-			mapping[count] = new IPoint3d(nx,ny, pIni.getZ());
+		IPoint3d[] mapping = new IPoint3d[this.getNParts() + 1];
+		for (int count = 0; count <= this.getNParts(); count++) {
+			t = (double) count / this.getNParts();
+			nx = -p1x * Math.pow(t, 3) + 3 * p1x * Math.pow(t, 2) + p1x + p2x * Math.pow(t, 3) + 3 * Math.pow(t, 3) * ctrl1x - 6 * Math.pow(t, 2) * ctrl1x - 3 * t * p1x + 3 * t * ctrl1x - 3 * Math.pow(t, 3) * ctrl2x + 3 * Math.pow(t, 2) * ctrl2x;
+			ny = -p1y * Math.pow(t, 3) + 3 * p1y * Math.pow(t, 2) + p1y + p2y * Math.pow(t, 3) + 3 * Math.pow(t, 3) * ctrl1y - 6 * Math.pow(t, 2) * ctrl1y - 3 * t * p1y + 3 * t * ctrl1y - 3 * Math.pow(t, 3) * ctrl2y + 3 * Math.pow(t, 2) * ctrl2y;
+			mapping[count] = new IPoint3d(nx, ny, pIni.getZ());
 		}
 		this.setDiscrete(mapping);
-	}	
-	
-//  ****************************************************************************
+	}
+
 }

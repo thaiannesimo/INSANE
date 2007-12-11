@@ -98,9 +98,9 @@ public abstract class FrameElmAnalysis implements AnalysisModel, Serializable {
 		IPoint3d point1 = new IPoint3d(cN.getElement(0, 0), cN.getElement(0, 1), cN.getElement(0, 2));
 		IMatrix r = new IMatrix(3, 3);
 		r.setIdentity();
-		r.setElement(0, 0, point1.x);
-		r.setElement(1, 1, point1.y);
-		r.setElement(2, 2, point1.z);
+		r.setElement(0, 0, point1.getX());
+		r.setElement(1, 1, point1.getY());
+		r.setElement(2, 2, point1.getZ());
 		return r;
 	}
 	
@@ -112,9 +112,9 @@ public abstract class FrameElmAnalysis implements AnalysisModel, Serializable {
 		IPoint3d point1 = new IPoint3d(cN.getElement(0, 0), cN.getElement(0, 1), cN.getElement(0, 2));
 		IPoint3d point2 = new IPoint3d(cN.getElement(1, 0), cN.getElement(1, 1), cN.getElement(1, 2));
 		//double l = point1.distance(point2);
-		double vx = point2.x - point1.x;
-		double vy = point2.y - point1.y;
-		double vz = point2.z - point1.z;
+		double vx = point2.getX() - point1.getX();
+		double vy = point2.getY() - point1.getY();
+		double vz = point2.getZ() - point1.getZ();
 
 		if (vz == 0) {
 			// In XY plane

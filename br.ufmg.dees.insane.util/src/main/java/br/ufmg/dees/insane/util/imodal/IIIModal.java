@@ -55,7 +55,7 @@ public class IIIModal extends IModal implements java.io.Serializable {
 			phii.set(phi.getColumn(i));
 			while (Math.abs((dv2-dv1)/dv2)>precision) {
 				psl.mul(dynamicMatrix, phii);
-				phisa.LUDBackSolve(LU, psl, p);
+				phisa.ludBackSolve(LU, psl, p);
 				dv1 = dv2;
 				dv2 = rayleighRatio(phisa, phii);
 				phii.scale(1/rayleighNorm,phisa);

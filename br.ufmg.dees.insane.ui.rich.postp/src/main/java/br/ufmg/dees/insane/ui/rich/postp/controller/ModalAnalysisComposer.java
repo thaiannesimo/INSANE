@@ -122,9 +122,9 @@ public class ModalAnalysisComposer implements Composable {
 				vertex.setValue(keyZ, new Double(0));
 			}
 
-			double x = vertex.getCoords().x + (((Double) vertex.getValue(keyX)).doubleValue() * meshVisualizable.getXScale() * param);
-			double y = vertex.getCoords().y + (((Double) vertex.getValue(keyY)).doubleValue() * meshVisualizable.getYScale() * param);
-			double z = vertex.getCoords().z + (((Double) vertex.getValue(keyZ)).doubleValue() * meshVisualizable.getZScale() * param);
+			double x = vertex.getCoords().getX() + (((Double) vertex.getValue(keyX)).doubleValue() * meshVisualizable.getXScale() * param);
+			double y = vertex.getCoords().getY() + (((Double) vertex.getValue(keyY)).doubleValue() * meshVisualizable.getYScale() * param);
+			double z = vertex.getCoords().getZ() + (((Double) vertex.getValue(keyZ)).doubleValue() * meshVisualizable.getZScale() * param);
 
 			IMatrix pt = new IMatrix(1, 4);
 			pt.setElement(0, 0, x);
@@ -173,13 +173,13 @@ public class ModalAnalysisComposer implements Composable {
 				v2.setValue(keyZ, new Double(0));
 			}
 
-			double x1 = v1.getCoords().x + ((Double) v1.getValue(keyX)).doubleValue() * meshVisualizable.getXScale() * param;
-			double y1 = v1.getCoords().y + ((Double) v1.getValue(keyY)).doubleValue() * meshVisualizable.getYScale() * param;
-			double z1 = v1.getCoords().z + ((Double) v1.getValue(keyZ)).doubleValue() * meshVisualizable.getZScale() * param;
+			double x1 = v1.getCoords().getX() + ((Double) v1.getValue(keyX)).doubleValue() * meshVisualizable.getXScale() * param;
+			double y1 = v1.getCoords().getY() + ((Double) v1.getValue(keyY)).doubleValue() * meshVisualizable.getYScale() * param;
+			double z1 = v1.getCoords().getZ() + ((Double) v1.getValue(keyZ)).doubleValue() * meshVisualizable.getZScale() * param;
 
-			double x2 = v2.getCoords().x + ((Double) v2.getValue(keyX)).doubleValue() * meshVisualizable.getXScale() * param;
-			double y2 = v2.getCoords().y + ((Double) v2.getValue(keyY)).doubleValue() * meshVisualizable.getYScale() * param;
-			double z2 = v2.getCoords().z + ((Double) v2.getValue(keyZ)).doubleValue() * meshVisualizable.getZScale() * param;
+			double x2 = v2.getCoords().getX() + ((Double) v2.getValue(keyX)).doubleValue() * meshVisualizable.getXScale() * param;
+			double y2 = v2.getCoords().getY() + ((Double) v2.getValue(keyY)).doubleValue() * meshVisualizable.getYScale() * param;
+			double z2 = v2.getCoords().getZ() + ((Double) v2.getValue(keyZ)).doubleValue() * meshVisualizable.getZScale() * param;
 
 			LineDraw line = new LineDraw(new IPoint3d(x1, y1, z1), new IPoint3d(x2, y2, z2), this.view, edge);
 			edgesOnMeshStateDraw.add(line);

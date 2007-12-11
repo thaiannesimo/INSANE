@@ -93,9 +93,9 @@ public class PointModel implements Serializable {
 	 * @param point The coords of this PointModel.
 	 */
 	public PointModel(IPoint3d point) {
-		this.x = point.x;
-		this.y = point.y;
-		this.z = point.z;
+		this.x = point.getX();
+		this.y = point.getY();
+		this.z = point.getZ();
 		this.coord = point;
 		this.values = new HashMap<String, Object>();
 		this.contMap = new HashMap<String, Object>();
@@ -110,9 +110,9 @@ public class PointModel implements Serializable {
 	 * @param values All values of this point
 	 */
 	public PointModel(IPoint3d point, String[] keys, Object[] values) {
-		this.x = point.x;
-		this.y = point.y;
-		this.z = point.z;
+		this.x = point.getX();
+		this.y = point.getY();
+		this.z = point.getZ();
 		this.coord = point;
 		this.values = new HashMap<String, Object>(keys.length);
 		this.keys = new ArrayList<String>();
@@ -206,7 +206,7 @@ public class PointModel implements Serializable {
 	 * @param x The x to set.
 	 */
 	public void setX(double x) {
-		this.coord.x = x;
+		this.coord.setX(x);
 		this.x = x;
 	}
 
@@ -223,7 +223,7 @@ public class PointModel implements Serializable {
 	 * @param y The y to set.
 	 */
 	public void setY(double y) {
-		this.coord.y = y;
+		this.coord.setY(y);
 		this.y = y;
 	}
 
@@ -240,7 +240,7 @@ public class PointModel implements Serializable {
 	 * @param z The z to set.
 	 */
 	public void setZ(double z) {
-		this.coord.z = z;
+		this.coord.setZ(z);
 		this.z = z;
 	}
 
@@ -257,9 +257,9 @@ public class PointModel implements Serializable {
 	 * @param coord The coordinate to set.
 	 */
 	public void setCoord(IPoint3d coord) {
-		this.x = coord.x;
-		this.y = coord.y;
-		this.z = coord.z;
+		this.x = coord.getX();
+		this.y = coord.getY();
+		this.z = coord.getZ();
 		this.coord = coord;
 	}
 

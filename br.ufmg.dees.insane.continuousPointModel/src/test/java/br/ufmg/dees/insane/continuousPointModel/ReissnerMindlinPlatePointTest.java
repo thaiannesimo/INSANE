@@ -145,21 +145,6 @@ public class ReissnerMindlinPlatePointTest extends TestCase {
 	}
 
 	/**
-	 * testGetInternalVariablesTensor.
-	 */
-	public void testGetInternalVariablesTensor() {
-		IVector v = new IVector(6);
-
-		v.setElement(0, 1);
-		v.setElement(1, 2);
-		v.setElement(2, 3);
-		v.setElement(3, 4);
-		v.setElement(4, 5);
-
-		assertEquals(v, rMPP.getInternalVariablesTensor(iV, null));
-	}
-
-	/**
 	 * testExpandVector.
 	 */
 	public void testExpandVector() {

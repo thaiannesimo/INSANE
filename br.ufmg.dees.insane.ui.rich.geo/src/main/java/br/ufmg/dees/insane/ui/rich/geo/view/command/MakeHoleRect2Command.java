@@ -58,17 +58,17 @@ import br.ufmg.dees.insane.util.IPoint3d;
  */
 public class MakeHoleRect2Command implements Command, Cloneable {
     
-    private InternalInterfaceGeo intFrame;
-    private InsaneInterface frame;
-    private GeoPrepController controller;
-    private HalfEdgeDataStructure dataStructure;
-    private DrawingArea da;
+    private final InternalInterfaceGeo intFrame;
+    private final InsaneInterface frame;
+    private final GeoPrepController controller;
+    private final HalfEdgeDataStructure dataStructure;
+    private final DrawingArea da;
     private Face face1, face2;;
     private int clicks = 0;
     private IPoint3d pStart, pEnd;
     private ArrayList<Vertex> vertexList;
     private ArrayList<Edge> edgeList;
-    private ResourceBundle bundle;
+    private final ResourceBundle bundle;
     
 //*****************************************************************************
 	
@@ -113,7 +113,7 @@ public class MakeHoleRect2Command implements Command, Cloneable {
 	    		DrawRectangleDialog dlg = new DrawRectangleDialog(frame);
 	    		if (dlg.getOptionButton() == 0)
 	    		{ 
-	    			pEnd = new IPoint3d(pStart.x + dlg.getRecWidth(), pStart.y + dlg.getRecHeigth(), pStart.z);
+	    			pEnd = new IPoint3d(pStart.getX() + dlg.getRecWidth(), pStart.getY() + dlg.getRecHeigth(), pStart.getZ());
 	    			this.drawRectangle();
 	    			clicks = 0;
 	    		}

@@ -102,7 +102,7 @@ public class AxisComposer implements Composable{
                 double x = this.axis.get(0).getP1().getX();
                 double y = this.axis.get(0).getP1().getY();
                 if(stepX==0){
-                    stepX=Math.abs((this.axis.get(0).getP2().x-this.axis.get(0).getP1().x)/10);
+                    stepX=Math.abs((this.axis.get(0).getP2().getX()-this.axis.get(0).getP1().getX())/10);
                 }
                 if(this.axis.get(0).getP1().getX()<0){
                     if(x > this.axis.get(0).getP2().getX()){
@@ -306,7 +306,7 @@ public class AxisComposer implements Composable{
                 double x = this.axis.get(1).getP1().getX();
                 double y = this.axis.get(1).getP1().getY();
                 if(stepY==0){
-                    stepY=Math.abs((this.axis.get(1).getP2().y-this.axis.get(1).getP1().y)/10);
+                    stepY=Math.abs((this.axis.get(1).getP2().getY()-this.axis.get(1).getP1().getY())/10);
                 }
 
                 if(this.axis.get(1).getP1().getY()<0){

@@ -91,7 +91,7 @@ public class AxisDrawLocal extends Draw {
     public void draw(Graphics2D g) {
         // computing delta value;
         IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
-        Point auxView = this.getView().getDrawingArea().getViewPoint(aux.x, aux.y);
+        Point auxView = this.getView().getDrawingArea().getViewPoint(aux.getX(), aux.getY());
         Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
         IPoint3d aux2 = new IPoint3d(this.getView().getDrawingArea().getWorldPoint(auxView2));
         double delta = aux2.distance(aux);
@@ -101,17 +101,17 @@ public class AxisDrawLocal extends Draw {
         ArrayList<Point> viewPoints = new ArrayList<Point>(6);
 
         // Drawing Local X axis
-        IPoint3d p0 = new IPoint3d(vb.x, vb.y, vb.z);
+        IPoint3d p0 = new IPoint3d(vb.getX(), vb.getY(), vb.getZ());
         points.add(p0);
-        IPoint3d p1 = new IPoint3d(vb.x + 2 * delta - delta / 3, vb.y - delta / 10, vb.z);
+        IPoint3d p1 = new IPoint3d(vb.getX() + 2 * delta - delta / 3, vb.getY() - delta / 10, vb.getZ());
         points.add(p1);
-        IPoint3d p2 = new IPoint3d(vb.x + 2 * delta - delta / 3, vb.y + delta / 10, vb.z);
+        IPoint3d p2 = new IPoint3d(vb.getX() + 2 * delta - delta / 3, vb.getY() + delta / 10, vb.getZ());
         points.add(p2);
-        IPoint3d p3 = new IPoint3d(vb.x + 2 * delta - delta / 3, vb.y, vb.z - delta / 10);
+        IPoint3d p3 = new IPoint3d(vb.getX() + 2 * delta - delta / 3, vb.getY(), vb.getZ() - delta / 10);
         points.add(p3);
-        IPoint3d p4 = new IPoint3d(vb.x + 2 * delta - delta / 3, vb.y, vb.z + delta / 10);
+        IPoint3d p4 = new IPoint3d(vb.getX() + 2 * delta - delta / 3, vb.getY(), vb.getZ() + delta / 10);
         points.add(p4);
-        IPoint3d p5 = new IPoint3d(vb.x + 2 * delta, vb.y, vb.z);
+        IPoint3d p5 = new IPoint3d(vb.getX() + 2 * delta, vb.getY(), vb.getZ());
         points.add(p5);
 
         Iterator<IPoint3d> it = points.iterator();
@@ -131,17 +131,17 @@ public class AxisDrawLocal extends Draw {
         // Drawing local Y Axis
         points.clear();
         viewPoints.clear();
-        p0 = new IPoint3d(vb.x, vb.y, vb.z);
+        p0 = new IPoint3d(vb.getX(), vb.getY(), vb.getZ());
         points.add(p0);
-        p1 = new IPoint3d(vb.x - delta / 10, vb.y + 2 * delta - delta / 3, vb.z);
+        p1 = new IPoint3d(vb.getX() - delta / 10, vb.getY() + 2 * delta - delta / 3, vb.getZ());
         points.add(p1);
-        p2 = new IPoint3d(vb.x + delta / 10, vb.y + 2 * delta - delta / 3, vb.z);
+        p2 = new IPoint3d(vb.getX() + delta / 10, vb.getY() + 2 * delta - delta / 3, vb.getZ());
         points.add(p2);
-        p3 = new IPoint3d(vb.x, vb.y + 2 * delta - delta / 3, vb.z - delta / 10);
+        p3 = new IPoint3d(vb.getX(), vb.getY() + 2 * delta - delta / 3, vb.getZ() - delta / 10);
         points.add(p3);
-        p4 = new IPoint3d(vb.x, vb.y + 2 * delta - delta / 3, vb.z + delta / 10);
+        p4 = new IPoint3d(vb.getX(), vb.getY() + 2 * delta - delta / 3, vb.getZ() + delta / 10);
         points.add(p4);
-        p5 = new IPoint3d(vb.x, vb.y + 2 * delta, vb.z);
+        p5 = new IPoint3d(vb.getX(), vb.getY() + 2 * delta, vb.getZ());
         points.add(p5);
 
         it = points.iterator();
@@ -161,17 +161,17 @@ public class AxisDrawLocal extends Draw {
         // Drawing Local z axis
         points.clear();
         viewPoints.clear();
-        p0 = new IPoint3d(vb.x, vb.y, vb.z);
+        p0 = new IPoint3d(vb.getX(), vb.getY(), vb.getZ());
         points.add(p0);
-        p1 = new IPoint3d(vb.x - delta / 10, vb.y, vb.z + 2 * delta - delta / 3);
+        p1 = new IPoint3d(vb.getX() - delta / 10, vb.getY(), vb.getZ() + 2 * delta - delta / 3);
         points.add(p1);
-        p2 = new IPoint3d(vb.x + delta / 10, vb.y, vb.z + 2 * delta - delta / 3);
+        p2 = new IPoint3d(vb.getX() + delta / 10, vb.getY(), vb.getZ() + 2 * delta - delta / 3);
         points.add(p2);
-        p3 = new IPoint3d(vb.x, vb.y + delta / 10, vb.z + 2 * delta - delta / 3);
+        p3 = new IPoint3d(vb.getX(), vb.getY() + delta / 10, vb.getZ() + 2 * delta - delta / 3);
         points.add(p3);
-        p4 = new IPoint3d(vb.x, vb.y - delta / 10, vb.z + 2 * delta - delta / 3);
+        p4 = new IPoint3d(vb.getX(), vb.getY() - delta / 10, vb.getZ() + 2 * delta - delta / 3);
         points.add(p4);
-        p5 = new IPoint3d(vb.x, vb.y, vb.z + 2 * delta);
+        p5 = new IPoint3d(vb.getX(), vb.getY(), vb.getZ() + 2 * delta);
         points.add(p5);
 
         it = points.iterator();

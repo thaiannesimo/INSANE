@@ -62,7 +62,7 @@ import br.ufmg.dees.insane.util.IPoint3d;
  */
 public class BreakRelativeCommand implements Command, Cloneable {
 	
-    private InternalInterfaceGeo intFrame;
+    private final InternalInterfaceGeo intFrame;
     private InsaneInterface frame;
     private GeoPrepController controller;
     private ArrayList<Object> selected = new ArrayList<Object>();
@@ -104,9 +104,9 @@ public class BreakRelativeCommand implements Command, Cloneable {
 				v1 = edge.getVStart();
 				v2 = edge.getVEnd();
 
-				double deltaX = v2.getCoords().x - v1.getCoords().x;
-				double deltaY = v2.getCoords().y - v1.getCoords().y;
-				double deltaZ = v2.getCoords().z - v1.getCoords().z;
+				double deltaX = v2.getCoords().getX() - v1.getCoords().getX();
+				double deltaY = v2.getCoords().getY() - v1.getCoords().getY();
+				double deltaZ = v2.getCoords().getZ() - v1.getCoords().getZ();
 				double lenght = v1.getCoords().distance(v2.getCoords());
 
 				double px = deltaX / lenght;
@@ -134,15 +134,15 @@ public class BreakRelativeCommand implements Command, Cloneable {
 					int vRef = dlg.getReferenceVertex();
 					if (vRef == 1)
 					{
-						p3d = new IPoint3d(v1.getCoords().x + a, 
-								v1.getCoords().y + b,
-								v1.getCoords().z + c);
+						p3d = new IPoint3d(v1.getCoords().getX() + a, 
+								v1.getCoords().getY() + b,
+								v1.getCoords().getZ() + c);
 					}
 					else
 					{
-						p3d = new IPoint3d(v2.getCoords().x + -a,
-								v2.getCoords().y + -b,
-								v2.getCoords().z + -c);
+						p3d = new IPoint3d(v2.getCoords().getX() + -a,
+								v2.getCoords().getY() + -b,
+								v2.getCoords().getZ() + -c);
 					}
 
 					OpEulerMV opMVFS = new OpEulerMV(this.dataStructure);

@@ -54,964 +54,967 @@ import br.ufmg.dees.insane.util.IPoint3d;
  */
 public abstract class NodalLoadDraw extends Draw{
 
-    protected Color loadColor = Color.GREEN;
-    protected IPoint3d vo;
-    protected double scale = 1.0;
-    //arrow height
-    public double h = 3;
-    //arrow width
-    public double o = 10;
-    //delta factor
-    public double n = 3;
-    //arrow length
-    public double l = 1;
-    
-    protected double[] angles = {0,0,0};
+	protected Color loadColor = Color.GREEN;
+	protected IPoint3d vo;
+	protected double scale = 1.0;
+	//arrow height
+	public double h = 3;
+	//arrow width
+	public double o = 10;
+	//delta factor
+	public double n = 3;
+	//arrow length
+	public double l = 1;
 
-    public static class FX extends NodalLoadDraw{
+	protected double[] angles = {0,0,0};
 
-	public FX(IPoint3d vo, IView view, Object represents){
-	    this.vo = vo;
-	    this.setView(view);
-	    this.setRepresents(represents);
+	public static class FX extends NodalLoadDraw{
+
+		public FX(IPoint3d vo, IView view, Object represents){
+			this.vo = vo;
+			this.setView(view);
+			this.setRepresents(represents);
+		}
+
+		@Override
+		public Vector<Object> getShapes(){
+			return null;
+		}
+
+		/**
+		 * Draws in a given Graphics.
+		 * 
+		 * @see java.awt.Graphics
+		 */
+		@Override
+		public void draw(Graphics2D g2){
+			// compute the delta value
+			IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
+			Point auxView = this.getView().getDrawingArea().getViewPoint(aux.getX(), aux.getY());
+			Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
+			IPoint3d aux2 = new IPoint3d(this.getView().getDrawingArea().getWorldPoint(auxView2));
+			double delta = n * aux2.distance(aux);
+
+			ArrayList<IPoint3d> points = new ArrayList<IPoint3d>(6);
+			IPoint3d pw0 = new IPoint3d(vo.getX() - delta*scale*l, vo.getY(), vo.getZ());
+			points.add(pw0);
+			IPoint3d pw1 = new IPoint3d(vo.getX(), vo.getY(), vo.getZ());
+			points.add(pw1);
+			IPoint3d pw2 = new IPoint3d(vo.getX() - delta / h, vo.getY() + delta / o, vo.getZ());
+			points.add(pw2);
+			IPoint3d pw3 = new IPoint3d(vo.getX() - delta / h, vo.getY() - delta / o, vo.getZ());
+			points.add(pw3);
+			IPoint3d pw4 = new IPoint3d(vo.getX() - delta / h, vo.getY(), vo.getZ() + delta / o);
+			points.add(pw4);
+			IPoint3d pw5 = new IPoint3d(vo.getX() - delta / h, vo.getY(), vo.getZ() - delta / o);
+			points.add(pw5);
+			IPoint3d pw6 = new IPoint3d(vo.getX() - delta / h, vo.getY(), vo.getZ());
+			points.add(pw6);
+
+			ArrayList<Point> pointsView = this.toLocal(points);
+
+			Point p0 = pointsView.get(0);
+			Point p1 = pointsView.get(1);
+			Point p2 = pointsView.get(2);
+			Point p3 = pointsView.get(3);
+			Point p4 = pointsView.get(4);
+			Point p5 = pointsView.get(5);
+			Point p6 = pointsView.get(6);
+
+			g2.rotate(this.getAngle(), p1.x, p1.y);
+
+			int[] x1 = {p1.x, p2.x, p4.x};
+			int[] y1 = {p1.y, p2.y, p4.y};
+			int[] x2 = {p1.x, p4.x, p3.x};
+			int[] y2 = {p1.y, p4.y, p3.y};
+			int[] x3 = {p1.x, p3.x, p5.x};
+			int[] y3 = {p1.y, p3.y, p5.y};
+			int[] x4 = {p1.x, p5.x, p2.x};
+			int[] y4 = {p1.y, p5.y, p2.y};
+			int[] x5 = {p2.x, p4.x, p3.x, p5.x};
+			int[] y5 = {p2.y, p4.y, p3.y, p5.y};
+			Shape s1 = new Polygon(x1, y1, 3);
+			Shape s2 = new Polygon(x2, y2, 3);
+			Shape s3 = new Polygon(x3, y3, 3);
+			Shape s4 = new Polygon(x4, y4, 3);
+			Shape s5 = new Polygon(x5, y5, 4);
+
+			Color temp = g2.getColor();
+			Color green = new Color(loadColor.getRed() / 255f, loadColor.getGreen() / 255f, loadColor.getBlue() / 255f, 0.4f);
+			g2.setColor(green);
+			g2.fill(s1);
+			g2.fill(s2);
+			g2.fill(s3);
+			g2.fill(s4);
+			g2.fill(s5);
+
+			g2.setColor(loadColor);
+
+			Stroke stk = g2.getStroke();
+
+			g2.setStroke(new BasicStroke((float)2.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+			g2.drawLine(p0.x, p0.y, p6.x, p6.y);
+
+			g2.setStroke(stk);
+
+			g2.setStroke(new BasicStroke((float)1.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+
+			g2.drawLine(p1.x, p1.y, p2.x, p2.y);
+			g2.drawLine(p1.x, p1.y, p3.x, p3.y);
+			g2.drawLine(p1.x, p1.y, p4.x, p4.y);
+			g2.drawLine(p1.x, p1.y, p5.x, p5.y);
+			g2.drawLine(p4.x, p4.y, p2.x, p2.y);
+			g2.drawLine(p2.x, p2.y, p5.x, p5.y);
+			g2.drawLine(p5.x, p5.y, p3.x, p3.y);
+			g2.drawLine(p3.x, p3.y, p4.x, p4.y);
+
+			g2.setColor(temp);
+
+			g2.rotate(-this.getAngle(), p1.x, p1.y);
+
+			drawLabel(g2, p0);
+		}
+
+		/**
+		 * Returns the draw bounds in device units.
+		 * 
+		 * @return the draw bounds
+		 */
+		@Override
+		public Rectangle getBounds(){
+			return null;
+		}
+
+	}// end of this class
+
+	public static class FY extends NodalLoadDraw{
+
+		public FY(IPoint3d vo, IView view, Object represents){
+			this.vo = vo;
+			this.setView(view);
+			this.setRepresents(represents);
+		}
+
+		@Override
+		public Vector<Object> getShapes(){
+			return null;
+		}
+
+		/**
+		 * Draws in a given Graphics.
+		 * 
+		 * @see java.awt.Graphics
+		 */
+		@Override
+		public void draw(Graphics2D g2){
+			// compute the delta value
+			IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
+			Point auxView = this.getView().getDrawingArea().getViewPoint(aux.getX(), aux.getY());
+			Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
+			IPoint3d aux2 = new IPoint3d(this.getView().getDrawingArea().getWorldPoint(auxView2));
+			double delta = n * aux2.distance(aux);
+
+			ArrayList<IPoint3d> points = new ArrayList<IPoint3d>(6);
+			IPoint3d pw0 = new IPoint3d(vo.getX(), vo.getY() - delta*scale*l, vo.getZ());
+			points.add(pw0);
+			IPoint3d pw1 = new IPoint3d(vo.getX(), vo.getY(), vo.getZ());
+			points.add(pw1);
+			IPoint3d pw2 = new IPoint3d(vo.getX() + delta / o, vo.getY() - delta / h, vo.getZ());
+			points.add(pw2);
+			IPoint3d pw3 = new IPoint3d(vo.getX() - delta / o, vo.getY() - delta / h, vo.getZ());
+			points.add(pw3);
+			IPoint3d pw4 = new IPoint3d(vo.getX(), vo.getY() - delta / h, vo.getZ() + delta / o);
+			points.add(pw4);
+			IPoint3d pw5 = new IPoint3d(vo.getX(), vo.getY() - delta / h, vo.getZ() - delta / o);
+			points.add(pw5);
+			IPoint3d pw6 = new IPoint3d(vo.getX(), vo.getY() - delta / h, vo.getZ());
+			points.add(pw6);
+
+			ArrayList<Point> pointsView = this.toLocal(points);
+
+			Point p0 = pointsView.get(0);
+			Point p1 = pointsView.get(1);
+			Point p2 = pointsView.get(2);
+			Point p3 = pointsView.get(3);
+			Point p4 = pointsView.get(4);
+			Point p5 = pointsView.get(5);
+			Point p6 = pointsView.get(6);
+
+			g2.rotate(this.getAngle(), p1.x, p1.y);
+
+			int[] x1 = {p1.x, p2.x, p4.x};
+			int[] y1 = {p1.y, p2.y, p4.y};
+			int[] x2 = {p1.x, p4.x, p3.x};
+			int[] y2 = {p1.y, p4.y, p3.y};
+			int[] x3 = {p1.x, p3.x, p5.x};
+			int[] y3 = {p1.y, p3.y, p5.y};
+			int[] x4 = {p1.x, p5.x, p2.x};
+			int[] y4 = {p1.y, p5.y, p2.y};
+			int[] x5 = {p2.x, p4.x, p3.x, p5.x};
+			int[] y5 = {p2.y, p4.y, p3.y, p5.y};
+			Shape s1 = new Polygon(x1, y1, 3);
+			Shape s2 = new Polygon(x2, y2, 3);
+			Shape s3 = new Polygon(x3, y3, 3);
+			Shape s4 = new Polygon(x4, y4, 3);
+			Shape s5 = new Polygon(x5, y5, 4);
+
+			Color temp = g2.getColor();
+			Color green = new Color(loadColor.getRed() / 255f, loadColor.getGreen() / 255f, loadColor.getBlue() / 255f, 0.4f);
+			g2.setColor(green);
+			g2.fill(s1);
+			g2.fill(s2);
+			g2.fill(s3);
+			g2.fill(s4);
+			g2.fill(s5);
+
+			g2.setColor(loadColor);
+
+			Stroke stk = g2.getStroke();
+
+			g2.setStroke(new BasicStroke((float)2.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+			g2.drawLine(p0.x, p0.y, p6.x, p6.y);
+
+			g2.setStroke(stk);
+
+			g2.setStroke(new BasicStroke((float)1.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+
+			g2.drawLine(p1.x, p1.y, p2.x, p2.y);
+			g2.drawLine(p1.x, p1.y, p3.x, p3.y);
+			g2.drawLine(p1.x, p1.y, p4.x, p4.y);
+			g2.drawLine(p1.x, p1.y, p5.x, p5.y);
+			g2.drawLine(p4.x, p4.y, p2.x, p2.y);
+			g2.drawLine(p2.x, p2.y, p5.x, p5.y);
+			g2.drawLine(p5.x, p5.y, p3.x, p3.y);
+			g2.drawLine(p3.x, p3.y, p4.x, p4.y);
+
+			g2.setColor(temp);
+
+			g2.rotate(-this.getAngle(), p1.x, p1.y);
+
+			drawLabel(g2, p0);
+		}
+
+		/**
+		 * Returns the draw bounds in device units.
+		 * 
+		 * @return the draw bounds
+		 */
+		@Override
+		public Rectangle getBounds(){
+			return null;
+		}
+
+	}// end of this class
+
+	public static class FZ extends NodalLoadDraw{
+
+		public FZ(IPoint3d vo, IView view, Object represents){
+			this.vo = vo;
+			this.setView(view);
+			this.setRepresents(represents);
+		}
+
+		@Override
+		public Vector<Object> getShapes(){
+			return null;
+		}
+
+		/**
+		 * Draws in a given Graphics.
+		 * 
+		 * @see java.awt.Graphics
+		 */
+		@Override
+		public void draw(Graphics2D g2){
+			// compute the delta value
+			IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
+			Point auxView = this.getView().getDrawingArea().getViewPoint(aux.getX(), aux.getY());
+			Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
+			IPoint3d aux2 = new IPoint3d(this.getView().getDrawingArea().getWorldPoint(auxView2));
+			double delta = n * aux2.distance(aux);
+
+			ArrayList<IPoint3d> points = new ArrayList<IPoint3d>(6);
+			IPoint3d pw0 = new IPoint3d(vo.getX(), vo.getY(), vo.getZ() - delta*scale*l);
+			points.add(pw0);
+			IPoint3d pw1 = new IPoint3d(vo.getX(), vo.getY(), vo.getZ());
+			points.add(pw1);
+			IPoint3d pw2 = new IPoint3d(vo.getX() + delta / o, vo.getY(), vo.getZ() - delta / h);
+			points.add(pw2);
+			IPoint3d pw3 = new IPoint3d(vo.getX() - delta / o, vo.getY(), vo.getZ() - delta / h);
+			points.add(pw3);
+			IPoint3d pw4 = new IPoint3d(vo.getX(), vo.getY() + delta / o, vo.getZ() - delta / h);
+			points.add(pw4);
+			IPoint3d pw5 = new IPoint3d(vo.getX(), vo.getY() - delta / o, vo.getZ() - delta / h);
+			points.add(pw5);
+			IPoint3d pw6 = new IPoint3d(vo.getX(), vo.getY(), vo.getZ() - delta / h);
+			points.add(pw6);
+
+			ArrayList<Point> pointsView = this.toLocal(points);
+
+			Point p0 = pointsView.get(0);
+			Point p1 = pointsView.get(1);
+			Point p2 = pointsView.get(2);
+			Point p3 = pointsView.get(3);
+			Point p4 = pointsView.get(4);
+			Point p5 = pointsView.get(5);
+			Point p6 = pointsView.get(6);
+
+			g2.rotate(this.getAngle(), p1.x, p1.y);
+
+			int[] x1 = {p1.x, p2.x, p4.x};
+			int[] y1 = {p1.y, p2.y, p4.y};
+			int[] x2 = {p1.x, p4.x, p3.x};
+			int[] y2 = {p1.y, p4.y, p3.y};
+			int[] x3 = {p1.x, p3.x, p5.x};
+			int[] y3 = {p1.y, p3.y, p5.y};
+			int[] x4 = {p1.x, p5.x, p2.x};
+			int[] y4 = {p1.y, p5.y, p2.y};
+			int[] x5 = {p2.x, p4.x, p3.x, p5.x};
+			int[] y5 = {p2.y, p4.y, p3.y, p5.y};
+			Shape s1 = new Polygon(x1, y1, 3);
+			Shape s2 = new Polygon(x2, y2, 3);
+			Shape s3 = new Polygon(x3, y3, 3);
+			Shape s4 = new Polygon(x4, y4, 3);
+			Shape s5 = new Polygon(x5, y5, 4);
+
+			Color temp = g2.getColor();
+			Color green = new Color(loadColor.getRed() / 255f, loadColor.getGreen() / 255f, loadColor.getBlue() / 255f, 0.4f);
+			g2.setColor(green);
+			g2.fill(s1);
+			g2.fill(s2);
+			g2.fill(s3);
+			g2.fill(s4);
+			g2.fill(s5);
+
+			g2.setColor(loadColor);
+
+			Stroke stk = g2.getStroke();
+
+			g2.setStroke(new BasicStroke((float)2.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+			g2.drawLine(p0.x, p0.y, p6.x, p6.y);
+
+			g2.setStroke(stk);
+
+			g2.setStroke(new BasicStroke((float)1.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+
+			g2.drawLine(p1.x, p1.y, p2.x, p2.y);
+			g2.drawLine(p1.x, p1.y, p3.x, p3.y);
+			g2.drawLine(p1.x, p1.y, p4.x, p4.y);
+			g2.drawLine(p1.x, p1.y, p5.x, p5.y);
+			g2.drawLine(p4.x, p4.y, p2.x, p2.y);
+			g2.drawLine(p2.x, p2.y, p5.x, p5.y);
+			g2.drawLine(p5.x, p5.y, p3.x, p3.y);
+			g2.drawLine(p3.x, p3.y, p4.x, p4.y);
+
+			g2.setColor(temp);
+
+			g2.rotate(-this.getAngle(), p1.x, p1.y);
+
+			drawLabel(g2, p0);
+		}
+
+		/**
+		 * Returns the draw bounds in device units.
+		 * 
+		 * @return the draw bounds
+		 */
+		@Override
+		public Rectangle getBounds(){
+			return null;
+		}
+
+	}// end of this class
+
+	public static class MX extends NodalLoadDraw{
+
+		public MX(IPoint3d vo, IView view, Object represents){
+			this.vo = vo;
+			this.setView(view);
+			//this.rotationMatrix = new IMatrix(3,3);
+			this.setRepresents(represents);
+		}
+
+		@Override
+		public Vector<Object> getShapes(){
+			return null;
+		}
+
+		/**
+		 * Draws in a given Graphics.
+		 * 
+		 * @see java.awt.Graphics
+		 */
+		@Override
+		public void draw(Graphics2D g2){
+			// compute the delta value
+			IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
+			Point auxView = this.getView().getDrawingArea().getViewPoint(aux.getX(), aux.getY());
+			Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
+			IPoint3d aux2 = new IPoint3d(this.getView().getDrawingArea().getWorldPoint(auxView2));
+			double delta = n * aux2.distance(aux);
+
+			ArrayList<IPoint3d> points = new ArrayList<IPoint3d>(6);
+			IPoint3d pw0 = new IPoint3d(vo.getX() - delta*scale*l, vo.getY(), vo.getZ());
+			points.add(pw0);
+			IPoint3d pw1 = new IPoint3d(vo.getX(), vo.getY(), vo.getZ());
+			points.add(pw1);
+			IPoint3d pw2 = new IPoint3d(vo.getX() - delta / h, vo.getY() + delta / o, vo.getZ());
+			points.add(pw2);
+			IPoint3d pw3 = new IPoint3d(vo.getX() - delta / h, vo.getY() - delta / o, vo.getZ());
+			points.add(pw3);
+			IPoint3d pw4 = new IPoint3d(vo.getX() - delta / h, vo.getY(), vo.getZ() + delta / o);
+			points.add(pw4);
+			IPoint3d pw5 = new IPoint3d(vo.getX() - delta / h, vo.getY(), vo.getZ() - delta / o);
+			points.add(pw5);
+			IPoint3d pw6 = new IPoint3d(vo.getX() - delta / h, vo.getY(), vo.getZ());
+			points.add(pw6);
+			IPoint3d pw7 = new IPoint3d(vo.getX() - 2 * delta / h, vo.getY() + delta / o, vo.getZ());
+			points.add(pw7);
+			IPoint3d pw8 = new IPoint3d(vo.getX() - 2 * delta / h, vo.getY() - delta / o, vo.getZ());
+			points.add(pw8);
+			IPoint3d pw9 = new IPoint3d(vo.getX() - 2 * delta / h, vo.getY(), vo.getZ() + delta / o);
+			points.add(pw9);
+			IPoint3d pw10 = new IPoint3d(vo.getX() - 2 * delta / h, vo.getY(), vo.getZ() - delta / o);
+			points.add(pw10);
+			IPoint3d pw11 = new IPoint3d(vo.getX() - 2 * delta / h, vo.getY(), vo.getZ());
+			points.add(pw11);
+
+			ArrayList<Point> pointsView = this.toLocal(points);
+
+			Point p0 = pointsView.get(0);
+			Point p1 = pointsView.get(1);
+			Point p2 = pointsView.get(2);
+			Point p3 = pointsView.get(3);
+			Point p4 = pointsView.get(4);
+			Point p5 = pointsView.get(5);
+			Point p6 = pointsView.get(6);
+			Point p7 = pointsView.get(7);
+			Point p8 = pointsView.get(8);
+			Point p9 = pointsView.get(9);
+			Point p10 = pointsView.get(10);
+			Point p11 = pointsView.get(11);
+
+			g2.rotate(this.getAngle(), p1.x, p1.y);
+
+			int[] x1 = {p1.x, p2.x, p4.x};
+			int[] y1 = {p1.y, p2.y, p4.y};
+			int[] x2 = {p1.x, p4.x, p3.x};
+			int[] y2 = {p1.y, p4.y, p3.y};
+			int[] x3 = {p1.x, p3.x, p5.x};
+			int[] y3 = {p1.y, p3.y, p5.y};
+			int[] x4 = {p1.x, p5.x, p2.x};
+			int[] y4 = {p1.y, p5.y, p2.y};
+			int[] x5 = {p6.x, p7.x, p9.x};
+			int[] y5 = {p6.y, p7.y, p9.y};
+			int[] x6 = {p6.x, p9.x, p8.x};
+			int[] y6 = {p6.y, p9.y, p8.y};
+			int[] x7 = {p6.x, p8.x, p10.x};
+			int[] y7 = {p6.y, p8.y, p10.y};
+			int[] x8 = {p6.x, p10.x, p7.x};
+			int[] y8 = {p6.y, p10.y, p7.y};
+			int[] xb1 = {p2.x, p4.x, p3.x, p5.x};
+			int[] yb1 = {p2.y, p4.y, p3.y, p5.y};
+			int[] xb2 = {p7.x, p9.x, p8.x, p10.x};
+			int[] yb2 = {p7.y, p9.y, p8.y, p10.y};
+
+			Shape s1 = new Polygon(x1, y1, 3);
+			Shape s2 = new Polygon(x2, y2, 3);
+			Shape s3 = new Polygon(x3, y3, 3);
+			Shape s4 = new Polygon(x4, y4, 3);
+			Shape s5 = new Polygon(x5, y5, 3);
+			Shape s6 = new Polygon(x6, y6, 3);
+			Shape s7 = new Polygon(x7, y7, 3);
+			Shape s8 = new Polygon(x8, y8, 3);
+			Shape sb1 = new Polygon(xb1, yb1, 4);
+			Shape sb2 = new Polygon(xb2, yb2, 4);
+
+			Color temp = g2.getColor();
+			Color green = new Color(loadColor.getRed() / 255f, loadColor.getGreen() / 255f, loadColor.getBlue() / 255f, 0.4f);
+			g2.setColor(green);
+			g2.fill(s1);
+			g2.fill(s2);
+			g2.fill(s3);
+			g2.fill(s4);
+			g2.fill(s5);
+			g2.fill(s6);
+			g2.fill(s7);
+			g2.fill(s8);
+			g2.fill(sb1);
+			g2.fill(sb2);
+
+			g2.setColor(loadColor);
+
+			Stroke stk = g2.getStroke();
+
+			g2.setStroke(new BasicStroke((float)2.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+
+			g2.drawLine(p0.x, p0.y, p11.x, p11.y);
+
+			g2.setStroke(stk);
+			g2.setStroke(new BasicStroke((float)1.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+
+			g2.drawLine(p1.x, p1.y, p2.x, p2.y);
+			g2.drawLine(p1.x, p1.y, p3.x, p3.y);
+			g2.drawLine(p1.x, p1.y, p4.x, p4.y);
+			g2.drawLine(p1.x, p1.y, p5.x, p5.y);
+			g2.drawLine(p4.x, p4.y, p2.x, p2.y);
+			g2.drawLine(p2.x, p2.y, p5.x, p5.y);
+			g2.drawLine(p5.x, p5.y, p3.x, p3.y);
+			g2.drawLine(p3.x, p3.y, p4.x, p4.y);
+			g2.drawLine(p6.x, p6.y, p7.x, p7.y);
+			g2.drawLine(p6.x, p6.y, p8.x, p8.y);
+			g2.drawLine(p6.x, p6.y, p9.x, p9.y);
+			g2.drawLine(p6.x, p6.y, p10.x, p10.y);
+			g2.drawLine(p9.x, p9.y, p7.x, p7.y);
+			g2.drawLine(p7.x, p7.y, p10.x, p10.y);
+			g2.drawLine(p10.x, p10.y, p8.x, p8.y);
+			g2.drawLine(p8.x, p8.y, p9.x, p9.y);
+
+			g2.setColor(temp);
+
+			g2.rotate(-this.getAngle(), p1.x, p1.y);
+
+			drawLabel(g2, p0);
+		}
+
+		/**
+		 * Returns the draw bounds in device units.
+		 * 
+		 * @return the draw bounds
+		 */
+		@Override
+		public Rectangle getBounds(){
+			return null;
+		}
+
+	}// end of this class
+
+	public static class MY extends NodalLoadDraw{
+
+		public MY(IPoint3d vo, IView view, Object represents){
+			this.vo = vo;
+			this.setView(view);
+			//this.rotationMatrix = new IMatrix(3,3);
+			this.setRepresents(represents);
+		}
+
+		@Override
+		public Vector<Object> getShapes(){
+			return null;
+		}
+
+		/**
+		 * Draws in a given Graphics.
+		 * 
+		 * @see java.awt.Graphics
+		 */
+		@Override
+		public void draw(Graphics2D g2){
+			// compute the delta value
+			IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
+			Point auxView = this.getView().getDrawingArea().getViewPoint(aux.getX(), aux.getY());
+			Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
+			IPoint3d aux2 = new IPoint3d(this.getView().getDrawingArea().getWorldPoint(auxView2));
+			double delta = n * aux2.distance(aux);
+
+			ArrayList<IPoint3d> points = new ArrayList<IPoint3d>(6);
+			IPoint3d pw0 = new IPoint3d(vo.getX(), vo.getY() - delta*scale*l, vo.getZ());
+			points.add(pw0);
+			IPoint3d pw1 = new IPoint3d(vo.getX(), vo.getY(), vo.getZ());
+			points.add(pw1);
+			IPoint3d pw2 = new IPoint3d(vo.getX() + delta / o, vo.getY() - delta / h, vo.getZ());
+			points.add(pw2);
+			IPoint3d pw3 = new IPoint3d(vo.getX() - delta / o, vo.getY() - delta / h, vo.getZ());
+			points.add(pw3);
+			IPoint3d pw4 = new IPoint3d(vo.getX(), vo.getY() - delta / h, vo.getZ() + delta / o);
+			points.add(pw4);
+			IPoint3d pw5 = new IPoint3d(vo.getX(), vo.getY() - delta / h, vo.getZ() - delta / o);
+			points.add(pw5);
+			IPoint3d pw6 = new IPoint3d(vo.getX(), vo.getY() - delta / h, vo.getZ());
+			points.add(pw6);
+			IPoint3d pw7 = new IPoint3d(vo.getX() + delta / o, vo.getY() - 2 * delta / h, vo.getZ());
+			points.add(pw7);
+			IPoint3d pw8 = new IPoint3d(vo.getX() - delta / o, vo.getY() - 2 * delta / h, vo.getZ());
+			points.add(pw8);
+			IPoint3d pw9 = new IPoint3d(vo.getX(), vo.getY() - 2 * delta / h, vo.getZ() + delta / o);
+			points.add(pw9);
+			IPoint3d pw10 = new IPoint3d(vo.getX(), vo.getY() - 2 * delta / h, vo.getZ() - delta / o);
+			points.add(pw10);
+			IPoint3d pw11 = new IPoint3d(vo.getX(), vo.getY() - 2 * delta / h, vo.getZ());
+			points.add(pw11);
+
+			ArrayList<Point> pointsView = this.toLocal(points);
+
+			Point p0 = pointsView.get(0);
+			Point p1 = pointsView.get(1);
+			Point p2 = pointsView.get(2);
+			Point p3 = pointsView.get(3);
+			Point p4 = pointsView.get(4);
+			Point p5 = pointsView.get(5);
+			Point p6 = pointsView.get(6);
+			Point p7 = pointsView.get(7);
+			Point p8 = pointsView.get(8);
+			Point p9 = pointsView.get(9);
+			Point p10 = pointsView.get(10);
+			Point p11 = pointsView.get(11);
+
+			g2.rotate(this.getAngle(), p1.x, p1.y);
+
+			int[] x1 = {p1.x, p2.x, p4.x};
+			int[] y1 = {p1.y, p2.y, p4.y};
+			int[] x2 = {p1.x, p4.x, p3.x};
+			int[] y2 = {p1.y, p4.y, p3.y};
+			int[] x3 = {p1.x, p3.x, p5.x};
+			int[] y3 = {p1.y, p3.y, p5.y};
+			int[] x4 = {p1.x, p5.x, p2.x};
+			int[] y4 = {p1.y, p5.y, p2.y};
+			int[] x5 = {p6.x, p7.x, p9.x};
+			int[] y5 = {p6.y, p7.y, p9.y};
+			int[] x6 = {p6.x, p9.x, p8.x};
+			int[] y6 = {p6.y, p9.y, p8.y};
+			int[] x7 = {p6.x, p8.x, p10.x};
+			int[] y7 = {p6.y, p8.y, p10.y};
+			int[] x8 = {p6.x, p10.x, p7.x};
+			int[] y8 = {p6.y, p10.y, p7.y};
+			int[] xb1 = {p2.x, p4.x, p3.x, p5.x};
+			int[] yb1 = {p2.y, p4.y, p3.y, p5.y};
+			int[] xb2 = {p7.x, p9.x, p8.x, p10.x};
+			int[] yb2 = {p7.y, p9.y, p8.y, p10.y};
+
+			Shape s1 = new Polygon(x1, y1, 3);
+			Shape s2 = new Polygon(x2, y2, 3);
+			Shape s3 = new Polygon(x3, y3, 3);
+			Shape s4 = new Polygon(x4, y4, 3);
+			Shape s5 = new Polygon(x5, y5, 3);
+			Shape s6 = new Polygon(x6, y6, 3);
+			Shape s7 = new Polygon(x7, y7, 3);
+			Shape s8 = new Polygon(x8, y8, 3);
+			Shape sb1 = new Polygon(xb1, yb1, 4);
+			Shape sb2 = new Polygon(xb2, yb2, 4);
+
+			Color temp = g2.getColor();
+			Color green = new Color(loadColor.getRed() / 255f, loadColor.getGreen() / 255f, loadColor.getBlue() / 255f, 0.4f);
+			g2.setColor(green);
+			g2.fill(s1);
+			g2.fill(s2);
+			g2.fill(s3);
+			g2.fill(s4);
+			g2.fill(s5);
+			g2.fill(s6);
+			g2.fill(s7);
+			g2.fill(s8);
+			g2.fill(sb1);
+			g2.fill(sb2);
+
+			g2.setColor(loadColor);
+
+			Stroke stk = g2.getStroke();
+			g2.setStroke(new BasicStroke((float)2.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+
+			g2.drawLine(p0.x, p0.y, p11.x, p11.y);
+
+			g2.setStroke(stk);
+			g2.setStroke(new BasicStroke((float)1.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+
+			g2.drawLine(p1.x, p1.y, p2.x, p2.y);
+			g2.drawLine(p1.x, p1.y, p3.x, p3.y);
+			g2.drawLine(p1.x, p1.y, p4.x, p4.y);
+			g2.drawLine(p1.x, p1.y, p5.x, p5.y);
+			g2.drawLine(p4.x, p4.y, p2.x, p2.y);
+			g2.drawLine(p2.x, p2.y, p5.x, p5.y);
+			g2.drawLine(p5.x, p5.y, p3.x, p3.y);
+			g2.drawLine(p3.x, p3.y, p4.x, p4.y);
+			g2.drawLine(p6.x, p6.y, p7.x, p7.y);
+			g2.drawLine(p6.x, p6.y, p8.x, p8.y);
+			g2.drawLine(p6.x, p6.y, p9.x, p9.y);
+			g2.drawLine(p6.x, p6.y, p10.x, p10.y);
+			g2.drawLine(p9.x, p9.y, p7.x, p7.y);
+			g2.drawLine(p7.x, p7.y, p10.x, p10.y);
+			g2.drawLine(p10.x, p10.y, p8.x, p8.y);
+			g2.drawLine(p8.x, p8.y, p9.x, p9.y);
+
+			g2.setColor(temp);
+
+			g2.rotate(-this.getAngle(), p1.x, p1.y);
+
+			drawLabel(g2, p0);
+		}
+
+		/**
+		 * Returns the draw bounds in device units.
+		 * 
+		 * @return the draw bounds
+		 */
+		@Override
+		public Rectangle getBounds(){
+			return null;
+		}
+
+	}// end of this class
+
+	public static class MZ extends NodalLoadDraw{
+
+		public MZ(IPoint3d vo, IView view, Object represents){
+			this.vo = vo;
+			this.setView(view);
+			//  this.rotationMatrix = new IMatrix(3,3);
+			this.setRepresents(represents);
+		}
+
+		@Override
+		public Vector<Object> getShapes(){
+			return null;
+		}
+
+		/**
+		 * Draws in a given Graphics.
+		 * 
+		 * @see java.awt.Graphics
+		 */
+		@Override
+		public void draw(Graphics2D g2){
+			// compute the delta value
+			IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
+			Point auxView = this.getView().getDrawingArea().getViewPoint(aux.getX(), aux.getY());
+			Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
+			IPoint3d aux2 = new IPoint3d(this.getView().getDrawingArea().getWorldPoint(auxView2));
+			double delta = n * aux2.distance(aux);
+
+			ArrayList<IPoint3d> points = new ArrayList<IPoint3d>(6);
+			IPoint3d pw0 = new IPoint3d(vo.getX(), vo.getY(), vo.getZ() - delta*scale*l);
+			points.add(pw0);
+			IPoint3d pw1 = new IPoint3d(vo.getX(), vo.getY(), vo.getZ());
+			points.add(pw1);
+			IPoint3d pw2 = new IPoint3d(vo.getX() + delta / o, vo.getY(), vo.getZ() - delta / h);
+			points.add(pw2);
+			IPoint3d pw3 = new IPoint3d(vo.getX() - delta / o, vo.getY(), vo.getZ() - delta / h);
+			points.add(pw3);
+			IPoint3d pw4 = new IPoint3d(vo.getX(), vo.getY() + delta / o, vo.getZ() - delta / h);
+			points.add(pw4);
+			IPoint3d pw5 = new IPoint3d(vo.getX(), vo.getY() - delta / o, vo.getZ() - delta / h);
+			points.add(pw5);
+			IPoint3d pw6 = new IPoint3d(vo.getX(), vo.getY(), vo.getZ() - delta / h);
+			points.add(pw6);
+			IPoint3d pw7 = new IPoint3d(vo.getX() + delta / o, vo.getY(), vo.getZ() - 2 * delta / h);
+			points.add(pw7);
+			IPoint3d pw8 = new IPoint3d(vo.getX() - delta / o, vo.getY(), vo.getZ() - 2 * delta / h);
+			points.add(pw8);
+			IPoint3d pw9 = new IPoint3d(vo.getX(), vo.getY() + delta / o, vo.getZ() - 2 * delta / h);
+			points.add(pw9);
+			IPoint3d pw10 = new IPoint3d(vo.getX(), vo.getY() - delta / o, vo.getZ() - 2 * delta / h);
+			points.add(pw10);
+			IPoint3d pw11 = new IPoint3d(vo.getX(), vo.getY(), vo.getZ() - 2 * delta / h);
+			points.add(pw11);
+
+			ArrayList<Point> pointsView = this.toLocal(points);
+
+			Point p0 = pointsView.get(0);
+			Point p1 = pointsView.get(1);
+			Point p2 = pointsView.get(2);
+			Point p3 = pointsView.get(3);
+			Point p4 = pointsView.get(4);
+			Point p5 = pointsView.get(5);
+			Point p6 = pointsView.get(6);
+			Point p7 = pointsView.get(7);
+			Point p8 = pointsView.get(8);
+			Point p9 = pointsView.get(9);
+			Point p10 = pointsView.get(10);
+			Point p11 = pointsView.get(11);
+
+			g2.rotate(this.getAngle(), p1.x, p1.y);
+
+			int[] x1 = {p1.x, p2.x, p4.x};
+			int[] y1 = {p1.y, p2.y, p4.y};
+			int[] x2 = {p1.x, p4.x, p3.x};
+			int[] y2 = {p1.y, p4.y, p3.y};
+			int[] x3 = {p1.x, p3.x, p5.x};
+			int[] y3 = {p1.y, p3.y, p5.y};
+			int[] x4 = {p1.x, p5.x, p2.x};
+			int[] y4 = {p1.y, p5.y, p2.y};
+			int[] x5 = {p6.x, p7.x, p9.x};
+			int[] y5 = {p6.y, p7.y, p9.y};
+			int[] x6 = {p6.x, p9.x, p8.x};
+			int[] y6 = {p6.y, p9.y, p8.y};
+			int[] x7 = {p6.x, p8.x, p10.x};
+			int[] y7 = {p6.y, p8.y, p10.y};
+			int[] x8 = {p6.x, p10.x, p7.x};
+			int[] y8 = {p6.y, p10.y, p7.y};
+			int[] xb1 = {p2.x, p4.x, p3.x, p5.x};
+			int[] yb1 = {p2.y, p4.y, p3.y, p5.y};
+			int[] xb2 = {p7.x, p9.x, p8.x, p10.x};
+			int[] yb2 = {p7.y, p9.y, p8.y, p10.y};
+
+			Shape s1 = new Polygon(x1, y1, 3);
+			Shape s2 = new Polygon(x2, y2, 3);
+			Shape s3 = new Polygon(x3, y3, 3);
+			Shape s4 = new Polygon(x4, y4, 3);
+			Shape s5 = new Polygon(x5, y5, 3);
+			Shape s6 = new Polygon(x6, y6, 3);
+			Shape s7 = new Polygon(x7, y7, 3);
+			Shape s8 = new Polygon(x8, y8, 3);
+			Shape sb1 = new Polygon(xb1, yb1, 4);
+			Shape sb2 = new Polygon(xb2, yb2, 4);
+
+			Color temp = g2.getColor();
+			Color green = new Color(loadColor.getRed() / 255f, loadColor.getGreen() / 255f, loadColor.getBlue() / 255f, 0.4f);
+			g2.setColor(green);
+			g2.fill(s1);
+			g2.fill(s2);
+			g2.fill(s3);
+			g2.fill(s4);
+			g2.fill(s5);
+			g2.fill(s6);
+			g2.fill(s7);
+			g2.fill(s8);
+			g2.fill(sb1);
+			g2.fill(sb2);
+
+			g2.setColor(loadColor);
+
+			Stroke stk = g2.getStroke();
+			g2.setStroke(new BasicStroke((float)2.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+
+			g2.drawLine(p0.x, p0.y, p11.x, p11.y);
+
+			g2.setStroke(stk);
+			g2.setStroke(new BasicStroke((float)1.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+
+			g2.drawLine(p1.x, p1.y, p2.x, p2.y);
+			g2.drawLine(p1.x, p1.y, p3.x, p3.y);
+			g2.drawLine(p1.x, p1.y, p4.x, p4.y);
+			g2.drawLine(p1.x, p1.y, p5.x, p5.y);
+			g2.drawLine(p4.x, p4.y, p2.x, p2.y);
+			g2.drawLine(p2.x, p2.y, p5.x, p5.y);
+			g2.drawLine(p5.x, p5.y, p3.x, p3.y);
+			g2.drawLine(p3.x, p3.y, p4.x, p4.y);
+			g2.drawLine(p6.x, p6.y, p7.x, p7.y);
+			g2.drawLine(p6.x, p6.y, p8.x, p8.y);
+			g2.drawLine(p6.x, p6.y, p9.x, p9.y);
+			g2.drawLine(p6.x, p6.y, p10.x, p10.y);
+			g2.drawLine(p9.x, p9.y, p7.x, p7.y);
+			g2.drawLine(p7.x, p7.y, p10.x, p10.y);
+			g2.drawLine(p10.x, p10.y, p8.x, p8.y);
+			g2.drawLine(p8.x, p8.y, p9.x, p9.y);
+
+			g2.setColor(temp);
+
+			g2.rotate(-this.getAngle(), p1.x, p1.y);
+
+			drawLabel(g2, p0);
+		}
+
+		/**
+		 * Returns the draw bounds in device units.
+		 * 
+		 * @return the draw bounds
+		 */
+		@Override
+		public Rectangle getBounds(){
+			return null;
+		}
+
+	}// end of this class
+
+	public Color getLoadColor(){
+		return loadColor;
+	}
+
+	public void setLoadColor(Color loadColor){
+		this.loadColor = loadColor;
+	}
+
+	// drawing the label
+	protected void drawLabel(Graphics g2, Point p){
+		if(this.isLabelOn()){
+			int x = p.x;
+			int y = p.y;
+			int width = this.getSize().width / 2;
+			int height = this.getSize().height / 2;
+
+			g2.setColor(this.getLabelColor());
+			g2.setFont(new Font(this.getLabelFont(), this.getLabelStyle(), this.getLabelSize()));
+			FontMetrics metrics = g2.getFontMetrics();
+			int txtWidth = metrics.stringWidth(this.getLabel());
+			int txtHeight = metrics.getHeight();
+			switch(this.getLabelPlace()){
+			case 1: {
+				g2.drawString(this.getLabel(), x + txtWidth / 2, y - 3 * height);
+				break;
+			}
+			case 2: {
+				g2.drawString(this.getLabel(), x - txtWidth / 2, y + height + txtHeight);
+				break;
+			}
+			case 3: {
+				g2.drawString(this.getLabel(), x + width, y);
+				break;
+			}
+			case 4: {
+				g2.drawString(this.getLabel(), x - width - txtWidth, y);
+				break;
+			}
+			}
+		}
 	}
 
 	@Override
-	public Vector<Object> getShapes(){
-	    return null;
-	}
-
-	/**
-	 * Draws in a given Graphics.
-	 * 
-	 * @see java.awt.Graphics
-	 */
-	@Override
-	public void draw(Graphics2D g2){
-	    // compute the delta value
-	    IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
-	    Point auxView = this.getView().getDrawingArea().getViewPoint(aux.x, aux.y);
-	    Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
-	    IPoint3d aux2 = new IPoint3d(this.getView().getDrawingArea().getWorldPoint(auxView2));
-	    double delta = n * aux2.distance(aux);
-
-	    ArrayList<IPoint3d> points = new ArrayList<IPoint3d>(6);
-	    IPoint3d pw0 = new IPoint3d(vo.x - delta*scale*l, vo.y, vo.z);
-	    points.add(pw0);
-	    IPoint3d pw1 = new IPoint3d(vo.x, vo.y, vo.z);
-	    points.add(pw1);
-	    IPoint3d pw2 = new IPoint3d(vo.x - delta / h, vo.y + delta / o, vo.z);
-	    points.add(pw2);
-	    IPoint3d pw3 = new IPoint3d(vo.x - delta / h, vo.y - delta / o, vo.z);
-	    points.add(pw3);
-	    IPoint3d pw4 = new IPoint3d(vo.x - delta / h, vo.y, vo.z + delta / o);
-	    points.add(pw4);
-	    IPoint3d pw5 = new IPoint3d(vo.x - delta / h, vo.y, vo.z - delta / o);
-	    points.add(pw5);
-	    IPoint3d pw6 = new IPoint3d(vo.x - delta / h, vo.y, vo.z);
-	    points.add(pw6);
-
-	    ArrayList<Point> pointsView = this.toLocal(points);
-
-	    Point p0 = pointsView.get(0);
-	    Point p1 = pointsView.get(1);
-	    Point p2 = pointsView.get(2);
-	    Point p3 = pointsView.get(3);
-	    Point p4 = pointsView.get(4);
-	    Point p5 = pointsView.get(5);
-	    Point p6 = pointsView.get(6);
-
-	    g2.rotate(this.getAngle(), p1.x, p1.y);
-
-	    int[] x1 = {p1.x, p2.x, p4.x};
-	    int[] y1 = {p1.y, p2.y, p4.y};
-	    int[] x2 = {p1.x, p4.x, p3.x};
-	    int[] y2 = {p1.y, p4.y, p3.y};
-	    int[] x3 = {p1.x, p3.x, p5.x};
-	    int[] y3 = {p1.y, p3.y, p5.y};
-	    int[] x4 = {p1.x, p5.x, p2.x};
-	    int[] y4 = {p1.y, p5.y, p2.y};
-	    int[] x5 = {p2.x, p4.x, p3.x, p5.x};
-	    int[] y5 = {p2.y, p4.y, p3.y, p5.y};
-	    Shape s1 = new Polygon(x1, y1, 3);
-	    Shape s2 = new Polygon(x2, y2, 3);
-	    Shape s3 = new Polygon(x3, y3, 3);
-	    Shape s4 = new Polygon(x4, y4, 3);
-	    Shape s5 = new Polygon(x5, y5, 4);
-
-	    Color temp = g2.getColor();
-	    Color green = new Color(loadColor.getRed() / 255f, loadColor.getGreen() / 255f, loadColor.getBlue() / 255f, 0.4f);
-	    g2.setColor(green);
-	    g2.fill(s1);
-	    g2.fill(s2);
-	    g2.fill(s3);
-	    g2.fill(s4);
-	    g2.fill(s5);
-
-	    g2.setColor(loadColor);
-
-	    Stroke stk = g2.getStroke();
-
-	    g2.setStroke(new BasicStroke((float)2.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-	    g2.drawLine(p0.x, p0.y, p6.x, p6.y);
-
-	    g2.setStroke(stk);
-
-	    g2.setStroke(new BasicStroke((float)1.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-
-	    g2.drawLine(p1.x, p1.y, p2.x, p2.y);
-	    g2.drawLine(p1.x, p1.y, p3.x, p3.y);
-	    g2.drawLine(p1.x, p1.y, p4.x, p4.y);
-	    g2.drawLine(p1.x, p1.y, p5.x, p5.y);
-	    g2.drawLine(p4.x, p4.y, p2.x, p2.y);
-	    g2.drawLine(p2.x, p2.y, p5.x, p5.y);
-	    g2.drawLine(p5.x, p5.y, p3.x, p3.y);
-	    g2.drawLine(p3.x, p3.y, p4.x, p4.y);
-
-	    g2.setColor(temp);
-
-	    g2.rotate(-this.getAngle(), p1.x, p1.y);
-
-	    drawLabel(g2, p0);
-	}
-
-	/**
-	 * Returns the draw bounds in device units.
-	 * 
-	 * @return the draw bounds
-	 */
-	@Override
-	public Rectangle getBounds(){
-	    return null;
-	}
-
-    }// end of this class
-
-    public static class FY extends NodalLoadDraw{
-
-	public FY(IPoint3d vo, IView view, Object represents){
-	    this.vo = vo;
-	    this.setView(view);
-	    this.setRepresents(represents);
+	public double getScale() {
+		return scale;
 	}
 
 	@Override
-	public Vector<Object> getShapes(){
-	    return null;
+	public void setScale(double scale) {
+		this.scale = scale;
 	}
 
-	/**
-	 * Draws in a given Graphics.
-	 * 
-	 * @see java.awt.Graphics
-	 */
-	@Override
-	public void draw(Graphics2D g2){
-	    // compute the delta value
-	    IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
-	    Point auxView = this.getView().getDrawingArea().getViewPoint(aux.x, aux.y);
-	    Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
-	    IPoint3d aux2 = new IPoint3d(this.getView().getDrawingArea().getWorldPoint(auxView2));
-	    double delta = n * aux2.distance(aux);
-
-	    ArrayList<IPoint3d> points = new ArrayList<IPoint3d>(6);
-	    IPoint3d pw0 = new IPoint3d(vo.x, vo.y - delta*scale*l, vo.z);
-	    points.add(pw0);
-	    IPoint3d pw1 = new IPoint3d(vo.x, vo.y, vo.z);
-	    points.add(pw1);
-	    IPoint3d pw2 = new IPoint3d(vo.x + delta / o, vo.y - delta / h, vo.z);
-	    points.add(pw2);
-	    IPoint3d pw3 = new IPoint3d(vo.x - delta / o, vo.y - delta / h, vo.z);
-	    points.add(pw3);
-	    IPoint3d pw4 = new IPoint3d(vo.x, vo.y - delta / h, vo.z + delta / o);
-	    points.add(pw4);
-	    IPoint3d pw5 = new IPoint3d(vo.x, vo.y - delta / h, vo.z - delta / o);
-	    points.add(pw5);
-	    IPoint3d pw6 = new IPoint3d(vo.x, vo.y - delta / h, vo.z);
-	    points.add(pw6);
-
-	    ArrayList<Point> pointsView = this.toLocal(points);
-
-	    Point p0 = pointsView.get(0);
-	    Point p1 = pointsView.get(1);
-	    Point p2 = pointsView.get(2);
-	    Point p3 = pointsView.get(3);
-	    Point p4 = pointsView.get(4);
-	    Point p5 = pointsView.get(5);
-	    Point p6 = pointsView.get(6);
-
-	    g2.rotate(this.getAngle(), p1.x, p1.y);
-
-	    int[] x1 = {p1.x, p2.x, p4.x};
-	    int[] y1 = {p1.y, p2.y, p4.y};
-	    int[] x2 = {p1.x, p4.x, p3.x};
-	    int[] y2 = {p1.y, p4.y, p3.y};
-	    int[] x3 = {p1.x, p3.x, p5.x};
-	    int[] y3 = {p1.y, p3.y, p5.y};
-	    int[] x4 = {p1.x, p5.x, p2.x};
-	    int[] y4 = {p1.y, p5.y, p2.y};
-	    int[] x5 = {p2.x, p4.x, p3.x, p5.x};
-	    int[] y5 = {p2.y, p4.y, p3.y, p5.y};
-	    Shape s1 = new Polygon(x1, y1, 3);
-	    Shape s2 = new Polygon(x2, y2, 3);
-	    Shape s3 = new Polygon(x3, y3, 3);
-	    Shape s4 = new Polygon(x4, y4, 3);
-	    Shape s5 = new Polygon(x5, y5, 4);
-
-	    Color temp = g2.getColor();
-	    Color green = new Color(loadColor.getRed() / 255f, loadColor.getGreen() / 255f, loadColor.getBlue() / 255f, 0.4f);
-	    g2.setColor(green);
-	    g2.fill(s1);
-	    g2.fill(s2);
-	    g2.fill(s3);
-	    g2.fill(s4);
-	    g2.fill(s5);
-
-	    g2.setColor(loadColor);
-
-	    Stroke stk = g2.getStroke();
-
-	    g2.setStroke(new BasicStroke((float)2.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-	    g2.drawLine(p0.x, p0.y, p6.x, p6.y);
-
-	    g2.setStroke(stk);
-
-	    g2.setStroke(new BasicStroke((float)1.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-
-	    g2.drawLine(p1.x, p1.y, p2.x, p2.y);
-	    g2.drawLine(p1.x, p1.y, p3.x, p3.y);
-	    g2.drawLine(p1.x, p1.y, p4.x, p4.y);
-	    g2.drawLine(p1.x, p1.y, p5.x, p5.y);
-	    g2.drawLine(p4.x, p4.y, p2.x, p2.y);
-	    g2.drawLine(p2.x, p2.y, p5.x, p5.y);
-	    g2.drawLine(p5.x, p5.y, p3.x, p3.y);
-	    g2.drawLine(p3.x, p3.y, p4.x, p4.y);
-
-	    g2.setColor(temp);
-
-	    g2.rotate(-this.getAngle(), p1.x, p1.y);
-
-	    drawLabel(g2, p0);
+	protected IPoint3d translate(IPoint3d p) {
+		IPoint3d pt = new IPoint3d(p.getX() - this.vo.getX(), p.getY() - this.vo.getY(), p.getZ() - this.vo.getZ());
+		return pt;
 	}
 
-	/**
-	 * Returns the draw bounds in device units.
-	 * 
-	 * @return the draw bounds
-	 */
-	@Override
-	public Rectangle getBounds(){
-	    return null;
+	protected IPoint3d translateBack(IPoint3d p) {
+		IPoint3d pt = new IPoint3d(p.getX() + this.vo.getX(), p.getY() + this.vo.getY(), p.getZ() + this.vo.getZ());
+		return pt;
 	}
 
-    }// end of this class
+	protected IPoint3d rotate(IPoint3d p3d){
+		GeometricTransformation trans = new GeometricTransformation();
+		trans.addTransformation(new RotationInX(angles[0]*180/Math.PI));
+		trans.addTransformation(new RotationInY(angles[1]*180/Math.PI));
+		trans.addTransformation(new RotationInZ(angles[2]*180/Math.PI));
 
-    public static class FZ extends NodalLoadDraw{
+		IMatrix m = trans.getMatrix();
+		IMatrix pt = new IMatrix(1, 4);
+		pt.setElement(0, 0, p3d.getX());
+		pt.setElement(0, 1, p3d.getY());
+		pt.setElement(0, 2, p3d.getZ());
+		pt.setElement(0, 3, 1);
+		pt.mul(m);
+		double x = pt.getElement(0,0);
+		double y = pt.getElement(0,1);
+		double z = pt.getElement(0,2);
+		IPoint3d p = new IPoint3d(x,y,z);
 
-	public FZ(IPoint3d vo, IView view, Object represents){
-	    this.vo = vo;
-	    this.setView(view);
-	    this.setRepresents(represents);
+		return p;
 	}
 
-	@Override
-	public Vector<Object> getShapes(){
-	    return null;
+	protected ArrayList<Point> toLocal(ArrayList<IPoint3d> points){
+		ArrayList<Point> pointsView = new ArrayList<Point>();
+		for(int i=0;i<points.size();i++){
+			IPoint3d p = points.get(i);
+			p = translate(p);
+			p = rotate(p);
+			p = translateBack(p);
+			pointsView.add(this.transform(p));
+		}
+		return pointsView;
 	}
 
-	/**
-	 * Draws in a given Graphics.
-	 * 
-	 * @see java.awt.Graphics
-	 */
-	@Override
-	public void draw(Graphics2D g2){
-	    // compute the delta value
-	    IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
-	    Point auxView = this.getView().getDrawingArea().getViewPoint(aux.x, aux.y);
-	    Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
-	    IPoint3d aux2 = new IPoint3d(this.getView().getDrawingArea().getWorldPoint(auxView2));
-	    double delta = n * aux2.distance(aux);
-
-	    ArrayList<IPoint3d> points = new ArrayList<IPoint3d>(6);
-	    IPoint3d pw0 = new IPoint3d(vo.x, vo.y, vo.z - delta*scale*l);
-	    points.add(pw0);
-	    IPoint3d pw1 = new IPoint3d(vo.x, vo.y, vo.z);
-	    points.add(pw1);
-	    IPoint3d pw2 = new IPoint3d(vo.x + delta / o, vo.y, vo.z - delta / h);
-	    points.add(pw2);
-	    IPoint3d pw3 = new IPoint3d(vo.x - delta / o, vo.y, vo.z - delta / h);
-	    points.add(pw3);
-	    IPoint3d pw4 = new IPoint3d(vo.x, vo.y + delta / o, vo.z - delta / h);
-	    points.add(pw4);
-	    IPoint3d pw5 = new IPoint3d(vo.x, vo.y - delta / o, vo.z - delta / h);
-	    points.add(pw5);
-	    IPoint3d pw6 = new IPoint3d(vo.x, vo.y, vo.z - delta / h);
-	    points.add(pw6);
-
-	    ArrayList<Point> pointsView = this.toLocal(points);
-
-	    Point p0 = pointsView.get(0);
-	    Point p1 = pointsView.get(1);
-	    Point p2 = pointsView.get(2);
-	    Point p3 = pointsView.get(3);
-	    Point p4 = pointsView.get(4);
-	    Point p5 = pointsView.get(5);
-	    Point p6 = pointsView.get(6);
-
-	    g2.rotate(this.getAngle(), p1.x, p1.y);
-
-	    int[] x1 = {p1.x, p2.x, p4.x};
-	    int[] y1 = {p1.y, p2.y, p4.y};
-	    int[] x2 = {p1.x, p4.x, p3.x};
-	    int[] y2 = {p1.y, p4.y, p3.y};
-	    int[] x3 = {p1.x, p3.x, p5.x};
-	    int[] y3 = {p1.y, p3.y, p5.y};
-	    int[] x4 = {p1.x, p5.x, p2.x};
-	    int[] y4 = {p1.y, p5.y, p2.y};
-	    int[] x5 = {p2.x, p4.x, p3.x, p5.x};
-	    int[] y5 = {p2.y, p4.y, p3.y, p5.y};
-	    Shape s1 = new Polygon(x1, y1, 3);
-	    Shape s2 = new Polygon(x2, y2, 3);
-	    Shape s3 = new Polygon(x3, y3, 3);
-	    Shape s4 = new Polygon(x4, y4, 3);
-	    Shape s5 = new Polygon(x5, y5, 4);
-
-	    Color temp = g2.getColor();
-	    Color green = new Color(loadColor.getRed() / 255f, loadColor.getGreen() / 255f, loadColor.getBlue() / 255f, 0.4f);
-	    g2.setColor(green);
-	    g2.fill(s1);
-	    g2.fill(s2);
-	    g2.fill(s3);
-	    g2.fill(s4);
-	    g2.fill(s5);
-
-	    g2.setColor(loadColor);
-
-	    Stroke stk = g2.getStroke();
-
-	    g2.setStroke(new BasicStroke((float)2.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-	    g2.drawLine(p0.x, p0.y, p6.x, p6.y);
-
-	    g2.setStroke(stk);
-
-	    g2.setStroke(new BasicStroke((float)1.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-
-	    g2.drawLine(p1.x, p1.y, p2.x, p2.y);
-	    g2.drawLine(p1.x, p1.y, p3.x, p3.y);
-	    g2.drawLine(p1.x, p1.y, p4.x, p4.y);
-	    g2.drawLine(p1.x, p1.y, p5.x, p5.y);
-	    g2.drawLine(p4.x, p4.y, p2.x, p2.y);
-	    g2.drawLine(p2.x, p2.y, p5.x, p5.y);
-	    g2.drawLine(p5.x, p5.y, p3.x, p3.y);
-	    g2.drawLine(p3.x, p3.y, p4.x, p4.y);
-
-	    g2.setColor(temp);
-
-	    g2.rotate(-this.getAngle(), p1.x, p1.y);
-
-	    drawLabel(g2, p0);
+	public double[] getAngles() {
+		return angles;
 	}
 
-	/**
-	 * Returns the draw bounds in device units.
-	 * 
-	 * @return the draw bounds
-	 */
-	@Override
-	public Rectangle getBounds(){
-	    return null;
+	public void setAngles(double[] angles) {
+		this.angles = angles;
 	}
-
-    }// end of this class
-
-    public static class MX extends NodalLoadDraw{
-
-	public MX(IPoint3d vo, IView view, Object represents){
-	    this.vo = vo;
-	    this.setView(view);
-	    //this.rotationMatrix = new IMatrix(3,3);
-	    this.setRepresents(represents);
-	}
-
-	@Override
-	public Vector<Object> getShapes(){
-	    return null;
-	}
-
-	/**
-	 * Draws in a given Graphics.
-	 * 
-	 * @see java.awt.Graphics
-	 */
-	@Override
-	public void draw(Graphics2D g2){
-	    // compute the delta value
-	    IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
-	    Point auxView = this.getView().getDrawingArea().getViewPoint(aux.x, aux.y);
-	    Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
-	    IPoint3d aux2 = new IPoint3d(this.getView().getDrawingArea().getWorldPoint(auxView2));
-	    double delta = n * aux2.distance(aux);
-
-	    ArrayList<IPoint3d> points = new ArrayList<IPoint3d>(6);
-	    IPoint3d pw0 = new IPoint3d(vo.x - delta*scale*l, vo.y, vo.z);
-	    points.add(pw0);
-	    IPoint3d pw1 = new IPoint3d(vo.x, vo.y, vo.z);
-	    points.add(pw1);
-	    IPoint3d pw2 = new IPoint3d(vo.x - delta / h, vo.y + delta / o, vo.z);
-	    points.add(pw2);
-	    IPoint3d pw3 = new IPoint3d(vo.x - delta / h, vo.y - delta / o, vo.z);
-	    points.add(pw3);
-	    IPoint3d pw4 = new IPoint3d(vo.x - delta / h, vo.y, vo.z + delta / o);
-	    points.add(pw4);
-	    IPoint3d pw5 = new IPoint3d(vo.x - delta / h, vo.y, vo.z - delta / o);
-	    points.add(pw5);
-	    IPoint3d pw6 = new IPoint3d(vo.x - delta / h, vo.y, vo.z);
-	    points.add(pw6);
-	    IPoint3d pw7 = new IPoint3d(vo.x - 2 * delta / h, vo.y + delta / o, vo.z);
-	    points.add(pw7);
-	    IPoint3d pw8 = new IPoint3d(vo.x - 2 * delta / h, vo.y - delta / o, vo.z);
-	    points.add(pw8);
-	    IPoint3d pw9 = new IPoint3d(vo.x - 2 * delta / h, vo.y, vo.z + delta / o);
-	    points.add(pw9);
-	    IPoint3d pw10 = new IPoint3d(vo.x - 2 * delta / h, vo.y, vo.z - delta / o);
-	    points.add(pw10);
-	    IPoint3d pw11 = new IPoint3d(vo.x - 2 * delta / h, vo.y, vo.z);
-	    points.add(pw11);
-
-	    ArrayList<Point> pointsView = this.toLocal(points);
-
-	    Point p0 = pointsView.get(0);
-	    Point p1 = pointsView.get(1);
-	    Point p2 = pointsView.get(2);
-	    Point p3 = pointsView.get(3);
-	    Point p4 = pointsView.get(4);
-	    Point p5 = pointsView.get(5);
-	    Point p6 = pointsView.get(6);
-	    Point p7 = pointsView.get(7);
-	    Point p8 = pointsView.get(8);
-	    Point p9 = pointsView.get(9);
-	    Point p10 = pointsView.get(10);
-	    Point p11 = pointsView.get(11);
-
-	    g2.rotate(this.getAngle(), p1.x, p1.y);
-
-	    int[] x1 = {p1.x, p2.x, p4.x};
-	    int[] y1 = {p1.y, p2.y, p4.y};
-	    int[] x2 = {p1.x, p4.x, p3.x};
-	    int[] y2 = {p1.y, p4.y, p3.y};
-	    int[] x3 = {p1.x, p3.x, p5.x};
-	    int[] y3 = {p1.y, p3.y, p5.y};
-	    int[] x4 = {p1.x, p5.x, p2.x};
-	    int[] y4 = {p1.y, p5.y, p2.y};
-	    int[] x5 = {p6.x, p7.x, p9.x};
-	    int[] y5 = {p6.y, p7.y, p9.y};
-	    int[] x6 = {p6.x, p9.x, p8.x};
-	    int[] y6 = {p6.y, p9.y, p8.y};
-	    int[] x7 = {p6.x, p8.x, p10.x};
-	    int[] y7 = {p6.y, p8.y, p10.y};
-	    int[] x8 = {p6.x, p10.x, p7.x};
-	    int[] y8 = {p6.y, p10.y, p7.y};
-	    int[] xb1 = {p2.x, p4.x, p3.x, p5.x};
-	    int[] yb1 = {p2.y, p4.y, p3.y, p5.y};
-	    int[] xb2 = {p7.x, p9.x, p8.x, p10.x};
-	    int[] yb2 = {p7.y, p9.y, p8.y, p10.y};
-
-	    Shape s1 = new Polygon(x1, y1, 3);
-	    Shape s2 = new Polygon(x2, y2, 3);
-	    Shape s3 = new Polygon(x3, y3, 3);
-	    Shape s4 = new Polygon(x4, y4, 3);
-	    Shape s5 = new Polygon(x5, y5, 3);
-	    Shape s6 = new Polygon(x6, y6, 3);
-	    Shape s7 = new Polygon(x7, y7, 3);
-	    Shape s8 = new Polygon(x8, y8, 3);
-	    Shape sb1 = new Polygon(xb1, yb1, 4);
-	    Shape sb2 = new Polygon(xb2, yb2, 4);
-
-	    Color temp = g2.getColor();
-	    Color green = new Color(loadColor.getRed() / 255f, loadColor.getGreen() / 255f, loadColor.getBlue() / 255f, 0.4f);
-	    g2.setColor(green);
-	    g2.fill(s1);
-	    g2.fill(s2);
-	    g2.fill(s3);
-	    g2.fill(s4);
-	    g2.fill(s5);
-	    g2.fill(s6);
-	    g2.fill(s7);
-	    g2.fill(s8);
-	    g2.fill(sb1);
-	    g2.fill(sb2);
-
-	    g2.setColor(loadColor);
-
-	    Stroke stk = g2.getStroke();
-
-	    g2.setStroke(new BasicStroke((float)2.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-
-	    g2.drawLine(p0.x, p0.y, p11.x, p11.y);
-
-	    g2.setStroke(stk);
-	    g2.setStroke(new BasicStroke((float)1.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-
-	    g2.drawLine(p1.x, p1.y, p2.x, p2.y);
-	    g2.drawLine(p1.x, p1.y, p3.x, p3.y);
-	    g2.drawLine(p1.x, p1.y, p4.x, p4.y);
-	    g2.drawLine(p1.x, p1.y, p5.x, p5.y);
-	    g2.drawLine(p4.x, p4.y, p2.x, p2.y);
-	    g2.drawLine(p2.x, p2.y, p5.x, p5.y);
-	    g2.drawLine(p5.x, p5.y, p3.x, p3.y);
-	    g2.drawLine(p3.x, p3.y, p4.x, p4.y);
-	    g2.drawLine(p6.x, p6.y, p7.x, p7.y);
-	    g2.drawLine(p6.x, p6.y, p8.x, p8.y);
-	    g2.drawLine(p6.x, p6.y, p9.x, p9.y);
-	    g2.drawLine(p6.x, p6.y, p10.x, p10.y);
-	    g2.drawLine(p9.x, p9.y, p7.x, p7.y);
-	    g2.drawLine(p7.x, p7.y, p10.x, p10.y);
-	    g2.drawLine(p10.x, p10.y, p8.x, p8.y);
-	    g2.drawLine(p8.x, p8.y, p9.x, p9.y);
-
-	    g2.setColor(temp);
-
-	    g2.rotate(-this.getAngle(), p1.x, p1.y);
-
-	    drawLabel(g2, p0);
-	}
-
-	/**
-	 * Returns the draw bounds in device units.
-	 * 
-	 * @return the draw bounds
-	 */
-	@Override
-	public Rectangle getBounds(){
-	    return null;
-	}
-
-    }// end of this class
-
-    public static class MY extends NodalLoadDraw{
-
-	public MY(IPoint3d vo, IView view, Object represents){
-	    this.vo = vo;
-	    this.setView(view);
-	    //this.rotationMatrix = new IMatrix(3,3);
-	    this.setRepresents(represents);
-	}
-
-	@Override
-	public Vector<Object> getShapes(){
-	    return null;
-	}
-
-	/**
-	 * Draws in a given Graphics.
-	 * 
-	 * @see java.awt.Graphics
-	 */
-	@Override
-	public void draw(Graphics2D g2){
-	    // compute the delta value
-	    IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
-	    Point auxView = this.getView().getDrawingArea().getViewPoint(aux.x, aux.y);
-	    Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
-	    IPoint3d aux2 = new IPoint3d(this.getView().getDrawingArea().getWorldPoint(auxView2));
-	    double delta = n * aux2.distance(aux);
-
-	    ArrayList<IPoint3d> points = new ArrayList<IPoint3d>(6);
-	    IPoint3d pw0 = new IPoint3d(vo.x, vo.y - delta*scale*l, vo.z);
-	    points.add(pw0);
-	    IPoint3d pw1 = new IPoint3d(vo.x, vo.y, vo.z);
-	    points.add(pw1);
-	    IPoint3d pw2 = new IPoint3d(vo.x + delta / o, vo.y - delta / h, vo.z);
-	    points.add(pw2);
-	    IPoint3d pw3 = new IPoint3d(vo.x - delta / o, vo.y - delta / h, vo.z);
-	    points.add(pw3);
-	    IPoint3d pw4 = new IPoint3d(vo.x, vo.y - delta / h, vo.z + delta / o);
-	    points.add(pw4);
-	    IPoint3d pw5 = new IPoint3d(vo.x, vo.y - delta / h, vo.z - delta / o);
-	    points.add(pw5);
-	    IPoint3d pw6 = new IPoint3d(vo.x, vo.y - delta / h, vo.z);
-	    points.add(pw6);
-	    IPoint3d pw7 = new IPoint3d(vo.x + delta / o, vo.y - 2 * delta / h, vo.z);
-	    points.add(pw7);
-	    IPoint3d pw8 = new IPoint3d(vo.x - delta / o, vo.y - 2 * delta / h, vo.z);
-	    points.add(pw8);
-	    IPoint3d pw9 = new IPoint3d(vo.x, vo.y - 2 * delta / h, vo.z + delta / o);
-	    points.add(pw9);
-	    IPoint3d pw10 = new IPoint3d(vo.x, vo.y - 2 * delta / h, vo.z - delta / o);
-	    points.add(pw10);
-	    IPoint3d pw11 = new IPoint3d(vo.x, vo.y - 2 * delta / h, vo.z);
-	    points.add(pw11);
-
-	    ArrayList<Point> pointsView = this.toLocal(points);
-
-	    Point p0 = pointsView.get(0);
-	    Point p1 = pointsView.get(1);
-	    Point p2 = pointsView.get(2);
-	    Point p3 = pointsView.get(3);
-	    Point p4 = pointsView.get(4);
-	    Point p5 = pointsView.get(5);
-	    Point p6 = pointsView.get(6);
-	    Point p7 = pointsView.get(7);
-	    Point p8 = pointsView.get(8);
-	    Point p9 = pointsView.get(9);
-	    Point p10 = pointsView.get(10);
-	    Point p11 = pointsView.get(11);
-
-	    g2.rotate(this.getAngle(), p1.x, p1.y);
-
-	    int[] x1 = {p1.x, p2.x, p4.x};
-	    int[] y1 = {p1.y, p2.y, p4.y};
-	    int[] x2 = {p1.x, p4.x, p3.x};
-	    int[] y2 = {p1.y, p4.y, p3.y};
-	    int[] x3 = {p1.x, p3.x, p5.x};
-	    int[] y3 = {p1.y, p3.y, p5.y};
-	    int[] x4 = {p1.x, p5.x, p2.x};
-	    int[] y4 = {p1.y, p5.y, p2.y};
-	    int[] x5 = {p6.x, p7.x, p9.x};
-	    int[] y5 = {p6.y, p7.y, p9.y};
-	    int[] x6 = {p6.x, p9.x, p8.x};
-	    int[] y6 = {p6.y, p9.y, p8.y};
-	    int[] x7 = {p6.x, p8.x, p10.x};
-	    int[] y7 = {p6.y, p8.y, p10.y};
-	    int[] x8 = {p6.x, p10.x, p7.x};
-	    int[] y8 = {p6.y, p10.y, p7.y};
-	    int[] xb1 = {p2.x, p4.x, p3.x, p5.x};
-	    int[] yb1 = {p2.y, p4.y, p3.y, p5.y};
-	    int[] xb2 = {p7.x, p9.x, p8.x, p10.x};
-	    int[] yb2 = {p7.y, p9.y, p8.y, p10.y};
-
-	    Shape s1 = new Polygon(x1, y1, 3);
-	    Shape s2 = new Polygon(x2, y2, 3);
-	    Shape s3 = new Polygon(x3, y3, 3);
-	    Shape s4 = new Polygon(x4, y4, 3);
-	    Shape s5 = new Polygon(x5, y5, 3);
-	    Shape s6 = new Polygon(x6, y6, 3);
-	    Shape s7 = new Polygon(x7, y7, 3);
-	    Shape s8 = new Polygon(x8, y8, 3);
-	    Shape sb1 = new Polygon(xb1, yb1, 4);
-	    Shape sb2 = new Polygon(xb2, yb2, 4);
-
-	    Color temp = g2.getColor();
-	    Color green = new Color(loadColor.getRed() / 255f, loadColor.getGreen() / 255f, loadColor.getBlue() / 255f, 0.4f);
-	    g2.setColor(green);
-	    g2.fill(s1);
-	    g2.fill(s2);
-	    g2.fill(s3);
-	    g2.fill(s4);
-	    g2.fill(s5);
-	    g2.fill(s6);
-	    g2.fill(s7);
-	    g2.fill(s8);
-	    g2.fill(sb1);
-	    g2.fill(sb2);
-
-	    g2.setColor(loadColor);
-
-	    Stroke stk = g2.getStroke();
-	    g2.setStroke(new BasicStroke((float)2.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-
-	    g2.drawLine(p0.x, p0.y, p11.x, p11.y);
-
-	    g2.setStroke(stk);
-	    g2.setStroke(new BasicStroke((float)1.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-
-	    g2.drawLine(p1.x, p1.y, p2.x, p2.y);
-	    g2.drawLine(p1.x, p1.y, p3.x, p3.y);
-	    g2.drawLine(p1.x, p1.y, p4.x, p4.y);
-	    g2.drawLine(p1.x, p1.y, p5.x, p5.y);
-	    g2.drawLine(p4.x, p4.y, p2.x, p2.y);
-	    g2.drawLine(p2.x, p2.y, p5.x, p5.y);
-	    g2.drawLine(p5.x, p5.y, p3.x, p3.y);
-	    g2.drawLine(p3.x, p3.y, p4.x, p4.y);
-	    g2.drawLine(p6.x, p6.y, p7.x, p7.y);
-	    g2.drawLine(p6.x, p6.y, p8.x, p8.y);
-	    g2.drawLine(p6.x, p6.y, p9.x, p9.y);
-	    g2.drawLine(p6.x, p6.y, p10.x, p10.y);
-	    g2.drawLine(p9.x, p9.y, p7.x, p7.y);
-	    g2.drawLine(p7.x, p7.y, p10.x, p10.y);
-	    g2.drawLine(p10.x, p10.y, p8.x, p8.y);
-	    g2.drawLine(p8.x, p8.y, p9.x, p9.y);
-
-	    g2.setColor(temp);
-
-	    g2.rotate(-this.getAngle(), p1.x, p1.y);
-
-	    drawLabel(g2, p0);
-	}
-
-	/**
-	 * Returns the draw bounds in device units.
-	 * 
-	 * @return the draw bounds
-	 */
-	@Override
-	public Rectangle getBounds(){
-	    return null;
-	}
-
-    }// end of this class
-
-    public static class MZ extends NodalLoadDraw{
-
-	public MZ(IPoint3d vo, IView view, Object represents){
-	    this.vo = vo;
-	    this.setView(view);
-	    //  this.rotationMatrix = new IMatrix(3,3);
-	    this.setRepresents(represents);
-	}
-
-	@Override
-	public Vector<Object> getShapes(){
-	    return null;
-	}
-
-	/**
-	 * Draws in a given Graphics.
-	 * 
-	 * @see java.awt.Graphics
-	 */
-	@Override
-	public void draw(Graphics2D g2){
-	    // compute the delta value
-	    IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
-	    Point auxView = this.getView().getDrawingArea().getViewPoint(aux.x, aux.y);
-	    Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
-	    IPoint3d aux2 = new IPoint3d(this.getView().getDrawingArea().getWorldPoint(auxView2));
-	    double delta = n * aux2.distance(aux);
-
-	    ArrayList<IPoint3d> points = new ArrayList<IPoint3d>(6);
-	    IPoint3d pw0 = new IPoint3d(vo.x, vo.y, vo.z - delta*scale*l);
-	    points.add(pw0);
-	    IPoint3d pw1 = new IPoint3d(vo.x, vo.y, vo.z);
-	    points.add(pw1);
-	    IPoint3d pw2 = new IPoint3d(vo.x + delta / o, vo.y, vo.z - delta / h);
-	    points.add(pw2);
-	    IPoint3d pw3 = new IPoint3d(vo.x - delta / o, vo.y, vo.z - delta / h);
-	    points.add(pw3);
-	    IPoint3d pw4 = new IPoint3d(vo.x, vo.y + delta / o, vo.z - delta / h);
-	    points.add(pw4);
-	    IPoint3d pw5 = new IPoint3d(vo.x, vo.y - delta / o, vo.z - delta / h);
-	    points.add(pw5);
-	    IPoint3d pw6 = new IPoint3d(vo.x, vo.y, vo.z - delta / h);
-	    points.add(pw6);
-	    IPoint3d pw7 = new IPoint3d(vo.x + delta / o, vo.y, vo.z - 2 * delta / h);
-	    points.add(pw7);
-	    IPoint3d pw8 = new IPoint3d(vo.x - delta / o, vo.y, vo.z - 2 * delta / h);
-	    points.add(pw8);
-	    IPoint3d pw9 = new IPoint3d(vo.x, vo.y + delta / o, vo.z - 2 * delta / h);
-	    points.add(pw9);
-	    IPoint3d pw10 = new IPoint3d(vo.x, vo.y - delta / o, vo.z - 2 * delta / h);
-	    points.add(pw10);
-	    IPoint3d pw11 = new IPoint3d(vo.x, vo.y, vo.z - 2 * delta / h);
-	    points.add(pw11);
-
-	    ArrayList<Point> pointsView = this.toLocal(points);
-
-	    Point p0 = pointsView.get(0);
-	    Point p1 = pointsView.get(1);
-	    Point p2 = pointsView.get(2);
-	    Point p3 = pointsView.get(3);
-	    Point p4 = pointsView.get(4);
-	    Point p5 = pointsView.get(5);
-	    Point p6 = pointsView.get(6);
-	    Point p7 = pointsView.get(7);
-	    Point p8 = pointsView.get(8);
-	    Point p9 = pointsView.get(9);
-	    Point p10 = pointsView.get(10);
-	    Point p11 = pointsView.get(11);
-
-	    g2.rotate(this.getAngle(), p1.x, p1.y);
-
-	    int[] x1 = {p1.x, p2.x, p4.x};
-	    int[] y1 = {p1.y, p2.y, p4.y};
-	    int[] x2 = {p1.x, p4.x, p3.x};
-	    int[] y2 = {p1.y, p4.y, p3.y};
-	    int[] x3 = {p1.x, p3.x, p5.x};
-	    int[] y3 = {p1.y, p3.y, p5.y};
-	    int[] x4 = {p1.x, p5.x, p2.x};
-	    int[] y4 = {p1.y, p5.y, p2.y};
-	    int[] x5 = {p6.x, p7.x, p9.x};
-	    int[] y5 = {p6.y, p7.y, p9.y};
-	    int[] x6 = {p6.x, p9.x, p8.x};
-	    int[] y6 = {p6.y, p9.y, p8.y};
-	    int[] x7 = {p6.x, p8.x, p10.x};
-	    int[] y7 = {p6.y, p8.y, p10.y};
-	    int[] x8 = {p6.x, p10.x, p7.x};
-	    int[] y8 = {p6.y, p10.y, p7.y};
-	    int[] xb1 = {p2.x, p4.x, p3.x, p5.x};
-	    int[] yb1 = {p2.y, p4.y, p3.y, p5.y};
-	    int[] xb2 = {p7.x, p9.x, p8.x, p10.x};
-	    int[] yb2 = {p7.y, p9.y, p8.y, p10.y};
-
-	    Shape s1 = new Polygon(x1, y1, 3);
-	    Shape s2 = new Polygon(x2, y2, 3);
-	    Shape s3 = new Polygon(x3, y3, 3);
-	    Shape s4 = new Polygon(x4, y4, 3);
-	    Shape s5 = new Polygon(x5, y5, 3);
-	    Shape s6 = new Polygon(x6, y6, 3);
-	    Shape s7 = new Polygon(x7, y7, 3);
-	    Shape s8 = new Polygon(x8, y8, 3);
-	    Shape sb1 = new Polygon(xb1, yb1, 4);
-	    Shape sb2 = new Polygon(xb2, yb2, 4);
-
-	    Color temp = g2.getColor();
-	    Color green = new Color(loadColor.getRed() / 255f, loadColor.getGreen() / 255f, loadColor.getBlue() / 255f, 0.4f);
-	    g2.setColor(green);
-	    g2.fill(s1);
-	    g2.fill(s2);
-	    g2.fill(s3);
-	    g2.fill(s4);
-	    g2.fill(s5);
-	    g2.fill(s6);
-	    g2.fill(s7);
-	    g2.fill(s8);
-	    g2.fill(sb1);
-	    g2.fill(sb2);
-
-	    g2.setColor(loadColor);
-
-	    Stroke stk = g2.getStroke();
-	    g2.setStroke(new BasicStroke((float)2.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-
-	    g2.drawLine(p0.x, p0.y, p11.x, p11.y);
-
-	    g2.setStroke(stk);
-	    g2.setStroke(new BasicStroke((float)1.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-
-	    g2.drawLine(p1.x, p1.y, p2.x, p2.y);
-	    g2.drawLine(p1.x, p1.y, p3.x, p3.y);
-	    g2.drawLine(p1.x, p1.y, p4.x, p4.y);
-	    g2.drawLine(p1.x, p1.y, p5.x, p5.y);
-	    g2.drawLine(p4.x, p4.y, p2.x, p2.y);
-	    g2.drawLine(p2.x, p2.y, p5.x, p5.y);
-	    g2.drawLine(p5.x, p5.y, p3.x, p3.y);
-	    g2.drawLine(p3.x, p3.y, p4.x, p4.y);
-	    g2.drawLine(p6.x, p6.y, p7.x, p7.y);
-	    g2.drawLine(p6.x, p6.y, p8.x, p8.y);
-	    g2.drawLine(p6.x, p6.y, p9.x, p9.y);
-	    g2.drawLine(p6.x, p6.y, p10.x, p10.y);
-	    g2.drawLine(p9.x, p9.y, p7.x, p7.y);
-	    g2.drawLine(p7.x, p7.y, p10.x, p10.y);
-	    g2.drawLine(p10.x, p10.y, p8.x, p8.y);
-	    g2.drawLine(p8.x, p8.y, p9.x, p9.y);
-
-	    g2.setColor(temp);
-
-	    g2.rotate(-this.getAngle(), p1.x, p1.y);
-
-	    drawLabel(g2, p0);
-	}
-
-	/**
-	 * Returns the draw bounds in device units.
-	 * 
-	 * @return the draw bounds
-	 */
-	@Override
-	public Rectangle getBounds(){
-	    return null;
-	}
-
-    }// end of this class
-
-    public Color getLoadColor(){
-	return loadColor;
-    }
-
-    public void setLoadColor(Color loadColor){
-	this.loadColor = loadColor;
-    }
-
-    // drawing the label
-    protected void drawLabel(Graphics g2, Point p){
-	if(this.isLabelOn()){
-	    int x = p.x;
-	    int y = p.y;
-	    int width = this.getSize().width / 2;
-	    int height = this.getSize().height / 2;
-
-	    g2.setColor(this.getLabelColor());
-	    g2.setFont(new Font(this.getLabelFont(), this.getLabelStyle(), this.getLabelSize()));
-	    FontMetrics metrics = g2.getFontMetrics();
-	    int txtWidth = metrics.stringWidth(this.getLabel());
-	    int txtHeight = metrics.getHeight();
-	    switch(this.getLabelPlace()){
-	    case 1: {
-		g2.drawString(this.getLabel(), x + txtWidth / 2, y - 3 * height);
-		break;
-	    }
-	    case 2: {
-		g2.drawString(this.getLabel(), x - txtWidth / 2, y + height + txtHeight);
-		break;
-	    }
-	    case 3: {
-		g2.drawString(this.getLabel(), x + width, y);
-		break;
-	    }
-	    case 4: {
-		g2.drawString(this.getLabel(), x - width - txtWidth, y);
-		break;
-	    }
-	    }
-	}
-    }
-
-    public double getScale() {
-	return scale;
-    }
-
-    public void setScale(double scale) {
-	this.scale = scale;
-    }
-
-    protected IPoint3d translate(IPoint3d p){
-	IPoint3d pt = new IPoint3d(p.x-this.vo.x,p.y-this.vo.y,p.z-this.vo.z );
-	return pt;
-    }
-    protected IPoint3d translateBack(IPoint3d p){
-	IPoint3d pt = new IPoint3d(p.x+this.vo.x,p.y+this.vo.y,p.z+this.vo.z );
-	return pt;
-    }
-
-    protected IPoint3d rotate(IPoint3d p3d){
-	GeometricTransformation trans = new GeometricTransformation();
-	trans.addTransformation(new RotationInX(angles[0]*180/Math.PI));
-	trans.addTransformation(new RotationInY(angles[1]*180/Math.PI));
-	trans.addTransformation(new RotationInZ(angles[2]*180/Math.PI));
-
-	IMatrix m = trans.getMatrix();
-	IMatrix pt = new IMatrix(1, 4);
-	pt.setElement(0, 0, p3d.x);
-	pt.setElement(0, 1, p3d.y);
-	pt.setElement(0, 2, p3d.z);
-	pt.setElement(0, 3, 1);
-	pt.mul(m);
-	double x = pt.getElement(0,0);
-	double y = pt.getElement(0,1);
-	double z = pt.getElement(0,2);
-	IPoint3d p = new IPoint3d(x,y,z);
-
-	return p;
-    }
-
-    protected ArrayList<Point> toLocal(ArrayList<IPoint3d> points){
-	ArrayList<Point> pointsView = new ArrayList<Point>();
-	for(int i=0;i<points.size();i++){
-	    IPoint3d p = points.get(i);
-	    p = translate(p);
-	    p = rotate(p);
-	    p = translateBack(p);
-	    pointsView.add(this.transform(p));
-	}
-	return pointsView;
-    }
-
-    public double[] getAngles() {
-        return angles;
-    }
-
-    public void setAngles(double[] angles) {
-        this.angles = angles;
-    }
 }// end of the NodalLoadDraw class

@@ -71,7 +71,7 @@ public class ISIModal extends IModal implements java.io.Serializable {
 		while (calculatedPrecision>precision) {
 			psl.mul(b, phi);
 			for (int i=0; i<extendedNumOfModes; i++) {		
-				phii.LUDBackSolve(LU, psl.getColumn(i), p);
+				phii.ludBackSolve(LU, psl.getColumn(i), p);
 				phi.setColumn(i, phii); 
 			}
 			aux = new IMatrix(b.getNumRow(), extendedNumOfModes);

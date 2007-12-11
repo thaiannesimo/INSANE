@@ -1,3 +1,28 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
 package br.ufmg.dees.insane.model.geo.halfEdgeDataStructure;
 
 import java.awt.geom.Point2D;
@@ -13,7 +38,7 @@ import br.ufmg.dees.insane.util.IPoint3d;
  */
 public class OpEulerMV {
 	
-	private HalfEdgeDataStructure dataStructure;
+	private final HalfEdgeDataStructure dataStructure;
 	private IPoint3d p3d;
 	private Vertex vertexToReturn;
 	private Boolean isNewVertex;
@@ -22,7 +47,8 @@ public class OpEulerMV {
 //  Constructor(s)
 //  ****************************************************************************
 
-	/** This operator creates one vertex and add it in the model.
+	/** 
+	 * This operator creates one vertex and add it in the model.
 	 * @param mdlHE the half-edge data structure of the model.
 	 */
 	public OpEulerMV(HalfEdgeDataStructure mdlHE) {
@@ -31,46 +57,47 @@ public class OpEulerMV {
 
 //  ****************************************************************************
 	
-	/** Makes a new vertex from the coords of a point. 
+	/** 
+	 * Makes a new vertex from the coords of a point. 
 	 * @return vertexToReturn: the new vertex or one that already exist.
 	 */
-	public Vertex makeVertex(Object pt)
-	{
-		if (pt instanceof IPoint3d) 
-			{this.p3d = (IPoint3d)pt; }	
-		else 
-			{ this.p3d = new IPoint3d((Point2D)pt); }
-			
-		int numV = dataStructure.getNumberOfVertex();
-		Vertex newVertex = new Vertex( ((numV + 1) + ""),p3d);	
-		
-    	if (this.contains(newVertex))
-		{
-    		isNewVertex = false;
+	public Vertex makeVertex(Object pt)	{
+		if (pt instanceof IPoint3d) {
+			this.p3d = (IPoint3d) pt;
+		} else {
+			this.p3d = new IPoint3d((Point2D) pt);
 		}
-    	else
-    	{
-            isNewVertex = true;
-        	vertexToReturn = newVertex;
+
+		int numV = dataStructure.getNumberOfVertex();
+		Vertex newVertex = new Vertex(((numV + 1) + ""), p3d);
+
+		if (this.contains(newVertex)) {
+			isNewVertex = false;
+		} else {
+			isNewVertex = true;
+			vertexToReturn = newVertex;
 			dataStructure.addVertexInPSList(newVertex);
-    	}
+		}
     	
 		return this.vertexToReturn;
 	}
 	
-//  ****************************************************************************
+// ****************************************************************************
 	
 	/** Adds a vertex to the Planar Subdivision. */
-	public void addVertex(Vertex v)
-	{
+	public void addVertex(Vertex v) {
 		PlanarSubdivision plnSub = dataStructure.getPlanarSubdivision();
-		if (!plnSub.getVertexList().contains(v)) { dataStructure.addVertexInPSList(v); }
+		if (!plnSub.getVertexList().contains(v)) {
+			dataStructure.addVertexInPSList(v);
+		}
 	}
 	
 //  ****************************************************************************
     
-    /** Verify if the model already contains the vertex. */
-    private boolean contains(Vertex newVertex) { 		
+    /** 
+     * Verifies if the model already contains the vertex.
+     */
+    private boolean contains(Vertex newVertex) {
     	Vertex vertexMdl;
     	IPoint3d p3de;
     	IPoint3d p3dn = newVertex.getCoords();
@@ -80,7 +107,7 @@ public class OpEulerMV {
         while (itr.hasNext()) {
         	vertexMdl = itr.next();
             p3de = vertexMdl.getCoords();
-            if ((p3de.x == p3dn.x) && (p3de.y == p3dn.y) && (p3de.z == p3dn.z)) {
+            if ((p3de.getX() == p3dn.getX()) && (p3de.getY() == p3dn.getY()) && (p3de.getZ() == p3dn.getZ())) {
             	vertexToReturn = vertexMdl;
             	return true;
             }   
@@ -90,26 +117,12 @@ public class OpEulerMV {
 
 //  ****************************************************************************    
 	
-    /** Returns the isNewVertex variable. */
-	public Boolean isNewVertex() 
-	{
+    /** 
+     * Returns the isNewVertex variable. 
+     */
+	public Boolean isNewVertex() {
 		return isNewVertex;
 	}
     
 //  ****************************************************************************
-} // end of the class
-
-
-
-//Loop loop = new Loop();
-//face = new Face();
-//
-//// coloca o loop em uma lista
-//LinkedList<Loop> loList = new LinkedList<Loop>();
-//loList.add(loop);
-//
-//// informa ao loop a que face ele pertence
-//loop.setFace(face);
-//
-//// adiciona informa��es � face
-//face.setLoopList(loList);
+}

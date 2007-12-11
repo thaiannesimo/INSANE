@@ -147,19 +147,6 @@ public class KirchhoffPlatePointTest extends TestCase {
 	}
 
 	/**
-	 * testGetInternalVariablesTensor.
-	 */
-	public void testGetInternalVariablesTensor() {
-		IVector v = new IVector(6);
-
-		v.setElement(0, 1);
-		v.setElement(1, 2);
-		v.setElement(2, 3); 
-
-		assertEquals(v, kPP.getInternalVariablesTensor(iV, null));
-	}
-
-	/**
 	 * testExpandVector.
 	 */
 	public void testExpandVector() {

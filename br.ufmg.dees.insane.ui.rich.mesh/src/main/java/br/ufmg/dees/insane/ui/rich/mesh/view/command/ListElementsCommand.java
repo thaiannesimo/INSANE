@@ -54,7 +54,7 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 public class ListElementsCommand implements Command {
 	 
 
-	private InternalInterfaceMesh intFrame;
+	private final InternalInterfaceMesh intFrame;
 	private HalfEdgeDataStructure dataStructure;
 	
 //  ****************************************************************************
@@ -98,8 +98,8 @@ public class ListElementsCommand implements Command {
     	Vertex v;
     	for (int i = 0; i < dataStructure.getNumberOfVertex(); i++) {
     		v = (plnSub.getVertexList().get(i));
-    		resume += "\n Node " + v.getId() + " ( " + v.getCoords().x
-    		+ " , " + v.getCoords().y + " , " + v.getCoords().z + " )";
+    		resume += "\n Node " + v.getId() + " ( " + v.getCoords().getX()
+    		+ " , " + v.getCoords().getY() + " , " + v.getCoords().getZ() + " )";
     	}
 
 
@@ -151,10 +151,10 @@ public class ListElementsCommand implements Command {
     		vI = ed.getVStart();
     		vF = ed.getVEnd();
     		resume += "\n Edge " + ed.getId() + "  [ v" + vI.getId() + " ( "
-    		+ vI.getCoords().x + " , " + vI.getCoords().y + " , "
-    		+ vI.getCoords().z + " )" + "  v" + vF.getId() + " ( "
-    		+ vF.getCoords().x + " , " + vF.getCoords().y + " , "
-    		+ vF.getCoords().z + " ) ] ";
+    		+ vI.getCoords().getX() + " , " + vI.getCoords().getY() + " , "
+    		+ vI.getCoords().getZ() + " )" + "  v" + vF.getId() + " ( "
+    		+ vF.getCoords().getX() + " , " + vF.getCoords().getY() + " , "
+    		+ vF.getCoords().getZ() + " ) ] ";
     	}
     	resume += "\n";
 

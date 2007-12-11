@@ -16,7 +16,7 @@ import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
  */
 public class OpEulerME {
 	
-	private HalfEdgeDataStructure dataStructure;
+	private final HalfEdgeDataStructure dataStructure;
 	private Edge newEdge;
 	private HalfEdge leftHe, rightHe;
 	private Edge edgeToReturn;
@@ -230,7 +230,7 @@ public class OpEulerME {
         		IPoint3d ctrl1_n = ((QuadraticCurve)newEdge.getShapeCurve()).getControlPoint();
         		IPoint3d ctrl1_e = ((QuadraticCurve)shapeCurveMdl).getControlPoint();
         		
-        		if ((ctrl1_n.x == ctrl1_e.x) && (ctrl1_n.y == ctrl1_e.y) && (ctrl1_n.z == ctrl1_e.z))
+        		if ((ctrl1_n.getX() == ctrl1_e.getX()) && (ctrl1_n.getY() == ctrl1_e.getY()) && (ctrl1_n.getZ() == ctrl1_e.getZ()))
         			{ equalsCtrlPt = true; }
         		else 
         			{ equalsCtrlPt = false; }
@@ -245,8 +245,8 @@ public class OpEulerME {
         		IPoint3d ctrl1_e = ((CubicCurve)shapeCurveMdl).getControlPoint1();
         		IPoint3d ctrl2_e = ((CubicCurve)shapeCurveMdl).getControlPoint2();
         		
-        		if ( ((ctrl1_n.x == ctrl1_e.x) && (ctrl1_n.y == ctrl1_e.y) && (ctrl1_n.z == ctrl1_e.z)) &&
-        		     ((ctrl2_n.x == ctrl2_e.x) && (ctrl2_n.y == ctrl2_e.y) && (ctrl2_n.z == ctrl2_e.z)) )
+        		if ( ((ctrl1_n.getX() == ctrl1_e.getX()) && (ctrl1_n.getY() == ctrl1_e.getY()) && (ctrl1_n.getZ() == ctrl1_e.getZ())) &&
+        		     ((ctrl2_n.getX() == ctrl2_e.getX()) && (ctrl2_n.getY() == ctrl2_e.getY()) && (ctrl2_n.getZ() == ctrl2_e.getZ())) )
         			{ equalsCtrlPt = true;}
         		else
         			{ equalsCtrlPt = false; }
@@ -257,18 +257,18 @@ public class OpEulerME {
         		IPoint3d pc_n = ((Arc)newEdge.getShapeCurve()).getCenter();
         		IPoint3d pc_e = ((Arc)shapeCurveMdl).getCenter();
         		
-        		if ( (pc_n.x == pc_e.x) && (pc_n.y == pc_e.y) && (pc_n.z == pc_e.z))
+        		if ( (pc_n.getX() == pc_e.getX()) && (pc_n.getY() == pc_e.getY()) && (pc_n.getZ() == pc_e.getZ()))
            			{ equalsCtrlPt = true;}
            		else
            			{ equalsCtrlPt = false; }
         	}
 
         	
-        	if ( ((p1n.x == p1e.x) && (p1n.y == p1e.y) && (p1n.z == p1e.z)) &&
-        	     ((p2n.x == p2e.x) && (p2n.y == p2e.y) && (p2n.z == p2e.z)) ||
+        	if ( ((p1n.getX() == p1e.getX()) && (p1n.getY() == p1e.getY()) && (p1n.getZ() == p1e.getZ())) &&
+        	     ((p2n.getX() == p2e.getX()) && (p2n.getY() == p2e.getY()) && (p2n.getZ() == p2e.getZ())) ||
         	     
-        	     ((p2n.x == p1e.x) && (p2n.y == p1e.y) && (p2n.z == p1e.z)) &&
-        	     ((p1n.x == p2e.x) && (p1n.y == p2e.y) && (p1n.z == p2e.z))
+        	     ((p2n.getX() == p1e.getX()) && (p2n.getY() == p1e.getY()) && (p2n.getZ() == p1e.getZ())) &&
+        	     ((p1n.getX() == p2e.getX()) && (p1n.getY() == p2e.getY()) && (p1n.getZ() == p2e.getZ()))
         	)
             {	
             	if ((shapeCurveMdl != null) & (equalsCtrlPt == true))

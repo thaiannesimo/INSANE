@@ -64,16 +64,16 @@ import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
  */
 public class CopyObjStage1Command implements Command, Cloneable {
 	
-    private InternalInterfaceGeo intFrame;
-    private InsaneInterface frame;
-    private GeoPrepController controller;
-    private HalfEdgeDataStructure dataStructure;
+    private final InternalInterfaceGeo intFrame;
+    private final InsaneInterface frame;
+    private final GeoPrepController controller;
+    private final HalfEdgeDataStructure dataStructure;
     private ArrayList<Vertex> vertexList;
     private ArrayList<Edge> edgeList;
-    private ArrayList<Object> selected;
-    private ResourceBundle bundle;
+    private final ArrayList<Object> selected;
+    private final ResourceBundle bundle;
     private int clicks = 0;
-    private DrawingArea da;
+    private final DrawingArea da;
     private IPoint3d p3di;
     private CopyObjStage2Command cmdCopy2;
     
@@ -256,7 +256,7 @@ public class CopyObjStage1Command implements Command, Cloneable {
     /** Change the coords of the point by the increments dx, dy and dz. */
     private IPoint3d changePointCoords(IPoint3d p3d)
     {
-    	IPoint3d pChanged = new IPoint3d(p3d.x + 1.0, p3d.y + 1.0, p3d.z);
+    	IPoint3d pChanged = new IPoint3d(p3d.getX() + 1.0, p3d.getY() + 1.0, p3d.getZ());
     	return pChanged;
     }      
     

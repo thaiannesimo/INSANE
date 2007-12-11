@@ -57,7 +57,7 @@ public class PointLoad implements java.io.Serializable {
 	 * @param pl the PointLoad to be copied
 	 */
 	public PointLoad(PointLoad pl) {
-		this.setCoord(pl.getCoord().x, pl.getCoord().y, pl.getCoord().z);
+		this.setCoord(pl.getCoord().getX(), pl.getCoord().getY(), pl.getCoord().getZ());
 		this.setLoad(new DoublePointValues(pl.getLoads()));
 	}
 

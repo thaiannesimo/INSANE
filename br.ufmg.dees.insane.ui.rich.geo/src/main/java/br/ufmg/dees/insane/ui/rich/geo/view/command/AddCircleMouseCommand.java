@@ -30,17 +30,17 @@ import br.ufmg.dees.insane.util.geometry.Curve;
  */
 public class AddCircleMouseCommand implements Command, Cloneable {
 
-	private InternalInterfaceGeo intFrame;
-	private InsaneInterface frame;
-	private GeoPrepController controller;
-	private DrawingArea da;
+	private final InternalInterfaceGeo intFrame;
+	private final InsaneInterface frame;
+	private final GeoPrepController controller;
+	private final DrawingArea da;
 	private int clicks = 0;
 	private IPoint3d p3d1, p3d2;
 	private Vertex vIni, vFin, vTemp;
 	private Edge edgeCurve;
-	private HalfEdgeDataStructure dataStructure;
-	private Boolean removeVtemp;
-	private ResourceBundle bundle;
+	private final HalfEdgeDataStructure dataStructure;
+	private final Boolean removeVtemp;
+	private final ResourceBundle bundle;
 	private Vertex newVertex;
 	private int workPlane;
 
@@ -84,7 +84,7 @@ public class AddCircleMouseCommand implements Command, Cloneable {
     		controller.getModel().update();
     		
 			PreviewCircleCommand pc = new PreviewCircleCommand(intFrame);
-			pc.setCenterPoint(da.getViewPoint(p3d1.x, p3d1.y));
+			pc.setCenterPoint(da.getViewPoint(p3d1.getX(), p3d1.getY()));
 			da.setMovedCommand(pc);
 			da.setRepainting(true);
 			controller.getModel().update();
@@ -99,9 +99,9 @@ public class AddCircleMouseCommand implements Command, Cloneable {
 	    		{ 
 	    			workPlane = dlg.getWorkPlane();
 	    			if ((workPlane == 1) || (workPlane == 2))
-	    			   {p3d2 = new IPoint3d(p3d1.x + dlg.getRadius(), p3d1.y, p3d1.z); }
+	    			   {p3d2 = new IPoint3d(p3d1.getX() + dlg.getRadius(), p3d1.getY(), p3d1.getZ()); }
 	    			else
-	    			   { p3d2 = new IPoint3d(p3d1.x, p3d1.y + dlg.getRadius(), p3d1.z); }
+	    			   { p3d2 = new IPoint3d(p3d1.getX(), p3d1.getY() + dlg.getRadius(), p3d1.getZ()); }
 	    			this.drawCircle();
 	    			clicks = 0;
 	    		}

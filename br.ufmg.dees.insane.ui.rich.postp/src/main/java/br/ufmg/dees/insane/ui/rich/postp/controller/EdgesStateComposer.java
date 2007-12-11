@@ -113,13 +113,13 @@ public class EdgesStateComposer implements Composable {
 					v2.setValue(keyZ, new Double(0));
 				}
 
-				double x1 = v1.getCoords().x + ((Double) v1.getValue(keyX)).doubleValue() * meshVisualizable.getXScale();
-				double y1 = v1.getCoords().y + ((Double) v1.getValue(keyY)).doubleValue() * meshVisualizable.getYScale();
-				double z1 = v1.getCoords().z + ((Double) v1.getValue(keyZ)).doubleValue() * meshVisualizable.getZScale();
+				double x1 = v1.getCoords().getX() + ((Double) v1.getValue(keyX)).doubleValue() * meshVisualizable.getXScale();
+				double y1 = v1.getCoords().getY() + ((Double) v1.getValue(keyY)).doubleValue() * meshVisualizable.getYScale();
+				double z1 = v1.getCoords().getZ() + ((Double) v1.getValue(keyZ)).doubleValue() * meshVisualizable.getZScale();
 
-				double x2 = v2.getCoords().x + ((Double) v2.getValue(keyX)).doubleValue() * meshVisualizable.getXScale();
-				double y2 = v2.getCoords().y + ((Double) v2.getValue(keyY)).doubleValue() * meshVisualizable.getYScale();
-				double z2 = v2.getCoords().z + ((Double) v2.getValue(keyZ)).doubleValue() * meshVisualizable.getZScale();
+				double x2 = v2.getCoords().getX() + ((Double) v2.getValue(keyX)).doubleValue() * meshVisualizable.getXScale();
+				double y2 = v2.getCoords().getY() + ((Double) v2.getValue(keyY)).doubleValue() * meshVisualizable.getYScale();
+				double z2 = v2.getCoords().getZ() + ((Double) v2.getValue(keyZ)).doubleValue() * meshVisualizable.getZScale();
 
 				LineDraw line = new LineDraw(new IPoint3d(x1, y1, z1), new IPoint3d(x2, y2, z2), this.view, edge);
 				edgesOnMeshStateDraw.add(line);

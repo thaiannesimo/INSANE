@@ -28,8 +28,8 @@ public class InquiryView {
 	/** Returns a string with the vertex coordinates. */
 	public static String getVertexInfo(Vertex v, ResourceBundle bundle)
 	{
-		String strP3d = bundle.getString("cmdInquiry_msg1") + v.getId() + " ( " + v.getCoords().x + " , "
-      		  + v.getCoords().y + " , " + v.getCoords().z + " )";
+		String strP3d = bundle.getString("cmdInquiry_msg1") + v.getId() + " ( " + v.getCoords().getX() + " , "
+      		  + v.getCoords().getY() + " , " + v.getCoords().getZ() + " )";
 		return strP3d;
 	}
 	
@@ -38,7 +38,7 @@ public class InquiryView {
 	/** Returns a string with the coordinates of a 3d point. */
 	public static String getCoordsStr(IPoint3d p3d)
 	{
-		String strP3d = "(" + p3d.x + " , " + p3d.y + " , " + p3d.z + ")";
+		String strP3d = "(" + p3d.getX() + " , " + p3d.getY() + " , " + p3d.getZ() + ")";
 		return strP3d;
 	}	
 	
@@ -165,9 +165,9 @@ public class InquiryView {
 		
 		IMatrix matTransf = ((PrepViewState)view.getViewState()).getGeoTransform().getMatrix();
 		
-        matPt.setElement(0,0,p3d.x);
-        matPt.setElement(0,1,p3d.y);
-        matPt.setElement(0,2,p3d.z);
+        matPt.setElement(0,0,p3d.getX());
+        matPt.setElement(0,1,p3d.getY());
+        matPt.setElement(0,2,p3d.getZ());
         matPt.setElement(0,3,1);
         matPt.mul(matTransf);  
         x = matPt.getElement(0,0);
@@ -187,9 +187,9 @@ public class InquiryView {
 		
 		IMatrix matTransf = ((PrepViewState)view.getViewState()).getGeoTransform().getMatrix();
 
-        matPt.setElement(0,0,p3d.x);
-        matPt.setElement(0,1,p3d.y);
-        matPt.setElement(0,2,p3d.z);
+        matPt.setElement(0,0,p3d.getX());
+        matPt.setElement(0,1,p3d.getY());
+        matPt.setElement(0,2,p3d.getZ());
         matPt.setElement(0,3,1);
         matPt.mul(matTransf);  
         x = matPt.getElement(0,0);

@@ -42,7 +42,7 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
  */
 public class SetPerspectiveSWCommand implements Command {
 	
-	private InternalInterface intFrame;
+	private final InternalInterface intFrame;
 	private InsaneInterface frame;
 	
 // ****************************************************************************
@@ -63,14 +63,14 @@ public class SetPerspectiveSWCommand implements Command {
 	public void execute() {
 		this.frame = (InsaneInterface) intFrame.getOwner();
 		
-		Controller controller = (Controller) intFrame.getView().getController();
-		ViewState viewState = (ViewState) intFrame.getView().getViewState();
+		Controller controller = intFrame.getView().getController();
+		ViewState viewState = intFrame.getView().getViewState();
 		
 		Vertex baricenter = controller.computeBarycenter();
 		
-		double t1 = baricenter.getCoords().x;
-		double t2 = baricenter.getCoords().y;
-		double t3 = baricenter.getCoords().z;
+		double t1 = baricenter.getCoords().getX();
+		double t2 = baricenter.getCoords().getY();
+		double t3 = baricenter.getCoords().getZ();
 		
 		Translation translation1 = new Translation(-t1, -t2, -t3);
 		Projection projection = new Axonometric(45, 35.26);

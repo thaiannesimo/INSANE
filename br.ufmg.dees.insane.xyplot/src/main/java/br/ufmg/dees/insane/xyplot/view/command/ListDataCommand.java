@@ -97,8 +97,8 @@ public class ListDataCommand implements Command{
 			data +="---------------------------------------------------------------------------------------------------------------------------\n";
 			
 			for(int j = 0;j<seq.getPointsList().size();j++){
-				String x = numberFormat.format(seq.getPointsList().get(j).x);
-				String y = numberFormat.format(seq.getPointsList().get(j).y);
+				String x = numberFormat.format(seq.getPointsList().get(j).getX());
+				String y = numberFormat.format(seq.getPointsList().get(j).getY());
 				data += (j+1)+"\t"+x+"\t\t"+y+"\n";
 			}
 			data +="\n\n";

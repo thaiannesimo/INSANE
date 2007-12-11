@@ -49,7 +49,7 @@ import br.ufmg.dees.insane.util.IPoint3d;
  */
 public class DistanceMouseCommand implements Command, Cloneable {
     
-    private InternalInterfaceGeo intFrame;
+    private final InternalInterfaceGeo intFrame;
     private InsaneInterface frame;
     private GeoPrepController controller;
     private DrawingArea da;
@@ -136,7 +136,7 @@ public class DistanceMouseCommand implements Command, Cloneable {
     	else
     	{
     		p3d = new IPoint3d(da.getWorldPoint(pView));
-    		msg = bundle.getString("cmdDistance_msg5") + "(" + p3d.x + " , "+ p3d.y + " , " + p3d.z + " ) ";
+    		msg = bundle.getString("cmdDistance_msg5") + "(" + p3d.getX() + " , "+ p3d.getY() + " , " + p3d.getZ() + " ) ";
     	}
     	frame.getStatusBar().addText(msg);
     }
@@ -150,9 +150,9 @@ public class DistanceMouseCommand implements Command, Cloneable {
 		NumberFormat nf = NumberFormat.getNumberInstance();
 		nf.setMinimumFractionDigits(3);
     	
-    	deltaX = p2.x - p1.x;
-    	deltaY = p2.y - p1.y;
-    	deltaZ = p2.z - p1.z;
+    	deltaX = p2.getX() - p1.getX();
+    	deltaY = p2.getY() - p1.getY();
+    	deltaZ = p2.getZ() - p1.getZ();
     	
     	info += bundle.getString("cmdDistance_msg4") + nf.format(p1.distance(p2));
     	info += "   |   Delta X = " + nf.format(deltaX) + 

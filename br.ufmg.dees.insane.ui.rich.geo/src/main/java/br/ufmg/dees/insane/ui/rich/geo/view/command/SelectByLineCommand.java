@@ -54,17 +54,17 @@ import br.ufmg.dees.insane.util.IPoint3d;
  */
 public class SelectByLineCommand implements Command {
     
-    private InternalInterfaceGeo intFrame;
-    private InsaneInterface frame;
-    private GeoPrepController controller;
-    private DrawingArea da;
-    private ArrayList<Draw> linesDrawList;
-    private ArrayList<Draw> arcDrawList, quadDrawList, cubicDrawList;
-    private ArrayList<Object> selection;
+    private final InternalInterfaceGeo intFrame;
+    private final InsaneInterface frame;
+    private final GeoPrepController controller;
+    private final DrawingArea da;
+    private final ArrayList<Draw> linesDrawList;
+    private final ArrayList<Draw> arcDrawList, quadDrawList, cubicDrawList;
+    private final ArrayList<Object> selection;
 	private Line2D.Double ln2d, ln2d_temp;
     private int clicks = 0;
 	private Point2D lnP1, lnP2;
-	private ResourceBundle bundle;
+	private final ResourceBundle bundle;
 	private int cont;
     
 //  *****************************************************************************
@@ -93,7 +93,7 @@ public class SelectByLineCommand implements Command {
     	if (clicks == 1)
     	{
     		IPoint3d p3d = new IPoint3d(da.getWorldPoint());
-    		lnP1 = new Point2D.Double(p3d.x, p3d.y);
+    		lnP1 = new Point2D.Double(p3d.getX(), p3d.getY());
 
     		PreviewLineCommand pl = new PreviewLineCommand(intFrame);
     		pl.setInitialPoint(da.getViewPoint());
@@ -104,7 +104,7 @@ public class SelectByLineCommand implements Command {
     	if (clicks == 2)
     	{
     		IPoint3d p3d = new IPoint3d(da.getWorldPoint());
-    		lnP2 = new Point2D.Double(p3d.x, p3d.y);
+    		lnP2 = new Point2D.Double(p3d.getX(), p3d.getY());
     		ln2d_temp = new Line2D.Double(lnP1,lnP2);
     		
 			da.setMovedCommand(null);

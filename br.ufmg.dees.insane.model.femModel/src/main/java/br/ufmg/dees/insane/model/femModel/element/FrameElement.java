@@ -482,7 +482,7 @@ public class FrameElement extends Element {
 		IMatrix r = this.getAnalysisModel().getRotationMatrix(null, cn);
 		IMatrix t = this.getAnalysisModel().getTranslationMatrix(null, cn);
 
-		double[] aux = {p.x, p.y, p.z};
+		double[] aux = {p.getX(), p.getY(), p.getZ()};
 		IVector v = new IVector(aux);
 		IVector temp = r.mul(v);
 		IVector res = t.mul(temp);
@@ -510,7 +510,7 @@ public class FrameElement extends Element {
 		rt.transpose();
 		IMatrix t = this.getAnalysisModel().getTranslationMatrix(null, cn);
 
-		double[] aux = {p.x, p.y, p.z};
+		double[] aux = {p.getX(), p.getY(), p.getZ()};
 		IVector v = new IVector(aux);
 		IVector temp = rt.mul(v);
 		IPoint3d pRes = new IPoint3d(t.getElement(0, 0) + temp.getElement(0),

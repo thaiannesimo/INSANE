@@ -43,9 +43,9 @@ public class AxisComposer implements Composable{
 
         if (view.getViewState().getAxisAtBaricenter())
         {
-            x = view.getController().getBarycenter().getCoords().x;
-            y = view.getController().getBarycenter().getCoords().y;
-            z = view.getController().getBarycenter().getCoords().z;
+            x = view.getController().getBarycenter().getCoords().getX();
+            y = view.getController().getBarycenter().getCoords().getY();
+            z = view.getController().getBarycenter().getCoords().getZ();
         }
         else
         {

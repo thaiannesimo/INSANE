@@ -54,7 +54,7 @@ public class AccelerationSuperposition extends ModeSuperposition {
 		this.duhamel();
 		//The pseudostatic calculation that follows should be removed in the final program (Leibnitz)
 		this.getCuu().lud(l, vec);
-		pseudoStatic.LUDBackSolve(l, this.getEndForces(), vec);
+		pseudoStatic.ludBackSolve(l, this.getEndForces(), vec);
 		this.getX().set(pseudoStatic);
 		for (int i = this.getMyModal().getNumOfNullEigenValues(); i < this.getMyModal().getNumOfModes(); i++) {
 			disp = new IVector(this.getMyModal().getEigenVectors().getColumn(i));

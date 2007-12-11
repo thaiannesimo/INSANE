@@ -51,13 +51,13 @@ import br.ufmg.dees.insane.util.geometry.Curve;
  */
 public class StretchStage1Command implements Command , Cloneable {
     
-    private InternalInterfaceGeo intFrame;
-    private InsaneInterface frame;
-    private DrawingArea da;
-    private GeoPrepController controller;
+    private final InternalInterfaceGeo intFrame;
+    private final InsaneInterface frame;
+    private final DrawingArea da;
+    private final GeoPrepController controller;
     private int clicks = 0;
     private IPoint3d p3d1;
-    private ResourceBundle bundle;
+    private final ResourceBundle bundle;
     private Vertex v1, v2;
     private Edge edgeSelected;
 	private ArrayList<IPoint3d> originalCoords;
@@ -140,7 +140,7 @@ public class StretchStage1Command implements Command , Cloneable {
 				if (selectObj2 instanceof Vertex)
 				{ 
 					p3dBase = ((Vertex)selectObj2).getCoords();
-					pb = new Point(da.getViewPoint(p3dBase.x, p3dBase.y));
+					pb = new Point(da.getViewPoint(p3dBase.getX(), p3dBase.getY()));
 					obj = selectObj2;
 					
 					if ((edgeSelected.getShapeCurve() instanceof Arc) &&
@@ -214,7 +214,7 @@ public class StretchStage1Command implements Command , Cloneable {
     	if (edgeSelected.getShapeCurve() instanceof Arc)
     	{
     		IPoint3d pc = originalCoords.get(2);
-    		IPoint3d pax = new IPoint3d(pc.x + 5.0, pc.y, pc.z);
+    		IPoint3d pax = new IPoint3d(pc.getX() + 5.0, pc.getY(), pc.getZ());
     		Curve newCurve = new Arc(pc, v1.getCoords(), v2.getCoords(), pax);
     		edgeSelected.setShapeCurve(newCurve);
     	}

@@ -166,9 +166,9 @@ public class ContoursNodalResultsComposer implements Composable {
 				if (((Double) v.getValue(meshvisualizable.getZKey())) == null) {
 					v.setValue(meshvisualizable.getZKey(), new Double(0));
 				}
-				double x = v.getCoords().x + ((Double) v.getValue(meshvisualizable.getXKey())).doubleValue() * meshvisualizable.getXScale();
-				double y = v.getCoords().y + ((Double) v.getValue(meshvisualizable.getYKey())).doubleValue() * meshvisualizable.getYScale();
-				double z = v.getCoords().z + ((Double) v.getValue(meshvisualizable.getZKey())).doubleValue() * meshvisualizable.getZScale();
+				double x = v.getCoords().getX() + ((Double) v.getValue(meshvisualizable.getXKey())).doubleValue() * meshvisualizable.getXScale();
+				double y = v.getCoords().getY() + ((Double) v.getValue(meshvisualizable.getYKey())).doubleValue() * meshvisualizable.getYScale();
+				double z = v.getCoords().getZ() + ((Double) v.getValue(meshvisualizable.getZKey())).doubleValue() * meshvisualizable.getZScale();
 				IPoint3d p = new IPoint3d(x, y, z);
 				calc.addVertex(p, (Double) v.getValue(key));
 			}
@@ -195,9 +195,9 @@ public class ContoursNodalResultsComposer implements Composable {
 					for (int i = 0; i < contour.getContoursVertices().size(); i++) {
 						IMatrix pt = new IMatrix(1, 4);
 						IMatrix ptL = new IMatrix(1, 4);
-						pt.setElement(0, 0, (contour.getContoursVertices().get(i)).x);
-						pt.setElement(0, 1, (contour.getContoursVertices().get(i)).y);
-						pt.setElement(0, 2, (contour.getContoursVertices().get(i)).z);
+						pt.setElement(0, 0, (contour.getContoursVertices().get(i)).getX());
+						pt.setElement(0, 1, (contour.getContoursVertices().get(i)).getY());
+						pt.setElement(0, 2, (contour.getContoursVertices().get(i)).getZ());
 						pt.setElement(0, 3, 1);
 						pt.mul(m);
 						ptL = pt;
@@ -228,9 +228,9 @@ public class ContoursNodalResultsComposer implements Composable {
 					for (int i = 0; i < contour.getContoursVertices().size(); i++) {
 						IMatrix pt = new IMatrix(1, 4);
 						IMatrix ptL = new IMatrix(1, 4);
-						pt.setElement(0, 0, (contour.getContoursVertices().get(i)).x);
-						pt.setElement(0, 1, (contour.getContoursVertices().get(i)).y);
-						pt.setElement(0, 2, (contour.getContoursVertices().get(i)).z);
+						pt.setElement(0, 0, (contour.getContoursVertices().get(i)).getX());
+						pt.setElement(0, 1, (contour.getContoursVertices().get(i)).getY());
+						pt.setElement(0, 2, (contour.getContoursVertices().get(i)).getZ());
 						pt.setElement(0, 3, 1);
 						pt.mul(m);
 						ptL = pt;

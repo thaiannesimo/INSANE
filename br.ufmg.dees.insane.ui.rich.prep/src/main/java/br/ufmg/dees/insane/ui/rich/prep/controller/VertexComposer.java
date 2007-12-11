@@ -121,7 +121,7 @@ public class VertexComposer implements Composable{
 				StringDraw label = new StringDraw();
 				IPoint3d p3d = vert.getCoords();
 
-				label.setString(" (" + nf.format(p3d.x) + "," + nf.format(p3d.y) + "," + nf.format(p3d.z) + ")");
+				label.setString(" (" + nf.format(p3d.getX()) + "," + nf.format(p3d.getY()) + "," + nf.format(p3d.getZ()) + ")");
 				label.setFontSize(vertexViewState.getLabelSize());
 				label.setCentre(mark.getLocation());
 				label.setLocation(new Point(mark.getLocation().x, mark.getLocation().y+20));
@@ -235,7 +235,7 @@ public class VertexComposer implements Composable{
         while(itr.hasNext())
         {
             pt = (itr.next()).getCoords();
-            if ((pt.x == p3d.x) & (pt.y == p3d.y) & (pt.z == p3d.z))
+            if ((pt.getX() == p3d.getX()) & (pt.getY() == p3d.getY()) & (pt.getZ() == p3d.getZ()))
             {
                 return true;
             }

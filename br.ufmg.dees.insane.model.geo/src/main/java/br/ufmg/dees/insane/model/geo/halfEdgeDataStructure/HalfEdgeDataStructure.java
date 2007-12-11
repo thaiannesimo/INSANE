@@ -559,7 +559,7 @@ public class HalfEdgeDataStructure implements Serializable {
     	while (itr.hasNext()) {
     		Vertex v = itr.next();
     		IPoint3d p3de = v.getCoords();
-    		if ((p3de.x == p3dn.x) && (p3de.y == p3dn.y) && (p3de.z == p3dn.z)) {
+    		if ((p3de.getX() == p3dn.getX()) && (p3de.getY() == p3dn.getY()) && (p3de.getZ() == p3dn.getZ())) {
     			return v;
     		}
     	}
@@ -666,8 +666,8 @@ public class HalfEdgeDataStructure implements Serializable {
 	Vertex v;
 	for (int i = 0; i < this.getNumberOfVertex(); i++) {
 	    v = (this.planarSubdivision.getVertexList().get(i));
-	    resume += "\n Vertex " + v.getId() + " ( " + v.getCoords().x
-		    + " , " + v.getCoords().y + " , " + v.getCoords().z + " )";
+	    resume += "\n Vertex " + v.getId() + " ( " + v.getCoords().getX()
+		    + " , " + v.getCoords().getY() + " , " + v.getCoords().getZ() + " )";
 	}
 
 	// ----------------------------------------------------------------------
@@ -682,10 +682,10 @@ public class HalfEdgeDataStructure implements Serializable {
 	    vI = ed.getVStart();
 	    vF = ed.getVEnd();
 	    resume += "\n Edge " + ed.getId() + "  [ v" + vI.getId() + " ( "
-		    + vI.getCoords().x + " , " + vI.getCoords().y + " , "
-		    + vI.getCoords().z + " )" + "  v" + vF.getId() + " ( "
-		    + vF.getCoords().x + " , " + vF.getCoords().y + " , "
-		    + vF.getCoords().z + " ) ] ";
+		    + vI.getCoords().getX() + " , " + vI.getCoords().getY() + " , "
+		    + vI.getCoords().getZ() + " )" + "  v" + vF.getId() + " ( "
+		    + vF.getCoords().getX() + " , " + vF.getCoords().getY() + " , "
+		    + vF.getCoords().getZ() + " ) ] ";
 	}
 
 	// ----------------------------------------------------------------------

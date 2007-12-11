@@ -68,26 +68,26 @@ public class AreaEquivalentNodalValue extends EquivalentNodalValue {
 		int i = 0;
 		while (pfs.hasNext()) {
 			pf = pfs.next();
-			vectorX.setElement(i, ((pf.getCoord()).x));
-			vectorY.setElement(i, ((pf.getCoord()).y));
-			vectorZ.setElement(i, ((pf.getCoord()).z));
+			vectorX.setElement(i, ((pf.getCoord()).getX()));
+			vectorY.setElement(i, ((pf.getCoord()).getY()));
+			vectorZ.setElement(i, ((pf.getCoord()).getZ()));
 			i++;
 		}
 		n = (this.getElmLoad().getShape()).getDerivedShapeFunction(naturalCoords, null);
 		n.getRow(0, nXi);
 		n.getRow(1, nEta);
-		a.x = nXi.dot(vectorX);
-		a.y = nXi.dot(vectorY);
-		a.z = nXi.dot(vectorZ);
-		b.x = nEta.dot(vectorX);
-		b.y = nEta.dot(vectorY);
-		b.z = nEta.dot(vectorZ);
+		a.setX(nXi.dot(vectorX));
+		a.setY(nXi.dot(vectorY));
+		a.setZ(nXi.dot(vectorZ));
+		b.setX(nEta.dot(vectorX));
+		b.setY(nEta.dot(vectorY));
+		b.setZ(nEta.dot(vectorZ));
 
-		aVecB.x = (a.y * b.z) - (a.z * b.y);
-		aVecB.y = (a.z * b.x) - (a.x * b.z);
-		aVecB.z = (a.x * b.y) - (a.y * b.x);
+		aVecB.setX((a.getY() * b.getZ()) - (a.getZ() * b.getY()));
+		aVecB.setY((a.getZ() * b.getX()) - (a.getX() * b.getZ()));
+		aVecB.setZ((a.getX() * b.getY()) - (a.getY() * b.getX()));
 
-		return (Math.sqrt((aVecB.x * aVecB.x) + (aVecB.y * aVecB.y) + (aVecB.z * aVecB.z)));
+		return (Math.sqrt((aVecB.getX() * aVecB.getX()) + (aVecB.getY() * aVecB.getY()) + (aVecB.getZ() * aVecB.getZ())));
 	}
 
 }

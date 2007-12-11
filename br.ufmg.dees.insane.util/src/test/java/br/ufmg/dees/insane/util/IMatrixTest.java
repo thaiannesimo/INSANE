@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -27,588 +27,666 @@ package br.ufmg.dees.insane.util;
 
 import junit.framework.TestCase;
 
-
-/** A class representing IMatrixTest
- * @author CENOURA!!!
+/**
+ * A class representing IMatrixTest.
+ * @author Marcos Fonseca
  * @since 30/09/2005
  */
 public class IMatrixTest extends TestCase {
 
-	/*
-	 * @see TestCase#setUp()
-	 */
+	/** {@inheritDoc} */
+	@Override
 	protected void setUp() throws Exception {
 		super.setUp();
 	}
 
-	/*
-	 * Class under test for void IMatrix(IMatrix)
+	/**
+	 * Class under test for void IMatrix(IMatrix).
 	 */
 	public void testIMatrixIMatrix() {
-		//TODO Implement IMatrix().
+		// TODO Implement IMatrix().
 	}
 
-	/*
-	 * Class under test for void IMatrix(int, int)
+	/**
+	 * Class under test for void IMatrix(int, int).
 	 */
 	public void testIMatrixintint() {
-		//TODO Implement IMatrix().
+		// TODO Implement IMatrix().
 	}
 
-	/*
-	 * Class under test for void IMatrix(int, int, double[])
+	/**
+	 * Class under test for void IMatrix(int, int, double[]).
 	 */
 	public void testIMatrixintintdoubleArray() {
-		//TODO Implement IMatrix().
+		// TODO Implement IMatrix().
 	}
 
-	/*
-	 * Class under test for void add(IMatrix)
+	/**
+	 * Class under test for void add(IMatrix).
 	 */
 	public void testAddIMatrix() {
-		//TODO Implement add().
+		// TODO Implement add().
 	}
 
-	/*
-	 * Class under test for void add(IMatrix, IMatrix)
+	/**
+	 * Class under test for void add(IMatrix, IMatrix).
 	 */
 	public void testAddIMatrixIMatrix() {
-		//TODO Implement add().
+		// TODO Implement add().
 	}
 
-	/*
-	 * Class under test for Object clone()
+	/**
+	 * Class under test for Object clone().
 	 */
 	public void testClone() {
-		//TODO Implement clone().
+		// TODO Implement clone().
 	}
 
-	/*
-	 * Class under test for boolean equals(IMatrix)
+	/**
+	 * Class under test for boolean equals(IMatrix).
 	 */
 	public void testEqualsIMatrix() {
-		//TODO Implement equals().
+		// TODO Implement equals().
 	}
 
-	/*
-	 * Class under test for boolean equals(Object)
+	/**
+	 * Class under test for boolean equals(Object).
 	 */
 	public void testEqualsObject() {
-		//TODO Implement equals().
+		// TODO Implement equals().
 	}
 
-	/*
-	 * Class under test for void getColumn(int, double[])
+	/**
+	 * Class under test for void getColumn(int, double[]).
 	 */
 	public void testGetColumnintdoubleArray() {
-		//TODO Implement getColumn().
+		// TODO Implement getColumn().
 	}
 
-	/*
-	 * Class under test for void getColumn(int, IVector)
+	/**
+	 * Class under test for void getColumn(int, IVector).
 	 */
 	public void testGetColumnintIVector() {
-		//TODO Implement getColumn().
+		// TODO Implement getColumn().
 	}
 
-	/*
-	 * Class under test for void getRow(int, double[])
+	/**
+	 * Class under test for void getRow(int, double[]).
 	 */
 	public void testGetRowintdoubleArray() {
-		//TODO Implement getRow().
+		// TODO Implement getRow().
 	}
 
-	/*
-	 * Class under test for void getRow(int, IVector)
+	/**
+	 * Class under test for void getRow(int, IVector).
 	 */
 	public void testGetRowintIVector() {
-		//TODO Implement getRow().
+		// TODO Implement getRow().
 	}
 
+	/**
+	 * Test method.
+	 */
 	public void testGetElement() {
-		//TODO Implement getElement().
+		// TODO Implement getElement().
 	}
 
+	/**
+	 * Test method.
+	 */
 	public void testGetNumCol() {
-		//TODO Implement getNumCol().
+		// TODO Implement getNumCol().
 	}
 
+	/**
+	 * Test method.
+	 */
 	public void testGetNumRow() {
-		//TODO Implement getNumRow().
+		// TODO Implement getNumRow().
 	}
 
+	/**
+	 * Test method.
+	 */
 	public void testIdentityMinus() {
-		//TODO Implement identityMinus().
+		// TODO Implement identityMinus().
 	}
 
+	/**
+	 * Test method.
+	 */
 	public void testDeterminantLU() {
-		//TODO Implement determinantLU().
+		// TODO Implement determinantLU().
 	}
 
+	/**
+	 * Test method.
+	 */
 	public void testLUD() {
-		//TODO Implement LUD().
+		// TODO Implement LUD().
 	}
 
+	/**
+	 * Test method.
+	 */
 	public void testCholeskyD() {
-		//TODO Implement choleskyD().
+		// TODO Implement choleskyD().
 	}
 
+	/**
+	 * Test method.
+	 */
 	public void testDeterminantCho() {
-		//TODO Implement determinantCho().
+		// TODO Implement determinantCho().
 	}
 
-	/*
-	 * Class under test for IVector mul(IVector)
+	/**
+	 * Class under test for IVector mul(IVector).
 	 */
 	public void testMulIVector() {
-		IMatrix m = new IMatrix(12,12);
+		IMatrix m = new IMatrix(12, 12);
 		m.setIdentity();
 		IVector v = new IVector(12);
-		v.setElement(0,0);
-		v.setElement(1,15);
-		v.setElement(2,-15);
-		v.setElement(3,-600);
-		v.setElement(4,15);
-		v.setElement(5,15);
-		v.setElement(6,0);
-		v.setElement(7,-15);
-		v.setElement(8,15);
-		v.setElement(9,600);
-		v.setElement(10,15);
-		v.setElement(11,15);
-		for (int i = 0; i <12 ; i++) {
-			assertEquals("error", v.getElement(i), m.mul(v).getElement(i),0.0);
+		v.setElement(0, 0);
+		v.setElement(1, 15);
+		v.setElement(2, -15);
+		v.setElement(3, -600);
+		v.setElement(4, 15);
+		v.setElement(5, 15);
+		v.setElement(6, 0);
+		v.setElement(7, -15);
+		v.setElement(8, 15);
+		v.setElement(9, 600);
+		v.setElement(10, 15);
+		v.setElement(11, 15);
+		for (int i = 0; i < 12; i++) {
+			assertEquals("error", v.getElement(i), m.mul(v).getElement(i), 0.0);
 		}
 
 	}
 
-	/*
-	 * Class under test for void mul(IMatrix)
+	/**
+	 * Class under test for void mul(IMatrix).
 	 */
 	public void testMulIMatrix() {
-		IMatrix m = new IMatrix(1,2);
-		m.setElement(0,0,-0.5);
-		m.setElement(0,1,0.5);
-		IMatrix m1 = new IMatrix(2,3);
-		m1.setElement(0,0,-2);
-		m1.setElement(0,1,-2);
-		m1.setElement(0,2,-2);
-		m1.setElement(1,0,4);
-		m1.setElement(1,1,6);
-		m1.setElement(1,2,8);
+		IMatrix m = new IMatrix(1, 2);
+		m.setElement(0, 0, -0.5);
+		m.setElement(0, 1, 0.5);
+		IMatrix m1 = new IMatrix(2, 3);
+		m1.setElement(0, 0, -2);
+		m1.setElement(0, 1, -2);
+		m1.setElement(0, 2, -2);
+		m1.setElement(1, 0, 4);
+		m1.setElement(1, 1, 6);
+		m1.setElement(1, 2, 8);
 		m.mul(m1);
-		IMatrix resp = new IMatrix(1,3);
-		resp.setElement(0,0,3);
-		resp.setElement(0,1,4);
-		resp.setElement(0,2,5);
-		for (int i = 0; i <3 ; i++) {
-			assertEquals("error", resp.getElement(0,i), m.getElement(0,i),0.0);
+		IMatrix resp = new IMatrix(1, 3);
+		resp.setElement(0, 0, 3);
+		resp.setElement(0, 1, 4);
+		resp.setElement(0, 2, 5);
+		for (int i = 0; i < 3; i++) {
+			assertEquals("error", resp.getElement(0, i), m.getElement(0, i), 0.0);
 		}
 	}
 
-	/*
-	 * Class under test for void mul(IMatrix, IMatrix)
+	/**
+	 * Class under test for void mul(IMatrix, IMatrix).
 	 */
 	public void testMulIMatrixIMatrix() {
-		IMatrix m = new IMatrix(1,2);
-		m.setElement(0,0,-0.5);
-		m.setElement(0,1,0.5);
-		IMatrix m1 = new IMatrix(2,3);
-		m1.setElement(0,0,-2);
-		m1.setElement(0,1,-2);
-		m1.setElement(0,2,-2);
-		m1.setElement(1,0,4);
-		m1.setElement(1,1,6);
-		m1.setElement(1,2,8);
-		IMatrix m2 = new IMatrix(1,3);
-		m2.mul(m,m1);
-		IMatrix resp = new IMatrix(1,3);
-		resp.setElement(0,0,3);
-		resp.setElement(0,1,4);
-		resp.setElement(0,2,5);
-		for (int i = 0; i <3 ; i++) {
-			assertEquals("error", resp.getElement(0,i), m2.getElement(0,i),0.0);
+		IMatrix m = new IMatrix(1, 2);
+		m.setElement(0, 0, -0.5);
+		m.setElement(0, 1, 0.5);
+		IMatrix m1 = new IMatrix(2, 3);
+		m1.setElement(0, 0, -2);
+		m1.setElement(0, 1, -2);
+		m1.setElement(0, 2, -2);
+		m1.setElement(1, 0, 4);
+		m1.setElement(1, 1, 6);
+		m1.setElement(1, 2, 8);
+		IMatrix m2 = new IMatrix(1, 3);
+		m2.mul(m, m1);
+		IMatrix resp = new IMatrix(1, 3);
+		resp.setElement(0, 0, 3);
+		resp.setElement(0, 1, 4);
+		resp.setElement(0, 2, 5);
+		for (int i = 0; i < 3; i++) {
+			assertEquals("error", resp.getElement(0, i), m2.getElement(0, i), 0.0);
 		}
 	}
 
-	/*
-	 * Class under test for void mul(IVector, IVector)
+	/**
+	 * Class under test for void mul(IVector, IVector).
 	 */
 	public void testMulIVectorIVector() {
-		//TODO Implement mul().
+		// TODO Implement mul().
 	}
 
+	/**
+	 * Test method.
+	 */
 	public void testMulTransposeBoth() {
-		//TODO Implement mulTransposeBoth().
+		// TODO Implement mulTransposeBoth().
 	}
 
+	/**
+	 * Test method.
+	 */
 	public void testMulTransposeLeft() {
-		IMatrix m = new IMatrix(2,1);
-		m.setElement(0,0,-0.5);
-		m.setElement(1,0,0.5);
-		IMatrix m1 = new IMatrix(2,3);
-		m1.setElement(0,0,-2);
-		m1.setElement(0,1,-2);
-		m1.setElement(0,2,-2);
-		m1.setElement(1,0,4);
-		m1.setElement(1,1,6);
-		m1.setElement(1,2,8);
-		IMatrix m2 = new IMatrix(1,3);
-		m2.mulTransposeLeft(m,m1);
-		IMatrix resp = new IMatrix(1,3);
-		resp.setElement(0,0,3);
-		resp.setElement(0,1,4);
-		resp.setElement(0,2,5);
-		for (int i = 0; i <3 ; i++) {
-			assertEquals("error", resp.getElement(0,i), m2.getElement(0,i),0.0);
+		IMatrix m = new IMatrix(2, 1);
+		m.setElement(0, 0, -0.5);
+		m.setElement(1, 0, 0.5);
+		IMatrix m1 = new IMatrix(2, 3);
+		m1.setElement(0, 0, -2);
+		m1.setElement(0, 1, -2);
+		m1.setElement(0, 2, -2);
+		m1.setElement(1, 0, 4);
+		m1.setElement(1, 1, 6);
+		m1.setElement(1, 2, 8);
+		IMatrix m2 = new IMatrix(1, 3);
+		m2.mulTransposeLeft(m, m1);
+		IMatrix resp = new IMatrix(1, 3);
+		resp.setElement(0, 0, 3);
+		resp.setElement(0, 1, 4);
+		resp.setElement(0, 2, 5);
+		for (int i = 0; i < 3; i++) {
+			assertEquals("error", resp.getElement(0, i), m2.getElement(0, i), 0.0);
 		}
 	}
 
+	/**
+	 * Test method.
+	 */
 	public void testMulTransposeRight() {
-		//TODO Implement mulTransposeRight().
+		// TODO Implement mulTransposeRight().
 	}
 
-	/*
-	 * Class under test for void negate()
+	/**
+	 * Class under test for void negate().
 	 */
 	public void testNegate() {
-		//TODO Implement negate().
+		// TODO Implement negate().
 	}
 
-	/*
-	 * Class under test for void negate(IMatrix)
+	/**
+	 * Class under test for void negate(IMatrix).
 	 */
 	public void testNegateIMatrix() {
-		//TODO Implement negate().
+		// TODO Implement negate().
 	}
 
-	/*
-	 * Class under test for void set(double[])
+	/**
+	 * Class under test for void set(double[]).
 	 */
 	public void testSetdoubleArray() {
-		//TODO Implement set().
+		// TODO Implement set().
 	}
 
-	/*
-	 * Class under test for void set(IMatrix)
+	/**
+	 * Class under test for void set(IMatrix).
 	 */
 	public void testSetIMatrix() {
-		//TODO Implement set().
+		// TODO Implement set().
 	}
 
-	/*
-	 * Class under test for void setColumn(int, double[])
+	/**
+	 * Class under test for void setColumn(int, double[]).
 	 */
 	public void testSetColumnintdoubleArray() {
-		//TODO Implement setColumn().
+		// TODO Implement setColumn().
 	}
 
-	/*
-	 * Class under test for void setColumn(int, IVector)
+	/**
+	 * Class under test for void setColumn(int, IVector).
 	 */
 	public void testSetColumnintIVector() {
-		//TODO Implement setColumn().
+		// TODO Implement setColumn().
 	}
 
+	/**
+	 * Test method.
+	 */
 	public void testSetElement() {
-		//TODO Implement setElement().
+		// TODO Implement setElement().
 	}
 
+	/**
+	 * Test method.
+	 */
 	public void testSetIdentity() {
-		//TODO Implement setIdentity().
+		// TODO Implement setIdentity().
 	}
 
-	/*
-	 * Class under test for void setRow(int, double[])
+	/**
+	 * Class under test for void setRow(int, double[]).
 	 */
 	public void testSetRowintdoubleArray() {
-		//TODO Implement setRow().
+		// TODO Implement setRow().
 	}
 
-	/*
-	 * Class under test for void setRow(int, IVector)
+	/**
+	 * Class under test for void setRow(int, IVector).
 	 */
 	public void testSetRowintIVector() {
-		//TODO Implement setRow().
+		// TODO Implement setRow().
 	}
 
+	/**
+	 * Test method.
+	 */
 	public void testSetScale() {
-		//TODO Implement setScale().
+		// TODO Implement setScale().
 	}
 
+	/**
+	 * Test method.
+	 */
 	public void testSetSize1() {
-		IMatrix m = new IMatrix(3,3);
-		m.setElement(0,0,1);
-		m.setElement(0,1,2);
-		m.setElement(0,2,3);
-		m.setElement(1,0,4);
-		m.setElement(1,1,5);
-		m.setElement(1,2,6);
-		m.setElement(2,0,7);
-		m.setElement(2,1,8);
-		m.setElement(2,2,9);
-		m.setSize(2,2);
-		assertEquals("error", 1.0, m.getElement(0,0), 0.1);
-		assertEquals("error", 2.0, m.getElement(0,1), 0.1);
-		assertEquals("error", 4.0, m.getElement(1,0), 0.1);
-		assertEquals("error", 5.0, m.getElement(1,1), 0.1);
+		IMatrix m = new IMatrix(3, 3);
+		m.setElement(0, 0, 1);
+		m.setElement(0, 1, 2);
+		m.setElement(0, 2, 3);
+		m.setElement(1, 0, 4);
+		m.setElement(1, 1, 5);
+		m.setElement(1, 2, 6);
+		m.setElement(2, 0, 7);
+		m.setElement(2, 1, 8);
+		m.setElement(2, 2, 9);
+		m.setSize(2, 2);
+		assertEquals("error", 1.0, m.getElement(0, 0), 0.1);
+		assertEquals("error", 2.0, m.getElement(0, 1), 0.1);
+		assertEquals("error", 4.0, m.getElement(1, 0), 0.1);
+		assertEquals("error", 5.0, m.getElement(1, 1), 0.1);
 	}
 
+	/**
+	 * Test method.
+	 */
 	public void testSetSize2() {
-		IMatrix m = new IMatrix(3,3);
-		m.setElement(0,0,1);
-		m.setElement(0,1,2);
-		m.setElement(0,2,3);
-		m.setElement(1,0,4);
-		m.setElement(1,1,5);
-		m.setElement(1,2,6);
-		m.setElement(2,0,7);
-		m.setElement(2,1,8);
-		m.setElement(2,2,9);
-		m.setSize(4,2);
-		assertEquals("error", 1.0, m.getElement(0,0), 0.1);
-		assertEquals("error", 2.0, m.getElement(0,1), 0.1);
-		assertEquals("error", 4.0, m.getElement(1,0), 0.1);
-		assertEquals("error", 5.0, m.getElement(1,1), 0.1);
-		assertEquals("error", 7.0, m.getElement(2,0), 0.1);
-		assertEquals("error", 8.0, m.getElement(2,1), 0.1);
-		assertEquals("error", 0.0, m.getElement(3,0), 0.1);
-		assertEquals("error", 0.0, m.getElement(3,1), 0.1);
+		IMatrix m = new IMatrix(3, 3);
+		m.setElement(0, 0, 1);
+		m.setElement(0, 1, 2);
+		m.setElement(0, 2, 3);
+		m.setElement(1, 0, 4);
+		m.setElement(1, 1, 5);
+		m.setElement(1, 2, 6);
+		m.setElement(2, 0, 7);
+		m.setElement(2, 1, 8);
+		m.setElement(2, 2, 9);
+		m.setSize(4, 2);
+		assertEquals("error", 1.0, m.getElement(0, 0), 0.1);
+		assertEquals("error", 2.0, m.getElement(0, 1), 0.1);
+		assertEquals("error", 4.0, m.getElement(1, 0), 0.1);
+		assertEquals("error", 5.0, m.getElement(1, 1), 0.1);
+		assertEquals("error", 7.0, m.getElement(2, 0), 0.1);
+		assertEquals("error", 8.0, m.getElement(2, 1), 0.1);
+		assertEquals("error", 0.0, m.getElement(3, 0), 0.1);
+		assertEquals("error", 0.0, m.getElement(3, 1), 0.1);
 	}
 
+	/**
+	 * Test method.
+	 */
 	public void testSetSize3() {
-		IMatrix m = new IMatrix(3,3);
-		m.setElement(0,0,1);
-		m.setElement(0,1,2);
-		m.setElement(0,2,3);
-		m.setElement(1,0,4);
-		m.setElement(1,1,5);
-		m.setElement(1,2,6);
-		m.setElement(2,0,7);
-		m.setElement(2,1,8);
-		m.setElement(2,2,9);
-		m.setSize(3,1);
-		assertEquals("error", 1.0, m.getElement(0,0), 0.1);
-		assertEquals("error", 4.0, m.getElement(1,0), 0.1);
-		assertEquals("error", 7.0, m.getElement(2,0), 0.1);
+		IMatrix m = new IMatrix(3, 3);
+		m.setElement(0, 0, 1);
+		m.setElement(0, 1, 2);
+		m.setElement(0, 2, 3);
+		m.setElement(1, 0, 4);
+		m.setElement(1, 1, 5);
+		m.setElement(1, 2, 6);
+		m.setElement(2, 0, 7);
+		m.setElement(2, 1, 8);
+		m.setElement(2, 2, 9);
+		m.setSize(3, 1);
+		assertEquals("error", 1.0, m.getElement(0, 0), 0.1);
+		assertEquals("error", 4.0, m.getElement(1, 0), 0.1);
+		assertEquals("error", 7.0, m.getElement(2, 0), 0.1);
 	}
 
+	/**
+	 * Test method.
+	 */
 	public void testSetSize4() {
-		IMatrix m = new IMatrix(3,3);
-		m.setElement(0,0,1);
-		m.setElement(0,1,2);
-		m.setElement(0,2,3);
-		m.setElement(1,0,4);
-		m.setElement(1,1,5);
-		m.setElement(1,2,6);
-		m.setElement(2,0,7);
-		m.setElement(2,1,8);
-		m.setElement(2,2,9);
-		m.setSize(2,4);
-		assertEquals("error", 1.0, m.getElement(0,0), 0.1);
-		assertEquals("error", 2.0, m.getElement(0,1), 0.1);
-		assertEquals("error", 3.0, m.getElement(0,2), 0.1);
-		assertEquals("error", 0.0, m.getElement(0,3), 0.1);
-		assertEquals("error", 4.0, m.getElement(1,0), 0.1);
-		assertEquals("error", 5.0, m.getElement(1,1), 0.1);
-		assertEquals("error", 6.0, m.getElement(1,2), 0.1);
-		assertEquals("error", 0.0, m.getElement(1,3), 0.1);
+		IMatrix m = new IMatrix(3, 3);
+		m.setElement(0, 0, 1);
+		m.setElement(0, 1, 2);
+		m.setElement(0, 2, 3);
+		m.setElement(1, 0, 4);
+		m.setElement(1, 1, 5);
+		m.setElement(1, 2, 6);
+		m.setElement(2, 0, 7);
+		m.setElement(2, 1, 8);
+		m.setElement(2, 2, 9);
+		m.setSize(2, 4);
+		assertEquals("error", 1.0, m.getElement(0, 0), 0.1);
+		assertEquals("error", 2.0, m.getElement(0, 1), 0.1);
+		assertEquals("error", 3.0, m.getElement(0, 2), 0.1);
+		assertEquals("error", 0.0, m.getElement(0, 3), 0.1);
+		assertEquals("error", 4.0, m.getElement(1, 0), 0.1);
+		assertEquals("error", 5.0, m.getElement(1, 1), 0.1);
+		assertEquals("error", 6.0, m.getElement(1, 2), 0.1);
+		assertEquals("error", 0.0, m.getElement(1, 3), 0.1);
 	}
 
+	/**
+	 * Test method.
+	 */
 	public void testSetSize5() {
-		IMatrix m = new IMatrix(3,3);
-		m.setElement(0,0,1);
-		m.setElement(0,1,2);
-		m.setElement(0,2,3);
-		m.setElement(1,0,4);
-		m.setElement(1,1,5);
-		m.setElement(1,2,6);
-		m.setElement(2,0,7);
-		m.setElement(2,1,8);
-		m.setElement(2,2,9);
-		m.setSize(4,4);
-		assertEquals("error", 1.0, m.getElement(0,0), 0.1);
-		assertEquals("error", 2.0, m.getElement(0,1), 0.1);
-		assertEquals("error", 3.0, m.getElement(0,2), 0.1);
-		assertEquals("error", 0.0, m.getElement(0,3), 0.1);
-		assertEquals("error", 4.0, m.getElement(1,0), 0.1);
-		assertEquals("error", 5.0, m.getElement(1,1), 0.1);
-		assertEquals("error", 6.0, m.getElement(1,2), 0.1);
-		assertEquals("error", 0.0, m.getElement(1,3), 0.1);
-		assertEquals("error", 7.0, m.getElement(2,0), 0.1);
-		assertEquals("error", 8.0, m.getElement(2,1), 0.1);
-		assertEquals("error", 9.0, m.getElement(2,2), 0.1);
-		assertEquals("error", 0.0, m.getElement(2,3), 0.1);
-		assertEquals("error", 0.0, m.getElement(3,0), 0.1);
-		assertEquals("error", 0.0, m.getElement(3,1), 0.1);
-		assertEquals("error", 0.0, m.getElement(3,2), 0.1);
-		assertEquals("error", 0.0, m.getElement(3,3), 0.1);
+		IMatrix m = new IMatrix(3, 3);
+		m.setElement(0, 0, 1);
+		m.setElement(0, 1, 2);
+		m.setElement(0, 2, 3);
+		m.setElement(1, 0, 4);
+		m.setElement(1, 1, 5);
+		m.setElement(1, 2, 6);
+		m.setElement(2, 0, 7);
+		m.setElement(2, 1, 8);
+		m.setElement(2, 2, 9);
+		m.setSize(4, 4);
+		assertEquals("error", 1.0, m.getElement(0, 0), 0.1);
+		assertEquals("error", 2.0, m.getElement(0, 1), 0.1);
+		assertEquals("error", 3.0, m.getElement(0, 2), 0.1);
+		assertEquals("error", 0.0, m.getElement(0, 3), 0.1);
+		assertEquals("error", 4.0, m.getElement(1, 0), 0.1);
+		assertEquals("error", 5.0, m.getElement(1, 1), 0.1);
+		assertEquals("error", 6.0, m.getElement(1, 2), 0.1);
+		assertEquals("error", 0.0, m.getElement(1, 3), 0.1);
+		assertEquals("error", 7.0, m.getElement(2, 0), 0.1);
+		assertEquals("error", 8.0, m.getElement(2, 1), 0.1);
+		assertEquals("error", 9.0, m.getElement(2, 2), 0.1);
+		assertEquals("error", 0.0, m.getElement(2, 3), 0.1);
+		assertEquals("error", 0.0, m.getElement(3, 0), 0.1);
+		assertEquals("error", 0.0, m.getElement(3, 1), 0.1);
+		assertEquals("error", 0.0, m.getElement(3, 2), 0.1);
+		assertEquals("error", 0.0, m.getElement(3, 3), 0.1);
 	}
 
+	/**
+	 * Test method.
+	 */
 	public void testSetSize6() {
-		IMatrix m = new IMatrix(3,3);
-		m.setElement(0,0,1);
-		m.setElement(0,1,2);
-		m.setElement(0,2,3);
-		m.setElement(1,0,4);
-		m.setElement(1,1,5);
-		m.setElement(1,2,6);
-		m.setElement(2,0,7);
-		m.setElement(2,1,8);
-		m.setElement(2,2,9);
-		m.setSize(3,4);
-		assertEquals("error", 1.0, m.getElement(0,0), 0.1);
-		assertEquals("error", 2.0, m.getElement(0,1), 0.1);
-		assertEquals("error", 3.0, m.getElement(0,2), 0.1);
-		assertEquals("error", 0.0, m.getElement(0,3), 0.1);
-		assertEquals("error", 4.0, m.getElement(1,0), 0.1);
-		assertEquals("error", 5.0, m.getElement(1,1), 0.1);
-		assertEquals("error", 6.0, m.getElement(1,2), 0.1);
-		assertEquals("error", 0.0, m.getElement(1,3), 0.1);
-		assertEquals("error", 7.0, m.getElement(2,0), 0.1);
-		assertEquals("error", 8.0, m.getElement(2,1), 0.1);
-		assertEquals("error", 9.0, m.getElement(2,2), 0.1);
-		assertEquals("error", 0.0, m.getElement(2,3), 0.1);
+		IMatrix m = new IMatrix(3, 3);
+		m.setElement(0, 0, 1);
+		m.setElement(0, 1, 2);
+		m.setElement(0, 2, 3);
+		m.setElement(1, 0, 4);
+		m.setElement(1, 1, 5);
+		m.setElement(1, 2, 6);
+		m.setElement(2, 0, 7);
+		m.setElement(2, 1, 8);
+		m.setElement(2, 2, 9);
+		m.setSize(3, 4);
+		assertEquals("error", 1.0, m.getElement(0, 0), 0.1);
+		assertEquals("error", 2.0, m.getElement(0, 1), 0.1);
+		assertEquals("error", 3.0, m.getElement(0, 2), 0.1);
+		assertEquals("error", 0.0, m.getElement(0, 3), 0.1);
+		assertEquals("error", 4.0, m.getElement(1, 0), 0.1);
+		assertEquals("error", 5.0, m.getElement(1, 1), 0.1);
+		assertEquals("error", 6.0, m.getElement(1, 2), 0.1);
+		assertEquals("error", 0.0, m.getElement(1, 3), 0.1);
+		assertEquals("error", 7.0, m.getElement(2, 0), 0.1);
+		assertEquals("error", 8.0, m.getElement(2, 1), 0.1);
+		assertEquals("error", 9.0, m.getElement(2, 2), 0.1);
+		assertEquals("error", 0.0, m.getElement(2, 3), 0.1);
 	}
 
+	/**
+	 * Test method.
+	 */
 	public void testSetSize7() {
-		IMatrix m = new IMatrix(3,3);
-		m.setElement(0,0,1);
-		m.setElement(0,1,2);
-		m.setElement(0,2,3);
-		m.setElement(1,0,4);
-		m.setElement(1,1,5);
-		m.setElement(1,2,6);
-		m.setElement(2,0,7);
-		m.setElement(2,1,8);
-		m.setElement(2,2,9);
-		m.setSize(4,3);
-		assertEquals("error", 1.0, m.getElement(0,0), 0.1);
-		assertEquals("error", 2.0, m.getElement(0,1), 0.1);
-		assertEquals("error", 3.0, m.getElement(0,2), 0.1);
-		assertEquals("error", 4.0, m.getElement(1,0), 0.1);
-		assertEquals("error", 5.0, m.getElement(1,1), 0.1);
-		assertEquals("error", 6.0, m.getElement(1,2), 0.1);
-		assertEquals("error", 7.0, m.getElement(2,0), 0.1);
-		assertEquals("error", 8.0, m.getElement(2,1), 0.1);
-		assertEquals("error", 9.0, m.getElement(2,2), 0.1);
-		assertEquals("error", 0.0, m.getElement(3,0), 0.1);
-		assertEquals("error", 0.0, m.getElement(3,1), 0.1);
-		assertEquals("error", 0.0, m.getElement(3,2), 0.1);
+		IMatrix m = new IMatrix(3, 3);
+		m.setElement(0, 0, 1);
+		m.setElement(0, 1, 2);
+		m.setElement(0, 2, 3);
+		m.setElement(1, 0, 4);
+		m.setElement(1, 1, 5);
+		m.setElement(1, 2, 6);
+		m.setElement(2, 0, 7);
+		m.setElement(2, 1, 8);
+		m.setElement(2, 2, 9);
+		m.setSize(4, 3);
+		assertEquals("error", 1.0, m.getElement(0, 0), 0.1);
+		assertEquals("error", 2.0, m.getElement(0, 1), 0.1);
+		assertEquals("error", 3.0, m.getElement(0, 2), 0.1);
+		assertEquals("error", 4.0, m.getElement(1, 0), 0.1);
+		assertEquals("error", 5.0, m.getElement(1, 1), 0.1);
+		assertEquals("error", 6.0, m.getElement(1, 2), 0.1);
+		assertEquals("error", 7.0, m.getElement(2, 0), 0.1);
+		assertEquals("error", 8.0, m.getElement(2, 1), 0.1);
+		assertEquals("error", 9.0, m.getElement(2, 2), 0.1);
+		assertEquals("error", 0.0, m.getElement(3, 0), 0.1);
+		assertEquals("error", 0.0, m.getElement(3, 1), 0.1);
+		assertEquals("error", 0.0, m.getElement(3, 2), 0.1);
 	}
 
+	/**
+	 * Test method.
+	 */
 	public void testSetSize8() {
-		IMatrix m = new IMatrix(3,3);
-		m.setElement(0,0,1);
-		m.setElement(0,1,2);
-		m.setElement(0,2,3);
-		m.setElement(1,0,4);
-		m.setElement(1,1,5);
-		m.setElement(1,2,6);
-		m.setElement(2,0,7);
-		m.setElement(2,1,8);
-		m.setElement(2,2,9);
-		m.setSize(1,3);
-		assertEquals("error", 1.0, m.getElement(0,0), 0.1);
-		assertEquals("error", 2.0, m.getElement(0,1), 0.1);
-		assertEquals("error", 3.0, m.getElement(0,2), 0.1);
+		IMatrix m = new IMatrix(3, 3);
+		m.setElement(0, 0, 1);
+		m.setElement(0, 1, 2);
+		m.setElement(0, 2, 3);
+		m.setElement(1, 0, 4);
+		m.setElement(1, 1, 5);
+		m.setElement(1, 2, 6);
+		m.setElement(2, 0, 7);
+		m.setElement(2, 1, 8);
+		m.setElement(2, 2, 9);
+		m.setSize(1, 3);
+		assertEquals("error", 1.0, m.getElement(0, 0), 0.1);
+		assertEquals("error", 2.0, m.getElement(0, 1), 0.1);
+		assertEquals("error", 3.0, m.getElement(0, 2), 0.1);
 	}
 
-
-
+	/**
+	 * Test method.
+	 */
 	public void testSetZero() {
-		//TODO Implement setZero().
+		// TODO Implement setZero().
 	}
 
-	/*
-	 * Class under test for void sub(IMatrix)
+	/**
+	 * Class under test for void sub(IMatrix).
 	 */
 	public void testSubIMatrix() {
-		//TODO Implement sub().
+		// TODO Implement sub().
 	}
 
-	/*
-	 * Class under test for void sub(IMatrix, IMatrix)
+	/**
+	 * Class under test for void sub(IMatrix, IMatrix).
 	 */
 	public void testSubIMatrixIMatrix() {
-		//TODO Implement sub().
+		// TODO Implement sub().
 	}
 
-	/*
-	 * Class under test for void transpose()
+	/**
+	 * Class under test for void transpose().
 	 */
 	public void testTranspose() {
-		IMatrix m = new IMatrix(2,3);
-		m.setElement(0,0,1);
-		m.setElement(0,1,2);
-		m.setElement(0,2,3);
-		m.setElement(1,0,4);
-		m.setElement(1,1,5);
-		m.setElement(1,2,6);
-		IMatrix resp = new IMatrix(3,2);
-		resp.setElement(0,0,1);
-		resp.setElement(1,0,2);
-		resp.setElement(2,0,3);
-		resp.setElement(0,1,4);
-		resp.setElement(1,1,5);
-		resp.setElement(2,1,6);
+		IMatrix m = new IMatrix(2, 3);
+		m.setElement(0, 0, 1);
+		m.setElement(0, 1, 2);
+		m.setElement(0, 2, 3);
+		m.setElement(1, 0, 4);
+		m.setElement(1, 1, 5);
+		m.setElement(1, 2, 6);
+		IMatrix resp = new IMatrix(3, 2);
+		resp.setElement(0, 0, 1);
+		resp.setElement(1, 0, 2);
+		resp.setElement(2, 0, 3);
+		resp.setElement(0, 1, 4);
+		resp.setElement(1, 1, 5);
+		resp.setElement(2, 1, 6);
 		m.transpose();
-		assertEquals("error", 1.0, m.getElement(0,0), 0.1);
-		assertEquals("error", 2.0, m.getElement(1,0), 0.1);
-		assertEquals("error", 3.0, m.getElement(2,0), 0.1);
-		assertEquals("error", 4.0, m.getElement(0,1), 0.1);
-		assertEquals("error", 5.0, m.getElement(1,1), 0.1);
-		assertEquals("error", 6.0, m.getElement(2,1), 0.1);
+		assertEquals("error", 1.0, m.getElement(0, 0), 0.1);
+		assertEquals("error", 2.0, m.getElement(1, 0), 0.1);
+		assertEquals("error", 3.0, m.getElement(2, 0), 0.1);
+		assertEquals("error", 4.0, m.getElement(0, 1), 0.1);
+		assertEquals("error", 5.0, m.getElement(1, 1), 0.1);
+		assertEquals("error", 6.0, m.getElement(2, 1), 0.1);
 	}
 
-	/*
-	 * Class under test for void transpose(IMatrix)
+	/**
+	 * Class under test for void transpose(IMatrix).
 	 */
 	public void testTransposeIMatrix() {
-		IMatrix m = new IMatrix(2,3);
-		m.setElement(0,0,1);
-		m.setElement(0,1,2);
-		m.setElement(0,2,3);
-		m.setElement(1,0,4);
-		m.setElement(1,1,5);
-		m.setElement(1,2,6);
-		IMatrix m1 = new IMatrix(4,4);
-		IMatrix resp = new IMatrix(3,2);
-		resp.setElement(0,0,1);
-		resp.setElement(1,0,2);
-		resp.setElement(2,0,3);
-		resp.setElement(0,1,4);
-		resp.setElement(1,1,5);
-		resp.setElement(2,1,6);
+		IMatrix m = new IMatrix(2, 3);
+		m.setElement(0, 0, 1);
+		m.setElement(0, 1, 2);
+		m.setElement(0, 2, 3);
+		m.setElement(1, 0, 4);
+		m.setElement(1, 1, 5);
+		m.setElement(1, 2, 6);
+		IMatrix m1 = new IMatrix(4, 4);
+		IMatrix resp = new IMatrix(3, 2);
+		resp.setElement(0, 0, 1);
+		resp.setElement(1, 0, 2);
+		resp.setElement(2, 0, 3);
+		resp.setElement(0, 1, 4);
+		resp.setElement(1, 1, 5);
+		resp.setElement(2, 1, 6);
 		m1.transpose(m);
-		assertEquals("error", 1.0, m1.getElement(0,0), 0.1);
-		assertEquals("error", 2.0, m1.getElement(1,0), 0.1);
-		assertEquals("error", 3.0, m1.getElement(2,0), 0.1);
-		assertEquals("error", 4.0, m1.getElement(0,1), 0.1);
-		assertEquals("error", 5.0, m1.getElement(1,1), 0.1);
-		assertEquals("error", 6.0, m1.getElement(2,1), 0.1);
+		assertEquals("error", 1.0, m1.getElement(0, 0), 0.1);
+		assertEquals("error", 2.0, m1.getElement(1, 0), 0.1);
+		assertEquals("error", 3.0, m1.getElement(2, 0), 0.1);
+		assertEquals("error", 4.0, m1.getElement(0, 1), 0.1);
+		assertEquals("error", 5.0, m1.getElement(1, 1), 0.1);
+		assertEquals("error", 6.0, m1.getElement(2, 1), 0.1);
 	}
 
+	/**
+	 * Test method.
+	 */
 	public void testCopySubMatrix() {
-		//TODO Implement copySubMatrix().
+		// TODO Implement copySubMatrix().
 	}
 
+	/**
+	 * Test method.
+	 */
 	public void testToVector() {
-		//TODO Implement toVector().
+		// TODO Implement toVector().
 	}
 
+	/**
+	 * Test method.
+	 */
 	public void testToDoubleArray() {
-		//TODO Implement toDoubleArray().
+		// TODO Implement toDoubleArray().
 	}
 
-	public void testKroneckerProduct(){
-		IMatrix a0 = new IMatrix(2,2);
+	/**
+	 * Test method.
+	 */
+	public void testKroneckerProduct() {
+		IMatrix a0 = new IMatrix(2, 2);
 		a0.setElement(0, 0, 1);
 		a0.setElement(0, 1, 2);
 		a0.setElement(1, 0, 0);
 		a0.setElement(1, 1, -1);
 
-		IMatrix b0 = new IMatrix(2,3);
+		IMatrix b0 = new IMatrix(2, 3);
 		b0.setElement(0, 0, 1);
 		b0.setElement(0, 1, 2);
 		b0.setElement(0, 2, 3);
@@ -616,99 +694,92 @@ public class IMatrixTest extends TestCase {
 		b0.setElement(1, 1, 5);
 		b0.setElement(1, 2, 6);
 
-
-		IMatrix a1 = new IMatrix(4,1);
+		IMatrix a1 = new IMatrix(4, 1);
 		a1.setElement(0, 0, 1);
 		a1.setElement(1, 0, 0);
 		a1.setElement(2, 0, 0);
 		a1.setElement(3, 0, 0);
 
-		IMatrix b1 = new IMatrix(2,1);
+		IMatrix b1 = new IMatrix(2, 1);
 		b1.setElement(0, 0, 1);
 		b1.setElement(1, 0, 0);
-		
-		IMatrix a2 = new IMatrix(2,2);
+
+		IMatrix a2 = new IMatrix(2, 2);
 		a2.setElement(0, 0, -4);
 		a2.setElement(0, 1, 1);
 		a2.setElement(1, 0, 5);
 		a2.setElement(1, 1, 0);
 
-		IMatrix b2 = new IMatrix(2,2);
+		IMatrix b2 = new IMatrix(2, 2);
 		b2.setElement(0, 0, 3);
 		b2.setElement(0, 1, 0);
 		b2.setElement(1, 0, 10);
 		b2.setElement(1, 1, 2);
-	
+
 		IMatrix aux = a0.kroneckerProduct(b0);
-		
-		assertEquals("error", 1.0 , aux.getElement(0,0), 0.0001);
-		assertEquals("error", 4.0 , aux.getElement(1,0), 0.0001);
-		assertEquals("error", 0.0 , aux.getElement(2,0), 0.0001);
-		assertEquals("error", 0.0 , aux.getElement(3,0), 0.0001);
 
-		assertEquals("error", 2.0 , aux.getElement(0,1), 0.0001);
-		assertEquals("error", 5.0 , aux.getElement(1,1), 0.0001);
-		assertEquals("error", 0.0 , aux.getElement(2,1), 0.0001);
-		assertEquals("error", 0.0 , aux.getElement(3,1), 0.0001);
+		assertEquals("error", 1.0, aux.getElement(0, 0), 0.0001);
+		assertEquals("error", 4.0, aux.getElement(1, 0), 0.0001);
+		assertEquals("error", 0.0, aux.getElement(2, 0), 0.0001);
+		assertEquals("error", 0.0, aux.getElement(3, 0), 0.0001);
 
-		assertEquals("error", 3.0 , aux.getElement(0,2), 0.0001);
-		assertEquals("error", 6.0 , aux.getElement(1,2), 0.0001);
-		assertEquals("error", 0.0 , aux.getElement(2,2), 0.0001);
-		assertEquals("error", 0.0 , aux.getElement(3,2), 0.0001);       
+		assertEquals("error", 2.0, aux.getElement(0, 1), 0.0001);
+		assertEquals("error", 5.0, aux.getElement(1, 1), 0.0001);
+		assertEquals("error", 0.0, aux.getElement(2, 1), 0.0001);
+		assertEquals("error", 0.0, aux.getElement(3, 1), 0.0001);
 
+		assertEquals("error", 3.0, aux.getElement(0, 2), 0.0001);
+		assertEquals("error", 6.0, aux.getElement(1, 2), 0.0001);
+		assertEquals("error", 0.0, aux.getElement(2, 2), 0.0001);
+		assertEquals("error", 0.0, aux.getElement(3, 2), 0.0001);
 
-		assertEquals("error", 2.0 , aux.getElement(0,3), 0.0001);
-		assertEquals("error", 8.0 , aux.getElement(1,3), 0.0001);
-		assertEquals("error", -1.0 , aux.getElement(2,3), 0.0001);
-		assertEquals("error", -4.0 , aux.getElement(3,3), 0.0001);
+		assertEquals("error", 2.0, aux.getElement(0, 3), 0.0001);
+		assertEquals("error", 8.0, aux.getElement(1, 3), 0.0001);
+		assertEquals("error", -1.0, aux.getElement(2, 3), 0.0001);
+		assertEquals("error", -4.0, aux.getElement(3, 3), 0.0001);
 
-		assertEquals("error", 4.0 , aux.getElement(0,4), 0.0001);
-		assertEquals("error", 10.0 , aux.getElement(1,4), 0.0001);
-		assertEquals("error", -2.0 , aux.getElement(2,4), 0.0001);
-		assertEquals("error", -5.0 , aux.getElement(3,4), 0.0001);
+		assertEquals("error", 4.0, aux.getElement(0, 4), 0.0001);
+		assertEquals("error", 10.0, aux.getElement(1, 4), 0.0001);
+		assertEquals("error", -2.0, aux.getElement(2, 4), 0.0001);
+		assertEquals("error", -5.0, aux.getElement(3, 4), 0.0001);
 
-		assertEquals("error", 6.0 , aux.getElement(0,5), 0.0001);
-		assertEquals("error", 12.0 , aux.getElement(1,5), 0.0001);
-		assertEquals("error", -3.0 , aux.getElement(2,5), 0.0001);
-		assertEquals("error", -6.0 , aux.getElement(3,5), 0.0001);
-		
-		
+		assertEquals("error", 6.0, aux.getElement(0, 5), 0.0001);
+		assertEquals("error", 12.0, aux.getElement(1, 5), 0.0001);
+		assertEquals("error", -3.0, aux.getElement(2, 5), 0.0001);
+		assertEquals("error", -6.0, aux.getElement(3, 5), 0.0001);
+
 		IMatrix aux1 = a1.kroneckerProduct(b1);
 
-		assertEquals("error", 1.0 , aux1.getElement(0,0), 0.0001);
-		assertEquals("error", 0.0 , aux1.getElement(1,0), 0.0001);
-		assertEquals("error", 0.0 , aux1.getElement(2,0), 0.0001);
-		assertEquals("error", 0.0 , aux1.getElement(3,0), 0.0001);
-		assertEquals("error", 0.0 , aux1.getElement(4,0), 0.0001);
-		assertEquals("error", 0.0 , aux1.getElement(5,0), 0.0001);
-		assertEquals("error", 0.0 , aux1.getElement(6,0), 0.0001);
-		assertEquals("error", 0.0 , aux1.getElement(7,0), 0.0001);
+		assertEquals("error", 1.0, aux1.getElement(0, 0), 0.0001);
+		assertEquals("error", 0.0, aux1.getElement(1, 0), 0.0001);
+		assertEquals("error", 0.0, aux1.getElement(2, 0), 0.0001);
+		assertEquals("error", 0.0, aux1.getElement(3, 0), 0.0001);
+		assertEquals("error", 0.0, aux1.getElement(4, 0), 0.0001);
+		assertEquals("error", 0.0, aux1.getElement(5, 0), 0.0001);
+		assertEquals("error", 0.0, aux1.getElement(6, 0), 0.0001);
+		assertEquals("error", 0.0, aux1.getElement(7, 0), 0.0001);
 
 		IMatrix aux2 = a2.kroneckerProduct(b2);
-		assertEquals("error", -12.0 , aux2.getElement(0,0), 0.0001);
-		assertEquals("error", -40.0 , aux2.getElement(1,0), 0.0001);
-		assertEquals("error", 15.0 , aux2.getElement(2,0), 0.0001);
-		assertEquals("error", 50.0 , aux2.getElement(3,0), 0.0001);
-		
-		assertEquals("error", 0.0 , aux2.getElement(0,1), 0.0001);
-		assertEquals("error", -8.0 , aux2.getElement(1,1), 0.0001);
-		assertEquals("error", 0.0 , aux2.getElement(2,1), 0.0001);
-		assertEquals("error", 10.0 , aux2.getElement(3,1), 0.0001);
-		
-		assertEquals("error", 3.0 , aux2.getElement(0,2), 0.0001);
-		assertEquals("error", 10.0 , aux2.getElement(1,2), 0.0001);
-		assertEquals("error", 0.0 , aux2.getElement(2,2), 0.0001);
-		assertEquals("error", 0.0 , aux2.getElement(3,2), 0.0001);
-		
-		assertEquals("error", 0.0 , aux2.getElement(0,3), 0.0001);
-		assertEquals("error", 2.0 , aux2.getElement(1,3), 0.0001);
-		assertEquals("error", 0.0 , aux2.getElement(2,3), 0.0001);
-		assertEquals("error", 0.0 , aux2.getElement(3,3), 0.0001);
-		
-		
+		assertEquals("error", -12.0, aux2.getElement(0, 0), 0.0001);
+		assertEquals("error", -40.0, aux2.getElement(1, 0), 0.0001);
+		assertEquals("error", 15.0, aux2.getElement(2, 0), 0.0001);
+		assertEquals("error", 50.0, aux2.getElement(3, 0), 0.0001);
 
-		
+		assertEquals("error", 0.0, aux2.getElement(0, 1), 0.0001);
+		assertEquals("error", -8.0, aux2.getElement(1, 1), 0.0001);
+		assertEquals("error", 0.0, aux2.getElement(2, 1), 0.0001);
+		assertEquals("error", 10.0, aux2.getElement(3, 1), 0.0001);
+
+		assertEquals("error", 3.0, aux2.getElement(0, 2), 0.0001);
+		assertEquals("error", 10.0, aux2.getElement(1, 2), 0.0001);
+		assertEquals("error", 0.0, aux2.getElement(2, 2), 0.0001);
+		assertEquals("error", 0.0, aux2.getElement(3, 2), 0.0001);
+
+		assertEquals("error", 0.0, aux2.getElement(0, 3), 0.0001);
+		assertEquals("error", 2.0, aux2.getElement(1, 3), 0.0001);
+		assertEquals("error", 0.0, aux2.getElement(2, 3), 0.0001);
+		assertEquals("error", 0.0, aux2.getElement(3, 3), 0.0001);
+
 	}
-
 
 }

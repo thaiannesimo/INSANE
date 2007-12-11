@@ -270,8 +270,8 @@ public class InsaneXYPlot{
         pointsListTwo.add(pt7);
 
 //      definindo limites superior e inferior da sequencia
-        IPoint3d inf2 = new IPoint3d(pt1.x,pt1.y);
-        IPoint3d sup2 = new IPoint3d(pt7.x,pt7.y);
+        IPoint3d inf2 = new IPoint3d(pt1.getX(),pt1.getY());
+        IPoint3d sup2 = new IPoint3d(pt7.getX(),pt7.getY());
 //      definindo limites superior e inferior da sequencia
         IPoint3d inf1 = new IPoint3d(0.0,0.0);
         IPoint3d sup1= new IPoint3d(10.0,10.0);

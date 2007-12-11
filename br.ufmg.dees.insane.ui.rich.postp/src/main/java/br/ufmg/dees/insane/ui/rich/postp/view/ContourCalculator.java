@@ -130,9 +130,9 @@ public class ContourCalculator{
 	
 	private IPoint3d interpolate(double resp, IPoint3d v, double respLimit){
 		double aux = (respLimit - this.prevResp) / (resp - this.prevResp);
-		double xLimit = aux * (v.x - this.prevVertex.x) + this.prevVertex.x;
-		double yLimit = aux * (v.y - this.prevVertex.y) + this.prevVertex.y;
-		double zLimit = aux * (v.z - this.prevVertex.z) + this.prevVertex.z;
+		double xLimit = aux * (v.getX() - this.prevVertex.getX()) + this.prevVertex.getX();
+		double yLimit = aux * (v.getY() - this.prevVertex.getY()) + this.prevVertex.getY();
+		double zLimit = aux * (v.getZ() - this.prevVertex.getZ()) + this.prevVertex.getZ();
 		return new IPoint3d(xLimit, yLimit, zLimit);
 	}
 	

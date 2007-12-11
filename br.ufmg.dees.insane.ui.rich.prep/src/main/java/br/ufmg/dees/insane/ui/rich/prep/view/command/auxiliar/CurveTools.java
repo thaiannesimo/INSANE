@@ -33,12 +33,12 @@ public class CurveTools {
 			if (edge.getShapeCurve() instanceof Arc)
 			{
 				Arc arc = (Arc)edge.getShapeCurve();
-	    		IPoint3d p1new = new IPoint3d(arc.getStart().x + dx, arc.getStart().y + dy, vert.getCoords().z);
-	    		IPoint3d p2new = new IPoint3d(arc.getEnd().x + dx, arc.getEnd().y + dy, vert.getCoords().z);
+	    		IPoint3d p1new = new IPoint3d(arc.getStart().getX() + dx, arc.getStart().getY() + dy, vert.getCoords().getZ());
+	    		IPoint3d p2new = new IPoint3d(arc.getEnd().getX() + dx, arc.getEnd().getY() + dy, vert.getCoords().getZ());
 				IPoint3d pc = arc.getCenter();
 				IPoint3d paux = arc.getAuxiliarPoint();
-				IPoint3d pcnew = new IPoint3d(pc.x + dx, pc.y + dy, vert.getCoords().z);
-				IPoint3d paxnew = new IPoint3d(paux.x + dx, paux.y + dy, vert.getCoords().z);
+				IPoint3d pcnew = new IPoint3d(pc.getX() + dx, pc.getY() + dy, vert.getCoords().getZ());
+				IPoint3d paxnew = new IPoint3d(paux.getX() + dx, paux.getY() + dy, vert.getCoords().getZ());
 
 				Arc newArc = new Arc(pcnew, p1new, p2new, paxnew);
 				edge.setShapeCurve(newArc);
@@ -51,7 +51,7 @@ public class CurveTools {
 			else if (edge.getShapeCurve() instanceof Circle)
 			{
 				IPoint3d pc = ((Circle)edge.getShapeCurve()).getCenter();
-				IPoint3d pcnew = new IPoint3d(pc.x + dx, pc.y + dy, vert.getCoords().z);
+				IPoint3d pcnew = new IPoint3d(pc.getX() + dx, pc.getY() + dy, vert.getCoords().getZ());
 				Circle newCircle = new Circle(pcnew, vert.getCoords());
 				edge.setShapeCurve(newCircle);
 			}
@@ -74,12 +74,12 @@ public class CurveTools {
 			if (edge.getShapeCurve() instanceof Arc)
 			{
 				Arc arc = (Arc)edge.getShapeCurve();
-	    		IPoint3d p1new = new IPoint3d(arc.getStart().x + dx, arc.getStart().y + dy, arc.getStart().z);
-	    		IPoint3d p2new = new IPoint3d(arc.getEnd().x + dx, arc.getEnd().y + dy, arc.getEnd().z);
+	    		IPoint3d p1new = new IPoint3d(arc.getStart().getX() + dx, arc.getStart().getY() + dy, arc.getStart().getZ());
+	    		IPoint3d p2new = new IPoint3d(arc.getEnd().getX() + dx, arc.getEnd().getY() + dy, arc.getEnd().getZ());
 				IPoint3d pc = arc.getCenter();
 				IPoint3d paux = arc.getAuxiliarPoint();
-				IPoint3d pcnew = new IPoint3d(pc.x + dx, pc.y + dy, pc.z);
-				IPoint3d paxnew = new IPoint3d(paux.x + dx, paux.y + dy, paux.z);
+				IPoint3d pcnew = new IPoint3d(pc.getX() + dx, pc.getY() + dy, pc.getZ());
+				IPoint3d paxnew = new IPoint3d(paux.getX() + dx, paux.getY() + dy, paux.getZ());
 				Arc newArc = new Arc(pcnew, p1new, p2new, paxnew);
 				edge.setShapeCurve(newArc);
 				
@@ -92,9 +92,9 @@ public class CurveTools {
 			{
 				Circle circle = (Circle)edge.getShapeCurve();
 				IPoint3d p1 = circle.getPStart();
-				IPoint3d p1new = new IPoint3d(p1.x + dx, p1.y + dy, p1.z);
+				IPoint3d p1new = new IPoint3d(p1.getX() + dx, p1.getY() + dy, p1.getZ());
 				IPoint3d pc = circle.getCenter();
-				IPoint3d pcNew = new IPoint3d(pc.x + dx, pc.y + dy, pc.z);
+				IPoint3d pcNew = new IPoint3d(pc.getX() + dx, pc.getY() + dy, pc.getZ());
 				Circle newCircle = new Circle(pcNew, p1new);
 				edge.setShapeCurve(newCircle);
 			}	

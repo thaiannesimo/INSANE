@@ -51,10 +51,10 @@ public class AxisSettingsDialog extends JDialog implements ActionListener{
     private JButton btn_Ok, btn_Cancel;
     private int option_Button = CANCEL_OPTION;
     private Container container;
-    private InsaneInterface frame;
-    private InternalInterfaceGeo intFrame;
-    private ResourceBundle bundle;
-    private PrepViewState state;
+    private final InsaneInterface frame;
+    private final InternalInterfaceGeo intFrame;
+    private final ResourceBundle bundle;
+    private final PrepViewState state;
     private JCheckBox chk_Visible, chk_Baricenter;
     private JTextField txtf_CoordX, txtf_CoordY, txtf_CoordZ, txtf_Size;
     private JLabel lbl_size;
@@ -284,9 +284,9 @@ public class AxisSettingsDialog extends JDialog implements ActionListener{
     		txtf_CoordX.setEnabled(false);
     		txtf_CoordY.setEnabled(false);
     		txtf_CoordZ.setEnabled(false);
-    		txtf_CoordX.setText(""+p3d.x);
-    		txtf_CoordY.setText(""+p3d.y);
-    		txtf_CoordZ.setText(""+p3d.z);
+    		txtf_CoordX.setText(""+p3d.getX());
+    		txtf_CoordY.setText(""+p3d.getY());
+    		txtf_CoordZ.setText(""+p3d.getZ());
     		state.setAxisAtBaricenter(true);
     	}
     	else

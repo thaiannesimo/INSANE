@@ -39,7 +39,7 @@ import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
  */
 public class SetRotationZCommand implements Command {
     
-    private InternalInterfaceGeo intFrame;
+    private final InternalInterfaceGeo intFrame;
     private InsaneInterface frame;
     
 //  ****************************************************************************
@@ -61,9 +61,9 @@ public class SetRotationZCommand implements Command {
     	
     	Vertex baricenter = intFrame.getController().computeBarycenter();
  	   
-    	double T1 = baricenter.getCoords().x;
-    	double T2 = baricenter.getCoords().y;
-    	double T3 = baricenter.getCoords().z;
+    	double T1 = baricenter.getCoords().getX();
+    	double T2 = baricenter.getCoords().getY();
+    	double T3 = baricenter.getCoords().getZ();
     	
     	Translation translation1 = new Translation(-T1,-T2,-T3);
     	Transformation	rotation = new RotationInZ(intFrame.getAngIncr());

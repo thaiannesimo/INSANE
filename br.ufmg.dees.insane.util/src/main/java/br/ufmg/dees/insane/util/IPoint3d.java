@@ -1,32 +1,28 @@
 /*
- * > /*
->  * INSANE - Interactive Structural Analysis Environment
->  *
->  * Copyright (C) 2003-2004
->  * Universidade Federal de Minas Gerais
->  * Escola de Engenharia
->  * Departamento de Engenharia de Estruturas
->  *
->  * Author's email :     insane@dees.ufmg.br
->  * Author's Website :   http://www.dees.ufmg.br/insane
->  *
->  * This program is free software; you can redistribute it and/or
->  * modify it under the terms of the GNU General Public License
->  * as published by the Free Software Foundation; either version 2
->  * of the License, or any later version.
->  *
->  * This program is distributed in the hope that it will be useful,
->  * but WITHOUT ANY WARRANTY; without even the implied warranty of
->  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
->  * GNU General Public License for more details.
->  *
->  * You should have received a copy of the GNU General Public License
->  * along with this program; if not, write to the Free Software
->  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-
-> 1307, USA.
+ * INSANE - Interactive Structural Analysis Environment
  *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-
 package br.ufmg.dees.insane.util;
 
 import java.awt.Point;
@@ -40,19 +36,16 @@ import java.io.Serializable;
  */
 public class IPoint3d implements Serializable, Cloneable {
 
-	/**
-	 * Comment for <code>serialVersionUID</code>
-	 */
 	private static final long serialVersionUID = 1L;
 
 	/**The x coordinate.*/
-	public double x = 0;
+	private double x = 0;
 
 	/**The y coordinate.*/
-	public double y = 0;
+	private double y = 0;
 
 	/**The z coordinate.*/
-	public double z = 0;
+	private double z = 0;
 
 	/**Constructs and initializes a IPoint3d to (0,0,0).*/
 	public IPoint3d() {
@@ -61,21 +54,28 @@ public class IPoint3d implements Serializable, Cloneable {
 		z = 0;
 	}
 
-	/**Constructs and initializes a IPoint3d to (0,0,0).*/
+	/** 
+	 * Constructs and initializes a IPoint3d to (0,0,0).
+	 * @param p the base Point2D
+	 */
 	public IPoint3d(Point2D p) {
 		x = p.getX();
 		y = p.getY();
 		z = 0;
 	}
 
-	/**Constructs and initializes a IPoint3d to (0,0,0).*/
+	/**
+	 * Constructs and initializes a IPoint3d to (0,0,0).
+	 * @param p the base Point
+	 */
 	public IPoint3d(Point p) {
 		x = p.getX();
 		y = p.getY();
 		z = 0;
 	}
 
-	/**Constructs and initializes a IPoint3d from the array of length 3.
+	/**
+	 * Constructs and initializes a IPoint3d from the array of length 3.
 	 * @param p the array of length 3 containing xyz in order
 	 */
 	public IPoint3d(double[] p) {
@@ -84,10 +84,11 @@ public class IPoint3d implements Serializable, Cloneable {
 		z = p[2];
 	}
 
-	/**Constructs and initializes a IPoint3d from the specified xyz coordinates.
-	 *@param x the x coordinate
-	 *@param y the y coordinate
-	 *@param z the z coordinate
+	/**
+	 * Constructs and initializes a IPoint3d from the specified xyz coordinates.
+	 * @param x the x coordinate
+	 * @param y the y coordinate
+	 * @param z the z coordinate
 	 */
 	public IPoint3d(double x, double y, double z) {
 		this.x = x;
@@ -95,9 +96,10 @@ public class IPoint3d implements Serializable, Cloneable {
 		this.z = z;
 	}
 
-	/**Constructs and initializes a IPoint3d from the specified xy coordinates.
-	 *@param x the x coordinate
-	 *@param y the y coordinate
+	/**
+	 * Constructs and initializes a IPoint3d from the specified xy coordinates.
+	 * @param x the x coordinate
+	 * @param y the y coordinate
 	 */
 	public IPoint3d(double x, double y) {
 		this.x = x;
@@ -105,8 +107,9 @@ public class IPoint3d implements Serializable, Cloneable {
 		this.z = 0;
 	}	
 
-	/**Constructs and initializes a IPoint3d from the specified x coordinates.
-	 *@param x the x coordinate
+	/**
+	 * Constructs and initializes a IPoint3d from the specified x coordinates.
+	 * @param x the x coordinate
 	 */
 	public IPoint3d(double x) {
 		this.x = x;
@@ -114,8 +117,9 @@ public class IPoint3d implements Serializable, Cloneable {
 		this.z = 0;
 	}	
 
-	/**Constructs and initializes a IPoint3d from the specified IPoint3d.
-	 *@param p1 the IPoint3d containing the initialization x y z data
+	/**
+	 * Constructs and initializes a IPoint3d from the specified IPoint3d.
+	 * @param p1 the IPoint3d containing the initialization x y z data
 	 */
 	public IPoint3d(IPoint3d p1) {
 		this.x = p1.x;
@@ -123,48 +127,55 @@ public class IPoint3d implements Serializable, Cloneable {
 		this.z = p1.z;
 	}
 
-	/** Returns the coord x of this point.
-	 *  @return The coord x of this point.
+	/** 
+	 * Returns the coord x of this point.
+	 * @return The coord x of this point.
 	 */
-	public double getX(){
+	public double getX() {
 
 		return x;
 
 	}
 
-	/** Returns the coord y of this point.
-	 *  @return The coord y of this point.
+	/** 
+	 * Returns the coord y of this point.
+	 * @return The coord y of this point.
 	 */
-	public double getY(){
+	public double getY() {
 
 		return y;
 
 	}
 
-	/** Returns the coord z of this point.
-	 *  @return The coord z of this point.
+	/** 
+	 * Returns the coord z of this point.
+	 * @return The coord z of this point.
 	 */
-	public double getZ(){
+	public double getZ() {
 
 		return z;
 
 	}
 
-	/** Returns the coords of this point.
-	 *  @return The coords x, y, z of this point.
+	/** 
+	 * Returns the coords of this point.
+	 * @return The coords x, y, z of this point.
 	 */
-	public double[] getCoords(){
+	public double[] getCoords() {
 		double[] coords = {this.getX(), this.getY(), this.getZ()};
 		return coords;
 	}
 
-	/** Returns the coords of this point.
-	 *  @return The coords x, y, z of this point.
+	/** 
+	 * Returns the coords of this point.
+	 * @return The coords x, y, z of this point.
 	 */
-	public IVector toVector(){
+	public IVector toVector() {
 		return new IVector(this.getCoords());
 	}
-	/**Returns the distance between this point and point p1.
+	
+	/**
+	 * Returns the distance between this point and point p1.
 	 * @param p1 the other point
 	 * @return the distance
 	 */
@@ -176,7 +187,8 @@ public class IPoint3d implements Serializable, Cloneable {
 		return Math.sqrt(sum);
 	}
 
-	/**Returns the square of the distance between this point and point p1.
+	/**
+	 * Returns the square of the distance between this point and point p1.
 	 * @param p1 the other point
 	 * @return the square of the distance
 	 */
@@ -188,30 +200,59 @@ public class IPoint3d implements Serializable, Cloneable {
 		return sum;
 	}
 
-	/**
-	 * The method compare two points by their coordinates.
-	 * @param p The point to be compared.
-	 * @return true or false
-	 */
-	public final boolean equals(IPoint3d p){
-		if(this.x==p.x && this.y==p.y && this.z==p.z){
+	/** {@inheritDoc} */
+	@Override
+	public final boolean equals(Object obj) {
+		if (this == obj) {
 			return true;
-		}else{
+		}
+		if ((obj == null) || (obj.getClass() != this.getClass())) {
 			return false;
+		}
+		IPoint3d p = (IPoint3d) obj;
+		return (this.x == p.x && this.y == p.y && this.z == p.z);
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public int hashCode() {
+		int hash = 7;
+		hash = 31 * hash + (int) this.x;
+		hash = 31 * hash + (int) this.y;
+		hash = 31 * hash + (int) this.z;
+		return hash;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public Object clone() {
+		try {
+			IPoint3d newP3d = (IPoint3d) super.clone();
+			return newP3d;
+		} catch (CloneNotSupportedException e) {
+			throw new Error("Clonning ERROR - This should never happen!");
 		}
 	}
 
-	/** Clone method.*/
-	@Override
-	public Object clone() {
-		try 
-		{
-			IPoint3d newP3d = (IPoint3d)super.clone();
-			return newP3d;
-		}
-		catch (CloneNotSupportedException e) 
-		{
-			throw new Error("Clonning ERROR - This should never happen!");
-		}
-	}	
-}//end of this class
+	/**
+	 * @param x the x to set
+	 */
+	public void setX(double x) {
+		this.x = x;
+	}
+
+	/**
+	 * @param y the y to set
+	 */
+	public void setY(double y) {
+		this.y = y;
+	}
+
+	/**
+	 * @param z the z to set
+	 */
+	public void setZ(double z) {
+		this.z = z;
+	}
+	
+}

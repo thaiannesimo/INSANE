@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -28,20 +28,26 @@ package br.ufmg.dees.insane.util.geometricProperties;
 import java.util.ArrayList;
 import java.util.ListIterator;
 
-/** 
- * A class representing DomainDiscretizedGeometricProperties
+/**
+ * A class representing DomainDiscretizedGeometricProperties.
  * @author Marcos Fonseca, Roque Pitangueira, Jamile Fuina
  * @since 22/11/2006
  */
-
 public class DomainDiscretizedGeometricProperties implements GeometricProperties {
 
 	private ArrayList<IGeometricPoint> geomPoints;
 
-	public DomainDiscretizedGeometricProperties(){
+	/**
+	 * Constructor.
+	 */
+	public DomainDiscretizedGeometricProperties() {
 	}
 
-	public DomainDiscretizedGeometricProperties(ArrayList<IGeometricPoint> a){
+	/**
+	 * Constructor.
+	 * @param a geometric point list
+	 */
+	public DomainDiscretizedGeometricProperties(ArrayList<IGeometricPoint> a) {
 		this.setGeomPoints(a);
 	}
 
@@ -59,122 +65,132 @@ public class DomainDiscretizedGeometricProperties implements GeometricProperties
 		this.geomPoints = geomPoints;
 	}
 
-	public int getNumberOfGeometricPoints(){
+	/**
+	 * Returns number of geometric points.
+	 * @return number of geometric points
+	 */
+	public int getNumberOfGeometricPoints() {
 		return (geomPoints.size());
-	};
+	}
 
+	/**
+	 * Returns geometric point.
+	 * @param y y coord
+	 * @param z z coord
+	 * @return geometric point
+	 */
 	public IGeometricPoint getGeometricPoint(double y, double z) {
 		IGeometricPoint g;
 		ListIterator<IGeometricPoint> gs = this.geomPoints.listIterator();
 		while (gs.hasNext()) {
 			g = gs.next();
-			if (g.getPoint().y == y && g.getPoint().z == z && g.getPoint().x == 0) {
+			if (g.getPoint().getY() == y && g.getPoint().getZ() == z && g.getPoint().getX() == 0) {
 				return (g);
-			};
-		};
+			}
+		}
 		return (null);
-	};
+	}
 
+	/**
+	 * Returns geometric point.
+	 * @param x x coord
+	 * @param y y coord
+	 * @param z z coord
+	 * @return geometric point
+	 */
 	public IGeometricPoint getGeometricPoint(double x, double y, double z) {
 		IGeometricPoint g;
 		ListIterator<IGeometricPoint> gs = this.geomPoints.listIterator();
 		while (gs.hasNext()) {
 			g = gs.next();
-			if (g.getPoint().x == x && g.getPoint().y == y && g.getPoint().z == z) {
+			if (g.getPoint().getX() == x && g.getPoint().getY() == y && g.getPoint().getZ() == z) {
 				return (g);
-			};
-		};
+			}
+		}
 		return (null);
-	};
-
-	public void add(IGeometricPoint a) {
-		geomPoints.add(a);
-	};
-
-	public void remove(IGeometricPoint a) {
-		geomPoints.remove(a);
-	};
-
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.util.geometricProperties.GeometricProperties#getArea()
-	 */
-	public double getArea(){
-		IGeometricPoint g;
-		double volume=0.0;
-		ListIterator<IGeometricPoint> gs = this.geomPoints.listIterator();
-		while (gs.hasNext()) {
-			g = gs.next();
-			volume+=g.getVolume().getDy()*g.getVolume().getDz();
-		};
-		return (volume);
-	};
-
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.util.geometricProperties.GeometricProperties#getInertiaY()
-	 */
-	public double getInertiaY(){
-		IGeometricPoint g;
-		double inertiaY=0.0;
-		ListIterator<IGeometricPoint> gs = this.geomPoints.listIterator();
-		while (gs.hasNext()) {
-			g = gs.next();
-			inertiaY+=g.getVolume().volume()*g.getPoint().z*g.getPoint().z;
-		};
-		return (inertiaY);
-	};
-
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.util.geometricProperties.GeometricProperties#getInertiaZ()
-	 */
-	public double getInertiaZ(){
-		IGeometricPoint g;
-		double inertiaZ=0.0;
-		ListIterator<IGeometricPoint> gs = this.geomPoints.listIterator();
-		while (gs.hasNext()) {
-			g = gs.next();
-			inertiaZ+=g.getVolume().volume()*g.getPoint().y*g.getPoint().y;
-		};
-		return (inertiaZ);
-	};
-
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.util.geometricProperties.GeometricProperties#getInertiaX()
-	 */
-	public double getInertiaX(){
-		double inertiaPolar=0.0;
-		inertiaPolar = this.getInertiaY()+this.getInertiaZ();
-		return (inertiaPolar);
-	};
-
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.util.geometricProperties.GeometricProperties#getThickness()
-	 */
-	public double getThickness(){
-		return (this.geomPoints.get(0)).getPoint().distance((this.geomPoints.get(this.geomPoints.size()-1)).getPoint());
 	}
 
+	/**
+	 * Adds a geometric point.
+	 * @param a a geometric point
+	 */
+	public void add(IGeometricPoint a) {
+		geomPoints.add(a);
+	}
+
+	/**
+	 * Removes a geometric point.
+	 * @param a a geometric point
+	 */
+	public void remove(IGeometricPoint a) {
+		geomPoints.remove(a);
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public double getArea() {
+		IGeometricPoint g;
+		double volume = 0.0;
+		ListIterator<IGeometricPoint> gs = this.geomPoints.listIterator();
+		while (gs.hasNext()) {
+			g = gs.next();
+			volume += g.getVolume().getDy() * g.getVolume().getDz();
+		}
+		return (volume);
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public double getInertiaY() {
+		IGeometricPoint g;
+		double inertiaY = 0.0;
+		ListIterator<IGeometricPoint> gs = this.geomPoints.listIterator();
+		while (gs.hasNext()) {
+			g = gs.next();
+			inertiaY += g.getVolume().volume() * g.getPoint().getZ() * g.getPoint().getZ();
+		}
+		return (inertiaY);
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public double getInertiaZ() {
+		IGeometricPoint g;
+		double inertiaZ = 0.0;
+		ListIterator<IGeometricPoint> gs = this.geomPoints.listIterator();
+		while (gs.hasNext()) {
+			g = gs.next();
+			inertiaZ += g.getVolume().volume() * g.getPoint().getY() * g.getPoint().getY();
+		}
+		return (inertiaZ);
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public double getInertiaX() {
+		double inertiaPolar = 0.0;
+		inertiaPolar = this.getInertiaY() + this.getInertiaZ();
+		return (inertiaPolar);
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public double getThickness() {
+		return (this.geomPoints.get(0)).getPoint().distance((this.geomPoints.get(this.geomPoints.size() - 1)).getPoint());
+	}
+
+	/** {@inheritDoc} */
+	@Override
 	public double getFormFactorY() {
 		// TODO Auto-generated method stub
 		return 1;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public double getFormFactorZ() {
 		// TODO Auto-generated method stub
 		return 1;
 	}
-
-//	/** Returns the volume of this geometricPoint.
-//	*  @return the volume of this geometricPoint.
-//	*/
-//	public double getVolume(){
-//	IGeometricPoint g;
-//	double volume=0.0;
-//	ListIterator gs = this.geomPoints.listIterator();
-//	while (gs.hasNext()) {
-//	g = (IGeometricPoint) gs.next();
-//	volume+=g.getVolume().volume();
-//	};
-//	return (volume);
-//	};
 
 }

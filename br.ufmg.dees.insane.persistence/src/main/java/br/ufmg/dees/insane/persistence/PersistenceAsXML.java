@@ -797,10 +797,10 @@ public class PersistenceAsXML implements Persistence, Observer {
 							text = xmlElement.getText().trim();
 							coord = new IPoint3d();
 							StringTokenizer stk = new StringTokenizer(text, " ");
-							coord.x = Double.parseDouble(stk.nextToken());
-							coord.y = Double.parseDouble(stk.nextToken());
+							coord.setX(Double.parseDouble(stk.nextToken()));
+							coord.setY(Double.parseDouble(stk.nextToken()));
 							if (stk.hasMoreTokens()) {
-								coord.z = Double.parseDouble(stk.nextToken());
+								coord.setZ(Double.parseDouble(stk.nextToken()));
 							}
 							node.setPoint(coord);
 						} // end of Read "<Coord ...>"
@@ -2957,7 +2957,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 						break;
 					} else {
 						OMElement elmDegenerationPoint = fac.createOMElement("DegenerationPoint", null);
-						elmDegenerationPoint.addAttribute("SectionCoord", "" + (String.valueOf(fmt.format(degenerationPoint.getPoint().y))) + " " + (String.valueOf(fmt.format(degenerationPoint.getPoint().z))), null);
+						elmDegenerationPoint.addAttribute("SectionCoord", "" + (String.valueOf(fmt.format(degenerationPoint.getPoint().getY()))) + " " + (String.valueOf(fmt.format(degenerationPoint.getPoint().getZ()))), null);
 						elmDegenerationPoint.addAttribute("label", "" + k, null);
 						elmDegeneration.addChild(elmDegenerationPoint);
 
@@ -3148,11 +3148,11 @@ public class PersistenceAsXML implements Persistence, Observer {
 				// Creating elements "Coord"
 				OMElement elmCoord = fac.createOMElement("Coord", null);
 				fmt.applyPattern("###0.000");
-				elmCoord.addChild(fac.createOMText(String.valueOf(fmt.format(node.getPoint().x))));
+				elmCoord.addChild(fac.createOMText(String.valueOf(fmt.format(node.getPoint().getX()))));
 				elmCoord.addChild(fac.createOMText(" "));
-				elmCoord.addChild(fac.createOMText(String.valueOf(fmt.format(node.getPoint().y))));
+				elmCoord.addChild(fac.createOMText(String.valueOf(fmt.format(node.getPoint().getY()))));
 				elmCoord.addChild(fac.createOMText(" "));
-				elmCoord.addChild(fac.createOMText(String.valueOf(fmt.format(node.getPoint().z))));
+				elmCoord.addChild(fac.createOMText(String.valueOf(fmt.format(node.getPoint().getZ()))));
 				elmNode.addChild(elmCoord);
 
 				// Creating element "NodeValues"
@@ -3617,11 +3617,11 @@ public class PersistenceAsXML implements Persistence, Observer {
 							// Creating DOM element LoadPoint
 							OMElement elmLoadPoint = fac.createOMElement("Point", null);
 							fmt.applyPattern("###0.000");
-							elmLoadPoint.addChild(fac.createOMText(String.valueOf(fmt.format(ptLoad.getCoord().x))));
+							elmLoadPoint.addChild(fac.createOMText(String.valueOf(fmt.format(ptLoad.getCoord().getX()))));
 							elmLoadPoint.addChild(fac.createOMText(" "));
-							elmLoadPoint.addChild(fac.createOMText(String.valueOf(fmt.format(ptLoad.getCoord().y))));
+							elmLoadPoint.addChild(fac.createOMText(String.valueOf(fmt.format(ptLoad.getCoord().getY()))));
 							elmLoadPoint.addChild(fac.createOMText(" "));
-							elmLoadPoint.addChild(fac.createOMText(String.valueOf(fmt.format(ptLoad.getCoord().z))));
+							elmLoadPoint.addChild(fac.createOMText(String.valueOf(fmt.format(ptLoad.getCoord().getZ()))));
 							elmElmPointLoad.addChild(elmLoadPoint);
 
 							// Creating DOM element Load
@@ -3659,11 +3659,11 @@ public class PersistenceAsXML implements Persistence, Observer {
 								// Creating DOM element LineLoadPoint
 								OMElement elmLoadPoint = fac.createOMElement("Point", null);
 								fmt.applyPattern("###0.000");
-								elmLoadPoint.addChild(fac.createOMText(String.valueOf(fmt.format(ptLoad.getCoord().x))));
+								elmLoadPoint.addChild(fac.createOMText(String.valueOf(fmt.format(ptLoad.getCoord().getX()))));
 								elmLoadPoint.addChild(fac.createOMText(" "));
-								elmLoadPoint.addChild(fac.createOMText(String.valueOf(fmt.format(ptLoad.getCoord().y))));
+								elmLoadPoint.addChild(fac.createOMText(String.valueOf(fmt.format(ptLoad.getCoord().getY()))));
 								elmLoadPoint.addChild(fac.createOMText(" "));
-								elmLoadPoint.addChild(fac.createOMText(String.valueOf(fmt.format(ptLoad.getCoord().z))));
+								elmLoadPoint.addChild(fac.createOMText(String.valueOf(fmt.format(ptLoad.getCoord().getZ()))));
 								elmLinePtLoad.addChild(elmLoadPoint);
 
 								// Creating DOM element LineLoad

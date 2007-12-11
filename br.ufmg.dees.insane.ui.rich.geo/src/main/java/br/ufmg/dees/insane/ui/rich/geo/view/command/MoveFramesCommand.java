@@ -58,7 +58,7 @@ import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 
 public class MoveFramesCommand implements Command, Cloneable {
 	
-	private InternalInterfaceGeo intFrame;
+	private final InternalInterfaceGeo intFrame;
 	private InsaneInterface frame;
     private GeoPrepController controller;
     private ArrayList<Object> selected = new ArrayList<Object>();
@@ -253,7 +253,7 @@ public class MoveFramesCommand implements Command, Cloneable {
     /** Change the coords of the point by the increments at X, Y and Z. */
     private IPoint3d changePointCoords(IPoint3d p3d)
     {
-    	IPoint3d pChanged = new IPoint3d(p3d.x + deltaX, p3d.y + deltaY, p3d.z + deltaZ);
+    	IPoint3d pChanged = new IPoint3d(p3d.getX() + deltaX, p3d.getY() + deltaY, p3d.getZ() + deltaZ);
     	return pChanged;
     }
     

@@ -275,9 +275,9 @@ public class NodalLoadsComposer implements Composable {
 				}
 			}
 
-			double xv = vertex.getCoords().x + ((Double) vertex.getValue(meshVisualizable.getXKey())).doubleValue() * meshVisualizable.getXScale();
-			double yv = vertex.getCoords().y + ((Double) vertex.getValue(meshVisualizable.getYKey())).doubleValue() * meshVisualizable.getYScale();
-			double zv = vertex.getCoords().z + ((Double) vertex.getValue(meshVisualizable.getZKey())).doubleValue() * meshVisualizable.getZScale();
+			double xv = vertex.getCoords().getX() + ((Double) vertex.getValue(meshVisualizable.getXKey())).doubleValue() * meshVisualizable.getXScale();
+			double yv = vertex.getCoords().getY() + ((Double) vertex.getValue(meshVisualizable.getYKey())).doubleValue() * meshVisualizable.getYScale();
+			double zv = vertex.getCoords().getZ() + ((Double) vertex.getValue(meshVisualizable.getZKey())).doubleValue() * meshVisualizable.getZScale();
 
 			if (nLFx) {
 				Draw draw = new NodalLoadDraw.FX(new IPoint3d(xv, yv, zv), this.view, vertex);

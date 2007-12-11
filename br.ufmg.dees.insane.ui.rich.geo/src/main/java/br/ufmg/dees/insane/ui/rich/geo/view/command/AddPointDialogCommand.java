@@ -47,10 +47,10 @@ import br.ufmg.dees.insane.util.IPoint3d;
  */
 public class AddPointDialogCommand implements Command, Cloneable {
     
-    private InternalInterfaceGeo intFrame;
-    private GeoPrepController controller;
-    private DrawingArea da;
-    private HalfEdgeDataStructure dataStructure;
+    private final InternalInterfaceGeo intFrame;
+    private final GeoPrepController controller;
+    private final DrawingArea da;
+    private final HalfEdgeDataStructure dataStructure;
     private IPoint3d p3d;
     private Vertex newVertex;
 	
@@ -81,7 +81,7 @@ public class AddPointDialogCommand implements Command, Cloneable {
     		controller.getModel().update();
 			da.repaint();
 			((InsaneInterface)intFrame.getOwner()).addToUndo((Command)this.clone());
-	        String coords = "( " + p3d.x + " , " + p3d.y + " , " + p3d.z + " )";
+	        String coords = "( " + p3d.getX() + " , " + p3d.getY() + " , " + p3d.getZ() + " )";
 	        ((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdPoint_msg1") + coords);
 		}
 		else

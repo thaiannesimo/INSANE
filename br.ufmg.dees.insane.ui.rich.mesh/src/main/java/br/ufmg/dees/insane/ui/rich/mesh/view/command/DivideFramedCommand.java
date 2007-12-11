@@ -65,7 +65,7 @@ import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
  */
 public class DivideFramedCommand implements Command, Cloneable {
 	
-    private InternalInterfaceMesh intFrame;
+    private final InternalInterfaceMesh intFrame;
     private InsaneInterface frame;
     private MeshPrepController controller;
     private ArrayList<Object> selected = new ArrayList<Object>();
@@ -226,9 +226,9 @@ public class DivideFramedCommand implements Command, Cloneable {
     	vf = edge.getVEnd();
     	
     	// calc the increments.
-    	deltaX = vf.getCoords().x - vi.getCoords().x;
-    	deltaY = vf.getCoords().y - vi.getCoords().y;
-    	deltaZ = vf.getCoords().z - vi.getCoords().z;
+    	deltaX = vf.getCoords().getX() - vi.getCoords().getX();
+    	deltaY = vf.getCoords().getY() - vi.getCoords().getY();
+    	deltaZ = vf.getCoords().getZ() - vi.getCoords().getZ();
     	incX = (deltaX / nParts);
     	incY = (deltaY / nParts);
     	incZ = (deltaZ / nParts);
@@ -239,9 +239,9 @@ public class DivideFramedCommand implements Command, Cloneable {
 		for (int j=0; j<nParts-1; j++)
 		{
 	    	// Make the coordinates of the last vertex.
-	    	xEnd = lastV.getCoords().x + incX;
-	    	yEnd = lastV.getCoords().y + incY;
-	    	zEnd = lastV.getCoords().z + incZ;
+	    	xEnd = lastV.getCoords().getX() + incX;
+	    	yEnd = lastV.getCoords().getY() + incY;
+	    	zEnd = lastV.getCoords().getZ() + incZ;
 	    	p3d = new IPoint3d(xEnd, yEnd, zEnd);
 	    	newV = opMV.makeVertex(p3d);
 	    	
@@ -350,7 +350,7 @@ public class DivideFramedCommand implements Command, Cloneable {
 						{
 							Edge ed = tempEdgesAdded.get(j);
 							newHalfEdges.add(index, ed.getLeftHalfEdge());
-							newLoop.setHalfEdgeList((LinkedList<HalfEdge>)newHalfEdges);
+							newLoop.setHalfEdgeList(newHalfEdges);
 							index++;
 						}
 					}
@@ -364,7 +364,7 @@ public class DivideFramedCommand implements Command, Cloneable {
 							Edge ed = tempEdgesAdded.get(j);
 							newHalfEdges.add(index, ed.getRightHalfEdge());
 							
-							newLoop.setHalfEdgeList((LinkedList<HalfEdge>)newHalfEdges);
+							newLoop.setHalfEdgeList(newHalfEdges);
 							index++;
 						}
 					}

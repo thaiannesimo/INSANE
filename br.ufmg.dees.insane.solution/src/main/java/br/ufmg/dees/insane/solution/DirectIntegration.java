@@ -185,7 +185,7 @@ public class DirectIntegration extends DynamicEquilibriumPath {
 		IMatrix lu = new IMatrix(kTilde.getNumRow(), kTilde.getNumCol());
 		IVector p = new IVector(kTilde.getNumRow());
 		kTilde.lud(lu, p);
-		deltaX.LUDBackSolve(lu, deltaFTilde, p);
+		deltaX.ludBackSolve(lu, deltaFTilde, p);
 
 		IVector deltaVelocities = new IVector(deltaX);
 		deltaVelocities.scale(numericalDampingFactor / newmarkFactor / deltaT);
@@ -274,7 +274,7 @@ public class DirectIntegration extends DynamicEquilibriumPath {
 		IMatrix lu = new IMatrix(this.getAuu().getNumRow(), this.getAuu().getNumCol());
 		IVector p = new IVector(this.getAuu().getNumRow());
 		this.getAuu().lud(lu, p);
-		aux.LUDBackSolve(lu, f, p);
+		aux.ludBackSolve(lu, f, p);
 		this.setSecondDerivedX(new IVector(aux));
 	}
 	

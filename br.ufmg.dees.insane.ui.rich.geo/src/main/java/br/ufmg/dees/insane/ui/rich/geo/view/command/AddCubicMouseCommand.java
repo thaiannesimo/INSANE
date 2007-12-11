@@ -52,19 +52,19 @@ import br.ufmg.dees.insane.util.geometry.CubicCurve;
  */
 public class AddCubicMouseCommand implements Command, Cloneable {
 
-	private InternalInterfaceGeo intFrame;
-	private InsaneInterface frame;
-	private GeoPrepController controller;
-	private DrawingArea da;
+	private final InternalInterfaceGeo intFrame;
+	private final InsaneInterface frame;
+	private final GeoPrepController controller;
+	private final DrawingArea da;
 	private int clicks = 0;
 	private IPoint3d p3d1, p3d2, p3dc1, p3dc2, ctrl1, ctrl2;
 	private Vertex vIni, vFin, vTemp1, vTemp2;
-	private ArrayList<Vertex> newVertex;
+	private final ArrayList<Vertex> newVertex;
 	private CubicCurve cubicCurve;
 	private Edge edgeCurve;
-	private HalfEdgeDataStructure dataStructure;
+	private final HalfEdgeDataStructure dataStructure;
 	private Boolean removeVtemp1, removeVtemp2;
-	private ResourceBundle bundle;
+	private final ResourceBundle bundle;
 	
 //  ****************************************************************************
 	
@@ -98,7 +98,7 @@ public class AddCubicMouseCommand implements Command, Cloneable {
     		vIni = opMVFS.makeVertex(p3d1);
     		if (opMVFS.isNewVertex()) { newVertex.add(vIni); }
 			PreviewLineCommand pl = new PreviewLineCommand(intFrame);
-			pl.setInitialPoint(da.getViewPoint(p3d1.x, p3d1.y));
+			pl.setInitialPoint(da.getViewPoint(p3d1.getX(), p3d1.getY()));
 			da.setMovedCommand(pl);
 			da.setRepainting(true);
 			controller.getModel().update();
@@ -124,8 +124,8 @@ public class AddCubicMouseCommand implements Command, Cloneable {
 				removeVtemp1 = false;
 			}
 			PreviewQuadCommand pq = new PreviewQuadCommand(intFrame);
-			pq.setInitialPoint(da.getViewPoint(p3d1.x, p3d1.y));
-			pq.setCtrlPoint(da.getViewPoint(ctrl1.x, ctrl1.y));
+			pq.setInitialPoint(da.getViewPoint(p3d1.getX(), p3d1.getY()));
+			pq.setCtrlPoint(da.getViewPoint(ctrl1.getX(), ctrl1.getY()));
 			da.setMovedCommand(pq);
 			da.setRepainting(true);
 			controller.getModel().update();
@@ -151,9 +151,9 @@ public class AddCubicMouseCommand implements Command, Cloneable {
 			}
 			
 			PreviewCubicCommand pcb = new PreviewCubicCommand(intFrame);
-			pcb.setInitialPoint(da.getViewPoint(p3d1.x, p3d1.y));
-			pcb.setCtrlPoint1(da.getViewPoint(ctrl1.x, ctrl1.y));
-			pcb.setCtrlPoint2(da.getViewPoint(ctrl2.x, ctrl2.y));
+			pcb.setInitialPoint(da.getViewPoint(p3d1.getX(), p3d1.getY()));
+			pcb.setCtrlPoint1(da.getViewPoint(ctrl1.getX(), ctrl1.getY()));
+			pcb.setCtrlPoint2(da.getViewPoint(ctrl2.getX(), ctrl2.getY()));
 			da.setMovedCommand(pcb);
 			da.setRepainting(true);
 			controller.getModel().update();

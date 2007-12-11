@@ -137,11 +137,11 @@ public class Mapping implements Cloneable {
 		Point2D p2d;
 		
 		if (this.getMapPlane() == 1) {
-			p2d = new Point2D.Double(p3d.x, p3d.y);
+			p2d = new Point2D.Double(p3d.getX(), p3d.getY());
 		} else if (this.getMapPlane() == 2) {
-			p2d = new Point2D.Double(p3d.x, p3d.z);
+			p2d = new Point2D.Double(p3d.getX(), p3d.getZ());
 		} else {
-			p2d = new Point2D.Double(p3d.y, p3d.z);
+			p2d = new Point2D.Double(p3d.getY(), p3d.getZ());
 		}
 		return p2d;
 	}
@@ -161,11 +161,11 @@ public class Mapping implements Cloneable {
 		IPoint3d p3d = new IPoint3d();
 		
 		if (this.getMapPlane() == 1) {
-			p3d = new IPoint3d(a, b, c.z);
+			p3d = new IPoint3d(a, b, c.getZ());
 		} else if (this.getMapPlane() == 2) {
-			p3d = new IPoint3d(a, c.y, b);
+			p3d = new IPoint3d(a, c.getY(), b);
 		} else if (this.getMapPlane() == 3) {
-			p3d = new IPoint3d(c.x, a, b);
+			p3d = new IPoint3d(c.getX(), a, b);
 		}
 		this.getMapPoints().add(p3d);
 	}

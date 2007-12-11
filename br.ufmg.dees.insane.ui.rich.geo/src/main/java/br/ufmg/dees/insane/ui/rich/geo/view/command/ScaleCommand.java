@@ -66,7 +66,7 @@ import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
  */
 public class ScaleCommand implements Command, Cloneable {
     
-    private InternalInterfaceGeo intFrame;
+    private final InternalInterfaceGeo intFrame;
     private InsaneInterface frame;
     private GeoPrepController controller;
     private HalfEdgeDataStructure dataStructure;
@@ -245,9 +245,9 @@ public class ScaleCommand implements Command, Cloneable {
     { 
 		IMatrix matPt = new IMatrix(1,4);
 	
-        matPt.setElement(0,0,p3d.x);
-        matPt.setElement(0,1,p3d.y);
-        matPt.setElement(0,2,p3d.z);
+        matPt.setElement(0,0,p3d.getX());
+        matPt.setElement(0,1,p3d.getY());
+        matPt.setElement(0,2,p3d.getZ());
         matPt.setElement(0,3,1);
  
         matPt.mul(matrixTransform);

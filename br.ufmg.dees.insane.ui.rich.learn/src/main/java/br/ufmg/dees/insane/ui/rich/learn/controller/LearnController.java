@@ -56,7 +56,7 @@ public class LearnController extends Controller{
 
 	private Assembler assembler;
 	private ArrayList<Vertex> points = new ArrayList<Vertex>();
-	private HashMap<Element, ArrayList<Object>> elementsData = new HashMap<Element, ArrayList<Object>>();
+	private final HashMap<Element, ArrayList<Object>> elementsData = new HashMap<Element, ArrayList<Object>>();
 
 	public LearnController(){
 	}
@@ -84,6 +84,7 @@ public class LearnController extends Controller{
 		initData();
 	}
 
+	@Override
 	public void init(){
 		this.clearComposers();
 
@@ -130,6 +131,7 @@ public class LearnController extends Controller{
 		}
 	}
 
+	@Override
 	public Vertex computeBarycenter(){
 		ArrayList<Node> nodes = this.getAssembler().getModel().getNodesList();
 		ArrayList<Vertex> vertices = new ArrayList<Vertex>();
@@ -145,32 +147,33 @@ public class LearnController extends Controller{
 		return this.getBarycenter();
 	}
 
+	@Override
 	protected Rectangle2D.Double findMinMax(){
 		ArrayList<Node> nodesList = this.assembler.getModel().getNodesList();
 		IPoint3d pI = nodesList.get(0).getPoint();
 
-		double xMin = pI.x;
-		double yMin = pI.y;
-		double xMax = pI.x;
-		double yMax = pI.y;
+		double xMin = pI.getX();
+		double yMin = pI.getY();
+		double xMax = pI.getX();
+		double yMax = pI.getY();
 
 		Iterator<Node> it = nodesList.iterator();
 		while(it.hasNext()){
 
 			Node temp = it.next();
 
-			if(temp.getPoint().x>xMax){
-				xMax = temp.getPoint().x;
+			if(temp.getPoint().getX()>xMax){
+				xMax = temp.getPoint().getX();
 			}
-			if(temp.getPoint().y>yMax){
-				yMax = temp.getPoint().y;
+			if(temp.getPoint().getY()>yMax){
+				yMax = temp.getPoint().getY();
 			}
 
-			if(temp.getPoint().x<xMin){
-				xMin = temp.getPoint().x;
+			if(temp.getPoint().getX()<xMin){
+				xMin = temp.getPoint().getX();
 			}
-			if(temp.getPoint().y<yMin){
-				yMin = temp.getPoint().y;
+			if(temp.getPoint().getY()<yMin){
+				yMin = temp.getPoint().getY();
 			}
 		}
 
@@ -278,27 +281,34 @@ public class LearnController extends Controller{
 	public void unSelecAll(){
 	}
 
+	@Override
 	public void add(Object arg0) {
 	}
 
+	@Override
 	public Object get(Point2D arg0) {
 		return null;
 	}
 
+	@Override
 	public boolean isSelected() {
 		return false;
 	}
 
+	@Override
 	public Point pick(Point arg0) {
 		return null;
 	}
 
+	@Override
 	public void remove(Object arg0) {
 	}
 
+	@Override
 	public void removeAll() {
 	}
 
+	@Override
 	public List<ArrayList<Object>> removeSelection() {
 		return null;
 	}

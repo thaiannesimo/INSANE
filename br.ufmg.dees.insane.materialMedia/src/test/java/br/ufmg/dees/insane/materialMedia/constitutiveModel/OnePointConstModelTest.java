@@ -76,9 +76,9 @@ public class OnePointConstModelTest extends TestCase {
 		resp.setElement(1, 0, 10);
 		resp.setElement(2, 0, 20);
 		IMatrix pointCoords = new IMatrix(3, 1);
-		pointCoords.setElement(0, 0, this.p.x);
-		pointCoords.setElement(1, 0, this.p.y);
-		pointCoords.setElement(2, 0, this.p.z);
+		pointCoords.setElement(0, 0, this.p.getX());
+		pointCoords.setElement(1, 0, this.p.getY());
+		pointCoords.setElement(2, 0, this.p.getZ());
 		assertEquals("error", resp.getElement(0, 0), pointCoords.getElement(0, 0), 0.0001);
 		assertEquals("error", resp.getElement(1, 0), pointCoords.getElement(1, 0), 0.0001);
 		assertEquals("error", resp.getElement(2, 0), pointCoords.getElement(2, 0), 0.0001);

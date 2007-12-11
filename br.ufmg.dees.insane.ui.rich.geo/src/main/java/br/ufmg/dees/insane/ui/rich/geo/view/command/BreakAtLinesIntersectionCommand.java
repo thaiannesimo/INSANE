@@ -55,7 +55,7 @@ import br.ufmg.dees.insane.util.IPoint3d;
  */
 public class BreakAtLinesIntersectionCommand implements Command, Cloneable {
 	
-    private InternalInterfaceGeo intFrame;
+    private final InternalInterfaceGeo intFrame;
     private InsaneInterface frame;
     private GeoPrepController controller;
     private ArrayList<Object> selected = new ArrayList<Object>();
@@ -144,9 +144,9 @@ public class BreakAtLinesIntersectionCommand implements Command, Cloneable {
     	IPoint3d p3 = edge2.getVStart().getCoords();
     	IPoint3d p4 = edge2.getVEnd().getCoords();
     	
-        denom  = ((p4.y - p3.y)*(p2.x - p1.x)) - ((p4.x - p3.x)*(p2.y - p1.y));
-        numerA = ((p4.x - p3.x)*(p1.y - p3.y)) - ((p4.y - p3.y)*(p1.x - p3.x));
-        numerB = ((p2.x - p1.x)*(p1.y - p3.y)) - ((p2.y - p1.y)*(p1.x - p3.x));
+        denom = ((p4.getY() - p3.getY()) * (p2.getX() - p1.getX())) - ((p4.getX() - p3.getX()) * (p2.getY() - p1.getY()));
+		numerA = ((p4.getX() - p3.getX()) * (p1.getY() - p3.getY())) - ((p4.getY() - p3.getY()) * (p1.getX() - p3.getX()));
+		numerB = ((p2.getX() - p1.getX()) * (p1.getY() - p3.getY())) - ((p2.getY() - p1.getY()) * (p1.getX() - p3.getX()));
         
         if (denom == 0.0)
         {
@@ -174,8 +174,8 @@ public class BreakAtLinesIntersectionCommand implements Command, Cloneable {
         }
         else
         {
-        	double xa = p1.x + ua*(p2.x - p1.x);
-        	double ya = p1.y + ua*(p2.y - p1.y);
+        	double xa = p1.getX() + ua*(p2.getX() - p1.getX());
+        	double ya = p1.getY()+ ua*(p2.getY() - p1.getY());
         	p2dA = new Point2D.Double(xa,ya);
         	
         	//double xb = p3.x + ub*(p4.x - p3.x);

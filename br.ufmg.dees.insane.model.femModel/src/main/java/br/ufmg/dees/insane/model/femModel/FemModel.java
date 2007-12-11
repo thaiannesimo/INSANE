@@ -331,7 +331,7 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 		ListIterator<Node> nds = nodes.listIterator();
 		while (nds.hasNext()) {
 			node = nds.next();
-			if (node.getPoint().x == x && node.getPoint().y == y && node.getPoint().z == 0) {
+			if (node.getPoint().getX() == x && node.getPoint().getY() == y && node.getPoint().getZ() == 0) {
 				return (node);
 			}
 		}
@@ -345,7 +345,7 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 		ListIterator<Node> nds = nodes.listIterator();
 		while (nds.hasNext()) {
 			node = nds.next();
-			if (node.getPoint().x == x && node.getPoint().y == y && node.getPoint().z == z) {
+			if (node.getPoint().getX() == x && node.getPoint().getY() == y && node.getPoint().getZ() == z) {
 				return (node);
 			}
 		}

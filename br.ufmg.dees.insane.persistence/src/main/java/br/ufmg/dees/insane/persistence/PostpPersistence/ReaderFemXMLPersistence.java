@@ -325,9 +325,9 @@ public class ReaderFemXMLPersistence implements Persistence, Observer {
 						
 					} else if ("Coord".equals(qName)) {
 						StringTokenizer stk = new StringTokenizer(content.toString(), " ");
-						coord.x = Double.parseDouble(stk.nextToken());
-						coord.y = Double.parseDouble(stk.nextToken());
-						coord.z = Double.parseDouble(stk.nextToken());
+						coord.setX(Double.parseDouble(stk.nextToken()));
+						coord.setY(Double.parseDouble(stk.nextToken()));
+						coord.setZ(Double.parseDouble(stk.nextToken()));
 						point.setCoord(coord);
 					} else if ("Restraints".equals(qName)) {
 
@@ -395,9 +395,9 @@ public class ReaderFemXMLPersistence implements Persistence, Observer {
 					} else if ("coord".equals(qName)) {
 						// StringTokenizer � apenas um quebrador de strings
 						StringTokenizer stk = new StringTokenizer(content.toString(), " ");
-						coord.x = Double.parseDouble(stk.nextToken());
-						coord.y = Double.parseDouble(stk.nextToken());
-						coord.z = Double.parseDouble(stk.nextToken());
+						coord.setX(Double.parseDouble(stk.nextToken()));
+						coord.setY(Double.parseDouble(stk.nextToken()));
+						coord.setZ(Double.parseDouble(stk.nextToken()));
 						point.setCoord(coord);
 					
 					// Read "</value>"

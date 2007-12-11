@@ -80,9 +80,9 @@ public class GaussComposer implements Composable {
 	private Point transform(IPoint3d p3d){
 		IMatrix m = view.getViewState().getGeoTransform().getMatrix();
 		IMatrix pt = new IMatrix(1,4);
-		pt.setElement(0,0,p3d.x);
-		pt.setElement(0,1,p3d.y);
-		pt.setElement(0,2,p3d.z);
+		pt.setElement(0,0,p3d.getX());
+		pt.setElement(0,1,p3d.getY());
+		pt.setElement(0,2,p3d.getZ());
 		pt.setElement(0,3,1);
 		pt.mul(m);
 		double x = pt.getElement(0,0);

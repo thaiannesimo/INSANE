@@ -52,18 +52,18 @@ import br.ufmg.dees.insane.util.geometry.Arc;
  */
 public class AddArcMouseCommand implements Command, Cloneable {
 
-	private InternalInterfaceGeo intFrame;
-	private InsaneInterface frame;
-	private GeoPrepController controller;
-	private DrawingArea da;
+	private final InternalInterfaceGeo intFrame;
+	private final InsaneInterface frame;
+	private final GeoPrepController controller;
+	private final DrawingArea da;
 	private int clicks = 0;
 	private IPoint3d p3d1, p3d2, p3d3, pAxis;
 	private Vertex vIni, vFin, vTemp;
-	private ArrayList<Vertex> newVertex;
+	private final ArrayList<Vertex> newVertex;
 	private Edge edgeCurve;
-	private HalfEdgeDataStructure dataStructure;
-	private Boolean removeVtemp;
-	private ResourceBundle bundle;
+	private final HalfEdgeDataStructure dataStructure;
+	private final Boolean removeVtemp;
+	private final ResourceBundle bundle;
 
 //*****************************************************************************
 	
@@ -96,7 +96,7 @@ public class AddArcMouseCommand implements Command, Cloneable {
     		vTemp = opMVFS.makeVertex(p3d1);
     		controller.getModel().update();
     		PreviewLineCommand pl = new PreviewLineCommand(intFrame);
-			pl.setInitialPoint(da.getViewPoint(p3d1.x, p3d1.y));
+			pl.setInitialPoint(da.getViewPoint(p3d1.getX(), p3d1.getY()));
 			da.setMovedCommand(pl);
 			da.setRepainting(true);
 			controller.getModel().update();
@@ -111,12 +111,12 @@ public class AddArcMouseCommand implements Command, Cloneable {
     		vIni = opMVFS.makeVertex(p3d2);
 			if (opMVFS.isNewVertex()) { newVertex.add(vIni); }
 			PreviewArcCommand par = new PreviewArcCommand(intFrame);
-			par.setCenterPoint(da.getViewPoint(p3d1.x, p3d1.y));
-			par.setStartPoint(da.getViewPoint(p3d2.x, p3d2.y));
+			par.setCenterPoint(da.getViewPoint(p3d1.getX(), p3d1.getY()));
+			par.setStartPoint(da.getViewPoint(p3d2.getX(), p3d2.getY()));
 			
 			// ponto auxiliar para c�lculo do �ngulo inicial.
-			pAxis = new IPoint3d(p3d1.x + 5.0, p3d1.y);
-			par.setAuxPoint(da.getViewPoint(pAxis.x, pAxis.y));
+			pAxis = new IPoint3d(p3d1.getX() + 5.0, p3d1.getY());
+			par.setAuxPoint(da.getViewPoint(pAxis.getX(), pAxis.getY()));
 			
 			da.setMovedCommand(par);
 			da.setRepainting(true);

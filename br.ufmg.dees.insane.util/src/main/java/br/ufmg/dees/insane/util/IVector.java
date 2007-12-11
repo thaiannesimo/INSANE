@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -36,8 +36,8 @@ import java.io.Serializable;
 public class IVector implements Serializable, Cloneable {
 
 	private static final long serialVersionUID = 1L;
-	int size;
-	double[] vector;
+	private int size;
+	private double[] vector;
 
 	/**
 	 * Constructs a new IVector from the specified array elements.
@@ -46,7 +46,7 @@ public class IVector implements Serializable, Cloneable {
 	public IVector(double[] vector) {
 		size = vector.length;
 		this.vector = new double[size];
-		for (int i=0; i<size; i++) {
+		for (int i = 0; i < size; i++) {
 			this.vector[i] = vector[i];
 		}
 	}
@@ -59,7 +59,7 @@ public class IVector implements Serializable, Cloneable {
 	public IVector(double[] vector, int length) {
 		size = length;
 		this.vector = new double[length];
-		for (int i=0; i<length; i++) {
+		for (int i = 0; i < length; i++) {
 			this.vector[i] = vector[i];
 		}
 	}
@@ -71,8 +71,9 @@ public class IVector implements Serializable, Cloneable {
 	public IVector(IVector vector) {
 		size = vector.getSize();
 		this.vector = new double[size];
-		for (int i=0; i<size; i++)
+		for (int i = 0; i < size; i++) {
 			this.vector[i] = vector.getElement(i);
+		}
 	}
 
 	/**
@@ -88,13 +89,13 @@ public class IVector implements Serializable, Cloneable {
 	 * Sets the value of this vector to sum of itself and the specified vector.
 	 * @param vector the second vector
 	 */
-	public final void add(IVector vector) throws MismatchedSizeException{
+	public final void add(IVector vector) {
 
 		if (this.size != vector.getSize()) {
 			throw (new MismatchedSizeException());
 		}
 
-		for (int i=0; i<this.size; i++) {
+		for (int i = 0; i < this.size; i++) {
 			this.vector[i] = this.vector[i] + vector.getElement(i);
 		}
 	}
@@ -104,7 +105,7 @@ public class IVector implements Serializable, Cloneable {
 	 * @param vector1 the first vector
 	 * @param vector2 the second vector
 	 */
-	public final void add(IVector vector1, IVector vector2) throws MismatchedSizeException{
+	public final void add(IVector vector1, IVector vector2) {
 
 		if (this.size != vector1.getSize()) {
 			throw (new MismatchedSizeException());
@@ -116,11 +117,12 @@ public class IVector implements Serializable, Cloneable {
 			throw (new MismatchedSizeException());
 		}
 
-		for (int i=0; i<this.size; i++) {
+		for (int i = 0; i < this.size; i++) {
 			this.vector[i] = vector1.getElement(i) + vector2.getElement(i);
 		}
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public Object clone() {
 		IVector ivec = new IVector(this);
@@ -135,39 +137,44 @@ public class IVector implements Serializable, Cloneable {
 	public double dot(IVector v1) {
 		int i;
 		double dot = 0;
-		for(i=0; i<this.size; i++)
+		for (i = 0; i < this.size; i++) {
 			dot = dot + this.vector[i] * v1.getElement(i);
+		}
 		return (dot);
 	}
 
-	/**
-	 * Returns true if all of the data members of IVector vector1 are equal to the corresponding data members in this IVector.
-	 * @param vector1 The vector with which the comparison is made
-	 * @return true or false
-	 */
-	public boolean equals(IVector vector1) {
-		if (this.size != vector1.getSize())
-			return false;
-		for (int i=0; i<this.size; i++) {
-			if (this.vector[i] != vector1.getElement(i))
-				return false;
-		}
-		return true;
-	}
-
+	/** {@inheritDoc} */
 	@Override
-	public boolean equals(Object o1) {
-		if (o1 instanceof IVector) {
-			if (this.size != ((IVector)o1).getSize())
+	public boolean equals(Object obj) {
+		if (this == obj) {
+			return true;
+		}
+		if ((obj == null) || (obj.getClass() != this.getClass())) {
+			return false;
+		}
+		IVector v = (IVector) obj;
+
+		if (this.size != v.getSize()) {
+			return false;
+		}
+		for (int i = 0; i < this.size; i++) {
+			if (this.vector[i] != v.getElement(i)) {
 				return false;
-			for (int i=0; i<this.size; i++) {
-				if (this.vector[i] != ((IVector)o1).getElement(i))
-					return false;
 			}
 		}
 		return true;
 	}
 
+	/** {@inheritDoc} */
+	@Override
+	public int hashCode() {
+		int hash = 8;
+		hash = 23 * hash + this.getSize();
+		hash = 23 * hash + (int) this.vector[0];
+		hash = 23 * hash + (int) this.vector[this.getSize() - 1];
+		return hash;
+	}
+	
 	/**
 	 * Retrieves the value at the specified index value of this vector.
 	 * @param index the index of the element to retrieve (zero indexed)
@@ -186,47 +193,45 @@ public class IVector implements Serializable, Cloneable {
 	}
 
 	/**
-	 * LU Decomposition Back Solve;
-	 * this method takes the LU matrix and the permutation vector produced by the IMatrix method LUD
-	 * and solves the equation (LU)*x = b by placing the solution vector x into this vector.
-	 * This vector should be the same length or longer than b.
-	 * @param LU The matrix into which the lower and upper decompostions have been placed
+	 * LU Decomposition Back Solve; this method takes the LU matrix and the permutation vector produced by the IMatrix method LUD and solves the
+	 * equation (LU)*x = b by placing the solution vector x into this vector. This vector should be the same length or longer than b.
+	 * @param lu The matrix into which the lower and upper decompostions have been placed
 	 * @param b The b vector in the equation (LU)*x = b
 	 * @param permutation The row permuations that were necessary to produce the LU matrix parameter
 	 */
-	public final void LUDBackSolve(IMatrix LU, IVector b, IVector permutation) throws MismatchedSizeException{
+	public final void ludBackSolve(IMatrix lu, IVector b, IVector permutation) {
 
-		if (LU.getNumRow()!=LU.getNumCol()){
+		if (lu.getNumRow() != lu.getNumCol()) {
 			throw (new MismatchedSizeException("LU isn't a square matrix"));
 		}
-		if (this.size!=LU.getNumRow() || this.size!=permutation.getSize() || this.size!=b.getSize()) {
+		if (this.size != lu.getNumRow() || this.size != permutation.getSize() || this.size != b.getSize()) {
 			throw (new MismatchedSizeException());
 		}
 
-		int n = LU.getNumRow()-1;
+		int n = lu.getNumRow() - 1;
 		this.zero();
 
-		//Solving the system L*y=b
-		IVector y = new IVector(LU.getNumRow());
-		int k = (int)permutation.getElement(0);
+		// Solving the system L*y=b
+		IVector y = new IVector(lu.getNumRow());
+		int k = (int) permutation.getElement(0);
 		y.setElement(0, b.getElement(k));
-		for (int i=1; i<=n; i++) {
+		for (int i = 1; i <= n; i++) {
 			double sum = 0;
-			for (int j=0; j<=(i-1); j++) {
-				sum = sum + LU.getElement(i,j)*y.getElement(j);
+			for (int j = 0; j <= (i - 1); j++) {
+				sum = sum + lu.getElement(i, j) * y.getElement(j);
 			}
-			k = (int)permutation.getElement(i);
+			k = (int) permutation.getElement(i);
 			y.setElement(i, b.getElement(k) - sum);
 		}
 
-		//Solving the system U*x=y
-		this.setElement(n, y.getElement(n)/LU.getElement(n,n));
-		for (int i=n-1; i>=0; i--) {
+		// Solving the system U*x=y
+		this.setElement(n, y.getElement(n) / lu.getElement(n, n));
+		for (int i = n - 1; i >= 0; i--) {
 			double sum = 0;
-			for (int j=i+1; j<=n; j++) {
-				sum = sum + LU.getElement(i,j)*this.getElement(j);
+			for (int j = i + 1; j <= n; j++) {
+				sum = sum + lu.getElement(i, j) * this.getElement(j);
 			}
-			this.setElement(i, (y.getElement(i)-sum)/LU.getElement(i,i));
+			this.setElement(i, (y.getElement(i) - sum) / lu.getElement(i, i));
 		}
 	}
 
@@ -235,40 +240,41 @@ public class IVector implements Serializable, Cloneable {
 	 * This method takes the L matrix produced by the IMatrix method CholeskyD
 	 * and solves the equation (L*L.transpose())*x = b by placing the solution vector x into this vector.
 	 * This vector should be the same length or longer than b.
-	 * @param L The matrix into which the lower and upper decompostions have been placed
+	 * @param l The matrix into which the lower and upper decompostions have been placed
 	 * @param b The b vector in the equation (LU)*x = b
 	 */
-	public final void choleskyDBackSolve(IMatrix L, IVector b) throws MismatchedSizeException{
+	public final void choleskyDBackSolve(IMatrix l, IVector b) {
 
-		if (L.getNumRow()!=L.getNumCol()){
+		if (l.getNumRow() != l.getNumCol()) {
 			throw (new MismatchedSizeException("L isn't a square matrix"));
 		}
-		if (this.size!=L.getNumRow() || this.size!=b.getSize()) {
+		if (this.size != l.getNumRow() || this.size != b.getSize()) {
 			throw (new MismatchedSizeException());
 		}
 
-		int n = L.getNumRow()-1;
+		int n = l.getNumRow() - 1;
 		this.zero();
 
-		//Solving the system L*y=b
-		IVector y = new IVector(L.getNumRow());
-		y.setElement(0 , b.getElement(0)/L.getElement(0,0));
-		for (int i=1; i<=n; i++) {
-			double sum=0;
-			for (int j=0; j<=(i-1); j++)
-				sum = sum + L.getElement(i,j) * y.getElement(j);
-			y.setElement(i, (b.getElement(i) - sum) / L.getElement(i,i));
+		// Solving the system L*y=b
+		IVector y = new IVector(l.getNumRow());
+		y.setElement(0, b.getElement(0) / l.getElement(0, 0));
+		for (int i = 1; i <= n; i++) {
+			double sum = 0;
+			for (int j = 0; j <= (i - 1); j++) {
+				sum = sum + l.getElement(i, j) * y.getElement(j);
+			}
+			y.setElement(i, (b.getElement(i) - sum) / l.getElement(i, i));
 		}
 
-		//Solving the system L.transpose()*x=y
-		L.transpose();
-		this.setElement(n, y.getElement(n)/L.getElement(n,n));
-		for (int i=n-1; i>=0; i--) {
+		// Solving the system L.transpose()*x=y
+		l.transpose();
+		this.setElement(n, y.getElement(n) / l.getElement(n, n));
+		for (int i = n - 1; i >= 0; i--) {
 			double sum = 0;
-			for (int j=i+1; j<=n; j++) {
-				sum = sum + L.getElement(i,j)*this.getElement(j);
+			for (int j = i + 1; j <= n; j++) {
+				sum = sum + l.getElement(i, j) * this.getElement(j);
 			}
-			this.setElement(i, (y.getElement(i)-sum)/L.getElement(i,i));
+			this.setElement(i, (y.getElement(i) - sum) / l.getElement(i, i));
 		}
 	}
 
@@ -277,7 +283,7 @@ public class IVector implements Serializable, Cloneable {
 	 * @param m1 The matrix in the multiplication
 	 * @param v1 The vector that is multiplied
 	 */
-	public final void mul(IMatrix m1, IVector v1) throws MismatchedSizeException{
+	public final void mul(IMatrix m1, IVector v1) {
 
 		if (m1.getNumCol() != v1.getSize()) {
 			throw (new MismatchedSizeException());
@@ -286,10 +292,11 @@ public class IVector implements Serializable, Cloneable {
 			throw (new MismatchedSizeException());
 		}
 
-		for (int i=0; i<m1.getNumRow(); i++) {
+		for (int i = 0; i < m1.getNumRow(); i++) {
 			double sum = 0;
-			for (int j=0; j<v1.getSize(); j++)
-				sum = sum + m1.getElement(i,j)*v1.getElement(j);
+			for (int j = 0; j < v1.getSize(); j++) {
+				sum = sum + m1.getElement(i, j) * v1.getElement(j);
+			}
 			this.vector[i] = sum;
 		}
 
@@ -300,7 +307,7 @@ public class IVector implements Serializable, Cloneable {
 	 * @param m1 The matrix in the multiplication
 	 * @param v1 The vector that is temporarily transposed
 	 */
-	public final void mul(IVector v1, IMatrix m1) throws MismatchedSizeException{
+	public final void mul(IVector v1, IMatrix m1) {
 
 		if (m1.getNumRow() != v1.getSize()) {
 			throw (new MismatchedSizeException());
@@ -309,10 +316,11 @@ public class IVector implements Serializable, Cloneable {
 			throw (new MismatchedSizeException());
 		}
 
-		for (int i=0; i<v1.getSize(); i++) {
+		for (int i = 0; i < v1.getSize(); i++) {
 			double sum = 0;
-			for (int j=0; j<m1.getNumCol(); j++)
-				sum = sum + v1.getElement(j)*m1.getElement(j,i);
+			for (int j = 0; j < m1.getNumCol(); j++) {
+				sum = sum + v1.getElement(j) * m1.getElement(j, i);
+			}
 			this.vector[i] = sum;
 		}
 	}
@@ -321,7 +329,7 @@ public class IVector implements Serializable, Cloneable {
 	 * Negates the value of this vector: this = -this.
 	 */
 	public final void negate() {
-		for (int i=0; i<this.size; i++) {
+		for (int i = 0; i < this.size; i++) {
 			this.vector[i] = this.vector[i] * -1;
 		}
 	}
@@ -333,9 +341,10 @@ public class IVector implements Serializable, Cloneable {
 	public final double norm() {
 		double norm = 0;
 		int i;
-		for (i=0; i<size; i++)
+		for (i = 0; i < size; i++) {
 			norm = norm + Math.pow(this.vector[i], 2);
-		return(Math.sqrt(norm));
+		}
+		return (Math.sqrt(norm));
 	}
 
 	/**
@@ -345,12 +354,14 @@ public class IVector implements Serializable, Cloneable {
 		int i;
 		double big;
 		big = this.vector[0];
-		for (i=1; i<this.size; i++) {
-			if (Math.abs(this.vector[i]) > Math.abs(big))
+		for (i = 1; i < this.size; i++) {
+			if (Math.abs(this.vector[i]) > Math.abs(big)) {
 				big = this.vector[i];
+			}
 		}
-		for(i=0; i<this.size; i++)
+		for (i = 0; i < this.size; i++) {
 			this.vector[i] = this.vector[i] / big;
+		}
 	}
 
 	/**
@@ -366,12 +377,14 @@ public class IVector implements Serializable, Cloneable {
 		int i;
 		double big;
 		big = this.vector[0];
-		for (i=1; i<v1.size; i++) {
-			if (Math.abs(v1.getElement(i)) > Math.abs(big))
+		for (i = 1; i < v1.size; i++) {
+			if (Math.abs(v1.getElement(i)) > Math.abs(big)) {
 				big = v1.getElement(i);
+			}
 		}
-		for(i=0; i<this.size; i++)
+		for (i = 0; i < this.size; i++) {
 			this.vector[i] = v1.getElement(i) / big;
+		}
 	}
 
 	/**
@@ -381,8 +394,9 @@ public class IVector implements Serializable, Cloneable {
 	public final double normSquared() {
 		double norm = 0;
 		int i;
-		for (i=0; i<size; i++)
+		for (i = 0; i < size; i++) {
 			norm = norm + Math.pow(this.vector[i], 2);
+		}
 		return norm;
 	}
 
@@ -391,7 +405,7 @@ public class IVector implements Serializable, Cloneable {
 	 * @param s the scalar value
 	 */
 	public final void scale(double s) {
-		for (int i=0; i<this.size; i++) {
+		for (int i = 0; i < this.size; i++) {
 			this.vector[i] = this.vector[i] * s;
 		}
 	}
@@ -407,7 +421,7 @@ public class IVector implements Serializable, Cloneable {
 			throw (new MismatchedSizeException());
 		}
 
-		for (int i=0; i<this.size; i++) {
+		for (int i = 0; i < this.size; i++) {
 			this.vector[i] = v1.getElement(i) * s;
 		}
 	}
@@ -418,7 +432,7 @@ public class IVector implements Serializable, Cloneable {
 	 * @param v1 the vector to be multiplied
 	 * @param v2 the vector to be added
 	 */
-	public final void scaleAdd(double s, IVector v1, IVector v2) throws MismatchedSizeException{
+	public final void scaleAdd(double s, IVector v1, IVector v2) {
 
 		if (this.size != v1.getSize()) {
 			throw (new MismatchedSizeException());
@@ -429,7 +443,7 @@ public class IVector implements Serializable, Cloneable {
 
 		IVector aux = new IVector(v1);
 		aux.scale(s);
-		this.add(aux,v2);
+		this.add(aux, v2);
 	}
 
 	/**
@@ -437,7 +451,7 @@ public class IVector implements Serializable, Cloneable {
 	 * @param vector the source array
 	 */
 	public final void set(double[] vector) {
-		for (int i=0; i<this.size; i++) {
+		for (int i = 0; i < this.size; i++) {
 			this.vector[i] = vector[i];
 		}
 	}
@@ -446,13 +460,13 @@ public class IVector implements Serializable, Cloneable {
 	 * Sets the value of this vector to the values found in vector vector.
 	 * @param vector the source vector
 	 */
-	public final void set(IVector vector) throws MismatchedSizeException{
+	public final void set(IVector vector) {
 
 		if (this.size != vector.getSize()) {
 			throw (new MismatchedSizeException());
 		}
 
-		for (int i=0; i<this.size; i++) {
+		for (int i = 0; i < this.size; i++) {
 			this.vector[i] = vector.getElement(i);
 		}
 	}
@@ -474,15 +488,17 @@ public class IVector implements Serializable, Cloneable {
 	 */
 	public final void setSize(int length) {
 		double[] aux = new double[this.vector.length];
-		for (int i=0; i<this.size; i++) {
+		for (int i = 0; i < this.size; i++) {
 			aux[i] = this.vector[i];
 		}
 		this.vector = new double[length];
 		this.size = length;
-		for (int i=0; i<length; i++) {
-			if (i<aux.length)
+		for (int i = 0; i < length; i++) {
+			if (i < aux.length) {
 				this.vector[i] = aux[i];
-			else this.vector[i] = 0;
+			} else {
+				this.vector[i] = 0;
+			}
 		}
 	}
 
@@ -490,13 +506,13 @@ public class IVector implements Serializable, Cloneable {
 	 * Sets the value of this vector to the vector difference of itself and vector (this = this - vector).
 	 * @param vector the other vector
 	 */
-	public final void sub(IVector vector) throws MismatchedSizeException{
+	public final void sub(IVector vector) {
 
 		if (this.size != vector.getSize()) {
 			throw (new MismatchedSizeException());
 		}
 
-		for (int i=0; i<this.size; i++) {
+		for (int i = 0; i < this.size; i++) {
 			this.vector[i] = this.vector[i] - vector.getElement(i);
 		}
 	}
@@ -506,22 +522,23 @@ public class IVector implements Serializable, Cloneable {
 	 * @param vector1 the first vector
 	 * @param vector2 the second vector
 	 */
-	public final void sub(IVector vector1, IVector vector2) throws MismatchedSizeException{
+	public final void sub(IVector vector1, IVector vector2) {
 		if (this.size != vector1.getSize()) {
 			throw (new MismatchedSizeException());
 		}
 		if (vector1.getSize() != vector2.getSize()) {
 			throw (new MismatchedSizeException());
 		}
-		for (int i=0; i<this.size; i++) {
+		for (int i = 0; i < this.size; i++) {
 			this.vector[i] = vector1.getElement(i) - vector2.getElement(i);
 		}
 	}
 	
+	/** {@inheritDoc} */
 	@Override
 	public String toString() {
 		String str = String.valueOf(this.vector[0]);
-		for (int i=1; i<this.size; i++) {
+		for (int i = 1; i < this.size; i++) {
 			str = str + " " + String.valueOf(this.vector[i]);
 		}
 		return str;
@@ -531,7 +548,7 @@ public class IVector implements Serializable, Cloneable {
 	 * Sets all the values in this vector to zero.
 	 */
 	public final void zero() {
-		for (int i=0; i<this.size; i++) {
+		for (int i = 0; i < this.size; i++) {
 			this.vector[i] = 0;
 		}
 	}
@@ -541,9 +558,9 @@ public class IVector implements Serializable, Cloneable {
 	 * @return The column matrix containing the vector (but not modified)
 	 */
 	public final IMatrix toMatrix() {
-		IMatrix m = new IMatrix(this.size,1);
-		for (int i=0; i<this.size; i++) {
-			m.setElement(i,0,this.getElement(i));
+		IMatrix m = new IMatrix(this.size, 1);
+		for (int i = 0; i < this.size; i++) {
+			m.setElement(i, 0, this.getElement(i));
 		}
 		return m;
 	}
@@ -553,9 +570,8 @@ public class IVector implements Serializable, Cloneable {
 	 * @return The array of doubles containing the vector values (but not modified)
 	 */
 	public final double[] toDoubleArray() {
-		double [] d = new double[this.size];
-		for (int i=0; i<this.size; i++)
-		{
+		double[] d = new double[this.size];
+		for (int i = 0; i < this.size; i++) {
 			d[i] = this.getElement(i);
 		}
 		return d;
@@ -566,31 +582,32 @@ public class IVector implements Serializable, Cloneable {
 	 * @param follower The provided vector to append at bottom
 	 * of this vector.
 	 */
-	public void followedByBottom(IVector follower){
+	public void followedByBottom(IVector follower) {
 		IVector answer = null;
-		if(this.size == 0){
-			if(follower != null){
+		if (this.size == 0) {
+			if (follower != null) {
 				this.setSize(follower.getSize());
 				answer = (IVector) follower.clone();
 			}
-		}
-		else{
-			if(follower == null)
+		} else {
+			if (follower == null) {
 				answer = (IVector) this.clone();
-			else{
+			} else {
 				assert this.size == follower.size : "The number of columns don't matches!";
 
 				int rows = follower.getSize();
 				answer = new IVector(this.getSize() + rows);
 
-				for(int i=0; i<this.size; i++)
+				for (int i = 0; i < this.size; i++) {
 					answer.setElement(i, this.getElement(i));
+				}
 
-				for(int i=0; i<rows; i++)
-					answer.setElement(this.size + i, follower.getElement(i)); 
+				for (int i = 0; i < rows; i++) {
+					answer.setElement(this.size + i, follower.getElement(i));
+				}
 
 				this.setSize(this.getSize() + rows);
-			} 
+			}
 		}
 		this.set(answer);
 	}
@@ -599,15 +616,18 @@ public class IVector implements Serializable, Cloneable {
 	 * Returns the polynomial evaluated at x.<br>
 	 * This is coeficients polynomial in the following manner:<br>
 	 * This[0] + this[1]*x + this[2]*x^2 + (...).
-	 * @param x the point where the polynomial is to be calculated..
+	 * @param x the point where the polynomial is to be calculated.
+	 * @return the polynomial evaluated at x
 	 */
-	public IVector polynomialEvaluation(IVector x) {				
-		int numPoints=x.getSize();
-		int polyDegree=this.getSize();
+	public IVector polynomialEvaluation(IVector x) {
+		int numPoints = x.getSize();
+		int polyDegree = this.getSize();
 		IVector aux = new IVector(numPoints);
-		for (int i=0; i<numPoints; i++)
-			for(int j=0; j<polyDegree; j++)
-				aux.setElement(i, aux.getElement(i)+this.getElement(j)*Math.pow(x.getElement(i), j));
+		for (int i = 0; i < numPoints; i++) {
+			for (int j = 0; j < polyDegree; j++) {
+				aux.setElement(i, aux.getElement(i) + this.getElement(j) * Math.pow(x.getElement(i), j));
+			}
+		}
 
 		return aux;
 	}
@@ -616,45 +636,49 @@ public class IVector implements Serializable, Cloneable {
 	 * Returns the polynomial which adjusts to the data.<br>
 	 * This is vector with the coordinates to be adjusted.
 	 * @param givenPoints the known abcissas of the polynomial.
+	 * @return the polynomial which adjusts to the data
 	 */
-	public IVector polynomialCoeficients(IVector givenPoints) throws MismatchedSizeException {
-		if (this.getSize()!=givenPoints.getSize()) { 
+	public IVector polynomialCoeficients(IVector givenPoints) {
+		if (this.getSize() != givenPoints.getSize()) {
 			throw (new MismatchedSizeException());
 		}
 
-		int a=givenPoints.getSize();
+		int a = givenPoints.getSize();
 		IMatrix aux = new IMatrix(a, a);
-		for (int i=0; i<a; i++) {
-			for(int j=0; j<a; j++) {
+		for (int i = 0; i < a; i++) {
+			for (int j = 0; j < a; j++) {
 				aux.setElement(i, j, Math.pow(givenPoints.getElement(i), j));
 			}
 		}
 		IVector coeficients = new IVector(a);
-		IMatrix lu = new IMatrix(a,a);
+		IMatrix lu = new IMatrix(a, a);
 		IVector p = new IVector(a);
 		aux.lud(lu, p);
-		coeficients.LUDBackSolve(lu, this, p);
+		coeficients.ludBackSolve(lu, this, p);
 		return (coeficients);
 	}
 
 	/**
 	 * Returns the polynomial which adjusts to the equally spaced -1 to 1 distribution.<br>
 	 * This is the vector with the coordinates to be adjusted.
+	 * @return the polynomial which adjusts to the equally spaced -1 to 1 distribution
 	 */
 	public IVector polynomialCoeficients() {
-		int a=this.getSize();
-		float b=this.getSize();
+		int a = this.getSize();
+		float b = this.getSize();
 		IMatrix aux = new IMatrix(a, a);
 
-		for (int i=0; i<a; i++)
-			for(int j=0; j<a; j++)
-				aux.setElement(i, j, Math.pow(-1+2/(b-1)*i, j));
+		for (int i = 0; i < a; i++) {
+			for (int j = 0; j < a; j++) {
+				aux.setElement(i, j, Math.pow(-1 + 2 / (b - 1) * i, j));
+			}
+		}
 
 		IVector coeficients = new IVector(a);
-		IMatrix lu = new IMatrix(a,a);
+		IMatrix lu = new IMatrix(a, a);
 		IVector p = new IVector(a);
 		aux.lud(lu, p);
-		coeficients.LUDBackSolve(lu, this, p);
+		coeficients.ludBackSolve(lu, this, p);
 		return (coeficients);
 	}
 	

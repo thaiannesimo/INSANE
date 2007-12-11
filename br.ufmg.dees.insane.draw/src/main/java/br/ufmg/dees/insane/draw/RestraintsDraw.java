@@ -67,17 +67,17 @@ public abstract class RestraintsDraw extends Draw{
         public void draw(Graphics2D g2){
             // computing delta value;
             IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
-            Point auxView = this.getView().getDrawingArea().getViewPoint(aux.x, aux.y);
+            Point auxView = this.getView().getDrawingArea().getViewPoint(aux.getX(), aux.getY());
             Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
             IPoint3d aux2 = new IPoint3d(this.getView().getDrawingArea().getWorldPoint(auxView2));
             double delta = aux2.distance(aux);
 
             // computing the points of this draw
-            IPoint3d pw0 = new IPoint3d(vo.x, vo.y, vo.z);
-            IPoint3d pw1 = new IPoint3d(vo.x - delta, vo.y - delta / 2, vo.z + delta / 2);
-            IPoint3d pw2 = new IPoint3d(vo.x - delta, vo.y + delta / 2, vo.z + delta / 2);
-            IPoint3d pw3 = new IPoint3d(vo.x - delta, vo.y + delta / 2, vo.z - delta / 2);
-            IPoint3d pw4 = new IPoint3d(vo.x - delta, vo.y - delta / 2, vo.z - delta / 2);
+            IPoint3d pw0 = new IPoint3d(vo.getX(), vo.getY(), vo.getZ());
+            IPoint3d pw1 = new IPoint3d(vo.getX() - delta, vo.getY() - delta / 2, vo.getZ() + delta / 2);
+            IPoint3d pw2 = new IPoint3d(vo.getX() - delta, vo.getY() + delta / 2, vo.getZ() + delta / 2);
+            IPoint3d pw3 = new IPoint3d(vo.getX() - delta, vo.getY() + delta / 2, vo.getZ() - delta / 2);
+            IPoint3d pw4 = new IPoint3d(vo.getX() - delta, vo.getY() - delta / 2, vo.getZ() - delta / 2);
 
             Point p0 = this.transform(pw0);
             Point p1 = this.transform(pw1);
@@ -153,17 +153,17 @@ public abstract class RestraintsDraw extends Draw{
         public void draw(Graphics2D g2){
             // computing delta value;
             IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
-            Point auxView = this.getView().getDrawingArea().getViewPoint(aux.x, aux.y);
+            Point auxView = this.getView().getDrawingArea().getViewPoint(aux.getX(), aux.getY());
             Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
             IPoint3d aux2 = new IPoint3d(this.getView().getDrawingArea().getWorldPoint(auxView2));
             double delta = aux2.distance(aux);
 
             // computing the points of this draw
-            IPoint3d pw0 = new IPoint3d(vo.x, vo.y, vo.z);
-            IPoint3d pw1 = new IPoint3d(vo.x - delta / 2, vo.y - delta, vo.z + delta / 2);
-            IPoint3d pw2 = new IPoint3d(vo.x + delta / 2, vo.y - delta, vo.z + delta / 2);
-            IPoint3d pw3 = new IPoint3d(vo.x + delta / 2, vo.y - delta, vo.z - delta / 2);
-            IPoint3d pw4 = new IPoint3d(vo.x - delta / 2, vo.y - delta, vo.z - delta / 2);
+            IPoint3d pw0 = new IPoint3d(vo.getX(), vo.getY(), vo.getZ());
+            IPoint3d pw1 = new IPoint3d(vo.getX() - delta / 2, vo.getY() - delta, vo.getZ() + delta / 2);
+            IPoint3d pw2 = new IPoint3d(vo.getX() + delta / 2, vo.getY() - delta, vo.getZ() + delta / 2);
+            IPoint3d pw3 = new IPoint3d(vo.getX() + delta / 2, vo.getY() - delta, vo.getZ() - delta / 2);
+            IPoint3d pw4 = new IPoint3d(vo.getX() - delta / 2, vo.getY() - delta, vo.getZ() - delta / 2);
 
             Point p0 = this.transform(pw0);
             Point p1 = this.transform(pw1);
@@ -240,17 +240,17 @@ public abstract class RestraintsDraw extends Draw{
         public void draw(Graphics2D g2){
             // computing delta value;
             IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
-            Point auxView = this.getView().getDrawingArea().getViewPoint(aux.x, aux.y);
+            Point auxView = this.getView().getDrawingArea().getViewPoint(aux.getX(), aux.getY());
             Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
             IPoint3d aux2 = new IPoint3d(this.getView().getDrawingArea().getWorldPoint(auxView2));
             double delta = aux2.distance(aux);
 
             // computing the points of this draw
-            IPoint3d pw0 = new IPoint3d(vo.x, vo.y, vo.z);
-            IPoint3d pw1 = new IPoint3d(vo.x - delta / 2, vo.y - delta / 2, vo.z - delta);
-            IPoint3d pw2 = new IPoint3d(vo.x + delta / 2, vo.y - delta / 2, vo.z - delta);
-            IPoint3d pw3 = new IPoint3d(vo.x + delta / 2, vo.y + delta / 2, vo.z - delta);
-            IPoint3d pw4 = new IPoint3d(vo.x - delta / 2, vo.y + delta / 2, vo.z - delta);
+            IPoint3d pw0 = new IPoint3d(vo.getX(), vo.getY(), vo.getZ());
+            IPoint3d pw1 = new IPoint3d(vo.getX() - delta / 2, vo.getY() - delta / 2, vo.getZ() - delta);
+            IPoint3d pw2 = new IPoint3d(vo.getX() + delta / 2, vo.getY() - delta / 2, vo.getZ() - delta);
+            IPoint3d pw3 = new IPoint3d(vo.getX() + delta / 2, vo.getY() + delta / 2, vo.getZ() - delta);
+            IPoint3d pw4 = new IPoint3d(vo.getX() - delta / 2, vo.getY() + delta / 2, vo.getZ() - delta);
 
             Point p0 = this.transform(pw0);
             Point p1 = this.transform(pw1);
@@ -328,16 +328,16 @@ public abstract class RestraintsDraw extends Draw{
         public void draw(Graphics2D g2){
             // computing delta value;
             IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
-            Point auxView = this.getView().getDrawingArea().getViewPoint(aux.x, aux.y);
+            Point auxView = this.getView().getDrawingArea().getViewPoint(aux.getX(), aux.getY());
             Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
             IPoint3d aux2 = new IPoint3d(this.getView().getDrawingArea().getWorldPoint(auxView2));
             double delta = aux2.distance(aux);
 
             // computing the points of this draw
-            IPoint3d pw0 = new IPoint3d(vo.x, vo.y - delta / 2, vo.z + delta / 2);
-            IPoint3d pw1 = new IPoint3d(vo.x, vo.y + delta / 2, vo.z + delta / 2);
-            IPoint3d pw2 = new IPoint3d(vo.x, vo.y + delta / 2, vo.z - delta / 2);
-            IPoint3d pw3 = new IPoint3d(vo.x, vo.y - delta / 2, vo.z - delta / 2);
+            IPoint3d pw0 = new IPoint3d(vo.getX(), vo.getY() - delta / 2, vo.getZ() + delta / 2);
+            IPoint3d pw1 = new IPoint3d(vo.getX(), vo.getY() + delta / 2, vo.getZ() + delta / 2);
+            IPoint3d pw2 = new IPoint3d(vo.getX(), vo.getY() + delta / 2, vo.getZ() - delta / 2);
+            IPoint3d pw3 = new IPoint3d(vo.getX(), vo.getY() - delta / 2, vo.getZ() - delta / 2);
 
             Point p0 = this.transform(pw0);
             Point p1 = this.transform(pw1);
@@ -394,16 +394,16 @@ public abstract class RestraintsDraw extends Draw{
         public void draw(Graphics2D g2){
             // computing delta value;
             IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
-            Point auxView = this.getView().getDrawingArea().getViewPoint(aux.x, aux.y);
+            Point auxView = this.getView().getDrawingArea().getViewPoint(aux.getX(), aux.getY());
             Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
             IPoint3d aux2 = new IPoint3d(this.getView().getDrawingArea().getWorldPoint(auxView2));
             double delta = aux2.distance(aux);
 
             // computing the points of this draw
-            IPoint3d pw0 = new IPoint3d(vo.x + delta / 2, vo.y, vo.z + delta / 2);
-            IPoint3d pw1 = new IPoint3d(vo.x - delta / 2, vo.y, vo.z + delta / 2);
-            IPoint3d pw2 = new IPoint3d(vo.x - delta / 2, vo.y, vo.z - delta / 2);
-            IPoint3d pw3 = new IPoint3d(vo.x + delta / 2, vo.y, vo.z - delta / 2);
+            IPoint3d pw0 = new IPoint3d(vo.getX() + delta / 2, vo.getY(), vo.getZ() + delta / 2);
+            IPoint3d pw1 = new IPoint3d(vo.getX() - delta / 2, vo.getY(), vo.getZ() + delta / 2);
+            IPoint3d pw2 = new IPoint3d(vo.getX() - delta / 2, vo.getY(), vo.getZ() - delta / 2);
+            IPoint3d pw3 = new IPoint3d(vo.getX() + delta / 2, vo.getY(), vo.getZ() - delta / 2);
 
             Point p0 = this.transform(pw0);
             Point p1 = this.transform(pw1);
@@ -460,15 +460,15 @@ public abstract class RestraintsDraw extends Draw{
         public void draw(Graphics2D g2){
             // computing delta value;
             IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
-            Point auxView = this.getView().getDrawingArea().getViewPoint(aux.x, aux.y);
+            Point auxView = this.getView().getDrawingArea().getViewPoint(aux.getX(), aux.getY());
             Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
             IPoint3d aux2 = new IPoint3d(this.getView().getDrawingArea().getWorldPoint(auxView2));
             double delta = aux2.distance(aux);
 
-            IPoint3d pw0 = new IPoint3d(vo.x + delta / 2, vo.y + delta / 2, vo.z);
-            IPoint3d pw1 = new IPoint3d(vo.x - delta / 2, vo.y + delta / 2, vo.z);
-            IPoint3d pw2 = new IPoint3d(vo.x - delta / 2, vo.y - delta / 2, vo.z);
-            IPoint3d pw3 = new IPoint3d(vo.x + delta / 2, vo.y - delta / 2, vo.z);
+            IPoint3d pw0 = new IPoint3d(vo.getX() + delta / 2, vo.getY() + delta / 2, vo.getZ());
+            IPoint3d pw1 = new IPoint3d(vo.getX() - delta / 2, vo.getY() + delta / 2, vo.getZ());
+            IPoint3d pw2 = new IPoint3d(vo.getX() - delta / 2, vo.getY() - delta / 2, vo.getZ());
+            IPoint3d pw3 = new IPoint3d(vo.getX() + delta / 2, vo.getY() - delta / 2, vo.getZ());
 
             Point p0 = this.transform(pw0);
             Point p1 = this.transform(pw1);

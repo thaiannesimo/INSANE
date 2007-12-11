@@ -109,9 +109,9 @@ public class VerticesStateComposer implements Composable {
 				vertex.setValue(keyZ, new Double(0));
 			}
 
-			double x = vertex.getCoords().x + ((Double) vertex.getValue(meshVisualizable.getXKey())).doubleValue() * meshVisualizable.getXScale();
-			double y = vertex.getCoords().y + ((Double) vertex.getValue(meshVisualizable.getYKey())).doubleValue() * meshVisualizable.getYScale();
-			double z = vertex.getCoords().z + ((Double) vertex.getValue(meshVisualizable.getZKey())).doubleValue() * meshVisualizable.getZScale();
+			double x = vertex.getCoords().getX() + ((Double) vertex.getValue(meshVisualizable.getXKey())).doubleValue() * meshVisualizable.getXScale();
+			double y = vertex.getCoords().getY() + ((Double) vertex.getValue(meshVisualizable.getYKey())).doubleValue() * meshVisualizable.getYScale();
+			double z = vertex.getCoords().getZ() + ((Double) vertex.getValue(meshVisualizable.getZKey())).doubleValue() * meshVisualizable.getZScale();
 
 			IMatrix pt = new IMatrix(1, 4);
 			pt.setElement(0, 0, x);

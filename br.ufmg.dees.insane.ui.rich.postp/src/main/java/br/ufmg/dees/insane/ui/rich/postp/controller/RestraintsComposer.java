@@ -225,13 +225,13 @@ public class RestraintsComposer implements Composable {
 			double zv = 0.0;
 
 			if (vertex.getKeys().contains(meshVisualizable.getXKey())) {
-				xv = vertex.getCoords().x + ((Double) vertex.getValue(meshVisualizable.getXKey())).doubleValue() * meshVisualizable.getXScale();
+				xv = vertex.getCoords().getX() + ((Double) vertex.getValue(meshVisualizable.getXKey())).doubleValue() * meshVisualizable.getXScale();
 			}
 			if (vertex.getKeys().contains(meshVisualizable.getYKey())) {
-				yv = vertex.getCoords().y + ((Double) vertex.getValue(meshVisualizable.getYKey())).doubleValue() * meshVisualizable.getYScale();
+				yv = vertex.getCoords().getY() + ((Double) vertex.getValue(meshVisualizable.getYKey())).doubleValue() * meshVisualizable.getYScale();
 			}
 			if (vertex.getKeys().contains(meshVisualizable.getZKey())) {
-				zv = vertex.getCoords().z + ((Double) vertex.getValue(meshVisualizable.getZKey())).doubleValue() * meshVisualizable.getZScale();
+				zv = vertex.getCoords().getZ() + ((Double) vertex.getValue(meshVisualizable.getZKey())).doubleValue() * meshVisualizable.getZScale();
 			}
 
 			// Restraints DX

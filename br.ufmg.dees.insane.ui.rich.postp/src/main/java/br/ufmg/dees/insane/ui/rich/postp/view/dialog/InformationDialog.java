@@ -164,7 +164,7 @@ public class InformationDialog extends JFrame{
 			text += "  " + "Node: " + vertex.getId() + "\n";
 			text += "\n";
 			text += "  " + "Coords: \n";
-			text += "  " + "X: " + vertex.getCoords().x + "\n" + "  " + "Y: " + vertex.getCoords().y + "\n" + "  " + "Z: " + vertex.getCoords().z + "\n";
+			text += "  " + "X: " + vertex.getCoords().getX() + "\n" + "  " + "Y: " + vertex.getCoords().getY() + "\n" + "  " + "Z: " + vertex.getCoords().getZ() + "\n";
 			text += "\n";
 			text += "  " + "Values:\n";
 			text += "  " + "Number of Values: " + (vertex.getKeys().size()) + "\n";
@@ -216,9 +216,9 @@ public class InformationDialog extends JFrame{
 					text += "  " + "************************************\n";
 					text += "  " + "Node " + v.getId() + "\n";
 					text += "  " + "Coords: ";
-					text += "X: " + v.getCoords().x + "  ";
-					text += "Y: " + v.getCoords().y + "  ";
-					text += "Z: " + v.getCoords().z + "  ";
+					text += "X: " + v.getCoords().getX() + "  ";
+					text += "Y: " + v.getCoords().getY() + "  ";
+					text += "Z: " + v.getCoords().getZ() + "  ";
 					text += "  " + "\n";
 					for(int k = 0;k < v.getKeys().size();k++){
 						text += "  " + v.getKeys().get(k) + ": " + v.getValue(v.getKeys().get(k)) + "\n";

@@ -58,18 +58,18 @@ import br.ufmg.dees.insane.util.IPoint3d;
  */
 public class SelectByLineCommand implements Command {
     
-    private InternalInterfaceMesh intFrame;
-    private InsaneInterface frame;
-    private MeshPrepController controller;
-    private DrawingArea da;
-    private ArrayList<Draw> facesDrawList;
-    private ArrayList<Object> selection;
+    private final InternalInterfaceMesh intFrame;
+    private final InsaneInterface frame;
+    private final MeshPrepController controller;
+    private final DrawingArea da;
+    private final ArrayList<Draw> facesDrawList;
+    private final ArrayList<Object> selection;
 	private Line2D.Double ln2d, ln2d_temp;
     private int clicks = 0;
 	private Point2D lnP1, lnP2;
-	private ResourceBundle bundle;
+	private final ResourceBundle bundle;
 	private int cont;
-	private HalfEdgeDataStructure dataStructure;
+	private final HalfEdgeDataStructure dataStructure;
     
 //  *****************************************************************************
     
@@ -96,7 +96,7 @@ public class SelectByLineCommand implements Command {
     	if (clicks == 1)
     	{
     		IPoint3d p3d = new IPoint3d(da.getWorldPoint());
-    		lnP1 = new Point2D.Double(p3d.x, p3d.y);
+    		lnP1 = new Point2D.Double(p3d.getX(), p3d.getY());
 
     		PreviewLineCommand pl = new PreviewLineCommand(intFrame);
     		pl.setInitialPoint(da.getViewPoint());
@@ -107,7 +107,7 @@ public class SelectByLineCommand implements Command {
     	if (clicks == 2)
     	{
     		IPoint3d p3d = new IPoint3d(da.getWorldPoint());
-    		lnP2 = new Point2D.Double(p3d.x, p3d.y);
+    		lnP2 = new Point2D.Double(p3d.getX(), p3d.getY());
     		ln2d_temp = new Line2D.Double(lnP1,lnP2);
     		
 			da.setMovedCommand(null);

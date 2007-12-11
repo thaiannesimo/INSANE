@@ -51,7 +51,7 @@ import br.ufmg.dees.insane.util.IPoint3d;
  */
 public class AddRectangleMouseCommand implements Command, Cloneable {
     
-    private InternalInterfaceGeo intFrame;
+    private final InternalInterfaceGeo intFrame;
     private InsaneInterface frame;
     private GeoPrepController controller;
     private HalfEdgeDataStructure HalfEdgeDataStructure;
@@ -104,7 +104,7 @@ public class AddRectangleMouseCommand implements Command, Cloneable {
 	    		DrawRectangleDialog dlg = new DrawRectangleDialog(frame);
 	    		if (dlg.getOptionButton() == 0)
 	    		{ 
-	    			pEnd = new IPoint3d(pStart.x + dlg.getRecWidth(), pStart.y + dlg.getRecHeigth(), pStart.z);
+	    			pEnd = new IPoint3d(pStart.getX() + dlg.getRecWidth(), pStart.getY() + dlg.getRecHeigth(), pStart.getZ());
 	    			this.drawRectangle();
 	    			clicks = 0;
 	    		}

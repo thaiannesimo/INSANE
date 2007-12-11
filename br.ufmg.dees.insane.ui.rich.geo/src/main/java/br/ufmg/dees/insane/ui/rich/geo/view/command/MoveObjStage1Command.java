@@ -58,19 +58,19 @@ import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
  */
 public class MoveObjStage1Command implements Command, Cloneable {
 	
-    private InternalInterfaceGeo intFrame;
-    private InsaneInterface frame;
-    private GeoPrepController controller;
+    private final InternalInterfaceGeo intFrame;
+    private final InsaneInterface frame;
+    private final GeoPrepController controller;
     private ArrayList<Vertex> vertexList;
     private ArrayList<Edge> edgeList;
-    private ArrayList<Object> selected;
-    private ResourceBundle bundle;
+    private final ArrayList<Object> selected;
+    private final ResourceBundle bundle;
     private int clicks = 0;
-    private DrawingArea da;
+    private final DrawingArea da;
     private IPoint3d p3di;
     private double dx, dy;
     private MoveObjStage2Command cmdMove2;
-    private HalfEdgeDataStructure dataStructure;
+    private final HalfEdgeDataStructure dataStructure;
     
 //  ****************************************************************************
 	
@@ -164,7 +164,7 @@ public class MoveObjStage1Command implements Command, Cloneable {
     /** Change the coords of the point by the increments dx, dy and dz. */
     private IPoint3d changePointCoords(IPoint3d p3d)
     {
-    	IPoint3d pChanged = new IPoint3d(p3d.x + dx, p3d.y + dy, p3d.z);
+    	IPoint3d pChanged = new IPoint3d(p3d.getX() + dx, p3d.getY() + dy, p3d.getZ());
     	return pChanged;
     }    
     
@@ -176,8 +176,8 @@ public class MoveObjStage1Command implements Command, Cloneable {
        	Edge edge;
     	IPoint3d p1n, p2n;
     	
-		dx = -1 * (cmdMove2.getFinalPoint().x - p3di.x);
-		dy = -1 * (cmdMove2.getFinalPoint().y - p3di.y);
+		dx = -1 * (cmdMove2.getFinalPoint().getX() - p3di.getX());
+		dy = -1 * (cmdMove2.getFinalPoint().getY() - p3di.getY());
 		
     	for (int i=0; i<vertexList.size(); i++)
     	{

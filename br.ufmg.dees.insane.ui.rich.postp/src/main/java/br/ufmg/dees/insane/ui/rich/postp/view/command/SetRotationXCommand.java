@@ -60,9 +60,9 @@ public class SetRotationXCommand implements Command{
 	public void execute(){
 		PostpController controller = ((PostpController)parent.getView().getController());
 		
-		double t1 = controller.getBarycenter().getCoords().x;
-		double t2 = controller.getBarycenter().getCoords().y;
-		double t3 = controller.getBarycenter().getCoords().z;
+		double t1 = controller.getBarycenter().getCoords().getX();
+		double t2 = controller.getBarycenter().getCoords().getY();
+		double t3 = controller.getBarycenter().getCoords().getZ();
 		
 		Translation translation1 = new Translation(-t1, -t2, -t3);
 		this.rotation = new RotationInX(InternalInterfacePostp.getSetAngleStepField().getValue());

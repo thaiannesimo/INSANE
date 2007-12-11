@@ -74,7 +74,7 @@ public abstract class CCSUnidimensional implements CartesianCoordsShape, Seriali
 	 */
 	private IPoint3d getCartesianCoords(double[] natCoords, IMatrix cN) {
 		IPoint3d cc = new IPoint3d();
-			cc.x = (1 + natCoords[0]) * getLenght(cN) / 2;
+			cc.setX((1 + natCoords[0]) * getLenght(cN) / 2);
 		return cc;
 	}
 	

@@ -30,55 +30,45 @@ import java.util.ArrayList;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.INaturalCoords;
 
-/** 
+/**
  * The class represents an extrapolation of values in one dimension.
  * @author Penna, Samuel & Pitangueira, Roque
  * @since novenber 2006
  */
 public class LagrangeanExtrapolation1D extends LagrangeanExtrapolation {
-	
-    /**
-     * The default's constructor.
-     */
+
+	/**
+	 * The default's constructor.
+	 */
 	public LagrangeanExtrapolation1D() {
 
-    }
-	
-    /**
-     * Initialize the lagrangean extrapolation to it values and it coords.
-     */
-	public LagrangeanExtrapolation1D(ArrayList<INaturalCoords> natCoords,ArrayList<Double> values) {
-	   super(natCoords,values);
-    }
-    
-	/** 
-     * The method return the qsi terms matrix of lagrangean's polynomial 
-     * respective to it natural coords.
-     * @param p The natural coords.
-     * @return fiQsi The matrix with qsi terms.
-     */
-    @Override
-	protected IMatrix fiQsi(INaturalCoords p){
-        int num = this.getNaturalCoords().size();
-        IMatrix fiQsi = new IMatrix(1,num);
-        for(int i=0;i<num;i++){
-            fiQsi.setElement(0,i,Math.pow(p.getCsi1(),i));
-        }
-        return fiQsi;
-    }
-	
-    /** 
-     * The method return the qsi terms matrix of lagrangean's polynomial 
-     * respective to it natural coords.
-     * @param p The natural coords.
-     * @return fiQsi The matrix with qsi terms.
-     */
-    @Override
-	protected IMatrix fi(INaturalCoords p){
-        IMatrix fi = fiQsi(p);
-        return fi;
-    }
-    
-    
-//*****************************************************************************
+	}
+
+	/**
+	 * Initializes the lagrangean extrapolation to it values and it coords.
+	 * @param natCoords natural coords
+	 * @param values values
+	 */
+	public LagrangeanExtrapolation1D(ArrayList<INaturalCoords> natCoords, ArrayList<Double> values) {
+		super(natCoords, values);
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	protected IMatrix fiQsi(INaturalCoords p) {
+		int num = this.getNaturalCoords().size();
+		IMatrix fiQsi = new IMatrix(1, num);
+		for (int i = 0; i < num; i++) {
+			fiQsi.setElement(0, i, Math.pow(p.getCsi1(), i));
+		}
+		return fiQsi;
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	protected IMatrix fi(INaturalCoords p) {
+		IMatrix fi = fiQsi(p);
+		return fi;
+	}
+
 }

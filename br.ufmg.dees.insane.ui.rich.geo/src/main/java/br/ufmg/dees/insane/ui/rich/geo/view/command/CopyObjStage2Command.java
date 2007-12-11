@@ -54,12 +54,12 @@ import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
  */
 public class CopyObjStage2Command implements Command, Cloneable {
 	
-    private InternalInterfaceGeo intFrame;
-    private GeoPrepController controller;
+    private final InternalInterfaceGeo intFrame;
+    private final GeoPrepController controller;
     private ArrayList<Vertex> newVertexList;
     private ArrayList<Edge> edgeList;
     private double dx, dy;
-    private DrawingArea da;
+    private final DrawingArea da;
     private IPoint3d pBase, p3df;
     
 //  ****************************************************************************
@@ -79,11 +79,11 @@ public class CopyObjStage2Command implements Command, Cloneable {
     {
         p3df = new IPoint3d(da.getWorldPoint());
         
-        Point pBox = da.getViewPoint(p3df.x, p3df.y);
+        Point pBox = da.getViewPoint(p3df.getX(), p3df.getY());
         da.setShape(new Rectangle2D.Double(pBox.x - 10, pBox.y - 10, 20, 20));
         
-		dx = p3df.x - pBase.x;
-        dy = p3df.y - pBase.y;
+		dx = p3df.getX() - pBase.getX();
+        dy = p3df.getY() - pBase.getY();
         
         this.updateVertexPosition();
         this.updateEdges();
@@ -194,7 +194,7 @@ public class CopyObjStage2Command implements Command, Cloneable {
     /** Change the coords of the point by the increments dx, dy and dz. */
     private IPoint3d changePointCoords(IPoint3d p3d)
     {
-    	IPoint3d pChanged = new IPoint3d(p3d.x + dx, p3d.y + dy, p3d.z);
+    	IPoint3d pChanged = new IPoint3d(p3d.getX() + dx, p3d.getY() + dy, p3d.getZ());
     	return pChanged;
     }  
 

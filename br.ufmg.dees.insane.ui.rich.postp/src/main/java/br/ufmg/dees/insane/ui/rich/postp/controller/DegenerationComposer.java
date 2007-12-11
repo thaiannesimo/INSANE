@@ -96,9 +96,9 @@ public class DegenerationComposer implements Composable {
 		for (int i = 0; i < this.degenerations.size(); i++) {
 			Vertex dg = this.degenerations.get(i);
 			IMatrix pt = new IMatrix(1, 4);
-			pt.setElement(0, 0, (dg.getCoords()).x);
-			pt.setElement(0, 1, (dg.getCoords()).y);
-			pt.setElement(0, 2, (dg.getCoords()).z);
+			pt.setElement(0, 0, (dg.getCoords()).getX());
+			pt.setElement(0, 1, (dg.getCoords()).getY());
+			pt.setElement(0, 2, (dg.getCoords()).getZ());
 			pt.setElement(0, 3, 1);
 			pt.mul(m);
 
@@ -146,7 +146,7 @@ public class DegenerationComposer implements Composable {
 			}
 			if (!degenerationVisualizable.isLabelOn() & degenerationVisualizable.isCoordsOn()) {
 				gaussMark.setLabelColor(degenerationVisualizable.getLabelColor());
-				String lb = ("(" + nf.format((dg.getCoords()).x) + ";" + nf.format((dg.getCoords()).y) + ")");
+				String lb = ("(" + nf.format((dg.getCoords()).getX()) + ";" + nf.format((dg.getCoords()).getY()) + ")");
 				gaussMark.setLabelOn(true);
 				gaussMark.setLabel(lb);
 				gaussMark.setLabelFont(degenerationVisualizable.getLabelFontType());
@@ -155,7 +155,7 @@ public class DegenerationComposer implements Composable {
 			}
 			if (degenerationVisualizable.isLabelOn() & degenerationVisualizable.isCoordsOn()) {
 				gaussMark.setLabelColor(degenerationVisualizable.getLabelColor());
-				String lb = dg.getId() + " - " + "(" + nf.format((dg.getCoords()).x) + ";" + nf.format((dg.getCoords()).y) + ")";
+				String lb = dg.getId() + " - " + "(" + nf.format((dg.getCoords()).getX()) + ";" + nf.format((dg.getCoords()).getY()) + ")";
 				gaussMark.setLabelOn(true);
 				gaussMark.setLabel(lb);
 				gaussMark.setLabelFont(degenerationVisualizable.getLabelFontType());

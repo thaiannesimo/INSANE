@@ -199,9 +199,9 @@ public class FaceTools {
 			{
 				IMatrix matPt = new IMatrix(4,4);
 				IMatrix matTransf = transform.getMatrix();
-				matPt.setElement(0,0,(verticesList.get(i)).getCoords().x);
-				matPt.setElement(0,1,(verticesList.get(i)).getCoords().y);
-				matPt.setElement(0,2,(verticesList.get(i)).getCoords().z);
+				matPt.setElement(0,0,(verticesList.get(i)).getCoords().getX());
+				matPt.setElement(0,1,(verticesList.get(i)).getCoords().getY());
+				matPt.setElement(0,2,(verticesList.get(i)).getCoords().getZ());
 				matPt.setElement(0,3,1);
 				matPt.mul(matTransf);
 				x+= matPt.getElement(0,0);

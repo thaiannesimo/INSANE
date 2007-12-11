@@ -59,11 +59,11 @@ public final class ComputationalGeometry {
 			Iterator<Vertex> itInt = auxList.iterator();
 			while (itInt.hasNext()) {
 				Vertex cur = itInt.next();
-				if (v.getCoords().x > cur.getCoords().x) {
+				if (v.getCoords().getX() > cur.getCoords().getX()) {
 					v = cur;
-				} else if (v.getCoords().x == cur.getCoords().x) {
+				} else if (v.getCoords().getX() == cur.getCoords().getX()) {
 
-					if (v.getCoords().y > cur.getCoords().y) {
+					if (v.getCoords().getY() > cur.getCoords().getY()) {
 						v = cur;
 					}
 				}
@@ -90,11 +90,11 @@ public final class ComputationalGeometry {
 			Iterator<Vertex> itInt = auxList.iterator();
 			while (itInt.hasNext()) {
 				Vertex cur = itInt.next();
-				if (v.getCoords().y > cur.getCoords().y) {
+				if (v.getCoords().getY() > cur.getCoords().getY()) {
 					v = cur;
-				} else if (v.getCoords().y == cur.getCoords().y) {
+				} else if (v.getCoords().getY() == cur.getCoords().getY()) {
 
-					if (v.getCoords().x < cur.getCoords().x) {
+					if (v.getCoords().getX() < cur.getCoords().getX()) {
 						v = cur;
 					}
 				}
@@ -137,7 +137,7 @@ public final class ComputationalGeometry {
 	 */
 	public static HashMap<Vertex, Double> relativeAngles(Vertex ov, ArrayList<Vertex> vertices) {
 		HashMap<Vertex, Double> relativeAngles = new HashMap<Vertex, Double>();
-		Vertex h = new Vertex("H", new IPoint3d(ov.getCoords().x + 1, ov.getCoords().y));
+		Vertex h = new Vertex("H", new IPoint3d(ov.getCoords().getX() + 1, ov.getCoords().getY()));
 		for (int i = 0; i < vertices.size(); i++) {
 			if (!ov.equals(vertices.get(i))) {
 				Vertex v = vertices.get(i);
@@ -230,9 +230,9 @@ public final class ComputationalGeometry {
 	 * @return The angle in degrees.
 	 */
 	public static double angle(Vertex vrt1, Vertex vrt2, Vertex vrt3) {
-		double[] vector1 = { (vrt1.getCoords().x - vrt2.getCoords().x), (vrt1.getCoords().y - vrt2.getCoords().y) };
+		double[] vector1 = { (vrt1.getCoords().getX() - vrt2.getCoords().getX()), (vrt1.getCoords().getY() - vrt2.getCoords().getY()) };
 		IVector v1 = new IVector(vector1);
-		double[] vector2 = { (vrt3.getCoords().x - vrt2.getCoords().x), (vrt3.getCoords().y - vrt2.getCoords().y) };
+		double[] vector2 = { (vrt3.getCoords().getX() - vrt2.getCoords().getX()), (vrt3.getCoords().getY() - vrt2.getCoords().getY()) };
 		IVector v2 = new IVector(vector2);
 		if (v2.getElement(1) >= 0) {
 			double dot = v1.dot(v2);
@@ -279,9 +279,9 @@ public final class ComputationalGeometry {
 	 * @return the pseudo angle in rad.
 	 */
 	public static double pseudoAngle(Vertex vrt1, Vertex vrt2, Vertex vrt3) {
-		double[] vector1 = { (vrt1.getCoords().x - vrt2.getCoords().x), (vrt1.getCoords().y - vrt2.getCoords().y) };
+		double[] vector1 = { (vrt1.getCoords().getX() - vrt2.getCoords().getX()), (vrt1.getCoords().getY() - vrt2.getCoords().getY()) };
 		IVector v1 = new IVector(vector1);
-		double[] vector2 = { (vrt3.getCoords().x - vrt2.getCoords().x), (vrt3.getCoords().y - vrt2.getCoords().y) };
+		double[] vector2 = { (vrt3.getCoords().getX() - vrt2.getCoords().getX()), (vrt3.getCoords().getY() - vrt2.getCoords().getY()) };
 		IVector v2 = new IVector(vector2);
 		if (v2.getElement(1) >= 0) {
 			double dot = v1.dot(v2);
@@ -308,13 +308,13 @@ public final class ComputationalGeometry {
 		double y = 0.0;
 		double z = 0.0;
 		for (int i = 0; i < vertices.size(); i++) {
-			x += (vertices.get(i)).getCoords().x;
+			x += (vertices.get(i)).getCoords().getX();
 		}
 		for (int i = 0; i < vertices.size(); i++) {
-			y += (vertices.get(i)).getCoords().y;
+			y += (vertices.get(i)).getCoords().getY();
 		}
 		for (int i = 0; i < vertices.size(); i++) {
-			z += (vertices.get(i)).getCoords().z;
+			z += (vertices.get(i)).getCoords().getZ();
 		}
 		Vertex o = new Vertex("o", new IPoint3d(x / vertices.size(), y / vertices.size(), z / vertices.size()));
 		return o;
@@ -330,13 +330,13 @@ public final class ComputationalGeometry {
 		double y = 0.0;
 		double z = 0.0;
 		for (int i = 0; i < vertices.size(); i++) {
-			x += (vertices.get(i)).getCoords().x;
+			x += (vertices.get(i)).getCoords().getX();
 		}
 		for (int i = 0; i < vertices.size(); i++) {
-			y += (vertices.get(i)).getCoords().y;
+			y += (vertices.get(i)).getCoords().getY();
 		}
 		for (int i = 0; i < vertices.size(); i++) {
-			z += (vertices.get(i)).getCoords().z;
+			z += (vertices.get(i)).getCoords().getZ();
 		}
 		Vertex o = new Vertex("o", new IPoint3d(x / vertices.size(), y / vertices.size(), z / vertices.size()));
 		return o;
@@ -359,12 +359,12 @@ public final class ComputationalGeometry {
 		for (int i = 1; i < sortY.size() - 1; i++) {
 			Vertex next = sortY.get(i);
 			vHull = next;
-			double angle = angle(new Vertex("H", new IPoint3d(o.getCoords().x + 1, o.getCoords().y)), o, next);
+			double angle = angle(new Vertex("H", new IPoint3d(o.getCoords().getX() + 1, o.getCoords().getY())), o, next);
 
 			for (int j = 0; j < sortY.size(); j++) {
 				if (!convex.contains(next) && sortY.get(j) != next) {
-					if (angle >= angle(new Vertex("H", new IPoint3d(o.getCoords().x + 1, o.getCoords().y)), o, sortY.get(j))) {
-						angle = angle(new Vertex("H", new IPoint3d(o.getCoords().x + 1, o.getCoords().y)), o, sortY.get(j));
+					if (angle >= angle(new Vertex("H", new IPoint3d(o.getCoords().getX() + 1, o.getCoords().getY())), o, sortY.get(j))) {
+						angle = angle(new Vertex("H", new IPoint3d(o.getCoords().getX() + 1, o.getCoords().getY())), o, sortY.get(j));
 						vHull = sortY.get(j);
 					}
 				}
@@ -439,14 +439,14 @@ public final class ComputationalGeometry {
 	 */
 	public static double crossProduct(Vertex p1, Vertex p2, Vertex p3) {
 		IMatrix m = new IMatrix(3, 3);
-		m.setElement(0, 0, p1.getCoords().x);
-		m.setElement(0, 1, p1.getCoords().y);
+		m.setElement(0, 0, p1.getCoords().getX());
+		m.setElement(0, 1, p1.getCoords().getY());
 		m.setElement(0, 2, 1);
-		m.setElement(1, 0, p2.getCoords().x);
-		m.setElement(1, 1, p2.getCoords().y);
+		m.setElement(1, 0, p2.getCoords().getX());
+		m.setElement(1, 1, p2.getCoords().getY());
 		m.setElement(1, 2, 1);
-		m.setElement(2, 0, p3.getCoords().x);
-		m.setElement(2, 1, p3.getCoords().y);
+		m.setElement(2, 0, p3.getCoords().getX());
+		m.setElement(2, 1, p3.getCoords().getY());
 		m.setElement(2, 2, 1);
 		return m.determinantLU();
 	}

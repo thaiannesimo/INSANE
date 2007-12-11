@@ -106,9 +106,9 @@ public class FacesStateComposer implements Composable {
 						v.setValue(keyZ, new Double(0));
 					}
 
-					double x = (v.getCoords().x + ((Double) v.getValue(keyX)).doubleValue()) * meshVisualizable.getXScale();
-					double y = (v.getCoords().y + ((Double) v.getValue(keyY)).doubleValue()) * meshVisualizable.getYScale();
-					double z = (v.getCoords().z + ((Double) v.getValue(keyZ)).doubleValue()) * meshVisualizable.getZScale();
+					double x = (v.getCoords().getX() + ((Double) v.getValue(keyX)).doubleValue()) * meshVisualizable.getXScale();
+					double y = (v.getCoords().getY() + ((Double) v.getValue(keyY)).doubleValue()) * meshVisualizable.getYScale();
+					double z = (v.getCoords().getZ() + ((Double) v.getValue(keyZ)).doubleValue()) * meshVisualizable.getZScale();
 
 					deformedFacePoints.add(new IPoint3d(x, y, z));
 				}
@@ -183,9 +183,9 @@ public class FacesStateComposer implements Composable {
 			IMatrix m = new IMatrix(4, 4);
 			m = this.view.getViewState().getGeoTransform().getMatrix();
 			IMatrix pt = new IMatrix(1, 4);
-			pt.setElement(0, 0, (verticesList.get(i)).getCoords().x);
-			pt.setElement(0, 1, (verticesList.get(i)).getCoords().y);
-			pt.setElement(0, 2, (verticesList.get(i)).getCoords().z);
+			pt.setElement(0, 0, (verticesList.get(i)).getCoords().getX());
+			pt.setElement(0, 1, (verticesList.get(i)).getCoords().getY());
+			pt.setElement(0, 2, (verticesList.get(i)).getCoords().getZ());
 			pt.setElement(0, 3, 1);
 			pt.mul(m);
 			x += pt.getElement(0, 0);

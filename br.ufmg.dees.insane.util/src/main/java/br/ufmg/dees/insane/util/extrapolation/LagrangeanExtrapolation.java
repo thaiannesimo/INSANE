@@ -149,9 +149,9 @@ public abstract class LagrangeanExtrapolation {
 	 */
 	public double extrapolateTo(IPoint3d p) {
 		INaturalCoords in = new INaturalCoords();
-		in.setCsi1(p.x);
-		in.setCsi2(p.y);
-		in.setCsi3(p.z);
+		in.setCsi1(p.getX());
+		in.setCsi2(p.getY());
+		in.setCsi3(p.getZ());
 		double value = 0.0;
 		IMatrix fi = this.fi(in);
 		IMatrix invG = this.invG(); 

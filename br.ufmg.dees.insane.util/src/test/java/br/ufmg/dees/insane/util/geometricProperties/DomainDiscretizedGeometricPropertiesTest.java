@@ -1,28 +1,28 @@
 /*
-* INSANE - Interactive Structural Analysis Environment
-*
-* Copyright (C) 2003-2005
-* Universidade Federal de Minas Gerais
-* Escola de Engenharia
-* Departamento de Engenharia de Estruturas
-* 
-* Author's email :    insane@dees.ufmg.br
-* Author's website :  http://www.dees.ufmg.br/insane
-* 
-* This program is free software; you can redistribute it and/or
-* modify it under the terms of the GNU General Public License
-* as published by the Free Software Foundation; either version 2
-* of the License, or any later version.
-* 
-* This program is distributed in the hope that it will be useful,
-* but WITHOUT ANY WARRANTY; without even the implied warranty of
-* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-* GNU General Public License for more details.
-* 
-* You should have received a copy of the GNU General Public License
-* along with this program; if not, write to the Free Software
-* Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
-*/
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
 
 package br.ufmg.dees.insane.util.geometricProperties;
 
@@ -32,161 +32,163 @@ import junit.framework.TestCase;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.IVolume;
 
-/** A class representing DomainDiscretizedGeometricPropertiesTest
-* @author CENOURA!!!
-* @since 18/02/2005
-*/
+/**
+ * A class representing DomainDiscretizedGeometricPropertiesTest.
+ * @author Marcos Fonseca
+ * @since 18/02/2005
+ */
 public class DomainDiscretizedGeometricPropertiesTest extends TestCase {
-	
-	DomainDiscretizedGeometricProperties gps;
-	ArrayList<IGeometricPoint> list;
-	IVolume volume1;
-	IVolume volume2;
-	IPoint3d p1;
-	IPoint3d p2;
-	IPoint3d p3;
-	IPoint3d p4;
-	IPoint3d p5;
-	IPoint3d p6;
-	IPoint3d p7;
-	IPoint3d p8;
-	IPoint3d p9;
-	IPoint3d p10;
-	IPoint3d p11;
-	IPoint3d p12;
-	IPoint3d p13;
-	IPoint3d p14;
-	IPoint3d p15;
-	IPoint3d p16;
-	IPoint3d p17;
-	IPoint3d p18;
-	IPoint3d p19;
-	IPoint3d p20;
-	IPoint3d p21;
-	IPoint3d p22;
-	IPoint3d p23;
-	IPoint3d p24;
-	IPoint3d p25;
-	IPoint3d p26;
-	IPoint3d p27;
-	IPoint3d p28;
-	IPoint3d p29;
-	IPoint3d p30;
-	IPoint3d p31;
-	IPoint3d p32;
-	IPoint3d p33;
-	IPoint3d p34;
-	IPoint3d p35;
-	IPoint3d p36;
-	IPoint3d p37;
-	IPoint3d p38;
-	IPoint3d p39;
-	IPoint3d p40;
-	IPoint3d p41;
-	IPoint3d p42;
-	IPoint3d p43;
-	IPoint3d p44;
-	IPoint3d p45;
-	IPoint3d p46;
-	IPoint3d p47;
-	IPoint3d p48;
-	IPoint3d p49;
-	IPoint3d p50;
-	IPoint3d p51;
-	IPoint3d p52;
-	IPoint3d p53;
-	IPoint3d p54;
-	IPoint3d p55;
-	IPoint3d p56;
-	IPoint3d p57;
-	IPoint3d p58;
-	IPoint3d p59;
-	IPoint3d p60;
-	IGeometricPoint gp1;
-	IGeometricPoint gp2;
-	IGeometricPoint gp3;
-	IGeometricPoint gp4;
-	IGeometricPoint gp5;
-	IGeometricPoint gp6;
-	IGeometricPoint gp7;
-	IGeometricPoint gp8;
-	IGeometricPoint gp9;
-	IGeometricPoint gp10;
-	IGeometricPoint gp11;
-	IGeometricPoint gp12;
-	IGeometricPoint gp13;
-	IGeometricPoint gp14;
-	IGeometricPoint gp15;
-	IGeometricPoint gp16;
-	IGeometricPoint gp17;
-	IGeometricPoint gp18;
-	IGeometricPoint gp19;
-	IGeometricPoint gp20;
-	IGeometricPoint gp21;
-	IGeometricPoint gp22;
-	IGeometricPoint gp23;
-	IGeometricPoint gp24;
-	IGeometricPoint gp25;
-	IGeometricPoint gp26;
-	IGeometricPoint gp27;
-	IGeometricPoint gp28;
-	IGeometricPoint gp29;
-	IGeometricPoint gp30;
-	IGeometricPoint gp31;
-	IGeometricPoint gp32;
-	IGeometricPoint gp33;
-	IGeometricPoint gp34;
-	IGeometricPoint gp35;
-	IGeometricPoint gp36;
-	IGeometricPoint gp37;
-	IGeometricPoint gp38;
-	IGeometricPoint gp39;
-	IGeometricPoint gp40;
-	IGeometricPoint gp41;
-	IGeometricPoint gp42;
-	IGeometricPoint gp43;
-	IGeometricPoint gp44;
-	IGeometricPoint gp45;
-	IGeometricPoint gp46;
-	IGeometricPoint gp47;
-	IGeometricPoint gp48;
-	IGeometricPoint gp49;
-	IGeometricPoint gp50;
-	IGeometricPoint gp51;
-	IGeometricPoint gp52;
-	IGeometricPoint gp53;
-	IGeometricPoint gp54;
-	IGeometricPoint gp55;
-	IGeometricPoint gp56;
-	IGeometricPoint gp57;
-	IGeometricPoint gp58;
-	IGeometricPoint gp59;
-	IGeometricPoint gp60;
-	
-	DomainDiscretizedGeometricProperties gps2;
-	ArrayList<IGeometricPoint> list2;
-	IVolume volume3;
-	IVolume volume4;
-	IPoint3d pt1;
-	IPoint3d pt2;
-	IPoint3d pt3;
-	IPoint3d pt4;
-	IPoint3d pt5;
-	IPoint3d pt6;
-	IPoint3d pt7;
-	IPoint3d pt8;
-	IGeometricPoint gpt1;
-	IGeometricPoint gpt2;
-	IGeometricPoint gpt3;
-	IGeometricPoint gpt4;
-	IGeometricPoint gpt5;
-	IGeometricPoint gpt6;
-	IGeometricPoint gpt7;
-	IGeometricPoint gpt8;
 
+	private DomainDiscretizedGeometricProperties gps;
+	private ArrayList<IGeometricPoint> list;
+	private IVolume volume1;
+	private IVolume volume2;
+	private IPoint3d p1;
+	private IPoint3d p2;
+	private IPoint3d p3;
+	private IPoint3d p4;
+	private IPoint3d p5;
+	private IPoint3d p6;
+	private IPoint3d p7;
+	private IPoint3d p8;
+	private IPoint3d p9;
+	private IPoint3d p10;
+	private IPoint3d p11;
+	private IPoint3d p12;
+	private IPoint3d p13;
+	private IPoint3d p14;
+	private IPoint3d p15;
+	private IPoint3d p16;
+	private IPoint3d p17;
+	private IPoint3d p18;
+	private IPoint3d p19;
+	private IPoint3d p20;
+	private IPoint3d p21;
+	private IPoint3d p22;
+	private IPoint3d p23;
+	private IPoint3d p24;
+	private IPoint3d p25;
+	private IPoint3d p26;
+	private IPoint3d p27;
+	private IPoint3d p28;
+	private IPoint3d p29;
+	private IPoint3d p30;
+	private IPoint3d p31;
+	private IPoint3d p32;
+	private IPoint3d p33;
+	private IPoint3d p34;
+	private IPoint3d p35;
+	private IPoint3d p36;
+	private IPoint3d p37;
+	private IPoint3d p38;
+	private IPoint3d p39;
+	private IPoint3d p40;
+	private IPoint3d p41;
+	private IPoint3d p42;
+	private IPoint3d p43;
+	private IPoint3d p44;
+	private IPoint3d p45;
+	private IPoint3d p46;
+	private IPoint3d p47;
+	private IPoint3d p48;
+	private IPoint3d p49;
+	private IPoint3d p50;
+	private IPoint3d p51;
+	private IPoint3d p52;
+	private IPoint3d p53;
+	private IPoint3d p54;
+	private IPoint3d p55;
+	private IPoint3d p56;
+	private IPoint3d p57;
+	private IPoint3d p58;
+	private IPoint3d p59;
+	private IPoint3d p60;
+	private IGeometricPoint gp1;
+	private IGeometricPoint gp2;
+	private IGeometricPoint gp3;
+	private IGeometricPoint gp4;
+	private IGeometricPoint gp5;
+	private IGeometricPoint gp6;
+	private IGeometricPoint gp7;
+	private IGeometricPoint gp8;
+	private IGeometricPoint gp9;
+	private IGeometricPoint gp10;
+	private IGeometricPoint gp11;
+	private IGeometricPoint gp12;
+	private IGeometricPoint gp13;
+	private IGeometricPoint gp14;
+	private IGeometricPoint gp15;
+	private IGeometricPoint gp16;
+	private IGeometricPoint gp17;
+	private IGeometricPoint gp18;
+	private IGeometricPoint gp19;
+	private IGeometricPoint gp20;
+	private IGeometricPoint gp21;
+	private IGeometricPoint gp22;
+	private IGeometricPoint gp23;
+	private IGeometricPoint gp24;
+	private IGeometricPoint gp25;
+	private IGeometricPoint gp26;
+	private IGeometricPoint gp27;
+	private IGeometricPoint gp28;
+	private IGeometricPoint gp29;
+	private IGeometricPoint gp30;
+	private IGeometricPoint gp31;
+	private IGeometricPoint gp32;
+	private IGeometricPoint gp33;
+	private IGeometricPoint gp34;
+	private IGeometricPoint gp35;
+	private IGeometricPoint gp36;
+	private IGeometricPoint gp37;
+	private IGeometricPoint gp38;
+	private IGeometricPoint gp39;
+	private IGeometricPoint gp40;
+	private IGeometricPoint gp41;
+	private IGeometricPoint gp42;
+	private IGeometricPoint gp43;
+	private IGeometricPoint gp44;
+	private IGeometricPoint gp45;
+	private IGeometricPoint gp46;
+	private IGeometricPoint gp47;
+	private IGeometricPoint gp48;
+	private IGeometricPoint gp49;
+	private IGeometricPoint gp50;
+	private IGeometricPoint gp51;
+	private IGeometricPoint gp52;
+	private IGeometricPoint gp53;
+	private IGeometricPoint gp54;
+	private IGeometricPoint gp55;
+	private IGeometricPoint gp56;
+	private IGeometricPoint gp57;
+	private IGeometricPoint gp58;
+	private IGeometricPoint gp59;
+	private IGeometricPoint gp60;
+
+	private ArrayList<IGeometricPoint> list2;
+	private IVolume volume3;
+	private IVolume volume4;
+	private IPoint3d pt1;
+	private IPoint3d pt2;
+	private IPoint3d pt3;
+	private IPoint3d pt4;
+	private IPoint3d pt5;
+	private IPoint3d pt6;
+	private IPoint3d pt7;
+	private IPoint3d pt8;
+	private IGeometricPoint gpt1;
+	private IGeometricPoint gpt2;
+	private IGeometricPoint gpt3;
+	private IGeometricPoint gpt4;
+	private IGeometricPoint gpt5;
+	private IGeometricPoint gpt6;
+	private IGeometricPoint gpt7;
+	private IGeometricPoint gpt8;
+
+	/** {@inheritDoc} */
+	@Override
 	protected void setUp() throws Exception {
-		volume1 = new IVolume(1,1,1);
-		volume2 = new IVolume(1,1,15);
+		volume1 = new IVolume(1, 1, 1);
+		volume2 = new IVolume(1, 1, 15);
 		p1 = new IPoint3d(0, 14.5, 7.5);
 		p2 = new IPoint3d(0, 13.5, 14.5);
 		p3 = new IPoint3d(0, 13.5, -14.5);
@@ -370,9 +372,9 @@ public class DomainDiscretizedGeometricPropertiesTest extends TestCase {
 		list.add(gp60);
 		gps = new DomainDiscretizedGeometricProperties();
 		gps.setGeomPoints(list);
-		
-		volume3 = new IVolume(1,1,14);
-		volume4 = new IVolume(1,1,15);
+
+		volume3 = new IVolume(1, 1, 14);
+		volume4 = new IVolume(1, 1, 15);
 		pt1 = new IPoint3d(0, 14.5, 7.5);
 		pt2 = new IPoint3d(0, 14.5, -7.5);
 		pt3 = new IPoint3d(0, 7, -14.5);
@@ -398,56 +400,14 @@ public class DomainDiscretizedGeometricPropertiesTest extends TestCase {
 		list2.add(gpt6);
 		list2.add(gpt7);
 		list2.add(gpt8);
-		gps2 = new DomainDiscretizedGeometricProperties();
 		gps.setGeomPoints(list2);
 	}
 
-	/*
-	 * Test method for 'br.ufmg.dees.insane.util.GeometricProperties.getArea()'
+	/**
+	 * Test method for 'br.ufmg.dees.insane.util.GeometricProperties.getArea()'.
 	 */
 	public void testGetArea() {
-		assertEquals("error", 116.0, gps.getArea(),0.0001);
-	}
-	
-//	public void testGetArea2() {
-//		assertEquals("error", 116.0, gps2.getArea(),0.0001);
-//	}
-
-	/*
-	 * Test method for 'br.ufmg.dees.insane.util.GeometricProperties.getInertiaY()'
-	 */
-//	public void testGetInertiaY() {
-//		assertEquals("error", 16259.0, gps.getInertiaY(),0.0001);
-//	}
-//	
-//	public void testGetInertiaY2() {
-//		assertEquals("error", 16259.0, gps2.getInertiaY(),0.0001);
-//	}
-
-	/*
-	 * Test method for 'br.ufmg.dees.insane.util.GeometricProperties.getInertiaZ()'
-	 */
-	
-//	public void testGetInertiaZ() {
-//		assertEquals("error", 16269.0, gps.getInertiaZ(),0.0001);
-//	}
-	
-//	public void testGetInertiaZ2() {
-//		assertEquals("error", 16259.0, gps2.getInertiaZ(),0.0001);
-//	}
-
-	/*
-	 * Test method for 'br.ufmg.dees.insane.util.GeometricProperties.getInertiaPolar()'
-	 */
-	public void testGetInertiaPolar() {
-
-	}
-
-	/*
-	 * Test method for 'br.ufmg.dees.insane.util.GeometricProperties.getThickness()'
-	 */
-	public void testGetThickness() {
-
+		assertEquals("error", 116.0, gps.getArea(), 0.0001);
 	}
 
 }

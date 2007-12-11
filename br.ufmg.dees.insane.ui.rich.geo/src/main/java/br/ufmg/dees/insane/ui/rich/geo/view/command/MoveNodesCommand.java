@@ -56,7 +56,7 @@ import br.ufmg.dees.insane.util.IPoint3d;
 
 public class MoveNodesCommand implements Command, Cloneable {
 	
-    private InternalInterfaceGeo intFrame;
+    private final InternalInterfaceGeo intFrame;
     private InsaneInterface frame;
     private GeoPrepController controller;
     private ArrayList<Object> selected = new ArrayList<Object>();
@@ -208,7 +208,7 @@ public class MoveNodesCommand implements Command, Cloneable {
     /** Change the coords of the point by the increments at X, Y and Z. */
     private IPoint3d changePointCoords(IPoint3d p3d)
     {
-    	IPoint3d pChanged = new IPoint3d(p3d.x + dx, p3d.y + dy, p3d.z + dz);
+    	IPoint3d pChanged = new IPoint3d(p3d.getX() + dx, p3d.getY() + dy, p3d.getZ() + dz);
     	return pChanged;
     }
 	    

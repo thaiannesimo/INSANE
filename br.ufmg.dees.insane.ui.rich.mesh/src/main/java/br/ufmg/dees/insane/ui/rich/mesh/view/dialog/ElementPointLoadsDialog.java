@@ -10,7 +10,6 @@ import java.awt.GridLayout;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.text.DecimalFormat;
 import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.Locale;
@@ -36,7 +35,6 @@ import javax.swing.event.ListSelectionListener;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumnModel;
 
-import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
@@ -63,22 +61,22 @@ public class ElementPointLoadsDialog extends JDialog implements ActionListener {
     private JButton btn_AddPointLoad, btn_RemovePointLoad;
     private JList loadingList; 
 
-    private InternalInterfaceMesh intFrame;
-    private int w;
+    private final InternalInterfaceMesh intFrame;
+    private final int w;
     private Container container;
 	private NumberFormat nf;
-    private ResourceBundle bundle;
-	private MeshPrepModel meshModel;
-	private Edge firstElem;
-	private MeshPrepController controller;
-	private ArrayList<Edge> elementList;
-	private String gAnalysisType;
+    private final ResourceBundle bundle;
+	private final MeshPrepModel meshModel;
+	private final Edge firstElem;
+	private final MeshPrepController controller;
+	private final ArrayList<Edge> elementList;
+	private final String gAnalysisType;
 	private int loadingIndex = 0;
 	private int vRef = 1;
     private JTable tablePointLoads;
     private DTableModel tableModel;
     private String[] columnName;
-    private double lenght;
+    private final double lenght;
     private double dist;
 
 //	****************************************************************************  	
@@ -91,12 +89,12 @@ public class ElementPointLoadsDialog extends JDialog implements ActionListener {
     	this.lenght = lenght;
     	this.meshModel = intFrame.getController().getMeshModel();
     	this.gAnalysisType = meshModel.getGlobalAnalysisModel();
-    	this.controller = (MeshPrepController)this.intFrame.getController();
+    	this.controller = this.intFrame.getController();
     	this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
     	this. w = 635;
     	init();
     	this.setDimensionComponent(this, new Dimension(w,350));
-    	this.setLocationRelativeTo((InsaneInterface)intFrame.getOwner()); 
+    	this.setLocationRelativeTo(intFrame.getOwner()); 
     	this.setResizable(false);
         this.setModal(true);
         this.validate();
@@ -108,7 +106,7 @@ public class ElementPointLoadsDialog extends JDialog implements ActionListener {
     /** Initializes the components of the dialog. */
     public void init()
     {    	
-        nf = (DecimalFormat)NumberFormat.getNumberInstance(Locale.UK);
+        nf = NumberFormat.getNumberInstance(Locale.UK);
   		nf.setMaximumFractionDigits(3);
   		nf.setMinimumFractionDigits(3);
   		
@@ -437,9 +435,9 @@ public class ElementPointLoadsDialog extends JDialog implements ActionListener {
     	for (int m = 0; m < this.elementList.size(); m++) {
         	Edge el = elementList.get(m);
     		double[] delta = this.getDelta(el, dist);
-        	IPoint3d p3d = new IPoint3d(el.getVStart().getCoords().x + delta[0], 
-        								el.getVStart().getCoords().y + delta[1], 
-        								el.getVStart().getCoords().z + delta[2]);
+        	IPoint3d p3d = new IPoint3d(el.getVStart().getCoords().getX() + delta[0], 
+        								el.getVStart().getCoords().getY() + delta[1], 
+        								el.getVStart().getCoords().getZ() + delta[2]);
         	loadCoords.add(p3d);
         }
 
@@ -691,9 +689,9 @@ public class ElementPointLoadsDialog extends JDialog implements ActionListener {
     	Vertex v1 = elem.getVStart();
     	Vertex v2 = elem.getVEnd();
     	
-    	double deltaX = v2.getCoords().x - v1.getCoords().x;
-    	double deltaY = v2.getCoords().y - v1.getCoords().y;
-    	double deltaZ = v2.getCoords().z - v1.getCoords().z;
+    	double deltaX = v2.getCoords().getX() - v1.getCoords().getX();
+    	double deltaY = v2.getCoords().getY() - v1.getCoords().getY();
+    	double deltaZ = v2.getCoords().getZ() - v1.getCoords().getZ();
 
     	double px = deltaX / lenght;
     	double py = deltaY / lenght;
@@ -721,15 +719,15 @@ public class ElementPointLoadsDialog extends JDialog implements ActionListener {
 
 		if (vRef == 1)
 		{
-        	 p3d = new IPoint3d(v1.getCoords().x + delta[0], 
-        			 			v1.getCoords().y + delta[1], 
-        			 			v1.getCoords().z + delta[2]);
+        	 p3d = new IPoint3d(v1.getCoords().getX() + delta[0], 
+        			 			v1.getCoords().getY() + delta[1], 
+        			 			v1.getCoords().getZ() + delta[2]);
 		}
 		else
 		{
-        	 p3d = new IPoint3d(v2.getCoords().x - delta[0], 
-        			 			v2.getCoords().y - delta[1], 
-        			 			v2.getCoords().z - delta[2]);
+        	 p3d = new IPoint3d(v2.getCoords().getX() - delta[0], 
+        			 			v2.getCoords().getY() - delta[1], 
+        			 			v2.getCoords().getZ() - delta[2]);
 		}
 
     	return p3d;
@@ -828,7 +826,8 @@ public class ElementPointLoadsDialog extends JDialog implements ActionListener {
     	}
      	
      	/** {@inheritDoc} */
-     	public boolean isCellEditable(int r, int c) {
+     	@Override
+		public boolean isCellEditable(int r, int c) {
         	if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg1"))) { // Viga
         		// Only Fy, Mz
         		return c == 5 || c == 9;

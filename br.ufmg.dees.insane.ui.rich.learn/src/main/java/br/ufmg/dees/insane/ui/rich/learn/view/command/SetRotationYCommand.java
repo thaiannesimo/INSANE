@@ -39,7 +39,7 @@ import br.ufmg.dees.insane.ui.rich.learn.view.LearnViewState;
  */
 public class SetRotationYCommand implements Command {
     
-    private InternalInterfaceLearn parent;
+    private final InternalInterfaceLearn parent;
     
 //  ****************************************************************************
 	
@@ -59,9 +59,9 @@ public class SetRotationYCommand implements Command {
     {
     	Vertex baricenter = parent.getView().getController().computeBarycenter();
  	   
-    	double T1 = baricenter.getCoords().x;
-    	double T2 = baricenter.getCoords().y;
-    	double T3 = baricenter.getCoords().z;
+    	double T1 = baricenter.getCoords().getX();
+    	double T2 = baricenter.getCoords().getY();
+    	double T3 = baricenter.getCoords().getZ();
     	
     	Translation translation1 = new Translation(-T1,-T2,-T3);
     	Transformation	rotation = new RotationInY(parent.getAngIncr());

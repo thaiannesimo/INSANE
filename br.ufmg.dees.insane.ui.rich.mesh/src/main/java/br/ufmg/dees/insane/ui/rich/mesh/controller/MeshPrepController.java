@@ -191,9 +191,9 @@ public class MeshPrepController extends Controller {
 
             if (viewState.getAxisAtBaricenter())
             {
-                x = this.getBarycenter().getCoords().x;
-                y = this.getBarycenter().getCoords().y;
-                z = this.getBarycenter().getCoords().z;
+                x = this.getBarycenter().getCoords().getX();
+                y = this.getBarycenter().getCoords().getY();
+                z = this.getBarycenter().getCoords().getZ();
             }
             else
             {
@@ -635,28 +635,28 @@ public class MeshPrepController extends Controller {
 		LinkedList<Vertex> vertexList = meshModel.getDataStructure().getPlanarSubdivision().getVertexList();
 		IPoint3d pI = vertexList.get(0).getCoords();
 		
-		double xMin = pI.x;
-		double yMin = pI.y;
-		double xMax = pI.x;
-		double yMax = pI.y;
+		double xMin = pI.getX();
+		double yMin = pI.getY();
+		double xMax = pI.getX();
+		double yMax = pI.getY();
 		
 		Iterator<Vertex> it = vertexList.iterator();
 		while(it.hasNext()){
 			
 			Vertex temp = it.next();
 			
-			if(temp.getCoords().x>xMax){
-				xMax = temp.getCoords().x;
+			if(temp.getCoords().getX()>xMax){
+				xMax = temp.getCoords().getX();
 			}
-			if(temp.getCoords().y>yMax){
-				yMax = temp.getCoords().y;
+			if(temp.getCoords().getY()>yMax){
+				yMax = temp.getCoords().getY();
 			}
 			
-			if(temp.getCoords().x<xMin){
-				xMin = temp.getCoords().x;
+			if(temp.getCoords().getX()<xMin){
+				xMin = temp.getCoords().getX();
 			}
-			if(temp.getCoords().y<yMin){
-				yMin = temp.getCoords().y;
+			if(temp.getCoords().getY()<yMin){
+				yMin = temp.getCoords().getY();
 			}
 		}
 		

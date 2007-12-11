@@ -158,11 +158,11 @@ public class LineDraw extends Draw {
     }
     
     public Point getP1(){
-	return this.getView().getDrawingArea().getViewPoint(p1.x, p1.y);
+	return this.getView().getDrawingArea().getViewPoint(p1.getX(), p1.getY());
     }
     
     public Point getP2(){
-	return this.getView().getDrawingArea().getViewPoint(p2.x, p2.y);
+	return this.getView().getDrawingArea().getViewPoint(p2.getX(), p2.getY());
     }
     
     public int getX1(){

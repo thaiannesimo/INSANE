@@ -121,7 +121,7 @@ public class NodesComposer implements Composable{
 				StringDraw label = new StringDraw();
 				IPoint3d p3d = no.getCoords();
 
-				label.setString(" (" + nf.format(p3d.x) + "," + nf.format(p3d.y) + "," + nf.format(p3d.z) + ")");
+				label.setString(" (" + nf.format(p3d.getX()) + "," + nf.format(p3d.getY()) + "," + nf.format(p3d.getZ()) + ")");
 				label.setFontSize(vertexViewState.getLabelSize());
 				label.setCentre(mark.getLocation());
 				label.setLocation(new Point(mark.getLocation().x, mark.getLocation().y+20));

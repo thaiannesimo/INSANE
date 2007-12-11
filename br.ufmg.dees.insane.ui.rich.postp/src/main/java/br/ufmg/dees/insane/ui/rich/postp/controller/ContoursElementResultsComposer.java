@@ -235,7 +235,7 @@ public class ContoursElementResultsComposer implements Composable {
 			resLimits = calc.getRespLimits();
 			for (int j = 0; j < loop.getHalfEdgeList().size(); j++) {
 				HalfEdge he = loop.getHalfEdgeList().get(j);
-				calc.addVertex(he.getVertex().getCoords(), (Double) ((ArrayList<Double>) t.getValue(key)).get(j));
+				calc.addVertex(he.getVertex().getCoords(), ((ArrayList<Double>) t.getValue(key)).get(j));
 			}
 			calc.end();
 			LinkedList<Contour> contoursList = new LinkedList<Contour>();
@@ -261,7 +261,7 @@ public class ContoursElementResultsComposer implements Composable {
 			// adding the first vertex of fem mesh of this face i.
 			Face faceFem = new Face((fem.getFacesList().get(i)).getId(), (fem.getFacesList().get(i)).getLoopList().get(0));
 			Vertex vertexAuxFem = fem.getVerticesFace(faceFem).get(0);
-			IPoint3d pfem = new IPoint3d(new Double(f.format((vertexAuxFem).getCoords().x)), new Double(f.format((vertexAuxFem).getCoords().y)), new Double(f.format((vertexAuxFem).getCoords().z)));
+			IPoint3d pfem = new IPoint3d(new Double(f.format((vertexAuxFem).getCoords().getX())), new Double(f.format((vertexAuxFem).getCoords().getY())), new Double(f.format((vertexAuxFem).getCoords().getZ())));
 			Vertex vfem = new Vertex(vertexAuxFem.getId(), pfem);
 			vfem.setValues((vertexAuxFem).getValues());
 			vertices.add(vfem);
@@ -269,7 +269,7 @@ public class ContoursElementResultsComposer implements Composable {
 			// adding the first vertex of gauss mesh of this face i.
 			Face faceGauss = new Face((gauss.getFacesList().get(i)).getId(), (gauss.getFacesList().get(i)).getLoopList().get(0));
 			Vertex vertexAuxGauss = gauss.getVerticesFace(faceGauss).get(gauss.getVerticesFace(faceGauss).size() - 1);
-			IPoint3d pGauss = new IPoint3d(new Double(f.format((vertexAuxGauss).getCoords().x)), new Double(f.format((vertexAuxGauss).getCoords().y)), new Double(f.format((vertexAuxGauss).getCoords().z)));
+			IPoint3d pGauss = new IPoint3d(new Double(f.format((vertexAuxGauss).getCoords().getX())), new Double(f.format((vertexAuxGauss).getCoords().getY())), new Double(f.format((vertexAuxGauss).getCoords().getZ())));
 			Vertex vgauss = new Vertex(vertexAuxGauss.getId(), pGauss);
 			vgauss.setValues((vertexAuxGauss).getValues());
 			vertices.add(vgauss);
@@ -279,7 +279,7 @@ public class ContoursElementResultsComposer implements Composable {
 			for (int j = 1; j < fem.getVerticesFace(face).size(); j++) {
 				LinkedList<Vertex> aux = new LinkedList<Vertex>();
 				aux = fem.getVerticesFace(face);
-				IPoint3d p = new IPoint3d(new Double(f.format((aux.get(j)).getCoords().x)), new Double(f.format((aux.get(j)).getCoords().y)), new Double(f.format((aux.get(j)).getCoords().z)));
+				IPoint3d p = new IPoint3d(new Double(f.format((aux.get(j)).getCoords().getX())), new Double(f.format((aux.get(j)).getCoords().getY())), new Double(f.format((aux.get(j)).getCoords().getZ())));
 				Vertex v = new Vertex((aux.get(j)).getId(), p);
 				v.setValues((aux.get(j)).getValues());
 				vertices.add(v);
@@ -290,7 +290,7 @@ public class ContoursElementResultsComposer implements Composable {
 			for (int j = 0; j < gauss.getVerticesFace(face).size() - 1; j++) {
 				LinkedList<Vertex> aux = new LinkedList<Vertex>();
 				aux = fem.getVerticesFace(face);
-				IPoint3d p = new IPoint3d(new Double(f.format((aux.get(j)).getCoords().x)), new Double(f.format((aux.get(j)).getCoords().y)), new Double(f.format((aux.get(j)).getCoords().z)));
+				IPoint3d p = new IPoint3d(new Double(f.format((aux.get(j)).getCoords().getX())), new Double(f.format((aux.get(j)).getCoords().getY())), new Double(f.format((aux.get(j)).getCoords().getZ())));
 				Vertex v = new Vertex((aux.get(j)).getId(), p);
 				v.setValues((aux.get(j)).getValues());
 				vertices.add(v);
@@ -317,7 +317,7 @@ public class ContoursElementResultsComposer implements Composable {
 			// adding the first vertex of gauss mesh of this face i.
 			Face faceGauss = new Face((gauss.getFacesList().get(i)).getId(), (gauss.getFacesList().get(i)).getLoopList().get(0));
 			Vertex vertexAuxGauss = gauss.getVerticesFace(faceGauss).get(gauss.getVerticesFace(faceGauss).size() - 1);
-			IPoint3d pGauss = new IPoint3d(new Double(f.format((vertexAuxGauss).getCoords().x)), new Double(f.format((vertexAuxGauss).getCoords().y)), new Double(f.format((vertexAuxGauss).getCoords().z)));
+			IPoint3d pGauss = new IPoint3d(new Double(f.format((vertexAuxGauss).getCoords().getX())), new Double(f.format((vertexAuxGauss).getCoords().getY())), new Double(f.format((vertexAuxGauss).getCoords().getZ())));
 			Vertex vgauss = new Vertex(vertexAuxGauss.getId(), pGauss);
 			vgauss.setValues((vertexAuxGauss).getValues());
 			vertices.add(vgauss);
@@ -327,7 +327,7 @@ public class ContoursElementResultsComposer implements Composable {
 			for (int j = 0; j < gauss.getVerticesFace(face).size() - 1; j++) {
 				LinkedList<Vertex> aux = new LinkedList<Vertex>();
 				aux = fem.getVerticesFace(face);
-				IPoint3d p = new IPoint3d(new Double(f.format((aux.get(j)).getCoords().x)), new Double(f.format((aux.get(j)).getCoords().y)), new Double(f.format((aux.get(j)).getCoords().z)));
+				IPoint3d p = new IPoint3d(new Double(f.format((aux.get(j)).getCoords().getX())), new Double(f.format((aux.get(j)).getCoords().getY())), new Double(f.format((aux.get(j)).getCoords().getZ())));
 				Vertex v = new Vertex((aux.get(j)).getId(), p);
 				v.setValues((aux.get(j)).getValues());
 				vertices.add(v);
@@ -353,9 +353,9 @@ public class ContoursElementResultsComposer implements Composable {
 					for (int i = 0; i < contour.getContoursVertices().size(); i++) {
 						IMatrix pt = new IMatrix(1, 4);
 						IMatrix ptL = new IMatrix(1, 4);
-						pt.setElement(0, 0, (contour.getContoursVertices().get(i)).x);
-						pt.setElement(0, 1, (contour.getContoursVertices().get(i)).y);
-						pt.setElement(0, 2, (contour.getContoursVertices().get(i)).z);
+						pt.setElement(0, 0, (contour.getContoursVertices().get(i)).getX());
+						pt.setElement(0, 1, (contour.getContoursVertices().get(i)).getY());
+						pt.setElement(0, 2, (contour.getContoursVertices().get(i)).getZ());
 						pt.setElement(0, 3, 1);
 						pt.mul(m);
 						ptL = pt;
@@ -511,7 +511,7 @@ public class ContoursElementResultsComposer implements Composable {
 		for (int i = 0; i < this.modelFemMesh.getFacesList().size(); i++) {
 			Face face = this.modelFemMesh.getFacesList().get(i);
 			for (int j = 0; j < ((ArrayList<Double>) face.getValue(key)).size(); j++) {
-				double value = (Double) ((ArrayList<Double>) face.getValue(key)).get(j);
+				double value = ((ArrayList<Double>) face.getValue(key)).get(j);
 				if (vMax < value) {
 					vMax = value;
 				}
@@ -531,7 +531,7 @@ public class ContoursElementResultsComposer implements Composable {
 		for (int i = 0; i < this.modelFemMesh.getFacesList().size(); i++) {
 			Face face = this.modelFemMesh.getFacesList().get(i);
 			for (int j = 0; j < ((ArrayList<Double>) face.getValue(key)).size(); j++) {
-				double value = (Double) ((ArrayList<Double>) face.getValue(key)).get(j);
+				double value = ((ArrayList<Double>) face.getValue(key)).get(j);
 				if (vMin > value) {
 					vMin = value;
 				}

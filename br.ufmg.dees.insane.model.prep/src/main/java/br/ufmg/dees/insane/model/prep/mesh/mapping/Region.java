@@ -104,9 +104,9 @@ public class Region implements Serializable {
 		int plane = 4;
 		
 		IPoint3d p0 = boundary.getPoints().get(0);
-		double deltaX = p0.x - this.centerPoint.x;
-		double deltaY = p0.y - this.centerPoint.y;
-		double deltaZ = p0.z - this.centerPoint.z;
+		double deltaX = p0.getX() - this.centerPoint.getX();
+		double deltaY = p0.getY() - this.centerPoint.getY();
+		double deltaZ = p0.getZ() - this.centerPoint.getZ();
 		
 		if (deltaZ == 0) {
 			plane = 1; // XY plane

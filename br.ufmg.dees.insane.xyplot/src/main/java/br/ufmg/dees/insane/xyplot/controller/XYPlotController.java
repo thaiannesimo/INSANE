@@ -494,11 +494,11 @@ public class XYPlotController extends Controller{
         // sets the plot grid view
         vs.setGrid(true);
         vs.setGridLimits(new Rectangle2D.Double(this.xyPlotModel.getAxis(0)
-                .getP1().x, this.xyPlotModel.getAxis(1).getP1().y,
-                this.xyPlotModel.getAxis(0).getP2().x
-                - this.xyPlotModel.getAxis(0).getP1().x,
-                this.xyPlotModel.getAxis(1).getP2().y
-                - this.xyPlotModel.getAxis(1).getP1().y));
+                .getP1().getX(), this.xyPlotModel.getAxis(1).getP1().getY(),
+                this.xyPlotModel.getAxis(0).getP2().getX()
+                - this.xyPlotModel.getAxis(0).getP1().getX(),
+                this.xyPlotModel.getAxis(1).getP2().getY()
+                - this.xyPlotModel.getAxis(1).getP1().getY()));
         vs.gridColor = Color.lightGray;
         vs.gridLineWidth = 0.5;
         vs.boundaryColor = Color.lightGray;
@@ -508,98 +508,98 @@ public class XYPlotController extends Controller{
         vs.setGridIncrements(vs.getGridXInc(), vs.getGridYInc());
 
         // ********sets the plot title view
-        if (this.xyPlotModel.getAxis(0).getP1().x >= 0
-                && this.xyPlotModel.getAxis(0).getP2().x > 0) {
+        if (this.xyPlotModel.getAxis(0).getP1().getX() >= 0
+                && this.xyPlotModel.getAxis(0).getP2().getX() > 0) {
             ((XYPlotViewState) this.view.getViewState())
             .getTitleViewState()
             .setXCenterPosition(
-                    (0.5 * (this.xyPlotModel.getAxis(0).getP2().x - this.xyPlotModel
-                            .getAxis(0).getP1().x)));
+                    (0.5 * (this.xyPlotModel.getAxis(0).getP2().getX() - this.xyPlotModel
+                            .getAxis(0).getP1().getX())));
 
-        } else if (this.xyPlotModel.getAxis(0).getP1().x >= 0
-                && this.xyPlotModel.getAxis(0).getP2().x < 0) {
+        } else if (this.xyPlotModel.getAxis(0).getP1().getX() >= 0
+                && this.xyPlotModel.getAxis(0).getP2().getX() < 0) {
             ((XYPlotViewState) this.view.getViewState())
             .getTitleViewState()
             .setXCenterPosition(
-                    0.5 * (this.xyPlotModel.getAxis(0).getP2().x + this.xyPlotModel
-                            .getAxis(0).getP1().x));
-        } else if (this.xyPlotModel.getAxis(0).getP1().x <= 0
-                && this.xyPlotModel.getAxis(0).getP2().x < 0) {
+                    0.5 * (this.xyPlotModel.getAxis(0).getP2().getX() + this.xyPlotModel
+                            .getAxis(0).getP1().getX()));
+        } else if (this.xyPlotModel.getAxis(0).getP1().getX() <= 0
+                && this.xyPlotModel.getAxis(0).getP2().getX() < 0) {
             ((XYPlotViewState) this.view.getViewState())
             .getTitleViewState()
             .setXCenterPosition(
-                    0.5 * (this.xyPlotModel.getAxis(0).getP2().x + this.xyPlotModel
-                            .getAxis(0).getP1().x));
-        } else if (this.xyPlotModel.getAxis(0).getP1().x <= 0
-                && this.xyPlotModel.getAxis(0).getP2().x > 0) {
+                    0.5 * (this.xyPlotModel.getAxis(0).getP2().getX() + this.xyPlotModel
+                            .getAxis(0).getP1().getX()));
+        } else if (this.xyPlotModel.getAxis(0).getP1().getX() <= 0
+                && this.xyPlotModel.getAxis(0).getP2().getX() > 0) {
             ((XYPlotViewState) this.view.getViewState())
             .getTitleViewState()
             .setXCenterPosition(
-                    0.5 * (this.xyPlotModel.getAxis(0).getP2().x + this.xyPlotModel
-                            .getAxis(0).getP1().x));
+                    0.5 * (this.xyPlotModel.getAxis(0).getP2().getX() + this.xyPlotModel
+                            .getAxis(0).getP1().getX()));
         }
 
-        if (this.xyPlotModel.getAxis(0).getP1().x > 0
-                && this.xyPlotModel.getAxis(0).getP2().x >= 0) {
+        if (this.xyPlotModel.getAxis(0).getP1().getX() > 0
+                && this.xyPlotModel.getAxis(0).getP2().getX() >= 0) {
             ((XYPlotViewState) this.view.getViewState())
             .getTitleViewState()
             .setXCenterPosition(
-                    0.5 * (this.xyPlotModel.getAxis(0).getP2().x - this.xyPlotModel
-                            .getAxis(0).getP1().x));
-        } else if (this.xyPlotModel.getAxis(0).getP1().x > 0
-                && this.xyPlotModel.getAxis(0).getP2().x <= 0) {
+                    0.5 * (this.xyPlotModel.getAxis(0).getP2().getX() - this.xyPlotModel
+                            .getAxis(0).getP1().getX()));
+        } else if (this.xyPlotModel.getAxis(0).getP1().getX() > 0
+                && this.xyPlotModel.getAxis(0).getP2().getX() <= 0) {
             ((XYPlotViewState) this.view.getViewState())
             .getTitleViewState()
             .setXCenterPosition(
-                    0.5 * (this.xyPlotModel.getAxis(0).getP2().x + this.xyPlotModel
-                            .getAxis(0).getP1().x));
-        } else if (this.xyPlotModel.getAxis(0).getP1().x < 0
-                && this.xyPlotModel.getAxis(0).getP2().x <= 0) {
+                    0.5 * (this.xyPlotModel.getAxis(0).getP2().getX() + this.xyPlotModel
+                            .getAxis(0).getP1().getX()));
+        } else if (this.xyPlotModel.getAxis(0).getP1().getX() < 0
+                && this.xyPlotModel.getAxis(0).getP2().getX() <= 0) {
             ((XYPlotViewState) this.view.getViewState())
             .getTitleViewState()
             .setXCenterPosition(
-                    0.5 * (this.xyPlotModel.getAxis(0).getP2().x + this.xyPlotModel
-                            .getAxis(0).getP1().x));
-        } else if (this.xyPlotModel.getAxis(0).getP1().x < 0
-                && this.xyPlotModel.getAxis(0).getP2().x >= 0) {
+                    0.5 * (this.xyPlotModel.getAxis(0).getP2().getX() + this.xyPlotModel
+                            .getAxis(0).getP1().getX()));
+        } else if (this.xyPlotModel.getAxis(0).getP1().getX() < 0
+                && this.xyPlotModel.getAxis(0).getP2().getX() >= 0) {
             ((XYPlotViewState) this.view.getViewState())
             .getTitleViewState()
             .setXCenterPosition(
-                    0.5 * (this.xyPlotModel.getAxis(0).getP2().x + this.xyPlotModel
-                            .getAxis(0).getP1().x));
+                    0.5 * (this.xyPlotModel.getAxis(0).getP2().getX() + this.xyPlotModel
+                            .getAxis(0).getP1().getX()));
         }
 
-        if (this.xyPlotModel.getAxis(1).getP1().y > this.xyPlotModel.getAxis(1)
-                .getP2().y) {
-            if (this.xyPlotModel.getAxis(1).getP1().y == 0) {
+        if (this.xyPlotModel.getAxis(1).getP1().getY() > this.xyPlotModel.getAxis(1)
+                .getP2().getY()) {
+            if (this.xyPlotModel.getAxis(1).getP1().getY() == 0) {
                 ((XYPlotViewState) this.view.getViewState())
                 .getTitleViewState().setYCenterPosition(
-                        this.xyPlotModel.getAxis(1).getP1().y
+                        this.xyPlotModel.getAxis(1).getP1().getY()
                         + 0.1
                         * Math.abs(this.xyPlotModel.getAxis(1)
-                                .getP1().y
+                                .getP1().getY()
                                 - this.xyPlotModel.getAxis(1)
-                                .getP2().y));
+                                .getP2().getY()));
             } else {
                 ((XYPlotViewState) this.view.getViewState())
                 .getTitleViewState().setYCenterPosition(
-                        this.xyPlotModel.getAxis(1).getP1().y);
+                        this.xyPlotModel.getAxis(1).getP1().getY());
             }
-        } else if (this.xyPlotModel.getAxis(1).getP2().y > this.xyPlotModel
-                .getAxis(1).getP1().y) {
-            if (this.xyPlotModel.getAxis(1).getP2().y == 0) {
+        } else if (this.xyPlotModel.getAxis(1).getP2().getY() > this.xyPlotModel
+                .getAxis(1).getP1().getY()) {
+            if (this.xyPlotModel.getAxis(1).getP2().getY() == 0) {
                 ((XYPlotViewState) this.view.getViewState())
                 .getTitleViewState().setYCenterPosition(
-                        this.xyPlotModel.getAxis(1).getP2().y
+                        this.xyPlotModel.getAxis(1).getP2().getY()
                         + 0.1
                         * Math.abs(this.xyPlotModel.getAxis(1)
-                                .getP2().y
+                                .getP2().getY()
                                 - this.xyPlotModel.getAxis(1)
-                                .getP1().y));
+                                .getP1().getY()));
             } else {
                 ((XYPlotViewState) this.view.getViewState())
                 .getTitleViewState().setYCenterPosition(
-                        this.xyPlotModel.getAxis(1).getP2().y);
+                        this.xyPlotModel.getAxis(1).getP2().getY());
             }
         }
 
@@ -631,22 +631,22 @@ public class XYPlotController extends Controller{
         xvs.setMarksOn(true);
         xvs.setMarkTextFont("Arial");
 
-        if (this.xyPlotModel.getAxis(1).getP1().x == 0 & this.xyPlotModel.getAxis(1).getP2().x > 0)
+        if (this.xyPlotModel.getAxis(1).getP1().getX() == 0 & this.xyPlotModel.getAxis(1).getP2().getX() > 0)
             xvs.setMarkTextPlace(MarkDraw.SOUTH);
-        if (this.xyPlotModel.getAxis(1).getP1().x > 0 & this.xyPlotModel.getAxis(1).getP2().x == 0)
+        if (this.xyPlotModel.getAxis(1).getP1().getX() > 0 & this.xyPlotModel.getAxis(1).getP2().getX() == 0)
             xvs.setMarkTextPlace(MarkDraw.SOUTH);
-        if (this.xyPlotModel.getAxis(1).getP1().x > 0 & this.xyPlotModel.getAxis(1).getP2().x > 0)
+        if (this.xyPlotModel.getAxis(1).getP1().getX() > 0 & this.xyPlotModel.getAxis(1).getP2().getX() > 0)
             xvs.setMarkTextPlace(MarkDraw.SOUTH);
-        if (this.xyPlotModel.getAxis(1).getP1().x < 0 & this.xyPlotModel.getAxis(1).getP2().x > 0)
+        if (this.xyPlotModel.getAxis(1).getP1().getX() < 0 & this.xyPlotModel.getAxis(1).getP2().getX() > 0)
             xvs.setMarkTextPlace(MarkDraw.SOUTH);
 
-        if (this.xyPlotModel.getAxis(1).getP1().x == 0 & this.xyPlotModel.getAxis(1).getP2().x < 0)
+        if (this.xyPlotModel.getAxis(1).getP1().getX() == 0 & this.xyPlotModel.getAxis(1).getP2().getX() < 0)
             xvs.setMarkTextPlace(MarkDraw.NORTH);
-        if (this.xyPlotModel.getAxis(1).getP1().x < 0 & this.xyPlotModel.getAxis(1).getP2().x == 0)
+        if (this.xyPlotModel.getAxis(1).getP1().getX() < 0 & this.xyPlotModel.getAxis(1).getP2().getX() == 0)
             xvs.setMarkTextPlace(MarkDraw.NORTH);
-        if (this.xyPlotModel.getAxis(1).getP1().x > 0 & this.xyPlotModel.getAxis(1).getP2().x < 0)
+        if (this.xyPlotModel.getAxis(1).getP1().getX() > 0 & this.xyPlotModel.getAxis(1).getP2().getX() < 0)
             xvs.setMarkTextPlace(MarkDraw.NORTH);
-        if (this.xyPlotModel.getAxis(1).getP1().x > 0 & this.xyPlotModel.getAxis(1).getP2().x < 0)
+        if (this.xyPlotModel.getAxis(1).getP1().getX() > 0 & this.xyPlotModel.getAxis(1).getP2().getX() < 0)
             xvs.setMarkTextPlace(MarkDraw.NORTH);
 
         xvs.setMarkTextSize(10);
@@ -752,14 +752,14 @@ public class XYPlotController extends Controller{
         // Rectangle2D.Double caplim =
         // ((XYPlotViewState)this.view.getViewState()).getGridLimits();
         /*
-         * double xmin = caplim.x this.findGridMinMax().x double ymin =
+         * double xmin = caplim.x this.findGridMinMax().getX() double ymin =
          * caplim.y; double xmax = caplim.x + caplim.width; double ymax =
          * caplim.y + caplim.height;
          */
-        // double xmin = this.findGridMinMax().x;
-        // double ymin = this.findGridMinMax().y;
-        double xmax = this.findMinMax().x + this.findMinMax().width;
-        double ymax = this.findMinMax().y + this.findMinMax().height;
+        // double xmin = this.findGridMinMax().getX();
+        // double ymin = this.findGridMinMax().getY();
+        double xmax = this.findMinMax().getX() + this.findMinMax().width;
+        double ymax = this.findMinMax().getY() + this.findMinMax().height;
 
         Point locCaption = ((XYPlotView) this.view).getDrawingArea()
         .getViewPoint((int) xmax, (int) ymax);

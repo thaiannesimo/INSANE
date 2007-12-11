@@ -114,8 +114,8 @@ public class XYPlotPathPostp extends Observable implements Observer {
 		//creating the graph
 		xYPlotModel = new XYPlot(this.graphTitle, axisList, sequenceList);
 		CaptionState state = new CaptionState();
-		state.setXPosition(endX.x);
-		state.setYPosition(endY.y);
+		state.setXPosition(endX.getX());
+		state.setYPosition(endY.getY());
 
 	}
 
@@ -156,17 +156,17 @@ public class XYPlotPathPostp extends Observable implements Observer {
 			}
 		}
 
-		if (this.xYPlotModel.getAxis(0).getP2().x < (xp)) {
+		if (this.xYPlotModel.getAxis(0).getP2().getX() < (xp)) {
 			this.xYPlotModel.getAxis(0).setP2(new IPoint3d(1.1 * xp, 0));
 		}
-		if (this.xYPlotModel.getAxis(0).getP1().x > (xp)) {
+		if (this.xYPlotModel.getAxis(0).getP1().getX() > (xp)) {
 			this.xYPlotModel.getAxis(0).setP1(new IPoint3d(1.1 * xp, 0));
 		}
 
-		if (this.xYPlotModel.getAxis(1).getP2().y < (yp)) {
+		if (this.xYPlotModel.getAxis(1).getP2().getY() < (yp)) {
 			this.xYPlotModel.getAxis(1).setP2(new IPoint3d(0, 1.1 * yp));
 		}
-		if (this.xYPlotModel.getAxis(1).getP1().y > (yp)) {
+		if (this.xYPlotModel.getAxis(1).getP1().getY() > (yp)) {
 			this.xYPlotModel.getAxis(1).setP1(new IPoint3d(0, 1.1 * yp));
 		}
 

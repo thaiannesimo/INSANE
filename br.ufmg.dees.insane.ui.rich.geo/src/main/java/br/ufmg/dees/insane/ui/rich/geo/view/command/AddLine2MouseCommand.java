@@ -59,20 +59,20 @@ import br.ufmg.dees.insane.util.IPoint3d;
  */
 public class AddLine2MouseCommand implements Command, Cloneable {
     
-    private InternalInterfaceGeo intFrame;
-    private GeoPrepController controller;
-    private HalfEdgeDataStructure dataStructure;
-    private DrawingArea da;
+    private final InternalInterfaceGeo intFrame;
+    private final GeoPrepController controller;
+    private final HalfEdgeDataStructure dataStructure;
+    private final DrawingArea da;
     private int clicks = 0;
     private IPoint3d last, p3d;
     private Point pView;
     private Edge newEdge;
     private Vertex v1, v2, vert;
 	private boolean validPoint;
-    private PrepViewState state;
-    private ResourceBundle bundle;
+    private final PrepViewState state;
+    private final ResourceBundle bundle;
     private ArrayList<Vertex> newVertex;
-    private ArrayList<Vertex> removedVertex;
+    private final ArrayList<Vertex> removedVertex;
     
 //*****************************************************************************
 	
@@ -144,7 +144,7 @@ public class AddLine2MouseCommand implements Command, Cloneable {
 			vert = opMVFS.makeVertex(p3d);
 			
 			if (opMVFS.isNewVertex()) 
-				{msg = bundle.getString("cmdLine_msg5") + ":  (" + p3d.x + " , "+ p3d.y + " , " + p3d.z + " ) " + mouseOptions; }
+				{msg = bundle.getString("cmdLine_msg5") + ":  (" + p3d.getX() + " , "+ p3d.getY() + " , " + p3d.getZ() + " ) " + mouseOptions; }
 			else
 				{ msg = bundle.getString("cmdLine_msg4") + InquiryView.getVertexInfo(vert, bundle) + mouseOptions; }
 			
@@ -159,9 +159,9 @@ public class AddLine2MouseCommand implements Command, Cloneable {
     		v1 = edge.getVStart();
     		v2 = edge.getVEnd();
 
-    		double deltaX = v2.getCoords().x - v1.getCoords().x;
-    		double deltaY = v2.getCoords().y - v1.getCoords().y;
-    		double deltaZ = v2.getCoords().z - v1.getCoords().z;
+    		double deltaX = v2.getCoords().getX() - v1.getCoords().getX();
+    		double deltaY = v2.getCoords().getY() - v1.getCoords().getY();
+    		double deltaZ = v2.getCoords().getZ() - v1.getCoords().getZ();
     		double length = v1.getCoords().distance(v2.getCoords());
 
     		double px = deltaX / length;
@@ -191,18 +191,18 @@ public class AddLine2MouseCommand implements Command, Cloneable {
     			int vRef = dlg.getReferenceVertex();
     			if (vRef == 1)
     			{
-    				p3d = new IPoint3d(v1.getCoords().x + a, 
-    						v1.getCoords().y + b,
-    						v1.getCoords().z + c);
+    				p3d = new IPoint3d(v1.getCoords().getX() + a, 
+    						v1.getCoords().getY() + b,
+    						v1.getCoords().getZ() + c);
     			}
     			else
     			{
-    				p3d = new IPoint3d(v2.getCoords().x + -a,
-    						v2.getCoords().y + -b,
-    						v2.getCoords().z + -c);
+    				p3d = new IPoint3d(v2.getCoords().getX() + -a,
+    						v2.getCoords().getY() + -b,
+    						v2.getCoords().getZ() + -c);
     			}
 
-    			msg = bundle.getString("cmdLine_msg5") + ":  (" + p3d.x + " , "+ p3d.y + " , " + p3d.z + " ) " 
+    			msg = bundle.getString("cmdLine_msg5") + ":  (" + p3d.getX() + " , "+ p3d.getY() + " , " + p3d.getZ() + " ) " 
     			+ mouseOptions;
 
     			OpEulerMV opMVFS = new OpEulerMV(this.dataStructure);

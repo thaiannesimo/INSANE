@@ -128,7 +128,7 @@ public abstract class EquivalentNodalValue {
 		int a = 0;
 		while (pointforces.hasNext()) {
 			pf = pointforces.next();
-			vectorX.setElement(a, pf.getCoord().x);
+			vectorX.setElement(a, pf.getCoord().getX());
 			a++;
 		}
 		
@@ -182,9 +182,9 @@ public abstract class EquivalentNodalValue {
 		int i = 0;
 		while (pfs.hasNext()) {
 			pf = pfs.next();
-			xp.setElement(i, ((pf.getCoord()).x));
-			yp.setElement(i, ((pf.getCoord()).y));
-			zp.setElement(i, ((pf.getCoord()).z));
+			xp.setElement(i, ((pf.getCoord()).getX()));
+			yp.setElement(i, ((pf.getCoord()).getY()));
+			zp.setElement(i, ((pf.getCoord()).getZ()));
 			i++;
 		}
 		x = n.dot(xp);

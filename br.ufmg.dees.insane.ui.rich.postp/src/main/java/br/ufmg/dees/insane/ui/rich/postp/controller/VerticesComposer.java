@@ -94,9 +94,9 @@ public class VerticesComposer implements Composable {
 		for (int i = 0; i < this.vertices.size(); i++) {
 			Vertex vertex = this.vertices.get(i);
 			IMatrix pt = new IMatrix(1, 4);
-			pt.setElement(0, 0, (vertex.getCoords()).x);
-			pt.setElement(0, 1, (vertex.getCoords()).y);
-			pt.setElement(0, 2, (vertex.getCoords()).z);
+			pt.setElement(0, 0, (vertex.getCoords()).getX());
+			pt.setElement(0, 1, (vertex.getCoords()).getY());
+			pt.setElement(0, 2, (vertex.getCoords()).getZ());
 			pt.setElement(0, 3, 1);
 			pt.mul(m);
 
@@ -137,13 +137,13 @@ public class VerticesComposer implements Composable {
 			}
 			if (!vertexVisualizable.isLabelOn() && vertexVisualizable.isCoordsOn()) {
 				point.setLabelColor(vertexVisualizable.getLabelColor());
-				String lb = ("(" + nf.format(((this.vertices.get(i)).getCoords()).x) + ";" + nf.format(((this.vertices.get(i)).getCoords()).y) + ")");
+				String lb = ("(" + nf.format(((this.vertices.get(i)).getCoords()).getX()) + ";" + nf.format(((this.vertices.get(i)).getCoords()).getY()) + ")");
 				point.setLabelOn(true);
 				point.setLabel(lb);
 			}
 			if (vertexVisualizable.isLabelOn() && vertexVisualizable.isCoordsOn()) {
 				point.setLabelColor(vertexVisualizable.getLabelColor());
-				String lb = (this.vertices.get(i)).getId() + " - " + "(" + nf.format(((this.vertices.get(i)).getCoords()).x) + ";" + nf.format(((this.vertices.get(i)).getCoords()).y) + ")";
+				String lb = (this.vertices.get(i)).getId() + " - " + "(" + nf.format(((this.vertices.get(i)).getCoords()).getX()) + ";" + nf.format(((this.vertices.get(i)).getCoords()).getY()) + ")";
 				point.setLabelOn(true);
 				point.setLabel(lb);
 			}

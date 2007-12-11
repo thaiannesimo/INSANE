@@ -62,9 +62,9 @@ public class VolumeEquivalentNodalValue extends EquivalentNodalValue {
 		int i = 0;
 		while (pfs.hasNext()) {
 			pf = pfs.next();
-			cN.setElement(i, 0, ((pf.getCoord()).x));
-			cN.setElement(i, 1, ((pf.getCoord()).y));
-			cN.setElement(i, 2, ((pf.getCoord()).z));
+			cN.setElement(i, 0, ((pf.getCoord()).getX()));
+			cN.setElement(i, 1, ((pf.getCoord()).getY()));
+			cN.setElement(i, 2, ((pf.getCoord()).getZ()));
 			i++;
 		}
 		dL = (this.getElmLoad().getShape()).getDerivedShapeFunction(naturalCoords, null);

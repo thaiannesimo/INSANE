@@ -52,7 +52,7 @@ public class Triangulation {
 		this.halfEdge = new HalfEdgeDataStructure();
 		PointArray = new NodeD[vertices.size()];
 		for (int i = 0; i < vertices.size(); i++){
-			NodeD node = new NodeD(vertices.get(i).getCoords().x,(vertices.get(i)).getCoords().y,(vertices.get(i)).getId());
+			NodeD node = new NodeD(vertices.get(i).getCoords().getX(),(vertices.get(i)).getCoords().getY(),(vertices.get(i)).getId());
 			node.values = vertices.get(i).getValues();
 			PointArray[i] = node;
 		}

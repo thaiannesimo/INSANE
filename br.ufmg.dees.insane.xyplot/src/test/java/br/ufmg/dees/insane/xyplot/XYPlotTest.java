@@ -114,8 +114,8 @@ public class XYPlotTest extends TestCase {
     	pointsListTwo.add(pt7);
 
 //    	definindo limites superior e inferior da sequencia
-    	IPoint3d inf2 = new IPoint3d(pt1.x,pt1.y);
-    	IPoint3d sup2 = new IPoint3d(pt7.x,pt7.y);
+    	IPoint3d inf2 = new IPoint3d(pt1.getX(),pt1.getY());
+    	IPoint3d sup2 = new IPoint3d(pt7.getX(),pt7.getY());
 //    	definindo limites superior e inferior da sequencia
     	IPoint3d inf1 = new IPoint3d(0.0,0.0);
     	IPoint3d sup1= new IPoint3d(10.0,10.0);
@@ -157,42 +157,42 @@ public class XYPlotTest extends TestCase {
     	IPoint3d p6 = new IPoint3d(6.0,5.0);
     	IPoint3d p7 = new IPoint3d(7.0,4.0);
     	
-    	assertEquals("error",p1.x,this.graphicTest.getSequence(0).getPoint(0).x,0);
-    	assertEquals("error",p1.y,this.graphicTest.getSequence(0).getPoint(0).y,0);
-    	assertEquals("error",p2.x,this.graphicTest.getSequence(0).getPoint(1).x,0);
-    	assertEquals("error",p2.y,this.graphicTest.getSequence(0).getPoint(1).y,0);
-    	assertEquals("error",p3.x,this.graphicTest.getSequence(0).getPoint(2).x,0);
-    	assertEquals("error",p3.y,this.graphicTest.getSequence(0).getPoint(2).y,0);
-    	assertEquals("error",p4.x,this.graphicTest.getSequence(0).getPoint(3).x,0);
-    	assertEquals("error",p4.y,this.graphicTest.getSequence(0).getPoint(3).y,0);
-    	assertEquals("error",p6.x,this.graphicTest.getSequence(0).getPoint(4).x,0);
-    	assertEquals("error",p6.y,this.graphicTest.getSequence(0).getPoint(4).y,0);
-    	assertEquals("error",p7.x,this.graphicTest.getSequence(0).getPoint(5).x,0);
-    	assertEquals("error",p7.y,this.graphicTest.getSequence(0).getPoint(5).y,0);
+    	assertEquals("error",p1.getX(),this.graphicTest.getSequence(0).getPoint(0).getX(),0);
+    	assertEquals("error",p1.getY(),this.graphicTest.getSequence(0).getPoint(0).getY(),0);
+    	assertEquals("error",p2.getX(),this.graphicTest.getSequence(0).getPoint(1).getX(),0);
+    	assertEquals("error",p2.getY(),this.graphicTest.getSequence(0).getPoint(1).getY(),0);
+    	assertEquals("error",p3.getX(),this.graphicTest.getSequence(0).getPoint(2).getX(),0);
+    	assertEquals("error",p3.getY(),this.graphicTest.getSequence(0).getPoint(2).getY(),0);
+    	assertEquals("error",p4.getX(),this.graphicTest.getSequence(0).getPoint(3).getX(),0);
+    	assertEquals("error",p4.getY(),this.graphicTest.getSequence(0).getPoint(3).getY(),0);
+    	assertEquals("error",p6.getX(),this.graphicTest.getSequence(0).getPoint(4).getX(),0);
+    	assertEquals("error",p6.getY(),this.graphicTest.getSequence(0).getPoint(4).getY(),0);
+    	assertEquals("error",p7.getX(),this.graphicTest.getSequence(0).getPoint(5).getX(),0);
+    	assertEquals("error",p7.getY(),this.graphicTest.getSequence(0).getPoint(5).getY(),0);
     	
-    	assertEquals("error",p1.x,this.graphicTest.getSequence(1).getPoint(0).x,0);
-    	assertEquals("error",p1.y,this.graphicTest.getSequence(1).getPoint(0).y,0);
-    	assertEquals("error",p4.x,this.graphicTest.getSequence(1).getPoint(1).x,0);
-    	assertEquals("error",p4.y,this.graphicTest.getSequence(1).getPoint(1).y,0);
-    	assertEquals("error",p7.x,this.graphicTest.getSequence(1).getPoint(2).x,0);
-    	assertEquals("error",p7.y,this.graphicTest.getSequence(1).getPoint(2).y,0);
+    	assertEquals("error",p1.getX(),this.graphicTest.getSequence(1).getPoint(0).getX(),0);
+    	assertEquals("error",p1.getY(),this.graphicTest.getSequence(1).getPoint(0).getY(),0);
+    	assertEquals("error",p4.getX(),this.graphicTest.getSequence(1).getPoint(1).getX(),0);
+    	assertEquals("error",p4.getY(),this.graphicTest.getSequence(1).getPoint(1).getY(),0);
+    	assertEquals("error",p7.getX(),this.graphicTest.getSequence(1).getPoint(2).getX(),0);
+    	assertEquals("error",p7.getY(),this.graphicTest.getSequence(1).getPoint(2).getY(),0);
     	
     }
     
     public void testAxis() {
     	//eixo x
-    	assertEquals("error",1.0,this.graphicTest.getAxis(0).getP1().x,0);
-    	assertEquals("error",1.0,this.graphicTest.getAxis(0).getP1().y,0);
-    	assertEquals("error",8.0,this.graphicTest.getAxis(0).getP2().x,0);
-    	assertEquals("error",1.0,this.graphicTest.getAxis(0).getP2().y,0);
+    	assertEquals("error",1.0,this.graphicTest.getAxis(0).getP1().getX(),0);
+    	assertEquals("error",1.0,this.graphicTest.getAxis(0).getP1().getY(),0);
+    	assertEquals("error",8.0,this.graphicTest.getAxis(0).getP2().getX(),0);
+    	assertEquals("error",1.0,this.graphicTest.getAxis(0).getP2().getY(),0);
     	assertEquals("error",1.0,this.graphicTest.getAxis(0).getMainMark(),0);
     	assertEquals("error",0,this.graphicTest.getAxis(0).getSecondaryMark(),0);
     	assertEquals("error","Deforma��o (uc)",this.graphicTest.getAxis(0).getLabel());
     	//eixo y
-    	assertEquals("error",1.0,this.graphicTest.getAxis(1).getP1().x,0);
-    	assertEquals("error",1.0,this.graphicTest.getAxis(1).getP1().y,0);
-    	assertEquals("error",1.0,this.graphicTest.getAxis(1).getP2().x,0);
-    	assertEquals("error",8.0,this.graphicTest.getAxis(1).getP2().y,0);
+    	assertEquals("error",1.0,this.graphicTest.getAxis(1).getP1().getX(),0);
+    	assertEquals("error",1.0,this.graphicTest.getAxis(1).getP1().getY(),0);
+    	assertEquals("error",1.0,this.graphicTest.getAxis(1).getP2().getX(),0);
+    	assertEquals("error",8.0,this.graphicTest.getAxis(1).getP2().getY(),0);
     	assertEquals("error",1.0,this.graphicTest.getAxis(1).getMainMark(),0);
     	assertEquals("error",0,this.graphicTest.getAxis(1).getSecondaryMark(),0);
     	assertEquals("error","Tens�o (uf/uc2)",this.graphicTest.getAxis(1).getLabel());

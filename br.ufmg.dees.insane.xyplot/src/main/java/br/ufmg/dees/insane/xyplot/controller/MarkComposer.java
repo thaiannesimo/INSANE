@@ -78,7 +78,7 @@ public class MarkComposer implements Composable{
             }
             for(int i = interval / 2;i < s.getPointsList().size();i = i + interval){
                 p3d = s.getPointsList().get(i);
-                pi = ((XYPlotView)this.view).getDrawingArea().getViewPoint(p3d.x, p3d.y);
+                pi = ((XYPlotView)this.view).getDrawingArea().getViewPoint(p3d.getX(), p3d.getY());
                 markDrawAux.add(new MarkDraw(pi, "", 1, (byte)1, (byte)1, p3d));
             }
             k++;
@@ -107,7 +107,7 @@ public class MarkComposer implements Composable{
                 ((MarkDraw)draw).setSize(new Dimension(seqState.getMarkSize(), seqState.getMarkSize()));
                 ((MarkDraw)draw).setType((seqState.getMarkType()));
                 ((MarkDraw)draw).setMarkColor(seqState.getMarkColor());
-                ((MarkDraw)draw).setLabel("(" + ((IPoint3d)draw.getRepresents()).x + ";" + ((IPoint3d)draw.getRepresents()).y + ")");
+                ((MarkDraw)draw).setLabel("(" + ((IPoint3d)draw.getRepresents()).getX() + ";" + ((IPoint3d)draw.getRepresents()).getY() + ")");
                 ((MarkDraw)draw).setLabelColor(seqState.getMarkColor());
                 ((MarkDraw)draw).setLabelFont(seqState.getMarkTextFont());
                 ((MarkDraw)draw).setLabelOn(seqState.isMarkTextOn());

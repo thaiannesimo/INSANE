@@ -61,7 +61,7 @@ public class MeshPointLoad implements Serializable {
 	 * @param pl the PointLoad to be copied
 	 */
 	public MeshPointLoad(MeshPointLoad pl) {
-		this.setCoord(pl.getCoord().x, pl.getCoord().y, pl.getCoord().z);
+		this.setCoord(pl.getCoord().getX(), pl.getCoord().getY(), pl.getCoord().getZ());
 		this.setLoad(new DoublePointValues(pl.getLoads()));
 	}
 	

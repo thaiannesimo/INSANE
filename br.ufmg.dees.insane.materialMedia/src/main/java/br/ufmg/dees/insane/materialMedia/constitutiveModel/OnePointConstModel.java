@@ -78,9 +78,9 @@ public class OnePointConstModel implements ConstitutiveModel, Serializable {
 	public IMatrix mountCt(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
 		this.check(am, mat);
 		IMatrix pointCoords = new IMatrix(3, 1);
-		pointCoords.setElement(0, 0, ((IPoint3d) cv.get(OnePointConstModel.COORDS)).x);
-		pointCoords.setElement(1, 0, ((IPoint3d) cv.get(OnePointConstModel.COORDS)).y);
-		pointCoords.setElement(2, 0, ((IPoint3d) cv.get(OnePointConstModel.COORDS)).z);
+		pointCoords.setElement(0, 0, ((IPoint3d) cv.get(OnePointConstModel.COORDS)).getX());
+		pointCoords.setElement(1, 0, ((IPoint3d) cv.get(OnePointConstModel.COORDS)).getY());
+		pointCoords.setElement(2, 0, ((IPoint3d) cv.get(OnePointConstModel.COORDS)).getZ());
 		IMatrix matProps = mat.getPt(am.toTensor((IVector) cv.get(OnePointConstModel.STRAINS)));
 		IMatrix l = am.getInternalVariableOperator(null, null, null, pointCoords);
 		IMatrix ct = new IMatrix(l.getNumCol(), l.getNumCol());
@@ -96,9 +96,9 @@ public class OnePointConstModel implements ConstitutiveModel, Serializable {
 	public IMatrix mountCs(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
 		this.check(am, mat);
 		IMatrix pointCoords = new IMatrix(3, 1);
-		pointCoords.setElement(0, 0, ((IPoint3d) cv.get(OnePointConstModel.COORDS)).x);
-		pointCoords.setElement(1, 0, ((IPoint3d) cv.get(OnePointConstModel.COORDS)).y);
-		pointCoords.setElement(2, 0, ((IPoint3d) cv.get(OnePointConstModel.COORDS)).z);
+		pointCoords.setElement(0, 0, ((IPoint3d) cv.get(OnePointConstModel.COORDS)).getX());
+		pointCoords.setElement(1, 0, ((IPoint3d) cv.get(OnePointConstModel.COORDS)).getY());
+		pointCoords.setElement(2, 0, ((IPoint3d) cv.get(OnePointConstModel.COORDS)).getZ());
 		IMatrix matProps = mat.getPs(am.toTensor((IVector) cv.get(OnePointConstModel.STRAINS)));
 		IMatrix l = am.getInternalVariableOperator(null, null, null, pointCoords);
 		IMatrix cs = new IMatrix(l.getNumCol(), l.getNumCol());
@@ -160,9 +160,9 @@ public class OnePointConstModel implements ConstitutiveModel, Serializable {
 	public IMatrix mountC(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
 		this.check(am, mat);
 		IMatrix pointCoords = new IMatrix(3, 1);
-		pointCoords.setElement(0, 0, ((IPoint3d) cv.get(OnePointConstModel.COORDS)).x);
-		pointCoords.setElement(1, 0, ((IPoint3d) cv.get(OnePointConstModel.COORDS)).y);
-		pointCoords.setElement(2, 0, ((IPoint3d) cv.get(OnePointConstModel.COORDS)).z);
+		pointCoords.setElement(0, 0, ((IPoint3d) cv.get(OnePointConstModel.COORDS)).getX());
+		pointCoords.setElement(1, 0, ((IPoint3d) cv.get(OnePointConstModel.COORDS)).getY());
+		pointCoords.setElement(2, 0, ((IPoint3d) cv.get(OnePointConstModel.COORDS)).getZ());
 		IMatrix matProps = mat.getPs(am.toTensor((IVector) cv.get(OnePointConstModel.STRAINS)));
 		IMatrix l = am.getInternalVariableOperator(null, null, null, pointCoords);
 		IMatrix c = new IMatrix(l.getNumCol(), l.getNumCol());
