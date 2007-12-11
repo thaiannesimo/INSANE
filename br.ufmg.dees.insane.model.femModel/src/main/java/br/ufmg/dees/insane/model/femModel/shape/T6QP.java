@@ -44,14 +44,13 @@ public class T6QP extends NCSTriangular {
 		double b = g[1];
 
 		IVector n = new IVector(6);
-
-		double n0 = a - (4.0 / 3.0) * a * b - 2.0 * a * (1.0 - a - b);
-		double n1 = 4.0 * b * b - 3.0 * b;
+		double n0 = 4.0 * b * b - 3.0 * b;
+		double n1 = (16.0 / 3.0) * (1.0 - b - a) * b;
 		double n2 = 1.0 - a - b - 2.0 * a * (1.0 - a - b) - (4.0 / 3.0) * (1.0 - a - b) * b;
-		double n3 = (16.0 / 3.0) * a * b;
-		double n4 = (16.0 / 3.0) * (1.0 - b - a) * b;
-		double n5 = 4.0 * a * (1.0 - a - b);
-
+		double n3 = 4.0 * a * (1.0 - a - b);
+		double n4 = a - (4.0 / 3.0) * a * b - 2.0 * a * (1.0 - a - b);
+		double n5 = (16.0 / 3.0) * a * b;
+		
 		n.setElement(0, n0);
 		n.setElement(1, n1);
 		n.setElement(2, n2);
@@ -71,19 +70,19 @@ public class T6QP extends NCSTriangular {
 		IMatrix dl = new IMatrix(2, 6);
 
 		//derivatives relateds to xi_1 (a = xi_1 e b = xi_2)
-		double dl0 = -1.0 + (2.0 / 3.0) * b + 4.0 * a;
-		double dl1 = 0.0;
+		double dl0 = 0.0;
+		double dl1 = (-16.0 / 3.0) * b;
 		double dl2 = -3.0 + 4.0 * a + (10.0 / 3.0) * b;
-		double dl3 = (16.0 / 3.0) * b;
-		double dl4 = (-16.0 / 3.0) * b;
-		double dl5 = 4.0 - 4.0 * b - 8.0 * a;
+		double dl3 = 4.0 - 4.0 * b - 8.0 * a;
+		double dl4 = -1.0 + (2.0 / 3.0) * b + 4.0 * a;
+		double dl5 = (16.0 / 3.0) * b;
 		//derivatives relateds to xi_2 (a = xi_1 e b = xi_2)
-		double dl9 = (2.0 / 3.0) * a;
-		double dl10 = 8.0 * b - 3.0;
-		double dl11 = -(7.0 / 3.0) + (10.0 / 3.0) * a + (8.0 / 3.0) * b;
-		double dl12 = (16.0 / 3.0) * a;
-		double dl13 = (32.0 / 3.0) * b + (16.0 / 3.0) - (16.0 / 3.0) * a;
-		double dl14 = -4.0 * a;
+		double dl6 = 8.0 * b - 3.0;
+		double dl7 = -(32.0 / 3.0) * b + (16.0 / 3.0) - (16.0 / 3.0) * a;
+		double dl8 = -(7.0 / 3.0) + (10.0 / 3.0) * a + (8.0 / 3.0) * b;
+		double dl9 = -4.0 * a;
+		double dl10 = (2.0 / 3.0) * a;
+		double dl11 = (16.0 / 3.0) * a;
 
 		//derivatives relateds to xi_1 in line 0 of IMatrix
 		dl.setElement(0, 0, dl0);
@@ -93,12 +92,12 @@ public class T6QP extends NCSTriangular {
 		dl.setElement(0, 4, dl4);
 		dl.setElement(0, 5, dl5);
 		//derivatives relateds to xi_2 in line 1 of IMatrix
-		dl.setElement(1, 0, dl9);
-		dl.setElement(1, 1, dl10);
-		dl.setElement(1, 2, dl11);
-		dl.setElement(1, 3, dl12);
-		dl.setElement(1, 4, dl13);
-		dl.setElement(1, 5, dl14);
+		dl.setElement(1, 0, dl6);
+		dl.setElement(1, 1, dl7);
+		dl.setElement(1, 2, dl8);
+		dl.setElement(1, 3, dl9);
+		dl.setElement(1, 4, dl10);
+		dl.setElement(1, 5, dl11);
 
 		return (dl);
 	}
@@ -110,19 +109,19 @@ public class T6QP extends NCSTriangular {
 
 		//natural coordinates of xi_1
 		natCoords.setElement(0, 0, 1.0);
-		natCoords.setElement(0, 1, 0);
-		natCoords.setElement(0, 2, 0);
-		natCoords.setElement(0, 3, 3.0 / 4.0);
-		natCoords.setElement(0, 4, 0);
-		natCoords.setElement(0, 5, 0.5);
+		natCoords.setElement(0, 1, 1.0);
+		natCoords.setElement(0, 2, 1.0);
+		natCoords.setElement(0, 3, 0.5);
+		natCoords.setElement(0, 4, 0.0);
+		natCoords.setElement(0, 5, 0.25);
 
 		//natural coordinates of xi_2
-		natCoords.setElement(1, 0, 0);
-		natCoords.setElement(1, 1, 1.0);
-		natCoords.setElement(1, 2, 0);
-		natCoords.setElement(1, 3, 1.0 / 4.0);
-		natCoords.setElement(1, 4, 1.0 / 4.0);
-		natCoords.setElement(1, 5, 0);
+		natCoords.setElement(1, 0, 1.0);
+		natCoords.setElement(1, 1, 3.0 / 4.0);
+		natCoords.setElement(1, 2, 0.0);
+		natCoords.setElement(1, 3, 0.0);
+		natCoords.setElement(1, 4, 0.0);
+		natCoords.setElement(1, 5, 3.0 / 4.0);
 
 		return natCoords;
 	}
@@ -130,7 +129,7 @@ public class T6QP extends NCSTriangular {
 	/** {@inheritDoc} */
 	@Override
 	public String getType() {
-		return "T6";
+		return "T6QP";
 	}
 
 	/** {@inheritDoc} */

@@ -149,7 +149,7 @@ public class Q8QP1 extends NCSQuadrilateral implements Serializable {
 	/** {@inheritDoc} */
 	@Override
 	public String getType() {
-		return "Q8QP";
+		return "Q8QP1";
 	}
 
 	/** {@inheritDoc} */
