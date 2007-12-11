@@ -124,21 +124,21 @@ public class BilinearToSerenQ extends Bilinear {
 						- (1.0 - u) * v * curve3[nPoints1 - 1].getY()
 						- u * v * curve3[0].getY();
 					
-					double a1, b1;
+//					double a1, b1;
+//					
+//					if (Math.abs(Math.ceil(a) - a) <= 0.000001) {
+//						a1 = Math.ceil(a);
+//					} else {
+//						a1 = a;
+//					}
+//					
+//					if (Math.abs(Math.ceil(b) - b) <= 0.000001) {
+//						b1 = Math.ceil(b);
+//					} else {
+//						b1 = b;
+//					}
 					
-					if (Math.abs(Math.ceil(a) - a) <= 0.1) {
-						a1 = Math.ceil(a);
-					} else {
-						a1 = a;
-					}
-					
-					if (Math.abs(Math.ceil(b) - b) <= 0.1) {
-						b1 = Math.ceil(b);
-					} else {
-						b1 = b;
-					}
-					
-					this.makeNewMapPoint(a1, b1, this.getRegion().getFirstPoint());
+					this.makeNewMapPoint(a, b, this.getRegion().getFirstPoint());
 				}
 			}
 		}

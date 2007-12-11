@@ -43,9 +43,6 @@ public class OpEulerMV {
 	private Vertex vertexToReturn;
 	private Boolean isNewVertex;
 
-//  ****************************************************************************
-//  Constructor(s)
-//  ****************************************************************************
 
 	/** 
 	 * This operator creates one vertex and add it in the model.
@@ -55,8 +52,6 @@ public class OpEulerMV {
 		this.dataStructure = mdlHE;
 	}
 
-//  ****************************************************************************
-	
 	/** 
 	 * Makes a new vertex from the coords of a point. 
 	 * @return vertexToReturn: the new vertex or one that already exist.
@@ -110,7 +105,14 @@ public class OpEulerMV {
             if ((p3de.getX() == p3dn.getX()) && (p3de.getY() == p3dn.getY()) && (p3de.getZ() == p3dn.getZ())) {
             	vertexToReturn = vertexMdl;
             	return true;
-            }   
+            }
+            double zero = 0.0000001;
+            if (Math.abs(p3de.getX()- p3dn.getX())  <= zero
+             && Math.abs(p3de.getY() - p3dn.getY()) <= zero 
+             && Math.abs(p3de.getZ() - p3dn.getZ()) <= zero) {
+            	vertexToReturn = vertexMdl;
+            	return true;
+            }  
         }
         return false;
     }
