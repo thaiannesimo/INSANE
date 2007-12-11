@@ -31,11 +31,11 @@ import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
 
 /**
- * A class representing a shape function for quadrilateral element Q8.
+ * A class representing a shape function for quadrilateral element Q8QP.
  * @author Marcelo Lucas, Samuel Penna, Roque Pitangueira
  * @since May 2004,  last modified September 2007
  */
-public class Q8QP extends NCSQuadrilateral implements Serializable {
+public class Q8QP1 extends NCSQuadrilateral implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
@@ -137,11 +137,11 @@ public class Q8QP extends NCSQuadrilateral implements Serializable {
 		natCoords.setElement(1, 0, -1);
 		natCoords.setElement(1, 1, -1);
 		natCoords.setElement(1, 2, -1);
-		natCoords.setElement(1, 3, -0.25);
+		natCoords.setElement(1, 3, -0.5);
 		natCoords.setElement(1, 4, 1);
 		natCoords.setElement(1, 5, 1);
 		natCoords.setElement(1, 6, 1);
-		natCoords.setElement(1, 7, -0.25);
+		natCoords.setElement(1, 7, -0.55);
 
 		return natCoords;
 	}
@@ -161,13 +161,13 @@ public class Q8QP extends NCSQuadrilateral implements Serializable {
 	/** {@inheritDoc} */
 	@Override
 	public NaturalCoordsShape getAreaShape() {
-		return new Q8QP();
+		return new Q8QP1();
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public NaturalCoordsShape getVolumeShape() {
-		return new Q8QP();
+		return new Q8QP1();
 	}
 
 	/** {@inheritDoc} */
