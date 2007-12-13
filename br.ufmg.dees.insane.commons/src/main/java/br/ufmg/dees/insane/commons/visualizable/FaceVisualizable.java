@@ -30,6 +30,8 @@ import java.awt.Font;
 import java.io.Serializable;
 import java.util.ArrayList;
 
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
+
 /**
  * A class representing the visualization properties.
  * 
@@ -53,6 +55,7 @@ public class FaceVisualizable implements Visualizable, Serializable {
 	private float intensity;
 	private boolean isSelectable;
 	private ArrayList<Object> invisibleList;
+	private ArrayList<Face> selectedList;
 
 	/**
 	 * The Constructor method for this class.
@@ -75,6 +78,7 @@ public class FaceVisualizable implements Visualizable, Serializable {
 		fillType = "NONE";
 		intensity = 0.5f;
 		isSelectable = true;
+		selectedList = new ArrayList<Face>();
 		invisibleList = new ArrayList<Object>();
 	}
 
@@ -246,5 +250,18 @@ public class FaceVisualizable implements Visualizable, Serializable {
 		this.invisibleList = invisibleList;
 	}
 
-	
+	/**
+	 * @return the selectionList
+	 */
+	public ArrayList<Face> getSelectedList() {
+		return selectedList;
+	}
+
+	/**
+	 * @param selectionList the selectionList to set
+	 */
+	public void setSelectedList(ArrayList<Face> selectedList) {
+		this.selectedList = selectedList;
+	}
+
 } // End Of This Class

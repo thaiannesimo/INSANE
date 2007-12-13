@@ -314,6 +314,9 @@ public class ElementsComposer implements Composable{
 			}
 
 			areaDraw.draw(g);
+			if (faceViewState.getSelectedList().contains(face)) {
+				areaDraw.setSelected(true);
+			}
 
 			if (this.faceViewState.isLabelOn())
 			{
@@ -781,15 +784,15 @@ public class ElementsComposer implements Composable{
 	    Draw draw;
 
         ListIterator<Draw> ofcs = openedFacesDrawList.listIterator();
-        while(ofcs.hasNext()) {
+        while (ofcs.hasNext()) {
             draw = ofcs.next();
             draw.setSelected(false);
         }
         
         ListIterator<Draw> cfcs = closedFacesDrawList.listIterator();
-        while(cfcs.hasNext()) {
-            draw = cfcs.next();
-            draw.setSelected(false);
+        while (cfcs.hasNext()) {
+        	draw = cfcs.next();
+	        draw.setSelected(false);
         }
         
 	    ListIterator<Draw> lns = linesDrawList.listIterator();
@@ -827,8 +830,8 @@ public class ElementsComposer implements Composable{
 	    }        
 
         selections.clear();
-	}	
-
+	}
+	
 //	****************************************************************************
 		
 	/* (non-Javadoc)

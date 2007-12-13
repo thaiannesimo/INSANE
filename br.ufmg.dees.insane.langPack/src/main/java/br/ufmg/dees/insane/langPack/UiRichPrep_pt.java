@@ -826,6 +826,9 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"cmdSelect_msg25", "Selecionar apenas Elemento Plano"},
 		{"cmdSelect_msg26", "Selecione apenas o contorno do elemento."},
 		{"cmdSelect_msg27", "Todas as fronteiras foram selecionadas."},
+		{"cmdSelect_msg28", "Para definir uma fronteira, selecione uma\n" +
+				            "regi\u00e3o e os v\u00e9rtices extremos (um ou dois)."},
+		{"cmdSelect_msg29", "Selecionar apenas fronteira."},
 		
 		
 		// Command New
@@ -1009,7 +1012,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		
 		// MakeBoundary
 		{"cmdMakeBoundary_msg0", "Selecione uma fronteira."},
-		{"cmdMakeBoundary_msg1", "Uma nova fronteira foi criada: | "},
+		{"cmdMakeBoundary_msg1", "Uma nova fronteira foi criada com os v\u00e9rtices: | "},
 		{"cmdMakeBoundary_msg2", "Uma fronteira foi removida."},
 		{"cmdMakeBoundary_msg3", "As fronteiras est\u00e3o definidas. Fa\u00e7a o mapeamento."},
 		{"cmdMakeBoundary_msg4", "A fronteira ["},
@@ -1020,6 +1023,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"cmdMakeBoundary_msg9", " ponto(s)."},
 	
 		// Make Region
+		{"cmdMakeRegion_msg0", "Element for mapping "},
 		{"cmdMakeRegion_msg1", "A Lofting region was created."},
 		{"cmdMakeRegion_msg2", "A Trilinear region was created."},
 		{"cmdMakeRegion_msg3", "A Bilinear region was created."},

@@ -827,6 +827,10 @@ public class UiRichPrep extends ListResourceBundle {
 		{"cmdSelect_msg25", "Select only Plane Element"},
 		{"cmdSelect_msg26", "Select only the element's boundary"},
 		{"cmdSelect_msg27", "All boundaries were selected."},
+		{"cmdSelect_msg28", "Select only one region and \nthe vertices that will define a boundary."},
+		{"cmdSelect_msg28", "To define a boundary, select one\n" +
+                            "region, and the end vertices (one or two)."},
+        {"cmdSelect_msg29", "Select only boundary."},                            
 
 
 		// Command New
@@ -1001,7 +1005,7 @@ public class UiRichPrep extends ListResourceBundle {
 		
 		// MakeBoundary
 		{"cmdMakeBoundary_msg0", "Select a boundary."},
-		{"cmdMakeBoundary_msg1", "A boundary was created: | "},
+		{"cmdMakeBoundary_msg1", "A boundary was created with the vertices: | "},
 		{"cmdMakeBoundary_msg2", "A boundary was removed."},
 		{"cmdMakeBoundary_msg3", "The boundaries are defined. Make the mapping."},
 		{"cmdMakeBoundary_msg4", "The boundary ["},
@@ -1013,6 +1017,7 @@ public class UiRichPrep extends ListResourceBundle {
 		
 		
 		// Make Region
+		{"cmdMakeRegion_msg0", "Elemento para mapeamento"},
 		{"cmdMakeRegion_msg1", "Uma região Lofting foi criada."},
 		{"cmdMakeRegion_msg2", "Uma região Trilinear foi criada."},
 		{"cmdMakeRegion_msg3", "Uma região Bilinear foi criada."},

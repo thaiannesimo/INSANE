@@ -27,13 +27,16 @@ package br.ufmg.dees.insane.ui.rich.mesh.view.command;
 
 import java.util.ArrayList;
 import java.util.LinkedList;
+import java.util.ListIterator;
 import java.util.ResourceBundle;
 
 import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.dialogs.SimpleDialog;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.model.geo.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
@@ -45,12 +48,15 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMV;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
 import br.ufmg.dees.insane.model.prep.mesh.mapping.Bilinear;
+import br.ufmg.dees.insane.model.prep.mesh.mapping.BilinearToLagranQ;
 import br.ufmg.dees.insane.model.prep.mesh.mapping.BilinearToSerenQ;
 import br.ufmg.dees.insane.model.prep.mesh.mapping.Boundary;
 import br.ufmg.dees.insane.model.prep.mesh.mapping.MapElement;
 import br.ufmg.dees.insane.model.prep.mesh.mapping.RegionBilinear;
 import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
+import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.MappingDialog;
+import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.auxiliar.FaceTools;
 import br.ufmg.dees.insane.util.IPoint3d;
 
@@ -65,7 +71,7 @@ public class MakeBilinearRegionCommand implements Command, Cloneable {
     private InternalInterfaceMesh intFrame;
     private MeshPrepController controller;
     private DrawingArea da;
-    private Face face;
+    private Face faceMap;
     private LinkedList<Vertex> vertexFace;
     private InsaneInterface frame;
     private ResourceBundle bundle;
@@ -96,15 +102,28 @@ public class MakeBilinearRegionCommand implements Command, Cloneable {
     	this.dataStructure = meshModel.getDataStructure();
     	this.originalBoundaryList = new ArrayList<Boundary>(4);
     	this.newVertexList = new ArrayList<Vertex>();
+    	
+    	//......................................................................
+    	
+    	// Verifying if a closed region was selected. 
+		if (!controller.getSelection().isEmpty()) {  
+			for (int i = 0; i < controller.getSelection().size(); i++) {
+    			Object obj = controller.getSelection().get(i);
+    			if (obj instanceof Face) {
+    				Face face = (Face) obj;
+    				String faceType = (String) face.getValue("FACETYPE");
+    				if (faceType.equalsIgnoreCase("AREA")) {
+    					faceMap = face;
+    					i = controller.getSelection().size();
+    				}
+    			}
+			}
+		}
 
-    	if ((controller.getSelection().size() == 1) && (controller.getSelection().get(0) instanceof Face))
-    	{
-    		face = (Face) controller.getSelection().get(0);
-    		
-    		vertexFace   = meshModel.getDataStructure().getVerticesFace(face);
+    	if (faceMap != null) {
+    		vertexFace   = meshModel.getDataStructure().getVerticesFace(faceMap);
 
     		int nVertexInFace  = 0;
-
 
     		// Verifying if the selected face contains the boundaries. 
         	this.mappingKey1 = true;
@@ -137,6 +156,8 @@ public class MakeBilinearRegionCommand implements Command, Cloneable {
     			}
     		}
     
+    		//..................................................................
+    		
     		// Verifying each boundary's division.
     		if (mappingKey1) {
         		int nPointsB1 = originalBoundaryList.get(0).getNumberofPoints();
@@ -163,29 +184,31 @@ public class MakeBilinearRegionCommand implements Command, Cloneable {
     		}
 
 
-    		// Applying the mapping.
-    		if (mappingKey1 && mappingKey2) {
+    		//..................................................................
+	        
+    		// Show a dialog to choose the analysis model.
+    		MappingDialog dlg = new MappingDialog(frame);
+	        int retVal = dlg.showDialog();
+
+    		if (mappingKey1 && mappingKey2 && retVal == SimpleDialog.OK_OPTION) {
     			
     			// Making the region with the model's boundary list.
     			RegionBilinear region = new RegionBilinear();
-        		region.setFaceMap(face);
+        		region.setFaceMap(faceMap);
         		region.setBilinearBoundary(meshModel.getBoundaryList());
         		region.setFirstPoint(meshModel.getBoundaryList().get(0).getPoints().get(0));
         		region.setCenterPoint(ComputationalGeometry.barycentre(vertexFace).getCoords());
         		
-        		// >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-        		// >>> abrir diálogo para definir mapeamento, elemento, ...
+        		// Making the mapping.
+        		Bilinear mapBilinear = null;
+        		int nppe = dlg.getPointsByElement();
+        		
+        		if ((nppe == 4) || (nppe == 8)) {
+            		mapBilinear = new BilinearToSerenQ(nppe, region);
+        		} else if (nppe == 9) {
+            		mapBilinear = new BilinearToLagranQ(nppe, region);
+        		}
 
-        		int nppe = 4;
-        		Bilinear mapBilinear = new BilinearToSerenQ(nppe, region);
-        		
-        		//int nppe = 9;
-        		//Bilinear mapBilinear = new BilinearToLagranQ(nppe, region);
-        		
-        		// <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-        		
-        		System.out.println("Total de Pontos mapeados: " + mapBilinear.getMapPoints().size());
-        		
         		// Making new vertex from the map points.
         		OpEulerMV opMV = new OpEulerMV(this.dataStructure);
         		for (int i = 0; i < mapBilinear.getMapPoints().size(); i++) {
@@ -207,26 +230,25 @@ public class MakeBilinearRegionCommand implements Command, Cloneable {
         		meshModel.getBoundaryList().clear();
         		intFrame.updateMapMenuAndBar();
         		
-        		
-        		// Removing the region.
-        		controller.remove(face);
-        		
-        		
+
         		// Finishing the command
-        		controller.unSelectAll();
-    			controller.getMeshModel().update();
-    			da.repaint();
-    			frame.addToUndo((Command) this.clone());
-    			
+        		dataStructure.removeFaceList(faceMap);
+        		controller.getMeshModel().update();
+        		controller.renumElements();
+        		
         		String msg = bundle.getString("cmdMakeRegion_msg3");
         		frame.getStatusBar().addText(msg);
+    			frame.addToUndo((Command) this.clone());
+    			
+    			SelectClearCommand cmd = new SelectClearCommand(intFrame);
+    			cmd.execute();
     		}
     	} else {
     		// {"cmdMakeHole_msg6", "The selected object is not a face."},
     		String msg = bundle.getString("cmdMakeHole_msg6");
     		frame.getStatusBar().addText(msg);
         	JOptionPane.showMessageDialog(frame, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
-			
+
 			SelectClearCommand cmd = new SelectClearCommand(intFrame);
 			cmd.execute();
     	}
@@ -289,14 +311,31 @@ public class MakeBilinearRegionCommand implements Command, Cloneable {
 	 /** The undo command. */
     public void undo() {
 
+    	ArrayList<Face> selectedList = intFrame.getView().getViewState().getFaceVisualizable().getSelectedList();
+    	selectedList.add(faceMap);
+    
     	for (int i = 0; i < newVertexList.size(); i++) { 
     		controller.remove(newVertexList.get(i)); 
     	}
+    	
 		OpEulerMF opMF = new OpEulerMF(dataStructure);
-		opMF.addFace(face);
+		opMF.addFace(faceMap);
     	meshModel.setBoundaryList(originalBoundaryList);
     	intFrame.updateMapMenuAndBar();
 		controller.getMeshModel().update();
+		
+		// Filling the current region.
+		ListIterator<Draw> itr = controller.getClosedFacesDraw().listIterator();
+        while (itr.hasNext()) {
+        	Draw draw = itr.next();
+        	Face face = (Face) draw.getRepresents();
+			if (selectedList.contains(face)) {
+				draw.setSelected(true);	
+				controller.getSelection().add(face);
+			}
+        }
+        da.repaint();
+
     }
     
 //*****************************************************************************

@@ -27,6 +27,7 @@ package br.ufmg.dees.insane.draw;
 
 import java.awt.BasicStroke;
 import java.awt.Color;
+import java.awt.Dimension;
 import java.awt.Graphics2D;
 import java.awt.Point;
 import java.awt.Polygon;
@@ -49,6 +50,7 @@ import br.ufmg.dees.insane.util.IPoint3d;
 public class BoundaryGPDraw extends Draw {
 	
     private GeneralPath gPath;
+    private Rectangle rectangle;
     private ArrayList<IPoint3d> points;
 	private Float lineWidth = 2.0f;
     private Color color = Color.CYAN;
@@ -65,6 +67,8 @@ public class BoundaryGPDraw extends Draw {
         this.points = points;
         this.setView(view);
         this.setRepresents(represents);
+		int size = 20;
+		this.setSize(new Dimension(size, size));
     }
 
 //  ****************************************************************************
@@ -74,19 +78,33 @@ public class BoundaryGPDraw extends Draw {
      * @see java.awt.Graphics
      * @param g2 the Graphics2D
      */
-    public void draw(Graphics2D g2) {        
-        gPath = new GeneralPath();
-        Point p0 = this.transform(points.get(0));
-		gPath.moveTo(p0.x, p0.y);
-        
-		for (int i = 0; i < points.size(); i++) {
-            Point p = this.transform(points.get(i));
-            gPath.lineTo(p.x, p.y);
-        }
-
-        g2.setStroke(new BasicStroke(lineWidth, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+    public void draw(Graphics2D g2) { 
         g2.setColor(this.color);
-        g2.draw(gPath);
+        
+    	if (this.points.size() > 1) {
+            gPath = new GeneralPath();
+            Point p0 = this.transform(points.get(0));
+    		gPath.moveTo(p0.x, p0.y);
+            
+    		for (int i = 0; i < points.size(); i++) {
+                Point p = this.transform(points.get(i));
+                gPath.lineTo(p.x, p.y);
+            }
+
+            g2.setStroke(new BasicStroke(lineWidth, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+            g2.draw(gPath);
+    	} else {
+    		Point p0 = this.transform(points.get(0));
+    		this.setLocation(p0);
+    		int x = this.getLocation().x;
+    		int y = this.getLocation().y;
+    		int w = this.getSize().width;
+    		int h = this.getSize().height;
+            rectangle = new Rectangle(x - w / 2, y - h / 2, w, h);
+            g2.setStroke(new BasicStroke(1.0f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+            g2.draw(rectangle);
+            g2.fill(rectangle);
+    	}
 
         Stroke currentStroke = g2.getStroke();
         if (isSelected()) {
@@ -101,9 +119,17 @@ public class BoundaryGPDraw extends Draw {
       * @param g2 the Graphics2D
       */
     private void selectedDraw(Graphics2D g2) {
-		g2.setStroke(new BasicStroke(lineWidth, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+
 		g2.setColor(Color.RED);
-		g2.draw(gPath);
+    	
+		if (this.points.size() > 1) {
+			g2.setStroke(new BasicStroke(lineWidth, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+    		g2.draw(gPath);
+    	} else {
+    		g2.setStroke(new BasicStroke(1.0f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+    		g2.draw(rectangle);
+            g2.fill(rectangle);
+    	}
     }
 
 //  ****************************************************************************
@@ -117,23 +143,30 @@ public class BoundaryGPDraw extends Draw {
     
     /** {@inheritDoc} */
 	public boolean contains(Point p) {
+		int x, y, w, h;
 		
-		double xCenter = gPath.getBounds().getCenterX();
-		double yCenter = gPath.getBounds().getCenterY();
-		double w = gPath.getBounds().getWidth();
-		double h = gPath.getBounds().getHeight();
+		if (this.points.size() > 1) {
+			x = (int) gPath.getBounds().getCenterX();
+			y = (int) gPath.getBounds().getCenterY();
+			w = (int) gPath.getBounds().getWidth();
+			h = (int) gPath.getBounds().getHeight();
+			
+			if (w == 0) { w = this.getSize().width; }
+			if (h == 0) { h = this.getSize().height; }
+		} else {
+    		x = this.getLocation().x;
+    		y = this.getLocation().y;
+    		w = this.getSize().width;
+    		h = this.getSize().height;
+		}
 		
-		if (w == 0) { w = 20; }
-		if (h == 0) { h = 20; }
-
 		Polygon poly = new Polygon();
-		poly.addPoint((int) (xCenter - w / 2), (int) (yCenter - h / 2));
-		poly.addPoint((int) (xCenter + w / 2), (int) (yCenter - h / 2));
-		poly.addPoint((int) (xCenter + w / 2), (int) (yCenter + h / 2));
-		poly.addPoint((int) (xCenter - w / 2), (int) (yCenter + h / 2));
+		poly.addPoint(x - w / 2, y - h / 2);
+		poly.addPoint(x + w / 2, y - h / 2);
+		poly.addPoint(x + w / 2, y + h / 2);
+		poly.addPoint(x - w / 2, y + h / 2);
 		
 		return ComputationalGeometry.pointInPolygon(p, poly);
-
      }
 
 //  ****************************************************************************

@@ -55,12 +55,17 @@ public class SelectClearCommand implements Command {
 	
     /** The execute. */
     public void execute() {
+    	
     	intFrame.getView().getController().unSelectAll();
     	intFrame.getView().getDrawingArea().repaint();
     	intFrame.getView().getViewState().getBoundaryVisualizable().setSelectable(true);
     	intFrame.getView().getViewState().getFaceVisualizable().setSelectable(true);
         intFrame.getView().getViewState().getEdgeVisualizable().setSelectable(true);
     	intFrame.getView().getViewState().getVertexVisualizable().setSelectable(true);
+    	
+    	intFrame.getView().getViewState().getFaceVisualizable().getSelectedList().clear();
+    	
+    	InternalInterfaceMesh.getBtnSelectBoundary().setBackground(new Color(238, 238, 238));
 	   	InternalInterfaceMesh.getBtnSelectVertex().setBackground(new Color(238, 238, 238));
 		InternalInterfaceMesh.getBtnSelectEdge().setBackground(new Color(238, 238, 238));
 		InternalInterfaceMesh.getBtnSelectFace().setBackground(new Color(238, 238, 238));

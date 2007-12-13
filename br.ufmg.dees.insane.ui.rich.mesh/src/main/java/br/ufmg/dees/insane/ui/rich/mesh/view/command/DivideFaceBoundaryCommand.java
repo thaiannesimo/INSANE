@@ -359,6 +359,7 @@ public class DivideFaceBoundaryCommand implements Command, Cloneable {
 				newFace.setIndex(face.getId());
 				newFace.setPlanarSubdivision(face.getPlanarSubdivision());
 				newFace.setLoopList(newLoopList);
+				newFace.setValue("FACETYPE", "AREA");
 				opMF.addFace(newFace);
 				facesToUpdate.set(i, newFace);
 			}

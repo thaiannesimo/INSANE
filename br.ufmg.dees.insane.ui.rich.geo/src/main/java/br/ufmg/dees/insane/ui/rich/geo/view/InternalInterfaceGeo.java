@@ -1179,7 +1179,7 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 	  		itemMakeRegion.removeListeners();
 	  		itemMakeRegion.setCommand(cmdRegion);
 	  		itemMakeRegion.addActionListener(this);
-	  		
+	
 	    menuModify.addSeparator(); 	  		
 
         menuModify.add(itemMakeHole);  
@@ -1541,7 +1541,7 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
           	itemCancel.setCommand(cmdCancel);
           	itemCancel.addActionListener(this);  
           	//itemCancel.setAccelerator(KeyStroke.getKeyStroke("Esc"));
-  		
+
   	    return menuEdit;	
   	}
   	

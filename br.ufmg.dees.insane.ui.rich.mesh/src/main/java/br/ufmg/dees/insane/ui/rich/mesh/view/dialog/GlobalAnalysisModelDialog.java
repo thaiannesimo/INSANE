@@ -76,6 +76,8 @@ public class GlobalAnalysisModelDialog extends SimpleDialog {
 		subPane.add(analysisType);
 		mainPane.add(subPane);
 		
+		analysisModel = bundle.getString("dlgAnalysis_msg2"); // Pórtico Plano
+		
 		setPane(mainPane);
 	}
 	

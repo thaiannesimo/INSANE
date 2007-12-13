@@ -94,7 +94,7 @@ public class SetAttributesToMeshCommand implements Command, Cloneable {
 	        	    bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
 		} else {
 	        // Show a dialog to choose the analysis model.
-	        GlobalAnalysisModelDialog dlg = new GlobalAnalysisModelDialog(frame);
+			GlobalAnalysisModelDialog dlg = new GlobalAnalysisModelDialog(frame);
 	        int retVal = dlg.showDialog();
 	        
 	        if (retVal == 0) {

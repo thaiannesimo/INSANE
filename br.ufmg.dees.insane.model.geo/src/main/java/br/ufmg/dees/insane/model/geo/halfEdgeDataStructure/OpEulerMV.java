@@ -90,7 +90,9 @@ public class OpEulerMV {
 //  ****************************************************************************
     
     /** 
-     * Verifies if the model already contains the vertex.
+     * Verifies if the model already contains a vertex.
+     * @param newVertex The vertex to be searched.
+     * @return The existent vertex or the new.
      */
     private boolean contains(Vertex newVertex) {
     	Vertex vertexMdl;
@@ -106,10 +108,10 @@ public class OpEulerMV {
             	vertexToReturn = vertexMdl;
             	return true;
             }
-            double zero = 0.0000001;
-            if (Math.abs(p3de.getX()- p3dn.getX())  <= zero
-             && Math.abs(p3de.getY() - p3dn.getY()) <= zero 
-             && Math.abs(p3de.getZ() - p3dn.getZ()) <= zero) {
+            double tol = dataStructure.getTolerance();
+            if (Math.abs(p3de.getX() - p3dn.getX()) <= tol
+             && Math.abs(p3de.getY() - p3dn.getY()) <= tol 
+             && Math.abs(p3de.getZ() - p3dn.getZ()) <= tol) {
             	vertexToReturn = vertexMdl;
             	return true;
             }  

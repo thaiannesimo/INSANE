@@ -60,9 +60,11 @@ public class SetSelectCommand implements Command {
     	((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdSelect_msg13") +
     			                    "   " + bundle.getString("cmdSelect_msg0"));
 
+    	intFrame.getView().getViewState().getBoundaryVisualizable().setSelectable(false);
     	intFrame.getView().getViewState().getFaceVisualizable().setSelectable(true);
         intFrame.getView().getViewState().getEdgeVisualizable().setSelectable(true);
     	intFrame.getView().getViewState().getVertexVisualizable().setSelectable(true);
+    	InternalInterfaceMesh.getBtnSelectBoundary().setBackground(new Color(238,238,238));
 	   	InternalInterfaceMesh.getBtnSelectVertex().setBackground(new Color(238,238,238));
 		InternalInterfaceMesh.getBtnSelectEdge().setBackground(new Color(238,238,238));
 		InternalInterfaceMesh.getBtnSelectFace().setBackground(new Color(238,238,238));

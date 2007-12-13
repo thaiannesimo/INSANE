@@ -26,6 +26,8 @@
 package br.ufmg.dees.insane.ui.rich.mesh.view.command;
 
 import java.util.ArrayList;
+import java.util.LinkedList;
+import java.util.ListIterator;
 import java.util.ResourceBundle;
 
 import javax.swing.JOptionPane;
@@ -33,11 +35,18 @@ import javax.swing.JOptionPane;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.draw.Draw;
+import br.ufmg.dees.insane.model.geo.computationalGeometry.ComputationalGeometry;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
 import br.ufmg.dees.insane.model.prep.mesh.mapping.Boundary;
+import br.ufmg.dees.insane.ui.rich.mesh.controller.ElementsComposer;
 import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
+import br.ufmg.dees.insane.ui.rich.mesh.controller.NodesComposer;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
+import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 
 /**
  * This class is used to create a new boundary for a region.
@@ -51,11 +60,15 @@ public class MakeBoundaryCommand implements Command, Cloneable {
     private InsaneInterface frame;
     private MeshPrepController controller;
     private ArrayList<Object> selected;
-    private ArrayList<Vertex> vertexList;
+    private ArrayList<Vertex> vertexSelected;
+    private LinkedList<Vertex> vertexRegion;
     private Boundary newBoundary;
     private MeshPrepModel meshModel;
     private DrawingArea da;
     private ResourceBundle bundle;
+    private Face region;
+    private HalfEdgeDataStructure dataStructure;
+    private PrepViewState view;
     
 //*****************************************************************************
 	
@@ -75,46 +88,112 @@ public class MakeBoundaryCommand implements Command, Cloneable {
     	this.frame = (InsaneInterface) intFrame.getOwner();
     	this.controller = (MeshPrepController) this.intFrame.getView().getController();
     	this.da = this.intFrame.getView().getDrawingArea();
+    	this.meshModel = controller.getMeshModel();
+    	this.dataStructure = meshModel.getDataStructure();
     	this.selected  = new ArrayList<Object>();
-    	this.vertexList = new ArrayList<Vertex>();
-    	this.meshModel = intFrame.getController().getMeshModel();
-    	
+    	this.vertexSelected = new ArrayList<Vertex>();
+    	this.vertexRegion   = new LinkedList<Vertex>();
+    	this.view = (PrepViewState) this.intFrame.getView().getViewState();
+
     	int nBondary = meshModel.getBoundaryList().size();
     	
     	if (nBondary < 4) {
         	
     		this.selected = controller.getSelection();
-        	
+    		        	
+    		// Making a list of vertex.
     		if (!selected.isEmpty()) {  
     			for (int i = 0; i < selected.size(); i++) {
     				Object obj = selected.get(i);
     				if (obj instanceof Vertex) {
     					Vertex v = (Vertex) obj;
-    					vertexList.add(v);
+    					vertexSelected.add(v);
     				}
     			}
     		}
+    		ArrayList<Face> selectedList = this.view.getFaceVisualizable().getSelectedList();
+    		
+    		// Getting the region.
+    		if (!selected.isEmpty()) {  
+    			for (int i = 0; i < selected.size(); i++) {
+        			Object obj = selected.get(i);
+        			if (obj instanceof Face) {
+        				Face face = (Face) obj;
+        				String faceType = (String) face.getValue("FACETYPE");
+        				if (faceType.equalsIgnoreCase("AREA")) {
+        					region = face;
+        	    			if (!selectedList.contains(region)) {
+        	        			this.view.getFaceVisualizable().getSelectedList().add(region);
+        	    			}
+        					i = selected.size();
+        				}
+        			}
+    			}
+    		}
 
-    		if (!vertexList.isEmpty()) {
+    		// Making the boundary
+    		if (!vertexSelected.isEmpty() && region != null) {
     			
     			newBoundary = new Boundary();
     			
+				vertexRegion = dataStructure.getVerticesFace(region);
+				vertexRegion.add(vertexRegion.get(0));
+				
+				Vertex vC = ComputationalGeometry.barycentre(vertexRegion);
+				Vertex vS = vertexSelected.get(0);
+				Vertex vE = vertexSelected.get(vertexSelected.size() - 1);
+				
+				double deter = ComputationalGeometry.crossProduct(vC, vS, vE);
+				int bStart, bEnd;
+				if (deter >= 0) {
+	    			bStart = vertexRegion.indexOf(vS);
+	    			bEnd   = vertexRegion.indexOf(vE);
+				} else {
+	    			bStart = vertexRegion.indexOf(vE);
+	    			bEnd   = vertexRegion.indexOf(vS);
+				}
+
+    			//System.out.println("bStart= " + bStart + " [ v" + vertexRegion.get(bStart).getId() + " ]" 
+    			//		+ "   bEnd= " + bEnd + " [ v" + vertexRegion.get(bEnd).getId() + " ]");
+    			
+    			if ((bStart != bEnd) && (bEnd == 0)) {
+    				bEnd = vertexRegion.size() - 1;
+    				//System.out.println("bEnd mudou de 0 para " + bEnd + " [ v" + vertexRegion.get(bEnd).getId() + " ]");
+    			}
+    			//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+    			
     			String msg = "";
-    			for (int i = 0; i < vertexList.size(); i++) {
-    				Vertex v = vertexList.get(i);
+    			for (int i = bStart; i <= bEnd; i++) {
+    				Vertex v = vertexRegion.get(i);
     				newBoundary.getVertexBoundary().add(v);
     				msg += v.getId() + " | ";
     			}
     			
     			meshModel.addBoundary(newBoundary);
     			intFrame.updateMapMenuAndBar();
-    			
-    			frame.getStatusBar().addText(bundle.getString("cmdMakeBoundary_msg1") + msg);
-    			frame.addToUndo((Command) this.clone());
-    			controller.unSelectAll();
+
+    			// Clearing the selections and update the model
+        		controller.unSelectAll();
     			controller.getMeshModel().update();
+    			
+    			
+    			// Filling the current region.
+    			ListIterator<Draw> itr = controller.getClosedFacesDraw().listIterator();
+    	        while (itr.hasNext()) {
+    	        	Draw draw = itr.next();
+    	        	Face face = (Face) draw.getRepresents();
+        			if (selectedList.contains(face)) {
+        				draw.setSelected(true);	
+        				controller.getSelection().add(face);
+        			}
+    	        }
+    	        da.repaint();
+
+    	        // Finishing the command.
+    			frame.getStatusBar().addText("\n" + bundle.getString("cmdMakeBoundary_msg1") + msg);
+    			frame.addToUndo((Command) this.clone());
     		} else {
-    			String msg = bundle.getString("cmdSelect_msg18");
+    			String msg = bundle.getString("cmdSelect_msg28");
     			JOptionPane.showMessageDialog(null, msg,
     					bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
     			controller.unSelectAll();
@@ -124,12 +203,10 @@ public class MakeBoundaryCommand implements Command, Cloneable {
 			String msg = bundle.getString("cmdMakeBoundary_msg3");
 			JOptionPane.showMessageDialog(null, msg,
 					bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
-			
+		
 			SelectClearCommand cmd = new SelectClearCommand(intFrame);
 			cmd.execute();
     	}
-    	
-
     }
 
 //  ****************************************************************************	
@@ -174,8 +251,9 @@ public class MakeBoundaryCommand implements Command, Cloneable {
         } catch (CloneNotSupportedException e) {
             throw new Error("Clonning ERROR - This should never happen!");
         }
-    }      
-    
+    }  
+ 	
 //  ****************************************************************************
 }
+
 

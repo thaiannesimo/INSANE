@@ -120,7 +120,7 @@ public abstract class SimpleDialog extends JComponent implements ActionListener 
         dlg.getContentPane().setLayout(new BorderLayout());
         dlg.getContentPane().add(mainPane, BorderLayout.CENTER);
         dlg.getContentPane().add(confirmationPane, BorderLayout.SOUTH);
-        dlg.getRootPane().setDefaultButton(btnOk);
+        dlg.getRootPane().setDefaultButton(btnCancel);
 		
         // Buttons
         Dimension dimButtons = new Dimension(85, 25);
