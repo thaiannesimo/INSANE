@@ -318,6 +318,21 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 	} //end of this method
 
 	/**
+	 * The method checks if an ArrayList of Strings contains a key passed as paramenter.
+	 * @param key The key.
+	 * @param keysList The ArrayList.
+	 * @return true or false.
+	 */
+	private boolean containsKey(String key, ArrayList<String> keysList) {
+		for (int i = 0; i < keysList.size(); i++) {
+			if (key.equals(keysList.get(i))) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
 	 * The method fill patch all loading data from fem model.
 	 * @param fem The fem model used to get loading information. 
 	 * @param patches The patch to be set.
@@ -355,12 +370,14 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 							values.add(value);
 						}
 					}
-					elmPointLodasKey.add((Element.POINT_DUAL_VARIABLE + "-" + loadCaseLabel));
+					if (!containsKey(Element.POINT_DUAL_VARIABLE + "-" + loadCaseLabel, elmPointLodasKey)) {
+						elmPointLodasKey.add((Element.POINT_DUAL_VARIABLE + "-" + loadCaseLabel));
+					}
 					patch.setValue((Element.POINT_DUAL_VARIABLE + "-" + loadCaseLabel), values);
 				}
-			}
 
-			patch.setValue((Element.POINT_DUAL_VARIABLE + "-Keys"), elmPointLodasKey);
+				patch.setValue((Element.POINT_DUAL_VARIABLE + "-Keys"), elmPointLodasKey);
+			}
 
 			//Fill the elements line dual variable
 			for (int j = 0; j < loading.getElmLineLoads().keySet().size(); j++) {
@@ -370,12 +387,13 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 				if (element.getElementValues().containsKey(Element.LINE_DUAL_VARIABLE)) {
 					ParserElementLineValue parserElementLineValue = new ParserElementLineValue(element, loading.getElmLineLoad(element));
 					ArrayList<IValue> values = parserElementLineValue.computeValues();
-					elmLineLodasKey.add((Element.LINE_DUAL_VARIABLE + "-" + loadCaseLabel));
+					if (!containsKey(Element.LINE_DUAL_VARIABLE + "-" + loadCaseLabel, elmLineLodasKey)) {
+						elmLineLodasKey.add((Element.LINE_DUAL_VARIABLE + "-" + loadCaseLabel));
+					}
 					patch.setValue((Element.LINE_DUAL_VARIABLE + "-" + loadCaseLabel), values);
 				}
+				patch.setValue((Element.LINE_DUAL_VARIABLE + "-Keys"), elmLineLodasKey);
 			}
-
-			patch.setValue((Element.LINE_DUAL_VARIABLE + "-Keys"), elmLineLodasKey);
 
 			//Fill the elements area dual variable
 			for (int j = 0; j < loading.getElmAreaLoads().keySet().size(); j++) {
@@ -385,13 +403,14 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 				if (element.getElementValues().containsKey(Element.AREA_DUAL_VARIABLE)) {
 					ParserElementAreaValue parserElementAreaValue = new ParserElementAreaValue(element, loading.getElmAreaLoad(element));
 					ArrayList<IValue> values = parserElementAreaValue.computeValues();
-					elmAreaLodasKey.add((Element.AREA_DUAL_VARIABLE + "-" + loadCaseLabel));
+					if (!containsKey(Element.AREA_DUAL_VARIABLE + "-" + loadCaseLabel, elmAreaLodasKey)) {
+						elmAreaLodasKey.add((Element.AREA_DUAL_VARIABLE + "-" + loadCaseLabel));
+					}
 					patch.setValue((Element.AREA_DUAL_VARIABLE + "-" + loadCaseLabel), values);
 				}
+				patch.setValue((Element.AREA_DUAL_VARIABLE + "-Keys"), elmAreaLodasKey);
 			}
 
-			patch.setValue((Element.AREA_DUAL_VARIABLE + "-Keys"), elmAreaLodasKey);
-			
 			//Fill the elements volume dual variable
 			for (int j = 0; j < loading.getElmVolumeLoads().keySet().size(); j++) {
 				Element element = ((Element) loading.getElmVolumeLoads().keySet().toArray()[j]);
@@ -400,11 +419,13 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 				if (element.getElementValues().containsKey(Element.VOLUME_DUAL_VARIABLE)) {
 					ParserElementVolumeValue parserElementVolumeValue = new ParserElementVolumeValue(element, loading.getElmVolumeLoad(element));
 					ArrayList<IValue> values = parserElementVolumeValue.computeValues();
-					elmVolumeLodasKey.add((Element.VOLUME_DUAL_VARIABLE + "-" + loadCaseLabel));
+					if (!containsKey(Element.VOLUME_DUAL_VARIABLE + "-" + loadCaseLabel, elmVolumeLodasKey)) {
+						elmVolumeLodasKey.add((Element.VOLUME_DUAL_VARIABLE + "-" + loadCaseLabel));
+					}
 					patch.setValue((Element.VOLUME_DUAL_VARIABLE + "-" + loadCaseLabel), values);
 				}
+				patch.setValue((Element.VOLUME_DUAL_VARIABLE + "-Keys"), elmVolumeLodasKey);
 			}
-			patch.setValue((Element.VOLUME_DUAL_VARIABLE + "-Keys"), elmVolumeLodasKey);
 
 		}
 
