@@ -210,7 +210,7 @@ public class IPoint3d implements Serializable, Cloneable {
 			return false;
 		}
 		IPoint3d p = (IPoint3d) obj;
-		return (this.x == p.x && this.y == p.y && this.z == p.z);
+		return (this.getX() == p.getX() && this.getY() == p.getY() && this.getZ() == p.getZ());
 	}
 
 	/** {@inheritDoc} */

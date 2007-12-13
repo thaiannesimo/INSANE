@@ -304,6 +304,24 @@ public class Node extends IPoint3d implements java.io.Serializable {
 		return this.getPoint().getZ();
 	}
 
+	/** {@inheritDoc} */
+	@Override
+	public void setX(double x) {
+		this.getPoint().setX(x);
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public void setY(double y) {
+		this.getPoint().setY(y);
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public void setZ(double z) {
+		this.getPoint().setZ(z);
+	}
+	
 	/**
 	 * The method return the nodeValues.
 	 * @return  Returns The nodeValues.
