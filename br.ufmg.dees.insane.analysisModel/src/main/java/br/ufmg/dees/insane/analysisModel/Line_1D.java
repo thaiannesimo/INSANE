@@ -29,7 +29,6 @@ import java.util.ArrayList;
 
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
-import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /**
@@ -119,20 +118,6 @@ public class Line_1D extends Line {
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix modifyNonLinearInternalVariablesOperator(IMatrix e, IMatrix p) {
-		// Geometrically non-linear analysis not possible
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix modifyNonLinearDualInternalVariablesMatrix(IMatrix e, GeometricProperties gps) {
-		// Geometrically non-linear analysis not possible
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IVector modifyNonLinearDualInternalVariablesVector(IVector e, GeometricProperties gps) {
 		// Geometrically non-linear analysis not possible
 		return null;
 	}

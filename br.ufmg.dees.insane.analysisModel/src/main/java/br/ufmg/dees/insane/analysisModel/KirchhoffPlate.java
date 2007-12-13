@@ -363,20 +363,6 @@ public abstract class KirchhoffPlate implements AnalysisModel {
 	
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix modifyNonLinearDualInternalVariablesMatrix(IMatrix e, GeometricProperties gps) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IVector modifyNonLinearDualInternalVariablesVector(IVector e, GeometricProperties gps) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-	
-	/** {@inheritDoc} */
-	@Override
 	public  IVector getEigenValues(IVector e) {
 		return null;	
 	}

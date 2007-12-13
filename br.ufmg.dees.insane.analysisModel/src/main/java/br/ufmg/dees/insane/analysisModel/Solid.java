@@ -696,18 +696,6 @@ public class Solid implements AnalysisModel, Serializable {
 	
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix modifyNonLinearDualInternalVariablesMatrix(IMatrix e, GeometricProperties gps) {
-		return e;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IVector modifyNonLinearDualInternalVariablesVector(IVector e, GeometricProperties gps) {
-		return e;
-	}
-	
-	/** {@inheritDoc} */
-	@Override
 	public  IVector getEigenValues(IVector e) {
 		// TODO
 		return null;

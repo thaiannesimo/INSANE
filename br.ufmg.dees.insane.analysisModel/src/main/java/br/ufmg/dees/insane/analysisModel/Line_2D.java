@@ -30,7 +30,6 @@ import java.util.ArrayList;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.IVector;
-import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /**
@@ -157,20 +156,6 @@ public class Line_2D extends Line {
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix modifyNonLinearInternalVariablesOperator(IMatrix e, IMatrix p) {
-		return e;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix modifyNonLinearDualInternalVariablesMatrix(IMatrix e, GeometricProperties gps) {
-		e.scale(gps.getArea());
-		return e;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IVector modifyNonLinearDualInternalVariablesVector(IVector e, GeometricProperties gps) {
-		e.scale(gps.getArea());
 		return e;
 	}
 	

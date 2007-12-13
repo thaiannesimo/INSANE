@@ -103,22 +103,6 @@ public interface AnalysisModel {
     public abstract IMatrix modifyDualInternalVariablesOperator(IMatrix e, GeometricProperties gps);
 
     /** 
-     * Modifies matrix of the Non Linear Dual Internal Variable for the analysis model type.
-     * @param e The non linear dual internal variabel matrix
-     * @param gps The GeometricProperties of Degeneration.
-     * @return The Non Linear Dual Internal Variable matrix modified.
-     */
-    public abstract IMatrix modifyNonLinearDualInternalVariablesMatrix(IMatrix e, GeometricProperties gps);
-    
-    /** 
-     * Modifies vector of the Non Linear Dual Internal Variable for the analysis model type.
-     * @param e The non linear dual internal variabel vector
-     * @param gps The GeometricProperties of Degeneration.
-     * @return The Non Linear Dual Internal Variable vector modified.
-     */
-    public abstract IVector modifyNonLinearDualInternalVariablesVector(IVector e, GeometricProperties gps);
-    
-    /** 
      * Modifies vector of the Dual Internal Variable Vector for the analysis model type.
      * @param s The Dual Internal Variable Vector.
      * @param gps The GeometricProperties of Degeneration.

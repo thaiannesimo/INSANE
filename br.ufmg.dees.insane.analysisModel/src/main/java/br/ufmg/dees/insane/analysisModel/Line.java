@@ -111,7 +111,7 @@ public abstract class Line implements Serializable, AnalysisModel {
 	@Override
 	public String[] getDualInternalVariablesLabels() {
 		//SIGMAxx
-		String[] dLabels = {"\u03c3XX"};
+		String[] dLabels = {"\u03c3xx"};
 		return dLabels;
 	}
 

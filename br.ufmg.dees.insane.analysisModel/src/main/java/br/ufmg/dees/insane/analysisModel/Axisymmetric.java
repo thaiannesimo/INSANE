@@ -544,18 +544,6 @@ public class Axisymmetric extends Plane implements Serializable {
 		
 		return mat;
 	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix modifyNonLinearDualInternalVariablesMatrix(IMatrix e, GeometricProperties gps) {
-		return e;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IVector modifyNonLinearDualInternalVariablesVector(IVector e, GeometricProperties gps) {
-		return e;
-	}
 	
 	/** {@inheritDoc} */
 	@Override

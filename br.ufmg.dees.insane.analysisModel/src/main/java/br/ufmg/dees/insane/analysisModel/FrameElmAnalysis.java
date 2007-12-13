@@ -406,18 +406,5 @@ public abstract class FrameElmAnalysis implements AnalysisModel, Serializable {
 	public  IMatrix getEigenVectors(IVector e) {
 		return null;
 	}
-	
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix modifyNonLinearDualInternalVariablesMatrix(IMatrix e, GeometricProperties gps) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IVector modifyNonLinearDualInternalVariablesVector(IVector e, GeometricProperties gps) {
-		return null;
-	}
-	
+		
 }

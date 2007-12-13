@@ -217,9 +217,9 @@ public class IPoint3d implements Serializable, Cloneable {
 	@Override
 	public int hashCode() {
 		int hash = 7;
-		hash = 31 * hash + (int) this.x;
-		hash = 31 * hash + (int) this.y;
-		hash = 31 * hash + (int) this.z;
+		hash = 31 * hash + (int) this.getX();
+		hash = 31 * hash + (int) this.getY();
+		hash = 31 * hash + (int) this.getZ();
 		return hash;
 	}
 	

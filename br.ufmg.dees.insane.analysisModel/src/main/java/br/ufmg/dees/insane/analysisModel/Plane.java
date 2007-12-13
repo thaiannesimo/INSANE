@@ -221,16 +221,4 @@ public abstract class Plane implements AnalysisModel {
 		return e;
 	}
 	
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix modifyNonLinearDualInternalVariablesMatrix(IMatrix e, GeometricProperties gps) {
-		return e;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IVector modifyNonLinearDualInternalVariablesVector(IVector e, GeometricProperties gps) {
-		return e;
-	}
-	
 }

@@ -125,7 +125,6 @@ public class GeometricallyNonLinearTL extends Parametric {
 			IMatrix matrixB = analysisModel.getNonLinearInternalVariablesOperator(derivedShapeFunction, secondDerivedShapeFunction, shapeFunction, cartesianNodalCoordsMatrix);
 			matrixB = degeneration.nonLinearInternalVariableOperatorModifier(matrixB);
 			IMatrix matrixC = analysisModel.getNonLinearDualInternalVariablesMatrix(((ParametricElement) e).getDegenerationPiolaDualInternalVariables(degeneration));
-			analysisModel.modifyNonLinearDualInternalVariablesMatrix(matrixC, degeneration.getGeometricProperties());
 			IMatrix k1 = new IMatrix(ndf, matrixC.getNumCol());
 			k1.mulTransposeLeft(matrixB, matrixC);
 			stiffnessMatrix.mul(k1, matrixB);
@@ -169,7 +168,6 @@ public class GeometricallyNonLinearTL extends Parametric {
 			matrixB.add(matrixB1);
 			matrixB.transpose();
 			f.mul(matrixB, ((ParametricElement) e).getDegenerationPiolaDualInternalVariables(degeneration));
-			analysisModel.modifyNonLinearDualInternalVariablesVector(f, degeneration.getGeometricProperties());
 			double jac = analysisModel.getJacobianTransformation(derivedShapeFunction, cartesianNodalCoordsMatrix);
 			double weight = degeneration.getRepresentation().getWeight();
 			double integrationCoef = (weight * jac * intFactor * (e.getElmCoefficient()));
