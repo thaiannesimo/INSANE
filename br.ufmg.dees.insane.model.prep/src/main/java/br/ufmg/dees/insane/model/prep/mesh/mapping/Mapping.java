@@ -34,12 +34,10 @@ import br.ufmg.dees.insane.util.IPoint3d;
  * A class to represents a mapping.
  * @author Brugiolo, Marcos & Ferreira, Reginaldo & Pitangueira, Roque
  * @since January, 2005
- * @version 06/12/2007
+ * @version 13/12/2007
  */
 public class Mapping implements Cloneable {
 	
-	//private int lastNode;
-	//private int lastElement;
 	private ArrayList<IPoint3d>    mapPoints  = new ArrayList<IPoint3d>();
 	private ArrayList<MapElement>  elements    = new ArrayList<MapElement>();
 	private int mapPlane = 1; // 1 = XY  |  2 = XZ  |  3 = YZ  |  4 = Slopped
@@ -81,37 +79,7 @@ public class Mapping implements Cloneable {
 	public void setElements(ArrayList<MapElement> elements) {
 		this.elements = elements;
 	}
-	
-//  ****************************************************************************	
 
-//	/**
-//	 * @return the lastNode
-//	 */
-//	public int getLastNode() {
-//		return lastNode;
-//	}
-//
-//	/**
-//	 * @param lastNode the lastNode to set
-//	 */
-//	public void setLastNode(int lastNode) {
-//		this.lastNode = lastNode;
-//	}
-//
-//	/**
-//	 * @return the lastElement
-//	 */
-//	public int getLastElement() {
-//		return lastElement;
-//	}
-//
-//	/**
-//	 * @param lastElement the lastElement to set
-//	 */
-//	public void setLastElement(int lastElement) {
-//		this.lastElement = lastElement;
-//	}
-	
 	/**
 	 * @return the mapPlane
 	 */
@@ -156,8 +124,9 @@ public class Mapping implements Cloneable {
 	 * @param a The first map coordinate;
 	 * @param b The second map coordinate;
 	 * @param c The first point of the region;
+	 * @return The new 3d point.
 	 */
-	public void makeNewMapPoint(double a, double b, IPoint3d c) {
+	public IPoint3d makeNewMapPoint(double a, double b, IPoint3d c) {
 		IPoint3d p3d = new IPoint3d();
 		
 		if (this.getMapPlane() == 1) {
@@ -167,7 +136,7 @@ public class Mapping implements Cloneable {
 		} else if (this.getMapPlane() == 3) {
 			p3d = new IPoint3d(c.getX(), a, b);
 		}
-		this.getMapPoints().add(p3d);
+		return p3d;
 	}
 	
 

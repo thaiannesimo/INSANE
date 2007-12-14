@@ -49,14 +49,15 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
 import br.ufmg.dees.insane.model.prep.mesh.mapping.Bilinear;
 import br.ufmg.dees.insane.model.prep.mesh.mapping.BilinearToLagranQ;
+import br.ufmg.dees.insane.model.prep.mesh.mapping.BilinearToLagranT;
 import br.ufmg.dees.insane.model.prep.mesh.mapping.BilinearToSerenQ;
+import br.ufmg.dees.insane.model.prep.mesh.mapping.BilinearToSerenT;
 import br.ufmg.dees.insane.model.prep.mesh.mapping.Boundary;
 import br.ufmg.dees.insane.model.prep.mesh.mapping.MapElement;
 import br.ufmg.dees.insane.model.prep.mesh.mapping.RegionBilinear;
 import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.MappingDialog;
-import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.auxiliar.FaceTools;
 import br.ufmg.dees.insane.util.IPoint3d;
 
@@ -80,6 +81,8 @@ public class MakeBilinearRegionCommand implements Command, Cloneable {
     private HalfEdgeDataStructure dataStructure;
     private ArrayList<Boundary> originalBoundaryList;
     private ArrayList<Vertex> newVertexList;
+    private ArrayList<Face> newFaceList;
+    private MappingDialog mapDialog;
 
 //  *****************************************************************************
     
@@ -102,9 +105,9 @@ public class MakeBilinearRegionCommand implements Command, Cloneable {
     	this.dataStructure = meshModel.getDataStructure();
     	this.originalBoundaryList = new ArrayList<Boundary>(4);
     	this.newVertexList = new ArrayList<Vertex>();
-    	
-    	//......................................................................
-    	
+    	this.newFaceList = new ArrayList<Face>();
+    	this.faceMap = null;
+	
     	// Verifying if a closed region was selected. 
 		if (!controller.getSelection().isEmpty()) {  
 			for (int i = 0; i < controller.getSelection().size(); i++) {
@@ -120,6 +123,9 @@ public class MakeBilinearRegionCommand implements Command, Cloneable {
 			}
 		}
 
+		//......................................................................
+		
+		
     	if (faceMap != null) {
     		vertexFace   = meshModel.getDataStructure().getVerticesFace(faceMap);
 
@@ -156,7 +162,6 @@ public class MakeBilinearRegionCommand implements Command, Cloneable {
     			}
     		}
     
-    		//..................................................................
     		
     		// Verifying each boundary's division.
     		if (mappingKey1) {
@@ -183,65 +188,15 @@ public class MakeBilinearRegionCommand implements Command, Cloneable {
         		}
     		}
 
-
-    		//..................................................................
-	        
-    		// Show a dialog to choose the analysis model.
-    		MappingDialog dlg = new MappingDialog(frame);
-	        int retVal = dlg.showDialog();
-
-    		if (mappingKey1 && mappingKey2 && retVal == SimpleDialog.OK_OPTION) {
-    			
-    			// Making the region with the model's boundary list.
-    			RegionBilinear region = new RegionBilinear();
-        		region.setFaceMap(faceMap);
-        		region.setBilinearBoundary(meshModel.getBoundaryList());
-        		region.setFirstPoint(meshModel.getBoundaryList().get(0).getPoints().get(0));
-        		region.setCenterPoint(ComputationalGeometry.barycentre(vertexFace).getCoords());
-        		
-        		// Making the mapping.
-        		Bilinear mapBilinear = null;
-        		int nppe = dlg.getPointsByElement();
-        		
-        		if ((nppe == 4) || (nppe == 8)) {
-            		mapBilinear = new BilinearToSerenQ(nppe, region);
-        		} else if (nppe == 9) {
-            		mapBilinear = new BilinearToLagranQ(nppe, region);
-        		}
-
-        		// Making new vertex from the map points.
-        		OpEulerMV opMV = new OpEulerMV(this.dataStructure);
-        		for (int i = 0; i < mapBilinear.getMapPoints().size(); i++) {
-        			IPoint3d p3d = mapBilinear.getMapPoints().get(i);
-        			Vertex v = opMV.makeVertex(p3d);
-        			if (opMV.isNewVertex()) {
-        				newVertexList.add(v);
-        			}
-        		}
-        		
-        		// Making a face for each map element.
-        		for (int i = 0; i < mapBilinear.getElements().size(); i++) {
-        			MapElement mapEl = mapBilinear.getElements().get(i);
-        			this.makeNewFace(mapEl);
-        		}
-        		
-
-        		// Clearing the model's boundary list.
-        		meshModel.getBoundaryList().clear();
-        		intFrame.updateMapMenuAndBar();
-        		
-
-        		// Finishing the command
-        		dataStructure.removeFaceList(faceMap);
-        		controller.getMeshModel().update();
-        		controller.renumElements();
-        		
-        		String msg = bundle.getString("cmdMakeRegion_msg3");
-        		frame.getStatusBar().addText(msg);
-    			frame.addToUndo((Command) this.clone());
-    			
-    			SelectClearCommand cmd = new SelectClearCommand(intFrame);
-    			cmd.execute();
+    		
+    		// Opening a dialog to choose the element for mapping.
+    		if (mappingKey1 && mappingKey2) {
+    			mapDialog = new MappingDialog(frame);
+    	        int retVal = mapDialog.showDialog();
+    	        
+    	        if (retVal == SimpleDialog.OK_OPTION) {
+    	        	this.makeMapping();
+    	        }
     		}
     	} else {
     		// {"cmdMakeHole_msg6", "The selected object is not a face."},
@@ -253,6 +208,71 @@ public class MakeBilinearRegionCommand implements Command, Cloneable {
 			cmd.execute();
     	}
     }
+    	
+//  ****************************************************************************
+    
+	/**
+	 * Makes the mapping.
+	 */
+    private void makeMapping() {
+		
+    	// Making the region and applying mapping
+		RegionBilinear region = new RegionBilinear();
+		region.setFaceMap(faceMap);
+		region.setBilinearBoundary(meshModel.getBoundaryList());
+		region.setFirstPoint(meshModel.getBoundaryList().get(0).getPoints().get(0));
+		region.setCenterPoint(ComputationalGeometry.barycentre(vertexFace).getCoords());
+		
+		Bilinear mapBilinear = null;
+		int nppe = mapDialog.getPointsByElement();
+		
+		if ((nppe == 4) || (nppe == 8)) {
+    		mapBilinear = new BilinearToSerenQ(nppe, region);
+		} else if (nppe == 9) {
+    		mapBilinear = new BilinearToLagranQ(nppe, region);
+		} else if ((nppe == 3) || (nppe == 6)) {
+			mapBilinear = new BilinearToSerenT(nppe, region, false);
+		}  else if (nppe == 10) {
+			mapBilinear = new BilinearToLagranT(nppe, region, false);
+		}
+
+		
+		// Making new vertex from the map points.
+		OpEulerMV opMV = new OpEulerMV(this.dataStructure);
+		for (int i = 0; i < mapBilinear.getMapPoints().size(); i++) {
+			IPoint3d p3d = mapBilinear.getMapPoints().get(i);
+			Vertex v = opMV.makeVertex(p3d);
+			if (opMV.isNewVertex()) {
+				newVertexList.add(v);
+			}
+		}
+		
+		
+		// Making a face for each map element.
+		for (int i = 0; i < mapBilinear.getElements().size(); i++) {
+			MapElement mapEl = mapBilinear.getElements().get(i);
+			this.makeNewFace(mapEl);
+		}
+		
+
+		// Clearing the model's boundary list.
+		meshModel.getBoundaryList().clear();
+		intFrame.updateMapMenuAndBar();
+		
+
+		// Finishing the command
+		dataStructure.removeFaceList(faceMap);
+		controller.getMeshModel().update();
+		controller.renumElements();
+		
+		String msg = bundle.getString("cmdMakeRegion_msg3");
+		frame.getStatusBar().addText(msg);
+		frame.addToUndo((Command) this.clone());
+		
+		SelectClearCommand cmd = new SelectClearCommand(intFrame);
+		cmd.execute();
+    }
+    	
 
 //  ****************************************************************************
     
@@ -282,27 +302,54 @@ public class MakeBilinearRegionCommand implements Command, Cloneable {
 		OpEulerME opME = new OpEulerME(this.dataStructure);
 		OpEulerMF opMF = new OpEulerMF(this.dataStructure);
 
-		ArrayList<Edge> edgesList   =  new ArrayList<Edge>();
+		ArrayList<Vertex> vertexFace = new ArrayList<Vertex>();
+		ArrayList<Edge> edgesList = new ArrayList<Edge>();
 		
+		
+		// Making the boundary points and the edges.
 		ArrayList<IPoint3d> pBoundary = mapEl.getCcwBoundaryPoints();
 		for (int i = 0; i < pBoundary.size(); i++) { 
-			
 			if (i != pBoundary.size() - 1) {
 				ini = i; end = i + 1;
 			} else {
 				ini = i; end = 0;
 			}
 			Vertex v1 = this.dataStructure.getVertex(pBoundary.get(ini));
+			if (!vertexFace.contains(v1)) {
+				vertexFace.add(v1);
+			}
 			Vertex v2 = this.dataStructure.getVertex(pBoundary.get(end));
-			
+			if (!vertexFace.contains(v2)) {
+				vertexFace.add(v2);
+			}
 			edgesList.add(opME.makeEdge(v1, v2));
 		}
 
+
+		// Making the list of internal points.
+		ArrayList<IPoint3d> pInternal = mapEl.getInternalPoints();
+		for (int i = 0; i < pInternal.size(); i++) { 
+			Vertex vIn = this.dataStructure.getVertex(pInternal.get(i));
+			if (!vertexFace.contains(vIn)) {
+				vertexFace.add(vIn);
+			}
+		}
+		
+		// Making the incidence list.
+		ArrayList<String> incidence = new ArrayList<String>();
+		for (int i = 0; i < vertexFace.size(); i++) { 
+			incidence.add(vertexFace.get(i).getId());
+		}
+		
+		
+		// Making the face.
 		LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
 		heList = FaceTools.getHalfEdgesToFace(edgesList);
-		
 		Face newFace = opMF.makeFace(heList);
 		newFace.setValue("FACETYPE", "AREA");
+		newFace.setValue("INCIDENCE", incidence);
+
+		newFaceList.add(newFace);
 	}
 	
 
@@ -313,7 +360,11 @@ public class MakeBilinearRegionCommand implements Command, Cloneable {
 
     	ArrayList<Face> selectedList = intFrame.getView().getViewState().getFaceVisualizable().getSelectedList();
     	selectedList.add(faceMap);
-    
+
+    	for (int j = 0; j < newFaceList.size(); j++) { 
+    		controller.remove(newFaceList.get(j)); 
+    	}
+    	
     	for (int i = 0; i < newVertexList.size(); i++) { 
     		controller.remove(newVertexList.get(i)); 
     	}

@@ -1017,7 +1017,7 @@ public class UiRichPrep extends ListResourceBundle {
 		
 		
 		// Make Region
-		{"cmdMakeRegion_msg0", "Elemento para mapeamento"},
+		{"cmdMakeRegion_msg0", "Element for mapping"},
 		{"cmdMakeRegion_msg1", "Uma regi\u00e3o Lofting foi criada."},
 		{"cmdMakeRegion_msg2", "Uma regi\u00e3o Trilinear foi criada."},
 		{"cmdMakeRegion_msg3", "Uma regi\u00e3o Bilinear foi criada."},

@@ -1023,7 +1023,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"cmdMakeBoundary_msg9", " ponto(s)."},
 	
 		// Make Region
-		{"cmdMakeRegion_msg0", "Element for mapping "},
+		{"cmdMakeRegion_msg0", "Elemento para mapeamento"},
 		{"cmdMakeRegion_msg1", "A Lofting region was created."},
 		{"cmdMakeRegion_msg2", "A Trilinear region was created."},
 		{"cmdMakeRegion_msg3", "A Bilinear region was created."},

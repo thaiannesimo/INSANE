@@ -34,7 +34,7 @@ import br.ufmg.dees.insane.util.IPoint3d;
  * A class to represents a BilinearToSerenQ Mapping.
  * @author Brugiolo, Marcos & Ferreira, Reginaldo & Pitangueira, Roque
  * @since January, 2005
- * @version 11/12/2007
+ * @version 13/12/2007
  */
 public class BilinearToLagranQ extends Bilinear {
 	
@@ -119,12 +119,13 @@ public class BilinearToLagranQ extends Bilinear {
 					- (1.0 - u) * v * curve3[nPoints1 - 1].getY()
 					- u * v * curve3[0].getY();
 
-				this.makeNewMapPoint(a, b, this.getRegion().getFirstPoint());
+				IPoint3d p3d = this.makeNewMapPoint(a, b, this.getRegion().getFirstPoint());
+				this.getMapPoints().add(p3d);
 			}
 		}
 	}
 	
-//*****************************************************************************
+//  ****************************************************************************
 	
 	/**
 	 * Makes the map element.

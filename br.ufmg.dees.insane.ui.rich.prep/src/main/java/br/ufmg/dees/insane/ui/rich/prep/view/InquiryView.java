@@ -101,33 +101,48 @@ public class InquiryView {
 	
 //  ****************************************************************************	
 	
-	/** Returns a string with the face information. */
+	/** Returns a string with the face information.
+	 * @param face The face selected.
+	 * @param dataStructure The HalfEdgeDataStructure.
+	 * @param bundle The bundle.
+	 * @return message.
+	 */
 	public static String getFaceInfo(Face face, HalfEdgeDataStructure dataStructure, ResourceBundle bundle)
 	{
-		String msg;
-		HalfEdge he;
 		LinkedList<HalfEdge> heList = dataStructure.getHalfEdgesFace(face);
-		LinkedList<Loop> loopList = face.getLoopList();
 		
-		msg = bundle.getString("cmdInquiry_msg3") + face.getId();
-		
-    	for (int i=0; i<loopList.size(); i++)
-    	{
-    		msg += "  [  ";
-        	for (int j=0; j<heList.size(); j++)
-        	{
-        		he = heList.get(j);
-        		msg += "e" + he.getEdge().getId() + "  ";
-        	}
-        	msg += " |  ";
-        	for (int j=0; j<heList.size(); j++)
-        	{
-        		he = heList.get(j);
-        		msg += "v" + he.getVertex().getId() + "  ";
-        	}
-        	msg += "]";
-    	}
-    	
+		String msg = bundle.getString("cmdInquiry_msg3") + face.getId();
+
+		ArrayList<String> incidence = new ArrayList<String>();
+		if (face.getValues().containsKey("INCIDENCE")) {
+			incidence = (ArrayList<String>) face.getValue("INCIDENCE");	
+	    	msg += "  [  ";
+	        for (int j = 0; j < incidence.size(); j++) {
+	        	if (j >= heList.size()) {
+	        		msg += " |  ";
+	        	}
+	        	msg += "v" + incidence.get(j) + "  ";
+	        }
+	        msg += "]";	
+		} else {
+			HalfEdge he;
+			LinkedList<Loop> loopList = face.getLoopList();
+			
+	    	for (int i = 0; i < loopList.size(); i++) {
+	    		msg += "  [  ";
+	        	for (int j = 0; j < heList.size(); j++) {
+	        		he = heList.get(j);
+	        		msg += "e" + he.getEdge().getId() + "  ";
+	        	}
+	        	msg += " |  ";
+	        	for (int j = 0; j < heList.size(); j++) {
+	        		he = heList.get(j);
+	        		msg += "v" + he.getVertex().getId() + "  ";
+	        	}
+	        	msg += "]";
+	    	}
+		}
+
 		return msg;
 	}	
 	

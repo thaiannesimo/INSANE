@@ -47,13 +47,13 @@ public class MapElement {
 //  ****************************************************************************
 	
 	/**
-	 * @param connectivite The points in the interior of the element.
+	 * @param allPts All points of the element.
 	 * @param boundary The points on the element's boundary.
 	 * @param elemType The type Q or T.
 	 * @param elemFamily The family S or L.
 	 */
-	public MapElement(IPoint3d[] connectivite, IPoint3d[] boundary, char elemType, char elemFamily) {
-		this.allPoints = connectivite;
+	public MapElement(IPoint3d[] allPts, IPoint3d[] boundary, char elemType, char elemFamily) {
+		this.allPoints = allPts;
 		this.boundaryPoints = boundary;
 		this.elemType = elemType;
 		this.elemFamily = elemFamily;
@@ -131,7 +131,7 @@ public class MapElement {
 //  ****************************************************************************
 	
 	/**
-	 * Makes a counter clock wise orientation list 
+	 * Makes a counter clock-wise orientation list 
 	 * with the points on the element's boundary.
 	 */
 	private void makeCCWBoundaryPoints() {

@@ -38,7 +38,7 @@ public class OpEulerKV {
 	/** Removes the vertex from the Planar Subdivision. */
 	public void removeVertex(Vertex v)
 	{
-		// verifica se alguma aresta cont�m esse v�rtice
+		// Verify if any edge contains this vertex.
 		Edge edge;
 		ListIterator<Edge> itr = dataStructure.getPlanarSubdivision().getEdgeList().listIterator();
 		while (itr.hasNext())

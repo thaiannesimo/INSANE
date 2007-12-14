@@ -64,9 +64,12 @@ public class MappingDialog extends SimpleDialog {
 		mainPane.setSize(new Dimension(200, 35));
 		mainPane.setLayout(new GridLayout(1, 1, 2, 2));
 		
-		elementType.addItem("Q4 - Lagrange");
-		elementType.addItem("Q8 - Serendipity");
-		elementType.addItem("Q9 - Lagrange");
+		elementType.addItem("Q4  - Lagrange 4 nodes");
+		elementType.addItem("Q8  - Serendipity 8 nodes");
+		elementType.addItem("Q9  - Lagrange 9 nodes");
+		elementType.addItem("T3  - Triangle  3 nodes");
+		elementType.addItem("T6  - Triangle  6 nodes");
+		elementType.addItem("T10 - Triangle 10 nodes");
 		elementType.setPreferredSize(new Dimension(180, 26));
 		elementType.setSelectedIndex(0);
 		
@@ -102,7 +105,16 @@ public class MappingDialog extends SimpleDialog {
 				break; 				
 			case 2:
 				pointsByElement = 9;
-				break; 
+				break;
+			case 3:
+				pointsByElement = 3;
+				break; 	
+			case 4:
+				pointsByElement = 6;
+				break;
+			case 5:
+				pointsByElement = 10;
+				break;
 			default:
 				break;
 		}

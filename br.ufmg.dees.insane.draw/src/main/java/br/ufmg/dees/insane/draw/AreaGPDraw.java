@@ -239,8 +239,8 @@ public class AreaGPDraw extends Draw {
 			
 			if (bounds.getWidth() == 0 || bounds.getHeight() == 0)
 			{
-				if(w == 0) { w = 20; }
-				if(h == 0) { h = 20; }
+				if (w == 0) { w = 20; }
+				if (h == 0) { h = 20; }
 	
 				Polygon shape2 = new Polygon();
 				shape2.addPoint((int)(xCenter - w/2),(int)(yCenter - h/2));
@@ -256,7 +256,7 @@ public class AreaGPDraw extends Draw {
 		}
 		else
 		{
-			double factor = 0.20;
+			double factor = 0.30;
 			Polygon shape2 = new Polygon();
 			shape2.addPoint((int)(xCenter - w*factor),(int)(yCenter - h*factor));
 			shape2.addPoint((int)(xCenter + w*factor),(int)(yCenter - h*factor));

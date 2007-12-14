@@ -33,7 +33,7 @@ import br.ufmg.dees.insane.util.IPoint3d;
  * A class to represents a BilinearToSerenQ Mapping.
  * @author Brugiolo, Marcos & Ferreira, Reginaldo & Pitangueira, Roque
  * @since January, 2005
- * @version 11/12/2007
+ * @version 13/12/2007
  */
 public class BilinearToSerenQ extends Bilinear {
 	
@@ -122,7 +122,8 @@ public class BilinearToSerenQ extends Bilinear {
 						- (1.0 - u) * v * curve3[nPoints1 - 1].getY()
 						- u * v * curve3[0].getY();
 
-					this.makeNewMapPoint(a, b, this.getRegion().getFirstPoint());
+					IPoint3d p3d = this.makeNewMapPoint(a, b, this.getRegion().getFirstPoint());
+					this.getMapPoints().add(p3d);
 				}
 			}
 		}
@@ -136,7 +137,7 @@ public class BilinearToSerenQ extends Bilinear {
 	private void conectivite() {
 		int nPoints1 = curve1.length;
 		int nPoints2 = curve2.length;
-		int nPointsElementSide = this.getNPointsPerElement() / 4 + 1;
+		int nPointsElementSide = (this.getNPointsPerElement() / 4) + 1;
 		int nElements1 = (nPoints1 - 1) / (nPointsElementSide - 1);
 		int nElements2 = (nPoints2 - 1) / (nPointsElementSide - 1);
 		int element = 0;

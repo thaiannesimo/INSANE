@@ -25,6 +25,7 @@
  */
 package br.ufmg.dees.insane.model.prep.mesh.mapping;
 
+
 /**
  * A class to represents a bilinear mapping.
  * @author Brugiolo, Marcos & Ferreira, Reginaldo & Pitangueira, Roque
@@ -56,6 +57,6 @@ public class Bilinear extends Transfinite {
 	public void setNPointsPerElement(int pointsPerElement) {
 		nPointsPerElement = pointsPerElement;
 	}
-		
+
 //  ****************************************************************************
 }
