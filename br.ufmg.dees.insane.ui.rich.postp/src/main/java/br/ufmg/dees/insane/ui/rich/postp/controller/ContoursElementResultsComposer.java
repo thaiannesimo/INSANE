@@ -102,20 +102,24 @@ public class ContoursElementResultsComposer implements Composable {
 	/** {@inheritDoc} */
 	@Override
 	public void compose() {
-		if (this.elementsPlotContoursVisualizable.isContourOnOff() && !this.view.getViewState().isInAction()) {
-			this.key = this.elementsPlotContoursVisualizable.getKeyValue();
-			if (this.elementsPlotContoursVisualizable.isTriangulateWithNodesOnOff()) {
-				contoursElementResultsCompose();
-			} else if (!this.elementsPlotContoursVisualizable.isTriangulateWithNodesOnOff() && !this.elementsPlotContoursVisualizable.isOnMesh()) {
-				contoursGaussResultsCompose();
-			} else if (this.elementsPlotContoursVisualizable.isOnMesh()) {
-				contoursNodeResultsCompose();
+		if (this.elementsPlotContoursVisualizable.isOn() && !this.view.getViewState().isInAction()) {
+
+			if (this.elementsPlotContoursVisualizable.isContourOnOff()) {
+				this.key = this.elementsPlotContoursVisualizable.getKeyValue();
+				if (this.elementsPlotContoursVisualizable.isTriangulateWithNodesOnOff()) {
+					contoursElementResultsCompose();
+				} else if (!this.elementsPlotContoursVisualizable.isTriangulateWithNodesOnOff() && !this.elementsPlotContoursVisualizable.isOnMesh()) {
+					contoursGaussResultsCompose();
+				} else if (this.elementsPlotContoursVisualizable.isOnMesh()) {
+					contoursNodeResultsCompose();
+				}
 			}
 		}
-
 		if (this.elementsPlotContoursVisualizable.isDiscontinuosContourOnOff() && !this.view.getViewState().isInAction()) {
-			this.key = this.elementsPlotContoursVisualizable.getKeyValue();
-			contourElementsDiscontinuosCompose();
+			if (this.elementsPlotContoursVisualizable.isOn()) {
+				this.key = this.elementsPlotContoursVisualizable.getKeyValue();
+				contourElementsDiscontinuosCompose();
+			}
 		}
 
 	}
@@ -219,6 +223,7 @@ public class ContoursElementResultsComposer implements Composable {
 	 */
 	@SuppressWarnings("unchecked")
 	private void contourElementsDiscontinuosCompose() {
+
 		contours = new ArrayList<LinkedList<Contour>>();
 		LinkedList<Face> polygons = new LinkedList<Face>();
 		HalfEdgeDataStructure triangulation = modelFemMesh;
@@ -341,41 +346,45 @@ public class ContoursElementResultsComposer implements Composable {
 	/** {@inheritDoc} */
 	@Override
 	public void draw(Graphics2D g) {
-		if (this.elementsPlotContoursVisualizable.isContourOnOff() || this.elementsPlotContoursVisualizable.isDiscontinuosContourOnOff() && !this.postpViewState.isInAction()) {
-			IMatrix m = geoTransform.getMatrix();
-			for (int k = 0; k < this.contours.size(); k++) {
-				LinkedList<Contour> contoursList = new LinkedList<Contour>();
-				contoursList = this.contours.get(k);
-				for (int j = 0; j < contoursList.size() - 2; j++) {
-					Contour contour = contoursList.get(j);
-					int[] ax = new int[contour.getContoursVertices().size()];
-					int[] ay = new int[contour.getContoursVertices().size()];
-					for (int i = 0; i < contour.getContoursVertices().size(); i++) {
-						IMatrix pt = new IMatrix(1, 4);
-						IMatrix ptL = new IMatrix(1, 4);
-						pt.setElement(0, 0, (contour.getContoursVertices().get(i)).getX());
-						pt.setElement(0, 1, (contour.getContoursVertices().get(i)).getY());
-						pt.setElement(0, 2, (contour.getContoursVertices().get(i)).getZ());
-						pt.setElement(0, 3, 1);
-						pt.mul(m);
-						ptL = pt;
-						ax[i] = ((PostpView) this.view).getDrawingArea().getViewPoint(ptL.getElement(0, 0), ptL.getElement(0, 1)).x;
-						ay[i] = ((PostpView) this.view).getDrawingArea().getViewPoint(ptL.getElement(0, 0), ptL.getElement(0, 1)).y;
+
+		if (!this.postpViewState.isInAction()) {
+
+			if (this.elementsPlotContoursVisualizable.isOn() || this.elementsPlotContoursVisualizable.isContourOnOff() || this.elementsPlotContoursVisualizable.isDiscontinuosContourOnOff()) {
+				IMatrix m = geoTransform.getMatrix();
+				for (int k = 0; k < this.contours.size(); k++) {
+					LinkedList<Contour> contoursList = new LinkedList<Contour>();
+					contoursList = this.contours.get(k);
+					for (int j = 0; j < contoursList.size() - 2; j++) {
+						Contour contour = contoursList.get(j);
+						int[] ax = new int[contour.getContoursVertices().size()];
+						int[] ay = new int[contour.getContoursVertices().size()];
+						for (int i = 0; i < contour.getContoursVertices().size(); i++) {
+							IMatrix pt = new IMatrix(1, 4);
+							IMatrix ptL = new IMatrix(1, 4);
+							pt.setElement(0, 0, (contour.getContoursVertices().get(i)).getX());
+							pt.setElement(0, 1, (contour.getContoursVertices().get(i)).getY());
+							pt.setElement(0, 2, (contour.getContoursVertices().get(i)).getZ());
+							pt.setElement(0, 3, 1);
+							pt.mul(m);
+							ptL = pt;
+							ax[i] = ((PostpView) this.view).getDrawingArea().getViewPoint(ptL.getElement(0, 0), ptL.getElement(0, 1)).x;
+							ay[i] = ((PostpView) this.view).getDrawingArea().getViewPoint(ptL.getElement(0, 0), ptL.getElement(0, 1)).y;
+						}
+						Polygon s = new Polygon(ax, ay, contour.getContoursVertices().size());
+						Color color = (scaleColorsVisualizable.getColorsPalette().get(j));
+						g.setColor(color);
+						g.setStroke(new BasicStroke((float) ((PostpViewState) this.view.getViewState()).getRangeWidth(), BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+						if (!scaleColorsVisualizable.isTransparent()) {
+							g.draw(s);
+						}
+						g.fill(s);
 					}
-					Polygon s = new Polygon(ax, ay, contour.getContoursVertices().size());
-					Color color = (scaleColorsVisualizable.getColorsPalette().get(j));
-					g.setColor(color);
-					g.setStroke(new BasicStroke((float) ((PostpViewState) this.view.getViewState()).getRangeWidth(), BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-					if (!scaleColorsVisualizable.isTransparent()) {
-						g.draw(s);
-					}
-					g.fill(s);
 				}
 			}
-		}
 
-		if (this.elementsPlotContoursVisualizable.isOnMesh() && !this.postpViewState.isInAction()) {
-			drawTriangulation(g);
+			if (this.elementsPlotContoursVisualizable.isOnMesh() && !this.postpViewState.isInAction()) {
+				drawTriangulation(g);
+			}
 		}
 
 	}
@@ -647,4 +656,3 @@ public class ContoursElementResultsComposer implements Composable {
 	}
 
 }
-

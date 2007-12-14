@@ -93,8 +93,8 @@ public class ElementValuesComposer implements Composable {
 			Face face = faces.get(k);
 
 			//Run trough the elm dual point variable
-			
-			if(face.getValues().containsKey("POINT_DUAL_VARIABLE-Keys")){
+
+			if (face.getValues().containsKey("POINT_DUAL_VARIABLE-Keys")) {
 				for (int j = 0; j < ((ArrayList<String>) face.getValue("POINT_DUAL_VARIABLE-Keys")).size(); j++) {
 					String lcKey = ((ArrayList<String>) face.getValue("POINT_DUAL_VARIABLE-Keys")).get(j);
 
@@ -110,8 +110,8 @@ public class ElementValuesComposer implements Composable {
 
 				}
 			}
-			
-			if(face.getValues().containsKey("LINE_DUAL_VARIABLE-Keys")){
+
+			if (face.getValues().containsKey("LINE_DUAL_VARIABLE-Keys")) {
 				//Run trough the elm dual line variable
 				for (int j = 0; j < ((ArrayList<String>) face.getValue("LINE_DUAL_VARIABLE-Keys")).size(); j++) {
 					String lcKey = ((ArrayList<String>) face.getValue("LINE_DUAL_VARIABLE-Keys")).get(j);
@@ -129,7 +129,7 @@ public class ElementValuesComposer implements Composable {
 				}
 			}
 
-			if(face.getValues().containsKey("AREA_DUAL_VARIABLE-Keys")){
+			if (face.getValues().containsKey("AREA_DUAL_VARIABLE-Keys")) {
 				//Run trough the elm dual area variable
 				for (int j = 0; j < ((ArrayList<String>) face.getValue("AREA_DUAL_VARIABLE-Keys")).size(); j++) {
 					String lcKey = ((ArrayList<String>) face.getValue("AREA_DUAL_VARIABLE-Keys")).get(j);
@@ -147,7 +147,7 @@ public class ElementValuesComposer implements Composable {
 				}
 			}
 
-			if(face.getValues().containsKey("VOLUME_DUAL_VARIABLE-Keys")){
+			if (face.getValues().containsKey("VOLUME_DUAL_VARIABLE-Keys")) {
 				//Run trough the elm dual volume variable
 				for (int j = 0; j < ((ArrayList<String>) face.getValue("VOLUME_DUAL_VARIABLE-Keys")).size(); j++) {
 					String lcKey = ((ArrayList<String>) face.getValue("VOLUME_DUAL_VARIABLE-Keys")).get(j);
@@ -164,51 +164,48 @@ public class ElementValuesComposer implements Composable {
 
 				}
 			}
-			
-		
-			
-		
+
 		}
 
-//		for (int k = 0; k < faces.size(); k++) {
-//			Face face = faces.get(k);
-//						if (face.getKeys().contains("POINT_DUAL_VARIABLE")) {
-//				ArrayList<IValue> valueList = (ArrayList<IValue>) face.getValue("POINT_DUAL_VARIABLE");
-//				for (int i = 0; i < valueList.size(); i++) {
-//					IValue value = valueList.get(i);
-//					ElementLoadDraw.PontualLoadDraw draw = new ElementLoadDraw.PontualLoadDraw(value, this.view);
-//					draw.setAngles((double[]) face.getValue("Angles"));
-//					elementValuesDraw.add(draw);
-//				}
-//			}
-//			if (face.getKeys().contains("LINE_DUAL_VARIABLE")) {
-//				ArrayList<IValue> valueList = (ArrayList<IValue>) face.getValue("LINE_DUAL_VARIABLE");
-//				for (int i = 0; i < valueList.size(); i++) {
-//					IValue value = valueList.get(i);
-//					ElementLoadDraw draw = new ElementLoadDraw(value, this.view);
-//					draw.setAngles((double[]) face.getValue("Angles"));
-//					elementValuesDraw.add(draw);
-//				}
-//			}
-//			if (face.getKeys().contains("AREA_DUAL_VARIABLE")) {
-//				ArrayList<IValue> valueList = (ArrayList<IValue>) face.getValue("AREA_DUAL_VARIABLE");
-//				for (int i = 0; i < valueList.size(); i++) {
-//					IValue value = valueList.get(i);
-//					ElementLoadDraw draw = new ElementLoadDraw(value, this.view);
-//					draw.setAngles((double[]) face.getValue("Angles"));
-//					elementValuesDraw.add(draw);
-//				}
-//			}
-//			if (face.getKeys().contains("VOLUME_DUAL_VARIABLE")) {
-//				ArrayList<IValue> valueList = (ArrayList<IValue>) face.getValue("VOLUME_DUAL_VARIABLE");
-//				for (int i = 0; i < valueList.size(); i++) {
-//					IValue value = valueList.get(i);
-//					ElementLoadDraw draw = new ElementLoadDraw(value, this.view);
-//					draw.setAngles((double[]) face.getValue("Angles"));
-//					elementValuesDraw.add(draw);
-//				}
-//			}
-//		}
+		//		for (int k = 0; k < faces.size(); k++) {
+		//			Face face = faces.get(k);
+		//						if (face.getKeys().contains("POINT_DUAL_VARIABLE")) {
+		//				ArrayList<IValue> valueList = (ArrayList<IValue>) face.getValue("POINT_DUAL_VARIABLE");
+		//				for (int i = 0; i < valueList.size(); i++) {
+		//					IValue value = valueList.get(i);
+		//					ElementLoadDraw.PontualLoadDraw draw = new ElementLoadDraw.PontualLoadDraw(value, this.view);
+		//					draw.setAngles((double[]) face.getValue("Angles"));
+		//					elementValuesDraw.add(draw);
+		//				}
+		//			}
+		//			if (face.getKeys().contains("LINE_DUAL_VARIABLE")) {
+		//				ArrayList<IValue> valueList = (ArrayList<IValue>) face.getValue("LINE_DUAL_VARIABLE");
+		//				for (int i = 0; i < valueList.size(); i++) {
+		//					IValue value = valueList.get(i);
+		//					ElementLoadDraw draw = new ElementLoadDraw(value, this.view);
+		//					draw.setAngles((double[]) face.getValue("Angles"));
+		//					elementValuesDraw.add(draw);
+		//				}
+		//			}
+		//			if (face.getKeys().contains("AREA_DUAL_VARIABLE")) {
+		//				ArrayList<IValue> valueList = (ArrayList<IValue>) face.getValue("AREA_DUAL_VARIABLE");
+		//				for (int i = 0; i < valueList.size(); i++) {
+		//					IValue value = valueList.get(i);
+		//					ElementLoadDraw draw = new ElementLoadDraw(value, this.view);
+		//					draw.setAngles((double[]) face.getValue("Angles"));
+		//					elementValuesDraw.add(draw);
+		//				}
+		//			}
+		//			if (face.getKeys().contains("VOLUME_DUAL_VARIABLE")) {
+		//				ArrayList<IValue> valueList = (ArrayList<IValue>) face.getValue("VOLUME_DUAL_VARIABLE");
+		//				for (int i = 0; i < valueList.size(); i++) {
+		//					IValue value = valueList.get(i);
+		//					ElementLoadDraw draw = new ElementLoadDraw(value, this.view);
+		//					draw.setAngles((double[]) face.getValue("Angles"));
+		//					elementValuesDraw.add(draw);
+		//				}
+		//			}
+		//		}
 	}
 
 	/** {@inheritDoc} */

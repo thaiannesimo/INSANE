@@ -244,6 +244,7 @@ public class ContoursDiscontinuosElementResultsDialog extends JFrame{
             this.state = (PostpViewState)(intFrame).getView().getViewState();
             this.state.getEdgeVisualizable().setColor(Color.WHITE);
             this.state.getEdgeVisualizable().setWidth(0.5f);
+            this.state.getElementsPlotContoursViewState().setIsOn(true);
             this.state.getElementsPlotContoursViewState().setDiscontinuosContourOnOff(true);
             this.state.getElementsPlotContoursViewState().setContourOnOff(false);
             this.state.getNodalsPlotContoursViewState().setContourOnOff(false);
@@ -259,6 +260,7 @@ public class ContoursDiscontinuosElementResultsDialog extends JFrame{
             this.state = (PostpViewState)(intFrame).getView().getViewState();
             this.state.getEdgeVisualizable().setColor(Color.WHITE);
             this.state.getEdgeVisualizable().setWidth(0.5f);
+            this.state.getElementsPlotContoursViewState().setIsOn(true);
             this.state.getElementsPlotContoursViewState().setDiscontinuosContourOnOff(true);
             this.state.getElementsPlotContoursViewState().setContourOnOff(false);
             this.state.getNodalsPlotContoursViewState().setContourOnOff(false);
