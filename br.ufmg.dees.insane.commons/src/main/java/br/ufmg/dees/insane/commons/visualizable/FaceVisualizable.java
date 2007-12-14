@@ -258,7 +258,7 @@ public class FaceVisualizable implements Visualizable, Serializable {
 	}
 
 	/**
-	 * @param selectionList the selectionList to set
+	 * @param selectedList the selectionList to set
 	 */
 	public void setSelectedList(ArrayList<Face> selectedList) {
 		this.selectedList = selectedList;

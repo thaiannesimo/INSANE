@@ -143,9 +143,6 @@ public class PostpController extends Controller {
 		contoursElementResultsComposer = new ContoursElementResultsComposer(this.view, this.modelFemMesh, this.modelDegenerationMesh);
 		this.addComposer(contoursElementResultsComposer);
 
-		nodalLoadsComposer = new NodalLoadsComposer(this.view, this.vertices);
-		this.addComposer(nodalLoadsComposer);
-
 		edgesComposer = new EdgesComposer(this.view, this.edges);
 		this.addComposer(edgesComposer);
 
@@ -159,6 +156,9 @@ public class PostpController extends Controller {
 		degenerationComposer = new DegenerationComposer(this.view, this.gaussVertex);
 		this.addComposer(degenerationComposer);
 
+		nodalLoadsComposer = new NodalLoadsComposer(this.view, this.vertices);
+		this.addComposer(nodalLoadsComposer);
+		
 		elementValuesComposer = new ElementValuesComposer(this.view, this.modelFemMesh);
 		this.addComposer(elementValuesComposer);
 

@@ -33,7 +33,7 @@ import br.ufmg.dees.insane.util.IPoint3d;
 
 /**
  * An auxiliar interface for the controller classes of the insane system.
- * @author Fernandez, Luiz Henrrique
+ * @author Fernandez, Luiz Henrrique & Penna, Samuel & Pitanguiera, Roque
  * @since 12/07/07
  */
 public interface Composable {
@@ -89,3 +89,5 @@ public interface Composable {
 	 */
 	public Visualizable getVisualizable();
 }
+
+
