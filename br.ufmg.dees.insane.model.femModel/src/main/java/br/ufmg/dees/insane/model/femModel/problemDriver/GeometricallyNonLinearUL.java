@@ -90,8 +90,8 @@ public class GeometricallyNonLinearUL extends Parametric {
 			double integrationFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
 			double coeff = e.getElmCoefficient() * integrationFactor;
 			stiffnessMatrix.setScale(weight * jac * coeff);
-			//IMatrix matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction, updatedCartesianNodalCoordsMatrix);
-			IMatrix matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix);
+			IMatrix matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction, updatedCartesianNodalCoordsMatrix);
+			//IMatrix matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix);
 			stiffnessMatrix.mul(matrixT);
 			matrixT.transpose();
 			matrixT.mul(stiffnessMatrix);
@@ -136,8 +136,8 @@ public class GeometricallyNonLinearUL extends Parametric {
 			double integrationFactor = analysisModel.getIntegrationFactor(shapeFunction, cartesianNodalCoordsMatrix, degeneration.getGeometricProperties());
 			double coeff = e.getElmCoefficient() * integrationFactor;
 			stiffnessMatrix.setScale(weight * jac * coeff);
-			//IMatrix matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction, updatedCartesianNodalCoordsMatrix);
-			IMatrix matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix);
+			IMatrix matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction, updatedCartesianNodalCoordsMatrix);
+			//IMatrix matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix);
 			stiffnessMatrix.mul(matrixT);
 			matrixT.transpose();
 			matrixT.mul(stiffnessMatrix);
@@ -175,8 +175,8 @@ public class GeometricallyNonLinearUL extends Parametric {
 			double weight = degeneration.getRepresentation().getWeight();
 			double integrationCoef = (weight * jac * intFactor * (e.getElmCoefficient()));
 			f.scale(integrationCoef);
-			//IMatrix matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction, updatedCartesianNodalCoordsMatrix);
-			IMatrix matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix);
+			IMatrix matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction, updatedCartesianNodalCoordsMatrix);
+			//IMatrix matrixT = analysisModel.getTransformationMatrix(derivedShapeFunction, cartesianNodalCoordsMatrix);
 			matrixT.transpose();
 			internalForce.add(matrixT.mul(f));
 		}
