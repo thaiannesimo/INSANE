@@ -715,6 +715,13 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgBeanGenerator_msg4", "Remover v\u00e3o"},
 		{"dlgBeanGenerator_msg5", "Compr"},
 		{"dlgBeanGenerator_msg6", "A geometria de uma viga foi gerada."},
+		
+		
+		// Make Boundary Dialog
+		{"dlgMakeBoundary_msg0", "Defini\u00e7\u00e3o de fronteira"},
+		{"dlgMakeBoundary_msg1", "Representa\u00e7\u00e3o"},
+		{"dlgMakeBoundary_msg2", "A fronteira ser\u00e1 representada apenas por este ponto."},
+		{"dlgMakeBoundary_msg3", "A fronteira come\u00e7a e termina neste ponto (uma volta)."},
 
 		
 //------------------------------------------------------------------------------
@@ -1026,7 +1033,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"cmdMakeRegion_msg0", "Elemento para mapeamento"},
 		{"cmdMakeRegion_msg1", "A Lofting region was created."},
 		{"cmdMakeRegion_msg2", "A Trilinear region was created."},
-		{"cmdMakeRegion_msg3", "A Bilinear region was created."},
+		{"cmdMakeRegion_msg3", "A Bilinear region was created with elements "},
 		
 		
 //------------------------------------------------------------------------------

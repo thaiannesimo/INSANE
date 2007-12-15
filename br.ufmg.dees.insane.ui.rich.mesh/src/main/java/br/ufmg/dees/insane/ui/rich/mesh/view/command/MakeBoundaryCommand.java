@@ -42,10 +42,9 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
 import br.ufmg.dees.insane.model.prep.mesh.mapping.Boundary;
-import br.ufmg.dees.insane.ui.rich.mesh.controller.ElementsComposer;
 import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
-import br.ufmg.dees.insane.ui.rich.mesh.controller.NodesComposer;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
+import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.MakeBoundaryDialog;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 
 /**
@@ -133,36 +132,51 @@ public class MakeBoundaryCommand implements Command, Cloneable {
 
     		// Making the boundary
     		if (!vertexSelected.isEmpty() && region != null) {
-    			
-    			newBoundary = new Boundary();
-    			
+    				
+				int bStart = -1;
+				int bEnd   = -1;
 				vertexRegion = dataStructure.getVerticesFace(region);
 				vertexRegion.add(vertexRegion.get(0));
-				
-				Vertex vC = ComputationalGeometry.barycentre(vertexRegion);
-				Vertex vS = vertexSelected.get(0);
-				Vertex vE = vertexSelected.get(vertexSelected.size() - 1);
-				
-				double deter = ComputationalGeometry.crossProduct(vC, vS, vE);
-				int bStart, bEnd;
-				if (deter >= 0) {
-	    			bStart = vertexRegion.indexOf(vS);
-	    			bEnd   = vertexRegion.indexOf(vE);
-				} else {
-	    			bStart = vertexRegion.indexOf(vE);
-	    			bEnd   = vertexRegion.indexOf(vS);
-				}
+	
+    			if (vertexSelected.size() == 1) {
+    				
+    				MakeBoundaryDialog dlg = new MakeBoundaryDialog(frame);
+    				
+    				if (dlg.getBoundaryShape() == 1) {
+    	    			bStart = vertexRegion.indexOf(vertexSelected.get(0));
+    	    			bEnd   = vertexRegion.indexOf(vertexSelected.get(0));
+    				} else {
+        				bStart    = 0;
+    	    			bEnd      = vertexRegion.size() - 1;
+    				}
+    			} else {
+    				Vertex vC = ComputationalGeometry.barycentre(vertexRegion);
+    				Vertex vS = vertexSelected.get(0);
+    				Vertex vE = vertexSelected.get(vertexSelected.size() - 1);
+    				
+    				double deter = ComputationalGeometry.crossProduct(vC, vS, vE);
 
+    				if (deter >= 0) {
+    	    			bStart = vertexRegion.indexOf(vS);
+    	    			bEnd   = vertexRegion.indexOf(vE);
+    				} else {
+    	    			bStart = vertexRegion.indexOf(vE);
+    	    			bEnd   = vertexRegion.indexOf(vS);
+    				}
+        			if ((bStart != bEnd) && (bEnd == 0)) {
+        				bEnd = vertexRegion.size() - 1;
+        				//System.out.println("bEnd mudou de 0 para " + bEnd + " [ v" + vertexRegion.get(bEnd).getId() + " ]");
+        			}
+    			}
+    			
+    			//>>>>>>>>>>>>>>>>>>>>>> TESTE >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
     			//System.out.println("bStart= " + bStart + " [ v" + vertexRegion.get(bStart).getId() + " ]" 
     			//		+ "   bEnd= " + bEnd + " [ v" + vertexRegion.get(bEnd).getId() + " ]");
+
     			
-    			if ((bStart != bEnd) && (bEnd == 0)) {
-    				bEnd = vertexRegion.size() - 1;
-    				//System.out.println("bEnd mudou de 0 para " + bEnd + " [ v" + vertexRegion.get(bEnd).getId() + " ]");
-    			}
-    			//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-    			
+    			// Making the boundary.
     			String msg = "";
+    			newBoundary = new Boundary();
     			for (int i = bStart; i <= bEnd; i++) {
     				Vertex v = vertexRegion.get(i);
     				newBoundary.getVertexBoundary().add(v);

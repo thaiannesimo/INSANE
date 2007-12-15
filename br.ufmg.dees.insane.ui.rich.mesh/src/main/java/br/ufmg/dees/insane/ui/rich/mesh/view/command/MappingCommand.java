@@ -53,8 +53,11 @@ import br.ufmg.dees.insane.model.prep.mesh.mapping.BilinearToLagranT;
 import br.ufmg.dees.insane.model.prep.mesh.mapping.BilinearToSerenQ;
 import br.ufmg.dees.insane.model.prep.mesh.mapping.BilinearToSerenT;
 import br.ufmg.dees.insane.model.prep.mesh.mapping.Boundary;
+import br.ufmg.dees.insane.model.prep.mesh.mapping.Lofting;
+import br.ufmg.dees.insane.model.prep.mesh.mapping.LoftingToSerenQ;
 import br.ufmg.dees.insane.model.prep.mesh.mapping.MapElement;
 import br.ufmg.dees.insane.model.prep.mesh.mapping.RegionBilinear;
+import br.ufmg.dees.insane.model.prep.mesh.mapping.RegionLofting;
 import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.MappingDialog;
@@ -62,12 +65,12 @@ import br.ufmg.dees.insane.ui.rich.prep.view.command.auxiliar.FaceTools;
 import br.ufmg.dees.insane.util.IPoint3d;
 
 /**
- * This command is use to define a boundary for a Bilinear Mapping (Stage 1).
+ * This command applies a type of mapping at a region.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 03/11/2007
- * @version 03/11/2007
+ * @version 14/12/2007
  */
-public class MakeBilinearRegionCommand implements Command, Cloneable {
+public class MappingCommand implements Command, Cloneable {
     
     private InternalInterfaceMesh intFrame;
     private MeshPrepController controller;
@@ -83,14 +86,17 @@ public class MakeBilinearRegionCommand implements Command, Cloneable {
     private ArrayList<Vertex> newVertexList;
     private ArrayList<Face> newFaceList;
     private MappingDialog mapDialog;
+    private int mappingType;
 
 //  *****************************************************************************
     
     /** This constructor receives an internal frame. 
-     * @param parent The internalInterfaceMesh
+     * @param parent The internalInterfaceMesh.
+     * @param type The mapping type (1 = Lofting, 2 = Trilinear, 3 = Bilinear). 
      */
-    public MakeBilinearRegionCommand(InternalInterfaceMesh parent) {
+    public MappingCommand(InternalInterfaceMesh parent, int type) {
         this.intFrame = parent;
+        this.mappingType = type;
     }
 	
 //  ****************************************************************************
@@ -163,39 +169,52 @@ public class MakeBilinearRegionCommand implements Command, Cloneable {
     		}
     
     		
-    		// Verifying each boundary's division.
+    		// Verifying if the division of all boundaries is consistent.
     		if (mappingKey1) {
-        		int nPointsB1 = originalBoundaryList.get(0).getNumberofPoints();
-        		int nPointsB2 = originalBoundaryList.get(1).getNumberofPoints();
-        		int nPointsB3 = originalBoundaryList.get(2).getNumberofPoints();
-        		int nPointsB4 = originalBoundaryList.get(3).getNumberofPoints();
-        		if ((nPointsB1 == nPointsB3) && (nPointsB2 == nPointsB4)) {
-        			this.mappingKey2 = true;
-        		} else {
-        			this.mappingKey2 = false;
-        			String msg = bundle.getString("cmdMakeBoundary_msg6")
-        	   		    + "\n" + bundle.getString("cmdMakeBoundary_msg7") + "\n"
-        	   			+ "\n" + bundle.getString("cmdMakeBoundary_msg8")   + "1 = " + nPointsB1 + bundle.getString("cmdMakeBoundary_msg9")
-        	   			+ "    " + bundle.getString("cmdMakeBoundary_msg8") + "3 = " + nPointsB3 + bundle.getString("cmdMakeBoundary_msg9")
-        	   			
-        	   			+ "\n" + bundle.getString("cmdMakeBoundary_msg8")   + "2 = " + nPointsB2 + bundle.getString("cmdMakeBoundary_msg9")
-        	   			+ "    " + bundle.getString("cmdMakeBoundary_msg8") + "4 = " + nPointsB4 + bundle.getString("cmdMakeBoundary_msg9");
-            		frame.getStatusBar().addText(msg);
-                	JOptionPane.showMessageDialog(frame, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
-                	
-                	SelectClearCommand cmd = new SelectClearCommand(intFrame);
-        			cmd.execute();
-        		}
+    			
+	        	if (mappingType == 1) {
+	        		mappingKey2 = true;
+	        		//this.verifyLoftingBoundary();
+	        	} else if (mappingType == 2) {
+	        		mappingKey2 = true;
+	        		//this.verifyTrilinearBoundary();
+	        	} else {
+	        		mappingKey2 = this.verifyBilinearBoundary();
+	        	}
     		}
 
     		
-    		// Opening a dialog to choose the element for mapping.
+    		// Opening a dialog to choose the type of element.
     		if (mappingKey1 && mappingKey2) {
-    			mapDialog = new MappingDialog(frame);
+    			mapDialog = new MappingDialog(frame, mappingType);
     	        int retVal = mapDialog.showDialog();
     	        
     	        if (retVal == SimpleDialog.OK_OPTION) {
-    	        	this.makeMapping();
+    	        	
+    	        	if (mappingType == 1) {
+    	        		this.makeLoftingMapping();
+    	        	} else if (mappingType == 2) {
+    	        		this.makeTrilinearMapping();
+    	        	} else {
+    	        		this.makeBilinearMapping();
+    	        	}
+    	        	
+    	    		// Clearing the model's boundary list.
+    	    		meshModel.getBoundaryList().clear();
+    	    		intFrame.updateMapMenuAndBar();
+    	    		
+
+    	    		// Finishing the command
+    	    		dataStructure.removeFaceList(faceMap);
+    	    		controller.getMeshModel().update();
+    	    		controller.renumElements();
+    	    		
+    	    		String msg = bundle.getString("cmdMakeRegion_msg3") + mapDialog.getElemShape();
+    	    		frame.getStatusBar().addText(msg);
+    	    		frame.addToUndo((Command) this.clone());
+    	    		
+    	    		SelectClearCommand cmd = new SelectClearCommand(intFrame);
+    	    		cmd.execute();
     	        }
     		}
     	} else {
@@ -208,13 +227,65 @@ public class MakeBilinearRegionCommand implements Command, Cloneable {
 			cmd.execute();
     	}
     }
+	
+//  ****************************************************************************
+    
+	/**
+	 * Makes the Lofting mapping.
+	 */
+    private void makeLoftingMapping() {
+    	// Making the region and applying mapping
+		RegionLofting region = new RegionLofting();
+		region.setFaceMap(faceMap);
+		region.setLoftingBoundary(meshModel.getBoundaryList());
+		region.setFirstPoint(meshModel.getBoundaryList().get(0).getPoints().get(0));
+		region.setCenterPoint(ComputationalGeometry.barycentre(vertexFace).getCoords());
+		
+		Lofting mapLofting = null;
+		int nppe = mapDialog.getPointsByElement();
+		
+		if ((nppe == 4) || (nppe == 8)) {
+    		mapLofting = new LoftingToSerenQ(nppe, 3, region);
+		} else if (nppe == 9) {
+    		//mapLofting = new LoftingToLagranQ(nppe, region);
+		} else if ((nppe == 3) || (nppe == 6)) {
+			//mapLofting = new LoftingToSerenT(nppe, region, false);
+		}  else if (nppe == 10) {
+			//mapLofting = new LoftingToLagranT(nppe, region, false);
+		}
+
+		// Making new vertex from the map points.
+		OpEulerMV opMV = new OpEulerMV(this.dataStructure);
+		for (int i = 0; i < mapLofting.getMapPoints().size(); i++) {
+			IPoint3d p3d = mapLofting.getMapPoints().get(i);
+			Vertex v = opMV.makeVertex(p3d);
+			if (opMV.isNewVertex()) {
+				newVertexList.add(v);
+			}
+		}
+		
+		// Making a face for each map element.
+		for (int i = 0; i < mapLofting.getElements().size(); i++) {
+			MapElement mapEl = mapLofting.getElements().get(i);
+			this.makeNewFace(mapEl);
+		}
+    }
+    
+//  ****************************************************************************
+    
+	/**
+	 * Makes the Trilinear mapping.
+	 */
+    private void makeTrilinearMapping() {
+    	
+    }    
     	
 //  ****************************************************************************
     
 	/**
-	 * Makes the mapping.
+	 * Makes the Bilinear mapping.
 	 */
-    private void makeMapping() {
+    private void makeBilinearMapping() {
 		
     	// Making the region and applying mapping
 		RegionBilinear region = new RegionBilinear();
@@ -236,7 +307,6 @@ public class MakeBilinearRegionCommand implements Command, Cloneable {
 			mapBilinear = new BilinearToLagranT(nppe, region, false);
 		}
 
-		
 		// Making new vertex from the map points.
 		OpEulerMV opMV = new OpEulerMV(this.dataStructure);
 		for (int i = 0; i < mapBilinear.getMapPoints().size(); i++) {
@@ -247,36 +317,16 @@ public class MakeBilinearRegionCommand implements Command, Cloneable {
 			}
 		}
 		
-		
 		// Making a face for each map element.
 		for (int i = 0; i < mapBilinear.getElements().size(); i++) {
 			MapElement mapEl = mapBilinear.getElements().get(i);
 			this.makeNewFace(mapEl);
 		}
-		
-
-		// Clearing the model's boundary list.
-		meshModel.getBoundaryList().clear();
-		intFrame.updateMapMenuAndBar();
-		
-
-		// Finishing the command
-		dataStructure.removeFaceList(faceMap);
-		controller.getMeshModel().update();
-		controller.renumElements();
-		
-		String msg = bundle.getString("cmdMakeRegion_msg3");
-		frame.getStatusBar().addText(msg);
-		frame.addToUndo((Command) this.clone());
-		
-		SelectClearCommand cmd = new SelectClearCommand(intFrame);
-		cmd.execute();
     }
     	
 
 //  ****************************************************************************
     
-	
 	/**
 	 * This method verifies if a vertex is in the face.
 	 * @param id The id of the vertex search.
@@ -290,6 +340,41 @@ public class MakeBilinearRegionCommand implements Command, Cloneable {
 		}
 		return false;
     }	
+	
+//  ****************************************************************************
+	
+	/**
+	 * @return key Indicates if the boundaries division are consistent.
+	 */
+	private Boolean verifyBilinearBoundary() {
+		
+		Boolean key = false;
+		
+		int nPointsB1 = originalBoundaryList.get(0).getNumberofPoints();
+		int nPointsB2 = originalBoundaryList.get(1).getNumberofPoints();
+		int nPointsB3 = originalBoundaryList.get(2).getNumberofPoints();
+		int nPointsB4 = originalBoundaryList.get(3).getNumberofPoints();
+		if ((nPointsB1 == nPointsB3) && (nPointsB2 == nPointsB4)) {
+			key = true;
+		} else {
+			String msg = bundle.getString("cmdMakeBoundary_msg6")
+	   		    + "\n" + bundle.getString("cmdMakeBoundary_msg7") + "\n"
+	   			+ "\n" + bundle.getString("cmdMakeBoundary_msg8")   + "1 = " + nPointsB1 + bundle.getString("cmdMakeBoundary_msg9")
+	   			+ "    " + bundle.getString("cmdMakeBoundary_msg8") + "3 = " + nPointsB3 + bundle.getString("cmdMakeBoundary_msg9")
+	   			
+	   			+ "\n" + bundle.getString("cmdMakeBoundary_msg8")   + "2 = " + nPointsB2 + bundle.getString("cmdMakeBoundary_msg9")
+	   			+ "    " + bundle.getString("cmdMakeBoundary_msg8") + "4 = " + nPointsB4 + bundle.getString("cmdMakeBoundary_msg9");
+    		frame.getStatusBar().addText(msg);
+        	JOptionPane.showMessageDialog(frame, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
+        	
+        	SelectClearCommand cmd = new SelectClearCommand(intFrame);
+			cmd.execute();
+			
+			key = false;
+		}
+		
+		return key;
+	}
 	
 //  ****************************************************************************
 	
@@ -402,7 +487,7 @@ public class MakeBilinearRegionCommand implements Command, Cloneable {
     /** {@inheritDoc} */
 	public Object clone() {
         try {
-        	MakeBilinearRegionCommand cmd = (MakeBilinearRegionCommand) super.clone();
+        	MappingCommand cmd = (MappingCommand) super.clone();
             return cmd;
         } catch (CloneNotSupportedException e) {
             throw new Error("Clonning ERROR - This should never happen!");

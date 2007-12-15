@@ -256,13 +256,17 @@ public class AreaGPDraw extends Draw {
 		}
 		else
 		{
-			double factor = 0.30;
-			Polygon shape2 = new Polygon();
-			shape2.addPoint((int)(xCenter - w*factor),(int)(yCenter - h*factor));
-			shape2.addPoint((int)(xCenter + w*factor),(int)(yCenter - h*factor));
-			shape2.addPoint((int)(xCenter + w*factor),(int)(yCenter + h*factor));
-			shape2.addPoint((int)(xCenter - w*factor),(int)(yCenter + h*factor));
-			return shape2.contains(p);	
+			if ((shape.npoints == 3) || (shape.npoints == 6) || (shape.npoints == 9)) {
+				return shape.contains(p);
+			} else {
+				double factor = 0.20;
+				Polygon shape2 = new Polygon();
+				shape2.addPoint((int)(xCenter - w*factor),(int)(yCenter - h*factor));
+				shape2.addPoint((int)(xCenter + w*factor),(int)(yCenter - h*factor));
+				shape2.addPoint((int)(xCenter + w*factor),(int)(yCenter + h*factor));
+				shape2.addPoint((int)(xCenter - w*factor),(int)(yCenter + h*factor));
+				return shape2.contains(p);
+			}
 		}
 	}
 

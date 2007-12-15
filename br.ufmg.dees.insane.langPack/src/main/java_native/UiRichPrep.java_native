@@ -715,6 +715,13 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgBeanGenerator_msg4", "Remove bay"},
 		{"dlgBeanGenerator_msg5", "Length"},
 		{"dlgBeanGenerator_msg6", "The beam's geometry has been generated."},
+		
+		
+		// Make Boundary Dialog
+		{"dlgMakeBoundary_msg0", "Boundary definition"},
+		{"dlgMakeBoundary_msg1", "Representation"},
+		{"dlgMakeBoundary_msg2", "The boundary will be represented only by this point."},
+		{"dlgMakeBoundary_msg3", "The boundary start and finish at this point (cycle)."},
 
 
 //		------------------------------------------------------------------------------
@@ -1015,12 +1022,11 @@ public class UiRichPrep extends ListResourceBundle {
 		{"cmdMakeBoundary_msg8", "B"},
 		{"cmdMakeBoundary_msg9", " point(s)."},
 		
-		
 		// Make Region
 		{"cmdMakeRegion_msg0", "Element for mapping"},
 		{"cmdMakeRegion_msg1", "Uma região Lofting foi criada."},
 		{"cmdMakeRegion_msg2", "Uma região Trilinear foi criada."},
-		{"cmdMakeRegion_msg3", "Uma região Bilinear foi criada."},
+		{"cmdMakeRegion_msg3", "Uma região Bilinear foi criada com elementos "},
 		
 //------------------------------------------------------------------------------
 //	Commands to FEM Model

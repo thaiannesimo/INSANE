@@ -48,15 +48,20 @@ public class MappingDialog extends SimpleDialog {
 	private JComboBox elementType = new JComboBox();
 	private ResourceBundle bundle;
 	private int pointsByElement = 4;
+	private String elemShape = "Q4";
+	private int mappingType = 3;
+	private int tranversePoints = 1;
 	
 //  ****************************************************************************
 	
 	/**
 	 * The default constructor.
 	 * @param parent The InsaneInterface.
+	 * @param mt The mapping type (1= Lofting, 2 = Trilinear, 3 = Bilinear).
 	 */
-	public MappingDialog(InsaneInterface parent) {
+	public MappingDialog(InsaneInterface parent, int mt) {
 		this.frame = parent;
+		this.mappingType = mt;
 		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
 		
 		JPanel mainPane = new JPanel();
@@ -99,21 +104,27 @@ public class MappingDialog extends SimpleDialog {
 		switch (elementType.getSelectedIndex()) {	
 			case 0:
 				pointsByElement = 4;
+				elemShape = "Q4";
 				break; 
 			case 1:
 				pointsByElement = 8;
+				elemShape = "Q8";
 				break; 				
 			case 2:
 				pointsByElement = 9;
+				elemShape = "Q9";
 				break;
 			case 3:
 				pointsByElement = 3;
+				elemShape = "T3";
 				break; 	
 			case 4:
 				pointsByElement = 6;
+				elemShape = "T6";
 				break;
 			case 5:
 				pointsByElement = 10;
+				elemShape = "T10";
 				break;
 			default:
 				break;
@@ -127,6 +138,20 @@ public class MappingDialog extends SimpleDialog {
 	 */
 	public int getPointsByElement() {
 		return this.pointsByElement;
+	}
+
+	/**
+	 * @return the elemShape
+	 */
+	public String getElemShape() {
+		return elemShape;
+	}
+
+	/**
+	 * @return the tranversePoints
+	 */
+	public int getTranversePoints() {
+		return tranversePoints;
 	}
 	
 //  ****************************************************************************

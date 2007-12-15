@@ -25,7 +25,6 @@
  */
 package br.ufmg.dees.insane.model.prep.mesh.mapping;
 
-
 /**
  * A class to represents a bilinear mapping.
  * @author Brugiolo, Marcos & Ferreira, Reginaldo & Pitangueira, Roque

@@ -87,7 +87,6 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.command.ExitCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.HideSelectedCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.InquiryCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ListElementsCommand;
-import br.ufmg.dees.insane.ui.rich.mesh.view.command.MakeBilinearRegionCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.MakeBoundaryCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.MeshModelListCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ModelCrossSectionCommand;
@@ -108,6 +107,9 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.command.SelectAllVertexCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.SelectClearCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.SetAttributesToMeshCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.SetDistanceCommand;
+import br.ufmg.dees.insane.ui.rich.mesh.view.command.SetMappingBilinearCommand;
+import br.ufmg.dees.insane.ui.rich.mesh.view.command.SetMappingLoftingCommand;
+import br.ufmg.dees.insane.ui.rich.mesh.view.command.SetMappingTrilinearCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.SetRotationXCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.SetRotationYCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.SetRotationZCommand;
@@ -197,12 +199,15 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	private Command cmdSelectOnlyFaces = new SetSelectFacesCommand(this);
 	private Command cmdSelectOnlyBoundary = new SetSelectBoundaryCommand(this);
 	
+	
 	// Mesh Command
 	private Command cmdBreakRelative = new BreakRelativeCommand(this);
 	private Command cmdDivideOpenFace = new DivideFramedCommand(this);
 	private Command cmdDivideFaceBoundary = new DivideFaceBoundaryCommand(this);
 	private Command cmdL2ToL3OrL4 = new DivideElemL2Command(this);
-	private Command cmdMkBilinearRegion = new MakeBilinearRegionCommand(this);
+	private Command cmdMappingLofting = new SetMappingLoftingCommand(this);
+	private Command cmdMappingTrilinear = new SetMappingTrilinearCommand(this);
+	private Command cmdMappingBilinear = new SetMappingBilinearCommand(this);
 	private Command cmdMakeBoundary = new MakeBoundaryCommand(this);
 	private Command cmdDelBoundary = new RemoveBoundaryCommand(this);
 	
@@ -1365,7 +1370,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 
     	menuMesh.add(itemMkRegion2);
     		itemMkRegion2.removeListeners();
-    		itemMkRegion2.setCommand(cmdInformation);
+    		itemMkRegion2.setCommand(cmdInformation); //cmdMappingLofting);
     		itemMkRegion2.addActionListener(this);
 
     	menuMesh.add(itemMkRegion3);
@@ -1375,7 +1380,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 
     	menuMesh.add(itemMkRegion4);
     		itemMkRegion4.removeListeners();
-    		itemMkRegion4.setCommand(cmdMkBilinearRegion);
+    		itemMkRegion4.setCommand(cmdMappingBilinear);
     		itemMkRegion4.addActionListener(this); 
     	
   	    menuMesh.addSeparator();
@@ -1593,7 +1598,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
   		meshToolBar.add(btnMkRegion2);
   			setDimensionButtons(btnMkRegion2);
   			btnMkRegion2.removeListeners();
-  			btnMkRegion2.setCommand(cmdInformation);
+  			btnMkRegion2.setCommand(cmdInformation);//cmdMappingLofting);
   			btnMkRegion2.addActionListener(this);
 
   		meshToolBar.add(btnMkRegion3);
@@ -1605,7 +1610,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
   		meshToolBar.add(btnMkRegion4);
   			setDimensionButtons(btnMkRegion4);
   			btnMkRegion4.removeListeners();
-  			btnMkRegion4.setCommand(cmdMkBilinearRegion);
+  			btnMkRegion4.setCommand(cmdMappingBilinear);
   			btnMkRegion4.addActionListener(this);
 
   		this.updateMapButtons(); 			
