@@ -3865,11 +3865,14 @@ public class PersistenceAsXML implements Persistence, Observer {
 		Solver_XSD_WS.setEndTime(System.currentTimeMillis());
 		if (path.equals("")) {
 			File newdir0 = new File("RESULTS");
-			newdir0.mkdir();
+			if (newdir0.mkdir()) {
+			}
 			File newdir1 = new File(newdir0.getAbsolutePath() + File.separator + solution.getLabel());
-			newdir1.mkdir();
+			if (newdir1.mkdir()) {
+			}
 			File newdir = new File(newdir1.getAbsolutePath() + File.separator + "XMLs");
-			newdir.mkdir();
+			if (newdir.mkdir()) {	
+			}
 			this.fillFileFromModel();
 
 			if (solution instanceof StaticEquilibriumPath) {
@@ -3890,12 +3893,14 @@ public class PersistenceAsXML implements Persistence, Observer {
 			}
 		} else {
 			File newdirPath = new File(path);
-			newdirPath.mkdir();
+			if (newdirPath.mkdir()) {
+			}
 			File newdir0 = new File(newdirPath.getAbsolutePath() + File.separator + "RESULTS");
-			newdir0.mkdir();
+			if (newdir0.mkdir()) {
+			}
 			File newdir1 = new File(newdir0.getAbsolutePath() + File.separator + fileName);
-			newdir1.mkdir();
-
+			if (newdir1.mkdir()) {
+			}
 			DecimalFormat fmt = new DecimalFormat();
 			fmt.applyPattern("000");
 			File newdir2;
@@ -3906,10 +3911,11 @@ public class PersistenceAsXML implements Persistence, Observer {
 			} else {
 				newdir2 = newdir1;
 			}
-			newdir2.mkdir();
+			if (newdir2.mkdir()) {
+			}
 			File newdir = new File(newdir2.getAbsolutePath() + File.separator + "XMLs");
-			newdir.mkdir();
-
+			if (newdir.mkdir()) {
+			}
 			this.fillFileFromModel();
 			if (solution instanceof StaticEquilibriumPath) {
 				fmt = new DecimalFormat();

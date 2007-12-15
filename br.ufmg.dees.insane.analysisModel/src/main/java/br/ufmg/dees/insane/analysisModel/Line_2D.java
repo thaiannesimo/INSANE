@@ -119,50 +119,27 @@ public class Line_2D extends Line {
 	public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
 		IMatrix b = new IMatrix(1, 2 * d.getNumCol());
 		b.setZero();
-		/*
-		IPoint3d point1 = new IPoint3d(c.getElement(0, 0) + u.getElement(0, 0), c.getElement(0, 1) + u.getElement(0, 1));
-		IPoint3d point2 = new IPoint3d(c.getElement(1, 0) + u.getElement(1, 0), c.getElement(1, 1) + u.getElement(1, 1));
+		
+		IPoint3d point1 = new IPoint3d(c.getElement(0, 0), c.getElement(0, 1));
+		IPoint3d point2 = new IPoint3d(c.getElement(1, 0), c.getElement(1, 1));
 		double l = point1.distance(point2);
-		double sin = (point2.getY() - point1.getY()) / l;
-		double cos = (point2.getX() - point1.getX()) / l;
+		
+		double sin0 = (c.getElement(1, 1) - c.getElement(0, 1)) / l;
+		double cos0 = (c.getElement(1, 0) - c.getElement(0, 0)) / l;
+		double sin1 = (c.getElement(1, 1) + u.getElement(1, 1) - c.getElement(0, 1) - u.getElement(0, 1)) / l;
+		double cos1 = (c.getElement(1, 0) + u.getElement(1, 0) - c.getElement(0, 0) - u.getElement(0, 0)) / l;
+		
+		double sin2 = sin1 * cos0 - cos1  * sin0;
+		double cos2 = cos1 * cos0 + sin1  * sin0;
 		
 		for (int i = 0; i < d.getNumCol(); i++) {
-			b.setElement(0, 2 * i, d.getElement(0, i) * (cos - 1));
-			b.setElement(0, 2 * i + 1, d.getElement(0, i) * sin);
+			b.setElement(0, 2 * i, d.getElement(0, i) * (cos2 - 1));
+			b.setElement(0, 2 * i + 1, d.getElement(0, i) * sin2);
 		}
 				
 		double jacobian = this.getJacobianTransformation(d, c);
 		b.scale(1 / jacobian);
-		*/
 		
-		/*
-		for (int i = 0; i < d.getNumCol(); i++) {
-			b.setElement(0, 2 * i, d.getElement(0, i) * d.getElement(0, i));
-			b.setElement(0, 2 * i + 1, d.getElement(0, i) * d.getElement(0, i));
-		}
-				
-		double jacobian = this.getJacobianTransformation(d, c);
-		b.scale(1 / jacobian);
-		*/
-		/*
-		IMatrix l = new IMatrix(1, 2);
-		l.mul(d, u);
-		
-		for (int i = 0; i < d.getNumCol(); i++) {
-			b.setElement(0, 2 * i, d.getElement(0, i) * l.getElement(0, 0));
-			b.setElement(0, 2 * i + 1, d.getElement(0, i) * l.getElement(0, 1));
-		}
-			
-		double jacobian = this.getJacobianTransformation(d, c);
-		b.scale(1 / jacobian);
-		*/
-		for (int i = 0; i < d.getNumCol(); i++) {
-			b.setElement(0, 2 * i, d.getElement(0, i) * u.getElement(0, 0));
-			b.setElement(0, 2 * i + 1, d.getElement(0, i) * u.getElement(1, 0));
-		}
-				
-		double jacobian = this.getJacobianTransformation(d, c);
-		b.scale(1 / jacobian);
 		return b;
 	}
 
