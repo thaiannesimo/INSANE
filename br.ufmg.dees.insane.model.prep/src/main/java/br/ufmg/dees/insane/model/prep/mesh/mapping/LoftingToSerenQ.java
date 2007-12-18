@@ -27,10 +27,7 @@ package br.ufmg.dees.insane.model.prep.mesh.mapping;
 
 import java.awt.geom.Point2D;
 import java.util.ArrayList;
-import java.util.List;
 
-import br.ufmg.dees.insane.model.geo.computationalGeometry.ComputationalGeometry;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.util.IPoint3d;
 
 /**
@@ -73,20 +70,20 @@ public class LoftingToSerenQ extends Lofting {
 		ArrayList<IPoint3d> pointsB1 = rgLofting.getBoundary1().getPoints();
 		ArrayList<IPoint3d> pointsB2 = rgLofting.getBoundary2().getPoints();
 	
+
 		curve1 = new Point2D[pointsB1.size()];
 		for (int i = 0; i < pointsB1.size(); i++) {
 			IPoint3d p3d = pointsB1.get(i);
 		    curve1[i] = this.getPointOnCurrentPlane(p3d);
 		}
 		
-		curve2 = new Point2D[pointsB2.size()];
-		for (int i = 0; i < pointsB2.size(); i++) {
-			IPoint3d p3d = pointsB2.get(i);
+		int np = pointsB2.size();
+		curve2 = new Point2D[np];
+		for (int i = 0; i < np; i++) {
+			IPoint3d p3d = pointsB2.get((np - 1) - i);
 			curve2[i] = this.getPointOnCurrentPlane(p3d);
 		}
-		
-		//String et = this.elementType;
-		
+
 		int nPartsBetweenCurves = this.getTransverseCurvePoints() - 1;
 		int nPointsElementSide  = this.getNPointsPerElement() / 4 + 1;
 		

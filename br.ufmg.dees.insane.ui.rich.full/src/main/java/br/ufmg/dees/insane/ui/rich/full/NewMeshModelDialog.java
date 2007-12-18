@@ -259,7 +259,7 @@ public class NewMeshModelDialog extends JDialog implements ActionListener {
 //  ****************************************************************************    
     
 	/**
-	 * @return the combOption
+	 * @return the combOption (FRAMED or PLANE or COMB). 
 	 */
 	public String getCombOption() {
 		return combOption;

@@ -33,7 +33,6 @@ import java.util.ResourceBundle;
 import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.dialogs.SimpleDialog;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.draw.Draw;
@@ -54,7 +53,10 @@ import br.ufmg.dees.insane.model.prep.mesh.mapping.BilinearToSerenQ;
 import br.ufmg.dees.insane.model.prep.mesh.mapping.BilinearToSerenT;
 import br.ufmg.dees.insane.model.prep.mesh.mapping.Boundary;
 import br.ufmg.dees.insane.model.prep.mesh.mapping.Lofting;
+import br.ufmg.dees.insane.model.prep.mesh.mapping.LoftingToLagranQ;
+import br.ufmg.dees.insane.model.prep.mesh.mapping.LoftingToLagranT;
 import br.ufmg.dees.insane.model.prep.mesh.mapping.LoftingToSerenQ;
+import br.ufmg.dees.insane.model.prep.mesh.mapping.LoftingToSerenT;
 import br.ufmg.dees.insane.model.prep.mesh.mapping.MapElement;
 import br.ufmg.dees.insane.model.prep.mesh.mapping.RegionBilinear;
 import br.ufmg.dees.insane.model.prep.mesh.mapping.RegionLofting;
@@ -174,7 +176,7 @@ public class MappingCommand implements Command, Cloneable {
     			
 	        	if (mappingType == 1) {
 	        		mappingKey2 = true;
-	        		//this.verifyLoftingBoundary();
+	        		//mappingKey2 = this.verifyLoftingBoundary();
 	        	} else if (mappingType == 2) {
 	        		mappingKey2 = true;
 	        		//this.verifyTrilinearBoundary();
@@ -187,9 +189,8 @@ public class MappingCommand implements Command, Cloneable {
     		// Opening a dialog to choose the type of element.
     		if (mappingKey1 && mappingKey2) {
     			mapDialog = new MappingDialog(frame, mappingType);
-    	        int retVal = mapDialog.showDialog();
     	        
-    	        if (retVal == SimpleDialog.OK_OPTION) {
+    	        if (mapDialog.getOptionButton() == 0) {
     	        	
     	        	if (mappingType == 1) {
     	        		this.makeLoftingMapping();
@@ -209,8 +210,6 @@ public class MappingCommand implements Command, Cloneable {
     	    		controller.getMeshModel().update();
     	    		controller.renumElements();
     	    		
-    	    		String msg = bundle.getString("cmdMakeRegion_msg3") + mapDialog.getElemShape();
-    	    		frame.getStatusBar().addText(msg);
     	    		frame.addToUndo((Command) this.clone());
     	    		
     	    		SelectClearCommand cmd = new SelectClearCommand(intFrame);
@@ -243,15 +242,16 @@ public class MappingCommand implements Command, Cloneable {
 		
 		Lofting mapLofting = null;
 		int nppe = mapDialog.getPointsByElement();
+		int net  = mapDialog.getTranversePoints();
 		
 		if ((nppe == 4) || (nppe == 8)) {
-    		mapLofting = new LoftingToSerenQ(nppe, 3, region);
+    		mapLofting = new LoftingToSerenQ(nppe, net, region);
 		} else if (nppe == 9) {
-    		//mapLofting = new LoftingToLagranQ(nppe, region);
+    		mapLofting = new LoftingToLagranQ(nppe, net, region);
 		} else if ((nppe == 3) || (nppe == 6)) {
-			//mapLofting = new LoftingToSerenT(nppe, region, false);
+			mapLofting = new LoftingToSerenT(nppe, net, false, region);
 		}  else if (nppe == 10) {
-			//mapLofting = new LoftingToLagranT(nppe, region, false);
+			mapLofting = new LoftingToLagranT(nppe, net, false, region);
 		}
 
 		// Making new vertex from the map points.
@@ -269,6 +269,9 @@ public class MappingCommand implements Command, Cloneable {
 			MapElement mapEl = mapLofting.getElements().get(i);
 			this.makeNewFace(mapEl);
 		}
+		
+		String msg = bundle.getString("cmdMakeRegion_msg1") + mapDialog.getElemShape();
+		frame.getStatusBar().addText(msg);
     }
     
 //  ****************************************************************************
@@ -302,9 +305,9 @@ public class MappingCommand implements Command, Cloneable {
 		} else if (nppe == 9) {
     		mapBilinear = new BilinearToLagranQ(nppe, region);
 		} else if ((nppe == 3) || (nppe == 6)) {
-			mapBilinear = new BilinearToSerenT(nppe, region, false);
+			mapBilinear = new BilinearToSerenT(nppe, false, region);
 		}  else if (nppe == 10) {
-			mapBilinear = new BilinearToLagranT(nppe, region, false);
+			mapBilinear = new BilinearToLagranT(nppe, false, region);
 		}
 
 		// Making new vertex from the map points.
@@ -322,6 +325,9 @@ public class MappingCommand implements Command, Cloneable {
 			MapElement mapEl = mapBilinear.getElements().get(i);
 			this.makeNewFace(mapEl);
 		}
+		
+		String msg = bundle.getString("cmdMakeRegion_msg3") + mapDialog.getElemShape();
+		frame.getStatusBar().addText(msg);
     }
     	
 
@@ -339,7 +345,37 @@ public class MappingCommand implements Command, Cloneable {
 			}
 		}
 		return false;
-    }	
+    }
+	
+//  ****************************************************************************
+	
+	/**
+	 * @return key Indicates if the boundaries division are consistent.
+	 */
+	private Boolean verifyLoftingBoundary() {
+		
+		Boolean key = false;
+		
+		int nPointsB1 = originalBoundaryList.get(0).getNumberofPoints();
+		int nPointsB2 = originalBoundaryList.get(1).getNumberofPoints();
+		if (nPointsB1 == nPointsB2) {
+			key = true;
+		} else {
+			String msg = bundle.getString("cmdMakeBoundary_msg6")
+	   		    + "\n" + bundle.getString("cmdMakeBoundary_msg10") + "\n"
+	   			+ "\n" + bundle.getString("cmdMakeBoundary_msg8")   + "1 = " + nPointsB1 + bundle.getString("cmdMakeBoundary_msg9")
+	   			+ "    " + bundle.getString("cmdMakeBoundary_msg8") + "2 = " + nPointsB2 + bundle.getString("cmdMakeBoundary_msg9");
+    		frame.getStatusBar().addText(msg);
+        	JOptionPane.showMessageDialog(frame, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
+        	
+        	SelectClearCommand cmd = new SelectClearCommand(intFrame);
+			cmd.execute();
+			
+			key = false;
+		}
+		
+		return key;
+	}	
 	
 //  ****************************************************************************
 	
@@ -412,14 +448,18 @@ public class MappingCommand implements Command, Cloneable {
 
 
 		// Making the list of internal points.
+		ArrayList<String> internalVertex = new ArrayList<String>();
 		ArrayList<IPoint3d> pInternal = mapEl.getInternalPoints();
-		for (int i = 0; i < pInternal.size(); i++) { 
-			Vertex vIn = this.dataStructure.getVertex(pInternal.get(i));
-			if (!vertexFace.contains(vIn)) {
-				vertexFace.add(vIn);
+		if (!pInternal.isEmpty()) {
+			for (int i = 0; i < pInternal.size(); i++) { 
+				Vertex vIn = this.dataStructure.getVertex(pInternal.get(i));
+				internalVertex.add(vIn.getId());
+				if (!vertexFace.contains(vIn)) {
+					vertexFace.add(vIn);
+				}
 			}
 		}
-		
+
 		// Making the incidence list.
 		ArrayList<String> incidence = new ArrayList<String>();
 		for (int i = 0; i < vertexFace.size(); i++) { 
@@ -433,6 +473,9 @@ public class MappingCommand implements Command, Cloneable {
 		Face newFace = opMF.makeFace(heList);
 		newFace.setValue("FACETYPE", "AREA");
 		newFace.setValue("INCIDENCE", incidence);
+		if (!internalVertex.isEmpty()) {
+			newFace.setValue("INTVERTEX", internalVertex);
+		}
 
 		newFaceList.add(newFace);
 	}

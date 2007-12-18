@@ -49,7 +49,7 @@ public class BilinearToLagranT extends Bilinear {
 	 * @param region The region.
 	 * @param ld The linear divisor.
 	 */
-	public BilinearToLagranT(int nppe, RegionBilinear region, boolean ld) { 
+	public BilinearToLagranT(int nppe, boolean ld, RegionBilinear region) { 
 		this.setNPointsPerElement(nppe);
 		this.setRegion(region);
 		this.setMapPlane(region.getWorkPlane(region.getBoundary1()));

@@ -45,8 +45,7 @@ public class SetSelectFacesCommand implements Command {
 // *****************************************************************************
 	
     /** This constructor receives a InternalFrame */
-    public SetSelectFacesCommand(InternalInterfaceMesh parent)
-    {
+    public SetSelectFacesCommand(InternalInterfaceMesh parent) {
         this.intFrame = parent;
     }
     
@@ -54,20 +53,24 @@ public class SetSelectFacesCommand implements Command {
 //  ***************************************************************************
 	
     /** The execute method. */
-    public void execute()
-    {
+    public void execute() {
     	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
-    	((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdSelect_msg22") +
-    			                    "   " + bundle.getString("cmdSelect_msg0"));
+    	((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdSelect_msg22")
+    			                   + "   " + bundle.getString("cmdSelect_msg0"));
     
     	intFrame.getView().getViewState().getBoundaryVisualizable().setSelectable(false);
+    	
     	intFrame.getView().getViewState().getFaceVisualizable().setSelectable(true);
+        intFrame.getView().getViewState().getFaceVisualizable().setBoundarySelectable(false);
+        
         intFrame.getView().getViewState().getEdgeVisualizable().setSelectable(false);
+        
     	intFrame.getView().getViewState().getVertexVisualizable().setSelectable(false);
+    	
     	InternalInterfaceMesh.getBtnSelectBoundary().setBackground(Color.LIGHT_GRAY);
     	InternalInterfaceMesh.getBtnSelectVertex().setBackground(Color.LIGHT_GRAY);
     	InternalInterfaceMesh.getBtnSelectEdge().setBackground(Color.LIGHT_GRAY);
-    	InternalInterfaceMesh.getBtnSelectFace().setBackground(new Color(204,255,204));
+    	InternalInterfaceMesh.getBtnSelectFace().setBackground(new Color(204, 255, 204));
     	
     	intFrame.getView().getDrawingArea().removeAllCommands();
     	intFrame.getView().getDrawingArea().setClickedCommand(new SelectObjsCommand(intFrame));

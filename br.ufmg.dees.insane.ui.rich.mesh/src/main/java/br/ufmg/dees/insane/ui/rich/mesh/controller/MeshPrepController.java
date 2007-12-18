@@ -41,6 +41,7 @@ import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.controller.Controller;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.IView;
+import br.ufmg.dees.insane.draw.AreaGPDraw;
 import br.ufmg.dees.insane.draw.AxisDraw3D;
 import br.ufmg.dees.insane.draw.AxisDrawGlobal;
 import br.ufmg.dees.insane.draw.Draw;
@@ -52,7 +53,9 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Loop;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerKE;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerKF;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerKFV;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerKV;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerKVF;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.PrepModel;
@@ -403,7 +406,43 @@ public class MeshPrepController extends Controller {
     @Override
 	public List<ArrayList<Object>> removeSelection()
     {
-        return null;
+        ArrayList<ArrayList<Object>> sel = new ArrayList<ArrayList<Object>>();
+
+        HalfEdgeDataStructure mdlDataStructure = meshModel.getDataStructure();
+        OpEulerKVF  opKVF = new OpEulerKVF(mdlDataStructure);
+        OpEulerKFV  opKFV = new OpEulerKFV(mdlDataStructure);
+
+        if (!this.getPointsDraw().isEmpty())
+        {
+        	ListIterator<Draw> it_pt = this.getPointsDraw().listIterator();
+        	while(it_pt.hasNext())
+        	{
+        		MarkDraw pd = (MarkDraw)it_pt.next();
+        		if (pd.isSelected())
+        		{
+        			Vertex vert = (Vertex)pd.getRepresents();
+        			this.getSelections().remove(vert);
+        			opKVF.removeVertex(vert);
+        			sel.add(opKVF.getObjectsRemoved());
+        		}
+        	} 
+        }
+
+        ListIterator<Draw> it_fcs = this.getFacesDraw().listIterator();
+        while(it_fcs.hasNext())
+        {
+            AreaGPDraw fd = (AreaGPDraw)it_fcs.next();
+            if (fd.isSelected())
+            {
+                Face face = (Face)fd.getRepresents();
+                this.getSelections().remove(face);
+                opKFV.removeFace(face);
+                sel.add(opKFV.getObjectsRemoved());
+            }
+        } 
+
+        this.compose();
+        return sel;
     }
 
 

@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.ui.rich.mesh.view.command;
 
 import java.awt.Color;
+import java.awt.Cursor;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
@@ -58,12 +59,19 @@ public class SelectClearCommand implements Command {
     	
     	intFrame.getView().getController().unSelectAll();
     	intFrame.getView().getDrawingArea().repaint();
+    	
     	intFrame.getView().getViewState().getBoundaryVisualizable().setSelectable(true);
+    	
     	intFrame.getView().getViewState().getFaceVisualizable().setSelectable(true);
+    	intFrame.getView().getViewState().getFaceVisualizable().setBoundarySelectable(false);
+    	
         intFrame.getView().getViewState().getEdgeVisualizable().setSelectable(true);
+        
     	intFrame.getView().getViewState().getVertexVisualizable().setSelectable(true);
     	
     	intFrame.getView().getViewState().getFaceVisualizable().getSelectedList().clear();
+    	
+    	intFrame.getView().getDrawingArea().setCursor(new Cursor(Cursor.CROSSHAIR_CURSOR));
     	
     	InternalInterfaceMesh.getBtnSelectBoundary().setBackground(new Color(238, 238, 238));
 	   	InternalInterfaceMesh.getBtnSelectVertex().setBackground(new Color(238, 238, 238));

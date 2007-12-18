@@ -31,6 +31,7 @@ import java.util.ResourceBundle;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 
 /** Command which prepares the Interface to select only Edges / Frame Elements.
@@ -54,19 +55,23 @@ public class SetSelectEdgesCommand implements Command {
 //  ***************************************************************************
 	
     /** The execute method. */
-    public void execute()
-    {
+    public void execute() {
     	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
-    	((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdSelect_msg21") +
-    			                    "   " + bundle.getString("cmdSelect_msg0"));
-    
+    	((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdSelect_msg21")
+    			                   + "   " + bundle.getString("cmdSelect_msg0"));
+
     	intFrame.getView().getViewState().getBoundaryVisualizable().setSelectable(false);
+    	
         intFrame.getView().getViewState().getFaceVisualizable().setSelectable(false);
+        intFrame.getView().getViewState().getFaceVisualizable().setBoundarySelectable(true);
+        
         intFrame.getView().getViewState().getEdgeVisualizable().setSelectable(true);
+
     	intFrame.getView().getViewState().getVertexVisualizable().setSelectable(false);
+   
     	InternalInterfaceMesh.getBtnSelectBoundary().setBackground(Color.LIGHT_GRAY);
     	InternalInterfaceMesh.getBtnSelectVertex().setBackground(Color.LIGHT_GRAY);
-    	InternalInterfaceMesh.getBtnSelectEdge().setBackground(new Color(204,255,204));
+    	InternalInterfaceMesh.getBtnSelectEdge().setBackground(new Color(204, 255, 204));
     	InternalInterfaceMesh.getBtnSelectFace().setBackground(Color.LIGHT_GRAY);
     	
     	intFrame.getView().getDrawingArea().removeAllCommands();

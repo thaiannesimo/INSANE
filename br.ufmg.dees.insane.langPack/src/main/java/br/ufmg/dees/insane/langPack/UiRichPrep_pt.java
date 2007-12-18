@@ -114,6 +114,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"uiMesh_MkRegion3", "Map. Transfinito Trilinear"},
 		{"uiMesh_MkRegion4", "Map. Transfinito Bilinear"},
 		{"uiMesh_L2ToL3OrL4", "Transform. L2 em L3/L4..."},
+		{"uiRemoveElem", "Remover n\u00f3 ou elemento"},
 		
 		
 		// Menu Node
@@ -1028,13 +1029,18 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"cmdMakeBoundary_msg7", "F1 diferente de F3  ou  F2 diferente de F4."},
 		{"cmdMakeBoundary_msg8", "F"},
 		{"cmdMakeBoundary_msg9", " ponto(s)."},
+		{"cmdMakeBoundary_msg10", "F1 diferente de F2."},
 	
 		// Make Region
-		{"cmdMakeRegion_msg0", "Elemento para mapeamento"},
-		{"cmdMakeRegion_msg1", "A Lofting region was created."},
-		{"cmdMakeRegion_msg2", "A Trilinear region was created."},
-		{"cmdMakeRegion_msg3", "A Bilinear region was created with elements "},
-		
+		{"cmdMakeRegion_msg0", "Mapeamento"},
+		{"cmdMakeRegion_msg1", "Uma regi\u00e3o Lofting foi mapeada com elementos "},
+		{"cmdMakeRegion_msg2", "Uma regi\u00e3o Trilinear foi mapeada com elementos "},
+		{"cmdMakeRegion_msg3", "Uma regi\u00e3o Bilinear foi mapeada com elementos "},
+		{"cmdMakeRegion_msg4", "Forma do elemento"},
+		{"cmdMakeRegion_msg5", "Dire\u00e7\u00e3o transversal"},
+		{"cmdMakeRegion_msg6", "N\u00famero de elementos"},
+		{"cmdMakeRegion_msg7", "Divisor linear"},
+		{"cmdMakeRegion_msg8", "Imagem"},
 		
 //------------------------------------------------------------------------------
 //                  Commands to FEM Model

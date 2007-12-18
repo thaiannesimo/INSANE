@@ -225,48 +225,42 @@ public class AreaGPDraw extends Draw {
 //	****************************************************************************
 	
 	/** Verify if the area contains a point. */
-	public boolean contains(Point p)
-	{
+	public boolean contains(Point p) {
 		Polygon shape = this.facePolygons.get(0);
-		double xCenter = shape.getBounds().getCenterX();
-		double yCenter = shape.getBounds().getCenterY();
 		double w = shape.getBounds().getWidth();
 		double h = shape.getBounds().getHeight();
-		
-		if (this.getFaceArea().isEmpty())
-		{
+
+		if (this.getFaceArea().isEmpty()) {
 			Rectangle bounds = faceGenPaths.get(0).getBounds();
 			
-			if (bounds.getWidth() == 0 || bounds.getHeight() == 0)
-			{
+			if (bounds.getWidth() == 0 || bounds.getHeight() == 0) {
 				if (w == 0) { w = 20; }
 				if (h == 0) { h = 20; }
-	
+				
+				double xCenter = shape.getBounds().getCenterX();
+				double yCenter = shape.getBounds().getCenterY();
+				double factor = 0.35;
+				
 				Polygon shape2 = new Polygon();
-				shape2.addPoint((int)(xCenter - w/2),(int)(yCenter - h/2));
-				shape2.addPoint((int)(xCenter + w/2),(int)(yCenter - h/2));
-				shape2.addPoint((int)(xCenter + w/2),(int)(yCenter + h/2));
-				shape2.addPoint((int)(xCenter - w/2),(int)(yCenter + h/2));
+				shape2.addPoint((int) (xCenter - w * factor), (int) (yCenter - h * factor));
+				shape2.addPoint((int) (xCenter + w * factor), (int) (yCenter - h * factor));
+				shape2.addPoint((int) (xCenter + w * factor), (int) (yCenter + h * factor));
+				shape2.addPoint((int) (xCenter - w * factor), (int) (yCenter + h * factor));
 				return ComputationalGeometry.pointInPolygon(p, shape2);
-			}
-			else
-			{
+			} else {
 				return bounds.contains(p);
 			}
-		}
-		else
-		{
-			if ((shape.npoints == 3) || (shape.npoints == 6) || (shape.npoints == 9)) {
-				return shape.contains(p);
-			} else {
-				double factor = 0.20;
-				Polygon shape2 = new Polygon();
-				shape2.addPoint((int)(xCenter - w*factor),(int)(yCenter - h*factor));
-				shape2.addPoint((int)(xCenter + w*factor),(int)(yCenter - h*factor));
-				shape2.addPoint((int)(xCenter + w*factor),(int)(yCenter + h*factor));
-				shape2.addPoint((int)(xCenter - w*factor),(int)(yCenter + h*factor));
-				return shape2.contains(p);
-			}
+		} else {
+			Point pc = getCenterPolygon(facePolygons.get(0));
+			int xCenter = pc.x;
+			int yCenter = pc.y;
+			double factor = 0.20;
+			Polygon shape2 = new Polygon();
+			shape2.addPoint((int) (xCenter - w * factor), (int) (yCenter - h * factor));
+			shape2.addPoint((int) (xCenter + w * factor), (int) (yCenter - h * factor));
+			shape2.addPoint((int) (xCenter + w * factor), (int) (yCenter + h * factor));
+			shape2.addPoint((int) (xCenter - w * factor), (int) (yCenter + h * factor));
+			return shape2.contains(p);
 		}
 	}
 
@@ -331,7 +325,26 @@ public class AreaGPDraw extends Draw {
 		}
 		return points;
 		
-	}		
+	}	
+
+//	****************************************************************************
+	
+	private Point getCenterPolygon(Polygon poly) {
+		
+		this.points = new ArrayList<Point>();
+		int x = 0;
+		int y = 0;
+		
+		int npts = poly.npoints;
+		for (int i = 0; i < npts; i++) {
+			x += poly.xpoints[i];
+			y += poly.ypoints[i];
+		}
+
+		Point pc = new Point(x / npts, y / npts);
+		return pc;
+	}
+	
 	
 //	****************************************************************************
 	

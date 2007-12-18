@@ -390,6 +390,30 @@ public class HalfEdgeDataStructure implements Serializable {
 		}
 		return faces;
 	}
+	
+	/**
+	 * Returns a list of faces that contains a specified vertex.
+	 * The search is made only in the boundary of the face.
+	 * @param id The id of the vertex
+	 * @return faces A list of face
+	 */
+	public LinkedList<Face> getFacesWithTheVertex(String id) {
+		LinkedList<Face> faces = new LinkedList<Face>();
+		
+		Iterator<Face> itr = this.planarSubdivision.getFaceList().iterator();
+		while (itr.hasNext()) {
+			Face face = itr.next();
+			LinkedList<HalfEdge> halfEdgesFace = new LinkedList<HalfEdge>();
+			halfEdgesFace = this.getHalfEdgesFace(face);
+			for (int i = 0; i < halfEdgesFace.size(); i++) {
+				HalfEdge he = halfEdgesFace.get(i);
+				if (he.getVertex().getId().equalsIgnoreCase(id)) {
+					faces.add(face);
+				}
+			}
+		}
+		return faces;
+	}	
 
 	/**
 	 * @return Returns the edgesList.

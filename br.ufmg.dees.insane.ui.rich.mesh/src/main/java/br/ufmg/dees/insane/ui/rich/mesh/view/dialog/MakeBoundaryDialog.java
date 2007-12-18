@@ -60,7 +60,7 @@ public class MakeBoundaryDialog extends JDialog implements ActionListener {
     private Container container;
     private ResourceBundle bundle;
     private JRadioButton rdbB1, rdbB2;
-    private int boundaryShape = 1;
+    private int boundaryShape = 2;
 
 //	****************************************************************************  	
     
@@ -120,8 +120,8 @@ public class MakeBoundaryDialog extends JDialog implements ActionListener {
   		this.setDimensionComponent(panel1, dimPanel1);
     
 		rdbB1 = new JRadioButton(bundle.getString("dlgMakeBoundary_msg2"));	
-		rdbB1.setSelected(true);
 		rdbB2 = new JRadioButton(bundle.getString("dlgMakeBoundary_msg3"));	
+		rdbB2.setSelected(true);
 
 		ButtonGroup btnGrupo = new ButtonGroup();
 		btnGrupo.add(rdbB1);

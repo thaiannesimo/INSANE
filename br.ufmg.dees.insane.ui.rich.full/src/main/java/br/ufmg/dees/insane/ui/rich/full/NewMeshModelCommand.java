@@ -115,7 +115,7 @@ public class NewMeshModelCommand implements Command {
 			} else {
 				combOption = dlg.getCombOption(); 
 				parser.setCombineElements(combOption); 
-				meshModel.setCombinedElemType(combOption);
+				meshModel.setCombinedElemType(combOption); // FRAMED or PLANE or COMB
 
 				// Copying the GeoDataStructure
 				HalfEdgeDataStructure copyDataStructure = parser.copyDataStructure(geoModel);
@@ -135,7 +135,6 @@ public class NewMeshModelCommand implements Command {
 				newIntFrame.setMeshModel(meshModel);
 				newIntFrame.setTitle(bundle.getString("gIntFrameMesh") + meshModel.getName() + " - v1");
 				newIntFrame.setName("v1");
-				newIntFrame.updateMapMenuAndBar();
 
 				// Adding the observer and the internal frame.
 				meshModel.addObserver(newIntFrame);

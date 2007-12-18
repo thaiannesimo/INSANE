@@ -25,6 +25,8 @@
  */
 package br.ufmg.dees.insane.commons.command;
 
+import java.awt.Cursor;
+
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 
 /** This command sets the default cursor to the drawing area and
@@ -46,7 +48,7 @@ public class SetWhellReleaseMouseCommand implements Command {
 
 	/** The execute method.<br> */
 	public void execute() {
-		intFrame.getView().getDrawingArea().setCursor();
+		intFrame.getView().getDrawingArea().setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
 		intFrame.getView().getDrawingArea().setWheelCommand(new ZoomWheelCommand(intFrame));
 		intFrame.getView().getDrawingArea().setMouseWheelDraggedCmd(new SetWheelMoveMouseB2Command(intFrame));
 	}

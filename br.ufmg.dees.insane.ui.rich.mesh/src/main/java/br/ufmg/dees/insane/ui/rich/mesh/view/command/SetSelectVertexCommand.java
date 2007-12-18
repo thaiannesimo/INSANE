@@ -45,8 +45,7 @@ public class SetSelectVertexCommand implements Command {
 // *****************************************************************************
 	
     /** This constructor receives a InternalFrame */
-    public SetSelectVertexCommand(InternalInterfaceMesh parent)
-    {
+    public SetSelectVertexCommand(InternalInterfaceMesh parent) {
         this.intFrame = parent;
     }
     
@@ -57,15 +56,20 @@ public class SetSelectVertexCommand implements Command {
     public void execute()
     {
     	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
-    	((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdSelect_msg20") +
-    			                    "   " + bundle.getString("cmdSelect_msg0"));
+    	((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdSelect_msg20")
+    			                   + "   " + bundle.getString("cmdSelect_msg0"));
     
     	intFrame.getView().getViewState().getBoundaryVisualizable().setSelectable(false);
+    	
         intFrame.getView().getViewState().getFaceVisualizable().setSelectable(false);
+        intFrame.getView().getViewState().getFaceVisualizable().setBoundarySelectable(false);
+        
         intFrame.getView().getViewState().getEdgeVisualizable().setSelectable(false);
+        
     	intFrame.getView().getViewState().getVertexVisualizable().setSelectable(true);
+    	
     	InternalInterfaceMesh.getBtnSelectBoundary().setBackground(Color.LIGHT_GRAY);
-    	InternalInterfaceMesh.getBtnSelectVertex().setBackground(new Color(204,255,204));
+    	InternalInterfaceMesh.getBtnSelectVertex().setBackground(new Color(204, 255, 204));
     	InternalInterfaceMesh.getBtnSelectEdge().setBackground(Color.LIGHT_GRAY);
     	InternalInterfaceMesh.getBtnSelectFace().setBackground(Color.LIGHT_GRAY);
     	

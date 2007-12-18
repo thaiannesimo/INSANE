@@ -54,6 +54,7 @@ public class FaceVisualizable implements Visualizable, Serializable {
 	private String fillType;
 	private float intensity;
 	private boolean isSelectable;
+	private boolean isBoundarySelectable;
 	private ArrayList<Object> invisibleList;
 	private ArrayList<Face> selectedList;
 
@@ -75,6 +76,7 @@ public class FaceVisualizable implements Visualizable, Serializable {
 		labelStyle = Font.PLAIN;
 		isLabelOn = false;
 		isOn = true;
+		isBoundarySelectable = false;
 		fillType = "NONE";
 		intensity = 0.5f;
 		isSelectable = true;
@@ -264,4 +266,18 @@ public class FaceVisualizable implements Visualizable, Serializable {
 		this.selectedList = selectedList;
 	}
 
+	/**
+	 * @return the isBoundarySelectable
+	 */
+	public boolean isBoundarySelectable() {
+		return isBoundarySelectable;
+	}
+
+	/**
+	 * @param isBoundarySelectable the isBoundarySelectable to set
+	 */
+	public void setBoundarySelectable(boolean isBoundarySelectable) {
+		this.isBoundarySelectable = isBoundarySelectable;
+	}
+	
 } // End Of This Class

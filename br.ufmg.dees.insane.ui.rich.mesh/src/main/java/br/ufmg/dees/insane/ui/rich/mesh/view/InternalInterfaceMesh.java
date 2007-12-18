@@ -77,6 +77,7 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.command.AxisSettingsCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.BreakRelativeCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.CloseCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ColorsSettingsCommand;
+import br.ufmg.dees.insane.ui.rich.mesh.view.command.DeleteCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.DivideElemL2Command;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.DivideFaceBoundaryCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.DivideFramedCommand;
@@ -210,6 +211,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	private Command cmdMappingBilinear = new SetMappingBilinearCommand(this);
 	private Command cmdMakeBoundary = new MakeBoundaryCommand(this);
 	private Command cmdDelBoundary = new RemoveBoundaryCommand(this);
+	private Command cmdDelete = new DeleteCommand(this);
 	
 	
 	
@@ -243,7 +245,6 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	private Command cmdLoadingList = new ModelLoadinglListCommand(this);
 	
     private Command cmdListElements = new ListElementsCommand(this);
-    private Command cmdSortVertex   = new SortVertexCommand(this);
     
     
 //	****************************************************************************
@@ -290,8 +291,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
     private static CmdMenu itemCut = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Cut16.gif")));
     private static CmdMenu itemCopy = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Copy16.gif")));
     private static CmdMenu itemPaste = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Paste16.gif")));
-    private static CmdMenu itemDelete = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Delete16.gif")));
-    private static CmdMenu itemSort = new CmdMenu("Test Sort Vertex");
+    private static CmdMenu itemRemoveElem = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Delete16.gif")));
    
     // Menu Select
 	private static JMenu menuSelect = new JMenu();
@@ -423,6 +423,10 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
     private static CmdButton btnSelectFace = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionF16.gif")));
     private static CmdButton btnSelectBoundary = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectBoundary.gif")));
     private static CmdButton btnSelectClear = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionClear16.gif")));
+    
+	// ToolBar Modify
+    private static JToolBar modifyToolBar = new JToolBar();
+    private static CmdButton btnRemoveElem = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Delete16.gif")));
     
 	// ToolBar Inquiry
     private static JToolBar inquiryToolBar = new JToolBar(); 
@@ -697,6 +701,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	{
 		ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
 		tbs.add(getToolBarSelect());
+		tbs.add(getToolBarModify());
 		tbs.add(getToolBarInquiry());
 		return tbs;
 	}
@@ -812,12 +817,15 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 		itemMkRegion2.setText(bundle.getString("uiMesh_MkRegion2"));
 		itemMkRegion3.setText(bundle.getString("uiMesh_MkRegion3"));
 		itemMkRegion4.setText(bundle.getString("uiMesh_MkRegion4"));
-		
+
 		btnMkBoundary.setToolTipText(bundle.getString("uiMesh_MkBoundary"));
 		btnDelBoundary.setToolTipText(bundle.getString("uiMesh_DelBoundary"));
 		btnMkRegion2.setToolTipText(bundle.getString("uiMesh_MkRegion2"));
 		btnMkRegion3.setToolTipText(bundle.getString("uiMesh_MkRegion3"));
 		btnMkRegion4.setToolTipText(bundle.getString("uiMesh_MkRegion4"));
+		
+	    itemRemoveElem.setText(bundle.getString("uiRemoveElem"));
+	    btnRemoveElem.setToolTipText(bundle.getString("uiRemoveElem"));
 		
 		
 		// Menu Node
@@ -1247,20 +1255,12 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
           	
           menuEdit.add(itemCopy);
           	itemCopy.setEnabled(false);
-          	itemDelete.addActionListener(this);
+          	itemRemoveElem.addActionListener(this);
           	          
           menuEdit.add(itemPaste);
           	itemPaste.setEnabled(false);
           	itemPaste.addActionListener(this);
           	
-          menuEdit.addSeparator();	
-         	
-          menuEdit.add(itemSort);
-          itemSort.removeListeners();
-          itemSort.setEnabled(true);
-          itemSort.setCommand(cmdSortVertex);
-          itemSort.addActionListener(this);
-        	
   	    return menuEdit;	
   	}
   	
@@ -1370,7 +1370,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 
     	menuMesh.add(itemMkRegion2);
     		itemMkRegion2.removeListeners();
-    		itemMkRegion2.setCommand(cmdInformation); //cmdMappingLofting);
+    		itemMkRegion2.setCommand(cmdMappingLofting);
     		itemMkRegion2.addActionListener(this);
 
     	menuMesh.add(itemMkRegion3);
@@ -1382,6 +1382,11 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
     		itemMkRegion4.removeListeners();
     		itemMkRegion4.setCommand(cmdMappingBilinear);
     		itemMkRegion4.addActionListener(this); 
+    			
+        menuMesh.add(itemRemoveElem);
+        	itemRemoveElem.removeListeners();
+        	itemRemoveElem.setCommand(cmdDelete);
+        	itemRemoveElem.addActionListener(this);    		
     	
   	    menuMesh.addSeparator();
   	     
@@ -1598,7 +1603,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
   		meshToolBar.add(btnMkRegion2);
   			setDimensionButtons(btnMkRegion2);
   			btnMkRegion2.removeListeners();
-  			btnMkRegion2.setCommand(cmdInformation);//cmdMappingLofting);
+  			btnMkRegion2.setCommand(cmdMappingLofting);
   			btnMkRegion2.addActionListener(this);
 
   		meshToolBar.add(btnMkRegion3);
@@ -1949,10 +1954,27 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
   	  		setDimensionButtons(btnListObject);
   	  		btnListObject.removeListeners();
   	  		btnListObject.setCommand(cmdInquiry);
-  	  		btnListObject.addActionListener(this);  			
-			
+  	  		btnListObject.addActionListener(this); 
+	
   		return inquiryToolBar;
   	}
+  	
+//	****************************************************************************	
+
+  	/** Makes the ToolBar Modify with its components. */
+  	private JToolBar getToolBarModify()
+  	{
+  		modifyToolBar.removeAll();
+  		modifyToolBar.setFloatable(true);
+
+  		modifyToolBar.add(btnRemoveElem);
+  			setDimensionButtons(btnRemoveElem);
+  			btnRemoveElem.removeListeners();
+  			btnRemoveElem.setCommand(cmdDelete);
+  			btnRemoveElem.addActionListener(this);
+  				
+  		return modifyToolBar;
+  	}  	
   
 //	****************************************************************************	
 

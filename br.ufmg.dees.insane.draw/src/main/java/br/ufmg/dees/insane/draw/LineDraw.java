@@ -32,11 +32,13 @@ import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Graphics2D;
 import java.awt.Point;
+import java.awt.Polygon;
 import java.awt.Rectangle;
 import java.awt.geom.Line2D;
 import java.util.Vector;
 
 import br.ufmg.dees.insane.commons.view.IView;
+import br.ufmg.dees.insane.model.geo.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.util.IPoint3d;
 
 /**
@@ -98,7 +100,7 @@ public class LineDraw extends Draw {
         Point pv2 = this.transform(this.p2);
         
         this.setLocation(pv1);
-        this.setSize(new Dimension(pv2.x, pv2.y));
+        this.setSize(new Dimension(Math.abs(pv2.x - pv1.x), Math.abs(pv2.y - pv1.y)));
         
         int x1 = pv1.x;
         int y1 = pv1.y;
@@ -135,10 +137,12 @@ public class LineDraw extends Draw {
     @Override
     public Rectangle getBounds() {
 
-        int x1 = this.getLocation().x;
-        int y1 = this.getLocation().y;
-        int x2 = this.getSize().width;
-        int y2 = this.getSize().height;
+        Point pv1 = this.transform(this.p1);
+        Point pv2 = this.transform(this.p2);
+        int x1 = pv1.x;
+        int y1 = pv1.y;
+        int x2 = pv2.x;
+        int y2 = pv2.y;
 
         Rectangle rect = new Rectangle(x1, y1, x2 - x1, y2 - y1);
 
@@ -148,13 +152,33 @@ public class LineDraw extends Draw {
     @Override
     public boolean contains(Point p) {
 
-        int x1 = this.getLocation().x;
-        int y1 = this.getLocation().y;
-        int x2 = this.getSize().width;
-        int y2 = this.getSize().height;
-
-        Line2D.Double line = new Line2D.Double(x1, y1, x2, y2);
-        return line.intersects(p.x - 3, p.y -3, 6, 6);
+        Point pv1 = this.transform(this.p1);
+        Point pv2 = this.transform(this.p2);
+        Point pc = new Point(((pv1.x + pv2.x) / 2), ((pv1.y + pv2.y) / 2));
+        
+		double w = this.getSize().getWidth();
+		double h = this.getSize().getHeight();
+		if (w == 0) { w = 20; }
+		if (h == 0) { h = 20; }
+			
+		int xCenter = pc.x;
+		int yCenter = pc.y;
+		double factor = 0.40;
+		
+		Polygon shape2 = new Polygon();
+		shape2.addPoint((int) (xCenter - w * factor), (int) (yCenter - h * factor));
+		shape2.addPoint((int) (xCenter + w * factor), (int) (yCenter - h * factor));
+		shape2.addPoint((int) (xCenter + w * factor), (int) (yCenter + h * factor));
+		shape2.addPoint((int) (xCenter - w * factor), (int) (yCenter + h * factor));
+		return ComputationalGeometry.pointInPolygon(p, shape2);
+    	
+//        int x1 = this.getLocation().x;
+//        int y1 = this.getLocation().y;
+//        int x2 = this.getSize().width;
+//        int y2 = this.getSize().height;
+//
+//        Line2D.Double line = new Line2D.Double(x1, y1, x2, y2);
+//        return line.intersects(p.x - 3, p.y -3, 6, 6);
     }
     
     public Point getP1(){

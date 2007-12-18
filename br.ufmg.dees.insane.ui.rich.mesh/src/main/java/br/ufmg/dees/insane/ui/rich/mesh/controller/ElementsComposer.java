@@ -576,142 +576,144 @@ public class ElementsComposer implements Composable{
         
         if (faceViewState.isSelectable())
         {
-            ListIterator<Draw> fcs = closedFacesDrawList.listIterator();
-            while(fcs.hasNext())
-            {
-                draw = fcs.next();
-                if (draw.contains(p))
-                {
-                    if (draw.isSelected())
-                    {
-                        draw.setSelected(false);
-                        index = selections.indexOf(draw.getRepresents());
-                        selections.remove(index);
-                        return;
-                    }
-                    else
-                    {
-                        draw.setSelected(true);
-                        selections.add(draw.getRepresents());
-                        return;
-                    }
-                }
-            }	
+        	ListIterator<Draw> fcs = closedFacesDrawList.listIterator();
+        	while(fcs.hasNext())
+        	{
+        		draw = fcs.next();
+        		if (draw.contains(p))
+        		{
+        			if (draw.isSelected())
+        			{
+        				draw.setSelected(false);
+        				index = selections.indexOf(draw.getRepresents());
+        				selections.remove(index);
+        				return;
+        			}
+        			else
+        			{
+        				draw.setSelected(true);
+        				selections.add(draw.getRepresents());
+        				return;
+        			}
+        		}
+        	}
+        }
+
+
+        if (faceViewState.isBoundarySelectable()) {
+        	ListIterator<Draw> lns = linesDrawList.listIterator();
+        	while (lns.hasNext())
+        	{
+        		draw = lns.next();
+        		if (draw.contains(p))
+        		{
+        			if (draw.isSelected())
+        			{
+        				draw.setSelected(false);
+        				index = selections.indexOf(draw.getRepresents());
+        				selections.remove(index);
+        				return;
+        			}
+        			else
+        			{
+        				draw.setSelected(true);
+        				selections.add(draw.getRepresents());
+        				return;
+        			}
+        		}
+        	}
+        	ListIterator<Draw> qds = quadsDrawList.listIterator();
+        	while(qds.hasNext())
+        	{
+        		draw = qds.next();
+        		if (draw.contains(p))
+        		{
+        			if (draw.isSelected())
+        			{
+        				draw.setSelected(false);
+        				index = selections.indexOf(draw.getRepresents());
+        				selections.remove(index);
+        				return;
+        			}
+        			else
+        			{
+        				draw.setSelected(true);
+        				selections.add(draw.getRepresents());
+        				return;
+        			}
+        		}
+        	}
+
+
+        	ListIterator<Draw> cbs = cubicsDrawList.listIterator();
+        	while(cbs.hasNext())
+        	{
+        		draw = cbs.next();
+        		if (draw.contains(p))
+        		{
+        			if (draw.isSelected())
+        			{
+        				draw.setSelected(false);
+        				index = selections.indexOf(draw.getRepresents());
+        				selections.remove(index);
+        				return;
+        			}
+        			else
+        			{
+        				draw.setSelected(true);
+        				selections.add(draw.getRepresents());
+        				return;
+        			}
+        		}
+        	}  
+
+
+
+        	ListIterator<Draw> cir = circleDrawList.listIterator();
+        	while(cir.hasNext())
+        	{
+        		draw = cir.next();
+        		if (draw.contains(p))
+        		{
+        			if (draw.isSelected())
+        			{
+        				draw.setSelected(false);
+        				index = selections.indexOf(draw.getRepresents());
+        				selections.remove(index);
+        				return;
+        			}
+        			else
+        			{
+        				draw.setSelected(true);
+        				selections.add(draw.getRepresents());
+        				return;
+        			}
+        		}
+        	} 
+
+
+        	ListIterator<Draw> arc = arcDrawList.listIterator();
+        	while(arc.hasNext())
+        	{
+        		draw = arc.next();
+        		if (draw.contains(p))
+        		{
+        			if (draw.isSelected())
+        			{
+        				draw.setSelected(false);
+        				index = selections.indexOf(draw.getRepresents());
+        				selections.remove(index);
+        				return;
+        			}
+        			else
+        			{
+        				draw.setSelected(true);
+        				selections.add(draw.getRepresents());
+        				return;
+        			}
+        		}
+        	}             
             
-           
-            ListIterator<Draw> lns = linesDrawList.listIterator();
-            while(lns.hasNext())
-            {
-            	draw = lns.next();
-            	if (draw.contains(p))
-            	{
-            		if (draw.isSelected())
-            		{
-            			draw.setSelected(false);
-            			index = selections.indexOf(draw.getRepresents());
-            			selections.remove(index);
-            			return;
-            		}
-            		else
-            		{
-            			draw.setSelected(true);
-            			selections.add(draw.getRepresents());
-            			return;
-            		}
-            	}
-            }
-            ListIterator<Draw> qds = quadsDrawList.listIterator();
-            while(qds.hasNext())
-            {
-            	draw = qds.next();
-            	if (draw.contains(p))
-            	{
-            		if (draw.isSelected())
-            		{
-            			draw.setSelected(false);
-            			index = selections.indexOf(draw.getRepresents());
-            			selections.remove(index);
-            			return;
-            		}
-            		else
-            		{
-            			draw.setSelected(true);
-            			selections.add(draw.getRepresents());
-            			return;
-            		}
-            	}
-            }
-
-
-            ListIterator<Draw> cbs = cubicsDrawList.listIterator();
-            while(cbs.hasNext())
-            {
-            	draw = cbs.next();
-            	if (draw.contains(p))
-            	{
-            		if (draw.isSelected())
-            		{
-            			draw.setSelected(false);
-            			index = selections.indexOf(draw.getRepresents());
-            			selections.remove(index);
-            			return;
-            		}
-            		else
-            		{
-            			draw.setSelected(true);
-            			selections.add(draw.getRepresents());
-            			return;
-            		}
-            	}
-            }  
-
-
-
-            ListIterator<Draw> cir = circleDrawList.listIterator();
-            while(cir.hasNext())
-            {
-            	draw = cir.next();
-            	if (draw.contains(p))
-            	{
-            		if (draw.isSelected())
-            		{
-            			draw.setSelected(false);
-            			index = selections.indexOf(draw.getRepresents());
-            			selections.remove(index);
-            			return;
-            		}
-            		else
-            		{
-            			draw.setSelected(true);
-            			selections.add(draw.getRepresents());
-            			return;
-            		}
-            	}
-            } 
-
-
-            ListIterator<Draw> arc = arcDrawList.listIterator();
-            while(arc.hasNext())
-            {
-            	draw = arc.next();
-            	if (draw.contains(p))
-            	{
-            		if (draw.isSelected())
-            		{
-            			draw.setSelected(false);
-            			index = selections.indexOf(draw.getRepresents());
-            			selections.remove(index);
-            			return;
-            		}
-            		else
-            		{
-            			draw.setSelected(true);
-            			selections.add(draw.getRepresents());
-            			return;
-            		}
-            	}
-            }             
-
         } // selection closed faces
 	}
 

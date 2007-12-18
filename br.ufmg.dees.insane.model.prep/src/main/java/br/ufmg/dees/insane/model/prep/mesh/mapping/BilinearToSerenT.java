@@ -49,7 +49,7 @@ public class BilinearToSerenT extends Bilinear {
 	 * @param region The region.
 	 * @param ld The linear divisor.
 	 */
-	public BilinearToSerenT(int nppe, RegionBilinear region, boolean ld) { 
+	public BilinearToSerenT(int nppe, boolean ld, RegionBilinear region) { 
 		this.setNPointsPerElement(nppe);
 		this.setRegion(region);
 		this.setMapPlane(region.getWorkPlane(region.getBoundary1()));

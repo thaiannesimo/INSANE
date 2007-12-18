@@ -45,8 +45,7 @@ public class SetSelectCommand implements Command {
 // *****************************************************************************
 	
     /** This constructor receives a InternalFrame */
-    public SetSelectCommand(InternalInterfaceMesh parent)
-    {
+    public SetSelectCommand(InternalInterfaceMesh parent) {
         this.intFrame = parent;
     }
     
@@ -54,20 +53,24 @@ public class SetSelectCommand implements Command {
 //  ***************************************************************************
 	
     /** The execute method. */
-    public void execute()
-    {
+    public void execute() {
     	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
-    	((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdSelect_msg13") +
-    			                    "   " + bundle.getString("cmdSelect_msg0"));
+    	((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdSelect_msg13")
+    			                   + "   " + bundle.getString("cmdSelect_msg0"));
 
     	intFrame.getView().getViewState().getBoundaryVisualizable().setSelectable(false);
+    	
     	intFrame.getView().getViewState().getFaceVisualizable().setSelectable(true);
+        intFrame.getView().getViewState().getFaceVisualizable().setBoundarySelectable(true);
+    	
         intFrame.getView().getViewState().getEdgeVisualizable().setSelectable(true);
+        
     	intFrame.getView().getViewState().getVertexVisualizable().setSelectable(true);
-    	InternalInterfaceMesh.getBtnSelectBoundary().setBackground(new Color(238,238,238));
-	   	InternalInterfaceMesh.getBtnSelectVertex().setBackground(new Color(238,238,238));
-		InternalInterfaceMesh.getBtnSelectEdge().setBackground(new Color(238,238,238));
-		InternalInterfaceMesh.getBtnSelectFace().setBackground(new Color(238,238,238));
+    	
+    	InternalInterfaceMesh.getBtnSelectBoundary().setBackground(new Color(238, 238, 238));
+	   	InternalInterfaceMesh.getBtnSelectVertex().setBackground(new Color(238, 238, 238));
+		InternalInterfaceMesh.getBtnSelectEdge().setBackground(new Color(238, 238, 238));
+		InternalInterfaceMesh.getBtnSelectFace().setBackground(new Color(238, 238, 238));
    		
         intFrame.getView().getDrawingArea().removeAllCommands();
     	intFrame.getView().getDrawingArea().setClickedCommand(new SelectObjsCommand(intFrame));
