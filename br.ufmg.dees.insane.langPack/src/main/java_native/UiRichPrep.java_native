@@ -833,12 +833,13 @@ public class UiRichPrep extends ListResourceBundle {
 		{"cmdSelect_msg23", "Select only Node"},
 		{"cmdSelect_msg24", "Select only Frame Element"},
 		{"cmdSelect_msg25", "Select only Plane Element"},
-		{"cmdSelect_msg26", "Select only the element's boundary"},
+		{"cmdSelect_msg26", "Divide at N parts.\nSelect only plane elements."},
 		{"cmdSelect_msg27", "All boundaries were selected."},
 		{"cmdSelect_msg28", "Select only one region and \nthe vertices that will define a boundary."},
 		{"cmdSelect_msg28", "To define a boundary, select one\n" +
                             "region, and the end vertices (one or two)."},
-        {"cmdSelect_msg29", "Select only boundary."},                            
+        {"cmdSelect_msg29", "Select only boundary."},    
+        {"cmdSelect_msg30", "Divide at N parts.\nSelect only frame element."},
 
 
 		// Command New
@@ -992,6 +993,9 @@ public class UiRichPrep extends ListResourceBundle {
 		{"cmdDivide_msg1", "The edge was divided into [ "},
 		{"cmdDivide_msg2", " ] parts."},
 		{"cmdDivide_msg3", " new vertex was inserted on the edge."},
+		{"cmdDivide_msg4", "The element " },
+		{"cmdDivide_msg5", " is a L2 element and make boundary with a plane element."
+			              + "\nFirst, use the command [Divide framed element]."},
 
 		// Command Show/Hide
 		{"cmdShow_msg1", "All elements are visible now."},

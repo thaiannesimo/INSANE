@@ -188,15 +188,20 @@ public class MakeBoundaryCommand implements Command, Cloneable {
     				}
     	
     			} else {
-    				LinkedList<Vertex> vertexRegion   = new LinkedList<Vertex>();
+    				LinkedList<Vertex> vertexRegion = new LinkedList<Vertex>();
     				vertexRegion = dataStructure.getVertexFromLoop(region.getLoopList().get(0));
     				vertexRegion.add(vertexRegion.get(0));
+    				
+    				System.out.println("Vertex of region:");
     				
     				Vertex vC = ComputationalGeometry.barycentre(vertexRegion);
     				Vertex vS = vertexSelected.get(0);
     				Vertex vE = vertexSelected.get(vertexSelected.size() - 1);
-    				
+
     				double deter = ComputationalGeometry.crossProduct(vC, vS, vE);
+    				
+    				System.out.println("vS: " + vS.getId() + " vE: " + vE.getId() + " Det: " + deter);
+    				
 
     				if (deter >= 0) {
     	    			bStart = vertexRegion.indexOf(vS);
@@ -222,6 +227,7 @@ public class MakeBoundaryCommand implements Command, Cloneable {
     			// Clearing the selections and update the model
         		controller.unSelectAll();
     			controller.getMeshModel().update();
+    			frame.getStatusBar().addText("\n" + bundle.getString("cmdMakeBoundary_msg1") + message);
     			
     			
     			// Filling the current region.
@@ -237,7 +243,6 @@ public class MakeBoundaryCommand implements Command, Cloneable {
     	        da.repaint();
 
     	        // Finishing the command.
-    			frame.getStatusBar().addText("\n" + bundle.getString("cmdMakeBoundary_msg1") + message);
     			frame.addToUndo((Command) this.clone());
     		} else {
     			String msg = bundle.getString("cmdSelect_msg28");

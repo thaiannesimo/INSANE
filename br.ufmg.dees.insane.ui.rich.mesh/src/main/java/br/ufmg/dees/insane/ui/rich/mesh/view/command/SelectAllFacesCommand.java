@@ -55,11 +55,14 @@ public class SelectAllFacesCommand implements Command {
     
 //*****************************************************************************
 	
-    public void execute()
-    {
+    public void execute() {
     	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
-    	((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdSelect_msg10"));
-    	((MeshPrepController)intFrame.getView().getController()).selectAllParametricElements();
+    	((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdSelect_msg10"));
+    	
+    	intFrame.getView().getController().unSelectAll();
+    	intFrame.getView().getDrawingArea().repaint();
+    	
+    	((MeshPrepController) intFrame.getView().getController()).selectAllParametricElements();
     	intFrame.getView().getDrawingArea().repaint();
     }
 	

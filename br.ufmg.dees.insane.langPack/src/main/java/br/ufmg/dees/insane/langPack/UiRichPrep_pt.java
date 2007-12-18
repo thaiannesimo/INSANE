@@ -101,7 +101,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"uiRemoveHole", "Remover furo"},
 		{"uiDivide", "Dividir em N partes..."},
 		{"uiDivideFrame", "Dividir elemento de barra..."},
-		{"uiDivideBoundary", "Dividir contorno do elemetno..."},
+		{"uiDivideBoundary", "Dividir contorno de elemento..."},
 		{"uiBreak", "Quebrar na posi\u00e7\u00e3o indicada..."},
 		
 		
@@ -832,11 +832,12 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"cmdSelect_msg23", "Selecionar apenas N\u00f3"},
 		{"cmdSelect_msg24", "Selecionar apenas Elemento de Barra"},
 		{"cmdSelect_msg25", "Selecionar apenas Elemento Plano"},
-		{"cmdSelect_msg26", "Selecione apenas o contorno do elemento."},
+		{"cmdSelect_msg26", "Dividir em N partes.\nSelecione apenas elementos planos."},
 		{"cmdSelect_msg27", "Todas as fronteiras foram selecionadas."},
 		{"cmdSelect_msg28", "Para definir uma fronteira, selecione uma\n" +
 				            "regi\u00e3o e os v\u00e9rtices extremos (um ou dois)."},
 		{"cmdSelect_msg29", "Selecionar apenas fronteira."},
+		{"cmdSelect_msg30", "Dividir em N partes.\nSelecione apenas elementos de barra."},
 		
 		
 		// Command New
@@ -998,6 +999,9 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"cmdDivide_msg1", "A aresta foi dividida em [ "},
 		{"cmdDivide_msg2", " ] partes."},
 		{"cmdDivide_msg3", " novos v\u00e9rtices foram inseridos sobre a aresta."},
+		{"cmdDivide_msg4", "O elemento " },
+		{"cmdDivide_msg5", " \u00e9 do tipo L2 e faz fronteira com um elemento plano."
+			              + "\nPrimeiro, use o comando [Dividir elemento de barra]."},
 		
 		
 		// Command Show/Hide

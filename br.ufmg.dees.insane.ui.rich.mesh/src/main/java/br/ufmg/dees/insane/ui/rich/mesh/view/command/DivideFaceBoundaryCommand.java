@@ -70,7 +70,7 @@ public class DivideFaceBoundaryCommand implements Command, Cloneable {
     private MeshPrepController controller;
     private ArrayList<Object> selected = new ArrayList<Object>();
     private ArrayList<Vertex> vertexAdded;
-    private ArrayList<Edge> tempEdgesAdded;
+    private ArrayList<Edge> tempEdgesAdded, edgesSelected;
     private ArrayList<Edge> edgesRemoved;
     private ArrayList<Face> originalFaces, facesToUpdate;
     private HalfEdgeDataStructure dataStructure;
@@ -89,85 +89,76 @@ public class DivideFaceBoundaryCommand implements Command, Cloneable {
 //  ****************************************************************************
 	
     /** The execute method. */
-    public void execute()
-    {
+    public void execute() {
     	String msg = "";
     	Object obj;
-    	this.frame = (InsaneInterface)intFrame.getOwner();
-        this.controller = (MeshPrepController)this.intFrame.getView().getController();
+    	this.frame = (InsaneInterface) intFrame.getOwner();
+        this.controller = (MeshPrepController) this.intFrame.getView().getController();
         this.dataStructure = (this.intFrame.getController().getMeshModel()).getDataStructure();
         this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
         this.selected = controller.getSelection();
         this.vertexAdded = new ArrayList<Vertex>();
         this.edgesRemoved = new ArrayList<Edge>();
+        this.edgesSelected = new ArrayList<Edge>();
         this.originalFaces = new ArrayList<Face>();
         this.facesToUpdate = new ArrayList<Face>();
-     
-		if (!selected.isEmpty())
-		{    
-			DivideEdgesDialog dlg = new DivideEdgesDialog(intFrame);
-			if (dlg.getOptionButton() == 0 )
-			{		
-				this.nParts = dlg.getNumDivisions();
-				
-				ArrayList<Edge> edgesSelected = new ArrayList<Edge>();
-				for (int i=0; i<selected.size(); i++)
-				{
-					obj = selected.get(i);
-					if (obj instanceof Edge) 
-					{
-						Edge edge = (Edge)obj;
-						if (!edgesSelected.contains(edge))
-							{ edgesSelected.add(edge); }
+        	
+		if (!selected.isEmpty()) {
+
+			for (int i = 0; i < selected.size(); i++) {
+				obj = selected.get(i);
+				if (obj instanceof Edge) {
+					Edge edge = (Edge) obj;
+					if (!edgesSelected.contains(edge)) { 
+						edgesSelected.add(edge); 
+					}
+					this.storeFacesWithTheEdge(edge);
+				}
+				if (obj instanceof Face) {
+					Face face = (Face) obj;
+					LinkedList<Edge> edgesFaceList = dataStructure.getEdgesFace(face);
+					for (int j = 0; j < edgesFaceList.size(); j++) {
+						Edge edge = edgesFaceList.get(j);
+						if (!edgesSelected.contains(edge)) { 
+							edgesSelected.add(edge); 
+						}
 						this.storeFacesWithTheEdge(edge);
 					}
-					if (obj instanceof Face) 
-					{
-						Face face = (Face)obj;
-						LinkedList<Edge> edgesFaceList = dataStructure.getEdgesFace(face);
-						for (int j=0; j<edgesFaceList.size(); j++)
-						{
-							Edge edge = edgesFaceList.get(j);
-							if (!edgesSelected.contains(edge))
-								{ edgesSelected.add(edge); }
-							this.storeFacesWithTheEdge(edge);
-						}
-					}
-				} // end of >> for (int i=0; i<selected.size(); i++)
+				}
+			}
+
+			if (!edgesSelected.isEmpty()) {
 				
-				if (!edgesSelected.isEmpty())
-				{
-					for (int i=0; i<edgesSelected.size(); i++)
-					{
+				DivideEdgesDialog dlg = new DivideEdgesDialog(intFrame);
+				
+				if (dlg.getOptionButton() == 0) {
+					this.nParts = dlg.getNumDivisions();
+					
+					for (int i = 0; i < edgesSelected.size(); i++) {
 						Edge edge = edgesSelected.get(i);
 						Curve curve = edge.getShapeCurve();
-						if (curve == null)
-							{ this.divideEdge(edge); }
-						else
-							{ this.divideEdgeWithCurve(edge, curve); }
+						if (curve == null) { 
+							this.divideEdge(edge); 
+						} else { 
+							this.divideEdgeWithCurve(edge, curve); 
+						}
 					}
 					selected.clear();
-					frame.addToUndo((Command)this.clone());
-				} // end of >> if (!edgesSelected.isEmpty())
-				else
-				{
-					msg = bundle.getString("cmdSelect_msg26");
-					frame.getStatusBar().addText(msg);
-					JOptionPane.showMessageDialog(frame, msg,
-			        	    bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
-					
-					CancelCommand cmd = new CancelCommand(intFrame);
-					cmd.execute();
+					frame.addToUndo((Command) this.clone());
+				} else {
+			    	intFrame.getView().getController().unSelectAll();
+			    	intFrame.getView().getDrawingArea().repaint();
 				}
-			} // end of >> if (dlg.getOptionButton() == 0 )
-			else
-			{
-				CancelCommand cmd = new CancelCommand(intFrame);
-				cmd.execute();
+			} else {
+				msg = bundle.getString("cmdSelect_msg26");
+				frame.getStatusBar().addText(msg);
+				JOptionPane.showMessageDialog(frame, msg,
+						bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
+
+		    	intFrame.getView().getController().unSelectAll();
+		    	intFrame.getView().getDrawingArea().repaint();
 			}
-		} // end of >> if (!selected.isEmpty())
-		else
-		{
+		} else {
 			msg = bundle.getString("cmdSelect_msg26");
 			frame.getStatusBar().addText(msg);
 			JOptionPane.showMessageDialog(frame, msg,
@@ -177,18 +168,33 @@ public class DivideFaceBoundaryCommand implements Command, Cloneable {
     
 //  ****************************************************************************
     
-    /** Stores the original faces. */
-    private void storeFacesWithTheEdge(Edge edge)
-    {
+    /** 
+     * Stores the original faces. 
+     * @param edge The edge that will be searched in all faces.
+     */
+    private void storeFacesWithTheEdge(Edge edge) {
 		ArrayList<Face> faceList = dataStructure.getFacesWithTheEdge(edge);
 
-		for (int j=0; j<faceList.size(); j++)
-		{
+		for (int j = 0; j < faceList.size(); j++) {
 			Face face = faceList.get(j);
-			if (!originalFaces.contains(face))
-			{
-				originalFaces.add(face);
-				facesToUpdate.add(face);
+			
+			String faceType = (String) face.getValue("FACETYPE");
+			if (faceType.equalsIgnoreCase("L2")) {
+				
+				String msg = bundle.getString("cmdDivide_msg4") + face.getId()
+				            + bundle.getString("cmdDivide_msg5");
+				
+				frame.getStatusBar().addText(msg);
+				JOptionPane.showMessageDialog(frame, msg,
+						bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);	
+				
+				j = faceList.size();
+				edgesSelected.clear();
+			} else {
+				if (!originalFaces.contains(face)) {
+					originalFaces.add(face);
+					facesToUpdate.add(face);
+				}
 			}
 		}
     }    

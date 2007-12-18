@@ -624,11 +624,16 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	  			itemBreak.setEnabled(false);
 	  			itemL2ToL3OrL4.setEnabled(false);
 	  			itemDivideBoundary.setEnabled(true);
-	  		} else {
+	  		} else if (this.getModel().getCombinedElemType().equalsIgnoreCase("FRAMED")) {
 	  			itemDivideFramed.setEnabled(true);	
 	  			itemBreak.setEnabled(true);
 	  			itemL2ToL3OrL4.setEnabled(true);
 	  			itemDivideBoundary.setEnabled(false);
+	  		} else {
+	  			itemDivideFramed.setEnabled(true);	
+	  			itemBreak.setEnabled(true);
+	  			itemL2ToL3OrL4.setEnabled(true);
+	  			itemDivideBoundary.setEnabled(true);
 	  		}
 		} else {
 			menus.add(getMenuEdit());
@@ -664,11 +669,16 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	  			btnBreak.setEnabled(false);
 	  			btnL3L4.setEnabled(false);
 	  			btnDivideBoundary.setEnabled(true);
-	  		} else {
+	  		} else if (this.getModel().getCombinedElemType().equalsIgnoreCase("FRAMED")) {
 	  			btnDivideFramed.setEnabled(true);
 	  			btnBreak.setEnabled(true);
 	  			btnL3L4.setEnabled(true);
 	  			btnDivideBoundary.setEnabled(false);
+	  		} else {
+	  			btnDivideFramed.setEnabled(true);
+	  			btnBreak.setEnabled(true);
+	  			btnL3L4.setEnabled(true);
+	  			btnDivideBoundary.setEnabled(true);
 	  		}
 		} else {
 			tbs.add(getToolBarFile());

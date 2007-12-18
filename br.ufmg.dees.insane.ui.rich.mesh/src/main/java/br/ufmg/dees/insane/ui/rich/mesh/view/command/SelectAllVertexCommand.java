@@ -44,7 +44,7 @@ public class SelectAllVertexCommand implements Command {
     
 //*****************************************************************************
    
-    /** The empty contructor */
+    /** The empty constructor */
     public SelectAllVertexCommand() {}
     
     /** This constructor receives an internal frame. */
@@ -58,8 +58,12 @@ public class SelectAllVertexCommand implements Command {
     public void execute() 
     {
     	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
-    	((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdSelect_msg11"));
-    	((MeshPrepController)intFrame.getView().getController()).selectAllVertex();
+    	((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdSelect_msg11"));
+    	
+    	intFrame.getView().getController().unSelectAll();
+    	intFrame.getView().getDrawingArea().repaint();
+    	
+    	((MeshPrepController) intFrame.getView().getController()).selectAllVertex();
     	intFrame.getView().getDrawingArea().repaint();
     }
 	
