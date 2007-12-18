@@ -189,25 +189,26 @@ public class Line_3D extends Line {
 		IMatrix b = new IMatrix(1, 3 * d.getNumCol());
 		b.setZero();
 		
-		//Calculating element length, cx, cy, cz and cxz
+		//Calculating element length, cx, cy, cz
 		IPoint3d point1 = new IPoint3d(c.getElement(0, 0), c.getElement(0, 1), c.getElement(0, 2));
 		IPoint3d point2 = new IPoint3d(c.getElement(1, 0), c.getElement(1, 1), c.getElement(1, 2));
-		double l = point1.distance(point2);
-		
-		double cx0 = (c.getElement(1, 0) - c.getElement(0, 0)) / l;
-		double cy0 = (c.getElement(1, 1) - c.getElement(0, 1)) / l;
-		double cz0 = (c.getElement(1, 2) - c.getElement(0, 2)) / l;
-		double sx0 = point2.distance(new IPoint3d(c.getElement(1, 0), 0, 0)) / l;
-		double sy0 = point2.distance(new IPoint3d(0, c.getElement(1, 1), 0)) / l;
-		double sz0 = point2.distance(new IPoint3d(0, 0, c.getElement(1, 2))) / l;
-		
+		double l = point1.distance(point2);		
+		double cx0 = (point2.getX() - point1.getX()) / l;
+		double cy0 = (point2.getY() - point1.getY()) / l;
+		double cz0 = (point2.getZ() - point1.getZ()) / l;
+		double sx0 = point2.distance(new IPoint3d(point2.getX(), point1.getY(), point1.getZ())) / l;
+		double sy0 = point2.distance(new IPoint3d(point1.getX(), point2.getY(), point1.getZ())) / l;
+		double sz0 = point2.distance(new IPoint3d(point1.getX(), point1.getY(), point2.getZ())) / l;
+
+		IPoint3d point1b = new IPoint3d(c.getElement(0, 0) + u.getElement(0, 0), c.getElement(0, 1) + u.getElement(0, 1), c.getElement(0, 2) + u.getElement(0, 2));
 		IPoint3d point2b = new IPoint3d(c.getElement(1, 0) + u.getElement(1, 0), c.getElement(1, 1) + u.getElement(1, 1), c.getElement(1, 2) + u.getElement(1, 2));
-		double cx1 = (c.getElement(1, 0) + u.getElement(1, 0) - c.getElement(0, 0) - u.getElement(0, 0)) / l;
-		double cy1 = (c.getElement(1, 1) + u.getElement(1, 1) - c.getElement(0, 1) - u.getElement(0, 1)) / l;
-		double cz1 = (c.getElement(1, 2) + u.getElement(1, 2) - c.getElement(0, 2) - u.getElement(0, 2)) / l;
-		double sx1 = point2b.distance(new IPoint3d(c.getElement(1, 0) + u.getElement(1, 0), 0, 0)) / l;
-		double sy1 = point2b.distance(new IPoint3d(0, c.getElement(1, 1) + u.getElement(1, 1), 0)) / l;
-		double sz1 = point2b.distance(new IPoint3d(0, 0, c.getElement(1, 2) + u.getElement(1, 2))) / l;
+		double l1 = point1b.distance(point2b);
+		double cx1 = (point2b.getX() - point1b.getX()) / l1;
+		double cy1 = (point2b.getY() - point1b.getY()) / l1;
+		double cz1 = (point2b.getZ() - point1b.getZ()) / l1;
+		double sx1 = point2b.distance(new IPoint3d(point2b.getX(), point1b.getY(), point1b.getZ())) / l1;
+		double sy1 = point2b.distance(new IPoint3d(point1b.getX(), point2b.getY(), point1b.getZ())) / l1;
+		double sz1 = point2b.distance(new IPoint3d(point1b.getX(), point1b.getY(), point2b.getZ())) / l1;
 		
 		double cx2 = cx1 * cx0 + sx1 * sx0;
 		double cy2 = cy1 * cy0 + sy1 * sy0;
@@ -216,23 +217,31 @@ public class Line_3D extends Line {
 		double sx2 = sx1 * cx0 - sx0 * cx1;
 		double sy2 = sy1 * cy0 - sy0 * cy1;
 		double sz2 = sz1 * cz0 - sz0 * cz1;
+				
 		/*
 		System.out.println("cx0 = " + cx0);
+		System.out.println("sy0 = " + sy0);
 		System.out.println("cy0 = " + cy0);
+		System.out.println("sx0 = " + sx0);
 		System.out.println("cz0 = " + cz0);
-		System.out.println("cx0^2 + cy0^2 +cz0^2 = " + (cx0 * cx0 + cy0 * cy0 + cz0 * cz0));
+		System.out.println("sz0 = " + sz0);
+		System.out.println("cx0^2 + cy0^2 + cz0^2 = " + (cx0 * cx0 + cy0 * cy0 + cz0 * cz0));
 		System.out.println(" ");
 		System.out.println("cx1 = " + cx1);
+		System.out.println("sy1 = " + sy1);
 		System.out.println("cy1 = " + cy1);
+		System.out.println("sx1 = " + sx1);
 		System.out.println("cz1 = " + cz1);
-		System.out.println("cx1^2 + cy1^2 +cz1^2 = " + (cx1 * cx1 + cy1 * cy1 + cz1 * cz1));
+		System.out.println("sz1 = " + sz1);
+		System.out.println("cx1^2 + cy1^2 + cz1^2 = " + (cx1 * cx1 + cy1 * cy1 + cz1 * cz1));
 		System.out.println(" ");
 		System.out.println("cx2 = " + cx2);
 		System.out.println("cy2 = " + cy2);
+		System.out.println("sx2 = " + sx2);
+		System.out.println("sy2 = " + sy2);
 		System.out.println("cz2 = " + cz2);
-		System.out.println("cx2^2 + cy2^2 +cz2^2 = " + (cx2 * cx2 + cy2 * cy2 + cz2 * cz2));
-		System.out.println(" ");
-		System.out.println("-----------------------------------------------");
+		System.out.println("sz2 = " + sz2);
+		System.out.println("cx2^2 + cy2^2 + cz2^2 = " + (cx2 * cx2 + cy2 * cy2 + cz2 * cz2));
 		System.out.println(" ");
 		*/
 		/*
@@ -246,11 +255,13 @@ public class Line_3D extends Line {
 		for (int i = 0; i < d.getNumCol(); i++) {
 			b.setElement(0, 3 * i, d.getElement(0, i) * (cx2 - 1));
 			b.setElement(0, 3 * i + 1, d.getElement(0, i) * cy2);
-			b.setElement(0, 3 * i + 2, d.getElement(0, i) * sz2);
+			b.setElement(0, 3 * i + 2, d.getElement(0, i) * cz2);
 		}
 		
 		double jacobian = this.getJacobianTransformation(d, c);
 		b.scale(1 / jacobian);
+		
+		System.out.println(b);
 		
 		return b;
 	}

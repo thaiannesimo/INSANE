@@ -122,15 +122,18 @@ public class Line_2D extends Line {
 		
 		IPoint3d point1 = new IPoint3d(c.getElement(0, 0), c.getElement(0, 1));
 		IPoint3d point2 = new IPoint3d(c.getElement(1, 0), c.getElement(1, 1));
-		double l = point1.distance(point2);
+		double l = point1.distance(point2);		
+		double sin0 = (point2.getY() - point1.getY()) / l;
+		double cos0 = (point2.getX() - point1.getX()) / l;
+
+		IPoint3d point1b = new IPoint3d(c.getElement(0, 0) + u.getElement(0, 0), c.getElement(0, 1) + u.getElement(0, 1));
+		IPoint3d point2b = new IPoint3d(c.getElement(1, 0) + u.getElement(1, 0), c.getElement(1, 1) + u.getElement(1, 1));
+		double l1 = point1b.distance(point2b);
+		double sin1 = (point2b.getY() - point1b.getY()) / l1;
+		double cos1 = (point2b.getX() - point1b.getX()) / l1;
 		
-		double sin0 = (c.getElement(1, 1) - c.getElement(0, 1)) / l;
-		double cos0 = (c.getElement(1, 0) - c.getElement(0, 0)) / l;
-		double sin1 = (c.getElement(1, 1) + u.getElement(1, 1) - c.getElement(0, 1) - u.getElement(0, 1)) / l;
-		double cos1 = (c.getElement(1, 0) + u.getElement(1, 0) - c.getElement(0, 0) - u.getElement(0, 0)) / l;
-		
-		double sin2 = sin1 * cos0 - cos1  * sin0;
-		double cos2 = cos1 * cos0 + sin1  * sin0;
+		double sin2 = sin1 * cos0 - cos1 * sin0;
+		double cos2 = cos1 * cos0 + sin1 * sin0;
 		
 		for (int i = 0; i < d.getNumCol(); i++) {
 			b.setElement(0, 2 * i, d.getElement(0, i) * (cos2 - 1));

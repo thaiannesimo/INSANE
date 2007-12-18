@@ -168,7 +168,7 @@ public class FrameGeometricallyNonLinear extends Frame {
 		FrameElmAnalysis anl = (FrameElmAnalysis) elm.getAnalysisModel();
 		double[] prop = elm.getPropertiesArray();
 		
-		IVector u = this.toOriginalLocal(elm, elm.getCartesianNodalDisplacementsVector());
+		IVector u = this.toLocal(elm, elm.getCartesianNodalDisplacementsVector());
 		
 		IVector vec = anl.getLocalInternalForceVector(prop, u);
 
