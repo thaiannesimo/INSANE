@@ -90,7 +90,6 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.LinearElasticConstMod
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.OnePointConstModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.PolarVonMisesConstModel;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.SmearedCrackingConstModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.VonMisesConstModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegeneration;
@@ -1320,11 +1319,6 @@ public class PersistenceAsXML implements Persistence, Observer {
 											cm = new MicroplaneConstModel();
 											model.add(cm);
 										}
-									} else if (text.equals("SmearedCrackingConstModel")) {
-										if (model.getConstitutiveModel(text) == null) {
-											cm = new SmearedCrackingConstModel();
-											model.add(cm);
-										}
 									} else {
 										throw new Exception("Invalid PointConstitutiveModel");
 									}
@@ -1804,11 +1798,6 @@ public class PersistenceAsXML implements Persistence, Observer {
 							} else if (text.equals("PolarVonMisesConstModel")) {
 								if (model.getConstitutiveModel(text) == null) {
 									cm = new PolarVonMisesConstModel();
-									model.add(cm);
-								}
-							} else if (text.equals("SmearedCrackingConstModel")) {
-								if (model.getConstitutiveModel(text) == null) {
-									cm = new SmearedCrackingConstModel();
 									model.add(cm);
 								}
 							} else {

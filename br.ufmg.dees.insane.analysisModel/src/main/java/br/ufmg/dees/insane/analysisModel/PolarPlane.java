@@ -209,16 +209,18 @@ public abstract class PolarPlane implements AnalysisModel {
 		// TODO Auto-generated method stub
 		return null;
 	}
-		
+	
 	/** {@inheritDoc} */
 	@Override
-	public  IVector getEigenValues(IVector e) {
-		return null;	
+	public IVector getAlmansiInternalVariables(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
+		// TODO Auto-generated method stub
+		return null;
 	}
 
 	/** {@inheritDoc} */
 	@Override
-	public  IMatrix getEigenVectors(IVector e) {
+	public IVector getGreenInternalVariables(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
+		// TODO Auto-generated method stub
 		return null;
 	}
 	

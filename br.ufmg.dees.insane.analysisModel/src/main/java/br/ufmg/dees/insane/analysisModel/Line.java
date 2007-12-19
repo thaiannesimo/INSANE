@@ -340,19 +340,5 @@ public abstract class Line implements Serializable, AnalysisModel {
 		// TODO Auto-generated method stub
 		return null;
 	}
-	
-	/** {@inheritDoc}*/
-	@Override
-	public  IVector getEigenValues(IVector e) {
-		// TODO Auto-generated method stub
-		return null;	
-	}
-
-	/** {@inheritDoc}*/
-	@Override
-	public  IMatrix getEigenVectors(IVector e) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-	
+		
 }

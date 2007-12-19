@@ -122,4 +122,18 @@ public class Line_1D extends Line {
 		return null;
 	}
 	
+	/** {@inheritDoc} */
+	@Override
+	public IVector getAlmansiInternalVariables(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public IVector getGreenInternalVariables(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+	
 }

@@ -544,19 +544,5 @@ public class Axisymmetric extends Plane implements Serializable {
 		
 		return mat;
 	}
-	
-	/** {@inheritDoc} */
-	@Override
-	public  IVector getEigenValues(IVector e) {
-		// TODO Auto-generated method stub
-		return null;	
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public  IMatrix getEigenVectors(IVector e) {
-		// TODO Auto-generated method stub
-		return null;
-	}
 
 }

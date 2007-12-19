@@ -28,7 +28,6 @@ package br.ufmg.dees.insane.analysisModel;
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.util.IMatrix;
-import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.IVector;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
@@ -77,108 +76,42 @@ public class Line_3D extends Line {
 	@Override
 	public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cn) {
 		
-		//Calculating element length, cx, cy, cz and cxz
-		IPoint3d point1 = new IPoint3d(cn.getElement(0, 0), cn.getElement(0, 1), cn.getElement(0, 2));
-		IPoint3d point2 = new IPoint3d(cn.getElement(1, 0), cn.getElement(1, 1), cn.getElement(1, 2));
-		double l = point1.distance(point2);
-		double cx = (cn.getElement(1, 0) - cn.getElement(0, 0)) / l;
-		double cy = (cn.getElement(1, 1) - cn.getElement(0, 1)) / l;
-		double cz = (cn.getElement(1, 2) - cn.getElement(0, 2)) / l;
-		double cxz = java.lang.Math.sqrt(cx * cx + cz * cz);
-
-		//"Default" transformation matrix
 		IMatrix t = new IMatrix(3 * cn.getNumRow(), 3 * cn.getNumRow());
-		IMatrix aux = new IMatrix(3, 3);
-		aux.setZero();
-		//Setting the value of the matrix for a non-vertical element
-		if (cy != 1 && cy != -1) {
-			aux.setElement(0, 0, cx);
-			aux.setElement(0, 1, cy);
-			aux.setElement(0, 2, cz);
-			aux.setElement(1, 0, -cx * cy / cxz);
-			aux.setElement(1, 1, cxz);
-			aux.setElement(1, 2, -cy * cz / cxz);
-			aux.setElement(2, 0, -cz / cxz);
-			aux.setElement(2, 2, cx / cxz);
-		
-		//Setting the value of the matrix for a vertical element
-		} else {
-			aux.setElement(0, 1, cy);
-			aux.setElement(1, 0, -cy);
-			aux.setElement(2, 2, 1);
-		}
-
-		//Inserting the aux matrix at the correct positions
-		for (int i = 0; i < cn.getNumRow(); i++) {
-			aux.copySubMatrix(0, 0, 2, 2, 3 * i, 3 * i, t);
-		}
+		t.setIdentity();
 		
 		return t;
 		
-		/*
-		IMatrix transf = new IMatrix(3 * cn.getNumRow(), 3 * cn.getNumRow());
-		
-		transf.setZero();
-		IMatrix r = new IMatrix(1, 3);
-		r.mul(dl, cn);
-		double moduloR = Math.sqrt(Math.pow(r.getElement(0, 0), 2.0) + Math.pow(r.getElement(0, 1), 2.0) + Math.pow(r.getElement(0, 2), 2.0)); 
-		double n = (r.getElement(0, 2) / moduloR);
-		IMatrix aux = new IMatrix(3, 3);
-		aux.setZero();
-
-		//Setting the value of the matrix for an element whose local x axis is not parallel to the global z axis
-		if (n != 1 && n != -1) {
-
-			//Setting the value of the variable l, m, n and d
-			double l = (r.getElement(0, 0) / moduloR);
-			double m = (r.getElement(0, 1) / moduloR);
-			double d = Math.sqrt(Math.pow(l, 2) + Math.pow(m, 2));
-
-			//Setting the value of the aux matrix
-			aux.setElement(0, 0, l);
-			aux.setElement(0, 1, m);
-			aux.setElement(0, 2, n);
-			aux.setElement(1, 0, -m / d);
-			aux.setElement(1, 1, l / d);
-			aux.setElement(2, 0, -l * n / d);
-			aux.setElement(2, 1, -m * n / d);
-			aux.setElement(2, 2, d);
-		
-		//Setting the value of the matrix for an element whose positive local x axis is parallel to the global positive z axis
-		} else if (n == 1) {
-			//Setting the value of the aux matrix
-			aux.setElement(0, 2, 1);
-			aux.setElement(1, 1, 1);
-			aux.setElement(2, 0, -1);
-		
-		//Setting the value of the matrix for an element whose positive local x axis opposites the global positive z axis
-		} else {
-			//Setting the value of the aux matrix
-			aux.setElement(0, 2, -1);
-			aux.setElement(1, 1, 1);
-			aux.setElement(2, 0, 1);
-		}
-
-		//Inserting the aux matrix at the correct positions
-		for (int i = 0; i < cn.getNumRow(); i++) {
-			aux.copySubMatrix(0, 0, 2, 2, 3 * i, 3 * i, transf);
-		}
-		return (transf);
-		*/
 	}
 	
 	/** {@inheritDoc}*/
 	@Override
 	public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
 		
+		// B = (1/J)^2 * X^T * N'^T * N'
 		IMatrix b = new IMatrix(1, 3 * d.getNumCol());
 		b.setZero();
+		
+		IMatrix derivedN = new IMatrix(3, 3 * d.getNumCol());
+		derivedN.setZero();
 		for (int i = 0; i < d.getNumCol(); i++) {
-			b.setElement(0, 3 * i, d.getElement(0, i));
+			derivedN.setElement(0, 3 * i, d.getElement(0, i));
+			derivedN.setElement(1, 3 * i + 1, d.getElement(0, i));
+			derivedN.setElement(2, 3 * i + 2, d.getElement(0, i));
 		}
+		
+		IMatrix xt = new IMatrix(1, 3 * d.getNumCol());
+		for (int i = 0; i < d.getNumCol(); i++) {
+			xt.setElement(0, 3 * i, c.getElement(i, 0));
+			xt.setElement(0, 3 * i + 1, c.getElement(i, 1));
+			xt.setElement(0, 3 * i + 2, c.getElement(i, 2));
+		}
+		
+		IMatrix aux = new IMatrix(3 * d.getNumCol(), 3 * d.getNumCol());
+		aux.mulTransposeLeft(derivedN, derivedN);
+		b.mul(xt, aux);
 				
 		double jacobian = this.getJacobianTransformation(d, c);
-		b.scale(1 / jacobian);
+		b.scale(1 / (jacobian * jacobian));
 		
 		return b;
 	}
@@ -186,84 +119,36 @@ public class Line_3D extends Line {
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
+		
+
+		// B = (1/J)^2 * U^T * N'^T * N'
 		IMatrix b = new IMatrix(1, 3 * d.getNumCol());
 		b.setZero();
 		
-		//Calculating element length, cx, cy, cz
-		IPoint3d point1 = new IPoint3d(c.getElement(0, 0), c.getElement(0, 1), c.getElement(0, 2));
-		IPoint3d point2 = new IPoint3d(c.getElement(1, 0), c.getElement(1, 1), c.getElement(1, 2));
-		double l = point1.distance(point2);		
-		double cx0 = (point2.getX() - point1.getX()) / l;
-		double cy0 = (point2.getY() - point1.getY()) / l;
-		double cz0 = (point2.getZ() - point1.getZ()) / l;
-		double sx0 = point2.distance(new IPoint3d(point2.getX(), point1.getY(), point1.getZ())) / l;
-		double sy0 = point2.distance(new IPoint3d(point1.getX(), point2.getY(), point1.getZ())) / l;
-		double sz0 = point2.distance(new IPoint3d(point1.getX(), point1.getY(), point2.getZ())) / l;
-
-		IPoint3d point1b = new IPoint3d(c.getElement(0, 0) + u.getElement(0, 0), c.getElement(0, 1) + u.getElement(0, 1), c.getElement(0, 2) + u.getElement(0, 2));
-		IPoint3d point2b = new IPoint3d(c.getElement(1, 0) + u.getElement(1, 0), c.getElement(1, 1) + u.getElement(1, 1), c.getElement(1, 2) + u.getElement(1, 2));
-		double l1 = point1b.distance(point2b);
-		double cx1 = (point2b.getX() - point1b.getX()) / l1;
-		double cy1 = (point2b.getY() - point1b.getY()) / l1;
-		double cz1 = (point2b.getZ() - point1b.getZ()) / l1;
-		double sx1 = point2b.distance(new IPoint3d(point2b.getX(), point1b.getY(), point1b.getZ())) / l1;
-		double sy1 = point2b.distance(new IPoint3d(point1b.getX(), point2b.getY(), point1b.getZ())) / l1;
-		double sz1 = point2b.distance(new IPoint3d(point1b.getX(), point1b.getY(), point2b.getZ())) / l1;
+		IMatrix derivedN = new IMatrix(3, 3 * d.getNumCol());
+		derivedN.setZero();
+		for (int i = 0; i < d.getNumCol(); i++) {
+			derivedN.setElement(0, 3 * i, d.getElement(0, i));
+			derivedN.setElement(1, 3 * i + 1, d.getElement(0, i));
+			derivedN.setElement(2, 3 * i + 2, d.getElement(0, i));
+		}
 		
-		double cx2 = cx1 * cx0 + sx1 * sx0;
-		double cy2 = cy1 * cy0 + sy1 * sy0;
-		double cz2 = cz1 * cz0 + sz1 * sz0;
+		IMatrix ut = new IMatrix(1, 3 * d.getNumCol());
+		for (int i = 0; i < d.getNumCol(); i++) {
+			ut.setElement(0, 3 * i, u.getElement(i, 0));
+			ut.setElement(0, 3 * i + 1, u.getElement(i, 1));
+			ut.setElement(0, 3 * i + 2, u.getElement(i, 2));
+		}
 		
-		double sx2 = sx1 * cx0 - sx0 * cx1;
-		double sy2 = sy1 * cy0 - sy0 * cy1;
-		double sz2 = sz1 * cz0 - sz0 * cz1;
+		IMatrix aux = new IMatrix(3 * d.getNumCol(), 3 * d.getNumCol());
+		aux.mulTransposeLeft(derivedN, derivedN);
+		b.mul(ut, aux);
 				
-		/*
-		System.out.println("cx0 = " + cx0);
-		System.out.println("sy0 = " + sy0);
-		System.out.println("cy0 = " + cy0);
-		System.out.println("sx0 = " + sx0);
-		System.out.println("cz0 = " + cz0);
-		System.out.println("sz0 = " + sz0);
-		System.out.println("cx0^2 + cy0^2 + cz0^2 = " + (cx0 * cx0 + cy0 * cy0 + cz0 * cz0));
-		System.out.println(" ");
-		System.out.println("cx1 = " + cx1);
-		System.out.println("sy1 = " + sy1);
-		System.out.println("cy1 = " + cy1);
-		System.out.println("sx1 = " + sx1);
-		System.out.println("cz1 = " + cz1);
-		System.out.println("sz1 = " + sz1);
-		System.out.println("cx1^2 + cy1^2 + cz1^2 = " + (cx1 * cx1 + cy1 * cy1 + cz1 * cz1));
-		System.out.println(" ");
-		System.out.println("cx2 = " + cx2);
-		System.out.println("cy2 = " + cy2);
-		System.out.println("sx2 = " + sx2);
-		System.out.println("sy2 = " + sy2);
-		System.out.println("cz2 = " + cz2);
-		System.out.println("sz2 = " + sz2);
-		System.out.println("cx2^2 + cy2^2 + cz2^2 = " + (cx2 * cx2 + cy2 * cy2 + cz2 * cz2));
-		System.out.println(" ");
-		*/
-		/*
-		for (int i = 0; i < d.getNumCol(); i++) {
-			b.setElement(0, 3 * i, d.getElement(0, i) * (cx2 - 1));
-			b.setElement(0, 3 * i + 1, d.getElement(0, i) * cy2);
-			b.setElement(0, 3 * i + 2, d.getElement(0, i) * cz2);
-		}
-		*/
-		
-		for (int i = 0; i < d.getNumCol(); i++) {
-			b.setElement(0, 3 * i, d.getElement(0, i) * (cx2 - 1));
-			b.setElement(0, 3 * i + 1, d.getElement(0, i) * cy2);
-			b.setElement(0, 3 * i + 2, d.getElement(0, i) * cz2);
-		}
-		
 		double jacobian = this.getJacobianTransformation(d, c);
-		b.scale(1 / jacobian);
-		
-		System.out.println(b);
+		b.scale(1 / (jacobian * jacobian));
 		
 		return b;
+		
 	}
 
 	/** {@inheritDoc} */
@@ -301,6 +186,100 @@ public class Line_3D extends Line {
 	@Override
 	public IMatrix modifyNonLinearInternalVariablesOperator(IMatrix e, IMatrix p) {
 		return e;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IVector getAlmansiInternalVariables(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
+		IMatrix ucn = new IMatrix(c.getNumRow(), c.getNumCol());
+		ucn.add(c, u);
+		IMatrix displ = new IMatrix(u.getNumRow() * u.getNumCol(), 1);
+		int k = 0;
+		for (int i = 0; i < u.getNumRow(); i++) {
+			for (int j = 0; j < u.getNumCol(); j++) {
+				displ.setElement(k, 0, u.getElement(i, j));
+				k++;
+			}
+		}
+		
+		// Linear Fraction
+		IMatrix t = this.getTransformationMatrix(d, ucn);
+		IMatrix matrixB = this.getInternalVariablesOperator(d, d2, n, ucn);
+		this.modifyInternalVariablesOperator(matrixB, null);
+		
+		IMatrix displ2 = new IMatrix(t.getNumRow(), displ.getNumCol());
+		displ2.mul(t, displ);
+		IMatrix linearIntVar = new IMatrix(matrixB.getNumRow(), 1);
+		linearIntVar.mul(matrixB, displ2);
+		
+		// Non-Linear Fraction
+		IMatrix derivedN = new IMatrix(3, 3 * d.getNumCol());
+		derivedN.setZero();
+		for (int i = 0; i < d.getNumCol(); i++) {
+			derivedN.setElement(0, 3 * i, d.getElement(0, i));
+			derivedN.setElement(1, 3 * i + 1, d.getElement(0, i));
+			derivedN.setElement(2, 3 * i + 2, d.getElement(0, i));
+		}
+		double jacobian = this.getJacobianTransformation(d, c);
+		derivedN.scale(1 / jacobian);
+		derivedN.mul(displ2);
+		
+		IMatrix aux1 = new IMatrix(1, 1);
+		aux1.mulTransposeLeft(derivedN, derivedN);
+		
+		IVector nonLinearIntVar = new IVector(1);
+		nonLinearIntVar.setElement(0, aux1.getElement(0, 0));
+		nonLinearIntVar.scale(-0.5);
+		nonLinearIntVar.setElement(0, nonLinearIntVar.getElement(0) + linearIntVar.getElement(0, 0));
+		
+		return nonLinearIntVar;
+		
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public IVector getGreenInternalVariables(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
+		IMatrix displ = new IMatrix(u.getNumRow() * u.getNumCol(), 1);
+		int k = 0;
+		for (int i = 0; i < u.getNumRow(); i++) {
+			for (int j = 0; j < u.getNumCol(); j++) {
+				displ.setElement(k, 0, u.getElement(i, j));
+				k++;
+			}
+		}
+		
+		// Linear Fraction
+		IMatrix t = this.getTransformationMatrix(d, c);
+		IMatrix matrixB = this.getInternalVariablesOperator(d, d2, n, c);
+		this.modifyInternalVariablesOperator(matrixB, null);
+		
+		IMatrix displ2 = new IMatrix(t.getNumRow(), displ.getNumCol());
+		displ2.mul(t, displ);
+		IMatrix linearIntVar = new IMatrix(matrixB.getNumRow(), 1);
+		linearIntVar.mul(matrixB, displ2);
+		
+		// Non-Linear Fraction
+		IMatrix derivedN = new IMatrix(3, 3 * d.getNumCol());
+		derivedN.setZero();
+		for (int i = 0; i < d.getNumCol(); i++) {
+			derivedN.setElement(0, 3 * i, d.getElement(0, i));
+			derivedN.setElement(1, 3 * i + 1, d.getElement(0, i));
+			derivedN.setElement(2, 3 * i + 2, d.getElement(0, i));
+		}
+		double jacobian = this.getJacobianTransformation(d, c);
+		derivedN.scale(1 / jacobian);
+		derivedN.mul(displ2);
+		
+		IMatrix aux1 = new IMatrix(1, 1);
+		aux1.mulTransposeLeft(derivedN, derivedN);
+		
+		IVector nonLinearIntVar = new IVector(1);
+		nonLinearIntVar.setElement(0, aux1.getElement(0, 0));
+		nonLinearIntVar.scale(0.5);
+		nonLinearIntVar.setElement(0, nonLinearIntVar.getElement(0) + linearIntVar.getElement(0, 0));
+		
+		return nonLinearIntVar;
+		
 	}
 	
 }
