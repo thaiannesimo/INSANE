@@ -1,31 +1,29 @@
 /*
- * > /*
- >  * INSANE - Interactive Structural Analysis Environment
- >  *
- >  * Copyright (C) 2003-2004
- >  * Universidade Federal de Minas Gerais
- >  * Escola de Engenharia
- >  * Departamento de Engenharia de Estruturas
- >  *
- >  * Author's email :     insane@dees.ufmg.br
- >  * Author's Website :   http://www.dees.ufmg.br/insane
- >  *
- >  * This program is free software; you can redistribute it and/or
- >  * modify it under the terms of the GNU General Public License
- >  * as published by the Free Software Foundation; either version 2
- >  * of the License, or any later version.
- >  *
- >  * This program is distributed in the hope that it will be useful,
- >  * but WITHOUT ANY WARRANTY; without even the implied warranty of
- >  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- >  * GNU General Public License for more details.
- >  *
- >  * You should have received a copy of the GNU General Public License
- >  * along with this program; if not, write to the Free Software
- >  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-
- > 1307, USA.
+ * INSANE - Interactive Structural Analysis Environment
  *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.learn.controller;
 
 import java.awt.Point;
@@ -52,16 +50,16 @@ import br.ufmg.dees.insane.util.IPoint3d;
  * @author Fernandez, Luiz Henrique & Pitangueira, Roque
  * @since july 2007
  */
-public class LearnController extends Controller{
+public class LearnController extends Controller {
 
 	private Assembler assembler;
 	private ArrayList<Vertex> points = new ArrayList<Vertex>();
 	private final HashMap<Element, ArrayList<Object>> elementsData = new HashMap<Element, ArrayList<Object>>();
 
-	public LearnController(){
+	public LearnController() {
 	}
 
-	public LearnController(IView view,Assembler assembler) {
+	public LearnController(IView view, Assembler assembler) {
 		this.setView(view);
 		this.assembler = assembler;
 		computeBarycenter();
@@ -85,22 +83,22 @@ public class LearnController extends Controller{
 	}
 
 	@Override
-	public void init(){
+	public void init() {
 		this.clearComposers();
 
-		RestraintsComposer restraintsComposer = new RestraintsComposer(this.getView(),this.assembler);
+		RestraintsComposer restraintsComposer = new RestraintsComposer(this.getView(), this.assembler);
 		this.addComposer(restraintsComposer);
 
-		ElementsComposer elementsComposer = new ElementsComposer(this.getView(),this.assembler);
+		ElementsComposer elementsComposer = new ElementsComposer(this.getView(), this.assembler);
 		this.addComposer(elementsComposer);
 
-		NodesComposer nodesComposer = new NodesComposer(this.getView(),this.assembler);
+		NodesComposer nodesComposer = new NodesComposer(this.getView(), this.assembler);
 		this.addComposer(nodesComposer);
 
-		GaussComposer gaussComposer = new GaussComposer(this.getView(),this.assembler);
+		GaussComposer gaussComposer = new GaussComposer(this.getView(), this.assembler);
 		this.addComposer(gaussComposer);
 
-		ElementLoadsComposer elementLoadComposer = new ElementLoadsComposer(this.getView(),this.assembler);
+		ElementLoadsComposer elementLoadComposer = new ElementLoadsComposer(this.getView(), this.assembler);
 		this.addComposer(elementLoadComposer);
 
 		NodalLoadsComposer nodalLoadsComposer = new NodalLoadsComposer(this.getView(), this.assembler);
@@ -109,14 +107,14 @@ public class LearnController extends Controller{
 		AxisComposer axisComposer = new AxisComposer(this.getView());
 		this.addComposer(axisComposer);
 
-		EquationsComposer equationsComposer = new EquationsComposer(this.getView(),this.assembler);
+		EquationsComposer equationsComposer = new EquationsComposer(this.getView(), this.assembler);
 		this.addComposer(equationsComposer);
 
-		PointsComposer pointsComposer = new PointsComposer(this.getView(),this.assembler);
+		PointsComposer pointsComposer = new PointsComposer(this.getView(), this.assembler);
 		this.addComposer(pointsComposer);
 	}
 
-	public void initData(){
+	public void initData() {
 		ListIterator<Element> elmIt = assembler.getModel().getElementsList().listIterator();
 		while (elmIt.hasNext()) {
 			Element element = elmIt.next();
@@ -132,14 +130,14 @@ public class LearnController extends Controller{
 	}
 
 	@Override
-	public Vertex computeBarycenter(){
+	public Vertex computeBarycenter() {
 		ArrayList<Node> nodes = this.getAssembler().getModel().getNodesList();
 		ArrayList<Vertex> vertices = new ArrayList<Vertex>();
 		Iterator<Node> it = nodes.iterator();
 		int cont = 0;
-		while(it.hasNext()){
+		while (it.hasNext()) {
 			Node node = it.next();
-			Vertex v = new Vertex(""+cont++,node.getPoint());
+			Vertex v = new Vertex("" + cont++, node.getPoint());
 			vertices.add(v);
 		}
 		this.setBarycenter(ComputationalGeometry.barycentre(vertices));
@@ -148,7 +146,7 @@ public class LearnController extends Controller{
 	}
 
 	@Override
-	protected Rectangle2D.Double findMinMax(){
+	protected Rectangle2D.Double findMinMax() {
 		ArrayList<Node> nodesList = this.assembler.getModel().getNodesList();
 		IPoint3d pI = nodesList.get(0).getPoint();
 
@@ -158,26 +156,25 @@ public class LearnController extends Controller{
 		double yMax = pI.getY();
 
 		Iterator<Node> it = nodesList.iterator();
-		while(it.hasNext()){
+		while (it.hasNext()) {
 
 			Node temp = it.next();
 
-			if(temp.getPoint().getX()>xMax){
+			if (temp.getPoint().getX() > xMax) {
 				xMax = temp.getPoint().getX();
 			}
-			if(temp.getPoint().getY()>yMax){
+			if (temp.getPoint().getY() > yMax) {
 				yMax = temp.getPoint().getY();
 			}
-
-			if(temp.getPoint().getX()<xMin){
+			if (temp.getPoint().getX() < xMin) {
 				xMin = temp.getPoint().getX();
 			}
-			if(temp.getPoint().getY()<yMin){
+			if (temp.getPoint().getY() < yMin) {
 				yMin = temp.getPoint().getY();
 			}
 		}
 
-		Rectangle2D.Double r = new Rectangle2D.Double(xMin, yMin, Math.abs(xMax-xMin), Math.abs(yMax-yMin));
+		Rectangle2D.Double r = new Rectangle2D.Double(xMin, yMin, Math.abs(xMax - xMin), Math.abs(yMax - yMin));
 
 		return r;
 	}
@@ -186,22 +183,22 @@ public class LearnController extends Controller{
 		return ((ElementsComposer) this.getComposer(ElementsComposer.ELEMENTS_COMPOSER)).containsElements(p3d);
 	}
 
-	public ArrayList<Vertex> getVertexSelection(Element element){
+	public ArrayList<Vertex> getVertexSelection(Element element) {
 		ArrayList<Vertex> vertexSelection = new ArrayList<Vertex>();
 
 		ArrayList<Object> data = elementsData.get(element);
-		for(int j = 0; j < this.getSelections().size(); j++) {
-			if (data.contains(this.getSelections().get(j))){
+		for (int j = 0; j < this.getSelections().size(); j++) {
+			if (data.contains(this.getSelections().get(j))) {
 				Vertex vertex = new Vertex();
-				if (this.getSelections().get(j) instanceof Node){
-					vertex.setCoords(element.getNaturalCoords(((Node)this.getSelections().get(j)).getPoint()));
-					vertex.setId("Node "+((Node)this.getSelections().get(j)).getLabel());
+				if (this.getSelections().get(j) instanceof Node) {
+					vertex.setCoords(element.getNaturalCoords(((Node) this.getSelections().get(j)).getPoint()));
+					vertex.setId("Node " + ((Node) this.getSelections().get(j)).getLabel());
 				} else if (this.getSelections().get(j) instanceof Degeneration) {
-					vertex.setCoords(((Degeneration)this.getSelections().get(j)).getRepresentation().getNaturalcoords().toDouble());
-					vertex.setId("Gauss "+((Degeneration)this.getSelections().get(j)).getLabel());
-				} else if (this.getSelections().get(j) instanceof Vertex){
-					vertex.setCoords(element.getNaturalCoords(((Vertex)this.getSelections().get(j)).getCoords()));
-					vertex.setId(((Vertex)this.getSelections().get(j)).getId());
+					vertex.setCoords(((Degeneration) this.getSelections().get(j)).getRepresentation().getNaturalcoords().toDouble());
+					vertex.setId("Gauss " + ((Degeneration) this.getSelections().get(j)).getLabel());
+				} else if (this.getSelections().get(j) instanceof Vertex) {
+					vertex.setCoords(element.getNaturalCoords(((Vertex) this.getSelections().get(j)).getCoords()));
+					vertex.setId(((Vertex) this.getSelections().get(j)).getId());
 				}
 				vertexSelection.add(vertex);
 			}
@@ -211,13 +208,13 @@ public class LearnController extends Controller{
 
 	public ArrayList<Element> getElementsSelection() {
 		ArrayList<Element> elementsSelection = new ArrayList<Element>();
-		for(int count = 0; count < this.getSelections().size(); count++) {
-			if (this.getSelections().get(count) instanceof Element){
-				elementsSelection.add((Element)this.getSelections().get(count));
+		for (int count = 0; count < this.getSelections().size(); count++) {
+			if (this.getSelections().get(count) instanceof Element) {
+				elementsSelection.add((Element) this.getSelections().get(count));
 			}
 		}
 
-		if (elementsSelection.size() < 1){
+		if (elementsSelection.size() < 1) {
 			elementsSelection = assembler.getModel().getElementsList();
 		}
 
@@ -226,9 +223,9 @@ public class LearnController extends Controller{
 
 	public ArrayList<Node> getNodesSelection() {
 		ArrayList<Node> nodesSelection = new ArrayList<Node>();
-		for(int count = 0; count < this.getSelections().size(); count++) {
-			if (this.getSelections().get(count) instanceof Node){
-				nodesSelection.add((Node)this.getSelections().get(count));
+		for (int count = 0; count < this.getSelections().size(); count++) {
+			if (this.getSelections().get(count) instanceof Node) {
+				nodesSelection.add((Node) this.getSelections().get(count));
 			}
 		}
 		return nodesSelection;
@@ -236,19 +233,19 @@ public class LearnController extends Controller{
 
 	public ArrayList<Vertex> getPointsSelection() {
 		ArrayList<Vertex> pointsSelection = new ArrayList<Vertex>();
-		for(int count = 0; count < this.getSelections().size(); count++) {
-			if (this.getSelections().get(count) instanceof Vertex){
-				pointsSelection.add((Vertex)this.getSelections().get(count));
+		for (int count = 0; count < this.getSelections().size(); count++) {
+			if (this.getSelections().get(count) instanceof Vertex) {
+				pointsSelection.add((Vertex) this.getSelections().get(count));
 			}
 		}
 		return pointsSelection;
 	}
 
-	public void setPoints(ArrayList<Vertex> points){
+	public void setPoints(ArrayList<Vertex> points) {
 		this.points = points;
 	}
 
-	public ArrayList<Vertex> getPoints(){
+	public ArrayList<Vertex> getPoints() {
 		return points;
 	}
 
@@ -268,17 +265,17 @@ public class LearnController extends Controller{
 		}
 	}
 
-	public void unSelectAllElements(){
+	public void unSelectAllElements() {
 		this.getComposer(ElementsComposer.ELEMENTS_COMPOSER).unSelectAll();
 	}
 
-	public void unSelectAllPoints(){
+	public void unSelectAllPoints() {
 		this.getComposer(PointsComposer.POINTS_COMPOSER).unSelectAll();
 		this.getComposer(GaussComposer.GAUSS_COMPOSER).unSelectAll();
 		this.getComposer(NodesComposer.NODES_COMPOSER).unSelectAll();
 	}
 
-	public void unSelecAll(){
+	public void unSelecAll() {
 	}
 
 	@Override
@@ -312,4 +309,4 @@ public class LearnController extends Controller{
 	public List<ArrayList<Object>> removeSelection() {
 		return null;
 	}
-}//End of this class
+}

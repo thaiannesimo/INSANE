@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.learn.view.dialog;
 
 import java.text.DecimalFormat;
@@ -44,11 +45,6 @@ import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
 import br.ufmg.dees.insane.util.IVector;
 import br.ufmg.dees.insane.util.MismatchedSizeException;
 
-/**
- * @author Fern�ndez, Luiz
- * @since September 2007
- */
-
 public class ElementCompleteForcesDialog {
 
 	private InternalInterfaceLearn parent;
@@ -62,8 +58,8 @@ public class ElementCompleteForcesDialog {
 	}
 
 	private void execute() {
-		ListIterator<Element> elmIt = ((LearnController)parent.getView().getController()).getElementsSelection().listIterator();
-		while(elmIt.hasNext()){
+		ListIterator<Element> elmIt = ((LearnController) parent.getView().getController()).getElementsSelection().listIterator();
+		while (elmIt.hasNext()) {
 			Element elm = elmIt.next();
 
 			IVector fe = null;
@@ -76,7 +72,7 @@ public class ElementCompleteForcesDialog {
 			}
 
 			DecimalField[][] feField = new DecimalField[fe.getSize()][1];
-			for (int i = 0; i < fe.getSize(); i++){
+			for (int i = 0; i < fe.getSize(); i++) {
 				feField[i][0] = new DecimalField(fe.getElement(i), 7, formatNumber());
 				feField[i][0].setBorder(BorderFactory.createEmptyBorder());
 				feField[i][0].setHorizontalAlignment(SwingConstants.CENTER);
@@ -85,15 +81,15 @@ public class ElementCompleteForcesDialog {
 
 			MatrixPanel feVector = new MatrixPanel(feField);
 			HypothesisPanel f = new HypothesisPanel(feVector, "f", "=");
-			dialog.addTab(bundle.getString("uiMsgElement")+" "+elm.getLabel(), f);
+			dialog.addTab(bundle.getString("uiMsgElement") + " " + elm.getLabel(), f);
 		}
 	}
 
-	public void showDialog(){
+	public void showDialog() {
 		dialog.showDialog(parent, bundle.getString("uiElementCompleteForcesDialog"));
 	}
 
-	private NumberFormat formatNumber(){
+	private NumberFormat formatNumber() {
 		DecimalFormat fmt = new DecimalFormat();
 		DecimalFormatSymbols fsym = new DecimalFormatSymbols();
 		fsym.setDecimalSeparator('.');

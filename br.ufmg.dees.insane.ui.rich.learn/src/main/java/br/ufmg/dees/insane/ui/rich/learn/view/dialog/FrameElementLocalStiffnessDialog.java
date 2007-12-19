@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.learn.view.dialog;
 
 import java.text.DecimalFormat;
@@ -45,11 +46,6 @@ import br.ufmg.dees.insane.ui.rich.learn.controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
 import br.ufmg.dees.insane.util.IMatrix;
 
-/**
- * @author Fern�ndez, Luiz
- * @since September 2007
- */
-
 public class FrameElementLocalStiffnessDialog {
 
 	private InternalInterfaceLearn parent;
@@ -63,17 +59,17 @@ public class FrameElementLocalStiffnessDialog {
 	}
 
 	private void execute() {
-		ListIterator<Element> elmIt = ((LearnController)parent.getView().getController()).getElementsSelection().listIterator();
-		while(elmIt.hasNext()){
+		ListIterator<Element> elmIt = ((LearnController) parent.getView().getController()).getElementsSelection().listIterator();
+		while (elmIt.hasNext()) {
 			Element elm = elmIt.next();
 
 			//Stiffness Matrix
-			IMatrix kLocalMatrix = ((FrameElmAnalysis)elm.getAnalysisModel()).getLocalStiffnessMatrix(((FrameElement)elm).getPropertiesArray());
+			IMatrix kLocalMatrix = ((FrameElmAnalysis) elm.getAnalysisModel()).getLocalStiffnessMatrix(((FrameElement) elm).getPropertiesArray());
 
 			DecimalField[][] kLocalMatrixField = new DecimalField[kLocalMatrix.getNumRow()][kLocalMatrix.getNumCol()];
-			for(int i =0; i< kLocalMatrix.getNumRow(); i++){
-				for(int j=0; j< kLocalMatrix.getNumCol(); j++){
-					kLocalMatrixField[i][j] = new DecimalField(kLocalMatrix.getElement(i,j), 7, formatNumber());
+			for (int i = 0; i < kLocalMatrix.getNumRow(); i++) {
+				for (int j = 0; j < kLocalMatrix.getNumCol(); j++) {
+					kLocalMatrixField[i][j] = new DecimalField(kLocalMatrix.getElement(i, j), 7, formatNumber());
 					kLocalMatrixField[i][j].setBorder(BorderFactory.createEmptyBorder());
 					kLocalMatrixField[i][j].setHorizontalAlignment(SwingConstants.CENTER);
 					kLocalMatrixField[i][j].setEditable(false);
@@ -82,15 +78,15 @@ public class FrameElementLocalStiffnessDialog {
 
 			MatrixPanel kMatrixDlg = new MatrixPanel(kLocalMatrixField);
 			HypothesisPanel f = new HypothesisPanel(kMatrixDlg, "k", "=");
-			dialog.addTab(bundle.getString("uiMsgElement")+" "+elm.getLabel(), f);
+			dialog.addTab(bundle.getString("uiMsgElement") + " " + elm.getLabel(), f);
 		}
 	}
 
-	public void showDialog(){
+	public void showDialog() {
 		dialog.showDialog(parent, bundle.getString("uiFrameElementLocalStiffnessDialog"));
 	}
 
-	private NumberFormat formatNumber(){
+	private NumberFormat formatNumber() {
 		DecimalFormat fmt = new DecimalFormat();
 		DecimalFormatSymbols fsym = new DecimalFormatSymbols();
 		fsym.setDecimalSeparator('.');

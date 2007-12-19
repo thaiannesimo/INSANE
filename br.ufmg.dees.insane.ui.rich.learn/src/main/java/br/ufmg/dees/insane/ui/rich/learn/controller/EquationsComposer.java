@@ -1,3 +1,29 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+
 package br.ufmg.dees.insane.ui.rich.learn.controller;
 
 import java.awt.Graphics2D;
@@ -19,9 +45,7 @@ import br.ufmg.dees.insane.ui.rich.learn.view.LearnViewState;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.pointValues.PointValues;
 
-//********************************************************************************************************
-
-public class EquationsComposer implements Composable{
+public class EquationsComposer implements Composable {
 
 	private Assembler assembler;
 	private IView view;
@@ -29,117 +53,106 @@ public class EquationsComposer implements Composable{
 	public static final String EQUATIONS_COMPOSER = "EQUATIONS_COMPOSER";
 	private NodalLoadVisualizable nodalLoadVisualizable;
 
-//	********************************************************************************************************
-
-	public EquationsComposer(){
+	public EquationsComposer() {
 	}
 
-//	********************************************************************************************************
-
-	public EquationsComposer(IView view, Assembler assembler){
+	public EquationsComposer(IView view, Assembler assembler) {
 		this.view = view;
 		this.assembler = assembler; 
-		this.nodalLoadVisualizable = ((LearnViewState)view.getViewState()).getEquationsVisualizable();
+		this.nodalLoadVisualizable = ((LearnViewState) view.getViewState()).getEquationsVisualizable();
 	}
-
-//	********************************************************************************************************
 
 	public void compose() {
 		equationsDraw = new ArrayList<Draw>();
 		ArrayList<Node> nodes = ((LearnController) view.getController()).getNodesSelection();
 
 		Iterator<Node> it = nodes.iterator();
-		while(it.hasNext()){
+		while (it.hasNext()) {
 			Node node = it.next();
 			PointValues pv = node.getNodeValues(Node.EQUATIONS);
 
-			if(pv!=null){
+			if (pv != null) {
 
 				PointValues labels = node.getNodeValues(Node.DOF_LABELS);
-				for(int j=0;j<labels.getSize();j++){
+				for (int j = 0; j < labels.getSize(); j++) {
 					//Equations	DX
-					if(labels.getStringPointValue(j).equals("Dx")){
-						if(pv.getIntPointValue(j) > 0){
+					if (labels.getStringPointValue(j).equals("Dx")) {
+						if (pv.getIntPointValue(j) > 0) {
 							NodalLoadDraw draw = new NodalLoadDraw.FX(node.getPoint(), this.view, node);
 							draw.setRepresents(node);
 							draw.setAngle(0);
-							draw.setLabel(""+pv.getIntPointValue(j));
+							draw.setLabel("" + pv.getIntPointValue(j));
 							draw.setLoadColor(nodalLoadVisualizable.getColorRX());
 							equationsDraw.add(draw);
 						}
 					}
 					//Equations	DY
-					if(labels.getStringPointValue(j).equals("Dy")){
-						if (pv.getIntPointValue(j) > 0){
+					if (labels.getStringPointValue(j).equals("Dy")) {
+						if  (pv.getIntPointValue(j) > 0) {
 							NodalLoadDraw draw = new NodalLoadDraw.FY(node.getPoint(), this.view, node);
 							draw.setRepresents(node);
 							draw.setAngle(0);
-							draw.setLabel(""+pv.getIntPointValue(j));
+							draw.setLabel("" + pv.getIntPointValue(j));
 							draw.setLoadColor(nodalLoadVisualizable.getColorRY());
 							equationsDraw.add(draw);
 						}
 					}
 					//Equations	DZ
-					if(labels.getStringPointValue(j).equals("Dz")){
-						if(pv.getIntPointValue(j) > 0){
+					if  (labels.getStringPointValue(j).equals("Dz")) {
+						if  (pv.getIntPointValue(j) > 0) {
 							NodalLoadDraw draw = new NodalLoadDraw.FZ(node.getPoint(), this.view, node);
 							draw.setRepresents(node);
 							draw.setAngle(0);
-							draw.setLabel(""+pv.getIntPointValue(j));
+							draw.setLabel("" + pv.getIntPointValue(j));
 							draw.setLoadColor(nodalLoadVisualizable.getColorRZ());
 							equationsDraw.add(draw);
 						}
 					}
 					//Equations	RX
-					if(labels.getStringPointValue(j).equals("Rx")){
-						if(pv.getIntPointValue(j) > 0){
+					if  (labels.getStringPointValue(j).equals("Rx")) {
+						if  (pv.getIntPointValue(j) > 0) {
 							NodalLoadDraw draw = new NodalLoadDraw.MX(node.getPoint(), this.view, node);
 							draw.setRepresents(node);
 							draw.setAngle(0);
-							draw.setLabel(""+pv.getIntPointValue(j));
+							draw.setLabel("" + pv.getIntPointValue(j));
 							draw.setLoadColor(nodalLoadVisualizable.getColorMX());
 							equationsDraw.add(draw);
 						}
 					}
 					//Equations	RY
-					if(labels.getStringPointValue(j).equals("Ry")){
-						if(pv.getIntPointValue(j) > 0){
+					if   (labels.getStringPointValue(j).equals("Ry")) {
+						if   (pv.getIntPointValue(j) > 0) {
 							NodalLoadDraw draw = new NodalLoadDraw.MY(node.getPoint(), this.view, node);
 							draw.setRepresents(node);
 							draw.setAngle(0);
-							draw.setLabel(""+pv.getIntPointValue(j));
+							draw.setLabel("" + pv.getIntPointValue(j));
 							draw.setLoadColor(nodalLoadVisualizable.getColorMY());
 							equationsDraw.add(draw);
 						}
 					}
 					//Equations	RZ
-					if(labels.getStringPointValue(j).equals("Rz")){
-						if(pv.getIntPointValue(j) > 0){
+					if   (labels.getStringPointValue(j).equals("Rz")) {
+						if  (pv.getIntPointValue(j) > 0) {
 							NodalLoadDraw draw = new NodalLoadDraw.MZ(node.getPoint(), this.view, node);
 							draw.setRepresents(node);
 							draw.setAngle(0);
-							draw.setLabel(""+pv.getIntPointValue(j));
+							draw.setLabel("" + pv.getIntPointValue(j));
 							draw.setLoadColor(nodalLoadVisualizable.getColorMZ());
 							equationsDraw.add(draw);
 						}
 					}
 				}
-			}//end loop vertices
+			} 
 		}
 	}
 
-//	********************************************************************************************************
-
 	public boolean contains(Point2D arg0) {
-		// TODO Auto-generated method stub
 		return false;
 	}
 
-//	********************************************************************************************************
-
 	public void draw(Graphics2D g) {
 		ListIterator<Draw> sts = equationsDraw.listIterator();
-		while(sts.hasNext()) {
+		while (sts.hasNext()) {
 			Draw draw = sts.next();
 
 			draw.setLabelColor(nodalLoadVisualizable.getLabelColor());
@@ -153,33 +166,19 @@ public class EquationsComposer implements Composable{
 		}
 	}
 
-//	********************************************************************************************************
-
 	public void select(Point arg0) {
-		// TODO Auto-generated method stub
-
 	}
-
-//	********************************************************************************************************
 
 	public void selectAll() {
-		// TODO Auto-generated method stub
-
 	}
-
-//	********************************************************************************************************
 
 	public Assembler getAssembler() {
 		return assembler;
 	}
 
-//	********************************************************************************************************
-
 	public void setAssembler(Assembler assembler) {
 		this.assembler = assembler;
 	}
-
-//	********************************************************************************************************
 
 	public String getLabel() {
 		return EquationsComposer.EQUATIONS_COMPOSER;
@@ -187,7 +186,6 @@ public class EquationsComposer implements Composable{
 
 	@Override
 	public boolean contains(IPoint3d arg0) {
-		// TODO Auto-generated method stub
 		return false;
 	}
 
@@ -197,15 +195,11 @@ public class EquationsComposer implements Composable{
 
 	@Override
 	public Visualizable getVisualizable() {
-		// TODO Auto-generated method stub
 		return nodalLoadVisualizable;
 	}
 
 	@Override
 	public void setVisualizable(Visualizable visualizable) {
 		this.nodalLoadVisualizable = (NodalLoadVisualizable) visualizable;
-		
 	}
-
-//	********************************************************************************************************
 }

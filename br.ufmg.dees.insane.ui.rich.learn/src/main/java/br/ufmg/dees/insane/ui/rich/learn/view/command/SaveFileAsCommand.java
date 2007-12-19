@@ -5,25 +5,25 @@
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
- *
- * Author's email :     insane@dees.ufmg.br
- * Author's Website :   http://www.insane.dees.ufmg.br
- *
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation; either version 2
  * of the License, or any later version.
- *
+ * 
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
- *
+ * 
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
- *
  */
+
 package br.ufmg.dees.insane.ui.rich.learn.view.command;
 
 import java.awt.Toolkit;
@@ -41,72 +41,54 @@ import br.ufmg.dees.insane.ui.rich.learn.controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
 import br.ufmg.dees.insane.ui.rich.learn.view.LearnViewState;
 
-/**
- * This class is a implementation of the interface Command. its unabled to undo
- * or redo. its "execute" method verify the existence of a model, and if that is
- * one, it calls a file chooser to set the models name and the save routine is
- * called.
- * @author Penna, Samuel & Fonseca, Flavio & Pitangueira, Roque
- * @since 05/07/2006
- * @see postp_view.command.Command
- */
-public class SaveFileAsCommand implements Command{
+public class SaveFileAsCommand implements Command {
 
 	private InternalInterfaceLearn parent;
 	private final JFileChooser fileChooser = new JFileChooser();
 	private final ExtensionFileFilter filter = new ExtensionFileFilter("learn", "INSANE-Learn Files");
 	private boolean validFile;
 
-	/**
-	 * Creates new SaveAsFileCommand and sets the FileFilter to FileChooser.
-	 * @param parent The JFrame parent.
-	 */
 	public SaveFileAsCommand(InternalInterfaceLearn parent){
 		this.parent = parent;
 		fileChooser.setFileFilter(filter);
 	}
 
-	/**
-	 * Saves the current model accordding to ModelState name. Prompts a dialog
-	 * to choose another model name.
-	 * @see gui.command.Command#execute()
-	 */
-	public void execute(){
+	public void execute() {
 		validFile = false;
-		while(!validFile){
+		while (!validFile) {
 			fileChooser.setCurrentDirectory(new File(this.parent.getView().getViewState().getPath()));
 			fileChooser.setDialogTitle("Save as");
-			if(fileChooser.showSaveDialog(parent) == JFileChooser.APPROVE_OPTION){
+			if (fileChooser.showSaveDialog(parent) == JFileChooser.APPROVE_OPTION) {
 				// Getting the file name
 				String s = fileChooser.getSelectedFile().getName();
 				// Getting the file extension
 				String ext = new String();
 				int i = s.lastIndexOf('.');
-				if(i > 0 && i < s.length() - 1){
+				if (i > 0 && i < s.length() - 1) {
 					ext = s.substring(i + 1).toLowerCase();
 				}
 				// Comparing the extension
-				if(ext.equals("")){
+				if (ext.equals("")) {
 					s = s + ".learn";
 					File file = fileChooser.getSelectedFile();
 					// Changing the file in case of no good extensions
 					fileChooser.setSelectedFile(new File(file.getParent() + File.separator + s));
 				}
 				// Checks if the file exists
-				if(fileChooser.getSelectedFile().exists()){
-					if(this.parent.getView().getViewState().getPath().equals(fileChooser.getSelectedFile().getPath())){
+				if (fileChooser.getSelectedFile().exists()) {
+					if (this.parent.getView().getViewState().getPath().equals(fileChooser.getSelectedFile().getPath())) {
 						validFile = true;
-					}else{
+					} else {
 						int value = 10;
 						value = JOptionPane.showConfirmDialog(parent, "File \"" + fileChooser.getSelectedFile().getPath() + "\" exists.\nDo you want to replace it?", "Warning", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
-						if(value == JOptionPane.YES_OPTION){
+						if (value == JOptionPane.YES_OPTION) {
 							validFile = true;
 						}
 					}
-				}else{
+				} else {
 					validFile = true;
 				}
-			}else{
+			} else {
 				return;
 			}
 		}
@@ -116,22 +98,19 @@ public class SaveFileAsCommand implements Command{
 		parent.getView().getViewState().setName(fileChooser.getSelectedFile().getName());
 	}
 
-	/**
-	 * Writes model on disc using a FileOutputStream and an ObjectOutputStream.
-	 */
-	private void save(){
-		try{
+	private void save() {
+		try {
 			FileOutputStream serialStream = new FileOutputStream(fileChooser.getSelectedFile());
 			ObjectOutputStream stream = new ObjectOutputStream(serialStream);
 
 			LearnFile file = new LearnFile();
 			file.setModel(this.parent.getAssembler().getModel());
-			file.setPoints(((LearnController)this.parent.getView().getController()).getPoints());
-			file.setViewState((LearnViewState)this.parent.getView().getViewState());
+			file.setPoints(((LearnController) this.parent.getView().getController()).getPoints());
+			file.setViewState((LearnViewState) this.parent.getView().getViewState());
 
 			stream.writeObject(file);
 			serialStream.flush();
-		}catch(Exception exc){
+		} catch (Exception exc) {
 
 			System.out.print(exc);
 
@@ -140,17 +119,9 @@ public class SaveFileAsCommand implements Command{
 		}
 	}
 
-	/**
-	 * Impossible to undo - not implemented.
-	 */
-	public void undo(){
+	public void undo() {
 	}
 
-	/**
-	 * Impossible to redo - not implemented.
-	 */
-	public void redo(){
+	public void redo() {
 	}
-
-//	*****************************************************************************
 }

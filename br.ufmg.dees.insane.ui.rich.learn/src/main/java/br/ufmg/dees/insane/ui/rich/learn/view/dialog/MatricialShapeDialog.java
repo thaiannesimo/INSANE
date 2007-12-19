@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -46,11 +46,6 @@ import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
 
-/**
- * @author Fern�ndez, Luiz
- * @since September 2007
- */
-
 public class MatricialShapeDialog {
 
 	private final InternalInterfaceLearn parent;
@@ -64,34 +59,34 @@ public class MatricialShapeDialog {
 	}
 
 	private void execute() {
-		ListIterator<Element> elmIt = ((LearnController)parent.getView().getController()).getElementsSelection().listIterator();
-		while(elmIt.hasNext()){
+		ListIterator<Element> elmIt = ((LearnController) parent.getView().getController()).getElementsSelection().listIterator();
+		while(elmIt.hasNext()) {
 			Element elm = elmIt.next();
-			ListIterator<Vertex> pointIt = ((LearnController)parent.getView().getController()).getVertexSelection(elm).listIterator();
+			ListIterator<Vertex> pointIt = ((LearnController) parent.getView().getController()).getVertexSelection(elm).listIterator();
 			while (pointIt.hasNext()) {
 				Vertex point = pointIt.next();
 				double[] nc = point.getCoords().getCoords();
 				IVector shape = elm.getShape().getShapeFunction(nc, elm.getCartesianNodalCoordsMatrix());
-				IMatrix N = elm.getAnalysisModel().getStateVariablesOperator(elm.getShape().getDerivedShapeFunction(nc, elm.getCartesianNodalCoordsMatrix()), shape, elm.getCartesianNodalCoordsMatrix());
+				IMatrix matrixN = elm.getAnalysisModel().getStateVariablesOperator(elm.getShape().getDerivedShapeFunction(nc, elm.getCartesianNodalCoordsMatrix()), shape, elm.getCartesianNodalCoordsMatrix());
 
-				DecimalField[][] nMatrix = new DecimalField[N.getNumRow()][N.getNumCol()];
-				for(int i =0; i< N.getNumRow(); i++){
-					for(int j=0; j<N.getNumCol(); j++){
-						nMatrix[i][j] = new DecimalField(N.getElement(i,j), 7, formatNumber());
+				DecimalField[][] nMatrix = new DecimalField[matrixN.getNumRow()][matrixN.getNumCol()];
+				for (int i = 0; i < matrixN.getNumRow(); i++) {
+					for (int j = 0; j < matrixN.getNumCol(); j++) {
+						nMatrix[i][j] = new DecimalField(matrixN.getElement(i, j), 7, formatNumber());
 						nMatrix[i][j].setBorder(BorderFactory.createEmptyBorder());
 						nMatrix[i][j].setHorizontalAlignment(SwingConstants.CENTER);
 						nMatrix[i][j].setEditable(false);
 					}
 				}
 
-				MatrixPanel NMatrixDlg = new MatrixPanel(nMatrix);
-				HypothesisPanel f = new HypothesisPanel(NMatrixDlg, "N", "=");
-				dialog.addTab(bundle.getString("uiMsgElement")+" "+elm.getLabel()+" \u2192 " +point.getId(), f);
+				MatrixPanel matrixNDlg = new MatrixPanel(nMatrix);
+				HypothesisPanel f = new HypothesisPanel(matrixNDlg, "N", "=");
+				dialog.addTab(bundle.getString("uiMsgElement") + " " + elm.getLabel() + " \u2192 " + point.getId(), f);
 			}
 		}
 	}
 
-	private NumberFormat formatNumber(){
+	private NumberFormat formatNumber() {
 		DecimalFormat fmt = new DecimalFormat();
 		DecimalFormatSymbols fsym = new DecimalFormatSymbols();
 		fsym.setDecimalSeparator('.');
@@ -100,12 +95,11 @@ public class MatricialShapeDialog {
 		return fmt;
 	}
 
-	public void showDialog(){
+	public void showDialog() {
 		dialog.showDialog(parent, bundle.getString("uiMatricialShapeDialog"));
 	}
 
 	public int getNumberOfTabs() {
 		return dialog.getTablePane().getTabCount();
 	}
-
 }

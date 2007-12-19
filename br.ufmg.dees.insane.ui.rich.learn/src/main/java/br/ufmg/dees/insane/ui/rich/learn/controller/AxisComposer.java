@@ -1,3 +1,29 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+
 package br.ufmg.dees.insane.ui.rich.learn.controller;
 
 import java.awt.Graphics2D;
@@ -14,41 +40,30 @@ import br.ufmg.dees.insane.draw.AxisDrawLocal;
 import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.util.IPoint3d;
 
-//********************************************************************************************************
-
-public class AxisComposer implements Composable{
+public class AxisComposer implements Composable {
 
 	private IView view;
 	private AxisVisualizable axisVisualizable;
 	private ArrayList<Draw> axis  = new ArrayList<Draw>();
 	public static final String AXIS_COMPOSER = "AXIS_COMPOSER";
 
-//	********************************************************************************************************	
-
-	public AxisComposer(){
+	public AxisComposer() {
 	}
 
-//	********************************************************************************************************
-
-	public AxisComposer(IView view){
+	public AxisComposer(IView view) {
 		this.view = view;
 		this.axisVisualizable = view.getViewState().getAxisVisualizable();
 	}
-
-//	********************************************************************************************************
 
 	public void compose() {
 		axis = new ArrayList<Draw>();
 		double x, y, z;
 
-        if (view.getViewState().getAxisAtBaricenter())
-        {
+        if (view.getViewState().getAxisAtBaricenter()) {
             x = view.getController().getBarycenter().getCoords().getX();
             y = view.getController().getBarycenter().getCoords().getY();
             z = view.getController().getBarycenter().getCoords().getZ();
-        }
-        else
-        {
+        } else {
             x = view.getViewState().getAxisXPosition();
             y = view.getViewState().getAxisYPosition();
             z = view.getViewState().getAxisZPosition();
@@ -56,13 +71,13 @@ public class AxisComposer implements Composable{
 
         IPoint3d pt = new IPoint3d(x, y, z);
         
-        AxisDrawLocal axisDraw = new AxisDrawLocal(pt,this.view,pt);
+        AxisDrawLocal axisDraw = new AxisDrawLocal(pt, this.view, pt);
         axis.add(axisDraw);
 	}
 
 	public void draw(Graphics2D g) {
 		ListIterator<Draw> pts = axis.listIterator();
-		while(pts.hasNext()) {
+		while (pts.hasNext()) {
 			AxisDrawLocal ed = (AxisDrawLocal) pts.next();
 			ed.setScale(view.getViewState().getAxisMarkSize());
 			ed.draw(g);
@@ -70,35 +85,23 @@ public class AxisComposer implements Composable{
 
 	}
 	
-//	********************************************************************************************************
-
 	public void select(Point p) {
 	}
-
-//	********************************************************************************************************
 
 	public void selectAll() {
 	}
 
-//	********************************************************************************************************
-
-	public boolean contains(Point2D p2d){
+	public boolean contains(Point2D p2d) {
 		return false;
 	}
-
-//	********************************************************************************************************
 
 	public IView getView() {
 		return view;
 	}
 
-//	********************************************************************************************************
-
 	public void setView(IView view) {
 		this.view = view;
 	}
-
-//	********************************************************************************************************
 
 	public String getLabel() {
 		return AxisComposer.AXIS_COMPOSER;
@@ -113,7 +116,6 @@ public class AxisComposer implements Composable{
 
 	@Override
 	public Visualizable getVisualizable() {
-		// TODO Auto-generated method stub
 		return axisVisualizable;
 	}
 
@@ -121,8 +123,4 @@ public class AxisComposer implements Composable{
 	public void setVisualizable(Visualizable visualizable) {
 		this.axisVisualizable = (AxisVisualizable) visualizable;		
 	}
-
-
-
-//	********************************************************************************************************
 }

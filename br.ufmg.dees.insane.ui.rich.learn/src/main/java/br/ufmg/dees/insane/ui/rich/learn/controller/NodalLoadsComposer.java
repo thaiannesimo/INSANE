@@ -5,25 +5,25 @@
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
- *
- * Author's email :     insane@dees.ufmg.br
- * Author's Website :   http://www.insane.dees.ufmg.br
- *
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation; either version 2
  * of the License, or any later version.
- *
+ * 
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
- *
+ * 
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
- *
  */
+
 package br.ufmg.dees.insane.ui.rich.learn.controller;
 
 import java.awt.Graphics2D;
@@ -43,7 +43,7 @@ import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.pointValues.PointValues;
 
-public class NodalLoadsComposer implements Composable{
+public class NodalLoadsComposer implements Composable {
 
 	private IView view;
 	private Assembler assembler;
@@ -51,125 +51,125 @@ public class NodalLoadsComposer implements Composable{
 	private ArrayList<Draw> nodalLoadsDraw = new ArrayList<Draw>();
 	public static final String NODAL_LOADS_COMPOSER = "NODAL_LOADS_COMPOSER";
 
-	public NodalLoadsComposer(){
+	public NodalLoadsComposer() {
 	}
 
-	public NodalLoadsComposer(IView view, Assembler assembler){
+	public NodalLoadsComposer(IView view, Assembler assembler) {
 		this.view = view;
 		this.nodalLoadVisualizable = view.getViewState().getNodalLoadVisualizable();
 		this.assembler = assembler;
 	}
 
-	public void compose(){
+	public void compose() {
 		nodalLoadsDraw = new ArrayList<Draw>();
 
 		Iterator<Node> it = this.assembler.getModel().getNodesList().iterator();
-		while(it.hasNext()){
+		while (it.hasNext()) {
 			Node node = it.next();
 			PointValues pv = node.getNodeValues(Node.DUAL_VARIABLE);
 
-			if(pv!=null){
+			if (pv != null) {
 
 				PointValues labels = node.getNodeValues(Node.DOF_LABELS);
-				for(int j=0;j<labels.getSize();j++){
+				for (int j = 0; j < labels.getSize(); j++) {
 					//Nodal Load RX
-					if(labels.getStringPointValue(j).equals("Dx")){
+					if (labels.getStringPointValue(j).equals("Dx")) {
 						NodalLoadDraw draw = new NodalLoadDraw.FX(node.getPoint(), this.view, node);
 						draw.setLabelOn(nodalLoadVisualizable.isLabelOn());
 						draw.setLoadColor(nodalLoadVisualizable.getColorRX());
-						if(((Double)pv.getPointValue(j)) > 0){
+						if (((Double) pv.getPointValue(j)) > 0) {
 							draw.setAngle(0);
-							draw.setLabel(""+((Double)pv.getPointValue(j)));
+							draw.setLabel("" + ((Double) pv.getPointValue(j)));
 							nodalLoadsDraw.add(draw);
-						}else if(((Double)pv.getPointValue(j)) < 0){
+						} else if (((Double) pv.getPointValue(j)) < 0) {
 							draw.setAngle(Math.PI);
-							draw.setLabel(""+((Double)pv.getPointValue(j)));
+							draw.setLabel("" + ((Double) pv.getPointValue(j)));
 							nodalLoadsDraw.add(draw);
 						}
 					}
 					//Nodal Load RY
-					if(labels.getStringPointValue(j).equals("Dy")){
+					if (labels.getStringPointValue(j).equals("Dy")) {
 						NodalLoadDraw draw = new NodalLoadDraw.FY(node.getPoint(), this.view, node);
 						draw.setLabelOn(nodalLoadVisualizable.isLabelOn());
 						draw.setLoadColor(nodalLoadVisualizable.getColorRY());
-						if(((Double)pv.getPointValue(j)) > 0){
+						if (((Double) pv.getPointValue(j)) > 0) {
 							draw.setAngle(0);
-							draw.setLabel(""+((Double)pv.getPointValue(j)));
+							draw.setLabel("" + ((Double) pv.getPointValue(j)));
 							nodalLoadsDraw.add(draw);
-						}else if(((Double)pv.getPointValue(j)) < 0){
+						} else if (((Double) pv.getPointValue(j)) < 0) {
 							draw.setAngle(Math.PI);
-							draw.setLabel(""+((Double)pv.getPointValue(j)));
+							draw.setLabel("" + ((Double) pv.getPointValue(j)));
 							nodalLoadsDraw.add(draw);
 						}
 					}
 					//Nodal Load RZ
-					if(labels.getStringPointValue(j).equals("Dz")){
+					if (labels.getStringPointValue(j).equals("Dz")) {
 						NodalLoadDraw draw = new NodalLoadDraw.FZ(node.getPoint(), this.view, node);
 						draw.setLabelOn(nodalLoadVisualizable.isLabelOn());
 						draw.setLoadColor(nodalLoadVisualizable.getColorRZ());
-						if(((Double)pv.getPointValue(j)) > 0){
+						if (((Double) pv.getPointValue(j)) > 0) {
 							draw.setAngle(0);
-							draw.setLabel(""+((Double)pv.getPointValue(j)));
+							draw.setLabel("" + ((Double) pv.getPointValue(j)));
 							nodalLoadsDraw.add(draw);
-						}else if(((Double)pv.getPointValue(j)) < 0){
+						} else if (((Double) pv.getPointValue(j)) < 0) {
 							draw.setAngle(Math.PI);
-							draw.setLabel(""+((Double)pv.getPointValue(j)));
+							draw.setLabel("" + ((Double) pv.getPointValue(j)));
 							nodalLoadsDraw.add(draw);
 						}
 					}
 					//Nodal Load MX
-					if(labels.getStringPointValue(j).equals("Rx")){
+					if (labels.getStringPointValue(j).equals("Rx")) {
 						NodalLoadDraw draw = new NodalLoadDraw.MX(node.getPoint(), this.view, node);
 						draw.setLabelOn(nodalLoadVisualizable.isLabelOn());
 						draw.setLoadColor(nodalLoadVisualizable.getColorMX());
-						if(((Double)pv.getPointValue(j)) > 0){
+						if (((Double) pv.getPointValue(j)) > 0) {
 							draw.setAngle(0);
-							draw.setLabel(""+((Double)pv.getPointValue(j)));
+							draw.setLabel("" + ((Double) pv.getPointValue(j)));
 							nodalLoadsDraw.add(draw);
-						}else if(((Double)pv.getPointValue(j)) < 0){
+						} else if (((Double) pv.getPointValue(j)) < 0) {
 							draw.setAngle(Math.PI);
-							draw.setLabel(""+((Double)pv.getPointValue(j)));
+							draw.setLabel("" + ((Double) pv.getPointValue(j)));
 							nodalLoadsDraw.add(draw);
 						}
 					}
 					//Nodal Load MY
-					if(labels.getStringPointValue(j).equals("Ry")){
+					if (labels.getStringPointValue(j).equals("Ry")) {
 						NodalLoadDraw draw = new NodalLoadDraw.MY(node.getPoint(), this.view, node);
 						draw.setLabelOn(nodalLoadVisualizable.isLabelOn());
 						draw.setLoadColor(nodalLoadVisualizable.getColorMY());
-						if(((Double)pv.getPointValue(j)) > 0){
+						if (((Double) pv.getPointValue(j)) > 0) {
 							draw.setAngle(0);
-							draw.setLabel(""+((Double)pv.getPointValue(j)));
+							draw.setLabel("" + ((Double) pv.getPointValue(j)));
 							nodalLoadsDraw.add(draw);
-						}else if(((Double)pv.getPointValue(j)) < 0){
+						} else if (((Double) pv.getPointValue(j)) < 0) {
 							draw.setAngle(Math.PI);
-							draw.setLabel(""+((Double)pv.getPointValue(j)));
+							draw.setLabel("" + ((Double) pv.getPointValue(j)));
 							nodalLoadsDraw.add(draw);
 						}
 					}
 					//Nodal Load MZ
-					if(labels.getStringPointValue(j).equals("Rz")){
+					if (labels.getStringPointValue(j).equals("Rz")) {
 						NodalLoadDraw draw = new NodalLoadDraw.MZ(node.getPoint(), this.view, node);
 						draw.setLabelOn(nodalLoadVisualizable.isLabelOn());
 						draw.setLoadColor(nodalLoadVisualizable.getColorMZ());
-						if(((Double)pv.getPointValue(j)) > 0){
+						if (((Double) pv.getPointValue(j)) > 0) {
 							draw.setAngle(0);
-							draw.setLabel(""+((Double)pv.getPointValue(j)));
+							draw.setLabel("" + ((Double) pv.getPointValue(j)));
 							nodalLoadsDraw.add(draw);
-						}else if(((Double)pv.getPointValue(j)) < 0){
+						} else if (((Double) pv.getPointValue(j)) < 0) {
 							draw.setAngle(Math.PI);
-							draw.setLabel(""+((Double)pv.getPointValue(j)));
+							draw.setLabel("" + ((Double) pv.getPointValue(j)));
 							nodalLoadsDraw.add(draw);
 						}
 					}
 				}
-			}//end loop vertices
+			}
 		}
 	}
 
-	public void draw(Graphics2D g){
+	public void draw(Graphics2D g) {
 		ListIterator<Draw> sts = nodalLoadsDraw.listIterator();
-		while(sts.hasNext()){
+		while (sts.hasNext()) { 
 			Draw draw = sts.next();
 
 			draw.setLabelColor(nodalLoadVisualizable.getLabelColor());
@@ -184,13 +184,13 @@ public class NodalLoadsComposer implements Composable{
 		}
 	}
 
-	public void select(Point arg0){
+	public void select(Point arg0) {
 	}
 
-	public void selectAll(){
+	public void selectAll() {
 	}
 
-	public String getLabel(){
+	public String getLabel() {
 		return NodalLoadsComposer.NODAL_LOADS_COMPOSER;
 	}
 
@@ -203,7 +203,6 @@ public class NodalLoadsComposer implements Composable{
 
 	@Override
 	public Visualizable getVisualizable() {
-		// TODO Auto-generated method stub
 		return nodalLoadVisualizable;
 	}
 
@@ -212,6 +211,4 @@ public class NodalLoadsComposer implements Composable{
 		this.nodalLoadVisualizable = (NodalLoadVisualizable) visualizable;
 		
 	}
-
-}// end of this class
-
+}

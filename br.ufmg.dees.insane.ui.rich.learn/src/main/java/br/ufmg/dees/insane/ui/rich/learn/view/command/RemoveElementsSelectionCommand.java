@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -23,46 +23,30 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.learn.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.ui.rich.learn.controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
 
-/** Command which prepares the Interface to receive data to add points.
- *
- * @author Fern�ndez, Luiz
- * @since September 2007
- */
 public class RemoveElementsSelectionCommand implements Command {
 
 	private InternalInterfaceLearn parent;
 
-	public RemoveElementsSelectionCommand(InternalInterfaceLearn parent)
-	{
+	public RemoveElementsSelectionCommand(InternalInterfaceLearn parent) {
 		this.parent = parent;
 	}    
 
-	/** The execute method.
-	 * Prepares the Interface to receive data to add points.
-	 */
-	public void execute(){
-		((LearnController)parent.getView().getController()).unSelectAllElements();
+	public void execute() {
+		((LearnController) parent.getView().getController()).unSelectAllElements();
 		
 		parent.getView().getDrawingArea().repaint();
 	}
 
-//	****************************************************************************
-
-	/** Impossible to undo - not implemented. */
 	public void undo() {
 	}
 
-//	****************************************************************************
-
-	/** Impossible to redo - not implemented. */
 	public void redo() {
 	}
-
-//	****************************************************************************    
-}  // end of this class
+}

@@ -1,4 +1,29 @@
-/* Created on 07/05/2005 */
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+
 package PROVISORIO;
 
 import java.awt.BorderLayout;
@@ -11,15 +36,9 @@ import javax.swing.SwingConstants;
 
 import br.ufmg.dees.insane.commons.view.MatrixPanel;
 
-/**
-* @author Fernández, Luiz Henrique
-* @since August 2007
-*/
-
 public class HypothesisPanel extends JPanel {
 
 	private static final long serialVersionUID = 1L;
-	
 	private JPanel panel1;
 	private JPanel panel2;
 	private JPanel panel3;
@@ -31,9 +50,9 @@ public class HypothesisPanel extends JPanel {
 	private JPanel panelOperator2;
 	private JPanel panelOperator3;
 	
-	public HypothesisPanel(MatrixPanel dlg1 ,String dlgName1, String operator1,
-			   MatrixPanel dlg2, String dlgName2, String operator2,
-			   MatrixPanel dlg3, String dlgName3){
+	public HypothesisPanel(MatrixPanel dlg1, String dlgName1, String operator1,
+			MatrixPanel dlg2, String dlgName2, String operator2,
+			MatrixPanel dlg3, String dlgName3) {
 
 		//Creates a panel1 with dlg1
 		panel1 = mountPanel(dlg1, dlgName1);
@@ -60,7 +79,7 @@ public class HypothesisPanel extends JPanel {
 		setFinalPanel(panelCentral2);
 	}
 	
-	public HypothesisPanel(MatrixPanel dlg1, String dlgName1, String operator1){
+	public HypothesisPanel(MatrixPanel dlg1, String dlgName1, String operator1) {
 		
 		//Creates a panel1 with dlg1
 		panel1 = mountPanel(dlg1, dlgName1);
@@ -81,7 +100,7 @@ public class HypothesisPanel extends JPanel {
 	public HypothesisPanel(MatrixPanel dlg1, String dlgName1, String operator1,
 					       MatrixPanel dlg2, String dlgName2, String operator2,
 					       MatrixPanel dlg3, String dlgName3, String operator3,
-					       MatrixPanel dlg4, String dlgName4){
+					       MatrixPanel dlg4, String dlgName4) {
 
 		//Creates a panel1 with dlg1
 		panel1 = mountPanel(dlg1, dlgName1);
@@ -117,7 +136,7 @@ public class HypothesisPanel extends JPanel {
 		setFinalPanel(panelCentral3);
 	}
   
-  	private JPanel mountPanel(MatrixPanel dlg, String name){
+  	private JPanel mountPanel(MatrixPanel dlg, String name) {
   		JPanel panel = new JPanel();
 		panel.setLayout(new BorderLayout());	
 		JPanel spane = new JPanel();
@@ -129,16 +148,16 @@ public class HypothesisPanel extends JPanel {
 		return panel;
   	}
   	
-  	private JPanel mountPanelOperator(String operator){
+  	private JPanel mountPanelOperator(String operator) {
   		JPanel panel = new JPanel();
   		panel.setLayout(new BorderLayout());	
-  		panel.add(new JLabel (operator, SwingConstants.CENTER), BorderLayout.CENTER);
+  		panel.add(new JLabel(operator, SwingConstants.CENTER), BorderLayout.CENTER);
   		panel.setPreferredSize(new Dimension(50, 50));
   		panel.setMaximumSize(new Dimension(50, 50));
   		return panel;
   	}
   	
-  	private JPanel mountPanelCentral(JPanel panelWest, JPanel panelCenter, JPanel panelEast){
+  	private JPanel mountPanelCentral(JPanel panelWest, JPanel panelCenter, JPanel panelEast) {
   		JPanel panel = new JPanel();
   		panel.setLayout(new BorderLayout());
   		panel.add(panelWest, BorderLayout.WEST);
@@ -147,7 +166,7 @@ public class HypothesisPanel extends JPanel {
   		return panel;
   	}
   	
-  	private void setFinalPanel(JPanel panelCentral){
+  	private void setFinalPanel(JPanel panelCentral) {
   		JScrollPane pane = new JScrollPane(panelCentral);
   	 	pane.createHorizontalScrollBar();
   	 	pane.createVerticalScrollBar();
@@ -158,6 +177,3 @@ public class HypothesisPanel extends JPanel {
   		add(pane, BorderLayout.CENTER);
   	}
 }
-
-
-

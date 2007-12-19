@@ -1,28 +1,29 @@
 /*
-* INSANE - Interactive Structural Analysis Environment
-*
-* Copyright (C) 2003-2005
-* Universidade Federal de Minas Gerais
-* Escola de Engenharia
-* Departamento de Engenharia de Estruturas
-* 
-* Author's email :    insane@dees.ufmg.br
-* Author's website :  http://www.dees.ufmg.br/insane
-* 
-* This program is free software; you can redistribute it and/or
-* modify it under the terms of the GNU General Public License
-* as published by the Free Software Foundation; either version 2
-* of the License, or any later version.
-* 
-* This program is distributed in the hope that it will be useful,
-* but WITHOUT ANY WARRANTY; without even the implied warranty of
-* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-* GNU General Public License for more details.
-* 
-* You should have received a copy of the GNU General Public License
-* along with this program; if not, write to the Free Software
-* Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
-*/
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+
 package br.ufmg.dees.insane.ui.rich.learn.view.dialog;
 
 import java.text.DecimalFormat;
@@ -40,11 +41,6 @@ import br.ufmg.dees.insane.commons.view.MatrixPanel;
 import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
 import br.ufmg.dees.insane.util.IVector;
 import br.ufmg.dees.insane.util.MismatchedSizeException;
-
-/**
-* @author Fern�ndez, Luiz
-* @since September 2007
-*/
 
 public class ModelCompleteNodalForcesDialog {
 	
@@ -69,7 +65,7 @@ public class ModelCompleteNodalForcesDialog {
 		}
 		
 		DecimalField[][] feField = new DecimalField[p.getSize()][1];
-		for (int i = 0; i < p.getSize(); i++){
+		for (int i = 0; i < p.getSize(); i++) {
 			feField[i][0] = new DecimalField(p.getElement(i), 7, formatNumber());
 			feField[i][0].setBorder(BorderFactory.createEmptyBorder());
 			feField[i][0].setHorizontalAlignment(SwingConstants.CENTER);
@@ -81,11 +77,11 @@ public class ModelCompleteNodalForcesDialog {
 		dlg.addTab(bundle.getString("uiMsgModel"), f);
     }
 		
-    public void showDialog(){
+    public void showDialog() {
     	dlg.showDialog(parent, bundle.getString("uiModelCompleteNodalForcesDialog"));
     }
     
-	private NumberFormat formatNumber(){
+	private NumberFormat formatNumber() {
 		DecimalFormat fmt = new DecimalFormat();
         DecimalFormatSymbols fsym = new DecimalFormatSymbols();
         fsym.setDecimalSeparator('.');

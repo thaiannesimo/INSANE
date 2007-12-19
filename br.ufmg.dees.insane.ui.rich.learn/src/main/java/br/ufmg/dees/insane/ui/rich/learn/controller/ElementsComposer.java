@@ -1,3 +1,29 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+
 package br.ufmg.dees.insane.ui.rich.learn.controller;
 
 import java.awt.Graphics2D;
@@ -18,9 +44,7 @@ import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.util.IPoint3d;
 
-//********************************************************************************************************
-
-public class ElementsComposer implements Composable{
+public class ElementsComposer implements Composable {
 
 	private Assembler assembler;
 	private IView view;
@@ -28,39 +52,33 @@ public class ElementsComposer implements Composable{
 	private FaceVisualizable faceVisualizable;
 	public static final String ELEMENTS_COMPOSER = "ELEMENTS_COMPOSER";
 
-//	********************************************************************************************************	
-
-	public ElementsComposer(){
+	public ElementsComposer() {
 	}
 
-//	********************************************************************************************************	
-
-	public ElementsComposer(IView view, Assembler assembler){
+	public ElementsComposer(IView view, Assembler assembler) {
 		this.view = view;
 		this.assembler = assembler; 
 		this.faceVisualizable = view.getViewState().getFaceVisualizable();
 	}
-
-//	********************************************************************************************************	
 
 	public void compose() {
 		elements = new ArrayList<Draw>();
 
 		Element element;
 		Iterator<Element> it = assembler.getModel().getElementsList().iterator();
-		while(it.hasNext()){
+		while (it.hasNext()) {
 			element = it.next();
 			Iterator<ElementNode> incid = element.getIncidence().iterator();
 			ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
 
-			while(incid.hasNext()){
+			while (incid.hasNext()) {
 				Node node = incid.next();
 				points.add(node.getPoint());
 			}
 
-			ElementDraw draw = new ElementDraw(points,this.view ,element);
+			ElementDraw draw = new ElementDraw(points, this.view, element);
 			draw.setLabel(element.getLabel());
-			if(view.getController().getSelection().contains(element)){
+			if (view.getController().getSelection().contains(element)) {
 				draw.setSelected(true);
 			}
 			elements.add(draw);
@@ -68,62 +86,50 @@ public class ElementsComposer implements Composable{
 
 	}
 
-//	********************************************************************************************************	
-
 	public void draw(Graphics2D g) {
 		ListIterator<Draw> elms = elements.listIterator();
-		while(elms.hasNext()) {
+		while (elms.hasNext()) {
 			ElementDraw ed = (ElementDraw) elms.next();
 			ed.setFillColor(faceVisualizable.getColor());
 
-			if(faceVisualizable.getFillType().equals("NONE")){
-				ed.setFillType((byte)1);
+			if (faceVisualizable.getFillType().equals("NONE")) {
+				ed.setFillType((byte) 1);
 			}
-			if(faceVisualizable.getFillType().equals("Transparent")){
-				ed.setFillType((byte)2);
+			if (faceVisualizable.getFillType().equals("Transparent")) {
+				ed.setFillType((byte) 2);
 				ed.setIntensity(faceVisualizable.getIntensity());
 			}
-			if(faceVisualizable.getFillType().equals("Opaque")){
-				ed.setFillType((byte)3);
+			if (faceVisualizable.getFillType().equals("Opaque")) {
+				ed.setFillType((byte) 3);
 			}
 			ed.draw(g);
 		}
 
 	}
 
-//	********************************************************************************************************	
-
 	public Assembler getAssembler() {
 		return assembler;
 	}
-
-//	********************************************************************************************************
 
 	public void setAssembler(Assembler assembler) {
 		this.assembler = assembler;
 	}
 
-//	********************************************************************************************************
-
 	public IView getView() {
 		return view;
 	}
-
-//	********************************************************************************************************
 
 	public void setView(IView view) {
 		this.view = view;
 	}
 
-//	********************************************************************************************************
-
 	public void select(Point p) {
 		if (faceVisualizable.isSelectable()) {
 			ListIterator<Draw> elmsDrawIt = elements.listIterator();
-			while(elmsDrawIt.hasNext()) {
+			while (elmsDrawIt.hasNext()) {
 				Draw draw = elmsDrawIt.next();
 				if (draw.contains(p)) {
-					if(view.getController().getSelection().contains(draw.getRepresents())) {
+					if (view.getController().getSelection().contains(draw.getRepresents())) {
 						view.getController().getSelection().remove(draw.getRepresents());
 						draw.setSelected(false);
 					} else {
@@ -132,27 +138,23 @@ public class ElementsComposer implements Composable{
 					}
 				}
 			}
-		}// selection elements
+		}
 	}
-
-//	********************************************************************************************************
 
 	public void selectAll() {
 		ListIterator<Draw> elms = elements.listIterator();
-		while(elms.hasNext()) {
+		while (elms.hasNext()) {
 			Draw draw = elms.next();
 			draw.setSelected(true);
 			view.getController().getSelection().add(draw.getRepresents());
 		}
 	}
 
-//	********************************************************************************************************
-
 	public ArrayList<Element> containsElements(IPoint3d p3d) {
 		Point p = view.getDrawingArea().getViewPoint(p3d);
 		ArrayList<Element> containsElements = new ArrayList<Element>();
 		ListIterator<Draw> pts = elements.listIterator();
-		while(pts.hasNext()) {
+		while (pts.hasNext()) {
 			ElementDraw draw = (ElementDraw) pts.next();
 			if (draw.contains(p)) {
 				containsElements.add((Element) draw.getRepresents());
@@ -161,11 +163,11 @@ public class ElementsComposer implements Composable{
 		return containsElements;
 	}
 
-	public boolean contains(IPoint3d p3d){
+	public boolean contains(IPoint3d p3d) {
 		Point p = view.getDrawingArea().getViewPoint(p3d);
 
 		ListIterator<Draw> pts = elements.listIterator();
-		while(pts.hasNext()) {
+		while (pts.hasNext()) {
 			ElementDraw draw = (ElementDraw) pts.next();
 			if (draw.contains(p)) {
 				return true;
@@ -174,15 +176,13 @@ public class ElementsComposer implements Composable{
 		return false;
 	}
 
-//	********************************************************************************************************
-
 	public String getLabel() {
 		return ElementsComposer.ELEMENTS_COMPOSER;
 	}
 
 	public void unSelectAll() {
 		ListIterator<Draw> elms = elements.listIterator();
-		while(elms.hasNext()) {
+		while (elms.hasNext()) {
 			Draw draw = elms.next();
 			draw.setSelected(false);
 			view.getController().getSelection().remove(draw.getRepresents());
@@ -200,9 +200,4 @@ public class ElementsComposer implements Composable{
 		this.faceVisualizable = (FaceVisualizable) visualizable;
 		
 	}
-
-
-
-
-//	********************************************************************************************************
 }

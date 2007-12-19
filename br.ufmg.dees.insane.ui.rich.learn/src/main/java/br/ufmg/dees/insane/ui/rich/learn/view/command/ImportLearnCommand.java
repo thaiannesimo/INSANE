@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.learn.view.command;
 
 import java.io.File;
@@ -41,18 +42,6 @@ import br.ufmg.dees.insane.persistence.PersistenceAsXML;
 import br.ufmg.dees.insane.solution.SteadyState;
 import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
 
-//********************************************************************************************************
-
-/**
- * This class is an implementation of the interface Command.
- * It's unabled to undo or redo.
- * Its "execute" opens a stored model calling
- * a file chooser to get the file.
- *
- * @author Penna, Samuel & Fonseca, Flavio & Pitangueira, Roque
- * @since 04/07/2006
- * @see gui.command.Command
- */
 public class ImportLearnCommand implements Command {
 
 	private InsaneInterface owner; 
@@ -61,26 +50,11 @@ public class ImportLearnCommand implements Command {
 	private ExtensionFileFilter filter = new ExtensionFileFilter(new String[]{"xml"}, "INSANE Files"); 
 
 
-//	********************************************************************************************************
-
-	/**
-	 * Creates new ImportXMLCommand
-	 * and sets the FileFilter of FileChooser.
-	 *
-	 * @param parent The JFrame parent.
-	 */
 	public ImportLearnCommand(InsaneInterface owner) { 
 		this.owner = owner; 
 		fileChooser.setFileFilter(filter); 
 	} 
 
-
-//	********************************************************************************************************
-
-	/**
-	 * Calls the file chooser an encode the fem model as a XML file.
-	 * @see gui.command.Command#execute()
-	 */
 	public void execute() { 
 		fileChooser.setDialogTitle("Import XML"); 
 		int retVal = fileChooser.showDialog(owner, "Import"); 
@@ -91,7 +65,7 @@ public class ImportLearnCommand implements Command {
 			String ext = new String(); 
 			int i = s.lastIndexOf('.'); 
 			if (i > 0 && i < s.length() - 1) { 
-				ext = s.substring(i+1).toLowerCase(); 
+				ext = s.substring(i + 1).toLowerCase(); 
 			} 
 			//Comparing the extension 
 			if (!ext.equals("xml")) { 
@@ -117,19 +91,18 @@ public class ImportLearnCommand implements Command {
 
 			if (!(persistence.getSolution() instanceof SteadyState)) { 
 				solve = JOptionPane.showConfirmDialog(owner, 
-						bundle.getString("uiMsg1OpenLearn")+"\n" 
+						bundle.getString("uiMsg1OpenLearn") + "\n" 
 						+ bundle.getString("uiMsg2OpenLearn") 
-						+persistence.getSolution().getClass().getSimpleName() 
-						+bundle.getString("uiMsg3OpenLearn")+"\n" 
+						+ persistence.getSolution().getClass().getSimpleName() 
+						+ bundle.getString("uiMsg3OpenLearn") + "\n" 
 						+ bundle.getString("uiMsg4OpenLearn"), 
 						bundle.getString("uiMsgOpenLearn"), 
 						JOptionPane.YES_NO_OPTION, 
 						JOptionPane.WARNING_MESSAGE, 
 						null); 
 			} 
-
 			if (solve == JOptionPane.YES_OPTION) { 
-				FemModel model = (FemModel)persistence.getModel(); 
+				FemModel model = (FemModel) persistence.getModel(); 
 				Assembler a = new FemAssembler(); 
 				a.setModel(model); 
 				intFrame.setAssembler(a);
@@ -137,35 +110,19 @@ public class ImportLearnCommand implements Command {
 				this.owner.addInternalFrame(intFrame); 
 			} 
 		} 
-
 	}
 
+	public void undo() {
+	}
 
-//	********************************************************************************************************
-
-	/**
-	 * Impossible to undo - not implemented.
-	 */
-	public void undo() {}
-
-//	********************************************************************************************************
-
-	/**
-	 * Impossible to redo - not implemented.
-	 */
-	public void redo() {}
-
-//	********************************************************************************************************
+	public void redo() {
+	}
 
 	public InsaneInterface getOwner() {
 		return owner;
 	}
 
-//	********************************************************************************************************
-
 	public void setOwner(InsaneInterface owner) {
 		this.owner = owner;
 	}
-
-//	********************************************************************************************************
 }

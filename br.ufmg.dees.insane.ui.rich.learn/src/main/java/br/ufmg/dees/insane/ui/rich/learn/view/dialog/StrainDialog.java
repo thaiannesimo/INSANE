@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.learn.view.dialog;
 
 import java.awt.event.ActionEvent;
@@ -50,12 +51,7 @@ import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
 
-/**
- * @author Fern�ndez, Luiz
- * @since September 2007
- */
-
-public class StrainDialog{
+public class StrainDialog {
 
 	private final InternalInterfaceLearn parent;
 	private final TabbedDialog dialog = new TabbedDialog();
@@ -74,63 +70,63 @@ public class StrainDialog{
 	private void execute() {
 		int count = 0;
 		dialog.removeAllTabs();
-		ListIterator<Element> elmIt = ((LearnController)parent.getView().getController()).getElementsSelection().listIterator();
-		while(elmIt.hasNext()){
+		ListIterator<Element> elmIt = ((LearnController) parent.getView().getController()).getElementsSelection().listIterator();
+		while (elmIt.hasNext()) {
 			Element elm = elmIt.next();
-			ListIterator<Vertex> it = ((LearnController)parent.getView().getController()).getVertexSelection(elm).listIterator();
-			while (it.hasNext()){
+			ListIterator<Vertex> it = ((LearnController) parent.getView().getController()).getVertexSelection(elm).listIterator();
+			while (it.hasNext()) { 
 				Vertex point = it.next();
 				double[] nc = point.getCoords().getCoords();
 				IVector shape = elm.getShape().getShapeFunction(nc, elm.getCartesianNodalCoordsMatrix());
 				IMatrix derivedShape = elm.getShape().getDerivedShapeFunction(nc, elm.getCartesianNodalCoordsMatrix());
 				IMatrix secondDerivedShape = elm.getShape().getSecondDerivedShapeFunction(nc, elm.getCartesianNodalCoordsMatrix());
-				IMatrix B = elm.getAnalysisModel().getInternalVariablesOperator(derivedShape, secondDerivedShape, shape, elm.getCartesianNodalCoordsMatrix());
+				IMatrix matrixB = elm.getAnalysisModel().getInternalVariablesOperator(derivedShape, secondDerivedShape, shape, elm.getCartesianNodalCoordsMatrix());
 
-				DecimalField[][] bField = new DecimalField[B.getNumRow()][B.getNumCol()];
-				for(int i =0; i< B.getNumRow(); i++)
-					for(int j=0; j<B.getNumCol(); j++){
-						bField[i][j] = new DecimalField(B.getElement(i,j), 7, formatNumber());
+				DecimalField[][] bField = new DecimalField[matrixB.getNumRow()][matrixB.getNumCol()];
+				for (int i = 0; i < matrixB.getNumRow(); i++)
+					for (int j = 0; j < matrixB.getNumCol(); j++) {
+						bField[i][j] = new DecimalField(matrixB.getElement(i, j), 7, formatNumber());
 						bField[i][j].setBorder(BorderFactory.createEmptyBorder());
 						bField[i][j].setHorizontalAlignment(SwingConstants.CENTER);
 						bField[i][j].setEditable(false);
 					}
 
-				B.mul(displacementMatrix.get(count));
+				matrixB.mul(displacementMatrix.get(count));
 
-				DecimalField[][] eField = new DecimalField[B.getNumRow()][B.getNumCol()];
-				for(int i =0; i< B.getNumRow(); i++){
-					for(int j=0; j<B.getNumCol(); j++){
-						eField[i][j] = new DecimalField(B.getElement(i,j), 7, formatNumber());
+				DecimalField[][] eField = new DecimalField[matrixB.getNumRow()][matrixB.getNumCol()];
+				for (int i = 0; i < matrixB.getNumRow(); i++) {
+					for (int j = 0; j < matrixB.getNumCol(); j++) {
+						eField[i][j] = new DecimalField(matrixB.getElement(i, j), 7, formatNumber());
 						eField[i][j].setBorder(BorderFactory.createEmptyBorder());
 						eField[i][j].setHorizontalAlignment(SwingConstants.CENTER);
 						eField[i][j].setEditable(false);
 					}
 				}
 
-				MatrixPanel BMatrixDlg = new MatrixPanel(bField );
-				MatrixPanel DisplacementsDlg = new MatrixPanel(displacementField.get(count));
-				MatrixPanel EDlg = new MatrixPanel(eField);
-				HypothesisPanel f = new HypothesisPanel(EDlg, "\u03B5", "=", BMatrixDlg, "B", "*", DisplacementsDlg, "d");
-				dialog.addTab(bundle.getString("uiMsgElement")+" "+elm.getLabel()+" \u2192 " +point.getId(), f);
+				MatrixPanel matrixDBlg = new MatrixPanel(bField);
+				MatrixPanel matrixDisplacementsDlg = new MatrixPanel(displacementField.get(count));
+				MatrixPanel matrixEDlg = new MatrixPanel(eField);
+				HypothesisPanel f = new HypothesisPanel(matrixEDlg, "\u03B5", "=", matrixDBlg, "B", "*", matrixDisplacementsDlg, "d");
+				dialog.addTab(bundle.getString("uiMsgElement") + " " + elm.getLabel() + " \u2192 " + point.getId(), f);
 
 				count++;
 			}
 		}
 	}
 
-	private void initDisplacementMatrix(){
-		ListIterator<Element> elmIt = ((LearnController)parent.getView().getController()).getElementsSelection().listIterator();
-		while(elmIt.hasNext()){
+	private void initDisplacementMatrix() {
+		ListIterator<Element> elmIt = ((LearnController) parent.getView().getController()).getElementsSelection().listIterator();
+		while (elmIt.hasNext()) {
 			Element elm = elmIt.next();
-			for (int i = 0; i < ((LearnController)parent.getView().getController()).getVertexSelection(elm).size(); i++) {
+			for (int i = 0; i < ((LearnController) parent.getView().getController()).getVertexSelection(elm).size(); i++) {
 				IMatrix displacement = new IMatrix(elm.getNumberOfDegreesOfFreedom(), 1);
 				displacement.setZero();
-				if (parent.isSolved()){
+				if (parent.isSolved()) {
 					ListIterator<ElementNode> nodeList = elm.getIncidence().listIterator();
 					int cont = 0;
-					while(nodeList.hasNext()){
+					while (nodeList.hasNext()) {
 						Node node = nodeList.next();
-						for(int j = 0; j<node.getNumberOfDegreesOfFreedom(); j++){
+						for (int j = 0; j < node.getNumberOfDegreesOfFreedom(); j++) {
 							displacement.setElement(cont, 0, node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(j));
 							cont++;
 						}
@@ -141,16 +137,16 @@ public class StrainDialog{
 		}
 	}
 
-	private void initDisplacementField(){
+	private void initDisplacementField() {
 		for (int i = 0; i < displacementMatrix.size(); i++) {
 			final DecimalField[][] displacement = new DecimalField[displacementMatrix.get(i).getNumRow()][displacementMatrix.get(i).getNumCol()];
-			for (int k=0; k<displacement.length; k++) {
+			for (int k = 0; k < displacement.length; k++) {
 				displacement[k][0] = new DecimalField(displacementMatrix.get(i).getElement(k, 0), 7, formatNumber());
 				displacement[k][0].setBorder(BorderFactory.createEmptyBorder());
 				displacement[k][0].setHorizontalAlignment(SwingConstants.CENTER);
 				displacement[k][0].setEditable(true);
-				displacement[k][0].addActionListener(new ActionListener(){
-					public void actionPerformed(ActionEvent event){
+				displacement[k][0].addActionListener(new ActionListener() {
+					public void actionPerformed(ActionEvent event) {
 						setD();
 						execute();
 					}
@@ -160,8 +156,8 @@ public class StrainDialog{
 		}
 	}
 
-	private void setD(){
-		for(int i = 0; i < displacementField.size(); i++){
+	private void setD() {
+		for (int i = 0; i < displacementField.size(); i++) {
 			for (int j = 0; j < displacementField.get(i).length; j++) {
 				displacementMatrix.get(i).setElement(j, 0, displacementField.get(i)[j][0].getValue());
 				displacementField.get(i)[j][0].setValue(displacementField.get(i)[j][0].getValue());
@@ -169,7 +165,7 @@ public class StrainDialog{
 		}
 	}
 
-	private NumberFormat formatNumber(){
+	private NumberFormat formatNumber() {
 		DecimalFormat fmt = new DecimalFormat();
 		DecimalFormatSymbols fsym = new DecimalFormatSymbols();
 		fsym.setDecimalSeparator('.');
@@ -178,7 +174,7 @@ public class StrainDialog{
 		return fmt;
 	}
 
-	public void showDialog(){
+	public void showDialog() {
 		dialog.showDialog(parent, bundle.getString("uiStrainDialog"));
 	}
 
@@ -186,4 +182,3 @@ public class StrainDialog{
 		return dialog.getTablePane().getTabCount();
 	}
 }
-

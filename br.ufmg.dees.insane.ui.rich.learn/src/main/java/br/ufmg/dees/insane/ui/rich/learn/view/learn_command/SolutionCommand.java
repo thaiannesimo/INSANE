@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.learn.view.learn_command;
 
 import br.ufmg.dees.insane.commons.command.Command;
@@ -32,30 +33,19 @@ import br.ufmg.dees.insane.solution.SteadyState;
 import br.ufmg.dees.insane.ui.rich.learn.controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
 
-/**
- *
- * @author Moreira, Renata & Pitangueira, Roque
- * @since May 2005
- */
 public class SolutionCommand implements Command {
 
 	private SteadyState sol;
 	private final InternalInterfaceLearn parent;
 
-//	*****************************************************************************
-
-	/** Creates new ElmLiberationsCommand */
 	public SolutionCommand(InternalInterfaceLearn parent) {
 		this.parent = parent;
 	}
 
-//	*****************************************************************************
-
-	/** Execute method. */
 	public void execute() {
 		
-		if(!parent.isSolved()){
-			((InsaneInterface)parent.getOwner()).getStatusBar().addText("Processing... please wait.");
+		if (!parent.isSolved()) {
+			((InsaneInterface) parent.getOwner()).getStatusBar().addText("Processing... please wait.");
 			long startTime = System.currentTimeMillis();
 			try {
 				sol.execute();
@@ -63,7 +53,7 @@ public class SolutionCommand implements Command {
 				System.out.println("Exception occurred: " + e.getClass());
 			}
 			long endTime = System.currentTimeMillis();
-			((InsaneInterface)parent.getOwner()).getStatusBar().addText("It took "+(endTime-startTime)+" milliseconds to process.");
+			((InsaneInterface) parent.getOwner()).getStatusBar().addText("It took " + (endTime - startTime) + " milliseconds to process.");
 			parent.setSolved(true);
 		}
 		
@@ -81,19 +71,11 @@ public class SolutionCommand implements Command {
 		parent.getView().getDrawingArea().repaint();
 	}
 
-//	*****************************************************************************
+	public void undo() {
+	}
 
-	/**
-	 * Impossible to undo - not implemented.
-	 */
-	public void undo() {}
-
-//	*****************************************************************************
-
-	/**
-	 * Impossible to redo - not implemented.
-	 */
-	public void redo() {}
+	public void redo() {
+	}
 
 	public SteadyState getSolution() {
 		return sol;
@@ -104,10 +86,6 @@ public class SolutionCommand implements Command {
 	}
 
 	public void setVisibleComposers(){
-		((LearnController)parent.getView().getController()).init();
+		((LearnController) parent.getView().getController()).init();
 	}
-
-//	*****************************************************************************
-
-
 }

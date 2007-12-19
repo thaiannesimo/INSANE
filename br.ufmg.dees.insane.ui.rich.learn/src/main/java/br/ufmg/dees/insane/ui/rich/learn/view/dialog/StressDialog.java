@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -51,11 +51,6 @@ import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
 
-/**
- * @author Fern�ndez, Luiz
- * @since September 2007
- */
-
 public class StressDialog {
 
 	private final InternalInterfaceLearn parent;
@@ -75,78 +70,78 @@ public class StressDialog {
 	private void execute() {
 		int count = 0;
 		dialog.removeAllTabs();
-		ListIterator<Element> elmIt = ((LearnController)parent.getView().getController()).getElementsSelection().listIterator();
-		while(elmIt.hasNext()){
+		ListIterator<Element> elmIt = ((LearnController) parent.getView().getController()).getElementsSelection().listIterator();
+		while (elmIt.hasNext()) { 
 			Element elm = elmIt.next();
-			ListIterator<Vertex> it = ((LearnController)parent.getView().getController()).getVertexSelection(elm).listIterator();
-			while (it.hasNext()){
+			ListIterator<Vertex> it = ((LearnController) parent.getView().getController()).getVertexSelection(elm).listIterator();
+			while (it.hasNext()) {
 				Vertex point = it.next();
 				double[] nc = point.getCoords().getCoords();
 				IVector shape = elm.getShape().getShapeFunction(nc, elm.getCartesianNodalCoordsMatrix());
 				IMatrix derivedShape = elm.getShape().getDerivedShapeFunction(nc, elm.getCartesianNodalCoordsMatrix());
 				IMatrix secondDerivedShape = elm.getShape().getSecondDerivedShapeFunction(nc, elm.getCartesianNodalCoordsMatrix());
-				IMatrix B = elm.getAnalysisModel().getInternalVariablesOperator(derivedShape, secondDerivedShape, shape, elm.getCartesianNodalCoordsMatrix());
+				IMatrix matrixB = elm.getAnalysisModel().getInternalVariablesOperator(derivedShape, secondDerivedShape, shape, elm.getCartesianNodalCoordsMatrix());
 
-				DecimalField[][] bField = new DecimalField[B.getNumRow()][B.getNumCol()];
-				for(int i =0; i< B.getNumRow(); i++){
-					for(int j=0; j<B.getNumCol(); j++){
-						bField[i][j] = new DecimalField(B.getElement(i,j), 7, formatNumber());
+				DecimalField[][] bField = new DecimalField[matrixB.getNumRow()][matrixB.getNumCol()];
+				for (int i = 0; i < matrixB.getNumRow(); i++) {
+					for (int j = 0; j < matrixB.getNumCol(); j++) {
+						bField[i][j] = new DecimalField(matrixB.getElement(i, j), 7, formatNumber());
 						bField[i][j].setBorder(BorderFactory.createEmptyBorder());
 						bField[i][j].setHorizontalAlignment(SwingConstants.CENTER);
 						bField[i][j].setEditable(false);
 					}
 				}
 
-				IMatrix D = elm.getAnalysisModel().getDualInternalVariablesOperator(elm.getDegenerations().get(0).getMaterial().getPs());
-				DecimalField[][] dField = new DecimalField[D.getNumRow()][D.getNumCol()];
-				for(int i =0; i< D.getNumRow(); i++){
-					for(int j=0; j<D.getNumCol(); j++){
-						dField[i][j] = new DecimalField(D.getElement(i,j), 7, formatNumber());
+				IMatrix matrixD = elm.getAnalysisModel().getDualInternalVariablesOperator(elm.getDegenerations().get(0).getMaterial().getPs());
+				DecimalField[][] dField = new DecimalField[matrixD.getNumRow()][matrixD.getNumCol()];
+				for (int i = 0; i < matrixD.getNumRow(); i++) {
+					for (int j = 0; j < matrixD.getNumCol(); j++) {
+						dField[i][j] = new DecimalField(matrixD.getElement(i, j), 7, formatNumber());
 						dField[i][j].setBorder(BorderFactory.createEmptyBorder());
 						dField[i][j].setHorizontalAlignment(SwingConstants.CENTER);
 						dField[i][j].setEditable(false);	
 					}
 				}
 
-				D.mul(B);
+				matrixD.mul(matrixB);
 
-				D.mul(displacementMatrix.get(count));
+				matrixD.mul(displacementMatrix.get(count));
 
-				DecimalField[][] stressField = new DecimalField[D.getNumRow()][D.getNumCol()];
-				for(int i =0; i< D.getNumRow(); i++){
-					for(int j=0; j<D.getNumCol(); j++){
-						stressField[i][j] = new DecimalField(D.getElement(i,j), 7, formatNumber());
+				DecimalField[][] stressField = new DecimalField[matrixD.getNumRow()][matrixD.getNumCol()];
+				for (int i = 0; i < matrixD.getNumRow(); i++) {
+					for (int j = 0; j < matrixD.getNumCol(); j++) {
+						stressField[i][j] = new DecimalField(matrixD.getElement(i, j), 7, formatNumber());
 						stressField[i][j].setBorder(BorderFactory.createEmptyBorder());
 						stressField[i][j].setHorizontalAlignment(SwingConstants.CENTER);
 						stressField[i][j].setEditable(false);
 					}
 				}
 
-				MatrixPanel DMatrixDlg = new MatrixPanel(dField );
-				MatrixPanel StressDlg = new MatrixPanel(stressField);
+				MatrixPanel matrixDDlg = new MatrixPanel(dField);
+				MatrixPanel stressDlg = new MatrixPanel(stressField);
 				MatrixPanel displacementsDlg = new MatrixPanel(displacementField.get(count));
-				MatrixPanel BMatrixDlg = new MatrixPanel(bField);
-				HypothesisPanel f = new HypothesisPanel(StressDlg, "\u03c3", "=", DMatrixDlg, "D", "*", BMatrixDlg, "B", "*", displacementsDlg, "d");
-				dialog.addTab(bundle.getString("uiMsgElement")+" "+elm.getLabel()+" \u2192 " +point.getId(), f);
+				MatrixPanel matrixBDlg = new MatrixPanel(bField);
+				HypothesisPanel f = new HypothesisPanel(stressDlg, "\u03c3", "=", matrixDDlg, "D", "*", matrixBDlg, "B", "*", displacementsDlg, "d");
+				dialog.addTab(bundle.getString("uiMsgElement") + " " + elm.getLabel() + " \u2192 " + point.getId(), f);
 
 				count++;
 			}
 		}
 	}
 
-	private void initDisplacementMatrix(){
-		ListIterator<Element> elmIt = ((LearnController)parent.getView().getController()).getElementsSelection().listIterator();
-		while(elmIt.hasNext()){
+	private void initDisplacementMatrix() {
+		ListIterator<Element> elmIt = ((LearnController) parent.getView().getController()).getElementsSelection().listIterator();
+		while (elmIt.hasNext()) {
 			Element elm = elmIt.next();
-			for (int i = 0; i < ((LearnController)parent.getView().getController()).getVertexSelection(elm).size(); i++) {
+			for (int i = 0; i < ((LearnController) parent.getView().getController()).getVertexSelection(elm).size(); i++) {
 				IMatrix displacement = new IMatrix(elm.getNumberOfDegreesOfFreedom(), 1);
 				displacement.setZero();
-				if (parent.isSolved()){
+				if (parent.isSolved()) {
 					ListIterator<ElementNode> nodeList = elm.getIncidence().listIterator();
 					int cont = 0;
-					while(nodeList.hasNext()){
+					while (nodeList.hasNext()) {
 						Node node = nodeList.next();
-						for(int j = 0; j<node.getNumberOfDegreesOfFreedom(); j++){
+						for (int j = 0; j < node.getNumberOfDegreesOfFreedom(); j++) {
 							displacement.setElement(cont, 0, node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(j));
 							cont++;
 						}
@@ -157,16 +152,16 @@ public class StressDialog {
 		}
 	}
 	
-	private void initDisplacementField(){
+	private void initDisplacementField() {
 		for (int i = 0; i < displacementMatrix.size(); i++) {
 			final DecimalField[][] displacement = new DecimalField[displacementMatrix.get(i).getNumRow()][displacementMatrix.get(i).getNumCol()];
-			for (int k=0; k<displacement.length; k++) {
+			for (int k = 0; k < displacement.length; k++) {
 				displacement[k][0] = new DecimalField(displacementMatrix.get(i).getElement(k, 0), 7, formatNumber());
 				displacement[k][0].setBorder(BorderFactory.createEmptyBorder());
 				displacement[k][0].setHorizontalAlignment(SwingConstants.CENTER);
 				displacement[k][0].setEditable(true);
-				displacement[k][0].addActionListener(new ActionListener(){
-					public void actionPerformed(ActionEvent event){
+				displacement[k][0].addActionListener(new ActionListener() {
+					public void actionPerformed(ActionEvent event) {
 						setD();
 						execute();
 					}
@@ -176,8 +171,8 @@ public class StressDialog {
 		}
 	}
 
-	private void setD(){
-		for(int i = 0; i < displacementField.size(); i++){
+	private void setD() {
+		for (int i = 0; i < displacementField.size(); i++) {
 			for (int j = 0; j < displacementField.get(i).length; j++) {
 				displacementMatrix.get(i).setElement(j, 0, displacementField.get(i)[j][0].getValue());
 				displacementField.get(i)[j][0].setValue(displacementField.get(i)[j][0].getValue());
@@ -185,7 +180,7 @@ public class StressDialog {
 		}
 	}
 
-	private NumberFormat formatNumber(){
+	private NumberFormat formatNumber() {
 		DecimalFormat fmt = new DecimalFormat();
 		DecimalFormatSymbols fsym = new DecimalFormatSymbols();
 		fsym.setDecimalSeparator('.');
@@ -194,7 +189,7 @@ public class StressDialog {
 		return fmt;
 	}
 
-	public void showDialog(){
+	public void showDialog() {
 		dialog.showDialog(parent, bundle.getString("uiStressDialog"));
 	}	
 	
@@ -202,4 +197,3 @@ public class StressDialog {
 		return dialog.getTablePane().getTabCount();
 	}
 }
-

@@ -1,3 +1,29 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+
 package br.ufmg.dees.insane.ui.rich.learn.view;
 
 import java.awt.Font;
@@ -22,7 +48,7 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.SettingsPanel;
 import br.ufmg.dees.insane.commons.visualizable.VertexVisualizable;
 
-public class PointsSettingsPanel extends SettingsPanel{
+public class PointsSettingsPanel extends SettingsPanel {
 	
 	private static final long serialVersionUID = 1L;
 	
@@ -49,9 +75,9 @@ public class PointsSettingsPanel extends SettingsPanel{
 	private JButton colorVertexButton = new JButton();
 	private JLabel colorVertexLabel = new JLabel();
 
-	public PointsSettingsPanel(InternalInterface parent, String label){
+	public PointsSettingsPanel(InternalInterface parent, String label) {
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.Commons", parent.getOwner().getLocale());
-		this.vertexVisualizable = ((LearnViewState)parent.getView().getViewState()).getPointVisualizable();
+		this.vertexVisualizable = ((LearnViewState) parent.getView().getViewState()).getPointVisualizable();
 		this.setLabel(label);
 		
 		mountLabelPanel();
@@ -72,7 +98,7 @@ public class PointsSettingsPanel extends SettingsPanel{
         );
 	}
 
-	private void mountLabelPanel(){
+	private void mountLabelPanel() {
 		labelPanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("uilabelLabelSettings")));
 		
 		fontLabel.setText(bundle.getString("uiFontLabelSettings"));
@@ -82,16 +108,16 @@ public class PointsSettingsPanel extends SettingsPanel{
 		sizeLabel.setText(bundle.getString("uiSizeLabelSettings"));
 		sizeComboBox.setEditable(true);
 		sizeComboBox.setModel(new DefaultComboBoxModel(new String[] { "2", "4", "6", "8", "10", "12", "14", "16", "18", "20", "22", "24" }));
-		sizeComboBox.setSelectedItem(vertexVisualizable.getLabelSize()+"");
+		sizeComboBox.setSelectedItem(vertexVisualizable.getLabelSize() + "");
 		
 		plainRadioButton.setText(bundle.getString("uiPlainLabelSettings"));
 		plainRadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		plainRadioButton.setMargin(new java.awt.Insets(0, 0, 0, 0));
-		plainRadioButton.addActionListener(new ActionListener(){
-			public void actionPerformed(ActionEvent e){
-				if(plainRadioButton.isSelected()){
+		plainRadioButton.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				if (plainRadioButton.isSelected()) {
 					boldRadioButton.setSelected(false);
-				}else{
+				} else {
 					boldRadioButton.setSelected(true);
 				}
 			}
@@ -100,11 +126,11 @@ public class PointsSettingsPanel extends SettingsPanel{
 		boldRadioButton.setText(bundle.getString("uiBoldLabelSettings"));
 		boldRadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		boldRadioButton.setMargin(new Insets(0, 0, 0, 0));
-		boldRadioButton.addActionListener(new ActionListener(){
-			public void actionPerformed(ActionEvent e){
-				if(boldRadioButton.isSelected()){
+		boldRadioButton.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				if (boldRadioButton.isSelected()) { 
 					plainRadioButton.setSelected(false);
-				}else{
+				} else {
 					plainRadioButton.setSelected(true);
 				}
 			}
@@ -119,22 +145,22 @@ public class PointsSettingsPanel extends SettingsPanel{
 		labelOnCheckBox.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		labelOnCheckBox.setMargin(new Insets(0, 0, 0, 0));
 
-		if(vertexVisualizable.getLabelStyle() == 0){
+		if (vertexVisualizable.getLabelStyle() == 0) {
 			plainRadioButton.setSelected(true);
 			boldRadioButton.setSelected(false);
 			italicRadioButton.setSelected(false);
 		}
-		if(vertexVisualizable.getLabelStyle() == 1){
+		if (vertexVisualizable.getLabelStyle() == 1) {
 			plainRadioButton.setSelected(false);
 			boldRadioButton.setSelected(true);
 			italicRadioButton.setSelected(false);
 		}
-		if(vertexVisualizable.getLabelStyle() == 2){
+		if (vertexVisualizable.getLabelStyle() == 2) {
 			plainRadioButton.setSelected(true);
 			boldRadioButton.setSelected(false);
 			italicRadioButton.setSelected(true);
 		}
-		if(vertexVisualizable.getLabelStyle() == 3){
+		if (vertexVisualizable.getLabelStyle() == 3) {
 			plainRadioButton.setSelected(false);
 			boldRadioButton.setSelected(true);
 			italicRadioButton.setSelected(true);
@@ -143,8 +169,8 @@ public class PointsSettingsPanel extends SettingsPanel{
 		colorLabel.setText(bundle.getString("uiColorLabelSettings"));
 		colorButton.setText(" ");
 		colorButton.setBackground(vertexVisualizable.getLabelColor());
-		colorButton.addActionListener(new ActionListener(){
-			public void actionPerformed(ActionEvent e){
+		colorButton.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
 				colorButton.setBackground(JColorChooser.showDialog(null, bundle.getString("uiChooseLabelColorLabelSettings"), colorButton.getBackground()));
 			}
 		});
@@ -205,7 +231,7 @@ public class PointsSettingsPanel extends SettingsPanel{
 		);
 	}
 	
-	private void mountVertexPanel(){
+	private void mountVertexPanel() {
 		vertexPanel.setBorder(javax.swing.BorderFactory.createTitledBorder(this.getLabel()));
 		
         vertexTypeLabel.setText(bundle.getString("uiMarkTypeSettings"));
@@ -251,13 +277,13 @@ public class PointsSettingsPanel extends SettingsPanel{
         sizeVertexLabel.setText(bundle.getString("uiSizeLabelSettings"));
         sizeVertexComboBox.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "2", "4", "6", "8", "10", "12", "14", "16", "18", "20", "22", "24" }));
         sizeVertexComboBox.setEditable(true);
-        sizeVertexComboBox.setSelectedItem(vertexVisualizable.getMarkSize()+"");
+        sizeVertexComboBox.setSelectedItem(vertexVisualizable.getMarkSize() + "");
         
         colorVertexLabel.setText(bundle.getString("uiColorLabelSettings"));
         colorVertexButton.setText(" ");
         colorVertexButton.setBackground(vertexVisualizable.getColor());
-        colorVertexButton.addActionListener(new ActionListener(){
-			public void actionPerformed(ActionEvent e){
+        colorVertexButton.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
 				colorVertexButton.setBackground(JColorChooser.showDialog(null, bundle.getString("uiChooseMarkColorSettings"), colorVertexButton.getBackground()));
 			}
 		});
@@ -298,25 +324,25 @@ public class PointsSettingsPanel extends SettingsPanel{
         );
 	}
 	
-	public void approvedPerform(){
+	public void approvedPerform() {
 		vertexVisualizable.setLabelFontType((String) fontComboBox.getSelectedItem());
 		
-		vertexVisualizable.setLabelSize(Integer.parseInt((String)sizeComboBox.getSelectedItem()));
+		vertexVisualizable.setLabelSize(Integer.parseInt((String) sizeComboBox.getSelectedItem()));
 		
-		if(plainRadioButton.isSelected()){
-			vertexVisualizable.setLabelStyle((byte)(Font.PLAIN));
+		if (plainRadioButton.isSelected()) {
+			vertexVisualizable.setLabelStyle((byte) (Font.PLAIN));
 		}
-		if(boldRadioButton.isSelected()){
-			vertexVisualizable.setLabelStyle((byte)(Font.BOLD));
+		if (boldRadioButton.isSelected()) {
+			vertexVisualizable.setLabelStyle((byte) (Font.BOLD));
 		}
-		if(italicRadioButton.isSelected()){
-			vertexVisualizable.setLabelStyle((byte)(Font.ITALIC));
+		if (italicRadioButton.isSelected()) {
+			vertexVisualizable.setLabelStyle((byte) (Font.ITALIC));
 		}
-		if(boldRadioButton.isSelected() && italicRadioButton.isSelected()){
-			vertexVisualizable.setLabelStyle((byte)(Font.BOLD + Font.ITALIC));
+		if (boldRadioButton.isSelected() && italicRadioButton.isSelected()) {
+			vertexVisualizable.setLabelStyle((byte) (Font.BOLD + Font.ITALIC));
 		}
 		
-		if(labelOnCheckBox.isSelected()){
+		if (labelOnCheckBox.isSelected()) {
 			vertexVisualizable.setLabelOn(true);
 		} else {
 			vertexVisualizable.setLabelOn(false);
@@ -324,41 +350,41 @@ public class PointsSettingsPanel extends SettingsPanel{
 		
 		vertexVisualizable.setLabelColor(colorButton.getBackground());
 
-		if(vertexTypeComboBox.getSelectedItem().equals("VLINE")){
-			vertexVisualizable.setMarkType((byte)0);
+		if (vertexTypeComboBox.getSelectedItem().equals("VLINE")) {
+			vertexVisualizable.setMarkType((byte) 0);
 		}
-		if(vertexTypeComboBox.getSelectedItem().equals("HLINE")){
-			vertexVisualizable.setMarkType((byte)1);
+		if (vertexTypeComboBox.getSelectedItem().equals("HLINE")) {
+			vertexVisualizable.setMarkType((byte) 1);
 		}
-		if(vertexTypeComboBox.getSelectedItem().equals("PLUS")){
-			vertexVisualizable.setMarkType((byte)2);
+		if (vertexTypeComboBox.getSelectedItem().equals("PLUS")) {
+			vertexVisualizable.setMarkType((byte) 2);
 		}
-		if(vertexTypeComboBox.getSelectedItem().equals("TIMES")){
-			vertexVisualizable.setMarkType((byte)3);
+		if (vertexTypeComboBox.getSelectedItem().equals("TIMES")) {
+			vertexVisualizable.setMarkType((byte) 3);
 		}
-		if(vertexTypeComboBox.getSelectedItem().equals("STAR")){
-			vertexVisualizable.setMarkType((byte)4);
+		if (vertexTypeComboBox.getSelectedItem().equals("STAR")) {
+			vertexVisualizable.setMarkType((byte) 4);
 		}
-		if(vertexTypeComboBox.getSelectedItem().equals("CIRC")){
-			vertexVisualizable.setMarkType((byte)5);
+		if (vertexTypeComboBox.getSelectedItem().equals("CIRC")) {
+			vertexVisualizable.setMarkType((byte) 5);
 		}
-		if(vertexTypeComboBox.getSelectedItem().equals("SQUARE")){
-			vertexVisualizable.setMarkType((byte)6);
+		if (vertexTypeComboBox.getSelectedItem().equals("SQUARE")) {
+			vertexVisualizable.setMarkType((byte) 6);
 		}
-		if(vertexTypeComboBox.getSelectedItem().equals("TRIANGLE")){
-			vertexVisualizable.setMarkType((byte)7);
+		if (vertexTypeComboBox.getSelectedItem().equals("TRIANGLE")) {
+			vertexVisualizable.setMarkType((byte) 7);
 		}
-		if(vertexTypeComboBox.getSelectedItem().equals("DIAMOND")){
-			vertexVisualizable.setMarkType((byte)8);
+		if (vertexTypeComboBox.getSelectedItem().equals("DIAMOND")) {
+			vertexVisualizable.setMarkType((byte) 8);
 		}
-		if(vertexTypeComboBox.getSelectedItem().equals("POINT")){
-			vertexVisualizable.setMarkType((byte)9);
+		if (vertexTypeComboBox.getSelectedItem().equals("POINT")) {
+			vertexVisualizable.setMarkType((byte) 9);
 		}
-		if(vertexTypeComboBox.getSelectedItem().equals("NONE")){
-			vertexVisualizable.setMarkType((byte)10);
+		if (vertexTypeComboBox.getSelectedItem().equals("NONE")) {
+			vertexVisualizable.setMarkType((byte) 10);
 		}
 		
-		vertexVisualizable.setMarkSize(Integer.parseInt((String)sizeVertexComboBox.getSelectedItem()));
+		vertexVisualizable.setMarkSize(Integer.parseInt((String) sizeVertexComboBox.getSelectedItem()));
 		
 		vertexVisualizable.setColor(colorVertexButton.getBackground());
 	}

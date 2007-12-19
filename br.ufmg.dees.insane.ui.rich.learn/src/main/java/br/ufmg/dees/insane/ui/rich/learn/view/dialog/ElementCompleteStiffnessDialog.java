@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.learn.view.dialog;
 
 import java.text.DecimalFormat;
@@ -46,11 +47,6 @@ import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.pointValues.IntPointValues;
 
-/**
- * @author Fern�ndez, Luiz
- * @since September 2007
- */
-
 public class ElementCompleteStiffnessDialog {
 
 	private InternalInterfaceLearn parent;
@@ -64,8 +60,8 @@ public class ElementCompleteStiffnessDialog {
 	}
 
 	private void execute() {
-		ListIterator<Element> elmIt = ((LearnController)parent.getView().getController()).getElementsSelection().listIterator();
-		while(elmIt.hasNext()){
+		ListIterator<Element> elmIt = ((LearnController) parent.getView().getController()).getElementsSelection().listIterator();
+		while (elmIt.hasNext()) {
 			Element elm = elmIt.next();
 
 			//Stiffness Matrix
@@ -79,20 +75,20 @@ public class ElementCompleteStiffnessDialog {
 			ListIterator<ElementNode> nodsList = elm.getIncidence().listIterator();
 			int[] label = new int[kMatrix.getNumCol()];
 			int cont = 0;
-			while(nodsList.hasNext()){
+			while (nodsList.hasNext()) {
 				Node node = nodsList.next();
 				IntPointValues equations = (IntPointValues) node.getNodeValues(Node.EQUATIONS);
-				for(int i = 0; i < equations.getSize(); i++){
+				for (int i = 0; i < equations.getSize(); i++) {
 					label[cont] = equations.getIntPointValue(i);
 					cont++;
 				}
 			}
 
 			DecimalField[][] kMatrixField = new DecimalField[kMatrix.getNumRow()][kMatrix.getNumCol()];
-			for(int i =0; i< kMatrix.getNumRow(); i++){
-				for(int j=0; j< kMatrix.getNumCol(); j++){
-					kMatrixField[i][j] = new DecimalField(kMatrix.getElement(i,j), 7, formatNumber());
-					kMatrixField[i][j].setToolTipText(bundle.getString("uiMsgEquation")+" ["+label[i]+"]["+label[j]+"] "+bundle.getString("uiMsgOfTheElement")+" "+bundle.getString("uiMsgElement")+" "+elm.getLabel()+" "+bundle.getString("uiMsgStiffnessMatrix"));
+			for (int i = 0; i < kMatrix.getNumRow(); i++) {
+				for (int j = 0; j < kMatrix.getNumCol(); j++) {
+					kMatrixField[i][j] = new DecimalField(kMatrix.getElement(i, j), 7, formatNumber());
+					kMatrixField[i][j].setToolTipText(bundle.getString("uiMsgEquation") + " [" + label[i] + "][" + label[j] + "] " + bundle.getString("uiMsgOfTheElement") + " " + bundle.getString("uiMsgElement") + " " + elm.getLabel() + " " + bundle.getString("uiMsgStiffnessMatrix"));
 					kMatrixField[i][j].setBorder(BorderFactory.createEmptyBorder());
 					kMatrixField[i][j].setHorizontalAlignment(SwingConstants.CENTER);
 					kMatrixField[i][j].setEditable(false);
@@ -101,15 +97,15 @@ public class ElementCompleteStiffnessDialog {
 
 			MatrixPanel kMatrixDlg = new MatrixPanel(kMatrixField);
 			HypothesisPanel f = new HypothesisPanel(kMatrixDlg, "k", "=");
-			dialog.addTab(bundle.getString("uiMsgElement")+" "+elm.getLabel(), f);
+			dialog.addTab(bundle.getString("uiMsgElement") + " " + elm.getLabel(), f);
 		}
 	}
 
-	public void showDialog(){
+	public void showDialog() {
 		dialog.showDialog(parent, bundle.getString("uiElementCompleteStiffnessDialog"));
 	}
 
-	private NumberFormat formatNumber(){
+	private NumberFormat formatNumber() {
 		DecimalFormat fmt = new DecimalFormat();
 		DecimalFormatSymbols fsym = new DecimalFormatSymbols();
 		fsym.setDecimalSeparator('.');

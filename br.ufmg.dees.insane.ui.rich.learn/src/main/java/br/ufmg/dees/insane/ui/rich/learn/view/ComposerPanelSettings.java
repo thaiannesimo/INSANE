@@ -1,3 +1,29 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+
 package br.ufmg.dees.insane.ui.rich.learn.view;
 
 import java.util.ResourceBundle;
@@ -16,14 +42,14 @@ import br.ufmg.dees.insane.ui.rich.learn.controller.NodesComposer;
 import br.ufmg.dees.insane.ui.rich.learn.controller.PointsComposer;
 import br.ufmg.dees.insane.ui.rich.learn.controller.RestraintsComposer;
 
-public class ComposerPanelSettings extends SettingsPanel{
+public class ComposerPanelSettings extends SettingsPanel {
 
 	private static final long serialVersionUID = 1L;
 
 	private InternalInterface parent;
 	private ResourceBundle bundle;
 
-	private JPanel composersPanel= new JPanel();
+	private JPanel composersPanel = new JPanel();
 	private JCheckBox elementsCheckBox = new JCheckBox();
 	private JCheckBox equationsCheckBox = new JCheckBox();
 	private JCheckBox gaussCheckBox = new JCheckBox();
@@ -33,7 +59,7 @@ public class ComposerPanelSettings extends SettingsPanel{
 	private JCheckBox nodalLoadsCheckBox = new JCheckBox();
 	private JCheckBox elementLoadsCheckBox = new JCheckBox();
 
-	public ComposerPanelSettings(InternalInterface parent){
+	public ComposerPanelSettings(InternalInterface parent) {
 		this.parent = parent;
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
 		this.setLabel(bundle.getString("uiComposersSettingsDialog"));
@@ -51,7 +77,7 @@ public class ComposerPanelSettings extends SettingsPanel{
 		);
 	}
 
-	private void mountComposersPanel(){
+	private void mountComposersPanel() {
 		composersPanel.setBorder(javax.swing.BorderFactory.createTitledBorder(bundle.getString("uiComposersSettingsDialog")));
 
 		nodesCheckBox.setText(bundle.getString("uiNodesComposersSettings"));
@@ -135,7 +161,7 @@ public class ComposerPanelSettings extends SettingsPanel{
 		);
 	}
 
-	public void approvedPerform(){
+	public void approvedPerform() {
 		parent.getView().getController().getComposer(NodesComposer.NODES_COMPOSER).getVisualizable().setIsOn(nodesCheckBox.isSelected());
 
 		parent.getView().getController().getComposer(GaussComposer.GAUSS_COMPOSER).getVisualizable().setIsOn(gaussCheckBox.isSelected());

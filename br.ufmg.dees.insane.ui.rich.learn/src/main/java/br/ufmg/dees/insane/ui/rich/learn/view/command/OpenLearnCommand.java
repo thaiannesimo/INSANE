@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -23,6 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
 package br.ufmg.dees.insane.ui.rich.learn.view.command;
 
 import java.io.FileInputStream;
@@ -42,43 +43,17 @@ import br.ufmg.dees.insane.ui.rich.learn.controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
 import br.ufmg.dees.insane.ui.rich.learn.view.LearnViewState;
 
-//********************************************************************************************************
-
-/**
- * This class is an implementation of the interface Command.
- * It's unabled to undo or redo.
- * Its "execute" opens a stored model calling
- * a file chooser to get the file.
- *
- * @author Penna, Samuel & Fonseca, Flavio & Pitangueira, Roque
- * @since 04/07/2006
- * @see gui.command.Command
- */
 public class OpenLearnCommand implements Command {
 
 	private InsaneInternalInterface parent;
 	private JFileChooser fileChooser = new JFileChooser();
 	private ExtensionFileFilter filter = new ExtensionFileFilter(new String[]{"learn"}, "INSANE Files");
 
-//	********************************************************************************************************
-
-	/**
-	 * Creates new ImportXMLCommand
-	 * and sets the FileFilter of FileChooser.
-	 *
-	 * @param parent The JFrame parent.
-	 */
 	public OpenLearnCommand(InsaneInternalInterface parent) {
 		this.parent = parent;
 		fileChooser.setFileFilter(filter);
 	}
 
-//	********************************************************************************************************
-
-	/**
-	 * Calls the file chooser an encode the fem model as a XML file.
-	 * @see gui.command.Command#execute()
-	 */
 	public void execute() {
 		fileChooser.setDialogTitle("Open INSANE-Learn File");
 		if (fileChooser.showDialog(parent.getOwner(), null) == JFileChooser.APPROVE_OPTION) {
@@ -90,7 +65,7 @@ public class OpenLearnCommand implements Command {
 				viewState.setPath(fileChooser.getSelectedFile().getPath());
 				viewState.setName(fileChooser.getSelectedFile().getName());
 				InternalInterfaceLearn intFrame = new InternalInterfaceLearn(viewState);
-				((LearnController)intFrame.getView().getController()).setPoints(learnFile.getPoints());
+				((LearnController) intFrame.getView().getController()).setPoints(learnFile.getPoints());
 				Assembler a = new FemAssembler();
 				a.setModel(learnFile.getModel());
 				intFrame.setAssembler(a);
@@ -112,17 +87,9 @@ public class OpenLearnCommand implements Command {
 		}
 	}
 
-//	********************************************************************************************************
+	public void undo() {
+	}
 
-	/**
-	 * Impossible to undo - not implemented.
-	 */
-	public void undo() {}
-
-//	********************************************************************************************************
-
-	/**
-	 * Impossible to redo - not implemented.
-	 */
-	public void redo() {}
+	public void redo() {
+	}
 }
