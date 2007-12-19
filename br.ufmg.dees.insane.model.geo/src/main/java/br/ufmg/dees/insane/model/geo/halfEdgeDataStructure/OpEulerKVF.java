@@ -69,10 +69,10 @@ public class OpEulerKVF {
 		ListIterator<Edge> itr1 = dataStructure.getPlanarSubdivision().getEdgeList().listIterator();
 		while (itr1.hasNext()) {
 			edge = itr1.next();
-			String id = v.getId();
-			if ((edge.getVStart().getId().equalsIgnoreCase(id)) 
-			 || (edge.getVEnd().getId().equalsIgnoreCase(id))) {
+			if ((edge.getVStart().equals(v)) || (edge.getVEnd().equals(v)))
+			{
 				objectsRemoved.add(edge);
+				edgesToRemove.add(edge);
 				verifyFacesToRemove(edge);
 			}
 		}
@@ -169,15 +169,38 @@ public class OpEulerKVF {
 			}
 		}
 		
+		// Verifying the internal vertex.
 		for (int i = 0; i < facesToRemove.size(); i++) {
 			face = facesToRemove.get(i);
 			dataStructure.removeFaceList(face);
 			ArrayList<Vertex> internalVertex = this.getFaceInternalVertex(face);
 			if (!internalVertex.isEmpty()) {
 				for (int k = 0; k < internalVertex.size(); k++) {
-					Vertex v = internalVertex.get(k);
-					objectsRemoved.add(v);
-					dataStructure.removeVertexList(v);
+					Vertex vIn = internalVertex.get(k);
+					objectsRemoved.add(vIn);
+					dataStructure.removeVertexList(vIn);
+				}
+			}
+		}
+		
+		
+		// Verifying the boundary's vertex.
+		for (int i = 0; i < facesToRemove.size(); i++) {
+			face = facesToRemove.get(i);
+			LinkedList<Vertex> vertexBoundary = new LinkedList<Vertex>();
+			vertexBoundary = dataStructure.getVertexFromLoop(face.getLoopList().get(0));
+					
+			for (int j = 0; j < vertexBoundary.size(); j++) {
+				Vertex vb = vertexBoundary.get(j);
+				LinkedList<Face> facesWithThisVertex = new LinkedList<Face>();
+				facesWithThisVertex = dataStructure.getFacesWithTheVertex(vb.getId());
+				
+				if (facesWithThisVertex.isEmpty()) {
+					this.verifyEdgesToRemove(vb.getId());
+					if (!objectsRemoved.contains(vb)) {
+						objectsRemoved.add(vb);
+					}
+					dataStructure.removeVertexList(vb);
 				}
 			}
 		}
