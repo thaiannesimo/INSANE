@@ -56,7 +56,6 @@ public class FaceVisualizable implements Visualizable, Serializable {
 	private boolean isSelectable;
 	private boolean isBoundarySelectable;
 	private ArrayList<Object> invisibleList;
-	private ArrayList<Face> selectedList;
 
 	/**
 	 * The Constructor method for this class.
@@ -80,7 +79,6 @@ public class FaceVisualizable implements Visualizable, Serializable {
 		fillType = "NONE";
 		intensity = 0.5f;
 		isSelectable = true;
-		selectedList = new ArrayList<Face>();
 		invisibleList = new ArrayList<Object>();
 	}
 
@@ -250,20 +248,6 @@ public class FaceVisualizable implements Visualizable, Serializable {
 	 */
 	public void setInvisibleList(ArrayList<Object> invisibleList) {
 		this.invisibleList = invisibleList;
-	}
-
-	/**
-	 * @return the selectionList
-	 */
-	public ArrayList<Face> getSelectedList() {
-		return selectedList;
-	}
-
-	/**
-	 * @param selectedList the selectionList to set
-	 */
-	public void setSelectedList(ArrayList<Face> selectedList) {
-		this.selectedList = selectedList;
 	}
 
 	/**

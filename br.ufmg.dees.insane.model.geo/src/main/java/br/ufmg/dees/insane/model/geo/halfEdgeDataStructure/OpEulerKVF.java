@@ -31,37 +31,38 @@ import java.util.List;
 import java.util.ListIterator;
 
 /**
- * This class represents the Euler operator KVFS (Kill Vertex, Face, SubdivPlanar).
+ * This class represents the Euler operator KVFS (Kill Vertex, Face,
+ * SubdivPlanar).
  * @author Ferreira, Reginaldo
  * @since 17/12/2007
  * @version 17/12/2007
  */
 public class OpEulerKVF {
-	
-	private HalfEdgeDataStructure dataStructure;
-	private ArrayList<Object> objectsRemoved;
-	private ArrayList<Edge> edgesToRemove;
-	private ArrayList<Face> facesToRemove;
-	private Face faceIntVer;
 
-//  ****************************************************************************
-//  Constructor(s)
-//  ****************************************************************************
+	private HalfEdgeDataStructure	dataStructure;
+	private ArrayList<Object>		objectsRemoved;
+	private ArrayList<Edge>			edgesToRemove;
+	private Face					faceIntVer;
 
-	/** This operator remove one vertex of the model.
+// ****************************************************************************
+// Constructor(s)
+// ****************************************************************************
+
+	/**
+	 * This operator remove one vertex of the model.
 	 * @param mdlHE the half-edge data structure of the model.
 	 */
 	public OpEulerKVF(HalfEdgeDataStructure mdlHE) {
-		this.dataStructure  = mdlHE;
+		this.dataStructure = mdlHE;
 		this.objectsRemoved = new ArrayList<Object>();
-		this.edgesToRemove  = new ArrayList<Edge>();
-		this.facesToRemove  = new ArrayList<Face>();
+		this.edgesToRemove = new ArrayList<Edge>();
 	}
 
 //  ****************************************************************************
-	
-	/** Removes the vertex from the Planar Subdivision. 
-	 * @param v The vertex that will be removed. 
+
+	/**
+	 * Removes the vertex from the Planar Subdivision.
+	 * @param v The vertex that will be removed.
 	 */
 	public void removeVertex(Vertex v) {
 		// Verifying if any edge contains this vertex.
@@ -69,8 +70,7 @@ public class OpEulerKVF {
 		ListIterator<Edge> itr1 = dataStructure.getPlanarSubdivision().getEdgeList().listIterator();
 		while (itr1.hasNext()) {
 			edge = itr1.next();
-			if ((edge.getVStart().equals(v)) || (edge.getVEnd().equals(v)))
-			{
+			if ((edge.getVStart().equals(v)) || (edge.getVEnd().equals(v))) {
 				objectsRemoved.add(edge);
 				edgesToRemove.add(edge);
 				verifyFacesToRemove(edge);
@@ -82,7 +82,7 @@ public class OpEulerKVF {
 		LinkedList<Face> allFaces = dataStructure.getPlanarSubdivision().getFaceList();
 		for (int i = 0; i < allFaces.size(); i++) {
 			face = allFaces.get(i);
-			
+
 			ArrayList<Vertex> internalVertex = this.getFaceInternalVertex(face);
 
 			if (internalVertex.contains(v)) {
@@ -93,17 +93,16 @@ public class OpEulerKVF {
 			}
 		}
 
-		
 		// Removing the faces and verifying the boundary's vertex.
 		if (faceIntVer != null) {
 			LinkedList<Vertex> vertexBoundary = new LinkedList<Vertex>();
 			vertexBoundary = dataStructure.getVertexFromLoop(faceIntVer.getLoopList().get(0));
-					
+
 			for (int i = 0; i < vertexBoundary.size(); i++) {
 				Vertex vb = vertexBoundary.get(i);
 				LinkedList<Face> facesWithThisVertex = new LinkedList<Face>();
 				facesWithThisVertex = dataStructure.getFacesWithTheVertex(vb.getId());
-				
+
 				if (facesWithThisVertex.isEmpty()) {
 					this.verifyEdgesToRemove(vb.getId());
 					objectsRemoved.add(vb);
@@ -111,8 +110,7 @@ public class OpEulerKVF {
 				}
 			}
 		}
-		
-		
+
 		// Removing edges included at edgesToRemove list.
 		for (int i = 0; i < edgesToRemove.size(); i++) {
 			edge = edgesToRemove.get(i);
@@ -120,15 +118,13 @@ public class OpEulerKVF {
 			dataStructure.removeEdgeList(edge);
 		}
 
-		
 		// Finally removes the vertex.
 		objectsRemoved.add(v);
 		dataStructure.removeVertexList(v);
 	}
-	
-	
-//  ****************************************************************************
-	
+
+// ****************************************************************************
+
 	/**
 	 * Makes a list of edges that contains a specified vertex.
 	 * @param id The vertex id that will be removed.
@@ -138,26 +134,28 @@ public class OpEulerKVF {
 		ListIterator<Edge> itr = dataStructure.getPlanarSubdivision().getEdgeList().listIterator();
 		while (itr.hasNext()) {
 			Edge edge = itr.next();
-			if ((edge.getVStart().getId().equalsIgnoreCase(id)) 
-			 || (edge.getVEnd().getId().equalsIgnoreCase(id))) {
+			if ((edge.getVStart().getId().equalsIgnoreCase(id)) || (edge.getVEnd().getId().equalsIgnoreCase(id))) {
 				if (!edgesToRemove.contains(edge)) {
 					edgesToRemove.add(edge);
 				}
 			}
-		}	
-	}	
-	
-//  ****************************************************************************
-	
-	/** Verify if some face contains the edge removed and remove it. 
+		}
+	}
+
+// ****************************************************************************
+
+	/**
+	 * Verify if some face contains the edge removed and remove it.
 	 * @param edge The edge that will be removed.
 	 */
 	private void verifyFacesToRemove(Edge edge) {
+		ArrayList<Face> facesToRemove = new ArrayList<Face>();
 		HalfEdge heL = edge.getLeftHalfEdge();
 		HalfEdge heR = edge.getRightHalfEdge();
 		List<HalfEdge> halfEdgesFace;
 		Face face;
 
+		// Verifying if the edge is in any face.
 		List<Face> listFace = dataStructure.getPlanarSubdivision().getFaceList();
 		for (int i = 0; i < listFace.size(); i++) {
 			face = listFace.get(i);
@@ -168,11 +166,10 @@ public class OpEulerKVF {
 				facesToRemove.add(face);
 			}
 		}
-		
-		// Verifying the internal vertex.
+
+		// Verifying if the removed faces had internal vertex.
 		for (int i = 0; i < facesToRemove.size(); i++) {
 			face = facesToRemove.get(i);
-			dataStructure.removeFaceList(face);
 			ArrayList<Vertex> internalVertex = this.getFaceInternalVertex(face);
 			if (!internalVertex.isEmpty()) {
 				for (int k = 0; k < internalVertex.size(); k++) {
@@ -182,19 +179,24 @@ public class OpEulerKVF {
 				}
 			}
 		}
-		
-		
-		// Verifying the boundary's vertex.
+
+		// Removing faces of the dataStructure.
+		for (int i = 0; i < facesToRemove.size(); i++) {
+			dataStructure.removeFaceList(facesToRemove.get(i));
+		}
+
+		// Verifying if the faces removed from dataStructure, had boundary's
+		// vertex.
 		for (int i = 0; i < facesToRemove.size(); i++) {
 			face = facesToRemove.get(i);
 			LinkedList<Vertex> vertexBoundary = new LinkedList<Vertex>();
 			vertexBoundary = dataStructure.getVertexFromLoop(face.getLoopList().get(0));
-					
+
 			for (int j = 0; j < vertexBoundary.size(); j++) {
 				Vertex vb = vertexBoundary.get(j);
 				LinkedList<Face> facesWithThisVertex = new LinkedList<Face>();
 				facesWithThisVertex = dataStructure.getFacesWithTheVertex(vb.getId());
-				
+
 				if (facesWithThisVertex.isEmpty()) {
 					this.verifyEdgesToRemove(vb.getId());
 					if (!objectsRemoved.contains(vb)) {
@@ -205,36 +207,37 @@ public class OpEulerKVF {
 			}
 		}
 	}
-	
-//  ****************************************************************************
-	
+
+// ****************************************************************************
+
 	/**
 	 * Its search by the internal vertex of a face.
 	 * @param face The face to be searched.
 	 * @return internalVertex The list of face's internal vertex.
 	 */
 	private ArrayList<Vertex> getFaceInternalVertex(Face face) {
-		
+
 		ArrayList<Vertex> internalVertex = new ArrayList<Vertex>();
-		
+
 		if (face.valuesContainsKey("INTVERTEX")) {
-			ArrayList<String> intVertexIdList  = (ArrayList<String>) face.getValue("INTVERTEX");
-			for (int j = 0; j < intVertexIdList.size(); j++) {
-				Vertex v = dataStructure.getVertex(intVertexIdList.get(j));
+			ArrayList<String> intVertexIdList = (ArrayList<String>) face.getValue("INTVERTEX");
+			for (int i = 0; i < intVertexIdList.size(); i++) {
+				Vertex v = dataStructure.getVertex(intVertexIdList.get(i));
 				internalVertex.add(v);
 			}
 		}
 		return internalVertex;
 	}
-	
-//  ****************************************************************************
-	
-	/** Returns a list with the objects that was removed. 
-	 * @return objectsRemoved The list of objects that will be removed. 
+
+// ****************************************************************************
+
+	/**
+	 * Returns a list with the objects that was removed.
+	 * @return objectsRemoved The list of objects that will be removed.
 	 */
 	public ArrayList<Object> getObjectsRemoved() {
 		return this.objectsRemoved;
 	}
 
-//  ****************************************************************************
+// ****************************************************************************
 } // end of the class

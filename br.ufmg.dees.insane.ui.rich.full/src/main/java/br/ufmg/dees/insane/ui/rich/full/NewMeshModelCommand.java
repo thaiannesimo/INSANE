@@ -143,6 +143,9 @@ public class NewMeshModelCommand implements Command {
 
 				frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_MESH);
 				frame.getStatusBar().addText(bundle.getString("cmdNew_msg1") + meshModel.getName() + bundle.getString("cmdNew_msg2"));
+				
+				// Clear the undo list.
+				frame.getUndoCmd().getUndoList().clear();
 			}
 		} else {
 			frame.getStatusBar().addText(bundle.getString("cmdCancel_msg2"));

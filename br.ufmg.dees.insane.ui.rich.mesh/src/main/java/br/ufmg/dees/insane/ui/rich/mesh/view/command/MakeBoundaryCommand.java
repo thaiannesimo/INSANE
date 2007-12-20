@@ -37,6 +37,7 @@ import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.model.geo.computationalGeometry.ComputationalGeometry;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
@@ -112,7 +113,6 @@ public class MakeBoundaryCommand implements Command, Cloneable {
     				}
     			}
     		}
-    		ArrayList<Face> selectedList = this.view.getFaceVisualizable().getSelectedList();
     		
     		// Getting the region.
     		if (!selected.isEmpty()) {  
@@ -123,9 +123,6 @@ public class MakeBoundaryCommand implements Command, Cloneable {
         				String faceType = (String) face.getValue("FACETYPE");
         				if (faceType.equalsIgnoreCase("AREA")) {
         					region = face;
-        	    			if (!selectedList.contains(region)) {
-        	        			this.view.getFaceVisualizable().getSelectedList().add(region);
-        	    			}
         					i = selected.size();
         				}
         			}
@@ -164,7 +161,7 @@ public class MakeBoundaryCommand implements Command, Cloneable {
     	    			bEnd   = vertexLoop.indexOf(vSel);
             			for (int i = bStart; i <= bEnd; i++) {
             				Vertex v = vertexLoop.get(i);
-            				newBoundary.getVertexBoundary().add(v);
+            				newBoundary.addVertex(v);
             				message += v.getId() + " | ";
             			}
     				} else {
@@ -173,76 +170,82 @@ public class MakeBoundaryCommand implements Command, Cloneable {
                 			bEnd   = vertexLoop.size() - 1;
                 			for (int i = bStart; i <= bEnd; i++) {
                 				Vertex v = vertexLoop.get(i);
-                				newBoundary.getVertexBoundary().add(v);
+                				newBoundary.addVertex(v);
                 				message += v.getId() + " | ";
                 			}
+                			Loop loop = region.getLoopList().get(numLoop);
+                			newBoundary.setEdgesBoundary(this.makeEdgesList(newBoundary, loop));
     					} else {
             				bStart = vertexLoop.size() - 1;
                 			bEnd   = 0;
                 			for (int i = bStart; i >= bEnd; i--) {
                 				Vertex v = vertexLoop.get(i);
-                				newBoundary.getVertexBoundary().add(v);
+                				newBoundary.addVertex(v);
                 				message += v.getId() + " | ";
                 			}
+                			Loop loop = region.getLoopList().get(numLoop);
+                			newBoundary.setEdgesBoundary(this.makeEdgesList(newBoundary, loop));
     					}
     				}
     	
     			} else {
     				LinkedList<Vertex> vertexRegion = new LinkedList<Vertex>();
-    				vertexRegion = dataStructure.getVertexFromLoop(region.getLoopList().get(0));
+    				Loop loop = region.getLoopList().get(0);
+    				vertexRegion = dataStructure.getVertexFromLoop(loop);
     				vertexRegion.add(vertexRegion.get(0));
     				
-    				System.out.println("Vertex of region:");
     				
     				Vertex vC = ComputationalGeometry.barycentre(vertexRegion);
     				Vertex vS = vertexSelected.get(0);
     				Vertex vE = vertexSelected.get(vertexSelected.size() - 1);
 
     				double deter = ComputationalGeometry.crossProduct(vC, vS, vE);
+    				System.out.println("Deter: " + deter);
     				
-    				System.out.println("vS: " + vS.getId() + " vE: " + vE.getId() + " Det: " + deter);
-    				
-
     				if (deter >= 0) {
     	    			bStart = vertexRegion.indexOf(vS);
     	    			bEnd   = vertexRegion.indexOf(vE);
+    	    			System.out.println("Caso 1: deter > 0:  bStart= " + bStart + "  bEnd= " + bEnd);
     				} else {
     	    			bStart = vertexRegion.indexOf(vE);
     	    			bEnd   = vertexRegion.indexOf(vS);
+    	    			System.out.println("Caso 2: deter < 0:  bStart= " + bStart + "  bEnd= " + bEnd);
     				}
         			if ((bStart != bEnd) && (bEnd == 0)) {
         				bEnd = vertexRegion.size() - 1;
+        				System.out.println("Caso 3: invertendo. bEnd= " + bEnd);
         			}
         			
-        			for (int i = bStart; i <= bEnd; i++) {
-        				Vertex v = vertexRegion.get(i);
-        				newBoundary.getVertexBoundary().add(v);
-        				message += v.getId() + " | ";
-        			}	
+        			if (bStart < bEnd) {
+            			for (int i = bStart; i <= bEnd; i++) {
+            				Vertex v = vertexRegion.get(i);
+            				newBoundary.addVertex(v);
+            				message += v.getId() + " | ";
+            			}
+            			newBoundary.setEdgesBoundary(this.makeEdgesList(newBoundary, loop));
+        			}
+        			
+        			System.out.println("Vertex of this boundary: " + message);
     			}
 
+    			// Adding the new boundary to the meshModel.
     			meshModel.addBoundary(newBoundary);
+    			
+    			
+    			// Updating the map menu and tool bar.
     			intFrame.updateMapMenuAndBar();
 
+    			
     			// Clearing the selections and update the model
-        		controller.unSelectAll();
+    			for (int i = 0; i < vertexSelected.size(); i++) {
+    				Vertex v = vertexSelected.get(i);
+        			controller.getSelection().remove(v);
+    			}
     			controller.getMeshModel().update();
+    			//controller.getSelection().add(region);
+    			//da.repaint();
+    			
     			frame.getStatusBar().addText("\n" + bundle.getString("cmdMakeBoundary_msg1") + message);
-    			
-    			
-    			// Filling the current region.
-    			ListIterator<Draw> itr = controller.getClosedFacesDraw().listIterator();
-    	        while (itr.hasNext()) {
-    	        	Draw draw = itr.next();
-    	        	Face face = (Face) draw.getRepresents();
-        			if (selectedList.contains(face)) {
-        				draw.setSelected(true);	
-        				controller.getSelection().add(face);
-        			}
-    	        }
-    	        da.repaint();
-
-    	        // Finishing the command.
     			frame.addToUndo((Command) this.clone());
     		} else {
     			String msg = bundle.getString("cmdSelect_msg28");
@@ -259,6 +262,35 @@ public class MakeBoundaryCommand implements Command, Cloneable {
 			SelectClearCommand cmd = new SelectClearCommand(intFrame);
 			cmd.execute();
     	}
+    }
+  
+//  ****************************************************************************
+    
+    /**
+     * Returns a list of boundary's edges.
+     * @param b The boundary.
+     * @param loop The specified loop.
+     * @return edgesBoundary.
+     */
+    private ArrayList<Edge> makeEdgesList(Boundary b, Loop loop) {
+    	
+    	ArrayList<Vertex> vertexList = b.getVertexBoundary();
+    	LinkedList<HalfEdge> heLoop = (LinkedList<HalfEdge>) loop.getHalfEdgeList();
+    
+    	ArrayList<Edge> edgesBoundary = new ArrayList<Edge>();
+
+    	for (int i = 0; i < vertexList.size() - 1; i++) {
+    		Vertex v = vertexList.get(i);
+   
+    		for (int j = 0; j < heLoop.size(); j++) {
+        		HalfEdge he = heLoop.get(j);
+        		if (he.getVertex().equals(v)) {
+        			edgesBoundary.add(he.getEdge());
+        			j = heLoop.size();
+        		}
+    		}	
+    	}
+    	return edgesBoundary;
     }
 
 //  ****************************************************************************	

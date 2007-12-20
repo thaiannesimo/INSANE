@@ -175,8 +175,7 @@ public class MappingCommand implements Command, Cloneable {
     		if (mappingKey1) {
     			
 	        	if (mappingType == 1) {
-	        		mappingKey2 = true;
-	        		//mappingKey2 = this.verifyLoftingBoundary();
+	        		mappingKey2 = this.verifyLoftingBoundary();
 	        	} else if (mappingType == 2) {
 	        		mappingKey2 = true;
 	        		//this.verifyTrilinearBoundary();
@@ -209,7 +208,6 @@ public class MappingCommand implements Command, Cloneable {
     	    		dataStructure.removeFaceList(faceMap);
     	    		controller.getMeshModel().update();
     	    		controller.renumElements();
-    	    		
     	    		frame.addToUndo((Command) this.clone());
     	    		
     	    		SelectClearCommand cmd = new SelectClearCommand(intFrame);
@@ -233,7 +231,7 @@ public class MappingCommand implements Command, Cloneable {
 	 * Makes the Lofting mapping.
 	 */
     private void makeLoftingMapping() {
-    	// Making the region and applying mapping
+
 		RegionLofting region = new RegionLofting();
 		region.setFaceMap(faceMap);
 		region.setLoftingBoundary(meshModel.getBoundaryList());
@@ -264,11 +262,39 @@ public class MappingCommand implements Command, Cloneable {
 			}
 		}
 		
+
 		// Making a face for each map element.
 		for (int i = 0; i < mapLofting.getElements().size(); i++) {
 			MapElement mapEl = mapLofting.getElements().get(i);
 			this.makeNewFace(mapEl);
 		}
+		
+		
+		// Verifying the framed elements not used by the boundaries.
+		if (meshModel.getCombinedElemType().equalsIgnoreCase("COMB")) {
+			ArrayList<Face> openFaces = new ArrayList<Face>();
+			
+			ArrayList<Edge> edgesNotUsed = region.getEdgesNotUsed();
+			for (int i = 0; i < edgesNotUsed.size(); i++) {
+				Edge edge = edgesNotUsed.get(i);
+				
+				ArrayList<Face> facesWithEdge = new ArrayList<Face>();
+				facesWithEdge = dataStructure.getFacesWithTheEdge(edge);
+				
+				for (int j = 0; j < facesWithEdge.size(); j++) {
+					Face face = facesWithEdge.get(j);
+					String faceType = (String) face.getValue("FACETYPE");
+					if (faceType.equalsIgnoreCase("L2")) {
+						openFaces.add(face);
+					}
+				}
+			}
+			
+			for (int i = 0; i < openFaces.size(); i++) {
+				dataStructure.removeFaceList(openFaces.get(i));
+			}
+		}
+		
 		
 		String msg = bundle.getString("cmdMakeRegion_msg1") + mapDialog.getElemShape();
 		frame.getStatusBar().addText(msg);
@@ -356,8 +382,8 @@ public class MappingCommand implements Command, Cloneable {
 		
 		Boolean key = false;
 		
-		int nPointsB1 = originalBoundaryList.get(0).getNumberofPoints();
-		int nPointsB2 = originalBoundaryList.get(1).getNumberofPoints();
+		int nPointsB1 = originalBoundaryList.get(0).getNumberOfPoints();
+		int nPointsB2 = originalBoundaryList.get(1).getNumberOfPoints();
 		if (nPointsB1 == nPointsB2) {
 			key = true;
 		} else {
@@ -386,10 +412,10 @@ public class MappingCommand implements Command, Cloneable {
 		
 		Boolean key = false;
 		
-		int nPointsB1 = originalBoundaryList.get(0).getNumberofPoints();
-		int nPointsB2 = originalBoundaryList.get(1).getNumberofPoints();
-		int nPointsB3 = originalBoundaryList.get(2).getNumberofPoints();
-		int nPointsB4 = originalBoundaryList.get(3).getNumberofPoints();
+		int nPointsB1 = originalBoundaryList.get(0).getNumberOfPoints();
+		int nPointsB2 = originalBoundaryList.get(1).getNumberOfPoints();
+		int nPointsB3 = originalBoundaryList.get(2).getNumberOfPoints();
+		int nPointsB4 = originalBoundaryList.get(3).getNumberOfPoints();
 		if ((nPointsB1 == nPointsB3) && (nPointsB2 == nPointsB4)) {
 			key = true;
 		} else {
@@ -486,8 +512,7 @@ public class MappingCommand implements Command, Cloneable {
 	 /** The undo command. */
     public void undo() {
 
-    	ArrayList<Face> selectedList = intFrame.getView().getViewState().getFaceVisualizable().getSelectedList();
-    	selectedList.add(faceMap);
+    	controller.getSelection().add(faceMap);
 
     	for (int j = 0; j < newFaceList.size(); j++) { 
     		controller.remove(newFaceList.get(j)); 
@@ -503,18 +528,6 @@ public class MappingCommand implements Command, Cloneable {
     	intFrame.updateMapMenuAndBar();
 		controller.getMeshModel().update();
 		
-		// Filling the current region.
-		ListIterator<Draw> itr = controller.getClosedFacesDraw().listIterator();
-        while (itr.hasNext()) {
-        	Draw draw = itr.next();
-        	Face face = (Face) draw.getRepresents();
-			if (selectedList.contains(face)) {
-				draw.setSelected(true);	
-				controller.getSelection().add(face);
-			}
-        }
-        da.repaint();
-
     }
     
 //*****************************************************************************

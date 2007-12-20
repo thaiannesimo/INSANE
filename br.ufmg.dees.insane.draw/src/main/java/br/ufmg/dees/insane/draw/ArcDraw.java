@@ -163,7 +163,6 @@ public class ArcDraw extends Draw {
     		if(i != drawPoints.length-1)
     		{ gPath.lineTo(drawPoints[i+1].x, drawPoints[i+1].y); }
     	}
-        g2.setStroke(new BasicStroke(this.width, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
         g2.setColor(color);
     	g2.draw(gPath);
     }   

@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.model.prep.mesh.mapping;
 import java.io.Serializable;
 import java.util.ArrayList;
 
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.util.IPoint3d;
 
@@ -35,12 +36,13 @@ import br.ufmg.dees.insane.util.IPoint3d;
  * This class represents a boundary composed by a vertex list.
  * @author	Ferreira, Reginaldo & Pitangueira, Roque
  * @since   03/12/2007
- * @version 03/12/2007
+ * @version 19/12/2007
  */
 public class Boundary implements Serializable {
 	
 	private static final long serialVersionUID = 1L;
 	private ArrayList<Vertex> vertexBoundary;
+	private ArrayList<Edge>   edgesBoundary;
 	
 //  ****************************************************************************
 	
@@ -57,6 +59,14 @@ public class Boundary implements Serializable {
 	public ArrayList<Vertex> getVertexBoundary() {
 		return vertexBoundary;
 	}
+	
+	/**
+	 * Adds a vertex to the list.
+	 * @param v The vertex.
+	 */
+	public void addVertex(Vertex v) {
+		this.vertexBoundary.add(v);
+	}
 
 	/**
 	 * @param vertexBoundary the vertexBoundary to set
@@ -64,6 +74,22 @@ public class Boundary implements Serializable {
 	public void setVertexBoundary(ArrayList<Vertex> vertexBoundary) {
 		this.vertexBoundary = vertexBoundary;
 	}
+
+//  ****************************************************************************
+	
+	/**
+	 * @return the edgesBoundary
+	 */
+	public ArrayList<Edge> getEdgesBoundary() {
+		return edgesBoundary;
+	}
+
+	/**
+	 * @param edgesBoundary the edgesBoundary to set
+	 */
+	public void setEdgesBoundary(ArrayList<Edge> edgesBoundary) {
+		this.edgesBoundary = edgesBoundary;
+	}	
 	
 //  ****************************************************************************
 	
@@ -87,7 +113,7 @@ public class Boundary implements Serializable {
 	 * Returns the number of points in the boundary.
 	 * @return nPoints
 	 */
-	public int getNumberofPoints() {
+	public int getNumberOfPoints() {
 		int nPoints = this.vertexBoundary.size();
 		return nPoints;
 	}

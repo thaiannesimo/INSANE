@@ -1,3 +1,28 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
 package br.ufmg.dees.insane.ui.rich.mesh.controller;
 
 import java.awt.BasicStroke;
@@ -29,211 +54,186 @@ import br.ufmg.dees.insane.util.IPoint3d;
  * @since 02/10/2007
  * @version 05/10/2007
  */
+public class NodesComposer implements Composable {
 
-//  ****************************************************************************
+	private IView				view;
+	private MeshPrepModel		meshPrepModel;
+	private ArrayList<Draw>		pointsDrawList;
+	private VertexVisualizable	vertexViewState;
+	public static final String	NODES_COMPOSER	= "NODES_COMPOSER";
 
-public class NodesComposer implements Composable{
-	
-	private IView view;
-	private MeshPrepModel meshPrepModel;
-	private ArrayList<Draw> pointsDrawList;
-	private VertexVisualizable vertexViewState;
-	public static final String NODES_COMPOSER = "NODES_COMPOSER";
-	
-//	****************************************************************************	
-	
-    /** The default constructor. */
-	public NodesComposer() {}
-	
-//	****************************************************************************
-	
-	/** This constructor receives the view and the MeshPrepModel. */ 
-	public NodesComposer(IView view, MeshPrepModel mdl)
-	{
+// ****************************************************************************
+
+	/** The default constructor. */
+	public NodesComposer() {
+	}
+
+// ****************************************************************************
+
+	/**
+	 * Default constructor.
+	 * @param view The view.
+	 * @param mdl The MeshPrepModel.
+	 */
+	public NodesComposer(IView view, MeshPrepModel mdl) {
 		this.view = view;
 		this.meshPrepModel = mdl;
-        this.vertexViewState = ((PrepViewState)view.getViewState()).getVertexVisualizable();
+		this.vertexViewState = ((PrepViewState) view.getViewState()).getVertexVisualizable();
 	}
-	
-//	****************************************************************************
-	
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.commons.controller.Composable#compose()
-	 */
-	public void compose() 
-	{
-		pointsDrawList = new ArrayList<Draw>(); 
-		
-        PlanarSubdivision plnSub = meshPrepModel.getDataStructure().getPlanarSubdivision();
-        
-		ListIterator<Vertex> itr_node = plnSub.getVertexList().listIterator();
-		while (itr_node.hasNext())
-		{
-			Vertex node = itr_node.next();
-			if(!this.vertexViewState.getInvisibleList().contains(node))
-			{
-				Point p = InquiryView.getPointTransformed(this.view,node.getCoords());
-				int size =  vertexViewState.getMarkSize();
+
+// ****************************************************************************
+
+	/** {@inheritDoc} */
+	public void compose() {
+		pointsDrawList = new ArrayList<Draw>();
+
+		PlanarSubdivision plnSub = meshPrepModel.getDataStructure().getPlanarSubdivision();
+
+		ListIterator<Vertex> itr = plnSub.getVertexList().listIterator();
+		while (itr.hasNext()) {
+			Vertex node = itr.next();
+			if (!this.vertexViewState.getInvisibleList().contains(node)) {
+				Point p = InquiryView.getPointTransformed(this.view, node.getCoords());
+				int size = vertexViewState.getMarkSize();
 				byte type = vertexViewState.getMarkType();
-				MarkDraw mark = new MarkDraw (p,"",size,(byte)1,type,node);
+				MarkDraw mark = new MarkDraw(p, "", size, (byte) 1, type, node);
+				if (view.getController().getSelection().contains(node)) {
+					mark.setSelected(true);
+				}
 				pointsDrawList.add(mark);
 			}
 		}
 	}
-	
-//	****************************************************************************
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.commons.controller.Composable#draw(java.awt.Graphics2D)
-	 */
-	public void draw(Graphics2D g) 
-	{
-	   	g.setStroke(new BasicStroke(1f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-		NumberFormat nf; 
+// ****************************************************************************
+
+	/** {@inheritDoc} */
+	public void draw(Graphics2D g) {
+		g.setStroke(new BasicStroke(1f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+		NumberFormat nf;
 		nf = NumberFormat.getNumberInstance(Locale.UK);
 		nf.setMaximumFractionDigits(2);
 		nf.setMinimumFractionDigits(2);
-		
-		ListIterator<Draw> pts = pointsDrawList.listIterator();
-		while(pts.hasNext())
-		{
-			MarkDraw mark = (MarkDraw)pts.next();
-			Vertex no = (Vertex)mark.getRepresents();
 
-			if (this.vertexViewState.isLabelOn())
-			{
+		ListIterator<Draw> pts = pointsDrawList.listIterator();
+		while (pts.hasNext()) {
+			MarkDraw mark = (MarkDraw) pts.next();
+			Vertex no = (Vertex) mark.getRepresents();
+
+			if (this.vertexViewState.isLabelOn()) {
 				mark.setLabelOn(true);
 				mark.setLabel(no.getId());
 				mark.setLabelSize(vertexViewState.getLabelSize());
 				mark.setLabelFont(vertexViewState.getLabelFontType());
 				mark.setLabelStyle(vertexViewState.getLabelStyle());
 				mark.setLabelColor(vertexViewState.getLabelColor());
-			}
-			else
-			{
+			} else {
 				mark.setLabelOn(false);
 			}
 			mark.setMarkColor(vertexViewState.getColor());
 			mark.draw(g);
 
-			if (this.vertexViewState.isLabelOn() && this.vertexViewState.isCoordsOn())
-			{
+			if (view.getController().getSelection().contains(mark.getRepresents())) {
+				mark.setSelected(true);
+			}
+
+			if (this.vertexViewState.isLabelOn() && this.vertexViewState.isCoordsOn()) {
 				StringDraw label = new StringDraw();
 				IPoint3d p3d = no.getCoords();
 
 				label.setString(" (" + nf.format(p3d.getX()) + "," + nf.format(p3d.getY()) + "," + nf.format(p3d.getZ()) + ")");
 				label.setFontSize(vertexViewState.getLabelSize());
 				label.setCentre(mark.getLocation());
-				label.setLocation(new Point(mark.getLocation().x, mark.getLocation().y+20));
+				label.setLocation(new Point(mark.getLocation().x, mark.getLocation().y + 20));
 				Draw drawLbl = label;
 				drawLbl.draw(g);
 			}
-		}	
+		}
 	}
 
-//	****************************************************************************
-	
-	/** */
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.commons.controller.Composable#select(java.awt.Point, java.util.ArrayList)
-	 */
-	public void select(Point p) 
-	{
-        ArrayList<Object> selections = this.view.getController().getSelection();
+// ****************************************************************************
 
-        if (vertexViewState.isSelectable())
-        {
-            ListIterator<Draw> pts = pointsDrawList.listIterator();
-            while(pts.hasNext()) 
-            {
-            	Draw draw = pts.next();
-                if (draw.contains(p))
-                { 
-                    if (draw.isSelected())
-                    {
-                        draw.setSelected(false);
-                        int index = selections.indexOf(draw.getRepresents());
-                        selections.remove(index);
-                        return;
-                    }
-                    else
-                    {
-                        draw.setSelected(true);
-                        selections.add(draw.getRepresents());
-                        return;
-                    }
-                }
-            }
-        }
-	}
-
-//	****************************************************************************
-		
-	/** */
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.commons.controller.Composable#selectAll(java.util.ArrayList)
-	 */
-	public void selectAll() 
-	{ 
-        ArrayList<Object> selections = this.view.getController().getSelection();
-        
-        ListIterator<Draw> it_pts = pointsDrawList.listIterator();
-        while(it_pts.hasNext())
-        {
-        	Draw draw = it_pts.next();
-            draw.setSelected(true);
-            selections.add(draw.getRepresents());
-        }
-	}
-	
-//	****************************************************************************	
-
-	@Override
-	public void unSelectAll() 
-	{
+	/** {@inheritDoc} */
+	public void select(Point p) {
 		ArrayList<Object> selections = this.view.getController().getSelection();
-        
-		ListIterator<Draw> pts = pointsDrawList.listIterator();
-        while(pts.hasNext())
-        {
-        	Draw draw = pts.next();
-            draw.setSelected(false);
-        } 
-        
-        selections.clear();
-	}	
 
-//	****************************************************************************
-		
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.commons.controller.Composable#getLabel()
-	 */
-	public String getLabel() 
-	{
+		if (vertexViewState.isSelectable()) {
+			ListIterator<Draw> pts = pointsDrawList.listIterator();
+			while (pts.hasNext()) {
+				Draw draw = pts.next();
+				if (draw.contains(p)) {
+					if (draw.isSelected()) {
+						draw.setSelected(false);
+						int index = selections.indexOf(draw.getRepresents());
+						selections.remove(index);
+						return;
+					} else {
+						draw.setSelected(true);
+						selections.add(draw.getRepresents());
+						return;
+					}
+				}
+			}
+		}
+	}
+
+// ****************************************************************************
+
+	/** {@inheritDoc} */
+	public void selectAll() {
+		ArrayList<Object> selections = this.view.getController().getSelection();
+
+		ListIterator<Draw> itr = pointsDrawList.listIterator();
+		while (itr.hasNext()) {
+			Draw draw = itr.next();
+			draw.setSelected(true);
+			selections.add(draw.getRepresents());
+		}
+	}
+
+// ****************************************************************************
+
+	/** {@inheritDoc} */
+	public void unSelectAll() {
+		ArrayList<Object> selections = this.view.getController().getSelection();
+
+		ListIterator<Draw> pts = pointsDrawList.listIterator();
+		while (pts.hasNext()) {
+			Draw draw = pts.next();
+			draw.setSelected(false);
+		}
+
+		selections.clear();
+	}
+
+// ****************************************************************************
+
+
+	/** {@inheritDoc} */
+	public String getLabel() {
 		return NodesComposer.NODES_COMPOSER;
 	}
-	
-//	****************************************************************************
-	
-	/** */
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.commons.controller.Composable#contains(java.awt.geom.Point2D)
-	 */
-	public boolean contains(Point2D p2d)
-	{
-		return false;
-	}	
-	
-//	****************************************************************************	
 
-	@Override
-	public boolean contains(IPoint3d p3d) 
-	{
+// ****************************************************************************
+
+	/**
+	 * Verifies if contains a 2d point.
+	 * @param p2d The 2d point.
+	 * @return false.
+	 */
+	public boolean contains(Point2D p2d) {
 		return false;
 	}
 
-//	****************************************************************************	
-	
+// ****************************************************************************
+
+	/** {@inheritDoc} */
+	public boolean contains(IPoint3d p3d) {
+		return false;
+	}
+
+// ****************************************************************************
+
 	/**
 	 * @return the pointsDrawList
 	 */
@@ -241,17 +241,16 @@ public class NodesComposer implements Composable{
 		return pointsDrawList;
 	}
 
-	@Override
+	/** {@inheritDoc} */
 	public Visualizable getVisualizable() {
-		// TODO Auto-generated method stub
 		return vertexViewState;
 	}
 
-	@Override
+	/** {@inheritDoc} */
 	public void setVisualizable(Visualizable visualizable) {
 		this.vertexViewState = (VertexVisualizable) visualizable;
-		
+
 	}
-	
-//  ****************************************************************************
+
+// ****************************************************************************
 }

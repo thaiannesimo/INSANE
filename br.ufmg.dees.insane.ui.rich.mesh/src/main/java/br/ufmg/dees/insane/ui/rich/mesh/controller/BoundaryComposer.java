@@ -86,13 +86,14 @@ public class BoundaryComposer implements Composable {
 		boundaryDrawList = new ArrayList<Draw>(); 
 		
         ArrayList<Boundary> boundaryList = meshPrepModel.getBoundaryList();
-		
 
-        BoundaryGPDraw draw;
         ListIterator<Boundary> itr = boundaryList.listIterator();
 		while (itr.hasNext()) {
 			Boundary boundary = itr.next();
-			draw = new BoundaryGPDraw(boundary.getPoints(), view, boundary);
+			BoundaryGPDraw draw = new BoundaryGPDraw(boundary.getPoints(), view, boundary);
+			if (view.getController().getSelection().contains(boundary)) {
+				draw.setSelected(true);
+			}
 			boundaryDrawList.add(draw);
 		}
 	}
@@ -109,6 +110,9 @@ public class BoundaryComposer implements Composable {
 			bDraw.setColor(bondaryVisualizable.getColor());
 			bDraw.setLineWidth(bondaryVisualizable.getWidth());
 			bDraw.draw(g);
+			if (view.getController().getSelection().contains(bDraw.getRepresents())) {
+				bDraw.setSelected(true);
+			}
 			
 			g.setColor(this.bondaryVisualizable.getLabelColor());
 			StringDraw label = new StringDraw();
