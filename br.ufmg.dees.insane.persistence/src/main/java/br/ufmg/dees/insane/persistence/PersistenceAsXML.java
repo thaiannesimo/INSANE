@@ -495,12 +495,24 @@ public class PersistenceAsXML implements Persistence, Observer {
 						xmlElement = isNode.getFirstChildWithName(new QName(ns, "DirectionControl"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							((DisplacementControl) is).setDirectionControl(Integer.parseInt(text));
+							try {
+								((DisplacementControl) is).setDirectionControl(Integer.parseInt(text));
+							} catch (NumberFormatException  e) {
+								text = text.toLowerCase();
+								if (text.equals("x")) {
+									((DisplacementControl) is).setDirectionControl(DisplacementControl.DIRECTION_X);
+								} else if (text.equals("y")) {
+									((DisplacementControl) is).setDirectionControl(DisplacementControl.DIRECTION_Y);
+								} else if (text.equals("z")) {
+									((DisplacementControl) is).setDirectionControl(DisplacementControl.DIRECTION_Z);
+								} else {
+									throw new Exception("Invalid Direction Control");
+								}
+							}
 						}
 						is.setLoadFactor(Double.parseDouble(isLoadFactor));
 						isList.add(is);
 					} // end of if
-					// (!(isNode==null)&&(isNode.getLocalName().trim().equals("IterativeStrategy")))
 				} // enf of while (iterStragListIter.hasNext())
 
 				isVector = new IterativeStrategy[isList.size()];
@@ -2395,7 +2407,14 @@ public class PersistenceAsXML implements Persistence, Observer {
 
 						// Creating element "DirectionControl"
 						OMElement elmDirectionControl = fac.createOMElement("DirectionControl", null);
-						elmDirectionControl.addChild(fac.createOMText(String.valueOf(((DisplacementControl) ((StaticEquilibriumPath) solution).getIterativeStrategy()[i]).getDirectionControl())));
+						int direction = ((DisplacementControl) ((StaticEquilibriumPath) solution).getIterativeStrategy()[i]).getDirectionControl();
+						if (direction == DisplacementControl.DIRECTION_X) {
+							elmDirectionControl.addChild(fac.createOMText("x"));
+						} else if (direction == DisplacementControl.DIRECTION_Y) {
+							elmDirectionControl.addChild(fac.createOMText("y"));
+						} else if (direction == DisplacementControl.DIRECTION_Z) {
+							elmDirectionControl.addChild(fac.createOMText("z"));
+						}
 						elmIterativeStrategy.addChild(elmDirectionControl);
 					}
 				}

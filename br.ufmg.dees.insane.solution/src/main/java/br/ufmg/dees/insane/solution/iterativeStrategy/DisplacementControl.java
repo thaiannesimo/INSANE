@@ -41,7 +41,11 @@ import br.ufmg.dees.insane.util.IVector;
 public class DisplacementControl implements IterativeStrategy, Serializable {
 
 	private static final long serialVersionUID = 1L;    
-
+	
+	public static final int DIRECTION_X = 1;
+	public static final int DIRECTION_Y = 2;
+	public static final int DIRECTION_Z = 3;
+	
 	private Step step;
 	private double loadFactor;
 	private String nodeControl;		

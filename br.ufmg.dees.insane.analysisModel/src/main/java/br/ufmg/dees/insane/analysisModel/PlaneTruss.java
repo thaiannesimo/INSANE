@@ -406,7 +406,7 @@ public class PlaneTruss extends FrameElmAnalysis {
 		double a = properties[7];
 		double deltaU = u.getElement(2) - u.getElement(0);
 		double deltaV = u.getElement(3) - u.getElement(1);
-		double fxa = -e * a * deltaU / l - 0.5 * e * a * (deltaU * deltaU / (l * l) + deltaV * deltaV / (l * l));
+		double fxa = -e * a * deltaU / l - ( 0.5 * e * a * (deltaU * deltaU / (l * l) + deltaV * deltaV / (l * l)));
 		f.setElement(0, fxa);
 		f.setElement(1, 0);
 		f.setElement(2, -fxa);
