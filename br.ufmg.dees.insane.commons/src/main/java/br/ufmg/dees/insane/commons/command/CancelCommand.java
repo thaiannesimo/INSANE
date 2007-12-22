@@ -30,10 +30,11 @@ import java.util.ResourceBundle;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 
-/** The cancel command.
- *
+/**
+ * This class represents the cancel command.
+ * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since March 2007
- * @version 24/05/2007
+ * @version 20/12/2007
  */
 public class CancelCommand implements Command {
 	
@@ -50,8 +51,10 @@ public class CancelCommand implements Command {
     /** {@inheritDoc} */
     public void execute() {
     	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.Commons", intFrame.getOwner().getLocale());
-        intFrame.getView().getController().compose();
+        intFrame.getView().getController().unSelectAll();
 		intFrame.getView().getDrawingArea().removeAllCommands();
+    	intFrame.getView().getController().compose();
+    	intFrame.getView().getDrawingArea().repaint();
 		intFrame.getView().getDrawingArea().setWheelCommand(new ZoomWheelCommand(intFrame));
 		intFrame.getView().getDrawingArea().setMouseWheelDraggedCmd(new SetWheelMoveMouseB2Command(intFrame));
     	intFrame.getView().getDrawingArea().setCursor();

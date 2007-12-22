@@ -27,15 +27,12 @@ package br.ufmg.dees.insane.ui.rich.mesh.view.command;
 
 import java.util.ArrayList;
 import java.util.LinkedList;
-import java.util.ListIterator;
 import java.util.ResourceBundle;
 
 import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.model.geo.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
@@ -60,9 +57,14 @@ import br.ufmg.dees.insane.model.prep.mesh.mapping.LoftingToSerenT;
 import br.ufmg.dees.insane.model.prep.mesh.mapping.MapElement;
 import br.ufmg.dees.insane.model.prep.mesh.mapping.RegionBilinear;
 import br.ufmg.dees.insane.model.prep.mesh.mapping.RegionLofting;
+import br.ufmg.dees.insane.model.prep.mesh.mapping.RegionTrilinear;
+import br.ufmg.dees.insane.model.prep.mesh.mapping.Trilinear;
+import br.ufmg.dees.insane.model.prep.mesh.mapping.TrilinearToLagran;
+import br.ufmg.dees.insane.model.prep.mesh.mapping.TrilinearToSeren;
 import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.MappingDialog;
+import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.MappingTriLinearDialog;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.auxiliar.FaceTools;
 import br.ufmg.dees.insane.util.IPoint3d;
 
@@ -76,7 +78,6 @@ public class MappingCommand implements Command, Cloneable {
     
     private InternalInterfaceMesh intFrame;
     private MeshPrepController controller;
-    private DrawingArea da;
     private Face faceMap;
     private LinkedList<Vertex> vertexFace;
     private InsaneInterface frame;
@@ -87,7 +88,8 @@ public class MappingCommand implements Command, Cloneable {
     private ArrayList<Boundary> originalBoundaryList;
     private ArrayList<Vertex> newVertexList;
     private ArrayList<Face> newFaceList;
-    private MappingDialog mapDialog;
+    private MappingDialog mapLofBilDialog;
+    private MappingTriLinearDialog mapTriLinearDialog;
     private int mappingType;
 
 //  *****************************************************************************
@@ -107,7 +109,6 @@ public class MappingCommand implements Command, Cloneable {
 	public void execute() {
     	this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
     	this.frame = (InsaneInterface) intFrame.getOwner();
-    	this.da = this.intFrame.getView().getDrawingArea();
     	this.controller = (MeshPrepController) this.intFrame.getView().getController();
     	this.meshModel = controller.getMeshModel();
     	this.dataStructure = meshModel.getDataStructure();
@@ -177,8 +178,7 @@ public class MappingCommand implements Command, Cloneable {
 	        	if (mappingType == 1) {
 	        		mappingKey2 = this.verifyLoftingBoundary();
 	        	} else if (mappingType == 2) {
-	        		mappingKey2 = true;
-	        		//this.verifyTrilinearBoundary();
+	        		mappingKey2 = this.verifyTrilinearBoundary();
 	        	} else {
 	        		mappingKey2 = this.verifyBilinearBoundary();
 	        	}
@@ -187,9 +187,22 @@ public class MappingCommand implements Command, Cloneable {
     		
     		// Opening a dialog to choose the type of element.
     		if (mappingKey1 && mappingKey2) {
-    			mapDialog = new MappingDialog(frame, mappingType);
-    	        
-    	        if (mapDialog.getOptionButton() == 0) {
+    			
+    			Boolean mappingKey3 = false;
+	        	
+    			if (mappingType == 1 || mappingType == 3) {
+	        		mapLofBilDialog = new MappingDialog(frame, mappingType);
+	        		if (mapLofBilDialog.getOptionButton() == 0) {
+	        			mappingKey3 = true;
+	        		}
+	        	} else {
+	        		mapTriLinearDialog = new MappingTriLinearDialog(frame);
+	        		if (mapTriLinearDialog.getOptionButton() == 0) {
+	        			mappingKey3 = true;
+	        		}
+	        	}
+    			
+    	        if (mappingKey3) {
     	        	
     	        	if (mappingType == 1) {
     	        		this.makeLoftingMapping();
@@ -239,8 +252,8 @@ public class MappingCommand implements Command, Cloneable {
 		region.setCenterPoint(ComputationalGeometry.barycentre(vertexFace).getCoords());
 		
 		Lofting mapLofting = null;
-		int nppe = mapDialog.getPointsByElement();
-		int net  = mapDialog.getTranversePoints();
+		int nppe = mapLofBilDialog.getPointsByElement();
+		int net  = mapLofBilDialog.getTranversePoints();
 		
 		if ((nppe == 4) || (nppe == 8)) {
     		mapLofting = new LoftingToSerenQ(nppe, net, region);
@@ -296,7 +309,7 @@ public class MappingCommand implements Command, Cloneable {
 		}
 		
 		
-		String msg = bundle.getString("cmdMakeRegion_msg1") + mapDialog.getElemShape();
+		String msg = bundle.getString("cmdMakeRegion_msg1") + mapLofBilDialog.getElemShape();
 		frame.getStatusBar().addText(msg);
     }
     
@@ -306,7 +319,40 @@ public class MappingCommand implements Command, Cloneable {
 	 * Makes the Trilinear mapping.
 	 */
     private void makeTrilinearMapping() {
-    	
+    	// Making the region and applying mapping
+		RegionTrilinear region = new RegionTrilinear();
+		region.setFaceMap(faceMap);
+		region.setTrilinearBoundary(meshModel.getBoundaryList());
+		region.setFirstPoint(meshModel.getBoundaryList().get(0).getPoints().get(0));
+		region.setCenterPoint(ComputationalGeometry.barycentre(vertexFace).getCoords());
+		
+		Trilinear mapTrilinear = null;
+		int nppe = mapTriLinearDialog.getPointsByElement();
+		
+		if ((nppe == 3) || (nppe == 6)) {
+			mapTrilinear = new TrilinearToSeren(nppe, region);
+		}  else if (nppe == 10) {
+			mapTrilinear = new TrilinearToLagran(nppe, region);
+		}
+
+		// Making new vertex from the map points.
+		OpEulerMV opMV = new OpEulerMV(this.dataStructure);
+		for (int i = 0; i < mapTrilinear.getMapPoints().size(); i++) {
+			IPoint3d p3d = mapTrilinear.getMapPoints().get(i);
+			Vertex v = opMV.makeVertex(p3d);
+			if (opMV.isNewVertex()) {
+				newVertexList.add(v);
+			}
+		}
+		
+		// Making a face for each map element.
+		for (int i = 0; i < mapTrilinear.getElements().size(); i++) {
+			MapElement mapEl = mapTrilinear.getElements().get(i);
+			this.makeNewFace(mapEl);
+		}
+		
+		String msg = bundle.getString("cmdMakeRegion_msg2") + mapTriLinearDialog.getElemShape();
+		frame.getStatusBar().addText(msg);
     }    
     	
 //  ****************************************************************************
@@ -324,7 +370,7 @@ public class MappingCommand implements Command, Cloneable {
 		region.setCenterPoint(ComputationalGeometry.barycentre(vertexFace).getCoords());
 		
 		Bilinear mapBilinear = null;
-		int nppe = mapDialog.getPointsByElement();
+		int nppe = mapLofBilDialog.getPointsByElement();
 		
 		if ((nppe == 4) || (nppe == 8)) {
     		mapBilinear = new BilinearToSerenQ(nppe, region);
@@ -352,7 +398,7 @@ public class MappingCommand implements Command, Cloneable {
 			this.makeNewFace(mapEl);
 		}
 		
-		String msg = bundle.getString("cmdMakeRegion_msg3") + mapDialog.getElemShape();
+		String msg = bundle.getString("cmdMakeRegion_msg3") + mapLofBilDialog.getElemShape();
 		frame.getStatusBar().addText(msg);
     }
     	
@@ -426,6 +472,39 @@ public class MappingCommand implements Command, Cloneable {
 	   			
 	   			+ "\n" + bundle.getString("cmdMakeBoundary_msg8")   + "2 = " + nPointsB2 + bundle.getString("cmdMakeBoundary_msg9")
 	   			+ "    " + bundle.getString("cmdMakeBoundary_msg8") + "4 = " + nPointsB4 + bundle.getString("cmdMakeBoundary_msg9");
+    		frame.getStatusBar().addText(msg);
+        	JOptionPane.showMessageDialog(frame, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
+        	
+        	SelectClearCommand cmd = new SelectClearCommand(intFrame);
+			cmd.execute();
+			
+			key = false;
+		}
+		
+		return key;
+	}
+	
+	
+//  ****************************************************************************
+	
+	/**
+	 * @return key Indicates if the boundaries division are consistent.
+	 */
+	private Boolean verifyTrilinearBoundary() {
+		
+		Boolean key = false;
+		
+		int nPointsB1 = originalBoundaryList.get(0).getNumberOfPoints();
+		int nPointsB2 = originalBoundaryList.get(1).getNumberOfPoints();
+		int nPointsB3 = originalBoundaryList.get(2).getNumberOfPoints();
+		if ((nPointsB1 == nPointsB2) && (nPointsB1 == nPointsB3)) {
+			key = true;
+		} else {
+			String msg = bundle.getString("cmdMakeBoundary_msg6")
+	   		    + "\n" + bundle.getString("cmdMakeBoundary_msg11") + "\n"
+	   			+ "\n" + bundle.getString("cmdMakeBoundary_msg8")   + "1 = " + nPointsB1 + bundle.getString("cmdMakeBoundary_msg9")
+	   			+ "    " + bundle.getString("cmdMakeBoundary_msg8") + "2 = " + nPointsB2 + bundle.getString("cmdMakeBoundary_msg9")
+	   			+ "    " + bundle.getString("cmdMakeBoundary_msg8") + "3 = " + nPointsB3 + bundle.getString("cmdMakeBoundary_msg9");
     		frame.getStatusBar().addText(msg);
         	JOptionPane.showMessageDialog(frame, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
         	

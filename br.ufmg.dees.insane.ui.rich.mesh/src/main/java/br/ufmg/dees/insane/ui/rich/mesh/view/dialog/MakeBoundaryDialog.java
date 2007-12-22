@@ -70,7 +70,7 @@ public class MakeBoundaryDialog extends JDialog implements ActionListener {
      */
     public MakeBoundaryDialog(InsaneInterface frame) {
     	this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
-    	this.w = 350;
+    	this.w = 360;
     	init();
     	this.setTitle(bundle.getString("dlgMakeBoundary_msg0"));
     	this.setDimensionComponent(this, new Dimension(w, 145)); 

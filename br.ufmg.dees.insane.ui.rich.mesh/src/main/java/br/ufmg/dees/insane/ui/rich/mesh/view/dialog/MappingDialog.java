@@ -47,10 +47,10 @@ import javax.swing.JTextField;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 
-/** This class represents a dialog to.
+/** This class represents a dialog to Lofting and Bilinear mapping.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 14/12/2007
- * @version 14/12/2007
+ * @version 20/12/2007
  */
 public class MappingDialog extends JDialog implements ActionListener {    
 	
@@ -92,7 +92,7 @@ public class MappingDialog extends JDialog implements ActionListener {
     	this.w = 200;
     	init();
     	this.setTitle(bundle.getString("cmdMakeRegion_msg0"));
-    	this.setDimensionComponent(this, new Dimension(w, 395)); 
+    	this.setDimensionComponent(this, new Dimension(w, 375)); 
         this.setLocationRelativeTo(frame); 
         this.setResizable(false);
         this.setModal(true);
@@ -116,7 +116,7 @@ public class MappingDialog extends JDialog implements ActionListener {
      */
     private JPanel getMainPanel() {
         JPanel mainPanel = new JPanel();
-	    this.setDimensionComponent(mainPanel, new Dimension(w, 325));
+	    this.setDimensionComponent(mainPanel, new Dimension(w, 305));
 	    mainPanel.setLayout(new BoxLayout(mainPanel, BoxLayout.Y_AXIS));
 	    
 	    mainPanel.add(getPanel1());
@@ -164,8 +164,8 @@ public class MappingDialog extends JDialog implements ActionListener {
      */
     private JPanel getPanel2() {
     	
-    	Dimension dimPanel2     = new Dimension(w, 215);
-    	Dimension dimImgPanel   = new Dimension(w - 20, 180);
+    	Dimension dimPanel2     = new Dimension(w, 195);
+    	Dimension dimImgPanel   = new Dimension(w - 20, 160);
 
     	JPanel panel2 = new JPanel();
     	panel2.setLayout(new FlowLayout(FlowLayout.CENTER, 0 , 0));

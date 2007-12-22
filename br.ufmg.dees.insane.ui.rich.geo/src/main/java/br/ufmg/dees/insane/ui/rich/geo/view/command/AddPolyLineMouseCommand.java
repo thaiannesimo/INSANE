@@ -147,9 +147,9 @@ public class AddPolyLineMouseCommand implements Command, Cloneable {
     		if (!newVertex.contains(vert)) { newVertex.add(vert); }
     		validPoint = true;
     	}
-    	else
+    	else if (obj instanceof Edge)
     	{
-    		Edge edge = (Edge)obj;
+    		Edge edge = (Edge) obj;
     		v1 = edge.getVStart();
     		v2 = edge.getVEnd();
 
@@ -224,7 +224,12 @@ public class AddPolyLineMouseCommand implements Command, Cloneable {
     			msg = mouseOptions;
     			validPoint = false;	
     		}
-    	}// else
+    	} else {
+        	msg = bundle.getString("cmdLine_msg12");
+    		((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(msg);
+        	JOptionPane.showMessageDialog(null, msg,
+        		bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
+    	}
     	((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(msg); 
     }
     

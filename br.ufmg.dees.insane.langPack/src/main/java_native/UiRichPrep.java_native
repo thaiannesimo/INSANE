@@ -1027,6 +1027,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"cmdMakeBoundary_msg8", "B"},
 		{"cmdMakeBoundary_msg9", " point(s)."},
 		{"cmdMakeBoundary_msg10", "F1 different of F2."},
+		{"cmdMakeBoundary_msg11", "F1 different of F2 and of F3."},
 		
 		// Make Region
 		{"cmdMakeRegion_msg0", "Mapping"},

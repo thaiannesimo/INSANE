@@ -111,7 +111,6 @@ public class MakeHoleStage2Command implements Command, Cloneable {
     				opKFMRH.makeHole(face1, face2);
     			}
     			
-    			controller.compose();
     			controller.renumElements();
     			controller.getModel().update();
     			controller.unSelectAll();

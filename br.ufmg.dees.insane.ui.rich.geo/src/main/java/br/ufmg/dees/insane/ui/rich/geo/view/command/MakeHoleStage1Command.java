@@ -1,30 +1,18 @@
 /*
- * > /*
->  * INSANE - Interactive Structural Analysis Environment
->  *
->  * Copyright (C) 2003-2004
->  * Universidade Federal de Minas Gerais
->  * Escola de Engenharia
->  * Departamento de Engenharia de Estruturas
->  *
->  * Author's email :     insane@dees.ufmg.br
->  * Author's Website :   http://www.dees.ufmg.br/insane
->  *
->  * This program is free software; you can redistribute it and/or
->  * modify it under the terms of the GNU General Public License
->  * as published by the Free Software Foundation; either version 2
->  * of the License, or any later version.
->  *
->  * This program is distributed in the hope that it will be useful,
->  * but WITHOUT ANY WARRANTY; without even the implied warranty of
->  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
->  * GNU General Public License for more details.
->  *
->  * You should have received a copy of the GNU General Public License
->  * along with this program; if not, write to the Free Software
->  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-
-> 1307, USA.
- *
+ * > /* > * INSANE - Interactive Structural Analysis Environment > * > *
+ * Copyright (C) 2003-2004 > * Universidade Federal de Minas Gerais > * Escola
+ * de Engenharia > * Departamento de Engenharia de Estruturas > * > * Author's
+ * email : insane@dees.ufmg.br > * Author's Website :
+ * http://www.dees.ufmg.br/insane > * > * This program is free software; you can
+ * redistribute it and/or > * modify it under the terms of the GNU General
+ * Public License > * as published by the Free Software Foundation; either
+ * version 2 > * of the License, or any later version. > * > * This program is
+ * distributed in the hope that it will be useful, > * but WITHOUT ANY WARRANTY;
+ * without even the implied warranty of > * MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the > * GNU General Public License for more details. > * > *
+ * You should have received a copy of the GNU General Public License > * along
+ * with this program; if not, write to the Free Software > * Foundation, Inc.,
+ * 59 Temple Place - Suite 330, Boston, MA 02111- > 1307, USA.
  */
 
 package br.ufmg.dees.insane.ui.rich.geo.view.command;
@@ -50,105 +38,98 @@ import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
  * @version 04/07/2007
  */
 public class MakeHoleStage1Command implements Command, Cloneable {
-    
-    private InternalInterfaceGeo intFrame;
-    private GeoPrepController controller;
-    private DrawingArea da;
-    private Face face1;
-    private PrepViewState state;
 
-//  *****************************************************************************
-    
-    /** This constructor receives an internal frame. */
-    public MakeHoleStage1Command(InternalInterfaceGeo parent)
-    {
-        this.intFrame = parent;
-    }
-	
-//  ****************************************************************************
-    
-    /** The execute method. */
-	public void execute()
-    {
-    	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
-    	this.da = this.intFrame.getView().getDrawingArea();
-    	this.controller = (GeoPrepController)this.intFrame.getView().getController();
-    	this.state = (PrepViewState)this.intFrame.getView().getViewState();
+	private InternalInterfaceGeo	intFrame;
+	private GeoPrepController		controller;
+	private DrawingArea				da;
+	private Face					face1;
+	private PrepViewState			state;
 
-    	controller.unSelectAll();
-    	
-    	state.getVertexVisualizable().setSelectable(false);
-    	state.getEdgeVisualizable().setSelectable(false);
-    	state.getFaceVisualizable().setSelectable(true);
-    	
-    	Point p = da.getViewPoint();
-    	controller.select(p);
-    	
-    	if ((controller.getSelection().size() >= 1) && (controller.getSelection().get(0) instanceof Face))
-    	{
-    		face1 = (Face)controller.getSelection().get(0);;
-    		MakeHoleStage2Command cmd = new MakeHoleStage2Command(intFrame);
-    		cmd.setMainFace(face1);
-    		//controller.unSelectAll();
-    		
-        	state.getVertexVisualizable().setSelectable(false);
-        	state.getEdgeVisualizable().setSelectable(true);
-        	state.getFaceVisualizable().setSelectable(false);
+// *****************************************************************************
 
-    		// {"cmdMakeHole_msg2", "Selecione as arestas de definem o contorno do furo..."},
-    		((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdMakeHole_msg2"));
-    		intFrame.getView().getDrawingArea().setClickedCommand(new SelectToMakeHoleCommand(intFrame));
-    		intFrame.getView().getDrawingArea().setRightClickedCommand(cmd);
-    	}
-    	else
-    	{
-    		// {"cmdMakeHole_msg6", "O objeto selecionado n�o � uma face."},
-    		String msg = bundle.getString("cmdMakeHole_msg6");
-    		((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(msg);
-        	JOptionPane.showMessageDialog(null, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
-    		
-        	state.getVertexVisualizable().setSelectable(true);
-        	state.getEdgeVisualizable().setSelectable(true);
-        	state.getFaceVisualizable().setSelectable(true);
-        	
-            CancelCommand cmd = new CancelCommand(intFrame);
-            cmd.execute();
-    	}
-    	
-    	state.getVertexVisualizable().setSelectable(true);
-    	state.getEdgeVisualizable().setSelectable(true);
-    	state.getFaceVisualizable().setSelectable(true);
+	/** This constructor receives an internal frame. */
+	public MakeHoleStage1Command(InternalInterfaceGeo parent) {
+		this.intFrame = parent;
+	}
 
-    }
-	
-//  ****************************************************************************
-	
-	 /** The [undo] command - Not implemented yet. */
-    public void undo()
-    {
+// ****************************************************************************
 
-    }
-    
-//*****************************************************************************
-	
-    /** The [redo] command - Not implemented yet. */
-    public void redo()
-    {
+	/** The execute method. */
+	public void execute() {
+		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
+		this.da = this.intFrame.getView().getDrawingArea();
+		this.controller = (GeoPrepController) this.intFrame.getView().getController();
+		this.state = (PrepViewState) this.intFrame.getView().getViewState();
 
-    }
+		controller.unSelectAll();
+		da.repaint();
+		state.getVertexVisualizable().setSelectable(false);
+		state.getEdgeVisualizable().setSelectable(false);
+		state.getFaceVisualizable().setSelectable(true);
 
-//  ****************************************************************************    
-    
-    /** Clone this command. */
+		Point p = da.getViewPoint();
+		controller.select(p);
+
+		if ((controller.getSelection().size() >= 1) && (controller.getSelection().get(0) instanceof Face)) {
+			face1 = (Face) controller.getSelection().get(0);
+			MakeHoleStage2Command cmd = new MakeHoleStage2Command(intFrame);
+			cmd.setMainFace(face1);
+
+			controller.unSelectAll();
+			da.repaint();
+			state.getVertexVisualizable().setSelectable(false);
+			state.getEdgeVisualizable().setSelectable(true);
+			state.getFaceVisualizable().setSelectable(false);
+
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdMakeHole_msg2"));
+			intFrame.getView().getDrawingArea().setClickedCommand(new SelectToMakeHoleCommand(intFrame));
+			intFrame.getView().getDrawingArea().setRightClickedCommand(cmd);
+		} else {
+			// {"cmdMakeHole_msg6", "O objeto selecionado n�o � uma face."},
+			String msg = bundle.getString("cmdMakeHole_msg6");
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(msg);
+			JOptionPane.showMessageDialog(null, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
+
+			state.getVertexVisualizable().setSelectable(true);
+			state.getEdgeVisualizable().setSelectable(true);
+			state.getFaceVisualizable().setSelectable(true);
+
+			CancelCommand cmd = new CancelCommand(intFrame);
+			cmd.execute();
+		}
+
+		state.getVertexVisualizable().setSelectable(true);
+		state.getEdgeVisualizable().setSelectable(true);
+		state.getFaceVisualizable().setSelectable(true);
+
+	}
+
+// ****************************************************************************
+
+	/** The [undo] command - Not implemented yet. */
+	public void undo() {
+
+	}
+
+// *****************************************************************************
+
+	/** The [redo] command - Not implemented yet. */
+	public void redo() {
+
+	}
+
+// ****************************************************************************
+
+	/** Clone this command. */
 	@Override
 	public Object clone() {
-        try {
-        	MakeHoleStage1Command cmd = (MakeHoleStage1Command)super.clone();
-            return cmd;
-        } catch (CloneNotSupportedException e) {
-            throw new Error("Clonning ERROR - This should never happen!");
-        }
-    }      
-    
-//  ****************************************************************************
-}  // end of this class
+		try {
+			MakeHoleStage1Command cmd = (MakeHoleStage1Command) super.clone();
+			return cmd;
+		} catch (CloneNotSupportedException e) {
+			throw new Error("Clonning ERROR - This should never happen!");
+		}
+	}
+
+// ****************************************************************************
+} // end of this class

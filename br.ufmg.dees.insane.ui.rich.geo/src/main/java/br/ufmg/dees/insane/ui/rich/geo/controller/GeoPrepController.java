@@ -77,7 +77,7 @@ import br.ufmg.dees.insane.util.IPoint3d;
 public class GeoPrepController extends Controller {
 
 	private GeoPrepModel		model;
-	private final PrepViewState	viewState;
+	private PrepViewState		viewState;
 
 // ****************************************************************************
 
@@ -595,12 +595,14 @@ public class GeoPrepController extends Controller {
 		}
 
 		// Faces
-		ListIterator<Draw> fcs = this.getFacesDraw().listIterator();
-		while (fcs.hasNext()) {
-			drawObj = fcs.next();
-			if (drawObj.contains(pView)) {
-				drawObj.setSelected(true);
-				return drawObj.getRepresents();
+		if (viewState.getFaceVisualizable().isSelectable()) {
+			ListIterator<Draw> fcs = this.getFacesDraw().listIterator();
+			while (fcs.hasNext()) {
+				drawObj = fcs.next();
+				if (drawObj.contains(pView)) {
+					drawObj.setSelected(true);
+					return drawObj.getRepresents();
+				}
 			}
 		}
 

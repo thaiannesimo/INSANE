@@ -1,3 +1,28 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
 package br.ufmg.dees.insane.ui.rich.prep.view;
 
 import java.awt.Point;
@@ -21,11 +46,22 @@ import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.CubicCurve;
 import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 
+/**
+ * This class contains static methods used to inquiry the view.
+ * @author Ferreira, Reginaldo & Pitangueira, Roque
+ * @since 25/05/2007
+ * @version 20/12/2007
+ */
 public class InquiryView {
 
 // ****************************************************************************
 
-	/** Returns a string with the vertex coordinates. */
+	/**
+	 * Returns a string with the vertex coordinates.
+	 * @param v The vertex.
+	 * @param bundle The current ResourceBundle.
+	 * @return strP3d.
+	 */
 	public static String getVertexInfo(Vertex v, ResourceBundle bundle) {
 		String strP3d = bundle.getString("cmdInquiry_msg1") + v.getId() + " ( " + v.getCoords().getX() + " , " + v.getCoords().getY() + " , " + v.getCoords().getZ() + " )";
 		return strP3d;
@@ -33,7 +69,11 @@ public class InquiryView {
 
 // ****************************************************************************
 
-	/** Returns a string with the coordinates of a 3d point. */
+	/**
+	 * Returns a string with the coordinates of a 3d point.
+	 * @param p3d  A 3d point.
+	 * @return strP3d.
+	 */
 	public static String getCoordsStr(IPoint3d p3d) {
 		String strP3d = "(" + p3d.getX() + " , " + p3d.getY() + " , " + p3d.getZ() + ")";
 		return strP3d;
@@ -41,10 +81,10 @@ public class InquiryView {
 
 // ****************************************************************************
 
-	/** 
+	/**
 	 * Returns a string with the edge's vertex coordinates.
-	 * @param edge
-	 * @param bundle
+	 * @param edge The edge.
+	 * @param bundle The current ResourceBundle.
 	 * @return strEdge
 	 */
 	public static String getEdgeInfo(Edge edge, ResourceBundle bundle) {
@@ -95,6 +135,7 @@ public class InquiryView {
 	 * @param bundle The bundle.
 	 * @return message.
 	 */
+	@SuppressWarnings("unchecked")
 	public static String getFaceInfo(Face face, HalfEdgeDataStructure dataStructure, ResourceBundle bundle) {
 		LinkedList<HalfEdge> heList = dataStructure.getHalfEdgesFace(face);
 
@@ -159,6 +200,9 @@ public class InquiryView {
 	/**
 	 * Transform a point 3d with the current transformation and returns a point
 	 * in the view.
+	 * @param view The view.
+	 * @param p3d A 3d point.
+	 * @return point The 2d point transformed.
 	 */
 	public static Point getPointTransformed(IView view, IPoint3d p3d) {
 		double x, y;
@@ -181,7 +225,9 @@ public class InquiryView {
 
 	/**
 	 * Transform a Point3d with the current transformation.
-	 * @return Point3d.
+	 * @param view The view.
+	 * @param p3d A 3d point.
+	 * @return IPoint3d The 3d point transformed.
 	 */
 	public static IPoint3d getPoint3dTransformed(IView view, IPoint3d p3d) {
 		double x, y, z;

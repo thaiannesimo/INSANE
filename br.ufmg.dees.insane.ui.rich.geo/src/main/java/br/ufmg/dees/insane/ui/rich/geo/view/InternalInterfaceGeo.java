@@ -158,7 +158,7 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 	private Command cmdZoomFit = new FitCommand(this);
 	private Command cmdZoomAll = new ZoomAllCommand(this);
 	private Command cmdLastZoom = new LastZoomCommand(this);
-	private Command cmdRedraw = new RedrawCommand(this);
+	private Command cmdRedraw = new CancelCommand(this);
 	private Command cmdSetPlanXY = new SetPlanXYCommand(this);
 	private Command cmdSetPlanXZ = new SetPlanXZCommand(this);
 	private Command cmdSetPlanYZ = new SetPlanYZCommand(this);
