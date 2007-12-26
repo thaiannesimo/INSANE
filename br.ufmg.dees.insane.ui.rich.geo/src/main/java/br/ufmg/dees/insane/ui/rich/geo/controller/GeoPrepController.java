@@ -82,7 +82,7 @@ public class GeoPrepController extends Controller {
 // ****************************************************************************
 
 	/**
-	 * The constructor method xyplot_controller, initializes IView
+	 * The constructor method xyplot_controller, initializes IView.
 	 * @param vs a IView
 	 * @see XYPlotInterface
 	 */
@@ -96,7 +96,7 @@ public class GeoPrepController extends Controller {
 
 // ****************************************************************************
 
-	@Override
+	/** {@inheritDoc} */
 	public void init() {
 		this.clearComposers();
 
@@ -115,8 +115,7 @@ public class GeoPrepController extends Controller {
 
 // ****************************************************************************
 
-	/** Draw objects. */
-	@Override
+	/** {@inheritDoc} */
 	public void draw(Graphics2D g) {
 		Composable composable;
 
@@ -163,8 +162,7 @@ public class GeoPrepController extends Controller {
 
 // ****************************************************************************
 
-	/** Composes the lists of draws. */
-	@Override
+	/** {@inheritDoc} */
 	public void compose() {
 		Iterator<Composable> it = this.getComposers().iterator();
 		while (it.hasNext()) {
@@ -179,18 +177,20 @@ public class GeoPrepController extends Controller {
 		IPoint3d p3d = this.getBarycenter().getCoords();
 		this.getBarycenter().setCoords(InquiryView.getPoint3dTransformed(this.getView(), p3d));
 
-	}// end Compose
+	}
 
 // ****************************************************************************
 
-	/** Adds objects in the half-edge model and in a list of drawings */
-	@Override
+	/** {@inheritDoc} */
 	public void add(Object obj) {
 	}
 
 // ****************************************************************************
 
-	/** Sets the model and calculates its baricenter. */
+	/** 
+	 * Sets the model and calculates its baricenter.
+	 * @param mdl The PrepModel.
+	 */
 	public void setModel(PrepModel mdl) {
 		this.model = (GeoPrepModel) mdl;
 		this.setBarycenter(new Vertex());
@@ -199,7 +199,10 @@ public class GeoPrepController extends Controller {
 
 // ****************************************************************************
 
-	/** Return the model. */
+	/** 
+	 * Return the model.
+	 * @return model
+	 */
 	public GeoPrepModel getModel() {
 		return this.model;
 	}
@@ -250,7 +253,10 @@ public class GeoPrepController extends Controller {
 
 // ****************************************************************************
 
-	/** Renumerate all faces, edges and vertex of the Planar Subdivision. */
+	/** 
+	 * Renumber all faces, edges and vertex of the Planar Subdivision.
+	 * @param obj An object.
+	 */
 	public void renumerate(Object obj) {
 		HalfEdgeDataStructure mdlDataStructure = model.getDataStructure();
 		int cont;
@@ -301,25 +307,24 @@ public class GeoPrepController extends Controller {
 
 // ****************************************************************************
 
-	/** Remove an especified object. */
-	@Override
+	/** {@inheritDoc} */
 	public void remove(Object obj) {
 		HalfEdgeDataStructure mdlDataStructure = model.getDataStructure();
 
 		if (obj instanceof Vertex) {
-			OpEulerKV Op1 = new OpEulerKV(mdlDataStructure);
-			Op1.removeVertex((Vertex) obj);
+			OpEulerKV op1 = new OpEulerKV(mdlDataStructure);
+			op1.removeVertex((Vertex) obj);
 
 		}
 
 		if (obj instanceof Edge) {
-			OpEulerKE Op2 = new OpEulerKE(mdlDataStructure);
-			Op2.removeEdge((Edge) obj);
+			OpEulerKE op2 = new OpEulerKE(mdlDataStructure);
+			op2.removeEdge((Edge) obj);
 		}
 
 		if (obj instanceof Face) {
-			OpEulerKF Op3 = new OpEulerKF(mdlDataStructure);
-			Op3.removeFace((Face) obj);
+			OpEulerKF op3 = new OpEulerKF(mdlDataStructure);
+			op3.removeFace((Face) obj);
 		}
 
 		this.renumerate(obj);
@@ -329,15 +334,13 @@ public class GeoPrepController extends Controller {
 
 // ****************************************************************************
 
-	/** Remove all draw elements. */
-	@Override
+	/** {@inheritDoc} */
 	public void removeAll() {
 	}
 
 // ****************************************************************************
 
-	/** Remove the objects that was selected. */
-	@Override
+	/** {@inheritDoc} */
 	public List<ArrayList<Object>> removeSelection() {
 		ArrayList<ArrayList<Object>> sel = new ArrayList<ArrayList<Object>>();
 
@@ -349,9 +352,9 @@ public class GeoPrepController extends Controller {
 		int index;
 
 		if (!this.getPointsDraw().isEmpty()) {
-			ListIterator<Draw> it_pt = this.getPointsDraw().listIterator();
-			while (it_pt.hasNext()) {
-				MarkDraw pd = (MarkDraw) it_pt.next();
+			ListIterator<Draw> itrPt = this.getPointsDraw().listIterator();
+			while (itrPt.hasNext()) {
+				MarkDraw pd = (MarkDraw) itrPt.next();
 				if (pd.isSelected()) {
 					Vertex vert = (Vertex) pd.getRepresents();
 					index = this.getSelections().indexOf(pd.getRepresents());
@@ -363,9 +366,9 @@ public class GeoPrepController extends Controller {
 			}
 		}
 
-		ListIterator<Draw> it_lns = this.getLinesDraw().listIterator();
-		while (it_lns.hasNext()) {
-			LineDraw ld = (LineDraw) it_lns.next();
+		ListIterator<Draw> itrLns = this.getLinesDraw().listIterator();
+		while (itrLns.hasNext()) {
+			LineDraw ld = (LineDraw) itrLns.next();
 			if (ld.isSelected()) {
 				Edge edge = (Edge) ld.getRepresents();
 				index = this.getSelections().indexOf(ld.getRepresents());
@@ -376,9 +379,9 @@ public class GeoPrepController extends Controller {
 			}
 		}
 
-		ListIterator<Draw> it_qds = this.getQuadsDraw().listIterator();
-		while (it_qds.hasNext()) {
-			QuadCurveDraw qd = (QuadCurveDraw) it_qds.next();
+		ListIterator<Draw> itrQds = this.getQuadsDraw().listIterator();
+		while (itrQds.hasNext()) {
+			QuadCurveDraw qd = (QuadCurveDraw) itrQds.next();
 			if (qd.isSelected()) {
 				Edge edge = (Edge) qd.getRepresents();
 				index = this.getSelections().indexOf(qd.getRepresents());
@@ -389,9 +392,9 @@ public class GeoPrepController extends Controller {
 			}
 		}
 
-		ListIterator<Draw> it_cbs = this.getCubicsDraw().listIterator();
-		while (it_cbs.hasNext()) {
-			CubicCurveDraw cb = (CubicCurveDraw) it_cbs.next();
+		ListIterator<Draw> itrCbs = this.getCubicsDraw().listIterator();
+		while (itrCbs.hasNext()) {
+			CubicCurveDraw cb = (CubicCurveDraw) itrCbs.next();
 			if (cb.isSelected()) {
 				Edge edge = (Edge) cb.getRepresents();
 				index = this.getSelections().indexOf(cb.getRepresents());
@@ -402,9 +405,9 @@ public class GeoPrepController extends Controller {
 			}
 		}
 
-		ListIterator<Draw> it_cir = this.getCircleDraw().listIterator();
-		while (it_cir.hasNext()) {
-			CircleDraw cd = (CircleDraw) it_cir.next();
+		ListIterator<Draw> itrCir = this.getCircleDraw().listIterator();
+		while (itrCir.hasNext()) {
+			CircleDraw cd = (CircleDraw) itrCir.next();
 			if (cd.isSelected()) {
 				Edge edge = (Edge) cd.getRepresents();
 				index = this.getSelections().indexOf(cd.getRepresents());
@@ -415,9 +418,9 @@ public class GeoPrepController extends Controller {
 			}
 		}
 
-		ListIterator<Draw> it_arc = this.getArcDraw().listIterator();
-		while (it_arc.hasNext()) {
-			ArcDraw ard = (ArcDraw) it_arc.next();
+		ListIterator<Draw> itrArc = this.getArcDraw().listIterator();
+		while (itrArc.hasNext()) {
+			ArcDraw ard = (ArcDraw) itrArc.next();
 			if (ard.isSelected()) {
 				Edge edge = (Edge) ard.getRepresents();
 				index = this.getSelections().indexOf(ard.getRepresents());
@@ -428,9 +431,9 @@ public class GeoPrepController extends Controller {
 			}
 		}
 
-		ListIterator<Draw> it_fcs = this.getFacesDraw().listIterator();
-		while (it_fcs.hasNext()) {
-			AreaGPDraw fd = (AreaGPDraw) it_fcs.next();
+		ListIterator<Draw> itrFcs = this.getFacesDraw().listIterator();
+		while (itrFcs.hasNext()) {
+			AreaGPDraw fd = (AreaGPDraw) itrFcs.next();
 			if (fd.isSelected()) {
 				Face face = (Face) fd.getRepresents();
 				index = this.getSelections().indexOf(fd.getRepresents());
@@ -441,9 +444,9 @@ public class GeoPrepController extends Controller {
 			}
 		}
 
-		ListIterator<Draw> it_cv = this.getOldCurveDraw().listIterator();
-		while (it_cv.hasNext()) {
-			Draw dr = it_cv.next();
+		ListIterator<Draw> itrCv = this.getOldCurveDraw().listIterator();
+		while (itrCv.hasNext()) {
+			Draw dr = itrCv.next();
 			if (dr.isSelected()) {
 				index = this.getSelections().indexOf(dr.getRepresents());
 				this.getSelections().remove(index);
@@ -459,15 +462,22 @@ public class GeoPrepController extends Controller {
 
 // ****************************************************************************
 
-	/** Verify if the model already contains one point 2d. */
+	/** 
+	 * Searches if the model already contains a specified 2d point.
+	 * @param p2d A Point2D.
+	 * @return true or false.
+	 */
 	public boolean contains(Point2D p2d) {
 		return false;
 	}
 
 // ****************************************************************************
 
-	/** Verify if the model already contains one point 3d. */
-	@Override
+	/** 
+	 * Searches if the model already contains a specified 3d point.
+	 * @param p3d A IPoint3d.
+	 * @return true or false.
+	 */
 	public boolean contains(IPoint3d p3d) {
 		IPoint3d pt;
 		PlanarSubdivision plnSub = model.getDataStructure().getPlanarSubdivision();
@@ -484,8 +494,7 @@ public class GeoPrepController extends Controller {
 
 // ****************************************************************************
 
-	/** Without code: this method implements the Interface Controller */
-	@Override
+	/** {@inheritDoc} */
 	public Point pick(Point p) {
 		return null;
 	}
@@ -493,9 +502,8 @@ public class GeoPrepController extends Controller {
 // ****************************************************************************
 
 	/**
-	 * The method check if the draw is selected
-	 * @return true if there is any selected draw in the list.
-	 * @return false if there is no selected draw in the list.
+	 * The method check if the draw is selected.
+	 * @return true or false.
 	 */
 	@Override
 	public boolean isSelected() {

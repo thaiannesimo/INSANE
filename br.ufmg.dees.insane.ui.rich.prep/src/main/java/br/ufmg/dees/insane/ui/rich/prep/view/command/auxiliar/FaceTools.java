@@ -118,7 +118,7 @@ public class FaceTools {
 		v2 = vertexList.get(1);
 		v3 = vertexList.get(2);
 
-		deter = ComputationalGeometry.crossProduct(v1, v2, v3);
+		deter = ComputationalGeometry.crossProductAtVectorPlane(v1, v2, v3);
 
 		for (int i = 0; i < vertexList.size() - 1; i++) {
 			vI = vertexList.get(i);
@@ -240,7 +240,9 @@ public class FaceTools {
 
 			Vertex vi = loop.getHalfEdgeList().get(0).getVertex();
 			Vertex vf = loop.getHalfEdgeList().get(1).getVertex();
-			if (vi.equals(vf)) { // caso em que a aresta possui uma curva circular.
+			
+			// Verifying if the edge represents a circle (vi = vf).
+			if (vi.equals(vf)) {
 				Edge edge = loop.getHalfEdgeList().get(0).getEdge();
 				Point pc = InquiryView.getPointTransformed(view, ((Circle) edge.getShapeCurve()).getCenter());
 				Point ps = InquiryView.getPointTransformed(view, ((Circle) edge.getShapeCurve()).getPStart());

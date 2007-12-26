@@ -1,28 +1,18 @@
 /*
-* INSANE - Interactive Structural Analysis Environment
-*
-* Copyright (C) 2003-2005
-* Universidade Federal de Minas Gerais
-* Escola de Engenharia
-* Departamento de Engenharia de Estruturas
-* 
-* Author's email :    insane@dees.ufmg.br
-* Author's website :  http://www.dees.ufmg.br/insane
-* 
-* This program is free software; you can redistribute it and/or
-* modify it under the terms of the GNU General Public License
-* as published by the Free Software Foundation; either version 2
-* of the License, or any later version.
-* 
-* This program is distributed in the hope that it will be useful,
-* but WITHOUT ANY WARRANTY; without even the implied warranty of
-* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-* GNU General Public License for more details.
-* 
-* You should have received a copy of the GNU General Public License
-* along with this program; if not, write to the Free Software
-* Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
-*/
+ * INSANE - Interactive Structural Analysis Environment Copyright (C) 2003-2005
+ * Universidade Federal de Minas Gerais Escola de Engenharia Departamento de
+ * Engenharia de Estruturas Author's email : insane@dees.ufmg.br Author's
+ * website : http://www.dees.ufmg.br/insane This program is free software; you
+ * can redistribute it and/or modify it under the terms of the GNU General
+ * Public License as published by the Free Software Foundation; either version 2
+ * of the License, or any later version. This program is distributed in the hope
+ * that it will be useful, but WITHOUT ANY WARRANTY; without even the implied
+ * warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
+ * General Public License for more details. You should have received a copy of
+ * the GNU General Public License along with this program; if not, write to the
+ * Free Software Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA
+ * 02111-1307, USA.
+ */
 package br.ufmg.dees.insane.ui.rich.mesh.view.command;
 
 import java.util.ArrayList;
@@ -40,62 +30,55 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.NodeAttributesDialog;
 import br.ufmg.dees.insane.util.pointValues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 
-/** This command sets the restraints to selected nodes.
+/**
+ * This command sets the restraints to selected nodes.
  * @author Ferreira, Reginaldo, & Pitangueira, Roque
  * @since 12/09/2007
  */
 public class NodeAttributesCommand implements Command, Cloneable {
-	
-	private InternalInterfaceMesh intFrame;
-	private InsaneInterface frame;
-	private MeshPrepController controller;
-	private DrawingArea da;
-	private ArrayList<Object> selected;
-	private ResourceBundle bundle;
-	
-//*****************************************************************************
-	
+
+	private InternalInterfaceMesh	intFrame;
+	private InsaneInterface			frame;
+	private MeshPrepController		controller;
+	private DrawingArea				da;
+	private ArrayList<Object>		selected;
+	private ResourceBundle			bundle;
+
+// *****************************************************************************
+
 	/** Creates new SetNodeForcesCommand */
-	public NodeAttributesCommand(InternalInterfaceMesh parent) 
-	{
+	public NodeAttributesCommand(InternalInterfaceMesh parent) {
 		this.intFrame = parent;
 	}
-	
-//  ****************************************************************************
-	
+
+// ****************************************************************************
+
 	/** Execute method. */
-	public void execute() 
-	{
-		this.frame = (InsaneInterface)intFrame.getOwner();
+	public void execute() {
+		this.frame = (InsaneInterface) intFrame.getOwner();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 		this.da = this.intFrame.getView().getDrawingArea();
-		this.controller = (MeshPrepController)this.intFrame.getController();
+		this.controller = (MeshPrepController) this.intFrame.getController();
 		this.selected = controller.getSelection();
-		
+
 		ArrayList<Vertex> vertexList = new ArrayList<Vertex>();
-		if (!selected.isEmpty())
-		{
-			for (int i=0; i<selected.size(); i++)
-			{
+		if (!selected.isEmpty()) {
+			for (int i = 0; i < selected.size(); i++) {
 				Object obj = selected.get(i);
-				if (obj instanceof Vertex)
-				{ 
-					Vertex vertex = (Vertex)obj;
-					vertexList.add(vertex); 
+				if (obj instanceof Vertex) {
+					Vertex vertex = (Vertex) obj;
+					vertexList.add(vertex);
 				}
 			}
 		}
 
-		if (!vertexList.isEmpty())
-		{
+		if (!vertexList.isEmpty()) {
 			frame.getStatusBar().addText(bundle.getString("cmdNodalAttributes_msg1"));
 
 			NodeAttributesDialog dlg = new NodeAttributesDialog(intFrame, vertexList);
-			
-			if (dlg.getOptionButton() == 0)
-			{
-				for (int i=0; i<vertexList.size(); i++)
-				{
+
+			if (dlg.getOptionButton() == 0) {
+				for (int i = 0; i < vertexList.size(); i++) {
 					Vertex vertex = vertexList.get(i);
 
 					BooleanPointValues bpv = new BooleanPointValues();
@@ -115,8 +98,7 @@ public class NodeAttributesCommand implements Command, Cloneable {
 					dpv.addPointValue(dlg.Ry);
 					dpv.addPointValue(dlg.Rz);
 					vertex.setValue("PRE_STATE_VARIABLE", dpv);
-					
-					
+
 					dpv = new DoublePointValues();
 					dpv.addPointValue(dlg.Msx);
 					dpv.addPointValue(dlg.Msy);
@@ -125,8 +107,7 @@ public class NodeAttributesCommand implements Command, Cloneable {
 					dpv.addPointValue(dlg.Msry);
 					dpv.addPointValue(dlg.Msrz);
 					vertex.setValue("COEFFICIENTS_A", dpv);
-					
-					
+
 					dpv = new DoublePointValues();
 					dpv.addPointValue(dlg.Cx);
 					dpv.addPointValue(dlg.Cy);
@@ -135,8 +116,7 @@ public class NodeAttributesCommand implements Command, Cloneable {
 					dpv.addPointValue(dlg.Cry);
 					dpv.addPointValue(dlg.Crz);
 					vertex.setValue("COEFFICIENTS_B", dpv);
-					
-					
+
 					dpv = new DoublePointValues();
 					dpv.addPointValue(dlg.Kx);
 					dpv.addPointValue(dlg.Ky);
@@ -145,59 +125,53 @@ public class NodeAttributesCommand implements Command, Cloneable {
 					dpv.addPointValue(dlg.Kry);
 					dpv.addPointValue(dlg.Krz);
 					vertex.setValue("COEFFICIENTS_C", dpv);
-					
-					
+
 					dpv = new DoublePointValues();
 					dpv.addPointValue(dlg.AngX);
 					dpv.addPointValue(dlg.AngY);
 					dpv.addPointValue(dlg.AngZ);
 					vertex.setValue("ANGLE", dpv);
 
-
 				}// for
 				controller.getMeshModel().update();
 				selected.clear();
-				frame.getStatusBar().addText(bundle.getString("cmdNodalAttributes_msg2"));				
+				frame.getStatusBar().addText(bundle.getString("cmdNodalAttributes_msg2"));
 			}// if OK
-			else
-			{
+			else {
 				controller.unSelectAll();
 				da.repaint();
 			}
-		}
-		else
-		{
-        	String msg = bundle.getString("dlgSelectNode");
-        	JOptionPane.showMessageDialog(null, msg,
-            	    bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
+		} else {
+			String msg = bundle.getString("dlgSelectNode");
+			JOptionPane.showMessageDialog(null, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
 			controller.unSelectAll();
 			da.repaint();
 		}
 	}
 
-//  ****************************************************************************
-	
+// ****************************************************************************
+
 	/** Impossible to undo - not implemented. */
 	public void undo() {
 	}
-	
-//  ****************************************************************************
-	
+
+// ****************************************************************************
+
 	/** Impossible to redo - not implemented. */
 	public void redo() {
 	}
-	
-//*****************************************************************************
-	
+
+// *****************************************************************************
+
 	/** Clone method. */
 	public Object clone() {
 		try {
-			NodeAttributesCommand cmd = (NodeAttributesCommand)super.clone();
+			NodeAttributesCommand cmd = (NodeAttributesCommand) super.clone();
 			return cmd;
-		}catch (CloneNotSupportedException e) {
+		} catch (CloneNotSupportedException e) {
 			throw new Error("Clonning ERROR - This should never happen!");
 		}
 	}
-	
-//*****************************************************************************
+
+// *****************************************************************************
 }

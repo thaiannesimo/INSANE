@@ -450,6 +450,53 @@ public final class ComputationalGeometry {
 		m.setElement(2, 2, 1);
 		return m.determinantLU();
 	}
+	
+	/**
+	 * This method returns the cross product on the plane formed by the vectors v1v2 and v2v3.
+	 * @param v1 The vertex v1.
+	 * @param v2 The vertex v2.
+	 * @param v3 The vertex v3.
+	 * @return cross product The result of the cross product.
+	 */
+	public static double crossProductAtVectorPlane(Vertex v1, Vertex v2, Vertex v3) {
+		
+		IPoint3d p1 = v1.getCoords();
+		IPoint3d p2 = v2.getCoords();
+		IPoint3d p3 = v3.getCoords();
+		
+		double deltaX = Math.abs(v3.getCoords().getX() - v1.getCoords().getX());
+		double deltaY = Math.abs(v3.getCoords().getY() - v1.getCoords().getY());
+		double deltaZ = Math.abs(v3.getCoords().getZ() - v1.getCoords().getZ());
+		
+		if (deltaZ == 0) { // XY plane
+			p1 = new IPoint3d(v1.getCoords().getX(), v1.getCoords().getY(), 0);
+			p2 = new IPoint3d(v2.getCoords().getX(), v2.getCoords().getY(), 0);
+			p3 = new IPoint3d(v3.getCoords().getX(), v3.getCoords().getY(), 0);
+			System.out.println("ComputationalGeometry >> The vectors are on XY Plane.");
+		} else if (deltaY == 0) { // XZ plane
+			p1 = new IPoint3d(v1.getCoords().getX(), -v1.getCoords().getZ(), 0);
+			p2 = new IPoint3d(v2.getCoords().getX(), -v2.getCoords().getZ(), 0);
+			p3 = new IPoint3d(v3.getCoords().getX(), -v3.getCoords().getZ(), 0);
+			System.out.println("ComputationalGeometry >> The vectors are on XZ Plane.");
+		} else if (deltaX == 0) { // YZ plane
+			p1 = new IPoint3d(v1.getCoords().getY(), v1.getCoords().getZ(), 0);
+			p2 = new IPoint3d(v2.getCoords().getY(), v2.getCoords().getZ(), 0);
+			p3 = new IPoint3d(v3.getCoords().getY(), v3.getCoords().getZ(), 0);
+			System.out.println("ComputationalGeometry >> The vectors are on YZ Plane.");
+		}
+		
+		IMatrix m = new IMatrix(3, 3);
+		m.setElement(0, 0, p1.getX());
+		m.setElement(0, 1, p1.getY());
+		m.setElement(0, 2, 1);
+		m.setElement(1, 0, p2.getX());
+		m.setElement(1, 1, p2.getY());
+		m.setElement(1, 2, 1);
+		m.setElement(2, 0, p3.getX());
+		m.setElement(2, 1, p3.getY());
+		m.setElement(2, 2, 1);
+		return m.determinantLU();
+	}	
 
 	/**
 	 * Returns a boolean according if the point is in or out of the polygon.

@@ -1,32 +1,28 @@
 /*
- * > /*
->  * INSANE - Interactive Structural Analysis Environment
->  *
->  * Copyright (C) 2003-2004
->  * Universidade Federal de Minas Gerais
->  * Escola de Engenharia
->  * Departamento de Engenharia de Estruturas
->  *
->  * Author's email :     insane@dees.ufmg.br
->  * Author's Website :   http://www.dees.ufmg.br/insane
->  *
->  * This program is free software; you can redistribute it and/or
->  * modify it under the terms of the GNU General Public License
->  * as published by the Free Software Foundation; either version 2
->  * of the License, or any later version.
->  *
->  * This program is distributed in the hope that it will be useful,
->  * but WITHOUT ANY WARRANTY; without even the implied warranty of
->  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
->  * GNU General Public License for more details.
->  *
->  * You should have received a copy of the GNU General Public License
->  * along with this program; if not, write to the Free Software
->  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-
-> 1307, USA.
+ * INSANE - Interactive Structural Analysis Environment
  *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-
 package br.ufmg.dees.insane.ui.rich.geo.view.command;
 
 import java.awt.Point;
@@ -48,149 +44,159 @@ import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 import br.ufmg.dees.insane.util.IPoint3d;
 
 /**
+ * This command is used to select the objects crossed by a line.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 07/05/2007
- * @version 27/08/2007
+ * @version 26/12/2007
  */
 public class SelectByLineCommand implements Command {
-    
-    private final InternalInterfaceGeo intFrame;
-    private final InsaneInterface frame;
-    private final GeoPrepController controller;
-    private final DrawingArea da;
-    private final ArrayList<Draw> linesDrawList;
-    private final ArrayList<Draw> arcDrawList, quadDrawList, cubicDrawList;
-    private final ArrayList<Object> selection;
-	private Line2D.Double ln2d, ln2d_temp;
-    private int clicks = 0;
-	private Point2D lnP1, lnP2;
-	private final ResourceBundle bundle;
-	private int cont;
-    
-//  *****************************************************************************
-    
-    /** This constructor receives an internal frame. */
-    public SelectByLineCommand(InternalInterfaceGeo parent)
-    {
-        this.intFrame = parent;
-    	this.frame = (InsaneInterface)intFrame.getOwner();
-    	this.da = this.intFrame.getView().getDrawingArea();
-    	this.controller = (GeoPrepController)this.intFrame.getView().getController();
-    	this.selection = this.controller.getSelection();
-    	this.linesDrawList = this.controller.getLinesDraw();
-    	this.arcDrawList   = this.controller.getArcDraw();
-    	this.quadDrawList  = this.controller.getQuadsDraw();
-    	this.cubicDrawList = this.controller.getCubicsDraw();
-    	bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
-    }
-	
-//  ****************************************************************************
-    
-    public void execute()
-    {
-    	clicks++;
 
-    	if (clicks == 1)
-    	{
-    		IPoint3d p3d = new IPoint3d(da.getWorldPoint());
-    		lnP1 = new Point2D.Double(p3d.getX(), p3d.getY());
+	private final InternalInterfaceGeo	intFrame;
+	private final InsaneInterface		frame;
+	private final GeoPrepController		controller;
+	private final DrawingArea			da;
+	private final ArrayList<Draw>		linesDrawList;
+	private final ArrayList<Draw>		arcDrawList, quadDrawList, cubicDrawList;
+	private final ArrayList<Object>		selection;
+	private Line2D.Double				ln2d, ln2dTemp;
+	private int							clicks	= 0;
+	private Point2D						lnP1, lnP2;
+	private final ResourceBundle		bundle;
+	private int							cont;
 
-    		PreviewLineCommand pl = new PreviewLineCommand(intFrame);
-    		pl.setInitialPoint(da.getViewPoint());
-    		da.setMovedCommand(pl);
-    		da.setRepainting(true);
-    		frame.getStatusBar().addText(bundle.getString("cmdSelect_msg3"));
-    	}
-    	if (clicks == 2)
-    	{
-    		IPoint3d p3d = new IPoint3d(da.getWorldPoint());
-    		lnP2 = new Point2D.Double(p3d.getX(), p3d.getY());
-    		ln2d_temp = new Line2D.Double(lnP1,lnP2);
-    		
+// *****************************************************************************
+
+	/**
+	 * Default constructor.
+	 * @param parent The InternalInterfaceGeo.
+	 */
+	public SelectByLineCommand(InternalInterfaceGeo parent) {
+		this.intFrame = parent;
+		this.frame = (InsaneInterface) intFrame.getOwner();
+		this.da = this.intFrame.getView().getDrawingArea();
+		this.controller = (GeoPrepController) this.intFrame.getView().getController();
+		this.selection = this.controller.getSelection();
+		this.linesDrawList = this.controller.getLinesDraw();
+		this.arcDrawList = this.controller.getArcDraw();
+		this.quadDrawList = this.controller.getQuadsDraw();
+		this.cubicDrawList = this.controller.getCubicsDraw();
+		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
+	}
+
+// ****************************************************************************
+
+	/** {@inheritDoc} */
+	public void execute() {
+		clicks++;
+
+		if (clicks == 1) {
+			IPoint3d p3d = new IPoint3d(da.getWorldPoint());
+			lnP1 = new Point2D.Double(p3d.getX(), p3d.getY());
+
+			PreviewLineCommand pl = new PreviewLineCommand(intFrame);
+			pl.setInitialPoint(da.getViewPoint());
+			da.setMovedCommand(pl);
+			da.setRepainting(true);
+			frame.getStatusBar().addText(bundle.getString("cmdSelect_msg3"));
+		}
+		if (clicks == 2) {
+			IPoint3d p3d = new IPoint3d(da.getWorldPoint());
+			lnP2 = new Point2D.Double(p3d.getX(), p3d.getY());
+			ln2dTemp = new Line2D.Double(lnP1, lnP2);
+
 			da.setMovedCommand(null);
 			da.setRepainting(false);
 			da.setShape(null);
-			
-        	this.selectObjects();
-        	frame.getStatusBar().addText(bundle.getString("cmdSelect_msg1"));
-        	frame.getStatusBar().addText(bundle.getString("cmdSelect_msg2"));
-        	clicks = 0;
-    	}
-    }
-    
-//  ****************************************************************************
-    
-    private void selectObjects()
-    {
-    	PrepViewState state = (PrepViewState)intFrame.getView().getViewState();
-    	
-    	if (state.getEdgeVisualizable().isSelectable())
-    	{
-    		ListIterator<Draw> itr;
 
-    		itr = linesDrawList.listIterator();
-    		while (itr.hasNext()) { verifyDraw(itr.next()); } 
-    		
-    		itr = arcDrawList.listIterator();
-    		while (itr.hasNext()) { verifyDraw(itr.next()); } 
-    		
-    		itr = quadDrawList.listIterator();
-    		while (itr.hasNext()) { verifyDraw(itr.next()); }   
-    		
-    		itr = cubicDrawList.listIterator();
-    		while (itr.hasNext()) { verifyDraw(itr.next()); } 
-    		
-    	}
-    	if (cont > 0) 
-    		{ frame.getStatusBar().addText(cont + bundle.getString("cmdSelect_msg4")); }
-    	else
-    		{ frame.getStatusBar().addText(bundle.getString("cmdSelect_msg5")); }
-    }
-    
-//  ****************************************************************************
-    
-    // Verify if the line intercepts the draw.
-    private void verifyDraw(Draw draw)
-    {
-    	Point p1, p2;
-    	Edge edge;
-    	int index;
-    	
-		edge = (Edge)draw.getRepresents();
+			this.selectObjects();
+			frame.getStatusBar().addText(bundle.getString("cmdSelect_msg1"));
+			frame.getStatusBar().addText(bundle.getString("cmdSelect_msg2"));
+			clicks = 0;
+		}
+	}
+
+// ****************************************************************************
+	
+	/**
+	 * Selects the objects intercepted by a line.
+	 */
+	private void selectObjects() {
+		PrepViewState state = (PrepViewState) intFrame.getView().getViewState();
+
+		if (state.getEdgeVisualizable().isSelectable()) {
+			ListIterator<Draw> itr;
+
+			itr = linesDrawList.listIterator();
+			while (itr.hasNext()) {
+				verifyDraw(itr.next());
+			}
+
+			itr = arcDrawList.listIterator();
+			while (itr.hasNext()) {
+				verifyDraw(itr.next());
+			}
+
+			itr = quadDrawList.listIterator();
+			while (itr.hasNext()) {
+				verifyDraw(itr.next());
+			}
+
+			itr = cubicDrawList.listIterator();
+			while (itr.hasNext()) {
+				verifyDraw(itr.next());
+			}
+
+		}
+		if (cont > 0) {
+			frame.getStatusBar().addText(cont + bundle.getString("cmdSelect_msg4"));
+		} else {
+			frame.getStatusBar().addText(bundle.getString("cmdSelect_msg5"));
+		}
+	}
+
+// ****************************************************************************
+
+	/** 
+	 * Verify if the line intercepts the draw.
+	 * @param draw A kind of draw
+	 */
+	private void verifyDraw(Draw draw) {
+		Point p1, p2;
+		Edge edge;
+		int index;
+
+		edge = (Edge) draw.getRepresents();
 		p1 = InquiryView.getPointTransformed(intFrame.getView(), edge.getVStart().getCoords());
 		p2 = InquiryView.getPointTransformed(intFrame.getView(), edge.getVEnd().getCoords());
 		ln2d = new Line2D.Double(da.getWorldPoint(p1), da.getWorldPoint(p2));
-		if (ln2d_temp.intersectsLine(ln2d) == true)	
-		{
-			if (draw.isSelected())
-			{ 
-		        draw.setSelected(false);
-		        index = selection.indexOf(draw.getRepresents());
-		        selection.remove(index);
-			}
-			else
-			{ 
-		        draw.setSelected(true);
-		        selection.add(draw.getRepresents());
+		if (ln2dTemp.intersectsLine(ln2d)) {
+			if (draw.isSelected()) {
+				draw.setSelected(false);
+				index = selection.indexOf(draw.getRepresents());
+				selection.remove(index);
+			} else {
+				draw.setSelected(true);
+				selection.add(draw.getRepresents());
 			}
 			cont++;
 		}
-    }  
-    
-//  ****************************************************************************
-	
-    /**
-     * Impossible to undo - not implemented.
-     */
-    public void undo() {}
-    
-//*****************************************************************************
-	
-    /**
-     * Impossible to redo - not implemented.
-     */
-    public void redo() {}
-    
+	}
 
-//  ****************************************************************************
-}  // end of this class
+// ****************************************************************************
+
+	/**
+	 * Impossible to undo - not implemented.
+	 */
+	public void undo() {
+	}
+
+// *****************************************************************************
+
+	/**
+	 * Impossible to redo - not implemented.
+	 */
+	public void redo() {
+	}
+
+// ****************************************************************************
+} // end of this class

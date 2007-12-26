@@ -176,12 +176,12 @@ public class MakeBoundaryCommand implements Command, Cloneable {
     				vertexRegion = dataStructure.getVertexFromLoop(loop);
     				vertexRegion.add(vertexRegion.get(0));
     				
-    				
     				Vertex vC = ComputationalGeometry.barycentre(vertexRegion);
     				Vertex vS = vertexSelected.get(0);
-    				Vertex vE = vertexSelected.get(vertexSelected.size() - 1);
+    				Vertex vE = vertexSelected.get(1);
+    				//Vertex vE = vertexSelected.get(vertexSelected.size() - 1);
 
-    				double deter = ComputationalGeometry.crossProduct(vC, vS, vE);
+    				double deter = ComputationalGeometry.crossProductAtVectorPlane(vC, vS, vE);
     				
     				if (deter >= 0) {
     	    			bStart = vertexRegion.indexOf(vS);
@@ -191,12 +191,14 @@ public class MakeBoundaryCommand implements Command, Cloneable {
     	    			bEnd   = vertexRegion.indexOf(vS);
     				}
         			if ((bStart != bEnd) && (bEnd == 0)) {
+        				System.out.println("bEnd= " + bEnd + "  mudar para o final = " + (vertexRegion.size() - 1));
         				bEnd = vertexRegion.size() - 1;
+        				
         			}
         			
         			
         			// Adding vertices to the boundary.
-	    			System.out.println("bStart= " + bStart + "  bEnd= " + bEnd);
+	    			System.out.println("deter " + deter + "  bStart= " + bStart + "  bEnd= " + bEnd);
         			
 	    			if (bStart < bEnd) {
 	    				System.out.println("Caso 1: bStart < bEnd");

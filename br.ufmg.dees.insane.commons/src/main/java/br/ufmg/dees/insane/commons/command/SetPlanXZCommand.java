@@ -77,7 +77,7 @@ public class SetPlanXZCommand implements Command {
 		double t3 = controller.getBarycenter().getCoords().getZ();
 		
 		Translation translation1 = new Translation(-t1, -t2, -t3);
-		RotationInX rotation1 = new RotationInX(-90);
+		RotationInX rotation1 = new RotationInX(90);
 		Translation translation2 = new Translation(t1, t2, t3);
 		
 		(parent.getView().getViewState()).getGeoTransform().addTransformation(translation1);

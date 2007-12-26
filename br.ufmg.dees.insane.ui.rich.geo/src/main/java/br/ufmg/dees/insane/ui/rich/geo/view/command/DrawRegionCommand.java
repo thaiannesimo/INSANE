@@ -248,7 +248,7 @@ public class DrawRegionCommand implements Command, Cloneable {
 		v2 = vertexList.get(1);
 		v3 = vertexList.get(2);
 		
-		deter = ComputationalGeometry.crossProduct(v1,v2,v3);
+		deter = ComputationalGeometry.crossProductAtVectorPlane(v1,v2,v3);
 		
 		
 		for (int i=0; i<vertexList.size()-1; i++)
@@ -285,12 +285,12 @@ public class DrawRegionCommand implements Command, Cloneable {
 		
 		if (deter >= 0)
 		{
-			System.out.print("Deter >= 0 ");
+			System.out.print("Deter >= 0  (" + deter + ")");
 			heList = heListTemp;
 		}
 		else
 		{
-			System.out.print("Deter < 0 ");
+			System.out.print("Deter < 0  (" + deter + ")");
 			Iterator<HalfEdge> itr = heListTemp.descendingIterator();
 			while(itr.hasNext())
 			{
