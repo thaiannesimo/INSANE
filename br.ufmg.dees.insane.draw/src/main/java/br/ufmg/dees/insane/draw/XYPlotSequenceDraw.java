@@ -5,24 +5,23 @@
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
- *
- * Author's email :     insane@dees.ufmg.br
- * Author's Website :   http://www.insane.dees.ufmg.br
- *
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation; either version 2
  * of the License, or any later version.
- *
+ * 
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
- *
+ * 
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
- *
  */
 package br.ufmg.dees.insane.draw;
 
@@ -37,127 +36,138 @@ import java.util.ArrayList;
 import java.util.Vector;
 
 /**
- * @author Penna, Samuel & Pitangueira, Roque
+ * @author Samuel Penna, Roque Pitangueira
  * @since September 2004
  */
-public class XYPlotSequenceDraw extends Draw{
+public class XYPlotSequenceDraw extends Draw {
 
-    private ArrayList<Point> points = new ArrayList<Point>();
+	private ArrayList<Point> points = new ArrayList<Point>();
 
-    public XYPlotSequenceDraw(){
-    
-    }
-    
-    public XYPlotSequenceDraw(ArrayList<Point> points, Object represents){
-        this.points = points;
-        this.setRepresents(represents);
-    }
+	/**
+	 * Constructor.
+	 */
+	public XYPlotSequenceDraw() {
+	}
 
-    @Override
-    public boolean equals(Object obj){
-        return false;
-    }
+	/**
+	 * Constructor.
+	 * @param points points
+	 * @param represents represents
+	 */
+	public XYPlotSequenceDraw(ArrayList<Point> points, Object represents) {
+		this.points = points;
+		this.setRepresents(represents);
+	}
 
-    @Override
-    public Vector<Object> getShapes(){
-        return null;
-    }
+	/** {@inheritDoc} */
+	@Override
+	public boolean equals(Object obj) {
+		if (this == obj) {
+			return true;
+		}
+		if ((obj == null) || (obj.getClass() != this.getClass())) {
+			return false;
+		}	
+		return false;
+	}
 
-    /**
-     * Draws in a given Graphics.
-     * 
-     * @see java.awt.Graphics
-     */
-    @Override
-    public void draw(Graphics2D g2){
-        float x1 = this.points.get(0).x;
-        float y1 = this.points.get(0).y;
-        double scale = 1.0;
+	/** {@inheritDoc} */
+	@Override
+	public int hashCode() {
+		int hash = 5;
+		hash = 25 * hash + (int) this.getLocation().getX();
+		hash = 25 * hash + (int) this.getLocation().getY();
+		hash = 25 * hash + (int) this.getSize().getHeight();
+		hash = 25 * hash + (int) this.getSize().getWidth();
+		hash = 25 * hash + (int) this.getAngle();
 
-        int n = this.points.size();
+		return hash;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public Vector<Object> getShapes() {
+		return null;
+	}
 
-        GeneralPath gp = new GeneralPath();
-        gp.moveTo(x1, y1);
+	/** {@inheritDoc} */
+	@Override
+	public void draw(Graphics2D g2) {
+		float x1 = this.points.get(0).x;
+		float y1 = this.points.get(0).y;
+		double scale = 1.0;
 
-        for(int i = 0;i < n;i++){
+		int n = this.points.size();
 
-            float x = (float)(this.points.get(i).x * scale);
-            float y = (float)(this.points.get(i).y * scale);
-            gp.lineTo(x, y);
+		GeneralPath gp = new GeneralPath();
+		gp.moveTo(x1, y1);
 
-        }
-        g2.draw(gp);
+		for (int i = 0; i < n; i++) {
 
-        Color currentColor = g2.getColor();
-        if(isSelected()){
-            g2.setColor(new Color(255, 0, 0));
-            g2.draw(gp);
-        }
-        g2.setColor(currentColor);
-    }
+			float x = (float) (this.points.get(i).x * scale);
+			float y = (float) (this.points.get(i).y * scale);
+			gp.lineTo(x, y);
 
-    /**
-     * Returns the draw bounds in device units.
-     * 
-     * @return the draw bounds
-     */
-    @Override
-    public Rectangle getBounds(){
+		}
+		g2.draw(gp);
 
-        int x1 = this.getLocation().x;
-        int y1 = this.getLocation().y;
-        int x2 = this.getSize().width;
-        int y2 = this.getSize().height;
+		Color currentColor = g2.getColor();
+		if (isSelected()) {
+			g2.setColor(new Color(255, 0, 0));
+			g2.draw(gp);
+		}
+		g2.setColor(currentColor);
+	}
 
-        Rectangle rect = new Rectangle(x1, y1, x2 - x1, y2 - y1);
+	/** {@inheritDoc} */
+	@Override
+	public Rectangle getBounds() {
 
-        return rect;
-    }
+		int x1 = this.getLocation().x;
+		int y1 = this.getLocation().y;
+		int x2 = this.getSize().width;
+		int y2 = this.getSize().height;
 
-    @Override
-    public Shape getRotatedBounds(){
-        AffineTransform rot = new AffineTransform();
-        rot.rotate(this.getAngle() * (-1), this.getLocation().x, this.getLocation().y);
-        return rot.createTransformedShape(getSelection());
-    }
+		Rectangle rect = new Rectangle(x1, y1, x2 - x1, y2 - y1);
 
-    /**
-     * Returns true if the point is inside draw bounds
-     * 
-     * @return true if bounds contains a point
-     */
-    @Override
-    public boolean contains(Point p){
-        if(getSelection().contains(p)){
-            return true;
-        }else{
-            return false;
-        }
-    }
+		return rect;
+	}
 
-    /**
-     * Returns the draw bounds in device units.
-     * 
-     * @return the draw bounds
-     */
-    public GeneralPath getSelection(){
-        float x1 = this.points.get(0).x;
-        float y1 = this.points.get(0).y;
+	/** {@inheritDoc} */
+	@Override
+	public Shape getRotatedBounds() {
+		AffineTransform rot = new AffineTransform();
+		rot.rotate(this.getAngle() * (-1), this.getLocation().x, this.getLocation().y);
+		return rot.createTransformedShape(getSelection());
+	}
 
-        // double scale = 1.0;
+	/** {@inheritDoc} */
+	@Override
+	public boolean contains(Point p) {
+		return getSelection().contains(p);
+	}
 
-        int n = this.points.size();
+	/**
+	 * Returns the draw bounds in device units.
+	 * @return the draw bounds
+	 */
+	public GeneralPath getSelection() {
+		float x1 = this.points.get(0).x;
+		float y1 = this.points.get(0).y;
 
-        GeneralPath gp = new GeneralPath();
-        gp.moveTo(x1, y1);
+		int n = this.points.size();
 
-        for(int i = 0;i < n;i++){
+		GeneralPath gp = new GeneralPath();
+		gp.moveTo(x1, y1);
 
-            float x = (this.points.get(i).x);
-            float y = (this.points.get(i).y);
-            gp.lineTo(x, y);
+		for (int i = 0; i < n; i++) {
 
-        }
-        return gp;
-    }
-}//End Of This Class
+			float x = (this.points.get(i).x);
+			float y = (this.points.get(i).y);
+			gp.lineTo(x, y);
+
+		}
+		return gp;
+	}
+	
+}

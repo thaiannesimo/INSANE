@@ -834,8 +834,8 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"cmdSelect_msg25", "Selecionar apenas Elemento Plano"},
 		{"cmdSelect_msg26", "Dividir em N partes.\nSelecione apenas elementos planos."},
 		{"cmdSelect_msg27", "Todas as fronteiras foram selecionadas."},
-		{"cmdSelect_msg28", "Para definir uma fronteira, selecione uma\n" +
-				            "regi\u00e3o e os v\u00e9rtices extremos (um ou dois)."},
+		{"cmdSelect_msg28", "Para definir uma fronteira, selecione uma\n" 
+							+ "regi\u00e3o e os v\u00e9rtices extremos (um ou dois)."},
 		{"cmdSelect_msg29", "Selecionar apenas fronteira."},
 		{"cmdSelect_msg30", "Dividir em N partes.\nSelecione apenas elementos de barra."},
 		

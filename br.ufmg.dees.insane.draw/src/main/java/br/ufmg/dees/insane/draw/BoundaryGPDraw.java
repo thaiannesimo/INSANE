@@ -51,7 +51,7 @@ public class BoundaryGPDraw extends Draw {
 	
     private GeneralPath gPath;
     private Rectangle rectangle;
-    private ArrayList<IPoint3d> points;
+    private final ArrayList<IPoint3d> points;
 	private Float lineWidth = 2.0f;
     private Color color = Color.CYAN;
 
@@ -78,7 +78,8 @@ public class BoundaryGPDraw extends Draw {
      * @see java.awt.Graphics
      * @param g2 the Graphics2D
      */
-    public void draw(Graphics2D g2) { 
+    @Override
+	public void draw(Graphics2D g2) { 
         g2.setColor(this.color);
         
     	if (this.points.size() > 1) {
@@ -135,13 +136,15 @@ public class BoundaryGPDraw extends Draw {
 //  ****************************************************************************
     
     /** {@inheritDoc} */
-    public Rectangle getBounds() {
+    @Override
+	public Rectangle getBounds() {
         return gPath.getBounds();
     }
 
 //  ****************************************************************************
     
     /** {@inheritDoc} */
+	@Override
 	public boolean contains(Point p) {
 		int x, y, w, h;
 		
@@ -172,6 +175,7 @@ public class BoundaryGPDraw extends Draw {
 //  ****************************************************************************
 	
 	/** {@inheritDoc} */
+	@Override
 	public Vector<Object> getShapes() {
 		return null;
 	}

@@ -48,7 +48,7 @@ import br.ufmg.dees.insane.util.IPoint3d;
 public class BoundaryDraw extends Draw {
 
     private Polygon shape;
-    private ArrayList<IPoint3d> points;
+    private final ArrayList<IPoint3d> points;
 	private Float lineWidth = 2.0f;
     private Color color = Color.CYAN;
 
@@ -73,7 +73,8 @@ public class BoundaryDraw extends Draw {
      * @see java.awt.Graphics
      * @param g2 the Graphics2D
      */
-    public void draw(Graphics2D g2) {
+    @Override
+	public void draw(Graphics2D g2) {
         shape = new Polygon();
         for (int j = 0; j < points.size(); j++) {
             Point p = this.transform(points.get(j));
@@ -110,13 +111,15 @@ public class BoundaryDraw extends Draw {
 //  ****************************************************************************
     
     /** {@inheritDoc} */
-    public Rectangle getBounds() {
+    @Override
+	public Rectangle getBounds() {
         return shape.getBounds();
     }
 
 //  ****************************************************************************
     
     /** {@inheritDoc} */
+	@Override
 	public boolean contains(Point p) {
 		
 		double xCenter = shape.getBounds().getCenterX();
@@ -140,6 +143,7 @@ public class BoundaryDraw extends Draw {
 //  ****************************************************************************
 	
 	/** {@inheritDoc} */
+	@Override
 	public Vector<Object> getShapes() {
 		return null;
 	}

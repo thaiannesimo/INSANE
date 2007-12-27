@@ -836,8 +836,8 @@ public class UiRichPrep extends ListResourceBundle {
 		{"cmdSelect_msg26", "Divide at N parts.\nSelect only plane elements."},
 		{"cmdSelect_msg27", "All boundaries were selected."},
 		{"cmdSelect_msg28", "Select only one region and \nthe vertices that will define a boundary."},
-		{"cmdSelect_msg28", "To define a boundary, select one\n" +
-                            "region, and the end vertices (one or two)."},
+		{"cmdSelect_msg28", "To define a boundary, select one\n"
+                            + "region, and the end vertices (one or two)."},
         {"cmdSelect_msg29", "Select only boundary."},    
         {"cmdSelect_msg30", "Divide at N parts.\nSelect only frame element."},
 
