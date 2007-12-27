@@ -43,76 +43,84 @@ public class ISIModal extends IModal implements java.io.Serializable {
 	/** The extended subspace number of modes. */
 	private int extendedNumOfModes;
 
+	/** {@inheritDoc} */
 	@Override
-	public void modalSolver() {		
-		IMatrix LU = new IMatrix(a.getNumRow(), a.getNumCol());
-		IVector p = new IVector(a.getNumRow());
-		a.lud(LU,p);
+	public void modalSolver() {
+		IMatrix lu = new IMatrix(this.getA().getNumRow(), this.getA().getNumCol());
+		IVector p = new IVector(this.getA().getNumRow());
+		this.getA().lud(lu, p);
 
-		if(numOfModes<3 && 2*numOfModes<=a.getNumRow())
-			extendedNumOfModes = 2*numOfModes;
-		else if(numOfModes+3<=a.getNumRow())
-			extendedNumOfModes = 3+numOfModes;
-		else
-			extendedNumOfModes = numOfModes;
+		if (this.getNumOfModes() < 3 && 2 * this.getNumOfModes() <= this.getA().getNumRow()) {
+			extendedNumOfModes = 2 * this.getNumOfModes();
+		} else if (this.getNumOfModes() + 3 <= this.getA().getNumRow()) {
+			extendedNumOfModes = 3 + this.getNumOfModes();
+		} else {
+			extendedNumOfModes = this.getNumOfModes();
+		}
 
-		lambda = new IVector(extendedNumOfModes);
+		this.setLambda(new IVector(extendedNumOfModes));
 
-		IMatrix q = new IMatrix(extendedNumOfModes, extendedNumOfModes);	//subspace eigenvector
+		IMatrix q = new IMatrix(extendedNumOfModes, extendedNumOfModes); // subspace eigenvector
 		IMatrix aux;
-		IVector phii = new IVector(a.getNumRow()); 							//current phi column being calculated
-		IMatrix psl = new IMatrix(a.getNumRow(), extendedNumOfModes);		//pseudo static load
-		IMatrix sa = new IMatrix(extendedNumOfModes, extendedNumOfModes);	//subspace a matrix
-		IMatrix sb = new IMatrix(extendedNumOfModes, extendedNumOfModes);	//subspace b matrix
+		IVector phii = new IVector(this.getA().getNumRow()); // current phi column being calculated
+		IMatrix psl = new IMatrix(this.getA().getNumRow(), extendedNumOfModes); // pseudo static load
+		IMatrix sa = new IMatrix(extendedNumOfModes, extendedNumOfModes); // subspace a matrix
+		IMatrix sb = new IMatrix(extendedNumOfModes, extendedNumOfModes); // subspace b matrix
 		double calculatedPrecision = 1;
-		lambda.setElement(0, 1);
+		this.getLambda().setElement(0, 1);
 		this.randomPhiGenerator();
 
-		while (calculatedPrecision>precision) {
-			psl.mul(b, phi);
-			for (int i=0; i<extendedNumOfModes; i++) {		
-				phii.ludBackSolve(LU, psl.getColumn(i), p);
-				phi.setColumn(i, phii); 
+		while (calculatedPrecision > this.getPrecision()) {
+			psl.mul(this.getB(), this.getPhi());
+			for (int i = 0; i < extendedNumOfModes; i++) {
+				phii.ludBackSolve(lu, psl.getColumn(i), p);
+				this.getPhi().setColumn(i, phii);
 			}
-			aux = new IMatrix(b.getNumRow(), extendedNumOfModes);
-			aux.mul(a, phi);
-			sa.mulTransposeLeft(phi, aux); 
-			aux.mul(b, phi);
-			sb.mulTransposeLeft(phi, aux);
+			aux = new IMatrix(this.getB().getNumRow(), extendedNumOfModes);
+			aux.mul(this.getA(), this.getPhi());
+			sa.mulTransposeLeft(this.getPhi(), aux);
+			aux.mul(this.getB(), this.getPhi());
+			sb.mulTransposeLeft(this.getPhi(), aux);
 
-			//Creates an instance of the Inverse Iteration Modal to obtain the inverse iteration solution
+			// Creates an instance of the Inverse Iteration Modal to obtain the inverse iteration solution
 			this.myIIIModal.setModalProblem(sa, sb);
 			this.myIIIModal.setNumOfModes(extendedNumOfModes);
-			this.myIIIModal.setPrecision(precision);
+			this.myIIIModal.setPrecision(this.getPrecision());
 
 			myIIIModal.modalSolver();
 			aux = new IMatrix(myIIIModal.getEigenVectors());
 			q.set(myIIIModal.getEigenVectors());
 
-			calculatedPrecision = Math.abs((lambda.getElement(0)-myIIIModal.getEigenValues().getElement(0))/lambda.getElement(0));
-			for(int i=1; i<extendedNumOfModes; i++)
-				if(calculatedPrecision<Math.abs((lambda.getElement(i)-myIIIModal.getEigenValues().getElement(i))/lambda.getElement(i)))
-					calculatedPrecision = Math.abs((lambda.getElement(i)-myIIIModal.getEigenValues().getElement(i))/lambda.getElement(i));
+			calculatedPrecision = Math.abs((this.getLambda().getElement(0) - myIIIModal.getEigenValues().getElement(0)) / this.getLambda().getElement(0));
+			for (int i = 1; i < extendedNumOfModes; i++) {
+				if (calculatedPrecision < Math.abs((this.getLambda().getElement(i) - myIIIModal.getEigenValues().getElement(i)) / this.getLambda().getElement(i))) {
+					calculatedPrecision = Math.abs((this.getLambda().getElement(i) - myIIIModal.getEigenValues().getElement(i)) / this.getLambda().getElement(i));
+				}
+			}
 
-			lambda.set(myIIIModal.getEigenValues());		
-			aux = new IMatrix(phi);
-			phi.mul(aux, q);
+			this.getLambda().set(myIIIModal.getEigenValues());
+			aux = new IMatrix(this.getPhi());
+			this.getPhi().mul(aux, q);
 		}
 
-		for(int i=0; i<extendedNumOfModes; i++)
-			lambda.setElement(i, myIIIModal.getEigenValues().getElement(i)+spectralShift);
+		for (int i = 0; i < extendedNumOfModes; i++) {
+			this.getLambda().setElement(i, myIIIModal.getEigenValues().getElement(i) + this.getSpectralShift());
+		}
 
-		phi.trim(a.getNumRow(), numOfModes);
-		lambda.setSize(numOfModes);
+		this.getPhi().trim(this.getA().getNumRow(), this.getNumOfModes());
+		this.getLambda().setSize(this.getNumOfModes());
 		this.numOfNullEigenValues();
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public void randomPhiGenerator()	{
-		phi = new IMatrix(a.getNumRow(), extendedNumOfModes);
-		for(int i=0; i<a.getNumRow(); i++)
-			for(int j=0; j<extendedNumOfModes; j++)
-				phi.setElement(i, j, Math.random());
+	public void randomPhiGenerator() {
+		this.setPhi(new IMatrix(this.getA().getNumRow(), extendedNumOfModes));
+		for (int i = 0; i < this.getA().getNumRow(); i++) {
+			for (int j = 0; j < extendedNumOfModes; j++) {
+				this.getPhi().setElement(i, j, Math.random());
+			}
+		}
 	}
 
 }

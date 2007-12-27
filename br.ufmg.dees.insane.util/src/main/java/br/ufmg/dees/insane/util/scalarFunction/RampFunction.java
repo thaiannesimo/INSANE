@@ -27,7 +27,6 @@ package br.ufmg.dees.insane.util.scalarFunction;
 
 /**
  * A class representing a harmonic scalar function for dynamic loads.<br>
- *
  * @author Leibnitz Germanio, Roque Pitangueira
  * @since April 2005
  */
@@ -35,25 +34,27 @@ public class RampFunction extends ScalarFunction implements java.io.Serializable
 
 	private static final long serialVersionUID = 1L;
 
-	/** The EndAmplitude of this function */
-	protected double endAmplitude;
+	/** The EndAmplitude of this function. */
+	private double endAmplitude;
 
-	/** The amplitude of this function */
-	protected double duration;
+	/** The amplitude of this function. */
+	private double duration;
 
+	/** {@inheritDoc} */
 	@Override
 	public double getValue(double aux) {
-		if(aux>=phaseAngle && aux<phaseAngle+duration) {
-			return (endAmplitude-amplitude)/duration*(aux-phaseAngle)+amplitude;
+		if (aux >= this.getPhaseAngle() && aux < this.getPhaseAngle() + duration) {
+			return (endAmplitude - this.getAmplitude()) / duration * (aux - this.getPhaseAngle()) + this.getAmplitude();
 		} else {
 			return 0;
 		}
 	}
 
-	/** 
-	 * Gets the duration of this function. 
+	/**
+	 * Gets the duration of this function.
+	 * @return the duration of this function
 	 */
-	public double getDuration()	{
+	public double getDuration() {
 		return duration;
 	}
 
@@ -65,8 +66,9 @@ public class RampFunction extends ScalarFunction implements java.io.Serializable
 		duration = aux;
 	}
 
-	/** 
-	 * Gets the end amplitude of this function. 
+	/**
+	 * Gets the end amplitude of this function.
+	 * @return the end amplitude of this function
 	 */
 	public double getEndAmplitude() {
 		return endAmplitude;
@@ -76,7 +78,7 @@ public class RampFunction extends ScalarFunction implements java.io.Serializable
 	 * Sets the end amplitude of this function.
 	 * @param aux the value for endAmplitude.
 	 */
-	public void setEndAmplitude(double aux)	{
+	public void setEndAmplitude(double aux) {
 		endAmplitude = aux;
 	}
 

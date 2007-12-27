@@ -23,7 +23,6 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-
 package br.ufmg.dees.insane.commons.view;
 
 import java.awt.Color;
@@ -50,14 +49,11 @@ import br.ufmg.dees.insane.model.geo.geometricTransformations.projections.Projec
 /**
  * A class representing the state of the view.
  * 
- * @author Fonseca, Flavio & Pitangueira, Roque & Penna, Samuel
+ * @author Flavio Fonseca, Roque Pitangueira, Samuel Penna
  * @since April 2005
  */
 public class ViewState implements Serializable {
 
-	/**
-	 * 
-	 */
 	private static final long serialVersionUID = 1L;
 
 	private GeneralVisualizable generalVisualizable = new GeneralVisualizable();
@@ -83,7 +79,7 @@ public class ViewState implements Serializable {
 	private int precision = 2;
 
 	// Set Initial Limits
-	private Rectangle2D.Double limitsInitial = new Rectangle2D.Double();
+	private Rectangle2D.Double initialLimits = new Rectangle2D.Double();
 
 	// The limits of the view
 	private double vx = 0;
@@ -104,26 +100,26 @@ public class ViewState implements Serializable {
 	private double gheight = 10;
 	private double gxInc = 2;
 	private double gyInc = 2;
-	public double gridLineWidth = 0.5;
+	private double gridLineWidth = 0.5;
 
 	// The snap, grid and boundary existence
 	private boolean snap = true;
 	private boolean grid = true;
 	private boolean distort = true;
-	protected boolean boundary = false;
+	private boolean boundary = false;
 
-	public double boundaryLineWidth = 1.0;
+	private double boundaryLineWidth = 1.0;
 
 	// The view background color
-	public Color bgcolor = Color.WHITE;
+	private Color bgcolor = Color.WHITE;
 
 	// The grid and boundary color
-	public Color gridColor = Color.darkGray;
-	public Color boundaryColor = gridColor;
+	private Color gridColor = Color.darkGray;
+	private Color boundaryColor = gridColor;
 
 	// The current geometric transformation
 	private GeometricTransformation geoTransform;
-	private final Projection projection = new Axonometric(0, 0);
+	private Projection projection = new Axonometric(0, 0);
 	private double angleStep = 5;
 
 	// The position of Axis XYZ and its properties
@@ -135,45 +131,49 @@ public class ViewState implements Serializable {
 
 	private boolean isInAction = false;
 
+	/**
+	 * Constructor.
+	 */
 	public ViewState() {
 		geoTransform = new GeometricTransformation();
 		geoTransform.addTransformation(projection);
 	}
 
 	/**
-	 * @param s
-	 * @uml.property name="path"
+	 * Sets path.
+	 * @param s path
 	 */
 	public void setPath(String s) {
 		path = s;
 	}
 
 	/**
-	 * @return
-	 * @uml.property name="path"
+	 * Returns path.
+	 * @return path
 	 */
 	public String getPath() {
 		return path;
 	}
 
 	/**
-	 * @param i
-	 * @uml.property name="precision"
+	 * Sets precision.
+	 * @param i precision
 	 */
 	public void setPrecision(int i) {
 		precision = i;
 	}
 
 	/**
-	 * @return
-	 * @uml.property name="precision"
+	 * Returns precision.
+	 * @return precision
 	 */
 	public int getPrecision() {
 		return precision;
 	}
 
 	/**
-	 * @param lim
+	 * Set limits.
+	 * @param lim limits
 	 */
 	public void setLimits(Rectangle2D lim) {
 		Rectangle2D.Double limits = new Rectangle2D.Double();
@@ -185,8 +185,9 @@ public class ViewState implements Serializable {
 	}
 
 	/**
-	 * @param x
-	 * @param y
+	 * Sets limits.
+	 * @param x x limit
+	 * @param y y limit
 	 */
 	public void setLimits(double x, double y) {
 		this.vx = 0.0;
@@ -196,7 +197,8 @@ public class ViewState implements Serializable {
 	}
 
 	/**
-	 * @return
+	 * Returns limits.
+	 * @return limits
 	 */
 	public Rectangle2D.Double getLimits() {
 		Rectangle2D.Double limits = new Rectangle2D.Double();
@@ -208,7 +210,8 @@ public class ViewState implements Serializable {
 	}
 
 	/**
-	 * @param lim
+	 * Sets current zoom.
+	 * @param lim zoom limits
 	 */
 	public void setCurrentZoom(Rectangle2D lim) {
 		Rectangle2D.Double limits = new Rectangle2D.Double();
@@ -220,7 +223,8 @@ public class ViewState implements Serializable {
 	}
 
 	/**
-	 * @return
+	 * Return current zoom.
+	 * @return current zoom
 	 */
 	public Rectangle2D.Double getCurrentZoom() {
 		Rectangle2D.Double limits = new Rectangle2D.Double();
@@ -232,34 +236,40 @@ public class ViewState implements Serializable {
 	}
 
 	/**
-	 * @param is_on
-	 * @uml.property name="grid"
+	 * Sets grid.
+	 * @param isOn if grid is on
 	 */
-	public void setGrid(boolean is_on) {
-		grid = is_on;
+	public void setGrid(boolean isOn) {
+		grid = isOn;
 	}
 
 	/**
-	 * @return
+	 * Returns if grid is on.
+	 * @return if grid is on
 	 */
 	public boolean isGridOn() {
 		return grid;
 	}
 
 	/**
-	 * @param boundary The boundary to set.
-	 * @uml.property name="boundary"
+	 * Sets boundary.
+	 * @param isOn The boundary to set.
 	 */
-	public void setBoundary(boolean is_on) {
-		boundary = is_on;
+	public void setBoundary(boolean isOn) {
+		boundary = isOn;
 	}
 
+	/**
+	 * Returns if boundary is on.
+	 * @return if boundary is on
+	 */
 	public boolean isBoundaryOn() {
 		return boundary;
 	}
 
 	/**
-	 * @param lim
+	 * Sets grid limits.
+	 * @param lim grid limits
 	 */
 	public void setGridLimits(Rectangle2D lim) {
 		Rectangle2D.Double limits = new Rectangle2D.Double();
@@ -271,7 +281,8 @@ public class ViewState implements Serializable {
 	}
 
 	/**
-	 * @return
+	 * Returns grid limits.
+	 * @return grid limits
 	 */
 	public Rectangle2D.Double getGridLimits() {
 		Rectangle2D.Double limits = new Rectangle2D.Double();
@@ -283,8 +294,9 @@ public class ViewState implements Serializable {
 	}
 
 	/**
-	 * @param x
-	 * @param y
+	 * Sets grid increments.
+	 * @param x x increment
+	 * @param y y increment
 	 */
 	public void setGridIncrements(double x, double y) {
 		gxInc = x;
@@ -292,29 +304,32 @@ public class ViewState implements Serializable {
 	}
 
 	/**
-	 * @return
+	 * Returns grid x increment.
+	 * @return grid x increment
 	 */
 	public double getGridXInc() {
 		return gxInc;
 	}
 
 	/**
-	 * @return
+	 * Returns grid y increment.
+	 * @return grid x increment
 	 */
 	public double getGridYInc() {
 		return gyInc;
 	}
 
 	/**
-	 * @param b
-	 * @uml.property name="snap"
+	 * Sets snap.
+	 * @param b snap
 	 */
 	public void setSnap(boolean b) {
 		snap = b;
 	}
 
 	/**
-	 * @return
+	 * Returns if snap is on.
+	 * @return if snap is on.
 	 */
 	public boolean isSnapOn() {
 		return snap;
@@ -338,183 +353,329 @@ public class ViewState implements Serializable {
 		this.name = name;
 	}
 
+	/**
+	 * Returns if distort is on.
+	 * @return if distort is on
+	 */
 	public boolean isDistort() {
 		return distort;
 	}
 
+	/**
+	 * Sets distort.
+	 * @param distort distort
+	 */
 	public void setDistort(boolean distort) {
 		this.distort = distort;
 	}
 
+	/**
+	 * Returns angle step.
+	 * @return angle step
+	 */
 	public double getAngleStep() {
 		return angleStep;
 	}
 
+	/**
+	 * Sets angle step.
+	 * @param angleStep angle step
+	 */
 	public void setAngleStep(double angleStep) {
 		this.angleStep = angleStep;
 	}
 
+	/**
+	 * Returns geometric transformation.
+	 * @return geometric transformation
+	 */
 	public GeometricTransformation getGeoTransform() {
 		return geoTransform;
 	}
 
+	/**
+	 * Sets geometric transformation.
+	 * @param geoTransform geometric transformation
+	 */
 	public void setGeoTransform(GeometricTransformation geoTransform) {
 		this.geoTransform = geoTransform;
 	}
 
+	/**
+	 * Returns if is in action.
+	 * @return if is in action
+	 */
 	public boolean isInAction() {
 		return isInAction;
 	}
 
+	/**
+	 * Sets if is in action.
+	 * @param isInAction if is in action
+	 */
 	public void setInAction(boolean isInAction) {
 		this.isInAction = isInAction;
 	}
 
-	public Rectangle2D.Double getLimitsInitial() {
-		return limitsInitial;
+	/**
+	 * Returns initial limits.
+	 * @return initial limits
+	 */
+	public Rectangle2D.Double getInitialLimits() {
+		return initialLimits;
 	}
 
-	public void setLimitsInitial(Rectangle2D.Double limitsInitial) {
-		this.limitsInitial = limitsInitial;
+	/**
+	 * Sets initial limits.
+	 * @param limitsInitial initial limits
+	 */
+	public void setInitialLimits(Rectangle2D.Double limitsInitial) {
+		this.initialLimits = limitsInitial;
 	}
 
+	/**
+	 * Returns vertex visualizable.
+	 * @return vertex visualizable
+	 */
 	public VertexVisualizable getVertexVisualizable() {
 		return vertexVisualizable;
 	}
 
+	/**
+	 * Sets vertex visualizable.
+	 * @param vertexVisualizable vertex visualizable
+	 */
 	public void setVertexVisualizable(VertexVisualizable vertexVisualizable) {
 		this.vertexVisualizable = vertexVisualizable;
 	}
 
+	/**
+	 * Returns edge visualizable.
+	 * @return edge visualizable
+	 */
 	public EdgeVisualizable getEdgeVisualizable() {
 		return edgeVisualizable;
 	}
 
+	/**
+	 * @param edgeVisualizable edgeVisualizable
+	 */
 	public void setEdgeVisualizable(EdgeVisualizable edgeVisualizable) {
 		this.edgeVisualizable = edgeVisualizable;
 	}
 
+	/**
+	 * @return faceVisualizable
+	 */
 	public FaceVisualizable getFaceVisualizable() {
 		return faceVisualizable;
 	}
 
+	/**
+	 * @param faceVisualizable faceVisualizable
+	 */
 	public void setFaceVisualizable(FaceVisualizable faceVisualizable) {
 		this.faceVisualizable = faceVisualizable;
 	}
 
+	/**
+	 * @return degenerationVisualizable
+	 */
 	public DegenerationVisualizable getDegenerationVisualizable() {
 		return degenerationVisualizable;
 	}
 
+	/**
+	 * @param degenerationVisualizable degenerationVisualizable
+	 */
 	public void setDegenerationVisualizable(DegenerationVisualizable degenerationVisualizable) {
 		this.degenerationVisualizable = degenerationVisualizable;
 	}
 
+	/**
+	 * @return nodalLoadVisualizable
+	 */
 	public NodalLoadVisualizable getNodalLoadVisualizable() {
 		return nodalLoadVisualizable;
 	}
 
+	/**
+	 * @param nodalLoadVisualizable nodalLoadVisualizable
+	 */
 	public void setNodalLoadVisualizable(NodalLoadVisualizable nodalLoadVisualizable) {
 		this.nodalLoadVisualizable = nodalLoadVisualizable;
 	}
 
+	/**
+	 * @return restraintsVisualizable
+	 */
 	public RestraintsVisualizable getRestraintsVisualizable() {
 		return restraintsVisualizable;
 	}
 
+	/**
+	 * @param restraintsVisualizable restraintsVisualizable
+	 */
 	public void setRestraintsVisualizable(RestraintsVisualizable restraintsVisualizable) {
 		this.restraintsVisualizable = restraintsVisualizable;
 	}
 
+	/**
+	 * @return generalVisualizable
+	 */
 	public GeneralVisualizable getGeneralVisualizable() {
 		return generalVisualizable;
 	}
 
+	/**
+	 * @param generalVisualizable generalVisualizable
+	 */
 	public void setGeneralVisualizable(GeneralVisualizable generalVisualizable) {
 		this.generalVisualizable = generalVisualizable;
 	}
 
+	/**
+	 * @return bgcolor
+	 */
 	public Color getBgColor() {
 		return bgcolor;
 	}
 
+	/**
+	 * @param bgcolor bgcolor
+	 */
 	public void setBgColor(Color bgcolor) {
 		this.bgcolor = bgcolor;
 	}
 
+	/**
+	 * @return gridColor
+	 */
 	public Color getGridColor() {
 		return gridColor;
 	}
 
+	/**
+	 * @param gridColor gridColor
+	 */
 	public void setGridColor(Color gridColor) {
 		this.gridColor = gridColor;
 	}
 
+	/**
+	 * @return axisAtBaricenter
+	 */
 	public Boolean getAxisAtBaricenter() {
 		return axisAtBaricenter;
 	}
 
+	/**
+	 * @param axisAtBaricenter axisAtBaricenter
+	 */
 	public void setAxisAtBaricenter(Boolean axisAtBaricenter) {
 		this.axisAtBaricenter = axisAtBaricenter;
 	}
 
+	/**
+	 * @return axisXPosition
+	 */
 	public double getAxisXPosition() {
 		return axisXPosition;
 	}
 
+	/**
+	 * @param axisXPosition axisXPosition
+	 */
 	public void setAxisXPosition(double axisXPosition) {
 		this.axisXPosition = axisXPosition;
 	}
 
+	/**
+	 * @return axisYPosition
+	 */
 	public double getAxisYPosition() {
 		return axisYPosition;
 	}
 
+	/**
+	 * @param axisYPosition axisYPosition
+	 */
 	public void setAxisYPosition(double axisYPosition) {
 		this.axisYPosition = axisYPosition;
 	}
 
+	/**
+	 * @return axisZPosition
+	 */
 	public double getAxisZPosition() {
 		return axisZPosition;
 	}
 
+	/**
+	 * @param axisZPosition axisZPosition
+	 */
 	public void setAxisZPosition(double axisZPosition) {
 		this.axisZPosition = axisZPosition;
 	}
 
+	/**
+	 * @return axisMarkSize
+	 */
 	public double getAxisMarkSize() {
 		return axisMarkSize;
 	}
 
+	/**
+	 * @param axisMarkSize axisMarkSize
+	 */
 	public void setAxisMarkSize(double axisMarkSize) {
 		this.axisMarkSize = axisMarkSize;
 	}
 
+	/**
+	 * @return elementLoadVisualizable
+	 */
 	public ElementLoadVisualizable getElementLoadVisualizable() {
 		return elementLoadVisualizable;
 	}
 
+	/**
+	 * @param elementLoadVisualizable elementLoadVisualizable
+	 */
 	public void setElementLoadVisualizable(ElementLoadVisualizable elementLoadVisualizable) {
 		this.elementLoadVisualizable = elementLoadVisualizable;
 	}
 
+	/**
+	 * @return axisVisualizable
+	 */
 	public AxisVisualizable getAxisVisualizable() {
 		return axisVisualizable;
 	}
 
+	/**
+	 * @param axisVisualizable axisVisualizable
+	 */
 	public void setAxisVisualizable(AxisVisualizable axisVisualizable) {
 		this.axisVisualizable = axisVisualizable;
 	}
 
+	/**
+	 * @return edgeStateVisualizable
+	 */
 	public EdgeStateVisualizable getEdgeStateVisualizable() {
 		return edgeStateVisualizable;
 	}
 
+	/**
+	 * @param edgeStateVisualizable edgeStateVisualizable
+	 */
 	public void setEdgeStateVisualizable(EdgeStateVisualizable edgeStateVisualizable) {
 		this.edgeStateVisualizable = edgeStateVisualizable;
 	}
 
-	/**The method return the getFaceStateVisualizable.
+	/** 
+	 * The method returns the getFaceStateVisualizable.
 	 * @return the faceStateVisualizable
 	 */
 	public FaceStateVisualizable getFaceStateVisualizable() {
@@ -570,5 +731,292 @@ public class ViewState implements Serializable {
 	public void setBoundaryVisualizable(BoundaryVisualizable boundaryVisualizable) {
 		this.boundaryVisualizable = boundaryVisualizable;
 	}
-	
-} // End Of This Class
+
+	/**
+	 * @return the vx
+	 */
+	public double getVx() {
+		return vx;
+	}
+
+	/**
+	 * @param vx the vx to set
+	 */
+	public void setVx(double vx) {
+		this.vx = vx;
+	}
+
+	/**
+	 * @return the vy
+	 */
+	public double getVy() {
+		return vy;
+	}
+
+	/**
+	 * @param vy the vy to set
+	 */
+	public void setVy(double vy) {
+		this.vy = vy;
+	}
+
+	/**
+	 * @return the vwidth
+	 */
+	public double getVwidth() {
+		return vwidth;
+	}
+
+	/**
+	 * @param vwidth the vwidth to set
+	 */
+	public void setVwidth(double vwidth) {
+		this.vwidth = vwidth;
+	}
+
+	/**
+	 * @return the vheight
+	 */
+	public double getVheight() {
+		return vheight;
+	}
+
+	/**
+	 * @param vheight the vheight to set
+	 */
+	public void setVheight(double vheight) {
+		this.vheight = vheight;
+	}
+
+	/**
+	 * @return the zx
+	 */
+	public double getZx() {
+		return zx;
+	}
+
+	/**
+	 * @param zx the zx to set
+	 */
+	public void setZx(double zx) {
+		this.zx = zx;
+	}
+
+	/**
+	 * @return the zy
+	 */
+	public double getZy() {
+		return zy;
+	}
+
+	/**
+	 * @param zy the zy to set
+	 */
+	public void setZy(double zy) {
+		this.zy = zy;
+	}
+
+	/**
+	 * @return the zwidth
+	 */
+	public double getZwidth() {
+		return zwidth;
+	}
+
+	/**
+	 * @param zwidth the zwidth to set
+	 */
+	public void setZwidth(double zwidth) {
+		this.zwidth = zwidth;
+	}
+
+	/**
+	 * @return the zheight
+	 */
+	public double getZheight() {
+		return zheight;
+	}
+
+	/**
+	 * @param zheight the zheight to set
+	 */
+	public void setZheight(double zheight) {
+		this.zheight = zheight;
+	}
+
+	/**
+	 * @return the gx
+	 */
+	public double getGx() {
+		return gx;
+	}
+
+	/**
+	 * @param gx the gx to set
+	 */
+	public void setGx(double gx) {
+		this.gx = gx;
+	}
+
+	/**
+	 * @return the gy
+	 */
+	public double getGy() {
+		return gy;
+	}
+
+	/**
+	 * @param gy the gy to set
+	 */
+	public void setGy(double gy) {
+		this.gy = gy;
+	}
+
+	/**
+	 * @return the gwidth
+	 */
+	public double getGwidth() {
+		return gwidth;
+	}
+
+	/**
+	 * @param gwidth the gwidth to set
+	 */
+	public void setGwidth(double gwidth) {
+		this.gwidth = gwidth;
+	}
+
+	/**
+	 * @return the gheight
+	 */
+	public double getGheight() {
+		return gheight;
+	}
+
+	/**
+	 * @param gheight the gheight to set
+	 */
+	public void setGheight(double gheight) {
+		this.gheight = gheight;
+	}
+
+	/**
+	 * @return the gxInc
+	 */
+	public double getGxInc() {
+		return gxInc;
+	}
+
+	/**
+	 * @param gxInc the gxInc to set
+	 */
+	public void setGxInc(double gxInc) {
+		this.gxInc = gxInc;
+	}
+
+	/**
+	 * @return the gyInc
+	 */
+	public double getGyInc() {
+		return gyInc;
+	}
+
+	/**
+	 * @param gyInc the gyInc to set
+	 */
+	public void setGyInc(double gyInc) {
+		this.gyInc = gyInc;
+	}
+
+	/**
+	 * @return the gridLineWidth
+	 */
+	public double getGridLineWidth() {
+		return gridLineWidth;
+	}
+
+	/**
+	 * @param gridLineWidth the gridLineWidth to set
+	 */
+	public void setGridLineWidth(double gridLineWidth) {
+		this.gridLineWidth = gridLineWidth;
+	}
+
+	/**
+	 * @return the boundaryLineWidth
+	 */
+	public double getBoundaryLineWidth() {
+		return boundaryLineWidth;
+	}
+
+	/**
+	 * @param boundaryLineWidth the boundaryLineWidth to set
+	 */
+	public void setBoundaryLineWidth(double boundaryLineWidth) {
+		this.boundaryLineWidth = boundaryLineWidth;
+	}
+
+	/**
+	 * @return the bgcolor
+	 */
+	public Color getBgcolor() {
+		return bgcolor;
+	}
+
+	/**
+	 * @param bgcolor the bgcolor to set
+	 */
+	public void setBgcolor(Color bgcolor) {
+		this.bgcolor = bgcolor;
+	}
+
+	/**
+	 * @return the boundaryColor
+	 */
+	public Color getBoundaryColor() {
+		return boundaryColor;
+	}
+
+	/**
+	 * @param boundaryColor the boundaryColor to set
+	 */
+	public void setBoundaryColor(Color boundaryColor) {
+		this.boundaryColor = boundaryColor;
+	}
+
+	/**
+	 * @return the projection
+	 */
+	public Projection getProjection() {
+		return projection;
+	}
+
+	/**
+	 * @param projection the projection to set
+	 */
+	public void setProjection(Projection projection) {
+		this.projection = projection;
+	}
+
+	/**
+	 * @return the snap
+	 */
+	public boolean isSnap() {
+		return snap;
+	}
+
+	/**
+	 * @return the grid
+	 */
+	public boolean isGrid() {
+		return grid;
+	}
+
+	/**
+	 * @return the boundary
+	 */
+	public boolean isBoundary() {
+		return boundary;
+	}
+
+}

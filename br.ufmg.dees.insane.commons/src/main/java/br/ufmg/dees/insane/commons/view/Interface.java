@@ -7,7 +7,7 @@
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -55,57 +55,60 @@ import br.ufmg.dees.insane.commons.command.TileViewCommand;
  * A class representing the main window on the screen and the manager of the program.<br>
  * All users' processes come through this class.<br>
  * It's used to manage the whole program in order to have an efficient kind of consistence.
- *
- * @author Fonseca, Flavio & Pitangueira, Roque & Ferreira, Reginaldo & Penna, Samuel. 
+ * @author Flavio Fonseca, Roque Pitangueira, Reginaldo Ferreira, Samuel Penna
  * @version 22/05/2007
  * @since November 2003
  */
 public abstract class Interface extends JFrame implements ActionListener, InternalFrameListener {
 
-	protected static final long serialVersionUID = 1L;
+	private static final long serialVersionUID = 1L;
 
-	protected InsaneProperties properties = new InsaneProperties();
+	private InsaneProperties properties = new InsaneProperties();
 
-	protected JDesktopPane desktop = new JDesktopPane();
-	protected JMenuBar menuBar = new JMenuBar();
-	protected JPanel toolPanelN = new JPanel();
-	protected JPanel toolPanelE = new JPanel();
-	protected JPanel toolPanelW = new JPanel();
+	private JDesktopPane desktop = new JDesktopPane();
+	private JMenuBar jMenuBar = new JMenuBar();
+	private JPanel toolPanelN = new JPanel();
+	private JPanel toolPanelE = new JPanel();
+	private JPanel toolPanelW = new JPanel();
 
 	private ArrayList<IView> views = new ArrayList<IView>();
-	protected int internalFramesCount = 0;
+	private int internalFramesCount = 0;
 	private InternalInterface activeFrame;
 	private ArrayList<InterfaceComponent> interfaceComponents = new ArrayList<InterfaceComponent>();
 
-	//  For internationalization
-	protected Locale currentLocale;
+	// For internationalization
+	private Locale currentLocale;
 
 	/**
 	 * The constructor method.
 	 */
-	public Interface(){
+	public Interface() {
 		currentLocale = getLocale();
 		desktop.setDragMode(JDesktopPane.OUTLINE_DRAG_MODE);
 	}
 
 	/**
 	 * The constructor method.
+	 * @param locale locale
 	 */
-	public Interface(Locale locale){
+	public Interface(Locale locale) {
 		currentLocale = locale;
 		desktop.setDragMode(JDesktopPane.OUTLINE_DRAG_MODE);
 	}
 
+	/**
+	 * Sets fonts.
+	 */
 	protected void setFonts() {
 		try {
 			UIManager.setLookAndFeel(UIManager.getCrossPlatformLookAndFeelClassName());
 			Font fontCurrent = UIManager.getFont("Courier");
 			String name = fontCurrent.getName();
 
-			//Creates similar font with the specified style and size
-			FontUIResource fontResourceNew  = new FontUIResource(name, Font.PLAIN, 12);
+			// Creates similar font with the specified style and size
+			FontUIResource fontResourceNew = new FontUIResource(name, Font.PLAIN, 12);
 
-			//Sets all items fonts
+			// Sets all items fonts
 			UIManager.put("Button.font", fontResourceNew);
 			UIManager.put("CheckBox.font", fontResourceNew);
 			UIManager.put("CheckBoxMenuItem.font", fontResourceNew);
@@ -137,70 +140,70 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
 			UIManager.put("ToolTip.font", fontResourceNew);
 			UIManager.put("Tree.font", fontResourceNew);
 			UIManager.put("Viewport.font", fontResourceNew);
+		} catch (Exception e) {
 		}
-		catch (Exception e){}
 	}
 
-	/** Returns the properties.
-	 *@return The properties.
+	/**
+	 * Returns the properties.
+	 * @return The properties.
 	 */
-	public InsaneProperties getProperties(){
+	public InsaneProperties getProperties() {
 		return properties;
 	}
 
-	/** Returns the ToolPanel North.
-	 *@return toolPanelN.
+	/**
+	 * Returns the ToolPanel North.
+	 * @return toolPanelN.
 	 */
-	public JPanel getToolPaneN()
-	{
+	public JPanel getToolPaneN() {
 		return this.toolPanelN;
 	}
 
-
-	/** Returns the ToolPanel West.
-	 *@return toolPanelW.
+	/**
+	 * Returns the ToolPanel West.
+	 * @return toolPanelW.
 	 */
-	public JPanel getToolPaneW()
-	{
+	public JPanel getToolPaneW() {
 		return this.toolPanelW;
 	}
 
-
-	/** Returns the ToolPanel East.
-	 *@return toolPanelE.
+	/**
+	 * Returns the ToolPanel East.
+	 * @return toolPanelE.
 	 */
-	public JPanel getToolPaneE()
-	{
+	public JPanel getToolPaneE() {
 		return this.toolPanelE;
-	}    
+	}
 
-
-	/** 
-	 * Sets the initial Interface. 
+	/**
+	 * Sets the initial Interface.
 	 */
 	public abstract void setInitialInterface();
 
-	/** 
+	/**
 	 * Adds a Command to the undoList.
+	 * @param cmd command
 	 */
 	public abstract void addToUndo(Command cmd);
 
-	/** 
+	/**
 	 * Adds a Command to the redoList.
+	 * @param cmd command
 	 */
 	public abstract void addToRedo(Command cmd);
 
-	/** 
+	/**
 	 * Disables the redo command.
 	 */
 	public abstract void nothingToRedo();
 
-	/** 
+	/**
 	 * Disables the undo command.
 	 */
 	public abstract void nothingToUndo();
 
-	/** 
+	/**
 	 * Updates all labels to current locale ones.
 	 */
 	public abstract void setAllLabels();
@@ -211,29 +214,22 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
 	 */
 	public abstract void addOutputText(String str);
 
-	/** 
-	 * Method which executes the desired action to each command.
-	 */
+	/** {@inheritDoc} */
+	@Override
 	public void actionPerformed(ActionEvent evt) {
-		CommandHolder obj = (CommandHolder)evt.getSource();
+		CommandHolder obj = (CommandHolder) evt.getSource();
 		obj.getCommand().execute();
 	}
 
-	/**
-	 * Sets this interface's Locale
-	 * @param loc The Locale to be set
-	 */
+	/** {@inheritDoc} */
 	@Override
-	public void setLocale(Locale loc){
+	public void setLocale(Locale loc) {
 		currentLocale = loc;
 	}
 
-	/**
-	 * Gets this interface's Locale
-	 * @return The current Locale
-	 */
+	/** {@inheritDoc} */
 	@Override
-	public Locale getLocale(){
+	public Locale getLocale() {
 		return currentLocale;
 	}
 
@@ -241,8 +237,8 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
 	 * Returns the JDesktopPane of this Interface.
 	 * @return The JDesktopPane of this Interface.
 	 */
-	public JDesktopPane getDesktop(){
-		return desktop;	
+	public JDesktopPane getDesktop() {
+		return desktop;
 	}
 
 	/**
@@ -263,37 +259,38 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
 
 	/**
 	 * Adds an IView to the views array.
-	 * @param views The views to set.
+	 * @param view The views to set.
 	 */
 	public void addView(IView view) {
 		this.views.add(view);
 	}
 
 	/**
-	 * Returns the views array.
-	 * @return Returns the views.
+	 * Returns the interface components.
+	 * @return Returns interface components.
 	 */
 	public ArrayList<InterfaceComponent> getInterfaceComponents() {
 		return interfaceComponents;
 	}
 
 	/**
-	 * Sets the views array.
-	 * @param views The views to set.
+	 * Sets the interface components.
+	 * @param interfaceComponents interface components.
 	 */
 	public void setInterfaceComponents(ArrayList<InterfaceComponent> interfaceComponents) {
 		this.interfaceComponents = interfaceComponents;
 	}
 
 	/**
-	 * Adds an IView to the views array.
-	 * @param views The views to set.
+	 * Adds an interface component to the interface components array.
+	 * @param interfaceComponent interface component.
 	 */
 	public void addInterfaceComponent(InterfaceComponent interfaceComponent) {
 		this.interfaceComponents.add(interfaceComponent);
 	}
 
-	/** Adds an JInternalFrame to the desktop.
+	/**
+	 * Adds an JInternalFrame to the desktop.
 	 * @param intFrame the JInternalFrame to be added.
 	 */
 	public void addInternalFrame(JInternalFrame intFrame) {
@@ -304,59 +301,56 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
 		intFrame.setMaximizable(true);
 		intFrame.setClosable(true);
 		intFrame.pack();
-		intFrame.setSize(this.getWidth() - (this.toolPanelW.getWidth() + this.toolPanelE.getWidth() + 5),
-				         this.getHeight() - (this.menuBar.getHeight() + (this.toolPanelN.getHeight()) + 95));
-		//intFrame.setLocation(0,0);
+		intFrame.setSize(this.getWidth() - (this.toolPanelW.getWidth() + this.toolPanelE.getWidth() + 5), this.getHeight() - (this.jMenuBar.getHeight() + (this.toolPanelN.getHeight()) + 95));
+		// intFrame.setLocation(0,0);
 		intFrame.addInternalFrameListener(this);
-		
+
 		desktop.add(intFrame);
-		if(intFrame instanceof InternalInterface)
-		{
-			((InternalInterface)intFrame).setOwner(this);
-			this.addInterfaceComponent((InternalInterface)intFrame);
-			((InternalInterface)intFrame).setAllLabels(currentLocale);
+		if (intFrame instanceof InternalInterface) {
+			((InternalInterface) intFrame).setOwner(this);
+			this.addInterfaceComponent((InternalInterface) intFrame);
+			((InternalInterface) intFrame).setAllLabels(currentLocale);
 		}
 		desktop.setVisible(true);
 		desktop.repaint();
 		desktop.updateUI();
 
-		try{
+		try {
 			intFrame.setSelected(true);
-		}catch (PropertyVetoException e){
+		} catch (PropertyVetoException e) {
 			e.printStackTrace();
 		}
-		
+
 		intFrame.toFront();
-		
-		if(desktop.getAllFrames().length<=6)
-		{
+
+		if (desktop.getAllFrames().length <= 6) {
 			TileViewCommand cmd = new TileViewCommand(this.getDesktop().getSelectedFrame());
 			cmd.execute();
-		}else{
+		} else {
 			CascadeViewCommand cmd = new CascadeViewCommand(this.getDesktop().getSelectedFrame());
 			cmd.execute();
 		}
-		
-	}	
+
+	}
 
 	/**
 	 * Returns the tool panel related to the specified position.
-	 * @param position The position desired. Options: Inteface.NORTH, Inteface.EAST and Inteface.WEST 
+	 * @param position The position desired. Options: Inteface.NORTH, Inteface.EAST and Inteface.WEST
 	 * @return The tool panel related to the specified position.
 	 */
-	protected JPanel getToolPane(int position){
+	protected JPanel getToolPane(int position) {
 		if (position == InsaneConstants.TOOLBAR_NORTH) {
 			return this.toolPanelN;
-		}else if (position == InsaneConstants.TOOLBAR_EAST) {
+		} else if (position == InsaneConstants.TOOLBAR_EAST) {
 			return this.toolPanelE;
-		}else if (position == InsaneConstants.TOOLBAR_WEST) {
+		} else if (position == InsaneConstants.TOOLBAR_WEST) {
 			return this.toolPanelW;
 		}
 		return null;
 	}
 
 	/**
-	 * Return the active InternalFrame
+	 * Returns the active InternalFrame.
 	 * @return The active InternalFrame
 	 */
 	public InternalInterface getActiveInternalFrame() {
@@ -364,7 +358,7 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
 	}
 
 	/**
-	 * Sets the active InternalFrame
+	 * Sets the active InternalFrame.
 	 * @param activeFrame The new activeInternalFrame
 	 */
 	public void setActiveInternalFrame(InternalInterface activeFrame) {
@@ -374,35 +368,35 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
 	/**
 	 * Adds the menus in the specified ArrayList to the menu bar.<br>
 	 * They will be placed with the menus defined by the interface.
-	 * @param menus the menus to be added 
+	 * @param menus the menus to be added
 	 */
 	public abstract void addMenu(ArrayList<JMenu> menus);
 
 	/**
 	 * Adds the specified menu to the menu bar.<br>
 	 * It will be placed after the already existing menus.
-	 * @param menu the menu to be added 
+	 * @param menu the menu to be added
 	 */
 	public abstract void addMenu(JMenu menu);
 
 	/**
 	 * Adds the toolbars in the specified ArrayList to the north toolbar bar.<br>
 	 * They will be placed with the toolbars defined by the interface.
-	 * @param toolbars the toolbars to be added 
+	 * @param toolbars the toolbars to be added
 	 */
 	public abstract void addToolbar(ArrayList<JToolBar> toolbars);
 
 	/**
 	 * Adds the specified toolbar to the north toolbar bar.<br>
 	 * It will be placed after already existing toolbars.
-	 * @param toolbar the toolbar to be added 
+	 * @param toolbar the toolbar to be added
 	 */
 	public abstract void addToolbar(JToolBar toolbar);
 
 	/**
 	 * Adds the toolbars in the specified ArrayList to the specified toolbar bar panel.<br>
 	 * They will be placed with the toolbars defined by the interface.
-	 * @param toolbars the toolbars to be added 
+	 * @param toolbars the toolbars to be added
 	 * @param position a flag indicating to which toolbar panel they must be added
 	 */
 	public abstract void addToolbar(ArrayList<JToolBar> toolbars, int position);
@@ -410,53 +404,157 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
 	/**
 	 * Adds the specified toolbar to the specified toolbar bar panel.<br>
 	 * It will be placed after the already existing toolbars.
-	 * @param toolbar the toolbar to be added 
+	 * @param toolbars the toolbar to be added
 	 * @param position a flag indicating to which toolbar panel they must be added
 	 */
 	public abstract void addToolbar(JToolBar toolbars, int position);
 
-	/* (non-Javadoc)
-	 * @see javax.swing.event.InternalFrameListener#internalFrameActivated(javax.swing.event.InternalFrameEvent)
-	 */
+	/** {@inheritDoc} */
+	@Override
 	public void internalFrameActivated(InternalFrameEvent e) {
-		InternalInterface f = (InternalInterface)e.getInternalFrame();
+		InternalInterface f = (InternalInterface) e.getInternalFrame();
 		f.getOwner().setActiveInternalFrame(f);
 		f.updateOwner();
 	}
 
-	/* (non-Javadoc)
-	 * @see javax.swing.event.InternalFrameListener#internalFrameClosed(javax.swing.event.InternalFrameEvent)
-	 */
+	/** {@inheritDoc} */
+	@Override
 	public void internalFrameClosed(InternalFrameEvent e) {
 	}
 
-	/* (non-Javadoc)
-	 * @see javax.swing.event.InternalFrameListener#internalFrameClosing(javax.swing.event.InternalFrameEvent)
-	 */
+	/** {@inheritDoc} */
+	@Override
 	public void internalFrameClosing(InternalFrameEvent e) {
 	}
 
-	/* (non-Javadoc)
-	 * @see javax.swing.event.InternalFrameListener#internalFrameDeactivated(javax.swing.event.InternalFrameEvent)
-	 */
+	/** {@inheritDoc} */
+	@Override
 	public void internalFrameDeactivated(InternalFrameEvent e) {
 	}
 
-	/* (non-Javadoc)
-	 * @see javax.swing.event.InternalFrameListener#internalFrameDeiconified(javax.swing.event.InternalFrameEvent)
-	 */
+	/** {@inheritDoc} */
+	@Override
 	public void internalFrameDeiconified(InternalFrameEvent e) {
 	}
 
-	/* (non-Javadoc)
-	 * @see javax.swing.event.InternalFrameListener#internalFrameIconified(javax.swing.event.InternalFrameEvent)
-	 */
+	/** {@inheritDoc} */
+	@Override
 	public void internalFrameIconified(InternalFrameEvent e) {
 	}
 
-	/* (non-Javadoc)
-	 * @see javax.swing.event.InternalFrameListener#internalFrameOpened(javax.swing.event.InternalFrameEvent)
-	 */
-	public void internalFrameOpened(InternalFrameEvent e) {
+	/** {@inheritDoc} */
+	@Override	public void internalFrameOpened(InternalFrameEvent e) {
 	}
+
+	/** {@inheritDoc} */
+	@Override
+	public JMenuBar getJMenuBar() {
+		return jMenuBar;
+	}
+
+	/**
+	 * @param menuBar the menuBar to set
+	 */
+	public void setMenuBar(JMenuBar menuBar) {
+		this.jMenuBar = menuBar;
+	}
+
+	/**
+	 * @return the toolPanelN
+	 */
+	public JPanel getToolPanelN() {
+		return toolPanelN;
+	}
+
+	/**
+	 * @param toolPanelN the toolPanelN to set
+	 */
+	public void setToolPanelN(JPanel toolPanelN) {
+		this.toolPanelN = toolPanelN;
+	}
+
+	/**
+	 * @return the toolPanelE
+	 */
+	public JPanel getToolPanelE() {
+		return toolPanelE;
+	}
+
+	/**
+	 * @param toolPanelE the toolPanelE to set
+	 */
+	public void setToolPanelE(JPanel toolPanelE) {
+		this.toolPanelE = toolPanelE;
+	}
+
+	/**
+	 * @return the toolPanelW
+	 */
+	public JPanel getToolPanelW() {
+		return toolPanelW;
+	}
+
+	/**
+	 * @param toolPanelW the toolPanelW to set
+	 */
+	public void setToolPanelW(JPanel toolPanelW) {
+		this.toolPanelW = toolPanelW;
+	}
+
+	/**
+	 * @return the internalFramesCount
+	 */
+	public int getInternalFramesCount() {
+		return internalFramesCount;
+	}
+
+	/**
+	 * @param internalFramesCount the internalFramesCount to set
+	 */
+	public void setInternalFramesCount(int internalFramesCount) {
+		this.internalFramesCount = internalFramesCount;
+	}
+
+	/**
+	 * @return the activeFrame
+	 */
+	public InternalInterface getActiveFrame() {
+		return activeFrame;
+	}
+
+	/**
+	 * @param activeFrame the activeFrame to set
+	 */
+	public void setActiveFrame(InternalInterface activeFrame) {
+		this.activeFrame = activeFrame;
+	}
+
+	/**
+	 * @return the currentLocale
+	 */
+	public Locale getCurrentLocale() {
+		return currentLocale;
+	}
+
+	/**
+	 * @param currentLocale the currentLocale to set
+	 */
+	public void setCurrentLocale(Locale currentLocale) {
+		this.currentLocale = currentLocale;
+	}
+
+	/**
+	 * @param properties the properties to set
+	 */
+	public void setProperties(InsaneProperties properties) {
+		this.properties = properties;
+	}
+
+	/**
+	 * @param desktop the desktop to set
+	 */
+	public void setDesktop(JDesktopPane desktop) {
+		this.desktop = desktop;
+	}
+	
 }

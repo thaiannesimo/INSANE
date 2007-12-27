@@ -37,34 +37,35 @@ public class IIIModal extends IModal implements java.io.Serializable {
 
 	private static final long serialVersionUID = 1L;
 
+	/** {@inheritDoc} */
 	@Override
-	public void modalSolver(){
-		lambda = new IVector(numOfModes);
+	public void modalSolver() {
+		this.setLambda(new IVector(this.getNumOfModes()));
 		randomPhiGenerator();
-		IMatrix LU = new IMatrix(a.getNumRow(), a.getNumCol());
-		IVector p = new IVector(a.getNumRow());
-		a.lud(LU, p);
+		IMatrix lu = new IMatrix(this.getA().getNumRow(), this.getA().getNumCol());
+		IVector p = new IVector(this.getA().getNumRow());
+		this.getA().lud(lu, p);
 
-		double dv1 = 0, dv2 = 1;	//deviations
+		double dv1 = 0, dv2 = 1; // deviations
 
-		IVector psl = new IVector(a.getNumRow()); 		//Pseudo Static Load
-		IVector phii = new IVector(phi.getNumRow());	//phi(i) vector
-		IVector phisa = new IVector(a.getNumRow());		//phi(i) vector one step ahead
+		IVector psl = new IVector(this.getA().getNumRow()); // Pseudo Static Load
+		IVector phii = new IVector(this.getPhi().getNumRow()); // phi(i) vector
+		IVector phisa = new IVector(this.getA().getNumRow()); // phi(i) vector one step ahead
 
-		for (int i=0; i<phi.getNumCol(); i++) {
-			phii.set(phi.getColumn(i));
-			while (Math.abs((dv2-dv1)/dv2)>precision) {
-				psl.mul(dynamicMatrix, phii);
-				phisa.ludBackSolve(LU, psl, p);
+		for (int i = 0; i < this.getPhi().getNumCol(); i++) {
+			phii.set(this.getPhi().getColumn(i));
+			while (Math.abs((dv2 - dv1) / dv2) > this.getPrecision()) {
+				psl.mul(this.getDynamicMatrix(), phii);
+				phisa.ludBackSolve(lu, psl, p);
 				dv1 = dv2;
 				dv2 = rayleighRatio(phisa, phii);
-				phii.scale(1/rayleighNorm,phisa);
+				phii.scale(1 / this.getRayleighNorm(), phisa);
 			}
 
-			lambda.setElement(i, dv2+spectralShift);
-			phi.setColumn(i, phii);
-			if(i!=numOfModes-1)	{
-				this.dynamicMatrix.set(matrixDeflator(phii, dynamicMatrix));
+			this.getLambda().setElement(i, dv2 + this.getSpectralShift());
+			this.getPhi().setColumn(i, phii);
+			if (i != this.getNumOfModes() - 1) {
+				this.getDynamicMatrix().set(matrixDeflator(phii, this.getDynamicMatrix()));
 				dv1 = 0;
 				dv2 = 1;
 			}

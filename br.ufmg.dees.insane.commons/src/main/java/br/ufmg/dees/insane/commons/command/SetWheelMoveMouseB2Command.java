@@ -25,7 +25,6 @@
  */
 package br.ufmg.dees.insane.commons.command;
 
-import java.awt.Cursor;
 import java.awt.Image;
 import java.awt.Toolkit;
 
@@ -38,7 +37,7 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
  */
 public class SetWheelMoveMouseB2Command implements Command {
     
-    private InternalInterface intFrame;
+    private final InternalInterface intFrame;
     //private Cursor currentCursor;
 	
     /** Creates new SetWheelMoveMouseB2Command.

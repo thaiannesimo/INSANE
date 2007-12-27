@@ -32,7 +32,6 @@ import java.awt.Dimension;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.KeyEvent;
-import java.text.DecimalFormat;
 import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.Locale;
@@ -82,7 +81,6 @@ import br.ufmg.dees.insane.commons.view.CmdButton;
 import br.ufmg.dees.insane.commons.view.CmdMenu;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
-import br.ufmg.dees.insane.commons.view.ViewState;
 import br.ufmg.dees.insane.model.femModel.element.FrameElement;
 import br.ufmg.dees.insane.solution.SteadyState;
 import br.ufmg.dees.insane.ui.rich.learn.controller.LearnController;
@@ -133,95 +131,94 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	private static final long serialVersionUID = 1L;
 
 	private LearnView view = new LearnView(this);
-	private InsaneProperties properties = new InsaneProperties();
-	private JPanel drawArea = new JPanel();
+	private final InsaneProperties properties = new InsaneProperties();
+	private final JPanel drawArea = new JPanel();
 	private Assembler assembler;
 	private boolean isSolved = false;
 	private boolean isSaved = false;
 
-	private ArrayList<JToolBar> tbsNorth = new ArrayList<JToolBar>();
-	private ArrayList<JToolBar> tbsWest = new ArrayList<JToolBar>();
-	private ArrayList<JToolBar> tbsEast = new ArrayList<JToolBar>();
+	private final ArrayList<JToolBar> tbsNorth = new ArrayList<JToolBar>();
+	private final ArrayList<JToolBar> tbsWest = new ArrayList<JToolBar>();
+	private final ArrayList<JToolBar> tbsEast = new ArrayList<JToolBar>();
 
-//	****************************************************************************
-//									Commands
-//	****************************************************************************	
+	//	****************************************************************************
+	//									Commands
+	//	****************************************************************************	
 
-	private Command automaticEquationsCmd = new AutomaticEquationsCommand(this);
-	private Command showSelectedEquationsCmd = new ShowSelectedEquationsCommand(this);
-	private Command nodeByNodeEquationsCmd = new NodeByNodeEquationsCommand(this);
+	private final Command automaticEquationsCmd = new AutomaticEquationsCommand(this);
+	private final Command showSelectedEquationsCmd = new ShowSelectedEquationsCommand(this);
+	private final Command nodeByNodeEquationsCmd = new NodeByNodeEquationsCommand(this);
 
-	private Command frameElementLocalStiffnessCmd = new FrameElementLocalStiffnessCommand(this);
-	private Command frameElementTransformationMatrixCmd = new FrameElementTransformationMatrixCommand(this);
+	private final Command frameElementLocalStiffnessCmd = new FrameElementLocalStiffnessCommand(this);
+	private final Command frameElementTransformationMatrixCmd = new FrameElementTransformationMatrixCommand(this);
 
-	private Command matricialShapeCmd = new MatricialShapeCommand(this);
-	private Command uCmd = new UCommand(this);
+	private final Command matricialShapeCmd = new MatricialShapeCommand(this);
+	private final Command uCmd = new UCommand(this);
 
-	private Command bMatrixCmd = new BMatrixCommand(this);
-	private Command strainCmd = new StrainCommand(this);
+	private final Command bMatrixCmd = new BMatrixCommand(this);
+	private final Command strainCmd = new StrainCommand(this);
 
-	private Command dMatrixCmd = new DMatrixCommand(this);
-	private Command stressCmd = new StressCommand(this);
+	private final Command dMatrixCmd = new DMatrixCommand(this);
+	private final Command stressCmd = new StressCommand(this);
 
-	private Command elementEquilibriumCmd = new ElementEquilibriumCommand(this);
-	private Command elementCompleteStiffnessCmd = new ElementCompleteStiffnessCommand(this);
-	private Command elementReducedStiffnessCmd = new ElementReducedStiffnessCommand(this);
-	private Command elementCompleteForcesCmd = new ElementCompleteForcesCommand(this);
-	private Command elementReducedForcesCmd = new ElementReducedForcesCommand(this);
+	private final Command elementEquilibriumCmd = new ElementEquilibriumCommand(this);
+	private final Command elementCompleteStiffnessCmd = new ElementCompleteStiffnessCommand(this);
+	private final Command elementReducedStiffnessCmd = new ElementReducedStiffnessCommand(this);
+	private final Command elementCompleteForcesCmd = new ElementCompleteForcesCommand(this);
+	private final Command elementReducedForcesCmd = new ElementReducedForcesCommand(this);
 
-	private Command modelEquilibriumCmd = new ModelEquilibriumCommand(this);
-	private Command modelCompleteStiffnessCmd = new ModelCompleteStiffnessCommand(this);
-	private Command modelReducedStiffnessCmd = new ModelReducedStiffnessCommand(this);
-	private Command modelCompleteForcesCmd = new ModelCompleteForcesCommand(this);
-	private Command modelReducedForcesCmd = new ModelReducedForcesCommand(this);
-	private Command modelCompleteNodalForcesCmd = new ModelCompleteNodalForcesCommand(this);
-	private Command modelReducedNodalForcesCmd = new ModelReducedNodalForcesCommand(this);
+	private final Command modelEquilibriumCmd = new ModelEquilibriumCommand(this);
+	private final Command modelCompleteStiffnessCmd = new ModelCompleteStiffnessCommand(this);
+	private final Command modelReducedStiffnessCmd = new ModelReducedStiffnessCommand(this);
+	private final Command modelCompleteForcesCmd = new ModelCompleteForcesCommand(this);
+	private final Command modelReducedForcesCmd = new ModelReducedForcesCommand(this);
+	private final Command modelCompleteNodalForcesCmd = new ModelCompleteNodalForcesCommand(this);
+	private final Command modelReducedNodalForcesCmd = new ModelReducedNodalForcesCommand(this);
 
-	private Command equationsCmd = new EquationsCommand(this);
-	private Command elementCmd = new ElementCommand(this);
-	private Command modelCmd = new ModelCommand(this);
-	private Command solutionCmd = new SolutionCommand(this);
+	private final Command equationsCmd = new EquationsCommand(this);
+	private final Command elementCmd = new ElementCommand(this);
+	private final Command modelCmd = new ModelCommand(this);
+	private final Command solutionCmd = new SolutionCommand(this);
 
-	private Command setAddPointsCmd = new SetAddPointsCommand(this);
-	private Command removePointsCmd = new RemovePointsCommand(this);
-	
-	private Command setSelectetPointsCmd = new SetSelectPointsCommand(this);
-	private Command setSelectetElementsCmd = new SetSelectElementsCommand(this);
-	private Command removePointsSelectionCmd = new RemovePointsSelectionCommand(this);
-	private Command removeElementsSelectionCmd = new RemoveElementsSelectionCommand(this);
+	private final Command setAddPointsCmd = new SetAddPointsCommand(this);
+	private final Command removePointsCmd = new RemovePointsCommand(this);
 
-	private Command redrawCmd = new RedrawCommand(this);
-	private Command zoomCmd = new ZoomCommand(this);
-	private Command zoomInCmd = new ZoomInCommand(this);
-	private Command zoomOutCmd = new ZoomOutCommand(this);
-	private Command zoomAllCmd = new ZoomAllCommand(this);
-	private Command fitCmd = new FitCommand(this);
-	private Command lastZoomCmd = new LastZoomCommand(this);
+	private final Command setSelectetPointsCmd = new SetSelectPointsCommand(this);
+	private final Command setSelectetElementsCmd = new SetSelectElementsCommand(this);
+	private final Command removePointsSelectionCmd = new RemovePointsSelectionCommand(this);
+	private final Command removeElementsSelectionCmd = new RemoveElementsSelectionCommand(this);
 
-	private Command cmdSetPlanXY = new SetPlanXYCommand(this);
-	private Command cmdSetPlanYZ = new SetPlanYZCommand(this);
-	private Command cmdSetPlanXZ = new SetPlanXZCommand(this);
-	private Command cmdPerspectiveSE = new SetPerspectiveSECommand(this);
-	private Command cmdPerspectiveSW = new SetPerspectiveSWCommand(this);
-	private Command cmdRotationX = new SetRotationXCommand(this);
-	private Command cmdRotationY = new SetRotationYCommand(this);
-	private Command cmdRotationZ = new SetRotationZCommand(this);
+	private final Command redrawCmd = new RedrawCommand(this);
+	private final Command zoomCmd = new ZoomCommand(this);
+	private final Command zoomInCmd = new ZoomInCommand(this);
+	private final Command zoomOutCmd = new ZoomOutCommand(this);
+	private final Command zoomAllCmd = new ZoomAllCommand(this);
+	private final Command fitCmd = new FitCommand(this);
+	private final Command lastZoomCmd = new LastZoomCommand(this);
 
-	private Command setScaleMouseCmd = new SetScaleMouseCommand(this);
-	private Command setRotationMouseCmd = new SetRotationMouseCommand(this);
-	private Command setSpinMouseCmd = new SetSpinMouseCommand(this);
-	private Command setMoveMouseCmd = new SetMoveMouseCommand(this);
+	private final Command cmdSetPlanXY = new SetPlanXYCommand(this);
+	private final Command cmdSetPlanYZ = new SetPlanYZCommand(this);
+	private final Command cmdSetPlanXZ = new SetPlanXZCommand(this);
+	private final Command cmdPerspectiveSE = new SetPerspectiveSECommand(this);
+	private final Command cmdPerspectiveSW = new SetPerspectiveSWCommand(this);
+	private final Command cmdRotationX = new SetRotationXCommand(this);
+	private final Command cmdRotationY = new SetRotationYCommand(this);
+	private final Command cmdRotationZ = new SetRotationZCommand(this);
 
-	private Command settingsCmd = new SettingsCommand(this);
-	
-	private Command openFileCmd = new OpenLearnCommand(this);
-	private Command saveFileCmd = new SaveFileCommand(this);
-	private Command saveFileAsCmd = new SaveFileAsCommand(this);
+	private final Command setScaleMouseCmd = new SetScaleMouseCommand(this);
+	private final Command setRotationMouseCmd = new SetRotationMouseCommand(this);
+	private final Command setSpinMouseCmd = new SetSpinMouseCommand(this);
+	private final Command setMoveMouseCmd = new SetMoveMouseCommand(this);
 
-//	****************************************************************************
-//									Menus
-//	****************************************************************************	
+	private final Command settingsCmd = new SettingsCommand(this);
 
+	private final Command openFileCmd = new OpenLearnCommand(this);
+	private final Command saveFileCmd = new SaveFileCommand(this);
+	private final Command saveFileAsCmd = new SaveFileAsCommand(this);
+
+	//	****************************************************************************
+	//									Menus
+	//	****************************************************************************	
 
 	private static JMenu menuView = new JMenu();
 	private static CmdMenu itemWindow = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Zoom16.gif")));
@@ -270,11 +267,9 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	private static CmdMenu itemModelReducedNodalForces = new CmdMenu();
 	private static CmdMenu itemModelEquilibrium = new CmdMenu();
 
-
-//	****************************************************************************
-//									ToolBars 
-//	****************************************************************************	
-
+	//	****************************************************************************
+	//									ToolBars 
+	//	****************************************************************************	
 
 	private static JToolBar toolBarFile = new JToolBar();
 	private static CmdButton btnOpen = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Open16.gif")));
@@ -314,11 +309,11 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	private static CmdButton btnRotationY = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateY.gif")));
 	private static CmdButton btnRotationZ = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateZ.gif")));
 
-	private static JToolBar toolBar3DNavigation = new JToolBar();	
+	private static JToolBar toolBar3DNavigation = new JToolBar();
 	private static CmdButton btnMove = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PanOpenIcon.gif")));
 	private static CmdButton btnScale = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ScaleIcon.gif")));
 	private static CmdButton btnSpin = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SpinIcon.gif")));
-	private static CmdButton btnRotation = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateIcon.gif")));	
+	private static CmdButton btnRotation = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateIcon.gif")));
 
 	private static JToolBar toolBarLoadCombinations = new JToolBar();
 	private static JLabel labelLoadCombination = new JLabel();
@@ -329,8 +324,8 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	private static CmdButton btnEquations = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Eq11.gif")));
 	private static CmdButton btnElement = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Elemento16.gif")));
 	private static CmdButton btnModel = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Modelo16.gif")));
-	private static CmdButton btnSolution = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Solve16.gif")));	
-	private static CmdButton btnHelp = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Help16.gif")));	
+	private static CmdButton btnSolution = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Solve16.gif")));
+	private static CmdButton btnHelp = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Help16.gif")));
 
 	private static JToolBar toolBarEquations = new JToolBar();
 	private static CmdButton btnAutoEquations = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Eq11.gif")));
@@ -371,16 +366,15 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 
 	private static JToolBar toolBarModelSolution = new JToolBar();
 
-
-	public InternalInterfaceLearn()	{
+	public InternalInterfaceLearn() {
 		try {
 			init();
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
 	}
-	
-	public InternalInterfaceLearn(LearnViewState viewState)	{
+
+	public InternalInterfaceLearn(LearnViewState viewState) {
 		this.view.setViewState(viewState);
 		try {
 			init();
@@ -404,15 +398,16 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		this.setInitialInterface();
 
 	}
-	
+
+	@Override
 	public void setInitialInterface() {
 		((LearnViewState) this.view.getViewState()).setDistort(true);
 		(this.view).getDrawingArea().setDistort(true);
-		((LearnView) this.view).getDrawingArea().setRepainting(true);
-		((LearnView) this.view).getDrawingArea().repaint();
+		(this.view).getDrawingArea().setRepainting(true);
+		(this.view).getDrawingArea().repaint();
 		drawArea.removeAll();
-		drawArea.add(((LearnView) this.view).getDrawingArea(), BorderLayout.CENTER);
-		((LearnView) this.view).getDrawingArea().removeAllCommands();
+		drawArea.add((this.view).getDrawingArea(), BorderLayout.CENTER);
+		(this.view).getDrawingArea().removeAllCommands();
 
 		(this.view).getDrawingArea().setRightClickedCommand(new CancelCommand(this));
 		(this.view).getDrawingArea().setClickedCommand(new SelectCommand(this));
@@ -420,7 +415,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		(this.view).getDrawingArea().setMouseWheelDraggedCmd(new SetWheelMoveMouseB2Command(this));
 
 		drawArea.repaint();
-		drawArea.updateUI(); 
+		drawArea.updateUI();
 		this.repaint();
 	}
 
@@ -431,7 +426,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		setNorthToolBarList(getToolBarPoints());
 		setNorthToolBarList(getToolBarSelection());
 		setNorthToolBarList(getToolBarLoadCombinations());
-		
+
 		//East ToolBars
 		setEastToolBarList(getToolBarZoom());
 		setEastToolBarList(getToolBarView());
@@ -447,32 +442,32 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		this.assembler = a;
 		SteadyState sol = new SteadyState();
 		sol.setAssembler(a);
-		((SolutionCommand) solutionCmd).setSolution(sol);	
+		((SolutionCommand) solutionCmd).setSolution(sol);
 
 		LearnController controller = (LearnController) this.view.getController();
 		controller.setAssembler(a);
 		controller.setView(this.view);
 		controller.init();
-		
-		((LearnView) this.view).getDrawingArea().setZoom(((LearnViewState) this.view.getViewState()).getLimits());
-		((LearnView) this.view).getDrawingArea().setPrecision(((LearnViewState) this.view.getViewState()).getPrecision());
-		((LearnView) this.view).getDrawingArea().setSnap(false);
 
-		((LearnView) this.view).getDrawingArea().setGridColor(((LearnViewState) this.view.getViewState()).gridColor);
-		((LearnView) this.view).getDrawingArea().setGrid(((ViewState) this.view.getViewState()).isGridOn());
-		((LearnView) this.view).getDrawingArea().setGridIncs(((LearnViewState) this.view.getViewState()).getGridXInc(), ((LearnViewState) this.view.getViewState()).getGridYInc());
-		((LearnView) this.view).getDrawingArea().setBackground(((LearnViewState) this.view.getViewState()).bgcolor);
+		(this.view).getDrawingArea().setZoom(((LearnViewState) this.view.getViewState()).getLimits());
+		(this.view).getDrawingArea().setPrecision(((LearnViewState) this.view.getViewState()).getPrecision());
+		(this.view).getDrawingArea().setSnap(false);
+
+		(this.view).getDrawingArea().setGridColor(((LearnViewState) this.view.getViewState()).getGridColor());
+		(this.view).getDrawingArea().setGrid((this.view.getViewState()).isGridOn());
+		(this.view).getDrawingArea().setGridIncs(((LearnViewState) this.view.getViewState()).getGridXInc(), ((LearnViewState) this.view.getViewState()).getGridYInc());
+		(this.view).getDrawingArea().setBackground(((LearnViewState) this.view.getViewState()).getBgcolor());
 
 		this.getView().getViewState().setDistort(false);
 		this.getView().getDrawingArea().setDistort(false);
 		this.view.getController().compose();
 		this.view.getController().fit();
-		
-		this.view.getViewState().setLimitsInitial(this.view.getViewState().getLimits());
-		double gridInc = this.view.getViewState().getLimitsInitial().getWidth() * 0.3;
-		((LearnView) this.view).getDrawingArea().setGridIncs(gridInc, gridInc);
+
+		this.view.getViewState().setInitialLimits(this.view.getViewState().getLimits());
+		double gridInc = this.view.getViewState().getInitialLimits().getWidth() * 0.3;
+		(this.view).getDrawingArea().setGridIncs(gridInc, gridInc);
 		this.view.getViewState().setGridIncrements(gridInc, gridInc);
-		
+
 		this.setInitialToolBars();
 
 	}
@@ -526,7 +521,6 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		itemModelReducedForces.setText(bundle.getString("uiItemModelReducedForces"));
 		itemModelNodalForces.setText(bundle.getString("uiItemModelNodalForces"));
 		itemModelReducedNodalForces.setText(bundle.getString("uiItemModelReducedNodalForces"));
-
 
 		toolBarFile.setName(bundle.getString("uiFileToolBar"));
 		btnOpen.setToolTipText(bundle.getString("uiBtnOpen"));
@@ -631,11 +625,13 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	/** Method which executes the desired action to each command.
 	 * @param evt Action Event
 	 */
+	@Override
 	public void actionPerformed(ActionEvent evt) {
 		CommandHolder obj = (CommandHolder) evt.getSource();
 		obj.getCommand().execute();
 	}
 
+	@Override
 	public LearnView getView() {
 		return view;
 	}
@@ -644,16 +640,17 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		this.view = view;
 	}
 
-//	****************************************************************************
-//								Menus
-//	****************************************************************************
+	//	****************************************************************************
+	//								Menus
+	//	****************************************************************************
 
 	/** Adds the Menus on Desktop. 
 	 * @return menus All menus to be added
 	 */
+	@Override
 	public ArrayList<JMenu> getMenuList() {
 		ArrayList<JMenu> menus = new ArrayList<JMenu>();
-		menus.add(getMenuView());	
+		menus.add(getMenuView());
 		menus.add(getMenuInteractiveProc());
 		this.setMenuFile();
 		this.stateButtons();
@@ -668,7 +665,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	/** Makes the View menu with its components. 
 	 * @return menuView Menu View
 	 */
-	private JMenu getMenuView() {  
+	private JMenu getMenuView() {
 		menuView.removeAll();
 		menuView.setMnemonic(KeyEvent.VK_V);
 
@@ -734,7 +731,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	/** Makes the Interactive Processor menu with its components. 
 	 * @return menuProcInteractive Menu Interactive Processor
 	 */
-	private JMenu getMenuInteractiveProc() {  
+	private JMenu getMenuInteractiveProc() {
 		menuInteractiveProc.removeAll();
 
 		menuInteractiveProc.add(getMenuEquations());
@@ -750,12 +747,12 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		menuInteractiveProc.add(getMenuModelEquilibrium());
 
 		return menuInteractiveProc;
-	}	
+	}
 
 	/** Makes the Equations menu with its components. 
 	 * @return menuEquations Menu Equations
 	 */
-	private JMenu getMenuEquations() {  
+	private JMenu getMenuEquations() {
 		menuEquations.removeAll();
 
 		menuEquations.add(itemAutoEquations);
@@ -779,7 +776,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	/** Makes the Displacements menu with its components. 
 	 * @return menuDisplacements Menu Displacements
 	 */
-	private JMenu getMenuDisplacements() {  
+	private JMenu getMenuDisplacements() {
 		menuDisplacements.removeAll();
 
 		menuDisplacements.add(itemMatricialShape);
@@ -798,7 +795,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	/** Makes the Strain X Displacements menu with its components. 
 	 * @return menuStrainXDisplacements Menu Strain X Displacements
 	 */
-	private JMenu getMenuStrainXDisplacements() {  
+	private JMenu getMenuStrainXDisplacements() {
 		menuStrainXDisplacements.removeAll();
 
 		menuStrainXDisplacements.add(itemBMatrix);
@@ -817,7 +814,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	/** Makes the Stress X Strain menu with its components. 
 	 * @return menuStressXStrain Menu Stress X Strain
 	 */
-	private JMenu getMenuStressXStrain() {  
+	private JMenu getMenuStressXStrain() {
 		menuStressXStrain.removeAll();
 
 		menuStressXStrain.add(itemCMatrix);
@@ -836,7 +833,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	/** Makes the Element Equilibrium menu with its components. 
 	 * @return menuElementEquilibrium Menu Element Equilibrium
 	 */
-	private JMenu getMenuElementEquilibrium() {  
+	private JMenu getMenuElementEquilibrium() {
 		menuElementEquilibrium.removeAll();
 
 		menuElementEquilibrium.add(itemElementEquilibrium);
@@ -882,12 +879,12 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		}
 
 		return menuElementEquilibrium;
-	}	
+	}
 
 	/** Makes the Model Equilibrium menu with its components. 
 	 * @return menuModelEquilibrium Menu Model Equilibrium
 	 */
-	private JMenu getMenuModelEquilibrium()	{  
+	private JMenu getMenuModelEquilibrium() {
 		menuModelEquilibrium.removeAll();
 
 		menuModelEquilibrium.add(itemModelEquilibrium);
@@ -928,10 +925,9 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		return menuModelEquilibrium;
 	}
 
-
-//	****************************************************************************
-//									ToolBars 
-//	****************************************************************************	
+	//	****************************************************************************
+	//									ToolBars 
+	//	****************************************************************************	
 
 	/** Sets the StateButtons of this Interface. */
 	public void stateButtons() {
@@ -942,7 +938,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	/** Sets the Button's Dimension. 
 	 * @param btn A Command Button 
 	 */
-	private void setDimensionButtons(JComponent btn)	{
+	private void setDimensionButtons(JComponent btn) {
 		Dimension dim = new Dimension(28, 28);
 		btn.setSize(dim);
 		btn.setPreferredSize(dim);
@@ -953,6 +949,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	/** Inserts the Northern ToolBars.
 	 * @return tbs Northern ToolBars
 	 */
+	@Override
 	public ArrayList<JToolBar> getNorthToolBarList() {
 		return tbsNorth;
 	}
@@ -960,6 +957,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	/** Inserts the Eastern ToolBars.
 	 * @return tbs Eastern ToolBars
 	 */
+	@Override
 	public ArrayList<JToolBar> getEastToolBarList() {
 		return tbsEast;
 	}
@@ -967,6 +965,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	/** Inserts the Western ToolBars.
 	 * @return tbs Western ToolBars
 	 */
+	@Override
 	public ArrayList<JToolBar> getWestToolBarList() {
 		return tbsWest;
 	}
@@ -974,7 +973,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	/** Makes the ToolBar File with its components.
 	 * @return toolBarFile File ToolBar 
 	 */
-	private JToolBar getToolBarFile() {   
+	private JToolBar getToolBarFile() {
 		toolBarFile.removeAll();
 		toolBarFile.setFloatable(true);
 
@@ -1016,7 +1015,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	/** Makes the ToolBar Zoom with its components. 
 	 * @return toolBarZoom Zoom ToolBar 
 	 */
-	private JToolBar getToolBarZoom() {   
+	private JToolBar getToolBarZoom() {
 		toolBarZoom.removeAll();
 		toolBarZoom.setFloatable(true);
 
@@ -1061,7 +1060,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	/** Makes the ToolBar Point with its components. 
 	 * @return toolBarPoints Point ToolBar 
 	 */
-	private JToolBar getToolBarPoints() {   
+	private JToolBar getToolBarPoints() {
 		toolBarPoints.removeAll();
 		toolBarPoints.setFloatable(true);
 
@@ -1077,11 +1076,11 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 
 		return toolBarPoints;
 	}
-	
+
 	/** Makes the ToolBar Selection with its components. 
 	 * @return toolBarSelection Selection ToolBar 
 	 */
-	private JToolBar getToolBarSelection() {   
+	private JToolBar getToolBarSelection() {
 		toolBarSelection.removeAll();
 		toolBarSelection.setFloatable(true);
 
@@ -1099,7 +1098,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		btnRemovePointsSelection.setCommand(removePointsSelectionCmd);
 		btnRemovePointsSelection.removeListeners();
 		btnRemovePointsSelection.addActionListener(this);
-		
+
 		toolBarSelection.add(btnRemoveElementsSelection);
 		btnRemoveElementsSelection.setCommand(removeElementsSelectionCmd);
 		btnRemoveElementsSelection.removeListeners();
@@ -1111,7 +1110,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	/** Makes the ToolBar View with its components. 
 	 * @return toolBarView View ToolBar 
 	 */
-	private JToolBar getToolBarView() {	
+	private JToolBar getToolBarView() {
 		toolBarView.removeAll();
 		toolBarView.setFloatable(true);
 
@@ -1123,12 +1122,12 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		toolBarView.add(btnYZ);
 		btnYZ.setCommand(cmdSetPlanYZ);
 		btnYZ.removeListeners();
-		btnYZ.addActionListener(this);  
+		btnYZ.addActionListener(this);
 
 		toolBarView.add(btnXZ);
 		btnXZ.setCommand(cmdSetPlanXZ);
 		btnXZ.removeListeners();
-		btnXZ.addActionListener(this);  			
+		btnXZ.addActionListener(this);
 
 		toolBarView.add(btnIsoSE);
 		btnIsoSE.setCommand(cmdPerspectiveSE);
@@ -1138,10 +1137,10 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		toolBarView.add(btnIsoSW);
 		btnIsoSW.setCommand(cmdPerspectiveSW);
 		btnIsoSW.removeListeners();
-		btnIsoSW.addActionListener(this);   			
+		btnIsoSW.addActionListener(this);
 
-		toolBarView.add(angIncrField);		
-		NumberFormat numberFormat = (DecimalFormat) NumberFormat.getNumberInstance(Locale.UK);
+		toolBarView.add(angIncrField);
+		NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
 		numberFormat.setMaximumFractionDigits(0);
 		angIncrField.setFormat(numberFormat);
 		angIncrField.setColumns(4);
@@ -1172,7 +1171,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	/** Makes the ToolBar 3D Navigation with its components. 
 	 * @return toolBar3DNavigation 3D Navigation ToolBar 
 	 */
-	private JToolBar getToolBar3DNavigation() {   
+	private JToolBar getToolBar3DNavigation() {
 		toolBar3DNavigation.removeAll();
 		toolBar3DNavigation.setFloatable(true);
 
@@ -1206,29 +1205,29 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	/** Makes the ToolBar Load Combination with its components. 
 	 * @return toolBarLoadCombinations Load Combination ToolBar 
 	 */
-	private JToolBar getToolBarLoadCombinations() { 
+	private JToolBar getToolBarLoadCombinations() {
 
 		toolBarLoadCombinations.removeAll();
 		toolBarLoadCombinations.setFloatable(true);
 
 		toolBarLoadCombinations.add(labelLoadCombination);
-			labelLoadCombination.setText("Load Combination: ");
-			
+		labelLoadCombination.setText("Load Combination: ");
+
 		toolBarLoadCombinations.add(menuBarLoadCombination);
-			menuBarLoadCombination.add(menuLoadCombination);
-			initMenuLoadCombination();
-			menuLoadCombination.setMinimumSize(new Dimension(84, 30));
-			menuLoadCombination.setText(this.getAssembler().getModel().getLoadCombinationsList().get(0).getLabel());
-			((SolutionCommand) solutionCmd).getSolution().setLoadCombination(assembler.getModel().getLoadCombination(this.getAssembler().getModel().getLoadCombinationsList().get(0).getLabel()));
-			assembler.addLoading(assembler.getModel().getLoadCombination(this.getAssembler().getModel().getLoadCombinationsList().get(0).getLabel()));
-			
+		menuBarLoadCombination.add(menuLoadCombination);
+		initMenuLoadCombination();
+		menuLoadCombination.setMinimumSize(new Dimension(84, 30));
+		menuLoadCombination.setText(this.getAssembler().getModel().getLoadCombinationsList().get(0).getLabel());
+		((SolutionCommand) solutionCmd).getSolution().setLoadCombination(assembler.getModel().getLoadCombination(this.getAssembler().getModel().getLoadCombinationsList().get(0).getLabel()));
+		assembler.addLoading(assembler.getModel().getLoadCombination(this.getAssembler().getModel().getLoadCombinationsList().get(0).getLabel()));
+
 		return toolBarLoadCombinations;
 	}
 
 	/** Makes the ToolBar Equations with its components. 
 	 * @return toolBarEquations Equations ToolBar 
 	 */
-	private JToolBar getToolBarLearn() {   
+	private JToolBar getToolBarLearn() {
 		toolBarLearn.removeAll();
 		toolBarLearn.setFloatable(true);
 
@@ -1260,12 +1259,12 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 
 		return toolBarLearn;
 
-	}	
+	}
 
 	/** Makes the ToolBar Equations with its components. 
 	 * @return toolBarEquations Equations ToolBar 
 	 */
-	public JToolBar getToolBarEquations() {   
+	public JToolBar getToolBarEquations() {
 		toolBarEquations.removeAll();
 		toolBarEquations.setFloatable(true);
 
@@ -1290,7 +1289,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	/** Makes the ToolBar Displacements with its components. 
 	 * @return toolBarDisplacements Displacements ToolBar 
 	 */
-	public JToolBar getToolBarDisplacements() {   
+	public JToolBar getToolBarDisplacements() {
 		toolBarDisplacements.removeAll();
 		toolBarDisplacements.setFloatable(true);
 
@@ -1305,12 +1304,12 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		btnGetU.addActionListener(this);
 
 		return toolBarDisplacements;
-	} 	
+	}
 
 	/** Makes the ToolBar Strain X Displacements with its components. 
 	 * @return toolBarStrainXDisplacements Strain X Displacements ToolBar 
 	 */
-	public JToolBar getToolBarStrainXDisplacements() {   
+	public JToolBar getToolBarStrainXDisplacements() {
 		toolBarStrainXDisplacements.removeAll();
 		toolBarStrainXDisplacements.setFloatable(true);
 
@@ -1330,7 +1329,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	/** Makes the ToolBar Stress X Strain with its components. 
 	 * @return toolBarStressXStrain Stress X Strain ToolBar
 	 */
-	public JToolBar getToolBarStressXStrain() {   
+	public JToolBar getToolBarStressXStrain() {
 		toolBarStressXStrain.removeAll();
 		toolBarStressXStrain.setFloatable(true);
 
@@ -1350,7 +1349,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	/** Makes the ToolBar Element Equilibrium with its components. 
 	 * @return toolBarElementEquilibrium Element Equilibrium ToolBar 
 	 */
-	public JToolBar getToolBarElementEquilibrium() {   
+	public JToolBar getToolBarElementEquilibrium() {
 		toolBarElementEquilibrium.removeAll();
 		toolBarElementEquilibrium.setFloatable(true);
 
@@ -1397,12 +1396,12 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		btnElementEquilibrium.addActionListener(this);
 
 		return toolBarElementEquilibrium;
-	} 	
+	}
 
 	/** Makes the ToolBar Model Equilibrium with its components. 
 	 * @return toolBarModelEquilibrium Model Equilibrium ToolBar 
 	 */
-	public JToolBar getToolBarModelEquilibrium() { 
+	public JToolBar getToolBarModelEquilibrium() {
 		toolBarModelEquilibrium.removeAll();
 		toolBarModelEquilibrium.setFloatable(true);
 
@@ -1442,12 +1441,12 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		btnModelReducedNodalForces.addActionListener(this);
 
 		return toolBarModelEquilibrium;
-	} 	
+	}
 
 	/** Makes the ToolBar Element Solution with its components. 
 	 * @return toolBarElementSolution Element Solution ToolBar 
 	 */
-	public JToolBar getToolBarElementSolution() {   
+	public JToolBar getToolBarElementSolution() {
 		toolBarElementSolution.removeAll();
 		toolBarModelEquilibrium.setFloatable(true);
 
@@ -1472,12 +1471,12 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		btnElementEquilibrium.addActionListener(this);
 
 		return toolBarElementSolution;
-	} 	
+	}
 
 	/** Makes the ToolBar Model Solution with its components. 
 	 * @return toolBarModelSolution Model Solution ToolBar 
 	 */
-	public JToolBar getToolBarModelSolution() {   
+	public JToolBar getToolBarModelSolution() {
 		toolBarModelSolution.removeAll();
 		toolBarModelSolution.setFloatable(true);
 
@@ -1488,7 +1487,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 
 		return toolBarModelSolution;
 	}
-	
+
 	private void initMenuLoadCombination() {
 		menuLoadCombination.removeAll();
 		for (int i = 0; i < this.getAssembler().getModel().getLoadCombinationsList().size(); i++) {
@@ -1513,9 +1512,10 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 
 	public Assembler getAssembler() {
 		return assembler;
-	} 	 	
+	}
 
 	/** Updates the status for the itemMenu Undo/Redo. */
+	@Override
 	public void setStateUndoRedo() {
 
 	}
@@ -1543,7 +1543,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	public void clearEastToolBarList() {
 		this.tbsEast.clear();
 	}
-	
+
 	public boolean isSaved() {
 		return isSaved;
 	}
@@ -1564,9 +1564,9 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		}
 		this.isSolved = isSolved;
 	}
-	
+
 	class IntFrameListner implements InternalFrameListener {
-		
+
 		private boolean firstTime = true;
 		private double angIncrFieldLst;
 		private boolean isSolvedLst;
@@ -1606,6 +1606,6 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 
 		public void internalFrameOpened(InternalFrameEvent e) {
 		}
-		
+
 	}
 }

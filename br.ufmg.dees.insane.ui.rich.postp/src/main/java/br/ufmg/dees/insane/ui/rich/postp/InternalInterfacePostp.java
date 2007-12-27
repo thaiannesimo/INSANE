@@ -369,7 +369,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 		((PostpController) this.view.getController()).setIntFrame(this);
 		((PostpController) this.view.getController()).setView(this.view);
 		((PostpController) this.view.getController()).init();
-		setDefault(); 
+		setDefault();
 		(this.view).getDrawingArea().setRightClickedCommand(new PopUpCommand(this));
 		(this.view).getDrawingArea().setClickedCommand(new SelectCommand(this));
 		(this.view).getDrawingArea().setWheelCommand(new ZoomWheelCommand(this));
@@ -377,11 +377,11 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 		(this.view).getDrawingArea().setZoom(((PostpViewState) this.view.getViewState()).getLimits());
 		(this.view).getDrawingArea().setPrecision(((PostpViewState) this.view.getViewState()).getPrecision());
 		(this.view).getDrawingArea().setSnap(false);
-		(this.view).getDrawingArea().setGridColor(((PostpViewState) this.view.getViewState()).gridColor);
+		(this.view).getDrawingArea().setGridColor(((PostpViewState) this.view.getViewState()).getGridColor());
 		(this.view).getDrawingArea().setGrid((this.view.getViewState()).isGridOn());
 		(this.view).getDrawingArea().setGrid(false);
 		(this.view).getDrawingArea().setGridIncs(((PostpViewState) this.view.getViewState()).getGridXInc(), ((PostpViewState) this.view.getViewState()).getGridYInc());
-		(this.view).getDrawingArea().setBackground(((PostpViewState) this.view.getViewState()).bgcolor);
+		(this.view).getDrawingArea().setBackground(((PostpViewState) this.view.getViewState()).getBgcolor());
 		this.getView().getViewState().setDistort(false);
 		this.getView().getDrawingArea().setDistort(false);
 		this.view.getController().compose();

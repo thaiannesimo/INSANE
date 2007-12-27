@@ -1,32 +1,28 @@
 /*
- * > /*
- >  * INSANE - Interactive Structural Analysis Environment
- >  *
- >  * Copyright (C) 2003-2004
- >  * Universidade Federal de Minas Gerais
- >  * Escola de Engenharia
- >  * Departamento de Engenharia de Estruturas
- >  *
- >  * Author's email :     insane@dees.ufmg.br
- >  * Author's Website :   http://www.dees.ufmg.br/insane
- >  *
- >  * This program is free software; you can redistribute it and/or
- >  * modify it under the terms of the GNU General Public License
- >  * as published by the Free Software Foundation; either version 2
- >  * of the License, or any later version.
- >  *
- >  * This program is distributed in the hope that it will be useful,
- >  * but WITHOUT ANY WARRANTY; without even the implied warranty of
- >  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- >  * GNU General Public License for more details.
- >  *
- >  * You should have received a copy of the GNU General Public License
- >  * along with this program; if not, write to the Free Software
- >  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-
- > 1307, USA.
+ * INSANE - Interactive Structural Analysis Environment
  *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-
 package br.ufmg.dees.insane.commons.view;
 
 import java.awt.Color;
@@ -46,180 +42,172 @@ import java.util.ResourceBundle;
 /**
  * Class representing the SplashScreen of the application.
  * 
- * @author Fonseca, Flavio & Pitangueira, Roque
+ * @author Flavio Fonseca, Roque Pitangueira
  * @since January 2004
  */
-public class SplashScreen extends Window {
+public final class SplashScreen extends Window {
 
-    /**
-     * Comment for <code>serialVersionUID</code>
-     */
-    private static final long serialVersionUID = 1L;
-    
+	private static final long serialVersionUID = 1L;
+
 	private Locale currentLocale;
-	
-    // Message to be show with the image
-    private String message;
 
-    // Image to be show in the SplashScreen
+	/** Message to be show with the image. */
+	private String message;
 
-    Image splashImage;
+	/** Image to be show in the SplashScreen. */
+	private Image splashImage;
 
-    public Toolkit toolkit;
-    private static SplashScreen splash;
-    private static final int PROGRESS_HEIGHT = 10;
-    private int progress;
-    private Image offscreenImg;
-    private Graphics offscreenGfx;
-    private FontMetrics fm;
+	private final Toolkit toolkit;
+	private static SplashScreen splash;
+	private static final int PROGRESS_HEIGHT = 10;
+	private int progress;
+	private Image offscreenImg;
+	private Graphics offscreenGfx;
+	private FontMetrics fm;
 
-    // Singleton to guaratee that there will be only one instace in memory
-    static {
-        splash = new SplashScreen();
-    }
+	/**
+	 * Singleton to guaratee that there will be only one instace in memory.
+	 */
+	static {
+		splash = new SplashScreen();
+	}
 
-    // *****************************************************************************
+	/**
+	 * Constructor.
+	 */
+	private SplashScreen() {
+		super(new Frame());
+		setVisible(false);
 
-    private SplashScreen() {
-        super(new Frame());
-        setVisible(false);
+		splashImage = null;
+		toolkit = Toolkit.getDefaultToolkit();
+	}
 
-        splashImage = null;
-        toolkit = Toolkit.getDefaultToolkit();
-    }
+	/**
+	 * Returns an instance of the SplashScreen.
+	 * @return an instance of the SplashScreen
+	 */
+	public static SplashScreen getInstance() {
+		return splash;
+	}
 
-    // *****************************************************************************
-
-    public static SplashScreen getInstance() {
-        return splash;
-    }
-
-    // *****************************************************************************
-
-    /**
-     * Method initSplash.
-     */
-    private void initSplash() {
-    	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.Commons", currentLocale);
+	/**
+	 * Method initSplash.
+	 */
+	private void initSplash() {
+		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.Commons", currentLocale);
 		message = bundle.getString("gLoading") + " INSANE";
-		
+
 		setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-        setBackground(Color.white);
+		setBackground(Color.white);
 
-        Font font = new Font("Dialog", Font.PLAIN, 10);
-        setFont(font);
-        fm = getFontMetrics(font);
-        
-        // Loads image into memory
-        MediaTracker media = new MediaTracker(this);
-        splashImage = toolkit.getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane.jpg"));
-        
-        if (splashImage != null) {
-            media.addImage(splashImage, 0);
+		Font font = new Font("Dialog", Font.PLAIN, 10);
+		setFont(font);
+		fm = getFontMetrics(font);
 
-            try {
-                media.waitForID(0);
-            }
-            catch (InterruptedException ie) {
-            }
-        }
+		// Loads image into memory
+		MediaTracker media = new MediaTracker(this);
+		splashImage = toolkit.getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane.jpg"));
 
-        // Sets SplashScreen's size and position
-        setSize(splashImage.getWidth(this), splashImage.getHeight(this)
-                + PROGRESS_HEIGHT);
+		if (splashImage != null) {
+			media.addImage(splashImage, 0);
 
-        Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
-        Dimension size = getSize();
+			try {
+				media.waitForID(0);
+			} catch (InterruptedException ie) {
+			}
+		}
 
-        if (size.width > screenSize.width)
-            size.width = screenSize.width;
+		// Sets SplashScreen's size and position
+		setSize(splashImage.getWidth(this), splashImage.getHeight(this) + PROGRESS_HEIGHT);
 
-        if (size.height > screenSize.height)
-            size.height = screenSize.height;
+		Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
+		Dimension size = getSize();
 
-        setLocation((screenSize.width - size.width) / 2,
-                (screenSize.height - size.height) / 2);
-        setVisible(true);
-    }
+		if (size.width > screenSize.width) {
+			size.width = screenSize.width;
+		}
 
-    // *****************************************************************************
+		if (size.height > screenSize.height) {
+			size.height = screenSize.height;
+		}
 
-    public void openSplash() {
-        
-    	setCursor(new Cursor(Cursor.WAIT_CURSOR));
-        initSplash();
-        
-    }
+		setLocation((screenSize.width - size.width) / 2, (screenSize.height - size.height) / 2);
+		setVisible(true);
+	}
 
-    // *****************************************************************************
+	/**
+	 * Opens splash.
+	 */
+	public void openSplash() {
 
-    public void finish() {
-        setVisible(false);
-        dispose();
-    }
+		setCursor(new Cursor(Cursor.WAIT_CURSOR));
+		initSplash();
 
-    // *****************************************************************************
+	}
 
-    public synchronized void advance() {
-        progress++;
-        repaint();
+	/**
+	 * Finishes splash.
+	 */
+	public void finish() {
+		setVisible(false);
+		dispose();
+	}
 
-        // wait for it to be painted to ensure progress is updated continuously
-        try {
-            wait();
-        }
-        catch (InterruptedException ie) {
-        }
-    }
+	/**
+	 * Advances splash.
+	 */
+	public synchronized void advance() {
+		progress++;
+		repaint();
 
-    // *****************************************************************************
+		// wait for it to be painted to ensure progress is updated continuously
+		try {
+			wait();
+		} catch (InterruptedException ie) {
+		}
+	}
 
-    @Override
+	/** {@inheritDoc} */
+	@Override
 	public void update(Graphics g) {
-        paint(g);
-    }
+		paint(g);
+	}
 
-    // *****************************************************************************
-
-    @Override
+	/** {@inheritDoc} */
+	@Override
 	public synchronized void paint(Graphics g) {
-        Dimension size = getSize();
+		Dimension size = getSize();
 
-        if (offscreenImg == null) {
-            offscreenImg = createImage(size.width, size.height);
-            offscreenGfx = offscreenImg.getGraphics();
-            offscreenGfx.setFont(getFont());
-        }
+		if (offscreenImg == null) {
+			offscreenImg = createImage(size.width, size.height);
+			offscreenGfx = offscreenImg.getGraphics();
+			offscreenGfx.setFont(getFont());
+		}
 
-        offscreenGfx.setColor(Color.gray);
-        offscreenGfx.drawRect(0, 0, size.width - 1, size.height - 1);
+		offscreenGfx.setColor(Color.gray);
+		offscreenGfx.drawRect(0, 0, size.width - 1, size.height - 1);
 
-        offscreenGfx.drawImage(splashImage, 1, 1, this);
+		offscreenGfx.drawImage(splashImage, 1, 1, this);
 
-        // Obs: This should not be hardcoded
-        offscreenGfx.setColor(new Color(168, 173, 189));
-        offscreenGfx.fillRect(1, splashImage.getHeight(this) + 1, ((this
-                .getWidth() - 2) * progress) / 3, PROGRESS_HEIGHT);
+		// Obs: This should not be hardcoded
+		offscreenGfx.setColor(new Color(168, 173, 189));
+		offscreenGfx.fillRect(1, splashImage.getHeight(this) + 1, ((this.getWidth() - 2) * progress) / 3, PROGRESS_HEIGHT);
 
-        offscreenGfx.setColor(Color.BLACK);
+		offscreenGfx.setColor(Color.BLACK);
 
-        offscreenGfx.drawString(message,
-                (getWidth() - fm.stringWidth(message)) / 2, splashImage
-                        .getHeight(this)
-                        + PROGRESS_HEIGHT + 1 - fm.getDescent() - 5);
+		offscreenGfx.drawString(message, (getWidth() - fm.stringWidth(message)) / 2, splashImage.getHeight(this) + PROGRESS_HEIGHT + 1 - fm.getDescent() - 5);
 
-        g.drawImage(offscreenImg, 0, 0, this);
+		g.drawImage(offscreenImg, 0, 0, this);
 
-        notify();
+		notify();
 
-    }
+	}
 
-//*****************************************************************************
-  	
-  	@Override
+	/** {@inheritDoc} */
+	@Override
 	public void setLocale(Locale loc) {
-  		currentLocale = loc;
-  	}
-  	
-//*****************************************************************************
+		currentLocale = loc;
+	}
+
 }

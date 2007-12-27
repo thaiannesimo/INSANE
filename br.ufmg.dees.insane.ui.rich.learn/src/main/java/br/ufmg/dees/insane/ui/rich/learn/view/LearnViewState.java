@@ -37,25 +37,25 @@ import br.ufmg.dees.insane.commons.visualizable.VertexVisualizable;
 public class LearnViewState extends ViewState implements Serializable {
 
 	private static final long serialVersionUID = 1L;
-	private VertexVisualizable pointVisualizable = new VertexVisualizable();
-	private NodalLoadVisualizable equationsVisualizable = new NodalLoadVisualizable();
-	
+	private final VertexVisualizable pointVisualizable = new VertexVisualizable();
+	private final NodalLoadVisualizable equationsVisualizable = new NodalLoadVisualizable();
+
 	public LearnViewState() {
-		super.bgcolor = Color.BLACK;
-		super.gridColor = Color.WHITE;
+		super.setBgcolor(Color.BLACK);
+		super.setGridColor(Color.WHITE);
 		super.setGridIncrements(1.0, 1.0);
 		super.setSnap(true);
 		super.setGrid(true);
 		super.setDistort(false);
 		super.setLimits(new Rectangle2D.Double(0.0, 0.0, 15.0, 15.0));
-		super.setLimitsInitial(new Rectangle2D.Double(0.0, 0.0, 15.0, 15.0));
+		super.setInitialLimits(new Rectangle2D.Double(0.0, 0.0, 15.0, 15.0));
 
 		super.setAxisMarkSize(0.5);
-        super.setAxisAtBaricenter(true);
-        super.setAxisXPosition(0.0);
-        super.setAxisYPosition(0.0);
-        super.setAxisZPosition(0.0);
-        
+		super.setAxisAtBaricenter(true);
+		super.setAxisXPosition(0.0);
+		super.setAxisYPosition(0.0);
+		super.setAxisZPosition(0.0);
+
 		initVisualizables();
 	}
 
@@ -75,7 +75,7 @@ public class LearnViewState extends ViewState implements Serializable {
 		this.getVertexVisualizable().setMarkSize(5);
 		this.getVertexVisualizable().setLabelOn(true);
 		this.getVertexVisualizable().setLabelColor(Color.RED);
-		
+
 		this.getNodalLoadVisualizable().setColorMX(Color.GREEN);
 		this.getNodalLoadVisualizable().setColorMY(Color.GREEN);
 		this.getNodalLoadVisualizable().setColorMZ(Color.GREEN);

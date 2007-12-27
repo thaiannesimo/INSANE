@@ -34,10 +34,11 @@ package br.ufmg.dees.insane.util.scalarFunction;
 public class ConstantFunction extends ScalarFunction implements java.io.Serializable {
 
 	private static final long serialVersionUID = 1L;
-	
+
+	/** {@inheritDoc} */
 	@Override
 	public double getValue(double aux) {
-		return amplitude;
+		return this.getAmplitude();
 	}
-	
+
 }

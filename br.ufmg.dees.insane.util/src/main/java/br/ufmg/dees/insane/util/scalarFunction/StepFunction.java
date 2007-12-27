@@ -36,10 +36,11 @@ public class StepFunction extends ScalarFunction implements java.io.Serializable
 
 	private static final long serialVersionUID = 1L;
 
+	/** {@inheritDoc} */
 	@Override
 	public double getValue(double aux) {
-		if(aux>=phaseAngle) {
-			return amplitude;
+		if (aux >= this.getPhaseAngle()) {
+			return this.getAmplitude();
 		} else {
 			return 0;
 		}

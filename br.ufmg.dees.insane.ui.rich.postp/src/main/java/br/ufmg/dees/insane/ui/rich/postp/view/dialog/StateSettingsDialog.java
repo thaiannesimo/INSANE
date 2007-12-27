@@ -57,8 +57,8 @@ import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
  * @see xyplot_view.DesktopPostp
  * @since april 2004
  */
-public final class StateSettingsDialog extends TabbedDialog{
-	
+public final class StateSettingsDialog extends TabbedDialog {
+
 	/**
 	 * Comment for <code>serialVersionUID</code>
 	 */
@@ -69,21 +69,21 @@ public final class StateSettingsDialog extends TabbedDialog{
 	private final JPanel gridPane = new JPanel();
 	private final JPanel colorsPane = new JPanel();
 	private final JPanel genPane = new JPanel();
-	
+
 	private final double svdX;
 	private final double svdY;
 	private final double svdW;
 	private final double svdH;
-	
+
 	private final DecimalField xField;
 	private final DecimalField yField;
 	private final DecimalField widthField;
 	private final DecimalField heightField;
 	private final DecimalField gridwidthField;
 	private final DecimalField gridheightField;
-	
+
 	private final JTextField gridColorField = new JTextField();
-	
+
 	private final JTextField backColorField = new JTextField();
 	private final JTextField pointColorField = new JTextField();
 	// private JTextField sequenceColorField = new JTextField();
@@ -91,37 +91,37 @@ public final class StateSettingsDialog extends TabbedDialog{
 	// private JTextField previewLineColorField = new JTextField();
 	// private JTextField globalAxisColorField = new JTextField();
 	// private JTextField localAxisColorField = new JTextField();
-	
+
 	private final JButton chooseGridColor = new JButton("Choose");
-	
+
 	private final JButton chooseBackColor = new JButton("Choose");
 	private final JButton choosePointColor = new JButton("Choose");
-	
+
 	private final java.awt.geom.Rectangle2D.Double limits = new java.awt.geom.Rectangle2D.Double();
-	private final String[] precisionStr = {"0", "0.0", "0.00", "0.000", "0.0000", "0.00000", "0.000000", "0.0000000", "0.00000000"};
+	private final String[] precisionStr = { "0", "0.0", "0.00", "0.000", "0.0000", "0.00000", "0.000000", "0.0000000", "0.00000000" };
 	private final JComboBox precision = new JComboBox(precisionStr);
-	
+
 	private NumberFormat numberFormat;
 	private final PostpViewState state;
-	
-// *****************************************************************************
-	
+
+	// *****************************************************************************
+
 	/**
 	 * Constructor method, calling super with the especific title.
 	 * @param parent The parent of the class.
 	 * @see xyplot_view.DesktopPostp
 	 */
-	public StateSettingsDialog(InternalInterfacePostp parent){
+	public StateSettingsDialog(InternalInterfacePostp parent) {
 		this.parent = parent;
-		this.state = (PostpViewState)this.parent.getView().getViewState();
-		
+		this.state = (PostpViewState) this.parent.getView().getViewState();
+
 		svdX = this.state.getLimits().x;
 		svdY = this.state.getLimits().y;
 		svdW = this.state.getLimits().width;
 		svdH = this.state.getLimits().height;
-		
+
 		setUpFormat();
-		
+
 		// Sets fields according to model
 		limits.setRect(state.getLimits());
 		xField = new DecimalField(limits.x, 10, numberFormat);
@@ -131,7 +131,7 @@ public final class StateSettingsDialog extends TabbedDialog{
 		precision.setSelectedIndex(state.getPrecision());
 		gridheightField = new DecimalField(state.getGridYInc(), 10, numberFormat);
 		gridwidthField = new DecimalField(state.getGridXInc(), 10, numberFormat);
-		
+
 		// Sets up the limits panel
 		JPanel limPane = new JPanel();
 		limPane.setLayout(new BoxLayout(limPane, BoxLayout.Y_AXIS));
@@ -147,20 +147,20 @@ public final class StateSettingsDialog extends TabbedDialog{
 		limitsPane.add(new JLabel(" Height:"));
 		limitsPane.add(widthField);
 		limitsPane.add(heightField);
-		
+
 		// Sets the colors panel
 		colorsPane.setLayout(new GridLayout(9, 3, 2, 2));
 		colorsPane.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createTitledBorder("Colors"), BorderFactory.createEmptyBorder(2, 2, 2, 2)));
 		colorsPane.setMaximumSize(new Dimension(500, 300));
-		
+
 		colorsPane.add(new JLabel(" Background:"));
 		backColorField.setEditable(false);
-		backColorField.setBackground(state.bgcolor);
+		backColorField.setBackground(state.getBgcolor());
 		colorsPane.add(backColorField);
 		colorsPane.add(chooseBackColor);
-		chooseBackColor.addActionListener(new ActionListener(){
-			
-			public void actionPerformed(ActionEvent e){
+		chooseBackColor.addActionListener(new ActionListener() {
+
+			public void actionPerformed(ActionEvent e) {
 				backColorActionPerformed(e);
 			}
 		});
@@ -168,25 +168,25 @@ public final class StateSettingsDialog extends TabbedDialog{
 		pointColorField.setEditable(false);
 		colorsPane.add(pointColorField);
 		colorsPane.add(choosePointColor);
-		choosePointColor.addActionListener(new ActionListener(){
-			
-			public void actionPerformed(ActionEvent e){
+		choosePointColor.addActionListener(new ActionListener() {
+
+			public void actionPerformed(ActionEvent e) {
 				pointColorActionPerformed(e);
 			}
 		});
-		
+
 		// Sets internal general panel
 		genPane.setLayout(new GridLayout(1, 2, 2, 2));
 		genPane.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createTitledBorder("Precision"), BorderFactory.createEmptyBorder(2, 2, 2, 2)));
 		genPane.setMaximumSize(new Dimension(500, 55));
 		genPane.add(new JLabel(" Precision:"));
 		genPane.add(precision);
-		
+
 		// Sets general panel
 		generalPane.setLayout(new BoxLayout(generalPane, BoxLayout.Y_AXIS));
 		generalPane.add(genPane);
 		generalPane.add(colorsPane);
-		
+
 		// Sets up the grid panel
 		JPanel gPane = new JPanel();
 		gPane.setLayout(new BoxLayout(gPane, BoxLayout.Y_AXIS));
@@ -201,99 +201,99 @@ public final class StateSettingsDialog extends TabbedDialog{
 		gridPane.add(new JLabel(" Color:"));
 		gridPane.add(new JLabel());
 		gridColorField.setEditable(false);
-		gridColorField.setBackground(state.gridColor);
+		gridColorField.setBackground(state.getGridColor());
 		gridPane.add(gridColorField);
 		gridPane.add(chooseGridColor);
-		chooseGridColor.addActionListener(new ActionListener(){
-			
-			public void actionPerformed(ActionEvent e){
+		chooseGridColor.addActionListener(new ActionListener() {
+
+			public void actionPerformed(ActionEvent e) {
 				gridColorActionPerformed(e);
 			}
 		});
-		
+
 	}
-	
-// *****************************************************************************
-	
-	public int showDialog(){
+
+	// *****************************************************************************
+
+	public int showDialog() {
 		return super.showDialog(parent, "Settings");
 	}
-	
-// *****************************************************************************
-	
+
+	// *****************************************************************************
+
 	/**
 	 * This method is executed on OK button click.
 	 */
 	@Override
-	public void approvedPerform(){
-		try{
+	public void approvedPerform() {
+		try {
 			limits.x = xField.getValue();
 			limits.y = yField.getValue();
 			limits.height = heightField.getValue();
 			limits.width = widthField.getValue();
-			
+
 			state.setGridIncrements(gridwidthField.getValue(), gridheightField.getValue());
-			state.gridColor = gridColorField.getBackground();
-			
-			state.bgcolor = backColorField.getBackground();
+			state.setGridColor(gridColorField.getBackground());
+
+			state.setBgcolor(backColorField.getBackground());
 			// state.pointColor = pointColorField.getBackground();
-			
+
 			state.setLimits(limits);
 			state.setPrecision(precision.getSelectedIndex());
-			
+
 			// parent.setModel(parent.getModel());
 			this.setVisible(false);
-			
+
 			boolean changed = false;
-			if(svdX != limits.x)
+			if (svdX != limits.x)
 				changed = true;
-			if(svdY != limits.y)
+			if (svdY != limits.y)
 				changed = true;
-			if(svdW != limits.width)
+			if (svdW != limits.width)
 				changed = true;
-			if(svdH != limits.height)
+			if (svdH != limits.height)
 				changed = true;
-			
-			if(changed){
+
+			if (changed) {
 				ZoomAllCommand cmd = new ZoomAllCommand(parent);
 				cmd.execute();
-			}else{
+			} else {
 				LastZoomCommand cmd = new LastZoomCommand(parent);
 				cmd.execute();
 			}
-			
-		}catch(Exception err){
+
+		} catch (Exception err) {
 			Toolkit.getDefaultToolkit().beep();
 			this.setVisible(false);
 		}
 	}
-	
-// *****************************************************************************
-	
-	private void gridColorActionPerformed(ActionEvent e){
+
+	// *****************************************************************************
+
+	private void gridColorActionPerformed(ActionEvent e) {
 		gridColorField.setBackground(JColorChooser.showDialog(this, "Choose Grid Color", gridColorField.getBackground()));
 	}
-	
-// *****************************************************************************
-	
-	private void backColorActionPerformed(ActionEvent e){
+
+	// *****************************************************************************
+
+	private void backColorActionPerformed(ActionEvent e) {
 		backColorField.setBackground(JColorChooser.showDialog(this, "Choose Background Color", backColorField.getBackground()));
 	}
-	
-// *****************************************************************************
-	
-	private void pointColorActionPerformed(ActionEvent e){
+
+	// *****************************************************************************
+
+	private void pointColorActionPerformed(ActionEvent e) {
 		pointColorField.setBackground(JColorChooser.showDialog(this, "Choose Points Color", pointColorField.getBackground()));
 	}
-	
-// *****************************************************************************
+
+	// *****************************************************************************
 	/**
 	 * Sets the number formater
 	 */
-	private void setUpFormat(){
+	private void setUpFormat() {
 		numberFormat = NumberFormat.getNumberInstance(Locale.UK);
 		numberFormat.setMaximumFractionDigits(3);
 	}
-	
-// *****************************************************************************
+
+	// *****************************************************************************
 }

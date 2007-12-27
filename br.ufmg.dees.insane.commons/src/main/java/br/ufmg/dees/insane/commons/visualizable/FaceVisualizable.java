@@ -30,8 +30,6 @@ import java.awt.Font;
 import java.io.Serializable;
 import java.util.ArrayList;
 
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
-
 /**
  * A class representing the visualization properties.
  * 

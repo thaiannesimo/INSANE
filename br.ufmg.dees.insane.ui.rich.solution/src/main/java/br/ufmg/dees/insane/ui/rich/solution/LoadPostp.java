@@ -95,8 +95,8 @@ public class LoadPostp implements Runnable {
 						PostpModel postpModelMesh = new PostpModel();
 						postpModelMesh.addStep(parserPostpModel.getStepPostp());
 						postpModelMesh.setLabel(aux);
-						ModelList.modelList.remove(postpModelMesh.getLabel());
-						ModelList.modelList.put(postpModelMesh.getLabel(), postpModelMesh);
+						ModelList.getModelList().remove(postpModelMesh.getLabel());
+						ModelList.getModelList().put(postpModelMesh.getLabel(), postpModelMesh);
 
 						InternalInterfacePostp intFrame = new InternalInterfacePostp();
 						intFrame.validate();

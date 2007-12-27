@@ -32,21 +32,22 @@ package br.ufmg.dees.insane.util.scalarFunction;
  * @since April 2005
  */
 public abstract class ScalarFunction implements java.io.Serializable {
-	
-	/** The label of this function */
-	protected String label;
 
-	/** The phase angle of this function */
-	protected double phaseAngle;
+	/** The label of this function. */
+	private String label;
 
-	/** The amplitude of this function */
-	protected double amplitude;
+	/** The phase angle of this function. */
+	private double phaseAngle;
 
-	/** The period of this function */
-	protected double period = 0;
+	/** The amplitude of this function. */
+	private double amplitude;
+
+	/** The period of this function. */
+	private double period = 0;
 
 	/** 
 	 * Gets the label of this function. 
+	 * @return the label of this function
 	 */
 	public String getLabel() {
 		return label;
@@ -61,7 +62,8 @@ public abstract class ScalarFunction implements java.io.Serializable {
 	}
 
 	/** 
-	 * Gets the phaseAngle of this function. 
+	 * Gets the phaseAngle of this function.
+	 * @return the phaseAngle of this function
 	 */
 	public double getPhaseAngle() {
 		return phaseAngle;
@@ -69,14 +71,15 @@ public abstract class ScalarFunction implements java.io.Serializable {
 
 	/**
 	 * Sets the phase Angle of this function.
-	 * @param the value to the phase angle
+	 * @param aux the value to the phase angle
 	 */
 	public void setPhaseAngle(double aux) {
 		phaseAngle = aux;
 	}
 
 	/** 
-	 * Gets the Amplitude of this function. 
+	 * Gets the Amplitude of this function.
+	 * @return the Amplitude of this function
 	 */
 	public double getAmplitude() {
 		return amplitude;
@@ -91,7 +94,8 @@ public abstract class ScalarFunction implements java.io.Serializable {
 	}
 
 	/** 
-	 * Gets the period of this function. 
+	 * Gets the period of this function.
+	 * @return the period of this function
 	 */
 	public double getPeriod() {
 		return period;
@@ -106,8 +110,10 @@ public abstract class ScalarFunction implements java.io.Serializable {
 	}
 
 	/** 
-	 * Calculates the function at the given point. 
+	 * Calculates the function at the given point.
+	 * @param time the time in which the function must be evaluated
+	 * @return the values of this function in the specified time 
 	 */
-	public abstract double getValue(double aux); 
+	public abstract double getValue(double time);
 
 }

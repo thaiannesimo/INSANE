@@ -54,135 +54,134 @@ import br.ufmg.dees.insane.xyplot.view.InternalInterfaceXYPlot;
  */
 public final class GridSettingsDialog extends SimpleDialog {
 
-    /**
+	/**
 	 * Comment for <code>serialVersionUID</code>
 	 */
 	private static final long serialVersionUID = 1L;
-	private InternalInterfaceXYPlot parent;
-    private final JPanel gridPane = new JPanel();
-    
+	private final InternalInterfaceXYPlot parent;
+	private final JPanel gridPane = new JPanel();
+
 	//private DecimalField xField;
-    //private DecimalField yField;
-    //private DecimalField widthField;
-    //private DecimalField heightField;
-    private DecimalField gridwidthField;
-    private DecimalField gridheightField; 
-    private DecimalField lineWidthDecimalField;
-    
-    //private JComboBox lineTypeCombo;
-    
+	//private DecimalField yField;
+	//private DecimalField widthField;
+	//private DecimalField heightField;
+	private final DecimalField gridwidthField;
+	private final DecimalField gridheightField;
+	private final DecimalField lineWidthDecimalField;
+
+	//private JComboBox lineTypeCombo;
+
 	private final JTextField gridColorField = new JTextField();
-    private final JButton chooseGridColor = new JButton("Choose");
-	
+	private final JButton chooseGridColor = new JButton("Choose");
+
 	private final java.awt.geom.Rectangle2D.Double limits = new java.awt.geom.Rectangle2D.Double();
-    //private JColorChooser colorChooser = new JColorChooser();
-    private NumberFormat numberFormat;
-    private ViewState state;
-    //private String[]lineTypeStr;
-	
-//*****************************************************************************
-	
-    /**
-     * Constructor method, calling super with the especific title.
-     *
-     * @param parent The parent of the class.
-     * @see gui.Interface
-     */
-    public GridSettingsDialog(InternalInterfaceXYPlot parent, ViewState s) {
-        this.parent = parent;
-        state = s;
-		
-        setUpFormat();
-		
-        //Sets fields according to model
-        gridheightField  = new DecimalField(state.getGridYInc(), 10, numberFormat);
-        gridwidthField  = new DecimalField(state.getGridXInc(), 10, numberFormat);
-        
-		 // Sets up the grid panel
-        JPanel gPane = new JPanel();
-        gPane.setLayout(new BoxLayout(gPane, BoxLayout.Y_AXIS));
-        gPane.add(gridPane);
-        gridPane.setLayout(new GridLayout(5,2,2,2));
-        gridPane.setMaximumSize(new Dimension(500,120));
-        gridPane.setBorder(BorderFactory.createCompoundBorder(
-        BorderFactory.createTitledBorder("Grid settings"),
-        BorderFactory.createEmptyBorder(2,2,2,2)));
-        gridPane.add(new JLabel(" Width Space:"));
-        gridPane.add(new JLabel(" Heigt Space:"));
-        gridPane.add(gridwidthField);
-        gridPane.add(gridheightField);
-        gridPane.add(new JLabel("Line Width:"));
-        lineWidthDecimalField = new DecimalField(state.gridLineWidth,10,numberFormat);
-        lineWidthDecimalField.setMaximumSize(new Dimension(75,25));
-        lineWidthDecimalField.setPreferredSize(new Dimension(75,25));
-        lineWidthDecimalField.setMinimumSize(new Dimension(75,25));
-        lineWidthDecimalField.setSize(new Dimension(75,25));  
-        lineWidthDecimalField.setEditable(true);
-        gridPane.add(lineWidthDecimalField);
-        gridPane.add(new JLabel(" Color:"));
-        gridPane.add(new JLabel());
-        gridColorField.setEditable(false);
-        gridColorField.setBackground(state.gridColor);
-        gridPane.add(gridColorField);
-        gridPane.add(chooseGridColor);
-        chooseGridColor.addActionListener(new ActionListener() {
-            public void actionPerformed(ActionEvent e) {
-                gridColorActionPerformed(e);
-            }
-        } );
-		
+	//private JColorChooser colorChooser = new JColorChooser();
+	private NumberFormat numberFormat;
+	private final ViewState state;
+
+	//private String[]lineTypeStr;
+
+	//*****************************************************************************
+
+	/**
+	 * Constructor method, calling super with the especific title.
+	 *
+	 * @param parent The parent of the class.
+	 * @see gui.Interface
+	 */
+	public GridSettingsDialog(InternalInterfaceXYPlot parent, ViewState s) {
+		this.parent = parent;
+		state = s;
+
+		setUpFormat();
+
+		//Sets fields according to model
+		gridheightField = new DecimalField(state.getGridYInc(), 10, numberFormat);
+		gridwidthField = new DecimalField(state.getGridXInc(), 10, numberFormat);
+
+		// Sets up the grid panel
+		JPanel gPane = new JPanel();
+		gPane.setLayout(new BoxLayout(gPane, BoxLayout.Y_AXIS));
+		gPane.add(gridPane);
+		gridPane.setLayout(new GridLayout(5, 2, 2, 2));
+		gridPane.setMaximumSize(new Dimension(500, 120));
+		gridPane.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createTitledBorder("Grid settings"), BorderFactory.createEmptyBorder(2, 2, 2, 2)));
+		gridPane.add(new JLabel(" Width Space:"));
+		gridPane.add(new JLabel(" Heigt Space:"));
+		gridPane.add(gridwidthField);
+		gridPane.add(gridheightField);
+		gridPane.add(new JLabel("Line Width:"));
+		lineWidthDecimalField = new DecimalField(state.getGridLineWidth(), 10, numberFormat);
+		lineWidthDecimalField.setMaximumSize(new Dimension(75, 25));
+		lineWidthDecimalField.setPreferredSize(new Dimension(75, 25));
+		lineWidthDecimalField.setMinimumSize(new Dimension(75, 25));
+		lineWidthDecimalField.setSize(new Dimension(75, 25));
+		lineWidthDecimalField.setEditable(true);
+		gridPane.add(lineWidthDecimalField);
+		gridPane.add(new JLabel(" Color:"));
+		gridPane.add(new JLabel());
+		gridColorField.setEditable(false);
+		gridColorField.setBackground(state.getGridColor());
+		gridPane.add(gridColorField);
+		gridPane.add(chooseGridColor);
+		chooseGridColor.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				gridColorActionPerformed(e);
+			}
+		});
+
 		setPane(gridPane);
-		
-    }
-	
-//*****************************************************************************
-    
-    public int showDialog() {
-        return super.showDialog(parent, "Grid Settings");
-    }
-	
-//*****************************************************************************
-	
-    /**
-     * This method is executed on OK button click.
-     *
-     */
-    @Override
+
+	}
+
+	//*****************************************************************************
+
+	public int showDialog() {
+		return super.showDialog(parent, "Grid Settings");
+	}
+
+	//*****************************************************************************
+
+	/**
+	 * This method is executed on OK button click.
+	 *
+	 */
+	@Override
 	public void approvedPerform() {
-        try {
-            state.setGridIncrements(gridwidthField.getValue(), gridheightField.getValue());
-            state.gridLineWidth = lineWidthDecimalField.getValue();
-            state.gridColor = gridColorField.getBackground();
-            
+		try {
+			state.setGridIncrements(gridwidthField.getValue(), gridheightField.getValue());
+			state.setGridLineWidth(lineWidthDecimalField.getValue());
+			state.setGridColor(gridColorField.getBackground());
+
 			state.setLimits(limits);
-            
+
 			//parent.setModel(((XYPlotController)parent.getView().getController()).getModel());
-            this.setVisible(false);
-            (parent.getView()).getDrawingArea().repaint();
-		//	LastZoomCommand cmd = new LastZoomCommand(parent);
-		//	cmd.execute();
-			
-        } catch (Exception err) {
-            Toolkit.getDefaultToolkit().beep();
-            this.setVisible(false);
-        }
-    }
-    
-//*****************************************************************************
-	
-    private void gridColorActionPerformed(ActionEvent e) {
-        gridColorField.setBackground(JColorChooser.showDialog(this, "Choose Grid Color", gridColorField.getBackground()));
-    }
-    
-//*****************************************************************************
-	
-    /**
-     * Sets the number formater
-     */
-    private void setUpFormat() {
-        numberFormat = NumberFormat.getNumberInstance(Locale.UK);
-        numberFormat.setMaximumFractionDigits(3);
-    }
-	
-//*****************************************************************************
+			this.setVisible(false);
+			(parent.getView()).getDrawingArea().repaint();
+			//	LastZoomCommand cmd = new LastZoomCommand(parent);
+			//	cmd.execute();
+
+		} catch (Exception err) {
+			Toolkit.getDefaultToolkit().beep();
+			this.setVisible(false);
+		}
+	}
+
+	//*****************************************************************************
+
+	private void gridColorActionPerformed(ActionEvent e) {
+		gridColorField.setBackground(JColorChooser.showDialog(this, "Choose Grid Color", gridColorField.getBackground()));
+	}
+
+	//*****************************************************************************
+
+	/**
+	 * Sets the number formater
+	 */
+	private void setUpFormat() {
+		numberFormat = NumberFormat.getNumberInstance(Locale.UK);
+		numberFormat.setMaximumFractionDigits(3);
+	}
+
+	//*****************************************************************************
 }

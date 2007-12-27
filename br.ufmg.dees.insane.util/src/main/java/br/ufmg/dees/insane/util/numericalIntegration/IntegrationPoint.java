@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -32,12 +32,12 @@ package br.ufmg.dees.insane.util.numericalIntegration;
  */
 
 public class IntegrationPoint {
-	
+
 	/** The two dimensional array containing the POSSIBLE coordinates of this GaussPoint. */
-	protected double[][] gaussCoords;
+	private double[][] gaussCoords;
 
 	/** The two dimensional array containing the product of POSSIBLE weights of this GaussPoint. */
-	protected double[][] gaussWeights; 
+	private double[][] gaussWeights;
 
 	/** 
 	 * Returns the gaussCoord of this IntegrationPoint.
@@ -58,4 +58,33 @@ public class IntegrationPoint {
 	public double getWeight(int a, int b) {
 		return gaussWeights[a][b];
 	}
+
+	/**
+	 * @return the gaussCoords
+	 */
+	public double[][] getGaussCoords() {
+		return gaussCoords;
+	}
+
+	/**
+	 * @param gaussCoords the gaussCoords to set
+	 */
+	public void setGaussCoords(double[][] gaussCoords) {
+		this.gaussCoords = gaussCoords;
+	}
+
+	/**
+	 * @return the gaussWeights
+	 */
+	public double[][] getGaussWeights() {
+		return gaussWeights;
+	}
+
+	/**
+	 * @param gaussWeights the gaussWeights to set
+	 */
+	public void setGaussWeights(double[][] gaussWeights) {
+		this.gaussWeights = gaussWeights;
+	}
+	
 }

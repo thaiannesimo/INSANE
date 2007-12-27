@@ -158,7 +158,7 @@ public class PostpController extends Controller {
 
 		nodalLoadsComposer = new NodalLoadsComposer(this.view, this.vertices);
 		this.addComposer(nodalLoadsComposer);
-		
+
 		elementValuesComposer = new ElementValuesComposer(this.view, this.modelFemMesh);
 		this.addComposer(elementValuesComposer);
 
@@ -209,7 +209,7 @@ public class PostpController extends Controller {
 	/** {@inheritDoc} */
 	@Override
 	public synchronized void draw(Graphics2D g) {
-		view.getDrawingArea().setBackground(this.view.getViewState().bgcolor);
+		view.getDrawingArea().setBackground(this.view.getViewState().getBgcolor());
 
 		IMatrix m = geoTransform.getMatrix();
 		IMatrix pt = new IMatrix(1, 4);
@@ -262,15 +262,15 @@ public class PostpController extends Controller {
 	 * @param g the java graphics 2D
 	 */
 	private void drawScaleLeft(Graphics2D g) {
-		view.getDrawingArea().setBackground(this.view.getViewState().bgcolor);
+		view.getDrawingArea().setBackground(this.view.getViewState().getBgcolor());
 
 		if (this.scaleColorsVisualizable.isScaleContoursOnOff()) {
 
 			if (this.scaleColorsVisualizable.isBackgroundOnOff()) {
-				g.setColor(this.view.getViewState().bgcolor);
+				g.setColor(this.view.getViewState().getBgcolor());
 				g.fillRect(0, 0, 125, this.view.getDrawingArea().getHeight());
-				g.setStroke(new BasicStroke((float) (this.view.getViewState().gridLineWidth), BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-				g.setColor(this.view.getViewState().gridColor);
+				g.setStroke(new BasicStroke((float) (this.view.getViewState().getGridLineWidth()), BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+				g.setColor(this.view.getViewState().getGridColor());
 			}
 
 			// drawing the contour range scale
@@ -288,7 +288,7 @@ public class PostpController extends Controller {
 				}
 			}
 
-			if (this.view.getViewState().bgcolor.getRed() == 0 && this.view.getViewState().bgcolor.getGreen() == 0 && this.view.getViewState().bgcolor.getBlue() == 0 || this.view.getViewState().bgcolor == Color.BLACK || this.view.getViewState().bgcolor == Color.black) {
+			if (this.view.getViewState().getBgcolor().getRed() == 0 && this.view.getViewState().getBgcolor().getGreen() == 0 && this.view.getViewState().getBgcolor().getBlue() == 0 || this.view.getViewState().getBgcolor() == Color.BLACK || this.view.getViewState().getBgcolor() == Color.black) {
 				g.setColor(Color.WHITE);
 			} else {
 				g.setColor(Color.BLACK);
@@ -369,13 +369,13 @@ public class PostpController extends Controller {
 	 * @param g the java graphics 2D
 	 */
 	private void drawScaleRight(Graphics2D g) {
-		view.getDrawingArea().setBackground(this.view.getViewState().bgcolor);
+		view.getDrawingArea().setBackground(this.view.getViewState().getBgcolor());
 
 		if (this.scaleColorsVisualizable.isScaleContoursOnOff()) {
 			if (this.scaleColorsVisualizable.isBackgroundOnOff()) {
-				g.setColor(this.view.getViewState().bgcolor);
+				g.setColor(this.view.getViewState().getBgcolor());
 				g.fillRect(this.view.getDrawingArea().getWidth() - 125, 0, this.view.getDrawingArea().getWidth(), this.view.getDrawingArea().getHeight());
-				g.setStroke(new BasicStroke((float) (this.view.getViewState().gridLineWidth), BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+				g.setStroke(new BasicStroke((float) (this.view.getViewState().getGridLineWidth()), BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
 			}
 
 			// drawing the contour range scale
@@ -393,7 +393,7 @@ public class PostpController extends Controller {
 				}
 			}
 
-			if (this.view.getViewState().bgcolor.getRed() == 0 && this.view.getViewState().bgcolor.getGreen() == 0 && this.view.getViewState().bgcolor.getBlue() == 0 || this.view.getViewState().bgcolor == Color.BLACK || this.view.getViewState().bgcolor == Color.black) {
+			if (this.view.getViewState().getBgcolor().getRed() == 0 && this.view.getViewState().getBgcolor().getGreen() == 0 && this.view.getViewState().getBgcolor().getBlue() == 0 || this.view.getViewState().getBgcolor() == Color.BLACK || this.view.getViewState().getBgcolor() == Color.black) {
 				g.setColor(Color.WHITE);
 			} else {
 				g.setColor(Color.BLACK);
@@ -471,14 +471,14 @@ public class PostpController extends Controller {
 	 * @param g the java graphics 2D
 	 */
 	private void drawScaleBottom(Graphics2D g) {
-		view.getDrawingArea().setBackground(this.view.getViewState().bgcolor);
+		view.getDrawingArea().setBackground(this.view.getViewState().getBgcolor());
 
 		if (this.scaleColorsVisualizable.isScaleContoursOnOff()) {
 			if (this.scaleColorsVisualizable.isBackgroundOnOff()) {
-				g.setColor(this.view.getViewState().bgcolor);
+				g.setColor(this.view.getViewState().getBgcolor());
 				g.fillRect(0, this.view.getDrawingArea().getHeight() - 65, this.view.getDrawingArea().getWidth(), 65);
-				g.setStroke(new BasicStroke((float) (this.view.getViewState().gridLineWidth), BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-				g.setColor(this.view.getViewState().gridColor);
+				g.setStroke(new BasicStroke((float) (this.view.getViewState().getGridLineWidth()), BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+				g.setColor(this.view.getViewState().getGridColor());
 			}
 
 			// drawing the contour range scale
@@ -496,7 +496,7 @@ public class PostpController extends Controller {
 				}
 			}
 
-			if (this.view.getViewState().bgcolor.getRed() == 0 && this.view.getViewState().bgcolor.getGreen() == 0 && this.view.getViewState().bgcolor.getBlue() == 0 || this.view.getViewState().bgcolor == Color.BLACK || this.view.getViewState().bgcolor == Color.black) {
+			if (this.view.getViewState().getBgcolor().getRed() == 0 && this.view.getViewState().getBgcolor().getGreen() == 0 && this.view.getViewState().getBgcolor().getBlue() == 0 || this.view.getViewState().getBgcolor() == Color.BLACK || this.view.getViewState().getBgcolor() == Color.black) {
 				g.setColor(Color.WHITE);
 			} else {
 				g.setColor(Color.BLACK);
@@ -575,15 +575,15 @@ public class PostpController extends Controller {
 	 */
 	private void drawScaleTop(Graphics2D g) {
 		// Draw draw;
-		view.getDrawingArea().setBackground(this.view.getViewState().bgcolor);
+		view.getDrawingArea().setBackground(this.view.getViewState().getBgcolor());
 		// nf = NumberFormat.getNumberInstance();
 
 		if (this.scaleColorsVisualizable.isScaleContoursOnOff()) {
 			if (this.scaleColorsVisualizable.isBackgroundOnOff()) {
-				g.setColor(this.view.getViewState().bgcolor);
+				g.setColor(this.view.getViewState().getBgcolor());
 				g.fillRect(0, 0, this.view.getDrawingArea().getWidth(), 50);
-				g.setStroke(new BasicStroke((float) (this.view.getViewState().gridLineWidth), BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-				g.setColor(this.view.getViewState().gridColor);
+				g.setStroke(new BasicStroke((float) (this.view.getViewState().getGridLineWidth()), BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+				g.setColor(this.view.getViewState().getGridColor());
 			}
 
 			// drawing the contour range scale
@@ -600,7 +600,7 @@ public class PostpController extends Controller {
 					deltaX += 4 * factor;
 				}
 			}
-			if (this.view.getViewState().bgcolor.getRed() == 0 && this.view.getViewState().bgcolor.getGreen() == 0 && this.view.getViewState().bgcolor.getBlue() == 0 || this.view.getViewState().bgcolor == Color.BLACK || this.view.getViewState().bgcolor == Color.black) {
+			if (this.view.getViewState().getBgcolor().getRed() == 0 && this.view.getViewState().getBgcolor().getGreen() == 0 && this.view.getViewState().getBgcolor().getBlue() == 0 || this.view.getViewState().getBgcolor() == Color.BLACK || this.view.getViewState().getBgcolor() == Color.black) {
 				g.setColor(Color.WHITE);
 			} else {
 				g.setColor(Color.BLACK);
@@ -854,7 +854,7 @@ public class PostpController extends Controller {
 		Draw draw;
 		// Drawing the global axis
 		g.setStroke(new BasicStroke((float) 1.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-		if (this.view.getViewState().bgcolor.getRed() == 0 && this.view.getViewState().bgcolor.getGreen() == 0 && this.view.getViewState().bgcolor.getBlue() == 0 || this.view.getViewState().bgcolor == Color.BLACK || this.view.getViewState().bgcolor == Color.black) {
+		if (this.view.getViewState().getBgcolor().getRed() == 0 && this.view.getViewState().getBgcolor().getGreen() == 0 && this.view.getViewState().getBgcolor().getBlue() == 0 || this.view.getViewState().getBgcolor() == Color.BLACK || this.view.getViewState().getBgcolor() == Color.black) {
 			g.setColor(Color.lightGray);
 		} else {
 			g.setColor(Color.BLACK);
@@ -1278,4 +1278,3 @@ public class PostpController extends Controller {
 	}
 
 }
-

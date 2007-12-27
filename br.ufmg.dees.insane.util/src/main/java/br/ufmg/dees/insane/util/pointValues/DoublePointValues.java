@@ -29,11 +29,11 @@ import java.io.Serializable;
 import java.util.ArrayList;
 
 /**
- * Class representing DoublePointValues
+ * Class representing DoublePointValues.
  * @author Roque Pitangueira, Samir Saliba, Flavio Fonseca, Jamile Fuina, Marcos Fonseca
  * @since August 2005, last modified October 2007
  */
-public class DoublePointValues extends PointValues  implements Serializable{
+public class DoublePointValues extends PointValues implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
@@ -52,175 +52,209 @@ public class DoublePointValues extends PointValues  implements Serializable{
 	 */
 	public DoublePointValues(DoublePointValues pv) {
 		ArrayList<Double> aux = new ArrayList<Double>();
-		for(int i=0; i<pv.getPointValue().size(); i++) {
+		for (int i = 0; i < pv.getPointValue().size(); i++) {
 			aux.add(i, pv.getDoublePointValue(i));
 		}
 		doublePointValue = aux;
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public ArrayList<Double> getPointValue(){
+	public ArrayList<Double> getPointValue() {
 		return this.doublePointValue;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public ArrayList<Double> getDoublePointValue() {
 		return this.doublePointValue;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public ArrayList<Integer> getIntPointValue() {
 		ArrayList<Integer> aux = new ArrayList<Integer>();
-		for(int i=0; i<doublePointValue.size(); i++) {
+		for (int i = 0; i < doublePointValue.size(); i++) {
 			aux.set(i, this.getIntPointValue(i));
 		}
 		return aux;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public ArrayList<Boolean> getBooleanPointValue() {
-		// TODO Auto-generated method stub
 		return null;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public Double getPointValue(int i) {
 		return this.doublePointValue.get(i);
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public double getDoublePointValue(int i) {
 		return this.doublePointValue.get(i);
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public int getIntPointValue(int i) {
 		return doublePointValue.get(i).intValue();
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public boolean getBooleanPointValue(int i) {
 		return false;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public void setPointValueAsDouble(ArrayList<Double> dpv) {
 		this.doublePointValue = dpv;
 
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public void setPointValueAsInt(ArrayList<Integer> ipv) {
 		ArrayList<Double> aux = new ArrayList<Double>();
-		for(int i=0; i<doublePointValue.size(); i++) {
-			aux.set(i, (double)ipv.get(i));
+		for (int i = 0; i < doublePointValue.size(); i++) {
+			aux.set(i, (double) ipv.get(i));
 		}
-		this.doublePointValue=aux;   
+		this.doublePointValue = aux;
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public void setPointValueAsBoolean(ArrayList<Boolean> bpv) {}
+	public void setPointValueAsBoolean(ArrayList<Boolean> bpv) {
+	}
 
+	/** {@inheritDoc} */
 	@Override
 	public void setPointValueAsDouble(int i, double d) {
 		this.doublePointValue.set(i, d);
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public void setPointValueAsInt(int i, int integer) {
-		this.doublePointValue.set(i, (double)integer);
+		this.doublePointValue.set(i, (double) integer);
 
 	}
 
+	/** {@inheritDoc} */
 	@Override
-	public void setPointValueAsBoolean(int i, boolean b) {}
+	public void setPointValueAsBoolean(int i, boolean b) {
+	}
 
-	/** 
+	/**
 	 * Adds a double at position i of the double[] of Point Values.
+	 * @param i position
 	 * @param d The double to add.
 	 */
 	public void addDoublePointValue(int i, double d) {
-		this.doublePointValue.add(i,d);
+		this.doublePointValue.add(i, d);
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public ArrayList<String> getStringPointValue() {
-		// TODO Auto-generated method stub
 		return null;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public String getStringPointValue(int i) {
-		// TODO Auto-generated method stub
 		return null;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public void setPointValueAsString(ArrayList<String> spv) {
-		// TODO Auto-generated method stub
-
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public void setPointValueAsString(int i, String s) {
-		// TODO Auto-generated method stub
-
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public void addPointValue(double d) {
 		this.doublePointValue.add(d);
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public void addPointValue(int integer) {
-		this.doublePointValue.add((double)integer);
+		this.doublePointValue.add((double) integer);
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public void addPointValue(boolean b) {
-		// TODO Auto-generated method stub
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public void addPointValue(String s) {
 		Double aux = Double.parseDouble(s);
 		this.doublePointValue.add(aux);
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public int getSize() {
 		return this.doublePointValue.size();
 	}
-	
-	public double[] toArray(){
-	    double[] array = new double[this.doublePointValue.size()]; 
-	    for(int i = 0; i < array.length; i++){
-		array[i] = this.doublePointValue.get(i);
-	    }
-	    return array;
+
+	/**
+	 * Returns an array of double corresponding to this DoublePointValues.
+	 * @return an array of double corresponding to this DoublePointValues
+	 */
+	public double[] toArray() {
+		double[] array = new double[this.doublePointValue.size()];
+		for (int i = 0; i < array.length; i++) {
+			array[i] = this.doublePointValue.get(i);
+		}
+		return array;
 	}
 
-	public void add(DoublePointValues dpv){
+	/**
+	 * Sums this DoublePointValues to the given one.
+	 * @param dpv the DoublePointValues to be added.
+	 */
+	public void add(DoublePointValues dpv) {
 		for (int i = 0; i < this.getDoublePointValue().size(); i++) {
 			double pv = this.getDoublePointValue(i);
-			pv+=dpv.getDoublePointValue(i);
-			this.setPointValueAsDouble(i,pv);
+			pv += dpv.getDoublePointValue(i);
+			this.setPointValueAsDouble(i, pv);
 		}
 	}
 
-	public void set(DoublePointValues dpv){
+	/**
+	 * Sets the values of this DoublePointValues.
+	 * @param dpv the DoublePointValues containing the values to set.
+	 */
+	public void set(DoublePointValues dpv) {
 		for (int i = 0; i < this.getDoublePointValue().size(); i++) {
-			double pv=dpv.getDoublePointValue(i);
-			this.setPointValueAsDouble(i,pv);
+			double pv = dpv.getDoublePointValue(i);
+			this.setPointValueAsDouble(i, pv);
 		}
 	}
 
-	public void scale(double a){
+	/**
+	 * Scales this DoublePointValues.
+	 * @param a the scaling factor
+	 */
+	public void scale(double a) {
 		for (int i = 0; i < this.getDoublePointValue().size(); i++) {
 			double pv = this.getDoublePointValue(i);
-			pv=pv*a;
-			this.setPointValueAsDouble(i,pv);
+			pv = pv * a;
+			this.setPointValueAsDouble(i, pv);
 		}
 	}
 

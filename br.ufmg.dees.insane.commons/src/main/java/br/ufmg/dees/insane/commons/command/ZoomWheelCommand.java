@@ -33,7 +33,7 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
  */
 public class ZoomWheelCommand implements Command {
 
-	private InternalInterface parent;
+	private final InternalInterface parent;
 	
 	/** Creates new GridCommand.
 	 * @param parent The parent InternalInterface
@@ -44,7 +44,7 @@ public class ZoomWheelCommand implements Command {
     
    /** {@inheritDoc} */
 	public void execute() {
-		int wheelRotantion = parent.getView().getDrawingArea().getWheelRotantion();
+		int wheelRotantion = parent.getView().getDrawingArea().getWheelRotation();
 		if (wheelRotantion == 1) {
 			Command zoomOut = new ZoomOutCommand(parent);
 			zoomOut.execute();

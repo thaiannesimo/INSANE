@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2006
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -28,8 +28,8 @@ package br.ufmg.dees.insane.commons.view;
 import br.ufmg.dees.insane.commons.controller.Controller;
 
 /**
- * @author Penna, Samuel & Pitangueira, Roque
- * @since november 2004
+ * @author Samuel Penna, Roque Pitangueira
+ * @since November 2004
  */
 public abstract class IView {
 
@@ -39,6 +39,9 @@ public abstract class IView {
 
 	private Controller controller;
 
+	/**
+	 * Constructor.
+	 */
 	public IView() {
 
 	}
@@ -51,8 +54,7 @@ public abstract class IView {
 	}
 
 	/**
-	 * @param da
-	 *            The Drawing Area
+	 * @param da The Drawing Area
 	 */
 	public void setDrawingArea(DrawingArea da) {
 		this.da = da;
@@ -66,8 +68,7 @@ public abstract class IView {
 	}
 
 	/**
-	 * @param vs
-	 *            set the state of this view
+	 * @param vs set the state of this view
 	 */
 	public void setViewState(ViewState vs) {
 		this.vs = vs;
@@ -80,15 +81,19 @@ public abstract class IView {
 		return this.controller;
 	}
 
+	/**
+	 * Sets controller.
+	 * @param controller controller
+	 */
 	public void setController(Controller controller) {
 		this.controller = controller;
 	}
 
-	// public abstract Interface getInterface();
-
-	// public abstract void setInterface(Interface i);
-
+	/**
+	 * Sets coords.
+	 * @param x x coord
+	 * @param y y coord
+	 */
 	public abstract void setCoord(String x, String y);
 
-//***************************************************************************************************
-}//end of this class
+}

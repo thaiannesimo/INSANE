@@ -57,13 +57,13 @@ import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
  * @author Penna, Samuel & Pitangueira, Roque
  * @since september 2004
  */
-public final class ModelSelectionDialog extends SimpleDialog{
-	
+public final class ModelSelectionDialog extends SimpleDialog {
+
 	/**
 	 * Comment for <code>serialVersionUID</code>
 	 */
 	private static final long serialVersionUID = 1L;
-	
+
 	private final InsaneInterface owner;
 	private final JPanel modelPane = new JPanel();
 	private final JPanel buttonPane = new JPanel();
@@ -75,20 +75,20 @@ public final class ModelSelectionDialog extends SimpleDialog{
 	private String[] keysList;
 	private PostpModel postpModel;
 	private NumberFormat numberFormat;
-	
+
 	/**
 	 * Constructor method, calling super with the especific title.
 	 * @param parent The parent of the class.
 	 * @see gui.Interface
 	 */
-	public ModelSelectionDialog(InsaneInterface parent){
+	public ModelSelectionDialog(InsaneInterface parent) {
 		this.owner = parent;
-		keysList = new String[ModelList.modelList.size()];
-		for(int i = 0;i < keysList.length;i++){
-			keysList[i] = (String)(ModelList.modelList.keySet().toArray()[i]);
+		keysList = new String[ModelList.getModelList().size()];
+		for (int i = 0; i < keysList.length; i++) {
+			keysList[i] = (String) (ModelList.getModelList().keySet().toArray()[i]);
 		}
 		setUpFormat();
-		
+
 		// Sets up the grid panel
 		JPanel mainPane = new JPanel();
 		mainPane.setLayout(new BoxLayout(mainPane, BoxLayout.Y_AXIS));
@@ -96,7 +96,7 @@ public final class ModelSelectionDialog extends SimpleDialog{
 		modelPane.setLayout(new GridLayout(1, 2, 2, 2));
 		modelPane.setPreferredSize(new Dimension(300, 300));
 		modelPane.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createTitledBorder("Selection List"), BorderFactory.createEmptyBorder(2, 2, 2, 2)));
-		
+
 		panelList = new JList(keysList);
 		panelList.setSize(200, 300);
 		panelList.setBackground(Color.BLACK);
@@ -106,11 +106,11 @@ public final class ModelSelectionDialog extends SimpleDialog{
 		panelList.setFixedCellWidth(300);
 		panelList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 		panelList.setAutoscrolls(true);
-		
+
 		scroll = new JScrollPane(panelList);
-		
+
 		modelPane.add(scroll);
-		
+
 		mainPane.add(buttonPane);
 		buttonPane.setLayout(new GridLayout(1, 3, 1, 1));
 		buttonPane.setPreferredSize(new Dimension(10, 50));
@@ -123,12 +123,12 @@ public final class ModelSelectionDialog extends SimpleDialog{
 		buttonPane.add(delButton);
 		setPane(mainPane);
 		// setPane(buttonPane);
-		
-		viewButton.addActionListener(new ActionListener(){
-			
-			public void actionPerformed(ActionEvent event){
-				if(panelList.getSelectedValues().length != 0){
-					postpModel = (PostpModel)(ModelList.modelList.get(panelList.getSelectedValues()[0]));
+
+		viewButton.addActionListener(new ActionListener() {
+
+			public void actionPerformed(ActionEvent event) {
+				if (panelList.getSelectedValues().length != 0) {
+					postpModel = (PostpModel) (ModelList.getModelList().get(panelList.getSelectedValues()[0]));
 					InternalInterfacePostp newIntFrame = new InternalInterfacePostp();
 					newIntFrame.validate();
 					newIntFrame.setPostpModel(postpModel);
@@ -136,92 +136,92 @@ public final class ModelSelectionDialog extends SimpleDialog{
 					newIntFrame.setTitle(postpModel.getLabel());
 					owner.addInternalFrame(newIntFrame);
 					newIntFrame.toFront();
-				}else{
+				} else {
 					String message = "You must select a model!";
 					JOptionPane.showMessageDialog(owner, message, "Error Message", JOptionPane.ERROR_MESSAGE);
 				}
 			}
 		});
-		
-		closeButton.addActionListener(new ActionListener(){
-			
-			public void actionPerformed(ActionEvent event){
-				if(panelList.getSelectedValues().length != 0){
+
+		closeButton.addActionListener(new ActionListener() {
+
+			public void actionPerformed(ActionEvent event) {
+				if (panelList.getSelectedValues().length != 0) {
 					ArrayList<JInternalFrame> intFramesTemp = new ArrayList<JInternalFrame>();
-					for(int i = 0;i < owner.getDesktop().getAllFrames().length;i++){
-						if(!((InternalInterfacePostp)owner.getDesktop().getAllFrames()[i]).getPostpModel().getLabel().equals(panelList.getSelectedValues()[0])){
+					for (int i = 0; i < owner.getDesktop().getAllFrames().length; i++) {
+						if (!((InternalInterfacePostp) owner.getDesktop().getAllFrames()[i]).getPostpModel().getLabel().equals(panelList.getSelectedValues()[0])) {
 							intFramesTemp.add(owner.getDesktop().getAllFrames()[i]);
 						}
 					}
 					owner.getDesktop().removeAll();
-					for(int i = 0;i < intFramesTemp.size();i++){
+					for (int i = 0; i < intFramesTemp.size(); i++) {
 						owner.getDesktop().add(intFramesTemp.get(i));
 					}
 					owner.getDesktop().repaint();
-				}else{
+				} else {
 					String message = "You must select a model!";
 					JOptionPane.showMessageDialog(owner, message, "Error Message", JOptionPane.ERROR_MESSAGE);
 				}
 			}
 		});
-		
-		delButton.addActionListener(new ActionListener(){
-			
-			public void actionPerformed(ActionEvent event){
-				if(panelList.getSelectedValues().length != 0){
+
+		delButton.addActionListener(new ActionListener() {
+
+			public void actionPerformed(ActionEvent event) {
+				if (panelList.getSelectedValues().length != 0) {
 					ArrayList<JInternalFrame> intFramesTemp = new ArrayList<JInternalFrame>();
-					for(int i = 0;i < owner.getDesktop().getAllFrames().length;i++){
-						System.out.println(((InternalInterfacePostp)owner.getDesktop().getAllFrames()[0]).getPostpModel().getLabel());
-						System.out.println(((String)panelList.getSelectedValues()[0]));
-						if(!((InternalInterfacePostp)owner.getDesktop().getAllFrames()[i]).getPostpModel().getLabel().equals(panelList.getSelectedValues()[0])){
+					for (int i = 0; i < owner.getDesktop().getAllFrames().length; i++) {
+						System.out.println(((InternalInterfacePostp) owner.getDesktop().getAllFrames()[0]).getPostpModel().getLabel());
+						System.out.println(((String) panelList.getSelectedValues()[0]));
+						if (!((InternalInterfacePostp) owner.getDesktop().getAllFrames()[i]).getPostpModel().getLabel().equals(panelList.getSelectedValues()[0])) {
 							intFramesTemp.add(owner.getDesktop().getAllFrames()[i]);
 						}
 					}
 					owner.getDesktop().removeAll();
-					for(int i = 0;i < intFramesTemp.size();i++){
+					for (int i = 0; i < intFramesTemp.size(); i++) {
 						owner.getDesktop().add(intFramesTemp.get(i));
 					}
 					owner.getDesktop().repaint();
-					
-					ModelList.modelList.remove(panelList.getSelectedValues()[0]);
-					keysList = new String[ModelList.modelList.size()];
-					for(int i = 0;i < keysList.length;i++){
-						keysList[i] = (String)(ModelList.modelList.keySet().toArray()[i]);
+
+					ModelList.getModelList().remove(panelList.getSelectedValues()[0]);
+					keysList = new String[ModelList.getModelList().size()];
+					for (int i = 0; i < keysList.length; i++) {
+						keysList[i] = (String) (ModelList.getModelList().keySet().toArray()[i]);
 					}
 					panelList.setListData(keysList);
 					panelList.repaint();
-				}else{
+				} else {
 					String message = "You must select a model!";
 					JOptionPane.showMessageDialog(owner, message, "Error Message", JOptionPane.ERROR_MESSAGE);
 				}
 			}
 		});
 	}
-	
-	public int showDialog(){
+
+	public int showDialog() {
 		return super.showDialog(owner, "Model Selection");
 	}
-	
+
 	/**
 	 * This method is executed on OK button click.
 	 */
 	@Override
-	public void approvedPerform(){
-		try{
-			
-		}catch(Exception err){
+	public void approvedPerform() {
+		try {
+
+		} catch (Exception err) {
 			Toolkit.getDefaultToolkit().beep();
 			this.setVisible(false);
 		}
 	}
-	
+
 	/**
 	 * Sets the number formater
 	 */
-	private void setUpFormat(){
+	private void setUpFormat() {
 		numberFormat = NumberFormat.getNumberInstance(Locale.UK);
 		numberFormat.setMaximumFractionDigits(3);
 	}
-	
-// *****************************************************************************
+
+	// *****************************************************************************
 }

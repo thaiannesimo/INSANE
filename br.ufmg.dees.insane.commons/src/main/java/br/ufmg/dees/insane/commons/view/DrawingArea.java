@@ -1,30 +1,28 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2004
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
- *
- * Author's email :     insane@dees.ufmg.br
- * Author's Website :   http://www.dees.ufmg.br/insane
- *
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation; either version 2
  * of the License, or any later version.
- *
+ * 
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
- *
+ * 
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to the Free Software
- * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-
- * 1307, USA.
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-
 package br.ufmg.dees.insane.commons.view;
 
 import java.awt.BasicStroke;
@@ -41,490 +39,634 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.util.IPoint3d;
 
 /**
- * @author Fonseca, Flavio & Pitangueira, Roque & Penna Samuel
+ * @author Flavio Fonseca, Marco Brugiolo, Roque Pitangueira, Samuel Penna
  * @since January 2004
  */
-public class DrawingArea extends PrintableGridCanvas{
+public class DrawingArea extends PrintableGridCanvas {
 
-    /**
-     * Comment for <code>serialVersionUID</code>
-     */
-    private static final long serialVersionUID = 1L;
+	private static final long serialVersionUID = 1L;
 
-    ///protected IView view;
-    private Command mouseMovedCmd;
-    private Command mouseDraggedCmd;
-    private Command mouseWheelDraggedCmd;
-    private Command mouseRightDraggedCmd;
-    private Command mouseClickedCmd;
-    private Command wheelMouseClickedCmd;
-    private Command rigthMouseClickedCmd;
-    private Command mouseEnteredCmd;
-    private Command mouseExitedCmd;
-    private Command mousePressedCmd;
-    private Command wheelMousePressedCmd;
-    private Command rigthMousePressedCmd;
-    private Command mouseReleasedCmd;
-    private Command mouseWheelReleasedCmd;
-    private Command mouseRightReleasedCmd;
-    private Command mouseWheelMovedCmd;
-    private boolean repainting = false;
-    private Shape shp;
-    // mouse cursor dragged coords
-    private int dCX;
-    private int dCY;
-    // mouse cursor pressed coords
-    private int pCX;
-    private int pCY;
-    // mouse cursor released coords
-    private int rCX;
-    private int rCY;
-    // mouse wheel rotation (1 for Down or -1 for UP)
-    private int wheelRotantion;
-    // variables to control the work plane
-    private int workPlane = 1; // XY Plane
-    private double fixedCoord = 0.0; // X or Y or Z
+	private Command mouseMovedCmd;
+	private Command mouseDraggedCmd;
+	private Command mouseWheelDraggedCmd;
+	private Command mouseRightDraggedCmd;
+	private Command mouseClickedCmd;
+	private Command wheelMouseClickedCmd;
+	private Command rigthMouseClickedCmd;
+	private Command mouseEnteredCmd;
+	private Command mouseExitedCmd;
+	private Command mousePressedCmd;
+	private Command wheelMousePressedCmd;
+	private Command rigthMousePressedCmd;
+	private Command mouseReleasedCmd;
+	private Command mouseWheelReleasedCmd;
+	private Command mouseRightReleasedCmd;
+	private Command mouseWheelMovedCmd;
+	private boolean repainting = false;
+	private Shape shp;
+	// mouse cursor dragged coords
+	private int dCX;
+	private int dCY;
+	// mouse cursor pressed coords
+	private int pCX;
+	private int pCY;
+	// mouse cursor released coords
+	private int rCX;
+	private int rCY;
+	// mouse wheel rotation (1 for Down or -1 for UP)
+	private int wheelRotantion;
+	// variables to control the work plane
+	private int workPlane = 1; // XY Plane
+	private double fixedCoord = 0.0; // X or Y or Z
 
-    /**
-     * The constructor method
-     */
-    public DrawingArea(IView v){
-        view = v;
-    }
+	/**
+	 * The constructor method.
+	 * @param v IView
+	 */
+	public DrawingArea(IView v) {
+		this.setIView(v);
+	}
 
-    public void setRepainting(boolean on){
-        repainting = on;
-    }
+	/**
+	 * Sets repainting.
+	 * @param on repainting
+	 */
+	public void setRepainting(boolean on) {
+		repainting = on;
+	}
 
-    public boolean isRepainting(){
-        return repainting;
-    }
+	/**
+	 * Returns if is repainting.
+	 * @return if is repainting
+	 */
+	public boolean isRepainting() {
+		return repainting;
+	}
 
-    public void setShape(Shape s){
-        shp = s;
-    }
+	/**
+	 * Sets shape.
+	 * @param s shape
+	 */
+	public void setShape(Shape s) {
+		shp = s;
+	}
 
-    public Shape getShape(){
-        return shp;
-    }
+	/**
+	 * Returns shape.
+	 * @return shape
+	 */
+	public Shape getShape() {
+		return shp;
+	}
 
-    public void setWheelCommand(Command cmd){
-        mouseWheelMovedCmd = cmd;
-        setRepainting(false);
-        setShape(null);
-        this.repaint();
-    }
+	/**
+	 * Sets whell command.
+	 * @param cmd command
+	 */
+	public void setWheelCommand(Command cmd) {
+		mouseWheelMovedCmd = cmd;
+		setRepainting(false);
+		setShape(null);
+		this.repaint();
+	}
 
-    public void setMovedCommand(Command cmd){
-        mouseMovedCmd = cmd;
-        setRepainting(false);
-        setShape(null);
-        this.repaint();
-    }
+	/**
+	 * Sets whell moved command.
+	 * @param cmd command
+	 */
+	public void setMovedCommand(Command cmd) {
+		mouseMovedCmd = cmd;
+		setRepainting(false);
+		setShape(null);
+		this.repaint();
+	}
 
-    public void setDraggedCommand(Command cmd){
-        mouseDraggedCmd = cmd;
-        setRepainting(false);
-        setShape(null);
-        this.repaint();
-    }
+	/**
+	 * Sets dragged command.
+	 * @param cmd command
+	 */
+	public void setDraggedCommand(Command cmd) {
+		mouseDraggedCmd = cmd;
+		setRepainting(false);
+		setShape(null);
+		this.repaint();
+	}
 
-    public void setClickedCommand(Command cmd){
-        mouseClickedCmd = cmd;
-        setRepainting(false);
-        setShape(null);
-        this.repaint();
-    }
+	/**
+	 * Sets clicked command.
+	 * @param cmd command
+	 */
+	public void setClickedCommand(Command cmd) {
+		mouseClickedCmd = cmd;
+		setRepainting(false);
+		setShape(null);
+		this.repaint();
+	}
 
-    public Command getClickedCommand(){
-        return mouseClickedCmd;
-    };
+	/**
+	 * Returns clicked command.
+	 * @return clicked command
+	 */
+	public Command getClickedCommand() {
+		return mouseClickedCmd;
+	}
 
-    public void setRightClickedCommand(Command cmd){
-        rigthMouseClickedCmd = cmd;
-        setRepainting(false);
-        setShape(null);
-        this.repaint();
-    }
+	/**
+	 * Sets right clicked command.
+	 * @param cmd command
+	 */
+	public void setRightClickedCommand(Command cmd) {
+		rigthMouseClickedCmd = cmd;
+		setRepainting(false);
+		setShape(null);
+		this.repaint();
+	}
 
-    public void setWheelClickedCommand(Command cmd){
-        wheelMouseClickedCmd = cmd;
-        setRepainting(false);
-        setShape(null);
-        this.repaint();
-    }
+	/**
+	 * Sets whell clicked command.
+	 * @param cmd command
+	 */
+	public void setWheelClickedCommand(Command cmd) {
+		wheelMouseClickedCmd = cmd;
+		setRepainting(false);
+		setShape(null);
+		this.repaint();
+	}
 
-    public void setEnteredCommand(Command cmd){
-        mouseEnteredCmd = cmd;
-        setRepainting(false);
-        setShape(null);
-        this.repaint();
-    }
+	/**
+	 * Sets entered command.
+	 * @param cmd command
+	 */
+	public void setEnteredCommand(Command cmd) {
+		mouseEnteredCmd = cmd;
+		setRepainting(false);
+		setShape(null);
+		this.repaint();
+	}
 
-    public void setExitedCommand(Command cmd){
-        mouseExitedCmd = cmd;
-        setRepainting(false);
-        setShape(null);
-        this.repaint();
-    }
+	/**
+	 * Sets exited command.
+	 * @param cmd command
+	 */
+	public void setExitedCommand(Command cmd) {
+		mouseExitedCmd = cmd;
+		setRepainting(false);
+		setShape(null);
+		this.repaint();
+	}
 
-    public void setPressedCommand(Command cmd){
-        mousePressedCmd = cmd;
-        setRepainting(false);
-        setShape(null);
-        this.repaint();
-    }
+	/**
+	 * Sets pressed command.
+	 * @param cmd command
+	 */
+	public void setPressedCommand(Command cmd) {
+		mousePressedCmd = cmd;
+		setRepainting(false);
+		setShape(null);
+		this.repaint();
+	}
 
-    public void setWheelMousePressedCommand(Command cmd){
-        wheelMousePressedCmd = cmd;
-        setRepainting(false);
-        setShape(null);
-        this.repaint();
-    }
+	/**
+	 * Sets whell mouse pressed command.
+	 * @param cmd command
+	 */
+	public void setWheelMousePressedCommand(Command cmd) {
+		wheelMousePressedCmd = cmd;
+		setRepainting(false);
+		setShape(null);
+		this.repaint();
+	}
 
-    public void setReleasedCommand(Command cmd){
-        mouseReleasedCmd = cmd;
-        setRepainting(false);
-        setShape(null);
-        this.repaint();
-    }
+	/**
+	 * Sets released command.
+	 * @param cmd command
+	 */
+	public void setReleasedCommand(Command cmd) {
+		mouseReleasedCmd = cmd;
+		setRepainting(false);
+		setShape(null);
+		this.repaint();
+	}
 
-    public void removeAllCommands(){
-        mouseMovedCmd = null;
-        mouseDraggedCmd = null;
-        mouseRightDraggedCmd = null;
-        mouseRightReleasedCmd = null;
-        rigthMousePressedCmd = null;
-        rigthMouseClickedCmd = null;
-        mouseClickedCmd = null;
-        mouseEnteredCmd = null;
-        mouseExitedCmd = null;
-        mousePressedCmd = null;
-        mouseReleasedCmd = null;
-        setRepainting(false);
-        setShape(null);
-        this.repaint();
-    }
+	/**
+	 * Removes all commands.
+	 */
+	public void removeAllCommands() {
+		mouseMovedCmd = null;
+		mouseDraggedCmd = null;
+		mouseRightDraggedCmd = null;
+		mouseRightReleasedCmd = null;
+		rigthMousePressedCmd = null;
+		rigthMouseClickedCmd = null;
+		mouseClickedCmd = null;
+		mouseEnteredCmd = null;
+		mouseExitedCmd = null;
+		mousePressedCmd = null;
+		mouseReleasedCmd = null;
+		setRepainting(false);
+		setShape(null);
+		this.repaint();
+	}
 
-    public void setCursor(){
-        this.setCursor(new Cursor(Cursor.CROSSHAIR_CURSOR));
-    }
+	/**
+	 * Sets cursor.
+	 */
+	public void setCursor() {
+		this.setCursor(new Cursor(Cursor.CROSSHAIR_CURSOR));
+	}
 
-    @Override
-    public void recompose(){
-        try{
-            view.getController().compose();
-        }catch(NullPointerException e){
+	/** {@inheritDoc} */
+	@Override
+	public void recompose() {
+		try {
+			this.getIView().getController().compose();
+		} catch (NullPointerException e) {
 
-        }
-        this.repaint();
-    }
+		}
+		this.repaint();
+	}
 
-    @Override
-    public synchronized void paintComponent(Graphics g){
-        super.paintComponent(g);
-        Graphics2D g2 = (Graphics2D)g;
-        if(shp != null){
-            g2.setStroke(new BasicStroke(0.5f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-            g2.draw(shp);
-        }
-        view.getController().draw(g2);
-    }
-
-    /**
-     * Gets the mouse coords, transform and sets the message field on Interface
-     * (The parent) status bar according to that.
-     * @param e The mouse event.
-     */
-    @Override
-    public void mouseMoved(MouseEvent e){
-        super.mouseMoved(e);
-        if(isRepainting()){
-            repaint();
-        }
-        if(mouseMovedCmd != null){
-            mouseMovedCmd.execute();
-        }
-        NumberFormat nf = NumberFormat.getNumberInstance();
-        nf.setMinimumFractionDigits((this.view.getViewState()).getPrecision());
-        nf.setMaximumFractionDigits((this.view.getViewState()).getPrecision());
-
-        view.setCoord("" + nf.format(getWorldPoint().getX()), "" + nf.format(getWorldPoint().getY()));
-    }
-
-    /**
-     * A method necessary from implementation. It must be overwrited by
-     * subclasses.
-     * @param e The mouse event.
-     */
-    public void mouseEntered(MouseEvent e){
-        if(mouseEnteredCmd != null){
-            mouseEnteredCmd.execute();
-        }
-    }
-
-    /**
-     * A method necessary from implementation. It must be overwrited by
-     * subclasses.
-     * @param e The mouse event.
-     */
-    public void mouseExited(MouseEvent e){
-        if(mouseExitedCmd != null){
-            mouseExitedCmd.execute();
-        }
-    }
+	/** {@inheritDoc} */
+	@Override
+	public synchronized void paintComponent(Graphics g) {
+		super.paintComponent(g);
+		Graphics2D g2 = (Graphics2D) g;
+		if (shp != null) {
+			g2.setStroke(new BasicStroke(0.5f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+			g2.draw(shp);
+		}
+		this.getIView().getController().draw(g2);
+	}
 
 
-    /**
-     * A method necessary from implementation. It must be overwrited by
-     * subclasses.
-     * @param e The mouse event.
-     */
-    public void mouseDragged(MouseEvent e){
-        dCX = e.getX();
-        dCY = e.getY();
-        if(e.getModifiers()==16){
-            if(mouseDraggedCmd != null){
-                mouseDraggedCmd.execute();
-            }
-        }
-        if(e.getModifiers()==8){
-            if(mouseWheelDraggedCmd != null){
-                mouseWheelDraggedCmd.execute();
-            }
-        }
-        if(e.getModifiers()==4){
-            if(mouseRightDraggedCmd != null){
-                mouseRightDraggedCmd.execute();
-            }
-        }
-    }
+	/** {@inheritDoc} */
+	@Override
+	public void mouseMoved(MouseEvent e) {
+		super.mouseMoved(e);
+		if (isRepainting()) {
+			repaint();
+		}
+		if (mouseMovedCmd != null) {
+			mouseMovedCmd.execute();
+		}
+		NumberFormat nf = NumberFormat.getNumberInstance();
+		nf.setMinimumFractionDigits((this.getIView().getViewState()).getPrecision());
+		nf.setMaximumFractionDigits((this.getIView().getViewState()).getPrecision());
 
-    /**
-     * A method necessary from implementation. It must be overwrited by
-     * subclasses.
-     * @param e The mouse event.
-     */
-    public void mouseClicked(MouseEvent e){
-        if(e.getButton()==MouseEvent.BUTTON1){
-            if(mouseClickedCmd != null){
-                mouseClickedCmd.execute();
-            }
-        }
-        if(e.getButton()==MouseEvent.BUTTON2){
-            if(wheelMouseClickedCmd != null){
-                wheelMouseClickedCmd.execute();
-            }
-        }
-        if(e.getButton()==MouseEvent.BUTTON3){
-            if(rigthMouseClickedCmd != null){
-                rigthMouseClickedCmd.execute();
-            }
-        }
-    }
+		this.getIView().setCoord("" + nf.format(getWorldPoint().getX()), "" + nf.format(getWorldPoint().getY()));
+	}
 
-    /**
-     * A method necessary from implementation. It must be overwrited by
-     * subclasses.
-     * @param e The mouse event.
-     */
-    public void mousePressed(MouseEvent e){
-        pCX = e.getX();
-        pCY = e.getY();
-        if(e.getButton()==MouseEvent.BUTTON1){
-            if(mousePressedCmd != null){
-                mousePressedCmd.execute();
-            }
-        }
-        if(e.getButton()==MouseEvent.BUTTON2){
-            if(wheelMousePressedCmd != null){
-                wheelMousePressedCmd.execute();
-            }
-        }
-        if(e.getButton()==MouseEvent.BUTTON3){
-            if(rigthMousePressedCmd != null){
-                rigthMousePressedCmd.execute();
-            }
-        }
-    }
+	/**
+	 * A method necessary from implementation. It must be overwrited by
+	 * subclasses.
+	 * @param e The mouse event.
+	 */
+	public void mouseEntered(MouseEvent e) {
+		if (mouseEnteredCmd != null) {
+			mouseEnteredCmd.execute();
+		}
+	}
 
-    /**
-     * A method necessary from implementation. It must be overwrited by
-     * subclasses.
-     * @param e The mouse event.
-     */
-    public void mouseReleased(MouseEvent e){
-        rCX = e.getX();
-        rCY = e.getY();
-        if(e.getButton()==MouseEvent.BUTTON1){
-            if(mouseReleasedCmd != null){
-                mouseReleasedCmd.execute();
-            }
-        }
-        if(e.getButton()==MouseEvent.BUTTON2){
-            if(mouseWheelReleasedCmd != null){
-                mouseWheelReleasedCmd.execute();
-            }
-        }
-        if(e.getButton()==MouseEvent.BUTTON3){
-            if(mouseRightReleasedCmd != null){
-                mouseRightReleasedCmd.execute();
-            }
-        }
-    }
+	/**
+	 * A method necessary from implementation. It must be overwrited by
+	 * subclasses.
+	 * @param e The mouse event.
+	 */
+	public void mouseExited(MouseEvent e) {
+		if (mouseExitedCmd != null) {
+			mouseExitedCmd.execute();
+		}
+	}
 
-    /**
-     * A method necessary from implementation. It must be overwrited by
-     * subclasses.
-     * @param e The mouse event.
-     */
-    public void mouseWheelMoved(MouseWheelEvent e){
-        wheelRotantion = e.getWheelRotation();
-        if(mouseWheelMovedCmd != null){
-            mouseWheelMovedCmd.execute();
-        }
-    }
+	/**
+	 * A method necessary from implementation. It must be overwrited by
+	 * subclasses.
+	 * @param e The mouse event.
+	 */
+	public void mouseDragged(MouseEvent e) {
+		dCX = e.getX();
+		dCY = e.getY();
+		if (e.getModifiers() == 16) {
+			if (mouseDraggedCmd != null) {
+				mouseDraggedCmd.execute();
+			}
+		}
+		if (e.getModifiers() == 8) {
+			if (mouseWheelDraggedCmd != null) {
+				mouseWheelDraggedCmd.execute();
+			}
+		}
+		if (e.getModifiers() == 4) {
+			if (mouseRightDraggedCmd != null) {
+				mouseRightDraggedCmd.execute();
+			}
+		}
+	}
 
-    public Command getMouseDraggedCmd(){
-        return mouseDraggedCmd;
-    }
+	/**
+	 * A method necessary from implementation. It must be overwrited by
+	 * subclasses.
+	 * @param e The mouse event.
+	 */
+	public void mouseClicked(MouseEvent e) {
+		if (e.getButton() == MouseEvent.BUTTON1) {
+			if (mouseClickedCmd != null) {
+				mouseClickedCmd.execute();
+			}
+		}
+		if (e.getButton() == MouseEvent.BUTTON2) {
+			if (wheelMouseClickedCmd != null) {
+				wheelMouseClickedCmd.execute();
+			}
+		}
+		if (e.getButton() == MouseEvent.BUTTON3) {
+			if (rigthMouseClickedCmd != null) {
+				rigthMouseClickedCmd.execute();
+			}
+		}
+	}
 
-    public void setMouseWheelMovedCmd(Command mouseWheelMovedCmd){
-        this.mouseWheelMovedCmd = mouseWheelMovedCmd;
-    }
+	/**
+	 * A method necessary from implementation. It must be overwrited by
+	 * subclasses.
+	 * @param e The mouse event.
+	 */
+	public void mousePressed(MouseEvent e) {
+		pCX = e.getX();
+		pCY = e.getY();
+		if (e.getButton() == MouseEvent.BUTTON1) {
+			if (mousePressedCmd != null) {
+				mousePressedCmd.execute();
+			}
+		}
+		if (e.getButton() == MouseEvent.BUTTON2) {
+			if (wheelMousePressedCmd != null) {
+				wheelMousePressedCmd.execute();
+			}
+		}
+		if (e.getButton() == MouseEvent.BUTTON3) {
+			if (rigthMousePressedCmd != null) {
+				rigthMousePressedCmd.execute();
+			}
+		}
+	}
 
-    public Command getMouseWheelMovedCmd(){
-        return mouseWheelMovedCmd;
-    }
+	/**
+	 * A method necessary from implementation. It must be overwrited by
+	 * subclasses.
+	 * @param e The mouse event.
+	 */
+	public void mouseReleased(MouseEvent e) {
+		rCX = e.getX();
+		rCY = e.getY();
+		if (e.getButton() == MouseEvent.BUTTON1) {
+			if (mouseReleasedCmd != null) {
+				mouseReleasedCmd.execute();
+			}
+		}
+		if (e.getButton() == MouseEvent.BUTTON2) {
+			if (mouseWheelReleasedCmd != null) {
+				mouseWheelReleasedCmd.execute();
+			}
+		}
+		if (e.getButton() == MouseEvent.BUTTON3) {
+			if (mouseRightReleasedCmd != null) {
+				mouseRightReleasedCmd.execute();
+			}
+		}
+	}
 
-    public void setMouseDraggedCmd(Command mouseDraggedCmd){
-        this.mouseDraggedCmd = mouseDraggedCmd;
-    }
+	/**
+	 * A method necessary from implementation. It must be overwrited by
+	 * subclasses.
+	 * @param e The mouse event.
+	 */
+	public void mouseWheelMoved(MouseWheelEvent e) {
+		wheelRotantion = e.getWheelRotation();
+		if (mouseWheelMovedCmd != null) {
+			mouseWheelMovedCmd.execute();
+		}
+	}
 
-    public Command getMouseReleasedCmd(){
-        return mouseReleasedCmd;
-    }
+	/**
+	 * Return mouse dragged command.
+	 * @return mouse dragged command
+	 */
+	public Command getMouseDraggedCmd() {
+		return mouseDraggedCmd;
+	}
 
-    public void setMouseReleasedCmd(Command mouseReleasedCmd){
-        this.mouseReleasedCmd = mouseReleasedCmd;
-    }
+	/**
+	 * Sets mouse whell moved command.
+	 * @param mouseWheelMovedCmd command
+	 */
+	public void setMouseWheelMovedCmd(Command mouseWheelMovedCmd) {
+		this.mouseWheelMovedCmd = mouseWheelMovedCmd;
+	}
 
-    public int getDCX(){
-        return dCX;
-    }
+	/**
+	 * Returns mouse wheel moved command.
+	 * @return mouse wheel moved command
+	 */
+	public Command getMouseWheelMovedCmd() {
+		return mouseWheelMovedCmd;
+	}
 
-    public int getDCY(){
-        return dCY;
-    }
+	/**
+	 * Sets mouse dragged command.
+	 * @param mouseDraggedCmd command
+	 */
+	public void setMouseDraggedCmd(Command mouseDraggedCmd) {
+		this.mouseDraggedCmd = mouseDraggedCmd;
+	}
 
-    public int getPCX(){
-        return pCX;
-    }
+	/**
+	 * Returns mouse released command.
+	 * @return mouse released command
+	 */
+	public Command getMouseReleasedCmd() {
+		return mouseReleasedCmd;
+	}
 
-    public int getPCY(){
-        return pCY;
-    }
+	/**
+	 * sets mouse released command.
+	 * @param mouseReleasedCmd command
+	 */
+	public void setMouseReleasedCmd(Command mouseReleasedCmd) {
+		this.mouseReleasedCmd = mouseReleasedCmd;
+	}
 
-    public int getRCX(){
-        return rCX;
-    }
+	/**
+	 * Returns dcx.
+	 * @return dcx
+	 */
+	public int getDCX() {
+		return dCX;
+	}
 
-    public int getRCY(){
-        return rCY;
-    }
+	/**
+	 * Returns dcy.
+	 * @return dcy
+	 */
+	public int getDCY() {
+		return dCY;
+	}
 
-    public int getWheelRotantion(){
-        return wheelRotantion;
-    }
+	/**
+	 * Returns pcx.
+	 * @return pcx
+	 */
+	public int getPCX() {
+		return pCX;
+	}
 
-    public Command getMouseWheelDraggedCmd(){
-        return mouseWheelDraggedCmd;
-    }
+	/**
+	 * Returns pcy.
+	 * @return pcy
+	 */
+	public int getPCY() {
+		return pCY;
+	}
 
-    public void setMouseWheelDraggedCmd(Command mouseWheelDraggedCmd){
-        this.mouseWheelDraggedCmd = mouseWheelDraggedCmd;
-    }
+	/**
+	 * Returns rcx.
+	 * @return rcx
+	 */
+	public int getRCX() {
+		return rCX;
+	}
 
-    public Command getMouseRightDraggedCmd(){
-        return mouseRightDraggedCmd;
-    }
+	/**
+	 * Returns rcy.
+	 * @return rcy
+	 */
+	public int getRCY() {
+		return rCY;
+	}
 
-    public void setMouseRightDraggedCmd(Command mouseRightDraggedCmd){
-        this.mouseRightDraggedCmd = mouseRightDraggedCmd;
-    }
+	/**
+	 * Return whell rotation.
+	 * @return whell rotation
+	 */
+	public int getWheelRotation() {
+		return wheelRotantion;
+	}
 
-    public Command getMouseWheelReleasedCmd(){
-        return mouseWheelReleasedCmd;
-    }
+	/**
+	 * Returns mouse whell dragged command.
+	 * @return mouse whell dragged command
+	 */
+	public Command getMouseWheelDraggedCmd() {
+		return mouseWheelDraggedCmd;
+	}
 
-    public void setMouseWheelReleasedCmd(Command mouseWheelReleasedCmd){
-        this.mouseWheelReleasedCmd = mouseWheelReleasedCmd;
-    }
+	/**
+	 * Sets mouse whell dragged command.
+	 * @param mouseWheelDraggedCmd command
+	 */
+	public void setMouseWheelDraggedCmd(Command mouseWheelDraggedCmd) {
+		this.mouseWheelDraggedCmd = mouseWheelDraggedCmd;
+	}
 
-    public Command getMouseRightReleasedCmd(){
-        return mouseRightReleasedCmd;
-    }
+	/**
+	 * Returns mouse right dragged command.
+	 * @return mouse right dragged command
+	 */
+	public Command getMouseRightDraggedCmd() {
+		return mouseRightDraggedCmd;
+	}
 
-    public void setMouseRightReleasedCmd(Command mouseRightReleasedCmd){
-        this.mouseRightReleasedCmd = mouseRightReleasedCmd;
-    }
+	/**
+	 * Sets mouse right dragged command.
+	 * @param mouseRightDraggedCmd command
+	 */
+	public void setMouseRightDraggedCmd(Command mouseRightDraggedCmd) {
+		this.mouseRightDraggedCmd = mouseRightDraggedCmd;
+	}
 
-    /**
-     * @return the fixedCoord
-     */
-    public double getFixedCoord(){
-        return fixedCoord;
-    }
+	/**
+	 * Returns mouse wheel released command.
+	 * @return mouse wheel released command
+	 */
+	public Command getMouseWheelReleasedCmd() {
+		return mouseWheelReleasedCmd;
+	}
 
-    /**
-     * @param fixedCoord the fixedCoord to set
-     */
-    public void setFixedCoord(double fixedCoord){
-        this.fixedCoord = fixedCoord;
-    }
+	/**
+	 * Sets mouse whell released command.
+	 * @param mouseWheelReleasedCmd command
+	 */
+	public void setMouseWheelReleasedCmd(Command mouseWheelReleasedCmd) {
+		this.mouseWheelReleasedCmd = mouseWheelReleasedCmd;
+	}
 
-    /**
-     * @return the workPlane
-     */
-    public int getWorkPlane(){
-        return workPlane;
-    }
+	/**
+	 * Return mouse right released command.
+	 * @return mouse right released command
+	 */
+	public Command getMouseRightReleasedCmd() {
+		return mouseRightReleasedCmd;
+	}
 
-    /**
-     * @param workPlane the workPlane to set
-     */
-    public void setWorkPlane(int workPlane){
-        this.workPlane = workPlane;
-    }
+	/**
+	 * Sets mouse right released command.
+	 * @param mouseRightReleasedCmd command
+	 */
+	public void setMouseRightReleasedCmd(Command mouseRightReleasedCmd) {
+		this.mouseRightReleasedCmd = mouseRightReleasedCmd;
+	}
 
-    /**
-     * Its returns a 3d worldPoint.
-     * @return: an IPoint3d
-     */
-    public IPoint3d getSpacePoint(){
-        IPoint3d wP3d = null;
-        Point2D p2d = this.getWorldPoint();
+	/**
+	 * @return the fixedCoord
+	 */
+	public double getFixedCoord() {
+		return fixedCoord;
+	}
 
-        switch(this.getWorkPlane()){
-            case 1: // work plane = XY / Z = constant
-            {
-                wP3d = new IPoint3d(p2d.getX(), p2d.getY(), this.fixedCoord);
-                break;
-            }
-            case 2: // work plane = XZ / Y = constant
-            {
-                wP3d = new IPoint3d(p2d.getX(), this.fixedCoord, p2d.getY());
-                break;
-            }
-            case 3: // work plane = YZ / X = constant
-            {
-                wP3d = new IPoint3d(this.fixedCoord, p2d.getY(), -1 * p2d.getX());
-                break;
-            }
-        }
+	/**
+	 * @param fixedCoord the fixedCoord to set
+	 */
+	public void setFixedCoord(double fixedCoord) {
+		this.fixedCoord = fixedCoord;
+	}
 
-        return wP3d;
-    }
+	/**
+	 * @return the workPlane
+	 */
+	public int getWorkPlane() {
+		return workPlane;
+	}
 
-//  ****************************************************************************************
-}// End of the Class
+	/**
+	 * @param workPlane the workPlane to set
+	 */
+	public void setWorkPlane(int workPlane) {
+		this.workPlane = workPlane;
+	}
+
+	/**
+	 * Its returns a 3d worldPoint.
+	 * @return an IPoint3d
+	 */
+	public IPoint3d getSpacePoint() {
+		IPoint3d wP3d = null;
+		Point2D p2d = this.getWorldPoint();
+
+		switch (this.getWorkPlane()) {
+		case 1: // work plane = XY / Z = constant
+			wP3d = new IPoint3d(p2d.getX(), p2d.getY(), this.fixedCoord);
+			break;
+		case 2: // work plane = XZ / Y = constant
+			wP3d = new IPoint3d(p2d.getX(), this.fixedCoord, p2d.getY());
+			break;
+		case 3: // work plane = YZ / X = constant
+			wP3d = new IPoint3d(this.fixedCoord, p2d.getY(), -1 * p2d.getX());
+			break;
+		default:
+			break;
+		}
+
+		return wP3d;
+	}
+
+}

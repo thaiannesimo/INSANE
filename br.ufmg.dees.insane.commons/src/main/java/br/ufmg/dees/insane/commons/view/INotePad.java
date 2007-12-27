@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2006
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -23,7 +23,6 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-
 package br.ufmg.dees.insane.commons.view;
 
 import java.awt.BorderLayout;
@@ -55,15 +54,11 @@ import javax.swing.JTextArea;
 import javax.swing.JTextField;
 
 /**
- * @author Penna, Samuel
- * @since august 2007 Adapted from "Bloco de Notas" Autor: Felipe Borges Alves
- *        Email: fbafelipe@zipmail.com.br
+ * @author Samuel Penna
+ * @since august 2007 Adapted from "Bloco de Notas" Felipe Borges Alves - fbafelipe@zipmail.com.br
  */
-public class INotePad extends JFrame implements ActionListener{
-	
-	/**
-	 * 
-	 */
+public class INotePad extends JFrame implements ActionListener {
+
 	private static final long serialVersionUID = 1L;
 	private static INotePad window;
 	private JMenuBar menuBar;
@@ -93,12 +88,16 @@ public class INotePad extends JFrame implements ActionListener{
 	private String path;
 	private String initial = "";
 	private Thread currentThread = new Thread();
-	
-	public INotePad(){
+
+	/**
+	 * Constructor.
+	 */
+	public INotePad() {
 		super("New File - INotePad");
-		this.addWindowListener(new WindowAdapter(){
-			
-			public void windowClosing(WindowEvent e){
+		this.addWindowListener(new WindowAdapter() {
+
+			@Override
+			public void windowClosing(WindowEvent e) {
 				setVisible(false);
 				dispose();
 				currentThread.interrupt();
@@ -108,111 +107,122 @@ public class INotePad extends JFrame implements ActionListener{
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
 		this.setSize(600, 410);
-		
+
 		Container container = getContentPane();
 		init();
 		container.add(panelTextArea);
 	}
-	
-	private void init(){
+
+	/**
+	 * Inits.
+	 */
+	private void init() {
 		menuBar = new JMenuBar();
 		setJMenuBar(menuBar);
-		
+
 		// menu File
 		menuFile = new JMenu("File");
 		menuFile.setMnemonic('F');
-		
+
 		menuItemNew = new JMenuItem("New");
 		menuItemNew.setMnemonic('N');
 		menuItemNew.addActionListener(this);
 		menuFile.add(menuItemNew);
-		
+
 		menuItemOpen = new JMenuItem("Abrir");
 		menuItemOpen.setMnemonic('A');
 		menuItemOpen.addActionListener(this);
 		menuFile.add(menuItemOpen);
-		
+
 		menuItemSave = new JMenuItem("Save");
 		menuItemSave.setMnemonic('S');
 		menuItemSave.addActionListener(this);
 		menuFile.add(menuItemSave);
-		
+
 		menuItemSavaAs = new JMenuItem("Save As");
 		menuItemSavaAs.setMnemonic('C');
 		menuItemSavaAs.addActionListener(this);
 		menuFile.add(menuItemSavaAs);
-		
+
 		menuFile.addSeparator();
-		
+
 		menuItemExit = new JMenuItem("Exit");
 		menuItemExit.setMnemonic('e');
 		menuItemExit.addActionListener(this);
 		menuFile.add(menuItemExit);
-		
+
 		// menu edit
 		menuEdit = new JMenu("Edit");
 		menuEdit.setMnemonic('E');
-		
+
 		menuItemSelectAll = new JMenuItem("Select All");
 		menuItemSelectAll.setMnemonic('t');
 		menuItemSelectAll.addActionListener(this);
 		menuEdit.add(menuItemSelectAll);
-		
+
 		menuItemTimeDate = new JMenuItem("Time/date");
 		menuItemTimeDate.setMnemonic('d');
 		menuItemTimeDate.addActionListener(this);
 		menuEdit.add(menuItemTimeDate);
-		
+
 		// menu search
 		menuSearch = new JMenu("Search");
 		menuSearch.setMnemonic('S');
-		
+
 		menuItemFind = new JMenuItem("Find...");
 		menuItemFind.setMnemonic('L');
 		menuItemFind.addActionListener(this);
 		menuSearch.add(menuItemFind);
-		
+
 		menuItemFindNext = new JMenuItem("Find next");
 		menuItemFindNext.setMnemonic('p');
 		menuItemFindNext.addActionListener(this);
 		menuSearch.add(menuItemFindNext);
-		
+
 		menuBar.add(menuFile);
 		menuBar.add(menuEdit);
 		menuBar.add(menuSearch);
-		
+
 		panelTextArea = new JPanel(new BorderLayout());
 		textArea = new JTextArea();
 		scroll = new JScrollPane(textArea);
 		panelTextArea.add(scroll, "Center");
-		
+
 		panel = new JPanel(new BorderLayout());
 		panelColLin = new JPanel(new GridLayout());
-		
+
 		columnTextField = new JTextField("Column: " + col + "     ");
 		columnTextField.setSize(100, 20);
 		columnTextField.setEditable(false);
 		lineTextFiled = new JTextField("Line: " + lin + "     ");
 		lineTextFiled.setSize(100, 20);
 		lineTextFiled.setEditable(false);
-		
+
 		panelColLin.add(columnTextField);
 		panelColLin.add(lineTextFiled);
 		panel.add(panelColLin, "West");
 		panelTextArea.add(panel, "South");
 	}
-	
-	public void load(){
+
+	/**
+	 * Loads.
+	 */
+	public void load() {
 		int load = 0, lin = 0, col = 0, tempPos = 0;
 		String txt;
-		while(true){
-			if(load != textArea.getSelectionEnd()){
+		while (true) {
+			if (load != textArea.getSelectionEnd()) {
 				txt = textArea.getText().substring(0, textArea.getSelectionEnd());
-				while(tempPos != -1){
+				while (tempPos != -1) {
 					tempPos = txt.indexOf("\n", tempPos + 1);
 					lin++;
 				}
-				tempPos = (txt.lastIndexOf("\n") != -1 ? txt.lastIndexOf("\n") + 1:0);
+				if (txt.lastIndexOf("\n") != -1) {
+					tempPos = txt.lastIndexOf("\n") + 1;
+				} else {
+					tempPos = 0;
+				}
+				
 				col = 1 + txt.substring(tempPos).length();
 				INotePad.lin = lin;
 				INotePad.col = col;
@@ -222,14 +232,17 @@ public class INotePad extends JFrame implements ActionListener{
 				tempPos = 0;
 				load = textArea.getSelectionEnd();
 			}
-			try{
+			try {
 				Thread.sleep(100);
-			}catch(Exception erro){
+			} catch (Exception erro) {
 			}
 		}
 	}
-	
-	private void newFile(){
+
+	/**
+	 * New File.
+	 */
+	private void newFile() {
 		this.textArea.setText("");
 		lin = 1;
 		col = 1;
@@ -238,169 +251,239 @@ public class INotePad extends JFrame implements ActionListener{
 		path = "";
 		initial = "";
 	}
-	
-	private void openFile(){
-		File arquivo = getFile();
-		if(arquivo != null){
-			try{
-				BufferedReader in = new BufferedReader(new FileReader(arquivo));
+
+	/**
+	 * Opens file.
+	 */
+	private void openFile() {
+		File file = getFile();
+		if (file != null) {
+			try {
+				BufferedReader in = new BufferedReader(new FileReader(file));
 				String str, str2 = "";
 				textArea.setText("");
-				while((str = in.readLine()) != null){
+				while ((str = in.readLine()) != null) {
 					str2 += str + "\n";
 				}
 				textArea.setText(str2.substring(0, str2.length() - 1));
 				textArea.select(0, 0);
-				int x = ((arquivo.getAbsoluteFile() + "").lastIndexOf("\\") == -1 ? (arquivo.getAbsoluteFile() + "").lastIndexOf("/"):(arquivo.getAbsoluteFile() + "").lastIndexOf("\\"));
-				folder = (arquivo + "").substring(0, x);
-				title = (arquivo + "").substring(x + 1);
+				int x = 0;
+				
+				if ((file.getAbsoluteFile() + "").lastIndexOf("\\") == -1) {
+					x = (file.getAbsoluteFile() + "").lastIndexOf("/");
+				} else {
+					x = (file.getAbsoluteFile() + "").lastIndexOf("\\");
+				}
+								
+				folder = (file + "").substring(0, x);
+				title = (file + "").substring(x + 1);
 				this.setTitle(title + " - INotePad");
-			}catch(IOException erro){
+			} catch (IOException erro) {
 				JOptionPane.showMessageDialog(null, erro, "An error has occurred!", JOptionPane.ERROR_MESSAGE);
 			}
 		}
 		initial = textArea.getText();
 	}
-	
-	private void save(){
+
+	/**
+	 * Saves.
+	 */
+	private void save() {
 		File file = setFile();
 		int x = -1;
-		if(file != null){
-			try{
-				x = ((file.getAbsoluteFile() + "").lastIndexOf("\\") == -1 ? (file.getAbsoluteFile() + "").lastIndexOf("/"):(file.getAbsoluteFile() + "").lastIndexOf("\\"));
+		if (file != null) {
+			try {
+				if ((file.getAbsoluteFile() + "").lastIndexOf("\\") == -1) {
+					x = (file.getAbsoluteFile() + "").lastIndexOf("/");
+				} else {
+					x = (file.getAbsoluteFile() + "").lastIndexOf("\\");
+				}
 				folder = (file.getAbsoluteFile() + "").substring(0, x + 1);
 				title = (file.getAbsoluteFile() + "").substring(x + 1);
-			}catch(Exception erro){
+			} catch (Exception erro) {
 				JOptionPane.showMessageDialog(null, erro, "An error has occurred!", JOptionPane.ERROR_MESSAGE);
 			}
 			this.setTitle(title + " - INotePad");
 			saveAs(folder + title + ".txt");
 		}
 	}
-	
-	private void saveAs(String arquivo){
-		if(folder == null){
+
+	/**
+	 * Saves as.
+	 * @param file file
+	 */
+	private void saveAs(String file) {
+		if (folder == null) {
 			save();
-		}else{
-			try{
-				BufferedWriter out = new BufferedWriter(new FileWriter(arquivo));
+		} else {
+			try {
+				BufferedWriter out = new BufferedWriter(new FileWriter(file));
 				out.write(textArea.getText());
 				out.close();
 				initial = textArea.getText();
-			}catch(IOException erro){
+			} catch (IOException erro) {
 				JOptionPane.showMessageDialog(null, erro, "An error has occurred!", JOptionPane.ERROR_MESSAGE);
 			}
 		}
 	}
-	
-	private void exit(){
-		if(initial.equals(textArea.getText())){
+
+	/**
+	 * Exits.
+	 */
+	private void exit() {
+		if (initial.equals(textArea.getText())) {
 			this.setVisible(false);
 			this.dispose();
-		}else{
+		} else {
 			int aux = JOptionPane.showConfirmDialog(null, "Save the file?", "Bloco de Notas", JOptionPane.YES_NO_CANCEL_OPTION);
-			if(aux == JOptionPane.YES_OPTION){
+			if (aux == JOptionPane.YES_OPTION) {
 				saveAs(folder + title);
 				this.setVisible(false);
 				this.dispose();
-			}else if(aux == JOptionPane.NO_OPTION){
+			} else if (aux == JOptionPane.NO_OPTION) {
 				this.setVisible(false);
 				this.dispose();
 			}
 		}
 		this.currentThread.interrupt();
 	}
-	
-	private void timeDate(){
-		Date data = new Date();
-		String txt = data.toString();
+
+	/**
+	 * Time and date.
+	 */
+	private void timeDate() {
+		Date date = new Date();
+		String txt = date.toString();
 		String txt2 = textArea.getText().substring(0, textArea.getSelectionStart()) + txt + textArea.getText().substring(textArea.getSelectionEnd());
 		textArea.setText(txt2);
 	}
-	
-	private void find(){
-		int pesquisa = 0, x = textArea.getSelectionEnd();
+
+	/**
+	 * Finds.
+	 */
+	private void find() {
+		int search = 0;
+		int x = textArea.getSelectionEnd();
 		String txt = textArea.getText().toLowerCase().substring(x);
-		path = JOptionPane.showInputDialog(null, "Find:", path == null ? "":path);
-		if(path != null){
+		String path2 = "";
+		if (path == null) {
+			path2 = "";
+		} else {
+			path2 = path;
+		}
+		
+		path = JOptionPane.showInputDialog(null, "Find:", path2);
+				
+		if (path != null) {
 			path = path.toLowerCase();
-			pesquisa = txt.indexOf(path);
-			if(pesquisa == -1){
+			search = txt.indexOf(path);
+			if (search == -1) {
 				JOptionPane.showMessageDialog(null, "Couldn't find \"" + path + "\"", "INotePad", JOptionPane.WARNING_MESSAGE);
-			}else{
-				textArea.select(x + pesquisa, x + pesquisa + path.length());
+			} else {
+				textArea.select(x + search, x + search + path.length());
 			}
 		}
 	}
-	
-	private void findNext(boolean inicio){
-		if(path == null){
+
+	/**
+	 * Finds next.
+	 * @param start start
+	 */
+	private void findNext(boolean start) {
+		if (path == null) {
 			find();
-		}else{
-			int pesquisa = 0, x = textArea.getSelectionEnd();
+		} else {
+			int search = 0;
+			int x = textArea.getSelectionEnd();
 			String txt = textArea.getText().toLowerCase().substring(x);
-			pesquisa = txt.indexOf(path);
-			if(pesquisa == -1){
+			search = txt.indexOf(path);
+			if (search == -1) {
 				JOptionPane.showMessageDialog(null, "Couldn't find \"" + path + "\"", "INotePad", JOptionPane.WARNING_MESSAGE);
-			}else{
-				textArea.select(x + pesquisa, x + pesquisa + path.length());
+			} else {
+				textArea.select(x + search, x + search + path.length());
 			}
 		}
 	}
-	
-	private File setFile(){
+
+	/**
+	 * Sets file.
+	 * @return file
+	 */
+	private File setFile() {
 		JFileChooser fileChooser = new JFileChooser();
 		fileChooser.setFileSelectionMode(JFileChooser.FILES_ONLY);
 		int result = fileChooser.showSaveDialog(this);
-		if(result == JFileChooser.CANCEL_OPTION)
+		if (result == JFileChooser.CANCEL_OPTION) {
 			return null;
-		else
+		} else {
 			return fileChooser.getSelectedFile();
+		}
 	}
-	
-	private File getFile(){
+
+	/**
+	 * Returns file.
+	 * @return file
+	 */
+	private File getFile() {
 		JFileChooser fileChooser = new JFileChooser();
 		fileChooser.setFileSelectionMode(JFileChooser.FILES_ONLY);
 		int result = fileChooser.showOpenDialog(this);
-		if(result == JFileChooser.CANCEL_OPTION)
+		if (result == JFileChooser.CANCEL_OPTION) {
 			return null;
-		else
+		} else {
 			return fileChooser.getSelectedFile();
+		}
 	}
 	
-	public void actionPerformed(ActionEvent e){
-		if(e.getSource() == menuItemNew)
+	/** {@inheritDoc} */
+	@Override
+	public void actionPerformed(ActionEvent e) {
+		if (e.getSource() == menuItemNew) {
 			newFile();
-		else if(e.getSource() == menuItemOpen)
+		} else if (e.getSource() == menuItemOpen) {
 			openFile();
-		else if(e.getSource() == menuItemSave)
+		} else if (e.getSource() == menuItemSave) {
 			saveAs(folder + title);
-		else if(e.getSource() == menuItemSavaAs)
+		} else if (e.getSource() == menuItemSavaAs) {
 			save();
-		else if(e.getSource() == menuItemExit)
+		} else if (e.getSource() == menuItemExit) {
 			exit();
-		else if(e.getSource() == menuItemSelectAll)
+		} else if (e.getSource() == menuItemSelectAll) {
 			textArea.selectAll();
-		else if(e.getSource() == menuItemTimeDate)
+		} else if (e.getSource() == menuItemTimeDate) {
 			timeDate();
-		else if(e.getSource() == menuItemFind)
+		} else if (e.getSource() == menuItemFind) {
 			find();
-		else if(e.getSource() == menuItemFindNext)
+		} else if (e.getSource() == menuItemFindNext) {
 			findNext(true);
+		}
 	}
-	
-	public JTextArea getTextArea(){
+
+	/**
+	 * Returns text area.
+	 * @return text area
+	 */
+	public JTextArea getTextArea() {
 		return textArea;
 	}
-	
-	public void setTextArea(JTextArea textArea){
+
+	/**
+	 * Sets text area.
+	 * @param textArea text area
+	 */
+	public void setTextArea(JTextArea textArea) {
 		this.textArea = textArea;
 	}
-	
-	public static void main(String args[]){
-		Thread r = new Thread(){
-			
-			public void run(){
+
+	/**
+	 * Main method.
+	 * @param args args
+	 */
+	public static void main(String[] args) {
+		Thread r = new Thread() {
+
+			@Override
+			public void run() {
 				window = new INotePad();
 				window.setVisible(true);
 				window.load();
@@ -408,14 +491,21 @@ public class INotePad extends JFrame implements ActionListener{
 		};
 		r.start();
 	}
-	
-	public Thread getCurrentThread(){
+
+	/**
+	 * Returns current thread.
+	 * @return current thread
+	 */
+	public Thread getCurrentThread() {
 		return currentThread;
 	}
-	
-	public void setCurrentThread(Thread current){
+
+	/**
+	 * Sets current thread.
+	 * @param current current thread
+	 */
+	public void setCurrentThread(Thread current) {
 		this.currentThread = current;
 	}
-//	***************************************************************************************
-}// end of this class
 
+}

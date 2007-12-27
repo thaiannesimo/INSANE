@@ -38,37 +38,37 @@ import br.ufmg.dees.insane.util.IVector;
 public abstract class IModal implements Serializable, Cloneable {
 	
 	/** A vector to store the eigenvalues. */
-	protected IVector lambda;
+	private IVector lambda;
 
 	/** A matrix to store the eigenvectors. */
-	protected IMatrix phi;
+	private IMatrix phi;
 
 	/** The first matrix of the modal system A*FI = LAMBDA*B*PHI. */
-	protected IMatrix a;
+	private IMatrix a;
 
 	/** The second matrix of the modal system A*FI = LAMBDA*B*PHI. */
-	protected IMatrix b;
+	private IMatrix b;
 
 	/** The number of eigenvalues to be find. */
-	protected int numOfModes;
+	private int numOfModes;
 
 	/** The precision in solving the eigenproblem. */
-	protected double precision;
+	private double precision;
 
 	/** The number of null eigen values. */
-	protected int numOfNullEigenValues;
+	private int numOfNullEigenValues;
 
 	/** The deflated matrix. */
-	protected IMatrix dynamicMatrix;
+	private IMatrix dynamicMatrix;
 
 	/** The truncation value below which the matrix A will be assumed singular. */
 	private final double truncationValue = 1e-06;
 
 	/** The standart spectral shift for symetric matrixes. */
-	protected byte spectralShift = 0;
+	private byte spectralShift = 0;
 
 	/** The Rayleigh norm to eigenvectors normalization. */
-	protected double rayleighNorm;
+	private double rayleighNorm;
 
 	/**
 	 * Obtains the solution of this modal problem.
@@ -79,8 +79,8 @@ public abstract class IModal implements Serializable, Cloneable {
 	 * Obtains the number of null eigenvalues for this modal problem.
 	 */
 	protected void numOfNullEigenValues() {
-		int i=0;
-		while(lambda.getElement(i)==0) {
+		int i = 0;
+		while (lambda.getElement(i) == 0) {
 			i++;
 			numOfNullEigenValues++;
 		}
@@ -88,15 +88,16 @@ public abstract class IModal implements Serializable, Cloneable {
 
 	/**
 	 * Gets the number of null eigenvalues of this modal problem.
+	 * @return the number of null eigenvalues of this modal problem
 	 */
 	public int getNumOfNullEigenValues() {
 		return numOfNullEigenValues;
 	}
 
-	/** 
+	/**
 	 * Deflates this matrix from the vector aux.<br>
-	 * @param aux1 is the eigenvector to be extracted from this.
-	 * @param aux2 the matrix to be deflated.
+	 * @param v is the eigenvector to be extracted from this.
+	 * @param m the matrix to be deflated.
 	 * @return the matrix deflated from the given vector.
 	 */
 	public static IMatrix matrixDeflator(IVector v, IMatrix m) {
@@ -105,10 +106,10 @@ public abstract class IModal implements Serializable, Cloneable {
 		IVector aux = new IVector(v.getSize());
 		aux.mul(v, m);
 		m.mul(v, aux);
-		m.scale(1/v.dot(aux));
+		m.scale(1 / v.dot(aux));
 		s.sub(m);
 		dm.mul(s);
-		return dm;		
+		return dm;
 	}
 
 	/** 
@@ -123,7 +124,7 @@ public abstract class IModal implements Serializable, Cloneable {
 		aux.mul(v1, b);
 		rayleighNorm = Math.sqrt(aux.dot(v1));
 
-		return v2.dot(aux)/aux.dot(v1);
+		return v2.dot(aux) / aux.dot(v1);
 	}
 
 	/**
@@ -150,7 +151,7 @@ public abstract class IModal implements Serializable, Cloneable {
 	public void setModalProblem(IMatrix aux1, IMatrix aux2) {
 		a = new IMatrix(aux1);
 		b = new IMatrix(aux2);
-		if(Math.abs(aux1.determinantLU())<truncationValue) {
+		if (Math.abs(aux1.determinantLU()) < truncationValue) {
 			a.add(b);
 			spectralShift = -1;
 		}
@@ -192,11 +193,125 @@ public abstract class IModal implements Serializable, Cloneable {
 	/**
 	 * Randomicaly generates the matrix phi.
 	 */
-	public void randomPhiGenerator()	{
+	public void randomPhiGenerator() {
 		phi = new IMatrix(a.getNumRow(), numOfModes);
-		for(int i=0; i<a.getNumRow(); i++)
-			for(int j=0; j<numOfModes; j++)
+		for (int i = 0; i < a.getNumRow(); i++) {
+			for (int j = 0; j < numOfModes; j++) {
 				phi.setElement(i, j, Math.random());
+			}
+		}
+	}
+
+	/**
+	 * @return the lambda
+	 */
+	public IVector getLambda() {
+		return lambda;
+	}
+
+	/**
+	 * @param lambda the lambda to set
+	 */
+	public void setLambda(IVector lambda) {
+		this.lambda = lambda;
+	}
+
+	/**
+	 * @return the phi
+	 */
+	public IMatrix getPhi() {
+		return phi;
+	}
+
+	/**
+	 * @param phi the phi to set
+	 */
+	public void setPhi(IMatrix phi) {
+		this.phi = phi;
+	}
+
+	/**
+	 * @return the a
+	 */
+	public IMatrix getA() {
+		return a;
+	}
+
+	/**
+	 * @param a the a to set
+	 */
+	public void setA(IMatrix a) {
+		this.a = a;
+	}
+
+	/**
+	 * @return the b
+	 */
+	public IMatrix getB() {
+		return b;
+	}
+
+	/**
+	 * @param b the b to set
+	 */
+	public void setB(IMatrix b) {
+		this.b = b;
+	}
+
+	/**
+	 * @return the dynamicMatrix
+	 */
+	public IMatrix getDynamicMatrix() {
+		return dynamicMatrix;
+	}
+
+	/**
+	 * @param dynamicMatrix the dynamicMatrix to set
+	 */
+	public void setDynamicMatrix(IMatrix dynamicMatrix) {
+		this.dynamicMatrix = dynamicMatrix;
+	}
+
+	/**
+	 * @return the spectralShift
+	 */
+	public byte getSpectralShift() {
+		return spectralShift;
+	}
+
+	/**
+	 * @param spectralShift the spectralShift to set
+	 */
+	public void setSpectralShift(byte spectralShift) {
+		this.spectralShift = spectralShift;
+	}
+
+	/**
+	 * @return the rayleighNorm
+	 */
+	public double getRayleighNorm() {
+		return rayleighNorm;
+	}
+
+	/**
+	 * @param rayleighNorm the rayleighNorm to set
+	 */
+	public void setRayleighNorm(double rayleighNorm) {
+		this.rayleighNorm = rayleighNorm;
+	}
+
+	/**
+	 * @return the truncationValue
+	 */
+	public double getTruncationValue() {
+		return truncationValue;
+	}
+
+	/**
+	 * @param numOfNullEigenValues the numOfNullEigenValues to set
+	 */
+	public void setNumOfNullEigenValues(int numOfNullEigenValues) {
+		this.numOfNullEigenValues = numOfNullEigenValues;
 	}
 
 }
