@@ -41,7 +41,7 @@ import br.ufmg.dees.insane.model.prep.ModelList;
 import br.ufmg.dees.insane.model.prep.geo.GeoPrepModel;
 import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
 import br.ufmg.dees.insane.ui.rich.geo.view.dialog.GeoModelListDialog;
-import br.ufmg.dees.insane.ui.rich.geo.view.dialog.LimitsSettingsDialog;
+import br.ufmg.dees.insane.ui.rich.prep.view.dialog.LimitsSettingsDialog;
 
 /**
  * The class creates a new geometric model.

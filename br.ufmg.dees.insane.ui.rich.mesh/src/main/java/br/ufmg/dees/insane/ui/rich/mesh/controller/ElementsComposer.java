@@ -801,6 +801,13 @@ public class ElementsComposer implements Composable {
 	public ArrayList<Draw> getFacesDrawList() {
 		return facesDrawList;
 	}
+	
+	/**
+	 * @return the linesDrawList
+	 */
+	public ArrayList<Draw> getLinesDrawList() {
+		return linesDrawList;
+	}	
 
 	/**
 	 * @return the closedFacesDrawList

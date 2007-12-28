@@ -65,6 +65,7 @@ public class MappingTriLinearDialog extends JDialog implements ActionListener {
 	private JComboBox elementType = new JComboBox();
 	private JPanel panelImage;
 	private int pointsByElement = 3;
+	private int pointsBySide = 2;
 	private String elemShape = "T3";
 	
 	private static ImageIcon imgT3 = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Shape_T3.gif"));
@@ -227,16 +228,19 @@ public class MappingTriLinearDialog extends JDialog implements ActionListener {
     		switch (elementType.getSelectedIndex()) {	
 			case 0:
 				pointsByElement = 3;
+				pointsBySide = 2;
 				elemShape = "T3";
 				this.updateImage(imgT3);
 				break; 	
 			case 1:
 				pointsByElement = 6;
+				pointsBySide = 3;
 				elemShape = "T6";
 				this.updateImage(imgT6);
 				break;
 			case 2:
 				pointsByElement = 10;
+				pointsBySide = 4;
 				elemShape = "T10";
 				this.updateImage(imgT10);
 				break;
@@ -275,6 +279,13 @@ public class MappingTriLinearDialog extends JDialog implements ActionListener {
 	 */
 	public int getPointsByElement() {
 		return this.pointsByElement;
+	}
+	
+	/**
+	 * @return the pointsBySide
+	 */
+	public int getPointsBySide() {
+		return pointsBySide;
 	}
 
 	/**

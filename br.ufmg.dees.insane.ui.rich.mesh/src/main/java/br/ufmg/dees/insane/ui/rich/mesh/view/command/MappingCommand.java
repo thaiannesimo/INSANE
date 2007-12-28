@@ -87,6 +87,7 @@ public class MappingCommand implements Command, Cloneable {
     private HalfEdgeDataStructure dataStructure;
     private ArrayList<Boundary> originalBoundaryList;
     private ArrayList<Vertex> newVertexList;
+    private ArrayList<Edge> newEdgeList;
     private ArrayList<Face> newFaceList;
     private MappingDialog mapLofBilDialog;
     private MappingTriLinearDialog mapTriLinearDialog;
@@ -114,6 +115,7 @@ public class MappingCommand implements Command, Cloneable {
     	this.dataStructure = meshModel.getDataStructure();
     	this.originalBoundaryList = new ArrayList<Boundary>(4);
     	this.newVertexList = new ArrayList<Vertex>();
+    	this.newEdgeList = new ArrayList<Edge>();
     	this.newFaceList = new ArrayList<Face>();
     	this.faceMap = null;
 	
@@ -211,16 +213,8 @@ public class MappingCommand implements Command, Cloneable {
     	        	} else {
     	        		this.makeBilinearMapping();
     	        	}
-    	        	
-    	    		// Clearing the model's boundary list.
-    	    		meshModel.getBoundaryList().clear();
-    	    		intFrame.updateMapMenuAndBar();
-    	    		
 
     	    		// Finishing the command
-    	    		dataStructure.removeFaceList(faceMap);
-    	    		controller.getMeshModel().update();
-    	    		controller.renumElements();
     	    		frame.addToUndo((Command) this.clone());
     	    		
     	    		SelectClearCommand cmd = new SelectClearCommand(intFrame);
@@ -254,7 +248,8 @@ public class MappingCommand implements Command, Cloneable {
 		Lofting mapLofting = null;
 		int nppe = mapLofBilDialog.getPointsByElement();
 		int net  = mapLofBilDialog.getTranversePoints();
-		
+		int nBpts = region.getBoundary1().getNumberOfPoints();
+
 		if ((nppe == 4) || (nppe == 8)) {
     		mapLofting = new LoftingToSerenQ(nppe, net, region);
 		} else if (nppe == 9) {
@@ -309,6 +304,18 @@ public class MappingCommand implements Command, Cloneable {
 		}
 		
 		
+		// Update the model e the drawing area.
+		this.updateView();
+		
+		// Verifying if the element choice is correct.
+		if ((nBpts - 1) % (mapLofBilDialog.getPointsBySide() - 1)  != 0) {
+	   		String msg = bundle.getString("cmdMakeBoundary_msg12") 
+	   					+ mapLofBilDialog.getElemShape() + bundle.getString("cmdMakeBoundary_msg13");
+    		frame.getStatusBar().addText(msg);
+        	JOptionPane.showMessageDialog(frame, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
+		}
+
+		
 		String msg = bundle.getString("cmdMakeRegion_msg1") + mapLofBilDialog.getElemShape();
 		frame.getStatusBar().addText(msg);
     }
@@ -328,6 +335,7 @@ public class MappingCommand implements Command, Cloneable {
 		
 		Trilinear mapTrilinear = null;
 		int nppe = mapTriLinearDialog.getPointsByElement();
+		int nBpts = region.getBoundary1().getNumberOfPoints();
 		
 		if ((nppe == 3) || (nppe == 6)) {
 			mapTrilinear = new TrilinearToSeren(nppe, region);
@@ -351,6 +359,17 @@ public class MappingCommand implements Command, Cloneable {
 			this.makeNewFace(mapEl);
 		}
 		
+		// Update the model e the drawing area.
+		this.updateView();
+		
+		// Verifying if the element choice is correct.
+		if ((nBpts - 1) % (mapTriLinearDialog.getPointsBySide() - 1)  != 0) {
+	   		String msg = bundle.getString("cmdMakeBoundary_msg12") 
+	   					+ mapTriLinearDialog.getElemShape() + bundle.getString("cmdMakeBoundary_msg13");
+    		frame.getStatusBar().addText(msg);
+        	JOptionPane.showMessageDialog(frame, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
+		}
+		
 		String msg = bundle.getString("cmdMakeRegion_msg2") + mapTriLinearDialog.getElemShape();
 		frame.getStatusBar().addText(msg);
     }    
@@ -371,6 +390,8 @@ public class MappingCommand implements Command, Cloneable {
 		
 		Bilinear mapBilinear = null;
 		int nppe = mapLofBilDialog.getPointsByElement();
+		int nB13pts = region.getBoundary1().getNumberOfPoints();
+		int nB24pts = region.getBoundary2().getNumberOfPoints();
 		
 		if ((nppe == 4) || (nppe == 8)) {
     		mapBilinear = new BilinearToSerenQ(nppe, region);
@@ -396,6 +417,18 @@ public class MappingCommand implements Command, Cloneable {
 		for (int i = 0; i < mapBilinear.getElements().size(); i++) {
 			MapElement mapEl = mapBilinear.getElements().get(i);
 			this.makeNewFace(mapEl);
+		}
+		
+		// Update the model e the drawing area.
+		this.updateView();
+		
+		// Verifying if the element choice is correct.
+		if (((nB13pts - 1) % (mapLofBilDialog.getPointsBySide() - 1)  != 0) 
+		 || ((nB24pts - 1) % (mapLofBilDialog.getPointsBySide() - 1)  != 0)) {
+	   		String msg = bundle.getString("cmdMakeBoundary_msg12") 
+	   					+ mapLofBilDialog.getElemShape() + bundle.getString("cmdMakeBoundary_msg13");
+    		frame.getStatusBar().addText(msg);
+        	JOptionPane.showMessageDialog(frame, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
 		}
 		
 		String msg = bundle.getString("cmdMakeRegion_msg3") + mapLofBilDialog.getElemShape();
@@ -427,16 +460,31 @@ public class MappingCommand implements Command, Cloneable {
 	private Boolean verifyLoftingBoundary() {
 		
 		Boolean key = false;
+		Boundary b0 = originalBoundaryList.get(0);
+		Boundary b1 = originalBoundaryList.get(1);
 		
-		int nPointsB1 = originalBoundaryList.get(0).getNumberOfPoints();
-		int nPointsB2 = originalBoundaryList.get(1).getNumberOfPoints();
-		if (nPointsB1 == nPointsB2) {
+		int nPointsB0 = b0.getNumberOfPoints();
+		int nPointsB1 = b1.getNumberOfPoints();
+		
+		if (nPointsB0 == nPointsB1) {
+			key = true;
+		} else if (nPointsB0 == 1 && nPointsB1 > 1) {
+			Vertex v0 = b0.getVertexBoundary().get(0);
+			for (int i = 1; i < nPointsB1; i++) {
+				b0.addVertex(v0);
+			}
+			key = true;
+		} else if (nPointsB1 == 1  && nPointsB0 > 1) {
+			Vertex v0 = b1.getVertexBoundary().get(0); 
+			for (int i = 1; i < nPointsB0; i++) {
+				b1.addVertex(v0);
+			}
 			key = true;
 		} else {
 			String msg = bundle.getString("cmdMakeBoundary_msg6")
 	   		    + "\n" + bundle.getString("cmdMakeBoundary_msg10") + "\n"
-	   			+ "\n" + bundle.getString("cmdMakeBoundary_msg8")   + "1 = " + nPointsB1 + bundle.getString("cmdMakeBoundary_msg9")
-	   			+ "    " + bundle.getString("cmdMakeBoundary_msg8") + "2 = " + nPointsB2 + bundle.getString("cmdMakeBoundary_msg9");
+	   			+ "\n" + bundle.getString("cmdMakeBoundary_msg8")   + "1 = " + nPointsB0 + bundle.getString("cmdMakeBoundary_msg9")
+	   			+ "    " + bundle.getString("cmdMakeBoundary_msg8") + "2 = " + nPointsB1 + bundle.getString("cmdMakeBoundary_msg9");
     		frame.getStatusBar().addText(msg);
         	JOptionPane.showMessageDialog(frame, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
         	
@@ -458,12 +506,42 @@ public class MappingCommand implements Command, Cloneable {
 		
 		Boolean key = false;
 		
-		int nPointsB1 = originalBoundaryList.get(0).getNumberOfPoints();
-		int nPointsB2 = originalBoundaryList.get(1).getNumberOfPoints();
-		int nPointsB3 = originalBoundaryList.get(2).getNumberOfPoints();
-		int nPointsB4 = originalBoundaryList.get(3).getNumberOfPoints();
+		Boundary b1 = originalBoundaryList.get(0);
+		Boundary b2 = originalBoundaryList.get(1);
+		Boundary b3 = originalBoundaryList.get(2);
+		Boundary b4 = originalBoundaryList.get(3);
+		
+		int nPointsB1 = b1.getNumberOfPoints();
+		int nPointsB2 = b2.getNumberOfPoints();
+		int nPointsB3 = b3.getNumberOfPoints();
+		int nPointsB4 = b4.getNumberOfPoints();
+		
 		if ((nPointsB1 == nPointsB3) && (nPointsB2 == nPointsB4)) {
 			key = true;
+		} else if (nPointsB1 == 1 && nPointsB3 > 1) {
+			Vertex v0 = b1.getVertexBoundary().get(0);
+			for (int i = 1; i < nPointsB3; i++) {
+				b1.addVertex(v0);
+			}
+			key = true;	
+		} else if (nPointsB3 == 1 && nPointsB1 > 1) {
+			Vertex v0 = b3.getVertexBoundary().get(0);
+			for (int i = 1; i < nPointsB1; i++) {
+				b3.addVertex(v0);
+			}
+			key = true;	
+		} else if (nPointsB2 == 1 && nPointsB4 > 1) {
+			Vertex v0 = b2.getVertexBoundary().get(0);
+			for (int i = 1; i < nPointsB4; i++) {
+				b2.addVertex(v0);
+			}
+			key = true;
+		} else if (nPointsB4 == 1 && nPointsB2 > 1) {
+			Vertex v0 = b4.getVertexBoundary().get(0);
+			for (int i = 1; i < nPointsB2; i++) {
+				b4.addVertex(v0);
+			}
+			key = true;				
 		} else {
 			String msg = bundle.getString("cmdMakeBoundary_msg6")
 	   		    + "\n" + bundle.getString("cmdMakeBoundary_msg7") + "\n"
@@ -548,7 +626,12 @@ public class MappingCommand implements Command, Cloneable {
 			if (!vertexFace.contains(v2)) {
 				vertexFace.add(v2);
 			}
-			edgesList.add(opME.makeEdge(v1, v2));
+			Edge newEdge = opME.makeEdge(v1, v2);
+			edgesList.add(newEdge);
+			
+			if (!newEdgeList.contains(newEdge)) {
+				newEdgeList.add(newEdge);
+			}
 		}
 
 
@@ -592,13 +675,17 @@ public class MappingCommand implements Command, Cloneable {
     public void undo() {
 
     	controller.getSelection().add(faceMap);
-
-    	for (int j = 0; j < newFaceList.size(); j++) { 
-    		controller.remove(newFaceList.get(j)); 
+    	
+    	for (int i = 0; i < newFaceList.size(); i++) { 
+    		dataStructure.removeFaceList(newFaceList.get(i));
     	}
     	
-    	for (int i = 0; i < newVertexList.size(); i++) { 
-    		controller.remove(newVertexList.get(i)); 
+    	for (int j = 0; j < newEdgeList.size(); j++) { 
+    		dataStructure.removeEdgeList(newEdgeList.get(j));
+    	}
+    	
+    	for (int k = 0; k < newVertexList.size(); k++) { 
+    		dataStructure.removeVertexList(newVertexList.get(k));
     	}
     	
 		OpEulerMF opMF = new OpEulerMF(dataStructure);
@@ -608,6 +695,21 @@ public class MappingCommand implements Command, Cloneable {
 		controller.getMeshModel().update();
 		
     }
+    
+//*****************************************************************************
+    
+    /**
+     * Updates the drawing area and the model.
+     */
+    private void updateView() {
+		meshModel.getBoundaryList().clear();
+		intFrame.updateMapMenuAndBar();
+		
+		dataStructure.removeFaceList(faceMap);
+		controller.getMeshModel().update();
+		controller.renumElements();
+    }
+    
     
 //*****************************************************************************
 	

@@ -73,6 +73,7 @@ import br.ufmg.dees.insane.model.prep.PrepModel;
 import br.ufmg.dees.insane.model.prep.geo.GeoPrepModel;
 import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
 import br.ufmg.dees.insane.ui.rich.geo.view.command.SaveOnExitCommand;
+import br.ufmg.dees.insane.ui.rich.prep.view.dialog.LimitsSettingsDialog;
 
 /**
  * A class representing creation dialog on screen.<br>

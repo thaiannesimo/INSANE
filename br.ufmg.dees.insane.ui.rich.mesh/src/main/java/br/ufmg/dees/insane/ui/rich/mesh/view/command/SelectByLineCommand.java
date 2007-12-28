@@ -39,8 +39,10 @@ import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.draw.AreaGPDraw;
 import br.ufmg.dees.insane.draw.Draw;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
+import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 import br.ufmg.dees.insane.util.IPoint3d;
 
@@ -52,17 +54,17 @@ import br.ufmg.dees.insane.util.IPoint3d;
  */
 public class SelectByLineCommand implements Command {
 
-	private final InternalInterfaceMesh	intFrame;
-	private final InsaneInterface		frame;
-	private final MeshPrepController	controller;
-	private final DrawingArea			da;
-	private final ArrayList<Draw>		openFacesDrawList;
-	private final ArrayList<Object>		selection;
-	private Line2D.Double				ln2d, ln2dTemp;
-	private int							clicks	= 0;
-	private Point2D						lnP1, lnP2;
-	private final ResourceBundle		bundle;
-	private int							cont;
+	private InternalInterfaceMesh	intFrame;
+	private InsaneInterface			frame;
+	private MeshPrepController		controller;
+	private DrawingArea				da;
+	private ArrayList<Draw>			openFacesDrawList, linesDrawList;
+	private ArrayList<Object>		selection;
+	private Line2D.Double			ln2d, ln2dTemp;
+	private int						clicks	= 0;
+	private Point2D					lnP1, lnP2;
+	private ResourceBundle			bundle;
+	private int						cont;
 
 // *****************************************************************************
 
@@ -77,6 +79,7 @@ public class SelectByLineCommand implements Command {
 		this.controller = (MeshPrepController) this.intFrame.getView().getController();
 		this.selection = this.controller.getSelection();
 		this.openFacesDrawList = this.controller.getOpenedFacesDraw();
+		this.linesDrawList = this.controller.getLinesDraw();
 		this.cont = 0;
 		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 	}
@@ -125,9 +128,18 @@ public class SelectByLineCommand implements Command {
 			ListIterator<Draw> itr;
 			itr = openFacesDrawList.listIterator();
 			while (itr.hasNext()) {
-				verifyDraw(itr.next());
+				verifyFacesDraw(itr.next());
 			}
 		}
+		
+		if (state.getFaceVisualizable().isSelectable()) {
+			ListIterator<Draw> itr;
+			itr = linesDrawList.listIterator();
+			while (itr.hasNext()) {
+				verifyEdgesDraw(itr.next());
+			}
+		}
+		
 		if (cont > 0) {
 			frame.getStatusBar().addText(cont + bundle.getString("cmdSelect_msg4"));
 		} else {
@@ -141,7 +153,7 @@ public class SelectByLineCommand implements Command {
 	 * Verify if the line intercepts the draw.
 	 * @param draw A kind of draw
 	 */
-	private void verifyDraw(Draw draw) {
+	private void verifyFacesDraw(Draw draw) {
 		ArrayList<Polygon> facePolygons   = ((AreaGPDraw) draw).getFacePolygons();
 		ArrayList<Point>   polygonsPoints = ((AreaGPDraw) draw).getPolygonPoints(facePolygons.get(0));
 		
@@ -160,6 +172,34 @@ public class SelectByLineCommand implements Command {
 			cont++;
 		}
 	}
+	
+	// ****************************************************************************
+
+	/** 
+	 * Verify if the line intercepts the draw.
+	 * @param draw A kind of draw
+	 */
+	private void verifyEdgesDraw(Draw draw) {
+		Point p1, p2;
+		Edge edge;
+		int index;
+
+		edge = (Edge) draw.getRepresents();
+		p1 = InquiryView.getPointTransformed(intFrame.getView(), edge.getVStart().getCoords());
+		p2 = InquiryView.getPointTransformed(intFrame.getView(), edge.getVEnd().getCoords());
+		ln2d = new Line2D.Double(da.getWorldPoint(p1), da.getWorldPoint(p2));
+		if (ln2dTemp.intersectsLine(ln2d)) {
+			if (draw.isSelected()) {
+				draw.setSelected(false);
+				index = selection.indexOf(draw.getRepresents());
+				selection.remove(index);
+			} else {
+				draw.setSelected(true);
+				selection.add(draw.getRepresents());
+			}
+			cont++;
+		}
+	}	
 
 // ****************************************************************************
 

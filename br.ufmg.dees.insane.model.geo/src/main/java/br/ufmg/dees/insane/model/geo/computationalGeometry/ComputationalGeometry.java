@@ -472,17 +472,14 @@ public final class ComputationalGeometry {
 			p1 = new IPoint3d(v1.getCoords().getX(), v1.getCoords().getY(), 0);
 			p2 = new IPoint3d(v2.getCoords().getX(), v2.getCoords().getY(), 0);
 			p3 = new IPoint3d(v3.getCoords().getX(), v3.getCoords().getY(), 0);
-			System.out.println("ComputationalGeometry >> The vectors are on XY Plane.");
 		} else if (deltaY == 0) { // XZ plane
 			p1 = new IPoint3d(v1.getCoords().getX(), -v1.getCoords().getZ(), 0);
 			p2 = new IPoint3d(v2.getCoords().getX(), -v2.getCoords().getZ(), 0);
 			p3 = new IPoint3d(v3.getCoords().getX(), -v3.getCoords().getZ(), 0);
-			System.out.println("ComputationalGeometry >> The vectors are on XZ Plane.");
 		} else if (deltaX == 0) { // YZ plane
 			p1 = new IPoint3d(v1.getCoords().getY(), v1.getCoords().getZ(), 0);
 			p2 = new IPoint3d(v2.getCoords().getY(), v2.getCoords().getZ(), 0);
 			p3 = new IPoint3d(v3.getCoords().getY(), v3.getCoords().getZ(), 0);
-			System.out.println("ComputationalGeometry >> The vectors are on YZ Plane.");
 		}
 		
 		IMatrix m = new IMatrix(3, 3);

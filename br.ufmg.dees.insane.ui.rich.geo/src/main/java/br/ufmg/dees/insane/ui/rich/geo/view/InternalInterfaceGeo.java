@@ -1,9 +1,35 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
 package br.ufmg.dees.insane.ui.rich.geo.view;
 
 import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
+import java.text.DecimalFormat;
 import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.Locale;
@@ -72,11 +98,9 @@ import br.ufmg.dees.insane.ui.rich.geo.view.command.DrawRectangleCommand;
 import br.ufmg.dees.insane.ui.rich.geo.view.command.DrawRegionCommand;
 import br.ufmg.dees.insane.ui.rich.geo.view.command.ExitCommand;
 import br.ufmg.dees.insane.ui.rich.geo.view.command.GeoModelListCommand;
-import br.ufmg.dees.insane.ui.rich.geo.view.command.GridSettingsCommand;
 import br.ufmg.dees.insane.ui.rich.geo.view.command.HideSelectedCommand;
 import br.ufmg.dees.insane.ui.rich.geo.view.command.InquiryCommand;
 import br.ufmg.dees.insane.ui.rich.geo.view.command.JoinFramesCommand;
-import br.ufmg.dees.insane.ui.rich.geo.view.command.LimitsSettingsCommand;
 import br.ufmg.dees.insane.ui.rich.geo.view.command.ListElementsCommand;
 import br.ufmg.dees.insane.ui.rich.geo.view.command.MirrorCommand;
 import br.ufmg.dees.insane.ui.rich.geo.view.command.MoveFramesCommand;
@@ -115,8 +139,10 @@ import br.ufmg.dees.insane.ui.rich.geo.view.command.ShowAllCommand;
 import br.ufmg.dees.insane.ui.rich.geo.view.command.ShowOnlyCommand;
 import br.ufmg.dees.insane.ui.rich.geo.view.dialog.DecimalField;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.GridSettingsCommand;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.LimitsSettingsCommand;
 
-//  ****************************************************************************
+// ****************************************************************************
 /**
  * This class makes an Intenal Interface to Prep Module.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
@@ -125,338 +151,341 @@ import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
  */
 public class InternalInterfaceGeo extends InsaneInternalInterface {
 
-	private static final long serialVersionUID = 1L;
-	private Locale currentLocale;
-	private static DecimalField dcf_angIncr = new DecimalField();
-	private static DecimalField zCoord = new DecimalField();
-	private static JLabel lbl_zCoord = new JLabel();
+	private static final long	serialVersionUID		= 1L;
+	private Locale				currentLocale;
+	private static DecimalField	dcfAngIncr				= new DecimalField();
+	private static DecimalField	zCoord					= new DecimalField();
+	private static JLabel		lblZcoord				= new JLabel();
 
-	// File Commands 
-	private final Command cmdOpen = new OpenCommand(this);
-	private final Command cmdSaveFile = new SaveFileCommand(this);
-	private final Command cmdSaveFileAs = new SaveFileAsCommand(this);
-	private final Command cmdClose = new CloseCommand(this);
-	private final Command cmdExit = new ExitCommand(this);
-	private final Command cmdNewModel = new NewGeoModelCommand((InsaneInterface) this.getOwner());
+	// File Commands
+	private Command				cmdOpen					= new OpenCommand(this);
+	private Command				cmdSaveFile				= new SaveFileCommand(this);
+	private Command				cmdSaveFileAs			= new SaveFileAsCommand(this);
+	private Command				cmdClose				= new CloseCommand(this);
+	private Command				cmdExit					= new ExitCommand(this);
+	private Command				cmdNewModel				= new NewGeoModelCommand((InsaneInterface) this.getOwner());
 
 	// Windows Commands
-	private final Command cmdTileView = new TileViewCommand(this);
-	private final Command cmdCascadeView = new CascadeViewCommand(this);
-	private final Command cmdAddView = new NewViewCommand(this);
-	private final Command cmdModelView = new GeoModelListCommand(this);
+	private Command				cmdTileView				= new TileViewCommand(this);
+	private Command				cmdCascadeView			= new CascadeViewCommand(this);
+	private Command				cmdAddView				= new NewViewCommand(this);
+	private Command				cmdModelView			= new GeoModelListCommand(this);
 
 	// View Commands
-	private final Command cmdPan = new SetMoveMouseCommand(this);
-	private final Command cmdZoom = new ZoomCommand(this);
-	private final Command cmdZoomIn = new ZoomInCommand(this);
-	private final Command cmdZoomOut = new ZoomOutCommand(this);
-	private final Command cmdZoomWheel = new ZoomWheelCommand(this);
-	private final Command cmdZoomFit = new FitCommand(this);
-	private final Command cmdZoomAll = new ZoomAllCommand(this);
-	private final Command cmdLastZoom = new LastZoomCommand(this);
-	private final Command cmdRedraw = new CancelCommand(this);
-	private final Command cmdSetPlanXY = new SetPlanXYCommand(this);
-	private final Command cmdSetPlanXZ = new SetPlanXZCommand(this);
-	private final Command cmdSetPlanYZ = new SetPlanYZCommand(this);
-	private final Command cmdRotationX = new SetRotationXCommand(this);
-	private final Command cmdRotationY = new SetRotationYCommand(this);
-	private final Command cmdRotationZ = new SetRotationZCommand(this);
-	private final Command cmdPerspectiveSE = new SetPerspectiveSECommand(this);
-	private final Command cmdPerspectiveSW = new SetPerspectiveSWCommand(this);
-	private final Command cmdShowOnly = new ShowOnlyCommand(this);
-	private final Command cmdHideSelected = new HideSelectedCommand(this);
-	private final Command cmdShowAll = new ShowAllCommand(this);
-	private final Command setScaleMouseCmd = new SetScaleMouseCommand(this);
-	private final Command setRotationMouseCmd = new SetRotationMouseCommand(this);
-	private final Command setSpinMouseCmd = new SetSpinMouseCommand(this);
+	private Command				cmdPan					= new SetMoveMouseCommand(this);
+	private Command				cmdZoom					= new ZoomCommand(this);
+	private Command				cmdZoomIn				= new ZoomInCommand(this);
+	private Command				cmdZoomOut				= new ZoomOutCommand(this);
+	private Command				cmdZoomWheel			= new ZoomWheelCommand(this);
+	private Command				cmdZoomFit				= new FitCommand(this);
+	private Command				cmdZoomAll				= new ZoomAllCommand(this);
+	private Command				cmdLastZoom				= new LastZoomCommand(this);
+	private Command				cmdRedraw				= new CancelCommand(this);
+	private Command				cmdSetPlanXY			= new SetPlanXYCommand(this);
+	private Command				cmdSetPlanXZ			= new SetPlanXZCommand(this);
+	private Command				cmdSetPlanYZ			= new SetPlanYZCommand(this);
+	private Command				cmdRotationX			= new SetRotationXCommand(this);
+	private Command				cmdRotationY			= new SetRotationYCommand(this);
+	private Command				cmdRotationZ			= new SetRotationZCommand(this);
+	private Command				cmdPerspectiveSE		= new SetPerspectiveSECommand(this);
+	private Command				cmdPerspectiveSW		= new SetPerspectiveSWCommand(this);
+	private Command				cmdShowOnly				= new ShowOnlyCommand(this);
+	private Command				cmdHideSelected			= new HideSelectedCommand(this);
+	private Command				cmdShowAll				= new ShowAllCommand(this);
+	private Command				setScaleMouseCmd		= new SetScaleMouseCommand(this);
+	private Command				setRotationMouseCmd		= new SetRotationMouseCommand(this);
+	private Command				setSpinMouseCmd			= new SetSpinMouseCommand(this);
 
 	// Modify Commands
-	private final Command cmdCancel = new CancelCommand(this);
-	private final Command cmdCopyObj = new SetCopyObjCommand(this);
-	private final Command cmdMoveObj = new SetMoveObjCommand(this);
-	private final Command cmdMirror = new MirrorCommand(this);
-	private final Command cmdRotate = new RotateCommand(this);
-	private final Command cmdScale = new ScaleCommand(this);
-	private final Command cmdDelete = new DeleteCommand(this);
-	private final Command cmdDistance = new SetDistanceCommand(this);
-	private final Command cmdOffset = new OffSetCommand(this);
-	private final Command cmdMoveEdge = new MoveFramesCommand(this);
-	private final Command cmdMoveVertex = new MoveNodesCommand(this);
-	private final Command cmdStretch = new SetStretchCommand(this);
-	private final Command cmdBreakAt = new BreakAtCommand(this);
-	private final Command cmdBreakRelative = new BreakRelativeCommand(this);
-	private final Command cmdBreakAtLineInters = new BreakAtLinesIntersectionCommand(this);
-	private final Command cmdJoinFrames = new JoinFramesCommand(this);
-	private final Command cmdDivideFrames = new DivideEdgesCommand(this);
-	private final Command cmdMakeHole = new SetHoleCommand(this);
-	private final Command cmdMakeCircularHole = new SetHoleCirCommand(this);
-	private final Command cmdMakeRetangularHole = new SetHoleRectCommand(this);
-	private final Command cmdRemoveHole = new SetRemoveHoleCommand(this);
+	private Command				cmdCancel				= new CancelCommand(this);
+	private Command				cmdCopyObj				= new SetCopyObjCommand(this);
+	private Command				cmdMoveObj				= new SetMoveObjCommand(this);
+	private Command				cmdMirror				= new MirrorCommand(this);
+	private Command				cmdRotate				= new RotateCommand(this);
+	private Command				cmdScale				= new ScaleCommand(this);
+	private Command				cmdDelete				= new DeleteCommand(this);
+	private Command				cmdDistance				= new SetDistanceCommand(this);
+	private Command				cmdOffset				= new OffSetCommand(this);
+	private Command				cmdMoveEdge				= new MoveFramesCommand(this);
+	private Command				cmdMoveVertex			= new MoveNodesCommand(this);
+	private Command				cmdStretch				= new SetStretchCommand(this);
+	private Command				cmdBreakAt				= new BreakAtCommand(this);
+	private Command				cmdBreakRelative		= new BreakRelativeCommand(this);
+	private Command				cmdBreakAtLineInters	= new BreakAtLinesIntersectionCommand(this);
+	private Command				cmdJoinFrames			= new JoinFramesCommand(this);
+	private Command				cmdDivideFrames			= new DivideEdgesCommand(this);
+	private Command				cmdMakeHole				= new SetHoleCommand(this);
+	private Command				cmdMakeCircularHole		= new SetHoleCirCommand(this);
+	private Command				cmdMakeRetangularHole	= new SetHoleRectCommand(this);
+	private Command				cmdRemoveHole			= new SetRemoveHoleCommand(this);
 
 	// Draw Commands
-	private final Command cmdPolyEdge = new DrawPolyLineCommand(this);
-	private final Command cmdEdge = new DrawLineCommand(this);
-	private final Command cmdVertex = new DrawPointCommand(this);
-	private final Command cmdRegion = new DrawRegionCommand(this);
-	private final Command cmdFace = new DrawFaceCommand(this);
-	private final Command cmdFaceCir = new DrawFaceCirCommand(this);
-	private final Command cmdDrawBeam = new DrawBeamCommand(this);
-	private final Command cmdDrawFrame = new DrawFrameCommand(this);
-	private final Command cmdDrawGrid = new DrawGridCommand(this);
-	private final Command cmdDrawRectangle = new DrawRectangleCommand(this);
-	private final Command cmdDrawQuadCurve = new DrawQuadCurveCommand(this);
-	private final Command cmdDrawCubicCurve = new DrawCubicCurveCommand(this);
-	private final Command cmdDrawCircle = new DrawCircleCommand(this);
-	private final Command cmdDrawArc = new DrawArcCommand(this);
+	private Command				cmdPolyEdge				= new DrawPolyLineCommand(this);
+	private Command				cmdEdge					= new DrawLineCommand(this);
+	private Command				cmdVertex				= new DrawPointCommand(this);
+	private Command				cmdRegion				= new DrawRegionCommand(this);
+	private Command				cmdFace					= new DrawFaceCommand(this);
+	private Command				cmdFaceCir				= new DrawFaceCirCommand(this);
+	private Command				cmdDrawBeam				= new DrawBeamCommand(this);
+	private Command				cmdDrawFrame			= new DrawFrameCommand(this);
+	private Command				cmdDrawGrid				= new DrawGridCommand(this);
+	private Command				cmdDrawRectangle		= new DrawRectangleCommand(this);
+	private Command				cmdDrawQuadCurve		= new DrawQuadCurveCommand(this);
+	private Command				cmdDrawCubicCurve		= new DrawCubicCurveCommand(this);
+	private Command				cmdDrawCircle			= new DrawCircleCommand(this);
+	private Command				cmdDrawArc				= new DrawArcCommand(this);
 
 	// Settings Commands
-	private final Command cmdSettings = new SettingsCommand(this);
-	private final Command cmdLimitsSettings = new LimitsSettingsCommand(this);
-	private final Command cmdGridSettings = new GridSettingsCommand(this);
-	private final Command cmdAxisSettings = new AxisSettingsCommand(this);
-	private final Command cmdColorsSettings = new ColorsSettingsCommand(this);
+	private Command				cmdSettings				= new SettingsCommand(this);
+	private Command				cmdLimitsSettings		= new LimitsSettingsCommand(this);
+	private Command				cmdGridSettings			= new GridSettingsCommand(this);
+	private Command				cmdAxisSettings			= new AxisSettingsCommand(this);
+	private Command				cmdColorsSettings		= new ColorsSettingsCommand(this);
 
 	// Select Commands
-	private final Command cmdSelectObj = new SetSelectCommand(this);
-	private final Command cmdSelectByLine = new SetSelectByLineCommand(this);
-	private final Command cmdSelectByWindow = new SetSelectByWindowCommand(this);
-	private final Command cmdSelectAll = new SelectAllCommand(this);
-	private final Command cmdSelectAllFaces = new SelectAllFacesCommand(this);
-	private final Command cmdSelectAllEdges = new SelectAllEdgesCommand(this);
-	private final Command cmdSelectAllVertex = new SelectAllVertexCommand(this);
-	private final Command cmdSelectClear = new SelectClearCommand(this);
-	private final Command cmdSelectOnlyVertex = new SetSelectVertexCommand(this);
-	private final Command cmdSelectOnlyEdges = new SetSelectEdgesCommand(this);
-	private final Command cmdSelectOnlyFaces = new SetSelectFacesCommand(this);
+	private Command				cmdSelectObj			= new SetSelectCommand(this);
+	private Command				cmdSelectByLine			= new SetSelectByLineCommand(this);
+	private Command				cmdSelectByWindow		= new SetSelectByWindowCommand(this);
+	private Command				cmdSelectAll			= new SelectAllCommand(this);
+	private Command				cmdSelectAllFaces		= new SelectAllFacesCommand(this);
+	private Command				cmdSelectAllEdges		= new SelectAllEdgesCommand(this);
+	private Command				cmdSelectAllVertex		= new SelectAllVertexCommand(this);
+	private Command				cmdSelectClear			= new SelectClearCommand(this);
+	private Command				cmdSelectOnlyVertex		= new SetSelectVertexCommand(this);
+	private Command				cmdSelectOnlyEdges		= new SetSelectEdgesCommand(this);
+	private Command				cmdSelectOnlyFaces		= new SetSelectFacesCommand(this);
 
 	// Inquiry Commands
-	private final Command cmdList = new InquiryCommand(this);
-	private final Command cmdListElements = new ListElementsCommand(this);
+	private Command				cmdList					= new InquiryCommand(this);
+	private Command				cmdListElements			= new ListElementsCommand(this);
 
 	// WorkPlane Command
-	//private Command cmdWorkPlane = new SetWorkPlaneCommand(this);
+	// private Command cmdWorkPlane = new SetWorkPlaneCommand(this);
 
-	//private Command cmdOpenHelp = new OpenHelpCommand();
+	// private Command cmdOpenHelp = new OpenHelpCommand();
 
-	//	****************************************************************************
-	//                            Menu Itens
-	//  ****************************************************************************	
+// ****************************************************************************
+// Menu Itens
+// ****************************************************************************
 
 	// Menu Modify
-	private static JMenu menuModify = new JMenu();
-	private static CmdMenu itemDelete = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Delete16.gif")));
-	private static CmdMenu itemOffset = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Offset.gif")));
-	private static CmdMenu itemMoveObj = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Move16.gif")));
-	private static CmdMenu itemCopyObj = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CopyObj16.gif")));
-	private static CmdMenu itemMoveEdge = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MoveEdge.gif")));
-	private static CmdMenu itemMoveVertex = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MoveVertex.gif")));
-	private static CmdMenu itemStretch = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Stretch.gif")));
-	private static CmdMenu itemJoinFrames = new CmdMenu();
-	private static CmdMenu itemDivide = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Divide16.gif")));
-	private static CmdMenu itemMirror = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Mirror.gif")));
-	private static CmdMenu itemRotate = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Rotate16.gif")));
-	private static CmdMenu itemScale = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Scale16.gif")));
-	private static CmdMenu itemMakeRegion = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MakeFace.gif")));
+	private static JMenu		menuModify				= new JMenu();
+	private static CmdMenu		itemDelete				= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Delete16.gif")));
+	private static CmdMenu		itemOffset				= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Offset.gif")));
+	private static CmdMenu		itemMoveObj				= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Move16.gif")));
+	private static CmdMenu		itemCopyObj				= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CopyObj16.gif")));
+	private static CmdMenu		itemMoveEdge			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MoveEdge.gif")));
+	private static CmdMenu		itemMoveVertex			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MoveVertex.gif")));
+	private static CmdMenu		itemStretch				= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Stretch.gif")));
+	private static CmdMenu		itemJoinFrames			= new CmdMenu();
+	private static CmdMenu		itemDivide				= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Divide16.gif")));
+	private static CmdMenu		itemMirror				= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Mirror.gif")));
+	private static CmdMenu		itemRotate				= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Rotate16.gif")));
+	private static CmdMenu		itemScale				= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Scale16.gif")));
+	private static CmdMenu		itemMakeRegion			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MakeFace.gif")));
 
-	private static CmdMenu itemMakeHole = new CmdMenu();
-	private static CmdMenu itemMakeHoleRet = new CmdMenu();
-	private static CmdMenu itemMakeHoleCir = new CmdMenu();
-	private static CmdMenu itemRemoveHole = new CmdMenu();
+	private static CmdMenu		itemMakeHole			= new CmdMenu();
+	private static CmdMenu		itemMakeHoleRet			= new CmdMenu();
+	private static CmdMenu		itemMakeHoleCir			= new CmdMenu();
+	private static CmdMenu		itemRemoveHole			= new CmdMenu();
 
 	// Menu Inquiry
-	private static JMenu menuInquiry = new JMenu();
-	private static CmdMenu itemInquiry = new CmdMenu();
-	private static CmdMenu itemDist = new CmdMenu();
-	private static CmdMenu itemListElements = new CmdMenu();
+	private static JMenu		menuInquiry				= new JMenu();
+	private static CmdMenu		itemInquiry				= new CmdMenu();
+	private static CmdMenu		itemDist				= new CmdMenu();
+	private static CmdMenu		itemListElements		= new CmdMenu();
 
 	// Menu Break
-	private static JMenu menuBreak = new JMenu();
-	private static CmdMenu itemBreakAt = new CmdMenu();
-	private static CmdMenu itemBreakRelative = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Break16.gif")));
-	private static CmdMenu itemBreakAtLineInters = new CmdMenu();
+	private static JMenu		menuBreak				= new JMenu();
+	private static CmdMenu		itemBreakAt				= new CmdMenu();
+	private static CmdMenu		itemBreakRelative		= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Break16.gif")));
+	private static CmdMenu		itemBreakAtLineInters	= new CmdMenu();
 
 	// Menu Window
-	private static JMenu menuWindow = new JMenu();
-	private static CmdMenu itemCascade = new CmdMenu();
-	private static CmdMenu itemTile = new CmdMenu();
-	private static CmdMenu itemHelp = new CmdMenu();
+	private static JMenu		menuWindow				= new JMenu();
+	private static CmdMenu		itemCascade				= new CmdMenu();
+	private static CmdMenu		itemTile				= new CmdMenu();
+	private static CmdMenu		itemHelp				= new CmdMenu();
 
 	// Menu Settings
-	private static JMenu menuSettings = new JMenu();
-	private static CmdMenu itemToolBars = new CmdMenu();
-	private static CmdMenu itemShowAxis = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/AxisXYZ.gif")));
-	private static CmdMenu itemGrid = new CmdMenu();
-	private static CmdMenu itemLimits = new CmdMenu();
-	private static CmdMenu itemVEF = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SettingsVEF.gif")));
-	private static CmdMenu itemColors = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Colors16.gif")));
+	private static JMenu		menuSettings			= new JMenu();
+	private static CmdMenu		itemToolBars			= new CmdMenu();
+	private static CmdMenu		itemShowAxis			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/AxisXYZ.gif")));
+	private static CmdMenu		itemGrid				= new CmdMenu();
+	private static CmdMenu		itemLimits				= new CmdMenu();
+	private static CmdMenu		itemVEF					= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SettingsVEF.gif")));
+	private static CmdMenu		itemColors				= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Colors16.gif")));
 
 	// Menu Draw
-	private static JMenu menuDraw = new JMenu();
-	private static CmdMenu itemDrawVertex = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Point16.gif")));
-	private static CmdMenu itemDrawEdge = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Line16.gif")));
-	private static CmdMenu itemDrawFaceR = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Face.gif")));
-	private static CmdMenu itemDrawFaceC = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CircleS16.gif")));
-	private static CmdMenu itemPolyline = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Polyline16.gif")));
-	private static CmdMenu itemRectangle = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Rectangle.gif")));
-	private static CmdMenu itemQuad = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Quad16.gif")));
-	private static CmdMenu itemCubic = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Cubic16.gif")));
-	private static CmdMenu itemDrawCircle = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Circle.gif")));
-	private static CmdMenu itemDrawArc = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ArcCSE.gif")));
-	private static CmdMenu itemDrawBeam = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/VigaCont16.gif")));
-	private static CmdMenu itemDrawFrame = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Frame.gif")));
-	private static CmdMenu itemDrawGrid = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Grid16.gif")));
+	private static JMenu		menuDraw				= new JMenu();
+	private static CmdMenu		itemDrawVertex			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Point16.gif")));
+	private static CmdMenu		itemDrawEdge			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Line16.gif")));
+	private static CmdMenu		itemDrawFaceR			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Face.gif")));
+	private static CmdMenu		itemDrawFaceC			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CircleS16.gif")));
+	private static CmdMenu		itemPolyline			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Polyline16.gif")));
+	private static CmdMenu		itemRectangle			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Rectangle.gif")));
+	private static CmdMenu		itemQuad				= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Quad16.gif")));
+	private static CmdMenu		itemCubic				= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Cubic16.gif")));
+	private static CmdMenu		itemDrawCircle			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Circle.gif")));
+	private static CmdMenu		itemDrawArc				= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ArcCSE.gif")));
+	private static CmdMenu		itemDrawBeam			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/VigaCont16.gif")));
+	private static CmdMenu		itemDrawFrame			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Frame.gif")));
+	private static CmdMenu		itemDrawGrid			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Grid16.gif")));
 
 	// Menu Edit
-	private static JMenu menuEdit = new JMenu();
-	private static CmdMenu itemUndo = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Undo16.gif")));
-	private static CmdMenu itemRedo = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Redo16.gif")));
-	private static CmdMenu itemCut = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Cut16.gif")));
-	private static CmdMenu itemCopy = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Copy16.gif")));
-	private static CmdMenu itemPaste = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Paste16.gif")));
-	private static CmdMenu itemCancel = new CmdMenu();
+	private static JMenu		menuEdit				= new JMenu();
+	private static CmdMenu		itemUndo				= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Undo16.gif")));
+	private static CmdMenu		itemRedo				= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Redo16.gif")));
+	private static CmdMenu		itemCut					= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Cut16.gif")));
+	private static CmdMenu		itemCopy				= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Copy16.gif")));
+	private static CmdMenu		itemPaste				= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Paste16.gif")));
+	private static CmdMenu		itemCancel				= new CmdMenu();
 
 	// Menu Select
-	private static JMenu menuSelect = new JMenu();
-	private static CmdMenu itemSelect = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Selection.gif")));
-	private static CmdMenu itemSelectByLine = new CmdMenu();
-	private static CmdMenu itemSelectByWindow = new CmdMenu();
-	private static CmdMenu itemSelAllFaces = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionF16.gif")));
-	private static CmdMenu itemSelAllEdges = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionE16.gif")));
-	private static CmdMenu itemSelAllVertex = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionV16.gif")));
-	private static CmdMenu itemSelectAll = new CmdMenu();
-	private static CmdMenu itemUnSelectAll = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionClear16.gif")));
+	private static JMenu		menuSelect				= new JMenu();
+	private static CmdMenu		itemSelect				= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Selection.gif")));
+	private static CmdMenu		itemSelectByLine		= new CmdMenu();
+	private static CmdMenu		itemSelectByWindow		= new CmdMenu();
+	private static CmdMenu		itemSelAllFaces			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionF16.gif")));
+	private static CmdMenu		itemSelAllEdges			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionE16.gif")));
+	private static CmdMenu		itemSelAllVertex		= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionV16.gif")));
+	private static CmdMenu		itemSelectAll			= new CmdMenu();
+	private static CmdMenu		itemUnSelectAll			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionClear16.gif")));
 
 	// Menu View
-	private static JMenu menuView = new JMenu();
-	private static CmdMenu itemAddView = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/AddView16.gif")));
-	private static CmdMenu itemViews = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MdlView.gif")));
-	private static CmdMenu itemShowOnly = new CmdMenu();
-	private static CmdMenu itemHideSelected = new CmdMenu();
-	private static CmdMenu itemShowAll = new CmdMenu();
-	private static CmdMenu itemWindow = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Zoom16.gif")));
-	private static CmdMenu itemZoomIn = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomIn16.gif")));
-	private static CmdMenu itemZoomOut = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomOut16.gif")));
-	private static CmdMenu itemExtents = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomExtents16.gif")));
-	private static CmdMenu itemAll = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomAll16.gif")));
-	private static CmdMenu itemLastZoom = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomPrevious16.gif")));
-	private static CmdMenu itemRedraw = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Redraw16.gif")));
-	private static CmdMenu itemPan = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PanOpenIcon.gif")));
-	private static CmdMenu itemXYPlan = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Project-XY.gif")));
-	private static CmdMenu itemXZPlan = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Project-XZ.gif")));
-	private static CmdMenu itemYZPlan = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Project-YZ.gif")));
-	private static CmdMenu itemPerspectSE = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Iso-SE.gif")));
-	private static CmdMenu itemPerspectSW = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Iso-SW.gif")));
-	private static CmdMenu itemRotationX = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateX.gif")));
-	private static CmdMenu itemRotationY = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateY.gif")));
-	private static CmdMenu itemRotationZ = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateZ.gif")));
+	private static JMenu		menuView				= new JMenu();
+	private static CmdMenu		itemAddView				= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/AddView16.gif")));
+	private static CmdMenu		itemViews				= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MdlView.gif")));
+	private static CmdMenu		itemShowOnly			= new CmdMenu();
+	private static CmdMenu		itemHideSelected		= new CmdMenu();
+	private static CmdMenu		itemShowAll				= new CmdMenu();
+	private static CmdMenu		itemWindow				= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Zoom16.gif")));
+	private static CmdMenu		itemZoomIn				= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomIn16.gif")));
+	private static CmdMenu		itemZoomOut				= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomOut16.gif")));
+	private static CmdMenu		itemExtents				= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomExtents16.gif")));
+	private static CmdMenu		itemAll					= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomAll16.gif")));
+	private static CmdMenu		itemLastZoom			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomPrevious16.gif")));
+	private static CmdMenu		itemRedraw				= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Redraw16.gif")));
+	private static CmdMenu		itemPan					= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PanOpenIcon.gif")));
+	private static CmdMenu		itemXYPlan				= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Project-XY.gif")));
+	private static CmdMenu		itemXZPlan				= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Project-XZ.gif")));
+	private static CmdMenu		itemYZPlan				= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Project-YZ.gif")));
+	private static CmdMenu		itemPerspectSE			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Iso-SE.gif")));
+	private static CmdMenu		itemPerspectSW			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Iso-SW.gif")));
+	private static CmdMenu		itemRotationX			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateX.gif")));
+	private static CmdMenu		itemRotationY			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateY.gif")));
+	private static CmdMenu		itemRotationZ			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateZ.gif")));
 
-	//	****************************************************************************
-	//                       ToolBars 
-	//  ****************************************************************************
+// ****************************************************************************
+// ToolBars
+// ****************************************************************************
 
 	// ToolBar File
-	private static JToolBar fileToolBar = new JToolBar();
-	private static CmdButton btnNewMdl = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/New16.gif")));
-	private static CmdButton btnOpen = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Open16.gif")));
-	private static CmdButton btnSave = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Save16.gif")));
-	private static CmdButton btnSaveAs = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SaveAs16.gif")));
+	private static JToolBar		fileToolBar				= new JToolBar();
+	private static CmdButton	btnNewMdl				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/New16.gif")));
+	private static CmdButton	btnOpen					= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Open16.gif")));
+	private static CmdButton	btnSave					= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Save16.gif")));
+	private static CmdButton	btnSaveAs				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SaveAs16.gif")));
 
-	// ToolBar Zoom	
-	private static JToolBar zoomToolBar = new JToolBar();
-	private static CmdButton btnZoomExtents = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomExtents16.gif")));
-	private static CmdButton btnZoom = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Zoom16.gif")));
-	private static CmdButton btnZoomIn = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomIn16.gif")));
-	private static CmdButton btnZoomOut = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomOut16.gif")));
-	private static CmdButton btnZoomAll = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomAll16.gif")));
-	private static CmdButton btnZoomPrevious = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomPrevious16.gif")));
-	private static CmdButton btnRedraw = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Redraw16.gif")));
+	// ToolBar Zoom
+	private static JToolBar		zoomToolBar				= new JToolBar();
+	private static CmdButton	btnZoomExtents			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomExtents16.gif")));
+	private static CmdButton	btnZoom					= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Zoom16.gif")));
+	private static CmdButton	btnZoomIn				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomIn16.gif")));
+	private static CmdButton	btnZoomOut				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomOut16.gif")));
+	private static CmdButton	btnZoomAll				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomAll16.gif")));
+	private static CmdButton	btnZoomPrevious			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomPrevious16.gif")));
+	private static CmdButton	btnRedraw				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Redraw16.gif")));
 
 	// ToolBar Mouse Motion
-	private static JToolBar mouseToolBar = new JToolBar("MouseMotion");
-	private static CmdButton btnPan = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PanOpenIcon.gif")));
-	private static CmdButton btnScaleView = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ScaleIcon.gif")));
-	private static CmdButton btnSpin = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SpinIcon.gif")));
-	private static CmdButton btnRotation = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateIcon.gif")));
+	private static JToolBar		mouseToolBar			= new JToolBar("MouseMotion");
+	private static CmdButton	btnPan					= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PanOpenIcon.gif")));
+	private static CmdButton	btnScaleView			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ScaleIcon.gif")));
+	private static CmdButton	btnSpin					= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SpinIcon.gif")));
+	private static CmdButton	btnRotation				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateIcon.gif")));
 
 	// ToolBar View
-	private static JToolBar viewToolBar = new JToolBar();
-	private static CmdButton btnAddView = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/AddView16.gif")));
-	private static CmdButton btnMdlViews = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MdlView.gif")));
-	private static CmdButton btnXY = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Project-XY.gif")));
-	private static CmdButton btnXZ = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Project-XZ.gif")));
-	private static CmdButton btnYZ = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Project-YZ.gif")));
-	private static CmdButton btnIsoSE = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Iso-SE.gif")));
-	private static CmdButton btnIsoSW = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Iso-SW.gif")));
-	private static CmdButton btnRotationX = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateX.gif")));
-	private static CmdButton btnRotationY = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateY.gif")));
-	private static CmdButton btnRotationZ = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateZ.gif")));
+	private static JToolBar		viewToolBar				= new JToolBar();
+	private static CmdButton	btnAddView				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/AddView16.gif")));
+	private static CmdButton	btnMdlViews				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MdlView.gif")));
+	private static CmdButton	btnXY					= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Project-XY.gif")));
+	private static CmdButton	btnXZ					= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Project-XZ.gif")));
+	private static CmdButton	btnYZ					= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Project-YZ.gif")));
+	private static CmdButton	btnIsoSE				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Iso-SE.gif")));
+	private static CmdButton	btnIsoSW				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Iso-SW.gif")));
+	private static CmdButton	btnRotationX			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateX.gif")));
+	private static CmdButton	btnRotationY			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateY.gif")));
+	private static CmdButton	btnRotationZ			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateZ.gif")));
 
-	// ToolBar Draw	
-	private static JToolBar drawToolBar = new JToolBar();
-	private static CmdButton btnVertex = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Point16.gif")));
-	private static CmdButton btnEdge = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Line16.gif")));
-	private static CmdButton btnPolyEdge = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Polyline16.gif")));
-	private static CmdButton btnFace = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Face.gif")));
-	private static CmdButton btnFaceC = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CircleS16.gif")));
-	private static CmdButton btnRectangle = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Rectangle.gif")));
-	private static CmdButton btnRegion = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MakeFace.gif")));
-	private static CmdButton btnFrame = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Frame.gif")));
-	private static CmdButton btnBeam = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/VigaCont16.gif")));
-	private static CmdButton btnGrid = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Grid16.gif")));
-	private static CmdButton btnQuadCurve = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Quad16.gif")));
-	private static CmdButton btnCubicCurve = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Cubic16.gif")));
-	private static CmdButton btnCircle = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Circle.gif")));
-	private static CmdButton btnArc = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ArcCSE.gif")));
+	// ToolBar Draw
+	private static JToolBar		drawToolBar				= new JToolBar();
+	private static CmdButton	btnVertex				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Point16.gif")));
+	private static CmdButton	btnEdge					= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Line16.gif")));
+	private static CmdButton	btnPolyEdge				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Polyline16.gif")));
+	private static CmdButton	btnFace					= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Face.gif")));
+	private static CmdButton	btnFaceC				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CircleS16.gif")));
+	private static CmdButton	btnRectangle			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Rectangle.gif")));
+	private static CmdButton	btnRegion				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MakeFace.gif")));
+	private static CmdButton	btnFrame				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Frame.gif")));
+	private static CmdButton	btnBeam					= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/VigaCont16.gif")));
+	private static CmdButton	btnGrid					= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Grid16.gif")));
+	private static CmdButton	btnQuadCurve			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Quad16.gif")));
+	private static CmdButton	btnCubicCurve			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Cubic16.gif")));
+	private static CmdButton	btnCircle				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Circle.gif")));
+	private static CmdButton	btnArc					= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ArcCSE.gif")));
 
 	// ToolBar Select
-	private static JToolBar selectToolBar = new JToolBar();
-	private static CmdButton btnSelect = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Selection.gif")));
-	private static CmdButton btnSelectVertex = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionV16.gif")));
-	private static CmdButton btnSelectEdge = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionE16.gif")));
-	private static CmdButton btnSelectFace = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionF16.gif")));
-	private static CmdButton btnSelectClear = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionClear16.gif")));
+	private static JToolBar		selectToolBar			= new JToolBar();
+	private static CmdButton	btnSelect				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Selection.gif")));
+	private static CmdButton	btnSelectVertex			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionV16.gif")));
+	private static CmdButton	btnSelectEdge			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionE16.gif")));
+	private static CmdButton	btnSelectFace			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionF16.gif")));
+	private static CmdButton	btnSelectClear			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionClear16.gif")));
 
 	// ToolBar Modify
-	private static JToolBar modifyToolBar = new JToolBar();
-	private static CmdButton btnDelete = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Delete16.gif")));
-	private static CmdButton btnCopyObj = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CopyObj16.gif")));
-	private static CmdButton btnMoveObj = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Move16.gif")));
-	private static CmdButton btnMoveV = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MoveVertex.gif")));
-	private static CmdButton btnMoveE = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MoveEdge.gif")));
-	private static CmdButton btnStretch = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Stretch.gif")));
-	private static CmdButton btnMirror = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Mirror.gif")));
-	private static CmdButton btnRotate = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Rotate16.gif")));
-	private static CmdButton btnScale = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Scale16.gif")));
-	private static CmdButton btnBreakRelative = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Break16.gif")));
-	private static CmdButton btnDivide = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Divide16.gif")));
-	private static CmdButton btnUndo = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Undo16.gif")));
-	private static CmdButton btnRedo = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Redo16.gif")));
-	private static CmdButton btnParalela = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Offset.gif")));
-	private static CmdButton btnMakeHole = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Hole.gif")));
+	private static JToolBar		modifyToolBar			= new JToolBar();
+	private static CmdButton	btnDelete				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Delete16.gif")));
+	private static CmdButton	btnCopyObj				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/CopyObj16.gif")));
+	private static CmdButton	btnMoveObj				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Move16.gif")));
+	private static CmdButton	btnMoveV				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MoveVertex.gif")));
+	private static CmdButton	btnMoveE				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MoveEdge.gif")));
+	private static CmdButton	btnStretch				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Stretch.gif")));
+	private static CmdButton	btnMirror				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Mirror.gif")));
+	private static CmdButton	btnRotate				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Rotate16.gif")));
+	private static CmdButton	btnScale				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Scale16.gif")));
+	private static CmdButton	btnBreakRelative		= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Break16.gif")));
+	private static CmdButton	btnDivide				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Divide16.gif")));
+	private static CmdButton	btnUndo					= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Undo16.gif")));
+	private static CmdButton	btnRedo					= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Redo16.gif")));
+	private static CmdButton	btnParalela				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Offset.gif")));
+	private static CmdButton	btnMakeHole				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Hole.gif")));
 
 	// ToolBar Inquiry
-	private static JToolBar inquiryToolBar = new JToolBar();
-	private static CmdButton btnDistance = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Distance.gif")));
-	private static CmdButton btnListObject = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ListObject.gif")));
+	private static JToolBar		inquiryToolBar			= new JToolBar();
+	private static CmdButton	btnDistance				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Distance.gif")));
+	private static CmdButton	btnListObject			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ListObject.gif")));
 
 	// ToolBar Settings
-	private static JToolBar settingsToolBar = new JToolBar();
-	private static CmdButton btnAxis = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/AxisXYZ.gif")));
-	private static CmdButton btnVEF = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SettingsVEF.gif")));
-	private static CmdButton btnColors = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Colors16.gif")));
+	private static JToolBar		settingsToolBar			= new JToolBar();
+	private static CmdButton	btnAxis					= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/AxisXYZ.gif")));
+	private static CmdButton	btnVEF					= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SettingsVEF.gif")));
+	private static CmdButton	btnColors				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Colors16.gif")));
 
-	// ToolBar WorkPlane	
-	private static JToolBar workPlaneToolBar = new JToolBar();
-	private static CmdButton btnWorkPlane = new CmdButton("Plano XY - Z= 0.00");
+	// ToolBar WorkPlane
+	private static JToolBar		workPlaneToolBar		= new JToolBar();
+	private static CmdButton	btnWorkPlane			= new CmdButton("Plano XY - Z= 0.00");
 
-	// ToolBar Elevation	
-	private static JToolBar elevToolBar = new JToolBar();
+	// ToolBar Elevation
+	private static JToolBar		elevToolBar				= new JToolBar();
 
-	//private static CmdButton cut = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Cut16.gif")));
-	//private static CmdButton copy = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Copy16.gif")));
-	//private static CmdButton paste = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Paste16.gif")));
+	// private static CmdButton cut = new CmdButton(new
+	// ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Cut16.gif")));
+	// private static CmdButton copy = new CmdButton(new
+	// ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Copy16.gif")));
+	// private static CmdButton paste = new CmdButton(new
+	// ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Paste16.gif")));
 
-	// *****************************************************************************
+// *****************************************************************************
 
 	/**
 	 * The constructor method. <br>
@@ -470,10 +499,10 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 		}
 	}
 
-	//	****************************************************************************
+// ****************************************************************************
 
 	/**
-	 *  Initializes the internal frame.
+	 * Initializes the internal frame.
 	 */
 	private void init() throws Exception {
 		this.validate();
@@ -482,10 +511,9 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 		this.setInitialInterface();
 	}
 
-	//  ****************************************************************************
+// ****************************************************************************
 
 	/** Sets the initial Interface. */
-	@Override
 	public void setInitialInterface() {
 		this.setView(new GeoView(this));
 
@@ -516,11 +544,11 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 		this.repaint();
 	}
 
-	//  ****************************************************************************	
+// ****************************************************************************
 
 	/** Sets the coordinates to the status bar. */
 	public void setCoord(String x, String y) {
-		NumberFormat nf = NumberFormat.getNumberInstance(Locale.UK);
+		NumberFormat nf = (DecimalFormat) NumberFormat.getNumberInstance(Locale.UK);
 		nf.setMaximumFractionDigits(2);
 		nf.setMinimumFractionDigits(2);
 		nf.setMaximumIntegerDigits(3);
@@ -529,16 +557,17 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 		InsaneInterface owner = ((InsaneInterface) this.getOwner());
 		owner.setCoord("X= " + x, " |  Y= " + y, " |  Z= " + zCoord.getText());
 
-		//IPoint3d p3d = this.getView().getDrawingArea().getSpacePoint();
-		//owner.setCoord("X= " + nf.format(p3d.x), " |  Y= " + nf.format(p3d.y),
-		//		       " |  Z= " + nf.format(p3d.z));
+		// IPoint3d p3d = this.getView().getDrawingArea().getSpacePoint();
+		// owner.setCoord("X= " + nf.format(p3d.x), " | Y= " + nf.format(p3d.y),
+		// " | Z= " + nf.format(p3d.z));
 
 	}
 
-	//	****************************************************************************
+// ****************************************************************************
 
-	/** Sets the Model.
-	 *  @param mdl The Model to be set.
+	/**
+	 * Sets the Model.
+	 * @param mdl The Model to be set.
 	 */
 	public void setModel(PrepModel mdl) {
 		this.getController().setModel(mdl);
@@ -546,7 +575,7 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 		this.getController().compose();
 	}
 
-	//	****************************************************************************
+// ****************************************************************************
 
 	/** Gets the Geometric Model. */
 	public GeoPrepModel getModel() {
@@ -555,19 +584,19 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 		return mdl;
 	}
 
-	//  ****************************************************************************
+// ****************************************************************************
 
-	/** Returns the current controller.
-	 *@return The current controller.
+	/**
+	 * Returns the current controller.
+	 * @return The current controller.
 	 */
 	public GeoPrepController getController() {
-		return (GeoPrepController) getView().getController();
+		return (GeoPrepController) this.getView().getController();
 	}
 
-	//  ****************************************************************************  
+// ****************************************************************************
 
 	/** It's called after the model changes */
-	@Override
 	public void update(Observable arg0, Object arg1) {
 
 		this.getView().getDrawingArea().recompose();
@@ -576,21 +605,21 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 		this.setTitle("<+>  " + this.getModel().getName() + " - " + this.getName());
 	}
 
-	//  ****************************************************************************
+// ****************************************************************************
 
 	/** Return the name of the internal frame. */
 	public String getIntFrameName() {
 		return this.getName();
 	}
 
-	//  ****************************************************************************
+// ****************************************************************************
 
 	@Override
 	public int getModule() {
 		return InsaneConstants.MODULE_GEOMETRY;
 	}
 
-	//  ****************************************************************************
+// ****************************************************************************
 
 	@Override
 	public ArrayList<JMenu> getMenuList() {
@@ -605,12 +634,12 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 
 		this.getView().getDrawingArea().removeAllCommands();
 		this.setMenuFile();
-		this.stateButtons();
+		this.setStateButtons();
 
 		return menus;
 	}
 
-	//  ****************************************************************************
+// ****************************************************************************
 
 	@Override
 	public ArrayList<JToolBar> getNorthToolBarList() {
@@ -623,7 +652,7 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 		return tbs;
 	}
 
-	//  ****************************************************************************
+// ****************************************************************************
 
 	@Override
 	public ArrayList<JToolBar> getEastToolBarList() {
@@ -634,7 +663,7 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 		return tbs;
 	}
 
-	//  ****************************************************************************
+// ****************************************************************************
 
 	@Override
 	public ArrayList<JToolBar> getWestToolBarList() {
@@ -645,7 +674,7 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 		return tbs;
 	}
 
-	//  ****************************************************************************
+// ****************************************************************************
 
 	/** Makes the File menu with its components. */
 	private void setMenuFile() {
@@ -657,10 +686,10 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 		frame.getItemOpenGeometry().setCommand(cmdOpen);
 	}
 
-	/** Enable the Undo CmdMenu and CmdButton.
+	/**
+	 * Enable the Undo CmdMenu and CmdButton.
 	 * @param op: true or false.
-	 **/
-	@Override
+	 */
 	public void setStateUndoRedo() {
 		InsaneInterface frame = ((InsaneInterface) this.getOwner());
 
@@ -683,15 +712,18 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 		}
 	}
 
-	//  ****************************************************************************
+// ****************************************************************************
 
 	/** Sets the state of the buttons Grid / Snap / Keyboard. */
-	private void stateButtons() {
+	private void setStateButtons() {
 		InsaneInterface frame = (InsaneInterface) this.getOwner();
 		frame.getStatusBar().enableStateButtons();
+		frame.getStatusBar().setStateButtons();
+		frame.getStatusBar().getKeyBoardButton().setEnabled(true);
+		frame.getStatusBar().getKeyBoardButton().setSelected(false);
 	}
 
-	//  ****************************************************************************
+// ****************************************************************************
 
 	/** Sets the label of all components. */
 	public void setAllLabels(Locale currentLoc) {
@@ -834,7 +866,7 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 		btnBeam.setToolTipText(bundle.getString("uiBeam"));
 		btnFrame.setToolTipText(bundle.getString("uiFrame"));
 		btnGrid.setToolTipText(bundle.getString("uiGrid"));
-		lbl_zCoord.setText(bundle.getString("uiZPlane"));
+		lblZcoord.setText(bundle.getString("uiZPlane"));
 
 		// Menu Edit
 		menuEdit.setText(bundle.getString("uiMnuEdit"));
@@ -931,7 +963,7 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 		itemRotationZ.setText(bundle.getString("uiRotateinZaxis"));
 		btnRotationZ.setToolTipText(bundle.getString("uiRotateinZaxis"));
 
-		dcf_angIncr.setToolTipText(bundle.getString("uiAngIncr"));
+		dcfAngIncr.setToolTipText(bundle.getString("uiAngIncr"));
 
 		itemShowOnly.setText(bundle.getString("uiShowSelected"));
 		itemHideSelected.setText(bundle.getString("uiHideSelected"));
@@ -947,39 +979,38 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 		DrawingArea da = this.getView().getDrawingArea();
 
 		switch (da.getWorkPlane()) {
-		case 1: // work plane = XY / Z = constant
-		{
-			msg2 = " XY - Z= ";
-			break;
-		}
-		case 2: // work plane = XZ / Y = constant
-		{
-			msg2 = " XZ - Y=  ";
-			break;
-		}
-		case 3: // work plane = YZ / X = constant
-		{
-			msg2 = " YZ - X=  ";
-			break;
-		}
+			case 1: // work plane = XY / Z = constant
+			{
+				msg2 = " XY - Z= ";
+				break;
+			}
+			case 2: // work plane = XZ / Y = constant
+			{
+				msg2 = " XZ - Y=  ";
+				break;
+			}
+			case 3: // work plane = YZ / X = constant
+			{
+				msg2 = " YZ - X=  ";
+				break;
+			}
 		}
 		msg3 = "" + da.getFixedCoord();
 		btnWorkPlane.setText(msg1 + msg2 + msg3);
 	}
 
-	//  ****************************************************************************	
+// ****************************************************************************
 
-	/** Method which executes the desired action to each command.*/
-	@Override
+	/** Method which executes the desired action to each command. */
 	public void actionPerformed(ActionEvent evt) {
 		((NewGeoModelCommand) this.cmdNewModel).setFrame((InsaneInterface) this.getOwner());
 		CommandHolder obj = (CommandHolder) evt.getSource();
 		obj.getCommand().execute();
 	}
 
-	//  ****************************************************************************
-	//                                  Menus
-	//  ****************************************************************************
+// ****************************************************************************
+// Menus
+// ****************************************************************************
 
 	/** Makes the Models menu with its components. */
 	private JMenu getMenuInquiry() {
@@ -1007,7 +1038,7 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 		return menuInquiry;
 	}
 
-	//	****************************************************************************
+// ****************************************************************************
 
 	/** Makes the Break menu with its components. */
 	private JMenu getMenuBreak() {
@@ -1032,7 +1063,7 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 		return menuBreak;
 	}
 
-	//	****************************************************************************
+// ****************************************************************************
 
 	/** Makes the Models menu with its components. */
 	private JMenu getMenuModify() {
@@ -1148,7 +1179,7 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 		return menuModify;
 	}
 
-	//  ****************************************************************************
+// ****************************************************************************
 
 	/** Makes the Window menu with its components. */
 	private JMenu getMenuWindow() {
@@ -1165,14 +1196,14 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 		itemTile.addActionListener(this);
 		itemTile.setMnemonic(KeyEvent.VK_T);
 
-		//        menuWindow.add(itemHelp);
-		//        	itemHelp.setCommand(cmdOpenHelp);
-		//        	itemHelp.addActionListener(this);        	
+// menuWindow.add(itemHelp);
+// itemHelp.setCommand(cmdOpenHelp);
+// itemHelp.addActionListener(this);
 
 		return menuWindow;
 	}
 
-	//   ***************************************************************************  	 
+// ***************************************************************************
 
 	/** Makes the Settings menu with its components. */
 	private JMenu getMenuSettings() {
@@ -1209,7 +1240,7 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 		return menuSettings;
 	}
 
-	//   ***************************************************************************       
+// ***************************************************************************
 	/** Makes the View menu with its components. */
 	private JMenu getMenuView() {
 		menuView.removeAll();
@@ -1332,7 +1363,7 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 		return menuView;
 	}
 
-	//    ****************************************************************************
+// ****************************************************************************
 
 	/** Makes the Draw menu with its components. */
 	private JMenu getMenuDraw() {
@@ -1416,7 +1447,7 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 		return menuDraw;
 	}
 
-	//  ****************************************************************************
+// ****************************************************************************
 
 	/** Makes the Edit menu with its components. */
 	private JMenu getMenuEdit() {
@@ -1460,12 +1491,12 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 		itemCancel.removeListeners();
 		itemCancel.setCommand(cmdCancel);
 		itemCancel.addActionListener(this);
-		//itemCancel.setAccelerator(KeyStroke.getKeyStroke("Esc"));
+		// itemCancel.setAccelerator(KeyStroke.getKeyStroke("Esc"));
 
 		return menuEdit;
 	}
 
-	//  **************************************************************************** 
+// ****************************************************************************
 
 	/** Makes the Select menu. */
 	private JMenu getMenuSelect() {
@@ -1521,9 +1552,9 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 		return menuSelect;
 	}
 
-	//	****************************************************************************
-	//	                             ToolBars   
-	//	****************************************************************************      
+// ****************************************************************************
+// ToolBars
+// ****************************************************************************
 
 	/** Makes the ToolBar File with its components. */
 	private JToolBar getToolBarFile() {
@@ -1585,7 +1616,7 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 		return fileToolBar;
 	}
 
-	//	****************************************************************************  	
+// ****************************************************************************
 
 	/** Makes the ToolBar Zoom with its components. */
 	private JToolBar getToolBarSettings() {
@@ -1613,7 +1644,7 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 		return settingsToolBar;
 	}
 
-	//	****************************************************************************  	
+// ****************************************************************************
 
 	/** Makes the ToolBar Zoom with its components. */
 	private JToolBar getToolBarZoom() {
@@ -1665,7 +1696,7 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 		return zoomToolBar;
 	}
 
-	//	****************************************************************************  	
+// ****************************************************************************
 
 	/** Makes the ToolBar MouseMotion with its components. */
 	private JToolBar getToolBarMouse() {
@@ -1699,7 +1730,7 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 		return mouseToolBar;
 	}
 
-	//	****************************************************************************  	
+// ****************************************************************************
 
 	/** Makes the ToolBar GeoTransform with its components. */
 	private JToolBar getToolBarView() {
@@ -1737,22 +1768,22 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 		btnIsoSW.setCommand(cmdPerspectiveSW);
 		btnIsoSW.addActionListener(this);
 
-		NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
+		NumberFormat numberFormat = (DecimalFormat) NumberFormat.getNumberInstance(Locale.UK);
 		numberFormat.setMaximumFractionDigits(0);
 		Dimension dim = new Dimension(30, 30);
-		dcf_angIncr.setFormat(numberFormat);
-		dcf_angIncr.setColumns(4);
-		dcf_angIncr.setValue(10);
-		dcf_angIncr.setSize(dim);
-		dcf_angIncr.setPreferredSize(dim);
-		dcf_angIncr.setMinimumSize(dim);
-		dcf_angIncr.setMaximumSize(dim);
-		dcf_angIncr.setAlignmentX(0.0F);
-		dcf_angIncr.setAlignmentY(0.0F);
-		dcf_angIncr.setHorizontalAlignment(JTextField.CENTER);
-		viewToolBar.add(dcf_angIncr);
-		dcf_angIncr.removeListeners();
-		dcf_angIncr.addActionListener(this);
+		dcfAngIncr.setFormat(numberFormat);
+		dcfAngIncr.setColumns(4);
+		dcfAngIncr.setValue(10);
+		dcfAngIncr.setSize(dim);
+		dcfAngIncr.setPreferredSize(dim);
+		dcfAngIncr.setMinimumSize(dim);
+		dcfAngIncr.setMaximumSize(dim);
+		dcfAngIncr.setAlignmentX(0.0F);
+		dcfAngIncr.setAlignmentY(0.0F);
+		dcfAngIncr.setHorizontalAlignment(JTextField.CENTER);
+		viewToolBar.add(dcfAngIncr);
+		dcfAngIncr.removeListeners();
+		dcfAngIncr.addActionListener(this);
 
 		viewToolBar.add(btnRotationX);
 		setDimensionButtons(btnRotationX);
@@ -1775,34 +1806,34 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 		return viewToolBar;
 	}
 
-	//	****************************************************************************  	
+// ****************************************************************************
 
 	/** Makes the ToolBar Work Plane. */
-	//  	private JToolBar getToolBarWorkPlane()
-	//  	{
-	//  		workPlaneToolBar.removeAll();
-	//  		workPlaneToolBar.setFloatable(true);
-	//  		  		
-	//  		Dimension dim = new Dimension(115,30);
-	//  		btnWorkPlane.setSize(dim);
-	//  		btnWorkPlane.setPreferredSize(dim);
-	//  		btnWorkPlane.setMinimumSize(dim);
-	//  		btnWorkPlane.setMaximumSize(dim);
-	//
-	//  		workPlaneToolBar.add(btnWorkPlane);
-	//  			btnWorkPlane.removeListeners();
-	//  			btnWorkPlane.setCommand(cmdWorkPlane);
-	//  			btnWorkPlane.addActionListener(this);
-	//  		
-	//  		return workPlaneToolBar;
-	//  	} 
-	//	****************************************************************************  	
+// private JToolBar getToolBarWorkPlane()
+// {
+// workPlaneToolBar.removeAll();
+// workPlaneToolBar.setFloatable(true);
+//  		  		
+// Dimension dim = new Dimension(115,30);
+// btnWorkPlane.setSize(dim);
+// btnWorkPlane.setPreferredSize(dim);
+// btnWorkPlane.setMinimumSize(dim);
+// btnWorkPlane.setMaximumSize(dim);
+//
+// workPlaneToolBar.add(btnWorkPlane);
+// btnWorkPlane.removeListeners();
+// btnWorkPlane.setCommand(cmdWorkPlane);
+// btnWorkPlane.addActionListener(this);
+//  		
+// return workPlaneToolBar;
+// }
+// ****************************************************************************
 	/** Makes the ToolBar Elev. */
 	private JToolBar getToolBarZPlane() {
 		elevToolBar.removeAll();
 		elevToolBar.setFloatable(true);
 
-		NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
+		NumberFormat numberFormat = (DecimalFormat) NumberFormat.getNumberInstance(Locale.UK);
 		numberFormat.setMaximumFractionDigits(2);
 		numberFormat.setMinimumFractionDigits(2);
 		Dimension dim = new Dimension(50, 28);
@@ -1819,17 +1850,17 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 		zCoord.addActionListener(this);
 
 		dim = new Dimension(55, 28);
-		lbl_zCoord.setSize(dim);
-		lbl_zCoord.setPreferredSize(dim);
-		lbl_zCoord.setMinimumSize(dim);
-		lbl_zCoord.setMaximumSize(dim);
-		elevToolBar.add(lbl_zCoord);
+		lblZcoord.setSize(dim);
+		lblZcoord.setPreferredSize(dim);
+		lblZcoord.setMinimumSize(dim);
+		lblZcoord.setMaximumSize(dim);
+		elevToolBar.add(lblZcoord);
 		elevToolBar.add(zCoord);
 
 		return elevToolBar;
 	}
 
-	//	****************************************************************************
+// ****************************************************************************
 
 	/** Makes the ToolBar Draw with its components. */
 	private JToolBar getToolBarDraw() {
@@ -1917,7 +1948,7 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 		return drawToolBar;
 	}
 
-	//	****************************************************************************	
+// ****************************************************************************
 
 	/** Makes the ToolBar Select with its components. */
 	private JToolBar getToolBarSelect() {
@@ -1957,7 +1988,7 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 		return selectToolBar;
 	}
 
-	//	****************************************************************************	
+// ****************************************************************************
 
 	/** Makes the ToolBar Modify with its components. */
 	private JToolBar getToolBarInquiry() {
@@ -1978,7 +2009,7 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 		return inquiryToolBar;
 	}
 
-	//	****************************************************************************	
+// ****************************************************************************
 
 	/** Makes the ToolBar Modify with its components. */
 	private JToolBar getToolBarModify() {
@@ -2072,14 +2103,14 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 		return modifyToolBar;
 	}
 
-	//  ****************************************************************************
+// ****************************************************************************
 
 	/** Return the angle increment to rotations. */
 	public double getAngIncr() {
-		return Double.valueOf(dcf_angIncr.getText());
+		return Double.valueOf(dcfAngIncr.getText());
 	}
 
-	//  ****************************************************************************  	
+// ****************************************************************************
 
 	/**
 	 * @return the btnWorkPlane
@@ -2088,14 +2119,14 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 		return btnWorkPlane;
 	}
 
-	//  ****************************************************************************
+// ****************************************************************************
 
 	/** Return the current Z coord. */
 	public double getZCoord() {
 		return zCoord.getValue();
 	}
 
-	//  ****************************************************************************
+// ****************************************************************************
 
 	/** Sets the dimension for the buttons. */
 	private void setDimensionButtons(CmdButton btn) {
@@ -2134,4 +2165,4 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 		return btnSelectVertex;
 	}
 
-}//end of this class
+}// end of this class

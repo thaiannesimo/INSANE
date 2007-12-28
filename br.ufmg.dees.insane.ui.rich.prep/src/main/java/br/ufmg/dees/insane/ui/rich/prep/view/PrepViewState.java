@@ -39,17 +39,17 @@ import br.ufmg.dees.insane.commons.view.ViewState;
  */
 public class PrepViewState extends ViewState implements Serializable {
 
-	private static final long serialVersionUID = 1L;
-	private String lastTransform = "";
-	private double axisMarkSize;
-	private Boolean axisVisible;
-	private Boolean axisAtBaricenter;
-	private double axisXPosition;
-	private double axisYPosition;
-	private double axisZPosition;
+	private static final long	serialVersionUID	= 1L;
+	private String				lastTransform		= "";
+	private double				axisMarkSize;
+	private Boolean				axisVisible;
+	private Boolean				axisAtBaricenter;
+	private double				axisXPosition;
+	private double				axisYPosition;
+	private double				axisZPosition;
 
-	// ****************************************************************************
-
+// ****************************************************************************
+	
 	/**
 	 * The default constructor.
 	 */
@@ -57,9 +57,6 @@ public class PrepViewState extends ViewState implements Serializable {
 		super.setBgcolor(Color.BLACK);
 		super.setGridColor(Color.WHITE);
 		super.setGridIncrements(1.0, 1.0);
-		super.setSnap(true);
-		super.setGrid(true);
-		super.setDistort(false);
 		Rectangle2D.Double limitsIni = new Rectangle2D.Double(0.0, 0.0, 15.0, 15.0);
 		super.setLimits(limitsIni);
 		super.setInitialLimits(limitsIni);
@@ -71,7 +68,7 @@ public class PrepViewState extends ViewState implements Serializable {
 		axisZPosition = 0.0;
 	}
 
-	// ****************************************************************************
+// ****************************************************************************
 
 	/** Initializes the state of the MeshPrepModel elements. */
 	public void initMeshVisualizables() {
@@ -79,7 +76,7 @@ public class PrepViewState extends ViewState implements Serializable {
 		this.getVertexVisualizable().setLabelColor(Color.YELLOW);
 		this.getVertexVisualizable().setCtrlPtsColor(Color.MAGENTA);
 		this.getVertexVisualizable().setCtrlPtsOn(false);
-		this.getVertexVisualizable().setLabelOn(true);
+		this.getVertexVisualizable().setLabelOn(false);
 		this.getVertexVisualizable().setMarkSize(6);
 		this.getVertexVisualizable().setMarkType((byte) 9);
 
@@ -100,7 +97,7 @@ public class PrepViewState extends ViewState implements Serializable {
 		this.getBoundaryVisualizable().setLabelSize(12);
 	}
 
-	// ****************************************************************************
+// ****************************************************************************
 
 	/** Initializes the state of the GeoPrepModel elements. */
 	public void initGeoVisualizables() {
@@ -123,8 +120,8 @@ public class PrepViewState extends ViewState implements Serializable {
 		this.getFaceVisualizable().setFillType("TRANSPARENT");
 	}
 
-	// ****************************************************************************
-
+// ****************************************************************************
+	
 	/**
 	 * Sets the last transform variable.
 	 * @param txt The text to identify the transformation.
@@ -133,7 +130,7 @@ public class PrepViewState extends ViewState implements Serializable {
 		this.lastTransform = txt;
 	}
 
-	// ****************************************************************************
+// ****************************************************************************
 
 	/**
 	 * Gets the last transform variable.
@@ -143,24 +140,22 @@ public class PrepViewState extends ViewState implements Serializable {
 		return this.lastTransform;
 	}
 
-	// ****************************************************************************
+// ****************************************************************************
 
 	/** {@inheritDoc} */
-	@Override
 	public double getAxisMarkSize() {
 		return axisMarkSize;
 	}
 
-	// ****************************************************************************
-
+// ****************************************************************************
+	
 	/** {@inheritDoc} */
-	@Override
 	public void setAxisMarkSize(double axisMarkSize) {
 		this.axisMarkSize = axisMarkSize;
 	}
 
-	// ****************************************************************************
-
+// ****************************************************************************
+	
 	/**
 	 * Gets the axisVisible.
 	 * @return axisVisible variable.
@@ -169,7 +164,7 @@ public class PrepViewState extends ViewState implements Serializable {
 		return axisVisible;
 	}
 
-	// ****************************************************************************
+// ****************************************************************************
 
 	/**
 	 * Sets the axisVisible.
@@ -179,12 +174,11 @@ public class PrepViewState extends ViewState implements Serializable {
 		this.axisVisible = axisVisible;
 	}
 
-	// ****************************************************************************
+// ****************************************************************************
 
 	/**
 	 * @return the axisXPosition
 	 */
-	@Override
 	public double getAxisXPosition() {
 		return axisXPosition;
 	}
@@ -192,17 +186,15 @@ public class PrepViewState extends ViewState implements Serializable {
 	/**
 	 * @param axisXPosition the axisXPosition to set
 	 */
-	@Override
 	public void setAxisXPosition(double axisXPosition) {
 		this.axisXPosition = axisXPosition;
 	}
 
-	// ****************************************************************************
+// ****************************************************************************
 
 	/**
 	 * @return the axisYPosition
 	 */
-	@Override
 	public double getAxisYPosition() {
 		return axisYPosition;
 	}
@@ -210,17 +202,15 @@ public class PrepViewState extends ViewState implements Serializable {
 	/**
 	 * @param axisYPosition the axisYPosition to set
 	 */
-	@Override
 	public void setAxisYPosition(double axisYPosition) {
 		this.axisYPosition = axisYPosition;
 	}
 
-	// ****************************************************************************
+// ****************************************************************************
 
 	/**
 	 * @return the axisZPosition
 	 */
-	@Override
 	public double getAxisZPosition() {
 		return axisZPosition;
 	}
@@ -228,17 +218,15 @@ public class PrepViewState extends ViewState implements Serializable {
 	/**
 	 * @param axisZPosition the axisZPosition to set
 	 */
-	@Override
 	public void setAxisZPosition(double axisZPosition) {
 		this.axisZPosition = axisZPosition;
 	}
 
-	// ****************************************************************************
+// ****************************************************************************
 
 	/**
 	 * @return the axisAtBaricenter
 	 */
-	@Override
 	public Boolean getAxisAtBaricenter() {
 		return axisAtBaricenter;
 	}
@@ -246,10 +234,9 @@ public class PrepViewState extends ViewState implements Serializable {
 	/**
 	 * @param axisAtBaricenter the axisAtBaricenter to set
 	 */
-	@Override
 	public void setAxisAtBaricenter(Boolean axisAtBaricenter) {
 		this.axisAtBaricenter = axisAtBaricenter;
 	}
 
-	// ****************************************************************************
+// ****************************************************************************
 } // end of this class

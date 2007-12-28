@@ -1,32 +1,28 @@
 /*
- * > /*
->  * INSANE - Interactive Structural Analysis Environment
->  *
->  * Copyright (C) 2003-2004
->  * Universidade Federal de Minas Gerais
->  * Escola de Engenharia
->  * Departamento de Engenharia de Estruturas
->  *
->  * Author's email :     insane@dees.ufmg.br
->  * Author's Website :   http://www.dees.ufmg.br/insane
->  *
->  * This program is free software; you can redistribute it and/or
->  * modify it under the terms of the GNU General Public License
->  * as published by the Free Software Foundation; either version 2
->  * of the License, or any later version.
->  *
->  * This program is distributed in the hope that it will be useful,
->  * but WITHOUT ANY WARRANTY; without even the implied warranty of
->  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
->  * GNU General Public License for more details.
->  *
->  * You should have received a copy of the GNU General Public License
->  * along with this program; if not, write to the Free Software
->  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-
-> 1307, USA.
+ * INSANE - Interactive Structural Analysis Environment
  *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-
 package br.ufmg.dees.insane.ui.rich.mesh.view.command;
 
 import java.util.LinkedList;
@@ -46,133 +42,128 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 
-/** This command lists the elements of the half-edge structure.
-* @author Ferreira Reginaldo & Pitangueira, Roque
-* @since november 2006
-* @version 17/08/2007
-*/
+/**
+ * This command lists the elements of the half-edge structure.
+ * @author Ferreira Reginaldo & Pitangueira, Roque
+ * @since november 2006
+ * @version 27/12/2007
+ */
 public class ListElementsCommand implements Command {
-	 
 
-	private final InternalInterfaceMesh intFrame;
-	private HalfEdgeDataStructure dataStructure;
-	
-//  ****************************************************************************
-	
-	/** This command prints in the desktop's message field the list of nodes. */
-	public ListElementsCommand(InternalInterfaceMesh parent)
-	{
-        this.intFrame = parent;
+	private final InternalInterfaceMesh	intFrame;
+	private HalfEdgeDataStructure		dataStructure;
+
+// ****************************************************************************
+
+	/** 
+	 * This command prints in the desktop's message field the list of nodes.
+	 * @param parent The InternalInterfaceMesh.
+	 */
+	public ListElementsCommand(InternalInterfaceMesh parent) {
+		this.intFrame = parent;
 	}
 
-//  ****************************************************************************	
-	
-	public void execute()
-	{
+// ****************************************************************************
+
+	/** {@inheritDoc} */
+	public void execute() {
 		this.dataStructure = (this.intFrame.getController().getMeshModel()).getDataStructure();
-		
-		StatusBar statusBar = ((InsaneInterface)intFrame.getOwner()).getStatusBar();
+
+		StatusBar statusBar = ((InsaneInterface) intFrame.getOwner()).getStatusBar();
 
 		statusBar.addText(this.getResume());
 		JTextArea results = statusBar.getTextArea().getTextArea();
 
-    	new TextAreaDialog(intFrame.getOwner(), true, results);
+		new TextAreaDialog(intFrame.getOwner(), true, results);
 	}
 
-//  ****************************************************************************	
-	
-	/** Returns a report about model's elements. */
-    public String getResume() 
-    {
-    	PlanarSubdivision plnSub = dataStructure.getPlanarSubdivision();
-    	
-    	String resume = "\n------------------------------------------------------------";
-    	resume+= "\nInformation:";
+// ****************************************************************************
 
-    	resume += "\n Vertex: " + plnSub.getVertexList().size();
-    	resume += "\n Faces:  " + plnSub.getFaceList().size();
+	/** 
+	 * Returns a report about model's elements.
+	 * @return resume
+	 */
+	public String getResume() {
+		PlanarSubdivision plnSub = dataStructure.getPlanarSubdivision();
 
-    	resume += "\n";
-    	resume += "\n The Vertex: ";
+		String resume = "\n------------------------------------------------------------";
+		resume += "\nInformation:";
 
-    	Vertex v;
-    	for (int i = 0; i < dataStructure.getNumberOfVertex(); i++) {
-    		v = (plnSub.getVertexList().get(i));
-    		resume += "\n Node " + v.getId() + " ( " + v.getCoords().getX()
-    		+ " , " + v.getCoords().getY() + " , " + v.getCoords().getZ() + " )";
-    	}
+		resume += "\n Vertex: " + plnSub.getVertexList().size();
+		resume += "\n Faces:  " + plnSub.getFaceList().size();
 
+		resume += "\n";
+		resume += "\n The Vertex: ";
 
-    	// ----------------------------------------------------------------------
-    	// Resume Faces
-    	resume += "\n";
-    	resume += "\n The Faces: ";
+		Vertex v;
+		for (int i = 0; i < dataStructure.getNumberOfVertex(); i++) {
+			v = (plnSub.getVertexList().get(i));
+			resume += "\n Node " + v.getId() + " ( " + v.getCoords().getX() + " , " + v.getCoords().getY() + " , " + v.getCoords().getZ() + " )";
+		}
 
-    	Face fc;
-    	HalfEdge he;
-    	LinkedList<HalfEdge> heList;
-    	LinkedList<Loop> loopList;
+		// ----------------------------------------------------------------------
+		// Resume Faces
+		resume += "\n";
+		resume += "\n The Faces: ";
 
-    	for (int k = 0; k < dataStructure.getNumberOfFaces(); k++) 
-    	{
-    		fc = (plnSub.getFaceList().get(k));
-    		resume += "\n Face " + fc.getId();
+		Face fc;
+		HalfEdge he;
+		LinkedList<HalfEdge> heList;
+		LinkedList<Loop> loopList;
 
-    		loopList = fc.getLoopList();
+		for (int k = 0; k < dataStructure.getNumberOfFaces(); k++) {
+			fc = (plnSub.getFaceList().get(k));
+			resume += "\n Face " + fc.getId();
 
-    		for (int i = 0; i < loopList.size(); i++) 
-    		{
-    			Loop loop = loopList.get(i);
-    			heList = (LinkedList<HalfEdge>) loop.getHalfEdgeList();
-    			if (i == 0 ) 
-    				{ resume += "\t"; } 
-    			else 
-    				{ resume += "\t"; } 
-    			resume += loop.getId() + " [   ";
-    			for (int j = 0; j < heList.size(); j++) {
-    				he = heList.get(j);
-    				resume += he.getId() + " (v" + he.getVertex().getId()
-    				+ ")   ";
-    			}
-    			resume += "]\n";
-    		}
-    	}
-    	
-    	
-    	// ----------------------------------------------------------------------
-    	// Resume Edges
-    	resume += "\n The Edges: ";
+			loopList = fc.getLoopList();
 
-    	Edge ed;
-    	Vertex vI, vF;
-    	for (int j = 0; j < dataStructure.getNumberOfEdge(); j++) 
-    	{
-    		ed = (plnSub.getEdgeList().get(j));
-    		vI = ed.getVStart();
-    		vF = ed.getVEnd();
-    		resume += "\n Edge " + ed.getId() + "  [ v" + vI.getId() + " ( "
-    		+ vI.getCoords().getX() + " , " + vI.getCoords().getY() + " , "
-    		+ vI.getCoords().getZ() + " )" + "  v" + vF.getId() + " ( "
-    		+ vF.getCoords().getX() + " , " + vF.getCoords().getY() + " , "
-    		+ vF.getCoords().getZ() + " ) ] ";
-    	}
-    	resume += "\n";
+			for (int i = 0; i < loopList.size(); i++) {
+				Loop loop = loopList.get(i);
+				heList = (LinkedList<HalfEdge>) loop.getHalfEdgeList();
+				if (i == 0) {
+					resume += "\t";
+				} else {
+					resume += "\t";
+				}
+				resume += loop.getId() + " [   ";
+				for (int j = 0; j < heList.size(); j++) {
+					he = heList.get(j);
+					resume += he.getId() + " (v" + he.getVertex().getId() + ")   ";
+				}
+				resume += "]\n";
+			}
+		}
 
-    	return resume;
-    }	
-	
-//  ****************************************************************************
-	
+		// ----------------------------------------------------------------------
+		// Resume Edges
+		resume += "\n The Edges: ";
+
+		Edge ed;
+		Vertex vI, vF;
+		for (int j = 0; j < dataStructure.getNumberOfEdge(); j++) {
+			ed = (plnSub.getEdgeList().get(j));
+			vI = ed.getVStart();
+			vF = ed.getVEnd();
+			resume += "\n Edge " + ed.getId() + "  [ v" + vI.getId() + " ( " + vI.getCoords().getX() + " , " + vI.getCoords().getY() + " , " + vI.getCoords().getZ() + " )" + "  v" + vF.getId()
+					+ " ( " + vF.getCoords().getX() + " , " + vF.getCoords().getY() + " , " + vF.getCoords().getZ() + " ) ] ";
+		}
+		resume += "\n";
+
+		return resume;
+	}
+
+// ****************************************************************************
+
+	/** {@inheritDoc} */
 	public void undo() {
 	}
 
-//  ****************************************************************************
+// ****************************************************************************
+
 	
+	/** {@inheritDoc} */
 	public void redo() {
 	}
 
-//  ****************************************************************************	
+// ****************************************************************************
 }
-
-
-

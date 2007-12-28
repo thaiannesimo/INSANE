@@ -332,4 +332,26 @@ public class StatusBar extends JPanel implements InterfaceComponent {
 	public CmdToggleButton getMeshBtn() {
 		return this.mesh;
 	}
+	
+
+	/**
+	 * @return the grid
+	 */
+	public CmdToggleButton getGridButton() {
+		return grid;
+	}
+
+	/**
+	 * @return the snap
+	 */
+	public CmdToggleButton getSnapButton() {
+		return snap;
+	}
+
+	/**
+	 * @return the kbd
+	 */
+	public CmdToggleButton getKeyBoardButton() {
+		return kbd;
+	}
 }

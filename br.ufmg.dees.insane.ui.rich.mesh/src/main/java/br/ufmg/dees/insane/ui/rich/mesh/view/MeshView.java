@@ -31,10 +31,10 @@ import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 
 /**
- * This class makes the view for the pre-processor.
+ * This class makes the view for the preprocessor.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since october 2006
- * @version 27/11/2007
+ * @version 27/12/2007
  */
 public class MeshView extends IView {
 	
@@ -48,7 +48,13 @@ public class MeshView extends IView {
 	 */
 	public MeshView(InternalInterfaceMesh parent) {
 	    this.parent = parent;
-		super.setViewState(new PrepViewState());
+	    
+		PrepViewState meshViewState = new PrepViewState();
+		meshViewState.setSnap(false);
+		meshViewState.setGrid(false);
+		meshViewState.setDistort(false);
+	    
+		super.setViewState(meshViewState);
 		super.setDrawingArea(new DrawingArea(this));
 		super.setController(new MeshPrepController(this));
 	}

@@ -1028,6 +1028,8 @@ public class UiRichPrep extends ListResourceBundle {
 		{"cmdMakeBoundary_msg9", " point(s)."},
 		{"cmdMakeBoundary_msg10", "F1 different of F2."},
 		{"cmdMakeBoundary_msg11", "F1 different of F2 and of F3."},
+		{"cmdMakeBoundary_msg12", "The element [ "},
+		{"cmdMakeBoundary_msg13", " ] isn't a good choice. \nUse the Undo command."},
 		
 		// Make Region
 		{"cmdMakeRegion_msg0", "Mapping"},
