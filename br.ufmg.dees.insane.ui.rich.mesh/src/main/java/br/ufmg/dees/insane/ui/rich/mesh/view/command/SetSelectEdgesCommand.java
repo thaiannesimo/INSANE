@@ -31,7 +31,6 @@ import java.util.ResourceBundle;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 
 /** Command which prepares the Interface to select only Edges / Frame Elements.

@@ -221,6 +221,9 @@ public class ParserGeoToMesh {
 			/* Inserting a key to indicate the shape of the face.
 				   In this case the newFace represents a closed area. */
 			newFace.setValue("FACETYPE", "AREA");
+			
+			// Storing the center of the face.
+			newFace.setValue("CENTER", (IPoint3d) oldFace.getValue("CENTER"));
 
 			// Renaming the loops.
 			for (int m = 0; m < newLoopList.size(); m++) {

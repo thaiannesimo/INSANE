@@ -68,6 +68,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"gNotFound", "not found."},
 		{"gIntFrameGeo", "Geometry:  "},
 		{"gIntFrameMesh", "Mesh:  "},
+		{"gWaitMessage", "Wait..."},
 
 
 		//Save properties file

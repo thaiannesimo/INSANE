@@ -37,6 +37,7 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.PreviewZoomCommand;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.model.geo.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
@@ -181,6 +182,8 @@ public class AddFaceMouseCommand implements Command, Cloneable {
     	
 		OpEulerMF opMF = new OpEulerMF(dataStructure);
 		face = opMF.makeFace(heList);
+		Vertex vC = ComputationalGeometry.barycentre(dataStructure.getVerticesFace(face));
+		face.setValue("CENTER", vC.getCoords());
 
 		if (opMF.isNewFace() == true)
 		{

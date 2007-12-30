@@ -49,6 +49,8 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.geo.controller.GeoPrepController;
 import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
+import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
+import br.ufmg.dees.insane.util.IPoint3d;
 
 /** This command makes a region (face) with the selected edges.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
@@ -214,6 +216,8 @@ public class DrawRegionCommand implements Command, Cloneable {
 		this.heList = this.getHalfEdgeList();
 		OpEulerMF opMF = new OpEulerMF(dataStructure);
 		face = opMF.makeFace(heList);
+		Vertex vC = ComputationalGeometry.barycentre(dataStructure.getVerticesFace(face));
+		face.setValue("CENTER", vC.getCoords());
 
 		if (opMF.isNewFace()) {
 			this.printFaceHalfEdge(heList);

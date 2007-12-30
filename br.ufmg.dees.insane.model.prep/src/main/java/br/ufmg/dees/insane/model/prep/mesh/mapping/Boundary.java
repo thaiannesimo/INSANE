@@ -42,6 +42,7 @@ public class Boundary implements Serializable {
 	
 	private static final long serialVersionUID = 1L;
 	private ArrayList<Vertex> vertexBoundary;
+	private ArrayList<Vertex> auxiliarVertex;
 	private ArrayList<Edge>   edgesBoundary;
 	
 //  ****************************************************************************
@@ -49,6 +50,8 @@ public class Boundary implements Serializable {
 	/** The default constructor. */
 	public Boundary() {
 		this.vertexBoundary = new ArrayList<Vertex>();
+		this.auxiliarVertex = new ArrayList<Vertex>();
+		this.edgesBoundary  = new ArrayList<Edge>();
 	}
 
 //  ****************************************************************************
@@ -74,6 +77,31 @@ public class Boundary implements Serializable {
 	public void setVertexBoundary(ArrayList<Vertex> vertexBoundary) {
 		this.vertexBoundary = vertexBoundary;
 	}
+	
+	
+//  ****************************************************************************	
+	
+	/**
+	 * @return the auxiliarVertexList
+	 */
+	public ArrayList<Vertex> getAuxiliarVertex() {
+		return auxiliarVertex;
+	}
+	
+	/**
+	 * Adds an auxiliary vertex to the list.
+	 * @param v The vertex.
+	 */
+	public void addAuxiliarVertex(Vertex v) {
+		this.auxiliarVertex.add(v);
+	}	
+
+	/**
+	 * @param auxVertex the auxiliary vertex to set
+	 */
+	public void setAuxVertex(ArrayList<Vertex> auxVertex) {
+		this.auxiliarVertex = auxVertex;
+	}	
 
 //  ****************************************************************************
 	
@@ -100,10 +128,18 @@ public class Boundary implements Serializable {
 	public ArrayList<IPoint3d> getPoints() {
 		ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
 		
-		for (int i = 0; i < vertexBoundary.size(); i++) {
-			IPoint3d p3d = vertexBoundary.get(i).getCoords();
-			points.add(p3d);
+		if (auxiliarVertex.isEmpty()) {
+			for (int i = 0; i < vertexBoundary.size(); i++) {
+				IPoint3d p3d = vertexBoundary.get(i).getCoords();
+				points.add(p3d);
+			}
+		} else {
+			for (int i = 0; i < auxiliarVertex.size(); i++) {
+				IPoint3d p3d = auxiliarVertex.get(i).getCoords();
+				points.add(p3d);
+			}
 		}
+
 		return points;
 	}
 	
@@ -117,6 +153,6 @@ public class Boundary implements Serializable {
 		int nPoints = this.vertexBoundary.size();
 		return nPoints;
 	}
-
+	
 //  ****************************************************************************
 }

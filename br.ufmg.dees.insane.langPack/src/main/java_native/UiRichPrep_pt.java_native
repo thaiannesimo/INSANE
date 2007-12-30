@@ -68,9 +68,11 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"gNotFound", "n\u00e3o encontrado."},
 		{"gIntFrameGeo", "Geometria:  "},
 		{"gIntFrameMesh", "Malha:  "},
+		{"gWaitMessage", "Aguarde..."},
 		
 		//Save properties file
 		{"cmSavingFile", "Erro gravando arquivo"},
+
 
 		//Menu File
 		{"uiMnuFile", "Arquivo"},

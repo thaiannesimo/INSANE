@@ -25,7 +25,6 @@
  */
 package br.ufmg.dees.insane.model.prep.mesh.mapping;
 
-import java.io.Serializable;
 import java.util.ArrayList;
 
 /**
@@ -34,9 +33,8 @@ import java.util.ArrayList;
  * @since   20/12/2007
  * @version 20/12/2007
  */
-public class RegionTrilinear extends Region implements Serializable {
+public class RegionTrilinear extends Region {
 	
-	private static final long serialVersionUID = 1L;
 	private ArrayList<Boundary> trilinearBoundary;
 	
 //  ****************************************************************************

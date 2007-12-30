@@ -36,7 +36,6 @@ import java.util.ResourceBundle;
 
 import javax.swing.JOptionPane;
 
-import br.ufmg.dees.insane.commons.command.CancelCommand;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
@@ -366,6 +365,7 @@ public class DivideFaceBoundaryCommand implements Command, Cloneable {
 				newFace.setPlanarSubdivision(face.getPlanarSubdivision());
 				newFace.setLoopList(newLoopList);
 				newFace.setValue("FACETYPE", "AREA");
+				newFace.setValue("CENTER", (IPoint3d) face.getValue("CENTER"));
 				opMF.addFace(newFace);
 				facesToUpdate.set(i, newFace);
 			}

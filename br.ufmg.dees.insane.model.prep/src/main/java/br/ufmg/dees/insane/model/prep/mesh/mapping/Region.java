@@ -25,8 +25,6 @@
  */
 package br.ufmg.dees.insane.model.prep.mesh.mapping;
 
-import java.io.Serializable;
-
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.util.IPoint3d;
 
@@ -36,9 +34,8 @@ import br.ufmg.dees.insane.util.IPoint3d;
  * @since   03/12/2007
  * @version 10/12/2007
  */
-public class Region implements Serializable {
+public class Region {
 	
-	private static final long serialVersionUID = 1L;
 	private Face faceMap;
 	private IPoint3d firstPoint;
 	private IPoint3d centerPoint;

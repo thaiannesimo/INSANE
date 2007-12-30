@@ -224,8 +224,8 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 	private Command				cmdEdge					= new DrawLineCommand(this);
 	private Command				cmdVertex				= new DrawPointCommand(this);
 	private Command				cmdRegion				= new DrawRegionCommand(this);
-	private Command				cmdFace					= new DrawFaceCommand(this);
-	private Command				cmdFaceCir				= new DrawFaceCirCommand(this);
+	private Command				cmdRectangularFace		= new DrawFaceCommand(this);
+	private Command				cmdCircularFace			= new DrawFaceCirCommand(this);
 	private Command				cmdDrawBeam				= new DrawBeamCommand(this);
 	private Command				cmdDrawFrame			= new DrawFrameCommand(this);
 	private Command				cmdDrawGrid				= new DrawGridCommand(this);
@@ -1394,12 +1394,12 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 
 		menuDraw.add(itemDrawFaceR);
 		itemDrawFaceR.removeListeners();
-		itemDrawFaceR.setCommand(cmdFace);
+		itemDrawFaceR.setCommand(cmdRectangularFace);
 		itemDrawFaceR.addActionListener(this);
 
 		menuDraw.add(itemDrawFaceC);
 		itemDrawFaceC.removeListeners();
-		itemDrawFaceC.setCommand(cmdFaceCir);
+		itemDrawFaceC.setCommand(cmdCircularFace);
 		itemDrawFaceC.addActionListener(this);
 
 		menuDraw.addSeparator();
@@ -1912,7 +1912,7 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 		drawToolBar.add(btnFaceC);
 		setDimensionButtons(btnFaceC);
 		btnFaceC.removeListeners();
-		btnFaceC.setCommand(cmdFaceCir);
+		btnFaceC.setCommand(cmdCircularFace);
 		btnFaceC.addActionListener(this);
 
 		drawToolBar.add(btnRectangle);
@@ -1924,7 +1924,7 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 		drawToolBar.add(btnFace);
 		setDimensionButtons(btnFace);
 		btnFace.removeListeners();
-		btnFace.setCommand(cmdFace);
+		btnFace.setCommand(cmdRectangularFace);
 		btnFace.addActionListener(this);
 
 		drawToolBar.add(btnBeam);

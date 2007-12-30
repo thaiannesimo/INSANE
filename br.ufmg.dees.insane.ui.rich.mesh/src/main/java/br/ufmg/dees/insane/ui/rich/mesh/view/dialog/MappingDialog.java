@@ -69,7 +69,7 @@ public class MappingDialog extends JDialog implements ActionListener {
 	private int pointsBySide = 2;
 	private String elemShape = "Q4";
 	private int mapType = 3;
-	private int tranversePoints = 1;
+	private int tranversePoints = 3;
 	private JTextField txtfTransv;
 	
 	private static ImageIcon imgQ4 = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Shape_Q4.gif"));
@@ -203,7 +203,7 @@ public class MappingDialog extends JDialog implements ActionListener {
   		
   		JLabel lbl = new JLabel(bundle.getString("cmdMakeRegion_msg6"));
   		this.setDimensionComponent(lbl, dimLbl);
-  		txtfTransv = new JTextField("2");
+  		txtfTransv = new JTextField("3");
   		this.setDimensionComponent(txtfTransv, dimTxtF);
     
   		panel3.add(lbl);

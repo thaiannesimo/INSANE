@@ -46,6 +46,8 @@ import br.ufmg.dees.insane.model.prep.mesh.mapping.Boundary;
 import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.MakeBoundaryDialog;
+import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
+import br.ufmg.dees.insane.util.IPoint3d;
 
 /**
  * This class is used to create a new boundary for a region.
@@ -125,114 +127,14 @@ public class MakeBoundaryCommand implements Command, Cloneable {
     		// Making the boundary
     		if (!vertexSelected.isEmpty() && region != null) {
     			
-    	    	String message = "";
     			newBoundary = new Boundary();
-				int bStart = -1;
-				int bEnd   = -1;
 
     			if (vertexSelected.size() == 1) {
-    				
-    				Vertex vSel = vertexSelected.get(0);
-    				
-    				MakeBoundaryDialog dlg = new MakeBoundaryDialog(frame);
-    					
-    				LinkedList<Vertex> vertexLoop = null;
-    				int numLoop = 0;
-        			for (int i = 0; i < region.getLoopList().size(); i++) {
-        				Loop loop = region.getLoopList().get(i);
-        				vertexLoop = new LinkedList<Vertex>();
-        				vertexLoop = dataStructure.getVertexFromLoop(loop);
-        				if (vertexLoop.contains(vSel)) {
-        					numLoop = i;
-        					i = region.getLoopList().size();
-        				}
-        			}
-        			
-					vertexLoop.add(vertexLoop.get(0));
-					
-    				if (dlg.getBoundaryShape() == 1) {
-    	    			bStart = vertexLoop.indexOf(vSel);
-    	    			bEnd   = vertexLoop.indexOf(vSel);
-            			for (int i = bStart; i <= bEnd; i++) {
-            				Vertex v = vertexLoop.get(i);
-            				newBoundary.addVertex(v);
-            				message += v.getId() + " | ";
-            			}
-    				} else {
-    					bStart = 0;
-    					bEnd   = vertexLoop.size() - 1;
-    					for (int i = bStart; i <= bEnd; i++) {
-    						Vertex v = vertexLoop.get(i);
-    						newBoundary.addVertex(v);
-    						message += v.getId() + " | ";
-    					}
-    					Loop loop = region.getLoopList().get(numLoop);
-    					newBoundary.setEdgesBoundary(this.makeEdgesList(newBoundary, loop));
-    				}
-    	
+    				this.makeBoundaryWithOneVertex();
+    			} else if (vertexSelected.size() == 2) {
+    				this.makeBoundaryBetweenVertex();
     			} else {
-    				LinkedList<Vertex> vertexRegion = new LinkedList<Vertex>();
-    				Loop loop = region.getLoopList().get(0);
-    				vertexRegion = dataStructure.getVertexFromLoop(loop);
-    				vertexRegion.add(vertexRegion.get(0));
-    				
-    				Vertex vC = ComputationalGeometry.barycentre(vertexRegion);
-    				Vertex vS = vertexSelected.get(0);
-    				Vertex vE = vertexSelected.get(1);
-    				//Vertex vE = vertexSelected.get(vertexSelected.size() - 1);
-
-    				double deter = ComputationalGeometry.crossProductAtVectorPlane(vC, vS, vE);
-    				
-    				if (deter >= 0) {
-    	    			bStart = vertexRegion.indexOf(vS);
-    	    			bEnd   = vertexRegion.indexOf(vE);
-    				} else {
-    	    			bStart = vertexRegion.indexOf(vE);
-    	    			bEnd   = vertexRegion.indexOf(vS);
-    				}
-        			if ((bStart != bEnd) && (bEnd == 0)) {
-        				System.out.println("bEnd= " + bEnd + "  mudar para o final = " + (vertexRegion.size() - 1));
-        				bEnd = vertexRegion.size() - 1;
-        				
-        			}
-        			
-        			
-        			// Adding vertices to the boundary.
-	    			System.out.println("deter " + deter + "  bStart= " + bStart + "  bEnd= " + bEnd);
-        			
-	    			if (bStart < bEnd) {
-	    				System.out.println("Caso 1: bStart < bEnd");
-            			for (int i = bStart; i <= bEnd; i++) {
-            				Vertex v = vertexRegion.get(i);
-            				newBoundary.addVertex(v);
-            				message += v.getId() + " | ";
-            			}
-            			System.out.println("");
-        			} else {
-        				System.out.println("Caso 2: bStart > bEnd");
-            			Vertex v = vertexRegion.get(bStart);
-            			message += v.getId() + " | ";
-        				newBoundary.addVertex(v);
-            			int cont = bStart;
-        				System.out.println("Adicionei [index " + cont + "]= " + v.getId());
-
-            			while (cont != bEnd) {
-            				cont++;
-            				v = vertexRegion.get(cont);
-            				System.out.println("Adicionei [index " + cont + "]= " + v.getId());
-            				newBoundary.addVertex(v);
-            				message += v.getId() + " | ";
-            				if (cont == vertexRegion.size() - 1) {
-            					cont = 0;
-            					System.out.println("Final. Re-iniciando [index " + cont + "].");
-            				}	
-            			}
-        			}
-
-        			System.out.println("Vertex of this boundary: " + message);
-        			
-        			// Storing the edges on the boundary.
-        			newBoundary.setEdgesBoundary(this.makeEdgesList(newBoundary, loop));
+    				this.makeBoundaryWithVertex();
     			} // { end of else }
 
     			
@@ -250,8 +152,6 @@ public class MakeBoundaryCommand implements Command, Cloneable {
         			controller.getSelection().remove(v);
     			}
     			controller.getMeshModel().update();
-    			
-    			frame.getStatusBar().addText("\n" + bundle.getString("cmdMakeBoundary_msg1") + message);
     			frame.addToUndo((Command) this.clone());
     		} else {
     			String msg = bundle.getString("cmdSelect_msg28");
@@ -269,6 +169,144 @@ public class MakeBoundaryCommand implements Command, Cloneable {
 			cmd.execute();
     	}
     }
+    
+//  ****************************************************************************
+    
+    /**
+     * Makes a boundary represented only by one vertex.
+     */
+    private void makeBoundaryWithOneVertex() {
+    	String message = "";
+		int bStart = -1;
+		int bEnd   = -1;
+		Vertex vSel = vertexSelected.get(0);
+		
+		MakeBoundaryDialog dlg = new MakeBoundaryDialog(frame);
+			
+		LinkedList<Vertex> vertexLoop = null;
+		int numLoop = 0;
+		for (int i = 0; i < region.getLoopList().size(); i++) {
+			Loop loop = region.getLoopList().get(i);
+			vertexLoop = new LinkedList<Vertex>();
+			vertexLoop = dataStructure.getVertexFromLoop(loop);
+			if (vertexLoop.contains(vSel)) {
+				numLoop = i;
+				i = region.getLoopList().size();
+			}
+		}
+		Loop loop = region.getLoopList().get(numLoop);
+		
+		if (dlg.getBoundaryShape() == 1) {
+			newBoundary.addVertex(vSel);
+			message += vSel.getId() + " | ";
+		} else {
+			vertexLoop.add(vertexLoop.get(0));
+			bStart = 0;
+			bEnd   = vertexLoop.size() - 1;
+			for (int i = bStart; i <= bEnd; i++) {
+				Vertex v = vertexLoop.get(i);
+				newBoundary.addVertex(v);
+				message += v.getId() + " | ";
+			}
+		}
+		newBoundary.setEdgesBoundary(this.makeEdgesList(newBoundary, loop));
+		frame.getStatusBar().addText("\n" + bundle.getString("cmdMakeBoundary_msg1") + message);
+    }
+    
+//  ****************************************************************************
+    
+    /**
+     * Makes a boundary with the vertices from the start to the end vertex.
+     */
+    private void makeBoundaryBetweenVertex() {
+    	String message = "";
+		int bStart = -1;
+		int bEnd   = -1;
+		LinkedList<Vertex> vertexRegion = new LinkedList<Vertex>();
+		Loop loop = region.getLoopList().get(0);
+		vertexRegion = dataStructure.getVertexFromLoop(loop);
+		vertexRegion.add(vertexRegion.get(0));
+		
+		Vertex vC = new Vertex();
+		if (region.getValues().containsKey("CENTER")) {
+			IPoint3d pc = (IPoint3d) region.getValue("CENTER");
+			vC.setCoords(pc);
+		} else {
+			IPoint3d pc = new IPoint3d(0, 0, 0);
+			System.out.println("Point at 0,0,0: " + InquiryView.getCoordsStr(pc));
+			vC.setCoords(pc);
+		}
+		Vertex vS = vertexSelected.get(0);
+		Vertex vE = vertexSelected.get(vertexSelected.size() - 1);
+
+		double deter = ComputationalGeometry.crossProductAtVectorPlane(vC, vS, vE);
+		
+		if (deter >= 0) {
+			bStart = vertexRegion.indexOf(vS);
+			bEnd   = vertexRegion.indexOf(vE);
+		} else {
+			bStart = vertexRegion.indexOf(vE);
+			bEnd   = vertexRegion.indexOf(vS);
+		}
+		if ((bStart != bEnd) && (bEnd == 0)) {
+			System.out.println("bEnd= " + bEnd + "  mudar para o final = " + (vertexRegion.size() - 1));
+			bEnd = vertexRegion.size() - 1;
+			
+		}
+		
+		// Adding vertices to the boundary.
+		System.out.println("deter " + deter + "  bStart= " + bStart + "  bEnd= " + bEnd);
+		
+		if (bStart < bEnd) {
+			System.out.println("Caso 1: bStart < bEnd");
+			for (int i = bStart; i <= bEnd; i++) {
+				Vertex v = vertexRegion.get(i);
+				newBoundary.addVertex(v);
+				message += v.getId() + " | ";
+			}
+			System.out.println("");
+		} else {
+			System.out.println("Caso 2: bStart > bEnd");
+			Vertex v = vertexRegion.get(bStart);
+			message += v.getId() + " | ";
+			newBoundary.addVertex(v);
+			int cont = bStart;
+			System.out.println("Adicionei [index " + cont + "]= " + v.getId());
+
+			while (cont != bEnd) {
+				cont++;
+				v = vertexRegion.get(cont);
+				System.out.println("Adicionei [index " + cont + "]= " + v.getId());
+				newBoundary.addVertex(v);
+				message += v.getId() + " | ";
+				if (cont == vertexRegion.size() - 1) {
+					cont = 0;
+					System.out.println("Final. Re-iniciando [index " + cont + "].");
+				}	
+			}
+		}
+		newBoundary.setEdgesBoundary(this.makeEdgesList(newBoundary, loop));
+		frame.getStatusBar().addText("\n" + bundle.getString("cmdMakeBoundary_msg1") + message);
+    }
+    
+//  ****************************************************************************
+    
+    /**
+     * Makes a boundary with the selected vertices.
+     */
+    private void makeBoundaryWithVertex() {
+    	String message = "";
+
+		// Adding vertices to the boundary.
+		for (int i = 0; i <= vertexSelected.size() - 1; i++) {
+			Vertex v = vertexSelected.get(i);
+			newBoundary.addVertex(v);
+			message += v.getId() + " | ";
+		}
+		Loop loop = region.getLoopList().get(0);
+		newBoundary.setEdgesBoundary(this.makeEdgesList(newBoundary, loop));
+		frame.getStatusBar().addText("\n" + bundle.getString("cmdMakeBoundary_msg1") + message);
+    }    
   
 //  ****************************************************************************
     

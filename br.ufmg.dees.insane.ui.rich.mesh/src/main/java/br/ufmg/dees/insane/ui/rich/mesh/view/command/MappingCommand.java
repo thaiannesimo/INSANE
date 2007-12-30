@@ -33,7 +33,6 @@ import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.model.geo.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
@@ -88,7 +87,7 @@ public class MappingCommand implements Command, Cloneable {
     private ArrayList<Boundary> originalBoundaryList;
     private ArrayList<Vertex> newVertexList;
     private ArrayList<Edge> newEdgeList;
-    private ArrayList<Face> newFaceList;
+    private ArrayList<Face> newFaceList, facesRemoved;
     private MappingDialog mapLofBilDialog;
     private MappingTriLinearDialog mapTriLinearDialog;
     private int mappingType;
@@ -243,7 +242,7 @@ public class MappingCommand implements Command, Cloneable {
 		region.setFaceMap(faceMap);
 		region.setLoftingBoundary(meshModel.getBoundaryList());
 		region.setFirstPoint(meshModel.getBoundaryList().get(0).getPoints().get(0));
-		region.setCenterPoint(ComputationalGeometry.barycentre(vertexFace).getCoords());
+		region.setCenterPoint((IPoint3d) faceMap.getValue("CENTER"));
 		
 		Lofting mapLofting = null;
 		int nppe = mapLofBilDialog.getPointsByElement();
@@ -279,9 +278,8 @@ public class MappingCommand implements Command, Cloneable {
 		
 		
 		// Verifying the framed elements not used by the boundaries.
+		facesRemoved = new ArrayList<Face>();
 		if (meshModel.getCombinedElemType().equalsIgnoreCase("COMB")) {
-			ArrayList<Face> openFaces = new ArrayList<Face>();
-			
 			ArrayList<Edge> edgesNotUsed = region.getEdgesNotUsed();
 			for (int i = 0; i < edgesNotUsed.size(); i++) {
 				Edge edge = edgesNotUsed.get(i);
@@ -293,13 +291,13 @@ public class MappingCommand implements Command, Cloneable {
 					Face face = facesWithEdge.get(j);
 					String faceType = (String) face.getValue("FACETYPE");
 					if (faceType.equalsIgnoreCase("L2")) {
-						openFaces.add(face);
+						facesRemoved.add(face);
 					}
 				}
 			}
 			
-			for (int i = 0; i < openFaces.size(); i++) {
-				dataStructure.removeFaceList(openFaces.get(i));
+			for (int i = 0; i < facesRemoved.size(); i++) {
+				dataStructure.removeFaceList(facesRemoved.get(i));
 			}
 		}
 		
@@ -331,7 +329,7 @@ public class MappingCommand implements Command, Cloneable {
 		region.setFaceMap(faceMap);
 		region.setTrilinearBoundary(meshModel.getBoundaryList());
 		region.setFirstPoint(meshModel.getBoundaryList().get(0).getPoints().get(0));
-		region.setCenterPoint(ComputationalGeometry.barycentre(vertexFace).getCoords());
+		region.setCenterPoint((IPoint3d) faceMap.getValue("CENTER"));
 		
 		Trilinear mapTrilinear = null;
 		int nppe = mapTriLinearDialog.getPointsByElement();
@@ -386,7 +384,7 @@ public class MappingCommand implements Command, Cloneable {
 		region.setFaceMap(faceMap);
 		region.setBilinearBoundary(meshModel.getBoundaryList());
 		region.setFirstPoint(meshModel.getBoundaryList().get(0).getPoints().get(0));
-		region.setCenterPoint(ComputationalGeometry.barycentre(vertexFace).getCoords());
+		region.setCenterPoint((IPoint3d) faceMap.getValue("CENTER"));
 		
 		Bilinear mapBilinear = null;
 		int nppe = mapLofBilDialog.getPointsByElement();
@@ -470,14 +468,16 @@ public class MappingCommand implements Command, Cloneable {
 			key = true;
 		} else if (nPointsB0 == 1 && nPointsB1 > 1) {
 			Vertex v0 = b0.getVertexBoundary().get(0);
-			for (int i = 1; i < nPointsB1; i++) {
-				b0.addVertex(v0);
+			b0.getAuxiliarVertex().clear();
+			for (int i = 0; i < nPointsB1; i++) {
+				b0.addAuxiliarVertex(v0);
 			}
 			key = true;
 		} else if (nPointsB1 == 1  && nPointsB0 > 1) {
 			Vertex v0 = b1.getVertexBoundary().get(0); 
-			for (int i = 1; i < nPointsB0; i++) {
-				b1.addVertex(v0);
+			b1.getAuxiliarVertex().clear();
+			for (int i = 0; i < nPointsB0; i++) {
+				b1.addAuxiliarVertex(v0);
 			}
 			key = true;
 		} else {
@@ -520,26 +520,30 @@ public class MappingCommand implements Command, Cloneable {
 			key = true;
 		} else if (nPointsB1 == 1 && nPointsB3 > 1) {
 			Vertex v0 = b1.getVertexBoundary().get(0);
-			for (int i = 1; i < nPointsB3; i++) {
-				b1.addVertex(v0);
+			b1.getAuxiliarVertex().clear();
+			for (int i = 0; i < nPointsB3; i++) {
+				b1.addAuxiliarVertex(v0);
 			}
 			key = true;	
 		} else if (nPointsB3 == 1 && nPointsB1 > 1) {
 			Vertex v0 = b3.getVertexBoundary().get(0);
-			for (int i = 1; i < nPointsB1; i++) {
-				b3.addVertex(v0);
+			b3.getAuxiliarVertex().clear();
+			for (int i = 0; i < nPointsB1; i++) {
+				b3.addAuxiliarVertex(v0);
 			}
 			key = true;	
 		} else if (nPointsB2 == 1 && nPointsB4 > 1) {
 			Vertex v0 = b2.getVertexBoundary().get(0);
-			for (int i = 1; i < nPointsB4; i++) {
-				b2.addVertex(v0);
+			b2.getAuxiliarVertex().clear();
+			for (int i = 0; i < nPointsB4; i++) {
+				b2.addAuxiliarVertex(v0);
 			}
 			key = true;
 		} else if (nPointsB4 == 1 && nPointsB2 > 1) {
 			Vertex v0 = b4.getVertexBoundary().get(0);
-			for (int i = 1; i < nPointsB2; i++) {
-				b4.addVertex(v0);
+			b4.getAuxiliarVertex().clear();
+			for (int i = 0; i < nPointsB2; i++) {
+				b4.addAuxiliarVertex(v0);
 			}
 			key = true;				
 		} else {
@@ -668,7 +672,20 @@ public class MappingCommand implements Command, Cloneable {
 		newFaceList.add(newFace);
 	}
 	
-
+// *****************************************************************************
+    
+    /**
+     * Updates the drawing area and the model.
+     */
+    private void updateView() {
+		meshModel.getBoundaryList().clear();
+		intFrame.updateMapMenuAndBar();
+		
+		dataStructure.removeFaceList(faceMap);
+		controller.getMeshModel().update();
+		controller.renumElements();
+    }
+    
 //  ****************************************************************************
 	
 	 /** The undo command. */
@@ -688,29 +705,28 @@ public class MappingCommand implements Command, Cloneable {
     		dataStructure.removeVertexList(newVertexList.get(k));
     	}
     	
+
+    	if (!facesRemoved.isEmpty()) {
+        	for (int m = 0; m < facesRemoved.size(); m++) { 
+        		dataStructure.addFaceInPSList(facesRemoved.get(m));
+        	}
+    	}
+    	
 		OpEulerMF opMF = new OpEulerMF(dataStructure);
 		opMF.addFace(faceMap);
+		
+		
+		for (int n = 0; n < originalBoundaryList.size(); n++) {
+			Boundary b = originalBoundaryList.get(n);
+			b.getAuxiliarVertex().clear();
+		}
+		
     	meshModel.setBoundaryList(originalBoundaryList);
     	intFrame.updateMapMenuAndBar();
 		controller.getMeshModel().update();
 		
     }
-    
-//*****************************************************************************
-    
-    /**
-     * Updates the drawing area and the model.
-     */
-    private void updateView() {
-		meshModel.getBoundaryList().clear();
-		intFrame.updateMapMenuAndBar();
-		
-		dataStructure.removeFaceList(faceMap);
-		controller.getMeshModel().update();
-		controller.renumElements();
-    }
-    
-    
+       
 //*****************************************************************************
 	
     /** The [redo] command - Not implemented yet. */
