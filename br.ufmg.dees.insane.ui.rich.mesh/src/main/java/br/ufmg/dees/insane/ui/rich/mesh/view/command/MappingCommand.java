@@ -138,6 +138,9 @@ public class MappingCommand implements Command, Cloneable {
 		
     	if (faceMap != null) {
     		vertexFace   = meshModel.getDataStructure().getVerticesFace(faceMap);
+    		
+    		Vertex vC = (Vertex) faceMap.getValue("INTVERTEX");
+    		vertexFace.add(vC);
 
     		int nVertexInFace  = 0;
 
@@ -240,7 +243,7 @@ public class MappingCommand implements Command, Cloneable {
 
 		RegionLofting region = new RegionLofting();
 		region.setFaceMap(faceMap);
-		region.setLoftingBoundary(meshModel.getBoundaryList());
+		region.setBoundaryList(meshModel.getBoundaryList());
 		region.setFirstPoint(meshModel.getBoundaryList().get(0).getPoints().get(0));
 		region.setCenterPoint((IPoint3d) faceMap.getValue("CENTER"));
 		
@@ -271,8 +274,8 @@ public class MappingCommand implements Command, Cloneable {
 		
 
 		// Making a face for each map element.
-		for (int i = 0; i < mapLofting.getElements().size(); i++) {
-			MapElement mapEl = mapLofting.getElements().get(i);
+		for (int i = 0; i < mapLofting.getMapElements().size(); i++) {
+			MapElement mapEl = mapLofting.getMapElements().get(i);
 			this.makeNewFace(mapEl);
 		}
 		
@@ -327,7 +330,7 @@ public class MappingCommand implements Command, Cloneable {
     	// Making the region and applying mapping
 		RegionTrilinear region = new RegionTrilinear();
 		region.setFaceMap(faceMap);
-		region.setTrilinearBoundary(meshModel.getBoundaryList());
+		region.setBoundaryList(meshModel.getBoundaryList());
 		region.setFirstPoint(meshModel.getBoundaryList().get(0).getPoints().get(0));
 		region.setCenterPoint((IPoint3d) faceMap.getValue("CENTER"));
 		
@@ -352,8 +355,8 @@ public class MappingCommand implements Command, Cloneable {
 		}
 		
 		// Making a face for each map element.
-		for (int i = 0; i < mapTrilinear.getElements().size(); i++) {
-			MapElement mapEl = mapTrilinear.getElements().get(i);
+		for (int i = 0; i < mapTrilinear.getMapElements().size(); i++) {
+			MapElement mapEl = mapTrilinear.getMapElements().get(i);
 			this.makeNewFace(mapEl);
 		}
 		
@@ -382,7 +385,7 @@ public class MappingCommand implements Command, Cloneable {
     	// Making the region and applying mapping
 		RegionBilinear region = new RegionBilinear();
 		region.setFaceMap(faceMap);
-		region.setBilinearBoundary(meshModel.getBoundaryList());
+		region.setBoundaryList(meshModel.getBoundaryList());
 		region.setFirstPoint(meshModel.getBoundaryList().get(0).getPoints().get(0));
 		region.setCenterPoint((IPoint3d) faceMap.getValue("CENTER"));
 		
@@ -412,8 +415,8 @@ public class MappingCommand implements Command, Cloneable {
 		}
 		
 		// Making a face for each map element.
-		for (int i = 0; i < mapBilinear.getElements().size(); i++) {
-			MapElement mapEl = mapBilinear.getElements().get(i);
+		for (int i = 0; i < mapBilinear.getMapElements().size(); i++) {
+			MapElement mapEl = mapBilinear.getMapElements().get(i);
 			this.makeNewFace(mapEl);
 		}
 		
@@ -447,6 +450,7 @@ public class MappingCommand implements Command, Cloneable {
 				return true;
 			}
 		}
+		
 		return false;
     }
 	

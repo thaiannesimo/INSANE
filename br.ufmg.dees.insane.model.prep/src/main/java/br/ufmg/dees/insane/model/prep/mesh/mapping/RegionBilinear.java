@@ -25,77 +25,47 @@
  */
 package br.ufmg.dees.insane.model.prep.mesh.mapping;
 
-import java.util.ArrayList;
 
 /**
  * A class representing a bilinear region.
  * @author	Ferreira, Reginaldo & Pitangueira, Roque
  * @since   03/12/2007
- * @version 03/12/2007
+ * @version 31/12/2007
  */
 public class RegionBilinear extends Region {
 	
-	private ArrayList<Boundary> bilinearBoundary;
-	
-//  ****************************************************************************
-	
 	/** The default constructor. */
 	public RegionBilinear() {
-		this.bilinearBoundary = new ArrayList<Boundary>(4);
 	}
 
-//  ****************************************************************************
-	
-	/**
-	 * @return the bilinearBoundary
-	 */
-	public ArrayList<Boundary> getBilinearBoundary() {
-		return bilinearBoundary;
-	}
-	
-	/**
-	 * @param b the boundary to be add.
-	 */
-	public void addBoundary(Boundary b) {
-		this.getBilinearBoundary().add(b);
-	}
-
-	/**
-	 * @param bilinearList the ArrayList to set
-	 */
-	public void setBilinearBoundary(ArrayList<Boundary> bilinearList) {
-		this.bilinearBoundary = bilinearList;
-	}
-
-	
 //  ****************************************************************************
 	
 	/** Returns the first boundary.
 	 * @return the first boundary of this bilinear region.
 	 */
 	public Boundary getBoundary1() {
-		return this.getBilinearBoundary().get(0);
+		return this.getBoundaryList().get(0);
 	}
 	
 	/** Returns the second boundary.
 	 * @return the second boundary of this bilinear region.
 	 */
 	public Boundary getBoundary2() {
-		return this.getBilinearBoundary().get(1);
+		return this.getBoundaryList().get(1);
 	}
 	
 	/** Returns the third boundary.
 	 * @return the third boundary of this bilinear region.
 	 */
 	public Boundary getBoundary3() {
-		return this.getBilinearBoundary().get(2);
+		return this.getBoundaryList().get(2);
 	}
 	
 	/** Returns the fourth boundary.
 	 * @return the fourth boundary of this bilinear region.
 	 */
 	public Boundary getBoundary4() {
-		return this.getBilinearBoundary().get(3);
+		return this.getBoundaryList().get(3);
 	}
 
 //  ****************************************************************************

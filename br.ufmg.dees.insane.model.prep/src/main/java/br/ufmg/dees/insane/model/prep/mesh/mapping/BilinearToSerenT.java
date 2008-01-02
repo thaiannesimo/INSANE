@@ -180,7 +180,7 @@ public class BilinearToSerenT extends Bilinear {
 
 					// Making element.
 					MapElement mapElem = new MapElement(conec, conec, 'T', 'S');
-					this.getElements().add(mapElem);
+					this.getMapElements().add(mapElem);
 
 					element++;
 					no = -1;
@@ -215,7 +215,7 @@ public class BilinearToSerenT extends Bilinear {
 
 					// Making element.
 					mapElem = new MapElement(conec, conec, 'T', 'S');
-					this.getElements().add(mapElem);
+					this.getMapElements().add(mapElem);
 
 				} else {
 					element++;
@@ -244,7 +244,7 @@ public class BilinearToSerenT extends Bilinear {
 
 					// Making element.
 					MapElement mapElem = new MapElement(conec, conec, 'T', 'S');
-					this.getElements().add(mapElem);
+					this.getMapElements().add(mapElem);
 
 					element++;
 					no = -1;
@@ -292,7 +292,7 @@ public class BilinearToSerenT extends Bilinear {
 
 					// Making element.
 					mapElem = new MapElement(conec, conec, 'T', 'S');
-					this.getElements().add(mapElem);
+					this.getMapElements().add(mapElem);
 				}
 			}
 		}

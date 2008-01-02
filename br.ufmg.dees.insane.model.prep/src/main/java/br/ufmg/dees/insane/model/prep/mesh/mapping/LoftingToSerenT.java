@@ -162,7 +162,7 @@ public class LoftingToSerenT extends Lofting {
 					}
 
 					MapElement mapElem = new MapElement(conec, conec, 'T', 'S');
-					this.getElements().add(mapElem);
+					this.getMapElements().add(mapElem);
 
 					element++;
 					no = -1;
@@ -196,7 +196,7 @@ public class LoftingToSerenT extends Lofting {
 					}
 
 					mapElem = new MapElement(conec, conec, 'T', 'S');
-					this.getElements().add(mapElem);
+					this.getMapElements().add(mapElem);
 
 				} else {
 					element++;
@@ -224,7 +224,7 @@ public class LoftingToSerenT extends Lofting {
 					}
 
 					MapElement mapElem = new MapElement(conec, conec, 'T', 'S');
-					this.getElements().add(mapElem);
+					this.getMapElements().add(mapElem);
 
 					element++;
 					no = -1;
@@ -263,7 +263,7 @@ public class LoftingToSerenT extends Lofting {
 					}
 
 					mapElem = new MapElement(conec, conec, 'T', 'S');
-					this.getElements().add(mapElem);
+					this.getMapElements().add(mapElem);
 
 				}
 			}

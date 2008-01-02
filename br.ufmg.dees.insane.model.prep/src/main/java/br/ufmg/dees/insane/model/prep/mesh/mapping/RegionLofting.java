@@ -35,57 +35,28 @@ import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
  * A class representing a lofting region.
  * @author	Ferreira, Reginaldo & Pitangueira, Roque
  * @since   14/12/2007
- * @version 19/12/2007
+ * @version 31/12/2007
  */
 public class RegionLofting extends Region {
 	
-	private ArrayList<Boundary> loftingBoundary;
-	
-//  ****************************************************************************
-	
 	/** The default constructor. */
 	public RegionLofting() {
-		this.loftingBoundary = new ArrayList<Boundary>(2);
 	}
 
-//  ****************************************************************************
-	
-	/**
-	 * @return the loftingBoundary
-	 */
-	public ArrayList<Boundary> getLoftingBoundary() {
-		return loftingBoundary;
-	}
-	
-	/**
-	 * @param b the boundary to be add.
-	 */
-	public void addBoundary(Boundary b) {
-		this.getLoftingBoundary().add(b);
-	}
-
-	/**
-	 * @param loftingList the ArrayList to set
-	 */
-	public void setLoftingBoundary(ArrayList<Boundary> loftingList) {
-		this.loftingBoundary = loftingList;
-	}
-
-	
 //  ****************************************************************************
 	
 	/** Returns the first boundary.
 	 * @return the first boundary of this lofting region.
 	 */
 	public Boundary getBoundary1() {
-		return this.getLoftingBoundary().get(0);
+		return this.getBoundaryList().get(0);
 	}
 	
 	/** Returns the second boundary.
 	 * @return the second boundary of this lofting region.
 	 */
 	public Boundary getBoundary2() {
-		return this.getLoftingBoundary().get(1);
+		return this.getBoundaryList().get(1);
 	}
 	
 //  ****************************************************************************	
@@ -97,7 +68,7 @@ public class RegionLofting extends Region {
 	public ArrayList<Edge> getEdgesNotUsed() {
 		ArrayList<Edge> edgesUsed = new ArrayList<Edge>();
 		
-		Boundary b1 = this.getLoftingBoundary().get(0);
+		Boundary b1 = this.getBoundaryList().get(0);
 		if (!b1.getEdgesBoundary().isEmpty()) {
 			for (int i = 0; i < b1.getEdgesBoundary().size(); i++) {
 				Edge edge = b1.getEdgesBoundary().get(i);
@@ -105,7 +76,7 @@ public class RegionLofting extends Region {
 			}
 		}
 
-		Boundary b2 = this.getLoftingBoundary().get(1);
+		Boundary b2 = this.getBoundaryList().get(1);
 		if (!b2.getEdgesBoundary().isEmpty()) {
 			for (int i = 0; i < b2.getEdgesBoundary().size(); i++) {
 				Edge edge = b2.getEdgesBoundary().get(i);

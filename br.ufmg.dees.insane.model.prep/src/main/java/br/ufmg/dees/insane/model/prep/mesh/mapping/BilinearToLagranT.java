@@ -203,7 +203,7 @@ public class BilinearToLagranT extends Bilinear {
 
 					// Making element.
 					MapElement mapElem = new MapElement(conec, bound, 'T', 'L');
-					this.getElements().add(mapElem);
+					this.getMapElements().add(mapElem);
 
 					element++;
 					no = -1;
@@ -243,7 +243,7 @@ public class BilinearToLagranT extends Bilinear {
 					}
 					// Making element.
 					mapElem = new MapElement(conec, bound, 'T', 'L');
-					this.getElements().add(mapElem);
+					this.getMapElements().add(mapElem);
 
 				} else {
 
@@ -280,7 +280,7 @@ public class BilinearToLagranT extends Bilinear {
 
 					// Making element.
 					MapElement mapElem = new MapElement(conec, bound, 'T', 'L');
-					this.getElements().add(mapElem);
+					this.getMapElements().add(mapElem);
 
 					element++;
 					no = -1;
@@ -323,7 +323,7 @@ public class BilinearToLagranT extends Bilinear {
 
 					// Making element.
 					mapElem = new MapElement(conec, bound, 'T', 'L');
-					this.getElements().add(mapElem);
+					this.getMapElements().add(mapElem);
 				}
 			}
 		}

@@ -178,7 +178,7 @@ public class BilinearToLagranQ extends Bilinear {
 				}
 				
 				MapElement mapElem = new MapElement(conec, bound, 'Q', 'L');
-				this.getElements().add(mapElem);
+				this.getMapElements().add(mapElem);
 			}
 		}
 	}

@@ -197,7 +197,7 @@ public class LoftingToLagranT extends Lofting {
 					}
 
 					MapElement mapElem = new MapElement(conec, bound, 'T', 'L');
-					this.getElements().add(mapElem);
+					this.getMapElements().add(mapElem);
 
 					element++;
 					no = -1;
@@ -237,7 +237,7 @@ public class LoftingToLagranT extends Lofting {
 					}
 
 					mapElem = new MapElement(conec, bound, 'T', 'L');
-					this.getElements().add(mapElem);
+					this.getMapElements().add(mapElem);
 
 				} else {
 
@@ -274,7 +274,7 @@ public class LoftingToLagranT extends Lofting {
 					}
 
 					MapElement mapElem = new MapElement(conec, bound, 'T', 'L');
-					this.getElements().add(mapElem);
+					this.getMapElements().add(mapElem);
 
 					element++;
 					no = -1;
@@ -316,7 +316,7 @@ public class LoftingToLagranT extends Lofting {
 					}
 
 					mapElem = new MapElement(conec, bound, 'T', 'L');
-					this.getElements().add(mapElem);
+					this.getMapElements().add(mapElem);
 				}
 			}
 		}

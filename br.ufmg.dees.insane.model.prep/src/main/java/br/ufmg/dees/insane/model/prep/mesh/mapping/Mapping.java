@@ -38,8 +38,8 @@ import br.ufmg.dees.insane.util.IPoint3d;
  */
 public class Mapping implements Cloneable {
 	
-	private ArrayList<IPoint3d>    mapPoints  = new ArrayList<IPoint3d>();
-	private ArrayList<MapElement>  elements    = new ArrayList<MapElement>();
+	private ArrayList<IPoint3d>    mapPoints  	= new ArrayList<IPoint3d>();
+	private ArrayList<MapElement>  mapElements  = new ArrayList<MapElement>();
 	private int mapPlane = 1; // 1 = XY  |  2 = XZ  |  3 = YZ  |  4 = Slopped
 	
 //  ****************************************************************************
@@ -69,15 +69,15 @@ public class Mapping implements Cloneable {
 	/**
 	 * @return elements
 	 */
-	public ArrayList<MapElement> getElements() {
-		return elements;
+	public ArrayList<MapElement> getMapElements() {
+		return mapElements;
 	}
 
 	/**
 	 * @param elements the elements to set
 	 */
-	public void setElements(ArrayList<MapElement> elements) {
-		this.elements = elements;
+	public void setMapElements(ArrayList<MapElement> elements) {
+		this.mapElements = elements;
 	}
 
 	/**

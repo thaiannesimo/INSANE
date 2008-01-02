@@ -25,6 +25,8 @@
  */
 package br.ufmg.dees.insane.model.prep.mesh.mapping;
 
+import java.util.ArrayList;
+
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.util.IPoint3d;
 
@@ -37,6 +39,7 @@ import br.ufmg.dees.insane.util.IPoint3d;
 public class Region {
 	
 	private Face faceMap;
+	private ArrayList<Boundary> boundaryList; 
 	private IPoint3d firstPoint;
 	private IPoint3d centerPoint;
 	
@@ -44,6 +47,7 @@ public class Region {
 	
 	/** The default constructor. */
 	public Region() {
+		this.boundaryList = new ArrayList<Boundary>(4);
 	}
 
 //  ****************************************************************************
@@ -62,6 +66,31 @@ public class Region {
 		this.faceMap = faceMap;
 	}
 
+//  ****************************************************************************
+	
+	/**
+	 * @return the boundaryList
+	 */
+	public ArrayList<Boundary> getBoundaryList() {
+		return boundaryList;
+	}
+	
+	/**
+	 * @param b the boundary to be add.
+	 */
+	public void addBoundary(Boundary b) {
+		this.boundaryList.add(b);
+	}	
+
+	/**
+	 * @param boundaryList the boundaryList to set
+	 */
+	public void setBoundaryList(ArrayList<Boundary> boundaryList) {
+		this.boundaryList = boundaryList;
+	}	
+	
+//  ****************************************************************************	
+
 	/**
 	 * @return the firstPoint
 	 */
@@ -75,6 +104,8 @@ public class Region {
 	public void setFirstPoint(IPoint3d firstPoint) {
 		this.firstPoint = firstPoint;
 	}
+	
+//  ****************************************************************************
 	
 	/**
 	 * @return the centerPoint

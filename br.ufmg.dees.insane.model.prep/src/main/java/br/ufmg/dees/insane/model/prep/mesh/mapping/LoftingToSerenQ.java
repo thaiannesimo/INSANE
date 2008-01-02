@@ -144,7 +144,7 @@ public class LoftingToSerenQ extends Lofting {
 				}
 
 				MapElement mapElem = new MapElement(conec, conec, 'Q', 'S');
-				this.getElements().add(mapElem);
+				this.getMapElements().add(mapElem);
 			}
 		}
 	}

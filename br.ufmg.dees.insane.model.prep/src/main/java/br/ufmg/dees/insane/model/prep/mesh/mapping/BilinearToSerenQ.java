@@ -171,7 +171,7 @@ public class BilinearToSerenQ extends Bilinear {
 				}
 				
 				MapElement mapElem = new MapElement(conec, conec, 'Q', 'S');
-				this.getElements().add(mapElem);
+				this.getMapElements().add(mapElem);
 			}
 		}
 	}

@@ -25,70 +25,40 @@
  */
 package br.ufmg.dees.insane.model.prep.mesh.mapping;
 
-import java.util.ArrayList;
-
 /**
  * A class representing a trilinear region.
  * @author	Ferreira, Reginaldo & Pitangueira, Roque
  * @since   20/12/2007
- * @version 20/12/2007
+ * @version 31/12/2007
  */
 public class RegionTrilinear extends Region {
 	
-	private ArrayList<Boundary> trilinearBoundary;
-	
-//  ****************************************************************************
 	
 	/** The default constructor. */
 	public RegionTrilinear() {
-		this.trilinearBoundary = new ArrayList<Boundary>(3);
 	}
 
-//  ****************************************************************************
-	
-	/**
-	 * @return the bilinearBoundary
-	 */
-	public ArrayList<Boundary> getTrilinearBoundary() {
-		return trilinearBoundary;
-	}
-	
-	/**
-	 * @param b the boundary to be add.
-	 */
-	public void addBoundary(Boundary b) {
-		this.getTrilinearBoundary().add(b);
-	}
-
-	/**
-	 * @param trilinearList the ArrayList to set
-	 */
-	public void setTrilinearBoundary(ArrayList<Boundary> trilinearList) {
-		this.trilinearBoundary = trilinearList;
-	}
-
-	
 //  ****************************************************************************
 	
 	/** Returns the first boundary.
 	 * @return the first boundary of this trilinear region.
 	 */
 	public Boundary getBoundary1() {
-		return this.getTrilinearBoundary().get(0);
+		return this.getBoundaryList().get(0);
 	}
 	
 	/** Returns the second boundary.
 	 * @return the second boundary of this trilinear region.
 	 */
 	public Boundary getBoundary2() {
-		return this.getTrilinearBoundary().get(1);
+		return this.getBoundaryList().get(1);
 	}
 	
 	/** Returns the third boundary.
 	 * @return the third boundary of this trilinear region.
 	 */
 	public Boundary getBoundary3() {
-		return this.getTrilinearBoundary().get(2);
+		return this.getBoundaryList().get(2);
 	}
 
 

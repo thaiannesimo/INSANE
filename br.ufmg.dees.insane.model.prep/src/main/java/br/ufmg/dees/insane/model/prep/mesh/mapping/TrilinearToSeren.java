@@ -176,7 +176,7 @@ public class TrilinearToSeren extends Trilinear {
 					conec[no] = this.getMapPoints().get(pht + pit + pha + j * 2 + k * (2 * nElements) + 2 - 1);
 				}
 				MapElement mapElem = new MapElement(conec, conec, 'T', 'S');
-				this.getElements().add(mapElem);
+				this.getMapElements().add(mapElem);
 			}
 			// triangulos invertidos "\/"
 			for (int j = 0; j < (nElements - 1); j++) {
@@ -201,7 +201,7 @@ public class TrilinearToSeren extends Trilinear {
 					conec[no] = this.getMapPoints().get(pht + pit + pha + j * 2 + k * (2 * nElements) + 2 - 1);
 				}
 				MapElement mapElem = new MapElement(conec, conec, 'T', 'S');
-				this.getElements().add(mapElem);
+				this.getMapElements().add(mapElem);
 			}
 			nElements--;
 			pht = pht + pha;

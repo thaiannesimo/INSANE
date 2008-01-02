@@ -279,7 +279,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	private static CmdMenu		itemCut					= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Cut16.gif")));
 	private static CmdMenu		itemCopy				= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Copy16.gif")));
 	private static CmdMenu		itemPaste				= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Paste16.gif")));
-	private static CmdMenu		itemRemoveElem			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Delete16.gif")));
+	private static CmdMenu		itemRemoveElem			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RemoveElem.gif")));
 
 	// Menu Select
 	private static JMenu		menuSelect				= new JMenu();
@@ -404,7 +404,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 
 	// ToolBar Modify
 	private static JToolBar		modifyToolBar			= new JToolBar();
-	private static CmdButton	btnRemoveElem			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Delete16.gif")));
+	private static CmdButton	btnRemoveElem			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RemoveElem.gif")));
 
 	// ToolBar Inquiry
 	private static JToolBar		inquiryToolBar			= new JToolBar();
@@ -1529,11 +1529,6 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 		btnMkBoundary.setCommand(cmdMakeBoundary);
 		btnMkBoundary.addActionListener(this);
 
-		meshToolBar.add(btnDelBoundary);
-		setDimensionButtons(btnDelBoundary);
-		btnDelBoundary.removeListeners();
-		btnDelBoundary.setCommand(cmdDelBoundary);
-		btnDelBoundary.addActionListener(this);
 
 		meshToolBar.add(btnMkRegion2);
 		setDimensionButtons(btnMkRegion2);
@@ -1893,6 +1888,12 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 		btnRemoveElem.removeListeners();
 		btnRemoveElem.setCommand(cmdDelete);
 		btnRemoveElem.addActionListener(this);
+		
+		modifyToolBar.add(btnDelBoundary);
+		setDimensionButtons(btnDelBoundary);
+		btnDelBoundary.removeListeners();
+		btnDelBoundary.setCommand(cmdDelBoundary);
+		btnDelBoundary.addActionListener(this);
 
 		return modifyToolBar;
 	}

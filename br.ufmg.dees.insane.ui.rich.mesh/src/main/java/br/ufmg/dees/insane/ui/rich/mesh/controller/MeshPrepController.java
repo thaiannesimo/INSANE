@@ -377,9 +377,9 @@ public class MeshPrepController extends Controller {
 		OpEulerKFV opKFV = new OpEulerKFV(mdlDataStructure);
 
 		if (!this.getPointsDraw().isEmpty()) {
-			ListIterator<Draw> it_pt = this.getPointsDraw().listIterator();
-			while (it_pt.hasNext()) {
-				MarkDraw pd = (MarkDraw) it_pt.next();
+			ListIterator<Draw> itrPt = this.getPointsDraw().listIterator();
+			while (itrPt.hasNext()) {
+				MarkDraw pd = (MarkDraw) itrPt.next();
 				if (pd.isSelected()) {
 					Vertex vert = (Vertex) pd.getRepresents();
 					this.getSelections().remove(vert);
@@ -389,9 +389,9 @@ public class MeshPrepController extends Controller {
 			}
 		}
 
-		ListIterator<Draw> it_fcs = this.getFacesDraw().listIterator();
-		while (it_fcs.hasNext()) {
-			AreaGPDraw fd = (AreaGPDraw) it_fcs.next();
+		ListIterator<Draw> itrFcs = this.getFacesDraw().listIterator();
+		while (itrFcs.hasNext()) {
+			AreaGPDraw fd = (AreaGPDraw) itrFcs.next();
 			if (fd.isSelected()) {
 				Face face = (Face) fd.getRepresents();
 				this.getSelections().remove(face);

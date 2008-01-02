@@ -215,7 +215,7 @@ public class TrilinearToLagran extends Trilinear {
 				}
 				
 				MapElement mapElem = new MapElement(conec, bound, 'T', 'L');
-				this.getElements().add(mapElem);
+				this.getMapElements().add(mapElem);
 			}
 			// triangulos invertidos "\/"
 			for (int j = 0; j < (nElements - 1); j++) {
@@ -268,7 +268,7 @@ public class TrilinearToLagran extends Trilinear {
 					aux1 = aux1 + aux2;
 				}
 				MapElement mapElem = new MapElement(conec, bound, 'T', 'L');
-				this.getElements().add(mapElem);
+				this.getMapElements().add(mapElem);
 			}
 			nElements--;
 			pht = pht + pha;

@@ -151,7 +151,7 @@ public class LoftingToLagranQ extends Lofting {
 				}
 
 				MapElement mapElem = new MapElement(conec, bound, 'Q', 'L');
-				this.getElements().add(mapElem);
+				this.getMapElements().add(mapElem);
 			}
 		}
 	}
