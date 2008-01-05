@@ -27,6 +27,8 @@
 
 package br.ufmg.dees.insane.model.prep.mesh.section;
 
+import java.io.Serializable;
+
 /** 
  * A class representing a MeshRetangularSection
  * @author Ferreira, Reginaldo & Pitangueira, Roque
@@ -44,7 +46,7 @@ package br.ufmg.dees.insane.model.prep.mesh.section;
  * @author Reginaldo
  *
  */
-public class MeshRetangularSection extends MeshSection {
+public class MeshRetangularSection extends MeshSection implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 	

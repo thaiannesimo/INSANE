@@ -33,6 +33,7 @@ import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.model.geo.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
@@ -116,6 +117,7 @@ public class MappingCommand implements Command, Cloneable {
     	this.newVertexList = new ArrayList<Vertex>();
     	this.newEdgeList = new ArrayList<Edge>();
     	this.newFaceList = new ArrayList<Face>();
+    	this.facesRemoved = new ArrayList<Face>();
     	this.faceMap = null;
 	
     	// Verifying if a closed region was selected. 
@@ -139,7 +141,7 @@ public class MappingCommand implements Command, Cloneable {
     	if (faceMap != null) {
     		vertexFace   = meshModel.getDataStructure().getVerticesFace(faceMap);
     		
-    		Vertex vC = (Vertex) faceMap.getValue("INTVERTEX");
+    		Vertex vC = new Vertex("C", (IPoint3d) faceMap.getValue("CENTER"));
     		vertexFace.add(vC);
 
     		int nVertexInFace  = 0;
@@ -272,7 +274,6 @@ public class MappingCommand implements Command, Cloneable {
 			}
 		}
 		
-
 		// Making a face for each map element.
 		for (int i = 0; i < mapLofting.getMapElements().size(); i++) {
 			MapElement mapEl = mapLofting.getMapElements().get(i);
@@ -281,7 +282,6 @@ public class MappingCommand implements Command, Cloneable {
 		
 		
 		// Verifying the framed elements not used by the boundaries.
-		facesRemoved = new ArrayList<Face>();
 		if (meshModel.getCombinedElemType().equalsIgnoreCase("COMB")) {
 			ArrayList<Edge> edgesNotUsed = region.getEdgesNotUsed();
 			for (int i = 0; i < edgesNotUsed.size(); i++) {
@@ -669,9 +669,13 @@ public class MappingCommand implements Command, Cloneable {
 		Face newFace = opMF.makeFace(heList);
 		newFace.setValue("FACETYPE", "AREA");
 		newFace.setValue("INCIDENCE", incidence);
+		Vertex vC = ComputationalGeometry.barycentre(dataStructure.getVerticesFace(newFace));
+		newFace.setValue("CENTER", vC.getCoords());
 		if (!internalVertex.isEmpty()) {
 			newFace.setValue("INTVERTEX", internalVertex);
 		}
+		
+		// >>> Ver com Roque se precisa guardar em uma chave a forma do elemento <<<<
 
 		newFaceList.add(newFace);
 	}
@@ -685,9 +689,8 @@ public class MappingCommand implements Command, Cloneable {
 		meshModel.getBoundaryList().clear();
 		intFrame.updateMapMenuAndBar();
 		
-		dataStructure.removeFaceList(faceMap);
+		controller.remove(faceMap);
 		controller.getMeshModel().update();
-		controller.renumElements();
     }
     
 //  ****************************************************************************
@@ -727,6 +730,8 @@ public class MappingCommand implements Command, Cloneable {
 		
     	meshModel.setBoundaryList(originalBoundaryList);
     	intFrame.updateMapMenuAndBar();
+    	
+    	controller.renumerate(faceMap);
 		controller.getMeshModel().update();
 		
     }

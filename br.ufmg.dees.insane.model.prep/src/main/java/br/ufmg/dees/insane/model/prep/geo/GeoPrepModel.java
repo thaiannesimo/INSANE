@@ -29,6 +29,8 @@
 
 package br.ufmg.dees.insane.model.prep.geo;
 
+import java.io.Serializable;
+
 import br.ufmg.dees.insane.model.prep.PrepModel;
 
 /** This class represents the geometric model for the pre-processor.
@@ -36,7 +38,7 @@ import br.ufmg.dees.insane.model.prep.PrepModel;
  * @since february 2007
  * @version 18/08/2007
  */
-public class GeoPrepModel extends PrepModel {
+public class GeoPrepModel extends PrepModel implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 

@@ -27,8 +27,10 @@ package br.ufmg.dees.insane.ui.rich.mesh.view.command;
 
 import java.awt.Color;
 import java.awt.Cursor;
+import java.util.ResourceBundle;
 
 import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 
 /** This command calls the controller to unselect all elements.
@@ -56,6 +58,10 @@ public class SelectClearCommand implements Command {
 	
     /** The execute. */
     public void execute() {
+		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
+		((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdSelect_msg12"));
+    	((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdSelect_msg13")
+                + "   " + bundle.getString("cmdSelect_msg0"));
     	
     	intFrame.getView().getController().unSelectAll();
     	intFrame.getView().getDrawingArea().repaint();
@@ -69,7 +75,7 @@ public class SelectClearCommand implements Command {
         
     	intFrame.getView().getViewState().getVertexVisualizable().setSelectable(true);
     	
-    	intFrame.getView().getDrawingArea().setCursor(new Cursor(Cursor.CROSSHAIR_CURSOR));
+    	intFrame.getView().getDrawingArea().setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
     	
     	InternalInterfaceMesh.getBtnSelectBoundary().setBackground(new Color(238, 238, 238));
 	   	InternalInterfaceMesh.getBtnSelectVertex().setBackground(new Color(238, 238, 238));

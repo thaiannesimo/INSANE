@@ -25,6 +25,7 @@
 */
 package br.ufmg.dees.insane.model.prep.mesh.material;
 
+import java.io.Serializable;
 import java.util.HashMap;
 
 /** 
@@ -32,7 +33,7 @@ import java.util.HashMap;
  * @author Jamile Fuina, Flavio Fonseca
  * @since 15/11/2005, last modified September 2007
  */
-public class MeshPolarLinearElasticIsotropic extends MeshPolarMaterial  {
+public class MeshPolarLinearElasticIsotropic extends MeshPolarMaterial implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 

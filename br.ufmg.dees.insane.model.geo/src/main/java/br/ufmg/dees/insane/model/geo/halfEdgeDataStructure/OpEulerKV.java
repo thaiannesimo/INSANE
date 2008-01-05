@@ -3,7 +3,6 @@ package br.ufmg.dees.insane.model.geo.halfEdgeDataStructure;
 import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
-import java.util.ListIterator;
 
 /**
  * This class represents the Euler operator KVFS (Kill Vertex, Face,
@@ -17,6 +16,7 @@ public class OpEulerKV {
 
 	private HalfEdgeDataStructure dataStructure;
 	private ArrayList<Object> objectsRemoved;
+	private ArrayList<Edge> edgesToRemove;
 	private ArrayList<Face> facesToRemove;
 
 	// *************************************************************************
@@ -31,53 +31,73 @@ public class OpEulerKV {
 	public OpEulerKV(HalfEdgeDataStructure mdlHE) {
 		this.dataStructure = mdlHE;
 		this.objectsRemoved = new ArrayList<Object>();
+		this.edgesToRemove = new ArrayList<Edge>();
 		this.facesToRemove = new ArrayList<Face>();
 	}
 
 	// *************************************************************************
 
-	/** Removes the vertex from the Planar Subdivision. */
+	/** 
+	 * Removes the vertex from the Planar Subdivision.
+	 * @param v The Vertex
+	 */
 	public void removeVertex(Vertex v) {
-		// Verify if any edge contains this vertex.
-		Edge edge;
-		ListIterator<Edge> itr = dataStructure.getPlanarSubdivision().getEdgeList().listIterator();
-		while (itr.hasNext()) {
-			edge = itr.next();
-			if ((edge.getVStart().equals(v)) || (edge.getVEnd().equals(v))) {
-				objectsRemoved.add(edge);
-				verifyFacesToRemove(edge);
-				itr.remove();
-			}
-		}
+
+		this.verifyEdgesToRemove(v);
+		this.verifyFacesToRemove(v);
+		
 		objectsRemoved.add(v);
 		dataStructure.removeVertexList(v);
 	}
 
 	// *************************************************************************
 
-	/** Verify if some face contains the edge removed and remove it. */
-	private void verifyFacesToRemove(Edge edge) {
-		HalfEdge heL = edge.getLeftHalfEdge();
-		HalfEdge heR = edge.getRightHalfEdge();
-		List<HalfEdge> halfEdgesFace;
+	/** 
+	 * Verify if any edge contains the vertex and remove it.
+	 * @param v The Vertex
+	 */
+	private void verifyEdgesToRemove(Vertex v) {
+
+		LinkedList<Edge> edgesList = dataStructure.getEdgesWithVertex(v);
+		for (int i = 0; i < edgesList.size(); i++) {
+				Edge edge = edgesList.get(i);
+				objectsRemoved.add(edge);
+				edgesToRemove.add(edge);
+			}
+		
+
+		for (int i = 0; i < edgesToRemove.size(); i++) {
+			System.out.println("Removendo edge " + edgesToRemove.get(i).getId());
+			dataStructure.removeEdgeList(edgesToRemove.get(i));
+		}
+
+	}
+	
+	// *************************************************************************
+
+	/** 
+	 * Verify if some face contains the vertex and remove it.
+	 * @param v The Vertex
+	 */
+	private void verifyFacesToRemove(Vertex v) {
 		Face face;
 
 		List<Face> listFace = dataStructure.getPlanarSubdivision().getFaceList();
 		for (int i = 0; i < listFace.size(); i++) {
 			face = listFace.get(i);
-			halfEdgesFace = new LinkedList<HalfEdge>();
-			halfEdgesFace = dataStructure.getHalfEdgesFace(face);
-			if ((halfEdgesFace.contains(heL)) || (halfEdgesFace.contains(heR))) {
+			LinkedList<Vertex> vertexFace = dataStructure.getVerticesFace(face);
+			if (vertexFace.contains(v))  {
 				objectsRemoved.add(face);
 				facesToRemove.add(face);
 			}
 		}
 
 		for (int i = 0; i < facesToRemove.size(); i++) {
+			System.out.println("Removendo face " + facesToRemove.get(i).getId());
 			dataStructure.removeFaceList(facesToRemove.get(i));
 		}
 
-	}
+	}	
 
 	// *************************************************************************
 

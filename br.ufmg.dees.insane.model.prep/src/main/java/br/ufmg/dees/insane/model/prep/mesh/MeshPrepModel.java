@@ -29,6 +29,7 @@
 
 package br.ufmg.dees.insane.model.prep.mesh;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.ListIterator;
 
@@ -36,7 +37,6 @@ import br.ufmg.dees.insane.model.prep.PrepModel;
 import br.ufmg.dees.insane.model.prep.mesh.load.MeshLoadCombination;
 import br.ufmg.dees.insane.model.prep.mesh.load.MeshLoading;
 import br.ufmg.dees.insane.model.prep.mesh.mapping.Boundary;
-import br.ufmg.dees.insane.model.prep.mesh.mapping.Region;
 import br.ufmg.dees.insane.model.prep.mesh.material.MeshMaterial;
 import br.ufmg.dees.insane.model.prep.mesh.section.MeshSection;
 
@@ -45,7 +45,7 @@ import br.ufmg.dees.insane.model.prep.mesh.section.MeshSection;
  * @since 23/10/2007
  * @version 04/12/2007
  */
-public class MeshPrepModel extends PrepModel {
+public class MeshPrepModel extends PrepModel implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 	

@@ -109,13 +109,14 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		
 		// Menu Mesh
 	    {"uiMesh", "Malha"},
-		{"uiMesh_SetAttributes", "Definir atributos..."},
+		{"uiMesh_SetAttributes", "Definir modelo de análise e atributos..."},
 		{"uiMesh_MkBoundary", "Definir fronteira para região"},
 		{"uiMesh_DelBoundary", "Remover fronteira da região"},
 		{"uiMesh_MkRegion2", "Map. Transfinito Lofting"},
 		{"uiMesh_MkRegion3", "Map. Transfinito Trilinear"},
 		{"uiMesh_MkRegion4", "Map. Transfinito Bilinear"},
 		{"uiMesh_L2ToL3OrL4", "Transform. L2 em L3/L4..."},
+		{"uiMeshTriangulate", "Dividir região em triângulos."},
 		{"uiRemoveElem", "Remover nó ou elemento"},
 		
 		
@@ -408,7 +409,8 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgGridGen_msg7", "Posicionar em"},
 		{"dlgGridGen_msg8", "partes.  Esp X ="},
 		{"dlgGridGen_msg9", "partes.  Esp Z ="},
-		
+		{"dlgGridGen_msg10", "Criar regiões entre arestas."},
+		{"dlgGridGen_msg11", "Atualizar Esp."},
 		
 		
 		// LimitsSetting Dialog
@@ -840,7 +842,12 @@ public class UiRichPrep_pt extends ListResourceBundle {
 							+ "região e os vértices extremos (um ou dois)."},
 		{"cmdSelect_msg29", "Selecionar apenas fronteira."},
 		{"cmdSelect_msg30", "Dividir em N partes.\nSelecione apenas elementos de barra."},
+		{"cmdSelect_msg31", "Não existem objetos selecionados."},
 		
+		
+        // Command Triangulate
+        {"cmdTriang_msg1", "A região selecionada foi triagulada."},
+        
 		
 		// Command New
 		{"cmdNew_msg1", "Um modelo  [ "},

@@ -25,12 +25,14 @@
  */
 package br.ufmg.dees.insane.model.prep.mesh.section;
 
+import java.io.Serializable;
+
 /** 
  * A class representing a MeshThicknessSection
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 30/10/2006
  */
-public class MeshThicknessSection extends MeshSection {
+public class MeshThicknessSection extends MeshSection implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 	

@@ -110,13 +110,14 @@ public class UiRichPrep extends ListResourceBundle {
 
 		// Menu Mesh
 		{"uiMesh", "Mesh"},
-		{"uiMesh_SetAttributes", "Define attributes..."},
+		{"uiMesh_SetAttributes", "Define analysis model and attributes..."},
 		{"uiMesh_MkBoundary", "Define boundary to region"},
 		{"uiMesh_DelBoundary", "Remove boundary from region"},
 		{"uiMesh_MkRegion2", "Map. Transfinite Lofting"},
 		{"uiMesh_MkRegion3", "Map. Transfinite Trilinear"},
 		{"uiMesh_MkRegion4", "Map. Transfinite Bilinear"},
 		{"uiMesh_L2ToL3OrL4", "Transform. L2 at L3/L4..."},
+		{"uiMeshTriangulate", "Triangulate a region"},
 		{"uiRemoveElem", "Remove node or element"},
 
 
@@ -408,6 +409,8 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgGridGen_msg7", "Start At"},
 		{"dlgGridGen_msg8", "parts.  Esp X ="},
 		{"dlgGridGen_msg9", "parts.  Esp Z ="},
+		{"dlgGridGen_msg10", "Make regions between edges."},
+		{"dlgGridGen_msg11", "Update Esp."},
 
 
 		// LimitsSetting Dialog
@@ -841,6 +844,11 @@ public class UiRichPrep extends ListResourceBundle {
                             + "region, and the end vertices (one or two)."},
         {"cmdSelect_msg29", "Select only boundary."},    
         {"cmdSelect_msg30", "Divide at N parts.\nSelect only frame element."},
+        {"cmdSelect_msg31", "There aren't selected objects."},
+        
+        
+        // Command Triangulate
+        {"cmdTriang_msg1", "The selected region was triangulated."},
 
 
 		// Command New

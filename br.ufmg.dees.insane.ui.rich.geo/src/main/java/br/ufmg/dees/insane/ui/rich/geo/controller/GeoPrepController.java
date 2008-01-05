@@ -344,10 +344,6 @@ public class GeoPrepController extends Controller {
 	public List<ArrayList<Object>> removeSelection() {
 		ArrayList<ArrayList<Object>> sel = new ArrayList<ArrayList<Object>>();
 
-		HalfEdgeDataStructure mdlDataStructure = model.getDataStructure();
-		OpEulerKV opKVFS = new OpEulerKV(mdlDataStructure);
-		OpEulerKE opKEV = new OpEulerKE(mdlDataStructure);
-		OpEulerKF opKF = new OpEulerKF(mdlDataStructure);
 		Object obj = null;
 		int index;
 
@@ -357,10 +353,10 @@ public class GeoPrepController extends Controller {
 				MarkDraw pd = (MarkDraw) itrPt.next();
 				if (pd.isSelected()) {
 					Vertex vert = (Vertex) pd.getRepresents();
-					index = this.getSelections().indexOf(pd.getRepresents());
-					this.getSelections().remove(index);
-					opKVFS.removeVertex(vert);
-					sel.add(opKVFS.getObjectsRemoved());
+					this.getSelections().remove(vert);
+					OpEulerKV opKV = new OpEulerKV(model.getDataStructure());
+					opKV.removeVertex(vert);
+					sel.add(opKV.getObjectsRemoved());
 					obj = vert;
 				}
 			}
@@ -373,8 +369,9 @@ public class GeoPrepController extends Controller {
 				Edge edge = (Edge) ld.getRepresents();
 				index = this.getSelections().indexOf(ld.getRepresents());
 				this.getSelections().remove(index);
-				opKEV.removeEdge(edge);
-				sel.add(opKEV.getObjectsRemoved());
+				OpEulerKE opKE = new OpEulerKE(model.getDataStructure());
+				opKE.removeEdge(edge);
+				sel.add(opKE.getObjectsRemoved());
 				obj = edge;
 			}
 		}
@@ -386,8 +383,9 @@ public class GeoPrepController extends Controller {
 				Edge edge = (Edge) qd.getRepresents();
 				index = this.getSelections().indexOf(qd.getRepresents());
 				this.getSelections().remove(index);
-				opKEV.removeEdge(edge);
-				sel.add(opKEV.getObjectsRemoved());
+				OpEulerKE opKE = new OpEulerKE(model.getDataStructure());
+				opKE.removeEdge(edge);
+				sel.add(opKE.getObjectsRemoved());
 				obj = edge;
 			}
 		}
@@ -399,8 +397,9 @@ public class GeoPrepController extends Controller {
 				Edge edge = (Edge) cb.getRepresents();
 				index = this.getSelections().indexOf(cb.getRepresents());
 				this.getSelections().remove(index);
-				opKEV.removeEdge(edge);
-				sel.add(opKEV.getObjectsRemoved());
+				OpEulerKE opKE = new OpEulerKE(model.getDataStructure());
+				opKE.removeEdge(edge);
+				sel.add(opKE.getObjectsRemoved());
 				obj = edge;
 			}
 		}
@@ -412,8 +411,9 @@ public class GeoPrepController extends Controller {
 				Edge edge = (Edge) cd.getRepresents();
 				index = this.getSelections().indexOf(cd.getRepresents());
 				this.getSelections().remove(index);
-				opKEV.removeEdge(edge);
-				sel.add(opKEV.getObjectsRemoved());
+				OpEulerKE opKE = new OpEulerKE(model.getDataStructure());
+				opKE.removeEdge(edge);
+				sel.add(opKE.getObjectsRemoved());
 				obj = edge;
 			}
 		}
@@ -425,8 +425,9 @@ public class GeoPrepController extends Controller {
 				Edge edge = (Edge) ard.getRepresents();
 				index = this.getSelections().indexOf(ard.getRepresents());
 				this.getSelections().remove(index);
-				opKEV.removeEdge(edge);
-				sel.add(opKEV.getObjectsRemoved());
+				OpEulerKE opKE = new OpEulerKE(model.getDataStructure());
+				opKE.removeEdge(edge);
+				sel.add(opKE.getObjectsRemoved());
 				obj = edge;
 			}
 		}
@@ -438,6 +439,7 @@ public class GeoPrepController extends Controller {
 				Face face = (Face) fd.getRepresents();
 				index = this.getSelections().indexOf(fd.getRepresents());
 				this.getSelections().remove(index);
+				OpEulerKF opKF = new OpEulerKF(model.getDataStructure());
 				opKF.removeFace(face);
 				sel.add(opKF.getObjectsRemoved());
 				obj = face;
@@ -509,65 +511,65 @@ public class GeoPrepController extends Controller {
 	public boolean isSelected() {
 		Draw draw;
 
-		ListIterator<Draw> it_pts = this.getPointsDraw().listIterator();
-		while (it_pts.hasNext()) {
-			draw = it_pts.next();
+		ListIterator<Draw> itrPts = this.getPointsDraw().listIterator();
+		while (itrPts.hasNext()) {
+			draw = itrPts.next();
 			if (draw.isSelected()) {
 				return true;
 			}
 		}
 
-		ListIterator<Draw> it_lns = this.getLinesDraw().listIterator();
-		while (it_lns.hasNext()) {
-			draw = it_lns.next();
+		ListIterator<Draw> itrLns = this.getLinesDraw().listIterator();
+		while (itrLns.hasNext()) {
+			draw = itrLns.next();
 			if (draw.isSelected()) {
 				return true;
 			}
 		}
 
-		ListIterator<Draw> it_qds = this.getQuadsDraw().listIterator();
-		while (it_qds.hasNext()) {
-			draw = it_qds.next();
+		ListIterator<Draw> itrQds = this.getQuadsDraw().listIterator();
+		while (itrQds.hasNext()) {
+			draw = itrQds.next();
 			if (draw.isSelected()) {
 				return true;
 			}
 		}
 
-		ListIterator<Draw> it_cbs = this.getCubicsDraw().listIterator();
-		while (it_cbs.hasNext()) {
-			draw = it_cbs.next();
+		ListIterator<Draw> itrCbs = this.getCubicsDraw().listIterator();
+		while (itrCbs.hasNext()) {
+			draw = itrCbs.next();
 			if (draw.isSelected()) {
 				return true;
 			}
 		}
 
-		ListIterator<Draw> it_cir = this.getCircleDraw().listIterator();
-		while (it_cir.hasNext()) {
-			draw = it_cir.next();
+		ListIterator<Draw> itrCir = this.getCircleDraw().listIterator();
+		while (itrCir.hasNext()) {
+			draw = itrCir.next();
 			if (draw.isSelected()) {
 				return true;
 			}
 		}
 
-		ListIterator<Draw> it_arc = this.getArcDraw().listIterator();
-		while (it_arc.hasNext()) {
-			draw = it_arc.next();
+		ListIterator<Draw> itrArc = this.getArcDraw().listIterator();
+		while (itrArc.hasNext()) {
+			draw = itrArc.next();
 			if (draw.isSelected()) {
 				return true;
 			}
 		}
 
-		ListIterator<Draw> it_fcs = this.getFacesDraw().listIterator();
-		while (it_fcs.hasNext()) {
-			draw = it_fcs.next();
+		ListIterator<Draw> itrFcs = this.getFacesDraw().listIterator();
+		while (itrFcs.hasNext()) {
+			draw = itrFcs.next();
 			if (draw.isSelected()) {
 				return true;
 			}
 		}
 
-		ListIterator<Draw> it_oldCv = this.getOldCurveDraw().listIterator();
-		while (it_oldCv.hasNext()) {
-			draw = it_oldCv.next();
+		ListIterator<Draw> itrOldCv = this.getOldCurveDraw().listIterator();
+		while (itrOldCv.hasNext()) {
+			draw = itrOldCv.next();
 			if (draw.isSelected()) {
 				return true;
 			}
@@ -578,7 +580,11 @@ public class GeoPrepController extends Controller {
 
 // ****************************************************************************
 
-	/** Return the represents of an draw object. */
+	/** 
+	 * Return the represents of an draw object.
+	 * @param pView A Point
+	 * @return drawObj.getRepresents()
+	 */
 	public Object getRepresents(Point pView) {
 		Draw drawObj;
 
@@ -620,15 +626,17 @@ public class GeoPrepController extends Controller {
 
 // ****************************************************************************
 
-	/** Without code: this method implements the Interface Controller */
-	@Override
+	/** {@inheritDoc} */
 	public Object get(Point2D po) {
 		return null;
 	}
 
 // ****************************************************************************
 
-	/** Return the pointsDrawList. */
+	/** 
+	 * Return the pointsDrawList.
+	 * @return composer.getPointsDrawList()
+	 */
 	public ArrayList<Draw> getPointsDraw() {
 		VertexComposer composer = (VertexComposer) this.getComposer(VertexComposer.VERTEX_COMPOSER);
 		return composer.getPointsDrawList();
@@ -636,7 +644,10 @@ public class GeoPrepController extends Controller {
 
 // ****************************************************************************
 
-	/** Return the linesDrawList. */
+	/** 
+	 * Return the linesDrawList. 
+	 * @return composer.getLinesDrawList()
+	 */
 	public ArrayList<Draw> getLinesDraw() {
 		EdgesComposer composer = (EdgesComposer) this.getComposer(EdgesComposer.EDGES_COMPOSER);
 		return composer.getLinesDrawList();
@@ -644,7 +655,10 @@ public class GeoPrepController extends Controller {
 
 // ****************************************************************************
 
-	/** Return the linesDrawList. */
+	/** 
+	 * Return the linesDrawList. 
+	 * @return composer.getFacesDrawList()
+	 */
 	public ArrayList<Draw> getFacesDraw() {
 		FacesComposer composer = (FacesComposer) this.getComposer(FacesComposer.FACES_COMPOSER);
 		return composer.getFacesDrawList();
@@ -652,7 +666,10 @@ public class GeoPrepController extends Controller {
 
 // ****************************************************************************
 
-	/** Return the quadsDrawList. */
+	/** 
+	 * Return the quadsDrawList.
+	 * @return composer.getQuadsDrawList()
+	 */
 	public ArrayList<Draw> getQuadsDraw() {
 		EdgesComposer composer = (EdgesComposer) this.getComposer(EdgesComposer.EDGES_COMPOSER);
 		return composer.getQuadsDrawList();
@@ -660,7 +677,10 @@ public class GeoPrepController extends Controller {
 
 // ****************************************************************************
 
-	/** Return the cubicsDrawList. */
+	/** 
+	 * Return the cubicsDrawList.
+	 * @return composer.getCubicsDrawList()
+	 */
 	public ArrayList<Draw> getCubicsDraw() {
 		EdgesComposer composer = (EdgesComposer) this.getComposer(EdgesComposer.EDGES_COMPOSER);
 		return composer.getCubicsDrawList();
@@ -668,7 +688,10 @@ public class GeoPrepController extends Controller {
 
 // ****************************************************************************
 
-	/** Return the circleDrawList. */
+	/** 
+	 * Return the circleDrawList.
+	 * @return composer.getCircleDrawList()
+	 */
 	public ArrayList<Draw> getCircleDraw() {
 		EdgesComposer composer = (EdgesComposer) this.getComposer(EdgesComposer.EDGES_COMPOSER);
 		return composer.getCircleDrawList();
@@ -676,7 +699,10 @@ public class GeoPrepController extends Controller {
 
 // ****************************************************************************
 
-	/** Return the arcDrawList. */
+	/** 
+	 * Return the arcDrawList. 
+	 * @return composer.getArcDrawList()
+	 */
 	public ArrayList<Draw> getArcDraw() {
 		EdgesComposer composer = (EdgesComposer) this.getComposer(EdgesComposer.EDGES_COMPOSER);
 		return composer.getArcDrawList();
@@ -684,7 +710,10 @@ public class GeoPrepController extends Controller {
 
 // ****************************************************************************
 
-	/** Return the arcDrawList. */
+	/** 
+	 * Return the getOldCurveDraw. 
+	 * @return composer.getCurveDrawList()
+	 */
 	public ArrayList<Draw> getOldCurveDraw() {
 		EdgesComposer composer = (EdgesComposer) this.getComposer(EdgesComposer.EDGES_COMPOSER);
 		return composer.getCurveDrawList();
@@ -692,7 +721,10 @@ public class GeoPrepController extends Controller {
 
 // ****************************************************************************
 
-	/** Return the holesDrawList. */
+	/** 
+	 * Return the holesDrawList. 
+	 * @return null
+	 */
 	public ArrayList<Draw> getHolesDraw() {
 		return null;
 	}
@@ -750,8 +782,7 @@ public class GeoPrepController extends Controller {
 
 // ****************************************************************************
 
-	/** Compute the model barycenter from the vertex list. */
-	@Override
+	/** {@inheritDoc} */
 	public Vertex computeBarycenter() {
 		PlanarSubdivision plnSub = model.getDataStructure().getPlanarSubdivision();
 		this.setBarycenter(ComputationalGeometry.barycentre(plnSub.getVertexList()));

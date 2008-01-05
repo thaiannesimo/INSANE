@@ -281,12 +281,15 @@ public class MeshPrepController extends Controller {
 
 // ****************************************************************************
 
-	/** Renumerate all faces, edges and vertex of the Planar Subdivision. */
+	/** 
+	 * Renumbers an specified object.
+	 * @param obj The Object to be renumber.
+	 */
 	public void renumerate(Object obj) {
 		HalfEdgeDataStructure mdlDataStructure = meshModel.getDataStructure();
 		int cont;
 
-		// Renumerate Vertex
+		// Renumber Vertex
 		if (obj instanceof Vertex) {
 			Vertex v;
 			cont = 1;
@@ -298,7 +301,7 @@ public class MeshPrepController extends Controller {
 			}
 		}
 
-		// Renumerate Edges
+		// Renumber Edges
 		if (obj instanceof Edge) {
 			Edge edge;
 			cont = 1;
@@ -312,7 +315,7 @@ public class MeshPrepController extends Controller {
 			}
 		}
 
-		// Renumerate Face
+		// Renumber Face
 		if (obj instanceof Face) {
 			Face face;
 			cont = 1;
@@ -332,30 +335,29 @@ public class MeshPrepController extends Controller {
 
 // ****************************************************************************
 
-	/** Remove an especified object. */
-	@Override
+	/** {@inheritDoc} */
 	public void remove(Object obj) {
 		HalfEdgeDataStructure mdlDataStructure = meshModel.getDataStructure();
 
 		if (obj instanceof Vertex) {
-			OpEulerKV Op1 = new OpEulerKV(mdlDataStructure);
-			Op1.removeVertex((Vertex) obj);
+			OpEulerKV op1 = new OpEulerKV(mdlDataStructure);
+			op1.removeVertex((Vertex) obj);
 
 		}
 
 		if (obj instanceof Edge) {
-			OpEulerKE Op2 = new OpEulerKE(mdlDataStructure);
-			Op2.removeEdge((Edge) obj);
+			OpEulerKE op2 = new OpEulerKE(mdlDataStructure);
+			op2.removeEdge((Edge) obj);
 		}
 
 		if (obj instanceof Face) {
-			OpEulerKF Op3 = new OpEulerKF(mdlDataStructure);
-			Op3.removeFace((Face) obj);
+			OpEulerKF op3 = new OpEulerKF(mdlDataStructure);
+			op3.removeFace((Face) obj);
 		}
 
 		this.renumerate(obj);
-		this.compose();
-
+		
+		//this.compose();
 	}
 
 // ****************************************************************************
@@ -367,14 +369,9 @@ public class MeshPrepController extends Controller {
 
 // ****************************************************************************
 
-	/** Remove the objects that was selected. */
-	@Override
+	/** {@inheritDoc} */
 	public List<ArrayList<Object>> removeSelection() {
 		ArrayList<ArrayList<Object>> sel = new ArrayList<ArrayList<Object>>();
-
-		HalfEdgeDataStructure mdlDataStructure = meshModel.getDataStructure();
-		OpEulerKVF opKVF = new OpEulerKVF(mdlDataStructure);
-		OpEulerKFV opKFV = new OpEulerKFV(mdlDataStructure);
 
 		if (!this.getPointsDraw().isEmpty()) {
 			ListIterator<Draw> itrPt = this.getPointsDraw().listIterator();
@@ -383,6 +380,7 @@ public class MeshPrepController extends Controller {
 				if (pd.isSelected()) {
 					Vertex vert = (Vertex) pd.getRepresents();
 					this.getSelections().remove(vert);
+					OpEulerKVF opKVF = new OpEulerKVF(meshModel.getDataStructure());
 					opKVF.removeVertex(vert);
 					sel.add(opKVF.getObjectsRemoved());
 				}
@@ -395,6 +393,7 @@ public class MeshPrepController extends Controller {
 			if (fd.isSelected()) {
 				Face face = (Face) fd.getRepresents();
 				this.getSelections().remove(face);
+				OpEulerKFV opKFV = new OpEulerKFV(meshModel.getDataStructure());
 				opKFV.removeFace(face);
 				sel.add(opKFV.getObjectsRemoved());
 			}

@@ -125,11 +125,8 @@ public class MakeBoundaryCommand implements Command, Cloneable {
     		}
 
     		// Making the boundary
-    		if (region != null) { // !vertexSelected.isEmpty() && 
-    			
-    			Vertex vC = new Vertex("C", (IPoint3d) region.getValue("CENTER"));
-    			region.setValue("INTVERTEX", vC);
-    			
+    		if (region != null) {
+
     			newBoundary = new Boundary();
 
     			if (vertexSelected.size() == 0) {
@@ -182,7 +179,7 @@ public class MakeBoundaryCommand implements Command, Cloneable {
      */
     private void makeBoundaryWithRegionCenter() {
     	String message = "";
-    	Vertex vC = (Vertex) region.getValue("INTVERTEX");
+    	Vertex vC = new Vertex("C", (IPoint3d) region.getValue("CENTER"));
 		newBoundary.addVertex(vC);
 		message += vC.getId() + " | ";
 		frame.getStatusBar().addText("\n" + bundle.getString("cmdMakeBoundary_msg1") + message);

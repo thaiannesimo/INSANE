@@ -25,13 +25,15 @@
  */
 package br.ufmg.dees.insane.model.prep.mesh.material;
 
+import java.io.Serializable;
+
 /**
  * A class representing PolarMaterial.
  *
  * @author Flavio Fonseca, Roque Pitangueira
  * @since September 2007
  */
-public class MeshPolarMaterial extends MeshLinearElasticIsotropic {
+public class MeshPolarMaterial extends MeshLinearElasticIsotropic implements Serializable {
 	
 	private static final long serialVersionUID = 1L;
 

@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.model.geo.computationalGeometry.triangulation;
 
+import java.util.ArrayList;
 import java.util.LinkedList;
 
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
@@ -90,6 +91,29 @@ public class Triangulation {
         }
         he.initModel("DelaunayHalfEdgeModel");
         return he;
+    }
+	
+	
+	/**
+	 * Returns the new points after triangulation.
+	 */
+	public void getNewPoints() {
+		System.out.println("Triangulação");
+        for (int i = 0; i < this.del.getTris().size(); i++) {
+        	
+            TriangleD t = this.del.getTris().elementAt(i);
+            ArrayList<IPoint3d> triPoints = new ArrayList<IPoint3d>();
+            IPoint3d p1 = new IPoint3d(t.anEdge.p1.x, t.anEdge.p1.y, 0);
+            IPoint3d p2 = new IPoint3d(t.anEdge.getNextE().p1.x, t.anEdge.getNextE().p1.y, 0);
+            IPoint3d p3 = new IPoint3d(t.anEdge.getNextE().getNextE().p1.x, t.anEdge.getNextE().getNextE().p1.y, 0);
+            triPoints.add(p1);
+            triPoints.add(p2);
+            triPoints.add(p3);
+            System.out.println("Pontos do triangulo [" + i + "]: " 
+            		         + p1.getX() + "," + p1.getY() + "  |  "
+            		         + p2.getX() + "," + p2.getY() + "  |  " 
+            		         + p3.getX() + "," + p3.getY());
+        }
     }
 	
 ////**************************************************************************************************************    

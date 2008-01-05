@@ -77,7 +77,7 @@ public class OffSetCommand implements Command, Cloneable {
     private ArrayList<Edge> edgeBroken;
     private ArrayList<Edge> edgesList;
     private int copyNun, contOverlap, numObjSelected;
-    private String AxisDir;
+    private String axisDir;
     private double dist, dx, dy, dz;
     private ResourceBundle bundle;
     
@@ -117,11 +117,11 @@ public class OffSetCommand implements Command, Cloneable {
 			{
 				totalCopies = dlg.getNumCopies();
 				this.dist    = dlg.getDistance();
-				this.AxisDir = dlg.getAxisDirecion();
+				this.axisDir = dlg.getAxisDirecion();
 				
 				// {"dlgOffSet_msg5", "C�pia paralela:  Eixo [ " }, 
 				// {"dlgOffSet_msg6", " ]  /  Dist�ncia [ " }, 
-				msg1 = bundle.getString("dlgOffSet_msg5") + AxisDir + 
+				msg1 = bundle.getString("dlgOffSet_msg5") + axisDir + 
 				       bundle.getString("dlgOffSet_msg6") + dist +  " ]"; 
 				frame.getStatusBar().addText(msg1);
 				
@@ -139,10 +139,12 @@ public class OffSetCommand implements Command, Cloneable {
 					}
 					copyNun++;	
 				}
-				controller.compose();
-				da.repaint();
-				controller.fit();
+//				controller.compose();
+//				da.repaint();
+//				controller.fit();
 				controller.getModel().update();
+	    		SelectClearCommand cmd = new SelectClearCommand(intFrame);
+	    		cmd.execute();
 				
 				frame.addToUndo((Command)this.clone());
 				selected.clear();
@@ -168,13 +170,13 @@ public class OffSetCommand implements Command, Cloneable {
     {		
     	dx = 0; dy = 0; dz = 0;
     	
-    	if (AxisDir == "X")// eixo x
+    	if (axisDir == "X")// eixo x
     		dx = (copyNun * dist);
     	
-    	if (AxisDir == "Y")// eixo Y
+    	if (axisDir == "Y")// eixo Y
     		dy = (copyNun * dist);
     	
-    	if (AxisDir == "Z")// Eixo z
+    	if (axisDir == "Z")// Eixo z
     		dz = (copyNun * dist);
 
     	
