@@ -61,9 +61,8 @@ import br.ufmg.dees.insane.ui.rich.solution.SolverClass;
 import br.ufmg.dees.insane.ui.rich.solution.view.dialogs.SynchronizedSolverSettingsDialog;
 
 /**
- * 
+ * Solver Interface.
  * @author Samuel Penna
- *
  */
 public class SolverInterface extends JFrame {
 
@@ -82,11 +81,11 @@ public class SolverInterface extends JFrame {
 	private JPanel savePanel;
 	private JPanel synchSolverPanel;
 	private JPanel persistencePanel;
-	public static JTextArea consoleTextArea;
+	private static JTextArea consoleTextArea;
 	private JTextField loadPathTextField;
 	private JTextField saveToPathTextField;
 	private JFileChooser fileChooser = new JFileChooser();
-	private final ExtensionFileFilter filter = new ExtensionFileFilter(new String[]{"xml"}, "XML Files");
+	private final ExtensionFileFilter filter = new ExtensionFileFilter(new String[] { "xml" }, "XML Files");
 	private String path;
 	private String parentPath;
 	private String name;
@@ -97,19 +96,22 @@ public class SolverInterface extends JFrame {
 	private boolean isPathSet = false;
 	private Thread t2 = new Thread();
 
-	/** 
-	 * Creates new form InsaneInterface 
+	/**
+	 * Creates new form InsaneInterface .
 	 */
 	public SolverInterface() {
 		initComponents();
 	}
 
+	/**
+	 * Inits components.
+	 */
 	private void initComponents() {
-		this.setSize(new Dimension(755,250));
-		this.setMaximumSize(new Dimension(755,250));
-		this.setMinimumSize(new Dimension(755,250));
-		this.setPreferredSize(new Dimension(755,250));
-		this.setLocation(230,200);
+		this.setSize(new Dimension(755, 250));
+		this.setMaximumSize(new Dimension(755, 250));
+		this.setMinimumSize(new Dimension(755, 250));
+		this.setPreferredSize(new Dimension(755, 250));
+		this.setLocation(230, 200);
 		this.setResizable(false);
 		this.setTitle("INSANE SOLVER");
 		this.toFront();
@@ -137,58 +139,55 @@ public class SolverInterface extends JFrame {
 		getContentPane().setLayout(null);
 		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 
-		//Load Panel
+		// Load Panel
 		loadPanel.setLayout(null);
-		loadPanel.setBorder(BorderFactory.createTitledBorder(
-				BorderFactory.createLineBorder(new Color(150,150,150),1), "Load", TitledBorder.DEFAULT_JUSTIFICATION,
-				TitledBorder.DEFAULT_POSITION, new Font("Arial", Font.PLAIN, 12),new Color(0, 0, 0)));
+		loadPanel.setBorder(BorderFactory.createTitledBorder(BorderFactory.createLineBorder(new Color(150, 150, 150), 1), "Load", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", Font.PLAIN, 12), new Color(0, 0, 0)));
 
 		loadFileButton.setText("Load File");
 		loadFileButton.setFont(new Font("Arial", Font.PLAIN, 12));
 		loadPanel.add(loadFileButton);
 		loadFileButton.setBounds(10, 20, 90, 23);
 
-		loadFileButton.addActionListener(
-				new ActionListener(){
-					public void actionPerformed(ActionEvent event){
-						persistence = new PersistenceAsXML();
-						fileChooser = new JFileChooser();
-						fileChooser.setFileFilter(filter);
-						fileChooser.setFont(new Font("Arial", Font.PLAIN, 12));
-						int retVal = fileChooser.showDialog(new JFrame(), "Load File");
-						if (retVal == JFileChooser.APPROVE_OPTION) {
-							//Getting the file name
-							String s = fileChooser.getSelectedFile().getName();
+		loadFileButton.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent event) {
+				persistence = new PersistenceAsXML();
+				fileChooser = new JFileChooser();
+				fileChooser.setFileFilter(filter);
+				fileChooser.setFont(new Font("Arial", Font.PLAIN, 12));
+				int retVal = fileChooser.showDialog(new JFrame(), "Load File");
+				if (retVal == JFileChooser.APPROVE_OPTION) {
+					// Getting the file name
+					String s = fileChooser.getSelectedFile().getName();
 
-							//Getting the file extension
-							String ext = new String();
-							int i = s.lastIndexOf('.');
-							if (i > 0 &&  i < s.length() - 1) {
-								ext = s.substring(i+1).toLowerCase();
-							}
-							//Comparing the extension
-							if (!ext.equals("xml")) {
-								s = s + ".xml";
-								File file = fileChooser.getSelectedFile();
-								//Changing the file in case of no good extensions
-								fileChooser.setSelectedFile(new File(file.getParent() + File.separator + s));
-							}
-						}
-						if(fileChooser.getSelectedFile()!=null){
-							path = fileChooser.getSelectedFile().getAbsolutePath();
-							parentPath = fileChooser.getSelectedFile().getParent();
-							name = fileChooser.getSelectedFile().getName();
-							saveToPathTextField.setText(parentPath);
-							loadPathTextField.setText(path);
-							try {
-								persistence.fillInsaneFromFile(path);
-							} catch (Exception e) {
-								e.printStackTrace();
-							}
-						}
-
+					// Getting the file extension
+					String ext = new String();
+					int i = s.lastIndexOf('.');
+					if (i > 0 && i < s.length() - 1) {
+						ext = s.substring(i + 1).toLowerCase();
 					}
-				});
+					// Comparing the extension
+					if (!ext.equals("xml")) {
+						s = s + ".xml";
+						File file = fileChooser.getSelectedFile();
+						// Changing the file in case of no good extensions
+						fileChooser.setSelectedFile(new File(file.getParent() + File.separator + s));
+					}
+				}
+				if (fileChooser.getSelectedFile() != null) {
+					path = fileChooser.getSelectedFile().getAbsolutePath();
+					parentPath = fileChooser.getSelectedFile().getParent();
+					name = fileChooser.getSelectedFile().getName();
+					saveToPathTextField.setText(parentPath);
+					loadPathTextField.setText(path);
+					try {
+						persistence.fillInsaneFromFile(path);
+					} catch (Exception e) {
+						e.printStackTrace();
+					}
+				}
+
+			}
+		});
 
 		loadPathTextField.setText("");
 		loadPanel.add(loadPathTextField);
@@ -197,54 +196,51 @@ public class SolverInterface extends JFrame {
 		getContentPane().add(loadPanel);
 		loadPanel.setBounds(5, 2, 735, 60);
 
-		//Save Panel
+		// Save Panel
 		savePanel.setLayout(null);
-		savePanel.setBorder(BorderFactory.createTitledBorder(
-				BorderFactory.createLineBorder(new Color(150,150,150),1), "Save", TitledBorder.DEFAULT_JUSTIFICATION,
-				TitledBorder.DEFAULT_POSITION, new Font("Arial", Font.PLAIN, 12),new Color(0,0,0)));
+		savePanel.setBorder(BorderFactory.createTitledBorder(BorderFactory.createLineBorder(new Color(150, 150, 150), 1), "Save", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", Font.PLAIN, 12), new Color(0, 0, 0)));
 
 		saveToButton.setText("Save To");
-		saveToButton.setFont(new Font("Arial", Font.PLAIN,  12));
+		saveToButton.setFont(new Font("Arial", Font.PLAIN, 12));
 		savePanel.add(saveToButton);
 		saveToButton.setBounds(10, 20, 90, 23);
-		saveToButton.addActionListener(
-				new ActionListener(){
-					public void actionPerformed(ActionEvent event){
-						fileChooser = new JFileChooser();
-						if(name!=null){
-							String aux = name.replace(".xml","");
-							fileChooser.setSelectedFile(new File(aux));
-						}
-						fileChooser.setFont(new Font("Arial", Font.PLAIN,  12));
-						int retVal = fileChooser.showDialog(new JFrame(), "Set File");
-						if (retVal == JFileChooser.APPROVE_OPTION) {
-							//Getting the file name
-							String s = fileChooser.getSelectedFile().getName();
+		saveToButton.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent event) {
+				fileChooser = new JFileChooser();
+				if (name != null) {
+					String aux = name.replace(".xml", "");
+					fileChooser.setSelectedFile(new File(aux));
+				}
+				fileChooser.setFont(new Font("Arial", Font.PLAIN, 12));
+				int retVal = fileChooser.showDialog(new JFrame(), "Set File");
+				if (retVal == JFileChooser.APPROVE_OPTION) {
+					// Getting the file name
+					String s = fileChooser.getSelectedFile().getName();
 
-							//Getting the file extension
-							String ext = new String();
-							int i = s.lastIndexOf('.');
-							if (i > 0 &&  i < s.length() - 1) {
-								ext = s.substring(i+1).toLowerCase();
-							}
-							//Comparing the extension
-							if (!ext.equals("xml")) {
-								s = s + ".xml";
-								File file = fileChooser.getSelectedFile();
-								//Changing the file in case of no good extensions
-								fileChooser.setSelectedFile(new File(file.getParent() + File.separator + s));
-							}
-						}
-						if(fileChooser.getSelectedFile()!=null){
-							savePath = fileChooser.getSelectedFile().getParent();
-							saveName = fileChooser.getSelectedFile().getName();
-							saveToPathTextField.setText(savePath);
-							if(savePath!=""){
-								isPathSet = true;
-							}
-						}
+					// Getting the file extension
+					String ext = new String();
+					int i = s.lastIndexOf('.');
+					if (i > 0 && i < s.length() - 1) {
+						ext = s.substring(i + 1).toLowerCase();
 					}
-				});
+					// Comparing the extension
+					if (!ext.equals("xml")) {
+						s = s + ".xml";
+						File file = fileChooser.getSelectedFile();
+						// Changing the file in case of no good extensions
+						fileChooser.setSelectedFile(new File(file.getParent() + File.separator + s));
+					}
+				}
+				if (fileChooser.getSelectedFile() != null) {
+					savePath = fileChooser.getSelectedFile().getParent();
+					saveName = fileChooser.getSelectedFile().getName();
+					saveToPathTextField.setText(savePath);
+					if (savePath != "") {
+						isPathSet = true;
+					}
+				}
+			}
+		});
 
 		saveToPathTextField.setText("");
 		savePanel.add(saveToPathTextField);
@@ -253,11 +249,9 @@ public class SolverInterface extends JFrame {
 		getContentPane().add(savePanel);
 		savePanel.setBounds(5, 60, 735, 60);
 
-		//Persistence panel
+		// Persistence panel
 		persistencePanel.setLayout(null);
-		persistencePanel.setBorder(BorderFactory.createTitledBorder(
-				BorderFactory.createLineBorder(new Color(150,150,150),1), "Set Persistence", TitledBorder.DEFAULT_JUSTIFICATION, 
-				TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 12), new Color(0,0,0)));
+		persistencePanel.setBorder(BorderFactory.createTitledBorder(BorderFactory.createLineBorder(new Color(150, 150, 150), 1), "Set Persistence", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", 0, 12), new Color(0, 0, 0)));
 		persistencePanel.setSize(new Dimension(220, 60));
 		persistencePanel.setMaximumSize(new Dimension(220, 60));
 		persistencePanel.setMinimumSize(new Dimension(220, 60));
@@ -274,7 +268,7 @@ public class SolverInterface extends JFrame {
 		xmlCheckBox.setText("XML persistence");
 		xmlCheckBox.setFont(new Font("Arial", 0, 12));
 		xmlCheckBox.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
-		xmlCheckBox.setMargin(new java.awt.Insets(0, 0, 0, 0)); 
+		xmlCheckBox.setMargin(new java.awt.Insets(0, 0, 0, 0));
 		persistencePanel.add(xmlCheckBox);
 		xmlCheckBox.setSelected(true);
 		xmlCheckBox.setBounds(135, 25, 115, 20);
@@ -282,17 +276,15 @@ public class SolverInterface extends JFrame {
 		getContentPane().add(persistencePanel);
 		persistencePanel.setBounds(5, 120, 255, 60);
 
-		//Synchronized Panel
+		// Synchronized Panel
 		synchSolverPanel.setLayout(null);
-		synchSolverPanel.setBorder(BorderFactory.createTitledBorder(
-				BorderFactory.createLineBorder(new Color(150,150,150),1), "Synchronized Settings", TitledBorder.DEFAULT_JUSTIFICATION,
-				TitledBorder.DEFAULT_POSITION, new Font("Arial", Font.PLAIN, 12),new Color(0,0,0)));
+		synchSolverPanel.setBorder(BorderFactory.createTitledBorder(BorderFactory.createLineBorder(new Color(150, 150, 150), 1), "Synchronized Settings", TitledBorder.DEFAULT_JUSTIFICATION, TitledBorder.DEFAULT_POSITION, new Font("Arial", Font.PLAIN, 12), new Color(0, 0, 0)));
 
-		ActionListener synchronizedeList = new SynchronizedCheckBoxListener();         
+		ActionListener synchronizedeList = new SynchronizedCheckBoxListener();
 		synchronizedCheckBox.addActionListener(synchronizedeList);
 
 		synchronizedCheckBox.setText("Synchronized On/Off");
-		synchronizedCheckBox.setFont(new Font("Arial", Font.PLAIN,12));
+		synchronizedCheckBox.setFont(new Font("Arial", Font.PLAIN, 12));
 		synchronizedCheckBox.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		synchronizedCheckBox.setMargin(new Insets(0, 0, 0, 0));
 		synchSolverPanel.add(synchronizedCheckBox);
@@ -300,69 +292,79 @@ public class SolverInterface extends JFrame {
 
 		syncButton.setText("Settings");
 		syncButton.setEnabled(false);
-		syncButton.setFont(new Font("Arial", Font.PLAIN,12));
+		syncButton.setFont(new Font("Arial", Font.PLAIN, 12));
 		synchSolverPanel.add(syncButton);
 		syncButton.setBounds(375, 20, 90, 25);
-		syncButton.addActionListener(
-				new ActionListener(){
-					public void actionPerformed(ActionEvent event){
-						synchronizedSettings();
-					}
-				});
+		syncButton.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent event) {
+				synchronizedSettings();
+			}
+		});
 
 		synchronizedLabel.setText("Synchronized Settings:");
-		synchronizedLabel.setFont(new Font("Arial", Font.PLAIN,12));
+		synchronizedLabel.setFont(new Font("Arial", Font.PLAIN, 12));
 		synchSolverPanel.add(synchronizedLabel);
 		synchronizedLabel.setBounds(225, 20, 135, 25);
 
 		getContentPane().add(synchSolverPanel);
 		synchSolverPanel.setBounds(265, 120, 475, 60);
 
-		//Buttons Solve and Close
+		// Buttons Solve and Close
 		solveButton.setText("Solve");
-		solveButton.setFont(new Font("Arial", Font.PLAIN,12));
+		solveButton.setFont(new Font("Arial", Font.PLAIN, 12));
 		getContentPane().add(solveButton);
-		solveButton.setBounds(272, 190, 100 , 23);
-		solveButton.addActionListener(
-				new ActionListener(){
-					public void actionPerformed(ActionEvent event){
-						if(!isPathSet){
-							savePath = parentPath;
-							saveName = name;
-						}
-						if(!binCheckBox.isSelected()&&!xmlCheckBox.isSelected()){
-							binCheckBox.setSelected(true);
-						}else{
-							solve();
-						}
-					}
-				});
+		solveButton.setBounds(272, 190, 100, 23);
+		solveButton.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent event) {
+				if (!isPathSet) {
+					savePath = parentPath;
+					saveName = name;
+				}
+				if (!binCheckBox.isSelected() && !xmlCheckBox.isSelected()) {
+					binCheckBox.setSelected(true);
+				} else {
+					solve();
+				}
+			}
+		});
 
 		closeButton.setText("Close");
-		closeButton.setFont(new Font("Arial", Font.PLAIN,12));
+		closeButton.setFont(new Font("Arial", Font.PLAIN, 12));
 		getContentPane().add(closeButton);
 		closeButton.setBounds(373, 190, 73, 23);
-		closeButton.addActionListener(
-				new ActionListener(){
-					public void actionPerformed(ActionEvent event){
-						close(event);
-					}
-				});
-	}                     
+		closeButton.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent event) {
+				close(event);
+			}
+		});
+	}
 
+	/**
+	 * Closes.
+	 * @param event ActionEvent
+	 */
 	@SuppressWarnings("deprecation")
-	public void close(ActionEvent event){
+	public void close(ActionEvent event) {
 		t2.stop();
 		this.dispose();
 	}
 
-	public void approvedPerform(){
+	/**
+	 * Approved perform.
+	 */
+	public void approvedPerform() {
 	}
 
-	private void synchronizedSettings(){
+	/**
+	 * Synchronized settings.
+	 */
+	private void synchronizedSettings() {
 		new SynchronizedSolverSettingsDialog(this).setVisible(true);
 	}
 
+	/**
+	 * Solves.
+	 */
 	private void solve() {
 		if (!synchronizedCheckBox.isSelected()) {
 			if (path != null) {
@@ -389,8 +391,8 @@ public class SolverInterface extends JFrame {
 						public void run() {
 							long startTime = System.currentTimeMillis();
 							String str = "Start solve";
-							console.getConsole().getTextArea().append(str+"\n\n");
-							while(t2.isAlive()){
+							console.getConsole().getTextArea().append(str + "\n\n");
+							while (t2.isAlive()) {
 								try {
 									sleep(100);
 								} catch (InterruptedException e) {
@@ -398,7 +400,7 @@ public class SolverInterface extends JFrame {
 								}
 							}
 							long endTime = System.currentTimeMillis();
-							double dif = (endTime - startTime)/1000.0;
+							double dif = (endTime - startTime) / 1000.0;
 							console.getConsole().getTextArea().append("\nSolved in " + dif + " seconds.");
 							console.getConsole().getTextArea().append("\nEnd solve");
 							console.getConsole().getTextAreaScrollPane().getVerticalScrollBar().setValue(console.getConsole().getTextAreaScrollPane().getVerticalScrollBar().getMaximum());
@@ -406,9 +408,9 @@ public class SolverInterface extends JFrame {
 					};
 					n.start();
 
-				}else if(binCheckBox.isSelected() && !xmlCheckBox.isSelected()){
-					final ShowConsoleWriter console = new ShowConsoleWriter(this,persistence);
-					SolverClass solver = new SolverClass(persistence,o);
+				} else if (binCheckBox.isSelected() && !xmlCheckBox.isSelected()) {
+					final ShowConsoleWriter console = new ShowConsoleWriter(this, persistence);
+					SolverClass solver = new SolverClass(persistence, o);
 					solver.setBinObj(true);
 					solver.setXML(false);
 					Thread t1 = new Thread(console);
@@ -422,8 +424,8 @@ public class SolverInterface extends JFrame {
 						public void run() {
 							long startTime = System.currentTimeMillis();
 							String str = "Start solve";
-							console.getConsole().getTextArea().append(str+"\n\n");
-							while(t2.isAlive()){
+							console.getConsole().getTextArea().append(str + "\n\n");
+							while (t2.isAlive()) {
 								try {
 									sleep(100);
 								} catch (InterruptedException e) {
@@ -431,7 +433,7 @@ public class SolverInterface extends JFrame {
 								}
 							}
 							long endTime = System.currentTimeMillis();
-							double dif = (endTime - startTime)/1000.0;
+							double dif = (endTime - startTime) / 1000.0;
 							console.getConsole().getTextArea().append("\nSolved in " + dif + " seconds.");
 							console.getConsole().getTextArea().append("\nEnd solve\n\n\n");
 							console.getConsole().getTextAreaScrollPane().getVerticalScrollBar().setValue(console.getConsole().getTextAreaScrollPane().getVerticalScrollBar().getMaximum());
@@ -439,9 +441,9 @@ public class SolverInterface extends JFrame {
 					};
 					n.start();
 
-				}else if(!binCheckBox.isSelected()&& xmlCheckBox.isSelected()){
-					final ShowConsoleWriter console = new ShowConsoleWriter(this,persistence);
-					SolverClass solver = new SolverClass(persistence,o);
+				} else if (!binCheckBox.isSelected() && xmlCheckBox.isSelected()) {
+					final ShowConsoleWriter console = new ShowConsoleWriter(this, persistence);
+					SolverClass solver = new SolverClass(persistence, o);
 					solver.setBinObj(false);
 					solver.setXML(true);
 					Thread t1 = new Thread(console);
@@ -455,8 +457,8 @@ public class SolverInterface extends JFrame {
 						public void run() {
 							long startTime = System.currentTimeMillis();
 							String str = "Start solve";
-							console.getConsole().getTextArea().append(str+"\n\n");
-							while(t2.isAlive()){
+							console.getConsole().getTextArea().append(str + "\n\n");
+							while (t2.isAlive()) {
 								try {
 									sleep(100);
 								} catch (InterruptedException e) {
@@ -464,7 +466,7 @@ public class SolverInterface extends JFrame {
 								}
 							}
 							long endTime = System.currentTimeMillis();
-							double dif = (endTime - startTime)/1000.0;
+							double dif = (endTime - startTime) / 1000.0;
 							console.getConsole().getTextArea().append("\nSolved in " + dif + " seconds.");
 							console.getConsole().getTextArea().append("\nEnd solve\n\n\n");
 							console.getConsole().getTextAreaScrollPane().getVerticalScrollBar().setValue(console.getConsole().getTextAreaScrollPane().getVerticalScrollBar().getMaximum());
@@ -472,27 +474,32 @@ public class SolverInterface extends JFrame {
 					};
 					n.start();
 				}
-			}else{
+			} else {
 				JLabel message = new JLabel();
 				message.setFont(new Font("Arial", 0, 12));
 				message.setText("You must set a file!");
-				JOptionPane.showMessageDialog(this,message, "Error Message", JOptionPane.WARNING_MESSAGE);
+				JOptionPane.showMessageDialog(this, message, "Error Message", JOptionPane.WARNING_MESSAGE);
 			}
-		}else if(synchronizedCheckBox.isSelected()){
+		} else if (synchronizedCheckBox.isSelected()) {
 			executeSynchronized();
 		}
 	}
 
+	/**
+	 * Executes synchronized.
+	 */
 	private void executeSynchronized() {
 		InsaneInterface frame = new InsaneInterface(null);
 		frame.validate();
-		//Centers the window
+		// Centers the window
 		Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
 		Dimension frameSize = frame.getSize();
-		if (frameSize.height > screenSize.height)
+		if (frameSize.height > screenSize.height) {
 			frameSize.height = screenSize.height;
-		if (frameSize.width > screenSize.width)
+		}
+		if (frameSize.width > screenSize.width) {
 			frameSize.width = screenSize.width;
+		}
 		frame.setLocation((screenSize.width - frameSize.width) / 2, (screenSize.height - frameSize.height) / 2);
 		frame.setVisible(true);
 
@@ -535,20 +542,28 @@ public class SolverInterface extends JFrame {
 
 	}
 
-	private class SynchronizedCheckBoxListener implements ActionListener{
-		public void actionPerformed(ActionEvent event){
-			if(synchronizedCheckBox.isSelected()){
+	/**
+	 * Private class: SynchronizedCheckBoxListener.
+	 */
+	private class SynchronizedCheckBoxListener implements ActionListener {
+		
+		/**
+		 * Action Performed.
+		 * @param event ActionEvent
+		 */
+		public void actionPerformed(ActionEvent event) {
+			if (synchronizedCheckBox.isSelected()) {
 				syncButton.setEnabled(true);
-			}else if(!synchronizedCheckBox.isSelected()){
+			} else if (!synchronizedCheckBox.isSelected()) {
 				syncButton.setEnabled(false);
 			}
-		}    
+		}
 	}
 
 	/**
 	 * @param args the command line arguments
 	 */
-	public static void main(String args[]) {
+	public static void main(String[] args) {
 		java.awt.EventQueue.invokeLater(new Runnable() {
 			public void run() {
 				new SolverInterface().setVisible(true);
@@ -572,28 +587,60 @@ public class SolverInterface extends JFrame {
 		this.synchSettings = synchSettings;
 	}
 
-	public PersistenceAsXML getPersistence() {
-		return persistence;
-	}
-
-	public void setPersistence(PersistenceAsXML persistence) {
-		this.persistence = persistence;
-	}
-
-	public String getSaveName() {
-		return saveName;
-	}
-
-	public void setSaveName(String saveName) {
-		this.saveName = saveName;
-	}
-
+	/**
+	 * @return the savePath
+	 */
 	public String getSavePath() {
 		return savePath;
 	}
 
+	/**
+	 * @param savePath the savePath to set
+	 */
 	public void setSavePath(String savePath) {
 		this.savePath = savePath;
+	}
+
+	/**
+	 * @return the saveName
+	 */
+	public String getSaveName() {
+		return saveName;
+	}
+
+	/**
+	 * @param saveName the saveName to set
+	 */
+	public void setSaveName(String saveName) {
+		this.saveName = saveName;
+	}
+
+	/**
+	 * @return the persistence
+	 */
+	public PersistenceAsXML getPersistence() {
+		return persistence;
+	}
+
+	/**
+	 * @param persistence the persistence to set
+	 */
+	public void setPersistence(PersistenceAsXML persistence) {
+		this.persistence = persistence;
+	}
+
+	/**
+	 * @return the consoleTextArea
+	 */
+	public static JTextArea getConsoleTextArea() {
+		return consoleTextArea;
+	}
+
+	/**
+	 * @param consoleTextArea the consoleTextArea to set
+	 */
+	public static void setConsoleTextArea(JTextArea consoleTextArea) {
+		SolverInterface.consoleTextArea = consoleTextArea;
 	}
 
 }

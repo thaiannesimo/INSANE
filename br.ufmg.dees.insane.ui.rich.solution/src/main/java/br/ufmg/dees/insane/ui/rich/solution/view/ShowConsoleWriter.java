@@ -5,25 +5,23 @@
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
- *
- * Author's email :     insane@dees.ufmg.br
- * Author's Website :   http://www.insane.dees.ufmg.br
- *
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation; either version 2
  * of the License, or any later version.
- *
+ * 
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
- *
+ * 
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to the Free Software
- * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-
- * 1307, USA.
- *
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 package br.ufmg.dees.insane.ui.rich.solution.view;
 
@@ -34,42 +32,56 @@ import br.ufmg.dees.insane.solution.EquilibriumPath;
 import br.ufmg.dees.insane.solution.ModalVibration;
 
 /**
- * This Class starts the console writer in case of non-synchronized process
+ * This Class starts the console writer in case of non-synchronized process.
  * @author Samuel Penna, Roque Pitangueira
  * @since 14/12/2006
  */
-public class ShowConsoleWriter implements Runnable{
+public class ShowConsoleWriter implements Runnable {
 	private final PersistenceAsXML p;
 	private final JFrame parent;
 	private InsaneStepConsoleWriter console;
 
-	public ShowConsoleWriter(JFrame parent, PersistenceAsXML p){
+	/**
+	 * Constructor method.
+	 * @param parent Parent frame
+	 * @param p PersistenceAsXML
+	 */
+	public ShowConsoleWriter(JFrame parent, PersistenceAsXML p) {
 		this.p = p;
 		this.parent = parent;
 		this.console = new InsaneStepConsoleWriter();
 	}
 
+	/**
+	 * Runs class.
+	 */
 	public void run() {
-		try{
+		try {
 			console.setLocationRelativeTo(parent);
 			console.validate();
 			console.setVisible(true);
-			if((this.p.getSolution() instanceof EquilibriumPath) || (this.p.getSolution() instanceof ModalVibration)){
+			if ((this.p.getSolution() instanceof EquilibriumPath) || (this.p.getSolution() instanceof ModalVibration)) {
 				this.p.getSolution().addObserver(console);
 			} else {
 				this.p.getModel().addObserver(console);
 			}
 			console.toFront();
 
-		}catch (Exception e){
+		} catch (Exception e) {
 			System.out.println("Thread error 1");
 		}
 	}
 
+	/**
+	 * @return the console
+	 */
 	public InsaneStepConsoleWriter getConsole() {
 		return console;
 	}
 
+	/**
+	 * @param console the console to set
+	 */
 	public void setConsole(InsaneStepConsoleWriter console) {
 		this.console = console;
 	}

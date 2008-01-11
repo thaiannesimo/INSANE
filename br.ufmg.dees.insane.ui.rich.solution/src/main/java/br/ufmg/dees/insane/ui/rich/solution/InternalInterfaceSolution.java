@@ -1,30 +1,28 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2004
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
- *
- * Author's email :     insane@dees.ufmg.br
- * Author's Website :   http://www.dees.ufmg.br/insane
- *
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation; either version 2
  * of the License, or any later version.
- *
+ * 
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
- *
+ * 
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to the Free Software
- * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-
- * 1307, USA.
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-
 package br.ufmg.dees.insane.ui.rich.solution;
 
 import java.awt.BorderLayout;
@@ -54,43 +52,44 @@ import br.ufmg.dees.insane.ui.rich.solution.view.command.LoadSolverCommand;
 import br.ufmg.dees.insane.ui.rich.solution.view.command.LoadSolverRemoteCommand;
 
 /**
- * @author Penna, Samuel
+ * @author Samuel Penna
  * @since 29/05/2007
  */
-public class InternalInterfaceSolution extends InsaneInternalInterface{
-	
-	/**
-	 *
-	 */
+public class InternalInterfaceSolution extends InsaneInternalInterface {
+
 	private static final long serialVersionUID = 1L;
 	private IView view = new SolutionView(this);
 	private final InsaneProperties properties = new InsaneProperties();
 	private NumberFormat numberFormat;
-	
+
 	// Commands
 	private final Command openCmd = new OpenLearnCommand(this);
 	private final Command loadSolverCmd = new LoadSolverCommand(this);
 	private final Command loadSolverRemoteCmd = new LoadSolverRemoteCommand(this);
-	
+
 	// Menu Solution
 	private static JMenu menuSolution = new JMenu("Solution");
 	private static CmdMenu itemLearn = new CmdMenu("Open Learn");
 	private static CmdMenu itemSolver = new CmdMenu("Load Solver");
 	private static CmdMenu itemSolverRemote = new CmdMenu("Remote Solver");
-	
-	public InternalInterfaceSolution(){
-		try{
+
+	/**
+	 * Constructor method.
+	 */
+	public InternalInterfaceSolution() {
+		try {
 			init();
-		}catch(Exception e){
+		} catch (Exception e) {
 			e.printStackTrace();
 		}
 	}
-	
+
 	/**
 	 * It's called by the constructor. <br>
 	 * Sets Panels, components and provides a window listener.
+	 * @throws Exception An Exception can be thrown
 	 */
-	private void init() throws Exception{
+	private void init() throws Exception {
 		setUpFormat();
 		this.setTitle("INSANE SOLUTION " + this.getProperties().getVersion());
 		this.setFonts();
@@ -101,176 +100,180 @@ public class InternalInterfaceSolution extends InsaneInternalInterface{
 		this.getContentPane().setLayout(new BorderLayout());
 		this.setInitialInterface();
 	}
-	
+
+	/** {@inheritDoc} */
 	@Override
-	public int getModule(){
+	public int getModule() {
 		return InsaneConstants.MODULE_PROCESSOR;
 	}
-	
+
 	/**
 	 * Sets the Model.
-	 * @param mdl The Model to be set.
+	 * @param stepPostp The StepPostp to be set.
 	 */
-	public void setModel(StepPostp stepPostp){
-		
+	public void setModel(StepPostp stepPostp) {
+
 	}
-	
+
 	/**
 	 * Returns the properties.
 	 * @return The properties.
 	 */
-	public InsaneProperties getProperties(){
+	public InsaneProperties getProperties() {
 		return properties;
 	}
-	
+
+	/** {@inheritDoc} */
 	@Override
-	public ArrayList<JMenu> getMenuList(){
+	public ArrayList<JMenu> getMenuList() {
 		ArrayList<JMenu> menus = new ArrayList<JMenu>();
-		
+
 		// Setting menu Solution
 		menuSolution.removeAll();
 		menuSolution.setMnemonic(KeyEvent.VK_M);
-		
+
 		menuSolution.add(itemLearn);
 		itemLearn.setCommand(openCmd);
 		itemLearn.setMnemonic(KeyEvent.VK_O);
 		itemLearn.removeListeners();
 		itemLearn.addActionListener(this);
-		
+
 		menuSolution.addSeparator();
-		
+
 		menuSolution.add(itemSolver);
 		itemSolver.setCommand(loadSolverCmd);
 		itemSolver.setMnemonic(KeyEvent.VK_S);
 		itemSolver.removeListeners();
 		itemSolver.addActionListener(this);
-		
+
 		menuSolution.add(itemSolverRemote);
 		itemSolverRemote.setCommand(loadSolverRemoteCmd);
 		itemSolverRemote.setMnemonic(KeyEvent.VK_R);
 		itemSolverRemote.removeListeners();
 		itemSolverRemote.addActionListener(this);
-		
+
 		menus.add(menuSolution);
 		return menus;
 	}
-	
+
+	/** {@inheritDoc} */
 	@Override
-	public ArrayList<JToolBar> getNorthToolBarList(){
+	public ArrayList<JToolBar> getNorthToolBarList() {
 		// Setting tools
 		ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
-		
+
 		return tbs;
 	}
-	
+
+	/** {@inheritDoc} */
 	@Override
-	public ArrayList<JToolBar> getEastToolBarList(){
+	public ArrayList<JToolBar> getEastToolBarList() {
 		ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
-		
+
 		return tbs;
 	}
-	
+
+	/** {@inheritDoc} */
 	@Override
-	public ArrayList<JToolBar> getWestToolBarList(){
+	public ArrayList<JToolBar> getWestToolBarList() {
 		ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
-		
+
 		return tbs;
 	}
-	
+
+	/** {@inheritDoc} */
 	@Override
-	public void setInitialInterface(){
-		
+	public void setInitialInterface() {
+
 	}
-	
-	public void setAllLabels(Locale arg0){
-		
+
+	/** {@inheritDoc} */
+	@Override
+	public void setAllLabels(Locale arg0) {
+
 	}
-	
+
 	/**
 	 * Adds a Command to the undoList.
 	 * @param cmd a the desired command
 	 */
-	public void addToUndo(Command cmd){
-		
+	public void addToUndo(Command cmd) {
+
 	}
-	
+
 	/**
 	 * Adds a Command to the redoList.
 	 * @param cmd a the desired command
 	 */
-	public void addToRedo(Command cmd){
-		
+	public void addToRedo(Command cmd) {
+
 	}
-	
+
 	/** Disables the redo command. */
-	public void nothingToRedo(){
-		
+	public void nothingToRedo() {
+
 	}
-	
+
 	/** Disables the undo command. */
-	public void nothingToUndo(){
-		
+	public void nothingToUndo() {
+
 	}
-	
+
 	/**
 	 * Sets the Status Bar coord text.
 	 * @param x The first "X" coordinate.
 	 * @param y The second "Y" coordinate.
 	 */
-	public void setCoord(String x, String y){
-		InsaneInterface owner = ((InsaneInterface)this.getOwner());
+	public void setCoord(String x, String y) {
+		InsaneInterface owner = ((InsaneInterface) this.getOwner());
 		owner.setCoord("", "", "");
 	}
-	
+
 	/**
 	 * Sets the Status Bar message.
 	 * @param str The text to be shown
 	 */
-	public void setMessage(String str){
+	public void setMessage(String str) {
 		// this.messageField.setText(str);
 	}
-	
+
 	/**
-	 * Sets the number formater
+	 * Sets the number formater.
 	 */
-	private void setUpFormat(){
+	private void setUpFormat() {
 		numberFormat = NumberFormat.getNumberInstance(Locale.UK);
 		numberFormat.setMaximumFractionDigits(0);
 	}
-	
-	/** Method which executes the desired action to each command. */
+
+	/** {@inheritDoc} */
 	@Override
-	public void actionPerformed(ActionEvent evt){
-		CommandHolder obj = (CommandHolder)evt.getSource();
+	public void actionPerformed(ActionEvent evt) {
+		CommandHolder obj = (CommandHolder) evt.getSource();
 		obj.getCommand().execute();
 	}
-	
+
 	/** Sets the StateButtons of this Interface. */
-	public void setStateButtons(){
-		
+	public void setStateButtons() {
+
 	}
-	
-	/*
-	 * private void setDimensionButtons(CmdButton btn){ Dimension dim = new
-	 * Dimension(40,30); btn.setSize(dim); btn.setPreferredSize(dim);
-	 * btn.setMinimumSize(dim); btn.setMaximumSize(dim); }
-	 */
-	
-	
+
+	/** {@inheritDoc} */
 	@Override
-	public IView getView(){
+	public IView getView() {
 		return view;
 	}
-	
-	public void setView(IView view){
+
+	/** {@inheritDoc} */
+	@Override
+	public void setView(IView view) {
 		this.view = view;
 	}
-	
+
+	/** {@inheritDoc} */
 	@Override
-	public void setStateUndoRedo(){
+	public void setStateUndoRedo() {
 		// TODO Auto-generated method stub
-		
+
 	}
-	
-// *************************************************************************
-}// end of this class
+
+}

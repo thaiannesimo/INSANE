@@ -5,27 +5,24 @@
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
- *
- * Author's email :     insane@dees.ufmg.br
- * Author's Website :   http://www.insane.dees.ufmg.br
- *
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation; either version 2
  * of the License, or any later version.
- *
+ * 
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
- *
+ * 
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to the Free Software
- * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-
- * 1307, USA.
- *
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-
 package br.ufmg.dees.insane.ui.rich.solution;
 
 import java.awt.Toolkit;
@@ -40,23 +37,31 @@ import br.ufmg.dees.insane.persistence.PersistenceAsInsane;
 import br.ufmg.dees.insane.persistence.PersistenceAsXML;
 
 /**
- * This Class starts the solver in case of non-synchronized process
+ * This Class starts the solver in case of non-synchronized process.
  * @author Samuel Penna, Roque Pitangueira
  * @since 14/12/2006
  */
-public class SolverClass implements Runnable{
+public class SolverClass implements Runnable {
 	private final PersistenceAsXML p;
 	private final PersistenceAsInsane o;
 	private boolean isXML = true;
 	private boolean isBinObj = true;
 
-	public SolverClass(PersistenceAsXML p,  PersistenceAsInsane o){
+	/**
+	 * Constructor method.
+	 * @param p PersistenceAsXML
+	 * @param o PersistenceAsInsane
+	 */
+	public SolverClass(PersistenceAsXML p, PersistenceAsInsane o) {
 		this.p = p;
 		this.o = o;
 	}
 
+	/**
+	 * Runs the solver.
+	 */
 	public void run() {
-		try{
+		try {
 			Thread.sleep(500);
 			Assembler a = new FemAssembler();
 			a.setModel(p.getModel());
@@ -65,15 +70,15 @@ public class SolverClass implements Runnable{
 			p.getSolution().setAssembler(a);
 			o.setModel(p.getModel());
 			o.setSolution(p.getSolution());
-			
+
 			Iterator<LoadCombination> it = p.getModel().getLoadCombinationsList().iterator();
-			while (it.hasNext()){
+			while (it.hasNext()) {
 				LoadCombination loadCombination = it.next();
 				p.getSolution().setLoadCombination(loadCombination);
 				p.getSolution().execute();
 			}
 
-		}catch (Exception e){
+		} catch (Exception e) {
 			Toolkit.getDefaultToolkit().beep();
 			JOptionPane.showMessageDialog(null, "An exception occurred during model analysis.\n" + e.getClass(), "Error", JOptionPane.ERROR_MESSAGE);
 		}
@@ -110,5 +115,5 @@ public class SolverClass implements Runnable{
 	public void setXML(boolean isXML) {
 		this.isXML = isXML;
 	}
-	
+
 }

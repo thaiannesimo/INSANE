@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -23,7 +23,6 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-
 package br.ufmg.dees.insane.ui.rich.solution.view.command;
 
 import java.io.File;
@@ -42,29 +41,31 @@ import client.SimpleClientCommand;
  * Its "execute" opens a stored model calling
  * a file chooser to get the file.
  *
- * @author Penna, Samuel
+ * @author Samuel Penna
  * @since 29/05/2007
  * @see gui.command.Command
  */
 public class LoadSolverRemoteCommand implements Command {
 
-	/**
-	 *
-	 */
 	private static final long serialVersionUID = 1L;
-	
+
 	private InternalInterfaceSolution intFrame;
-	private SimpleClientCommand remoteServiceCmd = new SimpleClientCommand();
+	private final SimpleClientCommand remoteServiceCmd = new SimpleClientCommand();
 
 	private InternalInterfacePostp parent;
-	private JFileChooser fileChooser = new JFileChooser();
-	//private ExtensionFileFilter filter = new ExtensionFileFilter("ipp", "INSANE-POSTP Files");
+	private final JFileChooser fileChooser = new JFileChooser();
 	private boolean validFile;
 
+	/**
+	 * Constructor method.
+	 * @param intFrame InternalInterfaceSolution
+	 */
 	public LoadSolverRemoteCommand(InternalInterfaceSolution intFrame) {
 		this.intFrame = intFrame;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void execute() {
 		validFile = false;
 		while (!validFile) {
@@ -72,16 +73,16 @@ public class LoadSolverRemoteCommand implements Command {
 			if (retVal == JFileChooser.APPROVE_OPTION) {
 				//Checks if the file exists and is readable
 				File file = fileChooser.getSelectedFile();
-				if (file.exists() && file.isFile() && file.canRead()){
+				if (file.exists() && file.isFile() && file.canRead()) {
 					validFile = true;
-				}
-				else {
+				} else {
 					JOptionPane.showMessageDialog(parent, "File \"" + fileChooser.getSelectedFile().getPath() + "\" doesn't exist.", "Error Message", JOptionPane.ERROR_MESSAGE);
 				}
+			} else {
+				return;
 			}
-			else return;
 		}
-		
+
 		remoteServiceCmd.fileName = fileChooser.getSelectedFile().getName();
 		remoteServiceCmd.path = fileChooser.getSelectedFile().getPath();
 		try {
@@ -90,25 +91,33 @@ public class LoadSolverRemoteCommand implements Command {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
-		
-		
+
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void redo() {
 
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void undo() {
 
 	}
 
+	/**
+	 * @return the intFrame
+	 */
 	public InternalInterfaceSolution getIntFrame() {
 		return intFrame;
 	}
 
+	/**
+	 * @param intFrame the intFrame to set
+	 */
 	public void setIntFrame(InternalInterfaceSolution intFrame) {
 		this.intFrame = intFrame;
 	}
 
-//	*****************************************************************************************
-}//end of this class
+}

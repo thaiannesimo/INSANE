@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -23,7 +23,6 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-
 package br.ufmg.dees.insane.ui.rich.solution.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
@@ -36,7 +35,7 @@ import br.ufmg.dees.insane.ui.rich.solution.InternalInterfaceSolution;
  * Its "execute" opens a stored model calling
  * a file chooser to get the file.
  *
- * @author Penna, Samuel
+ * @author Samuel Penna
  * @since 29/05/2007
  * @see gui.command.Command
  */
@@ -45,19 +44,22 @@ public class OpenSolutionCommand implements Command {
 	private InsaneInterface owner;
 	
 	/**
-	 * Creates new OpenCommand
-	 * and sets the FileFilter do FileChooser.
-	 *
+	 * Creates new OpenCommand and sets the FileFilter do FileChooser.
 	 * @param parent The JFrame parent.
 	 */
 	public OpenSolutionCommand(InsaneInterface parent) {
 		this.owner = parent;
 	}
 	
+	/**
+	 * Constructor method.
+	 */
 	public OpenSolutionCommand() {
 		
 	}
 	
+	/** {@inheritDoc} */
+	@Override
 	public void execute() {
 		
 		InternalInterfaceSolution intFrame = new InternalInterfaceSolution();
@@ -69,21 +71,31 @@ public class OpenSolutionCommand implements Command {
 		intFrame.toFront();
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void redo() {
 		
 	}
-
+	
+	/** {@inheritDoc} */
+	@Override
 	public void undo() {
 		
 	}
 
+	/**
+	 * @return the owner
+	 */
 	public InsaneInterface getOwner() {
 		return owner;
 	}
 
+	/**
+	 * @param owner the owner to set
+	 */
 	public void setOwner(InsaneInterface owner) {
 		this.owner = owner;
 	}
 
-//********************************************************************************************
-}//end of this class
+
+}

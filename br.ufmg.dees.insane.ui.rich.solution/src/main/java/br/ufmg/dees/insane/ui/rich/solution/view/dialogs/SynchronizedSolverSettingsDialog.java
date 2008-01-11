@@ -1,30 +1,28 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2004
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
- *
- * Author's email :     insane@dees.ufmg.br
- * Author's Website :   http://www.dees.ufmg.br/insane
- *
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation; either version 2
  * of the License, or any later version.
- *
+ * 
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
- *
+ * 
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to the Free Software
- * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-
- * 1307, USA.
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-
 package br.ufmg.dees.insane.ui.rich.solution.view.dialogs;
 
 import java.awt.Color;
@@ -36,7 +34,6 @@ import java.awt.Insets;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.text.DecimalFormat;
 import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.Locale;
@@ -62,9 +59,12 @@ import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.ui.rich.solution.view.SolverInterface;
 import br.ufmg.dees.insane.ui.rich.solution.view.SynchronizedSettings;
 
+/**
+ * SynchronizedSolverSettingsDialog.
+ * @author Samuel Penna
+ */
 public class SynchronizedSolverSettingsDialog extends JFrame {
 
-	/**   */
 	private static final long serialVersionUID = 1L;
 
 	//	Variables declaration - do not modify                     
@@ -117,16 +117,22 @@ public class SynchronizedSolverSettingsDialog extends JFrame {
 	private JTextField xAxisTitleTextField;
 	private JTextField yAxisTitleTextField;
 	// End of variables declaration                   
-	private String[] precisionStr = { "0", "0.0", "0.00", "0.000", "0.0000", "0.00000", "0.000000", "0.0000000", "0.00000000", "0.000000000", "0.0000000000", "0.00000000000", "0.000000000000" };
+	private final String[] precisionStr = { "0", "0.0", "0.00", "0.000", "0.0000", "0.00000", "0.000000", "0.0000000", "0.00000000", "0.000000000", "0.0000000000", "0.00000000000", "0.000000000000" };
 	private NumberFormat numberFormat;
 	private SolverInterface parent;
 
-	/** Creates new form SynchronizedDialog */
+	/** 
+	 * Creates new form SynchronizedDialog.
+	 * @param parent Parent interface
+	 */
 	public SynchronizedSolverSettingsDialog(SolverInterface parent) {
 		this.parent = parent;
 		initComponents();
 	}
 
+	/**
+	 * Constructor method.
+	 */
 	public SynchronizedSolverSettingsDialog() {
 		initComponents();
 	}
@@ -434,9 +440,6 @@ public class SynchronizedSolverSettingsDialog extends JFrame {
 		graphicPanel.add(showGraphicCheckBox);
 		showGraphicCheckBox.setBounds(10, 30, 140, 23);
 
-		//		ArrayList<String> elements = ((FemModel)parent.getPersistence().getModel()).getElementKeys();
-		//		ArrayList<String> nodals = ((FemModel)parent.getPersistence().getModel()).getNodeKeys();
-		//		ArrayList<String> keys = new ArrayList<String>();
 		keys.add("FinalLoadFactor");
 		keys.addAll(nodals);
 		keys.addAll(elements);
@@ -548,8 +551,13 @@ public class SynchronizedSolverSettingsDialog extends JFrame {
 			}
 		});
 
-	}// </editor-fold>                        
+	}
 
+	/**
+	 * Adds text.
+	 * @param list list
+	 * @return String
+	 */
 	public String addText(JList list) {
 		String text = "";
 		for (int i = 0; i < list.getSelectedValues().length; i++) {
@@ -558,10 +566,17 @@ public class SynchronizedSolverSettingsDialog extends JFrame {
 		return text;
 	}
 
+	/**
+	 * Closes window.
+	 * @param event ActionEvent
+	 */
 	public void close(ActionEvent event) {
 		this.dispose();
 	}
 
+	/**
+	 * Approved perform.
+	 */
 	public void approvedPerform() {
 		SynchronizedSettings synchSettings = new SynchronizedSettings();
 		if (meshStateOnOffCheckBox.isSelected()) {
@@ -600,7 +615,15 @@ public class SynchronizedSolverSettingsDialog extends JFrame {
 		parent.setSynchSettings(synchSettings);
 	}
 
+	/**
+	 * Private class: ChoiceListenerViewOnMeshStateOnOff.
+	 */
 	private class ChoiceListenerViewOnMeshStateOnOff implements ActionListener {
+		
+		/**
+		 * Action performed.
+		 * @param event ActionEvent
+		 */
 		public void actionPerformed(ActionEvent event) {
 			if (viewOnMeshStateCheckBox.isSelected()) {
 				if (!meshStateOnOffCheckBox.isSelected()) {
@@ -616,7 +639,15 @@ public class SynchronizedSolverSettingsDialog extends JFrame {
 		}
 	}
 
+	/**
+	 * Private class: ChoiceListenerNodalValuesOnOff.
+	 */
 	private class ChoiceListenerNodalValuesOnOff implements ActionListener {
+		
+		/**
+		 * Action performed.
+		 * @param event ActionEvent
+		 */
 		public void actionPerformed(ActionEvent event) {
 			if (nodalValuesCheckBox.isSelected()) {
 				valuesList.setListData(((FemModel) parent.getPersistence().getModel()).getNodeKeys().toArray());
@@ -630,7 +661,15 @@ public class SynchronizedSolverSettingsDialog extends JFrame {
 		}
 	}
 
+	/**
+	 * Private class: ChoiceListenerElementsOnOff.
+	 */
 	private class ChoiceListenerElementsOnOff implements ActionListener {
+		
+		/**
+		 * Action performed.
+		 * @param event ActionEvent
+		 */
 		public void actionPerformed(ActionEvent event) {
 			if (elementValuesCheckBox.isSelected()) {
 				valuesList.setListData(((FemModel) parent.getPersistence().getModel()).getElementKeys().toArray());
@@ -651,12 +690,11 @@ public class SynchronizedSolverSettingsDialog extends JFrame {
 	}
 
 	/**
-	 * Sets the number formater
+	 * Sets the number formater.
 	 */
 	private void setUpFormat() {
-		numberFormat = (DecimalFormat) NumberFormat.getNumberInstance(Locale.UK);
+		numberFormat = NumberFormat.getNumberInstance(Locale.UK);
 		numberFormat.setMaximumFractionDigits(5);
 	}
 
-} //end of this class
-
+}

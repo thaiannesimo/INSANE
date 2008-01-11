@@ -1,44 +1,41 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2004
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
- *
- * Author's email :     insane@dees.ufmg.br
- * Author's Website :   http://www.dees.ufmg.br/insane
- *
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation; either version 2
  * of the License, or any later version.
- *
+ * 
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
- *
+ * 
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to the Free Software
- * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-
- * 1307, USA.
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-
 package br.ufmg.dees.insane.ui.rich.solution.view;
 
 import java.io.Serializable;
 
 /**
  * A class representing the settings of the synchronized solver.
- * @author Penna, Samuel & Pitangueira, Roque
+ * @author Samuel Penna, Roque Pitangueira
  * @since December 2006
  */
 public class SynchronizedSettings implements Serializable {
-	
-	/**   */
+
 	private static final long serialVersionUID = 1L;
-	
+
 	private String meshStateKeyX = "";
 	private String meshStateKeyY = "";
 	private String meshStateKeyZ = "";
@@ -60,14 +57,14 @@ public class SynchronizedSettings implements Serializable {
 	private boolean isViewOnMeshStateOnOff = true;
 	private boolean isNodalValuesOnOff = true;
 	private boolean isElementsValuesOnOff = true;
-	
+
 	/**
-	 * The class constructor 
+	 * The class constructor .
 	 */
-	public SynchronizedSettings() {   
-		
+	public SynchronizedSettings() {
+
 	}
-	
+
 	/**
 	 * The method return the graphicTitle.
 	 * @return Returns The graphicTitle.
@@ -75,7 +72,7 @@ public class SynchronizedSettings implements Serializable {
 	public String getGraphicTitle() {
 		return graphicTitle;
 	}
-	
+
 	/**
 	 * The method set the field graphicTitle from the parameter graphicTitle.
 	 * @param graphicTitle The graphicTitle to set.
@@ -83,7 +80,7 @@ public class SynchronizedSettings implements Serializable {
 	public void setGraphicTitle(String graphicTitle) {
 		this.graphicTitle = graphicTitle;
 	}
-	
+
 	/**
 	 * The method return the isElementsValuesOnOff.
 	 * @return Returns The isElementsValuesOnOff.
@@ -91,7 +88,7 @@ public class SynchronizedSettings implements Serializable {
 	public boolean isElementsValuesOnOff() {
 		return isElementsValuesOnOff;
 	}
-	
+
 	/**
 	 * The method set the field isElementsValuesOnOff from the parameter isElementsValuesOnOff.
 	 * @param isElementsValuesOnOff The isElementsValuesOnOff to set.
@@ -99,7 +96,7 @@ public class SynchronizedSettings implements Serializable {
 	public void setElementsValuesOnOff(boolean isElementsValuesOnOff) {
 		this.isElementsValuesOnOff = isElementsValuesOnOff;
 	}
-	
+
 	/**
 	 * The method return the isGraphicOnOff.
 	 * @return Returns The isGraphicOnOff.
@@ -107,7 +104,7 @@ public class SynchronizedSettings implements Serializable {
 	public boolean isGraphicOnOff() {
 		return isGraphicOnOff;
 	}
-	
+
 	/**
 	 * The method set the field isGraphicOnOff from the parameter isGraphicOnOff.
 	 * @param isGraphicOnOff The isGraphicOnOff to set.
@@ -115,7 +112,7 @@ public class SynchronizedSettings implements Serializable {
 	public void setGraphicOnOff(boolean isGraphicOnOff) {
 		this.isGraphicOnOff = isGraphicOnOff;
 	}
-	
+
 	/**
 	 * The method return the isMeshStateOnOff.
 	 * @return Returns The isMeshStateOnOff.
@@ -123,7 +120,7 @@ public class SynchronizedSettings implements Serializable {
 	public boolean isMeshStateOnOff() {
 		return isMeshStateOnOff;
 	}
-	
+
 	/**
 	 * The method set the field isMeshStateOnOff from the parameter isMeshStateOnOff.
 	 * @param isMeshStateOnOff The isMeshStateOnOff to set.
@@ -131,7 +128,7 @@ public class SynchronizedSettings implements Serializable {
 	public void setMeshStateOnOff(boolean isMeshStateOnOff) {
 		this.isMeshStateOnOff = isMeshStateOnOff;
 	}
-	
+
 	/**
 	 * The method return the isNodalValuesOnOff.
 	 * @return Returns The isNodalValuesOnOff.
@@ -139,7 +136,7 @@ public class SynchronizedSettings implements Serializable {
 	public boolean isNodalValuesOnOff() {
 		return isNodalValuesOnOff;
 	}
-	
+
 	/**
 	 * The method set the field isNodalValuesOnOff from the parameter isNodalValuesOnOff.
 	 * @param isNodalValuesOnOff The isNodalValuesOnOff to set.
@@ -147,7 +144,7 @@ public class SynchronizedSettings implements Serializable {
 	public void setNodalValuesOnOff(boolean isNodalValuesOnOff) {
 		this.isNodalValuesOnOff = isNodalValuesOnOff;
 	}
-	
+
 	/**
 	 * The method return the isValueOnOff.
 	 * @return Returns The isValueOnOff.
@@ -155,7 +152,7 @@ public class SynchronizedSettings implements Serializable {
 	public boolean isValueOnOff() {
 		return isValueOnOff;
 	}
-	
+
 	/**
 	 * The method set the field isValueOnOff from the parameter isValueOnOff.
 	 * @param isValueOnOff The isValueOnOff to set.
@@ -163,7 +160,7 @@ public class SynchronizedSettings implements Serializable {
 	public void setValueOnOff(boolean isValueOnOff) {
 		this.isValueOnOff = isValueOnOff;
 	}
-	
+
 	/**
 	 * The method return the isViewOnMeshStateOnOff.
 	 * @return Returns The isViewOnMeshStateOnOff.
@@ -171,7 +168,7 @@ public class SynchronizedSettings implements Serializable {
 	public boolean isViewOnMeshStateOnOff() {
 		return isViewOnMeshStateOnOff;
 	}
-	
+
 	/**
 	 * The method set the field isViewOnMeshStateOnOff from the parameter isViewOnMeshStateOnOff.
 	 * @param isViewOnMeshStateOnOff The isViewOnMeshStateOnOff to set.
@@ -179,7 +176,7 @@ public class SynchronizedSettings implements Serializable {
 	public void setViewOnMeshStateOnOff(boolean isViewOnMeshStateOnOff) {
 		this.isViewOnMeshStateOnOff = isViewOnMeshStateOnOff;
 	}
-	
+
 	/**
 	 * The method return the meshStateKeyX.
 	 * @return Returns The meshStateKeyX.
@@ -187,7 +184,7 @@ public class SynchronizedSettings implements Serializable {
 	public String getMeshStateKeyX() {
 		return meshStateKeyX;
 	}
-	
+
 	/**
 	 * The method set the field meshStateKeyX from the parameter meshStateKeyX.
 	 * @param meshStateKeyX The meshStateKeyX to set.
@@ -195,7 +192,7 @@ public class SynchronizedSettings implements Serializable {
 	public void setMeshStateKeyX(String meshStateKeyX) {
 		this.meshStateKeyX = meshStateKeyX;
 	}
-	
+
 	/**
 	 * The method return the meshStateKeyY.
 	 * @return Returns The meshStateKeyY.
@@ -203,7 +200,7 @@ public class SynchronizedSettings implements Serializable {
 	public String getMeshStateKeyY() {
 		return meshStateKeyY;
 	}
-	
+
 	/**
 	 * The method set the field meshStateKeyY from the parameter meshStateKeyY.
 	 * @param meshStateKeyY The meshStateKeyY to set.
@@ -211,7 +208,7 @@ public class SynchronizedSettings implements Serializable {
 	public void setMeshStateKeyY(String meshStateKeyY) {
 		this.meshStateKeyY = meshStateKeyY;
 	}
-	
+
 	/**
 	 * The method return the meshStateKeyZ.
 	 * @return Returns The meshStateKeyZ.
@@ -219,7 +216,7 @@ public class SynchronizedSettings implements Serializable {
 	public String getMeshStateKeyZ() {
 		return meshStateKeyZ;
 	}
-	
+
 	/**
 	 * The method set the field meshStateKeyZ from the parameter meshStateKeyZ.
 	 * @param meshStateKeyZ The meshStateKeyZ to set.
@@ -227,7 +224,7 @@ public class SynchronizedSettings implements Serializable {
 	public void setMeshStateKeyZ(String meshStateKeyZ) {
 		this.meshStateKeyZ = meshStateKeyZ;
 	}
-	
+
 	/**
 	 * The method return the nodeLabel.
 	 * @return Returns The nodeLabel.
@@ -235,7 +232,7 @@ public class SynchronizedSettings implements Serializable {
 	public String getNodeLabel() {
 		return nodeLabel;
 	}
-	
+
 	/**
 	 * The method set the field nodeLabel from the parameter nodeLabel.
 	 * @param nodeLabel The nodeLabel to set.
@@ -243,7 +240,7 @@ public class SynchronizedSettings implements Serializable {
 	public void setNodeLabel(String nodeLabel) {
 		this.nodeLabel = nodeLabel;
 	}
-	
+
 	/**
 	 * The method return the precision.
 	 * @return Returns The precision.
@@ -251,7 +248,7 @@ public class SynchronizedSettings implements Serializable {
 	public String getPrecision() {
 		return precision;
 	}
-	
+
 	/**
 	 * The method set the field precision from the parameter precision.
 	 * @param precision The precision to set.
@@ -259,7 +256,7 @@ public class SynchronizedSettings implements Serializable {
 	public void setPrecision(String precision) {
 		this.precision = precision;
 	}
-	
+
 	/**
 	 * The method return the scaleX.
 	 * @return Returns The scaleX.
@@ -267,7 +264,7 @@ public class SynchronizedSettings implements Serializable {
 	public double getScaleX() {
 		return scaleX;
 	}
-	
+
 	/**
 	 * The method set the field scaleX from the parameter scaleX.
 	 * @param scaleX The scaleX to set.
@@ -275,7 +272,7 @@ public class SynchronizedSettings implements Serializable {
 	public void setScaleX(double scaleX) {
 		this.scaleX = scaleX;
 	}
-	
+
 	/**
 	 * The method return the scaleY.
 	 * @return Returns The scaleY.
@@ -283,7 +280,7 @@ public class SynchronizedSettings implements Serializable {
 	public double getScaleY() {
 		return scaleY;
 	}
-	
+
 	/**
 	 * The method set the field scaleY from the parameter scaleY.
 	 * @param scaleY The scaleY to set.
@@ -291,7 +288,7 @@ public class SynchronizedSettings implements Serializable {
 	public void setScaleY(double scaleY) {
 		this.scaleY = scaleY;
 	}
-	
+
 	/**
 	 * The method return the scaleZ.
 	 * @return Returns The scaleZ.
@@ -299,7 +296,7 @@ public class SynchronizedSettings implements Serializable {
 	public double getScaleZ() {
 		return scaleZ;
 	}
-	
+
 	/**
 	 * The method set the field scaleZ from the parameter scaleZ.
 	 * @param scaleZ The scaleZ to set.
@@ -307,7 +304,7 @@ public class SynchronizedSettings implements Serializable {
 	public void setScaleZ(double scaleZ) {
 		this.scaleZ = scaleZ;
 	}
-	
+
 	/**
 	 * The method return the sequenceTitle.
 	 * @return Returns The sequenceTitle.
@@ -315,7 +312,7 @@ public class SynchronizedSettings implements Serializable {
 	public String getSequenceTitle() {
 		return sequenceTitle;
 	}
-	
+
 	/**
 	 * The method set the field sequenceTitle from the parameter sequenceTitle.
 	 * @param sequenceTitle The sequenceTitle to set.
@@ -323,7 +320,7 @@ public class SynchronizedSettings implements Serializable {
 	public void setSequenceTitle(String sequenceTitle) {
 		this.sequenceTitle = sequenceTitle;
 	}
-	
+
 	/**
 	 * The method return the valueKey.
 	 * @return Returns The valueKeyZ.
@@ -331,7 +328,7 @@ public class SynchronizedSettings implements Serializable {
 	public String getValueKey() {
 		return valueKey;
 	}
-	
+
 	/**
 	 * The method set the field valueKey from the parameter valueKey.
 	 * @param valueKey The valueKey to set.
@@ -339,7 +336,7 @@ public class SynchronizedSettings implements Serializable {
 	public void setValueKey(String valueKey) {
 		this.valueKey = valueKey;
 	}
-	
+
 	/**
 	 * The method return the xAxisTitle.
 	 * @return Returns The xAxisTitle.
@@ -347,7 +344,7 @@ public class SynchronizedSettings implements Serializable {
 	public String getXAxisTitle() {
 		return xAxisTitle;
 	}
-	
+
 	/**
 	 * The method set the field xAxisTitle from the parameter axisTitle.
 	 * @param axisTitle The xAxisTitle to set.
@@ -355,7 +352,7 @@ public class SynchronizedSettings implements Serializable {
 	public void setXAxisTitle(String axisTitle) {
 		xAxisTitle = axisTitle;
 	}
-	
+
 	/**
 	 * The method return the xAxisValue.
 	 * @return Returns The xAxisValue.
@@ -363,7 +360,7 @@ public class SynchronizedSettings implements Serializable {
 	public String getXAxisValue() {
 		return xAxisValue;
 	}
-	
+
 	/**
 	 * The method set the field xAxisValue from the parameter axisValue.
 	 * @param axisValue The xAxisValue to set.
@@ -371,7 +368,7 @@ public class SynchronizedSettings implements Serializable {
 	public void setXAxisValue(String axisValue) {
 		xAxisValue = axisValue;
 	}
-	
+
 	/**
 	 * The method return the yAxisTitle.
 	 * @return Returns The yAxisTitle.
@@ -379,7 +376,7 @@ public class SynchronizedSettings implements Serializable {
 	public String getYAxisTitle() {
 		return yAxisTitle;
 	}
-	
+
 	/**
 	 * The method set the field yAxisTitle from the parameter axisTitle.
 	 * @param axisTitle The yAxisTitle to set.
@@ -387,7 +384,7 @@ public class SynchronizedSettings implements Serializable {
 	public void setYAxisTitle(String axisTitle) {
 		yAxisTitle = axisTitle;
 	}
-	
+
 	/**
 	 * The method return the yAxisValue.
 	 * @return Returns The yAxisValue.
@@ -395,7 +392,7 @@ public class SynchronizedSettings implements Serializable {
 	public String getYAxisValue() {
 		return yAxisValue;
 	}
-	
+
 	/**
 	 * The method set the field yAxisValue from the parameter axisValue.
 	 * @param axisValue The yAxisValue to set.
@@ -403,6 +400,5 @@ public class SynchronizedSettings implements Serializable {
 	public void setYAxisValue(String axisValue) {
 		yAxisValue = axisValue;
 	}
-	
-//	*****************************************************************************************  
+  
 }
