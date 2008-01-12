@@ -291,9 +291,9 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 
 	// Menu Inquiry
 	private static JMenu		menuInquiry				= new JMenu();
-	private static CmdMenu		itemInquiry				= new CmdMenu();
-	private static CmdMenu		itemDist				= new CmdMenu();
-	private static CmdMenu		itemListElements		= new CmdMenu();
+	private static CmdMenu		itemObjectInfo		    = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Information24.gif")));
+	private static CmdMenu		itemDist				= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Distance.gif")));
+	private static CmdMenu		itemListElements		= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Report16.gif")));
 
 	// Menu Break
 	private static JMenu		menuBreak				= new JMenu();
@@ -463,7 +463,7 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 	// ToolBar Inquiry
 	private static JToolBar		inquiryToolBar			= new JToolBar();
 	private static CmdButton	btnDistance				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Distance.gif")));
-	private static CmdButton	btnListObject			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ListObject.gif")));
+	private static CmdButton	btnObjectInfo			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Information24.gif")));
 
 	// ToolBar Settings
 	private static JToolBar		settingsToolBar			= new JToolBar();
@@ -598,9 +598,7 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 
 	/** It's called after the model changes */
 	public void update(Observable arg0, Object arg1) {
-
 		this.getView().getDrawingArea().recompose();
-		this.getView().getDrawingArea().repaint();
 		this.getModel().setIsModified(true);
 		this.setTitle("<+>  " + this.getModel().getName() + " - " + this.getName());
 	}
@@ -795,8 +793,8 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 		menuInquiry.setText(bundle.getString("uiMnuInquiry"));
 		inquiryToolBar.setName(bundle.getString("uiInquiryToolBar"));
 
-		itemInquiry.setText(bundle.getString("uiSelectElement"));
-		btnListObject.setToolTipText(bundle.getString("uiSelectElement"));
+		itemObjectInfo.setText(bundle.getString("uiSelectElement"));
+		btnObjectInfo.setToolTipText(bundle.getString("uiSelectElement"));
 
 		itemDist.setText(bundle.getString("uiDistance"));
 		btnDistance.setToolTipText(bundle.getString("uiDistance"));
@@ -1017,17 +1015,17 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 		menuInquiry.removeAll();
 		menuInquiry.setMnemonic(KeyEvent.VK_T);
 
-		menuInquiry.add(itemInquiry);
-		itemInquiry.removeListeners();
-		itemInquiry.setCommand(cmdList);
-		itemInquiry.addActionListener(this);
-		itemInquiry.setMnemonic(KeyEvent.VK_I);
-
 		menuInquiry.add(itemDist);
 		itemDist.removeListeners();
 		itemDist.setCommand(cmdDistance);
 		itemDist.addActionListener(this);
 		itemDist.setMnemonic(KeyEvent.VK_D);
+		
+		menuInquiry.add(itemObjectInfo);
+		itemObjectInfo.removeListeners();
+		itemObjectInfo.setCommand(cmdList);
+		itemObjectInfo.addActionListener(this);
+		itemObjectInfo.setMnemonic(KeyEvent.VK_I);
 
 		menuInquiry.add(itemListElements);
 		itemListElements.removeListeners();
@@ -2000,11 +1998,11 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 		btnDistance.setCommand(cmdDistance);
 		btnDistance.addActionListener(this);
 
-		inquiryToolBar.add(btnListObject);
-		setDimensionButtons(btnListObject);
-		btnListObject.removeListeners();
-		btnListObject.setCommand(cmdList);
-		btnListObject.addActionListener(this);
+		inquiryToolBar.add(btnObjectInfo);
+		setDimensionButtons(btnObjectInfo);
+		btnObjectInfo.removeListeners();
+		btnObjectInfo.setCommand(cmdList);
+		btnObjectInfo.addActionListener(this);
 
 		return inquiryToolBar;
 	}

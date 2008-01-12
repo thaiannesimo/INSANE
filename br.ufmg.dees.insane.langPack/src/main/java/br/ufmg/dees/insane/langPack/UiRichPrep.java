@@ -120,7 +120,12 @@ public class UiRichPrep extends ListResourceBundle {
 		{"uiMeshTriangulate", "Triangulate a region"},
 		{"uiRemoveElem", "Remove node or element"},
 
-
+		// Menu Model
+		{"uiModel", "Model"},
+		{"uiModel_DataStructute", "List the data structure (V, E, F)"},
+		{"uiModel_CheckDate",     "Verify the date consistence"},
+		{"uiModel_BuiltFEM",      "Built the finite elements model (FEM)"},
+		
 		// Menu Node
 		{"uiFem_Node", "Node"},
 		{"uiFem_NodeAtt", "Node Attributes..."},
@@ -131,10 +136,8 @@ public class UiRichPrep extends ListResourceBundle {
 
 		// Menu Element
 		{"uiFem_Element", "Element"},
-		{"uiFem_Material", "Material..."},
-		{"uiFem_MaterialList", "Material list..."},
-		{"uiFem_CrossSection", "Cross Section"},
-		{"uiFem_SectionList", "Cross section list..."},
+		{"uiFem_MaterialList", "Define material list..."},
+		{"uiFem_SectionList", "Define section list..."},
 		{"uiFem_Liberations", "Liberations at Extremities"},
 		{"uiFem_TempChanges", "Temperature Changes"},
 		{"uiFem_PreStrains",  "Pre-Strains"},
@@ -145,10 +148,11 @@ public class UiRichPrep extends ListResourceBundle {
 
 		// Menu Load
 		{"uiFem_Load", "Loads"},
-		{"uiFem_Combin", "Loadings / Combination..."},
-		{"uiFem_NForces", "Concentrated at Node"},
-		{"uiFem_ECForces", "Concentrated at Element"},
-		{"uiFem_EDForces", "Distributed at Element"},
+		{"uiFem_Combin",   "Define loadings and combinations..."},
+		{"uiFem_NForces",  "Apply concentrated loads at node"},
+		{"uiFem_ECForces", "Apply concentrated loads at element"},
+		{"uiFem_EDForces", "Apply distributed loads at element"},
+		{"uiFem_ESForces", "Apply area loads at element"},
 
 
 		// Menu Break
@@ -159,9 +163,9 @@ public class UiRichPrep extends ListResourceBundle {
 
 		//Menu Inquiry
 		{"uiMnuInquiry", "Inquiry"},
-		{"uiSelectElement", "List"},
-		{"uiDistance", "Distance"},
-		{"uiPlanarSubdivision", "Data of the Model..."},
+		{"uiDistance", "Verify distance between vertices"},
+		{"uiSelectElement", "Information about the selected object"},
+		{"uiPlanarSubdivision", "List the model's data structure..."},
 
 		//Menu Window
 		{"uiMnuWindow", "Window"},
@@ -267,6 +271,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"btnOk", "Ok"},
 		{"btnCancel", "Cancel"},
 		{"btnApply", "Aplly"},
+		{"btnUpdate", "Atualizar"},
 		{"btnClose", "Close"},
 		{"btnExample", "Example"},
 		{"btnChangeColor", "Change..."},
@@ -556,6 +561,39 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgNodeAttr_msg4", "Pre Displacements"},
 		{"dlgNodeAttr_msg5", "Mass"},
 		{"dlgNodeAttr_msg6", "Constraints"},
+		{"dlgNodeAttr_msg7", "Restraints displacement at X direction"},
+		{"dlgNodeAttr_msg8", "Restraints displacement at Y direction"},
+		{"dlgNodeAttr_msg9", "Restraints displacement at Z direction"},
+		{"dlgNodeAttr_msg10", "Restraints rotation around X axis"},
+		{"dlgNodeAttr_msg11", "Restraints rotation around Y axis"},
+		{"dlgNodeAttr_msg12", "Restraints rotation around Z axis"},
+		{"dlgNodeAttr_msg13", "Kx:  spring translation at X"},
+		{"dlgNodeAttr_msg14", "Ky:  spring translation at Y"},
+		{"dlgNodeAttr_msg15", "Kz:  spring translation at Z"},
+		{"dlgNodeAttr_msg16", "Krx:  spring rotation at X"},
+		{"dlgNodeAttr_msg17", "Kry:  spring rotation at Y"},
+		{"dlgNodeAttr_msg18", "Krz:  spring rotation at Z"},
+		{"dlgNodeAttr_msg19", "Dx:  displacement X"},
+		{"dlgNodeAttr_msg20", "Dy:  displacement Y"},
+		{"dlgNodeAttr_msg21", "Dz:  displacement Z"},
+		{"dlgNodeAttr_msg22", "Rx: rotation em X"},
+		{"dlgNodeAttr_msg23", "Ry: rotation em Y"},
+		{"dlgNodeAttr_msg24", "Rz: rotation em Z"},
+		{"dlgNodeAttr_msg25", "Msx:  direction X"},
+		{"dlgNodeAttr_msg26", "Msy:  direction Y"},
+		{"dlgNodeAttr_msg27", "Msz:  direction Z"},
+		{"dlgNodeAttr_msg28", "Msrx: rotation at X"},
+		{"dlgNodeAttr_msg29", "Msry: rotation at Y"},
+		{"dlgNodeAttr_msg30", "Msrz: rotation at Z"},
+		{"dlgNodeAttr_msg31", "Cx:  direction X"},
+		{"dlgNodeAttr_msg32", "Cy:  direction Y"},
+		{"dlgNodeAttr_msg33", "Cz:  direction Z"},
+		{"dlgNodeAttr_msg34", "Crx: rotation at X"},
+		{"dlgNodeAttr_msg35", "Cry: rotation at Y"},
+		{"dlgNodeAttr_msg36", "Crz: rotation at Z"},
+		{"dlgNodeAttr_msg37", "x / X: angle between axis local x and Global X"},
+		{"dlgNodeAttr_msg38", "y / Y: angle between axis local y and Global Y"},
+		{"dlgNodeAttr_msg39", "z / Z: angle between axis local z and Global Z"},
 
 
 		// Cross Section Dialog
@@ -839,12 +877,22 @@ public class UiRichPrep extends ListResourceBundle {
 		{"cmdSelect_msg25", "Select only Plane Element"},
 		{"cmdSelect_msg26", "Divide at N parts.\nSelect only plane elements."},
 		{"cmdSelect_msg27", "All boundaries were selected."},
-		{"cmdSelect_msg28", "Select only one region and \nthe vertices that will define a boundary."},
-		{"cmdSelect_msg28", "To define a boundary, select one\n"
-                            + "region, and the end vertices (one or two)."},
+		{"cmdSelect_msg28", "To define a boundary, select one region and any of its vertices.\n\n"
+							+ "The choose of the vertices can be made by the following ways:\n\n"
+							+ "a) Select < only one vertex > to define a cyclical boundary (it begins and \n"
+								   + "finished at the same vertex) or to define a boundary represented only by it;\n\n"
+							+ "b) Select < two vertices >: one to define the start and another to the end;\n\n"
+							+ "c) Select < one by one > in a counter-clockwise orientation.\n\n"
+							+ "Selecting only the region, the boundary will be represented by its center.\n\n\n"
+							+ "The boundaries will be used for the Transfinite Mapping: \n\n"
+							+ "a) Lofting:   possible after defined two boundaries;\n"
+							+ "b) Trilinear: possible after defined three boundaries;\n"
+							+ "c) Bilinear:  possible after defined four boundaries."},			
         {"cmdSelect_msg29", "Select only boundary."},    
         {"cmdSelect_msg30", "Divide at N parts.\nSelect only frame element."},
         {"cmdSelect_msg31", "There aren't selected objects."},
+        {"cmdSelect_msg32", "Select one region for mapping."},
+        {"cmdSelect_msg33", "Select one region for triangulation."},
         
         
         // Command Triangulate

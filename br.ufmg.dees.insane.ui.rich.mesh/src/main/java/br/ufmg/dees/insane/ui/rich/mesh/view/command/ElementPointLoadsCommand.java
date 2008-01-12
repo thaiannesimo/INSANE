@@ -124,6 +124,7 @@ public class ElementPointLoadsCommand implements Command, Cloneable {
 
 			if (!meshModel.getLoadingList().isEmpty())
 			{
+				state.getVertexVisualizable().setLabelOn(true);
 				state.getVertexVisualizable().setCoordsOn(true);
 				da.repaint();
 
@@ -131,10 +132,12 @@ public class ElementPointLoadsCommand implements Command, Cloneable {
 
 				if (dlg.getOptionButton() == 1) // Btn_Fechar
 				{
+					state.getVertexVisualizable().setLabelOn(false);
 					state.getVertexVisualizable().setCoordsOn(false);
 					controller.getMeshModel().update();
-					selected.clear();
-					frame.getStatusBar().addText(bundle.getString("cmdElemAttributes_msg2"));	
+					frame.getStatusBar().addText(bundle.getString("cmdElemAttributes_msg2"));
+		        	SelectClearCommand cmd = new SelectClearCommand(intFrame);
+					cmd.execute();
 				}
 			}
 			else
@@ -149,8 +152,8 @@ public class ElementPointLoadsCommand implements Command, Cloneable {
         	String msg = bundle.getString("dlgSelectFramedEl");
         	JOptionPane.showMessageDialog(null, msg,
             	    bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
-			controller.unSelectAll();
-			da.repaint();
+        	SelectClearCommand cmd = new SelectClearCommand(intFrame);
+			cmd.execute();
 		}
 	}		
 

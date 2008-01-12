@@ -93,11 +93,11 @@ public class MeshPrepController extends Controller {
 
 // ****************************************************************************
 
-	@Override
+	/** {@inheritDoc} */
 	public void init() {
 		this.clearComposers();
 
-		if (meshModel.hasAttributes() == true) {
+		if (meshModel.hasAttributes()) {
 			meshModel.getTempCurveList().clear();
 
 			ElementsComposer elementsComposer = new ElementsComposer(this.getView(), meshModel);
@@ -116,9 +116,13 @@ public class MeshPrepController extends Controller {
 			nodalLoadsComposer.getVisualizable().setIsOn(true);
 			this.addComposer(nodalLoadsComposer);
 
-			FramedPointLoadsComposer elPointLoadsComposer = new FramedPointLoadsComposer(this.getView(), meshModel);
+			ElementPointLoadsComposer elPointLoadsComposer = new ElementPointLoadsComposer(this.getView(), meshModel);
 			elPointLoadsComposer.getVisualizable().setIsOn(true);
 			this.addComposer(elPointLoadsComposer);
+			
+			ElementLineLoadsComposer elLineLoadsComposer = new ElementLineLoadsComposer(this.getView(), meshModel);
+			elLineLoadsComposer.getVisualizable().setIsOn(true);
+			this.addComposer(elLineLoadsComposer);
 		} else {
 			ElementsComposer elementsComposer = new ElementsComposer(this.getView(), meshModel);
 			elementsComposer.getVisualizable().setIsOn(true);
@@ -136,7 +140,10 @@ public class MeshPrepController extends Controller {
 
 // ****************************************************************************
 
-	/** Sets the MeshModel and calculates its barycenter. */
+	/** 
+	 * Sets the MeshModel and calculates its barycenter.
+	 * @param mdl The PrepModel
+	 */
 	public void setMeshModel(PrepModel mdl) {
 		this.meshModel = (MeshPrepModel) mdl;
 		this.setBarycenter(new Vertex());
@@ -145,15 +152,17 @@ public class MeshPrepController extends Controller {
 
 // ****************************************************************************
 
-	/** Returns the MeshModel. */
+	/** 
+	 * Returns the MeshModel.
+	 * @return meshModel
+	 */
 	public MeshPrepModel getMeshModel() {
 		return this.meshModel;
 	}
 
 // ****************************************************************************
 
-	/** Draw objects. */
-	@Override
+	/** {@inheritDoc} */
 	public void draw(Graphics2D g) {
 		Composable composable;
 
@@ -226,12 +235,11 @@ public class MeshPrepController extends Controller {
 		IPoint3d p3d = this.getBarycenter().getCoords();
 		this.getBarycenter().setCoords(InquiryView.getPoint3dTransformed(this.getView(), p3d));
 
-	}// end Compose
+	} // end Compose
 
 // ****************************************************************************
 
-	/** Adds objects in the half-edge model and in a list of drawings */
-	@Override
+	/** {@inheritDoc} */
 	public void add(Object obj) {
 	}
 
@@ -405,35 +413,36 @@ public class MeshPrepController extends Controller {
 
 // ****************************************************************************
 
-	/** Verify if the model already contains one point 2d. */
+	/**
+	 * Verifies if contains a 2d point.
+	 * @param p2d The Point2D.
+	 * @return false
+	 */
 	public boolean contains(Point2D p2d) {
 		return false;
 	}
 
 // ****************************************************************************
 
-	/** Verify if the model already contains one point 3d. */
-	@Override
+	/**
+	 * Verifies if contains a 3d point.
+	 * @param p3d The IPoint3d.
+	 * @return false
+	 */
 	public boolean contains(IPoint3d p3d) {
 		return false;
 	}
 
 // ****************************************************************************
 
-	/** Without code: this method implements the Interface Controller */
-	@Override
+	/** {@inheritDoc} */
 	public Point pick(Point p) {
 		return null;
 	}
 
 // ****************************************************************************
 
-	/**
-	 * The method check if the draw is selected
-	 * @return true if there is any selected draw in the list.
-	 * @return false if there is no selected draw in the list.
-	 */
-	@Override
+	/** {@inheritDoc} */
 	public boolean isSelected() {
 		Draw draw;
 
@@ -466,7 +475,11 @@ public class MeshPrepController extends Controller {
 
 // ****************************************************************************
 
-	/** Return the represents of an draw object. */
+	/** 
+	 * Return the represents of an draw object.
+	 * @param pView A Point
+	 * @return drawObj.getRepresents()
+	 */
 	public Object getRepresents(Point pView) {
 		Draw drawObj;
 
@@ -496,15 +509,17 @@ public class MeshPrepController extends Controller {
 
 // ****************************************************************************
 
-	/** Without code: this method implements the Interface Controller */
-	@Override
+	/** {@inheritDoc} */
 	public Object get(Point2D po) {
 		return null;
 	}
 
 // ****************************************************************************
 
-	/** Return the pointsDrawList. */
+	/** 
+	 * Return the pointsDrawList.
+	 * @return composer.getPointsDrawList()
+	 */
 	public ArrayList<Draw> getPointsDraw() {
 		NodesComposer composer = (NodesComposer) this.getComposer(NodesComposer.NODES_COMPOSER);
 		return composer.getPointsDrawList();
@@ -512,7 +527,10 @@ public class MeshPrepController extends Controller {
 
 // ****************************************************************************
 
-	/** Return the facesDrawList. */
+	/** 
+	 * Return the facesDrawList.
+	 * @return composer.getFacesDrawList()
+	 */
 	public ArrayList<Draw> getFacesDraw() {
 		ElementsComposer composer = (ElementsComposer) this.getComposer(ElementsComposer.ELEMENTS_COMPOSER);
 		return composer.getFacesDrawList();
@@ -520,7 +538,10 @@ public class MeshPrepController extends Controller {
 
 // ****************************************************************************
 
-	/** Return the boundaryDrawList. */
+	/** 
+	 * Return the boundaryDrawList.
+	 * @return composer.getBoundaryDrawList()
+	 */
 	public ArrayList<Draw> getBoundaryDraw() {
 		BoundaryComposer composer = (BoundaryComposer) this.getComposer(BoundaryComposer.BOUNDARY_COMPOSER);
 		return composer.getBoundaryDrawList();
@@ -528,7 +549,10 @@ public class MeshPrepController extends Controller {
 
 // ****************************************************************************
 
-	/** Return the openedDrawList. */
+	/** 
+	 * Return the openedDrawList.
+	 * @return composer.getOpenFacesDrawList()
+	 */
 	public ArrayList<Draw> getOpenedFacesDraw() {
 		ElementsComposer composer = (ElementsComposer) this.getComposer(ElementsComposer.ELEMENTS_COMPOSER);
 		return composer.getOpenFacesDrawList();
@@ -536,15 +560,21 @@ public class MeshPrepController extends Controller {
 
 // ****************************************************************************
 
-	/** Return the closedDrawList. */
+	/** 
+	 * Return the closedDrawList.
+	 * @return composer.getClosedFacesDrawList();
+	 */
 	public ArrayList<Draw> getClosedFacesDraw() {
 		ElementsComposer composer = (ElementsComposer) this.getComposer(ElementsComposer.ELEMENTS_COMPOSER);
 		return composer.getClosedFacesDrawList();
 	}
 	
-	// ****************************************************************************
+// ****************************************************************************
 
-	/** Return the lineDrawList. */
+	/** 
+	 * Return the lineDrawList.
+	 * @return composer.getClosedFacesDrawList();
+	 */
 	public ArrayList<Draw> getLinesDraw() {
 		ElementsComposer composer = (ElementsComposer) this.getComposer(ElementsComposer.ELEMENTS_COMPOSER);
 		return composer.getLinesDrawList();
@@ -552,8 +582,7 @@ public class MeshPrepController extends Controller {
 
 // ****************************************************************************
 
-	/** Extends all the drawings in the drawing area. */
-	@Override
+	/** {@inheritDoc} */
 	public void fit() {
 		// Calculating bounds
 		if (this.getPointsDraw().size() >= 2) {
@@ -603,8 +632,7 @@ public class MeshPrepController extends Controller {
 
 // ****************************************************************************
 
-	/** Compute the model barycenter from the vertex list. */
-	@Override
+	/** {@inheritDoc} */
 	public Vertex computeBarycenter() {
 		PlanarSubdivision plnSub = meshModel.getDataStructure().getPlanarSubdivision();
 		this.setBarycenter(ComputationalGeometry.barycentre(plnSub.getVertexList()));
@@ -613,7 +641,7 @@ public class MeshPrepController extends Controller {
 
 // ****************************************************************************
 
-	@Override
+	/** {@inheritDoc} */
 	protected Rectangle2D.Double findMinMax() {
 		LinkedList<Vertex> vertexList = meshModel.getDataStructure().getPlanarSubdivision().getVertexList();
 		IPoint3d pI = vertexList.get(0).getCoords();
@@ -681,4 +709,4 @@ public class MeshPrepController extends Controller {
 	}
 
 // ****************************************************************************
-}// end of this class
+} // end of this class

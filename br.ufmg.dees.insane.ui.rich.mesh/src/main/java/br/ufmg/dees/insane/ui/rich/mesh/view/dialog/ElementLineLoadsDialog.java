@@ -54,7 +54,6 @@ import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.JTextField;
 import javax.swing.ListSelectionModel;
-import javax.swing.ScrollPaneConstants;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
 import javax.swing.table.DefaultTableModel;
@@ -72,10 +71,10 @@ import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 
-/** This class represents a dialog to set point loads at elements.
+/** This class represents a dialog to set line loads at elements.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 27/10/2007
- * @version 27/10/2007
+ * @version 10/01/2008
  */
 public class ElementLineLoadsDialog extends JDialog implements ActionListener {    
 	
@@ -112,7 +111,7 @@ public class ElementLineLoadsDialog extends JDialog implements ActionListener {
      * The default constructor.
      * @param parent the current InternalInterfaceMesh
      * @param elementList an ArrayList with the selected elements.
-     * @param lenght the reference lenght.
+     * @param lenght the reference length.
      */
     public ElementLineLoadsDialog(InternalInterfaceMesh parent, ArrayList<Edge> elementList, double lenght)
 	{
@@ -254,9 +253,8 @@ public class ElementLineLoadsDialog extends JDialog implements ActionListener {
  				});
 
   		JScrollPane scrollPanel = new JScrollPane(loadingList);
-  		
   		scrollPanel.setBorder(BorderFactory.createLoweredBevelBorder());
-  		scrollPanel.setVerticalScrollBarPolicy(ScrollPaneConstants.VERTICAL_SCROLLBAR_ALWAYS);
+  		scrollPanel.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
   		this.setDimensionComponent(scrollPanel, dimCombScrollPanel);
 
   		loadingC1Panel1a.add(scrollPanel);
@@ -362,7 +360,6 @@ public class ElementLineLoadsDialog extends JDialog implements ActionListener {
     	lineLoadList.addListSelectionListener(
                 new ListSelectionListener() {
              	   public void valueChanged(ListSelectionEvent e) {
-
  						if (lineLoadList.getSelectedValues().length != 0) {
  							elemLoadIndex = lineLoadList.getSelectedIndex();
  							updateTable();
@@ -370,13 +367,12 @@ public class ElementLineLoadsDialog extends JDialog implements ActionListener {
  					}
  				});
 
-  		JScrollPane scrollPanel = new JScrollPane(lineLoadList);
+    	JScrollPane scrollPanelPointLoad = new JScrollPane(lineLoadList);
+  		scrollPanelPointLoad.setBorder(BorderFactory.createLoweredBevelBorder());
+  		scrollPanelPointLoad.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
+  		this.setDimensionComponent(scrollPanelPointLoad, dimScrollPanel);
   		
-  		scrollPanel.setBorder(BorderFactory.createLoweredBevelBorder());
-  		scrollPanel.setVerticalScrollBarPolicy(ScrollPaneConstants.VERTICAL_SCROLLBAR_ALWAYS);
-  		this.setDimensionComponent(scrollPanel, dimScrollPanel);
-  		
-  		column1Panel.add(scrollPanel);
+  		column1Panel.add(scrollPanelPointLoad);
   		
   		
   		//......................................................................
@@ -456,7 +452,7 @@ public class ElementLineLoadsDialog extends JDialog implements ActionListener {
         
   		JScrollPane scrollPanel = new JScrollPane(tablePointLoads);
   		scrollPanel.setBorder(BorderFactory.createLoweredBevelBorder());
-  		scrollPanel.setAutoscrolls(true);
+  		scrollPanel.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
   		this.setDimensionComponent(scrollPanel, dimScrollPanel);
         
   		pointLoadsPanel.add(scrollPanel);
@@ -498,8 +494,8 @@ public class ElementLineLoadsDialog extends JDialog implements ActionListener {
     	btnApply.setEnabled(false);	
         
 		panelButtons.add(btnCalcCoords);
-        panelButtons.add(btnApply);
         panelButtons.add(btnClearLoads);
+        panelButtons.add(btnApply);
         panelButtons.add(this.includeSpace());
         panelButtons.add(btnClose);
         
@@ -598,7 +594,7 @@ public class ElementLineLoadsDialog extends JDialog implements ActionListener {
     	} else if (e.getSource() == btnClearLoads) { 
     		this.clearLoads(); 
     	} else if (e.getSource() == btnAddLineLoad) { 
-    		this.addLineLoad(); 
+    		this.addElemLineLoad(); 
     	} else if (e.getSource() == btnRemoveLineLoad) { 
     		this.removeLineLoad(); 
     	} else if (e.getSource() == btnAddPointLoad) { 
@@ -615,7 +611,7 @@ public class ElementLineLoadsDialog extends JDialog implements ActionListener {
 //  ****************************************************************************
     
     /** Adds a line load to each element for the current loading. */
-    private void addLineLoad() {
+    private void addElemLineLoad() {
     	MeshLoading currentLoading = meshModel.getLoadingList().get(loadingIndex);
     	
     	for (int i = 0; i < this.elementList.size(); i++) {
@@ -644,7 +640,19 @@ public class ElementLineLoadsDialog extends JDialog implements ActionListener {
      * Adds a new line at point load table.
      */
     private void addPointLoad() {
-    	dist = lenght / 2;
+    	MeshLoading currentLoading = meshModel.getLoadingList().get(loadingIndex);
+    	ArrayList<MeshElementLoad> elemLineLoadList = currentLoading.getElmLineLoads().get(firstElem.getId());
+    	MeshElementLoad currentElemLoad = elemLineLoadList.get(elemLoadIndex);
+    	ArrayList<MeshPointLoad> pointLoadList = currentElemLoad.getPointLoadsList();
+    	int npl = pointLoadList.size();
+    	
+    	if (npl == 0) {
+    		dist = 0;
+    	} else if (npl == 1) {
+    		dist = lenght;
+    	} else {
+        	dist = lenght / npl;
+    	}
     	
     	ArrayList<IPoint3d> loadCoords = new ArrayList<IPoint3d>();
         
@@ -684,7 +692,6 @@ public class ElementLineLoadsDialog extends JDialog implements ActionListener {
     	DoublePointValues dpv = new DoublePointValues();
     	for (int j = 0; j < 6; j++) { dpv.addPointValue(0.0); }
     	
-    	MeshLoading currentLoading = meshModel.getLoadingList().get(loadingIndex);
         for (int k = 0; k < this.elementList.size(); k++) {
         	Edge elem = elementList.get(k);
         	MeshPointLoad mpl = new MeshPointLoad();
@@ -692,8 +699,9 @@ public class ElementLineLoadsDialog extends JDialog implements ActionListener {
         	mpl.setRelativeDistance(dist);
         	mpl.setCoord(loadCoords.get(k));
         	
-        	ArrayList<MeshElementLoad> elemLineLoadList = currentLoading.getElmLineLoads().get(elem.getId());
-        	MeshElementLoad elemLoad = elemLineLoadList.get(elemLoadIndex);
+        	// Adding a new MeshPointLoad to the selected MeshElemLoad.
+        	ArrayList<MeshElementLoad> elemLineLoadsList = currentLoading.getElmLineLoads().get(elem.getId());
+        	MeshElementLoad elemLoad = elemLineLoadsList.get(elemLoadIndex);
         	elemLoad.add(mpl);
         }
     	
@@ -705,6 +713,10 @@ public class ElementLineLoadsDialog extends JDialog implements ActionListener {
     	btnCalcCoords.setEnabled(true);
     	btnClearLoads.setEnabled(true);
     	btnApply.setEnabled(true);
+    	
+    	if (npl == 0) {
+    		this.addPointLoad();
+    	}
     }
     
 //  ****************************************************************************
@@ -804,7 +816,6 @@ public class ElementLineLoadsDialog extends JDialog implements ActionListener {
     	        		dpv.addPointValue(value);
     	        	}
     	        	mpl.setLoad(dpv);
-    	        	mpl.setCoord(this.updatesLoadCoordsByElement(edge, mpl.getRelativeDistance()));
     	        }
     		} catch (Exception ex) {
     			Toolkit.getDefaultToolkit().beep();
@@ -888,6 +899,7 @@ public class ElementLineLoadsDialog extends JDialog implements ActionListener {
 		        	tableModel = new DTableModel(nPointLoads, 10);
 		        	tableModel.setDataVector(cells, columnName);
 		        	tablePointLoads.setModel(tableModel);
+		        	this.setDimensionComponent(tablePointLoads, new Dimension(w - 55, nPointLoads * 25));
 
 		        	TableColumnModel columnModel = tablePointLoads.getColumnModel();
 		        	for (int i = 1; i <= 9; i++) { 
@@ -895,7 +907,6 @@ public class ElementLineLoadsDialog extends JDialog implements ActionListener {
 		        		txtf.setBackground(new Color(255, 255, 204));
 		        		columnModel.getColumn(i).setCellEditor(new DefaultCellEditor(txtf)); 
 		        	}
-		        	tablePointLoads.repaint();
 
 		        	if (this.nPointLoads > 0) {
 		        		btnRemovePointLoad.setEnabled(true);
@@ -911,7 +922,6 @@ public class ElementLineLoadsDialog extends JDialog implements ActionListener {
 			  		tableModel = new DTableModel(0, 10);
 			  		tableModel.setDataVector(cells, columnName);
 			  		tablePointLoads.setModel(tableModel);
-			  		tablePointLoads.repaint();
 		        }
 			} else {
 		    	btnCalcCoords.setEnabled(false);
@@ -922,7 +932,6 @@ public class ElementLineLoadsDialog extends JDialog implements ActionListener {
 		  		tableModel = new DTableModel(0, 10);
 		  		tableModel.setDataVector(cells, columnName);
 		  		tablePointLoads.setModel(tableModel);
-		  		tablePointLoads.repaint();
 			}
     	}
     }
@@ -1014,6 +1023,8 @@ public class ElementLineLoadsDialog extends JDialog implements ActionListener {
 			    	ArrayList<MeshPointLoad> ptLoadlist = elemLoad.getPointLoadsList();
 			        MeshPointLoad mpl = ptLoadlist.get(currentPtLoad);
 			        mpl.setRelativeDistance(dist);
+			        IPoint3d p3d = updatesLoadCoordsByElement(elem, dist);
+			        mpl.setCoord(p3d);
 		        }
 				
 		        IPoint3d p3d = updatesLoadCoordsByElement(firstElem, dist);

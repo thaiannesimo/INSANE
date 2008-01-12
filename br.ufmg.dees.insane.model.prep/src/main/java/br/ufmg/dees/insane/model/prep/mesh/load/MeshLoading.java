@@ -25,6 +25,7 @@
  */
 package br.ufmg.dees.insane.model.prep.mesh.load;
 
+import java.awt.Color;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -35,14 +36,17 @@ import br.ufmg.dees.insane.util.pointValues.PointValues;
 
 /**
  * A class representing a set of loadings.
- * @author Flavio Fonseca, Roque Pitangueira
- * @since 2006, last modified October 2007
+ * @author Ferreira, Reginaldo & Pitangueira, Roque
+ * @since october/2007
+ * @version 11/01/2008
  */
 public class MeshLoading implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
 	private String label;
+	private Color color = Color.GREEN;
+	private Boolean isVisible = true;
 	private HashMap<Vertex, PointValues> nodalLoads;
 	private ArrayList<MeshInitialEquivalentNodalLoad> iniEqNodalLoads;
 	private HashMap<String, ArrayList<MeshPointLoad>> elmPointLoads;
@@ -420,4 +424,32 @@ public class MeshLoading implements Serializable {
 	public void setElmThermalLoad(String key, DoublePointValues obj) {
 		this.elmThermalLoad.put(key, obj);
 	}
+
+	/**
+	 * @return the color
+	 */
+	public Color getColor() {
+		return color;
+	}
+
+	/**
+	 * @param color the color to set
+	 */
+	public void setColor(Color color) {
+		this.color = color;
+	}
+
+	/**
+	 * @return the isVisible
+	 */
+	public Boolean getIsVisible() {
+		return isVisible;
+	}
+
+	/**
+	 * @param isVisible the isVisible to set
+	 */
+	public void setIsVisible(Boolean isVisible) {
+		this.isVisible = isVisible;
+	}	
 }

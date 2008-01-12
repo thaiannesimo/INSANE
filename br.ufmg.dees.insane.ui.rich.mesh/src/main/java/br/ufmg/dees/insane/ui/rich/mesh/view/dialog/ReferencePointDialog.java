@@ -23,6 +23,11 @@ import javax.swing.SwingConstants;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 
+/** This class represents a dialog to set the coordinates to the point load.
+ * @author Ferreira, Reginaldo & Pitangueira, Roque
+ * @since 27/10/2007
+ * @version 08/01/2008
+ */
 public class ReferencePointDialog extends JDialog implements ActionListener {
 
 	private static final long serialVersionUID = 1L;
@@ -42,7 +47,7 @@ public class ReferencePointDialog extends JDialog implements ActionListener {
 	private JButton btnOk = null;
 	private JButton btnCancel = null;
 	
-	private int option_Button = CANCEL_OPTION;
+	private int optionButton = CANCEL_OPTION;
 
 	private JLabel lblLenght = null;
 	private JLabel lblStart = null;
@@ -134,8 +139,9 @@ public class ReferencePointDialog extends JDialog implements ActionListener {
 			panelFeatures.setLayout(new BoxLayout(getPanelFeatures(), BoxLayout.Y_AXIS));
 			panelFeatures.setPreferredSize(new Dimension(300, 60));			
 			panelFeatures.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgRefPoint_msg3")));
-			panelFeatures.add(getPanelDistance(), null);
 			panelFeatures.add(getPanelRelative(), null);
+			panelFeatures.add(getPanelDistance(), null);
+
 		}
 		return panelFeatures;
 	}
@@ -432,7 +438,7 @@ public class ReferencePointDialog extends JDialog implements ActionListener {
     			}
     			else
     			{
-					this.option_Button = OK_OPTION;
+					this.optionButton = OK_OPTION;
     				this.setVisible(false);
     			}
     			
@@ -467,7 +473,7 @@ public class ReferencePointDialog extends JDialog implements ActionListener {
         }
         else
         {
-        	this.option_Button = CANCEL_OPTION;
+        	this.optionButton = CANCEL_OPTION;
         	this.setVisible(false);
         }
     }	
@@ -493,7 +499,7 @@ public class ReferencePointDialog extends JDialog implements ActionListener {
 	/** Return the button (Ok or Cancel) that was pressed. */
     public int getOptionButton()
     {
-    	return this.option_Button;
+    	return this.optionButton;
     }
     
 //	****************************************************************************

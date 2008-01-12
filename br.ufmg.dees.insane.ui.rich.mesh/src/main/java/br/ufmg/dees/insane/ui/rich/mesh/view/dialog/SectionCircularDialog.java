@@ -434,6 +434,9 @@ public class SectionCircularDialog extends JDialog implements ActionListener {
     	}
     	else
     	{ 
+			if (this.currentSection == null) {
+				meshModel.getSectionsList().remove(newSection);
+			}
     		this.setVisible(false); 
         	this.option_Button = CANCEL_OPTION;
     	}  

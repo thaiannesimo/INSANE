@@ -91,6 +91,7 @@ public class MakeBoundaryCommand implements Command, Cloneable {
     	this.dataStructure = meshModel.getDataStructure();
     	this.selected  = new ArrayList<Object>();
     	this.vertexSelected = new ArrayList<Vertex>();
+    	this.region = null;
     	
     	int nBondary = meshModel.getBoundaryList().size();
     	
@@ -157,15 +158,13 @@ public class MakeBoundaryCommand implements Command, Cloneable {
     			frame.addToUndo((Command) this.clone());
     		} else {
     			String msg = bundle.getString("cmdSelect_msg28");
-    			JOptionPane.showMessageDialog(null, msg,
-    					bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
+    			JOptionPane.showMessageDialog(frame, msg, bundle.getString("dlgInfoMsg"), JOptionPane.INFORMATION_MESSAGE);
     			controller.unSelectAll();
     			da.repaint();
     		}
     	} else {
 			String msg = bundle.getString("cmdMakeBoundary_msg3");
-			JOptionPane.showMessageDialog(null, msg,
-					bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
+			JOptionPane.showMessageDialog(frame, msg, bundle.getString("dlgInfoMsg"), JOptionPane.INFORMATION_MESSAGE);
 		
 			SelectClearCommand cmd = new SelectClearCommand(intFrame);
 			cmd.execute();
@@ -264,39 +263,39 @@ public class MakeBoundaryCommand implements Command, Cloneable {
 			bEnd   = vertexRegion.indexOf(vS);
 		}
 		if ((bStart != bEnd) && (bEnd == 0)) {
-			System.out.println("bEnd= " + bEnd + "  mudar para o final = " + (vertexRegion.size() - 1));
+			//System.out.println("bEnd= " + bEnd + "  mudar para o final = " + (vertexRegion.size() - 1));
 			bEnd = vertexRegion.size() - 1;
 			
 		}
 		
 		// Adding vertices to the boundary.
-		System.out.println("deter " + deter + "  bStart= " + bStart + "  bEnd= " + bEnd);
+		//System.out.println("deter " + deter + "  bStart= " + bStart + "  bEnd= " + bEnd);
 		
 		if (bStart < bEnd) {
-			System.out.println("Caso 1: bStart < bEnd");
+			//System.out.println("Caso 1: bStart < bEnd");
 			for (int i = bStart; i <= bEnd; i++) {
 				Vertex v = vertexRegion.get(i);
 				newBoundary.addVertex(v);
 				message += v.getId() + " | ";
 			}
-			System.out.println("");
+			//System.out.println("");
 		} else {
-			System.out.println("Caso 2: bStart > bEnd");
+			//System.out.println("Caso 2: bStart > bEnd");
 			Vertex v = vertexRegion.get(bStart);
 			message += v.getId() + " | ";
 			newBoundary.addVertex(v);
 			int cont = bStart;
-			System.out.println("Adicionei [index " + cont + "]= " + v.getId());
+			//System.out.println("Adicionei [index " + cont + "]= " + v.getId());
 
 			while (cont != bEnd) {
 				cont++;
 				v = vertexRegion.get(cont);
-				System.out.println("Adicionei [index " + cont + "]= " + v.getId());
+				//System.out.println("Adicionei [index " + cont + "]= " + v.getId());
 				newBoundary.addVertex(v);
 				message += v.getId() + " | ";
 				if (cont == vertexRegion.size() - 1) {
 					cont = 0;
-					System.out.println("Final. Re-iniciando [index " + cont + "].");
+					//System.out.println("Final. Re-iniciando [index " + cont + "].");
 				}	
 			}
 		}

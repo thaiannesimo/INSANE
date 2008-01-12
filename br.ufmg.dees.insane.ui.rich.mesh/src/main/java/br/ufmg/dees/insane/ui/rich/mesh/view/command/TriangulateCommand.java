@@ -29,6 +29,8 @@ import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.ResourceBundle;
 
+import javax.swing.JOptionPane;
+
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.geo.computationalGeometry.ComputationalGeometry;
@@ -173,6 +175,12 @@ public class TriangulateCommand implements Command, Cloneable {
 			
     		SelectClearCommand cmd = new SelectClearCommand(intFrame);
     		cmd.execute();
+		} else {
+			String msg = bundle.getString("cmdSelect_msg33");
+			JOptionPane.showMessageDialog(frame, msg, bundle.getString("dlgInfoMsg"), JOptionPane.INFORMATION_MESSAGE);
+
+			SelectClearCommand cmd = new SelectClearCommand(intFrame);
+			cmd.execute();
 		}
 	}
 	
@@ -207,6 +215,7 @@ public class TriangulateCommand implements Command, Cloneable {
 
 	/** {@inheritDoc} */
 	public void redo() {
+		this.execute();
 	}
 
 // ****************************************************************************

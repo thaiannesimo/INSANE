@@ -132,20 +132,21 @@ public class NodeAttributesCommand implements Command, Cloneable {
 					dpv.addPointValue(dlg.AngZ);
 					vertex.setValue("ANGLE", dpv);
 
-				}// for
+				} // for
 				controller.getMeshModel().update();
-				selected.clear();
 				frame.getStatusBar().addText(bundle.getString("cmdNodalAttributes_msg2"));
-			}// if OK
+	        	SelectClearCommand cmd = new SelectClearCommand(intFrame);
+				cmd.execute();
+			} // if OK
 			else {
-				controller.unSelectAll();
-				da.repaint();
+	        	SelectClearCommand cmd = new SelectClearCommand(intFrame);
+				cmd.execute();
 			}
 		} else {
 			String msg = bundle.getString("dlgSelectNode");
 			JOptionPane.showMessageDialog(null, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
-			controller.unSelectAll();
-			da.repaint();
+        	SelectClearCommand cmd = new SelectClearCommand(intFrame);
+			cmd.execute();
 		}
 	}
 

@@ -27,6 +27,8 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTabbedPane;
 import javax.swing.JTextField;
+import javax.swing.event.ListSelectionEvent;
+import javax.swing.event.ListSelectionListener;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
@@ -36,19 +38,19 @@ import br.ufmg.dees.insane.util.pointValues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 
 /**
- * This class represents a dialog to set nodal attributes.
+ * This class represents a dialog to set node attributes.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 24/09/2007
- * @version 27/09/2007
+ * @version 06/01/2008
  */
 public class NodeAttributesDialog extends JDialog implements ActionListener {
 
 	private static final long		serialVersionUID	= 1L;
 	public static final int			OK_OPTION			= 0;
 	public static final int			CANCEL_OPTION		= 1;
-	private int						option_Button		= CANCEL_OPTION;
-	private JButton					btn_Cancel;
-	private JButton					btn_Ok;
+	private int						optionButton		= CANCEL_OPTION;
+	private JButton					btnCancel;
+	private JButton					btnOk;
 
 	private JLabel					lbl_Dx;
 	private JLabel					lbl_Dy;
@@ -197,44 +199,44 @@ public class NodeAttributesDialog extends JDialog implements ActionListener {
 
 	/** Initializes all fields. */
 	private void initFields() {
-		boolean [] enableKey = new boolean[6];
+		boolean[] enableKey = new boolean[6];
 
-		if (AnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg1"))) {
+		if (AnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg1"))) { // Beam
 			enableKey[0] = false;
 			enableKey[1] = true;
 			enableKey[2] = false;
 			enableKey[3] = false;
 			enableKey[4] = false;
 			enableKey[5] = true;
-		} else if (AnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg2"))) {
+		} else if (AnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg2"))) { // Plane Frame
 			enableKey[0] = true;
 			enableKey[1] = true;
 			enableKey[2] = false;
 			enableKey[3] = false;
 			enableKey[4] = false;
 			enableKey[5] = true;
-		} else if (AnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg3"))) {
+		} else if (AnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg3"))) { // Plane Truss
 			enableKey[0] = true;
 			enableKey[1] = true;
 			enableKey[2] = false;
 			enableKey[3] = false;
 			enableKey[4] = false;
 			enableKey[5] = false;
-		} else if (AnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg4"))) {
+		} else if (AnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg4"))) { // Grid
 			enableKey[0] = false;
 			enableKey[1] = true;
 			enableKey[2] = false;
 			enableKey[3] = true;
 			enableKey[4] = false;
 			enableKey[5] = true;
-		} else if (AnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg5"))) {
+		} else if (AnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg5"))) { // Space Frame
 			enableKey[0] = true;
 			enableKey[1] = true;
 			enableKey[2] = true;
 			enableKey[3] = true;
 			enableKey[4] = true;
 			enableKey[5] = true;
-		} else if (AnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg6"))) {
+		} else if (AnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg6"))) { // Space Truss
 			enableKey[0] = true;
 			enableKey[1] = true;
 			enableKey[2] = true;
@@ -243,8 +245,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener {
 			enableKey[5] = false;
 		}
 
-		this.setTitle(bundle.getString("dlgNodeAttr_msg0") + "  /  " 
-				+ bundle.getString("dlgAnalysis_msg0") + ":  " + AnalysisType);
+		this.setTitle(bundle.getString("dlgNodeAttr_msg0") + "  /  " + bundle.getString("dlgAnalysis_msg0") + ":  " + AnalysisType);
 
 		// ----------------------------------------------------------------------
 		// Filling the restraints fields
@@ -412,18 +413,24 @@ public class NodeAttributesDialog extends JDialog implements ActionListener {
 			txtf_Kry.setText(nf.format(dpv.getDoublePointValue(4)));
 			txtf_Krz.setText(nf.format(dpv.getDoublePointValue(5)));
 
-			if (bpv.getBooleanPointValue(0) || ang.getDoublePointValue(0) == 0.0)
+			if (bpv.getBooleanPointValue(0)) { //&& ang.getDoublePointValue(0) != 0.0) {
 				txtf_Kx.setEnabled(false);
-			if (bpv.getBooleanPointValue(1) || ang.getDoublePointValue(1) == 0.0)
+			}
+			if (bpv.getBooleanPointValue(1)) { // && ang.getDoublePointValue(1) != 0.0) {
 				txtf_Ky.setEnabled(false);
-			if (bpv.getBooleanPointValue(2) || ang.getDoublePointValue(2) == 0.0)
+			}
+			if (bpv.getBooleanPointValue(2)) { // && ang.getDoublePointValue(2) != 0.0) {
 				txtf_Kz.setEnabled(false);
-			if (bpv.getBooleanPointValue(3) || ang.getDoublePointValue(1) == 0.0)
+			}	
+			if (bpv.getBooleanPointValue(3)) { // && ang.getDoublePointValue(0) != 0.0) {
 				txtf_Krx.setEnabled(false);
-			if (bpv.getBooleanPointValue(4) || ang.getDoublePointValue(2) == 0.0)
+			}
+			if (bpv.getBooleanPointValue(4)) { // && ang.getDoublePointValue(1) != 0.0) {
 				txtf_Kry.setEnabled(false);
-			if (bpv.getBooleanPointValue(5) || ang.getDoublePointValue(3) == 0.0)
+			}
+			if (bpv.getBooleanPointValue(5)) { // && ang.getDoublePointValue(2) != 0.0) {
 				txtf_Krz.setEnabled(false);
+			}
 		} else {
 			Iterator<Vertex> itr = vertexList.iterator();
 			while (itr.hasNext()) {
@@ -446,24 +453,24 @@ public class NodeAttributesDialog extends JDialog implements ActionListener {
 		panelRestraints.setLayout(new BoxLayout(panelRestraints, BoxLayout.X_AXIS));
 		this.setDimensionComponent(panelRestraints, new Dimension(w, 190));
 
-		Dimension dimCheckBox = new Dimension(210, 20);
+		Dimension dimCheckBox = new Dimension(270, 20);
 
-		restraintRdx = new JCheckBox("Impedir deslocamento X");
+		restraintRdx = new JCheckBox(bundle.getString("dlgNodeAttr_msg7"));
 		this.setDimensionComponent(restraintRdx, dimCheckBox);
 
-		restraintRdy = new JCheckBox("Impedir deslocamento Y");
+		restraintRdy = new JCheckBox(bundle.getString("dlgNodeAttr_msg8"));
 		this.setDimensionComponent(restraintRdy, dimCheckBox);
 
-		restraintRdz = new JCheckBox("Impedir deslocamento Z");
+		restraintRdz = new JCheckBox(bundle.getString("dlgNodeAttr_msg9"));
 		this.setDimensionComponent(restraintRdz, dimCheckBox);
 
-		restraintRrx = new JCheckBox("Impedir rota\u00e7\u00e3o em X");
+		restraintRrx = new JCheckBox(bundle.getString("dlgNodeAttr_msg10"));
 		this.setDimensionComponent(restraintRrx, dimCheckBox);
 
-		restraintRry = new JCheckBox("Impedir rota\u00e7\u00e3o em Y");
+		restraintRry = new JCheckBox(bundle.getString("dlgNodeAttr_msg11"));
 		this.setDimensionComponent(restraintRry, dimCheckBox);
 
-		restraintRrz = new JCheckBox("Impedir rota\u00e7\u00e3o em Z");
+		restraintRrz = new JCheckBox(bundle.getString("dlgNodeAttr_msg12"));
 		this.setDimensionComponent(restraintRrz, dimCheckBox);
 
 		FlowLayout flow1;
@@ -502,37 +509,37 @@ public class NodeAttributesDialog extends JDialog implements ActionListener {
 		panelSprings.setLayout(new BoxLayout(panelSprings, BoxLayout.X_AXIS));
 		this.setDimensionComponent(panelSprings, new Dimension(w, 190));
 
-		lbl_Kx = new JLabel("Kx:  coef. de mola \u00e0 transla\u00e7\u00e3o X");
+		lbl_Kx = new JLabel(bundle.getString("dlgNodeAttr_msg13"));
 		this.setDimensionComponent(lbl_Kx, dim_lbl);
 
 		txtf_Kx = new JTextField("0.000");
 		this.setDimensionComponent(txtf_Kx, dim_txtf);
 
-		lbl_Ky = new JLabel("Ky:  coef. de mola \u00e0 transla\u00e7\u00e3o Y");
+		lbl_Ky = new JLabel(bundle.getString("dlgNodeAttr_msg14"));
 		this.setDimensionComponent(lbl_Ky, dim_lbl);
 
 		txtf_Ky = new JTextField("0.000");
 		this.setDimensionComponent(txtf_Ky, dim_txtf);
 
-		lbl_Kz = new JLabel("Kz:  coef. de mola \u00e0 transla\u00e7\u00e3o Z");
+		lbl_Kz = new JLabel(bundle.getString("dlgNodeAttr_msg15"));
 		this.setDimensionComponent(lbl_Kz, dim_lbl);
 
 		txtf_Kz = new JTextField("0.000");
 		this.setDimensionComponent(txtf_Kz, dim_txtf);
 
-		lbl_Krx = new JLabel("Krx: coef. de mola \u00e0 rota\u00e7\u00e3o em X");
+		lbl_Krx = new JLabel(bundle.getString("dlgNodeAttr_msg16"));
 		this.setDimensionComponent(lbl_Krx, dim_lbl);
 
 		txtf_Krx = new JTextField("0.000");
 		this.setDimensionComponent(txtf_Krx, dim_txtf);
 
-		lbl_Kry = new JLabel("Kry: coef. de mola \u00e0 rota\u00e7\u00e3o em Y");
+		lbl_Kry = new JLabel(bundle.getString("dlgNodeAttr_msg17"));
 		this.setDimensionComponent(lbl_Kry, dim_lbl);
 
 		txtf_Kry = new JTextField("0.000");
 		this.setDimensionComponent(txtf_Kry, dim_txtf);
 
-		lbl_Krz = new JLabel("Krz: coef. de mola \u00e0 rota\u00e7\u00e3o em Z");
+		lbl_Krz = new JLabel(bundle.getString("dlgNodeAttr_msg18"));
 		this.setDimensionComponent(lbl_Krz, dim_lbl);
 
 		txtf_Krz = new JTextField("0.000");
@@ -581,37 +588,37 @@ public class NodeAttributesDialog extends JDialog implements ActionListener {
 		panelPreDesloc.setLayout(new BoxLayout(panelPreDesloc, BoxLayout.X_AXIS));
 		this.setDimensionComponent(panelPreDesloc, new Dimension(w, 195));
 
-		lbl_Dx = new JLabel("Dx:  deslocamento X");
+		lbl_Dx = new JLabel(bundle.getString("dlgNodeAttr_msg19"));
 		this.setDimensionComponent(lbl_Dx, dim_lbl);
 
 		txtf_Dx = new JTextField("0.000");
 		this.setDimensionComponent(txtf_Dx, dim_txtf);
 
-		lbl_Dy = new JLabel("Dy:  deslocamento Y");
+		lbl_Dy = new JLabel(bundle.getString("dlgNodeAttr_msg20"));
 		this.setDimensionComponent(lbl_Dy, dim_lbl);
 
 		txtf_Dy = new JTextField("0.000");
 		this.setDimensionComponent(txtf_Dy, dim_txtf);
 
-		lbl_Dz = new JLabel("Dz:  deslocamento Z");
+		lbl_Dz = new JLabel(bundle.getString("dlgNodeAttr_msg21"));
 		this.setDimensionComponent(lbl_Dz, dim_lbl);
 
 		txtf_Dz = new JTextField("0.000");
 		this.setDimensionComponent(txtf_Dz, dim_txtf);
 
-		lbl_Rx = new JLabel("Rx: rotação em X");
+		lbl_Rx = new JLabel(bundle.getString("dlgNodeAttr_msg22"));
 		this.setDimensionComponent(lbl_Rx, dim_lbl);
 
 		txtf_Rx = new JTextField("0.000");
 		this.setDimensionComponent(txtf_Rx, dim_txtf);
 
-		lbl_Ry = new JLabel("Ry: rotação em Y");
+		lbl_Ry = new JLabel(bundle.getString("dlgNodeAttr_msg23"));
 		this.setDimensionComponent(lbl_Ry, dim_lbl);
 
 		txtf_Ry = new JTextField("0.000");
 		this.setDimensionComponent(txtf_Ry, dim_txtf);
 
-		lbl_Rz = new JLabel("Rz: rotação em Z");
+		lbl_Rz = new JLabel(bundle.getString("dlgNodeAttr_msg24"));
 		this.setDimensionComponent(lbl_Rz, dim_lbl);
 
 		txtf_Rz = new JTextField("0.000");
@@ -659,37 +666,37 @@ public class NodeAttributesDialog extends JDialog implements ActionListener {
 		panelMass.setLayout(new BoxLayout(panelMass, BoxLayout.X_AXIS));
 		this.setDimensionComponent(panelMass, new Dimension(w, 195));
 
-		lbl_Msx = new JLabel("Msx:  direção X");
+		lbl_Msx = new JLabel(bundle.getString("dlgNodeAttr_msg25"));
 		this.setDimensionComponent(lbl_Msx, dim_lbl);
 
 		txtf_Msx = new JTextField("0.000");
 		this.setDimensionComponent(txtf_Msx, dim_txtf);
 
-		lbl_Msy = new JLabel("Msy:  direção Y");
+		lbl_Msy = new JLabel(bundle.getString("dlgNodeAttr_msg26"));
 		this.setDimensionComponent(lbl_Msy, dim_lbl);
 
 		txtf_Msy = new JTextField("0.000");
 		this.setDimensionComponent(txtf_Msy, dim_txtf);
 
-		lbl_Msz = new JLabel("Msz:  direção Z");
+		lbl_Msz = new JLabel(bundle.getString("dlgNodeAttr_msg27"));
 		this.setDimensionComponent(lbl_Msz, dim_lbl);
 
 		txtf_Msz = new JTextField("0.000");
 		this.setDimensionComponent(txtf_Msz, dim_txtf);
 
-		lbl_Msrx = new JLabel("Msrx: rotação em X");
+		lbl_Msrx = new JLabel(bundle.getString("dlgNodeAttr_msg28"));
 		this.setDimensionComponent(lbl_Msrx, dim_lbl);
 
 		txtf_Msrx = new JTextField("0.000");
 		this.setDimensionComponent(txtf_Msrx, dim_txtf);
 
-		lbl_Msry = new JLabel("Msry: rotação em Y");
+		lbl_Msry = new JLabel(bundle.getString("dlgNodeAttr_msg29"));
 		this.setDimensionComponent(lbl_Msry, dim_lbl);
 
 		txtf_Msry = new JTextField("0.000");
 		this.setDimensionComponent(txtf_Msry, dim_txtf);
 
-		lbl_Msrz = new JLabel("Msrz: rotação em Z");
+		lbl_Msrz = new JLabel(bundle.getString("dlgNodeAttr_msg30"));
 		this.setDimensionComponent(lbl_Msrz, dim_lbl);
 
 		txtf_Msrz = new JTextField("0.000");
@@ -737,37 +744,37 @@ public class NodeAttributesDialog extends JDialog implements ActionListener {
 		panelConstraints.setLayout(new BoxLayout(panelConstraints, BoxLayout.X_AXIS));
 		this.setDimensionComponent(panelConstraints, new Dimension(w, 195));
 
-		lbl_Cx = new JLabel("Cx:  direção X");
+		lbl_Cx = new JLabel(bundle.getString("dlgNodeAttr_msg31"));
 		this.setDimensionComponent(lbl_Cx, dim_lbl);
 
 		txtf_Cx = new JTextField("0.000");
 		this.setDimensionComponent(txtf_Cx, dim_txtf);
 
-		lbl_Cy = new JLabel("Cy:  direção Y");
+		lbl_Cy = new JLabel(bundle.getString("dlgNodeAttr_msg32"));
 		this.setDimensionComponent(lbl_Cy, dim_lbl);
 
 		txtf_Cy = new JTextField("0.000");
 		this.setDimensionComponent(txtf_Cy, dim_txtf);
 
-		lbl_Cz = new JLabel("Cz:  direção Z");
+		lbl_Cz = new JLabel(bundle.getString("dlgNodeAttr_msg33"));
 		this.setDimensionComponent(lbl_Cz, dim_lbl);
 
 		txtf_Cz = new JTextField("0.000");
 		this.setDimensionComponent(txtf_Cz, dim_txtf);
 
-		lbl_Crx = new JLabel("Crx: rotação em X");
+		lbl_Crx = new JLabel(bundle.getString("dlgNodeAttr_msg34"));
 		this.setDimensionComponent(lbl_Crx, dim_lbl);
 
 		txtf_Crx = new JTextField("0.000");
 		this.setDimensionComponent(txtf_Crx, dim_txtf);
 
-		lbl_Cry = new JLabel("Cry: rotação em Y");
+		lbl_Cry = new JLabel(bundle.getString("dlgNodeAttr_msg35"));
 		this.setDimensionComponent(lbl_Cry, dim_lbl);
 
 		txtf_Cry = new JTextField("0.000");
 		this.setDimensionComponent(txtf_Cry, dim_txtf);
 
-		lbl_Crz = new JLabel("Crz: rotação em Z");
+		lbl_Crz = new JLabel(bundle.getString("dlgNodeAttr_msg36"));
 		this.setDimensionComponent(lbl_Crz, dim_lbl);
 
 		txtf_Crz = new JTextField("0.000");
@@ -815,19 +822,19 @@ public class NodeAttributesDialog extends JDialog implements ActionListener {
 		panelAngle.setLayout(new BoxLayout(panelAngle, BoxLayout.X_AXIS));
 		this.setDimensionComponent(panelAngle, new Dimension(w, 195));
 
-		lbl_AngleX = new JLabel("x / X: ângulo entre eixo x local e X Global");
+		lbl_AngleX = new JLabel(bundle.getString("dlgNodeAttr_msg37"));
 		this.setDimensionComponent(lbl_AngleX, dim_lbl);
 
 		txtf_AngleX = new JTextField("0.000");
 		this.setDimensionComponent(txtf_AngleX, dim_txtf);
 
-		lbl_AngleY = new JLabel("y / Y: ângulo entre eixo y local e Y Global");
+		lbl_AngleY = new JLabel(bundle.getString("dlgNodeAttr_msg38"));
 		this.setDimensionComponent(lbl_AngleY, dim_lbl);
 
 		txtf_AngleY = new JTextField("0.000");
 		this.setDimensionComponent(txtf_AngleY, dim_txtf);
 
-		lbl_AngleZ = new JLabel("z / Z: ângulo entre eixo z local e Z Global");
+		lbl_AngleZ = new JLabel(bundle.getString("dlgNodeAttr_msg39"));
 		this.setDimensionComponent(lbl_AngleZ, dim_lbl);
 
 		txtf_AngleZ = new JTextField("0.000");
@@ -868,7 +875,6 @@ public class NodeAttributesDialog extends JDialog implements ActionListener {
 		JPanel panelImage = new JPanel();
 		this.setDimensionComponent(panelImage, dimPanelImg);
 		panelImage.setBorder(BorderFactory.createLoweredBevelBorder());
-		// panelImage.setBackground(Color.BLACK);
 		panelImage.setLayout(new GridLayout(1, 1, 2, 2));
 		panelImage.add(new JLabel(img));
 
@@ -878,14 +884,14 @@ public class NodeAttributesDialog extends JDialog implements ActionListener {
 // ****************************************************************************
 
 	private JPanel getPanelButtons() {
-		btn_Ok = new JButton(bundle.getString("btnOk"));
-		this.setDimensionComponent(btn_Ok, dimButtons);
-		btn_Ok.addActionListener(this);
-		getRootPane().setDefaultButton(btn_Ok);
+		btnOk = new JButton(bundle.getString("btnOk"));
+		this.setDimensionComponent(btnOk, dimButtons);
+		btnOk.addActionListener(this);
+		getRootPane().setDefaultButton(btnOk);
 
-		btn_Cancel = new JButton(bundle.getString("btnCancel"));
-		this.setDimensionComponent(btn_Cancel, dimButtons);
-		btn_Cancel.addActionListener(this);
+		btnCancel = new JButton(bundle.getString("btnCancel"));
+		this.setDimensionComponent(btnCancel, dimButtons);
+		btnCancel.addActionListener(this);
 
 		FlowLayout flow = new FlowLayout();
 		flow.setAlignment(FlowLayout.CENTER);
@@ -895,8 +901,8 @@ public class NodeAttributesDialog extends JDialog implements ActionListener {
 		this.setDimensionComponent(panelButtons, new Dimension(w, 35));
 		panelButtons.setLayout(flow);
 
-		panelButtons.add(btn_Ok);
-		panelButtons.add(btn_Cancel);
+		panelButtons.add(btnOk);
+		panelButtons.add(btnCancel);
 
 		return panelButtons;
 	}
@@ -915,7 +921,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener {
 
 	/** Returns the option_button. */
 	public int getOptionButton() {
-		return this.option_Button;
+		return this.optionButton;
 	}
 
 // ****************************************************************************
@@ -923,7 +929,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener {
 	/** The actionPerformed method. */
 	public void actionPerformed(ActionEvent e) {
 
-		if (e.getSource() == btn_Ok) {
+		if (e.getSource() == btnOk) {
 			try {
 				Rdx = restraintRdx.isSelected();
 				Rdy = restraintRdy.isSelected();
@@ -964,7 +970,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener {
 				Cry = Double.valueOf(this.txtf_Cry.getText());
 				Crz = Double.valueOf(this.txtf_Crz.getText());
 
-				this.option_Button = OK_OPTION;
+				this.optionButton = OK_OPTION;
 				this.setVisible(false);
 			} catch (Exception ex) {
 				Toolkit.getDefaultToolkit().beep();
@@ -973,16 +979,9 @@ public class NodeAttributesDialog extends JDialog implements ActionListener {
 				this.setVisible(true);
 			}
 		} else {
-			this.option_Button = CANCEL_OPTION;
+			this.optionButton = CANCEL_OPTION;
 			this.setVisible(false);
 		}
-	}
-
-// ****************************************************************************
-
-	/** The main method to test this dialog. */
-	public static void main(String[] args) {
-		new NodeAttributesDialog(null, null);
 	}
 
 // ****************************************************************************

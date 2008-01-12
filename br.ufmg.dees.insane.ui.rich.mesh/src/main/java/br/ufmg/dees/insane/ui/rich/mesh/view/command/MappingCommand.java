@@ -226,10 +226,9 @@ public class MappingCommand implements Command, Cloneable {
     	        }
     		}
     	} else {
-    		// {"cmdMakeHole_msg6", "The selected object is not a face."},
-    		String msg = bundle.getString("cmdMakeHole_msg6");
+    		String msg = bundle.getString("cmdSelect_msg32");
     		frame.getStatusBar().addText(msg);
-        	JOptionPane.showMessageDialog(frame, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
+        	JOptionPane.showMessageDialog(frame, msg, bundle.getString("dlgInfoMsg"), JOptionPane.INFORMATION_MESSAGE);
 
 			SelectClearCommand cmd = new SelectClearCommand(intFrame);
 			cmd.execute();

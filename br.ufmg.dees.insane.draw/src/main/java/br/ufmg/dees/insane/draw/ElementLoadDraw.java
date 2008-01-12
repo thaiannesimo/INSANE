@@ -38,6 +38,8 @@ import br.ufmg.dees.insane.util.IValue;
 /**
  * @author Samuel Penna
  * @since October 2007
+ * 
+ * Changed at 11/01/2008 by Reginaldo (see draw.setLoadColor() )
  */
 public class ElementLoadDraw extends Draw {
 
@@ -68,6 +70,7 @@ public class ElementLoadDraw extends Draw {
 			for (int i = 0; i < value.getPoints().size(); i++) {
 				IPoint3d pnt = value.getPoints().get(i);
 				NodalLoadDraw draw = new NodalLoadDraw.FX(pnt, this.getView(), pnt);
+				draw.setLoadColor(this.getLoadColor());
 				draw.setAngles(this.angles);
 				if (Math.abs(value.getValues().get(i)) > 0.0000000001) {
 					draw.setScale(Math.abs(value.getValues().get(i)) / minMax[1]);
@@ -91,6 +94,7 @@ public class ElementLoadDraw extends Draw {
 			for (int i = 0; i < value.getPoints().size(); i++) {
 				IPoint3d pnt = value.getPoints().get(i);
 				NodalLoadDraw draw = new NodalLoadDraw.FY(pnt, this.getView(), pnt);
+				draw.setLoadColor(this.getLoadColor());
 				draw.setAngles(this.angles);
 				if (Math.abs(value.getValues().get(i)) > 0.0000000001) {
 					draw.setScale(Math.abs(value.getValues().get(i)) / minMax[1]);
@@ -114,6 +118,7 @@ public class ElementLoadDraw extends Draw {
 			for (int i = 0; i < value.getPoints().size(); i++) {
 				IPoint3d pnt = value.getPoints().get(i);
 				NodalLoadDraw draw = new NodalLoadDraw.FZ(pnt, this.getView(), pnt);
+				draw.setLoadColor(this.getLoadColor());
 				draw.setAngles(this.angles);
 				if (Math.abs(value.getValues().get(i)) > 0.0000000001) {
 					draw.setH(10);
@@ -137,6 +142,7 @@ public class ElementLoadDraw extends Draw {
 			for (int i = 0; i < value.getPoints().size(); i++) {
 				IPoint3d pnt = value.getPoints().get(i);
 				NodalLoadDraw draw = new NodalLoadDraw.MX(pnt, this.getView(), pnt);
+				draw.setLoadColor(this.getLoadColor());
 				draw.setAngles(this.angles);
 				if (Math.abs(value.getValues().get(i)) > 0.0000000001) {
 					draw.setH(10);
@@ -160,6 +166,7 @@ public class ElementLoadDraw extends Draw {
 			for (int i = 0; i < value.getPoints().size(); i++) {
 				IPoint3d pnt = value.getPoints().get(i);
 				NodalLoadDraw draw = new NodalLoadDraw.MY(pnt, this.getView(), pnt);
+				draw.setLoadColor(this.getLoadColor());
 				draw.setAngles(this.angles);
 				if (Math.abs(value.getValues().get(i)) > 0.0000000001) {
 					draw.setH(10);
@@ -183,6 +190,7 @@ public class ElementLoadDraw extends Draw {
 			for (int i = 0; i < value.getPoints().size(); i++) {
 				IPoint3d pnt = value.getPoints().get(i);
 				NodalLoadDraw draw = new NodalLoadDraw.MZ(pnt, this.getView(), pnt);
+				draw.setLoadColor(this.getLoadColor());
 				draw.setAngles(this.angles);
 				if (Math.abs(value.getValues().get(i)) > 0.0000000001) {
 					draw.setH(10);

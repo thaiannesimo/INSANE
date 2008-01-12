@@ -56,6 +56,7 @@ public abstract class NodalLoadDraw extends Draw {
 	private Color loadColor = Color.GREEN;
 	private IPoint3d vo;
 	private double scale = 1.0;
+	private double labelAngle = 0;
 	
 	/** arrow height. */
 	private double h = 3;
@@ -131,7 +132,7 @@ public abstract class NodalLoadDraw extends Draw {
 			Point p6 = pointsView.get(6);
 
 			g2.rotate(this.getAngle(), p1.x, p1.y);
-
+			
 			int[] x1 = { p1.x, p2.x, p4.x };
 			int[] y1 = { p1.y, p2.y, p4.y };
 			int[] x2 = { p1.x, p4.x, p3.x };
@@ -981,7 +982,27 @@ public abstract class NodalLoadDraw extends Draw {
 			}
 		}
 	}
-
+	
+//  ****************************************************************************
+	// This method is only for test. Verify it with Samuel and Roque !!!
+	
+	/**
+	 * Drawing the label.
+	 * @param g2 g2
+	 * @param p p
+	 */
+	protected void drawLabel2(Graphics g2, Point p) {
+		if (this.isLabelOn()) {
+			int x = p.x;
+			int y = p.y;
+			g2.setColor(this.getLabelColor());
+			g2.setFont(new Font(this.getLabelFont(), this.getLabelStyle(), this.getLabelSize()));
+			g2.drawString(this.getLabel(), x, y);
+		}
+	}
+	
+//  ****************************************************************************
+	
 	/** {@inheritDoc} */
 	@Override
 	public double getScale() {
@@ -1084,7 +1105,7 @@ public abstract class NodalLoadDraw extends Draw {
 	 * @param vo the vo to set
 	 */
 	public void setVo(IPoint3d vo) {
-		this.setVo(vo);
+		this.vo = vo;
 	}
 
 	/**
@@ -1142,5 +1163,19 @@ public abstract class NodalLoadDraw extends Draw {
 	public void setL(double l) {
 		this.l = l;
 	}
-	
+
+	/**
+	 * @return the labelAngle
+	 */
+	public double getLabelAngle() {
+		return labelAngle;
+	}
+
+	/**
+	 * @param labelAngle the labelAngle to set
+	 */
+	public void setLabelAngle(double labelAngle) {
+		this.labelAngle = labelAngle;
+	}
+		
 }

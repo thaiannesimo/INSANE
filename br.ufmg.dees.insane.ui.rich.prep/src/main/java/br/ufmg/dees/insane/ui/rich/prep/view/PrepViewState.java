@@ -95,6 +95,12 @@ public class PrepViewState extends ViewState implements Serializable {
 		this.getBoundaryVisualizable().setLabelColor(Color.BLUE);
 		this.getBoundaryVisualizable().setLabelOn(true);
 		this.getBoundaryVisualizable().setLabelSize(12);
+		
+		this.getNodalLoadVisualizable().setLabelOn(true);
+		this.getNodalLoadVisualizable().setLabelSize(12);
+		
+		this.getElementLoadVisualizable().setLabelOn(true);
+		this.getElementLoadVisualizable().setLabelSize(12);
 	}
 
 // ****************************************************************************
@@ -105,18 +111,18 @@ public class PrepViewState extends ViewState implements Serializable {
 		this.getVertexVisualizable().setLabelColor(Color.YELLOW);
 		this.getVertexVisualizable().setCtrlPtsColor(Color.MAGENTA);
 		this.getVertexVisualizable().setCtrlPtsOn(true);
-		this.getVertexVisualizable().setLabelOn(true);
+		this.getVertexVisualizable().setLabelOn(false);
 		this.getVertexVisualizable().setMarkSize(7);
 		this.getVertexVisualizable().setMarkType((byte) 6);
 
 		this.getEdgeVisualizable().setColor(Color.WHITE);
 		this.getEdgeVisualizable().setLabelColor(Color.WHITE);
-		this.getEdgeVisualizable().setLabelOn(true);
+		this.getEdgeVisualizable().setLabelOn(false);
 		this.getEdgeVisualizable().setWidth(1.0f);
 
 		this.getFaceVisualizable().setColor(new Color(153, 255, 153));
 		this.getFaceVisualizable().setLabelColor(Color.GREEN);
-		this.getFaceVisualizable().setLabelOn(true);
+		this.getFaceVisualizable().setLabelOn(false);
 		this.getFaceVisualizable().setFillType("TRANSPARENT");
 	}
 

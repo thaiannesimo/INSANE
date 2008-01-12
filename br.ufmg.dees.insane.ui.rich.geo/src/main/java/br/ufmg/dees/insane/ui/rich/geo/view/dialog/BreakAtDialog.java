@@ -146,8 +146,8 @@ public class BreakAtDialog extends JDialog implements ActionListener {
 			panelFeatures.setPreferredSize(new Dimension(300, 60));
 			// {"dlgBreakAt_msg3", "Caracter�sticas"},			
 			panelFeatures.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgBreakAt_msg3")));
-			panelFeatures.add(getPanelDistance(), null);
 			panelFeatures.add(getPanelRelative(), null);
+			panelFeatures.add(getPanelDistance(), null);
 		}
 		return panelFeatures;
 	}

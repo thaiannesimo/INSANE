@@ -29,7 +29,7 @@ package br.ufmg.dees.insane.ui.rich.mesh.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
-import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.ModelLoadingListDialog;
+import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.ModelLoadingListDialog2;
 
 /**
  * This command open a dialog to set loadings to a FEM Model.
@@ -52,7 +52,7 @@ public class ModelLoadinglListCommand implements Command {
 	
     public void execute()
     {
-        new ModelLoadingListDialog(intFrame);
+        new ModelLoadingListDialog2(intFrame);
     }
 	
 //*****************************************************************************

@@ -164,6 +164,7 @@ public class GeoPrepController extends Controller {
 
 	/** {@inheritDoc} */
 	public void compose() {
+		System.out.println("GeoController > compose.");
 		Iterator<Composable> it = this.getComposers().iterator();
 		while (it.hasNext()) {
 			Composable composable = it.next();

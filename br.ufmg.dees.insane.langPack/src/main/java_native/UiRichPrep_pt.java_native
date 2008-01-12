@@ -106,6 +106,12 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"uiDivideBoundary", "Dividir contorno de elemento..."},
 		{"uiBreak", "Quebrar na posição indicada..."},
 		
+		// Menu Model
+		{"uiModel", "Modelo"},
+		{"uiModel_DataStructute", "Listar a estrutura de dados (V, A, F)"},
+		{"uiModel_CheckDate",     "Verificar a consistência dos dados"},
+		{"uiModel_BuiltFEM",      "Construir o modelo de elementos finitos (MEF)"},
+
 		
 		// Menu Mesh
 	    {"uiMesh", "Malha"},
@@ -130,10 +136,8 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		
 		// Menu Element
 		{"uiFem_Element", "Elemento"},
-		{"uiFem_Material", "Material..."},
-		{"uiFem_MaterialList", "Lista de materiais..."},
-		{"uiFem_CrossSection", "Seção transversal..."},
-		{"uiFem_SectionList", "Lista de seções..."},
+		{"uiFem_MaterialList", "Definir lista de materiais..."},
+		{"uiFem_SectionList", "Definir lista de seções..."},
 		{"uiFem_Liberations", "Liberações nas extremidades..."},
 		{"uiFem_TempChanges", "Variação de temperatura..."},
 		{"uiFem_PreStrains",  "Deformações pré-definidas..."},
@@ -144,10 +148,11 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		
 		// Menu Load
 		{"uiFem_Load", "Cargas"},
-		{"uiFem_Combin", "Carregamentos / Combinações..."},
-		{"uiFem_NForces", "Concentradas no Nó"},
-		{"uiFem_ECForces", "Concentradas no Elemento"},
-		{"uiFem_EDForces", "Distribuídas no Elemento"},
+		{"uiFem_Combin",   "Definir carregamentos e combinações..."},
+		{"uiFem_NForces",  "Aplicar cargas concentradas no nó"},
+		{"uiFem_ECForces", "Aplicar cargas concentradas no elemento"},
+		{"uiFem_EDForces", "Aplicar cargas distribuídas no elemento"},
+		{"uiFem_ESForces", "Aplicar cargas de area no elemento"},
 		
 		
 		// Menu Break
@@ -158,9 +163,9 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		
 		//Menu Inquiry
 		{"uiMnuInquiry", "Investigar"},
-		{"uiSelectElement", "Listar"},
-		{"uiDistance", "Dist\u00e2ncia"},
-		{"uiPlanarSubdivision", "Dados do Modelo..."},
+		{"uiDistance", "Verificar dist\u00e2ncia entre vértices"},
+		{"uiSelectElement", "Informações sobre o objeto selecionado"},
+		{"uiPlanarSubdivision", "Listar estrutura de dados do modelo..."},
 		
 		//Menu Window
 		{"uiMnuWindow", "Janela"},
@@ -269,6 +274,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"btnOk", "Aceitar"},
 		{"btnCancel", "Cancelar"},
 		{"btnApply", "Aplicar"},
+		{"btnUpdate", "Atualizar"},
 		{"btnClose", "Fechar"},
 		{"btnExample", "Exemplo"},
 		{"btnChangeColor", "Alterar..."},
@@ -555,7 +561,40 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgNodeAttr_msg4", "Desloc Prescritos"},
 		{"dlgNodeAttr_msg5", "Massa"},
 		{"dlgNodeAttr_msg6", "Amortecimento"},
-		
+		{"dlgNodeAttr_msg7", "Impedir deslocamento na direção do eixo X"},
+		{"dlgNodeAttr_msg8", "Impedir deslocamento na direção do eixo Y"},
+		{"dlgNodeAttr_msg9", "Impedir deslocamento na direção do eixo Z"},
+		{"dlgNodeAttr_msg10", "Impedir rotação em torno do eixo X"},
+		{"dlgNodeAttr_msg11", "Impedir rotação em torno do eixo Y"},
+		{"dlgNodeAttr_msg12", "Impedir rotação em torno do eixo Z"},
+		{"dlgNodeAttr_msg13", "Kx:  coef. de mola à translação em X"},
+		{"dlgNodeAttr_msg14", "Ky:  coef. de mola à translação em Y"},
+		{"dlgNodeAttr_msg15", "Kz:  coef. de mola à translação em Z"},
+		{"dlgNodeAttr_msg16", "Krx:  coef. de mola à rotação em X"},
+		{"dlgNodeAttr_msg17", "Kry:  coef. de mola à rotação em Y"},
+		{"dlgNodeAttr_msg18", "Krz:  coef. de mola à rotação em Z"},
+		{"dlgNodeAttr_msg19", "Dx:  deslocamento X"},
+		{"dlgNodeAttr_msg20", "Dy:  deslocamento Y"},
+		{"dlgNodeAttr_msg21", "Dz:  deslocamento Z"},
+		{"dlgNodeAttr_msg22", "Rx: rotação em X"},
+		{"dlgNodeAttr_msg23", "Ry: rotação em Y"},
+		{"dlgNodeAttr_msg24", "Rz: rotação em Z"},
+		{"dlgNodeAttr_msg25", "Msx:  direção X"},
+		{"dlgNodeAttr_msg26", "Msy:  direção Y"},
+		{"dlgNodeAttr_msg27", "Msz:  direção Z"},
+		{"dlgNodeAttr_msg28", "Msrx: rotação em X"},
+		{"dlgNodeAttr_msg29", "Msry: rotação em Y"},
+		{"dlgNodeAttr_msg30", "Msrz: rotação em Z"},
+		{"dlgNodeAttr_msg31", "Cx:  direção X"},
+		{"dlgNodeAttr_msg32", "Cy:  direção Y"},
+		{"dlgNodeAttr_msg33", "Cz:  direção Z"},
+		{"dlgNodeAttr_msg34", "Crx: rotação em X"},
+		{"dlgNodeAttr_msg35", "Cry: rotação em Y"},
+		{"dlgNodeAttr_msg36", "Crz: rotação em Z"},
+		{"dlgNodeAttr_msg37", "x / X: ângulo entre eixo x local e X Global"},
+		{"dlgNodeAttr_msg38", "y / Y: ângulo entre eixo y local e Y Global"},
+		{"dlgNodeAttr_msg39", "z / Z: ângulo entre eixo z local e Z Global"},
+
 		
 		// Cross Section Dialog
 		{"dlgCrossSec_msg0", "Seção Transversal"},
@@ -838,11 +877,22 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"cmdSelect_msg25", "Selecionar apenas Elemento Plano"},
 		{"cmdSelect_msg26", "Dividir em N partes.\nSelecione apenas elementos planos."},
 		{"cmdSelect_msg27", "Todas as fronteiras foram selecionadas."},
-		{"cmdSelect_msg28", "Para definir uma fronteira, selecione uma\n" 
-							+ "região e os vértices extremos (um ou dois)."},
+		{"cmdSelect_msg28", "Para definir uma fronteira, selecione uma região e alguns dos seus vértices.\n\n"
+							+ "A escolha dos vértices pode ser feita das seguintes maneiras:\n\n"
+							+ "a) Selecione < penas um vértice > para definir uma fronteira cíclica (ela começa e \n"
+							   + "termina no mesmo vértice) ou para definir uma fronteira representada apenas por ele;\n\n"
+							+ "b) Selecione < dois vértices >: um para definir o início e outro para o final;\n\n"
+							+ "c) Selecione < um a um > no sentido anti-horário.\n\n"
+							+ "Selecionando apenas a região, a fronteira será representada pelo centro da mesma.\n\n\n"
+							+ "As fronteiras serão utilizadas para o Mapeamento Transfinito: \n\n"
+							+ "a) Lofting:   possível após a definição de duas fronteiras;\n"
+							+ "b) Trilinear: possível após a definição de três fronteiras;\n"
+							+ "c) Bilinear:  possível após a definição de quatro fronteiras."},							
 		{"cmdSelect_msg29", "Selecionar apenas fronteira."},
 		{"cmdSelect_msg30", "Dividir em N partes.\nSelecione apenas elementos de barra."},
 		{"cmdSelect_msg31", "Não existem objetos selecionados."},
+		{"cmdSelect_msg32", "Selecione uma região para o mapeamento."},
+		{"cmdSelect_msg33", "Selecione uma região para a triangulação."},
 		
 		
         // Command Triangulate

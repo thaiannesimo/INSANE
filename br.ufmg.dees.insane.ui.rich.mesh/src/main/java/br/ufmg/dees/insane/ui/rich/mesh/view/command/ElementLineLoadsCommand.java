@@ -58,7 +58,7 @@ public class ElementLineLoadsCommand implements Command, Cloneable {
 	private ArrayList<Object> selected;
 	private ResourceBundle bundle;
 	private PrepViewState state;
-	private double lenghtRef = 0;
+	private double lengthRef = 0;
     private ArrayList<Face> facesSelected;
     private ArrayList<Edge> elemList, edgesSelected;
     private HalfEdgeDataStructure dataStructure;
@@ -98,13 +98,14 @@ public class ElementLineLoadsCommand implements Command, Cloneable {
 		elemList = new ArrayList<Edge>();
 		this.filterElement();
 		if (!elemList.isEmpty()) { 
-			addLineLoadToElem(); 
+			this.addLineLoadToElem(); 
 		} else {
         	String msg = bundle.getString("dlgSelectEl");
         	JOptionPane.showMessageDialog(null, msg,
             	    bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
-			controller.unSelectAll();
-			da.repaint();
+			
+        	SelectClearCommand cmd = new SelectClearCommand(intFrame);
+			cmd.execute();
 		}
 	}
 	
@@ -139,23 +140,24 @@ public class ElementLineLoadsCommand implements Command, Cloneable {
 				Edge auxEdge = new Edge(vStart, vEnd);
 				auxEdge.setId(face.getId());
 
+				// Filter the edges with the same length.
 				if (i == 0) {
-					lenghtRef = auxEdge.getVStart().getCoords().distance(auxEdge.getVEnd().getCoords());
+					lengthRef = auxEdge.getVStart().getCoords().distance(auxEdge.getVEnd().getCoords());
 					elemList.add(auxEdge);
 				} else {
 					double lenghtI = auxEdge.getVStart().getCoords().distance(auxEdge.getVEnd().getCoords());
-					if (lenghtI == lenghtRef) { elemList.add(auxEdge); }
+					if (lenghtI == lengthRef) { elemList.add(auxEdge); }
 				}
 			}
 		}
 		for (int i = 0; i < edgesSelected.size(); i++) {
 			Edge el = edgesSelected.get(i);						
 			if (i == 0) {
-				lenghtRef = el.getVStart().getCoords().distance(el.getVEnd().getCoords());
+				lengthRef = el.getVStart().getCoords().distance(el.getVEnd().getCoords());
 				elemList.add(el);
 			} else {
 				double lenghtI = el.getVStart().getCoords().distance(el.getVEnd().getCoords());
-				if (lenghtI == lenghtRef) { elemList.add(el); }
+				if (lenghtI == lengthRef) { elemList.add(el); }
 			}
 		}
 	}
@@ -169,16 +171,19 @@ public class ElementLineLoadsCommand implements Command, Cloneable {
 		frame.getStatusBar().addText(bundle.getString("cmdElemAttributes_msg1"));
 
 		if (!meshModel.getLoadingList().isEmpty()) {
+			state.getVertexVisualizable().setLabelOn(true);
 			state.getVertexVisualizable().setCoordsOn(true);
 			da.repaint();
 
-			ElementLineLoadsDialog dlg = new ElementLineLoadsDialog(intFrame, elemList, lenghtRef);
+			ElementLineLoadsDialog dlg = new ElementLineLoadsDialog(intFrame, elemList, lengthRef);
 
 			if (dlg.getOptionButton() == 1) { // BtnClose
+				state.getVertexVisualizable().setLabelOn(false);
 				state.getVertexVisualizable().setCoordsOn(false);
 				controller.getMeshModel().update();
-				selected.clear();
 				frame.getStatusBar().addText(bundle.getString("cmdElemAttributes_msg2"));
+	        	SelectClearCommand cmd = new SelectClearCommand(intFrame);
+				cmd.execute();
 			}
 		} else {
 			String msg = bundle.getString("dlgLoading_msg39");

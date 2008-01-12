@@ -30,9 +30,12 @@ import java.util.LinkedList;
 import java.util.ResourceBundle;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.command.SetPerspectiveSECommand;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.commons.view.ViewState;
 import br.ufmg.dees.insane.model.geo.computationalGeometry.ComputationalGeometry;
+import br.ufmg.dees.insane.model.geo.geometricTransformations.projections.Axonometric;
+import br.ufmg.dees.insane.model.geo.geometricTransformations.projections.Projection;
+import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.Translation;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
@@ -179,7 +182,6 @@ public class DrawGridCommand implements Command, Cloneable {
 				}
 			}
 
-			//controller.renumElements();
 			controller.getModel().update();
 
 			frame.addToUndo((Command) this.clone());
@@ -188,12 +190,42 @@ public class DrawGridCommand implements Command, Cloneable {
 					+ espZ;
 			frame.getStatusBar().addText(msg);
 
-			SetPerspectiveSECommand cmd = new SetPerspectiveSECommand(intFrame);
-			cmd.execute();
-			controller.fit();
+			this.setPerspective();
 		}
 
 	} // end execute
+	
+// ***************************************************************************
+	
+	/**
+	 * Sets a perspective view (= perspectiveSE).
+	 */
+	private void setPerspective() {
+		ViewState viewState = intFrame.getView().getViewState();
+		Vertex baricenter = controller.computeBarycenter();
+		
+		double t1 = baricenter.getCoords().getX();
+		double t2 = baricenter.getCoords().getY();
+		double t3 = baricenter.getCoords().getZ();
+		
+		Translation translation1 = new Translation(-t1, -t2, -t3);
+		Projection projection = new Axonometric(-45, 35.26);
+		Translation translation2 = new Translation(t1, t2, t3);
+		
+		viewState.getGeoTransform().clearTransformation();
+		viewState.getGeoTransform().addTransformation(new Axonometric(0, 0));
+		viewState.getGeoTransform().addTransformation(translation1);
+		viewState.getGeoTransform().addTransformation(projection);
+		viewState.getGeoTransform().addTransformation(translation2);
+		
+		controller.compose();
+		intFrame.getView().getDrawingArea().repaint();
+		controller.fit();
+		
+		viewState.setSnap(false);
+		intFrame.getView().getDrawingArea().setSnap(false);
+		frame.getStatusBar().setStateButtons();
+	}
 
 // ****************************************************************************
 

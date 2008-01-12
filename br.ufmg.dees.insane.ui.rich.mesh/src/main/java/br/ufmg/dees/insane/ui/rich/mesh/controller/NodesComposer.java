@@ -227,7 +227,11 @@ public class NodesComposer implements Composable {
 
 // ****************************************************************************
 
-	/** {@inheritDoc} */
+	/**
+	 * Verifies if contains a 3d point.
+	 * @param p3d The IPoint3d.
+	 * @return false
+	 */
 	public boolean contains(IPoint3d p3d) {
 		return false;
 	}
