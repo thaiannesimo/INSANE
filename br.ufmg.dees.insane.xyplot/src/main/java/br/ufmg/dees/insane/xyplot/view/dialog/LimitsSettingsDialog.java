@@ -5,24 +5,23 @@
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
- *
- * Author's email :     insane@dees.ufmg.br
- * Author's Website :   http://www.insane.dees.ufmg.br
- *
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation; either version 2
  * of the License, or any later version.
- *
+ * 
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
- *
+ * 
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
- *
  */
 package br.ufmg.dees.insane.xyplot.view.dialog;
 
@@ -44,139 +43,129 @@ import br.ufmg.dees.insane.commons.view.ViewState;
 import br.ufmg.dees.insane.xyplot.view.InternalInterfaceXYPlot;
 
 /**
- * A class representing creation dialog on screen.<br>
- * @author  Fonseca, Flavio & Pitangueira, Roque
- * @see gui.Interface
+ * A class representing creation dialog on screen.
+ * @author Flavio Fonseca, Roque Pitangueira
  * @since  July 2004
  */
 public final class LimitsSettingsDialog extends SimpleDialog {
 
-    /**
-	 * Comment for <code>serialVersionUID</code>
-	 */
 	private static final long serialVersionUID = 1L;
-	private InternalInterfaceXYPlot parent;
-    private final JPanel limitsPane = new JPanel();
-    
-	private double svdX;
-	private double svdY;
-	private double svdW;
-	private double svdH;
-	
-	private DecimalField xField;
-    private DecimalField yField;
-    private DecimalField widthField;
-    private DecimalField heightField;
-    
+	private final InternalInterfaceXYPlot parent;
+	private final JPanel limitsPane = new JPanel();
+
+	private final double svdX;
+	private final double svdY;
+	private final double svdW;
+	private final double svdH;
+
+	private final DecimalField xField;
+	private final DecimalField yField;
+	private final DecimalField widthField;
+	private final DecimalField heightField;
+
 	private final java.awt.geom.Rectangle2D.Double limits = new java.awt.geom.Rectangle2D.Double();
-    private NumberFormat numberFormat;
-    private ViewState state;
-	
-//*****************************************************************************
-	
-    /**
-     * Constructor method, calling super with the especific title.
-     *
-     * @param parent The parent of the class.
-     * @see gui.Interface
-     */
-    public LimitsSettingsDialog(InternalInterfaceXYPlot parent, ViewState s) {
-        this.parent = parent;
-        state = s;
-		
+	private NumberFormat numberFormat;
+	private final ViewState state;
+
+	/**
+	 * Constructor method, calling super with the especific title.
+	 * @param parent The parent of the class.
+	 * @param s view state
+	 */
+	public LimitsSettingsDialog(InternalInterfaceXYPlot parent, ViewState s) {
+		this.parent = parent;
+		state = s;
+
 		svdX = s.getLimits().x;
 		svdY = s.getLimits().y;
 		svdW = s.getLimits().width;
 		svdH = s.getLimits().height;
-		
-        setUpFormat();
-		
-        //Sets fields according to model
-        limits.setRect(state.getLimits());
-        xField = new DecimalField(limits.x, 10, numberFormat);
-        yField = new DecimalField(limits.y, 10, numberFormat);
-        widthField  = new DecimalField(limits.width, 10, numberFormat);
-        heightField = new DecimalField(limits.height, 10, numberFormat);
-        
+
+		setUpFormat();
+
+		//Sets fields according to model
+		limits.setRect(state.getLimits());
+		xField = new DecimalField(limits.x, 10, numberFormat);
+		yField = new DecimalField(limits.y, 10, numberFormat);
+		widthField = new DecimalField(limits.width, 10, numberFormat);
+		heightField = new DecimalField(limits.height, 10, numberFormat);
+
 		// Sets up the limits panel
-        JPanel limPane = new JPanel();
-        limPane.setLayout(new BoxLayout(limPane, BoxLayout.Y_AXIS));
-        limPane.add(limitsPane);
-        limitsPane.setLayout(new GridLayout(4,2,2,2));
-        limitsPane.setMaximumSize(new Dimension(500,120));
-        limitsPane.setBorder(BorderFactory.createCompoundBorder(
-        BorderFactory.createTitledBorder("Limits bounds"),
-        BorderFactory.createEmptyBorder(2,2,2,2)));
-        limitsPane.add(new JLabel(" X Start:"));
-        limitsPane.add(new JLabel(" Y Start:"));
-        limitsPane.add(xField);
-        limitsPane.add(yField);
-        limitsPane.add(new JLabel(" Width:"));
-        limitsPane.add(new JLabel(" Height:"));
-        limitsPane.add(widthField);
-        limitsPane.add(heightField);
-        
-        setPane(limitsPane);
-        
-    }
-	
-//*****************************************************************************
-    
-    public int showDialog() {
-        return super.showDialog(parent, "Limits Settings");
-    }
-	
-//*****************************************************************************
-	
-    /**
-     * This method is executed on OK button click.
-     *
-     */
-    @Override
+		JPanel limPane = new JPanel();
+		limPane.setLayout(new BoxLayout(limPane, BoxLayout.Y_AXIS));
+		limPane.add(limitsPane);
+		limitsPane.setLayout(new GridLayout(4, 2, 2, 2));
+		limitsPane.setMaximumSize(new Dimension(500, 120));
+		limitsPane.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createTitledBorder("Limits bounds"), BorderFactory.createEmptyBorder(2, 2, 2, 2)));
+		limitsPane.add(new JLabel(" X Start:"));
+		limitsPane.add(new JLabel(" Y Start:"));
+		limitsPane.add(xField);
+		limitsPane.add(yField);
+		limitsPane.add(new JLabel(" Width:"));
+		limitsPane.add(new JLabel(" Height:"));
+		limitsPane.add(widthField);
+		limitsPane.add(heightField);
+
+		setPane(limitsPane);
+
+	}
+
+	/**
+	 * Shows dialog.
+	 * @return an integer
+	 */
+	public int showDialog() {
+		return super.showDialog(parent, "Limits Settings");
+	}
+
+	/** {@inheritDoc} */
+	@Override
 	public void approvedPerform() {
-        try {
-            limits.x = xField.getValue();
-            limits.y = yField.getValue();
-            limits.height = heightField.getValue();
-            limits.width = widthField.getValue();
-            
+		try {
+			limits.x = xField.getValue();
+			limits.y = yField.getValue();
+			limits.height = heightField.getValue();
+			limits.width = widthField.getValue();
+
 			state.setLimits(limits);
-            
+
 			//parent.setModel(parent.getModel());
-            this.setVisible(false);
-			
+			this.setVisible(false);
+
 			boolean changed = false;
-			if (svdX != limits.x) changed = true;
-			if (svdY != limits.y) changed = true;
-			if (svdW != limits.width) changed = true;
-			if (svdH != limits.height) changed = true;
-			
+			if (svdX != limits.x) {
+				changed = true;
+			}
+			if (svdY != limits.y) {
+				changed = true;
+			}
+			if (svdW != limits.width) {
+				changed = true;
+			}
+			if (svdH != limits.height) {
+				changed = true;
+			}
+
 			if (changed) {
 				(parent.getView()).getDrawingArea().repaint();
 				ZoomAllCommand cmd = new ZoomAllCommand(parent);
 				cmd.execute();
-			}
-			else {
+			} else {
 				(parent.getView()).getDrawingArea().repaint();
-			//	LastZoomCommand cmd = new LastZoomCommand(parent);
-			//	cmd.execute();
 			}
-			
-        } catch (Exception err) {
-            Toolkit.getDefaultToolkit().beep();
-            this.setVisible(false);
-        }
-    }
-    
-//*****************************************************************************
-	
-    /**
-     * Sets the number formater
-     */
-    private void setUpFormat() {
-        numberFormat = NumberFormat.getNumberInstance(Locale.UK);
-        numberFormat.setMaximumFractionDigits(3);
-    }
-	
-//*****************************************************************************
+
+		} catch (Exception err) {
+			Toolkit.getDefaultToolkit().beep();
+			this.setVisible(false);
+		}
+	}
+
+	/**
+	 * Sets the number formater.
+	 */
+	private void setUpFormat() {
+		numberFormat = NumberFormat.getNumberInstance(Locale.UK);
+		numberFormat.setMaximumFractionDigits(3);
+	}
+
 }

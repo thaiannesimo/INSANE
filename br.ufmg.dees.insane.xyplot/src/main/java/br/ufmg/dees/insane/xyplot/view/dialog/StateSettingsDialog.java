@@ -5,24 +5,23 @@
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
- *
- * Author's email :     insane@dees.ufmg.br
- * Author's Website :   http://www.insane.dees.ufmg.br
- *
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation; either version 2
  * of the License, or any later version.
- *
+ * 
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
- *
+ * 
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
- *
  */
 package br.ufmg.dees.insane.xyplot.view.dialog;
 
@@ -51,16 +50,14 @@ import br.ufmg.dees.insane.xyplot.view.InternalInterfaceXYPlot;
 import br.ufmg.dees.insane.xyplot.view.XYPlotViewState;
 
 /**
- * A class representing creation dialog on screen.<br> This dialog is provided by some tabs like limits, grid and General settings.<br>
- * @author  Penna Samuel & Pitangueira, Roque
+ * A class representing creation dialog on screen. <br>
+ * This dialog is provided by some tabs like limits, grid and General settings.
+ * @author Samuel Penna Samuel, Roque Pitangueira
  * @see xyplot_view.InternalInterfaceXYPlot
  * @since  april 2004
  */
 public final class StateSettingsDialog extends TabbedDialog {
 
-	/**
-	 * Comment for <code>serialVersionUID</code>
-	 */
 	private static final long serialVersionUID = 1L;
 	private final InternalInterfaceXYPlot parent;
 	private final JPanel generalPane = new JPanel();
@@ -101,12 +98,10 @@ public final class StateSettingsDialog extends TabbedDialog {
 	private NumberFormat numberFormat;
 	private final XYPlotViewState state;
 
-	//*****************************************************************************
-
 	/**
 	 * Constructor method, calling super with the especific title.
-	 *
 	 * @param parent The parent of the class.
+	 * @param s view state
 	 * @see xyplot_view.InternalInterfaceXYPlot
 	 */
 	public StateSettingsDialog(InternalInterfaceXYPlot parent, XYPlotViewState s) {
@@ -182,15 +177,6 @@ public final class StateSettingsDialog extends TabbedDialog {
 		});
 		colorsPane.add(new JLabel(" Axis:"));
 		axisColorField.setEditable(false);
-		/*   axisColorField.setBackground(state.getXAxisViewState().getColor());
-		   colorsPane.add(axisColorField);
-		   colorsPane.add(chooseMarkColor);
-		   chooseMarkColor.addActionListener(new ActionListener() {
-		       public void actionPerformed(ActionEvent e) {
-		           markColorActionPerformed(e);
-		       }
-		   } );
-		 */
 		//Sets internal general panel
 		genPane.setLayout(new GridLayout(1, 2, 2, 2));
 		genPane.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createTitledBorder("Precision"), BorderFactory.createEmptyBorder(2, 2, 2, 2)));
@@ -228,18 +214,15 @@ public final class StateSettingsDialog extends TabbedDialog {
 
 	}
 
-	//*****************************************************************************
-
+	/**
+	 * Shows dialog.
+	 * @return an integer
+	 */
 	public int showDialog() {
 		return super.showDialog(parent, "Settings");
 	}
 
-	//*****************************************************************************
-
-	/**
-	 * This method is executed on OK button click.
-	 *
-	 */
+	/** {@inheritDoc} */
 	@Override
 	public void approvedPerform() {
 		try {
@@ -252,23 +235,25 @@ public final class StateSettingsDialog extends TabbedDialog {
 			state.setGridColor(gridColorField.getBackground());
 
 			state.setBgcolor(backColorField.getBackground());
-			//state.pointColor = pointColorField.getBackground();
 			state.getXAxisViewState().setAxisColor(axisColorField.getBackground());
 			state.setLimits(limits);
 			state.setPrecision(precision.getSelectedIndex());
 
-			//parent.setModel(parent.getModel());
 			this.setVisible(false);
 
 			boolean changed = false;
-			if (svdX != limits.x)
+			if (svdX != limits.x) {
 				changed = true;
-			if (svdY != limits.y)
+			}
+			if (svdY != limits.y) {
 				changed = true;
-			if (svdW != limits.width)
+			}
+			if (svdW != limits.width) {
 				changed = true;
-			if (svdH != limits.height)
+			}
+			if (svdH != limits.height) {
 				changed = true;
+			}
 
 			if (changed) {
 				(parent.getView()).getDrawingArea().repaint();
@@ -286,39 +271,44 @@ public final class StateSettingsDialog extends TabbedDialog {
 		}
 	}
 
-	//*****************************************************************************
-
+	/**
+	 * gridColorActionPerformed.
+	 * @param e ActionEvent
+	 */
 	private void gridColorActionPerformed(ActionEvent e) {
 		gridColorField.setBackground(JColorChooser.showDialog(this, "Choose Grid Color", gridColorField.getBackground()));
 	}
 
-	//*****************************************************************************
-
+	/**
+	 * backColorActionPerformed.
+	 * @param e ActionEvent
+	 */
 	private void backColorActionPerformed(ActionEvent e) {
 		backColorField.setBackground(JColorChooser.showDialog(this, "Choose Background Color", backColorField.getBackground()));
 	}
 
-	//*****************************************************************************
-
+	/**
+	 * pointColorActionPerformed.
+	 * @param e ActionEvent
+	 */
 	private void pointColorActionPerformed(ActionEvent e) {
 		pointColorField.setBackground(JColorChooser.showDialog(this, "Choose Points Color", pointColorField.getBackground()));
 	}
 
-	//*****************************************************************************
-
+	/**
+	 * lineColorActionPerformed.
+	 * @param e ActionEvent
+	 */
 	private void lineColorActionPerformed(ActionEvent e) {
 		sequenceColorField.setBackground(JColorChooser.showDialog(this, "Choose Lines Color", sequenceColorField.getBackground()));
 	}
 
-	//*****************************************************************************
-
 	/**
-	 * Sets the number formater
+	 * Sets the number formater.
 	 */
 	private void setUpFormat() {
 		numberFormat = NumberFormat.getNumberInstance(Locale.UK);
 		numberFormat.setMaximumFractionDigits(3);
 	}
 
-	//*****************************************************************************
 }

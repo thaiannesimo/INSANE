@@ -5,24 +5,23 @@
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
- *
- * Author's email :     insane@dees.ufmg.br
- * Author's Website :   http://www.insane.dees.ufmg.br
- *
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation; either version 2
  * of the License, or any later version.
- *
+ * 
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
- *
+ * 
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
- *
  */
 package br.ufmg.dees.insane.xyplot.view.dialog;
 
@@ -51,16 +50,13 @@ import br.ufmg.dees.insane.xyplot.view.InternalInterfaceXYPlot;
 import br.ufmg.dees.insane.xyplot.view.XYPlotViewState;
 
 /**
- * A class representing creation dialog on screen.<br>
- * @author  Penna, Samuel & Pitangueira, Roque
+ * A class representing creation dialog on screen.
+ * @author Samuel Penna, Roque Pitangueira
  * @see xyplot_view.InternalInterfaceXYPlot
- * @since  april 2005
+ * @since April 2005
  */
 public final class GeneralSettingsDialog extends SimpleDialog {
 
-	/**
-	 * Comment for <code>serialVersionUID</code> 
-	 */
 	private static final long serialVersionUID = 1L;
 
 	private final InternalInterfaceXYPlot parent;
@@ -78,15 +74,12 @@ public final class GeneralSettingsDialog extends SimpleDialog {
 	private final String[] precisionStr = { "0", "0.0", "0.00", "0.000", "0.0000", "0.00000", "0.000000", "0.0000000", "0.00000000" };
 	private final String[] textFontStr;
 	private final String[] textStyle;
-	//private String[] lineTypeStr;
 	private final JComboBox precision = new JComboBox(precisionStr);
 	private final JComboBox titleFontCombo;
 	private final JComboBox titleStyleCombo;
-	//private JComboBox lineTypeCombo;
 	private JButton chooseTitleColor = new JButton("Choose");
 	private JButton chooseBackColor = new JButton("Choose");
 	private JButton chooseBoundLineColor = new JButton("Choose");
-	//private JColorChooser colorChooser = new JColorChooser();
 	private NumberFormat numberFormat;
 	private final XYPlotViewState state;
 	private double positionX;
@@ -94,8 +87,8 @@ public final class GeneralSettingsDialog extends SimpleDialog {
 
 	/**
 	 * Constructor method, calling super with the especific title.
-	 *
 	 * @param parent The parent of the class.
+	 * @param s ViewState
 	 * @see xyplot_view.Interface
 	 */
 	public GeneralSettingsDialog(InternalInterfaceXYPlot parent, ViewState s) {
@@ -283,14 +276,15 @@ public final class GeneralSettingsDialog extends SimpleDialog {
 		setPane(mainPane);
 	}
 
+	/**
+	 * Shows dialog.
+	 * @return an integer
+	 */
 	public int showDialog() {
 		return super.showDialog(parent, "General Settings");
 	}
 
-	/**
-	 * This method is executed on OK button click.
-	 *
-	 */
+	/** {@inheritDoc} */
 	@Override
 	public void approvedPerform() {
 		try {
@@ -305,11 +299,8 @@ public final class GeneralSettingsDialog extends SimpleDialog {
 			state.setBgcolor(backColorField.getBackground());
 			state.setBoundaryLineWidth(this.lineWidthDecimalField.getValue());
 			state.setBoundaryColor(this.boundLineColorField.getBackground());
-			//parent.setModel(parent.getModel());
 			this.setVisible(false);
 			(parent.getView()).getDrawingArea().repaint();
-			//	LastZoomCommand cmd = new LastZoomCommand(parent);
-			//	cmd.execute();
 
 		} catch (Exception err) {
 			Toolkit.getDefaultToolkit().beep();
@@ -317,20 +308,32 @@ public final class GeneralSettingsDialog extends SimpleDialog {
 		}
 	}
 
+	/**
+	 * titleColorActionPerformed.
+	 * @param e ActionEvent
+	 */
 	private void titleColorActionPerformed(ActionEvent e) {
 		titleColorField.setBackground(JColorChooser.showDialog(this, "Choose Title Color", titleColorField.getBackground()));
 	}
 
+	/**
+	 * backColorActionPerformed.
+	 * @param e ActionEvent
+	 */
 	private void backColorActionPerformed(ActionEvent e) {
 		backColorField.setBackground(JColorChooser.showDialog(this, "Choose Background Color", backColorField.getBackground()));
 	}
 
+	/**
+	 * boundlineColorActionPerformed.
+	 * @param e ActionEvent
+	 */
 	private void boundlineColorActionPerformed(ActionEvent e) {
 		boundLineColorField.setBackground(JColorChooser.showDialog(this, "Choose Background Color", backColorField.getBackground()));
 	}
 
 	/**
-	 * Sets the number formater
+	 * Sets the number formater.
 	 */
 	private void setUpFormat() {
 		numberFormat = NumberFormat.getNumberInstance(Locale.UK);

@@ -5,24 +5,23 @@
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
- *
- * Author's email :     insane@dees.ufmg.br
- * Author's Website :   http://www.insane.dees.ufmg.br
- *
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation; either version 2
  * of the License, or any later version.
- *
+ * 
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
- *
+ * 
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
- *
  */
 package br.ufmg.dees.insane.xyplot.view.command;
 
@@ -33,37 +32,36 @@ import br.ufmg.dees.insane.xyplot.view.InternalInterfaceXYPlot;
 import br.ufmg.dees.insane.xyplot.view.dialog.TextBoxSettingsDialog;
 
 /**
- * @author  Samuel Silva Penna  TODO To change the template for this generated type comment go to  Window - Preferences - Java - Code Style - Code Templates
+ * TextBox settings command.
+ * @author Samuel Silva Penna
  */
-public class TextBoxSettingsCommand implements Command{
-	
-	   private InternalInterfaceXYPlot parent;
-	    
-//	*****************************************************************************
-		
-	    /** Creates new GridSettingsCommand */
-	    public TextBoxSettingsCommand(JInternalFrame parent) {
-	        this.parent = (InternalInterfaceXYPlot)parent;
-	    }
-	    
-//	*****************************************************************************
-		
-	    public void execute() {
-	        TextBoxSettingsDialog dlg = new TextBoxSettingsDialog(parent, parent.getView().getViewState());
-	        dlg.showDialog();
-	    }
-		
-//	*****************************************************************************
-		
-	    public void undo() {
-	    }
-	    
-//	*****************************************************************************
-		
-	    public void redo() {
-	    }
-	    
-//	*****************************************************************************
+public class TextBoxSettingsCommand implements Command {
+
+	private final InternalInterfaceXYPlot parent;
+
+	/** 
+	 * Creates new GridSettingsCommand.
+	 * @param parent parent interface
+	 */
+	public TextBoxSettingsCommand(JInternalFrame parent) {
+		this.parent = (InternalInterfaceXYPlot) parent;
 	}
 
+	/** {@inheritDoc} */
+	@Override
+	public void execute() {
+		TextBoxSettingsDialog dlg = new TextBoxSettingsDialog(parent, parent.getView().getViewState());
+		dlg.showDialog();
+	}
 
+	/** {@inheritDoc} */
+	@Override
+	public void undo() {
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public void redo() {
+	}
+
+}

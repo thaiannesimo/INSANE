@@ -5,24 +5,23 @@
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
- *
- * Author's email :     insane@dees.ufmg.br
- * Author's Website :   http://www.insane.dees.ufmg.br
- *
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation; either version 2
  * of the License, or any later version.
- *
+ * 
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
- *
+ * 
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
- *
  */
 package br.ufmg.dees.insane.xyplot.view;
 
@@ -32,139 +31,126 @@ import java.io.Serializable;
 
 /**
  * A class representing the state of the model.
- * @author  	Penna, Samuel & Pitangueira, Roque
+ * @author Samuel Penna, Roque Pitangueira
  * @see xyplot_view.InternalInterfaceXYPlot
  * @see xyplot_view.DrawingArea
- * @since    april 2005
+ * @since April 2005
  */
 public class TitleViewState implements Serializable {
 
-	/**
-	 * Comment for <code>serialVersionUID</code>
-	 */
 	private static final long serialVersionUID = 1L;
-	private Color 	color = Color.RED;
+	private Color color = Color.RED;
 	private boolean isTitleOn = true;
-	private int 	titleSize = 12;
-	private String 	titleFont = "Arial";
-	private byte 	titleStyle = Font.PLAIN;
-	private double  xCenterPosition = 0.0;
-	private double  yCenterPosition = 0.0;
-	private final double  titleAngle = 0.0;
-	
+	private int titleSize = 12;
+	private String titleFont = "Arial";
+	private byte titleStyle = Font.PLAIN;
+	private double xCenterPosition = 0.0;
+	private double yCenterPosition = 0.0;
+	private final double titleAngle = 0.0;
+
 	/**
 	 * @return  Returns the color.
-	 * @uml.property  name="color"
 	 */
-	public Color getColor(){
+	public Color getColor() {
 		return color;
 	}
-	
+
 	/**
-	 * @return
-	 * @uml.property  name="isTitleOn"
+	 * @return if title is on
 	 */
-	public boolean isTitleOn(){
+	public boolean isTitleOn() {
 		return isTitleOn;
 	}
-	
+
 	/**
 	 * @return  Returns the titleSize.
-	 * @uml.property  name="titleSize"
 	 */
-	public int getTitleSize(){
+	public int getTitleSize() {
 		return titleSize;
 	}
-	
+
 	/**
 	 * @return  Returns the titleFont.
-	 * @uml.property  name="titleFont"
 	 */
-	public String getTitleFont(){
+	public String getTitleFont() {
 		return titleFont;
 	}
-	
+
 	/**
 	 * @return  Returns the titleStyle.
-	 * @uml.property  name="titleStyle"
 	 */
-	public byte getTitleStyle(){
+	public byte getTitleStyle() {
 		return titleStyle;
 	}
-	
+
 	/**
 	 * @return  Returns the xCenterPosition.
-	 * @uml.property  name="xCenterPosition"
 	 */
-	public  double getXCenterPosition(){
+	public double getXCenterPosition() {
 		return xCenterPosition;
 	}
-	
+
 	/**
 	 * @return  Returns the yCenterPosition.
-	 * @uml.property  name="yCenterPosition"
 	 */
-	public  double getYCenterPosition(){
+	public double getYCenterPosition() {
 		return this.yCenterPosition;
 	}
-	
-	public  double getAngle(){
+
+	/**
+	 * @return title angle
+	 */
+	public double getAngle() {
 		return titleAngle;
 	}
-	
+
 	/**
-	 * @param color  The color to set.
-	 * @uml.property  name="color"
+	 * @param c The color to set.
 	 */
-	public void setColor(Color c){
+	public void setColor(Color c) {
 		this.color = c;
 	}
-	
+
 	/**
-	 * @param isTitleOn  The isTitleOn to set.
-	 * @uml.property  name="isTitleOn"
+	 * @param m The isTitleOn to set.
 	 */
-	public void setTitleOn(boolean m){
-		this.isTitleOn =m;
+	public void setTitleOn(boolean m) {
+		this.isTitleOn = m;
 	}
-	
+
 	/**
-	 * @param titleSize  The titleSize to set.
-	 * @uml.property  name="titleSize"
+	 * @param ts The titleSize to set.
 	 */
-	public  void setTitleSize(int ts){
+	public void setTitleSize(int ts) {
 		this.titleSize = ts;
 	}
-	
+
 	/**
-	 * @param titleFont  The titleFont to set.
-	 * @uml.property  name="titleFont"
+	 * @param tf The titleFont to set.
 	 */
-	public  void setTitleFont(String tf){
+	public void setTitleFont(String tf) {
 		this.titleFont = tf;
 	}
-	
+
 	/**
-	 * @param titleStyle  The titleStyle to set.
-	 * @uml.property  name="titleStyle"
+	 * @param ts The titleStyle to set.
 	 */
-	public  void setTitleStyle(byte ts){
-		this.titleStyle= ts;
+	public void setTitleStyle(byte ts) {
+		this.titleStyle = ts;
 	}
-	
+
 	/**
-	 * @param xCenterPosition  The xCenterPosition to set.
-	 * @uml.property  name="xCenterPosition"
+	 * @param x The xCenterPosition to set.
 	 */
-	public  void setXCenterPosition(double x){
+	public void setXCenterPosition(double x) {
 		this.xCenterPosition = x;
 	}
-	
+
 	/**
-	 * @param yCenterPosition  The yCenterPosition to set.
-	 * @uml.property  name="yCenterPosition"
+	 * @param y The yCenterPosition to set.
 	 */
-	public  void setYCenterPosition(double y){
+	public void setYCenterPosition(double y) {
 		this.yCenterPosition = y;
 	}
+	
 }

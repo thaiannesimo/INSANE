@@ -5,24 +5,23 @@
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
- *
- * Author's email :     insane@dees.ufmg.br
- * Author's Website :   http://www.insane.dees.ufmg.br
- *
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation; either version 2
  * of the License, or any later version.
- *
+ * 
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
- *
+ * 
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
- *
  */
 package br.ufmg.dees.insane.xyplot.view.dialog;
 
@@ -48,46 +47,31 @@ import br.ufmg.dees.insane.commons.view.ViewState;
 import br.ufmg.dees.insane.xyplot.view.InternalInterfaceXYPlot;
 
 /**
- * A class representing creation dialog on screen.<br>
- * @author  Penna, Samuel & Pitangueira, Roque
- * @since  september 2004
+ * A class representing creation dialog on screen.
+ * @author Samuel Penna, Roque Pitangueira
+ * @since september 2004
  */
 public final class GridSettingsDialog extends SimpleDialog {
 
-	/**
-	 * Comment for <code>serialVersionUID</code>
-	 */
 	private static final long serialVersionUID = 1L;
 	private final InternalInterfaceXYPlot parent;
 	private final JPanel gridPane = new JPanel();
 
-	//private DecimalField xField;
-	//private DecimalField yField;
-	//private DecimalField widthField;
-	//private DecimalField heightField;
 	private final DecimalField gridwidthField;
 	private final DecimalField gridheightField;
 	private final DecimalField lineWidthDecimalField;
-
-	//private JComboBox lineTypeCombo;
 
 	private final JTextField gridColorField = new JTextField();
 	private final JButton chooseGridColor = new JButton("Choose");
 
 	private final java.awt.geom.Rectangle2D.Double limits = new java.awt.geom.Rectangle2D.Double();
-	//private JColorChooser colorChooser = new JColorChooser();
 	private NumberFormat numberFormat;
 	private final ViewState state;
 
-	//private String[]lineTypeStr;
-
-	//*****************************************************************************
-
 	/**
 	 * Constructor method, calling super with the especific title.
-	 *
 	 * @param parent The parent of the class.
-	 * @see gui.Interface
+	 * @param s view state
 	 */
 	public GridSettingsDialog(InternalInterfaceXYPlot parent, ViewState s) {
 		this.parent = parent;
@@ -95,7 +79,7 @@ public final class GridSettingsDialog extends SimpleDialog {
 
 		setUpFormat();
 
-		//Sets fields according to model
+		// Sets fields according to model
 		gridheightField = new DecimalField(state.getGridYInc(), 10, numberFormat);
 		gridwidthField = new DecimalField(state.getGridXInc(), 10, numberFormat);
 
@@ -134,18 +118,15 @@ public final class GridSettingsDialog extends SimpleDialog {
 
 	}
 
-	//*****************************************************************************
-
+	/**
+	 * Shows dialog.
+	 * @return an integer
+	 */
 	public int showDialog() {
 		return super.showDialog(parent, "Grid Settings");
 	}
 
-	//*****************************************************************************
-
-	/**
-	 * This method is executed on OK button click.
-	 *
-	 */
+	/** {@inheritDoc} */
 	@Override
 	public void approvedPerform() {
 		try {
@@ -155,11 +136,8 @@ public final class GridSettingsDialog extends SimpleDialog {
 
 			state.setLimits(limits);
 
-			//parent.setModel(((XYPlotController)parent.getView().getController()).getModel());
 			this.setVisible(false);
 			(parent.getView()).getDrawingArea().repaint();
-			//	LastZoomCommand cmd = new LastZoomCommand(parent);
-			//	cmd.execute();
 
 		} catch (Exception err) {
 			Toolkit.getDefaultToolkit().beep();
@@ -167,21 +145,20 @@ public final class GridSettingsDialog extends SimpleDialog {
 		}
 	}
 
-	//*****************************************************************************
-
+	/**
+	 * gridColorActionPerformed.
+	 * @param e ActionEvent
+	 */
 	private void gridColorActionPerformed(ActionEvent e) {
 		gridColorField.setBackground(JColorChooser.showDialog(this, "Choose Grid Color", gridColorField.getBackground()));
 	}
 
-	//*****************************************************************************
-
 	/**
-	 * Sets the number formater
+	 * Sets the number formater.
 	 */
 	private void setUpFormat() {
 		numberFormat = NumberFormat.getNumberInstance(Locale.UK);
 		numberFormat.setMaximumFractionDigits(3);
 	}
 
-	//*****************************************************************************
 }

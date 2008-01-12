@@ -5,24 +5,23 @@
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
- *
- * Author's email :     insane@dees.ufmg.br
- * Author's Website :   http://www.insane.dees.ufmg.br
- *
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation; either version 2
  * of the License, or any later version.
- *
+ * 
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
- *
+ * 
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
- *
  */
 package br.ufmg.dees.insane.xyplot.view;
 
@@ -72,11 +71,10 @@ import br.ufmg.dees.insane.xyplot.view.command.SelectCommand;
 import br.ufmg.dees.insane.xyplot.view.command.SequenceSettingsCommand;
 
 /**
- * @author  Samuel Silva Penna
+ * @author Samuel Silva Penna
  */
 public class InternalInterfaceXYPlot extends InsaneInternalInterface implements ActionListener, Observer {
 
-	/**   */
 	private static final long serialVersionUID = 1L;
 
 	private final XYPlotView view = new XYPlotView(this);
@@ -95,16 +93,12 @@ public class InternalInterfaceXYPlot extends InsaneInternalInterface implements 
 	private final Command zoomAllCmd = new ZoomAllCommand(this);
 	private final Command lastZoomCmd = new LastZoomCommand(this);
 
-	//private Command gridCmd = new GridCommand(this);
-	//private Command boundCmd = new BoundaryCommand(this);
-	//private Command snapCmd = new SnapCommand(this);
 	private final Command genSettingsCmd = new GeneralSettingsCommand(this);
 	private final Command seqSettingsCmd = new SequenceSettingsCommand(this);
 	private final Command captionSettingsCmd = new CaptionCommand(this);
 	private final Command limSettingsCmd = new LimitsSettingsCommand(this);
 	private final Command gridSettingsCmd = new GridSettingsCommand(this);
 	private final Command axisSettingsCmd = new AxisSettingsCommand(this);
-	//private Command textBoxSettingsCmd = new TextBoxSettingsCommand(this);
 	private final Command listDataCmd = new ListDataCommand(this);
 
 	//Menu
@@ -118,7 +112,6 @@ public class InternalInterfaceXYPlot extends InsaneInternalInterface implements 
 	private static CmdMenu itemLastZoom = new CmdMenu("Last", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomPrevious16.gif")));
 
 	private final JMenu menuSettings = new JMenu("Settings");
-	//private CmdMenu itemSettings = new CmdMenu("Settings", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Settings16.gif")));
 	private static CmdMenu itemGenSettings = new CmdMenu("General Settings");
 	private static CmdMenu itemSeqSettings = new CmdMenu("Sequences Settings");
 	private static CmdMenu itemCaptionSettings = new CmdMenu("Caption Settings");
@@ -129,7 +122,6 @@ public class InternalInterfaceXYPlot extends InsaneInternalInterface implements 
 
 	//Tools
 	private static JToolBar zoomToolBar = new JToolBar();
-	//  private static CmdButton redraw = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Redraw16.gif")));
 	private static CmdButton fit = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomExtents16.gif")));
 	private static CmdButton zoom = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Zoom16.gif")));
 	private static CmdButton zoomIn = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomIn16.gif")));
@@ -140,14 +132,6 @@ public class InternalInterfaceXYPlot extends InsaneInternalInterface implements 
 	//Menu
 
 	private static JToolBar settingsBar = new JToolBar();
-	/*  private CmdButton generalSettings = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Settings16.gif")));
-	private CmdButton sequenceSettings = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Settings16.gif"))); 
-	private CmdButton captionSettings = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Settings16.gif"))); 
-	private CmdButton limitsSettings = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Settings16.gif")));
-	private CmdButton gridSettings = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Settings16.gif")));
-	private CmdButton axisSettings = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Settings16.gif")));
-	private CmdButton textBoxSettings = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Settings16.gif")));
-	 */
 
 	private static CmdButton generalSettings = new CmdButton("GenSets");
 	private static CmdButton sequenceSettings = new CmdButton("Sequences");
@@ -172,6 +156,7 @@ public class InternalInterfaceXYPlot extends InsaneInternalInterface implements 
 	/**
 	 *  It's called by the constructor. <br>
 	 *  Sets Panels, components and provides a window listener.
+	 *  @throws Exception An Exception can be thrown
 	 */
 	private void init() throws Exception {
 		setUpFormat();
@@ -196,10 +181,9 @@ public class InternalInterfaceXYPlot extends InsaneInternalInterface implements 
 		this.setInitialInterface();
 	}
 
-	//  ******************************************************************************
-
-	/** Sets the Model.
-	 *  @param mdl The Model to be set.
+	/** 
+	 * Sets the Model.
+	 * @param mdl The Model to be set.
 	 */
 	public void setModel(XYPlot mdl) {
 		this.model = mdl;
@@ -208,7 +192,6 @@ public class InternalInterfaceXYPlot extends InsaneInternalInterface implements 
 		}
 		((XYPlotController) this.view.getController()).setModel(mdl);
 		((XYPlotController) this.view.getController()).init();
-		//((XYPlotController)this.view.getController()).setView(this.view);
 		((XYPlotController) this.view.getController()).setDefaultView();
 
 		(this.view).getDrawingArea().setZoom(((XYPlotViewState) this.view.getViewState()).getLimits());
@@ -222,36 +205,29 @@ public class InternalInterfaceXYPlot extends InsaneInternalInterface implements 
 
 		((PrintableGridCanvas) this.view.getDrawingArea()).setDistort(true);
 		this.view.getController().fit();
-		//this.view.getController().compose();
 
 	}
 
 	/**
 	 * Returns the properties.
 	 * @return  The properties.
-	 * @uml.property  name="properties"
 	 */
 	public InsaneProperties getProperties() {
 		return properties;
 	}
 
-	/**
-	 * Returns the current controller.
-	 * @return  The current controller.
-	 * @uml.property  name="view"
-	 */
+	/** {@inheritDoc} */
 	@Override
 	public XYPlotView getView() {
 		return this.view;
 	}
 
-	//** Sets the initial Interface. */
+	/** {@inheritDoc} */
 	@Override
 	public void setInitialInterface() {
 		(this.view).getDrawingArea().setSnap(true);
 		((XYPlotViewState) this.view.getViewState()).setSnap(true);
 		(this.view).getDrawingArea().setSnap(true);
-		//(this.view).getDrawingArea().setRepainting(true);
 		(this.view).getDrawingArea().repaint();
 		drawArea.removeAll();
 		drawArea.add(((this.view).getDrawingArea()), BorderLayout.CENTER);
@@ -260,39 +236,35 @@ public class InternalInterfaceXYPlot extends InsaneInternalInterface implements 
 		(this.view).getDrawingArea().setCursor();
 	}
 
-	//  *****************************************************************************
-
-	/** Adds a Command to the undoList.
+	/** 
+	 * Adds a Command to the undoList.
 	 * @param cmd a the desired command
-	 **/
+	 */
 	public void addToUndo(Command cmd) {
 
 	}
 
-	//  *****************************************************************************
-
-	/** Adds a Command to the redoList.
+	/** 
+	 * Adds a Command to the redoList.
 	 * @param cmd a the desired command
 	 */
 	public void addToRedo(Command cmd) {
 
 	}
 
-	//  *****************************************************************************
-
-	/** Disables the redo command.*/
+	/** 
+	 * Disables the redo command.
+	 */
 	public void nothingToRedo() {
 
 	}
 
-	//  *****************************************************************************
-
-	/** Disables the undo command.*/
+	/** 
+	 * Disables the undo command.
+	 */
 	public void nothingToUndo() {
 
 	}
-
-	//  *****************************************************************************
 
 	/**
 	 * Sets the Status Bar coord text.
@@ -304,43 +276,41 @@ public class InternalInterfaceXYPlot extends InsaneInternalInterface implements 
 		owner.setCoord(x, y, "0");
 	}
 
-	//  *****************************************************************************
-
 	/**
 	 * Sets the Status Bar message.
 	 * @param str The text to be shown
 	 */
 	public void setMessage(String str) {
-		//this.messageField.setText(str);
 	}
 
 	/**
-	 * Sets the number formater
+	 * Sets the number formater.
 	 */
 	private void setUpFormat() {
 		numberFormat = NumberFormat.getNumberInstance(Locale.UK);
 		numberFormat.setMaximumFractionDigits(0);
 	}
 
-	/** Method which executes the desired action to each command.*/
+	/** {@inheritDoc} */
 	@Override
 	public void actionPerformed(ActionEvent evt) {
 		CommandHolder obj = (CommandHolder) evt.getSource();
 		obj.getCommand().execute();
 	}
 
-	/** Sets the StateButtons of this Interface. */
+	/** 
+	 * Sets the StateButtons of this Interface. 
+	 */
 	public void stateButtons() {
 		InsaneInterface frame = (InsaneInterface) this.getOwner();
 		frame.getStatusBar().setEnabled(false);
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public void update(Observable arg0, Object arg1) {
 		try {
-			//this.setModel( ((XYPlotPathPostp)arg0).getXYPlotModel());
 			this.getView().getController().fit();
-			//this.getView().getDrawingArea().repaint();
 		} catch (Exception e) {
 
 		}
@@ -354,17 +324,20 @@ public class InternalInterfaceXYPlot extends InsaneInternalInterface implements 
 		return model;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public int getModule() {
 		return InsaneConstants.MODULE_POSTPROCESSOR;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public ArrayList<JToolBar> getEastToolBarList() {
 		ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
 		return tbs;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public ArrayList<JMenu> getMenuList() {
 		//Setting Menus
@@ -469,11 +442,11 @@ public class InternalInterfaceXYPlot extends InsaneInternalInterface implements 
 
 		menus.add(menuView);
 		menus.add(menuSettings);
-		//this.stateButtons();
 
 		return menus;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public ArrayList<JToolBar> getNorthToolBarList() {
 		//Setting tool bar
@@ -528,6 +501,7 @@ public class InternalInterfaceXYPlot extends InsaneInternalInterface implements 
 		return tbs;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public ArrayList<JToolBar> getWestToolBarList() {
 		//Setting tool bar
@@ -577,14 +551,17 @@ public class InternalInterfaceXYPlot extends InsaneInternalInterface implements 
 		return tbs;
 	}
 
-	public void setAllLabels(Locale arg0) {
+	/**
+	 * Sets all labels.
+	 * @param currentLocale current locale
+	 */
+	public void setAllLabels(Locale currentLocale) {
 
 	}
 
-	/** Updates the status for the itemMenu Undo/Redo. */
+	/** {@inheritDoc} */
 	@Override
 	public void setStateUndoRedo() {
 	}
 
-	//  *****************************************************************************
 }

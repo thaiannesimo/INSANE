@@ -5,24 +5,23 @@
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
- *
- * Author's email :     insane@dees.ufmg.br
- * Author's Website :   http://www.insane.dees.ufmg.br
- *
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation; either version 2
  * of the License, or any later version.
- *
+ * 
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
- *
+ * 
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
- *
  */
 package br.ufmg.dees.insane.xyplot.controller;
 
@@ -57,7 +56,6 @@ import br.ufmg.dees.insane.xyplot.view.XYPlotViewState;
 
 /**
  * The geometric controller for this application.
- * 
  * @author Samuel Penna, Roque Pitangueira, Flavio Fonseca
  * @since April 2005, last modified October 2007
  */
@@ -75,19 +73,21 @@ public class XYPlotController extends Controller {
 	private AxisComposer axisComposer;
 
 	/**
-	 * The constructor method xyplot_controller, inicializes IView
-	 * 
-	 * @param vs
-	 *                a IView
+	 * The constructor method xyplot_controller, inicializes IView.
+	 * @param vs a IView
 	 * @see XYPlotInterface
 	 */
 	public XYPlotController(IView vs) {
 		this.view = vs;
 	}
 
+	/**
+	 * Constructor method.
+	 */
 	public XYPlotController() {
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public void init() {
 		this.clearComposers();
@@ -107,10 +107,8 @@ public class XYPlotController extends Controller {
 	}
 
 	/**
-	 * The method set XYPlot model
-	 * 
-	 * @param newModel
-	 *                a new XYPlot model
+	 * The method set XYPlot model.
+	 * @param xyPlotModel a new xyPlotModel model
 	 */
 	public void setModel(XYPlot xyPlotModel) {
 		this.xyPlotModel = xyPlotModel;
@@ -119,21 +117,18 @@ public class XYPlotController extends Controller {
 	}
 
 	/**
-	 * The method set XYPlotView
-	 * 
-	 * @param newView
-	 *                a new XYPlotView
+	 * The method set XYPlotView.
+	 * @param newView a new XYPlotView
 	 */
 	public void setView(XYPlotView newView) {
 		this.view = newView;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public void draw(Graphics2D g) {
 		Draw draw;
 		g.setStroke(new BasicStroke(1.0f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-		// view.getDrawingArea().setBackground(this.view.getViewState().bgcolor);
-		// view.getDrawingArea().setGrid(false);
 
 		Rectangle2D.Double lim = this.findMinMax();
 
@@ -142,8 +137,7 @@ public class XYPlotController extends Controller {
 		double xmax = lim.x + lim.width;
 		double ymax = lim.y + lim.height;
 
-		// ********** Draws the plot title
-		// *****************************************************
+		// Draws the plot title
 		double xCentreT = ((XYPlotViewState) this.view.getViewState()).getTitleViewState().getXCenterPosition();
 		double yCentreT = ((XYPlotViewState) this.view.getViewState()).getTitleViewState().getYCenterPosition();
 
@@ -157,15 +151,13 @@ public class XYPlotController extends Controller {
 		g.setColor(((XYPlotViewState) this.view.getViewState()).getTitleViewState().getColor());
 		draw.draw(g);
 
-		// ********* Draws the plot grid
-		// ********************************************
+		// Draws the plot grid
 		if (((XYPlotViewState) this.view.getViewState()).isGridOn()) {
 			g.setStroke(new BasicStroke((float) ((XYPlotViewState) this.view.getViewState()).getGridLineWidth(), BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
 			lim = ((XYPlotViewState) this.view.getViewState()).getGridLimits();
 			g.setColor(((XYPlotViewState) this.view.getViewState()).getGridColor());
 
-			// ******* Draw vertical plot grid lines
-			// ****************************************
+			// Draws vertical plot grid lines
 			double stepX = ((XYPlotViewState) this.view.getViewState()).getGridXInc();
 
 			if (stepX == 0) {
@@ -182,8 +174,7 @@ public class XYPlotController extends Controller {
 				x += stepX;
 			}
 
-			// *********** Draw horizontal plot grid lines
-			// ***************************************
+			// Draws horizontal plot grid lines
 			double stepY = ((XYPlotViewState) this.view.getViewState()).getGridYInc();
 
 			if (stepY == 0) {
@@ -201,8 +192,7 @@ public class XYPlotController extends Controller {
 			}
 		}
 
-		// ********** Draws the plot graphic boundary
-		// **************************************
+		// Draws the plot graphic boundary
 		if (((XYPlotViewState) this.view.getViewState()).isBoundaryOn()) {
 			g.setStroke(new BasicStroke((float) ((XYPlotViewState) this.view.getViewState()).getBoundaryLineWidth(), BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
 			g.setColor(((XYPlotViewState) this.view.getViewState()).getXAxisViewState().getAxisColor());
@@ -233,75 +223,9 @@ public class XYPlotController extends Controller {
 			}
 		}
 
-		// // ***************** Draws the caption
-		// **********************************************
-		// if(((XYPlotViewState)this.view.getViewState()).getCaptionState().isCaptionOn()){
-		//
-		// String[] labelSequences = new String[this.sequences.size()];
-		// String[] labelFont = new String[this.sequences.size()];
-		// int[] labelSize = new int[this.sequences.size()];
-		// byte[] labelStyle = new byte[this.sequences.size()];
-		// // Color titleColor =
-		// ((XYPlotViewState)this.view.getViewState()).getCaptionState().getTitleColor();
-		// Color[] lineColor = new Color[this.sequences.size()];
-		// Color[] markColor = new Color[this.sequences.size()];
-		// Color[] seqColor = new Color[this.sequences.size()];
-		//
-		// for(int i=0;i<this.sequences.size();i++){
-		// labelSequences[i] = xyPlotModel.getSequence(i).getLabel();
-		// labelSize[i] =
-		// ((XYPlotViewState)this.view.getViewState()).getSequenceState(i).getTitleFontSize();
-		// labelFont[i] =
-		// ((XYPlotViewState)this.view.getViewState()).getSequenceState(i).getMarkTextFont();
-		// labelStyle[i] =
-		// ((XYPlotViewState)this.view.getViewState()).getSequenceState(i).getTitleStyle();
-		// lineColor[i] =
-		// ((XYPlotViewState)this.view.getViewState()).getSequenceState(i).getLineColor();
-		// markColor[i] =
-		// ((XYPlotViewState)this.view.getViewState()).getSequenceState(i).getMarkColor();
-		// seqColor[i] =
-		// ((XYPlotViewState)this.view.getViewState()).getSequenceState(i).getTitleColor();
-		// }
-		//
-		// Point locC =
-		// ((XYPlotView)this.view).getDrawingArea().getViewPoint(((XYPlotViewState)this.view.getViewState()).getCaptionState().getXPosition(),((XYPlotViewState)this.view.getViewState()).getCaptionState().getYPosition());
-		// CaptionDraw caption = new
-		// CaptionDraw(locC,"",this.sequences.size(),labelSequences,labelSize);
-		// caption.labelFont=labelFont;
-		// for(int i=0;i<this.sequences.size();i++){
-		// //caption.mark[i] = markCaption[i];
-		// caption.markSize[i] =
-		// ((XYPlotViewState)this.view.getViewState()).getSequenceState(i).getMarkSize();
-		// caption.lineWidth[i] =
-		// (float)((XYPlotViewState)this.view.getViewState()).getSequenceState(i).getLineWidth();
-		// }
-		//
-		// caption.title =
-		// ((XYPlotViewState)this.view.getViewState()).getCaptionState().getTitle();
-		// caption.titleFont =
-		// ((XYPlotViewState)this.view.getViewState()).getCaptionState().getTitleFont();
-		// caption.titleSize =
-		// ((XYPlotViewState)this.view.getViewState()).getCaptionState().getTitleSize();
-		// caption.titleStyle =
-		// ((XYPlotViewState)this.view.getViewState()).getCaptionState().getTitleStyle();
-		// caption.titleColor =
-		// ((XYPlotViewState)this.view.getViewState()).getCaptionState().getTitleColor();
-		// caption.captionOn =
-		// ((XYPlotViewState)this.view.getViewState()).getCaptionState().isTitleOn();
-		// caption.lineColor = lineColor;
-		// caption.markColor = markColor;
-		// caption.labelStyle = labelStyle;
-		// caption.labelColor = seqColor;
-		// //caption.gList = gList;
-		// caption.setLocation(locC);
-		//
-		// // // float[] captionDash = new float[this.sequences.size()];
-		// caption.draw(g);
-		//
-		// }
-
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public void fit() {
 		// Calculating bounds
@@ -322,66 +246,91 @@ public class XYPlotController extends Controller {
 		return xyPlotModel;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public void add(Object obj) {
 
 	}
 
+	/**
+	 * Returns if this controller contais a control point.
+	 * @param po a control point
+	 * @return if this controller contais a control point
+	 */
 	public boolean containsControl(Point2D po) {
 		return false;
 	}
 
+	/**
+	 * Returns if this controller contais a Point2D.
+	 * @param po a control point
+	 * @return if this controller contais a Point2D
+	 */
 	public boolean contains(Point2D po) {
 		return false;
 	}
-
+	
+	/**
+	 * Returns if this controller contais a point.
+	 * @param po a control point
+	 * @return if this controller contais a point
+	 */
 	public boolean contains(Point po) {
 		return false;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public boolean contains(IPoint3d po) {
 		return false;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public Point pick(Point p) {
 		return p;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public void remove(Object obj) {
 
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public List<ArrayList<Object>> removeSelection() {
 
 		return null;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public void removeAll() {
-
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public void select(Point p) {
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public void selectAll() {
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public void unSelectAll() {
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public ArrayList<Object> getSelection() {
 		return selections;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public void compose() {
 		Iterator<Composable> it = this.getComposers().iterator();
@@ -395,30 +344,39 @@ public class XYPlotController extends Controller {
 		// Title
 		double xCentreT = ((XYPlotViewState) this.view.getViewState()).getTitleViewState().getXCenterPosition();
 		double yCentreT = ((XYPlotViewState) this.view.getViewState()).getTitleViewState().getYCenterPosition();
-		// Point locT =
-		// ((XYPlotView)this.view).getDrawingArea().getViewPoint(xCentreT,
-		// yCentreT);
 		this.title = new XYTitleDraw(((XYPlotView) this.view).getDrawingArea().getViewPoint(xCentreT, yCentreT).x, ((XYPlotView) this.view).getDrawingArea().getViewPoint(xCentreT, yCentreT).y);
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public Object get(Point2D po) {
 		return null;
 	}
 
+	/**
+	 * Returns point data.
+	 * @param po a point
+	 * @return point data
+	 */
 	public String getPointData(Point po) {
 		return null;
 	}
 
+	/**
+	 * Returns an object.
+	 * @return an object
+	 */
 	public Object get() {
 		return null;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public boolean isSelected() {
 		return false;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public Rectangle2D.Double findMinMax() {
 		double xMin = this.xyPlotModel.getAxis(0).getP1().getX();
@@ -460,10 +418,10 @@ public class XYPlotController extends Controller {
 		Rectangle2D.Double limits = new Rectangle2D.Double(xMin, yMin, xMax, yMax);
 		return limits;
 
-	}// Enf of findMinMax()
+	}
 
 	/**
-	 * method to set the default plot view
+	 * method to set the default plot view.
 	 */
 	public void setDefaultView() {
 
@@ -494,7 +452,7 @@ public class XYPlotController extends Controller {
 		vs.setGridIncrements(this.xyPlotModel.getAxis(0).getMainMark(), this.xyPlotModel.getAxis(1).getMainMark());
 		vs.setGridIncrements(vs.getGridXInc(), vs.getGridYInc());
 
-		// ********sets the plot title view
+		// Sets the plot title view
 		if (this.xyPlotModel.getAxis(0).getP1().getX() >= 0 && this.xyPlotModel.getAxis(0).getP2().getX() > 0) {
 			((XYPlotViewState) this.view.getViewState()).getTitleViewState().setXCenterPosition((0.5 * (this.xyPlotModel.getAxis(0).getP2().getX() - this.xyPlotModel.getAxis(0).getP1().getX())));
 
@@ -542,8 +500,6 @@ public class XYPlotController extends Controller {
 
 		tvs.setXCenterPosition(xCentreT);
 		tvs.setYCenterPosition(yCentreT * 1.1);
-		// ********************************
-		// limits = this.AxisPositions();
 
 		AxisViewState xvs = ((XYPlotViewState) this.view.getViewState()).getXAxisViewState();
 		xvs.setAxisOn(true);
@@ -554,24 +510,31 @@ public class XYPlotController extends Controller {
 		xvs.setMarksOn(true);
 		xvs.setMarkTextFont("Arial");
 
-		if (this.xyPlotModel.getAxis(1).getP1().getX() == 0 & this.xyPlotModel.getAxis(1).getP2().getX() > 0)
+		if (this.xyPlotModel.getAxis(1).getP1().getX() == 0 & this.xyPlotModel.getAxis(1).getP2().getX() > 0) {
 			xvs.setMarkTextPlace(MarkDraw.SOUTH);
-		if (this.xyPlotModel.getAxis(1).getP1().getX() > 0 & this.xyPlotModel.getAxis(1).getP2().getX() == 0)
+		}
+		if (this.xyPlotModel.getAxis(1).getP1().getX() > 0 & this.xyPlotModel.getAxis(1).getP2().getX() == 0) {
 			xvs.setMarkTextPlace(MarkDraw.SOUTH);
-		if (this.xyPlotModel.getAxis(1).getP1().getX() > 0 & this.xyPlotModel.getAxis(1).getP2().getX() > 0)
+		}
+		if (this.xyPlotModel.getAxis(1).getP1().getX() > 0 & this.xyPlotModel.getAxis(1).getP2().getX() > 0) {
 			xvs.setMarkTextPlace(MarkDraw.SOUTH);
-		if (this.xyPlotModel.getAxis(1).getP1().getX() < 0 & this.xyPlotModel.getAxis(1).getP2().getX() > 0)
+		}
+		if (this.xyPlotModel.getAxis(1).getP1().getX() < 0 & this.xyPlotModel.getAxis(1).getP2().getX() > 0) {
 			xvs.setMarkTextPlace(MarkDraw.SOUTH);
-
-		if (this.xyPlotModel.getAxis(1).getP1().getX() == 0 & this.xyPlotModel.getAxis(1).getP2().getX() < 0)
+		}
+		if (this.xyPlotModel.getAxis(1).getP1().getX() == 0 & this.xyPlotModel.getAxis(1).getP2().getX() < 0) {
 			xvs.setMarkTextPlace(MarkDraw.NORTH);
-		if (this.xyPlotModel.getAxis(1).getP1().getX() < 0 & this.xyPlotModel.getAxis(1).getP2().getX() == 0)
+		}
+		if (this.xyPlotModel.getAxis(1).getP1().getX() < 0 & this.xyPlotModel.getAxis(1).getP2().getX() == 0) {
 			xvs.setMarkTextPlace(MarkDraw.NORTH);
-		if (this.xyPlotModel.getAxis(1).getP1().getX() > 0 & this.xyPlotModel.getAxis(1).getP2().getX() < 0)
+		}
+		if (this.xyPlotModel.getAxis(1).getP1().getX() > 0 & this.xyPlotModel.getAxis(1).getP2().getX() < 0) {
 			xvs.setMarkTextPlace(MarkDraw.NORTH);
-		if (this.xyPlotModel.getAxis(1).getP1().getX() > 0 & this.xyPlotModel.getAxis(1).getP2().getX() < 0)
+		}
+		if (this.xyPlotModel.getAxis(1).getP1().getX() > 0 & this.xyPlotModel.getAxis(1).getP2().getX() < 0) {
 			xvs.setMarkTextPlace(MarkDraw.NORTH);
-
+		}
+		
 		xvs.setMarkTextSize(10);
 		xvs.setMarkTextStyle((byte) 1);
 		xvs.setTitleTextAngle(0.0);
@@ -668,15 +631,6 @@ public class XYPlotController extends Controller {
 		}
 
 		CaptionState cptvs = ((XYPlotViewState) this.view.getViewState()).getCaptionState();
-		// Rectangle2D.Double caplim =
-		// ((XYPlotViewState)this.view.getViewState()).getGridLimits();
-		/*
-		 * double xmin = caplim.x this.findGridMinMax().getX() double ymin =
-		 * caplim.y; double xmax = caplim.x + caplim.width; double ymax =
-		 * caplim.y + caplim.height;
-		 */
-		// double xmin = this.findGridMinMax().getX();
-		// double ymin = this.findGridMinMax().getY();
 		double xmax = this.findMinMax().getX() + this.findMinMax().width;
 		double ymax = this.findMinMax().getY() + this.findMinMax().height;
 
@@ -686,26 +640,24 @@ public class XYPlotController extends Controller {
 		cptvs.setTitleColor(Color.BLACK);
 		cptvs.setTitleStyle((byte) 1);
 		cptvs.isCaptionOn();
-		// this.view.getViewState().setLimits(this.findMinMax());
-		// this.fit();
-
+		
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public Vertex computeBarycenter() {
-		// TODO Auto-generated method stub
 		return null;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public Vertex getBarycenter() {
-		// TODO Auto-generated method stub
 		return null;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public void setBarycenter(Vertex barycenter) {
-		// TODO Auto-generated method stub
 	}
 
 }

@@ -5,24 +5,23 @@
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
- *
- * Author's email :     insane@dees.ufmg.br
- * Author's Website :   http://www.insane.dees.ufmg.br
- *
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation; either version 2
  * of the License, or any later version.
- *
+ * 
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
- *
+ * 
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
- *
  */
 package br.ufmg.dees.insane.xyplot.view.command;
 
@@ -33,8 +32,6 @@ import javax.swing.JInternalFrame;
 import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.view.DrawingArea;
-import br.ufmg.dees.insane.commons.view.Interface;
 import br.ufmg.dees.insane.xyplot.view.InternalInterfaceXYPlot;
 
 /**
@@ -51,58 +48,42 @@ import br.ufmg.dees.insane.xyplot.view.InternalInterfaceXYPlot;
  * drawingArea.setClickedCommand(selectCmd);
  *</pre>
  *
- * @author Fonseca, Flavio & Pitangueira, Roque & Penna, Samuel
- * @see    DrawingArea#getViewPoint
+ * @author Flavio Fonseca, Roque Pitangueira, Samuel Penna
  */
 public class SelectCommand implements Command {
-    
-    private InternalInterfaceXYPlot parent;
-    
-//*****************************************************************************
-	
-    /**
-     * Creates new SelectCommand and gets the
-     * DrawingArea from parent.
-     *
-     * @param   parent The parent JFrame
-     * @see    Interface#getDrawing
-     */
-    public SelectCommand(JInternalFrame parent) {
-        this.parent = (InternalInterfaceXYPlot)parent;
-    }
-	
-    /**
-     * Gets the DrawingArea current view point and calls
-     * the "select" method on Controller.
-     * Repaints drawing in order to color selection.
-     *
-     * @see    Interface#getController
-     */
-    public void execute() {
-        try{
-            Point p = parent.getView().getDrawingArea().getViewPoint();
-            parent.getView().getController().select(p);
-            parent.getView().getDrawingArea().repaint();
-        }catch (Exception e) {
-            Toolkit.getDefaultToolkit().beep();
-            System.out.print(e.toString());
-            JOptionPane.showMessageDialog(parent, e.toString(), "ERROR Message", JOptionPane.ERROR_MESSAGE);
-        }
-    }
-    
-//*****************************************************************************
-	
-    /**
-     * Impossible to undo - not implemented.
-     */
-    public void undo() {}
-    
-//*****************************************************************************
-	
-    /**
-     * Impossible to redo - not implemented.
-     */
-    public void redo() {}
-    
-//*****************************************************************************
+
+	private final InternalInterfaceXYPlot parent;
+
+	/**
+	 * Creates new SelectCommand.
+	 * @param   parent The parent JFrame
+	 */
+	public SelectCommand(JInternalFrame parent) {
+		this.parent = (InternalInterfaceXYPlot) parent;
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public void execute() {
+		try {
+			Point p = parent.getView().getDrawingArea().getViewPoint();
+			parent.getView().getController().select(p);
+			parent.getView().getDrawingArea().repaint();
+		} catch (Exception e) {
+			Toolkit.getDefaultToolkit().beep();
+			System.out.print(e.toString());
+			JOptionPane.showMessageDialog(parent, e.toString(), "ERROR Message", JOptionPane.ERROR_MESSAGE);
+		}
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public void undo() {
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public void redo() {
+	}
+
 }

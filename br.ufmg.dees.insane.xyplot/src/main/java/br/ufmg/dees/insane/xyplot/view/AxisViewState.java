@@ -5,24 +5,23 @@
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
- *
- * Author's email :     insane@dees.ufmg.br
- * Author's Website :   http://www.insane.dees.ufmg.br
- *
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation; either version 2
  * of the License, or any later version.
- *
+ * 
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
- *
+ * 
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
- *
  */
 package br.ufmg.dees.insane.xyplot.view;
 
@@ -34,322 +33,292 @@ import br.ufmg.dees.insane.draw.MarkDraw;
 
 /**
  * A class representing the state of the model.
- * @author  	Penna, Samuel & Pitangueira, Roque
+ * @author Sameul Penna, Roque Pitangueira
  * @see xyplot_view.InternalInterfaceXYPlot
  * @see xyplot_view.DrawingArea
- * @since    april 2005
+ * @since April 2005
  */
-public class AxisViewState implements Serializable{
+public class AxisViewState implements Serializable {
 
-    /**
-     * Comment for <code>serialVersionUID</code>
-     */
-    private static final long serialVersionUID = 1L;
+	private static final long serialVersionUID = 1L;
 
-    private String label;
-    private Color axisColor = Color.YELLOW;
-    private Color titleColor = Color.YELLOW;
-    private boolean isAxisOn = true;
-    private boolean isTitleOn = true;
-    private boolean isMarksOn = true;
-    private boolean isMarksTextOn = true;
+	private String label;
+	private Color axisColor = Color.YELLOW;
+	private Color titleColor = Color.YELLOW;
+	private boolean isAxisOn = true;
+	private boolean isTitleOn = true;
+	private boolean isMarksOn = true;
+	private boolean isMarksTextOn = true;
 
-    private int markSize = 10;
-    private int markTextSize = 10;
-    private byte markTextPlace = MarkDraw.SOUTH;
-    private String markTextFont = "Arial";
-    private byte markTextStyle = Font.ITALIC;
+	private int markSize = 10;
+	private int markTextSize = 10;
+	private byte markTextPlace = MarkDraw.SOUTH;
+	private String markTextFont = "Arial";
+	private byte markTextStyle = Font.ITALIC;
 
-    private double titleXCenter = 2.0;
-    private double titleYCenter = 2.0;
-    private double titleTextAngle = Math.PI / 4;
-    private int titleTextSize = 12;
-    private String titleTextFont = "Arial";
-    private byte titleTextStyle = Font.HANGING_BASELINE;
+	private double titleXCenter = 2.0;
+	private double titleYCenter = 2.0;
+	private double titleTextAngle = Math.PI / 4;
+	private int titleTextSize = 12;
+	private String titleTextFont = "Arial";
+	private byte titleTextStyle = Font.HANGING_BASELINE;
 
-    /**
-     * The class constructor 
-     */
-    public AxisViewState(){
-    }
+	/**
+	 * The class constructor.
+	 */
+	public AxisViewState() {
+	}
 
-    /**
-     * @return  Returns the axisColor.
-     * @uml.property  name="axisColor"
-     */
-    public Color getAxisColor() {
-        return axisColor;
-    }
+	/**
+	 * @return the axisColor.
+	 */
+	public Color getAxisColor() {
+		return axisColor;
+	}
 
-    public Color getAxisTitleColor() {
-        return titleColor;
-    }
+	/**
+	 * @return the axis title color
+	 */
+	public Color getAxisTitleColor() {
+		return titleColor;
+	}
 
-    /**
-     * @return
-     * @uml.property  name="isAxisOn"
-     */
-    public boolean isAxisOn() {
-        return isAxisOn;
-    }
+	/**
+	 * @return if axis is on
+	 */
+	public boolean isAxisOn() {
+		return isAxisOn;
+	}
 
-    /**
-     * @return
-     * @uml.property  name="isMarksOn"
-     */
-    public boolean isMarksOn() {
-        return isMarksOn;
-    }
+	/**
+	 * @return if marks is on
+	 */
+	public boolean isMarksOn() {
+		return isMarksOn;
+	}
 
-    /**
-     * @return
-     * @uml.property  name="isMarksTextOn"
-     */
-    public boolean isMarksTextOn() {
-        return isMarksTextOn;
-    }
+	/**
+	 * @return if marks text is on
+	 */
+	public boolean isMarksTextOn() {
+		return isMarksTextOn;
+	}
 
-    /**
-     * @return
-     * @uml.property  name="isTitleOn"
-     */
-    public boolean isTitleOn() {
-        return isTitleOn;
-    }
+	/**
+	 * @return if title is on
+	 */
+	public boolean isTitleOn() {
+		return isTitleOn;
+	}
 
-    /**
-     * @return  Returns the markSize.
-     * @uml.property  name="markSize"
-     */
-    public int getMarkSize() {
-        return markSize;
-    }
+	/**
+	 * @return the markSize.
+	 */
+	public int getMarkSize() {
+		return markSize;
+	}
 
-    /**
-     * @return  Returns the markTextPlace.
-     * @uml.property  name="markTextPlace"
-     */
-    public byte getMarkTextPlace() {
-        return markTextPlace;
-    }
+	/**
+	 * @return the markTextPlace.
+	 */
+	public byte getMarkTextPlace() {
+		return markTextPlace;
+	}
 
-    /**
-     * @return  Returns the markTextSize.
-     * @uml.property  name="markTextSize"
-     */
-    public int getMarkTextSize() {
-        return markTextSize;
-    }
+	/**
+	 * @return the markTextSize.
+	 */
+	public int getMarkTextSize() {
+		return markTextSize;
+	}
 
-    /**
-     * @return  Returns the markTextFont.
-     * @uml.property  name="markTextFont"
-     */
-    public String getMarkTextFont() {
-        return markTextFont;
-    }
+	/**
+	 * @return the markTextFont.
+	 */
+	public String getMarkTextFont() {
+		return markTextFont;
+	}
 
-    /**
-     * @return  Returns the markTextStyle.
-     * @uml.property  name="markTextStyle"
-     */
-    public byte getMarkTextStyle() {
-        return markTextStyle;
-    }
+	/**
+	 * @return the markTextStyle.
+	 */
+	public byte getMarkTextStyle() {
+		return markTextStyle;
+	}
 
-    /**
-     * @return  Returns the titleXCenter.
-     * @uml.property  name="titleXCenter"
-     */
-    public double getTitleXCenter() {
-        return titleXCenter;
-    }
+	/**
+	 * @return the titleXCenter.
+	 */
+	public double getTitleXCenter() {
+		return titleXCenter;
+	}
 
-    /**
-     * @return  Returns the titleYCenter.
-     * @uml.property  name="titleYCenter"
-     */
-    public double getTitleYCenter() {
-        return titleYCenter;
-    }
+	/**
+	 * @return the titleYCenter.
+	 */
+	public double getTitleYCenter() {
+		return titleYCenter;
+	}
 
-    /**
-     * @return  Returns the titleTextAngle.
-     * @uml.property  name="titleTextAngle"
-     */
-    public double getTitleTextAngle() {
-        return titleTextAngle;
-    }
+	/**
+	 * @return the titleTextAngle.
+	 */
+	public double getTitleTextAngle() {
+		return titleTextAngle;
+	}
 
-    /**
-     * @return  Returns the titleTextSize.
-     * @uml.property  name="titleTextSize"
-     */
-    public int getTitleTextSize() {
-        return titleTextSize;
-    }
+	/**
+	 * @return the titleTextSize.
+	 */
+	public int getTitleTextSize() {
+		return titleTextSize;
+	}
 
-    /**
-     * @return  Returns the titleTextFont.
-     * @uml.property  name="titleTextFont"
-     */
-    public String getTitleTextFont() {
-        return titleTextFont;
-    }
+	/**
+	 * @return the titleTextFont.
+	 */
+	public String getTitleTextFont() {
+		return titleTextFont;
+	}
 
-    /**
-     * @return  Returns the titleTextStyle.
-     * @uml.property  name="titleTextStyle"
-     */
-    public byte getTitleTextStyle() {
-        return titleTextStyle;
-    }
+	/**
+	 * @return the titleTextStyle.
+	 */
+	public byte getTitleTextStyle() {
+		return titleTextStyle;
+	}
 
-    /**
-     * @param axisColor  The axisColor to set.
-     * @uml.property  name="axisColor"
-     */
-    public void setAxisColor(Color c) {
-        this.axisColor = c;
-    }
+	/**
+	 * @param c The axisColor to set.
+	 */
+	public void setAxisColor(Color c) {
+		this.axisColor = c;
+	}
 
-    public void setAxisTitleColor(Color c) {
-        this.titleColor = c;
-    }
+	/**
+	 * @param c The axisTitleColor to set.
+	 */
+	public void setAxisTitleColor(Color c) {
+		this.titleColor = c;
+	}
 
-    /**
-     * @param isAxisOn  The isAxisOn to set.
-     * @uml.property  name="isAxisOn"
-     */
-    public void setAxisOn(boolean m) {
-        this.isAxisOn = m;
-    }
+	/**
+	 * @param m The isAxisOn to set.
+	 */
+	public void setAxisOn(boolean m) {
+		this.isAxisOn = m;
+	}
 
-    /**
-     * @param isTitleOn  The isTitleOn to set.
-     * @uml.property  name="isTitleOn"
-     */
-    public void setTitleOn(boolean m) {
-        this.isTitleOn = m;
-    }
+	/**
+	 * @param m The isTitleOn to set.
+	 */
+	public void setTitleOn(boolean m) {
+		this.isTitleOn = m;
+	}
 
-    /**
-     * @param isMarksOn  The isMarksOn to set.
-     * @uml.property  name="isMarksOn"
-     */
-    public void setMarksOn(boolean m) {
-        this.isMarksOn = m;
-    }
+	/**
+	 * @param m The isMarksOn to set.
+	 */
+	public void setMarksOn(boolean m) {
+		this.isMarksOn = m;
+	}
 
-    /**
-     * @param isMarksTextOn  The isMarksTextOn to set.
-     * @uml.property  name="isMarksTextOn"
-     */
-    public void setMarksTextOn(boolean m) {
-        this.isMarksTextOn = m;
-    }
+	/**
+	 * @param m The isMarksTextOn to set.
+	 */
+	public void setMarksTextOn(boolean m) {
+		this.isMarksTextOn = m;
+	}
 
-    /**
-     * @param markSize  The markSize to set.
-     * @uml.property  name="markSize"
-     */
-    public void setMarkSize(int ms) {
-        this.markSize = ms;
-    }
+	/**
+	 * @param ms The markSize to set.
+	 */
+	public void setMarkSize(int ms) {
+		this.markSize = ms;
+	}
 
-    /**
-     * @param markTextPlace  The markTextPlace to set.
-     * @uml.property  name="markTextPlace"
-     */
-    public void setMarkTextPlace(byte mtp) {
-        this.markTextPlace = mtp;
-    }
+	/**
+	 * @param mtp The markTextPlace to set.
+	 */
+	public void setMarkTextPlace(byte mtp) {
+		this.markTextPlace = mtp;
+	}
 
-    /**
-     * @param markTextSize  The markTextSize to set.
-     * @uml.property  name="markTextSize"
-     */
-    public void setMarkTextSize(int mts) {
-        this.markTextSize = mts;
-    }
+	/**
+	 * @param mts The markTextSize to set.
+	 */
+	public void setMarkTextSize(int mts) {
+		this.markTextSize = mts;
+	}
 
-    /**
-     * @param markTextFont  The markTextFont to set.
-     * @uml.property  name="markTextFont"
-     */
-    public void setMarkTextFont(String mtf) {
-        this.markTextFont = mtf;
-    }
+	/**
+	 * @param mtf The markTextFont to set.
+	 */
+	public void setMarkTextFont(String mtf) {
+		this.markTextFont = mtf;
+	}
 
-    /**
-     * @param titleTextFont  The titleTextFont to set.
-     * @uml.property  name="titleTextFont"
-     */
-    public void setTitleTextFont(String t) {
-        this.titleTextFont = t;
-    }
+	/**
+	 * @param t The titleTextFont to set.
+	 */
+	public void setTitleTextFont(String t) {
+		this.titleTextFont = t;
+	}
 
-    /**
-     * @param markTextStyle  The markTextStyle to set.
-     * @uml.property  name="markTextStyle"
-     */
-    public void setMarkTextStyle(byte mts) {
-        this.markTextStyle = mts;
-    }
+	/**
+	 * @param mts The markTextStyle to set.
+	 */
+	public void setMarkTextStyle(byte mts) {
+		this.markTextStyle = mts;
+	}
 
-    /**
-     * @param titleXCenter  The titleXCenter to set.
-     * @uml.property  name="titleXCenter"
-     */
-    public void setTitleXCenter(double xc) {
-        this.titleXCenter = xc;
-    }
+	/**
+	 * @param xc The titleXCenter to set.
+	 */
+	public void setTitleXCenter(double xc) {
+		this.titleXCenter = xc;
+	}
 
-    /**
-     * @param titleYCenter  The titleYCenter to set.
-     * @uml.property  name="titleYCenter"
-     */
-    public void setTitleYCenter(double yc) {
-        this.titleYCenter = yc;
-    }
+	/**
+	 * @param yc The titleYCenter to set.
+	 */
+	public void setTitleYCenter(double yc) {
+		this.titleYCenter = yc;
+	}
 
-    /**
-     * @param titleTextAngle  The titleTextAngle to set.
-     * @uml.property  name="titleTextAngle"
-     */
-    public void setTitleTextAngle(double a) {
-        this.titleTextAngle = a;
-    }
+	/**
+	 * @param a The titleTextAngle to set.
+	 */
+	public void setTitleTextAngle(double a) {
+		this.titleTextAngle = a;
+	}
 
-    /**
-     * @param titleTextSize  The titleTextSize to set.
-     * @uml.property  name="titleTextSize"
-     */
-    public void setTitleTextSize(int titleTextSize) {
-        this.titleTextSize = titleTextSize;
-    }
+	/**
+	 * @param titleTextSize  The titleTextSize to set.
+	 */
+	public void setTitleTextSize(int titleTextSize) {
+		this.titleTextSize = titleTextSize;
+	}
 
-    /**
-     * @param titleTextStyle  The titleTextStyle to set.
-     * @uml.property  name="titleTextStyle"
-     */
-    public void setTitleTextStyle(byte titleTextStyle) {
-        this.titleTextStyle = titleTextStyle;
-    }
+	/**
+	 * @param titleTextStyle  The titleTextStyle to set.
+	 */
+	public void setTitleTextStyle(byte titleTextStyle) {
+		this.titleTextStyle = titleTextStyle;
+	}
 
-    /**
-     * @return  Returns the label.
-     * @uml.property  name="label"
-     */
-    public String getLabel() {
-        return label;
-    }
+	/**
+	 * @return  Returns the label.
+	 */
+	public String getLabel() {
+		return label;
+	}
 
-    /**
-     * @param label  The label to set.
-     * @uml.property  name="label"
-     */
-    public void setLabel(String label) {
-        this.label = label;
-    }
+	/**
+	 * @param label  The label to set.
+	 */
+	public void setLabel(String label) {
+		this.label = label;
+	}
+	
 }
