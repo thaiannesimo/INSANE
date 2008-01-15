@@ -25,6 +25,8 @@
  */
 package br.ufmg.dees.insane.ui.rich.mesh.controller;
 
+import java.awt.Color;
+import java.awt.FontMetrics;
 import java.awt.Graphics2D;
 import java.awt.Point;
 import java.awt.geom.Point2D;
@@ -37,12 +39,15 @@ import br.ufmg.dees.insane.commons.visualizable.ElementLoadVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.ElementLoadDraw;
+import br.ufmg.dees.insane.draw.StringLoadDraw;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
 import br.ufmg.dees.insane.model.prep.mesh.load.MeshElementLoad;
 import br.ufmg.dees.insane.model.prep.mesh.load.MeshLoading;
 import br.ufmg.dees.insane.model.prep.mesh.load.MeshPointLoad;
+import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.IValue;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
@@ -60,7 +65,7 @@ public class ElementLineLoadsComposer implements Composable {
 	private ArrayList<Draw>			lineLoadsDrawList;
 	private ElementLoadVisualizable	lineLoadVisualizable;
 	private int nPoints;
-	public static final String		LINELOADS_COMPOSER	= "NODELOADS_COMPOSER";
+	public static final String		LINELOADS_COMPOSER	= "LINELOADS_COMPOSER";
 
 // ****************************************************************************
 
@@ -87,48 +92,61 @@ public class ElementLineLoadsComposer implements Composable {
 	/** {@inheritDoc} */
 	public void compose() {
 		lineLoadsDrawList = new ArrayList<Draw>();
-		//ArrayList<IValue> allValueList = new ArrayList<IValue>();
 		
 		PlanarSubdivision plnSub = meshPrepModel.getDataStructure().getPlanarSubdivision();
 
-		ArrayList<MeshLoading> loadingList = meshPrepModel.getLoadingList();
-
-		ListIterator<Face> itrEl = plnSub.getFaceList().listIterator();
-		while (itrEl.hasNext()) {
-			Face elem = itrEl.next();
-			
-			int nLoads = loadingList.size();
-			for (int i = 0; i < nLoads; i++) {
-				MeshLoading currentLoading = loadingList.get(i);
-				
-				if (currentLoading.getIsVisible()) {
-					ArrayList<MeshElementLoad> elemLineLoadList = currentLoading.getElmLineLoads().get(elem.getId());
-					if (elemLineLoadList != null) {
-						
-						int nLineLoads = elemLineLoadList.size();
-						for (int j = 0; j < nLineLoads; j++) {
-							MeshElementLoad elemLoad = elemLineLoadList.get(j);
-							
-							
-							ArrayList<MeshPointLoad> pointLoadList = elemLoad.getPointLoadsList();
-							MeshPointLoad mpl1 = pointLoadList.get(0);
-							MeshPointLoad mpl2 = pointLoadList.get(1);
-							ArrayList<IValue> valueList = getPointLoadValues(mpl1, mpl2);
-							
-							if (!valueList.isEmpty()) {
-								for (int m = 0; m < valueList.size(); m++) {
-									IValue value = valueList.get(m);
-									ElementLoadDraw draw = new ElementLoadDraw(value, this.view);
-									draw.setLoadColor(currentLoading.getColor());
-									lineLoadsDrawList.add(draw);
-								}
-							}
-						} 
-					} 
-				}
-			} 
+		// Composing the loads applied on boundaries of plane elements.
+		ListIterator<Edge> itr1 = plnSub.getEdgeList().listIterator();
+		while (itr1.hasNext()) {
+			Edge elem = itr1.next();
+			this.makeLineLoadsDraw(elem.getId());
 		} 
+		
+		// Composing the loads applied on elements.
+		ListIterator<Face> itr2 = plnSub.getFaceList().listIterator();
+		while (itr2.hasNext()) {
+			Face elem = itr2.next();
+			this.makeLineLoadsDraw(elem.getId());
+		}
+	}
 
+// ****************************************************************************
+	
+	/**
+	 * Makes the line loads draw list.
+	 * @param idElem The id of the element.
+	 */
+	private void makeLineLoadsDraw(String idElem) {
+		ArrayList<MeshLoading> loadingList = meshPrepModel.getLoadingList();
+		
+		int nLoads = loadingList.size();
+		for (int i = 0; i < nLoads; i++) {
+			MeshLoading currentLoading = loadingList.get(i);
+			
+			if (currentLoading.getIsVisible()) {
+				ArrayList<MeshElementLoad> elemLineLoadList = currentLoading.getElmLineLoads().get(idElem);
+				if (elemLineLoadList != null) {
+					int nLineLoads = elemLineLoadList.size();
+					for (int j = 0; j < nLineLoads; j++) {
+						MeshElementLoad elemLoad = elemLineLoadList.get(j);
+
+						ArrayList<MeshPointLoad> pointLoadList = elemLoad.getPointLoadsList();
+						MeshPointLoad mpl1 = pointLoadList.get(0);
+						MeshPointLoad mpl2 = pointLoadList.get(1);
+						ArrayList<IValue> valueList = getPointLoadValues(mpl1, mpl2);
+						
+						if (!valueList.isEmpty()) {
+							for (int m = 0; m < valueList.size(); m++) {
+								IValue value = valueList.get(m);
+								ElementLoadDraw draw = new ElementLoadDraw(value, this.view);
+								draw.setLoadColor(currentLoading.getColor());
+								lineLoadsDrawList.add(draw);
+							}
+						}
+					} 
+				} 
+			}
+		} 
 	}
 	
 // ****************************************************************************
@@ -243,7 +261,61 @@ public class ElementLineLoadsComposer implements Composable {
 		while (itr.hasNext()) {
 			ElementLoadDraw draw = (ElementLoadDraw) itr.next();
 			draw.draw(g);
+			
+			// Drawing the label
+			IValue value = draw.getValue();
+			String key = value.getLabel();
+			double fx = value.getValues().get(0);
+			double fy = value.getValues().get(1);
+			Point p0 = InquiryView.getPointTransformed(this.view, value.getPoints().get(0));
+			Point p1 = InquiryView.getPointTransformed(this.view, value.getPoints().get(value.getPoints().size() - 1));
+			Point pc = new Point((p0.x + p1.x) / 2, (p0.y + p1.y) / 2);
+
+			if ((key.equals("Dx")) && (fx != 0 && fy != 0)) {
+				double angle = Math.PI / 2;
+				String loadTxt = "Fx= " + value.getValues().get(0) + " / " + value.getValues().get(1);
+				this.drawLabel(g, loadTxt, angle, draw.getLoadColor(), pc);
+			}
+			
+			if ((key.equals("Dy")) && (fx != 0 && fy != 0)) {
+				double angle = 0;
+				String loadTxt = "Fy= " + value.getValues().get(0) + " / " + value.getValues().get(1);
+				this.drawLabel(g, loadTxt, angle, draw.getLoadColor(), pc);
+			}
 		}
+	}
+	
+// ****************************************************************************
+	
+	
+	/**
+	 * Draws the load value.
+	 * @param g The Graphics2D
+	 * @param loadTxt The load text
+	 * @param angle The angle
+	 * @param loadColor The Color
+	 * @param pc The center point
+	 */
+	private void drawLabel(Graphics2D g, String loadTxt, double angle, 
+			               Color loadColor, Point pc) {
+		
+		StringLoadDraw strLoad = new StringLoadDraw();
+		strLoad.setString(loadTxt);
+		strLoad.setCentre(pc);
+		
+		FontMetrics metrics = g.getFontMetrics();
+		int txtWidth = metrics.stringWidth(loadTxt);
+		if (angle == 0) {
+			strLoad.setLocation(new Point(pc.x - txtWidth / 2, pc.y - 50));
+		} else {
+			strLoad.setLocation(new Point(pc.x - txtWidth / 2, pc.y + 60));
+		}
+
+		strLoad.setLabelOn(lineLoadVisualizable.isLabelOn());
+		strLoad.setFontSize(lineLoadVisualizable.getLabelSize());
+		strLoad.setStrColor(loadColor);
+		strLoad.setAngle(angle);
+		strLoad.draw(g);
 	}
 
 // ****************************************************************************

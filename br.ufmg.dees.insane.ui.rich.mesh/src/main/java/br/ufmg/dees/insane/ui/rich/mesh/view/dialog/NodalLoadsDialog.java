@@ -297,7 +297,10 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
 				currentLoading.setNodalValues(no, dpv);
 			}
 		}
-		intFrame.getController().getMeshModel().update();
+		meshModel.setIsModified(true);
+		intFrame.setTitle("<+>  " + meshModel.getName() + " - " + intFrame.getName());
+		intFrame.getController().composeOnlyLoads();
+		intFrame.getView().getDrawingArea().repaint();
 	}
 
 // ****************************************************************************

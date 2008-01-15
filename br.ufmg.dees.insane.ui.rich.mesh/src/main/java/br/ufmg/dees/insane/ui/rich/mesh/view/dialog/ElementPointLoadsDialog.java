@@ -29,7 +29,6 @@ import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.JTextField;
 import javax.swing.ListSelectionModel;
-import javax.swing.ScrollPaneConstants;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
 import javax.swing.table.DefaultTableModel;
@@ -486,7 +485,9 @@ public class ElementPointLoadsDialog extends JDialog implements ActionListener {
 					ptLoadlist.remove(sel);
 				}
 			}
-			controller.getMeshModel().update();
+			meshModel.setIsModified(true);
+			intFrame.setTitle("<+>  " + meshModel.getName() + " - " + intFrame.getName());
+    		controller.composeOnlyLoads();
 
 			tableModel.removeRow(sel);
 
@@ -540,7 +541,10 @@ public class ElementPointLoadsDialog extends JDialog implements ActionListener {
 				String msg = bundle.getString("dlgAlertMsg2");
 				JOptionPane.showMessageDialog(this, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
 			}
-			controller.getMeshModel().update();
+			meshModel.setIsModified(true);
+			intFrame.setTitle("<+>  " + meshModel.getName() + " - " + intFrame.getName());
+    		controller.composeOnlyLoads();
+    		intFrame.getView().getDrawingArea().repaint();
 		}
 	}
 

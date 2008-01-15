@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.ui.rich.mesh.controller;
 
 import java.awt.Color;
+import java.awt.FontMetrics;
 import java.awt.Graphics2D;
 import java.awt.Point;
 import java.awt.geom.Point2D;
@@ -193,11 +194,20 @@ public class NodalLoadsComposer implements Composable {
 			nodeLoadDraw.draw(g);
 			
 			// Drawing the label
+			String loadTxt = (String) nodeLoadDraw.getRepresents();
 			StringLoadDraw strLoad = new StringLoadDraw();
+			strLoad.setString(loadTxt);
 			Point po = InquiryView.getPointTransformed(this.view, nodeLoadDraw.getVo());
 			strLoad.setCentre(po);
-			strLoad.setLocation(new Point(po.x + 17, po.y + 15));
-			strLoad.setString((String) nodeLoadDraw.getRepresents());
+			
+			if (nodeLoadDraw.getAngle() == 0) {
+				FontMetrics metrics = g.getFontMetrics();
+				int txtWidth = metrics.stringWidth(loadTxt);
+				strLoad.setLocation(new Point(po.x - (17 + txtWidth), po.y + 15));
+			} else {
+				strLoad.setLocation(new Point(po.x + 17, po.y + 15));
+			}
+
 			strLoad.setLabelOn(nodalLoadVisualizable.isLabelOn());
 			strLoad.setFontSize(nodalLoadVisualizable.getLabelSize());
 			strLoad.setStrColor(nodeLoadDraw.getLoadColor());

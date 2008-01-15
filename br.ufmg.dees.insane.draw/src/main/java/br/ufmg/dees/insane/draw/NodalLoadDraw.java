@@ -984,24 +984,6 @@ public abstract class NodalLoadDraw extends Draw {
 	}
 	
 //  ****************************************************************************
-	// This method is only for test. Verify it with Samuel and Roque !!!
-	
-	/**
-	 * Drawing the label.
-	 * @param g2 g2
-	 * @param p p
-	 */
-	protected void drawLabel2(Graphics g2, Point p) {
-		if (this.isLabelOn()) {
-			int x = p.x;
-			int y = p.y;
-			g2.setColor(this.getLabelColor());
-			g2.setFont(new Font(this.getLabelFont(), this.getLabelStyle(), this.getLabelSize()));
-			g2.drawString(this.getLabel(), x, y);
-		}
-	}
-	
-//  ****************************************************************************
 	
 	/** {@inheritDoc} */
 	@Override

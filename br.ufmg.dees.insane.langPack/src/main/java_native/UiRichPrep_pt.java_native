@@ -150,11 +150,11 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"uiFem_Load", "Cargas"},
 		{"uiFem_Combin",   "Definir carregamentos e combinações..."},
 		{"uiFem_NForces",  "Aplicar cargas concentradas no nó"},
-		{"uiFem_ECForces", "Aplicar cargas concentradas no elemento"},
-		{"uiFem_EDForces", "Aplicar cargas distribuídas no elemento"},
-		{"uiFem_ESForces", "Aplicar cargas de area no elemento"},
-		
-		
+		{"uiFem_ECForces", "Aplicar cargas concentradas no contorno do elemento"},
+		{"uiFem_EDForces", "Aplicar cargas de linha no contorno do elemento"},
+		{"uiFem_ESForces", "Aplicar cargas na superfície de elementos planos"},
+		{"uiFem_EPtForces", "Aplicar cargas concentradas no interior de elementos planos"},
+	
 		// Menu Break
 		{"uiMnuBreak", "Quebrar"},
 		{"uiBreakAt", "a aresta no v\u00e9rtice indicado."},

@@ -137,6 +137,55 @@ public class MeshPrepController extends Controller {
 			this.addComposer(nodesComposer);
 		}
 	}
+	
+// ****************************************************************************	
+	
+	/**
+	 * Sets the state of all composers.
+	 * @param st A boolean to indicates ON or OFF.
+	 */
+	public void setStateOfAllComposers(boolean st) {
+		Iterator<Composable> it = this.getComposers().iterator();
+		while (it.hasNext()) {
+			Composable composable = it.next();
+			composable.getVisualizable().setIsOn(st);
+		}
+	}
+	
+// ****************************************************************************	
+	
+	/**
+	 * Changes the state of all composers and composes only the loads.
+	 */
+	public void composeOnlyLoads() {
+		this.setStateOfAllComposers(false);
+		this.getComposer(NodalLoadsComposer.NODELOADS_COMPOSER).getVisualizable().setIsOn(true);
+		this.getComposer(ElementPointLoadsComposer.ELEMPTLOADS_COMPOSER).getVisualizable().setIsOn(true);
+		this.getComposer(ElementLineLoadsComposer.LINELOADS_COMPOSER).getVisualizable().setIsOn(true);
+		this.compose();
+		this.setStateOfAllComposers(true);
+	}
+	
+// ****************************************************************************
+
+	/** Composes the lists of draws. */
+	@Override
+	public void compose() {
+		System.out.println("MeshController > compose.");
+		Iterator<Composable> it = this.getComposers().iterator();
+		while (it.hasNext()) {
+			Composable composable = it.next();
+			if (composable.getVisualizable().isOn()) {
+				composable.compose();
+			}
+		}
+
+		this.setBarycenter(new Vertex());
+		this.setBarycenter(this.computeBarycenter());
+		IPoint3d p3d = this.getBarycenter().getCoords();
+		this.getBarycenter().setCoords(InquiryView.getPoint3dTransformed(this.getView(), p3d));
+
+	} // end Compose
 
 // ****************************************************************************
 
@@ -216,26 +265,6 @@ public class MeshPrepController extends Controller {
 			drawAxis.draw(g);
 		}
 	} // end Draw
-
-// ****************************************************************************
-
-	/** Composes the lists of draws. */
-	@Override
-	public void compose() {
-		Iterator<Composable> it = this.getComposers().iterator();
-		while (it.hasNext()) {
-			Composable composable = it.next();
-			if (composable.getVisualizable().isOn()) {
-				composable.compose();
-			}
-		}
-
-		this.setBarycenter(new Vertex());
-		this.setBarycenter(this.computeBarycenter());
-		IPoint3d p3d = this.getBarycenter().getCoords();
-		this.getBarycenter().setCoords(InquiryView.getPoint3dTransformed(this.getView(), p3d));
-
-	} // end Compose
 
 // ****************************************************************************
 

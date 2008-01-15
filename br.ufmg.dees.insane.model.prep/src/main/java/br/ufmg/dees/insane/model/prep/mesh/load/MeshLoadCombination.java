@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -29,13 +29,20 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.ListIterator;
 
-public class MeshLoadCombination implements Serializable{
+/**
+ * A class representing a load combination.
+ * @author  Ferreira, Reginaldo & Pitangueira, Roque
+ * @since  September 2003
+ * @version 14/01/2008
+ */
+public class MeshLoadCombination implements Serializable {
 
-	private static final long serialVersionUID = 1L;
+	private static final long				serialVersionUID	= 1L;
+	private String							label;
+	private final ArrayList<MeshLoadCase>	loadCases			= new ArrayList<MeshLoadCase>();
 
-	private String label;
-	private final ArrayList<MeshLoadCase> loadCases = new ArrayList<MeshLoadCase>();
-
+//  ****************************************************************************	
+	
 	/**
 	 * @return Returns the label.
 	 */
@@ -43,6 +50,8 @@ public class MeshLoadCombination implements Serializable{
 		return label;
 	}
 
+//  ****************************************************************************	
+	
 	/**
 	 * @param label The label to set.
 	 */
@@ -50,23 +59,29 @@ public class MeshLoadCombination implements Serializable{
 		this.label = label;
 	}
 
+//  ****************************************************************************	
+	
 	/**
-	 * @return
+	 * @return loadCases.size()
 	 */
-	public int getNumberOfLoadCases(){
+	public int getNumberOfLoadCases() {
 		return (loadCases.size());
 	}
-
+	
+//  ****************************************************************************
+	
 	/**
-	 * @return
+	 * @return loadCases
 	 */
-	public ArrayList<MeshLoadCase> getLoadCasesList(){
+	public ArrayList<MeshLoadCase> getLoadCasesList() {
 		return (loadCases);
 	}
 
+//  ****************************************************************************
+	
 	/**
-	 * @param a
-	 * @return
+	 * @param a The string with the load case name.
+	 * @return the load case
 	 */
 	public MeshLoadCase getLoadCase(String a) {
 		MeshLoadCase lc;
@@ -80,15 +95,18 @@ public class MeshLoadCombination implements Serializable{
 		return (null);
 	}
 
+//  ****************************************************************************
+	
 	/**
-	 * @param lc
+	 * @param lc The MeshLoadCase
 	 */
 	public void add(MeshLoadCase lc) {
 		loadCases.add(lc);
 	}
-
+	
+//  ****************************************************************************
 	/**
-	 * @param l
+	 * @param l The MeshLoadCase
 	 */
 	public void remove(MeshLoadCase l) {
 		MeshLoadCase lc;
@@ -100,5 +118,6 @@ public class MeshLoadCombination implements Serializable{
 			}
 		}
 	}
-
+	
+//  ****************************************************************************
 }

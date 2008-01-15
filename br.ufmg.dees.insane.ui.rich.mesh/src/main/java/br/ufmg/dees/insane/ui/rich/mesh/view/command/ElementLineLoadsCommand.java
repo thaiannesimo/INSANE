@@ -172,14 +172,12 @@ public class ElementLineLoadsCommand implements Command, Cloneable {
 
 		if (!meshModel.getLoadingList().isEmpty()) {
 			state.getVertexVisualizable().setLabelOn(true);
-			state.getVertexVisualizable().setCoordsOn(true);
 			da.repaint();
 
 			ElementLineLoadsDialog dlg = new ElementLineLoadsDialog(intFrame, elemList, lengthRef);
 
 			if (dlg.getOptionButton() == 1) { // BtnClose
 				state.getVertexVisualizable().setLabelOn(false);
-				state.getVertexVisualizable().setCoordsOn(false);
 				controller.getMeshModel().update();
 				frame.getStatusBar().addText(bundle.getString("cmdElemAttributes_msg2"));
 	        	SelectClearCommand cmd = new SelectClearCommand(intFrame);

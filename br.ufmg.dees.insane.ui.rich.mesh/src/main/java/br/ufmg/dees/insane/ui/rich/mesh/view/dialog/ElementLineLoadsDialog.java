@@ -520,11 +520,9 @@ public class ElementLineLoadsDialog extends JDialog implements ActionListener {
         	lineLoadsName = new String[nL];
 	    	
 	    	for (int i = 0; i < nL; i++) {
-	    		ArrayList<MeshPointLoad> mpl = lineLoadsList.get(i).getPointLoadsList();
-	    		lineLoadsName[i] = bundle.getString("dlgElLineLoads_msg8")
-	    						   + "v" + firstElem.getVStart().getId() + " --- v" + firstElem.getVEnd().getId() 
-	    		                   + " >> " + bundle.getString("dlgElLineLoads_msg7") + (i + 1) 
-	    		                   + "  ( " + mpl.size() + " ) pts";
+	    		lineLoadsName[i] = bundle.getString("dlgElLineLoads_msg7") + (i + 1) + ":  "
+	    						   + InquiryView.getVertexInfo(firstElem.getVStart(), bundle) 
+	    						   + "  >>  " + InquiryView.getVertexInfo(firstElem.getVEnd(), bundle);
 	    	}
     	} else {
     		lineLoadsName = new String[1];
@@ -823,7 +821,10 @@ public class ElementLineLoadsDialog extends JDialog implements ActionListener {
     			JOptionPane.showMessageDialog(this, msg,
     					bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
     		}
-    		controller.getMeshModel().update();
+			meshModel.setIsModified(true);
+			intFrame.setTitle("<+>  " + meshModel.getName() + " - " + intFrame.getName());
+    		controller.composeOnlyLoads();
+    		intFrame.getView().getDrawingArea().repaint();
         }
     }
     

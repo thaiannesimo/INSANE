@@ -150,9 +150,10 @@ public class UiRichPrep extends ListResourceBundle {
 		{"uiFem_Load", "Loads"},
 		{"uiFem_Combin",   "Define loadings and combinations..."},
 		{"uiFem_NForces",  "Apply concentrated loads at node"},
-		{"uiFem_ECForces", "Apply concentrated loads at element"},
-		{"uiFem_EDForces", "Apply distributed loads at element"},
-		{"uiFem_ESForces", "Apply area loads at element"},
+		{"uiFem_ECForces", "Apply concentrated loads at element boundary"},
+		{"uiFem_EDForces", "Apply line loads at element boundary"},
+		{"uiFem_ESForces", "Apply area loads at plane elements"},
+		{"uiFem_EPtForces", "Apply concentrated loads inside of plane elements"},
 
 
 		// Menu Break

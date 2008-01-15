@@ -37,6 +37,10 @@ import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
 import br.ufmg.dees.insane.model.prep.mesh.load.MeshLoadCase;
 import br.ufmg.dees.insane.model.prep.mesh.load.MeshLoadCombination;
 import br.ufmg.dees.insane.model.prep.mesh.load.MeshLoading;
+import br.ufmg.dees.insane.ui.rich.mesh.controller.ElementLineLoadsComposer;
+import br.ufmg.dees.insane.ui.rich.mesh.controller.ElementPointLoadsComposer;
+import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
+import br.ufmg.dees.insane.ui.rich.mesh.controller.NodalLoadsComposer;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 import br.ufmg.dees.insane.util.scalarFunction.ConstantFunction;
 import br.ufmg.dees.insane.util.scalarFunction.HarmonicFunction;
@@ -531,8 +535,11 @@ public class ModelLoadingListDialog2 extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
-	/** Updates the visibility and colors of all loadings */
+	/** 
+	 * Updates the visibility and colors of all loadings. 
+	 */
 	private void updateLoadingState() {	
+
 		ArrayList<MeshLoading> loadingList = meshModel.getLoadingList();
 		if (!loadingList.isEmpty()) {
 			for (int i = 0; i < loadingList.size(); i++) {
@@ -541,7 +548,8 @@ public class ModelLoadingListDialog2 extends JDialog implements ActionListener {
 				currentLoading.setColor((Color) this.tableLoading.getModel().getValueAt(i, 2));
 			}
 		}
-		meshModel.update();
+		intFrame.getController().composeOnlyLoads();
+		intFrame.getView().getDrawingArea().repaint();
 	}
 
 // ****************************************************************************

@@ -69,8 +69,14 @@ public class SelectClearCommand implements Command {
     	intFrame.getView().getViewState().getBoundaryVisualizable().setSelectable(true);
     	
     	intFrame.getView().getViewState().getFaceVisualizable().setSelectable(true);
-    	intFrame.getView().getViewState().getFaceVisualizable().setBoundarySelectable(false);
     	
+    	String combineElements = intFrame.getModel().getCombinedElemType();
+    	if (combineElements.equalsIgnoreCase("COMB")) {
+        	intFrame.getView().getViewState().getFaceVisualizable().setBoundarySelectable(false);
+    	} else {
+        	intFrame.getView().getViewState().getFaceVisualizable().setBoundarySelectable(true);
+    	}
+
         intFrame.getView().getViewState().getEdgeVisualizable().setSelectable(true);
         
     	intFrame.getView().getViewState().getVertexVisualizable().setSelectable(true);

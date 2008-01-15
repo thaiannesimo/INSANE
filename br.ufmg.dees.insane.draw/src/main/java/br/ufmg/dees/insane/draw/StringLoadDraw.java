@@ -34,9 +34,10 @@ import java.awt.Rectangle;
 import java.awt.geom.AffineTransform;
 import java.util.Vector;
 
-/**
+/** This class is used to draw the load value.
  * @author Ferreira, Reginaldo & Roque Pitangueira
  * @since 11/01/2008
+ * @version 14/01/2008
  */
 public class StringLoadDraw extends Draw {
 

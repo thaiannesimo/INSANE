@@ -25,6 +25,7 @@
  */
 package br.ufmg.dees.insane.ui.rich.mesh.controller;
 
+import java.awt.FontMetrics;
 import java.awt.Graphics2D;
 import java.awt.Point;
 import java.awt.geom.Point2D;
@@ -39,6 +40,7 @@ import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.NodalLoadDraw;
 import br.ufmg.dees.insane.draw.StringLoadDraw;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
+import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
 import br.ufmg.dees.insane.model.prep.mesh.load.MeshLoading;
@@ -90,31 +92,48 @@ public class ElementPointLoadsComposer implements Composable {
 
 		PlanarSubdivision plnSub = meshPrepModel.getDataStructure().getPlanarSubdivision();
 
-		ArrayList<MeshLoading> loadingList = meshPrepModel.getLoadingList();
-
-		ListIterator<Edge> itrEl = plnSub.getEdgeList().listIterator();
-		while (itrEl.hasNext()) {
-			Edge elem = itrEl.next();
-
-			int nl = loadingList.size();
-			for (int i = 0; i < nl; i++) {
-				MeshLoading loading = loadingList.get(i);
-				
-				if (loading.getIsVisible()) {
-					ArrayList<MeshPointLoad> mplList = loading.getElmPointLoad(elem.getId());
-					if (mplList != null) {
-						for (int j = 0; j < mplList.size(); j++) {
-							DoublePointValues dpv = mplList.get(j).getLoads();
-
-							if (dpv != null) {
-								IPoint3d pt = mplList.get(j).getCoord();
-								composePointLoad(loading, pt, dpv);
-							}
-						}  // end of for j
-					} // end if (mplList != null)
-				} // end if (loading.getIsVisible())
-			} 
+		// Composing the loads applied on boundaries of plane elements.
+		ListIterator<Edge> itr1 = plnSub.getEdgeList().listIterator();
+		while (itr1.hasNext()) {
+			Edge elem = itr1.next();
+			this.makeLineLoadsDraw(elem.getId());
+		} 
+		
+		// Composing the loads applied on elements.
+		ListIterator<Face> itr2 = plnSub.getFaceList().listIterator();
+		while (itr2.hasNext()) {
+			Face elem = itr2.next();
+			this.makeLineLoadsDraw(elem.getId());
 		}
+	}
+	
+// ****************************************************************************
+	
+	/**
+	 * Makes the line loads draw list.
+	 * @param idElem The id of the element.
+	 */
+	private void makeLineLoadsDraw(String idElem) {
+		ArrayList<MeshLoading> loadingList = meshPrepModel.getLoadingList();
+		
+		int nl = loadingList.size();
+		for (int i = 0; i < nl; i++) {
+			MeshLoading loading = loadingList.get(i);
+			
+			if (loading.getIsVisible()) {
+				ArrayList<MeshPointLoad> mplList = loading.getElmPointLoad(idElem);
+				if (mplList != null) {
+					for (int j = 0; j < mplList.size(); j++) {
+						DoublePointValues dpv = mplList.get(j).getLoads();
+
+						if (dpv != null) {
+							IPoint3d pt = mplList.get(j).getCoord();
+							composePointLoad(loading, pt, dpv);
+						}
+					}  // end of for j
+				} // end if (mplList != null)
+			} // end if (loading.getIsVisible())
+		} 
 	}
 
 // ****************************************************************************
@@ -214,11 +233,20 @@ public class ElementPointLoadsComposer implements Composable {
 			pointLoadDraw.draw(g);
 			
 			// Drawing the label
+			String loadTxt = (String) pointLoadDraw.getRepresents();
 			StringLoadDraw strLoad = new StringLoadDraw();
+			strLoad.setString(loadTxt);
 			Point po = InquiryView.getPointTransformed(this.view, pointLoadDraw.getVo());
 			strLoad.setCentre(po);
-			strLoad.setLocation(new Point(po.x + 17, po.y + 15));
-			strLoad.setString((String) pointLoadDraw.getRepresents());
+			
+			if (pointLoadDraw.getAngle() == 0) {
+				FontMetrics metrics = g.getFontMetrics();
+				int txtWidth = metrics.stringWidth(loadTxt);
+				strLoad.setLocation(new Point(po.x - (17 + txtWidth), po.y + 15));
+			} else {
+				strLoad.setLocation(new Point(po.x + 17, po.y + 15));
+			}
+
 			strLoad.setLabelOn(nodalLoadVisualizable.isLabelOn());
 			strLoad.setFontSize(nodalLoadVisualizable.getLabelSize());
 			strLoad.setStrColor(pointLoadDraw.getLoadColor());
