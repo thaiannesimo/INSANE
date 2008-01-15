@@ -137,7 +137,7 @@ public class InquiryView {
 	 */
 	@SuppressWarnings("unchecked")
 	public static String getFaceInfo(Face face, HalfEdgeDataStructure dataStructure, ResourceBundle bundle) {
-		LinkedList<HalfEdge> heList = dataStructure.getHalfEdgesFace(face);
+		LinkedList<HalfEdge> heList = dataStructure.getHalfEdges(face);
 
 		String msg = bundle.getString("cmdInquiry_msg3") + face.getId();
 

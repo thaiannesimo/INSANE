@@ -42,11 +42,14 @@ import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.femModel.shape.L3;
 import br.ufmg.dees.insane.model.femModel.shape.L4;
+import br.ufmg.dees.insane.model.femModel.shape.Q8QP2;
+import br.ufmg.dees.insane.model.femModel.shape.Q8QPC;
 import br.ufmg.dees.insane.model.femModel.shape.Q9;
 import br.ufmg.dees.insane.model.femModel.shape.Q9H;
 import br.ufmg.dees.insane.model.femModel.shape.RMCIQ9;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.model.femModel.shape.T10;
+import br.ufmg.dees.insane.model.femModel.shape.T6QP;
 import br.ufmg.dees.insane.model.postp.Boundary;
 import br.ufmg.dees.insane.model.postp.GeoPostpModel;
 import br.ufmg.dees.insane.model.postp.Patch;
@@ -172,61 +175,67 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 					element.getExtrapolatedNodalPointDualInternalVariables().getColumn(j, dualIntvarExtra);
 
 					for (int m = 0; m < element.getAnalysisModel().getInternalVariablesLabels().length; m++) {
-						String keyS = element.getAnalysisModel().getInternalVariablesLabels()[m];
-						if (pointModel.getValues().containsKey(keyS)) {
-							Integer cont = ((Integer) pointModel.getCont(keyS) + 1);
-							pointModel.putCont(keyS, cont);
-							double value = ((Double) pointModel.getValue(keyS) + intvar.getElement(m));
-							pointModel.putValue(keyS, value);
-						} else {
-							Integer cont = 1;
-							pointModel.putCont(keyS, cont);
-							double value = intvar.getElement(m);
-							pointModel.putValue(keyS, value);
-						}
-						String keyT = element.getAnalysisModel().getDualInternalVariablesLabels()[m];
-						if (pointModel.getValues().containsKey(keyT)) {
-							Integer cont = ((Integer) pointModel.getCont(keyT) + 1);
-							pointModel.putCont(keyT, cont);
-							double value = ((Double) pointModel.getValue(keyT) + dualIntvar.getElement(m));
-							pointModel.putValue(keyT, value);
-						} else {
-							Integer cont = 1;
-							pointModel.putCont(keyT, cont);
 
-							double value = dualIntvar.getElement(m);
-							pointModel.putValue(keyT, value);
+						if (shape instanceof Q8QP2 || shape instanceof Q8QPC || shape instanceof T6QP) {
+							//String keySE = ((Element) element).getAnalysisModel().getInternalVariablesLabels()[m] + "-Extra";
+							String keySE = ((Element) element).getAnalysisModel().getInternalVariablesLabels()[m];
+							if (pointModel.getValues().containsKey(keySE)) {
+								Integer cont = ((Integer) pointModel.getCont(keySE) + 1);
+								pointModel.putCont(keySE, cont);
+								double value = ((Double) pointModel.getValue(keySE) + intvarExtra.getElement(m));
+								pointModel.putValue(keySE, value);
+							} else {
+								Integer cont = 1;
+								pointModel.putCont(keySE, cont);
+								double value = intvarExtra.getElement(m);
+								pointModel.putValue(keySE, value);
+							}
+
+							//String keyTE = ((Element) element).getAnalysisModel().getDualInternalVariablesLabels()[m] + "-Extra";
+							String keyTE = ((Element) element).getAnalysisModel().getDualInternalVariablesLabels()[m];
+							if (pointModel.getValues().containsKey(keyTE)) {
+								Integer cont = ((Integer) pointModel.getCont(keyTE) + 1);
+								pointModel.putCont(keyTE, cont);
+								double value = ((Double) pointModel.getValue(keyTE) + dualIntvarExtra.getElement(m));
+								pointModel.putValue(keyTE, value);
+							} else {
+								Integer cont = 1;
+								pointModel.putCont(keyTE, cont);
+								double value = dualIntvarExtra.getElement(m);
+								pointModel.putValue(keyTE, value);
+							}
+							patchValues.put(keySE, ((Element) element).getExtrapolatedNodalPointInternalVariables().getRow(m));
+							patchValues.put(keyTE, ((Element) element).getExtrapolatedNodalPointDualInternalVariables().getRow(m));
+						} else {
+							String keyS = element.getAnalysisModel().getInternalVariablesLabels()[m];
+							if (pointModel.getValues().containsKey(keyS)) {
+								Integer cont = ((Integer) pointModel.getCont(keyS) + 1);
+								pointModel.putCont(keyS, cont);
+								double value = ((Double) pointModel.getValue(keyS) + intvar.getElement(m));
+								pointModel.putValue(keyS, value);
+							} else {
+								Integer cont = 1;
+								pointModel.putCont(keyS, cont);
+								double value = intvar.getElement(m);
+								pointModel.putValue(keyS, value);
+							}
+							String keyT = element.getAnalysisModel().getDualInternalVariablesLabels()[m];
+							if (pointModel.getValues().containsKey(keyT)) {
+								Integer cont = ((Integer) pointModel.getCont(keyT) + 1);
+								pointModel.putCont(keyT, cont);
+								double value = ((Double) pointModel.getValue(keyT) + dualIntvar.getElement(m));
+								pointModel.putValue(keyT, value);
+							} else {
+								Integer cont = 1;
+								pointModel.putCont(keyT, cont);
+
+								double value = dualIntvar.getElement(m);
+								pointModel.putValue(keyT, value);
+							}
+							patch.setValue(keyS, element.getNodalPointInternalVariables().getRow(m));
+							patch.setValue(keyT, element.getNodalPointDualInternalVariables().getRow(m));
 						}
 
-						String keySE = ((Element) element).getAnalysisModel().getInternalVariablesLabels()[m] + "-Extra";
-						if (pointModel.getValues().containsKey(keySE)) {
-							Integer cont = ((Integer) pointModel.getCont(keySE) + 1);
-							pointModel.putCont(keySE, cont);
-							double value = ((Double) pointModel.getValue(keySE) + intvarExtra.getElement(m));
-							pointModel.putValue(keySE, value);
-						} else {
-							Integer cont = 1;
-							pointModel.putCont(keySE, cont);
-							double value = intvarExtra.getElement(m);
-							pointModel.putValue(keySE, value);
-						}
-						String keyTE = ((Element) element).getAnalysisModel().getDualInternalVariablesLabels()[m] + "-Extra";
-						if (pointModel.getValues().containsKey(keyTE)) {
-							Integer cont = ((Integer) pointModel.getCont(keyTE) + 1);
-							pointModel.putCont(keyTE, cont);
-							double value = ((Double) pointModel.getValue(keyTE) + dualIntvarExtra.getElement(m));
-							pointModel.putValue(keyTE, value);
-						} else {
-							Integer cont = 1;
-							pointModel.putCont(keyTE, cont);
-							double value = dualIntvarExtra.getElement(m);
-							pointModel.putValue(keyTE, value);
-						}
-
-						patch.setValue(keyS, element.getNodalPointInternalVariables().getRow(m));
-						patch.setValue(keyT, element.getNodalPointDualInternalVariables().getRow(m));
-						patchValues.put(keySE, ((Element) element).getExtrapolatedNodalPointInternalVariables().getRow(m));
-						patchValues.put(keyTE, ((Element) element).getExtrapolatedNodalPointDualInternalVariables().getRow(m));
 					} //end of internal variables values
 				}
 

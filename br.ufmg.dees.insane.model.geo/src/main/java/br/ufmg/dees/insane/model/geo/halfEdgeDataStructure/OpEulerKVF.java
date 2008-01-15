@@ -160,7 +160,7 @@ public class OpEulerKVF {
 		for (int i = 0; i < listFace.size(); i++) {
 			face = listFace.get(i);
 			halfEdgesFace = new LinkedList<HalfEdge>();
-			halfEdgesFace = dataStructure.getHalfEdgesFace(face);
+			halfEdgesFace = dataStructure.getHalfEdges(face);
 			if ((halfEdgesFace.contains(heL)) || (halfEdgesFace.contains(heR))) {
 				objectsRemoved.add(face);
 				facesToRemove.add(face);

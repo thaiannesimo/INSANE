@@ -186,7 +186,7 @@ public class FaceTools {
 		DrawingArea da = view.getDrawingArea();
 		GeometricTransformation transform = ((PrepViewState) view.getViewState()).getGeoTransform();
 
-		if (model.getDataStructure().getHalfEdgesFace(face).size() > 1) {
+		if (model.getDataStructure().getHalfEdges(face).size() > 1) {
 			LinkedList<Vertex> verticesList = new LinkedList<Vertex>();
 			verticesList = model.getDataStructure().getVertexFromLoop(loop);
 			double x = 0;
@@ -207,7 +207,7 @@ public class FaceTools {
 
 			centerFace = da.getViewPoint(x / verticesList.size(), y / verticesList.size());
 		} else {
-			Edge edge = model.getDataStructure().getEdgesFace(face).get(0);
+			Edge edge = model.getDataStructure().getEdges(face).get(0);
 			Point pc = InquiryView.getPointTransformed(view, ((Circle) edge.getShapeCurve()).getCenter());
 			centerFace = pc;
 		}

@@ -115,7 +115,7 @@ public class DivideFaceBoundaryCommand implements Command, Cloneable {
 				}
 				if (obj instanceof Face) {
 					Face face = (Face) obj;
-					LinkedList<Edge> edgesFaceList = dataStructure.getEdgesFace(face);
+					LinkedList<Edge> edgesFaceList = dataStructure.getEdges(face);
 					for (int j = 0; j < edgesFaceList.size(); j++) {
 						Edge edge = edgesFaceList.get(j);
 						if (!edgesSelected.contains(edge)) { 

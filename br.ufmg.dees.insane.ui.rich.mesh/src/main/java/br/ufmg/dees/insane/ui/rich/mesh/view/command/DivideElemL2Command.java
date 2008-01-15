@@ -126,7 +126,7 @@ public class DivideElemL2Command implements Command, Cloneable {
 					String faceType = (String)face.getValue("FACETYPE");
 					if (faceType.equalsIgnoreCase("L2"))
 					{
-						LinkedList<Edge> edgesFaceList = dataStructure.getEdgesFace(face);
+						LinkedList<Edge> edgesFaceList = dataStructure.getEdges(face);
 						Edge edge = edgesFaceList.get(0);
 						edgesToEdit.add(edge);
 						this.storeFacesWithTheEdge(edge);

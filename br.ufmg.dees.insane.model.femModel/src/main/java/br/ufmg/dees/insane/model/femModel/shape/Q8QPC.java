@@ -150,7 +150,7 @@ public class Q8QPC extends NCSQuadrilateral implements Serializable {
 	/** {@inheritDoc} */
 	@Override
 	public String getType() {
-		return "Q8QP1";
+		return "Q8QPC";
 	}
 
 	/** {@inheritDoc} */
@@ -187,7 +187,7 @@ public class Q8QPC extends NCSQuadrilateral implements Serializable {
 	/** {@inheritDoc} */
 	@Override
 	public int getNumberOfNodes() {
-		return 8;
+		return 6;
 	}
 
 }

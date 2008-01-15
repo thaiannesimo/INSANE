@@ -110,7 +110,7 @@ public class DivideFramedCommand implements Command, Cloneable {
 				obj = selected.get(i);
 				if (obj instanceof Face) {
 					currentFace = (Face) obj;
-					LinkedList<Edge> edgesFaceList = dataStructure.getEdgesFace(currentFace);
+					LinkedList<Edge> edgesFaceList = dataStructure.getEdges(currentFace);
 					Edge edge;
 
 					String faceType = (String) currentFace.getValue("FACETYPE");

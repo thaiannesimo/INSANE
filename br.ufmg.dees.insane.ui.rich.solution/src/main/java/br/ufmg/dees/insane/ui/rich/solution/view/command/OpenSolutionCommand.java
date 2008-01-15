@@ -97,5 +97,4 @@ public class OpenSolutionCommand implements Command {
 		this.owner = owner;
 	}
 
-
 }

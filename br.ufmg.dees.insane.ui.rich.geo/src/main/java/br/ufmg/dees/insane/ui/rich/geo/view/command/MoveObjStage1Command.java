@@ -150,7 +150,7 @@ public class MoveObjStage1Command implements Command, Cloneable {
     	    if (!vertexList.contains(v)) { vertexList.add(v); } 
     	}
     	
-    	LinkedList<Edge> temp2 = dataStructure.getEdgesFace(face);
+    	LinkedList<Edge> temp2 = dataStructure.getEdges(face);
     	Iterator<Edge> itrE = temp2.iterator();
     	while (itrE.hasNext()) 
     	{

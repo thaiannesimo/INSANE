@@ -60,7 +60,7 @@ public class Delaunay extends Triangulation {
 	 */
 	public Delaunay(LinkedList<Vertex> vertices) {
 		super(vertices);
-		super.del = this;
+		super.setDelaunay(this);
 		tris = new Vector<TriangleD>();
 		nodes = new Vector<NodeD>();
 		edges = new Vector<EdgeD>();
@@ -127,10 +127,10 @@ public class Delaunay extends Triangulation {
 			if (actE.getInvE() == null) {
 				eid = -1;
 			} else {
-				eid = SearchEdge(actE.getInvE(), nd);
+				eid = searchEdge(actE.getInvE(), nd);
 			}
 		} else {
-			eid = SearchEdge(actE, nd);
+			eid = searchEdge(actE, nd);
 		}
 		if (eid == 0) {
 			nodes.removeElement(nd);
@@ -185,10 +185,10 @@ public class Delaunay extends Triangulation {
 			if (actE.getInvE() == null) {
 				eid = -1;
 			} else {
-				eid = SearchEdge(actE.getInvE(), nd);
+				eid = searchEdge(actE.getInvE(), nd);
 			}
 		} else {
-			eid = SearchEdge(actE, nd);
+			eid = searchEdge(actE, nd);
 		}
 		if (eid == 0) {
 			nodes.removeElement(nd);
@@ -212,13 +212,13 @@ public class Delaunay extends Triangulation {
 		if (nodes.size() <= 3) {
 			return; // not allow deletion for only 1 triangle
 		}
-		NodeD nd = Nearest(px, py);
+		NodeD nd = nearest(px, py);
 		if (nd == null) {
 			return; // not found
 		}
 		nodes.removeElement(nd);
 		EdgeD e, ee, start;
-		e = nd.GetEdge().MostRight();
+		e = nd.getEdge().mostRight();
 		start = e;
 		int nodetype = 0;
 		int idegree = -1;
@@ -227,7 +227,7 @@ public class Delaunay extends Triangulation {
 			ee = e.getNextE();
 			edges.removeElement(ee);
 			index[++idegree] = ee;
-			ee.AsIndex();
+			ee.asIndex();
 			tris.removeElement(e.getTri());
 			edges.removeElement(e);
 			edges.removeElement(ee.getNextE());
@@ -250,25 +250,25 @@ public class Delaunay extends Triangulation {
 			e2 = index[curI + 1];
 			if (lastN == 2 && nodetype == 1) {
 				tris.addElement(new TriangleD(edges, e1, e2, index[2]));
-				SwapTest(e1);
-				SwapTest(e2);
-				SwapTest(index[2]);
+				swapTest(e1);
+				swapTest(e2);
+				swapTest(index[2]);
 				break;
 			}
 			if (lastN == 1 && nodetype == 1) {
-				index[0].getInvE().LinkSymm(index[1].getInvE());
-				index[0].getInvE().AsIndex();
-				index[1].getInvE().AsIndex();
-				SwapTest(index[0].getInvE());
+				index[0].getInvE().linkSymm(index[1].getInvE());
+				index[0].getInvE().asIndex();
+				index[1].getInvE().asIndex();
+				swapTest(index[0].getInvE());
 				break;
 			}
 			if (e1.onSide(e2.getP2()) == 1) { // left side
 				e3 = new EdgeD(e2.getP2(), e1.getP1());
 				curI += 2;
-				index[curN++] = e3.MakeSymm();
+				index[curN++] = e3.makeSymm();
 				tris.addElement(new TriangleD(edges, e1, e2, e3));
-				SwapTest(e1);
-				SwapTest(e2);
+				swapTest(e1);
+				swapTest(e2);
 			} else {
 				index[curN++] = index[curI++];
 			}
@@ -287,7 +287,7 @@ public class Delaunay extends Triangulation {
 
 		if (nodetype == 2) { // reconstruct the convex hull
 			hullStart = index[lastN].getInvE();
-			index[lastN].getInvE().MostLeft().setNextH(hullStart);
+			index[lastN].getInvE().mostLeft().setNextH(hullStart);
 			for (int i = lastN; i > 0; i--) {
 				index[i].getInvE().setNextH(index[i - 1].getInvE());
 				index[i].getInvE().setInvE(null);
@@ -314,23 +314,23 @@ public class Delaunay extends Triangulation {
 			EdgeD e10 = new EdgeD(p1, nd);
 			EdgeD e20 = new EdgeD(p2, nd);
 			EdgeD e30 = new EdgeD(p3, nd);
-			e.getTri().RemoveEdges(edges);
+			e.getTri().removeEdges(edges);
 			tris.removeElement(e.getTri()); // remove old triangle
-			tris.addElement(new TriangleD(edges, e1, e20, e10.MakeSymm()));
-			tris.addElement(new TriangleD(edges, e2, e30, e20.MakeSymm()));
-			tris.addElement(new TriangleD(edges, e3, e10, e30.MakeSymm()));
-			SwapTest(e1); // swap test for the three new triangles
-			SwapTest(e2);
-			SwapTest(e3);
+			tris.addElement(new TriangleD(edges, e1, e20, e10.makeSymm()));
+			tris.addElement(new TriangleD(edges, e2, e30, e20.makeSymm()));
+			tris.addElement(new TriangleD(edges, e3, e10, e30.makeSymm()));
+			swapTest(e1); // swap test for the three new triangles
+			swapTest(e2);
+			swapTest(e3);
 		} else { // nd is on the edge e
 			EdgeD e4 = e1.getInvE();
 			if (e4 == null || e4.getTri() == null) { // one triangle involved
 				EdgeD e30 = new EdgeD(p3, nd);
 				EdgeD e02 = new EdgeD(nd, p2);
 				EdgeD e10 = new EdgeD(p1, nd);
-				EdgeD e03 = e30.MakeSymm();
-				e10.AsIndex();
-				e1.MostLeft().setNextH(e10);
+				EdgeD e03 = e30.makeSymm();
+				e10.asIndex();
+				e1.mostLeft().setNextH(e10);
 				e10.setNextH(e02);
 				e02.setNextH(e1.getNextH());
 				hullStart = e02;
@@ -342,9 +342,9 @@ public class Delaunay extends Triangulation {
 				edges.addElement(e03);
 				tris.addElement(new TriangleD(e2, e30, e02));
 				tris.addElement(new TriangleD(e3, e10, e03));
-				SwapTest(e2); // swap test for the two new triangles
-				SwapTest(e3);
-				SwapTest(e30);
+				swapTest(e2); // swap test for the two new triangles
+				swapTest(e3);
+				swapTest(e30);
 			} else { // two triangle involved
 				EdgeD e5 = e4.getNextE();
 				EdgeD e6 = e5.getNextE();
@@ -354,23 +354,23 @@ public class Delaunay extends Triangulation {
 				EdgeD e30 = new EdgeD(p3, nd);
 				EdgeD e40 = new EdgeD(p4, nd);
 				tris.removeElement(e.getTri()); // remove oldtriangle
-				e.getTri().RemoveEdges(edges);
+				e.getTri().removeEdges(edges);
 				tris.removeElement(e4.getTri()); // remove old triangle
-				e4.getTri().RemoveEdges(edges);
-				e5.AsIndex(); // because e, e4 removed, reset edge index of node p1 and p2
-				e2.AsIndex();
-				tris.addElement(new TriangleD(edges, e2, e30, e20.MakeSymm()));
-				tris.addElement(new TriangleD(edges, e3, e10, e30.MakeSymm()));
-				tris.addElement(new TriangleD(edges, e5, e40, e10.MakeSymm()));
-				tris.addElement(new TriangleD(edges, e6, e20, e40.MakeSymm()));
-				SwapTest(e2); // swap test for the three new triangles
-				SwapTest(e3);
-				SwapTest(e5);
-				SwapTest(e6);
-				SwapTest(e10);
-				SwapTest(e20);
-				SwapTest(e30);
-				SwapTest(e40);
+				e4.getTri().removeEdges(edges);
+				e5.asIndex(); // because e, e4 removed, reset edge index of node p1 and p2
+				e2.asIndex();
+				tris.addElement(new TriangleD(edges, e2, e30, e20.makeSymm()));
+				tris.addElement(new TriangleD(edges, e3, e10, e30.makeSymm()));
+				tris.addElement(new TriangleD(edges, e5, e40, e10.makeSymm()));
+				tris.addElement(new TriangleD(edges, e6, e20, e40.makeSymm()));
+				swapTest(e2); // swap test for the three new triangles
+				swapTest(e3);
+				swapTest(e5);
+				swapTest(e6);
+				swapTest(e10);
+				swapTest(e20);
+				swapTest(e30);
+				swapTest(e40);
 			}
 		}
 	}
@@ -388,7 +388,7 @@ public class Delaunay extends Triangulation {
 			enext = e.getNextH();
 			if (e.onSide(nd) == -1) { // right side
 				if (lastbe != null) {
-					e1 = e.MakeSymm();
+					e1 = e.makeSymm();
 					e2 = new EdgeD(e.getP1(), nd);
 					e3 = new EdgeD(nd, e.getP2());
 					if (comedge == null) {
@@ -396,12 +396,12 @@ public class Delaunay extends Triangulation {
 						lastbe.setNextH(e2);
 						lastbe = e2;
 					} else {
-						comedge.LinkSymm(e2);
+						comedge.linkSymm(e2);
 					}
 					comedge = e3;
 					//tris.addElement(new Triangle(edges,e3,e2,e1));
 					tris.addElement(new TriangleD(edges, e1, e2, e3));
-					SwapTest(e);
+					swapTest(e);
 				}
 			} else {
 				if (comedge != null) {
@@ -416,13 +416,19 @@ public class Delaunay extends Triangulation {
 		e3.setNextH(e);
 	}
 
-	private int SearchEdge(EdgeD e, NodeD nd) {
+	/**
+	 * The method search an edge.
+	 * @param e The edge.
+	 * @param nd The node.
+	 * @return an integer.
+	 */
+	private int searchEdge(EdgeD e, NodeD nd) {
 		int f2, f3;
 		EdgeD e0 = null;
 		f2 = e.getNextE().onSide(nd);
 		if (f2 == -1) {
 			if (e.getNextE().getInvE() != null) {
-				return SearchEdge(e.getNextE().getInvE(), nd);
+				return searchEdge(e.getNextE().getInvE(), nd);
 			} else {
 				actE = e;
 				return -1;
@@ -436,7 +442,7 @@ public class Delaunay extends Triangulation {
 		f3 = ee.getNextE().onSide(nd);
 		if (f3 == -1) {
 			if (ee.getNextE().getInvE() != null) {
-				return SearchEdge(ee.getNextE().getInvE(), nd);
+				return searchEdge(ee.getNextE().getInvE(), nd);
 			} else {
 				actE = ee.getNextE();
 				return -1;
@@ -464,10 +470,15 @@ public class Delaunay extends Triangulation {
 		return 2;
 	}
 
-	private void SwapTest(EdgeD e11) {
+	/**
+	 * The method test an edge.
+	 * @param e11 The edge to be tested.
+	 */
+	private void swapTest(EdgeD e11) {
 		EdgeD e21 = e11.getInvE();
-		if (e21 == null || e21.getTri() == null)
+		if (e21 == null || e21.getTri() == null) {
 			return;
+		}
 		EdgeD e12 = e11.getNextE();
 		EdgeD e13 = e12.getNextE();
 		EdgeD e22 = e21.getNextE();
@@ -475,24 +486,30 @@ public class Delaunay extends Triangulation {
 		if (e11.getTri().inCircle(e22.getP2()) || e21.getTri().inCircle(e12.getP2())) {
 			e11.update(e22.getP2(), e12.getP2());
 			e21.update(e12.getP2(), e22.getP2());
-			e11.LinkSymm(e21);
+			e11.linkSymm(e21);
 			e13.getTri().update(e13, e22, e11);
 			e23.getTri().update(e23, e12, e21);
-			e12.AsIndex();
-			e22.AsIndex();
-			SwapTest(e12);
-			SwapTest(e22);
-			SwapTest(e13);
-			SwapTest(e23);
+			e12.asIndex();
+			e22.asIndex();
+			swapTest(e12);
+			swapTest(e22);
+			swapTest(e13);
+			swapTest(e23);
 		}
 	}
 
-	private NodeD Nearest(double x, double y) {
+	/**
+	 * Returns the nearest NodeD of the coordinates x and y passed as parameters.
+	 * @param x The x coordinate.
+	 * @param y The y coordinate.
+	 * @return The nearest NodeD. 
+	 */
+	private NodeD nearest(double x, double y) {
 		// locate a node nearest to (px,py)
 		double dismin = 0.0, s;
 		NodeD nd = null;
 		for (int i = 0; i < nodes.size(); i++) {
-			s = (nodes.elementAt(i)).Distance(x, y);
+			s = (nodes.elementAt(i)).distance(x, y);
 			if (s < dismin || nd == null) {
 				dismin = s;
 				nd = nodes.elementAt(i);
@@ -501,10 +518,18 @@ public class Delaunay extends Triangulation {
 		return nd;
 	}
 
+	/**
+	 * Return a triangles of this triangulation.
+	 * @return A triangle.
+	 */
 	public Vector<TriangleD> getTris() {
 		return tris;
 	}
 
+	/**
+	 * Sets a triangle of this triangulation.
+	 * @param tris A triangle to be set.
+	 */
 	public void setTris(Vector<TriangleD> tris) {
 		this.tris = tris;
 	}
@@ -523,9 +548,9 @@ public class Delaunay extends Triangulation {
 		for (int i = 0; i < dt.tris.size(); i++) {
 			TriangleD t = dt.tris.elementAt(i);
 			System.out.println("*********** " + dt.tris.size() + " *******************");
-			System.out.println(t.anEdge.p1.x + " " + t.anEdge.p1.y);
-			System.out.println(t.anEdge.getNextE().p1.x + " " + t.anEdge.getNextE().p1.y);
-			System.out.println(t.anEdge.getNextE().getNextE().p1.x + " " + t.anEdge.getNextE().getNextE().p1.y);
+			System.out.println(t.getEdge().getP1().getX() + " " + t.getEdge().getP1().getY());
+			System.out.println(t.getEdge().getNextE().getP1().getX() + " " + t.getEdge().getNextE().getP1().getY());
+			System.out.println(t.getEdge().getNextE().getNextE().getP1().getX() + " " + t.getEdge().getNextE().getNextE().getP1().getY());
 
 		}
 	}
@@ -533,6 +558,7 @@ public class Delaunay extends Triangulation {
 } //end of this class
 
 /**
+ * This class represents a node of a Delaunay triangulation.
  * @author Penna,S.S. & Pitangueira, Roque
  * @since 19/10/2006
  * 
@@ -543,18 +569,31 @@ public class Delaunay extends Triangulation {
  * Date  : August 10, 1999
  */
 class NodeD {
-	double x, y;
-	EdgeD anEdge;
-	char type;
-	String label = "";
-	HashMap<String, Object> values;
 
+	private double x;
+	private double y;
+	private EdgeD anEdge;
+	private char type;
+	private String label = "";
+	private HashMap<String, Object> values;
+
+	/**
+	 * The constructor of this class.
+	 * @param x The x node coordinate
+	 * @param y The y node coordinate
+	 */
 	public NodeD(double x, double y) {
 		this.x = x;
 		this.y = y;
 		anEdge = null;
 	}
 
+	/**
+	 * The constructor of this class.
+	 * @param x The x node coordinate
+	 * @param y The y node coordinate
+	 * @param aLabel The node label
+	 */
 	public NodeD(double x, double y, String aLabel) {
 		this.x = x;
 		this.y = y;
@@ -562,19 +601,118 @@ class NodeD {
 		this.label = aLabel;
 	}
 
-	public EdgeD GetEdge() {
+	/**
+	 * The method return the anEdge.
+	 * @return the edge
+	 */
+	public EdgeD getEdge() {
 		return anEdge;
 	}
 
-	public double Distance(double px, double py) {
+	/**
+	 * Return the distance between the node and point represented by coordinates px and py passed as parameter.
+	 * @param px The x coordinate.
+	 * @param py The y coordinate.
+	 * @return The distance.
+	 */
+	public double distance(double px, double py) {
 		double dx = px - x;
 		double dy = py - y;
 		return (Math.sqrt(dx * dx + dy * dy));
 	}
-	//********************************************************************************************
-}//end of this class
+
+	/**
+	 * The method return the x.
+	 * @return the x
+	 */
+	public double getX() {
+		return x;
+	}
+
+	/**
+	 * The method sets the x to x.  
+	 * @param x the x to set
+	 */
+	public void setX(double x) {
+		this.x = x;
+	}
+
+	/**
+	 * The method return the y.
+	 * @return the y
+	 */
+	public double getY() {
+		return y;
+	}
+
+	/**
+	 * The method sets the y to y.  
+	 * @param y the y to set
+	 */
+	public void setY(double y) {
+		this.y = y;
+	}
+
+	/**
+	 * The method return the type.
+	 * @return the type
+	 */
+	public char getType() {
+		return type;
+	}
+
+	/**
+	 * The method sets the type to type.  
+	 * @param type the type to set
+	 */
+	public void setType(char type) {
+		this.type = type;
+	}
+
+	/**
+	 * The method return the label.
+	 * @return the label
+	 */
+	public String getLabel() {
+		return label;
+	}
+
+	/**
+	 * The method sets the label to label.  
+	 * @param label the label to set
+	 */
+	public void setLabel(String label) {
+		this.label = label;
+	}
+
+	/**
+	 * The method return the values.
+	 * @return the values
+	 */
+	public HashMap<String, Object> getValues() {
+		return values;
+	}
+
+	/**
+	 * The method sets the values to values.  
+	 * @param values the values to set
+	 */
+	public void setValues(HashMap<String, Object> values) {
+		this.values = values;
+	}
+
+	/**
+	 * The method sets the anEdge to anEdge.  
+	 * @param anEdge the anEdge to set
+	 */
+	public void setAnEdge(EdgeD anEdge) {
+		this.anEdge = anEdge;
+	}
+
+} //end of this class
 
 /**
+ * This class represents an edge of a Delaunay's triangulation.
  * @author Penna,S.S. & Pitangueira, Roque
  * @since 19/10/2006
  * 
@@ -587,86 +725,129 @@ class NodeD {
 class EdgeD extends Object {
 
 	// start and end point of the edge
-	public NodeD p1, p2;
+	private NodeD p1, p2;
 	// inverse edge (p2->p1)
-	public EdgeD invE = null;
+	private EdgeD invE = null;
 	// next edge in the triangle in countclickwise     
-	public EdgeD nextE = null;
+	private EdgeD nextE = null;
 	// convex hull link   
-	public EdgeD nextH = null;
+	private EdgeD nextH = null;
 	// triangle containing this edge   
-	public TriangleD inT = null;
+	private TriangleD inT = null;
 	// line equation parameters. aX+bY+c=0   
-	public double a, b, c;
+	private double a, b, c;
 
-	// Constructor
+	/**
+	 * The constructor of this class.
+	 * @param p1 The first node.
+	 * @param p2 The second node.
+	 */
 	public EdgeD(NodeD p1, NodeD p2) {
 		update(p1, p2);
 	}
 
-	// update method
+	/**
+	 * The method update the edge data.
+	 * @param p1 The actual first node.
+	 * @param p2 The actual second node.
+	 */
 	public void update(NodeD p1, NodeD p2) {
 		this.p1 = p1;
 		this.p2 = p2;
-		Setabc();
-		AsIndex();
+		setabc();
+		asIndex();
 	}
 
-	public NodeD getP1() {
-		return p1;
-	}
-
-	public NodeD getP2() {
-		return p2;
-	}
-
+	/**
+	 * The method return the invE.
+	 * @return the invE
+	 */
 	public EdgeD getInvE() {
 		return invE;
 	}
 
-	public void setInvE(EdgeD e) {
-		invE = e;
+	/**
+	 * The method sets the invE to invE.  
+	 * @param invE the invE to set
+	 */
+	public void setInvE(EdgeD invE) {
+		this.invE = invE;
 	}
 
+	/**
+	 * The method return the nextE.
+	 * @return the nextE
+	 */
 	public EdgeD getNextE() {
 		return nextE;
 	}
 
-	public void setNextE(EdgeD e) {
-		nextE = e;
+	/**
+	 * The method sets the nextE to nextE.  
+	 * @param nextE the nextE to set
+	 */
+	public void setNextE(EdgeD nextE) {
+		this.nextE = nextE;
 	}
 
+	/**
+	 * The method return the nextH.
+	 * @return the nextH
+	 */
 	public EdgeD getNextH() {
 		return nextH;
 	}
 
-	public void setNextH(EdgeD e) {
-		nextH = e;
+	/**
+	 * The method sets the nextH to nextH.  
+	 * @param nextH the nextH to set
+	 */
+	public void setNextH(EdgeD nextH) {
+		this.nextH = nextH;
 	}
 
+	/**
+	 * The method return the inT.
+	 * @return the inT
+	 */
 	public TriangleD getTri() {
 		return inT;
 	}
 
+	/**
+	 * The method sets the inT to inT.  
+	 * @param t the inT to set
+	 */
 	public void setTri(TriangleD t) {
 		inT = t;
 	}
 
-	public EdgeD MakeSymm() {
+	/**
+	 * @return The edge.
+	 */
+	public EdgeD makeSymm() {
 		EdgeD e = new EdgeD(p2, p1);
-		LinkSymm(e);
+		linkSymm(e);
 		return e;
 	}
 
-	public void LinkSymm(EdgeD e) {
+	/**
+	 * @param e The edge to link.
+	 */
+	public void linkSymm(EdgeD e) {
 		this.invE = e;
 		if (e != null) {
 			e.invE = this;
 		}
 	}
 
+	/**
+	 * The method check if the node is on side.
+	 * @param nd the node
+	 * @return an integer.
+	 */
 	public int onSide(NodeD nd) {
-		double s = a * nd.x + b * nd.y + c;
+		double s = a * nd.getX() + b * nd.getY() + c;
 		if (s > 0.0) {
 			return 1;
 		}
@@ -676,35 +857,132 @@ class EdgeD extends Object {
 		return 0;
 	}
 
-	// Method for setting parameters of a,b,c
-	void Setabc() {
-		a = p2.y - p1.y;
-		b = p1.x - p2.x;
-		c = p2.x * p1.y - p1.x * p2.y;
+	/**
+	 * Sets the new values of a, b,c.
+	 */
+	void setabc() {
+		a = p2.getY() - p1.getY();
+		b = p1.getX() - p2.getX();
+		c = p2.getX() * p1.getY() - p1.getX() * p2.getY();
 	}
 
-	void AsIndex() {
-		p1.anEdge = this;
+	/**
+	 * Set an this edge in a node.
+	 */
+	void asIndex() {
+		p1.setAnEdge(this);
 	}
 
-	EdgeD MostLeft() {
+	/**
+	 * @return the edge most left.
+	 */
+	EdgeD mostLeft() {
 		EdgeD ee, e = this;
-		while ((ee = e.getNextE().getNextE().getInvE()) != null && ee != this)
+		ee = e.getNextE().getNextE().getInvE();
+		while (ee != null && ee != this) {
 			e = ee;
+			ee = e.getNextE().getNextE().getInvE();
+		}
 		return e.getNextE().getNextE();
 	}
 
-	EdgeD MostRight() {
+	/**
+	 * @return the edge most right.
+	 */
+	EdgeD mostRight() {
 		EdgeD ee, e = this;
-		while (e.getInvE() != null && (ee = e.getInvE().getNextE()) != this) {
+		ee = e.getInvE().getNextE();
+		while (e.getInvE() != null && ee != this) {
 			e = ee;
+			ee = e.getInvE().getNextE();
 		}
 		return e;
 	}
 
-}//end of this class
+	/**
+	 * The method return the a.
+	 * @return the a
+	 */
+	public double getA() {
+		return a;
+	}
+
+	/**
+	 * The method sets the a to a.  
+	 * @param a the a to set
+	 */
+	public void setA(double a) {
+		this.a = a;
+	}
+
+	/**
+	 * The method return the b.
+	 * @return the b
+	 */
+	public double getB() {
+		return b;
+	}
+
+	/**
+	 * The method sets the b to b.  
+	 * @param b the b to set
+	 */
+	public void setB(double b) {
+		this.b = b;
+	}
+
+	/**
+	 * The method return the c.
+	 * @return the c
+	 */
+	public double getC() {
+		return c;
+	}
+
+	/**
+	 * The method sets the c to c.  
+	 * @param c the c to set
+	 */
+	public void setC(double c) {
+		this.c = c;
+	}
+
+	/**
+	 * The method sets the p1 to p1.  
+	 * @param p1 the p1 to set
+	 */
+	public void setP1(NodeD p1) {
+		this.p1 = p1;
+	}
+
+	/**
+	 * The method sets the p2 to p2.  
+	 * @param p2 the p2 to set
+	 */
+	public void setP2(NodeD p2) {
+		this.p2 = p2;
+	}
+
+	/**
+	 * The method return the p1.
+	 * @return the p1
+	 */
+	public NodeD getP1() {
+		return p1;
+	}
+
+	/**
+	 * The method return the p2.
+	 * @return the p2
+	 */
+	public NodeD getP2() {
+		return p2;
+	}
+
+} //end of this class
 
 /**
+ * This class represents a triangle of a Delaunay's Triangulation.
  * @author Penna,S.S. & Pitangueira, Roque
  * @since 19/10/2006
  * 
@@ -716,15 +994,28 @@ class EdgeD extends Object {
  */
 class TriangleD {
 
-	EdgeD anEdge;
-	double circumCirX;
-	double circumCirY;
-	double circumCirR;
+	private EdgeD anEdge;
+	private double circumCirX;
+	private double circumCirY;
+	private double circumCirR;
 
+	/**
+	 * The constructor of this class.
+	 * @param e1 The first edge.
+	 * @param e2 The second edge.
+	 * @param e3 The third edge.
+	 */
 	public TriangleD(EdgeD e1, EdgeD e2, EdgeD e3) {
 		update(e1, e2, e3);
 	}
 
+	/**
+	 * The constructor of this class.
+	 * @param edges A vector of edges.
+	 * @param e1 The first edge.
+	 * @param e2 The second edge.
+	 * @param e3 The third edge.
+	 */
 	public TriangleD(Vector<EdgeD> edges, EdgeD e1, EdgeD e2, EdgeD e3) {
 		update(e1, e2, e3);
 		edges.addElement(e1);
@@ -732,6 +1023,12 @@ class TriangleD {
 		edges.addElement(e3);
 	}
 
+	/**
+	 * The method update the edges of this triangle.
+	 * @param e1 The first edge.
+	 * @param e2 The second edge.
+	 * @param e3 The third edge.
+	 */
 	public void update(EdgeD e1, EdgeD e2, EdgeD e3) {
 		anEdge = e1;
 		e1.setNextE(e2);
@@ -743,33 +1040,97 @@ class TriangleD {
 		findCircle();
 	}
 
-	public EdgeD GetEdge() {
+	/**
+	 * The method return the anEdge.
+	 * @return the anEdge
+	 */
+	public EdgeD getEdge() {
 		return anEdge;
 	}
 
+	/**
+	 * The method checks if a node is in or out of circle that contains the nodes of this triangle.
+	 * @param nd The node.
+	 * @return true or false.
+	 */
 	public boolean inCircle(NodeD nd) {
-		return nd.Distance(circumCirX, circumCirY) < circumCirR;
+		return nd.distance(circumCirX, circumCirY) < circumCirR;
 	}
 
-	public void RemoveEdges(Vector<EdgeD> edges) {
+	/**
+	 * Remove edges.
+	 * @param edges The edges to be removed.
+	 */
+	public void removeEdges(Vector<EdgeD> edges) {
 		edges.removeElement(anEdge);
 		edges.removeElement(anEdge.getNextE());
 		edges.removeElement(anEdge.getNextE().getNextE());
 	}
 
+	/**
+	 * The method define a circle containing the nodes of this triangle.
+	 */
 	public void findCircle() {
-		double x1 = anEdge.getP1().x;
-		double y1 = anEdge.getP1().y;
-		double x2 = anEdge.getP2().x;
-		double y2 = anEdge.getP2().y;
-		double x3 = anEdge.getNextE().getP2().x;
-		double y3 = anEdge.getNextE().getP2().y;
+		double x1 = anEdge.getP1().getX();
+		double y1 = anEdge.getP1().getY();
+		double x2 = anEdge.getP2().getX();
+		double y2 = anEdge.getP2().getY();
+		double x3 = anEdge.getNextE().getP2().getX();
+		double y3 = anEdge.getNextE().getP2().getY();
 		double a = (y2 - y3) * (x2 - x1) - (y2 - y1) * (x2 - x3);
 		double a1 = (x1 + x2) * (x2 - x1) + (y2 - y1) * (y1 + y2);
 		double a2 = (x2 + x3) * (x2 - x3) + (y2 - y3) * (y2 + y3);
 		circumCirX = (a1 * (y2 - y3) - a2 * (y2 - y1)) / a / 2;
 		circumCirY = (a2 * (x2 - x1) - a1 * (x2 - x3)) / a / 2;
-		circumCirR = anEdge.getP1().Distance(circumCirX, circumCirY);
+		circumCirR = anEdge.getP1().distance(circumCirX, circumCirY);
+	}
+
+	/**
+	 * The method return the circumCirX.
+	 * @return the circumCirX
+	 */
+	public double getCircumCirX() {
+		return circumCirX;
+	}
+
+	/**
+	 * The method sets the circumCirX to circumCirX.  
+	 * @param circumCirX the circumCirX to set
+	 */
+	public void setCircumCirX(double circumCirX) {
+		this.circumCirX = circumCirX;
+	}
+
+	/**
+	 * The method return the circumCirY.
+	 * @return the circumCirY
+	 */
+	public double getCircumCirY() {
+		return circumCirY;
+	}
+
+	/**
+	 * The method sets the circumCirY to circumCirY.  
+	 * @param circumCirY the circumCirY to set
+	 */
+	public void setCircumCirY(double circumCirY) {
+		this.circumCirY = circumCirY;
+	}
+
+	/**
+	 * The method return the circumCirR.
+	 * @return the circumCirR
+	 */
+	public double getCircumCirR() {
+		return circumCirR;
+	}
+
+	/**
+	 * The method sets the circumCirR to circumCirR.  
+	 * @param circumCirR the circumCirR to set
+	 */
+	public void setCircumCirR(double circumCirR) {
+		this.circumCirR = circumCirR;
 	}
 
 } //end of this class

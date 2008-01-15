@@ -98,7 +98,7 @@ public class ShowOnlyCommand implements Command {
         		{
         			Face face = (Face)obj;
         			((PrepViewState)this.intFrame.getView().getViewState()).getFaceVisualizable().getInvisibleList().remove(face);
-        			LinkedList<HalfEdge> halfEdgesFace = new LinkedList<HalfEdge>(dataStructure.getHalfEdgesFace(face));
+        			LinkedList<HalfEdge> halfEdgesFace = new LinkedList<HalfEdge>(dataStructure.getHalfEdges(face));
         			for (int j=0; j<halfEdgesFace.size(); j++)
         			{
         				halfEdgesList.add(halfEdgesFace.get(j));

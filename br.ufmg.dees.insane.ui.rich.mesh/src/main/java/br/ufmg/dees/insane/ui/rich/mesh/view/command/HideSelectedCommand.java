@@ -151,7 +151,7 @@ public class HideSelectedCommand implements Command {
 		for (int i=0; i<listFace.size(); i++)
 		{
 			face = listFace.get(i);
-			LinkedList<HalfEdge> halfEdgesFace = new LinkedList<HalfEdge>(HalfEdgeDataStructure.getHalfEdgesFace(face));
+			LinkedList<HalfEdge> halfEdgesFace = new LinkedList<HalfEdge>(HalfEdgeDataStructure.getHalfEdges(face));
 	        if ( (halfEdgesFace.contains(heL)) || (halfEdgesFace.contains(heR)) )
 	        {
 	        	faceList.add(face);

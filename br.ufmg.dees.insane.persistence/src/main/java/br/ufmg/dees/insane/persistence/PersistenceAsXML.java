@@ -167,6 +167,7 @@ import br.ufmg.dees.insane.model.femModel.shape.Q4;
 import br.ufmg.dees.insane.model.femModel.shape.Q8;
 import br.ufmg.dees.insane.model.femModel.shape.Q8QP1;
 import br.ufmg.dees.insane.model.femModel.shape.Q8QP2;
+import br.ufmg.dees.insane.model.femModel.shape.Q8QPC;
 import br.ufmg.dees.insane.model.femModel.shape.Q9;
 import br.ufmg.dees.insane.model.femModel.shape.Q9H;
 import br.ufmg.dees.insane.model.femModel.shape.RMCIQ4;
@@ -1564,6 +1565,15 @@ public class PersistenceAsXML implements Persistence, Observer {
 							}
 							elm = new Quadrilateral();
 							elm.setShape(model.getShape("Q8QP1"));
+							elm.setMyProblemDriver(model.getProblemDriver());
+
+						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.Q8QPC") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.AxiQ8QPC") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Q8QPC")) {
+							if (model.getShape("Q8QPC") == null) {
+								shp = new Q8QPC();
+								model.add(shp);
+							}
+							elm = new Quadrilateral();
+							elm.setShape(model.getShape("Q8QPC"));
 							elm.setMyProblemDriver(model.getProblemDriver());
 
 						} else if (elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.Q8QP2") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("ParametricElement.Quadrilateral.AxiQ8QP2") || elementNode.getAttributeValue(new QName(null, "class")).trim().equals("Q8QP2")) {

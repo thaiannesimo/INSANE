@@ -105,7 +105,7 @@ public class BreakRelativeCommand implements Command, Cloneable {
 			
 			if (faceType.equalsIgnoreCase("L2"))
 			{
-				edge = dataStructure.getEdgesFace(currentFace).get(0);	
+				edge = dataStructure.getEdges(currentFace).get(0);	
 
 				if (edge.getShapeCurve() == null)
 				{

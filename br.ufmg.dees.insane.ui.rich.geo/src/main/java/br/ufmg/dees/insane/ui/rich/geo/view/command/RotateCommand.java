@@ -222,7 +222,7 @@ public class RotateCommand implements Command, Cloneable {
 	private void rotateFace(Face face)
 	{	
 		LinkedList<Edge> edgefaceList = new LinkedList<Edge>();
-		edgefaceList = dataStructure.getEdgesFace(face);
+		edgefaceList = dataStructure.getEdges(face);
 		for (int i=0; i<edgefaceList.size(); i++)
 		{
 			this.rotateEdge(edgefaceList.get(i));

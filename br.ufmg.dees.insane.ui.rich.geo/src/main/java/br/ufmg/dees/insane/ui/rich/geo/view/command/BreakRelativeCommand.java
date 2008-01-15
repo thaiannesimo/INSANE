@@ -251,7 +251,7 @@ public class BreakRelativeCommand implements Command, Cloneable {
 			halfEdgesFace = new LinkedList<HalfEdge>();
 			edgeToStore = new ArrayList<Edge>();
 			
-			halfEdgesFace = dataStructure.getHalfEdgesFace(face);
+			halfEdgesFace = dataStructure.getHalfEdges(face);
 			
 			// verify the half-edges list of each face
 	        if ( (halfEdgesFace.contains(heL)) || (halfEdgesFace.contains(heR)) )

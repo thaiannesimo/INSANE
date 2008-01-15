@@ -38,116 +38,129 @@ import java.util.LinkedList;
  */
 public class Face implements Serializable {
 
-    /**   */
-    private static final long serialVersionUID = 1L;
+	private static final long serialVersionUID = 1L;
 
-    private LinkedList<Loop> loopList = new LinkedList<Loop>();
-    private final HashMap<String,Object> values;
-    private ArrayList<String> keys;
-    private PlanarSubdivision planarSubdivision;
-    private String id;
+	private LinkedList<Loop> loopList = new LinkedList<Loop>();
+	private final HashMap<String, Object> values;
+	private ArrayList<String> keys;
+	private PlanarSubdivision planarSubdivision;
+	private String id;
 
-    /**
-     * 
-     */
-    public Face(){
-        this.values = new HashMap<String,Object>();
-        this.keys = new ArrayList<String>();
-    }
-
-    /**
-     * 
-     */
-    public Face(String id, Loop aloop){
-        this.id = id;
-        this.loopList.add(aloop);
-        this.values = new HashMap<String,Object>();
-        this.keys = new ArrayList<String>();
-    }
-
-    /**
-     * @return Returns the planarSubdivision.
-     */
-    public PlanarSubdivision getPlanarSubdivision(){
-        return planarSubdivision;
-    }
-
-    /**
-     * @param planarSubdivision The planarSubdivision to set.
-     */
-    public void setPlanarSubdivision(PlanarSubdivision planarSubdivision){
-        this.planarSubdivision = planarSubdivision;
-    }
-
-    /**
-     * @return Returns the index.
-     */
-    public String getId(){
-        return id;
-    }
-
-    /**
-     * @param index The index to set.
-     */
-    public void setIndex(String id){
-        this.id = id;
-    }
-
-    /**
-     * @return Returns the loopList.
-     */
-    public LinkedList<Loop> getLoopList(){
-        return loopList;
-    }
-
-    /**
-     * @param loopList The loopList to set.
-     */
-    public void setLoopList(LinkedList<Loop> loopList){
-        this.loopList = loopList;
-    }
-
-    /**
-     * @return Returns the coords.
-     */
-    public Object getValue(String key){
-        return this.values.get(key);
-    }
-
-    /**
-     * @param coords The coords to set.
-     */
-    public void setValue(String key, Object value){
-	if(!this.keys.contains(key)){
-	    this.keys.add(key);
+	
+	/**
+	 * The constructor of this class.
+	 */
+	public Face() {
+		this.values = new HashMap<String, Object>();
+		this.keys = new ArrayList<String>();
 	}
-	this.values.put(key, value);
-    }
 
-    /**
-     * Returns true if the node has the point values for the key.
-     * 
-     * @param key The key of the point values.
-     * @return True if the node has the point values for the key.
-     */
-    public boolean valuesContainsKey(String key){
-        return this.values.containsKey(key);
-    }
+	/**
+	 * The constructor of this class.
+	 * @param id The identification of this face.
+	 * @param loop The loop.
+	 */
+	public Face(String id, Loop loop) {
+		this.id = id;
+		this.loopList.add(loop);
+		this.values = new HashMap<String, Object>();
+		this.keys = new ArrayList<String>();
+	}
 
-    /**
-     * The method return the values.
-     * 
-     * @return Returns The values.
-     */
-    public HashMap<String,Object> getValues(){
-        return this.values;
-    }
+	/**
+	 * @return Returns the planarSubdivision.
+	 */
+	public PlanarSubdivision getPlanarSubdivision() {
+		return planarSubdivision;
+	}
 
-    public ArrayList<String> getKeys() {
-        return keys;
-    }
+	/**
+	 * @param planarSubdivision The planarSubdivision to set.
+	 */
+	public void setPlanarSubdivision(PlanarSubdivision planarSubdivision) {
+		this.planarSubdivision = planarSubdivision;
+	}
 
-    public void setKeys(ArrayList<String> keys) {
-        this.keys = keys;
-    }
+	/**
+	 * @return Returns the index.
+	 */
+	public String getId() {
+		return id;
+	}
+
+	/**
+	 * @param id The index to set.
+	 */
+	public void setIndex(String id) {
+		this.id = id;
+	}
+
+	/**
+	 * @return Returns the loopList.
+	 */
+	public LinkedList<Loop> getLoopList() {
+		return loopList;
+	}
+
+	/**
+	 * @param loopList The loopList to set.
+	 */
+	public void setLoopList(LinkedList<Loop> loopList) {
+		this.loopList = loopList;
+	}
+	
+	/** 
+	 * Returns a value of this face.
+	 * @param key The key of the value.
+	 * @return The face value.
+	 */
+	public Object getValue(String key) {
+		return this.values.get(key);
+	}
+
+	/**
+	 * The method set a value at a key of the face values.
+	 * @param key The key of the value.
+	 * @param value The value.
+	 */
+	public void setValue(String key, Object value) {
+		if (!this.keys.contains(key)) {
+			this.keys.add(key);
+		}
+		this.values.put(key, value);
+	}
+
+	/**
+	 * Returns true if the node has the point values for the key.
+	 * 
+	 * @param key The key of the point values.
+	 * @return True if the node has the point values for the key.
+	 */
+	public boolean valuesContainsKey(String key) {
+		return this.values.containsKey(key);
+	}
+
+	/**
+	 * The method return the values.
+	 * 
+	 * @return Returns The values.
+	 */
+	public HashMap<String, Object> getValues() {
+		return this.values;
+	}
+
+	/**
+	 * Returns the keys of this face.
+	 * @return The keys of this face.
+	 */
+	public ArrayList<String> getKeys() {
+		return keys;
+	}
+
+	/**
+	 * @param keys The keys to set.
+	 */
+	public void setKeys(ArrayList<String> keys) {
+		this.keys = keys;
+	}
 }
