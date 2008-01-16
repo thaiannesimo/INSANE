@@ -41,7 +41,7 @@ public class Face implements Serializable {
 	private static final long serialVersionUID = 1L;
 
 	private LinkedList<Loop> loopList = new LinkedList<Loop>();
-	private final HashMap<String, Object> values;
+	private HashMap<String, Object> values;
 	private ArrayList<String> keys;
 	private PlanarSubdivision planarSubdivision;
 	private String id;
@@ -162,5 +162,12 @@ public class Face implements Serializable {
 	 */
 	public void setKeys(ArrayList<String> keys) {
 		this.keys = keys;
+	}
+
+	/**The method sets the HashMap<String,Object>.
+	 * @param values the values to set
+	 */
+	public void setValues(HashMap<String, Object> values) {
+		this.values = values;
 	}
 }

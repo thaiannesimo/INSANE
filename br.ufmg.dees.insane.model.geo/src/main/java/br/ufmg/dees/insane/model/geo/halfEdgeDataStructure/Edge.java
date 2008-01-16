@@ -76,36 +76,6 @@ public class Edge implements Serializable {
 		this.leftHalfEdge = new HalfEdge(v2, this);
 	}
 
-	public boolean containsLoop(Object loop) {
-		if (rightHalfEdge.getLoop() == loop) {
-			return true;
-		}
-		if (leftHalfEdge.getLoop() == loop) {
-			return true;
-		}
-		return false;
-	}
-
-	public HalfEdge getLoopHalfEdge(Object loop) {
-		if (rightHalfEdge != null && rightHalfEdge.getLoop() == loop) {
-			return rightHalfEdge;
-		} else if (leftHalfEdge != null && leftHalfEdge.getLoop() == loop) {
-			return leftHalfEdge;
-		} else {
-			throw new IllegalArgumentException("Requested half-edge for loop not known by this edge");
-		}
-	}
-
-	public void removeHalfEdge(HalfEdge old) {
-		if (rightHalfEdge == old) {
-			rightHalfEdge = null;
-		} else if (leftHalfEdge == old) {
-			leftHalfEdge = null;
-		} else {
-			throw new IllegalArgumentException("Attempting to remove a half-edge not associated with this edge");
-		}
-	}
-
 	/**
 	 * @return Returns the leftHalfEdge.
 	 */
