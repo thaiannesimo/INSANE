@@ -376,15 +376,85 @@ public class PlaneFrame extends FrameElmAnalysis {
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getLocalGeoNonLinearStiffnessMatrix(double[] properties, IVector u) {
-		// TODO Auto-generated method stub
-		return null;
+		IMatrix mat = new IMatrix(6, 6);
+		mat.setZero();
+
+		double l = properties [0];
+		double e = properties[1];
+		double iz = properties[6];
+		double a = properties[7];
+		
+		double l2 = l * l;
+		double l3 = l * l * l;
+		
+		double deltaU = u.getElement(2) - u.getElement(0);
+		double deltaV = u.getElement(3) - u.getElement(1);
+		double deltaU2 = deltaU * deltaU;
+		double deltaV2 = deltaV * deltaV;
+		double fxb = e * a * deltaU / l + 0.5 * e * a * (deltaU2 / l2 + deltaV2 / l2);
+		double mza = 0;
+		double mzb = 0;
+		
+		mat.setElement(0, 0, fxb / l);
+		mat.setElement(0, 2, -mza / l);
+		mat.setElement(1, 1, 6 * fxb / (5 * l) + 12 * iz * fxb / (a * l3));
+		mat.setElement(1, 2, fxb / 10 + 6 * iz * fxb / (a * l2));
+		mat.setElement(2, 0, -mza / l);
+		mat.setElement(2, 1, fxb / 10 + 6 * iz * fxb / (a * l2));
+		mat.setElement(2, 2, 2 * l * fxb / 15 + 4 * iz * fxb / (a * l));
+		
+		mat.setElement(0, 3, -fxb / l);
+		mat.setElement(0, 5, -mzb / l);
+		mat.setElement(1, 4, -6 * fxb / (5 * l) - 12 * iz * fxb / (a * l3));
+		mat.setElement(1, 5, fxb / 10 + 6 * iz * fxb / (a * l2));
+		mat.setElement(2, 3, mza / l);
+		mat.setElement(2, 4, -fxb / 10 - 6 * iz * fxb / (a * l2));
+		mat.setElement(2, 5, -l * fxb / 30 + 2 * iz * fxb / (a * l));
+		
+		mat.setElement(3, 0, -fxb / l);
+		mat.setElement(3, 2, mza / l);
+		mat.setElement(4, 1, -6 * fxb / (5 * l) - 12 * iz * fxb / (a * l3));
+		mat.setElement(4, 2, -fxb / 10 - 6 * iz * fxb / (a * l2));
+		mat.setElement(5, 0, -mzb / l);
+		mat.setElement(5, 1, fxb / 10 + 6 * iz * fxb / (a * l2));
+		mat.setElement(5, 2, -l * fxb / 30 + 2 * iz * fxb / (a * l));
+		
+		mat.setElement(3, 3, fxb / l);
+		mat.setElement(3, 5, mzb / l);
+		mat.setElement(4, 4, 6 * fxb / (5 * l) + 12 * iz * fxb / (a * l3));
+		mat.setElement(4, 5, -fxb / 10 - 6 * iz * fxb / (a * l2));
+		mat.setElement(5, 3, mzb / l);
+		mat.setElement(5, 4, -fxb / 10 - 6 * iz * fxb / (a * l2));
+		mat.setElement(5, 5, 2 * l * fxb / 15 + 4 * iz * fxb / (a * l));
+		
+		// Adding linear stiffness matrix
+		IMatrix ke = this.getLocalStiffnessMatrix(properties);
+		mat.add(ke);
+		
+		return mat;
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public IVector getLocalInternalForceVector(double[] properties, IVector u) {
-		// TODO Auto-generated method stub
-		return null;
+		IVector f = new IVector(6);
+		double l = properties [0];
+		double e = properties[1];
+		double a = properties[7];
+		double deltaU = u.getElement(2) - u.getElement(0);
+		double deltaV = u.getElement(3) - u.getElement(1);
+		
+		double fxb = e * a * deltaU / l + (0.5 * e * a * (deltaU * deltaU / (l * l) + deltaV * deltaV / (l * l)));
+		double mza = 0;
+		double mzb = 0;
+		
+		f.setElement(0, -fxb);
+		f.setElement(1, (mza + mzb) / l);
+		f.setElement(1, mza);
+		f.setElement(3, -fxb);
+		f.setElement(4, -(mza + mzb) / l);
+		f.setElement(5, mzb);
+		return f;
 	}
 
 }
