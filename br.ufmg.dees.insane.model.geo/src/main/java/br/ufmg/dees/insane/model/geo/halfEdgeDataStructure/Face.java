@@ -164,7 +164,7 @@ public class Face implements Serializable {
 		this.keys = keys;
 	}
 
-	/**The method sets the HashMap<String,Object>.
+	/**The method sets the HashMap.
 	 * @param values the values to set
 	 */
 	public void setValues(HashMap<String, Object> values) {

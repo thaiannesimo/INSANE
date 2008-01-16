@@ -45,10 +45,6 @@ public class OpEulerKV {
 	private ArrayList<Edge> edgesToRemove;
 	private ArrayList<Face> facesToRemove;
 
-	// *************************************************************************
-	// Constructor(s)
-	// *************************************************************************
-
 	/**
 	 * This operator remove one vertex of the model.
 	 * 
@@ -61,36 +57,28 @@ public class OpEulerKV {
 		this.facesToRemove = new ArrayList<Face>();
 	}
 
-	// *************************************************************************
-
 	/** 
 	 * Removes the vertex from the Planar Subdivision.
 	 * @param v The Vertex
 	 */
 	public void removeVertex(Vertex v) {
-
 		this.verifyEdgesToRemove(v);
 		this.verifyFacesToRemove(v);
-		
 		objectsRemoved.add(v);
 		dataStructure.removeVertexList(v);
 	}
-
-	// *************************************************************************
 
 	/** 
 	 * Verify if any edge contains the vertex and remove it.
 	 * @param v The Vertex
 	 */
 	private void verifyEdgesToRemove(Vertex v) {
-
 		LinkedList<Edge> edgesList = dataStructure.getEdges(v);
 		for (int i = 0; i < edgesList.size(); i++) {
-				Edge edge = edgesList.get(i);
-				objectsRemoved.add(edge);
-				edgesToRemove.add(edge);
-			}
-		
+			Edge edge = edgesList.get(i);
+			objectsRemoved.add(edge);
+			edgesToRemove.add(edge);
+		}
 
 		for (int i = 0; i < edgesToRemove.size(); i++) {
 			System.out.println("Removendo edge " + edgesToRemove.get(i).getId());
@@ -98,8 +86,6 @@ public class OpEulerKV {
 		}
 
 	}
-	
-	// *************************************************************************
 
 	/** 
 	 * Verify if some face contains the vertex and remove it.
@@ -107,12 +93,11 @@ public class OpEulerKV {
 	 */
 	private void verifyFacesToRemove(Vertex v) {
 		Face face;
-
 		List<Face> listFace = dataStructure.getPlanarSubdivision().getFaceList();
 		for (int i = 0; i < listFace.size(); i++) {
 			face = listFace.get(i);
 			LinkedList<Vertex> vertexFace = dataStructure.getVerticesFace(face);
-			if (vertexFace.contains(v))  {
+			if (vertexFace.contains(v)) {
 				objectsRemoved.add(face);
 				facesToRemove.add(face);
 			}
@@ -123,14 +108,14 @@ public class OpEulerKV {
 			dataStructure.removeFaceList(facesToRemove.get(i));
 		}
 
-	}	
+	}
 
-	// *************************************************************************
-
-	/** Returns a list with the objects that was removed. */
+	/** 
+	 * Returns a list with the objects that was removed.
+	 * @return The objects removed.
+	 */
 	public ArrayList<Object> getObjectsRemoved() {
 		return this.objectsRemoved;
 	}
 
-	// *************************************************************************
-} // end of the class
+}

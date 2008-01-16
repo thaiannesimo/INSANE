@@ -5,24 +5,23 @@
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
- *
- * Author's email :     insane@dees.ufmg.br
- * Author's Website :   http://www.insane.dees.ufmg.br
- *
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation; either version 2
  * of the License, or any later version.
- *
+ * 
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
- *
+ * 
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
- *
  */
 package br.ufmg.dees.insane.ui.rich.postp.view;
 
@@ -53,16 +52,28 @@ public class CaptureImage {
 	private String fileName;
 	private Object isnFile;
 
+	/**
+	 * The constructor of this class.
+	 * @param figure The image
+	 * @param fileName The file name
+	 * @param isnFile The object
+	 */
 	public CaptureImage(File figure, String fileName, Object isnFile) {
 		this.figure = figure;
 		this.fileName = fileName;
 		this.isnFile = isnFile;
 	}
 
+	/**
+	 * The constructor of this class.
+	 */
 	public CaptureImage() {
 		figure = new File(fileName);
 	}
 
+	/**
+	 * The method capture the drawing area image.
+	 */
 	public void capture() {
 		FemModel femModel = (FemModel) ((StepModel) isnFile).getModel();
 		Solution solution = ((StepModel) isnFile).getSolution();
@@ -126,29 +137,52 @@ public class CaptureImage {
 	public void redo() {
 	}
 
-	public String getFileName() {
-		return fileName;
-	}
-
-	public void setFileName(String fileName) {
-		this.fileName = fileName;
-	}
-
-	public Object getIsnFile() {
-		return isnFile;
-	}
-
-	public void setIsnFile(Object isnFile) {
-		this.isnFile = isnFile;
-	}
-
+	/**
+	 * The method return the figure.
+	 * @return the figure
+	 */
 	public File getFigure() {
 		return figure;
 	}
 
+	/**
+	 * The method sets the figure to figure.  
+	 * @param figure the figure to set
+	 */
 	public void setFigure(File figure) {
 		this.figure = figure;
 	}
 
-	// *****************************************************************************
+	/**
+	 * The method return the fileName.
+	 * @return the fileName
+	 */
+	public String getFileName() {
+		return fileName;
+	}
+
+	/**
+	 * The method sets the fileName to fileName.  
+	 * @param fileName the fileName to set
+	 */
+	public void setFileName(String fileName) {
+		this.fileName = fileName;
+	}
+
+	/**
+	 * The method return the isnFile.
+	 * @return the isnFile
+	 */
+	public Object getIsnFile() {
+		return isnFile;
+	}
+
+	/**
+	 * The method sets the isnFile to isnFile.  
+	 * @param isnFile the isnFile to set
+	 */
+	public void setIsnFile(Object isnFile) {
+		this.isnFile = isnFile;
+	}
+
 }

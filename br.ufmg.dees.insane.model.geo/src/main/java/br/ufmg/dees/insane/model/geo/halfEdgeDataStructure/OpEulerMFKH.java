@@ -27,8 +27,6 @@ package br.ufmg.dees.insane.model.geo.halfEdgeDataStructure;
 
 import java.util.LinkedList;
 
-
-
 /**
  * This class represents the Euler operator KFMRH (Kill Face Make Ring Hole).
  * @author Ferreira, Reginaldo & Pitangueira, Roque.
@@ -36,46 +34,43 @@ import java.util.LinkedList;
  * @version 11/09/2007
  */
 public class OpEulerMFKH {
-	
+
 	private final HalfEdgeDataStructure dataStructure;
-	
 
-//  ****************************************************************************
-//  Constructor(s)
-//  ****************************************************************************
-
-	/** This operator removes a hole from a face.*/
-	public OpEulerMFKH(HalfEdgeDataStructure mdlHE) 
-	{
+	/** 
+	 * This operator removes a hole from a face.
+	 * @param mdlHE The halfedge dta strucuture.
+	 */
+	public OpEulerMFKH(HalfEdgeDataStructure mdlHE) {
 		this.dataStructure = mdlHE;
 	}
-	
-//  ****************************************************************************
-	
-	/** Removes a loop from the face. */
-	public void removeHole(Face face, Loop loop)
-	{
+
+	/** 
+	 * Removes a loop from the face.
+	 * @param face The face.
+	 * @param loop The loop.
+	 */
+	public void removeHole(Face face, Loop loop) {
 		face.getLoopList().remove(loop);
 
-		LinkedList<Vertex> vertexList =  dataStructure.getVertexFromLoop(loop);
-		
+		LinkedList<Vertex> vertexList = dataStructure.getVertexFromLoop(loop);
+
 		OpEulerKV opKVFS = new OpEulerKV(dataStructure);
-		
-		for (int j=0; j<vertexList.size(); j++)
-		{
+
+		for (int j = 0; j < vertexList.size(); j++) {
 			opKVFS.removeVertex(vertexList.get(j));
 		}
-		
+
 	}
-	
-//  ****************************************************************************
-	
-	/** Removes the face2's loop to the face1's list loops. */
-	public void removeHole(Face face1, Face face2)
-	{
+
+	/** 
+	 * Removes the face2's loop to the face1's list loops. 
+	 * @param face1 The first face.
+	 * @param face2 The second face.
+	 */
+	public void removeHole(Face face1, Face face2) {
 		Loop loop = face2.getLoopList().get(0);
 		face1.getLoopList().remove(loop);
-	}	
+	}
 
-//  ****************************************************************************
-} // end of the class
+}

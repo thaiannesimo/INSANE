@@ -37,10 +37,6 @@ public class OpEulerKFMH {
 
 	private HalfEdgeDataStructure	dataStructure;
 
-// ****************************************************************************
-// Constructor(s)
-// ****************************************************************************
-
 	/**
 	 * This operator adds a new face in the model.
 	 * @param mdlHE the half-edge data structure of the model.
@@ -49,8 +45,6 @@ public class OpEulerKFMH {
 		this.dataStructure = mdlHE;
 	}
 
-// ****************************************************************************
-	
 	/**
 	 * Adds the loop of the face 2 in the face 1 list of loops.
 	 * @param mainFace The main face.
@@ -88,5 +82,4 @@ public class OpEulerKFMH {
 		return mainFace;
 	}
 
-// ****************************************************************************
-} // end of the class
+}

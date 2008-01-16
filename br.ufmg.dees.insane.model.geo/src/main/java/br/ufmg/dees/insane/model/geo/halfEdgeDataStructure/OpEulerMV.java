@@ -37,12 +37,11 @@ import br.ufmg.dees.insane.util.IPoint3d;
  * @version 11/09/2007
  */
 public class OpEulerMV {
-	
+
 	private final HalfEdgeDataStructure dataStructure;
 	private IPoint3d p3d;
 	private Vertex vertexToReturn;
 	private Boolean isNewVertex;
-
 
 	/** 
 	 * This operator creates one vertex and add it in the model.
@@ -55,8 +54,9 @@ public class OpEulerMV {
 	/** 
 	 * Makes a new vertex from the coords of a point. 
 	 * @return vertexToReturn: the new vertex or one that already exist.
+	 * @param pt The point
 	 */
-	public Vertex makeVertex(Object pt)	{
+	public Vertex makeVertex(Object pt) {
 		if (pt instanceof IPoint3d) {
 			this.p3d = (IPoint3d) pt;
 		} else {
@@ -73,60 +73,55 @@ public class OpEulerMV {
 			vertexToReturn = newVertex;
 			dataStructure.addVertexInPSList(newVertex);
 		}
-    	
+
 		return this.vertexToReturn;
 	}
-	
-// ****************************************************************************
-	
-	/** Adds a vertex to the Planar Subdivision. */
+
+	/** 
+	 * Adds a vertex to the Planar Subdivision.
+	 * @param v The vertex to be added
+	 */
 	public void addVertex(Vertex v) {
 		PlanarSubdivision plnSub = dataStructure.getPlanarSubdivision();
 		if (!plnSub.getVertexList().contains(v)) {
 			dataStructure.addVertexInPSList(v);
 		}
 	}
-	
-//  ****************************************************************************
-    
-    /** 
-     * Verifies if the model already contains a vertex.
-     * @param newVertex The vertex to be searched.
-     * @return The existent vertex or the new.
-     */
-    private boolean contains(Vertex newVertex) {
-    	Vertex vertexMdl;
-    	IPoint3d p3de;
-    	IPoint3d p3dn = newVertex.getCoords();
-    	
-        PlanarSubdivision plnSub = dataStructure.getPlanarSubdivision();
-        ListIterator<Vertex> itr = plnSub.getVertexList().listIterator();
-        while (itr.hasNext()) {
-        	vertexMdl = itr.next();
-            p3de = vertexMdl.getCoords();
-            if ((p3de.getX() == p3dn.getX()) && (p3de.getY() == p3dn.getY()) && (p3de.getZ() == p3dn.getZ())) {
-            	vertexToReturn = vertexMdl;
-            	return true;
-            }
-            double tol = dataStructure.getTolerance();
-            if (Math.abs(p3de.getX() - p3dn.getX()) <= tol
-             && Math.abs(p3de.getY() - p3dn.getY()) <= tol 
-             && Math.abs(p3de.getZ() - p3dn.getZ()) <= tol) {
-            	vertexToReturn = vertexMdl;
-            	return true;
-            }  
-        }
-        return false;
-    }
 
-//  ****************************************************************************    
-	
-    /** 
-     * Returns the isNewVertex variable. 
-     */
+	/** 
+	 * Verifies if the model already contains a vertex.
+	 * @param newVertex The vertex to be searched.
+	 * @return The existent vertex or the new.
+	 */
+	private boolean contains(Vertex newVertex) {
+		Vertex vertexMdl;
+		IPoint3d p3de;
+		IPoint3d p3dn = newVertex.getCoords();
+
+		PlanarSubdivision plnSub = dataStructure.getPlanarSubdivision();
+		ListIterator<Vertex> itr = plnSub.getVertexList().listIterator();
+		while (itr.hasNext()) {
+			vertexMdl = itr.next();
+			p3de = vertexMdl.getCoords();
+			if ((p3de.getX() == p3dn.getX()) && (p3de.getY() == p3dn.getY()) && (p3de.getZ() == p3dn.getZ())) {
+				vertexToReturn = vertexMdl;
+				return true;
+			}
+			double tol = dataStructure.getTolerance();
+			if (Math.abs(p3de.getX() - p3dn.getX()) <= tol && Math.abs(p3de.getY() - p3dn.getY()) <= tol && Math.abs(p3de.getZ() - p3dn.getZ()) <= tol) {
+				vertexToReturn = vertexMdl;
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/** 
+	 * Returns the isNewVertex variable. 
+	 * @return true or false
+	 */
 	public Boolean isNewVertex() {
 		return isNewVertex;
 	}
-    
-//  ****************************************************************************
+
 }

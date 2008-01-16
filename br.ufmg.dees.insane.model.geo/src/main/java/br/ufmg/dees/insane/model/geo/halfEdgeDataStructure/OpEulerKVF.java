@@ -39,14 +39,10 @@ import java.util.ListIterator;
  */
 public class OpEulerKVF {
 
-	private HalfEdgeDataStructure	dataStructure;
-	private ArrayList<Object>		objectsRemoved;
-	private ArrayList<Edge>			edgesToRemove;
-	private Face					faceIntVer;
-
-// ****************************************************************************
-// Constructor(s)
-// ****************************************************************************
+	private HalfEdgeDataStructure dataStructure;
+	private ArrayList<Object> objectsRemoved;
+	private ArrayList<Edge> edgesToRemove;
+	private Face faceIntVer;
 
 	/**
 	 * This operator remove one vertex of the model.
@@ -57,8 +53,6 @@ public class OpEulerKVF {
 		this.objectsRemoved = new ArrayList<Object>();
 		this.edgesToRemove = new ArrayList<Edge>();
 	}
-
-//  ****************************************************************************
 
 	/**
 	 * Removes the vertex from the Planar Subdivision.
@@ -123,8 +117,6 @@ public class OpEulerKVF {
 		dataStructure.removeVertexList(v);
 	}
 
-// ****************************************************************************
-
 	/**
 	 * Makes a list of edges that contains a specified vertex.
 	 * @param id The vertex id that will be removed.
@@ -141,8 +133,6 @@ public class OpEulerKVF {
 			}
 		}
 	}
-
-// ****************************************************************************
 
 	/**
 	 * Verify if some face contains the edge removed and remove it.
@@ -208,13 +198,12 @@ public class OpEulerKVF {
 		}
 	}
 
-// ****************************************************************************
-
 	/**
 	 * Its search by the internal vertex of a face.
 	 * @param face The face to be searched.
 	 * @return internalVertex The list of face's internal vertex.
 	 */
+	@SuppressWarnings("unchecked")
 	private ArrayList<Vertex> getFaceInternalVertex(Face face) {
 
 		ArrayList<Vertex> internalVertex = new ArrayList<Vertex>();
@@ -229,8 +218,6 @@ public class OpEulerKVF {
 		return internalVertex;
 	}
 
-// ****************************************************************************
-
 	/**
 	 * Returns a list with the objects that was removed.
 	 * @return objectsRemoved The list of objects that will be removed.
@@ -239,5 +226,4 @@ public class OpEulerKVF {
 		return this.objectsRemoved;
 	}
 
-// ****************************************************************************
-} // end of the class
+} 
