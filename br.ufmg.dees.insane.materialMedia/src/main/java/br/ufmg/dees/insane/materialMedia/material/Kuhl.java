@@ -171,7 +171,7 @@ public class Kuhl extends MicroplaneDamageMaterial {
 		if (ev < 0) {
 			double a1 = Math.pow(1 - var / this.getMaterialValues(MicroplaneMaterial.A), -this.getMaterialValues(MicroplaneMaterial.P));
 			double b1 = Math.pow(-var / this.getMaterialValues(MicroplaneMaterial.B), this.getMaterialValues(MicroplaneMaterial.Q));
-			dv = 1.0 - (a1 - b1);
+			dv = 1.0 - (a1 + b1);
 		}
 		return dv;
 	}
@@ -238,7 +238,7 @@ public class Kuhl extends MicroplaneDamageMaterial {
 		if (ev < 0) {
 			double a2 = Math.pow(1 - var / this.getMaterialValues(MicroplaneMaterial.A), -this.getMaterialValues(MicroplaneMaterial.P) - 1.0);
 			double b2 = Math.pow(-var / this.getMaterialValues(MicroplaneMaterial.B), this.getMaterialValues(MicroplaneMaterial.Q) - 1.0);
-			volGrad = (-a2 * this.getMaterialValues(MicroplaneMaterial.P) / this.getMaterialValues(MicroplaneMaterial.A)) + (b2 * this.getMaterialValues(MicroplaneMaterial.Q) / this.getMaterialValues(MicroplaneMaterial.B));
+			volGrad = (a2 * this.getMaterialValues(MicroplaneMaterial.P) / this.getMaterialValues(MicroplaneMaterial.A)) - (b2 * this.getMaterialValues(MicroplaneMaterial.Q) / this.getMaterialValues(MicroplaneMaterial.B));
 		}
 		if (var == 0.0) {
 			volGrad = 0.0; 

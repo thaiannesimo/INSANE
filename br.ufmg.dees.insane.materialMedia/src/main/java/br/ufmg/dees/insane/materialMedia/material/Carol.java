@@ -252,9 +252,6 @@ public class Carol extends MicroplaneDamageMaterial {
 			double b2 = Math.pow(Math.abs(var) / this.getMaterialValues(MicroplaneMaterial.B), this.getMaterialValues(MicroplaneMaterial.Q) - 1.0);
 			volGrad = (a2 * this.getMaterialValues(MicroplaneMaterial.P) / this.getMaterialValues(MicroplaneMaterial.A)) - (b2 * this.getMaterialValues(MicroplaneMaterial.Q) / this.getMaterialValues(MicroplaneMaterial.B));
 		}
-		if (var == 0.0) {
-    		volGrad = 0.0; 
-    		} 
 		return volGrad;
 	}
 
@@ -272,9 +269,6 @@ public class Carol extends MicroplaneDamageMaterial {
 			double a = Math.pow(Math.abs(var) / this.getMaterialValues(MicroplaneMaterial.A2), this.getMaterialValues(MicroplaneMaterial.P2));
 			devGrad = Math.exp(-a) * (Math.pow(1.0 / this.getMaterialValues(MicroplaneMaterial.A2), this.getMaterialValues(MicroplaneMaterial.P2)) * Math.pow(Math.abs(var), this.getMaterialValues(MicroplaneMaterial.P2) - 1.0) * this.getMaterialValues(MicroplaneMaterial.P2));
 		}
-		if (var == 0.0) {
-			devGrad = 0.0; 
-    		} 
 		return devGrad;
 	}
 
@@ -285,9 +279,6 @@ public class Carol extends MicroplaneDamageMaterial {
 		double a3 = this.getMaterialValues(MicroplaneMaterial.A30) + this.getMaterialValues(MicroplaneMaterial.KA) * ev;
 		double a = Math.pow(Math.abs(var) / a3, this.getMaterialValues(MicroplaneMaterial.P3));
 		shearGrad = Math.exp(-a) * (Math.pow(1.0 / a3, this.getMaterialValues(MicroplaneMaterial.P3)) * Math.pow(Math.abs(var), this.getMaterialValues(MicroplaneMaterial.P3) - 1.0) * this.getMaterialValues(MicroplaneMaterial.P3));
-		if (var == 0.0) {
-			shearGrad = 0.0; 
-    		} 
 		return shearGrad;
 	}
 
