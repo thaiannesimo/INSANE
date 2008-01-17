@@ -52,19 +52,11 @@ import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 
 /**
  * The class represents a face settings dialog.
- * 
  * @author Samuel Silva Penna.
  * @since March 2006.
  */
-/**
- * @author spenna
- *
- */
 public class FaceSettingsDialog extends JDialog {
 
-	/**
-	 * 
-	 */
 	private static final long serialVersionUID = 1L;
 	// Variables declaration - do not modify
 	private JButton faceColorChooseButton;
@@ -129,7 +121,7 @@ public class FaceSettingsDialog extends JDialog {
 	}
 
 	/**
-	 * This method is called from within the constructor to initialize the form. 
+	 * This method is called from within the constructor to initialize the form.
 	 */
 	private void initComponents() {
 		this.setSize(new Dimension(350, 445));
@@ -549,7 +541,7 @@ public class FaceSettingsDialog extends JDialog {
 				if (this.intFrame.getOwner().getDesktop().getAllFrames()[i] instanceof InternalInterfacePostp) {
 					FaceVisualizable faceVisualizable = ((PostpViewState) ((InternalInterfacePostp) this.intFrame.getOwner().getDesktop().getAllFrames()[i]).getView().getViewState()).getFaceVisualizable();
 					FaceStateVisualizable faceStateVisualizable = ((PostpViewState) ((InternalInterfacePostp) this.intFrame.getOwner().getDesktop().getAllFrames()[i]).getView().getViewState()).getFaceStateVisualizable();
-					
+
 					faceVisualizable.setLabelFontType((String) this.fontComboBox.getSelectedItem());
 					faceVisualizable.setLabelSize(Integer.parseInt((String) this.fontSizeComboBox.getSelectedItem()));
 					if (plainRadioButton.isSelected()) {
@@ -594,7 +586,7 @@ public class FaceSettingsDialog extends JDialog {
 		} else if (modifySelectedCheckBox.isSelected()) {
 			FaceVisualizable faceVisualizable = ((PostpViewState) this.intFrame.getView().getViewState()).getFaceVisualizable();
 			FaceStateVisualizable faceStateVisualizable = ((PostpViewState) this.intFrame.getView().getViewState()).getFaceStateVisualizable();
-			
+
 			faceVisualizable.setLabelFontType((String) this.fontComboBox.getSelectedItem());
 			faceVisualizable.setLabelSize(Integer.parseInt((String) this.fontSizeComboBox.getSelectedItem()));
 			if (plainRadioButton.isSelected()) {
@@ -638,35 +630,40 @@ public class FaceSettingsDialog extends JDialog {
 
 	}
 
-	/** The button.
+	/**
+	 * The button.
 	 * @param e the event
 	 */
 	private void faceLabelsColorActionPerformed(ActionEvent e) {
 		labelColorTextField.setBackground(JColorChooser.showDialog(this, "Choose Label Color", labelColorTextField.getBackground()));
 	}
 
-	/** The button.
+	/**
+	 * The button.
 	 * @param e the event
 	 */
 	private void faceColorActionPerformed(ActionEvent e) {
 		faceColorTextField.setBackground(JColorChooser.showDialog(this, "Choose Label Color", faceColorTextField.getBackground()));
 	}
 
-	/** The button.
+	/**
+	 * The button.
 	 * @param e the event
 	 */
 	private void faceStateColorActionPerformed(ActionEvent e) {
 		faceStateColorTextField.setBackground(JColorChooser.showDialog(this, "Choose Label Color", faceStateColorTextField.getBackground()));
 	}
 
-	/**The method return the getState.
+	/**
+	 * The method return the getState.
 	 * @return the state
 	 */
 	public PostpViewState getState() {
 		return state;
 	}
 
-	/**The method sets the PostpViewState.
+	/**
+	 * The method sets the PostpViewState.
 	 * @param state the state to set
 	 */
 	public void setState(PostpViewState state) {

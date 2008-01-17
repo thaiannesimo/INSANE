@@ -5,24 +5,23 @@
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
- *
- * Author's email :     insane@dees.ufmg.br
- * Author's Website :   http://www.insane.dees.ufmg.br
- *
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation; either version 2
  * of the License, or any later version.
- *
+ * 
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
- *
+ * 
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
- *
  */
 package br.ufmg.dees.insane.ui.rich.postp.view;
 
@@ -34,36 +33,37 @@ import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.parser.FemModelToPostpModel;
 import br.ufmg.dees.insane.persistence.StepModel;
 
-public class ModelKeys{
-	
+public class ModelKeys {
+
 	private final Object isnFile;
 	private final ArrayList<String> keys;
-	
-	/** Creates new MeshStateListCommand */
-	public ModelKeys(Object isnFile){
+
+	/** 
+	 * Creates new MeshStateListCommand.
+	 */
+	public ModelKeys(Object isnFile) {
 		this.isnFile = isnFile;
 		keys = new ArrayList<String>();
 	}
-	
-	public ArrayList<String> getKeys(){
-		FemModel femModel = (FemModel)((StepModel)isnFile).getModel();
+
+	public ArrayList<String> getKeys() {
+		FemModel femModel = (FemModel) ((StepModel) isnFile).getModel();
 		FemModelToPostpModel parserPostpModel = new FemModelToPostpModel(femModel);
-		
+
 		PostpModel postpModel = new PostpModel();
-		try{
+		try {
 			postpModel.addStep(parserPostpModel.getStepPostp());
-		}catch(Exception e){
-			// TODO Auto-generated catch block
+		} catch (Exception e) {
 			// do nothing
 		}
-		
+
 		ArrayList<PointModel> points = postpModel.getStepList().get(0).getGeoPostpModelList().get(0).getPoints();
-		for(int i = 0;i < points.size();i++){
+		for (int i = 0; i < points.size(); i++) {
 			PointModel p = points.get(i);
-			for(int j = 0;j < p.getKeys().size();j++){
+			for (int j = 0; j < p.getKeys().size(); j++) {
 				String key = (p).getKeys().get(j);
-				if(p.getValue(key) instanceof Double){
-					if(!this.checkKey(keys, key)){
+				if (p.getValue(key) instanceof Double) {
+					if (!this.checkKey(keys, key)) {
 						keys.add(key);
 					}
 				}
@@ -71,21 +71,20 @@ public class ModelKeys{
 		}
 		return keys;
 	}
-	
-	public boolean checkKey(ArrayList<String> list, String s){
-		for(int i = 0;i < list.size();i++){
-			if((list.get(i)).equals(s)){
+
+	public boolean checkKey(ArrayList<String> list, String s) {
+		for (int i = 0; i < list.size(); i++) {
+			if ((list.get(i)).equals(s)) {
 				return true;
 			}
 		}
 		return false;
 	}
-	
-	public void undo(){
+
+	public void undo() {
 	}
-	
-	public void redo(){
+
+	public void redo() {
 	}
-	
-// *************************************************************************************************************************
+
 }

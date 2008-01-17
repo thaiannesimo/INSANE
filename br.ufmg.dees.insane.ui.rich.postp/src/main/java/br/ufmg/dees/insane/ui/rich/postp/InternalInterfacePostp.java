@@ -134,7 +134,7 @@ import br.ufmg.dees.insane.ui.rich.postp.view.command.ViewGlobalAxisCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.ViewLocalAxisCommand;
 
 /**
- * @author Penna, Samuel & Pitangueira, Roque.
+ * @author Samuel Penna, Roque Pitangueira.
  * @since august 2005
  */
 public class InternalInterfacePostp extends InsaneInternalInterface implements InternalFrameListener {
@@ -884,7 +884,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 
 		// currentStepField.setColumns(10);
 		currentStepField.setFormat(numberFormat);
-		currentStepField.setValue(((PostpViewState) this.view.getViewState()).currentStep);
+		currentStepField.setValue(((PostpViewState) this.view.getViewState()).getCurrentStep());
 		currentStepField.setSize(35, 27);
 		currentStepField.setMinimumSize(new Dimension(35, 27));
 		currentStepField.setMaximumSize(new Dimension(35, 27));
@@ -916,7 +916,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 
 		setStepField.setFormat(numberFormat);
 		setStepField.setColumns(10);
-		setStepField.setValue(((PostpViewState) this.view.getViewState()).currentStep);
+		setStepField.setValue(((PostpViewState) this.view.getViewState()).getCurrentStep());
 		setStepField.setSize(35, 27);
 		setStepField.setMinimumSize(new Dimension(35, 27));
 		setStepField.setMaximumSize(new Dimension(35, 27));

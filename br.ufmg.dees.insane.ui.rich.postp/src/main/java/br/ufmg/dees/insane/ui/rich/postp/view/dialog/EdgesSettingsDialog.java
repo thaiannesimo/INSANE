@@ -120,7 +120,7 @@ public class EdgesSettingsDialog extends JDialog {
 	}
 
 	/**
-	 * This method is called from within the constructor to initialize the form. 
+	 * This method is called from within the constructor to initialize the form.
 	 */
 	private void initComponents() {
 		this.setSize(new Dimension(486, 290));
@@ -449,7 +449,7 @@ public class EdgesSettingsDialog extends JDialog {
 		});
 
 	}
-	
+
 	/**
 	 * The method dispose the dialog.
 	 */
@@ -532,21 +532,24 @@ public class EdgesSettingsDialog extends JDialog {
 
 	}
 
-	/** The button action. 
+	/**
+	 * The button action.
 	 * @param e The event
 	 */
 	private void labelColorActionPerformed(ActionEvent e) {
 		labelSettingsColorField.setBackground(JColorChooser.showDialog(this, "Choose Label Color", labelSettingsColorField.getBackground()));
 	}
 
-	/** The button action.
+	/**
+	 * The button action.
 	 * @param e The event
 	 */
 	private void edgeColorActionPerformed(ActionEvent e) {
 		edgeColorField.setBackground(JColorChooser.showDialog(this, "Choose Label Color", edgeColorField.getBackground()));
 	}
 
-	/** The button action.
+	/**
+	 * The button action.
 	 * @param e The event
 	 */
 	private void edgeStateColorActionPerformed(ActionEvent e) {

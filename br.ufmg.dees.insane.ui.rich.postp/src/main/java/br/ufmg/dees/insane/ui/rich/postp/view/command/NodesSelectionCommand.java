@@ -5,24 +5,23 @@
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
- *
- * Author's email :     insane@dees.ufmg.br
- * Author's Website :   http://www.insane.dees.ufmg.br
- *
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation; either version 2
  * of the License, or any later version.
- *
+ * 
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
- *
+ * 
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
- *
  */
 package br.ufmg.dees.insane.ui.rich.postp.view.command;
 
@@ -33,50 +32,49 @@ import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 
 /**
- * @author Penna, Samuel & Pitangueira, Roque
+ * @author Samuel Penna, Roque Pitangueira
  * @since January 2004
  */
-public class NodesSelectionCommand implements Command{
-	
+public class NodesSelectionCommand implements Command {
+
 	private InternalInterfacePostp parent;
 	private PostpViewState state;
-	
-	/** Creates new GridCommand */
-	public NodesSelectionCommand(InternalInterfacePostp parent){
+
+	/** Creates new GridCommand. */
+	public NodesSelectionCommand(InternalInterfacePostp parent) {
 		this.parent = parent;
 	}
-	
-	/** Creates new GridCommand */
-	public NodesSelectionCommand(){
-		
+
+	/** Creates new GridCommand. */
+	public NodesSelectionCommand() {
+
 	}
-	
-	public void execute(){
+
+	public void execute() {
 		Color c = new Color(238, 238, 238);
-		this.state = (PostpViewState)(parent.getView().getViewState());
-		if(this.state.isNodesSelected()){
+		this.state = (PostpViewState) (parent.getView().getViewState());
+		if (this.state.isNodesSelected()) {
 			this.state.setNodesSelected(false);
 			InternalInterfacePostp.getNodalSelectionButton().setBackground(c);
-		}else{
+		} else {
 			this.state.setNodesSelected(true);
 			InternalInterfacePostp.getNodalSelectionButton().setBackground(Color.cyan);
 		}
-		
+
 	}
-	
-	public void undo(){
+
+	public void undo() {
 	}
-	
-	public void redo(){
+
+	public void redo() {
 	}
-	
-	public InternalInterfacePostp getParent(){
+
+	public InternalInterfacePostp getParent() {
 		return parent;
 	}
-	
-	public void setParent(InternalInterfacePostp parent){
+
+	public void setParent(InternalInterfacePostp parent) {
 		this.parent = parent;
 	}
-	
-// *****************************************************************************
+
 }

@@ -5,24 +5,23 @@
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
- *
- * Author's email :     insane@dees.ufmg.br
- * Author's Website :   http://www.insane.dees.ufmg.br
- *
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation; either version 2
  * of the License, or any later version.
- *
+ * 
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
- *
+ * 
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
- *
  */
 package br.ufmg.dees.insane.ui.rich.postp.view.command;
 
@@ -44,138 +43,153 @@ import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 
 /**
  * This class is a implementation of the interface Command.
- * @author Penna, Samuel & Pitangueira, Roque
- * @see br.ufmg.dees.insane.commons.command.Commad
+ * @author Samuel Penna, Roque Pitangueira
+ * @see br.ufmg.dees.insane.commons.command.Command
  */
-public class PopUpCommand implements Command{
-	
+public class PopUpCommand implements Command {
+
 	private final InternalInterfacePostp parent;
-	
-	/** Creates new MeshStateListCommand */
-	public PopUpCommand(InternalInterfacePostp parent){
+
+	/** Creates new MeshStateListCommand. */
+	public PopUpCommand(InternalInterfacePostp parent) {
 		this.parent = parent;
 		PopupMenu demo = new PopupMenu();
 		demo.createPopupMenu();
-		
+
 	}
-	
-	public void execute(){
-		
+
+	public void execute() {
+
 	}
-	
-	public void undo(){
+
+	public void undo() {
 	}
-	
-	public void redo(){
+
+	public void redo() {
 	}
-	
-	public class PopupMenu{
-		
+
+	public class PopupMenu {
+
 		JMenuItem menuItem1;
 		JMenuItem menuItem2;
 		JMenuItem menuItem3;
 		JMenuItem menuItem4;
 		JMenuItem menuItem5;
-		
-		public void createPopupMenu(){
+
+		public void createPopupMenu() {
 			// Create the popup menu.
 			JPopupMenu popup = new JPopupMenu();
-			
+
 			menuItem1 = new JMenuItem("Reset");
-			menuItem1.addActionListener(new ActionListener(){
-				
-				public void actionPerformed(ActionEvent event){
+			menuItem1.addActionListener(new ActionListener() {
+
+				public void actionPerformed(ActionEvent event) {
 					RedrawCommand cmd = new RedrawCommand((parent));
 					cmd.execute();
 				}
 			});
-			
+
 			popup.add(menuItem1);
-			
+
 			menuItem2 = new JMenuItem("Information");
-			menuItem2.addActionListener(new ActionListener(){
-				
-				public void actionPerformed(ActionEvent event){
+			menuItem2.addActionListener(new ActionListener() {
+
+				public void actionPerformed(ActionEvent event) {
 					InformationCommand cmd = new InformationCommand((parent));
 					cmd.execute();
 				}
 			});
-			
+
 			popup.add(menuItem2);
-			
+
 			popup.addSeparator();
-			
+
 			menuItem3 = new JMenuItem("Move");
-			menuItem3.addActionListener(new ActionListener(){
-				
-				public void actionPerformed(ActionEvent event){
+			menuItem3.addActionListener(new ActionListener() {
+
+				public void actionPerformed(ActionEvent event) {
 					SetMoveMouseCommand cmd = new SetMoveMouseCommand((parent));
 					cmd.execute();
 				}
 			});
-			
+
 			popup.add(menuItem3);
-			
+
 			menuItem4 = new JMenuItem("Spin");
-			menuItem4.addActionListener(new ActionListener(){
-				
-				public void actionPerformed(ActionEvent event){
+			menuItem4.addActionListener(new ActionListener() {
+
+				public void actionPerformed(ActionEvent event) {
 					SetSpinMouseCommand cmd = new SetSpinMouseCommand((parent));
 					cmd.execute();
 				}
 			});
-			
+
 			popup.add(menuItem4);
-			
+
 			menuItem5 = new JMenuItem("Rotate");
-			menuItem5.addActionListener(new ActionListener(){
-				
-				public void actionPerformed(ActionEvent event){
+			menuItem5.addActionListener(new ActionListener() {
+
+				public void actionPerformed(ActionEvent event) {
 					SetRotationMouseCommand cmd = new SetRotationMouseCommand((parent));
 					cmd.execute();
 				}
 			});
-			
+
 			popup.add(menuItem5);
-			
-// menuItem2 = new JMenuItem("Another popup menu item");
-// menuItem2.addActionListener(
-// new ActionListener(){
-// public void actionPerformed(ActionEvent event){
-// }
-// });
-// popup.add(menuItem2);
-			
+
+			// menuItem2 = new JMenuItem("Another popup menu item");
+			// menuItem2.addActionListener(
+			// new ActionListener(){
+			// public void actionPerformed(ActionEvent event){
+			// }
+			// });
+			// popup.add(menuItem2);
+
 			MouseListener popupListener = new PopupListener(popup);
 			parent.getView().getDrawingArea().addMouseListener(popupListener);
 		}
-		
-		class PopupListener extends MouseAdapter{
-			
-			JPopupMenu popup;
-			
-			PopupListener(JPopupMenu popupMenu){
+
+		class PopupListener extends MouseAdapter {
+
+			private JPopupMenu popup;
+
+			public PopupListener(JPopupMenu popupMenu) {
 				popup = popupMenu;
 			}
-			
+
+			/** {@inheritDoc} */
 			@Override
-			public void mousePressed(MouseEvent e){
+			public void mousePressed(MouseEvent e) {
 				maybeShowPopup(e);
 			}
-			
+
+			/** {@inheritDoc} */
 			@Override
-			public void mouseReleased(MouseEvent e){
+			public void mouseReleased(MouseEvent e) {
 				maybeShowPopup(e);
 			}
-			
-			private void maybeShowPopup(MouseEvent e){
-				if(e.isPopupTrigger()){
+
+			private void maybeShowPopup(MouseEvent e) {
+				if (e.isPopupTrigger()) {
 					popup.show(e.getComponent(), e.getX() + 5, e.getY() - 15);
 				}
 			}
+
+			/**
+			 * @return the popup
+			 */
+			public JPopupMenu getPopup() {
+				return popup;
+			}
+
+			/**
+			 * @param popup the popup to set
+			 */
+			public void setPopup(JPopupMenu popup) {
+				this.popup = popup;
+			}
 		}
-		
-	}// end of this internal class
-	
-// *****************************************************************************
-}// end of this command
+
+	}
+
+}

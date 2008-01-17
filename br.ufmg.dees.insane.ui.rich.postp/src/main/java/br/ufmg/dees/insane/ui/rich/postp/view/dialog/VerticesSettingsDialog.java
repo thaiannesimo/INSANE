@@ -50,7 +50,8 @@ import br.ufmg.dees.insane.commons.visualizable.VertexVisualizable;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 
-/**This class represents a dialog to set the vertices properties.
+/**
+ * This class represents a dialog to set the vertices properties.
  * @author Samuel Silva Penna
  * @since March 2006.
  */
@@ -122,7 +123,7 @@ public class VerticesSettingsDialog extends javax.swing.JDialog {
 	}
 
 	/**
-	 * This method is called from within the constructor to initialize the form. 
+	 * This method is called from within the constructor to initialize the form.
 	 */
 	private void initComponents() {
 		this.setSize(new Dimension(475, 355));
@@ -560,7 +561,7 @@ public class VerticesSettingsDialog extends javax.swing.JDialog {
 		} else if (selectedWindowCheckBox.isSelected()) {
 			VertexVisualizable vertexVisualizable = ((PostpViewState) this.intFrame.getView().getViewState()).getVertexVisualizable();
 			VertexStateVisualizable vertexStateVisualizable = ((PostpViewState) this.intFrame.getView().getViewState()).getVertexStateVisualizable();
-			
+
 			vertexVisualizable.setLabelFontType((String) this.fontComboBox.getSelectedItem());
 			vertexVisualizable.setLabelSize(Integer.parseInt((String) this.fontSizeComboBox.getSelectedItem()));
 			if (plainRadioButton.isSelected()) {
@@ -593,21 +594,24 @@ public class VerticesSettingsDialog extends javax.swing.JDialog {
 
 	}
 
-	/** The button action.
+	/**
+	 * The button action.
 	 * @param e the event
 	 */
 	private void fontColorActionPerformed(ActionEvent e) {
 		fontColorField.setBackground(JColorChooser.showDialog(this, "Choose Label Color", fontColorField.getBackground()));
 	}
 
-	/** The button action.
+	/**
+	 * The button action.
 	 * @param e the event
 	 */
 	private void verticesColorActionPerformed(ActionEvent e) {
 		verticesColorField.setBackground(JColorChooser.showDialog(this, "Choose Label Color", verticesColorField.getBackground()));
 	}
 
-	/** The button action.
+	/**
+	 * The button action.
 	 * @param e the event
 	 */
 	private void verticesStateColorActionPerformed(ActionEvent e) {

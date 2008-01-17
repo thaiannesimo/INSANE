@@ -5,24 +5,23 @@
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
- *
- * Author's email :     insane@dees.ufmg.br
- * Author's Website :   http://www.insane.dees.ufmg.br
- *
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation; either version 2
  * of the License, or any later version.
- *
+ * 
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
- *
+ * 
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
- *
  */
 package br.ufmg.dees.insane.ui.rich.postp.view.dialog;
 
@@ -52,53 +51,47 @@ import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 
 /**
  * A class representing creation dialog on screen.<br>
- * @author Penna, Samuel & Pitangueira, Roque
+ * @author Samuel Penna, Roque Pitangueira
  * @since september 2004
  */
-public final class MeshStateScalesDialog extends JFrame{
-	
-	/**
-	 * Comment for <code>serialVersionUID</code>
-	 */
+public final class MeshStateScalesDialog extends JFrame {
+
 	private static final long serialVersionUID = 1L;
 	private final InsaneInterface parent;
 	private final JPanel mainPane = new JPanel();
-	
+
 	private final DecimalField xScaleField;
 	private final DecimalField yScaleField;
 	private final DecimalField zScaleField;
-	
+
 	private final JButton viewButton;
 	private final JButton resetButton;
 	private final JButton okButton;
 	private final JButton cancelButton;
 	private final MeshVisualizable meshVisualizable;
 	private NumberFormat numberFormat;
-	
-// *****************************************************************************
-	
+
 	/**
 	 * Constructor method, calling super with the especific title.
 	 * @param parent The parent of the class.
-	 * @see gui.Interface
 	 */
-	public MeshStateScalesDialog(InsaneInterface parent, ViewState vs){
+	public MeshStateScalesDialog(InsaneInterface parent, ViewState vs) {
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
-		
+
 		this.parent = parent;
-		meshVisualizable = ((PostpViewState)vs).getMeshVisualizable();
-		
+		meshVisualizable = ((PostpViewState) vs).getMeshVisualizable();
+
 		this.setSize(new Dimension(175, 225));
 		this.setResizable(false);
 		this.setAlwaysOnTop(true);
 		this.setLocationRelativeTo(this);
-		
+
 		setUpFormat();
-		
+
 		okButton = new JButton("    OK    ");
 		cancelButton = new JButton("Cancel");
-		
+
 		// Sets up the grid panel
 		JPanel sPane = new JPanel();
 		sPane.setLayout(new BoxLayout(sPane, BoxLayout.Y_AXIS));
@@ -143,97 +136,95 @@ public final class MeshStateScalesDialog extends JFrame{
 		resetButton = new JButton("  Reset ");
 		mainPane.add(viewButton);
 		mainPane.add(resetButton);
-		
+
 		JPanel buttonPane = new JPanel();
 		buttonPane.setLayout(new BoxLayout(buttonPane, BoxLayout.X_AXIS));
-		
-		viewButton.addActionListener(new ActionListener(){
-			
-			public void actionPerformed(ActionEvent event){
-				View(event);
+
+		viewButton.addActionListener(new ActionListener() {
+
+			public void actionPerformed(ActionEvent event) {
+				view(event);
 			}
 		});
-		
-		resetButton.addActionListener(new ActionListener(){
-			
-			public void actionPerformed(ActionEvent event){
-				Reset(event);
+
+		resetButton.addActionListener(new ActionListener() {
+
+			public void actionPerformed(ActionEvent event) {
+				reset(event);
 			}
 		});
-		
-		okButton.addActionListener(new ActionListener(){
-			
-			public void actionPerformed(ActionEvent event){
+
+		okButton.addActionListener(new ActionListener() {
+
+			public void actionPerformed(ActionEvent event) {
 				approvedPerform();
-				Close(event);
+				close(event);
 			}
 		});
-		
-		cancelButton.addActionListener(new ActionListener(){
-			
-			public void actionPerformed(ActionEvent event){
-				Close(event);
+
+		cancelButton.addActionListener(new ActionListener() {
+
+			public void actionPerformed(ActionEvent event) {
+				close(event);
 			}
 		});
-		
+
 		buttonPane.add(okButton);
 		buttonPane.add(cancelButton);
-		
+
 		JPanel generalPane = new JPanel();
 		generalPane.setLayout(new BoxLayout(generalPane, BoxLayout.Y_AXIS));
 		generalPane.add(mainPane);
 		generalPane.add(buttonPane);
 		this.add(generalPane);
 		this.setVisible(true);
-		
+
 	}
-	
-// *****************************************************************************
-	public void Close(ActionEvent event){
+
+	public void close(ActionEvent event) {
 		this.dispose();
 	}
-	
-	public void View(ActionEvent event){
+
+	public void view(ActionEvent event) {
 		meshVisualizable.setXScale(this.xScaleField.getValue());
 		meshVisualizable.setYScale(this.yScaleField.getValue());
 		meshVisualizable.setZScale(this.zScaleField.getValue());
-		((InternalInterfacePostp)this.parent.getDesktop().getSelectedFrame()).getView().getController().compose();
-		((InternalInterfacePostp)this.parent.getDesktop().getSelectedFrame()).getView().getDrawingArea().repaint();
+		((InternalInterfacePostp) this.parent.getDesktop().getSelectedFrame()).getView().getController().compose();
+		((InternalInterfacePostp) this.parent.getDesktop().getSelectedFrame()).getView().getDrawingArea().repaint();
 	}
-	
-	public void Reset(ActionEvent event){
+
+	public void reset(ActionEvent event) {
 		this.xScaleField.setValue(1);
 		this.yScaleField.setValue(1);
 		this.zScaleField.setValue(1);
 		meshVisualizable.setXScale(1);
 		meshVisualizable.setYScale(1);
 		meshVisualizable.setZScale(1);
-		((InternalInterfacePostp)this.parent.getDesktop().getSelectedFrame()).getView().getController().compose();
-		((InternalInterfacePostp)this.parent.getDesktop().getSelectedFrame()).getView().getDrawingArea().repaint();
+		((InternalInterfacePostp) this.parent.getDesktop().getSelectedFrame()).getView().getController().compose();
+		((InternalInterfacePostp) this.parent.getDesktop().getSelectedFrame()).getView().getDrawingArea().repaint();
 	}
-	
+
 	/**
 	 * This method is executed on OK button click.
 	 */
-	public void approvedPerform(){
-		try{
+	public void approvedPerform() {
+		try {
 			meshVisualizable.setXScale(this.xScaleField.getValue());
 			meshVisualizable.setYScale(this.yScaleField.getValue());
 			meshVisualizable.setZScale(this.zScaleField.getValue());
-			((InternalInterfacePostp)this.parent.getDesktop().getSelectedFrame()).getView().getDrawingArea().repaint();
-		}catch(Exception err){
+			((InternalInterfacePostp) this.parent.getDesktop().getSelectedFrame()).getView().getDrawingArea().repaint();
+		} catch (Exception err) {
 			Toolkit.getDefaultToolkit().beep();
 			this.setVisible(false);
 		}
 	}
-	
+
 	/**
-	 * Sets the number formater
+	 * Sets the number formater.
 	 */
-	private void setUpFormat(){
+	private void setUpFormat() {
 		numberFormat = NumberFormat.getNumberInstance(Locale.UK);
 		numberFormat.setMaximumFractionDigits(3);
 	}
-	
-// *****************************************************************************
+
 }

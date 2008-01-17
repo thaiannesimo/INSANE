@@ -5,24 +5,23 @@
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
- *
- * Author's email :     insane@dees.ufmg.br
- * Author's Website :   http://www.insane.dees.ufmg.br
- *
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation; either version 2
  * of the License, or any later version.
- *
+ * 
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
- *
+ * 
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
- *
  */
 package br.ufmg.dees.insane.ui.rich.postp.view.dialog;
 
@@ -65,14 +64,11 @@ import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 
 /**
  * A class representing creation dialog on screen.<br>
- * @author Penna, Samuel & Pitangueira, Roque
+ * @author Samuel Penna, Roque Pitangueira
  * @since september 2004
  */
 public final class LoadPostpXMLFileDialog extends JFrame {
 
-	/**
-	 * Comment for <code>serialVersionUID</code>
-	 */
 	private static final long serialVersionUID = 1L;
 
 	private final InsaneInterface owner;
@@ -106,7 +102,7 @@ public final class LoadPostpXMLFileDialog extends JFrame {
 	private int step;
 
 	/**
-	 * Construtor
+	 * Constructor.
 	 * @param parent
 	 */
 	public LoadPostpXMLFileDialog(InsaneInterface parent) {
@@ -330,7 +326,7 @@ public final class LoadPostpXMLFileDialog extends JFrame {
 	}
 
 	/**
-	 * Sets the number formater
+	 * Sets the number formater.
 	 */
 	private void setUpFormat() {
 		numberFormat = NumberFormat.getNumberInstance(Locale.UK);
@@ -391,7 +387,7 @@ public final class LoadPostpXMLFileDialog extends JFrame {
 
 	class LoadDialog implements Runnable {
 
-		LoadingDialog loadDialog;
+		private LoadingDialog loadDialog;
 
 		public void run() {
 			if (memoryCheckBox.isSelected()) {
@@ -589,11 +585,25 @@ public final class LoadPostpXMLFileDialog extends JFrame {
 		}
 
 		public void advanceSplashProgress() {
-			if (loadDialog.getLoadBar() != null)
+			if (loadDialog.getLoadBar() != null) {
 				loadDialog.getLoadBar().advance();
+			}
+		}
+
+		/**
+		 * @return the loadDialog
+		 */
+		public LoadingDialog getLoadDialog() {
+			return loadDialog;
+		}
+
+		/**
+		 * @param loadDialog the loadDialog to set
+		 */
+		public void setLoadDialog(LoadingDialog loadDialog) {
+			this.loadDialog = loadDialog;
 		}
 	}
-
-	// *****************************************************************************
-}// end of this class
+	
+}
 

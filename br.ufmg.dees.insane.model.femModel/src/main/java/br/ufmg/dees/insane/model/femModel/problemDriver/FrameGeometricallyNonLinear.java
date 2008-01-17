@@ -50,8 +50,9 @@ public class FrameGeometricallyNonLinear extends Frame {
 		double ang1 = ((Node) e1.getIncidence().get(0)).getAngle();
 		double ang2 = ((Node) e1.getIncidence().get(1)).getAngle();
 		
-		IMatrix ucn = e.getUpdatedCartesianNodalCoordsMatrix();
-		IMatrix t = e1.getAnalysisModel().getTransformationMatrix(null, ucn);
+		//IMatrix ucn = e.getUpdatedCartesianNodalCoordsMatrix();
+		IMatrix cn = e.getCartesianNodalCoordsMatrix();
+		IMatrix t = e1.getAnalysisModel().getTransformationMatrix(null, cn);
 		
 		IMatrix k = this.localCorrectedGeoNonLinearStiffnessMatrix(e1);
 		
@@ -123,7 +124,8 @@ public class FrameGeometricallyNonLinear extends Frame {
 	private IMatrix localCorrectedGeoNonLinearStiffnessMatrix(FrameElement elm) {
 		FrameElmAnalysis anl = (FrameElmAnalysis) elm.getAnalysisModel();
 		
-		IVector u = this.toOriginalLocal(elm, elm.getCartesianNodalDisplacementsVector());
+		//IVector u = this.toOriginalLocal(elm, elm.getCartesianNodalDisplacementsVector());
+		IVector u = this.toLocal(elm, elm.getCartesianNodalDisplacementsVector());
 		
 		IMatrix mat = anl.getLocalGeoNonLinearStiffnessMatrix(elm.getPropertiesArray(), u);
 

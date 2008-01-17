@@ -5,24 +5,23 @@
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
- *
- * Author's email :     insane@dees.ufmg.br
- * Author's Website :   http://www.insane.dees.ufmg.br
- *
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation; either version 2
  * of the License, or any later version.
- *
+ * 
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
- *
+ * 
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
- *
  */
 package br.ufmg.dees.insane.ui.rich.postp.view.dialog;
 
@@ -62,12 +61,11 @@ import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 
 /**
  * A class representing creation dialog on screen.<br>
- * @author Penna, Samuel & Pitangueira, Roque
+ * @author Samuel Penna, Roque Pitangueira
  * @since april 2005
  */
 public final class GeneralSettingsDialog extends JFrame {
 
-	/**   */
 	private static final long serialVersionUID = 1L;
 
 	private InsaneInterface desktop;
@@ -170,7 +168,7 @@ public final class GeneralSettingsDialog extends JFrame {
 		constraints = new GridBagConstraints();
 
 		// criando os componentes que ser�o adicionados no GridBagLayout
-		//	******set the edges Pane********
+		// ******set the edges Pane********
 		JPanel edgesPane = new JPanel();
 		edgesPane.setLayout(new GridLayout(7, 2, 2, 2));
 		edgesPane.setMaximumSize(new Dimension(350, 300));
@@ -256,12 +254,12 @@ public final class GeneralSettingsDialog extends JFrame {
 		edgesLinesColorField.setBackground(edgesLinesColor);
 		edgesPane.add(edgesLinesColorField);
 
-		//	*******set the Vertices Pane****************
+		// *******set the Vertices Pane****************
 		JPanel verticesPane = new JPanel();
 		verticesPane.setLayout(new GridLayout(8, 2, 2, 2));
 		verticesPane.setMaximumSize(new Dimension(350, 300));
 		verticesPane.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createTitledBorder("Vertices"), BorderFactory.createEmptyBorder(2, 2, 2, 2)));
-		//	set the title font
+		// set the title font
 		verticesLabelsFontCombo = new JComboBox(textFontStr);
 		verticesPane.add(new JLabel("Labels font:"));
 		verticesLabelsFontCombo.setMaximumSize(new Dimension(75, 25));
@@ -321,18 +319,12 @@ public final class GeneralSettingsDialog extends JFrame {
 		verticesPane.add(verticesCoordsOffCheckBox);
 		// set the sequences mark
 		/*
-		 * marksTypeChosen = new String[10]; marksTypeChosen[0] = "VLINE";
-		 * marksTypeChosen[1] = "HLINE"; marksTypeChosen[2] = "PLUS";
-		 * marksTypeChosen[3] = "TIMES"; marksTypeChosen[4] = "STAR";
-		 * marksTypeChosen[5] = "CIRC"; marksTypeChosen[6] = "SQUARE";
-		 * marksTypeChosen[7] = "TRIANGLE"; marksTypeChosen[8] = "DIAMOND";
-		 * marksTypeChosen[9] = "NONE"; verticesMarksTypeCombo = new
-		 * JComboBox(marksTypeChosen); verticesPane.add(new JLabel("Marks
-		 * Type")); verticesMarksTypeCombo.setMaximumSize(new Dimension(75,25));
-		 * verticesMarksTypeCombo.setPreferredSize(new Dimension(75,25));
-		 * verticesMarksTypeCombo.setMinimumSize(new Dimension(75,25));
-		 * verticesMarksTypeCombo.setSize(new Dimension(75,25));
-		 * verticesPane.add(verticesMarksTypeCombo);
+		 * marksTypeChosen = new String[10]; marksTypeChosen[0] = "VLINE"; marksTypeChosen[1] = "HLINE"; marksTypeChosen[2] = "PLUS";
+		 * marksTypeChosen[3] = "TIMES"; marksTypeChosen[4] = "STAR"; marksTypeChosen[5] = "CIRC"; marksTypeChosen[6] = "SQUARE"; marksTypeChosen[7] =
+		 * "TRIANGLE"; marksTypeChosen[8] = "DIAMOND"; marksTypeChosen[9] = "NONE"; verticesMarksTypeCombo = new JComboBox(marksTypeChosen);
+		 * verticesPane.add(new JLabel("Marks Type")); verticesMarksTypeCombo.setMaximumSize(new Dimension(75,25));
+		 * verticesMarksTypeCombo.setPreferredSize(new Dimension(75,25)); verticesMarksTypeCombo.setMinimumSize(new Dimension(75,25));
+		 * verticesMarksTypeCombo.setSize(new Dimension(75,25)); verticesPane.add(verticesMarksTypeCombo);
 		 */
 		// Sets the vertices size
 		verticesPane.add(new JLabel("Marks Size:"));
@@ -357,7 +349,7 @@ public final class GeneralSettingsDialog extends JFrame {
 		verticesMarksColorField.setBackground(verticesMarksColor);
 		verticesPane.add(verticesMarksColorField);
 
-		//	******set the faces Pane*******
+		// ******set the faces Pane*******
 		JPanel facesPane = new JPanel();
 		facesPane.setLayout(new GridLayout(7, 2, 2, 2));
 		facesPane.setMaximumSize(new Dimension(350, 300));
@@ -436,7 +428,7 @@ public final class GeneralSettingsDialog extends JFrame {
 		facesColorField.setBackground(facesColor);
 		facesPane.add(facesColorField);
 
-		//	******set the grid Pane*******
+		// ******set the grid Pane*******
 		// Sets up the grid panel
 		JPanel gridPane = new JPanel();
 		gridPane.setLayout(new GridLayout(3, 2, 2, 2));
@@ -450,14 +442,10 @@ public final class GeneralSettingsDialog extends JFrame {
 		gridPane.add(gridwidthField);
 		gridPane.add(gridheightField);
 		/*
-		 * gridPane.add(new JLabel("Line Width:")); lineWidthDecimalField = new
-		 * DecimalField(1,10,numberFormat);
-		 * lineWidthDecimalField.setMaximumSize(new Dimension(75,25));
-		 * lineWidthDecimalField.setPreferredSize(new Dimension(75,25));
-		 * lineWidthDecimalField.setMinimumSize(new Dimension(75,25));
-		 * lineWidthDecimalField.setSize(new Dimension(75,25));
-		 * lineWidthDecimalField.setEditable(true);
-		 * gridPane.add(lineWidthDecimalField);
+		 * gridPane.add(new JLabel("Line Width:")); lineWidthDecimalField = new DecimalField(1,10,numberFormat);
+		 * lineWidthDecimalField.setMaximumSize(new Dimension(75,25)); lineWidthDecimalField.setPreferredSize(new Dimension(75,25));
+		 * lineWidthDecimalField.setMinimumSize(new Dimension(75,25)); lineWidthDecimalField.setSize(new Dimension(75,25));
+		 * lineWidthDecimalField.setEditable(true); gridPane.add(lineWidthDecimalField);
 		 */
 		gridColorField.setEditable(false);
 		gridColorField.setBackground(gridColor);
@@ -471,7 +459,7 @@ public final class GeneralSettingsDialog extends JFrame {
 			}
 		});
 
-		//	******set the background Pane*******
+		// ******set the background Pane*******
 		// Sets up the background panel
 		JPanel backgroundPane = new JPanel();
 		backgroundPane.setLayout(new GridLayout(1, 2, 2, 2));
@@ -488,7 +476,7 @@ public final class GeneralSettingsDialog extends JFrame {
 				backgroundColorActionPerformed(e);
 			}
 		});
-		//	******set the buttonsPane*******
+		// ******set the buttonsPane*******
 		// Sets up the button panel
 		JPanel buttonsPane = new JPanel();
 		buttonsPane.setLayout(new GridLayout(1, 2, 2, 2));
@@ -498,7 +486,7 @@ public final class GeneralSettingsDialog extends JFrame {
 		buttonsPane.add(okButton);
 		buttonsPane.add(cancelButton);
 
-		//	Sets up the button panel
+		// Sets up the button panel
 		JPanel checBoxViewPane = new JPanel();
 		checBoxViewPane.setLayout(new GridLayout(2, 1, 2, 2));
 		checBoxViewPane.setMaximumSize(new Dimension(100, 100));
@@ -511,7 +499,7 @@ public final class GeneralSettingsDialog extends JFrame {
 		checBoxViewPane.add(allFrames);
 		checBoxViewPane.add(selectedFrame);
 
-		//	*******Criando Grid BagLayout
+		// *******Criando Grid BagLayout
 
 		// adicionando edgesPane
 		constraints.fill = GridBagConstraints.BOTH;
@@ -539,14 +527,14 @@ public final class GeneralSettingsDialog extends JFrame {
 
 			public void actionPerformed(ActionEvent event) {
 				approvedPerform();
-				Close(event);
+				close(event);
 			}
 		});
 
 		cancelButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
-				Close(event);
+				close(event);
 			}
 		});
 
@@ -609,7 +597,7 @@ public final class GeneralSettingsDialog extends JFrame {
 
 	}
 
-	public void Close(ActionEvent event) {
+	public void close(ActionEvent event) {
 		this.dispose();
 	}
 
@@ -945,7 +933,7 @@ public final class GeneralSettingsDialog extends JFrame {
 	}
 
 	/**
-	 * Sets the number formater
+	 * Sets the number formater.
 	 */
 	private void setUpFormat() {
 		numberFormat = NumberFormat.getNumberInstance(Locale.UK);
@@ -972,13 +960,13 @@ public final class GeneralSettingsDialog extends JFrame {
 		return intFrame;
 	}
 
-	//  /**
-	//  * The method set the field intFrame from the parameter intFrame.
-	//  * @param intFrame The intFrame to set.
-	//  */
-	//  public void setIntFrame(JInternalFrame intFrame) {
-	//  this.intFrame = intFrame;
-	//  }
+	// /**
+	// * The method set the field intFrame from the parameter intFrame.
+	// * @param intFrame The intFrame to set.
+	// */
+	// public void setIntFrame(JInternalFrame intFrame) {
+	// this.intFrame = intFrame;
+	// }
 
-	//  *********************************************************************************
+	// *********************************************************************************
 }

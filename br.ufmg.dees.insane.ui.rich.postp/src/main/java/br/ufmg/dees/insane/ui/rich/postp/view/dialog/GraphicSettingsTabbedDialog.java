@@ -5,24 +5,23 @@
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
- *
- * Author's email :     insane@dees.ufmg.br
- * Author's Website :   http://www.insane.dees.ufmg.br
- *
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation; either version 2
  * of the License, or any later version.
- *
+ * 
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
- *
+ * 
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
- *
  */
 package br.ufmg.dees.insane.ui.rich.postp.view.dialog;
 
@@ -52,28 +51,27 @@ import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 
 /**
  * A class representing creation dialog on screen.<br>
- * @author Penna, Samuel & Pitangueira, Roque
+ * @author Samuel Penna, Roque Pitangueira
  * @see xyplot_view.InterfaceXYPlot
  * @since april 2005
  */
-public final class GraphicSettingsTabbedDialog extends TabbedDialog{
-	
-	/**   */
+public final class GraphicSettingsTabbedDialog extends TabbedDialog {
+
 	private static final long serialVersionUID = 1L;
-	
+
 	// private InternalInterfacePostp intFrame;
 	// private InterfacePostp parent;
 	// private PostpViewState state;
 	// private PostpModel postpModel;
 	// private StepPostp stepPostp;
 	// private XYPlotViewState xyplotState;
-	
+
 	private JTextField backgroundColorField = new JTextField();
 	private JTextField graphicTitleColorField = new JTextField();
 	private final JTextField graphicTitleField = new JTextField();
 	private JTextField boundLineColorField = new JTextField();
 	private JTextField gridColorField = new JTextField();
-	
+
 	private DecimalField graphicTitleSizeDecimalField;
 	private DecimalField graphicTitlePositionXField;
 	private DecimalField graphicTitlePositionYField;
@@ -81,20 +79,20 @@ public final class GraphicSettingsTabbedDialog extends TabbedDialog{
 	private DecimalField gridwidthField;
 	private DecimalField gridheightField;
 	private DecimalField gridLineWidthDecimalField;
-	
-	private final String[] precisionStr = {"0", "0.0", "0.00", "0.000", "0.0000", "0.00000", "0.000000", "0.0000000", "0.00000000"};
+
+	private final String[] precisionStr = { "0", "0.0", "0.00", "0.000", "0.0000", "0.00000", "0.000000", "0.0000000", "0.00000000" };
 	private String[] textFontStr;
 	private String[] textStyle;
 	private String[] markTextPlace;
-	
+
 	private final JComboBox precision = new JComboBox(precisionStr);
 	private JComboBox graphicTitleFontCombo;
 	private JComboBox graphicTitleStyleCombo;
-	
+
 	private JButton chooseGraphicTitleColor = new JButton("Choose");
 	private JButton chooseBackgroundColor = new JButton("Choose");
 	private JButton chooseBoundLineColor = new JButton("Choose");
-	
+
 	// private JComboBox graphTitleFontCombo;
 	// private JComboBox graphTitleFontStyleCombo;
 	private JComboBox xAxisTitleFontCombo;
@@ -110,7 +108,7 @@ public final class GraphicSettingsTabbedDialog extends TabbedDialog{
 	// private JComboBox xAxisValuesCombo;
 	// private JComboBox yAxisValuesCombo;
 	// private JComboBox precisionCombo;
-	
+
 	private JTextField xAxisTitle = new JTextField();
 	private JTextField xAxisTitleColorField = new JTextField();
 	private JTextField xAxisColorField = new JTextField();
@@ -119,7 +117,7 @@ public final class GraphicSettingsTabbedDialog extends TabbedDialog{
 	private JTextField yAxisTitleColorField = new JTextField();
 	private JTextField yAxisColorField = new JTextField();
 	private JTextField yAxisMarksColorField = new JTextField();
-	
+
 	private DecimalField xAxisTitleFontSizeDecimalField;
 	private DecimalField xAxisMarksFontSizeDecimalField;
 	private DecimalField xAxisMarksSizeDecimalField;
@@ -130,57 +128,57 @@ public final class GraphicSettingsTabbedDialog extends TabbedDialog{
 	private DecimalField yAxisMarksSizeDecimalField;
 	private DecimalField yAxisMainsMarksDecimalField;
 	private DecimalField yAxisSecondaryMarksDecimalField;
-	
+
 	private final JCheckBox xMarksOnCheckBox = new JCheckBox("");
 	private final JCheckBox xMarksOffCheckBox = new JCheckBox("");
 	private final JCheckBox yMarksOnCheckBox = new JCheckBox("");
 	private final JCheckBox yMarksOffCheckBox = new JCheckBox("");
-	
+
 	private JButton chooseXAxisTitleColorButton = new JButton("Choose");
 	// private JButton chooseXAxisMarksColorButton = new JButton("Choose");
 	private final JButton chooseXAxisColorButton = new JButton("Choose");
 	private JButton chooseYAxisTitleColorButton = new JButton("Choose");
 	// private JButton chooseYAxisMarksColorButton = new JButton("Choose");
 	private JButton chooseYAxisColorButton = new JButton("Choose");
-	
+
 	private Color xAxisTitleColor;
 	// private Color xAxisMarksFontColor;
 	// private Color xAxisColor;
 	private Color yAxisTitleColor;
 	private Color yAxisMarksFontColor;
 	private Color yAxisColor;
-	
+
 	private NumberFormat numberFormat;
 	private double positionX;
 	private double positionY;
-	
+
 	private JButton chooseGridColor = new JButton("Choose");
-	
+
 	// private java.awt.geom.Rectangle2D.Double limits = new
 	// java.awt.geom.Rectangle2D.Double();
-	
-	public GraphicSettingsTabbedDialog(InternalInterfacePostp parent, ViewState vs){
+
+	public GraphicSettingsTabbedDialog(InternalInterfacePostp parent, ViewState vs) {
 		// super("Graphic Settings");
 		// this.parent = parent;
 		// this.state = (PostpViewState)vs;
 		init();
 	}
-	
-	public void init(){
+
+	public void init() {
 		setUpFormat();
 		this.initGraphicTabb();
 		this.initXAxisTabb();
 		this.initYAxisTabb();
 	}
-	
-	private void initGraphicTabb(){
-// Sets up the main panel
+
+	private void initGraphicTabb() {
+		// Sets up the main panel
 		JPanel mainPane = new JPanel();
 		mainPane.setLayout(new GridLayout(2, 2, 2, 2));
 		mainPane.setPreferredSize(new Dimension(360, 600));
 		mainPane.setMaximumSize(new Dimension(360, 600));
 		mainPane.setLayout(new BoxLayout(mainPane, BoxLayout.Y_AXIS));
-		
+
 		// Sets fields according to state
 		// precision.setSelectedIndex(state.getPrecision());
 		// set the precisionPane
@@ -190,7 +188,7 @@ public final class GraphicSettingsTabbedDialog extends TabbedDialog{
 		precisionPane.setMaximumSize(new Dimension(350, 60));
 		precisionPane.add(new JLabel("Precision:"));
 		precisionPane.add(precision);
-		
+
 		// set up the graphicTitlePane
 		JPanel titlePane = new JPanel();
 		titlePane.setLayout(new GridLayout(5, 2, 2, 2));
@@ -273,7 +271,7 @@ public final class GraphicSettingsTabbedDialog extends TabbedDialog{
 		// graphicTitlePositionYField.setValue(state.getTitleViewState().getYCenterPosition());
 		positionYPanel.add(graphicTitlePositionYField);
 		titlePane.add(positionYPanel);
-		
+
 		// Setting subpanel colors Title panel
 		JPanel graphicTitleColorsPane = new JPanel();
 		graphicTitleColorsPane.setLayout(new BoxLayout(graphicTitleColorsPane, BoxLayout.Y_AXIS));
@@ -287,13 +285,13 @@ public final class GraphicSettingsTabbedDialog extends TabbedDialog{
 		graphicTitleColorsPane.add(graphicTitleColorField);
 		chooseGraphicTitleColor = new JButton("Choose");
 		graphicTitleColorsPane.add(chooseGraphicTitleColor);
-		chooseGraphicTitleColor.addActionListener(new ActionListener(){
-			
-			public void actionPerformed(ActionEvent e){
+		chooseGraphicTitleColor.addActionListener(new ActionListener() {
+
+			public void actionPerformed(ActionEvent e) {
 				titleColorActionPerformed(e);
 			}
 		});
-		
+
 		// Sets the background colors panel
 		JPanel backgroundColorsPane = new JPanel();
 		backgroundColorsPane.setLayout(new BoxLayout(graphicTitleColorsPane, BoxLayout.Y_AXIS));
@@ -307,13 +305,13 @@ public final class GraphicSettingsTabbedDialog extends TabbedDialog{
 		backgroundColorsPane.add(backgroundColorField);
 		chooseBackgroundColor = new JButton("Choose");
 		backgroundColorsPane.add(chooseBackgroundColor);
-		chooseBackgroundColor.addActionListener(new ActionListener(){
-			
-			public void actionPerformed(ActionEvent e){
+		chooseBackgroundColor.addActionListener(new ActionListener() {
+
+			public void actionPerformed(ActionEvent e) {
 				backColorActionPerformed(e);
 			}
 		});
-		
+
 		// set the boundaryPane
 		JPanel boundaryPane = new JPanel();
 		boundaryPane.setLayout(new GridLayout(1, 2, 2, 2));
@@ -342,13 +340,13 @@ public final class GraphicSettingsTabbedDialog extends TabbedDialog{
 		boundLineColorPane.add(boundLineColorField);
 		chooseBoundLineColor = new JButton("Choose");
 		boundLineColorPane.add(chooseBoundLineColor);
-		chooseBoundLineColor.addActionListener(new ActionListener(){
-			
-			public void actionPerformed(ActionEvent e){
+		chooseBoundLineColor.addActionListener(new ActionListener() {
+
+			public void actionPerformed(ActionEvent e) {
 				boundlineColorActionPerformed(e);
 			}
 		});
-		
+
 		// Sets fields according to model
 		JPanel gridPane = new JPanel();
 		gridPane.setLayout(new GridLayout(2, 4, 2, 2));
@@ -357,11 +355,11 @@ public final class GraphicSettingsTabbedDialog extends TabbedDialog{
 		gridPane.add(new JLabel(" Width Space:"));
 		gridwidthField = new DecimalField(1, 10, numberFormat);
 		gridPane.add(gridwidthField);
-		
+
 		gridPane.add(new JLabel(" Heigt Space:"));
 		gridheightField = new DecimalField(1, 10, numberFormat);
 		gridPane.add(gridheightField);
-		
+
 		gridPane.add(new JLabel("Line Width:"));
 		gridLineWidthDecimalField = new DecimalField(1, 10, numberFormat);
 		gridLineWidthDecimalField.setMaximumSize(new Dimension(75, 25));
@@ -372,8 +370,8 @@ public final class GraphicSettingsTabbedDialog extends TabbedDialog{
 		gridPane.add(gridLineWidthDecimalField);
 		gridPane.add(new JLabel("  "));
 		gridPane.add(new JLabel("  "));
-		
-// Sets the background colors panel
+
+		// Sets the background colors panel
 		JPanel gridColorsPane = new JPanel();
 		gridColorsPane.setLayout(new BoxLayout(graphicTitleColorsPane, BoxLayout.Y_AXIS));
 		gridColorsPane.setMaximumSize(new Dimension(350, 45));
@@ -386,13 +384,13 @@ public final class GraphicSettingsTabbedDialog extends TabbedDialog{
 		gridColorsPane.add(gridColorField);
 		chooseGridColor = new JButton("Choose");
 		gridColorsPane.add(chooseGridColor);
-		chooseGridColor.addActionListener(new ActionListener(){
-			
-			public void actionPerformed(ActionEvent e){
+		chooseGridColor.addActionListener(new ActionListener() {
+
+			public void actionPerformed(ActionEvent e) {
 				// gridColorActionPerformed(e);
 			}
 		});
-		
+
 		mainPane.add(precisionPane);
 		mainPane.add(titlePane);
 		mainPane.add(graphicTitleColorsPane);
@@ -402,25 +400,25 @@ public final class GraphicSettingsTabbedDialog extends TabbedDialog{
 		mainPane.add(gridPane);
 		mainPane.add(gridColorsPane);
 		this.addTab("Graphic Settings", mainPane);
-		
+
 	}
-	
-	private void initXAxisTabb(){
+
+	private void initXAxisTabb() {
 		/**
 		 * set the xAxis
 		 */
-// Sets up the main panel
+		// Sets up the main panel
 		JPanel xAxisPane = new JPanel();
 		xAxisPane.setLayout(new GridLayout(2, 2, 2, 2));
 		xAxisPane.setPreferredSize(new Dimension(360, 600));
 		xAxisPane.setMaximumSize(new Dimension(360, 600));
 		xAxisPane.setLayout(new BoxLayout(xAxisPane, BoxLayout.Y_AXIS));
-		
+
 		JPanel xAxisTitlePane = new JPanel();
 		xAxisTitlePane.setLayout(new GridLayout(4, 2, 2, 2));
 		xAxisTitlePane.setMaximumSize(new Dimension(350, 150));
 		xAxisTitlePane.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createTitledBorder("Title Settings"), BorderFactory.createEmptyBorder(2, 2, 2, 2)));
-		
+
 		// set the title
 		xAxisTitlePane.add(new JLabel("Title"));
 		xAxisTitle = new JTextField();
@@ -430,7 +428,7 @@ public final class GraphicSettingsTabbedDialog extends TabbedDialog{
 		xAxisTitle.setSize(new Dimension(75, 25));
 		xAxisTitle.setEditable(true);
 		xAxisTitlePane.add(xAxisTitle);
-		
+
 		// set the title font
 		textFontStr = new String[5];
 		textFontStr[0] = "Arial";
@@ -466,7 +464,7 @@ public final class GraphicSettingsTabbedDialog extends TabbedDialog{
 		xAxisTitleFontStyleCombo.setMinimumSize(new Dimension(75, 25));
 		xAxisTitleFontStyleCombo.setSize(new Dimension(75, 25));
 		xAxisTitlePane.add(xAxisTitleFontStyleCombo);
-		
+
 		// Sets the colors yAxis Title Color panel
 		JPanel xAxisTitleColorPane = new JPanel();
 		xAxisTitleColorPane.setLayout(new GridLayout(1, 3, 2, 2));
@@ -479,19 +477,19 @@ public final class GraphicSettingsTabbedDialog extends TabbedDialog{
 		xAxisTitleColorPane.add(xAxisTitleColorField);
 		chooseXAxisTitleColorButton = new JButton("Choose");
 		xAxisTitleColorPane.add(chooseXAxisTitleColorButton);
-		chooseXAxisTitleColorButton.addActionListener(new ActionListener(){
-			
-			public void actionPerformed(ActionEvent e){
+		chooseXAxisTitleColorButton.addActionListener(new ActionListener() {
+
+			public void actionPerformed(ActionEvent e) {
 				xAxisTitleColorActionPerformed(e);
 			}
 		});
-		
+
 		// Sets the marks On/Off xAxis panel
 		JPanel xAxisMarksPane = new JPanel();
 		xAxisMarksPane.setLayout(new GridLayout(8, 2, 2, 2));
 		xAxisMarksPane.setMaximumSize(new Dimension(350, 275));
 		xAxisMarksPane.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createTitledBorder("Marks Settings"), BorderFactory.createEmptyBorder(2, 2, 2, 2)));
-		
+
 		ActionListener xAxisMarksListenerOn = new ChoiceListenerXAxisMarksOn();
 		xMarksOnCheckBox.setText("Marks On");
 		xMarksOnCheckBox.addActionListener(xAxisMarksListenerOn);
@@ -576,7 +574,7 @@ public final class GraphicSettingsTabbedDialog extends TabbedDialog{
 		xAxisSecondaryMarksDecimalField.setSize(new Dimension(75, 25));
 		xAxisSecondaryMarksDecimalField.setEditable(true);
 		xAxisMarksPane.add(xAxisSecondaryMarksDecimalField);
-		
+
 		// Sets the marks colors panel
 		JPanel xAxisMarksColorPane = new JPanel();
 		xAxisMarksColorPane.setLayout(new GridLayout(1, 3, 2, 2));
@@ -589,13 +587,13 @@ public final class GraphicSettingsTabbedDialog extends TabbedDialog{
 		xAxisMarksColorPane.add(yAxisMarksColorField);
 		chooseXAxisTitleColorButton = new JButton("Choose");
 		xAxisMarksColorPane.add(chooseXAxisTitleColorButton);
-		chooseXAxisTitleColorButton.addActionListener(new ActionListener(){
-			
-			public void actionPerformed(ActionEvent e){
+		chooseXAxisTitleColorButton.addActionListener(new ActionListener() {
+
+			public void actionPerformed(ActionEvent e) {
 				// yAxisMarksColorActionPerformed(e);
 			}
 		});
-		
+
 		// Sets the axis colors panel
 		JPanel xAxisColorPane = new JPanel();
 		xAxisColorPane.setLayout(new GridLayout(1, 3, 2, 2));
@@ -608,40 +606,40 @@ public final class GraphicSettingsTabbedDialog extends TabbedDialog{
 		xAxisColorPane.add(xAxisColorField);
 		chooseYAxisColorButton = new JButton("Choose");
 		xAxisColorPane.add(chooseXAxisColorButton);
-		chooseYAxisColorButton.addActionListener(new ActionListener(){
-			
-			public void actionPerformed(ActionEvent e){
+		chooseYAxisColorButton.addActionListener(new ActionListener() {
+
+			public void actionPerformed(ActionEvent e) {
 				// yAxisMarksColorActionPerformed(e);
 			}
 		});
-		
+
 		xAxisPane.add(xAxisTitlePane);
 		xAxisPane.add(xAxisTitleColorPane);
 		xAxisPane.add(new JLabel(" "));
 		xAxisPane.add(xAxisMarksPane);
 		xAxisPane.add(xAxisMarksColorPane);
 		xAxisPane.add(xAxisColorPane);
-		
+
 		this.addTab("X Axis", xAxisPane);
-		
+
 	}
-	
-	private void initYAxisTabb(){
+
+	private void initYAxisTabb() {
 		/**
 		 * set the yAxis
 		 */
-// Sets up the main panel
+		// Sets up the main panel
 		JPanel yAxisPane = new JPanel();
 		yAxisPane.setLayout(new GridLayout(2, 2, 2, 2));
 		yAxisPane.setPreferredSize(new Dimension(360, 600));
 		yAxisPane.setMaximumSize(new Dimension(360, 600));
 		yAxisPane.setLayout(new BoxLayout(yAxisPane, BoxLayout.Y_AXIS));
-		
+
 		JPanel yAxisTitlePane = new JPanel();
 		yAxisTitlePane.setLayout(new GridLayout(4, 2, 2, 2));
 		yAxisTitlePane.setMaximumSize(new Dimension(350, 150));
 		yAxisTitlePane.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createTitledBorder("Title Settings"), BorderFactory.createEmptyBorder(2, 2, 2, 2)));
-		
+
 		// set the title
 		yAxisTitlePane.add(new JLabel("Title"));
 		yAxisTitle = new JTextField();
@@ -651,7 +649,7 @@ public final class GraphicSettingsTabbedDialog extends TabbedDialog{
 		yAxisTitle.setSize(new Dimension(75, 25));
 		yAxisTitle.setEditable(true);
 		yAxisTitlePane.add(yAxisTitle);
-		
+
 		// set the title font
 		textFontStr = new String[5];
 		textFontStr[0] = "Arial";
@@ -687,7 +685,7 @@ public final class GraphicSettingsTabbedDialog extends TabbedDialog{
 		yAxisTitleFontStyleCombo.setMinimumSize(new Dimension(75, 25));
 		yAxisTitleFontStyleCombo.setSize(new Dimension(75, 25));
 		yAxisTitlePane.add(yAxisTitleFontStyleCombo);
-		
+
 		// Sets the colors yAxis Title Color panel
 		JPanel yAxisTitleColorPane = new JPanel();
 		yAxisTitleColorPane.setLayout(new GridLayout(1, 3, 2, 2));
@@ -700,19 +698,19 @@ public final class GraphicSettingsTabbedDialog extends TabbedDialog{
 		yAxisTitleColorPane.add(yAxisTitleColorField);
 		chooseYAxisTitleColorButton = new JButton("Choose");
 		yAxisTitleColorPane.add(chooseYAxisTitleColorButton);
-		chooseYAxisTitleColorButton.addActionListener(new ActionListener(){
-			
-			public void actionPerformed(ActionEvent e){
+		chooseYAxisTitleColorButton.addActionListener(new ActionListener() {
+
+			public void actionPerformed(ActionEvent e) {
 				yAxisTitleColorActionPerformed(e);
 			}
 		});
-		
+
 		// Sets the marks On/Off xAxis panel
 		JPanel yAxisMarksPane = new JPanel();
 		yAxisMarksPane.setLayout(new GridLayout(8, 2, 2, 2));
 		yAxisMarksPane.setMaximumSize(new Dimension(350, 275));
 		yAxisMarksPane.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createTitledBorder("Marks Settings"), BorderFactory.createEmptyBorder(2, 2, 2, 2)));
-		
+
 		ActionListener yAxisMarksListenerOn = new ChoiceListenerYAxisMarksOn();
 		yMarksOnCheckBox.setText("Marks On");
 		yMarksOnCheckBox.addActionListener(yAxisMarksListenerOn);
@@ -797,7 +795,7 @@ public final class GraphicSettingsTabbedDialog extends TabbedDialog{
 		yAxisSecondaryMarksDecimalField.setSize(new Dimension(75, 25));
 		yAxisSecondaryMarksDecimalField.setEditable(true);
 		yAxisMarksPane.add(yAxisSecondaryMarksDecimalField);
-		
+
 		// Sets the marks colors panel
 		JPanel yAxisMarksColorPane = new JPanel();
 		yAxisMarksColorPane.setLayout(new GridLayout(1, 3, 2, 2));
@@ -810,13 +808,13 @@ public final class GraphicSettingsTabbedDialog extends TabbedDialog{
 		yAxisMarksColorPane.add(yAxisMarksColorField);
 		chooseYAxisTitleColorButton = new JButton("Choose");
 		yAxisMarksColorPane.add(chooseYAxisTitleColorButton);
-		chooseYAxisTitleColorButton.addActionListener(new ActionListener(){
-			
-			public void actionPerformed(ActionEvent e){
+		chooseYAxisTitleColorButton.addActionListener(new ActionListener() {
+
+			public void actionPerformed(ActionEvent e) {
 				// yAxisMarksColorActionPerformed(e);
 			}
 		});
-		
+
 		// Sets the axis colors panel
 		JPanel yAxisColorPane = new JPanel();
 		yAxisColorPane.setLayout(new GridLayout(1, 3, 2, 2));
@@ -829,30 +827,30 @@ public final class GraphicSettingsTabbedDialog extends TabbedDialog{
 		yAxisColorPane.add(yAxisColorField);
 		chooseYAxisColorButton = new JButton("Choose");
 		yAxisColorPane.add(chooseYAxisColorButton);
-		chooseYAxisColorButton.addActionListener(new ActionListener(){
-			
-			public void actionPerformed(ActionEvent e){
+		chooseYAxisColorButton.addActionListener(new ActionListener() {
+
+			public void actionPerformed(ActionEvent e) {
 				// yAxisMarksColorActionPerformed(e);
 			}
 		});
-		
+
 		yAxisPane.add(yAxisTitlePane);
 		yAxisPane.add(yAxisTitleColorPane);
 		yAxisPane.add(new JLabel(" "));
 		yAxisPane.add(yAxisMarksPane);
 		yAxisPane.add(yAxisMarksColorPane);
 		yAxisPane.add(yAxisColorPane);
-		
+
 		this.addTab("Y Axis", yAxisPane);
-		
+
 	}
-	
+
 	/**
 	 * This method is executed on OK button click.
 	 */
 	@Override
-	public void approvedPerform(){
-		try{
+	public void approvedPerform() {
+		try {
 			/*
 			 * state.setPrecision(precision.getSelectedIndex());
 			 * ((XYPlotController)parent.getView().getController()).getModel().setTitle((String)this.graphicTitleField.getText());
@@ -861,101 +859,80 @@ public final class GraphicSettingsTabbedDialog extends TabbedDialog{
 			 * state.getTitleViewState().setTitleStyle((byte)this.graphicTitleStyleCombo.getSelectedIndex());
 			 * state.getTitleViewState().setXCenterPosition((double)this.graphicTitlePositionXField.getValue());
 			 * state.getTitleViewState().setYCenterPosition((double)this.graphicTitlePositionYField.getValue());
-			 * state.getTitleViewState().setColor(this.graphicTitleColorField.getBackground());
-			 * state.bgcolor = backgroundColorField.getBackground();
-			 * state.boundaryLineWidth =
-			 * this.boundLineWidthDecimalField.getValue(); state.boundaryColor =
-			 * this.boundLineColorField.getBackground();
-			 * //parent.setModel(parent.getModel()); this.setVisible(false);
-			 * ((XYPlotView)parent.getView()).getDrawingArea().repaint(); //
-			 * LastZoomCommand cmd = new LastZoomCommand(parent); //
-			 * cmd.execute();
+			 * state.getTitleViewState().setColor(this.graphicTitleColorField.getBackground()); state.bgcolor = backgroundColorField.getBackground();
+			 * state.boundaryLineWidth = this.boundLineWidthDecimalField.getValue(); state.boundaryColor = this.boundLineColorField.getBackground();
+			 * //parent.setModel(parent.getModel()); this.setVisible(false); ((XYPlotView)parent.getView()).getDrawingArea().repaint(); //
+			 * LastZoomCommand cmd = new LastZoomCommand(parent); // cmd.execute();
 			 */
-		}catch(Exception err){
+		} catch (Exception err) {
 			Toolkit.getDefaultToolkit().beep();
 			this.setVisible(false);
 		}
 	}
-	
-	private void titleColorActionPerformed(ActionEvent e){
+
+	private void titleColorActionPerformed(ActionEvent e) {
 		graphicTitleColorField.setBackground(JColorChooser.showDialog(this, "Choose Title Color", graphicTitleColorField.getBackground()));
 	}
-	
-	private void backColorActionPerformed(ActionEvent e){
+
+	private void backColorActionPerformed(ActionEvent e) {
 		backgroundColorField.setBackground(JColorChooser.showDialog(this, "Choose Background Color", backgroundColorField.getBackground()));
 	}
-	
-	private void boundlineColorActionPerformed(ActionEvent e){
+
+	private void boundlineColorActionPerformed(ActionEvent e) {
 		boundLineColorField.setBackground(JColorChooser.showDialog(this, "Choose Background Color", backgroundColorField.getBackground()));
 	}
-	
-	private class ChoiceListenerXAxisMarksOn implements ActionListener{
-		
-		public void actionPerformed(ActionEvent event){
-			if(xMarksOnCheckBox.isSelected()){
+
+	private class ChoiceListenerXAxisMarksOn implements ActionListener {
+
+		public void actionPerformed(ActionEvent event) {
+			if (xMarksOnCheckBox.isSelected()) {
 				xMarksOnCheckBox.setSelected(true);
 				xMarksOffCheckBox.setSelected(false);
-			}else{
+			} else {
 				xMarksOnCheckBox.setSelected(false);
 				xMarksOffCheckBox.setSelected(true);
 			}
 		}
 	}
-	
-	private void xAxisTitleColorActionPerformed(ActionEvent e){
+
+	private void xAxisTitleColorActionPerformed(ActionEvent e) {
 		xAxisTitleColorField.setBackground(JColorChooser.showDialog(this, "Choose X Axis Title Color", xAxisTitleColorField.getBackground()));
 	}
-	
-	private void yAxisTitleColorActionPerformed(ActionEvent e){
+
+	private void yAxisTitleColorActionPerformed(ActionEvent e) {
 		yAxisTitleColorField.setBackground(JColorChooser.showDialog(this, "Choose Y Axis Title Color", yAxisTitleColorField.getBackground()));
 	}
-	
+
 	/*
-	 * private void xAxisMarkColorActionPerformed(ActionEvent e) {
-	 * xAxisMarksColorField.setBackground(JColorChooser.showDialog(this, "Choose
-	 * X Marks Color", xAxisMarksColorField.getBackground())); } private void
-	 * yAxisMarkColorActionPerformed(ActionEvent e) {
-	 * yAxisMarksColorField.setBackground(JColorChooser.showDialog(this, "Choose
-	 * Y Marks Color", yAxisMarksColorField.getBackground())); } private void
-	 * xAxisColorActionPerformed(ActionEvent e) {
-	 * xAxisColorField.setBackground(JColorChooser.showDialog(this, "Choose X
-	 * Axis Color", xAxisColorField.getBackground())); } private void
-	 * yAxisColorActionPerformed(ActionEvent e) {
-	 * yAxisColorField.setBackground(JColorChooser.showDialog(this, "Choose Y
-	 * Axis Color", yAxisColorField.getBackground())); } private class
-	 * ChoiceListenerXAxisMarksOff implements ActionListener{ public void
-	 * actionPerformed(ActionEvent event){ if(xMarksOffCheckBox.isSelected()){
-	 * xMarksOnCheckBox.setSelected(false); xMarksOffCheckBox.setSelected(true);
-	 * }else{ xMarksOnCheckBox.setSelected(true);
+	 * private void xAxisMarkColorActionPerformed(ActionEvent e) { xAxisMarksColorField.setBackground(JColorChooser.showDialog(this, "Choose X Marks
+	 * Color", xAxisMarksColorField.getBackground())); } private void yAxisMarkColorActionPerformed(ActionEvent e) {
+	 * yAxisMarksColorField.setBackground(JColorChooser.showDialog(this, "Choose Y Marks Color", yAxisMarksColorField.getBackground())); } private
+	 * void xAxisColorActionPerformed(ActionEvent e) { xAxisColorField.setBackground(JColorChooser.showDialog(this, "Choose X Axis Color",
+	 * xAxisColorField.getBackground())); } private void yAxisColorActionPerformed(ActionEvent e) {
+	 * yAxisColorField.setBackground(JColorChooser.showDialog(this, "Choose Y Axis Color", yAxisColorField.getBackground())); } private class
+	 * ChoiceListenerXAxisMarksOff implements ActionListener{ public void actionPerformed(ActionEvent event){ if(xMarksOffCheckBox.isSelected()){
+	 * xMarksOnCheckBox.setSelected(false); xMarksOffCheckBox.setSelected(true); }else{ xMarksOnCheckBox.setSelected(true);
 	 * xMarksOffCheckBox.setSelected(false); } } }
 	 */
-	private class ChoiceListenerYAxisMarksOn implements ActionListener{
-		
-		public void actionPerformed(ActionEvent event){
-			if(yMarksOnCheckBox.isSelected()){
+	private class ChoiceListenerYAxisMarksOn implements ActionListener {
+
+		public void actionPerformed(ActionEvent event) {
+			if (yMarksOnCheckBox.isSelected()) {
 				yMarksOnCheckBox.setSelected(true);
 				yMarksOffCheckBox.setSelected(false);
-			}else{
+			} else {
 				yMarksOnCheckBox.setSelected(false);
 				yMarksOffCheckBox.setSelected(true);
 			}
 		}
 	}
-	
-	/*
-	 * private class ChoiceListenerYAxisMarksOff implements ActionListener{
-	 * public void actionPerformed(ActionEvent event){
-	 * if(yMarksOffCheckBox.isSelected()){ yMarksOnCheckBox.setSelected(false);
-	 * yMarksOffCheckBox.setSelected(true); }else{
-	 * yMarksOnCheckBox.setSelected(true); yMarksOffCheckBox.setSelected(false); } } }
-	 */
+
 	/**
-	 * Sets the number formater
+	 * Sets the number formater.
 	 */
-	private void setUpFormat(){
+	private void setUpFormat() {
 		numberFormat = NumberFormat.getNumberInstance(Locale.UK);
 		numberFormat.setMaximumFractionDigits(3);
 	}
-	
-// *********************************************************************************
+
 }

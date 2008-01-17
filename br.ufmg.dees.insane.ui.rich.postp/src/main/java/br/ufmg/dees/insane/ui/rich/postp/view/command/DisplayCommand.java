@@ -5,24 +5,23 @@
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
- *
- * Author's email :     insane@dees.ufmg.br
- * Author's Website :   http://www.insane.dees.ufmg.br
- *
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation; either version 2
  * of the License, or any later version.
- *
+ * 
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
- *
+ * 
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
- *
  */
 package br.ufmg.dees.insane.ui.rich.postp.view.command;
 
@@ -31,49 +30,46 @@ import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.view.dialog.DisplayDialog;
 
 /**
- * This class is a implementation of the interface Command. its unabled to undo
- * or redo. its "execute" method simple closes the current model and exits the
- * system by calling
+ * This class is a implementation of the interface Command.
+ * Its unabled to undo or redo. 
+ * Its "execute" method simple closes the current model and exits the system by calling
  * 
  * <pre>
  * System.exit(0);
  * </pre>
  * 
- * @author Penna, Samuel & Pitangueira, Roque
- * @see gui.command.Command
+ * @author Samuel Penna, Roque Pitangueira
  */
-public class DisplayCommand implements Command{
-	
+public class DisplayCommand implements Command {
+
 	private final InternalInterfacePostp intFrame;
-	
+
 	/**
-	 * Creates new ExitCommand
-	 * @see gui.command.Command#execute()
+	 * Creates new ExitCommand.
 	 * @param parent The JFrame parent.
 	 */
-	public DisplayCommand(InternalInterfacePostp parent){
+	public DisplayCommand(InternalInterfacePostp parent) {
 		this.intFrame = parent;
 	}
-	
+
 	/**
 	 * Closes the model and exits the system.
 	 */
-	public void execute(){
+	public void execute() {
 		DisplayDialog dlg = new DisplayDialog(intFrame);
 		dlg.setVisible(true);
 	}
-	
+
 	/**
 	 * Impossible to undo - Not implemented.
 	 */
-	public void undo(){
+	public void undo() {
 	}
-	
+
 	/**
 	 * Impossible to redo - Not implemented.
 	 */
-	public void redo(){
+	public void redo() {
 	}
-	
-// *****************************************************************************
+
 }

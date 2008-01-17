@@ -5,24 +5,23 @@
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
- *
- * Author's email :     insane@dees.ufmg.br
- * Author's Website :   http://www.insane.dees.ufmg.br
- *
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation; either version 2
  * of the License, or any later version.
- *
+ * 
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
- *
+ * 
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
- *
  */
 package br.ufmg.dees.insane.ui.rich.postp.view.dialog;
 
@@ -54,14 +53,11 @@ import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 
 /**
  * A class representing creation dialog on screen.<br>
- * @author Penna, Samuel & Pitangueira, Roque
+ * @author Samuel Penna, Roque Pitangueira
  * @since september 2004
  */
 public final class ModelSelectionDialog extends SimpleDialog {
 
-	/**
-	 * Comment for <code>serialVersionUID</code>
-	 */
 	private static final long serialVersionUID = 1L;
 
 	private final InsaneInterface owner;
@@ -79,7 +75,6 @@ public final class ModelSelectionDialog extends SimpleDialog {
 	/**
 	 * Constructor method, calling super with the especific title.
 	 * @param parent The parent of the class.
-	 * @see gui.Interface
 	 */
 	public ModelSelectionDialog(InsaneInterface parent) {
 		this.owner = parent;
@@ -202,9 +197,7 @@ public final class ModelSelectionDialog extends SimpleDialog {
 		return super.showDialog(owner, "Model Selection");
 	}
 
-	/**
-	 * This method is executed on OK button click.
-	 */
+	/** {@inheritDoc} */
 	@Override
 	public void approvedPerform() {
 		try {
@@ -216,12 +209,11 @@ public final class ModelSelectionDialog extends SimpleDialog {
 	}
 
 	/**
-	 * Sets the number formater
+	 * Sets the number formater.
 	 */
 	private void setUpFormat() {
 		numberFormat = NumberFormat.getNumberInstance(Locale.UK);
 		numberFormat.setMaximumFractionDigits(3);
 	}
 
-	// *****************************************************************************
 }

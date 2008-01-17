@@ -60,7 +60,7 @@ import br.ufmg.dees.insane.util.IPoint3d;
 
 /**
  * The post-processor controller for this application.
- * @author Penna, Samuel & Pitangueira, Roque
+ * @author Samuel Penna, Roque Pitangueira
  * @since april 2005
  */
 public class PostpController extends Controller {

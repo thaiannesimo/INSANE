@@ -5,24 +5,23 @@
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
- *
- * Author's email :     insane@dees.ufmg.br
- * Author's Website :   http://www.insane.dees.ufmg.br
- *
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation; either version 2
  * of the License, or any later version.
- *
+ * 
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
- *
+ * 
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
- *
  */
 package br.ufmg.dees.insane.ui.rich.postp.view.dialog;
 
@@ -70,15 +69,11 @@ import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 
 /**
  * A class representing creation dialog on screen.<br>
- * 
- * @author Penna, Samuel & Pitangueira, Roque
+ * @author Samuel Penna, Roque Pitangueira
  * @since september 2004
  */
 public final class LoadFemModelBinFileDialog extends JFrame {
 
-	/**
-	 * Comment for <code>serialVersionUID</code>
-	 */
 	private static final long serialVersionUID = 1L;
 
 	private final InsaneInterface owner;
@@ -111,7 +106,7 @@ public final class LoadFemModelBinFileDialog extends JFrame {
 
 	private int step;
 
-	//  *****************************************************************************
+	// *****************************************************************************
 
 	public LoadFemModelBinFileDialog(InsaneInterface parent) {
 		this.owner = parent;
@@ -169,7 +164,7 @@ public final class LoadFemModelBinFileDialog extends JFrame {
 		okButton = new JButton("    OK    ");
 		cancelButton = new JButton("Cancel");
 
-		//      ********Work place panel***
+		// ********Work place panel***
 		JPanel workPlacePane = new JPanel();
 		GridLayout gridLayout1 = new GridLayout(2, 1, 0, 0);
 		workPlacePane.setLayout(gridLayout1);
@@ -183,49 +178,49 @@ public final class LoadFemModelBinFileDialog extends JFrame {
 		// workPlacePane.add(onMemory);
 		memoryCheckBox.setText("     Work on Memory");
 
-		//      ***StepConut panel***
+		// ***StepConut panel***
 		JPanel stepCountPane = new JPanel();
 		GridLayout gridLayout2 = new GridLayout(2, 1, 0, 0);
 		stepCountPane.setLayout(gridLayout2);
 		stepCountPane.setPreferredSize(new Dimension(220, 130));
 		stepCountPane.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createTitledBorder("Step Control"), BorderFactory.createEmptyBorder(2, 2, 2, 2)));
-		//      workplace componets
+		// workplace componets
 		stepCountPane.add(allSteps);
 		stepCountPane.add(allStepsCheckBox);
 		stepCountPane.add(stepCount);
 		stepCountPane.add(stepField);
 
-		//      adicionando workPlacePane
+		// adicionando workPlacePane
 		constraints.fill = GridBagConstraints.BOTH;
 		addComponent(workPlacePane, 0, 0, 3, 3);
-		//      adicionando stepCountPane
+		// adicionando stepCountPane
 		constraints.fill = GridBagConstraints.BOTH;
 		addComponent(stepCountPane, 0, 4, 3, 3);
-		//      adicionando espa�o
+		// adicionando espa�o
 		constraints.fill = GridBagConstraints.BOTH;
 		addComponent(new JLabel("   "), 2, 0, 6, 1);
-		//      adicionando loadButton
+		// adicionando loadButton
 		constraints.fill = GridBagConstraints.BOTH;
 		addComponent(loadButton, 3, 0, 1, 1);
-		//      adicionando JLabel
+		// adicionando JLabel
 		constraints.fill = GridBagConstraints.BOTH;
 		addComponent(new JLabel("   Path: "), 3, 1, 1, 1);
-		//      adicionando pathFileField
+		// adicionando pathFileField
 		constraints.fill = GridBagConstraints.BOTH;
 		addComponent(pathFileField, 3, 2, 5, 1);
-		//      adicionando espa�o
+		// adicionando espa�o
 		constraints.fill = GridBagConstraints.BOTH;
 		addComponent(new JLabel("   "), 3, 2, 1, 1);
-		//      adicionando espa�o
+		// adicionando espa�o
 		constraints.fill = GridBagConstraints.BOTH;
 		addComponent(new JLabel("   "), 4, 2, 4, 1);
-		//      adicionando okButton
+		// adicionando okButton
 		constraints.fill = GridBagConstraints.BOTH;
 		addComponent(okButton, 5, 2, 1, 1);
-		//      adicionando espa�o
+		// adicionando espa�o
 		constraints.fill = GridBagConstraints.BOTH;
 		addComponent(new JLabel("   "), 5, 3, 1, 1);
-		//      adicionando espa�o
+		// adicionando espa�o
 		constraints.fill = GridBagConstraints.BOTH;
 		addComponent(cancelButton, 5, 4, 1, 1);
 
@@ -342,7 +337,7 @@ public final class LoadFemModelBinFileDialog extends JFrame {
 	}
 
 	/**
-	 * Sets the number formater
+	 * Sets the number formater.
 	 */
 	private void setUpFormat() {
 		numberFormat = NumberFormat.getNumberInstance(Locale.UK);
@@ -387,7 +382,6 @@ public final class LoadFemModelBinFileDialog extends JFrame {
 
 	/**
 	 * The method return the state.
-	 * 
 	 * @return Returns The state.
 	 */
 	public ViewState getViewState() {
@@ -396,7 +390,6 @@ public final class LoadFemModelBinFileDialog extends JFrame {
 
 	/**
 	 * The method set the field state from the parameter state.
-	 * 
 	 * @param state The state to set.
 	 */
 	public void setViewState(PostpViewState state) {
@@ -404,7 +397,22 @@ public final class LoadFemModelBinFileDialog extends JFrame {
 	}
 
 	class LoadStepsDialog implements Runnable {
-		LoadingDialog loadDialog;
+		
+		private LoadingDialog loadDialog;
+
+		/**
+		 * @return the loadDialog
+		 */
+		public LoadingDialog getLoadDialog() {
+			return loadDialog;
+		}
+
+		/**
+		 * @param loadDialog the loadDialog to set
+		 */
+		public void setLoadDialog(LoadingDialog loadDialog) {
+			this.loadDialog = loadDialog;
+		}
 
 		public void run() {
 			if (memoryCheckBox.isSelected()) {
@@ -427,7 +435,7 @@ public final class LoadFemModelBinFileDialog extends JFrame {
 				InternalInterfacePostp intFrame;
 				String aux = name;
 				file = fileChooser.getSelectedFile();
-				//compute the number of files to load
+				// compute the number of files to load
 				while (fileChooser.getSelectedFile().exists()) {
 					file = new File(path + File.separator + aux);
 					fileChooser.setSelectedFile(file);
@@ -453,8 +461,8 @@ public final class LoadFemModelBinFileDialog extends JFrame {
 					FemModel femModel = (FemModel) ((StepModel) objAux).getModel();
 					Solution solution = ((StepModel) objAux).getSolution();
 					FemModelToPostpModel parserPostpModel = new FemModelToPostpModel(femModel, solution);
-					//parserPostpModel.setFinalLoadFactor(((StepModel)objAux).getFinalLoadFactor());
-					//parserPostpModel.setStepLabel(((StepModel)objAux).getStepLabel());
+					// parserPostpModel.setFinalLoadFactor(((StepModel)objAux).getFinalLoadFactor());
+					// parserPostpModel.setStepLabel(((StepModel)objAux).getStepLabel());
 					stepPostp = new StepPostp();
 					try {
 						stepPostp = parserPostpModel.getStepPostp();
@@ -490,7 +498,7 @@ public final class LoadFemModelBinFileDialog extends JFrame {
 				((PostpViewState) intFrame.getView().getViewState()).setOnMemoryOpt(true);
 				((PostpViewState) intFrame.getView().getViewState()).setAllStepsOpt(allStepsCheckBox.isSelected());
 
-				//check if exists a model with the same name
+				// check if exists a model with the same name
 				if (ModelList.getModelList().containsKey(postpModel.getLabel())) {
 					ModelList.getModelList().remove(postpModel.getLabel());
 					ModelList.getModelList().put(postpModel.getLabel(), postpModel);
@@ -523,14 +531,15 @@ public final class LoadFemModelBinFileDialog extends JFrame {
 		}
 
 		public void advanceSplashProgress() {
-			if (loadDialog.getLoadBar() != null)
+			if (loadDialog.getLoadBar() != null) {
 				loadDialog.getLoadBar().advance();
+			}
 		}
 	}
 
 	class LoadModesDialog implements Runnable {
 
-		LoadingDialog loadDialog;
+		private LoadingDialog loadDialog;
 
 		public void run() {
 			if (memoryCheckBox.isSelected()) {
@@ -554,7 +563,7 @@ public final class LoadFemModelBinFileDialog extends JFrame {
 				InternalInterfacePostp intFrame;
 				String aux = name;
 				file = fileChooser.getSelectedFile();
-				//compute the number of files to load
+				// compute the number of files to load
 				while (fileChooser.getSelectedFile().exists()) {
 					file = new File(path + File.separator + aux);
 					fileChooser.setSelectedFile(file);
@@ -581,8 +590,8 @@ public final class LoadFemModelBinFileDialog extends JFrame {
 					FemModel femModel = (FemModel) ((StepModel) objAux).getModel();
 					Solution solution = ((StepModel) objAux).getSolution();
 					FemModelToPostpModel parserPostpModel = new FemModelToPostpModel(femModel, solution);
-					//parserPostpModel.setFinalLoadFactor(((StepModel)objAux).getFinalLoadFactor());
-					//parserPostpModel.setStepLabel(((StepModel)objAux).getStepLabel());
+					// parserPostpModel.setFinalLoadFactor(((StepModel)objAux).getFinalLoadFactor());
+					// parserPostpModel.setStepLabel(((StepModel)objAux).getStepLabel());
 					stepPostp = new StepPostp();
 					try {
 						stepPostp = parserPostpModel.getStepPostp();
@@ -618,7 +627,7 @@ public final class LoadFemModelBinFileDialog extends JFrame {
 				((PostpViewState) intFrame.getView().getViewState()).setOnMemoryOpt(true);
 				((PostpViewState) intFrame.getView().getViewState()).setAllStepsOpt(allStepsCheckBox.isSelected());
 
-				//check if exists a model with the same name
+				// check if exists a model with the same name
 				if (ModelList.getModelList().containsKey(postpModel.getLabel())) {
 					ModelList.getModelList().remove(postpModel.getLabel());
 					ModelList.getModelList().put(postpModel.getLabel(), postpModel);
@@ -650,8 +659,23 @@ public final class LoadFemModelBinFileDialog extends JFrame {
 		}
 
 		public void advanceSplashProgress() {
-			if (loadDialog.getLoadBar() != null)
+			if (loadDialog.getLoadBar() != null) {
 				loadDialog.getLoadBar().advance();
+			}
+		}
+
+		/**
+		 * @return the loadDialog
+		 */
+		public LoadingDialog getLoadDialog() {
+			return loadDialog;
+		}
+
+		/**
+		 * @param loadDialog the loadDialog to set
+		 */
+		public void setLoadDialog(LoadingDialog loadDialog) {
+			this.loadDialog = loadDialog;
 		}
 	}
 

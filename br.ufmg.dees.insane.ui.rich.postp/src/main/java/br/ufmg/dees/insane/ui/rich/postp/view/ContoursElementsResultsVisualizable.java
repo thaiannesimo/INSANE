@@ -33,7 +33,7 @@ import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 
 /**
  * A class representing the state of the model.
- * @author Penna, Samuel & Pitangueira, Roque
+ * @author Samuel Penna, Roque Pitangueira
  * @since april 2005
  */
 public class ContoursElementsResultsVisualizable implements Visualizable, Serializable {

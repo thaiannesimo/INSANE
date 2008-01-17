@@ -5,24 +5,23 @@
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
- *
- * Author's email :     insane@dees.ufmg.br
- * Author's Website :   http://www.insane.dees.ufmg.br
- *
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation; either version 2
  * of the License, or any later version.
- *
+ * 
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
- *
+ * 
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
- *
  */
 package br.ufmg.dees.insane.ui.rich.postp.view.dialog;
 
@@ -50,14 +49,11 @@ import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 
 /**
  * A class representing creation dialog on screen.<br>
- * @author Penna, Samuel & Pitangueira, Roque
+ * @author Samuel Penna, Roque Pitangueira
  * @since september 2004
  */
 public final class GridSettingsDialog extends SimpleDialog {
 
-	/**
-	 * Comment for <code>serialVersionUID</code>
-	 */
 	private static final long serialVersionUID = 1L;
 	private final InternalInterfacePostp parent;
 	private final JPanel gridPane = new JPanel();
@@ -81,8 +77,6 @@ public final class GridSettingsDialog extends SimpleDialog {
 	private final ViewState state;
 
 	// private String[]lineTypeStr;
-
-	// *****************************************************************************
 
 	/**
 	 * Constructor method, calling super with the especific title.
@@ -135,17 +129,11 @@ public final class GridSettingsDialog extends SimpleDialog {
 
 	}
 
-	// *****************************************************************************
-
 	public int showDialog() {
 		return super.showDialog(parent, "Grid Settings");
 	}
 
-	// *****************************************************************************
-
-	/**
-	 * This method is executed on OK button click.
-	 */
+	/** {@inheritDoc} */
 	@Override
 	public void approvedPerform() {
 		try {
@@ -167,21 +155,16 @@ public final class GridSettingsDialog extends SimpleDialog {
 		}
 	}
 
-	// *****************************************************************************
-
 	private void gridColorActionPerformed(ActionEvent e) {
 		gridColorField.setBackground(JColorChooser.showDialog(this, "Choose Grid Color", gridColorField.getBackground()));
 	}
 
-	// *****************************************************************************
-
 	/**
-	 * Sets the number formater
+	 * Sets the number formater.
 	 */
 	private void setUpFormat() {
 		numberFormat = NumberFormat.getNumberInstance(Locale.UK);
 		numberFormat.setMaximumFractionDigits(3);
 	}
 
-	// *****************************************************************************
 }

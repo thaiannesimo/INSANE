@@ -5,24 +5,23 @@
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
- *
- * Author's email :     insane@dees.ufmg.br
- * Author's Website :   http://www.insane.dees.ufmg.br
- *
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation; either version 2
  * of the License, or any later version.
- *
+ * 
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
- *
+ * 
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
- *
  */
 package br.ufmg.dees.insane.ui.rich.postp.view.command;
 
@@ -37,28 +36,24 @@ import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 
-
 /**
- * @author  Samuel Silva Penna  TODO To change the template for this generated type comment go to  Window - Preferences - Java - Code Style - Code Templates
+ * @author Samuel Silva Penna
  */
-public class ListDataCommand implements Command{
+public class ListDataCommand implements Command {
 
 	private InternalInterfacePostp intFrame;
 
-//	*****************************************************************************
-
-	/** Creates new BoundaryCommand */
+	/** Creates new BoundaryCommand. */
 	public ListDataCommand(JInternalFrame parent) {
-		this.intFrame = (InternalInterfacePostp)parent;
+		this.intFrame = (InternalInterfacePostp) parent;
 	}
-
-//	*****************************************************************************
 
 	public void execute() {
 		Thread r = new Thread() {
+			/** {@inheritDoc} */
 			@Override
-			public void run(){
-				intFrame = ((InternalInterfacePostp)(intFrame.getOwner()).getDesktop().getSelectedFrame());
+			public void run() {
+				intFrame = ((InternalInterfacePostp) (intFrame.getOwner()).getDesktop().getSelectedFrame());
 				INotePad window = new INotePad();
 				window.setCurrentThread(this);
 				window.getTextArea().setText(getData(intFrame.getPostpModel()));
@@ -69,60 +64,58 @@ public class ListDataCommand implements Command{
 		r.start();
 	}
 
-	private String getData(PostpModel model){
+	private String getData(PostpModel model) {
 		DecimalFormat numberFormat = new DecimalFormat();
 		numberFormat.setDecimalSeparatorAlwaysShown(false);
 		numberFormat.setGroupingUsed(true);
 		numberFormat.setMaximumFractionDigits(15);
 		numberFormat.setMinimumFractionDigits(15);
-		
-		String data = "";
-		data +="-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\n";
-		data += "Model: "+model.getLabel()+"\n";
-		data += "No. steps: "+(model.getStepList()).size()+"\n";
-		for(int i = 0;i<model.getStepList().size();i++){
-		    data +="-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\n";
-			StepPostp step = model.getStepList().get(i);
-			data += "Step: "+(i+1)+"\n";
 
-			data +="-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\n";
-			data += "Node"+"\t"+"coord X           "+"\t\t"+"coord Y           "+"\t\t"+"coord Z           "+"\t\t"+"State Variable X  "+"\t\t"+"State Variable Y  "+"\t\t"+"State Variable Z  "+"\n";
-			data +="-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\n";
-			
-			for(int j = 0;j<(step.getGeoPostpModelList().get(0)).getPoints().size();j++){
-			    
-			    	PointModel p = (step.getGeoPostpModelList().get(0)).getPoints().get(j);
-			    
+		String data = "";
+		data += "-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\n";
+		data += "Model: " + model.getLabel() + "\n";
+		data += "No. steps: " + (model.getStepList()).size() + "\n";
+		for (int i = 0; i < model.getStepList().size(); i++) {
+			data += "-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\n";
+			StepPostp step = model.getStepList().get(i);
+			data += "Step: " + (i + 1) + "\n";
+
+			data += "-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\n";
+			data += "Node" + "\t" + "coord X           " + "\t\t" + "coord Y           " + "\t\t" + "coord Z           " + "\t\t" + "State Variable X  " + "\t\t" + "State Variable Y  " + "\t\t" + "State Variable Z  " + "\n";
+			data += "-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\n";
+
+			for (int j = 0; j < (step.getGeoPostpModelList().get(0)).getPoints().size(); j++) {
+
+				PointModel p = (step.getGeoPostpModelList().get(0)).getPoints().get(j);
+
 				String x = numberFormat.format(p.getX());
 				String y = numberFormat.format(p.getY());
 				String z = numberFormat.format(p.getZ());
-				
+
 				String stvX;
 				String stvY;
 				String stvZ;
-				
-				if(p.getValues().containsKey("Displacement-Dx")){
-				    stvX = numberFormat.format(p.getValue("Displacement-Dx"));
-				}else{
-				    stvX = numberFormat.format(0.0);
+
+				if (p.getValues().containsKey("Displacement-Dx")) {
+					stvX = numberFormat.format(p.getValue("Displacement-Dx"));
+				} else {
+					stvX = numberFormat.format(0.0);
 				}
-				if(p.getValues().containsKey("Displacement-Dy")){
-				    stvY = numberFormat.format(p.getValue("Displacement-Dy"));
-				}else{
-				    stvY = numberFormat.format(0.0);
+				if (p.getValues().containsKey("Displacement-Dy")) {
+					stvY = numberFormat.format(p.getValue("Displacement-Dy"));
+				} else {
+					stvY = numberFormat.format(0.0);
 				}
-				    
-				if(p.getValues().containsKey("Displacement-Dz")){
-				    stvZ = numberFormat.format(p.getValue("Displacement-Dz"));
-				}else{
-				    stvZ = numberFormat.format(0.0);
+
+				if (p.getValues().containsKey("Displacement-Dz")) {
+					stvZ = numberFormat.format(p.getValue("Displacement-Dz"));
+				} else {
+					stvZ = numberFormat.format(0.0);
 				}
-				
-				
-				
-				data += p.getLabel()+"\t"+x+"\t\t"+y+"\t\t"+z+"\t\t"+stvX+"\t\t"+stvY+"\t\t"+stvZ+"\n";
+
+				data += p.getLabel() + "\t" + x + "\t\t" + y + "\t\t" + z + "\t\t" + stvX + "\t\t" + stvY + "\t\t" + stvZ + "\n";
 			}
-			data +="\n\n";
+			data += "\n\n";
 		}
 		return data;
 	}
@@ -133,5 +126,4 @@ public class ListDataCommand implements Command{
 	public void redo() {
 	}
 
-//	*****************************************************************************
 }

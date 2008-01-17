@@ -48,7 +48,6 @@ import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
  */
 public class DisplayDialog extends JFrame {
 
-	/**   */
 	private static final long serialVersionUID = 1L;
 
 	private final InternalInterfacePostp intFrame;
@@ -263,7 +262,8 @@ public class DisplayDialog extends JFrame {
 
 	}
 
-	/** The method dispose the dialog.
+	/**
+	 * The method dispose the dialog.
 	 * @param event the event
 	 */
 	public void close(ActionEvent event) {

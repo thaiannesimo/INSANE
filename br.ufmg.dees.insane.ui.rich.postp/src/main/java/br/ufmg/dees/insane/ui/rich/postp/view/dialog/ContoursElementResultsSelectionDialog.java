@@ -5,24 +5,23 @@
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
- *
- * Author's email :     insane@dees.ufmg.br
- * Author's Website :   http://www.insane.dees.ufmg.br
- *
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation; either version 2
  * of the License, or any later version.
- *
+ * 
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
- *
+ * 
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
- *
  */
 package br.ufmg.dees.insane.ui.rich.postp.view.dialog;
 
@@ -58,7 +57,6 @@ import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 
 public class ContoursElementResultsSelectionDialog extends JFrame {
 
-	/**   */
 	private static final long serialVersionUID = 1L;
 
 	private InternalInterfacePostp intFrame;
@@ -243,17 +241,15 @@ public class ContoursElementResultsSelectionDialog extends JFrame {
 		return text;
 	}
 
-	/** Add Component Without a Layout Manager (Absolute Positioning) */
+	/** 
+	 * Adds Component Without a Layout Manager (Absolute Positioning).
+	 */
 	private void addComponent(Container container, Component c, int x, int y, int width, int height) {
 		c.setBounds(x, y, width, height);
 		container.add(c);
 	}
 
 	public void close() {
-		this.dispose();
-	}
-
-	public void Close() {
 		this.dispose();
 	}
 
@@ -383,7 +379,7 @@ public class ContoursElementResultsSelectionDialog extends JFrame {
 			}
 			this.state.setFracDigits(this.precision.getSelectedIndex());
 			this.state.getScaleColorsViewState().setScaleContoursOnOff(true);
-			//   ((PostpController)(this.intFrame).getView().getController()).width = 2;
+			// ((PostpController)(this.intFrame).getView().getController()).width = 2;
 			(intFrame).getView().getController().compose();
 			(intFrame).getView().getDrawingArea().repaint();
 		}
@@ -418,7 +414,6 @@ public class ContoursElementResultsSelectionDialog extends JFrame {
 
 	/**
 	 * The method return the intFrame.
-	 * 
 	 * @return Returns The intFrame.
 	 */
 	public JInternalFrame getIntFrame() {
@@ -427,7 +422,6 @@ public class ContoursElementResultsSelectionDialog extends JFrame {
 
 	/**
 	 * The method set the field intFrame from the parameter intFrame.
-	 * 
 	 * @param intFrame The intFrame to set.
 	 */
 	public void setIntFrame(InternalInterfacePostp intFrame) {
@@ -436,7 +430,6 @@ public class ContoursElementResultsSelectionDialog extends JFrame {
 
 	/**
 	 * The method return the postpModel.
-	 * 
 	 * @return Returns The postpModel.
 	 */
 	public PostpModel getPostpModel() {
@@ -445,7 +438,6 @@ public class ContoursElementResultsSelectionDialog extends JFrame {
 
 	/**
 	 * The method set the field postpModel from the parameter postpModel.
-	 * 
 	 * @param postpModel The postpModel to set.
 	 */
 	public void setPostpModel(PostpModel postpModel) {
@@ -454,7 +446,6 @@ public class ContoursElementResultsSelectionDialog extends JFrame {
 
 	/**
 	 * The method return the stePostp.
-	 * 
 	 * @return Returns The stePostp.
 	 */
 	public StepPostp getStePostp() {
@@ -463,12 +454,10 @@ public class ContoursElementResultsSelectionDialog extends JFrame {
 
 	/**
 	 * The method set the field stePostp from the parameter stePostp.
-	 * 
 	 * @param stePostp The stePostp to set.
 	 */
 	public void setStePostp(StepPostp stePostp) {
 		this.stepPostp = stePostp;
 	}
 
-}// end of this class
-
+}

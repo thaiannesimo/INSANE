@@ -5,24 +5,23 @@
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
- *
- * Author's email :     insane@dees.ufmg.br
- * Author's Website :   http://www.insane.dees.ufmg.br
- *
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation; either version 2
  * of the License, or any later version.
- *
+ * 
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
- *
+ * 
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
- *
  */
 package br.ufmg.dees.insane.ui.rich.postp.view.dialog;
 
@@ -59,9 +58,6 @@ import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
  */
 public final class StateSettingsDialog extends TabbedDialog {
 
-	/**
-	 * Comment for <code>serialVersionUID</code>
-	 */
 	private static final long serialVersionUID = 1L;
 	private final InternalInterfacePostp parent;
 	private final JPanel generalPane = new JPanel();
@@ -103,8 +99,6 @@ public final class StateSettingsDialog extends TabbedDialog {
 
 	private NumberFormat numberFormat;
 	private final PostpViewState state;
-
-	// *****************************************************************************
 
 	/**
 	 * Constructor method, calling super with the especific title.
@@ -213,17 +207,11 @@ public final class StateSettingsDialog extends TabbedDialog {
 
 	}
 
-	// *****************************************************************************
-
 	public int showDialog() {
 		return super.showDialog(parent, "Settings");
 	}
 
-	// *****************************************************************************
-
-	/**
-	 * This method is executed on OK button click.
-	 */
+	/** {@inheritDoc} */
 	@Override
 	public void approvedPerform() {
 		try {
@@ -245,14 +233,18 @@ public final class StateSettingsDialog extends TabbedDialog {
 			this.setVisible(false);
 
 			boolean changed = false;
-			if (svdX != limits.x)
+			if (svdX != limits.x) {
 				changed = true;
-			if (svdY != limits.y)
+			}
+			if (svdY != limits.y) {
 				changed = true;
-			if (svdW != limits.width)
+			}
+			if (svdW != limits.width) {
 				changed = true;
-			if (svdH != limits.height)
+			}
+			if (svdH != limits.height) {
 				changed = true;
+			}
 
 			if (changed) {
 				ZoomAllCommand cmd = new ZoomAllCommand(parent);
@@ -268,32 +260,24 @@ public final class StateSettingsDialog extends TabbedDialog {
 		}
 	}
 
-	// *****************************************************************************
-
 	private void gridColorActionPerformed(ActionEvent e) {
 		gridColorField.setBackground(JColorChooser.showDialog(this, "Choose Grid Color", gridColorField.getBackground()));
 	}
-
-	// *****************************************************************************
 
 	private void backColorActionPerformed(ActionEvent e) {
 		backColorField.setBackground(JColorChooser.showDialog(this, "Choose Background Color", backColorField.getBackground()));
 	}
 
-	// *****************************************************************************
-
 	private void pointColorActionPerformed(ActionEvent e) {
 		pointColorField.setBackground(JColorChooser.showDialog(this, "Choose Points Color", pointColorField.getBackground()));
 	}
 
-	// *****************************************************************************
 	/**
-	 * Sets the number formater
+	 * Sets the number formater.
 	 */
 	private void setUpFormat() {
 		numberFormat = NumberFormat.getNumberInstance(Locale.UK);
 		numberFormat.setMaximumFractionDigits(3);
 	}
 
-	// *****************************************************************************
 }
