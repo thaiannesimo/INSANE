@@ -5,23 +5,24 @@
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
- * 
- * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.insane.dees.ufmg.br
- * 
+ *
+ * Author's email :     insane@dees.ufmg.br
+ * Author's Website :   http://www.insane.dees.ufmg.br
+ *
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
  * as published by the Free Software Foundation; either version 2
  * of the License, or any later version.
- * 
+ *
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
- * 
+ *
  * You should have received a copy of the GNU General Public License
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ *
  */
 package br.ufmg.dees.insane.ui.rich.postp.view.command;
 
@@ -39,7 +40,7 @@ import br.ufmg.dees.insane.ui.rich.postp.controller.PostpController;
 import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 
 /**
- * @author Samuel Penna, Roque Pitangueira
+ * @author Penna, Samuel & Pitangueira, Roque
  * @since January 2004
  */
 public class AnimationStartStepCommand implements Command {
@@ -47,12 +48,12 @@ public class AnimationStartStepCommand implements Command {
 	private InternalInterfacePostp parent;
 	private Thread thread;
 
-	/** Creates new GridCommand. */
+	/** Creates new GridCommand */
 	public AnimationStartStepCommand(JInternalFrame parent) {
 		this.parent = (InternalInterfacePostp) parent;
 	}
 
-	/** Creates new GridCommand. */
+	/** Creates new GridCommand */
 	public AnimationStartStepCommand() {
 
 	}
@@ -68,7 +69,6 @@ public class AnimationStartStepCommand implements Command {
 				thread = new Thread(start);
 				thread.start();
 			} else if (this.parent.getModel().getStepValue(StepPostp.getSolutionType()).equals("ModalVibration")) {
-				// ((PostpController)this.parent.getView().getController()).getModalAnalysisComposer().reset();
 				((PostpController) this.parent.getView().getController()).getModalAnalysisComposer().getVisualizable().setIsOn(true);
 				((PostpViewState) this.parent.getView().getViewState()).getMeshVisualizable().setMeshStateOnOff(false);
 				((PostpViewState) this.parent.getView().getViewState()).setAnimationActiveted(true);
@@ -100,16 +100,16 @@ public class AnimationStartStepCommand implements Command {
 		this.parent = parent;
 	}
 
-}
+}// End of this class
 
 class StartStaticEquilibriumPath implements Runnable {
 
-	private InternalInterfacePostp parent;
-	private PostpModel postpModel = new PostpModel();
-	private StepPostp stepPostp = new StepPostp();
-	private DecimalFormat fmt = new DecimalFormat();
-	private ArrayList<String> steps;
-	private StepPostp current;
+	InternalInterfacePostp parent;
+	PostpModel postpModel = new PostpModel();
+	StepPostp stepPostp = new StepPostp();
+	DecimalFormat fmt = new DecimalFormat();
+	ArrayList<String> steps;
+	StepPostp current;
 
 	public StartStaticEquilibriumPath(InternalInterfacePostp parent) {
 		this.parent = parent;
@@ -169,13 +169,16 @@ class StartStaticEquilibriumPath implements Runnable {
 				this.parent.setStep((this.parent.getPostpModel().getStepList().get(0)));
 			}
 		}
-		// else if(((PostpViewState)parent.getView().getViewState()).getLoadViewState().isOnDiskOpt()){
+		// else
+		// if(((PostpViewState)parent.getView().getViewState()).getLoadViewState().isOnDiskOpt()){
 		// ((PostpViewState)parent.getView().getViewState()).getStepState().setAnimationActiveted(true);
 		// while(((PostpViewState)parent.getView().getViewState()).getStepState().isAnimationActiveted()){
 
-		// steps = ((PostpViewState)this.parent.getView().getViewState()).getLoadViewState().getStepLoaded();
+		// steps =
+		// ((PostpViewState)this.parent.getView().getViewState()).getLoadViewState().getStepLoaded();
 		// PostpPersistenceAsXML p = new PostpPersistenceAsXML();
-		// int currentStep = (int)InternalInterfacePostp.getCurrentStepField().getValue();
+		// int currentStep =
+		// (int)InternalInterfacePostp.getCurrentStepField().getValue();
 
 		// while(currentStep < steps.size()){
 		// if(((PostpViewState)parent.getView().getViewState()).getStepState().isAnimationActiveted()){
@@ -267,101 +270,16 @@ class StartStaticEquilibriumPath implements Runnable {
 		// }
 
 	}
-
-	/**
-	 * @return the parent
-	 */
-	public InternalInterfacePostp getParent() {
-		return parent;
-	}
-
-	/**
-	 * @param parent the parent to set
-	 */
-	public void setParent(InternalInterfacePostp parent) {
-		this.parent = parent;
-	}
-
-	/**
-	 * @return the postpModel
-	 */
-	public PostpModel getPostpModel() {
-		return postpModel;
-	}
-
-	/**
-	 * @param postpModel the postpModel to set
-	 */
-	public void setPostpModel(PostpModel postpModel) {
-		this.postpModel = postpModel;
-	}
-
-	/**
-	 * @return the stepPostp
-	 */
-	public StepPostp getStepPostp() {
-		return stepPostp;
-	}
-
-	/**
-	 * @param stepPostp the stepPostp to set
-	 */
-	public void setStepPostp(StepPostp stepPostp) {
-		this.stepPostp = stepPostp;
-	}
-
-	/**
-	 * @return the fmt
-	 */
-	public DecimalFormat getFmt() {
-		return fmt;
-	}
-
-	/**
-	 * @param fmt the fmt to set
-	 */
-	public void setFmt(DecimalFormat fmt) {
-		this.fmt = fmt;
-	}
-
-	/**
-	 * @return the steps
-	 */
-	public ArrayList<String> getSteps() {
-		return steps;
-	}
-
-	/**
-	 * @param steps the steps to set
-	 */
-	public void setSteps(ArrayList<String> steps) {
-		this.steps = steps;
-	}
-
-	/**
-	 * @return the current
-	 */
-	public StepPostp getCurrent() {
-		return current;
-	}
-
-	/**
-	 * @param current the current to set
-	 */
-	public void setCurrent(StepPostp current) {
-		this.current = current;
-	}
-} // End of this thread
+}// End of this thread
 
 class StartModalVibration extends Thread {
 
-	private InternalInterfacePostp parent;
+	InternalInterfacePostp parent;
 
 	public StartModalVibration(InternalInterfacePostp parent) {
 		this.parent = parent;
 	}
 
-	/** {@inheritDoc} */
 	@Override
 	@SuppressWarnings("deprecation")
 	public synchronized void run() {
@@ -379,19 +297,5 @@ class StartModalVibration extends Thread {
 		}
 	}
 
-	/**
-	 * @return the parent
-	 */
-	public InternalInterfacePostp getParent() {
-		return parent;
-	}
-
-	/**
-	 * @param parent the parent to set
-	 */
-	public void setParent(InternalInterfacePostp parent) {
-		this.parent = parent;
-	}
-
-}
+}// End of this thread
 

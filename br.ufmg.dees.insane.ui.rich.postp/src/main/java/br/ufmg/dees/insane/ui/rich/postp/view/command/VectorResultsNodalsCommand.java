@@ -38,8 +38,8 @@ import br.ufmg.dees.insane.ui.rich.postp.view.dialog.VectorResultsNodalsDialog;
 
 /**
  * This class is a implementation of the interface Command.
- * @author Samuel Penna, Roque Pitangueira
- * @see br.ufmg.dees.insane.commons.command.Command
+ * @author Penna, Samuel & Pitangueira, Roque
+ * @see br.ufmg.dees.insane.commons.command.Commad
  */
 public class VectorResultsNodalsCommand implements Command {
 
@@ -47,11 +47,16 @@ public class VectorResultsNodalsCommand implements Command {
 	private StepPostp model;
 	private PostpModel postpModel;
 
-	/** Creates new MeshStateListCommand. */
+	/**
+	 * The constructor of this class.
+	 * @param parent The parent interface.
+	 */
 	public VectorResultsNodalsCommand(InternalInterfacePostp parent) {
 		this.parent = parent;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void execute() {
 		if (parent != null) {
 			ArrayList<String> keys = new ArrayList<String>();
@@ -82,6 +87,12 @@ public class VectorResultsNodalsCommand implements Command {
 		}
 	}
 
+	/**
+	 * Check if a specified key is in a list passed as parameter.
+	 * @param list The list.
+	 * @param s The specified key.
+	 * @return true or false.
+	 */
 	public boolean checkKey(ArrayList<String> list, String s) {
 		for (int i = 0; i < list.size(); i++) {
 			if ((list.get(i)).equals(s)) {
@@ -91,9 +102,13 @@ public class VectorResultsNodalsCommand implements Command {
 		return false;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void undo() {
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void redo() {
 	}
 
