@@ -56,6 +56,11 @@ import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 
+/**
+ * A dialog to select nodal results contours to show.
+ * @author Samuel Silva Penna
+ * @since December 2006.
+ */
 public class ContoursNodalResultsSelectionDialog extends JFrame {
 
 	private static final long serialVersionUID = 1L;
@@ -77,9 +82,13 @@ public class ContoursNodalResultsSelectionDialog extends JFrame {
 	private final JCheckBox openNewWindowCheckBox = new JCheckBox("Open In a New Window");
 	private final String[] keysList;
 	private JScrollPane scroll;
-
 	private ContoursNodalResultsSelectionDialog thisDlg;
 
+	/**
+	 * The constructor of this class.
+	 * @param parent The parent interface.
+	 * @param keys The keys.
+	 */
 	public ContoursNodalResultsSelectionDialog(InternalInterfacePostp parent, String[] keys) {
 		this.intFrame = parent;
 		this.postpModel = this.intFrame.getPostpModel();
@@ -98,6 +107,9 @@ public class ContoursNodalResultsSelectionDialog extends JFrame {
 		}).start();
 	}
 
+	/**
+	 * Initialize the dialog.
+	 */
 	public void init() {
 		thisDlg = this;
 		this.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
@@ -211,6 +223,11 @@ public class ContoursNodalResultsSelectionDialog extends JFrame {
 
 	}
 
+	/**
+	 * Add a text in a list passed as parameter.
+	 * @param list The list.
+	 * @return The text.
+	 */
 	public String addText(JList list) {
 		String text = "";
 		for (int i = 0; i < list.getSelectedValues().length; i++) {
@@ -219,18 +236,30 @@ public class ContoursNodalResultsSelectionDialog extends JFrame {
 		return text;
 	}
 
-	/** 
+	/**
 	 * Add Component Without a Layout Manager (Absolute Positioning).
+	 * @param container The frame container.
+	 * @param c The component to be added.
+	 * @param x The x position.
+	 * @param y The y position.
+	 * @param width The width of the component
+	 * @param height The height of the component
 	 */
 	private void addComponent(Container container, Component c, int x, int y, int width, int height) {
 		c.setBounds(x, y, width, height);
 		container.add(c);
 	}
 
+	/**
+	 * Close the dialog.
+	 */
 	public void close() {
 		this.dispose();
 	}
 
+	/**
+	 * Show the results.
+	 */
 	public void view() {
 		this.state.setDeformedOn(true);
 		if (this.openNewWindowCheckBox.isSelected()) {
@@ -258,7 +287,8 @@ public class ContoursNodalResultsSelectionDialog extends JFrame {
 			this.state.getNodalsPlotContoursViewState().setKeyValue(this.textField1.getText());
 			this.state.setFracDigits(this.precision.getSelectedIndex());
 			this.state.getScaleColorsViewState().setScaleContoursOnOff(true);
-			// ((PostpController)(this.intFrame).getView().getController()).width = 2;
+			// ((PostpController)(this.intFrame).getView().getController()).width
+			// = 2;
 			(intFrame).getView().getController().compose();
 			(intFrame).getView().getDrawingArea().repaint();
 		} else {
@@ -279,16 +309,23 @@ public class ContoursNodalResultsSelectionDialog extends JFrame {
 			this.state.getNodalsPlotContoursViewState().setKeyValue(this.textField1.getText());
 			this.state.setFracDigits(this.precision.getSelectedIndex());
 			this.state.getScaleColorsViewState().setScaleContoursOnOff(true);
-			// ((PostpController)(this.intFrame).getView().getController()).width = 2;
+			// ((PostpController)(this.intFrame).getView().getController()).width
+			// = 2;
 			(intFrame).getView().getController().compose();
 			this.intFrame.getView().getDrawingArea().repaint();
 		}
 	}
 
-	public void showErrMessage(ActionEvent event) {
+	/**
+	 * Err message.
+	 */
+	public void showErrMessage() {
 		JOptionPane.showMessageDialog(this, "Set the X and Y fields at least!", "Error Message", JOptionPane.ERROR_MESSAGE);
 	}
 
+	/**
+	 * The action of the dialog.
+	 */
 	public void approvedPerform() {
 		this.state.setDeformedOn(true);
 		if (this.openNewWindowCheckBox.isSelected()) {
@@ -316,7 +353,8 @@ public class ContoursNodalResultsSelectionDialog extends JFrame {
 			this.state.getNodalsPlotContoursViewState().setKeyValue(this.textField1.getText());
 			this.state.setFracDigits(this.precision.getSelectedIndex());
 			this.state.getScaleColorsViewState().setScaleContoursOnOff(true);
-			// ((PostpController)(this.intFrame).getView().getController()).width = 2;
+			// ((PostpController)(this.intFrame).getView().getController()).width
+			// = 2;
 			(intFrame).getView().getController().compose();
 			this.intFrame.getView().getDrawingArea().repaint();
 		} else {
@@ -337,7 +375,8 @@ public class ContoursNodalResultsSelectionDialog extends JFrame {
 			this.state.getNodalsPlotContoursViewState().setKeyValue(this.textField1.getText());
 			this.state.setFracDigits(this.precision.getSelectedIndex());
 			this.state.getScaleColorsViewState().setScaleContoursOnOff(true);
-			// ((PostpController)(this.intFrame).getView().getController()).width = 2;
+			// ((PostpController)(this.intFrame).getView().getController()).width
+			// = 2;
 			(intFrame).getView().getController().compose();
 			this.intFrame.getView().getDrawingArea().repaint();
 		}
@@ -345,6 +384,7 @@ public class ContoursNodalResultsSelectionDialog extends JFrame {
 
 	/**
 	 * The method return the intFrame.
+	 * 
 	 * @return Returns The intFrame.
 	 */
 	public JInternalFrame getIntFrame() {
@@ -353,6 +393,7 @@ public class ContoursNodalResultsSelectionDialog extends JFrame {
 
 	/**
 	 * The method set the field intFrame from the parameter intFrame.
+	 * 
 	 * @param intFrame The intFrame to set.
 	 */
 	public void setIntFrame(InternalInterfacePostp intFrame) {
@@ -361,6 +402,7 @@ public class ContoursNodalResultsSelectionDialog extends JFrame {
 
 	/**
 	 * The method return the postpModel.
+	 * 
 	 * @return Returns The postpModel.
 	 */
 	public PostpModel getPostpModel() {
@@ -369,6 +411,7 @@ public class ContoursNodalResultsSelectionDialog extends JFrame {
 
 	/**
 	 * The method set the field postpModel from the parameter postpModel.
+	 * 
 	 * @param postpModel The postpModel to set.
 	 */
 	public void setPostpModel(PostpModel postpModel) {
@@ -377,6 +420,7 @@ public class ContoursNodalResultsSelectionDialog extends JFrame {
 
 	/**
 	 * The method return the stePostp.
+	 * 
 	 * @return Returns The stePostp.
 	 */
 	public StepPostp getStepPostp() {
@@ -385,6 +429,7 @@ public class ContoursNodalResultsSelectionDialog extends JFrame {
 
 	/**
 	 * The method set the field stePostp from the parameter stePostp.
+	 * 
 	 * @param stePostp The stePostp to set.
 	 */
 	public void setStepPostp(StepPostp stePostp) {
@@ -392,3 +437,4 @@ public class ContoursNodalResultsSelectionDialog extends JFrame {
 	}
 
 }
+

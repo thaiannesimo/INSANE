@@ -64,24 +64,20 @@ import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 
 /**
  * A class representing creation dialog on screen.<br>
- * @author Samuel Penna, Roque Pitangueira
+ * @author Penna, Samuel & Pitangueira, Roque
  * @since september 2004
  */
 public final class LoadPostpXMLFileDialog extends JFrame {
 
 	private static final long serialVersionUID = 1L;
-
 	private final InsaneInterface owner;
 	private PostpModel postpModel;
 	private StepPostp stepPostp;
-
 	private final JFileChooser fileChooser = new JFileChooser();
 	private final ExtensionFileFilter filter = new ExtensionFileFilter(new String[] { "xml" }, "XML Files");
-
 	private Container container;
 	private GridBagLayout layout;
 	private GridBagConstraints constraints;
-
 	private final JCheckBox diskCheckBox = new JCheckBox("");
 	private final JCheckBox memoryCheckBox = new JCheckBox("");;
 	private final JCheckBox allStepsCheckBox = new JCheckBox("");;
@@ -90,20 +86,17 @@ public final class LoadPostpXMLFileDialog extends JFrame {
 	private JButton okButton;
 	private JButton cancelButton;
 	private JTextField pathFileField = new JTextField();
-
 	private String path;
 	private String name;
 	private String contPath;
 	private String contName;
-
 	private NumberFormat numberFormat;
 	private PostpViewState viewState;
-
 	private int step;
 
 	/**
-	 * Constructor.
-	 * @param parent
+	 * The constructor of this class.
+	 * @param parent The parent interface.
 	 */
 	public LoadPostpXMLFileDialog(InsaneInterface parent) {
 		this.owner = parent;
@@ -112,6 +105,9 @@ public final class LoadPostpXMLFileDialog extends JFrame {
 		this.init();
 	}
 
+	/**
+	 * Initialize the dialog.
+	 */
 	public void init() {
 		setUpFormat();
 		this.setTitle("Load XML");
@@ -260,14 +256,14 @@ public final class LoadPostpXMLFileDialog extends JFrame {
 				} else {
 					if (checkStepFile(name)) {
 						approvedPerform();
-						close(event);
+						close();
 					} else {
 						String message = "";
 						message += "Couldn't open file!\n";
 						message += "There are no STEPS to load!\n";
 						message += "Use ''import command'' or set STEPS files!";
 						JOptionPane.showMessageDialog(owner, message, "Error Message", JOptionPane.ERROR_MESSAGE);
-						close(event);
+						close();
 					}
 				}
 			}
@@ -276,7 +272,7 @@ public final class LoadPostpXMLFileDialog extends JFrame {
 		cancelButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
-				close(event);
+				close();
 			}
 		});
 
@@ -289,22 +285,34 @@ public final class LoadPostpXMLFileDialog extends JFrame {
 		this.setVisible(true);
 	}
 
+	/**
+	 * Add Component Without a Layout Manager (Absolute Positioning).
+	 * @param component The component to be added.
+	 * @param row The x position.
+	 * @param column The y position.
+	 * @param width The width of the component
+	 * @param height The height of the component
+	 */
 	private void addComponent(Component component, int row, int column, int width, int height) {
 		constraints.gridx = column;
 		constraints.gridy = row;
-
 		constraints.gridwidth = width;
 		constraints.gridheight = height;
-
 		layout.setConstraints(component, constraints);
 		container.add(component);
-
 	}
 
+	/**
+	 * Err message.
+	 */
 	public void pathErrMessage() {
 		JOptionPane.showMessageDialog(this, "No path was found!", "Error Message", JOptionPane.ERROR_MESSAGE);
 	}
 
+	/**
+	 * @param s The string.
+	 * @return The step type.
+	 */
 	public boolean checkStepFile(String s) {
 		boolean contains;
 		if (s.contains("-STEP-")) {
@@ -315,10 +323,16 @@ public final class LoadPostpXMLFileDialog extends JFrame {
 		return contains;
 	}
 
-	public void close(ActionEvent event) {
+	/**
+	 * Close the dialog.
+	 */
+	public void close() {
 		this.dispose();
 	}
 
+	/**
+	 * The action.
+	 */
 	public void approvedPerform() {
 		LoadDialog loadDialog = new LoadDialog();
 		Thread dlg = new Thread(loadDialog);
@@ -326,15 +340,18 @@ public final class LoadPostpXMLFileDialog extends JFrame {
 	}
 
 	/**
-	 * Sets the number formater.
+	 * Sets the number format.
 	 */
 	private void setUpFormat() {
 		numberFormat = NumberFormat.getNumberInstance(Locale.UK);
 		numberFormat.setMaximumFractionDigits(3);
 	}
 
+	/**
+	 * Auxiliary class.
+	 */
 	private class ChoiceListenerAllSteps implements ActionListener {
-
+		/** {@inheritDoc} */
 		public void actionPerformed(ActionEvent event) {
 			if (allStepsCheckBox.isSelected()) {
 				stepField.setEnabled(false);
@@ -349,8 +366,11 @@ public final class LoadPostpXMLFileDialog extends JFrame {
 		}
 	}
 
+	/**
+	 * Auxiliary class.
+	 */
 	private class ChoiceListenerOnDisk implements ActionListener {
-
+		/** {@inheritDoc} */
 		public void actionPerformed(ActionEvent event) {
 			if (diskCheckBox.isSelected()) {
 				diskCheckBox.setSelected(true);
@@ -359,8 +379,11 @@ public final class LoadPostpXMLFileDialog extends JFrame {
 		}
 	}
 
+	/**
+	 * Auxiliary class.
+	 */
 	private class ChoiceListenerOnMemory implements ActionListener {
-
+		/** {@inheritDoc} */
 		public void actionPerformed(ActionEvent event) {
 			if (memoryCheckBox.isSelected()) {
 				diskCheckBox.setSelected(false);
@@ -385,10 +408,14 @@ public final class LoadPostpXMLFileDialog extends JFrame {
 		this.viewState = state;
 	}
 
+	/**
+	 * Auxiliary class.
+	 */
 	class LoadDialog implements Runnable {
 
 		private LoadingDialog loadDialog;
 
+		/** {@inheritDoc} */
 		public void run() {
 			if (memoryCheckBox.isSelected()) {
 				loadDialog = new LoadingDialog(owner);
@@ -584,26 +611,14 @@ public final class LoadPostpXMLFileDialog extends JFrame {
 			}
 		}
 
+		/**
+		 * Splashscreen.
+		 */
 		public void advanceSplashProgress() {
 			if (loadDialog.getLoadBar() != null) {
 				loadDialog.getLoadBar().advance();
 			}
 		}
-
-		/**
-		 * @return the loadDialog
-		 */
-		public LoadingDialog getLoadDialog() {
-			return loadDialog;
-		}
-
-		/**
-		 * @param loadDialog the loadDialog to set
-		 */
-		public void setLoadDialog(LoadingDialog loadDialog) {
-			this.loadDialog = loadDialog;
-		}
 	}
-	
-}
 
+}

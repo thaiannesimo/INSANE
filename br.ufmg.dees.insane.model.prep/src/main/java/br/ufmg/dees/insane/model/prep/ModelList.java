@@ -40,10 +40,10 @@ import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
 public class ModelList implements Serializable {
 
 	private static final long serialVersionUID = 1L;
- 
+
 	public static ArrayList<GeoPrepModel> geoModelList = new ArrayList<GeoPrepModel>();
-	
+
 	public static ArrayList<MeshPrepModel> meshModelList = new ArrayList<MeshPrepModel>();
 
-//  ****************************************************************************
+	// ****************************************************************************
 }

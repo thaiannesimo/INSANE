@@ -68,13 +68,12 @@ import br.ufmg.dees.insane.xyplot.view.InternalInterfaceXYPlot;
 import br.ufmg.dees.insane.xyplot.view.XYPlotViewState;
 
 /**
- * A class representing creation dialog on screen.<br>
+ * A dialog used to create and show sequences in a graphic.
  * @author Samuel Penna, Roque Pitangueira
- * @see xyplot_view.InterfaceXYPlot
- * @since april 2005
  */
 public class AddGraphicDialog extends JFrame {
 
+	/**   */
 	private static final long serialVersionUID = 1L;
 
 	private final InternalInterfacePostp intFrame;
@@ -98,22 +97,27 @@ public class AddGraphicDialog extends JFrame {
 	private JScrollPane scrollCreate;
 	private final JPanel createPane = new JPanel();
 	private JPanel contentPane;
-
 	private String[] keysValues;
 	private String[] keysValuesDG;
-
 	private ArrayList<Vertex> selection = new ArrayList<Vertex>();
-
 	private final ArrayList<ISequence> sequences = new ArrayList<ISequence>();
 	private Axis xAxis;
 	private Axis yAxis;
 
+	/**
+	 * The constructor of this class.
+	 * @param parent The parent interface.
+	 * @param vs The view state.
+	 */
 	public AddGraphicDialog(InternalInterfacePostp parent, ViewState vs) {
 		super("Add Graphics");
 		this.intFrame = parent;
 		this.xyPlotViewState = new XYPlotViewState();
 	}
 
+	/**
+	 * Initialize the dialog.
+	 */
 	public void init() {
 		this.setTitle("Add Graphics" + " - " + this.intFrame.getPostpModel().getLabel());
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
@@ -312,14 +316,14 @@ public class AddGraphicDialog extends JFrame {
 
 			public void actionPerformed(ActionEvent event) {
 				// approvedPerform();
-				close(event);
+				close();
 			}
 		});
 
 		cancelButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
-				close(event);
+				close();
 			}
 		});
 
@@ -348,18 +352,30 @@ public class AddGraphicDialog extends JFrame {
 
 	}
 
+	/**
+	 * Err message.
+	 */
 	public void modifyErrMessage() {
 		JOptionPane.showMessageDialog(this, "Select only one sequence!", "Error Message", JOptionPane.ERROR_MESSAGE);
 	}
 
 	/**
-	 * Adds Component Without a Layout Manager (Absolute Positioning).
+	 * Add Component Without a Layout Manager (Absolute Positioning).
+	 * @param container The frame container.
+	 * @param c The componente to be added.
+	 * @param x The x positon.
+	 * @param y The y position.
+	 * @param width The width of the component
+	 * @param height The height of the component
 	 */
 	private void addComponent(Container container, Component c, int x, int y, int width, int height) {
 		c.setBounds(x, y, width, height);
 		container.add(c);
 	}
 
+	/**
+	 * The method sets up dialog values.
+	 */
 	private void setUpDialogValues() {
 		if (xyPlotViewState.getSequencesViewList().size() != 0) {
 			for (int i = 0; i < xyPlotViewState.getSequencesViewList().size(); i++) {
@@ -368,6 +384,10 @@ public class AddGraphicDialog extends JFrame {
 		}
 	}
 
+	/**
+	 * The method creates a new sequence.
+	 * @return true or false.
+	 */
 	public boolean createSequence() {
 		// try{
 		StepPostp step = new StepPostp();
@@ -481,10 +501,13 @@ public class AddGraphicDialog extends JFrame {
 			}
 
 		}
-		// else if(((PostpViewState)intFrame.getView().getViewState()).isOnDiskOpt()){
+		// else
+		// if(((PostpViewState)intFrame.getView().getViewState()).isOnDiskOpt()){
 		//
-		// File file = new File(((PostpViewState)intFrame.getView().getViewState()).getPath());
-		// File loadFile = new File(((PostpViewState)intFrame.getView().getViewState()).getPath());
+		// File file = new
+		// File(((PostpViewState)intFrame.getView().getViewState()).getPath());
+		// File loadFile = new
+		// File(((PostpViewState)intFrame.getView().getViewState()).getPath());
 		// String aux = loadFile.getName();
 		// String contPath = loadFile.getParent();
 		// String name = loadFile.getName();
@@ -499,50 +522,66 @@ public class AddGraphicDialog extends JFrame {
 		// DecimalFormat fmt = new DecimalFormat();
 		// fmt.applyPattern("000");
 		//
-		// int indexName = Integer.parseInt(name.substring(name.indexOf("STEP-") + 5, name.indexOf("STEP-") + 8));
-		// cont = Integer.parseInt(name.substring(name.indexOf("STEP-") + 5, name.indexOf("STEP-") + 8));
+		// int indexName = Integer.parseInt(name.substring(name.indexOf("STEP-")
+		// + 5, name.indexOf("STEP-") + 8));
+		// cont = Integer.parseInt(name.substring(name.indexOf("STEP-") + 5,
+		// name.indexOf("STEP-") + 8));
 		// // int loadCont =
-		// // Integer.parseInt(name.substring(name.indexOf("STEP-")+5,name.indexOf("STEP-")+8));
+		// //
+		// Integer.parseInt(name.substring(name.indexOf("STEP-")+5,name.indexOf("STEP-")+8));
 		// this.postpModel = this.intFrame.getPostpModel();
 		//
 		// while(file.exists()){
-		// ((PostpViewState)intFrame.getView().getViewState()).getStepLoaded().add(contPath + File.separator + aux);
-		// if(((PostpViewState)intFrame.getView().getViewState()).getStepGap() == 1){
+		// ((PostpViewState)intFrame.getView().getViewState()).getStepLoaded().add(contPath
+		// + File.separator + aux);
+		// if(((PostpViewState)intFrame.getView().getViewState()).getStepGap()
+		// == 1){
 		// contFiles++;
 		// cont++;
 		// }else{
 		// contFiles++;
-		// cont += ((PostpViewState)intFrame.getView().getViewState()).getStepGap();
+		// cont +=
+		// ((PostpViewState)intFrame.getView().getViewState()).getStepGap();
 		// }
 		// p.fillInsaneFromFile(file.getPath());
 		//
 		// step.getGeoPostpModelList().add(p.getStep().getGeoPostpModelList().get(0));
 		// step.getGeoPostpModelList().add(p.getStep().getGeoPostpModelList().get(1));
 		//
-		// if((step.getGeoPostpModelList().get(0)).getPointModel(nodeLabelField.getText()) != null){
-		// pointModel = (step.getGeoPostpModelList().get(0)).getPointModel(nodeLabelField.getText());
+		// if((step.getGeoPostpModelList().get(0)).getPointModel(nodeLabelField.getText())
+		// != null){
+		// pointModel =
+		// (step.getGeoPostpModelList().get(0)).getPointModel(nodeLabelField.getText());
 		// IPoint3d seqPoint = new IPoint3d();
 		//
-		// if((pointModel.getValue((String)this.xAxisValuesCombo.getSelectedItem())) instanceof Double){
-		// seqPoint.x = (Double)pointModel.getValue((String)this.xAxisValuesCombo.getSelectedItem());
+		// if((pointModel.getValue((String)this.xAxisValuesCombo.getSelectedItem()))
+		// instanceof Double){
+		// seqPoint.x =
+		// (Double)pointModel.getValue((String)this.xAxisValuesCombo.getSelectedItem());
 		// }else{
-		// JOptionPane.showMessageDialog(this, "The value must be a number!", "Error Message", JOptionPane.ERROR_MESSAGE);
+		// JOptionPane.showMessageDialog(this, "The value must be a number!",
+		// "Error Message", JOptionPane.ERROR_MESSAGE);
 		// return false;
 		// }
-		// if((pointModel.getValue((String)this.yAxisValuesCombo.getSelectedItem())) instanceof Double){
-		// seqPoint.y = (Double)pointModel.getValue((String)this.yAxisValuesCombo.getSelectedItem());
+		// if((pointModel.getValue((String)this.yAxisValuesCombo.getSelectedItem()))
+		// instanceof Double){
+		// seqPoint.y =
+		// (Double)pointModel.getValue((String)this.yAxisValuesCombo.getSelectedItem());
 		// }else{
-		// JOptionPane.showMessageDialog(this, "The value must be a number!", "Error Message", JOptionPane.ERROR_MESSAGE);
+		// JOptionPane.showMessageDialog(this, "The value must be a number!",
+		// "Error Message", JOptionPane.ERROR_MESSAGE);
 		// return false;
 		// }
 		// pointList.add(seqPoint);
 		// }
-		// aux = contName.replaceAll(fmt.format(indexName) + "", "" + fmt.format(cont));
+		// aux = contName.replaceAll(fmt.format(indexName) + "", "" +
+		// fmt.format(cont));
 		// file = new File(contPath + File.separator + aux);
 		// }
 		//
 		// if(pointList.size() == 0){
-		// JOptionPane.showMessageDialog(this, "The Node don't exist", "Error Message", JOptionPane.ERROR_MESSAGE);
+		// JOptionPane.showMessageDialog(this, "The Node don't exist", "Error
+		// Message", JOptionPane.ERROR_MESSAGE);
 		// pointExist = false;
 		// }
 		//
@@ -552,7 +591,8 @@ public class AddGraphicDialog extends JFrame {
 		// IPoint3d inf = new IPoint3d(minMax.getMinX(), minMax.getMinY());
 		// IPoint3d sup = new IPoint3d(minMax.getMaxX(), minMax.getMaxY());
 		//
-		// sequence = new ISequence(sequenceTitleField.getText(), pointList, inf, sup);
+		// sequence = new ISequence(sequenceTitleField.getText(), pointList,
+		// inf, sup);
 		// }
 		// }
 
@@ -569,6 +609,10 @@ public class AddGraphicDialog extends JFrame {
 		return true;
 	}
 
+	/**
+	 * Show the graphics.
+	 * @param sequencesLabels The labels of the sequences.
+	 */
 	public void viewGraphic(Object[] sequencesLabels) {
 		ArrayList<ISequence> sequencesSelection = new ArrayList<ISequence>();
 
@@ -632,10 +676,16 @@ public class AddGraphicDialog extends JFrame {
 
 	}
 
-	public void close(ActionEvent event) {
+	/**
+	 * Close the dialog.
+	 */
+	public void close() {
 		this.dispose();
 	}
 
+	/**
+	 * The action of the dialog.
+	 */
 	public void approvedPerform() {
 		double xMin = 0.0;
 		double yMin = 0.0;
@@ -687,6 +737,9 @@ public class AddGraphicDialog extends JFrame {
 
 	}
 
+	/**
+	 * Sets the sequences labels in the selection list.
+	 */
 	public void setUpSequencesLabelsList() {
 		ArrayList<String> createdSequences = new ArrayList<String>();
 		for (int i = 0; i < this.sequences.size(); i++) {
@@ -697,8 +750,9 @@ public class AddGraphicDialog extends JFrame {
 	}
 
 	/**
-	 * The method finds the max and minimum to x and y coordinates of the draw's points.
+	 * The method find the max and minimum to x and y coordinates of the draw's points.
 	 * @return limits the draw's limits
+	 * @param pointsList The list of points.
 	 */
 	public Rectangle2D.Double findMinMax(ArrayList<IPoint3d> pointsList) {
 
@@ -722,20 +776,6 @@ public class AddGraphicDialog extends JFrame {
 			}
 		}
 
-		// if(yMax == 0){
-		// yMax += 0.1;
-		// }
-		// if(xMax == 0){
-		// xMax += 0.1;
-		// }
-
-		// if(yMin == 0){
-		// yMin -= 0.1;
-		// }
-		// if(xMin == 0){
-		// xMin -= 0.1;
-		// }
-
 		if (yMax == yMin) {
 			yMin -= yMin / 10;
 			yMax += yMax / 10;
@@ -750,14 +790,23 @@ public class AddGraphicDialog extends JFrame {
 
 	}
 
+	/**
+	 * @param sequence The sequence to e added.
+	 */
 	public void addSequence(ISequence sequence) {
 		this.sequences.add(sequence);
 	}
 
+	/**
+	 * @param sequence The sequence to be removed.
+	 */
 	public void removeSequence(ISequence sequence) {
 		this.sequences.remove(sequence);
 	}
 
+	/**
+	 * @param seqLabel The label of the sequence to be removed.
+	 */
 	public void removeSequence(String seqLabel) {
 		for (int i = 0; i < this.sequences.size(); i++) {
 			if (seqLabel.equals((this.sequences.get(i)).getLabel())) {
@@ -766,6 +815,11 @@ public class AddGraphicDialog extends JFrame {
 		}
 	}
 
+	/**
+	 * Return a sequence with an specified label.
+	 * @param seqLabel The label of the sequence.
+	 * @return The specified sequence.
+	 */
 	public ISequence getSequence(String seqLabel) {
 		ISequence sequence;
 		for (int i = 0; i < this.sequences.size(); i++) {
@@ -777,61 +831,124 @@ public class AddGraphicDialog extends JFrame {
 		return null;
 	}
 
-	public String[] getKeysValues() {
-		return keysValues;
-	}
-
-	public void setKeysValues(String[] keysValues) {
-		this.keysValues = keysValues;
-	}
-
+	/**
+	 * The method returns the postpModel.
+	 * @return the postpModel
+	 */
 	public PostpModel getPostpModel() {
 		return postpModel;
 	}
 
+	/**
+	 * Set PostpModel to postpModel.
+	 * @param postpModel the postpModel to set
+	 */
 	public void setPostpModel(PostpModel postpModel) {
 		this.postpModel = postpModel;
 	}
 
-	public JList getCreatedSequencesList() {
-		return createdSequencesList;
+	/**
+	 * The method returns the keysValues.
+	 * @return the keysValues
+	 */
+	public String[] getKeysValues() {
+		return keysValues;
 	}
 
-	public void setCreatedSequencesList(JList createdSequencesList) {
-		this.createdSequencesList = createdSequencesList;
+	/**
+	 * Set String[] to keysValues.
+	 * @param keysValues the keysValues to set
+	 */
+	public void setKeysValues(String[] keysValues) {
+		this.keysValues = keysValues;
 	}
 
-	public Axis getXAxis() {
-		return xAxis;
-	}
-
-	public void setXAxis(Axis axis) {
-		xAxis = axis;
-	}
-
-	public Axis getYAxis() {
-		return yAxis;
-	}
-
-	public void setYAxis(Axis axis) {
-		yAxis = axis;
-	}
-
-	public ArrayList<Vertex> getSelection() {
-		return selection;
-	}
-
-	public void setSelection(ArrayList<Vertex> selection) {
-		this.selection = selection;
-	}
-
+	/**
+	 * The method returns the keysValuesDG.
+	 * @return the keysValuesDG
+	 */
 	public String[] getKeysValuesDG() {
 		return keysValuesDG;
 	}
 
+	/**
+	 * Set String[] to keysValuesDG.
+	 * @param keysValuesDG the keysValuesDG to set
+	 */
 	public void setKeysValuesDG(String[] keysValuesDG) {
 		this.keysValuesDG = keysValuesDG;
 	}
 
-	// *********************************************************************************
+	/**
+	 * The method returns the xAxis.
+	 * @return the xAxis
+	 */
+	public Axis getXAxis() {
+		return xAxis;
+	}
+
+	/**
+	 * Set Axis to axis.
+	 * @param axis the xAxis to set
+	 */
+	public void setXAxis(Axis axis) {
+		xAxis = axis;
+	}
+
+	/**
+	 * The method returns the yAxis.
+	 * @return the yAxis
+	 */
+	public Axis getYAxis() {
+		return yAxis;
+	}
+
+	/**
+	 * Set Axis to axis.
+	 * @param axis the yAxis to set
+	 */
+	public void setYAxis(Axis axis) {
+		yAxis = axis;
+	}
+
+	/**
+	 * The method returns the intFrame.
+	 * @return the intFrame
+	 */
+	public InternalInterfacePostp getIntFrame() {
+		return intFrame;
+	}
+
+	/**
+	 * The method returns the xyPlotViewState.
+	 * @return the xyPlotViewState
+	 */
+	public XYPlotViewState getXyPlotViewState() {
+		return xyPlotViewState;
+	}
+
+	/**
+	 * The method returns the selection.
+	 * @return the selection
+	 */
+	public ArrayList<Vertex> getSelection() {
+		return selection;
+	}
+
+	/**
+	 * Set ArrayList to selection. 
+	 * @param selection the selection to set
+	 */
+	public void setSelection(ArrayList<Vertex> selection) {
+		this.selection = selection;
+	}
+
+	/**
+	 * The method returns the sequences.
+	 * @return the sequences
+	 */
+	public ArrayList<ISequence> getSequences() {
+		return sequences;
+	}
+
 }

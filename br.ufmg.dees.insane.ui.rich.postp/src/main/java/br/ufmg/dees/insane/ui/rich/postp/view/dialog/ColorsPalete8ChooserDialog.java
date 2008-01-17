@@ -64,9 +64,9 @@ public final class ColorsPalete8ChooserDialog extends JFrame {
 	private final ViewState state;
 
 	/**
-	 * Constructor method, calling super with the especific title.
-	 * @param parent The parent of the class.
-	 * @see gui.Interface
+	 * The constructor of this class.
+	 * @param parent The parent interface.
+	 * @param vs The view state.
 	 */
 	public ColorsPalete8ChooserDialog(InternalInterfacePostp parent, ViewState vs) {
 		this.parent = parent;
@@ -96,13 +96,13 @@ public final class ColorsPalete8ChooserDialog extends JFrame {
 		okButton.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent event) {
 				approvedPerform();
-				close(event);
+				close();
 			}
 		});
 
 		cancelButton.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent event) {
-				close(event);
+				close();
 			}
 		});
 
@@ -128,15 +128,24 @@ public final class ColorsPalete8ChooserDialog extends JFrame {
 
 	}
 
-	/** 
+	/**
 	 * Add Component Without a Layout Manager (Absolute Positioning).
+	 * @param container The frame container.
+	 * @param c The component to be added.
+	 * @param x The x position.
+	 * @param y The y position.
+	 * @param width The width of the component
+	 * @param height The height of the component
 	 */
 	private void addComponent(Container container, Component c, int x, int y, int width, int height) {
 		c.setBounds(x, y, width, height);
 		container.add(c);
 	}
 
-	public void close(ActionEvent event) {
+	/**
+	 * Close the dialog.
+	 */
+	public void close() {
 		this.dispose();
 	}
 
@@ -166,7 +175,11 @@ public final class ColorsPalete8ChooserDialog extends JFrame {
 		this.parent.getView().getDrawingArea().repaint();
 	}
 
+	/**
+	 * Auxiliary class.  
+	 */
 	private class ChoiceListenerFullPaletteCheckBoxOn implements ActionListener {
+		/** {@inheritDoc} */
 		public void actionPerformed(ActionEvent event) {
 			if (full8ColorsPaletteCheckBox.isSelected()) {
 				full8ColorsPaletteCheckBox.setSelected(true);
@@ -176,7 +189,11 @@ public final class ColorsPalete8ChooserDialog extends JFrame {
 		}
 	}
 
+	/**
+	 * Auxiliary class.  
+	 */
 	private class ChoiceListenerBWRPaletteCheckBoxOn implements ActionListener {
+		/** {@inheritDoc} */
 		public void actionPerformed(ActionEvent event) {
 			if (bwr8ColorsPaletteCheckBox.isSelected()) {
 				full8ColorsPaletteCheckBox.setSelected(false);
@@ -186,7 +203,11 @@ public final class ColorsPalete8ChooserDialog extends JFrame {
 		}
 	}
 
+	/**
+	 * Auxiliary class.  
+	 */
 	private class ChoiceListenerGrayScalePaletteCheckBoxOn implements ActionListener {
+		/** {@inheritDoc} */
 		public void actionPerformed(ActionEvent event) {
 			if (grayScale8ColorsPaletteCheckBox.isSelected()) {
 				full8ColorsPaletteCheckBox.setSelected(false);
@@ -196,8 +217,13 @@ public final class ColorsPalete8ChooserDialog extends JFrame {
 		}
 	}
 
-}
+} // End of ColorsPalete8Choser
 
+/**
+ * Inner class to draw 8 colors palette.
+ * @author Samuel Silva Penna
+ *
+ */
 class ColorsPalete8Panel extends JPanel {
 	private static final long serialVersionUID = 1L;
 
@@ -232,8 +258,11 @@ class ColorsPalete8Panel extends JPanel {
 		g.setColor(Color.BLACK);
 		g.drawRect(280, 0, 40, 192);
 	}
-}
+} // end of this class
 
+/**
+ * Auxiliary class.  
+ */
 class Line8ColorsPanel extends JPanel {
 	private static final long serialVersionUID = 1L;
 
@@ -243,4 +272,4 @@ class Line8ColorsPanel extends JPanel {
 		g.setColor(Color.GRAY);
 		g.drawLine(0, 0, 1000, 0);
 	}
-}
+} // end of this class

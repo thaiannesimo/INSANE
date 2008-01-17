@@ -37,6 +37,10 @@ public class PostpView extends IView {
 
 	private InternalInterfacePostp parent;
 
+	/**
+	 * The constructor of this class.
+	 * @param parent The parent interface.
+	 */
 	public PostpView(InternalInterfacePostp parent) {
 		this.parent = parent;
 		super.setViewState(new PostpViewState());
@@ -50,12 +54,22 @@ public class PostpView extends IView {
 		// this.parent.setCoord(x, y);
 	}
 
+	/**
+	 * The method returns the parent.
+	 * @return the parent
+	 */
 	public InternalInterfacePostp getParent() {
 		return parent;
 	}
 
+	/**
+	 * Set InternalInterfacePostp to parent. 
+	 * @param parent the parent to set
+	 */
 	public void setParent(InternalInterfacePostp parent) {
 		this.parent = parent;
 	}
+
+	
 
 }

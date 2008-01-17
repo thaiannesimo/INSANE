@@ -50,7 +50,7 @@ public final class LoadingSplashScreen extends JProgressBar {
 
 	private Toolkit toolkit;
 	private static LoadingSplashScreen splash;
-	private static final int PROGRESS_HEIGHT = 21;
+	private static int progressHeight = 21; 
 	private double progress;
 	private Image offscreenImg;
 	private Graphics offscreenGfx;
@@ -64,11 +64,17 @@ public final class LoadingSplashScreen extends JProgressBar {
 		splash = new LoadingSplashScreen();
 	}
 
+	/**
+	 * The constructor of this class.
+	 */
 	private LoadingSplashScreen() {
 		setVisible(false);
 		toolkit = Toolkit.getDefaultToolkit();
 	}
 
+	/**
+	 * @return The instance splash.
+	 */
 	public static LoadingSplashScreen getInstance() {
 		return splash;
 	}
@@ -84,7 +90,7 @@ public final class LoadingSplashScreen extends JProgressBar {
 		setFont(font);
 		fm = getFontMetrics(font);
 
-		setSize(200, PROGRESS_HEIGHT);
+		setSize(200, progressHeight);
 
 		Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
 		Dimension size = getSize();
@@ -100,17 +106,28 @@ public final class LoadingSplashScreen extends JProgressBar {
 		setVisible(true);
 	}
 
+	/**
+	 * The method initialize the splashscreen.
+	 */
 	public void openSplash() {
 		setCursor(new Cursor(Cursor.WAIT_CURSOR));
 		initSplash();
 	}
 
+
+	/**
+	 * The method finish the splashscreen.
+	 */
 	public void finish() {
 		setVisible(false);
 		remove(splash);
 		splash = new LoadingSplashScreen();
 	}
 
+
+	/**
+	 * 
+	 */
 	public synchronized void advance() {
 		progress += 1;
 		repaint();
@@ -127,6 +144,7 @@ public final class LoadingSplashScreen extends JProgressBar {
 		paint(g);
 	}
 
+
 	/** {@inheritDoc} */
 	@Override
 	public synchronized void paint(Graphics g) {
@@ -139,16 +157,17 @@ public final class LoadingSplashScreen extends JProgressBar {
 		}
 
 		offscreenGfx.setColor(Color.gray);
-		offscreenGfx.drawRect(0, 0, size.width - 2, PROGRESS_HEIGHT + 1);
+		// offscreenGfx.drawRect(0,0,size.width -2,size.height-2);
+		offscreenGfx.drawRect(0, 0, size.width - 2, progressHeight + 1);
 
 		offscreenGfx.drawImage(null, 1, 1, this);
 
 		// Obs: This should not be hardcoded
 		offscreenGfx.setColor(new Color(168, 173, 189));
-		offscreenGfx.fillRect(1, 1, (int) ((this.getWidth() - 2) * progress) / progressCont, PROGRESS_HEIGHT);
+		offscreenGfx.fillRect(1, 1, (int) ((this.getWidth() - 2) * progress) / progressCont, progressHeight);
 
 		offscreenGfx.setColor(Color.BLACK);
-		offscreenGfx.drawString(message, (getWidth() - fm.stringWidth(message)) / 2, PROGRESS_HEIGHT - fm.getDescent() - 5);
+		offscreenGfx.drawString(message, (getWidth() - fm.stringWidth(message)) / 2, progressHeight - fm.getDescent() - 5);
 
 		g.drawImage(offscreenImg, 0, 0, this);
 
@@ -172,17 +191,116 @@ public final class LoadingSplashScreen extends JProgressBar {
 		this.progressCont = progressCont;
 	}
 
-	/** {@inheritDoc} */
-	@Override
+	/**
+	 * The method returns the toolkit.
+	 * @return the toolkit
+	 */
 	public Toolkit getToolkit() {
 		return toolkit;
 	}
 
 	/**
+	 * Set toolkit to toolkit. 
 	 * @param toolkit the toolkit to set
 	 */
 	public void setToolkit(Toolkit toolkit) {
 		this.toolkit = toolkit;
 	}
 
+	/**
+	 * The method returns the splash.
+	 * @return the splash
+	 */
+	public static LoadingSplashScreen getSplash() {
+		return splash;
+	}
+
+	/**
+	 * Set splash to splash. 
+	 * @param splash the splash to set
+	 */
+	public static void setSplash(LoadingSplashScreen splash) {
+		LoadingSplashScreen.splash = splash;
+	}
+
+	/**
+	 * The method returns the progress.
+	 * @return the progress
+	 */
+	public double getProgress() {
+		return progress;
+	}
+
+	/**
+	 * Set progress to progress. 
+	 * @param progress the progress to set
+	 */
+	public void setProgress(double progress) {
+		this.progress = progress;
+	}
+
+	/**
+	 * The method returns the offscreenImg.
+	 * @return the offscreenImg
+	 */
+	public Image getOffscreenImg() {
+		return offscreenImg;
+	}
+
+	/**
+	 * Set offscreenImg to offscreenImg. 
+	 * @param offscreenImg the offscreenImg to set
+	 */
+	public void setOffscreenImg(Image offscreenImg) {
+		this.offscreenImg = offscreenImg;
+	}
+
+	/**
+	 * The method returns the offscreenGfx.
+	 * @return the offscreenGfx
+	 */
+	public Graphics getOffscreenGfx() {
+		return offscreenGfx;
+	}
+
+	/**
+	 * Set offscreenGfx to offscreenGfx. 
+	 * @param offscreenGfx the offscreenGfx to set
+	 */
+	public void setOffscreenGfx(Graphics offscreenGfx) {
+		this.offscreenGfx = offscreenGfx;
+	}
+
+	/**
+	 * The method returns the fm.
+	 * @return the fm
+	 */
+	public FontMetrics getFm() {
+		return fm;
+	}
+
+	/**
+	 * Set fm to fm. 
+	 * @param fm the fm to set
+	 */
+	public void setFm(FontMetrics fm) {
+		this.fm = fm;
+	}
+
+	/**
+	 * The method returns the message.
+	 * @return the message
+	 */
+	public String getMessage() {
+		return message;
+	}
+
+	/**
+	 * The method returns the progressHeight.
+	 * @return the progressHeight
+	 */
+	public static int getProgressHeight() {
+		return progressHeight;
+	}
+	
 }

@@ -51,28 +51,27 @@ import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 
 /**
  * A class representing creation dialog on screen.<br>
- * @author Samuel Penna, Roque Pitangueira
- * @see xyplot_view.InterfaceXYPlot
+ * @author Penna, Samuel & Pitangueira, Roque
  * @since april 2005
  */
 public class InformationDialog extends JFrame {
 
 	private static final long serialVersionUID = 1L;
-
 	private InternalInterfacePostp intFrame;
-
 	private ArrayList<Object> selection;
-
 	private JTabbedPane jTabbedPane;
 	private JScrollPane scroll;
 	private JPanel mainPane;
-
 	private JTextArea textArea;
 	private JScrollPane scrollTextArea;
 	private JPanel panel;
-
 	private JButton closeButton;
 
+	/**
+	 * The constructor of this class.
+	 * @param parent The parent interface.
+	 * @param selection The objects selected.
+	 */
 	public InformationDialog(InternalInterfacePostp parent, ArrayList<Object> selection) {
 		super("Information");
 		this.intFrame = parent;
@@ -81,6 +80,9 @@ public class InformationDialog extends JFrame {
 		this.setVisible(true);
 	}
 
+	/**
+	 * Initialize the dialogs.
+	 */
 	public void init() {
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
@@ -128,7 +130,7 @@ public class InformationDialog extends JFrame {
 		closeButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
-				close(event);
+				close();
 			}
 		});
 
@@ -142,6 +144,9 @@ public class InformationDialog extends JFrame {
 		this.setSize(new Dimension(400, 350));
 	}
 
+	/**
+	 * @param obj The object to be initialized.
+	 */
 	private void initializeComponent(Object obj) {
 
 		if (obj instanceof Vertex) {
@@ -223,10 +228,15 @@ public class InformationDialog extends JFrame {
 					}
 				}
 				/*
-				 * for(int j=0;j<face.getInternalVertex().size();j++){ Vertex iV = (Vertex)face.getInternalVertex().get(j); text+="
-				 * "+"************************************\n"; text+=" "+"Node "+iV.getId()+"\n"; text+=" "+"Coords: "; text+="X: "+iV.getCoords().x+" ";
-				 * text+="Y: "+iV.getCoords().y+" "; text+="Z: "+iV.getCoords().z+" "; text+=" "+"\n"; for(int k=0;k<iV.getKeys().size()-1;k++){
-				 * text+=" "+iV.getKeys().get(k)+": "+iV.getValue((String)iV.getKeys().get(k))+"\n"; } }
+				 * for(int j=0;j<face.getInternalVertex().size();j++){ Vertex
+				 * iV = (Vertex)face.getInternalVertex().get(j); text+="
+				 * "+"************************************\n"; text+=" "+"Node
+				 * "+iV.getId()+"\n"; text+=" "+"Coords: "; text+="X:
+				 * "+iV.getCoords().x+" "; text+="Y: "+iV.getCoords().y+" ";
+				 * text+="Z: "+iV.getCoords().z+" "; text+=" "+"\n"; for(int
+				 * k=0;k<iV.getKeys().size()-1;k++){ text+="
+				 * "+iV.getKeys().get(k)+":
+				 * "+iV.getValue((String)iV.getKeys().get(k))+"\n"; } }
 				 */
 			}
 
@@ -240,34 +250,59 @@ public class InformationDialog extends JFrame {
 
 	}
 
-	/** 
-	 * Adds Component Without a Layout Manager (Absolute Positioning).
+	/**
+	 * Add Component Without a Layout Manager (Absolute Positioning).
+	 * @param container The frame container.
+	 * @param c The component to be added.
+	 * @param x The x position.
+	 * @param y The y position.
+	 * @param width The width of the component
+	 * @param height The height of the component
 	 */
 	private void addComponent(Container container, Component c, int x, int y, int width, int height) {
 		c.setBounds(x, y, width, height);
 		container.add(c);
 	}
 
-	public void close(ActionEvent e) {
+	/**
+	 * Close the dialog.
+	 */
+	public void close() {
 		(this.intFrame).getView().getController().getSelection().clear();
 		(this.intFrame).getView().getController().compose();
 		this.dispose();
 	}
 
-	public ArrayList<Object> getSelection() {
-		return selection;
-	}
-
-	public void setSelection(ArrayList<Object> selection) {
-		this.selection = selection;
-	}
-
+	/**
+	 * The method returns the intFrame.
+	 * @return the intFrame
+	 */
 	public InternalInterfacePostp getIntFrame() {
 		return intFrame;
 	}
 
+	/**
+	 * Set InternalInterfacePostp to intFrame. 
+	 * @param intFrame the intFrame to set
+	 */
 	public void setIntFrame(InternalInterfacePostp intFrame) {
 		this.intFrame = intFrame;
+	}
+
+	/**
+	 * The method returns the selection.
+	 * @return the selection
+	 */
+	public ArrayList<Object> getSelection() {
+		return selection;
+	}
+
+	/**
+	 * Set ArrayList to selection. 
+	 * @param selection the selection to set
+	 */
+	public void setSelection(ArrayList<Object> selection) {
+		this.selection = selection;
 	}
 	
 }

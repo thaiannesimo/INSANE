@@ -33,19 +33,27 @@ import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.parser.FemModelToPostpModel;
 import br.ufmg.dees.insane.persistence.StepModel;
 
+/**
+ * @author Samuel Silva Penna
+ */
 public class ModelKeys {
 
 	private final Object isnFile;
 	private final ArrayList<String> keys;
 
-	/** 
-	 * Creates new MeshStateListCommand.
+	/**
+	 * The constructor of this class.
+     * Creates new MeshStateListCommand.
+	 * @param isnFile The object file.
 	 */
 	public ModelKeys(Object isnFile) {
 		this.isnFile = isnFile;
 		keys = new ArrayList<String>();
 	}
 
+	/**
+	 * @return The keys of this model.
+	 */
 	public ArrayList<String> getKeys() {
 		FemModel femModel = (FemModel) ((StepModel) isnFile).getModel();
 		FemModelToPostpModel parserPostpModel = new FemModelToPostpModel(femModel);
@@ -54,7 +62,7 @@ public class ModelKeys {
 		try {
 			postpModel.addStep(parserPostpModel.getStepPostp());
 		} catch (Exception e) {
-			// do nothing
+
 		}
 
 		ArrayList<PointModel> points = postpModel.getStepList().get(0).getGeoPostpModelList().get(0).getPoints();
@@ -72,19 +80,19 @@ public class ModelKeys {
 		return keys;
 	}
 
-	public boolean checkKey(ArrayList<String> list, String s) {
+	/**
+	 * The method check if an specified key is a list.
+	 * @param list The list.
+	 * @param key The key. 
+	 * @return true or false.
+	 */
+	public boolean checkKey(ArrayList<String> list, String key) {
 		for (int i = 0; i < list.size(); i++) {
-			if ((list.get(i)).equals(s)) {
+			if ((list.get(i)).equals(key)) {
 				return true;
 			}
 		}
 		return false;
-	}
-
-	public void undo() {
-	}
-
-	public void redo() {
 	}
 
 }

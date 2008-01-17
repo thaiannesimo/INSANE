@@ -37,10 +37,13 @@ public class ModelList implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
-	/** The list of steps. */
+	/**
+	 * The list of steps.
+	 */
 	private static HashMap<String, Object> modelList = new HashMap<String, Object>();
 
 	/**
+	 * The method returns the modelList.
 	 * @return the modelList
 	 */
 	public static HashMap<String, Object> getModelList() {
@@ -48,6 +51,7 @@ public class ModelList implements Serializable {
 	}
 
 	/**
+	 * Set HashMap to modelList.
 	 * @param modelList the modelList to set
 	 */
 	public static void setModelList(HashMap<String, Object> modelList) {

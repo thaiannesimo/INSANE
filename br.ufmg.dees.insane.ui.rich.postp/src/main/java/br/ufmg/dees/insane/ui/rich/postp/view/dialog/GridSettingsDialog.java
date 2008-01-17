@@ -30,6 +30,7 @@ import java.awt.GridLayout;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.geom.Rectangle2D;
 import java.text.NumberFormat;
 import java.util.Locale;
 
@@ -57,29 +58,17 @@ public final class GridSettingsDialog extends SimpleDialog {
 	private static final long serialVersionUID = 1L;
 	private final InternalInterfacePostp parent;
 	private final JPanel gridPane = new JPanel();
-
-	// private DecimalField xField;
-	// private DecimalField yField;
-	// private DecimalField widthField;
-	// private DecimalField heightField;
 	private final DecimalField gridwidthField;
 	private final DecimalField gridheightField;
 	private final DecimalField lineWidthDecimalField;
-
-	// private JComboBox lineTypeCombo;
-
 	private final JTextField gridColorField = new JTextField();
 	private final JButton chooseGridColor = new JButton("Choose");
-
-	private final java.awt.geom.Rectangle2D.Double limits = new java.awt.geom.Rectangle2D.Double();
-	// private JColorChooser colorChooser = new JColorChooser();
+	private final Rectangle2D.Double limits = new Rectangle2D.Double();
 	private NumberFormat numberFormat;
 	private final ViewState state;
 
-	// private String[]lineTypeStr;
-
 	/**
-	 * Constructor method, calling super with the especific title.
+	 * Constructor method, calling super with the specific title.
 	 * @param parent The parent of the class.
 	 * @see gui.Interface
 	 */
@@ -129,11 +118,19 @@ public final class GridSettingsDialog extends SimpleDialog {
 
 	}
 
+
+	/**
+	 * Show the dialog.
+	 * @return An integer.
+	 */
 	public int showDialog() {
 		return super.showDialog(parent, "Grid Settings");
 	}
 
-	/** {@inheritDoc} */
+
+	/**
+	 * This method is executed on OK button click.
+	 */
 	@Override
 	public void approvedPerform() {
 		try {
@@ -155,12 +152,18 @@ public final class GridSettingsDialog extends SimpleDialog {
 		}
 	}
 
+
+	/**
+	 * The action.
+	 * @param e The event.
+	 */
 	private void gridColorActionPerformed(ActionEvent e) {
 		gridColorField.setBackground(JColorChooser.showDialog(this, "Choose Grid Color", gridColorField.getBackground()));
 	}
 
+
 	/**
-	 * Sets the number formater.
+	 * Sets the number format.
 	 */
 	private void setUpFormat() {
 		numberFormat = NumberFormat.getNumberInstance(Locale.UK);

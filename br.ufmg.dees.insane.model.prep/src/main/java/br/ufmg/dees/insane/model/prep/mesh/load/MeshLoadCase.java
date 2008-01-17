@@ -34,7 +34,7 @@ import br.ufmg.dees.insane.util.scalarFunction.ScalarFunction;
  * @author Roque Pitangueira, Flavio Fonseca
  * @since 2006, last modified October 2007
  */
-public class MeshLoadCase implements Serializable{
+public class MeshLoadCase implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
@@ -86,11 +86,11 @@ public class MeshLoadCase implements Serializable{
 
 	/**
 	 * Returns the value of the scalar function in the time given.
-	 * @param time The time in which the function will be evaluated. 
+	 * @param time The time in which the function will be evaluated.
 	 * @return The value of the scalar function in the time given.
 	 */
 	public double getValue(double time) {
 		return function.getValue(time);
 	}
-	
+
 }

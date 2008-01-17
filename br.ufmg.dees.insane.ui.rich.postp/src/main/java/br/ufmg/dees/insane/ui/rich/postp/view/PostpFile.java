@@ -31,10 +31,8 @@ import br.ufmg.dees.insane.model.postp.PostpModel;
 
 /**
  * A class representing the state of the model.
- * @author Samuel Penna, Roque Pitangueira
- * @see xyplot_view.InternalInterfaceXYPlot
- * @see xyplot_view.DrawingArea
- * @since    april 2005
+ * @author Penna, Samuel & Pitangueira, Roque
+ * @since november 2007
  */
 public class PostpFile implements Serializable {
 
@@ -49,14 +47,6 @@ public class PostpFile implements Serializable {
 	public PostpFile() {
 	}
 
-	public PostpModel getModel() {
-		return model;
-	}
-
-	public void setModel(PostpModel model) {
-		this.model = model;
-	}
-
 	/**
 	 * @return the viewState
 	 */
@@ -69,6 +59,22 @@ public class PostpFile implements Serializable {
 	 */
 	public void setViewState(PostpViewState viewState) {
 		this.viewState = viewState;
+	}
+
+	/**
+	 * The method returns the model.
+	 * @return the model
+	 */
+	public PostpModel getModel() {
+		return model;
+	}
+
+	/**
+	 * Set PostpModel to model. 
+	 * @param model the model to set
+	 */
+	public void setModel(PostpModel model) {
+		this.model = model;
 	}
 
 }

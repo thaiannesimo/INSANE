@@ -65,6 +65,7 @@ public class StepViewState implements Serializable {
 	}
 
 	/**
+	 * The method returns the currentStep.
 	 * @return the currentStep
 	 */
 	public int getCurrentStep() {
@@ -72,6 +73,7 @@ public class StepViewState implements Serializable {
 	}
 
 	/**
+	 * Set int to currentStep. 
 	 * @param currentStep the currentStep to set
 	 */
 	public void setCurrentStep(int currentStep) {

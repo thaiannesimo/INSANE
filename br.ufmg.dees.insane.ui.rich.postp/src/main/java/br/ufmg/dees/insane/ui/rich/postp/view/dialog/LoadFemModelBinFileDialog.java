@@ -75,18 +75,14 @@ import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 public final class LoadFemModelBinFileDialog extends JFrame {
 
 	private static final long serialVersionUID = 1L;
-
 	private final InsaneInterface owner;
 	private PostpModel postpModel;
 	private StepPostp stepPostp;
-
 	private final JFileChooser fileChooser = new JFileChooser();
 	private final ExtensionFileFilter filter = new ExtensionFileFilter(new String[] { "isn" }, "ISN Files");
-
 	private Container container;
 	private GridBagLayout layout;
 	private GridBagConstraints constraints;
-
 	private final JCheckBox diskCheckBox = new JCheckBox("");
 	private final JCheckBox memoryCheckBox = new JCheckBox("");;
 	private final JCheckBox allStepsCheckBox = new JCheckBox("");;
@@ -95,19 +91,18 @@ public final class LoadFemModelBinFileDialog extends JFrame {
 	private JButton okButton;
 	private JButton cancelButton;
 	private JTextField pathFileField = new JTextField();
-
 	private String path;
 	private String name;
 	private String contPath;
 	private String contName;
-
 	private NumberFormat numberFormat;
 	private PostpViewState viewState;
-
 	private int step;
 
-	// *****************************************************************************
-
+	/**
+	 * The constructor of this class.
+	 * @param parent The parent interface.
+	 */
 	public LoadFemModelBinFileDialog(InsaneInterface parent) {
 		this.owner = parent;
 		viewState = new PostpViewState();
@@ -115,6 +110,9 @@ public final class LoadFemModelBinFileDialog extends JFrame {
 		this.init();
 	}
 
+	/**
+	 * Initialize the dialog.
+	 */
 	public void init() {
 
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
@@ -261,17 +259,17 @@ public final class LoadFemModelBinFileDialog extends JFrame {
 				} else {
 					if (checkStepFile(name).equals("STEP")) {
 						stepsApprovedPerform();
-						close(event);
+						close();
 					} else if (checkStepFile(name).equals("MODE")) {
 						modesApprovedPerform();
-						close(event);
+						close();
 					} else {
 						String message = "";
 						message += "Couldn't open file!\n";
 						message += "There are no STPES to load!\n";
 						message += "Use ''import command'' or set STEPS files!";
 						JOptionPane.showMessageDialog(owner, message, "Error Message", JOptionPane.ERROR_MESSAGE);
-						close(event);
+						close();
 					}
 				}
 			}
@@ -279,7 +277,7 @@ public final class LoadFemModelBinFileDialog extends JFrame {
 
 		cancelButton.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent event) {
-				close(event);
+				close();
 			}
 		});
 
@@ -292,22 +290,35 @@ public final class LoadFemModelBinFileDialog extends JFrame {
 		this.setVisible(true);
 	}
 
+	/**
+	 * Add Component Without a Layout Manager (Absolute Positioning).
+	 * @param component The component to be added.
+	 * @param row The x position.
+	 * @param column The y position.
+	 * @param width The width of the component
+	 * @param height The height of the component
+	 */
 	private void addComponent(Component component, int row, int column, int width, int height) {
 		constraints.gridx = column;
 		constraints.gridy = row;
-
 		constraints.gridwidth = width;
 		constraints.gridheight = height;
-
 		layout.setConstraints(component, constraints);
 		container.add(component);
-
 	}
 
+	/**
+	 * Err Message.
+	 */
 	public void pathErrMessage() {
 		JOptionPane.showMessageDialog(this, "No path was found!", "Error Message", JOptionPane.ERROR_MESSAGE);
 	}
 
+	/**
+	 * Check the step type.
+	 * @param s The type.
+	 * @return the type.
+	 */
 	public String checkStepFile(String s) {
 		String contains;
 		if (s.contains("-STEP-")) {
@@ -320,16 +331,25 @@ public final class LoadFemModelBinFileDialog extends JFrame {
 		return contains;
 	}
 
-	public void close(ActionEvent event) {
+	/**
+	 * Close the dialog.
+	 */
+	public void close() {
 		this.dispose();
 	}
 
+	/**
+	 * Step action.
+	 */
 	public void stepsApprovedPerform() {
 		LoadStepsDialog loadDialog = new LoadStepsDialog();
 		Thread dlg = new Thread(loadDialog);
 		dlg.start();
 	}
 
+	/**
+	 * Modes action.
+	 */
 	public void modesApprovedPerform() {
 		LoadModesDialog loadDialog = new LoadModesDialog();
 		Thread dlg = new Thread(loadDialog);
@@ -344,8 +364,11 @@ public final class LoadFemModelBinFileDialog extends JFrame {
 		numberFormat.setMaximumFractionDigits(3);
 	}
 
+	/**
+	 * Auxiliary class.  
+	 */
 	private class ChoiceListenerAllSteps implements ActionListener {
-
+		/** {@inheritDoc} */
 		public void actionPerformed(ActionEvent event) {
 			if (allStepsCheckBox.isSelected()) {
 				stepField.setEnabled(false);
@@ -360,8 +383,11 @@ public final class LoadFemModelBinFileDialog extends JFrame {
 		}
 	}
 
+	/**
+	 * Auxiliary class.  
+	 */
 	private class ChoiceListenerOnDisk implements ActionListener {
-
+		/** {@inheritDoc} */
 		public void actionPerformed(ActionEvent event) {
 			if (diskCheckBox.isSelected()) {
 				diskCheckBox.setSelected(true);
@@ -370,8 +396,11 @@ public final class LoadFemModelBinFileDialog extends JFrame {
 		}
 	}
 
+	/**
+	 * Auxiliary class.  
+	 */
 	private class ChoiceListenerOnMemory implements ActionListener {
-
+		/** {@inheritDoc} */
 		public void actionPerformed(ActionEvent event) {
 			if (memoryCheckBox.isSelected()) {
 				diskCheckBox.setSelected(false);
@@ -396,8 +425,11 @@ public final class LoadFemModelBinFileDialog extends JFrame {
 		this.viewState = state;
 	}
 
+	/**
+	 * Auxiliary class.  
+	 */
 	class LoadStepsDialog implements Runnable {
-		
+
 		private LoadingDialog loadDialog;
 
 		/**
@@ -414,6 +446,7 @@ public final class LoadFemModelBinFileDialog extends JFrame {
 			this.loadDialog = loadDialog;
 		}
 
+		/** {@inheritDoc} */
 		public void run() {
 			if (memoryCheckBox.isSelected()) {
 				loadDialog = new LoadingDialog(owner);
@@ -530,6 +563,10 @@ public final class LoadFemModelBinFileDialog extends JFrame {
 
 		}
 
+		
+		/**
+		 * Splshscreen.
+		 */
 		public void advanceSplashProgress() {
 			if (loadDialog.getLoadBar() != null) {
 				loadDialog.getLoadBar().advance();
@@ -537,10 +574,13 @@ public final class LoadFemModelBinFileDialog extends JFrame {
 		}
 	}
 
+	/**
+	 * Auxiliary class.  
+	 */
 	class LoadModesDialog implements Runnable {
 
 		private LoadingDialog loadDialog;
-
+		/** {@inheritDoc} */
 		public void run() {
 			if (memoryCheckBox.isSelected()) {
 				loadDialog = new LoadingDialog(owner);
@@ -658,6 +698,9 @@ public final class LoadFemModelBinFileDialog extends JFrame {
 
 		}
 
+		/**
+		 * Splashscreen.
+		 */
 		public void advanceSplashProgress() {
 			if (loadDialog.getLoadBar() != null) {
 				loadDialog.getLoadBar().advance();

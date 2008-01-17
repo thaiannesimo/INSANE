@@ -48,11 +48,9 @@ public class PostpViewState extends ViewState implements Serializable {
 	private ContoursNodalResultsVisualizable nodalsPlotContoursViewState;
 	private ScaleColorsVisualizable scaleColorsViewState;
 	private MeshVisualizable meshVisualizable;
-
 	private boolean isElementsSelected = false;
 	private boolean isNodesSelected = true;
 	private boolean isGaussSelected = true;
-
 	private boolean onDiskOpt = false;
 	private boolean onMemoryOpt = true;
 	private boolean allStepsOpt = true;
@@ -60,10 +58,8 @@ public class PostpViewState extends ViewState implements Serializable {
 	private String path;
 	private int stepGap = 1;
 	private ArrayList<String> stepLoaded = new ArrayList<String>();
-
 	private int currentStep = 1;
 	private boolean isAnimationActiveted = false;
-
 	private boolean isModelExist = false;
 	private boolean isDeformedOn = false;
 	private boolean isGlobalAxisOn = true;
@@ -88,189 +84,236 @@ public class PostpViewState extends ViewState implements Serializable {
 		meshVisualizable = new MeshVisualizable();
 	}
 
-	public boolean isDeformedOn() {
-		return isDeformedOn;
-	}
-
-	public void setDeformedOn(boolean isDeformedOn) {
-		this.isDeformedOn = isDeformedOn;
-	}
-
-	public boolean isModelExist() {
-		return isModelExist;
-	}
-
-	public void setModelExist(boolean isModelExist) {
-		this.isModelExist = isModelExist;
-	}
-
+	/** {@inheritDoc} */
 	@Override
 	public Projection getProjection() {
 		return projection;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public void setProjection(Projection projection) {
 		this.projection = projection;
 	}
 
-	public void setElementsPlotContoursViewState(ContoursElementsResultsVisualizable elementsPlotContoursViewState) {
-		this.elementsPlotContoursViewState = elementsPlotContoursViewState;
-	}
-
-	public ContoursNodalResultsVisualizable getNodalsPlotContoursViewState() {
-		return nodalsPlotContoursViewState;
-	}
-
-	public void setNodalsPlotContoursViewState(ContoursNodalResultsVisualizable nodalsPlotContoursViewState) {
-		this.nodalsPlotContoursViewState = nodalsPlotContoursViewState;
-	}
-
-	public int getFracDigits() {
-		return fracDigits;
-	}
-
-	public void setFracDigits(int fracDigits) {
-		this.fracDigits = fracDigits;
-	}
-
-	public ScaleColorsVisualizable getScaleColorsViewState() {
-		return scaleColorsViewState;
-	}
-
-	public void setScaleColorsViewState(ScaleColorsVisualizable scaleColorsViewState) {
-		this.scaleColorsViewState = scaleColorsViewState;
-	}
-
-	public ContoursElementsResultsVisualizable getElementsPlotContoursViewState() {
-		return elementsPlotContoursViewState;
-	}
-
-	public boolean isGlobalAxisOn() {
-		return isGlobalAxisOn;
-	}
-
-	public void setGlobalAxisOn(boolean isGlobalAxisOn) {
-		this.isGlobalAxisOn = isGlobalAxisOn;
-	}
-
-	public boolean isLocalAxisOn() {
-		return isLocalAxisOn;
-	}
-
-	public void setLocalAxisOn(boolean isLocalAxisOn) {
-		this.isLocalAxisOn = isLocalAxisOn;
-	}
-
-	public double getRangeWidth() {
-		return rangeWidth;
-	}
-
-	public void setRangeWidth(double rangeWidth) {
-		this.rangeWidth = rangeWidth;
-	}
-
-	public boolean isElementsSelected() {
-		return isElementsSelected;
-	}
-
-	public void setElementsSelected(boolean isElementsSelected) {
-		this.isElementsSelected = isElementsSelected;
-	}
-
-	public boolean isNodesSelected() {
-		return isNodesSelected;
-	}
-
-	public void setNodesSelected(boolean isNodesSelected) {
-		this.isNodesSelected = isNodesSelected;
-	}
-
-	public boolean isGaussSelected() {
-		return isGaussSelected;
-	}
-
-	public void setGaussSelected(boolean isGaussSelected) {
-		this.isGaussSelected = isGaussSelected;
-	}
-
-	public boolean isOnDiskOpt() {
-		return onDiskOpt;
-	}
-
-	public void setOnDiskOpt(boolean onDiskOpt) {
-		this.onDiskOpt = onDiskOpt;
-	}
-
-	public boolean isOnMemoryOpt() {
-		return onMemoryOpt;
-	}
-
-	public void setOnMemoryOpt(boolean onMemoryOpt) {
-		this.onMemoryOpt = onMemoryOpt;
-	}
-
-	public boolean isAllStepsOpt() {
-		return allStepsOpt;
-	}
-
-	public void setAllStepsOpt(boolean allStepsOpt) {
-		this.allStepsOpt = allStepsOpt;
-	}
-
+	/** {@inheritDoc} */
 	@Override
 	public String getName() {
 		return name;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public void setName(String name) {
 		this.name = name;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public String getPath() {
 		return path;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public void setPath(String path) {
 		this.path = path;
 	}
 
-	public int getStepGap() {
-		return stepGap;
+	/**
+	 * The method returns the elementsPlotContoursViewState.
+	 * @return the elementsPlotContoursViewState
+	 */
+	public ContoursElementsResultsVisualizable getElementsPlotContoursViewState() {
+		return elementsPlotContoursViewState;
 	}
 
-	public void setStepGap(int stepGap) {
-		this.stepGap = stepGap;
+	/**
+	 * Set ContoursElementsResultsVisualizable to elementsPlotContoursViewState. 
+	 * @param elementsPlotContoursViewState the elementsPlotContoursViewState to set
+	 */
+	public void setElementsPlotContoursViewState(ContoursElementsResultsVisualizable elementsPlotContoursViewState) {
+		this.elementsPlotContoursViewState = elementsPlotContoursViewState;
 	}
 
-	public ArrayList<String> getStepLoaded() {
-		return stepLoaded;
+	/**
+	 * The method returns the nodalsPlotContoursViewState.
+	 * @return the nodalsPlotContoursViewState
+	 */
+	public ContoursNodalResultsVisualizable getNodalsPlotContoursViewState() {
+		return nodalsPlotContoursViewState;
 	}
 
-	public void setStepLoaded(ArrayList<String> stepLoaded) {
-		this.stepLoaded = stepLoaded;
+	/**
+	 * Set ContoursNodalResultsVisualizable to nodalsPlotContoursViewState. 
+	 * @param nodalsPlotContoursViewState the nodalsPlotContoursViewState to set
+	 */
+	public void setNodalsPlotContoursViewState(ContoursNodalResultsVisualizable nodalsPlotContoursViewState) {
+		this.nodalsPlotContoursViewState = nodalsPlotContoursViewState;
 	}
 
-	public boolean isAnimationActiveted() {
-		return isAnimationActiveted;
+	/**
+	 * The method returns the scaleColorsViewState.
+	 * @return the scaleColorsViewState
+	 */
+	public ScaleColorsVisualizable getScaleColorsViewState() {
+		return scaleColorsViewState;
 	}
 
-	public void setAnimationActiveted(boolean isAnimationActiveted) {
-		this.isAnimationActiveted = isAnimationActiveted;
+	/**
+	 * Set ScaleColorsVisualizable to scaleColorsViewState. 
+	 * @param scaleColorsViewState the scaleColorsViewState to set
+	 */
+	public void setScaleColorsViewState(ScaleColorsVisualizable scaleColorsViewState) {
+		this.scaleColorsViewState = scaleColorsViewState;
 	}
 
+	/**
+	 * The method returns the meshVisualizable.
+	 * @return the meshVisualizable
+	 */
 	public MeshVisualizable getMeshVisualizable() {
 		return meshVisualizable;
 	}
 
+	/**
+	 * Set MeshVisualizable to meshVisualizable. 
+	 * @param meshVisualizable the meshVisualizable to set
+	 */
 	public void setMeshVisualizable(MeshVisualizable meshVisualizable) {
 		this.meshVisualizable = meshVisualizable;
 	}
 
 	/**
+	 * The method returns the isElementsSelected.
+	 * @return the isElementsSelected
+	 */
+	public boolean isElementsSelected() {
+		return isElementsSelected;
+	}
+
+	/**
+	 * Set boolean to isElementsSelected. 
+	 * @param isElementsSelected the isElementsSelected to set
+	 */
+	public void setElementsSelected(boolean isElementsSelected) {
+		this.isElementsSelected = isElementsSelected;
+	}
+
+	/**
+	 * The method returns the isNodesSelected.
+	 * @return the isNodesSelected
+	 */
+	public boolean isNodesSelected() {
+		return isNodesSelected;
+	}
+
+	/**
+	 * Set boolean to isNodesSelected. 
+	 * @param isNodesSelected the isNodesSelected to set
+	 */
+	public void setNodesSelected(boolean isNodesSelected) {
+		this.isNodesSelected = isNodesSelected;
+	}
+
+	/**
+	 * The method returns the isGaussSelected.
+	 * @return the isGaussSelected
+	 */
+	public boolean isGaussSelected() {
+		return isGaussSelected;
+	}
+
+	/**
+	 * Set boolean to isGaussSelected. 
+	 * @param isGaussSelected the isGaussSelected to set
+	 */
+	public void setGaussSelected(boolean isGaussSelected) {
+		this.isGaussSelected = isGaussSelected;
+	}
+
+	/**
+	 * The method returns the onDiskOpt.
+	 * @return the onDiskOpt
+	 */
+	public boolean isOnDiskOpt() {
+		return onDiskOpt;
+	}
+
+	/**
+	 * Set boolean to onDiskOpt. 
+	 * @param onDiskOpt the onDiskOpt to set
+	 */
+	public void setOnDiskOpt(boolean onDiskOpt) {
+		this.onDiskOpt = onDiskOpt;
+	}
+
+	/**
+	 * The method returns the onMemoryOpt.
+	 * @return the onMemoryOpt
+	 */
+	public boolean isOnMemoryOpt() {
+		return onMemoryOpt;
+	}
+
+	/**
+	 * Set boolean to onMemoryOpt. 
+	 * @param onMemoryOpt the onMemoryOpt to set
+	 */
+	public void setOnMemoryOpt(boolean onMemoryOpt) {
+		this.onMemoryOpt = onMemoryOpt;
+	}
+
+	/**
+	 * The method returns the allStepsOpt.
+	 * @return the allStepsOpt
+	 */
+	public boolean isAllStepsOpt() {
+		return allStepsOpt;
+	}
+
+	/**
+	 * Set boolean to allStepsOpt. 
+	 * @param allStepsOpt the allStepsOpt to set
+	 */
+	public void setAllStepsOpt(boolean allStepsOpt) {
+		this.allStepsOpt = allStepsOpt;
+	}
+
+	/**
+	 * The method returns the stepGap.
+	 * @return the stepGap
+	 */
+	public int getStepGap() {
+		return stepGap;
+	}
+
+	/**
+	 * Set int to stepGap. 
+	 * @param stepGap the stepGap to set
+	 */
+	public void setStepGap(int stepGap) {
+		this.stepGap = stepGap;
+	}
+
+	/**
+	 * The method returns the stepLoaded.
+	 * @return the stepLoaded
+	 */
+	public ArrayList<String> getStepLoaded() {
+		return stepLoaded;
+	}
+
+	/**
+	 * Set ArrayList to stepLoaded. 
+	 * @param stepLoaded the stepLoaded to set
+	 */
+	public void setStepLoaded(ArrayList<String> stepLoaded) {
+		this.stepLoaded = stepLoaded;
+	}
+
+	/**
+	 * The method returns the currentStep.
 	 * @return the currentStep
 	 */
 	public int getCurrentStep() {
@@ -278,10 +321,123 @@ public class PostpViewState extends ViewState implements Serializable {
 	}
 
 	/**
+	 * Set int to currentStep. 
 	 * @param currentStep the currentStep to set
 	 */
 	public void setCurrentStep(int currentStep) {
 		this.currentStep = currentStep;
+	}
+
+	/**
+	 * The method returns the isAnimationActiveted.
+	 * @return the isAnimationActiveted
+	 */
+	public boolean isAnimationActiveted() {
+		return isAnimationActiveted;
+	}
+
+	/**
+	 * Set boolean to isAnimationActiveted. 
+	 * @param isAnimationActiveted the isAnimationActiveted to set
+	 */
+	public void setAnimationActiveted(boolean isAnimationActiveted) {
+		this.isAnimationActiveted = isAnimationActiveted;
+	}
+
+	/**
+	 * The method returns the isModelExist.
+	 * @return the isModelExist
+	 */
+	public boolean isModelExist() {
+		return isModelExist;
+	}
+
+	/**
+	 * Set boolean to isModelExist. 
+	 * @param isModelExist the isModelExist to set
+	 */
+	public void setModelExist(boolean isModelExist) {
+		this.isModelExist = isModelExist;
+	}
+
+	/**
+	 * The method returns the isDeformedOn.
+	 * @return the isDeformedOn
+	 */
+	public boolean isDeformedOn() {
+		return isDeformedOn;
+	}
+
+	/**
+	 * Set boolean to isDeformedOn. 
+	 * @param isDeformedOn the isDeformedOn to set
+	 */
+	public void setDeformedOn(boolean isDeformedOn) {
+		this.isDeformedOn = isDeformedOn;
+	}
+
+	/**
+	 * The method returns the isGlobalAxisOn.
+	 * @return the isGlobalAxisOn
+	 */
+	public boolean isGlobalAxisOn() {
+		return isGlobalAxisOn;
+	}
+
+	/**
+	 * Set boolean to isGlobalAxisOn. 
+	 * @param isGlobalAxisOn the isGlobalAxisOn to set
+	 */
+	public void setGlobalAxisOn(boolean isGlobalAxisOn) {
+		this.isGlobalAxisOn = isGlobalAxisOn;
+	}
+
+	/**
+	 * The method returns the isLocalAxisOn.
+	 * @return the isLocalAxisOn
+	 */
+	public boolean isLocalAxisOn() {
+		return isLocalAxisOn;
+	}
+
+	/**
+	 * Set boolean to isLocalAxisOn. 
+	 * @param isLocalAxisOn the isLocalAxisOn to set
+	 */
+	public void setLocalAxisOn(boolean isLocalAxisOn) {
+		this.isLocalAxisOn = isLocalAxisOn;
+	}
+
+	/**
+	 * The method returns the rangeWidth.
+	 * @return the rangeWidth
+	 */
+	public double getRangeWidth() {
+		return rangeWidth;
+	}
+
+	/**
+	 * Set double to rangeWidth. 
+	 * @param rangeWidth the rangeWidth to set
+	 */
+	public void setRangeWidth(double rangeWidth) {
+		this.rangeWidth = rangeWidth;
+	}
+
+	/**
+	 * The method returns the fracDigits.
+	 * @return the fracDigits
+	 */
+	public int getFracDigits() {
+		return fracDigits;
+	}
+
+	/**
+	 * Set int to fracDigits. 
+	 * @param fracDigits the fracDigits to set
+	 */
+	public void setFracDigits(int fracDigits) {
+		this.fracDigits = fracDigits;
 	}
 
 }

@@ -55,6 +55,11 @@ import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 
+/**
+ * A dialog to select element results contours to show.
+ * @author Samuel Silva Penna
+ * @since December 2006.
+ */
 public class ContoursElementResultsSelectionDialog extends JFrame {
 
 	private static final long serialVersionUID = 1L;
@@ -63,14 +68,10 @@ public class ContoursElementResultsSelectionDialog extends JFrame {
 	private PostpViewState state;
 	private PostpModel postpModel;
 	private StepPostp stepPostp;
-
 	private JList panelList;
-
 	private JPanel contentPane;
-
 	private final String[] precisionStr = { "0", "0.0", "0.00", "0.000", "0.0000", "0.00000", "0.000000", "0.0000000", "0.00000000", "0.000000000", "0.0000000000", "0.00000000000", "0.000000000000" };
 	private final JComboBox precision = new JComboBox(precisionStr);
-
 	private JButton copyButton1;
 	private JButton setColorsButton;
 	private JButton viewButton;
@@ -83,9 +84,13 @@ public class ContoursElementResultsSelectionDialog extends JFrame {
 	private JCheckBox onMeshCheckBox;
 	private final String[] keysList;
 	private JScrollPane scroll;
-
 	private ContoursElementResultsSelectionDialog thisDlg;
 
+	/**
+	 * The constructor of this class.
+	 * @param parent The parent interface.
+	 * @param keys The keys.
+	 */
 	public ContoursElementResultsSelectionDialog(InternalInterfacePostp parent, String[] keys) {
 		super("Contours Range");
 		this.keysList = new String[keys.length + 1];
@@ -103,6 +108,9 @@ public class ContoursElementResultsSelectionDialog extends JFrame {
 		}).start();
 	}
 
+	/**
+	 * Initialize the dialog.
+	 */
 	public void init() {
 		thisDlg = this;
 		this.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
@@ -233,6 +241,11 @@ public class ContoursElementResultsSelectionDialog extends JFrame {
 
 	}
 
+	/**
+	 * Add a text in a list passed as parameter.
+	 * @param list The list.
+	 * @return The text.
+	 */
 	public String addText(JList list) {
 		String text = "";
 		for (int i = 0; i < list.getSelectedValues().length; i++) {
@@ -241,18 +254,30 @@ public class ContoursElementResultsSelectionDialog extends JFrame {
 		return text;
 	}
 
-	/** 
-	 * Adds Component Without a Layout Manager (Absolute Positioning).
+	/**
+	 * Add Component Without a Layout Manager (Absolute Positioning).
+	 * @param container The frame container.
+	 * @param c The component to be added.
+	 * @param x The x position.
+	 * @param y The y position.
+	 * @param width The width of the component
+	 * @param height The height of the component
 	 */
 	private void addComponent(Container container, Component c, int x, int y, int width, int height) {
 		c.setBounds(x, y, width, height);
 		container.add(c);
 	}
 
+	/**
+	 * Close the dialog.
+	 */
 	public void close() {
 		this.dispose();
 	}
 
+	/**
+	 * Show the results.
+	 */
 	public void view() {
 		if (this.openNewWindowCheckBox.isSelected()) {
 			this.state = (PostpViewState) (intFrame).getView().getViewState();
@@ -318,10 +343,16 @@ public class ContoursElementResultsSelectionDialog extends JFrame {
 		}
 	}
 
-	public void showErrMessage(ActionEvent event) {
+	/**
+	 * Err message.
+	 */
+	public void showErrMessage() {
 		JOptionPane.showMessageDialog(this, "Set the X and Y fields at least!", "Error Message", JOptionPane.ERROR_MESSAGE);
 	}
 
+	/**
+	 * The action of the dialog.
+	 */
 	public void approvedPerform() {
 		if (this.openNewWindowCheckBox.isSelected()) {
 			InternalInterfacePostp intFrame = new InternalInterfacePostp();
@@ -379,14 +410,17 @@ public class ContoursElementResultsSelectionDialog extends JFrame {
 			}
 			this.state.setFracDigits(this.precision.getSelectedIndex());
 			this.state.getScaleColorsViewState().setScaleContoursOnOff(true);
-			// ((PostpController)(this.intFrame).getView().getController()).width = 2;
+			//   ((PostpController)(this.intFrame).getView().getController()).width = 2;
 			(intFrame).getView().getController().compose();
 			(intFrame).getView().getDrawingArea().repaint();
 		}
 	}
 
+	/**
+	 * Auxiliary class.
+	 */
 	private class ChoiceListenerOnGaussMesh implements ActionListener {
-
+		/** {@inheritDoc} */
 		public void actionPerformed(ActionEvent event) {
 			onGaussCheckBox.setSelected(true);
 			onFullMeshCheckBox.setSelected(false);
@@ -394,8 +428,11 @@ public class ContoursElementResultsSelectionDialog extends JFrame {
 		}
 	}
 
+	/**
+	 * Auxiliary class.  
+	 */
 	private class ChoiceListenerOnFullMesh implements ActionListener {
-
+		/** {@inheritDoc} */
 		public void actionPerformed(ActionEvent event) {
 			onGaussCheckBox.setSelected(false);
 			onFullMeshCheckBox.setSelected(true);
@@ -403,8 +440,11 @@ public class ContoursElementResultsSelectionDialog extends JFrame {
 		}
 	}
 
+	/**
+	 * Auxiliary class.  
+	 */
 	private class ChoiceListenerOnMesh implements ActionListener {
-
+		/** {@inheritDoc} */
 		public void actionPerformed(ActionEvent event) {
 			onGaussCheckBox.setSelected(false);
 			onFullMeshCheckBox.setSelected(false);
@@ -461,3 +501,4 @@ public class ContoursElementResultsSelectionDialog extends JFrame {
 	}
 
 }
+

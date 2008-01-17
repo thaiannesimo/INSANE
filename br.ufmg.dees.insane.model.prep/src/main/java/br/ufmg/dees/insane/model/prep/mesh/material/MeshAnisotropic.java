@@ -27,10 +27,9 @@ package br.ufmg.dees.insane.model.prep.mesh.material;
 
 import java.io.Serializable;
 
-
 /**
  * A class representing an anisotropic material.
- *
+ * 
  * @author Flavio Fonseca, Roque Pitangueira
  * @since June 2004, last modified September 2007
  */
@@ -45,6 +44,5 @@ public class MeshAnisotropic extends MeshMaterial implements Serializable {
 	public MeshAnisotropic() {
 		label = "Anisotropic";
 	}
-
 
 }

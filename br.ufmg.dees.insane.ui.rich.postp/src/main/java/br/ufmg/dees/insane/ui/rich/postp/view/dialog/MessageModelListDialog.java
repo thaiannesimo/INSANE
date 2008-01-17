@@ -45,21 +45,19 @@ import javax.swing.JTextArea;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 
 /**
- * @author Samuel Silva Penna
+ * A class representing creation dialog on screen.<br>
+ * @author Penna, Samuel & Pitangueira, Roque
+ * @since september 2004
  */
 public class MessageModelListDialog extends JFrame {
 
 	private static final long serialVersionUID = 1L;
 	private final InternalInterfacePostp parent;
-
 	private JTextArea messageField = new JTextArea();
-
 	private final JButton yesButton;
 	private final JButton noButton;
-
 	private final JPanel messagePane;
 	private final JPanel buttonsPane;
-
 	private final String message = "\n\nA model with a same name already exist!" + "\n" + " Would you like to override?";
 
 	/**
@@ -117,7 +115,7 @@ public class MessageModelListDialog extends JFrame {
 
 			public void actionPerformed(ActionEvent event) {
 				approvedPerform();
-				close(event);
+				close();
 
 			}
 		});
@@ -125,7 +123,7 @@ public class MessageModelListDialog extends JFrame {
 		noButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
-				close(event);
+				close();
 			}
 		});
 
@@ -142,7 +140,10 @@ public class MessageModelListDialog extends JFrame {
 		this.setVisible(true);
 	}
 
-	public void close(ActionEvent event) {
+	/**
+	 * Close the dialog.
+	 */
+	public void close() {
 		this.dispose();
 	}
 
@@ -161,3 +162,4 @@ public class MessageModelListDialog extends JFrame {
 	}
 
 }
+

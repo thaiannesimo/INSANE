@@ -71,11 +71,9 @@ public final class GeneralSettingsDialog extends JFrame {
 	private InsaneInterface desktop;
 	private InternalInterfacePostp intFrame;
 	private final PostpViewState state;
-
 	private Container container;
 	private GridBagLayout layout;
 	private GridBagConstraints constraints;
-
 	private JComboBox edgesLabelsFontCombo;
 	private JComboBox edgesLabelsFontStyleCombo;
 	private JComboBox verticesLabelsFontCombo;
@@ -83,7 +81,6 @@ public final class GeneralSettingsDialog extends JFrame {
 	private JComboBox facesLabelsFontCombo;
 	private JComboBox facesLabelsFontStyleCombo;
 	private JComboBox facesFillTypeCombo;
-
 	private JTextField edgesLabelsColorField = new JTextField();
 	private JTextField edgesLinesColorField = new JTextField();
 	private JTextField verticesLabelsColorField = new JTextField();
@@ -92,20 +89,13 @@ public final class GeneralSettingsDialog extends JFrame {
 	private JTextField facesColorField = new JTextField();
 	private final JTextField gridColorField = new JTextField();
 	private final JTextField backgroundColorField = new JTextField();
-
 	private DecimalField edgesLabelsFontSizeDecimalField;
 	private DecimalField edgesLinesWidthDecimalField;
 	private DecimalField verticesLabelsFontSizeDecimalField;
 	private DecimalField verticesMarksSizeDecimalField;
 	private DecimalField facesLabelsFontSizeDecimalField;
-	// private DecimalField xField;
-	// private DecimalField yField;
-	// private DecimalField widthField;
-	// private DecimalField heightField;
 	private DecimalField gridwidthField;
 	private DecimalField gridheightField;
-	// private DecimalField lineWidthDecimalField;
-
 	private final JCheckBox edgesLabelsOnCheckBox = new JCheckBox("");
 	private final JCheckBox edgesLabelsOffCheckBox = new JCheckBox("");
 	private final JCheckBox verticesLabelsOnCheckBox = new JCheckBox("");
@@ -116,7 +106,6 @@ public final class GeneralSettingsDialog extends JFrame {
 	private final JCheckBox facesLabelsOffCheckBox = new JCheckBox("");
 	private JCheckBox allFrames = new JCheckBox("");
 	private JCheckBox selectedFrame = new JCheckBox("");
-
 	private JButton chooseEdgesLabelsColorButton = new JButton("Choose");
 	private JButton chooseEdgesLinesColorButton = new JButton("Choose");
 	private JButton chooseVerticesLabelsColorButton = new JButton("Choose");
@@ -125,10 +114,8 @@ public final class GeneralSettingsDialog extends JFrame {
 	private JButton chooseFacesColorButton = new JButton("Choose");
 	private JButton chooseGridColor = new JButton("Choose");
 	private JButton chooseBackgroundColor = new JButton("Choose");
-
 	private JButton okButton;
 	private JButton cancelButton;
-
 	private Color edgesLabelsColor;
 	private Color edgesLinesColor;
 	private Color verticesLabelsColor;
@@ -137,20 +124,23 @@ public final class GeneralSettingsDialog extends JFrame {
 	private Color facesColor;
 	private Color gridColor;
 	private Color backgroundColor;
-
-	// private int sizeFontEdgesLabels;
-
 	private String[] textFontStr;
 	private String[] fillTypeStr;
-
 	private NumberFormat numberFormat;
 
+	/**
+	 * The constructor of this class.
+	 * @param vs The view State.
+	 */
 	public GeneralSettingsDialog(ViewState vs) {
 		super("General Settings");
 		this.state = (PostpViewState) vs;
 		init();
 	}
 
+	/**
+	 * initialize the dialog.
+	 */
 	public void init() {
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
@@ -527,14 +517,14 @@ public final class GeneralSettingsDialog extends JFrame {
 
 			public void actionPerformed(ActionEvent event) {
 				approvedPerform();
-				close(event);
+				close();
 			}
 		});
 
 		cancelButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
-				close(event);
+				close();
 			}
 		});
 
@@ -545,6 +535,9 @@ public final class GeneralSettingsDialog extends JFrame {
 
 	}
 
+	/**
+	 * Sets up the dialog values.
+	 */
 	private void setUpDialogValues() {
 		this.edgesLabelsFontCombo.setSelectedItem(this.state.getEdgeVisualizable().getLabelFontType());
 		this.edgesLabelsColorField.setBackground(this.state.getEdgeVisualizable().getLabelColor());
@@ -585,22 +578,34 @@ public final class GeneralSettingsDialog extends JFrame {
 		allFrames.setSelected(false);
 	}
 
+	/**
+	 * Add Component Without a Layout Manager (Absolute Positioning).
+	 * @param component The component to be added.
+	 * @param row The x position.
+	 * @param column The y position.
+	 * @param width The width of the component
+	 * @param height The height of the component
+	 */
 	private void addComponent(Component component, int row, int column, int width, int height) {
 		constraints.gridx = column;
 		constraints.gridy = row;
-
 		constraints.gridwidth = width;
 		constraints.gridheight = height;
-
 		layout.setConstraints(component, constraints);
 		container.add(component);
 
 	}
 
-	public void close(ActionEvent event) {
+	/**
+	 * Close the dialog.
+	 */
+	public void close() {
 		this.dispose();
 	}
 
+	/**
+	 * The action of the dialog.
+	 */
 	public void approvedPerform() {
 		if (allFrames.isSelected()) {
 			for (int i = 0; i < this.desktop.getDesktop().getAllFrames().length; i++) {
@@ -770,40 +775,75 @@ public final class GeneralSettingsDialog extends JFrame {
 
 	}
 
+	/**
+	 * The action of the field.
+	 * @param e the event.
+	 */
 	private void edgesLabelsColorActionPerformed(ActionEvent e) {
 		edgesLabelsColorField.setBackground(JColorChooser.showDialog(this, "Choose Label Color", edgesLabelsColorField.getBackground()));
 	}
 
+	/**
+	 * The action of the field.
+	 * @param e the event.
+	 */
 	private void edgesLinesColorActionPerformed(ActionEvent e) {
 		edgesLinesColorField.setBackground(JColorChooser.showDialog(this, "Choose Line Color", edgesLinesColorField.getBackground()));
 	}
 
+	/**
+	 * The action of the field.
+	 * @param e the event.
+	 */
 	private void verticesLabelsColorActionPerformed(ActionEvent e) {
 		verticesLabelsColorField.setBackground(JColorChooser.showDialog(this, "Choose Label Color", verticesLabelsColorField.getBackground()));
 	}
 
+	/**
+	 * The action of the field.
+	 * @param e the event.
+	 */
 	private void verticesMarksColorActionPerformed(ActionEvent e) {
 		verticesMarksColorField.setBackground(JColorChooser.showDialog(this, "Choose Marks Color", verticesMarksColorField.getBackground()));
 	}
 
+	/**
+	 * The action of the field.
+	 * @param e the event.
+	 */
 	private void facesLabelsColorActionPerformed(ActionEvent e) {
 		facesLabelsColorField.setBackground(JColorChooser.showDialog(this, "Choose Label Color", facesLabelsColorField.getBackground()));
 	}
 
+	/**
+	 * The action of the field.
+	 * @param e the event.
+	 */
 	private void facesLinesColorActionPerformed(ActionEvent e) {
 		facesColorField.setBackground(JColorChooser.showDialog(this, "Choose Line Color", facesColorField.getBackground()));
 	}
 
+	/**
+	 * The action of the field.
+	 * @param e the event.
+	 */
 	private void gridColorActionPerformed(ActionEvent e) {
 		gridColorField.setBackground(JColorChooser.showDialog(this, "Choose Grid Color", gridColorField.getBackground()));
 	}
 
+	/**
+	 * The action of the field.
+	 * @param e the event.
+	 */
 	private void backgroundColorActionPerformed(ActionEvent e) {
 		backgroundColorField.setBackground(JColorChooser.showDialog(this, "Choose Background Color", backgroundColorField.getBackground()));
 	}
 
+	/**
+	 * Auxiliary class.  
+	 */
 	private class ChoiceListenerEdgesLabelOn implements ActionListener {
-
+		/** {@inheritDoc} */
 		public void actionPerformed(ActionEvent event) {
 			if (edgesLabelsOnCheckBox.isSelected()) {
 				edgesLabelsOnCheckBox.setSelected(true);
@@ -815,8 +855,11 @@ public final class GeneralSettingsDialog extends JFrame {
 		}
 	}
 
+	/**
+	 * Auxiliary class.  
+	 */
 	private class ChoiceListenerEdgesLabelOff implements ActionListener {
-
+		/** {@inheritDoc} */
 		public void actionPerformed(ActionEvent event) {
 			if (edgesLabelsOffCheckBox.isSelected()) {
 				edgesLabelsOnCheckBox.setSelected(false);
@@ -828,8 +871,11 @@ public final class GeneralSettingsDialog extends JFrame {
 		}
 	}
 
+	/**
+	 * Auxiliary class.  
+	 */
 	private class ChoiceListenerVerticesLabelOn implements ActionListener {
-
+		/** {@inheritDoc} */
 		public void actionPerformed(ActionEvent event) {
 			if (verticesLabelsOnCheckBox.isSelected()) {
 				verticesLabelsOnCheckBox.setSelected(true);
@@ -841,8 +887,11 @@ public final class GeneralSettingsDialog extends JFrame {
 		}
 	}
 
+	/**
+	 * Auxiliary class.  
+	 */
 	private class ChoiceListenerVerticesLabelOff implements ActionListener {
-
+		/** {@inheritDoc} */
 		public void actionPerformed(ActionEvent event) {
 			if (verticesLabelsOffCheckBox.isSelected()) {
 				verticesLabelsOnCheckBox.setSelected(false);
@@ -854,8 +903,11 @@ public final class GeneralSettingsDialog extends JFrame {
 		}
 	}
 
+	/**
+	 * Auxiliary class.  
+	 */
 	private class ChoiceListenerVerticesCoordsOn implements ActionListener {
-
+		/** {@inheritDoc} */
 		public void actionPerformed(ActionEvent event) {
 			if (verticesCoordsOnCheckBox.isSelected()) {
 				verticesCoordsOnCheckBox.setSelected(true);
@@ -867,8 +919,11 @@ public final class GeneralSettingsDialog extends JFrame {
 		}
 	}
 
+	/**
+	 * Auxiliary class.  
+	 */
 	private class ChoiceListenerVerticesCoordsOff implements ActionListener {
-
+		/** {@inheritDoc} */
 		public void actionPerformed(ActionEvent event) {
 			if (verticesCoordsOffCheckBox.isSelected()) {
 				verticesCoordsOnCheckBox.setSelected(false);
@@ -880,8 +935,11 @@ public final class GeneralSettingsDialog extends JFrame {
 		}
 	}
 
+	/**
+	 * Auxiliary class.  
+	 */
 	private class ChoiceListenerFacesLabelOn implements ActionListener {
-
+		/** {@inheritDoc} */
 		public void actionPerformed(ActionEvent event) {
 			if (facesLabelsOnCheckBox.isSelected()) {
 				facesLabelsOnCheckBox.setSelected(true);
@@ -893,8 +951,11 @@ public final class GeneralSettingsDialog extends JFrame {
 		}
 	}
 
+	/**
+	 * Auxiliary class.  
+	 */
 	private class ChoiceListenerFacesLabelOff implements ActionListener {
-
+		/** {@inheritDoc} */
 		public void actionPerformed(ActionEvent event) {
 			if (facesLabelsOffCheckBox.isSelected()) {
 				facesLabelsOnCheckBox.setSelected(false);
@@ -906,8 +967,11 @@ public final class GeneralSettingsDialog extends JFrame {
 		}
 	}
 
+	/**
+	 * Auxiliary class.  
+	 */
 	private class ChoiceListenerAllFrames implements ActionListener {
-
+		/** {@inheritDoc} */
 		public void actionPerformed(ActionEvent event) {
 			if (allFrames.isSelected()) {
 				allFrames.setSelected(true);
@@ -919,8 +983,11 @@ public final class GeneralSettingsDialog extends JFrame {
 		}
 	}
 
+	/**
+	 * Auxiliary class.  
+	 */
 	private class ChoiceListenerSelcetedFrames implements ActionListener {
-
+		/** {@inheritDoc} */
 		public void actionPerformed(ActionEvent event) {
 			if (selectedFrame.isSelected()) {
 				allFrames.setSelected(false);
@@ -933,7 +1000,7 @@ public final class GeneralSettingsDialog extends JFrame {
 	}
 
 	/**
-	 * Sets the number formater.
+	 * Sets the number format.
 	 */
 	private void setUpFormat() {
 		numberFormat = NumberFormat.getNumberInstance(Locale.UK);
@@ -948,6 +1015,9 @@ public final class GeneralSettingsDialog extends JFrame {
 		return desktop;
 	}
 
+	/**
+	 * @param desktop The desktop to set.
+	 */
 	public void setDesktop(InsaneInterface desktop) {
 		this.desktop = desktop;
 	}
@@ -960,13 +1030,4 @@ public final class GeneralSettingsDialog extends JFrame {
 		return intFrame;
 	}
 
-	// /**
-	// * The method set the field intFrame from the parameter intFrame.
-	// * @param intFrame The intFrame to set.
-	// */
-	// public void setIntFrame(JInternalFrame intFrame) {
-	// this.intFrame = intFrame;
-	// }
-
-	// *********************************************************************************
 }

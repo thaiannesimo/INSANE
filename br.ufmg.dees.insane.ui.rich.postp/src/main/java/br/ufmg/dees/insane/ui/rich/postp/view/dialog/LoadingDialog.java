@@ -44,8 +44,6 @@ import br.ufmg.dees.insane.ui.rich.postp.view.LoadingSplashScreen;
 
 /**
  * A class representing creation dialog on screen.<br>
- * @author Flavio Fonseca, Roque Pitangueira
- * @since July 2004
  */
 public final class LoadingDialog extends JFrame {
 
@@ -54,6 +52,10 @@ public final class LoadingDialog extends JFrame {
 	private JTextArea textArea;
 	private JScrollPane scrollPane;
 
+	/**
+	 * The constructor of this class.
+	 * @param owner The owner interface.
+	 */
 	public LoadingDialog(InsaneInterface owner) {
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
@@ -105,6 +107,8 @@ public final class LoadingDialog extends JFrame {
 
 	}
 
+	// *****************************************************************************
+
 	/**
 	 * This method is executed on OK button click.
 	 */
@@ -117,8 +121,11 @@ public final class LoadingDialog extends JFrame {
 		}
 	}
 
+	// *****************************************************************************
+
 	/**
 	 * The method return the scrollPane.
+	 * 
 	 * @return Returns The scrollPane.
 	 */
 	public JScrollPane getScrollPane() {
@@ -127,6 +134,7 @@ public final class LoadingDialog extends JFrame {
 
 	/**
 	 * The method set the field scrollPane from the parameter scrollPane.
+	 * 
 	 * @param scrollPane The scrollPane to set.
 	 */
 	public void setScrollPane(JScrollPane scrollPane) {
@@ -135,6 +143,7 @@ public final class LoadingDialog extends JFrame {
 
 	/**
 	 * The method return the textArea.
+	 * 
 	 * @return Returns The textArea.
 	 */
 	public JTextArea getTextArea() {
@@ -143,6 +152,7 @@ public final class LoadingDialog extends JFrame {
 
 	/**
 	 * The method set the field textArea from the parameter textArea.
+	 * 
 	 * @param textArea The textArea to set.
 	 */
 	public void setTextArea(JTextArea textArea) {
@@ -151,6 +161,7 @@ public final class LoadingDialog extends JFrame {
 
 	/**
 	 * The method return the loadBar.
+	 * 
 	 * @return Returns The loadBar.
 	 */
 	public LoadingSplashScreen getLoadBar() {
@@ -159,6 +170,7 @@ public final class LoadingDialog extends JFrame {
 
 	/**
 	 * The method set the field loadBar from the parameter loadBar.
+	 * 
 	 * @param loadBar The loadBar to set.
 	 */
 	public void setLoadBar(LoadingSplashScreen loadBar) {

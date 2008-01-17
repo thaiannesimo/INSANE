@@ -32,19 +32,19 @@ import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 /**
  * A class representing an initial equivalent nodal load.
  * @author Flavio Fonseca, Roque Pitangueira
- * @since  October 2007
+ * @since October 2007
  */
 public class MeshInitialEquivalentNodalLoad implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
-	/** The forces of this lLoad.*/
+	/** The forces of this lLoad. */
 	private DoublePointValues load;
 
 	/**
 	 * Constructs a new PointLoad.
 	 */
-	public MeshInitialEquivalentNodalLoad(){
+	public MeshInitialEquivalentNodalLoad() {
 		load = new DoublePointValues();
 	}
 
@@ -52,7 +52,7 @@ public class MeshInitialEquivalentNodalLoad implements Serializable {
 	 * Constructs a new PointLoad as a copy of the given one.
 	 * @param pl the PointLoad to be copied
 	 */
-	public MeshInitialEquivalentNodalLoad(MeshInitialEquivalentNodalLoad pl){
+	public MeshInitialEquivalentNodalLoad(MeshInitialEquivalentNodalLoad pl) {
 		this.setLoad(new DoublePointValues(pl.getLoads()));
 	}
 
@@ -60,41 +60,42 @@ public class MeshInitialEquivalentNodalLoad implements Serializable {
 	 * Returns the size of this PointLoad.
 	 * @return The size for this PointLoad
 	 */
-	public int getSize(){
+	public int getSize() {
 		return load.getSize();
 	}
 
-	/** 
+	/**
 	 * Returns the force of this PointLoad at the specified position.
 	 * @param a The position of the load.
 	 * @return The force at the specified position.
 	 */
-	public double getLoad(int a){
+	public double getLoad(int a) {
 		return (load.getDoublePointValue(a));
 	}
 
-	/** 
+	/**
 	 * Return the force of this PointLoad.
 	 * @return The DoublePointValues with the all forces of this PointLoad.
 	 */
-	public DoublePointValues getLoads()	{
+	public DoublePointValues getLoads() {
 		return load;
 	}
 
-	/** 
+	/**
 	 * Sets the force of this PointLoad at the specified position.
 	 * @param a The position of the force.
 	 * @param b The force at the specified position.
 	 */
-	public void setLoad(int a, double b){
+	public void setLoad(int a, double b) {
 		load.setPointValueAsDouble(a, b);
 	}
 
 	/**
 	 * Set the force of this PointLoad.
-	 * @param a  The DoublePointValues with all possible forces of this PointLoad.
+	 * @param a The DoublePointValues with all possible forces of this
+	 *            PointLoad.
 	 */
-	public void setLoad(DoublePointValues a){
+	public void setLoad(DoublePointValues a) {
 		load = a;
 	}
 

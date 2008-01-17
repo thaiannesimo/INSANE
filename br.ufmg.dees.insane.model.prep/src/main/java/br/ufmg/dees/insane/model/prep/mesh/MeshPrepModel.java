@@ -40,7 +40,8 @@ import br.ufmg.dees.insane.model.prep.mesh.mapping.Boundary;
 import br.ufmg.dees.insane.model.prep.mesh.material.MeshMaterial;
 import br.ufmg.dees.insane.model.prep.mesh.section.MeshSection;
 
-/** This class represents the mesh model for the pre-processor.
+/**
+ * This class represents the mesh model for the pre-processor.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 23/10/2007
  * @version 04/12/2007
@@ -48,16 +49,16 @@ import br.ufmg.dees.insane.model.prep.mesh.section.MeshSection;
 public class MeshPrepModel extends PrepModel implements Serializable {
 
 	private static final long serialVersionUID = 1L;
-	
+
 	/** This is a key to know if the model already has attributes. */
 	private Boolean hasAttributes;
-	
-	/** This is a key to know if the model has combined elements.*/
+
+	/** This is a key to know if the model has combined elements. */
 	private String combinedElemType;
-	
+
 	/** This Model's Boundary list. */
 	private ArrayList<Boundary> boundaryList = new ArrayList<Boundary>(4);
-	
+
 	/** This Model's AnalysisModel list. */
 	private ArrayList<String> analysisModels = new ArrayList<String>();
 
@@ -73,24 +74,24 @@ public class MeshPrepModel extends PrepModel implements Serializable {
 	/** This Model's global AnalysisModel. */
 	private String globalAnalysisModel;
 
-	/** This Model's Degeneration list.*/
+	/** This Model's Degeneration list. */
 	private ArrayList<MeshSection> sections = new ArrayList<MeshSection>();
 
-	/** This Model's Materials list.*/
+	/** This Model's Materials list. */
 	private ArrayList<MeshMaterial> materials = new ArrayList<MeshMaterial>();
 
-	/** This Model's ConstitutiveModel list.*/
+	/** This Model's ConstitutiveModel list. */
 	private ArrayList<String> constitutiveModels = new ArrayList<String>();
 
-//  ****************************************************************************
-	
-    /** The default constructor. */
-	public MeshPrepModel() {
-	}	
+	// ****************************************************************************
 
-//  ****************************************************************************
-	
-	public ArrayList<MeshLoadCombination> getLoadCombinationsList(){
+	/** The default constructor. */
+	public MeshPrepModel() {
+	}
+
+	// ****************************************************************************
+
+	public ArrayList<MeshLoadCombination> getLoadCombinationsList() {
 		return (loadCombinations);
 	}
 
@@ -106,13 +107,11 @@ public class MeshPrepModel extends PrepModel implements Serializable {
 		return (null);
 	}
 
+	// ****************************************************************************
 
-//  ****************************************************************************
-	
-	public ArrayList<MeshLoading> getLoadingList(){
-		return loadings;
+	public ArrayList<MeshLoading> getLoadingList() {
+		return (loadings);
 	}
-
 
 	public MeshLoading getLoading(String a) {
 		MeshLoading loading;
@@ -126,40 +125,38 @@ public class MeshPrepModel extends PrepModel implements Serializable {
 		return (null);
 	}
 
-//  ****************************************************************************
+	// ****************************************************************************
 
-	public ArrayList<String> getAnalysisModelsList(){
+	public ArrayList<String> getAnalysisModelsList() {
 		return (analysisModels);
 	}
 
-//  ****************************************************************************
-	
-	public String getGlobalAnalysisModel(){
+	// ****************************************************************************
+
+	public String getGlobalAnalysisModel() {
 		return (globalAnalysisModel);
 	}
 
-
-	public void setGlobalAnalysisModel(String a){
+	public void setGlobalAnalysisModel(String a) {
 		globalAnalysisModel = a;
 	}
 
-//  ****************************************************************************
-	
-	public String getProblemDriver(){
+	// ****************************************************************************
+
+	public String getProblemDriver() {
 		return (probDriver);
 	}
 
-
-	public void setProblemDriver(String a){
+	public void setProblemDriver(String a) {
 		probDriver = a;
 	}
 
-//  ****************************************************************************
-	
+	// ****************************************************************************
+
 	public ArrayList<MeshSection> getSectionsList() {
 		return (sections);
 	}
-	
+
 	public MeshSection getSection(String label) {
 		ListIterator<MeshSection> secs = this.getSectionsList().listIterator();
 		while (secs.hasNext()) {
@@ -171,24 +168,21 @@ public class MeshPrepModel extends PrepModel implements Serializable {
 		return null;
 	}
 
-	public ArrayList<String> getSectionsLabels()
-	{
-    	ArrayList<String> labelList = new ArrayList<String>();
-    	for (int i=0; i<this.getSectionsList().size(); i++)
-    	{
-    		labelList.add(this.getSectionsList().get(i).getLabel());
-    	}
-    	
-    	return labelList;
-	}
-	
+	public ArrayList<String> getSectionsLabels() {
+		ArrayList<String> labelList = new ArrayList<String>();
+		for (int i = 0; i < this.getSectionsList().size(); i++) {
+			labelList.add(this.getSectionsList().get(i).getLabel());
+		}
 
-//  ****************************************************************************
+		return labelList;
+	}
+
+	// ****************************************************************************
 
 	public ArrayList<MeshMaterial> getMaterialsList() {
 		return this.materials;
 	}
-	
+
 	public MeshMaterial getMaterial(String label) {
 		ListIterator<MeshMaterial> mats = this.getMaterialsList().listIterator();
 		while (mats.hasNext()) {
@@ -200,22 +194,22 @@ public class MeshPrepModel extends PrepModel implements Serializable {
 		return null;
 	}
 
-//  ****************************************************************************
-	
+	// ****************************************************************************
+
 	/**
 	 * 
 	 */
 	public void clearAll() {
-	  	analysisModels.clear();
+		analysisModels.clear();
 		loadCombinations.clear();
 		loadings.clear();
-		sections.clear();	
+		sections.clear();
 		materials.clear();
 		constitutiveModels.clear();
 	}
 
-//  ****************************************************************************
-	
+	// ****************************************************************************
+
 	/**
 	 * @return the hasAttributes
 	 */
@@ -223,15 +217,14 @@ public class MeshPrepModel extends PrepModel implements Serializable {
 		return hasAttributes;
 	}
 
-
 	/**
 	 * @param hasAttributes the hasAttributes to set
 	 */
 	public void setHasAttributes(Boolean hasAttributes) {
 		this.hasAttributes = hasAttributes;
 	}
-	
-//  ****************************************************************************	
+
+	// ****************************************************************************
 
 	/**
 	 * @return the combinedElemType
@@ -246,10 +239,9 @@ public class MeshPrepModel extends PrepModel implements Serializable {
 	public void setCombinedElemType(String combinedElemType) {
 		this.combinedElemType = combinedElemType;
 	}
-	
-	
-//  ****************************************************************************	
-	
+
+	// ****************************************************************************
+
 	/**
 	 * @return the boundaryList
 	 */
@@ -263,16 +255,16 @@ public class MeshPrepModel extends PrepModel implements Serializable {
 	public void addBoundary(Boundary b) {
 		this.boundaryList.add(b);
 	}
-	
+
 	/**
 	 * @param boundaryList the boundaryList to set
 	 */
 	public void setBoundaryList(ArrayList<Boundary> boundaryList) {
 		this.boundaryList = boundaryList;
-	}	
+	}
 
-//  ****************************************************************************
-	
+	// ****************************************************************************
+
 	/**
 	 * @return nodekeys.
 	 */
@@ -290,9 +282,9 @@ public class MeshPrepModel extends PrepModel implements Serializable {
 		nodekeys.add("COEFFICIENTS_C"); // used to set Springs
 		return nodekeys;
 	}
-	
-//  ****************************************************************************
-	
+
+	// ****************************************************************************
+
 	/**
 	 * @return elementkeys
 	 */
@@ -309,5 +301,5 @@ public class MeshPrepModel extends PrepModel implements Serializable {
 		return elementkeys;
 	}
 
-//  ****************************************************************************	
-} //end of this class
+	// ****************************************************************************
+} // end of this class

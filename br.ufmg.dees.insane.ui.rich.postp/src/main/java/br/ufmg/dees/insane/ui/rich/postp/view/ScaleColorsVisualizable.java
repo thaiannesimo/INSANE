@@ -49,31 +49,18 @@ public class ScaleColorsVisualizable implements Visualizable, Serializable {
 	private byte labelStyle = Font.PLAIN;
 	private boolean isLabelOn = false;
 	private boolean isOn = true;
-
 	private boolean isScaleContoursOnOff = false;
-
 	private boolean isBackgroundOnOff = false;
-
 	private boolean isBoundaryOnOff = true;
-
 	private boolean isScaleLocation = false;
-
 	private boolean isInfoLocation = false;
-
 	private boolean isTransparent = false;
-
 	private String palette = "BWR32Colors";
-
 	private String scalePosition = "Bottom";
-
 	private String infoPosition = "BR4";
-
 	private int scaleLocationX = 1;
-
 	private int scaleLocationY = 1;
-
 	private int infoLocationX = 1;
-
 	private int infoLocationY = 1;
 
 	/**
@@ -83,6 +70,9 @@ public class ScaleColorsVisualizable implements Visualizable, Serializable {
 
 	}
 
+	/**
+	 * @return The colors palette.
+	 */
 	public LinkedList<Color> getColorsPalette() {
 		LinkedList<Color> colorsPalette = new LinkedList<Color>();
 		if (palette.equals("BWR32Colors")) {
@@ -130,178 +120,347 @@ public class ScaleColorsVisualizable implements Visualizable, Serializable {
 		return colorsPalette;
 	}
 
-	public Color getColor() {
-		return color;
-	}
-
-	public void setColor(Color color) {
-		this.color = color;
-	}
-
-	public String getLabel() {
-		return label;
-	}
-
-	public void setLabel(String label) {
-		this.label = label;
-	}
-
-	public Color getLabelColor() {
-		return labelColor;
-	}
-
-	public void setLabelColor(Color labelColor) {
-		this.labelColor = labelColor;
-	}
-
-	public String getLabelFontType() {
-		return labelFontType;
-	}
-
-	public void setLabelFontType(String labelFontType) {
-		this.labelFontType = labelFontType;
-	}
-
-	public int getLabelSize() {
-		return labelSize;
-	}
-
-	public void setLabelSize(int labelSize) {
-		this.labelSize = labelSize;
-	}
-
-	public byte getLabelStyle() {
-		return labelStyle;
-	}
-
-	public void setLabelStyle(byte labelStyle) {
-		this.labelStyle = labelStyle;
-	}
-
-	public boolean isLabelOn() {
-		return isLabelOn;
-	}
-
-	public void setLabelOn(boolean isLabelOn) {
-		this.isLabelOn = isLabelOn;
-	}
-
-	public boolean isOn() {
-		return isOn;
-	}
-
-	public void setIsOn(boolean isOn) {
-		this.isOn = isOn;
-	}
-
-	public boolean isScaleContoursOnOff() {
-		return isScaleContoursOnOff;
-	}
-
-	public void setScaleContoursOnOff(boolean isScaleContoursOnOff) {
-		this.isScaleContoursOnOff = isScaleContoursOnOff;
-	}
-
-	public boolean isBackgroundOnOff() {
-		return isBackgroundOnOff;
-	}
-
-	public void setBackgroundOnOff(boolean isBackgroundOnOff) {
-		this.isBackgroundOnOff = isBackgroundOnOff;
-	}
-
-	public boolean isBoundaryOnOff() {
-		return isBoundaryOnOff;
-	}
-
-	public void setBoundaryOnOff(boolean isBoundaryOnOff) {
-		this.isBoundaryOnOff = isBoundaryOnOff;
-	}
-
-	public boolean isScaleLocation() {
-		return isScaleLocation;
-	}
-
-	public void setScaleLocation(boolean isScaleLocation) {
-		this.isScaleLocation = isScaleLocation;
-	}
-
-	public boolean isInfoLocation() {
-		return isInfoLocation;
-	}
-
-	public void setInfoLocation(boolean isInfoLocation) {
-		this.isInfoLocation = isInfoLocation;
-	}
-
-	public boolean isTransparent() {
-		return isTransparent;
-	}
-
-	public void setTransparent(boolean isTransparent) {
-		this.isTransparent = isTransparent;
-	}
-
-	public String getPalette() {
-		return palette;
-	}
-
-	public void setPalette(String palette) {
-		this.palette = palette;
-	}
-
-	public String getScalePosition() {
-		return scalePosition;
-	}
-
-	public void setScalePosition(String scalePosition) {
-		this.scalePosition = scalePosition;
-	}
-
-	public String getInfoPosition() {
-		return infoPosition;
-	}
-
-	public void setInfoPosition(String infoPosition) {
-		this.infoPosition = infoPosition;
-	}
-
-	public int getScaleLocationX() {
-		return scaleLocationX;
-	}
-
-	public void setScaleLocationX(int scaleLocationX) {
-		this.scaleLocationX = scaleLocationX;
-	}
-
-	public int getScaleLocationY() {
-		return scaleLocationY;
-	}
-
-	public void setScaleLocationY(int scaleLocationY) {
-		this.scaleLocationY = scaleLocationY;
-	}
-
-	public int getInfoLocationX() {
-		return infoLocationX;
-	}
-
-	public void setInfoLocationX(int infoLocationX) {
-		this.infoLocationX = infoLocationX;
-	}
-
-	public int getInfoLocationY() {
-		return infoLocationY;
-	}
-
-	public void setInfoLocationY(int infoLocationY) {
-		this.infoLocationY = infoLocationY;
-	}
-
+	/** {@inheritDoc} */
 	@Override
 	public void setDefault() {
 		// TODO Auto-generated method stub
 
 	}
 
-}// end of this class
+	/**
+	 * The method returns the color.
+	 * @return the color
+	 */
+	public Color getColor() {
+		return color;
+	}
+
+	/**
+	 * Set Color to color. 
+	 * @param color the color to set
+	 */
+	public void setColor(Color color) {
+		this.color = color;
+	}
+
+	/**
+	 * The method returns the label.
+	 * @return the label
+	 */
+	public String getLabel() {
+		return label;
+	}
+
+	/**
+	 * Set String to label. 
+	 * @param label the label to set
+	 */
+	public void setLabel(String label) {
+		this.label = label;
+	}
+
+	/**
+	 * The method returns the labelColor.
+	 * @return the labelColor
+	 */
+	public Color getLabelColor() {
+		return labelColor;
+	}
+
+	/**
+	 * Set Color to labelColor. 
+	 * @param labelColor the labelColor to set
+	 */
+	public void setLabelColor(Color labelColor) {
+		this.labelColor = labelColor;
+	}
+
+	/**
+	 * The method returns the labelFontType.
+	 * @return the labelFontType
+	 */
+	public String getLabelFontType() {
+		return labelFontType;
+	}
+
+	/**
+	 * Set String to labelFontType. 
+	 * @param labelFontType the labelFontType to set
+	 */
+	public void setLabelFontType(String labelFontType) {
+		this.labelFontType = labelFontType;
+	}
+
+	/**
+	 * The method returns the labelSize.
+	 * @return the labelSize
+	 */
+	public int getLabelSize() {
+		return labelSize;
+	}
+
+	/**
+	 * Set int to labelSize. 
+	 * @param labelSize the labelSize to set
+	 */
+	public void setLabelSize(int labelSize) {
+		this.labelSize = labelSize;
+	}
+
+	/**
+	 * The method returns the labelStyle.
+	 * @return the labelStyle
+	 */
+	public byte getLabelStyle() {
+		return labelStyle;
+	}
+
+	/**
+	 * Set byte to labelStyle. 
+	 * @param labelStyle the labelStyle to set
+	 */
+	public void setLabelStyle(byte labelStyle) {
+		this.labelStyle = labelStyle;
+	}
+
+	/**
+	 * The method returns the isLabelOn.
+	 * @return the isLabelOn
+	 */
+	public boolean isLabelOn() {
+		return isLabelOn;
+	}
+
+	/**
+	 * Set boolean to isLabelOn. 
+	 * @param isLabelOn the isLabelOn to set
+	 */
+	public void setLabelOn(boolean isLabelOn) {
+		this.isLabelOn = isLabelOn;
+	}
+
+	/**
+	 * The method returns the isOn.
+	 * @return the isOn
+	 */
+	public boolean isOn() {
+		return isOn;
+	}
+
+	/**
+	 * Set boolean to isOn. 
+	 * @param isOn the isOn to set
+	 */
+	public void setIsOn(boolean isOn) {
+		this.isOn = isOn;
+	}
+
+	/**
+	 * The method returns the isScaleContoursOnOff.
+	 * @return the isScaleContoursOnOff
+	 */
+	public boolean isScaleContoursOnOff() {
+		return isScaleContoursOnOff;
+	}
+
+	/**
+	 * Set boolean to isScaleContoursOnOff. 
+	 * @param isScaleContoursOnOff the isScaleContoursOnOff to set
+	 */
+	public void setScaleContoursOnOff(boolean isScaleContoursOnOff) {
+		this.isScaleContoursOnOff = isScaleContoursOnOff;
+	}
+
+	/**
+	 * The method returns the isBackgroundOnOff.
+	 * @return the isBackgroundOnOff
+	 */
+	public boolean isBackgroundOnOff() {
+		return isBackgroundOnOff;
+	}
+
+	/**
+	 * Set boolean to isBackgroundOnOff. 
+	 * @param isBackgroundOnOff the isBackgroundOnOff to set
+	 */
+	public void setBackgroundOnOff(boolean isBackgroundOnOff) {
+		this.isBackgroundOnOff = isBackgroundOnOff;
+	}
+
+	/**
+	 * The method returns the isBoundaryOnOff.
+	 * @return the isBoundaryOnOff
+	 */
+	public boolean isBoundaryOnOff() {
+		return isBoundaryOnOff;
+	}
+
+	/**
+	 * Set boolean to isBoundaryOnOff. 
+	 * @param isBoundaryOnOff the isBoundaryOnOff to set
+	 */
+	public void setBoundaryOnOff(boolean isBoundaryOnOff) {
+		this.isBoundaryOnOff = isBoundaryOnOff;
+	}
+
+	/**
+	 * The method returns the isScaleLocation.
+	 * @return the isScaleLocation
+	 */
+	public boolean isScaleLocation() {
+		return isScaleLocation;
+	}
+
+	/**
+	 * Set boolean to isScaleLocation. 
+	 * @param isScaleLocation the isScaleLocation to set
+	 */
+	public void setScaleLocation(boolean isScaleLocation) {
+		this.isScaleLocation = isScaleLocation;
+	}
+
+	/**
+	 * The method returns the isInfoLocation.
+	 * @return the isInfoLocation
+	 */
+	public boolean isInfoLocation() {
+		return isInfoLocation;
+	}
+
+	/**
+	 * Set boolean to isInfoLocation. 
+	 * @param isInfoLocation the isInfoLocation to set
+	 */
+	public void setInfoLocation(boolean isInfoLocation) {
+		this.isInfoLocation = isInfoLocation;
+	}
+
+	/**
+	 * The method returns the isTransparent.
+	 * @return the isTransparent
+	 */
+	public boolean isTransparent() {
+		return isTransparent;
+	}
+
+	/**
+	 * Set boolean to isTransparent. 
+	 * @param isTransparent the isTransparent to set
+	 */
+	public void setTransparent(boolean isTransparent) {
+		this.isTransparent = isTransparent;
+	}
+
+	/**
+	 * The method returns the palette.
+	 * @return the palette
+	 */
+	public String getPalette() {
+		return palette;
+	}
+
+	/**
+	 * Set String to palette. 
+	 * @param palette the palette to set
+	 */
+	public void setPalette(String palette) {
+		this.palette = palette;
+	}
+
+	/**
+	 * The method returns the scalePosition.
+	 * @return the scalePosition
+	 */
+	public String getScalePosition() {
+		return scalePosition;
+	}
+
+	/**
+	 * Set String to scalePosition. 
+	 * @param scalePosition the scalePosition to set
+	 */
+	public void setScalePosition(String scalePosition) {
+		this.scalePosition = scalePosition;
+	}
+
+	/**
+	 * The method returns the infoPosition.
+	 * @return the infoPosition
+	 */
+	public String getInfoPosition() {
+		return infoPosition;
+	}
+
+	/**
+	 * Set String to infoPosition. 
+	 * @param infoPosition the infoPosition to set
+	 */
+	public void setInfoPosition(String infoPosition) {
+		this.infoPosition = infoPosition;
+	}
+
+	/**
+	 * The method returns the scaleLocationX.
+	 * @return the scaleLocationX
+	 */
+	public int getScaleLocationX() {
+		return scaleLocationX;
+	}
+
+	/**
+	 * Set int to scaleLocationX. 
+	 * @param scaleLocationX the scaleLocationX to set
+	 */
+	public void setScaleLocationX(int scaleLocationX) {
+		this.scaleLocationX = scaleLocationX;
+	}
+
+	/**
+	 * The method returns the scaleLocationY.
+	 * @return the scaleLocationY
+	 */
+	public int getScaleLocationY() {
+		return scaleLocationY;
+	}
+
+	/**
+	 * Set int to scaleLocationY. 
+	 * @param scaleLocationY the scaleLocationY to set
+	 */
+	public void setScaleLocationY(int scaleLocationY) {
+		this.scaleLocationY = scaleLocationY;
+	}
+
+	/**
+	 * The method returns the infoLocationX.
+	 * @return the infoLocationX
+	 */
+	public int getInfoLocationX() {
+		return infoLocationX;
+	}
+
+	/**
+	 * Set int to infoLocationX. 
+	 * @param infoLocationX the infoLocationX to set
+	 */
+	public void setInfoLocationX(int infoLocationX) {
+		this.infoLocationX = infoLocationX;
+	}
+
+	/**
+	 * The method returns the infoLocationY.
+	 * @return the infoLocationY
+	 */
+	public int getInfoLocationY() {
+		return infoLocationY;
+	}
+
+	/**
+	 * Set int to infoLocationY. 
+	 * @param infoLocationY the infoLocationY to set
+	 */
+	public void setInfoLocationY(int infoLocationY) {
+		this.infoLocationY = infoLocationY;
+	}
+
+}

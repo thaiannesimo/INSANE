@@ -53,13 +53,12 @@ import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 
 /**
  * A class representing creation dialog on screen.<br>
- * @author Samuel Penna, Roque Pitangueira
+ * @author Penna, Samuel & Pitangueira, Roque
  * @since september 2004
  */
 public final class ModelSelectionDialog extends SimpleDialog {
 
 	private static final long serialVersionUID = 1L;
-
 	private final InsaneInterface owner;
 	private final JPanel modelPane = new JPanel();
 	private final JPanel buttonPane = new JPanel();
@@ -73,8 +72,9 @@ public final class ModelSelectionDialog extends SimpleDialog {
 	private NumberFormat numberFormat;
 
 	/**
-	 * Constructor method, calling super with the especific title.
+	 * Constructor method, calling super with the specific title.
 	 * @param parent The parent of the class.
+	 * @see gui.Interface
 	 */
 	public ModelSelectionDialog(InsaneInterface parent) {
 		this.owner = parent;
@@ -193,11 +193,17 @@ public final class ModelSelectionDialog extends SimpleDialog {
 		});
 	}
 
+	/**
+	 * Show the dialog.
+	 * @return An integer.
+	 */
 	public int showDialog() {
 		return super.showDialog(owner, "Model Selection");
 	}
 
-	/** {@inheritDoc} */
+	/**
+	 * This method is executed on OK button click.
+	 */
 	@Override
 	public void approvedPerform() {
 		try {
@@ -209,7 +215,7 @@ public final class ModelSelectionDialog extends SimpleDialog {
 	}
 
 	/**
-	 * Sets the number formater.
+	 * Sets the number format.
 	 */
 	private void setUpFormat() {
 		numberFormat = NumberFormat.getNumberInstance(Locale.UK);

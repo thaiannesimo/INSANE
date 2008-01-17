@@ -55,11 +55,15 @@ import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 
 /**
- * @author Samuel Silva Penna
- * @since March 2007
+ * @author Samuel Silva Penna @ since March 2007
+ */
+/**
+ * @author spenna
+ *
  */
 public class MeshStateListDialog extends JFrame {
 
+	/**   */
 	private static final long serialVersionUID = 1L;
 
 	private final InternalInterfacePostp intFrame;
@@ -115,8 +119,8 @@ public class MeshStateListDialog extends JFrame {
 	}
 
 	/**
-	 * This method is called from within the constructor to initialize the form.
-	 */
+     * This method is called from within the constructor to initialize the form.
+     */
 	public void init() {
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
@@ -306,8 +310,7 @@ public class MeshStateListDialog extends JFrame {
 
 	}
 
-	/**
-	 * The method return a selected text of a JList.
+	/** The method return a selected text of a JList.
 	 * @param list the Jlist
 	 * @return the text selected
 	 */
@@ -362,8 +365,7 @@ public class MeshStateListDialog extends JFrame {
 		this.intFrame.getView().getDrawingArea().repaint();
 	}
 
-	/**
-	 * Show a err message.
+	/** Show a err message.
 	 * @param event the event
 	 */
 	public void showErrMessage(ActionEvent event) {
@@ -404,6 +406,7 @@ public class MeshStateListDialog extends JFrame {
 
 	/**
 	 * The method return the intFrame.
+	 * 
 	 * @return Returns The intFrame.
 	 */
 	public JInternalFrame getIntFrame() {
@@ -412,6 +415,7 @@ public class MeshStateListDialog extends JFrame {
 
 	/**
 	 * The method return the postpModel.
+	 * 
 	 * @return Returns The postpModel.
 	 */
 	public PostpModel getPostpModel() {
@@ -420,6 +424,7 @@ public class MeshStateListDialog extends JFrame {
 
 	/**
 	 * The method set the field postpModel from the parameter postpModel.
+	 * 
 	 * @param postpModel The postpModel to set.
 	 */
 	public void setPostpModel(PostpModel postpModel) {
@@ -428,6 +433,7 @@ public class MeshStateListDialog extends JFrame {
 
 	/**
 	 * The method return the stePostp.
+	 * 
 	 * @return Returns The stePostp.
 	 */
 	public StepPostp getStePostp() {
@@ -436,6 +442,7 @@ public class MeshStateListDialog extends JFrame {
 
 	/**
 	 * The method set the field stePostp from the parameter stePostp.
+	 * 
 	 * @param stePostp The stePostp to set.
 	 */
 	public void setStePostp(StepPostp stePostp) {

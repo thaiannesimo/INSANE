@@ -33,7 +33,8 @@ import java.io.Serializable;
 
 import br.ufmg.dees.insane.model.prep.PrepModel;
 
-/** This class represents the geometric model for the pre-processor.
+/**
+ * This class represents the geometric model for the pre-processor.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since february 2007
  * @version 18/08/2007
@@ -42,10 +43,11 @@ public class GeoPrepModel extends PrepModel implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
-//  ****************************************************************************
-	
+	// ****************************************************************************
+
 	/** The default constructor. */
-	public GeoPrepModel() {}
-	      
-//  ****************************************************************************	
-}//end of this class
+	public GeoPrepModel() {
+	}
+
+	// ****************************************************************************
+}// end of this class

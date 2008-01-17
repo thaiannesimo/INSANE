@@ -45,7 +45,7 @@ import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 
 /**
  * A class representing creation dialog on screen.<br>
- * @author Flavio Fonseca, Roque Pitangueira
+ * @author Flavio Fonseca, Roque Pitangueira, Samuel Penna
  * @since July 2004
  */
 public final class LimitsSettingsDialog extends SimpleDialog {
@@ -110,6 +110,10 @@ public final class LimitsSettingsDialog extends SimpleDialog {
 
 	}
 
+	/**
+	 * Show the dialog.
+	 * @return An integer.
+	 */
 	public int showDialog() {
 		return super.showDialog(parent, "Limits Settings");
 	}

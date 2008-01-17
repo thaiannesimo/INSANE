@@ -56,8 +56,14 @@ import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.controller.PostpController;
 import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 
-public class ContoursDiscontinuosElementResultsDialog extends JFrame {
+/**
+ * A dialog to select element discontinuous results contours to show.
+ * @author Samuel Silva Penna
+ * @since December 2006. 
+ */
+public class ContoursDiscontinuousElementResultsDialog extends JFrame {
 
+	/**   */
 	private static final long serialVersionUID = 1L;
 
 	private InternalInterfacePostp intFrame;
@@ -77,10 +83,14 @@ public class ContoursDiscontinuosElementResultsDialog extends JFrame {
 	private final JCheckBox openNewWindowCheckBox = new JCheckBox("Open In a New Window");
 	private final String[] keysList;
 	private JScrollPane scroll;
+	private ContoursDiscontinuousElementResultsDialog thisDlg;
 
-	private ContoursDiscontinuosElementResultsDialog thisDlg;
-
-	public ContoursDiscontinuosElementResultsDialog(InternalInterfacePostp parent, String[] keys) {
+	/**
+	 * The constructor of this class.
+	 * @param parent The parent interface.
+	 * @param keys The keys.
+	 */
+	public ContoursDiscontinuousElementResultsDialog(InternalInterfacePostp parent, String[] keys) {
 		this.keysList = new String[keys.length + 1];
 		for (int i = 0; i < this.keysList.length - 1; i++) {
 			this.keysList[i] = keys[i];
@@ -96,6 +106,9 @@ public class ContoursDiscontinuosElementResultsDialog extends JFrame {
 		}).start();
 	}
 
+	/**
+	 * Initialize the dialog.
+	 */
 	public void init() {
 		thisDlg = this;
 		this.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
@@ -162,7 +175,7 @@ public class ContoursDiscontinuosElementResultsDialog extends JFrame {
 					String message = "You must select a value!";
 					JOptionPane.showMessageDialog(thisDlg, message, "Warning", JOptionPane.INFORMATION_MESSAGE);
 				} else {
-					view(event);
+					view();
 				}
 			}
 		});
@@ -174,8 +187,8 @@ public class ContoursDiscontinuosElementResultsDialog extends JFrame {
 					String message = "You must select a value!";
 					JOptionPane.showMessageDialog(thisDlg, message, "Warning", JOptionPane.INFORMATION_MESSAGE);
 				} else {
-					view(event);
-					close(event);
+					view();
+					close();
 				}
 
 			}
@@ -184,7 +197,7 @@ public class ContoursDiscontinuosElementResultsDialog extends JFrame {
 		cancelButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
-				close(event);
+				close();
 			}
 		});
 
@@ -211,6 +224,11 @@ public class ContoursDiscontinuosElementResultsDialog extends JFrame {
 
 	}
 
+	/**
+	 * Add a text in a list passed as parameter.
+	 * @param list The list.
+	 * @return The text.
+	 */
 	public String addText(JList list) {
 		String text = "";
 		for (int i = 0; i < list.getSelectedValues().length; i++) {
@@ -219,19 +237,31 @@ public class ContoursDiscontinuosElementResultsDialog extends JFrame {
 		return text;
 	}
 
-	/** 
-	 * Adds Component Without a Layout Manager (Absolute Positioning).
+	/**
+	 * Add Component Without a Layout Manager (Absolute Positioning).
+	 * @param container The frame container.
+	 * @param c The component to be added.
+	 * @param x The x position.
+	 * @param y The y position.
+	 * @param width The width of the component
+	 * @param height The height of the component
 	 */
 	private void addComponent(Container container, Component c, int x, int y, int width, int height) {
 		c.setBounds(x, y, width, height);
 		container.add(c);
 	}
 
-	public void close(ActionEvent event) {
+	/**
+	 * Close the dialog.
+	 */
+	public void close() {
 		this.dispose();
 	}
 
-	public void view(ActionEvent event) {
+	/**
+	 * Show the results.
+	 */
+	public void view() {
 		this.state.setDeformedOn(true);
 		if (this.openNewWindowCheckBox.isSelected()) {
 			InternalInterfacePostp intFrame = new InternalInterfacePostp();
@@ -253,7 +283,8 @@ public class ContoursDiscontinuosElementResultsDialog extends JFrame {
 			this.state.getElementsPlotContoursViewState().setKeyValue(this.textField1.getText());
 			this.state.setFracDigits(this.precision.getSelectedIndex());
 			this.state.getScaleColorsViewState().setScaleContoursOnOff(true);
-			// ((PostpController)(this.intFrame).getView().getController()).width = 2;
+			// ((PostpController)(this.intFrame).getView().getController()).width
+			// = 2;
 			((PostpController) (this.intFrame).getView().getController()).compose();
 			(intFrame).getView().getDrawingArea().repaint();
 		} else {
@@ -269,14 +300,18 @@ public class ContoursDiscontinuosElementResultsDialog extends JFrame {
 			this.state.getElementsPlotContoursViewState().setKeyValue(this.textField1.getText());
 			this.state.setFracDigits(this.precision.getSelectedIndex());
 			this.state.getScaleColorsViewState().setScaleContoursOnOff(true);
-			// ((PostpController)(this.intFrame).getView().getController()).width = 2;
+			// ((PostpController)(this.intFrame).getView().getController()).width
+			// = 2;
 			((PostpController) (this.intFrame).getView().getController()).compose();
 			(intFrame).getView().getDrawingArea().repaint();
 		}
 
 	}
 
-	public void showErrMessage(ActionEvent event) {
+	/**
+	 * Err message.
+	 */
+	public void showErrMessage() {
 		JOptionPane.showMessageDialog(this, "Set the X and Y fields at least!", "Error Message", JOptionPane.ERROR_MESSAGE);
 	}
 
