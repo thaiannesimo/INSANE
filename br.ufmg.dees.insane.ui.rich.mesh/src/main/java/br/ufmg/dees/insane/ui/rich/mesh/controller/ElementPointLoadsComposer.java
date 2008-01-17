@@ -25,7 +25,7 @@
  */
 package br.ufmg.dees.insane.ui.rich.mesh.controller;
 
-import java.awt.FontMetrics;
+import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.Point;
 import java.awt.geom.Point2D;
@@ -38,14 +38,12 @@ import br.ufmg.dees.insane.commons.visualizable.NodalLoadVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.NodalLoadDraw;
-import br.ufmg.dees.insane.draw.StringLoadDraw;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
 import br.ufmg.dees.insane.model.prep.mesh.load.MeshLoading;
 import br.ufmg.dees.insane.model.prep.mesh.load.MeshPointLoad;
-import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 
@@ -153,12 +151,16 @@ public class ElementPointLoadsComposer implements Composable {
 		double my = dpv.getDoublePointValue(4);
 		double mz = dpv.getDoublePointValue(5);
 
+		Color loadColor = loading.getColor();
 		IPoint3d p3d = pt;
 
 		if (fx != 0) {
-			NodalLoadDraw draw = new NodalLoadDraw.FX(p3d, this.view, "Fx= " + fx);
+			NodalLoadDraw draw = new NodalLoadDraw.FX(p3d, this.view, fx);
+			draw.setLabel("Fx= " + fx);
 			draw.setLabelAngle(0);
-			draw.setLoadColor(loading.getColor());
+			draw.setLoadColor(loadColor);
+			draw.setLabelOn(nodalLoadVisualizable.isLabelOn());
+			draw.setLabelSize(nodalLoadVisualizable.getLabelSize());
 			if (dpv.getDoublePointValue(0) > 0) {
 				draw.setAngle(0);
 			} else {
@@ -167,9 +169,12 @@ public class ElementPointLoadsComposer implements Composable {
 			elemPointLoadsDrawList.add(draw);
 		}
 		if (fy != 0) {
-			NodalLoadDraw draw = new NodalLoadDraw.FY(p3d, this.view, "Fy= " + fy);
+			NodalLoadDraw draw = new NodalLoadDraw.FY(p3d, this.view, fy);
+			draw.setLabel("Fy= " + fy);
 			draw.setLabelAngle(Math.PI / 2);
-			draw.setLoadColor(loading.getColor());
+			draw.setLoadColor(loadColor);
+			draw.setLabelOn(nodalLoadVisualizable.isLabelOn());
+			draw.setLabelSize(nodalLoadVisualizable.getLabelSize());
 			if (dpv.getDoublePointValue(1) > 0) {
 				draw.setAngle(0);
 			} else {
@@ -178,9 +183,12 @@ public class ElementPointLoadsComposer implements Composable {
 			elemPointLoadsDrawList.add(draw);
 		}
 		if (fz != 0) {
-			NodalLoadDraw draw = new NodalLoadDraw.FZ(p3d, this.view, "Fz= " + fz);
+			NodalLoadDraw draw = new NodalLoadDraw.FZ(p3d, this.view, fz);
+			draw.setLabel("Fz= " + fz);
 			draw.setLabelAngle(0);
-			draw.setLoadColor(loading.getColor());
+			draw.setLoadColor(loadColor);
+			draw.setLabelOn(nodalLoadVisualizable.isLabelOn());
+			draw.setLabelSize(nodalLoadVisualizable.getLabelSize());
 			if (dpv.getDoublePointValue(2) > 0) {
 				draw.setAngle(0);
 			} else {
@@ -189,9 +197,12 @@ public class ElementPointLoadsComposer implements Composable {
 			elemPointLoadsDrawList.add(draw);
 		}
 		if (mx != 0) {
-			NodalLoadDraw draw = new NodalLoadDraw.MX(p3d, this.view, "Mx= " + mx);
+			NodalLoadDraw draw = new NodalLoadDraw.MX(p3d, this.view, mx);
+			draw.setLabel("Mx= " + mx);
 			draw.setLabelAngle(0);
-			draw.setLoadColor(loading.getColor());
+			draw.setLoadColor(loadColor);
+			draw.setLabelOn(nodalLoadVisualizable.isLabelOn());
+			draw.setLabelSize(nodalLoadVisualizable.getLabelSize());
 			if (dpv.getDoublePointValue(3) > 0) {
 				draw.setAngle(0);
 			} else {
@@ -200,9 +211,12 @@ public class ElementPointLoadsComposer implements Composable {
 			elemPointLoadsDrawList.add(draw);
 		}
 		if (my != 0) {
-			NodalLoadDraw draw = new NodalLoadDraw.MY(p3d, this.view, "My= " + my);
+			NodalLoadDraw draw = new NodalLoadDraw.MY(p3d, this.view, my);
+			draw.setLabel("My= " + my);
 			draw.setLabelAngle(Math.PI / 2);
-			draw.setLoadColor(loading.getColor());
+			draw.setLoadColor(loadColor);
+			draw.setLabelOn(nodalLoadVisualizable.isLabelOn());
+			draw.setLabelSize(nodalLoadVisualizable.getLabelSize());
 			if (dpv.getDoublePointValue(4) > 0) {
 				draw.setAngle(0);
 			} else {
@@ -211,9 +225,12 @@ public class ElementPointLoadsComposer implements Composable {
 			elemPointLoadsDrawList.add(draw);
 		}
 		if (mz != 0) {
-			NodalLoadDraw draw = new NodalLoadDraw.MZ(p3d, this.view, "Mz= " + mz);
+			NodalLoadDraw draw = new NodalLoadDraw.MZ(p3d, this.view, mz);
+			draw.setLabel("Mz= " + mz);
 			draw.setLabelAngle(0);
-			draw.setLoadColor(loading.getColor());
+			draw.setLoadColor(loadColor);
+			draw.setLabelOn(nodalLoadVisualizable.isLabelOn());
+			draw.setLabelSize(nodalLoadVisualizable.getLabelSize());
 			if (dpv.getDoublePointValue(5) > 0) {
 				draw.setAngle(0);
 			} else {
@@ -231,27 +248,6 @@ public class ElementPointLoadsComposer implements Composable {
 		while (sts.hasNext()) {
 			NodalLoadDraw pointLoadDraw = (NodalLoadDraw) sts.next();
 			pointLoadDraw.draw(g);
-			
-			// Drawing the label
-			String loadTxt = (String) pointLoadDraw.getRepresents();
-			StringLoadDraw strLoad = new StringLoadDraw();
-			strLoad.setString(loadTxt);
-			Point po = InquiryView.getPointTransformed(this.view, pointLoadDraw.getVo());
-			strLoad.setCentre(po);
-			
-			if (pointLoadDraw.getAngle() == 0) {
-				FontMetrics metrics = g.getFontMetrics();
-				int txtWidth = metrics.stringWidth(loadTxt);
-				strLoad.setLocation(new Point(po.x - (17 + txtWidth), po.y + 15));
-			} else {
-				strLoad.setLocation(new Point(po.x + 17, po.y + 15));
-			}
-
-			strLoad.setLabelOn(nodalLoadVisualizable.isLabelOn());
-			strLoad.setFontSize(nodalLoadVisualizable.getLabelSize());
-			strLoad.setStrColor(pointLoadDraw.getLoadColor());
-			strLoad.setAngle(pointLoadDraw.getLabelAngle());
-			strLoad.draw(g);
 		}
 	}
 

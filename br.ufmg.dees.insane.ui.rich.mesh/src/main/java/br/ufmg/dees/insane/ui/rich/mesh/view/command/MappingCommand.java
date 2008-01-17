@@ -251,6 +251,7 @@ public class MappingCommand implements Command, Cloneable {
 		Lofting mapLofting = null;
 		int nppe = mapLofBilDialog.getPointsByElement();
 		int net  = mapLofBilDialog.getTranversePoints();
+		String shape = mapLofBilDialog.getElemShape();
 		int nBpts = region.getBoundary1().getNumberOfPoints();
 
 		if ((nppe == 4) || (nppe == 8)) {
@@ -276,7 +277,7 @@ public class MappingCommand implements Command, Cloneable {
 		// Making a face for each map element.
 		for (int i = 0; i < mapLofting.getMapElements().size(); i++) {
 			MapElement mapEl = mapLofting.getMapElements().get(i);
-			this.makeNewFace(mapEl);
+			this.makeNewFace(mapEl, shape);
 		}
 		
 		
@@ -335,6 +336,7 @@ public class MappingCommand implements Command, Cloneable {
 		
 		Trilinear mapTrilinear = null;
 		int nppe = mapTriLinearDialog.getPointsByElement();
+		String shape = mapTriLinearDialog.getElemShape();
 		int nBpts = region.getBoundary1().getNumberOfPoints();
 		
 		if ((nppe == 3) || (nppe == 6)) {
@@ -356,7 +358,7 @@ public class MappingCommand implements Command, Cloneable {
 		// Making a face for each map element.
 		for (int i = 0; i < mapTrilinear.getMapElements().size(); i++) {
 			MapElement mapEl = mapTrilinear.getMapElements().get(i);
-			this.makeNewFace(mapEl);
+			this.makeNewFace(mapEl, shape);
 		}
 		
 		// Update the model e the drawing area.
@@ -390,6 +392,7 @@ public class MappingCommand implements Command, Cloneable {
 		
 		Bilinear mapBilinear = null;
 		int nppe = mapLofBilDialog.getPointsByElement();
+		String shape = mapLofBilDialog.getElemShape();
 		int nB13pts = region.getBoundary1().getNumberOfPoints();
 		int nB24pts = region.getBoundary2().getNumberOfPoints();
 		
@@ -416,7 +419,7 @@ public class MappingCommand implements Command, Cloneable {
 		// Making a face for each map element.
 		for (int i = 0; i < mapBilinear.getMapElements().size(); i++) {
 			MapElement mapEl = mapBilinear.getMapElements().get(i);
-			this.makeNewFace(mapEl);
+			this.makeNewFace(mapEl, shape);
 		}
 		
 		// Update the model e the drawing area.
@@ -606,8 +609,9 @@ public class MappingCommand implements Command, Cloneable {
 	
 	/**
 	 * @param mapEl The map element.
+	 * @param shape The string that represents the shape of the element
 	 */
-	private void makeNewFace(MapElement mapEl) {
+	private void makeNewFace(MapElement mapEl, String shape) {
 		int ini, end;
 		
 		OpEulerME opME = new OpEulerME(this.dataStructure);
@@ -666,15 +670,26 @@ public class MappingCommand implements Command, Cloneable {
 		LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
 		heList = FaceTools.getHalfEdgesToFace(edgesList);
 		Face newFace = opMF.makeFace(heList);
-		newFace.setValue("FACETYPE", "AREA");
-		newFace.setValue("INCIDENCE", incidence);
 		Vertex vC = ComputationalGeometry.barycentre(dataStructure.getVerticesFace(newFace));
 		newFace.setValue("CENTER", vC.getCoords());
+		newFace.setValue("FACETYPE", "AREA");
+		newFace.setValue("SHAPE",  shape);
+		newFace.setValue("INCIDENCE", incidence);
 		if (!internalVertex.isEmpty()) {
 			newFace.setValue("INTVERTEX", internalVertex);
 		}
+		newFace.setValue("ANALYSISMODEL", null);
+		newFace.setValue("CROSSSECTION", null);
 		
-		// >>> Ver com Roque se precisa guardar em uma chave a forma do elemento <<<<
+		/* Just for remember >> the list of face's keys		
+			newFace.setValue("CENTER", IPoint3d);
+			newFace.setValue("FACETYPE",  "AREA");
+			newFace.setValue("SHAPE",  null);
+			newFace.setValue("INCIDENCE", incidence = ArrayList<String>);
+			newFace.setValue("INTVERTEX", internalVertex = ArrayList<String>);
+			newFace.setValue("ANALYSISMODEL", null);
+			newFace.setValue("CROSSSECTION", null);
+		*/
 
 		newFaceList.add(newFace);
 	}

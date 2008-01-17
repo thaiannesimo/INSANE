@@ -138,9 +138,6 @@ public class TriangulateCommand implements Command, Cloneable {
 				tempEdgesList.add(ed2); 
 				tempEdgesList.add(ed3);
 
-				
-
-
 				// Making the list of vertex to the new face.
 				ArrayList<Vertex> vertexFace = new ArrayList<Vertex>();
 				vertexFace.add(vS); vertexFace.add(vNext); vertexFace.add(vC);
@@ -157,12 +154,27 @@ public class TriangulateCommand implements Command, Cloneable {
 				
 				// Making the new face.
 				OpEulerMF opMF = new OpEulerMF(dataStructure);
-				Face face = opMF.makeFace(heList);
+				Face newFace = opMF.makeFace(heList);
 				IPoint3d pc = (ComputationalGeometry.barycentre(vertexFace)).getCoords();
-				face.setValue("FACETYPE", "AREA");
-				face.setValue("INCIDENCE", incidence);
-				face.setValue("CENTER", pc);
-				newFacesList.add(face);
+				newFace.setValue("CENTER", pc);
+				newFace.setValue("FACETYPE", "AREA");
+				newFace.setValue("SHAPE",  "T3");
+				newFace.setValue("INCIDENCE", incidence);
+				newFace.setValue("INTVERTEX", null);
+				newFace.setValue("ANALYSISMODEL", null);
+				newFace.setValue("CROSSSECTION", null);
+
+				newFacesList.add(newFace);
+				
+				/* Just for remember >> the list of face's keys		
+					newFace.setValue("CENTER", IPoint3d);
+					newFace.setValue("FACETYPE",  "AREA");
+					newFace.setValue("SHAPE",  null);
+					newFace.setValue("INCIDENCE", incidence = ArrayList<String>);
+					newFace.setValue("INTVERTEX", internalVertex = ArrayList<String>);
+					newFace.setValue("ANALYSISMODEL", null);
+					newFace.setValue("CROSSSECTION", null);
+				 */
 			}
 			
 			// Finishing the command.

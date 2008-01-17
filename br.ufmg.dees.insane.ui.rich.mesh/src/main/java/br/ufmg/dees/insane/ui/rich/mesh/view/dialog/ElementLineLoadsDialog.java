@@ -1087,7 +1087,6 @@ public class ElementLineLoadsDialog extends JDialog implements ActionListener {
     	}
      	
      	/** {@inheritDoc} */
-     	@Override
 		public boolean isCellEditable(int r, int c) {
         	if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg1"))) { // Viga
         		// Only Fy, Mz
@@ -1107,7 +1106,13 @@ public class ElementLineLoadsDialog extends JDialog implements ActionListener {
         	} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg6"))) { // Treliça Espacial
         		// Only Fx, Fy, Fz
         		return c == 4 || c == 5 || c == 6;
-        	}
+        	}  else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg7"))) { // Estado Plano de Tensão
+			   // Only Fx, Fy
+				return c == 4 || c == 5;
+			} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg8"))) { // Estado Plano de Deformação
+				   // Only Fx, Fy
+				return c == 4 || c == 5;				
+			}
         	return false;
      	}
     	

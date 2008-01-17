@@ -108,6 +108,8 @@ public class ModelLoadingListDialog2 extends JDialog implements ActionListener {
 		container = getContentPane();
 		container.add(BorderLayout.NORTH, getMainPanel());
 		container.add(BorderLayout.SOUTH, getButtonsPanel());
+		
+		this.verifyExistentLoadings();
 	}
 
 // ****************************************************************************
@@ -726,6 +728,20 @@ public class ModelLoadingListDialog2 extends JDialog implements ActionListener {
 			}
 		}
 	}
+	
+// ****************************************************************************
+	
+	/**
+	 * This method verifies if the model already has a loading.
+	 * If not, the "Self weight" loading is added.
+	 */
+	private void verifyExistentLoadings() {
+		ArrayList<MeshLoading> loadingList = this.meshModel.getLoadingList();
+		if (loadingList.isEmpty()) {
+			this.txtfLoadingName.setText(bundle.getString("dlgLoading_msg6"));
+			this.addLoading();
+		}
+	}	
 
 // ****************************************************************************
 

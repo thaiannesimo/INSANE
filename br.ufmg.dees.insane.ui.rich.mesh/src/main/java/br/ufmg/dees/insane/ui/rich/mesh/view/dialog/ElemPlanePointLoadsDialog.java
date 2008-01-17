@@ -37,6 +37,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.text.NumberFormat;
 import java.util.ArrayList;
+import java.util.LinkedList;
 import java.util.Locale;
 import java.util.ResourceBundle;
 
@@ -98,7 +99,6 @@ public class ElemPlanePointLoadsDialog extends JDialog implements ActionListener
 	private final ArrayList<Face>		elementList;
 	private final String				gAnalysisType;
 	private int							loadingIndex		= 0;
-	private int							vRef				= 1;
 	private JTable						tablePointLoads;
 	private DTableModel					tableModel;
 	private String[]					columnName;
@@ -547,15 +547,20 @@ public class ElemPlanePointLoadsDialog extends JDialog implements ActionListener
 					double x = Double.parseDouble((String) tablePointLoads.getModel().getValueAt(i, 1));
 					double y = Double.parseDouble((String) tablePointLoads.getModel().getValueAt(i, 2));
 					double z = Double.parseDouble((String) tablePointLoads.getModel().getValueAt(i, 3));
-					mpl.setCoord(x, y, z);
+					IPoint3d p3d = new IPoint3d(x, y, z);
 					
-					DoublePointValues dpv = new DoublePointValues();
-					for (int j = 4; j <= 9; j++) {
-						double value = Double.parseDouble((String) tablePointLoads.getModel().getValueAt(i, j));
-						dpv.addPointValue(value);
+					if (this.verifyPointOnPlane(p3d, elem)) {
+						DoublePointValues dpv = new DoublePointValues();
+						for (int j = 4; j <= 9; j++) {
+							double value = Double.parseDouble((String) tablePointLoads.getModel().getValueAt(i, j));
+							dpv.addPointValue(value);
+						}
+						mpl.setCoord(x, y, z);
+						mpl.setLoad(dpv);
+					} else {
+						String msg = bundle.getString("dlgElPtLoads_msg5");
+						JOptionPane.showMessageDialog(this, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
 					}
-					mpl.setLoad(dpv);
-
 				}
 			} catch (Exception ex) {
 				Toolkit.getDefaultToolkit().beep();
@@ -567,6 +572,70 @@ public class ElemPlanePointLoadsDialog extends JDialog implements ActionListener
     		controller.composeOnlyLoads();
     		intFrame.getView().getDrawingArea().repaint();
 		}
+	}
+	
+// ****************************************************************************
+	
+	/**
+	 * Verifies if the point is on face's plane.
+	 * @param p3d The point to be search
+	 * @param face The face
+	 * @return ptOnPlane
+	 */
+	private boolean verifyPointOnPlane(IPoint3d p3d, Face face) {
+		
+		IPoint3d pc = (IPoint3d) face.getValue("CENTER");
+		IPoint3d pn = this.getNormalVector(face, pc);
+		
+		double xc = pc.getX();
+		double yc = pc.getY();
+		double zc = pc.getZ();
+		
+		double xn = pn.getX();
+		double yn = pn.getY();
+		double zn = pn.getZ();
+		
+		double soma = xn * (xc - p3d.getX()) + yn * (yc - p3d.getY()) + zn * (zc - p3d.getZ());
+
+		boolean ptOnPlane;
+		if (soma == 0.0) {
+			ptOnPlane = true;
+		} else {
+			ptOnPlane = false;
+		}
+		System.out.println("Normal = " + xn + "," + yn + "," + zn + "  soma= " + soma);
+	
+		return ptOnPlane;
+	}
+	
+// ****************************************************************************
+	
+	/**
+	 * Return the normal vector of a face.
+	 * @param face The element
+	 * @param pc The center of the face
+	 * @return pNormal
+	 */
+	private IPoint3d getNormalVector(Face face, IPoint3d pc) {
+		LinkedList<Vertex> vertexList = meshModel.getDataStructure().getVerticesFace(face);
+		IPoint3d p0 = vertexList.get(0).getCoords();
+		IPoint3d p1 = vertexList.get(1).getCoords();
+		
+		double u1 = p0.getX() - pc.getX();
+		double u2 = p0.getY() - pc.getY();
+		double u3 = p0.getZ() - pc.getZ();
+		
+		double v1 = p1.getX() - pc.getX();
+		double v2 = p1.getY() - pc.getY();
+		double v3 = p1.getZ() - pc.getZ();
+			
+		double x = (u2 * v3) - (u3 * v2);
+		double y = (u3 * v1) - (u1 * v3);
+		double z = (u1 * v2) - (u2 * v1);
+		
+		IPoint3d pNormal = new IPoint3d(x, y, z);
+		
+		return pNormal;
 	}
 
 // ****************************************************************************
@@ -711,6 +780,12 @@ public class ElemPlanePointLoadsDialog extends JDialog implements ActionListener
 			} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg6"))) { // Treliça Espacial
 				// Only Fx, Fy, Fz
 				return c == 1 || c == 2 || c == 3 || c == 4 || c == 5 || c == 6;
+			} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg7"))) { // Estado Plano de Tensão
+			   // Only Fx, Fy
+				return c == 1 || c == 2 || c == 3 || c == 4 || c == 5;
+			} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg8"))) { // Estado Plano de Deformação
+				   // Only Fx, Fy
+				return c == 1 || c == 2 || c == 3 || c == 4 || c == 5;				
 			}
 			return false;
 		}

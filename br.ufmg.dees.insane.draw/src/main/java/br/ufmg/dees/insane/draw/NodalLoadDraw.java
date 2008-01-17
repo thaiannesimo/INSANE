@@ -29,13 +29,12 @@ import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Font;
 import java.awt.FontMetrics;
-import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.Point;
 import java.awt.Polygon;
 import java.awt.Rectangle;
 import java.awt.Shape;
-import java.awt.Stroke;
+import java.awt.geom.AffineTransform;
 import java.util.ArrayList;
 import java.util.Vector;
 
@@ -48,8 +47,9 @@ import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IPoint3d;
 
 /**
- * @author Flavio Fonseca, Roque Pitangueira, Samuel Penna
+ * @author Flavio Fonseca, Roque Pitangueira, Samuel Penna, Reginaldo Ferreira
  * @since April 2004
+ * @version 15/01/2008
  */
 public abstract class NodalLoadDraw extends Draw {
 
@@ -159,16 +159,9 @@ public abstract class NodalLoadDraw extends Draw {
 			g2.fill(s5);
 
 			g2.setColor(this.getLoadColor());
-
-			Stroke stk = g2.getStroke();
-
-			g2.setStroke(new BasicStroke((float) 2.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-			g2.drawLine(p0.x, p0.y, p6.x, p6.y);
-
-			g2.setStroke(stk);
-
 			g2.setStroke(new BasicStroke((float) 1.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-
+			
+			g2.drawLine(p0.x, p0.y, p6.x, p6.y);
 			g2.drawLine(p1.x, p1.y, p2.x, p2.y);
 			g2.drawLine(p1.x, p1.y, p3.x, p3.y);
 			g2.drawLine(p1.x, p1.y, p4.x, p4.y);
@@ -182,7 +175,9 @@ public abstract class NodalLoadDraw extends Draw {
 
 			g2.rotate(-this.getAngle(), p1.x, p1.y);
 
-			drawLabel(g2, p0);
+			if (this.isLabelOn()) {
+				drawLabel(g2);
+			}
 		}
 
 		/** {@inheritDoc} */
@@ -280,16 +275,9 @@ public abstract class NodalLoadDraw extends Draw {
 			g2.fill(s5);
 
 			g2.setColor(this.getLoadColor());
-
-			Stroke stk = g2.getStroke();
-
-			g2.setStroke(new BasicStroke((float) 2.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-			g2.drawLine(p0.x, p0.y, p6.x, p6.y);
-
-			g2.setStroke(stk);
-
 			g2.setStroke(new BasicStroke((float) 1.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-
+			
+			g2.drawLine(p0.x, p0.y, p6.x, p6.y);
 			g2.drawLine(p1.x, p1.y, p2.x, p2.y);
 			g2.drawLine(p1.x, p1.y, p3.x, p3.y);
 			g2.drawLine(p1.x, p1.y, p4.x, p4.y);
@@ -303,7 +291,9 @@ public abstract class NodalLoadDraw extends Draw {
 
 			g2.rotate(-this.getAngle(), p1.x, p1.y);
 
-			drawLabel(g2, p0);
+			if (this.isLabelOn()) {
+				drawLabel(g2);
+			}
 		}
 
 		/** {@inheritDoc} */
@@ -401,16 +391,9 @@ public abstract class NodalLoadDraw extends Draw {
 			g2.fill(s5);
 
 			g2.setColor(this.getLoadColor());
-
-			Stroke stk = g2.getStroke();
-
-			g2.setStroke(new BasicStroke((float) 2.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-			g2.drawLine(p0.x, p0.y, p6.x, p6.y);
-
-			g2.setStroke(stk);
-
 			g2.setStroke(new BasicStroke((float) 1.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-
+			
+			g2.drawLine(p0.x, p0.y, p6.x, p6.y);
 			g2.drawLine(p1.x, p1.y, p2.x, p2.y);
 			g2.drawLine(p1.x, p1.y, p3.x, p3.y);
 			g2.drawLine(p1.x, p1.y, p4.x, p4.y);
@@ -424,7 +407,9 @@ public abstract class NodalLoadDraw extends Draw {
 
 			g2.rotate(-this.getAngle(), p1.x, p1.y);
 
-			drawLabel(g2, p0);
+			if (this.isLabelOn()) {
+				drawLabel(g2);
+			}
 		}
 
 		/** {@inheritDoc} */
@@ -559,16 +544,9 @@ public abstract class NodalLoadDraw extends Draw {
 			g2.fill(sb2);
 
 			g2.setColor(this.getLoadColor());
-
-			Stroke stk = g2.getStroke();
-
-			g2.setStroke(new BasicStroke((float) 2.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-
-			g2.drawLine(p0.x, p0.y, p11.x, p11.y);
-
-			g2.setStroke(stk);
 			g2.setStroke(new BasicStroke((float) 1.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
 
+			g2.drawLine(p0.x, p0.y, p11.x, p11.y);
 			g2.drawLine(p1.x, p1.y, p2.x, p2.y);
 			g2.drawLine(p1.x, p1.y, p3.x, p3.y);
 			g2.drawLine(p1.x, p1.y, p4.x, p4.y);
@@ -590,7 +568,9 @@ public abstract class NodalLoadDraw extends Draw {
 
 			g2.rotate(-this.getAngle(), p1.x, p1.y);
 
-			drawLabel(g2, p0);
+			if (this.isLabelOn()) {
+				drawLabel(g2);
+			}
 		}
 
 		/** {@inheritDoc} */
@@ -725,15 +705,9 @@ public abstract class NodalLoadDraw extends Draw {
 			g2.fill(sb2);
 
 			g2.setColor(this.getLoadColor());
-
-			Stroke stk = g2.getStroke();
-			g2.setStroke(new BasicStroke((float) 2.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-
-			g2.drawLine(p0.x, p0.y, p11.x, p11.y);
-
-			g2.setStroke(stk);
 			g2.setStroke(new BasicStroke((float) 1.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
 
+			g2.drawLine(p0.x, p0.y, p11.x, p11.y);
 			g2.drawLine(p1.x, p1.y, p2.x, p2.y);
 			g2.drawLine(p1.x, p1.y, p3.x, p3.y);
 			g2.drawLine(p1.x, p1.y, p4.x, p4.y);
@@ -755,7 +729,9 @@ public abstract class NodalLoadDraw extends Draw {
 
 			g2.rotate(-this.getAngle(), p1.x, p1.y);
 
-			drawLabel(g2, p0);
+			if (this.isLabelOn()) {
+				drawLabel(g2);
+			}
 		}
 
 		/** {@inheritDoc} */
@@ -780,7 +756,6 @@ public abstract class NodalLoadDraw extends Draw {
 		public MZ(IPoint3d vo, IView view, Object represents) {
 			this.setVo(vo);
 			this.setView(view);
-			// this.rotationMatrix = new IMatrix(3,3);
 			this.setRepresents(represents);
 		}
 
@@ -890,15 +865,9 @@ public abstract class NodalLoadDraw extends Draw {
 			g2.fill(sb2);
 
 			g2.setColor(this.getLoadColor());
-
-			Stroke stk = g2.getStroke();
-			g2.setStroke(new BasicStroke((float) 2.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-
-			g2.drawLine(p0.x, p0.y, p11.x, p11.y);
-
-			g2.setStroke(stk);
 			g2.setStroke(new BasicStroke((float) 1.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
 
+			g2.drawLine(p0.x, p0.y, p11.x, p11.y);
 			g2.drawLine(p1.x, p1.y, p2.x, p2.y);
 			g2.drawLine(p1.x, p1.y, p3.x, p3.y);
 			g2.drawLine(p1.x, p1.y, p4.x, p4.y);
@@ -920,7 +889,9 @@ public abstract class NodalLoadDraw extends Draw {
 
 			g2.rotate(-this.getAngle(), p1.x, p1.y);
 
-			drawLabel(g2, p0);
+			if (this.isLabelOn()) {
+				drawLabel(g2);
+			}
 		}
 
 		/** {@inheritDoc} */
@@ -946,41 +917,37 @@ public abstract class NodalLoadDraw extends Draw {
 	public void setLoadColor(Color loadColor) {
 		this.loadColor = loadColor;
 	}
-
+	
+//  ****************************************************************************
+	
 	/**
 	 * Drawing the label.
-	 * @param g2 g2
-	 * @param p p
+	 * @param g2 The Graphics
 	 */
-	protected void drawLabel(Graphics g2, Point p) {
-		if (this.isLabelOn()) {
-			int x = p.x;
-			int y = p.y;
-			int width = this.getSize().width / 2;
-			int height = this.getSize().height / 2;
+	protected void drawLabel(Graphics2D g2) {
+		Point pLabel = this.transform(vo);
+		int x = pLabel.x;
+		int y = pLabel.y;
+		int xc, yc;
 
-			g2.setColor(this.getLabelColor());
-			g2.setFont(new Font(this.getLabelFont(), this.getLabelStyle(), this.getLabelSize()));
+		g2.setColor(this.getLoadColor());
+		g2.setFont(new Font(this.getLabelFont(), this.getLabelStyle(), this.getLabelSize()));
+		
+		if (this.getAngle() == 0) {
 			FontMetrics metrics = g2.getFontMetrics();
 			int txtWidth = metrics.stringWidth(this.getLabel());
-			int txtHeight = metrics.getHeight();
-			switch (this.getLabelPlace()) {
-			case 1:
-				g2.drawString(this.getLabel(), x + txtWidth / 2, y - 3 * height);
-				break;
-			case 2:
-				g2.drawString(this.getLabel(), x - txtWidth / 2, y + height + txtHeight);
-				break;
-			case 3:
-				g2.drawString(this.getLabel(), x + width, y);
-				break;
-			case 4:
-				g2.drawString(this.getLabel(), x - width - txtWidth, y);
-				break;
-			default:
-				break;
-			}
+			xc = x - (17 + txtWidth);
+			yc = y - 3;
+		} else {
+			xc = x + 17;
+			yc = y - 3;
 		}
+		
+		AffineTransform saved = g2.getTransform();
+		AffineTransform rotate = AffineTransform.getRotateInstance(this.getLabelAngle() * -1, x, y);
+		g2.transform(rotate);
+		g2.drawString(this.getLabel(), xc, yc);
+		g2.setTransform(saved);
 	}
 	
 //  ****************************************************************************

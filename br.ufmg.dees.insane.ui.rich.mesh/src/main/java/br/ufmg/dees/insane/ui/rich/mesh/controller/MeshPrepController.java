@@ -171,7 +171,6 @@ public class MeshPrepController extends Controller {
 	/** Composes the lists of draws. */
 	@Override
 	public void compose() {
-		System.out.println("MeshController > compose.");
 		Iterator<Composable> it = this.getComposers().iterator();
 		while (it.hasNext()) {
 			Composable composable = it.next();

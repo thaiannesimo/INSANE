@@ -110,7 +110,7 @@ public class MeshPrepModel extends PrepModel implements Serializable {
 //  ****************************************************************************
 	
 	public ArrayList<MeshLoading> getLoadingList(){
-		return (loadings);
+		return loadings;
 	}
 
 

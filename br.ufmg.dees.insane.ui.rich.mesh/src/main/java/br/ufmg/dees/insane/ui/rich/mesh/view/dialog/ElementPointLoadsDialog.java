@@ -764,25 +764,27 @@ public class ElementPointLoadsDialog extends JDialog implements ActionListener {
 			if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg1"))) { // Viga
 				// Only Fy, Mz
 				return c == 5 || c == 9;
-			} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg2"))) { // Pórtico
-																								// Plano
+			} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg2"))) { // Pórtico Plano
 				// Only Fx, Fy, Mz
 				return c == 4 || c == 5 || c == 9;
-			} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg3"))) { // Treliça
-																								// Plana
+			} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg3"))) { // Treliça Plana
 				// Only Fx, Fy
 				return c == 4 || c == 5;
 			} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg4"))) { // Grelha
 				// Only Fy, Mx, Mz
 				return c == 5 || c == 7 || c == 9;
-			} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg5"))) { // Pórtico
-																								// Espacial
+			} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg5"))) { // Pórtico Espacial
 				// Only Fx, Fy, Fz, Mx, My, Mz
 				return c == 4 || c == 5 || c == 6 || c == 7 || c == 8 || c == 9;
-			} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg6"))) { // Treliça
-																								// Espacial
+			} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg6"))) { // Treliça Espacial
 				// Only Fx, Fy, Fz
 				return c == 4 || c == 5 || c == 6;
+			}  else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg7"))) { // Estado Plano de Tensão
+			   // Only Fx, Fy
+				return c == 4 || c == 5;
+			} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg8"))) { // Estado Plano de Deformação
+				   // Only Fx, Fy
+				return c == 4 || c == 5;				
 			}
 			return false;
 		}

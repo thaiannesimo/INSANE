@@ -52,6 +52,10 @@ public class GlobalAnalysisModelDialog extends SimpleDialog {
 
 // ****************************************************************************
 
+	/**
+	 * Default constructor.
+	 * @param parent The InsaneInterface
+	 */
 	public GlobalAnalysisModelDialog(InsaneInterface parent) {
 		this.frame = parent;
 		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
@@ -67,6 +71,8 @@ public class GlobalAnalysisModelDialog extends SimpleDialog {
 		analysisType.addItem(bundle.getString("dlgAnalysis_msg4"));
 		analysisType.addItem(bundle.getString("dlgAnalysis_msg5"));
 		analysisType.addItem(bundle.getString("dlgAnalysis_msg6"));
+		analysisType.addItem(bundle.getString("dlgAnalysis_msg7"));
+		analysisType.addItem(bundle.getString("dlgAnalysis_msg8"));
 		analysisType.setPreferredSize(new Dimension(180, 26));
 		analysisType.setSelectedIndex(1);
 
@@ -81,6 +87,10 @@ public class GlobalAnalysisModelDialog extends SimpleDialog {
 
 // ****************************************************************************
 
+	/**
+	 * Shows the dialog.
+	 * @return super.showDialog(frame, bundle.getString("dlgAnalysis_msg0"))
+	 */
 	public int showDialog() {
 		return super.showDialog(frame, bundle.getString("dlgAnalysis_msg0"));
 	}
@@ -110,6 +120,12 @@ public class GlobalAnalysisModelDialog extends SimpleDialog {
 			case 5: // Treliça Espacial
 				analysisModel = bundle.getString("dlgAnalysis_msg6");
 				break;
+			case 6: // Estado Plano de Tensão
+				analysisModel = bundle.getString("dlgAnalysis_msg7");
+				break;
+			case 7: // Estado Plano de Deformação
+				analysisModel = bundle.getString("dlgAnalysis_msg8");
+				break;				
 			default:
 				break;
 		}
@@ -117,7 +133,10 @@ public class GlobalAnalysisModelDialog extends SimpleDialog {
 
 // ****************************************************************************
 
-	/** Returns the analysisModel variable. */
+	/** 
+	 * Returns the analysisModel variable.
+	 * @return analysisModel
+	 */
 	public String getAnalysisModel() {
 		return this.analysisModel;
 	}

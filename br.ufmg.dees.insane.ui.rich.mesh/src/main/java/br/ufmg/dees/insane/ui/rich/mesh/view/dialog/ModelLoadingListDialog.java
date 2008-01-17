@@ -54,10 +54,10 @@ public class ModelLoadingListDialog extends JDialog implements ActionListener {
 	private static final long		serialVersionUID	= 1L;
 	public static final int			OK_OPTION			= 0;
 	public static final int			CANCEL_OPTION		= 1;
-	private JButton					Btn_Close;
-	private JButton					btn_AddLoading, btn_RemoveLoading;
-	private JButton					btn_AddComb, btn_RemoveComb, btn_ModifyComb;
-	private JTextField				txtf_LoadingName;
+	private JButton					btnClose;
+	private JButton					btnAddLoading, btnRemoveLoading;
+	private JButton					btnAddComb, btnRemoveComb, btnModifyComb;
+	private JTextField				txtfLoadingName;
 	private JList					loadingList, combinationList;
 	private InternalInterfaceMesh	intFrame;
 	private InsaneInterface			frame;
@@ -69,13 +69,17 @@ public class ModelLoadingListDialog extends JDialog implements ActionListener {
 	private int						loadingIndex		= 0;
 	private int						combIndex			= 0;
 	private int						loadCaseIndex		= 0;
-	private JComboBox				cmb_LoadType;
+	private JComboBox				cmbLoadType;
 	private JTable					tableLoadCase;
 	private DTableModel				loadCaseTabModel;
 	private String[]				columnName;
 
 // ****************************************************************************
 
+	/**
+	 * Default constructor.
+	 * @param parent The InternalInterfaceMesh
+	 */
 	public ModelLoadingListDialog(InternalInterfaceMesh parent) {
 		this.intFrame = parent;
 		this.frame = (InsaneInterface) intFrame.getOwner();
@@ -103,6 +107,8 @@ public class ModelLoadingListDialog extends JDialog implements ActionListener {
 		container = getContentPane();
 		container.add(BorderLayout.NORTH, getMainPanel());
 		container.add(BorderLayout.SOUTH, getButtonsPanel());
+		
+		this.verifyExistentLoadings();
 	}
 
 // ****************************************************************************
@@ -116,7 +122,7 @@ public class ModelLoadingListDialog extends JDialog implements ActionListener {
 		mainPanel.add(getLoadingPanel());
 		mainPanel.add(getCombinationPanel());
 		mainPanel.add(getLoadCasePanel());
-
+		
 		return mainPanel;
 	}
 
@@ -145,26 +151,26 @@ public class ModelLoadingListDialog extends JDialog implements ActionListener {
 		loadingPanel1.setLayout(new FlowLayout(FlowLayout.LEFT, 10, 5));
 		this.setDimensionComponent(loadingPanel1, dimLoadingPanel1);
 
-		cmb_LoadType = new JComboBox();
-		cmb_LoadType.addItem(bundle.getString("dlgLoading_msg5")); // Nenhum
-		cmb_LoadType.addItem(bundle.getString("dlgLoading_msg6")); // Peso
+		cmbLoadType = new JComboBox();
+		cmbLoadType.addItem(bundle.getString("dlgLoading_msg5")); // Nenhum
+		cmbLoadType.addItem(bundle.getString("dlgLoading_msg6")); // Peso
 																	// Próprio
-		cmb_LoadType.addItem(bundle.getString("dlgLoading_msg7")); // Permanente
-		cmb_LoadType.addItem(bundle.getString("dlgLoading_msg8")); // Sobrecarga
-		cmb_LoadType.addItem(bundle.getString("dlgLoading_msg9")); // Vento
-		cmb_LoadType.addItem(bundle.getString("dlgLoading_msg10")); // Dinámico
-		cmb_LoadType.addItem(bundle.getString("dlgLoading_msg11")); // Sismo
-		cmb_LoadType.addItem(bundle.getString("dlgLoading_msg12")); // Neve
-		cmb_LoadType.addItem(bundle.getString("dlgLoading_msg13")); // Outro
-		cmb_LoadType.setPreferredSize(dimLoadingComboBox);
-		cmb_LoadType.setSelectedIndex(0);
-		cmb_LoadType.addActionListener(this);
+		cmbLoadType.addItem(bundle.getString("dlgLoading_msg7")); // Permanente
+		cmbLoadType.addItem(bundle.getString("dlgLoading_msg8")); // Sobrecarga
+		cmbLoadType.addItem(bundle.getString("dlgLoading_msg9")); // Vento
+		cmbLoadType.addItem(bundle.getString("dlgLoading_msg10")); // Dinámico
+		cmbLoadType.addItem(bundle.getString("dlgLoading_msg11")); // Sismo
+		cmbLoadType.addItem(bundle.getString("dlgLoading_msg12")); // Neve
+		cmbLoadType.addItem(bundle.getString("dlgLoading_msg13")); // Outro
+		cmbLoadType.setPreferredSize(dimLoadingComboBox);
+		cmbLoadType.setSelectedIndex(0);
+		cmbLoadType.addActionListener(this);
 
-		txtf_LoadingName = new JTextField(bundle.getString("dlgLoading_msg5"));
-		this.setDimensionComponent(txtf_LoadingName, dimLoadingName);
+		txtfLoadingName = new JTextField(bundle.getString("dlgLoading_msg5"));
+		this.setDimensionComponent(txtfLoadingName, dimLoadingName);
 
-		loadingPanel1.add(cmb_LoadType);
-		loadingPanel1.add(txtf_LoadingName);
+		loadingPanel1.add(cmbLoadType);
+		loadingPanel1.add(txtfLoadingName);
 
 		return loadingPanel1;
 	}
@@ -218,22 +224,22 @@ public class ModelLoadingListDialog extends JDialog implements ActionListener {
 		panel2b.setLayout(new BoxLayout(panel2b, BoxLayout.Y_AXIS));
 		this.setDimensionComponent(panel2b, dimLoadingPanel2b);
 
-		btn_AddLoading = new JButton(bundle.getString("btnAdd"));
-		this.setDimensionComponent(btn_AddLoading, dimLoadingButtons);
-		btn_AddLoading.addActionListener(this);
+		btnAddLoading = new JButton(bundle.getString("btnAdd"));
+		this.setDimensionComponent(btnAddLoading, dimLoadingButtons);
+		btnAddLoading.addActionListener(this);
 
-		btn_RemoveLoading = new JButton(bundle.getString("btnRemove"));
-		this.setDimensionComponent(btn_RemoveLoading, dimLoadingButtons);
-		btn_RemoveLoading.addActionListener(this);
+		btnRemoveLoading = new JButton(bundle.getString("btnRemove"));
+		this.setDimensionComponent(btnRemoveLoading, dimLoadingButtons);
+		btnRemoveLoading.addActionListener(this);
 
-		panel2b.add(btn_AddLoading);
+		panel2b.add(btnAddLoading);
 		panel2b.add(this.includeSpace());
-		panel2b.add(btn_RemoveLoading);
+		panel2b.add(btnRemoveLoading);
 
 		if (meshModel.getLoadingList().isEmpty()) {
-			btn_RemoveLoading.setEnabled(false);
+			btnRemoveLoading.setEnabled(false);
 		} else {
-			btn_RemoveLoading.setEnabled(true);
+			btnRemoveLoading.setEnabled(true);
 		}
 
 		// ----------------------------------------------------------------------
@@ -297,38 +303,38 @@ public class ModelLoadingListDialog extends JDialog implements ActionListener {
 		combPanel1b.setLayout(new BoxLayout(combPanel1b, BoxLayout.Y_AXIS));
 		this.setDimensionComponent(combPanel1b, dimCombPanel1b);
 
-		btn_AddComb = new JButton(bundle.getString("btnAdd..."));
-		this.setDimensionComponent(btn_AddComb, dimCombButtons);
-		btn_AddComb.addActionListener(this);
+		btnAddComb = new JButton(bundle.getString("btnAdd..."));
+		this.setDimensionComponent(btnAddComb, dimCombButtons);
+		btnAddComb.addActionListener(this);
 
-		btn_RemoveComb = new JButton(bundle.getString("btnRemove..."));
-		this.setDimensionComponent(btn_RemoveComb, dimCombButtons);
-		btn_RemoveComb.addActionListener(this);
+		btnRemoveComb = new JButton(bundle.getString("btnRemove..."));
+		this.setDimensionComponent(btnRemoveComb, dimCombButtons);
+		btnRemoveComb.addActionListener(this);
 
-		btn_ModifyComb = new JButton(bundle.getString("btnModify"));
-		this.setDimensionComponent(btn_ModifyComb, dimCombButtons);
-		btn_ModifyComb.addActionListener(this);
+		btnModifyComb = new JButton(bundle.getString("btnModify"));
+		this.setDimensionComponent(btnModifyComb, dimCombButtons);
+		btnModifyComb.addActionListener(this);
 
-		combPanel1b.add(btn_AddComb);
+		combPanel1b.add(btnAddComb);
 		combPanel1b.add(this.includeSpace());
-		combPanel1b.add(btn_ModifyComb);
+		combPanel1b.add(btnModifyComb);
 		combPanel1b.add(this.includeSpace());
-		combPanel1b.add(btn_RemoveComb);
+		combPanel1b.add(btnRemoveComb);
 
 		if (meshModel.getLoadingList().isEmpty()) {
-			btn_AddComb.setEnabled(false);
-			btn_RemoveComb.setEnabled(false);
-			btn_ModifyComb.setEnabled(false);
+			btnAddComb.setEnabled(false);
+			btnRemoveComb.setEnabled(false);
+			btnModifyComb.setEnabled(false);
 		} else {
-			btn_AddComb.setEnabled(true);
+			btnAddComb.setEnabled(true);
 		}
 
 		if (meshModel.getLoadCombinationsList().isEmpty()) {
-			btn_RemoveComb.setEnabled(false);
-			btn_ModifyComb.setEnabled(false);
+			btnRemoveComb.setEnabled(false);
+			btnModifyComb.setEnabled(false);
 		} else {
-			btn_RemoveComb.setEnabled(true);
-			btn_ModifyComb.setEnabled(true);
+			btnRemoveComb.setEnabled(true);
+			btnModifyComb.setEnabled(true);
 		}
 
 		// ----------------------------------------------------------------------
@@ -405,15 +411,15 @@ public class ModelLoadingListDialog extends JDialog implements ActionListener {
 	private JPanel getButtonsPanel() {
 		Dimension dimButtons = new Dimension(100, 25);
 
-		Btn_Close = new JButton(bundle.getString("btnClose"));
-		this.setDimensionComponent(Btn_Close, dimButtons);
-		Btn_Close.addActionListener(this);
-		getRootPane().setDefaultButton(Btn_Close);
+		btnClose = new JButton(bundle.getString("btnClose"));
+		this.setDimensionComponent(btnClose, dimButtons);
+		btnClose.addActionListener(this);
+		getRootPane().setDefaultButton(btnClose);
 
 		JPanel panelButtons = new JPanel();
 		this.setDimensionComponent(panelButtons, new Dimension(w, 35));
 		panelButtons.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 5));
-		panelButtons.add(Btn_Close);
+		panelButtons.add(btnClose);
 
 		return panelButtons;
 	}
@@ -501,7 +507,7 @@ public class ModelLoadingListDialog extends JDialog implements ActionListener {
 
 	/** Adds a new loading to a FEM Model */
 	private void addLoading() {
-		String label = this.txtf_LoadingName.getText();
+		String label = this.txtfLoadingName.getText();
 
 		if (!label.equalsIgnoreCase(bundle.getString("dlgLoading_msg5"))) {
 			MeshLoading newLoading = new MeshLoading();
@@ -516,8 +522,8 @@ public class ModelLoadingListDialog extends JDialog implements ActionListener {
 			loadingList.setSelectedValue(loadingIndex, true);
 			loadingIndex = loadingList.getSelectedIndex();
 
-			btn_RemoveLoading.setEnabled(true);
-			btn_AddComb.setEnabled(true);
+			btnRemoveLoading.setEnabled(true);
+			btnAddComb.setEnabled(true);
 		} else {
 			String msg = bundle.getString("dlgLoading_msg37");
 			frame.getStatusBar().addText(msg);
@@ -555,10 +561,10 @@ public class ModelLoadingListDialog extends JDialog implements ActionListener {
 			}
 
 			if (meshModel.getLoadingList().isEmpty()) {
-				this.btn_RemoveLoading.setEnabled(false);
-				this.btn_AddComb.setEnabled(false);
-				this.btn_ModifyComb.setEnabled(false);
-				this.btn_RemoveComb.setEnabled(false);
+				this.btnRemoveLoading.setEnabled(false);
+				this.btnAddComb.setEnabled(false);
+				this.btnModifyComb.setEnabled(false);
+				this.btnRemoveComb.setEnabled(false);
 
 				meshModel.getLoadCombinationsList().clear();
 
@@ -589,8 +595,8 @@ public class ModelLoadingListDialog extends JDialog implements ActionListener {
 			combinationList.setSelectedValue(dlg.getLoadCombName(), true);
 			combIndex = combinationList.getSelectedIndex();
 
-			this.btn_ModifyComb.setEnabled(true);
-			this.btn_RemoveComb.setEnabled(true);
+			this.btnModifyComb.setEnabled(true);
+			this.btnRemoveComb.setEnabled(true);
 
 			meshModel.setIsModified(true);
 			intFrame.setTitle("<+>  " + meshModel.getName() + " - " + intFrame.getName());
@@ -618,8 +624,8 @@ public class ModelLoadingListDialog extends JDialog implements ActionListener {
 
 			if (meshModel.getLoadCombinationsList().isEmpty()) {
 				this.updateLoadCaseTable();
-				this.btn_ModifyComb.setEnabled(false);
-				this.btn_RemoveComb.setEnabled(false);
+				this.btnModifyComb.setEnabled(false);
+				this.btnRemoveComb.setEnabled(false);
 			}
 		}
 	}
@@ -681,25 +687,40 @@ public class ModelLoadingListDialog extends JDialog implements ActionListener {
 	/** The actionPerformed method. */
 	public void actionPerformed(ActionEvent e) {
 
-		if (e.getSource() == this.cmb_LoadType) {
-			if (cmb_LoadType.getSelectedIndex() == 0) {
-				txtf_LoadingName.setText(null);
+		if (e.getSource() == this.cmbLoadType) {
+			if (cmbLoadType.getSelectedIndex() == 0) {
+				txtfLoadingName.setText(null);
 			} else {
-				txtf_LoadingName.setText(cmb_LoadType.getSelectedItem().toString());
+				txtfLoadingName.setText(cmbLoadType.getSelectedItem().toString());
 			}
-		} else if (e.getSource() == btn_AddLoading) {
+		} else if (e.getSource() == btnAddLoading) {
 			this.addLoading();
-		} else if (e.getSource() == btn_RemoveLoading) {
+		} else if (e.getSource() == btnRemoveLoading) {
 			this.removeLoading();
-		} else if (e.getSource() == btn_AddComb) {
+		} else if (e.getSource() == btnAddComb) {
 			this.addCombination();
-		} else if (e.getSource() == btn_RemoveComb) {
+		} else if (e.getSource() == btnRemoveComb) {
 			this.removeCombination();
-		} else if (e.getSource() == btn_ModifyComb) {
+		} else if (e.getSource() == btnModifyComb) {
 			this.modifyCombination();
 		} else {
 			this.setVisible(false);
 			this.dispose();
+		}
+	}
+	
+// ****************************************************************************
+	
+	/**
+	 * This method verifies if the model already has a loading.
+	 * If not, the "Self weight" loading is added.
+	 */
+	private void verifyExistentLoadings() {
+		ArrayList<MeshLoading> loadingList = this.meshModel.getLoadingList();
+		System.out.println("Loadings at model = " + loadingList.size());
+		if (loadingList.isEmpty()) {
+			this.txtfLoadingName.setText(bundle.getString("dlgLoading_msg6"));
+			this.addLoading();
 		}
 	}
 
@@ -744,13 +765,6 @@ public class ModelLoadingListDialog extends JDialog implements ActionListener {
 		tableLoadCase.getColumnModel().getColumn(2).setPreferredWidth(40);
 		tableLoadCase.getColumnModel().getColumn(3).setPreferredWidth(30);
 		tableLoadCase.getColumnModel().getColumn(4).setPreferredWidth(70);
-	}
-
-// ****************************************************************************
-
-	/** The main method to test this dialog. */
-	public static void main(String[] args) {
-		new ModelLoadingListDialog(null);
 	}
 
 // ****************************************************************************

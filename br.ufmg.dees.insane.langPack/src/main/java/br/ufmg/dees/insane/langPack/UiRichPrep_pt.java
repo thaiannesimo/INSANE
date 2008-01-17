@@ -278,7 +278,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"btnClose", "Fechar"},
 		{"btnExample", "Exemplo"},
 		{"btnChangeColor", "Alterar..."},
-		{"btnNew", "Novo(a)..."},
+		{"btnNew", "Novo..."},
 		{"btnModify", "Modificar..."},
 		{"btnRemove", "Remover"},
 		{"btnRemove...", "Remover..."},
@@ -531,6 +531,8 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgAnalysis_msg4", "Grelha"},
 		{"dlgAnalysis_msg5", "P\u00f3rtico Espacial"},
 		{"dlgAnalysis_msg6", "Treli\u00e7a Espacial"},
+		{"dlgAnalysis_msg7", "Estado Plano de Tens\u00e3o"},
+		{"dlgAnalysis_msg8", "Estado Plano de Deforma\u00e7\u00e3o"},
 		
 		
 		// Vertex, Edge, Face Dialog
@@ -721,6 +723,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgElPtLoads_msg2", "Cargas pontuais para o carregamento selecionado"},
 		{"dlgElPtLoads_msg3", "Exemplo"},
 		{"dlgElPtLoads_msg4", "Selecione uma carga na tabela."},
+		{"dlgElPtLoads_msg5", "O ponto especificado n\u00e3o est\u00e1 no plano do elemento."},
 		
 		
 		// Element Line Loads Dialog

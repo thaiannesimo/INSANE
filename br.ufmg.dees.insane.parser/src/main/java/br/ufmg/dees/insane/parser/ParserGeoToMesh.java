@@ -151,9 +151,14 @@ public class ParserGeoToMesh {
 					// Setting the loopList to the newFace
 					newFace.setLoopList(loopList);
 
-					/* Inserting a key to indicate the shape of the face.
-						   In this case the newFace represents a open face. */
-					newFace.setValue("FACETYPE", "L2");
+					// Starting the face's keys
+					newFace.setValue("CENTER", null);
+					newFace.setValue("FACETYPE",  "L2");
+					newFace.setValue("SHAPE",  "L2");
+					newFace.setValue("INCIDENCE", null);
+					newFace.setValue("INTVERTEX", null);
+					newFace.setValue("ANALYSISMODEL", null);
+					newFace.setValue("CROSSSECTION", null);
 
 					// Adding this face to the newPlanarSubdivision
 					newDataStructure.addFaceInPSList(newFace);
@@ -218,12 +223,14 @@ public class ParserGeoToMesh {
 			newFace.setIndex("R" + (nf + 1));
 			newFace.setLoopList(newLoopList);
 
-			/* Inserting a key to indicate the shape of the face.
-				   In this case the newFace represents a closed area. */
-			newFace.setValue("FACETYPE", "AREA");
-			
-			// Storing the center of the face.
+			// Starting the face's keys
 			newFace.setValue("CENTER", (IPoint3d) oldFace.getValue("CENTER"));
+			newFace.setValue("FACETYPE",  "AREA");
+			newFace.setValue("SHAPE",  null);
+			newFace.setValue("INCIDENCE", null);
+			newFace.setValue("INTVERTEX", null);
+			newFace.setValue("ANALYSISMODEL", null);
+			newFace.setValue("CROSSSECTION", null);
 
 			// Renaming the loops.
 			for (int m = 0; m < newLoopList.size(); m++) {

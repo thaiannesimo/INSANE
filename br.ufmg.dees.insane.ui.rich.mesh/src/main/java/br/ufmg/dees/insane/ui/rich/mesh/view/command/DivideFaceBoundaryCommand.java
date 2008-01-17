@@ -1,30 +1,18 @@
 /*
- * > /*
->  * INSANE - Interactive Structural Analysis Environment
->  *
->  * Copyright (C) 2003-2004
->  * Universidade Federal de Minas Gerais
->  * Escola de Engenharia
->  * Departamento de Engenharia de Estruturas
->  *
->  * Author's email :     insane@dees.ufmg.br
->  * Author's Website :   http://www.dees.ufmg.br/insane
->  *
->  * This program is free software; you can redistribute it and/or
->  * modify it under the terms of the GNU General Public License
->  * as published by the Free Software Foundation; either version 2
->  * of the License, or any later version.
->  *
->  * This program is distributed in the hope that it will be useful,
->  * but WITHOUT ANY WARRANTY; without even the implied warranty of
->  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
->  * GNU General Public License for more details.
->  *
->  * You should have received a copy of the GNU General Public License
->  * along with this program; if not, write to the Free Software
->  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-
-> 1307, USA.
- *
+ * > /* > * INSANE - Interactive Structural Analysis Environment > * > *
+ * Copyright (C) 2003-2004 > * Universidade Federal de Minas Gerais > * Escola
+ * de Engenharia > * Departamento de Engenharia de Estruturas > * > * Author's
+ * email : insane@dees.ufmg.br > * Author's Website :
+ * http://www.dees.ufmg.br/insane > * > * This program is free software; you can
+ * redistribute it and/or > * modify it under the terms of the GNU General
+ * Public License > * as published by the Free Software Foundation; either
+ * version 2 > * of the License, or any later version. > * > * This program is
+ * distributed in the hope that it will be useful, > * but WITHOUT ANY WARRANTY;
+ * without even the implied warranty of > * MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the > * GNU General Public License for more details. > * > *
+ * You should have received a copy of the GNU General Public License > * along
+ * with this program; if not, write to the Free Software > * Foundation, Inc.,
+ * 59 Temple Place - Suite 330, Boston, MA 02111- > 1307, USA.
  */
 
 package br.ufmg.dees.insane.ui.rich.mesh.view.command;
@@ -57,59 +45,59 @@ import br.ufmg.dees.insane.util.geometry.CubicCurve;
 import br.ufmg.dees.insane.util.geometry.Curve;
 import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
 
-/** This command is used to divide a frame.
+/**
+ * This command is used to divide a frame.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 07/03/2007
  * @version 08/09/2007
  */
 public class DivideFaceBoundaryCommand implements Command, Cloneable {
-	
-    private final InternalInterfaceMesh intFrame;
-    private InsaneInterface frame;
-    private MeshPrepController controller;
-    private ArrayList<Object> selected = new ArrayList<Object>();
-    private ArrayList<Vertex> vertexAdded;
-    private ArrayList<Edge> tempEdgesAdded, edgesSelected;
-    private ArrayList<Edge> edgesRemoved;
-    private ArrayList<Face> originalFaces, facesToUpdate;
-    private HalfEdgeDataStructure dataStructure;
-    private Edge newEdge;
-    private int nParts;
-    private ResourceBundle bundle;
-    
-//  ****************************************************************************
-	
-    /** This command divide a frame at n parts. */
-    public DivideFaceBoundaryCommand(InternalInterfaceMesh parent)
-    {
-        this.intFrame = parent;   
-    }
-    
-//  ****************************************************************************
-	
-    /** The execute method. */
-    public void execute() {
-    	String msg = "";
-    	Object obj;
-    	this.frame = (InsaneInterface) intFrame.getOwner();
-        this.controller = (MeshPrepController) this.intFrame.getView().getController();
-        this.dataStructure = (this.intFrame.getController().getMeshModel()).getDataStructure();
-        this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
-        this.selected = controller.getSelection();
-        this.vertexAdded = new ArrayList<Vertex>();
-        this.edgesRemoved = new ArrayList<Edge>();
-        this.edgesSelected = new ArrayList<Edge>();
-        this.originalFaces = new ArrayList<Face>();
-        this.facesToUpdate = new ArrayList<Face>();
-        	
+
+	private final InternalInterfaceMesh	intFrame;
+	private InsaneInterface				frame;
+	private MeshPrepController			controller;
+	private ArrayList<Object>			selected	= new ArrayList<Object>();
+	private ArrayList<Vertex>			vertexAdded;
+	private ArrayList<Edge>				tempEdgesAdded, edgesSelected;
+	private ArrayList<Edge>				edgesRemoved;
+	private ArrayList<Face>				originalFaces, facesToUpdate;
+	private HalfEdgeDataStructure		dataStructure;
+	private Edge						newEdge;
+	private int							nParts;
+	private ResourceBundle				bundle;
+
+// ****************************************************************************
+
+	/** This command divide a frame at n parts. */
+	public DivideFaceBoundaryCommand(InternalInterfaceMesh parent) {
+		this.intFrame = parent;
+	}
+
+// ****************************************************************************
+
+	/** The execute method. */
+	public void execute() {
+		String msg = "";
+		Object obj;
+		this.frame = (InsaneInterface) intFrame.getOwner();
+		this.controller = (MeshPrepController) this.intFrame.getView().getController();
+		this.dataStructure = (this.intFrame.getController().getMeshModel()).getDataStructure();
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
+		this.selected = controller.getSelection();
+		this.vertexAdded = new ArrayList<Vertex>();
+		this.edgesRemoved = new ArrayList<Edge>();
+		this.edgesSelected = new ArrayList<Edge>();
+		this.originalFaces = new ArrayList<Face>();
+		this.facesToUpdate = new ArrayList<Face>();
+
 		if (!selected.isEmpty()) {
 
 			for (int i = 0; i < selected.size(); i++) {
 				obj = selected.get(i);
 				if (obj instanceof Edge) {
 					Edge edge = (Edge) obj;
-					if (!edgesSelected.contains(edge)) { 
-						edgesSelected.add(edge); 
+					if (!edgesSelected.contains(edge)) {
+						edgesSelected.add(edge);
 					}
 					this.storeFacesWithTheEdge(edge);
 				}
@@ -118,8 +106,8 @@ public class DivideFaceBoundaryCommand implements Command, Cloneable {
 					LinkedList<Edge> edgesFaceList = dataStructure.getEdges(face);
 					for (int j = 0; j < edgesFaceList.size(); j++) {
 						Edge edge = edgesFaceList.get(j);
-						if (!edgesSelected.contains(edge)) { 
-							edgesSelected.add(edge); 
+						if (!edgesSelected.contains(edge)) {
+							edgesSelected.add(edge);
 						}
 						this.storeFacesWithTheEdge(edge);
 					}
@@ -127,66 +115,62 @@ public class DivideFaceBoundaryCommand implements Command, Cloneable {
 			}
 
 			if (!edgesSelected.isEmpty()) {
-				
+
 				DivideEdgesDialog dlg = new DivideEdgesDialog(intFrame);
-				
+
 				if (dlg.getOptionButton() == 0) {
 					this.nParts = dlg.getNumDivisions();
-					
+
 					for (int i = 0; i < edgesSelected.size(); i++) {
 						Edge edge = edgesSelected.get(i);
 						Curve curve = edge.getShapeCurve();
-						if (curve == null) { 
-							this.divideEdge(edge); 
-						} else { 
-							this.divideEdgeWithCurve(edge, curve); 
+						if (curve == null) {
+							this.divideEdge(edge);
+						} else {
+							this.divideEdgeWithCurve(edge, curve);
 						}
 					}
 					selected.clear();
 					frame.addToUndo((Command) this.clone());
 				} else {
-			    	intFrame.getView().getController().unSelectAll();
-			    	intFrame.getView().getDrawingArea().repaint();
+					intFrame.getView().getController().unSelectAll();
+					intFrame.getView().getDrawingArea().repaint();
 				}
 			} else {
 				msg = bundle.getString("cmdSelect_msg26");
 				frame.getStatusBar().addText(msg);
-				JOptionPane.showMessageDialog(frame, msg,
-						bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
+				JOptionPane.showMessageDialog(frame, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
 
-		    	intFrame.getView().getController().unSelectAll();
-		    	intFrame.getView().getDrawingArea().repaint();
+				intFrame.getView().getController().unSelectAll();
+				intFrame.getView().getDrawingArea().repaint();
 			}
 		} else {
 			msg = bundle.getString("cmdSelect_msg26");
 			frame.getStatusBar().addText(msg);
-			JOptionPane.showMessageDialog(frame, msg,
-	        	    bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
+			JOptionPane.showMessageDialog(frame, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
 		}
-    }   
-    
-//  ****************************************************************************
-    
-    /** 
-     * Stores the original faces. 
-     * @param edge The edge that will be searched in all faces.
-     */
-    private void storeFacesWithTheEdge(Edge edge) {
+	}
+
+// ****************************************************************************
+
+	/**
+	 * Stores the original faces.
+	 * @param edge The edge that will be searched in all faces.
+	 */
+	private void storeFacesWithTheEdge(Edge edge) {
 		ArrayList<Face> faceList = dataStructure.getFacesWithTheEdge(edge);
 
 		for (int j = 0; j < faceList.size(); j++) {
 			Face face = faceList.get(j);
-			
+
 			String faceType = (String) face.getValue("FACETYPE");
 			if (faceType.equalsIgnoreCase("L2")) {
-				
-				String msg = bundle.getString("cmdDivide_msg4") + face.getId()
-				            + bundle.getString("cmdDivide_msg5");
-				
+
+				String msg = bundle.getString("cmdDivide_msg4") + face.getId() + bundle.getString("cmdDivide_msg5");
+
 				frame.getStatusBar().addText(msg);
-				JOptionPane.showMessageDialog(frame, msg,
-						bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);	
-				
+				JOptionPane.showMessageDialog(frame, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
+
 				j = faceList.size();
 				edgesSelected.clear();
 			} else {
@@ -196,83 +180,82 @@ public class DivideFaceBoundaryCommand implements Command, Cloneable {
 				}
 			}
 		}
-    }    
-    
-//  ****************************************************************************
-    
-    /** Divides a edge in nParts and creates new edges.*/
-    private void divideEdge(Edge edge)
-    {
-    	Vertex vi, vf, lastV, newV;
-    	double deltaX, deltaY, deltaZ;
-    	double incX, incY, incZ;
-    	double xEnd, yEnd, zEnd;
-    	IPoint3d p3d;
-	    this.tempEdgesAdded = new ArrayList<Edge>();
-       	
-    	// Make the Euler operators to make new edges and vertex.
-    	OpEulerME opME = new OpEulerME(dataStructure);
-    	OpEulerMV opMV = new OpEulerMV(dataStructure);
-    	
-    	
+	}
+
+// ****************************************************************************
+
+	/** Divides a edge in nParts and creates new edges. */
+	private void divideEdge(Edge edge) {
+		Vertex vi, vf, lastV, newV;
+		double deltaX, deltaY, deltaZ;
+		double incX, incY, incZ;
+		double xEnd, yEnd, zEnd;
+		IPoint3d p3d;
+		this.tempEdgesAdded = new ArrayList<Edge>();
+
+		// Make the Euler operators to make new edges and vertex.
+		OpEulerME opME = new OpEulerME(dataStructure);
+		OpEulerMV opMV = new OpEulerMV(dataStructure);
+
 		// Remove the edge.
-	    edgesRemoved.add(edge);
-	    controller.remove(edge);
-	    
-	    
-    	// Gets the edge's vertex
-    	vi = edge.getVStart();
-    	vf = edge.getVEnd();
-    	
-    	// calc the increments.
-    	deltaX = vf.getCoords().getX() - vi.getCoords().getX();
-    	deltaY = vf.getCoords().getY() - vi.getCoords().getY();
-    	deltaZ = vf.getCoords().getZ() - vi.getCoords().getZ();
-    	incX = (deltaX / nParts);
-    	incY = (deltaY / nParts);
-    	incZ = (deltaZ / nParts);
-    	
-    	lastV = vi;
-    	
-    	// Make new edges.
-		for (int j=0; j<nParts-1; j++)
-		{
-	    	// Make the coordinates of the last vertex.
-	    	xEnd = lastV.getCoords().getX() + incX;
-	    	yEnd = lastV.getCoords().getY() + incY;
-	    	zEnd = lastV.getCoords().getZ() + incZ;
-	    	p3d = new IPoint3d(xEnd, yEnd, zEnd);
-	    	newV = opMV.makeVertex(p3d);
-	    	
-	    	if (opMV.isNewVertex()) { vertexAdded.add(newV); }
+		edgesRemoved.add(edge);
+		controller.remove(edge);
+
+		// Gets the edge's vertex
+		vi = edge.getVStart();
+		vf = edge.getVEnd();
+
+		// calc the increments.
+		deltaX = vf.getCoords().getX() - vi.getCoords().getX();
+		deltaY = vf.getCoords().getY() - vi.getCoords().getY();
+		deltaZ = vf.getCoords().getZ() - vi.getCoords().getZ();
+		incX = (deltaX / nParts);
+		incY = (deltaY / nParts);
+		incZ = (deltaZ / nParts);
+
+		lastV = vi;
+
+		// Make new edges.
+		for (int j = 0; j < nParts - 1; j++) {
+			// Make the coordinates of the last vertex.
+			xEnd = lastV.getCoords().getX() + incX;
+			yEnd = lastV.getCoords().getY() + incY;
+			zEnd = lastV.getCoords().getZ() + incZ;
+			p3d = new IPoint3d(xEnd, yEnd, zEnd);
+			newV = opMV.makeVertex(p3d);
+
+			if (opMV.isNewVertex()) {
+				vertexAdded.add(newV);
+			}
 
 			// Adds the edge to the planar subdivision
 			newEdge = opME.makeEdge(lastV, newV);
 			tempEdgesAdded.add(newEdge);
-			
+
 			lastV = newV;
 		}
 		newEdge = opME.makeEdge(lastV, vf);
 		tempEdgesAdded.add(newEdge);
-		
+
 		// Verify if this edge is a boundary of some face.
-		if (!originalFaces.isEmpty()) { this.updateFaces(edge); }
-		
+		if (!originalFaces.isEmpty()) {
+			this.updateFaces(edge);
+		}
+
 		// Renumerate all elements of the Planar-Subdivision.
 		controller.renumElements();
-		
-	    // Finish the command.
+
+		// Finish the command.
 		controller.getMeshModel().update();
-		
-		String msg = bundle.getString("cmdDivide_msg1") + this.nParts + bundle.getString("cmdDivide_msg2"); 
-		frame.getStatusBar().addText(msg);		
-    }
-    
-//  ****************************************************************************
-    
-    /** Updates the faces using the new edges. */
-	private void updateFaces(Edge edge)
-	{
+
+		String msg = bundle.getString("cmdDivide_msg1") + this.nParts + bundle.getString("cmdDivide_msg2");
+		frame.getStatusBar().addText(msg);
+	}
+
+// ****************************************************************************
+
+	/** Updates the faces using the new edges. */
+	private void updateFaces(Edge edge) {
 		OpEulerMF opMF = new OpEulerMF(dataStructure);
 		HalfEdge heL = edge.getLeftHalfEdge();
 		HalfEdge heR = edge.getRightHalfEdge();
@@ -280,86 +263,81 @@ public class DivideFaceBoundaryCommand implements Command, Cloneable {
 		LinkedList<Loop> newLoopList;
 		Boolean faceChanged;
 		Boolean isCircular = false;
-		
+
 		Vertex vi = edge.getVStart();
 		Vertex vf = edge.getVEnd();
-		if (vi.equals(vf)) { isCircular = true; }
+		if (vi.equals(vf)) {
+			isCircular = true;
+		}
 
-		for (int i=0; i<facesToUpdate.size(); i++)
-		{
+		for (int i = 0; i < facesToUpdate.size(); i++) {
 			Face face = facesToUpdate.get(i);
-			
+
 			faceChanged = false;
 			newLoopList = new LinkedList<Loop>();
 
 			Iterator<Loop> itr_loop = face.getLoopList().iterator();
-			while(itr_loop.hasNext())
-			{
+			while (itr_loop.hasNext()) {
 				Loop loop = itr_loop.next();
-				LinkedList<HalfEdge> halfEdgesLoop = (LinkedList<HalfEdge>)loop.getHalfEdgeList(); 
-				
-				// Making a copy of each half-edge to a new list. 
+				LinkedList<HalfEdge> halfEdgesLoop = (LinkedList<HalfEdge>) loop.getHalfEdgeList();
+
+				// Making a copy of each half-edge to a new list.
 				newHalfEdges = new LinkedList<HalfEdge>();
-				for (int k=0; k<halfEdgesLoop.size(); k++)
-				{
+				for (int k = 0; k < halfEdgesLoop.size(); k++) {
 					newHalfEdges.add(halfEdgesLoop.get(k));
 				}
 
 				// Making a new loop.
 				Loop newLoop = new Loop();
-			
+
 				// Verify if the new loop will receive new half-edges.
-				if ( (newHalfEdges.contains(heL)) || (newHalfEdges.contains(heR)) )
-				{
-					if (newHalfEdges.contains(heL))
-					{ 
+				if ((newHalfEdges.contains(heL)) || (newHalfEdges.contains(heR))) {
+					if (newHalfEdges.contains(heL)) {
 						int index = newHalfEdges.indexOf(heL);
 						newHalfEdges.remove(index);
-						
-						if (isCircular) { newHalfEdges.clear(); }
-						
-						for (int j=0; j<tempEdgesAdded.size(); j++)
-						{
+
+						if (isCircular) {
+							newHalfEdges.clear();
+						}
+
+						for (int j = 0; j < tempEdgesAdded.size(); j++) {
 							Edge ed = tempEdgesAdded.get(j);
 							newHalfEdges.add(index, ed.getLeftHalfEdge());
-							
+
 							newLoop.setHalfEdgeList(newHalfEdges);
 							index++;
 						}
-					}
-					else if (newHalfEdges.contains(heR))
-					{ 
+					} else if (newHalfEdges.contains(heR)) {
 						int index = newHalfEdges.indexOf(heR);
 						newHalfEdges.remove(index);
-						
-						if (isCircular) { newHalfEdges.clear(); }
-						
-						for (int j=tempEdgesAdded.size()-1; j>=0; j--)
-						{
+
+						if (isCircular) {
+							newHalfEdges.clear();
+						}
+
+						for (int j = tempEdgesAdded.size() - 1; j >= 0; j--) {
 							Edge ed = tempEdgesAdded.get(j);
 							newHalfEdges.add(index, ed.getRightHalfEdge());
-							
+
 							newLoop.setHalfEdgeList(newHalfEdges);
 							index++;
 						}
 					}
-					
+
 					newLoop.setId(loop.getId());
 					newLoopList.add(newLoop);
 					faceChanged = true;
-					
+
 				}// if
-				else
-				{
+				else {
 					newLoop.setHalfEdgeList(newHalfEdges);
 					newLoop.setId(loop.getId());
 					newLoopList.add(newLoop);
 				}
 			}// while
-			
+
 			// Makes a new face.
-			if (faceChanged)
-			{
+			if (faceChanged) {
 				Face newFace = new Face();
 				newFace.setIndex(face.getId());
 				newFace.setPlanarSubdivision(face.getPlanarSubdivision());
@@ -369,154 +347,147 @@ public class DivideFaceBoundaryCommand implements Command, Cloneable {
 				opMF.addFace(newFace);
 				facesToUpdate.set(i, newFace);
 			}
-			
+
 		}// for
-	}    
-	
-//  ****************************************************************************     
-    
-    /** Divides a curve edge in nParts and creates new edges.*/
-    private void divideEdgeWithCurve(Edge edge, Curve cv)
-    { 
-    	// Store the curve
-    	controller.getMeshModel().getTempCurveList().add(cv);
-    	
-	    // Discretes the curve
-    	cv.setNParts(this.nParts);
-    	
+	}
+
+// ****************************************************************************
+
+	/** Divides a curve edge in nParts and creates new edges. */
+	private void divideEdgeWithCurve(Edge edge, Curve cv) {
+		// Store the curve
+		controller.getMeshModel().getTempCurveList().add(cv);
+
+		// Discretes the curve
+		cv.setNParts(this.nParts);
+
 		// Remove the edge.
-	    edgesRemoved.add(edge);
-	    controller.remove(edge);
+		edgesRemoved.add(edge);
+		controller.remove(edge);
 
-    	// make the Euler Operators.
-    	OpEulerME opME = new OpEulerME(dataStructure);
-    	OpEulerMV opMV = new OpEulerMV(dataStructure);
+		// make the Euler Operators.
+		OpEulerME opME = new OpEulerME(dataStructure);
+		OpEulerMV opMV = new OpEulerMV(dataStructure);
 
-    	ArrayList<Vertex> vertexList = new ArrayList<Vertex>();
+		ArrayList<Vertex> vertexList = new ArrayList<Vertex>();
 		this.tempEdgesAdded = new ArrayList<Edge>();
 
-    	if ((cv instanceof Arc) || (cv instanceof QuadraticCurve) || (cv instanceof CubicCurve))
-    	{
-    		// Make new vertex list.
-    		vertexList.add(edge.getVStart());
-    		for (int i=1; i<cv.getDiscrete().length-1; i++)
-    		{ 
-    			Vertex newV = opMV.makeVertex(cv.getDiscrete()[i]);
-    			if (opMV.isNewVertex()) { vertexAdded.add(newV); } 
-    			vertexList.add(newV);	
-    		}
-    		vertexList.add(edge.getVEnd());
+		if ((cv instanceof Arc) || (cv instanceof QuadraticCurve) || (cv instanceof CubicCurve)) {
+			// Make new vertex list.
+			vertexList.add(edge.getVStart());
+			for (int i = 1; i < cv.getDiscrete().length - 1; i++) {
+				Vertex newV = opMV.makeVertex(cv.getDiscrete()[i]);
+				if (opMV.isNewVertex()) {
+					vertexAdded.add(newV);
+				}
+				vertexList.add(newV);
+			}
+			vertexList.add(edge.getVEnd());
 
-    		// Use the vertex list to make new edges.
-    		for (int i=0; i<vertexList.size()-1; i++)
-    		{
-    			Vertex v1 = vertexList.get(i);
-    			Vertex v2 = vertexList.get(i+1);
-    			newEdge = opME.makeEdge(v1, v2);
-    			tempEdgesAdded.add(newEdge);
-    		}
-    	}
-    	
-    	
-    	// Verify if the curve is a circle.
-    	if (cv instanceof Circle)
-    	{
-    		// Make new vertex list.
-    		//vertexList.add(edge.getVStart());
-    		for (int i=0; i<cv.getDiscrete().length; i++)
-    		{ 
-    			Vertex newV = opMV.makeVertex(cv.getDiscrete()[i]);
-    			if (opMV.isNewVertex()) { vertexAdded.add(newV); } 
-    			vertexList.add(newV);	
-    		}
-    		
-       		// Use the vertex list to make new edges.
-    		for (int i=0; i<vertexList.size()-1; i++)
-    		{
-    			Vertex v1 = vertexList.get(i);
-    			Vertex v2 = vertexList.get(i+1);
-    			newEdge = opME.makeEdge(v1, v2);
-    			tempEdgesAdded.add(newEdge);
-    		}
-    		
-			Vertex v1 = vertexList.get(vertexList.size()-1);
+			// Use the vertex list to make new edges.
+			for (int i = 0; i < vertexList.size() - 1; i++) {
+				Vertex v1 = vertexList.get(i);
+				Vertex v2 = vertexList.get(i + 1);
+				newEdge = opME.makeEdge(v1, v2);
+				tempEdgesAdded.add(newEdge);
+			}
+		}
+
+		// Verify if the curve is a circle.
+		if (cv instanceof Circle) {
+			// Make new vertex list.
+			// vertexList.add(edge.getVStart());
+			for (int i = 0; i < cv.getDiscrete().length; i++) {
+				Vertex newV = opMV.makeVertex(cv.getDiscrete()[i]);
+				if (opMV.isNewVertex()) {
+					vertexAdded.add(newV);
+				}
+				vertexList.add(newV);
+			}
+
+			// Use the vertex list to make new edges.
+			for (int i = 0; i < vertexList.size() - 1; i++) {
+				Vertex v1 = vertexList.get(i);
+				Vertex v2 = vertexList.get(i + 1);
+				newEdge = opME.makeEdge(v1, v2);
+				tempEdgesAdded.add(newEdge);
+			}
+
+			Vertex v1 = vertexList.get(vertexList.size() - 1);
 			Vertex v2 = vertexList.get(0);
 			newEdge = opME.makeEdge(v1, v2);
 			tempEdgesAdded.add(newEdge);
-    	}
-    	
+		}
+
 		// Renumerate all elements of the Planar-Subdivision.
 		controller.renumElements();
-    	
-		// Verify if this edge is a boundary of some face.
-		if (!originalFaces.isEmpty()) { this.updateFaces(edge); }
 
-	    // Finish the command.
+		// Verify if this edge is a boundary of some face.
+		if (!originalFaces.isEmpty()) {
+			this.updateFaces(edge);
+		}
+
+		// Finish the command.
 		controller.getMeshModel().update();
-		
-		String msg = bundle.getString("cmdDivide_msg1") + this.nParts + bundle.getString("cmdDivide_msg2"); 
-		frame.getStatusBar().addText(msg);	
-    }
-    
-//  ****************************************************************************
-	
-    /** Remake the old edge. */
-    public void undo()
-    {    	
-    	Edge edge;
-    	OpEulerME opME = new OpEulerME(dataStructure);
+
+		String msg = bundle.getString("cmdDivide_msg1") + this.nParts + bundle.getString("cmdDivide_msg2");
+		frame.getStatusBar().addText(msg);
+	}
+
+// ****************************************************************************
+
+	/** Remake the old edge. */
+	public void undo() {
+		Edge edge;
+		OpEulerME opME = new OpEulerME(dataStructure);
 		OpEulerMF opMF = new OpEulerMF(dataStructure);
-		
-    	// Remove the vertex that was created to the new edges.
-    	for (int m=0; m<vertexAdded.size(); m++)
-    	{ controller.remove(vertexAdded.get(m)); }
-    	
-    	// Recompose the original edges.
-    	for (int p=0; p<edgesRemoved.size(); p++)
-		{
+
+		// Remove the vertex that was created to the new edges.
+		for (int m = 0; m < vertexAdded.size(); m++) {
+			controller.remove(vertexAdded.get(m));
+		}
+
+		// Recompose the original edges.
+		for (int p = 0; p < edgesRemoved.size(); p++) {
 			edge = edgesRemoved.get(p);
-			if (edge.getShapeCurve() != null)
-			{ 
+			if (edge.getShapeCurve() != null) {
 				Curve cv = edge.getShapeCurve();
 				controller.getMeshModel().getTempCurveList().remove(cv);
 			}
 			opME.addEdge(edge);
-		}    	
-    	
-    	// restaura as faces originais.
-		if (!originalFaces.isEmpty())
-    	{
-    		for (int i=0; i<originalFaces.size(); i++)
-    		{
-    			Face face = originalFaces.get(i);
-    			opMF.addFace(face);
-    		}
-    	}
+		}
 
-    	controller.renumElements();
+		// restaura as faces originais.
+		if (!originalFaces.isEmpty()) {
+			for (int i = 0; i < originalFaces.size(); i++) {
+				Face face = originalFaces.get(i);
+				opMF.addFace(face);
+			}
+		}
+
+		controller.renumElements();
 		controller.getMeshModel().update();
-    }
-	
-//  ****************************************************************************
-	
-    /** The redo method. */
-    public void redo()
-    {
-    	frame.nothingToUndo();
-    }
-    
-//  ****************************************************************************    
-    
-    /** Clone this command. */
+	}
+
+// ****************************************************************************
+
+	/** The redo method. */
+	public void redo() {
+		frame.nothingToUndo();
+	}
+
+// ****************************************************************************
+
+	/** Clone this command. */
 	@Override
 	public Object clone() {
-        try {
-        	DivideFaceBoundaryCommand cmd = (DivideFaceBoundaryCommand)super.clone();
-            return cmd;
-        } catch (CloneNotSupportedException e) {
-            throw new Error("Clonning ERROR - This should never happen!");
-        }
-    }     
-   
-//	****************************************************************************  
+		try {
+			DivideFaceBoundaryCommand cmd = (DivideFaceBoundaryCommand) super.clone();
+			return cmd;
+		} catch (CloneNotSupportedException e) {
+			throw new Error("Clonning ERROR - This should never happen!");
+		}
+	}
+
+// ****************************************************************************
 }

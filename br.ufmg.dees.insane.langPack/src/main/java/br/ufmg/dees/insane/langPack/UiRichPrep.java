@@ -271,7 +271,7 @@ public class UiRichPrep extends ListResourceBundle {
 		// Buttons Ok / Cancel
 		{"btnOk", "Ok"},
 		{"btnCancel", "Cancel"},
-		{"btnApply", "Aplly"},
+		{"btnApply", "Apply"},
 		{"btnUpdate", "Atualizar"},
 		{"btnClose", "Close"},
 		{"btnExample", "Example"},
@@ -532,6 +532,8 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgAnalysis_msg4", "Grid"},
 		{"dlgAnalysis_msg5", "Space Frame"},
 		{"dlgAnalysis_msg6", "Space Truss"},
+		{"dlgAnalysis_msg7", "Plane Stress"},
+		{"dlgAnalysis_msg8", "Plane Strain"},
 
 
 		// Vertex, Edge, Face Dialog
@@ -720,6 +722,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgElPtLoads_msg2", "Point loads to the selected loading"},
 		{"dlgElPtLoads_msg3", "Example"},
 		{"dlgElPtLoads_msg4", "Select one load at table."},
+		{"dlgElPtLoads_msg5", "The specified point is not in the element plane."},
 
 
 		// Element Line Loads Dialog
