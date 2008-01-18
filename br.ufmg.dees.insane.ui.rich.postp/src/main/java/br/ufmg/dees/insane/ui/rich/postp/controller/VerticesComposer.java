@@ -39,7 +39,7 @@ import br.ufmg.dees.insane.commons.visualizable.VertexVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.MarkDraw;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.postp.view.PostpView;
 import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 import br.ufmg.dees.insane.util.IMatrix;

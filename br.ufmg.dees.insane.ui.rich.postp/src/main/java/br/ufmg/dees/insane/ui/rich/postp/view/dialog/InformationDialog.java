@@ -43,10 +43,10 @@ import javax.swing.JScrollPane;
 import javax.swing.JTabbedPane;
 import javax.swing.JTextArea;
 
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdge;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Loop;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Loop;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 
 /**

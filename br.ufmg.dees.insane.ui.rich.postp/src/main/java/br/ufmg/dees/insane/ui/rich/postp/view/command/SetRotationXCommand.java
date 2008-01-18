@@ -28,8 +28,8 @@ package br.ufmg.dees.insane.ui.rich.postp.view.command;
 import javax.swing.JInternalFrame;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.RotationInX;
-import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.Translation;
+import br.ufmg.dees.insane.geometry.geometricTransformations.transformations.RotationInX;
+import br.ufmg.dees.insane.geometry.geometricTransformations.transformations.Translation;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.controller.PostpController;
 import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;

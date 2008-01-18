@@ -74,6 +74,7 @@ public final class MeshStateScalesDialog extends JFrame {
 	/**
 	 * Constructor method, calling super with the especific title.
 	 * @param parent The parent of the class.
+	 * @param vs The view state
 	 */
 	public MeshStateScalesDialog(InsaneInterface parent, ViewState vs) {
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
@@ -143,14 +144,14 @@ public final class MeshStateScalesDialog extends JFrame {
 		viewButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
-				view(event);
+				view();
 			}
 		});
 
 		resetButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
-				reset(event);
+				reset();
 			}
 		});
 
@@ -158,14 +159,14 @@ public final class MeshStateScalesDialog extends JFrame {
 
 			public void actionPerformed(ActionEvent event) {
 				approvedPerform();
-				close(event);
+				close();
 			}
 		});
 
 		cancelButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
-				close(event);
+				close();
 			}
 		});
 
@@ -181,11 +182,17 @@ public final class MeshStateScalesDialog extends JFrame {
 
 	}
 
-	public void close(ActionEvent event) {
+	/**
+	 * Close the diaog.
+	 */
+	public void close() {
 		this.dispose();
 	}
 
-	public void view(ActionEvent event) {
+	/**
+	 * Shoe the results.
+	 */
+	public void view() {
 		meshVisualizable.setXScale(this.xScaleField.getValue());
 		meshVisualizable.setYScale(this.yScaleField.getValue());
 		meshVisualizable.setZScale(this.zScaleField.getValue());
@@ -193,7 +200,10 @@ public final class MeshStateScalesDialog extends JFrame {
 		((InternalInterfacePostp) this.parent.getDesktop().getSelectedFrame()).getView().getDrawingArea().repaint();
 	}
 
-	public void reset(ActionEvent event) {
+	/**
+	 * Reste the values.
+	 */
+	public void reset() {
 		this.xScaleField.setValue(1);
 		this.yScaleField.setValue(1);
 		this.zScaleField.setValue(1);
