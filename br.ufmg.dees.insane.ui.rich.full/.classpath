@@ -12,7 +12,6 @@
 	<classpathentry kind="var" path="M2_REPO/br/ufmg/dees/insane/model.prep/1.0-SNAPSHOT/model.prep-1.0-SNAPSHOT.jar"/>
 	<classpathentry kind="var" path="M2_REPO/br/ufmg/dees/insane/util/1.0-SNAPSHOT/util-1.0-SNAPSHOT.jar"/>
 	<classpathentry kind="var" path="M2_REPO/br/ufmg/dees/insane/xyplot/1.0-SNAPSHOT/xyplot-1.0-SNAPSHOT.jar"/>
-	<classpathentry kind="var" path="M2_REPO/br/ufmg/dees/insane/model.geo/1.0-SNAPSHOT/model.geo-1.0-SNAPSHOT.jar"/>
 	<classpathentry kind="var" path="M2_REPO/br/ufmg/dees/insane/draw/1.0-SNAPSHOT/draw-1.0-SNAPSHOT.jar"/>
 	<classpathentry kind="var" path="M2_REPO/br/ufmg/dees/insane/parser/1.0-SNAPSHOT/parser-1.0-SNAPSHOT.jar"/>
 	<classpathentry kind="var" path="M2_REPO/br/ufmg/dees/insane/model.femModel/1.0-SNAPSHOT/model.femModel-1.0-SNAPSHOT.jar"/>
@@ -43,5 +42,6 @@
 	<classpathentry kind="var" path="M2_REPO/net/java/dev/stax-utils/stax-utils/20060502/stax-utils-20060502.jar"/>
 	<classpathentry kind="var" path="M2_REPO/br/ufmg/dees/insane/ui.rich.geo/1.0-SNAPSHOT/ui.rich.geo-1.0-SNAPSHOT.jar"/>
 	<classpathentry kind="var" path="M2_REPO/br/ufmg/dees/insane/ui.rich.prep/1.0-SNAPSHOT/ui.rich.prep-1.0-SNAPSHOT.jar"/>
+	<classpathentry kind="var" path="M2_REPO/br/ufmg/dees/insane/geometry/1.0-SNAPSHOT/geometry-1.0-SNAPSHOT.jar"/>
 	<classpathentry kind="output" path="target/classes"/>
 </classpath>

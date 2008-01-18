@@ -36,7 +36,7 @@ import java.util.ArrayList;
 import java.util.Vector;
 
 import br.ufmg.dees.insane.commons.view.IView;
-import br.ufmg.dees.insane.model.geo.computationalGeometry.ComputationalGeometry;
+import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.util.IPoint3d;
 
 /**

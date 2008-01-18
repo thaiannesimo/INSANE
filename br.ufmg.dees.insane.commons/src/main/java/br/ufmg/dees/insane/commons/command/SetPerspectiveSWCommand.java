@@ -29,10 +29,10 @@ import br.ufmg.dees.insane.commons.controller.Controller;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.ViewState;
-import br.ufmg.dees.insane.model.geo.geometricTransformations.projections.Axonometric;
-import br.ufmg.dees.insane.model.geo.geometricTransformations.projections.Projection;
-import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.Translation;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.geometricTransformations.projections.Axonometric;
+import br.ufmg.dees.insane.geometry.geometricTransformations.projections.Projection;
+import br.ufmg.dees.insane.geometry.geometricTransformations.transformations.Translation;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 
 /**
  * This class is used to aplly a geometric transformation over the elements.

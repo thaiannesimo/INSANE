@@ -30,8 +30,8 @@ import java.io.Serializable;
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.commons.view.ViewState;
-import br.ufmg.dees.insane.model.geo.geometricTransformations.projections.Axonometric;
-import br.ufmg.dees.insane.model.geo.geometricTransformations.projections.Projection;
+import br.ufmg.dees.insane.geometry.geometricTransformations.projections.Axonometric;
+import br.ufmg.dees.insane.geometry.geometricTransformations.projections.Projection;
 
 /**
  * A class representing the state of the model.

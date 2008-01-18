@@ -15,12 +15,12 @@
 	<module>br.ufmg.dees.insane.commons</module>
 	<module>br.ufmg.dees.insane.continuousPointModel</module>
 	<module>br.ufmg.dees.insane.draw</module>
+	<module>br.ufmg.dees.insane.geometry</module>
 	<!--<module>br.ufmg.dees.insane.help</module>-->
 	<module>br.ufmg.dees.insane.images</module>
 	<module>br.ufmg.dees.insane.langPack</module>
 	<module>br.ufmg.dees.insane.materialMedia</module>
 	<module>br.ufmg.dees.insane.model.femModel</module>
-	<module>br.ufmg.dees.insane.model.geo</module>
 	<module>br.ufmg.dees.insane.model.postp</module>
 	<module>br.ufmg.dees.insane.model.prep</module>
 	<module>br.ufmg.dees.insane.parser</module>

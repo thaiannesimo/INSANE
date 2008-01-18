@@ -40,9 +40,9 @@ import java.util.Vector;
 
 import br.ufmg.dees.insane.commons.view.GeometricTransformation;
 import br.ufmg.dees.insane.commons.view.IView;
-import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.RotationInX;
-import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.RotationInY;
-import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.RotationInZ;
+import br.ufmg.dees.insane.geometry.geometricTransformations.transformations.RotationInX;
+import br.ufmg.dees.insane.geometry.geometricTransformations.transformations.RotationInY;
+import br.ufmg.dees.insane.geometry.geometricTransformations.transformations.RotationInZ;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IPoint3d;
 

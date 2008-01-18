@@ -27,8 +27,8 @@ package br.ufmg.dees.insane.commons.view;
 
 import java.io.Serializable;
 
-import br.ufmg.dees.insane.model.geo.geometricTransformations.GeneralTransform;
-import br.ufmg.dees.insane.model.geo.geometricTransformations.GeoTransform;
+import br.ufmg.dees.insane.geometry.geometricTransformations.GeneralTransform;
+import br.ufmg.dees.insane.geometry.geometricTransformations.GeoTransform;
 import br.ufmg.dees.insane.util.IMatrix;
 
 /**

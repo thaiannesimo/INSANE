@@ -30,9 +30,9 @@ import javax.swing.JInternalFrame;
 
 import br.ufmg.dees.insane.commons.controller.Controller;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.model.geo.geometricTransformations.projections.Axonometric;
-import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.RotationInX;
-import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.Translation;
+import br.ufmg.dees.insane.geometry.geometricTransformations.projections.Axonometric;
+import br.ufmg.dees.insane.geometry.geometricTransformations.transformations.RotationInX;
+import br.ufmg.dees.insane.geometry.geometricTransformations.transformations.Translation;
 
 /**
  * This class is a implementation of the interface Command. its unabled to undo

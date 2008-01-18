@@ -34,7 +34,7 @@ import java.util.Iterator;
 import java.util.List;
 
 import br.ufmg.dees.insane.commons.view.IView;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.util.IPoint3d;
 
 /**

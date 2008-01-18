@@ -27,7 +27,7 @@ package br.ufmg.dees.insane.model.prep.mesh.mapping;
 
 import java.util.ArrayList;
 
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.util.IPoint3d;
 
 /**

@@ -36,7 +36,7 @@ import java.util.ArrayList;
 import java.util.Vector;
 
 import br.ufmg.dees.insane.commons.view.IView;
-import br.ufmg.dees.insane.model.geo.computationalGeometry.ComputationalGeometry;
+import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.util.IPoint3d;
 
 /**
@@ -52,8 +52,6 @@ public class BoundaryDraw extends Draw {
 	private Float lineWidth = 2.0f;
     private Color color = Color.CYAN;
 
-//  ****************************************************************************
-    
     /**
      * The constructor.
      * @param points a list of IPoints3d.
@@ -66,8 +64,6 @@ public class BoundaryDraw extends Draw {
         this.setRepresents(represents);
     }
 
-//  ****************************************************************************
-    
     /**
      * Draws in a given Graphics.
      * @see java.awt.Graphics
@@ -92,8 +88,6 @@ public class BoundaryDraw extends Draw {
         g2.setStroke(currentStroke);
     }
 
-//  ****************************************************************************
-    
     /** 
       * @param g2 the Graphics2D
       */
@@ -108,16 +102,12 @@ public class BoundaryDraw extends Draw {
 		g2.draw(shape);
     }
 
-//  ****************************************************************************
-    
     /** {@inheritDoc} */
     @Override
 	public Rectangle getBounds() {
         return shape.getBounds();
     }
 
-//  ****************************************************************************
-    
     /** {@inheritDoc} */
 	@Override
 	public boolean contains(Point p) {
@@ -140,15 +130,11 @@ public class BoundaryDraw extends Draw {
 
      }
 
-//  ****************************************************************************
-	
 	/** {@inheritDoc} */
 	@Override
 	public Vector<Object> getShapes() {
 		return null;
 	}
-	
-//	****************************************************************************	
 	
 	/**
 	 * @return color
@@ -164,7 +150,6 @@ public class BoundaryDraw extends Draw {
         this.color = color;
     }
 	
-	
 	/**
 	 * @return lineWidth
 	 */
@@ -179,5 +164,4 @@ public class BoundaryDraw extends Draw {
 		this.lineWidth = lineWidth;
 	}	
     
-//  ****************************************************************************	
 }

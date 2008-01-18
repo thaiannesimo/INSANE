@@ -37,7 +37,7 @@ import java.awt.geom.GeneralPath;
 import java.util.ArrayList;
 import java.util.Vector;
 
-import br.ufmg.dees.insane.model.geo.computationalGeometry.ComputationalGeometry;
+import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
 
 /**
  * @author Reginaldo Ferreira, Roque Pitangueira

@@ -28,8 +28,8 @@ package br.ufmg.dees.insane.commons.command;
 import java.awt.Point;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.ScaleTransform;
-import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.Translation;
+import br.ufmg.dees.insane.geometry.geometricTransformations.transformations.ScaleTransform;
+import br.ufmg.dees.insane.geometry.geometricTransformations.transformations.Translation;
 import br.ufmg.dees.insane.util.IPoint3d;
 
 /**
@@ -48,8 +48,6 @@ public class ScaleMouseCommand implements Command {
 	private double cZ;
 	private boolean first = true;
 	
-// *****************************************************************************
-	
 	/** Cancel all commands and sets the cursor to the selection mode.
 	 *  @param parent The parent InternalInterface
 	 */
@@ -59,8 +57,6 @@ public class ScaleMouseCommand implements Command {
 		cY = (intFrame.getView().getController()).getBarycenter().getCoords().getY();
 		cZ = (intFrame.getView().getController()).getBarycenter().getCoords().getZ();
 	}
-	
-// *****************************************************************************
 	
 	/** The execute method. */
 	public void execute() {

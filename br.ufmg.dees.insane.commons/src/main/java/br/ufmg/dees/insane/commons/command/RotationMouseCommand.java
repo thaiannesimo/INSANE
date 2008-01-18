@@ -28,9 +28,9 @@ package br.ufmg.dees.insane.commons.command;
 import java.awt.Point;
 
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.RotationInX;
-import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.RotationInY;
-import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.Translation;
+import br.ufmg.dees.insane.geometry.geometricTransformations.transformations.RotationInX;
+import br.ufmg.dees.insane.geometry.geometricTransformations.transformations.RotationInY;
+import br.ufmg.dees.insane.geometry.geometricTransformations.transformations.Translation;
 import br.ufmg.dees.insane.util.IPoint3d;
 
 /**

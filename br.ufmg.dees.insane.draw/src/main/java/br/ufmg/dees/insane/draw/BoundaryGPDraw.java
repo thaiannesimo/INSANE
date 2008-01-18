@@ -38,7 +38,7 @@ import java.util.ArrayList;
 import java.util.Vector;
 
 import br.ufmg.dees.insane.commons.view.IView;
-import br.ufmg.dees.insane.model.geo.computationalGeometry.ComputationalGeometry;
+import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.util.IPoint3d;
 
 /**
@@ -55,8 +55,6 @@ public class BoundaryGPDraw extends Draw {
 	private Float lineWidth = 2.0f;
     private Color color = Color.CYAN;
 
-//  ****************************************************************************
-    
     /**
      * The constructor.
      * @param points a list of IPoints3d.
@@ -71,8 +69,6 @@ public class BoundaryGPDraw extends Draw {
 		this.setSize(new Dimension(size, size));
     }
 
-//  ****************************************************************************
-    
     /**
      * Draws in a given Graphics.
      * @see java.awt.Graphics
@@ -114,8 +110,6 @@ public class BoundaryGPDraw extends Draw {
         g2.setStroke(currentStroke);
     }
 
-//  ****************************************************************************
-    
     /** 
       * @param g2 the Graphics2D
       */
@@ -133,16 +127,12 @@ public class BoundaryGPDraw extends Draw {
     	}
     }
 
-//  ****************************************************************************
-    
     /** {@inheritDoc} */
     @Override
 	public Rectangle getBounds() {
         return gPath.getBounds();
     }
 
-//  ****************************************************************************
-    
     /** {@inheritDoc} */
 	@Override
 	public boolean contains(Point p) {
@@ -171,16 +161,12 @@ public class BoundaryGPDraw extends Draw {
 		
 		return ComputationalGeometry.pointInPolygon(p, poly);
      }
-
-//  ****************************************************************************
 	
 	/** {@inheritDoc} */
 	@Override
 	public Vector<Object> getShapes() {
 		return null;
 	}
-	
-//	****************************************************************************	
 	
 	/**
 	 * @return color
@@ -195,7 +181,6 @@ public class BoundaryGPDraw extends Draw {
     public void setColor(Color color) {
         this.color = color;
     }
-	
 	
 	/**
 	 * @return lineWidth
@@ -219,5 +204,4 @@ public class BoundaryGPDraw extends Draw {
 	}	
 	
 
-//  ****************************************************************************	
 }
