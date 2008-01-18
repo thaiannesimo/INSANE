@@ -29,11 +29,11 @@ import javax.swing.JRadioButton;
 import javax.swing.JTextField;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.ReflexionPlaneXY;
-import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.ReflexionPlaneXZ;
-import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.ReflexionPlaneYZ;
-import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.Transformation;
-import br.ufmg.dees.insane.model.geo.geometricTransformations.transformations.Translation;
+import br.ufmg.dees.insane.geometry.geometricTransformations.transformations.ReflexionPlaneXY;
+import br.ufmg.dees.insane.geometry.geometricTransformations.transformations.ReflexionPlaneXZ;
+import br.ufmg.dees.insane.geometry.geometricTransformations.transformations.ReflexionPlaneYZ;
+import br.ufmg.dees.insane.geometry.geometricTransformations.transformations.Transformation;
+import br.ufmg.dees.insane.geometry.geometricTransformations.transformations.Translation;
 import br.ufmg.dees.insane.util.IMatrix;
 
 /**

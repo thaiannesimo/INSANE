@@ -36,12 +36,12 @@ import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerME;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.OpEulerMV;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.PlanarSubdivision;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.OpEulerME;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.OpEulerMV;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.PlanarSubdivision;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.geo.controller.GeoPrepController;
 import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
 

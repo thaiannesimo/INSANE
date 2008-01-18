@@ -23,6 +23,8 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
+
+
 package br.ufmg.dees.insane.ui.rich.geo.view;
 
 import java.awt.BorderLayout;
@@ -2163,4 +2165,4 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 		return btnSelectVertex;
 	}
 
-}// end of this class
+} // end of this class
