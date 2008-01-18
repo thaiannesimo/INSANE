@@ -55,10 +55,10 @@ public class OnePointConstModel implements ConstitutiveModel, Serializable {
 
 	private static final long serialVersionUID = 1L;
 
-	/** The strain of this owner used in fisically nonlinear analysis.*/
+	/** The strain of this owner used in physically nonlinear analysis.*/
 	public static final String STRAINS = "STRAINS";
 
-	/** The coords of this owner used in geometric nonlinear analysis.*/
+	/** The coords of this owner used in geometrically nonlinear analysis.*/
 	public static final String COORDS = "COORDS";
 
 	/**
