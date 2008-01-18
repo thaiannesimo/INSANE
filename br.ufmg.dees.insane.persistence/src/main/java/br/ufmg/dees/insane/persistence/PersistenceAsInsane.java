@@ -35,7 +35,7 @@ import java.text.DecimalFormat;
 import java.util.Observable;
 import java.util.Observer;
 
-import br.ufmg.dees.insane.model.femModel.Model;
+import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.solution.DynamicEquilibriumPath;
 import br.ufmg.dees.insane.solution.ModalVibration;
 import br.ufmg.dees.insane.solution.Solution;

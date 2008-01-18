@@ -32,7 +32,7 @@ import java.util.Iterator;
 import java.util.ListIterator;
 import java.util.Set;
 
-import br.ufmg.dees.insane.model.femModel.Model;
+import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.load.ElementAreaLoad;
 import br.ufmg.dees.insane.model.femModel.load.ElementLineLoad;

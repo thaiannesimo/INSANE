@@ -30,7 +30,7 @@ import java.io.Serializable;
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.model.femModel.Model;
+import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.ui.rich.learn.view.LearnViewState;
 
 public class LearnFile implements Serializable {

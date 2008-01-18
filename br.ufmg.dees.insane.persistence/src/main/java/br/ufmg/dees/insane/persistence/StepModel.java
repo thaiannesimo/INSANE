@@ -27,7 +27,7 @@ package br.ufmg.dees.insane.persistence;
 
 import java.io.Serializable;
 
-import br.ufmg.dees.insane.model.femModel.Model;
+import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.solution.Solution;
 
 /**

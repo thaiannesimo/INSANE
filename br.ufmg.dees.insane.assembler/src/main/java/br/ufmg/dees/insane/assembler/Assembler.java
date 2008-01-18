@@ -27,7 +27,7 @@ package br.ufmg.dees.insane.assembler;
 
 import java.util.ArrayList;
 
-import br.ufmg.dees.insane.model.femModel.Model;
+import br.ufmg.dees.insane.model.Model;
 import br.ufmg.dees.insane.model.femModel.load.LoadCase;
 import br.ufmg.dees.insane.model.femModel.load.LoadCombination;
 import br.ufmg.dees.insane.model.femModel.node.Node;
