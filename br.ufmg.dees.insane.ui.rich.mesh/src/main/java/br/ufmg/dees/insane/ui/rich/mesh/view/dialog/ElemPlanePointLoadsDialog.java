@@ -65,9 +65,9 @@ import javax.swing.table.TableColumnModel;
 
 import br.ufmg.dees.insane.draw.AreaGPDraw;
 import br.ufmg.dees.insane.draw.Draw;
-import br.ufmg.dees.insane.model.geo.computationalGeometry.ComputationalGeometry;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
 import br.ufmg.dees.insane.model.prep.mesh.load.MeshLoading;
 import br.ufmg.dees.insane.model.prep.mesh.load.MeshPointLoad;

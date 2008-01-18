@@ -59,8 +59,8 @@ import javax.swing.event.ListSelectionListener;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumnModel;
 
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
 import br.ufmg.dees.insane.model.prep.mesh.load.MeshElementLoad;
 import br.ufmg.dees.insane.model.prep.mesh.load.MeshLoading;
