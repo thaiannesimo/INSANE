@@ -20,6 +20,7 @@ import javax.swing.BoxLayout;
 import javax.swing.DefaultCellEditor;
 import javax.swing.JButton;
 import javax.swing.JDialog;
+import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
@@ -47,10 +48,10 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
 	public static final int			OK_OPTION			= 0;
 	public static final int			CANCEL_OPTION		= 1;
 	private int						optionButton		= CANCEL_OPTION;
-	private JButton					btnClose;
-	private JButton					btnApply, btnClearLoads;
+	private JButton					btnOk, btnCancel;
+	private JButton					btnUpdate, btnClearLoads;
 
-	public double					Fx, Fy, Fz, Mx, My, Mz;
+	public double					fx, fy, fz, mx, my, mz;
 
 	private InternalInterfaceMesh	intFrame;
 	private int						w;
@@ -183,10 +184,10 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
 		this.setDimensionComponent(panelButtons, new Dimension(w, 35));
 		panelButtons.setLayout(new FlowLayout(FlowLayout.CENTER, 20, 3));
 
-		btnApply = new JButton(bundle.getString("btnApply"));
-		this.setDimensionComponent(btnApply, dimButtons);
-		btnApply.addActionListener(this);
-		getRootPane().setDefaultButton(btnApply);
+		btnUpdate = new JButton(bundle.getString("btnUpdate"));
+		this.setDimensionComponent(btnUpdate, dimButtons);
+		btnUpdate.addActionListener(this);
+		getRootPane().setDefaultButton(btnUpdate);
 
 		btnClearLoads = new JButton(bundle.getString("btnClearLoads..."));
 		this.setDimensionComponent(btnClearLoads, dimButtons);
@@ -194,20 +195,26 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
 
 		ArrayList<MeshLoading> loadingList = meshModel.getLoadingList();
 		if (loadingList.isEmpty()) {
-			btnApply.setEnabled(false);
+			btnUpdate.setEnabled(false);
 			btnClearLoads.setEnabled(false);
 		} else {
-			btnApply.setEnabled(true);
+			btnUpdate.setEnabled(true);
 			btnClearLoads.setEnabled(true);
 		}
 
-		btnClose = new JButton(bundle.getString("btnClose"));
-		this.setDimensionComponent(btnClose, dimButtons);
-		btnClose.addActionListener(this);
+		btnCancel = new JButton(bundle.getString("btnCancel"));
+		this.setDimensionComponent(btnCancel, dimButtons);
+		btnCancel.addActionListener(this);
+		
+		btnOk = new JButton(bundle.getString("btnOk"));
+		this.setDimensionComponent(btnOk, dimButtons);
+		btnOk.addActionListener(this);
 
 		panelButtons.add(btnClearLoads);
-		panelButtons.add(btnApply);
-		panelButtons.add(btnClose);
+		panelButtons.add(btnUpdate);
+		panelButtons.add(this.includeSpace());
+		panelButtons.add(btnOk);
+		panelButtons.add(btnCancel);
 
 		return panelButtons;
 	}
@@ -234,12 +241,15 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
 	/** The actionPerformed method. */
 	public void actionPerformed(ActionEvent e) {
 
-		if (e.getSource() == btnApply) {
+		if (e.getSource() == btnUpdate) {
 			this.applyLoads();
-			this.optionButton = OK_OPTION;
-			this.setVisible(true);
 		} else if (e.getSource() == btnClearLoads) {
 			clearLoads();
+		} else if (e.getSource() == btnOk) {
+			this.applyLoads();
+			this.optionButton = OK_OPTION;
+			this.setVisible(false);
+			this.dispose(); 			
 		} else {
 			this.optionButton = CANCEL_OPTION;
 			this.setVisible(false);
@@ -274,34 +284,44 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
 
 	/** Applies the loads to each loading. */
 	private void applyLoads() {
-		TableColumnModel columnModel = tableNodalLoads.getColumnModel();
-		for (int i = 2; i <= 7; i++) {
-			columnModel.getColumn(i).getCellEditor().stopCellEditing();
-		}
-
 		ArrayList<MeshLoading> loadingList = meshModel.getLoadingList();
-
-		int nl = loadingList.size();
-		for (int i = 0; i < nl; i++) {
-			MeshLoading currentLoading = loadingList.get(i);
-
-			DoublePointValues dpv = new DoublePointValues();
-
-			for (int j = 2; j < 8; j++) {
-				Double value = ((Double) tableNodalLoads.getModel().getValueAt(i, j));
-				dpv.addPointValue(value);
+		
+		if (!loadingList.isEmpty()) {
+			TableColumnModel columnModel = tableNodalLoads.getColumnModel();
+			for (int i = 2; i <= 7; i++) {
+				columnModel.getColumn(i).getCellEditor().stopCellEditing();
 			}
+			int nl = loadingList.size();
+			for (int i = 0; i < nl; i++) {
+				MeshLoading currentLoading = loadingList.get(i);
 
-			for (int k = 0; k < nodeList.size(); k++) {
-				Vertex no = nodeList.get(k);
-				currentLoading.setNodalValues(no, dpv);
+				DoublePointValues dpv = new DoublePointValues();
+
+				for (int j = 2; j < 8; j++) {
+					Double value = ((Double) tableNodalLoads.getModel().getValueAt(i, j));
+					dpv.addPointValue(value);
+				}
+
+				for (int k = 0; k < nodeList.size(); k++) {
+					Vertex no = nodeList.get(k);
+					currentLoading.setNodalValues(no, dpv);
+				}
 			}
+			meshModel.setIsModified(true);
+			intFrame.setTitle("<+>  " + meshModel.getName() + " - " + intFrame.getName());
+			intFrame.getController().composeOnlyLoads();
+			intFrame.getView().getDrawingArea().repaint();
 		}
-		meshModel.setIsModified(true);
-		intFrame.setTitle("<+>  " + meshModel.getName() + " - " + intFrame.getName());
-		intFrame.getController().composeOnlyLoads();
-		intFrame.getView().getDrawingArea().repaint();
 	}
+	
+// ****************************************************************************
+
+	/** Return a JLabel called space and put it between the buttons. */
+	private JLabel includeSpace() {
+		JLabel space = new JLabel();
+		this.setDimensionComponent(space, new Dimension(10, 10));
+		return space;
+	}	
 
 // ****************************************************************************
 

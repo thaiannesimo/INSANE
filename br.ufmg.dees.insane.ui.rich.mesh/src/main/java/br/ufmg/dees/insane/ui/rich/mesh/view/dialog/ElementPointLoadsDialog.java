@@ -57,7 +57,7 @@ public class ElementPointLoadsDialog extends JDialog implements ActionListener {
 	public static final int				OK_OPTION			= 0;
 	public static final int				CANCEL_OPTION		= 1;
 	private int							optionButton		= CANCEL_OPTION;
-	private JButton						btnClose, btnApply, btnClearLoads, btnCalcCoords;
+	private JButton						btnOk, btnCancel, btnUpdate, btnClearLoads, btnCalcCoords;
 	private JButton						btnAddPointLoad, btnRemovePointLoad;
 	private JList						loadingList;
 
@@ -318,28 +318,34 @@ public class ElementPointLoadsDialog extends JDialog implements ActionListener {
 		this.setDimensionComponent(btnCalcCoords, dimButtons);
 		btnCalcCoords.addActionListener(this);
 
-		btnApply = new JButton(bundle.getString("btnApply"));
-		this.setDimensionComponent(btnApply, dimButtons);
-		btnApply.addActionListener(this);
-		getRootPane().setDefaultButton(btnApply);
+		btnUpdate = new JButton(bundle.getString("btnUpdate"));
+		this.setDimensionComponent(btnUpdate, dimButtons);
+		btnUpdate.addActionListener(this);
+		getRootPane().setDefaultButton(btnUpdate);
 
 		btnClearLoads = new JButton(bundle.getString("btnClearLoads..."));
 		this.setDimensionComponent(btnClearLoads, dimButtons);
 		btnClearLoads.addActionListener(this);
+		
+		btnOk = new JButton(bundle.getString("btnOk"));
+		this.setDimensionComponent(btnOk, dimButtons);
+		btnOk.addActionListener(this);
 
-		btnClose = new JButton(bundle.getString("btnClose"));
-		this.setDimensionComponent(btnClose, dimButtons);
-		btnClose.addActionListener(this);
+		btnCancel = new JButton(bundle.getString("btnCancel"));
+		this.setDimensionComponent(btnCancel, dimButtons);
+		btnCancel.addActionListener(this);
 
 		btnCalcCoords.setEnabled(false);
 		btnClearLoads.setEnabled(false);
-		btnApply.setEnabled(false);
+		btnUpdate.setEnabled(true);
+		btnOk.setEnabled(true);
 
 		panelButtons.add(btnCalcCoords);
 		panelButtons.add(btnClearLoads);
-		panelButtons.add(btnApply);
+		panelButtons.add(btnUpdate);
 		panelButtons.add(this.includeSpace());
-		panelButtons.add(btnClose);
+		panelButtons.add(btnOk);
+		panelButtons.add(btnCancel);
 
 		return panelButtons;
 	}
@@ -389,7 +395,7 @@ public class ElementPointLoadsDialog extends JDialog implements ActionListener {
 	/** The actionPerformed method. */
 	public void actionPerformed(ActionEvent e) {
 
-		if (e.getSource() == btnApply) {
+		if (e.getSource() == btnUpdate) {
 			this.applyLoads();
 		} else if (e.getSource() == btnCalcCoords) {
 			this.changeLoadCoords();
@@ -399,6 +405,11 @@ public class ElementPointLoadsDialog extends JDialog implements ActionListener {
 			this.addPointLoad();
 		} else if (e.getSource() == btnRemovePointLoad) {
 			this.removePointLoad();
+		} else if (e.getSource() == btnOk) {
+			this.applyLoads();
+			this.optionButton = OK_OPTION;
+			this.setVisible(false);
+			this.dispose(); 			
 		} else {
 			this.optionButton = CANCEL_OPTION;
 			this.setVisible(false);
@@ -464,7 +475,6 @@ public class ElementPointLoadsDialog extends JDialog implements ActionListener {
 
 		btnCalcCoords.setEnabled(true);
 		btnClearLoads.setEnabled(true);
-		btnApply.setEnabled(true);
 	}
 
 // ****************************************************************************
@@ -498,7 +508,6 @@ public class ElementPointLoadsDialog extends JDialog implements ActionListener {
 			if (tablePointLoads.getRowCount() < 0) {
 				btnCalcCoords.setEnabled(false);
 				btnClearLoads.setEnabled(false);
-				btnApply.setEnabled(false);
 			}
 
 			loadingList.setListData(this.updateLoadingList());
@@ -515,7 +524,7 @@ public class ElementPointLoadsDialog extends JDialog implements ActionListener {
 
 	/** Applies the loads to each loading. */
 	private void applyLoads() {
-		this.closeCellEditor();
+		
 
 		MeshLoading currentLoading = meshModel.getLoadingList().get(loadingIndex);
 
@@ -523,28 +532,32 @@ public class ElementPointLoadsDialog extends JDialog implements ActionListener {
 			Edge elem = elementList.get(k);
 
 			ArrayList<MeshPointLoad> ptLoadlist = currentLoading.getElmPointLoads().get(elem.getId());
+	    	if (!ptLoadlist.isEmpty()) {
+	        	this.closeCellEditor();
+				
+	        	try {
+					for (int i = 0; i < ptLoadlist.size(); i++) {
+						MeshPointLoad mpl = ptLoadlist.get(i);
 
-			try {
-				for (int i = 0; i < ptLoadlist.size(); i++) {
-					MeshPointLoad mpl = ptLoadlist.get(i);
-
-					DoublePointValues dpv = new DoublePointValues();
-					for (int j = 4; j <= 9; j++) {
-						double value = Double.parseDouble((String) tablePointLoads.getModel().getValueAt(i, j));
-						dpv.addPointValue(value);
+						DoublePointValues dpv = new DoublePointValues();
+						for (int j = 4; j <= 9; j++) {
+							double value = Double.parseDouble((String) tablePointLoads.getModel().getValueAt(i, j));
+							dpv.addPointValue(value);
+						}
+						mpl.setLoad(dpv);
+						mpl.setCoord(this.updatesLoadCoordsByElement(elem, mpl.getRelativeDistance()));
 					}
-					mpl.setLoad(dpv);
-					mpl.setCoord(this.updatesLoadCoordsByElement(elem, mpl.getRelativeDistance()));
+				} catch (Exception ex) {
+					Toolkit.getDefaultToolkit().beep();
+					String msg = bundle.getString("dlgAlertMsg2");
+					JOptionPane.showMessageDialog(this, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
 				}
-			} catch (Exception ex) {
-				Toolkit.getDefaultToolkit().beep();
-				String msg = bundle.getString("dlgAlertMsg2");
-				JOptionPane.showMessageDialog(this, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
-			}
-			meshModel.setIsModified(true);
-			intFrame.setTitle("<+>  " + meshModel.getName() + " - " + intFrame.getName());
-    		controller.composeOnlyLoads();
-    		intFrame.getView().getDrawingArea().repaint();
+				meshModel.setIsModified(true);
+				intFrame.setTitle("<+>  " + meshModel.getName() + " - " + intFrame.getName());
+	    		controller.composeOnlyLoads();
+	    		intFrame.getView().getDrawingArea().repaint();
+	    	}
+
 		}
 	}
 
@@ -584,11 +597,11 @@ public class ElementPointLoadsDialog extends JDialog implements ActionListener {
 				if (pointloadList.isEmpty()) {
 					btnCalcCoords.setEnabled(false);
 					btnClearLoads.setEnabled(false);
-					btnApply.setEnabled(false);
+					btnUpdate.setEnabled(false);
 				} else {
 					btnCalcCoords.setEnabled(true);
 					btnClearLoads.setEnabled(true);
-					btnApply.setEnabled(true);
+					btnUpdate.setEnabled(true);
 				}
 
 				int npl = pointloadList.size();
@@ -623,7 +636,7 @@ public class ElementPointLoadsDialog extends JDialog implements ActionListener {
 			} else {
 				btnCalcCoords.setEnabled(false);
 				btnClearLoads.setEnabled(false);
-				btnApply.setEnabled(false);
+				btnUpdate.setEnabled(false);
 
 				Object[][] cells = new Object[0][10];
 				tableModel = new DTableModel(0, 10);

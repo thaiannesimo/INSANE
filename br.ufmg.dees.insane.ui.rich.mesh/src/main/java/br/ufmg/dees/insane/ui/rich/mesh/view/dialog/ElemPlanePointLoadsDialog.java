@@ -32,12 +32,15 @@ import java.awt.Container;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.GridLayout;
+import java.awt.Point;
+import java.awt.Polygon;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.LinkedList;
+import java.util.ListIterator;
 import java.util.Locale;
 import java.util.ResourceBundle;
 
@@ -60,7 +63,9 @@ import javax.swing.event.ListSelectionListener;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumnModel;
 
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Edge;
+import br.ufmg.dees.insane.draw.AreaGPDraw;
+import br.ufmg.dees.insane.draw.Draw;
+import br.ufmg.dees.insane.model.geo.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
@@ -84,7 +89,7 @@ public class ElemPlanePointLoadsDialog extends JDialog implements ActionListener
 	public static final int				OK_OPTION			= 0;
 	public static final int				CANCEL_OPTION		= 1;
 	private int							optionButton		= CANCEL_OPTION;
-	private JButton						btnClose, btnApply, btnClearLoads;
+	private JButton						btnCancel, btnOk, btnUpdate, btnClearLoads;
 	private JButton						btnAddPointLoad, btnRemovePointLoad;
 	private JList						loadingList;
 
@@ -343,26 +348,31 @@ public class ElemPlanePointLoadsDialog extends JDialog implements ActionListener
 		this.setDimensionComponent(panelButtons, new Dimension(w, 35));
 		panelButtons.setLayout(new FlowLayout(FlowLayout.CENTER, 15, 3));
 
-		btnApply = new JButton(bundle.getString("btnApply"));
-		this.setDimensionComponent(btnApply, dimButtons);
-		btnApply.addActionListener(this);
-		getRootPane().setDefaultButton(btnApply);
-
 		btnClearLoads = new JButton(bundle.getString("btnClearLoads..."));
 		this.setDimensionComponent(btnClearLoads, dimButtons);
 		btnClearLoads.addActionListener(this);
+		
+		btnUpdate = new JButton(bundle.getString("btnUpdate"));
+		this.setDimensionComponent(btnUpdate, dimButtons);
+		btnUpdate.addActionListener(this);
+		getRootPane().setDefaultButton(btnUpdate);
 
-		btnClose = new JButton(bundle.getString("btnClose"));
-		this.setDimensionComponent(btnClose, dimButtons);
-		btnClose.addActionListener(this);
+		btnOk = new JButton(bundle.getString("btnOk"));
+		this.setDimensionComponent(btnOk, dimButtons);
+		btnOk.addActionListener(this);
+		
+		btnCancel = new JButton(bundle.getString("btnCancel"));
+		this.setDimensionComponent(btnCancel, dimButtons);
+		btnCancel.addActionListener(this);
 
 		btnClearLoads.setEnabled(false);
-		btnApply.setEnabled(false);
+		btnUpdate.setEnabled(false);
 
 		panelButtons.add(btnClearLoads);
-		panelButtons.add(btnApply);
+		panelButtons.add(btnUpdate);
 		panelButtons.add(this.includeSpace());
-		panelButtons.add(btnClose);
+		panelButtons.add(btnOk);
+		panelButtons.add(btnCancel);
 
 		return panelButtons;
 	}
@@ -412,7 +422,7 @@ public class ElemPlanePointLoadsDialog extends JDialog implements ActionListener
 	/** The actionPerformed method. */
 	public void actionPerformed(ActionEvent e) {
 
-		if (e.getSource() == btnApply) {
+		if (e.getSource() == btnUpdate) {
 			this.applyLoads();
 		} else if (e.getSource() == btnClearLoads) {
 			this.clearLoads();
@@ -420,6 +430,11 @@ public class ElemPlanePointLoadsDialog extends JDialog implements ActionListener
 			this.addPointLoad();
 		} else if (e.getSource() == btnRemovePointLoad) {
 			this.removePointLoad();
+		} else if (e.getSource() == btnOk) {
+			this.applyLoads();
+			this.optionButton = OK_OPTION;
+			this.setVisible(false);
+			this.dispose();			
 		} else {
 			this.optionButton = CANCEL_OPTION;
 			this.setVisible(false);
@@ -481,7 +496,7 @@ public class ElemPlanePointLoadsDialog extends JDialog implements ActionListener
 		loadingList.setSelectedIndex(loadingIndex);
 
 		btnClearLoads.setEnabled(true);
-		btnApply.setEnabled(true);
+		btnUpdate.setEnabled(true);
 	}
 
 // ****************************************************************************
@@ -514,7 +529,7 @@ public class ElemPlanePointLoadsDialog extends JDialog implements ActionListener
 
 			if (tablePointLoads.getRowCount() < 0) {
 				btnClearLoads.setEnabled(false);
-				btnApply.setEnabled(false);
+				btnUpdate.setEnabled(false);
 			}
 
 			loadingList.setListData(this.updateLoadingList());
@@ -537,6 +552,9 @@ public class ElemPlanePointLoadsDialog extends JDialog implements ActionListener
 
 		for (int k = 0; k < this.elementList.size(); k++) {
 			Face elem = elementList.get(k);
+			
+			IPoint3d pc = (IPoint3d) elem.getValue("CENTER");
+			IPoint3d pn = this.getNormalVector(elem, pc);
 
 			ArrayList<MeshPointLoad> ptLoadlist = currentLoading.getElmPointLoads().get(elem.getId());
 
@@ -547,9 +565,16 @@ public class ElemPlanePointLoadsDialog extends JDialog implements ActionListener
 					double x = Double.parseDouble((String) tablePointLoads.getModel().getValueAt(i, 1));
 					double y = Double.parseDouble((String) tablePointLoads.getModel().getValueAt(i, 2));
 					double z = Double.parseDouble((String) tablePointLoads.getModel().getValueAt(i, 3));
+					
 					IPoint3d p3d = new IPoint3d(x, y, z);
 					
-					if (this.verifyPointOnPlane(p3d, elem)) {
+					Point p = InquiryView.getPointTransformed(controller.getView(), p3d);
+					AreaGPDraw faceDraw = this.getFaceDraw(elem);
+					Polygon facePolygon = faceDraw.getFacePolygons().get(0);
+					boolean isInsideFace = ComputationalGeometry.pointInPolygon(p, facePolygon);
+					boolean isOnFacePlane = this.verifyPointOnPlane(p3d, pc, pn);
+		
+					if (isOnFacePlane && isInsideFace) {
 						DoublePointValues dpv = new DoublePointValues();
 						for (int j = 4; j <= 9; j++) {
 							double value = Double.parseDouble((String) tablePointLoads.getModel().getValueAt(i, j));
@@ -579,14 +604,12 @@ public class ElemPlanePointLoadsDialog extends JDialog implements ActionListener
 	/**
 	 * Verifies if the point is on face's plane.
 	 * @param p3d The point to be search
-	 * @param face The face
+	 * @param pc  The center of the element (face)
+	 * @param pn The coordinates of the normal vector
 	 * @return ptOnPlane
 	 */
-	private boolean verifyPointOnPlane(IPoint3d p3d, Face face) {
-		
-		IPoint3d pc = (IPoint3d) face.getValue("CENTER");
-		IPoint3d pn = this.getNormalVector(face, pc);
-		
+	private boolean verifyPointOnPlane(IPoint3d p3d, IPoint3d pc, IPoint3d pn) {
+	
 		double xc = pc.getX();
 		double yc = pc.getY();
 		double zc = pc.getZ();
@@ -603,9 +626,27 @@ public class ElemPlanePointLoadsDialog extends JDialog implements ActionListener
 		} else {
 			ptOnPlane = false;
 		}
-		System.out.println("Normal = " + xn + "," + yn + "," + zn + "  soma= " + soma);
 	
 		return ptOnPlane;
+	}
+	
+// ****************************************************************************	
+	
+	/**
+	 * Searches by the draw that represents the element.
+	 * @param elem The element
+	 * @return drawObj
+	 */
+	private AreaGPDraw getFaceDraw(Face elem) {
+		ListIterator<Draw> fcs = this.controller.getFacesDraw().listIterator();
+		while (fcs.hasNext()) {
+			AreaGPDraw drawObj = (AreaGPDraw) fcs.next();
+			Face temp = (Face) drawObj.getRepresents();
+			if (elem.equals(temp)) {
+				return drawObj;
+			}
+		}
+		return null;
 	}
 	
 // ****************************************************************************
@@ -673,10 +714,10 @@ public class ElemPlanePointLoadsDialog extends JDialog implements ActionListener
 			if (pointloadList != null) {
 				if (pointloadList.isEmpty()) {
 					btnClearLoads.setEnabled(false);
-					btnApply.setEnabled(false);
+					btnUpdate.setEnabled(false);
 				} else {
 					btnClearLoads.setEnabled(true);
-					btnApply.setEnabled(true);
+					btnUpdate.setEnabled(true);
 				}
 
 				int npl = pointloadList.size();
@@ -710,7 +751,7 @@ public class ElemPlanePointLoadsDialog extends JDialog implements ActionListener
 				}
 			} else {
 				btnClearLoads.setEnabled(false);
-				btnApply.setEnabled(false);
+				btnUpdate.setEnabled(false);
 
 				Object[][] cells = new Object[0][10];
 				tableModel = new DTableModel(0, 10);

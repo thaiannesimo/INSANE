@@ -74,7 +74,7 @@ import br.ufmg.dees.insane.util.IPoint3d;
 public class MeshPrepController extends Controller {
 
 	private MeshPrepModel		meshModel;
-	private final PrepViewState	viewState;
+	private PrepViewState		viewState;
 
 // ****************************************************************************
 

@@ -1466,14 +1466,14 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 		itemEPtLoads.setCommand(cmdElPointLoads);
 		itemEPtLoads.addActionListener(this);
 		
-		menuElement.add(itemEPlPtLoads);
-		itemEPlPtLoads.setCommand(cmdElPlanePointLoads);
-		itemEPlPtLoads.addActionListener(this);
-
 		menuElement.add(itemELineLoads);
 		itemELineLoads.setCommand(cmdElLineLoads);
 		itemELineLoads.addActionListener(this);
 		
+		menuElement.add(itemEPlPtLoads);
+		itemEPlPtLoads.setCommand(cmdElPlanePointLoads);
+		itemEPlPtLoads.addActionListener(this);
+
 		menuElement.add(itemEAreaLoads);
 		itemEAreaLoads.setCommand(cmdInformation);
 		itemEAreaLoads.addActionListener(this);
@@ -1762,17 +1762,17 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 		btnEPtLoads.setCommand(cmdElPointLoads);
 		btnEPtLoads.addActionListener(this);
 		
-		loadsToolBar.add(btnEPlPtLoads);
-		setDimensionButtons(btnEPlPtLoads);
-		btnEPlPtLoads.removeListeners();
-		btnEPlPtLoads.setCommand(cmdElPlanePointLoads);
-		btnEPlPtLoads.addActionListener(this);
-		
 		loadsToolBar.add(btnELineLoads);
 		setDimensionButtons(btnELineLoads);
 		btnELineLoads.removeListeners();
 		btnELineLoads.setCommand(cmdElLineLoads);
 		btnELineLoads.addActionListener(this);
+		
+		loadsToolBar.add(btnEPlPtLoads);
+		setDimensionButtons(btnEPlPtLoads);
+		btnEPlPtLoads.removeListeners();
+		btnEPlPtLoads.setCommand(cmdElPlanePointLoads);
+		btnEPlPtLoads.addActionListener(this);
 		
 		loadsToolBar.add(btnEAreaLoads);
 		setDimensionButtons(btnEAreaLoads);

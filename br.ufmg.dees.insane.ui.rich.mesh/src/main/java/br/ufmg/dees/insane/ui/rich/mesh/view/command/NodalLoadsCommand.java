@@ -77,13 +77,11 @@ public class NodalLoadsCommand implements Command, Cloneable {
 			NodalLoadsDialog dlg = new NodalLoadsDialog(intFrame, vertexList);
 
 			if (dlg.getOptionButton() == 0) {
-				controller.getMeshModel().update();
+				intFrame.getController().composeOnlyLoads();
+				intFrame.getView().getDrawingArea().repaint();
 				frame.getStatusBar().addText(bundle.getString("cmdNodalAttributes_msg4"));
-				SelectClearCommand cmd = new SelectClearCommand(intFrame);
-				cmd.execute();
-			} else {
-				SelectClearCommand cmd = new SelectClearCommand(intFrame);
-				cmd.execute();
+			}  else {
+				intFrame.getView().getDrawingArea().repaint();
 			}
 		} else {
 			String msg = bundle.getString("dlgSelectNode");

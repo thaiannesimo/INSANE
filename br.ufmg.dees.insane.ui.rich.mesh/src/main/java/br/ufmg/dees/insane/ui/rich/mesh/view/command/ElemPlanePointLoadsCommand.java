@@ -105,13 +105,16 @@ public class ElemPlanePointLoadsCommand implements Command, Cloneable {
 
 				ElemPlanePointLoadsDialog dlg = new ElemPlanePointLoadsDialog(intFrame, facesSelected);
 
-				if (dlg.getOptionButton() == 1) {
+				if (dlg.getOptionButton() == 0) {
 					state.getVertexVisualizable().setLabelOn(false);
 					state.getVertexVisualizable().setCoordsOn(false);
-					controller.getMeshModel().update();
+					intFrame.getController().composeOnlyLoads();
+					intFrame.getView().getDrawingArea().repaint();
 					frame.getStatusBar().addText(bundle.getString("cmdElemAttributes_msg2"));
-					SelectClearCommand cmd = new SelectClearCommand(intFrame);
-					cmd.execute();
+				} else {
+					state.getVertexVisualizable().setLabelOn(false);
+					state.getVertexVisualizable().setCoordsOn(false);
+					da.repaint();
 				}
 			} else {
 				String msg = bundle.getString("dlgLoading_msg39");

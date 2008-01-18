@@ -723,6 +723,8 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgElPtLoads_msg3", "Example"},
 		{"dlgElPtLoads_msg4", "Select one load at table."},
 		{"dlgElPtLoads_msg5", "The specified point is not in the element plane."},
+		{"dlgElPtLoads_msg5", "Attention: verify the coordinates!"
+	                      + "\nThe specified point is outside of the element."},
 
 
 		// Element Line Loads Dialog
