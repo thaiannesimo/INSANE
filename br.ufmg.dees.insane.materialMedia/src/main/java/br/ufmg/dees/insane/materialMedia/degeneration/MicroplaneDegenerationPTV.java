@@ -187,27 +187,31 @@ public class MicroplaneDegenerationPTV extends Degeneration {
 		IVector aux3 = new IVector(this.getRepresentation().getAnalysisModel().getNumberOfDualInternalVariables());
 		IVector stress = new IVector(this.getRepresentation().getAnalysisModel().getNumberOfDualInternalVariables());
 		IVector shearStress = new IVector(3);
+		IVector stressMicroplane = new IVector(5);
+		IVector i = new IVector(6);
+		IVector n = new IVector(6);
 		double factor = 6.0 / this.radius;
+		IVector vol = ((MicroplanePointModel) this.getMaterialPoint(0).getContinuousPointModel()).getVolInternalVariableOperator();
+		i.scale(3.0, vol);
+		aux1.scale(this.getMaterialPoint(0).getCm().mountDualInternalVariableVector(v, ((MicroplanePointModel) this.getMaterialPoint(0).getContinuousPointModel()), this.getMaterialPoint(0).getMaterial(), this.getMaterialPoint(0).getConstitutiveVariables(), this.getMaterialPoint(0).getPreviousVariables()).getElement(0), this.getRepresentation().getAnalysisModel().reducedVector(i));
 		ListIterator<MaterialPoint> mps = this.getMaterialPoints().listIterator();
 		while (mps.hasNext()) {
 			MicroplaneMaterialPoint mpt = (MicroplaneMaterialPoint) mps.next();
 			IVector normal = mpt.getNormal();
 			this.getMPInternalVariables(mpt.getLabel(), (IVector) this.getRepresentation().getConstitutiveVariables().get(MicroplaneDegeneration.GENERALIZED_STRAINS));
-			IVector vol = ((MicroplanePointModel) mpt.getContinuousPointModel()).getVolInternalVariableOperator();
-			double volStress = mpt.getCm().mountDualInternalVariableVector(v, mpt.getContinuousPointModel(), mpt.getMaterial(), mpt.getConstitutiveVariables(), mpt.getPreviousVariables()).getElement(0);
+			stressMicroplane = mpt.getCm().mountDualInternalVariableVector(v, mpt.getContinuousPointModel(), mpt.getMaterial(), mpt.getConstitutiveVariables(), mpt.getPreviousVariables());
 			IVector d = ((MicroplanePointModel) mpt.getContinuousPointModel()).getDevInternalVariableOperator(normal);
-			double devStress = mpt.getCm().mountDualInternalVariableVector(v, mpt.getContinuousPointModel(), mpt.getMaterial(), mpt.getConstitutiveVariables(), mpt.getPreviousVariables()).getElement(1);
-			aux1.scale(volStress, this.getRepresentation().getAnalysisModel().reducedVector(vol));
-			aux2.scale(devStress, this.getRepresentation().getAnalysisModel().reducedVector(d));
-			aux3.add(aux1, aux2);
-			shearStress.setElement(0, mpt.getCm().mountDualInternalVariableVector(v, mpt.getContinuousPointModel(), mpt.getMaterial(), mpt.getConstitutiveVariables(), mpt.getPreviousVariables()).getElement(2));
-			shearStress.setElement(1, mpt.getCm().mountDualInternalVariableVector(v, mpt.getContinuousPointModel(), mpt.getMaterial(), mpt.getConstitutiveVariables(), mpt.getPreviousVariables()).getElement(3));
-			shearStress.setElement(2, mpt.getCm().mountDualInternalVariableVector(v, mpt.getContinuousPointModel(), mpt.getMaterial(), mpt.getConstitutiveVariables(), mpt.getPreviousVariables()).getElement(4));
-			aux3.add(this.getRepresentation().getAnalysisModel().reducedVector(((MicroplanePointModel) mpt.getContinuousPointModel()).getTSimMulStress(shearStress, normal)));
+			n.add(vol, d);
+			aux2.scale(stressMicroplane.getElement(1), this.getRepresentation().getAnalysisModel().reducedVector(n));
+			shearStress.setElement(0, stressMicroplane.getElement(2));
+			shearStress.setElement(1, stressMicroplane.getElement(3));
+			shearStress.setElement(2, stressMicroplane.getElement(4));
+			aux3.add(aux2, this.getRepresentation().getAnalysisModel().reducedVector(((MicroplanePointModel) mpt.getContinuousPointModel()).getTSimMulStress(shearStress, normal)));
 			aux3.scale(mpt.getWgt());
 			stress.add(aux3);
 		}
 		stress.scale(factor);
+		stress.add(aux1);
 		return stress;
 	}
 

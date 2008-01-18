@@ -145,7 +145,7 @@ public class MicroplaneConstModel implements ConstitutiveModel , Serializable {
 		double dt = ((Double) previous.get(MicroplaneConstModel.SHEAR_DAMAGE));	// do jeito que está estou atualizando d e k de passo em passo
 		double kv = ((Double) previous.get(MicroplaneConstModel.VOL_DAMAGE_MULTIPLIER));
 		double kd = ((Double) previous.get(MicroplaneConstModel.DEV_DAMAGE_MULTIPLIER));	
-		double kt = ((Double) previous.get(MicroplaneConstModel.SHEAR_DAMAGE_MULTIPLIER));	
+		double kt = ((Double) previous.get(MicroplaneConstModel.SHEAR_DAMAGE_MULTIPLIER));
 		double volEnergy = ((MicroplaneDamageMaterial) mat).volEnergy(((IVector) cv.get(MicroplaneConstModel.STRAINS)).getElement(0), cv);
 		double devEnergy = ((MicroplaneDamageMaterial) mat).devEnergy(((IVector) cv.get(MicroplaneConstModel.STRAINS)).getElement(1), cv);
 		double tanEnergy = ((MicroplaneDamageMaterial) mat).tanEnergy(((IVector) cv.get(MicroplaneConstModel.STRAINS)).getElement(2), ((IVector) cv.get(MicroplaneConstModel.STRAINS)).getElement(3), ((IVector) cv.get(MicroplaneConstModel.STRAINS)).getElement(4), cv);

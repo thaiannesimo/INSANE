@@ -91,6 +91,7 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.OnePointConstModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.PolarVonMisesConstModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.VonMisesConstModel;
+import br.ufmg.dees.insane.materialMedia.degeneration.CrossSection;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
@@ -1291,6 +1292,9 @@ public class PersistenceAsXML implements Persistence, Observer {
 						} else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("MicroplaneDegeneration")) {
 							MicroplaneDegeneration mdg = new MicroplaneDegeneration();
 							dg = mdg;
+						} else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("CrossSection")) {
+							CrossSection csdg = new CrossSection();
+							dg = csdg;
 						} else {
 							throw new Exception("Invalid Degeneration Class");
 						}
