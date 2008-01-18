@@ -30,7 +30,7 @@ import java.util.ArrayList;
 import java.util.Observable;
 import java.util.Observer;
 
-import br.ufmg.dees.insane.model.geo.halfEdgeDataStructure.HalfEdgeDataStructure;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.util.geometry.Curve;
 
 /**
