@@ -42,15 +42,19 @@ import br.ufmg.dees.insane.commons.command.SetSpinMouseCommand;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 
 /**
+ * Command to initialialize
  * This class is a implementation of the interface Command.
  * @author Samuel Penna, Roque Pitangueira
  * @see br.ufmg.dees.insane.commons.command.Command
  */
 public class PopUpCommand implements Command {
 
-	private final InternalInterfacePostp parent;
+	private InternalInterfacePostp parent;
 
-	/** Creates new MeshStateListCommand. */
+	/**
+	 * The Constructor method for this class.
+	 * @param parent The parent interface.
+	 */
 	public PopUpCommand(InternalInterfacePostp parent) {
 		this.parent = parent;
 		PopupMenu demo = new PopupMenu();
@@ -58,24 +62,41 @@ public class PopUpCommand implements Command {
 
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void execute() {
 
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void undo() {
+	
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void redo() {
+	
 	}
 
+	/**
+	 * This inner class creates the PopUpMenu.
+	 * This class is a implementation of the interface Command.
+	 * @author Samuel Penna, Roque Pitangueira
+	 * @see br.ufmg.dees.insane.commons.command.Command
+	 */
 	public class PopupMenu {
 
-		JMenuItem menuItem1;
-		JMenuItem menuItem2;
-		JMenuItem menuItem3;
-		JMenuItem menuItem4;
-		JMenuItem menuItem5;
+		private JMenuItem menuItem1;
+		private JMenuItem menuItem2;
+		private JMenuItem menuItem3;
+		private JMenuItem menuItem4;
+		private JMenuItem menuItem5;
 
+		/**
+		 * Create and initialize the popupmenu.
+		 */
 		public void createPopupMenu() {
 			// Create the popup menu.
 			JPopupMenu popup = new JPopupMenu();
@@ -149,10 +170,20 @@ public class PopUpCommand implements Command {
 			parent.getView().getDrawingArea().addMouseListener(popupListener);
 		}
 
+		/**
+		 * Listener the mouse event to call the pop up menu.
+		 * This class is a implementation of the interface Command.
+		 * @author Samuel Penna, Roque Pitangueira
+		 * @see br.ufmg.dees.insane.commons.command.Command
+		 */
 		class PopupListener extends MouseAdapter {
 
 			private JPopupMenu popup;
 
+			/**
+			 * The Constructor method for this class.
+			 * @param popupMenu The pop up menu.
+			 */
 			public PopupListener(JPopupMenu popupMenu) {
 				popup = popupMenu;
 			}
@@ -169,12 +200,14 @@ public class PopUpCommand implements Command {
 				maybeShowPopup(e);
 			}
 
+			/**
+			 * @param e Mouse event.
+			 */
 			private void maybeShowPopup(MouseEvent e) {
 				if (e.isPopupTrigger()) {
 					popup.show(e.getComponent(), e.getX() + 5, e.getY() - 15);
 				}
 			}
-
 			/**
 			 * @return the popup
 			 */
@@ -190,6 +223,20 @@ public class PopUpCommand implements Command {
 			}
 		}
 
+	}
+
+	/**The method return the getParent.
+	 * @return the parent
+	 */
+	public InternalInterfacePostp getParent() {
+		return parent;
+	}
+
+	/**The method sets the InternalInterfacePostp.
+	 * @param parent the parent to set
+	 */
+	public void setParent(InternalInterfacePostp parent) {
+		this.parent = parent;
 	}
 
 }

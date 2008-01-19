@@ -32,6 +32,7 @@ import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 
 /**
+ * Select a degeneration point.
  * @author Samuel Penna, Roque Pitangueira
  * @since January 2005
  */
@@ -40,7 +41,10 @@ public class GaussSelectionCommand implements Command {
 	private InternalInterfacePostp parent;
 	private PostpViewState state;
 
-	/** Creates new GridCommand. */
+	/**
+	 * The Constructor method for this class.
+	 * @param parent The parent interface.
+	 */
 	public GaussSelectionCommand(InternalInterfacePostp parent) {
 		this.parent = parent;
 	}
@@ -50,6 +54,8 @@ public class GaussSelectionCommand implements Command {
 
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void execute() {
 		Color c = new Color(238, 238, 238);
 		this.state = (PostpViewState) (parent.getView().getViewState());
@@ -63,18 +69,44 @@ public class GaussSelectionCommand implements Command {
 
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void undo() {
+		
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void redo() {
+		
 	}
 
+	/**The method return the getParent.
+	 * @return the parent
+	 */
 	public InternalInterfacePostp getParent() {
 		return parent;
 	}
 
+	/**The method sets the InternalInterfacePostp.
+	 * @param parent the parent to set
+	 */
 	public void setParent(InternalInterfacePostp parent) {
 		this.parent = parent;
+	}
+
+	/**The method return the getState.
+	 * @return the state
+	 */
+	public PostpViewState getState() {
+		return state;
+	}
+
+	/**The method sets the PostpViewState.
+	 * @param state the state to set
+	 */
+	public void setState(PostpViewState state) {
+		this.state = state;
 	}
 
 }

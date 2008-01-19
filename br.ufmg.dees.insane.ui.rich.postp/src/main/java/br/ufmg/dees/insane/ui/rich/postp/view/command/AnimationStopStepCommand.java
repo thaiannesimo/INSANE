@@ -33,23 +33,31 @@ import br.ufmg.dees.insane.ui.rich.postp.controller.PostpController;
 import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 
 /**
- * @author Samuel Penna, Roque Pitangueira
- * @since January 2004
+ * Command to control the animation interaction.
+ * @author Samuel Silva Penna, Roque Pitangueira
+ * @since December 2006
  */
 public class AnimationStopStepCommand implements Command {
 
 	private InternalInterfacePostp parent;
 
-	/** Creates new GridCommand. */
+	/**
+	 * The Constructor method for this class.
+	 * @param parent The parent interface.
+	 */
 	public AnimationStopStepCommand(JInternalFrame parent) {
 		this.parent = (InternalInterfacePostp) parent;
 	}
 
-	/** Creates new GridCommand. */
+	/**
+	 * The Constructor method for this class.
+	 */
 	public AnimationStopStepCommand() {
 
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void execute() {
 		((PostpController) this.parent.getView().getController()).getModalAnalysisComposer().reset();
 		((PostpViewState) parent.getView().getViewState()).setAnimationActiveted(false);
@@ -58,18 +66,30 @@ public class AnimationStopStepCommand implements Command {
 		this.parent.getView().getDrawingArea().repaint();
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void undo() {
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void redo() {
 	}
 
+	/**The method return the getParent.
+	 * @return the parent
+	 */
 	public InternalInterfacePostp getParent() {
 		return parent;
 	}
 
+	/**The method sets the InternalInterfacePostp.
+	 * @param parent the parent to set
+	 */
 	public void setParent(InternalInterfacePostp parent) {
 		this.parent = parent;
 	}
+
+	
 
 }

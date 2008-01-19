@@ -30,13 +30,14 @@ import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 
 /**
- * This class is a implementation of the interface Command.
+ * Show the global axis of the current model.
  * @author Samuel Penna, Roque Pitangueira
  * @see br.ufmg.dees.insane.commons.command.Command
+ * @since December 2006.
  */
 public class ViewGlobalAxisCommand implements Command {
 
-	private final InternalInterfacePostp intFrame;
+	private InternalInterfacePostp intFrame;
 
 	/**
 	 * @see gui.command.Command#execute()
@@ -46,6 +47,8 @@ public class ViewGlobalAxisCommand implements Command {
 		this.intFrame = parent;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void execute() {
 		PostpViewState state = ((PostpViewState) this.intFrame.getView().getViewState());
 		if (state.isGlobalAxisOn()) {
@@ -56,12 +59,30 @@ public class ViewGlobalAxisCommand implements Command {
 		this.intFrame.getView().getDrawingArea().repaint();
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void undo() {
 
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void redo() {
 
+	}
+
+	/**The method return the getIntFrame.
+	 * @return the intFrame
+	 */
+	public InternalInterfacePostp getIntFrame() {
+		return intFrame;
+	}
+
+	/**The method sets the InternalInterfacePostp.
+	 * @param intFrame the intFrame to set
+	 */
+	public void setIntFrame(InternalInterfacePostp intFrame) {
+		this.intFrame = intFrame;
 	}
 
 }

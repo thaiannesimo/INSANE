@@ -33,28 +33,44 @@ import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.view.dialog.GeneralSettingsDialog;
 
+/**
+ * Commad to create and load the general settings dialog..
+ * @author Samuel Penna, Roque Pitangueira
+ * @since January 2005
+ */
 public class GeneralSettingsCommand implements Command {
 
-	private final InternalInterfacePostp parent;
+	private InternalInterfacePostp parent;
 	private StepPostp model;
 	private PostpModel postpModel;
 	private final ViewState vs;
 
-	/** Creates new MeshStateListCommand. */
+	/**
+	 * The Constructor method for this class.
+	 * @param parent The parent interface.
+	 */
 	public GeneralSettingsCommand(InternalInterfacePostp parent) {
 		this.parent = parent;
 		this.vs = parent.getView().getViewState();
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void execute() {
 		GeneralSettingsDialog dlg = new GeneralSettingsDialog(this.vs);
 		dlg.setDesktop((InsaneInterface) this.parent.getOwner());
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void undo() {
+		
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void redo() {
+	
 	}
 
 	/**
@@ -87,6 +103,20 @@ public class GeneralSettingsCommand implements Command {
 	 */
 	public void setPostpModel(PostpModel postpModel) {
 		this.postpModel = postpModel;
+	}
+
+	/**The method return the getParent.
+	 * @return the parent
+	 */
+	public InternalInterfacePostp getParent() {
+		return parent;
+	}
+
+	/**The method sets the InternalInterfacePostp.
+	 * @param parent the parent to set
+	 */
+	public void setParent(InternalInterfacePostp parent) {
+		this.parent = parent;
 	}
 
 }

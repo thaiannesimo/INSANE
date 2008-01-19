@@ -37,15 +37,22 @@ import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
  * This class is a implementation of the interface Command.
  * @author Samuel Penna, Roque Pitangueira
  * @see br.ufmg.dees.insane.commons.command.Command
+ * @since December 2006
  */
 public class ShowValuesComand implements Command {
 
-	private final InternalInterfacePostp parent;
+	private InternalInterfacePostp parent;
 
+	/**
+	 * The Constructor method for this class.
+	 * @param parent The parent interface.
+	 */
 	public ShowValuesComand(InternalInterfacePostp parent) {
 		this.parent = parent;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void execute() {
 		try {
 			Point p = parent.getView().getDrawingArea().getViewPoint();
@@ -58,16 +65,30 @@ public class ShowValuesComand implements Command {
 		}
 	}
 
-	/**
-	 * Impossible to undo - not implemented.
-	 */
+	/** {@inheritDoc} */
+	@Override
 	public void undo() {
+	
 	}
 
-	/**
-	 * Impossible to redo - not implemented.
-	 */
+	/** {@inheritDoc} */
+	@Override
 	public void redo() {
+	
+	}
+
+	/**The method return the getParent.
+	 * @return the parent
+	 */
+	public InternalInterfacePostp getParent() {
+		return parent;
+	}
+
+	/**The method sets the InternalInterfacePostp.
+	 * @param parent the parent to set
+	 */
+	public void setParent(InternalInterfacePostp parent) {
+		this.parent = parent;
 	}
 
 }

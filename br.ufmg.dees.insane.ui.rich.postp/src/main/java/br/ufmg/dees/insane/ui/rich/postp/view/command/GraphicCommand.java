@@ -38,18 +38,28 @@ import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.view.dialog.AddGraphicDialog;
 
+/**
+ * Command to set the values of the graphic dialog.
+ * @author Samuel Silva Penna, Roque Pitangueira
+ * @since December 2006
+ */
 public class GraphicCommand implements Command {
 
-	private final InternalInterfacePostp intFrame;
+	private InternalInterfacePostp intFrame;
 	private StepPostp model;
 	private PostpModel postpModel;
 	private ViewState vs;
 
-	/** Creates new MeshStateListCommand. */
+	/**
+	 * The Constructor method for this class.
+	 * @param parent The parent interface.
+	 */
 	public GraphicCommand(InternalInterfacePostp parent) {
 		this.intFrame = parent;
 	}
 
+	/** {@inheritDoc} */
+	@Override 
 	public void execute() {
 		if (this.intFrame != null) {
 			ArrayList<String> keys = new ArrayList<String>();
@@ -135,6 +145,12 @@ public class GraphicCommand implements Command {
 
 	}
 
+	/**
+	 * Check if a key is in an specified list.
+	 * @param list The list.
+	 * @param s The specified key.
+	 * @return true or false.
+	 */
 	public boolean checkKey(ArrayList<String> list, String s) {
 		for (int i = 0; i < list.size(); i++) {
 			if ((list.get(i)).equals(s)) {
@@ -144,10 +160,16 @@ public class GraphicCommand implements Command {
 		return false;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void undo() {
+		
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void redo() {
+		
 	}
 
 	/**
@@ -180,6 +202,20 @@ public class GraphicCommand implements Command {
 	 */
 	public void setPostpModel(PostpModel postpModel) {
 		this.postpModel = postpModel;
+	}
+
+	/**The method return the getIntFrame.
+	 * @return the intFrame
+	 */
+	public InternalInterfacePostp getIntFrame() {
+		return intFrame;
+	}
+
+	/**The method sets the InternalInterfacePostp.
+	 * @param intFrame the intFrame to set
+	 */
+	public void setIntFrame(InternalInterfacePostp intFrame) {
+		this.intFrame = intFrame;
 	}
 
 }

@@ -28,7 +28,6 @@ package br.ufmg.dees.insane.ui.rich.postp;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
-import java.awt.Font;
 import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
 import java.text.NumberFormat;
@@ -110,10 +109,6 @@ import br.ufmg.dees.insane.ui.rich.postp.view.command.ListDataCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.MeshStateListCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.ModelSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.MoveCommand;
-import br.ufmg.dees.insane.ui.rich.postp.view.command.MoveDownCommand;
-import br.ufmg.dees.insane.ui.rich.postp.view.command.MoveLeftCommand;
-import br.ufmg.dees.insane.ui.rich.postp.view.command.MoveRightCommand;
-import br.ufmg.dees.insane.ui.rich.postp.view.command.MoveUpCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.NodalContourSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.NodesSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.OpenCommand;
@@ -211,10 +206,10 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 	private final Command setStepCmd = new SetStepCommand();
 	private final Command startAnimationStepCmd = new AnimationStartStepCommand();
 	private final Command stopAnimationStepCmd = new AnimationStopStepCommand();
-	private final Command moveUpCmd = new MoveUpCommand();
-	private final Command moveLeftCmd = new MoveLeftCommand();
-	private final Command moveRightCmd = new MoveRightCommand();
-	private final Command moveDownCmd = new MoveDownCommand();
+	//private final Command moveUpCmd = new MoveUpCommand();
+	//private final Command moveLeftCmd = new MoveLeftCommand();
+	//private final Command moveRightCmd = new MoveRightCommand();
+	//private final Command moveDownCmd = new MoveDownCommand();
 	private final Command listDataCmd = new ListDataCommand(this);
 
 	// Menu View
@@ -294,10 +289,10 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 	private static CmdButton startButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Play.gif")));
 	private static CmdButton stopButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Stop.gif")));
 	private static JToolBar vToolBar = new JToolBar();
-	private static CmdButton upButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ArrowUp.gif")));
-	private static CmdButton leftButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ArrowLeft.gif")));
-	private static CmdButton rightButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ArrowRight.gif")));
-	private static CmdButton downButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ArrowDown.gif")));
+//	private static CmdButton upButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ArrowUp.gif")));
+//	private static CmdButton leftButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ArrowLeft.gif")));
+//	private static CmdButton rightButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ArrowRight.gif")));
+//	private static CmdButton downButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ArrowDown.gif")));
 	private static CmdButton nodalResultsButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Stress.gif")));
 	private static CmdButton elementsResultsButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/StressElement.gif")));
 	private static CmdButton meshStateButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Deform.gif")));
@@ -967,56 +962,56 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 
 		vToolBar.addSeparator();
 
-		vToolBar.add(upButton);
-		setDimensionButtons(upButton);
-		upButton.setToolTipText("Up");
-		upButton.setCommand(moveUpCmd);
-		upButton.removeListeners();
-		upButton.addActionListener(this);
+//		vToolBar.add(upButton);
+//		setDimensionButtons(upButton);
+//		upButton.setToolTipText("Up");
+//		upButton.setCommand(moveUpCmd);
+//		upButton.removeListeners();
+//		upButton.addActionListener(this);
+//
+//		vToolBar.add(leftButton);
+//		setDimensionButtons(leftButton);
+//		leftButton.setToolTipText("Left");
+//		leftButton.setCommand(moveLeftCmd);
+//		leftButton.removeListeners();
+//		leftButton.addActionListener(this);
+//
+//		vToolBar.add(rightButton);
+//		setDimensionButtons(rightButton);
+//		rightButton.setToolTipText("Right");
+//		rightButton.setCommand(moveRightCmd);
+//		rightButton.removeListeners();
+//		rightButton.addActionListener(this);
+//
+//		vToolBar.add(downButton);
+//		setDimensionButtons(downButton);
+//		downButton.setToolTipText("Down");
+//		downButton.setCommand(moveDownCmd);
+//		downButton.removeListeners();
+//		downButton.addActionListener(this);
 
-		vToolBar.add(leftButton);
-		setDimensionButtons(leftButton);
-		leftButton.setToolTipText("Left");
-		leftButton.setCommand(moveLeftCmd);
-		leftButton.removeListeners();
-		leftButton.addActionListener(this);
-
-		vToolBar.add(rightButton);
-		setDimensionButtons(rightButton);
-		rightButton.setToolTipText("Right");
-		rightButton.setCommand(moveRightCmd);
-		rightButton.removeListeners();
-		rightButton.addActionListener(this);
-
-		vToolBar.add(downButton);
-		setDimensionButtons(downButton);
-		downButton.setToolTipText("Down");
-		downButton.setCommand(moveDownCmd);
-		downButton.removeListeners();
-		downButton.addActionListener(this);
-
-		JLabel label = new JLabel("Factor");
-		label.setFont(new Font("Arial", Font.PLAIN, 8));
-		vToolBar.add(label);
-
-		setMoveStepField.setFormat(numberFormat);
-		setMoveStepField.setColumns(10);
-		setMoveStepField.setValue(1);
-		setMoveStepField.setSize(35, 30);
-		setMoveStepField.setMinimumSize(new Dimension(35, 30));
-		setMoveStepField.setMaximumSize(new Dimension(35, 30));
-		setMoveStepField.setPreferredSize(new Dimension(35, 30));
-		setMoveStepField.setAlignmentX(0.0F);
-		setMoveStepField.setAlignmentY(0.0F);
-		setMoveStepField.setEditable(true);
-		setMoveStepField.setBackground(Color.WHITE);
-		setMoveStepField.setHorizontalAlignment(JTextField.CENTER);
-		setMoveStepField.setToolTipText("Translation Factor");
-		setMoveStepField.removeListeners();
-		setMoveStepField.addActionListener(this);
-		vToolBar.add(setMoveStepField);
-
-		vToolBar.addSeparator();
+//		JLabel label = new JLabel("Factor");
+//		label.setFont(new Font("Arial", Font.PLAIN, 8));
+//		vToolBar.add(label);
+//
+//		setMoveStepField.setFormat(numberFormat);
+//		setMoveStepField.setColumns(10);
+//		setMoveStepField.setValue(1);
+//		setMoveStepField.setSize(35, 30);
+//		setMoveStepField.setMinimumSize(new Dimension(35, 30));
+//		setMoveStepField.setMaximumSize(new Dimension(35, 30));
+//		setMoveStepField.setPreferredSize(new Dimension(35, 30));
+//		setMoveStepField.setAlignmentX(0.0F);
+//		setMoveStepField.setAlignmentY(0.0F);
+//		setMoveStepField.setEditable(true);
+//		setMoveStepField.setBackground(Color.WHITE);
+//		setMoveStepField.setHorizontalAlignment(JTextField.CENTER);
+//		setMoveStepField.setToolTipText("Translation Factor");
+//		setMoveStepField.removeListeners();
+//		setMoveStepField.addActionListener(this);
+//		vToolBar.add(setMoveStepField);
+//
+//		vToolBar.addSeparator();
 
 		vToolBar.add(nodalResultsButton);
 		setDimensionButtons(nodalResultsButton);
@@ -1233,10 +1228,10 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 		((AnimationStartStepCommand) this.startAnimationStepCmd).setParent((InternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
 		((AnimationStopStepCommand) this.stopAnimationStepCmd).setParent((InternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
 
-		((MoveUpCommand) this.moveUpCmd).setParent((InternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
-		((MoveLeftCommand) this.moveLeftCmd).setParent((InternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
-		((MoveRightCommand) this.moveRightCmd).setParent((InternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
-		((MoveDownCommand) this.moveDownCmd).setParent((InternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
+		//((MoveUpCommand) this.moveUpCmd).setParent((InternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
+		//((MoveLeftCommand) this.moveLeftCmd).setParent((InternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
+		//((MoveRightCommand) this.moveRightCmd).setParent((InternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
+		//((MoveDownCommand) this.moveDownCmd).setParent((InternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
 
 		((ElementsSelectionCommand) this.elementsSelectionCmd).setParent((InternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
 		((NodesSelectionCommand) this.nodesSelectionCmd).setParent((InternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());

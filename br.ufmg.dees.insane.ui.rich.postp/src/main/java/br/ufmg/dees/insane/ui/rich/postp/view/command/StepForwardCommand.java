@@ -38,8 +38,9 @@ import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 
 /**
- * @author Samuel Penna, Roque Pitangueira
- * @since January 2005
+ * Command to back to the next step.
+ * @author Samuel Silva Penna, Roque Pitangueira
+ * @since December 2006
  */
 public class StepForwardCommand implements Command {
 
@@ -48,17 +49,24 @@ public class StepForwardCommand implements Command {
 	private StepPostp stepPostp = new StepPostp();
 	private ArrayList<String> steps;
 
-	/** Creates new GridCommand. */
+	/**
+	 * The Constructor method for this class.
+	 * @param parent The parent interface.
+	 */
 	public StepForwardCommand(JInternalFrame parent) {
 		this.parent = (InternalInterfacePostp) parent;
 
 	}
 
-	/** Creates new GridCommand. */
+	/**
+	 * The Constructor method for this class.
+	 */
 	public StepForwardCommand() {
 
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void execute() {
 		if (((PostpViewState) this.parent.getView().getViewState()).isDeformedOn()) {
 			if (((PostpViewState) this.parent.getView().getViewState()).isOnMemoryOpt()) {
@@ -115,18 +123,73 @@ public class StepForwardCommand implements Command {
 		this.parent.getView().getDrawingArea().repaint();
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void undo() {
+		
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void redo() {
+		
 	}
 
+	/**The method return the getParent.
+	 * @return the parent
+	 */
 	public InternalInterfacePostp getParent() {
 		return parent;
 	}
 
+	/**The method sets the InternalInterfacePostp.
+	 * @param parent the parent to set
+	 */
 	public void setParent(InternalInterfacePostp parent) {
 		this.parent = parent;
 	}
 
+	/**The method return the getPostpModel.
+	 * @return the postpModel
+	 */
+	public PostpModel getPostpModel() {
+		return postpModel;
+	}
+
+	/**The method sets the PostpModel.
+	 * @param postpModel the postpModel to set
+	 */
+	public void setPostpModel(PostpModel postpModel) {
+		this.postpModel = postpModel;
+	}
+
+	/**The method return the getStepPostp.
+	 * @return the stepPostp
+	 */
+	public StepPostp getStepPostp() {
+		return stepPostp;
+	}
+
+	/**The method sets the StepPostp.
+	 * @param stepPostp the stepPostp to set
+	 */
+	public void setStepPostp(StepPostp stepPostp) {
+		this.stepPostp = stepPostp;
+	}
+
+	/**The method return the getSteps.
+	 * @return the steps
+	 */
+	public ArrayList<String> getSteps() {
+		return steps;
+	}
+
+	/**The method sets the ArrayList.
+	 * @param steps the steps to set
+	 */
+	public void setSteps(ArrayList<String> steps) {
+		this.steps = steps;
+	}
+
+	
 }

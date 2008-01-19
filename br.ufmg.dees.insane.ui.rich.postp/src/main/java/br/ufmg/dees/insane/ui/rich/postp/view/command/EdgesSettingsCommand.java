@@ -31,26 +31,42 @@ import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.view.dialog.EdgesSettingsDialog;
 
+/**
+ * Commad to create and load the edge settings dialog..
+ * @author Samuel Penna, Roque Pitangueira
+ * @since January 2005
+ */
 public class EdgesSettingsCommand implements Command {
 
-	private final InternalInterfacePostp intFrame;
+	private InternalInterfacePostp intFrame;
 	private StepPostp model;
 	private PostpModel postpModel;
 
-	/** Creates new MeshStateListCommand. */
+	/**
+	 * The Constructor method for this class.
+	 * @param parent The parent interface.
+	 */
 	public EdgesSettingsCommand(InternalInterfacePostp parent) {
 		this.intFrame = parent;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void execute() {
 		EdgesSettingsDialog dlg = new EdgesSettingsDialog(this.intFrame, true);
 		dlg.setVisible(true);
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void undo() {
+		
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void redo() {
+	
 	}
 
 	/**

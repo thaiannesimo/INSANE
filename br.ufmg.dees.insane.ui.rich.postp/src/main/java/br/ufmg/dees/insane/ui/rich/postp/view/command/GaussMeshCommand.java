@@ -31,18 +31,24 @@ import br.ufmg.dees.insane.ui.rich.postp.controller.PostpController;
 import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 
 /**
+ * Show the gauss mesh.
  * @author Samuel Penna, Roque Pitangueira
  * @since December 2006
  */
 public class GaussMeshCommand implements Command {
 
-	private final InternalInterfacePostp parent;
+	private InternalInterfacePostp parent;
 
-	/** Creates new GridCommand. */
+	/**
+	 * The Constructor method for this class.
+	 * @param parent The parent interface.
+	 */
 	public GaussMeshCommand(InternalInterfacePostp parent) {
 		this.parent = parent;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void execute() {
 		if (((PostpViewState) parent.getView().getViewState()).getDegenerationVisualizable().isMeshOn()) {
 			((PostpViewState) parent.getView().getViewState()).getDegenerationVisualizable().setMeshOn(false);
@@ -56,10 +62,29 @@ public class GaussMeshCommand implements Command {
 		parent.getView().getDrawingArea().repaint();
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void undo() {
+		
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void redo() {
+	}
+
+	/**The method return the getParent.
+	 * @return the parent
+	 */
+	public InternalInterfacePostp getParent() {
+		return parent;
+	}
+
+	/**The method sets the InternalInterfacePostp.
+	 * @param parent the parent to set
+	 */
+	public void setParent(InternalInterfacePostp parent) {
+		this.parent = parent;
 	}
 
 }

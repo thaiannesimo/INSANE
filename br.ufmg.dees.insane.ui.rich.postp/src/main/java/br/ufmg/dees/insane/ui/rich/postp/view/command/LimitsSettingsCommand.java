@@ -35,22 +35,47 @@ import br.ufmg.dees.insane.ui.rich.postp.view.dialog.LimitsSettingsDialog;
  */
 public class LimitsSettingsCommand implements Command {
 
-	private final InternalInterfacePostp parent;
+	private InternalInterfacePostp parent;
 
-	/** Creates new LimitsSettingsCommand. */
+	/**
+	 * The Constructor method for this class.
+	 * @param parent The parent interface.
+	 */
 	public LimitsSettingsCommand(InternalInterfacePostp parent) {
 		this.parent = parent;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void execute() {
 		LimitsSettingsDialog dlg = new LimitsSettingsDialog(parent);
 		dlg.showDialog();
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void undo() {
+		
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void redo() {
+		
+	}
+
+	/**The method return the getParent.
+	 * @return the parent
+	 */
+	public InternalInterfacePostp getParent() {
+		return parent;
+	}
+
+	/**The method sets the InternalInterfacePostp.
+	 * @param parent the parent to set
+	 */
+	public void setParent(InternalInterfacePostp parent) {
+		this.parent = parent;
 	}
 
 }

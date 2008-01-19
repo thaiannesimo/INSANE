@@ -30,35 +30,60 @@ import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 
 /**
+ * Show the gauss marks.
  * @author Samuel Penna, Roque Pitangueira
  * @since December 2006
  */
-public class GaussMarksCommand implements Command{
-	
-	private final InternalInterfacePostp parent;
-	
-	/** Creates new GridCommand; */
-	public GaussMarksCommand(InternalInterfacePostp parent){
+public class GaussMarksCommand implements Command {
+
+	private InternalInterfacePostp parent;
+
+	/**
+	 * The Constructor method for this class.
+	 * @param parent The parent interface.
+	 */
+	public GaussMarksCommand(InternalInterfacePostp parent) {
 		this.parent = parent;
 	}
-	
-	public void execute(){
-		
-		if(((PostpViewState)parent.getView().getViewState()).getDegenerationVisualizable().isOn()){
-			((PostpViewState)parent.getView().getViewState()).getDegenerationVisualizable().setIsOn(false);
+
+	/** {@inheritDoc} */
+	@Override
+	public void execute() {
+		if (((PostpViewState) parent.getView().getViewState()).getDegenerationVisualizable().isOn()) {
+			((PostpViewState) parent.getView().getViewState()).getDegenerationVisualizable().setIsOn(false);
 			parent.getView().getDrawingArea().setRepainting(false);
-		}else{
-			((PostpViewState)parent.getView().getViewState()).getDegenerationVisualizable().setIsOn(true);
+		} else {
+			((PostpViewState) parent.getView().getViewState()).getDegenerationVisualizable().setIsOn(true);
 			parent.getView().getDrawingArea().setRepainting(true);
 			parent.getView().getDrawingArea().repaint();
 		}
 		parent.getView().getDrawingArea().repaint();
 	}
-	
-	public void undo(){
+
+	/** {@inheritDoc} */
+	@Override
+	public void undo() {
+
 	}
-	
-	public void redo(){
+
+	/** {@inheritDoc} */
+	@Override
+	public void redo() {
+
 	}
-	
+
+	/**The method return the getParent.
+	 * @return the parent
+	 */
+	public InternalInterfacePostp getParent() {
+		return parent;
+	}
+
+	/**The method sets the InternalInterfacePostp.
+	 * @param parent the parent to set
+	 */
+	public void setParent(InternalInterfacePostp parent) {
+		this.parent = parent;
+	}
+
 }

@@ -30,19 +30,25 @@ import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 
 /**
- * This class is a implementation of the interface Command.
+ * Show the vertices labels.
  * @author Samuel Penna, Roque Pitangueira
  * @see br.ufmg.dees.insane.commons.command.Command
+ * @since December 2006.
  */
 public class VertexLabelCommand implements Command {
 
-	private final InternalInterfacePostp parent;
+	private InternalInterfacePostp parent;
 
-	/** Creates new GridCommand. */
+	/**
+	 * The Constructor method for this class.
+	 * @param parent The parent interface.
+	 */
 	public VertexLabelCommand(InternalInterfacePostp parent) {
 		this.parent = parent;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void execute() {
 		if (((PostpViewState) parent.getView().getViewState()).getVertexVisualizable().isLabelOn()) {
 			((PostpViewState) parent.getView().getViewState()).getVertexVisualizable().setLabelOn(false);
@@ -58,10 +64,30 @@ public class VertexLabelCommand implements Command {
 		parent.getView().getDrawingArea().repaint();
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void undo() {
+		
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void redo() {
+	
+	}
+
+	/**The method return the getParent.
+	 * @return the parent
+	 */
+	public InternalInterfacePostp getParent() {
+		return parent;
+	}
+
+	/**The method sets the InternalInterfacePostp.
+	 * @param parent the parent to set
+	 */
+	public void setParent(InternalInterfacePostp parent) {
+		this.parent = parent;
 	}
 
 }

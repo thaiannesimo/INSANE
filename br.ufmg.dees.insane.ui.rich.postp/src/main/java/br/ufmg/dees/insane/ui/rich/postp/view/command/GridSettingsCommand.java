@@ -30,27 +30,39 @@ import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.view.dialog.GridSettingsDialog;
 
 /**
- * @author Flavio Fonseca, Roque Pitangueira, Samuel Penna
- * @since July 2004
+ * Command to show the grid dialog.
+ * @author Samuel Silva Penna, Roque Pitangueira
+ * @since December 2006
  */
 public class GridSettingsCommand implements Command {
 
-	private final InternalInterfacePostp parent;
+	private InternalInterfacePostp parent;
 
-	/** Creates new GridSettingsCommand. */
+	/**
+	 * The Constructor method for this class.
+	 * @param parent The parent interface.
+	 */
 	public GridSettingsCommand(InternalInterfacePostp parent) {
 		this.parent = parent;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void execute() {
 		GridSettingsDialog dlg = new GridSettingsDialog(parent);
 		dlg.showDialog();
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void undo() {
+	
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void redo() {
+	
 	}
 
 }

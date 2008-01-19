@@ -37,17 +37,24 @@ import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 
 /**
- * @author Samuel Silva Penna
+ * Command to write the data of the current model in a txt document.
+ * @author Samuel Silva Penna, Roque Pitangueira
+ * @since December 2006
  */
 public class ListDataCommand implements Command {
 
 	private InternalInterfacePostp intFrame;
 
-	/** Creates new BoundaryCommand. */
+	/**
+	 * The Constructor method for this class.
+	 * @param parent The parent interface.
+	 */
 	public ListDataCommand(JInternalFrame parent) {
 		this.intFrame = (InternalInterfacePostp) parent;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void execute() {
 		Thread r = new Thread() {
 			/** {@inheritDoc} */
@@ -64,6 +71,11 @@ public class ListDataCommand implements Command {
 		r.start();
 	}
 
+	/**
+	 * Return the data of the current model.
+	 * @param model The current model
+	 * @return The data.
+	 */
 	private String getData(PostpModel model) {
 		DecimalFormat numberFormat = new DecimalFormat();
 		numberFormat.setDecimalSeparatorAlwaysShown(false);
@@ -120,10 +132,30 @@ public class ListDataCommand implements Command {
 		return data;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void undo() {
+
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void redo() {
+
+	}
+
+	/**The method return the getIntFrame.
+	 * @return the intFrame
+	 */
+	public InternalInterfacePostp getIntFrame() {
+		return intFrame;
+	}
+
+	/**The method sets the InternalInterfacePostp.
+	 * @param intFrame the intFrame to set
+	 */
+	public void setIntFrame(InternalInterfacePostp intFrame) {
+		this.intFrame = intFrame;
 	}
 
 }

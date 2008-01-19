@@ -30,20 +30,25 @@ import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 
 /**
+ * Command to set on/off the element labels.
  * @author Samuel Penna, Roque Pitangueira
  * @since December 2006
  */
 public class ElementLabelCommand implements Command {
 
-	private final InternalInterfacePostp parent;
+	private InternalInterfacePostp parent;
 
-	/** Creates new GridCommand. */
+	/**
+	 * The Constructor method for this class.
+	 * @param parent The parent interface
+	 */
 	public ElementLabelCommand(InternalInterfacePostp parent) {
 		this.parent = parent;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void execute() {
-
 		if (((PostpViewState) parent.getView().getViewState()).getFaceVisualizable().isLabelOn()) {
 			((PostpViewState) parent.getView().getViewState()).getFaceVisualizable().setLabelOn(false);
 			parent.getView().getDrawingArea().setRepainting(false);
@@ -55,10 +60,16 @@ public class ElementLabelCommand implements Command {
 		parent.getView().getDrawingArea().repaint();
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void undo() {
+
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void redo() {
+	
 	}
 
 }

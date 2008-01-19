@@ -35,9 +35,11 @@ import br.ufmg.dees.insane.ui.rich.postp.controller.PostpController;
 import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 
 /**
+ * Set the current transformation matrix to a rotation around the global x axis.
  * This class is a implementation of the interface Command.
  * @author Samuel Penna, Roque Pitangueira
  * @see br.ufmg.dees.insane.commons.command.Command
+ * @since December 2006
  */
 public class SetRotationXCommand implements Command {
 
@@ -52,10 +54,15 @@ public class SetRotationXCommand implements Command {
 		this.parent = (InternalInterfacePostp) parent;
 	}
 
+	/**
+	 * The Constructor method for this class.
+	 */
 	public SetRotationXCommand() {
 
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void execute() {
 		PostpController controller = ((PostpController) parent.getView().getController());
 
@@ -75,24 +82,45 @@ public class SetRotationXCommand implements Command {
 		parent.getView().getDrawingArea().repaint();
 	}
 
-	/**
-	 * Impossible to undo - Not implemented.
-	 */
+	/** {@inheritDoc} */
+	@Override
 	public void undo() {
+	
 	}
 
-	/**
-	 * Impossible to redo - Not implemented.
-	 */
+	/** {@inheritDoc} */
+	@Override
 	public void redo() {
+	
 	}
 
+	/**The method return the getParent.
+	 * @return the parent
+	 */
 	public InternalInterfacePostp getParent() {
 		return parent;
 	}
 
+	/**The method sets the InternalInterfacePostp.
+	 * @param parent the parent to set
+	 */
 	public void setParent(InternalInterfacePostp parent) {
 		this.parent = parent;
 	}
+
+	/**The method return the getRotation.
+	 * @return the rotation
+	 */
+	public RotationInX getRotation() {
+		return rotation;
+	}
+
+	/**The method sets the RotationInX.
+	 * @param rotation the rotation to set
+	 */
+	public void setRotation(RotationInX rotation) {
+		this.rotation = rotation;
+	}
+
 
 }

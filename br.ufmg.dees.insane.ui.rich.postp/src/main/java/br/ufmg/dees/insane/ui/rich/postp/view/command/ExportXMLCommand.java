@@ -150,6 +150,9 @@ public class ExportXMLCommand implements Command {
 	 * (non-Javadoc)
 	 * @see br.ufmg.dees.insane.persistence.Persistence#fillFileFromModel(java.lang.String)
 	 */
+	/**
+	 * Fill a model from a postp file.
+	 */
 	public void fillFileFromModel() {
 		DocumentBuilder builder = null;
 		try {
@@ -297,6 +300,9 @@ public class ExportXMLCommand implements Command {
 
 	}
 
+	/**
+	 * @param resultFile The xml file.
+	 */
 	public void serializeDOMTreeIntoXMLDocument(String resultFile) {
 		try {
 			TransformerFactory tf = TransformerFactory.newInstance();

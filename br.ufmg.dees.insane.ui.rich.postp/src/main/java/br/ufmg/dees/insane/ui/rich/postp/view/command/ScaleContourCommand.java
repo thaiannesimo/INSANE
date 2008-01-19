@@ -41,13 +41,17 @@ public class ScaleContourCommand implements Command {
 
 	private final InternalInterfacePostp parent;
 
-	/** Creates new GridCommand. */
+	/**
+	 * The Constructor method for this class.
+	 * @param parent The parent interface.
+	 */
 	public ScaleContourCommand(InternalInterfacePostp parent) {
 		this.parent = parent;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void execute() {
-
 		if (((PostpViewState) parent.getView().getViewState()).getElementsPlotContoursViewState().isContourOnOff() || ((PostpViewState) parent.getView().getViewState()).getNodalsPlotContoursViewState().isContourOnOff()) {
 			if (((PostpViewState) parent.getView().getViewState()).getScaleColorsViewState().isScaleContoursOnOff()) {
 				((PostpViewState) parent.getView().getViewState()).getScaleColorsViewState().setScaleContoursOnOff(false);
@@ -68,14 +72,19 @@ public class ScaleContourCommand implements Command {
 			((PostpViewState) parent.getView().getViewState()).getScaleColorsViewState().setScaleContoursOnOff(false);
 			// parent.setScaleContoursCheckBoxes();
 		}
-
 		parent.getView().getDrawingArea().repaint();
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void undo() {
+	
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void redo() {
+	
 	}
 
 }

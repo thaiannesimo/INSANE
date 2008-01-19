@@ -31,26 +31,39 @@ import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.view.dialog.FaceSettingsDialog;
 
+/**
+ * Commad to create and load the faces settings dialog..
+ * @author Samuel Penna, Roque Pitangueira
+ * @since January 2005
+ */
 public class FaceSettingsCommand implements Command {
 
-	private final InternalInterfacePostp intFrame;
+	private InternalInterfacePostp intFrame;
 	private StepPostp model;
 	private PostpModel postpModel;
 
-	/** Creates new MeshStateListCommand. */
+	/**
+	 * The Constructor method for this class.
+	 * @param parent The parent interface.
+	 */
 	public FaceSettingsCommand(InternalInterfacePostp parent) {
 		this.intFrame = parent;
 	}
-
+	/** {@inheritDoc} */
+	@Override
 	public void execute() {
 		FaceSettingsDialog dlg = new FaceSettingsDialog(this.intFrame, true);
 		dlg.setVisible(true);
 	}
-
+	/** {@inheritDoc} */
+	@Override
 	public void undo() {
+	
 	}
-
+	/** {@inheritDoc} */
+	@Override
 	public void redo() {
+	
 	}
 
 	/**
@@ -83,6 +96,18 @@ public class FaceSettingsCommand implements Command {
 	 */
 	public void setPostpModel(PostpModel postpModel) {
 		this.postpModel = postpModel;
+	}
+	/**The method return the getIntFrame.
+	 * @return the intFrame
+	 */
+	public InternalInterfacePostp getIntFrame() {
+		return intFrame;
+	}
+	/**The method sets the InternalInterfacePostp.
+	 * @param intFrame the intFrame to set
+	 */
+	public void setIntFrame(InternalInterfacePostp intFrame) {
+		this.intFrame = intFrame;
 	}
 
 }

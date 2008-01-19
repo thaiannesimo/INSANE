@@ -34,6 +34,11 @@ import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.ui.rich.postp.view.dialog.ModelSelectionDialog;
 
+/**
+ * Command to select a modelo to show.
+ * @author Samuel Penna, Roque Pitangueira
+ * @since January 2005
+ */
 public class ModelSelectionCommand implements Command {
 
 	private InsaneInterface parent;
@@ -41,16 +46,24 @@ public class ModelSelectionCommand implements Command {
 	private StepPostp model;
 	private PostpModel postpModel;
 
-	/** Creates new MeshStateListCommand. */
+	/**
+	 * The Constructor method for this class.
+	 * @param intFrame The parent internal interface.
+	 */
 	public ModelSelectionCommand(InternalInterface intFrame) {
 		this.intFrame = intFrame;
 	}
 
-	/** Creates new MeshStateListCommand. */
+	/**
+	 * The Constructor method for this class.
+	 * @param parent The parent interface.
+	 */
 	public ModelSelectionCommand(InsaneInterface parent) {
 		this.parent = parent;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void execute() {
 		if (parent != null) {
 			ModelSelectionDialog dlg = new ModelSelectionDialog(parent);
@@ -62,6 +75,12 @@ public class ModelSelectionCommand implements Command {
 		}
 	}
 
+	/**
+	 * Check if a key is in an specified list.
+	 * @param list The list.
+	 * @param s The specified key.
+	 * @return true or false.
+	 */
 	public boolean checkKey(ArrayList<String> list, String s) {
 		for (int i = 0; i < list.size(); i++) {
 			if ((list.get(i)).equals(s)) {
@@ -71,10 +90,16 @@ public class ModelSelectionCommand implements Command {
 		return false;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void undo() {
+		
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void redo() {
+		
 	}
 
 	/**

@@ -29,24 +29,54 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.view.dialog.ScaleColorsSettingsDialog;
 
+/**
+ * Creates and show the scale color settings dialog..
+ * @author Samuel Silva Penna, Roque Pitangueira
+ * @since December 2006
+ */
 public class ScaleColorsSettingsCommand implements Command {
 
-	private final InternalInterfacePostp intFrame;
+	private InternalInterfacePostp intFrame;
 
-	/** Creates new MeshStateListCommand. */
+	/**
+	 * The Constructor method for this class.
+	 * @param parent The parent interface.
+	 */
 	public ScaleColorsSettingsCommand(InternalInterfacePostp parent) {
 		this.intFrame = parent;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void execute() {
 		ScaleColorsSettingsDialog dlg = new ScaleColorsSettingsDialog(this.intFrame);
 		dlg.setVisible(true);
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void undo() {
+	
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public void redo() {
+	
 	}
 
-	public void redo() {
+	/**The method return the getIntFrame.
+	 * @return the intFrame
+	 */
+	public InternalInterfacePostp getIntFrame() {
+		return intFrame;
+	}
+
+	/**The method sets the InternalInterfacePostp.
+	 * @param intFrame the intFrame to set
+	 */
+	public void setIntFrame(InternalInterfacePostp intFrame) {
+		this.intFrame = intFrame;
 	}
 
 }

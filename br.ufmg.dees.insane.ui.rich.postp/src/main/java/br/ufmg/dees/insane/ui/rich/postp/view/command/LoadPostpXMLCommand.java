@@ -39,7 +39,7 @@ import br.ufmg.dees.insane.ui.rich.postp.view.dialog.LoadPostpXMLFileDialog;
  */
 public class LoadPostpXMLCommand implements Command {
 
-	private final InsaneInterface parent;
+	private InsaneInterface parent;
 
 	/**
 	 * Creates new OpenCommand and sets the FileFilter do FileChooser.
@@ -57,30 +57,51 @@ public class LoadPostpXMLCommand implements Command {
 		new Thread(new Action(this.parent)).start();
 	}
 
+	/**
+	 * Creates and show the dialog.
+	 */
 	private class Action implements Runnable {
 
-		private final InsaneInterface parent;
+		private InsaneInterface parent;
 
+		/**
+		 * The Constructor method for this class.
+		 * @param parent The parent interface.
+		 */
 		public Action(InsaneInterface parent) {
 			this.parent = parent;
 		}
 
+		/** {@inheritDoc} */
+		@Override
 		public void run() {
 			LoadPostpXMLFileDialog dlg = new LoadPostpXMLFileDialog(this.parent);
 			dlg.setVisible(true);
 		}
 	}
 
-	/**
-	 * Impossible to undo - not implemented.
-	 */
+	/** {@inheritDoc} */
+	@Override
 	public void undo() {
 	}
 
-	/**
-	 * Impossible to redo - not implemented.
-	 */
+	/** {@inheritDoc} */
+	@Override
 	public void redo() {
+	}
+
+	/**The method return the getParent.
+	 * @return the parent
+	 */
+	public InsaneInterface getParent() {
+		return parent;
+	}
+
+	/**The method sets the InsaneInterface.
+	 * @param parent the parent to set
+	 */
+	public void setParent(InsaneInterface parent) {
+		this.parent = parent;
 	}
 
 }

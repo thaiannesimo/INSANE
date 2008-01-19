@@ -36,17 +36,27 @@ import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.view.dialog.ContoursDiscontinuousElementResultsDialog;
 
+/**
+ * Command to set the element result dialog.
+ * @author Samuel Silva Penna, Roque Pitangueira
+ * @since December 2006
+ */
 public class DiscontinuosElementsContourSelectionCommand implements Command {
 
-	private final InternalInterfacePostp parent;
+	private InternalInterfacePostp parent;
 	private StepPostp model;
 	private PostpModel postpModel;
 
-	/** Creates new MeshStateListCommand. */
+	/**
+	 * The Constructor method for this class.
+	 * @param parent The parent interface.
+	 */
 	public DiscontinuosElementsContourSelectionCommand(InternalInterfacePostp parent) {
 		this.parent = parent;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void execute() {
 		if (this.parent != null) {
 			ArrayList<String> keys = new ArrayList<String>();
@@ -77,6 +87,12 @@ public class DiscontinuosElementsContourSelectionCommand implements Command {
 		}
 	}
 
+	/**
+	 * Check if a key is in an specified list.
+	 * @param list The list.
+	 * @param s The specified key.
+	 * @return true or false.
+	 */
 	public boolean checkKey(ArrayList<String> list, String s) {
 		for (int i = 0; i < list.size(); i++) {
 			if ((list.get(i)).equals(s)) {
@@ -86,10 +102,16 @@ public class DiscontinuosElementsContourSelectionCommand implements Command {
 		return false;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void undo() {
+		
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void redo() {
+		
 	}
 
 	/**
@@ -122,6 +144,20 @@ public class DiscontinuosElementsContourSelectionCommand implements Command {
 	 */
 	public void setPostpModel(PostpModel postpModel) {
 		this.postpModel = postpModel;
+	}
+
+	/**The method return the getParent.
+	 * @return the parent
+	 */
+	public InternalInterfacePostp getParent() {
+		return parent;
+	}
+
+	/**The method sets the InternalInterfacePostp.
+	 * @param parent the parent to set
+	 */
+	public void setParent(InternalInterfacePostp parent) {
+		this.parent = parent;
 	}
 
 }
