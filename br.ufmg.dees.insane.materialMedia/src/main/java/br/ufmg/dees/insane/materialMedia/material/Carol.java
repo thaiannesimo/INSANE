@@ -68,7 +68,7 @@ public class Carol extends MicroplaneDamageMaterial {
 	 */
 	public Carol(double elast, double nu, double a1, double p1, double a, double b, double p, double q, double a2, double p2, double a3, double p3, double etaO, double ka, double a30) {
 		super();
-		this.setLabel("Kuhl");
+		this.setLabel("Carol");
 		this.setMaterialValues(Material.ELASTICITY, elast);
 		this.setMaterialValues(Material.POISSON, nu);
 		this.setMaterialValues(MicroplaneMaterial.ETAO, etaO);

@@ -140,7 +140,7 @@ public class MicroplaneConstModel implements ConstitutiveModel , Serializable {
 		IMatrix m = new IMatrix(3, 4);
 		m.setZero();
 		IVector stressMicroplane = new IVector(5);
-		double dv = ((Double) previous.get(MicroplaneConstModel.VOLUMETRIC_DAMAGE));	// verificar no debug se o valor está correto
+		double dv = ((Double) previous.get(MicroplaneConstModel.VOLUMETRIC_DAMAGE));	
 		double dd = ((Double) previous.get(MicroplaneConstModel.DEVIATORIC_DAMAGE));	// estou em duvidas se utilizo o mapa do previous ou o do cv
 		double dt = ((Double) previous.get(MicroplaneConstModel.SHEAR_DAMAGE));	// do jeito que está estou atualizando d e k de passo em passo
 		double kv = ((Double) previous.get(MicroplaneConstModel.VOL_DAMAGE_MULTIPLIER));
@@ -216,12 +216,12 @@ public class MicroplaneConstModel implements ConstitutiveModel , Serializable {
 		shearStress.setElement(0, ((IVector) cv.get(MicroplaneConstModel.STRESS)).getElement(2));
 		shearStress.setElement(1, ((IVector) cv.get(MicroplaneConstModel.STRESS)).getElement(3));
 		shearStress.setElement(2, ((IVector) cv.get(MicroplaneConstModel.STRESS)).getElement(4));
-		IMatrix aux33 = new IMatrix(6, 1);
+		IMatrix aux33 = new IMatrix(6, 1); // verificar se aqui eh 3 x 1
 		IMatrix aux13 = shearStress.toMatrix();
 		aux33.transpose(aux13);	
 		IMatrix h = aux13.kroneckerProduct(aux33);
 		h.scale(1.0 / ((1.0 - ((Double) cv.get(MicroplaneConstModel.SHEAR_DAMAGE))) * (1.0 - ((Double) cv.get(MicroplaneConstModel.SHEAR_DAMAGE)))));
-		IMatrix aux3 = this.mulTEtT(h, am, mat, cv);
+		IMatrix aux3 = this.mulTEtT(h, cv);
 		aux3.scale(dfdkt);
 		ct.add(aux3);
 		ct.sub(this.mountCs(am, mat, cv), ct);
@@ -248,7 +248,7 @@ public class MicroplaneConstModel implements ConstitutiveModel , Serializable {
 		cs.add(aux1, aux2);
 		IMatrix h = ((MicroplaneDamageMaterial) mat).getEto();
 		h.scale(1.0 - ((Double) cv.get(MicroplaneConstModel.SHEAR_DAMAGE)));
-		IMatrix aux3 = this.mulTEtT(h, am, mat, cv);
+		IMatrix aux3 = this.mulTEtT(h, cv);
 		cs.add(aux3);
 		return cs;
 	}
@@ -270,7 +270,7 @@ public class MicroplaneConstModel implements ConstitutiveModel , Serializable {
 		aux2.scale(((MicroplaneDamageMaterial) mat).getEdo());
 		c.add(aux1, aux2);
 		IMatrix h = ((MicroplaneDamageMaterial) mat).getEto();
-		IMatrix aux3 = this.mulTEtT(h, am, mat, cv);
+		IMatrix aux3 = this.mulTEtT(h, cv);
 		c.add(aux3);
 		return c;
 	}
@@ -295,13 +295,11 @@ public class MicroplaneConstModel implements ConstitutiveModel , Serializable {
 	}
 
 	/** Returns the result of multiplying the third-order transposed tensor with a second-order tensor with a third-order tensor. 
-	 * @param h ?????  
-	 * @param am A Continuous Point Model
-	 * @param mat The material
+	 * @param h The matrix that relates the increments of tangential stress and strain 
 	 * @param cv  The map with the osntitutive variables
 	 * @return The result of multiplying the third-order transposed tensor with a second-order tensor with a third-order tensor.
 	 */
-	public IMatrix mulTEtT(IMatrix h, ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) {
+	public IMatrix mulTEtT(IMatrix h, HashMap<Object, Object> cv) {
 		IMatrix tet = new IMatrix(6, 6);
 		tet.setZero();
 		double n1 = ((IVector) cv.get(MicroplaneConstModel.NORMAL)).getElement(0);
@@ -541,7 +539,7 @@ public class MicroplaneConstModel implements ConstitutiveModel , Serializable {
 
 	/** {@inheritDoc} */
 	public int getNumberOfVariables() {
-		return 9;
+		return 10;
 	}
 
 	/** {@inheritDoc} */
