@@ -337,15 +337,170 @@ public class SpaceTruss extends FrameElmAnalysis {
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getLocalGeoNonLinearStiffnessMatrix(double[] properties, IVector u) {
-		// TODO Auto-generated method stub
-		return null;
+
+		IMatrix ke = new IMatrix(6, 6);
+		IMatrix kg = new IMatrix(6, 6);
+		IMatrix s1 = new IMatrix(6, 6);
+		IMatrix s2 = new IMatrix(6, 6);
+		IMatrix s3 = new IMatrix(6, 6);
+		ke.setZero();
+		kg.setZero();
+		s1.setZero();
+		s2.setZero();
+		s3.setZero();
+		
+		double l = properties [0];
+		double e = properties[1];
+		double a = properties[7];
+
+		double deltaU = u.getElement(3) - u.getElement(0);
+		double deltaV = u.getElement(4) - u.getElement(1);
+		double deltaW = u.getElement(5) - u.getElement(2);
+		double deltaU2 = deltaU * deltaU;
+		double deltaV2 = deltaV * deltaV;
+		double deltaW2 = deltaW * deltaW;
+		double l2 = l * l;
+		
+		//Setting the value of factor = (A*E/L)
+		double factor = a * e / l;
+		//Setting the value of factor1 = (Fxb/L)
+		double fxb = e * a * deltaU / l + 0.5 * e * a * (deltaU2 / l2 + deltaV2 / l2 + deltaW2 / l2);
+		double factor1 = fxb / l;
+		//Setting the value of factor2 = (A*E/2L^2)
+		double factor2 = a * e / (2 * l * l);
+		//Setting the value of factor3 = (A*E/6L^3)
+		double factor3 = a * e / (6 * l * l * l);
+		
+		//Setting the value of ke
+		ke.setElement(0, 0, factor);
+		ke.setElement(0, 3, -factor);
+		ke.setElement(3, 0, -factor);
+		ke.setElement(3, 3, factor);
+
+		//Setting the value of kg
+		kg.setElement(0, 0, factor1);
+		kg.setElement(0, 3, -factor1);
+		kg.setElement(1, 1, factor1);
+		kg.setElement(1, 4, -factor1);
+		kg.setElement(2, 2, -factor1);
+		kg.setElement(2, 5, factor1);
+		kg.setElement(3, 0, -factor1);
+		kg.setElement(3, 3, factor1);
+		kg.setElement(4, 1, -factor1);
+		kg.setElement(4, 3, factor1);
+		kg.setElement(5, 2, -factor1);
+		kg.setElement(5, 5, factor1);
+		
+		//Setting the value of s1
+		s1.setElement(0, 0, deltaU);
+		s1.setElement(0, 1, deltaV);
+		s1.setElement(0, 2, deltaW);
+		s1.setElement(0, 3, -deltaU);
+		s1.setElement(0, 4, -deltaV);
+		s1.setElement(0, 5, -deltaW);
+		s1.setElement(2, 0, -deltaU);
+		s1.setElement(2, 1, -deltaV);
+		s1.setElement(2, 2, -deltaW);
+		s1.setElement(2, 3, deltaU);
+		s1.setElement(2, 4, deltaV);
+		s1.setElement(2, 5, deltaW);
+		s1.scale(factor2);
+		
+		//Setting the value of s2
+		s2.setElement(0, 0, 2 * deltaU);
+		s2.setElement(0, 3, -2 * deltaU);
+		s2.setElement(1, 0, deltaV);
+		s2.setElement(1, 1, deltaU);
+		s2.setElement(1, 3, -deltaV);
+		s2.setElement(1, 4, -deltaU);
+		s2.setElement(2, 0, deltaW);
+		s2.setElement(2, 2, deltaU);
+		s2.setElement(2, 3, -deltaW);
+		s2.setElement(2, 5, -deltaU);
+		s2.setElement(3, 0, -2 * deltaU);
+		s2.setElement(3, 3, 2 * deltaU);
+		s2.setElement(4, 0, -deltaV);
+		s2.setElement(4, 1, -deltaU);
+		s2.setElement(4, 3, deltaV);
+		s2.setElement(4, 4, deltaU);
+		s2.setElement(5, 0, -deltaW);
+		s2.setElement(5, 2, -deltaU);
+		s2.setElement(5, 3, deltaW);
+		s2.setElement(5, 5, deltaU);
+		s2.scale(factor2);
+		
+		//Setting the value of s3
+		s3.setElement(0, 0, 3 * deltaU2 + deltaV2 + deltaW2);
+		s3.setElement(0, 1, 2 * deltaU * deltaV);
+		s3.setElement(0, 2, 2 * deltaU * deltaW);
+		s3.setElement(0, 3, -3 * deltaU2 + deltaV2 + deltaW2);
+		s3.setElement(0, 4, -2 * deltaU * deltaV);
+		s3.setElement(0, 5, -2 * deltaU * deltaW);
+		s3.setElement(1, 0, 2 * deltaU * deltaV);
+		s3.setElement(1, 1, 3 * deltaV2 + deltaU2 + deltaW2);
+		s3.setElement(1, 2, 2 * deltaV * deltaW);
+		s3.setElement(1, 3, -2 * deltaU * deltaV);
+		s3.setElement(1, 4, -3 * deltaV2 - deltaU2 - deltaW2);
+		s3.setElement(1, 5, -2 * deltaV * deltaW);
+		s3.setElement(2, 0, 2 * deltaU * deltaW);
+		s3.setElement(2, 1, 2 * deltaV * deltaW);
+		s3.setElement(2, 2, 3 * deltaW2 + deltaU2 + deltaV2);
+		s3.setElement(2, 3, -2 * deltaU * deltaW);
+		s3.setElement(2, 4, -2 * deltaV * deltaW);
+		s3.setElement(2, 5, -3 * deltaW2 - deltaU2 - deltaV2);
+		s3.setElement(3, 0, -3 * deltaU2 - deltaV2 - deltaW2);
+		s3.setElement(3, 1, -2 * deltaU * deltaV);
+		s3.setElement(3, 2, -2 * deltaU * deltaW);
+		s3.setElement(3, 3, 3 * deltaU2 + deltaV2 + deltaW2);
+		s3.setElement(3, 4, 2 * deltaU * deltaV);
+		s3.setElement(3, 5, 2 * deltaU * deltaW);
+		s3.setElement(4, 0, -2 * deltaU * deltaV);
+		s3.setElement(4, 1, -3 * deltaV2 - deltaU2 - deltaW2);
+		s3.setElement(4, 2, -2 * deltaV * deltaW);
+		s3.setElement(4, 3, 2 * deltaU * deltaV);
+		s3.setElement(4, 4, 3 * deltaV2 + deltaU2 + deltaW2);
+		s3.setElement(4, 5, 2 * deltaV * deltaW);
+		s3.setElement(5, 0, -2 * deltaU * deltaW);
+		s3.setElement(5, 1, -2 * deltaV * deltaW);
+		s3.setElement(5, 2, -3 * deltaW2 - deltaU2 - deltaV2);
+		s3.setElement(5, 3, 2 * deltaU * deltaW);
+		s3.setElement(5, 4, 2 * deltaV * deltaW);
+		s3.setElement(5, 5, 3 * deltaW2 + deltaU2 + deltaV2);
+		s3.scale(factor3);
+		
+		IMatrix mat = new IMatrix(6, 6);
+		mat.setZero();
+		mat.add(ke, kg);
+		mat.add(s1);
+		mat.add(s2);
+		mat.add(s3);
+		
+		return mat;
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public IVector getLocalInternalForceVector(double[] properties, IVector u) {
-		// TODO Auto-generated method stub
-		return null;
+
+		IVector f = new IVector(6);
+		double l = properties [0];
+		double e = properties[1];
+		double a = properties[7];
+		double deltaU = u.getElement(3) - u.getElement(0);
+		double deltaV = u.getElement(4) - u.getElement(1);
+		double deltaW = u.getElement(5) - u.getElement(2);
+		double fxb = e * a * deltaU / l + (0.5 * e * a * (deltaU * deltaU / (l * l) + deltaV * deltaV / (l * l) + deltaW * deltaW / (l * l)));
+		
+		f.setElement(0, -1 - deltaU / l);
+		f.setElement(1, -deltaV / l);
+		f.setElement(1, -deltaW / l);
+		f.setElement(3, 1 + deltaU / l);
+		f.setElement(4, deltaV / l);
+		f.setElement(5, deltaW / l);
+		
+		f.scale(fxb);
+		
+		return f;
 	}
 
 }
