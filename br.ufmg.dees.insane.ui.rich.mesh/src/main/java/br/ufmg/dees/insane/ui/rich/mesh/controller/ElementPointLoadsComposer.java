@@ -94,24 +94,24 @@ public class ElementPointLoadsComposer implements Composable {
 		ListIterator<Edge> itr1 = plnSub.getEdgeList().listIterator();
 		while (itr1.hasNext()) {
 			Edge elem = itr1.next();
-			this.makeLineLoadsDraw(elem.getId());
+			this.makePlanePointLoadsDraw(elem.getId());
 		} 
 		
 		// Composing the loads applied on elements.
 		ListIterator<Face> itr2 = plnSub.getFaceList().listIterator();
 		while (itr2.hasNext()) {
 			Face elem = itr2.next();
-			this.makeLineLoadsDraw(elem.getId());
+			this.makePlanePointLoadsDraw(elem.getId());
 		}
 	}
 	
 // ****************************************************************************
 	
 	/**
-	 * Makes the line loads draw list.
+	 * Makes the plane point loads draw list.
 	 * @param idElem The id of the element.
 	 */
-	private void makeLineLoadsDraw(String idElem) {
+	private void makePlanePointLoadsDraw(String idElem) {
 		ArrayList<MeshLoading> loadingList = meshPrepModel.getLoadingList();
 		
 		int nl = loadingList.size();
@@ -120,14 +120,14 @@ public class ElementPointLoadsComposer implements Composable {
 			
 			if (loading.getIsVisible()) {
 				ArrayList<MeshPointLoad> mplList = loading.getElmPointLoad(idElem);
+				
 				if (mplList != null) {
+					int id = 0;
 					for (int j = 0; j < mplList.size(); j++) {
+						id = j + 1;
 						DoublePointValues dpv = mplList.get(j).getLoads();
-
-						if (dpv != null) {
-							IPoint3d pt = mplList.get(j).getCoord();
-							composePointLoad(loading, pt, dpv);
-						}
+						IPoint3d pt = mplList.get(j).getCoord();
+						composePointLoad(loading, pt, dpv, id);
 					}  // end of for j
 				} // end if (mplList != null)
 			} // end if (loading.getIsVisible())
@@ -141,8 +141,9 @@ public class ElementPointLoadsComposer implements Composable {
 	 * @param loading The current MeshLoading
 	 * @param pt A IPoint3d
 	 * @param dpv The DoublePointValues
+	 * @param id The id of the point load.
 	 */
-	private void composePointLoad(MeshLoading loading, IPoint3d pt, DoublePointValues dpv) {
+	private void composePointLoad(MeshLoading loading, IPoint3d pt, DoublePointValues dpv, int id) {
 		
 		double fx = dpv.getDoublePointValue(0);
 		double fy = dpv.getDoublePointValue(1);
@@ -156,7 +157,8 @@ public class ElementPointLoadsComposer implements Composable {
 
 		if (fx != 0) {
 			NodalLoadDraw draw = new NodalLoadDraw.FX(p3d, this.view, fx);
-			draw.setLabel("Fx= " + fx);
+			draw.setLabel("Fx = " + fx);
+			draw.setCoordsOn(true);
 			draw.setLabelAngle(0);
 			draw.setLoadColor(loadColor);
 			draw.setLabelOn(nodalLoadVisualizable.isLabelOn());
@@ -170,7 +172,8 @@ public class ElementPointLoadsComposer implements Composable {
 		}
 		if (fy != 0) {
 			NodalLoadDraw draw = new NodalLoadDraw.FY(p3d, this.view, fy);
-			draw.setLabel("Fy= " + fy);
+			draw.setLabel("Fy = " + fy);
+			draw.setCoordsOn(true);
 			draw.setLabelAngle(Math.PI / 2);
 			draw.setLoadColor(loadColor);
 			draw.setLabelOn(nodalLoadVisualizable.isLabelOn());
@@ -184,7 +187,8 @@ public class ElementPointLoadsComposer implements Composable {
 		}
 		if (fz != 0) {
 			NodalLoadDraw draw = new NodalLoadDraw.FZ(p3d, this.view, fz);
-			draw.setLabel("Fz= " + fz);
+			draw.setLabel("Fz = " + fz);
+			draw.setCoordsOn(true);
 			draw.setLabelAngle(0);
 			draw.setLoadColor(loadColor);
 			draw.setLabelOn(nodalLoadVisualizable.isLabelOn());
@@ -198,7 +202,8 @@ public class ElementPointLoadsComposer implements Composable {
 		}
 		if (mx != 0) {
 			NodalLoadDraw draw = new NodalLoadDraw.MX(p3d, this.view, mx);
-			draw.setLabel("Mx= " + mx);
+			draw.setLabel("Mx = " + mx);
+			draw.setCoordsOn(true);
 			draw.setLabelAngle(0);
 			draw.setLoadColor(loadColor);
 			draw.setLabelOn(nodalLoadVisualizable.isLabelOn());
@@ -212,7 +217,8 @@ public class ElementPointLoadsComposer implements Composable {
 		}
 		if (my != 0) {
 			NodalLoadDraw draw = new NodalLoadDraw.MY(p3d, this.view, my);
-			draw.setLabel("My= " + my);
+			draw.setLabel("My = " + my);
+			draw.setCoordsOn(true);
 			draw.setLabelAngle(Math.PI / 2);
 			draw.setLoadColor(loadColor);
 			draw.setLabelOn(nodalLoadVisualizable.isLabelOn());
@@ -226,7 +232,8 @@ public class ElementPointLoadsComposer implements Composable {
 		}
 		if (mz != 0) {
 			NodalLoadDraw draw = new NodalLoadDraw.MZ(p3d, this.view, mz);
-			draw.setLabel("Mz= " + mz);
+			draw.setLabel("Mz = " + mz);
+			draw.setCoordsOn(true);
 			draw.setLabelAngle(0);
 			draw.setLoadColor(loadColor);
 			draw.setLabelOn(nodalLoadVisualizable.isLabelOn());

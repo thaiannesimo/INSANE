@@ -111,7 +111,7 @@ public class NodalLoadsComposer implements Composable {
 
 						if (fx != 0) {
 							NodalLoadDraw draw = new NodalLoadDraw.FX(p3d, this.view, fx);
-							draw.setLabel("Fx= " + fx);
+							draw.setLabel("Fx = " + fx);
 							draw.setLabelAngle(0);
 							draw.setLoadColor(loadColor);
 							draw.setLabelOn(nodalLoadVisualizable.isLabelOn());
@@ -125,7 +125,7 @@ public class NodalLoadsComposer implements Composable {
 						}
 						if (fy != 0) {
 							NodalLoadDraw draw = new NodalLoadDraw.FY(p3d, this.view, fy);
-							draw.setLabel("Fy= " + fy);
+							draw.setLabel("Fy = " + fy);
 							draw.setLabelAngle(Math.PI / 2);
 							draw.setLoadColor(loadColor);
 							draw.setLabelOn(nodalLoadVisualizable.isLabelOn());
@@ -139,7 +139,7 @@ public class NodalLoadsComposer implements Composable {
 						}
 						if (fz != 0) {
 							NodalLoadDraw draw = new NodalLoadDraw.FZ(p3d, this.view, fz);
-							draw.setLabel("Fz= " + fz);
+							draw.setLabel("Fz = " + fz);
 							draw.setLabelAngle(0);
 							draw.setLoadColor(loadColor);
 							draw.setLabelOn(nodalLoadVisualizable.isLabelOn());
@@ -153,7 +153,7 @@ public class NodalLoadsComposer implements Composable {
 						}
 						if (mx != 0) {
 							NodalLoadDraw draw = new NodalLoadDraw.MX(p3d, this.view, mx);
-							draw.setLabel("Mx= " + mx);
+							draw.setLabel("Mx = " + mx);
 							draw.setLabelAngle(0);
 							draw.setLoadColor(loadColor);
 							draw.setLabelOn(nodalLoadVisualizable.isLabelOn());
@@ -167,7 +167,7 @@ public class NodalLoadsComposer implements Composable {
 						}
 						if (my != 0) {
 							NodalLoadDraw draw = new NodalLoadDraw.MY(p3d, this.view, my);
-							draw.setLabel("My= " + my);
+							draw.setLabel("My = " + my);
 							draw.setLabelAngle(Math.PI / 2);
 							draw.setLoadColor(loadColor);
 							draw.setLabelOn(nodalLoadVisualizable.isLabelOn());
@@ -181,7 +181,7 @@ public class NodalLoadsComposer implements Composable {
 						}
 						if (mz != 0) {
 							NodalLoadDraw draw = new NodalLoadDraw.MZ(p3d, this.view, mz);
-							draw.setLabel("Mz= " + mz);
+							draw.setLabel("Mz = " + mz);
 							draw.setLabelAngle(0);
 							draw.setLoadColor(loadColor);
 							draw.setLabelOn(nodalLoadVisualizable.isLabelOn());

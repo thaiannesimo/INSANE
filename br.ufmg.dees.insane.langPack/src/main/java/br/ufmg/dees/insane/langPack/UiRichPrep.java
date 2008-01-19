@@ -33,7 +33,7 @@ import java.util.ListResourceBundle;
  * 
  * @author Reginaldo
  * @since 04/08/2007
- * @version 11/08/2007
+ * @version 18/01/2008
  */
 public class UiRichPrep extends ListResourceBundle {
 
@@ -737,6 +737,17 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgElLineLoads_msg6", "Elem: "},
 		{"dlgElLineLoads_msg7", "Load n\u00ba "},
 		{"dlgElLineLoads_msg8", "Segment: "},
+		
+		
+		// Element Area Loads Dialog
+		{"dlgElAreaLoads_msg0", "Area loads at element"},
+		{"dlgElAreaLoads_msg1", "Area loads by loadings"},
+		{"dlgElAreaLoads_msg2", "Point loads to the selected area loading"},
+		{"dlgElAreaLoads_msg3", "Example"},
+		{"dlgElAreaLoads_msg4", "Select one load at table."},
+		{"dlgElAreaLoads_msg5", "Area loads"},
+		{"dlgElAreaLoads_msg6", "Elem: "},
+		{"dlgElAreaLoads_msg7", "Load n\u00ba "},
 		
 
 

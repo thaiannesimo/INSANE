@@ -82,6 +82,7 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.command.DivideElemL2Command;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.DivideFaceBoundaryCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.DivideFramedCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ElemPlanePointLoadsCommand;
+import br.ufmg.dees.insane.ui.rich.mesh.view.command.ElementAreaLoadsCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ElementAttributesCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ElementLineLoadsCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ElementPointLoadsCommand;
@@ -221,6 +222,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	private Command				cmdElPointLoads			= new ElementPointLoadsCommand(this);
 	private Command				cmdElPlanePointLoads	= new ElemPlanePointLoadsCommand(this);
 	private Command				cmdElLineLoads			= new ElementLineLoadsCommand(this);
+	private Command				cmdElAreaLoads			= new ElementAreaLoadsCommand(this);
 	private Command				cmdElAttributes			= new ElementAttributesCommand(this);
 
 	// Inquiry Commands
@@ -1475,7 +1477,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 		itemEPlPtLoads.addActionListener(this);
 
 		menuElement.add(itemEAreaLoads);
-		itemEAreaLoads.setCommand(cmdInformation);
+		itemEAreaLoads.setCommand(cmdElAreaLoads);
 		itemEAreaLoads.addActionListener(this);
 		
 		menuElement.add(itemETempChanges);
@@ -1777,7 +1779,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 		loadsToolBar.add(btnEAreaLoads);
 		setDimensionButtons(btnEAreaLoads);
 		btnEAreaLoads.removeListeners();
-		btnEAreaLoads.setCommand(cmdInformation);
+		btnEAreaLoads.setCommand(cmdElAreaLoads);
 		btnEAreaLoads.addActionListener(this);	
 		
 		return loadsToolBar;

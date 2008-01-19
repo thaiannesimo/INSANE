@@ -33,7 +33,7 @@ import java.util.ListResourceBundle;
  * 
  * @author Reginaldo
  * @since 04/08/2007
- * @version 11/08/2007
+ * @version 18/01/2008
  */
 public class UiRichPrep_pt extends ListResourceBundle {
 	
@@ -737,6 +737,17 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgElLineLoads_msg6", "Elem: "},
 		{"dlgElLineLoads_msg7", "Carga n\u00ba "},
 		{"dlgElLineLoads_msg8", "Segmento: "},
+		
+		
+		// Element Area Loads Dialog
+		{"dlgElAreaLoads_msg0", "Cargas de \u00e1rea no elemento"},
+		{"dlgElAreaLoads_msg1", "Cargas de \u00e1rea por carregamento"},
+		{"dlgElAreaLoads_msg2", "Cargas pontuais para a carga de \u00e1rea selecionada"},
+		{"dlgElAreaLoads_msg3", "Exemplo"},
+		{"dlgElAreaLoads_msg4", "Selecione um ponto na tabela."},
+		{"dlgElAreaLoads_msg5", "Cargas de \u00e1rea"},
+		{"dlgElAreaLoads_msg6", "Elem: "},
+		{"dlgElAreaLoads_msg7", "Carga n\u00ba "},
 
 		
 		// ReferencePoint Dialog

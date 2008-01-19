@@ -762,12 +762,11 @@ public class ElementLineLoadsDialog extends JDialog implements ActionListener {
      * Removes the point load of the selected line table.
      */
     private void removePointLoad() {
-    	this.closeCellEditor();
-
     	int sel = tablePointLoads.getSelectedRow();
  
     	if (sel >= 0) {
     		MeshLoading currentLoading = meshModel.getLoadingList().get(loadingIndex);
+        	this.closeCellEditor();
 
     		for (int k = 0; k < this.elementList.size(); k++) {
     			Edge elem = elementList.get(k);
@@ -775,7 +774,9 @@ public class ElementLineLoadsDialog extends JDialog implements ActionListener {
     			MeshElementLoad elemLoad = elemLoadList.get(elemLoadIndex);
     			elemLoad.getPointLoadsList().remove(sel);
     		}
-    		controller.getMeshModel().update();
+			meshModel.setIsModified(true);
+			intFrame.setTitle("<+>  " + meshModel.getName() + " - " + intFrame.getName());
+    		controller.composeOnlyLoads();
 
     		tableModel.removeRow(sel);
 

@@ -176,7 +176,6 @@ public class SaveFileCommand implements Command {
 			BufferedOutputStream bufferStream 	= new BufferedOutputStream(fileStream);
 			ObjectOutputStream outputStream 	= new ObjectOutputStream(bufferStream);
 			
-			System.out.println("Recording...");
 			outputStream.writeObject(intFrame.getModel());
 			outputStream.flush();
 

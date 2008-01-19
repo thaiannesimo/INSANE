@@ -35,7 +35,9 @@ import java.awt.Polygon;
 import java.awt.Rectangle;
 import java.awt.Shape;
 import java.awt.geom.AffineTransform;
+import java.text.NumberFormat;
 import java.util.ArrayList;
+import java.util.Locale;
 import java.util.Vector;
 
 import br.ufmg.dees.insane.commons.view.GeometricTransformation;
@@ -948,6 +950,19 @@ public abstract class NodalLoadDraw extends Draw {
 		g2.transform(rotate);
 		g2.drawString(this.getLabel(), xc, yc);
 		g2.setTransform(saved);
+		
+		if (this.isCoordsOn()) {
+			NumberFormat nf = NumberFormat.getNumberInstance(Locale.UK);
+			nf.setMaximumFractionDigits(2);
+			nf.setMinimumFractionDigits(2);
+			String coords = " (" + nf.format(vo.getX()) + "," + nf.format(vo.getY()) + "," + nf.format(vo.getZ()) + ")";
+			FontMetrics metrics = g2.getFontMetrics();
+			int txtWidth = metrics.stringWidth(coords);
+			int xc2 = x - (txtWidth / 2);
+			int yc2 = y + 15;
+			g2.setFont(new Font(this.getLabelFont(), this.getLabelStyle(), this.getCoordsSize()));
+			g2.drawString(coords, xc2, yc2);
+		}
 	}
 	
 //  ****************************************************************************
@@ -1125,6 +1140,5 @@ public abstract class NodalLoadDraw extends Draw {
 	 */
 	public void setLabelAngle(double labelAngle) {
 		this.labelAngle = labelAngle;
-	}
-		
+	}		
 }

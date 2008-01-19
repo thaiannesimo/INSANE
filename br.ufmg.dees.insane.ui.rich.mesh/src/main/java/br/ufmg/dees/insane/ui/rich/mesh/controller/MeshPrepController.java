@@ -123,6 +123,11 @@ public class MeshPrepController extends Controller {
 			ElementLineLoadsComposer elLineLoadsComposer = new ElementLineLoadsComposer(this.getView(), meshModel);
 			elLineLoadsComposer.getVisualizable().setIsOn(true);
 			this.addComposer(elLineLoadsComposer);
+			
+			ElementAreaLoadsComposer elAreaLoadsComposer = new ElementAreaLoadsComposer(this.getView(), meshModel);
+			elAreaLoadsComposer.getVisualizable().setIsOn(true);
+			this.addComposer(elAreaLoadsComposer);
+			
 		} else {
 			ElementsComposer elementsComposer = new ElementsComposer(this.getView(), meshModel);
 			elementsComposer.getVisualizable().setIsOn(true);
@@ -162,6 +167,7 @@ public class MeshPrepController extends Controller {
 		this.getComposer(NodalLoadsComposer.NODELOADS_COMPOSER).getVisualizable().setIsOn(true);
 		this.getComposer(ElementPointLoadsComposer.ELEMPTLOADS_COMPOSER).getVisualizable().setIsOn(true);
 		this.getComposer(ElementLineLoadsComposer.LINELOADS_COMPOSER).getVisualizable().setIsOn(true);
+		this.getComposer(ElementAreaLoadsComposer.ELEMAREALOADS_COMPOSER).getVisualizable().setIsOn(true);
 		this.compose();
 		this.setStateOfAllComposers(true);
 	}

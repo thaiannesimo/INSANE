@@ -65,6 +65,8 @@ public abstract class Draw implements Drawable, Cloneable, Constants, Selectable
 	private boolean selected = false;
 	private String label = "";
 	private int labelPosition = NORTH_EAST;
+	private boolean isCoordsOn = false;
+	private int coordsSize = 10;
 
 	/**
 	 * Constructor.
@@ -491,4 +493,31 @@ public abstract class Draw implements Drawable, Cloneable, Constants, Selectable
 		this.view = view;
 	}
 
+	/**
+	 * @return the isCoordsOn
+	 */
+	public boolean isCoordsOn() {
+		return isCoordsOn;
+	}
+
+	/**
+	 * @param isCoordsOn the isCoordsOn to set
+	 */
+	public void setCoordsOn(boolean isCoordsOn) {
+		this.isCoordsOn = isCoordsOn;
+	}
+
+	/**
+	 * @return the coordsSize
+	 */
+	public int getCoordsSize() {
+		return coordsSize;
+	}
+
+	/**
+	 * @param coordsSize the coordsSize to set
+	 */
+	public void setCoordsSize(int coordsSize) {
+		this.coordsSize = coordsSize;
+	}
 }

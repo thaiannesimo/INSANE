@@ -276,7 +276,7 @@ public class ElemPlanePointLoadsDialog extends JDialog implements ActionListener
 		imagePanel.setBorder(BorderFactory.createLoweredBevelBorder());
 		imagePanel.setBackground(Color.BLACK);
 		this.setDimensionComponent(imagePanel, dimImgPanel);
-		imagePanel.add(new JLabel(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ElemPLoad.gif"))));
+		imagePanel.add(new JLabel(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"))));
 
 		loadingColumn2Panel.add(imagePanel);
 
@@ -546,8 +546,6 @@ public class ElemPlanePointLoadsDialog extends JDialog implements ActionListener
 
 	/** Applies the loads to each loading. */
 	private void applyLoads() {
-		this.closeCellEditor();
-
 		MeshLoading currentLoading = meshModel.getLoadingList().get(loadingIndex);
 
 		for (int k = 0; k < this.elementList.size(); k++) {
@@ -558,44 +556,47 @@ public class ElemPlanePointLoadsDialog extends JDialog implements ActionListener
 
 			ArrayList<MeshPointLoad> ptLoadlist = currentLoading.getElmPointLoads().get(elem.getId());
 
-			try {
-				for (int i = 0; i < ptLoadlist.size(); i++) {
-					MeshPointLoad mpl = ptLoadlist.get(i);
+			if (!ptLoadlist.isEmpty()) {
+				this.closeCellEditor();
+				try {
+					for (int i = 0; i < ptLoadlist.size(); i++) {
+						MeshPointLoad mpl = ptLoadlist.get(i);
 
-					double x = Double.parseDouble((String) tablePointLoads.getModel().getValueAt(i, 1));
-					double y = Double.parseDouble((String) tablePointLoads.getModel().getValueAt(i, 2));
-					double z = Double.parseDouble((String) tablePointLoads.getModel().getValueAt(i, 3));
-					
-					IPoint3d p3d = new IPoint3d(x, y, z);
-					
-					Point p = InquiryView.getPointTransformed(controller.getView(), p3d);
-					AreaGPDraw faceDraw = this.getFaceDraw(elem);
-					Polygon facePolygon = faceDraw.getFacePolygons().get(0);
-					boolean isInsideFace = ComputationalGeometry.pointInPolygon(p, facePolygon);
-					boolean isOnFacePlane = this.verifyPointOnPlane(p3d, pc, pn);
-		
-					if (isOnFacePlane && isInsideFace) {
-						DoublePointValues dpv = new DoublePointValues();
-						for (int j = 4; j <= 9; j++) {
-							double value = Double.parseDouble((String) tablePointLoads.getModel().getValueAt(i, j));
-							dpv.addPointValue(value);
+						double x = Double.parseDouble((String) tablePointLoads.getModel().getValueAt(i, 1));
+						double y = Double.parseDouble((String) tablePointLoads.getModel().getValueAt(i, 2));
+						double z = Double.parseDouble((String) tablePointLoads.getModel().getValueAt(i, 3));
+						
+						IPoint3d p3d = new IPoint3d(x, y, z);
+						
+						Point p = InquiryView.getPointTransformed(controller.getView(), p3d);
+						AreaGPDraw faceDraw = this.getFaceDraw(elem);
+						Polygon facePolygon = faceDraw.getFacePolygons().get(0);
+						boolean isInsideFace = ComputationalGeometry.pointInPolygon(p, facePolygon);
+						boolean isOnFacePlane = this.verifyPointOnPlane(p3d, pc, pn);
+			
+						if (isOnFacePlane && isInsideFace) {
+							DoublePointValues dpv = new DoublePointValues();
+							for (int j = 4; j <= 9; j++) {
+								double value = Double.parseDouble((String) tablePointLoads.getModel().getValueAt(i, j));
+								dpv.addPointValue(value);
+							}
+							mpl.setCoord(x, y, z);
+							mpl.setLoad(dpv);
+						} else {
+							String msg = bundle.getString("dlgElPtLoads_msg5");
+							JOptionPane.showMessageDialog(this, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
 						}
-						mpl.setCoord(x, y, z);
-						mpl.setLoad(dpv);
-					} else {
-						String msg = bundle.getString("dlgElPtLoads_msg5");
-						JOptionPane.showMessageDialog(this, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
 					}
+				} catch (Exception ex) {
+					Toolkit.getDefaultToolkit().beep();
+					String msg = bundle.getString("dlgAlertMsg2");
+					JOptionPane.showMessageDialog(this, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
 				}
-			} catch (Exception ex) {
-				Toolkit.getDefaultToolkit().beep();
-				String msg = bundle.getString("dlgAlertMsg2");
-				JOptionPane.showMessageDialog(this, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
+				meshModel.setIsModified(true);
+				intFrame.setTitle("<+>  " + meshModel.getName() + " - " + intFrame.getName());
+	    		controller.composeOnlyLoads();
+	    		intFrame.getView().getDrawingArea().repaint();
 			}
-			meshModel.setIsModified(true);
-			intFrame.setTitle("<+>  " + meshModel.getName() + " - " + intFrame.getName());
-    		controller.composeOnlyLoads();
-    		intFrame.getView().getDrawingArea().repaint();
 		}
 	}
 	
