@@ -43,6 +43,9 @@ public class MicroplaneConstModelPTV extends MicroplaneConstModel {
 
 	private static final long serialVersionUID = 1L;
 	
+	/** The increment of strain vector of a microplane.*/
+	public static final String INC_STRAINS = "INC_STRAINS";
+	
 	/**Constructs this Constitutive Model.*/
 	public MicroplaneConstModelPTV() {
 
@@ -71,7 +74,7 @@ public class MicroplaneConstModelPTV extends MicroplaneConstModel {
 	/** {@inheritDoc} */
 	public IVector mountDualInternalVariableVector(IVector et, ContinuousPointModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 		this.check(am, mat);
-		IMatrix m = new IMatrix(3, 4);
+		IMatrix m = new IMatrix(3, 5);
 		m.setZero();
 		IVector stressMicroplane = new IVector(5);
 		m.setElement(0, 0, ((IVector) cv.get(MicroplaneConstModel.STRAINS)).getElement(0));
@@ -80,6 +83,8 @@ public class MicroplaneConstModelPTV extends MicroplaneConstModel {
 		m.setElement(2, 1, ((IVector) cv.get(MicroplaneConstModel.STRAINS)).getElement(3));
 		m.setElement(2, 2, ((IVector) cv.get(MicroplaneConstModel.STRAINS)).getElement(4));
 		m.setElement(2, 3, Math.sqrt(((IVector) cv.get(MicroplaneConstModel.STRAINS)).getElement(2) * ((IVector) cv.get(MicroplaneConstModel.STRAINS)).getElement(2) + ((IVector) cv.get(MicroplaneConstModel.STRAINS)).getElement(3) * ((IVector) cv.get(MicroplaneConstModel.STRAINS)).getElement(3) + ((IVector) cv.get(MicroplaneConstModel.STRAINS)).getElement(4) * ((IVector) cv.get(MicroplaneConstModel.STRAINS)).getElement(4)));
+		m.setElement(2, 4, Math.sqrt(((IVector) cv.get(MicroplaneConstModelPTV.INC_STRAINS)).getElement(2) * ((IVector) cv.get(MicroplaneConstModelPTV.INC_STRAINS)).getElement(2) + ((IVector) cv.get(MicroplaneConstModelPTV.INC_STRAINS)).getElement(3) * ((IVector) cv.get(MicroplaneConstModelPTV.INC_STRAINS)).getElement(3) + ((IVector) cv.get(MicroplaneConstModelPTV.INC_STRAINS)).getElement(4) * ((IVector) cv.get(MicroplaneConstModelPTV.INC_STRAINS)).getElement(4)));
+		((MicroplaneDamageMaterial) mat).checkTanLoading(m, am); 
 		stressMicroplane = am.getDualInternalVariableOperator(mat.getPs(m)).mul(((IVector) cv.get(MicroplaneConstModel.STRAINS)));
 		cv.put(MicroplaneConstModel.STRESS, stressMicroplane);
 		return stressMicroplane;
@@ -146,13 +151,15 @@ public class MicroplaneConstModelPTV extends MicroplaneConstModel {
 		} catch (MaterialNotValid e) {
 			e.printStackTrace();
 		}
-		cv.put(MicroplaneConstModel.STRAINS, new IVector(5));
-		cv.put(MicroplaneConstModel.STRESS, new IVector(5));
-		cv.put(MicroplaneConstModel.NORMAL, new IVector(3));
+		previous.put(MicroplaneConstModelPTV.STRAINS, new IVector(5));
+		cv.put(MicroplaneConstModelPTV.STRAINS, new IVector(5));
+		cv.put(MicroplaneConstModelPTV.STRESS, new IVector(5));
+		cv.put(MicroplaneConstModelPTV.NORMAL, new IVector(3));
 	}
 
 	/** {@inheritDoc} */
 	public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
+		previous.put(MicroplaneConstModelPTV.STRAINS, cv.get(MicroplaneConstModelPTV.STRAINS));
 	}
 
 	/** {@inheritDoc} */
@@ -162,7 +169,7 @@ public class MicroplaneConstModelPTV extends MicroplaneConstModel {
 
 	/** {@inheritDoc} */
 	public int getNumberOfPreviousVariables() {
-		return 0;
+		return 1;
 	}
 
 	/** Returns the result of multiplying the normal projection vector with the deviatoric projection vector.

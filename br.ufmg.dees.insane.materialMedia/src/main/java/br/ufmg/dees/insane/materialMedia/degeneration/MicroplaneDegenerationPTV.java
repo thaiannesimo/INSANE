@@ -25,11 +25,13 @@
  */
 package br.ufmg.dees.insane.materialMedia.degeneration;
 
+import java.util.HashMap;
 import java.util.ListIterator;
 
 import br.ufmg.dees.insane.continuousPointModel.MicroplanePointModel;
+import br.ufmg.dees.insane.continuousPointModel.MicroplanePointModelPTV;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModel;
-import br.ufmg.dees.insane.materialMedia.material.Material;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModelPTV;
 import br.ufmg.dees.insane.materialMedia.material.MicroplaneDamageMaterial;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MicroplaneMaterialPoint;
@@ -44,102 +46,13 @@ public class MicroplaneDegenerationPTV extends MicroplaneDegeneration {
 
 	private static final long serialVersionUID = 1L;
 	
-	/** The maximum number of microplanes.*/
-	private int numMaxMicroplanes;
-
-	/** The radius of the sphere of microplanes.*/
-	private double radius;
-
-	/** The material of this Degeneration.*/
-	private Material material;
-
-	/** The constitutive model of this Degeneration.*/
-	private MicroplaneConstModel microplaneCM;
-
-	/** The analysis model of this Degeneration.*/
-	private MicroplanePointModel microplanePM;
-	
 	/** 
 	 * The constructor.
 	 */
 	public MicroplaneDegenerationPTV() {
-		microplaneCM = new MicroplaneConstModel();
-		microplanePM = new MicroplanePointModel();
+		this.setMicroplaneCM(new MicroplaneConstModelPTV());
+		this.setMicroplanePM(new MicroplanePointModelPTV());
 	}
-	
-	/**
-	 * @return the constitutive model of this Degeneration.
-	 */
-	public MicroplaneConstModel getMicroplaneCM() {
-		return microplaneCM;
-	}
-
-	/**
-	 * @param microplaneCM the constitutive model to set
-	 */
-	public void setMicroplaneCM(MicroplaneConstModel microplaneCM) {
-		this.microplaneCM = microplaneCM;
-	}
-
-	/**
-	 * @return the analysis model of this Degeneration.
-	 */
-	public MicroplanePointModel getMicroplanePM() {
-		return microplanePM;
-	}
-
-	/**
-	 * @param microplanePM the analysis model to set
-	 */
-	public void setMicroplanePM(MicroplanePointModel microplanePM) {
-		this.microplanePM = microplanePM;
-	}
-
-	/** 
-	 * Returns the maximum number of microplanes of the Degeneration.
-	 * @return The maximum number of microplanes of the Degeneration.
-	 */
-	public int getNumMaxMicroplanes() {
-		return (numMaxMicroplanes);
-	}
-
-	/** 
-	 * Sets the maximum number of microplanes of the Degeneration.
-	 * @param a The maximum number of microplanes of the Degeneration.
-	 */
-	public void setNumMaxMicroplanes(int a) {
-		numMaxMicroplanes = a;
-	}
-	
-	/** 
-	 * Returns the sphere radius of microplanes of the Degeneration.
-	 * @return The sphere radius of microplanes of the Degeneration.
-	 */
-	public double getRadius() {
-		return (radius);
-	}
-
-	/** 
-	 * Sets the sphere radius of microplanes of the Degeneration.
-	 * @param a The sphere radius of microplanes of the Degeneration.
-	 */
-	public void setRadius(double a) {
-		radius = a;
-	}
-
-	/** {@inheritDoc} */ 
-	@Override
-	public Material getMaterial() {
-		return material;
-	}
-
-	/**
-	 * @param material the material to set
-	 */
-	public void setMaterial(Material material) {
-		this.material = material;
-	}
-
 	
 	/** {@inheritDoc} */ 
 	@Override
@@ -153,7 +66,7 @@ public class MicroplaneDegenerationPTV extends MicroplaneDegeneration {
 		IVector stressMicroplane = new IVector(5);
 		IVector i = new IVector(6);
 		IVector n = new IVector(6);
-		double factor = 6.0 / this.radius;
+		double factor = 6.0 / this.getRadius();
 		IVector vol = ((MicroplanePointModel) this.getMaterialPoint(0).getContinuousPointModel()).getVolInternalVariableOperator();
 		i.scale(3.0, vol);
 		this.getMPInternalVariables(this.getMaterialPoint(0).getLabel(), (IVector) this.getRepresentation().getConstitutiveVariables().get(MicroplaneDegeneration.GENERALIZED_STRAINS));
@@ -184,7 +97,7 @@ public class MicroplaneDegenerationPTV extends MicroplaneDegeneration {
 	public IMatrix mountC() throws Exception {
 		IMatrix c = new IMatrix(this.getRepresentation().getAnalysisModel().getNumberOfDualInternalVariables(), this.getRepresentation().getAnalysisModel().getNumberOfInternalVariables());
 		c.setZero();
-		double factor = 6.0 / this.radius;
+		double factor = 6.0 / this.getRadius();
 		double volGrad = ((MicroplaneDamageMaterial) this.getMaterialPoint(0).getMaterial()).getEvo() * ((MicroplaneDamageMaterial) this.getMaterialPoint(0).getMaterial()).volDamageGrad(0.0, this.getMPInternalVariables(this.getMaterialPoint(0).getLabel(), (IVector) this.getRepresentation().getConstitutiveVariables().get(MicroplaneDegeneration.GENERALIZED_STRAINS)).getElement(0));
 		IVector i = new IVector(6);
 		IVector vol = ((MicroplanePointModel) this.getMaterialPoint(0).getContinuousPointModel()).getVolInternalVariableOperator();
@@ -216,7 +129,7 @@ public class MicroplaneDegenerationPTV extends MicroplaneDegeneration {
 	public IMatrix mountCt() throws Exception {
 		IMatrix ct = new IMatrix(this.getRepresentation().getAnalysisModel().getNumberOfDualInternalVariables(), this.getRepresentation().getAnalysisModel().getNumberOfInternalVariables());
 		ct.setZero();
-		double factor = 6.0 / this.radius;
+		double factor = 6.0 / this.getRadius();
 		double volGrad = ((MicroplaneDamageMaterial) this.getMaterialPoint(0).getMaterial()).getEvo() * ((MicroplaneDamageMaterial) this.getMaterialPoint(0).getMaterial()).volDamageGrad(0.0, this.getMPInternalVariables(this.getMaterialPoint(0).getLabel(), (IVector) this.getRepresentation().getConstitutiveVariables().get(MicroplaneDegeneration.GENERALIZED_STRAINS)).getElement(0));
 		IVector i = new IVector(6);
 		IVector vol = ((MicroplanePointModel) this.getMaterialPoint(0).getContinuousPointModel()).getVolInternalVariableOperator();
@@ -248,7 +161,7 @@ public class MicroplaneDegenerationPTV extends MicroplaneDegeneration {
 	public IMatrix mountCs() throws Exception {
 		IMatrix cs = new IMatrix(this.getRepresentation().getAnalysisModel().getNumberOfDualInternalVariables(), this.getRepresentation().getAnalysisModel().getNumberOfInternalVariables());
 		cs.setZero();
-		double factor = 6.0 / this.radius;
+		double factor = 6.0 / this.getRadius();
 		double volGrad = ((MicroplaneDamageMaterial) this.getMaterialPoint(0).getMaterial()).getEvo() * ((MicroplaneDamageMaterial) this.getMaterialPoint(0).getMaterial()).volDamageGrad(0.0, this.getMPInternalVariables(this.getMaterialPoint(0).getLabel(), (IVector) this.getRepresentation().getConstitutiveVariables().get(MicroplaneDegeneration.GENERALIZED_STRAINS)).getElement(0));
 		IVector i = new IVector(6);
 		IVector vol = ((MicroplanePointModel) this.getMaterialPoint(0).getContinuousPointModel()).getVolInternalVariableOperator();
@@ -264,7 +177,7 @@ public class MicroplaneDegenerationPTV extends MicroplaneDegeneration {
 			MicroplaneMaterialPoint mpt = (MicroplaneMaterialPoint) mps.next();
 			IVector normal = mpt.getNormal();
 			mpt.setConstitutiveVariables(MicroplaneConstModel.NORMAL, normal);
-			this.getMPInternalVariables(mpt.getLabel(), (IVector) this.getRepresentation().getConstitutiveVariables().get(MicroplaneDegeneration.GENERALIZED_STRAINS));
+			this.getMPInternalVariables(mpt.getLabel(), (IVector) this.getRepresentation().getConstitutiveVariables().get(MicroplaneDegenerationPTV.GENERALIZED_STRAINS));
 			IMatrix aux = mpt.getCm().mountC(mpt.getContinuousPointModel(), mpt.getMaterial(), mpt.getConstitutiveVariables());
 			IMatrix aux1 = this.getRepresentation().getAnalysisModel().reducedTensor(aux);
 			aux1.setScale(mpt.getWgt());
@@ -273,6 +186,67 @@ public class MicroplaneDegenerationPTV extends MicroplaneDegeneration {
 		cs.scale(factor);
 		cs.add(aux5);
 		return cs;
+	}
+	
+	/** {@inheritDoc} */ 
+	@Override
+	public void init() {
+		this.getRepresentation().setConstitutiveVariables(new HashMap<Object, Object>(1));
+		this.getRepresentation().setPreviousVariables(new HashMap<Object, Object>(1));
+		this.getRepresentation().getPreviousVariables().put(MicroplaneDegenerationPTV.GENERALIZED_STRAINS, new IVector(this.getRepresentation().getAnalysisModel().getNumberOfInternalVariables()));
+		this.getRepresentation().getConstitutiveVariables().put(MicroplaneDegenerationPTV.GENERALIZED_STRAINS, new IVector(this.getRepresentation().getAnalysisModel().getNumberOfInternalVariables()));
+		ListIterator<MaterialPoint> mps = this.getMaterialPoints().listIterator();
+		while (mps.hasNext()) {
+			MaterialPoint mp = mps.next();
+			mp.init();
+		}
+	}
+	
+	/** {@inheritDoc} */ 
+	@Override
+	public void update() {
+		this.getRepresentation().getPreviousVariables().put(MicroplaneDegenerationPTV.GENERALIZED_STRAINS, this.getRepresentation().getConstitutiveVariables().get(MicroplaneDegenerationPTV.GENERALIZED_STRAINS));
+		ListIterator<MaterialPoint> mps = this.getMaterialPoints().listIterator();
+		while (mps.hasNext()) {
+			MaterialPoint mp = mps.next();
+			mp.update();
+		}
+	}
+	
+	/** {@inheritDoc} */ 
+	@Override
+	public IVector getMPInternalVariables(String mplabel, IVector dgintvar) {
+		IVector mpintvar = new IVector(5);
+		MicroplaneMaterialPoint mp = (MicroplaneMaterialPoint) this.getMaterialPoint(mplabel);
+		IVector normal = mp.getNormal();
+		IVector v = ((MicroplanePointModelPTV) mp.getContinuousPointModel()).getVolInternalVariableOperator();
+		IVector aux = this.getRepresentation().getAnalysisModel().reducedVector(v);
+		double defVol = aux.dot(dgintvar);
+		mpintvar.setElement(0, defVol);
+		IVector d = ((MicroplanePointModelPTV) mp.getContinuousPointModel()).getDevInternalVariableOperator(normal);
+		IVector aux2 = this.getRepresentation().getAnalysisModel().reducedVector(d);
+		double defDev = aux2.dot(dgintvar);
+		mpintvar.setElement(1, defDev);
+		IMatrix def = this.getRepresentation().getAnalysisModel().getInternalVariablesTensor(dgintvar, this.getMaterial().getPs());
+		IVector defTan = ((MicroplanePointModelPTV) mp.getContinuousPointModel()).getTanInternalVariable(def, normal);
+		mpintvar.setElement(2, defTan.getElement(0));
+		mpintvar.setElement(3, defTan.getElement(1));
+		mpintvar.setElement(4, defTan.getElement(2));
+		mp.setConstitutiveVariables(MicroplaneConstModelPTV.STRAINS, mpintvar);
+		IVector mpdintvar = new IVector(5);
+		IVector ddgintvar = new IVector(dgintvar.getSize());
+		ddgintvar.sub(dgintvar, (IVector) this.getRepresentation().getPreviousVariables(MicroplaneDegenerationPTV.GENERALIZED_STRAINS));
+		double ddefVol = aux.dot(ddgintvar);
+		mpdintvar.setElement(0, ddefVol);
+		double ddefDev = aux2.dot(ddgintvar);
+		mpdintvar.setElement(1, ddefDev);
+		IMatrix ddef = this.getRepresentation().getAnalysisModel().getInternalVariablesTensor(ddgintvar, this.getMaterial().getPs());
+		IVector ddefTan = ((MicroplanePointModelPTV) mp.getContinuousPointModel()).getTanInternalVariable(ddef, normal);
+		mpdintvar.setElement(2, ddefTan.getElement(0));
+		mpdintvar.setElement(3, ddefTan.getElement(1));
+		mpdintvar.setElement(4, ddefTan.getElement(2));
+		mp.setConstitutiveVariables(MicroplaneConstModelPTV.INC_STRAINS, mpdintvar);
+		return mpintvar;
 	}
 
 	

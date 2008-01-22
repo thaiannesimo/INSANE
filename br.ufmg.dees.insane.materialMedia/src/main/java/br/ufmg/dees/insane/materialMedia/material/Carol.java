@@ -27,6 +27,7 @@ package br.ufmg.dees.insane.materialMedia.material;
 
 import java.util.HashMap;
 
+import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
 import br.ufmg.dees.insane.util.IMatrix;
 
 /** 
@@ -37,6 +38,9 @@ import br.ufmg.dees.insane.util.IMatrix;
 public class Carol extends MicroplaneDamageMaterial {
 
 	private static final long serialVersionUID = 1L;
+	
+	/** The maximum tangential strain.*/ 
+	private double gamaMax; 
 
 	/**
 	 * Constructs a material used in the microplane constitutive model and sets its type to "Carol".
@@ -69,6 +73,7 @@ public class Carol extends MicroplaneDamageMaterial {
 	public Carol(double elast, double nu, double a1, double p1, double a, double b, double p, double q, double a2, double p2, double a3, double p3, double etaO, double ka, double a30) {
 		super();
 		this.setLabel("Carol");
+		this.gamaMax = 0.0;
 		this.setMaterialValues(Material.ELASTICITY, elast);
 		this.setMaterialValues(Material.POISSON, nu);
 		this.setMaterialValues(MicroplaneMaterial.ETAO, etaO);
@@ -307,5 +312,37 @@ public class Carol extends MicroplaneDamageMaterial {
 		eto.setElement(2, 2, aux);
 		return eto;
 	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public boolean checkDevLoading() {
+		return true;	// tem que implementar
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public boolean checkVolLoading() {
+		return true;	// tem que implementar
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public void checkTanLoading(IMatrix m, ContinuousPointModel am) {
+		double tal = 0.0;
+		if ((m.getElement(2, 3) * m.getElement(2, 4) >= 0.0) && ((m.getElement(2, 3) - this.gamaMax) * m.getElement(2, 3) >= 0.0)) {
+			tal = this.getEto().getElement(0, 0) * m.getElement(2, 3) * this.tanDamage(m.getElement(2, 3), m.getElement(0, 0));
+		}
+		if (m.getElement(2, 3) == 0.0) {
+			am.getDualInternalVariableOperator(this.getPs(m)).setElement(2, 2, 0.0);
+			am.getDualInternalVariableOperator(this.getPs(m)).setElement(3, 3, 0.0);
+			am.getDualInternalVariableOperator(this.getPs(m)).setElement(4, 4, 0.0);
+		} else {
+			am.getDualInternalVariableOperator(this.getPs(m)).setElement(2, 2, tal * m.getElement(2, 3));
+			am.getDualInternalVariableOperator(this.getPs(m)).setElement(3, 3, tal * m.getElement(2, 3));
+			am.getDualInternalVariableOperator(this.getPs(m)).setElement(4, 4, tal * m.getElement(2, 3));
+		}
+	}
+		
+	
 
 }

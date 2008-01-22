@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.materialMedia.material;
 import java.io.Serializable;
 import java.util.HashMap;
 
+import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
 import br.ufmg.dees.insane.util.IMatrix;
 
 /**
@@ -199,8 +200,8 @@ public abstract class MicroplaneDamageMaterial implements MicroplaneMaterial, Se
 	
 	/** 
 	 * Returns the shear damage.
-	 * @param var var
-	 * @param ev ev 
+	 * @param var The variable of loading function.
+	 * @param ev The volumetric strain.
 	 * @return The shear damage.
 	 */
 	public abstract double tanDamage(double var, double ev);
@@ -230,5 +231,25 @@ public abstract class MicroplaneDamageMaterial implements MicroplaneMaterial, Se
 	 * @return The shear strain energy.
 	 */
 	public abstract double tanEnergy(double et1, double et2, double et3, HashMap<Object, Object> mp);
+	
+	/** 
+	 * Returns true to volumetric loading or false to volumetric unloading.
+	 * @return true to volumetric loading or false to volumetric unloading.
+	 */
+	public abstract boolean checkVolLoading();
+	
+	/** 
+	 * Returns true to deviatoric loading or false to deviatoric unloading.
+	 * @return true to deviatoric loading or false to deviatoric unloading.
+	 */
+	public abstract boolean checkDevLoading();
+	
+	/** 
+	 * Returns true to tangential loading or false to tangential unloading.
+	 * @param m The matrix with the components of strain.
+	 * @param am The analysis model.
+	 */
+	public abstract void checkTanLoading(IMatrix m, ContinuousPointModel am);
+
 
 }

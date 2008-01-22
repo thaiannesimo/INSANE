@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.materialMedia.material;
 
 
+
 /** 
  * A class representing Carol's material.
  * @author Jamile Fuina
@@ -122,9 +123,16 @@ public class CarolPTV extends Carol {
 	@Override
 	public double tanDamage(double gama, double ev) {
 		double law = 0.0;
+		double tol = 700;
+		if (ev < 0.0) {
+			ev = 0.0;
+		}
 		double a3 = this.getMaterialValues(MicroplaneMaterial.A30) + this.getMaterialValues(MicroplaneMaterial.KA) * ev;
 		double a = Math.pow(gama / a3, this.getMaterialValues(MicroplaneMaterial.P3));
-		law = Math.exp(-a);
+		if (a > tol) {
+			a = tol;
+		}
+		law = Math.exp(-a);			       	
 		return law;
 	}
 
@@ -173,5 +181,5 @@ public class CarolPTV extends Carol {
 		shearGrad = Math.exp(-a) - Math.exp(-a) * this.getMaterialValues(MicroplaneMaterial.P3) * a;
 		return shearGrad;
 	}
-
+	
 }

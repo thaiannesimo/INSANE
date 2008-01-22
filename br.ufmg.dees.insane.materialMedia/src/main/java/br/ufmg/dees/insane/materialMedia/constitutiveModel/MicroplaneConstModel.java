@@ -216,7 +216,7 @@ public class MicroplaneConstModel implements ConstitutiveModel , Serializable {
 		shearStress.setElement(0, ((IVector) cv.get(MicroplaneConstModel.STRESS)).getElement(2));
 		shearStress.setElement(1, ((IVector) cv.get(MicroplaneConstModel.STRESS)).getElement(3));
 		shearStress.setElement(2, ((IVector) cv.get(MicroplaneConstModel.STRESS)).getElement(4));
-		IMatrix aux33 = new IMatrix(6, 1); // verificar se aqui eh 3 x 1
+		IMatrix aux33 = new IMatrix(1, 3); 
 		IMatrix aux13 = shearStress.toMatrix();
 		aux33.transpose(aux13);	
 		IMatrix h = aux13.kroneckerProduct(aux33);
