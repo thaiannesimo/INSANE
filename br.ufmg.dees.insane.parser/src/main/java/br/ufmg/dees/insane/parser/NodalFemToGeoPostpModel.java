@@ -26,7 +26,6 @@
 package br.ufmg.dees.insane.parser;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.Iterator;
 import java.util.ListIterator;
 import java.util.Set;
@@ -123,7 +122,7 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 		for (int i = 0; i < elements.size(); i++) {
 			Element element = elements.get(i);
 			Shape shape = this.fem.getElementsList().get(i).getShape();
-			HashMap<String, Object> patchValues = new HashMap<String, Object>();
+		//	HashMap<String, Object> patchValues = new HashMap<String, Object>();
 
 			//This if test the shape of element. The shapes Q9, Q9h, T10 has diferent treat
 			if (shape instanceof Q9 || shape instanceof Q9H || shape instanceof RMCIQ9 || shape instanceof T10) {

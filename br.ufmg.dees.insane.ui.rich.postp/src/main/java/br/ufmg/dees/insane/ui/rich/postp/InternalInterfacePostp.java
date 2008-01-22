@@ -35,6 +35,7 @@ import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.Locale;
 import java.util.Observable;
+import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.ImageIcon;
@@ -140,6 +141,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 	 */
 	private static final long serialVersionUID = 1L;
 
+	private Locale currentLocale;
 	private PostpView view = new PostpView(this);
 	private final InsaneProperties properties = new InsaneProperties();
 	private ParserHalfEdge parser;
@@ -241,13 +243,13 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 	private static JMenu menuResults = new JMenu("Results");
 	private static JMenu menuNodalResults = new JMenu("Nodals Results");
 	private static CmdMenu itemNodalPlotContours = new CmdMenu("Nodal Contours");
-	private static CmdMenu itemNodalEigenvalues = new CmdMenu("Compose Eigenvalues");
+	private static CmdMenu itemNodalEigenvalues = new CmdMenu("Compose Eigenvalues Results");
 	private static CmdMenu itemNodalVector = new CmdMenu("Compose Vectors Results");
 	private static JMenu menuElementResults = new JMenu("Elements Results");
 	private static CmdMenu itemElementsPlotContours = new CmdMenu("Smootheness Contours");
 	private static CmdMenu itemElementEigenvalues = new CmdMenu("Compose Eigenvalues");
 	private static CmdMenu itemElementVector = new CmdMenu("Compose Vectors Results");
-	private static CmdMenu itemDiscontinuosElementsPlotContours = new CmdMenu("Discontinuos Contours");
+	private static CmdMenu itemDiscontinuousElementsPlotContours = new CmdMenu("Discontinuos Contours");
 	private static CmdMenu itemGraph = new CmdMenu("Graphic");
 	private static CmdMenu itemMeshState = new CmdMenu("Mesh State");
 	private static CmdMenu itemInformation = new CmdMenu("Information");
@@ -669,11 +671,11 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 		itemElementsPlotContours.removeListeners();
 		itemElementsPlotContours.addActionListener(this);
 
-		menuElementResults.add(itemDiscontinuosElementsPlotContours);
-		itemDiscontinuosElementsPlotContours.setCommand(discontinuosElementsPlotContoursCmd);
-		itemDiscontinuosElementsPlotContours.setMnemonic(KeyEvent.VK_R);
-		itemDiscontinuosElementsPlotContours.removeListeners();
-		itemDiscontinuosElementsPlotContours.addActionListener(this);
+		menuElementResults.add(itemDiscontinuousElementsPlotContours);
+		itemDiscontinuousElementsPlotContours.setCommand(discontinuosElementsPlotContoursCmd);
+		itemDiscontinuousElementsPlotContours.setMnemonic(KeyEvent.VK_R);
+		itemDiscontinuousElementsPlotContours.removeListeners();
+		itemDiscontinuousElementsPlotContours.addActionListener(this);
 
 		menuElementResults.add(itemElementEigenvalues);
 		itemElementEigenvalues.setCommand(eigevaluesElementsCmd);
@@ -1237,8 +1239,63 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 	}
 
 	/** {@inheritDoc} */
-	public void setAllLabels(Locale arg0) {
-		// TODO Auto-generated method stub
+	/** {@inheritDoc} */
+	public void setAllLabels(Locale currentLoc) {
+		this.currentLocale = currentLoc;
+		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", currentLocale);
+
+		// Menu View
+		menuView.setText(bundle.getString("uiMenuView"));
+		itemModelsSelection.setText(bundle.getString("uiItemModelSelection"));
+		itemDisplay.setText(bundle.getString("uiItemDisplay"));
+		
+		menuZoom.setText(bundle.getString("uiMenuZoom"));
+		itemWindow.setText(bundle.getString("uiItemWindow"));
+		itemZoomIn.setText(bundle.getString("uiItemZoomIn"));
+		itemZoomOut.setText(bundle.getString("uiItemZoomOut"));
+		itemExtents.setText(bundle.getString("uiItemZoomExtends"));
+		itemAll.setText(bundle.getString("uiItemZoomAll"));
+		itemLastZoom.setText(bundle.getString("uiItemLastZoom"));
+		itemRedraw.setText(bundle.getString("uiItemRedraw"));
+		itemMove.setText(bundle.getString("uiItemMove"));
+		itemViewGlobalAxis.setText(bundle.getString("uiItemGlobalAxis"));
+		itemViewLocalAxis.setText(bundle.getString("uiItemLocalAxis"));
+
+		// Menu Settings
+		menuSettings.setText(bundle.getString("uiMenuSettings"));
+		itemGenSettings.setText(bundle.getString("uiItemGenSettings"));
+		itemFaceSettings.setText(bundle.getString("uiItemFaceSettings"));
+		itemEdgesSettings.setText(bundle.getString("uiItemEdgeSettings"));
+		itemVertexSettings.setText(bundle.getString("uiItemVertexSettings"));
+		itemScaleColorsSettings.setText(bundle.getString("uiItemScaleColorsSettings"));
+
+		// Menu View Results
+		menuResults.setText(bundle.getString("uiMenuResults"));
+		
+		menuNodalResults.setText(bundle.getString("uiMenuNodalResults"));
+		itemNodalPlotContours.setText(bundle.getString("uiItemNodalContours"));
+		itemNodalEigenvalues.setText(bundle.getString("uiItemNodalEigenvalues"));
+		itemNodalVector.setText(bundle.getString("uiItemNodalVector"));
+		
+		menuElementResults.setText(bundle.getString("uiMenuElementResults"));
+		itemElementsPlotContours.setText(bundle.getString("uiItemElementContours"));
+		itemElementEigenvalues.setText(bundle.getString("uiItemElementEigenvalues"));
+		itemElementVector.setText(bundle.getString("uiElementVector"));
+		itemDiscontinuousElementsPlotContours.setText(bundle.getString("uiItemDiscontinuous"));
+		
+		itemGraph.setText(bundle.getString("uiItemGraph"));
+		itemMeshState.setText(bundle.getString("uiItemMeshState"));
+		itemInformation.setText(bundle.getString("uiItemInformation"));
+		
+
+		// Menu Report
+		menuReport.setText(bundle.getString("uiMenuReport"));
+		itemJPEG.setText(bundle.getString("uiItemJPEG"));
+		itemPNG.setText(bundle.getString("uiItemPNG"));
+		itemPS.setText(bundle.getString("uiItemPS"));
+		itemXML.setText(bundle.getString("uiItemXML"));
+		itemListData.setText(bundle.getString("uiItemListData"));
+	
 	}
 
 	/**
