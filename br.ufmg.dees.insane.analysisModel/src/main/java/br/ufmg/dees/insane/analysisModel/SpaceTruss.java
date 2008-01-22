@@ -387,7 +387,7 @@ public class SpaceTruss extends FrameElmAnalysis {
 		kg.setElement(3, 0, -factor1);
 		kg.setElement(3, 3, factor1);
 		kg.setElement(4, 1, -factor1);
-		kg.setElement(4, 3, factor1);
+		kg.setElement(4, 4, factor1);
 		kg.setElement(5, 2, -factor1);
 		kg.setElement(5, 5, factor1);
 		
@@ -398,12 +398,12 @@ public class SpaceTruss extends FrameElmAnalysis {
 		s1.setElement(0, 3, -deltaU);
 		s1.setElement(0, 4, -deltaV);
 		s1.setElement(0, 5, -deltaW);
-		s1.setElement(2, 0, -deltaU);
-		s1.setElement(2, 1, -deltaV);
-		s1.setElement(2, 2, -deltaW);
-		s1.setElement(2, 3, deltaU);
-		s1.setElement(2, 4, deltaV);
-		s1.setElement(2, 5, deltaW);
+		s1.setElement(3, 0, -deltaU);
+		s1.setElement(3, 1, -deltaV);
+		s1.setElement(3, 2, -deltaW);
+		s1.setElement(3, 3, deltaU);
+		s1.setElement(3, 4, deltaV);
+		s1.setElement(3, 5, deltaW);
 		s1.scale(factor2);
 		
 		//Setting the value of s2
@@ -433,7 +433,7 @@ public class SpaceTruss extends FrameElmAnalysis {
 		s3.setElement(0, 0, 3 * deltaU2 + deltaV2 + deltaW2);
 		s3.setElement(0, 1, 2 * deltaU * deltaV);
 		s3.setElement(0, 2, 2 * deltaU * deltaW);
-		s3.setElement(0, 3, -3 * deltaU2 + deltaV2 + deltaW2);
+		s3.setElement(0, 3, -3 * deltaU2 - deltaV2 - deltaW2);
 		s3.setElement(0, 4, -2 * deltaU * deltaV);
 		s3.setElement(0, 5, -2 * deltaU * deltaW);
 		s3.setElement(1, 0, 2 * deltaU * deltaV);
