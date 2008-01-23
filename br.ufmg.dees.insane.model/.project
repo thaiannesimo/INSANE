@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <projectDescription>
-	<name>br.ufmg.dees.insane.model.femModel</name>
+	<name>br.ufmg.dees.insane.model</name>
 	<comment>A collection of example projects showing how to use maven in different situations@key 32303036303332302D313030302062722E75666D672E646565732E696E73616E652E6D6F64656C2E66656D4D6F64656C2F466C6176696F </comment>
 	<projects>
 	</projects>
