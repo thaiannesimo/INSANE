@@ -586,6 +586,25 @@ public class MicroplaneConstModel implements ConstitutiveModel , Serializable {
 		double fs = ((MicroplaneDamageMaterial) mat).tanDamage(var, ev) - dt;
 		return fs;
 	}
+	
+	/** Returns the matrix with the components of strain in the microplanes. 
+	 * @param cv  The map with the constitutive variables.
+	 * @return The matrix with the components of strain in the microplanes.
+	 */
+	public IMatrix getM(HashMap<Object, Object> cv) {
+		IMatrix m = new IMatrix(3, 5);
+		m.setZero();
+		m.setElement(0, 0, ((IVector) cv.get(MicroplaneConstModel.STRAINS)).getElement(0));
+		m.setElement(0, 4, ((IVector) cv.get(MicroplaneConstModelPTV.INC_STRAINS)).getElement(0));
+		m.setElement(1, 0, ((IVector) cv.get(MicroplaneConstModel.STRAINS)).getElement(1));
+		m.setElement(1, 4, ((IVector) cv.get(MicroplaneConstModelPTV.INC_STRAINS)).getElement(1));
+		m.setElement(2, 0, ((IVector) cv.get(MicroplaneConstModel.STRAINS)).getElement(2));
+		m.setElement(2, 1, ((IVector) cv.get(MicroplaneConstModel.STRAINS)).getElement(3));
+		m.setElement(2, 2, ((IVector) cv.get(MicroplaneConstModel.STRAINS)).getElement(4));
+		m.setElement(2, 3, Math.sqrt(((IVector) cv.get(MicroplaneConstModel.STRAINS)).getElement(2) * ((IVector) cv.get(MicroplaneConstModel.STRAINS)).getElement(2) + ((IVector) cv.get(MicroplaneConstModel.STRAINS)).getElement(3) * ((IVector) cv.get(MicroplaneConstModel.STRAINS)).getElement(3) + ((IVector) cv.get(MicroplaneConstModel.STRAINS)).getElement(4) * ((IVector) cv.get(MicroplaneConstModel.STRAINS)).getElement(4)));
+		m.setElement(2, 4, Math.sqrt(((IVector) cv.get(MicroplaneConstModelPTV.INC_STRAINS)).getElement(2) * ((IVector) cv.get(MicroplaneConstModelPTV.INC_STRAINS)).getElement(2) + ((IVector) cv.get(MicroplaneConstModelPTV.INC_STRAINS)).getElement(3) * ((IVector) cv.get(MicroplaneConstModelPTV.INC_STRAINS)).getElement(3) + ((IVector) cv.get(MicroplaneConstModelPTV.INC_STRAINS)).getElement(4) * ((IVector) cv.get(MicroplaneConstModelPTV.INC_STRAINS)).getElement(4)));
+		return m;
+	}
 
 
 }

@@ -307,21 +307,21 @@ public class Kuhl extends MicroplaneDamageMaterial {
 	
 	/** {@inheritDoc} */
 	@Override
-	public boolean checkDevLoading() {
-		return true;	
+	public IVector checkDevLoading(IMatrix m, ContinuousPointModel am) {
+		return null;	
 	}
 	
 	/** {@inheritDoc} */
 	@Override
-	public boolean checkVolLoading() {
-		return true;	
+	public IVector checkVolLoading(IMatrix m,  ContinuousPointModel am) {
+		return null;	
 	}
 	
 	/** {@inheritDoc} */
 	@Override
-	public void checkTanLoading(IMatrix m,  ContinuousPointModel am) {
-			
-	    
+	public IVector checkTanLoading(IMatrix m,  ContinuousPointModel am) {
+		return null;
+	   
 	}
 
 }

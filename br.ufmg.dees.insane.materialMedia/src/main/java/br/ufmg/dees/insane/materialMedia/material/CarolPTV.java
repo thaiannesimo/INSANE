@@ -88,9 +88,13 @@ public class CarolPTV extends Carol {
 	@Override
 	public double volDamage(double var, double ev) {
 		double law = 0.0;
+		double tol = 700;
 		// tension
 		if (ev > 0) {
 			double a = Math.pow(Math.abs(ev) / this.getMaterialValues(MicroplaneMaterial.A1), this.getMaterialValues(MicroplaneMaterial.P1));
+			if (a > tol) {
+				a = tol;
+			}
 			law = Math.exp(-a);
 		}
 		// compression
@@ -106,14 +110,21 @@ public class CarolPTV extends Carol {
 	@Override
 	public double devDamage(double var, double ed) {
 		double law = 0.0;
+		double tol = 700;
 		// tension
-		if (ed > 0) {
+		if (ed >= 0) {
 			double a = Math.pow(Math.abs(ed) / this.getMaterialValues(MicroplaneMaterial.A1), this.getMaterialValues(MicroplaneMaterial.P1));
+			if (a > tol) {
+				a = tol;
+			}
 			law = Math.exp(-a);
 		}
 		// compression
-		if (ed <= 0) {
+		if (ed < 0) {
 			double a = Math.pow(Math.abs(ed) / this.getMaterialValues(MicroplaneMaterial.A2), this.getMaterialValues(MicroplaneMaterial.P2));
+			if (a > tol) {
+				a = tol;
+			}
 			law = Math.exp(-a);
 		}
 		return law;
@@ -141,16 +152,20 @@ public class CarolPTV extends Carol {
 	@Override
 	public double volDamageGrad(double var, double ev) { 
 		double volGrad = 0.0;
+		double tol = 700;
 		// tension
 		if (ev > 0) {
 			double a = Math.pow(Math.abs(ev) / this.getMaterialValues(MicroplaneMaterial.A1), this.getMaterialValues(MicroplaneMaterial.P1));
+			if (a > tol) {
+				a = tol;
+			}
 			volGrad = Math.exp(-a) - Math.exp(-a) * this.getMaterialValues(MicroplaneMaterial.P1) * a;
 		}
 		// compression
 		if (ev <= 0) {
 			double a2 = 1 + Math.abs(ev) / this.getMaterialValues(MicroplaneMaterial.A);
 			double b2 = Math.abs(ev) / this.getMaterialValues(MicroplaneMaterial.B);
-			volGrad = Math.pow(a2, -this.getMaterialValues(MicroplaneMaterial.P)) + Math.pow(b2, this.getMaterialValues(MicroplaneMaterial.Q)) + ev * this.getMaterialValues(MicroplaneMaterial.P) / this.getMaterialValues(MicroplaneMaterial.A) * Math.pow(a2, -this.getMaterialValues(MicroplaneMaterial.P) - 1.0) + this.getMaterialValues(MicroplaneMaterial.Q) * Math.pow(b2, this.getMaterialValues(MicroplaneMaterial.Q));
+			volGrad = Math.pow(a2, -this.getMaterialValues(MicroplaneMaterial.P)) + Math.pow(b2, this.getMaterialValues(MicroplaneMaterial.Q)) + ev * (this.getMaterialValues(MicroplaneMaterial.P) / this.getMaterialValues(MicroplaneMaterial.A)) * Math.pow(a2, -this.getMaterialValues(MicroplaneMaterial.P) - 1.0) + this.getMaterialValues(MicroplaneMaterial.Q) * Math.pow(b2, this.getMaterialValues(MicroplaneMaterial.Q));
 		}
 		return volGrad;
 	}
@@ -159,14 +174,21 @@ public class CarolPTV extends Carol {
 	@Override
 	public double devDamageGrad(double var, double ed) { 
 		double devGrad = 0.0;
+		double tol = 700;
 		// tension
-		if (ed > 0) {
+		if (ed >= 0) {
 			double a = Math.pow(Math.abs(ed) / this.getMaterialValues(MicroplaneMaterial.A1), this.getMaterialValues(MicroplaneMaterial.P1));
+			if (a > tol) {
+				a = tol;
+			}
 			devGrad = Math.exp(-a) - Math.exp(-a) * this.getMaterialValues(MicroplaneMaterial.P1) * a;
 		}
 		// compression
-		if (ed <= 0) {
+		if (ed < 0) {
 			double a = Math.pow(Math.abs(ed) / this.getMaterialValues(MicroplaneMaterial.A2), this.getMaterialValues(MicroplaneMaterial.P2));
+			if (a > tol) {
+				a = tol;
+			}
 			devGrad = Math.exp(-a) - Math.exp(-a) * this.getMaterialValues(MicroplaneMaterial.P2) * a;
 		}
 		return devGrad;
@@ -176,8 +198,15 @@ public class CarolPTV extends Carol {
 	@Override
 	public double shearDamageGrad(double gama, double ev) {
 		double shearGrad = 0.0;
+		double tol = 700;
+		if (ev < 0.0) {
+			ev = 0.0;
+		}
 		double a3 = this.getMaterialValues(MicroplaneMaterial.A30) + this.getMaterialValues(MicroplaneMaterial.KA) * ev;
 		double a = Math.pow(Math.abs(gama) / a3, this.getMaterialValues(MicroplaneMaterial.P3));
+		if (a > tol) {
+			a = tol;
+		}
 		shearGrad = Math.exp(-a) - Math.exp(-a) * this.getMaterialValues(MicroplaneMaterial.P3) * a;
 		return shearGrad;
 	}

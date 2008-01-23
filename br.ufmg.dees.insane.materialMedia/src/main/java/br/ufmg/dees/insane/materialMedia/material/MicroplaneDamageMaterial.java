@@ -30,6 +30,7 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
 import br.ufmg.dees.insane.util.IMatrix;
+import br.ufmg.dees.insane.util.IVector;
 
 /**
  * 
@@ -233,23 +234,28 @@ public abstract class MicroplaneDamageMaterial implements MicroplaneMaterial, Se
 	public abstract double tanEnergy(double et1, double et2, double et3, HashMap<Object, Object> mp);
 	
 	/** 
-	 * Returns true to volumetric loading or false to volumetric unloading.
-	 * @return true to volumetric loading or false to volumetric unloading.
-	 */
-	public abstract boolean checkVolLoading();
-	
-	/** 
-	 * Returns true to deviatoric loading or false to deviatoric unloading.
-	 * @return true to deviatoric loading or false to deviatoric unloading.
-	 */
-	public abstract boolean checkDevLoading();
-	
-	/** 
-	 * Returns true to tangential loading or false to tangential unloading.
-	 * @param m The matrix with the components of strain.
+	 * Returns the vector that contains the volumetric stress and the constitutive module tangent volumetric.
+	 * @param m The matrix with the components of strain in the microplanes..
 	 * @param am The analysis model.
+	 * @return The vector that contains the volumetric stress and the constitutive module tangent volumetric.
 	 */
-	public abstract void checkTanLoading(IMatrix m, ContinuousPointModel am);
+	public abstract IVector checkVolLoading(IMatrix m, ContinuousPointModel am);
+	
+	/** 
+	 * Returns the vector that contains the deviatoric stress and the constitutive module tangent deviatoric.
+	 * @param m The matrix with the components of strain in the microplanes..
+	 * @param am The analysis model.
+	 * @return The vector that contains the deviatoric stress and the constitutive module tangent deviatoric.
+	 */
+	public abstract IVector checkDevLoading(IMatrix m, ContinuousPointModel am);
+	
+	/** 
+	 * Returns the vector of the tangential constitutive relation.
+	 * @param m The matrix with the components of strain in the microplanes.
+	 * @param am The analysis model.
+	 * @return The vector that contains the tangential stress and the constitutive module tangent tangential.
+	 */
+	public abstract IVector checkTanLoading(IMatrix m, ContinuousPointModel am);
 
 
 }
