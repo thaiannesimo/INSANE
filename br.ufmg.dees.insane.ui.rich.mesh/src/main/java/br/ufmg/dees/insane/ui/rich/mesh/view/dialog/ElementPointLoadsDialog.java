@@ -1,3 +1,28 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
 package br.ufmg.dees.insane.ui.rich.mesh.view.dialog;
 
 import java.awt.BorderLayout;
@@ -6,6 +31,7 @@ import java.awt.Component;
 import java.awt.Container;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
+import java.awt.Font;
 import java.awt.GridLayout;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
@@ -20,6 +46,8 @@ import javax.swing.BoxLayout;
 import javax.swing.DefaultCellEditor;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
+import javax.swing.JCheckBox;
+import javax.swing.JComboBox;
 import javax.swing.JDialog;
 import javax.swing.JLabel;
 import javax.swing.JList;
@@ -29,6 +57,7 @@ import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.JTextField;
 import javax.swing.ListSelectionModel;
+import javax.swing.SwingConstants;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
 import javax.swing.table.DefaultTableModel;
@@ -42,6 +71,7 @@ import br.ufmg.dees.insane.model.prep.mesh.load.MeshPointLoad;
 import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
+import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 
@@ -76,23 +106,34 @@ public class ElementPointLoadsDialog extends JDialog implements ActionListener {
 	private JTable						tablePointLoads;
 	private DTableModel					tableModel;
 	private String[]					columnName;
-	private final double				lenght;
+	private final double				length;
 	private double						dist;
+	private JCheckBox					chkCoords;
+	private JComboBox 					cmbCoordsFontSize;
+	private PrepViewState 				state;
 
 // ****************************************************************************
 
-	public ElementPointLoadsDialog(InternalInterfaceMesh parent, ArrayList<Edge> elementList, double lenght) {
+	
+	/**
+	 * Default constructor.
+	 * @param parent The InternalInterfaceMesh
+	 * @param elementList The ArrayList of edges
+	 * @param length The double length
+	 */
+	public ElementPointLoadsDialog(InternalInterfaceMesh parent, ArrayList<Edge> elementList, double length) {
 		this.intFrame = parent;
 		this.elementList = elementList;
 		this.firstElem = elementList.get(0);
-		this.lenght = lenght;
+		this.state = (PrepViewState) this.intFrame.getView().getViewState();
+		this.length = length;
 		this.meshModel = intFrame.getController().getMeshModel();
 		this.gAnalysisType = meshModel.getGlobalAnalysisModel();
 		this.controller = this.intFrame.getController();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 		this.w = 635;
 		init();
-		this.setDimensionComponent(this, new Dimension(w, 350));
+		this.setDimensionComponent(this, new Dimension(w, 405));
 		this.setLocationRelativeTo(intFrame.getOwner());
 		this.setResizable(false);
 		this.setModal(true);
@@ -122,10 +163,11 @@ public class ElementPointLoadsDialog extends JDialog implements ActionListener {
 	private JPanel getMainPanel() {
 		JPanel mainPanel = new JPanel();
 		mainPanel.setLayout(new BoxLayout(mainPanel, BoxLayout.Y_AXIS));
-		this.setDimensionComponent(mainPanel, new Dimension(w, 280));
+		this.setDimensionComponent(mainPanel, new Dimension(w, 335));
 
 		mainPanel.add(getLoadingPanel());
 		mainPanel.add(getPointLoadsPanel());
+		mainPanel.add(getCoordsPanel());
 		return mainPanel;
 	}
 
@@ -248,6 +290,46 @@ public class ElementPointLoadsDialog extends JDialog implements ActionListener {
 
 		return loadingColumn2Panel;
 	}
+	
+// ****************************************************************************
+
+	/** 
+	 * Returns the coordinates panel.
+	 * @return panelCoordinates
+	 */
+	private JPanel getCoordsPanel() {	
+		Dimension dimCoordsPanel = new Dimension(w, 55);
+		
+		JPanel panelCoordinates = new JPanel();
+		panelCoordinates.setLayout(new FlowLayout(FlowLayout.LEFT, 0, 0));
+		panelCoordinates.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgElPtLoads_msg6")));
+		this.setDimensionComponent(panelCoordinates, dimCoordsPanel);
+		
+		chkCoords = new JCheckBox();
+		this.setDimensionComponent(chkCoords, new Dimension(300, 25));
+		chkCoords.setText(bundle.getString("dlgElPtLoads_msg7"));
+		chkCoords.setSelected(state.getNodalLoadVisualizable().isCoordsOn());
+		chkCoords.addActionListener(this);
+		
+		JLabel lblFontSize = new JLabel();
+		lblFontSize.setText(bundle.getString("dlgVEF_msg11"));
+		this.setDimensionComponent(lblFontSize, new Dimension(80, 25));
+		lblFontSize.setHorizontalAlignment(SwingConstants.LEFT);
+		
+		cmbCoordsFontSize = new JComboBox();
+		this.setDimensionComponent(cmbCoordsFontSize, new Dimension(60, 20));
+		cmbCoordsFontSize.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "8", "10", "12", "14", "16", "18" }));
+		cmbCoordsFontSize.setSelectedItem(this.state.getNodalLoadVisualizable().getCoordsSize() + "");
+		cmbCoordsFontSize.setFont(new Font("Arial", Font.PLAIN, 11));
+		cmbCoordsFontSize.setEditable(true);
+		cmbCoordsFontSize.addActionListener(this);
+		
+		panelCoordinates.add(chkCoords);
+		panelCoordinates.add(lblFontSize);
+		panelCoordinates.add(cmbCoordsFontSize);
+		
+		return panelCoordinates;
+	}
 
 // ****************************************************************************
 
@@ -334,7 +416,7 @@ public class ElementPointLoadsDialog extends JDialog implements ActionListener {
 		btnCancel = new JButton(bundle.getString("btnCancel"));
 		this.setDimensionComponent(btnCancel, dimButtons);
 		btnCancel.addActionListener(this);
-
+		
 		btnCalcCoords.setEnabled(false);
 		btnClearLoads.setEnabled(false);
 		btnUpdate.setEnabled(true);
@@ -405,6 +487,15 @@ public class ElementPointLoadsDialog extends JDialog implements ActionListener {
 			this.addPointLoad();
 		} else if (e.getSource() == btnRemovePointLoad) {
 			this.removePointLoad();
+		} else if (e.getSource() == chkCoords) {
+			state.getNodalLoadVisualizable().setCoordsOn(chkCoords.isSelected());
+    		controller.composeOnlyLoads();
+    		intFrame.getView().getDrawingArea().repaint();
+		} else if (e.getSource() == cmbCoordsFontSize) {
+			int h = Integer.parseInt((String) this.cmbCoordsFontSize.getSelectedItem());
+			state.getNodalLoadVisualizable().setCoordsSize(h);
+    		controller.composeOnlyLoads();
+    		intFrame.getView().getDrawingArea().repaint();	     		
 		} else if (e.getSource() == btnOk) {
 			this.applyLoads();
 			this.optionButton = OK_OPTION;
@@ -421,7 +512,7 @@ public class ElementPointLoadsDialog extends JDialog implements ActionListener {
 
 	/** Adds a new line at point load table */
 	private void addPointLoad() {
-		dist = lenght / 2;
+		dist = length / 2;
 
 		ArrayList<IPoint3d> loadCoords = new ArrayList<IPoint3d>();
 
@@ -657,9 +748,9 @@ public class ElementPointLoadsDialog extends JDialog implements ActionListener {
 		double deltaY = v2.getCoords().getY() - v1.getCoords().getY();
 		double deltaZ = v2.getCoords().getZ() - v1.getCoords().getZ();
 
-		double px = deltaX / lenght;
-		double py = deltaY / lenght;
-		double pz = deltaZ / lenght;
+		double px = deltaX / length;
+		double py = deltaY / length;
+		double pz = deltaZ / length;
 
 		double[] delta = new double[3];
 		delta[0] = px * dist;
@@ -700,7 +791,7 @@ public class ElementPointLoadsDialog extends JDialog implements ActionListener {
 
 			ReferencePointDialog dlg = new ReferencePointDialog(intFrame, this);
 
-			dlg.setElementLenght("" + lenght);
+			dlg.setElementLenght("" + length);
 			dlg.setStartNode(InquiryView.getVertexInfo(firstElem.getVStart(), bundle));
 			dlg.setEndNode(InquiryView.getVertexInfo(firstElem.getVEnd(), bundle));
 			dlg.setVisible(true);

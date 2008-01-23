@@ -50,12 +50,15 @@ public class NodalLoadVisualizable implements Visualizable, Serializable {
 	private Color labelColor;
 	private String labelFontType;
 	private int labelSize;
+	private int coordsSize;
 	private byte labelStyle;
 	private boolean isLabelOn;
+	private boolean isCoordsOn;
 	private boolean isOn;
 	private boolean isStateOn;
 	private Color stateColor;
 	private byte labelPlace;
+
 
 	/**
 	 * The Constructor method for this class.
@@ -72,8 +75,10 @@ public class NodalLoadVisualizable implements Visualizable, Serializable {
 		labelColor = Color.RED;
 		labelFontType = "Arial";
 		labelSize = 10;
+		coordsSize = 10;
 		labelStyle = Font.PLAIN;
 		isLabelOn = false;
+		isCoordsOn = false;
 		isOn = false;
 		isStateOn = false;
 		stateColor = Color.GREEN;
@@ -391,5 +396,35 @@ public class NodalLoadVisualizable implements Visualizable, Serializable {
 	public void setLabelPlace(byte labelPlace) {
 		this.labelPlace = labelPlace;
 	}
+
+	/**
+	 * @return the coordsSize
+	 */
+	public int getCoordsSize() {
+		return coordsSize;
+	}
+
+	/**
+	 * @param coordsSize the coordsSize to set
+	 */
+	public void setCoordsSize(int coordsSize) {
+		this.coordsSize = coordsSize;
+	}
+
+	/**
+	 * @return the isCoordsOn
+	 */
+	public boolean isCoordsOn() {
+		return isCoordsOn;
+	}
+
+	/**
+	 * @param isCoordsOn the isCoordsOn to set
+	 */
+	public void setCoordsOn(boolean isCoordsOn) {
+		this.isCoordsOn = isCoordsOn;
+	}
+	
+	
 
 } // End Of This Class

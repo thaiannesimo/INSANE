@@ -158,11 +158,12 @@ public class ElementPointLoadsComposer implements Composable {
 		if (fx != 0) {
 			NodalLoadDraw draw = new NodalLoadDraw.FX(p3d, this.view, fx);
 			draw.setLabel("Fx = " + fx);
-			draw.setCoordsOn(true);
 			draw.setLabelAngle(0);
 			draw.setLoadColor(loadColor);
 			draw.setLabelOn(nodalLoadVisualizable.isLabelOn());
 			draw.setLabelSize(nodalLoadVisualizable.getLabelSize());
+			draw.setCoordsOn(nodalLoadVisualizable.isCoordsOn());
+			draw.setCoordsSize(nodalLoadVisualizable.getCoordsSize());
 			if (dpv.getDoublePointValue(0) > 0) {
 				draw.setAngle(0);
 			} else {
@@ -173,11 +174,12 @@ public class ElementPointLoadsComposer implements Composable {
 		if (fy != 0) {
 			NodalLoadDraw draw = new NodalLoadDraw.FY(p3d, this.view, fy);
 			draw.setLabel("Fy = " + fy);
-			draw.setCoordsOn(true);
 			draw.setLabelAngle(Math.PI / 2);
 			draw.setLoadColor(loadColor);
 			draw.setLabelOn(nodalLoadVisualizable.isLabelOn());
 			draw.setLabelSize(nodalLoadVisualizable.getLabelSize());
+			draw.setCoordsOn(nodalLoadVisualizable.isCoordsOn());
+			draw.setCoordsSize(nodalLoadVisualizable.getCoordsSize());
 			if (dpv.getDoublePointValue(1) > 0) {
 				draw.setAngle(0);
 			} else {
@@ -188,11 +190,12 @@ public class ElementPointLoadsComposer implements Composable {
 		if (fz != 0) {
 			NodalLoadDraw draw = new NodalLoadDraw.FZ(p3d, this.view, fz);
 			draw.setLabel("Fz = " + fz);
-			draw.setCoordsOn(true);
 			draw.setLabelAngle(0);
 			draw.setLoadColor(loadColor);
 			draw.setLabelOn(nodalLoadVisualizable.isLabelOn());
 			draw.setLabelSize(nodalLoadVisualizable.getLabelSize());
+			draw.setCoordsOn(nodalLoadVisualizable.isCoordsOn());
+			draw.setCoordsSize(nodalLoadVisualizable.getCoordsSize());
 			if (dpv.getDoublePointValue(2) > 0) {
 				draw.setAngle(0);
 			} else {
@@ -203,11 +206,12 @@ public class ElementPointLoadsComposer implements Composable {
 		if (mx != 0) {
 			NodalLoadDraw draw = new NodalLoadDraw.MX(p3d, this.view, mx);
 			draw.setLabel("Mx = " + mx);
-			draw.setCoordsOn(true);
 			draw.setLabelAngle(0);
 			draw.setLoadColor(loadColor);
 			draw.setLabelOn(nodalLoadVisualizable.isLabelOn());
 			draw.setLabelSize(nodalLoadVisualizable.getLabelSize());
+			draw.setCoordsOn(nodalLoadVisualizable.isCoordsOn());
+			draw.setCoordsSize(nodalLoadVisualizable.getCoordsSize());
 			if (dpv.getDoublePointValue(3) > 0) {
 				draw.setAngle(0);
 			} else {
@@ -218,11 +222,12 @@ public class ElementPointLoadsComposer implements Composable {
 		if (my != 0) {
 			NodalLoadDraw draw = new NodalLoadDraw.MY(p3d, this.view, my);
 			draw.setLabel("My = " + my);
-			draw.setCoordsOn(true);
 			draw.setLabelAngle(Math.PI / 2);
 			draw.setLoadColor(loadColor);
 			draw.setLabelOn(nodalLoadVisualizable.isLabelOn());
 			draw.setLabelSize(nodalLoadVisualizable.getLabelSize());
+			draw.setCoordsOn(nodalLoadVisualizable.isCoordsOn());
+			draw.setCoordsSize(nodalLoadVisualizable.getCoordsSize());
 			if (dpv.getDoublePointValue(4) > 0) {
 				draw.setAngle(0);
 			} else {
@@ -233,11 +238,12 @@ public class ElementPointLoadsComposer implements Composable {
 		if (mz != 0) {
 			NodalLoadDraw draw = new NodalLoadDraw.MZ(p3d, this.view, mz);
 			draw.setLabel("Mz = " + mz);
-			draw.setCoordsOn(true);
 			draw.setLabelAngle(0);
 			draw.setLoadColor(loadColor);
 			draw.setLabelOn(nodalLoadVisualizable.isLabelOn());
 			draw.setLabelSize(nodalLoadVisualizable.getLabelSize());
+			draw.setCoordsOn(nodalLoadVisualizable.isCoordsOn());
+			draw.setCoordsSize(nodalLoadVisualizable.getCoordsSize());
 			if (dpv.getDoublePointValue(5) > 0) {
 				draw.setAngle(0);
 			} else {

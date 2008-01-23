@@ -734,11 +734,14 @@ public class ElementLineLoadsDialog extends JDialog implements ActionListener {
     /** Removes the line load from the current loading. */
     private void removeLineLoad() {
     	MeshLoading currentLoading = meshModel.getLoadingList().get(loadingIndex);
-    	ArrayList<MeshElementLoad> elemLineLoadList = currentLoading.getElmLineLoads().get(firstElem.getId());
     	
-    	MeshElementLoad elemLoad = elemLineLoadList.get(elemLoadIndex);
-    	elemLoad.getPointLoadsList().clear();
-    	elemLineLoadList.remove(elemLoad);
+        for (int i = 0; i < this.elementList.size(); i++) {
+        	Edge elem = elementList.get(i);
+        	ArrayList<MeshElementLoad> elemLineLoadList = currentLoading.getElmLineLoads().get(elem.getId());
+        	MeshElementLoad elemLoad = elemLineLoadList.get(elemLoadIndex);
+        	elemLoad.getPointLoadsList().clear();
+        	elemLineLoadList.remove(elemLoad);
+        }
     	
     	loadingList.setListData(this.updateLoadingList());
     	loadingList.repaint();
@@ -748,12 +751,20 @@ public class ElementLineLoadsDialog extends JDialog implements ActionListener {
     	lineLoadList.repaint();
     	lineLoadList.setSelectedIndex(0);
     	
-        if (elemLineLoadList.isEmpty()) {
+    	int cont = 0;
+        for (int i = 0; i < this.elementList.size(); i++) {
+        	Edge elem = elementList.get(i);
+        	ArrayList<MeshElementLoad> elemLineLoadList = currentLoading.getElmLineLoads().get(elem.getId());
+        	if (!elemLineLoadList.isEmpty()) {
+        		cont++;
+        	}
+        }
+        
+        if (cont == 0) {
     		btnAddPointLoad.setEnabled(false);
         	btnRemovePointLoad.setEnabled(false);
         	btnRemoveLineLoad.setEnabled(false);
         }
-
     }
        
 //  ****************************************************************************

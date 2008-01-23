@@ -97,7 +97,9 @@ public class PrepViewState extends ViewState implements Serializable {
 		this.getBoundaryVisualizable().setLabelSize(12);
 		
 		this.getNodalLoadVisualizable().setLabelOn(true);
+		this.getNodalLoadVisualizable().setCoordsOn(false);
 		this.getNodalLoadVisualizable().setLabelSize(12);
+		this.getNodalLoadVisualizable().setCoordsSize(10);
 		
 		this.getElementLoadVisualizable().setLabelOn(true);
 		this.getElementLoadVisualizable().setLabelSize(10);

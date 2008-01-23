@@ -138,7 +138,8 @@ public class ElementAreaLoadsComposer implements Composable {
 							ElementAreaLoadDraw draw = new ElementAreaLoadDraw(points3dList, this.view, elemAreaLoad);
 							draw.setIntensity(0.2f);
 							draw.setFillColor(loading.getColor());
-							draw.setLabelOn(pointLoadVisualizable.isLabelOn());
+							draw.setCoordsOn(pointLoadVisualizable.isCoordsOn());
+							draw.setCoordsSize(pointLoadVisualizable.getCoordsSize());
 							elemAreaLoadsDrawList.add(draw);
 						}
 					} // end of [  for (int j = 0; j < nElemLoads; j++)  ] 

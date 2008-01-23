@@ -92,7 +92,7 @@ public class ElementAreaLoadDraw extends Draw {
 		g2.setColor(this.fillColor);
 		g2.draw(shape);
 		
-		if (this.isLabelOn()) {
+		if (this.isCoordsOn()) {
 			drawLabel(g2);
 		}
 	}

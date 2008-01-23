@@ -1,3 +1,28 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
 package br.ufmg.dees.insane.ui.rich.mesh.view.dialog;
 
 import java.awt.BorderLayout;
@@ -23,30 +48,30 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 
 /**
- * A dialog to set the colors.  <br>
+ * A dialog to set the colors. <br>
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 01/06/2007
  * @version 04/10/2007
  */
 public class ColorsSettingsDialog extends JDialog implements ActionListener {
 
-	//-----------------------------------------------------------------------------
+	// -----------------------------------------------------------------------------
 	// Campos
-	//-----------------------------------------------------------------------------
+	// -----------------------------------------------------------------------------
 
-	private static final long serialVersionUID = 1L;
-	private JButton btn_Close;
-	private Container container;
-	private final InsaneInterface frame;
-	private final InternalInterfaceMesh intFrame;
-	private final ResourceBundle bundle;
-	private final PrepViewState state;
-	private final String dlgColorTitle;
-	private JButton btn_ColorV, btn_ColorE, btn_ColorF, btn_ColorFid, btn_ColorGrid, btn_ColorDA, btn_ColorCtrl;
+	private static final long			serialVersionUID	= 1L;
+	private JButton						btn_Close;
+	private Container					container;
+	private final InsaneInterface		frame;
+	private final InternalInterfaceMesh	intFrame;
+	private final ResourceBundle		bundle;
+	private final PrepViewState			state;
+	private final String				dlgColorTitle;
+	private JButton						btn_ColorV, btn_ColorE, btn_ColorF, btn_ColorFid, btn_ColorGrid, btn_ColorDA, btn_ColorCtrl;
 
-	//-----------------------------------------------------------------------------
-	//  Construtor
-	//-----------------------------------------------------------------------------
+	// -----------------------------------------------------------------------------
+	// Construtor
+	// -----------------------------------------------------------------------------
 
 	/** The default Constructor. */
 	public ColorsSettingsDialog(InternalInterfaceMesh parent) {
@@ -66,11 +91,11 @@ public class ColorsSettingsDialog extends JDialog implements ActionListener {
 		this.validate();
 	}
 
-	//  ****************************************************************************     
+	// ****************************************************************************
 
 	/** Initializes the components of the dialog. */
 	public void initialize() {
-		//----------------------------------------------------------------------
+		// ----------------------------------------------------------------------
 		// Button
 		Dimension dimButtons = new Dimension(85, 25);
 
@@ -168,7 +193,7 @@ public class ColorsSettingsDialog extends JDialog implements ActionListener {
 			}
 		});
 
-		//----------------------------------------------------------------------
+		// ----------------------------------------------------------------------
 		// panel ScaleFactor
 		JPanel panelColors = new JPanel();
 		panelColors.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgColors_msg3")));
@@ -196,15 +221,15 @@ public class ColorsSettingsDialog extends JDialog implements ActionListener {
 		panelColors.add(new JLabel(bundle.getString("dlgColors_msg10")));
 		panelColors.add(btn_ColorGrid);
 
-		//----------------------------------------------------------------------
-		// panelNorth 
+		// ----------------------------------------------------------------------
+		// panelNorth
 		JPanel panelNorth = new JPanel();
 		panelNorth.setLayout(new BoxLayout(panelNorth, BoxLayout.Y_AXIS));
 		this.setDimensionComponent(panelNorth, new Dimension(305, 250));
 		panelNorth.add(panelColors);
 
-		//----------------------------------------------------------------------
-		// panelButtons 
+		// ----------------------------------------------------------------------
+		// panelButtons
 		JPanel panelButtons = new JPanel();
 		FlowLayout layout2 = new FlowLayout(FlowLayout.CENTER);
 		layout2.setHgap(20);
@@ -212,7 +237,7 @@ public class ColorsSettingsDialog extends JDialog implements ActionListener {
 		this.setDimensionComponent(panelButtons, new Dimension(280, 35));
 		panelButtons.add(btn_Close);
 
-		//----------------------------------------------------------------------
+		// ----------------------------------------------------------------------
 		// The Container
 		container = getContentPane();
 		container.setLayout(new BorderLayout());
@@ -220,7 +245,7 @@ public class ColorsSettingsDialog extends JDialog implements ActionListener {
 		container.add(BorderLayout.SOUTH, panelButtons);
 	}
 
-	//  ****************************************************************************
+	// ****************************************************************************
 
 	/** Sets the dimensions for the components. */
 	private void setDimensionComponent(Component comp, Dimension dim) {
@@ -230,7 +255,7 @@ public class ColorsSettingsDialog extends JDialog implements ActionListener {
 		comp.setMaximumSize(dim);
 	}
 
-	//  ****************************************************************************
+	// ****************************************************************************
 
 	/** The actionPerformed method. */
 	public void actionPerformed(ActionEvent e) {
@@ -240,6 +265,6 @@ public class ColorsSettingsDialog extends JDialog implements ActionListener {
 		}
 	}
 
-	//  ****************************************************************************    
-} //end       
+	// ****************************************************************************
+} // end
 
