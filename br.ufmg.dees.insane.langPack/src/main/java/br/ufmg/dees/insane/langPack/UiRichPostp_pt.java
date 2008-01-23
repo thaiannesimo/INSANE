@@ -44,7 +44,7 @@ public class UiRichPostp_pt extends ListResourceBundle {
 	
 	static final Object[][] CONTENTS = {
 		
-					//Menu File
+		//Menu File
 		{"uiMenuFile", "File"},
 		{"uiItemNew", "New"},
 		{"uiItemOpen", "Open..."},
@@ -52,7 +52,6 @@ public class UiRichPostp_pt extends ListResourceBundle {
 		{"uiItemSave As", "Save As..."},
 		{"uiItemClose", "Close"},
 		{"uiItemExit", "Exit"},
-		
 		
 		// Menu View
 		{"uiMenuView", "Vista"},
@@ -69,8 +68,7 @@ public class UiRichPostp_pt extends ListResourceBundle {
         {"uiItemRedraw", "Redesenha"},
         {"uiItemMove", "Mover"},
         {"uiItemGlobalAxis", "Visualizar Eixos Globais"},
-        {"uiItemLocalAxis", "Visualizar eixos Locais"},
-
+        {"uiItemLocalAxis", "Visualizar Eixos Locais"},
 
 		// Menu Settings
 		{"uiMenuSettings", "Atribuir"},
@@ -97,16 +95,119 @@ public class UiRichPostp_pt extends ListResourceBundle {
 		{"uiItemGraph", "Adicionar Gr\u00e1fico"},
 		{"uiItemMeshState", "Estado da Malha"},
 		{"uiItemInformation", "Informa\u00e7\u00e3o"},
-		
 
 		// Menu Report
-		
 		{"uiMenuReport", "Relat\u00f3rio"},
 		{"uiItemJPEG", "Imagem JPEG"},
 		{"uiItemPNG", "Imagem PNG"},
 		{"uiItemPS", "PostScript"},
 		{"uiItemXML", "Arquivo XML"},
-		{"uiItemListData", "Lista de Dados"}
+		{"uiItemListData", "Lista de Dados"},
+		
+		  //Interface Buttons
+		//NorthToollBar
+
+		// Setting file tool bar
+		{"fileToolBarName", "Arquivo"},
+		{"toolTipOpen", "Abrir"},
+		{"toolTipSave", "Salvar"},
+		{"toolTipSaveAs", "Salvar como"},
+		
+		//Setting resultsToolBar
+		{"resultsToolBarName", "Resultados"},
+		{"toolTipNodalResults", "Resultados Nodais"},
+		{"toolTipElementResults", "Resultados nos Elementos"},
+		{"toolTipMeshState", "Estado da Malha"},
+		{"toolTipAddGraph", "Adicionar Gr\u00e1fico"},
+		{"toolTipInformation", "Informa\u00e7\u00e3o"},
+
+		// Setting stepModeBar tool bar
+		{"stepModeToolBarName", "Passo"},
+		{"toolTipPreviousStep", "Passo anterior"},
+		{"toolTipCurrentStep", "Passo atual"},
+		{"toolTipNextStep", "Proximo Passo"},
+		{"toolTipGoToStep", "Ir para o passo"},
+		{"toolTipSetStep", "Atribuir passo"},
+		{"toolTipStart", "Iniciar"},
+		{"toolTipStop", "Parar"},
+		
+
+        //WestToolBar
+		
+		//Select Tool Bar
+		{"selectToolBarName", ""},
+		{"toolTipSelect", "Selecionar"},
+		{"toolTipSelectNodes", "Selecionar apenas n\u00f3s"},
+		{"toolTipSelectElements", "Selecionar apenas elementos"},
+		{"toolTipSelectDegenerations", "Selecionar apenas degenera\u00e7\u00f5es"},
+		{"toolTipClearSelection", "Limpar Sele\u00e7\u00e3o"},
+
+		//Setting Show toolbar
+		{"showToolBarName", ""},
+		{"toolTipShowNodes", "Mostrar n\u00f3s"},
+		{"toolTipShowElements", "Mostrar elementos"},
+		{"toolTipShowDegenerations", "Mostrar degenera\u00e7\u00f5es"},
+		
+		//EastToolBar
+		
+		//Zoom Tool Bar
+		{"zoomToolBarName", ""},
+		{"toolTipRedraw", "Redesenhar"},
+		{"toolTipZoomWindow", "Aproximar com janela"},
+		{"toolTipZoomIn", "Aproximar mais"},
+		{"toolTipZoomOut", "Afastar"},
+		{"toolTipZoomAll", "Enquadrar nos limites"},
+		{"toolTipFit", "Enquadrar nos extremos"},
+		{"toolTipZoomPrevious", "\u00daltima aproxima\u00e7\u00e3o"},
+
+		// Setting the PlanBar
+		{"viewToolBarName", ""},
+		{"toolTipXYPlane", "Proje\u00e7\u00e3o no plano XY"},
+		{"toolTipXZPlane", "Proje\u00e7\u00e3o no plano XZ"},
+		{"toolTipYZPlane", "Proje\u00e7\u00e3o no plano YZ"},
+		{"toolTipPerspectiveSE", "Perspective SE"},
+		{"toolTipPerspectiveSW", "Perspectiva SW"},
+		{"toolTipPerspective", "Perspectiva"},
+		{"toolTipRotationX", "Rota\u00e7\u00e3o no eixo X"},
+		{"toolTipRotationY", "Rota\u00e7\u00e3o no eixo Y"},
+		{"toolTipRotationZ", "Rota\u00e7\u00e3o no eixo Z"},
+		{"angleJLabel", "Angulo:"},
+		{"toolTipAngleStep", "Incremento do angulo"},
+
+		// Setting tool bar
+		
+		{"mouseToolBar", ""},
+		{"toolTipScale", "Escala"},
+		{"toolTipSpin", "Girar"},
+		{"toolTipRotate", "Rotacionar"},
+		{"toolTipMove", "Mover"},
+		
+		//Dialogs
+		
+		//AddGraphicDialog
+        {"dlgAddGraphicTitle", "Adicionar Gr\u00e1fico"},	
+		{"dlgNodeLabel", "Indentificador do n\u00f3"},	
+		{"dlgXAxisValue", "Valor do eixo X"},	
+		{"dlgYAxisValue", "Valor do eixo Y"},	
+		{"dlgSequenceTitle", "T\u00edtulo da Seq\u00fc\u00eancia"},	
+		{"dlgOnNodes", "N\u00f3s"},	
+		{"dlgOnDegeneration", "Degenera\u00e7\u00f5es"},	
+		{"dlgNew", "Novo"},	
+		{"dlgAdd", "Adicionar"},	
+		{"dlgModify", "Modificar"},	
+		{"dlgDelete", "Apagar"},	
+		{"dlgViewSelection", "Ver Selec\u00e3o"},	
+		{"dlgClearSelection", "Limpar Sele\u00e7\u00e3o"},	
+		{"dlgOK1", "OK"},	
+		{"dlgCancel1", "Cancela"},
+		
+		{"dlgError1", "Selecionar uma seq\u00fc\u00eancia!"},			
+		{"dlgErrorMessage1", "Menssagem de Erro"},
+		{"dlgError2", "O n\u00f3 indicado n\u00e3o existe"},			
+		{"dlgErrorMessage2", "Menssagem de Erro"},
+		{"dlgError3", "selecionar uma seq\u00fc\u00eancia"},			
+		{"dlgErrorMessage3", "Menssagem de Erro"},
+		
 		
 		
 	}; // END OF LOCALIZED KEY/VALUE PAIRS

@@ -37,6 +37,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.geom.Rectangle2D;
 import java.util.ArrayList;
+import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
@@ -76,8 +77,10 @@ public class AddGraphicDialog extends JFrame {
 	/**   */
 	private static final long serialVersionUID = 1L;
 
-	private final InternalInterfacePostp intFrame;
-	private final XYPlotViewState xyPlotViewState;
+	
+	private ResourceBundle bundle;
+	private InternalInterfacePostp intFrame;
+	private XYPlotViewState xyPlotViewState;
 	private PostpModel postpModel;
 	private JList createdSequencesList;
 	private JTextField nodeLabelField;
@@ -95,31 +98,32 @@ public class AddGraphicDialog extends JFrame {
 	private JCheckBox onNodes;
 	private JCheckBox onDegeneration;
 	private JScrollPane scrollCreate;
-	private final JPanel createPane = new JPanel();
+	private JPanel createPane = new JPanel();
 	private JPanel contentPane;
 	private String[] keysValues;
 	private String[] keysValuesDG;
 	private ArrayList<Vertex> selection = new ArrayList<Vertex>();
-	private final ArrayList<ISequence> sequences = new ArrayList<ISequence>();
+	private ArrayList<ISequence> sequences = new ArrayList<ISequence>();
 	private Axis xAxis;
 	private Axis yAxis;
-
+	
 	/**
 	 * The constructor of this class.
 	 * @param parent The parent interface.
 	 * @param vs The view state.
 	 */
 	public AddGraphicDialog(InternalInterfacePostp parent, ViewState vs) {
-		super("Add Graphics");
 		this.intFrame = parent;
 		this.xyPlotViewState = new XYPlotViewState();
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", intFrame.getLocale());
+		this.setTitle(bundle.getString("dlgAddGraphicTitle"));
 	}
 
 	/**
 	 * Initialize the dialog.
 	 */
 	public void init() {
-		this.setTitle("Add Graphics" + " - " + this.intFrame.getPostpModel().getLabel());
+		this.setTitle(bundle.getString("dlgAddGraphicTitle") + " - " + this.intFrame.getPostpModel().getLabel());
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
 
@@ -131,7 +135,7 @@ public class AddGraphicDialog extends JFrame {
 		createPane.setMaximumSize(new Dimension(400, 125));
 		createPane.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createTitledBorder("Create Sequence"), BorderFactory.createEmptyBorder(2, 2, 2, 2)));
 
-		createPane.add(new JLabel(" Node Label"));
+		createPane.add(new JLabel(bundle.getString("dlgNodeLabel")));
 		nodeLabelField = new JTextField();
 		nodeLabelField.setBackground(Color.WHITE);
 		nodeLabelField.setForeground(Color.BLACK);
@@ -140,7 +144,7 @@ public class AddGraphicDialog extends JFrame {
 		createPane.add(nodeLabelField);
 
 		xAxisValuesCombo = new JComboBox(keysValues);
-		createPane.add(new JLabel("X Axis Value:"));
+		createPane.add(new JLabel(bundle.getString("dlgXAxisValue")));
 		xAxisValuesCombo.setMaximumSize(new Dimension(150, 25));
 		xAxisValuesCombo.setPreferredSize(new Dimension(150, 25));
 		xAxisValuesCombo.setMinimumSize(new Dimension(150, 25));
@@ -149,7 +153,7 @@ public class AddGraphicDialog extends JFrame {
 		createPane.add(xAxisValuesCombo);
 
 		yAxisValuesCombo = new JComboBox(keysValues);
-		createPane.add(new JLabel("Y Axis Value:"));
+		createPane.add(new JLabel(bundle.getString("dlgYAxisValue")));
 		yAxisValuesCombo.setMaximumSize(new Dimension(150, 25));
 		yAxisValuesCombo.setPreferredSize(new Dimension(150, 25));
 		yAxisValuesCombo.setMinimumSize(new Dimension(150, 25));
@@ -157,7 +161,7 @@ public class AddGraphicDialog extends JFrame {
 		yAxisValuesCombo.setEnabled(false);
 		createPane.add(yAxisValuesCombo);
 
-		createPane.add(new JLabel(" Sequence Title:"));
+		createPane.add(new JLabel(bundle.getString("dlgSequenceTitle")));
 		sequenceTitleField = new JTextField();
 		sequenceTitleField.setBackground(Color.WHITE);
 		sequenceTitleField.setForeground(Color.BLACK);
@@ -165,7 +169,7 @@ public class AddGraphicDialog extends JFrame {
 		sequenceTitleField.setEnabled(false);
 		createPane.add(sequenceTitleField);
 
-		onNodes = new JCheckBox("On Nodes");
+		onNodes = new JCheckBox(bundle.getString("dlgOnNodes"));
 		onNodes.setSelected(true);
 		onNodes.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent event) {
@@ -180,7 +184,7 @@ public class AddGraphicDialog extends JFrame {
 		});
 		createPane.add(onNodes);
 
-		onDegeneration = new JCheckBox("On Degeneration");
+		onDegeneration = new JCheckBox(bundle.getString("dlgOnDegeneration"));
 		onDegeneration.setSelected(false);
 		onDegeneration.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent event) {
@@ -214,14 +218,14 @@ public class AddGraphicDialog extends JFrame {
 		scrollCreate = new JScrollPane(createdSequencesList);
 		createdSequencesPane.add(scrollCreate);
 
-		newButton = new JButton("New...");
-		addButton = new JButton("Add");
-		modifySequenceButton = new JButton("Modify");
-		deleteSequenceButton = new JButton("Delete");
-		viewSequenceButton = new JButton("View Selection");
-		clearSelectionButton = new JButton("Clear Selection");
-		okButton = new JButton("    OK    ");
-		cancelButton = new JButton("Cancel");
+		newButton = new JButton(bundle.getString("dlgNew"));
+		addButton = new JButton(bundle.getString("dlgAdd"));
+		modifySequenceButton = new JButton(bundle.getString("dlgModify"));
+		deleteSequenceButton = new JButton(bundle.getString("dlgDelete"));
+		viewSequenceButton = new JButton(bundle.getString("dlgViewSelection"));
+		clearSelectionButton = new JButton(bundle.getString("dlgClearSelection"));
+		okButton = new JButton(bundle.getString("dlgOK1"));
+		cancelButton = new JButton(bundle.getString("dlgCancel1"));
 
 		contentPane = (JPanel) this.getContentPane();
 
@@ -272,7 +276,7 @@ public class AddGraphicDialog extends JFrame {
 			public void actionPerformed(ActionEvent event) {
 				if (createdSequencesList.getSelectedValues().length == 1) {
 					ISequence seq = getSequence((String) createdSequencesList.getSelectedValues()[0]);
-					nodeLabelField.setText("New Node");
+					nodeLabelField.setText(bundle.getString("dlgNewNode"));
 					sequenceTitleField.setText(seq.getLabel());
 
 					nodeLabelField.setEnabled(true);
@@ -342,7 +346,6 @@ public class AddGraphicDialog extends JFrame {
 		addComponent(contentPane, okButton, 580, 185, 75, 25);
 		addComponent(contentPane, cancelButton, 660, 185, 75, 25);
 
-		this.setTitle("Graphics Creator");
 		this.setLocation(new Point(100, 100));
 		this.setSize(new Dimension(755, 255));
 		this.setResizable(false);
@@ -356,7 +359,7 @@ public class AddGraphicDialog extends JFrame {
 	 * Err message.
 	 */
 	public void modifyErrMessage() {
-		JOptionPane.showMessageDialog(this, "Select only one sequence!", "Error Message", JOptionPane.ERROR_MESSAGE);
+		JOptionPane.showMessageDialog(this, bundle.getString("dlgError1"), bundle.getString("dlgErrorMessage1"), JOptionPane.ERROR_MESSAGE);
 	}
 
 	/**
@@ -487,7 +490,7 @@ public class AddGraphicDialog extends JFrame {
 			}
 
 			if (pointList.size() == 0) {
-				JOptionPane.showMessageDialog(this, "The Node don't exist", "Error Message", JOptionPane.ERROR_MESSAGE);
+				JOptionPane.showMessageDialog(this, bundle.getString("dlgError2"), bundle.getString("dlgErrorMessage2"), JOptionPane.ERROR_MESSAGE);
 				pointExist = false;
 			}
 
@@ -626,7 +629,7 @@ public class AddGraphicDialog extends JFrame {
 		}
 
 		if (createdSequencesList.getSelectedValues().length == 0) {
-			JOptionPane.showMessageDialog(this, "Select a sequence", "Error Message", JOptionPane.ERROR_MESSAGE);
+			JOptionPane.showMessageDialog(this, bundle.getString("dlgError3"), bundle.getString("dlgErrorMessage3"), JOptionPane.ERROR_MESSAGE);
 		} else {
 			for (int i = 0; i < sequencesSelection.size(); i++) {
 				Rectangle2D.Double minMax = findMinMax((ArrayList<IPoint3d>) (sequencesSelection.get(i)).getPointsList());
