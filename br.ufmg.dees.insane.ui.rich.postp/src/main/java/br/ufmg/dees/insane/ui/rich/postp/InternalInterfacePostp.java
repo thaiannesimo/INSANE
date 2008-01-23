@@ -209,11 +209,9 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 	private final Command setStepCmd = new SetStepCommand();
 	private final Command startAnimationStepCmd = new AnimationStartStepCommand();
 	private final Command stopAnimationStepCmd = new AnimationStopStepCommand();
-	//private final Command moveUpCmd = new MoveUpCommand();
-	//private final Command moveLeftCmd = new MoveLeftCommand();
-	//private final Command moveRightCmd = new MoveRightCommand();
-	//private final Command moveDownCmd = new MoveDownCommand();
 	private final Command listDataCmd = new ListDataCommand(this);
+
+	
 
 	// Menu View
 	private static JMenu menuView = new JMenu("View");
@@ -481,6 +479,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 		// Setting Menus
 		ArrayList<JMenu> menus = new ArrayList<JMenu>();
 		setMenuFile();
+		
 		// Setting menu View
 		menuView.removeAll();
 		menuView.setMnemonic(KeyEvent.VK_M);
@@ -1248,7 +1247,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 		menuView.setText(bundle.getString("uiMenuView"));
 		itemModelsSelection.setText(bundle.getString("uiItemModelSelection"));
 		itemDisplay.setText(bundle.getString("uiItemDisplay"));
-		
+
 		menuZoom.setText(bundle.getString("uiMenuZoom"));
 		itemWindow.setText(bundle.getString("uiItemWindow"));
 		itemZoomIn.setText(bundle.getString("uiItemZoomIn"));
@@ -1271,22 +1270,21 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 
 		// Menu View Results
 		menuResults.setText(bundle.getString("uiMenuResults"));
-		
+
 		menuNodalResults.setText(bundle.getString("uiMenuNodalResults"));
 		itemNodalPlotContours.setText(bundle.getString("uiItemNodalContours"));
 		itemNodalEigenvalues.setText(bundle.getString("uiItemNodalEigenvalues"));
 		itemNodalVector.setText(bundle.getString("uiItemNodalVector"));
-		
+
 		menuElementResults.setText(bundle.getString("uiMenuElementResults"));
 		itemElementsPlotContours.setText(bundle.getString("uiItemElementContours"));
 		itemElementEigenvalues.setText(bundle.getString("uiItemElementEigenvalues"));
 		itemElementVector.setText(bundle.getString("uiElementVector"));
 		itemDiscontinuousElementsPlotContours.setText(bundle.getString("uiItemDiscontinuous"));
-		
+
 		itemGraph.setText(bundle.getString("uiItemGraph"));
 		itemMeshState.setText(bundle.getString("uiItemMeshState"));
 		itemInformation.setText(bundle.getString("uiItemInformation"));
-		
 
 		// Menu Report
 		menuReport.setText(bundle.getString("uiMenuReport"));
@@ -1295,7 +1293,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 		itemPS.setText(bundle.getString("uiItemPS"));
 		itemXML.setText(bundle.getString("uiItemXML"));
 		itemListData.setText(bundle.getString("uiItemListData"));
-	
+
 	}
 
 	/**

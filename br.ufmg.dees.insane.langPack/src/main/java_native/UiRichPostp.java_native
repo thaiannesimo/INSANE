@@ -46,58 +46,68 @@ public class UiRichPostp extends ListResourceBundle {
 
 		// Insert key/value pairs here
 
+
+        //Menu File
+		{"uiMenuFile", "File"},
+		{"uiItemNew", "New"},
+		{"uiItemOpen", "Open..."},
+		{"uiItemSave", "Save..."},
+		{"uiItemSave As", "Save As..."},
+		{"uiItemClose", "Close"},
+		{"uiItemExit", "Exit"},
+
 		// Menu View
 		{"uiMenuView", "View"},
-		{"uiItemModelSelection","Model Selection"},
-		{"uiItemDisplay","Display"},
+		{"uiItemModelSelection", "Model Selection"},
+		{"uiItemDisplay", "Display"},
        
-        {"uiMenuZoom","Zoom"},
-        {"uiItemWindow","Zoom window"},
-        {"uiItemZoomIn","Zoom in"},
-        {"uiItemZoomOut","Zoom out"},
-        {"uiItemZoomExtends","Zoom extends"},
-        {"uiItemZoomAll","Zoom all"},
-        {"uiItemLastZoom","Zoom previous"},
-        {"uiItemRedraw","Redraw"},
-        {"uiItemMove","Move"},
-        {"uiItemGlobalAxis","View Global Axis"},
-        {"uiItemLocalAxis","View Local Axis"},
+        {"uiMenuZoom", "Zoom"},
+        {"uiItemWindow", "Zoom window"},
+        {"uiItemZoomIn", "Zoom in"},
+        {"uiItemZoomOut", "Zoom out"},
+        {"uiItemZoomExtends",  "Zoom extends"},
+        {"uiItemZoomAll", "Zoom all"},
+        {"uiItemLastZoom", "Zoom previous"},
+        {"uiItemRedraw", "Redraw"},
+        {"uiItemMove", "Move"},
+        {"uiItemGlobalAxis", "View Global Axis"},
+        {"uiItemLocalAxis", "View Local Axis"},
 
 		// Menu Settings
-		{"uiMenuSettings","Settings"},
-		{"uiItemGenSettings","General Settings"},
-		{"uiItemFaceSettings","Face Settings"},
-		{"uiItemEdgeSettings","Edge Settings"},
-		{"uiItemVertexSettings","Vertex Settings"},
-		{"uiItemScaleColorsSettings","Scale Colors Settings"},
+		{"uiMenuSettings", "Settings"},
+		{"uiItemGenSettings", "General Settings"},
+		{"uiItemFaceSettings", "Face Settings"},
+		{"uiItemEdgeSettings", "Edge Settings"},
+		{"uiItemVertexSettings", "Vertex Settings"},
+		{"uiItemScaleColorsSettings", "Scale Colors Settings"},
 		
 
 		// Menu View Results
-		{"uiMenuResults","Results"},
-		{"uiMenuNodalResults","Nodal Results"},
-		{"uiItemNodalContours","Nodal Contours"},
-		{"uiItemNodalEigenvalues","Compose Eigenvalues Results"},
-		{"uiItemNodalVector","Compose Vectors Results"},
+		{"uiMenuResults", "Results"},
+		{"uiMenuNodalResults", "Nodal Results"},
+		{"uiItemNodalContours", "Nodal Contours"},
+		{"uiItemNodalEigenvalues", "Compose Eigenvalues Results"},
+		{"uiItemNodalVector", "Compose Vectors Results"},
 		
-		{"uiMenuElementResults","Element Results"},
-		{"uiItemElementContours","Element Contours"},
-		{"uiItemElementEigenvalues","Compose Eigenvalues Results"},
-		{"uiElementVector","Compose Vectors Results"},
-		{"uiItemDiscontinuous","Element Discontinuous Results"},
+		{"uiMenuElementResults", "Element Results"},
+		{"uiItemElementContours", "Element Contours"},
+		{"uiItemElementEigenvalues", "Compose Eigenvalues Results"},
+		{"uiElementVector", "Compose Vectors Results"},
+		{"uiItemDiscontinuous", "Element Discontinuous Results"},
 		
-		{"uiItemGraph","Add Graphic"},
-		{"uiItemMeshState","Mesh State"},
-		{"uiItemInformation","Information"},
+		{"uiItemGraph", "Add Graphic"},
+		{"uiItemMeshState", "Mesh State"},
+		{"uiItemInformation", "Information"},
 		
 
 		// Menu Report
 		
-		{"uiMenuReport","Report"},
-		{"uiItemJPEG","JPEG Image"},
-		{"uiItemGraph","PNG Image"},
-		{"uiItemGraph","PostScript"},
-		{"uiItemGraph","XML File"},
-		{"uiItemGraph","List Data"}
+		{"uiMenuReport", "Report"},
+		{"uiItemJPEG", "JPEG Image"},
+		{"uiItemPNG", "PNG Image"},
+		{"uiItemPS", "PostScript"},
+		{"uiItemXML", "XML File"},
+		{"uiItemListData", "List Data"}
 		
 		
 

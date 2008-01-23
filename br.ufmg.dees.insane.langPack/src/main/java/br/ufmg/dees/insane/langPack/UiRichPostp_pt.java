@@ -44,90 +44,69 @@ public class UiRichPostp_pt extends ListResourceBundle {
 	
 	static final Object[][] CONTENTS = {
 		
-					
+					//Menu File
+		{"uiMenuFile", "File"},
+		{"uiItemNew", "New"},
+		{"uiItemOpen", "Open..."},
+		{"uiItemSave", "Save..."},
+		{"uiItemSave As", "Save As..."},
+		{"uiItemClose", "Close"},
+		{"uiItemExit", "Exit"},
 		
 		
 		// Menu View
 		{"uiMenuView", "Vista"},
-		{"uiItemModelSelection","Sele\u00e7\u00e3o de Modelo"},
-		{"uiItemDisplay","Visualizar"},
+		{"uiItemModelSelection", "Sele\u00e7\u00e3o de Modelo"},
+		{"uiItemDisplay", "Visualizar"},
        
-        {"uiMenuZoom","Aproximar"},
-        {"uiItemWindow","Aproximar com janela"},
-        {"uiItemZoomIn","Aproximar mais"},
-        {"uiItemZoomOut","Afastar"},
-        {"uiItemZoomExtends","Enquadrar nos extremos"},
-        {"uiItemZoomAll","Enquadrar nos limites"},
-        {"uiItemLastZoom","\u00daltima aproxima\u00e7\u00e3o"},
-        {"uiItemRedraw","Redesenha"},
-        {"uiItemMove","Mover"},
-        {"uiItemGlobalAxis","Visualizar Eixos Globais"},
-        {"uiItemLocalAxis","Visualizar eixos Locais"},
+        {"uiMenuZoom", "Aproximar"},
+        {"uiItemWindow", "Aproximar com janela"},
+        {"uiItemZoomIn", "Aproximar mais"},
+        {"uiItemZoomOut", "Afastar"},
+        {"uiItemZoomExtends", "Enquadrar nos extremos"},
+        {"uiItemZoomAll", "Enquadrar nos limites"},
+        {"uiItemLastZoom", "\u00daltima aproxima\u00e7\u00e3o"},
+        {"uiItemRedraw", "Redesenha"},
+        {"uiItemMove", "Mover"},
+        {"uiItemGlobalAxis", "Visualizar Eixos Globais"},
+        {"uiItemLocalAxis", "Visualizar eixos Locais"},
 
 
 		// Menu Settings
-		{"uiMenuSettings","Atribuir"},
-		{"uiItemGenSettings","Atribui\u00e7\u00f5es Gerais"},
-		{"uiItemFaceSettings","Atribui\u00e7\u00f5es de Faces"},
-		{"uiItemEdgeSettings","Atribui\u00e7\u00f5es de Arestas"},
-		{"uiItemVertexSettings","Atribui\u00e7\u00f5es de Vertices"},
-		{"uiItemScaleColorsSettings","Atribui\u00e7\u00f5es da Escala de Cores"},
+		{"uiMenuSettings", "Atribuir"},
+		{"uiItemGenSettings", "Atribui\u00e7\u00f5es Gerais"},
+		{"uiItemFaceSettings", "Atribui\u00e7\u00f5es de Faces"},
+		{"uiItemEdgeSettings", "Atribui\u00e7\u00f5es de Arestas"},
+		{"uiItemVertexSettings", "Atribui\u00e7\u00f5es de Vertices"},
+		{"uiItemScaleColorsSettings", "Atribui\u00e7\u00f5es da Escala de Cores"},
 		
 
 		// Menu View Results
-		{"uiMenuResults","Resultados"},
-		{"uiMenuNodalResults","Resultados Nodais"},
-		{"uiItemNodalContours","Contornos de valores"},
-		{"uiItemNodalEigenvalues","Composi\u00e7\u00e3o de Autovalores"},
-		{"uiItemNodalVector","Composi\u00e7\u00e3o de Vetores"},
+		{"uiMenuResults", "Resultados"},
+		{"uiMenuNodalResults", "Resultados Nodais"},
+		{"uiItemNodalContours", "Contornos de valores"},
+		{"uiItemNodalEigenvalues", "Composi\u00e7\u00e3o de Autovalores"},
+		{"uiItemNodalVector", "Composi\u00e7\u00e3o de Vetores"},
 		
-		{"uiMenuElementResults","Resultados nos Elementos"},
-		{"uiItemElementContours","Contornos de Valores"},
-		{"uiItemElementEigenvalues","Composi\u00e7\u00e3o de Autovalores "},
-		{"uiElementVector","Composi\u00e7\u00e3o de Vetores"},
-		{"uiItemDiscontinuous","Resultados Descont\u00ednos"},
+		{"uiMenuElementResults", "Resultados nos Elementos"},
+		{"uiItemElementContours", "Contornos de Valores"},
+		{"uiItemElementEigenvalues", "Composi\u00e7\u00e3o de Autovalores "},
+		{"uiElementVector", "Composi\u00e7\u00e3o de Vetores"},
+		{"uiItemDiscontinuous", "Resultados Descont\u00ednos"},
 		
-		{"uiItemGraph","Adicionar Gr\u00e1fico"},
-		{"uiItemMeshState","Estado da Malha"},
-		{"uiItemInformation","Informa\u00e7\u00e3o"},
+		{"uiItemGraph", "Adicionar Gr\u00e1fico"},
+		{"uiItemMeshState", "Estado da Malha"},
+		{"uiItemInformation", "Informa\u00e7\u00e3o"},
 		
 
 		// Menu Report
 		
-		{"uiMenuReport","Relat\u00f3rio"},
-		{"uiItemJPEG","Imagem JPEG"},
-		{"uiItemGraph","Imagem PNG"},
-		{"uiItemGraph","PostScript"},
-		{"uiItemGraph","Arquivo XML"},
-		{"uiItemGraph","Lsta de Dados"}
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
+		{"uiMenuReport", "Relat\u00f3rio"},
+		{"uiItemJPEG", "Imagem JPEG"},
+		{"uiItemPNG", "Imagem PNG"},
+		{"uiItemPS", "PostScript"},
+		{"uiItemXML", "Arquivo XML"},
+		{"uiItemListData", "Lista de Dados"}
 		
 		
 	}; // END OF LOCALIZED KEY/VALUE PAIRS
