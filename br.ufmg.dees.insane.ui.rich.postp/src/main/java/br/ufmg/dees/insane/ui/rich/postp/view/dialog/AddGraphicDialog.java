@@ -74,7 +74,6 @@ import br.ufmg.dees.insane.xyplot.view.XYPlotViewState;
  */
 public class AddGraphicDialog extends JFrame {
 
-	/**   */
 	private static final long serialVersionUID = 1L;
 
 	

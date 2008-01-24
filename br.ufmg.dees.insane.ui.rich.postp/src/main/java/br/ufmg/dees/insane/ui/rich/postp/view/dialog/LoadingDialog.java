@@ -31,6 +31,7 @@ import java.awt.Dimension;
 import java.awt.GridLayout;
 import java.awt.Image;
 import java.awt.Toolkit;
+import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
@@ -48,6 +49,8 @@ import br.ufmg.dees.insane.ui.rich.postp.view.LoadingSplashScreen;
 public final class LoadingDialog extends JFrame {
 
 	private static final long serialVersionUID = 1L;
+	
+	private ResourceBundle bundle;
 	private LoadingSplashScreen loadBar;
 	private JTextArea textArea;
 	private JScrollPane scrollPane;
@@ -58,13 +61,16 @@ public final class LoadingDialog extends JFrame {
 	 */
 	public LoadingDialog(InsaneInterface owner) {
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", owner.getLocale());
 		this.setIconImage(ico);
 		// this.parent = parent;
-		this.setTitle("Loading...");
 		this.setSize(new Dimension(300, 300));
 		this.setLocation(200, 200);
 		this.setResizable(false);
 		this.setAlwaysOnTop(true);
+		this.setTitle(bundle.getString("dlgLoadingTitle"));
+		
+		
 		// LoadingSplashScreen.setDesktop(parent.getOwner());
 		loadBar = LoadingSplashScreen.getInstance();
 		loadBar.openSplash();
@@ -78,7 +84,7 @@ public final class LoadingDialog extends JFrame {
 		JPanel textPane = new JPanel();
 		textPane.setLayout(new GridLayout(1, 1, 1, 1));
 		textPane.setMaximumSize(new Dimension(500, 245));
-		textPane.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createTitledBorder("Files Loaded"), BorderFactory.createEmptyBorder(3, 3, 2, 2)));
+		textPane.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createTitledBorder(bundle.getString("dlgLoadingFilesLoaded")), BorderFactory.createEmptyBorder(3, 3, 2, 2)));
 
 		this.textArea = new JTextArea();
 		this.textArea.setBackground(Color.BLACK);
@@ -92,7 +98,7 @@ public final class LoadingDialog extends JFrame {
 		JPanel barPane = new JPanel();
 		barPane.setLayout(new GridLayout(1, 1, 2, 2));
 		barPane.setSize(new Dimension(500, 55));
-		barPane.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createTitledBorder("Bar Progress"), BorderFactory.createEmptyBorder(2, 2, 2, 2)));
+		barPane.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createTitledBorder(""), BorderFactory.createEmptyBorder(2, 2, 2, 2)));
 
 		barPane.setMaximumSize(new Dimension(500, 55));
 		barPane.add(loadBar);

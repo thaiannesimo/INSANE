@@ -34,6 +34,7 @@ import java.awt.event.ActionListener;
 import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.Locale;
+import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
@@ -56,17 +57,19 @@ import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
  * @author Penna, Samuel & Pitangueira, Roque
  * @since september 2004
  */
-public final class ModelSelectionDialog extends SimpleDialog {
+public class ModelSelectionDialog extends SimpleDialog {
 
 	private static final long serialVersionUID = 1L;
-	private final InsaneInterface owner;
-	private final JPanel modelPane = new JPanel();
-	private final JPanel buttonPane = new JPanel();
-	private final JList panelList;
-	private final JButton viewButton;
-	private final JButton closeButton;
-	private final JButton delButton;
-	private final JScrollPane scroll;
+	
+	private ResourceBundle bundle;
+	private InsaneInterface owner;
+	private JPanel modelPane = new JPanel();
+	private JPanel buttonPane = new JPanel();
+	private JList panelList;
+	private JButton viewButton;
+	private JButton closeButton;
+	private JButton delButton;
+	private JScrollPane scroll;
 	private String[] keysList;
 	private PostpModel postpModel;
 	private NumberFormat numberFormat;
@@ -82,15 +85,17 @@ public final class ModelSelectionDialog extends SimpleDialog {
 		for (int i = 0; i < keysList.length; i++) {
 			keysList[i] = (String) (ModelList.getModelList().keySet().toArray()[i]);
 		}
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", parent.getLocale());
 		setUpFormat();
-
+		
+		
 		// Sets up the grid panel
 		JPanel mainPane = new JPanel();
 		mainPane.setLayout(new BoxLayout(mainPane, BoxLayout.Y_AXIS));
 		mainPane.add(modelPane);
 		modelPane.setLayout(new GridLayout(1, 2, 2, 2));
 		modelPane.setPreferredSize(new Dimension(300, 300));
-		modelPane.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createTitledBorder("Selection List"), BorderFactory.createEmptyBorder(2, 2, 2, 2)));
+		modelPane.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createTitledBorder(bundle.getString("dlgModelSelectionBorder")), BorderFactory.createEmptyBorder(2, 2, 2, 2)));
 
 		panelList = new JList(keysList);
 		panelList.setSize(200, 300);
@@ -110,9 +115,9 @@ public final class ModelSelectionDialog extends SimpleDialog {
 		buttonPane.setLayout(new GridLayout(1, 3, 1, 1));
 		buttonPane.setPreferredSize(new Dimension(10, 50));
 		buttonPane.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createTitledBorder(""), BorderFactory.createEmptyBorder(10, 10, 5, 5)));
-		viewButton = new JButton("View");
-		closeButton = new JButton("Close");
-		delButton = new JButton("Delete");
+		viewButton = new JButton(bundle.getString("dlgModelSelectionView"));
+		closeButton = new JButton(bundle.getString("dlgModelSelectionClose"));
+		delButton = new JButton(bundle.getString("dlgModelSelectionDelete"));
 		buttonPane.add(viewButton);
 		buttonPane.add(closeButton);
 		buttonPane.add(delButton);
@@ -132,8 +137,8 @@ public final class ModelSelectionDialog extends SimpleDialog {
 					owner.addInternalFrame(newIntFrame);
 					newIntFrame.toFront();
 				} else {
-					String message = "You must select a model!";
-					JOptionPane.showMessageDialog(owner, message, "Error Message", JOptionPane.ERROR_MESSAGE);
+					String message = bundle.getString("dlgError4");
+					JOptionPane.showMessageDialog(owner, message, bundle.getString("dlgErrorMessage4"), JOptionPane.ERROR_MESSAGE);
 				}
 			}
 		});
@@ -154,8 +159,8 @@ public final class ModelSelectionDialog extends SimpleDialog {
 					}
 					owner.getDesktop().repaint();
 				} else {
-					String message = "You must select a model!";
-					JOptionPane.showMessageDialog(owner, message, "Error Message", JOptionPane.ERROR_MESSAGE);
+					String message = bundle.getString("dlgError4");
+					JOptionPane.showMessageDialog(owner, message, bundle.getString("dlgErrorMessage4"), JOptionPane.ERROR_MESSAGE);
 				}
 			}
 		});
@@ -186,8 +191,8 @@ public final class ModelSelectionDialog extends SimpleDialog {
 					panelList.setListData(keysList);
 					panelList.repaint();
 				} else {
-					String message = "You must select a model!";
-					JOptionPane.showMessageDialog(owner, message, "Error Message", JOptionPane.ERROR_MESSAGE);
+					String message = bundle.getString("dlgError4");
+					JOptionPane.showMessageDialog(owner, message, bundle.getString("dlgErrorMessage4"), JOptionPane.ERROR_MESSAGE);
 				}
 			}
 		});
@@ -198,7 +203,7 @@ public final class ModelSelectionDialog extends SimpleDialog {
 	 * @return An integer.
 	 */
 	public int showDialog() {
-		return super.showDialog(owner, "Model Selection");
+		return super.showDialog(owner, bundle.getString("dlgModelSelectionTitle"));
 	}
 
 	/**

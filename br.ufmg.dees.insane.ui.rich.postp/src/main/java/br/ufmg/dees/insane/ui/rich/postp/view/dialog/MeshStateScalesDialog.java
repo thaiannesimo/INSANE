@@ -34,6 +34,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.text.NumberFormat;
 import java.util.Locale;
+import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
@@ -57,18 +58,20 @@ import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 public final class MeshStateScalesDialog extends JFrame {
 
 	private static final long serialVersionUID = 1L;
-	private final InsaneInterface parent;
-	private final JPanel mainPane = new JPanel();
+	
+	private ResourceBundle bundle;
+	private InsaneInterface parent;
+	private JPanel mainPane = new JPanel();
 
-	private final DecimalField xScaleField;
-	private final DecimalField yScaleField;
-	private final DecimalField zScaleField;
+	private DecimalField xScaleField;
+	private DecimalField yScaleField;
+	private DecimalField zScaleField;
 
-	private final JButton viewButton;
-	private final JButton resetButton;
-	private final JButton okButton;
-	private final JButton cancelButton;
-	private final MeshVisualizable meshVisualizable;
+	private JButton viewButton;
+	private JButton resetButton;
+	private JButton okButton;
+	private JButton cancelButton;
+	private MeshVisualizable meshVisualizable;
 	private NumberFormat numberFormat;
 
 	/**
@@ -77,6 +80,9 @@ public final class MeshStateScalesDialog extends JFrame {
 	 * @param vs The view state
 	 */
 	public MeshStateScalesDialog(InsaneInterface parent, ViewState vs) {
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", parent.getLocale());
+		this.setTitle(bundle.getString("dlgMeshStateScaleTitle"));
+		
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
 
@@ -90,8 +96,8 @@ public final class MeshStateScalesDialog extends JFrame {
 
 		setUpFormat();
 
-		okButton = new JButton("    OK    ");
-		cancelButton = new JButton("Cancel");
+		okButton = new JButton(bundle.getString("dlgOK8"));
+		cancelButton = new JButton(bundle.getString("dlgCancel8"));
 
 		// Sets up the grid panel
 		JPanel sPane = new JPanel();
@@ -99,7 +105,7 @@ public final class MeshStateScalesDialog extends JFrame {
 		sPane.add(mainPane);
 		mainPane.setLayout(new GridLayout(4, 2, 2, 2));
 		mainPane.setMaximumSize(new Dimension(175, 150));
-		mainPane.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createTitledBorder("Scales"), BorderFactory.createEmptyBorder(2, 2, 2, 2)));
+		mainPane.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createTitledBorder(bundle.getString("dlgMeshStateScaleBorder")), BorderFactory.createEmptyBorder(2, 2, 2, 2)));
 		xScaleField = new DecimalField(meshVisualizable.getXScale(), 10, numberFormat);
 		xScaleField.setCaretColor(Color.GREEN);
 		xScaleField.setMaximumSize(new Dimension(75, 25));
@@ -109,7 +115,7 @@ public final class MeshStateScalesDialog extends JFrame {
 		xScaleField.setBackground(Color.BLACK);
 		xScaleField.setForeground(Color.GREEN);
 		xScaleField.setEditable(true);
-		mainPane.add(new JLabel(" X scale:"));
+		mainPane.add(new JLabel(bundle.getString("dlgMeshStateScaleXScale")));
 		mainPane.add(xScaleField);
 		yScaleField = new DecimalField(meshVisualizable.getYScale(), 10, numberFormat);
 		yScaleField.setCaretColor(Color.GREEN);
@@ -120,7 +126,7 @@ public final class MeshStateScalesDialog extends JFrame {
 		yScaleField.setBackground(Color.BLACK);
 		yScaleField.setForeground(Color.GREEN);
 		yScaleField.setEditable(true);
-		mainPane.add(new JLabel(" Y scale:"));
+		mainPane.add(new JLabel(bundle.getString("dlgMeshStateScaleXScale")));
 		mainPane.add(yScaleField);
 		zScaleField = new DecimalField(meshVisualizable.getZScale(), 10, numberFormat);
 		zScaleField.setCaretColor(Color.GREEN);
@@ -131,7 +137,7 @@ public final class MeshStateScalesDialog extends JFrame {
 		zScaleField.setBackground(Color.BLACK);
 		zScaleField.setForeground(Color.GREEN);
 		zScaleField.setEditable(true);
-		mainPane.add(new JLabel(" Z scale:"));
+		mainPane.add(new JLabel(bundle.getString("dlgMeshStateScaleXScale")));
 		mainPane.add(zScaleField);
 		viewButton = new JButton("  View  ");
 		resetButton = new JButton("  Reset ");

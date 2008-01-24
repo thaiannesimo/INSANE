@@ -56,7 +56,7 @@ public final class SplashScreen extends Window {
 
 	/** Image to be show in the SplashScreen. */
 	private Image splashImage;
-
+	
 	private final Toolkit toolkit;
 	private static SplashScreen splash;
 	private static final int PROGRESS_HEIGHT = 10;
@@ -78,7 +78,6 @@ public final class SplashScreen extends Window {
 	private SplashScreen() {
 		super(new Frame());
 		setVisible(false);
-
 		splashImage = null;
 		toolkit = Toolkit.getDefaultToolkit();
 	}

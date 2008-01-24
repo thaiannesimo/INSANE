@@ -35,6 +35,7 @@ import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
+import java.util.ResourceBundle;
 
 import javax.swing.JButton;
 import javax.swing.JFrame;
@@ -57,6 +58,8 @@ import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 public class InformationDialog extends JFrame {
 
 	private static final long serialVersionUID = 1L;
+	
+	private ResourceBundle bundle;
 	private InternalInterfacePostp intFrame;
 	private ArrayList<Object> selection;
 	private JTabbedPane jTabbedPane;
@@ -73,9 +76,10 @@ public class InformationDialog extends JFrame {
 	 * @param selection The objects selected.
 	 */
 	public InformationDialog(InternalInterfacePostp parent, ArrayList<Object> selection) {
-		super("Information");
 		this.intFrame = parent;
 		this.selection = selection;
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", parent.getLocale());
+		this.setTitle(bundle.getString("dlgInformationTitle"));
 		init();
 		this.setVisible(true);
 	}
@@ -111,21 +115,16 @@ public class InformationDialog extends JFrame {
 
 			panel = new JPanel();
 
-			String text = "\n";
-			text += "*************************************************************************** \n\n";
-			text += "                                          Nothing was selected! \n\n";
-			text += "*************************************************************************** \n\n";
-			text += "                             If you want to check some information, \n";
-			text += "                                              select an entity!";
-
+			String text = bundle.getString("dlgInformationText");
+			
 			textArea.setText(text);
 			scrollTextArea.setViewportView(textArea);
 			panel.setLayout(new BorderLayout(0, 0));
 			panel.add(scrollTextArea, BorderLayout.CENTER);
-			jTabbedPane.addTab("Warning!", panel);
+			jTabbedPane.addTab(bundle.getString("dlgInformationWarning"), panel);
 		}
 
-		closeButton = new JButton("Close");
+		closeButton = new JButton(bundle.getString("dlgInformationClose"));
 
 		closeButton.addActionListener(new ActionListener() {
 
@@ -171,6 +170,7 @@ public class InformationDialog extends JFrame {
 			text += "\n";
 			text += "  " + "Values:\n";
 			text += "  " + "Number of Values: " + (vertex.getKeys().size()) + "\n";
+			
 			for (int i = 0; i < vertex.getKeys().size(); i++) {
 				text += "  " + vertex.getKeys().get(i) + ": " + vertex.getValue(vertex.getKeys().get(i)) + "\n";
 			}

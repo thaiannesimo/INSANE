@@ -35,6 +35,7 @@ import java.awt.Image;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.ResourceBundle;
 
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
@@ -66,7 +67,8 @@ public class MeshStateListDialog extends JFrame {
 	/**   */
 	private static final long serialVersionUID = 1L;
 
-	private final InternalInterfacePostp intFrame;
+	private ResourceBundle bundle;
+	private InternalInterfacePostp intFrame;
 	private PostpViewState state;
 	private PostpModel postpModel;
 	private StepPostp stepPostp;
@@ -93,7 +95,7 @@ public class MeshStateListDialog extends JFrame {
 	private JTextField textField2;
 	private JTextField textField3;
 
-	private final JCheckBox openNewWindowCheckBox = new JCheckBox("Open In a New Window");
+	private JCheckBox openNewWindowCheckBox = new JCheckBox("Open In a New Window");
 
 	private String[] keysList;
 
@@ -105,17 +107,18 @@ public class MeshStateListDialog extends JFrame {
 	 * @param keys the keys
 	 */
 	public MeshStateListDialog(InternalInterfacePostp parent, String[] keys) {
-		super("Mesh State");
 		this.intFrame = parent;
 		this.keysList = new String[keys.length + 1];
 		this.keysList = keys;
 		this.keysList[keysList.length - 1] = "";
 		this.state = (PostpViewState) this.intFrame.getView().getViewState();
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", parent.getLocale());
 		new Thread(new Runnable() {
 			public void run() {
 				init();
 			}
 		}).start();
+		this.setTitle(bundle.getString("dlgMeshStateTitle"));
 	}
 
 	/**
@@ -147,13 +150,13 @@ public class MeshStateListDialog extends JFrame {
 		scroll = new JScrollPane(panelList);
 		listPane.add(scroll);
 
-		copyButton1 = new JButton(">> Copy   >>");
-		copyButton2 = new JButton(">> Copy   >>");
-		copyButton3 = new JButton(">> Copy   >>");
-		setScalesButton = new JButton("Scales");
-		viewButton = new JButton("View");
-		okButton = new JButton("    OK    ");
-		cancelButton = new JButton("Cancel");
+		copyButton1 = new JButton(bundle.getString("dlgMeshStateCopy"));
+		copyButton2 = new JButton(bundle.getString("dlgMeshStateCopy"));
+		copyButton3 = new JButton(bundle.getString("dlgMeshStateCopy"));
+		setScalesButton = new JButton(bundle.getString("dlgMeshStateScale"));
+		viewButton = new JButton(bundle.getString("dlgMeshStateView"));
+		okButton = new JButton(bundle.getString("dlgOK7"));
+		cancelButton = new JButton(bundle.getString("dlgCancel7"));
 
 		textField1 = new JTextField();
 		textField1.setBackground(Color.BLACK);
@@ -170,10 +173,12 @@ public class MeshStateListDialog extends JFrame {
 		textField3.setForeground(Color.GREEN);
 		textField3.setEditable(false);
 		textField3.setPreferredSize(new Dimension(150, 20));
-		label1 = new JLabel("      X:  ");
-		label2 = new JLabel("      Y:  ");
-		label3 = new JLabel("      Z:  ");
+		label1 = new JLabel(bundle.getString("dlgMeshStateLabelX"));
+		label2 = new JLabel(bundle.getString("dlgMeshStateLabelY"));
+		label3 = new JLabel(bundle.getString("dlgMeshStateLabelZ"));
 
+		openNewWindowCheckBox.setText(bundle.getString("dlgMeshStateOpenInNewWindow"));
+		
 		// adding scroll
 		constraints.fill = GridBagConstraints.BOTH;
 		addComponent(listPane, 0, 0, 4, 6);
@@ -231,13 +236,13 @@ public class MeshStateListDialog extends JFrame {
 		addComponent(new JLabel("  "), 9, 0, 1, 1);
 		// adding JLabel Scales Settings
 		constraints.fill = GridBagConstraints.BOTH;
-		addComponent(new JLabel("  Scales Settings: "), 10, 0, 1, 1);
+		addComponent(new JLabel(bundle.getString("dlgMeshStateScaleSettings")), 10, 0, 1, 1);
 		// adding setScalesButton
 		constraints.fill = GridBagConstraints.BOTH;
 		addComponent(setScalesButton, 10, 1, 1, 1);
 		// adicionando blanks
 		constraints.fill = GridBagConstraints.BOTH;
-		addComponent(new JLabel("  View Mesh State: "), 10, 2, 1, 1);
+		addComponent(new JLabel(bundle.getString("dlgMeshStateScaleSettings")), 10, 2, 1, 1);
 		// adding viewButton
 		constraints.fill = GridBagConstraints.BOTH;
 		addComponent(viewButton, 10, 3, 1, 1);

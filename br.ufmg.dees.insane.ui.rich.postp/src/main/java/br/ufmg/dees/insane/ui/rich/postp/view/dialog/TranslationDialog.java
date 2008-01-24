@@ -36,6 +36,7 @@ import java.awt.event.ActionListener;
 import java.awt.geom.Rectangle2D;
 import java.text.NumberFormat;
 import java.util.Locale;
+import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -59,6 +60,7 @@ public class TranslationDialog extends JFrame {
 
 	private static final long serialVersionUID = 1L;
 	// Variables declaration - do not modify
+	private ResourceBundle bundle;
 	private JButton upButton;
 	private JButton downButton;
 	private JButton leftButton;
@@ -82,6 +84,7 @@ public class TranslationDialog extends JFrame {
 	 */
 	public TranslationDialog(InternalInterfacePostp parent) {
 		this.intFrame = parent;
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", parent.getLocale());
 		initComponents();
 	}
 
@@ -92,7 +95,7 @@ public class TranslationDialog extends JFrame {
 	 */
 	// <editor-fold defaultstate="collapsed" desc=" Generated Code ">
 	private void initComponents() {
-		this.setTitle("Move");
+		this.setTitle(bundle.getString("dlgTranslationTitle"));
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
 		this.setSize(new Dimension(400, 200));
@@ -122,7 +125,7 @@ public class TranslationDialog extends JFrame {
 
 		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 
-		upButton.setText("Up");
+		upButton.setText(bundle.getString("dlgTranslationUp"));
 		upButton.setAlignmentY(0.0F);
 		upButton.setIconTextGap(0);
 		upButton.setMargin(new java.awt.Insets(1, 1, 1, 1));
@@ -130,7 +133,7 @@ public class TranslationDialog extends JFrame {
 		upButton.setFont(new Font("Arial", 0, 12));
 		upButton.setBounds(75, 5, 60, 30);
 
-		downButton.setText("Down");
+		downButton.setText(bundle.getString("dlgTranslationDown"));
 		downButton.setAlignmentY(0.0F);
 		downButton.setIconTextGap(0);
 		downButton.setMargin(new Insets(1, 1, 1, 1));
@@ -138,7 +141,7 @@ public class TranslationDialog extends JFrame {
 		downButton.setFont(new Font("Arial", 0, 12));
 		downButton.setBounds(75, 85, 60, 30);
 
-		leftButton.setText("Left");
+		leftButton.setText(bundle.getString("dlgTranslationLeft"));
 		leftButton.setAlignmentY(0.0F);
 		leftButton.setIconTextGap(0);
 		leftButton.setMargin(new Insets(1, 1, 1, 1));
@@ -146,7 +149,7 @@ public class TranslationDialog extends JFrame {
 		leftButton.setFont(new Font("Arial", 0, 12));
 		leftButton.setBounds(5, 45, 60, 30);
 
-		rightButton.setText("Right");
+		rightButton.setText(bundle.getString("dlgTranslationRight"));
 		rightButton.setAlignmentY(0.0F);
 		rightButton.setIconTextGap(0);
 		rightButton.setMargin(new Insets(1, 1, 1, 1));
@@ -157,7 +160,7 @@ public class TranslationDialog extends JFrame {
 		restorePanel.setLayout(null);
 		restorePanel.setBorder(BorderFactory.createLineBorder(new Color(204, 204, 204)));
 
-		centerButton.setText("Restore");
+		centerButton.setText(bundle.getString("dlgTranslationRestore"));
 		centerButton.setAlignmentY(0.0F);
 		centerButton.setIconTextGap(0);
 		centerButton.setMargin(new Insets(1, 1, 1, 1));
@@ -168,12 +171,12 @@ public class TranslationDialog extends JFrame {
 		getContentPane().add(restorePanel);
 		restorePanel.setBounds(65, 35, 80, 50);
 
-		closeButton.setText("Close");
+		closeButton.setText(bundle.getString("dlgTranslationClose"));
 		closeButton.setFont(new Font("Arial", 0, 12));
 		getContentPane().add(closeButton);
 		closeButton.setBounds(180, 140, 80, 25);
 
-		jLabel1.setText("Set translation:");
+		jLabel1.setText(bundle.getString("dlgTranslationSetTranslation"));
 		getContentPane().add(jLabel1);
 		jLabel1.setBounds(230, 30, 85, 25);
 
@@ -184,7 +187,7 @@ public class TranslationDialog extends JFrame {
 		getContentPane().add(stepTextField);
 		stepTextField.setBounds(320, 30, 70, 25);
 
-		scaleButton.setText("SetScale");
+		scaleButton.setText(bundle.getString("dlgTranslationSetScale"));
 		scaleButton.setAlignmentY(0.0F);
 		scaleButton.setIconTextGap(0);
 		scaleButton.setMargin(new Insets(1, 1, 1, 1));

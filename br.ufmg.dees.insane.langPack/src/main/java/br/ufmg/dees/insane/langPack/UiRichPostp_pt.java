@@ -199,7 +199,7 @@ public class UiRichPostp_pt extends ListResourceBundle {
 		{"dlgViewSelection", "Ver Selec\u00e3o"},	
 		{"dlgClearSelection", "Limpar Sele\u00e7\u00e3o"},	
 		{"dlgOK1", "OK"},	
-		{"dlgCancel1", "Cancela"},
+		{"dlgCancel1", "Cancelar"},
 		
 		{"dlgError1", "Selecionar uma seq\u00fc\u00eancia!"},			
 		{"dlgErrorMessage1", "Menssagem de Erro"},
@@ -207,6 +207,173 @@ public class UiRichPostp_pt extends ListResourceBundle {
 		{"dlgErrorMessage2", "Menssagem de Erro"},
 		{"dlgError3", "selecionar uma seq\u00fc\u00eancia"},			
 		{"dlgErrorMessage3", "Menssagem de Erro"},
+		
+		//ColorsPalette32ChooserDialog
+		{"dlgColorsPalette32Title", "Sele\u00e7\u00e3o de Paleta de Cores"},
+		{"dlgOK2", "    OK    "},
+		{"dlgCancel2",  "Cancelar"},
+		{"dlgFull32PaletteCheckBox", "Paleta Completa"},
+		{"dlgRWB32PaletteCheckBox", "Paleta RWB"},
+		{"dlgGray32PaletteCheckBox", "Paleta Cinza"},
+		
+		//ColorsPalette8ChooserDialog
+		{"dlgColorsPalette8Title", "Sele\u00e7\u00e3o de Paleta de Cores"},
+		{"dlgOK3", "    OK    "},
+		{"dlgCancel3",  "Cancelar"},
+		{"dlgFull8PaletteCheckBox", "Paleta Completa"},
+		{"dlgRWB8PaletteCheckBox", "Paleta RWB"},
+		{"dlgGray8PaletteCheckBox", "Paleta Cinza"},
+		
+		//ContoursDiscontinuousElementResults
+		{"dlgDiscElementResultsTitle", "Sele\u00e7\u00e3o de contorno"},
+		{"dlgOK4", "    OK    "},
+		{"dlgCancel4",  "Cancelar"},
+		{"dlgDiscValueSelection", "Sele\u00e7\u00e3o de valor"},
+		{"dlgDiscCopy", ">> Copiar >>"},
+		{"dlgDiscPalette", "Paleta"},
+		{"dlgDiscView", "Ver"},
+		{"dlgDiscMessage", "Voc\u00ea deve selecionar um valor!"},
+		{"dlgDiscWarning", "Aviso"},
+		{"dlgDiscOpenInNewWindow", "Abrir em uma nova janela"},
+		{"dlgDiscValue", "Valor:"},
+		{"dlgDiscPrecision", "Precis\u00e3o:"},
+		
+		//ContoursElementResultsSelectionDialog
+		{"dlgElementResultsTitle", "Sele\u00e7\u00e3o de contorno"},
+		{"dlgOK5", "    OK    "},
+		{"dlgCancel5",  "Cancelar"},
+		{"dlgElementResultsValueSelection", "Sele\u00e7\u00e3o de valor"},
+		{"dlgElementResultsCopy", ">> Copiar >>"},
+		{"dlgElementResultsPalette",  "Paleta"},
+		{"dlgElementResultsView", "Ver"},
+		{"dlgElementResultsMessage", "Voc\u00ea deve selecionar um valor!"},
+		{"dlgElementResultsGaussValues", "A partir dos valores de Gauss"},
+		{"dlgElementResultsGaussNodalValues", "A partir dos valores nodais e Gauss"},
+		{"dlgElementResultsNodalValues", "A partir dos valores nodais"},
+		{"dlgElementResultsWarning", "Aviso"},
+		{"dlgElementResultsOpenInNewWindow", "Abrir em uma nova janela"},
+		{"dlgElementResultsValue", "Valor:"},
+		{"dlgElementResultsPrecision", "Precis\u00e3o:"},
+		
+		//ContoursNodalResultsSelectionDialog
+		{"dlgNodalResultsTitle", "Sele\u00e7\u00e3o de contorno"},
+		{"dlgOK6", "    OK    "},
+		{"dlgCancel6",  "Cancelar"},
+		{"dlgNodalResultsValueSelection", "Sele\u00e7\u00e3o de valor"},
+		{"dlgNodalResultsCopy", ">> Copiar >>"},
+		{"dlgNodalResultsPalette", "Paleta"},
+		{"dlgNodalResultsView", "Ver"},
+		{"dlgNodalResultsMessage", "You must select a value!"},
+		{"dlgNodalResultsNodalValues", "Voc\u00ea deve selecionar um valor!"},
+		{"dlgNodalResultsWarning", "Aviso"},
+		{"dlgNodalResultsOpenInNewWindow", "Abrir em uma nova janela"},
+		{"dlgNodalResultsValue", "Valor:"},
+		{"dlgNodalResultsPrecision", "Precis\u00e3o:"},
+		
+		//LoadingDialog
+		{"dlgLoadingFilesLoaded", "Arquivos carregados"},
+		{"dlgLoadingTitle", "Carregando..."},	
+		
+		//LoadingDialog
+		{"dlgLoadingFilesLoaded", "File Loaded"},
+		{"dlgLoadingTitle", "Loading..."},		
+		
+		//InformationDialog
+		{"dlgInformationTitle", "Informa\u00e7\u00e3o"},
+		{"dlgInformationText", "\n************************************************************************" +
+					   " \n\n                                          Nada foi selecionado! \n\n"+
+			           "************************************************************************ \n\n"+
+			           "                             Para checar alguma Informa\u00e7\u00e3o, \n"+
+			           "                                              selecione uma entidade!"},
+		
+		{"dlgInformationWarning", "Aviso!"},
+		{"dlgInformationClose", "Fechar"},
+		
+		{"dlgMeshStateTitle", "Mesh State"},
+		{"dlgMeshStateCopy", ">> Copy >>"},
+		{"dlgMeshStateScale", "Scales"},
+		{"dlgMeshStateView", "View"},
+		{"dlgMeshStateLabelX", "      X:  "},
+		{"dlgMeshStateLabelY", "      Y:  "},
+		{"dlgMeshStateLabelZ", "      Z:  "},
+		{"dlgMeshStateOpenInNewWindow", "Open in a new window"},
+		{"dlgMeshStateScaleSettings", "  Scale Settings: "},
+		{"dlgMeshStateViewMS", "  View Mesh State: "},
+		
+		//MeshStateListDialog
+		{"dlgMeshStateTitle", "Estado da Malha"},
+		{"dlgOK7", "    OK    "},
+		{"dlgCancel7",  "Cancelar"},
+		{"dlgMeshStateCopy", ">> Copiar >>"},
+		{"dlgMeshStateScale", "Escalas"},
+		{"dlgMeshStateView", "Ver"},
+		{"dlgMeshStateLabelX", "      X:  "},
+		{"dlgMeshStateLabelY", "      Y:  "},
+		{"dlgMeshStateLabelZ", "      Z:  "},
+		{"dlgMeshStateOpenInNewWindow", "Abrir em uma nova janela"},
+		{"dlgMeshStateScaleSettings", "  Atribui\u00e7\u00e3o de escala: "},
+		{"dlgMeshStateViewMS", "  Ver estado da malha: "},
+		
+		//MeshStateScaleDialog
+		{"dlgMeshStateScaleTitle", "Escale do estado da malha"},
+		{"dlgOK8", "    OK    "},
+		{"dlgCancel8",  "Cancelar"},
+		{"dlgMeshStateScaleBorder", "Escala"},
+		{"dlgMeshStateScaleXScale", " escala X:"},
+		{"dlgMeshStateScaleYScale", " escala Y:"},
+		{"dlgMeshStateScaleZScale", " escala Z:"},
+		
+		//ModelSelectionDialog
+		{"dlgModelSelectionTitle", "Sele\u00e7\u00e3o de Modelos"},
+		{"dlgModelSelectionBorder", "Lista de sele\u00e7\u00e3o"},
+		{"dlgModelSelectionView", "Ver"},
+		{"dlgModelSelectionClose", "Fechar"},
+		{"dlgModelSelectionDelete", "Apagar"},
+		{"dlgError4", "Voc\u00ea deve selecionar um modelo!"},			
+		{"dlgErrorMessage4", "Menssagem de erro"},
+		
+		//TranslationDialog
+		{"dlgTranslationTitle", "Mover"},
+		{"dlgTranslationUp", "Acima"},		
+		{"dlgTranslationDown", "Abaixo"},
+		{"dlgTranslationLeft", "Esquerda"},
+		{"dlgTranslationRight", "Direita"},
+		{"dlgTranslationRestore", "Restaurar"},
+		{"dlgTranslationClose", "Fechar"},
+		{"dlgTranslationSetTranslation", "Atribuir transla\u00e7\u00e3o:"},
+		{"dlgTranslationSetScale", "Atribuir escala"}
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
 		
 		
 		

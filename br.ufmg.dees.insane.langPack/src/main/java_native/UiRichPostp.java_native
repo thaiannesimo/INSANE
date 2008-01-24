@@ -212,6 +212,130 @@ public class UiRichPostp extends ListResourceBundle {
 		{"dlgError3", "Select a sequence"},			
 		{"dlgErrorMessage3", "Error Message"},
 		
+		//ColorsPalette32ChooserDialog
+		{"dlgColorsPalette32Title", "Colors Palette Chooser"},
+		{"dlgOK2", "    OK    "},
+		{"dlgCancel2",  "Cancel"},
+		{"dlgFull32PaletteCheckBox", "Full Palette"},
+		{"dlgRWB32PaletteCheckBox", "RWB Palette"},
+		{"dlgGray32PaletteCheckBox", "Gray Palette"},
+		
+		//ColorsPalette8ChooserDialog
+		{"dlgColorsPalette8Title", "Colors Palette Chooser"},
+		{"dlgOK3", "    OK    "},
+		{"dlgCancel3",  "Cancel"},
+		{"dlgFull8PaletteCheckBox", "Full Palette"},
+		{"dlgRWB8PaletteCheckBox", "RWB Palette"},
+		{"dlgGray8PaletteCheckBox", "Gray Palette"},
+		
+		//ContoursDiscontinuousElementResultsDialog
+		{"dlgDiscElementResultsTitle", "Contour Selection"},
+		{"dlgOK4", "    OK    "},
+		{"dlgCancel4",  "Cancel"},
+		{"dlgDiscValueSelection", "Value Selection"},
+		{"dlgDiscCopy", ">> Copy >>"},
+		{"dlgDiscPalette", "Palette"},
+		{"dlgDiscView", "View"},
+		{"dlgDiscMessage", "You must select a value!"},
+		{"dlgDiscWarning", "Warning"},
+		{"dlgDiscOpenInNewWindow", "Open in a new window"},
+		{"dlgDiscValue", "Value:"},
+		{"dlgDiscPrecision", "Precision:"},
+		
+		
+		//ContoursElementResultsSelectionDialog
+		{"dlgElementResultsTitle", "Contour Selection"},
+		{"dlgOK5", "    OK    "},
+		{"dlgCancel5",  "Cancel"},
+		{"dlgElementResultsValueSelection", "Value Selection"},
+		{"dlgElementResultsCopy", ">> Copy >>"},
+		{"dlgElementResultsPalette", "Palette"},
+		{"dlgElementResultsView", "View"},
+		{"dlgElementResultsMessage", "You must select a value!"},
+		{"dlgElementResultsGaussValues", "From Gauss values"},
+		{"dlgElementResultsGaussNodalValues", "From Gauss e nodals values"},
+		{"dlgElementResultsNodalValues", "From nodals values"},
+		{"dlgElementResultsWarning", "Warning"},
+		{"dlgElementResultsOpenInNewWindow", "Open in a new window"},
+		{"dlgElementResultsValue", "Value:"},
+		{"dlgElementResultsPrecision", "Precision:"},
+		
+		//ContoursNodalResultsSelectionDialog
+		{"dlgNodalResultsTitle", "Contour Selection"},
+		{"dlgOK6", "    OK    "},
+		{"dlgCancel6",  "Cancel"},
+		{"dlgNodalResultsValueSelection", "Value Selection"},
+		{"dlgNodalResultsCopy", ">> Copy >>"},
+		{"dlgNodalResultsPalette", "Palette"},
+		{"dlgNodalResultsView", "View"},
+		{"dlgNodalResultsMessage", "You must select a value!"},
+		{"dlgNodalResultsNodalValues", "From nodals values"},
+		{"dlgNodalResultsWarning", "Warning"},
+		{"dlgNodalResultsOpenInNewWindow", "Open in a new window"},
+		{"dlgNodalResultsValue", "Value:"},
+		{"dlgNodalResultsPrecision", "Precision:"},
+		
+		//LoadingDialog
+		{"dlgLoadingFilesLoaded", "File Loaded"},
+		{"dlgLoadingTitle", "Loading..."},		
+		
+		//InformationDialog
+		{"dlgInformationTitle", "Information"},
+		{"dlgInformationText", "\n************************************************************************" +
+					   " \n\n                                          Nothing was selected! \n\n"+
+			           "************************************************************************ \n\n"+
+			           "                             If you want to check some information, \n"+
+			           "                                              select an entity!"},
+		
+		{"dlgInformationWarning", "Warning!"},
+		{"dlgInformationClose", "Close"},
+		
+		//MeshStateListDialog
+		{"dlgMeshStateTitle", "Mesh State"},
+		{"dlgOK7", "    OK    "},
+		{"dlgCancel7",  "Cancel"},
+		{"dlgMeshStateCopy", ">> Copy >>"},
+		{"dlgMeshStateScale", "Scales"},
+		{"dlgMeshStateView", "View"},
+		{"dlgMeshStateLabelX", "      X:  "},
+		{"dlgMeshStateLabelY", "      Y:  "},
+		{"dlgMeshStateLabelZ", "      Z:  "},
+		{"dlgMeshStateOpenInNewWindow", "Open in a new window"},
+		{"dlgMeshStateScaleSettings", "  Scale Settings: "},
+		{"dlgMeshStateViewMS", "  View Mesh State: "},
+		
+		//MeshStateScaleDialog
+		{"dlgMeshStateScaleTitle", "Mesh State Scale"},
+		{"dlgOK8", "    OK    "},
+		{"dlgCancel8",  "Cancel"},
+		{"dlgMeshStateScaleBorder", "Scale"},
+		{"dlgMeshStateScaleXScale", " X scale:"},
+		{"dlgMeshStateScaleYScale", " Y scale:"},
+		{"dlgMeshStateScaleZScale", " Z scale:"},
+		
+		//ModelSelectionDialog
+		{"dlgModelSelectionTitle", "Model Selection"},
+		{"dlgModelSelectionBorder", "Selection list"},
+		{"dlgModelSelectionView", "View"},
+		{"dlgModelSelectionClose", "Close"},
+		{"dlgModelSelectionDelete", "Delete"},
+		{"dlgError4", "You must select a model!"},			
+		{"dlgErrorMessage4", "Error Message"},
+		
+		//TranslationDialog
+		{"dlgTranslationTitle", "Move"},
+		{"dlgTranslationUp", "Up"},		
+		{"dlgTranslationDown", "Down"},
+		{"dlgTranslationLeft", "Left"},
+		{"dlgTranslationRight", "Right"},
+		{"dlgTranslationRestore", "Restore"},
+		{"dlgTranslationClose", "Close"},
+		{"dlgTranslationSetTranslation", "Set translation:"},
+		{"dlgTranslationSetScale", "Set scale"}
+		
+		
+		
+		
 		
 		
 		

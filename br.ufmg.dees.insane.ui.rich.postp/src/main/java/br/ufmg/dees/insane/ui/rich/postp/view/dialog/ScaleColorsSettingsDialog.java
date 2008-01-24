@@ -241,13 +241,13 @@ public class ScaleColorsSettingsDialog extends JFrame {
 
 		choose32Button.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent event) {
-				new ColorsPalete32ChooserDialog(intFrame, intFrame.getView().getViewState());
+				new ColorsPalette32ChooserDialog(intFrame, intFrame.getView().getViewState());
 			}
 		});
 
 		choose8Button.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent event) {
-				new ColorsPalete8ChooserDialog(intFrame, intFrame.getView().getViewState());
+				new ColorsPalette8ChooserDialog(intFrame, intFrame.getView().getViewState());
 			}
 		});
 

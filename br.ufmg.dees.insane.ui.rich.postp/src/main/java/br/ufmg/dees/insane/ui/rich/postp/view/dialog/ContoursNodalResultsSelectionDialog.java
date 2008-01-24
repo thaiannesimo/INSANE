@@ -33,6 +33,7 @@ import java.awt.Image;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
@@ -65,6 +66,7 @@ public class ContoursNodalResultsSelectionDialog extends JFrame {
 
 	private static final long serialVersionUID = 1L;
 
+	private ResourceBundle bundle;
 	private InternalInterfacePostp intFrame;
 	private PostpViewState state;
 	private PostpModel postpModel;
@@ -99,6 +101,7 @@ public class ContoursNodalResultsSelectionDialog extends JFrame {
 		}
 		this.keysList[keysList.length - 1] = "";
 		this.state = (PostpViewState) this.intFrame.getView().getViewState();
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", parent.getLocale());
 		new Thread(new Runnable() {
 
 			public void run() {
@@ -113,13 +116,13 @@ public class ContoursNodalResultsSelectionDialog extends JFrame {
 	public void init() {
 		thisDlg = this;
 		this.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
-		this.setTitle("Contours Range" + " - " + this.intFrame.getPostpModel().getLabel());
+		this.setTitle(bundle.getString("dlgNodalResultsTitle") + " - " + this.intFrame.getPostpModel().getLabel());
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
 		// setting the createdSequencesPane
 		JPanel listPane = new JPanel();
 		listPane.setSize(new Dimension(500, 700));
-		listPane.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createTitledBorder("Value Selection"), BorderFactory.createEmptyBorder(2, 2, 2, 2)));
+		listPane.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createTitledBorder(bundle.getString("dlgNodalResultsValueSelection")), BorderFactory.createEmptyBorder(2, 2, 2, 2)));
 		listPane.setLayout(new BoxLayout(listPane, BoxLayout.Y_AXIS));
 		panelList = new JList(keysList);
 		panelList.setBackground(Color.BLACK);
@@ -134,12 +137,12 @@ public class ContoursNodalResultsSelectionDialog extends JFrame {
 		listPane.add(scroll);
 		scroll.setViewportView(panelList);
 
-		copyButton1 = new JButton(">> Copy >>");
+		copyButton1 = new JButton(bundle.getString("dlgNodalResultsCopy"));
 
-		setColorsButton = new JButton("Palette");
-		viewButton = new JButton("View");
-		okButton = new JButton("    OK    ");
-		cancelButton = new JButton("Cancel");
+		setColorsButton = new JButton(bundle.getString("dlgNodalResultsPalette"));
+		viewButton = new JButton(bundle.getString("dlgNodalResultsView"));
+		okButton = new JButton(bundle.getString("dlgOK6"));
+		cancelButton = new JButton(bundle.getString("dlgCancel6"));
 
 		textField1 = new JTextField();
 		textField1.setText("");
@@ -163,7 +166,7 @@ public class ContoursNodalResultsSelectionDialog extends JFrame {
 		setColorsButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
-				new ColorsPalete32ChooserDialog(intFrame, state);
+				new ColorsPalette32ChooserDialog(intFrame, state);
 			}
 		});
 
@@ -171,8 +174,8 @@ public class ContoursNodalResultsSelectionDialog extends JFrame {
 
 			public void actionPerformed(ActionEvent event) {
 				if (textField1.getText().equals("")) {
-					String message = "You must select a value!";
-					JOptionPane.showMessageDialog(thisDlg, message, "Warning", JOptionPane.INFORMATION_MESSAGE);
+					String message = bundle.getString("dlgNodalResultsMessage");
+					JOptionPane.showMessageDialog(thisDlg, message, bundle.getString("dlgNodalResultsWarning"), JOptionPane.INFORMATION_MESSAGE);
 				} else {
 					view();
 				}
@@ -183,8 +186,8 @@ public class ContoursNodalResultsSelectionDialog extends JFrame {
 
 			public void actionPerformed(ActionEvent event) {
 				if (textField1.getText().equals("")) {
-					String message = "You must select a value!";
-					JOptionPane.showMessageDialog(thisDlg, message, "Warning", JOptionPane.INFORMATION_MESSAGE);
+					String message = bundle.getString("dlgNodalResultsMessage");
+					JOptionPane.showMessageDialog(thisDlg, message, bundle.getString("dlgNodalResultsWarning"), JOptionPane.INFORMATION_MESSAGE);
 				} else {
 					approvedPerform();
 					close();
@@ -192,6 +195,8 @@ public class ContoursNodalResultsSelectionDialog extends JFrame {
 
 			}
 		});
+		
+		openNewWindowCheckBox.setText(bundle.getString("dlgNodalResultsOpenInNewWindow"));
 
 		cancelButton.addActionListener(new ActionListener() {
 
@@ -203,12 +208,12 @@ public class ContoursNodalResultsSelectionDialog extends JFrame {
 		// Adding components in the contentPane
 		contentPane.setLayout(null);
 		addComponent(contentPane, listPane, 5, 5, 240, 240);
-		addComponent(contentPane, new JLabel("Value:"), 365, 15, 50, 25);
+		addComponent(contentPane, new JLabel(bundle.getString("dlgNodalResultsValue")), 365, 15, 50, 25);
 		addComponent(contentPane, copyButton1, 255, 45, 100, 25);
 		addComponent(contentPane, textField1, 365, 41, 100, 33);
 		addComponent(contentPane, setColorsButton, 255, 100, 100, 25);
 		addComponent(contentPane, viewButton, 365, 100, 100, 25);
-		addComponent(contentPane, new JLabel("Precision:"), 255, 140, 75, 25);
+		addComponent(contentPane, new JLabel(bundle.getString("dlgNodalResultsPrecision")), 255, 140, 75, 25);
 		addComponent(contentPane, precision, 350, 140, 120, 25);
 		addComponent(contentPane, openNewWindowCheckBox, 275, 190, 200, 20);
 		addComponent(contentPane, okButton, 255, 220, 100, 25);

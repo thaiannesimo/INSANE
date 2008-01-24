@@ -33,6 +33,7 @@ import java.awt.Image;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
@@ -64,6 +65,7 @@ public class ContoursElementResultsSelectionDialog extends JFrame {
 
 	private static final long serialVersionUID = 1L;
 
+	private ResourceBundle bundle;
 	private InternalInterfacePostp intFrame;
 	private PostpViewState state;
 	private PostpModel postpModel;
@@ -71,18 +73,18 @@ public class ContoursElementResultsSelectionDialog extends JFrame {
 	private JList panelList;
 	private JPanel contentPane;
 	private final String[] precisionStr = { "0", "0.0", "0.00", "0.000", "0.0000", "0.00000", "0.000000", "0.0000000", "0.00000000", "0.000000000", "0.0000000000", "0.00000000000", "0.000000000000" };
-	private final JComboBox precision = new JComboBox(precisionStr);
+	private JComboBox precision = new JComboBox(precisionStr);
 	private JButton copyButton1;
 	private JButton setColorsButton;
 	private JButton viewButton;
 	private JButton okButton;
 	private JButton cancelButton;
 	private JTextField textField1;
-	private final JCheckBox openNewWindowCheckBox = new JCheckBox("Open In a New Window");
+	private JCheckBox openNewWindowCheckBox = new JCheckBox("Open In a New Window");
 	private JCheckBox onGaussCheckBox;
 	private JCheckBox onFullMeshCheckBox;
 	private JCheckBox onMeshCheckBox;
-	private final String[] keysList;
+	private String[] keysList;
 	private JScrollPane scroll;
 	private ContoursElementResultsSelectionDialog thisDlg;
 
@@ -100,6 +102,7 @@ public class ContoursElementResultsSelectionDialog extends JFrame {
 		this.keysList[keysList.length - 1] = "";
 		this.intFrame = parent;
 		this.state = (PostpViewState) parent.getView().getViewState();
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", parent.getLocale());
 		new Thread(new Runnable() {
 
 			public void run() {
@@ -114,13 +117,13 @@ public class ContoursElementResultsSelectionDialog extends JFrame {
 	public void init() {
 		thisDlg = this;
 		this.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
-		this.setTitle("Contours Range" + " - " + this.intFrame.getPostpModel().getLabel());
+		this.setTitle(bundle.getString("dlgElementResultsTitle") + " - " + this.intFrame.getPostpModel().getLabel());
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
 		// setting the createdSequencesPane
 		JPanel listPane = new JPanel();
 		listPane.setSize(new Dimension(500, 750));
-		listPane.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createTitledBorder("Value Selection"), BorderFactory.createEmptyBorder(2, 2, 2, 2)));
+		listPane.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createTitledBorder(bundle.getString("dlgElementResultsValueSelection")), BorderFactory.createEmptyBorder(2, 2, 2, 2)));
 		listPane.setLayout(new BoxLayout(listPane, BoxLayout.Y_AXIS));
 		panelList = new JList(keysList);
 		panelList.setBackground(Color.BLACK);
@@ -134,12 +137,12 @@ public class ContoursElementResultsSelectionDialog extends JFrame {
 		listPane.add(scroll);
 		scroll.setViewportView(panelList);
 
-		copyButton1 = new JButton(">> Copy >>");
+		copyButton1 = new JButton(bundle.getString("dlgElementResultsCopy"));
 
-		setColorsButton = new JButton("Palette");
-		viewButton = new JButton("View");
-		okButton = new JButton("    OK    ");
-		cancelButton = new JButton("Cancel");
+		setColorsButton = new JButton(bundle.getString("dlgElementResultsPalette"));
+		viewButton = new JButton(bundle.getString("dlgElementResultsView"));
+		okButton = new JButton(bundle.getString("dlgOK5"));
+		cancelButton = new JButton(bundle.getString("dlgCancel5"));
 
 		textField1 = new JTextField();
 		textField1.setText("");
@@ -151,17 +154,17 @@ public class ContoursElementResultsSelectionDialog extends JFrame {
 
 		precision.setSelectedIndex(state.getFracDigits());
 
-		onGaussCheckBox = new JCheckBox("From Gauss values");
+		onGaussCheckBox = new JCheckBox(bundle.getString("dlgElementResultsGaussValues"));
 		onGaussCheckBox.setSelected(true);
 		ActionListener onGaussListener = new ChoiceListenerOnGaussMesh();
 		onGaussCheckBox.addActionListener(onGaussListener);
 
-		onFullMeshCheckBox = new JCheckBox("From Gauss and nodal values");
+		onFullMeshCheckBox = new JCheckBox(bundle.getString("dlgElementResultsGaussNodalValues"));
 		onFullMeshCheckBox.setSelected(false);
 		ActionListener onFullMeshListener = new ChoiceListenerOnFullMesh();
 		onFullMeshCheckBox.addActionListener(onFullMeshListener);
 
-		onMeshCheckBox = new JCheckBox("From nodal values");
+		onMeshCheckBox = new JCheckBox(bundle.getString("dlgElementResultsNodalValues"));
 		onMeshCheckBox.setSelected(false);
 		ActionListener onMeshListener = new ChoiceListenerOnMesh();
 		onMeshCheckBox.addActionListener(onMeshListener);
@@ -178,7 +181,7 @@ public class ContoursElementResultsSelectionDialog extends JFrame {
 		setColorsButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
-				new ColorsPalete32ChooserDialog(intFrame, state);
+				new ColorsPalette32ChooserDialog(intFrame, state);
 			}
 		});
 
@@ -186,8 +189,8 @@ public class ContoursElementResultsSelectionDialog extends JFrame {
 
 			public void actionPerformed(ActionEvent event) {
 				if (textField1.getText().equals("")) {
-					String message = "You must select a value!";
-					JOptionPane.showMessageDialog(thisDlg, message, "Warning", JOptionPane.INFORMATION_MESSAGE);
+					String message = bundle.getString("dlgElementResultsMessage");
+					JOptionPane.showMessageDialog(thisDlg, message, bundle.getString("dlgElementResultsWarning"), JOptionPane.INFORMATION_MESSAGE);
 				} else {
 					view();
 				}
@@ -198,8 +201,8 @@ public class ContoursElementResultsSelectionDialog extends JFrame {
 
 			public void actionPerformed(ActionEvent event) {
 				if (textField1.getText().equals("")) {
-					String message = "You must select a value!";
-					JOptionPane.showMessageDialog(thisDlg, message, "Warning", JOptionPane.INFORMATION_MESSAGE);
+					String message = bundle.getString("dlgElementResultsMessage");
+					JOptionPane.showMessageDialog(thisDlg, message, bundle.getString("dlgElementResultsWarning"), JOptionPane.INFORMATION_MESSAGE);
 				} else {
 					approvedPerform();
 					close();
@@ -215,15 +218,17 @@ public class ContoursElementResultsSelectionDialog extends JFrame {
 			}
 		});
 
+		openNewWindowCheckBox.setText(bundle.getString("dlgElementResultsOpenInNewWindow"));
+		
 		// Adding components in the contentPane
 		contentPane.setLayout(null);
 		addComponent(contentPane, listPane, 5, 5, 240, 240);
-		addComponent(contentPane, new JLabel("Value:"), 365, 15, 50, 25);
+		addComponent(contentPane, new JLabel(bundle.getString("dlgElementResultsValue")), 365, 15, 50, 25);
 		addComponent(contentPane, copyButton1, 255, 45, 100, 25);
 		addComponent(contentPane, textField1, 365, 41, 100, 33);
 		addComponent(contentPane, setColorsButton, 255, 100, 100, 25);
 		addComponent(contentPane, viewButton, 365, 100, 100, 25);
-		addComponent(contentPane, new JLabel("Precision:"), 255, 140, 75, 25);
+		addComponent(contentPane, new JLabel(bundle.getString("dlgElementResultsPrecision")), 255, 140, 75, 25);
 		addComponent(contentPane, precision, 350, 140, 120, 25);
 		addComponent(contentPane, onGaussCheckBox, 275, 175, 200, 20);
 		addComponent(contentPane, onFullMeshCheckBox, 275, 200, 200, 20);
