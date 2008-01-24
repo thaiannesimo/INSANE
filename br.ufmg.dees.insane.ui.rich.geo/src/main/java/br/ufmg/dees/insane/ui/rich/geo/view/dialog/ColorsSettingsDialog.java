@@ -42,7 +42,7 @@ public class ColorsSettingsDialog extends JDialog implements ActionListener {
 	// -----------------------------------------------------------------------------
 
 	private static final long serialVersionUID = 1L;
-	private JButton btn_Close;
+	private JButton btnClose;
 	private Container container;
 	private final InsaneInterface frame;
 	private final InternalInterfaceGeo intFrame;
@@ -81,10 +81,10 @@ public class ColorsSettingsDialog extends JDialog implements ActionListener {
 		// Button
 		Dimension dimButtons = new Dimension(85, 25);
 
-		btn_Close = new JButton(bundle.getString("btnClose"));
-		this.setDimensionComponent(btn_Close, dimButtons);
-		btn_Close.addActionListener(this);
-		getRootPane().setDefaultButton(btn_Close);
+		btnClose = new JButton(bundle.getString("btnClose"));
+		this.setDimensionComponent(btnClose, dimButtons);
+		btnClose.addActionListener(this);
+		getRootPane().setDefaultButton(btnClose);
 
 		Dimension dimBtnColors = new Dimension(100, 25);
 
@@ -219,7 +219,7 @@ public class ColorsSettingsDialog extends JDialog implements ActionListener {
 		layout2.setHgap(20);
 		panelButtons.setLayout(layout2);
 		this.setDimensionComponent(panelButtons, new Dimension(280, 35));
-		panelButtons.add(btn_Close);
+		panelButtons.add(btnClose);
 
 		// ----------------------------------------------------------------------
 		// The Container
@@ -244,7 +244,7 @@ public class ColorsSettingsDialog extends JDialog implements ActionListener {
 	/** The actionPerformed method. */
 	public void actionPerformed(ActionEvent e) {
 
-		if (e.getSource() == btn_Close) {
+		if (e.getSource() == btnClose) {
 			this.setVisible(false);
 		}
 	}

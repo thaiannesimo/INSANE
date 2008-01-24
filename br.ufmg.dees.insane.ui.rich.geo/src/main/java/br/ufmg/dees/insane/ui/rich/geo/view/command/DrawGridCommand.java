@@ -132,8 +132,12 @@ public class DrawGridCommand implements Command, Cloneable {
 			OpEulerME opMEV;
 			OpEulerMF opMF;
 			
+			int faceCont = 0;
 			for (int i = 0; i < nvZ - 1; i++) {
 				for (int j = 0; j < nvX - 1; j++) {
+					
+					faceCont++;
+					
 					Vertex v0 = arrayVertex[i][j];
 					Vertex v1 = arrayVertex[i + 1][j];
 					Vertex v2 = arrayVertex[i + 1][j + 1];
@@ -170,6 +174,16 @@ public class DrawGridCommand implements Command, Cloneable {
 						LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
 						heList = FaceTools.getHalfEdgesToFace(tempEdgesList);
 
+						 
+						 String msg = "Face " + faceCont + " [" + i + "," + j + "] created. ";
+						 msg += "Half-Edges: ";
+						 for (int h = 0; h < heList.size(); h++) {
+							 msg += " | " + heList.get(h).getId() + "(" 
+									 + heList.get(h).getVertex().getId() + ")";
+						 }
+						 frame.getStatusBar().addText(msg);
+						 
+						 
 						ArrayList<Vertex> vertexFace = new ArrayList<Vertex>();
 						vertexFace.add(v0); vertexFace.add(v1); vertexFace.add(v2); vertexFace.add(v3);
 

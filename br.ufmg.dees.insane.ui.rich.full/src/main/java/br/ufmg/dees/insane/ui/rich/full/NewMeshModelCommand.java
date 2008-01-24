@@ -136,11 +136,10 @@ public class NewMeshModelCommand implements Command {
 				newIntFrame.setTitle(bundle.getString("gIntFrameMesh") + meshModel.getName() + " - v1");
 				newIntFrame.setName("v1");
 				
-				// Setting the limits.
-				newIntFrame.getView().getViewState().setInitialLimits(intFrame.getView().getViewState().getInitialLimits());
-				newIntFrame.getView().getViewState().setLimits(intFrame.getView().getViewState().getLimits());
-				newIntFrame.getView().getDrawingArea().setZoom(intFrame.getView().getViewState().getLimits());
-				newIntFrame.getView().getDrawingArea().repaint();
+				// >>> remover Setting the limits.
+				//newIntFrame.getView().getViewState().setInitialLimits(intFrame.getView().getViewState().getInitialLimits());
+				//newIntFrame.getView().getViewState().setLimits(intFrame.getView().getViewState().getLimits());
+				//newIntFrame.getView().getDrawingArea().setZoom(intFrame.getView().getViewState().getLimits());
 				
 				// Adding the observer and the internal frame.
 				meshModel.addObserver(newIntFrame);

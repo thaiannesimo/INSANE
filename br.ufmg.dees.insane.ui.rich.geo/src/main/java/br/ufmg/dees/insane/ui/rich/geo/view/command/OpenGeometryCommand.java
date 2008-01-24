@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -41,6 +41,8 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.prep.ModelList;
 import br.ufmg.dees.insane.model.prep.geo.GeoPrepModel;
 import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
+import br.ufmg.dees.insane.ui.rich.prep.view.ModelStateSaveFile;
+import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 
 /**
  * This class is an implementation of the interface Command.
@@ -50,7 +52,7 @@ import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
  *
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 13/11/2006
- * @version 19/05/2007
+ * @version 23/01/2008
  */
 public class OpenGeometryCommand implements Command {
 
@@ -90,8 +92,10 @@ public class OpenGeometryCommand implements Command {
 				} else {
 					JOptionPane.showMessageDialog(frame, "File \"" + fileChooser.getSelectedFile().getPath() + "\" doesn't exist.", "Error Message", JOptionPane.ERROR_MESSAGE);
 				}
-			} else
+			} else {
 				return;
+			}
+
 		}
 
 		Object objAux = new Object();
@@ -102,53 +106,54 @@ public class OpenGeometryCommand implements Command {
 			Toolkit.getDefaultToolkit().beep();
 			JOptionPane.showMessageDialog(frame, "Couldn't open file!", "Error Message", JOptionPane.ERROR_MESSAGE);
 		}
-
-		if (objAux instanceof GeoPrepModel) {
-			GeoPrepModel mdl_opened;
-			GeoPrepModel model_to_open = (GeoPrepModel) objAux;
+		
+		
+		if (objAux instanceof ModelStateSaveFile) {
+			ModelStateSaveFile fileSaved = (ModelStateSaveFile) objAux;
+			PrepViewState stateSaved = fileSaved.getState();
+			GeoPrepModel modelToOpen = (GeoPrepModel) fileSaved.getModel();
 			Boolean modelIsOpen = false;
 
 			ListIterator<GeoPrepModel> it = ModelList.geoModelList.listIterator();
 			while (it.hasNext()) {
-				mdl_opened = it.next();
-				if (model_to_open.getName().equals(mdl_opened.getName()) == true) {
+				GeoPrepModel mdlOpened = it.next();
+				if (modelToOpen.getName().equals(mdlOpened.getName())) {
 					modelIsOpen = true;
 				}
 			}
-			if (modelIsOpen == false) {
-				model_to_open.setName(fileChooser.getSelectedFile().getName().replaceAll(".geo", ""));
+			if (!modelIsOpen) {
+				modelToOpen.setName(fileChooser.getSelectedFile().getName().replaceAll(".geo", ""));
 				InternalInterfaceGeo newIntFrame = new InternalInterfaceGeo();
+				newIntFrame.getView().setViewState(stateSaved);
+				newIntFrame.getView().getDrawingArea().setBackground(stateSaved.getBgcolor());
+				newIntFrame.getView().getDrawingArea().setGridColor(stateSaved.getGridColor());
 				newIntFrame.validate();
-				newIntFrame.setModel(model_to_open);
+				newIntFrame.setModel(modelToOpen);
 				newIntFrame.setName("v1");
-				newIntFrame.setTitle(bundle.getString("gIntFrameGeo") + model_to_open.getName() + " - " + newIntFrame.getName());
+				newIntFrame.setTitle(bundle.getString("gIntFrameGeo") + modelToOpen.getName() + " - " + newIntFrame.getName());
 
 				frame.addInternalFrame(newIntFrame);
 				newIntFrame.toFront();
 
-				model_to_open.addObserver(newIntFrame);
-				model_to_open.setIsModified(false);
-				model_to_open.setHasFile(true);
-				model_to_open.setPath(fileChooser.getSelectedFile().getPath());
+				modelToOpen.addObserver(newIntFrame);
+				modelToOpen.setIsModified(false);
+				modelToOpen.setHasFile(true);
+				modelToOpen.setPath(fileChooser.getSelectedFile().getPath());
 
-				ModelList.geoModelList.add(model_to_open);
+				ModelList.geoModelList.add(modelToOpen);
 				frame.nothingToUndo();
 				frame.nothingToRedo();
 
-				newIntFrame.getView().getViewState().setLimits(newIntFrame.getView().getViewState().getInitialLimits());
-				newIntFrame.getView().getDrawingArea().setZoom(newIntFrame.getView().getViewState().getInitialLimits());
-				newIntFrame.getView().getDrawingArea().repaint();
-
-				frame.getStatusBar().addText(bundle.getString("cmdOpen_msg1") + model_to_open.getPath());
+				frame.getStatusBar().addText(bundle.getString("cmdOpen_msg1") + modelToOpen.getPath());
 			} else {
-				String message = "The file  [  " + model_to_open.getName() + "  ]  already is open.";
+				String message = "The file  [  " + modelToOpen.getName() + "  ]  already is open.";
 				frame.getStatusBar().addText(message);
 				JOptionPane.showMessageDialog(frame, message, "Information Message", JOptionPane.INFORMATION_MESSAGE);
 			}
 		}
 	}
 
-	//  ****************************************************************************
+//  ****************************************************************************
 
 	/**
 	 * Impossible to undo - not implemented.
@@ -162,6 +167,6 @@ public class OpenGeometryCommand implements Command {
 	public void redo() {
 	}
 
-	//  ****************************************************************************
-}//end of this class
+//  ****************************************************************************
+}
 

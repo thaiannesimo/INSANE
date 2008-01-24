@@ -1,28 +1,28 @@
 /*
-* INSANE - Interactive Structural Analysis Environment
-*
-* Copyright (C) 2003-2005
-* Universidade Federal de Minas Gerais
-* Escola de Engenharia
-* Departamento de Engenharia de Estruturas
-* 
-* Author's email :    insane@dees.ufmg.br
-* Author's website :  http://www.dees.ufmg.br/insane
-* 
-* This program is free software; you can redistribute it and/or
-* modify it under the terms of the GNU General Public License
-* as published by the Free Software Foundation; either version 2
-* of the License, or any later version.
-* 
-* This program is distributed in the hope that it will be useful,
-* but WITHOUT ANY WARRANTY; without even the implied warranty of
-* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-* GNU General Public License for more details.
-* 
-* You should have received a copy of the GNU General Public License
-* along with this program; if not, write to the Free Software
-* Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
-*/
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
 package br.ufmg.dees.insane.ui.rich.mesh.view.command;
 
 import java.awt.Toolkit;
@@ -42,186 +42,170 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.model.prep.PrepModel;
 import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
+import br.ufmg.dees.insane.ui.rich.prep.view.ModelStateSaveFile;
+import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 
 /**
- * This class is a implementation of the interface Command.
- * its unabled to undo or redo.
- * its "execute" method verify the existence of a model, and
- * if that is one, it calls a file chooser to set the models name and
- * the save routine is called.
- *
+ * This class is a implementation of the interface Command. its unabled to undo
+ * or redo. its "execute" method verify the existence of a model, and if that is
+ * one, it calls a file chooser to set the models name and the save routine is
+ * called.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 05/07/2006
  * @see prep_view.command.AAAcommand
  */
 public class SaveFileAsCommand implements Command {
-    
-	private InternalInterfaceMesh intFrame;
-	private JFileChooser fileChooser = new JFileChooser();
-    private ExtensionFileFilter filter = new ExtensionFileFilter("msh", "INSANE-PREP Files");
-	private boolean validFile;
-	private MeshPrepModel model;
-	private ResourceBundle bundle;
-    
-//*****************************************************************************
-	
-    /**
-     * Creates new SaveAsFileCommand
-     * and sets the FileFilter to FileChooser.
-     *
-     * @param parent The JFrame parent.
-     */
-    public SaveFileAsCommand(InternalInterfaceMesh parent) {
-        this.intFrame = parent;
-        fileChooser.setFileFilter(filter);
-    }
-    
-//*****************************************************************************
-	
-    /**
-     * Saves the current model accordding to ModelState name.
-     * Prompts a dialog to choose another model name.
-     *
-     * @see gui.command.AAAcommand#execute()
-     */
-    public void execute()
-    {
-    	bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", ((InsaneInterface)intFrame.getOwner()).getLocale());
-    	model = intFrame.getController().getMeshModel();
 
-    	validFile = false;
-    	while (!validFile)
-    	{
-    		fileChooser.setCurrentDirectory(new File(model.getPath()));
-    		fileChooser.setDialogTitle("Save as");
+	private InternalInterfaceMesh	intFrame;
+	private JFileChooser			fileChooser	= new JFileChooser();
+	private ExtensionFileFilter		filter		= new ExtensionFileFilter("msh", "INSANE-PREP Files");
+	private boolean					validFile;
+	private MeshPrepModel			model;
+	private ResourceBundle			bundle;
 
-    		int retVal = fileChooser.showSaveDialog(intFrame);
+// *****************************************************************************
 
-    		if (retVal == JFileChooser.APPROVE_OPTION)
-    		{
+	/**
+	 * Creates new SaveAsFileCommand and sets the FileFilter to FileChooser.
+	 * @param parent The JFrame parent.
+	 */
+	public SaveFileAsCommand(InternalInterfaceMesh parent) {
+		this.intFrame = parent;
+		fileChooser.setFileFilter(filter);
+	}
 
-    			//Getting the file name
-    			String s = fileChooser.getSelectedFile().getName();
+// *****************************************************************************
 
-    			// Sets the model's name
-    			//model.setName(s);
+	/**
+	 * Saves the current model accordding to ModelState name. Prompts a dialog
+	 * to choose another model name.
+	 * @see gui.command.AAAcommand#execute()
+	 */
+	public void execute() {
+		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", ((InsaneInterface) intFrame.getOwner()).getLocale());
+		model = intFrame.getController().getMeshModel();
 
-    			//Getting the file extension
-    			String ext = new String();
-    			int i = s.lastIndexOf('.');
-    			if (i > 0 &&  i < s.length() - 1) {
-    				ext = s.substring(i+1).toLowerCase();
-    			}
+		validFile = false;
+		while (!validFile) {
+			fileChooser.setCurrentDirectory(new File(model.getPath()));
+			fileChooser.setDialogTitle("Save as");
 
-    			//Comparing the extension
-    			if (!ext.equals("msh"))
-    			{
-    				s = s + ".msh";
-    				File file = fileChooser.getSelectedFile();
+			int retVal = fileChooser.showSaveDialog(intFrame);
 
-    				//Changing the file in case of no good extensions
-    				fileChooser.setSelectedFile(new File(file.getParent() + File.separator + s));
-    			}
+			if (retVal == JFileChooser.APPROVE_OPTION) {
 
-    			//Checks if the file exists
-    			if (fileChooser.getSelectedFile().exists())
-    			{
-    				int value = 10;
-    				value = JOptionPane.showConfirmDialog(intFrame, 
-    						"File \"" + fileChooser.getSelectedFile().getPath() + "\" exists.\nDo you want to replace it?",
-    						"Warning", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
-    				if (value == JOptionPane.YES_OPTION)
-    				{
-    					validFile = true;
-    				}
-    			}
-    			else
-    			{
-    				validFile = true;
-    			}
-    		}
-    		else return;
-    	}// while
+				// Getting the file name
+				String s = fileChooser.getSelectedFile().getName();
 
-    	model.setName(fileChooser.getSelectedFile().getName().replaceAll(".isn",""));
+				// Sets the model's name
+				// model.setName(s);
 
-    	// Informs the model that its file exists
-    	model.setHasFile(true);
+				// Getting the file extension
+				String ext = new String();
+				int i = s.lastIndexOf('.');
+				if (i > 0 && i < s.length() - 1) {
+					ext = s.substring(i + 1).toLowerCase();
+				}
 
-    	// Informs the model that its file exists
-    	model.setIsModified(false);
+				// Comparing the extension
+				if (!ext.equals("msh")) {
+					s = s + ".msh";
+					File file = fileChooser.getSelectedFile();
 
-    	// Sets the model's path
-    	model.setPath(fileChooser.getSelectedFile().getPath());
+					// Changing the file in case of no good extensions
+					fileChooser.setSelectedFile(new File(file.getParent() + File.separator + s));
+				}
 
-    	save();	
-    }
-    
-//*****************************************************************************
-	
-    /**
-     * Writes model on disc using a FileOutputStream and
-     * an ObjectOutputStream.
-     */
-    private void save()
-    {
-    		try
-    		{
-                FileOutputStream serialStream = new FileOutputStream(fileChooser.getSelectedFile());
-                ObjectOutputStream stream = new ObjectOutputStream(serialStream);
-                stream.writeObject(intFrame.getController().getMeshModel());
-                serialStream.flush();
-                
-                // Rename the title of the views
-                this.updateIntFrameTitle();
-                
-                ((InsaneInterface)intFrame.getOwner()).getStatusBar().addText("The model was saved as:  " + model.getPath());
-            }
-    		catch (Exception exc)
-    		{
-                Toolkit.getDefaultToolkit().beep();
-                JOptionPane.showMessageDialog(intFrame, "Couldn't save file!", "ERROR Message", JOptionPane.ERROR_MESSAGE);
-            }
-    }
-    
-//  ****************************************************************************
-    
-    /** Updates the title off all views from the current model. */
-    private void updateIntFrameTitle()
-    {
-    	JInternalFrame desktopViews[] = ((InsaneInterface)intFrame.getOwner()).getDesktop().getAllFrames();
-        InternalInterface view;
-        
-        for (int i=0; i<desktopViews.length; i++)
-        {
-        	view = ((InternalInterface)desktopViews[i]);
-        	
-			if (view instanceof InternalInterfaceMesh)
-			{ 
-				PrepModel mdl = ((InternalInterfaceMesh)view).getController().getMeshModel();
-	        	if (mdl.equals(model) == true)
-	        	{ 
-	        		view.setTitle(bundle.getString("gIntFrameMesh") 
-	        			+ model.getName() + " - " + view.getName());
-	        	}
+				// Checks if the file exists
+				if (fileChooser.getSelectedFile().exists()) {
+					int value = 10;
+					value = JOptionPane.showConfirmDialog(intFrame, "File \"" + fileChooser.getSelectedFile().getPath() + "\" exists.\nDo you want to replace it?", "Warning",
+							JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+					if (value == JOptionPane.YES_OPTION) {
+						validFile = true;
+					}
+				} else {
+					validFile = true;
+				}
+			} else {
+				return;
 			}
-        }          	
-    }    
-    
-//  ****************************************************************************
-	
-    /**
-     * Impossible to undo - not implemented.
-     */
-    public void undo() {}
-    
-//  ****************************************************************************
-	
-    /**
-     * Impossible to redo - not implemented.
-     */
-    public void redo() {}
-    
-//  ****************************************************************************
-}
+		} // while
 
+		model.setName(fileChooser.getSelectedFile().getName().replaceAll(".isn", ""));
+
+		// Informs the model that its file exists
+		model.setHasFile(true);
+
+		// Informs the model that its file exists
+		model.setIsModified(false);
+
+		// Sets the model's path
+		model.setPath(fileChooser.getSelectedFile().getPath());
+
+		save();
+	}
+
+// *****************************************************************************
+
+	/**
+	 * Writes model on disc using a FileOutputStream and an ObjectOutputStream.
+	 */
+	private void save() {
+		try {
+			ModelStateSaveFile fileToSave = new ModelStateSaveFile();
+			fileToSave.setModel(model);
+			fileToSave.setState((PrepViewState) intFrame.getView().getViewState());
+			
+			FileOutputStream serialStream = new FileOutputStream(fileChooser.getSelectedFile());
+			ObjectOutputStream stream = new ObjectOutputStream(serialStream);
+			stream.writeObject(fileToSave);
+			serialStream.flush();
+
+			// Rename the title of the views
+			this.updateIntFrameTitle();
+
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().addText("The model was saved as:  " + model.getPath());
+		} catch (Exception exc) {
+			Toolkit.getDefaultToolkit().beep();
+			JOptionPane.showMessageDialog(intFrame, "Couldn't save file!", "ERROR Message", JOptionPane.ERROR_MESSAGE);
+		}
+	}
+
+// ****************************************************************************
+
+	/** Updates the title off all views from the current model. */
+	private void updateIntFrameTitle() {
+		JInternalFrame[] desktopViews = ((InsaneInterface) intFrame.getOwner()).getDesktop().getAllFrames();
+		InternalInterface view;
+
+		for (int i = 0; i < desktopViews.length; i++) {
+			view = ((InternalInterface) desktopViews[i]);
+
+			if (view instanceof InternalInterfaceMesh) {
+				PrepModel mdl = ((InternalInterfaceMesh) view).getController().getMeshModel();
+				if (mdl.equals(model)) {
+					view.setTitle(bundle.getString("gIntFrameMesh") + model.getName() + " - " + view.getName());
+				}
+			}
+		}
+	}
+
+// ****************************************************************************
+
+	/**
+	 * Impossible to undo - not implemented.
+	 */
+	public void undo() {
+	}
+
+// ****************************************************************************
+
+	/**
+	 * Impossible to redo - not implemented.
+	 */
+	public void redo() {
+	}
+
+// ****************************************************************************
+}

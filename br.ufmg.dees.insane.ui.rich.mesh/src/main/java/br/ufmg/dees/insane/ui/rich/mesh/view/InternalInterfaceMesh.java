@@ -524,7 +524,6 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 		da.setRepainting(true);
 		da.setGrid(false);
 		da.setSnap(false);
-		//da.recompose();
 
 		this.repaint();
 	}

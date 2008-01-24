@@ -1,27 +1,17 @@
 /*
- * INSANE - Interactive Structural Analysis Environment
- *
- * Copyright (C) 2003-2005
- * Universidade Federal de Minas Gerais
- * Escola de Engenharia
- * Departamento de Engenharia de Estruturas
- * 
- * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
- * 
- * This program is free software; you can redistribute it and/or
- * modify it under the terms of the GNU General Public License
- * as published by the Free Software Foundation; either version 2
- * of the License, or any later version.
- * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- * 
- * You should have received a copy of the GNU General Public License
- * along with this program; if not, write to the Free Software
- * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ * INSANE - Interactive Structural Analysis Environment Copyright (C) 2003-2005
+ * Universidade Federal de Minas Gerais Escola de Engenharia Departamento de
+ * Engenharia de Estruturas Author's email : insane@dees.ufmg.br Author's
+ * website : http://www.dees.ufmg.br/insane This program is free software; you
+ * can redistribute it and/or modify it under the terms of the GNU General
+ * Public License as published by the Free Software Foundation; either version 2
+ * of the License, or any later version. This program is distributed in the hope
+ * that it will be useful, but WITHOUT ANY WARRANTY; without even the implied
+ * warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
+ * General Public License for more details. You should have received a copy of
+ * the GNU General Public License along with this program; if not, write to the
+ * Free Software Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA
+ * 02111-1307, USA.
  */
 package br.ufmg.dees.insane.ui.rich.geo.view.command;
 
@@ -52,29 +42,26 @@ import br.ufmg.dees.insane.ui.rich.prep.view.dialog.LimitsSettingsDialog;
 
 public class NewGeoModelCommand implements Command {
 
-	private InsaneInterface frame;
-	private JFileChooser fileChooser;
+	private InsaneInterface	frame;
+	private JFileChooser	fileChooser;
 
-//	*****************************************************************************
+// *****************************************************************************
 	/**
 	 * This constructor receives frame.
 	 */
-	public NewGeoModelCommand(InsaneInterface parent)
-	{
+	public NewGeoModelCommand(InsaneInterface parent) {
 		this.frame = parent;
 	}
-				
-//	*****************************************************************************
+
+// *****************************************************************************
 
 	/**
 	 * Makes the model
 	 */
-	public void execute()
-	{		
+	public void execute() {
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
-		
-		if (ModelList.geoModelList.size() == 0)
-		{
+
+		if (ModelList.geoModelList.size() == 0) {
 			fileChooser = new JFileChooser();
 			fileChooser.setSelectedFile(new File(bundle.getString("dlgModelName_msg1")));
 			fileChooser.setFileFilter(new ExtensionFileFilter("geo", "INSANE-PREP Files"));
@@ -83,8 +70,7 @@ public class NewGeoModelCommand implements Command {
 
 			int optionButton = fileChooser.showDialog(frame, null);
 
-			if (optionButton == JFileChooser.APPROVE_OPTION)
-			{
+			if (optionButton == JFileChooser.APPROVE_OPTION) {
 				String modelName = fileChooser.getSelectedFile().getName();
 
 				// Creating the model
@@ -99,72 +85,62 @@ public class NewGeoModelCommand implements Command {
 				newIntFrame.setName("v1");
 				geoModel.addObserver(newIntFrame);
 				frame.addInternalFrame(newIntFrame);
-				
+
 				// Saving the model.
 				this.saveNewModel(geoModel);
 
 				// Opening a dialog to set the limits.
 				new LimitsSettingsDialog(newIntFrame);
-			}
-			else
-			{
+			} else {
 				this.frame.getStatusBar().addText(bundle.getString("cmdNew_msg3"));
 			}
-		}
-		else
-		{
+		} else {
 			GeoModelListDialog dlg = new GeoModelListDialog(frame);
 			dlg.setVisible(true);
 		}
 	}
-	
-//	****************************************************************************
-	
-	private void saveNewModel(GeoPrepModel model)
-	{
+
+// ****************************************************************************
+
+	private void saveNewModel(GeoPrepModel model) {
 		File modelFile;
 		String fileName = model.getName();
-		
-		//Getting the file extension
+
+		// Getting the file extension
 		String ext = new String();
 		int i = fileName.lastIndexOf('.');
-		if (i > 0 && i < fileName.length() - 1)
-		{
-			ext = fileName.substring(i+1).toLowerCase();
+		if (i > 0 && i < fileName.length() - 1) {
+			ext = fileName.substring(i + 1).toLowerCase();
 		}
 
-		//Comparing the extension
-		if (!ext.equals("geo"))
-		{
+		// Comparing the extension
+		if (!ext.equals("geo")) {
 			fileName = fileName + ".geo";
 			File file = fileChooser.getSelectedFile();
-			file.mkdir(); 
+			file.mkdir();
 
 			modelFile = new File(file.getPath() + File.separator + fileName);
-			fileChooser.setSelectedFile(modelFile);    					
+			fileChooser.setSelectedFile(modelFile);
 		}
-		
+
 		model.setHasFile(true);
 		model.setIsModified(false);
 		model.setPath(fileChooser.getSelectedFile().getPath());
-		
-    	try
-    	{
-    		FileOutputStream serialStream = new FileOutputStream(fileChooser.getSelectedFile());
-    		ObjectOutputStream stream = new ObjectOutputStream(serialStream);
-    		stream.writeObject(model);
-    		serialStream.flush();
-    		frame.getStatusBar().addText("The model was saved at:  " + model.getPath());
-    	}
-    	catch (Exception exc)
-    	{
-    		Toolkit.getDefaultToolkit().beep();
-    		JOptionPane.showMessageDialog(frame, "Couldn't save file!", "Error Message", JOptionPane.ERROR_MESSAGE);
-    		frame.getStatusBar().addText("Error: the model wasn't save!");
-    	}
+
+		try {
+			FileOutputStream serialStream = new FileOutputStream(fileChooser.getSelectedFile());
+			ObjectOutputStream stream = new ObjectOutputStream(serialStream);
+			stream.writeObject(model);
+			serialStream.flush();
+			frame.getStatusBar().addText("The model was saved at:  " + model.getPath());
+		} catch (Exception exc) {
+			Toolkit.getDefaultToolkit().beep();
+			JOptionPane.showMessageDialog(frame, "Couldn't save file!", "Error Message", JOptionPane.ERROR_MESSAGE);
+			frame.getStatusBar().addText("Error: the model wasn't save!");
+		}
 	}
 
-//	****************************************************************************
+// ****************************************************************************
 
 	/**
 	 * Impossible to undo - Not implemented.
@@ -172,7 +148,7 @@ public class NewGeoModelCommand implements Command {
 	public void undo() {
 	}
 
-//	****************************************************************************
+// ****************************************************************************
 
 	/**
 	 * Impossible to redo - Not implemented.
@@ -180,14 +156,13 @@ public class NewGeoModelCommand implements Command {
 	public void redo() {
 	}
 
-//	****************************************************************************	
+// ****************************************************************************
 	/**
 	 * @param frame the frame to set
 	 */
-	public void setFrame(InsaneInterface frame)
-	{
+	public void setFrame(InsaneInterface frame) {
 		this.frame = frame;
 	}
 
-//	*****************************************************************************
+// *****************************************************************************
 }

@@ -67,6 +67,7 @@ public class FaceTools {
 	 * @return heList
 	 */
 	public static LinkedList<HalfEdge> getHalfEdgesToFace(ArrayList<Edge> edgeList) {
+		
 		// ----------------------------------------------------------------------
 		// Step 1: put in order the edgeList.
 		ArrayList<Edge> edgeSortedList = new ArrayList<Edge>();
@@ -146,26 +147,25 @@ public class FaceTools {
 			} // end for j
 		} // end for i
 
-		// System.out.println("--------------------------------------------------");
-		// System.out.print("New face created. ");
+		 //System.out.println("--------------------------------------------------");
+		 //System.out.print("Face created. ");
 		if (deter >= 0) {
-			// System.out.println("Deter >= 0 ");
+			 //System.out.println("Deter >= 0 ");
 			heList = heListTemp;
 		} else {
-			// System.out.println("Deter < 0 ");
+			 //System.out.println("Deter < 0 ");
 			Iterator<HalfEdge> itr = heListTemp.descendingIterator();
 			while (itr.hasNext()) {
 				heList.add(itr.next());
 			}
 		}
 
-// System.out.print("Half-Edges: ");
-// for (int i=0; i<heList.size(); i++)
-// {
-// System.out.print(" | " + heList.get(i).getId() + "(" +
-// heList.get(i).getVertex().getId() + ")" );
-// }
-// System.out.println();
+//	 System.out.print("Half-Edges: ");
+//	 for (int i = 0; i < heList.size(); i++) {
+//		 System.out.print(" | " + heList.get(i).getId() + "(" 
+//				 + heList.get(i).getVertex().getId() + ")");
+//	 }
+//	 System.out.println();
 
 		return heList;
 	}

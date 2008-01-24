@@ -43,6 +43,8 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.model.prep.PrepModel;
 import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
+import br.ufmg.dees.insane.ui.rich.prep.view.ModelStateSaveFile;
+import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 
 /**
  * This class is a implementation of the interface Command. its unabled to undo
@@ -165,18 +167,14 @@ public class SaveFileCommand implements Command {
 	 */
 	private void save() {
 		try {
-			(intFrame).getView().getViewState().setCurrentZoom((intFrame).getView().getDrawingArea().getCurrentZoom());
-
-//			FileOutputStream serialStream = new FileOutputStream(fileChooser.getSelectedFile());
-//			ObjectOutputStream stream = new ObjectOutputStream(serialStream);
-//			stream.writeObject(intFrame.getController().getMeshModel());
-//			serialStream.flush();
+			ModelStateSaveFile fileToSave = new ModelStateSaveFile();
+			fileToSave.setModel(model);
+			fileToSave.setState((PrepViewState) intFrame.getView().getViewState());
 			
 			FileOutputStream fileStream 		= new FileOutputStream(fileChooser.getSelectedFile());
 			BufferedOutputStream bufferStream 	= new BufferedOutputStream(fileStream);
 			ObjectOutputStream outputStream 	= new ObjectOutputStream(bufferStream);
-			
-			outputStream.writeObject(intFrame.getModel());
+			outputStream.writeObject(fileToSave);
 			outputStream.flush();
 
 			// Rename the title of the views
@@ -194,7 +192,7 @@ public class SaveFileCommand implements Command {
 
 	/** Updates the title off all views from the current model. */
 	private void updateIntFrameTitle() {
-		JInternalFrame desktopViews[] = ((InsaneInterface) intFrame.getOwner()).getDesktop().getAllFrames();
+		JInternalFrame[] desktopViews = ((InsaneInterface) intFrame.getOwner()).getDesktop().getAllFrames();
 		InternalInterface view;
 
 		for (int i = 0; i < desktopViews.length; i++) {
@@ -202,7 +200,7 @@ public class SaveFileCommand implements Command {
 
 			if (view instanceof InternalInterfaceMesh) {
 				PrepModel mdl = ((InternalInterfaceMesh) view).getController().getMeshModel();
-				if (mdl.equals(model) == true) {
+				if (mdl.equals(model)) {
 					view.setTitle(bundle.getString("gIntFrameMesh") + model.getName() + " - " + view.getName());
 				}
 			}

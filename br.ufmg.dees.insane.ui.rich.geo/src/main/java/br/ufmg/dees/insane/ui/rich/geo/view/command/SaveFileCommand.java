@@ -1,28 +1,28 @@
 /*
-* INSANE - Interactive Structural Analysis Environment
-*
-* Copyright (C) 2003-2005
-* Universidade Federal de Minas Gerais
-* Escola de Engenharia
-* Departamento de Engenharia de Estruturas
-* 
-* Author's email :    insane@dees.ufmg.br
-* Author's website :  http://www.dees.ufmg.br/insane
-* 
-* This program is free software; you can redistribute it and/or
-* modify it under the terms of the GNU General Public License
-* as published by the Free Software Foundation; either version 2
-* of the License, or any later version.
-* 
-* This program is distributed in the hope that it will be useful,
-* but WITHOUT ANY WARRANTY; without even the implied warranty of
-* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-* GNU General Public License for more details.
-* 
-* You should have received a copy of the GNU General Public License
-* along with this program; if not, write to the Free Software
-* Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
-*/
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
 package br.ufmg.dees.insane.ui.rich.geo.view.command;
 
 import java.awt.Toolkit;
@@ -42,210 +42,180 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.model.prep.PrepModel;
 import br.ufmg.dees.insane.model.prep.geo.GeoPrepModel;
 import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
+import br.ufmg.dees.insane.ui.rich.prep.view.ModelStateSaveFile;
+import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 
 /**
- * This class is a implementation of the interface Command.
- * its unabled to undo or redo.
- * its "execute" method verify the existence of a model, and
- * if that is one, it calls a file chooser to set the models name and
- * the save routine is called.
- *
+ * This class is a implementation of the interface Command. its unabled to undo
+ * or redo. its "execute" method verify the existence of a model, and if that is
+ * one, it calls a file chooser to set the models name and the save routine is
+ * called.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 13/11/2006
  */
 public class SaveFileCommand implements Command {
-    
-    private InternalInterfaceGeo intFrame;
-    private JFileChooser fileChooser = new JFileChooser();
-    private ExtensionFileFilter filter = new ExtensionFileFilter("geo", "INSANE-PREP Files");
-	private boolean validFile;
-	private GeoPrepModel model;
-	private int msgSave;
-	private ResourceBundle bundle;
-	private File modelFile;
-	
-//*****************************************************************************
-	
-    /**
-     * Creates new SaveFileCommand
-     * and sets the FileFilter do FileChooser.
-     *
-     * @param parent The JFrame parent.
-     */
-    public SaveFileCommand(InternalInterfaceGeo parent) {
-        this.intFrame = parent;
-        fileChooser.setFileFilter(filter);
-    }
-	
-//*****************************************************************************
-	
-    /**
-     * Saves the current model accordding to ModelState name.
-     * If ModelState has its initial name it prompts a dialog to
-     * choose another name.
-     *
-     * @see gui.command.AAAcommand#execute()
-     */ 
-    public void execute()
-    {
-    	bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", ((InsaneInterface)intFrame.getOwner()).getLocale());
-    	model = intFrame.getModel();
 
-    	if (model.hasFile() == false)
-    	{ 
-    		validFile = false;
-    		while (!validFile)
-    		{
-    			File f =  new File(model.getName());
-    			fileChooser.setSelectedFile(f);
+	private InternalInterfaceGeo	intFrame;
+	private JFileChooser			fileChooser	= new JFileChooser();
+	private ExtensionFileFilter		filter		= new ExtensionFileFilter("geo", "INSANE-PREP Files");
+	private boolean					validFile;
+	private GeoPrepModel			model;
+	private int						msgSave;
+	private ResourceBundle			bundle;
+	private File					modelFile;
 
-    			int retVal = fileChooser.showSaveDialog(intFrame);
+// *****************************************************************************
 
-    			if (retVal == JFileChooser.APPROVE_OPTION)
-    			{
-    				//Getting the file name
-    				String fileName = fileChooser.getSelectedFile().getName();
+	/**
+	 * Creates new SaveFileCommand and sets the FileFilter do FileChooser.
+	 * @param parent The JFrame parent.
+	 */
+	public SaveFileCommand(InternalInterfaceGeo parent) {
+		this.intFrame = parent;
+		fileChooser.setFileFilter(filter);
+	}
 
-    				// Sets the model's name
-    				model.setName(fileName);
+// *****************************************************************************
 
-    				//Getting the file extension
-    				String ext = new String();
-    				int i = fileName.lastIndexOf('.');
-    				if (i > 0 && i < fileName.length() - 1)
-    				{
-    					ext = fileName.substring(i+1).toLowerCase();
-    				}
+	/**
+	 * Saves the current model according to ModelState name. If ModelState has
+	 * its initial name it prompts a dialog to choose another name.
+	 * @see gui.command.AAAcommand#execute()
+	 */
+	public void execute() {
+		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", ((InsaneInterface) intFrame.getOwner()).getLocale());
+		model = intFrame.getModel();
 
-    				//Comparing the extension
-    				if (!ext.equals("geo"))
-    				{
-    					fileName = fileName + ".geo";
-    					File file = fileChooser.getSelectedFile();
-    					file.mkdir(); 
+		if (!model.hasFile()) {
+			validFile = false;
+			while (!validFile) {
+				File f = new File(model.getName());
+				fileChooser.setSelectedFile(f);
 
-    					modelFile = new File(file.getPath() + File.separator + fileName);
-    					fileChooser.setSelectedFile(modelFile);    					
-    				}
+				int retVal = fileChooser.showSaveDialog(intFrame);
 
+				if (retVal == JFileChooser.APPROVE_OPTION) {
+					// Getting the file name
+					String fileName = fileChooser.getSelectedFile().getName();
 
-    				//Checks if the file exists
-    				if (fileChooser.getSelectedFile().exists())
-    				{
-    					int value = 10;
-    					value = JOptionPane.showConfirmDialog(intFrame,
-    							"File \"" + fileChooser.getSelectedFile().getPath() + "\" already exists." +
-    							"\nDo you want to replace it?",
-    							"Warning", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
-    					if (value == JOptionPane.YES_OPTION)
-    					{ validFile = true; }
-    				}
-    				else
-    				{ validFile = true; }
-    			} // if
-    			
-    			else return;
-    		}// end while
+					// Getting the file extension
+					String ext = new String();
+					int i = fileName.lastIndexOf('.');
+					if (i > 0 && i < fileName.length() - 1) {
+						ext = fileName.substring(i + 1).toLowerCase();
+					}
 
-    		model.setHasFile(true);
-    		model.setIsModified(false);
-    		model.setPath(modelFile.getPath());
-    		
-    		// Saves the file and rename the title of the views
-    		this.msgSave = 1;
-    		this.save();
-    	}
+					// Comparing the extension
+					if (!ext.equals("geo")) {
+						fileName = fileName + ".geo";
+						File file = fileChooser.getSelectedFile();
+						file.mkdir();
 
-    	// Save without a dialog
-    	else 
-    	{
-    		model.setIsModified(false);
-    		this.msgSave = 2;
-    		fileChooser.setSelectedFile(new File(model.getPath()));
-    		this.save();
-    	}
+						modelFile = new File(file.getPath() + File.separator + fileName);
+						fileChooser.setSelectedFile(modelFile);
+					}
 
-    	// Prompts a message.
-    	if (msgSave == 1)
-    	{
-    		((InsaneInterface)intFrame.getOwner()).getStatusBar().addText("The model was saved at:  " + model.getPath());
-    	}
-    	else
-    	{
-    		((InsaneInterface)intFrame.getOwner()).getStatusBar().addText("The model  [ " + model.getPath() + " ]  was saved.");
-    	}
+					// Checks if the file exists
+					if (fileChooser.getSelectedFile().exists()) {
+						int value = 10;
+						value = JOptionPane.showConfirmDialog(intFrame, "File \"" + fileChooser.getSelectedFile().getPath() + "\" already exists." + "\nDo you want to replace it?", "Warning",
+								JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+						if (value == JOptionPane.YES_OPTION) {
+							validFile = true;
+						}
+					} else {
+						validFile = true;
+					}
+				} else {
+					return;
+				}
+			} // end while
 
-	}//end of method
-    
-//  ****************************************************************************
-	
-    /**
-     * Writes model on disc using a FileOutputStream and 
-     * an ObjectOutputStream.
-     */
-    private void save()
-    {
-    	try
-    	{
-    		(intFrame).getView().getViewState().setCurrentZoom(
-    				(intFrame).getView().getDrawingArea().getCurrentZoom());
+			model.setHasFile(true);
+			model.setIsModified(false);
+			model.setName(fileChooser.getSelectedFile().getName());
+			model.setPath(fileChooser.getSelectedFile().getPath());
 
-    		FileOutputStream serialStream = new FileOutputStream(fileChooser.getSelectedFile());
-    		ObjectOutputStream stream = new ObjectOutputStream(serialStream);
-    		stream.writeObject(model);
-    		serialStream.flush();
+			// Saves the file and rename the title of the views
+			this.msgSave = 1;
+			this.save();
+		} else {
+			model.setIsModified(false);
+			this.msgSave = 2;
+			fileChooser.setSelectedFile(new File(model.getPath()));
+			this.save();
+		}
 
-    		// Rename the title of the views
-            this.updateIntFrameTitle();
-    	}
-    	catch (Exception exc)
-    	{
-    		Toolkit.getDefaultToolkit().beep();
-    		JOptionPane.showMessageDialog(intFrame, "Couldn't save file!", "Error Message", JOptionPane.ERROR_MESSAGE);
-    		((InsaneInterface)intFrame.getOwner()).getStatusBar().addText("Error: the model wasn't save!");
-    		this.msgSave = 0;
-    	}
+		// Prompts a message.
+		if (msgSave == 1) {
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().addText("The model was saved at:  " + model.getPath());
+		} else {
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().addText("The model  [ " + model.getPath() + " ]  was saved.");
+		}
 
-    }
+	} // end of method
 
-//  ****************************************************************************
-    
-    /** Updates the title off all views from the current model. */
-    private void updateIntFrameTitle()
-    {
-    	JInternalFrame desktopViews[] = ((InsaneInterface)intFrame.getOwner()).getDesktop().getAllFrames();
-        InternalInterface view;
-        
-        for (int i=0; i<desktopViews.length; i++)
-        {
-        	view = ((InternalInterface)desktopViews[i]);
-        	
-			if (view instanceof InternalInterfaceGeo)
-			{ 
-				PrepModel mdl = ((InternalInterfaceGeo)view).getModel();
-	        	if (mdl.equals(model) == true)
-	        	{ 
-	        		view.setTitle(bundle.getString("gIntFrameGeo") 
-	        			+ model.getName() + " - " + view.getName());
-	        	}
+// ****************************************************************************
+
+	/**
+	 * Writes model on disc using a FileOutputStream and an ObjectOutputStream.
+	 */
+	private void save() {
+		try {
+			ModelStateSaveFile fileToSave = new ModelStateSaveFile();
+			fileToSave.setModel(model);
+			fileToSave.setState((PrepViewState) intFrame.getView().getViewState());
+			
+			FileOutputStream serialStream = new FileOutputStream(fileChooser.getSelectedFile());
+			ObjectOutputStream stream = new ObjectOutputStream(serialStream);
+			stream.writeObject(fileToSave);
+			serialStream.flush();
+
+			// Rename the title of the views
+			this.updateIntFrameTitle();
+		} catch (Exception exc) {
+			Toolkit.getDefaultToolkit().beep();
+			JOptionPane.showMessageDialog(intFrame, "Couldn't save file!", "Error Message", JOptionPane.ERROR_MESSAGE);
+			((InsaneInterface) intFrame.getOwner()).getStatusBar().addText("Error: the model wasn't save!");
+			this.msgSave = 0;
+		}
+
+	}
+
+// ****************************************************************************
+
+	/** Updates the title off all views from the current model. */
+	private void updateIntFrameTitle() {
+		JInternalFrame[] desktopViews = ((InsaneInterface) intFrame.getOwner()).getDesktop().getAllFrames();
+		InternalInterface view;
+
+		for (int i = 0; i < desktopViews.length; i++) {
+			view = ((InternalInterface) desktopViews[i]);
+
+			if (view instanceof InternalInterfaceGeo) {
+				PrepModel mdl = ((InternalInterfaceGeo) view).getModel();
+				if (mdl.equals(model)) {
+					view.setTitle(bundle.getString("gIntFrameGeo") + model.getName() + " - " + view.getName());
+				}
 			}
-        }     	
-    }
-    
-//  ***************************************************************************
-	
-    /**
-     * Impossible to undo - not implemented.
-     */
-    public void undo() {}
-    
-//  ***************************************************************************
-	
-    /**
-     * Impossible to redo - not implemented.
-     */
-    public void redo() {}
-    
-//  ***************************************************************************
-}
+		}
+	}
 
+// ***************************************************************************
+
+	/**
+	 * Impossible to undo - not implemented.
+	 */
+	public void undo() {
+	}
+
+// ***************************************************************************
+
+	/**
+	 * Impossible to redo - not implemented.
+	 */
+	public void redo() {
+	}
+
+// ***************************************************************************
+}
