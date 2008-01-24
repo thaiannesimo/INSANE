@@ -293,6 +293,25 @@ public class MicroplaneConstModel implements ConstitutiveModel , Serializable {
 			throw new Exception("Error MaterialNotValid: " + e.getLocalizedMessage());
 		}
 	}
+	
+	/** 
+	 * Checks the AnalysisModel and Material of the constitutiveModel owner, and throws the exception, if necessary.
+	 * @param am The AnalysisModel to check.
+	 * @param mat The Material to check.
+	 * @throws Exception - An exception to the not valid materials
+	 */
+	public void check(AnalysisModel am, Material mat) throws Exception {
+		try {
+			this.check(am);
+			this.check(mat);
+		} catch (AnalysisModelNotValid e) {
+			e.printStackTrace();
+			throw new Exception("Error AnalysisModelNotValid: " + e.getLocalizedMessage());
+		} catch (MaterialNotValid e) {
+			e.printStackTrace();
+			throw new Exception("Error MaterialNotValid: " + e.getLocalizedMessage());
+		}
+	}
 
 	/** Returns the result of multiplying the third-order transposed tensor with a second-order tensor with a third-order tensor. 
 	 * @param h The matrix that relates the increments of tangential stress and strain 

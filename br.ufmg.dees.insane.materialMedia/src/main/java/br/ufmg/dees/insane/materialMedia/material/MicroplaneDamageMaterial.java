@@ -47,6 +47,9 @@ public abstract class MicroplaneDamageMaterial implements MicroplaneMaterial, Se
 	/** The values of this Material. */
 	private final HashMap<String, Double> materialValues;
 	
+	/** The corresponding tangential stress to the previous strain .*/ 
+	private double talCorrespEtult; 
+	
 	/**
 	 * Constructs a material used in the microplane constitutive model and sets its type to "MicroplaneDamageMaterial".
 	 */
@@ -139,6 +142,22 @@ public abstract class MicroplaneDamageMaterial implements MicroplaneMaterial, Se
 	@Override
 	public HashMap<String, Double> getMaterialValues() {
 		return this.materialValues;
+	}
+	
+	/** 
+	 * Returns the corresponding tangential stress to the previous strain .
+	 * @return The corresponding tangential stress to the previous strain .
+	 */
+	public double gettalCorrespEtult() {
+		return (this.talCorrespEtult);
+	}
+	
+	/** 
+	 * Sets the value of the corresponding tangential stress to the previous strain .
+	 * @param value The corresponding tangential stress to the previous strain .
+	 */
+	public void settalCorrespEtult(double value) {
+		this.talCorrespEtult = value;
 	}
 	
 	/** 

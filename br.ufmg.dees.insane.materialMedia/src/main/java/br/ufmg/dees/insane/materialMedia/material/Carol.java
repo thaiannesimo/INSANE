@@ -41,10 +41,7 @@ public class Carol extends MicroplaneDamageMaterial {
 	private static final long serialVersionUID = 1L;
 	
 	/** The maximum tangential strain.*/ 
-	private double gamaMax; 
-	
-	/** The corresponding tangential stress to the previous strain .*/ 
-	private double talCorrespEtult; 
+	private double gamaMax;
 	
 	/** The previous strain .*/ 
 	private double etult; 
@@ -106,7 +103,7 @@ public class Carol extends MicroplaneDamageMaterial {
 		super();
 		this.setLabel("Carol");
 		this.gamaMax = 0.0;
-		this.talCorrespEtult = 0.0;
+		this.settalCorrespEtult(0.0);
 		this.etult = 0.0;
 		this.devStrainMax = 0.0;
 		this.devStrainMin = 0.0;
@@ -463,7 +460,7 @@ public class Carol extends MicroplaneDamageMaterial {
 				constitutive.setElement(2, tal / m.getElement(2, 3));
 			}
 		} else {
-			tal = this.talCorrespEtult +  this.getEto().getElement(0, 0) * (m.getElement(2, 3) - this.etult);
+			tal = this.gettalCorrespEtult() +  this.getEto().getElement(0, 0) * (m.getElement(2, 3) - this.etult);
 			etTan = this.getEto().getElement(0, 0);
 			if (tal < 0.0) {
 				tal = 0.0;
@@ -487,16 +484,9 @@ public class Carol extends MicroplaneDamageMaterial {
 			this.gamaMax = m.getElement(2, 3);
 		}
 		this.etult = m.getElement(2, 3);
-		this.talCorrespEtult = tal;
+		this.settalCorrespEtult(tal);
 		constitutive.setElement(3, etTan);
 		return constitutive;
-	}	
-
-	/** 
-	 * Returns the corresponding tangential stress to the previous strain .
-	 * @return The corresponding tangential stress to the previous strain .
-	 */
-	public double gettalCorrespEtult() {
-		return (this.talCorrespEtult);
 	}
+	
 }
