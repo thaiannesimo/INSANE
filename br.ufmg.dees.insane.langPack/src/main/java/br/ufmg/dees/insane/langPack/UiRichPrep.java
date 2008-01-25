@@ -627,6 +627,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgCrossSec_msg24", "Circular"},
 		{"dlgCrossSec_msg25", "Shape I"},
 		{"dlgCrossSec_msg26", "None"},
+		{"dlgCrossSec_msg27", "Name on"},
 
 
 		// Section Generic Dialog

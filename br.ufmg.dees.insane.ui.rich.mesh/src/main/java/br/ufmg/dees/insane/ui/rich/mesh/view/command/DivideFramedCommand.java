@@ -261,7 +261,13 @@ public class DivideFramedCommand implements Command, Cloneable {
 
 			OpEulerMF opMF = new OpEulerMF(dataStructure);
 			Face newFace = opMF.makeFace(heList);
-			newFace.setValue("FACETYPE", "L2");
+			newFace.setValue("CENTER", null);
+			newFace.setValue("FACETYPE",  "L2");
+			newFace.setValue("SHAPE",  "L2");
+			newFace.setValue("INCIDENCE", null);
+			newFace.setValue("INTVERTEX", null);
+			newFace.setValue("ANALYSISMODEL", null);
+			newFace.setValue("CROSSSECTION", null);
 			newFace.setIndex("E" + dataStructure.getNumberOfFaces());
 			newFace.getLoopList().get(0).setId("L0-E" + dataStructure.getNumberOfFaces());
 		}
@@ -269,7 +275,9 @@ public class DivideFramedCommand implements Command, Cloneable {
 
 // ****************************************************************************
 
-	/** Updates the faces using the new edges. */
+	/** Updates the faces using the new edges. 
+	 * @param edge The edge
+	 */
 	private void updateFaces(Edge edge) {
 		OpEulerMF opMF = new OpEulerMF(dataStructure);
 		HalfEdge heL = edge.getLeftHalfEdge();
@@ -285,9 +293,9 @@ public class DivideFramedCommand implements Command, Cloneable {
 			faceChanged = false;
 			newLoopList = new LinkedList<Loop>();
 
-			Iterator<Loop> itr_loop = face.getLoopList().iterator();
-			while (itr_loop.hasNext()) {
-				Loop loop = itr_loop.next();
+			Iterator<Loop> itrLoop = face.getLoopList().iterator();
+			while (itrLoop.hasNext()) {
+				Loop loop = itrLoop.next();
 				LinkedList<HalfEdge> halfEdgesLoop = (LinkedList<HalfEdge>) loop.getHalfEdgeList();
 
 				// Making a copy of each half-edge to a new list.
@@ -435,6 +443,36 @@ public class DivideFramedCommand implements Command, Cloneable {
 		String msg = bundle.getString("cmdDivide_msg1") + this.nParts + bundle.getString("cmdDivide_msg2");
 		frame.getStatusBar().addText(msg);
 	}
+	
+	/** 
+	 * Returns the increments that will be added to each coordinate of a point.
+	 * @param v1 The start vertex
+	 * @param v2 The end vertex
+	 * @return pc The center of the edge.
+	 */
+	private IPoint3d getCenterPoint(Vertex v1, Vertex v2) {
+		
+		IPoint3d p1 = v1.getCoords();
+		IPoint3d p2 = v2.getCoords();
+		double lenght = p1.distance(p2);
+
+		double deltaX = v2.getCoords().getX() - v1.getCoords().getX();
+		double deltaY = v2.getCoords().getY() - v1.getCoords().getY();
+		double deltaZ = v2.getCoords().getZ() - v1.getCoords().getZ();
+
+		double px = deltaX / lenght;
+		double py = deltaY / lenght;
+		double pz = deltaZ / lenght;
+
+		double[] delta = new double[3];
+		delta[0] = px * (lenght / 2);
+		delta[1] = py * (lenght / 2);
+		delta[2] = pz * (lenght / 2);
+		
+		IPoint3d pc = new IPoint3d(p1.getX() + px, p1.getY() + py, p1.getZ() + pz);
+
+		return pc;
+	}	
 
 // ****************************************************************************
 

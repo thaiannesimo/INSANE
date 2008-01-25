@@ -11,6 +11,8 @@ import java.awt.event.ActionListener;
 import java.text.DecimalFormat;
 import java.text.NumberFormat;
 import java.util.ArrayList;
+import java.util.LinkedList;
+import java.util.ListIterator;
 import java.util.Locale;
 import java.util.ResourceBundle;
 
@@ -25,6 +27,7 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
 import br.ufmg.dees.insane.model.prep.mesh.material.MeshMaterial;
 import br.ufmg.dees.insane.model.prep.mesh.section.MeshSection;
@@ -327,7 +330,23 @@ public class SectionGenericDialog extends JDialog implements ActionListener {
 
 		if (e.getSource() == btn_Ok) {
 			try {
-				newSection.setLabel(txtf_Name.getText());
+				String currentLabel = newSection.getLabel();
+				String newLabel = txtf_Name.getText();
+				
+				if (!currentLabel.equals(newLabel)) {
+					LinkedList<Face> faceList = this.meshModel.getDataStructure().getFacesList();
+					
+					ListIterator<Face> itr = faceList.listIterator();
+					while (itr.hasNext()) {
+						Face face = itr.next();
+						String sectionId = (String) face.getValue("CROSSSECTION");
+						if (sectionId.equalsIgnoreCase(currentLabel)) {
+							face.setValue("CROSSSECTION", newLabel);
+						}
+					}
+				}
+				
+				newSection.setLabel(newLabel);
 				newSection.setArea(Double.valueOf(this.txtf_Area.getText()));
 				newSection.setIx(Double.valueOf(this.txtf_Ix.getText()));
 				newSection.setIy(Double.valueOf(this.txtf_Iy.getText()));
@@ -338,7 +357,7 @@ public class SectionGenericDialog extends JDialog implements ActionListener {
 
 				MeshMaterial mat = meshModel.getMaterialsList().get(this.cmb_Material.getSelectedIndex());
 				newSection.setMaterial(mat);
-				
+
 				this.setVisible(false);
 				this.option_Button = OK_OPTION;
 			} catch (Exception ex) {
@@ -365,11 +384,13 @@ public class SectionGenericDialog extends JDialog implements ActionListener {
 		nf.setMinimumFractionDigits(1);
 
 		if (this.currentSection == null) {
+			String label = bundle.getString("dlgCrossSec_msg5") + (listNames.size() + 1);
 			newSection = new MeshSection();
+			newSection.setLabel(label);
 			newSection.setType(bundle.getString("dlgCrossSec_msg10")); // Generic
 			newSection.setMaterial(meshModel.getMaterialsList().get(0));
 			meshModel.getSectionsList().add(newSection);
-			txtf_Name.setText(bundle.getString("dlgCrossSec_msg5") + (listNames.size() + 1));
+			txtf_Name.setText(label);
 			txtf_Area.setText(nf.format(1.0));
 			txtf_Ix.setText(nf.format(1.0));
 			txtf_Iy.setText(nf.format(1.0));

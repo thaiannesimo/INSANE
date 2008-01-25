@@ -236,5 +236,4 @@ public class MeshSection implements Serializable {
 	public void setType(String sectionType) {
 		this.sectionType = sectionType;
 	}
-	
 }

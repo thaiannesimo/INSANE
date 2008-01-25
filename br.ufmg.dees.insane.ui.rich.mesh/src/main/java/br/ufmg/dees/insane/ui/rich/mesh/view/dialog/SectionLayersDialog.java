@@ -12,6 +12,8 @@ import java.awt.event.ActionListener;
 import java.text.DecimalFormat;
 import java.text.NumberFormat;
 import java.util.ArrayList;
+import java.util.LinkedList;
+import java.util.ListIterator;
 import java.util.Locale;
 import java.util.ResourceBundle;
 
@@ -32,6 +34,7 @@ import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumnModel;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
 import br.ufmg.dees.insane.model.prep.mesh.material.MeshMaterial;
 import br.ufmg.dees.insane.model.prep.mesh.section.MeshLayersSection;
@@ -265,10 +268,24 @@ public class SectionLayersDialog extends JDialog implements ActionListener {
 
 	private void applyChanges() {
 		this.closeTableEditors();
-
-		newSection.setLabel(txtf_Name.getText());
-
 		try {
+			String currentLabel = newSection.getLabel();
+			String newLabel = txtf_Name.getText();
+			
+			if (!currentLabel.equals(newLabel)) {
+				LinkedList<Face> faceList = this.meshModel.getDataStructure().getFacesList();
+				
+				ListIterator<Face> itr = faceList.listIterator();
+				while (itr.hasNext()) {
+					Face face = itr.next();
+					String sectionId = (String) face.getValue("CROSSSECTION");
+					if (sectionId.equalsIgnoreCase(currentLabel)) {
+						face.setValue("CROSSSECTION", newLabel);
+					}
+				}
+			}
+			newSection.setLabel(newLabel);
+			
 			for (int i = 0; i < table.getRowCount(); i++) {
 				double h = Double.parseDouble((String) table.getModel().getValueAt(i, 1));
 				MeshMaterial mat = meshModel.getMaterial(((String) table.getModel().getValueAt(i, 2)));
@@ -341,10 +358,12 @@ public class SectionLayersDialog extends JDialog implements ActionListener {
 		nf.setMinimumFractionDigits(1);
 
 		if (this.currentSection == null) {
+			String label = bundle.getString("dlgCrossSec_msg5") + (listNames.size() + 1);
 			newSection = new MeshLayersSection();
+			newSection.setLabel(label);
 			newSection.setType(bundle.getString("dlgCrossSec_msg14")); // Layers
 			meshModel.getSectionsList().add(newSection);
-			txtf_Name.setText(bundle.getString("dlgCrossSec_msg5") + (listNames.size() + 1));
+			txtf_Name.setText(label);
 		} else {
 			newSection = currentSection;
 			txtf_Name.setText(currentSection.getLabel());

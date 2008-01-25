@@ -34,18 +34,6 @@ import java.io.Serializable;
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 30/10/2006
  */
-/**
- * @author Reginaldo
- *
- */
-/**
- * @author Reginaldo
- *
- */
-/**
- * @author Reginaldo
- *
- */
 public class MeshRetangularSection extends MeshSection implements Serializable {
 
 	private static final long serialVersionUID = 1L;

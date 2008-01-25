@@ -320,6 +320,22 @@ public class ElementsComposer implements Composable {
 				Draw drawLbl = label;
 				drawLbl.draw(g);
 			}
+			
+			if (this.faceViewState.isSectionIdOn()) {
+				String crossSection = (String) face.getValue("CROSSSECTION");
+				if (crossSection != null) {
+					g.setColor(this.faceViewState.getLabelColor());	
+					int h = faceViewState.getLabelSize();
+					StringDraw label = new StringDraw();
+					label.setString(crossSection);
+					label.setFontSize(h);
+					Point pc = FaceTools.getCenterFace(view, face, meshPrepModel);
+					label.setCentre(new Point(pc.x, pc.y + h));
+					label.setLocation(new Point(pc.x, pc.y + h));
+					Draw drawLbl = label;
+					drawLbl.draw(g);
+				}
+			}
 		}
 	}
 
@@ -423,6 +439,22 @@ public class ElementsComposer implements Composable {
 				label.setLocation(pc);
 				Draw drawLbl = label;
 				drawLbl.draw(g);
+			}
+			
+			if (this.faceViewState.isSectionIdOn()) {
+				String crossSection = (String) face.getValue("CROSSSECTION");
+				if (crossSection != null) {
+					g.setColor(this.faceViewState.getLabelColor());	
+					int h = faceViewState.getLabelSize();
+					StringDraw label = new StringDraw();
+					label.setString(crossSection);
+					label.setFontSize(h);
+					Point pc = FaceTools.getCenterFace(view, face, meshPrepModel);
+					label.setCentre(new Point(pc.x, pc.y + h));
+					label.setLocation(new Point(pc.x, pc.y + h));
+					Draw drawLbl = label;
+					drawLbl.draw(g);
+				}
 			}
 		}
 	}

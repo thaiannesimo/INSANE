@@ -48,6 +48,7 @@ public class FaceVisualizable implements Visualizable, Serializable {
 	private int labelSize;
 	private byte labelStyle;
 	private boolean isLabelOn;
+	private boolean isSectionIdOn;
 	private boolean isOn;
 	private String fillType;
 	private float intensity;
@@ -72,6 +73,7 @@ public class FaceVisualizable implements Visualizable, Serializable {
 		labelSize = 10;
 		labelStyle = Font.PLAIN;
 		isLabelOn = false;
+		isSectionIdOn = false;
 		isOn = true;
 		isBoundarySelectable = false;
 		fillType = "NONE";
@@ -177,6 +179,20 @@ public class FaceVisualizable implements Visualizable, Serializable {
 	public void setLabelOn(boolean isLabelOn) {
 		this.isLabelOn = isLabelOn;
 	}
+	
+	/**
+	 * @return the isSectionIdOn
+	 */
+	public boolean isSectionIdOn() {
+		return isSectionIdOn;
+	}
+
+	/**
+	 * @param isSectionIdOn the isSectionIdOn to set
+	 */
+	public void setSectionIdOn(boolean isSectionIdOn) {
+		this.isSectionIdOn = isSectionIdOn;
+	}	
 
 	/**The method return the isOn.
 	 * @return the isOn
@@ -261,5 +277,5 @@ public class FaceVisualizable implements Visualizable, Serializable {
 	public void setBoundarySelectable(boolean isBoundarySelectable) {
 		this.isBoundarySelectable = isBoundarySelectable;
 	}
-	
+
 } // End Of This Class

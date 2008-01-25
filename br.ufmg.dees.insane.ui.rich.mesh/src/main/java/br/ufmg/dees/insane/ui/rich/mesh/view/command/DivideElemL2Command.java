@@ -325,6 +325,12 @@ public class DivideElemL2Command implements Command, Cloneable {
 				} else {
 					newFace.setValue("FACETYPE", "AREA");
 				}
+				
+				newFace.setValue("CENTER", null);
+				newFace.setValue("INCIDENCE", null);
+				newFace.setValue("INTVERTEX", null);
+				newFace.setValue("ANALYSISMODEL", null);
+				newFace.setValue("CROSSSECTION", null);
 
 				opMF.addFace(newFace);
 				facesToUpdate.set(i, newFace);

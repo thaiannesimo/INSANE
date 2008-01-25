@@ -626,6 +626,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgCrossSec_msg24", "Circular"},
 		{"dlgCrossSec_msg25", "Perfil I"},
 		{"dlgCrossSec_msg26", "Nenhuma"},
+		{"dlgCrossSec_msg27", "Nome ligado"},
 
 		
 

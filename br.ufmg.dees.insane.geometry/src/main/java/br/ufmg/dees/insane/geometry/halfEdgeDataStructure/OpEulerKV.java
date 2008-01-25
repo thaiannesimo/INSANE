@@ -81,7 +81,6 @@ public class OpEulerKV {
 		}
 
 		for (int i = 0; i < edgesToRemove.size(); i++) {
-			System.out.println("Removendo edge " + edgesToRemove.get(i).getId());
 			dataStructure.removeEdgeList(edgesToRemove.get(i));
 		}
 
