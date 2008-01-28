@@ -750,11 +750,7 @@ public class PostpController extends Controller {
 	/** {@inheritDoc} */
 	@Override
 	public void selectAll() {
-	}
 
-	/** {@inheritDoc} */
-	@Override
-	public void unSelectAll() {
 	}
 
 	/** {@inheritDoc} */

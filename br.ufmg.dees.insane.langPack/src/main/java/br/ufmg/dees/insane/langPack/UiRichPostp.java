@@ -280,12 +280,7 @@ public class UiRichPostp extends ListResourceBundle {
 		{"dlgLoadingTitle", "Loading..."},		
 		
 		//InformationDialog
-		{"dlgInformationTitle", "Information"},
-		{"dlgInformationText", "\n************************************************************************" +
-					   " \n\n                                          Nothing was selected! \n\n"+
-			           "************************************************************************ \n\n"+
-			           "                             If you want to check some information, \n"+
-			           "                                              select an entity!"},
+			{ "dlgInformationTitle", "Information" }, { "dlgInformationText", "\n************************************************************************" + " \n\n                                          Nothing was selected! \n\n" + "************************************************************************ \n\n" + "                             If you want to check some information, \n" + "                                              select an entity!" },
 		
 		{"dlgInformationWarning", "Warning!"},
 		{"dlgInformationClose", "Close"},

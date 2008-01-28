@@ -173,7 +173,7 @@ public class DegenerationComposer implements Composable {
 		ArrayList<Object> selections = this.view.getController().getSelection();
 		Draw draw;
 		int index;
-		if (((PostpViewState) view.getViewState()).isNodesSelected()) {
+		if (((PostpViewState) view.getViewState()).getDegenerationVisualizable().isSelectable()) {
 			ListIterator<Draw> vtx = degenerationDraw.listIterator();
 			while (vtx.hasNext()) {
 				draw = vtx.next();
@@ -216,8 +216,13 @@ public class DegenerationComposer implements Composable {
 	/** {@inheritDoc} */
 	@Override
 	public void unSelectAll() {
-		// TODO Auto-generated method stub
-
+		ArrayList<Object> selections = this.view.getController().getSelection();
+		ListIterator<Draw> pts = degenerationDraw.listIterator();
+		while (pts.hasNext()) {
+			Draw draw = pts.next();
+			draw.setSelected(false);
+		}
+		selections.clear();
 	}
 
 	/** {@inheritDoc} */

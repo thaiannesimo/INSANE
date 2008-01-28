@@ -322,7 +322,7 @@ public class DisplayDialog extends JFrame {
 		// Setar os atributos nodais
 		this.intFrame.getView().getDrawingArea().recompose();
 		this.intFrame.getView().getDrawingArea().repaint();
-
+		this.intFrame.setInternalFrame();
 	}
 
 	/**

@@ -26,8 +26,10 @@
 package br.ufmg.dees.insane.ui.rich.postp.view.command;
 
 import java.awt.Color;
+import java.awt.Cursor;
 
 import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.command.SelectCommand;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 
@@ -57,16 +59,28 @@ public class GaussSelectionCommand implements Command {
 	/** {@inheritDoc} */
 	@Override
 	public void execute() {
-		Color c = new Color(238, 238, 238);
-		this.state = (PostpViewState) (parent.getView().getViewState());
-		if (this.state.isGaussSelected()) {
-			this.state.setGaussSelected(false);
-			InternalInterfacePostp.getGaussSelectionButton().setBackground(c);
-		} else {
-			this.state.setGaussSelected(true);
-			InternalInterfacePostp.getGaussSelectionButton().setBackground(Color.cyan);
-		}
+//		Color c = new Color(238, 238, 238);
+//		this.state = (PostpViewState) (parent.getView().getViewState());
+//		if (this.state.isGaussSelected()) {
+//			this.state.setGaussSelected(false);
+//			InternalInterfacePostp.getGaussSelectionButton().setBackground(c);
+//		} else {
+//			this.state.setGaussSelected(true);
+//			InternalInterfacePostp.getGaussSelectionButton().setBackground(Color.cyan);
+//		}
 
+		this.state = (PostpViewState) (parent.getView().getViewState());
+		this.state.getFaceVisualizable().setSelectable(false);
+		this.state.getEdgeVisualizable().setSelectable(false);
+		this.state.getVertexVisualizable().setSelectable(false);
+		this.state.getDegenerationVisualizable().setSelectable(true);
+		
+		InternalInterfacePostp.getNodeSelectButton().setBackground(Color.LIGHT_GRAY);
+		InternalInterfacePostp.getDegenerationSelectButton().setBackground(Color.CYAN);
+		InternalInterfacePostp.getElementSelectButton().setBackground(Color.LIGHT_GRAY);
+		parent.getView().getDrawingArea().setClickedCommand(new SelectCommand(parent));
+    	parent.getView().getDrawingArea().setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
+		
 	}
 
 	/** {@inheritDoc} */

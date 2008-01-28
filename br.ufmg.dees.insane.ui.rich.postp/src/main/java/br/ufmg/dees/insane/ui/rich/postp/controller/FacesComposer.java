@@ -227,7 +227,7 @@ public class FacesComposer implements Composable {
 		ArrayList<Object> selections = this.view.getController().getSelection();
 		Draw draw;
 		int index;
-		if (((PostpViewState) view.getViewState()).isElementsSelected()) {
+		if (((PostpViewState) view.getViewState()).getFaceVisualizable().isSelectable()) {
 			ListIterator<Draw> fcs = facesDraw.listIterator();
 			while (fcs.hasNext()) {
 				draw = fcs.next();
@@ -270,7 +270,13 @@ public class FacesComposer implements Composable {
 	/** {@inheritDoc} */
 	@Override
 	public void unSelectAll() {
-		// TODO Auto-generated method stub
+		ArrayList<Object> selections = this.view.getController().getSelection();
+		ListIterator<Draw> pts = facesDraw.listIterator();
+		while (pts.hasNext()) {
+			Draw draw = pts.next();
+			draw.setSelected(false);
+		}
+		selections.clear();
 	}
 
 	/** {@inheritDoc} */

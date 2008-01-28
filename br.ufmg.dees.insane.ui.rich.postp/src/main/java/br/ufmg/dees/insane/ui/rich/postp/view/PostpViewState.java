@@ -49,8 +49,8 @@ public class PostpViewState extends ViewState implements Serializable {
 	private ScaleColorsVisualizable scaleColorsViewState;
 	private MeshVisualizable meshVisualizable;
 	private boolean isElementsSelected = false;
-	private boolean isNodesSelected = true;
-	private boolean isGaussSelected = true;
+	private boolean isNodesSelected = false;
+	private boolean isGaussSelected = false;
 	private boolean onDiskOpt = false;
 	private boolean onMemoryOpt = true;
 	private boolean allStepsOpt = true;
@@ -63,7 +63,7 @@ public class PostpViewState extends ViewState implements Serializable {
 	private boolean isModelExist = false;
 	private boolean isDeformedOn = false;
 	private boolean isGlobalAxisOn = true;
-	private boolean isLocalAxisOn = true;
+	private boolean isLocalAxisOn = false;
 	private double rangeWidth = 2.0;
 	private int fracDigits = 6;
 

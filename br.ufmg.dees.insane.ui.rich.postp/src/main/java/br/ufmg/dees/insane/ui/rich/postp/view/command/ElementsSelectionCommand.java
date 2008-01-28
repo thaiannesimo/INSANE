@@ -26,8 +26,10 @@
 package br.ufmg.dees.insane.ui.rich.postp.view.command;
 
 import java.awt.Color;
+import java.awt.Cursor;
 
 import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.command.SelectCommand;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 
@@ -59,16 +61,28 @@ public class ElementsSelectionCommand implements Command {
 	/** {@inheritDoc} */
 	@Override
 	public void execute() {
-		Color c = new Color(238, 238, 238);
+//		Color c = new Color(238, 238, 238);
+//		this.state = (PostpViewState) (parent.getView().getViewState());
+//		if (this.state.isElementsSelected()) {
+//			this.state.setElementsSelected(false);
+//			InternalInterfacePostp.getElementSelectionButton().setBackground(c);
+//		} else {
+//			this.state.setElementsSelected(true);
+//			InternalInterfacePostp.getElementSelectionButton().setBackground(Color.cyan);
+//
+//		}
+    	
 		this.state = (PostpViewState) (parent.getView().getViewState());
-		if (this.state.isElementsSelected()) {
-			this.state.setElementsSelected(false);
-			InternalInterfacePostp.getElementSelectionButton().setBackground(c);
-		} else {
-			this.state.setElementsSelected(true);
-			InternalInterfacePostp.getElementSelectionButton().setBackground(Color.cyan);
-
-		}
+		this.state.getFaceVisualizable().setSelectable(true);
+		this.state.getEdgeVisualizable().setSelectable(false);
+		this.state.getVertexVisualizable().setSelectable(false);
+		this.state.getDegenerationVisualizable().setSelectable(false);
+		
+		InternalInterfacePostp.getNodeSelectButton().setBackground(Color.LIGHT_GRAY);
+		InternalInterfacePostp.getDegenerationSelectButton().setBackground(Color.LIGHT_GRAY);
+		InternalInterfacePostp.getElementSelectButton().setBackground(Color.CYAN);
+    	parent.getView().getDrawingArea().setClickedCommand(new SelectCommand(parent));
+    	parent.getView().getDrawingArea().setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
 
 	}
 

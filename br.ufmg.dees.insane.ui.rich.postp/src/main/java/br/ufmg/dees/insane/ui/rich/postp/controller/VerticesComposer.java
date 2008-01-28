@@ -164,7 +164,7 @@ public class VerticesComposer implements Composable {
 		ArrayList<Object> selections = this.view.getController().getSelection();
 		Draw draw;
 		int index;
-		if (((PostpViewState) view.getViewState()).isNodesSelected()) {
+		if (((PostpViewState) view.getViewState()).getVertexVisualizable().isSelectable()) {
 			ListIterator<Draw> vtx = verticesDraw.listIterator();
 			while (vtx.hasNext()) {
 				draw = vtx.next();
@@ -208,8 +208,13 @@ public class VerticesComposer implements Composable {
 	/** {@inheritDoc} */
 	@Override
 	public void unSelectAll() {
-		// TODO Auto-generated method stub
-
+		ArrayList<Object> selections = this.view.getController().getSelection();
+		ListIterator<Draw> pts = verticesDraw.listIterator();
+		while (pts.hasNext()) {
+			Draw draw = pts.next();
+			draw.setSelected(false);
+		}
+		selections.clear();
 	}
 
 	/**

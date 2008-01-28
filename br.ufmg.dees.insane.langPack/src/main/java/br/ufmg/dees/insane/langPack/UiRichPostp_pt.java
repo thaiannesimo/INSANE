@@ -279,12 +279,7 @@ public class UiRichPostp_pt extends ListResourceBundle {
 		{"dlgLoadingTitle", "Loading..."},		
 		
 		//InformationDialog
-		{"dlgInformationTitle", "Informa\u00e7\u00e3o"},
-		{"dlgInformationText", "\n************************************************************************" +
-					   " \n\n                                          Nada foi selecionado! \n\n"+
-			           "************************************************************************ \n\n"+
-			           "                             Para checar alguma Informa\u00e7\u00e3o, \n"+
-			           "                                              selecione uma entidade!"},
+			{ "dlgInformationTitle", "Informa\u00e7\u00e3o" }, { "dlgInformationText", "\n************************************************************************" + " \n\n                                          Nada foi selecionado! \n\n" + "************************************************************************ \n\n" + "                             Para checar alguma Informa\u00e7\u00e3o, \n" + "                                              selecione uma entidade!" },
 		
 		{"dlgInformationWarning", "Aviso!"},
 		{"dlgInformationClose", "Fechar"},

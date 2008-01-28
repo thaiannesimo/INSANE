@@ -69,5 +69,4 @@ public class SelectMouseCommand implements Command {
 	public void redo() {
 	}
 	
-// ****************************************************************************
 }
