@@ -449,14 +449,74 @@ public class ElementsComposer implements Composable {
 					StringDraw label = new StringDraw();
 					label.setString(crossSection);
 					label.setFontSize(h);
-					Point pc = FaceTools.getCenterFace(view, face, meshPrepModel);
-					label.setCentre(new Point(pc.x, pc.y + h));
-					label.setLocation(new Point(pc.x, pc.y + h));
+					Point pa = InquiryView.getPointTransformed(view, this.meshPrepModel.getDataStructure().getVerticesFace(face).getFirst().getCoords());
+					Point pb = InquiryView.getPointTransformed(view, this.meshPrepModel.getDataStructure().getVerticesFace(face).getLast().getCoords());
+					
+					double angle = getAngleElem2(pa, pb);
+					
+					int incrX = (int) Math.sin(angle) + h;
+					int incrY = (int) Math.cos(angle) + h;
+					
+					Point pm = new Point((pa.x + pb.x) / 2, (pa.y + pb.y) / 2);
+					Point pc = new Point(pm.x + incrX, pm.y + incrY);
+					
+					label.setAngle(Math.toRadians(angle));
+					label.setCentre(pm);
+					label.setLocation(pc);
 					Draw drawLbl = label;
 					drawLbl.draw(g);
 				}
 			}
 		}
+	}
+	
+// ****************************************************************************
+	
+	/**
+	 * Returns the angle of the framed element.
+	 * @param p1 The first point 
+	 * @param p2 The second point
+	 * @return angle The angle of the element.
+	 */
+	private double getAngleElem2(Point p1, Point p2) {
+		double angle = 0;
+		double deltaX = p2.x - p1.x;
+		double deltaY = p2.y - p1.y;
+		
+		if ((deltaX == 0) && (deltaY != 0)) {
+			angle = 90.0;
+			//System.out.println("(deltaX == 0) && (deltaY != 0)  Angle= " + angle);
+		}
+		if ((deltaX != 0) && (deltaY == 0)) {
+			angle = 0.0;
+			//System.out.println("(deltaX != 0) && (deltaY == 0)  Angle= " + angle);
+		}
+		if ((deltaX > 0) && (deltaY < 0)) {
+			angle = -1 * Math.toDegrees(Math.atan(deltaY / deltaX));
+			//System.out.println("(deltaX > 0) && (deltaY < 0)  Angle= " + angle);
+		}
+		if ((deltaX < 0) && (deltaY > 0)) {
+			angle = -1 * Math.toDegrees(Math.atan(deltaY / deltaX));
+			//System.out.println("(deltaX < 0) && (deltaY > 0)  Angle= " + angle);
+		}
+		if ((deltaX < 0) && (deltaY < 0)) {
+			double mult = 1;
+			if (p2.y < p1.y) {
+				mult = -1;
+			}
+			angle = mult * Math.toDegrees(Math.atan(deltaY / deltaX));
+			//System.out.println("(deltaX < 0) && (deltaY < 0)  Angle= " + angle);
+		}
+		if ((deltaX > 0) && (deltaY > 0)) {
+			double mult = 1;
+			if (p2.y > p1.y) {
+				mult = -1;
+			}
+			angle = mult * Math.toDegrees(Math.atan(deltaY / deltaX));
+			//System.out.println("(deltaX > 0) && (deltaY > 0)  Angle= " + angle);
+		}
+		
+		return angle;
 	}
 
 // ****************************************************************************

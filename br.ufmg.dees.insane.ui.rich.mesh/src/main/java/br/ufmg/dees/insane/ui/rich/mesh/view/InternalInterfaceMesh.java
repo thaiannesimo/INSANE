@@ -75,6 +75,7 @@ import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
 import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.AxisSettingsCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.BreakRelativeCommand;
+import br.ufmg.dees.insane.ui.rich.mesh.view.command.CheckDataCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.CloseCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ColorsSettingsCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.DeleteCommand;
@@ -243,6 +244,8 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	private Command				cmdLoadingList			= new ModelLoadinglListCommand(this);
 
 	private Command				cmdListElements			= new ListElementsCommand(this);
+	
+	private Command				cmdCheckData			= new CheckDataCommand(this);
 
 // ****************************************************************************
 // Menu Itens
@@ -470,6 +473,9 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	private static JToolBar		secmatToolBar			= new JToolBar();
 	private static CmdButton	btnSectionList			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Section.gif")));
 	private static CmdButton	btnMaterialList			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Material.gif")));
+	
+	private static JToolBar		modelToolBar		   = new JToolBar();
+	private static CmdButton	btnCheckData           = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Settings16.gif")));
 
 // *****************************************************************************
 
@@ -649,7 +655,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 
 		ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
 
-		if (this.getController().getMeshModel().hasAttributes() == false) {
+		if (!this.getController().getMeshModel().hasAttributes()) {
 			tbs.add(getToolBarFile());
 			tbs.add(getToolBarSettings());
 			tbs.add(getToolBarMesh());
@@ -676,6 +682,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 			tbs.add(getToolBarLoads());
 			tbs.add(getToolBarNode());
 			tbs.add(getToolBarElement());
+			tbs.add(getToolBarModel());
 		}
 
 		return tbs;
@@ -829,6 +836,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 		itemListData.setText(bundle.getString("uiModel_DataStructute"));
 		itemCheckData.setText(bundle.getString("uiModel_CheckDate"));
 		itemBuiltFEM.setText(bundle.getString("uiModel_BuiltFEM"));
+		btnCheckData.setToolTipText(bundle.getString("uiModel_CheckDate"));
 
 		
 		// Menu Element
@@ -1417,7 +1425,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 		
 		menuModel.add(itemCheckData);
 		itemCheckData.removeListeners();
-		itemCheckData.setCommand(cmdInformation);
+		itemCheckData.setCommand(cmdCheckData);
 		itemCheckData.addActionListener(this);
 		
 		menuModel.add(itemBuiltFEM);
@@ -1582,6 +1590,22 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 		btnAddView.addActionListener(this);
 
 		return fileToolBar;
+	}
+	
+// ****************************************************************************
+
+	/** Makes the ToolBar Model with its components. */
+	private JToolBar getToolBarModel() {
+		modelToolBar.removeAll();
+		modelToolBar.setFloatable(true);
+		
+		modelToolBar.add(btnCheckData);
+		setDimensionButtons(btnCheckData);
+		btnCheckData.removeListeners();
+		btnCheckData.setCommand(cmdCheckData);
+		btnCheckData.addActionListener(this);
+		
+		return modelToolBar;
 	}
 
 // ****************************************************************************

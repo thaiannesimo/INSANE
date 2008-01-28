@@ -33,13 +33,13 @@ import java.util.ListIterator;
  * A class representing a load combination.
  * @author  Ferreira, Reginaldo & Pitangueira, Roque
  * @since  September 2003
- * @version 14/01/2008
+ * @version 26/01/2008
  */
 public class MeshLoadCombination implements Serializable {
 
-	private static final long				serialVersionUID	= 1L;
+	private static final long				serialVersionUID = 1L;
 	private String							label;
-	private final ArrayList<MeshLoadCase>	loadCases			= new ArrayList<MeshLoadCase>();
+	private ArrayList<MeshLoadCase>			loadCases	= new ArrayList<MeshLoadCase>();
 
 //  ****************************************************************************	
 	

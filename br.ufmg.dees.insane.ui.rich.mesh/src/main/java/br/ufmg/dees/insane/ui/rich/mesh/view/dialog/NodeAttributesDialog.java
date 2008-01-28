@@ -241,6 +241,14 @@ public class NodeAttributesDialog extends JDialog implements ActionListener {
 			enableKey[3] = false;
 			enableKey[4] = false;
 			enableKey[5] = false;
+		} else if (AnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg7"))  // Plane Stress or
+				|| AnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg8"))) { // Plane Strain
+			enableKey[0] = true;
+			enableKey[1] = true;
+			enableKey[2] = false;
+			enableKey[3] = false;
+			enableKey[4] = false;
+			enableKey[5] = true;
 		}
 
 		this.setTitle(bundle.getString("dlgNodeAttr_msg0") + "  /  " + bundle.getString("dlgAnalysis_msg0") + ":  " + AnalysisType);

@@ -26,6 +26,7 @@ import java.awt.event.ActionListener;
 import java.text.DecimalFormat;
 import java.text.NumberFormat;
 import java.util.ArrayList;
+import java.util.ListIterator;
 import java.util.Locale;
 import java.util.ResourceBundle;
 
@@ -44,6 +45,8 @@ import javax.swing.ScrollPaneConstants;
 import javax.swing.table.DefaultTableModel;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
 import br.ufmg.dees.insane.model.prep.mesh.section.MeshSection;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
@@ -345,13 +348,24 @@ public class ModelCrossSectionDialog extends JDialog implements ActionListener {
 	private void removeCrossSection() {
 		if (!meshModel.getSectionsList().isEmpty()) {
 			secIndex = tableSection.getSelectedRow();
-			String secName = meshModel.getSectionsList().get(secIndex).getLabel();
+			String sectionToRemove  = meshModel.getSectionsList().get(secIndex).getLabel();
 
 			int value;
-			value = JOptionPane.showConfirmDialog(this, bundle.getString("dlgCrossSec_msg6") + secName, bundle.getString("dlgAlertMsg1"), JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+			value = JOptionPane.showConfirmDialog(this, bundle.getString("dlgCrossSec_msg6") + sectionToRemove, bundle.getString("dlgAlertMsg1"), JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
 			if (value == JOptionPane.YES_OPTION) {
 				meshModel.getSectionsList().remove(secIndex);
 				updateSectionTable();
+				
+				HalfEdgeDataStructure dataStructure = this.meshModel.getDataStructure();
+				ListIterator<Face> itr = dataStructure.getFacesList().listIterator();
+				while (itr.hasNext()) {
+					Face face = itr.next();
+					String sectionId = (String) face.getValue("CROSSSECTION");
+					if (sectionId.equals(sectionToRemove)) { 
+						face.setValue("CROSSSECTION", bundle.getString("dlgCrossSec_msg26")); // Nenhuma
+					}
+				}
+				this.intFrame.getView().getDrawingArea().repaint();
 
 				if (meshModel.getSectionsList().isEmpty()) {
 					btnRemove.setEnabled(false);

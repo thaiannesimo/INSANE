@@ -67,15 +67,17 @@ public class OpEulerKFV {
 			ArrayList<Vertex> internalVertex = new ArrayList<Vertex>();
 
 			ArrayList<String> intVertexIdList = (ArrayList<String>) face.getValue("INTVERTEX");
-			for (int i = 0; i < intVertexIdList.size(); i++) {
-				Vertex v = dataStructure.getVertex(intVertexIdList.get(i));
-				internalVertex.add(v);
-			}
+			if (intVertexIdList != null) {
+				for (int i = 0; i < intVertexIdList.size(); i++) {
+					Vertex v = dataStructure.getVertex(intVertexIdList.get(i));
+					internalVertex.add(v);
+				}
 
-			for (int i = 0; i < internalVertex.size(); i++) {
-				Vertex v = internalVertex.get(i);
-				objectsRemoved.add(v);
-				dataStructure.removeVertexList(v);
+				for (int i = 0; i < internalVertex.size(); i++) {
+					Vertex v = internalVertex.get(i);
+					objectsRemoved.add(v);
+					dataStructure.removeVertexList(v);
+				}
 			}
 		}
 
