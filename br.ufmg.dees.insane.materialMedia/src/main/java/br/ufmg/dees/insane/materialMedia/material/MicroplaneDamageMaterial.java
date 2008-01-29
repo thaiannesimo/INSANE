@@ -28,9 +28,7 @@ package br.ufmg.dees.insane.materialMedia.material;
 import java.io.Serializable;
 import java.util.HashMap;
 
-import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
 import br.ufmg.dees.insane.util.IMatrix;
-import br.ufmg.dees.insane.util.IVector;
 
 /**
  * 
@@ -46,9 +44,6 @@ public abstract class MicroplaneDamageMaterial implements MicroplaneMaterial, Se
 
 	/** The values of this Material. */
 	private final HashMap<String, Double> materialValues;
-	
-	/** The corresponding tangential stress to the previous strain .*/ 
-	private double talCorrespEtult; 
 	
 	/**
 	 * Constructs a material used in the microplane constitutive model and sets its type to "MicroplaneDamageMaterial".
@@ -145,22 +140,6 @@ public abstract class MicroplaneDamageMaterial implements MicroplaneMaterial, Se
 	}
 	
 	/** 
-	 * Returns the corresponding tangential stress to the previous strain .
-	 * @return The corresponding tangential stress to the previous strain .
-	 */
-	public double gettalCorrespEtult() {
-		return (this.talCorrespEtult);
-	}
-	
-	/** 
-	 * Sets the value of the corresponding tangential stress to the previous strain .
-	 * @param value The corresponding tangential stress to the previous strain .
-	 */
-	public void settalCorrespEtult(double value) {
-		this.talCorrespEtult = value;
-	}
-	
-	/** 
 	 * Returns the initial volumetric elasticity module.
 	 * @return the initial volumetric elasticity module.
 	 */
@@ -251,30 +230,5 @@ public abstract class MicroplaneDamageMaterial implements MicroplaneMaterial, Se
 	 * @return The shear strain energy.
 	 */
 	public abstract double tanEnergy(double et1, double et2, double et3, HashMap<Object, Object> mp);
-	
-	/** 
-	 * Returns the vector that contains the volumetric stress and the constitutive module tangent volumetric.
-	 * @param m The matrix with the components of strain in the microplanes..
-	 * @param am The analysis model.
-	 * @return The vector that contains the volumetric stress and the constitutive module tangent volumetric.
-	 */
-	public abstract IVector checkVolLoading(IMatrix m, ContinuousPointModel am);
-	
-	/** 
-	 * Returns the vector that contains the deviatoric stress and the constitutive module tangent deviatoric.
-	 * @param m The matrix with the components of strain in the microplanes..
-	 * @param am The analysis model.
-	 * @return The vector that contains the deviatoric stress and the constitutive module tangent deviatoric.
-	 */
-	public abstract IVector checkDevLoading(IMatrix m, ContinuousPointModel am);
-	
-	/** 
-	 * Returns the vector of the tangential constitutive relation.
-	 * @param m The matrix with the components of strain in the microplanes.
-	 * @param am The analysis model.
-	 * @return The vector that contains the tangential stress and the constitutive module tangent tangential.
-	 */
-	public abstract IVector checkTanLoading(IMatrix m, ContinuousPointModel am);
-
 
 }

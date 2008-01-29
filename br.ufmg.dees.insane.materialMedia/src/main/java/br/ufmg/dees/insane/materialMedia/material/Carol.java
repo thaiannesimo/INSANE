@@ -27,9 +27,7 @@ package br.ufmg.dees.insane.materialMedia.material;
 
 import java.util.HashMap;
 
-import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
 import br.ufmg.dees.insane.util.IMatrix;
-import br.ufmg.dees.insane.util.IVector;
 
 /** 
  * A class representing Carol's material.
@@ -39,37 +37,6 @@ import br.ufmg.dees.insane.util.IVector;
 public class Carol extends MicroplaneDamageMaterial {
 
 	private static final long serialVersionUID = 1L;
-	
-	/** The maximum tangential strain.*/ 
-	private double gamaMax;
-	
-	/** The previous strain .*/ 
-	private double etult; 
-	
-	/** The maximum deviatoric strain.*/ 
-	private double devStrainMax; 
-	
-	/** The minimum deviatoric strain.*/ 
-	private double devStrainMin; 
-	
-	/** The corresponding desviatoric stress to the maximum desviatoric strain .*/ 
-	private double stressCorrespddesmax;
-	
-	/** The corresponding desviatoric stress to the minimum desviatoric strain .*/ 
-	private double stressCorrespddesmin;
-	
-	/** The maximum volumetric strain.*/ 
-	private double volStrainMax; 
-	
-	/** The minimum volumetric strain.*/ 
-	private double volStrainMin;
-	
-	/** The corresponding volumetric stress to the maximum volumetric strain .*/ 
-	private double stressCorrespdvolmax;
-	
-	/** The corresponding volumetric stress to the minimum volumetric strain .*/ 
-	private double stressCorrespdvolmin;
-
 
 	/**
 	 * Constructs a material used in the microplane constitutive model and sets its type to "Carol".
@@ -102,15 +69,6 @@ public class Carol extends MicroplaneDamageMaterial {
 	public Carol(double elast, double nu, double a1, double p1, double a, double b, double p, double q, double a2, double p2, double a3, double p3, double etaO, double ka, double a30) {
 		super();
 		this.setLabel("Carol");
-		this.gamaMax = 0.0;
-		this.settalCorrespEtult(0.0);
-		this.etult = 0.0;
-		this.devStrainMax = 0.0;
-		this.devStrainMin = 0.0;
-		this.stressCorrespddesmax = 0.0;
-		this.stressCorrespddesmin = 0.0;
-		this.volStrainMin = 0.0;
-		this.volStrainMax = 0.0;
 		this.setMaterialValues(Material.ELASTICITY, elast);
 		this.setMaterialValues(Material.POISSON, nu);
 		this.setMaterialValues(MicroplaneMaterial.ETAO, etaO);
@@ -348,145 +306,6 @@ public class Carol extends MicroplaneDamageMaterial {
 		eto.setElement(1, 1, aux);
 		eto.setElement(2, 2, aux);
 		return eto;
-	}
-	
-	/** {@inheritDoc} */
-	@Override
-	public IVector checkVolLoading(IMatrix m, ContinuousPointModel am) {
-		IVector volumetric = new IVector(2);
-		double volStress = 0.0;
-		double evTan = 0.0;
-		double tol = 700;
-		if ((m.getElement(0, 0) * m.getElement(0, 4) >= 0.0) && ((m.getElement(0, 0) - this.volStrainMax) * (m.getElement(0, 0) - this.volStrainMin) >= 0.0)) {
-			volStress = am.getDualInternalVariableOperator(this.getPs(m)).getElement(0, 0) * m.getElement(0, 0);
-			evTan = this.getEvo() * this.volDamageGrad(0.0, m.getElement(0, 0));
-		} else {
-			// tension
-			if (m.getElement(0, 0) >= 0.0) {
-				double evsec = this.stressCorrespdvolmax / this.volStrainMax;
-				volStress = evsec * m.getElement(0, 0);
-				evTan = evsec;
-			}
-			// compression
-			if (m.getElement(0, 0) < 0.0) {
-				volStress = this.stressCorrespdvolmin -  this.getEvo() * (this.volStrainMin - m.getElement(0, 0));
-				evTan = this.getEvo();
-				double h = this.volStrainMin - (this.stressCorrespdvolmin / this.getEvo());
-				if (volStress > 0.0) {
-					double c = Math.pow(Math.abs(m.getElement(0, 0) - h) / this.getMaterialValues(MicroplaneMaterial.A1), this.getMaterialValues(MicroplaneMaterial.P1));
-					if (c > tol) {
-						c = tol;
-					}
-					volStress = this.getEvo() * (m.getElement(0, 0) - h) * Math.exp(-c);
-					evTan = this.getEvo() * Math.exp(-c) - this.getEvo() * this.getMaterialValues(MicroplaneMaterial.P1) * c * Math.exp(-c);
-				}
-			}
-		}
-		if (m.getElement(0, 0) > this.volStrainMax) {
-			this.volStrainMax = m.getElement(0, 0);
-			this.stressCorrespdvolmax = volStress;
-		}
-		if (m.getElement(0, 0) < this.volStrainMin) {
-			this.volStrainMin = m.getElement(0, 0);
-			this.stressCorrespdvolmin = volStress;
-		}
-		volumetric.setElement(0, volStress);
-		volumetric.setElement(1, evTan);
-		return volumetric;
-	}
-	
-	/** {@inheritDoc} */
-	@Override
-	public IVector checkDevLoading(IMatrix m, ContinuousPointModel am) {
-		IVector deviatoric = new IVector(2);
-		double devStress = 0.0;
-		double edTan = 0.0;
-		double tol = 700;
-		if ((m.getElement(1, 0) * m.getElement(1, 4) >= 0.0) && ((m.getElement(1, 0) - this.devStrainMax) * (m.getElement(1, 0) - this.devStrainMin) >= 0.0)) {
-			devStress = am.getDualInternalVariableOperator(this.getPs(m)).getElement(1, 1) * m.getElement(1, 0);
-			edTan = this.getEdo() * this.devDamageGrad(0.0, m.getElement(1, 0));
-		} else {
-			// tension
-			if (m.getElement(1, 0) >= 0.0) {
-				double edsec = this.stressCorrespddesmax / this.devStrainMax;
-				devStress = edsec * m.getElement(1, 0);
-				edTan = edsec;
-			}
-			// compression
-			if (m.getElement(1, 0) < 0.0) {
-				devStress = this.stressCorrespddesmin -  this.getEdo() * (this.devStrainMin - m.getElement(1, 0));
-				edTan = this.getEdo();
-				double h = this.devStrainMin - (this.stressCorrespddesmin / this.getEdo());
-				if (devStress > 0.0) {
-					double c = Math.pow(Math.abs(m.getElement(1, 0) - h) / this.getMaterialValues(MicroplaneMaterial.A1), this.getMaterialValues(MicroplaneMaterial.P1));
-					if (c > tol) {
-						c = tol;
-					}
-					devStress = this.getEdo() * (m.getElement(1, 0) - h) * Math.exp(-c);
-					edTan = this.getEdo() * Math.exp(-c) - this.getEdo() * this.getMaterialValues(MicroplaneMaterial.P1) * c * Math.exp(-c);
-				}
-			}
-		}
-		if (m.getElement(1, 0) > this.devStrainMax) {
-			this.devStrainMax = m.getElement(1, 0);
-			this.stressCorrespddesmax = devStress;
-		}
-		if (m.getElement(1, 0) < this.devStrainMin) {
-			this.devStrainMin = m.getElement(1, 0);
-			this.stressCorrespddesmin = devStress;
-		}
-		deviatoric.setElement(0, devStress);
-		deviatoric.setElement(1, edTan);
-		return deviatoric;
-	}
-	
-	/** {@inheritDoc} */
-	@Override
-	public IVector checkTanLoading(IMatrix m, ContinuousPointModel am) {
-		double tal, x;
-		double etTan = 0.0;
-		x = this.getEto().getElement(0, 0) * m.getElement(2, 3) * this.tanDamage(m.getElement(2, 3), m.getElement(0, 0));
-		IVector constitutive = new IVector(4);
-		if ((m.getElement(2, 3) * m.getElement(2, 4) >= 0.0) && ((m.getElement(2, 3) - this.gamaMax) * m.getElement(2, 3) >= 0.0)) {
-			tal = this.getEto().getElement(0, 0) * m.getElement(2, 3) * this.tanDamage(m.getElement(2, 3), m.getElement(0, 0));
-			etTan = this.getEto().getElement(0, 0) * this.shearDamageGrad(m.getElement(2, 3), m.getElement(0, 0));
-			if (m.getElement(2, 3) == 0.0) {
-				constitutive.setElement(0, 0.0);
-				constitutive.setElement(1, 0.0);
-				constitutive.setElement(2, 0.0);
-			} else {
-				constitutive.setElement(0, tal / m.getElement(2, 3));
-				constitutive.setElement(1, tal / m.getElement(2, 3));
-				constitutive.setElement(2, tal / m.getElement(2, 3));
-			}
-		} else {
-			tal = this.gettalCorrespEtult() +  this.getEto().getElement(0, 0) * (m.getElement(2, 3) - this.etult);
-			etTan = this.getEto().getElement(0, 0);
-			if (tal < 0.0) {
-				tal = 0.0;
-				etTan = 0.0;
-			}
-			if (tal > x) {
-				this.gamaMax = m.getElement(2, 3);
-				tal = x;
-			}
-			if (m.getElement(2, 3) == 0.0) {
-				constitutive.setElement(0, 0.0);
-				constitutive.setElement(1, 0.0);
-				constitutive.setElement(2, 0.0);
-			} else {
-				constitutive.setElement(0, tal / m.getElement(2, 3));
-				constitutive.setElement(1, tal / m.getElement(2, 3));
-				constitutive.setElement(2, tal / m.getElement(2, 3));
-			}
-		}
-		if (m.getElement(2, 3) > this.gamaMax) {
-			this.gamaMax = m.getElement(2, 3);
-		}
-		this.etult = m.getElement(2, 3);
-		this.settalCorrespEtult(tal);
-		constitutive.setElement(3, etTan);
-		return constitutive;
 	}
 	
 }

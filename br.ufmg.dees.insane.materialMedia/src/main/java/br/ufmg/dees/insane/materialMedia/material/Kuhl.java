@@ -27,7 +27,6 @@ package br.ufmg.dees.insane.materialMedia.material;
 
 import java.util.HashMap;
 
-import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
 
@@ -303,25 +302,6 @@ public class Kuhl extends MicroplaneDamageMaterial {
 		eto.setElement(1, 1, aux);
 		eto.setElement(2, 2, aux);
 		return eto;
-	}
-	
-	/** {@inheritDoc} */
-	@Override
-	public IVector checkDevLoading(IMatrix m, ContinuousPointModel am) {
-		return null;	
-	}
-	
-	/** {@inheritDoc} */
-	@Override
-	public IVector checkVolLoading(IMatrix m,  ContinuousPointModel am) {
-		return null;	
-	}
-	
-	/** {@inheritDoc} */
-	@Override
-	public IVector checkTanLoading(IMatrix m,  ContinuousPointModel am) {
-		return null;
-	   
 	}
 
 }
