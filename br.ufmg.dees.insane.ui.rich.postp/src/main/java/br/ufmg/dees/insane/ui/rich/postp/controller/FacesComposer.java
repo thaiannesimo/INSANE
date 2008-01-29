@@ -86,7 +86,11 @@ public class FacesComposer implements Composable {
 	@Override
 	public synchronized void compose() {
 		if (meshVisualizable.isMeshOnOff()) {
-			facesCompose();
+			if (((PostpController) view.getController()).getVisibleFacesList().size() == 0) {
+				facesCompose();
+			} else {
+				facesComposeSelection();
+			}
 		}
 	}
 
@@ -98,15 +102,36 @@ public class FacesComposer implements Composable {
 		LinkedList<Face> faces = this.modelFemMesh.getFacesList();
 		for (int k = 0; k < faces.size(); k++) {
 			Face face = faces.get(k);
-			LinkedList<Vertex> verticesList = this.modelFemMesh.getVerticesFace(face);
-			ArrayList<IPoint3d> facePoints = new ArrayList<IPoint3d>();
-			for (int j = 0; j < verticesList.size(); j++) {
-				facePoints.add(verticesList.get(j).getCoords());
+			if (!faceVisualizable.getInvisibleList().contains(face)) {
+				LinkedList<Vertex> verticesList = this.modelFemMesh.getVerticesFace(face);
+				ArrayList<IPoint3d> facePoints = new ArrayList<IPoint3d>();
+				for (int j = 0; j < verticesList.size(); j++) {
+					facePoints.add(verticesList.get(j).getCoords());
+				}
+				FaceDraw draw = new FaceDraw(facePoints, this.view, face);
+				this.facesDraw.add(draw);
 			}
-			FaceDraw draw = new FaceDraw(facePoints, this.view, face);
-			this.facesDraw.add(draw);
 		}
+	}
 
+	/**
+	 * The method compose the faces.
+	 */
+	private synchronized void facesComposeSelection() {
+		facesDraw = new ArrayList<Draw>();
+		LinkedList<Face> faces = this.modelFemMesh.getFacesList();
+		for (int k = 0; k < faces.size(); k++) {
+			Face face = faces.get(k);
+			if (((PostpController) view.getController()).getVisibleFacesList().contains(face)) {
+				LinkedList<Vertex> verticesList = this.modelFemMesh.getVerticesFace(face);
+				ArrayList<IPoint3d> facePoints = new ArrayList<IPoint3d>();
+				for (int j = 0; j < verticesList.size(); j++) {
+					facePoints.add(verticesList.get(j).getCoords());
+				}
+				FaceDraw draw = new FaceDraw(facePoints, this.view, face);
+				this.facesDraw.add(draw);
+			}
+		}
 	}
 
 	/** {@inheritDoc} */
@@ -293,4 +318,3 @@ public class FacesComposer implements Composable {
 	}
 
 }
-

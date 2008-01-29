@@ -58,7 +58,6 @@ public class RestraintsComposer implements Composable {
 	private ArrayList<Draw> restraintsOnMeshStateDraw = new ArrayList<Draw>();
 	public static final String RESTRAINTS_COMPOSER = "RESTRAINTS_COMPOSER";
 	private LinkedList<Vertex> vertices;
-
 	private PostpViewState postpViewState;
 	private RestraintsVisualizable restraintsVisualizable;
 	private RestraintsStateVisualizable restraintsStateVisualizable;
@@ -89,11 +88,19 @@ public class RestraintsComposer implements Composable {
 	@Override
 	public void compose() {
 		if (this.restraintsVisualizable.isOn() && !this.postpViewState.isInAction()) {
-			restraintsCompose();
+			if (((PostpController) view.getController()).getVisibleVerticesList().size() == 0) {
+				restraintsCompose();
+			} else {
+				restraintsComposeSelection();
+			}
 		}
 
 		if (this.meshVisualizable.isMeshStateOnOff() && this.restraintsStateVisualizable.isOn() && !this.postpViewState.isInAction()) {
-			restraintsOnMeshStateCompose();
+			if (((PostpController) view.getController()).getVisibleVerticesList().size() == 0) {
+				restraintsOnMeshStateCompose();
+			} else {
+				restraintsOnMeshStateComposeSelection();
+			}
 		}
 
 	}
@@ -108,76 +115,165 @@ public class RestraintsComposer implements Composable {
 		Iterator<Vertex> itr = this.vertices.iterator();
 		while (itr.hasNext()) {
 			vertex = itr.next();
-			boolean rdx = false;
-			boolean rdy = false;
-			boolean rdz = false;
-			boolean rrx = false;
-			boolean rry = false;
-			boolean rrz = false;
+			if (!postpViewState.getVertexVisualizable().getInvisibleList().contains(vertex)) {
+				boolean rdx = false;
+				boolean rdy = false;
+				boolean rdz = false;
+				boolean rrx = false;
+				boolean rry = false;
+				boolean rrz = false;
 
-			// adding supports and springs
-			if (vertex.getValues().containsKey("RESTRAINTS-Dx")) {
-				rdx = (Boolean) vertex.getValue("RESTRAINTS-Dx");
-			}
-			if (vertex.getValues().containsKey("RESTRAINTS-Dy")) {
-				rdy = (Boolean) vertex.getValue("RESTRAINTS-Dy");
-			}
-			if (vertex.getValues().containsKey("RESTRAINTS-Dz")) {
-				rdz = (Boolean) vertex.getValue("RESTRAINTS-Dz");
+				// adding supports and springs
+				if (vertex.getValues().containsKey("RESTRAINTS-Dx")) {
+					rdx = (Boolean) vertex.getValue("RESTRAINTS-Dx");
+				}
+				if (vertex.getValues().containsKey("RESTRAINTS-Dy")) {
+					rdy = (Boolean) vertex.getValue("RESTRAINTS-Dy");
+				}
+				if (vertex.getValues().containsKey("RESTRAINTS-Dz")) {
+					rdz = (Boolean) vertex.getValue("RESTRAINTS-Dz");
+				}
+
+				if (vertex.getValues().containsKey("RESTRAINTS-Rx")) {
+					rrx = (Boolean) vertex.getValue("RESTRAINTS-Rx");
+				}
+
+				if (vertex.getValues().containsKey("RESTRAINTS-Ry")) {
+					rry = (Boolean) vertex.getValue("RESTRAINTS-Ry");
+				}
+				if (vertex.getValues().containsKey("RESTRAINTS-Rz")) {
+					rrz = (Boolean) vertex.getValue("RESTRAINTS-Rz");
+				}
+
+				// Restraints DX
+				if (rdx) {
+					Draw draw = new RestraintsDraw.DX(vertex.getCoords(), this.view, vertex);
+					draw.setRepresents(vertex);
+					restraintsDraw.add(draw);
+				}
+
+				// Restraints DY
+				if (rdy) {
+					Draw draw = new RestraintsDraw.DY(vertex.getCoords(), this.view, vertex);
+					draw.setRepresents(vertex);
+					restraintsDraw.add(draw);
+				}
+
+				// Restraints DZ
+				if (rdz) {
+					Draw draw = new RestraintsDraw.DZ(vertex.getCoords(), this.view, vertex);
+					draw.setRepresents(vertex);
+					restraintsDraw.add(draw);
+				}
+
+				// Restraint RX
+				if (rrx) {
+					Draw draw = new RestraintsDraw.RX(vertex.getCoords(), this.view, vertex);
+					draw.setRepresents(vertex);
+					restraintsDraw.add(draw);
+				}
+
+				// Restraint RY
+				if (rry) {
+					Draw draw = new RestraintsDraw.RY(vertex.getCoords(), this.view, vertex);
+					draw.setRepresents(vertex);
+					restraintsDraw.add(draw);
+				}
+
+				// Restraint RZ
+				if (rrz) {
+					Draw draw = new RestraintsDraw.RZ(vertex.getCoords(), this.view, vertex);
+					draw.setRepresents(vertex);
+					restraintsDraw.add(draw);
+				}
 			}
 
-			if (vertex.getValues().containsKey("RESTRAINTS-Rx")) {
-				rrx = (Boolean) vertex.getValue("RESTRAINTS-Rx");
+		} // end loop of vertices
+	}
+
+	/**
+	 * The method compose the restraints.
+	 */
+	private void restraintsComposeSelection() {
+		restraintsDraw = new ArrayList<Draw>();
+		Vertex vertex = new Vertex();
+
+		Iterator<Vertex> itr = this.vertices.iterator();
+		while (itr.hasNext()) {
+			vertex = itr.next();
+			if (((PostpController) view.getController()).getVisibleVerticesList().contains(vertex)) {
+				boolean rdx = false;
+				boolean rdy = false;
+				boolean rdz = false;
+				boolean rrx = false;
+				boolean rry = false;
+				boolean rrz = false;
+
+				// adding supports and springs
+				if (vertex.getValues().containsKey("RESTRAINTS-Dx")) {
+					rdx = (Boolean) vertex.getValue("RESTRAINTS-Dx");
+				}
+				if (vertex.getValues().containsKey("RESTRAINTS-Dy")) {
+					rdy = (Boolean) vertex.getValue("RESTRAINTS-Dy");
+				}
+				if (vertex.getValues().containsKey("RESTRAINTS-Dz")) {
+					rdz = (Boolean) vertex.getValue("RESTRAINTS-Dz");
+				}
+
+				if (vertex.getValues().containsKey("RESTRAINTS-Rx")) {
+					rrx = (Boolean) vertex.getValue("RESTRAINTS-Rx");
+				}
+
+				if (vertex.getValues().containsKey("RESTRAINTS-Ry")) {
+					rry = (Boolean) vertex.getValue("RESTRAINTS-Ry");
+				}
+				if (vertex.getValues().containsKey("RESTRAINTS-Rz")) {
+					rrz = (Boolean) vertex.getValue("RESTRAINTS-Rz");
+				}
+
+				// Restraints DX
+				if (rdx) {
+					Draw draw = new RestraintsDraw.DX(vertex.getCoords(), this.view, vertex);
+					draw.setRepresents(vertex);
+					restraintsDraw.add(draw);
+				}
+
+				// Restraints DY
+				if (rdy) {
+					Draw draw = new RestraintsDraw.DY(vertex.getCoords(), this.view, vertex);
+					draw.setRepresents(vertex);
+					restraintsDraw.add(draw);
+				}
+
+				// Restraints DZ
+				if (rdz) {
+					Draw draw = new RestraintsDraw.DZ(vertex.getCoords(), this.view, vertex);
+					draw.setRepresents(vertex);
+					restraintsDraw.add(draw);
+				}
+
+				// Restraint RX
+				if (rrx) {
+					Draw draw = new RestraintsDraw.RX(vertex.getCoords(), this.view, vertex);
+					draw.setRepresents(vertex);
+					restraintsDraw.add(draw);
+				}
+
+				// Restraint RY
+				if (rry) {
+					Draw draw = new RestraintsDraw.RY(vertex.getCoords(), this.view, vertex);
+					draw.setRepresents(vertex);
+					restraintsDraw.add(draw);
+				}
+
+				// Restraint RZ
+				if (rrz) {
+					Draw draw = new RestraintsDraw.RZ(vertex.getCoords(), this.view, vertex);
+					draw.setRepresents(vertex);
+					restraintsDraw.add(draw);
+				}
 			}
 
-			if (vertex.getValues().containsKey("RESTRAINTS-Ry")) {
-				rry = (Boolean) vertex.getValue("RESTRAINTS-Ry");
-			}
-			if (vertex.getValues().containsKey("RESTRAINTS-Rz")) {
-				rrz = (Boolean) vertex.getValue("RESTRAINTS-Rz");
-			}
-
-			// Restraints DX
-			if (rdx) {
-				Draw draw = new RestraintsDraw.DX(vertex.getCoords(), this.view, vertex);
-				draw.setRepresents(vertex);
-				restraintsDraw.add(draw);
-			}
-
-			// Restraints DY
-			if (rdy) {
-				Draw draw = new RestraintsDraw.DY(vertex.getCoords(), this.view, vertex);
-				draw.setRepresents(vertex);
-				restraintsDraw.add(draw);
-			}
-
-			// Restraints DZ
-			if (rdz) {
-				Draw draw = new RestraintsDraw.DZ(vertex.getCoords(), this.view, vertex);
-				draw.setRepresents(vertex);
-				restraintsDraw.add(draw);
-			}
-
-			// Restraint RX
-			if (rrx) {
-				Draw draw = new RestraintsDraw.RX(vertex.getCoords(), this.view, vertex);
-				draw.setRepresents(vertex);
-				restraintsDraw.add(draw);
-			}
-
-			// Restraint RY
-			if (rry) {
-				Draw draw = new RestraintsDraw.RY(vertex.getCoords(), this.view, vertex);
-				draw.setRepresents(vertex);
-				restraintsDraw.add(draw);
-			}
-
-			// Restraint RZ
-			if (rrz) {
-				Draw draw = new RestraintsDraw.RZ(vertex.getCoords(), this.view, vertex);
-				draw.setRepresents(vertex);
-				restraintsDraw.add(draw);
-			}
 		} // end loop of vertices
 	}
 
@@ -191,89 +287,191 @@ public class RestraintsComposer implements Composable {
 		Iterator<Vertex> itr = this.vertices.iterator();
 		while (itr.hasNext()) {
 			vertex = itr.next();
-			boolean rdx = false;
-			boolean rdy = false;
-			boolean rdz = false;
-			boolean rrx = false;
-			boolean rry = false;
-			boolean rrz = false;
+			if (!postpViewState.getVertexVisualizable().getInvisibleList().contains(vertex)) {
+				boolean rdx = false;
+				boolean rdy = false;
+				boolean rdz = false;
+				boolean rrx = false;
+				boolean rry = false;
+				boolean rrz = false;
 
-			// adding supports and springs
-			if (vertex.getValues().containsKey("RESTRAINTS-Dx")) {
-				rdx = (Boolean) vertex.getValue("RESTRAINTS-Dx");
-			}
-			if (vertex.getValues().containsKey("RESTRAINTS-Dy")) {
-				rdy = (Boolean) vertex.getValue("RESTRAINTS-Dy");
-			}
-			if (vertex.getValues().containsKey("RESTRAINTS-Dz")) {
-				rdz = (Boolean) vertex.getValue("RESTRAINTS-Dz");
+				// adding supports and springs
+				if (vertex.getValues().containsKey("RESTRAINTS-Dx")) {
+					rdx = (Boolean) vertex.getValue("RESTRAINTS-Dx");
+				}
+				if (vertex.getValues().containsKey("RESTRAINTS-Dy")) {
+					rdy = (Boolean) vertex.getValue("RESTRAINTS-Dy");
+				}
+				if (vertex.getValues().containsKey("RESTRAINTS-Dz")) {
+					rdz = (Boolean) vertex.getValue("RESTRAINTS-Dz");
+				}
+
+				if (vertex.getValues().containsKey("RESTRAINTS-Rx")) {
+					rrx = (Boolean) vertex.getValue("RESTRAINTS-Rx");
+				}
+
+				if (vertex.getValues().containsKey("RESTRAINTS-Ry")) {
+					rry = (Boolean) vertex.getValue("RESTRAINTS-Ry");
+				}
+				if (vertex.getValues().containsKey("RESTRAINTS-Rz")) {
+					rrz = (Boolean) vertex.getValue("RESTRAINTS-Rz");
+				}
+
+				double xv = 0.0;
+				double yv = 0.0;
+				double zv = 0.0;
+
+				if (vertex.getKeys().contains(meshVisualizable.getXKey())) {
+					xv = vertex.getCoords().getX() + ((Double) vertex.getValue(meshVisualizable.getXKey())).doubleValue() * meshVisualizable.getXScale();
+				}
+				if (vertex.getKeys().contains(meshVisualizable.getYKey())) {
+					yv = vertex.getCoords().getY() + ((Double) vertex.getValue(meshVisualizable.getYKey())).doubleValue() * meshVisualizable.getYScale();
+				}
+				if (vertex.getKeys().contains(meshVisualizable.getZKey())) {
+					zv = vertex.getCoords().getZ() + ((Double) vertex.getValue(meshVisualizable.getZKey())).doubleValue() * meshVisualizable.getZScale();
+				}
+
+				// Restraints DX
+				if (rdx) {
+					Draw draw = new RestraintsDraw.DX(new IPoint3d(xv, yv, zv), this.view, vertex);
+					draw.setRepresents(vertex);
+					restraintsDraw.add(draw);
+				}
+
+				// Restraints DY
+				if (rdy) {
+					Draw draw = new RestraintsDraw.DY(new IPoint3d(xv, yv, zv), this.view, vertex);
+					draw.setRepresents(vertex);
+					restraintsDraw.add(draw);
+				}
+
+				// Restraints DZ
+				if (rdz) {
+					Draw draw = new RestraintsDraw.DZ(new IPoint3d(xv, yv, zv), this.view, vertex);
+					draw.setRepresents(vertex);
+					restraintsDraw.add(draw);
+				}
+
+				// Restraint RX
+				if (rrx) {
+					Draw draw = new RestraintsDraw.RX(new IPoint3d(xv, yv, zv), this.view, vertex);
+					draw.setRepresents(vertex);
+					restraintsDraw.add(draw);
+				}
+
+				// Restraint RY
+				if (rry) {
+					Draw draw = new RestraintsDraw.RY(new IPoint3d(xv, yv, zv), this.view, vertex);
+					draw.setRepresents(vertex);
+					restraintsDraw.add(draw);
+				}
+
+				// Restraint RZ
+				if (rrz) {
+					Draw draw = new RestraintsDraw.RZ(new IPoint3d(xv, yv, zv), this.view, vertex);
+					draw.setRepresents(vertex);
+					restraintsDraw.add(draw);
+				}
 			}
 
-			if (vertex.getValues().containsKey("RESTRAINTS-Rx")) {
-				rrx = (Boolean) vertex.getValue("RESTRAINTS-Rx");
-			}
+		} // end loop of vertices
 
-			if (vertex.getValues().containsKey("RESTRAINTS-Ry")) {
-				rry = (Boolean) vertex.getValue("RESTRAINTS-Ry");
-			}
-			if (vertex.getValues().containsKey("RESTRAINTS-Rz")) {
-				rrz = (Boolean) vertex.getValue("RESTRAINTS-Rz");
-			}
+	}
 
-			double xv = 0.0;
-			double yv = 0.0;
-			double zv = 0.0;
+	/**
+	 * The method compose the restraints on mesh state.
+	 */
+	private void restraintsOnMeshStateComposeSelection() {
+		restraintsOnMeshStateDraw = new ArrayList<Draw>();
+		Vertex vertex = new Vertex();
+		if (((PostpController) view.getController()).getVisibleVerticesList().contains(vertex)) {
+			Iterator<Vertex> itr = this.vertices.iterator();
+			while (itr.hasNext()) {
+				vertex = itr.next();
+				boolean rdx = false;
+				boolean rdy = false;
+				boolean rdz = false;
+				boolean rrx = false;
+				boolean rry = false;
+				boolean rrz = false;
 
-			if (vertex.getKeys().contains(meshVisualizable.getXKey())) {
-				xv = vertex.getCoords().getX() + ((Double) vertex.getValue(meshVisualizable.getXKey())).doubleValue() * meshVisualizable.getXScale();
-			}
-			if (vertex.getKeys().contains(meshVisualizable.getYKey())) {
-				yv = vertex.getCoords().getY() + ((Double) vertex.getValue(meshVisualizable.getYKey())).doubleValue() * meshVisualizable.getYScale();
-			}
-			if (vertex.getKeys().contains(meshVisualizable.getZKey())) {
-				zv = vertex.getCoords().getZ() + ((Double) vertex.getValue(meshVisualizable.getZKey())).doubleValue() * meshVisualizable.getZScale();
-			}
+				// adding supports and springs
+				if (vertex.getValues().containsKey("RESTRAINTS-Dx")) {
+					rdx = (Boolean) vertex.getValue("RESTRAINTS-Dx");
+				}
+				if (vertex.getValues().containsKey("RESTRAINTS-Dy")) {
+					rdy = (Boolean) vertex.getValue("RESTRAINTS-Dy");
+				}
+				if (vertex.getValues().containsKey("RESTRAINTS-Dz")) {
+					rdz = (Boolean) vertex.getValue("RESTRAINTS-Dz");
+				}
 
-			// Restraints DX
-			if (rdx) {
-				Draw draw = new RestraintsDraw.DX(new IPoint3d(xv, yv, zv), this.view, vertex);
-				draw.setRepresents(vertex);
-				restraintsDraw.add(draw);
-			}
+				if (vertex.getValues().containsKey("RESTRAINTS-Rx")) {
+					rrx = (Boolean) vertex.getValue("RESTRAINTS-Rx");
+				}
 
-			// Restraints DY
-			if (rdy) {
-				Draw draw = new RestraintsDraw.DY(new IPoint3d(xv, yv, zv), this.view, vertex);
-				draw.setRepresents(vertex);
-				restraintsDraw.add(draw);
-			}
+				if (vertex.getValues().containsKey("RESTRAINTS-Ry")) {
+					rry = (Boolean) vertex.getValue("RESTRAINTS-Ry");
+				}
+				if (vertex.getValues().containsKey("RESTRAINTS-Rz")) {
+					rrz = (Boolean) vertex.getValue("RESTRAINTS-Rz");
+				}
 
-			// Restraints DZ
-			if (rdz) {
-				Draw draw = new RestraintsDraw.DZ(new IPoint3d(xv, yv, zv), this.view, vertex);
-				draw.setRepresents(vertex);
-				restraintsDraw.add(draw);
-			}
+				double xv = 0.0;
+				double yv = 0.0;
+				double zv = 0.0;
 
-			// Restraint RX
-			if (rrx) {
-				Draw draw = new RestraintsDraw.RX(new IPoint3d(xv, yv, zv), this.view, vertex);
-				draw.setRepresents(vertex);
-				restraintsDraw.add(draw);
-			}
+				if (vertex.getKeys().contains(meshVisualizable.getXKey())) {
+					xv = vertex.getCoords().getX() + ((Double) vertex.getValue(meshVisualizable.getXKey())).doubleValue() * meshVisualizable.getXScale();
+				}
+				if (vertex.getKeys().contains(meshVisualizable.getYKey())) {
+					yv = vertex.getCoords().getY() + ((Double) vertex.getValue(meshVisualizable.getYKey())).doubleValue() * meshVisualizable.getYScale();
+				}
+				if (vertex.getKeys().contains(meshVisualizable.getZKey())) {
+					zv = vertex.getCoords().getZ() + ((Double) vertex.getValue(meshVisualizable.getZKey())).doubleValue() * meshVisualizable.getZScale();
+				}
 
-			// Restraint RY
-			if (rry) {
-				Draw draw = new RestraintsDraw.RY(new IPoint3d(xv, yv, zv), this.view, vertex);
-				draw.setRepresents(vertex);
-				restraintsDraw.add(draw);
-			}
+				// Restraints DX
+				if (rdx) {
+					Draw draw = new RestraintsDraw.DX(new IPoint3d(xv, yv, zv), this.view, vertex);
+					draw.setRepresents(vertex);
+					restraintsDraw.add(draw);
+				}
 
-			// Restraint RZ
-			if (rrz) {
-				Draw draw = new RestraintsDraw.RZ(new IPoint3d(xv, yv, zv), this.view, vertex);
-				draw.setRepresents(vertex);
-				restraintsDraw.add(draw);
+				// Restraints DY
+				if (rdy) {
+					Draw draw = new RestraintsDraw.DY(new IPoint3d(xv, yv, zv), this.view, vertex);
+					draw.setRepresents(vertex);
+					restraintsDraw.add(draw);
+				}
+
+				// Restraints DZ
+				if (rdz) {
+					Draw draw = new RestraintsDraw.DZ(new IPoint3d(xv, yv, zv), this.view, vertex);
+					draw.setRepresents(vertex);
+					restraintsDraw.add(draw);
+				}
+
+				// Restraint RX
+				if (rrx) {
+					Draw draw = new RestraintsDraw.RX(new IPoint3d(xv, yv, zv), this.view, vertex);
+					draw.setRepresents(vertex);
+					restraintsDraw.add(draw);
+				}
+
+				// Restraint RY
+				if (rry) {
+					Draw draw = new RestraintsDraw.RY(new IPoint3d(xv, yv, zv), this.view, vertex);
+					draw.setRepresents(vertex);
+					restraintsDraw.add(draw);
+				}
+
+				// Restraint RZ
+				if (rrz) {
+					Draw draw = new RestraintsDraw.RZ(new IPoint3d(xv, yv, zv), this.view, vertex);
+					draw.setRepresents(vertex);
+					restraintsDraw.add(draw);
+				}
 			}
 
 		} // end loop of vertices
@@ -355,4 +553,3 @@ public class RestraintsComposer implements Composable {
 	}
 
 }
-

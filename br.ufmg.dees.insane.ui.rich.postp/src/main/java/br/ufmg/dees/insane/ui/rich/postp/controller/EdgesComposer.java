@@ -82,9 +82,36 @@ public class EdgesComposer implements Composable {
 	@Override
 	public synchronized void compose() {
 		if (meshVisualizable.isMeshOnOff()) {
-			edgesDraw = new ArrayList<Draw>();
-			for (int i = 0; i < this.edges.size(); i++) {
-				Edge edge = this.edges.get(i);
+			if (((PostpController) view.getController()).getVisibleEdgesList().size() == 0) {
+				edgesCompose();
+			} else {
+				edgesComposeSelection();
+			}
+		}
+	}
+
+	/**
+	 * Compose edges.
+	 */
+	private synchronized void edgesCompose() {
+		edgesDraw = new ArrayList<Draw>();
+		for (int i = 0; i < this.edges.size(); i++) {
+			Edge edge = this.edges.get(i);
+			if (!edgeVisualizable.getInvisibleList().contains(edge)) {
+				LineDraw line = new LineDraw(edge.getVStart().getCoords(), edge.getVEnd().getCoords(), this.view, edge);
+				edgesDraw.add(line);
+			}
+		}
+	}
+
+	/**
+	 * Compose edges.
+	 */
+	private synchronized void edgesComposeSelection() {
+		edgesDraw = new ArrayList<Draw>();
+		for (int i = 0; i < this.edges.size(); i++) {
+			Edge edge = this.edges.get(i);
+			if (((PostpController) view.getController()).getVisibleEdgesList().contains(edge)) {
 				LineDraw line = new LineDraw(edge.getVStart().getCoords(), edge.getVEnd().getCoords(), this.view, edge);
 				edgesDraw.add(line);
 			}
@@ -157,4 +184,3 @@ public class EdgesComposer implements Composable {
 	}
 
 }
-

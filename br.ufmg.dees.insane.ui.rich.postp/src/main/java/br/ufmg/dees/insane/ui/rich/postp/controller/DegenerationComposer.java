@@ -83,7 +83,11 @@ public class DegenerationComposer implements Composable {
 	@Override
 	public void compose() {
 		if (degenerationVisualizable.isOn()) {
-			composeDegenenrationDraw();
+			if (((PostpController) view.getController()).getVisibleVerticesList().size() == 0) {
+				composeDegenenrationDraw();
+			} else {
+				composeDegenenrationSelection();
+			}
 		}
 	}
 
@@ -95,19 +99,47 @@ public class DegenerationComposer implements Composable {
 		IMatrix m = view.getViewState().getGeoTransform().getMatrix();
 		for (int i = 0; i < this.degenerations.size(); i++) {
 			Vertex dg = this.degenerations.get(i);
-			IMatrix pt = new IMatrix(1, 4);
-			pt.setElement(0, 0, (dg.getCoords()).getX());
-			pt.setElement(0, 1, (dg.getCoords()).getY());
-			pt.setElement(0, 2, (dg.getCoords()).getZ());
-			pt.setElement(0, 3, 1);
-			pt.mul(m);
+			if (!degenerationVisualizable.getInvisibleList().contains(dg)) {
+				IMatrix pt = new IMatrix(1, 4);
+				pt.setElement(0, 0, (dg.getCoords()).getX());
+				pt.setElement(0, 1, (dg.getCoords()).getY());
+				pt.setElement(0, 2, (dg.getCoords()).getZ());
+				pt.setElement(0, 3, 1);
+				pt.mul(m);
 
-			double x = pt.getElement(0, 0);
-			double y = pt.getElement(0, 1);
-			// double z = pt.getElement(0,2);
-			MarkDraw point = new MarkDraw(((PostpView) this.view).getDrawingArea().getViewPoint(x, y), "POINT", 3, (byte) 1, (byte) 10, this.degenerations.get(i));
-			point.setRepresents(this.degenerations.get(i));
-			degenerationDraw.add(point);
+				double x = pt.getElement(0, 0);
+				double y = pt.getElement(0, 1);
+				// double z = pt.getElement(0,2);
+				MarkDraw point = new MarkDraw(((PostpView) this.view).getDrawingArea().getViewPoint(x, y), "POINT", 3, (byte) 1, (byte) 10, this.degenerations.get(i));
+				point.setRepresents(this.degenerations.get(i));
+				degenerationDraw.add(point);
+			}
+		}
+	}
+
+	/**
+	 * The method compose the degeneration draw.
+	 */
+	private void composeDegenenrationSelection() {
+		degenerationDraw = new ArrayList<Draw>();
+		IMatrix m = view.getViewState().getGeoTransform().getMatrix();
+		for (int i = 0; i < this.degenerations.size(); i++) {
+			Vertex dg = this.degenerations.get(i);
+			if (((PostpController) view.getController()).getVisibleVerticesList().contains(dg)) {
+				IMatrix pt = new IMatrix(1, 4);
+				pt.setElement(0, 0, (dg.getCoords()).getX());
+				pt.setElement(0, 1, (dg.getCoords()).getY());
+				pt.setElement(0, 2, (dg.getCoords()).getZ());
+				pt.setElement(0, 3, 1);
+				pt.mul(m);
+
+				double x = pt.getElement(0, 0);
+				double y = pt.getElement(0, 1);
+				// double z = pt.getElement(0,2);
+				MarkDraw point = new MarkDraw(((PostpView) this.view).getDrawingArea().getViewPoint(x, y), "POINT", 3, (byte) 1, (byte) 10, this.degenerations.get(i));
+				point.setRepresents(this.degenerations.get(i));
+				degenerationDraw.add(point);
+			}
 		}
 	}
 
@@ -128,7 +160,7 @@ public class DegenerationComposer implements Composable {
 		// Drawing the gaussMarks
 		g.setStroke(new BasicStroke(1.0f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
 		g.setColor(Color.CYAN);
-		for (int i = 0; i < this.degenerations.size(); i++) {
+		for (int i = 0; i < this.degenerationDraw.size(); i++) {
 
 			Vertex dg = this.degenerations.get(i);
 			MarkDraw gaussMark = ((MarkDraw) degenerationDraw.get(i));
@@ -240,4 +272,3 @@ public class DegenerationComposer implements Composable {
 	}
 
 }
-

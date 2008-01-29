@@ -36,6 +36,7 @@ import java.util.ListIterator;
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.visualizable.VertexStateVisualizable;
+import br.ufmg.dees.insane.commons.visualizable.VertexVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.MarkDraw;
@@ -58,6 +59,7 @@ public class VerticesStateComposer implements Composable {
 	public static final String VERTICES_COMPOSER = "VERTICES_COMPOSER";
 	private LinkedList<Vertex> vertices;
 	private VertexStateVisualizable vertexStateVisualizable;
+	private VertexVisualizable vertexVisualizable;
 	private MeshVisualizable meshVisualizable;
 
 	/**
@@ -76,6 +78,7 @@ public class VerticesStateComposer implements Composable {
 		this.view = view;
 		this.vertices = vertices;
 		this.vertexStateVisualizable = ((PostpViewState) view.getViewState()).getVertexStateVisualizable();
+		this.vertexVisualizable = ((PostpViewState) view.getViewState()).getVertexVisualizable();
 		this.meshVisualizable = ((PostpViewState) view.getViewState()).getMeshVisualizable();
 	}
 
@@ -83,7 +86,12 @@ public class VerticesStateComposer implements Composable {
 	@Override
 	public synchronized void compose() {
 		if (this.meshVisualizable.isMeshStateOnOff() && vertexStateVisualizable.isOn()) {
-			composeVerticesStateDraw();
+			if (((PostpController) view.getController()).getVisibleVerticesList().size() == 0) {
+				composeVerticesStateDraw();
+			} else {
+				composeVerticesStateSelection();
+			}
+			
 		}
 	}
 
@@ -99,30 +107,70 @@ public class VerticesStateComposer implements Composable {
 		// Creating the deformed vertices draws
 		for (int i = 0; i < this.vertices.size(); i++) {
 			Vertex vertex = this.vertices.get(i);
-			if ((Double) vertex.getValue(keyX) == null) {
-				vertex.setValue(keyX, new Double(0));
-			}
-			if ((Double) vertex.getValue(keyY) == null) {
-				vertex.setValue(keyY, new Double(0));
-			}
-			if ((Double) vertex.getValue(keyZ) == null) {
-				vertex.setValue(keyZ, new Double(0));
-			}
+			if (!vertexVisualizable.getInvisibleList().contains(vertex)) {
+				if ((Double) vertex.getValue(keyX) == null) {
+					vertex.setValue(keyX, new Double(0));
+				}
+				if ((Double) vertex.getValue(keyY) == null) {
+					vertex.setValue(keyY, new Double(0));
+				}
+				if ((Double) vertex.getValue(keyZ) == null) {
+					vertex.setValue(keyZ, new Double(0));
+				}
 
-			double x = vertex.getCoords().getX() + ((Double) vertex.getValue(meshVisualizable.getXKey())).doubleValue() * meshVisualizable.getXScale();
-			double y = vertex.getCoords().getY() + ((Double) vertex.getValue(meshVisualizable.getYKey())).doubleValue() * meshVisualizable.getYScale();
-			double z = vertex.getCoords().getZ() + ((Double) vertex.getValue(meshVisualizable.getZKey())).doubleValue() * meshVisualizable.getZScale();
+				double x = vertex.getCoords().getX() + ((Double) vertex.getValue(meshVisualizable.getXKey())).doubleValue() * meshVisualizable.getXScale();
+				double y = vertex.getCoords().getY() + ((Double) vertex.getValue(meshVisualizable.getYKey())).doubleValue() * meshVisualizable.getYScale();
+				double z = vertex.getCoords().getZ() + ((Double) vertex.getValue(meshVisualizable.getZKey())).doubleValue() * meshVisualizable.getZScale();
 
-			IMatrix pt = new IMatrix(1, 4);
-			pt.setElement(0, 0, x);
-			pt.setElement(0, 1, y);
-			pt.setElement(0, 2, z);
-			pt.setElement(0, 3, 1);
-			pt.mul(m);
-			MarkDraw point = new MarkDraw(((PostpView) this.view).getDrawingArea().getViewPoint(pt.getElement(0, 0), pt.getElement(0, 1)), "POINT", 3, (byte) 1, (byte) 10);
-			verticesStateDraw.add(point);
+				IMatrix pt = new IMatrix(1, 4);
+				pt.setElement(0, 0, x);
+				pt.setElement(0, 1, y);
+				pt.setElement(0, 2, z);
+				pt.setElement(0, 3, 1);
+				pt.mul(m);
+				MarkDraw point = new MarkDraw(((PostpView) this.view).getDrawingArea().getViewPoint(pt.getElement(0, 0), pt.getElement(0, 1)), "POINT", 3, (byte) 1, (byte) 10);
+				verticesStateDraw.add(point);
+			}
 		}
+	}
+	
+	/**
+	 * The method compose the vertices state draws.
+	 */
+	private synchronized void composeVerticesStateSelection() {
+		String keyX = meshVisualizable.getXKey();
+		String keyY = meshVisualizable.getYKey();
+		String keyZ = meshVisualizable.getZKey();
+		verticesStateDraw = new ArrayList<Draw>();
+		IMatrix m = view.getViewState().getGeoTransform().getMatrix();
+		// Creating the deformed vertices draws
+		for (int i = 0; i < this.vertices.size(); i++) {
+			Vertex vertex = this.vertices.get(i);
+			if (((PostpController) view.getController()).getVisibleVerticesList().contains(vertex)) {
+				if ((Double) vertex.getValue(keyX) == null) {
+					vertex.setValue(keyX, new Double(0));
+				}
+				if ((Double) vertex.getValue(keyY) == null) {
+					vertex.setValue(keyY, new Double(0));
+				}
+				if ((Double) vertex.getValue(keyZ) == null) {
+					vertex.setValue(keyZ, new Double(0));
+				}
 
+				double x = vertex.getCoords().getX() + ((Double) vertex.getValue(meshVisualizable.getXKey())).doubleValue() * meshVisualizable.getXScale();
+				double y = vertex.getCoords().getY() + ((Double) vertex.getValue(meshVisualizable.getYKey())).doubleValue() * meshVisualizable.getYScale();
+				double z = vertex.getCoords().getZ() + ((Double) vertex.getValue(meshVisualizable.getZKey())).doubleValue() * meshVisualizable.getZScale();
+
+				IMatrix pt = new IMatrix(1, 4);
+				pt.setElement(0, 0, x);
+				pt.setElement(0, 1, y);
+				pt.setElement(0, 2, z);
+				pt.setElement(0, 3, 1);
+				pt.mul(m);
+				MarkDraw point = new MarkDraw(((PostpView) this.view).getDrawingArea().getViewPoint(pt.getElement(0, 0), pt.getElement(0, 1)), "POINT", 3, (byte) 1, (byte) 10);
+				verticesStateDraw.add(point);
+			}
+		}
 	}
 
 	/** {@inheritDoc} */

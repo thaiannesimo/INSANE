@@ -217,7 +217,7 @@ public class ContoursElementResultsComposer implements Composable {
 		}
 
 	}
-
+	
 	/**
 	 * The method compose the elements contours.
 	 */

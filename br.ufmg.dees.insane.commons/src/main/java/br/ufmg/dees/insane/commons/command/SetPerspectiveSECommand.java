@@ -42,7 +42,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
  */
 public class SetPerspectiveSECommand implements Command {
 	
-	private final InternalInterface intFrame;
+	private InternalInterface parent;
 	private InsaneInterface frame;
 	
 	/**
@@ -50,15 +50,23 @@ public class SetPerspectiveSECommand implements Command {
 	 * @param parent The parent InternalInterface
 	 */
 	public SetPerspectiveSECommand(InternalInterface parent) {
-		this.intFrame = parent;
+		this.parent = parent;
+	}
+	
+	
+	/**
+	 * The Constructor method for this class.
+	 */
+	public SetPerspectiveSECommand() {
+
 	}
 	
 	/** The execute method. */
 	public void execute() {
-		this.frame = (InsaneInterface) intFrame.getOwner();
+		this.frame = (InsaneInterface) parent.getOwner();
 		
-		Controller controller = intFrame.getView().getController();
-		ViewState viewState = intFrame.getView().getViewState();
+		Controller controller = parent.getView().getController();
+		ViewState viewState = parent.getView().getViewState();
 		
 		Vertex baricenter = controller.computeBarycenter();
 		
@@ -77,10 +85,10 @@ public class SetPerspectiveSECommand implements Command {
 		viewState.getGeoTransform().addTransformation(translation2);
 		
 		controller.compose();
-		intFrame.getView().getDrawingArea().repaint();
+		parent.getView().getDrawingArea().repaint();
 		
 		viewState.setSnap(false);
-		intFrame.getView().getDrawingArea().setSnap(false);
+		parent.getView().getDrawingArea().setSnap(false);
 		frame.getStatusBar().setStateButtons();
 	}
 	
@@ -95,6 +103,20 @@ public class SetPerspectiveSECommand implements Command {
 	 * Impossible to redo - Not implemented.
 	 */
 	public void redo() {
+	}
+
+	/**The method return the getParent.
+	 * @return the parent
+	 */
+	public InternalInterface getParent() {
+		return parent;
+	}
+
+	/**The method sets the InternalInterface.
+	 * @param parent the parent to set
+	 */
+	public void setParent(InternalInterface parent) {
+		this.parent = parent;
 	}
 	
 }

@@ -81,7 +81,11 @@ public class VerticesComposer implements Composable {
 	@Override
 	public synchronized void compose() {
 		if (vertexVisualizable.isOn()) {
-			composeVerticesDraw();
+			if (((PostpController) view.getController()).getVisibleVerticesList().size() == 0) {
+				composeVerticesDraw();
+			} else {
+				composeVerticesSelection();
+			}
 		}
 	}
 
@@ -93,19 +97,47 @@ public class VerticesComposer implements Composable {
 		IMatrix m = view.getViewState().getGeoTransform().getMatrix();
 		for (int i = 0; i < this.vertices.size(); i++) {
 			Vertex vertex = this.vertices.get(i);
-			IMatrix pt = new IMatrix(1, 4);
-			pt.setElement(0, 0, (vertex.getCoords()).getX());
-			pt.setElement(0, 1, (vertex.getCoords()).getY());
-			pt.setElement(0, 2, (vertex.getCoords()).getZ());
-			pt.setElement(0, 3, 1);
-			pt.mul(m);
+			if (!vertexVisualizable.getInvisibleList().contains(vertex)) {
+				IMatrix pt = new IMatrix(1, 4);
+				pt.setElement(0, 0, (vertex.getCoords()).getX());
+				pt.setElement(0, 1, (vertex.getCoords()).getY());
+				pt.setElement(0, 2, (vertex.getCoords()).getZ());
+				pt.setElement(0, 3, 1);
+				pt.mul(m);
 
-			double x = pt.getElement(0, 0);
-			double y = pt.getElement(0, 1);
-			// double z = pt.getElement(0,2);
-			MarkDraw point = new MarkDraw(((PostpView) this.view).getDrawingArea().getViewPoint(x, y), "POINT", 3, (byte) 1, (byte) 10, this.vertices.get(i));
-			point.setRepresents(this.vertices.get(i));
-			verticesDraw.add(point);
+				double x = pt.getElement(0, 0);
+				double y = pt.getElement(0, 1);
+				// double z = pt.getElement(0,2);
+				MarkDraw point = new MarkDraw(((PostpView) this.view).getDrawingArea().getViewPoint(x, y), "POINT", 3, (byte) 1, (byte) 10, this.vertices.get(i));
+				point.setRepresents(this.vertices.get(i));
+				verticesDraw.add(point);
+			}
+		}
+	}
+
+	/**
+	 * The method compose the vertices.
+	 */
+	private synchronized void composeVerticesSelection() {
+		verticesDraw = new ArrayList<Draw>();
+		IMatrix m = view.getViewState().getGeoTransform().getMatrix();
+		for (int i = 0; i < this.vertices.size(); i++) {
+			Vertex vertex = this.vertices.get(i);
+			if (((PostpController) view.getController()).getVisibleVerticesList().contains(vertex)) {
+				IMatrix pt = new IMatrix(1, 4);
+				pt.setElement(0, 0, (vertex.getCoords()).getX());
+				pt.setElement(0, 1, (vertex.getCoords()).getY());
+				pt.setElement(0, 2, (vertex.getCoords()).getZ());
+				pt.setElement(0, 3, 1);
+				pt.mul(m);
+
+				double x = pt.getElement(0, 0);
+				double y = pt.getElement(0, 1);
+				// double z = pt.getElement(0,2);
+				MarkDraw point = new MarkDraw(((PostpView) this.view).getDrawingArea().getViewPoint(x, y), "POINT", 3, (byte) 1, (byte) 10, this.vertices.get(i));
+				point.setRepresents(this.vertices.get(i));
+				verticesDraw.add(point);
+			}
 		}
 	}
 
@@ -124,7 +156,7 @@ public class VerticesComposer implements Composable {
 	private synchronized void verticesDraw(Graphics2D g) {
 		// g.setStroke(new BasicStroke(3f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
 		nf = NumberFormat.getNumberInstance();
-		for (int i = 0; i < this.vertices.size(); i++) {
+		for (int i = 0; i < this.verticesDraw.size(); i++) {
 			MarkDraw point = ((MarkDraw) verticesDraw.get(i));
 			point.setMarkColor(vertexVisualizable.getColor());
 			point.setSize(new Dimension(vertexVisualizable.getMarkSize(), vertexVisualizable.getMarkSize()));
@@ -247,4 +279,3 @@ public class VerticesComposer implements Composable {
 	}
 
 }
-

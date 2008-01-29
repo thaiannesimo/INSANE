@@ -33,6 +33,7 @@ import java.util.LinkedList;
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.visualizable.FaceStateVisualizable;
+import br.ufmg.dees.insane.commons.visualizable.FaceVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.FaceDraw;
@@ -57,6 +58,7 @@ public class FacesStateComposer implements Composable {
 	private ArrayList<Draw> faceOnMeshStateDraw = new ArrayList<Draw>();
 	private HalfEdgeDataStructure modelFemMesh;
 	private FaceStateVisualizable faceStateVisualizable;
+	private FaceVisualizable faceVisualizable;
 	private MeshVisualizable meshVisualizable;
 
 	public static final String FACES_COMPOSER = "FACES_COMPOSER";
@@ -77,6 +79,7 @@ public class FacesStateComposer implements Composable {
 		this.view = view;
 		this.modelFemMesh = model;
 		this.faceStateVisualizable = ((PostpViewState) view.getViewState()).getFaceStateVisualizable();
+		this.faceVisualizable = ((PostpViewState) view.getViewState()).getFaceVisualizable();
 		this.meshVisualizable = ((PostpViewState) view.getViewState()).getMeshVisualizable();
 	}
 
@@ -84,14 +87,28 @@ public class FacesStateComposer implements Composable {
 	@Override
 	public synchronized void compose() {
 		if (meshVisualizable.isMeshStateOnOff() && !this.view.getViewState().isInAction()) {
-			String keyX = meshVisualizable.getXKey();
-			String keyY = meshVisualizable.getYKey();
-			String keyZ = meshVisualizable.getZKey();
-			this.faceOnMeshStateDraw = new ArrayList<Draw>();
+			if (((PostpController) view.getController()).getVisibleFacesList().size() == 0) {
+				facesCompose();
+			} else {
+				facesComposeSelection();
+			}
+		}
+	}
 
-			LinkedList<Face> faces = this.modelFemMesh.getFacesList();
-			for (int k = 0; k < faces.size(); k++) {
-				Face face = faces.get(k);
+	/**
+	 * Compose the faces. 
+	 */
+	private synchronized void facesCompose() {
+
+		String keyX = meshVisualizable.getXKey();
+		String keyY = meshVisualizable.getYKey();
+		String keyZ = meshVisualizable.getZKey();
+		this.faceOnMeshStateDraw = new ArrayList<Draw>();
+
+		LinkedList<Face> faces = this.modelFemMesh.getFacesList();
+		for (int k = 0; k < faces.size(); k++) {
+			Face face = faces.get(k);
+			if (!faceVisualizable.getInvisibleList().contains(face)) {
 				LinkedList<Vertex> verticesList = this.modelFemMesh.getVerticesFace(face);
 				ArrayList<IPoint3d> deformedFacePoints = new ArrayList<IPoint3d>();
 				for (int j = 0; j < verticesList.size(); j++) {
@@ -116,6 +133,48 @@ public class FacesStateComposer implements Composable {
 				this.faceOnMeshStateDraw.add(draw);
 			}
 		}
+
+	}
+	
+	/**
+	 * Compose the faces. 
+	 */
+	private synchronized void facesComposeSelection() {
+
+		String keyX = meshVisualizable.getXKey();
+		String keyY = meshVisualizable.getYKey();
+		String keyZ = meshVisualizable.getZKey();
+		this.faceOnMeshStateDraw = new ArrayList<Draw>();
+
+		LinkedList<Face> faces = this.modelFemMesh.getFacesList();
+		for (int k = 0; k < faces.size(); k++) {
+			Face face = faces.get(k);
+			if (((PostpController) view.getController()).getVisibleFacesList().contains(face)) {
+				LinkedList<Vertex> verticesList = this.modelFemMesh.getVerticesFace(face);
+				ArrayList<IPoint3d> deformedFacePoints = new ArrayList<IPoint3d>();
+				for (int j = 0; j < verticesList.size(); j++) {
+					Vertex v = verticesList.get(j);
+					if (v.getValue(keyX) == null) {
+						v.setValue(keyX, new Double(0));
+					}
+					if (v.getValue(keyY) == null) {
+						v.setValue(keyY, new Double(0));
+					}
+					if (v.getValue(keyZ) == null) {
+						v.setValue(keyZ, new Double(0));
+					}
+
+					double x = (v.getCoords().getX() + ((Double) v.getValue(keyX)).doubleValue()) * meshVisualizable.getXScale();
+					double y = (v.getCoords().getY() + ((Double) v.getValue(keyY)).doubleValue()) * meshVisualizable.getYScale();
+					double z = (v.getCoords().getZ() + ((Double) v.getValue(keyZ)).doubleValue()) * meshVisualizable.getZScale();
+
+					deformedFacePoints.add(new IPoint3d(x, y, z));
+				}
+				FaceDraw draw = new FaceDraw(deformedFacePoints, this.view, face);
+				this.faceOnMeshStateDraw.add(draw);
+			}
+		}
+
 	}
 
 	/** {@inheritDoc} */
@@ -245,4 +304,3 @@ public class FacesStateComposer implements Composable {
 	}
 
 }
-

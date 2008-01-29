@@ -61,6 +61,8 @@ import br.ufmg.dees.insane.commons.command.RedrawCommand;
 import br.ufmg.dees.insane.commons.command.SelectCommand;
 import br.ufmg.dees.insane.commons.command.SetMoveMouseCommand;
 import br.ufmg.dees.insane.commons.command.SetPerspectiveCommand;
+import br.ufmg.dees.insane.commons.command.SetPerspectiveSECommand;
+import br.ufmg.dees.insane.commons.command.SetPerspectiveSWCommand;
 import br.ufmg.dees.insane.commons.command.SetPlanXYCommand;
 import br.ufmg.dees.insane.commons.command.SetPlanXZCommand;
 import br.ufmg.dees.insane.commons.command.SetPlanYZCommand;
@@ -114,6 +116,7 @@ import br.ufmg.dees.insane.ui.rich.postp.view.command.NodalContourSelectionComma
 import br.ufmg.dees.insane.ui.rich.postp.view.command.NodesSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.OpenCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.PopUpCommand;
+import br.ufmg.dees.insane.ui.rich.postp.view.command.RideSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.SaveFileAsCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.SaveFileCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.ScaleColorsSettingsCommand;
@@ -134,7 +137,9 @@ import br.ufmg.dees.insane.ui.rich.postp.view.command.ShowNodalLoadsCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.ShowNodesCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.ShowNodesCoordsCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.ShowNodesLabelsCommand;
+import br.ufmg.dees.insane.ui.rich.postp.view.command.ShowRestoreSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.ShowRestraintsCommand;
+import br.ufmg.dees.insane.ui.rich.postp.view.command.ShowSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.StepBackwardCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.StepForwardCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.VectorResultsElementsCommand;
@@ -219,6 +224,9 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 	private final Command showElementsLabelsCmd = new ShowElementsLabelsCommand();
 	private final Command showAllCmd = new ShowAllCommand();
 	private final Command showDefaultCmd = new ShowDefaultCommand();
+	private final Command showSelectionCmd = new ShowSelectionCommand();
+	private final Command showRestoreSelectionCmd = new ShowRestoreSelectionCommand();
+	private final Command rideSelectionCmd = new RideSelectionCommand();
 
 	private final Command distortCmd = new DistortCommand();
 	private final Command zoomCmd = new ZoomCommand();
@@ -231,8 +239,10 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 	private final Command setPlanXYCmd = new SetPlanXYCommand();
 	private final Command setPlanXZCmd = new SetPlanXZCommand();
 	private final Command setPlanYZCmd = new SetPlanYZCommand();
+	private final Command setPerspectiveSECmd = new SetPerspectiveSECommand();
+	private final Command setPerspectiveSWCmd = new SetPerspectiveSWCommand();
 	private final Command setPerspectiveCmd = new SetPerspectiveCommand();
-	private final Command setRotationXCmd = new SetRotationXCommand(this);
+	private final Command setRotationXCmd = new SetRotationXCommand();
 	private final Command setRotationYCmd = new SetRotationYCommand();
 	private final Command setRotationZCmd = new SetRotationZCommand();
 	private final Command forwardStepCmd = new StepForwardCommand();
@@ -311,6 +321,9 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 	private static CmdButton showElementsLabelsButton = new CmdButton("EL");
 	private static CmdButton showAllButton = new CmdButton("A");
 	private static CmdButton showDefaultButton = new CmdButton("Df");
+	private static CmdButton showSelectionButton = new CmdButton("Sl");
+	private static CmdButton showRestoreSelectionButton = new CmdButton("As");
+	private static CmdButton rideSelectionButton = new CmdButton("Rd");
 	private static CmdButton distortButton = new CmdButton("Ds");
 
 	//Tool bar zoom
@@ -1049,14 +1062,14 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 		viewToolBar.add(isoSEButton);
 		setDimensionButtons(isoSEButton);
 		isoSEButton.setToolTipText("Perspective SE");
-		//isoSEButton.setCommand(setPlanXZCmd);
+		isoSEButton.setCommand(setPerspectiveSECmd);
 		isoSEButton.removeListeners();
 		isoSEButton.addActionListener(this);
 
 		viewToolBar.add(isoSWButton);
 		setDimensionButtons(isoSWButton);
 		isoSWButton.setToolTipText("Perspective SW");
-		//isoSWButton.setCommand(setPlanYZCmd);
+		isoSWButton.setCommand(setPerspectiveSWCmd);
 		isoSWButton.removeListeners();
 		isoSWButton.addActionListener(this);
 
@@ -1242,6 +1255,8 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 		showElementLoadsButton.removeListeners();
 		showElementLoadsButton.addActionListener(this);
 
+		showToolBar.add(new JLabel(" "));
+		
 		showToolBar.add(showNodesLabelButton);
 		setDimensionButtons(showNodesLabelButton);
 		showNodesLabelButton.setToolTipText("Show Nodes Label");
@@ -1263,33 +1278,49 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 		showElementsLabelsButton.removeListeners();
 		showElementsLabelsButton.addActionListener(this);
 
+		showToolBar.add(new JLabel(" "));
+		
 		showToolBar.add(showAllButton);
+		showAllButton.setBackground(Color.orange);
 		setDimensionButtons(showAllButton);
-		showAllButton.setToolTipText("Show Elements Label");
+		showAllButton.setToolTipText("Show All");
 		showAllButton.setCommand(showAllCmd);
 		showAllButton.removeListeners();
 		showAllButton.addActionListener(this);
 
 		showToolBar.add(showDefaultButton);
+		showDefaultButton.setBackground(Color.orange);
 		setDimensionButtons(showDefaultButton);
-		showDefaultButton.setToolTipText("Show Default Label");
-		showDefaultButton.setCommand(showAllCmd);
-		showDefaultButton.removeListeners();
-		showDefaultButton.addActionListener(this);
-
-		showToolBar.add(showDefaultButton);
-		setDimensionButtons(showDefaultButton);
-		showDefaultButton.setToolTipText("Show Default Label");
+		showDefaultButton.setToolTipText("Show Default");
 		showDefaultButton.setCommand(showDefaultCmd);
 		showDefaultButton.removeListeners();
 		showDefaultButton.addActionListener(this);
 
-		//		showToolBar.add(showSelectionButton);
-		//		setDimensionButtons(showSelectionButton);
-		//		showSelectionButton.setToolTipText("Show Selection Label");
-		//		showSelectionButton.setCommand(showAllCmd);
-		//		showSelectionButton.removeListeners();
-		//		showSelectionButton.addActionListener(this);
+		showToolBar.add(new JLabel(" "));
+		
+		showToolBar.add(showSelectionButton);
+		showSelectionButton.setBackground(new Color(153, 153, 255));
+		setDimensionButtons(showSelectionButton);
+		showSelectionButton.setToolTipText("Show Selection");
+		showSelectionButton.setCommand(showSelectionCmd);
+		showSelectionButton.removeListeners();
+		showSelectionButton.addActionListener(this);
+		
+		showToolBar.add(showRestoreSelectionButton);
+		showRestoreSelectionButton.setBackground(new Color(153, 153, 255));
+		setDimensionButtons(showRestoreSelectionButton);
+		showRestoreSelectionButton.setToolTipText("Restore");
+		showRestoreSelectionButton.setCommand(showRestoreSelectionCmd);
+		showRestoreSelectionButton.removeListeners();
+		showRestoreSelectionButton.addActionListener(this);
+		
+		showToolBar.add(rideSelectionButton);
+		rideSelectionButton.setBackground(new Color(153, 153, 255));
+		setDimensionButtons(rideSelectionButton);
+		rideSelectionButton.setToolTipText("Ride Selection");
+		rideSelectionButton.setCommand(rideSelectionCmd);
+		rideSelectionButton.removeListeners();
+		rideSelectionButton.addActionListener(this);
 
 		tbs.add(selectToolBar);
 		tbs.add(showToolBar);
@@ -1330,8 +1361,10 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 		((SetPlanXYCommand) this.setPlanXYCmd).setParent((InternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
 		((SetPlanXZCommand) this.setPlanXZCmd).setParent((InternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
 		((SetPlanYZCommand) this.setPlanYZCmd).setParent((InternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
+		((SetPerspectiveSECommand) this.setPerspectiveSECmd).setParent((InternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
+		((SetPerspectiveSWCommand) this.setPerspectiveSWCmd).setParent((InternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
 		((SetPerspectiveCommand) this.setPerspectiveCmd).setParent((InternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
-		// ((SetRotationXCommand)this.setRotationXCmd).setParent((InternalInterfacePostp)this.getOwner().getDesktop().getSelectedFrame());
+		((SetRotationXCommand) this.setRotationXCmd).setParent((InternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
 		((SetRotationYCommand) this.setRotationYCmd).setParent((InternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
 		((SetRotationZCommand) this.setRotationZCmd).setParent((InternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
 
@@ -1359,6 +1392,9 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 		((ShowElementsLabelsCommand) this.showElementsLabelsCmd).setParent((InternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
 		((ShowAllCommand) this.showAllCmd).setParent((InternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
 		((ShowDefaultCommand) this.showDefaultCmd).setParent((InternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
+		((ShowSelectionCommand) this.showSelectionCmd).setParent((InternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
+		((ShowRestoreSelectionCommand) this.showRestoreSelectionCmd).setParent((InternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
+		((RideSelectionCommand) this.rideSelectionCmd).setParent((InternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
 		((DistortCommand) this.distortCmd).setParent((InternalInterfacePostp) this.getOwner().getDesktop().getSelectedFrame());
 
 	}

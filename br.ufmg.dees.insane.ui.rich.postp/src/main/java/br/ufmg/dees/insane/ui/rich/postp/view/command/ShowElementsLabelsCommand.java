@@ -61,9 +61,9 @@ public class ShowElementsLabelsCommand implements Command {
 	public void execute() {
 		Color c = new Color(238, 238, 238);
 		this.state = (PostpViewState) (parent.getView().getViewState());
-		if (this.state.getFaceVisualizable().isOn()) {
+		if (this.state.getFaceVisualizable().isLabelOn()) {
 			this.state.getFaceVisualizable().setLabelOn(false);
-			InternalInterfacePostp.getShowElementsButton().setBackground(c);
+			InternalInterfacePostp.getShowElementsLabelsButton().setBackground(c);
 		} else {
 			this.state.getFaceVisualizable().setLabelOn(true);
 			InternalInterfacePostp.getShowElementsLabelsButton().setBackground(Color.cyan);

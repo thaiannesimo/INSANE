@@ -74,6 +74,10 @@ public class PostpController extends Controller {
 	private LinkedList<Edge> edges;
 	private LinkedList<Vertex> vertices;
 	private LinkedList<Vertex> gaussVertex;
+	
+	private ArrayList<Vertex> visibleVerticesList = new ArrayList<Vertex>();
+	private ArrayList<Face> visibleFacesList = new ArrayList<Face>();
+	private ArrayList<Edge> visibleEdgesList = new ArrayList<Edge>();
 
 	private String key = "";
 	private LinkedList<Double> resLimits = new LinkedList<Double>();
@@ -1272,5 +1276,48 @@ public class PostpController extends Controller {
 	public void setElementValuesComposer(ElementValuesComposer elementValuesComposer) {
 		this.elementValuesComposer = elementValuesComposer;
 	}
+
+	/**The method return the getVisibleVerticesList.
+	 * @return the visibleVerticesList
+	 */
+	public ArrayList<Vertex> getVisibleVerticesList() {
+		return visibleVerticesList;
+	}
+
+	/**The method sets the ArrayList.
+	 * @param visibleVerticesList the visibleVerticesList to set
+	 */
+	public void setVisibleVerticesList(ArrayList<Vertex> visibleVerticesList) {
+		this.visibleVerticesList = visibleVerticesList;
+	}
+
+	/**The method return the getVisibleFacesList.
+	 * @return the visibleFacesList
+	 */
+	public ArrayList<Face> getVisibleFacesList() {
+		return visibleFacesList;
+	}
+
+	/**The method sets the ArrayList.
+	 * @param visibleFacesList the visibleFacesList to set
+	 */
+	public void setVisibleFacesList(ArrayList<Face> visibleFacesList) {
+		this.visibleFacesList = visibleFacesList;
+	}
+
+	/**The method return the getVisibleEdgesList.
+	 * @return the visibleEdgesList
+	 */
+	public ArrayList<Edge> getVisibleEdgesList() {
+		return visibleEdgesList;
+	}
+
+	/**The method sets the ArrayList.
+	 * @param visibleEdgesList the visibleEdgesList to set
+	 */
+	public void setVisibleEdgesList(ArrayList<Edge> visibleEdgesList) {
+		this.visibleEdgesList = visibleEdgesList;
+	}
+
 
 }

@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.commons.visualizable;
 import java.awt.Color;
 import java.awt.Font;
 import java.io.Serializable;
+import java.util.ArrayList;
 
 /**
  * A class representing the visualization properties.
@@ -54,6 +55,8 @@ public class DegenerationVisualizable implements Visualizable, Serializable {
 
 	private byte markType;
 	private int markSize;
+	
+	private ArrayList<Object> invisibleList;
 
 	/**
 	 * The class constructor.
@@ -76,7 +79,7 @@ public class DegenerationVisualizable implements Visualizable, Serializable {
 		labelPlace = (byte) 1;
 		isCoordsOn = false;
 		isMeshOn = false;
-
+		invisibleList = new ArrayList<Object>();
 		isSelectable = true;
 		markType = (byte) 1;
 		markSize = 10;
@@ -271,6 +274,20 @@ public class DegenerationVisualizable implements Visualizable, Serializable {
 	 */
 	public void setSelectable(boolean isSelectable) {
 		this.isSelectable = isSelectable;
+	}
+
+	/**The method return the getInvisibleList.
+	 * @return the invisibleList
+	 */
+	public ArrayList<Object> getInvisibleList() {
+		return invisibleList;
+	}
+
+	/**The method sets the ArrayList.
+	 * @param invisibleList the invisibleList to set
+	 */
+	public void setInvisibleList(ArrayList<Object> invisibleList) {
+		this.invisibleList = invisibleList;
 	}
 
 }

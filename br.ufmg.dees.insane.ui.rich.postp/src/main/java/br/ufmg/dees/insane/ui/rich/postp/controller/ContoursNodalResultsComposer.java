@@ -101,12 +101,20 @@ public class ContoursNodalResultsComposer implements Composable {
 		// drawing the nodal plot contours
 		if (this.nodalsPlotContoursState.isContourOnOff() && !this.view.getViewState().isInAction()) {
 			this.key = this.nodalsPlotContoursState.getKeyValue();
-			contoursNodalResultsCompose();
+			if (((PostpController) view.getController()).getVisibleFacesList().size() == 0) {
+				contoursNodalResultsCompose();
+			} else {
+				contoursNodalResultsComposeSelection();
+			}
 		}
 		// drawing the nodal plot contours on deformed shape
 		if (this.nodalsPlotContoursState.isContourMeshStateOnOff() && !this.view.getViewState().isInAction()) {
 			this.key = this.nodalsPlotContoursState.getKeyValue();
-			contoursNodalResultsOnMeshStateCompose();
+			if (((PostpController) view.getController()).getVisibleFacesList().size() == 0) {
+				contoursNodalResultsOnMeshStateCompose();
+			} else {
+				contoursNodalResultsOnMeshStateComposeSelection();
+			}
 		}
 	}
 
@@ -138,12 +146,82 @@ public class ContoursNodalResultsComposer implements Composable {
 	}
 
 	/**
+	 * The method compose the nodal results contours.
+	 */
+	private void contoursNodalResultsComposeSelection() {
+		contours = new ArrayList<LinkedList<Contour>>();
+		ArrayList<Face> faces = new ArrayList<Face>();
+		faces = ((PostpController) view.getController()).getVisibleFacesList();
+		double min = this.findMinNodeValue();
+		double max = this.findMaxNodeValue();
+		for (int k = 0; k < faces.size(); k++) {
+			Face t = faces.get(k);
+			Loop loop = t.getLoopList().get(0);
+			ContourCalculator.setDigits(((PostpViewState) this.view.getViewState()).getFracDigits());
+			ContourCalculator calc = new ContourCalculator(this.scaleColorsState.getColorsPalette(), max, min);
+			this.resLimits = calc.getRespLimits();
+			for (int j = 0; j < loop.getHalfEdgeList().size(); j++) {
+				HalfEdge he = loop.getHalfEdgeList().get(j);
+				calc.addVertex(he.getVertex().getCoords(), (Double) he.getVertex().getValue(key));
+			}
+			calc.end();
+			LinkedList<Contour> contoursList = new LinkedList<Contour>();
+			contoursList = calc.getContoursMap();
+			contours.add(contoursList);
+		}
+		((PostpController) this.view.getController()).setResLimits(resLimits);
+	}
+
+	/**
 	 * The method compose the contours nodal results on mesh state.
 	 */
 	private void contoursNodalResultsOnMeshStateCompose() {
 		contoursOnMeshState = new ArrayList<LinkedList<Contour>>();
 		LinkedList<Face> faces = new LinkedList<Face>();
 		faces = modelFemMesh.getFacesList();
+
+		double min = this.findMinNodeValue();
+		double max = this.findMaxNodeValue();
+
+		for (int k = 0; k < faces.size(); k++) {
+			Face t = faces.get(k);
+			Loop loop = t.getLoopList().get(0);
+			ContourCalculator.setDigits(((PostpViewState) this.view.getViewState()).getFracDigits());
+			ContourCalculator calc = new ContourCalculator(this.scaleColorsState.getColorsPalette(), max, min);
+			resLimits = calc.getRespLimits();
+			for (int j = 0; j < loop.getHalfEdgeList().size(); j++) {
+				HalfEdge he = loop.getHalfEdgeList().get(j);
+				Vertex v = he.getVertex();
+				if (((Double) v.getValue(meshvisualizable.getXKey())) == null) {
+					v.setValue(meshvisualizable.getXKey(), new Double(0));
+				}
+				if (((Double) v.getValue(meshvisualizable.getYKey())) == null) {
+					v.setValue(meshvisualizable.getYKey(), new Double(0));
+				}
+				if (((Double) v.getValue(meshvisualizable.getZKey())) == null) {
+					v.setValue(meshvisualizable.getZKey(), new Double(0));
+				}
+				double x = v.getCoords().getX() + ((Double) v.getValue(meshvisualizable.getXKey())).doubleValue() * meshvisualizable.getXScale();
+				double y = v.getCoords().getY() + ((Double) v.getValue(meshvisualizable.getYKey())).doubleValue() * meshvisualizable.getYScale();
+				double z = v.getCoords().getZ() + ((Double) v.getValue(meshvisualizable.getZKey())).doubleValue() * meshvisualizable.getZScale();
+				IPoint3d p = new IPoint3d(x, y, z);
+				calc.addVertex(p, (Double) v.getValue(key));
+			}
+			calc.end();
+			LinkedList<Contour> contoursList = new LinkedList<Contour>();
+			contoursList = calc.getContoursMap();
+			contoursOnMeshState.add(contoursList);
+		}
+		((PostpController) this.view.getController()).setResLimits(resLimits);
+	}
+
+	/**
+	 * The method compose the contours nodal results on mesh state.
+	 */
+	private void contoursNodalResultsOnMeshStateComposeSelection() {
+		contoursOnMeshState = new ArrayList<LinkedList<Contour>>();
+		ArrayList<Face> faces = new ArrayList<Face>();
+		faces = ((PostpController) view.getController()).getVisibleFacesList();
 
 		double min = this.findMinNodeValue();
 		double max = this.findMaxNodeValue();
@@ -340,4 +418,3 @@ public class ContoursNodalResultsComposer implements Composable {
 	}
 
 }
-

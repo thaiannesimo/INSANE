@@ -56,6 +56,7 @@ public class EdgesStateComposer implements Composable {
 	private ArrayList<Draw> edgesOnMeshStateDraw = new ArrayList<Draw>();
 	private LinkedList<Edge> edges;
 	private EdgeVisualizable edgeStateVisualizable;
+	private EdgeVisualizable edgeVisualizable;
 	private MeshVisualizable meshVisualizable;
 
 	public static final String EDGES_COMPOSER = "EDGES_COMPOSER";
@@ -76,6 +77,7 @@ public class EdgesStateComposer implements Composable {
 		this.view = view;
 		this.edges = edges;
 		this.edgeStateVisualizable = view.getViewState().getEdgeStateVisualizable();
+		this.edgeVisualizable = view.getViewState().getEdgeVisualizable();
 		this.meshVisualizable = ((PostpViewState) view.getViewState()).getMeshVisualizable();
 	}
 
@@ -83,13 +85,75 @@ public class EdgesStateComposer implements Composable {
 	@Override
 	public synchronized void compose() {
 		if (this.edgeStateVisualizable.isOn() && meshVisualizable.isMeshStateOnOff() && !this.view.getViewState().isInAction()) {
-			String keyX = meshVisualizable.getXKey();
-			String keyY = meshVisualizable.getYKey();
-			String keyZ = meshVisualizable.getZKey();
-			edgesOnMeshStateDraw = new ArrayList<Draw>();
+			if (((PostpController) view.getController()).getVisibleEdgesList().size() == 0) {
+				edgesCompose();
+			} else {
+				edgesComposeSelection();
+			}
+		}
+	}
 
-			for (int i = 0; i < this.edges.size(); i++) {
-				Edge edge = this.edges.get(i);
+	/**
+	 * Compose the edges.
+	 */
+	private synchronized void edgesCompose() {
+		String keyX = meshVisualizable.getXKey();
+		String keyY = meshVisualizable.getYKey();
+		String keyZ = meshVisualizable.getZKey();
+		edgesOnMeshStateDraw = new ArrayList<Draw>();
+
+		for (int i = 0; i < this.edges.size(); i++) {
+			Edge edge = this.edges.get(i);
+			if (!edgeVisualizable.getInvisibleList().contains(edge)) {
+				Vertex v1 = edge.getVStart();
+				Vertex v2 = edge.getVEnd();
+
+				if (v1.getValue(keyX) == null) {
+					v1.setValue(keyX, new Double(0));
+				}
+				if (v1.getValue(keyY) == null) {
+					v1.setValue(keyY, new Double(0));
+				}
+				if (v1.getValue(keyZ) == null) {
+					v1.setValue(keyZ, new Double(0));
+				}
+
+				if (v2.getValue(keyX) == null) {
+					v2.setValue(keyX, new Double(0));
+				}
+				if (v2.getValue(keyY) == null) {
+					v2.setValue(keyY, new Double(0));
+				}
+				if (v2.getValue(keyZ) == null) {
+					v2.setValue(keyZ, new Double(0));
+				}
+
+				double x1 = v1.getCoords().getX() + ((Double) v1.getValue(keyX)).doubleValue() * meshVisualizable.getXScale();
+				double y1 = v1.getCoords().getY() + ((Double) v1.getValue(keyY)).doubleValue() * meshVisualizable.getYScale();
+				double z1 = v1.getCoords().getZ() + ((Double) v1.getValue(keyZ)).doubleValue() * meshVisualizable.getZScale();
+
+				double x2 = v2.getCoords().getX() + ((Double) v2.getValue(keyX)).doubleValue() * meshVisualizable.getXScale();
+				double y2 = v2.getCoords().getY() + ((Double) v2.getValue(keyY)).doubleValue() * meshVisualizable.getYScale();
+				double z2 = v2.getCoords().getZ() + ((Double) v2.getValue(keyZ)).doubleValue() * meshVisualizable.getZScale();
+
+				LineDraw line = new LineDraw(new IPoint3d(x1, y1, z1), new IPoint3d(x2, y2, z2), this.view, edge);
+				edgesOnMeshStateDraw.add(line);
+			}
+		}
+	}
+	
+	/**
+	 * Compose the edges.
+	 */
+	private synchronized void edgesComposeSelection() {
+		String keyX = meshVisualizable.getXKey();
+		String keyY = meshVisualizable.getYKey();
+		String keyZ = meshVisualizable.getZKey();
+		edgesOnMeshStateDraw = new ArrayList<Draw>();
+
+		for (int i = 0; i < this.edges.size(); i++) {
+			Edge edge = this.edges.get(i);
+			if (((PostpController) view.getController()).getVisibleEdgesList().contains(edge)) {
 				Vertex v1 = edge.getVStart();
 				Vertex v2 = edge.getVEnd();
 
@@ -193,4 +257,3 @@ public class EdgesStateComposer implements Composable {
 	}
 
 }
-
