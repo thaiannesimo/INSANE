@@ -388,7 +388,7 @@ public class Carol extends MicroplaneDamageMaterial {
 		}
 		if (m.getElement(0, 0) < this.volStrainMin) {
 			this.volStrainMin = m.getElement(0, 0);
-			this.stressCorrespddesmin = volStress;
+			this.stressCorrespdvolmin = volStress;
 		}
 		volumetric.setElement(0, volStress);
 		volumetric.setElement(1, evTan);

@@ -125,7 +125,7 @@ public class MicroplaneDegenerationPTV extends MicroplaneDegeneration {
 			IVector normal = mpt.getNormal();
 			mpt.setConstitutiveVariables(MicroplaneConstModelPTV.NORMAL, normal);
 			this.getMPInternalVariables(mpt.getLabel(), (IVector) this.getRepresentation().getConstitutiveVariables().get(MicroplaneDegenerationPTV.GENERALIZED_STRAINS));
-			IMatrix aux = mpt.getCm().mountC(mpt.getContinuousPointModel(), mpt.getMaterial(), mpt.getConstitutiveVariables());
+			IMatrix aux = mpt.getCm().mountCt(mpt.getContinuousPointModel(), mpt.getMaterial(), mpt.getConstitutiveVariables());
 			IMatrix aux1 = this.getRepresentation().getAnalysisModel().reducedTensor(aux);
 			aux1.setScale(mpt.getWgt());
 			ct.add(aux1);
@@ -161,7 +161,7 @@ public class MicroplaneDegenerationPTV extends MicroplaneDegeneration {
 			IVector normal = mpt.getNormal();
 			mpt.setConstitutiveVariables(MicroplaneConstModelPTV.NORMAL, normal);
 			this.getMPInternalVariables(mpt.getLabel(), (IVector) this.getRepresentation().getConstitutiveVariables().get(MicroplaneDegenerationPTV.GENERALIZED_STRAINS));
-			IMatrix aux = mpt.getCm().mountC(mpt.getContinuousPointModel(), mpt.getMaterial(), mpt.getConstitutiveVariables());
+			IMatrix aux = mpt.getCm().mountCs(mpt.getContinuousPointModel(), mpt.getMaterial(), mpt.getConstitutiveVariables());
 			IMatrix aux1 = this.getRepresentation().getAnalysisModel().reducedTensor(aux);
 			aux1.setScale(mpt.getWgt());
 			cs.add(aux1);
@@ -200,17 +200,22 @@ public class MicroplaneDegenerationPTV extends MicroplaneDegeneration {
 	@Override
 	public IVector getMPInternalVariables(String mplabel, IVector dgintvar) {
 		IVector mpintvar = new IVector(5);
+		IMatrix def = this.getRepresentation().getAnalysisModel().getInternalVariablesTensor(dgintvar, this.getMaterial().getPs());
+		IVector aux = new IVector(6);
+		aux.setElement(0, def.getElement(0, 0));
+		aux.setElement(1, def.getElement(1, 1));
+		aux.setElement(2, def.getElement(2, 2));
+		aux.setElement(3, def.getElement(0, 1));
+		aux.setElement(4, def.getElement(0, 2));
+		aux.setElement(5, def.getElement(1, 2));
 		MicroplaneMaterialPoint mp = (MicroplaneMaterialPoint) this.getMaterialPoint(mplabel);
 		IVector normal = mp.getNormal();
 		IVector v = ((MicroplanePointModelPTV) mp.getContinuousPointModel()).getVolInternalVariableOperator();
-		IVector aux = this.getRepresentation().getAnalysisModel().reducedVector(v);
-		double defVol = aux.dot(dgintvar);
+		double defVol = v.dot(aux);
 		mpintvar.setElement(0, defVol);
 		IVector d = ((MicroplanePointModelPTV) mp.getContinuousPointModel()).getDevInternalVariableOperator(normal);
-		IVector aux2 = this.getRepresentation().getAnalysisModel().reducedVector(d);
-		double defDev = aux2.dot(dgintvar);
+		double defDev = d.dot(aux);
 		mpintvar.setElement(1, defDev);
-		IMatrix def = this.getRepresentation().getAnalysisModel().getInternalVariablesTensor(dgintvar, this.getMaterial().getPs());
 		IVector defTan = ((MicroplanePointModelPTV) mp.getContinuousPointModel()).getTanInternalVariable(def, normal);
 		mpintvar.setElement(2, defTan.getElement(0));
 		mpintvar.setElement(3, defTan.getElement(1));
@@ -219,11 +224,18 @@ public class MicroplaneDegenerationPTV extends MicroplaneDegeneration {
 		IVector mpdintvar = new IVector(5);
 		IVector ddgintvar = new IVector(dgintvar.getSize());
 		ddgintvar.sub(dgintvar, (IVector) this.getRepresentation().getPreviousVariables(MicroplaneDegenerationPTV.GENERALIZED_STRAINS));
-		double ddefVol = aux.dot(ddgintvar);
-		mpdintvar.setElement(0, ddefVol);
-		double ddefDev = aux2.dot(ddgintvar);
-		mpdintvar.setElement(1, ddefDev);
 		IMatrix ddef = this.getRepresentation().getAnalysisModel().getInternalVariablesTensor(ddgintvar, this.getMaterial().getPs());
+		IVector aux2 = new IVector(6);
+		aux2.setElement(0, ddef.getElement(0, 0));
+		aux2.setElement(1, ddef.getElement(1, 1));
+		aux2.setElement(2, ddef.getElement(2, 2));
+		aux2.setElement(3, ddef.getElement(0, 1));
+		aux2.setElement(4, ddef.getElement(0, 2));
+		aux2.setElement(5, ddef.getElement(1, 2));
+		double ddefVol = v.dot(aux2);
+		mpdintvar.setElement(0, ddefVol);
+		double ddefDev = d.dot(aux2);
+		mpdintvar.setElement(1, ddefDev);
 		IVector ddefTan = ((MicroplanePointModelPTV) mp.getContinuousPointModel()).getTanInternalVariable(ddef, normal);
 		mpdintvar.setElement(2, ddefTan.getElement(0));
 		mpdintvar.setElement(3, ddefTan.getElement(1));
