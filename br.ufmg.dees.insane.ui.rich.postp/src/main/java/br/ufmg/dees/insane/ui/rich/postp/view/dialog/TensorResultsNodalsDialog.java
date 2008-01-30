@@ -501,10 +501,14 @@ public class TensorResultsNodalsDialog extends JFrame {
 			this.state = (PostpViewState) (intFrame).getView().getViewState();
 			this.state.getEdgeVisualizable().setColor(Color.WHITE);
 			this.state.getEdgeVisualizable().setWidth(0.5f);
+
+			//setting the contours configurations (on/off)
+			this.state.getElementsPlotContoursViewState().setIsOn(false);
 			this.state.getElementsPlotContoursViewState().setContourOnOff(false);
 			this.state.getElementsPlotContoursViewState().setDiscontinuosContourOnOff(false);
+			this.state.getNodalsPlotContoursViewState().setIsOn(true);
 			this.state.getNodalsPlotContoursViewState().setContourOnOff(true);
-			this.state.getNodalsPlotContoursViewState().setNodalsContoursComputed(true);
+			
 			this.state.getNodalsPlotContoursViewState().setKeyValue((String) this.tensorList.getSelectedValue());
 			this.state.getScaleColorsViewState().setScaleContoursOnOff(true);
 			intFrame.getView().getController().compose();
@@ -513,10 +517,14 @@ public class TensorResultsNodalsDialog extends JFrame {
 			this.state = (PostpViewState) (intFrame).getView().getViewState();
 			this.state.getEdgeVisualizable().setColor(Color.WHITE);
 			this.state.getEdgeVisualizable().setWidth(0.5f);
+
+			//setting the contours configurations (on/off)
+			this.state.getElementsPlotContoursViewState().setIsOn(false);
 			this.state.getElementsPlotContoursViewState().setContourOnOff(false);
 			this.state.getElementsPlotContoursViewState().setDiscontinuosContourOnOff(false);
+			this.state.getNodalsPlotContoursViewState().setIsOn(true);
 			this.state.getNodalsPlotContoursViewState().setContourOnOff(true);
-			this.state.getNodalsPlotContoursViewState().setNodalsContoursComputed(true);
+			
 			this.state.getNodalsPlotContoursViewState().setKeyValue((String) this.tensorList.getSelectedValue());
 			this.state.getScaleColorsViewState().setScaleContoursOnOff(true);
 			this.intFrame.getView().getController().compose();

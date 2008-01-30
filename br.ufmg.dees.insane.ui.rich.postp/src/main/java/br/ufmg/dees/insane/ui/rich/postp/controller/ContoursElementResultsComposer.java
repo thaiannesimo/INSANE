@@ -108,9 +108,11 @@ public class ContoursElementResultsComposer implements Composable {
 				this.key = this.elementsPlotContoursVisualizable.getKeyValue();
 				if (this.elementsPlotContoursVisualizable.isTriangulateWithNodesOnOff()) {
 					contoursElementResultsCompose();
-				} else if (!this.elementsPlotContoursVisualizable.isTriangulateWithNodesOnOff() && !this.elementsPlotContoursVisualizable.isOnMesh()) {
+				}
+				if (this.elementsPlotContoursVisualizable.isTriangulateOnOff()) {
 					contoursGaussResultsCompose();
-				} else if (this.elementsPlotContoursVisualizable.isOnMesh()) {
+				}
+				if (this.elementsPlotContoursVisualizable.isNodalContoursOn()) {
 					contoursNodeResultsCompose();
 				}
 			}
@@ -118,7 +120,7 @@ public class ContoursElementResultsComposer implements Composable {
 		if (this.elementsPlotContoursVisualizable.isDiscontinuosContourOnOff() && !this.view.getViewState().isInAction()) {
 			if (this.elementsPlotContoursVisualizable.isOn()) {
 				this.key = this.elementsPlotContoursVisualizable.getKeyValue();
-				contourElementsDiscontinuosCompose();
+				contourElementsDiscontinuousCompose();
 			}
 		}
 
@@ -185,7 +187,8 @@ public class ContoursElementResultsComposer implements Composable {
 	}
 
 	/**
-	 * Compute the contours values of node and Gauss results for elements values.
+	 * Compute the contours values of node and Gauss results for elements
+	 * values.
 	 */
 	private void contoursElementResultsCompose() {
 		contours = new ArrayList<LinkedList<Contour>>();
@@ -217,12 +220,12 @@ public class ContoursElementResultsComposer implements Composable {
 		}
 
 	}
-	
+
 	/**
-	 * The method compose the elements contours.
+	 * The method compose the elements contours discontinuous results.
 	 */
 	@SuppressWarnings("unchecked")
-	private void contourElementsDiscontinuosCompose() {
+	private void contourElementsDiscontinuousCompose() {
 
 		contours = new ArrayList<LinkedList<Contour>>();
 		LinkedList<Face> polygons = new LinkedList<Face>();
@@ -251,7 +254,7 @@ public class ContoursElementResultsComposer implements Composable {
 	}
 
 	/**
-	 * The method create a triangles mesh.
+	 * The method create a triangles mesh (gauss and nodes points).
 	 */
 	public void triangulate() {
 		trianglesHalfEdgesList = new LinkedList<HalfEdgeDataStructure>();
@@ -346,47 +349,94 @@ public class ContoursElementResultsComposer implements Composable {
 	/** {@inheritDoc} */
 	@Override
 	public void draw(Graphics2D g) {
-
-		if (!this.postpViewState.isInAction()) {
-
-			if (this.elementsPlotContoursVisualizable.isOn() || this.elementsPlotContoursVisualizable.isContourOnOff() || this.elementsPlotContoursVisualizable.isDiscontinuosContourOnOff()) {
-				IMatrix m = geoTransform.getMatrix();
-				for (int k = 0; k < this.contours.size(); k++) {
-					LinkedList<Contour> contoursList = new LinkedList<Contour>();
-					contoursList = this.contours.get(k);
-					for (int j = 0; j < contoursList.size() - 2; j++) {
-						Contour contour = contoursList.get(j);
-						int[] ax = new int[contour.getContoursVertices().size()];
-						int[] ay = new int[contour.getContoursVertices().size()];
-						for (int i = 0; i < contour.getContoursVertices().size(); i++) {
-							IMatrix pt = new IMatrix(1, 4);
-							IMatrix ptL = new IMatrix(1, 4);
-							pt.setElement(0, 0, (contour.getContoursVertices().get(i)).getX());
-							pt.setElement(0, 1, (contour.getContoursVertices().get(i)).getY());
-							pt.setElement(0, 2, (contour.getContoursVertices().get(i)).getZ());
-							pt.setElement(0, 3, 1);
-							pt.mul(m);
-							ptL = pt;
-							ax[i] = ((PostpView) this.view).getDrawingArea().getViewPoint(ptL.getElement(0, 0), ptL.getElement(0, 1)).x;
-							ay[i] = ((PostpView) this.view).getDrawingArea().getViewPoint(ptL.getElement(0, 0), ptL.getElement(0, 1)).y;
-						}
-						Polygon s = new Polygon(ax, ay, contour.getContoursVertices().size());
-						Color color = (scaleColorsVisualizable.getColorsPalette().get(j));
-						g.setColor(color);
-						g.setStroke(new BasicStroke((float) ((PostpViewState) this.view.getViewState()).getRangeWidth(), BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-						if (!scaleColorsVisualizable.isTransparent()) {
-							g.draw(s);
-						}
-						g.fill(s);
-					}
+		if (!this.view.getViewState().isInAction()) {
+			if (this.elementsPlotContoursVisualizable.isOn()) {
+				if (this.elementsPlotContoursVisualizable.isContourOnOff()) {
+					drawContours(g);
+				}
+				if (this.elementsPlotContoursVisualizable.isDiscontinuosContourOnOff()) {
+					drawDiscontinuousContours(g);
 				}
 			}
+		}
+	}
 
-			if (this.elementsPlotContoursVisualizable.isOnMesh() && !this.postpViewState.isInAction()) {
-				drawTriangulation(g);
+	/**
+	 * Auxilar draw method.
+	 * @param g java Graphic's 2d
+	 */
+	private void drawContours(Graphics2D g) {
+		IMatrix m = geoTransform.getMatrix();
+		for (int k = 0; k < this.contours.size(); k++) {
+			LinkedList<Contour> contoursList = new LinkedList<Contour>();
+			contoursList = this.contours.get(k);
+			for (int j = 0; j < contoursList.size() - 2; j++) {
+				Contour contour = contoursList.get(j);
+				int[] ax = new int[contour.getContoursVertices().size()];
+				int[] ay = new int[contour.getContoursVertices().size()];
+				for (int i = 0; i < contour.getContoursVertices().size(); i++) {
+					IMatrix pt = new IMatrix(1, 4);
+					IMatrix ptL = new IMatrix(1, 4);
+					pt.setElement(0, 0, (contour.getContoursVertices().get(i)).getX());
+					pt.setElement(0, 1, (contour.getContoursVertices().get(i)).getY());
+					pt.setElement(0, 2, (contour.getContoursVertices().get(i)).getZ());
+					pt.setElement(0, 3, 1);
+					pt.mul(m);
+					ptL = pt;
+					ax[i] = ((PostpView) this.view).getDrawingArea().getViewPoint(ptL.getElement(0, 0), ptL.getElement(0, 1)).x;
+					ay[i] = ((PostpView) this.view).getDrawingArea().getViewPoint(ptL.getElement(0, 0), ptL.getElement(0, 1)).y;
+				}
+				Polygon s = new Polygon(ax, ay, contour.getContoursVertices().size());
+				Color color = (scaleColorsVisualizable.getColorsPalette().get(j));
+				g.setColor(color);
+				g.setStroke(new BasicStroke((float) ((PostpViewState) this.view.getViewState()).getRangeWidth(), BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+				if (!scaleColorsVisualizable.isTransparent()) {
+					g.draw(s);
+				}
+				g.fill(s);
 			}
 		}
 
+		if (this.elementsPlotContoursVisualizable.isTriangleMeshOn() && !this.postpViewState.isInAction()) {
+			drawTriangulation(g);
+		}
+	}
+
+	/**
+	 * Auxilar draw method.
+	 * @param g java Graphic's 2d
+	 */
+	private void drawDiscontinuousContours(Graphics2D g) {
+		IMatrix m = geoTransform.getMatrix();
+		for (int k = 0; k < this.contours.size(); k++) {
+			LinkedList<Contour> contoursList = new LinkedList<Contour>();
+			contoursList = this.contours.get(k);
+			for (int j = 0; j < contoursList.size() - 2; j++) {
+				Contour contour = contoursList.get(j);
+				int[] ax = new int[contour.getContoursVertices().size()];
+				int[] ay = new int[contour.getContoursVertices().size()];
+				for (int i = 0; i < contour.getContoursVertices().size(); i++) {
+					IMatrix pt = new IMatrix(1, 4);
+					IMatrix ptL = new IMatrix(1, 4);
+					pt.setElement(0, 0, (contour.getContoursVertices().get(i)).getX());
+					pt.setElement(0, 1, (contour.getContoursVertices().get(i)).getY());
+					pt.setElement(0, 2, (contour.getContoursVertices().get(i)).getZ());
+					pt.setElement(0, 3, 1);
+					pt.mul(m);
+					ptL = pt;
+					ax[i] = ((PostpView) this.view).getDrawingArea().getViewPoint(ptL.getElement(0, 0), ptL.getElement(0, 1)).x;
+					ay[i] = ((PostpView) this.view).getDrawingArea().getViewPoint(ptL.getElement(0, 0), ptL.getElement(0, 1)).y;
+				}
+				Polygon s = new Polygon(ax, ay, contour.getContoursVertices().size());
+				Color color = (scaleColorsVisualizable.getColorsPalette().get(j));
+				g.setColor(color);
+				g.setStroke(new BasicStroke((float) ((PostpViewState) this.view.getViewState()).getRangeWidth(), BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+				if (!scaleColorsVisualizable.isTransparent()) {
+					g.draw(s);
+				}
+				g.fill(s);
+			}
+		}
 	}
 
 	/**

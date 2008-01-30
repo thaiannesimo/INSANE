@@ -52,7 +52,6 @@ public class ContoursNodalResultsVisualizable implements Visualizable, Serializa
 	private String keyValue = "";
 	private boolean isContourOnOff = false;
 	private boolean isContourMeshStateOnOff = false;
-	private boolean isNodalsContoursComputed = false;
 
 	/**
 	 * The class constructor.
@@ -240,22 +239,6 @@ public class ContoursNodalResultsVisualizable implements Visualizable, Serializa
 	 */
 	public void setContourMeshStateOnOff(boolean isContourMeshStateOnOff) {
 		this.isContourMeshStateOnOff = isContourMeshStateOnOff;
-	}
-
-	/**
-	 * The method return the isNodalsContoursComputed.
-	 * @return the isNodalsContoursComputed
-	 */
-	public boolean isNodalsContoursComputed() {
-		return isNodalsContoursComputed;
-	}
-
-	/**
-	 * The method sets the isNodalsContoursComputed to isNodalsContoursComputed.  
-	 * @param isNodalsContoursComputed the isNodalsContoursComputed to set
-	 */
-	public void setNodalsContoursComputed(boolean isNodalsContoursComputed) {
-		this.isNodalsContoursComputed = isNodalsContoursComputed;
 	}
 
 }

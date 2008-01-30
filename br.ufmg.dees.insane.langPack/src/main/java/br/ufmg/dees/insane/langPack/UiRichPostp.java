@@ -68,6 +68,20 @@ public class UiRichPostp extends ListResourceBundle {
         {"uiItemZoomAll", "Zoom all"},
         {"uiItemLastZoom", "Zoom previous"},
         {"uiItemRedraw", "Redraw"},
+        
+        {"uiItemShowSelection", "Show only the selected"},
+        {"uiItemHideSelection", "Hide the selected"},
+        {"uiItemShowAll", "Show all"},
+        {"uiItemProjectionXY", "Projection in plane XY"},
+        {"uiItemProjectionYZ", "Projection in plane YZ"},
+        {"uiItemProjectionXZ", "Projection in plane XZ"},
+        {"uiItemPerspectiveSE", "SE Perspective"},
+        {"uiItemPerspectiveSW", "SW Perspective"},
+        {"uiItemPerspective", "Perspective"},
+        {"uiItemRotationX", "Rotation in X axis"},
+        {"uiItemRotationY", "Rotation in Y axis"},
+        {"uiItemRotationZ", "Rotation in Z axis"},
+
         {"uiItemMove", "Move"},
         {"uiItemGlobalAxis", "View Global Axis"},
         {"uiItemLocalAxis", "View Local Axis"},
@@ -114,6 +128,7 @@ public class UiRichPostp extends ListResourceBundle {
 		{"toolTipOpen", "Open"},
 		{"toolTipSave", "Save"},
 		{"toolTipSaveAs", "Save As"},
+		{"toolTipModelselection", "Model Selection"},
 		
 		//Setting resultsToolBar
 		{"resultsToolBarName", "Results"},
@@ -280,7 +295,9 @@ public class UiRichPostp extends ListResourceBundle {
 		{"dlgLoadingTitle", "Loading..."},		
 		
 		//InformationDialog
-			{ "dlgInformationTitle", "Information" }, { "dlgInformationText", "\n************************************************************************" + " \n\n                                          Nothing was selected! \n\n" + "************************************************************************ \n\n" + "                             If you want to check some information, \n" + "                                              select an entity!" },
+		{"dlgInformationTitle", "Information"},
+		{ "dlgInformationText",
+					"\n************************************************************************" + " \n\n                                          Nothing was selected! \n\n" + "************************************************************************ \n\n" + "                             If you want to check some information, \n" + "                                              select an entity!" },
 		
 		{"dlgInformationWarning", "Warning!"},
 		{"dlgInformationClose", "Close"},
@@ -326,9 +343,32 @@ public class UiRichPostp extends ListResourceBundle {
 		{"dlgTranslationRestore", "Restore"},
 		{"dlgTranslationClose", "Close"},
 		{"dlgTranslationSetTranslation", "Set translation:"},
-		{"dlgTranslationSetScale", "Set scale"}
+		{"dlgTranslationSetScale", "Set scale"},
 		
-		
+		//VerticesSettingsDialog
+		{"dlgVerticesSettingsTitle", "Vertices Settings"},
+		{"dlgVerticesSettingsBorder1", "Label Settings"},
+		{"dlgVerticesSettingsFont", "Font"},
+		{"dlgVerticesSettingsSize", "Size"},
+		{"dlgVerticesSettingsPlain", "Plain"},
+		{"dlgVerticesSettingsItalic", "Italic"},
+		{"dlgVerticesSettingsBold", "Bold"},
+		{"dlgVerticesSettingsLabelOn", "Label On"},
+		{"dlgVerticesSettingsLabelOff", "Label Off"},
+		{"dlgVerticesSettingsCoordsOn", "Coords On"},
+		{"dlgVerticesSettingsCoordsOff", "Coords Off"},
+		{"dlgVerticesSettingsChoose", "Choose"},
+		{"dlgVerticesSettingsLabelColor", "Label Color"},
+		{"dlgVerticesSettingsBorder2", "Vertice Settings"},
+		{"dlgVerticesSettingsMarkSize", "Mark Size"},
+		{"dlgVerticesSettingsVerticesColor", "Vertices Color"},
+		{"dlgVerticesSettingsBorder3", "State Settings"},
+		{"dlgVerticesSettingsVerticesStateColor", "Vertices State Color"},
+		{"dlgVerticesSettingsModifyAll", "Modify All Windows"},
+		{"dlgVerticesSettingsModifySelected", "Modify Selected Window"},
+		{"dlgVerticesSettingsView", "View"},
+		{"dlgOK9", "OK"},
+		{"dlgCancel9", "Cancel"},
 		
 		
 		

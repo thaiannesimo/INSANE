@@ -296,17 +296,17 @@ public class DisplayDialog extends JFrame {
 		}
 
 		if (this.meshContoursCheckBox.isSelected() || this.meshContoursStateCheckBox.isSelected() || this.rangeScaleCheckBox.isSelected()) {
-			if (this.state.getElementsPlotContoursViewState().isElementsContoursComputed()) {
+			if (this.state.getElementsPlotContoursViewState().isOn()) {
 				this.state.getElementsPlotContoursViewState().setContourOnOff(this.meshContoursCheckBox.isSelected());
 				this.state.getElementsPlotContoursViewState().setContourMeshStateOnOff(this.meshContoursStateCheckBox.isSelected());
 				this.state.getScaleColorsViewState().setScaleContoursOnOff(this.rangeScaleCheckBox.isSelected());
 			}
-			if (this.state.getNodalsPlotContoursViewState().isNodalsContoursComputed()) {
+			if (this.state.getNodalsPlotContoursViewState().isOn()) {
 				this.state.getNodalsPlotContoursViewState().setContourOnOff(this.meshContoursCheckBox.isSelected());
 				this.state.getNodalsPlotContoursViewState().setContourMeshStateOnOff(this.meshContoursStateCheckBox.isSelected());
 				this.state.getScaleColorsViewState().setScaleContoursOnOff(this.rangeScaleCheckBox.isSelected());
 			}
-			if (this.state.getElementsPlotContoursViewState().isElementsDiscontinuosContoursComputed()) {
+			if (this.state.getElementsPlotContoursViewState().isOn()) {
 				this.state.getElementsPlotContoursViewState().setDiscontinuosContourOnOff(this.discontinuosContoursCheckBox.isSelected());
 			}
 		} else {
@@ -343,17 +343,17 @@ public class DisplayDialog extends JFrame {
 		if (this.state.getFaceVisualizable().getFillType() == "Transparent" || this.state.getFaceVisualizable().getFillType() == "Opaque") {
 			this.materialOnOffCheckBox.setSelected(true);
 		}
-		if (this.state.getElementsPlotContoursViewState().isElementsContoursComputed()) {
+		if (this.state.getElementsPlotContoursViewState().isOn()) {
 			this.meshContoursCheckBox.setSelected(this.state.getElementsPlotContoursViewState().isContourOnOff());
 			this.meshContoursStateCheckBox.setSelected(this.state.getElementsPlotContoursViewState().isContourMeshStateOnOff());
 			this.rangeScaleCheckBox.setSelected(this.state.getScaleColorsViewState().isScaleContoursOnOff());
 		}
-		if (this.state.getNodalsPlotContoursViewState().isNodalsContoursComputed()) {
+		if (this.state.getNodalsPlotContoursViewState().isOn()) {
 			this.meshContoursCheckBox.setSelected(this.state.getNodalsPlotContoursViewState().isContourOnOff());
 			this.meshContoursStateCheckBox.setSelected(this.state.getNodalsPlotContoursViewState().isContourMeshStateOnOff());
 			this.rangeScaleCheckBox.setSelected(this.state.getScaleColorsViewState().isScaleContoursOnOff());
 		}
-		if (this.state.getElementsPlotContoursViewState().isElementsDiscontinuosContoursComputed()) {
+		if (this.state.getElementsPlotContoursViewState().isOn()) {
 			this.discontinuosContoursCheckBox.setSelected(this.state.getElementsPlotContoursViewState().isDiscontinuosContourOnOff());
 			this.rangeScaleCheckBox.setSelected(this.state.getScaleColorsViewState().isScaleContoursOnOff());
 		}

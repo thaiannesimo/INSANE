@@ -394,9 +394,9 @@ public class VectorResultsElementsDialog extends JFrame {
 				double s2 = (Double) point.getValue(vectoV2TextField.getText());
 				double v1 = Math.sqrt(Math.pow(s1, 2) + Math.pow(s2, 2));
 				if (labelTextField.getText().equals("")) {
-					point.putValue("VectorValue", v1);
-					if (!vectorDataValues.contains("VectorValue")) {
-						vectorDataValues.add("VectorValue");
+					point.putValue(vectoV1TextField.getText() + "X" + vectoV2TextField.getText(), v1);
+					if (!vectorDataValues.contains(vectoV1TextField.getText() + "X" + vectoV2TextField.getText())) {
+						vectorDataValues.add(vectoV1TextField.getText() + "X" + vectoV2TextField.getText());
 					}
 				} else {
 					point.putValue(labelTextField.getText(), v1);
@@ -429,57 +429,73 @@ public class VectorResultsElementsDialog extends JFrame {
 			this.state = (PostpViewState) (intFrame).getView().getViewState();
 			this.state.getEdgeVisualizable().setColor(Color.WHITE);
 			this.state.getEdgeVisualizable().setWidth(0.5f);
-			this.state.getNodalsPlotContoursViewState().setContourOnOff(false);
+
+			// setting the contours configurations (on/off)
+			this.state.getElementsPlotContoursViewState().setIsOn(true);
 			this.state.getElementsPlotContoursViewState().setContourOnOff(true);
 			this.state.getElementsPlotContoursViewState().setDiscontinuosContourOnOff(false);
-			this.state.getElementsPlotContoursViewState().setElementsContoursComputed(true);
+			this.state.getNodalsPlotContoursViewState().setIsOn(false);
+			this.state.getNodalsPlotContoursViewState().setContourOnOff(false);
+			this.state.getNodalsPlotContoursViewState().setContourMeshStateOnOff(false);
+
 			this.state.getElementsPlotContoursViewState().setKeyValue((String) this.vectorValuesList.getSelectedValue());
 			if (onGaussCheckBox.isSelected()) {
+				this.state.getElementsPlotContoursViewState().setTriangulateOnOff(true);
 				this.state.getElementsPlotContoursViewState().setTriangulateWithNodesOnOff(false);
-				this.state.getElementsPlotContoursViewState().setOnMesh(false);
+				this.state.getElementsPlotContoursViewState().setNodalContoursOn(false);
 			}
 			if (onFullMeshCheckBox.isSelected()) {
+				this.state.getElementsPlotContoursViewState().setTriangulateOnOff(false);
 				this.state.getElementsPlotContoursViewState().setTriangulateWithNodesOnOff(true);
-				this.state.getElementsPlotContoursViewState().setOnMesh(false);
+				this.state.getElementsPlotContoursViewState().setNodalContoursOn(false);
 			}
 			if (onMeshCheckBox.isSelected()) {
+				this.state.getElementsPlotContoursViewState().setTriangulateOnOff(false);
 				this.state.getElementsPlotContoursViewState().setTriangulateWithNodesOnOff(false);
-				this.state.getElementsPlotContoursViewState().setOnMesh(true);
+				this.state.getElementsPlotContoursViewState().setNodalContoursOn(true);
 			}
 			this.state.getScaleColorsViewState().setScaleContoursOnOff(true);
-			// ((PostpController)(this.intFrame).getView().getController()).width
-			// = 2;
-			(intFrame).getView().getDrawingArea().repaint();
+
+			intFrame.getView().getController().compose();
+			intFrame.getView().getDrawingArea().repaint();
 		} else {
 			this.state = (PostpViewState) (intFrame).getView().getViewState();
 			this.state.getEdgeVisualizable().setColor(Color.WHITE);
 			this.state.getEdgeVisualizable().setWidth(0.5f);
-			this.state.getNodalsPlotContoursViewState().setContourOnOff(false);
+
+			// setting the contours configurations (on/off)
+			this.state.getElementsPlotContoursViewState().setIsOn(true);
 			this.state.getElementsPlotContoursViewState().setContourOnOff(true);
 			this.state.getElementsPlotContoursViewState().setDiscontinuosContourOnOff(false);
-			this.state.getElementsPlotContoursViewState().setElementsContoursComputed(true);
+			this.state.getNodalsPlotContoursViewState().setIsOn(false);
+			this.state.getNodalsPlotContoursViewState().setContourOnOff(false);
+			this.state.getNodalsPlotContoursViewState().setContourMeshStateOnOff(false);
+
 			this.state.getElementsPlotContoursViewState().setKeyValue((String) this.vectorValuesList.getSelectedValue());
 			if (onGaussCheckBox.isSelected()) {
+				this.state.getElementsPlotContoursViewState().setTriangulateOnOff(true);
 				this.state.getElementsPlotContoursViewState().setTriangulateWithNodesOnOff(false);
-				this.state.getElementsPlotContoursViewState().setOnMesh(false);
+				this.state.getElementsPlotContoursViewState().setNodalContoursOn(false);
 			}
 			if (onFullMeshCheckBox.isSelected()) {
+				this.state.getElementsPlotContoursViewState().setTriangulateOnOff(false);
 				this.state.getElementsPlotContoursViewState().setTriangulateWithNodesOnOff(true);
-				this.state.getElementsPlotContoursViewState().setOnMesh(false);
+				this.state.getElementsPlotContoursViewState().setNodalContoursOn(false);
 			}
 			if (onMeshCheckBox.isSelected()) {
+				this.state.getElementsPlotContoursViewState().setTriangulateOnOff(false);
 				this.state.getElementsPlotContoursViewState().setTriangulateWithNodesOnOff(false);
-				this.state.getElementsPlotContoursViewState().setOnMesh(true);
+				this.state.getElementsPlotContoursViewState().setNodalContoursOn(true);
 			}
 			this.state.getScaleColorsViewState().setScaleContoursOnOff(true);
-			// ((PostpController)(this.intFrame).getView().getController()).width
-			// = 2;
-			this.intFrame.getView().getDrawingArea().repaint();
+
+			intFrame.getView().getController().compose();
+			intFrame.getView().getDrawingArea().repaint();
 		}
 	}
 
 	/**
-	 * Auxiliary class.  
+	 * Auxiliary class.
 	 */
 	private class ChoiceListenerOnGaussMesh implements ActionListener {
 		/** {@inheritDoc} */
@@ -491,7 +507,7 @@ public class VectorResultsElementsDialog extends JFrame {
 	}
 
 	/**
-	 * Auxiliary class.  
+	 * Auxiliary class.
 	 */
 	private class ChoiceListenerOnFullMesh implements ActionListener {
 		/** {@inheritDoc} */
@@ -503,7 +519,7 @@ public class VectorResultsElementsDialog extends JFrame {
 	}
 
 	/**
-	 * Auxiliary class.  
+	 * Auxiliary class.
 	 */
 	private class ChoiceListenerOnMesh implements ActionListener {
 		/** {@inheritDoc} */

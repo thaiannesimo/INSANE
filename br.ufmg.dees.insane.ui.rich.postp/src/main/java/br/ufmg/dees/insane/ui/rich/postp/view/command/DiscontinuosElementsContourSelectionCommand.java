@@ -66,11 +66,10 @@ public class DiscontinuosElementsContourSelectionCommand implements Command {
 				Patch p = (this.model.getGeoPostpModelList().get(0)).getPatches().get(i);
 				for (int j = 0; j < p.getValues().size(); j++) {
 					String key = (String) (p.getValues()).keySet().toArray()[j];
-					if (key != "Incidence") {
-						// add the keys if only the keys wasn't add yet.
-						if (!this.checkKey(keys, key)) {
-							keys.add(key);
-						}
+					// add the keys if only the keys wasn't add yet.
+					if (!this.checkKey(keys, key)) {
+						System.out.println(key);
+						keys.add(key);
 					}
 				}
 			}
@@ -105,13 +104,13 @@ public class DiscontinuosElementsContourSelectionCommand implements Command {
 	/** {@inheritDoc} */
 	@Override
 	public void undo() {
-		
+
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public void redo() {
-		
+
 	}
 
 	/**
@@ -146,14 +145,16 @@ public class DiscontinuosElementsContourSelectionCommand implements Command {
 		this.postpModel = postpModel;
 	}
 
-	/**The method return the getParent.
+	/**
+	 * The method return the getParent.
 	 * @return the parent
 	 */
 	public InternalInterfacePostp getParent() {
 		return parent;
 	}
 
-	/**The method sets the InternalInterfacePostp.
+	/**
+	 * The method sets the InternalInterfacePostp.
 	 * @param parent the parent to set
 	 */
 	public void setParent(InternalInterfacePostp parent) {

@@ -189,7 +189,7 @@ public class ContoursNodalResultsSelectionDialog extends JFrame {
 					String message = bundle.getString("dlgNodalResultsMessage");
 					JOptionPane.showMessageDialog(thisDlg, message, bundle.getString("dlgNodalResultsWarning"), JOptionPane.INFORMATION_MESSAGE);
 				} else {
-					approvedPerform();
+					view();
 					close();
 				}
 
@@ -278,9 +278,14 @@ public class ContoursNodalResultsSelectionDialog extends JFrame {
 			this.state = (PostpViewState) (intFrame).getView().getViewState();
 			this.state.getEdgeVisualizable().setColor(Color.WHITE);
 			this.state.getEdgeVisualizable().setWidth(0.5f);
-			this.state.getNodalsPlotContoursViewState().setIsOn(true);
+			
+			//setting the contours configurations (on/off)
+			this.state.getElementsPlotContoursViewState().setIsOn(false);
 			this.state.getElementsPlotContoursViewState().setContourOnOff(false);
 			this.state.getElementsPlotContoursViewState().setDiscontinuosContourOnOff(false);
+			this.state.getNodalsPlotContoursViewState().setIsOn(true);
+			this.state.getNodalsPlotContoursViewState().setContourOnOff(true);
+			
 			if (this.state.getNodalsPlotContoursViewState().isContourMeshStateOnOff()) {
 				this.state.getNodalsPlotContoursViewState().setContourOnOff(false);
 				this.state.getNodalsPlotContoursViewState().setContourMeshStateOnOff(true);
@@ -288,21 +293,23 @@ public class ContoursNodalResultsSelectionDialog extends JFrame {
 				this.state.getNodalsPlotContoursViewState().setContourOnOff(true);
 				this.state.getNodalsPlotContoursViewState().setContourMeshStateOnOff(false);
 			}
-			this.state.getNodalsPlotContoursViewState().setNodalsContoursComputed(true);
 			this.state.getNodalsPlotContoursViewState().setKeyValue(this.textField1.getText());
 			this.state.setFracDigits(this.precision.getSelectedIndex());
 			this.state.getScaleColorsViewState().setScaleContoursOnOff(true);
-			// ((PostpController)(this.intFrame).getView().getController()).width
-			// = 2;
 			(intFrame).getView().getController().compose();
 			(intFrame).getView().getDrawingArea().repaint();
 		} else {
 			this.state = (PostpViewState) (intFrame).getView().getViewState();
 			this.state.getEdgeVisualizable().setColor(Color.WHITE);
 			this.state.getEdgeVisualizable().setWidth(0.5f);
-			this.state.getNodalsPlotContoursViewState().setIsOn(true);
+
+			//setting the contours configurations (on/off)
+			this.state.getElementsPlotContoursViewState().setIsOn(false);
 			this.state.getElementsPlotContoursViewState().setContourOnOff(false);
 			this.state.getElementsPlotContoursViewState().setDiscontinuosContourOnOff(false);
+			this.state.getNodalsPlotContoursViewState().setIsOn(true);
+			this.state.getNodalsPlotContoursViewState().setContourOnOff(true);
+			
 			if (this.state.getNodalsPlotContoursViewState().isContourMeshStateOnOff()) {
 				this.state.getNodalsPlotContoursViewState().setContourOnOff(false);
 				this.state.getNodalsPlotContoursViewState().setContourMeshStateOnOff(true);
@@ -310,12 +317,10 @@ public class ContoursNodalResultsSelectionDialog extends JFrame {
 				this.state.getNodalsPlotContoursViewState().setContourOnOff(true);
 				this.state.getNodalsPlotContoursViewState().setContourMeshStateOnOff(false);
 			}
-			this.state.getNodalsPlotContoursViewState().setNodalsContoursComputed(true);
+			
 			this.state.getNodalsPlotContoursViewState().setKeyValue(this.textField1.getText());
 			this.state.setFracDigits(this.precision.getSelectedIndex());
 			this.state.getScaleColorsViewState().setScaleContoursOnOff(true);
-			// ((PostpController)(this.intFrame).getView().getController()).width
-			// = 2;
 			(intFrame).getView().getController().compose();
 			this.intFrame.getView().getDrawingArea().repaint();
 		}
@@ -326,65 +331,6 @@ public class ContoursNodalResultsSelectionDialog extends JFrame {
 	 */
 	public void showErrMessage() {
 		JOptionPane.showMessageDialog(this, "Set the X and Y fields at least!", "Error Message", JOptionPane.ERROR_MESSAGE);
-	}
-
-	/**
-	 * The action of the dialog.
-	 */
-	public void approvedPerform() {
-		this.state.setDeformedOn(true);
-		if (this.openNewWindowCheckBox.isSelected()) {
-			InternalInterfacePostp intFrame = new InternalInterfacePostp();
-			intFrame.validate();
-			intFrame.setPostpModel(this.postpModel);
-			intFrame.setModel(this.stepPostp);
-			intFrame.setTitle(postpModel.getLabel());
-			((InsaneInterface) this.intFrame.getOwner()).addInternalFrame(intFrame);
-			intFrame.toFront();
-			this.state = (PostpViewState) (intFrame).getView().getViewState();
-			this.state.getEdgeVisualizable().setColor(Color.WHITE);
-			this.state.getEdgeVisualizable().setWidth(0.5f);
-			this.state.getNodalsPlotContoursViewState().setIsOn(true);
-			this.state.getElementsPlotContoursViewState().setContourOnOff(false);
-			this.state.getElementsPlotContoursViewState().setDiscontinuosContourOnOff(false);
-			if (this.state.getNodalsPlotContoursViewState().isContourMeshStateOnOff()) {
-				this.state.getNodalsPlotContoursViewState().setContourOnOff(false);
-				this.state.getNodalsPlotContoursViewState().setContourMeshStateOnOff(true);
-			} else if (!this.state.getNodalsPlotContoursViewState().isContourMeshStateOnOff()) {
-				this.state.getNodalsPlotContoursViewState().setContourOnOff(true);
-				this.state.getNodalsPlotContoursViewState().setContourMeshStateOnOff(false);
-			}
-			this.state.getNodalsPlotContoursViewState().setNodalsContoursComputed(true);
-			this.state.getNodalsPlotContoursViewState().setKeyValue(this.textField1.getText());
-			this.state.setFracDigits(this.precision.getSelectedIndex());
-			this.state.getScaleColorsViewState().setScaleContoursOnOff(true);
-			// ((PostpController)(this.intFrame).getView().getController()).width
-			// = 2;
-			(intFrame).getView().getController().compose();
-			this.intFrame.getView().getDrawingArea().repaint();
-		} else {
-			this.state = (PostpViewState) (intFrame).getView().getViewState();
-			this.state.getEdgeVisualizable().setColor(Color.WHITE);
-			this.state.getEdgeVisualizable().setWidth(0.5f);
-			this.state.getNodalsPlotContoursViewState().setIsOn(true);
-			this.state.getElementsPlotContoursViewState().setContourOnOff(false);
-			this.state.getElementsPlotContoursViewState().setDiscontinuosContourOnOff(false);
-			if (this.state.getNodalsPlotContoursViewState().isContourMeshStateOnOff()) {
-				this.state.getNodalsPlotContoursViewState().setContourOnOff(false);
-				this.state.getNodalsPlotContoursViewState().setContourMeshStateOnOff(true);
-			} else if (!this.state.getNodalsPlotContoursViewState().isContourMeshStateOnOff()) {
-				this.state.getNodalsPlotContoursViewState().setContourOnOff(true);
-				this.state.getNodalsPlotContoursViewState().setContourMeshStateOnOff(false);
-			}
-			this.state.getNodalsPlotContoursViewState().setNodalsContoursComputed(true);
-			this.state.getNodalsPlotContoursViewState().setKeyValue(this.textField1.getText());
-			this.state.setFracDigits(this.precision.getSelectedIndex());
-			this.state.getScaleColorsViewState().setScaleContoursOnOff(true);
-			// ((PostpController)(this.intFrame).getView().getController()).width
-			// = 2;
-			(intFrame).getView().getController().compose();
-			this.intFrame.getView().getDrawingArea().repaint();
-		}
 	}
 
 	/**

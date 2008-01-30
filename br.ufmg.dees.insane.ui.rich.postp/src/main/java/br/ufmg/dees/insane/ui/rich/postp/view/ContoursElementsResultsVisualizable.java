@@ -52,10 +52,10 @@ public class ContoursElementsResultsVisualizable implements Visualizable, Serial
 	private boolean isContourOnOff = false;
 	private boolean isDiscontinuosContourOnOff = false;
 	private boolean isTriangulateWithNodesOnOff = false;
-	private boolean onMesh = false;
+	private boolean isTriangulateOnOff = false;
+	private boolean nodalContoursOn = false;
+	private boolean triangleMeshOn = false;
 	private boolean isContourMeshStateOnOff = false;
-	private boolean isElementsContoursComputed = false;
-	private boolean isElementsDiscontinuosContoursComputed = false;
 
 	/**
 	 * The class constructor.
@@ -263,22 +263,6 @@ public class ContoursElementsResultsVisualizable implements Visualizable, Serial
 	}
 
 	/**
-	 * The method return the onMesh.
-	 * @return the onMesh
-	 */
-	public boolean isOnMesh() {
-		return onMesh;
-	}
-
-	/**
-	 * The method sets the onMesh to onMesh.  
-	 * @param onMesh the onMesh to set
-	 */
-	public void setOnMesh(boolean onMesh) {
-		this.onMesh = onMesh;
-	}
-
-	/**
 	 * The method return the isContourMeshStateOnOff.
 	 * @return the isContourMeshStateOnOff
 	 */
@@ -293,44 +277,60 @@ public class ContoursElementsResultsVisualizable implements Visualizable, Serial
 	public void setContourMeshStateOnOff(boolean isContourMeshStateOnOff) {
 		this.isContourMeshStateOnOff = isContourMeshStateOnOff;
 	}
-
-	/**
-	 * The method return the isElementsContoursComputed.
-	 * @return the isElementsContoursComputed
-	 */
-	public boolean isElementsContoursComputed() {
-		return isElementsContoursComputed;
-	}
-
-	/**
-	 * The method sets the isElementsContoursComputed to isElementsContoursComputed.  
-	 * @param isElementsContoursComputed the isElementsContoursComputed to set
-	 */
-	public void setElementsContoursComputed(boolean isElementsContoursComputed) {
-		this.isElementsContoursComputed = isElementsContoursComputed;
-	}
-
-	/**
-	 * The method return the isElementsDiscontinuosContoursComputed.
-	 * @return the isElementsDiscontinuosContoursComputed
-	 */
-	public boolean isElementsDiscontinuosContoursComputed() {
-		return isElementsDiscontinuosContoursComputed;
-	}
-
-	/**
-	 * The method sets the isElementsDiscontinuosContoursComputed to isElementsDiscontinuosContoursComputed.  
-	 * @param isElementsDiscontinuosContoursComputed the isElementsDiscontinuosContoursComputed to set
-	 */
-	public void setElementsDiscontinuosContoursComputed(boolean isElementsDiscontinuosContoursComputed) {
-		this.isElementsDiscontinuosContoursComputed = isElementsDiscontinuosContoursComputed;
-	}
 	
 	/** {@inheritDoc} */
 	@Override
 	public void setIsOn(boolean isOn) {
 		// TODO Auto-generated method stub
 
+	}
+
+	/**
+	 * The method returns the nodalContoursOn.
+	 * @return the nodalContoursOn
+	 */
+	public boolean isNodalContoursOn() {
+		return nodalContoursOn;
+	}
+
+	/**
+	 * Set boolean to nodalContoursOn. 
+	 * @param nodalContoursOn the nodalContoursOn to set
+	 */
+	public void setNodalContoursOn(boolean nodalContoursOn) {
+		this.nodalContoursOn = nodalContoursOn;
+	}
+
+	/**
+	 * The method returns the triangleMeshOn.
+	 * @return the triangleMeshOn
+	 */
+	public boolean isTriangleMeshOn() {
+		return triangleMeshOn;
+	}
+
+	/**
+	 * Set boolean to triangleMeshOn. 
+	 * @param triangleMeshOn the triangleMeshOn to set
+	 */
+	public void setTriangleMeshOn(boolean triangleMeshOn) {
+		this.triangleMeshOn = triangleMeshOn;
+	}
+
+	/**
+	 * The method returns the isTriangulateOnOff.
+	 * @return the isTriangulateOnOff
+	 */
+	public boolean isTriangulateOnOff() {
+		return isTriangulateOnOff;
+	}
+
+	/**
+	 * Set boolean to isTriangulateOnOff. 
+	 * @param isTriangulateOnOff the isTriangulateOnOff to set
+	 */
+	public void setTriangulateOnOff(boolean isTriangulateOnOff) {
+		this.isTriangulateOnOff = isTriangulateOnOff;
 	}
 
 }

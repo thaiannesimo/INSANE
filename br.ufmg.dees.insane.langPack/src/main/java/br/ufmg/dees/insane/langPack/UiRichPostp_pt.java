@@ -65,7 +65,21 @@ public class UiRichPostp_pt extends ListResourceBundle {
         {"uiItemZoomExtends", "Enquadrar nos extremos"},
         {"uiItemZoomAll", "Enquadrar nos limites"},
         {"uiItemLastZoom", "\u00daltima aproxima\u00e7\u00e3o"},
-        {"uiItemRedraw", "Redesenha"},
+        {"uiItemRedraw", "Redesenhar"},
+        
+        {"uiItemShowSelection", "Mostrar apenas os selecionados"},
+        {"uiItemHideSelection", "Esconder os selecionados"},
+        {"uiItemShowAll", "Mostrar todos"},
+        {"uiItemProjectionXY", "Proje\u00e7\u00e3o no plano XY"},
+        {"uiItemProjectionYZ", "Proje\u00e7\u00e3o no plano YZ"},
+        {"uiItemProjectionXZ", "Proje\u00e7\u00e3o no plano XZ"},
+        {"uiItemPerspectiveSE", "Perspectiva SE"},
+        {"uiItemPerspectiveSW", "Perspectiva SW"},
+        {"uiItemPerspective", "Perspectiva"},
+        {"uiItemRotationX", "Rota\u00e7\u00e3o no eixo X"},
+        {"uiItemRotationY", "Rota\u00e7\u00e3o no eixo Y"},
+        {"uiItemRotationZ", "Rota\u00e7\u00e3o no eixoZ"},
+        
         {"uiItemMove", "Mover"},
         {"uiItemGlobalAxis", "Visualizar Eixos Globais"},
         {"uiItemLocalAxis", "Visualizar Eixos Locais"},
@@ -112,6 +126,7 @@ public class UiRichPostp_pt extends ListResourceBundle {
 		{"toolTipOpen", "Abrir"},
 		{"toolTipSave", "Salvar"},
 		{"toolTipSaveAs", "Salvar como"},
+		{"toolTipModelselection", "Sele\u00e7\u00e3o de Modelos"},
 		
 		//Setting resultsToolBar
 		{"resultsToolBarName", "Resultados"},
@@ -279,7 +294,11 @@ public class UiRichPostp_pt extends ListResourceBundle {
 		{"dlgLoadingTitle", "Loading..."},		
 		
 		//InformationDialog
-			{ "dlgInformationTitle", "Informa\u00e7\u00e3o" }, { "dlgInformationText", "\n************************************************************************" + " \n\n                                          Nada foi selecionado! \n\n" + "************************************************************************ \n\n" + "                             Para checar alguma Informa\u00e7\u00e3o, \n" + "                                              selecione uma entidade!" },
+		{"dlgInformationTitle", "Informa\u00e7\u00e3o"},
+		{
+					"dlgInformationText",
+					"\n************************************************************************" + " \n\n                                          Nada foi selecionado! \n\n" + "************************************************************************ \n\n" + "                             Para checar alguma Informa\u00e7\u00e3o, \n"
+							+ "                                              selecione uma entidade!" },
 		
 		{"dlgInformationWarning", "Aviso!"},
 		{"dlgInformationClose", "Fechar"},
@@ -336,7 +355,32 @@ public class UiRichPostp_pt extends ListResourceBundle {
 		{"dlgTranslationRestore", "Restaurar"},
 		{"dlgTranslationClose", "Fechar"},
 		{"dlgTranslationSetTranslation", "Atribuir transla\u00e7\u00e3o:"},
-		{"dlgTranslationSetScale", "Atribuir escala"}
+		{"dlgTranslationSetScale", "Atribuir escala"},
+		
+		//VerticesSettingsDialog
+		{"dlgVerticesSettingsTitle", "Atribui\u00e7\u00e3o de Vertices"},
+		{"dlgVerticesSettingsBorder1", "Atribui\u00e7\u00f5es da Fonte"},
+		{"dlgVerticesSettingsFont", "Fonte"},
+		{"dlgVerticesSettingsSize", "Tamanho"},
+		{"dlgVerticesSettingsPlain", "Normal"},
+		{"dlgVerticesSettingsItalic", "Italico"},
+		{"dlgVerticesSettingsBold", "Negrito"},
+		{"dlgVerticesSettingsLabelOn", "ID ligar"},
+		{"dlgVerticesSettingsLabel Off", "ID desligar"},
+		{"dlgVerticesSettingsCoordsOn", "Coords ligar"},
+		{"dlgVerticesSettingsCoordsOff", "Coords desligar"},
+		{"dlgVerticesSettingsChoose", "Escolher"},
+		{"dlgVerticesSettingsLabelColor", "Cor do ID"},
+		{"dlgVerticesSettingsBorder2", "Atribui\u00e7\u00e3o dos Vertices"},
+		{"dlgVerticesSettingsMarkSize", "Tamanho da Marca"},
+		{"dlgVerticesSettingsVerticesColor", "Cor do Vertice"},
+		{"dlgVerticesSettingsBorder3", "Atribui\u00e7\u00e3o do Estado"},
+		{"dlgVerticesSettingsVerticesStateColor", "Cor do Estado do Vertices"},
+		{"dlgVerticesSettingsModifyAll", "Modificar Todas as Janelas"},
+		{"dlgVerticesSettingsModifySelected", "Modificar Janela Selecionada"},
+		{"dlgVerticesSettingsView", "Ver"},
+		{"dlgOK9", "OK"},
+		{"dlgCancel9", "Cancelar"},
 		
 		
 		

@@ -31,7 +31,6 @@ import br.ufmg.dees.insane.commons.controller.Controller;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.geometry.geometricTransformations.projections.Axonometric;
 import br.ufmg.dees.insane.geometry.geometricTransformations.transformations.RotationInX;
-import br.ufmg.dees.insane.geometry.geometricTransformations.transformations.RotationInY;
 import br.ufmg.dees.insane.geometry.geometricTransformations.transformations.Translation;
 
 /**
@@ -78,12 +77,10 @@ public class SetPerspectiveCommand implements Command {
 		double t3 = controller.getBarycenter().getCoords().getZ();
 		
 		Translation translation1 = new Translation(-t1, -t2, -t3);
-		RotationInX rotation1 = new RotationInX(-30);
-		RotationInY rotation2 = new RotationInY(30);
+		RotationInX rotation1 = new RotationInX(-75);
 		Translation translation2 = new Translation(t1, t2, t3);
 		
 		(parent.getView().getViewState()).getGeoTransform().addTransformation(translation1);
-		(parent.getView().getViewState()).getGeoTransform().addTransformation(rotation2);
 		(parent.getView().getViewState()).getGeoTransform().addTransformation(rotation1);
 		(parent.getView().getViewState()).getGeoTransform().addTransformation(translation2);
 		

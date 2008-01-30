@@ -350,9 +350,9 @@ public class VectorResultsNodalsDialog extends JFrame {
 				double s2 = (Double) point.getValue(vectoV2TextField.getText());
 				double v1 = Math.sqrt(Math.pow(s1, 2) + Math.pow(s2, 2));
 				if (labelTextField.getText().equals("")) {
-					point.putValue("VectorValue", v1);
-					if (!vectorDataValues.contains("VectorValue")) {
-						vectorDataValues.add("VectorValue");
+					point.putValue(vectoV1TextField.getText() + "X" + vectoV2TextField.getText(), v1);
+					if (!vectorDataValues.contains(vectoV1TextField.getText() + "X" + vectoV2TextField.getText())) {
+						vectorDataValues.add(vectoV1TextField.getText() + "X" + vectoV2TextField.getText());
 					}
 				} else {
 					point.putValue(labelTextField.getText(), v1);
@@ -377,12 +377,16 @@ public class VectorResultsNodalsDialog extends JFrame {
 			this.state = (PostpViewState) (intFrame).getView().getViewState();
 			this.state.getEdgeVisualizable().setColor(Color.WHITE);
 			this.state.getEdgeVisualizable().setWidth(0.5f);
+
+			// setting the contours configurations (on/off)
+			this.state.getElementsPlotContoursViewState().setIsOn(false);
 			this.state.getElementsPlotContoursViewState().setContourOnOff(false);
 			this.state.getElementsPlotContoursViewState().setDiscontinuosContourOnOff(false);
-			this.state.getNodalsPlotContoursViewState().setNodalsContoursComputed(true);
+			this.state.getNodalsPlotContoursViewState().setIsOn(true);
 			this.state.getNodalsPlotContoursViewState().setContourOnOff(true);
-			this.state.getNodalsPlotContoursViewState().setKeyValue((String) this.vectorValuesList.getSelectedValue());
+
 			this.state.getScaleColorsViewState().setScaleContoursOnOff(true);
+			this.state.getNodalsPlotContoursViewState().setKeyValue((String) this.vectorValuesList.getSelectedValue());
 
 			InternalInterfacePostp intFrame = new InternalInterfacePostp();
 			intFrame.validate();
@@ -398,12 +402,17 @@ public class VectorResultsNodalsDialog extends JFrame {
 			this.state = (PostpViewState) (intFrame).getView().getViewState();
 			this.state.getEdgeVisualizable().setColor(Color.WHITE);
 			this.state.getEdgeVisualizable().setWidth(0.5f);
+
+			// setting the contours configurations (on/off)
+			this.state.getElementsPlotContoursViewState().setIsOn(false);
 			this.state.getElementsPlotContoursViewState().setContourOnOff(false);
 			this.state.getElementsPlotContoursViewState().setDiscontinuosContourOnOff(false);
+			this.state.getNodalsPlotContoursViewState().setIsOn(true);
 			this.state.getNodalsPlotContoursViewState().setContourOnOff(true);
-			this.state.getNodalsPlotContoursViewState().setNodalsContoursComputed(true);
-			this.state.getNodalsPlotContoursViewState().setKeyValue((String) this.vectorValuesList.getSelectedValue());
+
 			this.state.getScaleColorsViewState().setScaleContoursOnOff(true);
+			this.state.getNodalsPlotContoursViewState().setKeyValue((String) this.vectorValuesList.getSelectedValue());
+			
 			this.intFrame.getView().getController().compose();
 			this.intFrame.getView().getDrawingArea().repaint();
 		}
@@ -431,7 +440,7 @@ public class VectorResultsNodalsDialog extends JFrame {
 	}
 
 	/**
-	 * Set InternalInterfacePostp to intFrame. 
+	 * Set InternalInterfacePostp to intFrame.
 	 * @param intFrame the intFrame to set
 	 */
 	public void setIntFrame(InternalInterfacePostp intFrame) {

@@ -277,12 +277,15 @@ public class ContoursDiscontinuousElementResultsDialog extends JFrame {
 			this.state = (PostpViewState) (intFrame).getView().getViewState();
 			this.state.getEdgeVisualizable().setColor(Color.WHITE);
 			this.state.getEdgeVisualizable().setWidth(0.5f);
+			
+			//setting the contours configurations (on/off)
 			this.state.getElementsPlotContoursViewState().setIsOn(true);
-			this.state.getElementsPlotContoursViewState().setDiscontinuosContourOnOff(true);
 			this.state.getElementsPlotContoursViewState().setContourOnOff(false);
+			this.state.getElementsPlotContoursViewState().setDiscontinuosContourOnOff(true);
+			this.state.getNodalsPlotContoursViewState().setIsOn(false);
 			this.state.getNodalsPlotContoursViewState().setContourOnOff(false);
-			this.state.getElementsPlotContoursViewState().setElementsDiscontinuosContoursComputed(true);
 			this.state.getNodalsPlotContoursViewState().setContourMeshStateOnOff(false);
+			
 			this.state.getElementsPlotContoursViewState().setKeyValue(this.textField1.getText());
 			this.state.setFracDigits(this.precision.getSelectedIndex());
 			this.state.getScaleColorsViewState().setScaleContoursOnOff(true);
@@ -294,12 +297,15 @@ public class ContoursDiscontinuousElementResultsDialog extends JFrame {
 			this.state = (PostpViewState) (intFrame).getView().getViewState();
 			this.state.getEdgeVisualizable().setColor(Color.WHITE);
 			this.state.getEdgeVisualizable().setWidth(0.5f);
+			
+			//setting the contours configurations (on/off)
 			this.state.getElementsPlotContoursViewState().setIsOn(true);
-			this.state.getElementsPlotContoursViewState().setDiscontinuosContourOnOff(true);
 			this.state.getElementsPlotContoursViewState().setContourOnOff(false);
+			this.state.getElementsPlotContoursViewState().setDiscontinuosContourOnOff(true);
+			this.state.getNodalsPlotContoursViewState().setIsOn(false);
 			this.state.getNodalsPlotContoursViewState().setContourOnOff(false);
 			this.state.getNodalsPlotContoursViewState().setContourMeshStateOnOff(false);
-			this.state.getElementsPlotContoursViewState().setElementsDiscontinuosContoursComputed(true);
+			
 			this.state.getElementsPlotContoursViewState().setKeyValue(this.textField1.getText());
 			this.state.setFracDigits(this.precision.getSelectedIndex());
 			this.state.getScaleColorsViewState().setScaleContoursOnOff(true);

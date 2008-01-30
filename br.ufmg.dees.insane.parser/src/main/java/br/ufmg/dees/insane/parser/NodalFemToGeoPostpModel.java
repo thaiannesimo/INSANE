@@ -41,14 +41,11 @@ import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.femModel.shape.L3;
 import br.ufmg.dees.insane.model.femModel.shape.L4;
-import br.ufmg.dees.insane.model.femModel.shape.Q8QP2;
-import br.ufmg.dees.insane.model.femModel.shape.Q8QPC;
 import br.ufmg.dees.insane.model.femModel.shape.Q9;
 import br.ufmg.dees.insane.model.femModel.shape.Q9H;
 import br.ufmg.dees.insane.model.femModel.shape.RMCIQ9;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.model.femModel.shape.T10;
-import br.ufmg.dees.insane.model.femModel.shape.T6QP;
 import br.ufmg.dees.insane.model.postp.Boundary;
 import br.ufmg.dees.insane.model.postp.GeoPostpModel;
 import br.ufmg.dees.insane.model.postp.Patch;
@@ -168,14 +165,14 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 					IVector dualIntvar = new IVector(element.getAnalysisModel().getDualInternalVariablesLabels().length);
 					element.getNodalPointDualInternalVariables().getColumn(j, dualIntvar);
 
-//					IVector intvarExtra = new IVector(element.getAnalysisModel().getInternalVariablesLabels().length);
-//					element.getExtrapolatedNodalPointInternalVariables().getColumn(j, intvarExtra);
-//					IVector dualIntvarExtra = new IVector(element.getAnalysisModel().getDualInternalVariablesLabels().length);
-//					element.getExtrapolatedNodalPointDualInternalVariables().getColumn(j, dualIntvarExtra);
+					IVector intvarExtra = new IVector(element.getAnalysisModel().getInternalVariablesLabels().length);
+					element.getExtrapolatedNodalPointInternalVariables().getColumn(j, intvarExtra);
+					IVector dualIntvarExtra = new IVector(element.getAnalysisModel().getDualInternalVariablesLabels().length);
+					element.getExtrapolatedNodalPointDualInternalVariables().getColumn(j, dualIntvarExtra);
 
 					for (int m = 0; m < element.getAnalysisModel().getInternalVariablesLabels().length; m++) {
 
-						if (shape instanceof Q8QP2 || shape instanceof Q8QPC || shape instanceof T6QP) {
+//						if (shape instanceof Q8QP2 || shape instanceof Q8QPC || shape instanceof T6QP) {
 //							//String keySE = ((Element) element).getAnalysisModel().getInternalVariablesLabels()[m] + "-Extra";
 //							String keySE = ((Element) element).getAnalysisModel().getInternalVariablesLabels()[m];
 //							if (pointModel.getValues().containsKey(keySE)) {
@@ -203,8 +200,8 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 //								double value = dualIntvarExtra.getElement(m);
 //								pointModel.putValue(keyTE, value);
 //							}
-//							patchValues.put(keySE, ((Element) element).getExtrapolatedNodalPointInternalVariables().getRow(m));
-//							patchValues.put(keyTE, ((Element) element).getExtrapolatedNodalPointDualInternalVariables().getRow(m));
+//							patch.setValue(keySE, ((Element) element).getExtrapolatedNodalPointInternalVariables().getRow(m));
+//							patch.setValue(keyTE, ((Element) element).getExtrapolatedNodalPointDualInternalVariables().getRow(m));
 //						} else {
 							String keyS = element.getAnalysisModel().getInternalVariablesLabels()[m];
 							if (pointModel.getValues().containsKey(keyS)) {
@@ -233,7 +230,7 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 							}
 							patch.setValue(keyS, element.getNodalPointInternalVariables().getRow(m));
 							patch.setValue(keyT, element.getNodalPointDualInternalVariables().getRow(m));
-						}
+//						}
 
 					} //end of internal variables values
 				}
@@ -281,35 +278,6 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 				patch.setValue("RotationMatrix", new IMatrix(3, 3));
 				patch.setValue("Angles", element.getAnalysisModel().getSpaceAngles(null, null));
 			}
-
-			//						if (element.getElementValues().containsKey(Element.POINT_DUAL_VARIABLE)) {
-			//							StringPointValues doflabels = (StringPointValues) element.getIncidence().get(0).getNodeValues(Node.DOF_LABELS);
-			//							ArrayList<PointLoad> loads = (ArrayList<PointLoad>) element.getElementValues().get(Element.POINT_DUAL_VARIABLE);
-			//							ArrayList<IValue> values = new ArrayList<IValue>();
-			//							for (int l = 0; l < loads.size(); l++) {
-			//								PointLoad pointload = loads.get(l);
-			//								for (int k = 0; k < pointload.getSize(); k++) {
-			//									IValue value = new IValue.PontualValue(doflabels.getStringPointValue(k), pointload.getCoord(), pointload.getLoad(k));
-			//									values.add(value);
-			//								}
-			//							}
-			//							patch.setValue(Element.POINT_DUAL_VARIABLE, values);
-			//						}
-			//						if (element.getElementValues().containsKey(Element.LINE_DUAL_VARIABLE)) {
-			//							ParserElementLineValue parserElementLineValue = new ParserElementLineValue(element);
-			//							ArrayList<IValue> values = parserElementLineValue.computeValues();
-			//							patch.setValue(Element.LINE_DUAL_VARIABLE, values);
-			//						}
-			//			if (element.getElementValues().containsKey(Element.AREA_DUAL_VARIABLE)) {
-			//				ParserElementAreaValue parserElementLineValue = new ParserElementAreaValue(element);
-			//				ArrayList<IValue> values = parserElementLineValue.computeValues();
-			//				patch.setValue(Element.AREA_DUAL_VARIABLE, values);
-			//			}
-			//			if (element.getElementValues().containsKey(Element.VOLUME_DUAL_VARIABLE)) {
-			//				ParserElementVolumeValue parserElementLineValue = new ParserElementVolumeValue(element);
-			//				ArrayList<IValue> values = parserElementLineValue.computeValues();
-			//				patch.setValue(Element.VOLUME_DUAL_VARIABLE, values);
-			//			}
 
 			ArrayList<String> incidence = new ArrayList<String>();
 			for (int j = 0; j < (element).getIncidence().size(); j++) {

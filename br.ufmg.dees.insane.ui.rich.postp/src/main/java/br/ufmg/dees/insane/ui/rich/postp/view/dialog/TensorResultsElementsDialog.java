@@ -578,52 +578,68 @@ public class TensorResultsElementsDialog extends JFrame {
 			this.state = (PostpViewState) (intFrame).getView().getViewState();
 			this.state.getEdgeVisualizable().setColor(Color.WHITE);
 			this.state.getEdgeVisualizable().setWidth(0.5f);
-			this.state.getNodalsPlotContoursViewState().setContourOnOff(false);
+
+			//setting the contours configurations (on/off)
+			this.state.getElementsPlotContoursViewState().setIsOn(true);
 			this.state.getElementsPlotContoursViewState().setContourOnOff(true);
 			this.state.getElementsPlotContoursViewState().setDiscontinuosContourOnOff(false);
-			this.state.getElementsPlotContoursViewState().setElementsContoursComputed(true);
+			this.state.getNodalsPlotContoursViewState().setIsOn(false);
+			this.state.getNodalsPlotContoursViewState().setContourOnOff(false);
+			this.state.getNodalsPlotContoursViewState().setContourMeshStateOnOff(false);
+			
 			this.state.getElementsPlotContoursViewState().setKeyValue((String) this.tensorList.getSelectedValue());
 			if (onGaussCheckBox.isSelected()) {
+				this.state.getElementsPlotContoursViewState().setTriangulateOnOff(true);
 				this.state.getElementsPlotContoursViewState().setTriangulateWithNodesOnOff(false);
-				this.state.getElementsPlotContoursViewState().setOnMesh(false);
+				this.state.getElementsPlotContoursViewState().setNodalContoursOn(false);
 			}
 			if (onFullMeshCheckBox.isSelected()) {
+				this.state.getElementsPlotContoursViewState().setTriangulateOnOff(false);
 				this.state.getElementsPlotContoursViewState().setTriangulateWithNodesOnOff(true);
-				this.state.getElementsPlotContoursViewState().setOnMesh(false);
+				this.state.getElementsPlotContoursViewState().setNodalContoursOn(false);
 			}
 			if (onMeshCheckBox.isSelected()) {
+				this.state.getElementsPlotContoursViewState().setTriangulateOnOff(false);
 				this.state.getElementsPlotContoursViewState().setTriangulateWithNodesOnOff(false);
-				this.state.getElementsPlotContoursViewState().setOnMesh(true);
+				this.state.getElementsPlotContoursViewState().setNodalContoursOn(true);
 			}
 			this.state.getScaleColorsViewState().setScaleContoursOnOff(true);
-			// ((PostpController)(this.intFrame).getView().getController()).width
-			// = 2;
-			(intFrame).getView().getDrawingArea().repaint();
+
+			intFrame.getView().getController().compose();
+			intFrame.getView().getDrawingArea().repaint();
 		} else {
 			this.state = (PostpViewState) (intFrame).getView().getViewState();
 			this.state.getEdgeVisualizable().setColor(Color.WHITE);
 			this.state.getEdgeVisualizable().setWidth(0.5f);
-			this.state.getNodalsPlotContoursViewState().setContourOnOff(false);
+
+			//setting the contours configurations (on/off)
+			this.state.getElementsPlotContoursViewState().setIsOn(true);
 			this.state.getElementsPlotContoursViewState().setContourOnOff(true);
 			this.state.getElementsPlotContoursViewState().setDiscontinuosContourOnOff(false);
-			this.state.getElementsPlotContoursViewState().setElementsContoursComputed(true);
+			this.state.getNodalsPlotContoursViewState().setIsOn(false);
+			this.state.getNodalsPlotContoursViewState().setContourOnOff(false);
+			this.state.getNodalsPlotContoursViewState().setContourMeshStateOnOff(false);
+			
 			this.state.getElementsPlotContoursViewState().setKeyValue((String) this.tensorList.getSelectedValue());
 			if (onGaussCheckBox.isSelected()) {
+				this.state.getElementsPlotContoursViewState().setTriangulateOnOff(true);
 				this.state.getElementsPlotContoursViewState().setTriangulateWithNodesOnOff(false);
-				this.state.getElementsPlotContoursViewState().setOnMesh(false);
+				this.state.getElementsPlotContoursViewState().setNodalContoursOn(false);
 			}
 			if (onFullMeshCheckBox.isSelected()) {
+				this.state.getElementsPlotContoursViewState().setTriangulateOnOff(false);
 				this.state.getElementsPlotContoursViewState().setTriangulateWithNodesOnOff(true);
-				this.state.getElementsPlotContoursViewState().setOnMesh(false);
+				this.state.getElementsPlotContoursViewState().setNodalContoursOn(false);
 			}
 			if (onMeshCheckBox.isSelected()) {
+				this.state.getElementsPlotContoursViewState().setTriangulateOnOff(false);
 				this.state.getElementsPlotContoursViewState().setTriangulateWithNodesOnOff(false);
-				this.state.getElementsPlotContoursViewState().setOnMesh(true);
+				this.state.getElementsPlotContoursViewState().setNodalContoursOn(true);
 			}
 			this.state.getScaleColorsViewState().setScaleContoursOnOff(true);
-			// ((PostpController)(this.intFrame).getView().getController()).width
-			// = 2;
-			this.intFrame.getView().getDrawingArea().repaint();
+
+			intFrame.getView().getController().compose();
+			intFrame.getView().getDrawingArea().repaint();
 		}
 	}
 

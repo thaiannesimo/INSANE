@@ -105,7 +105,6 @@ public class CaptureResultImage {
 		state.getElementsPlotContoursViewState().setDiscontinuosContourOnOff(false);
 		state.getNodalsPlotContoursViewState().setContourOnOff(true);
 		state.getNodalsPlotContoursViewState().setContourMeshStateOnOff(false);
-		state.getNodalsPlotContoursViewState().setNodalsContoursComputed(true);
 		state.getNodalsPlotContoursViewState().setKeyValue(this.key);
 		state.getScaleColorsViewState().setScaleContoursOnOff(true);
 		state.getScaleColorsViewState().setBackgroundOnOff(false);

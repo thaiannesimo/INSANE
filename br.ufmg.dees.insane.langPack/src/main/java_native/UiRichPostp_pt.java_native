@@ -65,7 +65,21 @@ public class UiRichPostp_pt extends ListResourceBundle {
         {"uiItemZoomExtends", "Enquadrar nos extremos"},
         {"uiItemZoomAll", "Enquadrar nos limites"},
         {"uiItemLastZoom", "\u00daltima aproxima\u00e7\u00e3o"},
-        {"uiItemRedraw", "Redesenha"},
+        {"uiItemRedraw", "Redesenhar"},
+        
+        {"uiItemShowSelection", "Mostrar apenas os selecionados"},
+        {"uiItemHideSelection", "Esconder os selecionados"},
+        {"uiItemShowAll", "Mostrar todos"},
+        {"uiItemProjectionXY", "Projeção no plano XY"},
+        {"uiItemProjectionYZ", "Projeção no plano YZ"},
+        {"uiItemProjectionXZ", "Projeção no plano XZ"},
+        {"uiItemPerspectiveSE", "Perspectiva SE"},
+        {"uiItemPerspectiveSW", "Perspectiva SW"},
+        {"uiItemPerspective", "Perspectiva"},
+        {"uiItemRotationX", "Rotação no eixo X"},
+        {"uiItemRotationY", "Rotação no eixo Y"},
+        {"uiItemRotationZ", "Rotação no eixoZ"},
+        
         {"uiItemMove", "Mover"},
         {"uiItemGlobalAxis", "Visualizar Eixos Globais"},
         {"uiItemLocalAxis", "Visualizar Eixos Locais"},
@@ -112,6 +126,7 @@ public class UiRichPostp_pt extends ListResourceBundle {
 		{"toolTipOpen", "Abrir"},
 		{"toolTipSave", "Salvar"},
 		{"toolTipSaveAs", "Salvar como"},
+		{"toolTipModelselection", "Seleção de Modelos"},
 		
 		//Setting resultsToolBar
 		{"resultsToolBarName", "Resultados"},
@@ -280,11 +295,10 @@ public class UiRichPostp_pt extends ListResourceBundle {
 		
 		//InformationDialog
 		{"dlgInformationTitle", "Informação"},
-		{"dlgInformationText", "\n************************************************************************" +
-					   " \n\n                                          Nada foi selecionado! \n\n"+
-			           "************************************************************************ \n\n"+
-			           "                             Para checar alguma Informação, \n"+
-			           "                                              selecione uma entidade!"},
+		{
+					"dlgInformationText",
+					"\n************************************************************************" + " \n\n                                          Nada foi selecionado! \n\n" + "************************************************************************ \n\n" + "                             Para checar alguma Informa\u00e7\u00e3o, \n"
+							+ "                                              selecione uma entidade!" },
 		
 		{"dlgInformationWarning", "Aviso!"},
 		{"dlgInformationClose", "Fechar"},
@@ -341,7 +355,32 @@ public class UiRichPostp_pt extends ListResourceBundle {
 		{"dlgTranslationRestore", "Restaurar"},
 		{"dlgTranslationClose", "Fechar"},
 		{"dlgTranslationSetTranslation", "Atribuir translação:"},
-		{"dlgTranslationSetScale", "Atribuir escala"}
+		{"dlgTranslationSetScale", "Atribuir escala"},
+		
+		//VerticesSettingsDialog
+		{"dlgVerticesSettingsTitle", "Atribuição de Vertices"},
+		{"dlgVerticesSettingsBorder1", "Atribuições da Fonte"},
+		{"dlgVerticesSettingsFont", "Fonte"},
+		{"dlgVerticesSettingsSize", "Tamanho"},
+		{"dlgVerticesSettingsPlain", "Normal"},
+		{"dlgVerticesSettingsItalic", "Italico"},
+		{"dlgVerticesSettingsBold", "Negrito"},
+		{"dlgVerticesSettingsLabelOn", "ID ligar"},
+		{"dlgVerticesSettingsLabel Off", "ID desligar"},
+		{"dlgVerticesSettingsCoordsOn", "Coords ligar"},
+		{"dlgVerticesSettingsCoordsOff", "Coords desligar"},
+		{"dlgVerticesSettingsChoose", "Escolher"},
+		{"dlgVerticesSettingsLabelColor", "Cor do ID"},
+		{"dlgVerticesSettingsBorder2", "Atribuição dos Vertices"},
+		{"dlgVerticesSettingsMarkSize", "Tamanho da Marca"},
+		{"dlgVerticesSettingsVerticesColor", "Cor do Vertice"},
+		{"dlgVerticesSettingsBorder3", "Atribuição do Estado"},
+		{"dlgVerticesSettingsVerticesStateColor", "Cor do Estado do Vertices"},
+		{"dlgVerticesSettingsModifyAll", "Modificar Todas as Janelas"},
+		{"dlgVerticesSettingsModifySelected", "Modificar Janela Selecionada"},
+		{"dlgVerticesSettingsView", "Ver"},
+		{"dlgOK9", "OK"},
+		{"dlgCancel9", "Cancelar"},
 		
 		
 		
