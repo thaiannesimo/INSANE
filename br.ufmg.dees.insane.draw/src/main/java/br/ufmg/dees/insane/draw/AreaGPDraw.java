@@ -248,7 +248,7 @@ public class AreaGPDraw extends Draw {
 			return shape2.contains(p);
 		}
 	}
-
+	
 	/** 
 	 * Return the list of points by polygon. 
 	 * @param poly poly
@@ -442,5 +442,4 @@ public class AreaGPDraw extends Draw {
 	public void setBoundaryOn(boolean isBoundaryOn) {
 		this.isBoundaryOn = isBoundaryOn;
 	}
-
 }

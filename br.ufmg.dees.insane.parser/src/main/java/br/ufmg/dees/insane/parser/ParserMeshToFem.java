@@ -1,0 +1,438 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+package br.ufmg.dees.insane.parser;
+
+import java.util.ArrayList;
+import java.util.LinkedList;
+import java.util.ResourceBundle;
+
+import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.analysisModel.Beam;
+import br.ufmg.dees.insane.analysisModel.Grid;
+import br.ufmg.dees.insane.analysisModel.PlaneFrame;
+import br.ufmg.dees.insane.analysisModel.PlaneStrain;
+import br.ufmg.dees.insane.analysisModel.PlaneStress;
+import br.ufmg.dees.insane.analysisModel.PlaneTruss;
+import br.ufmg.dees.insane.analysisModel.SpaceFrame;
+import br.ufmg.dees.insane.analysisModel.SpaceTruss;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialMedia.material.BilinearPlasticIsotropic;
+import br.ufmg.dees.insane.materialMedia.material.ConcreteCarreira;
+import br.ufmg.dees.insane.materialMedia.material.ConcreteEC2;
+import br.ufmg.dees.insane.materialMedia.material.ConcreteIzzudin2002;
+import br.ufmg.dees.insane.materialMedia.material.ConcreteNB1;
+import br.ufmg.dees.insane.materialMedia.material.ConcreteSun1993;
+import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
+import br.ufmg.dees.insane.materialMedia.material.LinearElasticOrthotropic;
+import br.ufmg.dees.insane.materialMedia.material.LinearPlasticIsotropic;
+import br.ufmg.dees.insane.materialMedia.material.Material;
+import br.ufmg.dees.insane.materialMedia.material.PolarLinearElasticIsotropic;
+import br.ufmg.dees.insane.materialMedia.material.PolarVonMises;
+import br.ufmg.dees.insane.materialMedia.material.VonMises;
+import br.ufmg.dees.insane.model.femModel.FemModel;
+import br.ufmg.dees.insane.model.femModel.node.Node;
+import br.ufmg.dees.insane.model.femModel.problemDriver.BFSThinPlate;
+import br.ufmg.dees.insane.model.femModel.problemDriver.CKZThinPlate;
+import br.ufmg.dees.insane.model.femModel.problemDriver.CowperThinPlate;
+import br.ufmg.dees.insane.model.femModel.problemDriver.Frame;
+import br.ufmg.dees.insane.model.femModel.problemDriver.FrameGeometricallyNonLinear;
+import br.ufmg.dees.insane.model.femModel.problemDriver.GeometricallyNonLinearTL;
+import br.ufmg.dees.insane.model.femModel.problemDriver.GeometricallyNonLinearUL;
+import br.ufmg.dees.insane.model.femModel.problemDriver.MZCThinPlate;
+import br.ufmg.dees.insane.model.femModel.problemDriver.Parametric;
+import br.ufmg.dees.insane.model.femModel.problemDriver.PhysicallyNonLinear;
+import br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver;
+import br.ufmg.dees.insane.model.femModel.problemDriver.RMThinPlateSubstituteShearStrain;
+import br.ufmg.dees.insane.model.femModel.problemDriver.ReissnerMindlinThinPlate;
+import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
+import br.ufmg.dees.insane.model.prep.mesh.material.MeshConcrete;
+import br.ufmg.dees.insane.model.prep.mesh.material.MeshMaterial;
+import br.ufmg.dees.insane.model.prep.mesh.material.MeshPolarMaterial;
+import br.ufmg.dees.insane.model.prep.mesh.material.MeshVonMises;
+import br.ufmg.dees.insane.model.prep.mesh.section.MeshSection;
+import br.ufmg.dees.insane.util.pointValues.BooleanPointValues;
+import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
+import br.ufmg.dees.insane.util.pointValues.StringPointValues;
+
+/**
+ * This class represents a parser between MeshPrepModel and FemModel.
+ * @author Ferreira, Reginaldo & Pitangueira, Roque
+ * @since 29/01/2008
+ * @version 29/01/2008
+ */
+public class ParserMeshToFem {
+
+	private MeshPrepModel meshModel;
+	private FemModel femModel;
+	private ResourceBundle bundle;
+
+//  ****************************************************************************
+	
+	/**
+	 * Default constructor.
+	 * @param model The mesh model.
+	 * @param bundle The ResourceBundle;
+	 */
+	public ParserMeshToFem(ResourceBundle bundle, MeshPrepModel model) {
+		this.bundle = bundle;
+		this.meshModel = model;
+		this.femModel = new FemModel();
+
+		this.setProblemDriver();
+		this.setGlobalAnalysisModel();
+		this.makeMaterialList();
+		this.makeDegenerationList();
+		this.makeNodesList();
+	}
+		
+//  ****************************************************************************
+
+	/**
+	 * Sets the ProblemDriver.
+	 */
+	private void setProblemDriver() {
+		ProblemDriver probDriver = null;
+		
+		String text = meshModel.getProblemDriver();
+		if (text.equals("Parametric")) {
+			probDriver = new Parametric();
+		} else if (text.equals("PhysicallyNonLinear")) {
+			probDriver = new PhysicallyNonLinear();
+		} else if (text.equals("ReissnerMindlinThinPlate")) {
+			probDriver = new ReissnerMindlinThinPlate();
+		} else if (text.equals("RMThinPlateSubstituteShearStrain")) {
+			probDriver = new RMThinPlateSubstituteShearStrain();
+		} else if (text.equals("MZCThinPlate")) {
+			probDriver = new MZCThinPlate();
+		} else if (text.equals("BFSThinPlate")) {
+			probDriver = new BFSThinPlate();
+		} else if (text.equals("CKZThinPlate")) {
+			probDriver = new CKZThinPlate();
+		} else if (text.equals("CowperThinPlate")) {
+			probDriver = new CowperThinPlate();
+		} else if (text.equals("Frame")) {
+			probDriver = new Frame();
+		} else if (text.equals("FrameGeometricallyNonLinear")) {
+			probDriver = new FrameGeometricallyNonLinear();
+		} else if (text.equals("GeometricallyNonLinearUL")) {
+			probDriver = new GeometricallyNonLinearUL();
+		} else if (text.equals("GeometricallyNonLinearTL")) {
+			probDriver = new GeometricallyNonLinearTL();
+		}
+		
+		this.femModel.setProblemDriver(probDriver);
+	}
+	
+//  ****************************************************************************
+
+	/**
+	 * Sets the global analysis model.
+	 */
+	private void setGlobalAnalysisModel() {
+		AnalysisModel gAnModel = null;
+		
+		String gAnModelId = meshModel.getGlobalAnalysisModel();
+		
+		if (gAnModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg1"))) { // Beam
+			gAnModel = new Beam();
+		} else if (gAnModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg2"))) { // Plane Frame
+			gAnModel = new PlaneFrame();
+		} else if (gAnModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg3"))) { // Plane Truss
+			gAnModel = new PlaneTruss();
+		} else if (gAnModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg4"))) { // Grid
+			gAnModel = new Grid();
+		} else if (gAnModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg5"))) { // Space Frame
+			gAnModel = new SpaceFrame();
+		} else if (gAnModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg6"))) { // Space Truss
+			gAnModel = new SpaceTruss();
+		} else if (gAnModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg7"))) { // Plane Stress
+			gAnModel = new PlaneStress();
+		} else if (gAnModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg8"))) { // Plane Strain
+			gAnModel = new PlaneStrain();
+		}
+		
+		this.femModel.setGlobalAnalysisModel(gAnModel);
+		this.femModel.add(gAnModel);
+	}	
+	
+//  ****************************************************************************
+	
+	/**
+	 * Makes the material list.
+	 */
+	private void makeMaterialList() {
+		ArrayList<MeshMaterial> materialList = this.meshModel.getMaterialsList();
+		
+		for (int i = 0; i < materialList.size(); i++) {
+			MeshMaterial meshMat = materialList.get(i);
+			String meshMatMedia  = meshMat.getMaterialMedia();
+			Material mat = null;
+			
+			if (meshMatMedia.equals("LinearElasticIsotropic")) {
+				double elast 		= meshMat.getMaterialValues(MeshMaterial.ELASTICITY);  
+				double shearmod 	= meshMat.getMaterialValues(MeshMaterial.SHEAR_MODULUS);  
+				double ni 			= meshMat.getMaterialValues(MeshMaterial.POISSON);  
+				double shearfactor 	= meshMat.getMaterialValues(MeshMaterial.THERMAL_COEFF);  
+				double thermalcoeff = meshMat.getMaterialValues(MeshMaterial.SHEAR_FACTOR); 
+				mat = new LinearElasticIsotropic(elast, shearmod, ni, shearfactor, thermalcoeff);
+				mat.setLabel(meshMat.getLabel());
+				femModel.getMaterialsList().add(mat);
+				
+			} else if (meshMatMedia.equals("PolarLinearElasticIsotropic")) {
+				double elast 		= meshMat.getMaterialValues(MeshMaterial.ELASTICITY);
+				double shearmod 	= meshMat.getMaterialValues(MeshMaterial.SHEAR_MODULUS);
+				double ni 			= meshMat.getMaterialValues(MeshMaterial.POISSON);
+				double thermalcoeff = meshMat.getMaterialValues(MeshMaterial.THERMAL_COEFF);
+				double alpha 		= meshMat.getMaterialValues(MeshPolarMaterial.ALPHA);
+				double eta 			= meshMat.getMaterialValues(MeshPolarMaterial.ETA);
+				double lf 			= meshMat.getMaterialValues(MeshPolarMaterial.LENGTH_BENDING);
+				double lt 			= meshMat.getMaterialValues(MeshPolarMaterial.LENGTH_TORSION);
+				mat = new PolarLinearElasticIsotropic(elast, shearmod, ni, thermalcoeff, alpha, eta, lf, lt);
+				mat.setLabel(meshMat.getLabel());
+				femModel.getMaterialsList().add(mat);
+				
+			} else if (meshMatMedia.equals("LinearElasticOrthotropic")) {
+				double e1 			= meshMat.getMaterialValues(MeshMaterial.ELASTICITY);
+				double e2 			= meshMat.getMaterialValues(MeshMaterial.ELASTICITY22);
+				double e3 			= meshMat.getMaterialValues(MeshMaterial.ELASTICITY33);
+				double nu12 		= meshMat.getMaterialValues(MeshMaterial.POISSON12);
+				double nu13 		= meshMat.getMaterialValues(MeshMaterial.POISSON13);
+				double nu23 		= meshMat.getMaterialValues(MeshMaterial.POISSON23);
+				double g12 			= meshMat.getMaterialValues(MeshMaterial.SHEAR_MODULUS);
+				double g13 			= meshMat.getMaterialValues(MeshMaterial.SHEAR_MODULUS13);
+				double g23 			= meshMat.getMaterialValues(MeshMaterial.SHEAR_MODULUS23);
+				double thermalcoeff = meshMat.getMaterialValues(MeshMaterial.THERMAL_COEFF);
+				double shearfactor 	= meshMat.getMaterialValues(MeshMaterial.SHEAR_FACTOR);
+				mat = new LinearElasticOrthotropic(e1, e2, e3, nu12, nu13, nu23, g12, g13, g23, thermalcoeff, shearfactor);
+				mat.setLabel(meshMat.getLabel());
+				femModel.getMaterialsList().add(mat);
+				
+			} else if (meshMatMedia.equals("LinearPlasticIsotropic")) {
+				double elast 		= meshMat.getMaterialValues(MeshMaterial.ELASTICITY);
+				double shearmod 	= meshMat.getMaterialValues(MeshMaterial.SHEAR_MODULUS);
+				double ni 			= meshMat.getMaterialValues(MeshMaterial.POISSON);
+				double fy 			= meshMat.getMaterialValues(MeshMaterial.YIELDING);
+				double thermalcoeff = meshMat.getMaterialValues(MeshMaterial.THERMAL_COEFF);
+				double shearfactor 	= meshMat.getMaterialValues(MeshMaterial.SHEAR_FACTOR);
+				mat = new LinearPlasticIsotropic(elast, shearmod, ni, fy, thermalcoeff, shearfactor);
+				mat.setLabel(meshMat.getLabel());
+				femModel.getMaterialsList().add(mat);
+				
+			} else if (meshMatMedia.equals("BilinearPlasticIsotropic")) {
+				double elast 		= meshMat.getMaterialValues(MeshMaterial.ELASTICITY);
+				double shearmod 	= meshMat.getMaterialValues(MeshMaterial.SHEAR_MODULUS);
+				double ni 			= meshMat.getMaterialValues(MeshMaterial.POISSON);
+				double fy 			= meshMat.getMaterialValues(MeshMaterial.YIELDING);
+				double thermalcoeff = meshMat.getMaterialValues(MeshMaterial.THERMAL_COEFF);
+				mat = new BilinearPlasticIsotropic(elast, shearmod, ni, fy, thermalcoeff);
+				mat.setLabel(meshMat.getLabel());
+				femModel.getMaterialsList().add(mat);
+				
+			} else if (meshMatMedia.equals("ConcreteNB1")) {
+				double fck 			= meshMat.getMaterialValues(MeshConcrete.Fck);
+				double ni 			= meshMat.getMaterialValues(MeshMaterial.POISSON);
+				double shearfactor 	= meshMat.getMaterialValues(MeshMaterial.SHEAR_FACTOR);
+				mat = new ConcreteNB1(fck, ni, shearfactor);
+				mat.setLabel(meshMat.getLabel());
+				femModel.getMaterialsList().add(mat);
+				
+			} else if (meshMatMedia.equals("ConcreteEC2")) {
+				double ecm 			= meshMat.getMaterialValues(MeshConcrete.Ecm);
+				double fcm 			= meshMat.getMaterialValues(MeshConcrete.Fcm);
+				double dc1 			= meshMat.getMaterialValues(MeshConcrete.Dc1);
+				double dcu 			= meshMat.getMaterialValues(MeshConcrete.Dcu);
+				double ni 			= meshMat.getMaterialValues(MeshMaterial.POISSON);
+				double shearfactor 	= meshMat.getMaterialValues(MeshMaterial.SHEAR_FACTOR);
+				mat = new ConcreteEC2(ecm, fcm, dc1, dcu, ni, shearfactor);
+				mat.setLabel(meshMat.getLabel());
+				femModel.getMaterialsList().add(mat);
+				
+			} else if (meshMatMedia.equals("ConcreteCarreira")) {
+				double e0 			= meshMat.getMaterialValues(MeshConcrete.E0);
+				double fc 			= meshMat.getMaterialValues(MeshConcrete.Fc);
+				double ec 			= meshMat.getMaterialValues(MeshConcrete.ec);
+				double ft 			= meshMat.getMaterialValues(MeshConcrete.Ft);
+				double et 			= meshMat.getMaterialValues(MeshConcrete.et);
+				double ni 			= meshMat.getMaterialValues(MeshMaterial.POISSON);
+				double shearfactor 	= meshMat.getMaterialValues(MeshMaterial.SHEAR_FACTOR);
+				mat = new ConcreteCarreira(e0, fc, ec, ft, et, ni, shearfactor);
+				mat.setLabel(meshMat.getLabel());
+				femModel.getMaterialsList().add(mat);
+				
+			} else if (meshMatMedia.equals("ConcreteIzzudin2002")) {
+				double fc 			= meshMat.getMaterialValues(MeshConcrete.Fc);
+				double ec0 			= meshMat.getMaterialValues(MeshConcrete.Ec0);
+				double ni 			= meshMat.getMaterialValues(MeshMaterial.POISSON);
+				double shearfactor 	= meshMat.getMaterialValues(MeshMaterial.SHEAR_FACTOR);
+				mat = new ConcreteIzzudin2002(fc, ec0, ni, shearfactor);
+				mat.setLabel(meshMat.getLabel());
+				femModel.getMaterialsList().add(mat);
+				
+			} else if (meshMatMedia.equals("ConcreteSun1993")) {
+				double fc 			= meshMat.getMaterialValues(MeshConcrete.Fc);
+				double ni 			= meshMat.getMaterialValues(MeshMaterial.POISSON);
+				double shearfactor 	= meshMat.getMaterialValues(MeshMaterial.SHEAR_FACTOR);
+				mat = new ConcreteSun1993(fc, ni, shearfactor);
+				mat.setLabel(meshMat.getLabel());
+				femModel.getMaterialsList().add(mat);
+				
+			} else if (meshMatMedia.equals("VonMises")) {
+				double elast 		= meshMat.getMaterialValues(MeshVonMises.ELASTICITY);
+				double hardening 	= meshMat.getMaterialValues(MeshVonMises.HARDENING_MODULUS);
+				double ni 			= meshMat.getMaterialValues(MeshVonMises.POISSON);
+				double fy 			= meshMat.getMaterialValues(MeshVonMises.YIELDING);
+				mat = new VonMises(elast, hardening, ni, fy);
+				mat.setLabel(meshMat.getLabel());
+				femModel.getMaterialsList().add(mat);
+				
+			} else if (meshMatMedia.equals("PolarVonMises")) {
+				double elast 		= meshMat.getMaterialValues(MeshVonMises.ELASTICITY);
+				double hardening 	= meshMat.getMaterialValues(MeshVonMises.HARDENING_MODULUS);
+				double ni 			= meshMat.getMaterialValues(MeshVonMises.POISSON);
+				double fy 			= meshMat.getMaterialValues(MeshVonMises.YIELDING);
+				double alpha 		= meshMat.getMaterialValues(MeshPolarMaterial.ALPHA);
+				double eta 			= meshMat.getMaterialValues(MeshPolarMaterial.ETA);
+				double lf 			= meshMat.getMaterialValues(MeshPolarMaterial.LENGTH_BENDING);
+				double lt 			= meshMat.getMaterialValues(MeshPolarMaterial.LENGTH_TORSION);
+				mat = new PolarVonMises(elast, hardening, ni, fy, alpha, eta, lf, lt);
+				mat.setLabel(meshMat.getLabel());
+				femModel.getMaterialsList().add(mat);
+			}
+		} // end of for
+	}
+	
+//  ****************************************************************************
+	
+	/**
+	 * Makes the degeneration list.
+	 */
+	private void makeDegenerationList() {
+		ArrayList<MeshSection> sectionList = this.meshModel.getSectionsList();
+		
+		for (int i = 0; i < sectionList.size(); i++) {
+			MeshSection meshSection = sectionList.get(i);
+			String type = meshSection.getType();
+			
+			Degeneration degen = null;
+			
+			if (type.equals(bundle.getString("dlgCrossSec_msg10"))) { // Generic
+				femModel.getDegenerationsList().add(degen);
+				
+			} else if (type.equals(bundle.getString("dlgCrossSec_msg11"))) { // Rectangular
+				femModel.getDegenerationsList().add(degen);
+				
+			} else if (type.equals(bundle.getString("dlgCrossSec_msg12"))) { // Discrete
+				femModel.getDegenerationsList().add(degen);
+				
+			} else if (type.equals(bundle.getString("dlgCrossSec_msg13"))) { // Thickness
+				femModel.getDegenerationsList().add(degen);
+				
+			} else if (type.equals(bundle.getString("dlgCrossSec_msg14"))) { // Layers
+				femModel.getDegenerationsList().add(degen);
+				
+			} else if (type.equals(bundle.getString("dlgCrossSec_msg24"))) { // Circular
+				femModel.getDegenerationsList().add(degen);
+				
+			} else if (type.equals(bundle.getString("dlgCrossSec_msg25"))) { // Shape I
+				femModel.getDegenerationsList().add(degen);
+				
+			} else if (type.equals(bundle.getString("dlgCrossSec_msg26"))) { // None
+				femModel.getDegenerationsList().add(degen);
+				
+			}
+		} // end of for
+	}
+	
+//  ****************************************************************************
+	
+	/** 
+	 * Makes the nodes list.
+	 */
+	private void makeNodesList() {
+		LinkedList<Vertex> vertexList = this.meshModel.getDataStructure().getVerticesList();
+		for (int i = 0; i < vertexList.size(); i++) {
+			Vertex v = vertexList.get(i);
+			Node no = new Node();
+			no.setLabel(v.getId());
+			no.setPoint(v.getCoords());
+			
+			double angle = ((DoublePointValues) v.getValue("ANGLE")).getDoublePointValue(0);
+			no.setAngle(angle);
+			no.setNodeValues(Node.DOF_LABELS,         (StringPointValues)  v.getValue("DOF_LABELS"));
+			no.setNodeValues(Node.RESTRAINTS,         (BooleanPointValues) v.getValue("RESTRAINTS"));
+			no.setNodeValues(Node.PRE_STATE_VARIABLE, (DoublePointValues)  v.getValue("PRE_STATE_VARIABLE")); // PreDisplacements
+			no.setNodeValues(Node.COEFFICIENTS_A,     (DoublePointValues)  v.getValue("COEFFICIENTS_A")); // Mass
+			no.setNodeValues(Node.COEFFICIENTS_B,     (DoublePointValues)  v.getValue("COEFFICIENTS_B")); // Damping
+			no.setNodeValues(Node.COEFFICIENTS_C,     (DoublePointValues)  v.getValue("COEFFICIENTS_C")); // Stiffness
+		}
+	}
+	
+	
+//  ****************************************************************************
+	
+	
+	/**
+	 * Makes the elements list.
+	 */
+	//private void makeElementslist() {
+	//	
+	//}
+	
+
+//  ****************************************************************************
+	
+	/**
+	 * @return the meshModel
+	 */
+	public MeshPrepModel getMeshModel() {
+		return meshModel;
+	}
+
+	/**
+	 * @param meshModel the meshModel to set
+	 */
+	public void setMeshModel(MeshPrepModel meshModel) {
+		this.meshModel = meshModel;
+	}
+
+	/**
+	 * @return the femModel
+	 */
+	public FemModel getFemModel() {
+		return femModel;
+	}
+
+	/**
+	 * @param femModel the femModel to set
+	 */
+	public void setFemModel(FemModel femModel) {
+		this.femModel = femModel;
+	}
+	
+	
+
+}

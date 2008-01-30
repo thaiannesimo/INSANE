@@ -381,7 +381,9 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
-	/** Adds a new material media to a FEM Model */
+	/** 
+	 * Adds a new material media to a FEM Model. 
+	 */
 	private void addMaterial() {
 		String currentMatMedia = (String) cmbMatMedia.getSelectedItem();
 		MaterialNameDialog dlg = new MaterialNameDialog(frame, this, this.materialNames, currentMatMedia);
@@ -394,62 +396,74 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 				// ( elast, shearmod, ni, shearfactor, thermalcoeff )
 				mat = new MeshLinearElasticIsotropic(0, 0, 0.2, 1, 0);
 				mat.setLabel(newName);
+				mat.setMaterialMedia("LinearElasticIsotropic");
 				meshModel.getMaterialsList().add(mat);
 			} else if (currentMatMedia.equals("PolarLinearElasticIsotropic")) {
 				// ( elast, shearmod, ni, thermalcoeff, alpha, eta, lf, lt )
 				mat = new MeshPolarLinearElasticIsotropic(0, 0, 0.2, 0, 0, 0, 0, 0);
 				mat.setLabel(newName);
+				mat.setMaterialMedia("PolarLinearElasticIsotropic");
 				meshModel.getMaterialsList().add(mat);
 			} else if (currentMatMedia.equals("LinearElasticOrthotropic")) {
 				// ( E1, E2, E3, nu12, nu13, nu23, G12, G13, G23, thermalcoeff,
 				// shearfactor )
 				mat = new MeshLinearElasticOrthotropic(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1);
 				mat.setLabel(newName);
+				mat.setMaterialMedia("LinearElasticOrthotropic");
 				meshModel.getMaterialsList().add(mat);
 			} else if (currentMatMedia.equals("LinearPlasticIsotropic")) {
 				// ( elast, shearmod, ni, fy, thermalcoeff, shearfactor )
 				mat = new MeshLinearPlasticIsotropic(0, 0, 0.2, 0, 0, 1);
 				mat.setLabel(newName);
+				mat.setMaterialMedia("LinearPlasticIsotropic");
 				meshModel.getMaterialsList().add(mat);
 			} else if (currentMatMedia.equals("BilinearPlasticIsotropic")) {
 				// ( elast, shearmod, ni, fy, thermalcoeff )
 				mat = new MeshBilinearPlasticIsotropic(0, 0, 0.2, 0, 0);
 				mat.setLabel(newName);
+				mat.setMaterialMedia("BilinearPlasticIsotropic");
 				meshModel.getMaterialsList().add(mat);
 			} else if (currentMatMedia.equals("ConcreteNB1")) {
 				// ( fck, ni, shearfactor )
 				mat = new MeshConcreteNB1(20.0, 0.2, 1);
 				mat.setLabel(newName);
+				mat.setMaterialMedia("ConcreteNB1");
 				meshModel.getMaterialsList().add(mat);
 			} else if (currentMatMedia.equals("ConcreteEC2")) {
 				// ( Ecm, Fcm, Dc1, Dcu, ni, shearfactor )
 				mat = new MeshConcreteEC2(0, 0, 0, 0, 0.2, 1);
 				mat.setLabel(newName);
+				mat.setMaterialMedia("ConcreteEC2");
 				meshModel.getMaterialsList().add(mat);
 			} else if (currentMatMedia.equals("ConcreteCarreira")) {
 				// ( E0, Fc, ec, Ft, et, ni, shearfactor)
 				mat = new MeshConcreteCarreira(0, 0, 0, 0, 0, 0.2, 1);
 				mat.setLabel(newName);
+				mat.setMaterialMedia("ConcreteCarreira");
 				meshModel.getMaterialsList().add(mat);
 			} else if (currentMatMedia.equals("ConcreteIzzudin2002")) {
 				// ( Fc, Ec0, ni, shearfactor )
 				mat = new MeshConcreteIzzudin2002(0, 0, 0.2, 1);
 				mat.setLabel(newName);
+				mat.setMaterialMedia("ConcreteIzzudin2002");
 				meshModel.getMaterialsList().add(mat);
 			} else if (currentMatMedia.equals("ConcreteSun1993")) {
 				// ( Fc, ni, shearfactor )
 				mat = new MeshConcreteSun1993(0, 0.2, 1);
 				mat.setLabel(newName);
+				mat.setMaterialMedia("ConcreteSun1993");
 				meshModel.getMaterialsList().add(mat);
 			} else if (currentMatMedia.equals("VonMises")) {
 				// (elast, hardening, ni, fy )
 				mat = new MeshVonMises(0, 0, 0.2, 0);
 				mat.setLabel(newName);
+				mat.setMaterialMedia("VonMises");
 				meshModel.getMaterialsList().add(mat);
 			} else if (currentMatMedia.equals("PolarVonMises")) {
 				// (elast, hardening, ni, fy, alpha, eta, lf, lt)
 				mat = new MeshPolarVonMises(0, 0, 0.2, 0, 0, 0, 0, 0);
 				mat.setLabel(newName);
+				mat.setMaterialMedia("PolarVonMises");
 				meshModel.getMaterialsList().add(mat);
 			}
 

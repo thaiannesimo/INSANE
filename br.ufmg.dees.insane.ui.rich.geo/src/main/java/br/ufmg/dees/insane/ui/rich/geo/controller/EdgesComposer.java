@@ -278,16 +278,28 @@ public class EdgesComposer implements Composable {
 				drawLine.setSelected(true);
 			}
 
+			Point pa = InquiryView.getPointTransformed(view, edge.getVStart().getCoords());
+			Point pb = InquiryView.getPointTransformed(view, edge.getVEnd().getCoords());
+			
+			double angle = InquiryView.getAngleElem(pa, pb);
+			
 			if (this.edgeViewState.isLabelOn()) {
 				g.setColor(this.edgeViewState.getLabelColor());
+				int h = edgeViewState.getLabelSize();
 				label = new StringDraw();
 				label.setString(edge.getId());
-				label.setFontSize(edgeViewState.getLabelSize());
-				Point pv1 = InquiryView.getPointTransformed(this.view, edge.getVStart().getCoords());
-				Point pv2 = InquiryView.getPointTransformed(this.view, edge.getVEnd().getCoords());
-				Point pc = new Point(((pv2.x + pv1.x) / 2), ((pv2.y + pv1.y) / 2));
+				label.setFontSize(h);
+				
+				double angRad = Math.toRadians(angle); // Math.abs(angle)
+				int incrX = (int) (3 * Math.sin(angRad));
+				int incrY = (int) (3 * Math.cos(angRad));
+
+				Point pm = new Point((pa.x + pb.x) / 2, (pa.y + pb.y) / 2);
+				Point pc = new Point(pm.x - incrX, pm.y - incrY);
+
+				label.setAngle(Math.toRadians(angle));
 				label.setCentre(pc);
-				label.setLocation(new Point(pc.x + 10, pc.y - 5));
+				label.setLocation(pc);
 				drawLbl = label;
 				drawLbl.draw(g);
 			}

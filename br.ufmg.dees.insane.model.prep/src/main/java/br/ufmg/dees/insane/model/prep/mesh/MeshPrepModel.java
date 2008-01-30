@@ -1,32 +1,28 @@
 /*
- * > /*
->  * INSANE - Interactive Structural Analysis Environment
->  *
->  * Copyright (C) 2003-2004
->  * Universidade Federal de Minas Gerais
->  * Escola de Engenharia
->  * Departamento de Engenharia de Estruturas
->  *
->  * Author's email :     insane@dees.ufmg.br
->  * Author's Website :   http://www.dees.ufmg.br/insane
->  *
->  * This program is free software; you can redistribute it and/or
->  * modify it under the terms of the GNU General Public License
->  * as published by the Free Software Foundation; either version 2
->  * of the License, or any later version.
->  *
->  * This program is distributed in the hope that it will be useful,
->  * but WITHOUT ANY WARRANTY; without even the implied warranty of
->  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
->  * GNU General Public License for more details.
->  *
->  * You should have received a copy of the GNU General Public License
->  * along with this program; if not, write to the Free Software
->  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-
-> 1307, USA.
+ * INSANE - Interactive Structural Analysis Environment
  *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-
 package br.ufmg.dees.insane.model.prep.mesh;
 
 import java.io.Serializable;
@@ -44,8 +40,9 @@ import br.ufmg.dees.insane.model.prep.mesh.section.MeshSection;
  * This class represents the mesh model for the pre-processor.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 23/10/2007
- * @version 04/12/2007
+ * @version 29/01/2008
  */
+
 public class MeshPrepModel extends PrepModel implements Serializable {
 
 	private static final long serialVersionUID = 1L;
@@ -83,18 +80,28 @@ public class MeshPrepModel extends PrepModel implements Serializable {
 	/** This Model's ConstitutiveModel list. */
 	private ArrayList<String> constitutiveModels = new ArrayList<String>();
 
-	// ****************************************************************************
+//  ****************************************************************************
 
 	/** The default constructor. */
 	public MeshPrepModel() {
 	}
 
-	// ****************************************************************************
+//  ****************************************************************************
 
+	
+	/**
+	 * Returns the load combination list.
+	 * @return ArrayList of MeshLoadCombination
+	 */
 	public ArrayList<MeshLoadCombination> getLoadCombinationsList() {
 		return (loadCombinations);
 	}
 
+	/**
+	 * Returns a load combination specified by an id.
+	 * @param a The id of the load combination
+	 * @return MeshLoadCombination
+	 */
 	public MeshLoadCombination getLoadCombination(String a) {
 		MeshLoadCombination lc;
 		ListIterator<MeshLoadCombination> lcs = loadCombinations.listIterator();
@@ -107,12 +114,22 @@ public class MeshPrepModel extends PrepModel implements Serializable {
 		return (null);
 	}
 
-	// ****************************************************************************
+//  ****************************************************************************
 
+	/**
+	 * Returns the list of loadings.
+	 * @return loadings
+	 */
 	public ArrayList<MeshLoading> getLoadingList() {
-		return (loadings);
+		return loadings;
 	}
 
+	
+	/**
+	 * Returns the loading specified by an id.
+	 * @param a The id.
+	 * @return loading
+	 */
 	public MeshLoading getLoading(String a) {
 		MeshLoading loading;
 		ListIterator<MeshLoading> lcs = loadings.listIterator();
@@ -125,38 +142,68 @@ public class MeshPrepModel extends PrepModel implements Serializable {
 		return (null);
 	}
 
-	// ****************************************************************************
+//  ****************************************************************************
 
+	/**
+	 * Returns the list of analysis model.
+	 * @return analysisModels
+	 */
 	public ArrayList<String> getAnalysisModelsList() {
-		return (analysisModels);
+		return analysisModels;
 	}
 
-	// ****************************************************************************
+//  ****************************************************************************
 
+	/**
+	 * Returns the global analysis model.
+	 * @return globalAnalysisModel
+	 */
 	public String getGlobalAnalysisModel() {
-		return (globalAnalysisModel);
+		return globalAnalysisModel;
 	}
 
+	/**
+	 * Sets the global analysis model.
+	 * @param a The string that represents the analysis model.
+	 */
 	public void setGlobalAnalysisModel(String a) {
 		globalAnalysisModel = a;
 	}
 
-	// ****************************************************************************
+//  ****************************************************************************
 
+	/**
+	 * Returns the problem driver.
+	 * @return probDriver
+	 */
 	public String getProblemDriver() {
-		return (probDriver);
+		return probDriver;
 	}
 
+	
+	/**
+	 * Sets the problem driver.
+	 * @param a The string that represents the problem driver;
+	 */
 	public void setProblemDriver(String a) {
 		probDriver = a;
 	}
 
-	// ****************************************************************************
+//  ****************************************************************************
 
+	/**
+	 * Returns the sections list.
+	 * @return sections
+	 */
 	public ArrayList<MeshSection> getSectionsList() {
-		return (sections);
+		return sections;
 	}
 
+	/**
+	 * Returns the cross section specified by an id.
+	 * @param label The id of a cross section
+	 * @return section
+	 */
 	public MeshSection getSection(String label) {
 		ListIterator<MeshSection> secs = this.getSectionsList().listIterator();
 		while (secs.hasNext()) {
@@ -168,6 +215,10 @@ public class MeshPrepModel extends PrepModel implements Serializable {
 		return null;
 	}
 
+	/**
+	 * Returns a list with the labels of all cross section.
+	 * @return labelList
+	 */
 	public ArrayList<String> getSectionsLabels() {
 		ArrayList<String> labelList = new ArrayList<String>();
 		for (int i = 0; i < this.getSectionsList().size(); i++) {
@@ -177,12 +228,21 @@ public class MeshPrepModel extends PrepModel implements Serializable {
 		return labelList;
 	}
 
-	// ****************************************************************************
+//  ****************************************************************************
 
+	/**
+	 * Returns the material list.
+	 * @return materials
+	 */
 	public ArrayList<MeshMaterial> getMaterialsList() {
 		return this.materials;
 	}
 
+	/**
+	 * Returns the material specified by an id.
+	 * @param label The id of a material
+	 * @return mat
+	 */
 	public MeshMaterial getMaterial(String label) {
 		ListIterator<MeshMaterial> mats = this.getMaterialsList().listIterator();
 		while (mats.hasNext()) {
@@ -194,10 +254,10 @@ public class MeshPrepModel extends PrepModel implements Serializable {
 		return null;
 	}
 
-	// ****************************************************************************
+//  ****************************************************************************
 
 	/**
-	 * 
+	 * Clears all list.
 	 */
 	public void clearAll() {
 		analysisModels.clear();
@@ -208,7 +268,7 @@ public class MeshPrepModel extends PrepModel implements Serializable {
 		constitutiveModels.clear();
 	}
 
-	// ****************************************************************************
+//  ****************************************************************************
 
 	/**
 	 * @return the hasAttributes
@@ -224,7 +284,7 @@ public class MeshPrepModel extends PrepModel implements Serializable {
 		this.hasAttributes = hasAttributes;
 	}
 
-	// ****************************************************************************
+//  ****************************************************************************
 
 	/**
 	 * @return the combinedElemType
@@ -240,7 +300,7 @@ public class MeshPrepModel extends PrepModel implements Serializable {
 		this.combinedElemType = combinedElemType;
 	}
 
-	// ****************************************************************************
+//  ****************************************************************************
 
 	/**
 	 * @return the boundaryList
@@ -263,7 +323,7 @@ public class MeshPrepModel extends PrepModel implements Serializable {
 		this.boundaryList = boundaryList;
 	}
 
-	// ****************************************************************************
+//  ****************************************************************************
 
 	/**
 	 * @return nodekeys.
@@ -283,7 +343,7 @@ public class MeshPrepModel extends PrepModel implements Serializable {
 		return nodekeys;
 	}
 
-	// ****************************************************************************
+// ****************************************************************************
 
 	/**
 	 * @return elementkeys
@@ -301,5 +361,5 @@ public class MeshPrepModel extends PrepModel implements Serializable {
 		return elementkeys;
 	}
 
-	// ****************************************************************************
+//  ****************************************************************************
 } // end of this class

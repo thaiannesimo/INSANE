@@ -221,7 +221,7 @@ public class InquiryView {
 		return da.getViewPoint(x, y);
 	}
 
-// ****************************************************************************
+//  ****************************************************************************
 
 	/**
 	 * Transform a Point3d with the current transformation.
@@ -246,6 +246,56 @@ public class InquiryView {
 
 		return new IPoint3d(x, y, z);
 	}
-
+//  ****************************************************************************
+	
 // ****************************************************************************
+	
+	/**
+	 * Returns the angle of the framed element.
+	 * @param p1 The first point 
+	 * @param p2 The second point
+	 * @return angle The angle of the element.
+	 */
+	public static double getAngleElem(Point p1, Point p2) {
+		double angle = 0;
+		double deltaX = p2.x - p1.x;
+		double deltaY = p2.y - p1.y;
+		
+		if ((deltaX == 0) && (deltaY != 0)) {
+			angle = 90.0;
+			//System.out.println("(deltaX == 0) && (deltaY != 0)  Angle= " + angle);
+		}
+		if ((deltaX != 0) && (deltaY == 0)) {
+			angle = 0.0;
+			//System.out.println("(deltaX != 0) && (deltaY == 0)  Angle= " + angle);
+		}
+		if ((deltaX > 0) && (deltaY < 0)) {
+			angle = -1 * Math.toDegrees(Math.atan(deltaY / deltaX));
+			//System.out.println("(deltaX > 0) && (deltaY < 0)  Angle= " + angle);
+		}
+		if ((deltaX < 0) && (deltaY > 0)) {
+			angle = -1 * Math.toDegrees(Math.atan(deltaY / deltaX));
+			//System.out.println("(deltaX < 0) && (deltaY > 0)  Angle= " + angle);
+		}
+		if ((deltaX < 0) && (deltaY < 0)) {
+			double mult = 1;
+			if (p2.y < p1.y) {
+				mult = -1;
+			}
+			angle = mult * Math.toDegrees(Math.atan(deltaY / deltaX));
+			//System.out.println("(deltaX < 0) && (deltaY < 0)  Angle= " + angle);
+		}
+		if ((deltaX > 0) && (deltaY > 0)) {
+			double mult = 1;
+			if (p2.y > p1.y) {
+				mult = -1;
+			}
+			angle = mult * Math.toDegrees(Math.atan(deltaY / deltaX));
+			//System.out.println("(deltaX > 0) && (deltaY > 0)  Angle= " + angle);
+		}
+		
+		return angle;
+	}
+	
+//  ****************************************************************************
 }

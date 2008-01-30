@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -40,6 +40,9 @@ public class MeshMaterial implements Serializable {
 
 	/** The label of this Material.*/
 	protected String label;
+	
+	/** A string to represents the material media. */
+	private String materialMedia;
 
 	/** The values of this Material. */
 	protected HashMap<String, Double> materialValues;
@@ -144,10 +147,24 @@ public class MeshMaterial implements Serializable {
 	/** 
 	 * Sets a material value at a key of material Values.
 	 * @param key The key to set the material values.
-	 * @param pv The material values to set.
+	 * @param d The material values to set.
 	 */
 	public void setMaterialValues(String key, double d) {
 		Double od = new Double(d);
 		materialValues.put(key, od);
 	}
+
+	/**
+	 * @return the materialMedia
+	 */
+	public String getMaterialMedia() {
+		return materialMedia;
+	}
+
+	/**
+	 * @param materialMedia the materialMedia to set
+	 */
+	public void setMaterialMedia(String materialMedia) {
+		this.materialMedia = materialMedia;
+	}	
 }

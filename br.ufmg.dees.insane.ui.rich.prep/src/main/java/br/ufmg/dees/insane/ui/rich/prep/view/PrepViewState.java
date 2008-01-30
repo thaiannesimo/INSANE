@@ -88,6 +88,7 @@ public class PrepViewState extends ViewState implements Serializable {
 		this.getFaceVisualizable().setColor(new Color(0, 204, 204));
 		this.getFaceVisualizable().setLabelColor(Color.WHITE);
 		this.getFaceVisualizable().setLabelOn(false);
+		this.getFaceVisualizable().setLabelSize(12);
 		this.getFaceVisualizable().setFillType("TRANSPARENT");
 
 		this.getBoundaryVisualizable().setColor(Color.BLUE);
