@@ -410,5 +410,12 @@ public class PlaneStrain extends Plane implements Serializable {
 		mat.setElement(3, 2, a.getElement(2));
 		return mat;
 	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IVector getPrincipalDualInternalVariables(IVector s) {
+		// TODO Auto-generated method stub
+		return null;
+	}
 		
 }

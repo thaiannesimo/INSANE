@@ -375,4 +375,11 @@ public abstract class KirchhoffPlate implements AnalysisModel {
 		return null;
 	}
 	
+	/** {@inheritDoc} */
+	@Override
+	public IVector getPrincipalDualInternalVariables(IVector s) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+	
 }

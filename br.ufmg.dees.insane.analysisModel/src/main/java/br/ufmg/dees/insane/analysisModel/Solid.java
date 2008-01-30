@@ -754,4 +754,11 @@ public class Solid implements AnalysisModel, Serializable {
 		
 	}
 	
+	/** {@inheritDoc} */
+	@Override
+	public IVector getPrincipalDualInternalVariables(IVector s) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+	
 }

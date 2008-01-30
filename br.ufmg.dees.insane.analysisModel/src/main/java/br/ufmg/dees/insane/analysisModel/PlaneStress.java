@@ -373,5 +373,16 @@ public class PlaneStress extends Plane implements Serializable {
 		mat.setElement(3, 2, a.getElement(2));
 		return mat;
 	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IVector getPrincipalDualInternalVariables(IVector s) {
+		IVector principalStress = new IVector(3);
+		double aux = Math.pow((s.getElement(0) - s.getElement(1)) / 2.0, 2.0) + (s.getElement(2) * s.getElement(2));
+		principalStress.setElement(0, (s.getElement(0) + s.getElement(1)) / 2.0 + Math.sqrt(aux));
+		principalStress.setElement(1, (s.getElement(0) + s.getElement(1)) / 2.0 - Math.sqrt(aux));
+		principalStress.setElement(2, 0.0);
+		return principalStress;
+	}
 
 }

@@ -478,11 +478,6 @@ public class MicroplaneConstModelPTV extends MicroplaneConstModel {
 		constitutive.setElement(3, etTan);
 		return constitutive;
 	}
-
-	
-	
-	
-	
 	
 
 }

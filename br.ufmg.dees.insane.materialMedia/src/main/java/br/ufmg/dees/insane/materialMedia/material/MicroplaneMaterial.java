@@ -74,4 +74,7 @@ public interface MicroplaneMaterial extends Material {
 	/** Parameter of the tangential law, that depends of the used material.*/
 	public static final String KA = "ka";
 	
+	/** Parameter of the discontinuity function.*/
+	public static final String M = "M";
+	
 }

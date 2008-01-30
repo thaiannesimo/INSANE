@@ -47,9 +47,8 @@ public class Carol extends MicroplaneDamageMaterial {
 	}
 
 	/**
-	 * Constructs a Bilinear Plastic Isotropic Material and sets its type to
-	 * "BilinearPlasticIsotropic", its elasticity modulus to elast, its poisson
-	 * ratio to ni, its shear modulus to shearmod and its THERMAL_COEFF.
+	 * Constructs a material used in the microplane constitutive model and sets its type to "Carol",
+	 * its elasticity modulus to elast, its poisson ratio to nu and empirical constants of the material.
 	 * @param elast elast
 	 * @param nu nu
 	 * @param a1 a1

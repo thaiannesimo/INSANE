@@ -497,4 +497,11 @@ public class TimoSpaceFrame implements AnalysisModel, Serializable {
 		return null;
 	}
 	
+	/** {@inheritDoc} */
+	@Override
+	public IVector getPrincipalDualInternalVariables(IVector s) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+	
 }

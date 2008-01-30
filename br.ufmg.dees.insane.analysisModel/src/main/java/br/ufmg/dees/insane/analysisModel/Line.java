@@ -340,5 +340,12 @@ public abstract class Line implements Serializable, AnalysisModel {
 		// TODO Auto-generated method stub
 		return null;
 	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IVector getPrincipalDualInternalVariables(IVector s) {
+		// TODO Auto-generated method stub
+		return null;
+	}
 		
 }

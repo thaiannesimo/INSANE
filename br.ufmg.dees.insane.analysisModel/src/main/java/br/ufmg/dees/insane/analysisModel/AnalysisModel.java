@@ -384,4 +384,13 @@ public interface AnalysisModel {
 	 */
 	public IVector getGreenInternalVariables(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u);
 	
+	
+	/** 
+	 * Returns the Principal Dual Internal Variables.
+	 * @param s The vector containing the dual internal variables.
+	 * @return the Principal Dual Internal Variables. 
+	 */
+	public IVector getPrincipalDualInternalVariables(IVector s);
+	
+	
 }
