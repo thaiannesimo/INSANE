@@ -78,8 +78,8 @@ public final class LoadPostpXMLFileDialog extends JFrame {
 	private Container container;
 	private GridBagLayout layout;
 	private GridBagConstraints constraints;
-	private final JCheckBox diskCheckBox = new JCheckBox("");
-	private final JCheckBox memoryCheckBox = new JCheckBox("");;
+	//private final JCheckBox diskCheckBox = new JCheckBox("");
+	//private final JCheckBox memoryCheckBox = new JCheckBox("");;
 	private final JCheckBox allStepsCheckBox = new JCheckBox("");;
 	private DecimalField stepField;
 	private JButton loadButton = new JButton("Load File");
@@ -88,8 +88,8 @@ public final class LoadPostpXMLFileDialog extends JFrame {
 	private JTextField pathFileField = new JTextField();
 	private String path;
 	private String name;
-	private String contPath;
-	private String contName;
+	//private String contPath;
+	//private String contName;
 	private NumberFormat numberFormat;
 	private PostpViewState viewState;
 	private int step;
@@ -122,13 +122,13 @@ public final class LoadPostpXMLFileDialog extends JFrame {
 
 		constraints = new GridBagConstraints();
 
-		// JLabel onDisk = new JLabel("Work On Disk");
-		ActionListener onDiskListener = new ChoiceListenerOnDisk();
-		diskCheckBox.addActionListener(onDiskListener);
-
-		// JLabel onMemory = new JLabel("Work On Memory ");
-		ActionListener onMemoryListener = new ChoiceListenerOnMemory();
-		memoryCheckBox.addActionListener(onMemoryListener);
+		//		// JLabel onDisk = new JLabel("Work On Disk");
+		//		ActionListener onDiskListener = new ChoiceListenerOnDisk();
+		//		diskCheckBox.addActionListener(onDiskListener);
+		//
+		//		// JLabel onMemory = new JLabel("Work On Memory ");
+		//		ActionListener onMemoryListener = new ChoiceListenerOnMemory();
+		//		memoryCheckBox.addActionListener(onMemoryListener);
 
 		JLabel allSteps = new JLabel("      All Steps   ");
 		ActionListener allStepsListener = new ChoiceListenerAllSteps();
@@ -155,25 +155,25 @@ public final class LoadPostpXMLFileDialog extends JFrame {
 		okButton = new JButton("    OK    ");
 		cancelButton = new JButton("Cancel");
 
-		// ********Work place panel***
-		JPanel workPlacePane = new JPanel();
-		GridLayout gridLayout1 = new GridLayout(2, 1, 0, 0);
-		workPlacePane.setLayout(gridLayout1);
-		workPlacePane.setPreferredSize(new Dimension(220, 130));
-		workPlacePane.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createTitledBorder("Work Place"), BorderFactory.createEmptyBorder(2, 2, 2, 2)));
-		// workplace componets
-		workPlacePane.add(diskCheckBox);
-		// workPlacePane.add(onDisk);
-		diskCheckBox.setText("     Work on disk");
-		workPlacePane.add(memoryCheckBox);
-		// workPlacePane.add(onMemory);
-		memoryCheckBox.setText("     Work on Memory");
+		//		// ********Work place panel***
+		//		JPanel workPlacePane = new JPanel();
+		//		GridLayout gridLayout1 = new GridLayout(2, 1, 0, 0);
+		//		workPlacePane.setLayout(gridLayout1);
+		//		workPlacePane.setPreferredSize(new Dimension(220, 130));
+		//		workPlacePane.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createTitledBorder("Work Place"), BorderFactory.createEmptyBorder(2, 2, 2, 2)));
+		//		// workplace componets
+		//		workPlacePane.add(diskCheckBox);
+		//		// workPlacePane.add(onDisk);
+		//		diskCheckBox.setText("     Work on disk");
+		//		workPlacePane.add(memoryCheckBox);
+		//		// workPlacePane.add(onMemory);
+		//		memoryCheckBox.setText("     Work on Memory");
 
 		// ***StepConut panel***
 		JPanel stepCountPane = new JPanel();
-		GridLayout gridLayout2 = new GridLayout(2, 1, 0, 0);
+		GridLayout gridLayout2 = new GridLayout(1, 2, 0, 0);
 		stepCountPane.setLayout(gridLayout2);
-		stepCountPane.setPreferredSize(new Dimension(220, 130));
+		stepCountPane.setPreferredSize(new Dimension(440, 130));
 		stepCountPane.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createTitledBorder("Step Control"), BorderFactory.createEmptyBorder(2, 2, 2, 2)));
 		// workplace componets
 		stepCountPane.add(allSteps);
@@ -181,12 +181,12 @@ public final class LoadPostpXMLFileDialog extends JFrame {
 		stepCountPane.add(stepCount);
 		stepCountPane.add(stepField);
 
-		// adicionando workPlacePane
-		constraints.fill = GridBagConstraints.BOTH;
-		addComponent(workPlacePane, 0, 0, 3, 3);
+		//		// adicionando workPlacePane
+		//		constraints.fill = GridBagConstraints.BOTH;
+		//		addComponent(workPlacePane, 0, 0, 3, 3);
 		// adicionando stepCountPane
 		constraints.fill = GridBagConstraints.BOTH;
-		addComponent(stepCountPane, 0, 4, 3, 3);
+		addComponent(stepCountPane, 0, 0, 6, 3);
 		// adicionando espa�o
 		constraints.fill = GridBagConstraints.BOTH;
 		addComponent(new JLabel("   "), 2, 0, 6, 1);
@@ -240,9 +240,9 @@ public final class LoadPostpXMLFileDialog extends JFrame {
 				}
 				if (fileChooser.getSelectedFile() != null) {
 					path = fileChooser.getSelectedFile().getParent();
-					contPath = fileChooser.getSelectedFile().getParent();
+					//contPath = fileChooser.getSelectedFile().getParent();
 					name = fileChooser.getSelectedFile().getName();
-					contName = fileChooser.getSelectedFile().getName();
+					//contName = fileChooser.getSelectedFile().getName();
 					pathFileField.setText(fileChooser.getSelectedFile().getParent());
 				}
 			}
@@ -277,8 +277,8 @@ public final class LoadPostpXMLFileDialog extends JFrame {
 		});
 
 		allStepsCheckBox.setSelected(true);
-		diskCheckBox.setSelected(false);
-		memoryCheckBox.setSelected(true);
+	//	diskCheckBox.setSelected(false);
+	//	memoryCheckBox.setSelected(true);
 
 		this.setSize(410, 200);
 		this.setLocation(200, 200);
@@ -366,31 +366,31 @@ public final class LoadPostpXMLFileDialog extends JFrame {
 		}
 	}
 
-	/**
-	 * Auxiliary class.
-	 */
-	private class ChoiceListenerOnDisk implements ActionListener {
-		/** {@inheritDoc} */
-		public void actionPerformed(ActionEvent event) {
-			if (diskCheckBox.isSelected()) {
-				diskCheckBox.setSelected(true);
-				memoryCheckBox.setSelected(false);
-			}
-		}
-	}
-
-	/**
-	 * Auxiliary class.
-	 */
-	private class ChoiceListenerOnMemory implements ActionListener {
-		/** {@inheritDoc} */
-		public void actionPerformed(ActionEvent event) {
-			if (memoryCheckBox.isSelected()) {
-				diskCheckBox.setSelected(false);
-				memoryCheckBox.setSelected(true);
-			}
-		}
-	}
+//	/**
+//	 * Auxiliary class.
+//	 */
+//	private class ChoiceListenerOnDisk implements ActionListener {
+//		/** {@inheritDoc} */
+//		public void actionPerformed(ActionEvent event) {
+//			if (diskCheckBox.isSelected()) {
+//				diskCheckBox.setSelected(true);
+//				memoryCheckBox.setSelected(false);
+//			}
+//		}
+//	}
+//
+//	/**
+//	 * Auxiliary class.
+//	 */
+//	private class ChoiceListenerOnMemory implements ActionListener {
+//		/** {@inheritDoc} */
+//		public void actionPerformed(ActionEvent event) {
+//			if (memoryCheckBox.isSelected()) {
+//				diskCheckBox.setSelected(false);
+//				memoryCheckBox.setSelected(true);
+//			}
+//		}
+//	}
 
 	/**
 	 * The method return the state.
@@ -417,10 +417,10 @@ public final class LoadPostpXMLFileDialog extends JFrame {
 
 		/** {@inheritDoc} */
 		public void run() {
-			if (memoryCheckBox.isSelected()) {
+		//	if (memoryCheckBox.isSelected()) {
 				loadDialog = new LoadingDialog(owner);
 				loadDialog.setVisible(true);
-			}
+		//	}
 			// boolean isValid = true;
 			PostpPersistenceAsXML p = new PostpPersistenceAsXML();
 
@@ -436,16 +436,16 @@ public final class LoadPostpXMLFileDialog extends JFrame {
 
 			int contFiles = 0;
 
-			File loadFile = new File("");
+		//	File loadFile = new File("");
 			File file = new File("");
 
-			if (memoryCheckBox.isSelected()) {
+//			if (memoryCheckBox.isSelected()) {
 
 				InternalInterfacePostp intFrame;
 				String aux = name;
 
 				file = fileChooser.getSelectedFile();
-				loadFile = fileChooser.getSelectedFile();
+				//loadFile = fileChooser.getSelectedFile();
 
 				if (ModelList.getModelList().containsKey(postpModel.getLabel())) {
 					while (fileChooser.getSelectedFile().exists()) {
@@ -546,69 +546,69 @@ public final class LoadPostpXMLFileDialog extends JFrame {
 				}
 
 				((PostpViewState) intFrame.getView().getViewState()).setPath(fileChooser.getSelectedFile().getPath());
-				((PostpViewState) intFrame.getView().getViewState()).setOnDiskOpt(false);
-				((PostpViewState) intFrame.getView().getViewState()).setOnMemoryOpt(true);
+				//((PostpViewState) intFrame.getView().getViewState()).setOnDiskOpt(false);
+				//((PostpViewState) intFrame.getView().getViewState()).setOnMemoryOpt(true);
 				((PostpViewState) intFrame.getView().getViewState()).setStepGap((int) stepField.getValue());
 
-			} else {
-				InternalInterfacePostp intFrame = new InternalInterfacePostp();
-
-				String aux = contName;
-				file = fileChooser.getSelectedFile();
-				loadFile = fileChooser.getSelectedFile();
-				while (file.exists()) {
-					((PostpViewState) intFrame.getView().getViewState()).getStepLoaded().add(contPath + File.separator + aux);
-					if (allStepsCheckBox.isSelected()) {
-						contFiles++;
-						cont++;
-					} else {
-						contFiles++;
-						cont += (int) stepField.getValue();
-					}
-					aux = contName.replaceAll(fmt.format(indexName) + "", "" + fmt.format(cont));
-					file = new File(contPath + File.separator + aux);
-				}
-
-				postpModel.setLabel(name.replaceAll("-STEP-" + fmt.format(indexName) + ".xml", ""));
-
-				if (ModelList.getModelList().containsKey(postpModel.getLabel())) {
-					ModelList.getModelList().remove(postpModel.getLabel());
-					ModelList.getModelList().put(postpModel.getLabel(), postpModel);
-					p.fillInsaneFromFile(loadFile.getPath());
-					stepPostp = new StepPostp();
-					stepPostp = p.getStep();
-					postpModel.addStep(stepPostp);
-					intFrame.validate();
-					intFrame.setModel(postpModel.getStepList().get(0));
-					intFrame.setPostpModel(postpModel);
-					intFrame.setTitle(postpModel.getLabel());
-					owner.addInternalFrame(intFrame);
-					intFrame.toFront();
-
-					String message = "A model with same name was found and overrided!";
-					JOptionPane.showMessageDialog(owner, message, "Warning", JOptionPane.INFORMATION_MESSAGE);
-
-				} else {
-					p.fillInsaneFromFile(loadFile.getPath());
-					stepPostp = new StepPostp();
-					stepPostp = p.getStep();
-					postpModel.addStep(stepPostp);
-					intFrame.validate();
-					intFrame.setModel(postpModel.getStepList().get(0));
-					intFrame.setPostpModel(postpModel);
-					intFrame.setTitle(postpModel.getLabel());
-					owner.addInternalFrame(intFrame);
-					intFrame.toFront();
-					ModelList.getModelList().put(postpModel.getLabel(), postpModel);
-				}
-
-				((PostpViewState) intFrame.getView().getViewState()).setPath(name);
-				((PostpViewState) intFrame.getView().getViewState()).setPath(fileChooser.getSelectedFile().getAbsolutePath());
-				((PostpViewState) intFrame.getView().getViewState()).setOnDiskOpt(true);
-				((PostpViewState) intFrame.getView().getViewState()).setOnMemoryOpt(false);
-				((PostpViewState) intFrame.getView().getViewState()).setAllStepsOpt(allStepsCheckBox.isSelected());
-				((PostpViewState) intFrame.getView().getViewState()).setStepGap((int) stepField.getValue());
-			}
+//			} else {
+//				InternalInterfacePostp intFrame = new InternalInterfacePostp();
+//
+//				String aux = contName;
+//				file = fileChooser.getSelectedFile();
+//				loadFile = fileChooser.getSelectedFile();
+//				while (file.exists()) {
+//					((PostpViewState) intFrame.getView().getViewState()).getStepLoaded().add(contPath + File.separator + aux);
+//					if (allStepsCheckBox.isSelected()) {
+//						contFiles++;
+//						cont++;
+//					} else {
+//						contFiles++;
+//						cont += (int) stepField.getValue();
+//					}
+//					aux = contName.replaceAll(fmt.format(indexName) + "", "" + fmt.format(cont));
+//					file = new File(contPath + File.separator + aux);
+//				}
+//
+//				postpModel.setLabel(name.replaceAll("-STEP-" + fmt.format(indexName) + ".xml", ""));
+//
+//				if (ModelList.getModelList().containsKey(postpModel.getLabel())) {
+//					ModelList.getModelList().remove(postpModel.getLabel());
+//					ModelList.getModelList().put(postpModel.getLabel(), postpModel);
+//					p.fillInsaneFromFile(loadFile.getPath());
+//					stepPostp = new StepPostp();
+//					stepPostp = p.getStep();
+//					postpModel.addStep(stepPostp);
+//					intFrame.validate();
+//					intFrame.setModel(postpModel.getStepList().get(0));
+//					intFrame.setPostpModel(postpModel);
+//					intFrame.setTitle(postpModel.getLabel());
+//					owner.addInternalFrame(intFrame);
+//					intFrame.toFront();
+//
+//					String message = "A model with same name was found and overrided!";
+//					JOptionPane.showMessageDialog(owner, message, "Warning", JOptionPane.INFORMATION_MESSAGE);
+//
+//				} else {
+//					p.fillInsaneFromFile(loadFile.getPath());
+//					stepPostp = new StepPostp();
+//					stepPostp = p.getStep();
+//					postpModel.addStep(stepPostp);
+//					intFrame.validate();
+//					intFrame.setModel(postpModel.getStepList().get(0));
+//					intFrame.setPostpModel(postpModel);
+//					intFrame.setTitle(postpModel.getLabel());
+//					owner.addInternalFrame(intFrame);
+//					intFrame.toFront();
+//					ModelList.getModelList().put(postpModel.getLabel(), postpModel);
+//				}
+//
+//				((PostpViewState) intFrame.getView().getViewState()).setPath(name);
+//				((PostpViewState) intFrame.getView().getViewState()).setPath(fileChooser.getSelectedFile().getAbsolutePath());
+//				//((PostpViewState) intFrame.getView().getViewState()).setOnDiskOpt(true);
+//				//((PostpViewState) intFrame.getView().getViewState()).setOnMemoryOpt(false);
+//				((PostpViewState) intFrame.getView().getViewState()).setAllStepsOpt(allStepsCheckBox.isSelected());
+//				((PostpViewState) intFrame.getView().getViewState()).setStepGap((int) stepField.getValue());
+//			}
 		}
 
 		/**

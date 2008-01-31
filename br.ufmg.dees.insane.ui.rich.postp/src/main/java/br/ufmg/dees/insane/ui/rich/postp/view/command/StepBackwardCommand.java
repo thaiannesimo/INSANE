@@ -33,7 +33,6 @@ import javax.swing.JOptionPane;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
-import br.ufmg.dees.insane.persistence.PostpPersistence.PostpPersistenceAsXML;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 
@@ -56,7 +55,7 @@ public class StepBackwardCommand implements Command {
 	public StepBackwardCommand(JInternalFrame parent) {
 		this.parent = (InternalInterfacePostp) parent;
 	}
-	
+
 	/**
 	 * The Constructor method for this class.
 	 */
@@ -68,52 +67,19 @@ public class StepBackwardCommand implements Command {
 	@Override
 	public void execute() {
 		if (((PostpViewState) this.parent.getView().getViewState()).isDeformedOn()) {
-			if (((PostpViewState) this.parent.getView().getViewState()).isOnMemoryOpt()) {
-				StepPostp current = (this.parent.getModel());
-				int index = this.parent.getPostpModel().getStepList().indexOf(current);
-				int cont = (int) InternalInterfacePostp.getCurrentStepField().getValue();
-				if (cont == 1) {
-					index = this.parent.getPostpModel().getStepList().size() - 1;
-					cont = this.parent.getPostpModel().getStepList().size();
-					InternalInterfacePostp.getCurrentStepField().setValue(cont);
-					this.parent.setStep((this.parent.getPostpModel().getStepList().get(index)));
-				} else {
-					cont -= 1;
-					InternalInterfacePostp.getCurrentStepField().setValue(cont);
-					this.parent.setStep((this.parent.getPostpModel().getStepList().get(index - 1)));
-				}
-			} else if (((PostpViewState) this.parent.getView().getViewState()).isOnDiskOpt()) {
-				// Funcionando somente para postpXML
-
-				steps = ((PostpViewState) this.parent.getView().getViewState()).getStepLoaded();
-				int currentStep = (int) InternalInterfacePostp.getCurrentStepField().getValue();
-				if (currentStep == 1) {
-					currentStep = steps.size();
-					InternalInterfacePostp.getCurrentStepField().setValue(currentStep);
-					PostpPersistenceAsXML p = new PostpPersistenceAsXML();
-					p.fillInsaneFromFile(steps.get(currentStep - 1));
-					stepPostp = new StepPostp();
-					stepPostp = p.getStep();
-					postpModel = new PostpModel();
-					postpModel.addStep(stepPostp);
-					parent.setStep(postpModel.getStepList().get(0));
-					parent.setPostpModel(postpModel);
-					parent.toFront();
-				} else {
-					currentStep--;
-					InternalInterfacePostp.getCurrentStepField().setValue(currentStep);
-					PostpPersistenceAsXML p = new PostpPersistenceAsXML();
-					p.fillInsaneFromFile(steps.get(currentStep - 1));
-					stepPostp = new StepPostp();
-					stepPostp = p.getStep();
-					postpModel = new PostpModel();
-					postpModel.addStep(stepPostp);
-					parent.setStep(postpModel.getStepList().get(0));
-					parent.setPostpModel(postpModel);
-					parent.toFront();
-				}
+			StepPostp current = (this.parent.getModel());
+			int index = this.parent.getPostpModel().getStepList().indexOf(current);
+			int cont = (int) InternalInterfacePostp.getCurrentStepField().getValue();
+			if (cont == 1) {
+				index = this.parent.getPostpModel().getStepList().size() - 1;
+				cont = this.parent.getPostpModel().getStepList().size();
+				InternalInterfacePostp.getCurrentStepField().setValue(cont);
+				this.parent.setStep((this.parent.getPostpModel().getStepList().get(index)));
+			} else {
+				cont -= 1;
+				InternalInterfacePostp.getCurrentStepField().setValue(cont);
+				this.parent.setStep((this.parent.getPostpModel().getStepList().get(index - 1)));
 			}
-
 			this.parent.getView().getDrawingArea().repaint();
 		} else {
 			String message = "You must set Deformed shape!";
@@ -127,13 +93,13 @@ public class StepBackwardCommand implements Command {
 	/** {@inheritDoc} */
 	@Override
 	public void undo() {
-	
+
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public void redo() {
-	
+
 	}
 
 	/**The method return the getParent.
@@ -191,7 +157,5 @@ public class StepBackwardCommand implements Command {
 	public void setSteps(ArrayList<String> steps) {
 		this.steps = steps;
 	}
-
-	
 
 }

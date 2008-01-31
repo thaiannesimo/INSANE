@@ -51,8 +51,6 @@ public class PostpViewState extends ViewState implements Serializable {
 	private boolean isElementsSelected = false;
 	private boolean isNodesSelected = false;
 	private boolean isGaussSelected = false;
-	private boolean onDiskOpt = false;
-	private boolean onMemoryOpt = true;
 	private boolean allStepsOpt = true;
 	private String name;
 	private String path;
@@ -230,38 +228,6 @@ public class PostpViewState extends ViewState implements Serializable {
 	 */
 	public void setGaussSelected(boolean isGaussSelected) {
 		this.isGaussSelected = isGaussSelected;
-	}
-
-	/**
-	 * The method returns the onDiskOpt.
-	 * @return the onDiskOpt
-	 */
-	public boolean isOnDiskOpt() {
-		return onDiskOpt;
-	}
-
-	/**
-	 * Set boolean to onDiskOpt. 
-	 * @param onDiskOpt the onDiskOpt to set
-	 */
-	public void setOnDiskOpt(boolean onDiskOpt) {
-		this.onDiskOpt = onDiskOpt;
-	}
-
-	/**
-	 * The method returns the onMemoryOpt.
-	 * @return the onMemoryOpt
-	 */
-	public boolean isOnMemoryOpt() {
-		return onMemoryOpt;
-	}
-
-	/**
-	 * Set boolean to onMemoryOpt. 
-	 * @param onMemoryOpt the onMemoryOpt to set
-	 */
-	public void setOnMemoryOpt(boolean onMemoryOpt) {
-		this.onMemoryOpt = onMemoryOpt;
 	}
 
 	/**

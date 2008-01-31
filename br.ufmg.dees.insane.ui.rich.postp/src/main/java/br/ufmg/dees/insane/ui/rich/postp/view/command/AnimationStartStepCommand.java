@@ -69,6 +69,7 @@ public class AnimationStartStepCommand implements Command {
 		if (((PostpViewState) this.parent.getView().getViewState()).isDeformedOn()) {
 			if (this.parent.getModel().getStepValue(StepPostp.getSolutionType()).equals("StaticEquilibriumPath")) {
 				StartStaticEquilibriumPath start = new StartStaticEquilibriumPath(this.parent);
+				((PostpViewState) parent.getView().getViewState()).setAnimationActiveted(true);
 				thread = new Thread(start);
 				thread.start();
 			} else if (this.parent.getModel().getStepValue(StepPostp.getSolutionType()).equals("DirectIntegration")) {
@@ -84,6 +85,7 @@ public class AnimationStartStepCommand implements Command {
 				thread.start();
 			} else {
 				StartStaticEquilibriumPath start = new StartStaticEquilibriumPath(this.parent);
+				((PostpViewState) parent.getView().getViewState()).setAnimationActiveted(true);
 				thread = new Thread(start);
 				thread.start();
 			}
@@ -131,10 +133,7 @@ public class AnimationStartStepCommand implements Command {
 		this.thread = thread;
 	}
 
-	
-
 } // End of this class
-
 
 /**
  * This inner class controls the animation for a static equilibrium path.
@@ -163,157 +162,57 @@ class StartStaticEquilibriumPath implements Runnable {
 	public synchronized void run() {
 		int index = 0;
 		int cont = 0;
+		
+		while (((PostpViewState) parent.getView().getViewState()).isAnimationActiveted()) {
+			current = (this.parent.getModel());
+			index = this.parent.getPostpModel().getStepList().indexOf(current);
+			cont = (int) InternalInterfacePostp.getCurrentStepField().getValue();
+			while (index < this.parent.getPostpModel().getStepList().size() - 1) {
+				if (((PostpViewState) parent.getView().getViewState()).isAnimationActiveted()) {
+					InternalInterfacePostp.getCurrentStepField().setValue(cont);
+					this.parent.setStep((this.parent.getPostpModel().getStepList().get(index)));
+					try {
+						Thread.sleep(100);
+					} catch (Exception e) {
 
-		//if (((PostpViewState) parent.getView().getViewState()).isOnMemoryOpt()) {
-			((PostpViewState) parent.getView().getViewState()).setAnimationActiveted(true);
-			while (((PostpViewState) parent.getView().getViewState()).isAnimationActiveted()) {
-				current = (this.parent.getModel());
-				index = this.parent.getPostpModel().getStepList().indexOf(current);
-				cont = (int) InternalInterfacePostp.getCurrentStepField().getValue();
-				while (index < this.parent.getPostpModel().getStepList().size() - 1) {
-					if (((PostpViewState) parent.getView().getViewState()).isAnimationActiveted()) {
-
-						InternalInterfacePostp.getCurrentStepField().setValue(cont);
-						this.parent.setStep((this.parent.getPostpModel().getStepList().get(index)));
-						try {
-							Thread.sleep(100);
-						} catch (Exception e) {
-
-						}
-						index++;
-						cont++;
-					} else {
-						InternalInterfacePostp.getCurrentStepField().setValue(1);
-						this.parent.setStep((this.parent.getPostpModel().getStepList().get(0)));
-						break;
 					}
+					index++;
+					cont++;
+				} else {
+					InternalInterfacePostp.getCurrentStepField().setValue(1);
+					this.parent.setStep((this.parent.getPostpModel().getStepList().get(0)));
+					break;
 				}
-				InternalInterfacePostp.getCurrentStepField().setValue(this.parent.getPostpModel().getStepList().size());
-				this.parent.setStep((this.parent.getPostpModel().getStepList().get(this.parent.getPostpModel().getStepList().size() - 1)));
-				current = (this.parent.getModel());
-				index = this.parent.getPostpModel().getStepList().indexOf(current);
-				cont = (int) InternalInterfacePostp.getCurrentStepField().getValue();
-				while (index != 0) {
-					if (((PostpViewState) parent.getView().getViewState()).isAnimationActiveted()) {
-						InternalInterfacePostp.getCurrentStepField().setValue(cont);
-						this.parent.setStep((this.parent.getPostpModel().getStepList().get(index)));
-						try {
-							Thread.sleep(100);
-						} catch (Exception e) {
-
-						}
-						index--;
-						cont--;
-					} else {
-						InternalInterfacePostp.getCurrentStepField().setValue(1);
-						this.parent.setStep((this.parent.getPostpModel().getStepList().get(0)));
-						break;
-					}
-				}
-				InternalInterfacePostp.getCurrentStepField().setValue(1);
-				this.parent.setStep((this.parent.getPostpModel().getStepList().get(0)));
+				
 			}
-		//}
-		// else
-		// if(((PostpViewState)parent.getView().getViewState()).getLoadViewState().isOnDiskOpt()){
-		// ((PostpViewState)parent.getView().getViewState()).getStepState().setAnimationActiveted(true);
-		// while(((PostpViewState)parent.getView().getViewState()).getStepState().isAnimationActiveted()){
+			
+			InternalInterfacePostp.getCurrentStepField().setValue(this.parent.getPostpModel().getStepList().size());
+			this.parent.setStep((this.parent.getPostpModel().getStepList().get(this.parent.getPostpModel().getStepList().size() - 1)));
+			current = (this.parent.getModel());
+			index = this.parent.getPostpModel().getStepList().indexOf(current);
+			cont = (int) InternalInterfacePostp.getCurrentStepField().getValue();
+			
+			while (index != 0) {
+				if (((PostpViewState) parent.getView().getViewState()).isAnimationActiveted()) {
+					InternalInterfacePostp.getCurrentStepField().setValue(cont);
+					this.parent.setStep((this.parent.getPostpModel().getStepList().get(index)));
+					try {
+						Thread.sleep(100);
+					} catch (Exception e) {
 
-		// steps =
-		// ((PostpViewState)this.parent.getView().getViewState()).getLoadViewState().getStepLoaded();
-		// PostpPersistenceAsXML p = new PostpPersistenceAsXML();
-		// int currentStep =
-		// (int)InternalInterfacePostp.getCurrentStepField().getValue();
-
-		// while(currentStep < steps.size()){
-		// if(((PostpViewState)parent.getView().getViewState()).getStepState().isAnimationActiveted()){
-		// p = new PostpPersistenceAsXML();
-		// p.fillInsaneFromFile(steps.get(currentStep - 1));
-		// stepPostp = new StepPostp();
-		// stepPostp = p.getStep();
-		// postpModel = new PostpModel();
-		// postpModel.addStep(stepPostp);
-		// parent.setStep(postpModel.getStepList().get(0));
-		// parent.setPostpModel(postpModel);
-		// currentStep++;
-		// try{
-		// Thread.sleep(100);
-		// }catch(Exception e){
-
-		// }
-		// }else{
-		// currentStep = 1;
-		// p = new PostpPersistenceAsXML();
-		// p.fillInsaneFromFile(steps.get(currentStep - 1));
-		// stepPostp = new StepPostp();
-		// stepPostp = p.getStep();
-		// postpModel = new PostpModel();
-		// postpModel.addStep(stepPostp);
-		// parent.setStep(postpModel.getStepList().get(0));
-		// parent.setPostpModel(postpModel);
-		// InternalInterfacePostp.getCurrentStepField().setValue(currentStep);
-		// break;
-		// }
-		// }
-
-		// currentStep = steps.size();
-		// InternalInterfacePostp.getCurrentStepField().setValue(currentStep);
-		// p = new PostpPersistenceAsXML();
-		// p.fillInsaneFromFile(steps.get(currentStep - 1));
-		// stepPostp = new StepPostp();
-		// stepPostp = p.getStep();
-		// postpModel = new PostpModel();
-		// postpModel.addStep(stepPostp);
-		// parent.setStep(postpModel.getStepList().get(0));
-		// parent.setPostpModel(postpModel);
-		// currentStep--;
-
-		// while(currentStep != 0){
-		// if(((PostpViewState)parent.getView().getViewState()).getStepState().isAnimationActiveted()){
-		// p = new PostpPersistenceAsXML();
-		// p.fillInsaneFromFile(steps.get(currentStep - 1));
-		// stepPostp = new StepPostp();
-		// stepPostp = p.getStep();
-		// postpModel = new PostpModel();
-		// postpModel.addStep(stepPostp);
-		// parent.setStep(postpModel.getStepList().get(0));
-		// parent.setPostpModel(postpModel);
-		// InternalInterfacePostp.getCurrentStepField().setValue(currentStep);
-		// currentStep--;
-		// try{
-		// Thread.sleep(100);
-		// }catch(Exception e){
-
-		// }
-		// }else{
-		// currentStep = 1;
-		// p = new PostpPersistenceAsXML();
-		// p.fillInsaneFromFile(steps.get(currentStep - 1));
-		// stepPostp = new StepPostp();
-		// stepPostp = p.getStep();
-		// postpModel = new PostpModel();
-		// postpModel.addStep(stepPostp);
-		// parent.setStep(postpModel.getStepList().get(0));
-		// parent.setPostpModel(postpModel);
-		// InternalInterfacePostp.getCurrentStepField().setValue(currentStep);
-		// break;
-		// }
-
-		// }
-		// currentStep = 1;
-		// p = new PostpPersistenceAsXML();
-		// p.fillInsaneFromFile(steps.get(currentStep - 1));
-		// stepPostp = new StepPostp();
-		// stepPostp = p.getStep();
-		// postpModel = new PostpModel();
-		// postpModel.addStep(stepPostp);
-		// parent.setStep(postpModel.getStepList().get(0));
-		// parent.setPostpModel(postpModel);
-		// InternalInterfacePostp.getCurrentStepField().setValue(currentStep);
-		// }
-
-		// }
-
+					}
+					index--;
+					cont--;
+				} else {
+					InternalInterfacePostp.getCurrentStepField().setValue(1);
+					this.parent.setStep((this.parent.getPostpModel().getStepList().get(0)));
+					break;
+				}
+			}
+			InternalInterfacePostp.getCurrentStepField().setValue(1);
+			this.parent.setStep((this.parent.getPostpModel().getStepList().get(0)));
+		}
+	
 	}
 
 	/**The method return the getParent.
@@ -399,7 +298,7 @@ class StartStaticEquilibriumPath implements Runnable {
 	public void setCurrent(StepPostp current) {
 		this.current = current;
 	}
-	
+
 } // End of this thread
 
 /**
@@ -416,6 +315,57 @@ class StartModalVibration extends Thread {
 	 * @param parent The parent interface
 	 */
 	public StartModalVibration(InternalInterfacePostp parent) {
+		this.parent = parent;
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	@SuppressWarnings("deprecation")
+	public synchronized void run() {
+		while (((PostpViewState) this.parent.getView().getViewState()).isAnimationActiveted()) {
+			parent.getView().getController().compose();
+			parent.getView().getDrawingArea().repaint();
+			try {
+				Thread.sleep(100);
+			} catch (InterruptedException e) {
+				e.printStackTrace();
+			}
+			if (!((PostpViewState) this.parent.getView().getViewState()).isAnimationActiveted()) {
+				this.stop();
+			}
+		}
+	}
+
+	/**The method return the getParent.
+	 * @return the parent
+	 */
+	public InternalInterfacePostp getParent() {
+		return parent;
+	}
+
+	/**The method sets the InternalInterfacePostp.
+	 * @param parent the parent to set
+	 */
+	public void setParent(InternalInterfacePostp parent) {
+		this.parent = parent;
+	}
+
+} // End of this thread
+
+/**
+ * This inner class controls the animation for a modal analysis.
+ * @author Samuel Silva Penna, Roque Pitangueira
+ * @since December 2006
+ */
+class StartNonLinearAnalysis extends Thread {
+
+	private InternalInterfacePostp parent;
+
+	/**
+	 * The Constructor method for this class.
+	 * @param parent The parent interface
+	 */
+	public StartNonLinearAnalysis(InternalInterfacePostp parent) {
 		this.parent = parent;
 	}
 

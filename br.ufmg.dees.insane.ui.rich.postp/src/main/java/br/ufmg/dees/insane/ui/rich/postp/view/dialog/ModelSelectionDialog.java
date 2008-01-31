@@ -85,9 +85,8 @@ public class ModelSelectionDialog extends SimpleDialog {
 		for (int i = 0; i < keysList.length; i++) {
 			keysList[i] = (String) (ModelList.getModelList().keySet().toArray()[i]);
 		}
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", parent.getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", owner.getLocale());
 		setUpFormat();
-		
 		
 		// Sets up the grid panel
 		JPanel mainPane = new JPanel();

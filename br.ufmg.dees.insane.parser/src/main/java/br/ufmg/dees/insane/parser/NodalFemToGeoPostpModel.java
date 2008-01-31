@@ -41,11 +41,15 @@ import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.femModel.shape.L3;
 import br.ufmg.dees.insane.model.femModel.shape.L4;
+import br.ufmg.dees.insane.model.femModel.shape.Q8QP1;
+import br.ufmg.dees.insane.model.femModel.shape.Q8QP2;
+import br.ufmg.dees.insane.model.femModel.shape.Q8QPC;
 import br.ufmg.dees.insane.model.femModel.shape.Q9;
 import br.ufmg.dees.insane.model.femModel.shape.Q9H;
 import br.ufmg.dees.insane.model.femModel.shape.RMCIQ9;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.model.femModel.shape.T10;
+import br.ufmg.dees.insane.model.femModel.shape.T6QP;
 import br.ufmg.dees.insane.model.postp.Boundary;
 import br.ufmg.dees.insane.model.postp.GeoPostpModel;
 import br.ufmg.dees.insane.model.postp.Patch;
@@ -75,6 +79,10 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 	private Solution solution;
 	private GeoPostpModel geoPostpModel;
 	private double loadFactor = 0.0;
+	private boolean internalVariableOn = true;
+	private boolean internalDualVariableOn = true;
+	private boolean extrapolatedInternalVariableOn = false;
+	private boolean extrapolatedInternalDualVariableOn = false;
 
 	/** The constructor
 	 * Constructs a PostpModel from a FemModel.
@@ -119,7 +127,7 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 		for (int i = 0; i < elements.size(); i++) {
 			Element element = elements.get(i);
 			Shape shape = this.fem.getElementsList().get(i).getShape();
-		//	HashMap<String, Object> patchValues = new HashMap<String, Object>();
+			//	HashMap<String, Object> patchValues = new HashMap<String, Object>();
 
 			//This if test the shape of element. The shapes Q9, Q9h, T10 has diferent treat
 			if (shape instanceof Q9 || shape instanceof Q9H || shape instanceof RMCIQ9 || shape instanceof T10) {
@@ -160,77 +168,105 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 				StringPointValues doflabels = (StringPointValues) n.getNodeValues(Node.DOF_LABELS);
 				if (doflabels != null) {
 					//values respective to internal variable and dual variable
-					IVector intvar = new IVector(element.getAnalysisModel().getInternalVariablesLabels().length);
-					element.getNodalPointInternalVariables().getColumn(j, intvar);
-					IVector dualIntvar = new IVector(element.getAnalysisModel().getDualInternalVariablesLabels().length);
-					element.getNodalPointDualInternalVariables().getColumn(j, dualIntvar);
-
-					IVector intvarExtra = new IVector(element.getAnalysisModel().getInternalVariablesLabels().length);
-					element.getExtrapolatedNodalPointInternalVariables().getColumn(j, intvarExtra);
-					IVector dualIntvarExtra = new IVector(element.getAnalysisModel().getDualInternalVariablesLabels().length);
-					element.getExtrapolatedNodalPointDualInternalVariables().getColumn(j, dualIntvarExtra);
+					IVector intvar = new IVector(0);
+					IVector dualIntvar = new IVector(0);
+					IVector intvarExtra = new IVector(0);
+					IVector dualIntvarExtra = new IVector(0);
+					
+					if (internalVariableOn) {
+						intvar = new IVector(element.getAnalysisModel().getInternalVariablesLabels().length);
+						element.getNodalPointInternalVariables().getColumn(j, intvar);
+					}
+					if (internalDualVariableOn) {
+						dualIntvar = new IVector(element.getAnalysisModel().getDualInternalVariablesLabels().length);
+						element.getNodalPointDualInternalVariables().getColumn(j, dualIntvar);
+					}
+					if (extrapolatedInternalVariableOn) {
+						intvarExtra = new IVector(element.getAnalysisModel().getInternalVariablesLabels().length);
+						element.getExtrapolatedNodalPointInternalVariables().getColumn(j, intvarExtra);
+					}
+					if (extrapolatedInternalDualVariableOn) {
+						dualIntvarExtra = new IVector(element.getAnalysisModel().getDualInternalVariablesLabels().length);
+						element.getExtrapolatedNodalPointDualInternalVariables().getColumn(j, dualIntvarExtra);
+					}
 
 					for (int m = 0; m < element.getAnalysisModel().getInternalVariablesLabels().length; m++) {
 
-//						if (shape instanceof Q8QP2 || shape instanceof Q8QPC || shape instanceof T6QP) {
-//							//String keySE = ((Element) element).getAnalysisModel().getInternalVariablesLabels()[m] + "-Extra";
-//							String keySE = ((Element) element).getAnalysisModel().getInternalVariablesLabels()[m];
-//							if (pointModel.getValues().containsKey(keySE)) {
-//								Integer cont = ((Integer) pointModel.getCont(keySE) + 1);
-//								pointModel.putCont(keySE, cont);
-//								double value = ((Double) pointModel.getValue(keySE) + intvarExtra.getElement(m));
-//								pointModel.putValue(keySE, value);
-//							} else {
-//								Integer cont = 1;
-//								pointModel.putCont(keySE, cont);
-//								double value = intvarExtra.getElement(m);
-//								pointModel.putValue(keySE, value);
-//							}
-//
-//							//String keyTE = ((Element) element).getAnalysisModel().getDualInternalVariablesLabels()[m] + "-Extra";
-//							String keyTE = ((Element) element).getAnalysisModel().getDualInternalVariablesLabels()[m];
-//							if (pointModel.getValues().containsKey(keyTE)) {
-//								Integer cont = ((Integer) pointModel.getCont(keyTE) + 1);
-//								pointModel.putCont(keyTE, cont);
-//								double value = ((Double) pointModel.getValue(keyTE) + dualIntvarExtra.getElement(m));
-//								pointModel.putValue(keyTE, value);
-//							} else {
-//								Integer cont = 1;
-//								pointModel.putCont(keyTE, cont);
-//								double value = dualIntvarExtra.getElement(m);
-//								pointModel.putValue(keyTE, value);
-//							}
-//							patch.setValue(keySE, ((Element) element).getExtrapolatedNodalPointInternalVariables().getRow(m));
-//							patch.setValue(keyTE, ((Element) element).getExtrapolatedNodalPointDualInternalVariables().getRow(m));
-//						} else {
-							String keyS = element.getAnalysisModel().getInternalVariablesLabels()[m];
-							if (pointModel.getValues().containsKey(keyS)) {
-								Integer cont = ((Integer) pointModel.getCont(keyS) + 1);
-								pointModel.putCont(keyS, cont);
-								double value = ((Double) pointModel.getValue(keyS) + intvar.getElement(m));
-								pointModel.putValue(keyS, value);
-							} else {
-								Integer cont = 1;
-								pointModel.putCont(keyS, cont);
-								double value = intvar.getElement(m);
-								pointModel.putValue(keyS, value);
-							}
-							String keyT = element.getAnalysisModel().getDualInternalVariablesLabels()[m];
-							if (pointModel.getValues().containsKey(keyT)) {
-								Integer cont = ((Integer) pointModel.getCont(keyT) + 1);
-								pointModel.putCont(keyT, cont);
-								double value = ((Double) pointModel.getValue(keyT) + dualIntvar.getElement(m));
-								pointModel.putValue(keyT, value);
-							} else {
-								Integer cont = 1;
-								pointModel.putCont(keyT, cont);
+						//The shapes Q8QP2, Q8QPC e T6QP presents singularity in the internal variable compute method
+						// and must not to be calculated. 
+						if (!(shape instanceof Q8QP1)) {
+							if (!(shape instanceof Q8QP2)) {
+								if (!(shape instanceof Q8QPC)) {
+									if (!(shape instanceof T6QP)) {
+										if (internalVariableOn) {
+											String keyS = element.getAnalysisModel().getInternalVariablesLabels()[m];
+											if (pointModel.getValues().containsKey(keyS)) {
+												Integer cont = ((Integer) pointModel.getCont(keyS) + 1);
+												pointModel.putCont(keyS, cont);
+												double value = ((Double) pointModel.getValue(keyS) + intvar.getElement(m));
+												pointModel.putValue(keyS, value);
+											} else {
+												Integer cont = 1;
+												pointModel.putCont(keyS, cont);
+												double value = intvar.getElement(m);
+												pointModel.putValue(keyS, value);
+											}
+											patch.setValue(keyS, element.getNodalPointInternalVariables().getRow(m));
+										}
 
-								double value = dualIntvar.getElement(m);
-								pointModel.putValue(keyT, value);
+										if (internalDualVariableOn) {
+											String keyT = element.getAnalysisModel().getDualInternalVariablesLabels()[m];
+											if (pointModel.getValues().containsKey(keyT)) {
+												Integer cont = ((Integer) pointModel.getCont(keyT) + 1);
+												pointModel.putCont(keyT, cont);
+												double value = ((Double) pointModel.getValue(keyT) + dualIntvar.getElement(m));
+												pointModel.putValue(keyT, value);
+											} else {
+												Integer cont = 1;
+												pointModel.putCont(keyT, cont);
+
+												double value = dualIntvar.getElement(m);
+												pointModel.putValue(keyT, value);
+											}
+											patch.setValue(keyT, element.getNodalPointDualInternalVariables().getRow(m));
+										}
+									}
+								}
 							}
-							patch.setValue(keyS, element.getNodalPointInternalVariables().getRow(m));
-							patch.setValue(keyT, element.getNodalPointDualInternalVariables().getRow(m));
-//						}
+						}
+
+						if (extrapolatedInternalVariableOn) {
+							String keySE = ((Element) element).getAnalysisModel().getInternalVariablesLabels()[m] + "-Extrapolated";
+							if (pointModel.getValues().containsKey(keySE)) {
+								Integer cont = ((Integer) pointModel.getCont(keySE) + 1);
+								pointModel.putCont(keySE, cont);
+								double value = ((Double) pointModel.getValue(keySE) + intvarExtra.getElement(m));
+								pointModel.putValue(keySE, value);
+							} else {
+								Integer cont = 1;
+								pointModel.putCont(keySE, cont);
+								double value = intvarExtra.getElement(m);
+								pointModel.putValue(keySE, value);
+							}
+							patch.setValue(keySE, ((Element) element).getExtrapolatedNodalPointInternalVariables().getRow(m));
+						}
+
+						if (extrapolatedInternalVariableOn) {
+							String keyTE = ((Element) element).getAnalysisModel().getDualInternalVariablesLabels()[m] + "-Extrapolated";
+							if (pointModel.getValues().containsKey(keyTE)) {
+								Integer cont = ((Integer) pointModel.getCont(keyTE) + 1);
+								pointModel.putCont(keyTE, cont);
+								double value = ((Double) pointModel.getValue(keyTE) + dualIntvarExtra.getElement(m));
+								pointModel.putValue(keyTE, value);
+							} else {
+								Integer cont = 1;
+								pointModel.putCont(keyTE, cont);
+								double value = dualIntvarExtra.getElement(m);
+								pointModel.putValue(keyTE, value);
+							}
+
+							patch.setValue(keyTE, ((Element) element).getExtrapolatedNodalPointDualInternalVariables().getRow(m));
+						}
 
 					} //end of internal variables values
 				}
@@ -577,6 +613,62 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 	 */
 	public void setLoadFactor(double loadFactor) {
 		this.loadFactor = loadFactor;
+	}
+
+	/**The method return the isInternalVariableOn.
+	 * @return the internalVariableOn
+	 */
+	public boolean isInternalVariableOn() {
+		return internalVariableOn;
+	}
+
+	/**The method sets the boolean.
+	 * @param internalVariableOn the internalVariableOn to set
+	 */
+	public void setInternalVariableOn(boolean internalVariableOn) {
+		this.internalVariableOn = internalVariableOn;
+	}
+
+	/**The method return the isInternalDualVariableOn.
+	 * @return the internalDualVariableOn
+	 */
+	public boolean isInternalDualVariableOn() {
+		return internalDualVariableOn;
+	}
+
+	/**The method sets the boolean.
+	 * @param internalDualVariableOn the internalDualVariableOn to set
+	 */
+	public void setInternalDualVariableOn(boolean internalDualVariableOn) {
+		this.internalDualVariableOn = internalDualVariableOn;
+	}
+
+	/**The method return the isExtrapolatedInternalVariableOn.
+	 * @return the extrapolatedInternalVariableOn
+	 */
+	public boolean isExtrapolatedInternalVariableOn() {
+		return extrapolatedInternalVariableOn;
+	}
+
+	/**The method sets the boolean.
+	 * @param extrapolatedInternalVariableOn the extrapolatedInternalVariableOn to set
+	 */
+	public void setExtrapolatedInternalVariableOn(boolean extrapolatedInternalVariableOn) {
+		this.extrapolatedInternalVariableOn = extrapolatedInternalVariableOn;
+	}
+
+	/**The method return the isExtrapolatedInternalDualVariableOn.
+	 * @return the extrapolatedInternalDualVariableOn
+	 */
+	public boolean isExtrapolatedInternalDualVariableOn() {
+		return extrapolatedInternalDualVariableOn;
+	}
+
+	/**The method sets the boolean.
+	 * @param extrapolatedInternalDualVariableOn the extrapolatedInternalDualVariableOn to set
+	 */
+	public void setExtrapolatedInternalDualVariableOn(boolean extrapolatedInternalDualVariableOn) {
+		this.extrapolatedInternalDualVariableOn = extrapolatedInternalDualVariableOn;
 	}
 
 } // end of this class

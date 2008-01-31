@@ -153,9 +153,6 @@ import br.ufmg.dees.insane.ui.rich.postp.view.command.ViewLocalAxisCommand;
  */
 public class InternalInterfacePostp extends InsaneInternalInterface implements InternalFrameListener {
 
-	/**
-	 * 
-	 */
 	private static final long serialVersionUID = 1L;
 
 	private Locale currentLocale;
@@ -386,7 +383,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 	private static CmdButton save = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Save16.gif")));
 	private static CmdButton saveAs = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SaveAs16.gif")));
 	private static CmdButton modelSelectionButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MdlView.gif")));
-	
+
 	private static JLabel angle = new JLabel("Angle:");
 
 	/**
@@ -502,20 +499,20 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 	 */
 	public synchronized void setStep(StepPostp stepPostp) {
 		this.stepPostp = stepPostp;
-		parser = new ParserHalfEdge(stepPostp);
+		parser = new ParserHalfEdge(this.stepPostp);
 		this.halfEdgeModelList = parser.getHalfEdgeList();
 		if (this.halfEdgeModelList != null) {
 			((PostpController) this.view.getController()).setModel(this.halfEdgeModelList);
 		}
-		((PostpController) this.view.getController()).setIntFrame(this);
-		((PostpController) this.view.getController()).setView(this.view);
+		//((PostpController) this.view.getController()).setIntFrame(this);
+		//((PostpController) this.view.getController()).setView(this.view);
 		((PostpController) this.view.getController()).init();
-		(this.view).getDrawingArea().setClickedCommand(new SelectCommand(this));
-		(this.view).getDrawingArea().setRightClickedCommand(new PopUpCommand(this));
-		(this.view).getDrawingArea().setWheelCommand(new ZoomWheelCommand(this));
-		(this.view).getDrawingArea().setMouseWheelDraggedCmd(new SetWheelMoveMouseCommand(this));
-		this.getView().getViewState().setDistort(false);
-		this.getView().getDrawingArea().setDistort(false);
+		//(this.view).getDrawingArea().setClickedCommand(new SelectCommand(this));
+		//(this.view).getDrawingArea().setRightClickedCommand(new PopUpCommand(this));
+		//(this.view).getDrawingArea().setWheelCommand(new ZoomWheelCommand(this));
+		//(this.view).getDrawingArea().setMouseWheelDraggedCmd(new SetWheelMoveMouseCommand(this));
+		//this.getView().getViewState().setDistort(false);
+		//this.getView().getDrawingArea().setDistort(false);
 		this.view.getController().compose();
 		this.view.getDrawingArea().repaint();
 	}
@@ -777,66 +774,66 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 		itemShowSelection.removeListeners();
 		itemShowSelection.setCommand(showSelectionCmd);
 		itemShowSelection.addActionListener(this);
-		
+
 		menuView.add(itemHideSelection);
 		itemHideSelection.removeListeners();
 		itemHideSelection.setCommand(hideSelectionCmd);
 		itemHideSelection.addActionListener(this);
-		
+
 		menuView.add(itemShowAll);
 		itemShowAll.removeListeners();
 		itemShowAll.setCommand(showAllCmd);
 		itemShowAll.addActionListener(this);
-		
+
 		menuView.addSeparator();
-		
+
 		menuView.add(itemProjectionXY);
 		itemProjectionXY.removeListeners();
 		itemProjectionXY.setCommand(setPlanXYCmd);
 		itemProjectionXY.addActionListener(this);
-		
+
 		menuView.add(itemProjectionYZ);
 		itemProjectionYZ.removeListeners();
 		itemProjectionYZ.setCommand(setPlanYZCmd);
 		itemProjectionYZ.addActionListener(this);
-		
+
 		menuView.add(itemProjectionXZ);
 		itemProjectionXZ.removeListeners();
 		itemProjectionXZ.setCommand(setPlanXZCmd);
 		itemProjectionXZ.addActionListener(this);
-		
+
 		menuView.add(itemPerpectiveSE);
 		itemPerpectiveSE.removeListeners();
 		itemPerpectiveSE.setCommand(setPerspectiveSECmd);
 		itemPerpectiveSE.addActionListener(this);
-		
+
 		menuView.add(itemPerpectiveSW);
 		itemPerpectiveSW.removeListeners();
 		itemPerpectiveSW.setCommand(setPerspectiveSWCmd);
 		itemPerpectiveSW.addActionListener(this);
-		
+
 		menuView.add(itemPerpective);
 		itemPerpective.removeListeners();
 		itemPerpective.setCommand(setPerspectiveCmd);
 		itemPerpective.addActionListener(this);
-		
+
 		menuView.addSeparator();
-		
+
 		menuView.add(itemRotationX);
 		itemRotationX.removeListeners();
 		itemRotationX.setCommand(setRotationXCmd);
 		itemRotationX.addActionListener(this);
-		
+
 		menuView.add(itemRotationY);
 		itemRotationY.removeListeners();
 		itemRotationY.setCommand(setRotationYCmd);
 		itemRotationY.addActionListener(this);
-		
+
 		menuView.add(itemRotationZ);
 		itemRotationZ.removeListeners();
 		itemRotationZ.setCommand(setRotationZCmd);
 		itemRotationZ.addActionListener(this);
-		
+
 		menuView.addSeparator();
 
 		menuView.add(itemMoveDialog);
@@ -871,11 +868,6 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 		// Setting file tool bar
 		fileToolBar.removeAll();
 		fileToolBar.setFloatable(true);
-		fileToolBar.setRollover(true);
-		fileToolBar.setSize(110, 30);
-		fileToolBar.setMinimumSize(new Dimension(110, 30));
-		fileToolBar.setMaximumSize(new Dimension(110, 30));
-		fileToolBar.setPreferredSize(new Dimension(110, 30));
 
 		fileToolBar.add(open);
 		setDimensionButtons(open);
@@ -897,9 +889,9 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 		saveAs.setCommand(saveFileAsCmd);
 		saveAs.removeListeners();
 		saveAs.addActionListener(this);
-		
+
 		fileToolBar.addSeparator();
-		
+
 		fileToolBar.add(modelSelectionButton);
 		setDimensionButtons(modelSelectionButton);
 		modelSelectionButton.setToolTipText("Model Selection");
@@ -1473,7 +1465,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 		itemAll.setText(bundle.getString("uiItemZoomAll"));
 		itemLastZoom.setText(bundle.getString("uiItemLastZoom"));
 		itemRedraw.setText(bundle.getString("uiItemRedraw"));
-		
+
 		itemShowSelection.setText(bundle.getString("uiItemShowSelection"));
 		itemHideSelection.setText(bundle.getString("uiItemHideSelection"));
 		itemShowAll.setText(bundle.getString("uiItemShowAll"));
@@ -1486,7 +1478,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 		itemRotationX.setText(bundle.getString("uiItemRotationX"));
 		itemRotationY.setText(bundle.getString("uiItemRotationY"));
 		itemRotationZ.setText(bundle.getString("uiItemRotationZ"));
-		
+
 		itemMoveDialog.setText(bundle.getString("uiItemMove"));
 		itemViewGlobalAxis.setText(bundle.getString("uiItemGlobalAxis"));
 		itemViewLocalAxis.setText(bundle.getString("uiItemLocalAxis"));

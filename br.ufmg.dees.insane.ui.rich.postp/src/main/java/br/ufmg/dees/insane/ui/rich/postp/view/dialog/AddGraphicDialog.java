@@ -60,7 +60,6 @@ import br.ufmg.dees.insane.model.postp.PointModel;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
-import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.xyplot.model.Axis;
 import br.ufmg.dees.insane.xyplot.model.ISequence;
@@ -114,7 +113,7 @@ public class AddGraphicDialog extends JFrame {
 	public AddGraphicDialog(InternalInterfacePostp parent, ViewState vs) {
 		this.intFrame = parent;
 		this.xyPlotViewState = new XYPlotViewState();
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", intFrame.getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", intFrame.getOwner().getLocale());
 		this.setTitle(bundle.getString("dlgAddGraphicTitle"));
 	}
 
@@ -399,7 +398,7 @@ public class AddGraphicDialog extends JFrame {
 
 		boolean pointExist = true;
 
-		if (((PostpViewState) intFrame.getView().getViewState()).isOnMemoryOpt()) {
+//		if (((PostpViewState) intFrame.getView().getViewState()).isOnMemoryOpt()) {
 
 			this.postpModel = this.intFrame.getPostpModel();
 			for (int i = 0; i < this.postpModel.getStepList().size(); i++) {
@@ -445,46 +444,46 @@ public class AddGraphicDialog extends JFrame {
 						pointList.add(seqPoint);
 					}
 
-				} else {
-					if ((step.getGeoPostpModelList().get(1)).getPointModel(nodeLabelField.getText()) != null) {
-						pointModel = (step.getGeoPostpModelList().get(1)).getPointModel(nodeLabelField.getText());
-						IPoint3d seqPoint = new IPoint3d();
-
-						// Check if pointModel contains the respective value
-						if (pointModel.getValues().containsKey(this.xAxisValuesCombo.getSelectedItem())) {
-							if ((pointModel.getValue((String) this.xAxisValuesCombo.getSelectedItem())) instanceof Double) {
-								seqPoint.setX((Double) pointModel.getValue((String) this.xAxisValuesCombo.getSelectedItem()));
-							} else {
-								seqPoint.setX(0.0);
-							}
-						}
-						if (pointModel.getValues().containsKey(this.yAxisValuesCombo.getSelectedItem())) {
-							if ((pointModel.getValue((String) this.yAxisValuesCombo.getSelectedItem())) instanceof Double) {
-								seqPoint.setY((Double) pointModel.getValue((String) this.yAxisValuesCombo.getSelectedItem()));
-							} else {
-								seqPoint.setY(0.0);
-							}
-						}
-
-						if (step.getStepValues().containsKey(this.xAxisValuesCombo.getSelectedItem())) {
-
-							if ((step.getStepValue((String) this.xAxisValuesCombo.getSelectedItem())) instanceof Double) {
-								seqPoint.setX((Double) step.getStepValue((String) this.xAxisValuesCombo.getSelectedItem()));
-							} else {
-								seqPoint.setX(0.0);
-							}
-						}
-						if (step.getStepValues().containsKey(this.yAxisValuesCombo.getSelectedItem())) {
-
-							if ((step.getStepValue((String) this.yAxisValuesCombo.getSelectedItem())) instanceof Double) {
-								seqPoint.setY((Double) step.getStepValue((String) this.yAxisValuesCombo.getSelectedItem()));
-							} else {
-								seqPoint.setY(0.0);
-							}
-						}
-						pointList.add(seqPoint);
-					}
-				}
+//				} else {
+//					if ((step.getGeoPostpModelList().get(1)).getPointModel(nodeLabelField.getText()) != null) {
+//						pointModel = (step.getGeoPostpModelList().get(1)).getPointModel(nodeLabelField.getText());
+//						IPoint3d seqPoint = new IPoint3d();
+//
+//						// Check if pointModel contains the respective value
+//						if (pointModel.getValues().containsKey(this.xAxisValuesCombo.getSelectedItem())) {
+//							if ((pointModel.getValue((String) this.xAxisValuesCombo.getSelectedItem())) instanceof Double) {
+//								seqPoint.setX((Double) pointModel.getValue((String) this.xAxisValuesCombo.getSelectedItem()));
+//							} else {
+//								seqPoint.setX(0.0);
+//							}
+//						}
+//						if (pointModel.getValues().containsKey(this.yAxisValuesCombo.getSelectedItem())) {
+//							if ((pointModel.getValue((String) this.yAxisValuesCombo.getSelectedItem())) instanceof Double) {
+//								seqPoint.setY((Double) pointModel.getValue((String) this.yAxisValuesCombo.getSelectedItem()));
+//							} else {
+//								seqPoint.setY(0.0);
+//							}
+//						}
+//
+//						if (step.getStepValues().containsKey(this.xAxisValuesCombo.getSelectedItem())) {
+//
+//							if ((step.getStepValue((String) this.xAxisValuesCombo.getSelectedItem())) instanceof Double) {
+//								seqPoint.setX((Double) step.getStepValue((String) this.xAxisValuesCombo.getSelectedItem()));
+//							} else {
+//								seqPoint.setX(0.0);
+//							}
+//						}
+//						if (step.getStepValues().containsKey(this.yAxisValuesCombo.getSelectedItem())) {
+//
+//							if ((step.getStepValue((String) this.yAxisValuesCombo.getSelectedItem())) instanceof Double) {
+//								seqPoint.setY((Double) step.getStepValue((String) this.yAxisValuesCombo.getSelectedItem()));
+//							} else {
+//								seqPoint.setY(0.0);
+//							}
+//						}
+//						pointList.add(seqPoint);
+//					}
+//				}
 
 			}
 

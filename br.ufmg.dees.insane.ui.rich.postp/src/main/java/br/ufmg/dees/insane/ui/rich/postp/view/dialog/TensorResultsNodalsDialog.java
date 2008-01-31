@@ -91,6 +91,7 @@ public class TensorResultsNodalsDialog extends JFrame {
 	private JTextField value1TextField;
 	private JTextField value2TextField;
 	private JTextField value3TextField;
+	//private JTextField value4TextField;
 	private JCheckBox openInANewWindowCheckBox;
 	private String[] keysValues;
 	private Vector<String> tensorDataValues;
@@ -157,6 +158,7 @@ public class TensorResultsNodalsDialog extends JFrame {
 		value1TextField = new JTextField();
 		value2TextField = new JTextField();
 		value3TextField = new JTextField();
+		//value4TextField = new JTextField();
 		labelPanel = new JPanel();
 		tensorPanel = new JPanel();
 		tensorListPanel = new JPanel();
@@ -328,6 +330,19 @@ public class TensorResultsNodalsDialog extends JFrame {
 		value3TextField.setText("");
 		labelPanel.add(value3TextField);
 		value3TextField.setBounds(70, 130, 130, 30);
+		
+//		JLabel value4Label = new JLabel();
+//		value4Label.setFont(new Font("Arial", Font.PLAIN, 12));
+//		value4Label.setText("Von Mises");
+//		labelPanel.add(value4Label);
+//		value4Label.setBounds(10, 180, 60, 30);
+//		
+//		value4TextField.setBackground(new Color(0, 0, 0));
+//		value4TextField.setForeground(new Color(0, 255, 0));
+//		value4TextField.setCaretColor(new Color(0, 255, 0));
+//		value4TextField.setText("");
+//		labelPanel.add(value4TextField);
+//		value4TextField.setBounds(70, 180, 130, 30);
 
 		getContentPane().add(labelPanel);
 		labelPanel.setBounds(220, 140, 210, 170);
@@ -441,6 +456,9 @@ public class TensorResultsNodalsDialog extends JFrame {
 				double v1 = ((s1 + s2) / 2) + Math.sqrt(Math.pow(((s1 - s2) / 2), 2) + Math.pow(s3, 2));
 				double v2 = ((s1 + s2) / 2) - Math.sqrt(Math.pow(((s1 - s2) / 2), 2) + Math.pow(s3, 2));
 				double v3 = Math.sqrt(Math.pow(((s1 - s2) / 2), 2) + Math.pow(s3, 2));
+				//double v4 = Math.sqrt(Math.pow(s1, 2) + Math.pow(s2, 2) - (s1 * s2));
+
+				// eingenvalue 1
 				if (value1TextField.getText().equals("")) {
 					point.putValue("Eigenvalue-1", v1);
 					if (!tensorDataValues.contains("Eigenvalue-1")) {
@@ -453,6 +471,7 @@ public class TensorResultsNodalsDialog extends JFrame {
 					}
 				}
 
+				// eingenvalue 2
 				if (value2TextField.getText().equals("")) {
 					point.putValue("Eigenvalue-2", v2);
 					if (!tensorDataValues.contains("Eigenvalue-2")) {
@@ -465,6 +484,7 @@ public class TensorResultsNodalsDialog extends JFrame {
 					}
 				}
 
+				// eingenvalue 3
 				if (value3TextField.getText().equals("")) {
 					point.putValue("Eigenvalue-12,21", v3);
 					if (!tensorDataValues.contains("Eigenvalue-12,21")) {
@@ -476,6 +496,18 @@ public class TensorResultsNodalsDialog extends JFrame {
 						tensorDataValues.add(value3TextField.getText());
 					}
 				}
+
+//				if (value4TextField.getText().equals("")) {
+//					point.putValue("VonMises", v4);
+//					if (!tensorDataValues.contains("VonMises")) {
+//						tensorDataValues.add("VonMises");
+//					}
+//				} else {
+//					point.putValue(value4TextField.getText(), v4);
+//					if (!tensorDataValues.contains(value4TextField.getText())) {
+//						tensorDataValues.add(value4TextField.getText());
+//					}
+//				}
 
 			}
 		}
@@ -508,7 +540,7 @@ public class TensorResultsNodalsDialog extends JFrame {
 			this.state.getElementsPlotContoursViewState().setDiscontinuosContourOnOff(false);
 			this.state.getNodalsPlotContoursViewState().setIsOn(true);
 			this.state.getNodalsPlotContoursViewState().setContourOnOff(true);
-			
+
 			this.state.getNodalsPlotContoursViewState().setKeyValue((String) this.tensorList.getSelectedValue());
 			this.state.getScaleColorsViewState().setScaleContoursOnOff(true);
 			intFrame.getView().getController().compose();
@@ -524,7 +556,7 @@ public class TensorResultsNodalsDialog extends JFrame {
 			this.state.getElementsPlotContoursViewState().setDiscontinuosContourOnOff(false);
 			this.state.getNodalsPlotContoursViewState().setIsOn(true);
 			this.state.getNodalsPlotContoursViewState().setContourOnOff(true);
-			
+
 			this.state.getNodalsPlotContoursViewState().setKeyValue((String) this.tensorList.getSelectedValue());
 			this.state.getScaleColorsViewState().setScaleContoursOnOff(true);
 			this.intFrame.getView().getController().compose();
