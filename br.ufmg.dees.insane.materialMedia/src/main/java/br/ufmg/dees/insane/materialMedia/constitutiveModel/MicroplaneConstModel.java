@@ -34,9 +34,11 @@ import br.ufmg.dees.insane.analysisModel.PlaneStress;
 import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
 import br.ufmg.dees.insane.continuousPointModel.MicroplanePointModel;
 import br.ufmg.dees.insane.materialMedia.material.Carol;
+import br.ufmg.dees.insane.materialMedia.material.CarolPTV;
 import br.ufmg.dees.insane.materialMedia.material.Kuhl;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.material.MicroplaneDamageMaterial;
+import br.ufmg.dees.insane.materialMedia.material.OzboltPTV;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
 
@@ -129,7 +131,7 @@ public class MicroplaneConstModel implements ConstitutiveModel , Serializable {
 
 	/** {@inheritDoc} */
 	public void check(Material mat) throws MaterialNotValid {
-		if (!(mat instanceof Kuhl || mat instanceof Carol)) {
+		if (!(mat instanceof Kuhl || mat instanceof Carol || mat instanceof CarolPTV || mat instanceof OzboltPTV)) {
 			throw new MaterialNotValid(this.getLabel() + " and " + mat.getClass());
 		}
 	} 

@@ -29,9 +29,8 @@ import java.util.HashMap;
 import java.util.ListIterator;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.continuousPointModel.MicroplanePointModelPTV;
+import br.ufmg.dees.insane.continuousPointModel.MicroplanePointModelOzboltPTV;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModelOzboltPTV;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModelPTV;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.material.MicroplaneDamageMaterial;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
@@ -55,7 +54,7 @@ public class MicroplaneDegenerationOzboltPTV extends MicroplaneDegeneration {
 	 */
 	public MicroplaneDegenerationOzboltPTV() {
 		this.setMicroplaneCM(new MicroplaneConstModelOzboltPTV());
-		this.setMicroplanePM(new MicroplanePointModelPTV());
+		this.setMicroplanePM(new MicroplanePointModelOzboltPTV());
 	}
 
 	/** {@inheritDoc} */ 
@@ -71,17 +70,17 @@ public class MicroplaneDegenerationOzboltPTV extends MicroplaneDegeneration {
 		IVector n = new IVector(6);
 		IVector aux4 = new IVector(6);
 		double factor = 6.0 / this.getRadius();
-		IVector vol = ((MicroplanePointModelPTV) this.getMaterialPoint(0).getContinuousPointModel()).getVolInternalVariableOperator();
+		IVector vol = ((MicroplanePointModelOzboltPTV) this.getMaterialPoint(0).getContinuousPointModel()).getVolInternalVariableOperator();
 		i.scale(3.0, vol);
 		this.getMPInternalVariables(this.getMaterialPoint(0).getLabel(), (IVector) this.getRepresentation().getConstitutiveVariables().get(MicroplaneDegenerationOzboltPTV.GENERALIZED_STRAINS));
-		aux1.scale(this.getMaterialPoint(0).getCm().mountDualInternalVariableVector(v, ((MicroplanePointModelPTV) this.getMaterialPoint(0).getContinuousPointModel()), this.getMaterialPoint(0).getMaterial(), this.getMaterialPoint(0).getConstitutiveVariables(), this.getMaterialPoint(0).getPreviousVariables()).getElement(0), this.getRepresentation().getAnalysisModel().reducedVector(i));
+		aux1.scale(this.getMaterialPoint(0).getCm().mountDualInternalVariableVector(v, ((MicroplanePointModelOzboltPTV) this.getMaterialPoint(0).getContinuousPointModel()), this.getMaterialPoint(0).getMaterial(), this.getMaterialPoint(0).getConstitutiveVariables(), this.getMaterialPoint(0).getPreviousVariables()).getElement(0), this.getRepresentation().getAnalysisModel().reducedVector(i));
 		ListIterator<MaterialPoint> mps = this.getMaterialPoints().listIterator();
 		while (mps.hasNext()) {
 			MicroplaneMaterialPoint mpt = (MicroplaneMaterialPoint) mps.next();
 			IVector normal = mpt.getNormal();
 			this.getMPInternalVariables(mpt.getLabel(), (IVector) this.getRepresentation().getConstitutiveVariables().get(MicroplaneDegenerationOzboltPTV.GENERALIZED_STRAINS));
 			stressMicroplane = mpt.getCm().mountDualInternalVariableVector(v, mpt.getContinuousPointModel(), mpt.getMaterial(), mpt.getConstitutiveVariables(), mpt.getPreviousVariables());
-			IVector d = ((MicroplanePointModelPTV) mpt.getContinuousPointModel()).getDevInternalVariableOperator(normal);
+			IVector d = ((MicroplanePointModelOzboltPTV) mpt.getContinuousPointModel()).getDevInternalVariableOperator(normal);
 			n.add(vol, d);
 			aux2.scale(stressMicroplane.getElement(1), this.getRepresentation().getAnalysisModel().reducedVector(n));
 			double m1 = (Double) mpt.getConstitutiveVariables(MicroplaneConstModelOzboltPTV.M1);
@@ -107,6 +106,7 @@ public class MicroplaneDegenerationOzboltPTV extends MicroplaneDegeneration {
 		}
 		stress.scale(factor);
 		stress.add(aux1);
+		this.getRepresentation().getConstitutiveVariables().put(MicroplaneDegenerationOzboltPTV.GENERALIZED_STRESS, stress);
 		return stress;
 	}
 
@@ -115,7 +115,7 @@ public class MicroplaneDegenerationOzboltPTV extends MicroplaneDegeneration {
 	public IMatrix mountC() throws Exception {
 		Representation repr = this.getRepresentation();
 		AnalysisModel am = repr.getAnalysisModel();
-		return ((MicroplaneConstModelPTV) this.getMaterialPoint(0).getCm()).mountC(am, this.getMaterial(), null);
+		return ((MicroplaneConstModelOzboltPTV) this.getMaterialPoint(0).getCm()).mountC(am, this.getMaterial(), null);
 	}
 
 
@@ -124,36 +124,19 @@ public class MicroplaneDegenerationOzboltPTV extends MicroplaneDegeneration {
 	public IMatrix mountCt() throws Exception {
 		IMatrix ct = new IMatrix(this.getRepresentation().getAnalysisModel().getNumberOfDualInternalVariables(), this.getRepresentation().getAnalysisModel().getNumberOfInternalVariables());
 		ct.setZero();
-		IMatrix aux6 = new IMatrix(this.getRepresentation().getAnalysisModel().getNumberOfDualInternalVariables(), this.getRepresentation().getAnalysisModel().getNumberOfInternalVariables());
-		aux6.setZero();
 		double factor = 6.0 / this.getRadius();
-		//IMatrix m = ((MicroplaneConstModelPTV) this.getMaterialPoint(0).getCm()).getM(this.getMaterialPoint(0).getConstitutiveVariablesMap());
-		double volGrad = ((MicroplaneConstModelPTV) this.getMaterialPoint(0).getCm()).checkVolLoading(((MicroplaneDamageMaterial) this.getMaterialPoint(0).getMaterial()), ((MicroplanePointModelPTV) this.getMaterialPoint(0).getContinuousPointModel()), this.getMaterialPoint(0).getConstitutiveVariablesMap()).getElement(1);		
-		IVector i = new IVector(6);
-		IVector vol = ((MicroplanePointModelPTV) this.getMaterialPoint(0).getContinuousPointModel()).getVolInternalVariableOperator();
-		i.scale(3.0, vol);
-		IMatrix aux2 = new IMatrix(6, 1);
-		IMatrix aux3 = i.toMatrix();
-		aux2.transpose(aux3);	
-		IMatrix aux4 = aux3.kroneckerProduct(aux2);
-		aux4.scale(volGrad / 3.0);
-		IMatrix aux5 = this.getRepresentation().getAnalysisModel().reducedTensor(aux4);
 		ListIterator<MaterialPoint> mps = this.getMaterialPoints().listIterator();
 		while (mps.hasNext()) {
 			MicroplaneMaterialPoint mpt = (MicroplaneMaterialPoint) mps.next();
 			IVector normal = mpt.getNormal();
-			mpt.setConstitutiveVariables(MicroplaneConstModelPTV.NORMAL, normal);
-			this.getMPInternalVariables(mpt.getLabel(), (IVector) this.getRepresentation().getConstitutiveVariables().get(MicroplaneDegenerationPTV.GENERALIZED_STRAINS));
+			mpt.setConstitutiveVariables(MicroplaneConstModelOzboltPTV.NORMAL, normal);
+			this.getMPInternalVariables(mpt.getLabel(), (IVector) this.getRepresentation().getConstitutiveVariables().get(MicroplaneDegenerationOzboltPTV.GENERALIZED_STRAINS));
 			IMatrix aux = mpt.getCm().mountCt(mpt.getContinuousPointModel(), mpt.getMaterial(), mpt.getConstitutiveVariables());
 			IMatrix aux1 = this.getRepresentation().getAnalysisModel().reducedTensor(aux);
 			aux1.setScale(mpt.getWgt());
 			ct.add(aux1);
 		}
 		ct.scale(factor);
-		aux6.transpose(ct);
-		ct.add(ct, aux6);
-		ct.scale(0.5);
-		ct.add(aux5);
 		return ct;
 	}
 
@@ -163,30 +146,18 @@ public class MicroplaneDegenerationOzboltPTV extends MicroplaneDegeneration {
 		IMatrix cs = new IMatrix(this.getRepresentation().getAnalysisModel().getNumberOfDualInternalVariables(), this.getRepresentation().getAnalysisModel().getNumberOfInternalVariables());
 		cs.setZero();
 		double factor = 6.0 / this.getRadius();
-		//IMatrix m = ((MicroplaneConstModelPTV) this.getMaterialPoint(0).getCm()).getM(this.getMaterialPoint(0).getConstitutiveVariablesMap());
-		double volGrad = ((MicroplaneConstModelPTV) this.getMaterialPoint(0).getCm()).checkVolLoading(((MicroplaneDamageMaterial) this.getMaterialPoint(0).getMaterial()), ((MicroplanePointModelPTV) this.getMaterialPoint(0).getContinuousPointModel()), this.getMaterialPoint(0).getConstitutiveVariablesMap()).getElement(1);		
-		IVector i = new IVector(6);
-		IVector vol = ((MicroplanePointModelPTV) this.getMaterialPoint(0).getContinuousPointModel()).getVolInternalVariableOperator();
-		i.scale(3.0, vol);
-		IMatrix aux2 = new IMatrix(6, 1);
-		IMatrix aux3 = i.toMatrix();
-		aux2.transpose(aux3);	
-		IMatrix aux4 = aux3.kroneckerProduct(aux2);
-		aux4.scale(volGrad / 3.0);
-		IMatrix aux5 = this.getRepresentation().getAnalysisModel().reducedTensor(aux4);
 		ListIterator<MaterialPoint> mps = this.getMaterialPoints().listIterator();
 		while (mps.hasNext()) {
 			MicroplaneMaterialPoint mpt = (MicroplaneMaterialPoint) mps.next();
 			IVector normal = mpt.getNormal();
-			mpt.setConstitutiveVariables(MicroplaneConstModelPTV.NORMAL, normal);
-			this.getMPInternalVariables(mpt.getLabel(), (IVector) this.getRepresentation().getConstitutiveVariables().get(MicroplaneDegenerationPTV.GENERALIZED_STRAINS));
-			IMatrix aux = mpt.getCm().mountCs(mpt.getContinuousPointModel(), mpt.getMaterial(), mpt.getConstitutiveVariables());
+			mpt.setConstitutiveVariables(MicroplaneConstModelOzboltPTV.NORMAL, normal);
+			this.getMPInternalVariables(mpt.getLabel(), (IVector) this.getRepresentation().getConstitutiveVariables().get(MicroplaneDegenerationOzboltPTV.GENERALIZED_STRAINS));
+			IMatrix aux = mpt.getCm().mountCt(mpt.getContinuousPointModel(), mpt.getMaterial(), mpt.getConstitutiveVariables());
 			IMatrix aux1 = this.getRepresentation().getAnalysisModel().reducedTensor(aux);
 			aux1.setScale(mpt.getWgt());
 			cs.add(aux1);
 		}
 		cs.scale(factor);
-		cs.add(aux5);
 		return cs;
 	}
 
@@ -240,10 +211,10 @@ public class MicroplaneDegenerationOzboltPTV extends MicroplaneDegeneration {
 		aux2.setElement(5, ddef.getElement(1, 2));
 		MicroplaneMaterialPoint mp = (MicroplaneMaterialPoint) this.getMaterialPoint(mplabel);
 		IVector normal = mp.getNormal();
-		IVector v = ((MicroplanePointModelPTV) mp.getContinuousPointModel()).getVolInternalVariableOperator();
+		IVector v = ((MicroplanePointModelOzboltPTV) mp.getContinuousPointModel()).getVolInternalVariableOperator();
 		double defVol = v.dot(aux);
 		mpintvar.setElement(0, defVol);
-		IVector d = ((MicroplanePointModelPTV) mp.getContinuousPointModel()).getDevInternalVariableOperator(normal);
+		IVector d = ((MicroplanePointModelOzboltPTV) mp.getContinuousPointModel()).getDevInternalVariableOperator(normal);
 		double defDev = d.dot(aux);
 		IVector psi = this.discontinuityFunction(defDev, defVol, mp.getMaterial());
 		mpintvar.setElement(1, defDev * psi.getElement(0));

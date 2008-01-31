@@ -29,6 +29,7 @@ import java.util.ArrayList;
 
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegeneration;
+import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegenerationOzboltPTV;
 import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegenerationPTV;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.Representation;
@@ -65,6 +66,21 @@ public class Quadrilateral extends ParametricElement {
 			MicroplaneDegenerationPTV dgn = (MicroplaneDegenerationPTV) dg;
 			try {
 				dgn = (MicroplaneDegenerationPTV) ((MicroplaneDegenerationPTV) dg).clone();
+				for (int i = 0; i < dg.getMaterialPoints().size(); i++) {
+					try {
+						dgn.add((MaterialPoint) (dg.getMaterialPoint(i)).clone());
+					} catch (CloneNotSupportedException e) {
+						e.printStackTrace();
+					}
+				}
+			} catch (CloneNotSupportedException e1) {
+				e1.printStackTrace();
+			}
+			this.getDegenerations().add(dgn);
+		} else if (dg instanceof MicroplaneDegenerationOzboltPTV)  {
+			MicroplaneDegenerationOzboltPTV dgn = (MicroplaneDegenerationOzboltPTV) dg;
+			try {
+				dgn = (MicroplaneDegenerationOzboltPTV) ((MicroplaneDegenerationOzboltPTV) dg).clone();
 				for (int i = 0; i < dg.getMaterialPoints().size(); i++) {
 					try {
 						dgn.add((MaterialPoint) (dg.getMaterialPoint(i)).clone());

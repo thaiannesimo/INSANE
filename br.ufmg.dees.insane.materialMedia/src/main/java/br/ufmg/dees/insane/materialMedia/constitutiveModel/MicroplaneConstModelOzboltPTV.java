@@ -29,7 +29,7 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
-import br.ufmg.dees.insane.continuousPointModel.MicroplanePointModelPTV;
+import br.ufmg.dees.insane.continuousPointModel.MicroplanePointModelOzboltPTV;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.material.MicroplaneDamageMaterial;
 import br.ufmg.dees.insane.materialMedia.material.MicroplaneMaterial;
@@ -138,7 +138,7 @@ public class MicroplaneConstModelOzboltPTV extends MicroplaneConstModel {
 
 	/** {@inheritDoc} */
 	public void check(ContinuousPointModel am) throws ContinuousPointModelNotValid {
-		if (!(am instanceof MicroplanePointModelPTV)) {
+		if (!(am instanceof MicroplanePointModelOzboltPTV)) {
 			throw new ContinuousPointModelNotValid(this.getLabel() + " and " + am.getLabel());
 		}
 	}
@@ -169,47 +169,67 @@ public class MicroplaneConstModelOzboltPTV extends MicroplaneConstModel {
 		ct.setZero();
 		IMatrix aux1 = new IMatrix(6, 6);
 		aux1.setZero();
-		IMatrix m = this.getM(cv);
-		double devGrad = this.checkVolLoading(mat, am, cv).getElement(1);
-		aux1.scale(devGrad, this.mulND(cv));
-		double tanGrad = this.checkTanLoading(mat, am, cv).getElement(3);
-		IMatrix h = this.getH(tanGrad, m.getElement(2, 3), mat, cv);
-		IMatrix aux2 = this.mulTEtT(h, cv);
-		ct.add(aux1, aux2);
+		double volGrad = this.checkVolLoading(mat, am, cv).getElement(1);
+		double devGrad = this.checkDevLoading(mat, am, cv).getElement(1);
+		double tanMGrad = this.checkCompMLoading(mat, am, cv).getElement(1);
+		double tanLGrad = this.checkCompLLoading(mat, am, cv).getElement(1);
+		double m1 = (Double) cv.get(MicroplaneConstModelOzboltPTV.M1);
+		double m2 = (Double) cv.get(MicroplaneConstModelOzboltPTV.M2);
+		double m3 = (Double) cv.get(MicroplaneConstModelOzboltPTV.M3);
+		double k1 = (Double) cv.get(MicroplaneConstModelOzboltPTV.K1);
+		double k2 = (Double) cv.get(MicroplaneConstModelOzboltPTV.K2);
+		double k3 = (Double) cv.get(MicroplaneConstModelOzboltPTV.K3);
+		double n1 = ((IVector) cv.get(MicroplaneConstModelOzboltPTV.NORMAL)).getElement(0);
+		double n2 = ((IVector) cv.get(MicroplaneConstModelOzboltPTV.NORMAL)).getElement(1);
+		double n3 = ((IVector) cv.get(MicroplaneConstModelOzboltPTV.NORMAL)).getElement(2);
+		ct.setElement(0, 0, (devGrad * (n1 * n1 * n1 * n1) + (1 / 3) * n1 * n1 * (volGrad - devGrad) + (m1 * m1 * n1 * n1) * tanMGrad + (k1 * k1 * n1 * n1) * tanLGrad));
+		ct.setElement(1, 1, (devGrad * (n2 * n2 * n2 * n2) + (1 / 3) * n2 * n2 * (volGrad - devGrad) + (m2 * m2 * n2 * n2) * tanMGrad + (k2 * k2 * n2 * n2) * tanLGrad));
+		ct.setElement(2, 2, (devGrad * (n3 * n3 * n3 * n3) + (1 / 3) * n3 * n3 * (volGrad - devGrad) + (m3 * m3 * n3 * n3) * tanMGrad + (k3 * k3 * n3 * n3) * tanLGrad));
+		ct.setElement(3, 3, (devGrad * (n1 * n1 * n2 * n2) + (m1 * n2 + m2 * n1) * (m1 * n2 + m2 * n1) * (tanMGrad / 4) + (k1 * n2 + k2 * n1) * (k1 * n2 + k2 * n1) * (tanLGrad / 4)));
+		ct.setElement(4, 4, (devGrad * (n1 * n1 * n3 * n3) + (m1 * n3 + m3 * n1) * (m1 * n3 + m3 * n1) * (tanMGrad / 4) + (k1 * n3 + k3 * n1) * (k1 * n3 + k3 * n1) * (tanLGrad / 4)));
+		ct.setElement(5, 5, (devGrad * (n2 * n2 * n3 * n3) + (m2 * n3 + m3 * n2) * (m2 * n3 + m3 * n2) * (tanMGrad / 4) + (k2 * n3 + k3 * n2) * (k2 * n3 + k3 * n2) * (tanLGrad / 4)));
+		ct.setElement(1, 0, (devGrad * (n1 * n1 * n2 * n2) + (1 / 6) * (n2 * n2 + n1 * n1) * (volGrad - devGrad) + (m1 * m2 * n1 * n2) * tanMGrad + (k1 * k2 * n1 * n2) * tanLGrad));
+		ct.setElement(0, 1, (devGrad * (n1 * n1 * n2 * n2) + (1 / 6) * (n2 * n2 + n1 * n1) * (volGrad - devGrad) + (m1 * m2 * n1 * n2) * tanMGrad + (k1 * k2 * n1 * n2) * tanLGrad));
+		ct.setElement(2, 0, (devGrad * (n3 * n3 * n1 * n1) + (1 / 6) * (n3 * n3 + n1 * n1) * (volGrad - devGrad) + (m3 * m1 * n3 * n1) * tanMGrad + (k3 * k1 * n3 * n1) * tanLGrad));
+		ct.setElement(0, 2, (devGrad * (n3 * n3 * n1 * n1) + (1 / 6) * (n3 * n3 + n1 * n1) * (volGrad - devGrad) + (m3 * m1 * n3 * n1) * tanMGrad + (k3 * k1 * n3 * n1) * tanLGrad));
+		ct.setElement(3, 0, (devGrad * (n1 * n1 * n1 * n2) + (1 / 6) * (n1 * n2) * (volGrad - devGrad) + (m1 * n2 + m2 * n1) * (2 * m1 * n1) * (tanMGrad / 4) + (k1 * n2 + k2 * n1) * (2 * k1 * n1) * (tanLGrad / 4)));
+		ct.setElement(0, 3, (devGrad * (n1 * n1 * n1 * n2) + (1 / 6) * (n1 * n2) * (volGrad - devGrad) + (m1 * n2 + m2 * n1) * (2 * m1 * n1) * (tanMGrad / 4) + (k1 * n2 + k2 * n1) * (2 * k1 * n1) * (tanLGrad / 4)));
+		ct.setElement(4, 0, (devGrad * (n1 * n1 * n1 * n3) + (1 / 6) * (n1 * n3) * (volGrad - devGrad) + (m1 * n3 + m3 * n1) * (2 * m1 * n1) * (tanMGrad / 4) + (k1 * n3 + k3 * n1) * (2 * k1 * n1) * (tanLGrad / 4)));
+		ct.setElement(0, 4, (devGrad * (n1 * n1 * n1 * n3) + (1 / 6) * (n1 * n3) * (volGrad - devGrad) + (m1 * n3 + m3 * n1) * (2 * m1 * n1) * (tanMGrad / 4) + (k1 * n3 + k3 * n1) * (2 * k1 * n1) * (tanLGrad / 4)));
+		ct.setElement(5, 0, (devGrad * (n1 * n1 * n2 * n3) + (1 / 6) * (n2 * n3) * (volGrad - devGrad) + (m2 * n3 + m3 * n2) * (2 * m1 * n1) * (tanMGrad / 4) + (k2 * n3 + k3 * n2) * (2 * k1 * n1) * (tanLGrad / 4)));
+		ct.setElement(0, 5, (devGrad * (n1 * n1 * n2 * n3) + (1 / 6) * (n2 * n3) * (volGrad - devGrad) + (m2 * n3 + m3 * n2) * (2 * m1 * n1) * (tanMGrad / 4) + (k2 * n3 + k3 * n2) * (2 * k1 * n1) * (tanLGrad / 4)));
+		ct.setElement(2, 1, (devGrad * (n3 * n3 * n2 * n2) + (1 / 6) * (n3 * n3 + n2 * n2) * (volGrad - devGrad) + (m3 * m2 * n3 * n2) * tanMGrad + (k3 * k2 * n3 * n2) * tanLGrad));
+		ct.setElement(1, 2, (devGrad * (n3 * n3 * n2 * n2) + (1 / 6) * (n3 * n3 + n2 * n2) * (volGrad - devGrad) + (m3 * m2 * n3 * n2) * tanMGrad + (k3 * k2 * n3 * n2) * tanLGrad));
+		ct.setElement(3, 1, (devGrad * (n1 * n2 * n2 * n2) + (1 / 6) * (n1 * n2) * (volGrad - devGrad) + (m1 * n2 + m2 * n1) * (2 * m2 * n2) * (tanMGrad / 4) + (k1 * n2 + k2 * n1) * (2 * k2 * n2) * (tanLGrad / 4)));
+		ct.setElement(1, 3, (devGrad * (n1 * n2 * n2 * n2) + (1 / 6) * (n1 * n2) * (volGrad - devGrad) + (m1 * n2 + m2 * n1) * (2 * m2 * n2) * (tanMGrad / 4) + (k1 * n2 + k2 * n1) * (2 * k2 * n2) * (tanLGrad / 4)));
+		ct.setElement(4, 1, (devGrad * (n1 * n2 * n2 * n3) + (1 / 6) * (n1 * n3) * (volGrad - devGrad) + (m1 * n3 + m3 * n1) * (2 * m2 * n2) * (tanMGrad / 4) + (k1 * n3 + k3 * n1) * (2 * k2 * n2) * (tanLGrad / 4)));
+		ct.setElement(1, 4, (devGrad * (n1 * n2 * n2 * n3) + (1 / 6) * (n1 * n3) * (volGrad - devGrad) + (m1 * n3 + m3 * n1) * (2 * m2 * n2) * (tanMGrad / 4) + (k1 * n3 + k3 * n1) * (2 * k2 * n2) * (tanLGrad / 4)));
+		ct.setElement(5, 1, (devGrad * (n2 * n2 * n2 * n3) + (1 / 6) * (n2 * n3) * (volGrad - devGrad) + (m2 * n3 + m3 * n2) * (2 * m2 * n2) * (tanMGrad / 4) + (k2 * n3 + k3 * n2) * (2 * k2 * n2) * (tanLGrad / 4)));
+		ct.setElement(1, 5, (devGrad * (n2 * n2 * n2 * n3) + (1 / 6) * (n2 * n3) * (volGrad - devGrad) + (m2 * n3 + m3 * n2) * (2 * m2 * n2) * (tanMGrad / 4) + (k2 * n3 + k3 * n2) * (2 * k2 * n2) * (tanLGrad / 4)));
+		ct.setElement(3, 2, (devGrad * (n1 * n2 * n3 * n3) + (1 / 6) * (n1 * n2) * (volGrad - devGrad) + (m1 * n2 + m2 * n1) * (2 * m3 * n3) * (tanMGrad / 4) + (k1 * n2 + k2 * n1) * (2 * k3 * n3) * (tanLGrad / 4)));
+		ct.setElement(2, 3, (devGrad * (n1 * n2 * n3 * n3) + (1 / 6) * (n1 * n2) * (volGrad - devGrad) + (m1 * n2 + m2 * n1) * (2 * m3 * n3) * (tanMGrad / 4) + (k1 * n2 + k2 * n1) * (2 * k3 * n3) * (tanLGrad / 4)));
+		ct.setElement(4, 2, (devGrad * (n1 * n3 * n3 * n3) + (1 / 6) * (n1 * n3) * (volGrad - devGrad) + (m1 * n3 + m3 * n1) * (2 * m3 * n3) * (tanMGrad / 4) + (k1 * n3 + k3 * n1) * (2 * k3 * n3) * (tanLGrad / 4)));
+		ct.setElement(2, 4, (devGrad * (n1 * n3 * n3 * n3) + (1 / 6) * (n1 * n3) * (volGrad - devGrad) + (m1 * n3 + m3 * n1) * (2 * m3 * n3) * (tanMGrad / 4) + (k1 * n3 + k3 * n1) * (2 * k3 * n3) * (tanLGrad / 4)));
+		ct.setElement(5, 2, (devGrad * (n2 * n2 * n3 * n3) + (1 / 6) * (n2 * n3) * (volGrad - devGrad) + (m2 * n3 + m3 * n2) * (2 * m3 * n3) * (tanMGrad / 4) + (k2 * n3 + k3 * n2) * (2 * k3 * n3) * (tanLGrad / 4)));
+		ct.setElement(2, 5, (devGrad * (n2 * n2 * n3 * n3) + (1 / 6) * (n2 * n3) * (volGrad - devGrad) + (m2 * n3 + m3 * n2) * (2 * m3 * n3) * (tanMGrad / 4) + (k2 * n3 + k3 * n2) * (2 * k3 * n3) * (tanLGrad / 4)));
+		ct.setElement(4, 3, (devGrad * (n2 * n2 * n3 * n3) + (1 / 6) * (n2 * n3) * (volGrad - devGrad) + (m2 * n3 + m3 * n2) * (2 * m3 * n3) * (tanMGrad / 4) + (k2 * n3 + k3 * n2) * (2 * k3 * n3) * (tanLGrad / 4)));
+		ct.setElement(3, 4, (devGrad * (n1 * n1 * n2 * n3) + (m1 * n3 + m3 * n1) * (m1 * n2 + m2 * n1) * (tanMGrad / 4) + (k1 * n3 + k3 * n1) * (k1 * n2 + k2 * n1) * (tanLGrad / 4)));
+		ct.setElement(5, 3, (devGrad * (n1 * n2 * n2 * n3) + (m2 * n3 + m3 * n2) * (m1 * n2 + m2 * n1) * (tanMGrad / 4) + (k2 * n3 + k3 * n2) * (k1 * n2 + k2 * n1) * (tanLGrad / 4)));
+		ct.setElement(3, 5, (devGrad * (n1 * n2 * n2 * n3) + (m2 * n3 + m3 * n2) * (m1 * n2 + m2 * n1) * (tanMGrad / 4) + (k2 * n3 + k3 * n2) * (k1 * n2 + k2 * n1) * (tanLGrad / 4)));
+		ct.setElement(5, 4, (devGrad * (n1 * n2 * n3 * n3) + (m2 * n3 + m3 * n2) * (m1 * n3 + m3 * n1) * (tanMGrad / 4) + (k2 * n3 + k3 * n2) * (k1 * n3 + k3 * n1) * (tanLGrad / 4)));
+		ct.setElement(4, 5, (devGrad * (n1 * n2 * n3 * n3) + (m2 * n3 + m3 * n2) * (m1 * n3 + m3 * n1) * (tanMGrad / 4) + (k2 * n3 + k3 * n2) * (k1 * n3 + k3 * n1) * (tanLGrad / 4)));
 		return ct;
 	}
 
 	/** {@inheritDoc} */
 	public IMatrix mountCs(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
-		this.check(am, mat);
-		IMatrix cs = new IMatrix(6, 6);
-		cs.setZero();
-		IMatrix aux1 = new IMatrix(6, 6);
-		aux1.setZero();
-		IMatrix m = this.getM(cv);
-		double devGrad = this.checkVolLoading(mat, am, cv).getElement(1);
-		aux1.scale(devGrad, this.mulND(cv));
-		double tanGrad = this.checkTanLoading(mat, am, cv).getElement(3);
-		IMatrix h = this.getH(tanGrad, m.getElement(2, 3), mat, cv);
-		IMatrix aux2 = this.mulTEtT(h, cv);
-		cs.add(aux1, aux2);
+		IMatrix cs = this.mountCt(am, mat, cv);
 		return cs;
 	}
 
 	/** {@inheritDoc} */
 	public IMatrix mountC(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
-		this.check(am, mat);
-		IMatrix c = new IMatrix(6, 6);
-		c.setZero();
-		IMatrix aux1 = new IMatrix(6, 6);
-		aux1.setZero();
-		IMatrix m = this.getM(cv);
-		double devGrad = this.checkVolLoading(mat, am, cv).getElement(1);
-		aux1.scale(devGrad, this.mulND(cv));
-		double tanGrad = this.checkTanLoading(mat, am, cv).getElement(3);
-		IMatrix h = this.getH(tanGrad, m.getElement(2, 3), mat, cv);
-		IMatrix aux2 = this.mulTEtT(h, cv);
-		c.add(aux1, aux2);
+		IMatrix c = this.mountCt(am, mat, cv);
 		return c;
 	}
 	
@@ -613,17 +633,5 @@ public class MicroplaneConstModelOzboltPTV extends MicroplaneConstModel {
 		tanCompL.setElement(0, tanCompLStress);
 		tanCompL.setElement(1, eLTan);
 		return tanCompL;
-	}
-	
-	// apagar este metodo
-	/** 
-	 * Returns the vector that contains the stress and the constitutive module tangent correspondent to tangential component L.
-	 * @param mat  The material.
-	 * @param am The analysis model.
-	 * @param cv  The map with the constitutive variables
-	 * @return The vector that contains the stress and the constitutive module tangent correspondent to tangential component L.
-	 */
-	public IVector checkTanLoading(Material mat, ContinuousPointModel am, HashMap<Object, Object> cv) {
-		return null;
 	}
 }

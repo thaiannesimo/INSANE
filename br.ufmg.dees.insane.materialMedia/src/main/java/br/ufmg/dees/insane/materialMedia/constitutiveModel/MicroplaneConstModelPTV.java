@@ -131,7 +131,7 @@ public class MicroplaneConstModelPTV extends MicroplaneConstModel {
 		IMatrix aux1 = new IMatrix(6, 6);
 		aux1.setZero();
 		IMatrix m = this.getM(cv);
-		double devGrad = this.checkVolLoading(mat, am, cv).getElement(1);
+		double devGrad = this.checkDevLoading(mat, am, cv).getElement(1); 
 		aux1.scale(devGrad, this.mulND(cv));
 		double tanGrad = this.checkTanLoading(mat, am, cv).getElement(3);
 		IMatrix h = this.getH(tanGrad, m.getElement(2, 3), mat, cv);
@@ -148,7 +148,7 @@ public class MicroplaneConstModelPTV extends MicroplaneConstModel {
 		IMatrix aux1 = new IMatrix(6, 6);
 		aux1.setZero();
 		IMatrix m = this.getM(cv);
-		double devGrad = this.checkVolLoading(mat, am, cv).getElement(1);
+		double devGrad = this.checkDevLoading(mat, am, cv).getElement(1);
 		aux1.scale(devGrad, this.mulND(cv));
 		double tanGrad = this.checkTanLoading(mat, am, cv).getElement(3);
 		IMatrix h = this.getH(tanGrad, m.getElement(2, 3), mat, cv);
@@ -165,7 +165,7 @@ public class MicroplaneConstModelPTV extends MicroplaneConstModel {
 		IMatrix aux1 = new IMatrix(6, 6);
 		aux1.setZero();
 		IMatrix m = this.getM(cv);
-		double devGrad = this.checkVolLoading(mat, am, cv).getElement(1);
+		double devGrad = this.checkDevLoading(mat, am, cv).getElement(1);
 		aux1.scale(devGrad, this.mulND(cv));
 		double tanGrad = this.checkTanLoading(mat, am, cv).getElement(3);
 		IMatrix h = this.getH(tanGrad, m.getElement(2, 3), mat, cv);
