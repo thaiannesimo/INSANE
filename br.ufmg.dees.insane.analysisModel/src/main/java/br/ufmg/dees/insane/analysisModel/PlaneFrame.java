@@ -380,21 +380,12 @@ public class PlaneFrame extends FrameElmAnalysis {
 		mat.setZero();
 
 		double l = properties [0];
-		//double e = properties[1];
 		double iz = properties[6];
 		double a = properties[7];
 		
 		double l2 = l * l;
 		double l3 = l * l * l;
-		
-		//double deltaU = u.getElement(2) - u.getElement(0);
-		//double deltaV = u.getElement(3) - u.getElement(1);
-		//double deltaU2 = deltaU * deltaU;
-		//double deltaV2 = deltaV * deltaV;
-		/*double fxb = e * a * deltaU / l + 0.5 * e * a * (deltaU2 / l2 + deltaV2 / l2);
-		double mza = 0;
-		double mzb = 0;*/
-		
+			
 		double fxb = f.getElement(3);
 		double mza = f.getElement(2);
 		double mzb = f.getElement(5);
@@ -443,26 +434,32 @@ public class PlaneFrame extends FrameElmAnalysis {
 	public IVector getLocalInternalForceVector(double[] properties, IVector u, IVector f) {
 		IVector f1 = new IVector(6);
 		double l = properties [0];
-		//double e = properties[1];
-		//double a = properties[7];
-		//double deltaU = u.getElement(2) - u.getElement(0);
-		//double deltaV = u.getElement(3) - u.getElement(1);
-		
-		/*
-		double fxb = e * a * deltaU / l + (0.5 * e * a * (deltaU * deltaU / (l * l) + deltaV * deltaV / (l * l)));
-		double mza = 0;
-		double mzb = 0;
-		*/
+		double l2 = l * l;
 		double fxb = f.getElement(3);
 		double mza = f.getElement(2);
 		double mzb = f.getElement(5);
 		
-		f1.setElement(0, -fxb);
-		f1.setElement(1, (mza + mzb) / l);
-		f1.setElement(1, mza);
-		f1.setElement(3, -fxb);
-		f1.setElement(4, -(mza + mzb) / l);
-		f1.setElement(5, mzb);
+		IMatrix k = this.getLocalGeoNonLinearStiffnessMatrix(properties, u, f);
+		
+		IMatrix kge = new IMatrix(6, 6);
+		kge.setZero();
+		kge.setElement(0, 1, (mza + mzb) / l2);
+		kge.setElement(0, 4, -(mza + mzb) / l2);
+		kge.setElement(1, 0, (mza + mzb) / l2);
+		kge.setElement(1, 1, fxb / l);
+		kge.setElement(1, 3, -(mza + mzb) / l2);
+		kge.setElement(1, 4, -fxb / l);
+		kge.setElement(3, 1, -(mza + mzb) / l2);
+		kge.setElement(3, 4, (mza + mzb) / l2);
+		kge.setElement(4, 0, -(mza + mzb) / l2);
+		kge.setElement(4, 1, -fxb / l);
+		kge.setElement(4, 3, (mza + mzb) / l2);
+		kge.setElement(4, 4, fxb / l);
+		
+		k.sub(kge);
+		f1.mul(k, u);
+		//f1.add(f);
+		
 		return f1;
 	}
 

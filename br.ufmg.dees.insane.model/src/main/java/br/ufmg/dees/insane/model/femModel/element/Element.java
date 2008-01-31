@@ -475,12 +475,12 @@ public abstract class Element implements java.io.Serializable {
 	 * @return The cartesian nodal displacements matrix.
 	 */
 	public IMatrix getCartesianNodalDisplacementsMatrix() {
-		IMatrix cN = new IMatrix(this.getIncidence().size(), this.getAnalysisModel().getDominion());
+		IMatrix cN = new IMatrix(this.getIncidence().size(), this.getNumberOfDegreesOfFreedom());
 		ListIterator<ElementNode> nds = this.getIncidence().listIterator();
 		int position = 0;
 		while (nds.hasNext()) {
 			Node node = nds.next();
-			for (int i = 0; i < this.getAnalysisModel().getDominion(); i++) {
+			for (int i = 0; i < this.getNumberOfDegreesOfFreedom(); i++) {
 				cN.setElement((position), i, node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i));
 			}
 			position++;
@@ -493,15 +493,15 @@ public abstract class Element implements java.io.Serializable {
 	 * @return The cartesian nodal displacements vector.
 	 */
 	public IVector getCartesianNodalDisplacementsVector() {
-		IVector elmNodeDisp = new IVector(this.getAnalysisModel().getDominion() * this.getIncidence().size());
+		IVector elmNodeDisp = new IVector(this.getNumberOfDegreesOfFreedom());
 		ListIterator<ElementNode> nodes = incidence.listIterator();
 		int j = 0;
 		while (nodes.hasNext()) {
 			ElementNode node = nodes.next();
-			for (int i = 0; i < this.getAnalysisModel().getDominion(); i++) {
+			for (int i = 0; i < this.getNumberOfDegreesOfFreedom() / 2; i++) {
 				elmNodeDisp.setElement(i + j, node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i));
 			}
-			j = j + this.getAnalysisModel().getDominion();
+			j = j + this.getNumberOfDegreesOfFreedom() / 2;
 		}
 		return (elmNodeDisp);
 	}
