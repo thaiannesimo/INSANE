@@ -538,14 +538,14 @@ public class SpaceFrame extends FrameElmAnalysis {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getLocalGeoNonLinearStiffnessMatrix(double[] properties, IVector u) {
+	public IMatrix getLocalGeoNonLinearStiffnessMatrix(double[] properties, IVector u, IVector f) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
 	/** {@inheritDoc} */
 	@Override
-	public IVector getLocalInternalForceVector(double[] properties, IVector u) {
+	public IVector getLocalInternalForceVector(double[] properties, IVector u, IVector f) {
 		// TODO Auto-generated method stub
 		return null;
 	}

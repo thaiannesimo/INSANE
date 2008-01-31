@@ -54,6 +54,9 @@ public class FrameElement extends Element {
 
 	private static final long serialVersionUID = 1L;
 
+	/** The key for actions at extremities. */
+	public static final String ACTIONS_AT_EXTREMITIES = "ACTIONS_AT_EXTREMITIES";
+	
 	/**
 	 * Constructs a FrameElement.
 	 */	
@@ -591,6 +594,26 @@ public class FrameElement extends Element {
 			j = j + 3;
 		}
 		return (elmNodeCoords);
+	}
+	
+	/**
+	 * Sets this Frame Element's actions at extremities.
+	 * @param f An IVector containing the actions at extremities
+	 */
+	public void setActionsAtExtremities(IVector f) {
+		this.setElementValues(FrameElement.ACTIONS_AT_EXTREMITIES, f);
+	}
+	
+	/**
+	 * Returns this Frame Element's actions at extremities.
+	 * @return An IVector containing the actions at extremities
+	 */
+	public IVector getActionsAtExtremities() {
+		if (this.elementValuesContainsKey(FrameElement.ACTIONS_AT_EXTREMITIES)) {
+			return ((IVector) this.getElementValues(FrameElement.ACTIONS_AT_EXTREMITIES));
+		} else {
+			return new IVector(this.getNumberOfDegreesOfFreedom());
+		}
 	}
 	
 }

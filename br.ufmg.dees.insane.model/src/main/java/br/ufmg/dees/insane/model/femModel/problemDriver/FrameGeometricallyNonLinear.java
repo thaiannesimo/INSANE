@@ -108,6 +108,10 @@ public class FrameGeometricallyNonLinear extends Frame {
 		IVector f = this.localCorrectedInternalForceVector(e1);
 		IMatrix r = anl.nodalRotationMatrix(ang1, ang2);
 		IVector aux = new IVector(f.getSize());
+		
+		//Storing actions at extremities
+		e1.setActionsAtExtremities(f);
+		
 		t.transpose();
 		aux.mul(t, f);
 		IVector aux1 = new IVector(f.getSize());
@@ -127,7 +131,7 @@ public class FrameGeometricallyNonLinear extends Frame {
 		//IVector u = this.toOriginalLocal(elm, elm.getCartesianNodalDisplacementsVector());
 		IVector u = this.toLocal(elm, elm.getCartesianNodalDisplacementsVector());
 		
-		IMatrix mat = anl.getLocalGeoNonLinearStiffnessMatrix(elm.getPropertiesArray(), u);
+		IMatrix mat = anl.getLocalGeoNonLinearStiffnessMatrix(elm.getPropertiesArray(), u, elm.getActionsAtExtremities());
 
 		if (elm.hasLiberations()) {
 
@@ -172,7 +176,7 @@ public class FrameGeometricallyNonLinear extends Frame {
 		
 		IVector u = this.toLocal(elm, elm.getCartesianNodalDisplacementsVector());
 		
-		IVector vec = anl.getLocalInternalForceVector(prop, u);
+		IVector vec = anl.getLocalInternalForceVector(prop, u, elm.getActionsAtExtremities());
 
 		if (elm.hasLiberations()) {
 			int ndf = elm.getAnalysisModel().getDOFLabels(1).get(0).getSize() * 2;
@@ -180,7 +184,7 @@ public class FrameGeometricallyNonLinear extends Frame {
 			IVector vec2 = new IVector(ndf);
 
 			IMatrix mat = new IMatrix(ndf, ndf);
-			mat = anl.getLocalGeoNonLinearStiffnessMatrix(prop, u);
+			mat = anl.getLocalGeoNonLinearStiffnessMatrix(prop, u, elm.getActionsAtExtremities());
 
 			IMatrix mat2 = new IMatrix(ndf, ndf);
 			mat2.setZero();

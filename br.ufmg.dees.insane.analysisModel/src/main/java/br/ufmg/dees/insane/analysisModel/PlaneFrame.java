@@ -375,25 +375,29 @@ public class PlaneFrame extends FrameElmAnalysis {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getLocalGeoNonLinearStiffnessMatrix(double[] properties, IVector u) {
+	public IMatrix getLocalGeoNonLinearStiffnessMatrix(double[] properties, IVector u, IVector f) {
 		IMatrix mat = new IMatrix(6, 6);
 		mat.setZero();
 
 		double l = properties [0];
-		double e = properties[1];
+		//double e = properties[1];
 		double iz = properties[6];
 		double a = properties[7];
 		
 		double l2 = l * l;
 		double l3 = l * l * l;
 		
-		double deltaU = u.getElement(2) - u.getElement(0);
-		double deltaV = u.getElement(3) - u.getElement(1);
-		double deltaU2 = deltaU * deltaU;
-		double deltaV2 = deltaV * deltaV;
-		double fxb = e * a * deltaU / l + 0.5 * e * a * (deltaU2 / l2 + deltaV2 / l2);
+		//double deltaU = u.getElement(2) - u.getElement(0);
+		//double deltaV = u.getElement(3) - u.getElement(1);
+		//double deltaU2 = deltaU * deltaU;
+		//double deltaV2 = deltaV * deltaV;
+		/*double fxb = e * a * deltaU / l + 0.5 * e * a * (deltaU2 / l2 + deltaV2 / l2);
 		double mza = 0;
-		double mzb = 0;
+		double mzb = 0;*/
+		
+		double fxb = f.getElement(3);
+		double mza = f.getElement(2);
+		double mzb = f.getElement(5);
 		
 		mat.setElement(0, 0, fxb / l);
 		mat.setElement(0, 2, -mza / l);
@@ -436,25 +440,30 @@ public class PlaneFrame extends FrameElmAnalysis {
 
 	/** {@inheritDoc} */
 	@Override
-	public IVector getLocalInternalForceVector(double[] properties, IVector u) {
-		IVector f = new IVector(6);
+	public IVector getLocalInternalForceVector(double[] properties, IVector u, IVector f) {
+		IVector f1 = new IVector(6);
 		double l = properties [0];
-		double e = properties[1];
-		double a = properties[7];
-		double deltaU = u.getElement(2) - u.getElement(0);
-		double deltaV = u.getElement(3) - u.getElement(1);
+		//double e = properties[1];
+		//double a = properties[7];
+		//double deltaU = u.getElement(2) - u.getElement(0);
+		//double deltaV = u.getElement(3) - u.getElement(1);
 		
+		/*
 		double fxb = e * a * deltaU / l + (0.5 * e * a * (deltaU * deltaU / (l * l) + deltaV * deltaV / (l * l)));
 		double mza = 0;
 		double mzb = 0;
+		*/
+		double fxb = f.getElement(3);
+		double mza = f.getElement(2);
+		double mzb = f.getElement(5);
 		
-		f.setElement(0, -fxb);
-		f.setElement(1, (mza + mzb) / l);
-		f.setElement(1, mza);
-		f.setElement(3, -fxb);
-		f.setElement(4, -(mza + mzb) / l);
-		f.setElement(5, mzb);
-		return f;
+		f1.setElement(0, -fxb);
+		f1.setElement(1, (mza + mzb) / l);
+		f1.setElement(1, mza);
+		f1.setElement(3, -fxb);
+		f1.setElement(4, -(mza + mzb) / l);
+		f1.setElement(5, mzb);
+		return f1;
 	}
 
 }

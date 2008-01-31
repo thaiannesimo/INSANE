@@ -49,10 +49,11 @@ public abstract class FrameElmAnalysis implements AnalysisModel, Serializable {
 	/**
 	 * Returns the local geometrically non-linear stiffness matrix for the type of FrameAnalysisModel.
 	 * @param properties The properties array for the element.
-	 * @param u A vector containing nodal displacements in global coordinates.
+	 * @param u A vector containing nodal displacements in local coordinates.
+	 * @param f A vector containing actions at extremities.
 	 * @return The local geometrically non-linear stiffness matrix for the type of FrameAnalysisModel.
 	 */
-	public abstract IMatrix getLocalGeoNonLinearStiffnessMatrix(double[] properties, IVector u);
+	public abstract IMatrix getLocalGeoNonLinearStiffnessMatrix(double[] properties, IVector u, IVector f);
 	
 	/**
 	 * Returns the local mass matrix for the type of FrameAnalysisModel.
@@ -72,9 +73,10 @@ public abstract class FrameElmAnalysis implements AnalysisModel, Serializable {
 	 * Returns the local internal force vector for the type of FrameAnalysisModel.
 	 * @param properties The properties array for the element.
 	 * @param u A vector containing nodal displacements in global coordinates.
+	 * @param f A vector containing actions at extremities.
 	 * @return The local internal force vector for the type of FrameAnalysisModel.
 	 */
-	public abstract IVector getLocalInternalForceVector(double[] properties, IVector u);
+	public abstract IVector getLocalInternalForceVector(double[] properties, IVector u, IVector f);
 	
 	/**
 	 * Returns the transformation matrix for the type of FrameAnalysisModel.
