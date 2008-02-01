@@ -1141,6 +1141,7 @@ public class UiRichPrep extends ListResourceBundle {
 	{"cmdElemAttributes_msg7", "Analysis Model"},
 	{"cmdElemAttributes_msg8", "Defined by layer"},
 	{"cmdElemAttributes_msg9", "Cross sections wasn't defined in the model yet."},
+	{"cmdElemAttributes_msg10", "Constitutive Model"},
 
 //------------------------------------------------------------------------------		
 	// END OF LOCALIZED KEY/VALUE PAIRS

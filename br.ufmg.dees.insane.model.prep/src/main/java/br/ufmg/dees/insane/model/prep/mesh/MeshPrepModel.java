@@ -88,7 +88,6 @@ public class MeshPrepModel extends PrepModel implements Serializable {
 
 //  ****************************************************************************
 
-	
 	/**
 	 * Returns the load combination list.
 	 * @return ArrayList of MeshLoadCombination

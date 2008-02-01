@@ -1,20 +1,28 @@
 /*
- * > /* > * INSANE - Interactive Structural Analysis Environment > * > *
- * Copyright (C) 2003-2004 > * Universidade Federal de Minas Gerais > * Escola
- * de Engenharia > * Departamento de Engenharia de Estruturas > * > * Author's
- * email : insane@dees.ufmg.br > * Author's Website :
- * http://www.dees.ufmg.br/insane > * > * This program is free software; you can
- * redistribute it and/or > * modify it under the terms of the GNU General
- * Public License > * as published by the Free Software Foundation; either
- * version 2 > * of the License, or any later version. > * > * This program is
- * distributed in the hope that it will be useful, > * but WITHOUT ANY WARRANTY;
- * without even the implied warranty of > * MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the > * GNU General Public License for more details. > * > *
- * You should have received a copy of the GNU General Public License > * along
- * with this program; if not, write to the Free Software > * Foundation, Inc.,
- * 59 Temple Place - Suite 330, Boston, MA 02111- > 1307, USA.
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-
 package br.ufmg.dees.insane.ui.rich.mesh.view.command;
 
 import java.util.ArrayList;
@@ -47,7 +55,7 @@ import br.ufmg.dees.insane.util.geometry.Curve;
  * This command is used to divide a frame.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 07/03/2007
- * @version 08/09/2007
+ * @version 31/01/2008
  */
 public class DivideElemL2Command implements Command, Cloneable {
 
@@ -66,7 +74,10 @@ public class DivideElemL2Command implements Command, Cloneable {
 
 // ****************************************************************************
 
-	/** This command divide a frame at n parts. */
+	/**
+	 * Default constructor.
+	 * @param parent The InternalInterfaceMesh
+	 */
 	public DivideElemL2Command(InternalInterfaceMesh parent) {
 		this.intFrame = parent;
 	}
@@ -120,7 +131,6 @@ public class DivideElemL2Command implements Command, Cloneable {
 					}
 				}
 
-				// Inserindo novos vértices nas arestas selecionadas
 				for (int i = 0; i < edgesToEdit.size(); i++) {
 					Edge edge = edgesToEdit.get(i);
 					Curve curve = edge.getShapeCurve();
@@ -136,8 +146,7 @@ public class DivideElemL2Command implements Command, Cloneable {
 				CancelCommand cmd = new CancelCommand(intFrame);
 				cmd.execute();
 			}
-		} // end of >> if (!selected.isEmpty())
-		else {
+		} else {
 			msg = bundle.getString("cmdSelect_msg19");
 			frame.getStatusBar().addText(msg);
 			JOptionPane.showMessageDialog(frame, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
@@ -235,6 +244,7 @@ public class DivideElemL2Command implements Command, Cloneable {
 		HalfEdge heR = edge.getRightHalfEdge();
 		LinkedList<HalfEdge> newHalfEdges;
 		LinkedList<Loop> newLoopList;
+		ArrayList<Vertex> faceVertex;
 		Boolean faceChanged;
 
 		for (int i = 0; i < facesToUpdate.size(); i++) {
@@ -243,10 +253,11 @@ public class DivideElemL2Command implements Command, Cloneable {
 
 			faceChanged = false;
 			newLoopList = new LinkedList<Loop>();
+			faceVertex = new ArrayList<Vertex>();
 
-			Iterator<Loop> itr_loop = face.getLoopList().iterator();
-			while (itr_loop.hasNext()) {
-				Loop loop = itr_loop.next();
+			Iterator<Loop> itrLoop = face.getLoopList().iterator();
+			while (itrLoop.hasNext()) {
+				Loop loop = itrLoop.next();
 				LinkedList<HalfEdge> halfEdgesLoop = (LinkedList<HalfEdge>) loop.getHalfEdgeList();
 
 				// Making a copy of each half-edge to a new list.
@@ -267,7 +278,6 @@ public class DivideElemL2Command implements Command, Cloneable {
 						for (int j = 0; j < tempEdgesAdded.size(); j++) {
 							Edge ed = tempEdgesAdded.get(j);
 							newHalfEdges.add(index, ed.getLeftHalfEdge());
-							newLoop.setHalfEdgeList(newHalfEdges);
 							index++;
 						}
 
@@ -285,8 +295,6 @@ public class DivideElemL2Command implements Command, Cloneable {
 						for (int j = tempEdgesAdded.size() - 1; j >= 0; j--) {
 							Edge ed = tempEdgesAdded.get(j);
 							newHalfEdges.add(index, ed.getRightHalfEdge());
-
-							newLoop.setHalfEdgeList(newHalfEdges);
 							index++;
 						}
 						if (faceType.equalsIgnoreCase("L2")) {
@@ -298,24 +306,37 @@ public class DivideElemL2Command implements Command, Cloneable {
 						}
 					}
 
+					newLoop.setHalfEdgeList(newHalfEdges);
 					newLoop.setId(loop.getId());
 					newLoopList.add(newLoop);
 					faceChanged = true;
-				} // if
-				else {
+				} else {
 					newLoop.setHalfEdgeList(newHalfEdges);
 					newLoop.setId(loop.getId());
 					newLoopList.add(newLoop);
 				}
-			}// while
+				
+				// Making a list with all vertex of the new face.
+				for (int j = 0; j < newHalfEdges.size(); j++) {
+					faceVertex.add(newHalfEdges.get(j).getVertex());
+				}
+				
+			} // while
 
 			// Makes a new face.
 			if (faceChanged) {
 				Face newFace = new Face();
 				newFace.setIndex(face.getId());
-				newFace.setPlanarSubdivision(face.getPlanarSubdivision());
+				//newFace.setPlanarSubdivision(face.getPlanarSubdivision());
 				newFace.setLoopList(newLoopList);
+				
+				ArrayList<String> incidence = new ArrayList<String>();
+				for (int k = 0; k < faceVertex.size(); k++) {
+					incidence.add(faceVertex.get(k).getId());
+				}
 
+				newFace.setValue("CENTER", (IPoint3d) face.getValue("CENTER"));
+				
 				if ((nParts == 2) && (faceType.equalsIgnoreCase("L2"))) {
 					newFace.setValue("FACETYPE", "L3");
 					newFace.setValue("SHAPE", "L3");
@@ -324,10 +345,10 @@ public class DivideElemL2Command implements Command, Cloneable {
 					newFace.setValue("SHAPE", "L4");
 				} else {
 					newFace.setValue("FACETYPE", "AREA");
+					newFace.setValue("SHAPE", null);
 				}
 				
-				newFace.setValue("CENTER", null);
-				newFace.setValue("INCIDENCE", null);
+				newFace.setValue("INCIDENCE", incidence);
 				newFace.setValue("INTVERTEX", null);
 				newFace.setValue("ANALYSISMODEL", null);
 				newFace.setValue("CROSSSECTION", null);

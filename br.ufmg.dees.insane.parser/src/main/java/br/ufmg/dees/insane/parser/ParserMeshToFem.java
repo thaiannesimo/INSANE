@@ -29,6 +29,8 @@ import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.ResourceBundle;
 
+import javax.swing.JOptionPane;
+
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.Beam;
 import br.ufmg.dees.insane.analysisModel.Grid;
@@ -38,8 +40,9 @@ import br.ufmg.dees.insane.analysisModel.PlaneStress;
 import br.ufmg.dees.insane.analysisModel.PlaneTruss;
 import br.ufmg.dees.insane.analysisModel.SpaceFrame;
 import br.ufmg.dees.insane.analysisModel.SpaceTruss;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
+import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.material.BilinearPlasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.ConcreteCarreira;
 import br.ufmg.dees.insane.materialMedia.material.ConcreteEC2;
@@ -54,6 +57,10 @@ import br.ufmg.dees.insane.materialMedia.material.PolarLinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.PolarVonMises;
 import br.ufmg.dees.insane.materialMedia.material.VonMises;
 import br.ufmg.dees.insane.model.femModel.FemModel;
+import br.ufmg.dees.insane.model.femModel.element.Element;
+import br.ufmg.dees.insane.model.femModel.element.FrameElement;
+import br.ufmg.dees.insane.model.femModel.element.Quadrilateral;
+import br.ufmg.dees.insane.model.femModel.element.Triangular;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.femModel.problemDriver.BFSThinPlate;
 import br.ufmg.dees.insane.model.femModel.problemDriver.CKZThinPlate;
@@ -68,12 +75,22 @@ import br.ufmg.dees.insane.model.femModel.problemDriver.PhysicallyNonLinear;
 import br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femModel.problemDriver.RMThinPlateSubstituteShearStrain;
 import br.ufmg.dees.insane.model.femModel.problemDriver.ReissnerMindlinThinPlate;
+import br.ufmg.dees.insane.model.femModel.shape.L2;
+import br.ufmg.dees.insane.model.femModel.shape.L3;
+import br.ufmg.dees.insane.model.femModel.shape.L4;
+import br.ufmg.dees.insane.model.femModel.shape.Q4;
+import br.ufmg.dees.insane.model.femModel.shape.Q8;
+import br.ufmg.dees.insane.model.femModel.shape.Q9;
+import br.ufmg.dees.insane.model.femModel.shape.T10;
+import br.ufmg.dees.insane.model.femModel.shape.T3;
+import br.ufmg.dees.insane.model.femModel.shape.T6;
 import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
 import br.ufmg.dees.insane.model.prep.mesh.material.MeshConcrete;
 import br.ufmg.dees.insane.model.prep.mesh.material.MeshMaterial;
 import br.ufmg.dees.insane.model.prep.mesh.material.MeshPolarMaterial;
 import br.ufmg.dees.insane.model.prep.mesh.material.MeshVonMises;
 import br.ufmg.dees.insane.model.prep.mesh.section.MeshSection;
+import br.ufmg.dees.insane.model.prep.mesh.section.MeshThicknessSection;
 import br.ufmg.dees.insane.util.pointValues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
@@ -89,6 +106,7 @@ public class ParserMeshToFem {
 	private MeshPrepModel meshModel;
 	private FemModel femModel;
 	private ResourceBundle bundle;
+	private int parserErrorCont = 0;
 
 //  ****************************************************************************
 	
@@ -107,6 +125,7 @@ public class ParserMeshToFem {
 		this.makeMaterialList();
 		this.makeDegenerationList();
 		this.makeNodesList();
+		this.makeElementslist();
 	}
 		
 //  ****************************************************************************
@@ -337,32 +356,71 @@ public class ParserMeshToFem {
 			MeshSection meshSection = sectionList.get(i);
 			String type = meshSection.getType();
 			
-			Degeneration degen = null;
-			
 			if (type.equals(bundle.getString("dlgCrossSec_msg10"))) { // Generic
-				femModel.getDegenerationsList().add(degen);
+				PrescribedDegeneration pd = new PrescribedDegeneration();
+				pd.setLabel(meshSection.getLabel());
+				pd.setArea(meshSection.getArea());
+				pd.setIx(meshSection.getIx());
+				pd.setIy(meshSection.getIy());
+				pd.setIz(meshSection.getIz());
+				pd.setFormFactorY(meshSection.getFormFactorY());
+				pd.setFormFactorZ(meshSection.getFormFactorZ());
+				pd.setHeight(meshSection.getHeight());
+				pd.setMaterial(femModel.getMaterial(meshSection.getMaterial().getLabel()));
+				femModel.getDegenerationsList().add(pd);
 				
 			} else if (type.equals(bundle.getString("dlgCrossSec_msg11"))) { // Rectangular
-				femModel.getDegenerationsList().add(degen);
-				
-			} else if (type.equals(bundle.getString("dlgCrossSec_msg12"))) { // Discrete
-				femModel.getDegenerationsList().add(degen);
+				PrescribedDegeneration pd = new PrescribedDegeneration();
+				pd.setLabel(meshSection.getLabel());
+				pd.setArea(meshSection.getArea());
+				pd.setIx(meshSection.getIx());
+				pd.setIy(meshSection.getIy());
+				pd.setIz(meshSection.getIz());
+				pd.setFormFactorY(meshSection.getFormFactorY());
+				pd.setFormFactorZ(meshSection.getFormFactorZ());
+				pd.setMaterial(femModel.getMaterial(meshSection.getMaterial().getLabel()));
+				femModel.getDegenerationsList().add(pd);
+			
+			// >>> Implementação Futura	<<<
+			//} else if (type.equals(bundle.getString("dlgCrossSec_msg12"))) { // Discrete
+				//femModel.getDegenerationsList().add(degen);
 				
 			} else if (type.equals(bundle.getString("dlgCrossSec_msg13"))) { // Thickness
-				femModel.getDegenerationsList().add(degen);
+				PrescribedDegeneration pd = new PrescribedDegeneration();
+				pd.setLabel(meshSection.getLabel());
+				pd.setThickness(((MeshThicknessSection) meshSection).getThickness());
+				pd.setMaterial(femModel.getMaterial(meshSection.getMaterial().getLabel()));
+				femModel.getDegenerationsList().add(pd);
 				
+			// >>> VER COM ROQUE <<<				
 			} else if (type.equals(bundle.getString("dlgCrossSec_msg14"))) { // Layers
-				femModel.getDegenerationsList().add(degen);
+				String msg = "Section of the type [ " + bundle.getString("dlgCrossSec_msg14") + " ] is'nt possible yet.";
+				JOptionPane.showMessageDialog(null, msg, "PARSER Mesh To Fem", JOptionPane.INFORMATION_MESSAGE);
+				parserErrorCont++;
 				
 			} else if (type.equals(bundle.getString("dlgCrossSec_msg24"))) { // Circular
-				femModel.getDegenerationsList().add(degen);
+				PrescribedDegeneration pd = new PrescribedDegeneration();
+				pd.setLabel(meshSection.getLabel());
+				pd.setArea(meshSection.getArea());
+				pd.setIx(meshSection.getIx());
+				pd.setIy(meshSection.getIy());
+				pd.setIz(meshSection.getIz());
+				pd.setFormFactorY(meshSection.getFormFactorY());
+				pd.setFormFactorZ(meshSection.getFormFactorZ());
+				pd.setMaterial(femModel.getMaterial(meshSection.getMaterial().getLabel()));
+				femModel.getDegenerationsList().add(pd);
 				
 			} else if (type.equals(bundle.getString("dlgCrossSec_msg25"))) { // Shape I
-				femModel.getDegenerationsList().add(degen);
-				
-			} else if (type.equals(bundle.getString("dlgCrossSec_msg26"))) { // None
-				femModel.getDegenerationsList().add(degen);
-				
+				PrescribedDegeneration pd = new PrescribedDegeneration();
+				pd.setLabel(meshSection.getLabel());
+				pd.setArea(meshSection.getArea());
+				pd.setIx(meshSection.getIx());
+				pd.setIy(meshSection.getIy());
+				pd.setIz(meshSection.getIz());
+				pd.setFormFactorY(meshSection.getFormFactorY());
+				pd.setFormFactorZ(meshSection.getFormFactorZ());
+				pd.setMaterial(femModel.getMaterial(meshSection.getMaterial().getLabel()));
+				femModel.getDegenerationsList().add(pd);
 			}
 		} // end of for
 	}
@@ -388,6 +446,8 @@ public class ParserMeshToFem {
 			no.setNodeValues(Node.COEFFICIENTS_A,     (DoublePointValues)  v.getValue("COEFFICIENTS_A")); // Mass
 			no.setNodeValues(Node.COEFFICIENTS_B,     (DoublePointValues)  v.getValue("COEFFICIENTS_B")); // Damping
 			no.setNodeValues(Node.COEFFICIENTS_C,     (DoublePointValues)  v.getValue("COEFFICIENTS_C")); // Stiffness
+			
+			femModel.add(no);
 		}
 	}
 	
@@ -398,9 +458,82 @@ public class ParserMeshToFem {
 	/**
 	 * Makes the elements list.
 	 */
-	//private void makeElementslist() {
-	//	
-	//}
+	@SuppressWarnings("unchecked")
+	private void makeElementslist() {
+		LinkedList<Face> faceList = this.meshModel.getDataStructure().getFacesList();
+		for (int i = 0; i < faceList.size(); i++) {
+			Face face = faceList.get(i);
+			
+			String faceType 				= (String) face.getValue("FACETYPE");
+			String shapeTxt 				= (String) face.getValue("SHAPE");
+			ArrayList<String> incidList 	= (ArrayList<String>) face.getValue("INCIDENCE");
+			ArrayList<String> intVertex 	= (ArrayList<String>) face.getValue("INTVERTEX");
+			String anModelTxt				= (String) face.getValue("ANALYSISMODEL");
+			String degenTxt 				= (String) face.getValue("CROSSSECTION");
+			String constitutModelTxt		= (String) face.getValue("CONSTMODEL");
+			
+			// incluir if/else para criar modelo constitutivo
+
+			if (faceType.equals("L2") || faceType.equals("L3") || faceType.equals("L4")) {
+				Element elem = new FrameElement();
+				
+				elem.setLabel(face.getId());
+				elem.addDegeneration(femModel.getDegeneration(degenTxt));
+				elem.setAnalysisModel(femModel.getAnalysisModel(anModelTxt));
+				elem.setConstitutiveModel(null); // >>> VER COM ROQUE
+				elem.setProblemDriver(femModel.getProblemDriver());  // >>> VER COM ROQUE
+				
+				for (int j = 0; j < incidList.size(); j++) {
+					elem.addNode(femModel.getNode(incidList.get(0)));
+				}
+				
+				if (faceType.equals("L2")) {
+					elem.setShape(new L2());	
+				} else if (faceType.equals("L3")) {
+					elem.setShape(new L3());
+				} else if (faceType.equals("L4")) {
+					elem.setShape(new L4());
+				}
+				
+				// Falta definir > elementValues
+				
+			} else if (faceType.equals("AREA")) {
+				Element elem = null;
+				
+				if (shapeTxt.equals("Q4")) {
+					elem = new Quadrilateral();
+					elem.setShape(new Q4());
+				} else if (shapeTxt.equals("Q8")) {
+					elem = new Quadrilateral();
+					elem.setShape(new Q8());
+				} else if (shapeTxt.equals("Q9")) {
+					elem = new Quadrilateral();
+					elem.setShape(new Q9());
+				}  else if (shapeTxt.equals("T3")) {
+					elem = new Triangular();
+					elem.setShape(new T3());
+				}  else if (shapeTxt.equals("T6")) {
+					elem = new Triangular();
+					elem.setShape(new T6());
+				}  else if (shapeTxt.equals("T10")) {
+					elem = new Triangular();
+					elem.setShape(new T10());
+				}
+				
+				if (elem != null) {
+					elem.setLabel(face.getId());
+					elem.addDegeneration(femModel.getDegeneration(degenTxt));
+					elem.setAnalysisModel(femModel.getAnalysisModel(anModelTxt));
+					elem.setConstitutiveModel(null); // >>> VER COM ROQUE
+					elem.setProblemDriver(femModel.getProblemDriver());  // >>> VER COM ROQUE
+					
+					for (int j = 0; j < incidList.size(); j++) {
+						elem.addNode(femModel.getNode(incidList.get(0)));
+					}
+				}
+			}
+		}
+	}
 	
 
 //  ****************************************************************************

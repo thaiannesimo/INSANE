@@ -64,7 +64,7 @@ public class ElementAttributesDialog extends JDialog implements ActionListener {
     private int optionButton = CANCEL_OPTION;
     private JButton btnCancel, btnOk;
     private InternalInterfaceMesh intFrame;
-	private JComboBox cmbAnalysisType, cmbSectionList;
+	private JComboBox cmbAnalysisType, cmbSectionList, cmbConstModel;
 	private ResourceBundle bundle;
 	private MeshPrepModel meshModel;
 	private ArrayList<Face> elemList;
@@ -91,7 +91,7 @@ public class ElementAttributesDialog extends JDialog implements ActionListener {
     	this.w = 250;
     	init();
     	this.setTitle(bundle.getString("cmdElemAttributes_msg0"));
-    	this.setDimensionComponent(this, new Dimension(w, 235));
+    	this.setDimensionComponent(this, new Dimension(w, 290));
     	this.setLocationRelativeTo((InsaneInterface) intFrame.getOwner()); 
     	this.setResizable(false);
         this.setModal(true);
@@ -118,10 +118,11 @@ public class ElementAttributesDialog extends JDialog implements ActionListener {
         
     	JPanel mainPanel = new JPanel();
         mainPanel.setLayout(new BoxLayout(mainPanel, BoxLayout.Y_AXIS));
-	    this.setDimensionComponent(mainPanel, new Dimension(w, 165));
+	    this.setDimensionComponent(mainPanel, new Dimension(w, 220));
 	    
 	    mainPanel.add(getSectionTypePanel());
 	    mainPanel.add(getSectionMaterialPanel());
+	    mainPanel.add(getConstitutiveModelPanel());
 	    mainPanel.add(getElemAnalysisPanel());
 	    this.updateFields();
 	    
@@ -185,6 +186,39 @@ public class ElementAttributesDialog extends JDialog implements ActionListener {
   		
   		return materialPanel;
     }
+    
+//  ****************************************************************************
+    
+    /**
+     * Returns the analysis model panel.
+     * @return elemAnalysisPanel
+     */
+    private JPanel getConstitutiveModelPanel() {
+        
+    	Dimension dimConstPanel  = new Dimension(w, 55);
+    	Dimension dimComboBox    = new Dimension(w - 20, 25);
+    	
+    	JPanel elemConstModelPanel = new JPanel();
+    	elemConstModelPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
+    	elemConstModelPanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("cmdElemAttributes_msg10")));
+    	this.setDimensionComponent(elemConstModelPanel, dimConstPanel);
+
+    	cmbConstModel = new JComboBox();
+    	cmbConstModel.addItem("CohesiveCrack");
+    	cmbConstModel.addItem("LinearElastic");
+    	cmbConstModel.addItem("Microplane");
+    	cmbConstModel.addItem("MicroplanePTV");
+    	cmbConstModel.addItem("OnePoint");
+    	cmbConstModel.addItem("PolarVonMises");
+    	cmbConstModel.addItem("VonMises");
+
+    	cmbConstModel.setSelectedItem("LinearElasticConstModel");
+		this.setDimensionComponent(cmbConstModel, dimComboBox);
+
+		elemConstModelPanel.add(cmbConstModel);
+        
+	    return elemConstModelPanel;
+    }     
     
 //  ****************************************************************************
     
@@ -256,6 +290,7 @@ public class ElementAttributesDialog extends JDialog implements ActionListener {
     			Face elem = elemList.get(i);
     			elem.setValue("CROSSSECTION",  (String) cmbSectionList.getSelectedItem());
         		elem.setValue("ANALYSISMODEL", (String) cmbAnalysisType.getSelectedItem());
+        		elem.setValue("CONSTMODEL",    (String) cmbConstModel.getSelectedItem());
     		}
     		this.optionButton = OK_OPTION;
     		this.setVisible(false);
@@ -333,6 +368,14 @@ public class ElementAttributesDialog extends JDialog implements ActionListener {
   		
   		String elAnalysisModel = ((String) firstElem.getValue("ANALYSISMODEL"));
 		cmbAnalysisType.setSelectedItem(elAnalysisModel);
+		
+  		String elConstModel = ((String) firstElem.getValue("CONSTMODEL"));
+  		if (elConstModel != null) {
+  	  		cmbConstModel.setSelectedItem(elConstModel);
+  		} else {
+  			cmbConstModel.setSelectedItem("LinearElastic");
+  		}
+
     }    
 
 //  ****************************************************************************

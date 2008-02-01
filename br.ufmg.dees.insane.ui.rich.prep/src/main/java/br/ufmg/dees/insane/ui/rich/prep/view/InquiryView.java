@@ -139,13 +139,27 @@ public class InquiryView {
 	public static String getFaceInfo(Face face, HalfEdgeDataStructure dataStructure, ResourceBundle bundle) {
 		LinkedList<HalfEdge> heList = dataStructure.getHalfEdges(face);
 
-		String msg = bundle.getString("cmdInquiry_msg3") + face.getId();
+		String msg = face.getId();
 
 		ArrayList<String> incidence = new ArrayList<String>();
+		
 		if (face.getValues().containsKey("INCIDENCE")) {
 			incidence = (ArrayList<String>) face.getValue("INCIDENCE");
+			
+			int nVertex = 0;
+			String faceType = (String) face.getValue("FACETYPE");
+			if (faceType.equalsIgnoreCase("L2")) {
+				nVertex = 2;
+			} else if (faceType.equalsIgnoreCase("L3")) {
+				nVertex = 3;
+			} else if (faceType.equalsIgnoreCase("L4")) {
+				nVertex = 4;
+			} else {
+				nVertex = incidence.size();
+			}
+			
 			msg += "  [  ";
-			for (int j = 0; j < incidence.size(); j++) {
+			for (int j = 0; j < nVertex; j++) {
 				if (j >= heList.size()) {
 					msg += " |  ";
 				}
@@ -248,7 +262,7 @@ public class InquiryView {
 	}
 //  ****************************************************************************
 	
-// ****************************************************************************
+//  ****************************************************************************
 	
 	/**
 	 * Returns the angle of the framed element.

@@ -152,12 +152,17 @@ public class ParserGeoToMesh {
 
 					// Setting the loopList to the newFace
 					newFace.setLoopList(loopList);
-
+					
+					// Making the incidence
+					ArrayList<String> incidence = new ArrayList<String>();
+					incidence.add(v1.getId());
+					incidence.add(v2.getId());
+					
 					// Starting the face's keys
 					newFace.setValue("CENTER", null);
 					newFace.setValue("FACETYPE",  "L2");
 					newFace.setValue("SHAPE",  "L2");
-					newFace.setValue("INCIDENCE", null);
+					newFace.setValue("INCIDENCE", incidence);
 					newFace.setValue("INTVERTEX", null);
 					newFace.setValue("ANALYSISMODEL", null);
 					newFace.setValue("CROSSSECTION", null);
@@ -224,20 +229,28 @@ public class ParserGeoToMesh {
 			int nf = newDataStructure.getPlanarSubdivision().getFaceList().size();
 			newFace.setIndex("R" + (nf + 1));
 			newFace.setLoopList(newLoopList);
-
+			
+			// Making the incidence
+			LinkedList<HalfEdge> firstHalfEdgeList = (LinkedList<HalfEdge>) newLoopList.getFirst().getHalfEdgeList();
+			ArrayList<String> incidence = new ArrayList<String>();
+			for (int m = 0; m < firstHalfEdgeList.size(); m++) {
+				HalfEdge he = firstHalfEdgeList.get(m);
+				incidence.add(he.getVertex().getId());
+			}
+			
 			// Starting the face's keys
 			newFace.setValue("CENTER", (IPoint3d) oldFace.getValue("CENTER"));
 			newFace.setValue("FACETYPE",  "AREA");
 			newFace.setValue("SHAPE",  null);
-			newFace.setValue("INCIDENCE", null);
+			newFace.setValue("INCIDENCE", incidence);
 			newFace.setValue("INTVERTEX", null);
 			newFace.setValue("ANALYSISMODEL", null);
 			newFace.setValue("CROSSSECTION", null);
 
 			// Renaming the loops.
-			for (int m = 0; m < newLoopList.size(); m++) {
-				Loop lp = newLoopList.get(m);
-				lp.setId("L" + m + "-" + newFace.getId());
+			for (int n = 0; n < newLoopList.size(); n++) {
+				Loop lp = newLoopList.get(n);
+				lp.setId("L" + n + "-" + newFace.getId());
 			}
 
 			// Adding each newface to the newPlanarSubdivision

@@ -1,20 +1,28 @@
 /*
- * > /* > * INSANE - Interactive Structural Analysis Environment > * > *
- * Copyright (C) 2003-2004 > * Universidade Federal de Minas Gerais > * Escola
- * de Engenharia > * Departamento de Engenharia de Estruturas > * > * Author's
- * email : insane@dees.ufmg.br > * Author's Website :
- * http://www.dees.ufmg.br/insane > * > * This program is free software; you can
- * redistribute it and/or > * modify it under the terms of the GNU General
- * Public License > * as published by the Free Software Foundation; either
- * version 2 > * of the License, or any later version. > * > * This program is
- * distributed in the hope that it will be useful, > * but WITHOUT ANY WARRANTY;
- * without even the implied warranty of > * MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the > * GNU General Public License for more details. > * > *
- * You should have received a copy of the GNU General Public License > * along
- * with this program; if not, write to the Free Software > * Foundation, Inc.,
- * 59 Temple Place - Suite 330, Boston, MA 02111- > 1307, USA.
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-
 package br.ufmg.dees.insane.ui.rich.mesh.view.command;
 
 import java.util.ArrayList;
@@ -49,7 +57,7 @@ import br.ufmg.dees.insane.util.geometry.QuadraticCurve;
  * This command is used to divide a frame.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 07/03/2007
- * @version 08/09/2007
+ * @version 31/01/2008
  */
 public class DivideFramedCommand implements Command, Cloneable {
 
@@ -258,13 +266,18 @@ public class DivideFramedCommand implements Command, Cloneable {
 			LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
 			heList.add(heL);
 			heList.add(heR);
+			
+			// Making the incidence
+			ArrayList<String> incidence = new ArrayList<String>();
+			incidence.add(heL.getVertex().getId());
+			incidence.add(heR.getVertex().getId());
 
 			OpEulerMF opMF = new OpEulerMF(dataStructure);
 			Face newFace = opMF.makeFace(heList);
 			newFace.setValue("CENTER", null);
 			newFace.setValue("FACETYPE",  "L2");
 			newFace.setValue("SHAPE",  "L2");
-			newFace.setValue("INCIDENCE", null);
+			newFace.setValue("INCIDENCE", incidence);
 			newFace.setValue("INTVERTEX", null);
 			newFace.setValue("ANALYSISMODEL", null);
 			newFace.setValue("CROSSSECTION", null);
@@ -284,6 +297,7 @@ public class DivideFramedCommand implements Command, Cloneable {
 		HalfEdge heR = edge.getRightHalfEdge();
 		LinkedList<HalfEdge> newHalfEdges;
 		LinkedList<Loop> newLoopList;
+		ArrayList<Vertex> faceVertex;
 		Boolean faceChanged;
 
 		for (int i = 0; i < facesToUpdate.size(); i++) {
@@ -292,6 +306,7 @@ public class DivideFramedCommand implements Command, Cloneable {
 
 			faceChanged = false;
 			newLoopList = new LinkedList<Loop>();
+			faceVertex = new ArrayList<Vertex>();
 
 			Iterator<Loop> itrLoop = face.getLoopList().iterator();
 			while (itrLoop.hasNext()) {
@@ -316,7 +331,6 @@ public class DivideFramedCommand implements Command, Cloneable {
 						for (int j = 0; j < tempEdgesAdded.size(); j++) {
 							Edge ed = tempEdgesAdded.get(j);
 							newHalfEdges.add(index, ed.getLeftHalfEdge());
-							newLoop.setHalfEdgeList(newHalfEdges);
 							index++;
 						}
 					} else if (newHalfEdges.contains(heR)) {
@@ -326,12 +340,11 @@ public class DivideFramedCommand implements Command, Cloneable {
 						for (int j = tempEdgesAdded.size() - 1; j >= 0; j--) {
 							Edge ed = tempEdgesAdded.get(j);
 							newHalfEdges.add(index, ed.getRightHalfEdge());
-
-							newLoop.setHalfEdgeList(newHalfEdges);
 							index++;
 						}
 					}
 
+					newLoop.setHalfEdgeList(newHalfEdges);
 					newLoop.setId(loop.getId());
 					newLoopList.add(newLoop);
 					faceChanged = true;
@@ -341,16 +354,30 @@ public class DivideFramedCommand implements Command, Cloneable {
 					newLoop.setId(loop.getId());
 					newLoopList.add(newLoop);
 				}
+				
+				// Making a list with all vertex of the new face.
+				for (int j = 0; j < newHalfEdges.size(); j++) {
+					faceVertex.add(newHalfEdges.get(j).getVertex());
+				}
 			} // while
 
 			// Makes a new face.
 			if (faceChanged) {
+				ArrayList<String> incidence = new ArrayList<String>();
+				for (int k = 0; k < faceVertex.size(); k++) {
+					incidence.add(faceVertex.get(k).getId());
+				}
+				
 				Face newFace = new Face();
 				newFace.setIndex(face.getId());
-				newFace.setPlanarSubdivision(face.getPlanarSubdivision());
 				newFace.setLoopList(newLoopList);
-				newFace.setValue("FACETYPE", faceType);
 				newFace.setValue("CENTER", (IPoint3d) face.getValue("CENTER"));
+				newFace.setValue("FACETYPE", faceType);
+				newFace.setValue("SHAPE", null);
+				newFace.setValue("INCIDENCE", incidence);
+				newFace.setValue("INTVERTEX", null);
+				newFace.setValue("ANALYSISMODEL", null);
+				newFace.setValue("CROSSSECTION", null);
 				opMF.addFace(newFace);
 				facesToUpdate.set(i, newFace);
 			}

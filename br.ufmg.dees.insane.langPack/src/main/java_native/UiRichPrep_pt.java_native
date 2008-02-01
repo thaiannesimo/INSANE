@@ -1148,6 +1148,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"cmdElemAttributes_msg7", "Modelo de Análise"},
 		{"cmdElemAttributes_msg8", "Definido por camada"},
 		{"cmdElemAttributes_msg9", "Seções transversais ainda não foram definidas no modelo."},
+		{"cmdElemAttributes_msg10", "Modelo Constitutivo"},
 		
 
 //------------------------------------------------------------------------------				
