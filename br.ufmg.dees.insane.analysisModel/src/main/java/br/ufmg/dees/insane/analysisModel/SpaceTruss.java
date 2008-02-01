@@ -359,12 +359,11 @@ public class SpaceTruss extends FrameElmAnalysis {
 		double deltaU2 = deltaU * deltaU;
 		double deltaV2 = deltaV * deltaV;
 		double deltaW2 = deltaW * deltaW;
-		double l2 = l * l;
 		
 		//Setting the value of factor = (A*E/L)
 		double factor = a * e / l;
 		//Setting the value of factor1 = (Fxb/L)
-		double fxb = e * a * deltaU / l + 0.5 * e * a * (deltaU2 / l2 + deltaV2 / l2 + deltaW2 / l2);
+		double fxb = f.getElement(2);
 		double factor1 = fxb / l;
 		//Setting the value of factor2 = (A*E/2L^2)
 		double factor2 = a * e / (2 * l * l);

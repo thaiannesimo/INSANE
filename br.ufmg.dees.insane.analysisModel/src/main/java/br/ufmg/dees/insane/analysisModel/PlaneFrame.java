@@ -385,9 +385,9 @@ public class PlaneFrame extends FrameElmAnalysis {
 		
 		double l2 = l * l;
 		double l3 = l * l * l;
-			
-		double fxb = f.getElement(3);
+		
 		double mza = f.getElement(2);
+		double fxb = f.getElement(3);
 		double mzb = f.getElement(5);
 		
 		mat.setElement(0, 0, fxb / l);
@@ -435,8 +435,8 @@ public class PlaneFrame extends FrameElmAnalysis {
 		IVector f1 = new IVector(6);
 		double l = properties [0];
 		double l2 = l * l;
-		double fxb = f.getElement(3);
 		double mza = f.getElement(2);
+		double fxb = f.getElement(3);
 		double mzb = f.getElement(5);
 		
 		IMatrix k = this.getLocalGeoNonLinearStiffnessMatrix(properties, u, f);
