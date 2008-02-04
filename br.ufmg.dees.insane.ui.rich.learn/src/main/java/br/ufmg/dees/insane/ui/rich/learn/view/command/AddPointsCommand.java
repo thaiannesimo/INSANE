@@ -27,6 +27,7 @@
 package br.ufmg.dees.insane.ui.rich.learn.view.command;
 
 import java.awt.geom.Point2D;
+import java.util.ResourceBundle;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
@@ -34,27 +35,42 @@ import br.ufmg.dees.insane.ui.rich.learn.controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
 import br.ufmg.dees.insane.util.IPoint3d;
 
+/**
+ * AddPointsCommand is a command for adding points.
+ * @author Fernandez, Luiz Henrique & Pitangueira, Roque
+ * @since January 2008
+ */	
 public class AddPointsCommand implements Command {
 
 	private InternalInterfaceLearn parent;
-
+	private ResourceBundle bundle;
+	
+	/**
+	 * The Constructor method for this class.
+	 * @param parent A Internal Interface Learn.
+	 */
 	public AddPointsCommand(InternalInterfaceLearn parent) {
 		this.parent = parent;
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
 	}    
 
+	/** {@inheritDoc} */
+	@Override
 	public void execute() {
 		Point2D worldPoint = parent.getView().getDrawingArea().getWorldPoint();
-		
-		Vertex point = new Vertex("Point (" + worldPoint.getX() + "," + worldPoint.getY() + ")", new IPoint3d(worldPoint));
+		Vertex point = new Vertex(bundle.getString("uiMsgPoint") + " (" + worldPoint.getX() + "," + worldPoint.getY() + ")", new IPoint3d(worldPoint));
 		((LearnController) parent.getView().getController()).addPoint(point);
-
 		parent.getView().getController().compose();
 		parent.getView().getDrawingArea().repaint();
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void undo() {
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void redo() {
 	}
 }

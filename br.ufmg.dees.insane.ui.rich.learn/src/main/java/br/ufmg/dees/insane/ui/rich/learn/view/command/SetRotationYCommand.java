@@ -35,14 +35,25 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
 import br.ufmg.dees.insane.ui.rich.learn.view.LearnViewState;
 
+/**
+ * SetRotationYCommand is a command that pre-sets the configuration for rotation.
+ * @author Fernandez, Luiz Henrique & Pitangueira, Roque
+ * @since January 2008
+ */	
 public class SetRotationYCommand implements Command {
     
     private final InternalInterfaceLearn parent;
-    
+	
+	/**
+	 * The Constructor method for this class.
+	 * @param parent A Internal Interface Learn.
+	 */
     public SetRotationYCommand(InternalInterfaceLearn parent) {
     	this.parent = parent;        
     }
-	
+
+	/** {@inheritDoc} */
+	@Override
     public void execute() {
     	Vertex baricenter = parent.getView().getController().computeBarycenter();
  	   
@@ -62,10 +73,14 @@ public class SetRotationYCommand implements Command {
     	parent.getView().getDrawingArea().repaint();
     	((InsaneInterface) parent.getOwner()).getStatusBar().addText("Rotations in Y axis.");
      }
-	
+
+	/** {@inheritDoc} */
+	@Override
     public void undo() {
     }
-	
+
+	/** {@inheritDoc} */
+	@Override
     public void redo() {
     }
 }

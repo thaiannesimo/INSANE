@@ -34,25 +34,36 @@ import java.io.ObjectOutputStream;
 import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 
-import PROVISORIO.LearnFile;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
+import br.ufmg.dees.insane.ui.rich.learn.auxiliary.LearnFile;
 import br.ufmg.dees.insane.ui.rich.learn.controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
 import br.ufmg.dees.insane.ui.rich.learn.view.LearnViewState;
 
+/**
+ * SaveFileAsCommand is a command for saving files as.
+ * @author Fernandez, Luiz Henrique & Pitangueira, Roque
+ * @since January 2008
+ */	
 public class SaveFileAsCommand implements Command {
 
 	private InternalInterfaceLearn parent;
 	private final JFileChooser fileChooser = new JFileChooser();
 	private final ExtensionFileFilter filter = new ExtensionFileFilter("learn", "INSANE-Learn Files");
 	private boolean validFile;
-
-	public SaveFileAsCommand(InternalInterfaceLearn parent){
+	
+	/**
+	 * The Constructor method for this class.
+	 * @param parent A Internal Interface Learn.
+	 */
+	public SaveFileAsCommand(InternalInterfaceLearn parent) {
 		this.parent = parent;
 		fileChooser.setFileFilter(filter);
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void execute() {
 		validFile = false;
 		while (!validFile) {
@@ -93,11 +104,15 @@ public class SaveFileAsCommand implements Command {
 			}
 		}
 		save();
+		parent.setSaved(true);
 		parent.setTitle(fileChooser.getSelectedFile().getName().replaceAll(".learn", ""));
 		parent.getView().getViewState().setPath(fileChooser.getSelectedFile().getPath());
 		parent.getView().getViewState().setName(fileChooser.getSelectedFile().getName());
 	}
-
+	
+	/**
+	 * Writes model on disc using a FileOutputStream and an ObjectOutputStream.
+	 */
 	private void save() {
 		try {
 			FileOutputStream serialStream = new FileOutputStream(fileChooser.getSelectedFile());
@@ -119,9 +134,13 @@ public class SaveFileAsCommand implements Command {
 		}
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void undo() {
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void redo() {
 	}
 }

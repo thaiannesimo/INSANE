@@ -21,5 +21,6 @@
 	<classpathentry kind="var" path="M2_REPO/com/bea/xml/jsr173-ri/1.0/jsr173-ri-1.0.jar"/>
 	<classpathentry kind="var" path="M2_REPO/commons-logging/commons-logging/1.1/commons-logging-1.1.jar"/>
 	<classpathentry kind="var" path="M2_REPO/net/java/dev/stax-utils/stax-utils/20060502/stax-utils-20060502.jar"/>
+	<classpathentry kind="var" path="M2_REPO/br/ufmg/dees/insane/geometry/1.0-SNAPSHOT/geometry-1.0-SNAPSHOT.jar"/>
 	<classpathentry kind="output" path="target/classes"/>
 </classpath>

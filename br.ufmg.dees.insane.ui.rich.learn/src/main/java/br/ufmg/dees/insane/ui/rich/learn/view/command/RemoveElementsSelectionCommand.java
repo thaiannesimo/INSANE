@@ -30,23 +30,38 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.ui.rich.learn.controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
 
+/**
+ * RemoveElementsSelectionCommand is a command for cleaning elements selection.
+ * @author Fernandez, Luiz Henrique & Pitangueira, Roque
+ * @since January 2008
+ */	
 public class RemoveElementsSelectionCommand implements Command {
 
 	private InternalInterfaceLearn parent;
-
+	
+	/**
+	 * The Constructor method for this class.
+	 * @param parent A Internal Interface Learn.
+	 */
 	public RemoveElementsSelectionCommand(InternalInterfaceLearn parent) {
 		this.parent = parent;
 	}    
 
+	/** {@inheritDoc} */
+	@Override
 	public void execute() {
 		((LearnController) parent.getView().getController()).unSelectAllElements();
 		
 		parent.getView().getDrawingArea().repaint();
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void undo() {
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void redo() {
 	}
 }

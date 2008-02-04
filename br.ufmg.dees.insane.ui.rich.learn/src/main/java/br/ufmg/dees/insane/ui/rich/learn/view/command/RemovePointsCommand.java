@@ -33,17 +33,25 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.learn.controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
 
+/**
+ * RemovePointsCommand is a command for removing points.
+ * @author Fernandez, Luiz Henrique & Pitangueira, Roque
+ * @since January 2008
+ */	
 public class RemovePointsCommand implements Command {
 
 	private InternalInterfaceLearn parent;
-
+	
+	/**
+	 * The Constructor method for this class.
+	 * @param parent A Internal Interface Learn.
+	 */
 	public RemovePointsCommand(InternalInterfaceLearn parent) {
 		this.parent = parent;
 	}    
 
-	/** The execute method.
-	 * Prepares the Interface to receive data to add points.
-	 */
+	/** {@inheritDoc} */
+	@Override
 	public void execute() {
 		ArrayList<Vertex> pointsSelection = ((LearnController) parent.getView().getController()).getPointsSelection();
 		
@@ -55,9 +63,13 @@ public class RemovePointsCommand implements Command {
 		parent.getView().getDrawingArea().repaint();
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void undo() {
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void redo() {
 	}
 }

@@ -31,13 +31,25 @@ import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
 import br.ufmg.dees.insane.ui.rich.learn.view.dialog.ErrorDialog;
 import br.ufmg.dees.insane.ui.rich.learn.view.dialog.ModelEquilibriumDialog;
 
+/**
+ * ModelEquilibriumCommand is a class responsible to create a dialog with model equilibrium equations.
+ * @author Fernandez, Luiz Henrique & Pitangueira, Roque
+ * @since January 2008
+ */	
 public class ModelEquilibriumCommand implements Command {
 	
 	private InternalInterfaceLearn parent;
 	
+	/**
+	 * The Constructor method for this class.
+	 * @param parent A Internal Interface Learn.
+	 */
     public ModelEquilibriumCommand(InternalInterfaceLearn parent) {
         this.parent = parent;
     }
+
+	/** {@inheritDoc} */
+	@Override
     public void execute() {
 		try {
 			ModelEquilibriumDialog dlg = new ModelEquilibriumDialog(parent);
@@ -47,10 +59,14 @@ public class ModelEquilibriumCommand implements Command {
 			dlg.execute();
 		}
 	}
-    
+
+	/** {@inheritDoc} */
+	@Override
     public void undo() {
     }
-    
+
+	/** {@inheritDoc} */
+	@Override
     public void redo() {
     }
 }

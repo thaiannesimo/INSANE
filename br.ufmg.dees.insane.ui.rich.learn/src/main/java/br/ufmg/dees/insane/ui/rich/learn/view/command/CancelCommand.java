@@ -35,14 +35,25 @@ import br.ufmg.dees.insane.commons.command.ZoomWheelCommand;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 
+/**
+ * CancelCommand is a command that cancel all other commands.
+ * @author Fernandez, Luiz Henrique & Pitangueira, Roque
+ * @since January 2008
+ */	
 public class CancelCommand implements Command {
 	
     private InternalInterface intFrame;
 	
+	/**
+	 * The Constructor method for this class.
+	 * @param parent A Internal Interface Learn.
+	 */
     public CancelCommand(InternalInterface parent) {
         this.intFrame = parent;
     }
-    
+
+	/** {@inheritDoc} */
+	@Override
     public void execute() {
     	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.Commons", intFrame.getOwner().getLocale());
         intFrame.getView().getController().compose();
@@ -54,10 +65,14 @@ public class CancelCommand implements Command {
     	intFrame.getView().getDrawingArea().setCursor();
     	((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdCancel"));
 	}
-	
+
+	/** {@inheritDoc} */
+	@Override
     public void redo() {
     }
-    
+
+	/** {@inheritDoc} */
+	@Override
     public void undo() {
     }
 }

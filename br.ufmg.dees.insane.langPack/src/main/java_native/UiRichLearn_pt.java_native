@@ -120,6 +120,11 @@ public class UiRichLearn_pt extends ListResourceBundle {
 		{"uiBtnModel", "Modelo"}, 
 		{"uiBtnSolution", "Solução"}, 
 		{"uiBtnHelp", "Ajuda"}, 
+		
+		// Menu Window 
+		{"uiMenuWindow", "Janela"}, 
+		{"uiItemCascade", "Cascata"}, 
+		{"uiItemTile", "Lado a Lado"}, 
 		 
 // **************************************************************************** 
 // 								ToolBars 
@@ -165,8 +170,19 @@ public class UiRichLearn_pt extends ListResourceBundle {
 		
 		// Displacements Commands
 		{"uiCmdMatricialShape", "Selecione o elemento para exibir sua matriz de função de forma e [ botão direito ] para executar."},
+		
 			
-			
+// ****************************************************************************
+//								Buttons
+// ****************************************************************************
+
+
+		{"btnOk", "Aceitar"},
+		{"btnCancel", "Cancelar"},	
+		{"btnApply", "Aplicar"},
+		{"btnAdd", "Add"},
+		
+		
 // ****************************************************************************
 //								Messages
 // ****************************************************************************
@@ -184,7 +200,18 @@ public class UiRichLearn_pt extends ListResourceBundle {
 		{"uiMsgDisplacementsVector", "Vetor de Deslocamentos"},
 		{"uiMsgModel", "Modelo"},
 		{"uiMsgError", "Não é possível exibir a matriz.\nTente gerar o relatório."}, 
-		{"uiMsgElement", "Elemento"},	
+		{"uiMsgElement", "Elemento"},
+		{"uiMsgNode", "Nó"},
+		{"uiMsgGauss", "Gauss"},
+		{"uiMsgPoint", "Ponto"},	
+		
+		{"uiMsg1Report", "Para gerar o relatório o problema deve ter sido solucionado."},
+		{"uiMsg2Report", "Resolver o problema?"},
+		{"uiTitleReport", "Alerta Relatório!!!"},
+		
+		{"uiMsgProcessing", "Processando... por favor, espere."},
+		{"uiMsgSolution1", "Foram necessários "},
+		{"uiMsgSolution2", " milisegundos para processar."},
 		
 		
 // ****************************************************************************
@@ -204,12 +231,16 @@ public class UiRichLearn_pt extends ListResourceBundle {
 		{"uiStrainDialog", "\u03B5 = B * d"},
 		{"uiStressDialog", "\u03c3 = D * B * d"},
 		{"uiUDialog", "U = N * d "},
-		{"uiElementCompleteForcesDialog", "Vetor de Forças Completo do Elemento"},
+		{"uiElementCompleteForcesDialog", "Vetor de Forças Totais Completo"},
+		{"uiElementCompleteNodalForcesDialog", "Vetor de Forças Nodais Completo"},
+		{"uiElementCompleteEquivalentNodalForcesDialog", "Vetor de Forças Nodais Equivalente Completo"},
 		{"uiElementCompleteStiffnessDialog", "Matriz de Rigidez Completa do Elemento"},
 		{"uiElementEquilibriumDialog", "p = k * d - fe"},
-		{"uiElementReducedForcesDialog", "Vetor de Forças Reduzido do Elemento"},
-		{"uiElementReducedStiffnessDialog", "Matriz de Rigidez Reduzida do Elemento"},
-		{"uiFrameElementLocalStiffnessDialog", "Matriz de Rigidez Local do Elemento"},
+		{"uiElementReducedForcesDialog", "Vetor de Forças Reduzido"},
+		{"uiElementReducedNodalForcesDialog", "Vetor de Forças Nodais Reduzido"},
+		{"uiElementReducedEquivalentNodalForcesDialog", "Vetor de Forças Nodais Equivalente Reduzido"},
+		{"uiElementReducedStiffnessDialog", "Matriz de Rigidez Reduzida"},
+		{"uiFrameElementLocalStiffnessDialog", "Matriz de Rigidez Local"},
 		{"uiFrameElementTransformationMatrixDialog", "Matriz de Transformação do Elemento"},
 		{"uiMatricialShapeDialog", "Matriz das Funções de Forma"},
 		{"uiModelCompleteForcesDialog", "Vetor de Forças Completo do Modelo"},
@@ -234,6 +265,7 @@ public class UiRichLearn_pt extends ListResourceBundle {
 		{"uiElementsSettingsDialog", "Elementos"},
 		{"uiEquationsSettingsDialog", "Equa\u00e7\u00f5es"},
 		{"uiNodalLoadSettingsDialog", "Carreg. Nodal"},
+		{"uiElementLoadSettingsDialog", "Carreg. Elemento"},
 		
 		//Composers Settings Panel
 		{"uiNodesComposersSettings", "Ver N\u00f3s (Ligado)"},
@@ -264,7 +296,46 @@ public class UiRichLearn_pt extends ListResourceBundle {
 		{"uiMxColorEquationsSettings", "Escolha a Cor de Mx"},
 		{"uiMyColorEquationsSettings", "Escolha a Cor de My"},
 		{"uiMzColorEquationsSettings", "Escolha a Cor de Mz"},
-
+		
+		//Element Load Panel
+		{"uiElementLoadSettings", "Carreg."},
+		{"uiAreaElementLoadSettings", "Àrea"},
+		{"uiLineElementLoadSettings", "Linha"},
+		{"uiVolumeElementLoadSettings", "Volume"},
+		{"uiPointElementLoadSettings", "Pontual"},
+		{"uiAreaColorSettings", "Escolha a Cor do Carregamento de Área"},
+		{"uiLineColorSettings", "Escolha a Cor do Carregamento de Linha"},
+		{"uiVolumeColorSettings", "Escolha a Cor do Carregamento de Volume"},
+		{"uiPointColorSettings", "Escolha a Cor do Carregamento Pontual"},
+		
+		//Add New Point
+		{"uiNewPoint", "Novo"},
+		{"uiLastCoordPoint", "Última Coord. :"},
+		{"uiPoint", "Ponto"},
+		{"uiValidPoint", "Entre uma coordenada válida."},
+		
+		//Report Dialog
+		{"uiDialogReport", "Diálogo do Relatório"},
+		{"uiHideReport", "Esconder"},
+		{"uiShowReport", "Mostrar"},
+		{"uiReport", "Relatório"},
+		{"uiNodeEquationsReport", "Equações dos nós"},
+		{"uiDisplacementsReport", "Deslocamentos"},
+		{"uiStrainReport", "Deformação"},
+		{"uiStressReport", "Tensão"},
+		{"uiShapeFunctionsReport", "Funções de forma"},
+		{"uiDerivedShapeFunctionsReport", "Deriv. das funções de forma"},
+		{"uiConstitutiveReport", "Matriz constitutiva"},
+		{"uiNodalLoadsReport", "Forças nodais"},
+		{"uiEquivalentNodalLoadsReport", "Forças nodais equivalentes"},
+		{"uiTotalNodalLoadReport", "Forças totais nodais"},
+		{"uiTransformationReport", "Matriz de transformação"},
+		{"uiLocalStiffnessReport", "Matriz de rigidez local"},
+		{"uiElementStiffnessReport", "Matriz de rigidez global"},
+		{"uiElementEquilibriumReport", "Equilíbrio do elemento"},
+		{"uiModelReport", "Modelo"},
+		{"uiModelStiffnessReport", "Matriz de rigidez do modelo"},
+		{"uiModelEquilibriumReport", "Equilíbrio do modelo"},
 	};
 	
 }

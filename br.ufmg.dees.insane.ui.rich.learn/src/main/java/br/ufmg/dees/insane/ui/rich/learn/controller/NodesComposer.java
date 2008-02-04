@@ -45,6 +45,11 @@ import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IPoint3d;
 
+/**
+ * NodesComposer is a class responsible to compose the nodes.
+ * @author Fernandez, Luiz Henrique & Pitangueira, Roque
+ * @since January 2008
+ */	
 public class NodesComposer implements Composable {
 
 	private Assembler assembler;
@@ -53,15 +58,25 @@ public class NodesComposer implements Composable {
 	private VertexVisualizable vertexVisualizable;
 	public static final String NODES_COMPOSER = "NODES_COMPOSER";
 
+	/**
+	 * The Constructor method for this class.
+	 */
 	public NodesComposer() {
 	}
 
+	/**
+	 * The Constructor method for this class.
+	 * @param view The view
+	 * @param assembler The assembler
+	 */
 	public NodesComposer(IView view, Assembler assembler) { 
 		this.view = view;
 		this.assembler = assembler;
 		this.vertexVisualizable = view.getViewState().getVertexVisualizable();
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void compose() {
 		nodes = new ArrayList<Draw>();
 		Iterator<Node> it = assembler.getModel().getNodesList().iterator();
@@ -79,7 +94,12 @@ public class NodesComposer implements Composable {
 			nodes.add(draw);	
 		}
 	}
-
+	
+	/**
+	 * The method that transform a point.
+	 * @param p3d The first point
+	 * @return this.view.getDrawingArea().getViewPoint(new Point2D.Double(x, y)) The resulting point
+	 */
 	private Point transform(IPoint3d p3d) {
 		IMatrix m = view.getViewState().getGeoTransform().getMatrix();
 		IMatrix pt = new IMatrix(1, 4);
@@ -94,6 +114,8 @@ public class NodesComposer implements Composable {
 		return this.view.getDrawingArea().getViewPoint(new Point2D.Double(x, y));
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void draw(Graphics2D g) {
 		ListIterator<Draw> pts = nodes.listIterator();
 		while (pts.hasNext()) {
@@ -113,6 +135,8 @@ public class NodesComposer implements Composable {
 		}
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void select(Point p) {
 		if (vertexVisualizable.isSelectable()) {
 			ListIterator<Draw> nodesDrawIt = nodes.listIterator();
@@ -131,6 +155,8 @@ public class NodesComposer implements Composable {
 		}
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void selectAll() {
 		ListIterator<Draw> pts = nodes.listIterator();
 		while (pts.hasNext()) {
@@ -140,6 +166,11 @@ public class NodesComposer implements Composable {
 		}
 	}
 
+	/**
+	 * Verifies if any draw contains a given point.
+	 * @param p2d The given point
+	 * @return true if contains and false if else
+	 */
 	public boolean contains(Point2D p2d) {
 		Point p = view.getDrawingArea().getViewPoint(p2d);
 
@@ -153,31 +184,51 @@ public class NodesComposer implements Composable {
 		return false;
 	}
 
+	/**
+	 * Return the assembler.
+	 * @return assembler The assembler
+	 */
 	public Assembler getAssembler() {
 		return assembler;
 	}
 
+	/**
+	 * Set the assembler.
+	 * @param assembler The assembler
+	 */
 	public void setAssembler(Assembler assembler) {
 		this.assembler = assembler;
 	}
 
+	/**
+	 * Return the view.
+	 * @return view The view
+	 */
 	public IView getView() {
 		return view;
 	}
 
+	/**
+	 * Set the view.
+	 * @param view The view
+	 */
 	public void setView(IView view) {
 		this.view = view;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public String getLabel() {
 		return NodesComposer.NODES_COMPOSER;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public boolean contains(IPoint3d arg0) {
 		return false;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public void unSelectAll() {
 		ListIterator<Draw> pts = nodes.listIterator();
@@ -188,11 +239,13 @@ public class NodesComposer implements Composable {
 		}
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public Visualizable getVisualizable() {
 		return vertexVisualizable;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public void setVisualizable(Visualizable visualizable) {
 		this.vertexVisualizable = (VertexVisualizable) visualizable;

@@ -32,17 +32,25 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
 
+/**
+ * AutomaticEquationsCommand is a class responsible to automatic number the equations.
+ * @author Fernandez, Luiz Henrique & Pitangueira, Roque
+ * @since January 2008
+ */	
 public class AutomaticEquationsCommand implements Command {
 
 	private InternalInterfaceLearn parent;
-
+	
+	/**
+	 * The Constructor method for this class.
+	 * @param parent A Internal Interface Learn.
+	 */
 	public AutomaticEquationsCommand(InternalInterfaceLearn parent) {
 		this.parent = parent;
 	}
 		
-	public AutomaticEquationsCommand() {
-	}
-
+	/** {@inheritDoc} */
+	@Override
 	public void execute() {
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
 		
@@ -53,9 +61,13 @@ public class AutomaticEquationsCommand implements Command {
 		((InsaneInterface) parent.getOwner()).getStatusBar().addText(bundle.getString("uiMsgCommand"));
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void undo() {
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void redo() {
 	}
 }

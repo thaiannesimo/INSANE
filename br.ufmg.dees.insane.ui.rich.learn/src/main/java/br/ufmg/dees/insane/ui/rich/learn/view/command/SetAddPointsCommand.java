@@ -30,30 +30,45 @@ import java.awt.Cursor;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
-import br.ufmg.dees.insane.ui.rich.learn.view.LearnViewState;
+import br.ufmg.dees.insane.ui.rich.learn.view.dialog.AddPointsDialog;
 
+/**
+ * SetAddPointsCommand is a command that pre-sets the configuration for adding points.
+ * @author Fernandez, Luiz Henrique & Pitangueira, Roque
+ * @since January 2008
+ */	
 public class SetAddPointsCommand implements Command {
 
 	private InternalInterfaceLearn parent;
-
-    public SetAddPointsCommand(InternalInterfaceLearn parent) {
-        this.parent = parent;
-    }
-
-    public void execute() {
-    	parent.getView().getViewState().getDegenerationVisualizable().setSelectable(false);
-    	parent.getView().getViewState().getVertexVisualizable().setSelectable(false);
-    	parent.getView().getViewState().getFaceVisualizable().setSelectable(false);
-    	((LearnViewState) parent.getView().getViewState()).getPointVisualizable().setSelectable(false);
-    	
-		parent.getView().getDrawingArea().setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
-		parent.getView().getDrawingArea().setRightClickedCommand(new CancelCommand(parent));
-		parent.getView().getDrawingArea().setClickedCommand(new AddPointsCommand(parent));
+	
+	/**
+	 * The Constructor method for this class.
+	 * @param parent A Internal Interface Learn.
+	 */
+	public SetAddPointsCommand(InternalInterfaceLearn parent) {
+		this.parent = parent;
 	}
-    	
-    public void undo() {
-    }
 
-    public void redo() {
-    }
+	/** {@inheritDoc} */
+	@Override
+	public void execute() {
+		if (parent.isKeyboardOn()) {
+			AddPointsDialog addPointsDialog = new AddPointsDialog(parent);
+			addPointsDialog.showDialog();
+		} else {
+			parent.getView().getDrawingArea().setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
+			parent.getView().getDrawingArea().setRightClickedCommand(new CancelCommand(parent));
+			parent.getView().getDrawingArea().setClickedCommand(new AddPointsCommand(parent));
+		}
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public void undo() {
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public void redo() {
+	}
 }

@@ -31,14 +31,25 @@ import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
 import br.ufmg.dees.insane.ui.rich.learn.view.dialog.ErrorDialog;
 import br.ufmg.dees.insane.ui.rich.learn.view.dialog.ModelReducedStiffnessDialog;
 
+/**
+ * ModelReducedStiffnessCommand is a class responsible to create a dialog with reduced stiffness matrix.
+ * @author Fernandez, Luiz Henrique & Pitangueira, Roque
+ * @since January 2008
+ */	
 public class ModelReducedStiffnessCommand implements Command {
 
 	private InternalInterfaceLearn parent;
 	
+	/**
+	 * The Constructor method for this class.
+	 * @param parent A Internal Interface Learn.
+	 */
 	public ModelReducedStiffnessCommand(InternalInterfaceLearn parent) {
 		this.parent = parent;
 	}
-	
+
+	/** {@inheritDoc} */
+	@Override
 	public void execute() {
 		try {
 			ModelReducedStiffnessDialog dlg = new ModelReducedStiffnessDialog(parent);
@@ -48,10 +59,14 @@ public class ModelReducedStiffnessCommand implements Command {
 			dlg.execute();
 		}
 	}
-	
+
+	/** {@inheritDoc} */
+	@Override
 	public void undo() {
 	}
-	
+
+	/** {@inheritDoc} */
+	@Override
 	public void redo() {
 	}
 }

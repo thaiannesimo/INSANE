@@ -121,6 +121,11 @@ public class UiRichLearn extends ListResourceBundle {
 		{"uiBtnSolution", "Solution"}, 
 		{"uiBtnHelp", "Help"}, 
 		
+		// Menu Window 
+		{"uiMenuWindow", "Window"}, 
+		{"uiItemCascade", "Cascade"}, 
+		{"uiItemTile", "Tile"}, 
+		
 		
 // **************************************************************************** 
 // 									ToolBars 
@@ -167,6 +172,17 @@ public class UiRichLearn extends ListResourceBundle {
 		// Displacements Commands
 		{"uiCmdMatricialShape", "Select the element to display it's matricial shape and [ right button ] to execute."},
 
+
+// ****************************************************************************
+//								Buttons
+// ****************************************************************************
+
+
+		{"btnOk", "Ok"},
+		{"btnCancel", "Cancel"},	
+		{"btnApply", "Apply"},
+		{"btnAdd", "Adicionar"},
+		
 			
 // ****************************************************************************
 //								Messages
@@ -185,8 +201,18 @@ public class UiRichLearn extends ListResourceBundle {
 		{"uiMsgDisplacementsVector", "Displacements Vector"},
 		{"uiMsgModel", "Model"},
 		{"uiMsgError", "It's not possible to display this matrix.\nTry to generate report."}, 
-		{"uiMsgElement", "Element"},	
+		{"uiMsgElement", "Element"},
+		{"uiMsgNode", "Node"},
+		{"uiMsgGauss", "Gauss"},
+		{"uiMsgPoint", "Point"},	
 		
+		{"uiMsg1Report", "To generate the report the problem must be solved first."},
+		{"uiMsg2Report", "Do you want to solve it anyway?"},
+		{"uiTitleReport", "Report Warning!!!"},
+		
+		{"uiMsgProcessing", "Processing... please wait."},
+		{"uiMsgSolution1", "It took "},
+		{"uiMsgSolution2", " milliseconds to process."},
 				
 // ****************************************************************************
 //								Dialogs
@@ -204,10 +230,14 @@ public class UiRichLearn extends ListResourceBundle {
 		{"uiStrainDialog", "\u03B5 = B * d"},
 		{"uiStressDialog", "\u03c3 = D * B * d"},
 		{"uiUDialog", "U = N * d "},
-		{"uiElementCompleteForcesDialog", "Element Complete Forces Vector"},
+		{"uiElementCompleteForcesDialog", "Complete Total Forces Vector"},
+		{"uiElementCompleteNodalForcesDialog", "Complete Nodal Forces Vector"},
+		{"uiElementCompleteEquivalentNodalForcesDialog", "Complete Nodal Equivalent Forces Vector"},
 		{"uiElementCompleteStiffnessDialog", "Element Complete Stiffness"},
 		{"uiElementEquilibriumDialog", "p = k * d - fe"},
-		{"uiElementReducedForcesDialog", "Element Reduced Forces Vector"},
+		{"uiElementReducedForcesDialog", "Reduced Forces Vector"},
+		{"uiElementReducedNodalForcesDialog", "Reduced Nodal Forces Vector"},
+		{"uiElementReducedEquivalentNodalForcesDialog", "Reduced Nodal Equivalent Forces Vector"},
 		{"uiElementReducedStiffnessDialog", "Element Reduced Stiffness Matrix"},
 		{"uiFrameElementLocalStiffnessDialog", "Element Local Stiffness"},
 		{"uiFrameElementTransformationMatrixDialog", "Element Transformation Matrix"},
@@ -234,6 +264,7 @@ public class UiRichLearn extends ListResourceBundle {
 		{"uiElementsSettingsDialog", "Elements"},
 		{"uiEquationsSettingsDialog", "Equations"},
 		{"uiNodalLoadSettingsDialog", "Nodal Load"},
+		{"uiElementLoadSettingsDialog", "Element Load"},
 		
 		//Composers Settings Panel
 		{"uiNodesComposersSettings", "View Nodes (On)"},
@@ -265,6 +296,45 @@ public class UiRichLearn extends ListResourceBundle {
 		{"uiMyColorEquationsSettings", "Choose My Color"},
 		{"uiMzColorEquationsSettings", "Choose Mz Color"},
 		
+		//Element Load Panel
+		{"uiElementLoadSettings", "Load"},
+		{"uiAreaElementLoadSettings", "Area"},
+		{"uiLineElementLoadSettings", "Line"},
+		{"uiVolumeElementLoadSettings", "Volume"},
+		{"uiPointElementLoadSettings", "Point"},
+		{"uiAreaColorSettings", "Choose Area Load Color"},
+		{"uiLineColorSettings", "Choose Line Load Color"},
+		{"uiVolumeColorSettings", "Choose Volume Load Color"},
+		{"uiPointColorSettings", "Choose Point Load Color"},
+		
+		//Add New Point
+		{"uiNewPoint", "New"},
+		{"uiLastCoordPoint", "Last Coord.: "},
+		{"uiPoint", "Point"},
+		{"uiValidPoint", "Enter a valid coordinate."},
+		
+		//Report Dialog
+		{"uiDialogReport", "Report Dialog"},
+		{"uiHideReport", "Hide"},
+		{"uiShowReport", "Show"},
+		{"uiReport", "Report"},
+		{"uiNodeEquationsReport", "Node Equations"},
+		{"uiDisplacementsReport", "Displacements"},
+		{"uiStrainReport", "Strain"},
+		{"uiStressReport", "Stress"},
+		{"uiShapeFunctionsReport", "Shape Function"},
+		{"uiDerivedShapeFunctionsReport", "Derived Shape Function"},
+		{"uiConstitutiveReport", "Constitutive Matrix"},
+		{"uiNodalLoadsReport", "Nodal Loads"},
+		{"uiEquivalentNodalLoadsReport", "Equivalent Nodal Loads"},
+		{"uiTotalNodalLoadReport", "Total Nodal Loads"},
+		{"uiTransformationReport", "Transformation Matrix"},
+		{"uiLocalStiffnessReport", "Local Stiffness Matrix"},
+		{"uiElementStiffnessReport", "Stiffness Matrix"},
+		{"uiElementEquilibriumReport", "Element Equilibrium"},
+		{"uiModelReport", "Model"},
+		{"uiModelStiffnessReport", "Model Stiffness Matrix"},
+		{"uiModelEquilibriumReport", "Model Equilibrium"},
 	};
 	
 }

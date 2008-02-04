@@ -34,25 +34,37 @@ import java.util.ResourceBundle;
 import javax.swing.BorderFactory;
 import javax.swing.SwingConstants;
 
-import PROVISORIO.HypothesisPanel;
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.dialogs.TabbedDialog;
 import br.ufmg.dees.insane.commons.view.MatrixPanel;
+import br.ufmg.dees.insane.ui.rich.learn.auxiliary.HypothesisPanel;
 import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
 import br.ufmg.dees.insane.util.IMatrix;
 
+/**
+ * ModelCompleteStiffnessDialog is a class that displays a dialog.
+ * @author Fernandez, Luiz Henrique & Pitangueira, Roque
+ * @since January 2008
+ */
 public class ModelCompleteStiffnessDialog {
 
 	private InternalInterfaceLearn parent;
 	private TabbedDialog dlg = new TabbedDialog();
 	private ResourceBundle bundle;
 	
+	/**
+	 * The Constructor method for this class.
+	 * @param parent A Internal Interface Learn.
+	 */
 	public ModelCompleteStiffnessDialog(InternalInterfaceLearn parent) {
 		this.parent = parent;
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
 		execute();
 	}
 	
+	/**
+	 * The method that executes and prepares the dialog to be shown.
+	 */
 	private void execute() {
 		//Stiffness Matrix
 		IMatrix kMatrix = null;
@@ -77,10 +89,17 @@ public class ModelCompleteStiffnessDialog {
 		dlg.addTab(bundle.getString("uiMsgModel"), f);
 	}
 	
+	/**
+	 * The method that shows the dialog.
+	 */
 	public void showDialog() {
 		dlg.showDialog(parent, bundle.getString("uiModelCompleteStiffnessDialog"));
     }
 	
+	/**
+	 * The method return a NumberFormat.
+	 * @return fmt The Number Format.
+	 */
 	private NumberFormat formatNumber() {
 		DecimalFormat fmt = new DecimalFormat();
         DecimalFormatSymbols fsym = new DecimalFormatSymbols();

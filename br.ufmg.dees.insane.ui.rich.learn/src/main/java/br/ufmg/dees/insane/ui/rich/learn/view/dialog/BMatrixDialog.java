@@ -35,29 +35,41 @@ import java.util.ResourceBundle;
 import javax.swing.BorderFactory;
 import javax.swing.SwingConstants;
 
-import PROVISORIO.HypothesisPanel;
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.dialogs.TabbedDialog;
 import br.ufmg.dees.insane.commons.view.MatrixPanel;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.femModel.element.Element;
+import br.ufmg.dees.insane.ui.rich.learn.auxiliary.HypothesisPanel;
 import br.ufmg.dees.insane.ui.rich.learn.controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
 
+/**
+ * BMatrixDialog is a class that displays a dialog.
+ * @author Fernandez, Luiz Henrique & Pitangueira, Roque
+ * @since January 2008
+ */	
 public class BMatrixDialog {
 
 	private final InternalInterfaceLearn parent;
 	private final TabbedDialog dialog = new TabbedDialog();
 	private final ResourceBundle bundle;
 
+	/**
+	 * The Constructor method for this class.
+	 * @param parent A Internal Interface Learn.
+	 */
 	public BMatrixDialog(InternalInterfaceLearn parent) {
 		this.parent = parent;
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
 		execute();
 	}
 
+	/**
+	 * The method that executes and prepares the dialog to be shown.
+	 */
 	private void execute() {
 		ListIterator<Element> elmIt = ((LearnController) parent.getView().getController()).getElementsSelection().listIterator();
 		while (elmIt.hasNext()) {
@@ -88,6 +100,10 @@ public class BMatrixDialog {
 		}
 	}
 
+	/**
+	 * The method return a NumberFormat.
+	 * @return fmt The Number Format.
+	 */
 	private NumberFormat formatNumber() {
 		DecimalFormat fmt = new DecimalFormat();
 		DecimalFormatSymbols fsym = new DecimalFormatSymbols();
@@ -97,10 +113,17 @@ public class BMatrixDialog {
 		return fmt;
 	}
 
+	/**
+	 * The method that shows the dialog.
+	 */
 	public void showDialog() {
 		dialog.showDialog(parent, bundle.getString("uiBMatrixDialog"));
 	}
 
+	/**
+	 * The method that return the number of tabs in the dialog.
+	 * @return The number of tabs in the dialog.
+	 */
 	public int getNumberOfTabs() {
 		return dialog.getTablePane().getTabCount();
 	}

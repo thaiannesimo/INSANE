@@ -30,10 +30,19 @@ import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.ui.rich.learn.controller.LearnController;
 
+/**
+ * This class makes the view for the interactive processor.
+ * @author Fernandez, Luiz Henrique & Pitangueira, Roque
+ * @since January 2008
+ */	
 public class LearnView extends IView {
 	
 	private InternalInterfaceLearn parent; 
 
+	/**
+	 * The Constructor method for this class.
+	 * @param parent A Internal Interface Learn.
+	 */
 	public LearnView(InternalInterfaceLearn parent) { 
 		this.parent = parent;
 		super.setViewState(new LearnViewState());
@@ -41,15 +50,25 @@ public class LearnView extends IView {
 		super.setController(new LearnController(this));
 	}
 
+
+	/** {@inheritDoc} */
 	@Override
 	public void setCoord(String x, String y) {
     	this.parent.setCoord(x, y);
     }
-		
+
+	/**
+	 * Return the parent.
+	 * @return parent The parent
+	 */
 	public InternalInterfaceLearn getParent() {
 		return parent;
 	}
 
+	/**
+	 * Set the parent.
+	 * @param parent The Internal Interface Learn
+	 */
 	public void setParent(InternalInterfaceLearn parent) {
 		this.parent = parent;
 	}

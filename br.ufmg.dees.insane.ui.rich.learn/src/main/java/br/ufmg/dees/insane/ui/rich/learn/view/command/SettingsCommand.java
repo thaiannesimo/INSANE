@@ -36,19 +36,31 @@ import br.ufmg.dees.insane.commons.view.FaceSettingsPanel;
 import br.ufmg.dees.insane.commons.view.GridPanelSettings;
 import br.ufmg.dees.insane.commons.view.VertexSettingsPanel;
 import br.ufmg.dees.insane.ui.rich.learn.view.ComposerPanelSettings;
+import br.ufmg.dees.insane.ui.rich.learn.view.ElementLoadPanelSettings;
 import br.ufmg.dees.insane.ui.rich.learn.view.EquationPanelSettings;
 import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
 import br.ufmg.dees.insane.ui.rich.learn.view.NodalLoadPanelSettings;
 import br.ufmg.dees.insane.ui.rich.learn.view.PointsSettingsPanel;
 
+/**
+ * SettingsCommand is a command that makes the settings dialog.
+ * @author Fernandez, Luiz Henrique & Pitangueira, Roque
+ * @since January 2008
+ */	
 public class SettingsCommand implements Command {
 	
 	private final InternalInterfaceLearn parent;
 	
+	/**
+	 * The Constructor method for this class.
+	 * @param parent A Internal Interface Learn.
+	 */
 	public SettingsCommand(InternalInterfaceLearn parent) {
 		this.parent = parent;
 	}
-	
+
+	/** {@inheritDoc} */
+	@Override
 	public void execute() {
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
 		
@@ -61,13 +73,18 @@ public class SettingsCommand implements Command {
 		dlg.addSettingsPanel(new PointsSettingsPanel(parent,  bundle.getString("uiPointsSettingsDialog")));
 		dlg.addSettingsPanel(new FaceSettingsPanel(parent, bundle.getString("uiElementsSettingsDialog")));
 		dlg.addSettingsPanel(new NodalLoadPanelSettings(parent));
+		dlg.addSettingsPanel(new ElementLoadPanelSettings(parent));
 		dlg.addSettingsPanel(new EquationPanelSettings(parent));
 		dlg.showDialog();
 	}
-	
+
+	/** {@inheritDoc} */
+	@Override
 	public void undo() {
 	}
 	
+	/** {@inheritDoc} */
+	@Override
 	public void redo() {
 	}
 }

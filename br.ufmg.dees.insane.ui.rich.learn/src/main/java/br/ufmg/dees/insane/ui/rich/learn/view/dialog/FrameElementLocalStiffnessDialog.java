@@ -35,29 +35,41 @@ import java.util.ResourceBundle;
 import javax.swing.BorderFactory;
 import javax.swing.SwingConstants;
 
-import PROVISORIO.HypothesisPanel;
 import br.ufmg.dees.insane.analysisModel.FrameElmAnalysis;
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.dialogs.TabbedDialog;
 import br.ufmg.dees.insane.commons.view.MatrixPanel;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.element.FrameElement;
+import br.ufmg.dees.insane.ui.rich.learn.auxiliary.HypothesisPanel;
 import br.ufmg.dees.insane.ui.rich.learn.controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
 import br.ufmg.dees.insane.util.IMatrix;
 
+/**
+ * FrameElementLocalStiffnessDialog is a class that displays a dialog.
+ * @author Fernandez, Luiz Henrique & Pitangueira, Roque
+ * @since January 2008
+ */	
 public class FrameElementLocalStiffnessDialog {
 
 	private InternalInterfaceLearn parent;
 	private TabbedDialog dialog = new TabbedDialog();
 	private ResourceBundle bundle;
 
+	/**
+	 * The Constructor method for this class.
+	 * @param parent A Internal Interface Learn.
+	 */
 	public FrameElementLocalStiffnessDialog(InternalInterfaceLearn parent) {
 		this.parent = parent;
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
 		execute();
 	}
 
+	/**
+	 * The method that executes and prepares the dialog to be shown.
+	 */
 	private void execute() {
 		ListIterator<Element> elmIt = ((LearnController) parent.getView().getController()).getElementsSelection().listIterator();
 		while (elmIt.hasNext()) {
@@ -82,10 +94,17 @@ public class FrameElementLocalStiffnessDialog {
 		}
 	}
 
+	/**
+	 * The method that shows the dialog.
+	 */
 	public void showDialog() {
 		dialog.showDialog(parent, bundle.getString("uiFrameElementLocalStiffnessDialog"));
 	}
 
+	/**
+	 * The method return a NumberFormat.
+	 * @return fmt The Number Format.
+	 */
 	private NumberFormat formatNumber() {
 		DecimalFormat fmt = new DecimalFormat();
 		DecimalFormatSymbols fsym = new DecimalFormatSymbols();
@@ -95,6 +114,10 @@ public class FrameElementLocalStiffnessDialog {
 		return fmt;
 	}
 
+	/**
+	 * The method that return the number of tabs in the dialog.
+	 * @return The number of tabs in the dialog.
+	 */
 	public int getNumberOfTabs() {
 		return dialog.getTablePane().getTabCount();
 	}

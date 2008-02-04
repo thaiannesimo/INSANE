@@ -45,6 +45,11 @@ import br.ufmg.dees.insane.ui.rich.learn.view.LearnViewState;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.pointValues.PointValues;
 
+/**
+ * EquationsComposer is a class responsible to compose the equations.
+ * @author Fernandez, Luiz Henrique & Pitangueira, Roque
+ * @since January 2008
+ */	
 public class EquationsComposer implements Composable {
 
 	private Assembler assembler;
@@ -53,18 +58,28 @@ public class EquationsComposer implements Composable {
 	public static final String EQUATIONS_COMPOSER = "EQUATIONS_COMPOSER";
 	private NodalLoadVisualizable nodalLoadVisualizable;
 
+	/**
+	 * The Constructor method for this class.
+	 */
 	public EquationsComposer() {
 	}
 
+	/**
+	 * The Constructor method for this class.
+	 * @param view The view
+	 * @param assembler The assembler
+	 */
 	public EquationsComposer(IView view, Assembler assembler) {
 		this.view = view;
 		this.assembler = assembler; 
 		this.nodalLoadVisualizable = ((LearnViewState) view.getViewState()).getEquationsVisualizable();
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void compose() {
 		equationsDraw = new ArrayList<Draw>();
-		ArrayList<Node> nodes = ((LearnController) view.getController()).getNodesSelection();
+		ArrayList<Node> nodes = ((LearnController) view.getController()).getAssembler().getModel().getNodesList();
 
 		Iterator<Node> it = nodes.iterator();
 		while (it.hasNext()) {
@@ -146,10 +161,17 @@ public class EquationsComposer implements Composable {
 		}
 	}
 
-	public boolean contains(Point2D arg0) {
+	/**
+	 * Verifies if any draw contains a given point.
+	 * @param p2d The given point
+	 * @return true if contains and false if else
+	 */
+	public boolean contains(Point2D p2d) {
 		return false;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void draw(Graphics2D g) {
 		ListIterator<Draw> sts = equationsDraw.listIterator();
 		while (sts.hasNext()) {
@@ -166,38 +188,56 @@ public class EquationsComposer implements Composable {
 		}
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void select(Point arg0) {
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void selectAll() {
 	}
-
+	
+	/**
+	 * Return the assembler.
+	 * @return assembler The assembler
+	 */
 	public Assembler getAssembler() {
 		return assembler;
 	}
 
+	/**
+	 * Set the assembler.
+	 * @param assembler The assembler
+	 */
 	public void setAssembler(Assembler assembler) {
 		this.assembler = assembler;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public String getLabel() {
 		return EquationsComposer.EQUATIONS_COMPOSER;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public boolean contains(IPoint3d arg0) {
 		return false;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public void unSelectAll() {
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public Visualizable getVisualizable() {
 		return nodalLoadVisualizable;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public void setVisualizable(Visualizable visualizable) {
 		this.nodalLoadVisualizable = (NodalLoadVisualizable) visualizable;

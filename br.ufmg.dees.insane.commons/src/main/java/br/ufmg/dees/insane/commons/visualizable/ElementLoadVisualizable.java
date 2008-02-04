@@ -40,6 +40,7 @@ public class ElementLoadVisualizable implements Visualizable, Serializable {
 	private static final long serialVersionUID = 1L;
 
 	private Color color;
+	private Color colorPointLoad;
 	private Color colorLineLoad;
 	private Color colorAreaLoad;
 	private Color colorVolumeLoad;
@@ -72,6 +73,7 @@ public class ElementLoadVisualizable implements Visualizable, Serializable {
 		colorLineLoad = Color.RED;
 		colorAreaLoad = Color.RED;
 		colorVolumeLoad = Color.RED;
+		colorPointLoad = Color.RED;
 		labelPlace = (byte) 1;
 	}
 
@@ -129,6 +131,20 @@ public class ElementLoadVisualizable implements Visualizable, Serializable {
 	 */
 	public void setColorVolumeLoad(Color colorVolumeLoad) {
 		this.colorVolumeLoad = colorVolumeLoad;
+	}
+	
+	/**The method return the getColorPointLoad.
+	 * @return the colorVolumeLoad
+	 */
+	public Color getColorPointLoad() {
+		return colorPointLoad;
+	}
+
+	/**The method sets the Color.
+	 * @param colorPointLoad the colorPointLoad to set
+	 */
+	public void setColorPointLoad(Color colorPointLoad) {
+		this.colorPointLoad = colorPointLoad;
 	}
 
 	/**The method return the getLabel.

@@ -178,7 +178,7 @@ public abstract class NodalLoadDraw extends Draw {
 			g2.rotate(-this.getAngle(), p1.x, p1.y);
 
 			if (this.isLabelOn()) {
-				drawLabel(g2);
+				drawLabel(g2, p0);
 			}
 		}
 
@@ -294,7 +294,7 @@ public abstract class NodalLoadDraw extends Draw {
 			g2.rotate(-this.getAngle(), p1.x, p1.y);
 
 			if (this.isLabelOn()) {
-				drawLabel(g2);
+				drawLabel(g2, p0);
 			}
 		}
 
@@ -410,7 +410,7 @@ public abstract class NodalLoadDraw extends Draw {
 			g2.rotate(-this.getAngle(), p1.x, p1.y);
 
 			if (this.isLabelOn()) {
-				drawLabel(g2);
+				drawLabel(g2, p0);
 			}
 		}
 
@@ -571,7 +571,7 @@ public abstract class NodalLoadDraw extends Draw {
 			g2.rotate(-this.getAngle(), p1.x, p1.y);
 
 			if (this.isLabelOn()) {
-				drawLabel(g2);
+				drawLabel(g2, p0);
 			}
 		}
 
@@ -732,7 +732,7 @@ public abstract class NodalLoadDraw extends Draw {
 			g2.rotate(-this.getAngle(), p1.x, p1.y);
 
 			if (this.isLabelOn()) {
-				drawLabel(g2);
+				drawLabel(g2, p0);
 			}
 		}
 
@@ -892,7 +892,7 @@ public abstract class NodalLoadDraw extends Draw {
 			g2.rotate(-this.getAngle(), p1.x, p1.y);
 
 			if (this.isLabelOn()) {
-				drawLabel(g2);
+				drawLabel(g2, p0);
 			}
 		}
 
@@ -926,13 +926,12 @@ public abstract class NodalLoadDraw extends Draw {
 	 * Drawing the label.
 	 * @param g2 The Graphics
 	 */
-	protected void drawLabel(Graphics2D g2) {
-		Point pLabel = this.transform(vo);
-		int x = pLabel.x;
-		int y = pLabel.y;
+	protected void drawLabel(Graphics2D g2, Point p0) {
+		int x = p0.x;
+		int y = p0.y;
 		int xc, yc;
 
-		g2.setColor(this.getLoadColor());
+		g2.setColor(this.getLabelColor());
 		g2.setFont(new Font(this.getLabelFont(), this.getLabelStyle(), this.getLabelSize()));
 		
 		if (this.getAngle() == 0) {

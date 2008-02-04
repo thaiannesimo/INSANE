@@ -52,6 +52,11 @@ import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.IValue;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
+/**
+ * ElementLoadsComposer is a class responsible to compose the elements loads.
+ * @author Fernandez, Luiz Henrique & Pitangueira, Roque
+ * @since January 2008
+ */	
 public class ElementLoadsComposer implements Composable {
 
 	private IView view;
@@ -60,15 +65,25 @@ public class ElementLoadsComposer implements Composable {
 	private ElementLoadVisualizable elementLoadVisualizable;
 	public static final String ELEMENT_LOAD_COMPOSER = "ELEMENT_LOAD_COMPOSER";
 
+	/**
+	 * The Constructor method for this class.
+	 */
 	public ElementLoadsComposer() {
 	}
 
+	/**
+	 * The Constructor method for this class.
+	 * @param view The view
+	 * @param assembler The assembler
+	 */
 	public ElementLoadsComposer(IView view, Assembler assembler) {
 		this.view = view;
 		this.assembler = assembler;
 		this.elementLoadVisualizable = view.getViewState().getElementLoadVisualizable();
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	@SuppressWarnings("unchecked")
 	public void compose() {
 		elementValuesDraw = new ArrayList<Draw>();
@@ -106,16 +121,19 @@ public class ElementLoadsComposer implements Composable {
 				for (int i = 0; i < valueList.size(); i++) {
 					IValue value = valueList.get(i);
 					ElementLoadDraw.PontualLoadDraw draw = new ElementLoadDraw.PontualLoadDraw(value, this.view);
+					draw.setLoadColor(elementLoadVisualizable.getColorPointLoad());
 					draw.setAngles(angles);
 					elementValuesDraw.add(draw);
 				}
 			}
 			if (element.getElementValues().containsKey(Element.LINE_DUAL_VARIABLE)) {
+				System.out.println(((ArrayList<ElementLoad>) element.getElementValues().get(Element.LINE_DUAL_VARIABLE)).size());
 				ParserElementLineValue parserElementLineValue = new ParserElementLineValue(element, (ArrayList<ElementLoad>) element.getElementValues().get(Element.LINE_DUAL_VARIABLE));
 				ArrayList<IValue> valueList = parserElementLineValue.computeValues();
 				for (int i = 0; i < valueList.size(); i++) {
 					IValue value = valueList.get(i);
 					ElementLoadDraw draw = new ElementLoadDraw(value, this.view);
+					draw.setLoadColor(elementLoadVisualizable.getColorLineLoad());
 					draw.setAngles(angles);
 					elementValuesDraw.add(draw);
 				}
@@ -126,6 +144,7 @@ public class ElementLoadsComposer implements Composable {
 				for (int i = 0; i < valueList.size(); i++) {
 					IValue value = valueList.get(i);
 					ElementLoadDraw draw = new ElementLoadDraw(value, this.view);
+					draw.setLoadColor(elementLoadVisualizable.getColorAreaLoad());
 					draw.setAngles(angles);
 					elementValuesDraw.add(draw);
 				}
@@ -136,6 +155,7 @@ public class ElementLoadsComposer implements Composable {
 				for (int i = 0; i < valueList.size(); i++) {
 					IValue value = valueList.get(i);
 					ElementLoadDraw draw = new ElementLoadDraw(value, this.view);
+					draw.setLoadColor(elementLoadVisualizable.getColorVolumeLoad());
 					draw.setAngles(angles);
 					elementValuesDraw.add(draw);
 				}
@@ -143,10 +163,17 @@ public class ElementLoadsComposer implements Composable {
 		}
 	}
 
-	public boolean contains(Point2D arg0) {
+	/**
+	 * Verifies if any draw contains a given point.
+	 * @param p2d The given point
+	 * @return true if contains and false if else
+	 */
+	public boolean contains(Point2D p2d) {
 		return false;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void draw(Graphics2D g) {
 		ListIterator<Draw> evd = elementValuesDraw.listIterator();
 		while (evd.hasNext()) {
@@ -155,31 +182,41 @@ public class ElementLoadsComposer implements Composable {
 		}
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void select(Point p) {
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void selectAll() {
 		// TODO Auto-generated method stub
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public String getLabel() {
 		return ElementLoadsComposer.ELEMENT_LOAD_COMPOSER;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public boolean contains(IPoint3d arg0) {
 		return false;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public void unSelectAll() {
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public Visualizable getVisualizable() {
 		return elementLoadVisualizable;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public void setVisualizable(Visualizable visualizable) {
 		this.elementLoadVisualizable = (ElementLoadVisualizable) visualizable;

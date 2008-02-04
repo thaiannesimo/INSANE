@@ -45,6 +45,11 @@ import br.ufmg.dees.insane.ui.rich.learn.view.LearnViewState;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IPoint3d;
 
+/**
+ * PointsComposer is a class responsible to compose the points.
+ * @author Fernandez, Luiz Henrique & Pitangueira, Roque
+ * @since January 2008
+ */	
 public class PointsComposer implements Composable {
 
 	private Assembler assembler;
@@ -53,15 +58,25 @@ public class PointsComposer implements Composable {
 	public static final String POINTS_COMPOSER = "POINTS_COMPOSER";
 	private VertexVisualizable vertexVisualizable;
 
+	/**
+	 * The Constructor method for this class.
+	 */
 	public PointsComposer() {
 	}
 
+	/**
+	 * The Constructor method for this class.
+	 * @param view The view
+	 * @param assembler The assembler
+	 */
 	public PointsComposer(IView view, Assembler assembler) {
 		this.view = view;
 		this.assembler = assembler;
 		this.vertexVisualizable = ((LearnViewState) view.getViewState()).getPointVisualizable();
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void compose() {
 		points = new ArrayList<Draw>();
 		ListIterator<Vertex> it = ((LearnController) view.getController()).getPoints().listIterator();
@@ -80,6 +95,8 @@ public class PointsComposer implements Composable {
 		}
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void draw(Graphics2D g) {
 		ListIterator<Draw> pts = points.listIterator();
 		while (pts.hasNext()) {
@@ -100,6 +117,11 @@ public class PointsComposer implements Composable {
 
 	}
 	
+	/**
+	 * The method that transform a point.
+	 * @param p3d The first point
+	 * @return this.view.getDrawingArea().getViewPoint(new Point2D.Double(x, y)) The resulting point
+	 */
 	private Point transform(IPoint3d p3d) {
 		IMatrix m = view.getViewState().getGeoTransform().getMatrix();
 		IMatrix pt = new IMatrix(1, 4);
@@ -115,6 +137,8 @@ public class PointsComposer implements Composable {
 		return this.view.getDrawingArea().getViewPoint(new Point2D.Double(x, y));
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void select(Point p) {
 		if (vertexVisualizable.isSelectable()) {
 			ListIterator<Draw> nodesDrawIt = points.listIterator();
@@ -133,6 +157,8 @@ public class PointsComposer implements Composable {
 		}
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void selectAll() {
 		ListIterator<Draw> pts = points.listIterator();
 		while (pts.hasNext()) {
@@ -142,6 +168,11 @@ public class PointsComposer implements Composable {
 		}
 	}
 
+	/**
+	 * Verifies if any draw contains a given point.
+	 * @param p2d The given point
+	 * @return true if contains and false if else
+	 */
 	public boolean contains(Point2D p2d) {
 		Point p = view.getDrawingArea().getViewPoint(p2d);
 
@@ -155,46 +186,68 @@ public class PointsComposer implements Composable {
 		return false;
 	}
 
+	/**
+	 * Return the assembler.
+	 * @return assembler The assembler
+	 */
 	public Assembler getAssembler() {
 		return assembler;
 	}
 
+	/**
+	 * Set the assembler.
+	 * @param assembler The assembler
+	 */
 	public void setAssembler(Assembler assembler) {
 		this.assembler = assembler;
 	}
 
+	/**
+	 * Return the view.
+	 * @return view The view
+	 */
 	public IView getView() {
 		return view;
 	}
 
+	/**
+	 * Set the view.
+	 * @param view The view
+	 */
 	public void setView(IView view) {
 		this.view = view;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public String getLabel() {
 		return PointsComposer.POINTS_COMPOSER;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public boolean contains(IPoint3d arg0) {
 		return false;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public void unSelectAll() {
 		ListIterator<Draw> pts = points.listIterator();
-		while(pts.hasNext()) {
+		while (pts.hasNext()) {
 			Draw draw = pts.next();
 			draw.setSelected(false);
 			view.getController().getSelection().remove(draw.getRepresents());
 		}
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public Visualizable getVisualizable() {
 		return vertexVisualizable;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public void setVisualizable(Visualizable visualizable) {
 		this.vertexVisualizable = (VertexVisualizable) visualizable;

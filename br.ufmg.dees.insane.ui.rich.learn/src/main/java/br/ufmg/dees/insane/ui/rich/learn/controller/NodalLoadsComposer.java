@@ -43,6 +43,11 @@ import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.pointValues.PointValues;
 
+/**
+ * NodalLoadsComposer is a class responsible to compose the nodal loads.
+ * @author Fernandez, Luiz Henrique & Pitangueira, Roque
+ * @since January 2008
+ */	
 public class NodalLoadsComposer implements Composable {
 
 	private IView view;
@@ -51,15 +56,25 @@ public class NodalLoadsComposer implements Composable {
 	private ArrayList<Draw> nodalLoadsDraw = new ArrayList<Draw>();
 	public static final String NODAL_LOADS_COMPOSER = "NODAL_LOADS_COMPOSER";
 
+	/**
+	 * The Constructor method for this class.
+	 */
 	public NodalLoadsComposer() {
 	}
 
+	/**
+	 * The Constructor method for this class.
+	 * @param view The view
+	 * @param assembler The assembler
+	 */
 	public NodalLoadsComposer(IView view, Assembler assembler) {
 		this.view = view;
 		this.nodalLoadVisualizable = view.getViewState().getNodalLoadVisualizable();
 		this.assembler = assembler;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void compose() {
 		nodalLoadsDraw = new ArrayList<Draw>();
 
@@ -167,6 +182,8 @@ public class NodalLoadsComposer implements Composable {
 		}
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void draw(Graphics2D g) {
 		ListIterator<Draw> sts = nodalLoadsDraw.listIterator();
 		while (sts.hasNext()) { 
@@ -184,31 +201,42 @@ public class NodalLoadsComposer implements Composable {
 		}
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void select(Point arg0) {
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void selectAll() {
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public String getLabel() {
 		return NodalLoadsComposer.NODAL_LOADS_COMPOSER;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public boolean contains(IPoint3d arg0) {
 		return false;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void unSelectAll() {
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public Visualizable getVisualizable() {
 		return nodalLoadVisualizable;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public void setVisualizable(Visualizable visualizable) {
 		this.nodalLoadVisualizable = (NodalLoadVisualizable) visualizable;
-		
 	}
 }

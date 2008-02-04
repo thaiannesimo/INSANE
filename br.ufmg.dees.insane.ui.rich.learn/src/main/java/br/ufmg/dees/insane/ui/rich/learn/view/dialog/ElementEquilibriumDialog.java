@@ -38,19 +38,24 @@ import java.util.ResourceBundle;
 import javax.swing.BorderFactory;
 import javax.swing.SwingConstants;
 
-import PROVISORIO.HypothesisPanel;
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.dialogs.TabbedDialog;
 import br.ufmg.dees.insane.commons.view.MatrixPanel;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
+import br.ufmg.dees.insane.ui.rich.learn.auxiliary.HypothesisPanel;
 import br.ufmg.dees.insane.ui.rich.learn.controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.MismatchedSizeException;
 import br.ufmg.dees.insane.util.pointValues.IntPointValues;
 
+/**
+ * ElementEquilibriumDialog is a class that displays a dialog.
+ * @author Fernandez, Luiz Henrique & Pitangueira, Roque
+ * @since January 2008
+ */	
 public class ElementEquilibriumDialog {
 
 	private InternalInterfaceLearn parent;
@@ -59,6 +64,10 @@ public class ElementEquilibriumDialog {
 	private ArrayList<IMatrix> displacementMatrix = new ArrayList<IMatrix>();
 	private ArrayList<DecimalField[][]> displacementField = new ArrayList<DecimalField[][]>();
 
+	/**
+	 * The Constructor method for this class.
+	 * @param parent A Internal Interface Learn.
+	 */
 	public ElementEquilibriumDialog(InternalInterfaceLearn parent) {
 		this.parent = parent;
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
@@ -67,6 +76,9 @@ public class ElementEquilibriumDialog {
 		execute();
 	}
 
+	/**
+	 * The method that executes and prepares the dialog to be shown.
+	 */
 	private void execute() {
 		dialog.removeAllTabs();
 
@@ -149,6 +161,9 @@ public class ElementEquilibriumDialog {
 		}
 	}
 
+	/**
+	 * The method that initialize the displacement matrix according with progress of resolution of the problem.
+	 */
 	private void initDisplacementMatrix() {
 		ListIterator<Element> elmIt = ((LearnController) parent.getView().getController()).getElementsSelection().listIterator();
 		while (elmIt.hasNext()) {
@@ -170,7 +185,10 @@ public class ElementEquilibriumDialog {
 		}
 	}
 
-	private void initDisplacementField(){
+	/**
+	 * The method that initialize the displacement fields according with progress of resolution of the problem.
+	 */
+	private void initDisplacementField() {
 		for (int i = 0; i < displacementMatrix.size(); i++) {
 			final DecimalField[][] displacement = new DecimalField[displacementMatrix.get(i).getNumRow()][displacementMatrix.get(i).getNumCol()];
 			for (int k = 0; k < displacement.length; k++) {
@@ -189,6 +207,9 @@ public class ElementEquilibriumDialog {
 		}
 	}
 
+	/**
+	 * The method that set the displacements according with the change made by the user.
+	 */
 	private void setD() {
 		for (int i = 0; i < displacementField.size(); i++) {
 			for (int j = 0; j < displacementField.get(i).length; j++) {
@@ -198,6 +219,10 @@ public class ElementEquilibriumDialog {
 		}
 	}
 
+	/**
+	 * The method return a NumberFormat.
+	 * @return fmt The Number Format.
+	 */
 	private NumberFormat formatNumber() {
 		DecimalFormat fmt = new DecimalFormat();
 		DecimalFormatSymbols fsym = new DecimalFormatSymbols();
@@ -207,10 +232,17 @@ public class ElementEquilibriumDialog {
 		return fmt;
 	}
 
+	/**
+	 * The method that shows the dialog.
+	 */
 	public void showDialog() {
 		dialog.showDialog(parent, bundle.getString("uiElementEquilibriumDialog"));
 	}
 
+	/**
+	 * The method that return the number of tabs in the dialog.
+	 * @return The number of tabs in the dialog.
+	 */
 	public int getNumberOfTabs() {
 		return dialog.getTablePane().getTabCount();
 	}

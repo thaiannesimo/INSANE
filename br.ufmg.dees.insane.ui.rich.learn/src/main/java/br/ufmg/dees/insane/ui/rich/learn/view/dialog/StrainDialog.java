@@ -38,7 +38,6 @@ import java.util.ResourceBundle;
 import javax.swing.BorderFactory;
 import javax.swing.SwingConstants;
 
-import PROVISORIO.HypothesisPanel;
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.dialogs.TabbedDialog;
 import br.ufmg.dees.insane.commons.view.MatrixPanel;
@@ -46,11 +45,17 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
+import br.ufmg.dees.insane.ui.rich.learn.auxiliary.HypothesisPanel;
 import br.ufmg.dees.insane.ui.rich.learn.controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
 
+/**
+ * StrainDialog is a class that displays a dialog.
+ * @author Fernandez, Luiz Henrique & Pitangueira, Roque
+ * @since January 2008
+ */	
 public class StrainDialog {
 
 	private final InternalInterfaceLearn parent;
@@ -59,6 +64,10 @@ public class StrainDialog {
 	private final ArrayList<IMatrix> displacementMatrix = new ArrayList<IMatrix>();
 	private final ArrayList<DecimalField[][]> displacementField = new ArrayList<DecimalField[][]>();
 
+	/**
+	 * The Constructor method for this class.
+	 * @param parent A Internal Interface Learn.
+	 */
 	public StrainDialog(InternalInterfaceLearn parent) {
 		this.parent = parent;
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
@@ -67,6 +76,9 @@ public class StrainDialog {
 		execute();
 	}
 
+	/**
+	 * The method that executes and prepares the dialog to be shown.
+	 */
 	private void execute() {
 		int count = 0;
 		dialog.removeAllTabs();
@@ -83,14 +95,15 @@ public class StrainDialog {
 				IMatrix matrixB = elm.getAnalysisModel().getInternalVariablesOperator(derivedShape, secondDerivedShape, shape, elm.getCartesianNodalCoordsMatrix());
 
 				DecimalField[][] bField = new DecimalField[matrixB.getNumRow()][matrixB.getNumCol()];
-				for (int i = 0; i < matrixB.getNumRow(); i++)
+				for (int i = 0; i < matrixB.getNumRow(); i++) {
 					for (int j = 0; j < matrixB.getNumCol(); j++) {
 						bField[i][j] = new DecimalField(matrixB.getElement(i, j), 7, formatNumber());
 						bField[i][j].setBorder(BorderFactory.createEmptyBorder());
 						bField[i][j].setHorizontalAlignment(SwingConstants.CENTER);
 						bField[i][j].setEditable(false);
 					}
-
+				}
+				
 				matrixB.mul(displacementMatrix.get(count));
 
 				DecimalField[][] eField = new DecimalField[matrixB.getNumRow()][matrixB.getNumCol()];
@@ -114,6 +127,9 @@ public class StrainDialog {
 		}
 	}
 
+	/**
+	 * The method that initialize the displacement matrix according with progress of resolution of the problem.
+	 */
 	private void initDisplacementMatrix() {
 		ListIterator<Element> elmIt = ((LearnController) parent.getView().getController()).getElementsSelection().listIterator();
 		while (elmIt.hasNext()) {
@@ -137,6 +153,9 @@ public class StrainDialog {
 		}
 	}
 
+	/**
+	 * The method that initialize the displacement fields according with progress of resolution of the problem.
+	 */
 	private void initDisplacementField() {
 		for (int i = 0; i < displacementMatrix.size(); i++) {
 			final DecimalField[][] displacement = new DecimalField[displacementMatrix.get(i).getNumRow()][displacementMatrix.get(i).getNumCol()];
@@ -156,6 +175,9 @@ public class StrainDialog {
 		}
 	}
 
+	/**
+	 * The method that set the displacements according with the change made by the user.
+	 */
 	private void setD() {
 		for (int i = 0; i < displacementField.size(); i++) {
 			for (int j = 0; j < displacementField.get(i).length; j++) {
@@ -165,6 +187,10 @@ public class StrainDialog {
 		}
 	}
 
+	/**
+	 * The method return a NumberFormat.
+	 * @return fmt The Number Format.
+	 */
 	private NumberFormat formatNumber() {
 		DecimalFormat fmt = new DecimalFormat();
 		DecimalFormatSymbols fsym = new DecimalFormatSymbols();
@@ -174,10 +200,17 @@ public class StrainDialog {
 		return fmt;
 	}
 
+	/**
+	 * The method that shows the dialog.
+	 */
 	public void showDialog() {
 		dialog.showDialog(parent, bundle.getString("uiStrainDialog"));
 	}
 
+	/**
+	 * The method that return the number of tabs in the dialog.
+	 * @return The number of tabs in the dialog.
+	 */
 	public int getNumberOfTabs() {
 		return dialog.getTablePane().getTabCount();
 	}

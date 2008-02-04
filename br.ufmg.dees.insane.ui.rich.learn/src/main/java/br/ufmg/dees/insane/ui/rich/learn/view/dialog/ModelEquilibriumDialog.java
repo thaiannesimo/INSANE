@@ -37,16 +37,21 @@ import java.util.ResourceBundle;
 import javax.swing.BorderFactory;
 import javax.swing.SwingConstants;
 
-import PROVISORIO.HypothesisPanel;
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.dialogs.TabbedDialog;
 import br.ufmg.dees.insane.commons.view.MatrixPanel;
 import br.ufmg.dees.insane.model.femModel.node.Node;
+import br.ufmg.dees.insane.ui.rich.learn.auxiliary.HypothesisPanel;
 import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.MismatchedSizeException;
 import br.ufmg.dees.insane.util.pointValues.IntPointValues;
 
+/**
+ * ModelEquilibriumDialog is a class that displays a dialog.
+ * @author Fernandez, Luiz Henrique & Pitangueira, Roque
+ * @since January 2008
+ */
 public class ModelEquilibriumDialog {
 	
 	private InternalInterfaceLearn parent;
@@ -54,6 +59,10 @@ public class ModelEquilibriumDialog {
 	private IMatrix displacementMatrix;
 	private ResourceBundle bundle;
 	
+	/**
+	 * The Constructor method for this class.
+	 * @param parent A Internal Interface Learn.
+	 */
 	public ModelEquilibriumDialog(InternalInterfaceLearn parent) {
 		this.parent = parent;
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
@@ -61,6 +70,9 @@ public class ModelEquilibriumDialog {
 		execute();
 	}
 	
+	/**
+	 * The method that executes and prepares the dialog to be shown.
+	 */
 	private void execute() {
 		dialog.removeAllTabs();
 		
@@ -167,6 +179,9 @@ public class ModelEquilibriumDialog {
 		dialog.addTab(bundle.getString("uiMsgModel"), f);
 	}
 	
+	/**
+	 * The method that initialize the displacement fields according with progress of resolution of the problem.
+	 */
 	private void initDisplacementMatrix() {
 		this.displacementMatrix = new IMatrix(parent.getAssembler().getSizeOfX(), 1);
 		displacementMatrix.setZero();
@@ -175,12 +190,20 @@ public class ModelEquilibriumDialog {
 		}
 	}
 	
-	private void setD(DecimalField[][] displacementField){ 
+	/**
+	 * The method that set the displacements according with the change made by the user.
+	 * @param displacementField The Displacement Field Array
+	 */
+	private void setD(DecimalField[][] displacementField) { 
 		for (int i = 0; i < displacementField.length; i++) {
 			displacementMatrix.setElement(i, 0, displacementField[i][0].getValue());
 		}
 	}
 	
+	/**
+	 * The method return a NumberFormat.
+	 * @return fmt The Number Format.
+	 */
 	private NumberFormat formatNumber() {
 		DecimalFormat fmt = new DecimalFormat();
         DecimalFormatSymbols fsym = new DecimalFormatSymbols();
@@ -190,6 +213,9 @@ public class ModelEquilibriumDialog {
         return fmt;
 	}
 	
+	/**
+	 * The method that shows the dialog.
+	 */
 	public void showDialog() {
     	dialog.showDialog(parent, bundle.getString("uiModelEquilibriumDialog"));
     }

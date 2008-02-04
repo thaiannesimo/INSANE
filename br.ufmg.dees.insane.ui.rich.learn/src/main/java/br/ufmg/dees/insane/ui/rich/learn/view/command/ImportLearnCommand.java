@@ -42,22 +42,32 @@ import br.ufmg.dees.insane.persistence.PersistenceAsXML;
 import br.ufmg.dees.insane.solution.SteadyState;
 import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
 
+/**
+ * ImportLearnCommand is a command for opening xml files.
+ * @author Fernandez, Luiz Henrique & Pitangueira, Roque
+ * @since January 2008
+ */	
 public class ImportLearnCommand implements Command {
 
-	private InsaneInterface owner; 
+	private InsaneInterface parent; 
 	private ResourceBundle bundle; 
 	private JFileChooser fileChooser = new JFileChooser(); 
 	private ExtensionFileFilter filter = new ExtensionFileFilter(new String[]{"xml"}, "INSANE Files"); 
 
-
-	public ImportLearnCommand(InsaneInterface owner) { 
-		this.owner = owner; 
+	/**
+	 * The Constructor method for this class.
+	 * @param parent A Internal Interface Learn.
+	 */
+	public ImportLearnCommand(InsaneInterface parent) { 
+		this.parent = parent; 
 		fileChooser.setFileFilter(filter); 
 	} 
 
+	/** {@inheritDoc} */
+	@Override
 	public void execute() { 
 		fileChooser.setDialogTitle("Import XML"); 
-		int retVal = fileChooser.showDialog(owner, "Import"); 
+		int retVal = fileChooser.showDialog(parent, "Import"); 
 		if (retVal == JFileChooser.APPROVE_OPTION) { 
 			//Getting the file name 
 			String s = fileChooser.getSelectedFile().getName(); 
@@ -86,11 +96,11 @@ public class ImportLearnCommand implements Command {
 				e.printStackTrace(); 
 			} 
 
-			bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", owner.getLocale()); 
+			bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getLocale()); 
 			int solve = JOptionPane.YES_OPTION; 
 
 			if (!(persistence.getSolution() instanceof SteadyState)) { 
-				solve = JOptionPane.showConfirmDialog(owner, 
+				solve = JOptionPane.showConfirmDialog(parent, 
 						bundle.getString("uiMsg1OpenLearn") + "\n" 
 						+ bundle.getString("uiMsg2OpenLearn") 
 						+ persistence.getSolution().getClass().getSimpleName() 
@@ -107,22 +117,34 @@ public class ImportLearnCommand implements Command {
 				a.setModel(model); 
 				intFrame.setAssembler(a);
 				intFrame.setTitle(fileChooser.getSelectedFile().getName().replaceAll(".learn", ""));
-				this.owner.addInternalFrame(intFrame); 
+				this.parent.addInternalFrame(intFrame); 
 			} 
 		} 
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void undo() {
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void redo() {
 	}
 
+	/**
+	 * The method to get the owner.
+	 * @return parent The owner
+	 */
 	public InsaneInterface getOwner() {
-		return owner;
+		return parent;
 	}
 
+	/**
+	 * The method to set the owner.
+	 * @param owner The owner
+	 */
 	public void setOwner(InsaneInterface owner) {
-		this.owner = owner;
+		this.parent = owner;
 	}
 }

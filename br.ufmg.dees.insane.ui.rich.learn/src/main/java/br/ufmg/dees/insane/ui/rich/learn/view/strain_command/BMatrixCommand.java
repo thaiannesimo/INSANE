@@ -35,14 +35,25 @@ import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
 import br.ufmg.dees.insane.ui.rich.learn.view.dialog.BMatrixDialog;
 import br.ufmg.dees.insane.ui.rich.learn.view.dialog.ErrorDialog;
 
+/**
+ * BMatrixCommand is a class responsible to create a dialog with function derived matrix.
+ * @author Fernandez, Luiz Henrique & Pitangueira, Roque
+ * @since January 2008
+ */	
 public class BMatrixCommand implements Command {
 
 	private InternalInterfaceLearn parent;
 	
+	/**
+	 * The Constructor method for this class.
+	 * @param parent A Internal Interface Learn.
+	 */
     public BMatrixCommand(InternalInterfaceLearn parent) {
         this.parent = parent;
     }
 	
+	/** {@inheritDoc} */
+	@Override
     public void execute() {
     	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
 		
@@ -65,9 +76,13 @@ public class BMatrixCommand implements Command {
 		((InsaneInterface) parent.getOwner()).getStatusBar().addText(bundle.getString("uiMsgCommand"));
 	}
     
+	/** {@inheritDoc} */
+	@Override
     public void undo() {
     }
     
+	/** {@inheritDoc} */
+	@Override
     public void redo() {
     }
 }

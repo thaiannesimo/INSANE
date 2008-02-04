@@ -55,6 +55,8 @@ import javax.swing.event.InternalFrameListener;
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.InsaneProperties;
+import br.ufmg.dees.insane.commons.command.CascadeViewCommand;
+import br.ufmg.dees.insane.commons.command.CloseCommand;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.CommandHolder;
 import br.ufmg.dees.insane.commons.command.FitCommand;
@@ -71,6 +73,7 @@ import br.ufmg.dees.insane.commons.command.SetRotationMouseCommand;
 import br.ufmg.dees.insane.commons.command.SetScaleMouseCommand;
 import br.ufmg.dees.insane.commons.command.SetSpinMouseCommand;
 import br.ufmg.dees.insane.commons.command.SetWheelMoveMouseB2Command;
+import br.ufmg.dees.insane.commons.command.TileViewCommand;
 import br.ufmg.dees.insane.commons.command.ZoomAllCommand;
 import br.ufmg.dees.insane.commons.command.ZoomCommand;
 import br.ufmg.dees.insane.commons.command.ZoomInCommand;
@@ -85,10 +88,12 @@ import br.ufmg.dees.insane.model.femModel.element.FrameElement;
 import br.ufmg.dees.insane.solution.SteadyState;
 import br.ufmg.dees.insane.ui.rich.learn.controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.view.command.CancelCommand;
+import br.ufmg.dees.insane.ui.rich.learn.view.command.LoadCombinationCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.command.OpenLearnCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.command.RemoveElementsSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.command.RemovePointsCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.command.RemovePointsSelectionCommand;
+import br.ufmg.dees.insane.ui.rich.learn.view.command.ReportCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.command.SaveFileAsCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.command.SaveFileCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.command.SetAddPointsCommand;
@@ -100,16 +105,19 @@ import br.ufmg.dees.insane.ui.rich.learn.view.command.SetSelectPointsCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.command.SettingsCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.displacements_command.MatricialShapeCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.displacements_command.UCommand;
+import br.ufmg.dees.insane.ui.rich.learn.view.element_command.ElementCompleteEquivalentNodalForcesCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.element_command.ElementCompleteForcesCommand;
+import br.ufmg.dees.insane.ui.rich.learn.view.element_command.ElementCompleteNodalForcesCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.element_command.ElementCompleteStiffnessCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.element_command.ElementEquilibriumCommand;
+import br.ufmg.dees.insane.ui.rich.learn.view.element_command.ElementReducedEquivalentNodalForcesCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.element_command.ElementReducedForcesCommand;
+import br.ufmg.dees.insane.ui.rich.learn.view.element_command.ElementReducedNodalForcesCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.element_command.ElementReducedStiffnessCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.element_command.FrameElementLocalStiffnessCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.element_command.FrameElementTransformationMatrixCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.equations_command.AutomaticEquationsCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.equations_command.NodeByNodeEquationsCommand;
-import br.ufmg.dees.insane.ui.rich.learn.view.equations_command.ShowSelectedEquationsCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.learn_command.ElementCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.learn_command.EquationsCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.learn_command.ModelCommand;
@@ -126,6 +134,11 @@ import br.ufmg.dees.insane.ui.rich.learn.view.strain_command.StrainCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.stress_command.DMatrixCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.stress_command.StressCommand;
 
+/**
+ * This class makes an Intenalframe for a Desktop.
+ * @author Fernandez, Luiz Henrique & Pitangueira, Roque
+ * @since January 2008
+ */	
 public class InternalInterfaceLearn extends InsaneInternalInterface {
 
 	private static final long serialVersionUID = 1L;
@@ -145,76 +158,84 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	//									Commands
 	//	****************************************************************************	
 
-	private final Command automaticEquationsCmd = new AutomaticEquationsCommand(this);
-	private final Command showSelectedEquationsCmd = new ShowSelectedEquationsCommand(this);
-	private final Command nodeByNodeEquationsCmd = new NodeByNodeEquationsCommand(this);
+	private Command automaticEquationsCmd = new AutomaticEquationsCommand(this);
+	private Command nodeByNodeEquationsCmd = new NodeByNodeEquationsCommand(this);
 
-	private final Command frameElementLocalStiffnessCmd = new FrameElementLocalStiffnessCommand(this);
-	private final Command frameElementTransformationMatrixCmd = new FrameElementTransformationMatrixCommand(this);
+	private Command matricialShapeCmd = new MatricialShapeCommand(this);
+	private Command uCmd = new UCommand(this);
 
-	private final Command matricialShapeCmd = new MatricialShapeCommand(this);
-	private final Command uCmd = new UCommand(this);
+	private Command bMatrixCmd = new BMatrixCommand(this);
+	private Command strainCmd = new StrainCommand(this);
 
-	private final Command bMatrixCmd = new BMatrixCommand(this);
-	private final Command strainCmd = new StrainCommand(this);
+	private Command dMatrixCmd = new DMatrixCommand(this);
+	private Command stressCmd = new StressCommand(this);
 
-	private final Command dMatrixCmd = new DMatrixCommand(this);
-	private final Command stressCmd = new StressCommand(this);
+	private Command elementEquilibriumCmd = new ElementEquilibriumCommand(this);
+	private Command elementCompleteStiffnessCmd = new ElementCompleteStiffnessCommand(this);
+	private Command elementReducedStiffnessCmd = new ElementReducedStiffnessCommand(this);
+	private Command elementCompleteNodalForcesCmd = new ElementCompleteNodalForcesCommand(this);
+	private Command elementReducedNodalForcesCmd = new ElementReducedNodalForcesCommand(this);
+	private Command elementCompleteEquivalentNodalForcesCmd = new ElementCompleteEquivalentNodalForcesCommand(this);
+	private Command elementReducedEquivalentNodalForcesCmd = new ElementReducedEquivalentNodalForcesCommand(this);
+	private Command frameElementLocalStiffnessCmd = new FrameElementLocalStiffnessCommand(this);
+	private Command frameElementTransformationMatrixCmd = new FrameElementTransformationMatrixCommand(this);
+	private Command elementCompleteForcesCmd = new ElementCompleteForcesCommand(this);
+	private Command elementReducedForcesCmd = new ElementReducedForcesCommand(this);
 
-	private final Command elementEquilibriumCmd = new ElementEquilibriumCommand(this);
-	private final Command elementCompleteStiffnessCmd = new ElementCompleteStiffnessCommand(this);
-	private final Command elementReducedStiffnessCmd = new ElementReducedStiffnessCommand(this);
-	private final Command elementCompleteForcesCmd = new ElementCompleteForcesCommand(this);
-	private final Command elementReducedForcesCmd = new ElementReducedForcesCommand(this);
+	private Command modelEquilibriumCmd = new ModelEquilibriumCommand(this);
+	private Command modelCompleteStiffnessCmd = new ModelCompleteStiffnessCommand(this);
+	private Command modelReducedStiffnessCmd = new ModelReducedStiffnessCommand(this);
+	private Command modelCompleteForcesCmd = new ModelCompleteForcesCommand(this);
+	private Command modelReducedForcesCmd = new ModelReducedForcesCommand(this);
+	private Command modelCompleteNodalForcesCmd = new ModelCompleteNodalForcesCommand(this);
+	private Command modelReducedNodalForcesCmd = new ModelReducedNodalForcesCommand(this);
 
-	private final Command modelEquilibriumCmd = new ModelEquilibriumCommand(this);
-	private final Command modelCompleteStiffnessCmd = new ModelCompleteStiffnessCommand(this);
-	private final Command modelReducedStiffnessCmd = new ModelReducedStiffnessCommand(this);
-	private final Command modelCompleteForcesCmd = new ModelCompleteForcesCommand(this);
-	private final Command modelReducedForcesCmd = new ModelReducedForcesCommand(this);
-	private final Command modelCompleteNodalForcesCmd = new ModelCompleteNodalForcesCommand(this);
-	private final Command modelReducedNodalForcesCmd = new ModelReducedNodalForcesCommand(this);
+	private Command equationsCmd = new EquationsCommand(this);
+	private Command elementCmd = new ElementCommand(this);
+	private Command modelCmd = new ModelCommand(this);
+	private Command solutionCmd = new SolutionCommand(this);
+	private Command reportCmd = new ReportCommand(this);
 
-	private final Command equationsCmd = new EquationsCommand(this);
-	private final Command elementCmd = new ElementCommand(this);
-	private final Command modelCmd = new ModelCommand(this);
-	private final Command solutionCmd = new SolutionCommand(this);
+	private Command setAddPointsCmd = new SetAddPointsCommand(this);
+	private Command removePointsCmd = new RemovePointsCommand(this);
 
-	private final Command setAddPointsCmd = new SetAddPointsCommand(this);
-	private final Command removePointsCmd = new RemovePointsCommand(this);
+	private Command setSelectetPointsCmd = new SetSelectPointsCommand(this);
+	private Command setSelectetElementsCmd = new SetSelectElementsCommand(this);
+	private Command removePointsSelectionCmd = new RemovePointsSelectionCommand(this);
+	private Command removeElementsSelectionCmd = new RemoveElementsSelectionCommand(this);
 
-	private final Command setSelectetPointsCmd = new SetSelectPointsCommand(this);
-	private final Command setSelectetElementsCmd = new SetSelectElementsCommand(this);
-	private final Command removePointsSelectionCmd = new RemovePointsSelectionCommand(this);
-	private final Command removeElementsSelectionCmd = new RemoveElementsSelectionCommand(this);
+	private Command redrawCmd = new RedrawCommand(this);
+	private Command zoomCmd = new ZoomCommand(this);
+	private Command zoomInCmd = new ZoomInCommand(this);
+	private Command zoomOutCmd = new ZoomOutCommand(this);
+	private Command zoomAllCmd = new ZoomAllCommand(this);
+	private Command fitCmd = new FitCommand(this);
+	private Command lastZoomCmd = new LastZoomCommand(this);
 
-	private final Command redrawCmd = new RedrawCommand(this);
-	private final Command zoomCmd = new ZoomCommand(this);
-	private final Command zoomInCmd = new ZoomInCommand(this);
-	private final Command zoomOutCmd = new ZoomOutCommand(this);
-	private final Command zoomAllCmd = new ZoomAllCommand(this);
-	private final Command fitCmd = new FitCommand(this);
-	private final Command lastZoomCmd = new LastZoomCommand(this);
+	private Command cmdSetPlanXY = new SetPlanXYCommand(this);
+	private Command cmdSetPlanYZ = new SetPlanYZCommand(this);
+	private Command cmdSetPlanXZ = new SetPlanXZCommand(this);
+	private Command cmdPerspectiveSE = new SetPerspectiveSECommand(this);
+	private Command cmdPerspectiveSW = new SetPerspectiveSWCommand(this);
+	private Command cmdRotationX = new SetRotationXCommand(this);
+	private Command cmdRotationY = new SetRotationYCommand(this);
+	private Command cmdRotationZ = new SetRotationZCommand(this);
 
-	private final Command cmdSetPlanXY = new SetPlanXYCommand(this);
-	private final Command cmdSetPlanYZ = new SetPlanYZCommand(this);
-	private final Command cmdSetPlanXZ = new SetPlanXZCommand(this);
-	private final Command cmdPerspectiveSE = new SetPerspectiveSECommand(this);
-	private final Command cmdPerspectiveSW = new SetPerspectiveSWCommand(this);
-	private final Command cmdRotationX = new SetRotationXCommand(this);
-	private final Command cmdRotationY = new SetRotationYCommand(this);
-	private final Command cmdRotationZ = new SetRotationZCommand(this);
+	private Command setScaleMouseCmd = new SetScaleMouseCommand(this);
+	private Command setRotationMouseCmd = new SetRotationMouseCommand(this);
+	private Command setSpinMouseCmd = new SetSpinMouseCommand(this);
+	private Command setMoveMouseCmd = new SetMoveMouseCommand(this);
 
-	private final Command setScaleMouseCmd = new SetScaleMouseCommand(this);
-	private final Command setRotationMouseCmd = new SetRotationMouseCommand(this);
-	private final Command setSpinMouseCmd = new SetSpinMouseCommand(this);
-	private final Command setMoveMouseCmd = new SetMoveMouseCommand(this);
+	private Command settingsCmd = new SettingsCommand(this);
+	private Command loadCombinationCmd = new LoadCombinationCommand(this);
 
-	private final Command settingsCmd = new SettingsCommand(this);
-
-	private final Command openFileCmd = new OpenLearnCommand(this);
-	private final Command saveFileCmd = new SaveFileCommand(this);
-	private final Command saveFileAsCmd = new SaveFileAsCommand(this);
+	private Command openFileCmd = new OpenLearnCommand(this);
+	private Command saveFileCmd = new SaveFileCommand(this);
+	private Command saveFileAsCmd = new SaveFileAsCommand(this);
+	private Command closeCmd = new CloseCommand(this);
+	
+	private Command tileCmd = new TileViewCommand(this);
+	private Command cascadeCmd = new CascadeViewCommand(this);
 
 	//	****************************************************************************
 	//									Menus
@@ -230,6 +251,10 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	private static CmdMenu itemRedraw = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Redraw16.gif")));
 	private static CmdMenu itemSettings = new CmdMenu();
 
+	private static JMenu menuWindow = new JMenu();
+	private static CmdMenu itemCascade = new CmdMenu();
+	private static CmdMenu itemTile = new CmdMenu();
+	
 	private static JMenu menuInteractiveProc = new JMenu();
 
 	private static JMenu menuEquations = new JMenu();
@@ -319,12 +344,14 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	private static JLabel labelLoadCombination = new JLabel();
 	private static JMenuBar menuBarLoadCombination = new JMenuBar();
 	private static JMenu menuLoadCombination = new JMenu();
+	private static CmdButton btnLoadCombination = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadComb16.gif")));
 
 	private static JToolBar toolBarLearn = new JToolBar();
 	private static CmdButton btnEquations = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Eq11.gif")));
 	private static CmdButton btnElement = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Elemento16.gif")));
 	private static CmdButton btnModel = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Modelo16.gif")));
 	private static CmdButton btnSolution = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Solve16.gif")));
+	private static CmdButton btnReport = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Report16.gif")));
 	private static CmdButton btnHelp = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Help16.gif")));
 
 	private static JToolBar toolBarEquations = new JToolBar();
@@ -347,6 +374,10 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	private static JToolBar toolBarElementEquilibrium = new JToolBar();
 	private static CmdButton btnCompleteStiffness = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Stifiness.gif")));
 	private static CmdButton btnReducedStiffness = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/StifinessRedM1.gif")));
+	private static CmdButton btnCompleteNodalForces = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ForcM1.gif")));
+	private static CmdButton btnReducedNodalForces = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ForcRedM1.gif")));
+	private static CmdButton btnCompleteEquivalentNodalForces = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ForcM1.gif")));
+	private static CmdButton btnReducedEquivalentNodalForces = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ForcRedM1.gif")));
 	private static CmdButton btnCompleteForces = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ForcM1.gif")));
 	private static CmdButton btnReducedForces = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ForcRedM1.gif")));
 	private static CmdButton btnLocalStiffness = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/StifinessLocal.gif")));
@@ -366,6 +397,9 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 
 	private static JToolBar toolBarModelSolution = new JToolBar();
 
+	/**
+	 * The Constructor method for this class.
+	 */
 	public InternalInterfaceLearn() {
 		try {
 			init();
@@ -374,6 +408,10 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		}
 	}
 
+	/**
+	 * The Constructor method for this class.
+	 * @param viewState The view state
+	 */
 	public InternalInterfaceLearn(LearnViewState viewState) {
 		this.view.setViewState(viewState);
 		try {
@@ -383,6 +421,10 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		}
 	}
 
+	/**
+	 * The method that initialize the internal interface.
+	 * @throws Exception Throws a exception if something goes wrong 
+	 */
 	private void init() throws Exception {
 		this.setFonts();
 		this.setMaximizable(true);
@@ -399,6 +441,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public void setInitialInterface() {
 		((LearnViewState) this.view.getViewState()).setDistort(true);
@@ -419,6 +462,9 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		this.repaint();
 	}
 
+	/**
+	 * The method initialize the tool bars.
+	 */
 	public void setInitialToolBars() {
 		//North ToolBars
 		setNorthToolBarList(getToolBarFile());
@@ -433,11 +479,16 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		setEastToolBarList(getToolBar3DNavigation());
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public int getModule() {
 		return InsaneConstants.MODULE_PROCESSOR;
 	}
 
+	/**
+	 * Set the assembler.
+	 * @param a The assembler
+	 */
 	public void setAssembler(Assembler a) {
 		this.assembler = a;
 		SteadyState sol = new SteadyState();
@@ -472,6 +523,8 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void setAllLabels(Locale currentLocale) {
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", currentLocale);
 
@@ -521,6 +574,10 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		itemModelReducedForces.setText(bundle.getString("uiItemModelReducedForces"));
 		itemModelNodalForces.setText(bundle.getString("uiItemModelNodalForces"));
 		itemModelReducedNodalForces.setText(bundle.getString("uiItemModelReducedNodalForces"));
+		
+		menuWindow.setText(bundle.getString("uiMenuWindow"));
+		itemCascade.setText(bundle.getString("uiItemCascade"));
+		itemTile.setText(bundle.getString("uiItemTile"));
 
 		toolBarFile.setName(bundle.getString("uiFileToolBar"));
 		btnOpen.setToolTipText(bundle.getString("uiBtnOpen"));
@@ -622,20 +679,23 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		owner.setCoord(x, y, "");
 	}
 
-	/** Method which executes the desired action to each command.
-	 * @param evt Action Event
-	 */
+	/** {@inheritDoc} */
 	@Override
 	public void actionPerformed(ActionEvent evt) {
 		CommandHolder obj = (CommandHolder) evt.getSource();
 		obj.getCommand().execute();
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public LearnView getView() {
 		return view;
 	}
 
+	/**
+	 * Set the view.
+	 * @param view The view
+	 */
 	public void setView(LearnView view) {
 		this.view = view;
 	}
@@ -644,14 +704,13 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	//								Menus
 	//	****************************************************************************
 
-	/** Adds the Menus on Desktop. 
-	 * @return menus All menus to be added
-	 */
+	/** {@inheritDoc} */
 	@Override
 	public ArrayList<JMenu> getMenuList() {
 		ArrayList<JMenu> menus = new ArrayList<JMenu>();
 		menus.add(getMenuView());
 		menus.add(getMenuInteractiveProc());
+		menus.add(getMenuWindow());
 		this.setMenuFile();
 		this.stateButtons();
 
@@ -660,6 +719,10 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 
 	/** Makes the File menu with its components. */
 	private void setMenuFile() {
+		InsaneInterface frame = (InsaneInterface) this.getOwner();
+		frame.getItemSave().setCommand(saveFileCmd);
+		frame.getItemSaveAs().setCommand(saveFileAsCmd);
+		frame.getItemClose().setCommand(closeCmd);
 	}
 
 	/** Makes the View menu with its components. 
@@ -748,6 +811,25 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 
 		return menuInteractiveProc;
 	}
+	
+	/** Makes the Window menu with its components. 
+	 * @return menuWindow Menu Window
+	 */
+	private JMenu getMenuWindow() {
+		menuWindow.removeAll();
+
+		menuWindow.add(itemCascade);
+		itemCascade.removeListeners();
+		itemCascade.addActionListener(this);
+		itemCascade.setCommand(cascadeCmd);
+
+		menuWindow.add(itemTile);
+		itemTile.removeListeners();
+		itemTile.addActionListener(this);
+		itemTile.setCommand(tileCmd);
+
+		return menuWindow;
+	}
 
 	/** Makes the Equations menu with its components. 
 	 * @return menuEquations Menu Equations
@@ -759,11 +841,6 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		itemAutoEquations.setCommand(automaticEquationsCmd);
 		itemAutoEquations.removeListeners();
 		itemAutoEquations.addActionListener(this);
-
-		menuEquations.add(itemShowSelEquations);
-		itemShowSelEquations.setCommand(showSelectedEquationsCmd);
-		itemShowSelEquations.removeListeners();
-		itemShowSelEquations.addActionListener(this);
 
 		menuEquations.add(itemNBNEquations);
 		itemNBNEquations.setCommand(nodeByNodeEquationsCmd);
@@ -1220,6 +1297,11 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		menuLoadCombination.setText(this.getAssembler().getModel().getLoadCombinationsList().get(0).getLabel());
 		((SolutionCommand) solutionCmd).getSolution().setLoadCombination(assembler.getModel().getLoadCombination(this.getAssembler().getModel().getLoadCombinationsList().get(0).getLabel()));
 		assembler.addLoading(assembler.getModel().getLoadCombination(this.getAssembler().getModel().getLoadCombinationsList().get(0).getLabel()));
+		
+		toolBarLoadCombinations.add(btnLoadCombination);
+		btnLoadCombination.setCommand(loadCombinationCmd);
+		btnLoadCombination.removeListeners();
+		btnLoadCombination.addActionListener(this);
 
 		return toolBarLoadCombinations;
 	}
@@ -1251,6 +1333,11 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		btnSolution.removeListeners();
 		btnSolution.addActionListener(this);
 		btnSolution.setBackground(Color.RED);
+		
+		toolBarLearn.add(btnReport);
+		btnReport.setCommand(reportCmd);
+		btnReport.removeListeners();
+		btnReport.addActionListener(this);
 
 		toolBarLearn.add(btnHelp);
 		btnHelp.setEnabled(false);
@@ -1272,11 +1359,6 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		btnAutoEquations.setCommand(automaticEquationsCmd);
 		btnAutoEquations.removeListeners();
 		btnAutoEquations.addActionListener(this);
-
-		toolBarEquations.add(btnShowSelEquations);
-		btnShowSelEquations.setCommand(showSelectedEquationsCmd);
-		btnShowSelEquations.removeListeners();
-		btnShowSelEquations.addActionListener(this);
 
 		toolBarEquations.add(btnNBNEquations);
 		btnNBNEquations.setCommand(nodeByNodeEquationsCmd);
@@ -1363,6 +1445,26 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		btnReducedStiffness.removeListeners();
 		btnReducedStiffness.addActionListener(this);
 
+		toolBarElementEquilibrium.add(btnCompleteNodalForces);
+		btnCompleteNodalForces.setCommand(elementCompleteNodalForcesCmd);
+		btnCompleteNodalForces.removeListeners();
+		btnCompleteNodalForces.addActionListener(this);
+
+		toolBarElementEquilibrium.add(btnReducedNodalForces);
+		btnReducedNodalForces.setCommand(elementReducedNodalForcesCmd);
+		btnReducedNodalForces.removeListeners();
+		btnReducedNodalForces.addActionListener(this);
+		
+		toolBarElementEquilibrium.add(btnCompleteEquivalentNodalForces);
+		btnCompleteEquivalentNodalForces.setCommand(elementCompleteEquivalentNodalForcesCmd);
+		btnCompleteEquivalentNodalForces.removeListeners();
+		btnCompleteEquivalentNodalForces.addActionListener(this);
+
+		toolBarElementEquilibrium.add(btnReducedEquivalentNodalForces);
+		btnReducedEquivalentNodalForces.setCommand(elementReducedEquivalentNodalForcesCmd);
+		btnReducedEquivalentNodalForces.removeListeners();
+		btnReducedEquivalentNodalForces.addActionListener(this);
+		
 		toolBarElementEquilibrium.add(btnCompleteForces);
 		btnCompleteForces.setCommand(elementCompleteForcesCmd);
 		btnCompleteForces.removeListeners();
@@ -1488,6 +1590,9 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		return toolBarModelSolution;
 	}
 
+	/**
+	 * The method initialize the menu load combination.
+	 */
 	private void initMenuLoadCombination() {
 		menuLoadCombination.removeAll();
 		for (int i = 0; i < this.getAssembler().getModel().getLoadCombinationsList().size(); i++) {
@@ -1506,10 +1611,18 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		}
 	}
 
+	/**
+	 * Return the angle increment.
+	 * @return angIncrField.getValue() The angle increment
+	 */
 	public double getAngIncr() {
 		return angIncrField.getValue();
 	}
 
+	/**
+	 * Return the assembler.
+	 * @return assembler The assembler.
+	 */
 	public Assembler getAssembler() {
 		return assembler;
 	}
@@ -1520,42 +1633,79 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 
 	}
 
+	/**
+	 * Set the list of north tool bars.
+	 * @param tbs The list of north tool bars.
+	 */
 	public void setNorthToolBarList(JToolBar tbs) {
 		this.tbsNorth.add(tbs);
 	}
-
+	
+	/**
+	 * Set the list of west tool bars.
+	 * @param tbs The list of west tool bars.
+	 */
 	public void setWestToolBarList(JToolBar tbs) {
 		this.tbsWest.add(tbs);
 	}
-
+	
+	/**
+	 * Set the list of east tool bars.
+	 * @param tbs The list of east tool bars.
+	 */
 	public void setEastToolBarList(JToolBar tbs) {
 		this.tbsEast.add(tbs);
 	}
 
+	/**
+	 * The method removes all north tool bars.
+	 */
 	public void clearNorthToolBarList() {
 		this.tbsNorth.clear();
 	}
 
+	/**
+	 * The method removes all west tool bars.
+	 */
 	public void clearWestToolBarList() {
 		this.tbsWest.clear();
 	}
 
+	/**
+	 * The method removes all east tool bars.
+	 */
 	public void clearEastToolBarList() {
 		this.tbsEast.clear();
 	}
 
+	/**
+	 * Return if the model is saved.
+	 * @return isSaved 
+	 */
 	public boolean isSaved() {
 		return isSaved;
 	}
 
+	/**
+	 * Set if the model is saved.
+	 * @param isSaved The variable if the model is saved
+	 */
 	public void setSaved(boolean isSaved) {
 		this.isSaved = isSaved;
 	}
 
+	/**
+	 * Return ir the model is solved.
+	 * @return isSolved
+	 */
 	public boolean isSolved() {
 		return isSolved;
 	}
 
+	/**
+	 * Set if the model is solved.
+	 * @param isSolved The variable if the model is solved
+	 */
 	public void setSolved(boolean isSolved) {
 		if (isSolved) {
 			btnSolution.setBackground(Color.GREEN);
@@ -1564,15 +1714,28 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		}
 		this.isSolved = isSolved;
 	}
+	
+	/**
+	 * The method solves the problem.
+	 */
+	public void solveProblem() {
+		this.solutionCmd.execute();
+	}
 
+	/**
+	 * This class sets the necessary things to change between one or more Intenalframe.
+	 * @author Fernandez, Luiz Henrique & Pitangueira, Roque
+	 * @since January 2008
+	 */	
 	class IntFrameListner implements InternalFrameListener {
 
 		private boolean firstTime = true;
 		private double angIncrFieldLst;
 		private boolean isSolvedLst;
-		private JMenuBar menuBarLoadCombinationLst;
-		private JMenu menuLoadCombinationLst;
+		private String loadSelected;
 
+		/** {@inheritDoc} */
+		@Override
 		public void internalFrameActivated(InternalFrameEvent e) {
 			getOwner().getDesktop().setSelectedFrame(e.getInternalFrame());
 			if (firstTime) {
@@ -1580,32 +1743,42 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 			} else {
 				angIncrField.setValue(angIncrFieldLst);
 				setSolved(isSolvedLst);
-				menuBarLoadCombination = menuBarLoadCombinationLst;
-				menuLoadCombination = menuLoadCombinationLst;
+				initMenuLoadCombination();
+				menuLoadCombination.setText(loadSelected);
 			}
 		}
 
+		/** {@inheritDoc} */
+		@Override
 		public void internalFrameClosed(InternalFrameEvent e) {
 		}
 
+		/** {@inheritDoc} */
+		@Override
 		public void internalFrameClosing(InternalFrameEvent e) {
 		}
 
+		/** {@inheritDoc} */
+		@Override
 		public void internalFrameDeactivated(InternalFrameEvent e) {
 			angIncrFieldLst = angIncrField.getValue();
 			isSolvedLst = isSolved;
-			menuBarLoadCombinationLst = menuBarLoadCombination;
-			menuLoadCombinationLst = menuLoadCombination;
+			loadSelected = menuLoadCombination.getText();
 		}
 
+		/** {@inheritDoc} */
+		@Override
 		public void internalFrameDeiconified(InternalFrameEvent e) {
 		}
 
+		/** {@inheritDoc} */
+		@Override
 		public void internalFrameIconified(InternalFrameEvent e) {
 		}
 
+		/** {@inheritDoc} */
+		@Override
 		public void internalFrameOpened(InternalFrameEvent e) {
 		}
-
 	}
 }

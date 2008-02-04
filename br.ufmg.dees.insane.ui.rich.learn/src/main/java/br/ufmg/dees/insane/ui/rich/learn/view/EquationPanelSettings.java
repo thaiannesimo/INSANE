@@ -48,6 +48,11 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.SettingsPanel;
 import br.ufmg.dees.insane.commons.visualizable.NodalLoadVisualizable;
 
+/**
+ * EquationPanelSettings is a class that makes the equations settings panel.
+ * @author Fernandez, Luiz Henrique & Pitangueira, Roque
+ * @since January 2008
+ */	
 public class EquationPanelSettings extends SettingsPanel {
 	
 	private static final long serialVersionUID = 1L;
@@ -80,7 +85,11 @@ public class EquationPanelSettings extends SettingsPanel {
 	private JButton mxButton = new JButton();
 	private JButton myButton = new JButton();
 	private JButton mzButton = new JButton();
-	
+
+	/**
+	 * The Constructor method for this class.
+	 * @param parent A Internal Interface Learn.
+	 */
 	public EquationPanelSettings(InternalInterface parent) {
 		this.nodalLoadVisualizable = ((LearnViewState) parent.getView().getViewState()).getEquationsVisualizable();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
@@ -104,6 +113,9 @@ public class EquationPanelSettings extends SettingsPanel {
 		);
 	}
 
+	/**
+	 * The method to mount the label panel.
+	 */
 	private void mountLabelPanel() {
 		labelPanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("uilabelLabelSettings")));
 		
@@ -236,7 +248,10 @@ public class EquationPanelSettings extends SettingsPanel {
 																		.addGap(24, 24, 24))
 		);
 	}
-	
+
+	/**
+	 * The method to mount the equation panel.
+	 */
 	private void mountEquationPanel() {
 		equationPanel.setBorder(javax.swing.BorderFactory.createTitledBorder(bundle.getString("uiEquationsSettingsDialog")));
         rxLabel.setText("Rx");
@@ -364,7 +379,9 @@ public class EquationPanelSettings extends SettingsPanel {
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 	}
-	
+
+	/** {@inheritDoc} */
+	@Override
 	public void approvedPerform() {
 		nodalLoadVisualizable.setLabelFontType((String) fontComboBox.getSelectedItem());
 		

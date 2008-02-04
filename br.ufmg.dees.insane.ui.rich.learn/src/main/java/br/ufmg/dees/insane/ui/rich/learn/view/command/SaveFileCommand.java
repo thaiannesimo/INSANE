@@ -34,13 +34,18 @@ import java.io.ObjectOutputStream;
 import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 
-import PROVISORIO.LearnFile;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
+import br.ufmg.dees.insane.ui.rich.learn.auxiliary.LearnFile;
 import br.ufmg.dees.insane.ui.rich.learn.controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
 import br.ufmg.dees.insane.ui.rich.learn.view.LearnViewState;
 
+/**
+ * SaveFileAsCommand is a command for saving files.
+ * @author Fernandez, Luiz Henrique & Pitangueira, Roque
+ * @since January 2008
+ */	
 public class SaveFileCommand implements Command {
 
 	private final InternalInterfaceLearn parent;
@@ -56,23 +61,19 @@ public class SaveFileCommand implements Command {
 		fileChooser.setFileFilter(filter);
 	}
 
-	/**
-	 * Saves the current model accordding to ModelState name. If ModelState has
-	 * its initial name it prompts a dialog to choose another name.
-	 * @see gui.command.Command#execute()
-	 */
+	/** {@inheritDoc} */
+	@Override
 	public void execute() {
 		if (this.parent.isSaved()) {
 			save();
+			//parent.setTitle(fileChooser.getSelectedFile().getName().replaceAll(".learn", ""));
+			parent.getView().getViewState().setPath(fileChooser.getSelectedFile().getPath());
+			parent.getView().getViewState().setName(fileChooser.getSelectedFile().getName());
 		} else {
 			SaveFileAsCommand saveFileAs = new SaveFileAsCommand(this.parent);
 			saveFileAs.execute();
 		}
 		parent.setSaved(true);
-		parent.setTitle(fileChooser.getSelectedFile().getName().replaceAll(".learn", ""));
-		parent.getView().getViewState().setPath(fileChooser.getSelectedFile().getPath());
-		parent.getView().getViewState().setName(fileChooser.getSelectedFile().getName());
-
 	}
 
 	/**
@@ -97,9 +98,13 @@ public class SaveFileCommand implements Command {
 		}
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void undo() {
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void redo() {
 	}
 }

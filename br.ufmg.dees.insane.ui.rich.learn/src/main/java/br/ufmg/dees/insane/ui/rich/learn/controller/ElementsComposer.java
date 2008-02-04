@@ -44,6 +44,11 @@ import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.util.IPoint3d;
 
+/**
+ * ElementsComposer is a class responsible to compose the elements.
+ * @author Fernandez, Luiz Henrique & Pitangueira, Roque
+ * @since January 2008
+ */	
 public class ElementsComposer implements Composable {
 
 	private Assembler assembler;
@@ -52,15 +57,25 @@ public class ElementsComposer implements Composable {
 	private FaceVisualizable faceVisualizable;
 	public static final String ELEMENTS_COMPOSER = "ELEMENTS_COMPOSER";
 
+	/**
+	 * The Constructor method for this class.
+	 */
 	public ElementsComposer() {
 	}
 
+	/**
+	 * The Constructor method for this class.
+	 * @param view The view
+	 * @param assembler The assembler
+	 */
 	public ElementsComposer(IView view, Assembler assembler) {
 		this.view = view;
 		this.assembler = assembler; 
 		this.faceVisualizable = view.getViewState().getFaceVisualizable();
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void compose() {
 		elements = new ArrayList<Draw>();
 
@@ -86,6 +101,8 @@ public class ElementsComposer implements Composable {
 
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void draw(Graphics2D g) {
 		ListIterator<Draw> elms = elements.listIterator();
 		while (elms.hasNext()) {
@@ -107,22 +124,40 @@ public class ElementsComposer implements Composable {
 
 	}
 
+	/**
+	 * Return the assembler.
+	 * @return assembler The assembler
+	 */
 	public Assembler getAssembler() {
 		return assembler;
 	}
 
+	/**
+	 * Set the assembler.
+	 * @param assembler The assembler
+	 */
 	public void setAssembler(Assembler assembler) {
 		this.assembler = assembler;
 	}
 
+	/**
+	 * Return the view.
+	 * @return view The view
+	 */
 	public IView getView() {
 		return view;
 	}
 
+	/**
+	 * Set the view.
+	 * @param view The view
+	 */
 	public void setView(IView view) {
 		this.view = view;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void select(Point p) {
 		if (faceVisualizable.isSelectable()) {
 			ListIterator<Draw> elmsDrawIt = elements.listIterator();
@@ -141,6 +176,8 @@ public class ElementsComposer implements Composable {
 		}
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void selectAll() {
 		ListIterator<Draw> elms = elements.listIterator();
 		while (elms.hasNext()) {
@@ -150,6 +187,11 @@ public class ElementsComposer implements Composable {
 		}
 	}
 
+	/**
+	 * Verifies if any draw contains a given point.
+	 * @param p3d The given point
+	 * @return containsElements The array with the elements that contains that point
+	 */
 	public ArrayList<Element> containsElements(IPoint3d p3d) {
 		Point p = view.getDrawingArea().getViewPoint(p3d);
 		ArrayList<Element> containsElements = new ArrayList<Element>();
@@ -163,6 +205,8 @@ public class ElementsComposer implements Composable {
 		return containsElements;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public boolean contains(IPoint3d p3d) {
 		Point p = view.getDrawingArea().getViewPoint(p3d);
 
@@ -176,10 +220,14 @@ public class ElementsComposer implements Composable {
 		return false;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public String getLabel() {
 		return ElementsComposer.ELEMENTS_COMPOSER;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void unSelectAll() {
 		ListIterator<Draw> elms = elements.listIterator();
 		while (elms.hasNext()) {
@@ -189,12 +237,14 @@ public class ElementsComposer implements Composable {
 		}
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public Visualizable getVisualizable() {
 		// TODO Auto-generated method stub
 		return faceVisualizable;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public void setVisualizable(Visualizable visualizable) {
 		this.faceVisualizable = (FaceVisualizable) visualizable;

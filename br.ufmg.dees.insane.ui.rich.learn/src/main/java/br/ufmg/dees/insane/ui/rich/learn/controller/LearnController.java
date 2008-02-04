@@ -48,7 +48,7 @@ import br.ufmg.dees.insane.util.IPoint3d;
 /**
  * The learn processor controller for this application.
  * @author Fernandez, Luiz Henrique & Pitangueira, Roque
- * @since july 2007
+ * @since January 2007
  */
 public class LearnController extends Controller {
 
@@ -56,9 +56,17 @@ public class LearnController extends Controller {
 	private ArrayList<Vertex> points = new ArrayList<Vertex>();
 	private final HashMap<Element, ArrayList<Object>> elementsData = new HashMap<Element, ArrayList<Object>>();
 
+	/**
+	 * The Constructor method for this class.
+	 */
 	public LearnController() {
 	}
 
+	/**
+	 * The Constructor method for this class.
+	 * @param view The view
+	 * @param assembler The assembler
+	 */
 	public LearnController(IView view, Assembler assembler) {
 		this.setView(view);
 		this.assembler = assembler;
@@ -67,14 +75,26 @@ public class LearnController extends Controller {
 		initData();
 	}
 
+	/**
+	 * The Constructor method for this class.
+	 * @param view The view
+	 */
 	public LearnController(IView view) {
 		this.setView(view);
 	}
 
+	/**
+	 * Return the assembler.
+	 * @return assembler The assembler
+	 */
 	public Assembler getAssembler() {
 		return assembler;
 	}
 
+	/**
+	 * Set the assembler.
+	 * @param assembler The assembler
+	 */
 	public void setAssembler(Assembler assembler) {
 		this.assembler = assembler;
 		computeBarycenter();
@@ -82,6 +102,7 @@ public class LearnController extends Controller {
 		initData();
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public void init() {
 		this.clearComposers();
@@ -114,6 +135,9 @@ public class LearnController extends Controller {
 		this.addComposer(pointsComposer);
 	}
 
+	/**
+	 * The method initialize the data within the Learn processor works.
+	 */
 	public void initData() {
 		ListIterator<Element> elmIt = assembler.getModel().getElementsList().listIterator();
 		while (elmIt.hasNext()) {
@@ -129,6 +153,7 @@ public class LearnController extends Controller {
 		}
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public Vertex computeBarycenter() {
 		ArrayList<Node> nodes = this.getAssembler().getModel().getNodesList();
@@ -145,6 +170,7 @@ public class LearnController extends Controller {
 		return this.getBarycenter();
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	protected Rectangle2D.Double findMinMax() {
 		ArrayList<Node> nodesList = this.assembler.getModel().getNodesList();
@@ -179,10 +205,20 @@ public class LearnController extends Controller {
 		return r;
 	}
 
+	/**
+	 * Verifies if any draw contains a given point.
+	 * @param p3d The given point
+	 * @return ((ElementsComposer) this.getComposer(ElementsComposer.ELEMENTS_COMPOSER)).containsElements(p3d) The array with elements that contains the given point
+	 */
 	public ArrayList<Element> containsElements(IPoint3d p3d) {
 		return ((ElementsComposer) this.getComposer(ElementsComposer.ELEMENTS_COMPOSER)).containsElements(p3d);
 	}
-
+	
+	/**
+	 * Return all the vertex selected in a element.
+	 * @param element The element which contains the vertex
+	 * @return vertexSelection The vertex selection
+	 */
 	public ArrayList<Vertex> getVertexSelection(Element element) {
 		ArrayList<Vertex> vertexSelection = new ArrayList<Vertex>();
 
@@ -206,6 +242,10 @@ public class LearnController extends Controller {
 		return vertexSelection;
 	}
 
+	/**
+	 * Return all elements selected.
+	 * @return elementsSelection The elements selection
+	 */
 	public ArrayList<Element> getElementsSelection() {
 		ArrayList<Element> elementsSelection = new ArrayList<Element>();
 		for (int count = 0; count < this.getSelections().size(); count++) {
@@ -220,7 +260,11 @@ public class LearnController extends Controller {
 
 		return elementsSelection;
 	}
-
+	
+	/**
+	 * Return all nodes selected.
+	 * @return nodesSelection The nodes selection
+	 */
 	public ArrayList<Node> getNodesSelection() {
 		ArrayList<Node> nodesSelection = new ArrayList<Node>();
 		for (int count = 0; count < this.getSelections().size(); count++) {
@@ -230,7 +274,11 @@ public class LearnController extends Controller {
 		}
 		return nodesSelection;
 	}
-
+	
+	/**
+	 * Return all points selected.
+	 * @return pointsSelection The points selection
+	 */
 	public ArrayList<Vertex> getPointsSelection() {
 		ArrayList<Vertex> pointsSelection = new ArrayList<Vertex>();
 		for (int count = 0; count < this.getSelections().size(); count++) {
@@ -241,14 +289,26 @@ public class LearnController extends Controller {
 		return pointsSelection;
 	}
 
+	/**
+	 * Set a list of points.
+	 * @param points The list of points
+	 */
 	public void setPoints(ArrayList<Vertex> points) {
 		this.points = points;
 	}
 
+	/**
+	 * Return a list of points.
+	 * @return points The points list
+	 */
 	public ArrayList<Vertex> getPoints() {
 		return points;
 	}
 
+	/**
+	 * Adds a point in the list.
+	 * @param point The point to be added
+	 */
 	public void addPoint(Vertex point) {
 		ArrayList<Element> elements = containsElements(point.getCoords());
 		for (int i = 0; i < elements.size(); i++) {
@@ -257,6 +317,10 @@ public class LearnController extends Controller {
 		}
 	}
 
+	/**
+	 * Remove a point from the list.
+	 * @param point The point to be removed.
+	 */
 	public void removePoint(Vertex point) {
 		ArrayList<Element> elements = containsElements(point.getCoords());
 		for (int i = 0; i < elements.size(); i++) {
@@ -265,48 +329,68 @@ public class LearnController extends Controller {
 		}
 	}
 
+	/**
+	 * The method unselect all elements that are selected. 
+	 */
 	public void unSelectAllElements() {
 		this.getComposer(ElementsComposer.ELEMENTS_COMPOSER).unSelectAll();
 	}
 
+	/**
+	 * The method unselect all points that are selected. 
+	 */
 	public void unSelectAllPoints() {
 		this.getComposer(PointsComposer.POINTS_COMPOSER).unSelectAll();
 		this.getComposer(GaussComposer.GAUSS_COMPOSER).unSelectAll();
 		this.getComposer(NodesComposer.NODES_COMPOSER).unSelectAll();
 	}
 
-	public void unSelecAll() {
-	}
-
+	/** {@inheritDoc} */
 	@Override
 	public void add(Object arg0) {
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public Object get(Point2D arg0) {
 		return null;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public boolean isSelected() {
 		return false;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public Point pick(Point arg0) {
 		return null;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public void remove(Object arg0) {
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public void removeAll() {
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public List<ArrayList<Object>> removeSelection() {
 		return null;
+	}
+
+	/**
+	 * Return the element data from INSANE Learn.
+	 * It's a HashMap that the key is the element and the value is
+	 * a ArrayList containing all points, nodes and gauss on the element.
+	 * @return elementsData The element data from INSANE Learn.
+	 */
+	public HashMap<Element, ArrayList<Object>> getElementsData() {
+		return elementsData;
 	}
 }

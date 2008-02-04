@@ -42,6 +42,11 @@ import br.ufmg.dees.insane.ui.rich.learn.controller.NodesComposer;
 import br.ufmg.dees.insane.ui.rich.learn.controller.PointsComposer;
 import br.ufmg.dees.insane.ui.rich.learn.controller.RestraintsComposer;
 
+/**
+ * ComposerPanelSettings is a class that makes the composer settings panel.
+ * @author Fernandez, Luiz Henrique & Pitangueira, Roque
+ * @since January 2008
+ */	
 public class ComposerPanelSettings extends SettingsPanel {
 
 	private static final long serialVersionUID = 1L;
@@ -59,6 +64,10 @@ public class ComposerPanelSettings extends SettingsPanel {
 	private JCheckBox nodalLoadsCheckBox = new JCheckBox();
 	private JCheckBox elementLoadsCheckBox = new JCheckBox();
 
+	/**
+	 * The Constructor method for this class.
+	 * @param parent A Internal Interface Learn.
+	 */
 	public ComposerPanelSettings(InternalInterface parent) {
 		this.parent = parent;
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
@@ -77,6 +86,9 @@ public class ComposerPanelSettings extends SettingsPanel {
 		);
 	}
 
+	/**
+	 * The method to mount the composers panel.
+	 */
 	private void mountComposersPanel() {
 		composersPanel.setBorder(javax.swing.BorderFactory.createTitledBorder(bundle.getString("uiComposersSettingsDialog")));
 
@@ -161,6 +173,8 @@ public class ComposerPanelSettings extends SettingsPanel {
 		);
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void approvedPerform() {
 		parent.getView().getController().getComposer(NodesComposer.NODES_COMPOSER).getVisualizable().setIsOn(nodesCheckBox.isSelected());
 
@@ -178,5 +192,4 @@ public class ComposerPanelSettings extends SettingsPanel {
 
 		parent.getView().getController().getComposer(NodalLoadsComposer.NODAL_LOADS_COMPOSER).getVisualizable().setIsOn(nodalLoadsCheckBox.isSelected());
 	}
-
 }

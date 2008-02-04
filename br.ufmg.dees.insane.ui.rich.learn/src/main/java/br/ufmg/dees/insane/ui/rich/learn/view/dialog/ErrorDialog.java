@@ -32,16 +32,28 @@ import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
 
+/**
+ * ErrorDialog is a class that displays a dialog.
+ * @author Fernandez, Luiz Henrique & Pitangueira, Roque
+ * @since January 2008
+ */	
 public class ErrorDialog {
 	
 	private InternalInterfaceLearn parent;
 	private ResourceBundle bundle;
 	
+	/**
+	 * The Constructor method for this class.
+	 * @param parent A Internal Interface Learn.
+	 */
 	public ErrorDialog(InternalInterfaceLearn parent) {
 		this.parent = parent;
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
 	}
 		
+	/**
+	 * The method that executes and prepares the dialog to be shown.
+	 */
 	public void execute() {
 		JOptionPane.showMessageDialog(parent.getOwner(),
 				bundle.getString("uiMsgError"),

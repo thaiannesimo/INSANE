@@ -26,26 +26,39 @@
 
 package br.ufmg.dees.insane.ui.rich.learn.view.learn_command;
 
+import java.util.ResourceBundle;
+
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.solution.SteadyState;
-import br.ufmg.dees.insane.ui.rich.learn.controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
 
+/**
+ * SolutionCommand is a class responsible to set the environment for solution commands.
+ * @author Fernandez, Luiz Henrique & Pitangueira, Roque
+ * @since January 2008
+ */	
 public class SolutionCommand implements Command {
 
 	private SteadyState sol;
 	private final InternalInterfaceLearn parent;
-
+	
+	/**
+	 * The Constructor method for this class.
+	 * @param parent A Internal Interface Learn.
+	 */
 	public SolutionCommand(InternalInterfaceLearn parent) {
 		this.parent = parent;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void execute() {
+		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
 		
 		if (!parent.isSolved()) {
-			((InsaneInterface) parent.getOwner()).getStatusBar().addText("Processing... please wait.");
+			((InsaneInterface) parent.getOwner()).getStatusBar().addText(bundle.getString("uiMsgProcessing"));
 			long startTime = System.currentTimeMillis();
 			try {
 				sol.execute();
@@ -53,12 +66,10 @@ public class SolutionCommand implements Command {
 				System.out.println("Exception occurred: " + e.getClass());
 			}
 			long endTime = System.currentTimeMillis();
-			((InsaneInterface) parent.getOwner()).getStatusBar().addText("It took " + (endTime - startTime) + " milliseconds to process.");
+			((InsaneInterface) parent.getOwner()).getStatusBar().addText(bundle.getString("uiMsgSolution1") + (endTime - startTime) + bundle.getString("uiMsgSolution2"));
 			parent.setSolved(true);
 		}
 		
-		setVisibleComposers();
-
 		parent.getView().getDrawingArea().setClickedCommand(new DoesNothingCommand());
 		parent.getView().getDrawingArea().setRightClickedCommand(new DoesNothingCommand());
 
@@ -71,21 +82,29 @@ public class SolutionCommand implements Command {
 		parent.getView().getDrawingArea().repaint();
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void undo() {
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void redo() {
 	}
 
+	/**
+	 * Return the solution.
+	 * @return sol The SteadyState
+	 */
 	public SteadyState getSolution() {
 		return sol;
 	}
 
+	/**
+	 * Sets the solution.
+	 * @param sol The solution
+	 */
 	public void setSolution(SteadyState sol) {
 		this.sol = sol;
-	}
-
-	public void setVisibleComposers(){
-		((LearnController) parent.getView().getController()).init();
 	}
 }

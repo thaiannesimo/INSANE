@@ -31,14 +31,25 @@ import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
 import br.ufmg.dees.insane.ui.rich.learn.view.dialog.ErrorDialog;
 import br.ufmg.dees.insane.ui.rich.learn.view.dialog.ModelCompleteNodalForcesDialog;
 
+/**
+ * ModelCompleteNodalForcesCommand is a class responsible to create a dialog with model complete nodal forces matrix.
+ * @author Fernandez, Luiz Henrique & Pitangueira, Roque
+ * @since January 2008
+ */	
 public class ModelCompleteNodalForcesCommand implements Command {
 
 	private InternalInterfaceLearn parent;
 	
+	/**
+	 * The Constructor method for this class.
+	 * @param parent A Internal Interface Learn.
+	 */
     public ModelCompleteNodalForcesCommand(InternalInterfaceLearn parent) {
         this.parent = parent;
     }
-	
+
+	/** {@inheritDoc} */
+	@Override
     public void execute() {
 		try {
 			ModelCompleteNodalForcesDialog dlg = new ModelCompleteNodalForcesDialog(parent);
@@ -50,9 +61,13 @@ public class ModelCompleteNodalForcesCommand implements Command {
 		
 	}
 
+	/** {@inheritDoc} */
+	@Override
     public void undo() {
     }
-    
+
+	/** {@inheritDoc} */
+	@Override
     public void redo() {
     }
 }

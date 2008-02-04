@@ -48,13 +48,16 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.commons.view.SettingsPanel;
 import br.ufmg.dees.insane.commons.visualizable.VertexVisualizable;
 
+/**
+ * PointsSettingsPanel is a class that makes the points settings panel.
+ * @author Fernandez, Luiz Henrique & Pitangueira, Roque
+ * @since January 2008
+ */	
 public class PointsSettingsPanel extends SettingsPanel {
 	
 	private static final long serialVersionUID = 1L;
-	
 	private VertexVisualizable vertexVisualizable;
 	private ResourceBundle bundle;
-	
 	private JPanel labelPanel = new JPanel();
 	private JLabel fontLabel = new JLabel();
 	private JComboBox fontComboBox = new JComboBox();
@@ -66,7 +69,6 @@ public class PointsSettingsPanel extends SettingsPanel {
 	private JCheckBox labelOnCheckBox = new JCheckBox();
 	private JLabel colorLabel = new JLabel();
 	private JButton colorButton = new JButton();
-
 	private JPanel vertexPanel = new JPanel();
 	private JLabel vertexTypeLabel = new JLabel();
 	private JComboBox vertexTypeComboBox = new JComboBox();
@@ -75,6 +77,11 @@ public class PointsSettingsPanel extends SettingsPanel {
 	private JButton colorVertexButton = new JButton();
 	private JLabel colorVertexLabel = new JLabel();
 
+	/**
+	 * The Constructor method for this class.
+	 * @param parent A Internal Interface Learn.
+	 * @param label A label.
+	 */
 	public PointsSettingsPanel(InternalInterface parent, String label) {
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.Commons", parent.getOwner().getLocale());
 		this.vertexVisualizable = ((LearnViewState) parent.getView().getViewState()).getPointVisualizable();
@@ -98,6 +105,9 @@ public class PointsSettingsPanel extends SettingsPanel {
         );
 	}
 
+	/**
+	 * The method to mount the label panel.
+	 */
 	private void mountLabelPanel() {
 		labelPanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("uilabelLabelSettings")));
 		
@@ -230,7 +240,10 @@ public class PointsSettingsPanel extends SettingsPanel {
 																		.addGap(24, 24, 24))
 		);
 	}
-	
+
+	/**
+	 * The method to mount the vertex panel.
+	 */
 	private void mountVertexPanel() {
 		vertexPanel.setBorder(javax.swing.BorderFactory.createTitledBorder(this.getLabel()));
 		
@@ -323,7 +336,9 @@ public class PointsSettingsPanel extends SettingsPanel {
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 	}
-	
+
+	/** {@inheritDoc} */
+	@Override
 	public void approvedPerform() {
 		vertexVisualizable.setLabelFontType((String) fontComboBox.getSelectedItem());
 		

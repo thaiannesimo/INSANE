@@ -31,14 +31,25 @@ import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
 import br.ufmg.dees.insane.ui.rich.learn.view.dialog.ErrorDialog;
 import br.ufmg.dees.insane.ui.rich.learn.view.dialog.ModelCompleteStiffnessDialog;
 
+/**
+ * ModelCompleteStiffnessCommand is a class responsible to create a dialog with model complete stiffness matrix.
+ * @author Fernandez, Luiz Henrique & Pitangueira, Roque
+ * @since January 2008
+ */	
 public class ModelCompleteStiffnessCommand implements Command {
 
 	private InternalInterfaceLearn parent;
 	
+	/**
+	 * The Constructor method for this class.
+	 * @param parent A Internal Interface Learn.
+	 */
 	public ModelCompleteStiffnessCommand(InternalInterfaceLearn parent) {
 		this.parent = parent;
 	}
-	
+
+	/** {@inheritDoc} */
+	@Override
 	public void execute() {
     	try {
     		ModelCompleteStiffnessDialog dlg = new ModelCompleteStiffnessDialog(parent);
@@ -49,10 +60,14 @@ public class ModelCompleteStiffnessCommand implements Command {
 		}
 		
 	}
-	
+
+	/** {@inheritDoc} */
+	@Override
 	public void undo() {
 	}
-	
+
+	/** {@inheritDoc} */
+	@Override
 	public void redo() {
 	}
 }

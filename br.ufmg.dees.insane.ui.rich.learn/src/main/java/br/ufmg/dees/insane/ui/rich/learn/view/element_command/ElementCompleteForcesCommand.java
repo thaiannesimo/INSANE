@@ -35,14 +35,25 @@ import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
 import br.ufmg.dees.insane.ui.rich.learn.view.dialog.ElementCompleteForcesDialog;
 import br.ufmg.dees.insane.ui.rich.learn.view.dialog.ErrorDialog;
 
+/**
+ * ElementCompleteForcesCommand is a class responsible to create a dialog with element complete forces matrix.
+ * @author Fernandez, Luiz Henrique & Pitangueira, Roque
+ * @since January 2008
+ */	
 public class ElementCompleteForcesCommand implements Command {
 
 	private InternalInterfaceLearn parent;
 	
+	/**
+	 * The Constructor method for this class.
+	 * @param parent A Internal Interface Learn.
+	 */
     public ElementCompleteForcesCommand(InternalInterfaceLearn parent) {
         this.parent = parent;
     }
-	
+
+	/** {@inheritDoc} */
+	@Override
     public void execute() {
     	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
 		
@@ -63,10 +74,14 @@ public class ElementCompleteForcesCommand implements Command {
 		}
 		((InsaneInterface) parent.getOwner()).getStatusBar().addText(bundle.getString("uiMsgCommand"));
 	}
-    
+
+	/** {@inheritDoc} */
+	@Override
     public void undo() {
     }
-    
+
+	/** {@inheritDoc} */
+	@Override
     public void redo() {
     }
 }

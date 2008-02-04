@@ -34,12 +34,20 @@ import br.ufmg.dees.insane.commons.view.ViewState;
 import br.ufmg.dees.insane.commons.visualizable.NodalLoadVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.VertexVisualizable;
 
+/**
+ * This class defines the Learn View State.
+ * @author Fernandez, Luiz Henrique & Pitangueira, Roque
+ * @since January 2008
+ */	
 public class LearnViewState extends ViewState implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 	private final VertexVisualizable pointVisualizable = new VertexVisualizable();
 	private final NodalLoadVisualizable equationsVisualizable = new NodalLoadVisualizable();
 
+	/**
+	 * The Constructor method for this class.
+	 */
 	public LearnViewState() {
 		super.setBgcolor(Color.BLACK);
 		super.setGridColor(Color.WHITE);
@@ -92,10 +100,18 @@ public class LearnViewState extends ViewState implements Serializable {
 		this.pointVisualizable.setLabelColor(Color.GREEN);
 	}
 
+	/**
+	 * Return the Point Visualizable.
+	 * @return pointVisualizable The pointVisualizable
+	 */
 	public VertexVisualizable getPointVisualizable() {
 		return pointVisualizable;
 	}
 
+	/**
+	 * Return the Equations Visualizable.
+	 * @return equationsVisualizable The equationsVisualizable
+	 */
 	public NodalLoadVisualizable getEquationsVisualizable() {
 		return equationsVisualizable;
 	}

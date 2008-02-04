@@ -35,14 +35,25 @@ import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
 import br.ufmg.dees.insane.ui.rich.learn.view.dialog.ErrorDialog;
 import br.ufmg.dees.insane.ui.rich.learn.view.dialog.FrameElementLocalStiffnessDialog;
 
+/**
+ * FrameElementLocalStiffnessCommand is a class responsible to create a dialog with frame element local stiffness matrix.
+ * @author Fernandez, Luiz Henrique & Pitangueira, Roque
+ * @since January 2008
+ */	
 public class FrameElementLocalStiffnessCommand implements Command {
 	
 	private InternalInterfaceLearn parent;
 	
+	/**
+	 * The Constructor method for this class.
+	 * @param parent A Internal Interface Learn.
+	 */
     public FrameElementLocalStiffnessCommand(InternalInterfaceLearn parent) {
         this.parent = parent;
     }
-	
+
+	/** {@inheritDoc} */
+	@Override
     public void execute() {
     	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
 		
@@ -64,10 +75,14 @@ public class FrameElementLocalStiffnessCommand implements Command {
 		
 		((InsaneInterface) parent.getOwner()).getStatusBar().addText(bundle.getString("uiMsgCommand"));
 	}
-    
+
+	/** {@inheritDoc} */
+	@Override
     public void undo() {
     }
-    
+
+	/** {@inheritDoc} */
+	@Override
     public void redo() {
     }
 }

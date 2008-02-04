@@ -40,6 +40,11 @@ import br.ufmg.dees.insane.draw.AxisDrawLocal;
 import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.util.IPoint3d;
 
+/**
+ * AxisComposer is a class responsible to compose the axis.
+ * @author Fernandez, Luiz Henrique & Pitangueira, Roque
+ * @since January 2008
+ */	
 public class AxisComposer implements Composable {
 
 	private IView view;
@@ -47,34 +52,45 @@ public class AxisComposer implements Composable {
 	private ArrayList<Draw> axis  = new ArrayList<Draw>();
 	public static final String AXIS_COMPOSER = "AXIS_COMPOSER";
 
+	/**
+	 * The Constructor method for this class.
+	 */
 	public AxisComposer() {
 	}
 
+	/**
+	 * The Constructor method for this class.
+	 * @param view The view
+	 */
 	public AxisComposer(IView view) {
 		this.view = view;
 		this.axisVisualizable = view.getViewState().getAxisVisualizable();
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void compose() {
 		axis = new ArrayList<Draw>();
 		double x, y, z;
 
-        if (view.getViewState().getAxisAtBaricenter()) {
-            x = view.getController().getBarycenter().getCoords().getX();
-            y = view.getController().getBarycenter().getCoords().getY();
-            z = view.getController().getBarycenter().getCoords().getZ();
-        } else {
-            x = view.getViewState().getAxisXPosition();
-            y = view.getViewState().getAxisYPosition();
-            z = view.getViewState().getAxisZPosition();
-        }
+		if (view.getViewState().getAxisAtBaricenter()) {
+			x = view.getController().getBarycenter().getCoords().getX();
+			y = view.getController().getBarycenter().getCoords().getY();
+			z = view.getController().getBarycenter().getCoords().getZ();
+		} else {
+			x = view.getViewState().getAxisXPosition();
+			y = view.getViewState().getAxisYPosition();
+			z = view.getViewState().getAxisZPosition();
+		}
 
-        IPoint3d pt = new IPoint3d(x, y, z);
-        
-        AxisDrawLocal axisDraw = new AxisDrawLocal(pt, this.view, pt);
-        axis.add(axisDraw);
+		IPoint3d pt = new IPoint3d(x, y, z);
+
+		AxisDrawLocal axisDraw = new AxisDrawLocal(pt, this.view, pt);
+		axis.add(axisDraw);
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void draw(Graphics2D g) {
 		ListIterator<Draw> pts = axis.listIterator();
 		while (pts.hasNext()) {
@@ -84,41 +100,66 @@ public class AxisComposer implements Composable {
 		}
 
 	}
-	
+
+	/** {@inheritDoc} */
+	@Override
 	public void select(Point p) {
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void selectAll() {
 	}
 
+	/**
+	 * Verifies if any draw contains a given point.
+	 * @param p2d The given point
+	 * @return true if contains and false if else
+	 */
 	public boolean contains(Point2D p2d) {
 		return false;
 	}
 
+	/**
+	 * Return the view.
+	 * @return view The view
+	 */
 	public IView getView() {
 		return view;
 	}
 
+	/**
+	 * Set the view.
+	 * @param view The view
+	 */
 	public void setView(IView view) {
 		this.view = view;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public String getLabel() {
 		return AxisComposer.AXIS_COMPOSER;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public boolean contains(IPoint3d arg0) {
 		return false;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void unSelectAll() {
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public Visualizable getVisualizable() {
 		return axisVisualizable;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public void setVisualizable(Visualizable visualizable) {
 		this.axisVisualizable = (AxisVisualizable) visualizable;		

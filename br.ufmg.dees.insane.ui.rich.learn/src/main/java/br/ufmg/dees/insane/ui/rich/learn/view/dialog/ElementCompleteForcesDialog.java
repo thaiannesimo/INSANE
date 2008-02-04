@@ -35,28 +35,42 @@ import java.util.ResourceBundle;
 import javax.swing.BorderFactory;
 import javax.swing.SwingConstants;
 
-import PROVISORIO.HypothesisPanel;
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.dialogs.TabbedDialog;
 import br.ufmg.dees.insane.commons.view.MatrixPanel;
 import br.ufmg.dees.insane.model.femModel.element.Element;
+import br.ufmg.dees.insane.model.femModel.node.ElementNode;
+import br.ufmg.dees.insane.model.femModel.node.Node;
+import br.ufmg.dees.insane.ui.rich.learn.auxiliary.HypothesisPanel;
 import br.ufmg.dees.insane.ui.rich.learn.controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
 import br.ufmg.dees.insane.util.IVector;
 import br.ufmg.dees.insane.util.MismatchedSizeException;
 
+/**
+ * ElementCompleteForcesDialog is a class that displays a dialog.
+ * @author Fernandez, Luiz Henrique & Pitangueira, Roque
+ * @since January 2008
+ */	
 public class ElementCompleteForcesDialog {
 
 	private InternalInterfaceLearn parent;
 	private TabbedDialog dialog = new TabbedDialog();
 	private ResourceBundle bundle;
 
+	/**
+	 * The Constructor method for this class.
+	 * @param parent A Internal Interface Learn.
+	 */
 	public ElementCompleteForcesDialog(InternalInterfaceLearn parent) {
 		this.parent = parent;
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
 		execute();
 	}
 
+	/**
+	 * The method that executes and prepares the dialog to be shown.
+	 */
 	private void execute() {
 		ListIterator<Element> elmIt = ((LearnController) parent.getView().getController()).getElementsSelection().listIterator();
 		while (elmIt.hasNext()) {
@@ -70,6 +84,18 @@ public class ElementCompleteForcesDialog {
 			} catch (Exception e) {
 				e.printStackTrace();
 			}
+			
+			double[] nodalForces = new double[elm.getIncidence().size() * elm.getIncidence().get(0).getNumberOfDegreesOfFreedom()];
+			int count = 0;
+			ListIterator<ElementNode> nodeIt = elm.getIncidence().listIterator();
+			while (nodeIt.hasNext()) {
+				Node node = nodeIt.next();
+				for (int i = 0; i < node.getNodeValues(Node.DUAL_VARIABLE).getDoublePointValue().size(); i++) {
+					nodalForces[count] = node.getNodeValues(Node.DUAL_VARIABLE).getDoublePointValue().get(i);
+					count++;
+				}
+			}
+			fe.add(new IVector(nodalForces));
 
 			DecimalField[][] feField = new DecimalField[fe.getSize()][1];
 			for (int i = 0; i < fe.getSize(); i++) {
@@ -85,10 +111,17 @@ public class ElementCompleteForcesDialog {
 		}
 	}
 
+	/**
+	 * The method that shows the dialog.
+	 */
 	public void showDialog() {
 		dialog.showDialog(parent, bundle.getString("uiElementCompleteForcesDialog"));
 	}
 
+	/**
+	 * The method return a NumberFormat.
+	 * @return fmt The Number Format.
+	 */
 	private NumberFormat formatNumber() {
 		DecimalFormat fmt = new DecimalFormat();
 		DecimalFormatSymbols fsym = new DecimalFormatSymbols();
@@ -98,6 +131,10 @@ public class ElementCompleteForcesDialog {
 		return fmt;
 	}
 	
+	/**
+	 * The method that return the number of tabs in the dialog.
+	 * @return The number of tabs in the dialog.
+	 */
 	public int getNumberOfTabs() {
 		return dialog.getTablePane().getTabCount();
 	}

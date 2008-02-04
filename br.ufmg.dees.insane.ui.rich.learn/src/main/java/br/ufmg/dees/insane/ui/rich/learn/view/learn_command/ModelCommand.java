@@ -31,21 +31,29 @@ import java.util.ResourceBundle;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.ui.rich.learn.controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
 
+/**
+ * ModelCommand is a class responsible to set the environment for model commands.
+ * @author Fernandez, Luiz Henrique & Pitangueira, Roque
+ * @since January 2008
+ */	
 public class ModelCommand implements Command, Cloneable {
 	
     private InternalInterfaceLearn parent;
-
+	
+	/**
+	 * The Constructor method for this class.
+	 * @param parent A Internal Interface Learn.
+	 */
     public ModelCommand(InternalInterfaceLearn parent) {
         this.parent = parent;
     }
 
+	/** {@inheritDoc} */
+	@Override
     public void execute() {
     	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
-    	
-    	setVisibleComposers();
     	
     	parent.getView().getDrawingArea().setClickedCommand(new DoesNothingCommand());
     	parent.getView().getDrawingArea().setRightClickedCommand(new DoesNothingCommand());
@@ -59,22 +67,13 @@ public class ModelCommand implements Command, Cloneable {
     	((InsaneInterface) parent.getOwner()).getStatusBar().addText(bundle.getString("uiMsgCommand"));
 	}
 
+	/** {@inheritDoc} */
+	@Override
     public void redo() {
     }
 
+	/** {@inheritDoc} */
+	@Override
     public void undo() {
     }
-
-	public Object clone() {
-        try {
-        	ModelCommand cmd = (ModelCommand) super.clone();
-			return cmd;
-        } catch (CloneNotSupportedException e) {
-            throw new Error("Clonning ERROR - This should never happen!");
-        }
-    }    
-	
-	public void setVisibleComposers() {
-		((LearnController) parent.getView().getController()).init();
-	}
 }

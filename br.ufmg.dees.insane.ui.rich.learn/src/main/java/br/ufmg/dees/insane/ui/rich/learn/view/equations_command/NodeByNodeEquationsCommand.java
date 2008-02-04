@@ -33,15 +33,25 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.ui.rich.learn.controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
 
+/**
+ * NodeByNodeEquationsCommand is a class responsible to number the equations by the selection of the user.
+ * @author Fernandez, Luiz Henrique & Pitangueira, Roque
+ * @since January 2008
+ */	
 public class NodeByNodeEquationsCommand implements Command {
 
-	
 	private InternalInterfaceLearn parent;
-
+	
+	/**
+	 * The Constructor method for this class.
+	 * @param parent A Internal Interface Learn.
+	 */
     public NodeByNodeEquationsCommand(InternalInterfaceLearn parent) {
         this.parent = parent;
     }
 
+	/** {@inheritDoc} */
+	@Override
     public void execute() {
     	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
 		
@@ -57,9 +67,13 @@ public class NodeByNodeEquationsCommand implements Command {
 		}
 	}
 
+	/** {@inheritDoc} */
+	@Override
     public void undo() {
     }
 
+	/** {@inheritDoc} */
+	@Override
     public void redo() {
     }
 }

@@ -33,14 +33,25 @@ import br.ufmg.dees.insane.commons.command.SelectCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
 import br.ufmg.dees.insane.ui.rich.learn.view.LearnViewState;
 
+/**
+ * SetSelectPointsCommand is a command that pre-sets the configuration for selecting points.
+ * @author Fernandez, Luiz Henrique & Pitangueira, Roque
+ * @since January 2008
+ */	
 public class SetSelectPointsCommand implements Command {
 
 	private InternalInterfaceLearn parent;
-
+	
+	/**
+	 * The Constructor method for this class.
+	 * @param parent A Internal Interface Learn.
+	 */
     public SetSelectPointsCommand(InternalInterfaceLearn parent) {
         this.parent = parent;
     }
 
+	/** {@inheritDoc} */
+	@Override
     public void execute() {
     	parent.getView().getViewState().getDegenerationVisualizable().setSelectable(true);
     	parent.getView().getViewState().getVertexVisualizable().setSelectable(true);
@@ -51,10 +62,14 @@ public class SetSelectPointsCommand implements Command {
 		parent.getView().getDrawingArea().setRightClickedCommand(new CancelCommand(parent));
 		parent.getView().getDrawingArea().setClickedCommand(new SelectCommand(parent));
 	}
-    	
+
+	/** {@inheritDoc} */
+	@Override
     public void undo() {
     }
 
+	/** {@inheritDoc} */
+	@Override
     public void redo() {
     }
 }

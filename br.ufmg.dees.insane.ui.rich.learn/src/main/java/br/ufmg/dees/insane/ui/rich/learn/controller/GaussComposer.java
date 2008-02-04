@@ -48,6 +48,11 @@ import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.IVector;
 
+/**
+ * GaussComposer is a class responsible to compose the gauss.
+ * @author Fernandez, Luiz Henrique & Pitangueira, Roque
+ * @since January 2008
+ */	
 public class GaussComposer implements Composable {
 
 	private Assembler assembler;
@@ -56,15 +61,25 @@ public class GaussComposer implements Composable {
 	private DegenerationVisualizable degenerationVisualizable;
 	public static final String GAUSS_COMPOSER = "GAUSS_COMPOSER";
 
+	/**
+	 * The Constructor method for this class.
+	 */
 	public GaussComposer() {
 	}
 
+	/**
+	 * The Constructor method for this class.
+	 * @param view The view
+	 * @param assembler The assembler
+	 */
 	public GaussComposer(IView view, Assembler assembler) {
 		this.view = view;
 		this.assembler = assembler;
 		this.degenerationVisualizable = view.getViewState().getDegenerationVisualizable();
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void compose() {
 		gaussMarks = new ArrayList<Draw>();
 		Iterator<Element> elms = ((FemModel) assembler.getModel()).getElementsList().iterator();
@@ -92,7 +107,12 @@ public class GaussComposer implements Composable {
 			}
 		}	
 	}
-
+	
+	/**
+	 * The method that transform a point.
+	 * @param p3d The first point
+	 * @return this.view.getDrawingArea().getViewPoint(new Point2D.Double(x, y)) The resulting point
+	 */
 	private Point transform(IPoint3d p3d) {
 		IMatrix m = view.getViewState().getGeoTransform().getMatrix();
 		IMatrix pt = new IMatrix(1, 4);
@@ -107,6 +127,8 @@ public class GaussComposer implements Composable {
 		return this.view.getDrawingArea().getViewPoint(new Point2D.Double(x, y));
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void draw(Graphics2D g) {
 		ListIterator<Draw> pts = gaussMarks.listIterator();
 		while (pts.hasNext()) {
@@ -126,10 +148,17 @@ public class GaussComposer implements Composable {
 		}
 	}
 
-	public boolean contains(Point2D arg0) {
+	/**
+	 * Verifies if any draw contains a given point.
+	 * @param p2d The given point
+	 * @return true if contains and false if else
+	 */
+	public boolean contains(Point2D p2d) {
 		return false;
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void select(Point p) {
 		if (degenerationVisualizable.isSelectable()) {
 			ListIterator<Draw> gaussDrawIt = gaussMarks.listIterator();
@@ -148,6 +177,8 @@ public class GaussComposer implements Composable {
 		}
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void selectAll() {
 		ListIterator<Draw> pts = gaussMarks.listIterator();
 		while (pts.hasNext()) {
@@ -157,15 +188,19 @@ public class GaussComposer implements Composable {
 		}
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public String getLabel() {
 		return GaussComposer.GAUSS_COMPOSER;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public boolean contains(IPoint3d arg0) {
 		return false;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public void unSelectAll() {
 		ListIterator<Draw> pts = gaussMarks.listIterator();
@@ -176,11 +211,13 @@ public class GaussComposer implements Composable {
 		}
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public Visualizable getVisualizable() {
 		return degenerationVisualizable;
 	}
 
+	/** {@inheritDoc} */
 	@Override
 	public void setVisualizable(Visualizable visualizable) {
 		this.degenerationVisualizable = (DegenerationVisualizable) visualizable;

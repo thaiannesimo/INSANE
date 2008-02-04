@@ -33,27 +33,38 @@ import java.io.ObjectInputStream;
 
 import javax.swing.JFileChooser;
 
-import PROVISORIO.LearnFile;
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.assembler.FemAssembler;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
+import br.ufmg.dees.insane.ui.rich.learn.auxiliary.LearnFile;
 import br.ufmg.dees.insane.ui.rich.learn.controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
 import br.ufmg.dees.insane.ui.rich.learn.view.LearnViewState;
 
+/**
+ * OpenLearnCommand is a command for opening learn files.
+ * @author Fernandez, Luiz Henrique & Pitangueira, Roque
+ * @since January 2008
+ */	
 public class OpenLearnCommand implements Command {
 
 	private InsaneInternalInterface parent;
 	private JFileChooser fileChooser = new JFileChooser();
 	private ExtensionFileFilter filter = new ExtensionFileFilter(new String[]{"learn"}, "INSANE Files");
-
+	
+	/**
+	 * The Constructor method for this class.
+	 * @param parent A Internal Interface Learn.
+	 */
 	public OpenLearnCommand(InsaneInternalInterface parent) {
 		this.parent = parent;
 		fileChooser.setFileFilter(filter);
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void execute() {
 		fileChooser.setDialogTitle("Open INSANE-Learn File");
 		if (fileChooser.showDialog(parent.getOwner(), null) == JFileChooser.APPROVE_OPTION) {
@@ -87,9 +98,13 @@ public class OpenLearnCommand implements Command {
 		}
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void undo() {
 	}
 
+	/** {@inheritDoc} */
+	@Override
 	public void redo() {
 	}
 }

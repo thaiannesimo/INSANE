@@ -284,6 +284,7 @@ public class ElementLoadDraw extends Draw {
 			if (key.equals("Dx")) {
 				IPoint3d pnt = ((IValue.PontualValue) this.getValue()).getPoint();
 				NodalLoadDraw draw = new NodalLoadDraw.FX(pnt, this.getView(), pnt);
+				draw.setLoadColor(this.getLoadColor());
 				draw.setAngles(this.getAngles());
 				draw.draw(g);
 			}
