@@ -250,7 +250,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 
 	// Menu View
 	private static JMenu menuView = new JMenu("View");
-	private static CmdMenu itemModelsSelection = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MdlView.gif")));
+	private static CmdMenu itemModelsSelection = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MDSelection.gif")));
 	private static CmdMenu itemDisplay = new CmdMenu("Display");
 	private static JMenu menuZoom = new JMenu("Zoom");
 	private static CmdMenu itemWindow = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Zoom16.gif")));
@@ -310,26 +310,26 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 	private static CmdButton selectButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Selection.gif")));
 	private static CmdButton nodeSelectButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionV16.gif")));
 	private static CmdButton elementSelectButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionF16.gif")));
-	private static CmdButton degenerationSelectButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionV16.gif")));
+	private static CmdButton degenerationSelectButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/GaussPoint.gif")));
 	private static CmdButton clearSelectionButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionClear16.gif")));
 
 	// ToolBar Show
 	private static JToolBar showToolBar = new JToolBar();
-	private static CmdButton showNodesButton = new CmdButton("N");
-	private static CmdButton showElementsButton = new CmdButton("E");
-	private static CmdButton showDegenerationsButton = new CmdButton("D");
-	private static CmdButton showMeshButton = new CmdButton("M");
-	private static CmdButton showRestraintsButton = new CmdButton("R");
-	private static CmdButton showNodalLoadsButton = new CmdButton("LN");
-	private static CmdButton showElementLoadsButton = new CmdButton("LE");
-	private static CmdButton showNodesLabelButton = new CmdButton("NL");
-	private static CmdButton showNodesCoordsButton = new CmdButton("NC");
-	private static CmdButton showElementsLabelsButton = new CmdButton("EL");
-	private static CmdButton showAllButton = new CmdButton("A");
-	private static CmdButton showDefaultButton = new CmdButton("Df");
-	private static CmdButton showSelectionButton = new CmdButton("Sl");
-	private static CmdButton showRestoreSelectionButton = new CmdButton("As");
-	private static CmdButton hideSelectionButton = new CmdButton("Rd");
+	private static CmdButton showNodesButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowNodes.gif")));
+	private static CmdButton showElementsButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowElement.gif")));
+	private static CmdButton showDegenerationsButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowGaussPoint.gif")));
+	private static CmdButton showMeshButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowMesh.gif")));
+	private static CmdButton showRestraintsButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowRestraint.gif")));
+	private static CmdButton showNodalLoadsButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowNodalLoad.gif")));
+	private static CmdButton showElementLoadsButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowElementLoad.gif")));
+	private static CmdButton showNodesLabelButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowNodesLabel.gif")));
+	private static CmdButton showNodesCoordsButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowNodesCoord.gif")));
+	private static CmdButton showElementsLabelsButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowElementLabel.gif")));
+	private static CmdButton showAllButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowAll.gif")));
+	private static CmdButton showDefaultButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowDefault.gif")));
+	private static CmdButton showSelectionButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowSelection.gif")));
+	private static CmdButton showRestoreSelectionButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectAll.gif")));
+	private static CmdButton hideSelectionButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/HideSelection.gif")));
 	private static CmdButton distortButton = new CmdButton("Ds");
 
 	// Tool bar zoom
@@ -349,7 +349,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 	private static CmdButton yzPlanButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Project-YZ.gif")));
 	private static CmdButton isoSEButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Iso-SE.gif")));
 	private static CmdButton isoSWButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Iso-SW.gif")));
-	private static CmdButton perspectiveButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Perspective.gif")));
+	private static CmdButton perspectiveButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PerspectivePlate.gif")));
 	private static CmdButton xRotationButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateX.gif")));
 	private static CmdButton yRotationButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateY.gif")));
 	private static CmdButton zRotationButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateZ.gif")));
@@ -357,20 +357,25 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 	private static DecimalField setMoveStepField = new DecimalField();
 
 	private static JToolBar stepModeToolBar = new JToolBar();
-	private static CmdButton nextStepButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/NextStep.gif")));
+	private static CmdButton nextStepButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ArrowRight.gif")));
 	private static DecimalField currentStepField = new DecimalField();
-	private static CmdButton previousStepButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PrevStep.gif")));
+	private static CmdButton previousStepButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ArrowLeft.gif")));
 	private static CmdButton goToStepButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/GoToStep.gif")));
 	private static DecimalField setStepField = new DecimalField();
 	private static CmdButton startButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Play.gif")));
 	private static CmdButton stopButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Stop.gif")));
 
 	private static JToolBar resultsToolBar = new JToolBar();
-	private static CmdButton nodalResultsButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Stress.gif")));
-	private static CmdButton elementsResultsButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/StressElement.gif")));
-	private static CmdButton meshStateButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Deform.gif")));
+	private static CmdButton nodalResultsButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/StressRes.gif")));
+	private static CmdButton nodalVectorButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Vector.gif")));
+	private static CmdButton nodalTensorButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Tensor.gif")));
+	private static CmdButton elementsResultsButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/StressElementRes.gif")));
+	private static CmdButton elementsVectorButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/VectorElement.gif")));
+	private static CmdButton elementsTensorButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/TensorElement.gif")));
+	private static CmdButton elementsDiscontinuousResultsButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/StressDicon.gif")));
+	private static CmdButton meshStateButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MeshState.gif")));
 	private static CmdButton graphButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/graph.gif")));
-	private static CmdButton infoButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Information24.gif")));
+	private static CmdButton infoButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ListInformation.gif")));
 
 	private static JToolBar mouseToolBar = new JToolBar();
 	private static CmdButton moveButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PanOpenIcon.gif")));
@@ -382,7 +387,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 	private static CmdButton open = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Open16.gif")));
 	private static CmdButton save = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Save16.gif")));
 	private static CmdButton saveAs = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SaveAs16.gif")));
-	private static CmdButton modelSelectionButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MdlView.gif")));
+	private static CmdButton modelSelectionButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MDSelection.gif")));
 
 	private static JLabel angle = new JLabel("Angle:");
 
@@ -902,11 +907,6 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 		// Setting resultsToolBar
 		resultsToolBar.removeAll();
 		resultsToolBar.setFloatable(true);
-		resultsToolBar.setRollover(true);
-		resultsToolBar.setSize(170, 30);
-		resultsToolBar.setMinimumSize(new Dimension(170, 30));
-		resultsToolBar.setMaximumSize(new Dimension(170, 30));
-		resultsToolBar.setPreferredSize(new Dimension(170, 30));
 
 		resultsToolBar.add(nodalResultsButton);
 		setDimensionButtons(nodalResultsButton);
@@ -915,6 +915,22 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 		nodalResultsButton.removeListeners();
 		nodalResultsButton.addActionListener(this);
 
+		resultsToolBar.add(nodalVectorButton);
+		setDimensionButtons(nodalVectorButton);
+		nodalVectorButton.setToolTipText("Nodal Vector Results");
+		nodalVectorButton.setCommand(vectorsResultsNodalsCmd);
+		nodalVectorButton.removeListeners();
+		nodalVectorButton.addActionListener(this);
+
+		resultsToolBar.add(nodalTensorButton);
+		setDimensionButtons(nodalTensorButton);
+		nodalTensorButton.setToolTipText("Nodal Tensor Results");
+		nodalTensorButton.setCommand(eigevaluesNodalsCmd);
+		nodalTensorButton.removeListeners();
+		nodalTensorButton.addActionListener(this);
+	
+		resultsToolBar.addSeparator();
+		
 		resultsToolBar.add(elementsResultsButton);
 		setDimensionButtons(elementsResultsButton);
 		elementsResultsButton.setToolTipText("Element Results");
@@ -922,6 +938,27 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 		elementsResultsButton.removeListeners();
 		elementsResultsButton.addActionListener(this);
 
+		resultsToolBar.add(elementsVectorButton);
+		setDimensionButtons(elementsVectorButton);
+		elementsVectorButton.setToolTipText("Element Results");
+		elementsVectorButton.setCommand(vectorsResultsElementssCmd);
+		elementsVectorButton.removeListeners();
+		elementsVectorButton.addActionListener(this);
+
+		resultsToolBar.add(elementsTensorButton);
+		setDimensionButtons(elementsTensorButton);
+		elementsTensorButton.setToolTipText("Element Results");
+		elementsTensorButton.setCommand(eigevaluesElementsCmd);
+		elementsTensorButton.removeListeners();
+		elementsTensorButton.addActionListener(this);
+
+		resultsToolBar.add(elementsDiscontinuousResultsButton);
+		setDimensionButtons(elementsDiscontinuousResultsButton);
+		elementsDiscontinuousResultsButton.setToolTipText("Discontinuous Results");
+		elementsDiscontinuousResultsButton.setCommand(discontinuosElementsPlotContoursCmd);
+		elementsDiscontinuousResultsButton.removeListeners();
+		elementsDiscontinuousResultsButton.addActionListener(this);
+		
 		resultsToolBar.add(meshStateButton);
 		setDimensionButtons(meshStateButton);
 		meshStateButton.setToolTipText("Mesh State");
@@ -1330,8 +1367,10 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 		showElementsLabelsButton.removeListeners();
 		showElementsLabelsButton.addActionListener(this);
 
+		showToolBar.addSeparator();
+		
 		showToolBar.add(showAllButton);
-		showAllButton.setBackground(Color.orange);
+	//	showAllButton.setBackground(Color.orange);
 		setDimensionButtons(showAllButton);
 		showAllButton.setToolTipText("Show All");
 		showAllButton.setCommand(showAllCmd);
@@ -1339,15 +1378,17 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 		showAllButton.addActionListener(this);
 
 		showToolBar.add(showDefaultButton);
-		showDefaultButton.setBackground(Color.orange);
+		//showDefaultButton.setBackground(Color.orange);
 		setDimensionButtons(showDefaultButton);
 		showDefaultButton.setToolTipText("Show Default");
 		showDefaultButton.setCommand(showDefaultCmd);
 		showDefaultButton.removeListeners();
 		showDefaultButton.addActionListener(this);
 
+		showToolBar.addSeparator();
+		
 		showToolBar.add(showSelectionButton);
-		showSelectionButton.setBackground(new Color(153, 153, 255));
+		//showSelectionButton.setBackground(new Color(153, 153, 255));
 		setDimensionButtons(showSelectionButton);
 		showSelectionButton.setToolTipText("Show Selection");
 		showSelectionButton.setCommand(showSelectionCmd);
@@ -1355,7 +1396,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 		showSelectionButton.addActionListener(this);
 
 		showToolBar.add(showRestoreSelectionButton);
-		showRestoreSelectionButton.setBackground(new Color(153, 153, 255));
+		//showRestoreSelectionButton.setBackground(new Color(153, 153, 255));
 		setDimensionButtons(showRestoreSelectionButton);
 		showRestoreSelectionButton.setToolTipText("Restore");
 		showRestoreSelectionButton.setCommand(showRestoreSelectionCmd);
@@ -1363,9 +1404,9 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 		showRestoreSelectionButton.addActionListener(this);
 
 		showToolBar.add(hideSelectionButton);
-		hideSelectionButton.setBackground(new Color(153, 153, 255));
+		//hideSelectionButton.setBackground(new Color(153, 153, 255));
 		setDimensionButtons(hideSelectionButton);
-		hideSelectionButton.setToolTipText("Ride Selection");
+		hideSelectionButton.setToolTipText("Hide Selection");
 		hideSelectionButton.setCommand(hideSelectionCmd);
 		hideSelectionButton.removeListeners();
 		hideSelectionButton.addActionListener(this);

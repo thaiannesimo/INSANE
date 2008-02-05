@@ -39,13 +39,13 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
  */
 public class SetScaleMouseCommand implements Command {
 	
-	private InternalInterface parent;
+	private InternalInterface intFrame;
 	
 	/** Creates new GridCommand.
 	 * @param parent The parent InternalInterface
 	 */
 	public SetScaleMouseCommand(InternalInterface parent) {
-		this.parent = parent;
+		this.intFrame = parent;
 	}
 	
 	/**
@@ -53,17 +53,16 @@ public class SetScaleMouseCommand implements Command {
 	 * Prepares the Interface to receive data to add lines.
 	 */
 	public void execute() {
-		this.parent = (InternalInterface) parent.getOwner().getDesktop().getSelectedFrame();
 		Image img = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ScaleCursor16.gif"));
 		try {
-			parent.getView().getDrawingArea().setCursor(Toolkit.getDefaultToolkit().createCustomCursor(img, new Point(0, 0), new String()));
+			intFrame.getView().getDrawingArea().setCursor(Toolkit.getDefaultToolkit().createCustomCursor(img, new Point(0, 0), new String()));
 		} catch (IndexOutOfBoundsException obe) {
 			System.out.println(obe.toString());
 		}
-		parent.getView().getDrawingArea().setPressedCommand(new DoesNothingCommand());
-		parent.getView().getDrawingArea().setDraggedCommand(new ScaleMouseCommand(parent));
-		parent.getView().getDrawingArea().setReleasedCommand(new SetScaleMouseCommand(parent));
-		SetRelasedMouseCommand rlsCmd = new SetRelasedMouseCommand(parent, new SetScaleMouseCommand(parent));
+		intFrame.getView().getDrawingArea().setPressedCommand(new DoesNothingCommand());
+		intFrame.getView().getDrawingArea().setDraggedCommand(new ScaleMouseCommand(intFrame));
+		intFrame.getView().getDrawingArea().setReleasedCommand(new SetScaleMouseCommand(intFrame));
+		SetRelasedMouseCommand rlsCmd = new SetRelasedMouseCommand(intFrame, new SetScaleMouseCommand(intFrame));
 		rlsCmd.execute();
 	}
 	

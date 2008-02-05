@@ -467,10 +467,10 @@ public class ParserMeshToFem {
 			String faceType 				= (String) face.getValue("FACETYPE");
 			String shapeTxt 				= (String) face.getValue("SHAPE");
 			ArrayList<String> incidList 	= (ArrayList<String>) face.getValue("INCIDENCE");
-			ArrayList<String> intVertex 	= (ArrayList<String>) face.getValue("INTVERTEX");
+			//ArrayList<String> intVertex 	= (ArrayList<String>) face.getValue("INTVERTEX");
 			String anModelTxt				= (String) face.getValue("ANALYSISMODEL");
 			String degenTxt 				= (String) face.getValue("CROSSSECTION");
-			String constitutModelTxt		= (String) face.getValue("CONSTMODEL");
+			//String constitutModelTxt		= (String) face.getValue("CONSTMODEL");
 			
 			// incluir if/else para criar modelo constitutivo
 

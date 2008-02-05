@@ -369,13 +369,6 @@ public class UiRichPostp extends ListResourceBundle {
 		{"dlgVerticesSettingsView", "View"},
 		{"dlgOK9", "OK"},
 		{"dlgCancel9", "Cancel"},
-		
-		
-		
-		
-		
-		
 	
 	}; // END OF LOCALIZED KEY/VALUE PAIRS
-
 }

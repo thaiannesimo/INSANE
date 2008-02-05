@@ -39,7 +39,7 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
  */
 public class SetMoveMouseCommand implements Command {
 
-	private InternalInterface parent;
+	private InternalInterface intFrame;
 
 
 	/** 
@@ -47,25 +47,25 @@ public class SetMoveMouseCommand implements Command {
 	 * @param parent The parent InternalInterface
 	 */
 	public SetMoveMouseCommand(InternalInterface parent) {
-		this.parent = parent;
+		this.intFrame = parent;
 	}
+
 
 	/**
 	 * The execute method.<br>
 	 * Prepares the Interface to receive data to add lines.
 	 */
 	public void execute() {
-		this.parent = (InternalInterface) parent.getOwner().getDesktop().getSelectedFrame();
 		Image img = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PanOpenCursor.gif"));
 		try {
-			parent.getView().getDrawingArea().setCursor(Toolkit.getDefaultToolkit().createCustomCursor(img, new Point(0, 0), new String()));
+			intFrame.getView().getDrawingArea().setCursor(Toolkit.getDefaultToolkit().createCustomCursor(img, new Point(0, 0), new String()));
 		} catch (IndexOutOfBoundsException obe) {
 			System.out.println(obe.toString());
 		}
-		parent.getView().getDrawingArea().setPressedCommand(new PanCursorCommand(parent));
-		parent.getView().getDrawingArea().setDraggedCommand(new MoveMouseCommand(parent));
-		parent.getView().getDrawingArea().setMouseReleasedCmd(new SetMoveMouseCommand(parent));
-		SetRelasedMouseCommand rlsCmd = new SetRelasedMouseCommand(parent, new SetMoveMouseCommand(parent));
+		intFrame.getView().getDrawingArea().setPressedCommand(new PanCursorCommand(intFrame));
+		intFrame.getView().getDrawingArea().setDraggedCommand(new MoveMouseCommand(intFrame));
+		intFrame.getView().getDrawingArea().setMouseReleasedCmd(new SetMoveMouseCommand(intFrame));
+		SetRelasedMouseCommand rlsCmd = new SetRelasedMouseCommand(intFrame, new SetMoveMouseCommand(intFrame));
 		rlsCmd.execute();
 	}
 

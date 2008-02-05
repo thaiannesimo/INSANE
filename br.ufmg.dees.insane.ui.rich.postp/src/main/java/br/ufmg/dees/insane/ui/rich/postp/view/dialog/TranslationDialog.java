@@ -39,6 +39,7 @@ import java.util.Locale;
 import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
+import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -107,10 +108,10 @@ public class TranslationDialog extends JFrame {
 		this.setAlwaysOnTop(true);
 		setUpFormat();
 
-		upButton = new JButton();
-		downButton = new JButton();
-		leftButton = new JButton();
-		rightButton = new JButton();
+		upButton = new JButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ArrowUp.gif")));
+		downButton = new JButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ArrowDown.gif")));
+		leftButton = new JButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ArrowLeft.gif")));
+		rightButton = new JButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ArrowRight.gif")));
 		restorePanel = new javax.swing.JPanel();
 		centerButton = new JButton();
 		closeButton = new JButton();
@@ -125,7 +126,7 @@ public class TranslationDialog extends JFrame {
 
 		setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 
-		upButton.setText(bundle.getString("dlgTranslationUp"));
+		//upButton.setText(bundle.getString("dlgTranslationUp"));
 		upButton.setAlignmentY(0.0F);
 		upButton.setIconTextGap(0);
 		upButton.setMargin(new java.awt.Insets(1, 1, 1, 1));
@@ -133,7 +134,7 @@ public class TranslationDialog extends JFrame {
 		upButton.setFont(new Font("Arial", 0, 12));
 		upButton.setBounds(75, 5, 60, 30);
 
-		downButton.setText(bundle.getString("dlgTranslationDown"));
+		//downButton.setText(bundle.getString("dlgTranslationDown"));
 		downButton.setAlignmentY(0.0F);
 		downButton.setIconTextGap(0);
 		downButton.setMargin(new Insets(1, 1, 1, 1));
@@ -141,7 +142,7 @@ public class TranslationDialog extends JFrame {
 		downButton.setFont(new Font("Arial", 0, 12));
 		downButton.setBounds(75, 85, 60, 30);
 
-		leftButton.setText(bundle.getString("dlgTranslationLeft"));
+	//	leftButton.setText(bundle.getString("dlgTranslationLeft"));
 		leftButton.setAlignmentY(0.0F);
 		leftButton.setIconTextGap(0);
 		leftButton.setMargin(new Insets(1, 1, 1, 1));
@@ -149,7 +150,7 @@ public class TranslationDialog extends JFrame {
 		leftButton.setFont(new Font("Arial", 0, 12));
 		leftButton.setBounds(5, 45, 60, 30);
 
-		rightButton.setText(bundle.getString("dlgTranslationRight"));
+	//	rightButton.setText(bundle.getString("dlgTranslationRight"));
 		rightButton.setAlignmentY(0.0F);
 		rightButton.setIconTextGap(0);
 		rightButton.setMargin(new Insets(1, 1, 1, 1));
