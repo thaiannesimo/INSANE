@@ -65,6 +65,7 @@ public class SaveFileAsCommand implements Command {
 	/** {@inheritDoc} */
 	@Override
 	public void execute() {
+		this.parent = (InternalInterfaceLearn) parent.getOwner().getDesktop().getSelectedFrame();
 		validFile = false;
 		while (!validFile) {
 			fileChooser.setCurrentDirectory(new File(this.parent.getView().getViewState().getPath()));

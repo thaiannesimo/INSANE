@@ -33,7 +33,7 @@ import br.ufmg.dees.insane.commons.command.SelectCommand;
 import br.ufmg.dees.insane.commons.command.SetWheelMoveMouseB2Command;
 import br.ufmg.dees.insane.commons.command.ZoomWheelCommand;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.commons.view.InternalInterface;
+import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
 
 /**
  * CancelCommand is a command that cancel all other commands.
@@ -42,28 +42,29 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
  */	
 public class CancelCommand implements Command {
 	
-    private InternalInterface intFrame;
+    private InternalInterfaceLearn parent;
 	
 	/**
 	 * The Constructor method for this class.
 	 * @param parent A Internal Interface Learn.
 	 */
-    public CancelCommand(InternalInterface parent) {
-        this.intFrame = parent;
+    public CancelCommand(InternalInterfaceLearn parent) {
+        this.parent = parent;
     }
 
 	/** {@inheritDoc} */
 	@Override
     public void execute() {
-    	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.Commons", intFrame.getOwner().getLocale());
-        intFrame.getView().getController().compose();
-		intFrame.getView().getDrawingArea().removeAllCommands();
-		intFrame.getView().getDrawingArea().setRightClickedCommand(this);
-		intFrame.getView().getDrawingArea().setClickedCommand(new SelectCommand(intFrame));
-		intFrame.getView().getDrawingArea().setWheelCommand(new ZoomWheelCommand(intFrame));
-		intFrame.getView().getDrawingArea().setMouseWheelDraggedCmd(new SetWheelMoveMouseB2Command(intFrame));
-    	intFrame.getView().getDrawingArea().setCursor();
-    	((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdCancel"));
+		this.parent = (InternalInterfaceLearn) parent.getOwner().getDesktop().getSelectedFrame();
+		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.Commons", parent.getOwner().getLocale());
+        parent.getView().getController().compose();
+		parent.getView().getDrawingArea().removeAllCommands();
+		parent.getView().getDrawingArea().setRightClickedCommand(this);
+		parent.getView().getDrawingArea().setClickedCommand(new SelectCommand(parent));
+		parent.getView().getDrawingArea().setWheelCommand(new ZoomWheelCommand(parent));
+		parent.getView().getDrawingArea().setMouseWheelDraggedCmd(new SetWheelMoveMouseB2Command(parent));
+    	parent.getView().getDrawingArea().setCursor();
+    	((InsaneInterface) parent.getOwner()).getStatusBar().addText(bundle.getString("cmdCancel"));
 	}
 
 	/** {@inheritDoc} */

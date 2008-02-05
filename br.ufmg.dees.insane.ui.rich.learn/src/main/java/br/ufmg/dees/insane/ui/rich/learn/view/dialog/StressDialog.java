@@ -63,7 +63,7 @@ public class StressDialog {
 	private final ResourceBundle bundle;
 	private final ArrayList<IMatrix> displacementMatrix = new ArrayList<IMatrix>();
 	private final ArrayList<DecimalField[][]> displacementField = new ArrayList<DecimalField[][]>();
-	
+
 	/**
 	 * The Constructor method for this class.
 	 * @param parent A Internal Interface Learn.
@@ -125,6 +125,7 @@ public class StressDialog {
 						stressField[i][j] = new DecimalField(matrixD.getElement(i, j), 7, formatNumber());
 						stressField[i][j].setBorder(BorderFactory.createEmptyBorder());
 						stressField[i][j].setHorizontalAlignment(SwingConstants.CENTER);
+						stressField[i][j].setToolTipText(elm.getAnalysisModel().getDualInternalVariablesLabels()[i % elm.getAnalysisModel().getDualInternalVariablesLabels().length]);
 						stressField[i][j].setEditable(false);
 					}
 				}
@@ -166,7 +167,7 @@ public class StressDialog {
 			}
 		}
 	}
-	
+
 	/**
 	 * The method that initialize the displacement fields according with progress of resolution of the problem.
 	 */
@@ -220,7 +221,7 @@ public class StressDialog {
 	public void showDialog() {
 		dialog.showDialog(parent, bundle.getString("uiStressDialog"));
 	}	
-	
+
 	/**
 	 * The method that return the number of tabs in the dialog.
 	 * @return The number of tabs in the dialog.

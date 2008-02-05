@@ -253,18 +253,22 @@ public class ReportDialog extends JDialog implements ActionListener {
 		pointsLabel.setBounds(80, 20, 110, 14);
 
 		nodeEquationsCheckBox.setText(bundle.getString("uiNodeEquationsReport"));
+		nodeEquationsCheckBox.setSelected(true);
 		reportPanel.add(nodeEquationsCheckBox);
 		nodeEquationsCheckBox.setBounds(20, 40, 180, 23);
 
 		displacementsCheckBox.setText(bundle.getString("uiDisplacementsReport"));
+		displacementsCheckBox.setSelected(true);
 		reportPanel.add(displacementsCheckBox);
 		displacementsCheckBox.setBounds(20, 60, 180, 23);
 
 		strainCheckBox.setText(bundle.getString("uiStrainReport"));
+		strainCheckBox.setSelected(true);
 		reportPanel.add(strainCheckBox);
 		strainCheckBox.setBounds(20, 80, 180, 23);
 
 		stressCheckBox.setText(bundle.getString("uiStressReport"));
+		stressCheckBox.setSelected(true);
 		reportPanel.add(stressCheckBox);
 		stressCheckBox.setBounds(20, 100, 180, 23);
 		reportPanel.add(separator1);
@@ -275,47 +279,59 @@ public class ReportDialog extends JDialog implements ActionListener {
 		elementsLabel.setBounds(80, 140, 110, 14);
 
 		shapeFunctionsCheckBox.setText(bundle.getString("uiShapeFunctionsReport"));
+		shapeFunctionsCheckBox.setSelected(true);
 		reportPanel.add(shapeFunctionsCheckBox);
 		shapeFunctionsCheckBox.setBounds(20, 160, 180, 23);
 
 		derivedShapeFunctionsCheckBox.setText(bundle.getString("uiDerivedShapeFunctionsReport"));
+		derivedShapeFunctionsCheckBox.setSelected(true);
 		reportPanel.add(derivedShapeFunctionsCheckBox);
 		derivedShapeFunctionsCheckBox.setBounds(20, 180, 180, 23);
 
 		constitutiveMatrixCheckBox.setText(bundle.getString("uiConstitutiveReport"));
+		constitutiveMatrixCheckBox.setSelected(true);
 		reportPanel.add(constitutiveMatrixCheckBox);
 		constitutiveMatrixCheckBox.setBounds(20, 200, 180, 23);
 
 		nodalLoadsCheckBox.setText(bundle.getString("uiNodalLoadsReport"));
+		nodalLoadsCheckBox.setSelected(true);
 		reportPanel.add(nodalLoadsCheckBox);
 		nodalLoadsCheckBox.setBounds(20, 220, 180, 23);
 
 		nodalEquivalentLoadsCheckBox.setText(bundle.getString("uiEquivalentNodalLoadsReport"));
+		nodalEquivalentLoadsCheckBox.setSelected(true);
 		reportPanel.add(nodalEquivalentLoadsCheckBox);
 		nodalEquivalentLoadsCheckBox.setBounds(20, 240, 180, 23);
 
 		nodalTotalLoadsCheckBox.setText(bundle.getString("uiTotalNodalLoadReport"));
+		nodalTotalLoadsCheckBox.setSelected(true);
 		reportPanel.add(nodalTotalLoadsCheckBox);
 		nodalTotalLoadsCheckBox.setBounds(20, 260, 180, 23);
 
 		transformationMatrixCheckBox.setText(bundle.getString("uiTransformationReport"));
+		transformationMatrixCheckBox.setSelected(true);
 		reportPanel.add(transformationMatrixCheckBox);
 		transformationMatrixCheckBox.setBounds(20, 280, 180, 23);
 		
 		localStiffnessCheckBox.setText(bundle.getString("uiLocalStiffnessReport"));
+		localStiffnessCheckBox.setSelected(true);
 		reportPanel.add(localStiffnessCheckBox);
 		localStiffnessCheckBox.setBounds(20, 300, 180, 23);
 
 		if (!(((LearnController) parent.getView().getController()).getAssembler().getModel().getElementsList().get(0) instanceof FrameElement)) {
 			transformationMatrixCheckBox.setEnabled(false);
+			transformationMatrixCheckBox.setSelected(false);
 			localStiffnessCheckBox.setEnabled(false);
+			localStiffnessCheckBox.setSelected(false);
 		}
 		
 		elementStiffnessMatrixCheckBox.setText(bundle.getString("uiElementStiffnessReport"));
+		elementStiffnessMatrixCheckBox.setSelected(true);
 		reportPanel.add(elementStiffnessMatrixCheckBox);
 		elementStiffnessMatrixCheckBox.setBounds(20, 320, 180, 23);
 
 		elementEquilibriumCheckBox.setText(bundle.getString("uiElementEquilibriumReport"));
+		elementEquilibriumCheckBox.setSelected(true);
 		reportPanel.add(elementEquilibriumCheckBox);
 		elementEquilibriumCheckBox.setBounds(20, 340, 180, 23);
 		reportPanel.add(separator2);
@@ -326,10 +342,12 @@ public class ReportDialog extends JDialog implements ActionListener {
 		modelLabel.setBounds(90, 380, 100, 14);
 
 		modelStiffnessMatrixCheckBox.setText(bundle.getString("uiModelStiffnessReport"));
+		modelStiffnessMatrixCheckBox.setSelected(true);
 		reportPanel.add(modelStiffnessMatrixCheckBox);
 		modelStiffnessMatrixCheckBox.setBounds(20, 400, 180, 23);
 
 		modelEquilibriumCheckBox.setText(bundle.getString("uiModelEquilibriumReport"));
+		modelEquilibriumCheckBox.setSelected(true);
 		reportPanel.add(modelEquilibriumCheckBox);
 		modelEquilibriumCheckBox.setBounds(20, 420, 180, 23);
 

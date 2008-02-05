@@ -51,6 +51,7 @@ public class ModelReducedStiffnessCommand implements Command {
 	/** {@inheritDoc} */
 	@Override
 	public void execute() {
+		this.parent = (InternalInterfaceLearn) parent.getOwner().getDesktop().getSelectedFrame();
 		try {
 			ModelReducedStiffnessDialog dlg = new ModelReducedStiffnessDialog(parent);
 			dlg.showDialog();

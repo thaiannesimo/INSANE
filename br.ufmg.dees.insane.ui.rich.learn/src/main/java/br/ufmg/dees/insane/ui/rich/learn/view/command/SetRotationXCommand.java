@@ -42,7 +42,7 @@ import br.ufmg.dees.insane.ui.rich.learn.view.LearnViewState;
  */	
 public class SetRotationXCommand implements Command {
     
-    private final InternalInterfaceLearn parent;
+    private InternalInterfaceLearn parent;
 	
 	/**
 	 * The Constructor method for this class.
@@ -55,7 +55,8 @@ public class SetRotationXCommand implements Command {
 	/** {@inheritDoc} */
 	@Override
     public void execute() {
-    	Vertex baricenter = parent.getView().getController().computeBarycenter();
+		this.parent = (InternalInterfaceLearn) parent.getOwner().getDesktop().getSelectedFrame();
+		Vertex baricenter = parent.getView().getController().computeBarycenter();
     	   
     	double t1 = baricenter.getCoords().getX();
     	double t2 = baricenter.getCoords().getY();

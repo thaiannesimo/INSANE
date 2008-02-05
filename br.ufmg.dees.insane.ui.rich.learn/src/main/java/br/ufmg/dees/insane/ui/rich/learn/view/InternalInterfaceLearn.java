@@ -62,7 +62,6 @@ import br.ufmg.dees.insane.commons.command.CommandHolder;
 import br.ufmg.dees.insane.commons.command.FitCommand;
 import br.ufmg.dees.insane.commons.command.LastZoomCommand;
 import br.ufmg.dees.insane.commons.command.RedrawCommand;
-import br.ufmg.dees.insane.commons.command.SelectCommand;
 import br.ufmg.dees.insane.commons.command.SetMoveMouseCommand;
 import br.ufmg.dees.insane.commons.command.SetPerspectiveSECommand;
 import br.ufmg.dees.insane.commons.command.SetPerspectiveSWCommand;
@@ -158,84 +157,84 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	//									Commands
 	//	****************************************************************************	
 
-	private Command automaticEquationsCmd = new AutomaticEquationsCommand(this);
-	private Command nodeByNodeEquationsCmd = new NodeByNodeEquationsCommand(this);
+	private final Command automaticEquationsCmd = new AutomaticEquationsCommand(this);
+	private final Command nodeByNodeEquationsCmd = new NodeByNodeEquationsCommand(this);
 
-	private Command matricialShapeCmd = new MatricialShapeCommand(this);
-	private Command uCmd = new UCommand(this);
+	private final Command matricialShapeCmd = new MatricialShapeCommand(this);
+	private final Command uCmd = new UCommand(this);
 
-	private Command bMatrixCmd = new BMatrixCommand(this);
-	private Command strainCmd = new StrainCommand(this);
+	private final Command bMatrixCmd = new BMatrixCommand(this);
+	private final Command strainCmd = new StrainCommand(this);
 
-	private Command dMatrixCmd = new DMatrixCommand(this);
-	private Command stressCmd = new StressCommand(this);
+	private final Command dMatrixCmd = new DMatrixCommand(this);
+	private final Command stressCmd = new StressCommand(this);
 
-	private Command elementEquilibriumCmd = new ElementEquilibriumCommand(this);
-	private Command elementCompleteStiffnessCmd = new ElementCompleteStiffnessCommand(this);
-	private Command elementReducedStiffnessCmd = new ElementReducedStiffnessCommand(this);
-	private Command elementCompleteNodalForcesCmd = new ElementCompleteNodalForcesCommand(this);
-	private Command elementReducedNodalForcesCmd = new ElementReducedNodalForcesCommand(this);
-	private Command elementCompleteEquivalentNodalForcesCmd = new ElementCompleteEquivalentNodalForcesCommand(this);
-	private Command elementReducedEquivalentNodalForcesCmd = new ElementReducedEquivalentNodalForcesCommand(this);
-	private Command frameElementLocalStiffnessCmd = new FrameElementLocalStiffnessCommand(this);
-	private Command frameElementTransformationMatrixCmd = new FrameElementTransformationMatrixCommand(this);
-	private Command elementCompleteForcesCmd = new ElementCompleteForcesCommand(this);
-	private Command elementReducedForcesCmd = new ElementReducedForcesCommand(this);
+	private final Command elementEquilibriumCmd = new ElementEquilibriumCommand(this);
+	private final Command elementCompleteStiffnessCmd = new ElementCompleteStiffnessCommand(this);
+	private final Command elementReducedStiffnessCmd = new ElementReducedStiffnessCommand(this);
+	private final Command elementCompleteNodalForcesCmd = new ElementCompleteNodalForcesCommand(this);
+	private final Command elementReducedNodalForcesCmd = new ElementReducedNodalForcesCommand(this);
+	private final Command elementCompleteEquivalentNodalForcesCmd = new ElementCompleteEquivalentNodalForcesCommand(this);
+	private final Command elementReducedEquivalentNodalForcesCmd = new ElementReducedEquivalentNodalForcesCommand(this);
+	private final Command frameElementLocalStiffnessCmd = new FrameElementLocalStiffnessCommand(this);
+	private final Command frameElementTransformationMatrixCmd = new FrameElementTransformationMatrixCommand(this);
+	private final Command elementCompleteForcesCmd = new ElementCompleteForcesCommand(this);
+	private final Command elementReducedForcesCmd = new ElementReducedForcesCommand(this);
 
-	private Command modelEquilibriumCmd = new ModelEquilibriumCommand(this);
-	private Command modelCompleteStiffnessCmd = new ModelCompleteStiffnessCommand(this);
-	private Command modelReducedStiffnessCmd = new ModelReducedStiffnessCommand(this);
-	private Command modelCompleteForcesCmd = new ModelCompleteForcesCommand(this);
-	private Command modelReducedForcesCmd = new ModelReducedForcesCommand(this);
-	private Command modelCompleteNodalForcesCmd = new ModelCompleteNodalForcesCommand(this);
-	private Command modelReducedNodalForcesCmd = new ModelReducedNodalForcesCommand(this);
+	private final Command modelEquilibriumCmd = new ModelEquilibriumCommand(this);
+	private final Command modelCompleteStiffnessCmd = new ModelCompleteStiffnessCommand(this);
+	private final Command modelReducedStiffnessCmd = new ModelReducedStiffnessCommand(this);
+	private final Command modelCompleteForcesCmd = new ModelCompleteForcesCommand(this);
+	private final Command modelReducedForcesCmd = new ModelReducedForcesCommand(this);
+	private final Command modelCompleteNodalForcesCmd = new ModelCompleteNodalForcesCommand(this);
+	private final Command modelReducedNodalForcesCmd = new ModelReducedNodalForcesCommand(this);
 
-	private Command equationsCmd = new EquationsCommand(this);
-	private Command elementCmd = new ElementCommand(this);
-	private Command modelCmd = new ModelCommand(this);
-	private Command solutionCmd = new SolutionCommand(this);
-	private Command reportCmd = new ReportCommand(this);
+	private final Command equationsCmd = new EquationsCommand(this);
+	private final Command elementCmd = new ElementCommand(this);
+	private final Command modelCmd = new ModelCommand(this);
+	private final Command solutionCmd = new SolutionCommand(this);
+	private final Command reportCmd = new ReportCommand(this);
 
-	private Command setAddPointsCmd = new SetAddPointsCommand(this);
-	private Command removePointsCmd = new RemovePointsCommand(this);
+	private final Command setAddPointsCmd = new SetAddPointsCommand(this);
+	private final Command removePointsCmd = new RemovePointsCommand(this);
 
-	private Command setSelectetPointsCmd = new SetSelectPointsCommand(this);
-	private Command setSelectetElementsCmd = new SetSelectElementsCommand(this);
-	private Command removePointsSelectionCmd = new RemovePointsSelectionCommand(this);
-	private Command removeElementsSelectionCmd = new RemoveElementsSelectionCommand(this);
+	private final Command setSelectetPointsCmd = new SetSelectPointsCommand(this);
+	private final Command setSelectetElementsCmd = new SetSelectElementsCommand(this);
+	private final Command removePointsSelectionCmd = new RemovePointsSelectionCommand(this);
+	private final Command removeElementsSelectionCmd = new RemoveElementsSelectionCommand(this);
 
-	private Command redrawCmd = new RedrawCommand(this);
-	private Command zoomCmd = new ZoomCommand(this);
-	private Command zoomInCmd = new ZoomInCommand(this);
-	private Command zoomOutCmd = new ZoomOutCommand(this);
-	private Command zoomAllCmd = new ZoomAllCommand(this);
-	private Command fitCmd = new FitCommand(this);
-	private Command lastZoomCmd = new LastZoomCommand(this);
+	private final Command redrawCmd = new RedrawCommand(this);
+	private final Command zoomCmd = new ZoomCommand(this);
+	private final Command zoomInCmd = new ZoomInCommand(this);
+	private final Command zoomOutCmd = new ZoomOutCommand(this);
+	private final Command zoomAllCmd = new ZoomAllCommand(this);
+	private final Command fitCmd = new FitCommand(this);
+	private final Command lastZoomCmd = new LastZoomCommand(this);
 
-	private Command cmdSetPlanXY = new SetPlanXYCommand(this);
-	private Command cmdSetPlanYZ = new SetPlanYZCommand(this);
-	private Command cmdSetPlanXZ = new SetPlanXZCommand(this);
-	private Command cmdPerspectiveSE = new SetPerspectiveSECommand(this);
-	private Command cmdPerspectiveSW = new SetPerspectiveSWCommand(this);
-	private Command cmdRotationX = new SetRotationXCommand(this);
-	private Command cmdRotationY = new SetRotationYCommand(this);
-	private Command cmdRotationZ = new SetRotationZCommand(this);
+	private final Command cmdSetPlanXY = new SetPlanXYCommand(this);
+	private final Command cmdSetPlanYZ = new SetPlanYZCommand(this);
+	private final Command cmdSetPlanXZ = new SetPlanXZCommand(this);
+	private final Command cmdPerspectiveSE = new SetPerspectiveSECommand(this);
+	private final Command cmdPerspectiveSW = new SetPerspectiveSWCommand(this);
+	private final Command cmdRotationX = new SetRotationXCommand(this);
+	private final Command cmdRotationY = new SetRotationYCommand(this);
+	private final Command cmdRotationZ = new SetRotationZCommand(this);
 
-	private Command setScaleMouseCmd = new SetScaleMouseCommand(this);
-	private Command setRotationMouseCmd = new SetRotationMouseCommand(this);
-	private Command setSpinMouseCmd = new SetSpinMouseCommand(this);
-	private Command setMoveMouseCmd = new SetMoveMouseCommand(this);
+	private final Command setScaleMouseCmd = new SetScaleMouseCommand(this);
+	private final Command setRotationMouseCmd = new SetRotationMouseCommand(this);
+	private final Command setSpinMouseCmd = new SetSpinMouseCommand(this);
+	private final Command setMoveMouseCmd = new SetMoveMouseCommand(this);
 
-	private Command settingsCmd = new SettingsCommand(this);
-	private Command loadCombinationCmd = new LoadCombinationCommand(this);
+	private final Command settingsCmd = new SettingsCommand(this);
+	private final Command loadCombinationCmd = new LoadCombinationCommand(this);
 
-	private Command openFileCmd = new OpenLearnCommand(this);
-	private Command saveFileCmd = new SaveFileCommand(this);
-	private Command saveFileAsCmd = new SaveFileAsCommand(this);
-	private Command closeCmd = new CloseCommand(this);
+	private final Command openFileCmd = new OpenLearnCommand(this);
+	private final Command saveFileCmd = new SaveFileCommand(this);
+	private final Command saveFileAsCmd = new SaveFileAsCommand(this);
+	private final Command closeCmd = new CloseCommand(this);
 	
-	private Command tileCmd = new TileViewCommand(this);
-	private Command cascadeCmd = new CascadeViewCommand(this);
+	private final Command tileCmd = new TileViewCommand(this);
+	private final Command cascadeCmd = new CascadeViewCommand(this);
 
 	//	****************************************************************************
 	//									Menus
@@ -453,7 +452,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		(this.view).getDrawingArea().removeAllCommands();
 
 		(this.view).getDrawingArea().setRightClickedCommand(new CancelCommand(this));
-		(this.view).getDrawingArea().setClickedCommand(new SelectCommand(this));
+		(this.view).getDrawingArea().setClickedCommand(new CancelCommand(this));
 		(this.view).getDrawingArea().setWheelCommand(new ZoomWheelCommand(this));
 		(this.view).getDrawingArea().setMouseWheelDraggedCmd(new SetWheelMoveMouseB2Command(this));
 

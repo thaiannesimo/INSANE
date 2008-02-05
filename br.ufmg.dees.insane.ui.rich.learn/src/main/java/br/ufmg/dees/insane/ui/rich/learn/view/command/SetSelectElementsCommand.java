@@ -53,7 +53,8 @@ public class SetSelectElementsCommand implements Command {
 	/** {@inheritDoc} */
 	@Override
     public void execute() {
-    	parent.getView().getViewState().getDegenerationVisualizable().setSelectable(false);
+		this.parent = (InternalInterfaceLearn) parent.getOwner().getDesktop().getSelectedFrame();
+		parent.getView().getViewState().getDegenerationVisualizable().setSelectable(false);
     	parent.getView().getViewState().getVertexVisualizable().setSelectable(false);
     	parent.getView().getViewState().getFaceVisualizable().setSelectable(true);
     	((LearnViewState) parent.getView().getViewState()).getPointVisualizable().setSelectable(false);

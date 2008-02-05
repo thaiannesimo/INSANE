@@ -57,6 +57,7 @@ public class AddPointsCommand implements Command {
 	/** {@inheritDoc} */
 	@Override
 	public void execute() {
+		this.parent = (InternalInterfaceLearn) parent.getOwner().getDesktop().getSelectedFrame();
 		Point2D worldPoint = parent.getView().getDrawingArea().getWorldPoint();
 		Vertex point = new Vertex(bundle.getString("uiMsgPoint") + " (" + worldPoint.getX() + "," + worldPoint.getY() + ")", new IPoint3d(worldPoint));
 		((LearnController) parent.getView().getController()).addPoint(point);

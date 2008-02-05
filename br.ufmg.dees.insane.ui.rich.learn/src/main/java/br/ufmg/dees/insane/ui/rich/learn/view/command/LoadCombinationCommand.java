@@ -37,7 +37,7 @@ import br.ufmg.dees.insane.ui.rich.learn.view.dialog.ModelLoadingListDialog;
  */	
 public class LoadCombinationCommand implements Command {
 	
-	private final InternalInterfaceLearn parent;
+	private InternalInterfaceLearn parent;
 	
 	/**
 	 * The Constructor method for this class.
@@ -50,6 +50,7 @@ public class LoadCombinationCommand implements Command {
 	/** {@inheritDoc} */
 	@Override
 	public void execute() {
+		this.parent = (InternalInterfaceLearn) parent.getOwner().getDesktop().getSelectedFrame();
 		ModelLoadingListDialog loading = new ModelLoadingListDialog(parent);
 		loading.init();
 	}

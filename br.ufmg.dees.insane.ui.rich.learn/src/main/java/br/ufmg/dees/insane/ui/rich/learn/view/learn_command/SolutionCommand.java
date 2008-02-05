@@ -42,7 +42,7 @@ import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
 public class SolutionCommand implements Command {
 
 	private SteadyState sol;
-	private final InternalInterfaceLearn parent;
+	private InternalInterfaceLearn parent;
 	
 	/**
 	 * The Constructor method for this class.
@@ -55,6 +55,7 @@ public class SolutionCommand implements Command {
 	/** {@inheritDoc} */
 	@Override
 	public void execute() {
+		this.parent = (InternalInterfaceLearn) parent.getOwner().getDesktop().getSelectedFrame();
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
 		
 		if (!parent.isSolved()) {

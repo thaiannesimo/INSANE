@@ -50,6 +50,7 @@ public class RemoveElementsSelectionCommand implements Command {
 	/** {@inheritDoc} */
 	@Override
 	public void execute() {
+		this.parent = (InternalInterfaceLearn) parent.getOwner().getDesktop().getSelectedFrame();
 		((LearnController) parent.getView().getController()).unSelectAllElements();
 		
 		parent.getView().getDrawingArea().repaint();

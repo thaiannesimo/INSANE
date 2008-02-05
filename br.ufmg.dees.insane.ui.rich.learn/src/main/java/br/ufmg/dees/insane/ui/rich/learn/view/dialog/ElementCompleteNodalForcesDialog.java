@@ -94,7 +94,7 @@ public class ElementCompleteNodalForcesDialog {
 				feField[i][0].setHorizontalAlignment(SwingConstants.CENTER);
 				feField[i][0].setEditable(false);
 			}
-
+			
 			MatrixPanel feVector = new MatrixPanel(feField);
 			HypothesisPanel f = new HypothesisPanel(feVector, "f", "=");
 			dialog.addTab(bundle.getString("uiMsgElement") + " " + elm.getLabel(), f);

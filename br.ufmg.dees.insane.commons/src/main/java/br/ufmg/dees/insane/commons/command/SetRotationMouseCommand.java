@@ -40,13 +40,13 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
  */
 public class SetRotationMouseCommand implements Command {
 
-	private InternalInterface intFrame;
+	private InternalInterface parent;
 
 	/** Creates new SetRotationMouseCommand.
 	 * @param parent The parent InternalInterface
 	 */
 	public SetRotationMouseCommand(InternalInterface parent) {
-		this.intFrame = parent;
+		this.parent = parent;
 	}
 
 	/**
@@ -54,24 +54,25 @@ public class SetRotationMouseCommand implements Command {
 	 * Prepares the Interface to receive data to add lines.
 	 */
 	public void execute() {
+		this.parent = (InternalInterface) parent.getOwner().getDesktop().getSelectedFrame();
 		Image img = Toolkit
 				.getDefaultToolkit()
 				.getImage(
 						ClassLoader
 								.getSystemResource("br/ufmg/dees/insane/images/RotateCursor.gif"));
 		try {
-			intFrame.getView().getDrawingArea().setCursor(
+			parent.getView().getDrawingArea().setCursor(
 					Toolkit.getDefaultToolkit().createCustomCursor(img,
 							new Point(0, 0), new String()));
 		} catch (IndexOutOfBoundsException obe) {
 			System.out.println(obe.toString());
 		}
-		intFrame.getView().getDrawingArea().setDraggedCommand(
-				new RotationMouseCommand(intFrame));
-		intFrame.getView().getDrawingArea().setPressedCommand(
+		parent.getView().getDrawingArea().setDraggedCommand(
+				new RotationMouseCommand(parent));
+		parent.getView().getDrawingArea().setPressedCommand(
 				new DoesNothingCommand());
-		SetRelasedMouseCommand rlsCmd = new SetRelasedMouseCommand(intFrame,
-				new SetRotationMouseCommand(intFrame));
+		SetRelasedMouseCommand rlsCmd = new SetRelasedMouseCommand(parent,
+				new SetRotationMouseCommand(parent));
 		rlsCmd.execute();
 	}
 

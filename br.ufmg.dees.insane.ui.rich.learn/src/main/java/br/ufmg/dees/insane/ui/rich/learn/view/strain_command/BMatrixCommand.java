@@ -55,6 +55,8 @@ public class BMatrixCommand implements Command {
 	/** {@inheritDoc} */
 	@Override
     public void execute() {
+		this.parent = (InternalInterfaceLearn) parent.getOwner().getDesktop().getSelectedFrame();
+		
     	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
 		
 		if (((LearnController) parent.getView().getController()).getElementsSelection().size() > 0) {

@@ -51,6 +51,7 @@ public class ModelReducedForcesCommand implements Command {
 	/** {@inheritDoc} */
 	@Override
     public void execute() {
+		this.parent = (InternalInterfaceLearn) parent.getOwner().getDesktop().getSelectedFrame();
 		try {
 			ModelReducedForcesDialog dlg = new ModelReducedForcesDialog(parent);
 			dlg.showDialog();

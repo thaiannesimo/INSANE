@@ -51,6 +51,7 @@ public class ModelCompleteForcesCommand implements Command {
 	/** {@inheritDoc} */
 	@Override
     public void execute() {
+		this.parent = (InternalInterfaceLearn) parent.getOwner().getDesktop().getSelectedFrame();
 		try {
 			ModelCompleteForcesDialog dlg = new ModelCompleteForcesDialog(parent);
 			dlg.showDialog();

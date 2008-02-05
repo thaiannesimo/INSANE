@@ -53,6 +53,7 @@ public class RemovePointsCommand implements Command {
 	/** {@inheritDoc} */
 	@Override
 	public void execute() {
+		this.parent = (InternalInterfaceLearn) parent.getOwner().getDesktop().getSelectedFrame();
 		ArrayList<Vertex> pointsSelection = ((LearnController) parent.getView().getController()).getPointsSelection();
 		
 		for (int count = 0; count < pointsSelection.size(); count++) {

@@ -51,6 +51,7 @@ public class ModelCompleteNodalForcesCommand implements Command {
 	/** {@inheritDoc} */
 	@Override
     public void execute() {
+		this.parent = (InternalInterfaceLearn) parent.getOwner().getDesktop().getSelectedFrame();
 		try {
 			ModelCompleteNodalForcesDialog dlg = new ModelCompleteNodalForcesDialog(parent);
 			dlg.showDialog();

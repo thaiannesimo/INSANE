@@ -51,6 +51,7 @@ public class ModelCompleteStiffnessCommand implements Command {
 	/** {@inheritDoc} */
 	@Override
 	public void execute() {
+		this.parent = (InternalInterfaceLearn) parent.getOwner().getDesktop().getSelectedFrame();
     	try {
     		ModelCompleteStiffnessDialog dlg = new ModelCompleteStiffnessDialog(parent);
     		dlg.showDialog();

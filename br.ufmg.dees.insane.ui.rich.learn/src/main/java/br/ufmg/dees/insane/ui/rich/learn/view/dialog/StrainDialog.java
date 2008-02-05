@@ -112,6 +112,7 @@ public class StrainDialog {
 						eField[i][j] = new DecimalField(matrixB.getElement(i, j), 7, formatNumber());
 						eField[i][j].setBorder(BorderFactory.createEmptyBorder());
 						eField[i][j].setHorizontalAlignment(SwingConstants.CENTER);
+						eField[i][j].setToolTipText(elm.getAnalysisModel().getInternalVariablesLabels()[i % elm.getAnalysisModel().getInternalVariablesLabels().length]);
 						eField[i][j].setEditable(false);
 					}
 				}

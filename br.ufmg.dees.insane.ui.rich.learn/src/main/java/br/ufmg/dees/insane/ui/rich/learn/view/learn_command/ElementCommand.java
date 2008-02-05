@@ -39,7 +39,7 @@ import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
  */	
 public class ElementCommand implements Command, Cloneable {
 	
-    private final InternalInterfaceLearn parent;
+    private InternalInterfaceLearn parent;
 	
 	/**
 	 * The Constructor method for this class.
@@ -52,7 +52,8 @@ public class ElementCommand implements Command, Cloneable {
 	/** {@inheritDoc} */
 	@Override
     public void execute() {
-    	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
+		this.parent = (InternalInterfaceLearn) parent.getOwner().getDesktop().getSelectedFrame();
+		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
     	
     	parent.clearWestToolBarList();
     	parent.setWestToolBarList(parent.getToolBarDisplacements());

@@ -50,6 +50,7 @@ public class RemovePointsSelectionCommand implements Command {
 	/** {@inheritDoc} */
 	@Override
 	public void execute() {
+		this.parent = (InternalInterfaceLearn) parent.getOwner().getDesktop().getSelectedFrame();
 		((LearnController) parent.getView().getController()).unSelectAllPoints();
 		parent.getView().getDrawingArea().repaint();
 	}
@@ -63,5 +64,4 @@ public class RemovePointsSelectionCommand implements Command {
 	@Override
 	public void redo() {
 	}
-
 } 

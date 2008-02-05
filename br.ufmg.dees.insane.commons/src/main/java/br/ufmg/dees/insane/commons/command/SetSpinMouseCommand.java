@@ -40,13 +40,13 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
  */
 public class SetSpinMouseCommand implements Command {
 	
-	private InternalInterface intFrame;
+	private InternalInterface parent;
 	
 	/** Creates new SetSpinMouseCommand.
 	 * @param parent The parent InternalInterface
 	 */
 	public SetSpinMouseCommand(InternalInterface parent) {
-		this.intFrame = parent;
+		this.parent = parent;
 	}
 	
 	/**
@@ -54,16 +54,17 @@ public class SetSpinMouseCommand implements Command {
 	 * Prepares the Interface to receive data to add lines.
 	 */
 	public void execute() {
+		this.parent = (InternalInterface) parent.getOwner().getDesktop().getSelectedFrame();
 		try {
 			Image img = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SpinCursor.gif"));
 			Cursor c = Toolkit.getDefaultToolkit().createCustomCursor(img, new Point(0, 0), new String());
-			intFrame.getView().getDrawingArea().setCursor(c);
+			parent.getView().getDrawingArea().setCursor(c);
 		} catch (IndexOutOfBoundsException obe) {
 			System.out.println(obe.toString());
 		}
-		intFrame.getView().getDrawingArea().setDraggedCommand(new SpinMouseCommand(intFrame));
-		intFrame.getView().getDrawingArea().setPressedCommand(new DoesNothingCommand());
-		SetRelasedMouseCommand rlsCmd = new SetRelasedMouseCommand(intFrame, new SetSpinMouseCommand(intFrame));
+		parent.getView().getDrawingArea().setDraggedCommand(new SpinMouseCommand(parent));
+		parent.getView().getDrawingArea().setPressedCommand(new DoesNothingCommand());
+		SetRelasedMouseCommand rlsCmd = new SetRelasedMouseCommand(parent, new SetSpinMouseCommand(parent));
 		rlsCmd.execute();
 	}
 	

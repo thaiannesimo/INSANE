@@ -48,7 +48,7 @@ import br.ufmg.dees.insane.ui.rich.learn.view.LearnViewState;
  */	
 public class SaveFileCommand implements Command {
 
-	private final InternalInterfaceLearn parent;
+	private InternalInterfaceLearn parent;
 	private final JFileChooser fileChooser = new JFileChooser();
 	private final ExtensionFileFilter filter = new ExtensionFileFilter("learn", "INSANE-Learn Files");
 
@@ -64,6 +64,7 @@ public class SaveFileCommand implements Command {
 	/** {@inheritDoc} */
 	@Override
 	public void execute() {
+		this.parent = (InternalInterfaceLearn) parent.getOwner().getDesktop().getSelectedFrame();
 		if (this.parent.isSaved()) {
 			save();
 			//parent.setTitle(fileChooser.getSelectedFile().getName().replaceAll(".learn", ""));

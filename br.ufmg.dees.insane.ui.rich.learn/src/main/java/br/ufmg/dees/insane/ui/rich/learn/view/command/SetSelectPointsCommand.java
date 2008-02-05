@@ -53,7 +53,8 @@ public class SetSelectPointsCommand implements Command {
 	/** {@inheritDoc} */
 	@Override
     public void execute() {
-    	parent.getView().getViewState().getDegenerationVisualizable().setSelectable(true);
+		this.parent = (InternalInterfaceLearn) parent.getOwner().getDesktop().getSelectedFrame();
+		parent.getView().getViewState().getDegenerationVisualizable().setSelectable(true);
     	parent.getView().getViewState().getVertexVisualizable().setSelectable(true);
     	parent.getView().getViewState().getFaceVisualizable().setSelectable(false);
     	((LearnViewState) parent.getView().getViewState()).getPointVisualizable().setSelectable(true);

@@ -51,6 +51,7 @@ public class ModelEquilibriumCommand implements Command {
 	/** {@inheritDoc} */
 	@Override
     public void execute() {
+		this.parent = (InternalInterfaceLearn) parent.getOwner().getDesktop().getSelectedFrame();
 		try {
 			ModelEquilibriumDialog dlg = new ModelEquilibriumDialog(parent);
 			dlg.showDialog();

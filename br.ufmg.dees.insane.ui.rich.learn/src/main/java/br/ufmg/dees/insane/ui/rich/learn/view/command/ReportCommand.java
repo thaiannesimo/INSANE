@@ -56,6 +56,7 @@ public class ReportCommand implements Command {
 	/** {@inheritDoc} */
 	@Override
 	public void execute() {
+		this.parent = (InternalInterfaceLearn) parent.getOwner().getDesktop().getSelectedFrame();
 		if (parent.isSolved()) {
 			ReportDialog reportDialog = new ReportDialog(parent);
 			reportDialog.showDialog();
