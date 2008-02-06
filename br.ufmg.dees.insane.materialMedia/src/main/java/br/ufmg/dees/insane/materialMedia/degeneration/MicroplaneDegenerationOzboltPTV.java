@@ -69,7 +69,7 @@ public class MicroplaneDegenerationOzboltPTV extends MicroplaneDegeneration {
 		IVector i = new IVector(6);
 		IVector n = new IVector(6);
 		IVector aux4 = new IVector(6);
-		double factor = 6.0 / this.getRadius();
+		double factor = 1.5 * 6.0 / this.getRadius();
 		IVector vol = ((MicroplanePointModelOzboltPTV) this.getMaterialPoint(0).getContinuousPointModel()).getVolInternalVariableOperator();
 		i.scale(3.0, vol);
 		this.getMPInternalVariables(this.getMaterialPoint(0).getLabel(), (IVector) this.getRepresentation().getConstitutiveVariables().get(MicroplaneDegenerationOzboltPTV.GENERALIZED_STRAINS));
