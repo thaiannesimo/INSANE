@@ -67,6 +67,8 @@ public class InsaneInterface extends Interface {
 
 	private static final long serialVersionUID = 1L;
 
+	private ImportSettings importSettings;
+	
 	// Commands
 	private final Command englishCmd = new SetToEnglishCommand(this);
 	private final Command portugueseCmd = new SetToPortugueseCommand(this);
@@ -90,6 +92,7 @@ public class InsaneInterface extends Interface {
 	private static CmdMenu itemLearnSolutionXMLFiles = new CmdMenu("Learn Solution XML File", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Import16.gif")));
 	private static CmdMenu itemFemBinaryFiles = new CmdMenu("Fem Model Binary File", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Import16.gif")));
 	private static CmdMenu itemPostpXMLFiles = new CmdMenu("Postp Model XML File", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Import16.gif")));
+	private static CmdMenu itemImportSettings = new CmdMenu("Import Settings", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ImportSettings.gif")));
 	private final JMenu menuLoad = new JMenu("Load Data");
 	private static CmdMenu itemLoadFemBinFiles = new CmdMenu("...  Fem Model Binary Files", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Import16.gif")));
 	private static CmdMenu itemLoadPostpXMLFile = new CmdMenu("...  Postp Model XML Files", new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Import16.gif")));
@@ -157,8 +160,9 @@ public class InsaneInterface extends Interface {
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
 
+		this.importSettings = new ImportSettings();
 		this.setJMenuBar(this.getJMenuBar());
-
+		
 		this.getToolPanelN().setLayout(new BoxLayout(this.getToolPanelN(), BoxLayout.LINE_AXIS));
 		this.getToolPanelE().setLayout(new BoxLayout(this.getToolPanelE(), BoxLayout.LINE_AXIS));
 		this.getToolPanelW().setLayout(new BoxLayout(this.getToolPanelW(), BoxLayout.LINE_AXIS));
@@ -402,6 +406,7 @@ public class InsaneInterface extends Interface {
 		itemLearnSolutionXMLFiles.setText(bundle.getString("itmLearnSolutionXMLFiles"));
 		itemFemBinaryFiles.setText(bundle.getString("itmFemBinFiles"));
 		itemPostpXMLFiles.setText(bundle.getString("itmPostpXMLFiles"));
+		itemImportSettings.setText(bundle.getString("itmImportSettings"));
 		itemLoadFemBinFiles.setText(bundle.getString("itmLoadFemBinFiles"));
 		itemLoadPostpXMLFile.setText(bundle.getString("itmLoadPostpXMLFiles"));
 		itemPostpModelList.setText(bundle.getString("itmPostpModelList"));
@@ -484,6 +489,12 @@ public class InsaneInterface extends Interface {
 		itemPostpXMLFiles.addActionListener(this);
 		itemPostpXMLFiles.setMnemonic(KeyEvent.VK_P);
 
+		menuImport.addSeparator();
+		
+		menuImport.add(itemImportSettings);
+		itemImportSettings.addActionListener(this);
+		itemImportSettings.setMnemonic(KeyEvent.VK_I);
+		
 		menuLoad.add(itemLoadFemBinFiles);
 		itemLoadFemBinFiles.addActionListener(this);
 		itemLoadFemBinFiles.setMnemonic(KeyEvent.VK_T);
@@ -752,6 +763,38 @@ public class InsaneInterface extends Interface {
 	 */
 	public void setItemPostpModelList(CmdMenu itemPostpModelList) {
 		this.itemPostpModelList = itemPostpModelList;
+	}
+
+	/**
+	 * The method return the itemImportSettings.
+	 * @return the itemImportSettings.
+	 */
+	public CmdMenu getItemImportSettings() {
+		return itemImportSettings;
+	}
+
+	/**
+	 * Set the itemImportSettings to itemImportSettings. 
+	 * @param itemImportSettings the itemImportSettings to set
+	 */
+	public void setItemImportSettings(CmdMenu itemImportSettings) {
+		InsaneInterface.itemImportSettings = itemImportSettings;
+	}
+
+	/**
+	 * The method return the importSettings.
+	 * @return the importSettings.
+	 */
+	public ImportSettings getImportSettings() {
+		return importSettings;
+	}
+
+	/**
+	 * Set the importSettings to importSettings. 
+	 * @param importSettings the importSettings to set
+	 */
+	public void setImportSettings(ImportSettings importSettings) {
+		this.importSettings = importSettings;
 	}
 
 }

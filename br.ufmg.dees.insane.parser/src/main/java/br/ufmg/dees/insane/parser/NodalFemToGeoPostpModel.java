@@ -79,19 +79,18 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 	private Solution solution;
 	private GeoPostpModel geoPostpModel;
 	private double loadFactor = 0.0;
-	private boolean internalVariableOn = true;
-	private boolean internalDualVariableOn = true;
-	private boolean extrapolatedInternalVariableOn = false;
-	private boolean extrapolatedInternalDualVariableOn = false;
+	private ParserState parserState;
 
 	/** The constructor
 	 * Constructs a PostpModel from a FemModel.
 	 * @param fem The fem model to be passed as parameter
+	 * @param parserState The parser state to be passed as parameter
 	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
 	 * by web Service - substitution of system.exit)
 	 */
-	public NodalFemToGeoPostpModel(FemModel fem) throws Exception {
+	public NodalFemToGeoPostpModel(FemModel fem, ParserState parserState) throws Exception {
 		this.fem = fem;
+		this.parserState = parserState;
 		this.fem.initKeys();
 		this.fillPostpModel();
 	}
@@ -173,19 +172,19 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 					IVector intvarExtra = new IVector(0);
 					IVector dualIntvarExtra = new IVector(0);
 					
-					if (internalVariableOn) {
+					if (parserState.isInternalVariableOn()) {
 						intvar = new IVector(element.getAnalysisModel().getInternalVariablesLabels().length);
 						element.getNodalPointInternalVariables().getColumn(j, intvar);
 					}
-					if (internalDualVariableOn) {
+					if (parserState.isInternalDualVariableOn()) {
 						dualIntvar = new IVector(element.getAnalysisModel().getDualInternalVariablesLabels().length);
 						element.getNodalPointDualInternalVariables().getColumn(j, dualIntvar);
 					}
-					if (extrapolatedInternalVariableOn) {
+					if (parserState.isExtrapolatedInternalVariableOn()) {
 						intvarExtra = new IVector(element.getAnalysisModel().getInternalVariablesLabels().length);
 						element.getExtrapolatedNodalPointInternalVariables().getColumn(j, intvarExtra);
 					}
-					if (extrapolatedInternalDualVariableOn) {
+					if (parserState.isExtrapolatedInternalDualVariableOn()) {
 						dualIntvarExtra = new IVector(element.getAnalysisModel().getDualInternalVariablesLabels().length);
 						element.getExtrapolatedNodalPointDualInternalVariables().getColumn(j, dualIntvarExtra);
 					}
@@ -198,7 +197,7 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 							if (!(shape instanceof Q8QP2)) {
 								if (!(shape instanceof Q8QPC)) {
 									if (!(shape instanceof T6QP)) {
-										if (internalVariableOn) {
+										if (parserState.isInternalVariableOn()) {
 											String keyS = element.getAnalysisModel().getInternalVariablesLabels()[m];
 											if (pointModel.getValues().containsKey(keyS)) {
 												Integer cont = ((Integer) pointModel.getCont(keyS) + 1);
@@ -214,7 +213,7 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 											patch.setValue(keyS, element.getNodalPointInternalVariables().getRow(m));
 										}
 
-										if (internalDualVariableOn) {
+										if (parserState.isInternalDualVariableOn()) {
 											String keyT = element.getAnalysisModel().getDualInternalVariablesLabels()[m];
 											if (pointModel.getValues().containsKey(keyT)) {
 												Integer cont = ((Integer) pointModel.getCont(keyT) + 1);
@@ -235,7 +234,7 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 							}
 						}
 
-						if (extrapolatedInternalVariableOn) {
+						if (parserState.isExtrapolatedInternalVariableOn()) {
 							String keySE = ((Element) element).getAnalysisModel().getInternalVariablesLabels()[m] + "-Extrapolated";
 							if (pointModel.getValues().containsKey(keySE)) {
 								Integer cont = ((Integer) pointModel.getCont(keySE) + 1);
@@ -251,7 +250,7 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 							patch.setValue(keySE, ((Element) element).getExtrapolatedNodalPointInternalVariables().getRow(m));
 						}
 
-						if (extrapolatedInternalVariableOn) {
+						if (parserState.isExtrapolatedInternalVariableOn()) {
 							String keyTE = ((Element) element).getAnalysisModel().getDualInternalVariablesLabels()[m] + "-Extrapolated";
 							if (pointModel.getValues().containsKey(keyTE)) {
 								Integer cont = ((Integer) pointModel.getCont(keyTE) + 1);
@@ -615,60 +614,20 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 		this.loadFactor = loadFactor;
 	}
 
-	/**The method return the isInternalVariableOn.
-	 * @return the internalVariableOn
+	/**
+	 * The method return the parserState.
+	 * @return the parserState.
 	 */
-	public boolean isInternalVariableOn() {
-		return internalVariableOn;
+	public ParserState getParserState() {
+		return parserState;
 	}
 
-	/**The method sets the boolean.
-	 * @param internalVariableOn the internalVariableOn to set
+	/**
+	 * Set the parserState to parserState. 
+	 * @param parserState the parserState to set
 	 */
-	public void setInternalVariableOn(boolean internalVariableOn) {
-		this.internalVariableOn = internalVariableOn;
-	}
-
-	/**The method return the isInternalDualVariableOn.
-	 * @return the internalDualVariableOn
-	 */
-	public boolean isInternalDualVariableOn() {
-		return internalDualVariableOn;
-	}
-
-	/**The method sets the boolean.
-	 * @param internalDualVariableOn the internalDualVariableOn to set
-	 */
-	public void setInternalDualVariableOn(boolean internalDualVariableOn) {
-		this.internalDualVariableOn = internalDualVariableOn;
-	}
-
-	/**The method return the isExtrapolatedInternalVariableOn.
-	 * @return the extrapolatedInternalVariableOn
-	 */
-	public boolean isExtrapolatedInternalVariableOn() {
-		return extrapolatedInternalVariableOn;
-	}
-
-	/**The method sets the boolean.
-	 * @param extrapolatedInternalVariableOn the extrapolatedInternalVariableOn to set
-	 */
-	public void setExtrapolatedInternalVariableOn(boolean extrapolatedInternalVariableOn) {
-		this.extrapolatedInternalVariableOn = extrapolatedInternalVariableOn;
-	}
-
-	/**The method return the isExtrapolatedInternalDualVariableOn.
-	 * @return the extrapolatedInternalDualVariableOn
-	 */
-	public boolean isExtrapolatedInternalDualVariableOn() {
-		return extrapolatedInternalDualVariableOn;
-	}
-
-	/**The method sets the boolean.
-	 * @param extrapolatedInternalDualVariableOn the extrapolatedInternalDualVariableOn to set
-	 */
-	public void setExtrapolatedInternalDualVariableOn(boolean extrapolatedInternalDualVariableOn) {
-		this.extrapolatedInternalDualVariableOn = extrapolatedInternalDualVariableOn;
+	public void setParserState(ParserState parserState) {
+		this.parserState = parserState;
 	}
 
 } // end of this class

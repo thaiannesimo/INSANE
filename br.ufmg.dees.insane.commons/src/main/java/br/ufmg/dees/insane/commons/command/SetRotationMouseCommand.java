@@ -42,7 +42,8 @@ public class SetRotationMouseCommand implements Command {
 
 	private InternalInterface intFrame;
 
-	/** Creates new SetRotationMouseCommand.
+	/**
+	 * Creates new SetRotationMouseCommand.
 	 * @param parent The parent InternalInterface
 	 */
 	public SetRotationMouseCommand(InternalInterface parent) {
@@ -54,24 +55,15 @@ public class SetRotationMouseCommand implements Command {
 	 * Prepares the Interface to receive data to add lines.
 	 */
 	public void execute() {
-		Image img = Toolkit
-				.getDefaultToolkit()
-				.getImage(
-						ClassLoader
-								.getSystemResource("br/ufmg/dees/insane/images/RotateCursor.gif"));
+		Image img = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateCursor.gif"));
 		try {
-			intFrame.getView().getDrawingArea().setCursor(
-					Toolkit.getDefaultToolkit().createCustomCursor(img,
-							new Point(0, 0), new String()));
+			intFrame.getView().getDrawingArea().setCursor(Toolkit.getDefaultToolkit().createCustomCursor(img, new Point(0, 0), new String()));
 		} catch (IndexOutOfBoundsException obe) {
 			System.out.println(obe.toString());
 		}
-		intFrame.getView().getDrawingArea().setDraggedCommand(
-				new RotationMouseCommand(intFrame));
-		intFrame.getView().getDrawingArea().setPressedCommand(
-				new DoesNothingCommand());
-		SetRelasedMouseCommand rlsCmd = new SetRelasedMouseCommand(intFrame,
-				new SetRotationMouseCommand(intFrame));
+		intFrame.getView().getDrawingArea().setDraggedCommand(new RotationMouseCommand(intFrame));
+		intFrame.getView().getDrawingArea().setPressedCommand(new DoesNothingCommand());
+		SetRelasedMouseCommand rlsCmd = new SetRelasedMouseCommand(intFrame, new SetRotationMouseCommand(intFrame));
 		rlsCmd.execute();
 	}
 

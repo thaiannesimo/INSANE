@@ -48,6 +48,7 @@ public class FemModelToPostpModel extends Observable implements Observer {
 	private Solution solution;
 	private StepPostp step;
 	private int stepLabel;
+	private ParserState parserState;
 
 	/**
 	 * The Constructor method for this class.
@@ -75,7 +76,7 @@ public class FemModelToPostpModel extends Observable implements Observer {
 	 * @throws Exception The exception
 	 */
 	public StepPostp getStepPostp() throws Exception {
-		NodalFemToGeoPostpModel parserN = new NodalFemToGeoPostpModel(fem);
+		NodalFemToGeoPostpModel parserN = new NodalFemToGeoPostpModel(fem, parserState);
 		step.addGeoPostpModel(parserN.getGeoPostpModel());
 		GaussFemlToGeoPostpModel parserG = new GaussFemlToGeoPostpModel(fem);
 		step.addGeoPostpModel(parserG.getGeoPostpModel());
@@ -121,7 +122,7 @@ public class FemModelToPostpModel extends Observable implements Observer {
 
 	}
 
-	//This class observe the femModel and is Observerd by parserHalfEdge 
+	// This class observe the femModel and is Observerd by parserHalfEdge
 	/** {@inheritDoc} */
 	@Override
 	public void update(Observable o, Object arg) {
@@ -130,7 +131,8 @@ public class FemModelToPostpModel extends Observable implements Observer {
 		try {
 			getStepPostp();
 		} catch (Exception e) {
-			// can't add throws exception at the update, because of java.util.oObservable
+			// can't add throws exception at the update, because of
+			// java.util.oObservable
 			e.printStackTrace();
 		}
 		setChanged();
@@ -168,60 +170,84 @@ public class FemModelToPostpModel extends Observable implements Observer {
 		super.notifyObservers();
 	}
 
-	/**The method return the getFem.
+	/**
+	 * The method return the getFem.
 	 * @return the fem
 	 */
 	public FemModel getFem() {
 		return fem;
 	}
 
-	/**The method sets the FemModel.
+	/**
+	 * The method sets the FemModel.
 	 * @param fem the fem to set
 	 */
 	public void setFem(FemModel fem) {
 		this.fem = fem;
 	}
 
-	/**The method return the getSolution.
+	/**
+	 * The method return the getSolution.
 	 * @return the solution
 	 */
 	public Solution getSolution() {
 		return solution;
 	}
 
-	/**The method sets the Solution.
+	/**
+	 * The method sets the Solution.
 	 * @param solution the solution to set
 	 */
 	public void setSolution(Solution solution) {
 		this.solution = solution;
 	}
 
-	/**The method return the getStep.
+	/**
+	 * The method return the getStep.
 	 * @return the step
 	 */
 	public StepPostp getStep() {
 		return step;
 	}
 
-	/**The method sets the StepPostp.
+	/**
+	 * The method sets the StepPostp.
 	 * @param step the step to set
 	 */
 	public void setStep(StepPostp step) {
 		this.step = step;
 	}
 
-	/**The method return the getStepLabel.
+	/**
+	 * The method return the getStepLabel.
 	 * @return the stepLabel
 	 */
 	public int getStepLabel() {
 		return stepLabel;
 	}
 
-	/**The method sets the int.
+	/**
+	 * The method sets the int.
 	 * @param stepLabel the stepLabel to set
 	 */
 	public void setStepLabel(int stepLabel) {
 		this.stepLabel = stepLabel;
 	}
 
-} //end of this class
+	/**
+	 * The method return the parserState.
+	 * @return the parserState.
+	 */
+	public ParserState getParserState() {
+		return parserState;
+	}
+
+	/**
+	 * Set the parserState to parserState.
+	 * @param parserState the parserState to set
+	 */
+	public void setParserState(ParserState parserState) {
+		this.parserState = parserState;
+	}
+
+} // end of this class

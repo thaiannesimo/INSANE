@@ -44,6 +44,7 @@ import br.ufmg.dees.insane.ui.rich.learn.view.command.ImportLearnCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.OpenMeshModuleCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.ImportFemBinCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.ImportPostpXMLCommand;
+import br.ufmg.dees.insane.ui.rich.postp.view.command.ImportSettingsCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.LoadFemModelBinCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.LoadPostpXMLCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.ModelSelectionCommand;
@@ -51,17 +52,15 @@ import br.ufmg.dees.insane.ui.rich.postp.view.command.OpenResultsCommand;
 import br.ufmg.dees.insane.ui.rich.solution.view.command.OpenSolutionCommand;
 
 /**
- * This is the main class of INSANE.
- * Sets Look and Feel, validates and centers interface.
- *
+ * This is the main class of INSANE. Sets Look and Feel, validates and centers
+ * interface.
+ * 
  * @author Flavio Fonseca, Roque Pitangueira, Samuel Penna
  * @since November 2003
  */
 public class Insane {
 
 	private static SplashScreen splash;
-
-//	*****************************************************************************
 
 	/**
 	 * Constructor method. <br>
@@ -75,7 +74,7 @@ public class Insane {
 		frame.setInitialInterface();
 		frame.validate();
 
-		//Centers the window
+		// Centers the window
 		Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
 		Dimension frameSize = frame.getSize();
 		if (frameSize.height > screenSize.height) {
@@ -103,6 +102,7 @@ public class Insane {
 		frame.getitemLearnSolutionXMLFiles().setCommand(new ImportLearnCommand(frame));
 		frame.getItemFemBinaryFiles().setCommand(new ImportFemBinCommand(frame));
 		frame.getItemPostpXMLFiles().setCommand(new ImportPostpXMLCommand(frame));
+		frame.getItemImportSettings().setCommand(new ImportSettingsCommand(frame));
 
 		frame.getItemLoadFemBinFiles().setCommand(new LoadFemModelBinCommand(frame));
 		frame.getItemLoadPostpXMLFile().setCommand(new LoadPostpXMLCommand(frame));
@@ -114,8 +114,7 @@ public class Insane {
 	}
 
 	/**
-	 * Sets Look And Feel.
-	 * Starts Aplication
+	 * Sets Look And Feel. Starts Aplication
 	 * @param args The arguments
 	 */
 	public static void main(String[] args) {
@@ -131,10 +130,10 @@ public class Insane {
 
 			Insane.advanceSplashProgress();
 
-			//Creates similar font with the specified style and size
-			FontUIResource fontResourceNew  = new FontUIResource(name, Font.PLAIN, 12);
+			// Creates similar font with the specified style and size
+			FontUIResource fontResourceNew = new FontUIResource(name, Font.PLAIN, 12);
 
-			//Sets all items fonts
+			// Sets all items fonts
 			UIManager.put("Button.font", fontResourceNew);
 			UIManager.put("CheckBox.font", fontResourceNew);
 			UIManager.put("CheckBoxMenuItem.font", fontResourceNew);
@@ -167,9 +166,9 @@ public class Insane {
 			UIManager.put("Tree.font", fontResourceNew);
 			UIManager.put("Viewport.font", fontResourceNew);
 
-			//Internationalizing Swing Elements for portuguese
+			// Internationalizing Swing Elements for portuguese
 			if (currentLocale.getLanguage().equals(new Locale("pt", "", "").getLanguage())) {
-				//ColorChooser
+				// ColorChooser
 				UIManager.put("ColorChooser.sampleText", "Texto Exemplo");
 				UIManager.put("ColorChooser.swatchesNameText", "Escolher");
 				UIManager.put("ColorChooser.resetText", "Restaurar");
@@ -179,12 +178,12 @@ public class Insane {
 				UIManager.put("ColorChooser.rgbBlueText", "Azul");
 				UIManager.put("ColorChooser.rgbGreenText", "Verde");
 				UIManager.put("ColorChooser.rgbRedText", "Vermelho");
-				//OptionPane
+				// OptionPane
 				UIManager.put("OptionPane.cancelButtonText", "Cancelar");
 				UIManager.put("OptionPane.noButtonText", "N\u00e3o");
 				UIManager.put("OptionPane.okButtonText", "OK");
 				UIManager.put("OptionPane.yesButtonText", "Sim");
-				//FileChooser
+				// FileChooser
 				UIManager.put("FileChooser.acceptAllFileFilterText", "Todos os Arquivos (*.*)");
 				UIManager.put("FileChooser.cancelButtonText", "Cancelar");
 				UIManager.put("FileChooser.cancelButtonToolTipText", "Abortar di\u00e1logo de escolha de arquivos");
@@ -219,11 +218,10 @@ public class Insane {
 		new Insane(currentLocale);
 	}
 
-//	*****************************************************************************
-
-	/** Reads the Insane.properties file and returns the specified Locale.
-	 * If there is an error reading the file, returns the system default Locale.
-	 *@return The Locale specified in the properties file.
+	/**
+	 * Reads the Insane.properties file and returns the specified Locale. If
+	 * there is an error reading the file, returns the system default Locale.
+	 * @return The Locale specified in the properties file.
 	 */
 	public static Locale getLocale() {
 		Locale locale = Locale.getDefault();

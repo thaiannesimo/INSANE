@@ -64,6 +64,7 @@ public class PostpViewState extends ViewState implements Serializable {
 	private boolean isLocalAxisOn = false;
 	private double rangeWidth = 2.0;
 	private int fracDigits = 6;
+	
 
 	private Projection projection = new Axonometric(-30, 30);
 

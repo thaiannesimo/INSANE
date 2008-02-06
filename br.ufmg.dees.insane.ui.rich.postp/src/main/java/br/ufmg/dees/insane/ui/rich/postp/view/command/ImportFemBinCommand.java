@@ -40,6 +40,7 @@ import br.ufmg.dees.insane.commons.view.ModelList;
 import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.parser.FemModelToPostpModel;
+import br.ufmg.dees.insane.parser.ParserState;
 import br.ufmg.dees.insane.persistence.StepModel;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
@@ -47,17 +48,18 @@ import br.ufmg.dees.insane.xyplot.model.XYPlot;
 import br.ufmg.dees.insane.xyplot.view.InternalInterfaceXYPlot;
 
 /**
- * This class is an implementation of the interface Command. It's unabled to undo or redo. Its
- * "execute" method fills the current fem model with the data from a XML file in a given file.
+ * This class is an implementation of the interface Command. It's unabled to
+ * undo or redo. Its "execute" method fills the current fem model with the data
+ * from a XML file in a given file.
  * 
  * @author Samuel Penna, Roque Pitangueira
  * @since 05/07/2006 2004
  */
 public class ImportFemBinCommand implements Command {
 
-	private final InsaneInterface owner;
-	private final JFileChooser fileChooser = new JFileChooser();
-	private final ExtensionFileFilter filter = new ExtensionFileFilter(new String[] { "isn" }, "INSANE Files");
+	private InsaneInterface owner;
+	private JFileChooser fileChooser = new JFileChooser();
+	private ExtensionFileFilter filter = new ExtensionFileFilter(new String[] { "isn" }, "INSANE Files");
 	private PostpModel postpModelMesh;
 	private boolean validFile;
 
@@ -103,9 +105,18 @@ public class ImportFemBinCommand implements Command {
 		}
 
 		if (objAux instanceof StepModel) {
+			// Creating the parser to set the model
 			FemModel femModel = (FemModel) ((StepModel) objAux).getModel();
 			Solution solution = ((StepModel) objAux).getSolution();
+
+			ParserState parserState = new ParserState();
+			parserState.setInternalVariableOn(owner.getImportSettings().isInternalVariableOn());
+			parserState.setInternalDualVariableOn(owner.getImportSettings().isInternalDualVariableOn());
+			parserState.setExtrapolatedInternalVariableOn(owner.getImportSettings().isExtrapolatedInternalVariableOn());
+			parserState.setExtrapolatedInternalDualVariableOn(owner.getImportSettings().isExtrapolatedInternalDualVariableOn());
+
 			FemModelToPostpModel parserPostpModel = new FemModelToPostpModel(femModel, solution);
+			parserPostpModel.setParserState(parserState);
 
 			postpModelMesh = new PostpModel();
 			try {
@@ -115,6 +126,7 @@ public class ImportFemBinCommand implements Command {
 			}
 			postpModelMesh.setLabel(fileChooser.getSelectedFile().getName().replaceAll(".isn", ""));
 
+			// Creating the internal frame
 			InternalInterfacePostp intFrame = new InternalInterfacePostp();
 			intFrame.getView().getViewState().setPath(fileChooser.getSelectedFile().getPath());
 			intFrame.getView().getViewState().setName(fileChooser.getSelectedFile().getName());
