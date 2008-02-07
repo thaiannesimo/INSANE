@@ -25,13 +25,13 @@ import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.dialogs.LimitsSettingsDialog;
 import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.prep.ModelList;
 import br.ufmg.dees.insane.model.prep.geo.GeoPrepModel;
 import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
 import br.ufmg.dees.insane.ui.rich.geo.view.dialog.GeoModelListDialog;
-import br.ufmg.dees.insane.ui.rich.prep.view.dialog.LimitsSettingsDialog;
 
 /**
  * The class creates a new geometric model.

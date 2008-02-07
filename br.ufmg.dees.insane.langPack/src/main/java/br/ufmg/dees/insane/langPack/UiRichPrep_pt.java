@@ -289,7 +289,6 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"btnCoords...", "X,Y,Z..."},
 		{"btnClearLoads...", "Limpar..."},
 
-
 		//Modules buttons
 		{"modGeometry", "Geometria"},
 		{"modMesh", "Malha"},
@@ -417,19 +416,6 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgGridGen_msg9", "partes.  Esp Z ="},
 		{"dlgGridGen_msg10", "Criar regi\u00f5es entre arestas."},
 		{"dlgGridGen_msg11", "Atualizar Esp."},
-		
-		
-		// LimitsSetting Dialog
-		{"dlgLimDialog_msg0", "\u00c1rea de Desenho"},
-		{"dlgLimDialog_msg1", "Limites do desenho"},
-		{"dlgLimDialog_msg2", "X inicial"},
-		{"dlgLimDialog_msg3", "Y inicial"},
-		{"dlgLimDialog_msg4", "Largura"},
-		{"dlgLimDialog_msg5", "Altura"},
-		{"dlgLimDialog_msg6", "Cores"},
-		{"dlgLimDialog_msg7", "Grade"},
-		{"dlgLimDialog_msg8", "Fundo"},
-		
 		
 		// Grid Dialog
 		{"dlgGrid_msg1", "Grid"},

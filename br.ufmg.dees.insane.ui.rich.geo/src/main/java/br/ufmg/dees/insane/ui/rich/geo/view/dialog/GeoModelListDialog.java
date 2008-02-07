@@ -64,6 +64,7 @@ import javax.swing.event.ListSelectionListener;
 import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.commons.command.TileViewCommand;
+import br.ufmg.dees.insane.commons.dialogs.LimitsSettingsDialog;
 import br.ufmg.dees.insane.commons.view.CmdButton;
 import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
@@ -73,7 +74,6 @@ import br.ufmg.dees.insane.model.prep.PrepModel;
 import br.ufmg.dees.insane.model.prep.geo.GeoPrepModel;
 import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
 import br.ufmg.dees.insane.ui.rich.geo.view.command.SaveOnExitCommand;
-import br.ufmg.dees.insane.ui.rich.prep.view.dialog.LimitsSettingsDialog;
 
 /**
  * A class representing creation dialog on screen.<br>

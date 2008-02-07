@@ -418,19 +418,6 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgGridGen_msg10", "Make regions between edges."},
 		{"dlgGridGen_msg11", "Update Esp."},
 
-
-		// LimitsSetting Dialog
-		{"dlgLimDialog_msg0", "Drawing Area"},
-		{"dlgLimDialog_msg1", "Limits of the drawing"},
-		{"dlgLimDialog_msg2", "X start"},
-		{"dlgLimDialog_msg3", "Y start"},
-		{"dlgLimDialog_msg4", "Width"},
-		{"dlgLimDialog_msg5", "Height"},
-		{"dlgLimDialog_msg6", "Colors"},
-		{"dlgLimDialog_msg7", "Grid"},
-		{"dlgLimDialog_msg8", "Background"},
-
-
 		// Grid Dialog
 		{"dlgGrid_msg1", "Grid"},
 		{"dlgGrid_msg2", "Grid dimension"},

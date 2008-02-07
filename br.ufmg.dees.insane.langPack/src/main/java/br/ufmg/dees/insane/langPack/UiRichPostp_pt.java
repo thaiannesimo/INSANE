@@ -28,12 +28,11 @@ package br.ufmg.dees.insane.langPack;
 import java.util.ListResourceBundle;
 
 /**
- * Class containig localized settings for package br.dees.ufmg.insane.ui.rich.prep<br>
+ * Class containig localized settings for package br.dees.ufmg.insane.ui.rich.prostp<br>
  * Default (english) version.
  * 
- * @author Reginaldo
- * @since 04/08/2007
- * @version 18/01/2008
+ * @author Samuel Penna, Roque Pitangueira
+ * @since 18/01/2008
  */
 public class UiRichPostp_pt extends ListResourceBundle {
 	
@@ -87,6 +86,7 @@ public class UiRichPostp_pt extends ListResourceBundle {
 		// Menu Settings
 		{"uiMenuSettings", "Atribuir"},
 		{"uiItemGenSettings", "Atribui\u00e7\u00f5es Gerais"},
+		{"uiItemLimitsSettings", "Area de desenho"},
 		{"uiItemFaceSettings", "Atribui\u00e7\u00f5es de Faces"},
 		{"uiItemEdgeSettings", "Atribui\u00e7\u00f5es de Arestas"},
 		{"uiItemVertexSettings", "Atribui\u00e7\u00f5es de Vertices"},
@@ -127,6 +127,15 @@ public class UiRichPostp_pt extends ListResourceBundle {
 		{"toolTipSave", "Salvar"},
 		{"toolTipSaveAs", "Salvar como"},
 		{"toolTipModelselection", "Sele\u00e7\u00e3o de Modelos"},
+		
+		// Setting tool bar
+		{"settingsToolBarName", "Atribui\u00e7\u00f5es"},
+		{"toolTipGenSettings", "Atribui\u00e7\u00f5es gerais"},
+		{"toolTipFaceSettings", "Atribui\u00e7\u00f5es de faces"},
+		{"toolTipEdgesSettings", "Atribui\u00e7\u00f5es de arestas"},
+		{"toolTipVertexSettings", "Atribui\u00e7\u00f5es de vertices"},
+		{"toolTipScaleColorsSettings", "Atribui\u00e7\u00f5es de escala de cores"},
+		{"toolTipLimitsSettings", "Atribui\u00e7\u00f5es da \u00e1rea de desenho"},
 		
 		//Setting resultsToolBar
 		{"resultsToolBarName", "Resultados"},

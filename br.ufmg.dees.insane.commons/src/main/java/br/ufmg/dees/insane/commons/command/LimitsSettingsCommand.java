@@ -23,23 +23,20 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-package br.ufmg.dees.insane.ui.rich.prep.view.command;
+package br.ufmg.dees.insane.commons.command;
 
-import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.dialogs.LimitsSettingsDialog;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
-import br.ufmg.dees.insane.ui.rich.prep.view.dialog.LimitsSettingsDialog;
 
 /**
  * This command opens a dialog to set the drawing area limits.
- * @author Fonseca, Flavio & Pitangueira, Roque, & Ferreira, Reginaldo
+ * @author Flavio Fonseca, Roque Pitangueira, Samuel Penna, Reginaldo Ferreira
  * @since July 2004
- * @version 27/12/2007
+ * @version 7/2/2008
  */
 public class LimitsSettingsCommand implements Command {
 
-	private InternalInterface	intFrame;
-
-// *****************************************************************************
+	private InternalInterface intFrame;
 
 	/**
 	 * Default constructor.
@@ -49,24 +46,17 @@ public class LimitsSettingsCommand implements Command {
 		this.intFrame = parent;
 	}
 
-// *****************************************************************************
-
 	/** {@inheritDoc} */
 	public void execute() {
 		new LimitsSettingsDialog(intFrame);
 	}
 
-// *****************************************************************************
-
 	/** {@inheritDoc} */
 	public void undo() {
 	}
-
-// *****************************************************************************
 
 	/** {@inheritDoc} */
 	public void redo() {
 	}
 
-// *****************************************************************************
 }

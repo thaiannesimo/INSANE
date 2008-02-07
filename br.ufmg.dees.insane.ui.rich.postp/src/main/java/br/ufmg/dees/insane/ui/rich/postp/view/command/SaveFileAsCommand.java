@@ -79,7 +79,7 @@ public class SaveFileAsCommand implements Command {
 			if (((InternalInterfacePostp) this.parent).getPostpModel() != null) {
 				validFile = false;
 				while (!validFile) {
-					fileChooser.setCurrentDirectory(new File(((InternalInterfacePostp) this.parent).getView().getViewState().getPath()));
+				//	fileChooser.setCurrentDirectory(new File(((InternalInterfacePostp) this.parent).getView().getViewState().getPath()));
 					fileChooser.setDialogTitle("Save as");
 					int retVal = fileChooser.showSaveDialog(parent);
 					if (retVal == JFileChooser.APPROVE_OPTION) {
@@ -116,7 +116,7 @@ public class SaveFileAsCommand implements Command {
 						return;
 					}
 				}
-				if (((InternalInterfacePostp) this.parent).getView().getViewState().getName().equals("untitled.ipp")) {
+				if (((InternalInterfacePostp) this.parent).getView().getViewState().getName() == "untitled.ipp") {
 					((InternalInterfacePostp) this.parent).getView().getViewState().setName(fileChooser.getSelectedFile().getName());
 				}
 				save();

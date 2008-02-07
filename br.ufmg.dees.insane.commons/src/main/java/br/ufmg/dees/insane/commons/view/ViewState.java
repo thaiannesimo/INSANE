@@ -111,10 +111,10 @@ public class ViewState implements Serializable {
 	private double boundaryLineWidth = 1.0;
 
 	// The view background color
-	private Color bgcolor = Color.WHITE;
+	private Color bgcolor = Color.BLACK;
 
 	// The grid and boundary color
-	private Color gridColor = Color.darkGray;
+	private Color gridColor = Color.lightGray;
 	private Color boundaryColor = gridColor;
 
 	// The current geometric transformation
@@ -532,20 +532,6 @@ public class ViewState implements Serializable {
 	 */
 	public void setGeneralVisualizable(GeneralVisualizable generalVisualizable) {
 		this.generalVisualizable = generalVisualizable;
-	}
-
-	/**
-	 * @return bgcolor
-	 */
-	public Color getBgColor() {
-		return bgcolor;
-	}
-
-	/**
-	 * @param bgcolor bgcolor
-	 */
-	public void setBgColor(Color bgcolor) {
-		this.bgcolor = bgcolor;
 	}
 
 	/**

@@ -48,6 +48,7 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.CommandHolder;
 import br.ufmg.dees.insane.commons.command.FitCommand;
 import br.ufmg.dees.insane.commons.command.LastZoomCommand;
+import br.ufmg.dees.insane.commons.command.LimitsSettingsCommand;
 import br.ufmg.dees.insane.commons.command.SelectAllCommand;
 import br.ufmg.dees.insane.commons.command.SetMoveMouseCommand;
 import br.ufmg.dees.insane.commons.command.SetPerspectiveSECommand;
@@ -132,7 +133,6 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.command.TriangulateCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.DecimalField;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.GridSettingsCommand;
-import br.ufmg.dees.insane.ui.rich.prep.view.command.LimitsSettingsCommand;
 
 /**
  * This class makes an Intenalframe for a Desktop.

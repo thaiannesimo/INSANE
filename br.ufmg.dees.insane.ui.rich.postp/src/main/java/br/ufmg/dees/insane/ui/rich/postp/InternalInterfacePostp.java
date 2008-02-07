@@ -31,6 +31,7 @@ import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
+import java.awt.geom.Rectangle2D;
 import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.Locale;
@@ -56,6 +57,7 @@ import br.ufmg.dees.insane.commons.command.CommandHolder;
 import br.ufmg.dees.insane.commons.command.DistortCommand;
 import br.ufmg.dees.insane.commons.command.FitCommand;
 import br.ufmg.dees.insane.commons.command.LastZoomCommand;
+import br.ufmg.dees.insane.commons.command.LimitsSettingsCommand;
 import br.ufmg.dees.insane.commons.command.RedrawCommand;
 import br.ufmg.dees.insane.commons.command.SelectCommand;
 import br.ufmg.dees.insane.commons.command.SetMoveMouseCommand;
@@ -167,6 +169,8 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 	private InternalInterfacePostp intFrame = this;
 
 	// Commands
+	
+	//Results commands
 	private final Command meshStateListCmd = new MeshStateListCommand(this);
 	private final Command nodalPlotContoursCmd = new NodalContourSelectionCommand(this);
 	private final Command eigevaluesNodalsCmd = new EigenvaluesNodalsCommand(this);
@@ -175,22 +179,29 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 	private final Command discontinuosElementsPlotContoursCmd = new DiscontinuosElementsContourSelectionCommand(this);
 	private final Command eigevaluesElementsCmd = new EigenvaluesElementsCommand(this);
 	private final Command vectorsResultsElementssCmd = new VectorResultsElementsCommand(this);
-	private final Command informationCmd = new InformationCommand(this);
 	private final Command graphicCmd = new GraphicCommand(this);
+	
+	// File commands
 	private final Command openCmd = new OpenCommand(this);
 	private final Command saveFileCmd = new SaveFileCommand(this);
 	private final Command saveFileAsCmd = new SaveFileAsCommand(this);
 	private final Command closeCmd = new CloseCommand(this);
+	
 	private final Command exportXMLCmd = new ExportXMLCommand(this);
 	private final Command exportJPEGCmd = new ExportJPEGCommand(this);
 	private final Command exportPNGCmd = new ExportPNGCommand(this);
 	private final Command exportPSCmd = new ExportPSCommand(this);
-	private final Command modelSelectionCmd = new ModelSelectionCommand(this);
+	private final Command listDataCmd = new ListDataCommand(this);
+	private final Command informationCmd = new InformationCommand(this);
+	
 	private final Command genSettingsCmd = new GeneralSettingsCommand(this);
+	private final Command limitsSettingsCmd = new LimitsSettingsCommand(this);
+	private final Command scaleColorsSettingsCmd = new ScaleColorsSettingsCommand(this);
 	private final Command faceSettingsCmd = new FaceSettingsCommand(this);
 	private final Command edgeSettingsCmd = new EdgesSettingsCommand(this);
 	private final Command verticesSettingsCmd = new VerticesSettingsCommand(this);
-	private final Command scaleColorsSettingsCmd = new ScaleColorsSettingsCommand(this);
+	
+	private final Command modelSelectionCmd = new ModelSelectionCommand(this);
 	private final Command displayCmd = new DisplayCommand(this);
 	private final Command moveCmd = new MoveCommand(this);
 	private final Command viewGlobalAxisCmd = new ViewGlobalAxisCommand(this);
@@ -229,9 +240,10 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 	private final Command zoomInCmd = new ZoomInCommand();
 	private final Command zoomOutCmd = new ZoomOutCommand();
 	private final Command fitCmd = new FitCommand();
-	private final Command zoomAllCmd = new ZoomAllCommand();
+	private final Command zoomAllCmd = new ZoomAllCommand(this);
 	private final Command lastZoomCmd = new LastZoomCommand();
 	private final Command redrawCmd = new RedrawCommand();
+
 	private final Command setPlanXYCmd = new SetPlanXYCommand();
 	private final Command setPlanXZCmd = new SetPlanXZCommand();
 	private final Command setPlanYZCmd = new SetPlanYZCommand();
@@ -241,12 +253,12 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 	private final Command setRotationXCmd = new SetRotationXCommand();
 	private final Command setRotationYCmd = new SetRotationYCommand();
 	private final Command setRotationZCmd = new SetRotationZCommand();
+
 	private final Command forwardStepCmd = new StepForwardCommand();
 	private final Command backwardStepCmd = new StepBackwardCommand();
 	private final Command setStepCmd = new SetStepCommand();
 	private final Command startAnimationStepCmd = new AnimationStartStepCommand();
 	private final Command stopAnimationStepCmd = new AnimationStopStepCommand();
-	private final Command listDataCmd = new ListDataCommand(this);
 
 	// Menu View
 	private static JMenu menuView = new JMenu("View");
@@ -279,10 +291,12 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 	// Menu Settings
 	private static JMenu menuSettings = new JMenu("Settings");
 	private static CmdMenu itemGenSettings = new CmdMenu("General Settings");
+	private static CmdMenu itemLimitsSettings = new CmdMenu("Limits Settings");
+	private static CmdMenu itemScaleColorsSettings = new CmdMenu("Scale Colors Settings");
 	private static CmdMenu itemFaceSettings = new CmdMenu("Face Settings");
 	private static CmdMenu itemEdgesSettings = new CmdMenu("Edge Settings");
 	private static CmdMenu itemVertexSettings = new CmdMenu("Vertex Settings");
-	private static CmdMenu itemScaleColorsSettings = new CmdMenu("Scale Colors Settings");
+	
 
 	// Menu View Results
 	private static JMenu menuResults = new JMenu("Results");
@@ -389,6 +403,14 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 	private static CmdButton saveAs = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SaveAs16.gif")));
 	private static CmdButton modelSelectionButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MDSelection.gif")));
 
+	private static JToolBar settingsToolBar = new JToolBar();
+	private static CmdButton genSettingsBtn = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/GenSettings.gif")));
+	private static CmdButton faceSettingsBtn = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/FaceSettings.gif")));
+	private static CmdButton edgesSettingsBtn = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/EdgesSettings.gif")));
+	private static CmdButton vertexSettingsBtn = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/VertexSettings.gif")));
+	private static CmdButton scaleColorsSettingsBtn = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ScaleColorsSettings.gif")));
+	private static CmdButton limitsSettingsBtn = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LimitsSettings.gif")));
+	
 	private static JLabel angle = new JLabel("Angle:");
 
 	/**
@@ -415,7 +437,6 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 		this.setClosable(true);
 		this.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 		this.getContentPane().setLayout(new BorderLayout());
-
 		this.drawArea.setLayout(new BorderLayout());
 		this.drawArea.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		this.drawArea.add(this.view.getDrawingArea(), BorderLayout.CENTER);
@@ -445,18 +466,21 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 		((PostpController) this.view.getController()).setView(this.view);
 		((PostpController) this.view.getController()).init();
 		setDefault();
-		(this.view).getDrawingArea().setRightClickedCommand(new PopUpCommand(this));
-		(this.view).getDrawingArea().setClickedCommand(new SelectCommand(this));
-		(this.view).getDrawingArea().setWheelCommand(new ZoomWheelCommand(this));
-		(this.view).getDrawingArea().setMouseWheelDraggedCmd(new SetWheelMoveMouseCommand(this));
-		(this.view).getDrawingArea().setZoom(((PostpViewState) this.view.getViewState()).getLimits());
-		(this.view).getDrawingArea().setPrecision(((PostpViewState) this.view.getViewState()).getPrecision());
-		(this.view).getDrawingArea().setSnap(false);
-		(this.view).getDrawingArea().setGridColor(((PostpViewState) this.view.getViewState()).getGridColor());
-		(this.view).getDrawingArea().setGrid((this.view.getViewState()).isGridOn());
-		(this.view).getDrawingArea().setGrid(false);
-		(this.view).getDrawingArea().setGridIncs(((PostpViewState) this.view.getViewState()).getGridXInc(), ((PostpViewState) this.view.getViewState()).getGridYInc());
-		(this.view).getDrawingArea().setBackground(((PostpViewState) this.view.getViewState()).getBgcolor());
+		this.view.getDrawingArea().setRightClickedCommand(new PopUpCommand(this));
+		this.view.getDrawingArea().setClickedCommand(new SelectCommand(this));
+		this.view.getDrawingArea().setWheelCommand(new ZoomWheelCommand(this));
+		this.view.getDrawingArea().setMouseWheelDraggedCmd(new SetWheelMoveMouseCommand(this));
+
+		Rectangle2D.Double limits = ((PostpViewState) this.view.getViewState()).getLimits();
+		this.view.getViewState().setInitialLimits(new Rectangle2D.Double(limits.x + 0.1 * limits.x, limits.y + 0.1 * limits.x, 1.1 * limits.width, 1.1 * limits.height));
+		this.view.getDrawingArea().setZoom(limits);
+
+		this.view.getDrawingArea().setPrecision(((PostpViewState) this.view.getViewState()).getPrecision());
+		this.view.getDrawingArea().setSnap(false);
+		this.view.getDrawingArea().setGridColor(this.view.getViewState().getGridColor());
+		this.view.getDrawingArea().setGrid(false);
+		this.view.getDrawingArea().setGridIncs(this.view.getViewState().getGridXInc(), this.view.getViewState().getGridYInc());
+		this.view.getDrawingArea().setBackground(this.view.getViewState().getBgcolor());
 		this.getView().getViewState().setDistort(false);
 		this.getView().getDrawingArea().setDistort(false);
 		this.view.getController().compose();
@@ -509,15 +533,19 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 		if (this.halfEdgeModelList != null) {
 			((PostpController) this.view.getController()).setModel(this.halfEdgeModelList);
 		}
-		//((PostpController) this.view.getController()).setIntFrame(this);
-		//((PostpController) this.view.getController()).setView(this.view);
+		// ((PostpController) this.view.getController()).setIntFrame(this);
+		// ((PostpController) this.view.getController()).setView(this.view);
 		((PostpController) this.view.getController()).init();
-		//(this.view).getDrawingArea().setClickedCommand(new SelectCommand(this));
-		//(this.view).getDrawingArea().setRightClickedCommand(new PopUpCommand(this));
-		//(this.view).getDrawingArea().setWheelCommand(new ZoomWheelCommand(this));
-		//(this.view).getDrawingArea().setMouseWheelDraggedCmd(new SetWheelMoveMouseCommand(this));
-		//this.getView().getViewState().setDistort(false);
-		//this.getView().getDrawingArea().setDistort(false);
+		// (this.view).getDrawingArea().setClickedCommand(new
+		// SelectCommand(this));
+		// (this.view).getDrawingArea().setRightClickedCommand(new
+		// PopUpCommand(this));
+		// (this.view).getDrawingArea().setWheelCommand(new
+		// ZoomWheelCommand(this));
+		// (this.view).getDrawingArea().setMouseWheelDraggedCmd(new
+		// SetWheelMoveMouseCommand(this));
+		// this.getView().getViewState().setDistort(false);
+		// this.getView().getDrawingArea().setDistort(false);
 		this.view.getController().compose();
 		this.view.getDrawingArea().repaint();
 	}
@@ -555,6 +583,19 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 		itemGenSettings.removeListeners();
 		itemGenSettings.addActionListener(this);
 
+		menuSettings.add(itemLimitsSettings);
+		itemLimitsSettings.setCommand(limitsSettingsCmd);
+		itemLimitsSettings.setMnemonic(KeyEvent.VK_S);
+		itemLimitsSettings.removeListeners();
+		itemLimitsSettings.addActionListener(this);
+		
+		
+		menuSettings.add(itemScaleColorsSettings);
+		itemScaleColorsSettings.setCommand(scaleColorsSettingsCmd);
+		itemScaleColorsSettings.setMnemonic(KeyEvent.VK_H);
+		itemScaleColorsSettings.removeListeners();
+		itemScaleColorsSettings.addActionListener(this);
+		
 		menuSettings.addSeparator();
 
 		menuSettings.add(itemFaceSettings);
@@ -574,16 +615,6 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 		itemVertexSettings.setMnemonic(KeyEvent.VK_G);
 		itemVertexSettings.removeListeners();
 		itemVertexSettings.addActionListener(this);
-
-		menuSettings.addSeparator();
-
-		menuSettings.addSeparator();
-
-		menuSettings.add(itemScaleColorsSettings);
-		itemScaleColorsSettings.setCommand(scaleColorsSettingsCmd);
-		itemScaleColorsSettings.setMnemonic(KeyEvent.VK_H);
-		itemScaleColorsSettings.removeListeners();
-		itemScaleColorsSettings.addActionListener(this);
 
 		// Setting menu ViewResults
 		menuResults.removeAll();
@@ -695,6 +726,8 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 		menus.add(menuSettings);
 		menus.add(menuResults);
 		menus.add(menuReport);
+		
+		this.setStateButtons();
 
 		return menus;
 	}
@@ -904,6 +937,52 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 		modelSelectionButton.removeListeners();
 		modelSelectionButton.addActionListener(this);
 
+		// Setting tool bar
+		settingsToolBar.removeAll();
+		settingsToolBar.setFloatable(true);
+		
+		settingsToolBar.add(genSettingsBtn);
+		setDimensionButtons(genSettingsBtn);
+		genSettingsBtn.setToolTipText("General Settings");
+		genSettingsBtn.setCommand(genSettingsCmd);
+		genSettingsBtn.removeListeners();
+		genSettingsBtn.addActionListener(this);
+		
+		settingsToolBar.add(faceSettingsBtn);
+		setDimensionButtons(faceSettingsBtn);
+		faceSettingsBtn.setToolTipText("Face Settings");
+		faceSettingsBtn.setCommand(faceSettingsCmd);
+		faceSettingsBtn.removeListeners();
+		faceSettingsBtn.addActionListener(this);
+		
+		settingsToolBar.add(edgesSettingsBtn);
+		setDimensionButtons(edgesSettingsBtn);
+		edgesSettingsBtn.setToolTipText("Edges Settings");
+		edgesSettingsBtn.setCommand(edgeSettingsCmd);
+		edgesSettingsBtn.removeListeners();
+		edgesSettingsBtn.addActionListener(this);
+		
+		settingsToolBar.add(vertexSettingsBtn);
+		setDimensionButtons(vertexSettingsBtn);
+		vertexSettingsBtn.setToolTipText("Vertices Settings");
+		vertexSettingsBtn.setCommand(verticesSettingsCmd);
+		vertexSettingsBtn.removeListeners();
+		vertexSettingsBtn.addActionListener(this);
+		
+		settingsToolBar.add(scaleColorsSettingsBtn);
+		setDimensionButtons(scaleColorsSettingsBtn);
+		scaleColorsSettingsBtn.setToolTipText("Bounds Settings");
+		scaleColorsSettingsBtn.setCommand(scaleColorsSettingsCmd);
+		scaleColorsSettingsBtn.removeListeners();
+		scaleColorsSettingsBtn.addActionListener(this);
+		
+		settingsToolBar.add(limitsSettingsBtn);
+		setDimensionButtons(limitsSettingsBtn);
+		limitsSettingsBtn.setToolTipText("Drawing Area Settings");
+		limitsSettingsBtn.setCommand(limitsSettingsCmd);
+		limitsSettingsBtn.removeListeners();
+		limitsSettingsBtn.addActionListener(this);
+		
 		// Setting resultsToolBar
 		resultsToolBar.removeAll();
 		resultsToolBar.setFloatable(true);
@@ -928,9 +1007,9 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 		nodalTensorButton.setCommand(eigevaluesNodalsCmd);
 		nodalTensorButton.removeListeners();
 		nodalTensorButton.addActionListener(this);
-	
+
 		resultsToolBar.addSeparator();
-		
+
 		resultsToolBar.add(elementsResultsButton);
 		setDimensionButtons(elementsResultsButton);
 		elementsResultsButton.setToolTipText("Element Results");
@@ -958,7 +1037,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 		elementsDiscontinuousResultsButton.setCommand(discontinuosElementsPlotContoursCmd);
 		elementsDiscontinuousResultsButton.removeListeners();
 		elementsDiscontinuousResultsButton.addActionListener(this);
-		
+
 		resultsToolBar.add(meshStateButton);
 		setDimensionButtons(meshStateButton);
 		meshStateButton.setToolTipText("Mesh State");
@@ -1060,6 +1139,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 		stopButton.addActionListener(this);
 
 		tbs.add(fileToolBar);
+		tbs.add(settingsToolBar);
 		tbs.add(resultsToolBar);
 		tbs.add(stepModeToolBar);
 
@@ -1368,9 +1448,9 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 		showElementsLabelsButton.addActionListener(this);
 
 		showToolBar.addSeparator();
-		
+
 		showToolBar.add(showAllButton);
-	//	showAllButton.setBackground(Color.orange);
+		// showAllButton.setBackground(Color.orange);
 		setDimensionButtons(showAllButton);
 		showAllButton.setToolTipText("Show All");
 		showAllButton.setCommand(showAllCmd);
@@ -1378,7 +1458,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 		showAllButton.addActionListener(this);
 
 		showToolBar.add(showDefaultButton);
-		//showDefaultButton.setBackground(Color.orange);
+		// showDefaultButton.setBackground(Color.orange);
 		setDimensionButtons(showDefaultButton);
 		showDefaultButton.setToolTipText("Show Default");
 		showDefaultButton.setCommand(showDefaultCmd);
@@ -1386,9 +1466,9 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 		showDefaultButton.addActionListener(this);
 
 		showToolBar.addSeparator();
-		
+
 		showToolBar.add(showSelectionButton);
-		//showSelectionButton.setBackground(new Color(153, 153, 255));
+		// showSelectionButton.setBackground(new Color(153, 153, 255));
 		setDimensionButtons(showSelectionButton);
 		showSelectionButton.setToolTipText("Show Selection");
 		showSelectionButton.setCommand(showSelectionCmd);
@@ -1396,7 +1476,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 		showSelectionButton.addActionListener(this);
 
 		showToolBar.add(showRestoreSelectionButton);
-		//showRestoreSelectionButton.setBackground(new Color(153, 153, 255));
+		// showRestoreSelectionButton.setBackground(new Color(153, 153, 255));
 		setDimensionButtons(showRestoreSelectionButton);
 		showRestoreSelectionButton.setToolTipText("Restore");
 		showRestoreSelectionButton.setCommand(showRestoreSelectionCmd);
@@ -1404,7 +1484,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 		showRestoreSelectionButton.addActionListener(this);
 
 		showToolBar.add(hideSelectionButton);
-		//hideSelectionButton.setBackground(new Color(153, 153, 255));
+		// hideSelectionButton.setBackground(new Color(153, 153, 255));
 		setDimensionButtons(hideSelectionButton);
 		hideSelectionButton.setToolTipText("Hide Selection");
 		hideSelectionButton.setCommand(hideSelectionCmd);
@@ -1527,6 +1607,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 		// Menu Settings
 		menuSettings.setText(bundle.getString("uiMenuSettings"));
 		itemGenSettings.setText(bundle.getString("uiItemGenSettings"));
+		itemLimitsSettings.setText(bundle.getString("uiItemLimitsSettings"));
 		itemFaceSettings.setText(bundle.getString("uiItemFaceSettings"));
 		itemEdgesSettings.setText(bundle.getString("uiItemEdgeSettings"));
 		itemVertexSettings.setText(bundle.getString("uiItemVertexSettings"));
@@ -1566,6 +1647,15 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 		saveAs.setToolTipText(bundle.getString("toolTipSaveAs"));
 		modelSelectionButton.setToolTipText(bundle.getString("toolTipModelselection"));
 
+		// Setting tool bar
+		settingsToolBar.setName(bundle.getString("settingsToolBarName"));
+		genSettingsBtn.setToolTipText(bundle.getString("toolTipGenSettings"));
+		faceSettingsBtn.setToolTipText(bundle.getString("toolTipFaceSettings"));
+		edgesSettingsBtn.setToolTipText(bundle.getString("toolTipEdgesSettings"));
+		vertexSettingsBtn.setToolTipText(bundle.getString("toolTipVertexSettings"));
+		scaleColorsSettingsBtn.setToolTipText(bundle.getString("toolTipScaleColorsSettings"));
+		limitsSettingsBtn.setToolTipText(bundle.getString("toolTipLimitsSettings"));
+		
 		// Setting resultsToolBar
 		resultsToolBar.setName(bundle.getString("resultsToolBarName"));
 		nodalResultsButton.setToolTipText(bundle.getString("toolTipNodalResults"));
@@ -1698,7 +1788,18 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 
 	/** Sets the StateButtons of this Interface. */
 	public void setStateButtons() {
-
+		InsaneInterface frame = (InsaneInterface) this.getOwner();
+		frame.getStatusBar().enableStateButtons();
+		frame.getStatusBar().setStateButtons();
+		
+		frame.getStatusBar().getGridButton().setEnabled(true);
+		frame.getStatusBar().getGridButton().setSelected(false);
+		
+		frame.getStatusBar().getSnapButton().setEnabled(false);
+		frame.getStatusBar().getSnapButton().setSelected(false);
+		
+		frame.getStatusBar().getKeyBoardButton().setEnabled(false);
+		frame.getStatusBar().getKeyBoardButton().setSelected(false);
 	}
 
 	/**
@@ -1859,6 +1960,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 		} else {
 			InternalInterfacePostp.getShowElementsLabelsButton().setBackground(c);
 		}
+		
 	}
 
 	/** {@inheritDoc} */

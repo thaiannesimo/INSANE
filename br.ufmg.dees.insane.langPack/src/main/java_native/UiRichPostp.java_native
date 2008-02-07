@@ -28,12 +28,11 @@ package br.ufmg.dees.insane.langPack;
 import java.util.ListResourceBundle;
 
 /**
- * Class containig localized settings for package br.dees.ufmg.insane.ui.rich.prep<br>
+ * Class containig localized settings for package br.dees.ufmg.insane.ui.rich.prostp<br>
  * Default (english) version.
  * 
- * @author Reginaldo
- * @since 04/08/2007
- * @version 18/01/2008
+ * @author Samuel Penna, Roque Pitangueira
+ * @since 18/01/2008
  */
 public class UiRichPostp extends ListResourceBundle {
 
@@ -89,6 +88,7 @@ public class UiRichPostp extends ListResourceBundle {
 		// Menu Settings
 		{"uiMenuSettings", "Settings"},
 		{"uiItemGenSettings", "General Settings"},
+		{"uiItemLimitsSettings", "Drawing area"},
 		{"uiItemFaceSettings", "Face Settings"},
 		{"uiItemEdgeSettings", "Edge Settings"},
 		{"uiItemVertexSettings", "Vertex Settings"},
@@ -129,6 +129,15 @@ public class UiRichPostp extends ListResourceBundle {
 		{"toolTipSave", "Save"},
 		{"toolTipSaveAs", "Save As"},
 		{"toolTipModelselection", "Model Selection"},
+		
+		// Setting tool bar
+		{"settingsToolBarName", "Settings"},
+		{"toolTipGenSettings", "General Settings"},
+		{"toolTipFaceSettings", "Face Settings"},
+		{"toolTipEdgesSettings", "Edges Settings"},
+		{"toolTipVertexSettings", "Vertex Settings"},
+		{"toolTipScaleColorsSettings", "Scale Colors Settings"},
+		{"toolTipLimitsSettings", "Drawing Area Settings"},
 		
 		//Setting resultsToolBar
 		{"resultsToolBarName", "Results"},

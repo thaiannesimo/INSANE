@@ -61,13 +61,14 @@ public class SaveFileCommand implements Command {
 	}
 
 	/**
-	 * Saves the current model accordding to ModelState name. If ModelState has its initial name it prompts a dialog to choose another name.
+	 * Saves the current model accordding to ModelState name. If ModelState has
+	 * its initial name it prompts a dialog to choose another name.
 	 * @see gui.command.Command#execute()
 	 */
 	public void execute() {
 		if (this.parent instanceof InternalInterfacePostp) {
 			if (((InternalInterfacePostp) this.parent).getPostpModel() != null) {
-				if (((InternalInterfacePostp) this.parent).getView().getViewState().getName().equals("untitled.ipp")) {
+				if (((InternalInterfacePostp) this.parent).getView().getViewState().getName() == "untitled.ipp") {
 					validFile = false;
 					while (!validFile) {
 						int retVal = fileChooser.showSaveDialog(parent);

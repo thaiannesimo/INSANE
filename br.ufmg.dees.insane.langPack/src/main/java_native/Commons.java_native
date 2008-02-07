@@ -98,6 +98,9 @@ public class Commons extends ListResourceBundle {
 		{"btnOk", "Ok"},
 		{"btnCancel", "Cancel"},	
 		{"btnApply", "Apply"},
+		{"btnCaptureLimits", "Capture"},
+		{"btnBackgroundChoose", "Choose"},
+		{"btnGridColorChoose", "Choose"},
 
 //		------------------------------------------------------------------------------
 //		Settings Dialog
@@ -128,6 +131,26 @@ public class Commons extends ListResourceBundle {
 		{"uiSizeAxisXYZSettings", "Size"},
 		{"uiPositionAxisXYZSettings", "Position"},
 		{"uiAtModelAxisXYZSettings", "At model's baricenter"},
+
+		// LimitsSetting Dialog
+		{"dlgLimDialog_msg0", "Drawing Area"},
+		{"dlgLimDialog_msg1", "Limits of the drawing"},
+		{"dlgLimDialog_msg2", "X start"},
+		{"dlgLimDialog_msg3", "Y start"},
+		{"dlgLimDialog_msg4", "Width"},
+		{"dlgLimDialog_msg5", "Height"},
+		{"dlgLimDialog_msg6", "Colors"},
+		{"dlgLimDialog_msg7", "Grid"},
+		{"dlgLimDialog_msg8", "Background"},
+		{"dlgLimDialog_msg9", "Current limits"},
+		{"dlgLimDialog_msg10", "Apply to all views"},
+
+		// Grid Dialog
+		{"dlgGrid_msg1", "Grid"},
+		{"dlgGrid_msg2", "Grid dimension"},
+		{"dlgGrid_msg3", "Color"},
+		{"dlgGrid_msg4", "Width"},
+		{"dlgGrid_msg5", "Height"},
 
 		//Grid Settings Panel 
 		{"uiGridSettings", "Grid"}, 
