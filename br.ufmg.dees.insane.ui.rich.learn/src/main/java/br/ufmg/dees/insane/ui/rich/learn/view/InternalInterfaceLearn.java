@@ -1475,13 +1475,13 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		btnReducedForces.addActionListener(this);
 
 		toolBarElementEquilibrium.add(btnGetTransformationMatrix);
-		setDimensionButtons(btnGetTransformationMatrix);
+		//setDimensionButtons(btnGetTransformationMatrix);
 		btnGetTransformationMatrix.setCommand(frameElementTransformationMatrixCmd);
 		btnGetTransformationMatrix.removeListeners();
 		btnGetTransformationMatrix.addActionListener(this);
 
 		toolBarElementEquilibrium.add(btnLocalStiffness);
-		setDimensionButtons(btnLocalStiffness);
+		//setDimensionButtons(btnLocalStiffness);
 		btnLocalStiffness.setCommand(frameElementLocalStiffnessCmd);
 		btnLocalStiffness.removeListeners();
 		btnLocalStiffness.addActionListener(this);

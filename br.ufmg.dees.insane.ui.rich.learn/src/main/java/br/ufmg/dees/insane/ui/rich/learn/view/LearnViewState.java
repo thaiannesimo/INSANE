@@ -67,7 +67,9 @@ public class LearnViewState extends ViewState implements Serializable {
 		initVisualizables();
 	}
 
-	/** Initializes the state of the elements. */
+	/** 
+	 * Initializes the state of the elements. 
+	 */
 	public void initVisualizables() {
 		this.getFaceVisualizable().setFillType("Transparent");
 		this.getFaceVisualizable().setColor(Color.RED);
@@ -84,6 +86,10 @@ public class LearnViewState extends ViewState implements Serializable {
 		this.getVertexVisualizable().setLabelOn(true);
 		this.getVertexVisualizable().setLabelColor(Color.RED);
 
+		this.getNodalLoadVisualizable().setLabelOn(true);
+		this.getNodalLoadVisualizable().setCoordsOn(false);
+		this.getNodalLoadVisualizable().setLabelSize(12);
+		this.getNodalLoadVisualizable().setCoordsSize(10);
 		this.getNodalLoadVisualizable().setColorMX(Color.GREEN);
 		this.getNodalLoadVisualizable().setColorMY(Color.GREEN);
 		this.getNodalLoadVisualizable().setColorMZ(Color.GREEN);
