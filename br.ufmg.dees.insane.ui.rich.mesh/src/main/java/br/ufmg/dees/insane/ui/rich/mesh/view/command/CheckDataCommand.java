@@ -60,13 +60,14 @@ public class CheckDataCommand implements Command {
     	this.frame = (InsaneInterface) this.intFrame.getOwner();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 			
-		frame.getStatusBar().addText("\nVerifying the model data:");
 		ModelDataCheck check = new ModelDataCheck(intFrame);
 		
 		if (check.getTotalError() != 0) {
+			frame.getStatusBar().addText("\nVerifying the model data:");
+			frame.getStatusBar().addText(check.getErrorReport());
+			
 			String msg = "Model's data:  errors found = [ " + check.getTotalError() + " ]."
 			+ " \nVerify the error report through the history.";
-			frame.getStatusBar().addText(check.getErrorReport());
 			frame.getStatusBar().addText(msg);
 			JOptionPane.showMessageDialog(frame, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
 		} else {

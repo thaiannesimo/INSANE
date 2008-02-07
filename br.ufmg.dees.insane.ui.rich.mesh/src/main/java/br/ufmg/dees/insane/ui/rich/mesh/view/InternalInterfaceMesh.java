@@ -92,6 +92,7 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.command.HideSelectedCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.InquiryCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ListElementsCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.MakeBoundaryCommand;
+import br.ufmg.dees.insane.ui.rich.mesh.view.command.MakeFemModelCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.MeshModelListCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ModelCrossSectionCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ModelLoadinglListCommand;
@@ -246,6 +247,8 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	private Command				cmdListElements			= new ListElementsCommand(this);
 	
 	private Command				cmdCheckData			= new CheckDataCommand(this);
+	private Command				cmdBuildFemModel			= new MakeFemModelCommand(this);
+	
 
 // ****************************************************************************
 // Menu Itens
@@ -345,7 +348,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	private static JMenu		menuModel				= new JMenu();	
 	private static CmdMenu		itemListData            = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Report16.gif")));
 	private static CmdMenu		itemCheckData           = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Settings16.gif")));
-	private static CmdMenu		itemBuiltFEM            = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Model16.gif")));
+	private static CmdMenu		itemBuildFEM            = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Solve16.gif")));
 	
 	// Menu Node
 	private static JMenu		menuNode				= new JMenu();
@@ -835,7 +838,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 		menuModel.setText(bundle.getString("uiModel"));
 		itemListData.setText(bundle.getString("uiModel_DataStructute"));
 		itemCheckData.setText(bundle.getString("uiModel_CheckDate"));
-		itemBuiltFEM.setText(bundle.getString("uiModel_BuiltFEM"));
+		itemBuildFEM.setText(bundle.getString("uiModel_BuiltFEM"));
 		btnCheckData.setToolTipText(bundle.getString("uiModel_CheckDate"));
 
 		
@@ -1428,11 +1431,11 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 		itemCheckData.setCommand(cmdCheckData);
 		itemCheckData.addActionListener(this);
 		
-		menuModel.add(itemBuiltFEM);
-		itemBuiltFEM.removeListeners();
-		itemBuiltFEM.setCommand(cmdInformation);
-		itemBuiltFEM.addActionListener(this);
-		//itemBuiltFEM.setEnabled(false);
+		menuModel.add(itemBuildFEM);
+		itemBuildFEM.removeListeners();
+		itemBuildFEM.setCommand(cmdBuildFemModel);
+		itemBuildFEM.addActionListener(this);
+		itemBuildFEM.setEnabled(false);
 
 		return menuModel;
 	}
@@ -1504,34 +1507,6 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 		itemEIniEqNForce.addActionListener(this);
 
 		return menuElement;
-	}
-
-// ****************************************************************************
-
-	/** Makes the Load menu with its components. */
-	private JMenu getMenuLoads() {
-		menuLoads.removeAll();
-		menuLoads.setMnemonic(KeyEvent.VK_L);
-
-		menuLoads.add(itemLoadings);
-		itemLoadings.setCommand(cmdLoadingList);
-		itemLoadings.addActionListener(this);
-
-		menuLoads.addSeparator();
-
-		menuLoads.add(itemNodalLoads);
-		itemNodalLoads.setCommand(cmdNodeForces);
-		itemNodalLoads.addActionListener(this);
-
-		menuLoads.add(itemEPtLoads);
-		itemEPtLoads.setCommand(cmdElPointLoads);
-		itemEPtLoads.addActionListener(this);
-
-		menuLoads.add(itemELineLoads);
-		itemELineLoads.setCommand(cmdElLineLoads);
-		itemELineLoads.addActionListener(this);
-
-		return menuLoads;
 	}
 
 // ****************************************************************************

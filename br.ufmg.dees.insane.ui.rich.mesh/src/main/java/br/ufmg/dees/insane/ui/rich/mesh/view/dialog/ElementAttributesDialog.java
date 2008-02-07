@@ -212,7 +212,7 @@ public class ElementAttributesDialog extends JDialog implements ActionListener {
     	cmbConstModel.addItem("PolarVonMises");
     	cmbConstModel.addItem("VonMises");
 
-    	cmbConstModel.setSelectedItem("LinearElasticConstModel");
+    	cmbConstModel.setSelectedItem("LinearElastic");
 		this.setDimensionComponent(cmbConstModel, dimComboBox);
 
 		elemConstModelPanel.add(cmbConstModel);

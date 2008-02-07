@@ -70,7 +70,6 @@ public class UiRichPrep extends ListResourceBundle {
 		{"gIntFrameMesh", "Mesh:  "},
 		{"gWaitMessage", "Wait..."},
 
-
 		//Save properties file
 		{"cmSavingFile", "Error saving file"},
 
@@ -107,7 +106,13 @@ public class UiRichPrep extends ListResourceBundle {
 		{"uiDivideBoundary", "Divide element boundary..."},
 		{"uiBreak", "Break at indicated position..."},
 
+		// Menu Model
+		{"uiModel", "Model"},
+		{"uiModel_DataStructute", "List the data structure (V, E, F)"},
+		{"uiModel_CheckDate",     "Verify the date consistence"},
+		{"uiModel_BuiltFEM",      "Processor the model"},
 
+		
 		// Menu Mesh
 		{"uiMesh", "Mesh"},
 		{"uiMesh_SetAttributes", "Define analysis model and attributes..."},
@@ -120,12 +125,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"uiMeshTriangulate", "Triangulate a region"},
 		{"uiRemoveElem", "Remove node or element"},
 
-		// Menu Model
-		{"uiModel", "Model"},
-		{"uiModel_DataStructute", "List the data structure (V, E, F)"},
-		{"uiModel_CheckDate",     "Verify the date consistence"},
-		{"uiModel_BuiltFEM",      "Built the finite elements model (FEM)"},
-		
+
 		// Menu Node
 		{"uiFem_Node", "Node"},
 		{"uiFem_NodeAtt", "Node Attributes..."},
@@ -784,7 +784,14 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgMakeBoundary_msg1", "Representation"},
 		{"dlgMakeBoundary_msg2", "The boundary will be represented only by this point."},
 		{"dlgMakeBoundary_msg3", "The boundary start and finish at this point (cycle)."},
-
+		
+		
+		// Processor Dialog
+		{"dlgProcessor_msg0", "Processor"},
+		{"dlgProcessor_msg1", "Solution Type"},
+		{"dlgProcessor_msg2", "Processor type"},
+		{"dlgProcessor_msg3", "Automatic"},
+		{"dlgProcessor_msg4", "Interactive"},
 
 //		------------------------------------------------------------------------------
 //		Commands

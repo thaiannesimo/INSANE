@@ -110,7 +110,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"uiModel", "Modelo"},
 		{"uiModel_DataStructute", "Listar a estrutura de dados (V, A, F)"},
 		{"uiModel_CheckDate",     "Verificar a consist\u00eancia dos dados"},
-		{"uiModel_BuiltFEM",      "Construir o modelo de elementos finitos (MEF)"},
+		{"uiModel_BuiltFEM",      "Processar o modelo"},
 
 		
 		// Menu Mesh
@@ -784,6 +784,14 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgMakeBoundary_msg1", "Representa\u00e7\u00e3o"},
 		{"dlgMakeBoundary_msg2", "A fronteira ser\u00e1 representada apenas por este ponto."},
 		{"dlgMakeBoundary_msg3", "A fronteira come\u00e7a e termina neste ponto (uma volta)."},
+		
+		
+		// Processor Dialog
+		{"dlgProcessor_msg0", "Processar Modelo"},
+		{"dlgProcessor_msg1", "Tipo de Solu\u00e7\u00e3o"},
+		{"dlgProcessor_msg2", "Tipo de processador"},
+		{"dlgProcessor_msg3", "Autom\u00e1tico"},
+		{"dlgProcessor_msg4", "Interativo"},
 
 		
 //------------------------------------------------------------------------------

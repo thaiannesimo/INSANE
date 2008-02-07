@@ -50,4 +50,4 @@ public class GeoPrepModel extends PrepModel implements Serializable {
 	}
 
 	// ****************************************************************************
-}// end of this class
+} // end of this class

@@ -26,6 +26,8 @@
 package br.ufmg.dees.insane.parser;
 
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.ResourceBundle;
 
@@ -42,6 +44,14 @@ import br.ufmg.dees.insane.analysisModel.SpaceFrame;
 import br.ufmg.dees.insane.analysisModel.SpaceTruss;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.CohesiveCrackConstModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.LinearElasticConstModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModelPTV;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.OnePointConstModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.PolarVonMisesConstModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.VonMisesConstModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.material.BilinearPlasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.ConcreteCarreira;
@@ -61,6 +71,13 @@ import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.element.FrameElement;
 import br.ufmg.dees.insane.model.femModel.element.Quadrilateral;
 import br.ufmg.dees.insane.model.femModel.element.Triangular;
+import br.ufmg.dees.insane.model.femModel.load.ElementAreaLoad;
+import br.ufmg.dees.insane.model.femModel.load.ElementLineLoad;
+import br.ufmg.dees.insane.model.femModel.load.ElementLoad;
+import br.ufmg.dees.insane.model.femModel.load.LoadCase;
+import br.ufmg.dees.insane.model.femModel.load.LoadCombination;
+import br.ufmg.dees.insane.model.femModel.load.Loading;
+import br.ufmg.dees.insane.model.femModel.load.PointLoad;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.femModel.problemDriver.BFSThinPlate;
 import br.ufmg.dees.insane.model.femModel.problemDriver.CKZThinPlate;
@@ -85,6 +102,11 @@ import br.ufmg.dees.insane.model.femModel.shape.T10;
 import br.ufmg.dees.insane.model.femModel.shape.T3;
 import br.ufmg.dees.insane.model.femModel.shape.T6;
 import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
+import br.ufmg.dees.insane.model.prep.mesh.load.MeshElementLoad;
+import br.ufmg.dees.insane.model.prep.mesh.load.MeshLoadCase;
+import br.ufmg.dees.insane.model.prep.mesh.load.MeshLoadCombination;
+import br.ufmg.dees.insane.model.prep.mesh.load.MeshLoading;
+import br.ufmg.dees.insane.model.prep.mesh.load.MeshPointLoad;
 import br.ufmg.dees.insane.model.prep.mesh.material.MeshConcrete;
 import br.ufmg.dees.insane.model.prep.mesh.material.MeshMaterial;
 import br.ufmg.dees.insane.model.prep.mesh.material.MeshPolarMaterial;
@@ -93,7 +115,9 @@ import br.ufmg.dees.insane.model.prep.mesh.section.MeshSection;
 import br.ufmg.dees.insane.model.prep.mesh.section.MeshThicknessSection;
 import br.ufmg.dees.insane.util.pointValues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
+import br.ufmg.dees.insane.util.pointValues.PointValues;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
+import br.ufmg.dees.insane.util.scalarFunction.ScalarFunction;
 
 /**
  * This class represents a parser between MeshPrepModel and FemModel.
@@ -126,6 +150,10 @@ public class ParserMeshToFem {
 		this.makeDegenerationList();
 		this.makeNodesList();
 		this.makeElementslist();
+		this.makeLoadingsList();
+		this.makeCombinationList();
+		
+		// this.checkErros();
 	}
 		
 //  ****************************************************************************
@@ -139,31 +167,48 @@ public class ParserMeshToFem {
 		String text = meshModel.getProblemDriver();
 		if (text.equals("Parametric")) {
 			probDriver = new Parametric();
+			
 		} else if (text.equals("PhysicallyNonLinear")) {
 			probDriver = new PhysicallyNonLinear();
+			
 		} else if (text.equals("ReissnerMindlinThinPlate")) {
 			probDriver = new ReissnerMindlinThinPlate();
+			
 		} else if (text.equals("RMThinPlateSubstituteShearStrain")) {
 			probDriver = new RMThinPlateSubstituteShearStrain();
+			
 		} else if (text.equals("MZCThinPlate")) {
 			probDriver = new MZCThinPlate();
+			
 		} else if (text.equals("BFSThinPlate")) {
 			probDriver = new BFSThinPlate();
+			
 		} else if (text.equals("CKZThinPlate")) {
 			probDriver = new CKZThinPlate();
+			
 		} else if (text.equals("CowperThinPlate")) {
 			probDriver = new CowperThinPlate();
+			
 		} else if (text.equals("Frame")) {
 			probDriver = new Frame();
+			
 		} else if (text.equals("FrameGeometricallyNonLinear")) {
 			probDriver = new FrameGeometricallyNonLinear();
+			
 		} else if (text.equals("GeometricallyNonLinearUL")) {
 			probDriver = new GeometricallyNonLinearUL();
+			
 		} else if (text.equals("GeometricallyNonLinearTL")) {
 			probDriver = new GeometricallyNonLinearTL();
 		}
 		
-		this.femModel.setProblemDriver(probDriver);
+		if (probDriver != null) {
+			this.femModel.setProblemDriver(probDriver);
+		} else {
+			String msg = "ERROR: ProblemDriver not defined !";
+			JOptionPane.showMessageDialog(null, msg, "PARSER Mesh To Fem", JOptionPane.ERROR_MESSAGE);
+			parserErrorCont++;	
+		}
 	}
 	
 //  ****************************************************************************
@@ -178,24 +223,37 @@ public class ParserMeshToFem {
 		
 		if (gAnModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg1"))) { // Beam
 			gAnModel = new Beam();
+			
 		} else if (gAnModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg2"))) { // Plane Frame
 			gAnModel = new PlaneFrame();
+			
 		} else if (gAnModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg3"))) { // Plane Truss
 			gAnModel = new PlaneTruss();
+			
 		} else if (gAnModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg4"))) { // Grid
 			gAnModel = new Grid();
+			
 		} else if (gAnModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg5"))) { // Space Frame
 			gAnModel = new SpaceFrame();
+			
 		} else if (gAnModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg6"))) { // Space Truss
 			gAnModel = new SpaceTruss();
+			
 		} else if (gAnModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg7"))) { // Plane Stress
 			gAnModel = new PlaneStress();
+			
 		} else if (gAnModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg8"))) { // Plane Strain
 			gAnModel = new PlaneStrain();
 		}
 		
-		this.femModel.setGlobalAnalysisModel(gAnModel);
-		this.femModel.add(gAnModel);
+		if (gAnModel != null) {
+			this.femModel.setGlobalAnalysisModel(gAnModel);
+			this.femModel.add(gAnModel);
+		} else {
+			String msg = "ERROR: Global Analysis Model not defined !";
+			JOptionPane.showMessageDialog(null, msg, "PARSER Mesh To Fem", JOptionPane.ERROR_MESSAGE);
+			parserErrorCont++;	
+		}
 	}	
 	
 //  ****************************************************************************
@@ -219,7 +277,6 @@ public class ParserMeshToFem {
 				double thermalcoeff = meshMat.getMaterialValues(MeshMaterial.SHEAR_FACTOR); 
 				mat = new LinearElasticIsotropic(elast, shearmod, ni, shearfactor, thermalcoeff);
 				mat.setLabel(meshMat.getLabel());
-				femModel.getMaterialsList().add(mat);
 				
 			} else if (meshMatMedia.equals("PolarLinearElasticIsotropic")) {
 				double elast 		= meshMat.getMaterialValues(MeshMaterial.ELASTICITY);
@@ -232,7 +289,6 @@ public class ParserMeshToFem {
 				double lt 			= meshMat.getMaterialValues(MeshPolarMaterial.LENGTH_TORSION);
 				mat = new PolarLinearElasticIsotropic(elast, shearmod, ni, thermalcoeff, alpha, eta, lf, lt);
 				mat.setLabel(meshMat.getLabel());
-				femModel.getMaterialsList().add(mat);
 				
 			} else if (meshMatMedia.equals("LinearElasticOrthotropic")) {
 				double e1 			= meshMat.getMaterialValues(MeshMaterial.ELASTICITY);
@@ -248,7 +304,6 @@ public class ParserMeshToFem {
 				double shearfactor 	= meshMat.getMaterialValues(MeshMaterial.SHEAR_FACTOR);
 				mat = new LinearElasticOrthotropic(e1, e2, e3, nu12, nu13, nu23, g12, g13, g23, thermalcoeff, shearfactor);
 				mat.setLabel(meshMat.getLabel());
-				femModel.getMaterialsList().add(mat);
 				
 			} else if (meshMatMedia.equals("LinearPlasticIsotropic")) {
 				double elast 		= meshMat.getMaterialValues(MeshMaterial.ELASTICITY);
@@ -259,7 +314,6 @@ public class ParserMeshToFem {
 				double shearfactor 	= meshMat.getMaterialValues(MeshMaterial.SHEAR_FACTOR);
 				mat = new LinearPlasticIsotropic(elast, shearmod, ni, fy, thermalcoeff, shearfactor);
 				mat.setLabel(meshMat.getLabel());
-				femModel.getMaterialsList().add(mat);
 				
 			} else if (meshMatMedia.equals("BilinearPlasticIsotropic")) {
 				double elast 		= meshMat.getMaterialValues(MeshMaterial.ELASTICITY);
@@ -269,7 +323,6 @@ public class ParserMeshToFem {
 				double thermalcoeff = meshMat.getMaterialValues(MeshMaterial.THERMAL_COEFF);
 				mat = new BilinearPlasticIsotropic(elast, shearmod, ni, fy, thermalcoeff);
 				mat.setLabel(meshMat.getLabel());
-				femModel.getMaterialsList().add(mat);
 				
 			} else if (meshMatMedia.equals("ConcreteNB1")) {
 				double fck 			= meshMat.getMaterialValues(MeshConcrete.Fck);
@@ -277,7 +330,6 @@ public class ParserMeshToFem {
 				double shearfactor 	= meshMat.getMaterialValues(MeshMaterial.SHEAR_FACTOR);
 				mat = new ConcreteNB1(fck, ni, shearfactor);
 				mat.setLabel(meshMat.getLabel());
-				femModel.getMaterialsList().add(mat);
 				
 			} else if (meshMatMedia.equals("ConcreteEC2")) {
 				double ecm 			= meshMat.getMaterialValues(MeshConcrete.Ecm);
@@ -288,7 +340,6 @@ public class ParserMeshToFem {
 				double shearfactor 	= meshMat.getMaterialValues(MeshMaterial.SHEAR_FACTOR);
 				mat = new ConcreteEC2(ecm, fcm, dc1, dcu, ni, shearfactor);
 				mat.setLabel(meshMat.getLabel());
-				femModel.getMaterialsList().add(mat);
 				
 			} else if (meshMatMedia.equals("ConcreteCarreira")) {
 				double e0 			= meshMat.getMaterialValues(MeshConcrete.E0);
@@ -300,7 +351,6 @@ public class ParserMeshToFem {
 				double shearfactor 	= meshMat.getMaterialValues(MeshMaterial.SHEAR_FACTOR);
 				mat = new ConcreteCarreira(e0, fc, ec, ft, et, ni, shearfactor);
 				mat.setLabel(meshMat.getLabel());
-				femModel.getMaterialsList().add(mat);
 				
 			} else if (meshMatMedia.equals("ConcreteIzzudin2002")) {
 				double fc 			= meshMat.getMaterialValues(MeshConcrete.Fc);
@@ -309,7 +359,6 @@ public class ParserMeshToFem {
 				double shearfactor 	= meshMat.getMaterialValues(MeshMaterial.SHEAR_FACTOR);
 				mat = new ConcreteIzzudin2002(fc, ec0, ni, shearfactor);
 				mat.setLabel(meshMat.getLabel());
-				femModel.getMaterialsList().add(mat);
 				
 			} else if (meshMatMedia.equals("ConcreteSun1993")) {
 				double fc 			= meshMat.getMaterialValues(MeshConcrete.Fc);
@@ -317,7 +366,6 @@ public class ParserMeshToFem {
 				double shearfactor 	= meshMat.getMaterialValues(MeshMaterial.SHEAR_FACTOR);
 				mat = new ConcreteSun1993(fc, ni, shearfactor);
 				mat.setLabel(meshMat.getLabel());
-				femModel.getMaterialsList().add(mat);
 				
 			} else if (meshMatMedia.equals("VonMises")) {
 				double elast 		= meshMat.getMaterialValues(MeshVonMises.ELASTICITY);
@@ -326,7 +374,6 @@ public class ParserMeshToFem {
 				double fy 			= meshMat.getMaterialValues(MeshVonMises.YIELDING);
 				mat = new VonMises(elast, hardening, ni, fy);
 				mat.setLabel(meshMat.getLabel());
-				femModel.getMaterialsList().add(mat);
 				
 			} else if (meshMatMedia.equals("PolarVonMises")) {
 				double elast 		= meshMat.getMaterialValues(MeshVonMises.ELASTICITY);
@@ -339,8 +386,16 @@ public class ParserMeshToFem {
 				double lt 			= meshMat.getMaterialValues(MeshPolarMaterial.LENGTH_TORSION);
 				mat = new PolarVonMises(elast, hardening, ni, fy, alpha, eta, lf, lt);
 				mat.setLabel(meshMat.getLabel());
-				femModel.getMaterialsList().add(mat);
 			}
+			
+			if (mat != null) {
+				femModel.getMaterialsList().add(mat);
+			} else {
+				String msg = "Material definition error on position [ i= " + i + " ].";
+				JOptionPane.showMessageDialog(null, msg, "PARSER Mesh To Fem", JOptionPane.ERROR_MESSAGE);
+				parserErrorCont++;
+			}
+
 		} // end of for
 	}
 	
@@ -432,6 +487,7 @@ public class ParserMeshToFem {
 	 */
 	private void makeNodesList() {
 		LinkedList<Vertex> vertexList = this.meshModel.getDataStructure().getVerticesList();
+		
 		for (int i = 0; i < vertexList.size(); i++) {
 			Vertex v = vertexList.get(i);
 			Node no = new Node();
@@ -454,7 +510,6 @@ public class ParserMeshToFem {
 	
 //  ****************************************************************************
 	
-	
 	/**
 	 * Makes the elements list.
 	 */
@@ -467,24 +522,49 @@ public class ParserMeshToFem {
 			String faceType 				= (String) face.getValue("FACETYPE");
 			String shapeTxt 				= (String) face.getValue("SHAPE");
 			ArrayList<String> incidList 	= (ArrayList<String>) face.getValue("INCIDENCE");
-			//ArrayList<String> intVertex 	= (ArrayList<String>) face.getValue("INTVERTEX");
+			ArrayList<String> intVertex 	= (ArrayList<String>) face.getValue("INTVERTEX");
 			String anModelTxt				= (String) face.getValue("ANALYSISMODEL");
 			String degenTxt 				= (String) face.getValue("CROSSSECTION");
-			//String constitutModelTxt		= (String) face.getValue("CONSTMODEL");
+			String constitutModelTxt		= (String) face.getValue("CONSTMODEL");
 			
-			// incluir if/else para criar modelo constitutivo
+			//..................................................................
+			// Defining the constitutive model
+			ConstitutiveModel constModel = null;
+			
+			if (constitutModelTxt.equals("CohesiveCrack")) {
+				constModel = new CohesiveCrackConstModel();
+			} else if (constitutModelTxt.equals("LinearElastic")) {
+				constModel = new LinearElasticConstModel();
+			} else if (constitutModelTxt.equals("Microplane")) {
+				constModel = new MicroplaneConstModel();
+			} else if (constitutModelTxt.equals("MicroplanePTV")) {
+				constModel = new MicroplaneConstModelPTV();
+			} else if (constitutModelTxt.equals("OnePoint")) {
+				constModel = new OnePointConstModel();
+			} else if (constitutModelTxt.equals("PolarVonMises")) {	
+				constModel = new PolarVonMisesConstModel();
+			} else if (constitutModelTxt.equals("VonMises")) {
+				constModel = new VonMisesConstModel();
+			}
 
+			String Lembrete1;
+			// >>> adicionar modelos constitutivos nos femModel
+			
+			Element elem = null;
+			
+			//..................................................................
+			// Making the framed element.
 			if (faceType.equals("L2") || faceType.equals("L3") || faceType.equals("L4")) {
-				Element elem = new FrameElement();
+				elem = new FrameElement();
 				
 				elem.setLabel(face.getId());
 				elem.addDegeneration(femModel.getDegeneration(degenTxt));
 				elem.setAnalysisModel(femModel.getAnalysisModel(anModelTxt));
-				elem.setConstitutiveModel(null); // >>> VER COM ROQUE
+				elem.setConstitutiveModel(constModel);
 				elem.setProblemDriver(femModel.getProblemDriver());  // >>> VER COM ROQUE
 				
 				for (int j = 0; j < incidList.size(); j++) {
-					elem.addNode(femModel.getNode(incidList.get(0)));
+					elem.addNode(femModel.getNode(incidList.get(j)));
 				}
 				
 				if (faceType.equals("L2")) {
@@ -495,10 +575,23 @@ public class ParserMeshToFem {
 					elem.setShape(new L4());
 				}
 				
-				// Falta definir > elementValues
+				// ???? Falta definir  elementValues
 				
+			//..................................................................	
+			// Making the parametric elements
 			} else if (faceType.equals("AREA")) {
-				Element elem = null;
+				elem.setLabel(face.getId());
+				elem.addDegeneration(femModel.getDegeneration(degenTxt));
+				elem.setAnalysisModel(femModel.getAnalysisModel(anModelTxt));
+				elem.setConstitutiveModel(constModel);
+				elem.setProblemDriver(femModel.getProblemDriver());  // >>> VER COM ROQUE
+
+				for (int j = 0; j < incidList.size(); j++) {
+					elem.addNode(femModel.getNode(incidList.get(j)));
+				}
+				for (int k = 0; k < intVertex.size(); k++) {
+					elem.addNode(femModel.getNode(intVertex.get(k)));
+				}
 				
 				if (shapeTxt.equals("Q4")) {
 					elem = new Quadrilateral();
@@ -519,23 +612,241 @@ public class ParserMeshToFem {
 					elem = new Triangular();
 					elem.setShape(new T10());
 				}
-				
-				if (elem != null) {
-					elem.setLabel(face.getId());
-					elem.addDegeneration(femModel.getDegeneration(degenTxt));
-					elem.setAnalysisModel(femModel.getAnalysisModel(anModelTxt));
-					elem.setConstitutiveModel(null); // >>> VER COM ROQUE
-					elem.setProblemDriver(femModel.getProblemDriver());  // >>> VER COM ROQUE
-					
-					for (int j = 0; j < incidList.size(); j++) {
-						elem.addNode(femModel.getNode(incidList.get(0)));
-					}
-				}
+			}
+			
+			if (elem != null) {
+				femModel.add(elem);
 			}
 		}
+		
+		String Lembrete2;
+		// >>> adicionar shapes nos femModel
+		// >>> ContinuosPointModel ???
 	}
 	
+//  ****************************************************************************
+	
+	/**
+	 * Makes the loadings list.
+	 */
+	private void makeLoadingsList() {
+		ArrayList<MeshLoading> meshLoadings = this.meshModel.getLoadingList();
+		
+		for (int i = 0; i < meshLoadings.size(); i++) {
+			MeshLoading meshLoading = meshLoadings.get(i);
+			
+			Loading femLoading = new Loading();
+			femLoading.setLabel(meshLoading.getLabel());
+			femLoading.setNodalValues(this.buildNodalLoadsMap(meshLoading));
+			femLoading.setElmPointLoads(this.buildElemPointLoadsMap(meshLoading));
+			femLoading.setElmLineLoads(this.buildLineLoadsMap(meshLoading));
+			femLoading.setElmAreaLoads(this.buildAreaLoadsMap(meshLoading));
+			this.femModel.add(femLoading);
+		}
+		
+	}
+	
+//  ****************************************************************************
+	
+	/**
+	 * Makes the loading combination list.
+	 */
+	private void makeCombinationList() {
+		ArrayList<MeshLoadCombination> meshCombList = this.meshModel.getLoadCombinationsList();
+		
+		for (int i = 0; i < meshCombList.size(); i++) {
+			MeshLoadCombination meshComb = meshCombList.get(i);
 
+			LoadCombination femComb = new LoadCombination();
+			femComb.setLabel(meshComb.getLabel());
+			
+			ArrayList<MeshLoadCase> meshCasesList = meshComb.getLoadCasesList();
+			for (int j = 0; j < meshCasesList.size(); j++) {
+				MeshLoadCase mlc = meshCasesList.get(j);
+				
+				LoadCase loadCase = new LoadCase();
+				loadCase.setLabel(mlc.getLabel());
+				loadCase.setIsIncremental(mlc.isIncremental());
+				
+				ScalarFunction function = mlc.getScalarFunction();
+				loadCase.setScalarFunction(function);
+				
+				femComb.add(loadCase);
+				
+				String sfId = function.getLabel();
+				ScalarFunction temp = this.femModel.getScalarFunction(sfId);
+				if (temp == null) {
+					this.femModel.add(function);
+				}
+			}
+			this.femModel.add(femComb);
+		}
+		LoadCombination firstCombination = this.femModel.getLoadCombinationsList().get(0);
+		this.femModel.setCurrentLoadCombination(firstCombination.getLabel());
+	}
+	
+//  ****************************************************************************
+	
+	/**
+	 * Builds a HashMap to the node loads.
+	 * @param meshLoading The MeshLoading
+	 * @return mapNodalLoads
+	 */
+	private HashMap<Node, PointValues> buildNodalLoadsMap(MeshLoading meshLoading) {
+		
+		HashMap<Node, PointValues> newMap = new HashMap<Node, PointValues>();
+		
+		HashMap<Vertex, PointValues> meshNodalLoads = meshLoading.getNodalValues();
+		ArrayList<Vertex> keysList = new ArrayList<Vertex>();
+		
+		Iterator<Vertex> itr = meshNodalLoads.keySet().iterator();
+		while (itr.hasNext()) {
+			keysList.add(itr.next());
+		}
+		for (int i = 0; i < keysList.size(); i++) {
+			Vertex v = keysList.get(i);
+			Node no = femModel.getNode(v.getId());
+			PointValues pv = meshLoading.getNodalValues(v);
+			newMap.put(no, pv);
+		}
+		
+		return newMap;
+	}
+	
+//  ****************************************************************************
+	
+	/**
+	 * Builds a HashMap to the element point loads.
+	 * @param meshLoading The MeshLoading
+	 * @return mapNodalLoads
+	 */
+	private HashMap<Element, ArrayList<PointLoad>> buildElemPointLoadsMap(MeshLoading meshLoading) {
+		
+		HashMap<Element, ArrayList<PointLoad>> newMap = new HashMap<Element, ArrayList<PointLoad>>();
+		
+		HashMap<String, ArrayList<MeshPointLoad>> meshElmPointLoads = meshLoading.getElmPointLoads();
+		ArrayList<String> keysList = new ArrayList<String>();
+		
+		Iterator<String> itr = meshElmPointLoads.keySet().iterator();
+		while (itr.hasNext()) {
+			keysList.add(itr.next());
+		}
+		
+		for (int i = 0; i < keysList.size(); i++) {
+			String key = keysList.get(i);
+			Element elem = femModel.getElement(key);
+			
+			ArrayList<PointLoad> newPointLoadList = new ArrayList<PointLoad>();
+			
+			ArrayList<MeshPointLoad> mplList = meshElmPointLoads.get(key);
+			for (int j = 0; j < mplList.size(); j++) {
+				MeshPointLoad mpl = mplList.get(j);
+				PointLoad pl = new PointLoad();
+				pl.setCoord(mpl.getCoord());
+				pl.setLoad(mpl.getLoads());
+				newPointLoadList.add(pl);
+			}
+			newMap.put(elem, newPointLoadList);
+		}
+		
+		return newMap;
+	}	
+	
+//  ****************************************************************************
+	
+	/**
+	 * Builds a HashMap to the line loads.
+	 * @param meshLoading The MeshLoading
+	 * @return mapNodalLoads
+	 */
+	private HashMap<Element, ArrayList<ElementLoad>> buildLineLoadsMap(MeshLoading meshLoading) {
+		
+		HashMap<Element, ArrayList<ElementLoad>> newMap = new HashMap<Element, ArrayList<ElementLoad>>();
+		
+		HashMap<String, ArrayList<MeshElementLoad>> meshLineLoads = meshLoading.getElmLineLoads();
+		ArrayList<String> keysList = new ArrayList<String>();
+		
+		Iterator<String> itr = meshLineLoads.keySet().iterator();
+		while (itr.hasNext()) {
+			keysList.add(itr.next());
+		}
+		
+		for (int i = 0; i < keysList.size(); i++) {
+			String key = keysList.get(i);
+			
+			ArrayList<ElementLoad> elemLineLoadList = new ArrayList<ElementLoad>();
+			
+			ArrayList<MeshElementLoad> meshElemLoadList = meshLineLoads.get(key);
+			for (int j = 0; j < meshElemLoadList.size(); j++) {
+            	ElementLoad elemLineLoad = new ElementLineLoad();
+            	
+            	MeshElementLoad mel = meshElemLoadList.get(j);
+            	ArrayList<MeshPointLoad> mplList = mel.getPointLoadsList();
+            	for (int k = 0; k < mplList.size(); k++) {
+            		MeshPointLoad mpl = mplList.get(k);
+            		PointLoad pl = new PointLoad();
+            		pl.setCoord(mpl.getCoord());
+            		pl.setLoad(mpl.getLoads());
+            		elemLineLoad.add(pl);
+            	}
+            	elemLineLoad.initShape();
+            	elemLineLoadList.add(elemLineLoad);
+        	}
+			Element elem = femModel.getElement(key);
+			newMap.put(elem, elemLineLoadList);
+		}
+		
+		return newMap;
+	}
+	
+	
+//  ****************************************************************************
+	
+	/**
+	 * Builds a HashMap to the area loads.
+	 * @param meshLoading The MeshLoading
+	 * @return mapNodalLoads
+	 */
+	private HashMap<Element, ArrayList<ElementLoad>> buildAreaLoadsMap(MeshLoading meshLoading) {
+		
+		HashMap<Element, ArrayList<ElementLoad>> newMap = new HashMap<Element, ArrayList<ElementLoad>>();
+		
+		HashMap<String, ArrayList<MeshElementLoad>> meshAreaLoads = meshLoading.getElmAreaLoads();
+		ArrayList<String> keysList = new ArrayList<String>();
+		
+		Iterator<String> itr = meshAreaLoads.keySet().iterator();
+		while (itr.hasNext()) {
+			keysList.add(itr.next());
+		}
+		
+		for (int i = 0; i < keysList.size(); i++) {
+			String key = keysList.get(i);
+			
+			ArrayList<ElementLoad> elemAreaLoadList = new ArrayList<ElementLoad>();
+			
+			ArrayList<MeshElementLoad> meshElemLoadList = meshAreaLoads.get(key);
+			for (int j = 0; j < meshElemLoadList.size(); j++) {
+            	ElementLoad elemAreaLoad = new ElementAreaLoad();
+            	
+            	MeshElementLoad mel = meshElemLoadList.get(j);
+            	ArrayList<MeshPointLoad> mplList = mel.getPointLoadsList();
+            	for (int k = 0; k < mplList.size(); k++) {
+            		MeshPointLoad mpl = mplList.get(k);
+            		PointLoad pl = new PointLoad();
+            		pl.setCoord(mpl.getCoord());
+            		pl.setLoad(mpl.getLoads());
+            		elemAreaLoad.add(pl);
+            	}
+            	elemAreaLoad.initShape();
+            	elemAreaLoadList.add(elemAreaLoad);
+        	}
+			Element elem = femModel.getElement(key);
+			newMap.put(elem, elemAreaLoadList);
+		}
+		
+		return newMap;
+	}	
+	
 //  ****************************************************************************
 	
 	/**
@@ -565,7 +876,12 @@ public class ParserMeshToFem {
 	public void setFemModel(FemModel femModel) {
 		this.femModel = femModel;
 	}
-	
-	
+
+	/**
+	 * @return the parserErrorCont
+	 */
+	public int getParserErrorCont() {
+		return parserErrorCont;
+	}
 
 }
