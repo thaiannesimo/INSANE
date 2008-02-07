@@ -61,6 +61,7 @@ import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.parser.FemModelToPostpModel;
+import br.ufmg.dees.insane.parser.ParserState;
 import br.ufmg.dees.insane.persistence.StepModel;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
@@ -494,9 +495,20 @@ public final class LoadFemModelBinFileDialog extends JFrame {
 				}
 				FemModel femModel = (FemModel) ((StepModel) objAux).getModel();
 				Solution solution = ((StepModel) objAux).getSolution();
-				FemModelToPostpModel parserPostpModel = new FemModelToPostpModel(femModel, solution);
+				
 				// parserPostpModel.setFinalLoadFactor(((StepModel)objAux).getFinalLoadFactor());
 				// parserPostpModel.setStepLabel(((StepModel)objAux).getStepLabel());
+				
+				ParserState parserState = new ParserState();
+				parserState.setInternalVariableOn(owner.getImportSettings().isInternalVariableOn());
+				parserState.setInternalDualVariableOn(owner.getImportSettings().isInternalDualVariableOn());
+				parserState.setExtrapolatedInternalVariableOn(owner.getImportSettings().isExtrapolatedInternalVariableOn());
+				parserState.setExtrapolatedInternalDualVariableOn(owner.getImportSettings().isExtrapolatedInternalDualVariableOn());
+
+				FemModelToPostpModel parserPostpModel = new FemModelToPostpModel(femModel, solution);
+				parserPostpModel.setParserState(parserState);
+				
+				
 				stepPostp = new StepPostp();
 				try {
 					stepPostp = parserPostpModel.getStepPostp();
@@ -630,9 +642,19 @@ public final class LoadFemModelBinFileDialog extends JFrame {
 				}
 				FemModel femModel = (FemModel) ((StepModel) objAux).getModel();
 				Solution solution = ((StepModel) objAux).getSolution();
-				FemModelToPostpModel parserPostpModel = new FemModelToPostpModel(femModel, solution);
+				
 				// parserPostpModel.setFinalLoadFactor(((StepModel)objAux).getFinalLoadFactor());
 				// parserPostpModel.setStepLabel(((StepModel)objAux).getStepLabel());
+				
+				ParserState parserState = new ParserState();
+				parserState.setInternalVariableOn(owner.getImportSettings().isInternalVariableOn());
+				parserState.setInternalDualVariableOn(owner.getImportSettings().isInternalDualVariableOn());
+				parserState.setExtrapolatedInternalVariableOn(owner.getImportSettings().isExtrapolatedInternalVariableOn());
+				parserState.setExtrapolatedInternalDualVariableOn(owner.getImportSettings().isExtrapolatedInternalDualVariableOn());
+
+				FemModelToPostpModel parserPostpModel = new FemModelToPostpModel(femModel, solution);
+				parserPostpModel.setParserState(parserState);
+				
 				stepPostp = new StepPostp();
 				try {
 					stepPostp = parserPostpModel.getStepPostp();
