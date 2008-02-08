@@ -372,7 +372,7 @@ public class UiRichPostp extends ListResourceBundle {
 		{"dlgVerticesSettingsMarkSize", "Mark Size"},
 		{"dlgVerticesSettingsVerticesColor", "Vertices Color"},
 		{"dlgVerticesSettingsBorder3", "State Settings"},
-		{"dlgVerticesSettingsVerticesStateColor", "Vertices State Color"},
+		{"dlgVerticesSettingsVerticesStateColor", "Vertices Color"},
 		{"dlgVerticesSettingsModifyAll", "Modify All Windows"},
 		{"dlgVerticesSettingsModifySelected", "Modify Selected Window"},
 		{"dlgVerticesSettingsView", "View"},

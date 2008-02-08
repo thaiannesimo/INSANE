@@ -65,7 +65,7 @@ public class ShowAllCommand implements Command {
 		this.state.getVertexVisualizable().setIsOn(true);
 		InternalInterfacePostp.getShowNodesButton().setBackground(Color.CYAN);
 		
-		this.state.getFaceVisualizable().setIsOn(true);
+		this.state.getFaceVisualizable().setFillType("Transparent");
 		InternalInterfacePostp.getShowElementsButton().setBackground(Color.CYAN);
 		
 		this.state.getDegenerationVisualizable().setIsOn(true);

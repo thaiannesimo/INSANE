@@ -131,9 +131,12 @@ public final class GeneralSettingsDialog extends JFrame {
 	/**
 	 * The constructor of this class.
 	 * @param vs The view State.
+	 * @param parent The internal frame.
 	 */
-	public GeneralSettingsDialog(ViewState vs) {
+	public GeneralSettingsDialog(ViewState vs, InternalInterfacePostp parent) {
 		super("General Settings");
+		this.intFrame = parent;
+		this.desktop = (InsaneInterface) intFrame.getOwner();
 		this.state = (PostpViewState) vs;
 		init();
 	}
@@ -309,12 +312,18 @@ public final class GeneralSettingsDialog extends JFrame {
 		verticesPane.add(verticesCoordsOffCheckBox);
 		// set the sequences mark
 		/*
-		 * marksTypeChosen = new String[10]; marksTypeChosen[0] = "VLINE"; marksTypeChosen[1] = "HLINE"; marksTypeChosen[2] = "PLUS";
-		 * marksTypeChosen[3] = "TIMES"; marksTypeChosen[4] = "STAR"; marksTypeChosen[5] = "CIRC"; marksTypeChosen[6] = "SQUARE"; marksTypeChosen[7] =
-		 * "TRIANGLE"; marksTypeChosen[8] = "DIAMOND"; marksTypeChosen[9] = "NONE"; verticesMarksTypeCombo = new JComboBox(marksTypeChosen);
-		 * verticesPane.add(new JLabel("Marks Type")); verticesMarksTypeCombo.setMaximumSize(new Dimension(75,25));
-		 * verticesMarksTypeCombo.setPreferredSize(new Dimension(75,25)); verticesMarksTypeCombo.setMinimumSize(new Dimension(75,25));
-		 * verticesMarksTypeCombo.setSize(new Dimension(75,25)); verticesPane.add(verticesMarksTypeCombo);
+		 * marksTypeChosen = new String[10]; marksTypeChosen[0] = "VLINE";
+		 * marksTypeChosen[1] = "HLINE"; marksTypeChosen[2] = "PLUS";
+		 * marksTypeChosen[3] = "TIMES"; marksTypeChosen[4] = "STAR";
+		 * marksTypeChosen[5] = "CIRC"; marksTypeChosen[6] = "SQUARE";
+		 * marksTypeChosen[7] = "TRIANGLE"; marksTypeChosen[8] = "DIAMOND";
+		 * marksTypeChosen[9] = "NONE"; verticesMarksTypeCombo = new
+		 * JComboBox(marksTypeChosen); verticesPane.add(new JLabel("Marks
+		 * Type")); verticesMarksTypeCombo.setMaximumSize(new Dimension(75,25));
+		 * verticesMarksTypeCombo.setPreferredSize(new Dimension(75,25));
+		 * verticesMarksTypeCombo.setMinimumSize(new Dimension(75,25));
+		 * verticesMarksTypeCombo.setSize(new Dimension(75,25));
+		 * verticesPane.add(verticesMarksTypeCombo);
 		 */
 		// Sets the vertices size
 		verticesPane.add(new JLabel("Marks Size:"));
@@ -432,10 +441,14 @@ public final class GeneralSettingsDialog extends JFrame {
 		gridPane.add(gridwidthField);
 		gridPane.add(gridheightField);
 		/*
-		 * gridPane.add(new JLabel("Line Width:")); lineWidthDecimalField = new DecimalField(1,10,numberFormat);
-		 * lineWidthDecimalField.setMaximumSize(new Dimension(75,25)); lineWidthDecimalField.setPreferredSize(new Dimension(75,25));
-		 * lineWidthDecimalField.setMinimumSize(new Dimension(75,25)); lineWidthDecimalField.setSize(new Dimension(75,25));
-		 * lineWidthDecimalField.setEditable(true); gridPane.add(lineWidthDecimalField);
+		 * gridPane.add(new JLabel("Line Width:")); lineWidthDecimalField = new
+		 * DecimalField(1,10,numberFormat);
+		 * lineWidthDecimalField.setMaximumSize(new Dimension(75,25));
+		 * lineWidthDecimalField.setPreferredSize(new Dimension(75,25));
+		 * lineWidthDecimalField.setMinimumSize(new Dimension(75,25));
+		 * lineWidthDecimalField.setSize(new Dimension(75,25));
+		 * lineWidthDecimalField.setEditable(true);
+		 * gridPane.add(lineWidthDecimalField);
 		 */
 		gridColorField.setEditable(false);
 		gridColorField.setBackground(gridColor);
@@ -529,7 +542,7 @@ public final class GeneralSettingsDialog extends JFrame {
 		});
 
 		this.setSize(500, 515);
-		this.setLocation(200, 200);
+		this.setLocationRelativeTo(desktop);
 		this.setUpDialogValues();
 		this.setVisible(true);
 
@@ -840,7 +853,7 @@ public final class GeneralSettingsDialog extends JFrame {
 	}
 
 	/**
-	 * Auxiliary class.  
+	 * Auxiliary class.
 	 */
 	private class ChoiceListenerEdgesLabelOn implements ActionListener {
 		/** {@inheritDoc} */
@@ -856,7 +869,7 @@ public final class GeneralSettingsDialog extends JFrame {
 	}
 
 	/**
-	 * Auxiliary class.  
+	 * Auxiliary class.
 	 */
 	private class ChoiceListenerEdgesLabelOff implements ActionListener {
 		/** {@inheritDoc} */
@@ -872,7 +885,7 @@ public final class GeneralSettingsDialog extends JFrame {
 	}
 
 	/**
-	 * Auxiliary class.  
+	 * Auxiliary class.
 	 */
 	private class ChoiceListenerVerticesLabelOn implements ActionListener {
 		/** {@inheritDoc} */
@@ -888,7 +901,7 @@ public final class GeneralSettingsDialog extends JFrame {
 	}
 
 	/**
-	 * Auxiliary class.  
+	 * Auxiliary class.
 	 */
 	private class ChoiceListenerVerticesLabelOff implements ActionListener {
 		/** {@inheritDoc} */
@@ -904,7 +917,7 @@ public final class GeneralSettingsDialog extends JFrame {
 	}
 
 	/**
-	 * Auxiliary class.  
+	 * Auxiliary class.
 	 */
 	private class ChoiceListenerVerticesCoordsOn implements ActionListener {
 		/** {@inheritDoc} */
@@ -920,7 +933,7 @@ public final class GeneralSettingsDialog extends JFrame {
 	}
 
 	/**
-	 * Auxiliary class.  
+	 * Auxiliary class.
 	 */
 	private class ChoiceListenerVerticesCoordsOff implements ActionListener {
 		/** {@inheritDoc} */
@@ -936,7 +949,7 @@ public final class GeneralSettingsDialog extends JFrame {
 	}
 
 	/**
-	 * Auxiliary class.  
+	 * Auxiliary class.
 	 */
 	private class ChoiceListenerFacesLabelOn implements ActionListener {
 		/** {@inheritDoc} */
@@ -952,7 +965,7 @@ public final class GeneralSettingsDialog extends JFrame {
 	}
 
 	/**
-	 * Auxiliary class.  
+	 * Auxiliary class.
 	 */
 	private class ChoiceListenerFacesLabelOff implements ActionListener {
 		/** {@inheritDoc} */
@@ -968,7 +981,7 @@ public final class GeneralSettingsDialog extends JFrame {
 	}
 
 	/**
-	 * Auxiliary class.  
+	 * Auxiliary class.
 	 */
 	private class ChoiceListenerAllFrames implements ActionListener {
 		/** {@inheritDoc} */
@@ -984,7 +997,7 @@ public final class GeneralSettingsDialog extends JFrame {
 	}
 
 	/**
-	 * Auxiliary class.  
+	 * Auxiliary class.
 	 */
 	private class ChoiceListenerSelcetedFrames implements ActionListener {
 		/** {@inheritDoc} */

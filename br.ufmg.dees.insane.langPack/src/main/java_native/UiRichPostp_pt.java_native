@@ -384,7 +384,7 @@ public class UiRichPostp_pt extends ListResourceBundle {
 		{"dlgVerticesSettingsMarkSize", "Tamanho da Marca"},
 		{"dlgVerticesSettingsVerticesColor", "Cor do Vertice"},
 		{"dlgVerticesSettingsBorder3", "Atribuição do Estado"},
-		{"dlgVerticesSettingsVerticesStateColor", "Cor do Estado do Vertices"},
+		{"dlgVerticesSettingsVerticesStateColor", "Cor do Vertice"},
 		{"dlgVerticesSettingsModifyAll", "Modificar Todas as Janelas"},
 		{"dlgVerticesSettingsModifySelected", "Modificar Janela Selecionada"},
 		{"dlgVerticesSettingsView", "Ver"},

@@ -128,10 +128,10 @@ public class VerticesSettingsDialog extends javax.swing.JDialog {
 	 * This method is called from within the constructor to initialize the form.
 	 */
 	private void initComponents() {
-		this.setSize(new Dimension(475, 355));
-		this.setPreferredSize(new Dimension(475, 355));
-		this.setMaximumSize(new Dimension(475, 355));
-		this.setMinimumSize(new Dimension(475, 355));
+		this.setSize(new Dimension(470, 355));
+		this.setPreferredSize(new Dimension(470, 355));
+		this.setMaximumSize(new Dimension(470, 355));
+		this.setMinimumSize(new Dimension(470, 355));
 
 		this.setResizable(false);
 		this.setTitle(bundle.getString("dlgVerticesSettingsTitle"));
@@ -180,25 +180,25 @@ public class VerticesSettingsDialog extends javax.swing.JDialog {
 		jLabel1.setText(bundle.getString("dlgVerticesSettingsFont"));
 		jLabel1.setFont(new Font("Arial", 0, 11));
 		labelSettingsPanel.add(jLabel1);
-		jLabel1.setBounds(10, 20, 22, 25);
+		jLabel1.setBounds(10, 20, 30, 25);
 
 		fontComboBox.setModel(new DefaultComboBoxModel(new String[] { "Arial", "Monospaced", "SansSerif", "Time" }));
 		fontComboBox.setSelectedItem(this.state.getVertexVisualizable().getLabelFontType());
 		fontComboBox.setFont(new Font("Arial", 0, 12));
 		labelSettingsPanel.add(fontComboBox);
-		fontComboBox.setBounds(40, 20, 140, 25);
+		fontComboBox.setBounds(55, 20, 140, 25);
 
 		jLabel2.setText(bundle.getString("dlgVerticesSettingsSize"));
 		jLabel2.setFont(new Font("Arial", 0, 11));
 		labelSettingsPanel.add(jLabel2);
-		jLabel2.setBounds(210, 20, 40, 25);
+		jLabel2.setBounds(225, 20, 55, 25);
 
 		fontSizeComboBox.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "2", "4", "6", "8", "10", "12", "16", "18" }));
 		fontSizeComboBox.setSelectedItem(this.state.getVertexVisualizable().getLabelSize() + "");
 		fontSizeComboBox.setFont(new Font("Arial", Font.PLAIN, 12));
 		fontSizeComboBox.setEditable(true);
 		labelSettingsPanel.add(fontSizeComboBox);
-		fontSizeComboBox.setBounds(250, 20, 80, 25);
+		fontSizeComboBox.setBounds(280, 20, 80, 25);
 
 		plainRadioButton.setText(bundle.getString("dlgVerticesSettingsPlain"));
 		plainRadioButton.setFont(new Font("Arial", Font.PLAIN, 11));
@@ -222,7 +222,7 @@ public class VerticesSettingsDialog extends javax.swing.JDialog {
 		italicRadioButton.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
 		italicRadioButton.setMargin(new Insets(0, 0, 0, 0));
 		labelSettingsPanel.add(italicRadioButton);
-		italicRadioButton.setBounds(65, 60, 50, 20);
+		italicRadioButton.setBounds(75, 60, 50, 20);
 
 		boldRadioButton.setText(bundle.getString("dlgVerticesSettingsBold"));
 		boldRadioButton.setFont(new Font("Arial", Font.PLAIN, 11));
@@ -239,7 +239,7 @@ public class VerticesSettingsDialog extends javax.swing.JDialog {
 			}
 		});
 		labelSettingsPanel.add(boldRadioButton);
-		boldRadioButton.setBounds(140, 60, 40, 20);
+		boldRadioButton.setBounds(140, 60, 60, 20);
 
 		if (this.state.getVertexVisualizable().getLabelStyle() == 0) {
 			plainRadioButton.setSelected(true);
@@ -278,7 +278,7 @@ public class VerticesSettingsDialog extends javax.swing.JDialog {
 			}
 		});
 		labelSettingsPanel.add(labelOnCheckBox);
-		labelOnCheckBox.setBounds(255, 70, 70, 20);
+		labelOnCheckBox.setBounds(255, 70, 90, 20);
 
 		labelOffCheckBox.setText(bundle.getString("dlgVerticesSettingsLabelOff"));
 		labelOffCheckBox.setFont(new Font("Arial", Font.PLAIN, 11));
@@ -296,7 +296,7 @@ public class VerticesSettingsDialog extends javax.swing.JDialog {
 			}
 		});
 		labelSettingsPanel.add(labelOffCheckBox);
-		labelOffCheckBox.setBounds(345, 70, 70, 20);
+		labelOffCheckBox.setBounds(355, 70, 90, 20);
 
 		coordsOnCheckBox.setText(bundle.getString("dlgVerticesSettingsCoordsOn"));
 		coordsOnCheckBox.setFont(new Font("Arial", Font.PLAIN, 11));
@@ -314,7 +314,7 @@ public class VerticesSettingsDialog extends javax.swing.JDialog {
 			}
 		});
 		labelSettingsPanel.add(coordsOnCheckBox);
-		coordsOnCheckBox.setBounds(255, 100, 70, 20);
+		coordsOnCheckBox.setBounds(255, 100, 90, 20);
 
 		coordsOffCheckBox.setText(bundle.getString("dlgVerticesSettingsCoordsOff"));
 		coordsOffCheckBox.setFont(new Font("Arial", Font.PLAIN, 11));
@@ -332,13 +332,13 @@ public class VerticesSettingsDialog extends javax.swing.JDialog {
 			}
 		});
 		labelSettingsPanel.add(coordsOffCheckBox);
-		coordsOffCheckBox.setBounds(345, 100, 75, 20);
+		coordsOffCheckBox.setBounds(355, 100, 95, 20);
 
 		fontColorField.setText("");
 		fontColorField.setEditable(false);
 		fontColorField.setBackground(this.state.getVertexVisualizable().getLabelColor());
 		labelSettingsPanel.add(fontColorField);
-		fontColorField.setBounds(150, 90, 80, 25);
+		fontColorField.setBounds(155, 90, 80, 25);
 
 		fontColorChooseButton.setText(bundle.getString("dlgVerticesSettingsChoose"));
 		fontColorChooseButton.setFont(new Font("Arial", Font.PLAIN, 11));
@@ -349,7 +349,7 @@ public class VerticesSettingsDialog extends javax.swing.JDialog {
 				fontColorActionPerformed(e);
 			}
 		});
-		fontColorChooseButton.setBounds(70, 90, 73, 25);
+		fontColorChooseButton.setBounds(70, 90, 80, 25);
 
 		jLabel9.setText(bundle.getString("dlgVerticesSettingsLabelColor"));
 		jLabel9.setFont(new Font("Arial", Font.PLAIN, 11));
@@ -357,7 +357,7 @@ public class VerticesSettingsDialog extends javax.swing.JDialog {
 		jLabel9.setBounds(10, 90, 60, 25);
 
 		getContentPane().add(labelSettingsPanel);
-		labelSettingsPanel.setBounds(0, 0, 430, 130);
+		labelSettingsPanel.setBounds(0, 0, 460, 130);
 
 		// vertices SettingsPanel
 		verticesPanel.setLayout(null);
@@ -366,17 +366,17 @@ public class VerticesSettingsDialog extends javax.swing.JDialog {
 		jLabel5.setText(bundle.getString("dlgVerticesSettingsMarkSize"));
 		jLabel5.setFont(new Font("Arial", 0, 11));
 		verticesPanel.add(jLabel5);
-		jLabel5.setBounds(10, 20, 50, 25);
+		jLabel5.setBounds(10, 20, 100, 25);
 
 		markSizeTextField.setText(this.state.getVertexVisualizable().getMarkSize() + "");
 		markSizeTextField.setFont(new Font("Arial", 0, 12));
 		verticesPanel.add(markSizeTextField);
-		markSizeTextField.setBounds(70, 20, 80, 25);
+		markSizeTextField.setBounds(115, 20, 60, 25);
 
 		jLabel4.setText(bundle.getString("dlgVerticesSettingsVerticesColor"));
 		jLabel4.setFont(new Font("Arial", 0, 11));
 		verticesPanel.add(jLabel4);
-		jLabel4.setBounds(190, 20, 70, 25);
+		jLabel4.setBounds(210, 20, 70, 25);
 
 		verticesColorChooseButton.setText(bundle.getString("dlgVerticesSettingsChoose"));
 		verticesColorChooseButton.setFont(new Font("Arial", Font.PLAIN, 11));
@@ -387,16 +387,16 @@ public class VerticesSettingsDialog extends javax.swing.JDialog {
 				verticesColorActionPerformed(e);
 			}
 		});
-		verticesColorChooseButton.setBounds(260, 20, 73, 25);
+		verticesColorChooseButton.setBounds(285, 20, 80, 25);
 
 		verticesColorField.setText("");
 		verticesColorField.setEditable(false);
 		verticesColorField.setBackground(this.state.getVertexVisualizable().getColor());
 		verticesPanel.add(verticesColorField);
-		verticesColorField.setBounds(340, 20, 80, 25);
+		verticesColorField.setBounds(370, 20, 80, 25);
 
 		getContentPane().add(verticesPanel);
-		verticesPanel.setBounds(0, 130, 430, 60);
+		verticesPanel.setBounds(0, 130, 460, 60);
 
 		// verticesStatePanel
 		verticesStatePanel.setLayout(null);
@@ -405,17 +405,17 @@ public class VerticesSettingsDialog extends javax.swing.JDialog {
 		jLabel7.setText(bundle.getString("dlgVerticesSettingsMarkSize"));
 		jLabel7.setFont(new Font("Arial", Font.PLAIN, 11));
 		verticesStatePanel.add(jLabel7);
-		jLabel7.setBounds(10, 20, 50, 30);
+		jLabel7.setBounds(10, 20, 100, 25);
 
 		markStateSizeTextField.setText(this.state.getVertexVisualizable().getMarkSize() + "");
 		markStateSizeTextField.setFont(new Font("Arial", Font.PLAIN, 12));
 		verticesStatePanel.add(markStateSizeTextField);
-		markStateSizeTextField.setBounds(70, 20, 80, 25);
+		markStateSizeTextField.setBounds(115, 20, 60, 25);
 
 		jLabel6.setText(bundle.getString("dlgVerticesSettingsVerticesStateColor"));
 		jLabel6.setFont(new Font("Arial", Font.PLAIN, 11));
 		verticesStatePanel.add(jLabel6);
-		jLabel6.setBounds(160, 20, 100, 25);
+		jLabel6.setBounds(210, 20, 70, 25);
 
 		verticesStateColorChooseButton.setText(bundle.getString("dlgVerticesSettingsChoose"));
 		verticesStateColorChooseButton.setFont(new Font("Arial", Font.PLAIN, 11));
@@ -426,16 +426,16 @@ public class VerticesSettingsDialog extends javax.swing.JDialog {
 				verticesStateColorActionPerformed(e);
 			}
 		});
-		verticesStateColorChooseButton.setBounds(260, 20, 73, 25);
+		verticesStateColorChooseButton.setBounds(285, 20, 80, 25);
 
 		verticesStateColorField.setText("");
 		verticesStateColorField.setEditable(false);
 		verticesStateColorField.setBackground(this.state.getVertexStateVisualizable().getColor());
 		verticesStatePanel.add(verticesStateColorField);
-		verticesStateColorField.setBounds(340, 20, 80, 25);
+		verticesStateColorField.setBounds(370, 20, 80, 25);
 
 		getContentPane().add(verticesStatePanel);
-		verticesStatePanel.setBounds(0, 190, 430, 60);
+		verticesStatePanel.setBounds(0, 190, 460, 60);
 
 		// Setting buttons
 		allWindowsCheckBox.setText(bundle.getString("dlgVerticesSettingsModifyAll"));
@@ -453,7 +453,7 @@ public class VerticesSettingsDialog extends javax.swing.JDialog {
 			}
 		});
 		getContentPane().add(allWindowsCheckBox);
-		allWindowsCheckBox.setBounds(10, 250, 120, 25);
+		allWindowsCheckBox.setBounds(10, 250, 150, 25);
 
 		selectedWindowCheckBox.setText(bundle.getString("dlgVerticesSettingsModifySelected"));
 		selectedWindowCheckBox.setFont(new Font("Arial", 0, 11));
@@ -471,7 +471,7 @@ public class VerticesSettingsDialog extends javax.swing.JDialog {
 			}
 		});
 		getContentPane().add(selectedWindowCheckBox);
-		selectedWindowCheckBox.setBounds(140, 250, 140, 25);
+		selectedWindowCheckBox.setBounds(175, 250, 170, 25);
 
 		viewButton.setText("View");
 		viewButton.setFont(new Font("Arial", Font.PLAIN, 11));
@@ -481,12 +481,12 @@ public class VerticesSettingsDialog extends javax.swing.JDialog {
 		okButton.setText(bundle.getString("dlgOK9"));
 		okButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(okButton);
-		okButton.setBounds(270, 290, 70, 25);
+		okButton.setBounds(290, 290, 80, 25);
 
 		cancelButton.setText(bundle.getString("dlgCancel9"));
 		cancelButton.setFont(new Font("Arial", Font.PLAIN, 11));
 		getContentPane().add(cancelButton);
-		cancelButton.setBounds(345, 290, 75, 25);
+		cancelButton.setBounds(375, 290, 80, 25);
 
 		viewButton.addActionListener(new ActionListener() {
 

@@ -88,6 +88,7 @@ public class PostpController extends Controller {
 	private InternalInterfacePostp intFrame;
 
 	private RestraintsComposer restraintsComposer;
+	private RestraintsStateComposer restraintsStateComposer;
 	private FacesComposer facesComposer;
 	private FacesStateComposer facesStateComposer;
 	private ContoursNodalResultsComposer contoursNodalResultsComposer;
@@ -137,6 +138,9 @@ public class PostpController extends Controller {
 
 		restraintsComposer = new RestraintsComposer(this.view, this.vertices);
 		this.addComposer(restraintsComposer);
+		
+		restraintsStateComposer = new RestraintsStateComposer(this.view, this.vertices);
+		this.addComposer(restraintsStateComposer);
 
 		facesComposer = new FacesComposer(this.view, this.modelFemMesh);
 		this.addComposer(facesComposer);

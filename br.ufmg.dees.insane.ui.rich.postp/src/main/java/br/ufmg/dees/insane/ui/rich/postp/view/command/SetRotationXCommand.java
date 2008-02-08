@@ -32,7 +32,6 @@ import br.ufmg.dees.insane.geometry.geometricTransformations.transformations.Rot
 import br.ufmg.dees.insane.geometry.geometricTransformations.transformations.Translation;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.controller.PostpController;
-import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 
 /**
  * Set the current transformation matrix to a rotation around the global x axis.
@@ -74,9 +73,9 @@ public class SetRotationXCommand implements Command {
 		this.rotation = new RotationInX(InternalInterfacePostp.getSetAngleStepField().getValue());
 		Translation translation2 = new Translation(t1, t2, t3);
 
-		((PostpViewState) parent.getView().getViewState()).getGeoTransform().addTransformation(translation1);
-		((PostpViewState) parent.getView().getViewState()).getGeoTransform().addTransformation(rotation);
-		((PostpViewState) parent.getView().getViewState()).getGeoTransform().addTransformation(translation2);
+		parent.getView().getViewState().getGeoTransform().addTransformation(translation1);
+		parent.getView().getViewState().getGeoTransform().addTransformation(rotation);
+		parent.getView().getViewState().getGeoTransform().addTransformation(translation2);
 
 		parent.getView().getController().compose();
 		parent.getView().getDrawingArea().repaint();

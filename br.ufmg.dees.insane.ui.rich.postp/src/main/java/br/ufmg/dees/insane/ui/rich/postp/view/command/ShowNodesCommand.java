@@ -63,9 +63,11 @@ public class ShowNodesCommand implements Command {
 		this.state = (PostpViewState) (parent.getView().getViewState());
 		if (this.state.getVertexVisualizable().isOn()) {
 			this.state.getVertexVisualizable().setIsOn(false);
+			this.state.getVertexStateVisualizable().setIsOn(false);
 			InternalInterfacePostp.getShowNodesButton().setBackground(c);
 		} else {
 			this.state.getVertexVisualizable().setIsOn(true);
+			this.state.getVertexStateVisualizable().setIsOn(true);
 			InternalInterfacePostp.getShowNodesButton().setBackground(Color.CYAN);
 		}
 		this.parent.getView().getDrawingArea().recompose();

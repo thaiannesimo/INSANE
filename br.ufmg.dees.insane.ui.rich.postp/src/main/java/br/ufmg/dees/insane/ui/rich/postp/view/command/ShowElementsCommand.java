@@ -61,11 +61,11 @@ public class ShowElementsCommand implements Command {
 	public void execute() {
 		Color c = new Color(238, 238, 238);
 		this.state = (PostpViewState) (parent.getView().getViewState());
-		if (this.state.getFaceVisualizable().isOn()) {
-			this.state.getFaceVisualizable().setIsOn(false);
+		if (this.state.getFaceVisualizable().getFillType() == "Transparent") {
+			this.state.getFaceVisualizable().setFillType("NONE");
 			InternalInterfacePostp.getShowElementsButton().setBackground(c);
 		} else {
-			this.state.getFaceVisualizable().setIsOn(true);
+			this.state.getFaceVisualizable().setFillType("Transparent");
 			InternalInterfacePostp.getShowElementsButton().setBackground(Color.cyan);
 		}
 		this.parent.getView().getDrawingArea().recompose();
@@ -75,42 +75,45 @@ public class ShowElementsCommand implements Command {
 	/** {@inheritDoc} */
 	@Override
 	public void undo() {
-		
+
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public void redo() {
-		
+
 	}
 
-	/**The method return the getParent.
+	/**
+	 * The method return the getParent.
 	 * @return the parent
 	 */
 	public InternalInterfacePostp getParent() {
 		return parent;
 	}
 
-	/**The method sets the InternalInterfacePostp.
+	/**
+	 * The method sets the InternalInterfacePostp.
 	 * @param parent the parent to set
 	 */
 	public void setParent(InternalInterfacePostp parent) {
 		this.parent = parent;
 	}
 
-	/**The method return the getState.
+	/**
+	 * The method return the getState.
 	 * @return the state
 	 */
 	public PostpViewState getState() {
 		return state;
 	}
 
-	/**The method sets the PostpViewState.
+	/**
+	 * The method sets the PostpViewState.
 	 * @param state the state to set
 	 */
 	public void setState(PostpViewState state) {
 		this.state = state;
 	}
 
-	
 }

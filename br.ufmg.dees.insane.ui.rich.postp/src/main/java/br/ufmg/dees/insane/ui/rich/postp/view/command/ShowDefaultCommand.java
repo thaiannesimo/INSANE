@@ -65,8 +65,8 @@ public class ShowDefaultCommand implements Command {
 		this.state.getVertexVisualizable().setIsOn(false);
 		InternalInterfacePostp.getShowNodesButton().setBackground(c);
 		
-		this.state.getFaceVisualizable().setIsOn(true);
-		InternalInterfacePostp.getShowElementsButton().setBackground(Color.CYAN);
+		this.state.getFaceVisualizable().setFillType("NONE");
+		InternalInterfacePostp.getShowElementsButton().setBackground(c);
 		
 		this.state.getDegenerationVisualizable().setIsOn(false);
 		InternalInterfacePostp.getShowDegenerationsButton().setBackground(c);

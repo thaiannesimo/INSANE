@@ -55,18 +55,21 @@ public class DisplayDialog extends JFrame {
 	private JButton viewButton;
 	private JButton okButton;
 	private JCheckBox meshOnOffCheckBox;
-	private JCheckBox materialOnOffCheckBox;
+	private JCheckBox fillOnOffCheckBox;
+	private JCheckBox fillStateOnOffCheckBox;
 	private JCheckBox elementsLoadsCheckBox;
 	private JCheckBox rangeScaleCheckBox;
 	private JCheckBox discontinuosContoursCheckBox;
 	private JCheckBox meshStateOnOffCheckBox;
 	private JCheckBox meshContoursStateCheckBox;
 	private JCheckBox restraintsCheckBox;
+	private JCheckBox restraintsStateCheckBox;
 	private JCheckBox nodesOnOffCheckBox;
+	private JCheckBox nodeStatesCheckBox;
 	private JCheckBox nodeLabelsCheckBox;
 	private JCheckBox nodesCoordsCheckBox;
 	private JCheckBox gaussMarksOnOffCheckBox;
-	private JCheckBox gaussMeshOnOffCheckBox;
+	//private JCheckBox gaussMeshOnOffCheckBox;
 	private JCheckBox elementsLabelsCheckBox;
 	private JCheckBox meshContoursCheckBox;
 	private JCheckBox nodalsLoadsCheckBox;
@@ -92,10 +95,10 @@ public class DisplayDialog extends JFrame {
 	 */
 	private void initComponents() {
 
-		this.setSize(new Dimension(385, 410));
-		this.setPreferredSize(new Dimension(385, 410));
-		this.setMaximumSize(new Dimension(385, 410));
-		this.setMinimumSize(new Dimension(385, 410));
+		this.setSize(new Dimension(385, 440));
+		this.setPreferredSize(new Dimension(385, 440));
+		this.setMaximumSize(new Dimension(385, 440));
+		this.setMinimumSize(new Dimension(385, 440));
 		this.setResizable(false);
 		this.setTitle("Display " + this.intFrame.getPostpModel().getLabel());
 		this.setLocationRelativeTo(this.intFrame.getOwner());
@@ -143,15 +146,15 @@ public class DisplayDialog extends JFrame {
 		nodesAndGaussPanel.add(nodesCoordsCheckBox);
 		nodesCoordsCheckBox.setBounds(10, 60, 170, 15);
 
+		nodeStatesCheckBox = new JCheckBox();
+		nodeStatesCheckBox.setText("State On/Off");
+		nodesAndGaussPanel.add(nodeStatesCheckBox);
+		nodeStatesCheckBox.setBounds(200, 20, 140, 15);
+		
 		gaussMarksOnOffCheckBox = new JCheckBox();
 		gaussMarksOnOffCheckBox.setText("Gauss Marks On/Off");
 		nodesAndGaussPanel.add(gaussMarksOnOffCheckBox);
-		gaussMarksOnOffCheckBox.setBounds(200, 20, 140, 15);
-
-		gaussMeshOnOffCheckBox = new JCheckBox();
-		gaussMeshOnOffCheckBox.setText("Gauss Mesh On/Off");
-		nodesAndGaussPanel.add(gaussMeshOnOffCheckBox);
-		gaussMeshOnOffCheckBox.setBounds(200, 40, 140, 15);
+		gaussMarksOnOffCheckBox.setBounds(200, 40, 140, 15);
 
 		// Setting the elementPanel
 		elementsPanel = new JPanel();
@@ -163,11 +166,16 @@ public class DisplayDialog extends JFrame {
 		elementsPanel.add(elementsLabelsCheckBox);
 		elementsLabelsCheckBox.setBounds(10, 20, 170, 15);
 
-		materialOnOffCheckBox = new JCheckBox();
-		materialOnOffCheckBox.setText("Material On/Off");
-		elementsPanel.add(materialOnOffCheckBox);
-		materialOnOffCheckBox.setBounds(200, 20, 140, 15);
+		fillOnOffCheckBox = new JCheckBox();
+		fillOnOffCheckBox.setText("Fill On/Off");
+		elementsPanel.add(fillOnOffCheckBox);
+		fillOnOffCheckBox.setBounds(200, 20, 140, 15);
 
+		fillStateOnOffCheckBox = new JCheckBox();
+		fillStateOnOffCheckBox.setText("State On/Off");
+		elementsPanel.add(fillStateOnOffCheckBox);
+		fillStateOnOffCheckBox.setBounds(200, 40, 140, 15);
+		
 		// Setting resultsPanel
 		resultsPanel = new JPanel();
 		resultsPanel.setLayout(null);
@@ -212,6 +220,11 @@ public class DisplayDialog extends JFrame {
 		restraintsCheckBox.setText("Restraints");
 		attributesPanel.add(restraintsCheckBox);
 		restraintsCheckBox.setBounds(200, 20, 140, 15);
+		
+		restraintsStateCheckBox = new JCheckBox();
+		restraintsStateCheckBox.setText("Restraints State");
+		attributesPanel.add(restraintsStateCheckBox);
+		restraintsStateCheckBox.setBounds(200, 40, 140, 15);
 
 		// Setting the mainPanel
 		mainPanel.add(meshPanel);
@@ -221,27 +234,27 @@ public class DisplayDialog extends JFrame {
 		nodesAndGaussPanel.setBounds(10, 60, 350, 90);
 
 		mainPanel.add(elementsPanel);
-		elementsPanel.setBounds(10, 150, 350, 50);
+		elementsPanel.setBounds(10, 150, 350, 70);
 
 		mainPanel.add(resultsPanel);
-		resultsPanel.setBounds(10, 200, 350, 70);
+		resultsPanel.setBounds(10, 220, 350, 70);
 
 		mainPanel.add(attributesPanel);
-		attributesPanel.setBounds(10, 270, 350, 60);
+		attributesPanel.setBounds(10, 290, 350, 60);
 
 		getContentPane().add(mainPanel);
-		mainPanel.setBounds(5, 0, 370, 340);
+		mainPanel.setBounds(5, 0, 370, 360);
 
 		// Setting the buttons
 		viewButton = new JButton();
 		viewButton.setText("View");
 		getContentPane().add(viewButton);
-		viewButton.setBounds(110, 345, 80, 25);
+		viewButton.setBounds(110, 365, 80, 25);
 
 		okButton = new JButton();
 		okButton.setText("OK");
 		getContentPane().add(okButton);
-		okButton.setBounds(195, 345, 80, 25);
+		okButton.setBounds(195, 365, 80, 25);
 
 		viewButton.addActionListener(new ActionListener() {
 
@@ -279,20 +292,28 @@ public class DisplayDialog extends JFrame {
 		this.state.getEdgeVisualizable().setIsOn(this.meshOnOffCheckBox.isSelected());
 		this.state.getEdgeStateVisualizable().setIsOn(this.meshStateOnOffCheckBox.isSelected());
 		this.state.getVertexVisualizable().setIsOn(this.nodesOnOffCheckBox.isSelected());
+		this.state.getVertexStateVisualizable().setIsOn(this.nodeStatesCheckBox.isSelected());
 		this.state.getVertexVisualizable().setLabelOn(this.nodeLabelsCheckBox.isSelected());
 		this.state.getVertexVisualizable().setCoordsOn(this.nodesCoordsCheckBox.isSelected());
 		this.state.getRestraintsVisualizable().setIsOn(this.restraintsCheckBox.isSelected());
+		this.state.getRestraintsStateVisualizable().setIsOn(this.restraintsStateCheckBox.isSelected());
 		this.state.getNodalLoadVisualizable().setIsOn(this.nodalsLoadsCheckBox.isSelected());
 		this.state.getElementLoadVisualizable().setIsOn(this.elementsLoadsCheckBox.isSelected());
 
 		this.state.getDegenerationVisualizable().setIsOn(this.gaussMarksOnOffCheckBox.isSelected());
-		this.state.getDegenerationVisualizable().setMeshOn(this.gaussMeshOnOffCheckBox.isSelected());
+		//this.state.getDegenerationVisualizable().setMeshOn(this.gaussMeshOnOffCheckBox.isSelected());
 
 		this.state.getFaceVisualizable().setLabelOn(this.elementsLabelsCheckBox.isSelected());
-		if (this.materialOnOffCheckBox.isSelected()) {
+		if (this.fillOnOffCheckBox.isSelected()) {
 			this.state.getFaceVisualizable().setFillType("Transparent");
 		} else {
 			this.state.getFaceVisualizable().setFillType("NONE");
+		}
+		
+		if (this.fillStateOnOffCheckBox.isSelected()) {
+			this.state.getFaceStateVisualizable().setFillType("Transparent");
+		} else {
+			this.state.getFaceStateVisualizable().setFillType("NONE");
 		}
 
 		if (this.meshContoursCheckBox.isSelected() || this.meshContoursStateCheckBox.isSelected() || this.rangeScaleCheckBox.isSelected()) {
@@ -332,17 +353,24 @@ public class DisplayDialog extends JFrame {
 		this.meshOnOffCheckBox.setSelected(this.state.getMeshVisualizable().isMeshOnOff());
 		this.meshStateOnOffCheckBox.setSelected(this.state.getMeshVisualizable().isMeshStateOnOff());
 		this.nodesOnOffCheckBox.setSelected(this.state.getVertexVisualizable().isOn());
+		this.nodeStatesCheckBox.setSelected(this.state.getVertexStateVisualizable().isOn());
 		this.nodeLabelsCheckBox.setSelected(this.state.getVertexVisualizable().isLabelOn());
 		this.nodesCoordsCheckBox.setSelected(this.state.getVertexVisualizable().isCoordsOn());
 		this.restraintsCheckBox.setSelected(this.state.getRestraintsVisualizable().isOn());
+		this.restraintsStateCheckBox.setSelected(this.state.getRestraintsStateVisualizable().isOn());
 		this.nodalsLoadsCheckBox.setSelected(this.state.getNodalLoadVisualizable().isOn());
 		this.gaussMarksOnOffCheckBox.setSelected(this.state.getDegenerationVisualizable().isOn());
-		this.gaussMeshOnOffCheckBox.setSelected(this.state.getDegenerationVisualizable().isMeshOn());
+		//this.gaussMeshOnOffCheckBox.setSelected(this.state.getDegenerationVisualizable().isMeshOn());
 		this.elementsLabelsCheckBox.setSelected(this.state.getFaceVisualizable().isLabelOn());
 		this.elementsLoadsCheckBox.setSelected(this.state.getElementLoadVisualizable().isOn());
 		if (this.state.getFaceVisualizable().getFillType() == "Transparent" || this.state.getFaceVisualizable().getFillType() == "Opaque") {
-			this.materialOnOffCheckBox.setSelected(true);
+			this.fillOnOffCheckBox.setSelected(true);
 		}
+		
+		if (this.state.getFaceStateVisualizable().getFillType() == "Transparent" || this.state.getFaceStateVisualizable().getFillType() == "Opaque") {
+			this.fillStateOnOffCheckBox.setSelected(true);
+		}
+		
 		if (this.state.getElementsPlotContoursViewState().isOn()) {
 			this.meshContoursCheckBox.setSelected(this.state.getElementsPlotContoursViewState().isContourOnOff());
 			this.meshContoursStateCheckBox.setSelected(this.state.getElementsPlotContoursViewState().isContourMeshStateOnOff());

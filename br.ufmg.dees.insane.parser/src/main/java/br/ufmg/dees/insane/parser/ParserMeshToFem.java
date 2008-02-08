@@ -547,7 +547,7 @@ public class ParserMeshToFem {
 				constModel = new VonMisesConstModel();
 			}
 
-			String Lembrete1;
+			//String Lembrete1;
 			// >>> adicionar modelos constitutivos nos femModel
 			
 			Element elem = null;
@@ -619,7 +619,7 @@ public class ParserMeshToFem {
 			}
 		}
 		
-		String Lembrete2;
+		//String Lembrete2;
 		// >>> adicionar shapes nos femModel
 		// >>> ContinuosPointModel ???
 	}
