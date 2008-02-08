@@ -398,7 +398,7 @@ public class PlaneTruss extends FrameElmAnalysis {
 
 	/** {@inheritDoc} */
 	@Override
-	public IVector getLocalInternalForceVector(double[] properties, IVector u, IVector f) {
+	public IVector getLocalInternalForceVector(double[] properties, IVector prevU, IVector u, IVector prevF, IVector f) {
 		
 		IVector f1 = new IVector(4);
 		double l = properties [0];

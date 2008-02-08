@@ -50,8 +50,8 @@ public class FrameGeometricallyNonLinear extends Frame {
 		double ang1 = ((Node) e1.getIncidence().get(0)).getAngle();
 		double ang2 = ((Node) e1.getIncidence().get(1)).getAngle();
 		
-		IMatrix cn = e.getCartesianNodalCoordsMatrix();
-		IMatrix t = e1.getAnalysisModel().getTransformationMatrix(null, cn);
+		IMatrix ucn = e.getUpdatedCartesianNodalCoordsMatrix();
+		IMatrix t = e1.getAnalysisModel().getTransformationMatrix(null, ucn);
 		
 		IMatrix k = this.localCorrectedGeoNonLinearStiffnessMatrix(e1);
 		
@@ -98,7 +98,7 @@ public class FrameGeometricallyNonLinear extends Frame {
 		FrameElmAnalysis anl = (FrameElmAnalysis) e1.getAnalysisModel();
 		
 		IMatrix ucn = e.getUpdatedCartesianNodalCoordsMatrix();
-
+		
 		//Nodal angles
 		double ang1 = ((Node) e1.getIncidence().get(0)).getAngle();
 		double ang2 = ((Node) e1.getIncidence().get(1)).getAngle();
@@ -130,7 +130,7 @@ public class FrameGeometricallyNonLinear extends Frame {
 		
 		IVector u = this.toLocal(elm, elm.getCartesianNodalDisplacementsVector());
 		
-		IMatrix mat = anl.getLocalGeoNonLinearStiffnessMatrix(elm.getPropertiesArray(), u, elm.getActionsAtExtremities());
+		IMatrix mat = anl.getLocalGeoNonLinearStiffnessMatrix(elm.getPropertiesArray(), u, elm.getActionsAtExtremitiesPreviousStep());
 
 		if (elm.hasLiberations()) {
 
@@ -173,9 +173,11 @@ public class FrameGeometricallyNonLinear extends Frame {
 		FrameElmAnalysis anl = (FrameElmAnalysis) elm.getAnalysisModel();
 		double[] prop = elm.getPropertiesArray();
 		
+		IVector prevU = elm.getPreviousCartesianNodalDisplacementsVector();
 		IVector u = this.toLocal(elm, elm.getCartesianNodalDisplacementsVector());
+		elm.setPreviousCartesianNodalDisplacementsVector(u);
 		
-		IVector vec = anl.getLocalInternalForceVector(prop, u, elm.getActionsAtExtremities());
+		IVector vec = anl.getLocalInternalForceVector(prop, prevU, u, elm.getActionsAtExtremities(), elm.getActionsAtExtremitiesPreviousStep());
 
 		if (elm.hasLiberations()) {
 			int ndf = elm.getAnalysisModel().getDOFLabels(1).get(0).getSize() * 2;
@@ -183,7 +185,7 @@ public class FrameGeometricallyNonLinear extends Frame {
 			IVector vec2 = new IVector(ndf);
 
 			IMatrix mat = new IMatrix(ndf, ndf);
-			mat = anl.getLocalGeoNonLinearStiffnessMatrix(prop, u, elm.getActionsAtExtremities());
+			mat = anl.getLocalGeoNonLinearStiffnessMatrix(prop, u, elm.getActionsAtExtremitiesPreviousStep());
 
 			IMatrix mat2 = new IMatrix(ndf, ndf);
 			mat2.setZero();

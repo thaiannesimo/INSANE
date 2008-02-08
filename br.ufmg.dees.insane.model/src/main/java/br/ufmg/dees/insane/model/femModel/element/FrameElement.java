@@ -57,6 +57,15 @@ public class FrameElement extends Element {
 	/** The key for actions at extremities. */
 	public static final String ACTIONS_AT_EXTREMITIES = "ACTIONS_AT_EXTREMITIES";
 	
+	/** The key for actions at extremities at previous step. */
+	public static final String ACTIONS_AT_EXTREMITIES_PREVIOUS_STEP = "ACTIONS_AT_EXTREMITIES_PREVIOUS_STEP";
+		
+	/** The key for previous state variable. */
+	public static final String STATE_VARIABLE_PREVIOUS = "STATE_VARIABLE_PREVIOUS";
+	
+	/** The key for previous state variable. */
+	public static final String STATE_VARIABLE_PREVIOUS_STEP = "STATE_VARIABLE_PREVIOUS_STEP";
+	
 	/**
 	 * Constructs a FrameElement.
 	 */	
@@ -615,5 +624,53 @@ public class FrameElement extends Element {
 			return new IVector(this.getNumberOfDegreesOfFreedom());
 		}
 	}
+	
+	/**
+	 * Sets this Frame Element's actions at extremities at previous step  as the current actions at extremities.<br>
+	 * Used in non-linear analysis.
+	 */
+	public void setActionsAtExtremitiesPreviousStep() {
+		this.setElementValues(FrameElement.ACTIONS_AT_EXTREMITIES_PREVIOUS_STEP, this.getActionsAtExtremities());
+	}
+	
+	/**
+	 * Returns this Frame Element's actions at extremities at previous step.<br>
+	 * Used in non-linear analysis.
+	 * @return An IVector containing the actions at extremities
+	 */
+	public IVector getActionsAtExtremitiesPreviousStep() {
+		if (this.elementValuesContainsKey(FrameElement.ACTIONS_AT_EXTREMITIES_PREVIOUS_STEP)) {
+			return ((IVector) this.getElementValues(FrameElement.ACTIONS_AT_EXTREMITIES_PREVIOUS_STEP));
+		} else {
+			return new IVector(this.getNumberOfDegreesOfFreedom());
+		}
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public void setStepConvergenceTrue() {
+		this.setActionsAtExtremitiesPreviousStep();
+	}
+	
+	/** 
+	 * Returns the previous cartesian nodal displacements vector of this Element.
+	 * @return The previous cartesian nodal displacements vector.
+	 */
+	public IVector getPreviousCartesianNodalDisplacementsVector() {
+		if (this.elementValuesContainsKey(FrameElement.STATE_VARIABLE_PREVIOUS)) {
+			return ((IVector) this.getElementValues(FrameElement.STATE_VARIABLE_PREVIOUS));
+		} else {
+			return new IVector(this.getNumberOfDegreesOfFreedom());
+		}
+	}
+	
+	/**
+	 * Sets this Frame Element's previous cartesian nodal displacements vector.
+	 * @param pd An IVector containing the previous cartesian nodal displacements vector
+	 */
+	public void setPreviousCartesianNodalDisplacementsVector(IVector pd) {
+		this.setElementValues(FrameElement.STATE_VARIABLE_PREVIOUS, pd);
+	}
+	
 	
 }

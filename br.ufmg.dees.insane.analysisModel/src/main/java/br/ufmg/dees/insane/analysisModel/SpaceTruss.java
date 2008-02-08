@@ -479,7 +479,7 @@ public class SpaceTruss extends FrameElmAnalysis {
 
 	/** {@inheritDoc} */
 	@Override
-	public IVector getLocalInternalForceVector(double[] properties, IVector u, IVector f) {
+	public IVector getLocalInternalForceVector(double[] properties, IVector prevU, IVector u, IVector prevF, IVector f) {
 
 		IVector f1 = new IVector(6);
 		double l = properties [0];

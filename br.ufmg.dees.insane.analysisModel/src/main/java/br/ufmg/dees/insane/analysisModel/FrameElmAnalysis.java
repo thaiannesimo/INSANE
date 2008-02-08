@@ -72,11 +72,13 @@ public abstract class FrameElmAnalysis implements AnalysisModel, Serializable {
 	/**
 	 * Returns the local internal force vector for the type of FrameAnalysisModel.
 	 * @param properties The properties array for the element.
+	 * @param prevU A vector containing nodal displacements in global coordinates in previous iteration.
 	 * @param u A vector containing nodal displacements in global coordinates.
-	 * @param f A vector containing actions at extremities.
+	 * @param f A vector containing actions at extremities at previous iteration.
+	 * @param prevF A vector containing actions at extremities.
 	 * @return The local internal force vector for the type of FrameAnalysisModel.
 	 */
-	public abstract IVector getLocalInternalForceVector(double[] properties, IVector u, IVector f);
+	public abstract IVector getLocalInternalForceVector(double[] properties, IVector prevU, IVector u, IVector prevF, IVector f);
 	
 	/**
 	 * Returns the transformation matrix for the type of FrameAnalysisModel.

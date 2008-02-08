@@ -870,4 +870,12 @@ public abstract class Element implements java.io.Serializable {
 	 */
 	public abstract IPoint3d toGlobal(IPoint3d p);
 
+	/**
+	 * Tells the element that the non-linear analysis step has reached convergence.
+	 * Then, the element makes what he is supposed to do (default: does nothing).<br>
+	 * Used in FrameElement non-linear analysis.
+	 */
+	public void setStepConvergenceTrue() {
+	}
+	
 }

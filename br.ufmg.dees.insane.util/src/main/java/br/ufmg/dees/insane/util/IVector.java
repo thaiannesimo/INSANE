@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.util;
 
 import java.io.Serializable;
+import java.text.DecimalFormat;
 
 /**
  * A double precision, general, dynamically-resizable, one-dimensional vector class.
@@ -537,9 +538,10 @@ public class IVector implements Serializable, Cloneable {
 	/** {@inheritDoc} */
 	@Override
 	public String toString() {
-		String str = String.valueOf(this.vector[0]);
+		DecimalFormat exp = new DecimalFormat("0.00E00");
+		String str = exp.format(this.vector[0]);
 		for (int i = 1; i < this.size; i++) {
-			str = str + " " + String.valueOf(this.vector[i]);
+			str = str + " " + exp.format(this.vector[i]);
 		}
 		return str;
 	}

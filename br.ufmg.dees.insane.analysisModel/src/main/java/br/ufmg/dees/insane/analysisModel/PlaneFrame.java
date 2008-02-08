@@ -392,32 +392,34 @@ public class PlaneFrame extends FrameElmAnalysis {
 		
 		mat.setElement(0, 0, fxb / l);
 		mat.setElement(0, 2, -mza / l);
+		mat.setElement(0, 3, -fxb / l);
+		mat.setElement(0, 5, -mzb / l);
+		
 		mat.setElement(1, 1, 6 * fxb / (5 * l) + 12 * iz * fxb / (a * l3));
 		mat.setElement(1, 2, fxb / 10 + 6 * iz * fxb / (a * l2));
+		mat.setElement(1, 4, -6 * fxb / (5 * l) - 12 * iz * fxb / (a * l3));
+		mat.setElement(1, 5, fxb / 10 + 6 * iz * fxb / (a * l2));
+		
 		mat.setElement(2, 0, -mza / l);
 		mat.setElement(2, 1, fxb / 10 + 6 * iz * fxb / (a * l2));
 		mat.setElement(2, 2, 2 * l * fxb / 15 + 4 * iz * fxb / (a * l));
-		
-		mat.setElement(0, 3, -fxb / l);
-		mat.setElement(0, 5, -mzb / l);
-		mat.setElement(1, 4, -6 * fxb / (5 * l) - 12 * iz * fxb / (a * l3));
-		mat.setElement(1, 5, fxb / 10 + 6 * iz * fxb / (a * l2));
 		mat.setElement(2, 3, mza / l);
 		mat.setElement(2, 4, -fxb / 10 - 6 * iz * fxb / (a * l2));
 		mat.setElement(2, 5, -l * fxb / 30 + 2 * iz * fxb / (a * l));
 		
 		mat.setElement(3, 0, -fxb / l);
 		mat.setElement(3, 2, mza / l);
+		mat.setElement(3, 3, fxb / l);
+		mat.setElement(3, 5, mzb / l);
+		
 		mat.setElement(4, 1, -6 * fxb / (5 * l) - 12 * iz * fxb / (a * l3));
 		mat.setElement(4, 2, -fxb / 10 - 6 * iz * fxb / (a * l2));
+		mat.setElement(4, 4, 6 * fxb / (5 * l) + 12 * iz * fxb / (a * l3));
+		mat.setElement(4, 5, -fxb / 10 - 6 * iz * fxb / (a * l2));
+		
 		mat.setElement(5, 0, -mzb / l);
 		mat.setElement(5, 1, fxb / 10 + 6 * iz * fxb / (a * l2));
 		mat.setElement(5, 2, -l * fxb / 30 + 2 * iz * fxb / (a * l));
-		
-		mat.setElement(3, 3, fxb / l);
-		mat.setElement(3, 5, mzb / l);
-		mat.setElement(4, 4, 6 * fxb / (5 * l) + 12 * iz * fxb / (a * l3));
-		mat.setElement(4, 5, -fxb / 10 - 6 * iz * fxb / (a * l2));
 		mat.setElement(5, 3, mzb / l);
 		mat.setElement(5, 4, -fxb / 10 - 6 * iz * fxb / (a * l2));
 		mat.setElement(5, 5, 2 * l * fxb / 15 + 4 * iz * fxb / (a * l));
@@ -431,13 +433,17 @@ public class PlaneFrame extends FrameElmAnalysis {
 
 	/** {@inheritDoc} */
 	@Override
-	public IVector getLocalInternalForceVector(double[] properties, IVector u, IVector f) {
+	public IVector getLocalInternalForceVector(double[] properties, IVector prevU, IVector u, IVector prevF, IVector f) {
 		IVector f1 = new IVector(6);
 		double l = properties [0];
 		double l2 = l * l;
 		double mza = f.getElement(2);
 		double fxb = f.getElement(3);
 		double mzb = f.getElement(5);
+		
+		IVector deltaU = u;
+		//IVector deltaU = new IVector(6);
+		//deltaU.sub(u, prevU);
 		
 		IMatrix k = this.getLocalGeoNonLinearStiffnessMatrix(properties, u, f);
 		
@@ -457,10 +463,47 @@ public class PlaneFrame extends FrameElmAnalysis {
 		kge.setElement(4, 4, fxb / l);
 		
 		k.sub(kge);
-		f1.mul(k, u);
-		//f1.add(f);
+		f1.mul(k, deltaU);
+		//f1.add(prevF);
 		
 		return f1;
 	}
 
+	/** {@inheritDoc} */
+	//@Override
+	public IVector getLocalInternalForceVector2(double[] properties, IVector prevU, IVector u, IVector prevF, IVector f) {
+		IVector f1 = new IVector(6);
+		f1.zero();
+		double l = properties [0];
+		//double l = properties [0] + prevU.getElement(3) - prevU.getElement(0);
+		
+		//IVector deltaU = new IVector(6);
+		//deltaU.sub(u, prevU);
+		IVector deltaU = u;
+		
+		IVector un = new IVector(6);
+		un.zero();
+		
+		double dU = deltaU.getElement(3) - deltaU.getElement(0);
+		double dV = deltaU.getElement(4) - deltaU.getElement(1);
+		double thetaR = Math.atan(dV / (l + dU));
+		
+		double ub = (2 * l * dU + dU * dU + dV * dV) / (2 * l);
+		double thetaA = deltaU.getElement(2) - thetaR;
+		double thetaB = deltaU.getElement(5) - thetaR;
+		
+		un.setElement(2, thetaA);
+		un.setElement(3, ub);
+		un.setElement(5, thetaB);
+		
+		IMatrix k = this.getLocalGeoNonLinearStiffnessMatrix(properties, u, f);
+		f1.mul(k, un);
+		//System.out.println("prevF = " + prevF);
+		//System.out.println("dF = " + f1);
+		//f1.add(prevF);
+		//System.out.println("F = " + f1);
+		
+		return f1;
+	}
+	
 }

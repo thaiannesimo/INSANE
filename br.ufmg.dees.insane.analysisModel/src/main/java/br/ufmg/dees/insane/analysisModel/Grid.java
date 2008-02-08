@@ -389,7 +389,7 @@ public class Grid extends FrameElmAnalysis {
 
 	/** {@inheritDoc} */
 	@Override
-	public IVector getLocalInternalForceVector(double[] properties, IVector u, IVector f) {
+	public IVector getLocalInternalForceVector(double[] properties, IVector prevU, IVector u, IVector prevF, IVector f) {
 		// TODO Auto-generated method stub
 		return null;
 	}

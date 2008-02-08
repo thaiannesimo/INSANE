@@ -140,7 +140,7 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 		aux2.scale(lambda, dxp);
 		dx.add(aux2, dxq);
 		x.add(x, dx);
-		assembler.setXu(x);	
+		assembler.setXu(x);
 	}
 
 	/** {@inheritDoc} */
@@ -431,7 +431,7 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 		dxq.zero();
 		currentIteration = 1;
 		for (int j = 0; j < numMaxIterations; j++) {
-
+					
 			this.cuu = assembler.getIncrementalCuu();
 			this.f = assembler.getFp();
 			this.getXP();
@@ -449,6 +449,7 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 			if (!convResult) {
 				currentIteration++;
 			} else {
+				this.assembler.setStepConvergenceTrue();
 				this.initialLoadFactor = this.loadFactorTotal;
 				this.initialX = this.x;
 				return;

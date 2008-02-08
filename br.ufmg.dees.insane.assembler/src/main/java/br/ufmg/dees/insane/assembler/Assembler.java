@@ -695,4 +695,10 @@ public interface Assembler {
 	 * Cleans all variables of Model of this Assembler.
 	 */
 	public abstract void clean();
+	
+	/**
+	 * Tells that the non-linear analysis step has reached convergence.
+	 * Used in FrameElement non-linear analysis.
+	 */
+	public abstract void setStepConvergenceTrue();
 }
