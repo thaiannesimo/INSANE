@@ -98,6 +98,7 @@ import br.ufmg.dees.insane.model.femModel.shape.L4;
 import br.ufmg.dees.insane.model.femModel.shape.Q4;
 import br.ufmg.dees.insane.model.femModel.shape.Q8;
 import br.ufmg.dees.insane.model.femModel.shape.Q9;
+import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.model.femModel.shape.T10;
 import br.ufmg.dees.insane.model.femModel.shape.T3;
 import br.ufmg.dees.insane.model.femModel.shape.T6;
@@ -152,8 +153,6 @@ public class ParserMeshToFem {
 		this.makeElementslist();
 		this.makeLoadingsList();
 		this.makeCombinationList();
-		
-		// this.checkErros();
 	}
 		
 //  ****************************************************************************
@@ -162,6 +161,11 @@ public class ParserMeshToFem {
 	 * Sets the ProblemDriver.
 	 */
 	private void setProblemDriver() {
+		this.printLineSeparator();
+		System.out.println("\nParser Step [1]: ProblemDriver");
+		this.printLineSeparator();
+		System.out.println();
+		
 		ProblemDriver probDriver = null;
 		
 		String text = meshModel.getProblemDriver();
@@ -204,6 +208,7 @@ public class ParserMeshToFem {
 		
 		if (probDriver != null) {
 			this.femModel.setProblemDriver(probDriver);
+			System.out.println("\tProblemDriver = " + femModel.getProblemDriver());
 		} else {
 			String msg = "ERROR: ProblemDriver not defined !";
 			JOptionPane.showMessageDialog(null, msg, "PARSER Mesh To Fem", JOptionPane.ERROR_MESSAGE);
@@ -217,38 +222,18 @@ public class ParserMeshToFem {
 	 * Sets the global analysis model.
 	 */
 	private void setGlobalAnalysisModel() {
-		AnalysisModel gAnModel = null;
+		this.printLineSeparator();
+		System.out.println("\nParser Step [2]: GlobalAnalysisModel");
+		this.printLineSeparator();
+		System.out.println();
 		
 		String gAnModelId = meshModel.getGlobalAnalysisModel();
-		
-		if (gAnModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg1"))) { // Beam
-			gAnModel = new Beam();
-			
-		} else if (gAnModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg2"))) { // Plane Frame
-			gAnModel = new PlaneFrame();
-			
-		} else if (gAnModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg3"))) { // Plane Truss
-			gAnModel = new PlaneTruss();
-			
-		} else if (gAnModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg4"))) { // Grid
-			gAnModel = new Grid();
-			
-		} else if (gAnModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg5"))) { // Space Frame
-			gAnModel = new SpaceFrame();
-			
-		} else if (gAnModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg6"))) { // Space Truss
-			gAnModel = new SpaceTruss();
-			
-		} else if (gAnModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg7"))) { // Plane Stress
-			gAnModel = new PlaneStress();
-			
-		} else if (gAnModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg8"))) { // Plane Strain
-			gAnModel = new PlaneStrain();
-		}
-		
+		AnalysisModel gAnModel = this.getAnalysisModel(gAnModelId);
+
 		if (gAnModel != null) {
 			this.femModel.setGlobalAnalysisModel(gAnModel);
 			this.femModel.add(gAnModel);
+			System.out.println("\tGlobalAnalysisModel = " + femModel.getGlobalAnalysisModel());
 		} else {
 			String msg = "ERROR: Global Analysis Model not defined !";
 			JOptionPane.showMessageDialog(null, msg, "PARSER Mesh To Fem", JOptionPane.ERROR_MESSAGE);
@@ -262,6 +247,11 @@ public class ParserMeshToFem {
 	 * Makes the material list.
 	 */
 	private void makeMaterialList() {
+		this.printLineSeparator();
+		System.out.println("\nParser Step [3]: Material");
+		this.printLineSeparator();
+		System.out.println();
+		
 		ArrayList<MeshMaterial> materialList = this.meshModel.getMaterialsList();
 		
 		for (int i = 0; i < materialList.size(); i++) {
@@ -390,6 +380,7 @@ public class ParserMeshToFem {
 			
 			if (mat != null) {
 				femModel.getMaterialsList().add(mat);
+				System.out.println("\tMaterial[" + i + "]= " + femModel.getMaterialsList().get(i).getLabel());
 			} else {
 				String msg = "Material definition error on position [ i= " + i + " ].";
 				JOptionPane.showMessageDialog(null, msg, "PARSER Mesh To Fem", JOptionPane.ERROR_MESSAGE);
@@ -405,6 +396,12 @@ public class ParserMeshToFem {
 	 * Makes the degeneration list.
 	 */
 	private void makeDegenerationList() {
+		this.printLineSeparator();
+		System.out.println("\nParser Step [4]: Degeneration");
+		this.printLineSeparator();
+		System.out.println();
+		
+		
 		ArrayList<MeshSection> sectionList = this.meshModel.getSectionsList();
 		
 		for (int i = 0; i < sectionList.size(); i++) {
@@ -414,6 +411,7 @@ public class ParserMeshToFem {
 			if (type.equals(bundle.getString("dlgCrossSec_msg10"))) { // Generic
 				PrescribedDegeneration pd = new PrescribedDegeneration();
 				pd.setLabel(meshSection.getLabel());
+				pd.setOriginalLabel(meshSection.getLabel());
 				pd.setArea(meshSection.getArea());
 				pd.setIx(meshSection.getIx());
 				pd.setIy(meshSection.getIy());
@@ -427,6 +425,7 @@ public class ParserMeshToFem {
 			} else if (type.equals(bundle.getString("dlgCrossSec_msg11"))) { // Rectangular
 				PrescribedDegeneration pd = new PrescribedDegeneration();
 				pd.setLabel(meshSection.getLabel());
+				pd.setOriginalLabel(meshSection.getLabel());
 				pd.setArea(meshSection.getArea());
 				pd.setIx(meshSection.getIx());
 				pd.setIy(meshSection.getIy());
@@ -443,6 +442,7 @@ public class ParserMeshToFem {
 			} else if (type.equals(bundle.getString("dlgCrossSec_msg13"))) { // Thickness
 				PrescribedDegeneration pd = new PrescribedDegeneration();
 				pd.setLabel(meshSection.getLabel());
+				pd.setOriginalLabel(meshSection.getLabel());
 				pd.setThickness(((MeshThicknessSection) meshSection).getThickness());
 				pd.setMaterial(femModel.getMaterial(meshSection.getMaterial().getLabel()));
 				femModel.getDegenerationsList().add(pd);
@@ -456,6 +456,7 @@ public class ParserMeshToFem {
 			} else if (type.equals(bundle.getString("dlgCrossSec_msg24"))) { // Circular
 				PrescribedDegeneration pd = new PrescribedDegeneration();
 				pd.setLabel(meshSection.getLabel());
+				pd.setOriginalLabel(meshSection.getLabel());
 				pd.setArea(meshSection.getArea());
 				pd.setIx(meshSection.getIx());
 				pd.setIy(meshSection.getIy());
@@ -468,6 +469,7 @@ public class ParserMeshToFem {
 			} else if (type.equals(bundle.getString("dlgCrossSec_msg25"))) { // Shape I
 				PrescribedDegeneration pd = new PrescribedDegeneration();
 				pd.setLabel(meshSection.getLabel());
+				pd.setOriginalLabel(meshSection.getLabel());
 				pd.setArea(meshSection.getArea());
 				pd.setIx(meshSection.getIx());
 				pd.setIy(meshSection.getIy());
@@ -477,6 +479,7 @@ public class ParserMeshToFem {
 				pd.setMaterial(femModel.getMaterial(meshSection.getMaterial().getLabel()));
 				femModel.getDegenerationsList().add(pd);
 			}
+			System.out.println("\tDegeneration[" + i + "]= " + femModel.getDegenerationsList().get(i).getLabel());
 		} // end of for
 	}
 	
@@ -486,15 +489,23 @@ public class ParserMeshToFem {
 	 * Makes the nodes list.
 	 */
 	private void makeNodesList() {
-		LinkedList<Vertex> vertexList = this.meshModel.getDataStructure().getVerticesList();
+		this.printLineSeparator();
+		System.out.println("\nParser Step [5]: Nodes");
+		this.printLineSeparator();
+		System.out.println();
 		
+		LinkedList<Vertex> vertexList = this.meshModel.getDataStructure().getVerticesList();
 		for (int i = 0; i < vertexList.size(); i++) {
 			Vertex v = vertexList.get(i);
 			Node no = new Node();
 			no.setLabel(v.getId());
 			no.setPoint(v.getCoords());
 			
-			double angle = ((DoublePointValues) v.getValue("ANGLE")).getDoublePointValue(0);
+			double angle = 0.0;
+			DoublePointValues angles = (DoublePointValues) v.getValue("ANGLE");
+			if (angles != null) {
+				angle = angles.getDoublePointValue(0);
+			} 
 			no.setAngle(angle);
 			no.setNodeValues(Node.DOF_LABELS,         (StringPointValues)  v.getValue("DOF_LABELS"));
 			no.setNodeValues(Node.RESTRAINTS,         (BooleanPointValues) v.getValue("RESTRAINTS"));
@@ -502,11 +513,9 @@ public class ParserMeshToFem {
 			no.setNodeValues(Node.COEFFICIENTS_A,     (DoublePointValues)  v.getValue("COEFFICIENTS_A")); // Mass
 			no.setNodeValues(Node.COEFFICIENTS_B,     (DoublePointValues)  v.getValue("COEFFICIENTS_B")); // Damping
 			no.setNodeValues(Node.COEFFICIENTS_C,     (DoublePointValues)  v.getValue("COEFFICIENTS_C")); // Stiffness
-			
 			femModel.add(no);
 		}
 	}
-	
 	
 //  ****************************************************************************
 	
@@ -515,10 +524,17 @@ public class ParserMeshToFem {
 	 */
 	@SuppressWarnings("unchecked")
 	private void makeElementslist() {
+		this.printLineSeparator();
+		System.out.println("\nParser Step [6]: Elements");
+		this.printLineSeparator();
+		System.out.println();
+		
 		LinkedList<Face> faceList = this.meshModel.getDataStructure().getFacesList();
 		for (int i = 0; i < faceList.size(); i++) {
 			Face face = faceList.get(i);
 			
+			//..................................................................
+			// Getting the values of the face's map.
 			String faceType 				= (String) face.getValue("FACETYPE");
 			String shapeTxt 				= (String) face.getValue("SHAPE");
 			ArrayList<String> incidList 	= (ArrayList<String>) face.getValue("INCIDENCE");
@@ -527,8 +543,14 @@ public class ParserMeshToFem {
 			String degenTxt 				= (String) face.getValue("CROSSSECTION");
 			String constitutModelTxt		= (String) face.getValue("CONSTMODEL");
 			
+			
 			//..................................................................
-			// Defining the constitutive model
+			// Defining the AnalysisModel.
+			AnalysisModel anModel = this.getAnalysisModel(anModelTxt);
+			
+			
+			//..................................................................
+			// Defining the ConstitutiveModel
 			ConstitutiveModel constModel = null;
 			
 			if (constitutModelTxt.equals("CohesiveCrack")) {
@@ -547,19 +569,18 @@ public class ParserMeshToFem {
 				constModel = new VonMisesConstModel();
 			}
 
-			//String Lembrete1;
-			// >>> adicionar modelos constitutivos nos femModel
-			
-			Element elem = null;
-			
+						
 			//..................................................................
-			// Making the framed element.
+			// Making the element.
+			Element elem = null;
+			Shape shape = null;
+			
 			if (faceType.equals("L2") || faceType.equals("L3") || faceType.equals("L4")) {
 				elem = new FrameElement();
 				
 				elem.setLabel(face.getId());
 				elem.addDegeneration(femModel.getDegeneration(degenTxt));
-				elem.setAnalysisModel(femModel.getAnalysisModel(anModelTxt));
+				elem.setAnalysisModel(anModel);
 				elem.setConstitutiveModel(constModel);
 				elem.setProblemDriver(femModel.getProblemDriver());  // >>> VER COM ROQUE
 				
@@ -568,21 +589,24 @@ public class ParserMeshToFem {
 				}
 				
 				if (faceType.equals("L2")) {
-					elem.setShape(new L2());	
+					shape = new L2();
+					elem.setShape(shape);	
 				} else if (faceType.equals("L3")) {
-					elem.setShape(new L3());
+					shape = new L3();
+					elem.setShape(shape);
 				} else if (faceType.equals("L4")) {
-					elem.setShape(new L4());
+					shape = new L4();
+					elem.setShape(shape);
 				}
 				
+				String duvida1;
 				// ???? Falta definir  elementValues
+				// ???? Pontos de integração
 				
-			//..................................................................	
-			// Making the parametric elements
 			} else if (faceType.equals("AREA")) {
 				elem.setLabel(face.getId());
 				elem.addDegeneration(femModel.getDegeneration(degenTxt));
-				elem.setAnalysisModel(femModel.getAnalysisModel(anModelTxt));
+				elem.setAnalysisModel(anModel);
 				elem.setConstitutiveModel(constModel);
 				elem.setProblemDriver(femModel.getProblemDriver());  // >>> VER COM ROQUE
 
@@ -594,33 +618,58 @@ public class ParserMeshToFem {
 				}
 				
 				if (shapeTxt.equals("Q4")) {
+					shape = new Q4();
 					elem = new Quadrilateral();
-					elem.setShape(new Q4());
+					elem.setShape(shape);
 				} else if (shapeTxt.equals("Q8")) {
+					shape = new Q8();
 					elem = new Quadrilateral();
-					elem.setShape(new Q8());
+					elem.setShape(shape);
 				} else if (shapeTxt.equals("Q9")) {
+					shape = new Q9();
 					elem = new Quadrilateral();
-					elem.setShape(new Q9());
+					elem.setShape(shape);
 				}  else if (shapeTxt.equals("T3")) {
+					shape = new T3();
 					elem = new Triangular();
-					elem.setShape(new T3());
+					elem.setShape(shape);
 				}  else if (shapeTxt.equals("T6")) {
+					shape = new T6();
 					elem = new Triangular();
-					elem.setShape(new T6());
+					elem.setShape(shape);
 				}  else if (shapeTxt.equals("T10")) {
+					shape = new T10();
 					elem = new Triangular();
-					elem.setShape(new T10());
+					elem.setShape(shape);
 				}
 			}
 			
+			//..................................................................
+			// Adding values to the femModel's list.
 			if (elem != null) {
 				femModel.add(elem);
+				
+				Shape sh = this.femModel.getShape(shapeTxt);
+				if (sh == null) {
+					this.femModel.getShapesList().add(shape);
+				}
+				
+				AnalysisModel an = this.femModel.getAnalysisModel(anModelTxt);
+				if (an == null) {
+					this.femModel.getAnalysisModelsList().add(anModel);
+				}
+				
+				ConstitutiveModel cm = this.femModel.getConstitutiveModel(constitutModelTxt);
+				if (cm == null) {
+					this.femModel.getConstitutiveModelsList().add(constModel);
+				}
 			}
+			Element el = femModel.getElementsList().get(i);
+			System.out.println("\t" + el.getLabel() + "  Shape: " + el.getShape().getClass());
 		}
 		
-		//String Lembrete2;
-		// >>> adicionar shapes nos femModel
+		String duvida2;
+
 		// >>> ContinuosPointModel ???
 	}
 	
@@ -630,6 +679,11 @@ public class ParserMeshToFem {
 	 * Makes the loadings list.
 	 */
 	private void makeLoadingsList() {
+		this.printLineSeparator();
+		System.out.println("\nParser Step [7]: Loadings");
+		this.printLineSeparator();
+		System.out.println();
+		
 		ArrayList<MeshLoading> meshLoadings = this.meshModel.getLoadingList();
 		
 		for (int i = 0; i < meshLoadings.size(); i++) {
@@ -642,6 +696,8 @@ public class ParserMeshToFem {
 			femLoading.setElmLineLoads(this.buildLineLoadsMap(meshLoading));
 			femLoading.setElmAreaLoads(this.buildAreaLoadsMap(meshLoading));
 			this.femModel.add(femLoading);
+			
+			System.out.println("\tLoading[" + i + "]: " + femModel.getLoadingList().get(i).getLabel());
 		}
 		
 	}
@@ -652,6 +708,11 @@ public class ParserMeshToFem {
 	 * Makes the loading combination list.
 	 */
 	private void makeCombinationList() {
+		this.printLineSeparator();
+		System.out.println("\nParser Step [8]: Combinations");
+		this.printLineSeparator();
+		System.out.println();
+		
 		ArrayList<MeshLoadCombination> meshCombList = this.meshModel.getLoadCombinationsList();
 		
 		for (int i = 0; i < meshCombList.size(); i++) {
@@ -680,6 +741,15 @@ public class ParserMeshToFem {
 				}
 			}
 			this.femModel.add(femComb);
+			
+			
+			LoadCombination comb = femModel.getLoadCombinationsList().get(i);
+			ArrayList<LoadCase> combLoadCases = comb.getLoadCasesList();
+			String loadCasesTxt = "";
+			for (int k = 0; k < combLoadCases.size(); k++) {
+				loadCasesTxt += combLoadCases.get(k).getLabel() + " + ";
+			}
+			System.out.println("\tCombination[" + i + "]= " + comb.getLabel() + " >> LoadCases: " + loadCasesTxt);
 		}
 		LoadCombination firstCombination = this.femModel.getLoadCombinationsList().get(0);
 		this.femModel.setCurrentLoadCombination(firstCombination.getLabel());
@@ -846,6 +916,55 @@ public class ParserMeshToFem {
 		
 		return newMap;
 	}	
+	
+//  ****************************************************************************
+	
+	/**
+	 * Returns the Global Analysis Model from an Id.
+	 * @param gAnModelId The String to identify the Analysis Model.
+	 * @return gAnModel
+	 */
+	private AnalysisModel getAnalysisModel(String gAnModelId) {
+		AnalysisModel gAnModel = null;
+		
+		if (gAnModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg1"))) { // Beam
+			gAnModel = new Beam();
+			
+		} else if (gAnModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg2"))) { // Plane Frame
+			gAnModel = new PlaneFrame();
+			
+		} else if (gAnModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg3"))) { // Plane Truss
+			gAnModel = new PlaneTruss();
+			
+		} else if (gAnModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg4"))) { // Grid
+			gAnModel = new Grid();
+			
+		} else if (gAnModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg5"))) { // Space Frame
+			gAnModel = new SpaceFrame();
+			
+		} else if (gAnModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg6"))) { // Space Truss
+			gAnModel = new SpaceTruss();
+			
+		} else if (gAnModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg7"))) { // Plane Stress
+			gAnModel = new PlaneStress();
+			
+		} else if (gAnModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg8"))) { // Plane Strain
+			gAnModel = new PlaneStrain();
+		}
+		
+		return gAnModel;
+	}
+	
+//  ****************************************************************************
+	
+	/**
+	 * Prints a line separator.
+	 */
+	private void printLineSeparator() {
+		for (int i = 0; i < 8; i++) {
+			System.out.print("----------");
+		}
+	}
 	
 //  ****************************************************************************
 	

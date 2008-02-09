@@ -29,7 +29,6 @@ package br.ufmg.dees.insane.ui.rich.learn.view.dialog;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.File;
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.ListIterator;
@@ -52,7 +51,7 @@ import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.element.FrameElement;
 import br.ufmg.dees.insane.model.femModel.node.Node;
-import br.ufmg.dees.insane.persistence.LearnPersistence.LearnPersistenceAsXML;
+import br.ufmg.dees.insane.persistence.PersistenceAsXML;
 import br.ufmg.dees.insane.ui.rich.learn.controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
 
@@ -484,48 +483,52 @@ public class ReportDialog extends JDialog implements ActionListener {
 			}
 			
 			if (validFile) {
-				ArrayList<Element> elementToReport = new ArrayList<Element>();
-				Iterator<Object> elmIt = elementsShowData.values().iterator();
-				while (elmIt.hasNext()) {
-					Element element = (Element) elmIt.next();
-					elementToReport.add(element);
-				}
-				
-				ArrayList<Object> pointsToReport = new ArrayList<Object>();
-				Iterator<Object> pointsIt = pointsShowData.values().iterator();
-				while (pointsIt.hasNext()) {
-					Object point = pointsIt.next();
-					pointsToReport.add(point);
-				}
-				
-				LearnPersistenceAsXML learnPersist = new LearnPersistenceAsXML();
-				learnPersist.setElementsData(((LearnController) parent.getView().getController()).getElementsData());
-				learnPersist.setElementsToReport(elementToReport);
-				learnPersist.setPointsToReport(pointsToReport);
-				learnPersist.setAssembler(((LearnController) parent.getView().getController()).getAssembler());
-				
-				learnPersist.setReportNodeEquations(nodeEquationsCheckBox.isSelected());
-				learnPersist.setReportDisplacements(displacementsCheckBox.isSelected());
-				learnPersist.setReportStrain(strainCheckBox.isSelected());
-				learnPersist.setReportStress(stressCheckBox.isSelected());
-				
-				learnPersist.setReportShapeFunctions(shapeFunctionsCheckBox.isSelected());
-				learnPersist.setReportDerivedShapeFunctions(derivedShapeFunctionsCheckBox.isSelected());
-				learnPersist.setReportConstitutiveMatrix(constitutiveMatrixCheckBox.isSelected());
-				learnPersist.setReportNodalLoads(nodalLoadsCheckBox.isSelected());
-				learnPersist.setReportEquivalentNodalLoads(nodalEquivalentLoadsCheckBox.isSelected());
-				learnPersist.setReportTotalNodalLoads(nodalTotalLoadsCheckBox.isSelected());
-				learnPersist.setReportTransformationMatrix(transformationMatrixCheckBox.isSelected());
-				learnPersist.setReportElementLocalStiffness(localStiffnessCheckBox.isSelected());
-				learnPersist.setReportElementStiffness(elementStiffnessMatrixCheckBox.isSelected());
-				learnPersist.setReportElementEquilibrium(elementEquilibriumCheckBox.isSelected());
-				
-				learnPersist.setReportModelStiffness(modelStiffnessMatrixCheckBox.isSelected());
-				learnPersist.setReportModelEquilibrium(modelEquilibriumCheckBox.isSelected());
-				
-				learnPersist.fillFileFromModel();
-				
-				learnPersist.serializeTreeIntoXMLDocument(fileChooser.getSelectedFile().toString());
+				PersistenceAsXML persistence = new PersistenceAsXML();
+			    persistence.setModel(((LearnController) parent.getView().getController()).getAssembler().getModel());
+			    persistence.fillFileFromModel();
+			    persistence.serializeTreeIntoXMLDocument(fileChooser.getSelectedFile().toString());
+//				ArrayList<Element> elementToReport = new ArrayList<Element>();
+//				Iterator<Object> elmIt = elementsShowData.values().iterator();
+//				while (elmIt.hasNext()) {
+//					Element element = (Element) elmIt.next();
+//					elementToReport.add(element);
+//				}
+//				
+//				ArrayList<Object> pointsToReport = new ArrayList<Object>();
+//				Iterator<Object> pointsIt = pointsShowData.values().iterator();
+//				while (pointsIt.hasNext()) {
+//					Object point = pointsIt.next();
+//					pointsToReport.add(point);
+//				}
+//				
+//				LearnPersistenceAsXML learnPersist = new LearnPersistenceAsXML();
+//				learnPersist.setElementsData(((LearnController) parent.getView().getController()).getElementsData());
+//				learnPersist.setElementsToReport(elementToReport);
+//				learnPersist.setPointsToReport(pointsToReport);
+//				learnPersist.setAssembler(((LearnController) parent.getView().getController()).getAssembler());
+//				
+//				learnPersist.setReportNodeEquations(nodeEquationsCheckBox.isSelected());
+//				learnPersist.setReportDisplacements(displacementsCheckBox.isSelected());
+//				learnPersist.setReportStrain(strainCheckBox.isSelected());
+//				learnPersist.setReportStress(stressCheckBox.isSelected());
+//				
+//				learnPersist.setReportShapeFunctions(shapeFunctionsCheckBox.isSelected());
+//				learnPersist.setReportDerivedShapeFunctions(derivedShapeFunctionsCheckBox.isSelected());
+//				learnPersist.setReportConstitutiveMatrix(constitutiveMatrixCheckBox.isSelected());
+//				learnPersist.setReportNodalLoads(nodalLoadsCheckBox.isSelected());
+//				learnPersist.setReportEquivalentNodalLoads(nodalEquivalentLoadsCheckBox.isSelected());
+//				learnPersist.setReportTotalNodalLoads(nodalTotalLoadsCheckBox.isSelected());
+//				learnPersist.setReportTransformationMatrix(transformationMatrixCheckBox.isSelected());
+//				learnPersist.setReportElementLocalStiffness(localStiffnessCheckBox.isSelected());
+//				learnPersist.setReportElementStiffness(elementStiffnessMatrixCheckBox.isSelected());
+//				learnPersist.setReportElementEquilibrium(elementEquilibriumCheckBox.isSelected());
+//				
+//				learnPersist.setReportModelStiffness(modelStiffnessMatrixCheckBox.isSelected());
+//				learnPersist.setReportModelEquilibrium(modelEquilibriumCheckBox.isSelected());
+//				
+//				learnPersist.fillFileFromModel();
+//				
+//				learnPersist.serializeTreeIntoXMLDocument(fileChooser.getSelectedFile().toString());
 				
 				this.setVisible(false);
 				this.dispose();

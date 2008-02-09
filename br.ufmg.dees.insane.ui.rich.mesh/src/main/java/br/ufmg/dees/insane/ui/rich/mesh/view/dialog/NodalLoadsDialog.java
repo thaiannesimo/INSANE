@@ -309,6 +309,8 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
 			}
 			meshModel.setIsModified(true);
 			intFrame.setTitle("<+>  " + meshModel.getName() + " - " + intFrame.getName());
+    		intFrame.setFemModel(null);
+    		intFrame.updateMenuAndToolBarModel();
 			intFrame.getController().composeOnlyLoads();
 			intFrame.getView().getDrawingArea().repaint();
 		}

@@ -110,7 +110,7 @@ public class Insane {
 		frame.getItemPostpModelList().setCommand(new ModelSelectionCommand(frame));
 
 		frame.getStatusBar().getMeshBtn().setCommand(new NewMeshModelCommand(frame));
-
+		frame.getStatusBar().getProcessorBtn().setCommand(new ProcessorCommand(frame));
 	}
 
 	/**

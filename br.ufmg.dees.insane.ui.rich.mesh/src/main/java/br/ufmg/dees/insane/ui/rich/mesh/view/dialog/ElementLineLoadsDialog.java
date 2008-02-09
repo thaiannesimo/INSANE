@@ -787,6 +787,8 @@ public class ElementLineLoadsDialog extends JDialog implements ActionListener {
     		}
 			meshModel.setIsModified(true);
 			intFrame.setTitle("<+>  " + meshModel.getName() + " - " + intFrame.getName());
+    		intFrame.setFemModel(null);
+    		intFrame.updateMenuAndToolBarModel();
     		controller.composeOnlyLoads();
 
     		tableModel.removeRow(sel);
@@ -849,6 +851,8 @@ public class ElementLineLoadsDialog extends JDialog implements ActionListener {
 		    		}
 					meshModel.setIsModified(true);
 					intFrame.setTitle("<+>  " + meshModel.getName() + " - " + intFrame.getName());
+		    		intFrame.setFemModel(null);
+		    		intFrame.updateMenuAndToolBarModel();
 		    		controller.composeOnlyLoads();
 		    		intFrame.getView().getDrawingArea().repaint();
 		    	}	

@@ -479,6 +479,9 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 			btnAdd.setEnabled(false);
 			btnRemove.setEnabled(false);
 			btnModify.setEnabled(false);
+			
+    		intFrame.setFemModel(null);
+    		intFrame.updateMenuAndToolBarModel();
 		}
 
 	}
@@ -536,6 +539,8 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 					listPanel.repaint();
 					listPanel.setSelectedIndex(0);
 				}
+	    		intFrame.setFemModel(null);
+	    		intFrame.updateMenuAndToolBarModel();
 			}
 		}
 		if (listPanel.getSelectedValues().length == 0) {
@@ -605,6 +610,8 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 			MeshPrepModel meshModel = intFrame.getController().getMeshModel();
 			meshModel.setIsModified(true);
 			intFrame.setTitle("<+>  " + meshModel.getName() + " - " + intFrame.getName());
+    		intFrame.setFemModel(null);
+    		intFrame.updateMenuAndToolBarModel();
 
 			this.setVisible(true);
 		} else if (e.getSource() == btnAdd) {

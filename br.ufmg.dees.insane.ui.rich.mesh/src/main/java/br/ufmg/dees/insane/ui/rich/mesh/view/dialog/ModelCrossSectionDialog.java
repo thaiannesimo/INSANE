@@ -473,6 +473,8 @@ public class ModelCrossSectionDialog extends JDialog implements ActionListener {
 
 			meshModel.setIsModified(true);
 			intFrame.setTitle("<+>  " + meshModel.getName() + " - " + intFrame.getName());
+    		intFrame.setFemModel(null);
+    		intFrame.updateMenuAndToolBarModel();
 		} else {
 			Object[][] cells = new Object[0][3];
 			sectionTabModel = new DTableModel(0, 3);

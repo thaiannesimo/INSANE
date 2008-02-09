@@ -21,7 +21,6 @@ import java.util.ResourceBundle;
 import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
@@ -39,7 +38,6 @@ public class NodalLoadsCommand implements Command, Cloneable {
 	private InternalInterfaceMesh	intFrame;
 	private InsaneInterface			frame;
 	private MeshPrepController		controller;
-	private DrawingArea				da;
 	private ArrayList<Object>		selected;
 	private ResourceBundle			bundle;
 
@@ -56,7 +54,6 @@ public class NodalLoadsCommand implements Command, Cloneable {
 	public void execute() {
 		this.frame = (InsaneInterface) intFrame.getOwner();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
-		this.da = this.intFrame.getView().getDrawingArea();
 		this.controller = (MeshPrepController) this.intFrame.getController();
 		this.selected = controller.getSelection();
 

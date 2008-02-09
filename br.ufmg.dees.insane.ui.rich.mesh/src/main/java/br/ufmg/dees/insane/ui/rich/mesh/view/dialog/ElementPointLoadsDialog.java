@@ -588,6 +588,8 @@ public class ElementPointLoadsDialog extends JDialog implements ActionListener {
 			}
 			meshModel.setIsModified(true);
 			intFrame.setTitle("<+>  " + meshModel.getName() + " - " + intFrame.getName());
+    		intFrame.setFemModel(null);
+    		intFrame.updateMenuAndToolBarModel();
     		controller.composeOnlyLoads();
 
 			tableModel.removeRow(sel);
@@ -616,7 +618,6 @@ public class ElementPointLoadsDialog extends JDialog implements ActionListener {
 	/** Applies the loads to each loading. */
 	private void applyLoads() {
 		
-
 		MeshLoading currentLoading = meshModel.getLoadingList().get(loadingIndex);
 
 		for (int k = 0; k < this.elementList.size(); k++) {
@@ -645,6 +646,8 @@ public class ElementPointLoadsDialog extends JDialog implements ActionListener {
 				}
 				meshModel.setIsModified(true);
 				intFrame.setTitle("<+>  " + meshModel.getName() + " - " + intFrame.getName());
+	    		intFrame.setFemModel(null);
+	    		intFrame.updateMenuAndToolBarModel();
 	    		controller.composeOnlyLoads();
 	    		intFrame.getView().getDrawingArea().repaint();
 	    	}

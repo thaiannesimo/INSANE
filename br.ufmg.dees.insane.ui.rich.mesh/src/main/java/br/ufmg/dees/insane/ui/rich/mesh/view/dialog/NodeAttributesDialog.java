@@ -945,8 +945,8 @@ public class NodeAttributesDialog extends JDialog implements ActionListener {
 				Rrz = restraintRrz.isSelected();
 
 				AngX = Double.valueOf(this.txtf_AngleX.getText());
-				AngY = Double.valueOf(this.txtf_AngleX.getText());
-				AngZ = Double.valueOf(this.txtf_AngleX.getText());
+				AngY = Double.valueOf(this.txtf_AngleY.getText());
+				AngZ = Double.valueOf(this.txtf_AngleZ.getText());
 
 				Kx = Double.valueOf(this.txtf_Kx.getText());
 				Ky = Double.valueOf(this.txtf_Ky.getText());
@@ -976,6 +976,9 @@ public class NodeAttributesDialog extends JDialog implements ActionListener {
 				Cry = Double.valueOf(this.txtf_Cry.getText());
 				Crz = Double.valueOf(this.txtf_Crz.getText());
 
+	    		intFrame.setFemModel(null);
+	    		intFrame.updateMenuAndToolBarModel();
+	    		
 				this.optionButton = OK_OPTION;
 				this.setVisible(false);
 			} catch (Exception ex) {

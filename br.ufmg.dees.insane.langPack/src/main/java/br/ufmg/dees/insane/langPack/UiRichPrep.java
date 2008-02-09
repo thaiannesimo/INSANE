@@ -110,7 +110,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"uiModel", "Model"},
 		{"uiModel_DataStructute", "List the data structure (V, E, F)"},
 		{"uiModel_CheckDate",     "Verify the date consistence"},
-		{"uiModel_BuiltFEM",      "Processor the model"},
+		{"uiModel_BuiltFEM",      "Build the Finite Elements Model"},
 
 		
 		// Menu Mesh
@@ -417,6 +417,19 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgGridGen_msg9", "parts.  Esp Z ="},
 		{"dlgGridGen_msg10", "Make regions between edges."},
 		{"dlgGridGen_msg11", "Update Esp."},
+
+
+		// LimitsSetting Dialog
+		{"dlgLimDialog_msg0", "Drawing Area"},
+		{"dlgLimDialog_msg1", "Limits of the drawing"},
+		{"dlgLimDialog_msg2", "X start"},
+		{"dlgLimDialog_msg3", "Y start"},
+		{"dlgLimDialog_msg4", "Width"},
+		{"dlgLimDialog_msg5", "Height"},
+		{"dlgLimDialog_msg6", "Colors"},
+		{"dlgLimDialog_msg7", "Grid"},
+		{"dlgLimDialog_msg8", "Background"},
+
 
 		// Grid Dialog
 		{"dlgGrid_msg1", "Grid"},
@@ -779,6 +792,10 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgProcessor_msg2", "Processor type"},
 		{"dlgProcessor_msg3", "Automatic"},
 		{"dlgProcessor_msg4", "Interactive"},
+		{"dlgProcessor_msg5", "Persistence Modes"},
+		{"dlgProcessor_msg6", "The Finite Elements Model wasn't generated yet."},
+		{"dlgProcessor_msg7", "Binary file"},
+		{"dlgProcessor_msg8", "XML file"},
 
 //		------------------------------------------------------------------------------
 //		Commands
@@ -1057,6 +1074,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"cmdSetAttributesTo_msg3", "Now the mesh can be edited again."},
 		{"cmdSetAttributesTo_msg4", "Use the command [ Mesh >> Define attributes... ]."},
 		{"cmdSetAttributesTo_msg5", "Verify the curves that wasn't discribed yet."},
+		{"cmdSetAttributesTo_msg6", "The regions wasn't discreted yet."},
 
 
 		// Command Divide
@@ -1136,6 +1154,10 @@ public class UiRichPrep extends ListResourceBundle {
 	{"cmdElemAttributes_msg8", "Defined by layer"},
 	{"cmdElemAttributes_msg9", "Cross sections wasn't defined in the model yet."},
 	{"cmdElemAttributes_msg10", "Constitutive Model"},
+	
+	// Make FemModelCommand
+	{"cmdMakeFEM_msg1", "The Finite Elements Model was created." 
+		            + "\nTo solution, press the button [PROCESSOR]."},
 
 //------------------------------------------------------------------------------		
 	// END OF LOCALIZED KEY/VALUE PAIRS

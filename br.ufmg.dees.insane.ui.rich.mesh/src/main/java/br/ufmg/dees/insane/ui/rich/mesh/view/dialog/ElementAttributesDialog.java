@@ -292,6 +292,9 @@ public class ElementAttributesDialog extends JDialog implements ActionListener {
         		elem.setValue("ANALYSISMODEL", (String) cmbAnalysisType.getSelectedItem());
         		elem.setValue("CONSTMODEL",    (String) cmbConstModel.getSelectedItem());
     		}
+    		intFrame.setFemModel(null);
+    		intFrame.updateMenuAndToolBarModel();
+    		
     		this.optionButton = OK_OPTION;
     		this.setVisible(false);
     		this.dispose();

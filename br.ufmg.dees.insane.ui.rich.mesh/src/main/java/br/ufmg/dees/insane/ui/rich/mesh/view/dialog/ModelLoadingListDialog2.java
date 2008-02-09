@@ -573,6 +573,8 @@ public class ModelLoadingListDialog2 extends JDialog implements ActionListener {
 			meshModel.getLoadingList().add(newLoading);
 			meshModel.setIsModified(true);
 			intFrame.setTitle("<+>  " + meshModel.getName() + " - " + intFrame.getName());
+    		intFrame.setFemModel(null);
+    		intFrame.updateMenuAndToolBarModel();
 			
 			btnRemoveLoading.setEnabled(true);
 			btnAddComb.setEnabled(true);
@@ -598,6 +600,8 @@ public class ModelLoadingListDialog2 extends JDialog implements ActionListener {
 				meshModel.getLoadingList().remove(loadingIndex);
 				meshModel.setIsModified(true);
 				intFrame.setTitle("<+>  " + meshModel.getName() + " - " + intFrame.getName());
+	    		intFrame.setFemModel(null);
+	    		intFrame.updateMenuAndToolBarModel();
 				
 				loadingTabModel.removeRow(loadingIndex);
 
@@ -653,6 +657,8 @@ public class ModelLoadingListDialog2 extends JDialog implements ActionListener {
 
 			meshModel.setIsModified(true);
 			intFrame.setTitle("<+>  " + meshModel.getName() + " - " + intFrame.getName());
+    		intFrame.setFemModel(null);
+    		intFrame.updateMenuAndToolBarModel();
 		}
 	}
 
@@ -673,6 +679,8 @@ public class ModelLoadingListDialog2 extends JDialog implements ActionListener {
 				this.updateLoadCaseTable();
 				meshModel.setIsModified(true);
 				intFrame.setTitle("<+>  " + meshModel.getName() + " - " + intFrame.getName());
+	    		intFrame.setFemModel(null);
+	    		intFrame.updateMenuAndToolBarModel();
 			}
 
 			if (meshModel.getLoadCombinationsList().isEmpty()) {
@@ -704,6 +712,8 @@ public class ModelLoadingListDialog2 extends JDialog implements ActionListener {
 			combIndex = combinationList.getSelectedIndex();
 			meshModel.setIsModified(true);
 			intFrame.setTitle("<+>  " + meshModel.getName() + " - " + intFrame.getName());
+    		intFrame.setFemModel(null);
+    		intFrame.updateMenuAndToolBarModel();
 		}
 	}
 
@@ -721,6 +731,8 @@ public class ModelLoadingListDialog2 extends JDialog implements ActionListener {
 				this.updateLoadCaseTable();
 				meshModel.setIsModified(true);
 				intFrame.setTitle("<+>  " + meshModel.getName() + " - " + intFrame.getName());
+	    		intFrame.setFemModel(null);
+	    		intFrame.updateMenuAndToolBarModel();
 			}
 		}
 	}

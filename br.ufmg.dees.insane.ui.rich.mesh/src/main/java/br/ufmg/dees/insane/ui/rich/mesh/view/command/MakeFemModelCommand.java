@@ -25,30 +25,16 @@
  */
 package br.ufmg.dees.insane.ui.rich.mesh.view.command;
 
-import java.util.Iterator;
 import java.util.ResourceBundle;
 
 import javax.swing.JOptionPane;
 
-import br.ufmg.dees.insane.assembler.Assembler;
-import br.ufmg.dees.insane.assembler.FemAssembler;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.femModel.FemModel;
-import br.ufmg.dees.insane.model.femModel.load.LoadCombination;
 import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
 import br.ufmg.dees.insane.parser.ParserMeshToFem;
-import br.ufmg.dees.insane.persistence.PersistenceAsInsane;
-import br.ufmg.dees.insane.persistence.PersistenceAsXML;
-import br.ufmg.dees.insane.solution.AccelerationSuperposition;
-import br.ufmg.dees.insane.solution.DirectIntegration;
-import br.ufmg.dees.insane.solution.DisplacementSuperposition;
-import br.ufmg.dees.insane.solution.ModalVibration;
-import br.ufmg.dees.insane.solution.Solution;
-import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
-import br.ufmg.dees.insane.solution.SteadyState;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
-import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.ProcessorDialog;
 
 /**
  * This class is a command to makes a FemModel.
@@ -93,96 +79,28 @@ public class MakeFemModelCommand implements Command {
 		} else {
 			String msg = "MeshModel ok.  Generating the FemModel...";
 			frame.getStatusBar().addText(msg);
+			
 			MeshPrepModel meshModel = this.intFrame.getModel();
-			
-			// Just for test the dialog.
-			ProcessorDialog dlg = new ProcessorDialog(intFrame);
-			
-			/*
+
 			ParserMeshToFem parser = new ParserMeshToFem(bundle, meshModel);
 			
 			if (parser.getParserErrorCont() == 0) {
+				FemModel femModel = parser.getFemModel();
+				intFrame.setFemModel(femModel);
 				
-				ProcessorDialog dlg = new ProcessorDialog(intFrame);
+				intFrame.updateMenuAndToolBarModel();
 				
-				if (dlg.getOptionButton() == 0) {
-					FemModel femModel = parser.getFemModel();
-					
-					Assembler a = new FemAssembler();
-					a.setModel(femModel);
-					
-					Solution solution = null;
-					if (dlg.getSolutionId().equals("SteadyState")) {
-						solution = new SteadyState();
-						
-					} else if (dlg.getSolutionId().equals("StaticEquilibriumPath")) {
-						solution = new StaticEquilibriumPath();
-						
-					} else if (dlg.getSolutionId().equals("ModalVibration")) {
-						solution = new ModalVibration();
-						
-					} else if (dlg.getSolutionId().equals("DirectIntegration")) {
-						solution = new DirectIntegration();
-						
-					} else if (dlg.getSolutionId().equals("AccelerationSuperposition")) {
-						solution = new AccelerationSuperposition();
-						
-					} else if (dlg.getSolutionId().equals("DisplacementSuperposition")) {
-						solution = new DisplacementSuperposition();
-					}
-					
-					solution.setAssembler(a);
-					
-					PersistenceAsXML pAsXML = new PersistenceAsXML();
-					pAsXML.setModel(femModel);
-					pAsXML.setSolution(solution);
-					PersistenceAsXML.setPath(meshModel.getPath());
-					PersistenceAsXML.setFileName(meshModel.getName());
-					
-					PersistenceAsInsane pAsIns = new PersistenceAsInsane();
-					pAsIns.setModel(femModel);
-					pAsIns.setSolution(solution);
-					PersistenceAsInsane.setPath(meshModel.getPath());
-					PersistenceAsInsane.setFileName(meshModel.getName());
-
-					femModel.addObserver(pAsXML);
-					femModel.addObserver(pAsIns);
-					
-					Iterator<LoadCombination> it = femModel.getLoadCombinationsList().iterator();
-					while (it.hasNext()) {
-						LoadCombination loadCombination = it.next();
-						pAsXML.getSolution().setLoadCombination(loadCombination);
-						try {
-							pAsXML.getSolution().execute();
-						} catch (Exception e) {
-							e.printStackTrace();
-						}
-					}
-				}
-				
+				msg = bundle.getString("cmdMakeFEM_msg1");
+				frame.getStatusBar().addText(msg);
+				JOptionPane.showMessageDialog(frame, msg, bundle.getString("dlgInfoMsg"), JOptionPane.INFORMATION_MESSAGE);
 			} else {
-				String msg = "Parser error count = " + parser.getParserErrorCont();
+				msg = "Parser error count = " + parser.getParserErrorCont();
 				frame.getStatusBar().addText(msg);
 				JOptionPane.showMessageDialog(frame, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
 			}
-			*/
 		}
-
 	}
 	
-	
-//  ****************************************************************************	
-	
-
-
-
-	
-
-
-	
-	
- 
-
 // ****************************************************************************
 
 	/**

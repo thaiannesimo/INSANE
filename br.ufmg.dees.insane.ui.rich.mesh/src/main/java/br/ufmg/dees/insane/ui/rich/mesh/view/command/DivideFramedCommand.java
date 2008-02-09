@@ -471,36 +471,6 @@ public class DivideFramedCommand implements Command, Cloneable {
 		frame.getStatusBar().addText(msg);
 	}
 	
-	/** 
-	 * Returns the increments that will be added to each coordinate of a point.
-	 * @param v1 The start vertex
-	 * @param v2 The end vertex
-	 * @return pc The center of the edge.
-	 */
-	private IPoint3d getCenterPoint(Vertex v1, Vertex v2) {
-		
-		IPoint3d p1 = v1.getCoords();
-		IPoint3d p2 = v2.getCoords();
-		double lenght = p1.distance(p2);
-
-		double deltaX = v2.getCoords().getX() - v1.getCoords().getX();
-		double deltaY = v2.getCoords().getY() - v1.getCoords().getY();
-		double deltaZ = v2.getCoords().getZ() - v1.getCoords().getZ();
-
-		double px = deltaX / lenght;
-		double py = deltaY / lenght;
-		double pz = deltaZ / lenght;
-
-		double[] delta = new double[3];
-		delta[0] = px * (lenght / 2);
-		delta[1] = py * (lenght / 2);
-		delta[2] = pz * (lenght / 2);
-		
-		IPoint3d pc = new IPoint3d(p1.getX() + px, p1.getY() + py, p1.getZ() + pz);
-
-		return pc;
-	}	
-
 // ****************************************************************************
 
 	/** The undo for this command. */

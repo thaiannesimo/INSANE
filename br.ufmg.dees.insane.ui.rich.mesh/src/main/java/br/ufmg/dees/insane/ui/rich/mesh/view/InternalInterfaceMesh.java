@@ -71,6 +71,7 @@ import br.ufmg.dees.insane.commons.view.CmdMenu;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
+import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.prep.PrepModel;
 import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
 import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
@@ -134,6 +135,7 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.DecimalField;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.GridSettingsCommand;
 
+
 /**
  * This class makes an Intenalframe for a Desktop.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
@@ -144,7 +146,9 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 
 	private static final long	serialVersionUID		= 1L;
 
+	private static FemModel		femModel 				= null;
 	private Locale				currentLocale;
+	
 	private static DecimalField	dcfAngIncr				= new DecimalField();
 
 	private Command				cmdInformation			= new NotImplementedCommand(this);
@@ -247,7 +251,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	private Command				cmdListElements			= new ListElementsCommand(this);
 	
 	private Command				cmdCheckData			= new CheckDataCommand(this);
-	private Command				cmdBuildFemModel			= new MakeFemModelCommand(this);
+	private Command				cmdBuildFemModel		= new MakeFemModelCommand(this);
 	
 
 // ****************************************************************************
@@ -348,7 +352,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	private static JMenu		menuModel				= new JMenu();	
 	private static CmdMenu		itemListData            = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Report16.gif")));
 	private static CmdMenu		itemCheckData           = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Settings16.gif")));
-	private static CmdMenu		itemBuildFEM            = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Solve16.gif")));
+	private static CmdMenu		itemBuildFEM            = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Model16.gif")));
 	
 	// Menu Node
 	private static JMenu		menuNode				= new JMenu();
@@ -479,6 +483,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	
 	private static JToolBar		modelToolBar		   = new JToolBar();
 	private static CmdButton	btnCheckData           = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Settings16.gif")));
+	private static CmdButton	btnBuildFem            = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Model16.gif")));
 
 // *****************************************************************************
 
@@ -580,12 +585,14 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	}
 
 // ****************************************************************************
-
-	/** It's called after the model changes */
+	
+	/** {@inheritDoc} */
 	public void update(Observable arg0, Object arg1) {
 		this.getView().getDrawingArea().recompose();
 		this.getModel().setIsModified(true);
 		this.setTitle("<+>  " + this.getController().getMeshModel().getName() + " - " + this.getName());
+		this.setFemModel(null);
+		this.updateMenuAndToolBarModel();
 	}
 
 // ****************************************************************************
@@ -597,7 +604,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 
 // ****************************************************************************
 
-	@Override
+	/** {@inheritDoc} */
 	public int getModule() {
 		return InsaneConstants.MODULE_MESH;
 	}
@@ -1435,7 +1442,8 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 		itemBuildFEM.removeListeners();
 		itemBuildFEM.setCommand(cmdBuildFemModel);
 		itemBuildFEM.addActionListener(this);
-		itemBuildFEM.setEnabled(false);
+
+		this.updateMenuAndToolBarModel();
 
 		return menuModel;
 	}
@@ -1579,6 +1587,14 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 		btnCheckData.removeListeners();
 		btnCheckData.setCommand(cmdCheckData);
 		btnCheckData.addActionListener(this);
+		
+		modelToolBar.add(btnBuildFem);
+		setDimensionButtons(btnBuildFem);
+		btnBuildFem.removeListeners();
+		btnBuildFem.setCommand(cmdBuildFemModel);
+		btnBuildFem.addActionListener(this);
+		
+		this.updateMenuAndToolBarModel();
 		
 		return modelToolBar;
 	}
@@ -2118,6 +2134,21 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	public static CmdButton getBtnSelectBoundary() {
 		return btnSelectBoundary;
 	}
+	
+	/**
+	 * @return the btnBuildFem
+	 */
+	public static CmdButton getBtnBuildFem() {
+		return btnBuildFem;
+	}	
+	
+	
+	/**
+	 * @return the btnBuildFem
+	 */
+	public static CmdMenu getItemBuildFem() {
+		return itemBuildFEM;
+	}
 
 	/**
 	 * @return the itemSelAllVertex
@@ -2224,6 +2255,36 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 				itemMkBoundary.setEnabled(true);
 				itemDelBoundary.setEnabled(true);
 			}
+		}
+	}
+
+// ****************************************************************************
+	
+	/**
+	 * @return the femModel
+	 */
+	public FemModel getFemModel() {
+		return femModel;
+	}
+
+	/**
+	 * @param femModel the femModel to set
+	 */
+	public void setFemModel(FemModel femModel) {
+		InternalInterfaceMesh.femModel = femModel;
+	}
+	
+	
+	/**
+	 * Updates the menu model after the model's update.
+	 */
+	public void updateMenuAndToolBarModel() {
+		if (this.getFemModel() == null) {
+			itemBuildFEM.setEnabled(true);
+			btnBuildFem.setEnabled(true);
+		} else {
+			itemBuildFEM.setEnabled(false);
+			btnBuildFem.setEnabled(false);
 		}
 	}
 

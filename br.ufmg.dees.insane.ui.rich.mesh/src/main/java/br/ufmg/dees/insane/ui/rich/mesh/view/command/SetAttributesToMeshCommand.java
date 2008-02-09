@@ -1,17 +1,27 @@
 /*
- * INSANE - Interactive Structural Analysis Environment Copyright (C) 2003-2005
- * Universidade Federal de Minas Gerais Escola de Engenharia Departamento de
- * Engenharia de Estruturas Author's email : insane@dees.ufmg.br Author's
- * website : http://www.dees.ufmg.br/insane This program is free software; you
- * can redistribute it and/or modify it under the terms of the GNU General
- * Public License as published by the Free Software Foundation; either version 2
- * of the License, or any later version. This program is distributed in the hope
- * that it will be useful, but WITHOUT ANY WARRANTY; without even the implied
- * warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details. You should have received a copy of
- * the GNU General Public License along with this program; if not, write to the
- * Free Software Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA
- * 02111-1307, USA.
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 package br.ufmg.dees.insane.ui.rich.mesh.view.command;
 
@@ -35,13 +45,14 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.GlobalAnalysisModelDialog;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 import br.ufmg.dees.insane.util.geometry.Curve;
 import br.ufmg.dees.insane.util.pointValues.BooleanPointValues;
+import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /**
  * This command transform a Planar Subdivision from a Mesh Model to a FemModel.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 22/08/2007
- * @version 27/11/2007
+ * @version 08/02/2008
  */
 public class SetAttributesToMeshCommand implements Command, Cloneable {
 
@@ -54,22 +65,46 @@ public class SetAttributesToMeshCommand implements Command, Cloneable {
 
 // ****************************************************************************
 
-	/** Constructor method */
+	/**
+	 * Default constructor.
+	 * @param parent The InternalInterfaceMesh
+	 */
 	public SetAttributesToMeshCommand(InternalInterfaceMesh parent) {
 		this.intFrame = parent;
 	}
 
 // *****************************************************************************
 
-	/** The execute method */
+	/** {@inheritDoc} */
 	public void execute() {
 		this.frame = (InsaneInterface) intFrame.getOwner();
+		this.meshModel = intFrame.getController().getMeshModel();
 		this.da = this.intFrame.getView().getDrawingArea();
 		this.controller = (MeshPrepController) this.intFrame.getView().getController();
-		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 
-		// Verifying if exist edges in the MeshDataStructure that represents a
-		// circle.
+		PlanarSubdivision meshPlnSub = meshModel.getDataStructure().getPlanarSubdivision();
+		
+		//......................................................................
+		// Verifying if the regions have shape.
+		int regionCont = 0;
+		for (int i = 0; i < meshPlnSub.getFaceList().size(); i++) {
+			Face face = meshPlnSub.getFaceList().get(i);
+			String shapeId = (String) face.getValue("SHAPE");
+			if (shapeId == null) {
+				regionCont++;
+			}
+		}
+		if (regionCont != 0) {
+			String msg = bundle.getString("cmdSetAttributesTo_msg6");
+			frame.getStatusBar().addText(msg);
+			JOptionPane.showMessageDialog(frame, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
+			return;
+		}
+		
+		
+		//......................................................................
+		// Verifying if exist edges in the MeshDataStructure that represents a circle.
 		ArrayList<Curve> curveList = new ArrayList<Curve>();
 		LinkedList<Edge> edgeList = intFrame.getModel().getDataStructure().getEdgesList();
 		for (int i = 0; i < edgeList.size(); i++) {
@@ -79,7 +114,6 @@ public class SetAttributesToMeshCommand implements Command, Cloneable {
 				curveList.add(curve);
 			}
 		}
-
 		if (!curveList.isEmpty()) {
 			String msg = bundle.getString("cmdSetAttributesTo_msg5");
 			frame.getStatusBar().addText(msg);
@@ -90,13 +124,8 @@ public class SetAttributesToMeshCommand implements Command, Cloneable {
 			int retVal = dlg.showDialog();
 
 			if (retVal == 0) {
-				// Geting the PlanarSubdivision from the MeshModel.
-				meshModel = intFrame.getController().getMeshModel();
-				PlanarSubdivision meshPlnSub = meshModel.getDataStructure().getPlanarSubdivision();
-
 				meshModel.setGlobalAnalysisModel(dlg.getAnalysisModel());
 				meshModel.getAnalysisModelsList().add(dlg.getAnalysisModel());
-				meshModel.setProblemDriver("Frame");
 
 				// ..................................................................
 				// Initing DOFLabels
@@ -106,47 +135,73 @@ public class SetAttributesToMeshCommand implements Command, Cloneable {
 				if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg1"))) { // Viga
 					dofLabels.addPointValue("Dy");
 					dofLabels.addPointValue("Rz");
-				} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg2"))) { // PÃ³rtico Plano
+					meshModel.setProblemDriver("Frame");
+				} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg2"))) { // Pórtico Plano
 					dofLabels.addPointValue("Dx");
 					dofLabels.addPointValue("Dy");
 					dofLabels.addPointValue("Rz");
-				} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg3"))) { // TreliÃ§a Plana
+					meshModel.setProblemDriver("Frame");
+				} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg3"))) { // Treliça Plana
 					dofLabels.addPointValue("Dx");
 					dofLabels.addPointValue("Dy");
+					meshModel.setProblemDriver("Frame");
 				} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg4"))) { // Grelha
 					dofLabels.addPointValue("Dy");
 					dofLabels.addPointValue("Rx");
 					dofLabels.addPointValue("Rz");
-				} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg5"))) { // PÃ³rtico Espacial
+					meshModel.setProblemDriver("Frame");
+				} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg5"))) { // Pórtico Espacial
 					dofLabels.addPointValue("Dx");
 					dofLabels.addPointValue("Dy");
 					dofLabels.addPointValue("Dz");
 					dofLabels.addPointValue("Rx");
 					dofLabels.addPointValue("Ry");
 					dofLabels.addPointValue("Rz");
-				} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg6"))) { // TreliÃ§a Espacial
+					meshModel.setProblemDriver("Frame");
+				} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg6"))) { // Treliça Espacial
 					dofLabels.addPointValue("Dx");
 					dofLabels.addPointValue("Dy");
 					dofLabels.addPointValue("Dz");
-				} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg7"))) { // Estado Plano de TensÃ£o
+					meshModel.setProblemDriver("Frame");
+				} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg7"))) { // Estado Plano de Tensão
 					dofLabels.addPointValue("Dx");
 					dofLabels.addPointValue("Dy");
-				} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg8"))) { // Estado Plano de DeformaÃ§Ã£o
+					meshModel.setProblemDriver("Parametric");
+				} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg8"))) { // Estado Plano de Deformação
 					dofLabels.addPointValue("Dx");
 					dofLabels.addPointValue("Dy");
+					meshModel.setProblemDriver("Parametric");
 				}
 
-				// Transforming each vertex in a Node.
+				// Making PointValues to vertex's map.
 				BooleanPointValues restrVar = new BooleanPointValues();
 				for (int i = 0; i < 6; i++) {
 					restrVar.addPointValue(false);
 				}
-
+				
+				DoublePointValues dualVar = new DoublePointValues();
+				for (int i = 0; i < 6; i++) {
+					dualVar.addPointValue(0.0);
+				}
+				
+				DoublePointValues angleValues = new DoublePointValues();
+				for (int i = 0; i < 3; i++) {
+					angleValues.addPointValue(0.0);
+				}
+				
+				
 				for (int i = 0; i < meshPlnSub.getVertexList().size(); i++) {
 					Vertex vertex = meshPlnSub.getVertexList().get(i);
 					vertex.setValue("DOF_LABELS", dofLabels);
+					vertex.setValue("RESTRAINTS", restrVar);
+					vertex.setValue("PRE_STATE_VARIABLE", dualVar);
+					vertex.setValue("COEFFICIENTS_A", dualVar);
+					vertex.setValue("COEFFICIENTS_B", dualVar);
+					vertex.setValue("COEFFICIENTS_C", dualVar);
+					vertex.setValue("ANGLE", angleValues);
 				}
-
+				
+				
 				// ..................................................................
 				// Setting the analysis model to each face
 				for (int i = 0; i < meshPlnSub.getFaceList().size(); i++) {

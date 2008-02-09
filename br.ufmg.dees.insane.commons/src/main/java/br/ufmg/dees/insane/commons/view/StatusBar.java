@@ -333,6 +333,15 @@ public class StatusBar extends JPanel implements InterfaceComponent {
 		return this.mesh;
 	}
 	
+	
+	/** 
+	 * Returns processor button.
+	 * @return proc button
+	 */
+	public CmdToggleButton getProcessorBtn() {
+		return this.proc;
+	}	
+	
 
 	/**
 	 * @return the grid

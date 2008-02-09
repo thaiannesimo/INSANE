@@ -110,7 +110,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"uiModel", "Modelo"},
 		{"uiModel_DataStructute", "Listar a estrutura de dados (V, A, F)"},
 		{"uiModel_CheckDate",     "Verificar a consist\u00eancia dos dados"},
-		{"uiModel_BuiltFEM",      "Processar o modelo"},
+		{"uiModel_BuiltFEM",      "Construir o modelo de elementos finitos"},
 
 		
 		// Menu Mesh
@@ -289,6 +289,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"btnCoords...", "X,Y,Z..."},
 		{"btnClearLoads...", "Limpar..."},
 
+
 		//Modules buttons
 		{"modGeometry", "Geometria"},
 		{"modMesh", "Malha"},
@@ -416,6 +417,19 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgGridGen_msg9", "partes.  Esp Z ="},
 		{"dlgGridGen_msg10", "Criar regi\u00f5es entre arestas."},
 		{"dlgGridGen_msg11", "Atualizar Esp."},
+		
+		
+		// LimitsSetting Dialog
+		{"dlgLimDialog_msg0", "\u00c1rea de Desenho"},
+		{"dlgLimDialog_msg1", "Limites do desenho"},
+		{"dlgLimDialog_msg2", "X inicial"},
+		{"dlgLimDialog_msg3", "Y inicial"},
+		{"dlgLimDialog_msg4", "Largura"},
+		{"dlgLimDialog_msg5", "Altura"},
+		{"dlgLimDialog_msg6", "Cores"},
+		{"dlgLimDialog_msg7", "Grade"},
+		{"dlgLimDialog_msg8", "Fundo"},
+		
 		
 		// Grid Dialog
 		{"dlgGrid_msg1", "Grid"},
@@ -778,6 +792,10 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgProcessor_msg2", "Tipo de processador"},
 		{"dlgProcessor_msg3", "Autom\u00e1tico"},
 		{"dlgProcessor_msg4", "Interativo"},
+		{"dlgProcessor_msg5", "Modos de Persistencia"},
+		{"dlgProcessor_msg6", "O Modelo de Elementos Finitos ainda n\u00e3o foi gerado."},
+		{"dlgProcessor_msg7", "Arquivo Binario"},
+		{"dlgProcessor_msg8", "Arquivo XML"},
 
 		
 //------------------------------------------------------------------------------
@@ -1064,6 +1082,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"cmdSetAttributesTo_msg3", "Agora a malha pode ser editada novamente."},
 		{"cmdSetAttributesTo_msg4", "Use o comando [ Malha >> Definir attributos... ]."},
 		{"cmdSetAttributesTo_msg5", "Verifique as curvas que ainda n\u00e3o foram discretizadas."},
+		{"cmdSetAttributesTo_msg6", "As regi\u00f5es ainda n\u00e3o foram discretizadas."},
 		
 		
 		// Command Divide
@@ -1144,6 +1163,9 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"cmdElemAttributes_msg9", "Se\u00e7\u00f5es transversais ainda n\u00e3o foram definidas no modelo."},
 		{"cmdElemAttributes_msg10", "Modelo Constitutivo"},
 		
+		// Make FemModelCommand
+		{"cmdMakeFEM_msg1", "O Modelo de Elementos Finitos foi criado." 
+			            + "\nPara solucionar, pressione o bot\u00e3o [PROCESSADOR]."},
 
 //------------------------------------------------------------------------------				
 		// END OF LOCALIZED KEY/VALUE PAIRS
