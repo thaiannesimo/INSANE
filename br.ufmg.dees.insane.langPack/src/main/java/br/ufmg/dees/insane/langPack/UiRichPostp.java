@@ -119,6 +119,10 @@ public class UiRichPostp extends ListResourceBundle {
 		{"uiItemXML", "XML File"},
 		{"uiItemListData", "List Data"},
 		
+		// Menu Window
+		{"uiMenuWindow", "Window"},
+		{"uiItemCascade", "Cascade"},
+		{"uiItemTile", "Tile"},
         
         //Interface Buttons
 		//NorthToollBar

@@ -151,7 +151,7 @@ public class XYPlotController extends Controller {
 		g.setColor(((XYPlotViewState) this.view.getViewState()).getTitleViewState().getColor());
 		draw.draw(g);
 
-		// Draws the plot grid
+		// Draws the graphic grid
 		if (((XYPlotViewState) this.view.getViewState()).isGridOn()) {
 			g.setStroke(new BasicStroke((float) ((XYPlotViewState) this.view.getViewState()).getGridLineWidth(), BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
 			lim = ((XYPlotViewState) this.view.getViewState()).getGridLimits();
@@ -161,7 +161,7 @@ public class XYPlotController extends Controller {
 			double stepX = ((XYPlotViewState) this.view.getViewState()).getGridXInc();
 
 			if (stepX == 0) {
-				stepX = 0.01;
+				stepX = 0.1;
 			}
 
 			double x = xmin;

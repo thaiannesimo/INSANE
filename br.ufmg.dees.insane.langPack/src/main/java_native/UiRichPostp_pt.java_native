@@ -118,6 +118,11 @@ public class UiRichPostp_pt extends ListResourceBundle {
 		{"uiItemXML", "Arquivo XML"},
 		{"uiItemListData", "Lista de Dados"},
 		
+		// Menu Window
+		{"uiMenuWindow", "Janela"},
+		{"uiItemCascade", "Cascata"},
+		{"uiItemTile", "Lado a lado"},
+		
 		  //Interface Buttons
 		//NorthToollBar
 

@@ -142,15 +142,15 @@ public class PostpController extends Controller {
 		restraintsStateComposer = new RestraintsStateComposer(this.view, this.vertices);
 		this.addComposer(restraintsStateComposer);
 
-		facesComposer = new FacesComposer(this.view, this.modelFemMesh);
-		this.addComposer(facesComposer);
-
 		contoursNodalResultsComposer = new ContoursNodalResultsComposer(this.view, this.modelFemMesh);
 		this.addComposer(contoursNodalResultsComposer);
 
 		contoursElementResultsComposer = new ContoursElementResultsComposer(this.view, this.modelFemMesh, this.modelDegenerationMesh);
 		this.addComposer(contoursElementResultsComposer);
 
+		facesComposer = new FacesComposer(this.view, this.modelFemMesh);
+		this.addComposer(facesComposer);
+		
 		edgesComposer = new EdgesComposer(this.view, this.edges);
 		this.addComposer(edgesComposer);
 
