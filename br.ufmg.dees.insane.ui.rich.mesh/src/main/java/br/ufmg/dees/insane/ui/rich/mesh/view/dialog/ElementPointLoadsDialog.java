@@ -566,6 +566,7 @@ public class ElementPointLoadsDialog extends JDialog implements ActionListener {
 
 		btnCalcCoords.setEnabled(true);
 		btnClearLoads.setEnabled(true);
+		btnOk.setEnabled(true);
 	}
 
 // ****************************************************************************
@@ -601,6 +602,7 @@ public class ElementPointLoadsDialog extends JDialog implements ActionListener {
 			if (tablePointLoads.getRowCount() < 0) {
 				btnCalcCoords.setEnabled(false);
 				btnClearLoads.setEnabled(false);
+				btnOk.setEnabled(false);
 			}
 
 			loadingList.setListData(this.updateLoadingList());
@@ -692,10 +694,12 @@ public class ElementPointLoadsDialog extends JDialog implements ActionListener {
 					btnCalcCoords.setEnabled(false);
 					btnClearLoads.setEnabled(false);
 					btnUpdate.setEnabled(false);
+					btnOk.setEnabled(false);
 				} else {
 					btnCalcCoords.setEnabled(true);
 					btnClearLoads.setEnabled(true);
 					btnUpdate.setEnabled(true);
+					btnOk.setEnabled(true);
 				}
 
 				int npl = pointloadList.size();
@@ -731,6 +735,7 @@ public class ElementPointLoadsDialog extends JDialog implements ActionListener {
 				btnCalcCoords.setEnabled(false);
 				btnClearLoads.setEnabled(false);
 				btnUpdate.setEnabled(false);
+				btnOk.setEnabled(false);
 
 				Object[][] cells = new Object[0][10];
 				tableModel = new DTableModel(0, 10);

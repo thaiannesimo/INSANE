@@ -643,6 +643,7 @@ public class ElementLineLoadsDialog extends JDialog implements ActionListener {
 		btnRemoveLineLoad.setEnabled(true);
 		btnAddPointLoad.setEnabled(true);
 		btnRemovePointLoad.setEnabled(false);
+		btnOk.setEnabled(true);
     }    
     
 //  ****************************************************************************
@@ -898,13 +899,19 @@ public class ElementLineLoadsDialog extends JDialog implements ActionListener {
 
 			if (elemLoadList != null) {
 		        if (elemLoadList.isEmpty()) {
+		        	btnRemoveLineLoad.setEnabled(false);
+		    		btnAddPointLoad.setEnabled(false);
+		        	btnRemovePointLoad.setEnabled(false);
 			    	btnCalcCoords.setEnabled(false);
 			    	btnClearLoads.setEnabled(false);
 			    	btnUpdate.setEnabled(false);
 		        } else {
+		        	btnRemoveLineLoad.setEnabled(true);
+		    		btnAddPointLoad.setEnabled(true);
+		        	btnRemovePointLoad.setEnabled(true);
 			    	btnCalcCoords.setEnabled(true);
 			    	btnClearLoads.setEnabled(true);
-			    	btnUpdate.setEnabled(true);	
+			    	btnUpdate.setEnabled(true);
 		        }
 		    	
 		        if (!elemLoadList.isEmpty()) {
@@ -960,6 +967,7 @@ public class ElementLineLoadsDialog extends JDialog implements ActionListener {
 		    	btnCalcCoords.setEnabled(false);
 		    	btnClearLoads.setEnabled(false);
 		    	btnUpdate.setEnabled(false);
+		    	btnOk.setEnabled(false);
 		    	
 		  		Object[][] cells = new Object[0][10];
 		  		tableModel = new DTableModel(0, 10);

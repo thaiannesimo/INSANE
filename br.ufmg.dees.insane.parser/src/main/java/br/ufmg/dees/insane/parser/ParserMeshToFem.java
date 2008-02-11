@@ -515,6 +515,7 @@ public class ParserMeshToFem {
 			no.setNodeValues(Node.COEFFICIENTS_C,     (DoublePointValues)  v.getValue("COEFFICIENTS_C")); // Stiffness
 			femModel.add(no);
 		}
+		System.out.println("\tTotal = " + femModel.getNumberOfNodes());
 	}
 	
 //  ****************************************************************************
@@ -664,13 +665,14 @@ public class ParserMeshToFem {
 					this.femModel.getConstitutiveModelsList().add(constModel);
 				}
 			}
-			Element el = femModel.getElementsList().get(i);
-			System.out.println("\t" + el.getLabel() + "  Shape: " + el.getShape().getClass());
+//			Element el = femModel.getElementsList().get(i);
+//			System.out.println("\t" + el.getLabel() + "  Shape: " + el.getShape().getClass());
 		}
 		
 		String duvida2;
-
-		// >>> ContinuosPointModel ???
+		// >>> ContinuosPointModel ???.
+		
+		System.out.println("\tTotal = " + femModel.getNumberOfElements());
 	}
 	
 //  ****************************************************************************
@@ -753,6 +755,8 @@ public class ParserMeshToFem {
 		}
 		LoadCombination firstCombination = this.femModel.getLoadCombinationsList().get(0);
 		this.femModel.setCurrentLoadCombination(firstCombination.getLabel());
+		
+		System.out.println();
 	}
 	
 //  ****************************************************************************
