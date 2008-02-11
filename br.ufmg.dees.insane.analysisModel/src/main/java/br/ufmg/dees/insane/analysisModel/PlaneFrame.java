@@ -271,38 +271,33 @@ public class PlaneFrame extends FrameElmAnalysis {
 
 		//Setting the initial value of the lower triangular matrix
 		mat.setElement(0, 0, 140);
-
+		mat.setElement(0, 3, 70);
+		
 		mat.setElement(1, 1, 156);
-
+		mat.setElement(1, 2, 22 * l);
+		mat.setElement(1, 4, 54);
+		mat.setElement(1, 5, -13 * l);
+		
 		mat.setElement(2, 1, 22 * l);
 		mat.setElement(2, 2, 4 * l * l);
-
+		mat.setElement(2, 4, 13 * l);
+		mat.setElement(2, 5, -3 * l * l);
+		
 		mat.setElement(3, 0, 70);
 		mat.setElement(3, 3, 140);
 
 		mat.setElement(4, 1, 54);
 		mat.setElement(4, 2, 13 * l);
 		mat.setElement(4, 4, 156);
-
+		mat.setElement(4, 5, -22 * l);
+		
 		mat.setElement(5, 1, -13 * l);
 		mat.setElement(5, 2, -3 * l * l);
 		mat.setElement(5, 4, -22 * l);
 		mat.setElement(5, 5, 4 * l * l);
 
-		//Multiplying the matrix by the factor
-		for (int i = 0; i < 6; i++) {
-			for (int j = 0; j <= i; j++) {
-				mat.setElement(i, j, factor * mat.getElement(i, j));
-			}
-		}
-
-		//Setting the value of the upper triangular part of the matrix (symmetry)
-		for (int i = 0; i < 6; i++) {
-			for (int j = 0; j < i; j++) {
-				mat.setElement(j, i, mat.getElement(i, j));
-			}
-		}
-
+		mat.scale(factor);
+		
 		return (mat);
 	}
 
@@ -321,37 +316,32 @@ public class PlaneFrame extends FrameElmAnalysis {
 
 		//Setting the initial value of the lower triangular matrix
 		mat.setElement(0, 0, 140);
-
+		mat.setElement(0, 3, 70);
+		
 		mat.setElement(1, 1, 156);
-
+		mat.setElement(1, 2, 22 * l);
+		mat.setElement(1, 4, 54);
+		mat.setElement(1, 5, -13 * l);
+		
 		mat.setElement(2, 1, 22 * l);
 		mat.setElement(2, 2, 4 * l * l);
-
+		mat.setElement(2, 4, 13 * l);
+		mat.setElement(2, 5, -3 * l * l);
+		
 		mat.setElement(3, 0, 70);
 		mat.setElement(3, 3, 140);
 
 		mat.setElement(4, 1, 54);
 		mat.setElement(4, 2, 13 * l);
 		mat.setElement(4, 4, 156);
-
+		mat.setElement(4, 5, -22 * l);
+		
 		mat.setElement(5, 1, -13 * l);
 		mat.setElement(5, 2, -3 * l * l);
 		mat.setElement(5, 4, -22 * l);
 		mat.setElement(5, 5, 4 * l * l);
 
-		//Multiplying the matrix by the factor
-		for (int i = 0; i < 6; i++) {
-			for (int j = 0; j <= i; j++) {
-				mat.setElement(i, j, factor * mat.getElement(i, j));
-			}
-		}
-
-		//Setting the value of the upper triangular part of the matrix (symmetry)
-		for (int i = 0; i < 6; i++) {
-			for (int j = 0; j < i; j++) {
-				mat.setElement(j, i, mat.getElement(i, j));
-			}
-		}
+		mat.scale(factor);
 
 		return (mat);
 	}
