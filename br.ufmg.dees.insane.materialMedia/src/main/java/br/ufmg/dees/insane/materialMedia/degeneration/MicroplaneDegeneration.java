@@ -226,7 +226,10 @@ public class MicroplaneDegeneration extends Degeneration {
 		double defDev = aux2.dot(dgintvar);
 		mpintvar.setElement(1, defDev);
 		IMatrix def = this.getRepresentation().getAnalysisModel().getInternalVariablesTensor(dgintvar, this.getMaterial().getPs());
-		IVector defTan = ((MicroplanePointModel) mp.getContinuousPointModel()).getTanInternalVariable(def, normal);
+		double dn  = def.getElement(0, 0) * normal.getElement(0) * normal.getElement(0)  +   def.getElement(0, 1) * normal.getElement(0) * normal.getElement(1) + def.getElement(0, 2) * normal.getElement(0) * normal.getElement(2)
+		+ def.getElement(1, 0) * normal.getElement(1) * normal.getElement(0) + def.getElement(1, 1) * normal.getElement(1) * normal.getElement(1)  +   def.getElement(1, 2) * normal.getElement(1) * normal.getElement(2)
+		+ def.getElement(2, 0) * normal.getElement(2) * normal.getElement(0) + def.getElement(2, 1) * normal.getElement(2) * normal.getElement(1) + def.getElement(2, 2) * normal.getElement(2) * normal.getElement(2);
+		IVector defTan = ((MicroplanePointModel) mp.getContinuousPointModel()).getTanInternalVariable(def, normal, dn);
 		mpintvar.setElement(2, defTan.getElement(0));
 		mpintvar.setElement(3, defTan.getElement(1));
 		mpintvar.setElement(4, defTan.getElement(2));

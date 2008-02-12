@@ -214,12 +214,15 @@ public class MicroplaneDegenerationPTV extends MicroplaneDegeneration {
 		IVector d = ((MicroplanePointModelPTV) mp.getContinuousPointModel()).getDevInternalVariableOperator(normal);
 		double defDev = d.dot(aux);
 		mpintvar.setElement(1, defDev);
-		IVector defTan = ((MicroplanePointModelPTV) mp.getContinuousPointModel()).getTanInternalVariable(def, normal);
+		double dn  = def.getElement(0, 0) * normal.getElement(0) * normal.getElement(0)  +   def.getElement(0, 1) * normal.getElement(0) * normal.getElement(1) + def.getElement(0, 2) * normal.getElement(0) * normal.getElement(2)
+		+ def.getElement(1, 0) * normal.getElement(1) * normal.getElement(0) + def.getElement(1, 1) * normal.getElement(1) * normal.getElement(1)  +   def.getElement(1, 2) * normal.getElement(1) * normal.getElement(2)
+		+ def.getElement(2, 0) * normal.getElement(2) * normal.getElement(0) + def.getElement(2, 1) * normal.getElement(2) * normal.getElement(1) + def.getElement(2, 2) * normal.getElement(2) * normal.getElement(2);
+		IVector defTan = ((MicroplanePointModelPTV) mp.getContinuousPointModel()).getTanInternalVariable(def, normal, dn);
 		mpintvar.setElement(2, defTan.getElement(0));
 		mpintvar.setElement(3, defTan.getElement(1));
 		mpintvar.setElement(4, defTan.getElement(2));
 		mp.setConstitutiveVariables(MicroplaneConstModelPTV.STRAINS, mpintvar);
-		IVector mpdintvar = new IVector(5);
+		IVector mpdintvar = new IVector(3);
 		IVector ddgintvar = new IVector(dgintvar.getSize());
 		ddgintvar.sub(dgintvar, (IVector) this.getRepresentation().getPreviousVariables(MicroplaneDegenerationPTV.GENERALIZED_STRAINS));
 		IMatrix ddef = this.getRepresentation().getAnalysisModel().getInternalVariablesTensor(ddgintvar, this.getMaterial().getPs());
@@ -234,10 +237,16 @@ public class MicroplaneDegenerationPTV extends MicroplaneDegeneration {
 		mpdintvar.setElement(0, ddefVol);
 		double ddefDev = d.dot(aux2);
 		mpdintvar.setElement(1, ddefDev);
-		IVector ddefTan = ((MicroplanePointModelPTV) mp.getContinuousPointModel()).getTanInternalVariable(ddef, normal);
-		mpdintvar.setElement(2, ddefTan.getElement(0));
-		mpdintvar.setElement(3, ddefTan.getElement(1));
-		mpdintvar.setElement(4, ddefTan.getElement(2));
+		double ddn  = ddef.getElement(0, 0) * normal.getElement(0) * normal.getElement(0)  +   ddef.getElement(0, 1) * normal.getElement(0) * normal.getElement(1) + ddef.getElement(0, 2) * normal.getElement(0) * normal.getElement(2)
+		+ ddef.getElement(1, 0) * normal.getElement(1) * normal.getElement(0) + ddef.getElement(1, 1) * normal.getElement(1) * normal.getElement(1)  +   ddef.getElement(1, 2) * normal.getElement(1) * normal.getElement(2)
+		+ ddef.getElement(2, 0) * normal.getElement(2) * normal.getElement(0) + ddef.getElement(2, 1) * normal.getElement(2) * normal.getElement(1) + ddef.getElement(2, 2) * normal.getElement(2) * normal.getElement(2);
+		IMatrix aux3 = new IMatrix(this.getRepresentation().getAnalysisModel().getNumberOfInternalVariables(), this.getRepresentation().getAnalysisModel().getNumberOfInternalVariables());
+		aux3.add(def, ddef);
+		double aux4 = dn + ddn;
+		IVector ddefTan = ((MicroplanePointModelPTV) mp.getContinuousPointModel()).getTanInternalVariable(aux3, normal, aux4);
+		double gama = Math.sqrt(mpintvar.getElement(2) * mpintvar.getElement(2) + mpintvar.getElement(3) * mpintvar.getElement(3) + mpintvar.getElement(4) * mpintvar.getElement(4));
+		double dgama = Math.sqrt(ddefTan.getElement(0) * ddefTan.getElement(0) + ddefTan.getElement(1) * ddefTan.getElement(1) + ddefTan.getElement(2) * ddefTan.getElement(2));
+		mpdintvar.setElement(2, dgama - gama);
 		mp.setConstitutiveVariables(MicroplaneConstModelPTV.INC_STRAINS, mpdintvar);
 		return mpintvar;
 	}

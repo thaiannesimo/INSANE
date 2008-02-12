@@ -209,7 +209,7 @@ public class MicroplaneConstModelPTV extends MicroplaneConstModel {
 		cv.put(MicroplaneConstModelPTV.DEVSTRAIN_MIN, new Double(0.0));
 		cv.put(MicroplaneConstModelPTV.STRESS_DEVSTRAIN_MAX, new Double(0.0));
 		cv.put(MicroplaneConstModelPTV.STRESS_DEVSTRAIN_MIN, new Double(0.0));
-		cv.put(MicroplaneConstModelPTV.INC_STRAINS, new IVector(5));
+		cv.put(MicroplaneConstModelPTV.INC_STRAINS, new IVector(3));
 		cv.put(MicroplaneConstModelPTV.STRAINS, new IVector(5));
 		cv.put(MicroplaneConstModelPTV.STRESS, new IVector(5));
 		cv.put(MicroplaneConstModelPTV.NORMAL, new IVector(3));
@@ -436,7 +436,7 @@ public class MicroplaneConstModelPTV extends MicroplaneConstModel {
 		double tal, x;
 		double etTan = 0.0;
 		double ev = ((IVector) cv.get(MicroplaneConstModelOzboltPTV.STRAINS)).getElement(0);
-		double dgama = Math.sqrt(((IVector) cv.get(MicroplaneConstModelPTV.INC_STRAINS)).getElement(2) * ((IVector) cv.get(MicroplaneConstModelPTV.INC_STRAINS)).getElement(2) + ((IVector) cv.get(MicroplaneConstModelPTV.INC_STRAINS)).getElement(3) * ((IVector) cv.get(MicroplaneConstModelPTV.INC_STRAINS)).getElement(3) + ((IVector) cv.get(MicroplaneConstModelPTV.INC_STRAINS)).getElement(4) * ((IVector) cv.get(MicroplaneConstModelPTV.INC_STRAINS)).getElement(4));
+		double dgama = ((IVector) cv.get(MicroplaneConstModelPTV.INC_STRAINS)).getElement(2); 
 		double gama = Math.sqrt(((IVector) cv.get(MicroplaneConstModelPTV.STRAINS)).getElement(2) * ((IVector) cv.get(MicroplaneConstModelPTV.STRAINS)).getElement(2) + ((IVector) cv.get(MicroplaneConstModelPTV.STRAINS)).getElement(3) * ((IVector) cv.get(MicroplaneConstModelPTV.STRAINS)).getElement(3) + ((IVector) cv.get(MicroplaneConstModelPTV.STRAINS)).getElement(4) * ((IVector) cv.get(MicroplaneConstModelPTV.STRAINS)).getElement(4));
 		x = ((MicroplaneDamageMaterial) mat).getEto().getElement(0, 0) * gama * ((MicroplaneDamageMaterial) mat).tanDamage(gama, ev);
 		IVector constitutive = new IVector(4);

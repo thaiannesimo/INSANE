@@ -180,13 +180,11 @@ public class MicroplanePointModel implements ContinuousPointModel, Serializable 
 	 * Returns the tangential strain vector this microplane.
 	 * @param def A vector representing the material point internal variable.
 	 * @param normal A vector representing the normal to microplane.
+	 * @param dn The normal strain in microplane.
 	 * @return The tangential strain vector this microplane.
 	 */
-	public IVector getTanInternalVariable(IMatrix def, IVector normal) {
+	public IVector getTanInternalVariable(IMatrix def, IVector normal, double dn) {
 		IVector tanDef = new IVector(3);
-		double dn  = def.getElement(0, 0) * normal.getElement(0) * normal.getElement(0)  +   def.getElement(0, 1) * normal.getElement(0) * normal.getElement(1) + def.getElement(0, 2) * normal.getElement(0) * normal.getElement(2)
-		+ def.getElement(1, 0) * normal.getElement(1) * normal.getElement(0) + def.getElement(1, 1) * normal.getElement(1) * normal.getElement(1)  +   def.getElement(1, 2) * normal.getElement(1) * normal.getElement(2)
-		+ def.getElement(2, 0) * normal.getElement(2) * normal.getElement(0) + def.getElement(2, 1) * normal.getElement(2) * normal.getElement(1) + def.getElement(2, 2) * normal.getElement(2) * normal.getElement(2);
 		tanDef.setElement(0, (def.getElement(0, 0) * normal.getElement(0) + def.getElement(0, 1) * normal.getElement(1) + def.getElement(0, 2) * normal.getElement(2) - dn * normal.getElement(0))); 
 		tanDef.setElement(1, (def.getElement(1, 0) * normal.getElement(0) + def.getElement(1, 1) * normal.getElement(1) + def.getElement(1, 2) * normal.getElement(2) - dn * normal.getElement(1)));
 		tanDef.setElement(2, (def.getElement(2, 0) * normal.getElement(0) + def.getElement(2, 1) * normal.getElement(1) + def.getElement(2, 2) * normal.getElement(2) - dn * normal.getElement(2)));  
