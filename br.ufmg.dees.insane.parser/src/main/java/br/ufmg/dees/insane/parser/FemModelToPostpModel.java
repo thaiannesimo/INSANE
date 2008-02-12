@@ -97,6 +97,11 @@ public class FemModelToPostpModel extends Observable implements Observer {
 			this.step.putStepValue("ChangeLoadFactor", new Double(s.getChangeLoadFactor()));
 			this.step.putStepValue("FinalLoadFactor", new Double(s.getStep().getLoadFactorTotal()));
 			this.step.putStepValue("FinalLoadFactor", new Double(s.getStep().getLoadFactorTotal()));
+		} else if (this.solution instanceof DynamicEquilibriumPath) {
+			DynamicEquilibriumPath s = (DynamicEquilibriumPath) this.solution;
+			this.step.setLabel("" + stepLabel);
+			this.step.putStepValue(StepPostp.getSolutionType(), s.getClass().getSimpleName());
+			this.step.putStepValue("Time", new Double(s.getCurrentStep() * s.getTimeStepLength()));
 		} else if (this.solution instanceof SteadyState) {
 			SteadyState s = (SteadyState) this.solution;
 			this.step.putStepValue("SolutionType", s.getClass().getSimpleName());
@@ -117,6 +122,7 @@ public class FemModelToPostpModel extends Observable implements Observer {
 		}
 		if (this.solution instanceof ModeSuperposition) {
 			ModeSuperposition s = (ModeSuperposition) this.solution;
+			this.step.putStepValue(StepPostp.getSolutionType(), s.getClass().getSimpleName());
 			this.step.putStepValue("Normalized Time", new Double(s.getNaturalFrequencies().getElement(0) * s.getCurrentStep() * s.getTimeStepLength() / (2 * Math.PI)));
 		}
 

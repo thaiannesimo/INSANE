@@ -67,13 +67,14 @@ public class AnimationStartStepCommand implements Command {
 	@Override
 	public synchronized void execute() {
 		if (((PostpViewState) this.parent.getView().getViewState()).isDeformedOn()) {
-			if (this.parent.getModel().getStepValue(StepPostp.getSolutionType()).equals("StaticEquilibriumPath")) {
+			if (this.parent.getModel().getStepValue(StepPostp.getSolutionType()) == "StaticEquilibriumPath") {
 				StartStaticEquilibriumPath start = new StartStaticEquilibriumPath(this.parent);
 				((PostpViewState) parent.getView().getViewState()).setAnimationActiveted(true);
 				thread = new Thread(start);
 				thread.start();
-			} else if (this.parent.getModel().getStepValue(StepPostp.getSolutionType()).equals("DirectIntegration")) {
+			} else if (this.parent.getModel().getStepValue(StepPostp.getSolutionType()) == "DirectIntegration") {
 				StartStaticEquilibriumPath start = new StartStaticEquilibriumPath(this.parent);
+				((PostpViewState) parent.getView().getViewState()).setAnimationActiveted(true);
 				thread = new Thread(start);
 				thread.start();
 			} else if (this.parent.getModel().getStepValue(StepPostp.getSolutionType()).equals("ModalVibration")) {
@@ -162,7 +163,7 @@ class StartStaticEquilibriumPath implements Runnable {
 	public synchronized void run() {
 		int index = 0;
 		int cont = 0;
-		
+
 		while (((PostpViewState) parent.getView().getViewState()).isAnimationActiveted()) {
 			current = (this.parent.getModel());
 			index = this.parent.getPostpModel().getStepList().indexOf(current);
@@ -183,15 +184,15 @@ class StartStaticEquilibriumPath implements Runnable {
 					this.parent.setStep((this.parent.getPostpModel().getStepList().get(0)));
 					break;
 				}
-				
+
 			}
-			
+
 			InternalInterfacePostp.getCurrentStepField().setValue(this.parent.getPostpModel().getStepList().size());
 			this.parent.setStep((this.parent.getPostpModel().getStepList().get(this.parent.getPostpModel().getStepList().size() - 1)));
 			current = (this.parent.getModel());
 			index = this.parent.getPostpModel().getStepList().indexOf(current);
 			cont = (int) InternalInterfacePostp.getCurrentStepField().getValue();
-			
+
 			while (index != 0) {
 				if (((PostpViewState) parent.getView().getViewState()).isAnimationActiveted()) {
 					InternalInterfacePostp.getCurrentStepField().setValue(cont);
@@ -212,7 +213,7 @@ class StartStaticEquilibriumPath implements Runnable {
 			InternalInterfacePostp.getCurrentStepField().setValue(1);
 			this.parent.setStep((this.parent.getPostpModel().getStepList().get(0)));
 		}
-	
+
 	}
 
 	/**The method return the getParent.
