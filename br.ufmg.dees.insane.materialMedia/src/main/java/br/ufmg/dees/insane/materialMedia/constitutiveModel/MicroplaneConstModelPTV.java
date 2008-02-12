@@ -112,13 +112,12 @@ public class MicroplaneConstModelPTV extends MicroplaneConstModel {
 		this.check(am, mat);
 		IVector stressMicroplane = new IVector(5);
 		IVector aux = new IVector(4);
-		IMatrix m = this.getM(cv);
 		stressMicroplane.setElement(0, this.checkVolLoading(mat, am, cv).getElement(0));
 		stressMicroplane.setElement(1, this.checkDevLoading(mat, am, cv).getElement(0));
 		aux = this.checkTanLoading(mat, am, cv);
-		stressMicroplane.setElement(2, aux.getElement(0) * m.getElement(2, 0));
-		stressMicroplane.setElement(3, aux.getElement(1) * m.getElement(2, 1));
-		stressMicroplane.setElement(4, aux.getElement(2) * m.getElement(2, 2));
+		stressMicroplane.setElement(2, aux.getElement(0) * ((IVector) cv.get(MicroplaneConstModelPTV.STRAINS)).getElement(2));
+		stressMicroplane.setElement(3, aux.getElement(1) * ((IVector) cv.get(MicroplaneConstModelPTV.STRAINS)).getElement(3));
+		stressMicroplane.setElement(4, aux.getElement(2) * ((IVector) cv.get(MicroplaneConstModelPTV.STRAINS)).getElement(4));
 		cv.put(MicroplaneConstModelPTV.STRESS, stressMicroplane);
 		return stressMicroplane;
 	}
@@ -130,11 +129,11 @@ public class MicroplaneConstModelPTV extends MicroplaneConstModel {
 		ct.setZero();
 		IMatrix aux1 = new IMatrix(6, 6);
 		aux1.setZero();
-		IMatrix m = this.getM(cv);
 		double devGrad = this.checkDevLoading(mat, am, cv).getElement(1); 
 		aux1.scale(devGrad, this.mulND(cv));
 		double tanGrad = this.checkTanLoading(mat, am, cv).getElement(3);
-		IMatrix h = this.getH(tanGrad, m.getElement(2, 3), mat, cv);
+		double gama = Math.sqrt(((IVector) cv.get(MicroplaneConstModelPTV.STRAINS)).getElement(2) * ((IVector) cv.get(MicroplaneConstModelPTV.STRAINS)).getElement(2) + ((IVector) cv.get(MicroplaneConstModelPTV.STRAINS)).getElement(3) * ((IVector) cv.get(MicroplaneConstModelPTV.STRAINS)).getElement(3) + ((IVector) cv.get(MicroplaneConstModelPTV.STRAINS)).getElement(4) * ((IVector) cv.get(MicroplaneConstModelPTV.STRAINS)).getElement(4));
+		IMatrix h = this.getH(tanGrad, gama, mat, cv);
 		IMatrix aux2 = this.mulTEtT(h, cv);
 		ct.add(aux1, aux2);
 		return ct;
@@ -147,11 +146,11 @@ public class MicroplaneConstModelPTV extends MicroplaneConstModel {
 		cs.setZero();
 		IMatrix aux1 = new IMatrix(6, 6);
 		aux1.setZero();
-		IMatrix m = this.getM(cv);
-		double devGrad = this.checkDevLoading(mat, am, cv).getElement(1);
+		double devGrad = this.checkDevLoading(mat, am, cv).getElement(1); 
 		aux1.scale(devGrad, this.mulND(cv));
 		double tanGrad = this.checkTanLoading(mat, am, cv).getElement(3);
-		IMatrix h = this.getH(tanGrad, m.getElement(2, 3), mat, cv);
+		double gama = Math.sqrt(((IVector) cv.get(MicroplaneConstModelPTV.STRAINS)).getElement(2) * ((IVector) cv.get(MicroplaneConstModelPTV.STRAINS)).getElement(2) + ((IVector) cv.get(MicroplaneConstModelPTV.STRAINS)).getElement(3) * ((IVector) cv.get(MicroplaneConstModelPTV.STRAINS)).getElement(3) + ((IVector) cv.get(MicroplaneConstModelPTV.STRAINS)).getElement(4) * ((IVector) cv.get(MicroplaneConstModelPTV.STRAINS)).getElement(4));
+		IMatrix h = this.getH(tanGrad, gama, mat, cv);
 		IMatrix aux2 = this.mulTEtT(h, cv);
 		cs.add(aux1, aux2);
 		return cs;
@@ -164,11 +163,11 @@ public class MicroplaneConstModelPTV extends MicroplaneConstModel {
 		c.setZero();
 		IMatrix aux1 = new IMatrix(6, 6);
 		aux1.setZero();
-		IMatrix m = this.getM(cv);
-		double devGrad = this.checkDevLoading(mat, am, cv).getElement(1);
+		double devGrad = this.checkDevLoading(mat, am, cv).getElement(1); 
 		aux1.scale(devGrad, this.mulND(cv));
 		double tanGrad = this.checkTanLoading(mat, am, cv).getElement(3);
-		IMatrix h = this.getH(tanGrad, m.getElement(2, 3), mat, cv);
+		double gama = Math.sqrt(((IVector) cv.get(MicroplaneConstModelPTV.STRAINS)).getElement(2) * ((IVector) cv.get(MicroplaneConstModelPTV.STRAINS)).getElement(2) + ((IVector) cv.get(MicroplaneConstModelPTV.STRAINS)).getElement(3) * ((IVector) cv.get(MicroplaneConstModelPTV.STRAINS)).getElement(3) + ((IVector) cv.get(MicroplaneConstModelPTV.STRAINS)).getElement(4) * ((IVector) cv.get(MicroplaneConstModelPTV.STRAINS)).getElement(4));
+		IMatrix h = this.getH(tanGrad, gama, mat, cv);
 		IMatrix aux2 = this.mulTEtT(h, cv);
 		c.add(aux1, aux2);
 		return c;
@@ -334,38 +333,39 @@ public class MicroplaneConstModelPTV extends MicroplaneConstModel {
 		double volStress = 0.0;
 		double evTan = 0.0;
 		double tol = 700;
-		IMatrix m = this.getM(cv);
-		if ((m.getElement(0, 0) * m.getElement(0, 4) >= 0.0) && ((m.getElement(0, 0) - (Double) cv.get(MicroplaneConstModelPTV.VOLSTRAIN_MAX)) * (m.getElement(0, 0) - (Double) cv.get(MicroplaneConstModelPTV.VOLSTRAIN_MIN)) >= 0.0)) {
-			volStress = am.getDualInternalVariableOperator(mat.getPs(m)).getElement(0, 0) * m.getElement(0, 0);
-			evTan = ((MicroplaneDamageMaterial) mat).getEvo() * ((MicroplaneDamageMaterial) mat).volDamageGrad(0.0, m.getElement(0, 0));
+		double ev = ((IVector) cv.get(MicroplaneConstModelOzboltPTV.STRAINS)).getElement(0);
+		double dEv = ((IVector) cv.get(MicroplaneConstModelOzboltPTV.INC_STRAINS)).getElement(0);
+		if ((ev * dEv >= 0.0) && ((ev - (Double) cv.get(MicroplaneConstModelPTV.VOLSTRAIN_MAX)) * (ev - (Double) cv.get(MicroplaneConstModelPTV.VOLSTRAIN_MIN)) >= 0.0)) {
+			volStress = ((MicroplaneDamageMaterial) mat).getEvo() * ev * ((MicroplaneDamageMaterial) mat).volDamage(0.0, ev);
+			evTan = ((MicroplaneDamageMaterial) mat).getEvo() * ((MicroplaneDamageMaterial) mat).volDamageGrad(0.0, ev);
 		} else {
 			// tension
-			if (m.getElement(0, 0) >= 0.0) {
+			if (ev >= 0.0) {
 				double evsec = (Double) cv.get(MicroplaneConstModelPTV.STRESS_VOLSTRAIN_MAX) / (Double) cv.get(MicroplaneConstModelPTV.VOLSTRAIN_MAX);
-				volStress = evsec * m.getElement(0, 0);
+				volStress = evsec * ev;
 				evTan = evsec;
 			}
 			// compression
-			if (m.getElement(0, 0) < 0.0) {
-				volStress = (Double) cv.get(MicroplaneConstModelPTV.STRESS_VOLSTRAIN_MIN) -  ((MicroplaneDamageMaterial) mat).getEvo() * ((Double) cv.get(MicroplaneConstModelPTV.VOLSTRAIN_MIN) - m.getElement(0, 0));
+			if (ev < 0.0) {
+				volStress = (Double) cv.get(MicroplaneConstModelPTV.STRESS_VOLSTRAIN_MIN) -  ((MicroplaneDamageMaterial) mat).getEvo() * ((Double) cv.get(MicroplaneConstModelPTV.VOLSTRAIN_MIN) - ev);
 				evTan = ((MicroplaneDamageMaterial) mat).getEvo();
 				double h = (Double) cv.get(MicroplaneConstModelPTV.VOLSTRAIN_MIN) - ((Double) cv.get(MicroplaneConstModelPTV.STRESS_VOLSTRAIN_MIN) / ((MicroplaneDamageMaterial) mat).getEvo());
 				if (volStress > 0.0) {
-					double c = Math.pow(Math.abs(m.getElement(0, 0) - h) / ((MicroplaneDamageMaterial) mat).getMaterialValues(MicroplaneMaterial.A1), ((MicroplaneDamageMaterial) mat).getMaterialValues(MicroplaneMaterial.P1));
+					double c = Math.pow(Math.abs(ev - h) / ((MicroplaneDamageMaterial) mat).getMaterialValues(MicroplaneMaterial.A1), ((MicroplaneDamageMaterial) mat).getMaterialValues(MicroplaneMaterial.P1));
 					if (c > tol) {
 						c = tol;
 					}
-					volStress = ((MicroplaneDamageMaterial) mat).getEvo() * (m.getElement(0, 0) - h) * Math.exp(-c);
+					volStress = ((MicroplaneDamageMaterial) mat).getEvo() * (ev - h) * Math.exp(-c);
 					evTan = ((MicroplaneDamageMaterial) mat).getEvo() * Math.exp(-c) - ((MicroplaneDamageMaterial) mat).getEvo() * ((MicroplaneDamageMaterial) mat).getMaterialValues(MicroplaneMaterial.P1) * c * Math.exp(-c);
 				}
 			}
 		}
-		if (m.getElement(0, 0) > (Double) cv.get(MicroplaneConstModelPTV.VOLSTRAIN_MAX)) {
-			cv.put(MicroplaneConstModelPTV.VOLSTRAIN_MAX, m.getElement(0, 0));
+		if (ev > (Double) cv.get(MicroplaneConstModelPTV.VOLSTRAIN_MAX)) {
+			cv.put(MicroplaneConstModelPTV.VOLSTRAIN_MAX, ev);
 			cv.put(MicroplaneConstModelPTV.STRESS_VOLSTRAIN_MAX, volStress);
 		}
-		if (m.getElement(0, 0) < (Double) cv.get(MicroplaneConstModelPTV.VOLSTRAIN_MIN)) {
-			cv.put(MicroplaneConstModelPTV.VOLSTRAIN_MIN, m.getElement(0, 0));
+		if (ev < (Double) cv.get(MicroplaneConstModelPTV.VOLSTRAIN_MIN)) {
+			cv.put(MicroplaneConstModelPTV.VOLSTRAIN_MIN, ev);
 			cv.put(MicroplaneConstModelPTV.STRESS_VOLSTRAIN_MIN, volStress);
 		}
 		volumetric.setElement(0, volStress);
@@ -385,38 +385,39 @@ public class MicroplaneConstModelPTV extends MicroplaneConstModel {
 		double devStress = 0.0;
 		double edTan = 0.0;
 		double tol = 700;
-		IMatrix m = this.getM(cv);
-		if ((m.getElement(1, 0) * m.getElement(1, 4) >= 0.0) && ((m.getElement(1, 0) - (Double) cv.get(MicroplaneConstModelPTV.DEVSTRAIN_MAX)) * (m.getElement(1, 0) - (Double) cv.get(MicroplaneConstModelPTV.DEVSTRAIN_MIN)) >= 0.0)) {
-			devStress = am.getDualInternalVariableOperator(((MicroplaneDamageMaterial) mat).getPs(m)).getElement(1, 1) * m.getElement(1, 0);
-			edTan = ((MicroplaneDamageMaterial) mat).getEdo() * ((MicroplaneDamageMaterial) mat).devDamageGrad(0.0, m.getElement(1, 0));
+		double ed = ((IVector) cv.get(MicroplaneConstModelOzboltPTV.STRAINS)).getElement(1);
+		double dEd = ((IVector) cv.get(MicroplaneConstModelOzboltPTV.INC_STRAINS)).getElement(1);
+		if ((ed * dEd >= 0.0) && ((ed - (Double) cv.get(MicroplaneConstModelPTV.DEVSTRAIN_MAX)) * (ed - (Double) cv.get(MicroplaneConstModelPTV.DEVSTRAIN_MIN)) >= 0.0)) {
+			devStress = ((MicroplaneDamageMaterial) mat).getEdo() * ed * ((MicroplaneDamageMaterial) mat).devDamage(0.0, ed);
+			edTan = ((MicroplaneDamageMaterial) mat).getEdo() * ((MicroplaneDamageMaterial) mat).devDamageGrad(0.0, ed);
 		} else {
 			// tension
-			if (m.getElement(1, 0) >= 0.0) {
+			if (ed >= 0.0) {
 				double edsec = (Double) cv.get(MicroplaneConstModelPTV.STRESS_DEVSTRAIN_MAX) / (Double) cv.get(MicroplaneConstModelPTV.DEVSTRAIN_MAX);
-				devStress = edsec * m.getElement(1, 0);
+				devStress = edsec * ed;
 				edTan = edsec;
 			}
 			// compression
-			if (m.getElement(1, 0) < 0.0) {
-				devStress = (Double) cv.get(MicroplaneConstModelPTV.STRESS_DEVSTRAIN_MIN) -  ((MicroplaneDamageMaterial) mat).getEdo() * ((Double) cv.get(MicroplaneConstModelPTV.DEVSTRAIN_MIN) - m.getElement(1, 0));
+			if (ed < 0.0) {
+				devStress = (Double) cv.get(MicroplaneConstModelPTV.STRESS_DEVSTRAIN_MIN) -  ((MicroplaneDamageMaterial) mat).getEdo() * ((Double) cv.get(MicroplaneConstModelPTV.DEVSTRAIN_MIN) - ed);
 				edTan = ((MicroplaneDamageMaterial) mat).getEdo();
 				double h = (Double) cv.get(MicroplaneConstModelPTV.DEVSTRAIN_MIN) - ((Double) cv.get(MicroplaneConstModelPTV.STRESS_DEVSTRAIN_MIN) / ((MicroplaneDamageMaterial) mat).getEdo());
 				if (devStress > 0.0) {
-					double c = Math.pow(Math.abs(m.getElement(1, 0) - h) / ((MicroplaneDamageMaterial) mat).getMaterialValues(MicroplaneMaterial.A1), ((MicroplaneDamageMaterial) mat).getMaterialValues(MicroplaneMaterial.P1));
+					double c = Math.pow(Math.abs(ed - h) / ((MicroplaneDamageMaterial) mat).getMaterialValues(MicroplaneMaterial.A1), ((MicroplaneDamageMaterial) mat).getMaterialValues(MicroplaneMaterial.P1));
 					if (c > tol) {
 						c = tol;
 					}
-					devStress = ((MicroplaneDamageMaterial) mat).getEdo() * (m.getElement(1, 0) - h) * Math.exp(-c);
+					devStress = ((MicroplaneDamageMaterial) mat).getEdo() * (ed - h) * Math.exp(-c);
 					edTan = ((MicroplaneDamageMaterial) mat).getEdo() * Math.exp(-c) - ((MicroplaneDamageMaterial) mat).getEdo() * ((MicroplaneDamageMaterial) mat).getMaterialValues(MicroplaneMaterial.P1) * c * Math.exp(-c);
 				}
 			}
 		}
-		if (m.getElement(1, 0) > (Double) cv.get(MicroplaneConstModelPTV.DEVSTRAIN_MAX)) {
-			cv.put(MicroplaneConstModelPTV.DEVSTRAIN_MAX, m.getElement(1, 0));
+		if (ed > (Double) cv.get(MicroplaneConstModelPTV.DEVSTRAIN_MAX)) {
+			cv.put(MicroplaneConstModelPTV.DEVSTRAIN_MAX, ed);
 			cv.put(MicroplaneConstModelPTV.STRESS_DEVSTRAIN_MAX, devStress);
 		}
-		if (m.getElement(1, 0) < (Double) cv.get(MicroplaneConstModelPTV.DEVSTRAIN_MIN)) {
-			cv.put(MicroplaneConstModelPTV.DEVSTRAIN_MIN, m.getElement(1, 0));
+		if (ed < (Double) cv.get(MicroplaneConstModelPTV.DEVSTRAIN_MIN)) {
+			cv.put(MicroplaneConstModelPTV.DEVSTRAIN_MIN, ed);
 			cv.put(MicroplaneConstModelPTV.STRESS_DEVSTRAIN_MIN, devStress);
 		}
 		deviatoric.setElement(0, devStress);
@@ -434,46 +435,48 @@ public class MicroplaneConstModelPTV extends MicroplaneConstModel {
 	public IVector checkTanLoading(Material mat, ContinuousPointModel am, HashMap<Object, Object> cv) {
 		double tal, x;
 		double etTan = 0.0;
-		IMatrix m = this.getM(cv);
-		x = ((MicroplaneDamageMaterial) mat).getEto().getElement(0, 0) * m.getElement(2, 3) * ((MicroplaneDamageMaterial) mat).tanDamage(m.getElement(2, 3), m.getElement(0, 0));
+		double ev = ((IVector) cv.get(MicroplaneConstModelOzboltPTV.STRAINS)).getElement(0);
+		double dgama = Math.sqrt(((IVector) cv.get(MicroplaneConstModelPTV.INC_STRAINS)).getElement(2) * ((IVector) cv.get(MicroplaneConstModelPTV.INC_STRAINS)).getElement(2) + ((IVector) cv.get(MicroplaneConstModelPTV.INC_STRAINS)).getElement(3) * ((IVector) cv.get(MicroplaneConstModelPTV.INC_STRAINS)).getElement(3) + ((IVector) cv.get(MicroplaneConstModelPTV.INC_STRAINS)).getElement(4) * ((IVector) cv.get(MicroplaneConstModelPTV.INC_STRAINS)).getElement(4));
+		double gama = Math.sqrt(((IVector) cv.get(MicroplaneConstModelPTV.STRAINS)).getElement(2) * ((IVector) cv.get(MicroplaneConstModelPTV.STRAINS)).getElement(2) + ((IVector) cv.get(MicroplaneConstModelPTV.STRAINS)).getElement(3) * ((IVector) cv.get(MicroplaneConstModelPTV.STRAINS)).getElement(3) + ((IVector) cv.get(MicroplaneConstModelPTV.STRAINS)).getElement(4) * ((IVector) cv.get(MicroplaneConstModelPTV.STRAINS)).getElement(4));
+		x = ((MicroplaneDamageMaterial) mat).getEto().getElement(0, 0) * gama * ((MicroplaneDamageMaterial) mat).tanDamage(gama, ev);
 		IVector constitutive = new IVector(4);
-		if ((m.getElement(2, 3) * m.getElement(2, 4) >= 0.0) && ((m.getElement(2, 3) - (Double) cv.get(MicroplaneConstModelPTV.GAMA_MAX)) * m.getElement(2, 3) >= 0.0)) {
-			tal = ((MicroplaneDamageMaterial) mat).getEto().getElement(0, 0) * m.getElement(2, 3) * ((MicroplaneDamageMaterial) mat).tanDamage(m.getElement(2, 3), m.getElement(0, 0));
-			etTan = ((MicroplaneDamageMaterial) mat).getEto().getElement(0, 0) * ((MicroplaneDamageMaterial) mat).shearDamageGrad(m.getElement(2, 3), m.getElement(0, 0));
-			if (m.getElement(2, 3) == 0.0) {
+		if ((gama * dgama >= 0.0) && ((gama - (Double) cv.get(MicroplaneConstModelPTV.GAMA_MAX)) * gama >= 0.0)) {
+			tal = ((MicroplaneDamageMaterial) mat).getEto().getElement(0, 0) * gama * ((MicroplaneDamageMaterial) mat).tanDamage(gama, ev);
+			etTan = ((MicroplaneDamageMaterial) mat).getEto().getElement(0, 0) * ((MicroplaneDamageMaterial) mat).shearDamageGrad(gama, ev);
+			if (gama == 0.0) {
 				constitutive.setElement(0, 0.0);
 				constitutive.setElement(1, 0.0);
 				constitutive.setElement(2, 0.0);
 			} else {
-				constitutive.setElement(0, tal / m.getElement(2, 3));
-				constitutive.setElement(1, tal / m.getElement(2, 3));
-				constitutive.setElement(2, tal / m.getElement(2, 3));
+				constitutive.setElement(0, tal / gama);
+				constitutive.setElement(1, tal / gama);
+				constitutive.setElement(2, tal / gama);
 			}
 		} else {
-			tal = (Double) cv.get(MicroplaneConstModelPTV.TAL_GAMA_PREVIOUS) +  ((MicroplaneDamageMaterial) mat).getEto().getElement(0, 0) * (m.getElement(2, 3) - (Double) cv.get(MicroplaneConstModelPTV.GAMA_PREVIOUS));
+			tal = (Double) cv.get(MicroplaneConstModelPTV.TAL_GAMA_PREVIOUS) +  ((MicroplaneDamageMaterial) mat).getEto().getElement(0, 0) * (gama - (Double) cv.get(MicroplaneConstModelPTV.GAMA_PREVIOUS));
 			etTan = ((MicroplaneDamageMaterial) mat).getEto().getElement(0, 0);
 			if (tal < 0.0) {
 				tal = 0.0;
 				etTan = 0.0;
 			}
 			if (tal > x) {
-				cv.put(MicroplaneConstModelPTV.GAMA_MAX, m.getElement(2, 3));
+				cv.put(MicroplaneConstModelPTV.GAMA_MAX, gama);
 				tal = x;
 			}
-			if (m.getElement(2, 3) == 0.0) {
+			if (gama == 0.0) {
 				constitutive.setElement(0, 0.0);
 				constitutive.setElement(1, 0.0);
 				constitutive.setElement(2, 0.0);
 			} else {
-				constitutive.setElement(0, tal / m.getElement(2, 3));
-				constitutive.setElement(1, tal / m.getElement(2, 3));
-				constitutive.setElement(2, tal / m.getElement(2, 3));
+				constitutive.setElement(0, tal / gama);
+				constitutive.setElement(1, tal / gama);
+				constitutive.setElement(2, tal / gama);
 			}
 		}
-		if (m.getElement(2, 3) > (Double) cv.get(MicroplaneConstModelPTV.GAMA_MAX)) {
-			cv.put(MicroplaneConstModelPTV.GAMA_MAX, m.getElement(2, 3));
+		if (gama > (Double) cv.get(MicroplaneConstModelPTV.GAMA_MAX)) {
+			cv.put(MicroplaneConstModelPTV.GAMA_MAX, gama);
 		}
-		cv.put(MicroplaneConstModelPTV.GAMA_PREVIOUS, m.getElement(2, 3));
+		cv.put(MicroplaneConstModelPTV.GAMA_PREVIOUS, gama);
 		cv.put(MicroplaneConstModelPTV.TAL_GAMA_PREVIOUS, tal);
 		constitutive.setElement(3, etTan);
 		return constitutive;
