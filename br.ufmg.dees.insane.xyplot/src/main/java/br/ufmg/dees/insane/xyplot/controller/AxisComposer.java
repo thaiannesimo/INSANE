@@ -30,7 +30,8 @@ import java.awt.Dimension;
 import java.awt.Graphics2D;
 import java.awt.Point;
 import java.awt.geom.Point2D;
-import java.text.NumberFormat;
+import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.commons.controller.Composable;
@@ -49,7 +50,6 @@ import br.ufmg.dees.insane.xyplot.view.XYPlotViewState;
 /**
  * Axis Composer.
  * @author Samuel Penna
- *
  */
 public class AxisComposer implements Composable {
 
@@ -107,7 +107,6 @@ public class AxisComposer implements Composable {
 		Draw draw;
 		//*********** Draws the X axis ***********************************************
 		MarkDraw md = new MarkDraw();
-		//Rectangle2D lim = ((XYPlotViewState)this.view.getViewState()).getLimits();
 		g.setStroke(new BasicStroke(2.0f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
 		if (((XYPlotViewState) this.view.getViewState()).getXAxisViewState().isAxisOn()) {
 			g.setColor(((XYPlotViewState) this.view.getViewState()).getXAxisViewState().getAxisColor());
@@ -115,11 +114,23 @@ public class AxisComposer implements Composable {
 
 			// Draw the X axis marks //
 			if (((XYPlotViewState) this.view.getViewState()).getXAxisViewState().isMarksOn()) {
-				NumberFormat nf = NumberFormat.getNumberInstance();
-				nf.setMaximumFractionDigits(((XYPlotViewState) this.view.getViewState()).getPrecision());
+				DecimalFormat nf = new DecimalFormat();
+				DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+				fsym.setDecimalSeparator('.');
+				nf.setDecimalFormatSymbols(fsym);
+				
 				double stepX = this.axis.get(0).getMainMark();
 				double x = this.axis.get(0).getP1().getX();
 				double y = this.axis.get(0).getP1().getY();
+				double xe = this.axis.get(0).getP2().getX();
+				double ye = this.axis.get(0).getP2().getY();
+				
+				if (xe < 0.0001 || xe > 1000) {
+					nf.applyPattern("0.0########E0");
+				}
+				nf.setMinimumFractionDigits(((XYPlotViewState) this.view.getViewState()).getPrecision());
+				nf.setMaximumFractionDigits(((XYPlotViewState) this.view.getViewState()).getPrecision());
+				
 				if (stepX == 0) {
 					stepX = Math.abs((this.axis.get(0).getP2().getX() - this.axis.get(0).getP1().getX()) / 10);
 				}
@@ -269,8 +280,6 @@ public class AxisComposer implements Composable {
 					}
 				}
 
-				double xe = this.axis.get(0).getP2().getX();
-				double ye = this.axis.get(0).getP2().getY();
 				g.setColor(((XYPlotViewState) this.view.getViewState()).getXAxisViewState().getAxisColor());
 				Point loca = ((XYPlotView) this.view).getDrawingArea().getViewPoint(xe, ye);
 				md.setLabelColor(((XYPlotViewState) this.view.getViewState()).getXAxisViewState().getAxisColor());
@@ -316,11 +325,23 @@ public class AxisComposer implements Composable {
 			// Draw Y axis marks//
 
 			if (((XYPlotViewState) this.view.getViewState()).getYAxisViewState().isMarksOn()) {
-				NumberFormat nf = NumberFormat.getNumberInstance();
-				nf.setMaximumFractionDigits(((XYPlotViewState) this.view.getViewState()).getPrecision());
+				DecimalFormat nf = new DecimalFormat();
+				DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+				fsym.setDecimalSeparator('.');
+				nf.setDecimalFormatSymbols(fsym);
+				
 				double stepY = this.axis.get(1).getMainMark();
 				double x = this.axis.get(1).getP1().getX();
 				double y = this.axis.get(1).getP1().getY();
+				double xe = this.axis.get(1).getP2().getX();
+				double ye = this.axis.get(1).getP2().getY();
+				
+				if (ye < 0.0001 || ye > 1000) {
+					nf.applyPattern("0.0########E0");
+				}
+				nf.setMinimumFractionDigits(((XYPlotViewState) this.view.getViewState()).getPrecision());
+				nf.setMaximumFractionDigits(((XYPlotViewState) this.view.getViewState()).getPrecision());
+				
 				if (stepY == 0) {
 					stepY = Math.abs((this.axis.get(1).getP2().getY() - this.axis.get(1).getP1().getY()) / 10);
 				}
@@ -464,8 +485,6 @@ public class AxisComposer implements Composable {
 					}
 				}
 
-				double xe = this.axis.get(1).getP2().getX();
-				double ye = this.axis.get(1).getP2().getY();
 				g.setColor(((XYPlotViewState) this.view.getViewState()).getYAxisViewState().getAxisColor());
 				Point loca = ((XYPlotView) this.view).getDrawingArea().getViewPoint(xe, ye);
 				md.setLabelColor(((XYPlotViewState) this.view.getViewState()).getYAxisViewState().getAxisColor());

@@ -24,7 +24,7 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package br.ufmg.dees.insane.persistence.LearnPersistence;
+package br.ufmg.dees.insane.persistence.learnPersistence;
 
 import java.io.FileOutputStream;
 import java.io.OutputStream;
@@ -777,7 +777,7 @@ public class LearnPersistenceAsXML implements Persistence, Observer {
 		ArrayList<Element> elementsSelection = new ArrayList<Element>();
 		for (int count = 0; count < elementsToReport.size(); count++) {
 			if (elementsToReport.get(count) instanceof Element) {
-				elementsSelection.add((Element) elementsToReport.get(count));
+				elementsSelection.add(elementsToReport.get(count));
 			}
 		}
 

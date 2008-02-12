@@ -438,7 +438,7 @@ public class XYPlotController extends Controller {
 		// sets the general view
 		XYPlotViewState vs = ((XYPlotViewState) this.view.getViewState());
 		vs.setLimits(lim);
-		vs.setPrecision(4);
+		vs.setPrecision(2);
 		vs.setBgcolor(Color.WHITE);
 		view.getDrawingArea().setGrid(false);
 
