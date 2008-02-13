@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -30,20 +30,20 @@ import java.util.ArrayList;
 
 import br.ufmg.dees.insane.model.prep.mesh.material.MeshMaterial;
 
-/** 
- * A class representing a MeshLayersSection
+/**
+ * A class representing a MeshLayersSection.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 30/10/2006
  */
 public class MeshLayersSection extends MeshSection implements Serializable {
 
-	private static final long serialVersionUID = 1L;
-	
-	private double b = 1.0;
-	
-	private ArrayList<Double> h_layers = new ArrayList<Double>();
-	
-	private ArrayList<MeshMaterial> layerMaterial = new ArrayList<MeshMaterial>();
+	private static final long		serialVersionUID	= 1L;
+
+	private double					b					= 1.0;
+
+	private ArrayList<Double>		hLayers				= new ArrayList<Double>();
+
+	private ArrayList<MeshMaterial>	layerMaterial		= new ArrayList<MeshMaterial>();
 
 	/**
 	 * @return the b
@@ -62,15 +62,15 @@ public class MeshLayersSection extends MeshSection implements Serializable {
 	/**
 	 * @return the h_layers
 	 */
-	public ArrayList<Double> getH_layers() {
-		return h_layers;
+	public ArrayList<Double> getHLayers() {
+		return hLayers;
 	}
 
 	/**
-	 * @param h_layers the h_layers to set
+	 * @param hlayers the hlayers to set
 	 */
-	public void setH_layers(ArrayList<Double> h_layers) {
-		this.h_layers = h_layers;
+	public void setHLayers(ArrayList<Double> hlayers) {
+		this.hLayers = hlayers;
 	}
 
 	/**
@@ -86,7 +86,4 @@ public class MeshLayersSection extends MeshSection implements Serializable {
 	public void setLayerMaterial(ArrayList<MeshMaterial> layerMaterial) {
 		this.layerMaterial = layerMaterial;
 	}
-	
-	
-
 }

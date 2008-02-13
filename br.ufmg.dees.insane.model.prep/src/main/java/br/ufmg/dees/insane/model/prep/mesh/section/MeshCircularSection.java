@@ -1,4 +1,3 @@
-
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
@@ -24,21 +23,20 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-
 package br.ufmg.dees.insane.model.prep.mesh.section;
 
 import java.io.Serializable;
 
-/** 
- * A class representing a MeshCircularSection
+/**
+ * A class representing a MeshCircularSection.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 30/10/2006
  */
+
 public class MeshCircularSection extends MeshSection implements Serializable {
 
-	private static final long serialVersionUID = 1L;
-	
-	private double raio;
+	private static final long	serialVersionUID	= 1L;
+	private double				raio;
 
 	/**
 	 * @return the raio
@@ -54,37 +52,23 @@ public class MeshCircularSection extends MeshSection implements Serializable {
 		this.raio = raio;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.prep.mesh.section.MeshSection#getArea()
-	 */
-	public double getArea()
-	{
-	    return Math.PI * raio * raio;
+	/** {@inheritDoc} */
+	public double getArea() {
+		return Math.PI * raio * raio;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.prep.mesh.section.MeshSection#getIx()
-	 */
-	public double getIx()
-	{
-		return Math.PI * Math.pow(raio,4) / 2;
+	/** {@inheritDoc} */
+	public double getIx() {
+		return Math.PI * Math.pow(raio, 4) / 2;
 	}
-	  
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.prep.mesh.section.MeshSection#getIy()
-	 */
-	public double getIy()
-	{
-	    return Math.PI * Math.pow(raio,4) / 4;
-	} 
-	
+	/** {@inheritDoc} */
+	public double getIy() {
+		return Math.PI * Math.pow(raio, 4) / 4;
+	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.prep.mesh.section.MeshSection#getIz()
-	 */
-	public double getIz()
-	{
-	    return Math.PI * Math.pow(raio,4) / 4;
-	}	
+	/** {@inheritDoc} */
+	public double getIz() {
+		return Math.PI * Math.pow(raio, 4) / 4;
+	}
 }

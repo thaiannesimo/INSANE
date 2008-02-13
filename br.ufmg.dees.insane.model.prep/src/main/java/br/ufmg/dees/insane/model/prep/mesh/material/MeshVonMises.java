@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -29,7 +29,7 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 /** 
- * A class representing Material's Von Mises 
+ * A class representing Material's Von Mises.
  * @author Jamile Fuina, Flavio Fonseca
  * @since 04/10/2005, last modified September 2007
  */
@@ -41,7 +41,10 @@ public class MeshVonMises extends MeshMaterial implements Serializable {
 	/** The isotropic hardening modulus of this Material.*/
 	public static final String HARDENING_MODULUS = "HARDENING_MODULUS";
 	
-	
+	/**
+	 * 
+	 * Default constructor.
+	 */
 	public MeshVonMises() {
 	}
 
@@ -49,10 +52,14 @@ public class MeshVonMises extends MeshMaterial implements Serializable {
 	 * Constructs a Von Mises Material and sets its type to "VonMises",
 	 * its elasticity modulus to elast, its poisson ratio to ni, 
 	 * its yielding stress to fy and its hardening modulus to hardening.
+	 * @param elast elast
+	 * @param hardening hardening
+	 * @param ni ni
+	 * @param fy fy
 	 */
 	public MeshVonMises(double elast, double hardening, double ni, double fy) {
-		label = "VonMises";
-		this.materialValues = new HashMap<String, Double>(4);
+		this.setLabel("VonMises");
+		this.setMaterialValues(new HashMap<String, Double>(4));
 		this.setMaterialValues(MeshVonMises.ELASTICITY, elast);
 		this.setMaterialValues(MeshVonMises.HARDENING_MODULUS, hardening);
 		this.setMaterialValues(MeshVonMises.POISSON, ni);

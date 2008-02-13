@@ -83,7 +83,7 @@ public class ExitCommand implements Command {
 	{
 		MeshPrepModel model;
 		
-	    ListIterator<MeshPrepModel> iterator = ModelList.meshModelList.listIterator();
+	    ListIterator<MeshPrepModel> iterator = ModelList.getMeshModelList().listIterator();
 	    while (iterator.hasNext())
 	    {
 	    	model = iterator.next();  

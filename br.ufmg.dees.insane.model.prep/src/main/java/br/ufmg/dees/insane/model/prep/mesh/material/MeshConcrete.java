@@ -7,7 +7,7 @@
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -38,31 +38,31 @@ public class MeshConcrete extends MeshMaterial implements Serializable {
 	private static final long serialVersionUID = 1L;
 
 	/** The Concrete Fck (MPa). */
-	public static final String Fck = "Fck";
+	public static final String F_CK = "Fck";
 	
 	/** The Concrete Fc. */
-	public static final String Fc= "Fc";
+	public static final String F_C = "Fc";
 
 	/** The Concrete crushing limit. */
-	public static final String Ec0 = "Ec0";
+	public static final String E_C0 = "Ec0";
 	
 	/** The Concrete Fcm. */
-	public static final String Fcm = "Fcm";
+	public static final String F_CM = "Fcm";
 
 	/** The Concrete Ecm. */
-	public static final String Ecm = "Ecm";
+	public static final String E_CM = "Ecm";
 
 	/** The Concrete Dc1. */
-	public static final String Dc1 = "Dc1";
+	public static final String D_C1 = "Dc1";
 
 	/** The Concrete Dcu. */
-	public static final String Dcu = "Dcu";
+	public static final String D_CU = "Dcu";
 	
 	/** The initial modulus of elasticity of this Material.*/
 	public static final String E0 = "E0";
 	
 	/** The deformation relative to maximum compression stress of this Material.*/
-	public static final String EpsilonC = "EpsilonC";
+	public static final String EPSILON_C = "EpsilonC";
 
 	/** The modulus of Poisson of this Material.*/
 	public static final String POISSON = "POISSON";
@@ -71,16 +71,17 @@ public class MeshConcrete extends MeshMaterial implements Serializable {
 	public static final String BETA = "BETA";
 		
 	/**The tension resistance limit of this Material .*/
-	public static final String Ft = "Ft";
+	public static final String F_T = "Ft";
 	
 	/**The fracture energy of this Material .*/
-	public static final String gf = "gf";
+	public static final String GF = "gf";
 	
 	/** The modulus of elasticity of compression descending branch of this Material.*/
-	public static final String Es = "Es";
+	public static final String E_S = "Es";
 	
-	public static final String ec = "ec";
-    public static final String et = "et";
-    
-		
+	/** The Ec of this Material.*/
+	public static final String E_C = "ec";
+	
+	/** The Et of this Material.*/
+    public static final String E_T = "et";
 }

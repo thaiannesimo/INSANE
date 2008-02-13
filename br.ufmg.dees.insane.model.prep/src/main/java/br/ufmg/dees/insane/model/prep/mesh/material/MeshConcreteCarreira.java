@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -29,7 +29,7 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 /** 
- * A class representing ConcreteCarreira
+ * A class representing ConcreteCarreira.
  * @author Marcos Fonseca, Flavio Fonseca
  * @since 26/03/2006, last modified September 2007
  */
@@ -39,15 +39,22 @@ public class MeshConcreteCarreira extends MeshConcrete implements Serializable {
 
 	/**
 	 * Constructs a Concrete Carreira Material and sets its keys.
+	 * @param e0 e0
+	 * @param fc fc
+	 * @param ec ec
+	 * @param ft ft
+	 * @param et et
+	 * @param ni ni
+	 * @param shearfactor shearfactor
 	 */
-	public MeshConcreteCarreira(double E0, double Fc, double ec, double Ft, double et, double ni, double shearfactor) {
-		this.label="ConcreteCarreira";
-		this.materialValues = new HashMap<String, Double>(7,1);
-		this.setMaterialValues(MeshConcrete.E0, E0);
-		this.setMaterialValues(MeshConcrete.Fc, Fc);
-		this.setMaterialValues(MeshConcrete.ec, ec);
-		this.setMaterialValues(MeshConcrete.Ft, Ft);
-		this.setMaterialValues(MeshConcrete.et, et);
+	public MeshConcreteCarreira(double e0, double fc, double ec, double ft, double et, double ni, double shearfactor) {
+		this.setLabel("ConcreteCarreira");
+		this.setMaterialValues(new HashMap<String, Double>(7, 1)); 
+		this.setMaterialValues(MeshConcrete.E0, e0);
+		this.setMaterialValues(MeshConcrete.F_C, fc);
+		this.setMaterialValues(MeshConcrete.E_C, ec);
+		this.setMaterialValues(MeshConcrete.F_T, ft);
+		this.setMaterialValues(MeshConcrete.E_T, et);
 		this.setMaterialValues(MeshMaterial.POISSON, ni);
 		this.setMaterialValues(MeshMaterial.SHEAR_FACTOR, shearfactor);
 	}	

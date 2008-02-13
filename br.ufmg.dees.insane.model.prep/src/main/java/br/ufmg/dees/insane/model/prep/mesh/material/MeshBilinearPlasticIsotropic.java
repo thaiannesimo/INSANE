@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -29,7 +29,7 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 /** 
- * A class representing BilinearPlasticIsotropic
+ * A class representing BilinearPlasticIsotropic.
  * @author Marcos Fonseca, Flavio Fonseca
  * @since 13/06/2005, last modified September 2007
  */
@@ -41,10 +41,15 @@ public class MeshBilinearPlasticIsotropic extends MeshMaterial implements Serial
 	 * Constructs a Bilinear Plastic Isotropic Material and sets its type to
 	 * "BilinearPlasticIsotropic", its elasticity modulus to elast, its poisson
 	 * ratio to ni, its shear modulus to shearmod and its THERMAL_COEFF.
+	 * @param elast The elast
+	 * @param shearmod The shearmod
+	 * @param ni The ni
+	 * @param fy The fy
+	 * @param thermalcoeff The thermalcoeff
 	 */
-	public MeshBilinearPlasticIsotropic(double elast, double shearmod, double ni, double fy, double thermalcoeff){
-		label = "BilinearPlasticIsotropic";
-		this.materialValues = new HashMap<String, Double>(5);
+	public MeshBilinearPlasticIsotropic(double elast, double shearmod, double ni, double fy, double thermalcoeff) {
+		this.setLabel("BilinearPlasticIsotropic");
+		this.setMaterialValues(new HashMap<String, Double>(5));
 		this.setMaterialValues(MeshMaterial.ELASTICITY, elast);
 		this.setMaterialValues(MeshMaterial.SHEAR_MODULUS, shearmod);
 		this.setMaterialValues(MeshMaterial.POISSON, ni);

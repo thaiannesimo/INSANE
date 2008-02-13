@@ -122,10 +122,10 @@ public final class GeoModelListDialog extends JDialog implements ActionListener{
 
         this.setTitle(bundle.getString("dlgMdlSelect_msg1"));
 
-        if (ModelList.geoModelList.size() == 0)
+        if (ModelList.getGeoModelList().size() == 0)
         	current = null;
         else
-        	current = ModelList.geoModelList.get(0);
+        	current = ModelList.getGeoModelList().get(0);
         
         initialize();
     }
@@ -173,7 +173,7 @@ public final class GeoModelListDialog extends JDialog implements ActionListener{
 						if(panelModelList.getSelectedValues().length!=0)
 					    {
 							int i = panelModelList.getSelectedIndex();
-					        current = ModelList.geoModelList.get(i);
+					        current = ModelList.getGeoModelList().get(i);
 					        updateModelViewsNames();
 					        panelModelList.repaint();
 							panelViewList.setListData(modelViewsName);
@@ -317,10 +317,10 @@ public final class GeoModelListDialog extends JDialog implements ActionListener{
     	{
     		closeModel(current);
 
-    		if (ModelList.geoModelList.size() == 0)
+    		if (ModelList.getGeoModelList().size() == 0)
     			current = null;
     		else
-    			current = ModelList.geoModelList.get(0);
+    			current = ModelList.getGeoModelList().get(0);
 
     		updateModelNames();
     		panelModelList.setListData(modelNames);
@@ -362,7 +362,7 @@ public final class GeoModelListDialog extends JDialog implements ActionListener{
 			GeoPrepModel geoModel = new GeoPrepModel();
 			geoModel.setName(modelName);
 			
-			ModelList.geoModelList.add(geoModel);
+			ModelList.getGeoModelList().add(geoModel);
 
 			// Making the Internal Frame.
 			InternalInterfaceGeo newIntFrame = new InternalInterfaceGeo();
@@ -453,7 +453,7 @@ public final class GeoModelListDialog extends JDialog implements ActionListener{
     /** It's update the name of the Models. */
     private void updateModelNames()
     {    	    	
-    	   ArrayList<GeoPrepModel> modelList = ModelList.geoModelList;
+    	   ArrayList<GeoPrepModel> modelList = ModelList.getGeoModelList();
            
            nModels = modelList.size();
            modelNames = new String[nModels];
@@ -545,7 +545,7 @@ public final class GeoModelListDialog extends JDialog implements ActionListener{
     		}
     	}
     	model.deleteObservers();
-    	ModelList.geoModelList.remove(model);
+    	ModelList.getGeoModelList().remove(model);
 
     	frame.getDesktop().repaint();
     	frame.getStatusBar().addText("The model  [ " + model.getName() + " ]  was closed.");
@@ -562,7 +562,7 @@ public final class GeoModelListDialog extends JDialog implements ActionListener{
     		}
     	}
 
-    	if (ModelList.geoModelList.size() == 0)
+    	if (ModelList.getGeoModelList().size() == 0)
     	{
     		frame.getStatusBar().disableStateButtons();
     		frame.getItemClose().setCommand(new DoesNothingCommand());

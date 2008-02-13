@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -29,7 +29,7 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 /** 
- * A class representing LinearElasticIsotropic
+ * A class representing LinearElasticIsotropic.
  * @author Marcos Fonseca, Flavio Fonseca
  * @since 04/05/2005, last modified September 2007
  */
@@ -37,6 +37,10 @@ public class MeshLinearElasticIsotropic extends  MeshMaterial implements Seriali
 
 	private static final long serialVersionUID = 1L;
 	
+	/**
+	 * 
+	 * Default constructor.
+	 */
 	public MeshLinearElasticIsotropic() {
 	}
 
@@ -45,10 +49,15 @@ public class MeshLinearElasticIsotropic extends  MeshMaterial implements Seriali
 	 * Constructs a Linear Elastic Isotropic Material and sets its label to 
 	 * "LinearElasticIsotropic", its elasticity modulus to elast, its poisson 
 	 * ratio to ni, its shear modulus to shearmod, its SHEAR_FACTOR and its THERMAL_COEFF.
+	 * @param elast elast
+	 * @param shearmod shearmod
+	 * @param ni ni
+	 * @param shearfactor shearfactor
+	 * @param thermalcoeff thermalcoeff
 	 */
 	public MeshLinearElasticIsotropic(double elast, double shearmod, double ni, double shearfactor, double thermalcoeff) {
-		this.label = "LinearElasticIsotropic";
-		this.materialValues = new HashMap<String, Double>(8);
+		this.setLabel("LinearElasticIsotropic");
+		this.setMaterialValues(new HashMap<String, Double>(8));
 		this.setMaterialValues(MeshMaterial.ELASTICITY, elast);
 		this.setMaterialValues(MeshMaterial.SHEAR_MODULUS, shearmod);
 		this.setMaterialValues(MeshMaterial.POISSON, ni);

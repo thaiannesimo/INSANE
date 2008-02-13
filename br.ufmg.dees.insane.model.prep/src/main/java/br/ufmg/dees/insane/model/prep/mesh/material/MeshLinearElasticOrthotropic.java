@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -29,7 +29,7 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 /** 
- * A class representing LinearElasticOrthotropic
+ * A class representing LinearElasticOrthotropic.
  * @author Marcos Fonseca, Flavio Fonseca, Ramon P Silva
  * @since 04/05/2005, last modified September 2007
  */
@@ -43,19 +43,30 @@ public class MeshLinearElasticOrthotropic extends MeshMaterial implements Serial
 	 * E_{1, 2, 3}, its poisson ratio {12, 13, 23} to nu_{12, 13, 23},
 	 * its shear modulus {12, 13, 23} to G_{12, 13, 23}, its THERMAL_COEFF,
 	 * and its SHEAR_FACTOR.
+	 * @param e1 e1
+	 * @param e2 e2
+	 * @param e3 e3
+	 * @param nu12 nu12
+	 * @param nu13 nu13
+	 * @param nu23 nu23
+	 * @param g12 g12
+	 * @param g13 g13
+	 * @param g23 g23
+	 * @param thermalcoeff thermalcoeff
+	 * @param shearfactor shearfactor
 	 */
-	public MeshLinearElasticOrthotropic(double E1, double E2, double E3, double nu12, double nu13, double nu23, double G12, double G13, double G23, double thermalcoeff, double shearfactor) {
-		this.label = "LinearElasticOrthotropic";
-		this.materialValues = new HashMap<String, Double>(11);
-		this.setMaterialValues(MeshMaterial.ELASTICITY, E1);
-		this.setMaterialValues(MeshMaterial.ELASTICITY22, E2);
-		this.setMaterialValues(MeshMaterial.ELASTICITY33, E3);
+	public MeshLinearElasticOrthotropic(double e1, double e2, double e3, double nu12, double nu13, double nu23, double g12, double g13, double g23, double thermalcoeff, double shearfactor) {
+		this.setLabel("LinearElasticOrthotropic");
+		this.setMaterialValues(new HashMap<String, Double>(11));
+		this.setMaterialValues(MeshMaterial.ELASTICITY, e1);
+		this.setMaterialValues(MeshMaterial.ELASTICITY22, e2);
+		this.setMaterialValues(MeshMaterial.ELASTICITY33, e3);
 		this.setMaterialValues(MeshMaterial.POISSON12, nu12);
 		this.setMaterialValues(MeshMaterial.POISSON13, nu13);
 		this.setMaterialValues(MeshMaterial.POISSON23, nu23);
-		this.setMaterialValues(MeshMaterial.SHEAR_MODULUS, G12);
-		this.setMaterialValues(MeshMaterial.SHEAR_MODULUS13, G13);
-		this.setMaterialValues(MeshMaterial.SHEAR_MODULUS23, G23);
+		this.setMaterialValues(MeshMaterial.SHEAR_MODULUS, g12);
+		this.setMaterialValues(MeshMaterial.SHEAR_MODULUS13, g13);
+		this.setMaterialValues(MeshMaterial.SHEAR_MODULUS23, g23);
 		this.setMaterialValues(MeshMaterial.THERMAL_COEFF, thermalcoeff);
 		this.setMaterialValues(MeshMaterial.SHEAR_FACTOR, shearfactor);
 	}

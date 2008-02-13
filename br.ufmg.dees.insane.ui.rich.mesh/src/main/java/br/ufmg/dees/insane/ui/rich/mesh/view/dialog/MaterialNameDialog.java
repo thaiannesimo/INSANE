@@ -23,7 +23,7 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
  * @since 29/09/2007
  * @version 04/10/2007
  */
-public class MaterialNameDialog extends JDialog implements ActionListener{    
+public class MaterialNameDialog extends JDialog implements ActionListener {    
         
 //-----------------------------------------------------------------------------
 // Fields
@@ -32,10 +32,10 @@ public class MaterialNameDialog extends JDialog implements ActionListener{
 	private static final long serialVersionUID = 1L;
 	public static final int OK_OPTION = 0;
     public static final int CANCEL_OPTION = 1;
-    private JButton btn_Ok, btn_Cancel;
+    private JButton btnOk, btnCancel;
     private boolean existName;
-    private int option_Button = CANCEL_OPTION;
-    private JTextField txtf_Name;
+    private int optionButton = CANCEL_OPTION;
+    private JTextField txtfName;
     private Container container;
     private ResourceBundle bundle;
     private String[] materialNames;
@@ -78,19 +78,19 @@ public class MaterialNameDialog extends JDialog implements ActionListener{
         //----------------------------------------------------------------------
         // TextFields
         int next = (materialNames.length + 1);
-        txtf_Name = new JTextField("M" + next + "-" + currentMatMedia);
-        this.setDimensionComponent(txtf_Name, dimTxtFields);
+        txtfName = new JTextField("M" + next + "-" + currentMatMedia);
+        this.setDimensionComponent(txtfName, dimTxtFields);
         
         //----------------------------------------------------------------------
         // Buttons
-        btn_Ok = new JButton(bundle.getString("btnOk"));
-        this.setDimensionComponent(btn_Ok, dimButtons);
-        btn_Ok.addActionListener(this);
+        btnOk = new JButton(bundle.getString("btnOk"));
+        this.setDimensionComponent(btnOk, dimButtons);
+        btnOk.addActionListener(this);
 
-        btn_Cancel = new JButton(bundle.getString("btnCancel"));
-        this.setDimensionComponent(btn_Cancel, dimButtons);
-        btn_Cancel.addActionListener(this);
-        getRootPane().setDefaultButton(btn_Cancel);
+        btnCancel = new JButton(bundle.getString("btnCancel"));
+        this.setDimensionComponent(btnCancel, dimButtons);
+        btnCancel.addActionListener(this);
+        getRootPane().setDefaultButton(btnCancel);
         
         //----------------------------------------------------------------------
         // Panels
@@ -98,13 +98,13 @@ public class MaterialNameDialog extends JDialog implements ActionListener{
         panel1.setLayout(new FlowLayout(FlowLayout.LEFT));
         this.setDimensionComponent(panel1, dimPanel);
         panel1.add(lblName);
-        panel1.add(txtf_Name);
+        panel1.add(txtfName);
 
         JPanel panelButtons = new JPanel();
         panelButtons.setLayout(new FlowLayout(FlowLayout.CENTER, 15 , 0));
         this.setDimensionComponent(panelButtons, dimPanel);
-        panelButtons.add(btn_Ok);
-        panelButtons.add(btn_Cancel);
+        panelButtons.add(btnOk);
+        panelButtons.add(btnCancel);
         
         //----------------------------------------------------------------------
         // The Container
@@ -130,7 +130,7 @@ public class MaterialNameDialog extends JDialog implements ActionListener{
   	/** Returns the name. */
     public String getName()
     {
-    	return this.txtf_Name.getText();
+    	return this.txtfName.getText();
     }
    
 //  ****************************************************************************
@@ -138,7 +138,7 @@ public class MaterialNameDialog extends JDialog implements ActionListener{
     /** Returns the option_button. */
     public int getOptionButton()
     {
-    	return this.option_Button;
+    	return this.optionButton;
     }     
 
 //  ****************************************************************************
@@ -146,12 +146,12 @@ public class MaterialNameDialog extends JDialog implements ActionListener{
     /** The actionPerformed method. */
     public void actionPerformed(ActionEvent e) {
         
-        if(e.getSource() == btn_Ok)
+        if(e.getSource() == btnOk)
         {
         	if (nameExist() == false)
         	{
     			this.setVisible(false);
-    			this.option_Button = OK_OPTION;	
+    			this.optionButton = OK_OPTION;	
         	}
         	else
         		this.setVisible(true);
@@ -159,7 +159,7 @@ public class MaterialNameDialog extends JDialog implements ActionListener{
         else
         {
         	this.setVisible(false);
-        	this.option_Button = CANCEL_OPTION;
+        	this.optionButton = CANCEL_OPTION;
         }  
     }
     
@@ -177,7 +177,7 @@ public class MaterialNameDialog extends JDialog implements ActionListener{
     		{
     			String name = materialNames[i];
     			
-    			if ( name.equalsIgnoreCase(txtf_Name.getText()) )
+    			if ( name.equalsIgnoreCase(txtfName.getText()) )
     			{
     				
     				String message = bundle.getString("dlgMaterial_msg10");

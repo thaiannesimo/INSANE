@@ -114,7 +114,7 @@ public class OpenCommand implements Command {
 			GeoPrepModel modelToOpen = (GeoPrepModel) fileSaved.getModel();
 			Boolean modelIsOpen = false;
 
-			ListIterator<GeoPrepModel> it = ModelList.geoModelList.listIterator();
+			ListIterator<GeoPrepModel> it = ModelList.getGeoModelList().listIterator();
 			while (it.hasNext()) {
 				GeoPrepModel mdlOpened = it.next();
 				if (modelToOpen.getName().equals(mdlOpened.getName())) {
@@ -140,7 +140,7 @@ public class OpenCommand implements Command {
 				modelToOpen.setHasFile(true);
 				modelToOpen.setPath(fileChooser.getSelectedFile().getPath());
 
-				ModelList.geoModelList.add(modelToOpen);
+				ModelList.getGeoModelList().add(modelToOpen);
 				frame.nothingToUndo();
 				frame.nothingToRedo();
 				intFrame.getView().getViewState().setLimits(intFrame.getView().getViewState().getInitialLimits());

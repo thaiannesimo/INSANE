@@ -37,61 +37,63 @@ import br.ufmg.dees.insane.model.prep.mesh.material.MeshMaterial;
 
 public class MeshSection implements Serializable {
 
-	private static final long serialVersionUID = 1L;
-	
+	private static final long	serialVersionUID	= 1L;
+
 	/** The label of this Section. */
-	private String label;
-	
+	private String	label;
+
 	/** The type of this Section. */
-	private String sectionType;
-	
-	
-	/** The material of this Section.*/
+	private String	sectionType;
+
+	/** The material of this Section. */
 	private MeshMaterial material;
 
 	/** The area of this Section. */
 	private double area = 1.0;
 
-	/** 
-	 * The moment of inertia about the local X axis of this Section.
-	 * It is also known as the torsional moment of the Section.
+	/**
+	 * The moment of inertia about the local X axis of this Section. It is also
+	 * known as the torsional moment of the Section.
 	 */
-	private double ix = 1.0;
+	private double	ix	= 1.0;
 
-	/** The moment of inertia about the local Y axis of this Section.*/
-	private double iy = 1.0;
+	/** The moment of inertia about the local Y axis of this Section. */
+	private double	iy	= 1.0;
 
-	/** The moment of inertia about the local Z axis of this Section.*/
-	private double iz = 1.0;
+	/** The moment of inertia about the local Z axis of this Section. */
+	private double	iz	= 1.0;
 
-	/** 
-	 * The height of the Section.<p>
-	 * It's is initialized with the value 1 to avoid problems when calculating the equivalent nodal force for temperature changes.
+	/**
+	 * The height of the Section.
+	 * <p>
+	 * It's is initialized with the value 1 to avoid problems when calculating
+	 * the equivalent nodal force for temperature changes.
 	 */
 	private double height = 1.0;
-	
 
-	/** 
-	 * The form factor related to displament in y direction.<p>
+	/**
+	 * The form factor related to displament in y direction.
+	 * <p>
 	 * If its value is 0, the shear deformations are ignored.
 	 */
 	private double formFactorY = 0;
 
-	/** 
-	 * The form factor related to displament in z direction.<p>
+	/**
+	 * The form factor related to displament in z direction.
+	 * <p>
 	 * If its value is 0, the shear deformations are ignored.
 	 */
-	private double formFactorZ = 0;
+	private double	formFactorZ	= 0;
 
-	/** 
+	/**
 	 * Returns the area of this Section.
 	 * @return The area of this Section.
 	 */
-	public double getArea()	{
+	public double getArea() {
 		return (area);
 	}
 
-	/** 
+	/**
 	 * Sets the area of this Section.
 	 * @param a The area of this Section.
 	 */
@@ -99,7 +101,7 @@ public class MeshSection implements Serializable {
 		area = a;
 	}
 
-	/** 
+	/**
 	 * Returns the moment of inertia about the local X axis of this Section.
 	 * @return The moment of inertia about the local X axis of this Section.
 	 */
@@ -107,15 +109,15 @@ public class MeshSection implements Serializable {
 		return (ix);
 	}
 
-	/** 
+	/**
 	 * Sets the moment of inertia about the local X axis of this Section.
 	 * @param a The moment of inertia about the local X axis of this Section.
 	 */
-	public void setIx(double a)	{
+	public void setIx(double a) {
 		ix = a;
 	}
 
-	/** 
+	/**
 	 * Returns the moment of inertia about the local Y axis of this Section.
 	 * @return The moment of inertia about the local Y axis of this Section.
 	 */
@@ -123,15 +125,15 @@ public class MeshSection implements Serializable {
 		return (iy);
 	}
 
-	/** 
+	/**
 	 * Sets the moment of inertia about the local Y axis of this Section.
 	 * @param a The moment of inertia about the local Y axis of this Section.
 	 */
-	public void setIy(double a)	{
+	public void setIy(double a) {
 		iy = a;
 	}
 
-	/** 
+	/**
 	 * Returns the moment of inertia about the local Z axis of this Section.
 	 * @return The moment of inertia about the local Z axis of this Section.
 	 */
@@ -139,15 +141,15 @@ public class MeshSection implements Serializable {
 		return (iz);
 	}
 
-	/** 
+	/**
 	 * Sets the moment of inertia about the local Z axis of this Section.
 	 * @param a The moment of inertia about the local Z axis of this Section.
 	 */
-	public void setIz(double a)	{
+	public void setIz(double a) {
 		iz = a;
 	}
 
-	/** 
+	/**
 	 * Returns the height of the Section.
 	 * @return The height of the Section.
 	 */
@@ -155,41 +157,49 @@ public class MeshSection implements Serializable {
 		return (height);
 	}
 
-	/** 
+	/**
 	 * Sets the height of the Section.
 	 * @param a The height of the Section.
 	 */
-	public void setHeight(double a)	{
+	public void setHeight(double a) {
 		height = a;
 	}
 
-	/** 
-	 * Returns the form factor related to displacement in y direction of the Section.
-	 * @return The form factor related to displacement in y direction of the Section.
+	/**
+	 * Returns the form factor related to displacement in y direction of the
+	 * Section.
+	 * @return The form factor related to displacement in y direction of the
+	 * Section.
 	 */
 	public double getFormFactorY() {
 		return (formFactorY);
 	}
 
-	/** 
-	 * Sets the form factor related to displacement in y direction of the Section.
-	 * @param a The form factor related to displacement in y direction of the Section.
+	/**
+	 * Sets the form factor related to displacement in y direction of the
+	 * Section.
+	 * @param a The form factor related to displacement in y direction of the
+	 * Section.
 	 */
 	public void setFormFactorY(double a) {
 		formFactorY = a;
 	}
 
-	/** 
-	 * Returns the form factor related to displacement in z direction of the Section.
-	 * @return The form factor related to displacement in z direction of the Section.
+	/**
+	 * Returns the form factor related to displacement in z direction of the
+	 * Section.
+	 * @return The form factor related to displacement in z direction of the
+	 * Section.
 	 */
 	public double getFormFactorZ() {
 		return (formFactorZ);
 	}
 
-	/** 
-	 * Sets the form factor related to displacement in z direction of the Section.
-	 * @param a The form factor related to displacement in z direction of the Section.
+	/**
+	 * Sets the form factor related to displacement in z direction of the
+	 * Section.
+	 * @param a The form factor related to displacement in z direction of the
+	 * Section.
 	 */
 	public void setFormFactorZ(double a) {
 		formFactorZ = a;

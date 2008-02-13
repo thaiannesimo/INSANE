@@ -405,8 +405,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 				mat.setMaterialMedia("PolarLinearElasticIsotropic");
 				meshModel.getMaterialsList().add(mat);
 			} else if (currentMatMedia.equals("LinearElasticOrthotropic")) {
-				// ( E1, E2, E3, nu12, nu13, nu23, G12, G13, G23, thermalcoeff,
-				// shearfactor )
+				// ( E1, E2, E3, nu12, nu13, nu23, G12, G13, G23, thermalcoeff, shearfactor )
 				mat = new MeshLinearElasticOrthotropic(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1);
 				mat.setLabel(newName);
 				mat.setMaterialMedia("LinearElasticOrthotropic");

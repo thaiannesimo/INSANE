@@ -35,15 +35,43 @@ import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
  * The class represents a ModelList, that is composed of many Models.
  * @author Samuel Silva Penna & Ferreira, Reginaldo
  * @since 13/06/2006
- * @version 17/08/2007
+ * @version 13/02/2008
  */
 public class ModelList implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
-	public static ArrayList<GeoPrepModel> geoModelList = new ArrayList<GeoPrepModel>();
+	private static ArrayList<GeoPrepModel> geoModelList = new ArrayList<GeoPrepModel>();
 
-	public static ArrayList<MeshPrepModel> meshModelList = new ArrayList<MeshPrepModel>();
+	private static ArrayList<MeshPrepModel> meshModelList = new ArrayList<MeshPrepModel>();
+
+	/**
+	 * @return the geoModelList
+	 */
+	public static ArrayList<GeoPrepModel> getGeoModelList() {
+		return geoModelList;
+	}
+
+	/**
+	 * @param geoModelList the geoModelList to set
+	 */
+	public static void setGeoModelList(ArrayList<GeoPrepModel> geoModelList) {
+		ModelList.geoModelList = geoModelList;
+	}
+
+	/**
+	 * @return the meshModelList
+	 */
+	public static ArrayList<MeshPrepModel> getMeshModelList() {
+		return meshModelList;
+	}
+
+	/**
+	 * @param meshModelList the meshModelList to set
+	 */
+	public static void setMeshModelList(ArrayList<MeshPrepModel> meshModelList) {
+		ModelList.meshModelList = meshModelList;
+	}
 
 	// ****************************************************************************
 }

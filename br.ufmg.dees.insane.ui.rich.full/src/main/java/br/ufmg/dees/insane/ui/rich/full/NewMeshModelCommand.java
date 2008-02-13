@@ -125,7 +125,7 @@ public class NewMeshModelCommand implements Command {
 
 				// Setting another attributes
 				meshModel.setIsModified(false);
-				int nMdl = ModelList.meshModelList.size() + 1;
+				int nMdl = ModelList.getMeshModelList().size() + 1;
 				meshModel.setName(geoModel.getName() + "@M" + nMdl);
 				meshModel.setPath(geoModel.getPath());
 				meshModel.setHasAttributes(false);
@@ -144,7 +144,7 @@ public class NewMeshModelCommand implements Command {
 				// Adding the observer and the internal frame.
 				meshModel.addObserver(newIntFrame);
 				frame.addInternalFrame(newIntFrame);
-				ModelList.meshModelList.add(meshModel);
+				ModelList.getMeshModelList().add(meshModel);
 
 				frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_MESH);
 				frame.getStatusBar().addText(bundle.getString("cmdNew_msg1") + meshModel.getName() + bundle.getString("cmdNew_msg2"));

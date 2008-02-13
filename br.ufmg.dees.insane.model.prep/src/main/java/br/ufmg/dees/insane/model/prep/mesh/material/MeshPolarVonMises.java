@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -29,7 +29,7 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 /** 
- * A class representing Material's Polar Von Mises 
+ * A class representing Material's Polar Von Mises.
  * @author Jamile Fuina, Flavio Fonseca
  * @since 15/11/2005, last modified September 2007
  */
@@ -62,8 +62,8 @@ public class MeshPolarVonMises extends MeshVonMises implements Serializable {
 	 * @param lt The characteristic length of the Material to the torsion.
 	 */
 	public MeshPolarVonMises(double elast, double hardening, double ni, double fy, double alpha, double eta, double lf, double lt) {
-		label = "PolarVonMises";
-		this.materialValues = new HashMap<String, Double>(8);
+		this.setLabel("PolarVonMises");
+		this.setMaterialValues(new HashMap<String, Double>(8)); 
 		this.setMaterialValues(MeshVonMises.ELASTICITY, elast);
 		this.setMaterialValues(MeshVonMises.HARDENING_MODULUS, hardening);
 		this.setMaterialValues(MeshVonMises.POISSON, ni);

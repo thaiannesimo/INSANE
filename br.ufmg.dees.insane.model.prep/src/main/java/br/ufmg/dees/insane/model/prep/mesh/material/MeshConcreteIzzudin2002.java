@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -29,7 +29,7 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 /** 
- * A class representing ConcreteIzzudin2002
+ * A class representing ConcreteIzzudin2002.
  * @author Marcos Fonseca, Flavio Fonseca
  * @since 07/12/2005, last modified September 2007
  */
@@ -39,12 +39,16 @@ public class MeshConcreteIzzudin2002 extends MeshConcrete implements Serializabl
 
 	/**
 	 * Constructs a ConcreteIzzudin2002 Material and sets its Keys. 
+	 * @param fc fc
+	 * @param ec0 ec0
+	 * @param ni ni
+	 * @param shearfactor shearfactor
 	 */
-	public MeshConcreteIzzudin2002(double Fc, double Ec0, double ni, double shearfactor ) {
-		this.label="ConcreteIzzudin2002";
-		this.materialValues = new HashMap<String, Double>(4);
-		this.setMaterialValues(MeshConcrete.Fc, Fc);
-		this.setMaterialValues(MeshConcrete.Ec0, Ec0);
+	public MeshConcreteIzzudin2002(double fc, double ec0, double ni, double shearfactor) {
+		this.setLabel("ConcreteIzzudin2002");
+		this.setMaterialValues(new HashMap<String, Double>(4));
+		this.setMaterialValues(MeshConcrete.F_C, fc);
+		this.setMaterialValues(MeshConcrete.E_C0, ec0);
 		this.setMaterialValues(MeshMaterial.POISSON, 0.2);
 		this.setMaterialValues(MeshMaterial.SHEAR_FACTOR, 1.0);
 	}	

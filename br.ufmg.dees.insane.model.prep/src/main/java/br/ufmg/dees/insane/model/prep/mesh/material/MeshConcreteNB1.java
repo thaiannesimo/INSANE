@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -29,7 +29,7 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 /** 
- * A class representing ConcreteNB1
+ * A class representing ConcreteNB1.
  * @author Marcos Fonseca, Flavio Fonseca
  * @since 04/05/2005, last modified September 2007
  */
@@ -39,11 +39,14 @@ public class MeshConcreteNB1 extends MeshConcrete implements  Serializable {
 
 	/**
 	 * Constructs a Concrete NB1 Material and sets its keys.
-	 */	
+	 * @param fck fck
+	 * @param ni ni
+	 * @param shearfactor shearfactor
+	 */
 	public MeshConcreteNB1(double fck, double ni, double shearfactor) {
-		this.label="ConcreteNB1";
-		this.materialValues = new HashMap<String, Double>(4,1);
-		this.setMaterialValues(MeshConcrete.Fck, fck);
+		this.setLabel("ConcreteNB1");
+		this.setMaterialValues(new HashMap<String, Double>(4, 1));
+		this.setMaterialValues(MeshConcrete.F_CK, fck);
 		this.setMaterialValues(MeshMaterial.POISSON, ni);
 		this.setMaterialValues(MeshMaterial.SHEAR_FACTOR, shearfactor);
 	}

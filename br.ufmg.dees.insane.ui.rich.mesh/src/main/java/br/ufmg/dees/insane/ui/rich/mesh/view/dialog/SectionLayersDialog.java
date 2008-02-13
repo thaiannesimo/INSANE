@@ -290,13 +290,13 @@ public class SectionLayersDialog extends JDialog implements ActionListener {
 				double h = Double.parseDouble((String) table.getModel().getValueAt(i, 1));
 				MeshMaterial mat = meshModel.getMaterial(((String) table.getModel().getValueAt(i, 2)));
 
-				newSection.getH_layers().set(i, h);
+				newSection.getHLayers().set(i, h);
 				newSection.getLayerMaterial().set(i, mat);
 			}
 
 			double hTotal = 0;
-			for (int i = 0; i < newSection.getH_layers().size(); i++) {
-				hTotal += newSection.getH_layers().get(i);
+			for (int i = 0; i < newSection.getHLayers().size(); i++) {
+				hTotal += newSection.getHLayers().get(i);
 			}
 
 			newSection.setHeight(hTotal);
@@ -318,7 +318,7 @@ public class SectionLayersDialog extends JDialog implements ActionListener {
 		double h = 1.0;
 		MeshMaterial mat = meshModel.getMaterialsList().get(0);
 
-		newSection.getH_layers().add(h);
+		newSection.getHLayers().add(h);
 		newSection.getLayerMaterial().add(mat);
 		int nL = table.getRowCount() + 1;
 
@@ -340,7 +340,7 @@ public class SectionLayersDialog extends JDialog implements ActionListener {
 
 		if (sel >= 0) {
 			tabModel.removeRow(sel);
-			newSection.getH_layers().remove(sel);
+			newSection.getHLayers().remove(sel);
 			newSection.getLayerMaterial().remove(sel);
 
 			for (int i = 0; i < table.getRowCount(); i++) {
@@ -368,11 +368,11 @@ public class SectionLayersDialog extends JDialog implements ActionListener {
 			newSection = currentSection;
 			txtf_Name.setText(currentSection.getLabel());
 
-			int nL = currentSection.getH_layers().size();
+			int nL = currentSection.getHLayers().size();
 			Object[][] cells = new Object[nL][3];
 			for (int i = 0; i < nL; i++) {
 				cells[i][0] = i + 1;
-				cells[i][1] = "" + currentSection.getH_layers().get(i);
+				cells[i][1] = "" + currentSection.getHLayers().get(i);
 				cells[i][2] = "" + currentSection.getLayerMaterial().get(i).getLabel();
 			}
 			tabModel = new DTableModel(nL, 3);

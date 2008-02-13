@@ -84,7 +84,7 @@ public class ExitCommand implements Command {
 	{
 		GeoPrepModel model;
 		
-	    ListIterator<GeoPrepModel> iterator = ModelList.geoModelList.listIterator();
+	    ListIterator<GeoPrepModel> iterator = ModelList.getGeoModelList().listIterator();
 	    while (iterator.hasNext())
 	    {
 	    	model = iterator.next();  

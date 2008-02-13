@@ -114,10 +114,10 @@ public final class MeshModelListDialog extends JDialog implements ActionListener
 
         this.setTitle(bundle.getString("dlgMdlSelect_msg1"));
 
-        if (ModelList.meshModelList.size() == 0)
+        if (ModelList.getMeshModelList().size() == 0)
         	current = null;
         else
-        	current = ModelList.meshModelList.get(0);
+        	current = ModelList.getMeshModelList().get(0);
         
         initialize();
     }
@@ -164,7 +164,7 @@ public final class MeshModelListDialog extends JDialog implements ActionListener
 						if(panelModelList.getSelectedValues().length!=0)
 					    {
 							int i = panelModelList.getSelectedIndex();
-					        current = ModelList.meshModelList.get(i);
+					        current = ModelList.getMeshModelList().get(i);
 					        updateModelViewsNames();
 					        panelModelList.repaint();
 							panelViewList.setListData(modelViewsName);
@@ -309,10 +309,10 @@ public final class MeshModelListDialog extends JDialog implements ActionListener
     	{
     		closeModel(current);
 
-    		if (ModelList.meshModelList.size() == 0)
+    		if (ModelList.getMeshModelList().size() == 0)
     			current = null;
     		else
-    			current = ModelList.meshModelList.get(0);
+    			current = ModelList.getMeshModelList().get(0);
 
     		updateModelNames();
     		panelModelList.setListData(modelNames);
@@ -353,7 +353,7 @@ public final class MeshModelListDialog extends JDialog implements ActionListener
 			
 			mdl.addObserver(newIntFrame);
 			frame.addInternalFrame(newIntFrame);
-			ModelList.meshModelList.add(mdl);
+			ModelList.getMeshModelList().add(mdl);
 			
     		updateModelNames();
     		updateModelViewsNames();
@@ -430,7 +430,7 @@ public final class MeshModelListDialog extends JDialog implements ActionListener
     /** It's update the name of the Models. */
     private void updateModelNames()
     {    	    	
-    	   ArrayList<MeshPrepModel> modelList = ModelList.meshModelList;
+    	   ArrayList<MeshPrepModel> modelList = ModelList.getMeshModelList();
            
            nModels = modelList.size();
            modelNames = new String[nModels];
@@ -523,7 +523,7 @@ public final class MeshModelListDialog extends JDialog implements ActionListener
     		}
     	}
     	model.deleteObservers();
-    	ModelList.meshModelList.remove(model);
+    	ModelList.getMeshModelList().remove(model);
 
     	frame.getDesktop().repaint();
     	frame.getStatusBar().addText("The model  [ " + model.getName() + " ]  was closed.");
@@ -540,7 +540,7 @@ public final class MeshModelListDialog extends JDialog implements ActionListener
     		}
     	}
 
-    	if (ModelList.meshModelList.size() == 0)
+    	if (ModelList.getMeshModelList().size() == 0)
     	{
     		frame.getStatusBar().disableStateButtons();
     		frame.getItemClose().setCommand(new DoesNothingCommand());

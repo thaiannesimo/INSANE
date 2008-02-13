@@ -1,4 +1,3 @@
-
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
@@ -24,84 +23,72 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-
 package br.ufmg.dees.insane.model.prep.mesh.section;
 
 import java.io.Serializable;
 
-/** 
- * A class representing a MeshRetangularSection
+/**
+ * A class representing a MeshRetangularSection.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 30/10/2006
+ * @version 13/02/2008
  */
 public class MeshRetangularSection extends MeshSection implements Serializable {
 
-	private static final long serialVersionUID = 1L;
-	
-	private double b;
-	private double h;
-	
+	private static final long	serialVersionUID	= 1L;
+
+	private double	b;
+	private double	h;
+
 	/**
 	 * @return the b
 	 */
 	public double getB() {
 		return b;
 	}
+
 	/**
 	 * @param b the b to set
 	 */
 	public void setB(double b) {
 		this.b = b;
 	}
+
 	/**
 	 * @return the h
 	 */
 	public double getH() {
 		return h;
 	}
+
 	/**
 	 * @param h the h to set
 	 */
 	public void setH(double h) {
 		this.h = h;
 	}
-	
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.prep.mesh.section.MeshSection#getArea()
-	 */
-	public double getArea()
-	{
-	    double area = b * h;
-	    return area;
+	/** {@inheritDoc} */
+	public double getArea() {
+		double area = b * h;
+		return area;
 	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.prep.mesh.section.MeshSection#getIx()
-	 */
-	public double getIx()
-	{
-	    double Ix = ((b * h) / 12) * ( Math.pow(b,2) + Math.pow(h,2) );
-	    return Ix;
+	/** {@inheritDoc} */
+	public double getIx() {
+		double ix = ((b * h) / 12) * (Math.pow(b, 2) + Math.pow(h, 2));
+		return ix;
 	}
-	  
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.prep.mesh.section.MeshSection#getIy()
-	 */
-	public double getIy()
-	{
-	    double Iy = h * Math.pow(b,3) / 12;
-	    return Iy;
-	} 
-	
+	/** {@inheritDoc} */
+	public double getIy() {
+		double iy = h * Math.pow(b, 3) / 12;
+		return iy;
+	}
 
-	/* (non-Javadoc)
-	 * @see br.ufmg.dees.insane.model.prep.mesh.section.MeshSection#getIz()
-	 */
-	public double getIz()
-	{
-	    double Iz = b * Math.pow(h,3) / 12;
-	    return Iz;
+	/** {@inheritDoc} */
+	public double getIz() {
+		double iz = b * Math.pow(h, 3) / 12;
+		return iz;
 	}
 }

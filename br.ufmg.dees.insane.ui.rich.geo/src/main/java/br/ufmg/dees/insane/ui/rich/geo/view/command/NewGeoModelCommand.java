@@ -61,7 +61,7 @@ public class NewGeoModelCommand implements Command {
 	public void execute() {
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
 
-		if (ModelList.geoModelList.size() == 0) {
+		if (ModelList.getGeoModelList().size() == 0) {
 			fileChooser = new JFileChooser();
 			fileChooser.setSelectedFile(new File(bundle.getString("dlgModelName_msg1")));
 			fileChooser.setFileFilter(new ExtensionFileFilter("geo", "INSANE-PREP Files"));
@@ -76,7 +76,7 @@ public class NewGeoModelCommand implements Command {
 				// Creating the model
 				GeoPrepModel geoModel = new GeoPrepModel();
 				geoModel.setName(modelName);
-				ModelList.geoModelList.add(geoModel);
+				ModelList.getGeoModelList().add(geoModel);
 
 				// Making the Internal Frame.
 				InternalInterfaceGeo newIntFrame = new InternalInterfaceGeo();

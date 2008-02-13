@@ -114,7 +114,7 @@ public class CloseCommand implements Command {
     		}
     	}
     	model.deleteObservers();
-    	ModelList.meshModelList.remove(model);
+    	ModelList.getMeshModelList().remove(model);
 
     	frame.getDesktop().repaint();
     	frame.getStatusBar().addText("The model  [ " + model.getName() + " ]  was closed.");
@@ -131,7 +131,7 @@ public class CloseCommand implements Command {
     		}
     	}
 
-    	if (ModelList.meshModelList.size() == 0)
+    	if (ModelList.getMeshModelList().size() == 0)
     	{
     		frame.getStatusBar().disableStateButtons();
     		frame.getItemClose().setCommand(new DoesNothingCommand());

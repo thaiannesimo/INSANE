@@ -315,17 +315,17 @@ public class ParserMeshToFem {
 				mat.setLabel(meshMat.getLabel());
 				
 			} else if (meshMatMedia.equals("ConcreteNB1")) {
-				double fck 			= meshMat.getMaterialValues(MeshConcrete.Fck);
+				double fck 			= meshMat.getMaterialValues(MeshConcrete.F_CK);
 				double ni 			= meshMat.getMaterialValues(MeshMaterial.POISSON);
 				double shearfactor 	= meshMat.getMaterialValues(MeshMaterial.SHEAR_FACTOR);
 				mat = new ConcreteNB1(fck, ni, shearfactor);
 				mat.setLabel(meshMat.getLabel());
 				
 			} else if (meshMatMedia.equals("ConcreteEC2")) {
-				double ecm 			= meshMat.getMaterialValues(MeshConcrete.Ecm);
-				double fcm 			= meshMat.getMaterialValues(MeshConcrete.Fcm);
-				double dc1 			= meshMat.getMaterialValues(MeshConcrete.Dc1);
-				double dcu 			= meshMat.getMaterialValues(MeshConcrete.Dcu);
+				double ecm 			= meshMat.getMaterialValues(MeshConcrete.E_CM);
+				double fcm 			= meshMat.getMaterialValues(MeshConcrete.F_CM);
+				double dc1 			= meshMat.getMaterialValues(MeshConcrete.D_C1);
+				double dcu 			= meshMat.getMaterialValues(MeshConcrete.D_CU);
 				double ni 			= meshMat.getMaterialValues(MeshMaterial.POISSON);
 				double shearfactor 	= meshMat.getMaterialValues(MeshMaterial.SHEAR_FACTOR);
 				mat = new ConcreteEC2(ecm, fcm, dc1, dcu, ni, shearfactor);
@@ -333,25 +333,25 @@ public class ParserMeshToFem {
 				
 			} else if (meshMatMedia.equals("ConcreteCarreira")) {
 				double e0 			= meshMat.getMaterialValues(MeshConcrete.E0);
-				double fc 			= meshMat.getMaterialValues(MeshConcrete.Fc);
-				double ec 			= meshMat.getMaterialValues(MeshConcrete.ec);
-				double ft 			= meshMat.getMaterialValues(MeshConcrete.Ft);
-				double et 			= meshMat.getMaterialValues(MeshConcrete.et);
+				double fc 			= meshMat.getMaterialValues(MeshConcrete.F_C);
+				double ec 			= meshMat.getMaterialValues(MeshConcrete.E_C);
+				double ft 			= meshMat.getMaterialValues(MeshConcrete.F_T);
+				double et 			= meshMat.getMaterialValues(MeshConcrete.E_T);
 				double ni 			= meshMat.getMaterialValues(MeshMaterial.POISSON);
 				double shearfactor 	= meshMat.getMaterialValues(MeshMaterial.SHEAR_FACTOR);
 				mat = new ConcreteCarreira(e0, fc, ec, ft, et, ni, shearfactor);
 				mat.setLabel(meshMat.getLabel());
 				
 			} else if (meshMatMedia.equals("ConcreteIzzudin2002")) {
-				double fc 			= meshMat.getMaterialValues(MeshConcrete.Fc);
-				double ec0 			= meshMat.getMaterialValues(MeshConcrete.Ec0);
+				double fc 			= meshMat.getMaterialValues(MeshConcrete.F_C);
+				double ec0 			= meshMat.getMaterialValues(MeshConcrete.E_C0);
 				double ni 			= meshMat.getMaterialValues(MeshMaterial.POISSON);
 				double shearfactor 	= meshMat.getMaterialValues(MeshMaterial.SHEAR_FACTOR);
 				mat = new ConcreteIzzudin2002(fc, ec0, ni, shearfactor);
 				mat.setLabel(meshMat.getLabel());
 				
 			} else if (meshMatMedia.equals("ConcreteSun1993")) {
-				double fc 			= meshMat.getMaterialValues(MeshConcrete.Fc);
+				double fc 			= meshMat.getMaterialValues(MeshConcrete.F_C);
 				double ni 			= meshMat.getMaterialValues(MeshMaterial.POISSON);
 				double shearfactor 	= meshMat.getMaterialValues(MeshMaterial.SHEAR_FACTOR);
 				mat = new ConcreteSun1993(fc, ni, shearfactor);
@@ -600,7 +600,6 @@ public class ParserMeshToFem {
 					elem.setShape(shape);
 				}
 				
-				String duvida1;
 				// ???? Falta definir  elementValues
 				// ???? Pontos de integração
 				
@@ -669,7 +668,6 @@ public class ParserMeshToFem {
 //			System.out.println("\t" + el.getLabel() + "  Shape: " + el.getShape().getClass());
 		}
 		
-		String duvida2;
 		// >>> ContinuosPointModel ???.
 		
 		System.out.println("\tTotal = " + femModel.getNumberOfElements());

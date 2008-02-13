@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -29,7 +29,7 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 /** 
- * A class representing ConcreteEC2
+ * A class representing ConcreteEC2.
  * @author Marcos Fonseca, Flavio Fonseca
  * @since 21/04/2006, last modified September 2007
  */
@@ -39,15 +39,21 @@ public class MeshConcreteEC2 extends MeshConcrete implements Serializable {
 
 	/**
 	 * Constructs a Concrete NB1 Material and sets its keys.
+	 * @param ecm ecm
+	 * @param fcm fcm
+	 * @param dc1 dc1
+	 * @param dcu dcu
+	 * @param ni ni
+	 * @param shearfactor shearfactor
 	 */
-	public MeshConcreteEC2(double Ecm, double Fcm, double Dc1, double Dcu, double ni, double shearfactor ) {
-		this.label="ConcreteEC2";
-		this.materialValues = new HashMap<String, Double>(6,1);
-		this.setMaterialValues(MeshConcrete.Ecm, Ecm);
-		this.setMaterialValues(MeshConcrete.Fcm, Fcm);
-		this.setMaterialValues(MeshConcrete.Dc1, Dc1);
-		this.setMaterialValues(MeshConcrete.Dcu, Dcu);
+	public MeshConcreteEC2(double ecm, double fcm, double dc1, double dcu, double ni, double shearfactor) {
+		this.setLabel("ConcreteEC2");
+		this.setMaterialValues(new HashMap<String, Double>(6, 1));
+		this.setMaterialValues(MeshConcrete.E_CM, ecm);
+		this.setMaterialValues(MeshConcrete.F_CM, fcm);
+		this.setMaterialValues(MeshConcrete.D_C1, dc1);
+		this.setMaterialValues(MeshConcrete.D_CU, dcu);
 		this.setMaterialValues(MeshMaterial.POISSON, ni);
 		this.setMaterialValues(MeshMaterial.SHEAR_FACTOR, shearfactor);
-	}	
+	}		
 }

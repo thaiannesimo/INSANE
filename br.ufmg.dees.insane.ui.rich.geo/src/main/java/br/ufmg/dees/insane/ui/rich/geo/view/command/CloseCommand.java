@@ -113,7 +113,7 @@ public class CloseCommand implements Command {
     		}
     	}
     	model.deleteObservers();
-    	ModelList.geoModelList.remove(model);
+    	ModelList.getGeoModelList().remove(model);
 
     	frame.getDesktop().repaint();
     	frame.getStatusBar().addText("The model  [ " + model.getName() + " ]  was closed.");
@@ -130,7 +130,7 @@ public class CloseCommand implements Command {
     		}
     	}
 
-    	if (ModelList.geoModelList.size() == 0)
+    	if (ModelList.getGeoModelList().size() == 0)
     	{
     		frame.getStatusBar().disableStateButtons();
     		frame.getItemClose().setCommand(new DoesNothingCommand());

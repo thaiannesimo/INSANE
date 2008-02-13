@@ -39,13 +39,13 @@ public class MeshMaterial implements Serializable {
 	private static final long serialVersionUID = 1L;
 
 	/** The label of this Material.*/
-	protected String label;
+	private String label;
 	
 	/** A string to represents the material media. */
 	private String materialMedia;
 
 	/** The values of this Material. */
-	protected HashMap<String, Double> materialValues;
+	private HashMap<String, Double> materialValues;
 	
 	/* The keys for the map */
 	
@@ -152,6 +152,13 @@ public class MeshMaterial implements Serializable {
 	public void setMaterialValues(String key, double d) {
 		Double od = new Double(d);
 		materialValues.put(key, od);
+	}
+
+	/**
+	 * @param materialValues the materialValues to set
+	 */
+	public void setMaterialValues(HashMap<String, Double> materialValues) {
+		this.materialValues = materialValues;
 	}
 
 	/**

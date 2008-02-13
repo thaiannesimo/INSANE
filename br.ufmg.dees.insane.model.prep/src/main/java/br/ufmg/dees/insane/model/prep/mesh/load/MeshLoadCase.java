@@ -31,8 +31,8 @@ import br.ufmg.dees.insane.util.scalarFunction.ScalarFunction;
 
 /**
  * A class representing a load case.
- * @author Roque Pitangueira, Flavio Fonseca
- * @since 2006, last modified October 2007
+ * @author Ferreira, Reginaldo & Pitangueira, Roque
+ * @since 2006, last modified 13/02/2008
  */
 public class MeshLoadCase implements Serializable {
 
@@ -50,7 +50,8 @@ public class MeshLoadCase implements Serializable {
 	}
 
 	/**
-	 * @param factor The factor to set.
+	 * Sets the ScalarFunction.
+	 * @param function The ScalarFunction
 	 */
 	public void setScalarFunction(ScalarFunction function) {
 		this.function = function;

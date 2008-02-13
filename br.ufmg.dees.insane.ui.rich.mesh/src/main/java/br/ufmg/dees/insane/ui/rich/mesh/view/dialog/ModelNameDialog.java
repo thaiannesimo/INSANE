@@ -77,7 +77,7 @@ public class ModelNameDialog extends JDialog implements ActionListener{
         Dimension dimTxtFields 	= new Dimension(30,20);
         Dimension dimLabels 	= new Dimension(40,20);
         
-        int n_mdl = ModelList.meshModelList.size() + 1;
+        int n_mdl = ModelList.getMeshModelList().size() + 1;
         
         //----------------------------------------------------------------------
         // TextFields
@@ -178,13 +178,13 @@ public class ModelNameDialog extends JDialog implements ActionListener{
     private boolean modelNameExist()
     {
     	this.existModel = false;
-    	ArrayList<MeshPrepModel> lista = ModelList.meshModelList;
+    	ArrayList<MeshPrepModel> lista = ModelList.getMeshModelList();
     	
     	if (lista.size() != 0)
     	{
     		for (int i=0; i<lista.size(); i++)
     		{
-    			MeshPrepModel mdl = (MeshPrepModel)ModelList.meshModelList.get(i);
+    			MeshPrepModel mdl = (MeshPrepModel)ModelList.getMeshModelList().get(i);
     			
     			if ( mdl.getName().equalsIgnoreCase(txtf_Model.getText()) )
     			{

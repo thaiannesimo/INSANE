@@ -1,13 +1,13 @@
 /*
  * INSANE - Interactive Structural Analysis Environment
  *
- * Copyright (C) 2003-2005
+ * Copyright (C) 2003-2007
  * Universidade Federal de Minas Gerais
  * Escola de Engenharia
  * Departamento de Engenharia de Estruturas
  * 
  * Author's email :    insane@dees.ufmg.br
- * Author's website :  http://www.dees.ufmg.br/insane
+ * Author's website :  http://www.insane.dees.ufmg.br
  * 
  * This program is free software; you can redistribute it and/or
  * modify it under the terms of the GNU General Public License
@@ -29,7 +29,7 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 /** 
- * A class representing LinearPlasticIsotropic
+ * A class representing LinearPlasticIsotropic.
  * @author Marcos Fonseca, Flavio Fonseca
  * @since 13/06/2005, last modified September 2007
  */
@@ -41,10 +41,16 @@ public class MeshLinearPlasticIsotropic extends MeshMaterial implements Serializ
 	 * Constructs a Linear Plastic Isotropic Material and sets its type to 
 	 * "LinearPlasticIsotropic", its elasticity modulus to elast, its poisson 
 	 * ratio to ni, its shear modulus to shearmod and its THERMAL_COEFF and SHEAR_FACTOR.
+	 * @param elast elast
+	 * @param shearmod shearmod
+	 * @param ni ni
+	 * @param fy fy
+	 * @param thermalcoeff thermalcoeff
+	 * @param shearfactor shearfactor
 	 */
 	public MeshLinearPlasticIsotropic(double elast, double shearmod, double ni, double fy, double thermalcoeff, double shearfactor) {
-		label = "LinearPlasticIsotropic";
-		this.materialValues = new HashMap<String, Double>(5);
+		this.setLabel("LinearPlasticIsotropic");
+		this.setMaterialValues(new HashMap<String, Double>(6));
 		this.setMaterialValues(MeshMaterial.ELASTICITY, elast);
 		this.setMaterialValues(MeshMaterial.SHEAR_MODULUS, shearmod);
 		this.setMaterialValues(MeshMaterial.POISSON, ni);

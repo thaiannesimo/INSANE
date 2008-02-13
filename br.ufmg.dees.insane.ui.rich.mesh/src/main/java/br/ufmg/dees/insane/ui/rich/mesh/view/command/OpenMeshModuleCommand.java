@@ -109,7 +109,7 @@ public class OpenMeshModuleCommand implements Command {
 			MeshPrepModel modelToOpen = (MeshPrepModel) fileSaved.getModel();
 			Boolean modelIsOpen = false;
 
-			ListIterator<MeshPrepModel> it = ModelList.meshModelList.listIterator();
+			ListIterator<MeshPrepModel> it = ModelList.getMeshModelList().listIterator();
 			while (it.hasNext()) {
 				MeshPrepModel mdlOpened = it.next();
 				if (modelToOpen.getName().equals(mdlOpened.getName())) {
@@ -135,7 +135,7 @@ public class OpenMeshModuleCommand implements Command {
 				modelToOpen.setHasFile(true);
 				modelToOpen.setPath(fileChooser.getSelectedFile().getPath());
 
-				ModelList.meshModelList.add(modelToOpen);
+				ModelList.getMeshModelList().add(modelToOpen);
 				frame.nothingToUndo();
 				frame.nothingToRedo();
 				newIntFrame.getView().getViewState().setLimits(newIntFrame.getView().getViewState().getInitialLimits());
