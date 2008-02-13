@@ -651,14 +651,14 @@ public class AddGraphicDialog extends JFrame {
 
 			Axis xx = new Axis((xAxisValuesCombo.getSelectedItem() + "").trim(), originX, endX);
 			xx.setMainMark(Math.abs(xMax - xMin) / 10);
-			xx.setSecondaryMark(Math.abs(xMin));
+			xx.setSecondaryMark(Math.abs(xMax - xMin) / 20);
 
 			IPoint3d originY = new IPoint3d(0, yMin);
 			IPoint3d endY = new IPoint3d(0, yMax);
 
 			Axis yy = new Axis((yAxisValuesCombo.getSelectedItem() + "").trim(), originY, endY);
 			yy.setMainMark(Math.abs(yMax - yMin) / 10);
-			yy.setSecondaryMark(Math.abs(yMin));
+			yy.setSecondaryMark(Math.abs(xMax - xMin) / 20);
 
 			ArrayList<Axis> axis = new ArrayList<Axis>();
 			axis.add(xx);
@@ -715,14 +715,14 @@ public class AddGraphicDialog extends JFrame {
 
 		Axis xx = new Axis((xAxisValuesCombo.getSelectedItem() + "").trim(), originX, endX);
 		xx.setMainMark(Math.abs(Math.abs(xMax) - Math.abs(xMin)) / 10);
-		xx.setSecondaryMark(Math.abs(xMin));
+		xx.setSecondaryMark(Math.abs(xMax - xMin) / 20);
 
 		IPoint3d originY = new IPoint3d(0, yMin);
 		IPoint3d endY = new IPoint3d(0, yMax);
 
 		Axis yy = new Axis((yAxisValuesCombo.getSelectedItem() + "").trim(), originY, endY);
 		yy.setMainMark(Math.abs(Math.abs(yMax) - Math.abs(yMin)) / 10);
-		yy.setSecondaryMark(Math.abs(yMin));
+		yy.setSecondaryMark(Math.abs(xMax - xMin) / 20);
 
 		ArrayList<Axis> axis = new ArrayList<Axis>();
 		axis.add(xx);

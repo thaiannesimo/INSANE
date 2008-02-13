@@ -61,9 +61,9 @@ public class MoveMouseCommand implements Command {
 	 */
 	public MoveMouseCommand(InternalInterface parent) {
 		this.intFrame = parent;
-		cX = (intFrame.getView().getController()).getBarycenter().getCoords().getX();
-		cY = (intFrame.getView().getController()).getBarycenter().getCoords().getY();
-		cZ = (intFrame.getView().getController()).getBarycenter().getCoords().getZ();
+//		cX = (intFrame.getView().getController()).getBarycenter().getCoords().getX();
+//		cY = (intFrame.getView().getController()).getBarycenter().getCoords().getY();
+//		cZ = (intFrame.getView().getController()).getBarycenter().getCoords().getZ();
 	}
 
 	/** {@inheritDoc} */
@@ -78,17 +78,20 @@ public class MoveMouseCommand implements Command {
 
 		if (first) {
 
-			IPoint3d pIni = new IPoint3d(intFrame.getView().getDrawingArea().getWorldPoint(new Point(intFrame.getView().getDrawingArea().getPCX(), intFrame.getView().getDrawingArea().getPCY())));
+			IPoint3d pIni = new IPoint3d(intFrame.getView().getDrawingArea().getWorldPoint(
+					new Point(intFrame.getView().getDrawingArea().getPCX(), intFrame.getView().getDrawingArea().getPCY())));
 
 			iniX = pIni.getX();
 			iniY = pIni.getY();
 
-			p = new IPoint3d(intFrame.getView().getDrawingArea().getWorldPoint(new Point(intFrame.getView().getDrawingArea().getDCX(), intFrame.getView().getDrawingArea().getDCY())));
+			p = new IPoint3d(intFrame.getView().getDrawingArea().getWorldPoint(
+					new Point(intFrame.getView().getDrawingArea().getDCX(), intFrame.getView().getDrawingArea().getDCY())));
 
 			th = p.getX();
 			tv = p.getY();
 
-			p = new IPoint3d(intFrame.getView().getDrawingArea().getWorldPoint(new Point(intFrame.getView().getDrawingArea().getDCX(), intFrame.getView().getDrawingArea().getDCY())));
+			p = new IPoint3d(intFrame.getView().getDrawingArea().getWorldPoint(
+					new Point(intFrame.getView().getDrawingArea().getDCX(), intFrame.getView().getDrawingArea().getDCY())));
 
 			iniX = p.getX();
 			iniY = p.getY();
@@ -98,20 +101,23 @@ public class MoveMouseCommand implements Command {
 
 			first = false;
 		} else {
-			p = new IPoint3d(intFrame.getView().getDrawingArea().getWorldPoint(new Point(intFrame.getView().getDrawingArea().getDCX(), intFrame.getView().getDrawingArea().getDCY())));
+			p = new IPoint3d(intFrame.getView().getDrawingArea().getWorldPoint(
+					new Point(intFrame.getView().getDrawingArea().getDCX(), intFrame.getView().getDrawingArea().getDCY())));
 
 			th = p.getX();
 			tv = p.getY();
 
-			IPoint3d b = (intFrame.getView().getController()).computeBarycenter().getCoords();
-			cX = b.getX();
-			cY = b.getY();
-			cZ = b.getZ();
+			//IPoint3d b = (intFrame.getView().getController()).computeBarycenter().getCoords();
+//			cX = b.getX();
+//			cY = b.getY();
+//			cZ = b.getZ();
 
 			// Using limits and reseting zoom
 			Rectangle2D.Double ret = intFrame.getView().getViewState().getLimits();
-			intFrame.getView().getViewState().setLimits(new Rectangle2D.Double(ret.getX() - th + iniX, ret.getY() - tv + iniY, ret.getWidth() - th + iniX, ret.getHeight() - tv + iniY));
-			intFrame.getView().getDrawingArea().setZoom(new Rectangle2D.Double(ret.getX() - th + iniX, ret.getY() - tv + iniY, ret.getWidth() - th + iniX, ret.getHeight() - tv + iniY));
+			intFrame.getView().getViewState().setLimits(
+					new Rectangle2D.Double(ret.getX() - th + iniX, ret.getY() - tv + iniY, ret.getWidth() - th + iniX, ret.getHeight() - tv + iniY));
+			intFrame.getView().getDrawingArea().setZoom(
+					new Rectangle2D.Double(ret.getX() - th + iniX, ret.getY() - tv + iniY, ret.getWidth() - th + iniX, ret.getHeight() - tv + iniY));
 
 			p = new IPoint3d(intFrame.getView().getDrawingArea().getWorldPoint(new Point(intFrame.getView().getDrawingArea().getDCX(), intFrame.getView().getDrawingArea().getDCY())));
 			iniX = p.getX();

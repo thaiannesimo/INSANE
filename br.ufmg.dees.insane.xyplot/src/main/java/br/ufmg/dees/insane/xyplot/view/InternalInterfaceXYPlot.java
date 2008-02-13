@@ -30,6 +30,7 @@ import java.awt.Dimension;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.KeyEvent;
+import java.awt.geom.Rectangle2D;
 import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.Locale;
@@ -50,10 +51,15 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.CommandHolder;
 import br.ufmg.dees.insane.commons.command.FitCommand;
 import br.ufmg.dees.insane.commons.command.LastZoomCommand;
+import br.ufmg.dees.insane.commons.command.LimitsSettingsCommand;
+import br.ufmg.dees.insane.commons.command.RedrawCommand;
+import br.ufmg.dees.insane.commons.command.SetMoveMouseCommand;
+import br.ufmg.dees.insane.commons.command.SetWheelMoveMouseCommand;
 import br.ufmg.dees.insane.commons.command.ZoomAllCommand;
 import br.ufmg.dees.insane.commons.command.ZoomCommand;
 import br.ufmg.dees.insane.commons.command.ZoomInCommand;
 import br.ufmg.dees.insane.commons.command.ZoomOutCommand;
+import br.ufmg.dees.insane.commons.command.ZoomWheelCommand;
 import br.ufmg.dees.insane.commons.view.CmdButton;
 import br.ufmg.dees.insane.commons.view.CmdMenu;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
@@ -65,7 +71,6 @@ import br.ufmg.dees.insane.xyplot.view.command.AxisSettingsCommand;
 import br.ufmg.dees.insane.xyplot.view.command.CaptionCommand;
 import br.ufmg.dees.insane.xyplot.view.command.GeneralSettingsCommand;
 import br.ufmg.dees.insane.xyplot.view.command.GridSettingsCommand;
-import br.ufmg.dees.insane.xyplot.view.command.LimitsSettingsCommand;
 import br.ufmg.dees.insane.xyplot.view.command.ListDataCommand;
 import br.ufmg.dees.insane.xyplot.view.command.SelectCommand;
 import br.ufmg.dees.insane.xyplot.view.command.SequenceSettingsCommand;
@@ -92,6 +97,7 @@ public class InternalInterfaceXYPlot extends InsaneInternalInterface implements 
 	private final Command fitCmd = new FitCommand(this);
 	private final Command zoomAllCmd = new ZoomAllCommand(this);
 	private final Command lastZoomCmd = new LastZoomCommand(this);
+	private final Command setMoveMouseCmd = new SetMoveMouseCommand(this);
 
 	private final Command genSettingsCmd = new GeneralSettingsCommand(this);
 	private final Command seqSettingsCmd = new SequenceSettingsCommand(this);
@@ -128,7 +134,7 @@ public class InternalInterfaceXYPlot extends InsaneInternalInterface implements 
 	private static CmdButton zoomOut = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomOut16.gif")));
 	private static CmdButton zoomAll = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomAll16.gif")));
 	private static CmdButton zoomPrevious = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomPrevious16.gif")));
-
+	private static CmdButton moveButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PanOpenIcon.gif")));
 	//Menu
 
 	private static JToolBar settingsBar = new JToolBar();
@@ -194,9 +200,17 @@ public class InternalInterfaceXYPlot extends InsaneInternalInterface implements 
 		((XYPlotController) this.view.getController()).init();
 		((XYPlotController) this.view.getController()).setDefaultView();
 
-		(this.view).getDrawingArea().setZoom(((XYPlotViewState) this.view.getViewState()).getLimits());
+		this.view.getDrawingArea().setWheelCommand(new ZoomWheelCommand(this));
+		this.view.getDrawingArea().setMouseWheelDraggedCmd(new SetWheelMoveMouseCommand(this));
+		
+		this.view.getDrawingArea().setRightClickedCommand(new RedrawCommand(this));
+
+		Rectangle2D.Double limits = ((XYPlotViewState) this.view.getViewState()).getLimits();
+		this.view.getViewState().setInitialLimits(new Rectangle2D.Double(limits.x + 0.1 * limits.x, limits.y + 0.1 * limits.x, 1.1 * limits.width, 1.1 * limits.height));
+		this.view.getDrawingArea().setZoom(limits);
+		
 		(this.view).getDrawingArea().setPrecision(((XYPlotViewState) this.view.getViewState()).getPrecision());
-		(this.view).getDrawingArea().setSnap(((XYPlotViewState) this.view.getViewState()).isSnapOn());
+		(this.view).getDrawingArea().setSnap(false);
 		(this.view).getDrawingArea().setGridColor(((XYPlotViewState) this.view.getViewState()).getGridColor());
 		(this.view).getDrawingArea().setGrid(((XYPlotViewState) this.view.getViewState()).isGridOn());
 		(this.view).getDrawingArea().setGrid(false);
@@ -545,6 +559,12 @@ public class InternalInterfaceXYPlot extends InsaneInternalInterface implements 
 		zoomPrevious.setCommand(lastZoomCmd);
 		zoomPrevious.removeListeners();
 		zoomPrevious.addActionListener(this);
+		
+		zoomToolBar.add(moveButton);
+		moveButton.setToolTipText("Move");
+		moveButton.setCommand(setMoveMouseCmd);
+		moveButton.removeListeners();
+		moveButton.addActionListener(this);
 
 		tbs.add(zoomToolBar);
 

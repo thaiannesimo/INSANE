@@ -73,17 +73,19 @@ public class SequenceComposer implements Composable {
 	 * Composes.
 	 */
 	public synchronized void compose() {
-		sequencesDraw = new ArrayList<Draw>();
-		// Sequences
-		ListIterator<ISequence> sq = this.sequences.listIterator();
-		while (sq.hasNext()) {
-			ISequence s = sq.next();
-			ArrayList<Point> points = new ArrayList<Point>();
-			for (int i = 0; i < s.getPointsList().size(); i++) {
-				Point pi = ((XYPlotView) this.view).getDrawingArea().getViewPoint(s.getPoint(i).getX(), s.getPoint(i).getY());
-				points.add(pi);
+		if (!this.view.getViewState().isInAction()) {
+			sequencesDraw = new ArrayList<Draw>();
+			// Sequences
+			ListIterator<ISequence> sq = this.sequences.listIterator();
+			while (sq.hasNext()) {
+				ISequence s = sq.next();
+				ArrayList<Point> points = new ArrayList<Point>();
+				for (int i = 0; i < s.getPointsList().size(); i++) {
+					Point pi = ((XYPlotView) this.view).getDrawingArea().getViewPoint(s.getPoint(i).getX(), s.getPoint(i).getY());
+					points.add(pi);
+				}
+				sequencesDraw.add(new XYPlotSequenceDraw(points, s));
 			}
-			sequencesDraw.add(new XYPlotSequenceDraw(points, s));
 		}
 	}
 
@@ -101,28 +103,30 @@ public class SequenceComposer implements Composable {
 	 * @param g Graphics2D
 	 */
 	public synchronized void draw(Graphics2D g) {
-		//Drawing the sequences
-		Draw draw;
-		Iterator<Draw> itSequences = sequencesDraw.iterator();
-		int cont = 0;
-		while (itSequences.hasNext()) {
-			draw = itSequences.next();
-			SequenceViewState seqState = ((XYPlotViewState) this.view.getViewState()).getSequenceState(cont);
+		if (!this.view.getViewState().isInAction()) {
+			//Drawing the sequences
+			Draw draw;
+			Iterator<Draw> itSequences = sequencesDraw.iterator();
+			int cont = 0;
+			while (itSequences.hasNext()) {
+				draw = itSequences.next();
+				SequenceViewState seqState = ((XYPlotViewState) this.view.getViewState()).getSequenceState(cont);
 
-			if (seqState.getLineType() == 0) {
-				g.setStroke(new BasicStroke((float) seqState.getLineWidth(), BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-			} else if (seqState.getLineType() == 7) {
-				seqState.setLineOn(false);
-			} else {
-				g.setStroke(new BasicStroke((float) seqState.getLineWidth(), BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND, 10, seqState.getDash(seqState.getLineType()), 0));
+				if (seqState.getLineType() == 0) {
+					g.setStroke(new BasicStroke((float) seqState.getLineWidth(), BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+				} else if (seqState.getLineType() == 7) {
+					seqState.setLineOn(false);
+				} else {
+					g.setStroke(new BasicStroke((float) seqState.getLineWidth(), BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND, 10, seqState.getDash(seqState.getLineType()), 0));
+				}
+
+				g.setColor(seqState.getLineColor());
+
+				if (seqState.isLineOn()) {
+					draw.draw(g);
+				}
+				cont++;
 			}
-
-			g.setColor(seqState.getLineColor());
-
-			if (seqState.isLineOn()) {
-				draw.draw(g);
-			}
-			cont++;
 		}
 	}
 

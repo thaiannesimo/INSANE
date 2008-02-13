@@ -27,6 +27,7 @@ package br.ufmg.dees.insane.xyplot.controller;
 
 import java.awt.BasicStroke;
 import java.awt.Color;
+import java.awt.Font;
 import java.awt.Graphics2D;
 import java.awt.Point;
 import java.awt.geom.Point2D;
@@ -71,6 +72,7 @@ public class XYPlotController extends Controller {
 	private SequenceComposer sequenceComposer;
 	private MarkComposer markComposer;
 	private AxisComposer axisComposer;
+	private GridComposer gridComposer;
 
 	/**
 	 * The constructor method xyplot_controller, inicializes IView.
@@ -91,6 +93,10 @@ public class XYPlotController extends Controller {
 	@Override
 	public void init() {
 		this.clearComposers();
+
+		gridComposer = new GridComposer(this.view, this.axis);
+		gridComposer.getVisualizable().setIsOn(true);
+		this.addComposer(gridComposer);
 
 		axisComposer = new AxisComposer(this.view, this.axis);
 		axisComposer.getVisualizable().setIsOn(true);
@@ -130,13 +136,6 @@ public class XYPlotController extends Controller {
 		Draw draw;
 		g.setStroke(new BasicStroke(1.0f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
 
-		Rectangle2D.Double lim = this.findMinMax();
-
-		double xmin = lim.x;
-		double ymin = lim.y;
-		double xmax = lim.x + lim.width;
-		double ymax = lim.y + lim.height;
-
 		// Draws the plot title
 		double xCentreT = ((XYPlotViewState) this.view.getViewState()).getTitleViewState().getXCenterPosition();
 		double yCentreT = ((XYPlotViewState) this.view.getViewState()).getTitleViewState().getYCenterPosition();
@@ -150,69 +149,6 @@ public class XYPlotController extends Controller {
 		draw = this.title;
 		g.setColor(((XYPlotViewState) this.view.getViewState()).getTitleViewState().getColor());
 		draw.draw(g);
-
-		// Draws the graphic grid
-		if (((XYPlotViewState) this.view.getViewState()).isGridOn()) {
-			g.setStroke(new BasicStroke((float) ((XYPlotViewState) this.view.getViewState()).getGridLineWidth(), BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-			lim = ((XYPlotViewState) this.view.getViewState()).getGridLimits();
-			g.setColor(((XYPlotViewState) this.view.getViewState()).getGridColor());
-
-			// Draws vertical plot grid lines
-			double stepX = ((XYPlotViewState) this.view.getViewState()).getGridXInc();
-
-			if (stepX == 0) {
-				stepX = 0.1;
-			}
-
-			double x = xmin;
-			while (x < xmax) {
-				Point p1 = ((XYPlotView) this.view).getDrawingArea().getViewPoint(x, ymin);
-				Point p2 = ((XYPlotView) this.view).getDrawingArea().getViewPoint(x, ymax);
-
-				g.drawLine(p1.x, p1.y, p2.x, p2.y);
-
-				x += stepX;
-			}
-
-			// Draws horizontal plot grid lines
-			double stepY = ((XYPlotViewState) this.view.getViewState()).getGridYInc();
-
-			if (stepY == 0) {
-				stepY = 0.01;
-			}
-
-			double y = ymin;
-			while (y < ymax) {
-				Point p1 = ((XYPlotView) this.view).getDrawingArea().getViewPoint(xmin, y);
-				Point p2 = ((XYPlotView) this.view).getDrawingArea().getViewPoint(xmax, y);
-
-				g.drawLine(p1.x, p1.y, p2.x, p2.y);
-
-				y += stepY;
-			}
-		}
-
-		// Draws the plot graphic boundary
-		if (((XYPlotViewState) this.view.getViewState()).isBoundaryOn()) {
-			g.setStroke(new BasicStroke((float) ((XYPlotViewState) this.view.getViewState()).getBoundaryLineWidth(), BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-			g.setColor(((XYPlotViewState) this.view.getViewState()).getXAxisViewState().getAxisColor());
-
-			Point p1 = ((XYPlotView) this.view).getDrawingArea().getViewPoint(lim.x, lim.y);
-			Point p2 = ((XYPlotView) this.view).getDrawingArea().getViewPoint(lim.x + lim.width, lim.y);
-			g.drawLine(p1.x, p1.y, p2.x, p2.y);
-
-			p1 = ((XYPlotView) this.view).getDrawingArea().getViewPoint(lim.x + lim.width, lim.y);
-			p2 = ((XYPlotView) this.view).getDrawingArea().getViewPoint(lim.x + lim.width, lim.y + lim.height);
-			g.drawLine(p1.x, p1.y, p2.x, p2.y);
-
-			p1 = ((XYPlotView) this.view).getDrawingArea().getViewPoint(lim.x + lim.width, lim.y + lim.height);
-			p2 = ((XYPlotView) this.view).getDrawingArea().getViewPoint(lim.x, lim.y + lim.height);
-			g.drawLine(p1.x, p1.y, p2.x, p2.y);
-
-			p1 = ((XYPlotView) this.view).getDrawingArea().getViewPoint(lim.x, lim.y + lim.height);
-			p2 = ((XYPlotView) this.view).getDrawingArea().getViewPoint(lim.x, lim.y);
-			g.drawLine(p1.x, p1.y, p2.x, p2.y);
-		}
 
 		Composable composable;
 		Iterator<Composable> it = this.getComposers().iterator();
@@ -228,14 +164,12 @@ public class XYPlotController extends Controller {
 	/** {@inheritDoc} */
 	@Override
 	public void fit() {
-		// Calculating bounds
 		Rectangle2D.Double limits = findMinMax();
-
-		limits.x = limits.getMinX() - 0.35 * limits.width;
-		limits.y = limits.getMinY() - 0.1 * limits.height;
-		limits.width = limits.width * 1.35;
-		limits.height = limits.height * 1.1;
-
+		limits.x = limits.x * 1.1;
+		limits.y = limits.y * 1.1;
+		limits.width = 1.1 * limits.width;
+		limits.height = 1.1 * limits.height;
+		((XYPlotView) this.view).getViewState().setLimits(limits);
 		((XYPlotView) this.view).getDrawingArea().setZoom(limits);
 	}
 
@@ -269,7 +203,7 @@ public class XYPlotController extends Controller {
 	public boolean contains(Point2D po) {
 		return false;
 	}
-	
+
 	/**
 	 * Returns if this controller contais a point.
 	 * @param po a control point
@@ -381,8 +315,8 @@ public class XYPlotController extends Controller {
 	public Rectangle2D.Double findMinMax() {
 		double xMin = this.xyPlotModel.getAxis(0).getP1().getX();
 		double yMin = this.xyPlotModel.getAxis(0).getP1().getY();
-		double xMax = 0;
-		double yMax = 0;
+		double xMax = this.xyPlotModel.getAxis(0).getP1().getX();
+		double yMax = this.xyPlotModel.getAxis(0).getP1().getY();
 
 		ISequence s;
 		ListIterator<ISequence> sq = xyPlotModel.getSequencesList().listIterator();
@@ -415,7 +349,7 @@ public class XYPlotController extends Controller {
 			xMax += 0.1;
 		}
 
-		Rectangle2D.Double limits = new Rectangle2D.Double(xMin, yMin, xMax, yMax);
+		Rectangle2D.Double limits = new Rectangle2D.Double(xMin, yMin, Math.abs(xMax), Math.abs(yMax));
 		return limits;
 
 	}
@@ -495,7 +429,8 @@ public class XYPlotController extends Controller {
 		tvs.setTitleOn(true);
 		tvs.setColor(Color.BLACK);
 		tvs.setTitleFont("Arial");
-		tvs.setTitleSize(25);
+		tvs.setTitleStyle((byte) Font.BOLD);
+		tvs.setTitleSize(12);
 		tvs.setTitleStyle((byte) 1);
 
 		tvs.setXCenterPosition(xCentreT);
@@ -534,7 +469,7 @@ public class XYPlotController extends Controller {
 		if (this.xyPlotModel.getAxis(1).getP1().getX() > 0 & this.xyPlotModel.getAxis(1).getP2().getX() < 0) {
 			xvs.setMarkTextPlace(MarkDraw.NORTH);
 		}
-		
+
 		xvs.setMarkTextSize(10);
 		xvs.setMarkTextStyle((byte) 1);
 		xvs.setTitleTextAngle(0.0);
@@ -640,7 +575,7 @@ public class XYPlotController extends Controller {
 		cptvs.setTitleColor(Color.BLACK);
 		cptvs.setTitleStyle((byte) 1);
 		cptvs.isCaptionOn();
-		
+
 	}
 
 	/** {@inheritDoc} */

@@ -114,11 +114,14 @@ public class InsaneXYPlot {
 		IPoint3d endX = new IPoint3d(15.0, 1.0);
 		Axis xx = new Axis("Stress (uf/uc2)", originX, endX);
 		xx.setMainMark(1.0);
+		xx.setSecondaryMark(0.5);
+		
 
 		IPoint3d originY = new IPoint3d(1.0, 1.0);
 		IPoint3d endY = new IPoint3d(1.0, 9.0);
 		Axis yy = new Axis("Strain (mm/mm)", originY, endY);
 		yy.setMainMark(1.0);
+		yy.setSecondaryMark(0.5);
 		ArrayList<Axis> axis = new ArrayList<Axis>();
 
 		// adding axis
@@ -228,11 +231,13 @@ public class InsaneXYPlot {
 		IPoint3d endX = new IPoint3d(8.0, 1.0);
 		Axis x = new Axis("Strain (uc)", originX, endX);
 		x.setMainMark(1.0);
+		x.setSecondaryMark(0.5);
 
 		IPoint3d originY = new IPoint3d(1.0, 1.0);
 		IPoint3d endY = new IPoint3d(1.0, 8.0);
 		Axis y = new Axis("Stress (uf/uc2)", originY, endY);
 		y.setMainMark(1.0);
+		y.setSecondaryMark(0.5);
 
 		ArrayList<Axis> axisList = new ArrayList<Axis>();
 
@@ -285,11 +290,13 @@ public class InsaneXYPlot {
 		IPoint3d endX = new IPoint3d(6, 0);
 		Axis x = new Axis("Strain (uc)", originX, endX);
 		x.setMainMark(1.0);
+		x.setSecondaryMark(0.5);
 
 		IPoint3d originY = new IPoint3d(0, -10.0);
 		IPoint3d endY = new IPoint3d(0, 10.0);
 		Axis y = new Axis("Stress (uf/uc2)", originY, endY);
 		y.setMainMark(1.0);
+		y.setSecondaryMark(0.5);
 
 		ArrayList<Axis> axisList = new ArrayList<Axis>();
 
@@ -333,11 +340,13 @@ public class InsaneXYPlot {
 		IPoint3d endX = new IPoint3d(5, 0);
 		Axis x = new Axis("Strain (uc)", originX, endX);
 		x.setMainMark(1.0);
+		x.setSecondaryMark(0.5);
 
 		IPoint3d originY = new IPoint3d(0, -10.0);
 		IPoint3d endY = new IPoint3d(0, 14.0);
 		Axis y = new Axis("Stress (uf/uc2)", originY, endY);
 		y.setMainMark(1.0);
+		y.setSecondaryMark(0.5);
 
 		ArrayList<Axis> axisList = new ArrayList<Axis>();
 
@@ -381,11 +390,13 @@ public class InsaneXYPlot {
 		IPoint3d endX = new IPoint3d(11, 0);
 		Axis x = new Axis("Strain (uc)", originX, endX);
 		x.setMainMark(1.0);
+		x.setSecondaryMark(0.5);
 
 		IPoint3d originY = new IPoint3d(0, -5.0);
 		IPoint3d endY = new IPoint3d(0, 5.0);
 		Axis y = new Axis("Stress (uf/uc2)", originY, endY);
 		y.setMainMark(1.0);
+		y.setSecondaryMark(0.5);
 
 		ArrayList<Axis> axisList = new ArrayList<Axis>();
 
@@ -436,11 +447,13 @@ public class InsaneXYPlot {
 		IPoint3d endX = new IPoint3d(8, 0);
 		Axis x = new Axis("Strain (uc)", originX, endX);
 		x.setMainMark(1.0);
+		x.setSecondaryMark(0.5);
 
 		IPoint3d originY = new IPoint3d(0, -5.0);
 		IPoint3d endY = new IPoint3d(0, 5.0);
 		Axis y = new Axis("Stress (uf/uc2)", originY, endY);
 		y.setMainMark(1.0);
+		y.setSecondaryMark(0.5);
 
 		ArrayList<Axis> axisList = new ArrayList<Axis>();
 
@@ -484,11 +497,13 @@ public class InsaneXYPlot {
 		IPoint3d endX = new IPoint3d(2, 0);
 		Axis x = new Axis("Strain (uc)", originX, endX);
 		x.setMainMark(0.1);
+		x.setSecondaryMark(0.05);
 
 		IPoint3d originY = new IPoint3d(0, 0);
 		IPoint3d endY = new IPoint3d(0, 1.5);
 		Axis y = new Axis("Stress (uf/uc2)", originY, endY);
 		y.setMainMark(0.1);
+		y.setSecondaryMark(0.05);
 
 		ArrayList<Axis> axisList = new ArrayList<Axis>();
 

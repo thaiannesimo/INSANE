@@ -42,12 +42,15 @@ import br.ufmg.dees.insane.commons.view.ViewState;
 public class XYPlotViewState extends ViewState implements Serializable {
 
 	private static final long serialVersionUID = 1L;
-
+	
 	private TitleViewState titleViewState = new TitleViewState();
 	private AxisViewState xAxisViewState = new AxisViewState();
+	private AxisViewState yAxisViewState = new AxisViewState();
+    
+	private GridVisualizable gridVisualizable = new GridVisualizable();
+	
 	private CaptionState captionState = new CaptionState();
 	private TextBoxState textBoxState = new TextBoxState();
-	private AxisViewState yAxisViewState = new AxisViewState();
 	private ArrayList<AxisViewState> axisView = new ArrayList<AxisViewState>();
 	private ArrayList<SequenceViewState> sequencesView = new ArrayList<SequenceViewState>();
 
@@ -343,6 +346,20 @@ public class XYPlotViewState extends ViewState implements Serializable {
 	 */
 	public void setTextBoxState(TextBoxState textBoxState) {
 		this.textBoxState = textBoxState;
+	}
+
+	/**The method return the getGridVisualizable.
+	 * @return the gridVisualizable
+	 */
+	public GridVisualizable getGridVisualizable() {
+		return gridVisualizable;
+	}
+
+	/**The method sets the GridVisualizable.
+	 * @param gridVisualizable the gridVisualizable to set
+	 */
+	public void setGridVisualizable(GridVisualizable gridVisualizable) {
+		this.gridVisualizable = gridVisualizable;
 	}
 
 }
