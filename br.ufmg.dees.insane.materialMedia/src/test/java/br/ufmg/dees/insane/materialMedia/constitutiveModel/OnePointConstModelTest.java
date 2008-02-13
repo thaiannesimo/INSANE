@@ -109,7 +109,7 @@ public class OnePointConstModelTest extends TestCase {
 		resp.setElement(5, 5, 10000.0);
 		for (int i = 0; i < 6; i++) {
 			for (int j = 0; j < 6; j++) {
-				assertEquals("error", resp.getElement(i, j), cm.mountCt(am, mat, ep).getElement(i, j), 0.0001);
+				assertEquals("error", resp.getElement(i, j), cm.mountCt(am, mat, ep, pr).getElement(i, j), 0.0001);
 			}
 		}
 	}

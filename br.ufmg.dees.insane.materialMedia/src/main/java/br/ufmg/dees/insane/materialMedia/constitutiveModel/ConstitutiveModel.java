@@ -79,11 +79,12 @@ public interface ConstitutiveModel {
 	 * @param am The continuous point model of the constitutiveModel owner.
 	 * @param mat The material of the constitutiveModel owner.
 	 * @param cv A HashMap with constitutive variables of the constitutiveModel owner.
+	 * @param previous A HashMap with the previous constitutive variables
 	 * @return The tangent constitutive matrix for the informed internal variable.
 	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
 	 * by web Service - substitution of system.exit)
 	 */
-	public abstract IMatrix mountCt(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception;
+	public abstract IMatrix mountCt(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception;
 
 	/** 
 	 * Mounts the secant constitutive matrix for the informed internal variable.

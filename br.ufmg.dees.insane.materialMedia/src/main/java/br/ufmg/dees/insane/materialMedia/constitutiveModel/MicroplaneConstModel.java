@@ -194,7 +194,7 @@ public class MicroplaneConstModel implements ConstitutiveModel , Serializable {
 	}
 
 	/** {@inheritDoc} */
-	public IMatrix mountCt(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv)throws Exception {
+	public IMatrix mountCt(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous)throws Exception {
 		this.check(am, mat);
 		IMatrix ct = new IMatrix(6, 6);
 		ct.setZero();

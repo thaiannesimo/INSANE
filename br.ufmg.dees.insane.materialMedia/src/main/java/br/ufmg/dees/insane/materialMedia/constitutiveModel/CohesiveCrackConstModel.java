@@ -125,7 +125,7 @@ public class CohesiveCrackConstModel extends CrackingConstModel {
 	}
 
 	/** {@inheritDoc} */
-	public IMatrix mountCt(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) {
+	public IMatrix mountCt(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		// TODO Auto-generated method stub
 		return null;
 	}

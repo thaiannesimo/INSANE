@@ -299,7 +299,7 @@ public class PolarVonMisesConstModel implements ConstitutiveModel, Serializable 
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix mountCt(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) {
+	public IMatrix mountCt(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
 		// TODO Auto-generated method stub
 		return null;
 	}

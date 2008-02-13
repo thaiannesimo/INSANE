@@ -97,7 +97,7 @@ public class LinearElasticConstModel implements ConstitutiveModel, Serializable 
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix mountCt(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
+	public IMatrix mountCt(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 		this.check(am, mat);
 		return am.getDualInternalVariableOperator(mat.getPs());
 	}

@@ -75,7 +75,7 @@ public class OnePointConstModel implements ConstitutiveModel, Serializable {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix mountCt(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
+	public IMatrix mountCt(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 		this.check(am, mat);
 		IMatrix pointCoords = new IMatrix(3, 1);
 		pointCoords.setElement(0, 0, ((IPoint3d) cv.get(OnePointConstModel.COORDS)).getX());

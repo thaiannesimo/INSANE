@@ -72,7 +72,7 @@ public class Thickness extends Degeneration {
 			MaterialPoint mpt = mps.next();
 			mpt.setConstitutiveVariables(OnePointConstModel.COORDS, mpt.getPoint());
 			mpt.setConstitutiveVariables(OnePointConstModel.STRAINS, this.getMPInternalVariables(mpt.getLabel(), (IVector) this.getRepresentation().getConstitutiveVariables().get(Thickness.GENERALIZED_STRAINS)));
-			IMatrix aux4 = mpt.getCm().mountCt(mpt.getContinuousPointModel(), mpt.getMaterial(), mpt.getConstitutiveVariables());
+			IMatrix aux4 = mpt.getCm().mountCt(mpt.getContinuousPointModel(), mpt.getMaterial(), mpt.getConstitutiveVariables(), mpt.getPreviousVariables());
 			aux4.setScale(mpt.getVolume().getDz());
 			aux.add(aux4);
 		}
