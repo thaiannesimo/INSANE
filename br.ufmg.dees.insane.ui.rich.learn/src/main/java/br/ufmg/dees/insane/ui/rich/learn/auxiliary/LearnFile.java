@@ -31,6 +31,7 @@ import java.util.ArrayList;
 
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.Model;
+import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.ui.rich.learn.view.LearnViewState;
 
 /**
@@ -42,6 +43,7 @@ public class LearnFile implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 	private Model model;
+	private Solution solution;
 	private ArrayList<Vertex> points;
 	private LearnViewState viewState;
 
@@ -97,5 +99,21 @@ public class LearnFile implements Serializable {
 	 */
 	public void setViewState(LearnViewState viewState) {
 		this.viewState = viewState;
+	}
+
+	/**
+	 * Return the solution.
+	 * @return solution The solution
+	 */
+	public Solution getSolution() {
+		return solution;
+	}
+
+	/**
+	 * Set the solution.
+	 * @param solution The solution
+	 */
+	public void setSolution(Solution solution) {
+		this.solution = solution;
 	}
 }

@@ -84,7 +84,7 @@ import br.ufmg.dees.insane.commons.view.CmdMenu;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.model.femModel.element.FrameElement;
-import br.ufmg.dees.insane.solution.SteadyState;
+import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.ui.rich.learn.controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.view.command.CancelCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.command.LoadCombinationCommand;
@@ -145,6 +145,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	private LearnView view = new LearnView(this);
 	private final InsaneProperties properties = new InsaneProperties();
 	private final JPanel drawArea = new JPanel();
+	private Solution solution;
 	private Assembler assembler;
 	private boolean isSolved = false;
 	private boolean isSaved = false;
@@ -490,9 +491,6 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	 */
 	public void setAssembler(Assembler a) {
 		this.assembler = a;
-		SteadyState sol = new SteadyState();
-		sol.setAssembler(a);
-		((SolutionCommand) solutionCmd).setSolution(sol);
 
 		LearnController controller = (LearnController) this.view.getController();
 		controller.setAssembler(a);
@@ -1294,7 +1292,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		initMenuLoadCombination();
 		menuLoadCombination.setMinimumSize(new Dimension(84, 30));
 		menuLoadCombination.setText(this.getAssembler().getModel().getLoadCombinationsList().get(0).getLabel());
-		((SolutionCommand) solutionCmd).getSolution().setLoadCombination(assembler.getModel().getLoadCombination(this.getAssembler().getModel().getLoadCombinationsList().get(0).getLabel()));
+		solution.setLoadCombination(assembler.getModel().getLoadCombination(this.getAssembler().getModel().getLoadCombinationsList().get(0).getLabel()));
 		assembler.addLoading(assembler.getModel().getLoadCombination(this.getAssembler().getModel().getLoadCombinationsList().get(0).getLabel()));
 		
 		toolBarLoadCombinations.add(btnLoadCombination);
@@ -1719,6 +1717,23 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	 */
 	public void solveProblem() {
 		this.solutionCmd.execute();
+	}
+	
+	
+	/**
+	 * Return the solution.
+	 * @return solution
+	 */
+	public Solution getSolution() {
+		return solution;
+	}
+	
+	/**
+	 * Set the Solution.
+	 * @param solution The solution
+	 */
+	public void setSolution(Solution solution) {
+		this.solution = solution;
 	}
 
 	/**

@@ -90,7 +90,8 @@ public class SaveFileCommand implements Command {
 			file.setModel(this.parent.getAssembler().getModel());
 			file.setPoints(((LearnController) this.parent.getView().getController()).getPoints());
 			file.setViewState((LearnViewState) this.parent.getView().getViewState());
-
+			file.setSolution(this.parent.getSolution());
+			
 			stream.writeObject(file);
 			serialStream.flush();
 		} catch (Exception exc) {

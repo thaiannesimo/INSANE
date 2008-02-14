@@ -39,6 +39,7 @@ import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.persistence.PersistenceAsXML;
+import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.SteadyState;
 import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
 
@@ -114,7 +115,10 @@ public class ImportLearnCommand implements Command {
 			if (solve == JOptionPane.YES_OPTION) { 
 				FemModel model = (FemModel) persistence.getModel(); 
 				Assembler a = new FemAssembler(); 
+				Solution solution = persistence.getSolution();
 				a.setModel(model); 
+				solution.setAssembler(a);
+				intFrame.setSolution(solution);
 				intFrame.setAssembler(a);
 				intFrame.setTitle(fileChooser.getSelectedFile().getName().replaceAll(".learn", ""));
 				this.parent.addInternalFrame(intFrame); 

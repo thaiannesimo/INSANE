@@ -79,6 +79,7 @@ public class OpenLearnCommand implements Command {
 				((LearnController) intFrame.getView().getController()).setPoints(learnFile.getPoints());
 				Assembler a = new FemAssembler();
 				a.setModel(learnFile.getModel());
+				intFrame.setSolution(learnFile.getSolution());
 				intFrame.setAssembler(a);
 				intFrame.setSaved(true);
 				intFrame.setTitle(fileChooser.getSelectedFile().getName().replaceAll(".learn", ""));
