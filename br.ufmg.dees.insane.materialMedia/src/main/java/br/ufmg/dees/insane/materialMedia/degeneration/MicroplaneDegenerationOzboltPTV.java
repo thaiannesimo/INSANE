@@ -153,6 +153,7 @@ public class MicroplaneDegenerationOzboltPTV extends MicroplaneDegeneration {
 		this.getRepresentation().setPreviousVariables(new HashMap<Object, Object>(1));
 		this.getRepresentation().getPreviousVariables().put(MicroplaneDegenerationOzboltPTV.GENERALIZED_STRAINS, new IVector(this.getRepresentation().getAnalysisModel().getNumberOfInternalVariables()));
 		this.getRepresentation().getConstitutiveVariables().put(MicroplaneDegenerationOzboltPTV.GENERALIZED_STRAINS, new IVector(this.getRepresentation().getAnalysisModel().getNumberOfInternalVariables()));
+		this.getRepresentation().getPreviousVariables().put(MicroplaneDegenerationOzboltPTV.GENERALIZED_STRESS, new IVector(this.getRepresentation().getAnalysisModel().getNumberOfDualInternalVariables()));
 		this.getRepresentation().getConstitutiveVariables().put(MicroplaneDegenerationOzboltPTV.GENERALIZED_STRESS, new IVector(this.getRepresentation().getAnalysisModel().getNumberOfDualInternalVariables()));
 		ListIterator<MaterialPoint> mps = this.getMaterialPoints().listIterator();
 		while (mps.hasNext()) {
@@ -165,6 +166,7 @@ public class MicroplaneDegenerationOzboltPTV extends MicroplaneDegeneration {
 	@Override
 	public void update() {
 		this.getRepresentation().getPreviousVariables().put(MicroplaneDegenerationOzboltPTV.GENERALIZED_STRAINS, this.getRepresentation().getConstitutiveVariables().get(MicroplaneDegenerationOzboltPTV.GENERALIZED_STRAINS));
+		this.getRepresentation().getPreviousVariables().put(MicroplaneDegenerationOzboltPTV.GENERALIZED_STRESS, this.getRepresentation().getConstitutiveVariables().get(MicroplaneDegenerationOzboltPTV.GENERALIZED_STRESS));
 		ListIterator<MaterialPoint> mps = this.getMaterialPoints().listIterator();
 		while (mps.hasNext()) {
 			MaterialPoint mp = mps.next();
@@ -176,40 +178,26 @@ public class MicroplaneDegenerationOzboltPTV extends MicroplaneDegeneration {
 	@Override
 	public IVector getMPInternalVariables(String mplabel, IVector dgintvar) {
 		IVector mpintvar = new IVector(4);
-		IMatrix def = this.getRepresentation().getAnalysisModel().getInternalVariablesTensor(dgintvar, this.getMaterial().getPs());
-		IVector aux = new IVector(6);
-		aux.setElement(0, def.getElement(0, 0));
-		aux.setElement(1, def.getElement(1, 1));
-		aux.setElement(2, def.getElement(2, 2));
-		aux.setElement(3, def.getElement(0, 1));
-		aux.setElement(4, def.getElement(0, 2));
-		aux.setElement(5, def.getElement(1, 2));
 		IVector ddgintvar = new IVector(dgintvar.getSize());
 		ddgintvar.sub(dgintvar, (IVector) this.getRepresentation().getPreviousVariables(MicroplaneDegenerationOzboltPTV.GENERALIZED_STRAINS));
-		IMatrix ddef = this.getRepresentation().getAnalysisModel().getInternalVariablesTensor(ddgintvar, this.getMaterial().getPs());
-		IVector aux2 = new IVector(6);
-		aux2.setElement(0, ddef.getElement(0, 0));
-		aux2.setElement(1, ddef.getElement(1, 1));
-		aux2.setElement(2, ddef.getElement(2, 2));
-		aux2.setElement(3, ddef.getElement(0, 1));
-		aux2.setElement(4, ddef.getElement(0, 2));
-		aux2.setElement(5, ddef.getElement(1, 2));
+		IVector aux =  this.getRepresentation().getAnalysisModel().expandVector(dgintvar);
+		IVector aux2 =  this.getRepresentation().getAnalysisModel().expandVector(ddgintvar);
 		MicroplaneMaterialPoint mp = (MicroplaneMaterialPoint) this.getMaterialPoint(mplabel);
 		IVector normal = mp.getNormal();
-		IVector v = ((MicroplanePointModelOzboltPTV) mp.getContinuousPointModel()).getVolInternalVariableOperator();
-		double defVol = v.dot(aux);
+		IVector v = this.getRepresentation().getAnalysisModel().reducedVector(((MicroplanePointModelOzboltPTV) mp.getContinuousPointModel()).getVolInternalVariableOperator());
+		double defVol = v.dot(dgintvar);
 		mpintvar.setElement(0, defVol);
-		IVector d = ((MicroplanePointModelOzboltPTV) mp.getContinuousPointModel()).getDevInternalVariableOperator(normal);
-		double defDev = d.dot(aux);
+		IVector d = this.getRepresentation().getAnalysisModel().reducedVector(((MicroplanePointModelOzboltPTV) mp.getContinuousPointModel()).getDevInternalVariableOperator(normal));
+		double defDev = d.dot(dgintvar);
 		IVector psi = this.discontinuityFunction(defDev, defVol, mp.getMaterial());
 		mpintvar.setElement(1, defDev * psi.getElement(0));
 		mpintvar.setElement(2, this.tanStrainComponents(normal.getElement(0), normal.getElement(1), normal.getElement(2), aux, aux2, mp.getLabel()).getElement(0) * psi.getElement(1));
 		mpintvar.setElement(3, this.tanStrainComponents(normal.getElement(0), normal.getElement(1), normal.getElement(2), aux, aux2, mp.getLabel()).getElement(1) * psi.getElement(1));
 		mp.setConstitutiveVariables(MicroplaneConstModelOzboltPTV.STRAINS, mpintvar);
 		IVector mpdintvar = new IVector(4);
-		double ddefVol = v.dot(aux2);
+		double ddefVol = v.dot(ddgintvar);
 		mpdintvar.setElement(0, ddefVol);
-		double ddefDev = d.dot(aux2);
+		double ddefDev = d.dot(ddgintvar);
 		mpdintvar.setElement(1, ddefDev * psi.getElement(0));
 		mpdintvar.setElement(2, this.tanStrainComponents(normal.getElement(0), normal.getElement(1), normal.getElement(2), aux, aux2, mp.getLabel()).getElement(2) * psi.getElement(1));
 		mpdintvar.setElement(3, this.tanStrainComponents(normal.getElement(0), normal.getElement(1), normal.getElement(2), aux, aux2, mp.getLabel()).getElement(3) * psi.getElement(1));
@@ -242,7 +230,7 @@ public class MicroplaneDegenerationOzboltPTV extends MicroplaneDegeneration {
 		double psiTan = 0.0;
 		double princS1Min = -60.0;
 		double f = 0.0;
-		double princStress1 = this.getRepresentation().getAnalysisModel().getPrincipalDualInternalVariables((IVector) this.getRepresentation().getConstitutiveVariables(MicroplaneDegenerationOzboltPTV.GENERALIZED_STRESS)).getElement(0);
+		double princStress1 = this.getRepresentation().getAnalysisModel().getPrincipalDualInternalVariables((IVector) this.getRepresentation().getPreviousVariables(MicroplaneDegenerationOzboltPTV.GENERALIZED_STRESS)).getElement(0);
 		if ((princStress1 >= princS1Min) && (princStress1 <= 0.0)) {
 			double aux = Math.abs(princStress1 / princS1Min);
 			double pi2 = Math.PI / 2.0;

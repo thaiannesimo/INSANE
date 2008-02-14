@@ -83,7 +83,7 @@ public class StaticEquilibriumPath extends EquilibriumPath {
 	}
 	
 	/**
-	 * @param changeNMI the new umber of maximum iteration
+	 * @param changeNMI the new number of maximum iteration
 	 */
 	public void setChangeNumMaxIterations(int changeNMI) {
 		changeNumMaxIterations = changeNMI;
