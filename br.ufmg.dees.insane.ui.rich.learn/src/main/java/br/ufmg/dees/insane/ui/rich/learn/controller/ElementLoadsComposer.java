@@ -128,7 +128,7 @@ public class ElementLoadsComposer implements Composable {
 			}
 			if (element.getElementValues().containsKey(Element.LINE_DUAL_VARIABLE)) {
 				System.out.println(((ArrayList<ElementLoad>) element.getElementValues().get(Element.LINE_DUAL_VARIABLE)).size());
-				ParserElementLineValue parserElementLineValue = new ParserElementLineValue(element, (ArrayList<ElementLoad>) element.getElementValues().get(Element.LINE_DUAL_VARIABLE));
+				ParserElementLineValue parserElementLineValue = new ParserElementLineValue((ArrayList<ElementLoad>) element.getElementValues().get(Element.LINE_DUAL_VARIABLE));
 				ArrayList<IValue> valueList = parserElementLineValue.computeValues();
 				for (int i = 0; i < valueList.size(); i++) {
 					IValue value = valueList.get(i);
@@ -139,7 +139,7 @@ public class ElementLoadsComposer implements Composable {
 				}
 			}
 			if (element.getElementValues().containsKey(Element.AREA_DUAL_VARIABLE)) {
-				ParserElementAreaValue parserElementAreaValue = new ParserElementAreaValue(element, (ArrayList<ElementLoad>) element.getElementValues().get(Element.AREA_DUAL_VARIABLE));
+				ParserElementAreaValue parserElementAreaValue = new ParserElementAreaValue((ArrayList<ElementLoad>) element.getElementValues().get(Element.AREA_DUAL_VARIABLE));
 				ArrayList<IValue> valueList = parserElementAreaValue.computeValues();
 				for (int i = 0; i < valueList.size(); i++) {
 					IValue value = valueList.get(i);
@@ -150,7 +150,7 @@ public class ElementLoadsComposer implements Composable {
 				}
 			}
 			if (element.getElementValues().containsKey(Element.VOLUME_DUAL_VARIABLE)) {
-				ParserElementVolumeValue parserElementAreaValue = new ParserElementVolumeValue(element, (ArrayList<ElementLoad>) element.getElementValues().get(Element.AREA_DUAL_VARIABLE));
+				ParserElementVolumeValue parserElementAreaValue = new ParserElementVolumeValue((ArrayList<ElementLoad>) element.getElementValues().get(Element.AREA_DUAL_VARIABLE));
 				ArrayList<IValue> valueList = parserElementAreaValue.computeValues();
 				for (int i = 0; i < valueList.size(); i++) {
 					IValue value = valueList.get(i);

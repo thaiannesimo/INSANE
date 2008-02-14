@@ -135,7 +135,8 @@ public abstract class Line implements Serializable, AnalysisModel {
 	@Override
 	public IMatrix getTranslationMatrix(IMatrix dl, IMatrix cN) {
 		IMatrix r = new IMatrix(3, 3);
-		r.setIdentity();
+		//r.setIdentity();
+		r.setZero();
 		return r;
 	}
 

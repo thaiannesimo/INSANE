@@ -103,39 +103,25 @@ public abstract class NodalLoadDraw extends Draw {
 		public void draw(Graphics2D g2) {
 			// compute the delta value
 			IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
-			Point auxView = this.getView().getDrawingArea().getViewPoint(
-					aux.getX(), aux.getY());
+			Point auxView = this.getView().getDrawingArea().getViewPoint(aux.getX(), aux.getY());
 			Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
-			IPoint3d aux2 = new IPoint3d(this.getView().getDrawingArea()
-					.getWorldPoint(auxView2));
+			IPoint3d aux2 = new IPoint3d(this.getView().getDrawingArea().getWorldPoint(auxView2));
 			double delta = this.getN() * aux2.distance(aux);
 
 			ArrayList<IPoint3d> points = new ArrayList<IPoint3d>(6);
-			IPoint3d pw0 = new IPoint3d(this.getVo().getX() - delta
-					* this.getScale() * this.getL(), this.getVo().getY(), this
-					.getVo().getZ());
+			IPoint3d pw0 = new IPoint3d(this.getVo().getX() - delta * this.getScale() * this.getL(), this.getVo().getY(), this.getVo().getZ());
 			points.add(pw0);
-			IPoint3d pw1 = new IPoint3d(this.getVo().getX(), this.getVo()
-					.getY(), this.getVo().getZ());
+			IPoint3d pw1 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
 			points.add(pw1);
-			IPoint3d pw2 = new IPoint3d(this.getVo().getX() - delta
-					/ this.getH(), this.getVo().getY() + delta / this.getO(),
-					this.getVo().getZ());
+			IPoint3d pw2 = new IPoint3d(this.getVo().getX() - delta / this.getH(), this.getVo().getY() + delta / this.getO(), this.getVo().getZ());
 			points.add(pw2);
-			IPoint3d pw3 = new IPoint3d(this.getVo().getX() - delta
-					/ this.getH(), this.getVo().getY() - delta / this.getO(),
-					this.getVo().getZ());
+			IPoint3d pw3 = new IPoint3d(this.getVo().getX() - delta / this.getH(), this.getVo().getY() - delta / this.getO(), this.getVo().getZ());
 			points.add(pw3);
-			IPoint3d pw4 = new IPoint3d(this.getVo().getX() - delta
-					/ this.getH(), this.getVo().getY(), this.getVo().getZ()
-					+ delta / this.getO());
+			IPoint3d pw4 = new IPoint3d(this.getVo().getX() - delta / this.getH(), this.getVo().getY(), this.getVo().getZ() + delta / this.getO());
 			points.add(pw4);
-			IPoint3d pw5 = new IPoint3d(this.getVo().getX() - delta
-					/ this.getH(), this.getVo().getY(), this.getVo().getZ()
-					- delta / this.getO());
+			IPoint3d pw5 = new IPoint3d(this.getVo().getX() - delta / this.getH(), this.getVo().getY(), this.getVo().getZ() - delta / this.getO());
 			points.add(pw5);
-			IPoint3d pw6 = new IPoint3d(this.getVo().getX() - delta
-					/ this.getH(), this.getVo().getY(), this.getVo().getZ());
+			IPoint3d pw6 = new IPoint3d(this.getVo().getX() - delta / this.getH(), this.getVo().getY(), this.getVo().getZ());
 			points.add(pw6);
 
 			ArrayList<Point> pointsView = this.toLocal(points);
@@ -167,9 +153,7 @@ public abstract class NodalLoadDraw extends Draw {
 			Shape s5 = new Polygon(x5, y5, 4);
 
 			Color temp = g2.getColor();
-			Color green = new Color(this.getLoadColor().getRed() / 255f, this
-					.getLoadColor().getGreen() / 255f, this.getLoadColor()
-					.getBlue() / 255f, 0.4f);
+			Color green = new Color(this.getLoadColor().getRed() / 255f, this.getLoadColor().getGreen() / 255f, this.getLoadColor().getBlue() / 255f, 0.4f);
 			g2.setColor(green);
 			g2.fill(s1);
 			g2.fill(s2);
@@ -178,8 +162,7 @@ public abstract class NodalLoadDraw extends Draw {
 			g2.fill(s5);
 
 			g2.setColor(this.getLoadColor());
-			g2.setStroke(new BasicStroke((float) 1.0, BasicStroke.CAP_ROUND,
-					BasicStroke.JOIN_ROUND));
+			g2.setStroke(new BasicStroke((float) 1.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
 
 			g2.drawLine(p0.x, p0.y, p6.x, p6.y);
 			g2.drawLine(p1.x, p1.y, p2.x, p2.y);
@@ -237,43 +220,25 @@ public abstract class NodalLoadDraw extends Draw {
 		public void draw(Graphics2D g2) {
 			// compute the delta value
 			IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
-			Point auxView = this.getView().getDrawingArea().getViewPoint(
-					aux.getX(), aux.getY());
+			Point auxView = this.getView().getDrawingArea().getViewPoint(aux.getX(), aux.getY());
 			Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
-			IPoint3d aux2 = new IPoint3d(this.getView().getDrawingArea()
-					.getWorldPoint(auxView2));
+			IPoint3d aux2 = new IPoint3d(this.getView().getDrawingArea().getWorldPoint(auxView2));
 			double delta = this.getN() * aux2.distance(aux);
 
 			ArrayList<IPoint3d> points = new ArrayList<IPoint3d>(6);
-			IPoint3d pw0 = new IPoint3d(this.getVo().getX(), this.getVo()
-					.getY()
-					- delta * this.getScale() * this.getL(), this.getVo()
-					.getZ());
+			IPoint3d pw0 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - delta * this.getScale() * this.getL(), this.getVo().getZ());
 			points.add(pw0);
-			IPoint3d pw1 = new IPoint3d(this.getVo().getX(), this.getVo()
-					.getY(), this.getVo().getZ());
+			IPoint3d pw1 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
 			points.add(pw1);
-			IPoint3d pw2 = new IPoint3d(this.getVo().getX() + delta
-					/ this.getO(), this.getVo().getY() - delta / this.getH(),
-					this.getVo().getZ());
+			IPoint3d pw2 = new IPoint3d(this.getVo().getX() + delta / this.getO(), this.getVo().getY() - delta / this.getH(), this.getVo().getZ());
 			points.add(pw2);
-			IPoint3d pw3 = new IPoint3d(this.getVo().getX() - delta
-					/ this.getO(), this.getVo().getY() - delta / this.getH(),
-					this.getVo().getZ());
+			IPoint3d pw3 = new IPoint3d(this.getVo().getX() - delta / this.getO(), this.getVo().getY() - delta / this.getH(), this.getVo().getZ());
 			points.add(pw3);
-			IPoint3d pw4 = new IPoint3d(this.getVo().getX(), this.getVo()
-					.getY()
-					- delta / this.getH(), this.getVo().getZ() + delta
-					/ this.getO());
+			IPoint3d pw4 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - delta / this.getH(), this.getVo().getZ() + delta / this.getO());
 			points.add(pw4);
-			IPoint3d pw5 = new IPoint3d(this.getVo().getX(), this.getVo()
-					.getY()
-					- delta / this.getH(), this.getVo().getZ() - delta
-					/ this.getO());
+			IPoint3d pw5 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - delta / this.getH(), this.getVo().getZ() - delta / this.getO());
 			points.add(pw5);
-			IPoint3d pw6 = new IPoint3d(this.getVo().getX(), this.getVo()
-					.getY()
-					- delta / this.getH(), this.getVo().getZ());
+			IPoint3d pw6 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - delta / this.getH(), this.getVo().getZ());
 			points.add(pw6);
 
 			ArrayList<Point> pointsView = this.toLocal(points);
@@ -305,9 +270,7 @@ public abstract class NodalLoadDraw extends Draw {
 			Shape s5 = new Polygon(x5, y5, 4);
 
 			Color temp = g2.getColor();
-			Color green = new Color(this.getLoadColor().getRed() / 255f, this
-					.getLoadColor().getGreen() / 255f, this.getLoadColor()
-					.getBlue() / 255f, 0.4f);
+			Color green = new Color(this.getLoadColor().getRed() / 255f, this.getLoadColor().getGreen() / 255f, this.getLoadColor().getBlue() / 255f, 0.4f);
 			g2.setColor(green);
 			g2.fill(s1);
 			g2.fill(s2);
@@ -316,8 +279,7 @@ public abstract class NodalLoadDraw extends Draw {
 			g2.fill(s5);
 
 			g2.setColor(this.getLoadColor());
-			g2.setStroke(new BasicStroke((float) 1.0, BasicStroke.CAP_ROUND,
-					BasicStroke.JOIN_ROUND));
+			g2.setStroke(new BasicStroke((float) 1.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
 
 			g2.drawLine(p0.x, p0.y, p6.x, p6.y);
 			g2.drawLine(p1.x, p1.y, p2.x, p2.y);
@@ -375,41 +337,25 @@ public abstract class NodalLoadDraw extends Draw {
 		public void draw(Graphics2D g2) {
 			// compute the delta value
 			IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
-			Point auxView = this.getView().getDrawingArea().getViewPoint(
-					aux.getX(), aux.getY());
+			Point auxView = this.getView().getDrawingArea().getViewPoint(aux.getX(), aux.getY());
 			Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
-			IPoint3d aux2 = new IPoint3d(this.getView().getDrawingArea()
-					.getWorldPoint(auxView2));
+			IPoint3d aux2 = new IPoint3d(this.getView().getDrawingArea().getWorldPoint(auxView2));
 			double delta = this.getN() * aux2.distance(aux);
 
 			ArrayList<IPoint3d> points = new ArrayList<IPoint3d>(6);
-			IPoint3d pw0 = new IPoint3d(this.getVo().getX(), this.getVo()
-					.getY(), this.getVo().getZ() - delta * this.getScale()
-					* this.getL());
+			IPoint3d pw0 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ() - delta * this.getScale() * this.getL());
 			points.add(pw0);
-			IPoint3d pw1 = new IPoint3d(this.getVo().getX(), this.getVo()
-					.getY(), this.getVo().getZ());
+			IPoint3d pw1 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
 			points.add(pw1);
-			IPoint3d pw2 = new IPoint3d(this.getVo().getX() + delta
-					/ this.getO(), this.getVo().getY(), this.getVo().getZ()
-					- delta / this.getH());
+			IPoint3d pw2 = new IPoint3d(this.getVo().getX() + delta / this.getO(), this.getVo().getY(), this.getVo().getZ() - delta / this.getH());
 			points.add(pw2);
-			IPoint3d pw3 = new IPoint3d(this.getVo().getX() - delta
-					/ this.getO(), this.getVo().getY(), this.getVo().getZ()
-					- delta / this.getH());
+			IPoint3d pw3 = new IPoint3d(this.getVo().getX() - delta / this.getO(), this.getVo().getY(), this.getVo().getZ() - delta / this.getH());
 			points.add(pw3);
-			IPoint3d pw4 = new IPoint3d(this.getVo().getX(), this.getVo()
-					.getY()
-					+ delta / this.getO(), this.getVo().getZ() - delta
-					/ this.getH());
+			IPoint3d pw4 = new IPoint3d(this.getVo().getX(), this.getVo().getY() + delta / this.getO(), this.getVo().getZ() - delta / this.getH());
 			points.add(pw4);
-			IPoint3d pw5 = new IPoint3d(this.getVo().getX(), this.getVo()
-					.getY()
-					- delta / this.getO(), this.getVo().getZ() - delta
-					/ this.getH());
+			IPoint3d pw5 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - delta / this.getO(), this.getVo().getZ() - delta / this.getH());
 			points.add(pw5);
-			IPoint3d pw6 = new IPoint3d(this.getVo().getX(), this.getVo()
-					.getY(), this.getVo().getZ() - delta / this.getH());
+			IPoint3d pw6 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ() - delta / this.getH());
 			points.add(pw6);
 
 			ArrayList<Point> pointsView = this.toLocal(points);
@@ -441,9 +387,7 @@ public abstract class NodalLoadDraw extends Draw {
 			Shape s5 = new Polygon(x5, y5, 4);
 
 			Color temp = g2.getColor();
-			Color green = new Color(this.getLoadColor().getRed() / 255f, this
-					.getLoadColor().getGreen() / 255f, this.getLoadColor()
-					.getBlue() / 255f, 0.4f);
+			Color green = new Color(this.getLoadColor().getRed() / 255f, this.getLoadColor().getGreen() / 255f, this.getLoadColor().getBlue() / 255f, 0.4f);
 			g2.setColor(green);
 			g2.fill(s1);
 			g2.fill(s2);
@@ -452,8 +396,7 @@ public abstract class NodalLoadDraw extends Draw {
 			g2.fill(s5);
 
 			g2.setColor(this.getLoadColor());
-			g2.setStroke(new BasicStroke((float) 1.0, BasicStroke.CAP_ROUND,
-					BasicStroke.JOIN_ROUND));
+			g2.setStroke(new BasicStroke((float) 1.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
 
 			g2.drawLine(p0.x, p0.y, p6.x, p6.y);
 			g2.drawLine(p1.x, p1.y, p2.x, p2.y);
@@ -512,58 +455,35 @@ public abstract class NodalLoadDraw extends Draw {
 		public void draw(Graphics2D g2) {
 			// compute the delta value
 			IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
-			Point auxView = this.getView().getDrawingArea().getViewPoint(
-					aux.getX(), aux.getY());
+			Point auxView = this.getView().getDrawingArea().getViewPoint(aux.getX(), aux.getY());
 			Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
-			IPoint3d aux2 = new IPoint3d(this.getView().getDrawingArea()
-					.getWorldPoint(auxView2));
+			IPoint3d aux2 = new IPoint3d(this.getView().getDrawingArea().getWorldPoint(auxView2));
 			double delta = this.getN() * aux2.distance(aux);
 
 			ArrayList<IPoint3d> points = new ArrayList<IPoint3d>(6);
-			IPoint3d pw0 = new IPoint3d(this.getVo().getX() - delta
-					* this.getScale() * this.getL(), this.getVo().getY(), this
-					.getVo().getZ());
+			IPoint3d pw0 = new IPoint3d(this.getVo().getX() - delta * this.getScale() * this.getL(), this.getVo().getY(), this.getVo().getZ());
 			points.add(pw0);
-			IPoint3d pw1 = new IPoint3d(this.getVo().getX(), this.getVo()
-					.getY(), this.getVo().getZ());
+			IPoint3d pw1 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
 			points.add(pw1);
-			IPoint3d pw2 = new IPoint3d(this.getVo().getX() - delta
-					/ this.getH(), this.getVo().getY() + delta / this.getO(),
-					this.getVo().getZ());
+			IPoint3d pw2 = new IPoint3d(this.getVo().getX() - delta / this.getH(), this.getVo().getY() + delta / this.getO(), this.getVo().getZ());
 			points.add(pw2);
-			IPoint3d pw3 = new IPoint3d(this.getVo().getX() - delta
-					/ this.getH(), this.getVo().getY() - delta / this.getO(),
-					this.getVo().getZ());
+			IPoint3d pw3 = new IPoint3d(this.getVo().getX() - delta / this.getH(), this.getVo().getY() - delta / this.getO(), this.getVo().getZ());
 			points.add(pw3);
-			IPoint3d pw4 = new IPoint3d(this.getVo().getX() - delta
-					/ this.getH(), this.getVo().getY(), this.getVo().getZ()
-					+ delta / this.getO());
+			IPoint3d pw4 = new IPoint3d(this.getVo().getX() - delta / this.getH(), this.getVo().getY(), this.getVo().getZ() + delta / this.getO());
 			points.add(pw4);
-			IPoint3d pw5 = new IPoint3d(this.getVo().getX() - delta
-					/ this.getH(), this.getVo().getY(), this.getVo().getZ()
-					- delta / this.getO());
+			IPoint3d pw5 = new IPoint3d(this.getVo().getX() - delta / this.getH(), this.getVo().getY(), this.getVo().getZ() - delta / this.getO());
 			points.add(pw5);
-			IPoint3d pw6 = new IPoint3d(this.getVo().getX() - delta
-					/ this.getH(), this.getVo().getY(), this.getVo().getZ());
+			IPoint3d pw6 = new IPoint3d(this.getVo().getX() - delta / this.getH(), this.getVo().getY(), this.getVo().getZ());
 			points.add(pw6);
-			IPoint3d pw7 = new IPoint3d(this.getVo().getX() - 2 * delta
-					/ this.getH(), this.getVo().getY() + delta / this.getO(),
-					this.getVo().getZ());
+			IPoint3d pw7 = new IPoint3d(this.getVo().getX() - 2 * delta / this.getH(), this.getVo().getY() + delta / this.getO(), this.getVo().getZ());
 			points.add(pw7);
-			IPoint3d pw8 = new IPoint3d(this.getVo().getX() - 2 * delta
-					/ this.getH(), this.getVo().getY() - delta / this.getO(),
-					this.getVo().getZ());
+			IPoint3d pw8 = new IPoint3d(this.getVo().getX() - 2 * delta / this.getH(), this.getVo().getY() - delta / this.getO(), this.getVo().getZ());
 			points.add(pw8);
-			IPoint3d pw9 = new IPoint3d(this.getVo().getX() - 2 * delta
-					/ this.getH(), this.getVo().getY(), this.getVo().getZ()
-					+ delta / this.getO());
+			IPoint3d pw9 = new IPoint3d(this.getVo().getX() - 2 * delta / this.getH(), this.getVo().getY(), this.getVo().getZ() + delta / this.getO());
 			points.add(pw9);
-			IPoint3d pw10 = new IPoint3d(this.getVo().getX() - 2 * delta
-					/ this.getH(), this.getVo().getY(), this.getVo().getZ()
-					- delta / this.getO());
+			IPoint3d pw10 = new IPoint3d(this.getVo().getX() - 2 * delta / this.getH(), this.getVo().getY(), this.getVo().getZ() - delta / this.getO());
 			points.add(pw10);
-			IPoint3d pw11 = new IPoint3d(this.getVo().getX() - 2 * delta
-					/ this.getH(), this.getVo().getY(), this.getVo().getZ());
+			IPoint3d pw11 = new IPoint3d(this.getVo().getX() - 2 * delta / this.getH(), this.getVo().getY(), this.getVo().getZ());
 			points.add(pw11);
 
 			ArrayList<Point> pointsView = this.toLocal(points);
@@ -616,9 +536,7 @@ public abstract class NodalLoadDraw extends Draw {
 			Shape sb2 = new Polygon(xb2, yb2, 4);
 
 			Color temp = g2.getColor();
-			Color green = new Color(this.getLoadColor().getRed() / 255f, this
-					.getLoadColor().getGreen() / 255f, this.getLoadColor()
-					.getBlue() / 255f, 0.4f);
+			Color green = new Color(this.getLoadColor().getRed() / 255f, this.getLoadColor().getGreen() / 255f, this.getLoadColor().getBlue() / 255f, 0.4f);
 			g2.setColor(green);
 			g2.fill(s1);
 			g2.fill(s2);
@@ -632,8 +550,7 @@ public abstract class NodalLoadDraw extends Draw {
 			g2.fill(sb2);
 
 			g2.setColor(this.getLoadColor());
-			g2.setStroke(new BasicStroke((float) 1.0, BasicStroke.CAP_ROUND,
-					BasicStroke.JOIN_ROUND));
+			g2.setStroke(new BasicStroke((float) 1.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
 
 			g2.drawLine(p0.x, p0.y, p11.x, p11.y);
 			g2.drawLine(p1.x, p1.y, p2.x, p2.y);
@@ -700,65 +617,35 @@ public abstract class NodalLoadDraw extends Draw {
 		public void draw(Graphics2D g2) {
 			// compute the delta value
 			IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
-			Point auxView = this.getView().getDrawingArea().getViewPoint(
-					aux.getX(), aux.getY());
+			Point auxView = this.getView().getDrawingArea().getViewPoint(aux.getX(), aux.getY());
 			Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
-			IPoint3d aux2 = new IPoint3d(this.getView().getDrawingArea()
-					.getWorldPoint(auxView2));
+			IPoint3d aux2 = new IPoint3d(this.getView().getDrawingArea().getWorldPoint(auxView2));
 			double delta = this.getN() * aux2.distance(aux);
 
 			ArrayList<IPoint3d> points = new ArrayList<IPoint3d>(6);
-			IPoint3d pw0 = new IPoint3d(this.getVo().getX(), this.getVo()
-					.getY()
-					- delta * this.getScale() * this.getL(), this.getVo()
-					.getZ());
+			IPoint3d pw0 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - delta * this.getScale() * this.getL(), this.getVo().getZ());
 			points.add(pw0);
-			IPoint3d pw1 = new IPoint3d(this.getVo().getX(), this.getVo()
-					.getY(), this.getVo().getZ());
+			IPoint3d pw1 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
 			points.add(pw1);
-			IPoint3d pw2 = new IPoint3d(this.getVo().getX() + delta
-					/ this.getO(), this.getVo().getY() - delta / this.getH(),
-					this.getVo().getZ());
+			IPoint3d pw2 = new IPoint3d(this.getVo().getX() + delta / this.getO(), this.getVo().getY() - delta / this.getH(), this.getVo().getZ());
 			points.add(pw2);
-			IPoint3d pw3 = new IPoint3d(this.getVo().getX() - delta
-					/ this.getO(), this.getVo().getY() - delta / this.getH(),
-					this.getVo().getZ());
+			IPoint3d pw3 = new IPoint3d(this.getVo().getX() - delta / this.getO(), this.getVo().getY() - delta / this.getH(), this.getVo().getZ());
 			points.add(pw3);
-			IPoint3d pw4 = new IPoint3d(this.getVo().getX(), this.getVo()
-					.getY()
-					- delta / this.getH(), this.getVo().getZ() + delta
-					/ this.getO());
+			IPoint3d pw4 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - delta / this.getH(), this.getVo().getZ() + delta / this.getO());
 			points.add(pw4);
-			IPoint3d pw5 = new IPoint3d(this.getVo().getX(), this.getVo()
-					.getY()
-					- delta / this.getH(), this.getVo().getZ() - delta
-					/ this.getO());
+			IPoint3d pw5 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - delta / this.getH(), this.getVo().getZ() - delta / this.getO());
 			points.add(pw5);
-			IPoint3d pw6 = new IPoint3d(this.getVo().getX(), this.getVo()
-					.getY()
-					- delta / this.getH(), this.getVo().getZ());
+			IPoint3d pw6 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - delta / this.getH(), this.getVo().getZ());
 			points.add(pw6);
-			IPoint3d pw7 = new IPoint3d(this.getVo().getX() + delta
-					/ this.getO(), this.getVo().getY() - 2 * delta
-					/ this.getH(), this.getVo().getZ());
+			IPoint3d pw7 = new IPoint3d(this.getVo().getX() + delta / this.getO(), this.getVo().getY() - 2 * delta / this.getH(), this.getVo().getZ());
 			points.add(pw7);
-			IPoint3d pw8 = new IPoint3d(this.getVo().getX() - delta
-					/ this.getO(), this.getVo().getY() - 2 * delta
-					/ this.getH(), this.getVo().getZ());
+			IPoint3d pw8 = new IPoint3d(this.getVo().getX() - delta / this.getO(), this.getVo().getY() - 2 * delta / this.getH(), this.getVo().getZ());
 			points.add(pw8);
-			IPoint3d pw9 = new IPoint3d(this.getVo().getX(), this.getVo()
-					.getY()
-					- 2 * delta / this.getH(), this.getVo().getZ() + delta
-					/ this.getO());
+			IPoint3d pw9 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - 2 * delta / this.getH(), this.getVo().getZ() + delta / this.getO());
 			points.add(pw9);
-			IPoint3d pw10 = new IPoint3d(this.getVo().getX(), this.getVo()
-					.getY()
-					- 2 * delta / this.getH(), this.getVo().getZ() - delta
-					/ this.getO());
+			IPoint3d pw10 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - 2 * delta / this.getH(), this.getVo().getZ() - delta / this.getO());
 			points.add(pw10);
-			IPoint3d pw11 = new IPoint3d(this.getVo().getX(), this.getVo()
-					.getY()
-					- 2 * delta / this.getH(), this.getVo().getZ());
+			IPoint3d pw11 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - 2 * delta / this.getH(), this.getVo().getZ());
 			points.add(pw11);
 
 			ArrayList<Point> pointsView = this.toLocal(points);
@@ -811,9 +698,7 @@ public abstract class NodalLoadDraw extends Draw {
 			Shape sb2 = new Polygon(xb2, yb2, 4);
 
 			Color temp = g2.getColor();
-			Color green = new Color(this.getLoadColor().getRed() / 255f, this
-					.getLoadColor().getGreen() / 255f, this.getLoadColor()
-					.getBlue() / 255f, 0.4f);
+			Color green = new Color(this.getLoadColor().getRed() / 255f, this.getLoadColor().getGreen() / 255f, this.getLoadColor().getBlue() / 255f, 0.4f);
 			g2.setColor(green);
 			g2.fill(s1);
 			g2.fill(s2);
@@ -827,8 +712,7 @@ public abstract class NodalLoadDraw extends Draw {
 			g2.fill(sb2);
 
 			g2.setColor(this.getLoadColor());
-			g2.setStroke(new BasicStroke((float) 1.0, BasicStroke.CAP_ROUND,
-					BasicStroke.JOIN_ROUND));
+			g2.setStroke(new BasicStroke((float) 1.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
 
 			g2.drawLine(p0.x, p0.y, p11.x, p11.y);
 			g2.drawLine(p1.x, p1.y, p2.x, p2.y);
@@ -894,62 +778,35 @@ public abstract class NodalLoadDraw extends Draw {
 		public void draw(Graphics2D g2) {
 			// compute the delta value
 			IPoint3d aux = new IPoint3d(0.0, 0.0, 0.0);
-			Point auxView = this.getView().getDrawingArea().getViewPoint(
-					aux.getX(), aux.getY());
+			Point auxView = this.getView().getDrawingArea().getViewPoint(aux.getX(), aux.getY());
 			Point auxView2 = new Point(auxView.x + 10, auxView.y + 10);
-			IPoint3d aux2 = new IPoint3d(this.getView().getDrawingArea()
-					.getWorldPoint(auxView2));
+			IPoint3d aux2 = new IPoint3d(this.getView().getDrawingArea().getWorldPoint(auxView2));
 			double delta = this.getN() * aux2.distance(aux);
 
 			ArrayList<IPoint3d> points = new ArrayList<IPoint3d>(6);
-			IPoint3d pw0 = new IPoint3d(this.getVo().getX(), this.getVo()
-					.getY(), this.getVo().getZ() - delta * this.getScale()
-					* this.getL());
+			IPoint3d pw0 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ() - delta * this.getScale() * this.getL());
 			points.add(pw0);
-			IPoint3d pw1 = new IPoint3d(this.getVo().getX(), this.getVo()
-					.getY(), this.getVo().getZ());
+			IPoint3d pw1 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ());
 			points.add(pw1);
-			IPoint3d pw2 = new IPoint3d(this.getVo().getX() + delta
-					/ this.getO(), this.getVo().getY(), this.getVo().getZ()
-					- delta / this.getH());
+			IPoint3d pw2 = new IPoint3d(this.getVo().getX() + delta / this.getO(), this.getVo().getY(), this.getVo().getZ() - delta / this.getH());
 			points.add(pw2);
-			IPoint3d pw3 = new IPoint3d(this.getVo().getX() - delta
-					/ this.getO(), this.getVo().getY(), this.getVo().getZ()
-					- delta / this.getH());
+			IPoint3d pw3 = new IPoint3d(this.getVo().getX() - delta / this.getO(), this.getVo().getY(), this.getVo().getZ() - delta / this.getH());
 			points.add(pw3);
-			IPoint3d pw4 = new IPoint3d(this.getVo().getX(), this.getVo()
-					.getY()
-					+ delta / this.getO(), this.getVo().getZ() - delta
-					/ this.getH());
+			IPoint3d pw4 = new IPoint3d(this.getVo().getX(), this.getVo().getY() + delta / this.getO(), this.getVo().getZ() - delta / this.getH());
 			points.add(pw4);
-			IPoint3d pw5 = new IPoint3d(this.getVo().getX(), this.getVo()
-					.getY()
-					- delta / this.getO(), this.getVo().getZ() - delta
-					/ this.getH());
+			IPoint3d pw5 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - delta / this.getO(), this.getVo().getZ() - delta / this.getH());
 			points.add(pw5);
-			IPoint3d pw6 = new IPoint3d(this.getVo().getX(), this.getVo()
-					.getY(), this.getVo().getZ() - delta / this.getH());
+			IPoint3d pw6 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ() - delta / this.getH());
 			points.add(pw6);
-			IPoint3d pw7 = new IPoint3d(this.getVo().getX() + delta
-					/ this.getO(), this.getVo().getY(), this.getVo().getZ() - 2
-					* delta / this.getH());
+			IPoint3d pw7 = new IPoint3d(this.getVo().getX() + delta / this.getO(), this.getVo().getY(), this.getVo().getZ() - 2 * delta / this.getH());
 			points.add(pw7);
-			IPoint3d pw8 = new IPoint3d(this.getVo().getX() - delta
-					/ this.getO(), this.getVo().getY(), this.getVo().getZ() - 2
-					* delta / this.getH());
+			IPoint3d pw8 = new IPoint3d(this.getVo().getX() - delta / this.getO(), this.getVo().getY(), this.getVo().getZ() - 2 * delta / this.getH());
 			points.add(pw8);
-			IPoint3d pw9 = new IPoint3d(this.getVo().getX(), this.getVo()
-					.getY()
-					+ delta / this.getO(), this.getVo().getZ() - 2 * delta
-					/ this.getH());
+			IPoint3d pw9 = new IPoint3d(this.getVo().getX(), this.getVo().getY() + delta / this.getO(), this.getVo().getZ() - 2 * delta / this.getH());
 			points.add(pw9);
-			IPoint3d pw10 = new IPoint3d(this.getVo().getX(), this.getVo()
-					.getY()
-					- delta / this.getO(), this.getVo().getZ() - 2 * delta
-					/ this.getH());
+			IPoint3d pw10 = new IPoint3d(this.getVo().getX(), this.getVo().getY() - delta / this.getO(), this.getVo().getZ() - 2 * delta / this.getH());
 			points.add(pw10);
-			IPoint3d pw11 = new IPoint3d(this.getVo().getX(), this.getVo()
-					.getY(), this.getVo().getZ() - 2 * delta / this.getH());
+			IPoint3d pw11 = new IPoint3d(this.getVo().getX(), this.getVo().getY(), this.getVo().getZ() - 2 * delta / this.getH());
 			points.add(pw11);
 
 			ArrayList<Point> pointsView = this.toLocal(points);
@@ -1002,9 +859,7 @@ public abstract class NodalLoadDraw extends Draw {
 			Shape sb2 = new Polygon(xb2, yb2, 4);
 
 			Color temp = g2.getColor();
-			Color green = new Color(this.getLoadColor().getRed() / 255f, this
-					.getLoadColor().getGreen() / 255f, this.getLoadColor()
-					.getBlue() / 255f, 0.4f);
+			Color green = new Color(this.getLoadColor().getRed() / 255f, this.getLoadColor().getGreen() / 255f, this.getLoadColor().getBlue() / 255f, 0.4f);
 			g2.setColor(green);
 			g2.fill(s1);
 			g2.fill(s2);
@@ -1018,8 +873,7 @@ public abstract class NodalLoadDraw extends Draw {
 			g2.fill(sb2);
 
 			g2.setColor(this.getLoadColor());
-			g2.setStroke(new BasicStroke((float) 1.0, BasicStroke.CAP_ROUND,
-					BasicStroke.JOIN_ROUND));
+			g2.setStroke(new BasicStroke((float) 1.0, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
 
 			g2.drawLine(p0.x, p0.y, p11.x, p11.y);
 			g2.drawLine(p1.x, p1.y, p2.x, p2.y);
@@ -1086,7 +940,7 @@ public abstract class NodalLoadDraw extends Draw {
 
 		g2.setColor(this.getLoadColor());
 		g2.setFont(new Font(this.getLabelFont(), this.getLabelStyle(), this.getLabelSize()));
-		
+
 		if (this.getAngle() == 0) {
 			FontMetrics metrics = g2.getFontMetrics();
 			int txtWidth = metrics.stringWidth(this.getLabel());
@@ -1096,13 +950,13 @@ public abstract class NodalLoadDraw extends Draw {
 			xc = x + 17;
 			yc = y - 3;
 		}
-		
+
 		AffineTransform saved = g2.getTransform();
 		AffineTransform rotate = AffineTransform.getRotateInstance(this.getLabelAngle() * -1, x, y);
 		g2.transform(rotate);
 		g2.drawString(this.getLabel(), xc, yc);
 		g2.setTransform(saved);
-		
+
 		if (this.isCoordsOn()) {
 			NumberFormat nf = NumberFormat.getNumberInstance(Locale.UK);
 			nf.setMaximumFractionDigits(2);
@@ -1116,55 +970,54 @@ public abstract class NodalLoadDraw extends Draw {
 			g2.drawString(coords, xc2, yc2);
 		}
 	}
-	
-	
-//	/**
-//	 * Drawing the label.
-//	 * @param g2 The Graphics.
-//	 * @param p0 The point.
-//	 */
-//	protected void drawLabel(Graphics2D g2, Point p0) {
-//		int x = p0.x;
-//		int y = p0.y;
-//		int xc, yc;
-//
-//		g2.setColor(this.getLabelColor());
-//		g2.setFont(new Font(this.getLabelFont(), this.getLabelStyle(), this
-//				.getLabelSize()));
-//
-//		if (this.getAngle() == 0) {
-//			FontMetrics metrics = g2.getFontMetrics();
-//			int txtWidth = metrics.stringWidth(this.getLabel());
-//			xc = x - (17 + txtWidth);
-//			yc = y - 3;
-//		} else {
-//			xc = x + 17;
-//			yc = y - 3;
-//		}
-//
-//		AffineTransform saved = g2.getTransform();
-//		AffineTransform rotate = AffineTransform.getRotateInstance(this
-//				.getLabelAngle()
-//				* -1, x, y);
-//		g2.transform(rotate);
-//		g2.drawString(this.getLabel(), xc, yc);
-//		g2.setTransform(saved);
-//
-//		if (this.isCoordsOn()) {
-//			NumberFormat nf = NumberFormat.getNumberInstance(Locale.UK);
-//			nf.setMaximumFractionDigits(2);
-//			nf.setMinimumFractionDigits(2);
-//			String coords = " (" + nf.format(vo.getX()) + ","
-//					+ nf.format(vo.getY()) + "," + nf.format(vo.getZ()) + ")";
-//			FontMetrics metrics = g2.getFontMetrics();
-//			int txtWidth = metrics.stringWidth(coords);
-//			int xc2 = x - (txtWidth / 2);
-//			int yc2 = y + 15;
-//			g2.setFont(new Font(this.getLabelFont(), this.getLabelStyle(), this
-//					.getCoordsSize()));
-//			g2.drawString(coords, xc2, yc2);
-//		}
-//	}
+
+	//	/**
+	//	 * Drawing the label.
+	//	 * @param g2 The Graphics.
+	//	 * @param p0 The point.
+	//	 */
+	//	protected void drawLabel(Graphics2D g2, Point p0) {
+	//		int x = p0.x;
+	//		int y = p0.y;
+	//		int xc, yc;
+	//
+	//		g2.setColor(this.getLabelColor());
+	//		g2.setFont(new Font(this.getLabelFont(), this.getLabelStyle(), this
+	//				.getLabelSize()));
+	//
+	//		if (this.getAngle() == 0) {
+	//			FontMetrics metrics = g2.getFontMetrics();
+	//			int txtWidth = metrics.stringWidth(this.getLabel());
+	//			xc = x - (17 + txtWidth);
+	//			yc = y - 3;
+	//		} else {
+	//			xc = x + 17;
+	//			yc = y - 3;
+	//		}
+	//
+	//		AffineTransform saved = g2.getTransform();
+	//		AffineTransform rotate = AffineTransform.getRotateInstance(this
+	//				.getLabelAngle()
+	//				* -1, x, y);
+	//		g2.transform(rotate);
+	//		g2.drawString(this.getLabel(), xc, yc);
+	//		g2.setTransform(saved);
+	//
+	//		if (this.isCoordsOn()) {
+	//			NumberFormat nf = NumberFormat.getNumberInstance(Locale.UK);
+	//			nf.setMaximumFractionDigits(2);
+	//			nf.setMinimumFractionDigits(2);
+	//			String coords = " (" + nf.format(vo.getX()) + ","
+	//					+ nf.format(vo.getY()) + "," + nf.format(vo.getZ()) + ")";
+	//			FontMetrics metrics = g2.getFontMetrics();
+	//			int txtWidth = metrics.stringWidth(coords);
+	//			int xc2 = x - (txtWidth / 2);
+	//			int yc2 = y + 15;
+	//			g2.setFont(new Font(this.getLabelFont(), this.getLabelStyle(), this
+	//					.getCoordsSize()));
+	//			g2.drawString(coords, xc2, yc2);
+	//		}
+	//	}
 
 	/** {@inheritDoc} */
 	@Override
@@ -1185,8 +1038,7 @@ public abstract class NodalLoadDraw extends Draw {
 	 * @return translated point
 	 */
 	protected IPoint3d translate(IPoint3d p) {
-		IPoint3d pt = new IPoint3d(p.getX() - this.vo.getX(), p.getY()
-				- this.vo.getY(), p.getZ() - this.vo.getZ());
+		IPoint3d pt = new IPoint3d(p.getX() - this.vo.getX(), p.getY() - this.vo.getY(), p.getZ() - this.vo.getZ());
 		return pt;
 	}
 
@@ -1197,8 +1049,7 @@ public abstract class NodalLoadDraw extends Draw {
 	 * @return back translated point
 	 */
 	protected IPoint3d translateBack(IPoint3d p) {
-		IPoint3d pt = new IPoint3d(p.getX() + this.vo.getX(), p.getY()
-				+ this.vo.getY(), p.getZ() + this.vo.getZ());
+		IPoint3d pt = new IPoint3d(p.getX() + this.vo.getX(), p.getY() + this.vo.getY(), p.getZ() + this.vo.getZ());
 		return pt;
 	}
 

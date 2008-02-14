@@ -44,11 +44,10 @@ public class ParserElementVolumeValue extends ParserElementValue {
 
 	/**
 	 * The Constructor method for this class.
-	 * @param element The element.
 	 * @param elementLoadList The list of element loads.
 	 */
-	public ParserElementVolumeValue(Element element, ArrayList<ElementLoad> elementLoadList) {
-		super(element, elementLoadList);
+	public ParserElementVolumeValue(ArrayList<ElementLoad> elementLoadList) {
+		super(elementLoadList);
 		this.setElementValues(Element.VOLUME_DUAL_VARIABLE);
 	}
 	

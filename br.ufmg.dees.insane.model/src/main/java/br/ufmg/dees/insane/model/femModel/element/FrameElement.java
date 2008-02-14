@@ -28,7 +28,6 @@ package br.ufmg.dees.insane.model.femModel.element;
 import java.util.ArrayList;
 import java.util.ListIterator;
 
-import br.ufmg.dees.insane.analysisModel.FrameElmAnalysis;
 import br.ufmg.dees.insane.materialMedia.degeneration.CrossSection;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegeneration;
@@ -476,60 +475,60 @@ public class FrameElement extends Element {
 		return (new IPoint3d(ksi, 0.0, 0.0));
 	}
 
-    /** {@inheritDoc} */
-	@Override
-	public IPoint3d toLocal(IPoint3d p) {
-		//Cartesian coordinates matrix
-		IPoint3d point1 = ((Node) this.getIncidence().get(0)).getPoint();
-		IPoint3d point2 = ((Node) this.getIncidence().get(1)).getPoint();
-		IMatrix cn = new IMatrix(3, 3);
-		cn.setZero();
-		cn.setElement(0, 0, point1.getX());
-		cn.setElement(0, 1, point1.getY());
-		cn.setElement(0, 2, point1.getZ());
-		cn.setElement(1, 0, point2.getX());
-		cn.setElement(1, 1, point2.getY());
-		cn.setElement(1, 2, point2.getZ());
-
-		IMatrix r = this.getAnalysisModel().getRotationMatrix(null, cn);
-		IMatrix t = this.getAnalysisModel().getTranslationMatrix(null, cn);
-
-		double[] aux = {p.getX(), p.getY(), p.getZ()};
-		IVector v = new IVector(aux);
-		IVector temp = r.mul(v);
-		IVector res = t.mul(temp);
-		IPoint3d pRes = new IPoint3d(res.getElement(0), res.getElement(1), res.getElement(2));
-
-		return pRes;
-	}
-
-    /** {@inheritDoc} */
-	@Override
-	public IPoint3d toGlobal(IPoint3d p) {
-		//Cartesian coordinates matrix
-		IPoint3d point1 = ((Node) this.getIncidence().get(0)).getPoint();
-		IPoint3d point2 = ((Node) this.getIncidence().get(1)).getPoint();
-		IMatrix cn = new IMatrix(2, 3);
-		cn.setZero();
-		cn.setElement(0, 0, point1.getX());
-		cn.setElement(0, 1, point1.getY());
-		cn.setElement(0, 2, point1.getZ());
-		cn.setElement(1, 0, point2.getX());
-		cn.setElement(1, 1, point2.getY());
-		cn.setElement(1, 2, point2.getZ());
-
-		IMatrix rt = ((FrameElmAnalysis) this.getAnalysisModel()).getRotationMatrix(null, cn);
-		rt.transpose();
-		IMatrix t = this.getAnalysisModel().getTranslationMatrix(null, cn);
-
-		double[] aux = {p.getX(), p.getY(), p.getZ()};
-		IVector v = new IVector(aux);
-		IVector temp = rt.mul(v);
-		IPoint3d pRes = new IPoint3d(t.getElement(0, 0) + temp.getElement(0),
-				t.getElement(1, 1) + temp.getElement(1),
-				t.getElement(2, 2) + temp.getElement(2));
-		return pRes;
-	}
+//    /** {@inheritDoc} */
+//	@Override
+//	public IPoint3d toLocal(IPoint3d p) {
+//		//Cartesian coordinates matrix
+//		IPoint3d point1 = ((Node) this.getIncidence().get(0)).getPoint();
+//		IPoint3d point2 = ((Node) this.getIncidence().get(1)).getPoint();
+//		IMatrix cn = new IMatrix(3, 3);
+//		cn.setZero();
+//		cn.setElement(0, 0, point1.getX());
+//		cn.setElement(0, 1, point1.getY());
+//		cn.setElement(0, 2, point1.getZ());
+//		cn.setElement(1, 0, point2.getX());
+//		cn.setElement(1, 1, point2.getY());
+//		cn.setElement(1, 2, point2.getZ());
+//
+//		IMatrix r = this.getAnalysisModel().getRotationMatrix(null, cn);
+//		IMatrix t = this.getAnalysisModel().getTranslationMatrix(null, cn);
+//
+//		double[] aux = {p.getX(), p.getY(), p.getZ()};
+//		IVector v = new IVector(aux);
+//		IVector temp = r.mul(v);
+//		IVector res = t.mul(temp);
+//		IPoint3d pRes = new IPoint3d(res.getElement(0), res.getElement(1), res.getElement(2));
+//
+//		return pRes;
+//	}
+//
+//    /** {@inheritDoc} */
+//	@Override
+//	public IPoint3d toGlobal(IPoint3d p) {
+//		//Cartesian coordinates matrix
+//		IPoint3d point1 = ((Node) this.getIncidence().get(0)).getPoint();
+//		IPoint3d point2 = ((Node) this.getIncidence().get(1)).getPoint();
+//		IMatrix cn = new IMatrix(2, 3);
+//		cn.setZero();
+//		cn.setElement(0, 0, point1.getX());
+//		cn.setElement(0, 1, point1.getY());
+//		cn.setElement(0, 2, point1.getZ());
+//		cn.setElement(1, 0, point2.getX());
+//		cn.setElement(1, 1, point2.getY());
+//		cn.setElement(1, 2, point2.getZ());
+//
+//		IMatrix rt = ((FrameElmAnalysis) this.getAnalysisModel()).getRotationMatrix(null, cn);
+//		rt.transpose();
+//		IMatrix t = this.getAnalysisModel().getTranslationMatrix(null, cn);
+//
+//		double[] aux = {p.getX(), p.getY(), p.getZ()};
+//		IVector v = new IVector(aux);
+//		IVector temp = rt.mul(v);
+//		IPoint3d pRes = new IPoint3d(t.getElement(0, 0) + temp.getElement(0),
+//				t.getElement(1, 1) + temp.getElement(1),
+//				t.getElement(2, 2) + temp.getElement(2));
+//		return pRes;
+//	}
 
 	/** {@inheritDoc} */
 	@Override

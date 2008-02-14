@@ -856,19 +856,19 @@ public abstract class Element implements java.io.Serializable {
 		this.problemDriver = problemDriver;
 	}
 
-	/**
-	 * 
-	 * @param p IPoint3D
-	 * @return toLocal
-	 */
-	public abstract IPoint3d toLocal(IPoint3d p);
-
-	/**
-	 * 
-	 * @param p IPoint3d
-	 * @return toGlobal
-	 */
-	public abstract IPoint3d toGlobal(IPoint3d p);
+//	/**
+//	 * 
+//	 * @param p IPoint3D
+//	 * @return toLocal
+//	 */
+//	public abstract IPoint3d toLocal(IPoint3d p);
+//
+//	/**
+//	 * 
+//	 * @param p IPoint3d
+//	 * @return toGlobal
+//	 */
+//	public abstract IPoint3d toGlobal(IPoint3d p);
 
 	/**
 	 * Tells the element that the non-linear analysis step has reached convergence.

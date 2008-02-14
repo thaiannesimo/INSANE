@@ -156,7 +156,7 @@ public abstract class Plane implements AnalysisModel {
 	@Override
 	public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
 		IMatrix transf = new IMatrix(dl.getNumCol() * 2, dl.getNumCol() * 2);
-		transf.setIdentity();
+		transf.setZero();
 		return transf;
 	}
 
@@ -172,7 +172,7 @@ public abstract class Plane implements AnalysisModel {
 	@Override
 	public IMatrix getTranslationMatrix(IMatrix dl, IMatrix cN) {
 		IMatrix r = new IMatrix(3, 3);
-		r.setIdentity();
+		r.setZero();
 		return r;
 	}
 

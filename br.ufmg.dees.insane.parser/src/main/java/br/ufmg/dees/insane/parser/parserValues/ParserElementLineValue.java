@@ -44,11 +44,10 @@ public class ParserElementLineValue extends ParserElementValue {
 
 	/**
 	 * The Constructor method for this class.
-	 * @param element The element.
 	 * @param elementLoadList The list of element loads.
 	 */
-	public ParserElementLineValue(Element element, ArrayList<ElementLoad> elementLoadList) {
-		super(element, elementLoadList);
+	public ParserElementLineValue(ArrayList<ElementLoad> elementLoadList) {
+		super(elementLoadList);
 		this.setElementValues(Element.LINE_DUAL_VARIABLE);
 	}
 

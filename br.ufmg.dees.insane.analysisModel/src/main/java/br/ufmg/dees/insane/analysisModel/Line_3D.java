@@ -75,12 +75,9 @@ public class Line_3D extends Line {
 	/** {@inheritDoc}*/
 	@Override
 	public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cn) {
-		
 		IMatrix t = new IMatrix(3 * cn.getNumRow(), 3 * cn.getNumRow());
-		t.setIdentity();
-		
+		t.setZero();
 		return t;
-		
 	}
 	
 	/** {@inheritDoc}*/

@@ -347,7 +347,8 @@ public class EulerSpaceFrame implements AnalysisModel, Serializable {
 	@Override
 	public IMatrix getTranslationMatrix(IMatrix dl, IMatrix cN) {
 		IMatrix r = new IMatrix(3, 3);
-		r.setIdentity();
+		//r.setIdentity();
+		r.setZero();
 		return r;
 	}
 

@@ -75,7 +75,6 @@ public class AddGraphicDialog extends JFrame {
 
 	private static final long serialVersionUID = 1L;
 
-	
 	private ResourceBundle bundle;
 	private InternalInterfacePostp intFrame;
 	private XYPlotViewState xyPlotViewState;
@@ -104,7 +103,7 @@ public class AddGraphicDialog extends JFrame {
 	private ArrayList<ISequence> sequences = new ArrayList<ISequence>();
 	private Axis xAxis;
 	private Axis yAxis;
-	
+
 	/**
 	 * The constructor of this class.
 	 * @param parent The parent interface.
@@ -188,8 +187,6 @@ public class AddGraphicDialog extends JFrame {
 			public void actionPerformed(ActionEvent event) {
 				xAxisValuesCombo.setModel(new DefaultComboBoxModel(keysValuesDG));
 				yAxisValuesCombo.setModel(new DefaultComboBoxModel(keysValuesDG));
-				onNodes.setSelected(false);
-
 				if (onDegeneration.isSelected()) {
 					onNodes.setSelected(false);
 				} else {
@@ -317,7 +314,7 @@ public class AddGraphicDialog extends JFrame {
 		okButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
-				// approvedPerform();
+				nodeLabelField.setText("");
 				close();
 			}
 		});
@@ -390,7 +387,6 @@ public class AddGraphicDialog extends JFrame {
 	 * @return true or false.
 	 */
 	public boolean createSequence() {
-		// try{
 		StepPostp step = new StepPostp();
 		PointModel pointModel;
 		ArrayList<IPoint3d> pointList = new ArrayList<IPoint3d>();
@@ -398,204 +394,106 @@ public class AddGraphicDialog extends JFrame {
 
 		boolean pointExist = true;
 
-//		if (((PostpViewState) intFrame.getView().getViewState()).isOnMemoryOpt()) {
+		this.postpModel = this.intFrame.getPostpModel();
+		for (int i = 0; i < this.postpModel.getStepList().size(); i++) {
+			step = this.postpModel.getStepList().get(i);
+			// on nodes list
+			if (onNodes.isSelected()) {
+				if ((step.getGeoPostpModelList().get(0)).getPointModel(nodeLabelField.getText()) != null) {
+					pointModel = (step.getGeoPostpModelList().get(0)).getPointModel(nodeLabelField.getText());
+					IPoint3d seqPoint = new IPoint3d();
 
-			this.postpModel = this.intFrame.getPostpModel();
-			for (int i = 0; i < this.postpModel.getStepList().size(); i++) {
-				step = this.postpModel.getStepList().get(i);
-				// on nodes list
-				if (onNodes.isSelected()) {
-					if ((step.getGeoPostpModelList().get(0)).getPointModel(nodeLabelField.getText()) != null) {
-						pointModel = (step.getGeoPostpModelList().get(0)).getPointModel(nodeLabelField.getText());
-						IPoint3d seqPoint = new IPoint3d();
-
-						// Check if pointModel contains the respective value
-						if (pointModel.getValues().containsKey(this.xAxisValuesCombo.getSelectedItem())) {
-							if ((pointModel.getValue((String) this.xAxisValuesCombo.getSelectedItem())) instanceof Double) {
-								seqPoint.setX((Double) pointModel.getValue((String) this.xAxisValuesCombo.getSelectedItem()));
-							} else {
-								seqPoint.setX(0.0);
-							}
+					// Check if pointModel contains the respective value
+					if (pointModel.getValues().containsKey(this.xAxisValuesCombo.getSelectedItem())) {
+						if ((pointModel.getValue((String) this.xAxisValuesCombo.getSelectedItem())) instanceof Double) {
+							seqPoint.setX((Double) pointModel.getValue((String) this.xAxisValuesCombo.getSelectedItem()));
+						} else {
+							seqPoint.setX(0.0);
 						}
-						if (pointModel.getValues().containsKey(this.yAxisValuesCombo.getSelectedItem())) {
-							if ((pointModel.getValue((String) this.yAxisValuesCombo.getSelectedItem())) instanceof Double) {
-								seqPoint.setY((Double) pointModel.getValue((String) this.yAxisValuesCombo.getSelectedItem()));
-							} else {
-								seqPoint.setY(0.0);
-							}
+					}
+					if (pointModel.getValues().containsKey(this.yAxisValuesCombo.getSelectedItem())) {
+						if ((pointModel.getValue((String) this.yAxisValuesCombo.getSelectedItem())) instanceof Double) {
+							seqPoint.setY((Double) pointModel.getValue((String) this.yAxisValuesCombo.getSelectedItem()));
+						} else {
+							seqPoint.setY(0.0);
 						}
-
-						if (step.getStepValues().containsKey(this.xAxisValuesCombo.getSelectedItem())) {
-
-							if ((step.getStepValue((String) this.xAxisValuesCombo.getSelectedItem())) instanceof Double) {
-								seqPoint.setX((Double) step.getStepValue((String) this.xAxisValuesCombo.getSelectedItem()));
-							} else {
-								seqPoint.setX(0.0);
-							}
-						}
-						if (step.getStepValues().containsKey(this.yAxisValuesCombo.getSelectedItem())) {
-
-							if ((step.getStepValue((String) this.yAxisValuesCombo.getSelectedItem())) instanceof Double) {
-								seqPoint.setY((Double) step.getStepValue((String) this.yAxisValuesCombo.getSelectedItem()));
-							} else {
-								seqPoint.setY(0.0);
-							}
-						}
-						pointList.add(seqPoint);
 					}
 
-//				} else {
-//					if ((step.getGeoPostpModelList().get(1)).getPointModel(nodeLabelField.getText()) != null) {
-//						pointModel = (step.getGeoPostpModelList().get(1)).getPointModel(nodeLabelField.getText());
-//						IPoint3d seqPoint = new IPoint3d();
-//
-//						// Check if pointModel contains the respective value
-//						if (pointModel.getValues().containsKey(this.xAxisValuesCombo.getSelectedItem())) {
-//							if ((pointModel.getValue((String) this.xAxisValuesCombo.getSelectedItem())) instanceof Double) {
-//								seqPoint.setX((Double) pointModel.getValue((String) this.xAxisValuesCombo.getSelectedItem()));
-//							} else {
-//								seqPoint.setX(0.0);
-//							}
-//						}
-//						if (pointModel.getValues().containsKey(this.yAxisValuesCombo.getSelectedItem())) {
-//							if ((pointModel.getValue((String) this.yAxisValuesCombo.getSelectedItem())) instanceof Double) {
-//								seqPoint.setY((Double) pointModel.getValue((String) this.yAxisValuesCombo.getSelectedItem()));
-//							} else {
-//								seqPoint.setY(0.0);
-//							}
-//						}
-//
-//						if (step.getStepValues().containsKey(this.xAxisValuesCombo.getSelectedItem())) {
-//
-//							if ((step.getStepValue((String) this.xAxisValuesCombo.getSelectedItem())) instanceof Double) {
-//								seqPoint.setX((Double) step.getStepValue((String) this.xAxisValuesCombo.getSelectedItem()));
-//							} else {
-//								seqPoint.setX(0.0);
-//							}
-//						}
-//						if (step.getStepValues().containsKey(this.yAxisValuesCombo.getSelectedItem())) {
-//
-//							if ((step.getStepValue((String) this.yAxisValuesCombo.getSelectedItem())) instanceof Double) {
-//								seqPoint.setY((Double) step.getStepValue((String) this.yAxisValuesCombo.getSelectedItem()));
-//							} else {
-//								seqPoint.setY(0.0);
-//							}
-//						}
-//						pointList.add(seqPoint);
-//					}
-//				}
+					if (step.getStepValues().containsKey(this.xAxisValuesCombo.getSelectedItem())) {
 
-			}
+						if ((step.getStepValue((String) this.xAxisValuesCombo.getSelectedItem())) instanceof Double) {
+							seqPoint.setX((Double) step.getStepValue((String) this.xAxisValuesCombo.getSelectedItem()));
+						} else {
+							seqPoint.setX(0.0);
+						}
+					}
+					if (step.getStepValues().containsKey(this.yAxisValuesCombo.getSelectedItem())) {
 
-			if (pointList.size() == 0) {
-				JOptionPane.showMessageDialog(this, bundle.getString("dlgError2"), bundle.getString("dlgErrorMessage2"), JOptionPane.ERROR_MESSAGE);
-				pointExist = false;
-			}
+						if ((step.getStepValue((String) this.yAxisValuesCombo.getSelectedItem())) instanceof Double) {
+							seqPoint.setY((Double) step.getStepValue((String) this.yAxisValuesCombo.getSelectedItem()));
+						} else {
+							seqPoint.setY(0.0);
+						}
+					}
+					pointList.add(seqPoint);
+				}
 
-			if (pointExist) {
-				Rectangle2D.Double minMax = findMinMax(pointList);
+			} else {
+				if ((step.getGeoPostpModelList().get(1)).getPointModel(nodeLabelField.getText()) != null) {
+					pointModel = (step.getGeoPostpModelList().get(1)).getPointModel(nodeLabelField.getText());
+					IPoint3d seqPoint = new IPoint3d();
 
-				IPoint3d inf = new IPoint3d(minMax.getMinX(), minMax.getMinY());
-				IPoint3d sup = new IPoint3d(minMax.getMaxX(), minMax.getMaxY());
+					// Check if pointModel contains the respective value
+					if (pointModel.getValues().containsKey(this.xAxisValuesCombo.getSelectedItem())) {
+						if ((pointModel.getValue((String) this.xAxisValuesCombo.getSelectedItem())) instanceof Double) {
+							seqPoint.setX((Double) pointModel.getValue((String) this.xAxisValuesCombo.getSelectedItem()));
+						} else {
+							seqPoint.setX(0.0);
+						}
+					}
+					if (pointModel.getValues().containsKey(this.yAxisValuesCombo.getSelectedItem())) {
+						if ((pointModel.getValue((String) this.yAxisValuesCombo.getSelectedItem())) instanceof Double) {
+							seqPoint.setY((Double) pointModel.getValue((String) this.yAxisValuesCombo.getSelectedItem()));
+						} else {
+							seqPoint.setY(0.0);
+						}
+					}
 
-				sequence = new ISequence(sequenceTitleField.getText(), pointList, inf, sup);
+					if (step.getStepValues().containsKey(this.xAxisValuesCombo.getSelectedItem())) {
+
+						if ((step.getStepValue((String) this.xAxisValuesCombo.getSelectedItem())) instanceof Double) {
+							seqPoint.setX((Double) step.getStepValue((String) this.xAxisValuesCombo.getSelectedItem()));
+						} else {
+							seqPoint.setX(0.0);
+						}
+					}
+					if (step.getStepValues().containsKey(this.yAxisValuesCombo.getSelectedItem())) {
+
+						if ((step.getStepValue((String) this.yAxisValuesCombo.getSelectedItem())) instanceof Double) {
+							seqPoint.setY((Double) step.getStepValue((String) this.yAxisValuesCombo.getSelectedItem()));
+						} else {
+							seqPoint.setY(0.0);
+						}
+					}
+					pointList.add(seqPoint);
+				}
 			}
 
 		}
-		// else
-		// if(((PostpViewState)intFrame.getView().getViewState()).isOnDiskOpt()){
-		//
-		// File file = new
-		// File(((PostpViewState)intFrame.getView().getViewState()).getPath());
-		// File loadFile = new
-		// File(((PostpViewState)intFrame.getView().getViewState()).getPath());
-		// String aux = loadFile.getName();
-		// String contPath = loadFile.getParent();
-		// String name = loadFile.getName();
-		// String contName = loadFile.getName();
-		//
-		// int contFiles = 0;
-		// int cont = 0;
-		//
-		// // boolean isValid = true;
-		// PostpPersistenceAsXML p = new PostpPersistenceAsXML();
-		//
-		// DecimalFormat fmt = new DecimalFormat();
-		// fmt.applyPattern("000");
-		//
-		// int indexName = Integer.parseInt(name.substring(name.indexOf("STEP-")
-		// + 5, name.indexOf("STEP-") + 8));
-		// cont = Integer.parseInt(name.substring(name.indexOf("STEP-") + 5,
-		// name.indexOf("STEP-") + 8));
-		// // int loadCont =
-		// //
-		// Integer.parseInt(name.substring(name.indexOf("STEP-")+5,name.indexOf("STEP-")+8));
-		// this.postpModel = this.intFrame.getPostpModel();
-		//
-		// while(file.exists()){
-		// ((PostpViewState)intFrame.getView().getViewState()).getStepLoaded().add(contPath
-		// + File.separator + aux);
-		// if(((PostpViewState)intFrame.getView().getViewState()).getStepGap()
-		// == 1){
-		// contFiles++;
-		// cont++;
-		// }else{
-		// contFiles++;
-		// cont +=
-		// ((PostpViewState)intFrame.getView().getViewState()).getStepGap();
-		// }
-		// p.fillInsaneFromFile(file.getPath());
-		//
-		// step.getGeoPostpModelList().add(p.getStep().getGeoPostpModelList().get(0));
-		// step.getGeoPostpModelList().add(p.getStep().getGeoPostpModelList().get(1));
-		//
-		// if((step.getGeoPostpModelList().get(0)).getPointModel(nodeLabelField.getText())
-		// != null){
-		// pointModel =
-		// (step.getGeoPostpModelList().get(0)).getPointModel(nodeLabelField.getText());
-		// IPoint3d seqPoint = new IPoint3d();
-		//
-		// if((pointModel.getValue((String)this.xAxisValuesCombo.getSelectedItem()))
-		// instanceof Double){
-		// seqPoint.x =
-		// (Double)pointModel.getValue((String)this.xAxisValuesCombo.getSelectedItem());
-		// }else{
-		// JOptionPane.showMessageDialog(this, "The value must be a number!",
-		// "Error Message", JOptionPane.ERROR_MESSAGE);
-		// return false;
-		// }
-		// if((pointModel.getValue((String)this.yAxisValuesCombo.getSelectedItem()))
-		// instanceof Double){
-		// seqPoint.y =
-		// (Double)pointModel.getValue((String)this.yAxisValuesCombo.getSelectedItem());
-		// }else{
-		// JOptionPane.showMessageDialog(this, "The value must be a number!",
-		// "Error Message", JOptionPane.ERROR_MESSAGE);
-		// return false;
-		// }
-		// pointList.add(seqPoint);
-		// }
-		// aux = contName.replaceAll(fmt.format(indexName) + "", "" +
-		// fmt.format(cont));
-		// file = new File(contPath + File.separator + aux);
-		// }
-		//
-		// if(pointList.size() == 0){
-		// JOptionPane.showMessageDialog(this, "The Node don't exist", "Error
-		// Message", JOptionPane.ERROR_MESSAGE);
-		// pointExist = false;
-		// }
-		//
-		// if(pointExist){
-		// Rectangle2D.Double minMax = findMinMax(pointList);
-		//
-		// IPoint3d inf = new IPoint3d(minMax.getMinX(), minMax.getMinY());
-		// IPoint3d sup = new IPoint3d(minMax.getMaxX(), minMax.getMaxY());
-		//
-		// sequence = new ISequence(sequenceTitleField.getText(), pointList,
-		// inf, sup);
-		// }
-		// }
+
+		if (pointList.size() == 0) {
+			JOptionPane.showMessageDialog(this, bundle.getString("dlgError2"), bundle.getString("dlgErrorMessage2"), JOptionPane.ERROR_MESSAGE);
+			pointExist = false;
+		}
+
+		if (pointExist) {
+			Rectangle2D.Double minMax = findMinMax(pointList);
+
+			IPoint3d inf = new IPoint3d(minMax.getMinX(), minMax.getMinY());
+			IPoint3d sup = new IPoint3d(minMax.getMaxX(), minMax.getMaxY());
+
+			sequence = new ISequence(sequenceTitleField.getText(), pointList, inf, sup);
+		}
 
 		if (pointExist) {
 			if (getSequence(sequence.getLabel()) == null) {
@@ -674,7 +572,7 @@ public class AddGraphicDialog extends JFrame {
 
 			this.intFrame.getOwner().addInternalFrame(xyPlotIntFrame);
 		}
-
+		this.intFrame.getView().getController().getSelection().clear();
 	}
 
 	/**
@@ -735,6 +633,8 @@ public class AddGraphicDialog extends JFrame {
 		xyPlotIntFrame.show();
 		xyPlotIntFrame.setModel(graphicTest);
 		this.intFrame.getOwner().addInternalFrame(xyPlotIntFrame);
+
+		this.intFrame.getView().getController().getSelection().clear();
 
 	}
 

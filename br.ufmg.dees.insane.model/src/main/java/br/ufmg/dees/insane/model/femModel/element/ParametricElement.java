@@ -31,7 +31,6 @@ import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.util.IMatrix;
-import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.IVector;
 import br.ufmg.dees.insane.util.pointValues.PointValues;
 
@@ -221,18 +220,18 @@ public abstract class ParametricElement extends Element {
 		}
 	}
 
-	/** {@inheritDoc} */
-	@Override
-	public IPoint3d toLocal(IPoint3d p) {
-		//TODO
-		return p;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IPoint3d toGlobal(IPoint3d p) {
-		//TODO
-		return p;
-	}
+//	/** {@inheritDoc} */
+//	@Override
+//	public IPoint3d toLocal(IPoint3d p) {
+//		//TODO
+//		return p;
+//	}
+//
+//	/** {@inheritDoc} */
+//	@Override
+//	public IPoint3d toGlobal(IPoint3d p) {
+//		//TODO
+//		return p;
+//	}
 
 }

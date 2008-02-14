@@ -171,7 +171,7 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 					IVector dualIntvar = new IVector(0);
 					IVector intvarExtra = new IVector(0);
 					IVector dualIntvarExtra = new IVector(0);
-					
+
 					if (parserState.isInternalVariableOn()) {
 						intvar = new IVector(element.getAnalysisModel().getInternalVariablesLabels().length);
 						element.getNodalPointInternalVariables().getColumn(j, intvar);
@@ -397,7 +397,10 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 				patch = getPatch(element.getLabel(), patches);
 
 				if (element.getElementValues().containsKey(Element.LINE_DUAL_VARIABLE)) {
-					ParserElementLineValue parserElementLineValue = new ParserElementLineValue(element, loading.getElmLineLoad(element));
+					ParserElementLineValue parserElementLineValue = new ParserElementLineValue(loading.getElmLineLoad(element));
+					parserElementLineValue.setDoflabels((StringPointValues) element.getIncidence().get(0).getNodeValues(Node.DOF_LABELS));
+					parserElementLineValue.setRotation(getRotationMatrixToGlobal(element));
+					parserElementLineValue.setTranslation(getTranslationMatrix(element));
 					ArrayList<IValue> values = parserElementLineValue.computeValues();
 					if (!containsKey(Element.LINE_DUAL_VARIABLE + "-" + loadCaseLabel, elmLineLodasKey)) {
 						elmLineLodasKey.add((Element.LINE_DUAL_VARIABLE + "-" + loadCaseLabel));
@@ -413,7 +416,10 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 				patch = getPatch(element.getLabel(), patches);
 
 				if (element.getElementValues().containsKey(Element.AREA_DUAL_VARIABLE)) {
-					ParserElementAreaValue parserElementAreaValue = new ParserElementAreaValue(element, loading.getElmAreaLoad(element));
+					ParserElementAreaValue parserElementAreaValue = new ParserElementAreaValue(loading.getElmAreaLoad(element));
+					parserElementAreaValue.setDoflabels((StringPointValues) element.getIncidence().get(0).getNodeValues(Node.DOF_LABELS));
+					parserElementAreaValue.setRotation(getRotationMatrixToGlobal(element));
+					parserElementAreaValue.setTranslation(getTranslationMatrix(element));
 					ArrayList<IValue> values = parserElementAreaValue.computeValues();
 					if (!containsKey(Element.AREA_DUAL_VARIABLE + "-" + loadCaseLabel, elmAreaLodasKey)) {
 						elmAreaLodasKey.add((Element.AREA_DUAL_VARIABLE + "-" + loadCaseLabel));
@@ -429,7 +435,10 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 				patch = getPatch(element.getLabel(), patches);
 
 				if (element.getElementValues().containsKey(Element.VOLUME_DUAL_VARIABLE)) {
-					ParserElementVolumeValue parserElementVolumeValue = new ParserElementVolumeValue(element, loading.getElmVolumeLoad(element));
+					ParserElementVolumeValue parserElementVolumeValue = new ParserElementVolumeValue(loading.getElmVolumeLoad(element));
+					parserElementVolumeValue.setDoflabels((StringPointValues) element.getIncidence().get(0).getNodeValues(Node.DOF_LABELS));
+					parserElementVolumeValue.setRotation(getRotationMatrixToGlobal(element));
+					parserElementVolumeValue.setTranslation(getTranslationMatrix(element));
 					ArrayList<IValue> values = parserElementVolumeValue.computeValues();
 					if (!containsKey(Element.VOLUME_DUAL_VARIABLE + "-" + loadCaseLabel, elmVolumeLodasKey)) {
 						elmVolumeLodasKey.add((Element.VOLUME_DUAL_VARIABLE + "-" + loadCaseLabel));
@@ -442,6 +451,73 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 		}
 
 		return null;
+	}
+
+	/**
+	 * @param element the element.
+	 * @return the global rotation matrix.
+	 */
+	public IMatrix getRotationMatrixToGlobal(Element element) {
+		//Cartesian coordinates matrix
+		IPoint3d point1 = ((Node) element.getIncidence().get(0)).getPoint();
+		IPoint3d point2 = ((Node) element.getIncidence().get(1)).getPoint();
+		IMatrix cn = new IMatrix(2, 3);
+		cn.setZero();
+		cn.setElement(0, 0, point1.getX());
+		cn.setElement(0, 1, point1.getY());
+		cn.setElement(0, 2, point1.getZ());
+		cn.setElement(1, 0, point2.getX());
+		cn.setElement(1, 1, point2.getY());
+		cn.setElement(1, 2, point2.getZ());
+
+		IMatrix rt = element.getAnalysisModel().getRotationMatrix(null, cn);
+		rt.transpose();
+
+		return rt;
+	}
+
+	/**
+	 * @param element the element.
+	 * @return the local rotation matrix.
+	 */
+	public IMatrix getRotationMatrixToLocal(Element element) {
+		//Cartesian coordinates matrix
+		IPoint3d point1 = ((Node) element.getIncidence().get(0)).getPoint();
+		IPoint3d point2 = ((Node) element.getIncidence().get(1)).getPoint();
+		IMatrix cn = new IMatrix(2, 3);
+		cn.setZero();
+		cn.setElement(0, 0, point1.getX());
+		cn.setElement(0, 1, point1.getY());
+		cn.setElement(0, 2, point1.getZ());
+		cn.setElement(1, 0, point2.getX());
+		cn.setElement(1, 1, point2.getY());
+		cn.setElement(1, 2, point2.getZ());
+
+		IMatrix rt = element.getAnalysisModel().getRotationMatrix(null, cn);
+
+		return rt;
+	}
+
+	/**
+	 * @param element the element.
+	 * @return the translation matrix.
+	 */
+	public IMatrix getTranslationMatrix(Element element) {
+		//Cartesian coordinates matrix
+		IPoint3d point1 = ((Node) element.getIncidence().get(0)).getPoint();
+		IPoint3d point2 = ((Node) element.getIncidence().get(1)).getPoint();
+		IMatrix cn = new IMatrix(2, 3);
+		cn.setZero();
+		cn.setElement(0, 0, point1.getX());
+		cn.setElement(0, 1, point1.getY());
+		cn.setElement(0, 2, point1.getZ());
+		cn.setElement(1, 0, point2.getX());
+		cn.setElement(1, 1, point2.getY());
+		cn.setElement(1, 2, point2.getZ());
+
+		IMatrix t = element.getAnalysisModel().getTranslationMatrix(null, cn);
+		
+		return t;
 	}
 
 	/**

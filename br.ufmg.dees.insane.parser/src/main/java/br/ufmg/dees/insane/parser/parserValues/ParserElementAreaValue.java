@@ -45,11 +45,10 @@ public class ParserElementAreaValue extends ParserElementValue {
 
 	/**
 	 * The Constructor method for this class.
-	 * @param element The element.
 	 * @param elementLoadList The list of element loads.
 	 */
-	public ParserElementAreaValue(Element element, ArrayList<ElementLoad> elementLoadList) {
-		super(element, elementLoadList);
+	public ParserElementAreaValue(ArrayList<ElementLoad> elementLoadList) {
+		super(elementLoadList);
 		this.setElementValues(Element.AREA_DUAL_VARIABLE);
 	}
 

@@ -57,7 +57,6 @@ public class ElementAreaLoadDraw extends Draw {
 	private Float lineWidth = 0.5f;
 	private Color fillColor = Color.GREEN;
 
-//  ****************************************************************************
 	/**
 	 * 
 	 * Default constructor.
@@ -71,9 +70,7 @@ public class ElementAreaLoadDraw extends Draw {
 		this.setRepresents(represents);
 	}
 
-//  ****************************************************************************
 	/** {@inheritDoc} */
-
 	public void draw(Graphics2D g2) {
 		shape = new Polygon();
 		for (int i = 0; i < point3dList.size(); i++) {
@@ -96,8 +93,6 @@ public class ElementAreaLoadDraw extends Draw {
 			drawLabel(g2);
 		}
 	}
-	
-//  ****************************************************************************
 	
 	/**
 	 * Drawing the label.
@@ -129,22 +124,16 @@ public class ElementAreaLoadDraw extends Draw {
 		}
 	}	
 
-//  ****************************************************************************	
-	
 	/** {@inheritDoc} */
 	public Rectangle getBounds() {
 		return null;
 	}
-	
-//  ****************************************************************************	
 	
 	/** {@inheritDoc} */
 	public Vector<Object> getShapes() {
 		return null;
 	}	
 
-//  ****************************************************************************
-	
 	/**
 	 * REturns fill color.
 	 * @return fill color.
@@ -153,8 +142,6 @@ public class ElementAreaLoadDraw extends Draw {
 		return fillColor;
 	}
 
-//  ****************************************************************************	
-	
 	/**
 	 * Sets fill color.
 	 * @param fillColor fill color
@@ -162,8 +149,6 @@ public class ElementAreaLoadDraw extends Draw {
 	public void setFillColor(Color fillColor) {
 		this.fillColor = fillColor;
 	}
-
-//  ****************************************************************************
 	
 	/**
 	 * Returns fill type.
@@ -173,8 +158,6 @@ public class ElementAreaLoadDraw extends Draw {
 		return fillType;
 	}
 
-//  ****************************************************************************
-	
 	/**
 	 * Sets fill type.
 	 * @param fillType fill type
@@ -183,8 +166,6 @@ public class ElementAreaLoadDraw extends Draw {
 		this.fillType = fillType;
 	}
 
-//  ****************************************************************************	
-	
 	/**
 	 * Returns intensity.
 	 * @return intensity
@@ -193,8 +174,6 @@ public class ElementAreaLoadDraw extends Draw {
 		return intensity;
 	}
 
-//  ****************************************************************************
-	
 	/**
 	 * Sets intensity.
 	 * @param intensity intensity
@@ -203,8 +182,6 @@ public class ElementAreaLoadDraw extends Draw {
 		this.intensity = intensity;
 	}
 
-//  ****************************************************************************
-	
 	/**
 	 * Returns line width.
 	 * @return line width
@@ -213,8 +190,6 @@ public class ElementAreaLoadDraw extends Draw {
 		return lineWidth;
 	}
 
-//  ****************************************************************************	
-	
 	/**
 	 * Sets line width.
 	 * @param lineWidth line width
@@ -223,8 +198,6 @@ public class ElementAreaLoadDraw extends Draw {
 		this.lineWidth = lineWidth;
 	}
 
-//  ****************************************************************************
-	
 	/**
 	 * @return the point3dList
 	 */
@@ -232,8 +205,6 @@ public class ElementAreaLoadDraw extends Draw {
 		return point3dList;
 	}
 
-//  ****************************************************************************
-	
 	/**
 	 * @param point3dList the point3dList to set
 	 */
@@ -241,5 +212,4 @@ public class ElementAreaLoadDraw extends Draw {
 		this.point3dList = point3dList;
 	}
 	
-//  ****************************************************************************	
 }

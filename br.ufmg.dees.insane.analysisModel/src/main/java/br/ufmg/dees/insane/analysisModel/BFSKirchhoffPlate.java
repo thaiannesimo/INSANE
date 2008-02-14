@@ -59,7 +59,7 @@ public class BFSKirchhoffPlate extends KirchhoffPlate implements Serializable {
 	@Override
 	public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
 		IMatrix transf = new IMatrix(16, 16);
-		transf.setIdentity();
+		transf.setZero();
 		return transf;
 	}
 

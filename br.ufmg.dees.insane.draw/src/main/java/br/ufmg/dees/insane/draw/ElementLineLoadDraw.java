@@ -53,8 +53,6 @@ public class ElementLineLoadDraw extends Draw {
 	private double[] minMax;
 	private NumberFormat nf = (DecimalFormat) NumberFormat.getNumberInstance(Locale.UK);
 
-// *****************************************************************************
-	
 	/**
 	 * Constructor.
 	 * @param value value
@@ -67,8 +65,6 @@ public class ElementLineLoadDraw extends Draw {
 		
 	}
 
-// *****************************************************************************
-	
 	/** {@inheritDoc} */
 	@Override
 	public void draw(Graphics2D g) {
@@ -136,8 +132,6 @@ public class ElementLineLoadDraw extends Draw {
 		
 	}
 	
-// *****************************************************************************
-	
 	/**
 	 * Draws the load.
 	 * @param g The Graphics2D
@@ -164,8 +158,6 @@ public class ElementLineLoadDraw extends Draw {
 		}
 	}
 	
-// *****************************************************************************
-
 	/**
 	 * Computes scale factor.
 	 * @return scale factor
@@ -187,8 +179,6 @@ public class ElementLineLoadDraw extends Draw {
 		return result;
 	}
 	
-// *****************************************************************************	
-
 	/** {@inheritDoc} */
 	@Override
 	public Rectangle getBounds() {
@@ -216,34 +206,6 @@ public class ElementLineLoadDraw extends Draw {
 	public void setAngles(double[] angles) {
 		this.angles = angles;
 	}
-
-//	/**
-//	 * Inner class PontualLoadDraw.
-//	 */
-//	public static class PontualLoadDraw extends ElementLineLoadDraw {
-//
-//		/**
-//		 * Constructor.
-//		 * @param value value
-//		 * @param view view
-//		 */
-//		public PontualLoadDraw(IValue value, IView view) {
-//			super(value, view);
-//		}
-//
-//		/** {@inheritDoc} */
-//		@Override
-//		public void draw(Graphics2D g) {
-//			String key = this.getValue().getLabel();
-//
-//			if (key.equals("Dx")) {
-//				IPoint3d pnt = ((IValue.PontualValue) this.getValue()).getPoint();
-//				NodalLoadDraw draw = new NodalLoadDraw.FX(pnt, this.getView(), pnt);
-//				draw.setAngles(this.getAngles());
-//				draw.draw(g);
-//			}
-//		}
-//	}
 
 	/**
 	 * @return the loadColor

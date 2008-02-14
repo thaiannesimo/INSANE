@@ -174,18 +174,18 @@ public class ThinPlateElement extends Element {
 		return values;
 	}
 
-	/** {@inheritDoc} */
-	@Override
-	public IPoint3d toLocal(IPoint3d p) {
-		//TODO
-		return p;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IPoint3d toGlobal(IPoint3d p) {
-		//TODO
-		return p;
-	}
+//	/** {@inheritDoc} */
+//	@Override
+//	public IPoint3d toLocal(IPoint3d p) {
+//		//TODO
+//		return p;
+//	}
+//
+//	/** {@inheritDoc} */
+//	@Override
+//	public IPoint3d toGlobal(IPoint3d p) {
+//		//TODO
+//		return p;
+//	}
 
 }

@@ -31,11 +31,10 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Set;
 
-import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.load.ElementLoad;
 import br.ufmg.dees.insane.model.femModel.load.PointLoad;
-import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
+import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.IValue;
 import br.ufmg.dees.insane.util.IVector;
@@ -50,18 +49,18 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
  */
 public abstract class ParserElementValue {
 
-	private Element element;
-	private Shape geometricShape;
-	private String elementValues;
 	private ArrayList<ElementLoad> elementLoadList;
+	private String elementValues;
+	private Shape geometricShape;
+	private StringPointValues doflabels;
+	private IMatrix rotation;
+	private IMatrix translation;
 
 	/**
 	 * The Constructor method for this class.
-	 * @param element The element
 	 * @param elementLoadList The list of element loads
 	 */
-	public ParserElementValue(Element element, ArrayList<ElementLoad> elementLoadList) {
-		this.element = element;
+	public ParserElementValue(ArrayList<ElementLoad> elementLoadList) {
 		this.elementLoadList = elementLoadList;
 	}
 
@@ -86,10 +85,7 @@ public abstract class ParserElementValue {
 	 */
 	@SuppressWarnings("unchecked")
 	public ArrayList<IValue> computeValues() {
-		//ArrayList<ElementLoad> dualVariables = (ArrayList<ElementLoad>) element.getElementValues().get(elementValues);
-		//System.out.println(elementLoadList);
 		ArrayList<ElementLoad> dualVariables = elementLoadList;
-		StringPointValues doflabels = (StringPointValues) element.getIncidence().get(0).getNodeValues(Node.DOF_LABELS);
 		ArrayList<IValue> values = new ArrayList<IValue>();
 		Iterator<ElementLoad> it = dualVariables.iterator();
 		while (it.hasNext()) {
@@ -191,24 +187,38 @@ public abstract class ParserElementValue {
 		ArrayList<Double> coordY = getValues(shape, y);
 		ArrayList<Double> coordZ = getValues(shape, z);
 		for (int i = 0; i < coordX.size(); i++) {
-			IPoint3d p = element.toGlobal(new IPoint3d(coordX.get(i), coordY.get(i), coordZ.get(i)));
+			IPoint3d p = transformToGlobal(new IPoint3d(coordX.get(i), coordY.get(i), coordZ.get(i)));
 			coords.add(p);
 		}
 		return coords;
 	}
 
-	/**The method return the getElement.
-	 * @return the element
+	/**
+	 * The method transform a point in a system to another (ex: local to global).
+	 * @param p The point to be transformed.
+	 * @return the transformed point.
 	 */
-	public Element getElement() {
-		return element;
+	private IPoint3d transformToGlobal(IPoint3d p) {
+		double[] aux = { p.getX(), p.getY(), p.getZ() };
+		IVector v = new IVector(aux);
+		IVector temp = rotation.mul(v);
+		IPoint3d pRes = new IPoint3d(translation.getElement(0, 0) + temp.getElement(0), translation.getElement(1, 1) + temp.getElement(1), translation.getElement(2, 2) + temp.getElement(2));
+		return pRes;
 	}
 
-	/**The method sets the Element.
-	 * @param element the element to set
+	/**
+	 * The method transform a point in a system to another (ex: global to local).
+	 * @param p The point to be transformed.
+	 * @return the transformed point.
 	 */
-	public void setElement(Element element) {
-		this.element = element;
+	@SuppressWarnings("unused")
+	private IPoint3d transformToLocal(IPoint3d p) {
+		double[] aux = { p.getX(), p.getY(), p.getZ() };
+		IVector v = new IVector(aux);
+		IVector temp = rotation.mul(v);
+		IVector res = translation.mul(temp);
+		IPoint3d pRes = new IPoint3d(res.getElement(0), res.getElement(1), res.getElement(2));
+		return pRes;
 	}
 
 	/**The method return the getGeometricShape.
@@ -251,6 +261,48 @@ public abstract class ParserElementValue {
 	 */
 	public void setElementLoadList(ArrayList<ElementLoad> elementLoadList) {
 		this.elementLoadList = elementLoadList;
+	}
+
+	/**The method return the getDoflabels.
+	 * @return the doflabels
+	 */
+	public StringPointValues getDoflabels() {
+		return doflabels;
+	}
+
+	/**The method sets the StringPointValues.
+	 * @param doflabels the doflabels to set
+	 */
+	public void setDoflabels(StringPointValues doflabels) {
+		this.doflabels = doflabels;
+	}
+
+	/**The method return the getRotation.
+	 * @return the rotation
+	 */
+	public IMatrix getRotation() {
+		return rotation;
+	}
+
+	/**The method sets the IMatrix.
+	 * @param rotation the rotation to set
+	 */
+	public void setRotation(IMatrix rotation) {
+		this.rotation = rotation;
+	}
+
+	/**The method return the getTranslation.
+	 * @return the translation
+	 */
+	public IMatrix getTranslation() {
+		return translation;
+	}
+
+	/**The method sets the IMatrix.
+	 * @param translation the translation to set
+	 */
+	public void setTranslation(IMatrix translation) {
+		this.translation = translation;
 	}
 
 }
