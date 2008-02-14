@@ -68,6 +68,7 @@ import br.ufmg.dees.insane.commons.view.PrintableGridCanvas;
 import br.ufmg.dees.insane.xyplot.controller.XYPlotController;
 import br.ufmg.dees.insane.xyplot.model.XYPlot;
 import br.ufmg.dees.insane.xyplot.view.command.AxisSettingsCommand;
+import br.ufmg.dees.insane.xyplot.view.command.AxisSettingsNewCommand;
 import br.ufmg.dees.insane.xyplot.view.command.CaptionCommand;
 import br.ufmg.dees.insane.xyplot.view.command.GeneralSettingsCommand;
 import br.ufmg.dees.insane.xyplot.view.command.GridSettingsCommand;
@@ -105,6 +106,7 @@ public class InternalInterfaceXYPlot extends InsaneInternalInterface implements 
 	private final Command limSettingsCmd = new LimitsSettingsCommand(this);
 	private final Command gridSettingsCmd = new GridSettingsCommand(this);
 	private final Command axisSettingsCmd = new AxisSettingsCommand(this);
+	private final Command axisSettingsNewCmd = new AxisSettingsNewCommand(this);
 	private final Command listDataCmd = new ListDataCommand(this);
 
 	//Menu
@@ -145,6 +147,7 @@ public class InternalInterfaceXYPlot extends InsaneInternalInterface implements 
 	private static CmdButton limitsSettings = new CmdButton("Limits");
 	private static CmdButton gridSettings = new CmdButton("Grid");
 	private static CmdButton axisSettings = new CmdButton("Axis");
+	private static CmdButton axisSettingsBtn = new CmdButton("Axis Settings");
 	private static CmdButton listData = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/iNotePadIcon.gif")));
 
 	/**
@@ -503,6 +506,12 @@ public class InternalInterfaceXYPlot extends InsaneInternalInterface implements 
 		axisSettings.setCommand(axisSettingsCmd);
 		axisSettings.removeListeners();
 		axisSettings.addActionListener(this);
+		
+		settingsBar.add(axisSettingsBtn);
+		axisSettingsBtn.setToolTipText("Axis Settings");
+		axisSettingsBtn.setCommand(axisSettingsNewCmd);
+		axisSettingsBtn.removeListeners();
+		axisSettingsBtn.addActionListener(this);
 
 		settingsBar.add(listData);
 		listData.setToolTipText("List Data");
