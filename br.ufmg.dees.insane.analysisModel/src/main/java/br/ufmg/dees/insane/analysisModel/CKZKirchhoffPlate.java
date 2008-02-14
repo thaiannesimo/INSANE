@@ -89,7 +89,7 @@ public class CKZKirchhoffPlate extends KirchhoffPlate implements Serializable {
 	@Override
 	public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
 		IMatrix transf = new IMatrix(9, 9);
-		transf.setZero();
+		transf.setIdentity();
 		return transf;
 	}
 

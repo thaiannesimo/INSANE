@@ -74,7 +74,7 @@ public class Line_1D extends Line {
 	@Override
 	public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cn) {
 		IMatrix t = new IMatrix(this.getNdf() * cn.getNumRow(), this.getNdf() * cn.getNumRow());
-		t.setZero();
+		t.setIdentity();
 		return t;
 	}
 	

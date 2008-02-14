@@ -376,7 +376,7 @@ public class Solid implements AnalysisModel, Serializable {
 	@Override
 	public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
 		IMatrix transf = new IMatrix(dl.getNumCol() * 3, dl.getNumCol() * 3);
-		transf.setZero();
+		transf.setIdentity();
 		return transf;
 	}
 
@@ -392,7 +392,6 @@ public class Solid implements AnalysisModel, Serializable {
 	@Override
 	public IMatrix getTranslationMatrix(IMatrix dl, IMatrix cN) {
 		IMatrix r = new IMatrix(3, 3);
-		//r.setIdentity();
 		r.setZero();
 		return r;
 	}

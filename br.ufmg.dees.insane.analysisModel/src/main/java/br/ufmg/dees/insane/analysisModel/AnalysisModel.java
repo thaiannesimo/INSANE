@@ -268,7 +268,7 @@ public interface AnalysisModel {
 	 * @param cN The matrix containing nodal coordinates in cartesian system.
 	 * @return The local stiffness matrix for the type of FrameAnalysisModel.
 	 */
-	public IMatrix getTranslationMatrix(IMatrix dl, IMatrix cN);
+	//public IMatrix getTranslationMatrix(IMatrix dl, IMatrix cN);
 
 	/**
 	 * Returns the angles necessaries to rotate the element local values in the space.

@@ -89,7 +89,7 @@ public class CowperKirchhoffPlate extends KirchhoffPlate implements Serializable
 	@Override
 	public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN) {
 		IMatrix transf = new IMatrix(18, 18);
-		transf.setZero();
+		transf.setIdentity();
 		return transf;
 	}
 

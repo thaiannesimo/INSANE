@@ -104,7 +104,6 @@ public abstract class KirchhoffPlate implements AnalysisModel {
 	@Override
 	public IMatrix getTranslationMatrix(IMatrix dl, IMatrix cN) {
 		IMatrix r = new IMatrix(3, 3);
-		//r.setIdentity();
 		r.setZero();
 		return r;
 	}
