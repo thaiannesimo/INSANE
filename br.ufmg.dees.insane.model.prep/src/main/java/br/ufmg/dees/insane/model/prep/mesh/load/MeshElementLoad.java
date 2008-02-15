@@ -27,6 +27,9 @@ package br.ufmg.dees.insane.model.prep.mesh.load;
 
 import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.ListIterator;
+
+import br.ufmg.dees.insane.model.femModel.shape.Shape;
 
 /**
  * A class representing a distributed load.<br>
@@ -41,12 +44,30 @@ public class MeshElementLoad implements Serializable {
 	/** An ArrayList containing the multiple PointLoads which form this ElementLoad. */
 	private ArrayList<MeshPointLoad> pointLoads;
 	
+	/** An function that describe the variation of this ElementLoad. */
+	private Shape function;
+	
 	/**
 	 * Constructs a new ElementLoad.
 	 */
 	public MeshElementLoad() {
 		pointLoads = new ArrayList<MeshPointLoad>();
 	}
+	
+	/**
+	 * Constructs a new ElementLoad as a copy of the given one.
+	 * @param el the ElementLoad to be copied
+	 */
+	public MeshElementLoad(MeshElementLoad el) {
+		pointLoads = new ArrayList<MeshPointLoad>();
+		ArrayList<MeshPointLoad> points = el.getPointLoadsList();
+		ListIterator<MeshPointLoad> pls = points.listIterator();
+		while (pls.hasNext()) {
+			MeshPointLoad pl = new MeshPointLoad(pls.next());
+			pointLoads.add(pl);
+		}
+	}
+	
 	
 	/** 
 	 * Returns the number of loads of this ElementLoad.
@@ -71,6 +92,20 @@ public class MeshElementLoad implements Serializable {
 	 */
 	public void add(MeshPointLoad a) {
 		pointLoads.add(a);
+	}
+
+	/**
+	 * @return the function
+	 */
+	public Shape getShape() {
+		return function;
+	}
+
+	/**
+	 * @param function the function to set
+	 */
+	public void setShape(Shape function) {
+		this.function = function;
 	}
 
 }

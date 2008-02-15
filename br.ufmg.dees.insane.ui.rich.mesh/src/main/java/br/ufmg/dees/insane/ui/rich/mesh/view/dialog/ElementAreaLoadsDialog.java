@@ -40,6 +40,8 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.text.NumberFormat;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.ListIterator;
 import java.util.Locale;
@@ -72,6 +74,11 @@ import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.model.femModel.element.Element;
+import br.ufmg.dees.insane.model.femModel.load.ElementAreaLoad;
+import br.ufmg.dees.insane.model.femModel.load.ElementLoad;
+import br.ufmg.dees.insane.model.femModel.load.Loading;
+import br.ufmg.dees.insane.model.femModel.load.PointLoad;
 import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
 import br.ufmg.dees.insane.model.prep.mesh.load.MeshElementLoad;
 import br.ufmg.dees.insane.model.prep.mesh.load.MeshLoading;
@@ -906,6 +913,75 @@ public class ElementAreaLoadsDialog extends JDialog implements ActionListener {
     		}
     	}
     }
+    
+//  ****************************************************************************
+	
+	/**
+	 * Makes the loadings list.
+	 * @return The arrayList of elementLoad.
+	 */
+	private ArrayList<ElementLoad> makeLoadingsList() {
+
+		ArrayList<MeshLoading> meshLoadings = this.meshModel.getLoadingList();
+		ArrayList<ElementLoad> temp = new ArrayList<ElementLoad>();
+		for (int i = 0; i < meshLoadings.size(); i++) {
+			MeshLoading meshLoading = meshLoadings.get(i);
+			
+			Loading femLoading = new Loading();
+			femLoading.setLabel(meshLoading.getLabel());
+			femLoading.setElmAreaLoads(this.buildAreaLoadsMap(meshLoading));
+			temp = femLoading.getElmAreaLoad((null));
+		}
+		return temp;
+	}    
+	
+	
+//  ****************************************************************************
+	
+	/**
+	 * Builds a HashMap to the area loads.
+	 * @param meshLoading The MeshLoading
+	 * @return mapNodalLoads
+	 */
+	private HashMap<Element, ArrayList<ElementLoad>> buildAreaLoadsMap(MeshLoading meshLoading) {
+		
+		HashMap<Element, ArrayList<ElementLoad>> newMap = new HashMap<Element, ArrayList<ElementLoad>>();
+		
+		HashMap<String, ArrayList<MeshElementLoad>> meshAreaLoads = meshLoading.getElmAreaLoads();
+		ArrayList<String> keysList = new ArrayList<String>();
+		
+		Iterator<String> itr = meshAreaLoads.keySet().iterator();
+		while (itr.hasNext()) {
+			keysList.add(itr.next());
+		}
+		
+		for (int i = 0; i < keysList.size(); i++) {
+			String key = keysList.get(i);
+			
+			ArrayList<ElementLoad> elemAreaLoadList = new ArrayList<ElementLoad>();
+			
+			ArrayList<MeshElementLoad> meshElemLoadList = meshAreaLoads.get(key);
+			for (int j = 0; j < meshElemLoadList.size(); j++) {
+            	ElementLoad elemAreaLoad = new ElementAreaLoad();
+            	
+            	MeshElementLoad mel = meshElemLoadList.get(j);
+            	ArrayList<MeshPointLoad> mplList = mel.getPointLoadsList();
+            	for (int k = 0; k < mplList.size(); k++) {
+            		MeshPointLoad mpl = mplList.get(k);
+            		PointLoad pl = new PointLoad();
+            		pl.setCoord(mpl.getCoord());
+            		pl.setLoad(mpl.getLoads());
+            		elemAreaLoad.add(pl);
+            	}
+            	elemAreaLoad.initShape();
+            	elemAreaLoadList.add(elemAreaLoad);
+        	}
+			//Element elem = femModel.getElement(key);
+			newMap.put(null, elemAreaLoadList);
+		}
+		
+		return newMap;
+	}		
     
 // ****************************************************************************
 	

@@ -42,6 +42,7 @@ import br.ufmg.dees.insane.draw.ElementLoadDraw;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.element.FrameElement;
 import br.ufmg.dees.insane.model.femModel.load.ElementLoad;
+import br.ufmg.dees.insane.model.femModel.load.LoadCase;
 import br.ufmg.dees.insane.model.femModel.load.PointLoad;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.parser.parserValues.ParserElementAreaValue;
@@ -129,6 +130,9 @@ public class ElementLoadsComposer implements Composable {
 			if (element.getElementValues().containsKey(Element.LINE_DUAL_VARIABLE)) {
 				System.out.println(((ArrayList<ElementLoad>) element.getElementValues().get(Element.LINE_DUAL_VARIABLE)).size());
 				ParserElementLineValue parserElementLineValue = new ParserElementLineValue((ArrayList<ElementLoad>) element.getElementValues().get(Element.LINE_DUAL_VARIABLE));
+				parserElementLineValue.setDoflabels((StringPointValues) element.getIncidence().get(0).getNodeValues(Node.DOF_LABELS));
+				parserElementLineValue.setRotation(getRotationMatrixToGlobal(element));
+				parserElementLineValue.setTranslation(getTranslationMatrix(element));
 				ArrayList<IValue> valueList = parserElementLineValue.computeValues();
 				for (int i = 0; i < valueList.size(); i++) {
 					IValue value = valueList.get(i);
@@ -140,6 +144,9 @@ public class ElementLoadsComposer implements Composable {
 			}
 			if (element.getElementValues().containsKey(Element.AREA_DUAL_VARIABLE)) {
 				ParserElementAreaValue parserElementAreaValue = new ParserElementAreaValue((ArrayList<ElementLoad>) element.getElementValues().get(Element.AREA_DUAL_VARIABLE));
+				parserElementAreaValue.setDoflabels((StringPointValues) element.getIncidence().get(0).getNodeValues(Node.DOF_LABELS));
+				parserElementAreaValue.setRotation(getRotationMatrixToGlobal(element));
+				parserElementAreaValue.setTranslation(getTranslationMatrix(element));
 				ArrayList<IValue> valueList = parserElementAreaValue.computeValues();
 				for (int i = 0; i < valueList.size(); i++) {
 					IValue value = valueList.get(i);
@@ -150,8 +157,11 @@ public class ElementLoadsComposer implements Composable {
 				}
 			}
 			if (element.getElementValues().containsKey(Element.VOLUME_DUAL_VARIABLE)) {
-				ParserElementVolumeValue parserElementAreaValue = new ParserElementVolumeValue((ArrayList<ElementLoad>) element.getElementValues().get(Element.AREA_DUAL_VARIABLE));
-				ArrayList<IValue> valueList = parserElementAreaValue.computeValues();
+				ParserElementVolumeValue parserElementVolumeValue = new ParserElementVolumeValue((ArrayList<ElementLoad>) element.getElementValues().get(Element.AREA_DUAL_VARIABLE));
+				parserElementVolumeValue.setDoflabels((StringPointValues) element.getIncidence().get(0).getNodeValues(Node.DOF_LABELS));
+				parserElementVolumeValue.setRotation(getRotationMatrixToGlobal(element));
+				parserElementVolumeValue.setTranslation(getTranslationMatrix(element));
+				ArrayList<IValue> valueList = parserElementVolumeValue.computeValues();
 				for (int i = 0; i < valueList.size(); i++) {
 					IValue value = valueList.get(i);
 					ElementLoadDraw draw = new ElementLoadDraw(value, this.view);
@@ -163,6 +173,73 @@ public class ElementLoadsComposer implements Composable {
 		}
 	}
 
+	/**
+	 * @param element the element.
+	 * @return the global rotation matrix.
+	 */
+	public IMatrix getRotationMatrixToGlobal(Element element) {
+		//Cartesian coordinates matrix
+		IPoint3d point1 = ((Node) element.getIncidence().get(0)).getPoint();
+		IPoint3d point2 = ((Node) element.getIncidence().get(1)).getPoint();
+		IMatrix cn = new IMatrix(2, 3);
+		cn.setZero();
+		cn.setElement(0, 0, point1.getX());
+		cn.setElement(0, 1, point1.getY());
+		cn.setElement(0, 2, point1.getZ());
+		cn.setElement(1, 0, point2.getX());
+		cn.setElement(1, 1, point2.getY());
+		cn.setElement(1, 2, point2.getZ());
+
+		IMatrix rt = element.getAnalysisModel().getRotationMatrix(null, cn);
+		rt.transpose();
+
+		return rt;
+	}
+
+	/**
+	 * @param element the element.
+	 * @return the local rotation matrix.
+	 */
+	public IMatrix getRotationMatrixToLocal(Element element) {
+		//Cartesian coordinates matrix
+		IPoint3d point1 = ((Node) element.getIncidence().get(0)).getPoint();
+		IPoint3d point2 = ((Node) element.getIncidence().get(1)).getPoint();
+		IMatrix cn = new IMatrix(2, 3);
+		cn.setZero();
+		cn.setElement(0, 0, point1.getX());
+		cn.setElement(0, 1, point1.getY());
+		cn.setElement(0, 2, point1.getZ());
+		cn.setElement(1, 0, point2.getX());
+		cn.setElement(1, 1, point2.getY());
+		cn.setElement(1, 2, point2.getZ());
+
+		IMatrix rt = element.getAnalysisModel().getRotationMatrix(null, cn);
+
+		return rt;
+	}
+
+	/**
+	 * @param element the element.
+	 * @return the translation matrix.
+	 */
+	public IMatrix getTranslationMatrix(Element element) {
+		//Cartesian coordinates matrix
+		IPoint3d point1 = ((Node) element.getIncidence().get(0)).getPoint();
+		IPoint3d point2 = ((Node) element.getIncidence().get(1)).getPoint();
+		IMatrix cn = new IMatrix(2, 3);
+		cn.setZero();
+		cn.setElement(0, 0, point1.getX());
+		cn.setElement(0, 1, point1.getY());
+		cn.setElement(0, 2, point1.getZ());
+		cn.setElement(1, 0, point2.getX());
+		cn.setElement(1, 1, point2.getY());
+		cn.setElement(1, 2, point2.getZ());
+
+		IMatrix t = element.getAnalysisModel().getTranslationMatrix(null, cn);
+		
+		return t;
+	}	
+	
 	/**
 	 * Verifies if any draw contains a given point.
 	 * @param p2d The given point
