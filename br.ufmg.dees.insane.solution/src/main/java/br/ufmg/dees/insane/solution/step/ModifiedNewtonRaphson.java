@@ -168,6 +168,7 @@ public class ModifiedNewtonRaphson extends Observable implements Step, Cloneable
 	/** {@inheritDoc} */
 	@Override
 	public void setAssembler(Assembler ass) {
+		ass.init();
 		this.assembler = ass;
 	}
 

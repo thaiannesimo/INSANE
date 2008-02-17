@@ -27,10 +27,8 @@
 package br.ufmg.dees.insane.ui.rich.learn.view.command;
 
 import java.io.File;
-import java.util.ResourceBundle;
 
 import javax.swing.JFileChooser;
-import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.assembler.FemAssembler;
@@ -40,7 +38,6 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.persistence.PersistenceAsXML;
 import br.ufmg.dees.insane.solution.Solution;
-import br.ufmg.dees.insane.solution.SteadyState;
 import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
 
 /**
@@ -51,7 +48,6 @@ import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
 public class ImportLearnCommand implements Command {
 
 	private InsaneInterface parent; 
-	private ResourceBundle bundle; 
 	private JFileChooser fileChooser = new JFileChooser(); 
 	private ExtensionFileFilter filter = new ExtensionFileFilter(new String[]{"xml"}, "INSANE Files"); 
 
@@ -85,7 +81,7 @@ public class ImportLearnCommand implements Command {
 				//Changing the file in case of no good extensions 
 				fileChooser.setSelectedFile(new File(file.getParent() + File.separator + s)); 
 			} 
-			
+
 			InternalInterfaceLearn intFrame = new InternalInterfaceLearn(); 
 			intFrame.getView().getViewState().setPath(fileChooser.getSelectedFile().getPath());
 			intFrame.getView().getViewState().setName(fileChooser.getSelectedFile().getName());
@@ -97,32 +93,15 @@ public class ImportLearnCommand implements Command {
 				e.printStackTrace(); 
 			} 
 
-			bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getLocale()); 
-			int solve = JOptionPane.YES_OPTION; 
-
-			if (!(persistence.getSolution() instanceof SteadyState)) { 
-				solve = JOptionPane.showConfirmDialog(parent, 
-						bundle.getString("uiMsg1OpenLearn") + "\n" 
-						+ bundle.getString("uiMsg2OpenLearn") 
-						+ persistence.getSolution().getClass().getSimpleName() 
-						+ bundle.getString("uiMsg3OpenLearn") + "\n" 
-						+ bundle.getString("uiMsg4OpenLearn"), 
-						bundle.getString("uiMsgOpenLearn"), 
-						JOptionPane.YES_NO_OPTION, 
-						JOptionPane.WARNING_MESSAGE, 
-						null); 
-			} 
-			if (solve == JOptionPane.YES_OPTION) { 
-				FemModel model = (FemModel) persistence.getModel(); 
-				Assembler a = new FemAssembler(); 
-				Solution solution = persistence.getSolution();
-				a.setModel(model); 
-				solution.setAssembler(a);
-				intFrame.setSolution(solution);
-				intFrame.setAssembler(a);
-				intFrame.setTitle(fileChooser.getSelectedFile().getName().replaceAll(".learn", ""));
-				this.parent.addInternalFrame(intFrame); 
-			} 
+			FemModel model = (FemModel) persistence.getModel(); 
+			Assembler a = new FemAssembler(); 
+			Solution solution = persistence.getSolution();
+			a.setModel(model); 
+			solution.setAssembler(a);
+			intFrame.setSolution(solution);
+			intFrame.setAssembler(a);
+			intFrame.setTitle(fileChooser.getSelectedFile().getName().replaceAll(".learn", ""));
+			this.parent.addInternalFrame(intFrame); 
 		} 
 	}
 

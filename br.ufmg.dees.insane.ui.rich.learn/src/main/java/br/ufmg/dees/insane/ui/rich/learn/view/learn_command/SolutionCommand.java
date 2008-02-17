@@ -30,7 +30,7 @@ import java.util.ResourceBundle;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
-import br.ufmg.dees.insane.solution.Solution;
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
 
 /**
@@ -40,9 +40,8 @@ import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
  */	
 public class SolutionCommand implements Command {
 
-	private Solution sol;
 	private InternalInterfaceLearn parent;
-	
+
 	/**
 	 * The Constructor method for this class.
 	 * @param parent A Internal Interface Learn.
@@ -56,27 +55,18 @@ public class SolutionCommand implements Command {
 	public void execute() {
 		this.parent = (InternalInterfaceLearn) parent.getOwner().getDesktop().getSelectedFrame();
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
-		
+
+		((InsaneInterface) parent.getOwner()).getStatusBar().addText(bundle.getString("uiMsgProcessing"));
+		long startTime = System.currentTimeMillis();
 		try {
 			parent.getSolution().execute();
 		} catch (Exception e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
+			System.out.println("Exception occurred: " + e.getClass());
 		}
-		
-//		if (!parent.isSolved()) {
-//			((InsaneInterface) parent.getOwner()).getStatusBar().addText(bundle.getString("uiMsgProcessing"));
-//			long startTime = System.currentTimeMillis();
-//			try {
-//				sol.execute();
-//			} catch (Exception e) {
-//				System.out.println("Exception occurred: " + e.getClass());
-//			}
-//			long endTime = System.currentTimeMillis();
-//			((InsaneInterface) parent.getOwner()).getStatusBar().addText(bundle.getString("uiMsgSolution1") + (endTime - startTime) + bundle.getString("uiMsgSolution2"));
-//			parent.setSolved(true);
-//		}
-		
+		long endTime = System.currentTimeMillis();
+		((InsaneInterface) parent.getOwner()).getStatusBar().addText(bundle.getString("uiMsgSolution1") + (endTime - startTime) + bundle.getString("uiMsgSolution2"));
+		parent.setSolved(true);
+
 		parent.getView().getDrawingArea().setClickedCommand(new DoesNothingCommand());
 		parent.getView().getDrawingArea().setRightClickedCommand(new DoesNothingCommand());
 
@@ -97,21 +87,5 @@ public class SolutionCommand implements Command {
 	/** {@inheritDoc} */
 	@Override
 	public void redo() {
-	}
-
-	/**
-	 * Return the solution.
-	 * @return sol The SteadyState
-	 */
-	public Solution getSolution() {
-		return sol;
-	}
-
-	/**
-	 * Sets the solution.
-	 * @param sol The solution
-	 */
-	public void Solution(Solution sol) {
-		this.sol = sol;
 	}
 }

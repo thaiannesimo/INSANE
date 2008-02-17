@@ -85,10 +85,14 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.model.femModel.element.FrameElement;
 import br.ufmg.dees.insane.solution.Solution;
+import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.ui.rich.learn.controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.view.command.CancelCommand;
+import br.ufmg.dees.insane.ui.rich.learn.view.command.GoToStepCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.command.LoadCombinationCommand;
+import br.ufmg.dees.insane.ui.rich.learn.view.command.NextStepCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.command.OpenLearnCommand;
+import br.ufmg.dees.insane.ui.rich.learn.view.command.PreviusStepCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.command.RemoveElementsSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.command.RemovePointsCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.command.RemovePointsSelectionCommand;
@@ -228,6 +232,10 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 
 	private final Command settingsCmd = new SettingsCommand(this);
 	private final Command loadCombinationCmd = new LoadCombinationCommand(this);
+	
+	private final Command previusStepCmd = new PreviusStepCommand(this);
+	private final Command nextStepCmd = new NextStepCommand(this);
+	private final Command goToStepCmd = new GoToStepCommand(this);
 
 	private final Command openFileCmd = new OpenLearnCommand(this);
 	private final Command saveFileCmd = new SaveFileCommand(this);
@@ -340,6 +348,12 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	private static CmdButton btnSpin = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SpinIcon.gif")));
 	private static CmdButton btnRotation = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/RotateIcon.gif")));
 
+	private static CmdButton nextStepButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ArrowRight.gif")));
+	private DecimalField currentStepField = new DecimalField();
+	private static CmdButton previousStepButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ArrowLeft.gif")));
+	private static CmdButton goToStepButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/GoToStep.gif")));
+
+	
 	private static JToolBar toolBarLoadCombinations = new JToolBar();
 	private static JLabel labelLoadCombination = new JLabel();
 	private static JMenuBar menuBarLoadCombination = new JMenuBar();
@@ -1324,12 +1338,50 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		btnModel.setCommand(modelCmd);
 		btnModel.removeListeners();
 		btnModel.addActionListener(this);
+		
+		if (solution instanceof StaticEquilibriumPath) {
+			toolBarLearn.addSeparator();
+			
+			toolBarLearn.add(previousStepButton);
+			previousStepButton.setCommand(previusStepCmd);
+			previousStepButton.removeListeners();
+			previousStepButton.addActionListener(this);
 
-		toolBarLearn.add(btnSolution);
-		btnSolution.setCommand(solutionCmd);
-		btnSolution.removeListeners();
-		btnSolution.addActionListener(this);
-		btnSolution.setBackground(Color.RED);
+			toolBarLearn.add(currentStepField);
+			NumberFormat numberFormat = NumberFormat.getNumberInstance(Locale.UK);
+			numberFormat.setMaximumFractionDigits(0);
+			currentStepField.setFormat(numberFormat);
+			currentStepField.setValue(0);
+			currentStepField.setSize(40, 30);
+			currentStepField.setMinimumSize(new Dimension(40, 28));
+			currentStepField.setMaximumSize(new Dimension(40, 28));
+			currentStepField.setPreferredSize(new Dimension(40, 28));
+			currentStepField.setEditable(true);
+			currentStepField.setBackground(Color.WHITE);
+			currentStepField.setHorizontalAlignment(JTextField.CENTER);
+			currentStepField.setToolTipText("Current Step");
+			currentStepField.removeListeners();
+			currentStepField.addActionListener(this);
+			
+			toolBarLearn.add(goToStepButton);
+			setDimensionButtons(goToStepButton);
+			goToStepButton.setCommand(goToStepCmd);
+			goToStepButton.removeListeners();
+			goToStepButton.addActionListener(this);
+			
+			toolBarLearn.add(nextStepButton);
+			nextStepButton.setCommand(nextStepCmd);
+			nextStepButton.removeListeners();
+			nextStepButton.addActionListener(this);
+			
+			toolBarLearn.addSeparator();
+		} else {
+			toolBarLearn.add(btnSolution);
+			btnSolution.setCommand(solutionCmd);
+			btnSolution.removeListeners();
+			btnSolution.addActionListener(this);
+			btnSolution.setBackground(Color.RED);
+		}
 		
 		toolBarLearn.add(btnReport);
 		btnReport.setCommand(reportCmd);
@@ -1596,8 +1648,8 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 			JMenuItem menuItemLoadCombination = new JMenuItem(this.getAssembler().getModel().getLoadCombinationsList().get(i).getLabel());
 			menuItemLoadCombination.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
-					((SolutionCommand) solutionCmd).getSolution().setLoadCombination(assembler.getModel().getLoadCombination(((JMenuItem) e.getSource()).getText()));
-					assembler.addLoading(assembler.getModel().getLoadCombination(((JMenuItem) e.getSource()).getText()));
+					getSolution().setLoadCombination(assembler.getModel().getLoadCombination(((JMenuItem) e.getSource()).getText()));
+					//assembler.addLoading(assembler.getModel().getLoadCombination(((JMenuItem) e.getSource()).getText()));
 					menuLoadCombination.setText(((JMenuItem) e.getSource()).getText());
 					setSolved(false);
 					view.getController().compose();
@@ -1606,6 +1658,22 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 			});
 			menuLoadCombination.add(menuItemLoadCombination);
 		}
+	}
+	
+	/**
+	 * The method returns the current step field.
+	 * @return the step field
+	 */
+	public DecimalField getCurrentStepField() {
+		return currentStepField;
+	}
+
+	/**
+	 * The method set the current step field.
+	 * @param currentStepField the field
+	 */
+	public void setCurrentStepField(DecimalField currentStepField) {
+		this.currentStepField = currentStepField;
 	}
 
 	/**
@@ -1718,7 +1786,6 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	public void solveProblem() {
 		this.solutionCmd.execute();
 	}
-	
 	
 	/**
 	 * Return the solution.
