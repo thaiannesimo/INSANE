@@ -41,7 +41,9 @@ import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.ElementLoadDraw;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.element.FrameElement;
-import br.ufmg.dees.insane.model.femModel.load.ElementLoad;
+import br.ufmg.dees.insane.model.femModel.load.LoadCase;
+import br.ufmg.dees.insane.model.femModel.load.LoadCombination;
+import br.ufmg.dees.insane.model.femModel.load.Loading;
 import br.ufmg.dees.insane.model.femModel.load.LoadCase;
 import br.ufmg.dees.insane.model.femModel.load.PointLoad;
 import br.ufmg.dees.insane.model.femModel.node.Node;
@@ -88,45 +90,75 @@ public class ElementLoadsComposer implements Composable {
 	@SuppressWarnings("unchecked")
 	public void compose() {
 		elementValuesDraw = new ArrayList<Draw>();
-		ArrayList<Element> elements = this.assembler.getModel().getElementsList();
-		for (int k = 0; k < elements.size(); k++) {
-			Element element = elements.get(k);
-			double[] angles;
+		LoadCombination loadComb = assembler.getModel().getLoadCombination(assembler.getModel().getCurrentLoadCombination());
+		for (int i = 0; i < loadComb.getNumberOfLoadCases(); i++) {
+			LoadCase loadCase = loadComb.getLoadCasesList().get(i);
 
-			if (element instanceof FrameElement) {
-				IPoint3d point1 = ((Node) element.getIncidence().get(0)).getPoint();
-				IPoint3d point2 = ((Node) element.getIncidence().get(1)).getPoint();
-				IMatrix cn = new IMatrix(3, 3);
-				cn.setElement(0, 0, point1.getX());
-				cn.setElement(0, 1, point1.getY());
-				cn.setElement(0, 2, point1.getZ());
-				cn.setElement(1, 0, point2.getX());
-				cn.setElement(1, 1, point2.getY());
-				cn.setElement(1, 2, point2.getZ());
-				angles = element.getAnalysisModel().getSpaceAngles(null, cn);
-			} else {
-				angles = element.getAnalysisModel().getSpaceAngles(null, null);
-			}
+			String loadCaseLabel = loadCase.getLabel();
+			Loading loading = assembler.getModel().getLoading(loadCaseLabel);
 
-			if (element.getElementValues().containsKey(Element.POINT_DUAL_VARIABLE)) {
-				StringPointValues doflabels = (StringPointValues) element.getIncidence().get(0).getNodeValues(Node.DOF_LABELS);
-				ArrayList<PointLoad> loads = (ArrayList<PointLoad>) element.getElementValues().get(Element.POINT_DUAL_VARIABLE);
-				ArrayList<IValue> valueList = new ArrayList<IValue>();
-				for (int i = 0; i < loads.size(); i++) {
-					PointLoad pointload = loads.get(i);
-					for (int j = 0; j < pointload.getSize(); j++) {
-						IValue value = new IValue.PontualValue(doflabels.getStringPointValue(j), pointload.getCoord(), pointload.getLoad(j));
-						valueList.add(value);
+			//Fill the elements point dual variable
+			for (int j = 0; j < loading.getElmPointLoads().keySet().size(); j++) {
+				Element element = ((Element) loading.getElmPointLoads().keySet().toArray()[j]);
+
+				double[] angles;
+
+				if (element instanceof FrameElement) {
+					IPoint3d point1 = ((Node) element.getIncidence().get(0)).getPoint();
+					IPoint3d point2 = ((Node) element.getIncidence().get(1)).getPoint();
+					IMatrix cn = new IMatrix(3, 3);
+					cn.setElement(0, 0, point1.getX());
+					cn.setElement(0, 1, point1.getY());
+					cn.setElement(0, 2, point1.getZ());
+					cn.setElement(1, 0, point2.getX());
+					cn.setElement(1, 1, point2.getY());
+					cn.setElement(1, 2, point2.getZ());
+					angles = element.getAnalysisModel().getSpaceAngles(null, cn);
+				} else {
+					angles = element.getAnalysisModel().getSpaceAngles(null, null);
+				}
+
+				if (element.getElementValues().containsKey(Element.POINT_DUAL_VARIABLE)) {
+					StringPointValues doflabels = (StringPointValues) element.getIncidence().get(0).getNodeValues(Node.DOF_LABELS);
+					ArrayList<PointLoad> loads = loading.getElmPointLoad(element);
+					ArrayList<IValue> values = new ArrayList<IValue>();
+					for (int l = 0; l < loads.size(); l++) {
+						PointLoad pointload = loads.get(l);
+						for (int k = 0; k < pointload.getSize(); k++) {
+							IValue value = new IValue.PontualValue(doflabels.getStringPointValue(k), pointload.getCoord(), pointload.getLoad(k));
+							values.add(value);
+						}
+					}
+					for (int k = 0; k < values.size(); k++) {
+						IValue value = values.get(k);
+						ElementLoadDraw.PontualLoadDraw draw = new ElementLoadDraw.PontualLoadDraw(value, this.view);
+						draw.setLoadColor(elementLoadVisualizable.getColorPointLoad());
+						draw.setAngles(angles);
+						elementValuesDraw.add(draw);
 					}
 				}
-				for (int i = 0; i < valueList.size(); i++) {
-					IValue value = valueList.get(i);
-					ElementLoadDraw.PontualLoadDraw draw = new ElementLoadDraw.PontualLoadDraw(value, this.view);
-					draw.setLoadColor(elementLoadVisualizable.getColorPointLoad());
-					draw.setAngles(angles);
-					elementValuesDraw.add(draw);
-				}
 			}
+<<<<<<< .mine
+
+			for (int j = 0; j < loading.getElmLineLoads().keySet().size(); j++) {
+				Element element = ((Element) loading.getElmLineLoads().keySet().toArray()[j]);
+
+				double[] angles;
+
+				if (element instanceof FrameElement) {
+					IPoint3d point1 = ((Node) element.getIncidence().get(0)).getPoint();
+					IPoint3d point2 = ((Node) element.getIncidence().get(1)).getPoint();
+					IMatrix cn = new IMatrix(3, 3);
+					cn.setElement(0, 0, point1.getX());
+					cn.setElement(0, 1, point1.getY());
+					cn.setElement(0, 2, point1.getZ());
+					cn.setElement(1, 0, point2.getX());
+					cn.setElement(1, 1, point2.getY());
+					cn.setElement(1, 2, point2.getZ());
+					angles = element.getAnalysisModel().getSpaceAngles(null, cn);
+				} else {
+					angles = element.getAnalysisModel().getSpaceAngles(null, null);
+=======
 			if (element.getElementValues().containsKey(Element.LINE_DUAL_VARIABLE)) {
 				System.out.println(((ArrayList<ElementLoad>) element.getElementValues().get(Element.LINE_DUAL_VARIABLE)).size());
 				ParserElementLineValue parserElementLineValue = new ParserElementLineValue((ArrayList<ElementLoad>) element.getElementValues().get(Element.LINE_DUAL_VARIABLE));
@@ -140,8 +172,45 @@ public class ElementLoadsComposer implements Composable {
 					draw.setLoadColor(elementLoadVisualizable.getColorLineLoad());
 					draw.setAngles(angles);
 					elementValuesDraw.add(draw);
+>>>>>>> .r856
+				}
+
+				if (element.getElementValues().containsKey(Element.LINE_DUAL_VARIABLE)) {
+					ParserElementLineValue parserElementLineValue = new ParserElementLineValue(loading.getElmLineLoad(element));
+					parserElementLineValue.setDoflabels((StringPointValues) element.getIncidence().get(0).getNodeValues(Node.DOF_LABELS));
+					parserElementLineValue.setRotation(getRotationMatrixToGlobal(element));
+					parserElementLineValue.setTranslation(getTranslationMatrix(element));
+					ArrayList<IValue> valueList = parserElementLineValue.computeValues();
+					for (int k = 0; k < valueList.size(); k++) {
+						IValue value = valueList.get(k);
+						ElementLoadDraw draw = new ElementLoadDraw(value, this.view);
+						draw.setLoadColor(elementLoadVisualizable.getColorLineLoad());
+						draw.setAngles(angles);
+						elementValuesDraw.add(draw);
+					}
 				}
 			}
+<<<<<<< .mine
+
+			for (int j = 0; j < loading.getElmAreaLoads().keySet().size(); j++) {
+				Element element = ((Element) loading.getElmAreaLoads().keySet().toArray()[j]);
+
+				double[] angles;
+
+				if (element instanceof FrameElement) {
+					IPoint3d point1 = ((Node) element.getIncidence().get(0)).getPoint();
+					IPoint3d point2 = ((Node) element.getIncidence().get(1)).getPoint();
+					IMatrix cn = new IMatrix(3, 3);
+					cn.setElement(0, 0, point1.getX());
+					cn.setElement(0, 1, point1.getY());
+					cn.setElement(0, 2, point1.getZ());
+					cn.setElement(1, 0, point2.getX());
+					cn.setElement(1, 1, point2.getY());
+					cn.setElement(1, 2, point2.getZ());
+					angles = element.getAnalysisModel().getSpaceAngles(null, cn);
+				} else {
+					angles = element.getAnalysisModel().getSpaceAngles(null, null);
+=======
 			if (element.getElementValues().containsKey(Element.AREA_DUAL_VARIABLE)) {
 				ParserElementAreaValue parserElementAreaValue = new ParserElementAreaValue((ArrayList<ElementLoad>) element.getElementValues().get(Element.AREA_DUAL_VARIABLE));
 				parserElementAreaValue.setDoflabels((StringPointValues) element.getIncidence().get(0).getNodeValues(Node.DOF_LABELS));
@@ -154,8 +223,47 @@ public class ElementLoadsComposer implements Composable {
 					draw.setLoadColor(elementLoadVisualizable.getColorAreaLoad());
 					draw.setAngles(angles);
 					elementValuesDraw.add(draw);
+>>>>>>> .r856
+				}
+
+				if (element.getElementValues().containsKey(Element.AREA_DUAL_VARIABLE)) {
+					ParserElementAreaValue parserElementAreaValue = new ParserElementAreaValue(loading.getElmAreaLoad(element));
+					parserElementAreaValue.setDoflabels((StringPointValues) element.getIncidence().get(0).getNodeValues(Node.DOF_LABELS));
+					parserElementAreaValue.setRotation(getRotationMatrixToGlobal(element));
+					parserElementAreaValue.setTranslation(getTranslationMatrix(element));
+					ArrayList<IValue> valueList = parserElementAreaValue.computeValues();
+
+					for (int k = 0; k < valueList.size(); k++) {
+						IValue value = valueList.get(k);
+						ElementLoadDraw draw = new ElementLoadDraw(value, this.view);
+						draw.setLoadColor(elementLoadVisualizable.getColorAreaLoad());
+						draw.setAngles(angles);
+						elementValuesDraw.add(draw);
+					}
 				}
 			}
+<<<<<<< .mine
+
+			//Fill the elements volume dual variable
+			for (int j = 0; j < loading.getElmVolumeLoads().keySet().size(); j++) {
+				Element element = ((Element) loading.getElmVolumeLoads().keySet().toArray()[j]);
+
+				double[] angles;
+
+				if (element instanceof FrameElement) {
+					IPoint3d point1 = ((Node) element.getIncidence().get(0)).getPoint();
+					IPoint3d point2 = ((Node) element.getIncidence().get(1)).getPoint();
+					IMatrix cn = new IMatrix(3, 3);
+					cn.setElement(0, 0, point1.getX());
+					cn.setElement(0, 1, point1.getY());
+					cn.setElement(0, 2, point1.getZ());
+					cn.setElement(1, 0, point2.getX());
+					cn.setElement(1, 1, point2.getY());
+					cn.setElement(1, 2, point2.getZ());
+					angles = element.getAnalysisModel().getSpaceAngles(null, cn);
+				} else {
+					angles = element.getAnalysisModel().getSpaceAngles(null, null);
+=======
 			if (element.getElementValues().containsKey(Element.VOLUME_DUAL_VARIABLE)) {
 				ParserElementVolumeValue parserElementVolumeValue = new ParserElementVolumeValue((ArrayList<ElementLoad>) element.getElementValues().get(Element.AREA_DUAL_VARIABLE));
 				parserElementVolumeValue.setDoflabels((StringPointValues) element.getIncidence().get(0).getNodeValues(Node.DOF_LABELS));
@@ -168,12 +276,75 @@ public class ElementLoadsComposer implements Composable {
 					draw.setLoadColor(elementLoadVisualizable.getColorVolumeLoad());
 					draw.setAngles(angles);
 					elementValuesDraw.add(draw);
+>>>>>>> .r856
+				}
+
+				if (element.getElementValues().containsKey(Element.VOLUME_DUAL_VARIABLE)) {
+					ParserElementVolumeValue parserElementVolumeValue = new ParserElementVolumeValue(loading.getElmVolumeLoad(element));
+					parserElementVolumeValue.setDoflabels((StringPointValues) element.getIncidence().get(0).getNodeValues(Node.DOF_LABELS));
+					parserElementVolumeValue.setRotation(getRotationMatrixToGlobal(element));
+					parserElementVolumeValue.setTranslation(getTranslationMatrix(element));
+					ArrayList<IValue> valueList = parserElementVolumeValue.computeValues();
+					for (int k = 0; k < valueList.size(); k++) {
+						IValue value = valueList.get(k);
+						ElementLoadDraw draw = new ElementLoadDraw(value, this.view);
+						draw.setLoadColor(elementLoadVisualizable.getColorVolumeLoad());
+						draw.setAngles(angles);
+						elementValuesDraw.add(draw);
+					}
 				}
 			}
 		}
 	}
 
 	/**
+<<<<<<< .mine
+	 * @param element the element.
+	 * @return the translation matrix.
+	 */
+	public IMatrix getTranslationMatrix(Element element) {
+		//Cartesian coordinates matrix
+		IPoint3d point1 = ((Node) element.getIncidence().get(0)).getPoint();
+		IPoint3d point2 = ((Node) element.getIncidence().get(1)).getPoint();
+		IMatrix cn = new IMatrix(2, 3);
+		cn.setZero();
+		cn.setElement(0, 0, point1.getX());
+		cn.setElement(0, 1, point1.getY());
+		cn.setElement(0, 2, point1.getZ());
+		cn.setElement(1, 0, point2.getX());
+		cn.setElement(1, 1, point2.getY());
+		cn.setElement(1, 2, point2.getZ());
+
+		IMatrix t = element.getAnalysisModel().getTranslationMatrix(null, cn);
+
+		return t;
+	}
+
+	/**
+	 * @param element the element.
+	 * @return the global rotation matrix.
+	 */
+	public IMatrix getRotationMatrixToGlobal(Element element) {
+		//Cartesian coordinates matrix
+		IPoint3d point1 = ((Node) element.getIncidence().get(0)).getPoint();
+		IPoint3d point2 = ((Node) element.getIncidence().get(1)).getPoint();
+		IMatrix cn = new IMatrix(2, 3);
+		cn.setZero();
+		cn.setElement(0, 0, point1.getX());
+		cn.setElement(0, 1, point1.getY());
+		cn.setElement(0, 2, point1.getZ());
+		cn.setElement(1, 0, point2.getX());
+		cn.setElement(1, 1, point2.getY());
+		cn.setElement(1, 2, point2.getZ());
+
+		IMatrix rt = element.getAnalysisModel().getRotationMatrix(null, cn);
+		rt.transpose();
+
+		return rt;
+	}
+
+	/**
+=======
 	 * @param element the element.
 	 * @return the global rotation matrix.
 	 */
@@ -241,6 +412,7 @@ public class ElementLoadsComposer implements Composable {
 	}	
 	
 	/**
+>>>>>>> .r856
 	 * Verifies if any draw contains a given point.
 	 * @param p2d The given point
 	 * @return true if contains and false if else
