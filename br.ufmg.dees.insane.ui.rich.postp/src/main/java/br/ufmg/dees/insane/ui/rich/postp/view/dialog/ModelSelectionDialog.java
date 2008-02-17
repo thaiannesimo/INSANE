@@ -135,6 +135,7 @@ public class ModelSelectionDialog extends SimpleDialog {
 					newIntFrame.setTitle(postpModel.getLabel());
 					owner.addInternalFrame(newIntFrame);
 					newIntFrame.toFront();
+					newIntFrame.getView().getController().fit();
 				} else {
 					String message = bundle.getString("dlgError4");
 					JOptionPane.showMessageDialog(owner, message, bundle.getString("dlgErrorMessage4"), JOptionPane.ERROR_MESSAGE);

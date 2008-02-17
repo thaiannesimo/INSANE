@@ -136,6 +136,7 @@ public class ImportFemBinCommand implements Command {
 			intFrame.setTitle(postpModelMesh.getLabel());
 			this.owner.addInternalFrame(intFrame);
 			intFrame.toFront();
+			intFrame.getView().getController().fit();
 
 			if (ModelList.getModelList().containsKey(postpModelMesh.getLabel())) {
 				ModelList.getModelList().remove(postpModelMesh.getLabel());
@@ -155,6 +156,7 @@ public class ImportFemBinCommand implements Command {
 			intFrame.setTitle(xyPlot.getTitle());
 			this.owner.addInternalFrame(intFrame);
 			intFrame.toFront();
+			intFrame.getView().getController().fit();
 		}
 
 		// this.owner.setInitialInterface();

@@ -493,7 +493,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 		this.getView().getViewState().setDistort(false);
 		this.getView().getDrawingArea().setDistort(false);
 		this.view.getController().compose();
-		this.view.getController().fit();
+		//this.view.getController().fit();
 	}
 
 	/**

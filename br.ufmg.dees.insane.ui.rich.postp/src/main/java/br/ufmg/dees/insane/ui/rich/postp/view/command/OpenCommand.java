@@ -114,7 +114,8 @@ public class OpenCommand implements Command {
 				intFrame.getView().setViewState(file.getViewState());
 				parent.getOwner().addInternalFrame(intFrame);
 				intFrame.toFront();
-
+				intFrame.getView().getController().fit();
+				
 				String message = "A model with same name was found and overrided!";
 				JOptionPane.showMessageDialog(intFrame.getOwner(), message, "Warning", JOptionPane.INFORMATION_MESSAGE);
 
@@ -128,6 +129,7 @@ public class OpenCommand implements Command {
 				intFrame.setTitle(postpModel.getLabel());
 				parent.getOwner().addInternalFrame(intFrame);
 				intFrame.toFront();
+				intFrame.getView().getController().fit();
 			}
 
 		} else if (objAux instanceof FileSave) {
@@ -139,6 +141,7 @@ public class OpenCommand implements Command {
 			intFrame.getView().setViewState(state);
 			parent.getOwner().addInternalFrame(intFrame);
 			intFrame.toFront();
+			intFrame.getView().getController().fit();
 		}
 
 	}

@@ -288,6 +288,47 @@ public class ElementLoadDraw extends Draw {
 				draw.setAngles(this.getAngles());
 				draw.draw(g);
 			}
+			
+			if (key.equals("Dy")) {
+				IPoint3d pnt = ((IValue.PontualValue) this.getValue()).getPoint();
+				NodalLoadDraw draw = new NodalLoadDraw.FY(pnt, this.getView(), pnt);
+				draw.setLoadColor(this.getLoadColor());
+				draw.setAngles(this.getAngles());
+				draw.draw(g);
+			}
+			
+			if (key.equals("Dz")) {
+				IPoint3d pnt = ((IValue.PontualValue) this.getValue()).getPoint();
+				NodalLoadDraw draw = new NodalLoadDraw.FZ(pnt, this.getView(), pnt);
+				draw.setLoadColor(this.getLoadColor());
+				draw.setAngles(this.getAngles());
+				draw.draw(g);
+			}
+			
+			if (key.equals("Mx")) {
+				IPoint3d pnt = ((IValue.PontualValue) this.getValue()).getPoint();
+				NodalLoadDraw draw = new NodalLoadDraw.MX(pnt, this.getView(), pnt);
+				draw.setLoadColor(this.getLoadColor());
+				draw.setAngles(this.getAngles());
+				draw.draw(g);
+			}
+			
+			if (key.equals("My")) {
+				IPoint3d pnt = ((IValue.PontualValue) this.getValue()).getPoint();
+				NodalLoadDraw draw = new NodalLoadDraw.MY(pnt, this.getView(), pnt);
+				draw.setLoadColor(this.getLoadColor());
+				draw.setAngles(this.getAngles());
+				draw.draw(g);
+			}
+			
+			if (key.equals("Mz")) {
+				IPoint3d pnt = ((IValue.PontualValue) this.getValue()).getPoint();
+				NodalLoadDraw draw = new NodalLoadDraw.MZ(pnt, this.getView(), pnt);
+				draw.setLoadColor(this.getLoadColor());
+				draw.setAngles(this.getAngles());
+				draw.draw(g);
+			}
+			
 		}
 	}
 

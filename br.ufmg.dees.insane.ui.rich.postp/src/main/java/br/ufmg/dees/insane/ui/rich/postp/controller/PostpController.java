@@ -30,6 +30,7 @@ import java.awt.Color;
 import java.awt.Font;
 import java.awt.Graphics2D;
 import java.awt.Point;
+import java.awt.Rectangle;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
 import java.text.NumberFormat;
@@ -74,7 +75,7 @@ public class PostpController extends Controller {
 	private LinkedList<Edge> edges;
 	private LinkedList<Vertex> vertices;
 	private LinkedList<Vertex> gaussVertex;
-	
+
 	private ArrayList<Vertex> visibleVerticesList = new ArrayList<Vertex>();
 	private ArrayList<Face> visibleFacesList = new ArrayList<Face>();
 	private ArrayList<Edge> visibleEdgesList = new ArrayList<Edge>();
@@ -138,7 +139,7 @@ public class PostpController extends Controller {
 
 		restraintsComposer = new RestraintsComposer(this.view, this.vertices);
 		this.addComposer(restraintsComposer);
-		
+
 		restraintsStateComposer = new RestraintsStateComposer(this.view, this.vertices);
 		this.addComposer(restraintsStateComposer);
 
@@ -150,7 +151,7 @@ public class PostpController extends Controller {
 
 		facesComposer = new FacesComposer(this.view, this.modelFemMesh);
 		this.addComposer(facesComposer);
-		
+
 		edgesComposer = new EdgesComposer(this.view, this.edges);
 		this.addComposer(edgesComposer);
 
@@ -795,16 +796,33 @@ public class PostpController extends Controller {
 	@Override
 	public synchronized void fit() {
 		Rectangle2D.Double limits = findMinMax();
-		limits.x = limits.x - 0.15 * limits.getWidth();
-		limits.y = limits.y - 0.15 * limits.getHeight();
+		Rectangle rect = ((PostpView) this.view).getDrawingArea().getVisibleRect();
+		((PostpView) this.view).getDrawingArea().getTransform().setView(rect);
+
+		limits.x = limits.x - 0.105 * limits.width;
+		limits.y = limits.y - 0.105 * limits.height;
 		limits.width = 1.15 * limits.width;
 		limits.height = 1.15 * limits.height;
+
+		((PostpView) this.view).getViewState().setLimits(limits);
+		((PostpView) this.view).getDrawingArea().setZoom(limits);
+
+		IPoint3d pw = new IPoint3d(limits.getCenterX(), limits.getCenterY(), 0.0);
+		IPoint3d pv = new IPoint3d(((PostpView) this.view).getDrawingArea().getWorldPoint(
+				      new Point((int) rect.getCenterX(), (int) rect.getCenterY())));
+
+		double distX = Math.abs(pv.getX() - pw.getX());
+		double distY = Math.abs(pv.getY() - pw.getY());
+
+		limits.x = limits.x - distX;
+		limits.y = limits.y - distY;
 		((PostpView) this.view).getViewState().setLimits(limits);
 		((PostpView) this.view).getDrawingArea().setZoom(limits);
 	}
 
 	/**
-	 * The method find the max and minimum to x and y coordinates of the draw's points
+	 * The method find the max and minimum to x and y coordinates of the draw's
+	 * points
 	 * @return limits the draw's limits
 	 */
 	/** {@inheritDoc} */
@@ -841,12 +859,12 @@ public class PostpController extends Controller {
 			}
 		}
 
-		yMin -= 0.000005;
-		yMax += 0.000005;
-		xMin -= 0.000005;
-		xMax += 0.000005;
+		// yMin -= 0.000005;
+		// yMax += 0.000005;
+		// xMin -= 0.000005;
+		// xMax += 0.000005;
 
-		Rectangle2D.Double limits = new Rectangle2D.Double(xMin, yMin, xMax, yMax);
+		Rectangle2D.Double limits = new Rectangle2D.Double(xMin, yMin, Math.abs(xMax - xMin), Math.abs(yMax - yMin));
 		return limits;
 	}
 
@@ -1147,7 +1165,8 @@ public class PostpController extends Controller {
 
 	/**
 	 * The method sets the ContoursNodalResultsComposer.
-	 * @param contoursNodalResultsComposer the contoursNodalResultsComposer to set
+	 * @param contoursNodalResultsComposer the contoursNodalResultsComposer to
+	 *            set
 	 */
 	public void setContoursNodalResultsComposer(ContoursNodalResultsComposer contoursNodalResultsComposer) {
 		this.contoursNodalResultsComposer = contoursNodalResultsComposer;
@@ -1163,7 +1182,8 @@ public class PostpController extends Controller {
 
 	/**
 	 * The method sets the ContoursElementResultsComposer.
-	 * @param contoursElementResultsComposer the contoursElementResultsComposer to set
+	 * @param contoursElementResultsComposer the contoursElementResultsComposer
+	 *            to set
 	 */
 	public void setContoursElementResultsComposer(ContoursElementResultsComposer contoursElementResultsComposer) {
 		this.contoursElementResultsComposer = contoursElementResultsComposer;
@@ -1281,47 +1301,52 @@ public class PostpController extends Controller {
 		this.elementValuesComposer = elementValuesComposer;
 	}
 
-	/**The method return the getVisibleVerticesList.
+	/**
+	 * The method return the getVisibleVerticesList.
 	 * @return the visibleVerticesList
 	 */
 	public ArrayList<Vertex> getVisibleVerticesList() {
 		return visibleVerticesList;
 	}
 
-	/**The method sets the ArrayList.
+	/**
+	 * The method sets the ArrayList.
 	 * @param visibleVerticesList the visibleVerticesList to set
 	 */
 	public void setVisibleVerticesList(ArrayList<Vertex> visibleVerticesList) {
 		this.visibleVerticesList = visibleVerticesList;
 	}
 
-	/**The method return the getVisibleFacesList.
+	/**
+	 * The method return the getVisibleFacesList.
 	 * @return the visibleFacesList
 	 */
 	public ArrayList<Face> getVisibleFacesList() {
 		return visibleFacesList;
 	}
 
-	/**The method sets the ArrayList.
+	/**
+	 * The method sets the ArrayList.
 	 * @param visibleFacesList the visibleFacesList to set
 	 */
 	public void setVisibleFacesList(ArrayList<Face> visibleFacesList) {
 		this.visibleFacesList = visibleFacesList;
 	}
 
-	/**The method return the getVisibleEdgesList.
+	/**
+	 * The method return the getVisibleEdgesList.
 	 * @return the visibleEdgesList
 	 */
 	public ArrayList<Edge> getVisibleEdgesList() {
 		return visibleEdgesList;
 	}
 
-	/**The method sets the ArrayList.
+	/**
+	 * The method sets the ArrayList.
 	 * @param visibleEdgesList the visibleEdgesList to set
 	 */
 	public void setVisibleEdgesList(ArrayList<Edge> visibleEdgesList) {
 		this.visibleEdgesList = visibleEdgesList;
 	}
-
 
 }
