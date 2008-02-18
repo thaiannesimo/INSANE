@@ -537,6 +537,7 @@ public final class LoadFemModelBinFileDialog extends JFrame {
 			intFrame.setTitle(postpModel.getLabel());
 			owner.addInternalFrame(intFrame);
 			intFrame.toFront();
+			intFrame.getView().getController().fit();
 
 			loadDialog.dispose();
 			((PostpViewState) intFrame.getView().getViewState()).setPath(fileChooser.getSelectedFile().getPath());
@@ -683,6 +684,7 @@ public final class LoadFemModelBinFileDialog extends JFrame {
 			intFrame.setTitle(postpModel.getLabel());
 			owner.addInternalFrame(intFrame);
 			intFrame.toFront();
+			intFrame.getView().getController().fit();
 
 			loadDialog.dispose();
 			((PostpViewState) intFrame.getView().getViewState()).setPath(fileChooser.getSelectedFile().getPath());
