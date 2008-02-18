@@ -182,7 +182,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 	private final Command eigevaluesElementsCmd = new EigenvaluesElementsCommand(this);
 	private final Command vectorsResultsElementssCmd = new VectorResultsElementsCommand(this);
 	private final Command graphicCmd = new GraphicCommand(this);
-
+	
 	// File commands
 	private final Command openCmd = new OpenCommand(this);
 	private final Command saveFileCmd = new SaveFileCommand(this);
@@ -388,6 +388,8 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 	private static CmdButton startButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Play.gif")));
 	private static CmdButton stopButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Stop.gif")));
 
+	
+	
 	private static JToolBar resultsToolBar = new JToolBar();
 	private static CmdButton nodalResultsButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/StressRes.gif")));
 	private static CmdButton nodalVectorButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Vector.gif")));
@@ -421,6 +423,11 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 	private static CmdButton limitsSettingsBtn = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LimitsSettings.gif")));
 
 	private static JLabel angle = new JLabel("Angle:");
+	
+	
+//	private final Command triangulateCmd = new TriangulateCommand(this);
+//	private static CmdButton triangulateButton = new CmdButton("T");
+	
 
 	/**
 	 * The Constructor method for this class.
@@ -1089,10 +1096,10 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 		// Setting stepModeBar tool bar
 		stepModeToolBar.removeAll();
 		stepModeToolBar.setFloatable(true);
-		stepModeToolBar.setSize(new Dimension(270, 30));
-		stepModeToolBar.setMaximumSize(new Dimension(270, 30));
-		stepModeToolBar.setMinimumSize(new Dimension(270, 30));
-		stepModeToolBar.setPreferredSize(new Dimension(270, 30));
+//		stepModeToolBar.setSize(new Dimension(270, 30));
+//		stepModeToolBar.setMaximumSize(new Dimension(270, 30));
+//		stepModeToolBar.setMinimumSize(new Dimension(270, 30));
+//		stepModeToolBar.setPreferredSize(new Dimension(270, 30));
 
 		stepModeToolBar.add(previousStepButton);
 		setDimensionButtons(previousStepButton);
@@ -1165,6 +1172,13 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 		stopButton.removeListeners();
 		stopButton.addActionListener(this);
 
+//		stepModeToolBar.add(triangulateButton);
+//		setDimensionButtons(triangulateButton);
+//		triangulateButton.setToolTipText("T");
+//		triangulateButton.setCommand(triangulateCmd);
+//		triangulateButton.removeListeners();
+//		triangulateButton.addActionListener(this);
+		
 		tbs.add(fileToolBar);
 		tbs.add(settingsToolBar);
 		tbs.add(resultsToolBar);

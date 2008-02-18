@@ -48,6 +48,7 @@ public class PostpViewState extends ViewState implements Serializable {
 	private ContoursNodalResultsVisualizable nodalsPlotContoursViewState;
 	private ScaleColorsVisualizable scaleColorsViewState;
 	private MeshVisualizable meshVisualizable;
+	private MeshTriangleVisualizable meshTriangleVisualizable;
 	private boolean isElementsSelected = false;
 	private boolean isNodesSelected = false;
 	private boolean isGaussSelected = false;
@@ -81,6 +82,7 @@ public class PostpViewState extends ViewState implements Serializable {
 		nodalsPlotContoursViewState = new ContoursNodalResultsVisualizable();
 		scaleColorsViewState = new ScaleColorsVisualizable();
 		meshVisualizable = new MeshVisualizable();
+		meshTriangleVisualizable = new MeshTriangleVisualizable();
 	}
 
 	/** {@inheritDoc} */
@@ -405,6 +407,20 @@ public class PostpViewState extends ViewState implements Serializable {
 	 */
 	public void setFracDigits(int fracDigits) {
 		this.fracDigits = fracDigits;
+	}
+
+	/**The method return the getMeshTriangleVisualizable.
+	 * @return the meshTriangleVisualizable
+	 */
+	public MeshTriangleVisualizable getMeshTriangleVisualizable() {
+		return meshTriangleVisualizable;
+	}
+
+	/**The method sets the MeshTriangleVisualizable.
+	 * @param meshTriangleVisualizable the meshTriangleVisualizable to set
+	 */
+	public void setMeshTriangleVisualizable(MeshTriangleVisualizable meshTriangleVisualizable) {
+		this.meshTriangleVisualizable = meshTriangleVisualizable;
 	}
 
 }

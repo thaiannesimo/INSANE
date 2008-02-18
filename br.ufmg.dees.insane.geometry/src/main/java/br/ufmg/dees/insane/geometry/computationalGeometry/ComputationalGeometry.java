@@ -450,7 +450,38 @@ public final class ComputationalGeometry {
 		m.setElement(2, 2, 1);
 		return m.determinantLU();
 	}
-	
+
+	/**
+	 * The method return the result of a cross product between two vector p1p2 and p2p3 composed by three vertices p1, p2 and p3.
+	 * @param p1 The vertex p1.
+	 * @param p2 The vertex p2.
+	 * @param p3 The vertex p3.
+	 * @return cross product The result of the cross product.
+	 */
+	public static double[] crossProductSpace(Vertex p1, Vertex p2, Vertex p3) {
+
+		double[] u = new double[3];
+		u[0] = p2.getCoords().getX() - p1.getCoords().getX();
+		u[1] = p2.getCoords().getY() - p1.getCoords().getY();
+		u[2] = p2.getCoords().getZ() - p1.getCoords().getZ();
+
+		double[] v = new double[3];
+		v[0] = p3.getCoords().getX() - p1.getCoords().getX();
+		v[1] = p3.getCoords().getY() - p1.getCoords().getY();
+		v[2] = p3.getCoords().getZ() - p1.getCoords().getZ();
+
+		double i = u[1] * v[2] - u[2] * v[1];
+		double j = u[2] * v[0] - u[0] * v[2];
+		double k = u[0] * v[1] - u[1] * v[0];
+
+		double[] res = new double[3];
+		res[0] = i;
+		res[1] = j;
+		res[2] = k;
+
+		return res;
+	}
+
 	/**
 	 * This method returns the cross product on the plane formed by the vectors v1v2 and v2v3.
 	 * @param v1 The vertex v1.
@@ -459,15 +490,15 @@ public final class ComputationalGeometry {
 	 * @return cross product The result of the cross product.
 	 */
 	public static double crossProductAtVectorPlane(Vertex v1, Vertex v2, Vertex v3) {
-		
+
 		IPoint3d p1 = v1.getCoords();
 		IPoint3d p2 = v2.getCoords();
 		IPoint3d p3 = v3.getCoords();
-		
+
 		double deltaX = Math.abs(v3.getCoords().getX() - v1.getCoords().getX());
 		double deltaY = Math.abs(v3.getCoords().getY() - v1.getCoords().getY());
 		double deltaZ = Math.abs(v3.getCoords().getZ() - v1.getCoords().getZ());
-		
+
 		if (deltaZ == 0) { // XY plane
 			p1 = new IPoint3d(v1.getCoords().getX(), v1.getCoords().getY(), 0);
 			p2 = new IPoint3d(v2.getCoords().getX(), v2.getCoords().getY(), 0);
@@ -481,7 +512,7 @@ public final class ComputationalGeometry {
 			p2 = new IPoint3d(v2.getCoords().getY(), v2.getCoords().getZ(), 0);
 			p3 = new IPoint3d(v3.getCoords().getY(), v3.getCoords().getZ(), 0);
 		}
-		
+
 		IMatrix m = new IMatrix(3, 3);
 		m.setElement(0, 0, p1.getX());
 		m.setElement(0, 1, p1.getY());
@@ -493,7 +524,7 @@ public final class ComputationalGeometry {
 		m.setElement(2, 1, p3.getY());
 		m.setElement(2, 2, 1);
 		return m.determinantLU();
-	}	
+	}
 
 	/**
 	 * Returns a boolean according if the point is in or out of the polygon.

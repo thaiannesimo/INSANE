@@ -92,6 +92,7 @@ public class XYPlotController extends Controller {
 	/** {@inheritDoc} */
 	@Override
 	public void init() {
+		(this.view).getDrawingArea().setSnap(false);
 		this.clearComposers();
 
 		gridComposer = new GridComposer(this.view, this.axis);
@@ -136,6 +137,7 @@ public class XYPlotController extends Controller {
 		Draw draw;
 		g.setStroke(new BasicStroke(1.0f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
 
+		
 		// Draws the plot title
 		double xCentreT = ((XYPlotViewState) this.view.getViewState()).getTitleViewState().getXCenterPosition();
 		double yCentreT = ((XYPlotViewState) this.view.getViewState()).getTitleViewState().getYCenterPosition();
@@ -267,6 +269,7 @@ public class XYPlotController extends Controller {
 	/** {@inheritDoc} */
 	@Override
 	public void compose() {
+		(this.view).getDrawingArea().setSnap(false);
 		Iterator<Composable> it = this.getComposers().iterator();
 		while (it.hasNext()) {
 			Composable composable = it.next();

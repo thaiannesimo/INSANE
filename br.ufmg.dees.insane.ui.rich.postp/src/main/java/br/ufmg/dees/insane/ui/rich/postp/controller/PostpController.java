@@ -102,6 +102,7 @@ public class PostpController extends Controller {
 	private DegenerationComposer degenerationComposer;
 	private ModalAnalysisComposer modalAnalysisComposer;
 	private ElementValuesComposer elementValuesComposer;
+	private MeshTriangleComposer meshTriangleComposer;
 
 	/**
 	 * The constructor method initializes the models of this controller.
@@ -179,6 +180,10 @@ public class PostpController extends Controller {
 
 		facesStateComposer = new FacesStateComposer(this.view, this.modelFemMesh);
 		this.addComposer(facesStateComposer);
+		
+		meshTriangleComposer = new MeshTriangleComposer(this.view, this.modelFemMesh, this.modelDegenerationMesh);
+		meshTriangleComposer.getVisualizable().setIsOn(false);
+		this.addComposer(meshTriangleComposer);
 
 	}
 
@@ -752,7 +757,8 @@ public class PostpController extends Controller {
 	public void select(Point p) {
 		Iterator<Composable> it = this.getComposers().iterator();
 		while (it.hasNext()) {
-			it.next().select(p);
+			Composable o = it.next();
+			o.select(p);
 		}
 	}
 
@@ -1347,6 +1353,20 @@ public class PostpController extends Controller {
 	 */
 	public void setVisibleEdgesList(ArrayList<Edge> visibleEdgesList) {
 		this.visibleEdgesList = visibleEdgesList;
+	}
+
+	/**The method return the getMeshTriangleComposer.
+	 * @return the meshTriangleComposer
+	 */
+	public MeshTriangleComposer getMeshTriangleComposer() {
+		return meshTriangleComposer;
+	}
+
+	/**The method sets the MeshTriangleComposer.
+	 * @param meshTriangleComposer the meshTriangleComposer to set
+	 */
+	public void setMeshTriangleComposer(MeshTriangleComposer meshTriangleComposer) {
+		this.meshTriangleComposer = meshTriangleComposer;
 	}
 
 }

@@ -55,6 +55,7 @@ import br.ufmg.dees.insane.util.IPoint3d;
 public class FacesComposer implements Composable {
 
 	private IView view;
+	private LinkedList<Face> selectedFaces = new LinkedList<Face>();
 	private ArrayList<Draw> facesDraw = new ArrayList<Draw>();
 
 	private HalfEdgeDataStructure modelFemMesh;
@@ -261,10 +262,12 @@ public class FacesComposer implements Composable {
 						draw.setSelected(false);
 						index = selections.indexOf(draw.getRepresents());
 						selections.remove(index);
+						selectedFaces.remove(index);
 						return;
 					} else {
 						draw.setSelected(true);
 						selections.add(draw.getRepresents());
+						selectedFaces.add((Face) draw.getRepresents());
 						return;
 					}
 				}
@@ -315,6 +318,20 @@ public class FacesComposer implements Composable {
 	@Override
 	public void setVisualizable(Visualizable visualizable) {
 		this.faceVisualizable = (FaceVisualizable) visualizable;
+	}
+
+	/**The method return the getSelectedFaces.
+	 * @return the selectedFaces
+	 */
+	public LinkedList<Face> getSelectedFaces() {
+		return selectedFaces;
+	}
+
+	/**The method sets the LinkedList.
+	 * @param selectedFaces the selectedFaces to set
+	 */
+	public void setSelectedFaces(LinkedList<Face> selectedFaces) {
+		this.selectedFaces = selectedFaces;
 	}
 
 }

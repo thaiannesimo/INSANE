@@ -54,6 +54,7 @@ public class VerticesComposer implements Composable {
 
 	private IView view;
 	private ArrayList<Draw> verticesDraw = new ArrayList<Draw>();
+	private LinkedList<Vertex> selectedVertex = new LinkedList<Vertex>();
 	public static final String VERTICES_COMPOSER = "VERTICES_COMPOSER";
 	private LinkedList<Vertex> vertices;
 	private VertexVisualizable vertexVisualizable;
@@ -205,10 +206,12 @@ public class VerticesComposer implements Composable {
 						draw.setSelected(false);
 						index = selections.indexOf(draw.getRepresents());
 						selections.remove(index);
+						selectedVertex.remove(index);
 						return;
 					} else {
 						draw.setSelected(true);
 						selections.add(draw.getRepresents());
+						selectedVertex.add((Vertex) draw.getRepresents());
 						return;
 					}
 				}
@@ -276,6 +279,20 @@ public class VerticesComposer implements Composable {
 	@Override
 	public void setVisualizable(Visualizable visualizable) {
 		this.vertexVisualizable = (VertexVisualizable) visualizable;
+	}
+
+	/**The method return the getSelectedVertex.
+	 * @return the selectedVertex
+	 */
+	public LinkedList<Vertex> getSelectedVertex() {
+		return selectedVertex;
+	}
+
+	/**The method sets the LinkedList.
+	 * @param selectedVertex the selectedVertex to set
+	 */
+	public void setSelectedVertex(LinkedList<Vertex> selectedVertex) {
+		this.selectedVertex = selectedVertex;
 	}
 
 }
