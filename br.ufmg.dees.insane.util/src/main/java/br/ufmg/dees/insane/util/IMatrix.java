@@ -319,7 +319,7 @@ public class IMatrix implements Serializable, Cloneable {
 		for (int i = 0; i <= n; i++) {
 			permutation.setElement(i, i);
 		}
-		det = 1;
+		det = 1.0;
 
 		for (int j = 0; j <= (n - 1); j++) {
 			int p = 0;
@@ -332,7 +332,7 @@ public class IMatrix implements Serializable, Cloneable {
 				}
 			}
 			if (p != j) {
-				double t = 0;
+				double t = 0.0;
 				for (int k = 0; k <= n; k++) {
 					t = lu.getElement(j, k);
 					lu.setElement(j, k, lu.getElement(p, k));
@@ -344,8 +344,8 @@ public class IMatrix implements Serializable, Cloneable {
 				det = -det;
 			}
 			det = det * lu.getElement(j, j);
-			if (Math.abs(lu.getElement(j, j)) != 0) {
-				double r = 1 / lu.getElement(j, j);
+			if (Math.abs(lu.getElement(j, j)) != 0.0) {
+				double r = 1.0 / lu.getElement(j, j);
 				for (int i = j + 1; i <= n; i++) {
 					double m = lu.getElement(i, j) * r;
 					lu.setElement(i, j, m);
@@ -354,7 +354,7 @@ public class IMatrix implements Serializable, Cloneable {
 					}
 				}
 			} else {
-				det = 0;
+				det = 0.0;
 			}
 		}
 		det = det * lu.getElement(n, n);

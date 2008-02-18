@@ -66,17 +66,17 @@ public class PlaneStress extends Plane implements Serializable {
 
 		double gxy = e.getElement(3, 3);
 
-		double k = 1 / (1 - vxy * vyx);
+		double k = 1.0 / (1.0 - vxy * vyx);
 
 		d.setElement(0, 0, k * ex);
 		d.setElement(0, 1, k * vxy * ex);
-		d.setElement(0, 2, 0);
+		d.setElement(0, 2, 0.0);
 		d.setElement(1, 0, k * vyx * ey);
 		d.setElement(1, 1, k * ey);
-		d.setElement(1, 2, 0);
-		d.setElement(2, 0, 0);
-		d.setElement(2, 1, 0);
-		d.setElement(2, 2, k * (1 - vxy * vyx) * gxy);
+		d.setElement(1, 2, 0.0);
+		d.setElement(2, 0, 0.0);
+		d.setElement(2, 1, 0.0);
+		d.setElement(2, 2, k * (1.0 - vxy * vyx) * gxy);
 		return d;
 	}
 

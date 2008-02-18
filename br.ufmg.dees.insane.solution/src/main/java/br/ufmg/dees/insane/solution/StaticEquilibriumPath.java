@@ -51,7 +51,6 @@ public class StaticEquilibriumPath extends EquilibriumPath {
 	public void execute() throws Exception {
 		int cont = 0;
 		this.setCurrentStep(1);
-		step.getAssembler().init();
 		step.addObserver(this);
 		step.setIterativeStrategy(iterativeStrategy[cont]);
 		

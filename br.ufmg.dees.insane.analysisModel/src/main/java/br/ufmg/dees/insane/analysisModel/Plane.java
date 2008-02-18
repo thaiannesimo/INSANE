@@ -144,11 +144,11 @@ public abstract class Plane implements AnalysisModel {
 		IMatrix b = new IMatrix(2, 2);
 		b.setZero();
 		b.setElement(0, 0, a.getElement(1, 1));
-		b.setElement(0, 1, -1 * a.getElement(1, 0));
-		b.setElement(1, 0, -1 * a.getElement(0, 1));
+		b.setElement(0, 1, -1.0 * a.getElement(1, 0));
+		b.setElement(1, 0, -1.0 * a.getElement(0, 1));
 		b.setElement(1, 1, a.getElement(0, 0));
 		b.transpose();
-		b.setScale(1 / a.determinantLU());
+		b.setScale(1.0 / a.determinantLU());
 		return b;
 	}
 

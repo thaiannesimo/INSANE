@@ -46,6 +46,8 @@ public class MicroplaneDegenerationOzboltPTV extends MicroplaneDegeneration {
 
 	private static final long serialVersionUID = 1L;
 
+	private int iterationFirst;
+
 	/** The generalized stress of the MicroplaneDegeneration.*/
 	public static final String GENERALIZED_STRESS = "GENERALIZED_STRESS";
 
@@ -107,6 +109,7 @@ public class MicroplaneDegenerationOzboltPTV extends MicroplaneDegeneration {
 		stress.scale(factor);
 		stress.add(aux1);
 		this.getRepresentation().getConstitutiveVariables().put(MicroplaneDegenerationOzboltPTV.GENERALIZED_STRESS, stress);
+		this.iterationFirst = 0;
 		return stress;
 	}
 
@@ -122,22 +125,25 @@ public class MicroplaneDegenerationOzboltPTV extends MicroplaneDegeneration {
 	/** {@inheritDoc} */ 
 	@Override
 	public IMatrix mountCt() throws Exception {
-		IMatrix ct = new IMatrix(this.getRepresentation().getAnalysisModel().getNumberOfDualInternalVariables(), this.getRepresentation().getAnalysisModel().getNumberOfInternalVariables());
-		ct.setZero();
-		double factor = 6.0 / this.getRadius();
-		ListIterator<MaterialPoint> mps = this.getMaterialPoints().listIterator();
-		while (mps.hasNext()) {
-			MicroplaneMaterialPoint mpt = (MicroplaneMaterialPoint) mps.next();
-			IVector normal = mpt.getNormal();
-			mpt.setConstitutiveVariables(MicroplaneConstModelOzboltPTV.NORMAL, normal);
-			this.getMPInternalVariables(mpt.getLabel(), (IVector) this.getRepresentation().getConstitutiveVariables().get(MicroplaneDegenerationOzboltPTV.GENERALIZED_STRAINS));
-			IMatrix aux = mpt.getCm().mountCt(mpt.getContinuousPointModel(), mpt.getMaterial(), mpt.getConstitutiveVariables(), mpt.getPreviousVariables());
-			IMatrix aux1 = this.getRepresentation().getAnalysisModel().reducedTensor(aux);
-			aux1.setScale(mpt.getWgt());
-			ct.add(aux1);
+		if (this.iterationFirst != 1) {
+			IMatrix ct = new IMatrix(this.getRepresentation().getAnalysisModel().getNumberOfDualInternalVariables(), this.getRepresentation().getAnalysisModel().getNumberOfInternalVariables());
+			ct.setZero();
+			double factor = 6.0 / this.getRadius();
+			ListIterator<MaterialPoint> mps = this.getMaterialPoints().listIterator();
+			while (mps.hasNext()) {
+				MicroplaneMaterialPoint mpt = (MicroplaneMaterialPoint) mps.next();
+				IVector normal = mpt.getNormal();
+				mpt.setConstitutiveVariables(MicroplaneConstModelOzboltPTV.NORMAL, normal);
+				this.getMPInternalVariables(mpt.getLabel(), (IVector) this.getRepresentation().getConstitutiveVariables().get(MicroplaneDegenerationOzboltPTV.GENERALIZED_STRAINS));
+				IMatrix aux = mpt.getCm().mountCt(mpt.getContinuousPointModel(), mpt.getMaterial(), mpt.getConstitutiveVariables(), mpt.getPreviousVariables());
+				IMatrix aux1 = this.getRepresentation().getAnalysisModel().reducedTensor(aux);
+				aux1.setScale(mpt.getWgt());
+				ct.add(aux1);
+			}
+			ct.scale(factor);
+			return ct;
 		}
-		ct.scale(factor);
-		return ct;
+		return this.mountC();
 	}
 
 	/** {@inheritDoc} */ 
@@ -149,6 +155,7 @@ public class MicroplaneDegenerationOzboltPTV extends MicroplaneDegeneration {
 	/** {@inheritDoc} */ 
 	@Override
 	public void init() {
+		this.iterationFirst = 1;
 		this.getRepresentation().setConstitutiveVariables(new HashMap<Object, Object>(1));
 		this.getRepresentation().setPreviousVariables(new HashMap<Object, Object>(1));
 		this.getRepresentation().getPreviousVariables().put(MicroplaneDegenerationOzboltPTV.GENERALIZED_STRAINS, new IVector(this.getRepresentation().getAnalysisModel().getNumberOfInternalVariables()));
