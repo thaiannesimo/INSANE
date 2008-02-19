@@ -71,7 +71,7 @@ public class MicroplaneDegenerationOzboltPTV extends MicroplaneDegeneration {
 		IVector i = new IVector(6);
 		IVector n = new IVector(6);
 		IVector aux4 = new IVector(6);
-		double factor = 1.5 * 6.0 / this.getRadius();
+		double factor = 6.0 / this.getRadius();
 		IVector vol = ((MicroplanePointModelOzboltPTV) this.getMaterialPoint(0).getContinuousPointModel()).getVolInternalVariableOperator();
 		i.scale(3.0, vol);
 		this.getMPInternalVariables(this.getMaterialPoint(0).getLabel(), (IVector) this.getRepresentation().getConstitutiveVariables().get(MicroplaneDegenerationOzboltPTV.GENERALIZED_STRAINS));
@@ -313,16 +313,16 @@ public class MicroplaneDegenerationOzboltPTV extends MicroplaneDegeneration {
 		+ dStrain.getElement(4) * (m1 * n3 + m3 * n1) + dStrain.getElement(5) * (m2 * n3 + m3 * n2);
 		double deL  = dStrain.getElement(0) * k1 * n1 + dStrain.getElement(1) * k2 * n2 + dStrain.getElement(2) * k3 * n3 + dStrain.getElement(3) * (k1 * n2 + k2 * n1) 
 		+ dStrain.getElement(4) * (k1 * n3 + k3 * n1) + dStrain.getElement(5) * (k2 * n3 + k3 * n2);
-		if (eM < 10e-300) {
+		if (Math.abs(eM) < 10e-300) {
 			eM = 10e-300; 
 		}
-		if (deM < 10e-300) {
+		if (Math.abs(deM) < 10e-300) {
 			deM = 10e-300; 
 		}
-		if (eL < 10e-300) {
+		if (Math.abs(eL) < 10e-300) {
 			eL = 10e-300;
 		}
-		if (deL < 10e-300) {
+		if (Math.abs(deL) < 10e-300) {
 			deL = 10e-300;
 		}
 		tanStrainComponents.setElement(0, eM);
