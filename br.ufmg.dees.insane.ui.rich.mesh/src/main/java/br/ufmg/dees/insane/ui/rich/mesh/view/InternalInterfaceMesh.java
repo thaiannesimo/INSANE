@@ -140,7 +140,7 @@ import br.ufmg.dees.insane.ui.rich.prep.view.command.GridSettingsCommand;
  * This class makes an Intenalframe for a Desktop.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since october 2006
- * @version 27/11/2007
+ * @version 18/02/2008
  */
 public class InternalInterfaceMesh extends InsaneInternalInterface {
 
@@ -503,6 +503,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 
 	/**
 	 * Initializes the internal frame.
+	 * @throws Exception The txt
 	 */
 	private void init() throws Exception {
 		this.validate();
@@ -544,7 +545,11 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 
 // ****************************************************************************
 
-	/** Sets the coordinates to the status bar. */
+	/**
+	 * Sets the coordinates to the status bar.
+	 * @param x The String x
+	 * @param y The String y
+	 */
 	public void setCoord(String x, String y) {
 		NumberFormat nf = (DecimalFormat) NumberFormat.getNumberInstance(Locale.UK);
 		nf.setMaximumFractionDigits(2);
@@ -558,7 +563,10 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 
 // ****************************************************************************
 
-	/** Sets the Mesh Model to this Internal Interface. */
+	/**
+	 * Sets the Mesh Model to this Internal Interface.
+	 * @param mdl The PrepModel
+	 */
 	public void setMeshModel(PrepModel mdl) {
 		this.getController().setMeshModel(mdl);
 		this.getController().init();
@@ -567,7 +575,10 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 
 // ****************************************************************************
 
-	/** Gets the Geometric Model. */
+	/**
+	 * Gets the Geometric Model.
+	 * @return MeshPrepModel
+	 */
 	public MeshPrepModel getModel() {
 		MeshPrepModel mdl;
 		mdl = ((MeshPrepController) this.getView().getController()).getMeshModel();
@@ -597,7 +608,10 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 
 // ****************************************************************************
 
-	/** Return the name of the internal frame. */
+	/**
+	 * Return the name of the internal frame.
+	 * @return this.getName()
+	 */
 	public String getIntFrameName() {
 		return this.getName();
 	}
@@ -611,7 +625,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 
 // ****************************************************************************
 
-	@Override
+	/** {@inheritDoc} */
 	public ArrayList<JMenu> getMenuList() {
 
 		ArrayList<JMenu> menus = new ArrayList<JMenu>();
@@ -660,7 +674,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 
 // ****************************************************************************
 
-	@Override
+	/** {@inheritDoc} */
 	public ArrayList<JToolBar> getNorthToolBarList() {
 
 		ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
@@ -700,7 +714,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 
 // ****************************************************************************
 
-	@Override
+	/** {@inheritDoc} */
 	public ArrayList<JToolBar> getEastToolBarList() {
 		ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
 		tbs.add(getToolBarZoom());
@@ -711,7 +725,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 
 // ****************************************************************************
 
-	@Override
+	/** {@inheritDoc} */
 	public ArrayList<JToolBar> getWestToolBarList() {
 		ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
 		tbs.add(getToolBarSelect());
@@ -734,10 +748,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 
 // ****************************************************************************
 
-	/**
-	 * Enable the Undo CmdMenu and CmdButton.
-	 * @param op: true or false.
-	 */
+	/** {@inheritDoc} */
 	public void setStateUndoRedo() {
 		InsaneInterface frame = ((InsaneInterface) this.getOwner());
 
@@ -773,10 +784,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 
 // ****************************************************************************
 
-	/*
-	 * (non-Javadoc)
-	 * @see br.ufmg.dees.insane.commons.view.InterfaceComponent#setAllLabels(java.util.Locale)
-	 */
+	/** {@inheritDoc} */
 	public void setAllLabels(Locale currentLoc) {
 		this.currentLocale = currentLoc;
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", currentLocale);
@@ -1004,7 +1012,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 
 // ****************************************************************************
 
-	/** Method which executes the desired action to each command. */
+	/** {@inheritDoc} */
 	public void actionPerformed(ActionEvent evt) {
 		// ((NewModelMeshCommand)this.cmdNewModel).setFrame((InsaneInterface)this.getOwner());
 		CommandHolder obj = (CommandHolder) evt.getSource();
@@ -1012,34 +1020,11 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	}
 
 // ****************************************************************************
-// Menus
-// ****************************************************************************
 
-// /** Makes the Models menu with its components. */
-// private JMenu getMenuInquiry()
-// {
-// menuInquiry.removeAll();
-// menuInquiry.setMnemonic(KeyEvent.VK_T);
-//  		
-// menuInquiry.add(itemInquiry);
-// itemInquiry.removeListeners();
-// itemInquiry.setCommand(cmdInformation);//cmdList);
-// itemInquiry.addActionListener(this);
-// itemInquiry.setMnemonic(KeyEvent.VK_I);
-//    		  		
-//  		
-// menuInquiry.add(itemDist);
-// itemDist.removeListeners();
-// itemDist.setCommand(cmdInformation);//cmdDistance);
-// itemDist.addActionListener(this);
-// itemDist.setMnemonic(KeyEvent.VK_D);
-//  			
-// return menuInquiry;
-// }
-
-// ****************************************************************************
-
-	/** Makes the Window menu with its components. */
+	/**
+	 * Makes the Window menu with its components.
+	 * @return menuWindow
+	 */
 	private JMenu getMenuWindow() {
 		menuWindow.removeAll();
 		menuWindow.setMnemonic(KeyEvent.VK_W);
@@ -1059,7 +1044,10 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 
 // ***************************************************************************
 
-	/** Makes the Settings menu with its components. */
+	/**
+	 * Makes the Settings menu with its components.
+	 * @return menuSettings
+	 */
 	private JMenu getMenuSettings() {
 		menuSettings.removeAll();
 		menuSettings.setMnemonic(KeyEvent.VK_S);
@@ -1095,7 +1083,11 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	}
 
 // ***************************************************************************
-	/** Makes the View menu with its components. */
+	
+	/**
+	 * Makes the View menu with its components.
+	 * @return menuView
+	 */
 	private JMenu getMenuView() {
 		menuView.removeAll();
 		menuView.setMnemonic(KeyEvent.VK_V);
@@ -1219,7 +1211,10 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 
 // ****************************************************************************
 
-	/** Makes the Edit menu with its components. */
+	/** 
+	 * Makes the Edit menu with its components.
+	 * @return menuEdit
+	 */
 	private JMenu getMenuEdit() {
 		menuEdit.removeAll();
 		menuEdit.setMnemonic(KeyEvent.VK_E);
@@ -1255,7 +1250,10 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 
 // ****************************************************************************
 
-	/** Makes the Select menu. */
+	/** 
+	 * Makes the Select menu.
+	 * @return menuSelectxt
+	 */
 	private JMenu getMenuSelect() {
 		menuSelect.removeAll();
 		menuSelect.setMnemonic(KeyEvent.VK_S);
@@ -1316,7 +1314,10 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	
 // ****************************************************************************
 
-	/** Makes the Mesh menu with its components. */
+	/** 
+	 * Makes the Mesh menu with its components.
+	 * @return menuMesh
+	 */
 	private JMenu getMenuMesh() {
 		menuMesh.removeAll();
 		menuMesh.setMnemonic(KeyEvent.VK_N);
@@ -1451,7 +1452,10 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	
 // ****************************************************************************
 
-	/** Makes the Node menu with its components. */
+	/** 
+	 * Makes the Node menu with its components.
+	 * @return menuNode
+	 */
 	private JMenu getMenuNode() {
 		menuNode.removeAll();
 		menuNode.setMnemonic(KeyEvent.VK_N);
@@ -1499,19 +1503,19 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 		itemEAreaLoads.addActionListener(this);
 		
 		menuElement.add(itemETempChanges);
-		itemETempChanges.setCommand(cmdInformation);// elmTempChangesCmd);
+		itemETempChanges.setCommand(cmdInformation); // elmTempChangesCmd);
 		itemETempChanges.addActionListener(this);
 
 		menuElement.add(itemELiberations);
-		itemELiberations.setCommand(cmdInformation);// elmLiberationsCmd);
+		itemELiberations.setCommand(cmdInformation); // elmLiberationsCmd);
 		itemELiberations.addActionListener(this);
 
 		menuElement.add(itemEPreStrains);
-		itemEPreStrains.setCommand(cmdInformation);// elmPreStrainsCmd);
+		itemEPreStrains.setCommand(cmdInformation); // elmPreStrainsCmd);
 		itemEPreStrains.addActionListener(this);
 
 		menuElement.add(itemEIniEqNForce);
-		itemEIniEqNForce.setCommand(cmdInformation);// elmIniEqNodalForcesCmd);
+		itemEIniEqNForce.setCommand(cmdInformation); // elmIniEqNodalForcesCmd);
 		itemEIniEqNForce.addActionListener(this);
 
 		return menuElement;
@@ -1521,7 +1525,10 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 // ToolBars
 // ****************************************************************************
 
-	/** Makes the ToolBar File with its components. */
+	/** 
+	 * Makes the ToolBar File with its components.
+	 * @return fileToolBar
+	 */
 	private JToolBar getToolBarFile() {
 		fileToolBar.removeAll();
 		fileToolBar.setFloatable(true);
@@ -1577,7 +1584,10 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	
 // ****************************************************************************
 
-	/** Makes the ToolBar Model with its components. */
+	/** 
+	 * Makes the ToolBar Model with its components.
+	 * @return modelToolBar
+	 */
 	private JToolBar getToolBarModel() {
 		modelToolBar.removeAll();
 		modelToolBar.setFloatable(true);
@@ -1601,7 +1611,10 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 
 // ****************************************************************************
 
-	/** Makes the ToolBar Mesh1 with its components. */
+	/** 
+	 * Makes the ToolBar Mesh with its components.
+	 * @return meshToolBar
+	 */
 	private JToolBar getToolBarMesh() {
 		meshToolBar.removeAll();
 		meshToolBar.setFloatable(true);
@@ -1677,7 +1690,10 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 
 // ****************************************************************************
 
-	/** Makes the ToolBar Node with its components. */
+	/** 
+	 * Makes the ToolBar Node with its components.
+	 * @return nodeToolBar
+	 */
 	private JToolBar getToolBarNode() {
 		nodeToolBar.removeAll();
 		nodeToolBar.setFloatable(true);
@@ -1693,7 +1709,10 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 
 // ****************************************************************************
 
-	/** Makes the ToolBar Element with its components. */
+	/** 
+	 * Makes the ToolBar Element with its components.
+	 * @return elmToolBar
+	 */
 	private JToolBar getToolBarElement() {
 		elmToolBar.removeAll();
 		elmToolBar.setFloatable(true);
@@ -1707,25 +1726,25 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 		elmToolBar.add(btnTempChanges);
 		setDimensionButtons(btnTempChanges);
 		btnTempChanges.removeListeners();
-		btnTempChanges.setCommand(cmdInformation);// btnTempChangesCmd);
+		btnTempChanges.setCommand(cmdInformation); // btnTempChangesCmd);
 		btnTempChanges.addActionListener(this);
 
 		elmToolBar.add(btnLiberations);
 		setDimensionButtons(btnLiberations);
 		btnLiberations.removeListeners();
-		btnLiberations.setCommand(cmdInformation);// btnLiberationsCmd);
+		btnLiberations.setCommand(cmdInformation); // btnLiberationsCmd);
 		btnLiberations.addActionListener(this);
 
 		elmToolBar.add(btnPreStrains);
 		setDimensionButtons(btnPreStrains);
 		btnPreStrains.removeListeners();
-		btnPreStrains.setCommand(cmdInformation);// btnPreStrainsCmd);
+		btnPreStrains.setCommand(cmdInformation); // btnPreStrainsCmd);
 		btnPreStrains.addActionListener(this);
 
 		elmToolBar.add(btnIniEqNForce);
 		setDimensionButtons(btnIniEqNForce);
 		btnIniEqNForce.removeListeners();
-		btnIniEqNForce.setCommand(cmdInformation);// btnIniEqNodalForcesCmd);
+		btnIniEqNForce.setCommand(cmdInformation); // btnIniEqNodalForcesCmd);
 		btnIniEqNForce.addActionListener(this);
 
 		return elmToolBar;
@@ -1733,7 +1752,10 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 
 // ****************************************************************************
 
-	/** Makes the ToolBar Section/Material with its components. */
+	/** 
+	 * Makes the ToolBar Section/Material with its components.
+	 * @return secmatToolBar
+	 */
 	private JToolBar getToolBarSecMat() {
 		secmatToolBar.removeAll();
 		secmatToolBar.setFloatable(true);
@@ -1755,7 +1777,10 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 
 // ****************************************************************************
 
-	/** Makes the ToolBar Loads with its components. */
+	/** 
+	 * Makes the ToolBar Loads with its components.
+	 * @return loadsToolBar
+	 */
 	private JToolBar getToolBarLoads() {
 		loadsToolBar.removeAll();
 		loadsToolBar.setFloatable(true);
@@ -1801,7 +1826,10 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 
 // ****************************************************************************
 
-	/** Makes the ToolBar Zoom with its components. */
+	/** 
+	 * Makes the ToolBar Settings with its components.
+	 * @return settingsToolBar
+	 */
 	private JToolBar getToolBarSettings() {
 		settingsToolBar.removeAll();
 		settingsToolBar.setFloatable(true);
@@ -1829,7 +1857,10 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 
 // ****************************************************************************
 
-	/** Makes the ToolBar Zoom with its components. */
+	/** 
+	 * Makes the ToolBar Zoom with its components.
+	 * @return zoomToolBar
+	 */
 	private JToolBar getToolBarZoom() {
 		zoomToolBar.removeAll();
 		zoomToolBar.setFloatable(true);
@@ -1881,7 +1912,10 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 
 // ****************************************************************************
 
-	/** Makes the ToolBar MouseMotion with its components. */
+	/** 
+	 * Makes the ToolBar Mouse with its components.
+	 * @return mouseToolBar
+	 */
 	private JToolBar getToolBarMouse() {
 		mouseToolBar.removeAll();
 		mouseToolBar.setFloatable(true);
@@ -1915,7 +1949,10 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 
 // ****************************************************************************
 
-	/** Makes the ToolBar GeoTransform with its components. */
+	/** 
+	 * Makes the ToolBar View with its components.
+	 * @return viewToolBar
+	 */
 	private JToolBar getToolBarView() {
 		viewToolBar.removeAll();
 		viewToolBar.setFloatable(true);
@@ -1991,7 +2028,10 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 
 // ****************************************************************************
 
-	/** Makes the ToolBar Modify with its components. */
+	/** 
+	 * Makes the ToolBar Inquiry with its components.
+	 * @return inquiryToolBar
+	 */
 	private JToolBar getToolBarInquiry() {
 		inquiryToolBar.removeAll();
 
@@ -2012,7 +2052,10 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 
 // ****************************************************************************
 
-	/** Makes the ToolBar Modify with its components. */
+	/** 
+	 * Makes the ToolBar Modify with its components.
+	 * @return modifyToolBar
+	 */
 	private JToolBar getToolBarModify() {
 		modifyToolBar.removeAll();
 		modifyToolBar.setFloatable(true);
@@ -2034,7 +2077,10 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 
 // ****************************************************************************
 
-	/** Makes the ToolBar Select with its components. */
+	/** 
+	 * Makes the ToolBar Select with its components.
+	 * @return selectToolBar
+	 */
 	private JToolBar getToolBarSelect() {
 		selectToolBar.removeAll();
 		selectToolBar.setFloatable(true);
@@ -2082,14 +2128,20 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 
 // ****************************************************************************
 
-	/** Return the angle increment to rotations. */
+	/** 
+	 * Return the angle increment to rotations.
+	 * @return dcfAngIncr
+	 */
 	public double getAngIncr() {
 		return Double.valueOf(dcfAngIncr.getText());
 	}
 
 // ****************************************************************************
 
-	/** Sets the dimension for the buttons. */
+	/** 
+	 * Sets the dimension for the buttons.
+	 * @param btn The CmdButton
+	 */
 	private void setDimensionButtons(CmdButton btn) {
 		Dimension dim = new Dimension(30, 30);
 		btn.setSize(dim);

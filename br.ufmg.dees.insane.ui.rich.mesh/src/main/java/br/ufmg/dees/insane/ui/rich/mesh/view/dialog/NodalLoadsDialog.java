@@ -49,7 +49,7 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
 	public static final int			CANCEL_OPTION		= 1;
 	private int						optionButton		= CANCEL_OPTION;
 	private JButton					btnOk, btnCancel;
-	private JButton					btnUpdate, btnClearLoads;
+	private JButton					btnApply, btnClearLoads;
 
 	public double					fx, fy, fz, mx, my, mz;
 
@@ -177,6 +177,11 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
+	
+	/**
+	 * Returns the panel of buttons.
+	 * @return panelButtons
+	 */
 	private JPanel getPanelButtons() {
 		Dimension dimButtons = new Dimension(100, 25);
 
@@ -184,10 +189,10 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
 		this.setDimensionComponent(panelButtons, new Dimension(w, 35));
 		panelButtons.setLayout(new FlowLayout(FlowLayout.CENTER, 20, 3));
 
-		btnUpdate = new JButton(bundle.getString("btnUpdate"));
-		this.setDimensionComponent(btnUpdate, dimButtons);
-		btnUpdate.addActionListener(this);
-		getRootPane().setDefaultButton(btnUpdate);
+		btnApply = new JButton(bundle.getString("btnApply"));
+		this.setDimensionComponent(btnApply, dimButtons);
+		btnApply.addActionListener(this);
+		getRootPane().setDefaultButton(btnApply);
 
 		btnClearLoads = new JButton(bundle.getString("btnClearLoads..."));
 		this.setDimensionComponent(btnClearLoads, dimButtons);
@@ -195,10 +200,10 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
 
 		ArrayList<MeshLoading> loadingList = meshModel.getLoadingList();
 		if (loadingList.isEmpty()) {
-			btnUpdate.setEnabled(false);
+			btnApply.setEnabled(false);
 			btnClearLoads.setEnabled(false);
 		} else {
-			btnUpdate.setEnabled(true);
+			btnApply.setEnabled(true);
 			btnClearLoads.setEnabled(true);
 		}
 
@@ -211,7 +216,7 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
 		btnOk.addActionListener(this);
 
 		panelButtons.add(btnClearLoads);
-		panelButtons.add(btnUpdate);
+		panelButtons.add(btnApply);
 		panelButtons.add(this.includeSpace());
 		panelButtons.add(btnOk);
 		panelButtons.add(btnCancel);
@@ -241,7 +246,7 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
 	/** The actionPerformed method. */
 	public void actionPerformed(ActionEvent e) {
 
-		if (e.getSource() == btnUpdate) {
+		if (e.getSource() == btnApply) {
 			this.applyLoads();
 		} else if (e.getSource() == btnClearLoads) {
 			clearLoads();

@@ -34,6 +34,7 @@ import javax.swing.JOptionPane;
 import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
+import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.model.prep.ModelList;
@@ -55,7 +56,7 @@ import br.ufmg.dees.insane.util.geometry.Curve;
 
 public class NewMeshModelCommand implements Command {
 
-	private InternalInterfaceGeo intFrame;
+	private InternalInterface intFrame;
 	private InsaneInterface frame;
 	private MeshPrepModel meshModel;
 	private ResourceBundle bundle;
@@ -75,8 +76,22 @@ public class NewMeshModelCommand implements Command {
 	 * Makes the model.
 	 */
 	public void execute() {		
-		this.intFrame = (InternalInterfaceGeo) this.frame.getActiveInternalFrame();
+		this.intFrame = this.frame.getActiveInternalFrame();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
+		
+		if (intFrame instanceof InternalInterfaceGeo) {
+			this.makeMeshModel();
+		} else if (intFrame instanceof InternalInterfaceMesh) {
+			frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_MESH);
+		}
+	}
+	
+//  ****************************************************************************
+	
+	/**
+	 * Makes a mesh model.
+	 */
+	private void makeMeshModel() {
 		String combOption;
 
 		// Making a new MeshPrepModel
@@ -86,7 +101,7 @@ public class NewMeshModelCommand implements Command {
 		ParserGeoToMesh parser = new ParserGeoToMesh();
 
 		// Getting the GeoDataStructure. 
-		GeoPrepModel geoModel = intFrame.getModel();
+		GeoPrepModel geoModel = ((InternalInterfaceGeo) intFrame).getModel();
 		HalfEdgeDataStructure geoDataStructure = geoModel.getDataStructure();
 
 		// Verifying if exist edges in the GeoDataStructure that represents a circle.
@@ -135,11 +150,6 @@ public class NewMeshModelCommand implements Command {
 				newIntFrame.setMeshModel(meshModel);
 				newIntFrame.setTitle(bundle.getString("gIntFrameMesh") + meshModel.getName() + " - v1");
 				newIntFrame.setName("v1");
-				
-				// >>> remover Setting the limits.
-				//newIntFrame.getView().getViewState().setInitialLimits(intFrame.getView().getViewState().getInitialLimits());
-				//newIntFrame.getView().getViewState().setLimits(intFrame.getView().getViewState().getLimits());
-				//newIntFrame.getView().getDrawingArea().setZoom(intFrame.getView().getViewState().getLimits());
 				
 				// Adding the observer and the internal frame.
 				meshModel.addObserver(newIntFrame);

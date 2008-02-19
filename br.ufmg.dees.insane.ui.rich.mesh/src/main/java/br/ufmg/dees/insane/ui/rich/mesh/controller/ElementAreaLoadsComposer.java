@@ -38,6 +38,7 @@ import br.ufmg.dees.insane.commons.visualizable.NodalLoadVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.ElementAreaLoadDraw;
+import br.ufmg.dees.insane.draw.ElementLoadDraw;
 import br.ufmg.dees.insane.draw.NodalLoadDraw;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.PlanarSubdivision;
@@ -46,6 +47,7 @@ import br.ufmg.dees.insane.model.prep.mesh.load.MeshElementLoad;
 import br.ufmg.dees.insane.model.prep.mesh.load.MeshLoading;
 import br.ufmg.dees.insane.model.prep.mesh.load.MeshPointLoad;
 import br.ufmg.dees.insane.util.IPoint3d;
+import br.ufmg.dees.insane.util.IValue;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 
 /**
@@ -62,6 +64,7 @@ public class ElementAreaLoadsComposer implements Composable {
 	private MeshPrepModel			meshPrepModel;
 	private ArrayList<Draw>			elemPointLoadsDrawList;
 	private ArrayList<Draw>			elemAreaLoadsDrawList;
+	private ArrayList<Draw> 		elementValuesDrawList;
 	private NodalLoadVisualizable	pointLoadVisualizable;
 	public static final String		ELEMAREALOADS_COMPOSER	= "ELEMAREALOADS_COMPOSER";
 
@@ -87,16 +90,18 @@ public class ElementAreaLoadsComposer implements Composable {
 // ****************************************************************************
 
 	/** {@inheritDoc} */
+	@SuppressWarnings("unchecked")
 	public void compose() {
 		elemPointLoadsDrawList = new ArrayList<Draw>();
-		elemAreaLoadsDrawList = new ArrayList<Draw>();
+		elemAreaLoadsDrawList  = new ArrayList<Draw>();
+		elementValuesDrawList  = new ArrayList<Draw>();
 
 		PlanarSubdivision plnSub = meshPrepModel.getDataStructure().getPlanarSubdivision();
 
 		ListIterator<Face> itr1 = plnSub.getFaceList().listIterator();
 		while (itr1.hasNext()) {
-			Face elem = itr1.next();
-			this.makeAreaLoadsDraw(elem.getId());
+			Face face = itr1.next();
+			this.makeAreaLoadsDraw(face.getId(), face);
 		}
 	}
 	
@@ -104,9 +109,10 @@ public class ElementAreaLoadsComposer implements Composable {
 	
 	/**
 	 * Makes the line loads draw list.
+	 * @param face The face
 	 * @param idElem The id of the element.
 	 */
-	private void makeAreaLoadsDraw(String idElem) {
+	private void makeAreaLoadsDraw(String idElem, Face face) {
 		ArrayList<MeshLoading> loadingList = meshPrepModel.getLoadingList();
 		
 		int nLoads = loadingList.size();
@@ -127,25 +133,43 @@ public class ElementAreaLoadsComposer implements Composable {
 							int id = 0;
 							ArrayList<IPoint3d> points3dList = new ArrayList<IPoint3d>();
 							
-							for (int k = 0; k < mplList.size(); k++) {
-								id = k + 1;
-								IPoint3d p3d = mplList.get(k).getCoord();
-								points3dList.add(p3d);
-								DoublePointValues dpv = mplList.get(k).getLoads();
-								composePointLoad(loading, p3d, dpv, id);
-							}  // end of for k
-							
-							ElementAreaLoadDraw draw = new ElementAreaLoadDraw(points3dList, this.view, elemAreaLoad);
-							draw.setIntensity(0.2f);
-							draw.setFillColor(loading.getColor());
-							draw.setCoordsOn(pointLoadVisualizable.isCoordsOn());
-							draw.setCoordsSize(pointLoadVisualizable.getCoordsSize());
-							elemAreaLoadsDrawList.add(draw);
-						}
-					} // end of [  for (int j = 0; j < nElemLoads; j++)  ] 
-				} 
-			}
-		} // end of [  for (int i = 0; i < nLoads; i++) 
+							if (pointLoadVisualizable.isCoordsOn()) {
+								// Composing the point loads at the vertex.
+								for (int k = 0; k < mplList.size(); k++) {
+									id = k + 1;
+									IPoint3d p3d = mplList.get(k).getCoord();
+									points3dList.add(p3d);
+									DoublePointValues dpv = mplList.get(k).getLoads();
+									composePointLoad(loading, p3d, dpv, id);
+								}  // end of for k
+								
+								
+								// Composing a polygon that fills the area load.
+								ElementAreaLoadDraw draw = new ElementAreaLoadDraw(points3dList, this.view, elemAreaLoad);
+								draw.setIntensity(0.2f);
+								draw.setFillColor(loading.getColor());
+								draw.setCoordsOn(pointLoadVisualizable.isCoordsOn());
+								draw.setCoordsSize(pointLoadVisualizable.getCoordsSize());
+								elemAreaLoadsDrawList.add(draw);
+							} else {
+								// Composing the mapping loads.
+								ArrayList<IValue> valueList = elemAreaLoad.getLoadValues();
+								if (valueList != null) {
+									for (int m = 0; m < valueList.size(); m++) {
+										IValue value = valueList.get(m);
+										ElementLoadDraw draw2 = new ElementLoadDraw(value, this.view);
+										draw2.setLoadColor(loading.getColor());
+										double[] angles = {0, 0, 0};
+										draw2.setAngles(angles);
+										elementValuesDrawList.add(draw2);
+									}	
+								}
+							} // end of >> if/else (pointLoadVisualizable.isCoordsOn()) {
+						} // end of >>  if (mplList.size() >= 3)
+					} // end of >>  for (int j = 0; j < nElemLoads; j++) 
+				} // end of >> if (elemAreaLoadList != null)
+			} // end of >> if (loading.getIsVisible())
+		} // end of >>  for (int i = 0; i < nLoads; i++) 
 	}
 
 // ****************************************************************************
@@ -269,6 +293,12 @@ public class ElementAreaLoadsComposer implements Composable {
 		while (itr2.hasNext()) {
 			ElementAreaLoadDraw areaLoadDraw = (ElementAreaLoadDraw) itr2.next();
 			areaLoadDraw.draw(g);
+		}
+		
+		ListIterator<Draw> itr3 = elementValuesDrawList.listIterator();
+		while (itr3.hasNext()) {
+			ElementLoadDraw mappingLoadDraw = (ElementLoadDraw) itr3.next();
+			mappingLoadDraw.draw(g);
 		}
 	}
 

@@ -30,6 +30,7 @@ import java.util.ResourceBundle;
 
 import javax.swing.JOptionPane;
 
+import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
@@ -38,6 +39,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
+import br.ufmg.dees.insane.model.prep.mesh.tools.MeshModelTools;
 import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.ElementLineLoadsDialog;
@@ -62,6 +64,7 @@ public class ElementLineLoadsCommand implements Command, Cloneable {
     private ArrayList<Face> facesSelected;
     private ArrayList<Edge> elemList, edgesSelected;
     private HalfEdgeDataStructure dataStructure;
+    private ArrayList<AnalysisModel> analysisModelList;
 	
 //*****************************************************************************
 	
@@ -87,6 +90,7 @@ public class ElementLineLoadsCommand implements Command, Cloneable {
 		this.state = (PrepViewState) this.intFrame.getView().getViewState();
         this.facesSelected = new ArrayList<Face>();
         this.edgesSelected = new ArrayList<Edge>();
+        this.analysisModelList = new ArrayList<AnalysisModel>();
 
 		if (!selected.isEmpty()) {
 			for (int i = 0; i < selected.size(); i++) {
@@ -137,6 +141,9 @@ public class ElementLineLoadsCommand implements Command, Cloneable {
 					vEnd   = dataStructure.getVerticesFace(face).get(3);
 				}
 
+				AnalysisModel anModel = MeshModelTools.getAnalysisModel(bundle, (String) face.getValue("ANALYSISMODEL"));
+				analysisModelList.add(anModel);
+				
 				Edge auxEdge = new Edge(vStart, vEnd);
 				auxEdge.setId(face.getId());
 
@@ -151,7 +158,11 @@ public class ElementLineLoadsCommand implements Command, Cloneable {
 			}
 		}
 		for (int i = 0; i < edgesSelected.size(); i++) {
-			Edge el = edgesSelected.get(i);						
+			Edge el = edgesSelected.get(i);	
+		
+			AnalysisModel anModel = MeshModelTools.getAnalysisModel(bundle, meshModel.getGlobalAnalysisModel());
+			analysisModelList.add(anModel);
+			
 			if (i == 0) {
 				lengthRef = el.getVStart().getCoords().distance(el.getVEnd().getCoords());
 				elemList.add(el);
@@ -174,7 +185,7 @@ public class ElementLineLoadsCommand implements Command, Cloneable {
 			state.getVertexVisualizable().setLabelOn(true);
 			da.repaint();
 
-			ElementLineLoadsDialog dlg = new ElementLineLoadsDialog(intFrame, elemList, lengthRef);
+			ElementLineLoadsDialog dlg = new ElementLineLoadsDialog(intFrame, elemList, lengthRef, analysisModelList);
 
 			if (dlg.getOptionButton() == 0) {
 				state.getVertexVisualizable().setLabelOn(false);

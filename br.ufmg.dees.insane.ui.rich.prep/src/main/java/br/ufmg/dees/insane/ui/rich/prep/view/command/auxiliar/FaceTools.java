@@ -381,4 +381,31 @@ public class FaceTools {
 	}
 
 // ****************************************************************************
+	
+	
+	/**
+	 * Returns the plane of the element.
+	 * @param pc The center point.
+	 * @param p1 The another point
+	 * @return plane
+	 */
+	public static String getPlane(IPoint3d pc, IPoint3d p1) {
+		
+		
+		double deltaX = Math.abs(pc.getX() - p1.getX());
+		double deltaY = Math.abs(pc.getY() - p1.getY());
+		double deltaZ = Math.abs(pc.getZ() - p1.getZ());
+		
+		String plane = null;
+		if (deltaZ == 0) { // XY plane
+			plane = "XY";
+		} else if (deltaY == 0) { // XZ plane
+			plane = "XZ";
+		} else if (deltaX == 0) { // YZ plane
+			plane = "YZ";
+		}	
+		return plane;
+	}
+
+// ****************************************************************************
 }

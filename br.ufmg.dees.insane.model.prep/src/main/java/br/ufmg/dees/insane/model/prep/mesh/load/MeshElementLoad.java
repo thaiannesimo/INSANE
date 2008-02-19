@@ -30,12 +30,14 @@ import java.util.ArrayList;
 import java.util.ListIterator;
 
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
+import br.ufmg.dees.insane.util.IValue;
 
 /**
  * A class representing a distributed load.<br>
  * It may be a constant distributed load, a trapezoidal distributed load or a triangular distributed load.
  * @author  Ferreira, Reginaldo & Roque Pitangueira
- * @since  September 2003, modified November 2007
+ * @since  September 2003
+ * @version 19/02/2008
  */
 public class MeshElementLoad implements Serializable {
 
@@ -46,6 +48,9 @@ public class MeshElementLoad implements Serializable {
 	
 	/** An function that describe the variation of this ElementLoad. */
 	private Shape function;
+	
+	/** An ArrayList containing the values that represents the mapping point loads. */
+	private ArrayList<IValue> loadValues;
 	
 	/**
 	 * Constructs a new ElementLoad.
@@ -106,6 +111,20 @@ public class MeshElementLoad implements Serializable {
 	 */
 	public void setShape(Shape function) {
 		this.function = function;
+	}
+
+	/**
+	 * @return the loadValues
+	 */
+	public ArrayList<IValue> getLoadValues() {
+		return loadValues;
+	}
+
+	/**
+	 * @param loadValues the loadValues to set
+	 */
+	public void setLoadValues(ArrayList<IValue> loadValues) {
+		this.loadValues = loadValues;
 	}
 
 }

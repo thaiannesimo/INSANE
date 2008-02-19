@@ -34,14 +34,6 @@ import java.util.ResourceBundle;
 import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.analysisModel.Beam;
-import br.ufmg.dees.insane.analysisModel.Grid;
-import br.ufmg.dees.insane.analysisModel.PlaneFrame;
-import br.ufmg.dees.insane.analysisModel.PlaneStrain;
-import br.ufmg.dees.insane.analysisModel.PlaneStress;
-import br.ufmg.dees.insane.analysisModel.PlaneTruss;
-import br.ufmg.dees.insane.analysisModel.SpaceFrame;
-import br.ufmg.dees.insane.analysisModel.SpaceTruss;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.CohesiveCrackConstModel;
@@ -114,6 +106,7 @@ import br.ufmg.dees.insane.model.prep.mesh.material.MeshPolarMaterial;
 import br.ufmg.dees.insane.model.prep.mesh.material.MeshVonMises;
 import br.ufmg.dees.insane.model.prep.mesh.section.MeshSection;
 import br.ufmg.dees.insane.model.prep.mesh.section.MeshThicknessSection;
+import br.ufmg.dees.insane.model.prep.mesh.tools.MeshModelTools;
 import br.ufmg.dees.insane.util.pointValues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointValues.PointValues;
@@ -124,7 +117,7 @@ import br.ufmg.dees.insane.util.scalarFunction.ScalarFunction;
  * This class represents a parser between MeshPrepModel and FemModel.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 29/01/2008
- * @version 29/01/2008
+ * @version 19/02/2008
  */
 public class ParserMeshToFem {
 
@@ -228,7 +221,7 @@ public class ParserMeshToFem {
 		System.out.println();
 		
 		String gAnModelId = meshModel.getGlobalAnalysisModel();
-		AnalysisModel gAnModel = this.getAnalysisModel(gAnModelId);
+		AnalysisModel gAnModel = MeshModelTools.getAnalysisModel(bundle, gAnModelId);
 
 		if (gAnModel != null) {
 			this.femModel.setGlobalAnalysisModel(gAnModel);
@@ -547,7 +540,7 @@ public class ParserMeshToFem {
 			
 			//..................................................................
 			// Defining the AnalysisModel.
-			AnalysisModel anModel = this.getAnalysisModel(anModelTxt);
+			AnalysisModel anModel = MeshModelTools.getAnalysisModel(bundle, anModelTxt);
 			
 			
 			//..................................................................
@@ -918,45 +911,7 @@ public class ParserMeshToFem {
 		
 		return newMap;
 	}	
-	
-//  ****************************************************************************
-	
-	/**
-	 * Returns the Global Analysis Model from an Id.
-	 * @param gAnModelId The String to identify the Analysis Model.
-	 * @return gAnModel
-	 */
-	private AnalysisModel getAnalysisModel(String gAnModelId) {
-		AnalysisModel gAnModel = null;
-		
-		if (gAnModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg1"))) { // Beam
-			gAnModel = new Beam();
-			
-		} else if (gAnModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg2"))) { // Plane Frame
-			gAnModel = new PlaneFrame();
-			
-		} else if (gAnModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg3"))) { // Plane Truss
-			gAnModel = new PlaneTruss();
-			
-		} else if (gAnModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg4"))) { // Grid
-			gAnModel = new Grid();
-			
-		} else if (gAnModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg5"))) { // Space Frame
-			gAnModel = new SpaceFrame();
-			
-		} else if (gAnModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg6"))) { // Space Truss
-			gAnModel = new SpaceTruss();
-			
-		} else if (gAnModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg7"))) { // Plane Stress
-			gAnModel = new PlaneStress();
-			
-		} else if (gAnModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg8"))) { // Plane Strain
-			gAnModel = new PlaneStrain();
-		}
-		
-		return gAnModel;
-	}
-	
+
 //  ****************************************************************************
 	
 	/**

@@ -31,14 +31,20 @@ import java.util.ResourceBundle;
 import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.command.SetPlanXYCommand;
+import br.ufmg.dees.insane.commons.command.SetPlanXZCommand;
+import br.ufmg.dees.insane.commons.command.SetPlanYZCommand;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
 import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.ElementAreaLoadsDialog;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
+import br.ufmg.dees.insane.ui.rich.prep.view.command.auxiliar.FaceTools;
+import br.ufmg.dees.insane.util.IPoint3d;
 
 /**
  * This command sets area loads on plane elements.
@@ -71,6 +77,7 @@ public class ElementAreaLoadsCommand implements Command, Cloneable {
 // ****************************************************************************
 
 	/** Execute method. */
+	@SuppressWarnings("unchecked")
 	public void execute() {
 		this.frame = (InsaneInterface) intFrame.getOwner();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
@@ -100,20 +107,19 @@ public class ElementAreaLoadsCommand implements Command, Cloneable {
 
 			if (!meshModel.getLoadingList().isEmpty()) {
 				state.getVertexVisualizable().setLabelOn(true);
-				state.getVertexVisualizable().setCoordsOn(true);
 				da.repaint();
+				
+				this.setPlaneOfTheView(facesSelected.get(0));
 
 				ElementAreaLoadsDialog dlg = new ElementAreaLoadsDialog(intFrame, facesSelected);
 
 				if (dlg.getOptionButton() == 0) {
 					state.getVertexVisualizable().setLabelOn(false);
-					state.getVertexVisualizable().setCoordsOn(false);
 					intFrame.getController().composeOnlyLoads();
 					intFrame.getView().getDrawingArea().repaint();
 					frame.getStatusBar().addText(bundle.getString("cmdElemAttributes_msg2"));
 				} else {
 					state.getVertexVisualizable().setLabelOn(false);
-					state.getVertexVisualizable().setCoordsOn(false);
 					da.repaint();
 				}
 			} else {
@@ -127,6 +133,35 @@ public class ElementAreaLoadsCommand implements Command, Cloneable {
 			cmd.execute();
 		}
 	}
+	
+// ****************************************************************************
+	
+	
+	/**
+	 * Sets the plane of the view to put the loads.
+	 * @param face The selected face
+	 */
+	@SuppressWarnings("unchecked")
+	private void setPlaneOfTheView(Face face) {
+    	ArrayList<String> incidence = (ArrayList<String>) face.getValue("INCIDENCE");
+    	Vertex v = meshModel.getDataStructure().getVertex(incidence.get(0));
+		
+		IPoint3d pc = (IPoint3d) face.getValue("CENTER"); 
+		IPoint3d p1 = v.getCoords();
+		String facePlane = FaceTools.getPlane(pc, p1);
+		
+		if (facePlane.equals("XY")) {
+			Command cmd = new SetPlanXYCommand(this.intFrame);
+			cmd.execute();
+		} else if (facePlane.equals("XZ")) {
+			Command cmd = new SetPlanXZCommand(this.intFrame);
+			cmd.execute();
+		} else if (facePlane.equals("YZ")) {
+			Command cmd = new SetPlanYZCommand(this.intFrame);
+			cmd.execute();
+		}
+	}
+	
 
 // ****************************************************************************
 

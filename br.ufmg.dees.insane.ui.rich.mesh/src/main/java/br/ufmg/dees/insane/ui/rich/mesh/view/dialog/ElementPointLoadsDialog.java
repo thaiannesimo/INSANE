@@ -87,7 +87,7 @@ public class ElementPointLoadsDialog extends JDialog implements ActionListener {
 	public static final int				OK_OPTION			= 0;
 	public static final int				CANCEL_OPTION		= 1;
 	private int							optionButton		= CANCEL_OPTION;
-	private JButton						btnOk, btnCancel, btnUpdate, btnClearLoads, btnCalcCoords;
+	private JButton						btnOk, btnCancel, btnApply, btnClearLoads, btnCalcCoords;
 	private JButton						btnAddPointLoad, btnRemovePointLoad;
 	private JList						loadingList;
 
@@ -400,10 +400,10 @@ public class ElementPointLoadsDialog extends JDialog implements ActionListener {
 		this.setDimensionComponent(btnCalcCoords, dimButtons);
 		btnCalcCoords.addActionListener(this);
 
-		btnUpdate = new JButton(bundle.getString("btnUpdate"));
-		this.setDimensionComponent(btnUpdate, dimButtons);
-		btnUpdate.addActionListener(this);
-		getRootPane().setDefaultButton(btnUpdate);
+		btnApply = new JButton(bundle.getString("btnApply"));
+		this.setDimensionComponent(btnApply, dimButtons);
+		btnApply.addActionListener(this);
+		getRootPane().setDefaultButton(btnApply);
 
 		btnClearLoads = new JButton(bundle.getString("btnClearLoads..."));
 		this.setDimensionComponent(btnClearLoads, dimButtons);
@@ -419,12 +419,12 @@ public class ElementPointLoadsDialog extends JDialog implements ActionListener {
 		
 		btnCalcCoords.setEnabled(false);
 		btnClearLoads.setEnabled(false);
-		btnUpdate.setEnabled(true);
+		btnApply.setEnabled(true);
 		btnOk.setEnabled(true);
 
 		panelButtons.add(btnCalcCoords);
 		panelButtons.add(btnClearLoads);
-		panelButtons.add(btnUpdate);
+		panelButtons.add(btnApply);
 		panelButtons.add(this.includeSpace());
 		panelButtons.add(btnOk);
 		panelButtons.add(btnCancel);
@@ -477,7 +477,7 @@ public class ElementPointLoadsDialog extends JDialog implements ActionListener {
 	/** The actionPerformed method. */
 	public void actionPerformed(ActionEvent e) {
 
-		if (e.getSource() == btnUpdate) {
+		if (e.getSource() == btnApply) {
 			this.applyLoads();
 		} else if (e.getSource() == btnCalcCoords) {
 			this.changeLoadCoords();
@@ -693,12 +693,12 @@ public class ElementPointLoadsDialog extends JDialog implements ActionListener {
 				if (pointloadList.isEmpty()) {
 					btnCalcCoords.setEnabled(false);
 					btnClearLoads.setEnabled(false);
-					btnUpdate.setEnabled(false);
+					btnApply.setEnabled(false);
 					btnOk.setEnabled(false);
 				} else {
 					btnCalcCoords.setEnabled(true);
 					btnClearLoads.setEnabled(true);
-					btnUpdate.setEnabled(true);
+					btnApply.setEnabled(true);
 					btnOk.setEnabled(true);
 				}
 
@@ -734,7 +734,7 @@ public class ElementPointLoadsDialog extends JDialog implements ActionListener {
 			} else {
 				btnCalcCoords.setEnabled(false);
 				btnClearLoads.setEnabled(false);
-				btnUpdate.setEnabled(false);
+				btnApply.setEnabled(false);
 				btnOk.setEnabled(false);
 
 				Object[][] cells = new Object[0][10];

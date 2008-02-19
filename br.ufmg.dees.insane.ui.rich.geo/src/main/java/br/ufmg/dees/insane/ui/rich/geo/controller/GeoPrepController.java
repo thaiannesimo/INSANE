@@ -140,6 +140,7 @@ public class GeoPrepController extends Controller {
 
 		// ----------------------------------------------------------------------
 		// Draw the Local Axis
+		//System.out.println("viewState.getAxisVisible() = " + viewState.getAxisVisible());
 		if (viewState.getAxisVisible()) {
 			double x, y, z;
 

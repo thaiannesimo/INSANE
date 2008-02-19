@@ -41,8 +41,8 @@ import br.ufmg.dees.insane.commons.controller.Controller;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.draw.AreaGPDraw;
-import br.ufmg.dees.insane.draw.AxisDraw3D;
 import br.ufmg.dees.insane.draw.AxisDrawGlobal;
+import br.ufmg.dees.insane.draw.AxisDrawLocal;
 import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.MarkDraw;
 import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
@@ -243,7 +243,7 @@ public class MeshPrepController extends Controller {
 		// Draw the Axis3D at baricenter
 		if (viewState.getAxisVisible()) {
 			double x, y, z;
-			double inc = viewState.getAxisMarkSize();
+			//double inc = viewState.getAxisMarkSize();
 
 			if (viewState.getAxisAtBaricenter()) {
 				x = this.getBarycenter().getCoords().getX();
@@ -254,20 +254,25 @@ public class MeshPrepController extends Controller {
 				y = viewState.getAxisYPosition();
 				z = viewState.getAxisZPosition();
 			}
+			
+			IPoint3d pt = new IPoint3d(x, y, z);
 
-			IPoint3d cen = new IPoint3d(x, y, z);
-			IPoint3d p1 = new IPoint3d(x + inc, y, z);
-			IPoint3d p2 = new IPoint3d(x, y + inc, z);
-			IPoint3d p3 = new IPoint3d(x, y, z + inc);
+			AxisDrawLocal axisDrawLocal = new AxisDrawLocal(pt, this.getView(), pt);
+			axisDrawLocal.draw(g);
 
-			Point pc = InquiryView.getPointTransformed(this.getView(), cen);
-			Point pv1 = InquiryView.getPointTransformed(this.getView(), p1);
-			Point pv2 = InquiryView.getPointTransformed(this.getView(), p2);
-			Point pv3 = InquiryView.getPointTransformed(this.getView(), p3);
-
-			AxisDraw3D drawAxis = new AxisDraw3D(pc, pv1, pv2, pv3);
-			drawAxis.setPenWidth(2.0f);
-			drawAxis.draw(g);
+//			IPoint3d cen = new IPoint3d(x, y, z);
+//			IPoint3d p1 = new IPoint3d(x + inc, y, z);
+//			IPoint3d p2 = new IPoint3d(x, y + inc, z);
+//			IPoint3d p3 = new IPoint3d(x, y, z + inc);
+//
+//			Point pc = InquiryView.getPointTransformed(this.getView(), cen);
+//			Point pv1 = InquiryView.getPointTransformed(this.getView(), p1);
+//			Point pv2 = InquiryView.getPointTransformed(this.getView(), p2);
+//			Point pv3 = InquiryView.getPointTransformed(this.getView(), p3);
+//
+//			AxisDraw3D drawAxis = new AxisDraw3D(pc, pv1, pv2, pv3);
+//			drawAxis.setPenWidth(2.0f);
+//			drawAxis.draw(g);
 		}
 	} // end Draw
 

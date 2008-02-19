@@ -127,6 +127,7 @@ public class OpenCommand implements Command {
 				newIntFrame.getView().setViewState(stateSaved);
 				newIntFrame.getView().getDrawingArea().setBackground(stateSaved.getBgcolor());
 				newIntFrame.getView().getDrawingArea().setGridColor(stateSaved.getGridColor());
+				((PrepViewState) newIntFrame.getView().getViewState()).setAxisVisible(stateSaved.getAxisVisible());
 				newIntFrame.validate();
 				newIntFrame.setModel(modelToOpen);
 				newIntFrame.setName("v1");

@@ -40,13 +40,7 @@ import br.ufmg.dees.insane.commons.view.ViewState;
 public class PrepViewState extends ViewState implements Serializable {
 
 	private static final long	serialVersionUID	= 1L;
-	private String				lastTransform		= "";
-	private double				axisMarkSize;
 	private Boolean				axisVisible;
-	private Boolean				axisAtBaricenter;
-	private double				axisXPosition;
-	private double				axisYPosition;
-	private double				axisZPosition;
 
 // ****************************************************************************
 	
@@ -60,12 +54,12 @@ public class PrepViewState extends ViewState implements Serializable {
 		Rectangle2D.Double limitsIni = new Rectangle2D.Double(0.0, 0.0, 15.0, 15.0);
 		super.setLimits(limitsIni);
 		super.setInitialLimits(limitsIni);
-		axisMarkSize = 0.5;
+		super.setAxisMarkSize(0.5);
+		super.setAxisAtBaricenter(true);
+		super.setAxisXPosition(0.0);
+		super.setAxisYPosition(0.0);
+		super.setAxisZPosition(0.0);
 		axisVisible = true;
-		axisAtBaricenter = true;
-		axisXPosition = 0.0;
-		axisYPosition = 0.0;
-		axisZPosition = 0.0;
 	}
 
 // ****************************************************************************
@@ -132,40 +126,6 @@ public class PrepViewState extends ViewState implements Serializable {
 // ****************************************************************************
 	
 	/**
-	 * Sets the last transform variable.
-	 * @param txt The text to identify the transformation.
-	 */
-	public void setIdLastTransform(String txt) {
-		this.lastTransform = txt;
-	}
-
-// ****************************************************************************
-
-	/**
-	 * Gets the last transform variable.
-	 * @return lastTransform
-	 */
-	public String getIdLastTransform() {
-		return this.lastTransform;
-	}
-
-// ****************************************************************************
-
-	/** {@inheritDoc} */
-	public double getAxisMarkSize() {
-		return axisMarkSize;
-	}
-
-// ****************************************************************************
-	
-	/** {@inheritDoc} */
-	public void setAxisMarkSize(double axisMarkSize) {
-		this.axisMarkSize = axisMarkSize;
-	}
-
-// ****************************************************************************
-	
-	/**
 	 * Gets the axisVisible.
 	 * @return axisVisible variable.
 	 */
@@ -181,70 +141,6 @@ public class PrepViewState extends ViewState implements Serializable {
 	 */
 	public void setAxisVisible(Boolean axisVisible) {
 		this.axisVisible = axisVisible;
-	}
-
-// ****************************************************************************
-
-	/**
-	 * @return the axisXPosition
-	 */
-	public double getAxisXPosition() {
-		return axisXPosition;
-	}
-
-	/**
-	 * @param axisXPosition the axisXPosition to set
-	 */
-	public void setAxisXPosition(double axisXPosition) {
-		this.axisXPosition = axisXPosition;
-	}
-
-// ****************************************************************************
-
-	/**
-	 * @return the axisYPosition
-	 */
-	public double getAxisYPosition() {
-		return axisYPosition;
-	}
-
-	/**
-	 * @param axisYPosition the axisYPosition to set
-	 */
-	public void setAxisYPosition(double axisYPosition) {
-		this.axisYPosition = axisYPosition;
-	}
-
-// ****************************************************************************
-
-	/**
-	 * @return the axisZPosition
-	 */
-	public double getAxisZPosition() {
-		return axisZPosition;
-	}
-
-	/**
-	 * @param axisZPosition the axisZPosition to set
-	 */
-	public void setAxisZPosition(double axisZPosition) {
-		this.axisZPosition = axisZPosition;
-	}
-
-// ****************************************************************************
-
-	/**
-	 * @return the axisAtBaricenter
-	 */
-	public Boolean getAxisAtBaricenter() {
-		return axisAtBaricenter;
-	}
-
-	/**
-	 * @param axisAtBaricenter the axisAtBaricenter to set
-	 */
-	public void setAxisAtBaricenter(Boolean axisAtBaricenter) {
-		this.axisAtBaricenter = axisAtBaricenter;
 	}
 
 // ****************************************************************************

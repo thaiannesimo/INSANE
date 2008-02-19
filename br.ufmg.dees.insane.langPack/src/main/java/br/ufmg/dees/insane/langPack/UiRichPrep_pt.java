@@ -724,10 +724,11 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgElPtLoads_msg2", "Cargas pontuais para o carregamento selecionado"},
 		{"dlgElPtLoads_msg3", "Exemplo"},
 		{"dlgElPtLoads_msg4", "Selecione uma carga na tabela."},
-		{"dlgElPtLoads_msg5", "Aten\u00e7\u00e3o: verifique as coordenadas!"
-				          + "\nO ponto especificado est\u00e1 fora do elemento."},
+		{"dlgElPtLoads_msg5", "Aten\u00e7\u00e3o: verifique as coordenadas!"},
 		{"dlgElPtLoads_msg6", "Representa\u00e7\u00e3o"},
 		{"dlgElPtLoads_msg7", "Mostrar as coordenadas sob a carga."},
+		{"dlgElPtLoads_msg8", "\nO ponto ["},
+		{"dlgElPtLoads_msg9", "] est\u00e1 fora do elemento."},
 		
 		
 		// Element Line Loads Dialog

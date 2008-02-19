@@ -243,6 +243,8 @@ public class ElementAttributesDialog extends JDialog implements ActionListener {
 		cmbAnalysisType.addItem(bundle.getString("dlgAnalysis_msg4"));
 		cmbAnalysisType.addItem(bundle.getString("dlgAnalysis_msg5"));
 		cmbAnalysisType.addItem(bundle.getString("dlgAnalysis_msg6"));
+		cmbAnalysisType.addItem(bundle.getString("dlgAnalysis_msg7"));
+		cmbAnalysisType.addItem(bundle.getString("dlgAnalysis_msg8"));
 		cmbAnalysisType.setSelectedItem(meshModel.getGlobalAnalysisModel());
 		this.setDimensionComponent(cmbAnalysisType, dimComboBox);
 

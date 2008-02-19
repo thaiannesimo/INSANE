@@ -149,7 +149,7 @@ import br.ufmg.dees.insane.ui.rich.prep.view.command.GridSettingsCommand;
  * This class makes an Intenal Interface to Prep Module.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since october 2006
- * @version 01/08/2007
+ * @version 19/02/2008
  */
 public class InternalInterfaceGeo extends InsaneInternalInterface {
 
@@ -505,6 +505,7 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 
 	/**
 	 * Initializes the internal frame.
+	 * @throws Exception The Exception
 	 */
 	private void init() throws Exception {
 		this.validate();
@@ -548,7 +549,11 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 
 // ****************************************************************************
 
-	/** Sets the coordinates to the status bar. */
+	/** 
+	 * Sets the coordinates to the status bar. 
+	 * @param x The String x
+	 * @param y The String y
+	 */
 	public void setCoord(String x, String y) {
 		NumberFormat nf = (DecimalFormat) NumberFormat.getNumberInstance(Locale.UK);
 		nf.setMaximumFractionDigits(2);
@@ -579,7 +584,10 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 
 // ****************************************************************************
 
-	/** Gets the Geometric Model. */
+	/** 
+	 * Gets the Geometric Model.
+	 * @return mdl
+	 */
 	public GeoPrepModel getModel() {
 		GeoPrepModel mdl;
 		mdl = ((GeoPrepController) this.getView().getController()).getModel();
@@ -598,7 +606,7 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 
 // ****************************************************************************
 
-	/** It's called after the model changes */
+	/** {@inheritDoc} */
 	public void update(Observable arg0, Object arg1) {
 		this.getView().getDrawingArea().recompose();
 		this.getModel().setIsModified(true);
@@ -607,21 +615,24 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 
 // ****************************************************************************
 
-	/** Return the name of the internal frame. */
+	/** 
+	 * Return the name of the internal frame. 
+	 * @return this.getName()
+	 */
 	public String getIntFrameName() {
 		return this.getName();
 	}
 
 // ****************************************************************************
 
-	@Override
+	/** {@inheritDoc} */
 	public int getModule() {
 		return InsaneConstants.MODULE_GEOMETRY;
 	}
 
 // ****************************************************************************
 
-	@Override
+	/** {@inheritDoc} */
 	public ArrayList<JMenu> getMenuList() {
 		ArrayList<JMenu> menus = new ArrayList<JMenu>();
 		menus.add(getMenuEdit());
@@ -641,7 +652,7 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 
 // ****************************************************************************
 
-	@Override
+	/** {@inheritDoc} */
 	public ArrayList<JToolBar> getNorthToolBarList() {
 		ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
 		tbs.add(getToolBarFile());
@@ -654,7 +665,7 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 
 // ****************************************************************************
 
-	@Override
+	/** {@inheritDoc} */
 	public ArrayList<JToolBar> getEastToolBarList() {
 		ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
 		tbs.add(getToolBarZoom());
@@ -665,7 +676,7 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 
 // ****************************************************************************
 
-	@Override
+	/** {@inheritDoc} */
 	public ArrayList<JToolBar> getWestToolBarList() {
 		ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
 		tbs.add(getToolBarSelect());
@@ -688,7 +699,6 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 
 	/**
 	 * Enable the Undo CmdMenu and CmdButton.
-	 * @param op: true or false.
 	 */
 	public void setStateUndoRedo() {
 		InsaneInterface frame = ((InsaneInterface) this.getOwner());
@@ -714,7 +724,9 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 
 // ****************************************************************************
 
-	/** Sets the state of the buttons Grid / Snap / Keyboard. */
+	/** 
+	 * Sets the state of the buttons Grid / Snap / Keyboard. 
+	 * */
 	private void setStateButtons() {
 		InsaneInterface frame = (InsaneInterface) this.getOwner();
 		frame.getStatusBar().enableStateButtons();
@@ -725,7 +737,7 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 
 // ****************************************************************************
 
-	/** Sets the label of all components. */
+	/** {@inheritDoc} */
 	public void setAllLabels(Locale currentLoc) {
 		this.currentLocale = currentLoc;
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", currentLocale);
@@ -980,20 +992,21 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 
 		switch (da.getWorkPlane()) {
 			case 1: // work plane = XY / Z = constant
-			{
+
 				msg2 = " XY - Z= ";
 				break;
-			}
+
 			case 2: // work plane = XZ / Y = constant
-			{
+
 				msg2 = " XZ - Y=  ";
 				break;
-			}
+
 			case 3: // work plane = YZ / X = constant
-			{
+
 				msg2 = " YZ - X=  ";
 				break;
-			}
+			default:
+				break;
 		}
 		msg3 = "" + da.getFixedCoord();
 		btnWorkPlane.setText(msg1 + msg2 + msg3);
@@ -1001,7 +1014,7 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 
 // ****************************************************************************
 
-	/** Method which executes the desired action to each command. */
+	/** {@inheritDoc} */
 	public void actionPerformed(ActionEvent evt) {
 		((NewGeoModelCommand) this.cmdNewModel).setFrame((InsaneInterface) this.getOwner());
 		CommandHolder obj = (CommandHolder) evt.getSource();
@@ -1012,7 +1025,10 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 // Menus
 // ****************************************************************************
 
-	/** Makes the Models menu with its components. */
+	/** 
+	 * Makes the Models menu with its components. 
+	 * @return menuInquiry
+	 */
 	private JMenu getMenuInquiry() {
 		menuInquiry.removeAll();
 		menuInquiry.setMnemonic(KeyEvent.VK_T);
@@ -1040,7 +1056,10 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 
 // ****************************************************************************
 
-	/** Makes the Break menu with its components. */
+	/** 
+	 * Makes the Break menu with its components. 
+	 * @return menuBreak
+	 */
 	private JMenu getMenuBreak() {
 		menuBreak.removeAll();
 		menuBreak.setMnemonic(KeyEvent.VK_T);
@@ -1065,7 +1084,10 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 
 // ****************************************************************************
 
-	/** Makes the Models menu with its components. */
+	/** 
+	 * Makes the Models menu with its components. 
+	 * @return menuModify
+	 */
 	private JMenu getMenuModify() {
 
 		menuModify.removeAll();
@@ -1181,7 +1203,10 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 
 // ****************************************************************************
 
-	/** Makes the Window menu with its components. */
+	/** 
+	 * Makes the Window menu with its components. 
+	 * @return menuWindow
+	 */
 	private JMenu getMenuWindow() {
 		menuWindow.removeAll();
 		menuWindow.setMnemonic(KeyEvent.VK_W);
@@ -1195,17 +1220,15 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 		itemTile.setCommand(cmdTileView);
 		itemTile.addActionListener(this);
 		itemTile.setMnemonic(KeyEvent.VK_T);
-
-// menuWindow.add(itemHelp);
-// itemHelp.setCommand(cmdOpenHelp);
-// itemHelp.addActionListener(this);
-
 		return menuWindow;
 	}
 
 // ***************************************************************************
 
-	/** Makes the Settings menu with its components. */
+	/** 
+	 * Makes the Settings menu with its components. 
+	 * @return menuSettings
+	 */
 	private JMenu getMenuSettings() {
 		menuSettings.removeAll();
 		menuSettings.setMnemonic(KeyEvent.VK_S);
@@ -1241,7 +1264,11 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 	}
 
 // ***************************************************************************
-	/** Makes the View menu with its components. */
+	
+	/** 
+	 * Makes the View menu with its components. 
+	 * @return menuView
+	 */
 	private JMenu getMenuView() {
 		menuView.removeAll();
 		menuView.setMnemonic(KeyEvent.VK_V);
@@ -1365,7 +1392,10 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 
 // ****************************************************************************
 
-	/** Makes the Draw menu with its components. */
+	/** 
+	 * Makes the Draw menu with its components. 
+	 * @return menuDraw
+	 */
 	private JMenu getMenuDraw() {
 		menuDraw.removeAll();
 		menuDraw.setMnemonic(KeyEvent.VK_D);
@@ -1449,7 +1479,10 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 
 // ****************************************************************************
 
-	/** Makes the Edit menu with its components. */
+	/** 
+	 * Makes the Edit menu with its components. 
+	 * @return menuEdit
+	 */
 	private JMenu getMenuEdit() {
 		menuEdit.removeAll();
 		menuEdit.setMnemonic(KeyEvent.VK_E);
@@ -1498,7 +1531,10 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 
 // ****************************************************************************
 
-	/** Makes the Select menu. */
+	/** 
+	 * Makes the Select menu. 
+	 * @return menuSelect
+	 */
 	private JMenu getMenuSelect() {
 		menuSelect.removeAll();
 		menuSelect.setMnemonic(KeyEvent.VK_S);
@@ -1556,7 +1592,10 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 // ToolBars
 // ****************************************************************************
 
-	/** Makes the ToolBar File with its components. */
+	/** 
+	 * Makes the ToolBar File with its components. 
+	 * @return fileToolBar
+	 */
 	private JToolBar getToolBarFile() {
 		fileToolBar.removeAll();
 		fileToolBar.setFloatable(true);
@@ -1618,7 +1657,10 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 
 // ****************************************************************************
 
-	/** Makes the ToolBar Zoom with its components. */
+	/** 
+	 * Makes the ToolBar Zoom with its components. 
+	 * @return settingsToolBar
+	 */
 	private JToolBar getToolBarSettings() {
 		settingsToolBar.removeAll();
 		settingsToolBar.setFloatable(true);
@@ -1646,7 +1688,10 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 
 // ****************************************************************************
 
-	/** Makes the ToolBar Zoom with its components. */
+	/** 
+	 * Makes the ToolBar Zoom with its components. 
+	 * @return zoomToolBar
+	 */
 	private JToolBar getToolBarZoom() {
 		zoomToolBar.removeAll();
 		zoomToolBar.setFloatable(true);
@@ -1698,7 +1743,10 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 
 // ****************************************************************************
 
-	/** Makes the ToolBar MouseMotion with its components. */
+	/** 
+	 * Makes the ToolBar MouseMotion with its components. 
+	 * @return mouseToolBar
+	 */
 	private JToolBar getToolBarMouse() {
 		mouseToolBar.removeAll();
 		mouseToolBar.setFloatable(true);
@@ -1732,7 +1780,10 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 
 // ****************************************************************************
 
-	/** Makes the ToolBar GeoTransform with its components. */
+	/** 
+	 * Makes the ToolBar GeoTransform with its components. 
+	 * @return viewToolBar
+	 */
 	private JToolBar getToolBarView() {
 		viewToolBar.removeAll();
 		viewToolBar.setFloatable(true);
@@ -1807,28 +1858,11 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 	}
 
 // ****************************************************************************
-
-	/** Makes the ToolBar Work Plane. */
-// private JToolBar getToolBarWorkPlane()
-// {
-// workPlaneToolBar.removeAll();
-// workPlaneToolBar.setFloatable(true);
-//  		  		
-// Dimension dim = new Dimension(115,30);
-// btnWorkPlane.setSize(dim);
-// btnWorkPlane.setPreferredSize(dim);
-// btnWorkPlane.setMinimumSize(dim);
-// btnWorkPlane.setMaximumSize(dim);
-//
-// workPlaneToolBar.add(btnWorkPlane);
-// btnWorkPlane.removeListeners();
-// btnWorkPlane.setCommand(cmdWorkPlane);
-// btnWorkPlane.addActionListener(this);
-//  		
-// return workPlaneToolBar;
-// }
-// ****************************************************************************
-	/** Makes the ToolBar Elev. */
+	
+	/** 
+	 * Makes the ToolBar Elev. 
+	 * @return elevToolBar
+	 */
 	private JToolBar getToolBarZPlane() {
 		elevToolBar.removeAll();
 		elevToolBar.setFloatable(true);
@@ -1862,7 +1896,10 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 
 // ****************************************************************************
 
-	/** Makes the ToolBar Draw with its components. */
+	/** 
+	 * Makes the ToolBar Draw with its components. 
+	 * @return drawToolBar
+	 */
 	private JToolBar getToolBarDraw() {
 		drawToolBar.removeAll();
 		drawToolBar.setFloatable(true);
@@ -1950,7 +1987,10 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 
 // ****************************************************************************
 
-	/** Makes the ToolBar Select with its components. */
+	/** 
+	 * Makes the ToolBar Select with its components. 
+	 * @return selectToolBar
+	 */
 	private JToolBar getToolBarSelect() {
 		selectToolBar.removeAll();
 		selectToolBar.setFloatable(true);
@@ -1990,7 +2030,10 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 
 // ****************************************************************************
 
-	/** Makes the ToolBar Modify with its components. */
+	/** 
+	 * Makes the ToolBar Modify with its components.
+	 * @return inquiryToolBar
+	 */
 	private JToolBar getToolBarInquiry() {
 		inquiryToolBar.removeAll();
 
@@ -2011,7 +2054,10 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 
 // ****************************************************************************
 
-	/** Makes the ToolBar Modify with its components. */
+	/** 
+	 * Makes the ToolBar Modify with its components.
+	 * @return modifyToolBar
+	 */
 	private JToolBar getToolBarModify() {
 		modifyToolBar.removeAll();
 		modifyToolBar.setFloatable(true);
@@ -2105,7 +2151,10 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 
 // ****************************************************************************
 
-	/** Return the angle increment to rotations. */
+	/** 
+	 * Return the angle increment to rotations.
+	 * @return dcfAngIncr
+	 */
 	public double getAngIncr() {
 		return Double.valueOf(dcfAngIncr.getText());
 	}
@@ -2121,14 +2170,20 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 
 // ****************************************************************************
 
-	/** Return the current Z coord. */
+	/** 
+	 * Return the current Z coord.
+	 * @return zCoord
+	 */
 	public double getZCoord() {
 		return zCoord.getValue();
 	}
 
 // ****************************************************************************
 
-	/** Sets the dimension for the buttons. */
+	/** 
+	 * Sets the dimension for the buttons.
+	 * @param btn The CmdButton
+	 */
 	private void setDimensionButtons(CmdButton btn) {
 		Dimension dim = new Dimension(30, 30);
 		btn.setSize(dim);

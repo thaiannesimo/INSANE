@@ -59,17 +59,23 @@ import javax.swing.event.ListSelectionListener;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumnModel;
 
+import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
+import br.ufmg.dees.insane.model.prep.mesh.load.MeshElementLineLoad;
 import br.ufmg.dees.insane.model.prep.mesh.load.MeshElementLoad;
 import br.ufmg.dees.insane.model.prep.mesh.load.MeshLoading;
 import br.ufmg.dees.insane.model.prep.mesh.load.MeshPointLoad;
 import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
+import br.ufmg.dees.insane.ui.rich.mesh.mappingLoad.ParserElementLineValue;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
+import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IPoint3d;
+import br.ufmg.dees.insane.util.IValue;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
+import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /** This class represents a dialog to set line loads at elements.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
@@ -82,7 +88,7 @@ public class ElementLineLoadsDialog extends JDialog implements ActionListener {
 	public static final int	OK_OPTION = 0;
     public static final int CLOSE_OPTION = 1;
     private int optionButton = CLOSE_OPTION;
-    private JButton btnOk, btnCancel, btnUpdate, btnClearLoads, btnCalcCoords;
+    private JButton btnOk, btnCancel, btnApply, btnClearLoads, btnCalcCoords;
     private JButton btnAddPointLoad, btnRemovePointLoad;
     private JButton btnAddLineLoad, btnRemoveLineLoad;
     private JList loadingList, lineLoadList; 
@@ -105,6 +111,7 @@ public class ElementLineLoadsDialog extends JDialog implements ActionListener {
     private String[] columnName;
     private final double lenght;
     private double dist;
+    private ArrayList<AnalysisModel> anModelList;
 
 //	****************************************************************************  	
     
@@ -113,13 +120,15 @@ public class ElementLineLoadsDialog extends JDialog implements ActionListener {
      * @param parent the current InternalInterfaceMesh
      * @param elementList an ArrayList with the selected elements.
      * @param lenght the reference length.
+     * @param analysisModelList The ArrayList of AnalysisModel.
      */
-    public ElementLineLoadsDialog(InternalInterfaceMesh parent, ArrayList<Edge> elementList, double lenght)
+    public ElementLineLoadsDialog(InternalInterfaceMesh parent, ArrayList<Edge> elementList, double lenght, ArrayList<AnalysisModel> analysisModelList)
 	{
     	this.intFrame = parent;
     	this.elementList = elementList;
     	this.firstElem = elementList.get(0);
     	this.lenght = lenght;
+    	this.anModelList = analysisModelList;
     	this.meshModel = intFrame.getController().getMeshModel();
     	this.gAnalysisType = meshModel.getGlobalAnalysisModel();
     	this.controller = this.intFrame.getController();
@@ -477,10 +486,10 @@ public class ElementLineLoadsDialog extends JDialog implements ActionListener {
         this.setDimensionComponent(btnCalcCoords, dimButtons);
         btnCalcCoords.addActionListener(this);
     	
-    	btnUpdate = new JButton(bundle.getString("btnUpdate"));
-        this.setDimensionComponent(btnUpdate, dimButtons);
-        btnUpdate.addActionListener(this);
-        getRootPane().setDefaultButton(btnUpdate);
+    	btnApply = new JButton(bundle.getString("btnApply"));
+        this.setDimensionComponent(btnApply, dimButtons);
+        btnApply.addActionListener(this);
+        getRootPane().setDefaultButton(btnApply);
         
     	btnClearLoads = new JButton(bundle.getString("btnClearLoads..."));
         this.setDimensionComponent(btnClearLoads, dimButtons);
@@ -496,13 +505,13 @@ public class ElementLineLoadsDialog extends JDialog implements ActionListener {
         
     	btnCalcCoords.setEnabled(false);
     	btnClearLoads.setEnabled(false);
-    	btnUpdate.setEnabled(true);
+    	btnApply.setEnabled(true);
     	btnOk.setEnabled(true);
     	btnCancel.setEnabled(true);
         
 		panelButtons.add(btnCalcCoords);
         panelButtons.add(btnClearLoads);
-        panelButtons.add(btnUpdate);
+        panelButtons.add(btnApply);
         panelButtons.add(this.includeSpace());
         panelButtons.add(btnOk);
         panelButtons.add(btnCancel);
@@ -593,7 +602,7 @@ public class ElementLineLoadsDialog extends JDialog implements ActionListener {
     /** {@inheritDoc} */
     public void actionPerformed(ActionEvent e) {
 
-    	if (e.getSource() == btnUpdate) { 
+    	if (e.getSource() == btnApply) { 
     		this.applyLoads(); 
     	} else if (e.getSource() == btnCalcCoords) { 
     		this.changeLoadCoords(); 
@@ -627,7 +636,7 @@ public class ElementLineLoadsDialog extends JDialog implements ActionListener {
     	
     	for (int i = 0; i < this.elementList.size(); i++) {
         	Edge el = elementList.get(i);
-        	MeshElementLoad elemLoad = new MeshElementLoad();
+        	MeshElementLineLoad elemLoad = new MeshElementLineLoad();
         	currentLoading.addLineLoad(el.getId(), elemLoad);
     	}
 
@@ -739,11 +748,14 @@ public class ElementLineLoadsDialog extends JDialog implements ActionListener {
         for (int i = 0; i < this.elementList.size(); i++) {
         	Edge elem = elementList.get(i);
         	ArrayList<MeshElementLoad> elemLineLoadList = currentLoading.getElmLineLoads().get(elem.getId());
-        	MeshElementLoad elemLoad = elemLineLoadList.get(elemLoadIndex);
-        	elemLoad.getPointLoadsList().clear();
-        	elemLineLoadList.remove(elemLoad);
+        	
+        	if (!elemLineLoadList.isEmpty()) {
+            	MeshElementLoad elemLoad = elemLineLoadList.get(elemLoadIndex);
+            	elemLoad.getPointLoadsList().clear();
+            	elemLineLoadList.remove(elemLoad);
+        	}
         }
-    	
+        
     	loadingList.setListData(this.updateLoadingList());
     	loadingList.repaint();
     	loadingList.setSelectedIndex(loadingIndex);
@@ -753,14 +765,15 @@ public class ElementLineLoadsDialog extends JDialog implements ActionListener {
     	lineLoadList.setSelectedIndex(0);
     	
     	int cont = 0;
-        for (int i = 0; i < this.elementList.size(); i++) {
-        	Edge elem = elementList.get(i);
-        	ArrayList<MeshElementLoad> elemLineLoadList = currentLoading.getElmLineLoads().get(elem.getId());
-        	if (!elemLineLoadList.isEmpty()) {
+    	
+    	for (int j = 0; j < meshModel.getLoadingList().size(); j++) {
+    		MeshLoading loading = meshModel.getLoadingList().get(j);
+        	ArrayList<MeshElementLoad> lineLoadList = loading.getElmLineLoads().get(firstElem.getId());
+        	if (!lineLoadList.isEmpty()) {
         		cont++;
         	}
-        }
-        
+    	}
+     
         if (cont == 0) {
     		btnAddPointLoad.setEnabled(false);
         	btnRemovePointLoad.setEnabled(false);
@@ -824,14 +837,16 @@ public class ElementLineLoadsDialog extends JDialog implements ActionListener {
         for (int k = 0; k < this.elementList.size(); k++) {
         	Edge edge = elementList.get(k);
             
-			ArrayList<MeshElementLoad> elemLoadList = currentLoading.getElmLineLoads().get(edge.getId());
-			if (!elemLoadList.isEmpty()) {
+			ArrayList<MeshElementLoad> elemLineLoadList = currentLoading.getElmLineLoads().get(edge.getId());
+			if (!elemLineLoadList.isEmpty()) {
 				
-				MeshElementLoad elemLoad = elemLoadList.get(elemLoadIndex);
-		    	ArrayList<MeshPointLoad> pointLoadList = elemLoad.getPointLoadsList();
+				MeshElementLineLoad elemLineLoad = (MeshElementLineLoad) elemLineLoadList.get(elemLoadIndex);
+		    	ArrayList<MeshPointLoad> pointLoadList = elemLineLoad.getPointLoadsList();
 
 		    	if (!pointLoadList.isEmpty()) {
 		        	this.closeCellEditor();
+		        	
+		        	elemLineLoad.initShape();
 		    		
 		        	try {
 		    	        for (int i = 0; i < pointLoadList.size(); i++) {
@@ -850,16 +865,105 @@ public class ElementLineLoadsDialog extends JDialog implements ActionListener {
 		    			JOptionPane.showMessageDialog(this, msg,
 		    					bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
 		    		}
-					meshModel.setIsModified(true);
-					intFrame.setTitle("<+>  " + meshModel.getName() + " - " + intFrame.getName());
-		    		intFrame.setFemModel(null);
-		    		intFrame.updateMenuAndToolBarModel();
-		    		controller.composeOnlyLoads();
-		    		intFrame.getView().getDrawingArea().repaint();
-		    	}	
-			}
-        }
+		    		
+	    			// Sets the mapping loads to the MeshElementLoad.
+	    			this.mappingLoads(edge, elemLineLoad, this.anModelList.get(k));
+
+		    	} // end of >> if (!pointLoadList.isEmpty())	
+			} // end of >> if (!elemLineLoadList.isEmpty())
+        } // end of >> for (int k = 0; k < this.elementList.size(); k++)
+        
+		meshModel.setIsModified(true);
+		intFrame.setTitle("<+>  " + meshModel.getName() + " - " + intFrame.getName());
+		intFrame.setFemModel(null);
+		intFrame.updateMenuAndToolBarModel();
+		controller.composeOnlyLoads();
+		intFrame.getView().getDrawingArea().repaint();
     }
+    
+ // ****************************************************************************
+    
+    /**
+     * Mapping the loading.
+     * @param edge The Edge
+     * @param elemLineLoad The current MeshElementLineLoad
+     * @param anModel The AnalysisModel
+     */
+    @SuppressWarnings("unchecked")
+	private void mappingLoads(Edge edge, MeshElementLineLoad elemLineLoad, AnalysisModel anModel) {
+    	
+    	ArrayList<MeshElementLoad> tempLineLoadList = new ArrayList<MeshElementLoad>();
+    	tempLineLoadList.add(elemLineLoad);
+    	
+		ParserElementLineValue parserElementLineValue = new ParserElementLineValue(tempLineLoadList);
+    	
+    	Vertex v1 = edge.getVStart();
+    	Vertex v2 = edge.getVEnd();
+    	
+    	parserElementLineValue.setDoflabels((StringPointValues) v1.getValue("DOF_LABELS"));
+    	parserElementLineValue.setRotation(getRotationMatrixToGlobal(v1, v2, anModel));
+    	parserElementLineValue.setTranslation(getTranslationMatrix(v1, v2, anModel));
+    	ArrayList<IValue> valueList = parserElementLineValue.computeValues();  
+
+    	//System.out.println("Edge " + edge.getId() + "  valueList = " + valueList.size() + " points = " + valueList.get(0).getPoints().size());
+    	elemLineLoad.setLoadValues(valueList);
+    }
+    
+//  ****************************************************************************    
+	
+	/**
+	 * Returns the RotationMatrixToGlobal.
+	 * @param v1 The vertex v1
+	 * @param v2 The vertex v2
+	 * @param anModel The AnalysisModel
+	 * @return rt.
+	 */
+	public IMatrix getRotationMatrixToGlobal(Vertex v1, Vertex v2, AnalysisModel anModel) {
+		//Cartesian coordinates matrix
+		IPoint3d point1 = v1.getCoords();
+		IPoint3d point2 = v2.getCoords();
+		IMatrix cn = new IMatrix(2, 3);
+		cn.setZero();
+		cn.setElement(0, 0, point1.getX());
+		cn.setElement(0, 1, point1.getY());
+		cn.setElement(0, 2, point1.getZ());
+		cn.setElement(1, 0, point2.getX());
+		cn.setElement(1, 1, point2.getY());
+		cn.setElement(1, 2, point2.getZ());
+
+		IMatrix rt = anModel.getRotationMatrix(null, cn);
+		rt.transpose();
+
+		return rt;
+	}   
+	
+//  ****************************************************************************	
+	
+	/**
+	 * Returns the TranslationMatrix.
+	 * @param v1 The vertex v1
+	 * @param v2 The vertex v2
+	 * @param anModel The AnalysisModel
+	 * @return t.
+	 * 
+	 */
+	public IMatrix getTranslationMatrix(Vertex v1, Vertex v2, AnalysisModel anModel) {
+		//Cartesian coordinates matrix
+		IPoint3d point1 = v1.getCoords();
+		IPoint3d point2 = v2.getCoords();
+		IMatrix cn = new IMatrix(2, 3);
+		cn.setZero();
+		cn.setElement(0, 0, point1.getX());
+		cn.setElement(0, 1, point1.getY());
+		cn.setElement(0, 2, point1.getZ());
+		cn.setElement(1, 0, point2.getX());
+		cn.setElement(1, 1, point2.getY());
+		cn.setElement(1, 2, point2.getZ());
+
+		IMatrix t = anModel.getTranslationMatrix(null, cn);
+		
+		return t;
+	}	    
     
 //  ****************************************************************************
     
@@ -904,14 +1008,14 @@ public class ElementLineLoadsDialog extends JDialog implements ActionListener {
 		        	btnRemovePointLoad.setEnabled(false);
 			    	btnCalcCoords.setEnabled(false);
 			    	btnClearLoads.setEnabled(false);
-			    	btnUpdate.setEnabled(false);
+			    	btnApply.setEnabled(false);
 		        } else {
 		        	btnRemoveLineLoad.setEnabled(true);
 		    		btnAddPointLoad.setEnabled(true);
 		        	btnRemovePointLoad.setEnabled(true);
 			    	btnCalcCoords.setEnabled(true);
 			    	btnClearLoads.setEnabled(true);
-			    	btnUpdate.setEnabled(true);
+			    	btnApply.setEnabled(true);
 		        }
 		    	
 		        if (!elemLoadList.isEmpty()) {
@@ -956,7 +1060,7 @@ public class ElementLineLoadsDialog extends JDialog implements ActionListener {
 		        } else {
 			    	btnCalcCoords.setEnabled(false);
 			    	btnClearLoads.setEnabled(false);
-			    	btnUpdate.setEnabled(false);
+			    	btnApply.setEnabled(false);
 			    	
 			  		Object[][] cells = new Object[0][10];
 			  		tableModel = new DTableModel(0, 10);
@@ -966,7 +1070,7 @@ public class ElementLineLoadsDialog extends JDialog implements ActionListener {
 			} else {
 		    	btnCalcCoords.setEnabled(false);
 		    	btnClearLoads.setEnabled(false);
-		    	btnUpdate.setEnabled(false);
+		    	btnApply.setEnabled(false);
 		    	btnOk.setEnabled(false);
 		    	
 		  		Object[][] cells = new Object[0][10];

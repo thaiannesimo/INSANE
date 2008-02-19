@@ -38,6 +38,7 @@ import java.awt.Polygon;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.text.DecimalFormat;
 import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.LinkedList;
@@ -86,7 +87,7 @@ import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
  * This class represents a dialog to set point loads at elements.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 27/10/2007
- * @version 27/10/2007
+ * @version 19/02/2008
  */
 public class ElemPlanePointLoadsDialog extends JDialog implements ActionListener {
 
@@ -94,12 +95,11 @@ public class ElemPlanePointLoadsDialog extends JDialog implements ActionListener
 	public static final int				OK_OPTION			= 0;
 	public static final int				CANCEL_OPTION		= 1;
 	private int							optionButton		= CANCEL_OPTION;
-	private JButton						btnCancel, btnOk, btnUpdate, btnClearLoads;
+	private JButton						btnCancel, btnOk, btnApply, btnClearLoads;
 	private JButton						btnAddPointLoad, btnRemovePointLoad;
 	private JList						loadingList;
 	private JCheckBox					chkCoords;
 	private JComboBox 					cmbCoordsFontSize;
-
 	private final InternalInterfaceMesh	intFrame;
 	private final int					w;
 	private Container					container;
@@ -108,7 +108,6 @@ public class ElemPlanePointLoadsDialog extends JDialog implements ActionListener
 	private final MeshPrepModel			meshModel;
 	private final Face					firstElem;
 	private final MeshPrepController	controller;
-	private final ArrayList<Face>		elementList;
 	private final String				gAnalysisType;
 	private int							loadingIndex		= 0;
 	private JTable						tablePointLoads;
@@ -126,7 +125,6 @@ public class ElemPlanePointLoadsDialog extends JDialog implements ActionListener
 	 */
 	public ElemPlanePointLoadsDialog(InternalInterfaceMesh parent, ArrayList<Face> elementList) {
 		this.intFrame = parent;
-		this.elementList = elementList;
 		this.firstElem = elementList.get(0);
 		this.state = (PrepViewState) this.intFrame.getView().getViewState();
 		this.meshModel = intFrame.getController().getMeshModel();
@@ -162,6 +160,10 @@ public class ElemPlanePointLoadsDialog extends JDialog implements ActionListener
 
 // ****************************************************************************
 
+	/**
+	 * Gets the main panel.
+	 * @return mainPanel
+	 */
 	private JPanel getMainPanel() {
 		JPanel mainPanel = new JPanel();
 		mainPanel.setLayout(new BoxLayout(mainPanel, BoxLayout.Y_AXIS));
@@ -175,7 +177,10 @@ public class ElemPlanePointLoadsDialog extends JDialog implements ActionListener
 
 // ****************************************************************************
 
-	/** Return the loading panel. */
+	/** 
+	 * Return the loading panel. 
+	 * @return loadingPanel
+	 */
 	private JPanel getLoadingPanel() {
 		Dimension dimLoadingPanel = new Dimension(w, 120);
 
@@ -191,7 +196,10 @@ public class ElemPlanePointLoadsDialog extends JDialog implements ActionListener
 
 // ****************************************************************************
 
-	/** Return the loading column 1 panel. */
+	/** 
+	 * Return the loading column 1 panel. 
+	 * @return loadingColumn1Panel
+	 */
 	private JPanel getLoadingColumn1Panel() {
 		Dimension dimLoadingC1Panel1 = new Dimension(340, 120);
 
@@ -271,7 +279,10 @@ public class ElemPlanePointLoadsDialog extends JDialog implements ActionListener
 
 // ****************************************************************************
 
-	/** Return the loading column 2 panel. */
+	/** 
+	 * Return the loading column 2 panel. 
+	 * @return loadingColumn2Panel
+	 */
 	private JPanel getLoadingColumn2Panel() {
 		Dimension dimPanel = new Dimension(285, 120);
 		Dimension dimImgPanel = new Dimension(265, 90);
@@ -295,7 +306,10 @@ public class ElemPlanePointLoadsDialog extends JDialog implements ActionListener
 
 // ****************************************************************************
 
-	/** Return the combination panel. */
+	/** 
+	 * Return the combination panel. 
+	 * @return pointLoadsPanel
+	 */
 	private JPanel getPointLoadsPanel() {
 		Dimension dimLoadsPanel = new Dimension(w, 160);
 		Dimension dimScrollPanel = new Dimension(w - 30, 130);
@@ -391,6 +405,11 @@ public class ElemPlanePointLoadsDialog extends JDialog implements ActionListener
 
 // ****************************************************************************
 
+	
+	/**
+	 * Returns the panel buttons.
+	 * @return panelButtons
+	 */
 	private JPanel getPanelButtons() {
 		Dimension dimButtons = new Dimension(100, 25);
 
@@ -402,10 +421,10 @@ public class ElemPlanePointLoadsDialog extends JDialog implements ActionListener
 		this.setDimensionComponent(btnClearLoads, dimButtons);
 		btnClearLoads.addActionListener(this);
 		
-		btnUpdate = new JButton(bundle.getString("btnUpdate"));
-		this.setDimensionComponent(btnUpdate, dimButtons);
-		btnUpdate.addActionListener(this);
-		getRootPane().setDefaultButton(btnUpdate);
+		btnApply = new JButton(bundle.getString("btnApply"));
+		this.setDimensionComponent(btnApply, dimButtons);
+		btnApply.addActionListener(this);
+		getRootPane().setDefaultButton(btnApply);
 
 		btnOk = new JButton(bundle.getString("btnOk"));
 		this.setDimensionComponent(btnOk, dimButtons);
@@ -416,10 +435,10 @@ public class ElemPlanePointLoadsDialog extends JDialog implements ActionListener
 		btnCancel.addActionListener(this);
 
 		btnClearLoads.setEnabled(false);
-		btnUpdate.setEnabled(false);
+		btnApply.setEnabled(false);
 
 		panelButtons.add(btnClearLoads);
-		panelButtons.add(btnUpdate);
+		panelButtons.add(btnApply);
 		panelButtons.add(this.includeSpace());
 		panelButtons.add(btnOk);
 		panelButtons.add(btnCancel);
@@ -429,7 +448,10 @@ public class ElemPlanePointLoadsDialog extends JDialog implements ActionListener
 
 // ****************************************************************************
 
-	/** Updates the name of the loadings. */
+	/** 
+	 * Updates the name of the loadings. 
+	 * @return loadsName
+	 */
 	private String[] updateLoadingList() {
 		ArrayList<MeshLoading> loadingList = meshModel.getLoadingList();
 
@@ -452,7 +474,11 @@ public class ElemPlanePointLoadsDialog extends JDialog implements ActionListener
 
 // ****************************************************************************
 
-	/** Sets the dimensions for the components. */
+	/** 
+	 * Sets the dimensions for the components. 
+	 * @param comp The Component
+	 * @param dim The Dimension
+	 */
 	private void setDimensionComponent(Component comp, Dimension dim) {
 		comp.setSize(dim);
 		comp.setPreferredSize(dim);
@@ -462,17 +488,20 @@ public class ElemPlanePointLoadsDialog extends JDialog implements ActionListener
 
 // ****************************************************************************
 
-	/** Returns the option_button. */
+	/** 
+	 * Returns the option_button. 
+	 * @return optionButton
+	 */
 	public int getOptionButton() {
 		return this.optionButton;
 	}
 
 // ****************************************************************************
 
-	/** The actionPerformed method. */
+	/** {@inheritDoc} */
 	public void actionPerformed(ActionEvent e) {
 
-		if (e.getSource() == btnUpdate) {
+		if (e.getSource() == btnApply) {
 			this.applyLoads();
 		} else if (e.getSource() == btnClearLoads) {
 			this.clearLoads();
@@ -503,22 +532,24 @@ public class ElemPlanePointLoadsDialog extends JDialog implements ActionListener
 
 // ****************************************************************************
 
-	/** Adds a new line at point load table */
+	/** 
+	 * Adds a new line at point load table.
+	 */
 	private void addPointLoad() {
-
-		ArrayList<IPoint3d> loadCoords = new ArrayList<IPoint3d>();
-
-		for (int m = 0; m < this.elementList.size(); m++) {
-			Face elem = elementList.get(m);
-			loadCoords.add((IPoint3d) elem.getValue("CENTER"));
-		}
+    	NumberFormat nf;
+		nf = (DecimalFormat) NumberFormat.getNumberInstance(Locale.UK);
+		nf.setMaximumFractionDigits(3);
+		nf.setMinimumFractionDigits(3);
+		
+		Face elem = this.firstElem;
+		IPoint3d p3d = ((IPoint3d) elem.getValue("CENTER"));
 
 		// Updates the Table
 		Object[] newLine = new Object[10];
 		newLine[0] = tablePointLoads.getRowCount() + 1;
-		newLine[1] = "" + loadCoords.get(0).getX();
-		newLine[2] = "" + loadCoords.get(0).getY();
-		newLine[3] = "" + loadCoords.get(0).getZ();
+		newLine[1] = "" + nf.format(p3d.getX());
+		newLine[2] = "" + nf.format(p3d.getY());
+		newLine[3] = "" + nf.format(p3d.getZ());
 		newLine[4] = "0.0";
 		newLine[5] = "0.0";
 		newLine[6] = "0.0";
@@ -541,26 +572,26 @@ public class ElemPlanePointLoadsDialog extends JDialog implements ActionListener
 		}
 
 		MeshLoading currentLoading = meshModel.getLoadingList().get(loadingIndex);
-		for (int k = 0; k < this.elementList.size(); k++) {
-			Face elem = elementList.get(k);
-			MeshPointLoad mpl = new MeshPointLoad();
-			mpl.setLoad(dpv);
-			mpl.setRelativeDistance(dist);
-			mpl.setCoord(loadCoords.get(k));
-			currentLoading.addPointLoad(elem.getId(), mpl);
-		}
+
+		MeshPointLoad mpl = new MeshPointLoad();
+		mpl.setLoad(dpv);
+		mpl.setRelativeDistance(dist);
+		mpl.setCoord(p3d);
+		currentLoading.addPointLoad(elem.getId(), mpl);
 
 		loadingList.setListData(this.updateLoadingList());
 		loadingList.repaint();
 		loadingList.setSelectedIndex(loadingIndex);
 
 		btnClearLoads.setEnabled(true);
-		btnUpdate.setEnabled(true);
+		btnApply.setEnabled(true);
 	}
 
 // ****************************************************************************
 
-	/** Removes the point load of the selected line table */
+	/** 
+	 * Removes the point load of the selected line table.
+	 */
 	private void removePointLoad() {
 		this.closeCellEditor();
 
@@ -569,13 +600,12 @@ public class ElemPlanePointLoadsDialog extends JDialog implements ActionListener
 		if (sel >= 0) {
 			MeshLoading currentLoading = meshModel.getLoadingList().get(loadingIndex);
 
-			for (int k = 0; k < this.elementList.size(); k++) {
-				Face elem = elementList.get(k);
-				ArrayList<MeshPointLoad> ptLoadlist = currentLoading.getElmPointLoads().get(elem.getId());
-				if (!ptLoadlist.isEmpty()) {
-					ptLoadlist.remove(sel);
-				}
+			Face elem = this.firstElem;
+			ArrayList<MeshPointLoad> ptLoadlist = currentLoading.getElmPointLoads().get(elem.getId());
+			if (!ptLoadlist.isEmpty()) {
+				ptLoadlist.remove(sel);
 			}
+
 			meshModel.setIsModified(true);
 			intFrame.setTitle("<+>  " + meshModel.getName() + " - " + intFrame.getName());
     		intFrame.setFemModel(null);
@@ -590,7 +620,7 @@ public class ElemPlanePointLoadsDialog extends JDialog implements ActionListener
 
 			if (tablePointLoads.getRowCount() < 0) {
 				btnClearLoads.setEnabled(false);
-				btnUpdate.setEnabled(false);
+				btnApply.setEnabled(false);
 			}
 
 			loadingList.setListData(this.updateLoadingList());
@@ -609,57 +639,55 @@ public class ElemPlanePointLoadsDialog extends JDialog implements ActionListener
 	private void applyLoads() {
 		MeshLoading currentLoading = meshModel.getLoadingList().get(loadingIndex);
 
-		for (int k = 0; k < this.elementList.size(); k++) {
-			Face elem = elementList.get(k);
-			
-			IPoint3d pc = (IPoint3d) elem.getValue("CENTER");
-			IPoint3d pn = this.getNormalVector(elem, pc);
+		Face elem = this.firstElem;
 
-			ArrayList<MeshPointLoad> ptLoadlist = currentLoading.getElmPointLoads().get(elem.getId());
+		IPoint3d pc = (IPoint3d) elem.getValue("CENTER");
+		IPoint3d pn = this.getNormalVector(elem, pc);
 
-			if (!ptLoadlist.isEmpty()) {
-				this.closeCellEditor();
-				try {
-					for (int i = 0; i < ptLoadlist.size(); i++) {
-						MeshPointLoad mpl = ptLoadlist.get(i);
+		ArrayList<MeshPointLoad> ptLoadlist = currentLoading.getElmPointLoads().get(elem.getId());
 
-						double x = Double.parseDouble((String) tablePointLoads.getModel().getValueAt(i, 1));
-						double y = Double.parseDouble((String) tablePointLoads.getModel().getValueAt(i, 2));
-						double z = Double.parseDouble((String) tablePointLoads.getModel().getValueAt(i, 3));
-						
-						IPoint3d p3d = new IPoint3d(x, y, z);
-						
-						Point p = InquiryView.getPointTransformed(controller.getView(), p3d);
-						AreaGPDraw faceDraw = this.getFaceDraw(elem);
-						Polygon facePolygon = faceDraw.getFacePolygons().get(0);
-						boolean isInsideFace = ComputationalGeometry.pointInPolygon(p, facePolygon);
-						boolean isOnFacePlane = this.verifyPointOnPlane(p3d, pc, pn);
-			
-						if (isOnFacePlane && isInsideFace) {
-							DoublePointValues dpv = new DoublePointValues();
-							for (int j = 4; j <= 9; j++) {
-								double value = Double.parseDouble((String) tablePointLoads.getModel().getValueAt(i, j));
-								dpv.addPointValue(value);
-							}
-							mpl.setCoord(x, y, z);
-							mpl.setLoad(dpv);
-						} else {
-							String msg = bundle.getString("dlgElPtLoads_msg5");
-							JOptionPane.showMessageDialog(this, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
+		if (!ptLoadlist.isEmpty()) {
+			this.closeCellEditor();
+			try {
+				for (int i = 0; i < ptLoadlist.size(); i++) {
+					MeshPointLoad mpl = ptLoadlist.get(i);
+
+					double x = Double.parseDouble((String) tablePointLoads.getModel().getValueAt(i, 1));
+					double y = Double.parseDouble((String) tablePointLoads.getModel().getValueAt(i, 2));
+					double z = Double.parseDouble((String) tablePointLoads.getModel().getValueAt(i, 3));
+
+					IPoint3d p3d = new IPoint3d(x, y, z);
+
+					Point p = InquiryView.getPointTransformed(controller.getView(), p3d);
+					AreaGPDraw faceDraw = this.getFaceDraw(elem);
+					Polygon facePolygon = faceDraw.getFacePolygons().get(0);
+					boolean isInsideFace = ComputationalGeometry.pointInPolygon(p, facePolygon);
+					boolean isOnFacePlane = this.verifyPointOnPlane(p3d, pc, pn);
+
+					if (isOnFacePlane && isInsideFace) {
+						DoublePointValues dpv = new DoublePointValues();
+						for (int j = 4; j <= 9; j++) {
+							double value = Double.parseDouble((String) tablePointLoads.getModel().getValueAt(i, j));
+							dpv.addPointValue(value);
 						}
+						mpl.setCoord(x, y, z);
+						mpl.setLoad(dpv);
+					} else {
+						String msg = bundle.getString("dlgElPtLoads_msg5");
+						JOptionPane.showMessageDialog(this, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
 					}
-				} catch (Exception ex) {
-					Toolkit.getDefaultToolkit().beep();
-					String msg = bundle.getString("dlgAlertMsg2");
-					JOptionPane.showMessageDialog(this, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
 				}
-				meshModel.setIsModified(true);
-				intFrame.setTitle("<+>  " + meshModel.getName() + " - " + intFrame.getName());
-	    		intFrame.setFemModel(null);
-	    		intFrame.updateMenuAndToolBarModel();
-	    		controller.composeOnlyLoads();
-	    		intFrame.getView().getDrawingArea().repaint();
+			} catch (Exception ex) {
+				Toolkit.getDefaultToolkit().beep();
+				String msg = bundle.getString("dlgAlertMsg2");
+				JOptionPane.showMessageDialog(this, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
 			}
+			meshModel.setIsModified(true);
+			intFrame.setTitle("<+>  " + meshModel.getName() + " - " + intFrame.getName());
+			intFrame.setFemModel(null);
+			intFrame.updateMenuAndToolBarModel();
+			controller.composeOnlyLoads();
+			intFrame.getView().getDrawingArea().repaint();
 		}
 	}
 	
@@ -771,6 +799,11 @@ public class ElemPlanePointLoadsDialog extends JDialog implements ActionListener
 
 	/** Updates the Point Load Table of this dialog. */
 	private void updateTable() {
+    	NumberFormat nf;
+		nf = (DecimalFormat) NumberFormat.getNumberInstance(Locale.UK);
+		nf.setMaximumFractionDigits(3);
+		nf.setMinimumFractionDigits(3);
+		
 		if (!meshModel.getLoadingList().isEmpty()) {
 			MeshLoading currentLoading = meshModel.getLoadingList().get(loadingIndex);
 
@@ -778,10 +811,10 @@ public class ElemPlanePointLoadsDialog extends JDialog implements ActionListener
 			if (pointloadList != null) {
 				if (pointloadList.isEmpty()) {
 					btnClearLoads.setEnabled(false);
-					btnUpdate.setEnabled(false);
+					btnApply.setEnabled(false);
 				} else {
 					btnClearLoads.setEnabled(true);
-					btnUpdate.setEnabled(true);
+					btnApply.setEnabled(true);
 				}
 
 				int npl = pointloadList.size();
@@ -792,9 +825,9 @@ public class ElemPlanePointLoadsDialog extends JDialog implements ActionListener
 					DoublePointValues dpv = mpl.getLoads();
 
 					cells[i][0] = i + 1;
-					cells[i][1] = "" + mpl.getCoord().getX();
-					cells[i][2] = "" + mpl.getCoord().getY();
-					cells[i][3] = "" + mpl.getCoord().getZ();
+	        		cells[i][1] = "" + nf.format(mpl.getCoord().getX());
+	        		cells[i][2] = "" + nf.format(mpl.getCoord().getY());
+	        		cells[i][3] = "" + nf.format(mpl.getCoord().getZ());
 					cells[i][4] = "" + dpv.getDoublePointValue().get(0);
 					cells[i][5] = "" + dpv.getDoublePointValue().get(1);
 					cells[i][6] = "" + dpv.getDoublePointValue().get(2);
@@ -815,7 +848,7 @@ public class ElemPlanePointLoadsDialog extends JDialog implements ActionListener
 				}
 			} else {
 				btnClearLoads.setEnabled(false);
-				btnUpdate.setEnabled(false);
+				btnApply.setEnabled(false);
 
 				Object[][] cells = new Object[0][10];
 				tableModel = new DTableModel(0, 10);
@@ -827,7 +860,10 @@ public class ElemPlanePointLoadsDialog extends JDialog implements ActionListener
 
 // ****************************************************************************
 
-	/** Return a JLabel called space and put it between the buttons. */
+	/** 
+	 * Return a JLabel called space and put it between the buttons. 
+	 * @return space
+	 */
 	private JLabel includeSpace() {
 		JLabel space = new JLabel();
 		this.setDimensionComponent(space, new Dimension(10, 10));
