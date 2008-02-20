@@ -74,7 +74,6 @@ import br.ufmg.dees.insane.util.IPoint3d;
 public class MeshPrepController extends Controller {
 
 	private MeshPrepModel		meshModel;
-	private PrepViewState		viewState;
 
 // ****************************************************************************
 
@@ -87,8 +86,6 @@ public class MeshPrepController extends Controller {
 		this.setView(vs);
 		this.setSelections(new ArrayList<Object>());
 		this.setBarycenter(new Vertex("", new IPoint3d(0, 0, 0)));
-		this.viewState = (PrepViewState) this.getView().getViewState();
-		viewState.initMeshVisualizables();
 	}
 
 // ****************************************************************************
@@ -241,6 +238,8 @@ public class MeshPrepController extends Controller {
 
 		// ----------------------------------------------------------------------
 		// Draw the Axis3D at baricenter
+		PrepViewState viewState = (PrepViewState) this.getView().getViewState();
+		
 		if (viewState.getAxisVisible()) {
 			double x, y, z;
 			//double inc = viewState.getAxisMarkSize();

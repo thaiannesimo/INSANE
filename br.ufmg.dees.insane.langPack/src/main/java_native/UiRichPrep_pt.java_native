@@ -558,11 +558,11 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		// Node Attributes Dialog
 		{"dlgNodeAttr_msg0", "Atributos dos Nós"},
 		{"dlgNodeAttr_msg1", "Restrições"},
-		{"dlgNodeAttr_msg2", "Ângulo"},
-		{"dlgNodeAttr_msg3", "Mola"},
-		{"dlgNodeAttr_msg4", "Desloc Prescritos"},
-		{"dlgNodeAttr_msg5", "Massa"},
-		{"dlgNodeAttr_msg6", "Amortecimento"},
+		{"dlgNodeAttr_msg2", "Mola"},
+		{"dlgNodeAttr_msg3", "Massa"},
+		{"dlgNodeAttr_msg4", "Amortecimento"},
+		{"dlgNodeAttr_msg5", "Desloc Prescritos"},
+		{"dlgNodeAttr_msg6", "Ângulo"},
 		{"dlgNodeAttr_msg7", "Impedir deslocamento na direção do eixo X"},
 		{"dlgNodeAttr_msg8", "Impedir deslocamento na direção do eixo Y"},
 		{"dlgNodeAttr_msg9", "Impedir deslocamento na direção do eixo Z"},
@@ -1163,6 +1163,10 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"cmdElemAttributes_msg8", "Definido por camada"},
 		{"cmdElemAttributes_msg9", "Seções transversais ainda não foram definidas no modelo."},
 		{"cmdElemAttributes_msg10", "Modelo Constitutivo"},
+		{"cmdElemAttributes_msg11", "Variação de temperatura"},
+		{"cmdElemAttributes_msg12", "Liberação nas extremidades"},
+		{"cmdElemAttributes_msg13", "Deformações preescritas"},
+		{"cmdElemAttributes_msg14", "Força nodal equivalente"},
 		
 		// Make FemModelCommand
 		{"cmdMakeFEM_msg1", "O Modelo de Elementos Finitos foi criado." 

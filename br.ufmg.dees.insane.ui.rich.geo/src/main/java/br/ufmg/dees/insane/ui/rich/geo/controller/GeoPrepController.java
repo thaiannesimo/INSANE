@@ -77,7 +77,6 @@ import br.ufmg.dees.insane.util.IPoint3d;
 public class GeoPrepController extends Controller {
 
 	private GeoPrepModel		model;
-	private PrepViewState		viewState;
 
 // ****************************************************************************
 
@@ -90,8 +89,6 @@ public class GeoPrepController extends Controller {
 		this.setView(vs);
 		this.setSelections(new ArrayList<Object>());
 		this.setBarycenter(new Vertex("", new IPoint3d(0, 0, 0)));
-		this.viewState = (PrepViewState) this.getView().getViewState();
-		viewState.initGeoVisualizables();
 	}
 
 // ****************************************************************************
@@ -140,7 +137,8 @@ public class GeoPrepController extends Controller {
 
 		// ----------------------------------------------------------------------
 		// Draw the Local Axis
-		//System.out.println("viewState.getAxisVisible() = " + viewState.getAxisVisible());
+		PrepViewState viewState = (PrepViewState) this.getView().getViewState();
+		
 		if (viewState.getAxisVisible()) {
 			double x, y, z;
 
@@ -610,7 +608,7 @@ public class GeoPrepController extends Controller {
 		}
 
 		// Faces
-		if (viewState.getFaceVisualizable().isSelectable()) {
+		if (this.getView().getViewState().getFaceVisualizable().isSelectable()) {
 			ListIterator<Draw> fcs = this.getFacesDraw().listIterator();
 			while (fcs.hasNext()) {
 				drawObj = fcs.next();
@@ -850,6 +848,6 @@ public class GeoPrepController extends Controller {
 		FacesComposer facesComposer = (FacesComposer) this.getComposer(FacesComposer.FACES_COMPOSER);
 		facesComposer.selectAll();
 	}
-
+	
 // ****************************************************************************
 } // end of this class

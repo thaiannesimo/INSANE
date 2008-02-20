@@ -34,7 +34,7 @@ import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
  * This class makes the view for the preprocessor.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since october 2006
- * @version 27/12/2007
+ * @version 20/02/2008
  */
 public class MeshView extends IView {
 	
@@ -53,6 +53,7 @@ public class MeshView extends IView {
 		meshViewState.setSnap(false);
 		meshViewState.setGrid(false);
 		meshViewState.setDistort(false);
+		meshViewState.initMeshVisualizables();
 	    
 		super.setViewState(meshViewState);
 		super.setDrawingArea(new DrawingArea(this));

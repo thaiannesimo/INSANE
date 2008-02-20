@@ -100,9 +100,32 @@ public class ElementLineLoadsCommand implements Command, Cloneable {
 			}
 		}
 		elemList = new ArrayList<Edge>();
+		
 		this.filterElement();
+		
 		if (!elemList.isEmpty()) { 
-			this.addLineLoadToElem(); 
+			frame.getStatusBar().addText(bundle.getString("cmdElemAttributes_msg1"));
+
+			if (!meshModel.getLoadingList().isEmpty()) {
+				state.getVertexVisualizable().setLabelOn(true);
+				da.repaint();
+
+				ElementLineLoadsDialog dlg = new ElementLineLoadsDialog(intFrame, elemList, lengthRef, analysisModelList);
+
+				if (dlg.getOptionButton() == 0) {
+					state.getVertexVisualizable().setLabelOn(false);
+					intFrame.getController().composeOnlyLoads();
+					intFrame.getView().getDrawingArea().repaint();
+					frame.getStatusBar().addText(bundle.getString("cmdElemAttributes_msg2"));
+				} else {
+					state.getVertexVisualizable().setLabelOn(false);
+					da.repaint();
+				}
+			} else {
+				String msg = bundle.getString("dlgLoading_msg39");
+				JOptionPane.showMessageDialog(null, msg,
+						bundle.getString("dlgInfoMsg"), JOptionPane.INFORMATION_MESSAGE);
+			}
 		} else {
         	String msg = bundle.getString("dlgSelectEl");
         	JOptionPane.showMessageDialog(null, msg,
@@ -170,36 +193,6 @@ public class ElementLineLoadsCommand implements Command, Cloneable {
 				double lenghtI = el.getVStart().getCoords().distance(el.getVEnd().getCoords());
 				if (lenghtI == lengthRef) { elemList.add(el); }
 			}
-		}
-	}
-
-//  ****************************************************************************
-	
-	/**
-	 * Adds a line load to the selected elements.
-	 */
-	private void addLineLoadToElem() {
-		frame.getStatusBar().addText(bundle.getString("cmdElemAttributes_msg1"));
-
-		if (!meshModel.getLoadingList().isEmpty()) {
-			state.getVertexVisualizable().setLabelOn(true);
-			da.repaint();
-
-			ElementLineLoadsDialog dlg = new ElementLineLoadsDialog(intFrame, elemList, lengthRef, analysisModelList);
-
-			if (dlg.getOptionButton() == 0) {
-				state.getVertexVisualizable().setLabelOn(false);
-				intFrame.getController().composeOnlyLoads();
-				intFrame.getView().getDrawingArea().repaint();
-				frame.getStatusBar().addText(bundle.getString("cmdElemAttributes_msg2"));
-			} else {
-				state.getVertexVisualizable().setLabelOn(false);
-				da.repaint();
-			}
-		} else {
-			String msg = bundle.getString("dlgLoading_msg39");
-			JOptionPane.showMessageDialog(null, msg,
-					bundle.getString("dlgInfoMsg"), JOptionPane.INFORMATION_MESSAGE);
 		}
 	}
 

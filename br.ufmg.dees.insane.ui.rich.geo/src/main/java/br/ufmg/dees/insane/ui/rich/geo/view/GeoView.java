@@ -53,6 +53,7 @@ public class GeoView extends IView {
 		geoViewState.setSnap(true);
 		geoViewState.setGrid(true);
 		geoViewState.setDistort(false);
+		geoViewState.initGeoVisualizables();
 		
 		super.setViewState(geoViewState);
 		super.setDrawingArea(new DrawingArea(this));

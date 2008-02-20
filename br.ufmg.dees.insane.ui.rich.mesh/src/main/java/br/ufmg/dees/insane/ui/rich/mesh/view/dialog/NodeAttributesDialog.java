@@ -1,3 +1,28 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
 package br.ufmg.dees.insane.ui.rich.mesh.view.dialog;
 
 import java.awt.BorderLayout;
@@ -27,6 +52,8 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTabbedPane;
 import javax.swing.JTextField;
+import javax.swing.event.ChangeEvent;
+import javax.swing.event.ChangeListener;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
@@ -39,9 +66,9 @@ import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
  * This class represents a dialog to set node attributes.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 24/09/2007
- * @version 06/01/2008
+ * @version 20/02/2008
  */
-public class NodeAttributesDialog extends JDialog implements ActionListener {
+public class NodeAttributesDialog extends JDialog implements ActionListener, ChangeListener {
 
 	private static final long		serialVersionUID	= 1L;
 	public static final int			OK_OPTION			= 0;
@@ -50,37 +77,37 @@ public class NodeAttributesDialog extends JDialog implements ActionListener {
 	private JButton					btnCancel;
 	private JButton					btnOk;
 
-	private JLabel					lbl_Dx;
-	private JLabel					lbl_Dy;
-	private JLabel					lbl_Dz;
-	private JLabel					lbl_Rx;
-	private JLabel					lbl_Ry;
-	private JLabel					lbl_Rz;
+	private JLabel					lblDx;
+	private JLabel					lblDy;
+	private JLabel					lblDz;
+	private JLabel					lblRx;
+	private JLabel					lblRy;
+	private JLabel					lblRz;
 
-	private JLabel					lbl_Kx;
-	private JLabel					lbl_Ky;
-	private JLabel					lbl_Kz;
-	private JLabel					lbl_Krx;
-	private JLabel					lbl_Kry;
-	private JLabel					lbl_Krz;
+	private JLabel					lblKx;
+	private JLabel					lblKy;
+	private JLabel					lblKz;
+	private JLabel					lblKrx;
+	private JLabel					lblKry;
+	private JLabel					lblKrz;
 
-	private JLabel					lbl_Msx;
-	private JLabel					lbl_Msy;
-	private JLabel					lbl_Msz;
-	private JLabel					lbl_Msrx;
-	private JLabel					lbl_Msry;
-	private JLabel					lbl_Msrz;
+	private JLabel					lblMsx;
+	private JLabel					lblMsy;
+	private JLabel					lblMsz;
+	private JLabel					lblMsrx;
+	private JLabel					lblMsry;
+	private JLabel					lblMsrz;
 
-	private JLabel					lbl_Cx;
-	private JLabel					lbl_Cy;
-	private JLabel					lbl_Cz;
-	private JLabel					lbl_Crx;
-	private JLabel					lbl_Cry;
-	private JLabel					lbl_Crz;
+	private JLabel					lblCx;
+	private JLabel					lblCy;
+	private JLabel					lblCz;
+	private JLabel					lblCrx;
+	private JLabel					lblCry;
+	private JLabel					lblCrz;
 
-	private JLabel					lbl_AngleX;
-	private JLabel					lbl_AngleY;
-	private JLabel					lbl_AngleZ;
+	private JLabel					lblAngleX;
+	private JLabel					lblAngleY;
+	private JLabel					lblAngleZ;
 
 	private JCheckBox				restraintRdx;
 	private JCheckBox				restraintRdy;
@@ -89,44 +116,44 @@ public class NodeAttributesDialog extends JDialog implements ActionListener {
 	private JCheckBox				restraintRry;
 	private JCheckBox				restraintRrz;
 
-	private JTextField				txtf_Dx;
-	private JTextField				txtf_Dy;
-	private JTextField				txtf_Dz;
-	private JTextField				txtf_Rx;
-	private JTextField				txtf_Ry;
-	private JTextField				txtf_Rz;
+	private JTextField				txtfDx;
+	private JTextField				txtfDy;
+	private JTextField				txtfDz;
+	private JTextField				txtfRx;
+	private JTextField				txtfRy;
+	private JTextField				txtfRz;
 
-	private JTextField				txtf_Cx;
-	private JTextField				txtf_Cy;
-	private JTextField				txtf_Cz;
-	private JTextField				txtf_Crx;
-	private JTextField				txtf_Cry;
-	private JTextField				txtf_Crz;
+	private JTextField				txtfCx;
+	private JTextField				txtfCy;
+	private JTextField				txtfCz;
+	private JTextField				txtfCrx;
+	private JTextField				txtfCry;
+	private JTextField				txtfCrz;
 
-	private JTextField				txtf_Msx;
-	private JTextField				txtf_Msy;
-	private JTextField				txtf_Msz;
-	private JTextField				txtf_Msrx;
-	private JTextField				txtf_Msry;
-	private JTextField				txtf_Msrz;
+	private JTextField				txtfMsx;
+	private JTextField				txtfMsy;
+	private JTextField				txtfMsz;
+	private JTextField				txtfMsrx;
+	private JTextField				txtfMsry;
+	private JTextField				txtfMsrz;
 
-	private JTextField				txtf_Kx;
-	private JTextField				txtf_Ky;
-	private JTextField				txtf_Kz;
-	private JTextField				txtf_Krx;
-	private JTextField				txtf_Kry;
-	private JTextField				txtf_Krz;
+	private JTextField				txtfKx;
+	private JTextField				txtfKy;
+	private JTextField				txtfKz;
+	private JTextField				txtfKrx;
+	private JTextField				txtfKry;
+	private JTextField				txtfKrz;
 
-	private JTextField				txtf_AngleX;
-	private JTextField				txtf_AngleY;
-	private JTextField				txtf_AngleZ;
+	private JTextField				txtfAngleX;
+	private JTextField				txtfAngleY;
+	private JTextField				txtfAngleZ;
 
-	public boolean					Rdx, Rdy, Rdz, Rrx, Rry, Rrz;
-	public double					AngX, AngY, AngZ;
-	public double					Kx, Ky, Kz, Krx, Kry, Krz;
-	public double					Dx, Dy, Dz, Rx, Ry, Rz;
-	public double					Msx, Msy, Msz, Msrx, Msry, Msrz;
-	public double					Cx, Cy, Cz, Crx, Cry, Crz;
+	private boolean					rdx, rdy, rdz, rrx, rry, rrz;
+	private double					angX, angY, angZ;
+	private double					kx, ky, kz, krx, kry, krz;
+	private double					dx, dy, dz, rx, ry, rz;
+	private double					msx, msy, msz, msrx, msry, msrz;
+	private double					cx, cy, cz, crx, cry, crz;
 
 	private InternalInterfaceMesh	intFrame;
 	private int						w;
@@ -137,23 +164,28 @@ public class NodeAttributesDialog extends JDialog implements ActionListener {
 	private MeshPrepModel			meshModel;
 	private Vertex					firstVertex;
 	private ArrayList<Vertex>		vertexList;
-	private String					AnalysisType;
+	private String					analysisType;
 
 	private static Dimension		dimPanelC1			= new Dimension(270, 190);
 	private static Dimension		dimPanelC2			= new Dimension(70, 190);
 	private static Dimension		dimPanelImg			= new Dimension(160, 190);
-	private static Dimension		dim_lbl				= new Dimension(270, 20);
-	private static Dimension		dim_txtf			= new Dimension(60, 20);
+	private static Dimension		dimLbl				= new Dimension(270, 20);
+	private static Dimension		dimTxtf				= new Dimension(60, 20);
 	private static Dimension		dimButtons			= new Dimension(85, 25);
 
 // ****************************************************************************
 
+	/**
+	 * Default constructor.
+	 * @param parent The InternalInterfaceMesh
+	 * @param vertexList ArrayList of Vertex
+	 */
 	public NodeAttributesDialog(InternalInterfaceMesh parent, ArrayList<Vertex> vertexList) {
 		this.intFrame = parent;
 		this.vertexList = vertexList;
 		this.firstVertex = vertexList.get(0);
 		this.meshModel = intFrame.getController().getMeshModel();
-		this.AnalysisType = meshModel.getGlobalAnalysisModel();
+		this.analysisType = meshModel.getGlobalAnalysisModel();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 		this.w = 520;
 		init();
@@ -173,11 +205,12 @@ public class NodeAttributesDialog extends JDialog implements ActionListener {
 		tabbedPane = new JTabbedPane();
 		this.setDimensionComponent(tabbedPane, new Dimension(480, 215));
 		tabbedPane.add(bundle.getString("dlgNodeAttr_msg1"), getTabRestraints());
-		tabbedPane.add(bundle.getString("dlgNodeAttr_msg2"), getTabAngle());
-		tabbedPane.add(bundle.getString("dlgNodeAttr_msg3"), getTabSprings());
-		tabbedPane.add(bundle.getString("dlgNodeAttr_msg4"), getTabPreDesloc());
-		tabbedPane.add(bundle.getString("dlgNodeAttr_msg5"), getTabMass());
-		tabbedPane.add(bundle.getString("dlgNodeAttr_msg6"), getTabConstraints());
+		tabbedPane.add(bundle.getString("dlgNodeAttr_msg2"), getTabSprings());
+		tabbedPane.add(bundle.getString("dlgNodeAttr_msg3"), getTabMass());
+		tabbedPane.add(bundle.getString("dlgNodeAttr_msg4"), getTabConstraints());
+		tabbedPane.add(bundle.getString("dlgNodeAttr_msg5"), getTabPreDesloc());
+		tabbedPane.add(bundle.getString("dlgNodeAttr_msg6"), getTabAngle());
+		tabbedPane.addChangeListener(this);
 
 		// ----------------------------------------------------------------------
 
@@ -199,50 +232,50 @@ public class NodeAttributesDialog extends JDialog implements ActionListener {
 	private void initFields() {
 		boolean[] enableKey = new boolean[6];
 
-		if (AnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg1"))) { // Beam
+		if (analysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg1"))) { // Beam
 			enableKey[0] = false;
 			enableKey[1] = true;
 			enableKey[2] = false;
 			enableKey[3] = false;
 			enableKey[4] = false;
 			enableKey[5] = true;
-		} else if (AnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg2"))) { // Plane Frame
+		} else if (analysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg2"))) { // Plane Frame
 			enableKey[0] = true;
 			enableKey[1] = true;
 			enableKey[2] = false;
 			enableKey[3] = false;
 			enableKey[4] = false;
 			enableKey[5] = true;
-		} else if (AnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg3"))) { // Plane Truss
+		} else if (analysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg3"))) { // Plane Truss
 			enableKey[0] = true;
 			enableKey[1] = true;
 			enableKey[2] = false;
 			enableKey[3] = false;
 			enableKey[4] = false;
 			enableKey[5] = false;
-		} else if (AnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg4"))) { // Grid
+		} else if (analysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg4"))) { // Grid
 			enableKey[0] = false;
 			enableKey[1] = true;
 			enableKey[2] = false;
 			enableKey[3] = true;
 			enableKey[4] = false;
 			enableKey[5] = true;
-		} else if (AnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg5"))) { // Space Frame
+		} else if (analysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg5"))) { // Space Frame
 			enableKey[0] = true;
 			enableKey[1] = true;
 			enableKey[2] = true;
 			enableKey[3] = true;
 			enableKey[4] = true;
 			enableKey[5] = true;
-		} else if (AnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg6"))) { // Space Truss
+		} else if (analysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg6"))) { // Space Truss
 			enableKey[0] = true;
 			enableKey[1] = true;
 			enableKey[2] = true;
 			enableKey[3] = false;
 			enableKey[4] = false;
 			enableKey[5] = false;
-		} else if (AnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg7"))  // Plane Stress or
-				|| AnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg8"))) { // Plane Strain
+		} else if (analysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg7"))  // Plane Stress or
+				|| analysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg8"))) { // Plane Strain
 			enableKey[0] = true;
 			enableKey[1] = true;
 			enableKey[2] = false;
@@ -251,7 +284,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener {
 			enableKey[5] = true;
 		}
 
-		this.setTitle(bundle.getString("dlgNodeAttr_msg0") + "  /  " + bundle.getString("dlgAnalysis_msg0") + ":  " + AnalysisType);
+		this.setTitle(bundle.getString("dlgNodeAttr_msg0") + "  /  " + bundle.getString("dlgAnalysis_msg0") + ":  " + analysisType);
 
 		// ----------------------------------------------------------------------
 		// Filling the restraints fields
@@ -261,6 +294,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener {
 		restraintRrx.setEnabled(enableKey[3]);
 		restraintRry.setEnabled(enableKey[4]);
 		restraintRrz.setEnabled(enableKey[5]);
+		
 
 		if (firstVertex.getValue("RESTRAINTS") != null) {
 			BooleanPointValues bpv = (BooleanPointValues) firstVertex.getValue("RESTRAINTS");
@@ -285,22 +319,22 @@ public class NodeAttributesDialog extends JDialog implements ActionListener {
 
 		// ----------------------------------------------------------------------
 		// Filling the prescribed displacement fields
-		txtf_Dx.setEnabled(enableKey[0]);
-		txtf_Dy.setEnabled(enableKey[1]);
-		txtf_Dz.setEnabled(enableKey[2]);
-		txtf_Rx.setEnabled(enableKey[3]);
-		txtf_Ry.setEnabled(enableKey[4]);
-		txtf_Rz.setEnabled(enableKey[5]);
+		txtfDx.setEnabled(enableKey[0]);
+		txtfDy.setEnabled(enableKey[1]);
+		txtfDz.setEnabled(enableKey[2]);
+		txtfRx.setEnabled(enableKey[3]);
+		txtfRy.setEnabled(enableKey[4]);
+		txtfRz.setEnabled(enableKey[5]);
 
 		if (firstVertex.getValue("PRE_STATE_VARIABLE") != null) {
 			DoublePointValues dpv = (DoublePointValues) firstVertex.getValue("PRE_STATE_VARIABLE");
 
-			txtf_Dx.setText(nf.format(dpv.getDoublePointValue(0)));
-			txtf_Dy.setText(nf.format(dpv.getDoublePointValue(1)));
-			txtf_Dz.setText(nf.format(dpv.getDoublePointValue(2)));
-			txtf_Rx.setText(nf.format(dpv.getDoublePointValue(3)));
-			txtf_Ry.setText(nf.format(dpv.getDoublePointValue(4)));
-			txtf_Rz.setText(nf.format(dpv.getDoublePointValue(5)));
+			txtfDx.setText(nf.format(dpv.getDoublePointValue(0)));
+			txtfDy.setText(nf.format(dpv.getDoublePointValue(1)));
+			txtfDz.setText(nf.format(dpv.getDoublePointValue(2)));
+			txtfRx.setText(nf.format(dpv.getDoublePointValue(3)));
+			txtfRy.setText(nf.format(dpv.getDoublePointValue(4)));
+			txtfRz.setText(nf.format(dpv.getDoublePointValue(5)));
 		} else {
 			Iterator<Vertex> itr = vertexList.iterator();
 			while (itr.hasNext()) {
@@ -316,22 +350,22 @@ public class NodeAttributesDialog extends JDialog implements ActionListener {
 
 		// ----------------------------------------------------------------------
 		// Filling the masses fields
-		txtf_Msx.setEnabled(enableKey[0]);
-		txtf_Msy.setEnabled(enableKey[1]);
-		txtf_Msz.setEnabled(enableKey[2]);
-		txtf_Msrx.setEnabled(enableKey[3]);
-		txtf_Msry.setEnabled(enableKey[4]);
-		txtf_Msrz.setEnabled(enableKey[5]);
+		txtfMsx.setEnabled(enableKey[0]);
+		txtfMsy.setEnabled(enableKey[1]);
+		txtfMsz.setEnabled(enableKey[2]);
+		txtfMsrx.setEnabled(enableKey[3]);
+		txtfMsry.setEnabled(enableKey[4]);
+		txtfMsrz.setEnabled(enableKey[5]);
 
 		if (firstVertex.getValue("COEFFICIENTS_A") != null) {
 			DoublePointValues dpv = (DoublePointValues) firstVertex.getValue("COEFFICIENTS_A");
 
-			txtf_Msx.setText(nf.format(dpv.getDoublePointValue(0)));
-			txtf_Msy.setText(nf.format(dpv.getDoublePointValue(1)));
-			txtf_Msz.setText(nf.format(dpv.getDoublePointValue(2)));
-			txtf_Msrx.setText(nf.format(dpv.getDoublePointValue(3)));
-			txtf_Msry.setText(nf.format(dpv.getDoublePointValue(4)));
-			txtf_Msrz.setText(nf.format(dpv.getDoublePointValue(5)));
+			txtfMsx.setText(nf.format(dpv.getDoublePointValue(0)));
+			txtfMsy.setText(nf.format(dpv.getDoublePointValue(1)));
+			txtfMsz.setText(nf.format(dpv.getDoublePointValue(2)));
+			txtfMsrx.setText(nf.format(dpv.getDoublePointValue(3)));
+			txtfMsry.setText(nf.format(dpv.getDoublePointValue(4)));
+			txtfMsrz.setText(nf.format(dpv.getDoublePointValue(5)));
 		} else {
 			Iterator<Vertex> itr = vertexList.iterator();
 			while (itr.hasNext()) {
@@ -347,22 +381,23 @@ public class NodeAttributesDialog extends JDialog implements ActionListener {
 
 		// ----------------------------------------------------------------------
 		// Filling the constraints fields
-		txtf_Cx.setEnabled(enableKey[0]);
-		txtf_Cy.setEnabled(enableKey[1]);
-		txtf_Cz.setEnabled(enableKey[2]);
-		txtf_Crx.setEnabled(enableKey[3]);
-		txtf_Cry.setEnabled(enableKey[4]);
-		txtf_Crz.setEnabled(enableKey[5]);
+		txtfCx.setEnabled(enableKey[0]);
+		txtfCy.setEnabled(enableKey[1]);
+		txtfCz.setEnabled(enableKey[2]);
+		txtfCrx.setEnabled(enableKey[3]);
+		txtfCry.setEnabled(enableKey[4]);
+		txtfCrz.setEnabled(enableKey[5]);
 
 		if (firstVertex.getValue("COEFFICIENTS_B") != null) {
 			DoublePointValues dpv = (DoublePointValues) firstVertex.getValue("COEFFICIENTS_B");
 
-			txtf_Cx.setText(nf.format(dpv.getDoublePointValue(0)));
-			txtf_Cy.setText(nf.format(dpv.getDoublePointValue(1)));
-			txtf_Cz.setText(nf.format(dpv.getDoublePointValue(2)));
-			txtf_Crx.setText(nf.format(dpv.getDoublePointValue(3)));
-			txtf_Cry.setText(nf.format(dpv.getDoublePointValue(4)));
-			txtf_Crz.setText(nf.format(dpv.getDoublePointValue(5)));
+			txtfCx.setText(nf.format(dpv.getDoublePointValue(0)));
+			txtfCy.setText(nf.format(dpv.getDoublePointValue(1)));
+			txtfCz.setText(nf.format(dpv.getDoublePointValue(2)));
+			txtfCrx.setText(nf.format(dpv.getDoublePointValue(3)));
+			txtfCry.setText(nf.format(dpv.getDoublePointValue(4)));
+			txtfCrz.setText(nf.format(dpv.getDoublePointValue(5)));
+			
 		} else {
 			Iterator<Vertex> itr = vertexList.iterator();
 			while (itr.hasNext()) {
@@ -382,9 +417,9 @@ public class NodeAttributesDialog extends JDialog implements ActionListener {
 		if (firstVertex.getValue("ANGLE") != null) {
 			DoublePointValues dpv = (DoublePointValues) firstVertex.getValue("ANGLE");
 
-			txtf_AngleX.setText(nf.format(dpv.getDoublePointValue(0)));
-			txtf_AngleY.setText(nf.format(dpv.getDoublePointValue(1)));
-			txtf_AngleZ.setText(nf.format(dpv.getDoublePointValue(2)));
+			txtfAngleX.setText(nf.format(dpv.getDoublePointValue(0)));
+			txtfAngleY.setText(nf.format(dpv.getDoublePointValue(1)));
+			txtfAngleZ.setText(nf.format(dpv.getDoublePointValue(2)));
 		} else {
 			Iterator<Vertex> itr = vertexList.iterator();
 			while (itr.hasNext()) {
@@ -400,42 +435,54 @@ public class NodeAttributesDialog extends JDialog implements ActionListener {
 
 		// ----------------------------------------------------------------------
 		// Filling the springs fields
-		txtf_Kx.setEnabled(enableKey[0]);
-		txtf_Ky.setEnabled(enableKey[1]);
-		txtf_Kz.setEnabled(enableKey[2]);
-		txtf_Krx.setEnabled(enableKey[3]);
-		txtf_Kry.setEnabled(enableKey[4]);
-		txtf_Krz.setEnabled(enableKey[5]);
+		txtfKx.setEnabled(enableKey[0]);
+		txtfKy.setEnabled(enableKey[1]);
+		txtfKz.setEnabled(enableKey[2]);
+		txtfKrx.setEnabled(enableKey[3]);
+		txtfKry.setEnabled(enableKey[4]);
+		txtfKrz.setEnabled(enableKey[5]);
 
 		if ((firstVertex.getValue("RESTRAINTS") != null) && (firstVertex.getValue("COEFFICIENTS_C") != null)) {
 			BooleanPointValues bpv = (BooleanPointValues) firstVertex.getValue("RESTRAINTS");
-			DoublePointValues dpv = (DoublePointValues) firstVertex.getValue("COEFFICIENTS_C");
-			DoublePointValues ang = (DoublePointValues) firstVertex.getValue("ANGLE");
+			DoublePointValues dpv  = (DoublePointValues) firstVertex.getValue("COEFFICIENTS_C");
+			DoublePointValues ang  = (DoublePointValues) firstVertex.getValue("ANGLE");
 
-			txtf_Kx.setText(nf.format(dpv.getDoublePointValue(0)));
-			txtf_Ky.setText(nf.format(dpv.getDoublePointValue(1)));
-			txtf_Kz.setText(nf.format(dpv.getDoublePointValue(2)));
-			txtf_Krx.setText(nf.format(dpv.getDoublePointValue(3)));
-			txtf_Kry.setText(nf.format(dpv.getDoublePointValue(4)));
-			txtf_Krz.setText(nf.format(dpv.getDoublePointValue(5)));
+			txtfKx.setText(nf.format(dpv.getDoublePointValue(0)));
+			txtfKy.setText(nf.format(dpv.getDoublePointValue(1)));
+			txtfKz.setText(nf.format(dpv.getDoublePointValue(2)));
+			txtfKrx.setText(nf.format(dpv.getDoublePointValue(3)));
+			txtfKry.setText(nf.format(dpv.getDoublePointValue(4)));
+			txtfKrz.setText(nf.format(dpv.getDoublePointValue(5)));
 
-			if (bpv.getBooleanPointValue(0)) { //&& ang.getDoublePointValue(0) != 0.0) {
-				txtf_Kx.setEnabled(false);
+			if (bpv.getBooleanPointValue(0)) { //|| ang.getDoublePointValue(0) != 0.0) {
+				txtfKx.setEnabled(false);
+				txtfMsx.setEnabled(false);
+				txtfCx.setEnabled(false);
 			}
-			if (bpv.getBooleanPointValue(1)) { // && ang.getDoublePointValue(1) != 0.0) {
-				txtf_Ky.setEnabled(false);
+			if (bpv.getBooleanPointValue(1)) { // || ang.getDoublePointValue(1) != 0.0) {
+				txtfKy.setEnabled(false);
+				txtfMsy.setEnabled(false);
+				txtfCy.setEnabled(false);
 			}
-			if (bpv.getBooleanPointValue(2)) { // && ang.getDoublePointValue(2) != 0.0) {
-				txtf_Kz.setEnabled(false);
+			if (bpv.getBooleanPointValue(2)) { // || ang.getDoublePointValue(2) != 0.0) {
+				txtfKz.setEnabled(false);
+				txtfMsz.setEnabled(false);
+				txtfCz.setEnabled(false);
 			}	
-			if (bpv.getBooleanPointValue(3)) { // && ang.getDoublePointValue(0) != 0.0) {
-				txtf_Krx.setEnabled(false);
+			if (bpv.getBooleanPointValue(3)) { // || ang.getDoublePointValue(0) != 0.0) {
+				txtfKrx.setEnabled(false);
+				txtfMsrx.setEnabled(false);
+				txtfCrx.setEnabled(false);
 			}
-			if (bpv.getBooleanPointValue(4)) { // && ang.getDoublePointValue(1) != 0.0) {
-				txtf_Kry.setEnabled(false);
+			if (bpv.getBooleanPointValue(4)) { // || ang.getDoublePointValue(1) != 0.0) {
+				txtfKry.setEnabled(false);
+				txtfMsry.setEnabled(false);
+				txtfCry.setEnabled(false);
 			}
-			if (bpv.getBooleanPointValue(5)) { // && ang.getDoublePointValue(2) != 0.0) {
-				txtf_Krz.setEnabled(false);
+			if (bpv.getBooleanPointValue(5)) { // || ang.getDoublePointValue(2) != 0.0) {
+				txtfKrz.setEnabled(false);
+				txtfMsrz.setEnabled(false);
+				txtfCrz.setEnabled(false);
 			}
 		} else {
 			Iterator<Vertex> itr = vertexList.iterator();
@@ -453,7 +500,10 @@ public class NodeAttributesDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
-	/** Return the tab Restraints. */
+	/** 
+	 * Return the tab Restraints. 
+	 * @return panelRestraints
+	 */
 	private JPanel getTabRestraints() {
 		JPanel panelRestraints = new JPanel();
 		panelRestraints.setLayout(new BoxLayout(panelRestraints, BoxLayout.X_AXIS));
@@ -462,21 +512,27 @@ public class NodeAttributesDialog extends JDialog implements ActionListener {
 		Dimension dimCheckBox = new Dimension(270, 20);
 
 		restraintRdx = new JCheckBox(bundle.getString("dlgNodeAttr_msg7"));
+		restraintRdx.addActionListener(this);
 		this.setDimensionComponent(restraintRdx, dimCheckBox);
 
 		restraintRdy = new JCheckBox(bundle.getString("dlgNodeAttr_msg8"));
+		restraintRdy.addActionListener(this);
 		this.setDimensionComponent(restraintRdy, dimCheckBox);
 
 		restraintRdz = new JCheckBox(bundle.getString("dlgNodeAttr_msg9"));
+		restraintRdz.addActionListener(this);
 		this.setDimensionComponent(restraintRdz, dimCheckBox);
 
 		restraintRrx = new JCheckBox(bundle.getString("dlgNodeAttr_msg10"));
+		restraintRrx.addActionListener(this);
 		this.setDimensionComponent(restraintRrx, dimCheckBox);
 
 		restraintRry = new JCheckBox(bundle.getString("dlgNodeAttr_msg11"));
+		restraintRry.addActionListener(this);
 		this.setDimensionComponent(restraintRry, dimCheckBox);
 
 		restraintRrz = new JCheckBox(bundle.getString("dlgNodeAttr_msg12"));
+		restraintRrz.addActionListener(this);
 		this.setDimensionComponent(restraintRrz, dimCheckBox);
 
 		FlowLayout flow1;
@@ -509,47 +565,50 @@ public class NodeAttributesDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
-	/** Return the tab Springs. */
+	/** 
+	 * Return the tab Springs. 
+	 * @return panelSprings
+	 */
 	private JPanel getTabSprings() {
 		JPanel panelSprings = new JPanel();
 		panelSprings.setLayout(new BoxLayout(panelSprings, BoxLayout.X_AXIS));
 		this.setDimensionComponent(panelSprings, new Dimension(w, 190));
 
-		lbl_Kx = new JLabel(bundle.getString("dlgNodeAttr_msg13"));
-		this.setDimensionComponent(lbl_Kx, dim_lbl);
+		lblKx = new JLabel(bundle.getString("dlgNodeAttr_msg13"));
+		this.setDimensionComponent(lblKx, dimLbl);
 
-		txtf_Kx = new JTextField("0.000");
-		this.setDimensionComponent(txtf_Kx, dim_txtf);
+		txtfKx = new JTextField("0.000");
+		this.setDimensionComponent(txtfKx, dimTxtf);
 
-		lbl_Ky = new JLabel(bundle.getString("dlgNodeAttr_msg14"));
-		this.setDimensionComponent(lbl_Ky, dim_lbl);
+		lblKy = new JLabel(bundle.getString("dlgNodeAttr_msg14"));
+		this.setDimensionComponent(lblKy, dimLbl);
 
-		txtf_Ky = new JTextField("0.000");
-		this.setDimensionComponent(txtf_Ky, dim_txtf);
+		txtfKy = new JTextField("0.000");
+		this.setDimensionComponent(txtfKy, dimTxtf);
 
-		lbl_Kz = new JLabel(bundle.getString("dlgNodeAttr_msg15"));
-		this.setDimensionComponent(lbl_Kz, dim_lbl);
+		lblKz = new JLabel(bundle.getString("dlgNodeAttr_msg15"));
+		this.setDimensionComponent(lblKz, dimLbl);
 
-		txtf_Kz = new JTextField("0.000");
-		this.setDimensionComponent(txtf_Kz, dim_txtf);
+		txtfKz = new JTextField("0.000");
+		this.setDimensionComponent(txtfKz, dimTxtf);
 
-		lbl_Krx = new JLabel(bundle.getString("dlgNodeAttr_msg16"));
-		this.setDimensionComponent(lbl_Krx, dim_lbl);
+		lblKrx = new JLabel(bundle.getString("dlgNodeAttr_msg16"));
+		this.setDimensionComponent(lblKrx, dimLbl);
 
-		txtf_Krx = new JTextField("0.000");
-		this.setDimensionComponent(txtf_Krx, dim_txtf);
+		txtfKrx = new JTextField("0.000");
+		this.setDimensionComponent(txtfKrx, dimTxtf);
 
-		lbl_Kry = new JLabel(bundle.getString("dlgNodeAttr_msg17"));
-		this.setDimensionComponent(lbl_Kry, dim_lbl);
+		lblKry = new JLabel(bundle.getString("dlgNodeAttr_msg17"));
+		this.setDimensionComponent(lblKry, dimLbl);
 
-		txtf_Kry = new JTextField("0.000");
-		this.setDimensionComponent(txtf_Kry, dim_txtf);
+		txtfKry = new JTextField("0.000");
+		this.setDimensionComponent(txtfKry, dimTxtf);
 
-		lbl_Krz = new JLabel(bundle.getString("dlgNodeAttr_msg18"));
-		this.setDimensionComponent(lbl_Krz, dim_lbl);
+		lblKrz = new JLabel(bundle.getString("dlgNodeAttr_msg18"));
+		this.setDimensionComponent(lblKrz, dimLbl);
 
-		txtf_Krz = new JTextField("0.000");
-		this.setDimensionComponent(txtf_Krz, dim_txtf);
+		txtfKrz = new JTextField("0.000");
+		this.setDimensionComponent(txtfKrz, dimTxtf);
 
 		FlowLayout flow1;
 		flow1 = new FlowLayout();
@@ -560,22 +619,22 @@ public class NodeAttributesDialog extends JDialog implements ActionListener {
 		JPanel panelC1 = new JPanel();
 		this.setDimensionComponent(panelC1, dimPanelC1);
 		panelC1.setLayout(flow1);
-		panelC1.add(lbl_Kx);
-		panelC1.add(lbl_Ky);
-		panelC1.add(lbl_Kz);
-		panelC1.add(lbl_Krx);
-		panelC1.add(lbl_Kry);
-		panelC1.add(lbl_Krz);
+		panelC1.add(lblKx);
+		panelC1.add(lblKy);
+		panelC1.add(lblKz);
+		panelC1.add(lblKrx);
+		panelC1.add(lblKry);
+		panelC1.add(lblKrz);
 
 		JPanel panelC2 = new JPanel();
 		this.setDimensionComponent(panelC2, dimPanelC2);
 		panelC2.setLayout(flow1);
-		panelC2.add(txtf_Kx);
-		panelC2.add(txtf_Ky);
-		panelC2.add(txtf_Kz);
-		panelC2.add(txtf_Krx);
-		panelC2.add(txtf_Kry);
-		panelC2.add(txtf_Krz);
+		panelC2.add(txtfKx);
+		panelC2.add(txtfKy);
+		panelC2.add(txtfKz);
+		panelC2.add(txtfKrx);
+		panelC2.add(txtfKry);
+		panelC2.add(txtfKrz);
 
 		ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/NodeSpring.gif"));
 		panelSprings.add(getImagePanel(img));
@@ -587,48 +646,51 @@ public class NodeAttributesDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
-	/** Return the tab PreDesloc. */
+	/** 
+	 * Return the tab PreDesloc. 
+	 * @return panelPreDesloc
+	 */
 	private JPanel getTabPreDesloc() {
 
 		JPanel panelPreDesloc = new JPanel();
 		panelPreDesloc.setLayout(new BoxLayout(panelPreDesloc, BoxLayout.X_AXIS));
 		this.setDimensionComponent(panelPreDesloc, new Dimension(w, 195));
 
-		lbl_Dx = new JLabel(bundle.getString("dlgNodeAttr_msg19"));
-		this.setDimensionComponent(lbl_Dx, dim_lbl);
+		lblDx = new JLabel(bundle.getString("dlgNodeAttr_msg19"));
+		this.setDimensionComponent(lblDx, dimLbl);
 
-		txtf_Dx = new JTextField("0.000");
-		this.setDimensionComponent(txtf_Dx, dim_txtf);
+		txtfDx = new JTextField("0.000");
+		this.setDimensionComponent(txtfDx, dimTxtf);
 
-		lbl_Dy = new JLabel(bundle.getString("dlgNodeAttr_msg20"));
-		this.setDimensionComponent(lbl_Dy, dim_lbl);
+		lblDy = new JLabel(bundle.getString("dlgNodeAttr_msg20"));
+		this.setDimensionComponent(lblDy, dimLbl);
 
-		txtf_Dy = new JTextField("0.000");
-		this.setDimensionComponent(txtf_Dy, dim_txtf);
+		txtfDy = new JTextField("0.000");
+		this.setDimensionComponent(txtfDy, dimTxtf);
 
-		lbl_Dz = new JLabel(bundle.getString("dlgNodeAttr_msg21"));
-		this.setDimensionComponent(lbl_Dz, dim_lbl);
+		lblDz = new JLabel(bundle.getString("dlgNodeAttr_msg21"));
+		this.setDimensionComponent(lblDz, dimLbl);
 
-		txtf_Dz = new JTextField("0.000");
-		this.setDimensionComponent(txtf_Dz, dim_txtf);
+		txtfDz = new JTextField("0.000");
+		this.setDimensionComponent(txtfDz, dimTxtf);
 
-		lbl_Rx = new JLabel(bundle.getString("dlgNodeAttr_msg22"));
-		this.setDimensionComponent(lbl_Rx, dim_lbl);
+		lblRx = new JLabel(bundle.getString("dlgNodeAttr_msg22"));
+		this.setDimensionComponent(lblRx, dimLbl);
 
-		txtf_Rx = new JTextField("0.000");
-		this.setDimensionComponent(txtf_Rx, dim_txtf);
+		txtfRx = new JTextField("0.000");
+		this.setDimensionComponent(txtfRx, dimTxtf);
 
-		lbl_Ry = new JLabel(bundle.getString("dlgNodeAttr_msg23"));
-		this.setDimensionComponent(lbl_Ry, dim_lbl);
+		lblRy = new JLabel(bundle.getString("dlgNodeAttr_msg23"));
+		this.setDimensionComponent(lblRy, dimLbl);
 
-		txtf_Ry = new JTextField("0.000");
-		this.setDimensionComponent(txtf_Ry, dim_txtf);
+		txtfRy = new JTextField("0.000");
+		this.setDimensionComponent(txtfRy, dimTxtf);
 
-		lbl_Rz = new JLabel(bundle.getString("dlgNodeAttr_msg24"));
-		this.setDimensionComponent(lbl_Rz, dim_lbl);
+		lblRz = new JLabel(bundle.getString("dlgNodeAttr_msg24"));
+		this.setDimensionComponent(lblRz, dimLbl);
 
-		txtf_Rz = new JTextField("0.000");
-		this.setDimensionComponent(txtf_Rz, dim_txtf);
+		txtfRz = new JTextField("0.000");
+		this.setDimensionComponent(txtfRz, dimTxtf);
 
 		FlowLayout flow1;
 		flow1 = new FlowLayout();
@@ -639,22 +701,22 @@ public class NodeAttributesDialog extends JDialog implements ActionListener {
 		JPanel panelC1 = new JPanel();
 		this.setDimensionComponent(panelC1, dimPanelC1);
 		panelC1.setLayout(flow1);
-		panelC1.add(lbl_Dx);
-		panelC1.add(lbl_Dy);
-		panelC1.add(lbl_Dz);
-		panelC1.add(lbl_Rx);
-		panelC1.add(lbl_Ry);
-		panelC1.add(lbl_Rz);
+		panelC1.add(lblDx);
+		panelC1.add(lblDy);
+		panelC1.add(lblDz);
+		panelC1.add(lblRx);
+		panelC1.add(lblRy);
+		panelC1.add(lblRz);
 
 		JPanel panelC2 = new JPanel();
 		this.setDimensionComponent(panelC2, dimPanelC2);
 		panelC2.setLayout(flow1);
-		panelC2.add(txtf_Dx);
-		panelC2.add(txtf_Dy);
-		panelC2.add(txtf_Dz);
-		panelC2.add(txtf_Rx);
-		panelC2.add(txtf_Ry);
-		panelC2.add(txtf_Rz);
+		panelC2.add(txtfDx);
+		panelC2.add(txtfDy);
+		panelC2.add(txtfDz);
+		panelC2.add(txtfRx);
+		panelC2.add(txtfRy);
+		panelC2.add(txtfRz);
 
 		ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/NodePreDisplac.gif"));
 		panelPreDesloc.add(getImagePanel(img));
@@ -666,47 +728,50 @@ public class NodeAttributesDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
-	/** Return the tab Massa. */
+	/** 
+	 * Return the tab Massa. 
+	 * @return panelMass
+	 */
 	private JPanel getTabMass() {
 		JPanel panelMass = new JPanel();
 		panelMass.setLayout(new BoxLayout(panelMass, BoxLayout.X_AXIS));
 		this.setDimensionComponent(panelMass, new Dimension(w, 195));
 
-		lbl_Msx = new JLabel(bundle.getString("dlgNodeAttr_msg25"));
-		this.setDimensionComponent(lbl_Msx, dim_lbl);
+		lblMsx = new JLabel(bundle.getString("dlgNodeAttr_msg25"));
+		this.setDimensionComponent(lblMsx, dimLbl);
 
-		txtf_Msx = new JTextField("0.000");
-		this.setDimensionComponent(txtf_Msx, dim_txtf);
+		txtfMsx = new JTextField("0.000");
+		this.setDimensionComponent(txtfMsx, dimTxtf);
 
-		lbl_Msy = new JLabel(bundle.getString("dlgNodeAttr_msg26"));
-		this.setDimensionComponent(lbl_Msy, dim_lbl);
+		lblMsy = new JLabel(bundle.getString("dlgNodeAttr_msg26"));
+		this.setDimensionComponent(lblMsy, dimLbl);
 
-		txtf_Msy = new JTextField("0.000");
-		this.setDimensionComponent(txtf_Msy, dim_txtf);
+		txtfMsy = new JTextField("0.000");
+		this.setDimensionComponent(txtfMsy, dimTxtf);
 
-		lbl_Msz = new JLabel(bundle.getString("dlgNodeAttr_msg27"));
-		this.setDimensionComponent(lbl_Msz, dim_lbl);
+		lblMsz = new JLabel(bundle.getString("dlgNodeAttr_msg27"));
+		this.setDimensionComponent(lblMsz, dimLbl);
 
-		txtf_Msz = new JTextField("0.000");
-		this.setDimensionComponent(txtf_Msz, dim_txtf);
+		txtfMsz = new JTextField("0.000");
+		this.setDimensionComponent(txtfMsz, dimTxtf);
 
-		lbl_Msrx = new JLabel(bundle.getString("dlgNodeAttr_msg28"));
-		this.setDimensionComponent(lbl_Msrx, dim_lbl);
+		lblMsrx = new JLabel(bundle.getString("dlgNodeAttr_msg28"));
+		this.setDimensionComponent(lblMsrx, dimLbl);
 
-		txtf_Msrx = new JTextField("0.000");
-		this.setDimensionComponent(txtf_Msrx, dim_txtf);
+		txtfMsrx = new JTextField("0.000");
+		this.setDimensionComponent(txtfMsrx, dimTxtf);
 
-		lbl_Msry = new JLabel(bundle.getString("dlgNodeAttr_msg29"));
-		this.setDimensionComponent(lbl_Msry, dim_lbl);
+		lblMsry = new JLabel(bundle.getString("dlgNodeAttr_msg29"));
+		this.setDimensionComponent(lblMsry, dimLbl);
 
-		txtf_Msry = new JTextField("0.000");
-		this.setDimensionComponent(txtf_Msry, dim_txtf);
+		txtfMsry = new JTextField("0.000");
+		this.setDimensionComponent(txtfMsry, dimTxtf);
 
-		lbl_Msrz = new JLabel(bundle.getString("dlgNodeAttr_msg30"));
-		this.setDimensionComponent(lbl_Msrz, dim_lbl);
+		lblMsrz = new JLabel(bundle.getString("dlgNodeAttr_msg30"));
+		this.setDimensionComponent(lblMsrz, dimLbl);
 
-		txtf_Msrz = new JTextField("0.000");
-		this.setDimensionComponent(txtf_Msrz, dim_txtf);
+		txtfMsrz = new JTextField("0.000");
+		this.setDimensionComponent(txtfMsrz, dimTxtf);
 
 		FlowLayout flow1;
 		flow1 = new FlowLayout();
@@ -717,22 +782,22 @@ public class NodeAttributesDialog extends JDialog implements ActionListener {
 		JPanel panelC1 = new JPanel();
 		this.setDimensionComponent(panelC1, dimPanelC1);
 		panelC1.setLayout(flow1);
-		panelC1.add(lbl_Msx);
-		panelC1.add(lbl_Msy);
-		panelC1.add(lbl_Msz);
-		panelC1.add(lbl_Msrx);
-		panelC1.add(lbl_Msry);
-		panelC1.add(lbl_Msrz);
+		panelC1.add(lblMsx);
+		panelC1.add(lblMsy);
+		panelC1.add(lblMsz);
+		panelC1.add(lblMsrx);
+		panelC1.add(lblMsry);
+		panelC1.add(lblMsrz);
 
 		JPanel panelC2 = new JPanel();
 		this.setDimensionComponent(panelC2, dimPanelC2);
 		panelC2.setLayout(flow1);
-		panelC2.add(txtf_Msx);
-		panelC2.add(txtf_Msy);
-		panelC2.add(txtf_Msz);
-		panelC2.add(txtf_Msrx);
-		panelC2.add(txtf_Msry);
-		panelC2.add(txtf_Msrz);
+		panelC2.add(txtfMsx);
+		panelC2.add(txtfMsy);
+		panelC2.add(txtfMsz);
+		panelC2.add(txtfMsrx);
+		panelC2.add(txtfMsry);
+		panelC2.add(txtfMsrz);
 
 		ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		panelMass.add(getImagePanel(img));
@@ -744,47 +809,50 @@ public class NodeAttributesDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
-	/** Return the tab Constraints. */
+	/** 
+	 * Return the tab Constraints. 
+	 * @return panelConstraints
+	 */
 	private JPanel getTabConstraints() {
 		JPanel panelConstraints = new JPanel();
 		panelConstraints.setLayout(new BoxLayout(panelConstraints, BoxLayout.X_AXIS));
 		this.setDimensionComponent(panelConstraints, new Dimension(w, 195));
 
-		lbl_Cx = new JLabel(bundle.getString("dlgNodeAttr_msg31"));
-		this.setDimensionComponent(lbl_Cx, dim_lbl);
+		lblCx = new JLabel(bundle.getString("dlgNodeAttr_msg31"));
+		this.setDimensionComponent(lblCx, dimLbl);
 
-		txtf_Cx = new JTextField("0.000");
-		this.setDimensionComponent(txtf_Cx, dim_txtf);
+		txtfCx = new JTextField("0.000");
+		this.setDimensionComponent(txtfCx, dimTxtf);
 
-		lbl_Cy = new JLabel(bundle.getString("dlgNodeAttr_msg32"));
-		this.setDimensionComponent(lbl_Cy, dim_lbl);
+		lblCy = new JLabel(bundle.getString("dlgNodeAttr_msg32"));
+		this.setDimensionComponent(lblCy, dimLbl);
 
-		txtf_Cy = new JTextField("0.000");
-		this.setDimensionComponent(txtf_Cy, dim_txtf);
+		txtfCy = new JTextField("0.000");
+		this.setDimensionComponent(txtfCy, dimTxtf);
 
-		lbl_Cz = new JLabel(bundle.getString("dlgNodeAttr_msg33"));
-		this.setDimensionComponent(lbl_Cz, dim_lbl);
+		lblCz = new JLabel(bundle.getString("dlgNodeAttr_msg33"));
+		this.setDimensionComponent(lblCz, dimLbl);
 
-		txtf_Cz = new JTextField("0.000");
-		this.setDimensionComponent(txtf_Cz, dim_txtf);
+		txtfCz = new JTextField("0.000");
+		this.setDimensionComponent(txtfCz, dimTxtf);
 
-		lbl_Crx = new JLabel(bundle.getString("dlgNodeAttr_msg34"));
-		this.setDimensionComponent(lbl_Crx, dim_lbl);
+		lblCrx = new JLabel(bundle.getString("dlgNodeAttr_msg34"));
+		this.setDimensionComponent(lblCrx, dimLbl);
 
-		txtf_Crx = new JTextField("0.000");
-		this.setDimensionComponent(txtf_Crx, dim_txtf);
+		txtfCrx = new JTextField("0.000");
+		this.setDimensionComponent(txtfCrx, dimTxtf);
 
-		lbl_Cry = new JLabel(bundle.getString("dlgNodeAttr_msg35"));
-		this.setDimensionComponent(lbl_Cry, dim_lbl);
+		lblCry = new JLabel(bundle.getString("dlgNodeAttr_msg35"));
+		this.setDimensionComponent(lblCry, dimLbl);
 
-		txtf_Cry = new JTextField("0.000");
-		this.setDimensionComponent(txtf_Cry, dim_txtf);
+		txtfCry = new JTextField("0.000");
+		this.setDimensionComponent(txtfCry, dimTxtf);
 
-		lbl_Crz = new JLabel(bundle.getString("dlgNodeAttr_msg36"));
-		this.setDimensionComponent(lbl_Crz, dim_lbl);
+		lblCrz = new JLabel(bundle.getString("dlgNodeAttr_msg36"));
+		this.setDimensionComponent(lblCrz, dimLbl);
 
-		txtf_Crz = new JTextField("0.000");
-		this.setDimensionComponent(txtf_Crz, dim_txtf);
+		txtfCrz = new JTextField("0.000");
+		this.setDimensionComponent(txtfCrz, dimTxtf);
 
 		FlowLayout flow1;
 		flow1 = new FlowLayout();
@@ -795,22 +863,22 @@ public class NodeAttributesDialog extends JDialog implements ActionListener {
 		JPanel panelC1 = new JPanel();
 		this.setDimensionComponent(panelC1, dimPanelC1);
 		panelC1.setLayout(flow1);
-		panelC1.add(lbl_Cx);
-		panelC1.add(lbl_Cy);
-		panelC1.add(lbl_Cz);
-		panelC1.add(lbl_Crx);
-		panelC1.add(lbl_Cry);
-		panelC1.add(lbl_Crz);
+		panelC1.add(lblCx);
+		panelC1.add(lblCy);
+		panelC1.add(lblCz);
+		panelC1.add(lblCrx);
+		panelC1.add(lblCry);
+		panelC1.add(lblCrz);
 
 		JPanel panelC2 = new JPanel();
 		this.setDimensionComponent(panelC2, dimPanelC2);
 		panelC2.setLayout(flow1);
-		panelC2.add(txtf_Cx);
-		panelC2.add(txtf_Cy);
-		panelC2.add(txtf_Cz);
-		panelC2.add(txtf_Crx);
-		panelC2.add(txtf_Cry);
-		panelC2.add(txtf_Crz);
+		panelC2.add(txtfCx);
+		panelC2.add(txtfCy);
+		panelC2.add(txtfCz);
+		panelC2.add(txtfCrx);
+		panelC2.add(txtfCry);
+		panelC2.add(txtfCrz);
 
 		ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		panelConstraints.add(getImagePanel(img));
@@ -822,29 +890,32 @@ public class NodeAttributesDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
-	/** Return the tab Angle. */
+	/** 
+	 * Return the tab Angle. 
+	 * @return panelAngle
+	 */
 	private JPanel getTabAngle() {
 		JPanel panelAngle = new JPanel();
 		panelAngle.setLayout(new BoxLayout(panelAngle, BoxLayout.X_AXIS));
 		this.setDimensionComponent(panelAngle, new Dimension(w, 195));
 
-		lbl_AngleX = new JLabel(bundle.getString("dlgNodeAttr_msg37"));
-		this.setDimensionComponent(lbl_AngleX, dim_lbl);
+		lblAngleX = new JLabel(bundle.getString("dlgNodeAttr_msg37"));
+		this.setDimensionComponent(lblAngleX, dimLbl);
 
-		txtf_AngleX = new JTextField("0.000");
-		this.setDimensionComponent(txtf_AngleX, dim_txtf);
+		txtfAngleX = new JTextField("0.000");
+		this.setDimensionComponent(txtfAngleX, dimTxtf);
 
-		lbl_AngleY = new JLabel(bundle.getString("dlgNodeAttr_msg38"));
-		this.setDimensionComponent(lbl_AngleY, dim_lbl);
+		lblAngleY = new JLabel(bundle.getString("dlgNodeAttr_msg38"));
+		this.setDimensionComponent(lblAngleY, dimLbl);
 
-		txtf_AngleY = new JTextField("0.000");
-		this.setDimensionComponent(txtf_AngleY, dim_txtf);
+		txtfAngleY = new JTextField("0.000");
+		this.setDimensionComponent(txtfAngleY, dimTxtf);
 
-		lbl_AngleZ = new JLabel(bundle.getString("dlgNodeAttr_msg39"));
-		this.setDimensionComponent(lbl_AngleZ, dim_lbl);
+		lblAngleZ = new JLabel(bundle.getString("dlgNodeAttr_msg39"));
+		this.setDimensionComponent(lblAngleZ, dimLbl);
 
-		txtf_AngleZ = new JTextField("0.000");
-		this.setDimensionComponent(txtf_AngleZ, dim_txtf);
+		txtfAngleZ = new JTextField("0.000");
+		this.setDimensionComponent(txtfAngleZ, dimTxtf);
 
 		FlowLayout flow1;
 		flow1 = new FlowLayout();
@@ -855,16 +926,16 @@ public class NodeAttributesDialog extends JDialog implements ActionListener {
 		JPanel panelC1 = new JPanel();
 		this.setDimensionComponent(panelC1, dimPanelC1);
 		panelC1.setLayout(flow1);
-		panelC1.add(lbl_AngleX);
-		panelC1.add(lbl_AngleY);
-		panelC1.add(lbl_AngleZ);
+		panelC1.add(lblAngleX);
+		panelC1.add(lblAngleY);
+		panelC1.add(lblAngleZ);
 
 		JPanel panelC2 = new JPanel();
 		this.setDimensionComponent(panelC2, dimPanelC2);
 		panelC2.setLayout(flow1);
-		panelC2.add(txtf_AngleX);
-		panelC2.add(txtf_AngleY);
-		panelC2.add(txtf_AngleZ);
+		panelC2.add(txtfAngleX);
+		panelC2.add(txtfAngleY);
+		panelC2.add(txtfAngleZ);
 
 		ImageIcon img = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/NodeAngle64.gif"));
 		panelAngle.add(getImagePanel(img));
@@ -876,7 +947,11 @@ public class NodeAttributesDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
-	/** Returns a panel with a image. */
+	/** 
+	 * Returns a panel with a image.
+	 * @param img The ImageIcon
+	 * @return panelImage
+	 */
 	private JPanel getImagePanel(ImageIcon img) {
 		JPanel panelImage = new JPanel();
 		this.setDimensionComponent(panelImage, dimPanelImg);
@@ -889,6 +964,10 @@ public class NodeAttributesDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
+	/**
+	 * Returns the panel buttons.
+	 * @return panelButtons
+	 */
 	private JPanel getPanelButtons() {
 		btnOk = new JButton(bundle.getString("btnOk"));
 		this.setDimensionComponent(btnOk, dimButtons);
@@ -915,7 +994,11 @@ public class NodeAttributesDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
-	/** Sets the dimensions for the components. */
+	/** 
+	 * Sets the dimensions for the components. 
+	 * @param comp The Component
+	 * @param dim The Dimension
+	 */
 	private void setDimensionComponent(Component comp, Dimension dim) {
 		comp.setSize(dim);
 		comp.setPreferredSize(dim);
@@ -925,56 +1008,59 @@ public class NodeAttributesDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
-	/** Returns the option_button. */
+	/** 
+	 * Returns the option_button. 
+	 * @return optionButton
+	 */
 	public int getOptionButton() {
 		return this.optionButton;
 	}
 
 // ****************************************************************************
 
-	/** The actionPerformed method. */
+	/** {@inheritDoc} */
 	public void actionPerformed(ActionEvent e) {
 
 		if (e.getSource() == btnOk) {
 			try {
-				Rdx = restraintRdx.isSelected();
-				Rdy = restraintRdy.isSelected();
-				Rdz = restraintRdz.isSelected();
-				Rrx = restraintRrx.isSelected();
-				Rry = restraintRry.isSelected();
-				Rrz = restraintRrz.isSelected();
+				rdx = restraintRdx.isSelected();
+				rdy = restraintRdy.isSelected();
+				rdz = restraintRdz.isSelected();
+				rrx = restraintRrx.isSelected();
+				rry = restraintRry.isSelected();
+				rrz = restraintRrz.isSelected();
 
-				AngX = Double.valueOf(this.txtf_AngleX.getText());
-				AngY = Double.valueOf(this.txtf_AngleY.getText());
-				AngZ = Double.valueOf(this.txtf_AngleZ.getText());
+				angX = Double.valueOf(this.txtfAngleX.getText());
+				angY = Double.valueOf(this.txtfAngleY.getText());
+				angZ = Double.valueOf(this.txtfAngleZ.getText());
 
-				Kx = Double.valueOf(this.txtf_Kx.getText());
-				Ky = Double.valueOf(this.txtf_Ky.getText());
-				Kz = Double.valueOf(this.txtf_Kz.getText());
-				Krx = Double.valueOf(this.txtf_Krx.getText());
-				Kry = Double.valueOf(this.txtf_Kry.getText());
-				Krz = Double.valueOf(this.txtf_Krz.getText());
+				kx = Double.valueOf(this.txtfKx.getText());
+				ky = Double.valueOf(this.txtfKy.getText());
+				kz = Double.valueOf(this.txtfKz.getText());
+				krx = Double.valueOf(this.txtfKrx.getText());
+				kry = Double.valueOf(this.txtfKry.getText());
+				krz = Double.valueOf(this.txtfKrz.getText());
 
-				Dx = Double.valueOf(this.txtf_Dx.getText());
-				Dy = Double.valueOf(this.txtf_Dy.getText());
-				Dz = Double.valueOf(this.txtf_Dz.getText());
-				Rx = Double.valueOf(this.txtf_Rx.getText());
-				Ry = Double.valueOf(this.txtf_Ry.getText());
-				Rz = Double.valueOf(this.txtf_Rz.getText());
+				dx = Double.valueOf(this.txtfDx.getText());
+				dy = Double.valueOf(this.txtfDy.getText());
+				dz = Double.valueOf(this.txtfDz.getText());
+				rx = Double.valueOf(this.txtfRx.getText());
+				ry = Double.valueOf(this.txtfRy.getText());
+				rz = Double.valueOf(this.txtfRz.getText());
 
-				Msx = Double.valueOf(this.txtf_Msx.getText());
-				Msy = Double.valueOf(this.txtf_Msy.getText());
-				Msz = Double.valueOf(this.txtf_Msz.getText());
-				Msrx = Double.valueOf(this.txtf_Msrx.getText());
-				Msry = Double.valueOf(this.txtf_Msry.getText());
-				Msrz = Double.valueOf(this.txtf_Msrz.getText());
+				msx = Double.valueOf(this.txtfMsx.getText());
+				msy = Double.valueOf(this.txtfMsy.getText());
+				msz = Double.valueOf(this.txtfMsz.getText());
+				msrx = Double.valueOf(this.txtfMsrx.getText());
+				msry = Double.valueOf(this.txtfMsry.getText());
+				msrz = Double.valueOf(this.txtfMsrz.getText());
 
-				Cx = Double.valueOf(this.txtf_Cx.getText());
-				Cy = Double.valueOf(this.txtf_Cy.getText());
-				Cz = Double.valueOf(this.txtf_Cz.getText());
-				Crx = Double.valueOf(this.txtf_Crx.getText());
-				Cry = Double.valueOf(this.txtf_Cry.getText());
-				Crz = Double.valueOf(this.txtf_Crz.getText());
+				cx = Double.valueOf(this.txtfCx.getText());
+				cy = Double.valueOf(this.txtfCy.getText());
+				cz = Double.valueOf(this.txtfCz.getText());
+				crx = Double.valueOf(this.txtfCrx.getText());
+				cry = Double.valueOf(this.txtfCry.getText());
+				crz = Double.valueOf(this.txtfCrz.getText());
 
 	    		intFrame.setFemModel(null);
 	    		intFrame.updateMenuAndToolBarModel();
@@ -987,10 +1073,573 @@ public class NodeAttributesDialog extends JDialog implements ActionListener {
 				JOptionPane.showMessageDialog(this, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
 				this.setVisible(true);
 			}
+		} else if (e.getSource() == restraintRdx) {
+			txtfKx.setText(nf.format(0.0));
+			txtfMsx.setText(nf.format(0.0));
+			txtfCx.setText(nf.format(0.0));
+			
+			if (restraintRdx.isSelected()) {
+				txtfKx.setEnabled(false);
+				txtfMsx.setEnabled(false);
+				txtfCx.setEnabled(false);
+			} else {
+				txtfKx.setEnabled(true);
+				txtfMsx.setEnabled(true);
+				txtfCx.setEnabled(true);
+			}
+		} else if (e.getSource() == restraintRdy) {
+			txtfKy.setText(nf.format(0.0));
+			txtfMsy.setText(nf.format(0.0));
+			txtfCy.setText(nf.format(0.0));
+			
+			if (restraintRdy.isSelected()) {
+				txtfKy.setEnabled(false);
+				txtfMsy.setEnabled(false);
+				txtfCy.setEnabled(false);
+			} else {
+				txtfKy.setEnabled(true);
+				txtfMsy.setEnabled(true);
+				txtfCy.setEnabled(true);
+			}
+		} else if (e.getSource() == restraintRdz) {
+			txtfKz.setText(nf.format(0.0));
+			txtfMsz.setText(nf.format(0.0));
+			txtfCz.setText(nf.format(0.0));
+			
+			if (restraintRdz.isSelected()) {
+				txtfKz.setEnabled(false);
+				txtfMsz.setEnabled(false);
+				txtfCz.setEnabled(false);
+			} else {
+				txtfKz.setEnabled(true);
+				txtfMsz.setEnabled(true);
+				txtfCz.setEnabled(true);
+			}
+		} else if (e.getSource() == restraintRrx) {
+			txtfKrx.setText(nf.format(0.0));
+			txtfMsrx.setText(nf.format(0.0));
+			txtfCrx.setText(nf.format(0.0));
+			
+			if (restraintRrx.isSelected()) {
+				txtfKrx.setEnabled(false);
+				txtfMsrx.setEnabled(false);
+				txtfCrx.setEnabled(false);
+			} else {
+				txtfKrx.setEnabled(true);
+				txtfMsrx.setEnabled(true);
+				txtfCrx.setEnabled(true);
+			}	
+		} else if (e.getSource() == restraintRry) {
+			txtfKry.setText(nf.format(0.0));
+			txtfMsry.setText(nf.format(0.0));
+			txtfCry.setText(nf.format(0.0));
+			
+			if (restraintRry.isSelected()) {
+				txtfKry.setEnabled(false);
+				txtfMsry.setEnabled(false);
+				txtfCry.setEnabled(false);
+			} else {
+				txtfKry.setEnabled(true);
+				txtfMsry.setEnabled(true);
+				txtfCry.setEnabled(true);
+			}	
+		} else if (e.getSource() == restraintRrz) {
+			txtfKrz.setText(nf.format(0.0));
+			txtfMsrz.setText(nf.format(0.0));
+			txtfCrz.setText(nf.format(0.0));
+			
+			if (restraintRrz.isSelected()) {
+				txtfKrz.setEnabled(false);
+				txtfMsrz.setEnabled(false);
+				txtfCrz.setEnabled(false);
+			} else {
+				txtfKrz.setEnabled(true);
+				txtfMsrz.setEnabled(true);
+				txtfCrz.setEnabled(true);
+			}			
 		} else {
 			this.optionButton = CANCEL_OPTION;
 			this.setVisible(false);
 		}
+	}
+
+//  ****************************************************************************
+	
+	/** {@inheritDoc} */
+	public void stateChanged(ChangeEvent event) {
+		//if (tabbedPane.getSelectedIndex() == 0) {
+		//} 
+	}	
+
+//  ****************************************************************************
+	
+	/**
+	 * @return the rdx
+	 */
+	public boolean isRdx() {
+		return rdx;
+	}
+
+	/**
+	 * @param rdx the rdx to set
+	 */
+	public void setRdx(boolean rdx) {
+		this.rdx = rdx;
+	}
+
+	/**
+	 * @return the rdy
+	 */
+	public boolean isRdy() {
+		return rdy;
+	}
+
+	/**
+	 * @param rdy the rdy to set
+	 */
+	public void setRdy(boolean rdy) {
+		this.rdy = rdy;
+	}
+
+	/**
+	 * @return the rdz
+	 */
+	public boolean isRdz() {
+		return rdz;
+	}
+
+	/**
+	 * @param rdz the rdz to set
+	 */
+	public void setRdz(boolean rdz) {
+		this.rdz = rdz;
+	}
+
+	/**
+	 * @return the rrx
+	 */
+	public boolean isRrx() {
+		return rrx;
+	}
+
+	/**
+	 * @param rrx the rrx to set
+	 */
+	public void setRrx(boolean rrx) {
+		this.rrx = rrx;
+	}
+
+	/**
+	 * @return the rry
+	 */
+	public boolean isRry() {
+		return rry;
+	}
+
+	/**
+	 * @param rry the rry to set
+	 */
+	public void setRry(boolean rry) {
+		this.rry = rry;
+	}
+
+	/**
+	 * @return the rrz
+	 */
+	public boolean isRrz() {
+		return rrz;
+	}
+
+	/**
+	 * @param rrz the rrz to set
+	 */
+	public void setRrz(boolean rrz) {
+		this.rrz = rrz;
+	}
+
+	/**
+	 * @return the angX
+	 */
+	public double getAngX() {
+		return angX;
+	}
+
+	/**
+	 * @param angX the angX to set
+	 */
+	public void setAngX(double angX) {
+		this.angX = angX;
+	}
+
+	/**
+	 * @return the angY
+	 */
+	public double getAngY() {
+		return angY;
+	}
+
+	/**
+	 * @param angY the angY to set
+	 */
+	public void setAngY(double angY) {
+		this.angY = angY;
+	}
+
+	/**
+	 * @return the angZ
+	 */
+	public double getAngZ() {
+		return angZ;
+	}
+
+	/**
+	 * @param angZ the angZ to set
+	 */
+	public void setAngZ(double angZ) {
+		this.angZ = angZ;
+	}
+
+	/**
+	 * @return the kx
+	 */
+	public double getKx() {
+		return kx;
+	}
+
+	/**
+	 * @param kx the kx to set
+	 */
+	public void setKx(double kx) {
+		this.kx = kx;
+	}
+
+	/**
+	 * @return the ky
+	 */
+	public double getKy() {
+		return ky;
+	}
+
+	/**
+	 * @param ky the ky to set
+	 */
+	public void setKy(double ky) {
+		this.ky = ky;
+	}
+
+	/**
+	 * @return the kz
+	 */
+	public double getKz() {
+		return kz;
+	}
+
+	/**
+	 * @param kz the kz to set
+	 */
+	public void setKz(double kz) {
+		this.kz = kz;
+	}
+
+	/**
+	 * @return the krx
+	 */
+	public double getKrx() {
+		return krx;
+	}
+
+	/**
+	 * @param krx the krx to set
+	 */
+	public void setKrx(double krx) {
+		this.krx = krx;
+	}
+
+	/**
+	 * @return the kry
+	 */
+	public double getKry() {
+		return kry;
+	}
+
+	/**
+	 * @param kry the kry to set
+	 */
+	public void setKry(double kry) {
+		this.kry = kry;
+	}
+
+	/**
+	 * @return the krz
+	 */
+	public double getKrz() {
+		return krz;
+	}
+
+	/**
+	 * @param krz the krz to set
+	 */
+	public void setKrz(double krz) {
+		this.krz = krz;
+	}
+
+	/**
+	 * @return the dx
+	 */
+	public double getDx() {
+		return dx;
+	}
+
+	/**
+	 * @param dx the dx to set
+	 */
+	public void setDx(double dx) {
+		this.dx = dx;
+	}
+
+	/**
+	 * @return the dy
+	 */
+	public double getDy() {
+		return dy;
+	}
+
+	/**
+	 * @param dy the dy to set
+	 */
+	public void setDy(double dy) {
+		this.dy = dy;
+	}
+
+	/**
+	 * @return the dz
+	 */
+	public double getDz() {
+		return dz;
+	}
+
+	/**
+	 * @param dz the dz to set
+	 */
+	public void setDz(double dz) {
+		this.dz = dz;
+	}
+
+	/**
+	 * @return the rx
+	 */
+	public double getRx() {
+		return rx;
+	}
+
+	/**
+	 * @param rx the rx to set
+	 */
+	public void setRx(double rx) {
+		this.rx = rx;
+	}
+
+	/**
+	 * @return the ry
+	 */
+	public double getRy() {
+		return ry;
+	}
+
+	/**
+	 * @param ry the ry to set
+	 */
+	public void setRy(double ry) {
+		this.ry = ry;
+	}
+
+	/**
+	 * @return the rz
+	 */
+	public double getRz() {
+		return rz;
+	}
+
+	/**
+	 * @param rz the rz to set
+	 */
+	public void setRz(double rz) {
+		this.rz = rz;
+	}
+
+	/**
+	 * @return the msx
+	 */
+	public double getMsx() {
+		return msx;
+	}
+
+	/**
+	 * @param msx the msx to set
+	 */
+	public void setMsx(double msx) {
+		this.msx = msx;
+	}
+
+	/**
+	 * @return the msy
+	 */
+	public double getMsy() {
+		return msy;
+	}
+
+	/**
+	 * @param msy the msy to set
+	 */
+	public void setMsy(double msy) {
+		this.msy = msy;
+	}
+
+	/**
+	 * @return the msz
+	 */
+	public double getMsz() {
+		return msz;
+	}
+
+	/**
+	 * @param msz the msz to set
+	 */
+	public void setMsz(double msz) {
+		this.msz = msz;
+	}
+
+	/**
+	 * @return the msrx
+	 */
+	public double getMsrx() {
+		return msrx;
+	}
+
+	/**
+	 * @param msrx the msrx to set
+	 */
+	public void setMsrx(double msrx) {
+		this.msrx = msrx;
+	}
+
+	/**
+	 * @return the msry
+	 */
+	public double getMsry() {
+		return msry;
+	}
+
+	/**
+	 * @param msry the msry to set
+	 */
+	public void setMsry(double msry) {
+		this.msry = msry;
+	}
+
+	/**
+	 * @return the msrz
+	 */
+	public double getMsrz() {
+		return msrz;
+	}
+
+	/**
+	 * @param msrz the msrz to set
+	 */
+	public void setMsrz(double msrz) {
+		this.msrz = msrz;
+	}
+
+	/**
+	 * @return the cx
+	 */
+	public double getCx() {
+		return cx;
+	}
+
+	/**
+	 * @param cx the cx to set
+	 */
+	public void setCx(double cx) {
+		this.cx = cx;
+	}
+
+	/**
+	 * @return the cy
+	 */
+	public double getCy() {
+		return cy;
+	}
+
+	/**
+	 * @param cy the cy to set
+	 */
+	public void setCy(double cy) {
+		this.cy = cy;
+	}
+
+	/**
+	 * @return the cz
+	 */
+	public double getCz() {
+		return cz;
+	}
+
+	/**
+	 * @param cz the cz to set
+	 */
+	public void setCz(double cz) {
+		this.cz = cz;
+	}
+
+	/**
+	 * @return the crx
+	 */
+	public double getCrx() {
+		return crx;
+	}
+
+	/**
+	 * @param crx the crx to set
+	 */
+	public void setCrx(double crx) {
+		this.crx = crx;
+	}
+
+	/**
+	 * @return the cry
+	 */
+	public double getCry() {
+		return cry;
+	}
+
+	/**
+	 * @param cry the cry to set
+	 */
+	public void setCry(double cry) {
+		this.cry = cry;
+	}
+
+	/**
+	 * @return the crz
+	 */
+	public double getCrz() {
+		return crz;
+	}
+
+	/**
+	 * @param crz the crz to set
+	 */
+	public void setCrz(double crz) {
+		this.crz = crz;
+	}
+
+	/**
+	 * @return the tabbedPane
+	 */
+	public JTabbedPane getTabbedPane() {
+		return tabbedPane;
 	}
 
 // ****************************************************************************

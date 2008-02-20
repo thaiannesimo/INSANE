@@ -35,7 +35,7 @@ import br.ufmg.dees.insane.commons.view.ViewState;
  * This class defines the ViewState.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 08/10/2007
- * @version 20/12/2007
+ * @version 20/02/2008
  */
 public class PrepViewState extends ViewState implements Serializable {
 

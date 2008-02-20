@@ -90,6 +90,7 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.command.ElementAttributesCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ElementLineLoadsCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ElementPointLoadsCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ExitCommand;
+import br.ufmg.dees.insane.ui.rich.mesh.view.command.FramedElemAttrCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.HideSelectedCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.InquiryCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ListElementsCommand;
@@ -102,7 +103,6 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.command.ModelMaterialListCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.NewViewCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.NodalLoadsCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.NodeAttributesCommand;
-import br.ufmg.dees.insane.ui.rich.mesh.view.command.NotImplementedCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.OpenMeshCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.RemoveBoundaryCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.SaveFileAsCommand;
@@ -151,7 +151,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	
 	private static DecimalField	dcfAngIncr				= new DecimalField();
 
-	private Command				cmdInformation			= new NotImplementedCommand(this);
+	//private Command				cmdInformation			= new NotImplementedCommand(this);
 
 	// File Commands
 	private Command				cmdOpenMesh				= new OpenMeshCommand(this);
@@ -253,7 +253,11 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	private Command				cmdCheckData			= new CheckDataCommand(this);
 	private Command				cmdBuildFemModel		= new MakeFemModelCommand(this);
 	
-
+	private Command				cmdTempChanges			= new FramedElemAttrCommand(this, 0);
+	private Command				cmdLiberations			= new FramedElemAttrCommand(this, 1);
+	private Command				cmdPreStrains			= new FramedElemAttrCommand(this, 2);
+	private Command				cmdIniEqNodalForces		= new FramedElemAttrCommand(this, 3);
+	
 // ****************************************************************************
 // Menu Itens
 // ****************************************************************************
@@ -1503,19 +1507,19 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 		itemEAreaLoads.addActionListener(this);
 		
 		menuElement.add(itemETempChanges);
-		itemETempChanges.setCommand(cmdInformation); // elmTempChangesCmd);
+		itemETempChanges.setCommand(cmdTempChanges);
 		itemETempChanges.addActionListener(this);
 
 		menuElement.add(itemELiberations);
-		itemELiberations.setCommand(cmdInformation); // elmLiberationsCmd);
+		itemELiberations.setCommand(cmdLiberations);
 		itemELiberations.addActionListener(this);
 
 		menuElement.add(itemEPreStrains);
-		itemEPreStrains.setCommand(cmdInformation); // elmPreStrainsCmd);
+		itemEPreStrains.setCommand(cmdPreStrains);
 		itemEPreStrains.addActionListener(this);
 
 		menuElement.add(itemEIniEqNForce);
-		itemEIniEqNForce.setCommand(cmdInformation); // elmIniEqNodalForcesCmd);
+		itemEIniEqNForce.setCommand(cmdIniEqNodalForces);
 		itemEIniEqNForce.addActionListener(this);
 
 		return menuElement;
@@ -1726,25 +1730,25 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 		elmToolBar.add(btnTempChanges);
 		setDimensionButtons(btnTempChanges);
 		btnTempChanges.removeListeners();
-		btnTempChanges.setCommand(cmdInformation); // btnTempChangesCmd);
+		btnTempChanges.setCommand(cmdTempChanges);
 		btnTempChanges.addActionListener(this);
 
 		elmToolBar.add(btnLiberations);
 		setDimensionButtons(btnLiberations);
 		btnLiberations.removeListeners();
-		btnLiberations.setCommand(cmdInformation); // btnLiberationsCmd);
+		btnLiberations.setCommand(cmdLiberations);
 		btnLiberations.addActionListener(this);
 
 		elmToolBar.add(btnPreStrains);
 		setDimensionButtons(btnPreStrains);
 		btnPreStrains.removeListeners();
-		btnPreStrains.setCommand(cmdInformation); // btnPreStrainsCmd);
+		btnPreStrains.setCommand(cmdPreStrains);
 		btnPreStrains.addActionListener(this);
 
 		elmToolBar.add(btnIniEqNForce);
 		setDimensionButtons(btnIniEqNForce);
 		btnIniEqNForce.removeListeners();
-		btnIniEqNForce.setCommand(cmdInformation); // btnIniEqNodalForcesCmd);
+		btnIniEqNForce.setCommand(cmdIniEqNodalForces); 
 		btnIniEqNForce.addActionListener(this);
 
 		return elmToolBar;

@@ -43,6 +43,7 @@ import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
  * This command sets the restraints to selected nodes.
  * @author Ferreira, Reginaldo, & Pitangueira, Roque
  * @since 12/09/2007
+ * @version 20/02/2009
  */
 public class NodeAttributesCommand implements Command, Cloneable {
 
@@ -92,54 +93,54 @@ public class NodeAttributesCommand implements Command, Cloneable {
 					Vertex vertex = vertexList.get(i);
 
 					BooleanPointValues bpv = new BooleanPointValues();
-					bpv.addPointValue(dlg.Rdx);
-					bpv.addPointValue(dlg.Rdy);
-					bpv.addPointValue(dlg.Rdz);
-					bpv.addPointValue(dlg.Rrx);
-					bpv.addPointValue(dlg.Rry);
-					bpv.addPointValue(dlg.Rrz);
+					bpv.addPointValue(dlg.isRdx());
+					bpv.addPointValue(dlg.isRdy());
+					bpv.addPointValue(dlg.isRdz());
+					bpv.addPointValue(dlg.isRrx());
+					bpv.addPointValue(dlg.isRry());
+					bpv.addPointValue(dlg.isRrz());
 					vertex.setValue("RESTRAINTS", bpv);
 
 					DoublePointValues dpv = new DoublePointValues();
-					dpv.addPointValue(dlg.Dx);
-					dpv.addPointValue(dlg.Dy);
-					dpv.addPointValue(dlg.Dz);
-					dpv.addPointValue(dlg.Rx);
-					dpv.addPointValue(dlg.Ry);
-					dpv.addPointValue(dlg.Rz);
+					dpv.addPointValue(dlg.getDx());
+					dpv.addPointValue(dlg.getDy());
+					dpv.addPointValue(dlg.getDz());
+					dpv.addPointValue(dlg.getRx());
+					dpv.addPointValue(dlg.getRy());
+					dpv.addPointValue(dlg.getRz());
 					vertex.setValue("PRE_STATE_VARIABLE", dpv);
 
 					dpv = new DoublePointValues();
-					dpv.addPointValue(dlg.Msx);
-					dpv.addPointValue(dlg.Msy);
-					dpv.addPointValue(dlg.Msz);
-					dpv.addPointValue(dlg.Msrx);
-					dpv.addPointValue(dlg.Msry);
-					dpv.addPointValue(dlg.Msrz);
+					dpv.addPointValue(dlg.getMsx());
+					dpv.addPointValue(dlg.getMsy());
+					dpv.addPointValue(dlg.getMsz());
+					dpv.addPointValue(dlg.getMsrx());
+					dpv.addPointValue(dlg.getMsry());
+					dpv.addPointValue(dlg.getMsrz());
 					vertex.setValue("COEFFICIENTS_A", dpv);
 
 					dpv = new DoublePointValues();
-					dpv.addPointValue(dlg.Cx);
-					dpv.addPointValue(dlg.Cy);
-					dpv.addPointValue(dlg.Cz);
-					dpv.addPointValue(dlg.Crx);
-					dpv.addPointValue(dlg.Cry);
-					dpv.addPointValue(dlg.Crz);
+					dpv.addPointValue(dlg.getCx());
+					dpv.addPointValue(dlg.getCy());
+					dpv.addPointValue(dlg.getCz());
+					dpv.addPointValue(dlg.getCrx());
+					dpv.addPointValue(dlg.getCry());
+					dpv.addPointValue(dlg.getCrz());
 					vertex.setValue("COEFFICIENTS_B", dpv);
 
 					dpv = new DoublePointValues();
-					dpv.addPointValue(dlg.Kx);
-					dpv.addPointValue(dlg.Ky);
-					dpv.addPointValue(dlg.Kz);
-					dpv.addPointValue(dlg.Krx);
-					dpv.addPointValue(dlg.Kry);
-					dpv.addPointValue(dlg.Krz);
+					dpv.addPointValue(dlg.getKx());
+					dpv.addPointValue(dlg.getKy());
+					dpv.addPointValue(dlg.getKz());
+					dpv.addPointValue(dlg.getKrx());
+					dpv.addPointValue(dlg.getKry());
+					dpv.addPointValue(dlg.getKrz());
 					vertex.setValue("COEFFICIENTS_C", dpv);
 
 					dpv = new DoublePointValues();
-					dpv.addPointValue(dlg.AngX);
-					dpv.addPointValue(dlg.AngY);
-					dpv.addPointValue(dlg.AngZ);
+					dpv.addPointValue(dlg.getAngX());
+					dpv.addPointValue(dlg.getAngY());
+					dpv.addPointValue(dlg.getAngZ());
 					vertex.setValue("ANGLE", dpv);
 
 				} // for

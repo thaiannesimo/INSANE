@@ -559,11 +559,11 @@ public class UiRichPrep extends ListResourceBundle {
 		// Node Attributes Dialog
 		{"dlgNodeAttr_msg0", "Node Attributes"},
 		{"dlgNodeAttr_msg1", "Restraints"},
-		{"dlgNodeAttr_msg2", "Angle"},
-		{"dlgNodeAttr_msg3", "Spring"},
-		{"dlgNodeAttr_msg4", "Pre Displacements"},
-		{"dlgNodeAttr_msg5", "Mass"},
-		{"dlgNodeAttr_msg6", "Constraints"},
+		{"dlgNodeAttr_msg2", "Spring"},
+		{"dlgNodeAttr_msg3", "Mass"},
+		{"dlgNodeAttr_msg4", "Constraints"},
+		{"dlgNodeAttr_msg5", "Pre Displacements"},
+		{"dlgNodeAttr_msg6", "Angle"},
 		{"dlgNodeAttr_msg7", "Restraints displacement at X direction"},
 		{"dlgNodeAttr_msg8", "Restraints displacement at Y direction"},
 		{"dlgNodeAttr_msg9", "Restraints displacement at Z direction"},
@@ -1155,6 +1155,10 @@ public class UiRichPrep extends ListResourceBundle {
 	{"cmdElemAttributes_msg8", "Defined by layer"},
 	{"cmdElemAttributes_msg9", "Cross sections wasn't defined in the model yet."},
 	{"cmdElemAttributes_msg10", "Constitutive Model"},
+	{"cmdElemAttributes_msg11", "Temperature changes"},
+	{"cmdElemAttributes_msg12", "Liberations at extremities"},
+	{"cmdElemAttributes_msg13", "Pre-Strains"},
+	{"cmdElemAttributes_msg14", "Initial equivalent nodal forces"},
 	
 	// Make FemModelCommand
 	{"cmdMakeFEM_msg1", "The Finite Elements Model was created." 

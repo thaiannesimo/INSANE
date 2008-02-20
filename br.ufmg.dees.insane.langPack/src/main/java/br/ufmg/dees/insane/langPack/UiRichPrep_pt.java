@@ -558,11 +558,11 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		// Node Attributes Dialog
 		{"dlgNodeAttr_msg0", "Atributos dos N\u00f3s"},
 		{"dlgNodeAttr_msg1", "Restri\u00e7\u00f5es"},
-		{"dlgNodeAttr_msg2", "\u00c2ngulo"},
-		{"dlgNodeAttr_msg3", "Mola"},
-		{"dlgNodeAttr_msg4", "Desloc Prescritos"},
-		{"dlgNodeAttr_msg5", "Massa"},
-		{"dlgNodeAttr_msg6", "Amortecimento"},
+		{"dlgNodeAttr_msg2", "Mola"},
+		{"dlgNodeAttr_msg3", "Massa"},
+		{"dlgNodeAttr_msg4", "Amortecimento"},
+		{"dlgNodeAttr_msg5", "Desloc Prescritos"},
+		{"dlgNodeAttr_msg6", "\u00c2ngulo"},
 		{"dlgNodeAttr_msg7", "Impedir deslocamento na dire\u00e7\u00e3o do eixo X"},
 		{"dlgNodeAttr_msg8", "Impedir deslocamento na dire\u00e7\u00e3o do eixo Y"},
 		{"dlgNodeAttr_msg9", "Impedir deslocamento na dire\u00e7\u00e3o do eixo Z"},
@@ -1163,6 +1163,10 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"cmdElemAttributes_msg8", "Definido por camada"},
 		{"cmdElemAttributes_msg9", "Se\u00e7\u00f5es transversais ainda n\u00e3o foram definidas no modelo."},
 		{"cmdElemAttributes_msg10", "Modelo Constitutivo"},
+		{"cmdElemAttributes_msg11", "Varia\u00e7\u00e3o de temperatura"},
+		{"cmdElemAttributes_msg12", "Libera\u00e7\u00e3o nas extremidades"},
+		{"cmdElemAttributes_msg13", "Deforma\u00e7\u00f5es preescritas"},
+		{"cmdElemAttributes_msg14", "For\u00e7a nodal equivalente"},
 		
 		// Make FemModelCommand
 		{"cmdMakeFEM_msg1", "O Modelo de Elementos Finitos foi criado." 
