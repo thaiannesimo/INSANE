@@ -167,7 +167,11 @@ public class InsaneStepConsoleWriter extends JFrame implements Observer {
 			if (cont == 0) {
 				s += "Static Equilibrium Path \n\n";
 			}
-
+			
+			if (((StaticEquilibriumPath) arg).getStep().getLabel() == 0) {
+				s += "File \"" + PersistenceAsXML.getFileName() + "-STEP-" + nbStep + "\" successfully saved.\n\n";
+			}
+			
 			s += "STEP-" + nbStep;
 			s += "\tLOAD FACTOR=" + String.valueOf(fmt.format(((StaticEquilibriumPath) arg).getStep().getLoadFactorTotal()));
 			s += "\tITERATION-" + String.valueOf(fmt2.format(((StaticEquilibriumPath) arg).getStep().getCurrentIteration()));

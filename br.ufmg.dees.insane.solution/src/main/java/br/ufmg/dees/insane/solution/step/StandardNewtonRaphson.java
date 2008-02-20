@@ -538,5 +538,13 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 	public void setConstantLoad(IVector constantLoad) {
 		this.constantLoad = constantLoad;
 	}
+
+	/** {@inheritDoc} */
+	@Override
+	public void update() {
+		this.hasChanged();
+		this.setChanged();
+		this.notifyObservers();
+	}
 	
 }

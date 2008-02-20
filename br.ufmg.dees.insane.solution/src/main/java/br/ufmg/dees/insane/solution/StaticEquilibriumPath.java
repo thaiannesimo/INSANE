@@ -55,6 +55,15 @@ public class StaticEquilibriumPath extends EquilibriumPath {
 		step.setIterativeStrategy(iterativeStrategy[cont]);
 		
 		System.out.println("Solving for Load Combination " + loadCombination.getLabel());
+		
+		//Persisting initial conditions
+		step.getAssembler().setXp();
+		this.setCurrentStep(0);
+		step.setLabel(this.getCurrentStep());
+		step.update();
+		step.getAssembler().update();
+		this.setCurrentStep(1);
+		
 		step.getAssembler().addLoading(loadCombination);
 
 		this.step.setProportionalLoad(this.getAssembler().setProportionalLoad());

@@ -337,4 +337,12 @@ public class ModifiedNewtonRaphson extends Observable implements Step, Cloneable
 		this.constantLoad = constantLoad;
 	}
 	
+	/** {@inheritDoc} */
+	@Override
+	public void update() {
+		this.hasChanged();
+		this.setChanged();
+		this.notifyObservers();
+	}
+	
 }

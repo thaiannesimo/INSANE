@@ -204,6 +204,11 @@ public interface Step {
 	public abstract void addObserver(Observer arg0);
 
 	/**
+	 * Updates this Step.
+	 */
+	public abstract void update();
+	
+	/**
 	 * @param proportionalLoad the proportionalLoad to set
 	 */
 	public void setProportionalLoad(IVector proportionalLoad);
@@ -212,5 +217,5 @@ public interface Step {
 	 * @param constantLoad the constantLoad to set
 	 */
 	public void setConstantLoad(IVector constantLoad);
-
+	
 }
