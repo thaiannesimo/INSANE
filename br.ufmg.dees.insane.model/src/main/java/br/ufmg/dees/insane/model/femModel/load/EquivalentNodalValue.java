@@ -38,7 +38,8 @@ import br.ufmg.dees.insane.util.IVector;
  * A class to obtain the equivalente nodal values associated with a dual value prescribed in an element.
  * @author Samuel Penna, Roque Pitangueira
  * @since October 2007, last modified October 2007
- * @see Element, ElementLoad
+ * @see Element
+ * @see ElementLoad
  */
 public abstract class EquivalentNodalValue {
 
@@ -61,9 +62,6 @@ public abstract class EquivalentNodalValue {
 	 * @return A vector with the Equivalente Nodal value
 	 */
 	public IVector getEquivalentNodalValues() {
-
-		//int ngdl = this.element.getIncidence().get(0).getNumberOfDegreesOfFreedom();
-		//int nNos = this.element.getIncidence().size();
 
 		IVector feq = new IVector(this.element.getNumberOfDegreesOfFreedom());
 		feq.zero();

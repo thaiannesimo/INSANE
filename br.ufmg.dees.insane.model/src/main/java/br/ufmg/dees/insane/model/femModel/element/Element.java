@@ -421,14 +421,17 @@ public abstract class Element implements java.io.Serializable {
 	 * @return The cartesian nodal coordinates vector.
 	 */
 	public IVector getCartesianNodalCoordsVector() {
+		//IVector elmNodeCoords = new IVector(this.getAnalysisModel().getDominion() * this.getIncidence().size());
 		IVector elmNodeCoords = new IVector(3 * this.getIncidence().size());
 		ListIterator<ElementNode> nodes = incidence.listIterator();
 		int j = 0;
 		while (nodes.hasNext()) {
 			ElementNode node = nodes.next();
+			//for (int i = 0; i < this.getAnalysisModel().getDominion(); i++) {
 			for (int i = 0; i < 3; i++) {
 				elmNodeCoords.setElement(i + j, node.getCoords()[i]);
 			}
+			//j = j + this.getAnalysisModel().getDominion();
 			j = j + 3;
 		}
 		return (elmNodeCoords);
@@ -457,14 +460,17 @@ public abstract class Element implements java.io.Serializable {
 	 * @return The cartesian nodal coordinates vector.
 	 */
 	public IVector getUpdatedCartesianNodalCoordsVector() {
+		//IVector elmNodeCoords = new IVector(this.getAnalysisModel().getDominion() * this.getIncidence().size());
 		IVector elmNodeCoords = new IVector(3 * this.getIncidence().size());
 		ListIterator<ElementNode> nodes = incidence.listIterator();
 		int j = 0;
 		while (nodes.hasNext()) {
 			ElementNode node = nodes.next();
+			//for (int i = 0; i < this.getAnalysisModel().getDominion(); i++) {
 			for (int i = 0; i < 3; i++) {
 				elmNodeCoords.setElement(i + j, node.getCoords()[i] + node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i));
 			}
+			//j = j + this.getAnalysisModel().getDominion();
 			j = j + 3;
 		}
 		return (elmNodeCoords);
@@ -475,12 +481,13 @@ public abstract class Element implements java.io.Serializable {
 	 * @return The cartesian nodal displacements matrix.
 	 */
 	public IMatrix getCartesianNodalDisplacementsMatrix() {
-		IMatrix cN = new IMatrix(this.getIncidence().size(), this.getNumberOfDegreesOfFreedom());
+		IMatrix cN = new IMatrix(this.getIncidence().size(), this.getAnalysisModel().getDOFLabels(1).get(0).getSize());
+		cN.setZero();
 		ListIterator<ElementNode> nds = this.getIncidence().listIterator();
 		int position = 0;
 		while (nds.hasNext()) {
 			Node node = nds.next();
-			for (int i = 0; i < this.getNumberOfDegreesOfFreedom(); i++) {
+			for (int i = 0; i < cN.getNumCol(); i++) {			
 				cN.setElement((position), i, node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i));
 			}
 			position++;
@@ -494,14 +501,15 @@ public abstract class Element implements java.io.Serializable {
 	 */
 	public IVector getCartesianNodalDisplacementsVector() {
 		IVector elmNodeDisp = new IVector(this.getNumberOfDegreesOfFreedom());
+		int ndfPerNode = this.getAnalysisModel().getDOFLabels(1).get(0).getSize();
 		ListIterator<ElementNode> nodes = incidence.listIterator();
 		int j = 0;
 		while (nodes.hasNext()) {
 			ElementNode node = nodes.next();
-			for (int i = 0; i < this.getNumberOfDegreesOfFreedom() / 2; i++) {
+			for (int i = 0; i < ndfPerNode; i++) {
 				elmNodeDisp.setElement(i + j, node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i));
 			}
-			j = j + this.getNumberOfDegreesOfFreedom() / 2;
+			j = j + ndfPerNode;
 		}
 		return (elmNodeDisp);
 	}
@@ -855,20 +863,6 @@ public abstract class Element implements java.io.Serializable {
 	public void setProblemDriver(ProblemDriver problemDriver) {
 		this.problemDriver = problemDriver;
 	}
-
-//	/**
-//	 * 
-//	 * @param p IPoint3D
-//	 * @return toLocal
-//	 */
-//	public abstract IPoint3d toLocal(IPoint3d p);
-//
-//	/**
-//	 * 
-//	 * @param p IPoint3d
-//	 * @return toGlobal
-//	 */
-//	public abstract IPoint3d toGlobal(IPoint3d p);
 
 	/**
 	 * Tells the element that the non-linear analysis step has reached convergence.
