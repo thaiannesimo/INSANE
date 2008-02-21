@@ -287,6 +287,8 @@ public class ContoursDiscontinuousElementResultsDialog extends JFrame {
 			this.state.getNodalsPlotContoursViewState().setContourMeshStateOnOff(false);
 			
 			this.state.getElementsPlotContoursViewState().setKeyValue(this.textField1.getText());
+			((PostpController) intFrame.getView().getController()).setKey(this.textField1.getText());
+			
 			this.state.setFracDigits(this.precision.getSelectedIndex());
 			this.state.getScaleColorsViewState().setScaleContoursOnOff(true);
 			// ((PostpController)(this.intFrame).getView().getController()).width
@@ -307,6 +309,8 @@ public class ContoursDiscontinuousElementResultsDialog extends JFrame {
 			this.state.getNodalsPlotContoursViewState().setContourMeshStateOnOff(false);
 			
 			this.state.getElementsPlotContoursViewState().setKeyValue(this.textField1.getText());
+			((PostpController) intFrame.getView().getController()).setKey(this.textField1.getText());
+			
 			this.state.setFracDigits(this.precision.getSelectedIndex());
 			this.state.getScaleColorsViewState().setScaleContoursOnOff(true);
 			((PostpController) (this.intFrame).getView().getController()).compose();

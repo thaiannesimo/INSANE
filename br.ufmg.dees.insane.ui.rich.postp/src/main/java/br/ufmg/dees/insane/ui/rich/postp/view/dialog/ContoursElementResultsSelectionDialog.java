@@ -54,6 +54,7 @@ import javax.swing.WindowConstants;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.controller.PostpController;
 import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 
 /**
@@ -307,6 +308,8 @@ public class ContoursElementResultsSelectionDialog extends JFrame {
 			this.state.getNodalsPlotContoursViewState().setContourMeshStateOnOff(false);
 			
 			this.state.getElementsPlotContoursViewState().setKeyValue(this.textField1.getText());
+			((PostpController) intFrame.getView().getController()).setKey(this.textField1.getText());
+			
 			if (onGaussCheckBox.isSelected()) {
 				this.state.getElementsPlotContoursViewState().setTriangulateOnOff(true);
 				this.state.getElementsPlotContoursViewState().setTriangulateWithNodesOnOff(false);
@@ -342,6 +345,8 @@ public class ContoursElementResultsSelectionDialog extends JFrame {
 			this.state = (PostpViewState) this.intFrame.getView().getViewState();
 			this.state.setFracDigits(this.precision.getSelectedIndex());
 			this.state.getElementsPlotContoursViewState().setKeyValue(this.textField1.getText());
+			((PostpController) intFrame.getView().getController()).setKey(this.textField1.getText());
+			
 			if (onGaussCheckBox.isSelected()) {
 				this.state.getElementsPlotContoursViewState().setTriangulateOnOff(true);
 				this.state.getElementsPlotContoursViewState().setTriangulateWithNodesOnOff(false);

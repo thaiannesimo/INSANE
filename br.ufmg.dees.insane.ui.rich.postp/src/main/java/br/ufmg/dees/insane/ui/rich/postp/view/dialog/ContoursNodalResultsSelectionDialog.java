@@ -55,6 +55,7 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
+import br.ufmg.dees.insane.ui.rich.postp.controller.PostpController;
 import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 
 /**
@@ -195,7 +196,7 @@ public class ContoursNodalResultsSelectionDialog extends JFrame {
 
 			}
 		});
-		
+
 		openNewWindowCheckBox.setText(bundle.getString("dlgNodalResultsOpenInNewWindow"));
 
 		cancelButton.addActionListener(new ActionListener() {
@@ -278,14 +279,14 @@ public class ContoursNodalResultsSelectionDialog extends JFrame {
 			this.state = (PostpViewState) (intFrame).getView().getViewState();
 			this.state.getEdgeVisualizable().setColor(Color.WHITE);
 			this.state.getEdgeVisualizable().setWidth(0.5f);
-			
+
 			//setting the contours configurations (on/off)
 			this.state.getElementsPlotContoursViewState().setIsOn(false);
 			this.state.getElementsPlotContoursViewState().setContourOnOff(false);
 			this.state.getElementsPlotContoursViewState().setDiscontinuosContourOnOff(false);
 			this.state.getNodalsPlotContoursViewState().setIsOn(true);
 			this.state.getNodalsPlotContoursViewState().setContourOnOff(true);
-			
+
 			if (this.state.getNodalsPlotContoursViewState().isContourMeshStateOnOff()) {
 				this.state.getNodalsPlotContoursViewState().setContourOnOff(false);
 				this.state.getNodalsPlotContoursViewState().setContourMeshStateOnOff(true);
@@ -294,6 +295,8 @@ public class ContoursNodalResultsSelectionDialog extends JFrame {
 				this.state.getNodalsPlotContoursViewState().setContourMeshStateOnOff(false);
 			}
 			this.state.getNodalsPlotContoursViewState().setKeyValue(this.textField1.getText());
+			((PostpController) intFrame.getView().getController()).setKey(this.textField1.getText());
+
 			this.state.setFracDigits(this.precision.getSelectedIndex());
 			this.state.getScaleColorsViewState().setScaleContoursOnOff(true);
 			(intFrame).getView().getController().compose();
@@ -309,7 +312,7 @@ public class ContoursNodalResultsSelectionDialog extends JFrame {
 			this.state.getElementsPlotContoursViewState().setDiscontinuosContourOnOff(false);
 			this.state.getNodalsPlotContoursViewState().setIsOn(true);
 			this.state.getNodalsPlotContoursViewState().setContourOnOff(true);
-			
+
 			if (this.state.getNodalsPlotContoursViewState().isContourMeshStateOnOff()) {
 				this.state.getNodalsPlotContoursViewState().setContourOnOff(false);
 				this.state.getNodalsPlotContoursViewState().setContourMeshStateOnOff(true);
@@ -317,8 +320,10 @@ public class ContoursNodalResultsSelectionDialog extends JFrame {
 				this.state.getNodalsPlotContoursViewState().setContourOnOff(true);
 				this.state.getNodalsPlotContoursViewState().setContourMeshStateOnOff(false);
 			}
-			
+
 			this.state.getNodalsPlotContoursViewState().setKeyValue(this.textField1.getText());
+			((PostpController) intFrame.getView().getController()).setKey(this.textField1.getText());
+
 			this.state.setFracDigits(this.precision.getSelectedIndex());
 			this.state.getScaleColorsViewState().setScaleContoursOnOff(true);
 			(intFrame).getView().getController().compose();
@@ -388,4 +393,3 @@ public class ContoursNodalResultsSelectionDialog extends JFrame {
 	}
 
 }
-

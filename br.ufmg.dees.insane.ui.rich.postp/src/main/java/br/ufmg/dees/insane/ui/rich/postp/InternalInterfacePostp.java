@@ -145,6 +145,7 @@ import br.ufmg.dees.insane.ui.rich.postp.view.command.ShowRestraintsCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.ShowSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.StepBackwardCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.StepForwardCommand;
+import br.ufmg.dees.insane.ui.rich.postp.view.command.TriangulateCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.VectorResultsElementsCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.VectorResultsNodalsCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.VerticesSettingsCommand;
@@ -425,8 +426,8 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 	private static JLabel angle = new JLabel("Angle:");
 	
 	
-//	private final Command triangulateCmd = new TriangulateCommand(this);
-//	private static CmdButton triangulateButton = new CmdButton("T");
+	private final Command triangulateCmd = new TriangulateCommand(this);
+	private static CmdButton triangulateButton = new CmdButton("T");
 	
 
 	/**
@@ -1172,12 +1173,12 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 		stopButton.removeListeners();
 		stopButton.addActionListener(this);
 
-//		stepModeToolBar.add(triangulateButton);
-//		setDimensionButtons(triangulateButton);
-//		triangulateButton.setToolTipText("T");
-//		triangulateButton.setCommand(triangulateCmd);
-//		triangulateButton.removeListeners();
-//		triangulateButton.addActionListener(this);
+		stepModeToolBar.add(triangulateButton);
+		setDimensionButtons(triangulateButton);
+		triangulateButton.setToolTipText("T");
+		triangulateButton.setCommand(triangulateCmd);
+		triangulateButton.removeListeners();
+		triangulateButton.addActionListener(this);
 		
 		tbs.add(fileToolBar);
 		tbs.add(settingsToolBar);
