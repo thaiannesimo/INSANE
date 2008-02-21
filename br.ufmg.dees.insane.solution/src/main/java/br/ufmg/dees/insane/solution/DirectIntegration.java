@@ -85,6 +85,8 @@ public class DirectIntegration extends DynamicEquilibriumPath {
 			this.setCurrentStep(0);
 			this.getTimeVector()[0] = 0.0;
 			this.getTimeVector()[1] = 0.0;
+			this.getAssembler().initLoading();
+			this.getAssembler().addLoading(this.getLoadCombination(), this.getTimeVector()[0]);
 			this.getAssembler().update();
 			this.hasChanged();
 			this.setChanged();
