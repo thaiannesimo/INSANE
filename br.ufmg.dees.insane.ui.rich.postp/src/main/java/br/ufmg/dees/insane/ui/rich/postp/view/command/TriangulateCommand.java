@@ -59,7 +59,7 @@ public class TriangulateCommand implements Command {
 	private LinkedList<Face> faces;
 	private boolean check = true;
 
-	private double l = 7;
+	private double l = 5;
 
 	/**
 	 * Creates new ExitCommand.
@@ -195,24 +195,6 @@ public class TriangulateCommand implements Command {
 	 */
 	private LinkedList<Vertex> computeVertices(LinkedList<Face> faces, LinkedList<Edge> edges) {
 		LinkedList<Vertex> res = new LinkedList<Vertex>();
-		//		for (int i = 0; i < faces.size(); i++) {
-		//			Face face = faces.get(i);
-		//			HalfEdgeDataStructure he = new HalfEdgeDataStructure();
-		//			he.addFaceInPSList(face);
-		//			LinkedList<Vertex> aux = he.getVerticesFace(face);
-		//			LinkedList<Vertex> vrts = new LinkedList<Vertex>();
-		//			for (int j = 0; j < aux.size(); j++) {
-		//				Vertex vAux = aux.get(j);
-		//				double ax = vAux.getCoords().getX();
-		//				double ay = vAux.getCoords().getY();
-		//				double az = vAux.getCoords().getZ();
-		//				vrts.add(new Vertex(vAux.getId(), new IPoint3d(ax, ay, az)));
-		//				res.add(new Vertex(vAux.getId(), new IPoint3d(ax, ay, az)));
-		//			}
-		//			Vertex center = computeCenter(vrts);
-		//			res.add(center);
-		//		}
-
 		for (int i = 0; i < edges.size(); i++) {
 			Edge edge = edges.get(i);
 			Vertex v1 = edge.getVStart();
@@ -224,15 +206,6 @@ public class TriangulateCommand implements Command {
 			Vertex v = new Vertex(v1.getId() + v2.getId() + "", new IPoint3d(x, y, z));
 
 			res.add(v);
-
-			//			if(!res.contains(v1)){
-			//				res.add(v1);
-			//			}
-			//			
-			//			if(!res.contains(v2)){
-			//				res.add(v2);
-			//			}
-
 		}
 
 		for (int i = 0; i < edges.size(); i++) {

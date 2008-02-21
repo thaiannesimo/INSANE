@@ -52,11 +52,14 @@ public class MeshElementLoad implements Serializable {
 	/** An ArrayList containing the values that represents the mapping point loads. */
 	private ArrayList<IValue> loadValues;
 	
+	private double[] angles;
+	
 	/**
 	 * Constructs a new ElementLoad.
 	 */
 	public MeshElementLoad() {
 		pointLoads = new ArrayList<MeshPointLoad>();
+		angles = new double[3];
 	}
 	
 	/**
@@ -125,6 +128,20 @@ public class MeshElementLoad implements Serializable {
 	 */
 	public void setLoadValues(ArrayList<IValue> loadValues) {
 		this.loadValues = loadValues;
+	}
+
+	/**
+	 * @return the angles
+	 */
+	public double[] getAngles() {
+		return angles;
+	}
+
+	/**
+	 * @param angles the angles to set
+	 */
+	public void setAngles(double[] angles) {
+		this.angles = angles;
 	}
 
 }

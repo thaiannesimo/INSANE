@@ -900,6 +900,8 @@ public class ElementLineLoadsDialog extends JDialog implements ActionListener {
     	Vertex v1 = edge.getVStart();
     	Vertex v2 = edge.getVEnd();
     	
+    	
+    	
     	parserElementLineValue.setDoflabels((StringPointValues) v1.getValue("DOF_LABELS"));
     	parserElementLineValue.setRotation(getRotationMatrixToGlobal(v1, v2, anModel));
     	parserElementLineValue.setTranslation(getTranslationMatrix(v1, v2, anModel));
@@ -907,10 +909,36 @@ public class ElementLineLoadsDialog extends JDialog implements ActionListener {
 
     	//System.out.println("Edge " + edge.getId() + "  valueList = " + valueList.size() + " points = " + valueList.get(0).getPoints().size());
     	elemLineLoad.setLoadValues(valueList);
+    	elemLineLoad.setAngles(getAngles(v1, v2, anModel));
     }
     
 //  ****************************************************************************    
 	
+    /**
+	 * Returns the RotationMatrixToGlobal.
+	 * @param v1 The vertex v1
+	 * @param v2 The vertex v2
+	 * @param anModel The AnalysisModel
+	 * @return rt.
+	 */
+	public double[] getAngles(Vertex v1, Vertex v2, AnalysisModel anModel) {
+		//Cartesian coordinates matrix
+		IPoint3d point1 = v1.getCoords();
+		IPoint3d point2 = v2.getCoords();
+		IMatrix cn = new IMatrix(2, 3);
+		cn.setZero();
+		cn.setElement(0, 0, point1.getX());
+		cn.setElement(0, 1, point1.getY());
+		cn.setElement(0, 2, point1.getZ());
+		cn.setElement(1, 0, point2.getX());
+		cn.setElement(1, 1, point2.getY());
+		cn.setElement(1, 2, point2.getZ());
+
+		double[] angles = anModel.getSpaceAngles(null, cn);
+
+		return angles;
+	}   
+    
 	/**
 	 * Returns the RotationMatrixToGlobal.
 	 * @param v1 The vertex v1
@@ -933,7 +961,7 @@ public class ElementLineLoadsDialog extends JDialog implements ActionListener {
 
 		IMatrix rt = anModel.getRotationMatrix(null, cn);
 		rt.transpose();
-
+		rt.setIdentity();
 		return rt;
 	}   
 	
@@ -951,6 +979,7 @@ public class ElementLineLoadsDialog extends JDialog implements ActionListener {
 		//Cartesian coordinates matrix
 		IPoint3d point1 = v1.getCoords();
 		IPoint3d point2 = v2.getCoords();
+		
 		IMatrix cn = new IMatrix(2, 3);
 		cn.setZero();
 		cn.setElement(0, 0, point1.getX());
@@ -961,6 +990,8 @@ public class ElementLineLoadsDialog extends JDialog implements ActionListener {
 		cn.setElement(1, 2, point2.getZ());
 
 		IMatrix t = anModel.getTranslationMatrix(null, cn);
+		
+		t.setZero();
 		
 		return t;
 	}	    

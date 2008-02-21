@@ -31,6 +31,7 @@ import java.awt.geom.Point2D;
 import java.util.ArrayList;
 import java.util.ListIterator;
 
+import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.visualizable.ElementLoadVisualizable;
@@ -43,6 +44,7 @@ import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
 import br.ufmg.dees.insane.model.prep.mesh.load.MeshElementLoad;
 import br.ufmg.dees.insane.model.prep.mesh.load.MeshLoading;
 import br.ufmg.dees.insane.model.prep.mesh.load.MeshPointLoad;
+import br.ufmg.dees.insane.model.prep.mesh.tools.MeshModelTools;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.IValue;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
@@ -102,8 +104,8 @@ public class ElementLineLoadsComposer implements Composable {
 		// Composing the loads applied on elements.
 		ListIterator<Face> itr2 = plnSub.getFaceList().listIterator();
 		while (itr2.hasNext()) {
-			Face elem = itr2.next();
-			this.makeLineLoadsDraw(elem.getId());
+			Face face = itr2.next();
+			this.makeLineLoadsDraw(face.getId());
 		}
 	}
 
@@ -137,8 +139,7 @@ public class ElementLineLoadsComposer implements Composable {
 								IValue value = valueList.get(m);
 								ElementLoadDraw draw = new ElementLoadDraw(value, this.view);
 								draw.setLoadColor(loading.getColor());
-								double[] angles = {0, 0, 0};
-								draw.setAngles(angles);
+								draw.setAngles(elemLoad.getAngles());
 								elementValuesDrawList.add(draw);
 							}	
 						}

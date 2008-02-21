@@ -138,7 +138,7 @@ public class ElementLoadDraw extends Draw {
 				}
 			}
 		}
-		if (key.equals("Mx")) {
+		if (key.equals("Rx")) {
 			for (int i = 0; i < value.getPoints().size(); i++) {
 				IPoint3d pnt = value.getPoints().get(i);
 				NodalLoadDraw draw = new NodalLoadDraw.MX(pnt, this.getView(), pnt);
@@ -162,7 +162,7 @@ public class ElementLoadDraw extends Draw {
 				}
 			}
 		}
-		if (key.equals("My")) {
+		if (key.equals("Ry")) {
 			for (int i = 0; i < value.getPoints().size(); i++) {
 				IPoint3d pnt = value.getPoints().get(i);
 				NodalLoadDraw draw = new NodalLoadDraw.MY(pnt, this.getView(), pnt);
@@ -186,7 +186,7 @@ public class ElementLoadDraw extends Draw {
 				}
 			}
 		}
-		if (key.equals("Mz")) {
+		if (key.equals("Rz")) {
 			for (int i = 0; i < value.getPoints().size(); i++) {
 				IPoint3d pnt = value.getPoints().get(i);
 				NodalLoadDraw draw = new NodalLoadDraw.MZ(pnt, this.getView(), pnt);
@@ -305,7 +305,7 @@ public class ElementLoadDraw extends Draw {
 				draw.draw(g);
 			}
 			
-			if (key.equals("Mx")) {
+			if (key.equals("Rx")) {
 				IPoint3d pnt = ((IValue.PontualValue) this.getValue()).getPoint();
 				NodalLoadDraw draw = new NodalLoadDraw.MX(pnt, this.getView(), pnt);
 				draw.setLoadColor(this.getLoadColor());
@@ -313,7 +313,7 @@ public class ElementLoadDraw extends Draw {
 				draw.draw(g);
 			}
 			
-			if (key.equals("My")) {
+			if (key.equals("Ry")) {
 				IPoint3d pnt = ((IValue.PontualValue) this.getValue()).getPoint();
 				NodalLoadDraw draw = new NodalLoadDraw.MY(pnt, this.getView(), pnt);
 				draw.setLoadColor(this.getLoadColor());
@@ -321,7 +321,7 @@ public class ElementLoadDraw extends Draw {
 				draw.draw(g);
 			}
 			
-			if (key.equals("Mz")) {
+			if (key.equals("Rz")) {
 				IPoint3d pnt = ((IValue.PontualValue) this.getValue()).getPoint();
 				NodalLoadDraw draw = new NodalLoadDraw.MZ(pnt, this.getView(), pnt);
 				draw.setLoadColor(this.getLoadColor());
