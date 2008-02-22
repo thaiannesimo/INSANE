@@ -60,6 +60,7 @@ public class MeshElementLoad implements Serializable {
 	public MeshElementLoad() {
 		pointLoads = new ArrayList<MeshPointLoad>();
 		angles = new double[3];
+		loadValues = new ArrayList<IValue>();
 	}
 	
 	/**

@@ -87,10 +87,10 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.command.DivideFramedCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ElemPlanePointLoadsCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ElementAreaLoadsCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ElementAttributesCommand;
-import br.ufmg.dees.insane.ui.rich.mesh.view.command.ElementLineLoadsCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ElementPointLoadsCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ExitCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.FramedElemAttrCommand;
+import br.ufmg.dees.insane.ui.rich.mesh.view.command.FramedLineLoadsCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.HideSelectedCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.InquiryCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ListElementsCommand;
@@ -227,7 +227,8 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	// Element Attribute Commands
 	private Command				cmdElPointLoads			= new ElementPointLoadsCommand(this);
 	private Command				cmdElPlanePointLoads	= new ElemPlanePointLoadsCommand(this);
-	private Command				cmdElLineLoads			= new ElementLineLoadsCommand(this);
+	private Command				cmdFrameElLineLoads	    = new FramedLineLoadsCommand(this);
+	//private Command				cmdElLineLoads			= new ElementLineLoadsCommand(this);
 	private Command				cmdElAreaLoads			= new ElementAreaLoadsCommand(this);
 	private Command				cmdElAttributes			= new ElementAttributesCommand(this);
 
@@ -1495,7 +1496,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 		itemEPtLoads.addActionListener(this);
 		
 		menuElement.add(itemELineLoads);
-		itemELineLoads.setCommand(cmdElLineLoads);
+		itemELineLoads.setCommand(cmdFrameElLineLoads);
 		itemELineLoads.addActionListener(this);
 		
 		menuElement.add(itemEPlPtLoads);
@@ -1810,7 +1811,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 		loadsToolBar.add(btnELineLoads);
 		setDimensionButtons(btnELineLoads);
 		btnELineLoads.removeListeners();
-		btnELineLoads.setCommand(cmdElLineLoads);
+		btnELineLoads.setCommand(cmdFrameElLineLoads);
 		btnELineLoads.addActionListener(this);
 		
 		loadsToolBar.add(btnEPlPtLoads);

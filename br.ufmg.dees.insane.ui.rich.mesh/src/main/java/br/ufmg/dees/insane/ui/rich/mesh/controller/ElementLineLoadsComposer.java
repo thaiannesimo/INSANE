@@ -31,23 +31,19 @@ import java.awt.geom.Point2D;
 import java.util.ArrayList;
 import java.util.ListIterator;
 
-import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.visualizable.ElementLoadVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.draw.Draw;
-import br.ufmg.dees.insane.draw.ElementLoadDraw;
+import br.ufmg.dees.insane.draw.ElementLineLoadDraw;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
 import br.ufmg.dees.insane.model.prep.mesh.load.MeshElementLoad;
 import br.ufmg.dees.insane.model.prep.mesh.load.MeshLoading;
-import br.ufmg.dees.insane.model.prep.mesh.load.MeshPointLoad;
-import br.ufmg.dees.insane.model.prep.mesh.tools.MeshModelTools;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.IValue;
-import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 
 /**
  * The line loads composer for the Mesh model.
@@ -59,10 +55,8 @@ public class ElementLineLoadsComposer implements Composable {
 
 	private IView					view;
 	private MeshPrepModel			meshPrepModel;
-	private ArrayList<Draw>			lineLoadsDrawList;
 	private ArrayList<Draw> 		elementValuesDrawList;
 	private ElementLoadVisualizable	lineLoadVisualizable;
-	private int nPoints;
 	public static final String		LINELOADS_COMPOSER	= "LINELOADS_COMPOSER";
 
 // ****************************************************************************
@@ -82,29 +76,20 @@ public class ElementLineLoadsComposer implements Composable {
 		this.view = view;
 		this.meshPrepModel = mdl;
 		this.lineLoadVisualizable = view.getViewState().getElementLoadVisualizable();
-		this.nPoints = 6;
 	}
 
 // ****************************************************************************
 
 	/** {@inheritDoc} */
 	public void compose() {
-		lineLoadsDrawList      = new ArrayList<Draw>();
 		elementValuesDrawList  = new ArrayList<Draw>();
 		
 		PlanarSubdivision plnSub = meshPrepModel.getDataStructure().getPlanarSubdivision();
-
-		// Composing the loads applied on boundaries of plane elements.
-//		ListIterator<Edge> itr1 = plnSub.getEdgeList().listIterator();
-//		while (itr1.hasNext()) {
-//			Edge elem = itr1.next();
-//			this.makeLineLoadsDraw(elem.getId());
-//		} 
 		
 		// Composing the loads applied on elements.
-		ListIterator<Face> itr2 = plnSub.getFaceList().listIterator();
-		while (itr2.hasNext()) {
-			Face face = itr2.next();
+		ListIterator<Face> itr1 = plnSub.getFaceList().listIterator();
+		while (itr1.hasNext()) {
+			Face face = itr1.next();
 			this.makeLineLoadsDraw(face.getId());
 		}
 	}
@@ -137,34 +122,16 @@ public class ElementLineLoadsComposer implements Composable {
 						if (valueList != null) {
 							for (int m = 0; m < valueList.size(); m++) {
 								IValue value = valueList.get(m);
-								ElementLoadDraw draw = new ElementLoadDraw(value, this.view);
+								ElementLineLoadDraw draw = new ElementLineLoadDraw(value, this.view);
+								draw.setLabelOn(false);
+								//draw.setLabelOn(lineLoadVisualizable.isLabelOn());
+								draw.setLabelSize(lineLoadVisualizable.getLabelSize());
 								draw.setLoadColor(loading.getColor());
 								draw.setAngles(elemLoad.getAngles());
 								elementValuesDrawList.add(draw);
 							}	
 						}
-
-						//if (pointLoadVisualizable.isCoordsOn()) {
-							
-						//}
-//						ArrayList<MeshPointLoad> pointLoadList = elemLoad.getPointLoadsList();
-//						if (pointLoadList.size() > 1) {
-//							MeshPointLoad mpl1 = pointLoadList.get(0);
-//							MeshPointLoad mpl2 = pointLoadList.get(1);
-//							ArrayList<IValue> valueList = getValues(mpl1, mpl2);
-//							
-//							if (!valueList.isEmpty()) {
-//								for (int m = 0; m < valueList.size(); m++) {
-//									IValue value = valueList.get(m);
-//									ElementLineLoadDraw draw = new ElementLineLoadDraw(value, this.view);
-//									draw.setLoadColor(currentLoading.getColor());
-//									draw.setLabelOn(lineLoadVisualizable.isLabelOn());
-//									draw.setLabelSize(lineLoadVisualizable.getLabelSize());
-//									lineLoadsDrawList.add(draw);
-//								}
-//							}	
-//						}
-						
+						//if (pointLoadVisualizable.isCoordsOn()) {	
 					} // end of >>  for (int j = 0; j < nElemLoads; j++) 
 				} // end of >> if (elemLoadList != null)
 			} // end of if (loading.getIsVisible())
@@ -172,126 +139,12 @@ public class ElementLineLoadsComposer implements Composable {
 	}
 	
 // ****************************************************************************
-	
-	/**
-	 * Returns a list of values by each MeshPointLoad.
-	 * @param mpl1 The first MeshPointLoad
-	 * @param mpl2 The second MeshPointLoad
-	 * @return valueList
-	 * 
-	 */
-	private ArrayList<IValue> getValues(MeshPointLoad mpl1, MeshPointLoad mpl2) {
-
-		double f1 = 0.0;
-		double f2 = 0.0;
-		IValue value = null;
-		ArrayList<IValue> valueList = new ArrayList<IValue>();
-		
-		DoublePointValues loadsP1 = mpl1.getLoads();
-		DoublePointValues loadsP2 = mpl2.getLoads();
-		
-		IPoint3d p1 = mpl1.getCoord();
-		IPoint3d p2 = mpl2.getCoord();
-		
-		if ((loadsP1 != null) && (loadsP2 != null)) {
-			
-			// fn[i] = 0=Fx | 1=Fy | 2=Fz | 3=Mx | 4=My | 5=Mz
-			String[] key = { "Dx", "Dy", "Dz", "Mx", "My", "Mz" };
-	    	
-			for (int i = 0; i < 6; i++) {
-				f1 = loadsP1.getDoublePointValue(i);
-				f2 = loadsP2.getDoublePointValue(i);
-				if ((f1 >= 0) && (f2 >= 0) || (f1 <= 0) && (f2 <= 0)) {
-					if ((Math.abs(f1) + Math.abs(f2)) != 0) {
-						value = new IValue();
-						value.setLabel(key[i]);
-						value.setPoints(this.getAuxLoadPoints(p1, p2));
-						value.setValues(this.getAuxLoad(f1, f2));
-						valueList.add(value);
-					}
-		    	}
-				}
-		}
-		
-		return valueList;
-	}
-	
-//  ****************************************************************************
-
-    /**
-     * Returns an ArrayList of points that represents a line load. 
-     * @param p1 The start point load
-     * @param p2 The end point load
-     * @return auxLoadPoints
-     */
-    private ArrayList<IPoint3d> getAuxLoadPoints(IPoint3d p1, IPoint3d p2) {
-    	
-    	ArrayList<IPoint3d> auxLoadPoints = new ArrayList<IPoint3d>();
-    	
-    	double deltaX = p2.getX() - p1.getX();
-    	double deltaY = p2.getY() - p1.getY();
-    	double deltaZ = p2.getZ() - p1.getZ();
-
-    	double px = deltaX / this.nPoints;
-    	double py = deltaY / this.nPoints;
-    	double pz = deltaZ / this.nPoints;
-
-    	for (int i = 0; i < this.nPoints + 1; i++) {
-    		double incrX = (px * i);
-    		double incrY = (py * i);
-    		double incrZ = (pz * i);
-    		IPoint3d p3d = new IPoint3d(p1.getX() + incrX, p1.getY() + incrY, p1.getZ() + incrZ);
-    		auxLoadPoints.add(p3d);
-    	}
-    	
-    	return auxLoadPoints;
-    }
-    
-//  ****************************************************************************
-
-    /**
-     * Returns an ArrayList of values that represents a line load. 
-     * @param f1 The start load
-     * @param f2 The end load
-     * @return auxLoads
-     */
-    private ArrayList<Double> getAuxLoad(double f1, double f2) {
-    	
-    	ArrayList<Double> auxLoads = new ArrayList<Double>();
-    	
-        	if ((Math.abs(f2) - Math.abs(f1)) == 0.0) {
-        		for (int i = 0; i < this.nPoints + 1; i++) {
-        			auxLoads.add(f1);
-        		}
-        	} else {
-        		double deltaF = Math.abs(f2 - f1) / this.nPoints;
-
-        		for (int i = 0; i < this.nPoints + 1; i++) {
-
-        			if (Math.abs(f2) > Math.abs(f1)) {
-        				auxLoads.add(f1 - (i * deltaF));
-        			} else {
-        				auxLoads.add(f1 + (i * deltaF));
-        			}
-        		}
-        	}
-
-    	return auxLoads;
-    }	    
-
-// ****************************************************************************
 
 	/** {@inheritDoc} */
-	public void draw(Graphics2D g) {
-//		ListIterator<Draw> itr = lineLoadsDrawList.listIterator();
-//		while (itr.hasNext()) {
-//			ElementLineLoadDraw draw = (ElementLineLoadDraw) itr.next();
-//			draw.draw(g);
-//		}
-		
-		ListIterator<Draw> itr2 = elementValuesDrawList.listIterator();
-		while (itr2.hasNext()) {
-			ElementLoadDraw mappingLoadDraw = (ElementLoadDraw) itr2.next();
+	public void draw(Graphics2D g) {	
+		ListIterator<Draw> itr = elementValuesDrawList.listIterator();
+		while (itr.hasNext()) {
+			ElementLineLoadDraw mappingLoadDraw = (ElementLineLoadDraw) itr.next();
 			mappingLoadDraw.draw(g);
 		}
 	}
@@ -332,8 +185,6 @@ public class ElementLineLoadsComposer implements Composable {
 		return false;
 	}
 
-// ****************************************************************************
-
 	/**
 	 * Verifies if contains a 3d point.
 	 * @param p3d The IPoint3d.
@@ -343,14 +194,6 @@ public class ElementLineLoadsComposer implements Composable {
 		return false;
 	}
 
-// ****************************************************************************
-
-	/**
-	 * @return the restraintsDrawList
-	 */
-	public ArrayList<Draw> getLineLoadsDrawList() {
-		return lineLoadsDrawList;
-	}
 
 	/** {@inheritDoc} */
 	public Visualizable getVisualizable() {

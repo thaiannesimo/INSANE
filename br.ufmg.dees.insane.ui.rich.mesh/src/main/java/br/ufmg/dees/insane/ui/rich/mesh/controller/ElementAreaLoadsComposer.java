@@ -159,8 +159,7 @@ public class ElementAreaLoadsComposer implements Composable {
 										IValue value = valueList.get(m);
 										ElementLoadDraw draw2 = new ElementLoadDraw(value, this.view);
 										draw2.setLoadColor(loading.getColor());
-										double[] angles = {0, 0, 0};
-										draw2.setAngles(angles);
+										draw2.setAngles(elemAreaLoad.getAngles());
 										elementValuesDrawList.add(draw2);
 									}	
 								}

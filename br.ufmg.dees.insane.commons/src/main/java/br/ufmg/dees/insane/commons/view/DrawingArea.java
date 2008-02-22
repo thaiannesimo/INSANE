@@ -274,6 +274,14 @@ public class DrawingArea extends PrintableGridCanvas {
 	public void setCursor() {
 		this.setCursor(new Cursor(Cursor.CROSSHAIR_CURSOR));
 	}
+	
+	/**
+	 * Sets user cursor.
+	 * @param userCursor The integer that represents a user cursor
+	 */
+	public void setUserCursor(Cursor userCursor) {
+		this.setCursor(userCursor);
+	}
 
 	/** {@inheritDoc} */
 	@Override

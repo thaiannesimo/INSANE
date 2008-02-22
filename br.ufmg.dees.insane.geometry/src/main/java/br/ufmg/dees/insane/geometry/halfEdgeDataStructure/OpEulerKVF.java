@@ -161,12 +161,10 @@ public class OpEulerKVF {
 		for (int i = 0; i < facesToRemove.size(); i++) {
 			face = facesToRemove.get(i);
 			ArrayList<Vertex> internalVertex = this.getFaceInternalVertex(face);
-			if (!internalVertex.isEmpty()) {
-				for (int k = 0; k < internalVertex.size(); k++) {
-					Vertex vIn = internalVertex.get(k);
-					objectsRemoved.add(vIn);
-					dataStructure.removeVertexList(vIn);
-				}
+			for (int k = 0; k < internalVertex.size(); k++) {
+				Vertex vIn = internalVertex.get(k);
+				objectsRemoved.add(vIn);
+				dataStructure.removeVertexList(vIn);
 			}
 		}
 
@@ -208,8 +206,8 @@ public class OpEulerKVF {
 
 		ArrayList<Vertex> internalVertex = new ArrayList<Vertex>();
 
-		if (face.valuesContainsKey("INTVERTEX")) {
-			ArrayList<String> intVertexIdList = (ArrayList<String>) face.getValue("INTVERTEX");
+		ArrayList<String> intVertexIdList = (ArrayList<String>) face.getValue("INTVERTEX");
+		if (intVertexIdList != null) {
 			for (int i = 0; i < intVertexIdList.size(); i++) {
 				Vertex v = dataStructure.getVertex(intVertexIdList.get(i));
 				internalVertex.add(v);

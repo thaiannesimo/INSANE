@@ -123,6 +123,7 @@ public class ElementAreaLoadsDialog extends JDialog implements ActionListener {
     private DTableModel tableModel;
     private String[] columnName;
     private PrepViewState state;
+    private ArrayList<Integer> tableCellsEditable;
     
 //	****************************************************************************  	
     
@@ -160,6 +161,56 @@ public class ElementAreaLoadsDialog extends JDialog implements ActionListener {
 
     	this.setTitle(bundle.getString("dlgElAreaLoads_msg0") + "  /  " 
     			+ bundle.getString("dlgAnalysis_msg0") + ":  " + gAnalysisType);
+    	
+    	this.tableCellsEditable = new ArrayList<Integer>();
+    	
+    	if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg1"))) { // Beam
+    		// Only Fy, Mz
+    		this.tableCellsEditable.add(5);
+    		this.tableCellsEditable.add(9);
+
+    	} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg2"))) { // Plane Frame
+    		// Only Fx, Fy, Mz
+    		this.tableCellsEditable.add(4);
+    		this.tableCellsEditable.add(5);
+    		this.tableCellsEditable.add(9); 	
+
+    	} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg3"))) { // Plane Truss
+    		// Only Fx, Fy
+    		this.tableCellsEditable.add(4);
+    		this.tableCellsEditable.add(5);
+
+    	} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg4"))) { // Grid
+    		// Only Fy, Mx, Mz
+    		this.tableCellsEditable.add(5);
+    		this.tableCellsEditable.add(7);
+    		this.tableCellsEditable.add(9);
+
+    	} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg5"))) { // Space Frame
+    		// Only Fx, Fy, Fz, Mx, My, Mz
+    		this.tableCellsEditable.add(4);
+    		this.tableCellsEditable.add(5);
+    		this.tableCellsEditable.add(6);
+    		this.tableCellsEditable.add(7);
+    		this.tableCellsEditable.add(8);
+    		this.tableCellsEditable.add(9);
+
+    	} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg6"))) { // Space Truss
+    		// Only Fx, Fy, Fz
+    		this.tableCellsEditable.add(4);
+    		this.tableCellsEditable.add(5);
+    		this.tableCellsEditable.add(6);
+
+    	}  else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg7"))) { // Plane Stress
+    		// Only Fx, Fy
+    		this.tableCellsEditable.add(4);
+    		this.tableCellsEditable.add(5);
+
+    	} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg8"))) { // Plane Strain
+    		// Only Fx, Fy
+    		this.tableCellsEditable.add(4);
+    		this.tableCellsEditable.add(5);
+    	}
     	
     	// Building the table
  		Object[][] cells = new Object[0][10];
@@ -945,10 +996,11 @@ public class ElementAreaLoadsDialog extends JDialog implements ActionListener {
 
     					if (isOnFacePlane && isOnRefPolygon) {
     						DoublePointValues dpv = new DoublePointValues();
-    						for (int q = 4; q <= 9; q++) {
-    							double value = Double.parseDouble((String) tablePointLoads.getModel().getValueAt(n, q));
-    							dpv.addPointValue(value);
-    						}
+		    	    		
+    						for (int q = 0; q < this.tableCellsEditable.size(); q++) {
+		    	    			int col = tableCellsEditable.get(q);
+		    	    			dpv.addPointValue(Double.parseDouble((String) tablePointLoads.getModel().getValueAt(n, col)));
+		    	    		}
     						mpl.setCoord(x, y, z);
     						mpl.setLoad(dpv);
     					} else {
@@ -990,22 +1042,56 @@ public class ElementAreaLoadsDialog extends JDialog implements ActionListener {
     @SuppressWarnings("unchecked")
 	private void mappingLoads(Face face, MeshElementAreaLoad elemAreaLoad) {
     	
-    	ArrayList<MeshElementLoad> tempAreaLoadList = new ArrayList<MeshElementLoad>();
-    	tempAreaLoadList.add(elemAreaLoad);
-    	
-    	ParserElementAreaValue parserElementAreaValue = new ParserElementAreaValue(tempAreaLoadList);
-    	
-    	AnalysisModel anModel = MeshModelTools.getAnalysisModel(bundle, (String) face.getValue("ANALYSISMODEL"));
-    	ArrayList<String> incidence = (ArrayList<String>) face.getValue("INCIDENCE");
-    	Vertex v = meshModel.getDataStructure().getVertex(incidence.get(0));
-    	
-    	parserElementAreaValue.setDoflabels((StringPointValues) v.getValue("DOF_LABELS"));
-    	parserElementAreaValue.setRotation(getRotationMatrixToGlobal(incidence, anModel));
-    	parserElementAreaValue.setTranslation(getTranslationMatrix(incidence, anModel));
-    	ArrayList<IValue> valueList = parserElementAreaValue.computeValues();  
+    	if (elemAreaLoad.getPointLoadsList().size() > 2) {
+        	ArrayList<MeshElementLoad> tempAreaLoadList = new ArrayList<MeshElementLoad>();
+        	tempAreaLoadList.add(elemAreaLoad);
+        	
+        	ParserElementAreaValue parserElementAreaValue = new ParserElementAreaValue(tempAreaLoadList);
+        	
+        	AnalysisModel anModel = MeshModelTools.getAnalysisModel(bundle, (String) face.getValue("ANALYSISMODEL"));
+        	ArrayList<String> incidence = (ArrayList<String>) face.getValue("INCIDENCE");
+        	
+        	Vertex v1 = meshModel.getDataStructure().getVertex(incidence.get(0));
+        	Vertex v2 = meshModel.getDataStructure().getVertex(incidence.get(1));
+        	
+        	parserElementAreaValue.setDoflabels((StringPointValues) v1.getValue("DOF_LABELS"));
+        	parserElementAreaValue.setRotation(getRotationMatrixToGlobal(incidence, anModel));
+        	parserElementAreaValue.setTranslation(getTranslationMatrix(incidence, anModel));
+        	ArrayList<IValue> valueList = parserElementAreaValue.computeValues();  
 
-    	elemAreaLoad.setLoadValues(valueList);
+        	elemAreaLoad.setLoadValues(valueList);
+        	elemAreaLoad.setAngles(getAngles(v1, v2, anModel));
+    	} else {
+    		elemAreaLoad.setLoadValues(new ArrayList<IValue>());
+    	}
     }
+    
+//  ****************************************************************************    
+	
+    /**
+	 * Returns the RotationMatrixToGlobal.
+	 * @param v1 The vertex v1
+	 * @param v2 The vertex v2
+	 * @param anModel The AnalysisModel
+	 * @return rt.
+	 */
+	public double[] getAngles(Vertex v1, Vertex v2, AnalysisModel anModel) {
+		//Cartesian coordinates matrix
+		IPoint3d point1 = v1.getCoords();
+		IPoint3d point2 = v2.getCoords();
+		IMatrix cn = new IMatrix(2, 3);
+		cn.setZero();
+		cn.setElement(0, 0, point1.getX());
+		cn.setElement(0, 1, point1.getY());
+		cn.setElement(0, 2, point1.getZ());
+		cn.setElement(1, 0, point2.getX());
+		cn.setElement(1, 1, point2.getY());
+		cn.setElement(1, 2, point2.getZ());
+
+		double[] angles = anModel.getSpaceAngles(null, cn);
+
+		return angles;
+	}    
     
 //  ****************************************************************************    
 	
@@ -1196,9 +1282,6 @@ public class ElementAreaLoadsDialog extends JDialog implements ActionListener {
 		        	MeshElementLoad elemLoad = elemAreaLoadList.get(elemAreaLoadIndex);
 		        	ArrayList<MeshPointLoad> pointloadList = elemLoad.getPointLoadsList();
 
-		        	nPointLoads = pointloadList.size();
-		        	Object[][] cells = new Object[nPointLoads][10];
-		        	
 		        	ArrayList<String> incidence = (ArrayList<String>) firstElem.getValue("INCIDENCE");
 		        	ArrayList<String> intVertex = (ArrayList<String>) firstElem.getValue("INTVERTEX");
 		        	
@@ -1214,6 +1297,15 @@ public class ElementAreaLoadsDialog extends JDialog implements ActionListener {
 		        		Vertex v = meshModel.getDataStructure().getVertex(incidence.get(k));
 		        		vertexList.add(v);
 		        	}
+		        	
+		        	nPointLoads = pointloadList.size();
+		        	Object[][] cells = new Object[nPointLoads][10];
+		        	
+		        	for (int i = 0; i < nPointLoads; i++) {
+		        		for (int j = 4; j <= 9; j++) {
+		        			cells[i][j] = 0.0;
+		        		}
+		        	}
 
 		        	for (int i = 0; i < nPointLoads; i++) {
 		        		MeshPointLoad mpl = pointloadList.get(i);
@@ -1223,12 +1315,12 @@ public class ElementAreaLoadsDialog extends JDialog implements ActionListener {
 		        		cells[i][1] = "" + nf.format(mpl.getCoord().getX());
 		        		cells[i][2] = "" + nf.format(mpl.getCoord().getY());
 		        		cells[i][3] = "" + nf.format(mpl.getCoord().getZ());
-		        		cells[i][4] = "" + dpv.getDoublePointValue().get(0);
-		        		cells[i][5] = "" + dpv.getDoublePointValue().get(1);
-		        		cells[i][6] = "" + dpv.getDoublePointValue().get(2);
-		        		cells[i][7] = "" + dpv.getDoublePointValue().get(3);
-		        		cells[i][8] = "" + dpv.getDoublePointValue().get(4);
-		        		cells[i][9] = "" + dpv.getDoublePointValue().get(5);
+		        		
+		        		int col;
+		        		for (int j = 0; j < this.tableCellsEditable.size(); j++) {
+		        			col = tableCellsEditable.get(j);
+			        		cells[i][col] = "" + dpv.getDoublePointValue().get(j);
+		        		}
 		        	}
 		        	tableModel = new DTableModel(nPointLoads, 10);
 		        	tableModel.setDataVector(cells, columnName);

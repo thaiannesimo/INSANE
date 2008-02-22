@@ -525,7 +525,7 @@ public class UiRichPrep extends ListResourceBundle {
 
 
 		// Analisys Model Dialog
-		{"dlgAnalysis_msg0", "Global Analysis Mode"},
+		{"dlgAnalysis_msg0", "Global Analysis Model"},
 		{"dlgAnalysis_msg1", "Beam"},
 		{"dlgAnalysis_msg2", "Plane Frame"},
 		{"dlgAnalysis_msg3", "Plane Truss"},
@@ -534,8 +534,15 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgAnalysis_msg6", "Space Truss"},
 		{"dlgAnalysis_msg7", "Plane Stress"},
 		{"dlgAnalysis_msg8", "Plane Strain"},
+		{"dlgAnalysis_msg9", "Floor (Framed + Plane)"},
+		
+		{"dlgAnalysis_msg99", "For the Analysis Model: "},
+		{"dlgAnalysis_msg100", "\nit's not possible to combine elements."},
+		{"dlgAnalysis_msg101", "\n\nRemove the framed elements."},
+		{"dlgAnalysis_msg102", "\n\nRemove the plane elements."},
+		{"dlgAnalysis_msg103", "\nthe Model needs to have frame and plane elements."},
 
-
+		
 		// Vertex, Edge, Face Dialog
 		{"dlgVEF_msg0", "Element Settings"},
 		{"dlgVEF_msg1", "Vertex / Nodes"},

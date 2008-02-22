@@ -116,6 +116,8 @@ public class ElementPointLoadsCommand implements Command, Cloneable {
 					intFrame.getController().composeOnlyLoads();
 					intFrame.getView().getDrawingArea().repaint();
 					frame.getStatusBar().addText(bundle.getString("cmdElemAttributes_msg2"));
+					SelectClearCommand cmd = new SelectClearCommand(intFrame);
+					cmd.execute();
 				} else {
 					state.getVertexVisualizable().setLabelOn(false);
 					state.getVertexVisualizable().setCoordsOn(false);

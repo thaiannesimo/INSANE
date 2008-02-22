@@ -84,9 +84,7 @@ import br.ufmg.dees.insane.model.femModel.problemDriver.PhysicallyNonLinear;
 import br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femModel.problemDriver.RMThinPlateSubstituteShearStrain;
 import br.ufmg.dees.insane.model.femModel.problemDriver.ReissnerMindlinThinPlate;
-import br.ufmg.dees.insane.model.femModel.shape.L2;
-import br.ufmg.dees.insane.model.femModel.shape.L3;
-import br.ufmg.dees.insane.model.femModel.shape.L4;
+import br.ufmg.dees.insane.model.femModel.shape.LinearCubic1DCart;
 import br.ufmg.dees.insane.model.femModel.shape.Q4;
 import br.ufmg.dees.insane.model.femModel.shape.Q8;
 import br.ufmg.dees.insane.model.femModel.shape.Q9;
@@ -529,14 +527,15 @@ public class ParserMeshToFem {
 			
 			//..................................................................
 			// Getting the values of the face's map.
-			String faceType 				= (String) face.getValue("FACETYPE");
+			//String faceType 				= (String) face.getValue("FACETYPE");
+			String elementType 				= (String) face.getValue("ELEMENT");
+			String anModelTxt				= (String) face.getValue("ANALYSISMODEL");
+			String constitutModelTxt		= (String) face.getValue("CONSTMODEL");
 			String shapeTxt 				= (String) face.getValue("SHAPE");
+			//String problemDriver 			= (String) face.getValue("PROBLEMDRIVER");
 			ArrayList<String> incidList 	= (ArrayList<String>) face.getValue("INCIDENCE");
 			ArrayList<String> intVertex 	= (ArrayList<String>) face.getValue("INTVERTEX");
-			String anModelTxt				= (String) face.getValue("ANALYSISMODEL");
 			String degenTxt 				= (String) face.getValue("CROSSSECTION");
-			String constitutModelTxt		= (String) face.getValue("CONSTMODEL");
-			
 			
 			//..................................................................
 			// Defining the AnalysisModel.
@@ -569,47 +568,25 @@ public class ParserMeshToFem {
 			Element elem = null;
 			Shape shape = null;
 			
-			if (faceType.equals("L2") || faceType.equals("L3") || faceType.equals("L4")) {
+			if (elementType.equals("FrameElement")) {
 				elem = new FrameElement();
-				
-				elem.setLabel(face.getId());
-				elem.addDegeneration(femModel.getDegeneration(degenTxt));
-				elem.setAnalysisModel(anModel);
-				elem.setConstitutiveModel(constModel);
-				elem.setProblemDriver(femModel.getProblemDriver());  // >>> VER COM ROQUE
-				
-				for (int j = 0; j < incidList.size(); j++) {
-					elem.addNode(femModel.getNode(incidList.get(j)));
-				}
-				
-				if (faceType.equals("L2")) {
-					shape = new L2();
-					elem.setShape(shape);	
-				} else if (faceType.equals("L3")) {
-					shape = new L3();
-					elem.setShape(shape);
-				} else if (faceType.equals("L4")) {
-					shape = new L4();
-					elem.setShape(shape);
-				}
-				
-				// ???? Falta definir  elementValues
-				// ???? Pontos de integração
-				
-			} else if (faceType.equals("AREA")) {
-				elem.setLabel(face.getId());
-				elem.addDegeneration(femModel.getDegeneration(degenTxt));
-				elem.setAnalysisModel(anModel);
-				elem.setConstitutiveModel(constModel);
-				elem.setProblemDriver(femModel.getProblemDriver());  // >>> VER COM ROQUE
 
 				for (int j = 0; j < incidList.size(); j++) {
 					elem.addNode(femModel.getNode(incidList.get(j)));
 				}
-				for (int k = 0; k < intVertex.size(); k++) {
-					elem.addNode(femModel.getNode(intVertex.get(k)));
-				}
 				
+				elem.setLabel(face.getId());
+				elem.setAnalysisModel(anModel);
+				elem.setConstitutiveModel(constModel);
+				elem.setShape(new LinearCubic1DCart());
+				elem.setProblemDriver(new Frame());
+				elem.addDegeneration(femModel.getDegeneration(degenTxt));
+
+				// ???? Falta definir  elementValues
+				// ???? Pontos de integração
+				
+			} else if (elementType.equals("ParametricElement")) {
+								
 				if (shapeTxt.equals("Q4")) {
 					shape = new Q4();
 					elem = new Quadrilateral();
@@ -635,6 +612,22 @@ public class ParserMeshToFem {
 					elem = new Triangular();
 					elem.setShape(shape);
 				}
+				
+				for (int j = 0; j < incidList.size(); j++) {
+					elem.addNode(femModel.getNode(incidList.get(j)));
+				}
+				for (int k = 0; k < intVertex.size(); k++) {
+					elem.addNode(femModel.getNode(intVertex.get(k)));
+				}
+				
+				elem.setLabel(face.getId());
+				elem.setAnalysisModel(anModel);
+				elem.setConstitutiveModel(constModel);
+				elem.setProblemDriver(new Parametric());
+				elem.addDegeneration(femModel.getDegeneration(degenTxt));
+				
+				// ???? Falta definir  elementValues
+				// ???? Pontos de integração
 			}
 			
 			//..................................................................

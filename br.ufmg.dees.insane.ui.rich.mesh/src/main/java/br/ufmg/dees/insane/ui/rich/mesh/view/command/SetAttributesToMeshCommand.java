@@ -96,6 +96,7 @@ public class SetAttributesToMeshCommand implements Command, Cloneable {
 			}
 		}
 		if (regionCont != 0) {
+			// cmdSetAttributesTo_msg6 = "The regions wasn't discreted yet."
 			String msg = bundle.getString("cmdSetAttributesTo_msg6");
 			frame.getStatusBar().addText(msg);
 			JOptionPane.showMessageDialog(frame, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
@@ -119,14 +120,19 @@ public class SetAttributesToMeshCommand implements Command, Cloneable {
 			frame.getStatusBar().addText(msg);
 			JOptionPane.showMessageDialog(frame, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
 		} else {
+			
 			// Show a dialog to choose the analysis model.
-			GlobalAnalysisModelDialog dlg = new GlobalAnalysisModelDialog(frame);
-			int retVal = dlg.showDialog();
+			GlobalAnalysisModelDialog dlg = new GlobalAnalysisModelDialog(intFrame);
 
-			if (retVal == 0) {
+			if (dlg.getOptionButton() == 0) {
 				meshModel.setGlobalAnalysisModel(dlg.getAnalysisModel());
 				meshModel.getAnalysisModelsList().add(dlg.getAnalysisModel());
 
+				String constitutiveModel = "";
+				String problemDriver = "";
+				String elementType = "";
+				String elementShape = "";
+				
 				// ..................................................................
 				// Initing DOFLabels
 				StringPointValues dofLabels = new StringPointValues();
@@ -135,21 +141,41 @@ public class SetAttributesToMeshCommand implements Command, Cloneable {
 				if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg1"))) { // Viga
 					dofLabels.addPointValue("Dy");
 					dofLabels.addPointValue("Rz");
-					meshModel.setProblemDriver("Frame");
+					elementType = "FrameElement";
+					elementShape = "LinearCubic1DCart";
+					constitutiveModel = "LinearElastic";
+					problemDriver = "Frame";
+					meshModel.setProblemDriver(problemDriver);
+				
 				} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg2"))) { // Pórtico Plano
 					dofLabels.addPointValue("Dx");
 					dofLabels.addPointValue("Dy");
 					dofLabels.addPointValue("Rz");
-					meshModel.setProblemDriver("Frame");
+					elementType = "FrameElement";
+					elementShape = "LinearCubic1DCart";
+					constitutiveModel = "LinearElastic";
+					problemDriver = "Frame";
+					meshModel.setProblemDriver(problemDriver);
+				
 				} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg3"))) { // Treliça Plana
 					dofLabels.addPointValue("Dx");
 					dofLabels.addPointValue("Dy");
-					meshModel.setProblemDriver("Frame");
+					elementType = "FrameElement";
+					elementShape = "LinearCubic1DCart";
+					constitutiveModel = "LinearElastic";
+					problemDriver = "Frame";
+					meshModel.setProblemDriver(problemDriver);
+				
 				} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg4"))) { // Grelha
 					dofLabels.addPointValue("Dy");
 					dofLabels.addPointValue("Rx");
 					dofLabels.addPointValue("Rz");
-					meshModel.setProblemDriver("Frame");
+					elementType = "FrameElement";
+					elementShape = "LinearCubic1DCart";
+					constitutiveModel = "LinearElastic";
+					problemDriver = "Frame";
+					meshModel.setProblemDriver(problemDriver);
+				
 				} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg5"))) { // Pórtico Espacial
 					dofLabels.addPointValue("Dx");
 					dofLabels.addPointValue("Dy");
@@ -157,20 +183,48 @@ public class SetAttributesToMeshCommand implements Command, Cloneable {
 					dofLabels.addPointValue("Rx");
 					dofLabels.addPointValue("Ry");
 					dofLabels.addPointValue("Rz");
-					meshModel.setProblemDriver("Frame");
+					elementType = "FrameElement";
+					elementShape = "LinearCubic1DCart";
+					constitutiveModel = "LinearElastic";
+					problemDriver = "Frame";
+					meshModel.setProblemDriver(problemDriver);
+				
 				} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg6"))) { // Treliça Espacial
 					dofLabels.addPointValue("Dx");
 					dofLabels.addPointValue("Dy");
 					dofLabels.addPointValue("Dz");
-					meshModel.setProblemDriver("Frame");
+					elementType = "FrameElement";
+					elementShape = "LinearCubic1DCart";
+					constitutiveModel = "LinearElastic";
+					problemDriver = "Frame";
+					meshModel.setProblemDriver(problemDriver);
+				
 				} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg7"))) { // Estado Plano de Tensão
 					dofLabels.addPointValue("Dx");
 					dofLabels.addPointValue("Dy");
-					meshModel.setProblemDriver("Parametric");
+					elementType = "ParametricElement";
+					elementShape = "NULL";
+					constitutiveModel = "LinearElastic";
+					problemDriver = "Parametric";
+					meshModel.setProblemDriver(problemDriver);
+				
 				} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg8"))) { // Estado Plano de Deformação
 					dofLabels.addPointValue("Dx");
 					dofLabels.addPointValue("Dy");
-					meshModel.setProblemDriver("Parametric");
+					elementType = "ParametricElement";
+					elementShape = "NULL";
+					constitutiveModel = "LinearElastic";
+					problemDriver = "Parametric";
+					meshModel.setProblemDriver(problemDriver);
+				
+				} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg9"))) { // Framed + Plane
+					dofLabels.addPointValue("Dx");
+					dofLabels.addPointValue("Dy");
+					elementType = "ParametricElement";
+					elementShape = "NULL";
+					constitutiveModel = "LinearElastic";
+					problemDriver = "Parametric";
+					meshModel.setProblemDriver(problemDriver);
 				}
 
 				// Making PointValues to vertex's map.
@@ -206,7 +260,11 @@ public class SetAttributesToMeshCommand implements Command, Cloneable {
 				// Setting the analysis model to each face
 				for (int i = 0; i < meshPlnSub.getFaceList().size(); i++) {
 					Face face = meshPlnSub.getFaceList().get(i);
-					face.setValue("ANALYSISMODEL", meshModel.getGlobalAnalysisModel());
+					face.setValue("ELEMENT", elementType);
+					face.setValue("ANALYSISMODEL", gAnlType);
+					face.setValue("CONSTMODEL", constitutiveModel);
+					face.setValue("SHAPE", elementShape);
+					face.setValue("PROBLEMDRIVER", problemDriver);
 					face.setValue("CROSSSECTION", bundle.getString("dlgCrossSec_msg26")); // Nenhuma
 				}
 

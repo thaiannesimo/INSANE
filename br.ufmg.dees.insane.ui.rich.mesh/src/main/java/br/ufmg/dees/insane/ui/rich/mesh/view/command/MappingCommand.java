@@ -677,6 +677,8 @@ public class MappingCommand implements Command, Cloneable {
 		newFace.setValue("INCIDENCE", incidence);
 		if (!internalVertex.isEmpty()) {
 			newFace.setValue("INTVERTEX", internalVertex);
+		} else {
+			newFace.setValue("INTVERTEX", null);
 		}
 		newFace.setValue("ANALYSISMODEL", null);
 		newFace.setValue("CROSSSECTION", null);

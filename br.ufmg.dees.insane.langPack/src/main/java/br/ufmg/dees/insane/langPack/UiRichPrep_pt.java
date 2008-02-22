@@ -523,7 +523,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgRectangle_msg4", "   Altura"},
 		
 		
-		// Analisys Model Dialog
+		// Analysis Model Dialog
 		{"dlgAnalysis_msg0", "Modelo de An\u00e1lise Global"},
 		{"dlgAnalysis_msg1", "Viga"},
 		{"dlgAnalysis_msg2", "P\u00f3rtico Plano"},
@@ -533,6 +533,13 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgAnalysis_msg6", "Treli\u00e7a Espacial"},
 		{"dlgAnalysis_msg7", "Estado Plano de Tens\u00e3o"},
 		{"dlgAnalysis_msg8", "Estado Plano de Deforma\u00e7\u00e3o"},
+		{"dlgAnalysis_msg9", "Pavimento (Barras + Planos)"},
+		
+		{"dlgAnalysis_msg99", "Para o modelo de análise: "},
+		{"dlgAnalysis_msg100", "\nnão é possível combinar elementos."},
+		{"dlgAnalysis_msg101", "\n\nRemova os elementos de barra."},
+		{"dlgAnalysis_msg102", "\n\nRemova os elementos planos."},
+		{"dlgAnalysis_msg103", "\no Modelo precisa ter elementos de barra e elementos planos."},
 		
 		
 		// Vertex, Edge, Face Dialog

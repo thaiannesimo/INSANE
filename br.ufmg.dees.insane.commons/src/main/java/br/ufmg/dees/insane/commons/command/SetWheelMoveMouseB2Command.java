@@ -33,12 +33,11 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
 /** This command sets the midlle button to calls the pan command.
  * @author Ferreira Reginaldo & Pitangueira, Roque
  * @since 29/08/2007
- * @version 29/08/2007
+ * @version 22/02/2008
  */
 public class SetWheelMoveMouseB2Command implements Command {
     
     private final InternalInterface intFrame;
-    //private Cursor currentCursor;
 	
     /** Creates new SetWheelMoveMouseB2Command.
 	 * @param parent The parent InternalInterface
@@ -49,18 +48,12 @@ public class SetWheelMoveMouseB2Command implements Command {
 
 	/** The execute method.<br>*/
     public void execute() {	
-    	//currentCursor = intFrame.getView().getDrawingArea().getCursor();
-    	
     	Image img = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PanCloseCursor.gif"));
 		intFrame.getView().getDrawingArea().setCursor(Toolkit.getDefaultToolkit().createCustomCursor(img,
 					intFrame.getView().getDrawingArea().getLocation(), new String()));
 		
     	intFrame.getView().getDrawingArea().setMouseWheelDraggedCmd(new MoveMouseCommand(intFrame));
     	intFrame.getView().getDrawingArea().setMouseWheelReleasedCmd(new SetWhellReleaseMouseCommand(intFrame));
-    	
-//    	if (!currentCursor.equals(Cursor.DEFAULT_CURSOR)) {
-//        	intFrame.getView().getDrawingArea().setCursor(currentCursor);
-//    	}
     }
     
     /** Impossible to undo - not implemented. */

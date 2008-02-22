@@ -72,7 +72,7 @@ public class ElementLineLoadDraw extends Draw {
 		String key = value.getLabel();
 		minMax = this.computeScaleFactor();
 		nf.setMaximumFractionDigits(3);
-		nf.setMinimumFractionDigits(1);
+		nf.setMinimumFractionDigits(3);
 		NodalLoadDraw draw;
 		
 		if (key.equals("Dx")) {
@@ -80,7 +80,7 @@ public class ElementLineLoadDraw extends Draw {
 				IPoint3d pnt = value.getPoints().get(i);
 				double fn = value.getValues().get(i);
 				draw = new NodalLoadDraw.FX(pnt, this.getView(), pnt);
-				draw.setLabelAngle(0);
+				draw.setLabelAngle(Math.PI / 2);
 				this.drawLoad(g, fn, draw);
 			}
 		}
@@ -89,7 +89,7 @@ public class ElementLineLoadDraw extends Draw {
 				IPoint3d pnt = value.getPoints().get(i);
 				double fn = value.getValues().get(i);
 				draw = new NodalLoadDraw.FY(pnt, this.getView(), pnt);
-				draw.setLabelAngle(Math.PI / 2);
+				draw.setLabelAngle(0);
 				this.drawLoad(g, fn, draw);
 			}
 		}
@@ -102,25 +102,25 @@ public class ElementLineLoadDraw extends Draw {
 				this.drawLoad(g, fn, draw);
 			}
 		}
-		if (key.equals("Mx")) {
+		if (key.equals("Rx")) {
 			for (int i = 0; i < value.getPoints().size(); i++) {
 				IPoint3d pnt = value.getPoints().get(i);
 				double fn = value.getValues().get(i);
 				draw = new NodalLoadDraw.MX(pnt, this.getView(), pnt);
-				draw.setLabelAngle(0);
-				this.drawLoad(g, fn, draw);
-			}
-		}
-		if (key.equals("My")) {
-			for (int i = 0; i < value.getPoints().size(); i++) {
-				IPoint3d pnt = value.getPoints().get(i);
-				double fn = value.getValues().get(i);
-				draw = new NodalLoadDraw.MY(pnt, this.getView(), pnt);
 				draw.setLabelAngle(Math.PI / 2);
 				this.drawLoad(g, fn, draw);
 			}
 		}
-		if (key.equals("Mz")) {
+		if (key.equals("Ry")) {
+			for (int i = 0; i < value.getPoints().size(); i++) {
+				IPoint3d pnt = value.getPoints().get(i);
+				double fn = value.getValues().get(i);
+				draw = new NodalLoadDraw.MY(pnt, this.getView(), pnt);
+				draw.setLabelAngle(0);
+				this.drawLoad(g, fn, draw);
+			}
+		}
+		if (key.equals("Rz")) {
 			for (int i = 0; i < value.getPoints().size(); i++) {
 				IPoint3d pnt = value.getPoints().get(i);
 				double fn = value.getValues().get(i);
