@@ -117,7 +117,6 @@ public class MicroplaneDegenerationOzboltPTV extends MicroplaneDegeneration {
 		stress.scale(factor);
 		stress.add(aux1);
 		this.getRepresentation().getConstitutiveVariables().put(MicroplaneDegenerationOzboltPTV.GENERALIZED_STRESS, stress);
-		this.iterationFirst = 0;
 		return stress;
 	}
 
@@ -150,8 +149,11 @@ public class MicroplaneDegenerationOzboltPTV extends MicroplaneDegeneration {
 			}
 			ct.scale(factor);
 			return ct;
+		} else {
+			this.iterationFirst = 0;
+			return this.mountC();
 		}
-		return this.mountC();
+		
 	}
 
 	/** {@inheritDoc} */ 
