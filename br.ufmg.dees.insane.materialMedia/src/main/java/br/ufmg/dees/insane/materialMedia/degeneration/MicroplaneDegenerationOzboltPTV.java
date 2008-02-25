@@ -50,9 +50,9 @@ public class MicroplaneDegenerationOzboltPTV extends MicroplaneDegeneration {
 
 	/** The generalized stress of the MicroplaneDegeneration.*/
 	public static final String GENERALIZED_STRESS = "GENERALIZED_STRESS";
-	
+
 	/** The tolerance used to verify if a number is zero.*/
-	private final double zero = 1.0e-300;
+	private final double zero = 1.0e-15;
 
 	/** 
 	 * The constructor.
@@ -65,11 +65,6 @@ public class MicroplaneDegenerationOzboltPTV extends MicroplaneDegeneration {
 	/** {@inheritDoc} */ 
 	@Override
 	public IVector mountDualInternalVariableVector(IVector v) throws Exception {
-//		for (int i = 0; i < v.getSize(); i++) {
-//			if (Math.abs(v.getElement(i)) <= this.zero) {
-//				v.setElement(i, 0.0); 
-//			} 
-//		}
 		this.getRepresentation().getConstitutiveVariables().put(MicroplaneDegenerationOzboltPTV.GENERALIZED_STRAINS, v);
 		IVector aux1 = new IVector(this.getRepresentation().getAnalysisModel().getNumberOfDualInternalVariables());
 		IVector aux2 = new IVector(this.getRepresentation().getAnalysisModel().getNumberOfDualInternalVariables());
@@ -153,7 +148,7 @@ public class MicroplaneDegenerationOzboltPTV extends MicroplaneDegeneration {
 			this.iterationFirst = 0;
 			return this.mountC();
 		}
-		
+
 	}
 
 	/** {@inheritDoc} */ 
@@ -248,9 +243,6 @@ public class MicroplaneDegenerationOzboltPTV extends MicroplaneDegeneration {
 		double princS1Min = -60.0;
 		double f = 0.0;
 		double princStress1 = this.getRepresentation().getAnalysisModel().getPrincipalDualInternalVariables((IVector) this.getRepresentation().getConstitutiveVariables(MicroplaneDegenerationOzboltPTV.GENERALIZED_STRESS)).getElement(0);
-//		if (Math.abs(princStress1) <= this.zero) {
-//			princStress1 = 0.0;
-//		}
 		if ((princStress1 >= princS1Min) && (princStress1 <= 0.0)) {
 			double aux = Math.abs(princStress1 / princS1Min);
 			double pi2 = Math.PI / 2.0;
@@ -337,7 +329,7 @@ public class MicroplaneDegenerationOzboltPTV extends MicroplaneDegeneration {
 		}
 		if (Math.abs(deL) <= this.zero) {
 			deL = 0.0;
-		}
+		}		
 		tanStrainComponents.setElement(0, eM);
 		tanStrainComponents.setElement(1, eL);
 		tanStrainComponents.setElement(2, deM);
