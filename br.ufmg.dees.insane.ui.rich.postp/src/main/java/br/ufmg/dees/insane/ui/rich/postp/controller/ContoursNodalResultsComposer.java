@@ -42,6 +42,10 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Loop;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.model.postp.GeoPostpModel;
+import br.ufmg.dees.insane.model.postp.PostpModel;
+import br.ufmg.dees.insane.model.postp.StepPostp;
+import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.view.Contour;
 import br.ufmg.dees.insane.ui.rich.postp.view.ContourCalculator;
 import br.ufmg.dees.insane.ui.rich.postp.view.ContoursNodalResultsVisualizable;
@@ -125,8 +129,8 @@ public class ContoursNodalResultsComposer implements Composable {
 		contours = new ArrayList<LinkedList<Contour>>();
 		LinkedList<Face> faces = new LinkedList<Face>();
 		faces = modelFemMesh.getFacesList();
-		double min = this.findMinNodeValue();
-		double max = this.findMaxNodeValue();
+		double min = this.findMinNodeValueGlobal();
+		double max = this.findMaxNodeValueGlobal();
 		for (int k = 0; k < faces.size(); k++) {
 			Face t = faces.get(k);
 			if (!postpViewState.getFaceVisualizable().getInvisibleList().contains(t)) {
@@ -380,6 +384,65 @@ public class ContoursNodalResultsComposer implements Composable {
 		return vMin;
 	}
 
+	/**
+	 * The method return the max node value.
+	 * @return The max node Value.
+	 */
+	private double findMaxNodeValueGlobal() {
+		double vMax = 0;
+		if ((this.modelFemMesh.getVerticesList().get(0)).getValues().containsKey(key)) {
+			vMax = (Double) (this.modelFemMesh.getVerticesList().get(0)).getValue(key);
+		} else {
+			vMax = (Double) (this.modelFemMesh.getVerticesList().get(1)).getValue(key);
+		}
+
+		PostpModel postp = ((InternalInterfacePostp) ((PostpController) this.view.getController()).getIntFrame()).getPostpModel();
+
+		for (int j = 0; j < postp.getStepList().size(); j++) {
+			GeoPostpModel geoPostpModel = ((StepPostp) postp.getStepList().get(j)).getGeoPostpModelList().get(0);
+			for (int i = 0; i < geoPostpModel.getPoints().size(); i++) {
+				if ((geoPostpModel.getPoints().get(i)).getValues().containsKey(key)) {
+					double aux = (Double) (geoPostpModel.getPoints().get(i)).getValue(key);
+					if (vMax < aux) {
+						vMax = aux;
+					}
+				}
+			}
+
+		}
+
+		return vMax;
+	}
+	
+	/**
+	 * The method return the min node value.
+	 * @return The min node Value.
+	 */
+	private double findMinNodeValueGlobal() {
+		double vMin = 0;
+		if ((this.modelFemMesh.getVerticesList().get(0)).getValues().containsKey(key)) {
+			vMin = (Double) (this.modelFemMesh.getVerticesList().get(0)).getValue(key);
+		} else {
+			vMin = (Double) (this.modelFemMesh.getVerticesList().get(1)).getValue(key);
+		}
+		
+		PostpModel postp = ((InternalInterfacePostp) ((PostpController) this.view.getController()).getIntFrame()).getPostpModel();
+
+		for (int j = 0; j < postp.getStepList().size(); j++) {
+			GeoPostpModel geoPostpModel = ((StepPostp) postp.getStepList().get(j)).getGeoPostpModelList().get(0);
+			for (int i = 0; i < geoPostpModel.getPoints().size(); i++) {
+				if ((geoPostpModel.getPoints().get(i)).getValues().containsKey(key)) {
+					double aux = (Double) (geoPostpModel.getPoints().get(i)).getValue(key);
+					if (vMin > aux) {
+						vMin = aux;
+					}
+				}
+			}
+		}
+		
+		
+		return vMin;
+	}
 	
 	/**
 	 * The method return the max node value.
@@ -402,8 +465,7 @@ public class ContoursNodalResultsComposer implements Composable {
 		}
 		return vMax;
 	}
-	
-	
+
 	/**
 	 * The method return the min node value.
 	 * @return The min node Value.
