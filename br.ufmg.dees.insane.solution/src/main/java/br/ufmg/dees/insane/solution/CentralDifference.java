@@ -32,31 +32,22 @@ import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
 
 /** 
- * A class defining a Direct Integration Dynamic Solution.
- * @author Flavio Fonseca, Leibnitz Germanio, Roque Pitangueira
- * @since January 2005, last modified October 2007
+ * A class defining a Central Difference Dynamic Solution.
+ * @author Flavio Fonseca, Roque Pitangueira
+ * @since February 2008
  */
-public class DirectIntegration extends DynamicEquilibriumPath {
+public class CentralDifference extends DynamicEquilibriumPath {
 
 	private static final long serialVersionUID = 1L;
-
-	/**The Newmark integration order of this solution.*/
-	private double newmarkFactor;
-
-	/**The Numerical damping of this solution.*/
-	private double numericalDampingFactor;
-
-	/**The Hilber correction factor of this solution.*/
-	private double hilberFactor;
-
-	/**The displacement variation of previous integration step of this solution.*/
-	private IVector deltaX;
-
-	/**The Q vector of the direct integration solution.*/
-	private IVector qVector;
-
-	/**The R vector of the direct integration solution.*/
-	private IVector rVector;
+	
+	/** An IVector which stores the state variables of step i-1 */
+	private IVector previousX;
+	
+	/** An IVector which stores the state variables of step i */
+	private IVector actualX;
+	
+	/** An IVector which stores the state variables of step i+1 */
+	private IVector nextX;
 	
 	/** {@inheritDoc} */
 	@Override
@@ -66,7 +57,11 @@ public class DirectIntegration extends DynamicEquilibriumPath {
 			this.setCuu(this.getAssembler().getCuu());
 			this.setAuu(this.getAssembler().getAuu());
 			this.setCpu(this.getAssembler().getCpu());
-
+			
+			this.previousX = new IVector(this.getAssembler().getSizeOfXu());
+			this.actualX = new IVector(this.getAssembler().getSizeOfXu());
+			this.nextX = new IVector(this.getAssembler().getSizeOfXu());
+			
 			//Creating damping matrix accordingly to damping type 
 			if (this.getDampingType().equals(DynamicEquilibriumPath.MATERIAL_DAMPING)) {
 				this.setBuu(this.getAssembler().getBuu());
@@ -91,10 +86,9 @@ public class DirectIntegration extends DynamicEquilibriumPath {
 			this.hasChanged();
 			this.setChanged();
 			this.notifyObservers(this);
-
+			
 			IVector aux = new IVector(this.getAssembler().getSizeOfXu());
 			this.setForces(new IMatrix(this.getAssembler().getSizeOfXu(), 2));
-			deltaX = new IVector(this.getAssembler().getSizeOfXu());
 			this.setNumMaxSteps((int) (this.getEndTime() / this.getTimeStepLength()));
 
 			//The first step is performed out of the "for" loop in order to initialize the acceleration
@@ -115,9 +109,11 @@ public class DirectIntegration extends DynamicEquilibriumPath {
 			this.getForces().setColumn(1, aux);
 			
 			this.setX(this.getAssembler().getXu());
+			this.setActualX(new IVector(this.getX()));
 			this.setDerivedX(this.getAssembler().getDerivedXu());
-			//initializes the acceleration in the first step only
+			//initializes the acceleration and previous displacement in the first step only
 			this.initialAcceleration();
+			this.previousDisplacement(this.getTimeVector()[1] - this.getTimeVector()[0]);
 			
 			this.kinematicSolver();
 
@@ -176,73 +172,38 @@ public class DirectIntegration extends DynamicEquilibriumPath {
 	 * Solves the kinematic problems of the driver.
 	 */
 	private void kinematicSolver() {
-		IVector deltaF = new IVector(getForces().getColumn(1));
-		deltaF.sub(getForces().getColumn(0));
+		IVector f = new IVector(getForces().getColumn(1));
 		double deltaT = this.getTimeVector()[1] - this.getTimeVector()[0];
-		this.qVector(deltaT);		//initializes the Q vector
-		this.rVector(deltaT);		//initializes the R vector
 
 		IMatrix kTilde = new IMatrix(this.kTilde(deltaT));
-		IVector deltaFTilde = this.deltaFTilde(deltaF, deltaT);
+		IVector fTilde = this.fTilde(f, deltaT);
+		
+		//Calculating displacements
 		IMatrix lu = new IMatrix(kTilde.getNumRow(), kTilde.getNumCol());
 		IVector p = new IVector(kTilde.getNumRow());
 		kTilde.lud(lu, p);
-		deltaX.ludBackSolve(lu, deltaFTilde, p);
+		nextX.ludBackSolve(lu, fTilde, p);
 
-		IVector deltaVelocities = new IVector(deltaX);
-		deltaVelocities.scale(numericalDampingFactor / newmarkFactor / deltaT);
-		deltaVelocities.sub(rVector);
+		//Calculating velocities
+		IVector velocities = new IVector(nextX);
+		velocities.sub(actualX);
+		velocities.scale(1 / (2 * deltaT));
+		
+		//Calculating accelerations
+		IVector accelerations = new IVector(nextX);
+		//Subtracting 2 * actualX
+		accelerations.sub(actualX);
+		accelerations.sub(actualX);
+		accelerations.add(previousX);
+		accelerations.scale(1 / (deltaT * deltaT));
 
-		IVector deltaAccelerations = new IVector(deltaX);
-		deltaAccelerations.scale(1 / newmarkFactor / deltaT / deltaT);
-		deltaAccelerations.sub(qVector);
-
-		this.getX().add(deltaX);
-		this.getDerivedX().add(deltaVelocities);
-		this.getSecondDerivedX().add(deltaAccelerations);
-	}
-
-	/**
-	 * Returns the Q vector of this solution.
-	 * @param deltaT the time length of the current integration step.
-	 */
-	private void qVector(double deltaT) {
-		qVector = new IVector(this.getDerivedX());
-		qVector.scale(1 / newmarkFactor / deltaT);
-		IVector aux = new IVector(this.getSecondDerivedX());
-		aux.scale(0.5 / newmarkFactor);
-		qVector.add(aux);		
-	}
-
-	/**
-	 * Returns the R vector of this solution.
-	 * @param deltaT the time length of the current integration step.
-	 */
-	private void rVector(double deltaT) {
-		rVector = new IVector(this.getDerivedX());
-		rVector.scale(numericalDampingFactor / newmarkFactor);
-		IVector aux = new IVector(this.getSecondDerivedX());
-		aux.scale((0.5 * numericalDampingFactor / newmarkFactor - 1) * deltaT);
-		rVector.add(aux);		
-	}
-
-	/**
-	 * Returns the deltaF~ vector of this solution.
-	 * @param deltaF the force variation within the current time step.
-	 * @param deltaT the time length of the current integration step.
-	 * @return The deltFTilde vector
-	 */
-	private IVector deltaFTilde(IVector deltaF, double deltaT) {
-		IVector aux = new IVector(deltaF.getSize()); 
-		IVector deltaFTilde = new IVector(deltaF);
-		aux.mul(this.getAuu(), qVector);
-		deltaFTilde.add(aux);
-		aux.mul(this.getBuu(), rVector);
-		deltaFTilde.add(aux);
-		deltaX.scale(hilberFactor);
-		aux.mul(this.getCuu(), deltaX);
-		deltaFTilde.add(aux);
-		return deltaFTilde;
+		//this.setX(nextX);
+		this.setX(new IVector(actualX));
+		this.setDerivedX(velocities);
+		this.setSecondDerivedX(accelerations);
+		
+		this.setPreviousX(new IVector(actualX));
+		this.setActualX(new IVector(nextX));
 	}
 
 	/**
@@ -251,17 +212,46 @@ public class DirectIntegration extends DynamicEquilibriumPath {
 	 * @return The kTilde vector
 	 */
 	private IMatrix kTilde(double deltaT) {
-		IMatrix kTilde = new IMatrix(this.getCuu());
-		kTilde.scale(1 + hilberFactor);
-		IMatrix aux = new IMatrix(this.getAuu());
-		aux.scale(1 / newmarkFactor / deltaT / deltaT);
-		kTilde.add(aux);
-		aux = new IMatrix(this.getBuu());
-		aux.scale(numericalDampingFactor / newmarkFactor / deltaT);
+		IMatrix kTilde = new IMatrix(this.getAuu());
+		kTilde.scale(1 / (deltaT * deltaT));
+		IMatrix aux = new IMatrix(this.getBuu());
+		aux.scale(1 / (2 * deltaT));
 		kTilde.add(aux);
 		return kTilde;
 	}
 
+	/**
+	 * Returns the F~ vector of this solution.
+	 * @param f the force in the current time step.
+	 * @param deltaT the time length of the current integration step.
+	 * @return The fTilde vector
+	 */
+	private IVector fTilde(IVector f, double deltaT) {
+		
+		//Creating matrix A
+		IMatrix a = new IMatrix(this.getAuu());
+		a.scale(1 / (deltaT * deltaT));
+		IMatrix aux = new IMatrix(this.getBuu());
+		aux.scale(1 / (2 * deltaT));
+		a.sub(aux);
+		
+		//Creating matrix B
+		IMatrix b = new IMatrix(this.getCuu());
+		aux = new IMatrix(this.getAuu());
+		aux.scale(2 / (deltaT * deltaT));
+		b.sub(aux);
+		
+		//Calculating F~
+		IVector fTilde = new IVector(f);
+		IVector aux1 = new IVector(f.getSize());
+		aux1.mul(a, this.getPreviousX());
+		fTilde.sub(aux1);
+		aux1.mul(b, this.getX());
+		fTilde.sub(aux1);
+		
+		return fTilde;
+	}
+	
 	/**
 	 * Calculates the first acceleration of this solution.
 	 */
@@ -270,7 +260,8 @@ public class DirectIntegration extends DynamicEquilibriumPath {
 		IVector aux = new IVector(f.getSize());
 		aux.mul(this.getBuu(), this.getDerivedX());
 		f.sub(aux);
-		aux.mul(this.getCuu(), this.getX());
+		//aux.mul(this.getCuu(), this.getX());
+		aux.mul(this.getCuu(), this.getActualX());
 		f.sub(aux);
 
 		IMatrix lu = new IMatrix(this.getAuu().getNumRow(), this.getAuu().getNumCol());
@@ -278,6 +269,21 @@ public class DirectIntegration extends DynamicEquilibriumPath {
 		this.getAuu().lud(lu, p);
 		aux.ludBackSolve(lu, f, p);
 		this.setSecondDerivedX(new IVector(aux));
+	}
+	
+	/**
+	 * Calculates the displacement of the step i-1.
+	 * @param deltaT the time length of the current integration step.
+	 */
+	private void previousDisplacement(double deltaT) {
+		IVector disp = new IVector(this.getActualX());
+		IVector aux = new IVector(this.getDerivedX());
+		aux.scale(deltaT);
+		disp.sub(aux);
+		aux = new IVector(this.getSecondDerivedX());
+		aux.scale(deltaT * deltaT / 2);
+		disp.sub(aux);
+		this.setPreviousX(new IVector(disp));
 	}
 	
 	/** {@inheritDoc} */
@@ -290,47 +296,47 @@ public class DirectIntegration extends DynamicEquilibriumPath {
 		aux.add(aux1);
 		return aux;
 	}
-	
+
 	/**
-	 * @return the newmarkFactor
+	 * @return the previousX
 	 */
-	public double getNewmarkFactor() {
-		return newmarkFactor;
+	public IVector getPreviousX() {
+		return previousX;
 	}
 
 	/**
-	 * @param newmarkFactor the newmarkFactor to set
+	 * @param previousX the previousX to set
 	 */
-	public void setNewmarkFactor(double newmarkFactor) {
-		this.newmarkFactor = newmarkFactor;
+	public void setPreviousX(IVector previousX) {
+		this.previousX = previousX;
 	}
 
 	/**
-	 * @return the numericalDampingFactor
+	 * @return the actualX
 	 */
-	public double getNumericalDampingFactor() {
-		return numericalDampingFactor;
+	public IVector getActualX() {
+		return actualX;
 	}
 
 	/**
-	 * @param numericalDampingFactor the numericalDampingFactor to set
+	 * @param actualX the actualX to set
 	 */
-	public void setNumericalDampingFactor(double numericalDampingFactor) {
-		this.numericalDampingFactor = numericalDampingFactor;
+	public void setActualX(IVector actualX) {
+		this.actualX = actualX;
 	}
 
 	/**
-	 * @return the hilberFactor
+	 * @return the nextX
 	 */
-	public double getHilberFactor() {
-		return hilberFactor;
+	public IVector getNextX() {
+		return nextX;
 	}
 
 	/**
-	 * @param hilberFactor the hilberFactor to set
+	 * @param nextX the nextX to set
 	 */
-	public void setHilberFactor(double hilberFactor) {
-		this.hilberFactor = hilberFactor;
+	public void setNextX(IVector nextX) {
+		this.nextX = nextX;
 	}
-	
+		
 }

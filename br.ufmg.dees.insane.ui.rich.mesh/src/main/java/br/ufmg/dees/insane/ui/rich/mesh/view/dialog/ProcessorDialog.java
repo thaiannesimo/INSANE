@@ -43,7 +43,6 @@ import javax.swing.JDialog;
 import javax.swing.JPanel;
 import javax.swing.JRadioButton;
 
-import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 
 /**
@@ -59,12 +58,12 @@ public class ProcessorDialog extends JDialog implements ActionListener {
     public static final int CANCEL_OPTION = 1;
     private int optionButton = CANCEL_OPTION;
     private JButton btnCancel, btnOk;
-    private InternalInterfaceMesh intFrame;
+    private final InternalInterfaceMesh intFrame;
 	private JComboBox cmbSolutionType;
 	private JRadioButton rdbAuto, rdbInter;
 	private int processorType = 1;
-	private ResourceBundle bundle;
-	private int w;
+	private final ResourceBundle bundle;
+	private final int w;
 	private Container container;
 	private String solutionId;
 
@@ -85,7 +84,7 @@ public class ProcessorDialog extends JDialog implements ActionListener {
     	init();
     	this.setTitle(bundle.getString("dlgProcessor_msg0"));
     	this.setDimensionComponent(this, new Dimension(w, 180));
-    	this.setLocationRelativeTo((InsaneInterface) intFrame.getOwner()); 
+    	this.setLocationRelativeTo(intFrame.getOwner()); 
     	this.setResizable(false);
         this.setModal(true);
         this.validate();
@@ -139,7 +138,9 @@ public class ProcessorDialog extends JDialog implements ActionListener {
 		cmbSolutionType.addItem("SteadyState");
 		cmbSolutionType.addItem("StaticEquilibriumPath");
 		cmbSolutionType.addItem("ModalVibration");
-		cmbSolutionType.addItem("DirectIntegration");
+		cmbSolutionType.addItem("NewmarkBeta");
+		cmbSolutionType.addItem("CentralDifference");
+		cmbSolutionType.addItem("WilsonTheta");
 		cmbSolutionType.addItem("AccelerationSuperposition");
 		cmbSolutionType.addItem("DisplacementSuperposition");
 		cmbSolutionType.setSelectedItem("SteadyState");

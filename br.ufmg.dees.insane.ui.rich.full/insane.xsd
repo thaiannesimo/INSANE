@@ -34,6 +34,7 @@
                 	<xs:element minOccurs="0" ref="HilberFactor"/>
                 	<xs:element minOccurs="0" ref="NewmarkFactor"/>
                 	<xs:element minOccurs="0" ref="NumericalDampingFactor"/>
+                	<xs:element minOccurs="0" ref="ThetaFactor"/>
                 	<xs:element minOccurs="0" ref="DampingType"/>
                 	
 	            </xs:all>
@@ -100,6 +101,7 @@
 	    <xs:element name="HilberFactor" type="xs:double"/>
 	    <xs:element name="NewmarkFactor" type="xs:double"/>
 	    <xs:element name="NumericalDampingFactor" type="xs:double"/>
+	    <xs:element name="ThetaFactor" type="xs:double"/>
 	    
 	    <xs:element name="DampingType">
 	        <xs:complexType>
@@ -356,6 +358,8 @@
 				<xs:element minOccurs="0" ref="Damping"/>
 				<xs:element minOccurs="0" ref="Stiffness"/>
 				<xs:element minOccurs="0" ref="Displacements"/>
+				<xs:element minOccurs="0" ref="Velocities"/>
+				<xs:element minOccurs="0" ref="Accelerations"/>
                 <xs:element minOccurs="0" ref="Reactions"/>
             </xs:all>
         </xs:complexType>
@@ -368,6 +372,8 @@
 	<xs:element name="Damping" type="xs:string"/>
 	<xs:element name="Stiffness" type="xs:string"/>
 	<xs:element name="Displacements" type="xs:string"/>
+	<xs:element name="Velocities" type="xs:string"/>
+	<xs:element name="Accelerations" type="xs:string"/>
     <xs:element name="Reactions" type="xs:string"/>
 	
 <!-- XML Schema for ELEMENT_LIST -->

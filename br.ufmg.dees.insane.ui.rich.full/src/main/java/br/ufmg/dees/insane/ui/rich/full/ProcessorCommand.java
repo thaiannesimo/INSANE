@@ -39,12 +39,14 @@ import br.ufmg.dees.insane.model.femModel.load.LoadCombination;
 import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
 import br.ufmg.dees.insane.persistence.PersistenceAsXML;
 import br.ufmg.dees.insane.solution.AccelerationSuperposition;
-import br.ufmg.dees.insane.solution.DirectIntegration;
+import br.ufmg.dees.insane.solution.CentralDifference;
 import br.ufmg.dees.insane.solution.DisplacementSuperposition;
 import br.ufmg.dees.insane.solution.ModalVibration;
+import br.ufmg.dees.insane.solution.NewmarkBeta;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.solution.SteadyState;
+import br.ufmg.dees.insane.solution.WilsonTheta;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 
 /**
@@ -58,7 +60,7 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 public class ProcessorCommand implements Command {
 
 	private InternalInterfaceMesh intFrame;
-	private InsaneInterface frame;
+	private final InsaneInterface frame;
 	private ResourceBundle bundle;
 
 //  ****************************************************************************	
@@ -102,8 +104,14 @@ public class ProcessorCommand implements Command {
 				} else if (dlg.getSolutionId().equals("ModalVibration")) {
 					solution = new ModalVibration();
 					
-				} else if (dlg.getSolutionId().equals("DirectIntegration")) {
-					solution = new DirectIntegration();
+				} else if (dlg.getSolutionId().equals("NewmarkBeta")) {
+					solution = new NewmarkBeta();
+					
+				} else if (dlg.getSolutionId().equals("CentralDifference")) {
+					solution = new CentralDifference();
+					
+				} else if (dlg.getSolutionId().equals("WilsonTheta")) {
+					solution = new WilsonTheta();
 					
 				} else if (dlg.getSolutionId().equals("AccelerationSuperposition")) {
 					solution = new AccelerationSuperposition();

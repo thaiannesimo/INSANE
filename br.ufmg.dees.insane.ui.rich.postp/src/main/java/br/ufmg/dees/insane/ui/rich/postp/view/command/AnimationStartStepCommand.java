@@ -72,7 +72,7 @@ public class AnimationStartStepCommand implements Command {
 				((PostpViewState) parent.getView().getViewState()).setAnimationActiveted(true);
 				thread = new Thread(start);
 				thread.start();
-			} else if (this.parent.getModel().getStepValue(StepPostp.getSolutionType()) == "DirectIntegration") {
+			} else if (this.parent.getModel().getStepValue(StepPostp.getSolutionType()) == "NewmarkBeta") {
 				StartStaticEquilibriumPath start = new StartStaticEquilibriumPath(this.parent);
 				((PostpViewState) parent.getView().getViewState()).setAnimationActiveted(true);
 				thread = new Thread(start);

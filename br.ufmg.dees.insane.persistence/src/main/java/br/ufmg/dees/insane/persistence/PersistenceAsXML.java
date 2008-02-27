@@ -190,16 +190,18 @@ import br.ufmg.dees.insane.model.femModel.shape.T6;
 import br.ufmg.dees.insane.model.femModel.shape.T6QP;
 import br.ufmg.dees.insane.model.femModel.shape.Tetra4;
 import br.ufmg.dees.insane.solution.AccelerationSuperposition;
-import br.ufmg.dees.insane.solution.DirectIntegration;
+import br.ufmg.dees.insane.solution.CentralDifference;
 import br.ufmg.dees.insane.solution.DisplacementSuperposition;
 import br.ufmg.dees.insane.solution.DynamicEquilibriumPath;
 import br.ufmg.dees.insane.solution.EquilibriumPath;
 import br.ufmg.dees.insane.solution.ModalSolution;
 import br.ufmg.dees.insane.solution.ModalVibration;
 import br.ufmg.dees.insane.solution.ModeSuperposition;
+import br.ufmg.dees.insane.solution.NewmarkBeta;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.solution.SteadyState;
+import br.ufmg.dees.insane.solution.WilsonTheta;
 import br.ufmg.dees.insane.solution.iterativeStrategy.CilindricalArcLengthControl;
 import br.ufmg.dees.insane.solution.iterativeStrategy.DisplacementControl;
 import br.ufmg.dees.insane.solution.iterativeStrategy.GeneralizedDisplacementControl;
@@ -236,7 +238,7 @@ import br.ufmg.dees.insane.util.scalarFunction.StepFunction;
  * The Class ValidateSAXStream, validates the xml file against the Insane XML Schema
  * 
  * @author Roque Pitangueira, Flavio Fonseca, Samir Silva, Marcos Fonseca, Jamile Fuina, Samuel Penna, Luciana Camara 
- * @since September 2003, last modified September 2007 
+ * @since September 2003, last modified February 2008 
  */
 public class PersistenceAsXML implements Persistence, Observer {
 
@@ -369,12 +371,16 @@ public class PersistenceAsXML implements Persistence, Observer {
 				solution = new StaticEquilibriumPath();
 			} else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("ModalVibration")) {
 				solution = new ModalVibration();
-			} else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("DirectIntegration")) {
-				solution = new DirectIntegration();
+			} else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("NewmarkBeta")) {
+				solution = new NewmarkBeta();
 			} else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("AccelerationSuperposition")) {
 				solution = new AccelerationSuperposition();
 			} else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("DisplacementSuperposition")) {
 				solution = new DisplacementSuperposition();
+			} else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("CentralDifference")) {
+				solution = new CentralDifference();
+			} else if ((solElement.getAttributeValue(new QName(null, "class"))).trim().equals("WilsonTheta")) {
+				solution = new WilsonTheta();
 			} else {
 				throw new Exception("Invalid Solution Class");
 			}
@@ -574,23 +580,30 @@ public class PersistenceAsXML implements Persistence, Observer {
 			xmlElement = solElement.getFirstChildWithName(new QName(ns, "HilberFactor"));
 			if (!(xmlElement == null)) {
 				text = xmlElement.getText().trim();
-				((DirectIntegration) solution).setHilberFactor(Double.parseDouble(text));
+				((NewmarkBeta) solution).setHilberFactor(Double.parseDouble(text));
 			}
 
 			// Read "<NewmarkFactor ...>"
 			xmlElement = solElement.getFirstChildWithName(new QName(ns, "NewmarkFactor"));
 			if (!(xmlElement == null)) {
 				text = xmlElement.getText().trim();
-				((DirectIntegration) solution).setNewmarkFactor(Double.parseDouble(text));
+				((NewmarkBeta) solution).setNewmarkFactor(Double.parseDouble(text));
 			}
 
 			// Read "<NumericalDampingFactor ...>"
 			xmlElement = solElement.getFirstChildWithName(new QName(ns, "NumericalDampingFactor"));
 			if (!(xmlElement == null)) {
 				text = xmlElement.getText().trim();
-				((DirectIntegration) solution).setNumericalDampingFactor(Double.parseDouble(text));
+				((NewmarkBeta) solution).setNumericalDampingFactor(Double.parseDouble(text));
 			}
-
+			
+			// Read "<ThetaFactor ...>"
+			xmlElement = solElement.getFirstChildWithName(new QName(ns, "ThetaFactor"));
+			if (!(xmlElement == null)) {
+				text = xmlElement.getText().trim();
+				((WilsonTheta) solution).setThetaFactor(Double.parseDouble(text));
+			}
+			
 			// Read "<DampingType ...>"
 			xmlElement = solElement.getFirstChildWithName(new QName(ns, "DampingType"));
 			if (!(xmlElement == null)) {
@@ -2584,25 +2597,32 @@ public class PersistenceAsXML implements Persistence, Observer {
 					elmDampingType.addChild(elmRayleighCoefficients);
 				}
 
-				if (solution instanceof DirectIntegration) {
+				if (solution instanceof NewmarkBeta) {
 
 					// Creating element "HilberFactor"
 					OMElement elmHilberFactor = fac.createOMElement("HilberFactor", null);
-					elmHilberFactor.addChild(fac.createOMText(String.valueOf(((DirectIntegration) solution).getHilberFactor())));
+					elmHilberFactor.addChild(fac.createOMText(String.valueOf(((NewmarkBeta) solution).getHilberFactor())));
 					elmSolution.addChild(elmHilberFactor);
 
 					// Creating element "NewmarkFactor"
 					OMElement elmNewmarkFactor = fac.createOMElement("NewmarkFactor", null);
-					elmNewmarkFactor.addChild(fac.createOMText(String.valueOf(((DirectIntegration) solution).getNewmarkFactor())));
+					elmNewmarkFactor.addChild(fac.createOMText(String.valueOf(((NewmarkBeta) solution).getNewmarkFactor())));
 					elmSolution.addChild(elmNewmarkFactor);
 
 					// Creating element "NumericalDampingFactor"
 					OMElement elmNumericalDampingFactor = fac.createOMElement("NumericalDampingFactor", null);
-					elmNumericalDampingFactor.addChild(fac.createOMText(String.valueOf(((DirectIntegration) solution).getNumericalDampingFactor())));
+					elmNumericalDampingFactor.addChild(fac.createOMText(String.valueOf(((NewmarkBeta) solution).getNumericalDampingFactor())));
 					elmSolution.addChild(elmNumericalDampingFactor);
 
 				}
-
+				
+				if (solution instanceof WilsonTheta) {
+					
+					// Creating element "ThetaFactor"
+					OMElement elmThetaFactor = fac.createOMElement("ThetaFactor", null);
+					elmThetaFactor.addChild(fac.createOMText(String.valueOf(((WilsonTheta) solution).getThetaFactor())));
+					elmSolution.addChild(elmThetaFactor);
+				}
 			}
 
 			if (solution instanceof ModalSolution) {
@@ -3399,6 +3419,32 @@ public class PersistenceAsXML implements Persistence, Observer {
 					elmNodeValues.addChild(elmDisplacements);
 				}
 
+				// Creating elements "Velocities"
+				if (node.nodeValuesContainsKey(Node.SECOND_DERIVED_STATE_VARIABLE)) {
+					OMElement elmVelocities = fac.createOMElement("Velocities", null);
+					fmt.applyPattern("0.000E00");
+					for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
+						elmVelocities.addChild(fac.createOMText(String.valueOf(fmt.format(node.getNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE).getDoublePointValue(i)))));
+						if (i != node.getNumberOfDegreesOfFreedom() - 1) {
+							elmVelocities.addChild(fac.createOMText(" "));
+						}
+					}
+					elmNodeValues.addChild(elmVelocities);
+				}
+				
+				// Creating elements "Accelerations"
+				if (node.nodeValuesContainsKey(Node.DERIVED_STATE_VARIABLE)) {
+					OMElement elmAccelerations = fac.createOMElement("Accelerations", null);
+					fmt.applyPattern("0.000E00");
+					for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
+						elmAccelerations.addChild(fac.createOMText(String.valueOf(fmt.format(node.getNodeValues(Node.DERIVED_STATE_VARIABLE).getDoublePointValue(i)))));
+						if (i != node.getNumberOfDegreesOfFreedom() - 1) {
+							elmAccelerations.addChild(fac.createOMText(" "));
+						}
+					}
+					elmNodeValues.addChild(elmAccelerations);
+				}
+				
 				if (!(solution instanceof ModalVibration)) {
 					// Creating elements "Reactions"
 					if (node.nodeValuesContainsKey(Node.UNKNOWN_DUAL_VARIABLE)) {
