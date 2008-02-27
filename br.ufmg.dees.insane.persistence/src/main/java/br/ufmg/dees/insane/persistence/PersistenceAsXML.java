@@ -391,25 +391,6 @@ public class PersistenceAsXML implements Persistence, Observer {
 				text = xmlElement.getText().trim();
 				((EquilibriumPath) solution).setNumMaxSteps(Integer.parseInt(text));
 			}
-			// Read "<ChangeLoadFactor ...>"
-			xmlElement = solElement.getFirstChildWithName(new QName(ns, "ChangeLoadFactor"));
-			if (!(xmlElement == null)) {
-				text = xmlElement.getText().trim();
-				((StaticEquilibriumPath) solution).setChangeLoadFactor(Double.parseDouble(text));
-			}
-			// Read "<ChangeTolerance ...>"
-			xmlElement = solElement.getFirstChildWithName(new QName(ns, "ChangeTolerance"));
-			if (!(xmlElement == null)) {
-				text = xmlElement.getText().trim();
-				((StaticEquilibriumPath) solution).setChangeTolerance(Double.parseDouble(text));
-			}
-
-			// Read "<ChangeNumMaxIterations ...>"
-			xmlElement = solElement.getFirstChildWithName(new QName(ns, "ChangeNumMaxIterations"));
-			if (!(xmlElement == null)) {
-				text = xmlElement.getText().trim();
-				((StaticEquilibriumPath) solution).setChangeNumMaxIterations(Integer.parseInt(text));
-			}
 			// ================================ doubt note: ====================================
 			// missing following handlers for insane.xsd elements: "StepNumber"and "FinalLoadFactor"
 			// Should this happen at the results only?
@@ -2516,23 +2497,6 @@ public class PersistenceAsXML implements Persistence, Observer {
 						elmIterativeStrategy.addChild(elmDirectionControl);
 					}
 				}
-
-				// Creating element "ChangeLoadFactor"
-				OMElement elmChangeLoadFactor = fac.createOMElement("ChangeLoadFactor", null);
-				fmt.applyPattern("0.000E00");
-				elmChangeLoadFactor.addChild(fac.createOMText(String.valueOf(fmt.format(((StaticEquilibriumPath) solution).getChangeLoadFactor()))));
-				elmSolution.addChild(elmChangeLoadFactor);
-
-				// Creating element "ChangeTolerance"
-				OMElement elmChangeTolerance = fac.createOMElement("ChangeTolerance", null);
-				fmt.applyPattern("0.000E00");
-				elmChangeTolerance.addChild(fac.createOMText(String.valueOf(fmt.format(((StaticEquilibriumPath) solution).getChangeTolerance()))));
-				elmSolution.addChild(elmChangeTolerance);
-
-				// Creating element "ChangeNumMaxIterations"
-				OMElement elmChangeNumMaxIterations = fac.createOMElement("ChangeNumMaxIterations", null);
-				elmChangeNumMaxIterations.addChild(fac.createOMText(String.valueOf(((StaticEquilibriumPath) solution).getChangeNumMaxIterations())));
-				elmSolution.addChild(elmChangeNumMaxIterations);
 
 				// Creating element "StepNumber"				
 				OMElement elmStepNumber = fac.createOMElement("StepNumber", null);

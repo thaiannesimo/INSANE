@@ -92,9 +92,7 @@ public class FemModelToPostpModel extends Observable implements Observer {
 			StaticEquilibriumPath s = (StaticEquilibriumPath) this.solution;
 			this.step.setLabel("" + stepLabel);
 			this.step.putStepValue(StepPostp.getSolutionType(), s.getClass().getSimpleName());
-			this.step.putStepValue("NumMaxIterations", new Double(s.getChangeNumMaxIterations()));
 			this.step.putStepValue("NumMaxSteps", new Double(s.getNumMaxSteps()));
-			this.step.putStepValue("ChangeLoadFactor", new Double(s.getChangeLoadFactor()));
 			this.step.putStepValue("FinalLoadFactor", new Double(s.getStep().getLoadFactorTotal()));
 			this.step.putStepValue("FinalLoadFactor", new Double(s.getStep().getLoadFactorTotal()));
 		} else if (this.solution instanceof DynamicEquilibriumPath) {

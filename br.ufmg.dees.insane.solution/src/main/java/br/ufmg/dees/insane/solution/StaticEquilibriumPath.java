@@ -37,24 +37,21 @@ import br.ufmg.dees.insane.solution.step.Step;
  * @since March 2005, last modified October 2007
  */
 public class StaticEquilibriumPath extends EquilibriumPath {
-	
+
 	private static final long serialVersionUID = 1L;
 	private Step step;
 	private IterativeStrategy[] iterativeStrategy;
-	private double changeLoadFactor;
-	private double changeTolerance;
-	private int changeNumMaxIterations;
 	private LoadCombination loadCombination;
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public void execute() throws Exception {
 		int cont = 0;
 		step.addObserver(this);
 		step.setIterativeStrategy(iterativeStrategy[cont]);
-		
+
 		System.out.println("Solving for Load Combination " + loadCombination.getLabel());
-		
+
 		//Persisting initial conditions
 		step.getAssembler().setXp();
 		this.setCurrentStep(0);
@@ -62,23 +59,18 @@ public class StaticEquilibriumPath extends EquilibriumPath {
 		step.update();
 		step.getAssembler().update();
 		this.setCurrentStep(1);
-		
+
 		step.getAssembler().addLoading(loadCombination);
 
 		this.step.setProportionalLoad(this.getAssembler().setProportionalLoad());
 		this.step.setConstantLoad(this.getAssembler().setConstantLoad());
-		
+
 		do {
 			iterativeStrategy[cont].setStep(step);
 			step.setLabel(this.getCurrentStep());
 			step.execute();
 			if (!(step.getConvergence())) {
-				if (cont < (iterativeStrategy.length) - 1) {
-					cont++;
-					step.setIterativeStrategy(iterativeStrategy[cont]);
-				}
-				step.setNumMaxIterations(this.changeNumMaxIterations);
-				step.setTolerance(this.changeTolerance);
+				break;
 			} else {
 				LoadCombination lcomb = step.getAssembler().getModel().getLoadCombinationsList().get(0);
 				step.getAssembler().addLoading(lcomb);
@@ -88,50 +80,7 @@ public class StaticEquilibriumPath extends EquilibriumPath {
 		}
 		while(this.getCurrentStep() <= this.getNumMaxSteps());	
 	}
-	
-	/**
-	 * @param changeNMI the new number of maximum iteration
-	 */
-	public void setChangeNumMaxIterations(int changeNMI) {
-		changeNumMaxIterations = changeNMI;
-	}
 
-	/**
-	 * @return the current maximum number of iterations
-	 */
-	public int getChangeNumMaxIterations() {
-		return changeNumMaxIterations;
-	}
-
-	/**
-	 * Sets change tolerance.
-	 * @param changeTol the change tolerance to set
-	 */
-	public void setChangeTolerance(double changeTol) {
-		changeTolerance = changeTol;
-	}
-
-	/** {@inheritDoc} */
-	public double getChangeTolerance() {
-		return changeTolerance;
-	}
-
-	/**
-	 * Sets change load factor.
-	 * @param changeLF the change load factor to set
-	 */
-	public void setChangeLoadFactor(double changeLF) {
-		changeLoadFactor = changeLF;
-	}
-
-	/**
-	 * Returns change load factor.
-	 * @return change load factor
-	 */
-	public double getChangeLoadFactor() {
-		return changeLoadFactor;
-	}
-	
 	/**
 	 * Returns iterative strategy array.
 	 * @return iterative strategy array
@@ -179,7 +128,7 @@ public class StaticEquilibriumPath extends EquilibriumPath {
 	public void setStep(Step sp) {
 		this.step = sp;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public Assembler getAssembler() {

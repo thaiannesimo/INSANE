@@ -21,9 +21,6 @@
 	                <xs:element minOccurs="0" ref="NumMaxSteps"/>
 	                <xs:element minOccurs="0" ref="Step"/>
                 	<xs:element minOccurs="0" ref="IterativeStrategyList"/>
-                	<xs:element minOccurs="0" ref="ChangeLoadFactor"/>
-                	<xs:element minOccurs="0" ref="ChangeTolerance"/>
-                	<xs:element minOccurs="0" ref="ChangeNumMaxIterations"/>
                 	<xs:element minOccurs="0" ref="StepNumber"/>
                 	<xs:element minOccurs="0" ref="FinalLoadFactor"/>
                 	<xs:element minOccurs="0" ref="ModalProblem"/>
@@ -74,9 +71,6 @@
 	    </xs:element>
 	    <xs:element name="NodeControl" type="xs:string"/>
 	    <xs:element name="DirectionControl" type="xs:string"/>
-	    <xs:element name="ChangeLoadFactor" type="xs:double"/>
-	    <xs:element name="ChangeTolerance" type="xs:double"/>
-	    <xs:element name="ChangeNumMaxIterations" type="xs:integer"/>
 		<xs:element name="StepNumber" type="xs:integer"/>
 		<xs:element name="FinalLoadFactor" type="xs:double"/>
 		

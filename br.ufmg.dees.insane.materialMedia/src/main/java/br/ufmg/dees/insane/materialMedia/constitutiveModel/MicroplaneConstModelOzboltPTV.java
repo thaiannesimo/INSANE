@@ -265,22 +265,6 @@ public class MicroplaneConstModelOzboltPTV extends MicroplaneConstModel {
 		cv.put(MicroplaneConstModelOzboltPTV.M1, new Double(0.0));
 		cv.put(MicroplaneConstModelOzboltPTV.M2, new Double(0.0));
 		cv.put(MicroplaneConstModelOzboltPTV.M3, new Double(0.0));
-		cv.put(MicroplaneConstModelOzboltPTV.VOLSTRAIN_MAX, new Double(0.0));
-		cv.put(MicroplaneConstModelOzboltPTV.VOLSTRAIN_MIN, new Double(0.0));
-		cv.put(MicroplaneConstModelOzboltPTV.STRESS_VOLSTRAIN_MAX, new Double(0.0));
-		cv.put(MicroplaneConstModelOzboltPTV.STRESS_VOLSTRAIN_MIN, new Double(0.0));
-		cv.put(MicroplaneConstModelOzboltPTV.DEVSTRAIN_MAX, new Double(0.0));
-		cv.put(MicroplaneConstModelOzboltPTV.DEVSTRAIN_MIN, new Double(0.0));
-		cv.put(MicroplaneConstModelOzboltPTV.STRESS_DEVSTRAIN_MAX, new Double(0.0));
-		cv.put(MicroplaneConstModelOzboltPTV.STRESS_DEVSTRAIN_MIN, new Double(0.0));
-		cv.put(MicroplaneConstModelOzboltPTV.STRAIN_L_MAX, new Double(0.0));
-		cv.put(MicroplaneConstModelOzboltPTV.STRAIN_L_MIN, new Double(0.0));
-		cv.put(MicroplaneConstModelOzboltPTV.STRAIN_M_MAX, new Double(0.0));
-		cv.put(MicroplaneConstModelOzboltPTV.STRAIN_M_MIN, new Double(0.0));
-		cv.put(MicroplaneConstModelOzboltPTV.STRESS_LSTRAIN_MAX, new Double(0.0));
-		cv.put(MicroplaneConstModelOzboltPTV.STRESS_LSTRAIN_MIN, new Double(0.0));
-		cv.put(MicroplaneConstModelOzboltPTV.STRESS_MSTRAIN_MAX, new Double(0.0));
-		cv.put(MicroplaneConstModelOzboltPTV.STRESS_MSTRAIN_MIN, new Double(0.0));
 	
 	}
 
@@ -328,7 +312,7 @@ public class MicroplaneConstModelOzboltPTV extends MicroplaneConstModel {
 
 	/** {@inheritDoc} */
 	public int getNumberOfPreviousVariables() {
-		return 17;
+		return 10;
 	}
 
 	/** Returns the result of multiplying the normal projection vector with the deviatoric projection vector.
