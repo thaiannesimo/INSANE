@@ -1097,10 +1097,10 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 		// Setting stepModeBar tool bar
 		stepModeToolBar.removeAll();
 		stepModeToolBar.setFloatable(true);
-//		stepModeToolBar.setSize(new Dimension(270, 30));
-//		stepModeToolBar.setMaximumSize(new Dimension(270, 30));
-//		stepModeToolBar.setMinimumSize(new Dimension(270, 30));
-//		stepModeToolBar.setPreferredSize(new Dimension(270, 30));
+		stepModeToolBar.setSize(new Dimension(300, 30));
+		stepModeToolBar.setMaximumSize(new Dimension(300, 30));
+		stepModeToolBar.setMinimumSize(new Dimension(300, 30));
+		stepModeToolBar.setPreferredSize(new Dimension(300, 30));
 
 		stepModeToolBar.add(previousStepButton);
 		setDimensionButtons(previousStepButton);

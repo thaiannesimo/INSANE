@@ -70,14 +70,14 @@ public class StepBackwardCommand implements Command {
 			StepPostp current = (this.parent.getModel());
 			int index = this.parent.getPostpModel().getStepList().indexOf(current);
 			int cont = (int) InternalInterfacePostp.getCurrentStepField().getValue();
-			if (cont == 1) {
+			if (index == 0) {
 				index = this.parent.getPostpModel().getStepList().size() - 1;
 				cont = this.parent.getPostpModel().getStepList().size();
-				InternalInterfacePostp.getCurrentStepField().setValue(cont);
+				InternalInterfacePostp.getCurrentStepField().setText((this.parent.getPostpModel().getStepList().get(index)).getLabel());
 				this.parent.setStep((this.parent.getPostpModel().getStepList().get(index)));
 			} else {
 				cont -= 1;
-				InternalInterfacePostp.getCurrentStepField().setValue(cont);
+				InternalInterfacePostp.getCurrentStepField().setText((this.parent.getPostpModel().getStepList().get(index - 1)).getLabel());
 				this.parent.setStep((this.parent.getPostpModel().getStepList().get(index - 1)));
 			}
 			this.parent.getView().getDrawingArea().repaint();

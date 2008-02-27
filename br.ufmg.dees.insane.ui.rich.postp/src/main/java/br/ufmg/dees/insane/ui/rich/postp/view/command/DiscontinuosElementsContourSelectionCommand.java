@@ -68,7 +68,7 @@ public class DiscontinuosElementsContourSelectionCommand implements Command {
 					String key = (String) (p.getValues()).keySet().toArray()[j];
 					// add the keys if only the keys wasn't add yet.
 					if (!this.checkKey(keys, key)) {
-						System.out.println(key);
+						//System.out.println(key);
 						keys.add(key);
 					}
 				}

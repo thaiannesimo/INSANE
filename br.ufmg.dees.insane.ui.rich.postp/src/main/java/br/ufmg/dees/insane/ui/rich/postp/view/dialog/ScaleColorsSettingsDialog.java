@@ -70,6 +70,8 @@ public class ScaleColorsSettingsDialog extends JFrame {
 	private JCheckBox scaleOnOffCheckBox;
 	private JCheckBox boundOnOffCheckBox;
 	private JCheckBox backGroundOnOffCheckBox;
+	private JCheckBox allStepsCheckBox;
+	private JCheckBox currentStepCheckBox;
 	private JComboBox scalePositionComboBox;
 	private JComboBox infoPositionComboBox;
 	private JSlider rangeWidthJSlider;
@@ -108,10 +110,10 @@ public class ScaleColorsSettingsDialog extends JFrame {
 		this.setTitle("Scale Color Settings");
 		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
-		this.setSize(new Dimension(447, 240));
-		this.setMinimumSize(new Dimension(447, 240));
-		this.setMaximumSize(new Dimension(447, 240));
-		this.setPreferredSize(new Dimension(447, 240));
+		this.setSize(new Dimension(447, 270));
+		this.setMinimumSize(new Dimension(447, 270));
+		this.setMaximumSize(new Dimension(447, 270));
+		this.setPreferredSize(new Dimension(447, 270));
 		this.setResizable(false);
 		this.setLocationRelativeTo(intFrame.getOwner());
 		this.setAlwaysOnTop(true);
@@ -129,6 +131,8 @@ public class ScaleColorsSettingsDialog extends JFrame {
 		scaleOnOffCheckBox = new JCheckBox();
 		boundOnOffCheckBox = new JCheckBox();
 		backGroundOnOffCheckBox = new JCheckBox();
+		allStepsCheckBox = new JCheckBox();
+		currentStepCheckBox = new JCheckBox();
 		rangeWidthJSlider = new JSlider();
 		choose8Button = new JButton();
 		jLabel4 = new JLabel();
@@ -220,24 +224,64 @@ public class ScaleColorsSettingsDialog extends JFrame {
 		pnl.add(rangeWidthJSlider);
 		jPanel2.add(pnl);
 		pnl.setBounds(310, 75, 110, 25);
+		
+		JLabel curretStepLabel = new JLabel("Current Step");
+		curretStepLabel.setBounds(25, 110, 100, 15);
+		jPanel2.add(curretStepLabel);
+		
+		currentStepCheckBox.setFont(new Font("Arial", 0, 12));
+		currentStepCheckBox.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
+		currentStepCheckBox.setMargin(new java.awt.Insets(0, 0, 0, 0));
+		currentStepCheckBox.addActionListener(new ActionListener() {
 
+			public void actionPerformed(ActionEvent e) {
+				if (currentStepCheckBox.isSelected()) {
+					allStepsCheckBox.setSelected(false);
+				} else {
+					allStepsCheckBox.setSelected(true);
+				}
+			}
+		});
+		jPanel2.add(currentStepCheckBox);
+		currentStepCheckBox.setBounds(10, 110, 15, 15);
+
+		JLabel allStepsLabel = new JLabel("All Steps");
+		allStepsLabel.setBounds(180, 110, 100, 15);
+		jPanel2.add(allStepsLabel);
+		
+		allStepsCheckBox.setFont(new Font("Arial", 0, 12));
+		allStepsCheckBox.setBorder(BorderFactory.createEmptyBorder(0, 0, 0, 0));
+		allStepsCheckBox.setMargin(new java.awt.Insets(0, 0, 0, 0));
+		allStepsCheckBox.addActionListener(new ActionListener() {
+
+			public void actionPerformed(ActionEvent e) {
+				if (allStepsCheckBox.isSelected()) {
+					currentStepCheckBox.setSelected(false);
+				} else {
+					currentStepCheckBox.setSelected(true);
+				}
+			}
+		});
+		jPanel2.add(allStepsCheckBox);
+		allStepsCheckBox.setBounds(165, 110, 15, 15);
+		
 		getContentPane().add(jPanel2);
-		jPanel2.setBounds(0, 60, 440, 110);
+		jPanel2.setBounds(0, 60, 440, 140);
 
 		viewButton.setText("View");
 		viewButton.setFont(new Font("Arial", 0, 12));
 		getContentPane().add(viewButton);
-		viewButton.setBounds(40, 180, 73, 23);
+		viewButton.setBounds(40, 210, 73, 23);
 
 		cancelButton.setText("Cancel");
 		cancelButton.setFont(new Font("Arial", 0, 12));
 		getContentPane().add(cancelButton);
-		cancelButton.setBounds(260, 180, 73, 23);
+		cancelButton.setBounds(260, 210, 73, 23);
 
 		okButton.setText("OK");
 		okButton.setFont(new Font("Arial", 0, 12));
 		getContentPane().add(okButton);
-		okButton.setBounds(340, 180, 73, 23);
+		okButton.setBounds(340, 210, 73, 23);
 
 		choose32Button.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent event) {
@@ -297,6 +341,8 @@ public class ScaleColorsSettingsDialog extends JFrame {
 		this.scaleOnOffCheckBox.setSelected(((PostpViewState) intFrame.getView().getViewState()).getScaleColorsViewState().isScaleContoursOnOff());
 		this.backGroundOnOffCheckBox.setSelected(((PostpViewState) intFrame.getView().getViewState()).getScaleColorsViewState().isBackgroundOnOff());
 		this.boundOnOffCheckBox.setSelected(((PostpViewState) intFrame.getView().getViewState()).getScaleColorsViewState().isBoundaryOnOff());
+		this.currentStepCheckBox.setSelected(((PostpViewState) intFrame.getView().getViewState()).getScaleColorsViewState().isCurrentStep());
+		this.allStepsCheckBox.setSelected(((PostpViewState) intFrame.getView().getViewState()).getScaleColorsViewState().isAllSteps());
 		this.rangeWidthJSlider.setValue(((int) ((((PostpViewState) intFrame.getView().getViewState()).getRangeWidth() * 100) / 6.5)));
 		intFrame.getView().getDrawingArea().repaint();
 	}
@@ -310,6 +356,8 @@ public class ScaleColorsSettingsDialog extends JFrame {
 		((PostpViewState) intFrame.getView().getViewState()).getScaleColorsViewState().setScaleContoursOnOff(this.scaleOnOffCheckBox.isSelected());
 		((PostpViewState) intFrame.getView().getViewState()).getScaleColorsViewState().setBackgroundOnOff(this.backGroundOnOffCheckBox.isSelected());
 		((PostpViewState) intFrame.getView().getViewState()).getScaleColorsViewState().setBoundaryOnOff(this.boundOnOffCheckBox.isSelected());
+		((PostpViewState) intFrame.getView().getViewState()).getScaleColorsViewState().setCurrentStep(this.currentStepCheckBox.isSelected());
+		((PostpViewState) intFrame.getView().getViewState()).getScaleColorsViewState().setAllSteps(this.allStepsCheckBox.isSelected());
 		intFrame.getView().getController().compose();
 		intFrame.getView().getDrawingArea().repaint();
 	}

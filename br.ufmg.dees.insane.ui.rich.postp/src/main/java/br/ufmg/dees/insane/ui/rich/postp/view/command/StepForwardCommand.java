@@ -75,11 +75,11 @@ public class StepForwardCommand implements Command {
 			if (index == this.parent.getPostpModel().getStepList().size() - 1) {
 				index = 0;
 				cont = 1;
-				InternalInterfacePostp.getCurrentStepField().setValue(cont);
+				InternalInterfacePostp.getCurrentStepField().setText((this.parent.getPostpModel().getStepList().get(index)).getLabel());
 				this.parent.setStep((this.parent.getPostpModel().getStepList().get(index)));
 			} else {
 				cont += 1;
-				InternalInterfacePostp.getCurrentStepField().setValue(cont);
+				InternalInterfacePostp.getCurrentStepField().setText((this.parent.getPostpModel().getStepList().get(index + 1)).getLabel());
 				this.parent.setStep((this.parent.getPostpModel().getStepList().get(index + 1)));
 			}
 			this.parent.getView().getDrawingArea().repaint();

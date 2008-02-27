@@ -55,6 +55,8 @@ public class ScaleColorsVisualizable implements Visualizable, Serializable {
 	private boolean isScaleLocation = false;
 	private boolean isInfoLocation = false;
 	private boolean isTransparent = false;
+	private boolean currentStep = true;
+	private boolean allSteps = false;
 	private String palette = "BWR32Colors";
 	private String scalePosition = "Bottom";
 	private String infoPosition = "BR4";
@@ -461,6 +463,34 @@ public class ScaleColorsVisualizable implements Visualizable, Serializable {
 	 */
 	public void setInfoLocationY(int infoLocationY) {
 		this.infoLocationY = infoLocationY;
+	}
+
+	/**The method return the isCurrentStep.
+	 * @return the currentStep
+	 */
+	public boolean isCurrentStep() {
+		return currentStep;
+	}
+
+	/**The method sets the boolean.
+	 * @param currentStep the currentStep to set
+	 */
+	public void setCurrentStep(boolean currentStep) {
+		this.currentStep = currentStep;
+	}
+
+	/**The method return the isAllSteps.
+	 * @return the allSteps
+	 */
+	public boolean isAllSteps() {
+		return allSteps;
+	}
+
+	/**The method sets the boolean.
+	 * @param allSteps the allSteps to set
+	 */
+	public void setAllSteps(boolean allSteps) {
+		this.allSteps = allSteps;
 	}
 
 }

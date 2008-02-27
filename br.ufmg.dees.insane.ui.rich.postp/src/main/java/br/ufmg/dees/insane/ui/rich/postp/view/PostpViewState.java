@@ -57,7 +57,7 @@ public class PostpViewState extends ViewState implements Serializable {
 	private String path;
 	private int stepGap = 1;
 	private ArrayList<String> stepLoaded = new ArrayList<String>();
-	private int currentStep = 1;
+	private int currentStep;
 	private boolean isAnimationActiveted = false;
 	private boolean isModelExist = false;
 	private boolean isDeformedOn = false;
@@ -78,6 +78,7 @@ public class PostpViewState extends ViewState implements Serializable {
 		super.setGridIncrements(0.5, 0.5);
 		super.setSnap(true);
 		super.setGrid(true);
+		currentStep = 0;
 		elementsPlotContoursViewState = new ContoursElementsResultsVisualizable();
 		nodalsPlotContoursViewState = new ContoursNodalResultsVisualizable();
 		scaleColorsViewState = new ScaleColorsVisualizable();

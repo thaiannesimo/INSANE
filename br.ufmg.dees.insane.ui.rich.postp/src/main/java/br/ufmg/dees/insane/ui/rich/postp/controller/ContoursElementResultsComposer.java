@@ -46,6 +46,10 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Loop;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.model.postp.GeoPostpModel;
+import br.ufmg.dees.insane.model.postp.PostpModel;
+import br.ufmg.dees.insane.model.postp.StepPostp;
+import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.view.Contour;
 import br.ufmg.dees.insane.ui.rich.postp.view.ContourCalculator;
 import br.ufmg.dees.insane.ui.rich.postp.view.ContoursElementsResultsVisualizable;
@@ -133,8 +137,20 @@ public class ContoursElementResultsComposer implements Composable {
 		contours = new ArrayList<LinkedList<Contour>>();
 		LinkedList<Face> faces = new LinkedList<Face>();
 		faces = modelFemMesh.getFacesList();
-		double min = this.findMinNodeValue();
-		double max = this.findMaxNodeValue();
+		double min;
+		double max;
+
+		if (this.postpViewState.getScaleColorsViewState().isCurrentStep()) {
+			min = this.findMinNodeValue();
+			max = this.findMaxNodeValue();
+		} else if (this.postpViewState.getScaleColorsViewState().isAllSteps()) {
+			min = this.findMinNodeValueGlobal();
+			max = this.findMaxNodeValueGlobal();
+		} else {
+			min = this.findMinNodeValue();
+			max = this.findMaxNodeValue();
+		}
+		
 		for (int k = 0; k < faces.size(); k++) {
 			Face t = faces.get(k);
 			Loop loop = t.getLoopList().get(0);
@@ -162,8 +178,20 @@ public class ContoursElementResultsComposer implements Composable {
 		this.triangulateGaussPoints();
 		LinkedList<Face> facesTriangle = new LinkedList<Face>();
 
-		double min = this.findMinGaussValue();
-		double max = this.findMaxGaussValue();
+		double min;
+		double max;
+
+		if (this.postpViewState.getScaleColorsViewState().isCurrentStep()) {
+			min = this.findMinGaussValue();
+			max = this.findMaxGaussValue();
+		} else if (this.postpViewState.getScaleColorsViewState().isAllSteps()) {
+			min = this.findMinGaussGlobalValue();
+			max = this.findMaxGaussGlobalValue();
+		} else {
+			min = this.findMinGaussValue();
+			max = this.findMaxGaussValue();
+		}
+
 		for (int i = 0; i < this.trianglesHalfEdgesList.size(); i++) {
 			HalfEdgeDataStructure triangulation = trianglesHalfEdgesList.get(i);
 			facesTriangle = triangulation.getFacesList();
@@ -196,8 +224,20 @@ public class ContoursElementResultsComposer implements Composable {
 		this.triangulate();
 		LinkedList<Face> facesTriangle = new LinkedList<Face>();
 
-		double min = this.findMinValue();
-		double max = this.findMaxValue();
+		double min;
+		double max;
+
+		if (this.postpViewState.getScaleColorsViewState().isCurrentStep()) {
+			min = this.findMinValue();
+			max = this.findMaxValue();
+		} else if (this.postpViewState.getScaleColorsViewState().isAllSteps()) {
+			min = this.findMinValueGlobal();
+			max = this.findMaxValueGlobal();
+		} else {
+			min = this.findMinValue();
+			max = this.findMaxValue();
+		}
+
 		for (int i = 0; i < this.trianglesHalfEdgesList.size(); i++) {
 			HalfEdgeDataStructure triangulation = trianglesHalfEdgesList.get(i);
 			facesTriangle = triangulation.getFacesList();
@@ -232,8 +272,19 @@ public class ContoursElementResultsComposer implements Composable {
 		HalfEdgeDataStructure triangulation = modelFemMesh;
 		polygons = triangulation.getFacesList();
 
-		double min = this.findMinDiscontinuosValue();
-		double max = this.findMaxDiscontinuosValue();
+		double min;
+		double max;
+
+		if (this.postpViewState.getScaleColorsViewState().isCurrentStep()) {
+			min = this.findMinDiscontinuosValue();
+			max = this.findMaxDiscontinuosValue();
+		} else if (this.postpViewState.getScaleColorsViewState().isAllSteps()) {
+			min = this.findMinDiscontinuosGlobalValue();
+			max = this.findMaxDiscontinuosGlobalValue();
+		} else {
+			min = this.findMinDiscontinuosValue();
+			max = this.findMaxDiscontinuosValue();
+		}
 
 		for (int k = 0; k < polygons.size(); k++) {
 			Face t = polygons.get(k);
@@ -518,6 +569,154 @@ public class ContoursElementResultsComposer implements Composable {
 	}
 
 	/**
+	 * The method return the max node value.
+	 * @return The max node Value.
+	 */
+	private double findMaxNodeValueGlobal() {
+		double vMax = 0;
+		if ((this.modelFemMesh.getVerticesList().get(0)).getValues().containsKey(key)) {
+			vMax = (Double) (this.modelFemMesh.getVerticesList().get(0)).getValue(key);
+		} else {
+			vMax = (Double) (this.modelFemMesh.getVerticesList().get(1)).getValue(key);
+		}
+
+		PostpModel postp = ((InternalInterfacePostp) ((PostpController) this.view.getController()).getIntFrame()).getPostpModel();
+		for (int j = 0; j < postp.getStepList().size(); j++) {
+			GeoPostpModel geoPostpModel = ((StepPostp) postp.getStepList().get(j)).getGeoPostpModelList().get(0);
+			for (int i = 0; i < geoPostpModel.getPoints().size(); i++) {
+				if ((geoPostpModel.getPoints().get(i)).getValues().containsKey(key)) {
+					double aux = (Double) (geoPostpModel.getPoints().get(i)).getValue(key);
+					if (vMax < aux) {
+						vMax = aux;
+					}
+				}
+			}
+
+		}
+
+		return vMax;
+	}
+
+	/**
+	 * The method return the min node value.
+	 * @return The min node Value.
+	 */
+	private double findMinNodeValueGlobal() {
+		double vMin = 0;
+		if ((this.modelFemMesh.getVerticesList().get(0)).getValues().containsKey(key)) {
+			vMin = (Double) (this.modelFemMesh.getVerticesList().get(0)).getValue(key);
+		} else {
+			vMin = (Double) (this.modelFemMesh.getVerticesList().get(1)).getValue(key);
+		}
+
+		PostpModel postp = ((InternalInterfacePostp) ((PostpController) this.view.getController()).getIntFrame()).getPostpModel();
+		for (int j = 0; j < postp.getStepList().size(); j++) {
+			GeoPostpModel geoPostpModel = ((StepPostp) postp.getStepList().get(j)).getGeoPostpModelList().get(0);
+			for (int i = 0; i < geoPostpModel.getPoints().size(); i++) {
+				if ((geoPostpModel.getPoints().get(i)).getValues().containsKey(key)) {
+					double aux = (Double) (geoPostpModel.getPoints().get(i)).getValue(key);
+					if (vMin > aux) {
+						vMin = aux;
+					}
+				}
+			}
+		}
+
+		return vMin;
+	}
+	
+	/**
+	 * The method return the max node value.
+	 * @return The max node value
+	 */
+	private double findMaxValueGlobal() {
+		double vMax = 0;
+		if ((this.modelFemMesh.getVerticesList().get(0)).getValues().containsKey(key)) {
+			vMax = (Double) (this.modelFemMesh.getVerticesList().get(0)).getValue(key);
+		} else {
+			vMax = (Double) (this.modelFemMesh.getVerticesList().get(1)).getValue(key);
+		}
+
+		PostpModel postp = ((InternalInterfacePostp) ((PostpController) this.view.getController()).getIntFrame()).getPostpModel();
+
+		for (int j = 0; j < postp.getStepList().size(); j++) {
+			GeoPostpModel geoPostpModel = ((StepPostp) postp.getStepList().get(j)).getGeoPostpModelList().get(0);
+			for (int i = 0; i < geoPostpModel.getPoints().size(); i++) {
+				if ((geoPostpModel.getPoints().get(i)).getValues().containsKey(key)) {
+					double aux = (Double) (geoPostpModel.getPoints().get(i)).getValue(key);
+					if (vMax < aux) {
+						vMax = aux;
+					}
+				}
+			}
+
+		}
+
+		for (int j = 0; j < postp.getStepList().size(); j++) {
+			GeoPostpModel geoPostpModel = ((StepPostp) postp.getStepList().get(j)).getGeoPostpModelList().get(1);
+			for (int i = 0; i < geoPostpModel.getPoints().size(); i++) {
+				if ((geoPostpModel.getPoints().get(i)).getValues().containsKey(key)) {
+					double aux = (Double) (geoPostpModel.getPoints().get(i)).getValue(key);
+					if (vMax < aux) {
+						vMax = aux;
+					}
+				}
+			}
+
+		}
+
+		//		for (int i = 0; i < this.modelFemMesh.getVerticesList().size(); i++) {
+		//			if ((this.modelFemMesh.getVerticesList().get(i)).valuesContainsKey(key)) {
+		//				double aux = (Double) (this.modelFemMesh.getVerticesList().get(i)).getValue(key);
+		//				if (vMax < aux) {
+		//					vMax = aux;
+		//				}
+		//			}
+		//		}
+		return vMax;
+	}
+
+	/**
+	 * The method return the min node value.
+	 * @return The min node value
+	 */
+	private double findMinValueGlobal() {
+		double vMin = 0;
+		if ((this.modelFemMesh.getVerticesList().get(0)).getValues().containsKey(key)) {
+			vMin = (Double) (this.modelFemMesh.getVerticesList().get(0)).getValue(key);
+		} else {
+			vMin = (Double) (this.modelFemMesh.getVerticesList().get(1)).getValue(key);
+		}
+
+		PostpModel postp = ((InternalInterfacePostp) ((PostpController) this.view.getController()).getIntFrame()).getPostpModel();
+		for (int j = 0; j < postp.getStepList().size(); j++) {
+			GeoPostpModel geoPostpModel = ((StepPostp) postp.getStepList().get(j)).getGeoPostpModelList().get(0);
+			for (int i = 0; i < geoPostpModel.getPoints().size(); i++) {
+				if ((geoPostpModel.getPoints().get(i)).getValues().containsKey(key)) {
+					double aux = (Double) (geoPostpModel.getPoints().get(i)).getValue(key);
+					if (vMin > aux) {
+						vMin = aux;
+					}
+				}
+			}
+		}
+
+		for (int j = 0; j < postp.getStepList().size(); j++) {
+			GeoPostpModel geoPostpModel = ((StepPostp) postp.getStepList().get(j)).getGeoPostpModelList().get(1);
+			for (int i = 0; i < geoPostpModel.getPoints().size(); i++) {
+				if ((geoPostpModel.getPoints().get(i)).getValues().containsKey(key)) {
+					double aux = (Double) (geoPostpModel.getPoints().get(i)).getValue(key);
+					if (vMin > aux) {
+						vMin = aux;
+					}
+				}
+			}
+		}
+
+		return vMin;
+	}
+
+	/**
 	 * The method return the max gauss value.
 	 * @return The max gauss value
 	 */
@@ -554,6 +753,112 @@ public class ContoursElementResultsComposer implements Composable {
 				double aux = (Double) (this.modelDegenerationMesh.getVerticesList().get(i)).getValue(key);
 				if (vMin > aux) {
 					vMin = aux;
+				}
+			}
+		}
+		return vMin;
+	}
+
+	/**
+	 * The method return the max gauss value.
+	 * @return The max gauss value
+	 */
+	private double findMaxGaussGlobalValue() {
+		double vMax = 0;
+		if ((this.modelDegenerationMesh.getVerticesList().get(0)).getValues().containsKey(key)) {
+			vMax = (Double) (this.modelDegenerationMesh.getVerticesList().get(0)).getValue(key);
+		} else {
+			vMax = (Double) (this.modelDegenerationMesh.getVerticesList().get(1)).getValue(key);
+		}
+
+		PostpModel postp = ((InternalInterfacePostp) ((PostpController) this.view.getController()).getIntFrame()).getPostpModel();
+		for (int j = 0; j < postp.getStepList().size(); j++) {
+			GeoPostpModel geoPostpModel = ((StepPostp) postp.getStepList().get(j)).getGeoPostpModelList().get(1);
+			for (int i = 0; i < geoPostpModel.getPoints().size(); i++) {
+				if ((geoPostpModel.getPoints().get(i)).getValues().containsKey(key)) {
+					double aux = (Double) (geoPostpModel.getPoints().get(i)).getValue(key);
+					if (vMax < aux) {
+						vMax = aux;
+					}
+				}
+			}
+
+		}
+
+		return vMax;
+	}
+
+	/**
+	 * The method return the min gauss value.
+	 * @return The min gauss value
+	 */
+	private double findMinGaussGlobalValue() {
+		double vMin = 0;
+		if ((this.modelDegenerationMesh.getVerticesList().get(0)).getValues().containsKey(key)) {
+			vMin = (Double) (this.modelDegenerationMesh.getVerticesList().get(0)).getValue(key);
+		} else {
+			vMin = (Double) (this.modelDegenerationMesh.getVerticesList().get(1)).getValue(key);
+		}
+
+		PostpModel postp = ((InternalInterfacePostp) ((PostpController) this.view.getController()).getIntFrame()).getPostpModel();
+		for (int j = 0; j < postp.getStepList().size(); j++) {
+			GeoPostpModel geoPostpModel = ((StepPostp) postp.getStepList().get(j)).getGeoPostpModelList().get(1);
+			for (int i = 0; i < geoPostpModel.getPoints().size(); i++) {
+				if ((geoPostpModel.getPoints().get(i)).getValues().containsKey(key)) {
+					double aux = (Double) (geoPostpModel.getPoints().get(i)).getValue(key);
+					if (vMin > aux) {
+						vMin = aux;
+					}
+				}
+			}
+		}
+		return vMin;
+	}
+
+	/**
+	 * The method return the max dicontinuos value.
+	 * @return The max dicontinuos value
+	 */
+	@SuppressWarnings("unchecked")
+	private double findMaxDiscontinuosGlobalValue() {
+		double vMax = 0;
+		PostpModel postp = ((InternalInterfacePostp) ((PostpController) this.view.getController()).getIntFrame()).getPostpModel();
+		for (int j = 0; j < postp.getStepList().size(); j++) {
+			GeoPostpModel geoPostpModel = ((StepPostp) postp.getStepList().get(j)).getGeoPostpModelList().get(0);
+			for (int i = 0; i < geoPostpModel.getPatches().size(); i++) {
+				if ((geoPostpModel.getPatches().get(i)).getValues().containsKey(key)) {
+					ArrayList<Double> temp = (ArrayList<Double>) (geoPostpModel.getPatches().get(i)).getValue(key);
+					for (int k = 0; k < temp.size(); k++) {
+						double aux = (Double) temp.get(k);
+						if (vMax < aux) {
+							vMax = aux;
+						}
+					}
+				}
+			}
+		}
+		return vMax;
+	}
+
+	/**
+	 * The method return the min dicontinuos value.
+	 * @return The min dicontinuos value
+	 */
+	@SuppressWarnings("unchecked")
+	private double findMinDiscontinuosGlobalValue() {
+		double vMin = 0;
+		PostpModel postp = ((InternalInterfacePostp) ((PostpController) this.view.getController()).getIntFrame()).getPostpModel();
+		for (int j = 0; j < postp.getStepList().size(); j++) {
+			GeoPostpModel geoPostpModel = ((StepPostp) postp.getStepList().get(j)).getGeoPostpModelList().get(0);
+			for (int i = 0; i < geoPostpModel.getPatches().size(); i++) {
+				if ((geoPostpModel.getPatches().get(i)).getValues().containsKey(key)) {
+					ArrayList<Double> temp = (ArrayList<Double>) (geoPostpModel.getPatches().get(i)).getValue(key);
+					for (int k = 0; k < temp.size(); k++) {
+						double aux = (Double) temp.get(k);
+						if (vMin > aux) {
+							vMin = aux;
+						}
+					}
 				}
 			}
 		}

@@ -63,6 +63,7 @@ import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.parser.FemModelToPostpModel;
 import br.ufmg.dees.insane.parser.ParserState;
 import br.ufmg.dees.insane.persistence.StepModel;
+import br.ufmg.dees.insane.solution.EquilibriumPath;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.view.LoadingSplashScreen;
@@ -493,12 +494,13 @@ public final class LoadFemModelBinFileDialog extends JFrame {
 				} catch (Exception exc) {
 
 				}
+
 				FemModel femModel = (FemModel) ((StepModel) objAux).getModel();
 				Solution solution = ((StepModel) objAux).getSolution();
-				
+
 				// parserPostpModel.setFinalLoadFactor(((StepModel)objAux).getFinalLoadFactor());
 				// parserPostpModel.setStepLabel(((StepModel)objAux).getStepLabel());
-				
+
 				ParserState parserState = new ParserState();
 				parserState.setInternalVariableOn(owner.getImportSettings().isInternalVariableOn());
 				parserState.setInternalDualVariableOn(owner.getImportSettings().isInternalDualVariableOn());
@@ -507,11 +509,11 @@ public final class LoadFemModelBinFileDialog extends JFrame {
 
 				FemModelToPostpModel parserPostpModel = new FemModelToPostpModel(femModel, solution);
 				parserPostpModel.setParserState(parserState);
-				
-				
+
 				stepPostp = new StepPostp();
 				try {
 					stepPostp = parserPostpModel.getStepPostp();
+					stepPostp.setLabel(((EquilibriumPath) solution).getCurrentStep() + "");
 				} catch (Exception e) {
 					// TODO Auto-generated catch block
 					e.printStackTrace();
@@ -643,10 +645,10 @@ public final class LoadFemModelBinFileDialog extends JFrame {
 				}
 				FemModel femModel = (FemModel) ((StepModel) objAux).getModel();
 				Solution solution = ((StepModel) objAux).getSolution();
-				
+
 				// parserPostpModel.setFinalLoadFactor(((StepModel)objAux).getFinalLoadFactor());
 				// parserPostpModel.setStepLabel(((StepModel)objAux).getStepLabel());
-				
+
 				ParserState parserState = new ParserState();
 				parserState.setInternalVariableOn(owner.getImportSettings().isInternalVariableOn());
 				parserState.setInternalDualVariableOn(owner.getImportSettings().isInternalDualVariableOn());
@@ -655,10 +657,14 @@ public final class LoadFemModelBinFileDialog extends JFrame {
 
 				FemModelToPostpModel parserPostpModel = new FemModelToPostpModel(femModel, solution);
 				parserPostpModel.setParserState(parserState);
-				
+
 				stepPostp = new StepPostp();
 				try {
 					stepPostp = parserPostpModel.getStepPostp();
+					stepPostp.setLabel(((EquilibriumPath) solution).getCurrentStep() + "");
+					
+					System.out.println(stepPostp.getLabel());
+					
 				} catch (Exception e) {
 					// TODO Auto-generated catch block
 					e.printStackTrace();

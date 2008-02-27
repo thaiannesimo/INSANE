@@ -163,6 +163,7 @@ class StartStaticEquilibriumPath implements Runnable {
 	public synchronized void run() {
 		int index = 0;
 		int cont = 0;
+		String stepLabel;
 
 		while (((PostpViewState) parent.getView().getViewState()).isAnimationActiveted()) {
 			current = (this.parent.getModel());
@@ -170,7 +171,8 @@ class StartStaticEquilibriumPath implements Runnable {
 			cont = (int) InternalInterfacePostp.getCurrentStepField().getValue();
 			while (index < this.parent.getPostpModel().getStepList().size() - 1) {
 				if (((PostpViewState) parent.getView().getViewState()).isAnimationActiveted()) {
-					InternalInterfacePostp.getCurrentStepField().setValue(cont);
+					stepLabel = (this.parent.getPostpModel().getStepList().get(index)).getLabel();
+					InternalInterfacePostp.getCurrentStepField().setText(stepLabel);
 					this.parent.setStep((this.parent.getPostpModel().getStepList().get(index)));
 					try {
 						Thread.sleep(100);
@@ -195,7 +197,8 @@ class StartStaticEquilibriumPath implements Runnable {
 
 			while (index != 0) {
 				if (((PostpViewState) parent.getView().getViewState()).isAnimationActiveted()) {
-					InternalInterfacePostp.getCurrentStepField().setValue(cont);
+					stepLabel = (this.parent.getPostpModel().getStepList().get(index)).getLabel();
+					InternalInterfacePostp.getCurrentStepField().setText(stepLabel);
 					this.parent.setStep((this.parent.getPostpModel().getStepList().get(index)));
 					try {
 						Thread.sleep(100);
