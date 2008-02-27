@@ -40,13 +40,13 @@ public class CentralDifference extends DynamicEquilibriumPath {
 
 	private static final long serialVersionUID = 1L;
 	
-	/** An IVector which stores the state variables of step i-1 */
+	/** An IVector which stores the state variables of step i-1. */
 	private IVector previousX;
 	
-	/** An IVector which stores the state variables of step i */
+	/** An IVector which stores the state variables of step i. */
 	private IVector actualX;
 	
-	/** An IVector which stores the state variables of step i+1 */
+	/** An IVector which stores the state variables of step i+1. */
 	private IVector nextX;
 	
 	/** {@inheritDoc} */
@@ -113,7 +113,7 @@ public class CentralDifference extends DynamicEquilibriumPath {
 			this.setDerivedX(this.getAssembler().getDerivedXu());
 			//initializes the acceleration and previous displacement in the first step only
 			this.initialAcceleration();
-			this.previousDisplacement(this.getTimeVector()[1] - this.getTimeVector()[0]);
+			this.previousDisplacements(this.getTimeVector()[1] - this.getTimeVector()[0]);
 			
 			this.kinematicSolver();
 
@@ -186,8 +186,8 @@ public class CentralDifference extends DynamicEquilibriumPath {
 
 		//Calculating velocities
 		IVector velocities = new IVector(nextX);
-		velocities.sub(actualX);
-		velocities.scale(1 / (2 * deltaT));
+		velocities.sub(previousX);
+		velocities.scale(1.0 / (2.0 * deltaT));
 		
 		//Calculating accelerations
 		IVector accelerations = new IVector(nextX);
@@ -195,9 +195,8 @@ public class CentralDifference extends DynamicEquilibriumPath {
 		accelerations.sub(actualX);
 		accelerations.sub(actualX);
 		accelerations.add(previousX);
-		accelerations.scale(1 / (deltaT * deltaT));
+		accelerations.scale(1.0 / (deltaT * deltaT));
 
-		//this.setX(nextX);
 		this.setX(new IVector(actualX));
 		this.setDerivedX(velocities);
 		this.setSecondDerivedX(accelerations);
@@ -213,9 +212,9 @@ public class CentralDifference extends DynamicEquilibriumPath {
 	 */
 	private IMatrix kTilde(double deltaT) {
 		IMatrix kTilde = new IMatrix(this.getAuu());
-		kTilde.scale(1 / (deltaT * deltaT));
+		kTilde.scale(1.0 / (deltaT * deltaT));
 		IMatrix aux = new IMatrix(this.getBuu());
-		aux.scale(1 / (2 * deltaT));
+		aux.scale(1.0 / (2.0 * deltaT));
 		kTilde.add(aux);
 		return kTilde;
 	}
@@ -230,15 +229,15 @@ public class CentralDifference extends DynamicEquilibriumPath {
 		
 		//Creating matrix A
 		IMatrix a = new IMatrix(this.getAuu());
-		a.scale(1 / (deltaT * deltaT));
+		a.scale(1.0 / (deltaT * deltaT));
 		IMatrix aux = new IMatrix(this.getBuu());
-		aux.scale(1 / (2 * deltaT));
+		aux.scale(1.0 / (2.0 * deltaT));
 		a.sub(aux);
 		
 		//Creating matrix B
 		IMatrix b = new IMatrix(this.getCuu());
 		aux = new IMatrix(this.getAuu());
-		aux.scale(2 / (deltaT * deltaT));
+		aux.scale(2.0 / (deltaT * deltaT));
 		b.sub(aux);
 		
 		//Calculating F~
@@ -246,7 +245,7 @@ public class CentralDifference extends DynamicEquilibriumPath {
 		IVector aux1 = new IVector(f.getSize());
 		aux1.mul(a, this.getPreviousX());
 		fTilde.sub(aux1);
-		aux1.mul(b, this.getX());
+		aux1.mul(b, this.getActualX());
 		fTilde.sub(aux1);
 		
 		return fTilde;
@@ -260,10 +259,9 @@ public class CentralDifference extends DynamicEquilibriumPath {
 		IVector aux = new IVector(f.getSize());
 		aux.mul(this.getBuu(), this.getDerivedX());
 		f.sub(aux);
-		//aux.mul(this.getCuu(), this.getX());
 		aux.mul(this.getCuu(), this.getActualX());
 		f.sub(aux);
-
+		
 		IMatrix lu = new IMatrix(this.getAuu().getNumRow(), this.getAuu().getNumCol());
 		IVector p = new IVector(this.getAuu().getNumRow());
 		this.getAuu().lud(lu, p);
@@ -272,17 +270,17 @@ public class CentralDifference extends DynamicEquilibriumPath {
 	}
 	
 	/**
-	 * Calculates the displacement of the step i-1.
+	 * Calculates the displacements of the step i-1.
 	 * @param deltaT the time length of the current integration step.
 	 */
-	private void previousDisplacement(double deltaT) {
+	private void previousDisplacements(double deltaT) {
 		IVector disp = new IVector(this.getActualX());
 		IVector aux = new IVector(this.getDerivedX());
 		aux.scale(deltaT);
 		disp.sub(aux);
 		aux = new IVector(this.getSecondDerivedX());
-		aux.scale(deltaT * deltaT / 2);
-		disp.sub(aux);
+		aux.scale(0.5 * deltaT * deltaT);
+		disp.add(aux);
 		this.setPreviousX(new IVector(disp));
 	}
 	
