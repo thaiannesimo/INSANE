@@ -46,10 +46,14 @@ public class MicroplaneDegenerationOzboltPTV extends MicroplaneDegeneration {
 
 	private static final long serialVersionUID = 1L;
 
+	/** It indicates if is the first iteration of first step of process incremental iterative.*/
 	private int iterationFirst;
 
 	/** The generalized stress of the MicroplaneDegeneration.*/
 	public static final String GENERALIZED_STRESS = "GENERALIZED_STRESS";
+	
+	/** It indicates if is the first iteration of a step of process incremental iterative.*/
+	public static final String BEGIN_ITERATIONS = "BEGIN_ITERATIONS";
 
 	/** The tolerance used to verify if a number is zero.*/
 	private final double zero = 1.0e-15;
@@ -79,6 +83,7 @@ public class MicroplaneDegenerationOzboltPTV extends MicroplaneDegeneration {
 			MicroplaneMaterialPoint mpt = (MicroplaneMaterialPoint) mps.next();
 			IVector normal = mpt.getNormal();
 			this.getMPInternalVariables(mpt.getLabel(), (IVector) this.getRepresentation().getConstitutiveVariables().get(MicroplaneDegenerationOzboltPTV.GENERALIZED_STRAINS));
+			mpt.getConstitutiveVariables().put(MicroplaneMaterialPoint.BEGIN_ITERATIONS, this.getRepresentation().getConstitutiveVariables(MicroplaneDegenerationOzboltPTV.BEGIN_ITERATIONS));
 			stressMicroplane = mpt.getCm().mountDualInternalVariableVector(v, mpt.getContinuousPointModel(), mpt.getMaterial(), mpt.getConstitutiveVariables(), mpt.getPreviousVariables());
 			IVector vol = ((MicroplanePointModelOzboltPTV) mpt.getContinuousPointModel()).getVolInternalVariableOperator();
 			IVector d = ((MicroplanePointModelOzboltPTV) mpt.getContinuousPointModel()).getDevInternalVariableOperator(normal);
@@ -109,6 +114,7 @@ public class MicroplaneDegenerationOzboltPTV extends MicroplaneDegeneration {
 		}
 		stress.scale(factor);
 		this.getRepresentation().getConstitutiveVariables().put(MicroplaneDegenerationOzboltPTV.GENERALIZED_STRESS, stress);
+		this.getRepresentation().setConstitutiveVariables(MicroplaneDegenerationOzboltPTV.BEGIN_ITERATIONS, false);
 		return stress;
 	}
 
@@ -160,6 +166,7 @@ public class MicroplaneDegenerationOzboltPTV extends MicroplaneDegeneration {
 		this.iterationFirst = 1;
 		this.getRepresentation().setConstitutiveVariables(new HashMap<Object, Object>(1));
 		this.getRepresentation().setPreviousVariables(new HashMap<Object, Object>(1));
+		this.getRepresentation().getConstitutiveVariables().put(MicroplaneDegenerationOzboltPTV.BEGIN_ITERATIONS, new Boolean(true));
 		this.getRepresentation().getPreviousVariables().put(MicroplaneDegenerationOzboltPTV.GENERALIZED_STRAINS, new IVector(this.getRepresentation().getAnalysisModel().getNumberOfInternalVariables()));
 		this.getRepresentation().getConstitutiveVariables().put(MicroplaneDegenerationOzboltPTV.GENERALIZED_STRAINS, new IVector(this.getRepresentation().getAnalysisModel().getNumberOfInternalVariables()));
 		this.getRepresentation().getPreviousVariables().put(MicroplaneDegenerationOzboltPTV.GENERALIZED_STRESS, new IVector(this.getRepresentation().getAnalysisModel().getNumberOfDualInternalVariables()));
@@ -333,7 +340,12 @@ public class MicroplaneDegenerationOzboltPTV extends MicroplaneDegeneration {
 		tanStrainComponents.setElement(3, deL);
 		return tanStrainComponents;
 	}
-
+	
+	/** {@inheritDoc} */ 
+	@Override
+	public void setStepConvergenceTrue() {
+		this.getRepresentation().setConstitutiveVariables(MicroplaneDegenerationOzboltPTV.BEGIN_ITERATIONS, true);
+	}
 
 
 }

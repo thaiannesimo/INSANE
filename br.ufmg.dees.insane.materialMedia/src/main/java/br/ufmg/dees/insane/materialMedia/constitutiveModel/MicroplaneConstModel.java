@@ -627,5 +627,4 @@ public class MicroplaneConstModel implements ConstitutiveModel , Serializable {
 		return m;
 	}
 
-
 }

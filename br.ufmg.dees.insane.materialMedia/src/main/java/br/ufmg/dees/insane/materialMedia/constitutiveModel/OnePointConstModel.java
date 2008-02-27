@@ -245,5 +245,4 @@ public class OnePointConstModel implements ConstitutiveModel, Serializable {
 		// TODO Auto-generated method stub
 		return null;
 	}
-
 }

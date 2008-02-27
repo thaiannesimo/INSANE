@@ -58,6 +58,7 @@ public class StaticEquilibriumPath extends EquilibriumPath {
 		step.setLabel(this.getCurrentStep());
 		step.update();
 		step.getAssembler().update();
+		step.getAssembler().setStepConvergenceTrue();
 		this.setCurrentStep(1);
 
 		step.getAssembler().addLoading(loadCombination);

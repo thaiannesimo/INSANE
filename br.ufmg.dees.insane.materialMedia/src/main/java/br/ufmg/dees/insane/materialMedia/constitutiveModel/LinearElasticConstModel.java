@@ -236,5 +236,5 @@ public class LinearElasticConstModel implements ConstitutiveModel, Serializable 
 			throw new Exception("Error: Material not valid: " + e.getLocalizedMessage());
 		}
 	}
-
+	
 }

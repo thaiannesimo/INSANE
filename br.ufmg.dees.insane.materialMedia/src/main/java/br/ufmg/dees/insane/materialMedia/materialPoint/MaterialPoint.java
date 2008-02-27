@@ -426,4 +426,5 @@ public class MaterialPoint implements Cloneable, Serializable {
     public HashMap<Object, Object> getPreviousVariables() {
         return previousVariables;
     }
+    
 }
