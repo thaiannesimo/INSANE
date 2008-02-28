@@ -39,7 +39,9 @@ import java.util.Observable;
 import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
+import javax.swing.DefaultComboBoxModel;
 import javax.swing.ImageIcon;
+import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.JMenu;
 import javax.swing.JPanel;
@@ -145,7 +147,6 @@ import br.ufmg.dees.insane.ui.rich.postp.view.command.ShowRestraintsCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.ShowSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.StepBackwardCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.StepForwardCommand;
-import br.ufmg.dees.insane.ui.rich.postp.view.command.TriangulateCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.VectorResultsElementsCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.VectorResultsNodalsCommand;
 import br.ufmg.dees.insane.ui.rich.postp.view.command.VerticesSettingsCommand;
@@ -183,7 +184,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 	private final Command eigevaluesElementsCmd = new EigenvaluesElementsCommand(this);
 	private final Command vectorsResultsElementssCmd = new VectorResultsElementsCommand(this);
 	private final Command graphicCmd = new GraphicCommand(this);
-	
+
 	// File commands
 	private final Command openCmd = new OpenCommand(this);
 	private final Command saveFileCmd = new SaveFileCommand(this);
@@ -385,12 +386,10 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 	private static DecimalField currentStepField = new DecimalField();
 	private static CmdButton previousStepButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ArrowLeft.gif")));
 	private static CmdButton goToStepButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/GoToStep.gif")));
-	private static DecimalField setStepField = new DecimalField();
+	private static JComboBox setStepField = new JComboBox();
 	private static CmdButton startButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Play.gif")));
 	private static CmdButton stopButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Stop.gif")));
 
-	
-	
 	private static JToolBar resultsToolBar = new JToolBar();
 	private static CmdButton nodalResultsButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/StressRes.gif")));
 	private static CmdButton nodalVectorButton = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Vector.gif")));
@@ -424,11 +423,11 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 	private static CmdButton limitsSettingsBtn = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LimitsSettings.gif")));
 
 	private static JLabel angle = new JLabel("Angle:");
+
+//	private final Command triangulateCmd = new TriangulateCommand(this);
+//	private static CmdButton triangulateButton = new CmdButton("T");
 	
-	
-	private final Command triangulateCmd = new TriangulateCommand(this);
-	private static CmdButton triangulateButton = new CmdButton("T");
-	
+	private String[] stepLabels;
 
 	/**
 	 * The Constructor method for this class.
@@ -502,6 +501,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 		this.getView().getDrawingArea().setDistort(false);
 		this.view.getController().compose();
 		//this.view.getController().fit();
+		this.stepLabels = getStepsLabels();
 	}
 
 	/**
@@ -739,7 +739,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 		itemInformation.addActionListener(this);
 
 		//Menu window
-		
+
 		menuWindow.removeAll();
 		menuWindow.setMnemonic(KeyEvent.VK_W);
 
@@ -752,10 +752,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 		itemTile.setCommand(tileViewCmd);
 		itemTile.addActionListener(this);
 		itemTile.setMnemonic(KeyEvent.VK_T);
-		
-		
-		
-		
+
 		menus.add(getMenuView());
 		menus.add(menuSettings);
 		menus.add(menuResults);
@@ -1142,19 +1139,21 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 		goToStepButton.removeListeners();
 		goToStepButton.addActionListener(this);
 
-		setStepField.setFormat(numberFormat);
-		setStepField.setColumns(10);
-		setStepField.setValue(((PostpViewState) this.view.getViewState()).getCurrentStep());
-		setStepField.setSize(40, 30);
-		setStepField.setMinimumSize(new Dimension(40, 30));
-		setStepField.setMaximumSize(new Dimension(40, 30));
-		setStepField.setPreferredSize(new Dimension(40, 30));
-		setStepField.setEditable(true);
+		//setStepField.setFormat(numberFormat);
+		//setStepField.setColumns(10);
+		//setStepField.setValue(((PostpViewState) this.view.getViewState()).getCurrentStep());
+		setStepField.setSize(60, 30);
+		setStepField.setMinimumSize(new Dimension(60, 30));
+		setStepField.setMaximumSize(new Dimension(60, 30));
+		setStepField.setPreferredSize(new Dimension(60, 30));
+		setStepField.setEditable(false);
 		setStepField.setBackground(Color.WHITE);
-		setStepField.setHorizontalAlignment(JTextField.CENTER);
+		setStepField.setAutoscrolls(true);
+		setStepField.setModel(new DefaultComboBoxModel(stepLabels));
+		//setStepField.setHorizontalAlignment(JTextField.CENTER);
 		stepModeToolBar.add(setStepField);
 		setStepField.setToolTipText("Set Step");
-		setStepField.removeListeners();
+		//setStepField.removeListeners();
 		setStepField.addActionListener(this);
 
 		stepModeToolBar.add(new JLabel("   "));
@@ -1173,13 +1172,13 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 		stopButton.removeListeners();
 		stopButton.addActionListener(this);
 
-		stepModeToolBar.add(triangulateButton);
-		setDimensionButtons(triangulateButton);
-		triangulateButton.setToolTipText("T");
-		triangulateButton.setCommand(triangulateCmd);
-		triangulateButton.removeListeners();
-		triangulateButton.addActionListener(this);
-		
+		//		stepModeToolBar.add(triangulateButton);
+		//		setDimensionButtons(triangulateButton);
+		//		triangulateButton.setToolTipText("T");
+		//		triangulateButton.setCommand(triangulateCmd);
+		//		triangulateButton.removeListeners();
+		//		triangulateButton.addActionListener(this);
+
 		tbs.add(fileToolBar);
 		tbs.add(settingsToolBar);
 		tbs.add(resultsToolBar);
@@ -1683,7 +1682,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 		menuWindow.setText(bundle.getString("uiMenuWindow"));
 		itemCascade.setText(bundle.getString("uiItemCascade"));
 		itemTile.setText(bundle.getString("uiItemTile"));
-		
+
 		// Interface Buttons
 		// NorthToolBar
 
@@ -2016,6 +2015,17 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 		// TODO Auto-generated method stub
 	}
 
+	/**
+	 * @return the steps labels.
+	 */
+	private String[] getStepsLabels() {
+		String[] labels = new String[this.postpModel.getStepList().size()];
+		for (int i = 0; i < labels.length; i++) {
+			labels[i] = this.postpModel.getStepList().get(i).getLabel();
+		}
+		return labels;
+	}
+
 	/** {@inheritDoc} */
 	@Override
 	public PostpView getView() {
@@ -2066,7 +2076,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 	 * The method returns the step field.
 	 * @return the step field
 	 */
-	public static DecimalField getSetStepField() {
+	public static JComboBox getSetStepField() {
 		return setStepField;
 	}
 
@@ -2074,7 +2084,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 	 * The method sets the step field.
 	 * @param setStepField the step field.
 	 */
-	public static void setSetStepField(DecimalField setStepField) {
+	public static void setSetStepField(JComboBox setStepField) {
 		InternalInterfacePostp.setStepField = setStepField;
 	}
 
@@ -2370,6 +2380,20 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 	 */
 	public static void setShowMeshButton(CmdButton showMeshButton) {
 		InternalInterfacePostp.showMeshButton = showMeshButton;
+	}
+
+	/**The method return the getStepLabels.
+	 * @return the stepLabels
+	 */
+	public String[] getStepLabels() {
+		return stepLabels;
+	}
+
+	/**The method sets the String[].
+	 * @param stepLabels the stepLabels to set
+	 */
+	public void setStepLabels(String[] stepLabels) {
+		this.stepLabels = stepLabels;
 	}
 
 } // end of this class

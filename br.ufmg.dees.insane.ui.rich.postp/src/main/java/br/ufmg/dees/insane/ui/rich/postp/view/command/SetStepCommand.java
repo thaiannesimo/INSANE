@@ -66,24 +66,36 @@ public class SetStepCommand implements Command {
 	/** {@inheritDoc} */
 	@Override
 	public void execute() {
-//		if (((PostpViewState) this.parent.getView().getViewState()).isOnMemoryOpt()) {
-			if (InternalInterfacePostp.getSetStepField().getValue() <= 0) {
-				StepPostp current = ((this.parent.getPostpModel().getStepList().get(0)));
-				this.parent.setStep(current);
-				InternalInterfacePostp.getSetStepField().setValue(1);
-				InternalInterfacePostp.getCurrentStepField().setText(current.getLabel());
-			} else if (InternalInterfacePostp.getSetStepField().getValue() <= this.parent.getPostpModel().getStepList().size()) {
-				StepPostp current = ((this.parent.getPostpModel().getStepList().get((int) (InternalInterfacePostp.getSetStepField().getValue() - 1))));
-				this.parent.setStep(current);
-				InternalInterfacePostp.getCurrentStepField().setText(current.getLabel());
-			} else if (InternalInterfacePostp.getSetStepField().getValue() > this.parent.getPostpModel().getStepList().size()) {
-				StepPostp current = ((this.parent.getPostpModel().getStepList().get((this.parent.getPostpModel().getStepList().size() - 1))));
-				this.parent.setStep(current);
-				InternalInterfacePostp.getSetStepField().setValue(this.parent.getPostpModel().getStepList().size());
-				InternalInterfacePostp.getCurrentStepField().setText(current.getLabel());
-			}
 
-		this.parent.getView().getDrawingArea().repaint();
+		int index = InternalInterfacePostp.getSetStepField().getSelectedIndex();
+
+		StepPostp current = (StepPostp) (this.parent.getPostpModel().getStep(this.parent.getStepLabels()[index]));
+
+		if (current != null) {
+			this.parent.setStep(current);
+			InternalInterfacePostp.getCurrentStepField().setText(current.getLabel());
+		} else {
+		//	JOptionPane.showMessageDialog(parent, "", "The step doesn't exist", JOptionPane.INFORMATION_MESSAGE);
+		}
+
+		////		if (((PostpViewState) this.parent.getView().getViewState()).isOnMemoryOpt()) {
+		//			if (InternalInterfacePostp.getSetStepField().getValue() <= 0) {
+		//				StepPostp current = ((this.parent.getPostpModel().getStepList().get(0)));
+		//				this.parent.setStep(current);
+		//				InternalInterfacePostp.getSetStepField().setValue(1);
+		//				InternalInterfacePostp.getCurrentStepField().setText(current.getLabel());
+		//			} else if (InternalInterfacePostp.getSetStepField().getValue() <= this.parent.getPostpModel().getStepList().size()) {
+		//				StepPostp current = ((this.parent.getPostpModel().getStepList().get((int) (InternalInterfacePostp.getSetStepField().getValue() - 1))));
+		//				this.parent.setStep(current);
+		//				InternalInterfacePostp.getCurrentStepField().setText(current.getLabel());
+		//			} else if (InternalInterfacePostp.getSetStepField().getValue() > this.parent.getPostpModel().getStepList().size()) {
+		//				StepPostp current = ((this.parent.getPostpModel().getStepList().get((this.parent.getPostpModel().getStepList().size() - 1))));
+		//				this.parent.setStep(current);
+		//				InternalInterfacePostp.getSetStepField().setValue(this.parent.getPostpModel().getStepList().size());
+		//				InternalInterfacePostp.getCurrentStepField().setText(current.getLabel());
+		//			}
+		//
+		//		this.parent.getView().getDrawingArea().repaint();
 	}
 
 	/** {@inheritDoc} */
@@ -153,7 +165,5 @@ public class SetStepCommand implements Command {
 	public void setSteps(ArrayList<String> steps) {
 		this.steps = steps;
 	}
-
-	
 
 }
