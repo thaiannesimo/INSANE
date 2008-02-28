@@ -435,13 +435,15 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 					
 			this.cuu = assembler.getIncrementalCuu();
 			this.getXP();
-			if (currentIteration == 1) {
-				this.assignStepState(is.getPredictor());
-			} else {
-				this.assignStepState(is.getCorrector());
-			}
 			this.f = assembler.getFp();
 			this.getUnbalancedX();
+			if (currentIteration == 1) {
+				this.assignStepState(is.getPredictor());
+			}
+			this.getUnbalancedX();
+			if (currentIteration != 1) {
+				this.assignStepState(is.getCorrector());
+			}
 			setConvergence();
 
 			this.hasChanged();
