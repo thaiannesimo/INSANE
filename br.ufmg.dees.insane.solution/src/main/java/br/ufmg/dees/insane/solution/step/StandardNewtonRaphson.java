@@ -446,15 +446,12 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 			}
 			this.assignStepState(is.getCorrector());
 			setConvergence();
+			this.hasChanged();
+			this.setChanged();
+			this.notifyObservers();
 			if (!convResult) {
-				this.hasChanged();
-				this.setChanged();
-				this.notifyObservers();
 				currentIteration++;
 			} else {
-				this.hasChanged();
-				this.setChanged();
-				this.notifyObservers();
 				this.initialLoadFactor = this.loadFactorTotal;
 				this.initialX = this.x;
 				return;
