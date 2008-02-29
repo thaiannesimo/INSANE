@@ -1139,9 +1139,6 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 		goToStepButton.removeListeners();
 		goToStepButton.addActionListener(this);
 
-		//setStepField.setFormat(numberFormat);
-		//setStepField.setColumns(10);
-		//setStepField.setValue(((PostpViewState) this.view.getViewState()).getCurrentStep());
 		setStepField.setSize(60, 30);
 		setStepField.setMinimumSize(new Dimension(60, 30));
 		setStepField.setMaximumSize(new Dimension(60, 30));
@@ -1150,11 +1147,8 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 		setStepField.setBackground(Color.WHITE);
 		setStepField.setAutoscrolls(true);
 		setStepField.setModel(new DefaultComboBoxModel(stepLabels));
-		//setStepField.setHorizontalAlignment(JTextField.CENTER);
 		stepModeToolBar.add(setStepField);
 		setStepField.setToolTipText("Set Step");
-		//setStepField.removeListeners();
-		setStepField.addActionListener(this);
 
 		stepModeToolBar.add(new JLabel("   "));
 

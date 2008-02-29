@@ -534,8 +534,8 @@ public final class LoadFemModelBinFileDialog extends JFrame {
 
 			intFrame = new InternalInterfacePostp();
 			intFrame.validate();
-			intFrame.setModel(postpModel.getStepList().get(0));
 			intFrame.setPostpModel(postpModel);
+			intFrame.setModel(postpModel.getStepList().get(0));
 			intFrame.setTitle(postpModel.getLabel());
 			owner.addInternalFrame(intFrame);
 			intFrame.toFront();
@@ -556,26 +556,6 @@ public final class LoadFemModelBinFileDialog extends JFrame {
 			} else {
 				ModelList.getModelList().put(postpModel.getLabel(), postpModel);
 			}
-			//			} else {
-			//
-			//				InternalInterfacePostp intFrame = new InternalInterfacePostp();
-			//				String aux = contName;
-			//				file = fileChooser.getSelectedFile();
-			//				// loadFile = fileChooser.getSelectedFile();
-			//				while (file.exists()) {
-			//					((PostpViewState) intFrame.getView().getViewState()).getStepLoaded().add(contPath + File.separator + aux);
-			//					if (allStepsCheckBox.isSelected()) {
-			//						contFiles++;
-			//						cont++;
-			//					} else {
-			//						contFiles++;
-			//						cont += (int) stepField.getValue();
-			//					}
-			//					aux = contName.replaceAll(fmt.format(indexName) + "", "" + fmt.format(cont));
-			//					file = new File(contPath + File.separator + aux);
-			//				}
-			//				postpModel.setLabel(name.replaceAll("-STEP-" + fmt.format(indexName), ""));
-			//			}
 
 		}
 
@@ -662,9 +642,9 @@ public final class LoadFemModelBinFileDialog extends JFrame {
 				try {
 					stepPostp = parserPostpModel.getStepPostp();
 					stepPostp.setLabel(((EquilibriumPath) solution).getCurrentStep() + "");
-					
+
 					System.out.println(stepPostp.getLabel());
-					
+
 				} catch (Exception e) {
 					// TODO Auto-generated catch block
 					e.printStackTrace();
@@ -685,8 +665,8 @@ public final class LoadFemModelBinFileDialog extends JFrame {
 
 			intFrame = new InternalInterfacePostp();
 			intFrame.validate();
-			intFrame.setModel(postpModel.getStepList().get(0));
 			intFrame.setPostpModel(postpModel);
+			intFrame.setModel(postpModel.getStepList().get(0));
 			intFrame.setTitle(postpModel.getLabel());
 			owner.addInternalFrame(intFrame);
 			intFrame.toFront();
