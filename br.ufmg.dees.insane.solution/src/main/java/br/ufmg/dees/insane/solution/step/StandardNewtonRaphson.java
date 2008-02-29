@@ -153,7 +153,7 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 	@Override
 	public void setConvergence() {
 		Convergence conv = new Convergence(tolerance);
-		
+
 		if (convType == FORCE) {
 			convResult = conv.checkConvergence(unbalancedForce, r);
 		} else if (convType == DISPLACEMENT) {
@@ -161,7 +161,7 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 		} else if (convType == BOTH) {
 			convResult = conv.checkConvergence(unbalancedForce, r) && conv.checkConvergence(dx, x);
 		}
-		
+
 		this.currentError = conv.getError();
 	}
 
@@ -410,7 +410,7 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 	public IterativeStrategy getIterativeStrategy() {
 		return this.is;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public void execute() throws Exception {
@@ -432,28 +432,29 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 		dxq.zero();
 		currentIteration = 1;
 		for (int j = 0; j < numMaxIterations; j++) {
-					
+
 			this.cuu = assembler.getIncrementalCuu();
 			this.getXP();
-			this.f = assembler.getFp();
-			this.getUnbalancedX();
 			if (currentIteration == 1) {
 				this.assignStepState(is.getPredictor());
+				this.f = assembler.getFp(); 
+				this.cuu = assembler.getIncrementalCuu();
+				this.getUnbalancedX(); 
+			} else {
+				this.f = assembler.getFp(); 
+				this.getUnbalancedX(); 
 			}
-			this.getUnbalancedX();
-			if (currentIteration != 1) {
-				this.assignStepState(is.getCorrector());
-			}
+			this.assignStepState(is.getCorrector());
 			setConvergence();
-
-			this.hasChanged();
-			this.setChanged();
-			this.notifyObservers();
-			
 			if (!convResult) {
+				this.hasChanged();
+				this.setChanged();
+				this.notifyObservers();
 				currentIteration++;
 			} else {
-				this.assembler.setStepConvergenceTrue();
+				this.hasChanged();
+				this.setChanged();
+				this.notifyObservers();
 				this.initialLoadFactor = this.loadFactorTotal;
 				this.initialX = this.x;
 				return;
@@ -463,7 +464,7 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 		this.assembler.setXu(this.initialX);
 		this.f = assembler.getFp();
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public int getLabel() {
@@ -549,5 +550,5 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 		this.setChanged();
 		this.notifyObservers();
 	}
-	
+
 }

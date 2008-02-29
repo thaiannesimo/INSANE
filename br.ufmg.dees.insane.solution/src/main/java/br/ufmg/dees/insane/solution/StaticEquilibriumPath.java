@@ -76,6 +76,7 @@ public class StaticEquilibriumPath extends EquilibriumPath {
 				LoadCombination lcomb = step.getAssembler().getModel().getLoadCombinationsList().get(0);
 				step.getAssembler().addLoading(lcomb);
 				step.getAssembler().update();
+				step.getAssembler().setStepConvergenceTrue();
 				this.setCurrentStep(this.getCurrentStep() + 1);
 			}
 		}
