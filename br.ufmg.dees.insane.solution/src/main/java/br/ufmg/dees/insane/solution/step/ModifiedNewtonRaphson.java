@@ -228,27 +228,26 @@ public class ModifiedNewtonRaphson extends Observable implements Step, Cloneable
 
 		dxq.zero();
 		currentIteration = 1;
-		this.cuu = assembler.getIncrementalCuu();
-
 		for (int j = 0; j < numMaxIterations; j++) {
-
+			
 			this.getXP();
-			this.f = assembler.getFp();
 			if (currentIteration == 1) {
 				this.assignStepState(is.getPredictor());
+				this.f = assembler.getFp(); 
+				this.cuu = assembler.getIncrementalCuu();
+				this.getUnbalancedX(); 
+			} else {
+				this.f = assembler.getFp(); 
+				this.getUnbalancedX(); 
 			}
-			this.getUnbalancedX();
-			assignStepState(is.getCorrector());
+			this.assignStepState(is.getCorrector());
 			setConvergence();
-			
 			this.hasChanged();
 			this.setChanged();
 			this.notifyObservers();
-			
 			if (!convResult) {
 				currentIteration++;
 			} else {
-				this.assembler.setStepConvergenceTrue();
 				this.initialLoadFactor = this.loadFactorTotal;
 				this.initialX = this.x;
 				return;
