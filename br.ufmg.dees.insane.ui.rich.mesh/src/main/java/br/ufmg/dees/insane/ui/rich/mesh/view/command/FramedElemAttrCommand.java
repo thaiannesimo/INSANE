@@ -99,7 +99,8 @@ public class FramedElemAttrCommand implements Command {
 		if (!elementList.isEmpty()) { 
 			FramedElmAttributesDialog dlg = new FramedElmAttributesDialog(intFrame, elementList);
 			dlg.getTabbedPane().setSelectedIndex(attrType);
-			dlg.setVisible(true);	
+			dlg.setVisible(true);
+			//this.applyValues(dlg);
 		} else {
         	String msg = bundle.getString("dlgSelectFramedEl");
         	JOptionPane.showMessageDialog(null, msg,
@@ -109,6 +110,24 @@ public class FramedElemAttrCommand implements Command {
 			cmd.execute();
 		}
 	}
+	
+// ****************************************************************************
+	
+//	/**
+//	 * Applies the values defined at dialog.
+//	 * @param dlg The FramedElmAttributesDialog
+//	 */
+//	private void applyValues(FramedElmAttributesDialog dlg) {
+//		for (int i = 0; i < elementList.size(); i++) {
+//			Face face = elementList.get(i);
+//			
+//			DoublePointValues dpvTemp = new DoublePointValues();
+//			dpvTemp.addPointValue(dlg.getTs());
+//			dpvTemp.addPointValue(dlg.getTn());
+//			dpvTemp.addPointValue(dlg.getTi());
+//			face.setValue("ThermalLoad", dpvTemp);
+//		}
+//	}
 
 // ****************************************************************************
 

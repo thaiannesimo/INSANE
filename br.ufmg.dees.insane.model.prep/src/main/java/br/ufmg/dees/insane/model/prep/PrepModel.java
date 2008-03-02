@@ -44,6 +44,7 @@ public class PrepModel extends Observable implements Serializable {
 	private static final long		serialVersionUID	= 1L;
 	private String					name;
 	private String					path				= new String();
+	private String					fileParent			= new String();
 	private Boolean					hasFile				= false;
 	private Boolean					isModified			= false;
 	private HalfEdgeDataStructure	dataStructure		= new HalfEdgeDataStructure();
@@ -59,7 +60,6 @@ public class PrepModel extends Observable implements Serializable {
 		this.path = ph;
 	}
 
-// ****************************************************************************
 
 	/** 
 	 * Gets the path where the model is saved.
@@ -68,6 +68,22 @@ public class PrepModel extends Observable implements Serializable {
 	public String getPath() {
 		return this.path;
 	}
+	
+// ****************************************************************************	
+	
+	/**
+	 * @return the fileParent
+	 */
+	public String getFileParent() {
+		return fileParent;
+	}
+
+	/**
+	 * @param fileParent the fileParent to set
+	 */
+	public void setFileParent(String fileParent) {
+		this.fileParent = fileParent;
+	}	
 
 // ****************************************************************************
 

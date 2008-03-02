@@ -241,7 +241,14 @@ public class ParserGeoToMesh {
 			// Starting the face's keys
 			newFace.setValue("CENTER", (IPoint3d) oldFace.getValue("CENTER"));
 			newFace.setValue("FACETYPE",  "AREA");
-			newFace.setValue("SHAPE",  null);
+			
+			String shape = null;
+			if (incidence.size() == 3) {
+				shape = "T3";
+			} else if (incidence.size() == 4) {
+				shape = "Q4";
+			}
+			newFace.setValue("SHAPE",  shape);
 			newFace.setValue("INCIDENCE", incidence);
 			newFace.setValue("INTVERTEX", null);
 			newFace.setValue("ANALYSISMODEL", null);

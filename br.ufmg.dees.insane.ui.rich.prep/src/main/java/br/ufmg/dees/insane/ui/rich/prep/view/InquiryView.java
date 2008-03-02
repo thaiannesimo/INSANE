@@ -166,6 +166,7 @@ public class InquiryView {
 				msg += "v" + incidence.get(j) + "  ";
 			}
 			msg += "]";
+			msg += "   Shape: " + (String) face.getValue("SHAPE");
 		} else {
 			HalfEdge he;
 			LinkedList<Loop> loopList = face.getLoopList();
@@ -183,8 +184,8 @@ public class InquiryView {
 				}
 				msg += "]";
 			}
+			msg += "   Shape: " + (String) face.getValue("SHAPE");
 		}
-
 		return msg;
 	}
 

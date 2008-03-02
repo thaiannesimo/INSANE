@@ -68,9 +68,16 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
 	private String[]				columnName;
 
 	private JDialog					thisDlg;
+	//private ArrayList<Integer>      tableCellsEditable;
+	
 
 // ****************************************************************************
 
+	/**
+	 * Default constructor.
+	 * @param parent The InternalInterface
+	 * @param nodelist The ArrayList of vertex
+	 */
 	public NodalLoadsDialog(InternalInterfaceMesh parent, ArrayList<Vertex> nodelist) {
 		this.intFrame = parent;
 		this.nodeList = nodelist;
@@ -98,7 +105,9 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
 		nf.setMinimumFractionDigits(3);
 
 		this.setTitle(bundle.getString("dlgNodalLoads_msg0") + "  /  " + bundle.getString("dlgAnalysis_msg0") + ":  " + gAnalysisType);
-
+		
+		//this.tableCellsEditable = MeshModelTools.getValidValues(bundle, meshModel);
+		
 		container = getContentPane();
 		container.add(BorderLayout.NORTH, getMainPanel());
 		container.add(BorderLayout.SOUTH, getPanelButtons());

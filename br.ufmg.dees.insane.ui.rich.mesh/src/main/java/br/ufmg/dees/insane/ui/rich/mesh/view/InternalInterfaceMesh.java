@@ -87,6 +87,7 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.command.DivideFramedCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ElemPlanePointLoadsCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ElementAreaLoadsCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ElementAttributesCommand;
+import br.ufmg.dees.insane.ui.rich.mesh.view.command.ElementLineLoadsCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ElementPointLoadsCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ExitCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.FramedElemAttrCommand;
@@ -228,7 +229,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	private Command				cmdElPointLoads			= new ElementPointLoadsCommand(this);
 	private Command				cmdElPlanePointLoads	= new ElemPlanePointLoadsCommand(this);
 	private Command				cmdFrameElLineLoads	    = new FramedLineLoadsCommand(this);
-	//private Command				cmdElLineLoads			= new ElementLineLoadsCommand(this);
+	private Command		        cmdPlaneElLineLoads		= new ElementLineLoadsCommand(this);
 	private Command				cmdElAreaLoads			= new ElementAreaLoadsCommand(this);
 	private Command				cmdElAttributes			= new ElementAttributesCommand(this);
 
@@ -379,6 +380,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	private static CmdMenu		itemNodalLoads			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadNC16.gif")));
 	private static CmdMenu		itemEPtLoads			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadEC16.gif")));
 	private static CmdMenu		itemELineLoads			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadED16.gif")));	
+	private static CmdMenu		itemPlaneLineLoads		= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadEPLine16.gif")));
 	private static CmdMenu		itemEPlPtLoads		    = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadPLEC16.gif")));
 	private static CmdMenu		itemEAreaLoads			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadSup16.gif")));
 
@@ -480,6 +482,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	private static CmdButton	btnEPtLoads				= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadEC16.gif")));
 	private static CmdButton	btnEPlPtLoads		    = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadPLEC16.gif")));
 	private static CmdButton	btnELineLoads			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadED16.gif")));	
+	private static CmdButton	btnEPLineLoads			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadEPLine16.gif")));
 	private static CmdButton	btnEAreaLoads			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/LoadSup16.gif")));
 
 	private static JToolBar		secmatToolBar			= new JToolBar();
@@ -890,6 +893,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 		itemNodalLoads.setText(bundle.getString("uiFem_NForces"));
 		itemEPtLoads.setText(bundle.getString("uiFem_ECForces"));
 		itemELineLoads.setText(bundle.getString("uiFem_EDForces"));
+		itemPlaneLineLoads.setText(bundle.getString("uiFem_EPlnLoad"));
 		itemEPlPtLoads.setText(bundle.getString("uiFem_EPtForces"));
 		itemEAreaLoads.setText(bundle.getString("uiFem_ESForces"));
 
@@ -898,6 +902,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 		btnNodalLoads.setToolTipText(bundle.getString("uiFem_NForces"));
 		btnEPtLoads.setToolTipText(bundle.getString("uiFem_ECForces"));
 		btnELineLoads.setToolTipText(bundle.getString("uiFem_EDForces"));
+		btnEPLineLoads.setToolTipText(bundle.getString("uiFem_EPlnLoad"));
 		btnEPlPtLoads.setToolTipText(bundle.getString("uiFem_EPtForces"));
 		btnEAreaLoads.setToolTipText(bundle.getString("uiFem_ESForces"));
 
@@ -1494,7 +1499,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 		menuElement.add(itemEPtLoads);
 		itemEPtLoads.setCommand(cmdElPointLoads);
 		itemEPtLoads.addActionListener(this);
-		
+
 		menuElement.add(itemELineLoads);
 		itemELineLoads.setCommand(cmdFrameElLineLoads);
 		itemELineLoads.addActionListener(this);
@@ -1502,6 +1507,10 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 		menuElement.add(itemEPlPtLoads);
 		itemEPlPtLoads.setCommand(cmdElPlanePointLoads);
 		itemEPlPtLoads.addActionListener(this);
+		
+		menuElement.add(itemPlaneLineLoads);
+		itemPlaneLineLoads.setCommand(cmdPlaneElLineLoads);
+		itemPlaneLineLoads.addActionListener(this);
 
 		menuElement.add(itemEAreaLoads);
 		itemEAreaLoads.setCommand(cmdElAreaLoads);
@@ -1819,6 +1828,12 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 		btnEPlPtLoads.removeListeners();
 		btnEPlPtLoads.setCommand(cmdElPlanePointLoads);
 		btnEPlPtLoads.addActionListener(this);
+		
+		loadsToolBar.add(btnEPLineLoads);
+		setDimensionButtons(btnEPLineLoads);
+		btnEPLineLoads.removeListeners();
+		btnEPLineLoads.setCommand(cmdPlaneElLineLoads);
+		btnEPLineLoads.addActionListener(this);
 		
 		loadsToolBar.add(btnEAreaLoads);
 		setDimensionButtons(btnEAreaLoads);

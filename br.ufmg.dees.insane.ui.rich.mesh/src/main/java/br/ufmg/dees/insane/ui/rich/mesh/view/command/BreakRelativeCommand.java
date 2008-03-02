@@ -73,7 +73,10 @@ public class BreakRelativeCommand implements Command, Cloneable {
 
 // ****************************************************************************
 
-	/** The constructor. */
+	/**
+	 * Default constructor.
+	 * @param parent The InternalInterfaceMesh
+	 */
 	public BreakRelativeCommand(InternalInterfaceMesh parent) {
 		this.intFrame = parent;
 	}
@@ -106,23 +109,17 @@ public class BreakRelativeCommand implements Command, Cloneable {
 					frame.getStatusBar().addText(bundle.getString("dlgBreakAt_msg14"));
 					CancelCommand cmd = new CancelCommand(intFrame);
 					cmd.execute();
-				} // if (edge.getShapeCurve() == null)
-
-				else {
+				} else {
 					msg = bundle.getString("cmdBreak_msg4");
 					frame.getStatusBar().addText(msg);
 					JOptionPane.showMessageDialog(frame, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
 				}
-			} // if (elemType.equalsIgnoreCase("L2"))
-
-			else {
+			} else {
 				msg = bundle.getString("cmdBreak_msg6");
 				frame.getStatusBar().addText(msg);
 				JOptionPane.showMessageDialog(frame, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
 			}
-		} // if ((selected.size() == 1) && (selected.get(0) instanceof Face))
-
-		else {
+		} else {
 			msg = bundle.getString("dlgBreakAt_msg15");
 			frame.getStatusBar().addText(msg);
 			JOptionPane.showMessageDialog(frame, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
@@ -132,7 +129,10 @@ public class BreakRelativeCommand implements Command, Cloneable {
 
 // ****************************************************************************
 
-	/** Stores the original faces. */
+	/** 
+	 * Stores the original faces. 
+	 * @param edge The Edge
+	 */
 	private void storeFacesWithTheEdge(Edge edge) {
 		ArrayList<Face> faceList = dataStructure.getFacesWithTheEdge(edge);
 
@@ -150,7 +150,10 @@ public class BreakRelativeCommand implements Command, Cloneable {
 
 // ****************************************************************************
 
-	/** Breaks the edge at a relative position. */
+	/** 
+	 * Breaks the edge at a relative position.
+	 * @param edge The Edge 
+	 */
 	private void breakAt(Edge edge) {
 		this.tempEdgesAdded = new ArrayList<Edge>();
 
@@ -219,9 +222,7 @@ public class BreakRelativeCommand implements Command, Cloneable {
 			// Updates the model.
 			controller.getMeshModel().update();
 
-		} // if (dlg.getOptionButton() == 0)
-
-		else {
+		} else {
 			CancelCommand cmd = new CancelCommand(intFrame);
 			cmd.execute();
 		}
@@ -229,7 +230,10 @@ public class BreakRelativeCommand implements Command, Cloneable {
 
 // ****************************************************************************
 
-	/** Updates the faces using the new edges. */
+	/** 
+	 * Updates the faces using the new edges.
+	 * @param edge The Edge
+	 */
 	private void updateFaces(Edge edge) {
 		OpEulerMF opMF = new OpEulerMF(dataStructure);
 		HalfEdge heL = edge.getLeftHalfEdge();
@@ -386,15 +390,14 @@ public class BreakRelativeCommand implements Command, Cloneable {
 
 // ****************************************************************************
 
-	/** Impossible to redo - not implemented yet */
+	/** {@inheritDoc} */
 	public void redo() {
 		frame.nothingToUndo();
 	}
 
 // ****************************************************************************
 
-	/** Clone this command. */
-	@Override
+	/** {@inheritDoc} */
 	public Object clone() {
 		try {
 			BreakRelativeCommand cmd = (BreakRelativeCommand) super.clone();

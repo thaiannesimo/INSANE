@@ -89,64 +89,65 @@ public class NodeAttributesCommand implements Command, Cloneable {
 			NodeAttributesDialog dlg = new NodeAttributesDialog(intFrame, vertexList);
 
 			if (dlg.getOptionButton() == 0) {
+				BooleanPointValues restr = new BooleanPointValues();
+				restr.addPointValue(dlg.isRdx());
+				restr.addPointValue(dlg.isRdy());
+				restr.addPointValue(dlg.isRdz());
+				restr.addPointValue(dlg.isRrx());
+				restr.addPointValue(dlg.isRry());
+				restr.addPointValue(dlg.isRrz());
+
+				DoublePointValues preStateVar = new DoublePointValues();
+				preStateVar.addPointValue(dlg.getDx());
+				preStateVar.addPointValue(dlg.getDy());
+				preStateVar.addPointValue(dlg.getDz());
+				preStateVar.addPointValue(dlg.getRx());
+				preStateVar.addPointValue(dlg.getRy());
+				preStateVar.addPointValue(dlg.getRz());
+
+				DoublePointValues coefA = new DoublePointValues();
+				coefA.addPointValue(dlg.getMsx());
+				coefA.addPointValue(dlg.getMsy());
+				coefA.addPointValue(dlg.getMsz());
+				coefA.addPointValue(dlg.getMsrx());
+				coefA.addPointValue(dlg.getMsry());
+				coefA.addPointValue(dlg.getMsrz());
+
+				DoublePointValues coefB = new DoublePointValues();
+				coefB.addPointValue(dlg.getCx());
+				coefB.addPointValue(dlg.getCy());
+				coefB.addPointValue(dlg.getCz());
+				coefB.addPointValue(dlg.getCrx());
+				coefB.addPointValue(dlg.getCry());
+				coefB.addPointValue(dlg.getCrz());
+
+				DoublePointValues coefC = new DoublePointValues();
+				coefC.addPointValue(dlg.getKx());
+				coefC.addPointValue(dlg.getKy());
+				coefC.addPointValue(dlg.getKz());
+				coefC.addPointValue(dlg.getKrx());
+				coefC.addPointValue(dlg.getKry());
+				coefC.addPointValue(dlg.getKrz());
+				
+
 				for (int i = 0; i < vertexList.size(); i++) {
 					Vertex vertex = vertexList.get(i);
+					vertex.setValue("RESTRAINTS", restr);
+					vertex.setValue("PRE_STATE_VARIABLE", preStateVar);
+					vertex.setValue("COEFFICIENTS_A", coefA);
+					vertex.setValue("COEFFICIENTS_B", coefB);
+					vertex.setValue("COEFFICIENTS_C", coefC);
 
-					BooleanPointValues bpv = new BooleanPointValues();
-					bpv.addPointValue(dlg.isRdx());
-					bpv.addPointValue(dlg.isRdy());
-					bpv.addPointValue(dlg.isRdz());
-					bpv.addPointValue(dlg.isRrx());
-					bpv.addPointValue(dlg.isRry());
-					bpv.addPointValue(dlg.isRrz());
-					vertex.setValue("RESTRAINTS", bpv);
-
-					DoublePointValues dpv = new DoublePointValues();
-					dpv.addPointValue(dlg.getDx());
-					dpv.addPointValue(dlg.getDy());
-					dpv.addPointValue(dlg.getDz());
-					dpv.addPointValue(dlg.getRx());
-					dpv.addPointValue(dlg.getRy());
-					dpv.addPointValue(dlg.getRz());
-					vertex.setValue("PRE_STATE_VARIABLE", dpv);
-
-					dpv = new DoublePointValues();
-					dpv.addPointValue(dlg.getMsx());
-					dpv.addPointValue(dlg.getMsy());
-					dpv.addPointValue(dlg.getMsz());
-					dpv.addPointValue(dlg.getMsrx());
-					dpv.addPointValue(dlg.getMsry());
-					dpv.addPointValue(dlg.getMsrz());
-					vertex.setValue("COEFFICIENTS_A", dpv);
-
-					dpv = new DoublePointValues();
-					dpv.addPointValue(dlg.getCx());
-					dpv.addPointValue(dlg.getCy());
-					dpv.addPointValue(dlg.getCz());
-					dpv.addPointValue(dlg.getCrx());
-					dpv.addPointValue(dlg.getCry());
-					dpv.addPointValue(dlg.getCrz());
-					vertex.setValue("COEFFICIENTS_B", dpv);
-
-					dpv = new DoublePointValues();
-					dpv.addPointValue(dlg.getKx());
-					dpv.addPointValue(dlg.getKy());
-					dpv.addPointValue(dlg.getKz());
-					dpv.addPointValue(dlg.getKrx());
-					dpv.addPointValue(dlg.getKry());
-					dpv.addPointValue(dlg.getKrz());
-					vertex.setValue("COEFFICIENTS_C", dpv);
-
-					dpv = new DoublePointValues();
-					dpv.addPointValue(dlg.getAngX());
-					dpv.addPointValue(dlg.getAngY());
-					dpv.addPointValue(dlg.getAngZ());
-					vertex.setValue("ANGLE", dpv);
-
+					DoublePointValues dpvAngle = new DoublePointValues();
+					dpvAngle.addPointValue(dlg.getAngX());
+					dpvAngle.addPointValue(dlg.getAngY());
+					dpvAngle.addPointValue(dlg.getAngZ());
+					vertex.setValue("ANGLE", dpvAngle);
 				} // for
+				
 				controller.getMeshModel().update();
 				frame.getStatusBar().addText(bundle.getString("cmdNodalAttributes_msg2"));
-	        	SelectClearCommand cmd = new SelectClearCommand(intFrame);
+				SelectClearCommand cmd = new SelectClearCommand(intFrame);
 				cmd.execute();
 			} else {
 	        	SelectClearCommand cmd = new SelectClearCommand(intFrame);
@@ -159,7 +160,7 @@ public class NodeAttributesCommand implements Command, Cloneable {
 			cmd.execute();
 		}
 	}
-
+	
 // ****************************************************************************
 
 	/** Impossible to undo - not implemented. */

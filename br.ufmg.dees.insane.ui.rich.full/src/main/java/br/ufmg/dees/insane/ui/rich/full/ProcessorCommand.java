@@ -25,6 +25,7 @@
  */
 package br.ufmg.dees.insane.ui.rich.full;
 
+import java.util.Iterator;
 import java.util.ResourceBundle;
 
 import javax.swing.JOptionPane;
@@ -37,9 +38,9 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.femModel.load.LoadCombination;
 import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
+import br.ufmg.dees.insane.persistence.PersistenceAsInsane;
 import br.ufmg.dees.insane.persistence.PersistenceAsXML;
 import br.ufmg.dees.insane.solution.AccelerationSuperposition;
-import br.ufmg.dees.insane.solution.CentralDifference;
 import br.ufmg.dees.insane.solution.DisplacementSuperposition;
 import br.ufmg.dees.insane.solution.ModalVibration;
 import br.ufmg.dees.insane.solution.NewmarkBeta;
@@ -60,7 +61,7 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 public class ProcessorCommand implements Command {
 
 	private InternalInterfaceMesh intFrame;
-	private final InsaneInterface frame;
+	private InsaneInterface frame;
 	private ResourceBundle bundle;
 
 //  ****************************************************************************	
@@ -108,10 +109,10 @@ public class ProcessorCommand implements Command {
 					solution = new NewmarkBeta();
 					
 				} else if (dlg.getSolutionId().equals("CentralDifference")) {
-					solution = new CentralDifference();
+					solution = new NewmarkBeta();
 					
-				} else if (dlg.getSolutionId().equals("WilsonTheta")) {
-					solution = new WilsonTheta();
+				} else if (dlg.getSolutionId().equals("NewmarkBeta")) {
+					solution = new WilsonTheta();								
 					
 				} else if (dlg.getSolutionId().equals("AccelerationSuperposition")) {
 					solution = new AccelerationSuperposition();
@@ -121,41 +122,45 @@ public class ProcessorCommand implements Command {
 				}
 				
 				solution.setAssembler(a);
-				LoadCombination lc = femModel.getLoadCombinationsList().get(0);
-				solution.setLoadCombination(lc);
+				String aux = meshModel.getName().replace(".msh", "");
 				
-				try {
-					solution.execute();
-				} catch (Exception e1) {
-					e1.printStackTrace();
-				}
+				if (dlg.getChkXml().isSelected() && dlg.getChkBin().isSelected()) {
 				
-				PersistenceAsXML pAsXML = new PersistenceAsXML();
-				pAsXML.setModel(femModel);
-				pAsXML.setSolution(solution);
-				PersistenceAsXML.setPath(meshModel.getPath());
-				PersistenceAsXML.setFileName(meshModel.getName());
-				femModel.addObserver(pAsXML);
-//				
-//				
-//				PersistenceAsInsane pAsIns = new PersistenceAsInsane();
-//				pAsIns.setModel(femModel);
-//				pAsIns.setSolution(solution);
-//				PersistenceAsInsane.setPath(meshModel.getPath());
-//				PersistenceAsInsane.setFileName(meshModel.getName());
-//				femModel.addObserver(pAsIns);
-//					
-//				Iterator<LoadCombination> it = femModel.getLoadCombinationsList().iterator();
-//				while (it.hasNext()) {
-//					LoadCombination loadCombination = it.next();
-//					pAsXML.getSolution().setLoadCombination(loadCombination);
-//					try {
-//						pAsXML.getSolution().execute();
-//					} catch (Exception e) {
-//						e.printStackTrace();
-//					}
-//				} 
-				
+					PersistenceAsXML pAsXML = new PersistenceAsXML();
+					PersistenceAsXML.setPath(meshModel.getFileParent());
+					PersistenceAsXML.setFileName(aux);
+					pAsXML.setModel(femModel);
+					pAsXML.setSolution(solution);
+
+				    PersistenceAsInsane pAsIns = new PersistenceAsInsane();
+					PersistenceAsInsane.setPath(meshModel.getFileParent());
+					PersistenceAsInsane.setFileName(aux);
+					PersistenceAsInsane.setSimpleName(aux);
+					pAsIns.setModel(pAsXML.getModel());
+					pAsIns.setSolution(pAsXML.getSolution());
+					
+					femModel.addObserver(pAsXML);
+					femModel.addObserver(pAsIns);
+					
+					int nError = 0;
+					Iterator<LoadCombination> it = femModel.getLoadCombinationsList().iterator();
+					while (it.hasNext()) {
+						LoadCombination lc = it.next();
+						pAsXML.getSolution().setLoadCombination(lc);
+						try {
+							pAsXML.getSolution().execute();
+							frame.getStatusBar().addText("Solving for Load Combination " + lc.getLabel());
+						} catch (Exception e) {
+							nError++;
+							e.printStackTrace();
+						}
+					}
+					if (nError == 0) {
+						String msg = bundle.getString("dlgProcessor_msg9");
+						frame.getStatusBar().addText(msg);
+						JOptionPane.showMessageDialog(frame, msg, bundle.getString("dlgInfoMsg"), JOptionPane.INFORMATION_MESSAGE);
+					}
+				} // end of >> if (dlg.getChkXml().isSelected() && dlg.getChkBin().isSelected())
 			} // end of >> if (dlg.getOptionButton() == 0)
 		} else {
 			frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_MESH);

@@ -142,6 +142,7 @@ public class SaveFileAsCommand implements Command {
 
 		// Sets the model's path
 		model.setPath(fileChooser.getSelectedFile().getPath());
+		model.setFileParent(fileChooser.getSelectedFile().getParent());
 
 		save();
 	}

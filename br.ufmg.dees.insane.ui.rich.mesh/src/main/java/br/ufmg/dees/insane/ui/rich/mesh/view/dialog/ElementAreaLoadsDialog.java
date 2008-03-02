@@ -93,7 +93,7 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 /** This class represents a dialog to set area loads at elements.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 18/01/2008
- * @version 18/01/2008
+ * @version 29/02/2008
  */
 public class ElementAreaLoadsDialog extends JDialog implements ActionListener {    
 	
@@ -162,55 +162,7 @@ public class ElementAreaLoadsDialog extends JDialog implements ActionListener {
     	this.setTitle(bundle.getString("dlgElAreaLoads_msg0") + "  /  " 
     			+ bundle.getString("dlgAnalysis_msg0") + ":  " + gAnalysisType);
     	
-    	this.tableCellsEditable = new ArrayList<Integer>();
-    	
-    	if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg1"))) { // Beam
-    		// Only Fy, Mz
-    		this.tableCellsEditable.add(5);
-    		this.tableCellsEditable.add(9);
-
-    	} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg2"))) { // Plane Frame
-    		// Only Fx, Fy, Mz
-    		this.tableCellsEditable.add(4);
-    		this.tableCellsEditable.add(5);
-    		this.tableCellsEditable.add(9); 	
-
-    	} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg3"))) { // Plane Truss
-    		// Only Fx, Fy
-    		this.tableCellsEditable.add(4);
-    		this.tableCellsEditable.add(5);
-
-    	} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg4"))) { // Grid
-    		// Only Fy, Mx, Mz
-    		this.tableCellsEditable.add(5);
-    		this.tableCellsEditable.add(7);
-    		this.tableCellsEditable.add(9);
-
-    	} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg5"))) { // Space Frame
-    		// Only Fx, Fy, Fz, Mx, My, Mz
-    		this.tableCellsEditable.add(4);
-    		this.tableCellsEditable.add(5);
-    		this.tableCellsEditable.add(6);
-    		this.tableCellsEditable.add(7);
-    		this.tableCellsEditable.add(8);
-    		this.tableCellsEditable.add(9);
-
-    	} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg6"))) { // Space Truss
-    		// Only Fx, Fy, Fz
-    		this.tableCellsEditable.add(4);
-    		this.tableCellsEditable.add(5);
-    		this.tableCellsEditable.add(6);
-
-    	}  else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg7"))) { // Plane Stress
-    		// Only Fx, Fy
-    		this.tableCellsEditable.add(4);
-    		this.tableCellsEditable.add(5);
-
-    	} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg8"))) { // Plane Strain
-    		// Only Fx, Fy
-    		this.tableCellsEditable.add(4);
-    		this.tableCellsEditable.add(5);
-    	}
+    	this.tableCellsEditable = MeshModelTools.getTableCellsEditable(bundle, meshModel);
     	
     	// Building the table
  		Object[][] cells = new Object[0][10];
@@ -942,27 +894,21 @@ public class ElementAreaLoadsDialog extends JDialog implements ActionListener {
     	// Making an reference polygon (external to the face). 
     	// Its will be used to check if each PointLoad is on the face (at boundary and/or internal).
 
-    	//System.out.println("\nMaking the Reference Polygon:");
     	Polygon refPolygon  = new Polygon();
     	for (int j = 0; j < facePolygon.npoints; j++) {
     		Point p = new Point(facePolygon.xpoints[j], facePolygon.ypoints[j]);
-    		//System.out.println("Polygon point[" + j + "]= " + p.x + "," + p.y + "  | Center= " + pcv.x + "," + pcv.y);
 
     		if (p.x < pcv.x && p.y < pcv.y) {
     			refPolygon.addPoint(p.x - 1, p.y - 1);
-    			//System.out.println("Case 1: p.x < pcv.x && p.y < pcv.y");
     		}
     		if (p.x < pcv.x && p.y > pcv.y) {
     			refPolygon.addPoint(p.x - 1, p.y + 1);
-    			//System.out.println("Case 2: p.x < pcv.x && p.y > pcv.y");
     		}
     		if (p.x > pcv.x && p.y > pcv.y) {
     			refPolygon.addPoint(p.x + 1, p.y + 1);
-    			//System.out.println("Case 3: p.x > pcv.x && p.y > pcv.y");
     		}
     		if (p.x > pcv.x && p.y < pcv.y) {
     			refPolygon.addPoint(p.x + 1, p.y - 1);
-    			//System.out.println("Case 4: p.x > pcv.x && p.y < pcv.y");
     		}
     	} // end of >> for (int j = 0; j < facePolygon.npoints; j++)
 
@@ -1404,34 +1350,38 @@ public class ElementAreaLoadsDialog extends JDialog implements ActionListener {
      	
      	/** {@inheritDoc} */
 		public boolean isCellEditable(int r, int c) {
-        	if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg1"))) { // Viga
-        		// Only Fy, Mz
-        		return c == 1 || c == 2 || c == 3 || c == 5 || c == 9;
-        	} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg2"))) { // Pórtico Plano
-        		// Only Fx, Fy, Mz
-        		return c == 1 || c == 2 || c == 3 || c == 4 || c == 5 || c == 9;
-        	} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg3"))) { // Treliça Plana
-        		// Only Fx, Fy
-        		return c == 1 || c == 2 || c == 3 || c == 4 || c == 5;
-        	} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg4"))) { // Grelha
-        		// Only Fy, Mx, Mz
-        		return c == 1 || c == 2 || c == 3 || c == 5 || c == 7 || c == 9;
-        	} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg5"))) { // Pórtico Espacial
-        		// Only Fx, Fy, Fz, Mx, My, Mz
-        		return c == 1 || c == 2 || c == 3 || c == 4 || c == 5 || c == 6 ||  c == 7 || c == 8 || c == 9;
-        	} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg6"))) { // Treliça Espacial
-        		// Only Fx, Fy, Fz
-        		return c == 1 || c == 2 || c == 3 || c == 4 || c == 5 || c == 6;
-        	}  else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg7"))) { // Estado Plano de Tensão
-			   // Only Fx, Fy
-				return c == 1 || c == 2 || c == 3 || c == 4 || c == 5;
-			} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg8"))) { // Estado Plano de Deformação
-				   // Only Fx, Fy
-				return c == 1 || c == 2 || c == 3 || c == 4 || c == 5;				
+			if (c == 1 || c == 2 || c == 3 || tableCellsEditable.contains(c)) {
+				return true;
 			}
-        	return false;
+			return false;
+			
+//        	if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg1"))) { // Viga
+//        		// Only Fy, Mz
+//        		return c == 1 || c == 2 || c == 3 || c == 5 || c == 9;
+//        	} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg2"))) { // Pórtico Plano
+//        		// Only Fx, Fy, Mz
+//        		return c == 1 || c == 2 || c == 3 || c == 4 || c == 5 || c == 9;
+//        	} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg3"))) { // Treliça Plana
+//        		// Only Fx, Fy
+//        		return c == 1 || c == 2 || c == 3 || c == 4 || c == 5;
+//        	} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg4"))) { // Grelha
+//        		// Only Fy, Mx, Mz
+//        		return c == 1 || c == 2 || c == 3 || c == 5 || c == 7 || c == 9;
+//        	} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg5"))) { // Pórtico Espacial
+//        		// Only Fx, Fy, Fz, Mx, My, Mz
+//        		return c == 1 || c == 2 || c == 3 || c == 4 || c == 5 || c == 6 ||  c == 7 || c == 8 || c == 9;
+//        	} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg6"))) { // Treliça Espacial
+//        		// Only Fx, Fy, Fz
+//        		return c == 1 || c == 2 || c == 3 || c == 4 || c == 5 || c == 6;
+//        	}  else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg7"))) { // Estado Plano de Tensão
+//			   // Only Fx, Fy
+//				return c == 1 || c == 2 || c == 3 || c == 4 || c == 5;
+//			} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg8"))) { // Estado Plano de Deformação
+//				   // Only Fx, Fy
+//				return c == 1 || c == 2 || c == 3 || c == 4 || c == 5;				
+//			}
+//        	return false;
      	}
-    	
     }
         	
 //  ****************************************************************************

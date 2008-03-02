@@ -155,7 +155,9 @@ public class DivideElemL2Command implements Command, Cloneable {
 
 // ****************************************************************************
 
-	/** Stores the original faces. */
+	/** Stores the original faces. 
+	 * @param edge The Edge
+	 */
 	private void storeFacesWithTheEdge(Edge edge) {
 		ArrayList<Face> faceList = dataStructure.getFacesWithTheEdge(edge);
 
@@ -170,7 +172,9 @@ public class DivideElemL2Command implements Command, Cloneable {
 
 // ****************************************************************************
 
-	/** Divides a edge in nParts and creates new edges. */
+	/** Divides a edge in nParts and creates new edges. 
+	 * @param edge The Edge
+	 */
 	private void divideEdge(Edge edge) {
 		Vertex vi, vf, lastV, newV;
 		double deltaX, deltaY, deltaZ;
@@ -237,7 +241,10 @@ public class DivideElemL2Command implements Command, Cloneable {
 
 // ****************************************************************************
 
-	/** Updates the faces using the new edges. */
+	/** 
+	 * Updates the faces using the new edges. 
+	 * @param edge The Edge 
+	 */
 	private void updateFaces(Edge edge) {
 		OpEulerMF opMF = new OpEulerMF(dataStructure);
 		HalfEdge heL = edge.getLeftHalfEdge();

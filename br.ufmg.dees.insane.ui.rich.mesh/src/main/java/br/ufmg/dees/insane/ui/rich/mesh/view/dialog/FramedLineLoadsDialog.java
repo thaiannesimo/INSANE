@@ -67,6 +67,7 @@ import br.ufmg.dees.insane.model.prep.mesh.load.MeshElementLineLoad;
 import br.ufmg.dees.insane.model.prep.mesh.load.MeshElementLoad;
 import br.ufmg.dees.insane.model.prep.mesh.load.MeshLoading;
 import br.ufmg.dees.insane.model.prep.mesh.load.MeshPointLoad;
+import br.ufmg.dees.insane.model.prep.mesh.tools.MeshModelTools;
 import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
 import br.ufmg.dees.insane.ui.rich.mesh.mappingLoad.ParserElementLineValue;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
@@ -155,55 +156,7 @@ public class FramedLineLoadsDialog extends JDialog implements ActionListener {
     	this.setTitle(bundle.getString("dlgElLineLoads_msg0") + "  /  " 
     			+ bundle.getString("dlgAnalysis_msg0") + ":  " + gAnalysisType);
     	
-    	this.tableCellsEditable = new ArrayList<Integer>();
-    	
-    	if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg1"))) { // Beam
-    		// Only Fy, Mz
-    		this.tableCellsEditable.add(5);
-    		this.tableCellsEditable.add(9);
-
-    	} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg2"))) { // Plane Frame
-    		// Only Fx, Fy, Mz
-    		this.tableCellsEditable.add(4);
-    		this.tableCellsEditable.add(5);
-    		this.tableCellsEditable.add(9); 	
-
-    	} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg3"))) { // Plane Truss
-    		// Only Fx, Fy
-    		this.tableCellsEditable.add(4);
-    		this.tableCellsEditable.add(5);
-
-    	} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg4"))) { // Grid
-    		// Only Fy, Mx, Mz
-    		this.tableCellsEditable.add(5);
-    		this.tableCellsEditable.add(7);
-    		this.tableCellsEditable.add(9);
-
-    	} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg5"))) { // Space Frame
-    		// Only Fx, Fy, Fz, Mx, My, Mz
-    		this.tableCellsEditable.add(4);
-    		this.tableCellsEditable.add(5);
-    		this.tableCellsEditable.add(6);
-    		this.tableCellsEditable.add(7);
-    		this.tableCellsEditable.add(8);
-    		this.tableCellsEditable.add(9);
-
-    	} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg6"))) { // Space Truss
-    		// Only Fx, Fy, Fz
-    		this.tableCellsEditable.add(4);
-    		this.tableCellsEditable.add(5);
-    		this.tableCellsEditable.add(6);
-
-    	}  else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg7"))) { // Plane Stress
-    		// Only Fx, Fy
-    		this.tableCellsEditable.add(4);
-    		this.tableCellsEditable.add(5);
-
-    	} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg8"))) { // Plane Strain
-    		// Only Fx, Fy
-    		this.tableCellsEditable.add(4);
-    		this.tableCellsEditable.add(5);
-    	}
+    	this.tableCellsEditable = MeshModelTools.getTableCellsEditable(bundle, meshModel);
     	
     	// Building the table
  		Object[][] cells = new Object[0][10];
@@ -1321,32 +1274,37 @@ public class FramedLineLoadsDialog extends JDialog implements ActionListener {
      	
      	/** {@inheritDoc} */
 		public boolean isCellEditable(int r, int c) {
-        	if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg1"))) { // Viga
-        		// Only Fy, Mz
-        		return c == 5 || c == 9;
-        	} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg2"))) { // Pórtico Plano
-        		// Only Fx, Fy, Mz
-        		return c == 4 || c == 5 || c == 9;
-        	} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg3"))) { // Treliça Plana
-        		// Only Fx, Fy
-        		return c == 4 || c == 5;
-        	} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg4"))) { // Grelha
-        		// Only Fy, Mx, Mz
-        		return c == 5 || c == 7 || c == 9;
-        	} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg5"))) { // Pórtico Espacial
-        		// Only Fx, Fy, Fz, Mx, My, Mz
-        		return c == 4 || c == 5 || c == 6 ||  c == 7 || c == 8 || c == 9;
-        	} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg6"))) { // Treliça Espacial
-        		// Only Fx, Fy, Fz
-        		return c == 4 || c == 5 || c == 6;
-        	}  else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg7"))) { // Estado Plano de Tensão
-			   // Only Fx, Fy
-				return c == 4 || c == 5;
-			} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg8"))) { // Estado Plano de Deformação
-				   // Only Fx, Fy
-				return c == 4 || c == 5;				
+			if (c == 1 || c == 2 || c == 3 || tableCellsEditable.contains(c)) {
+				return true;
 			}
-        	return false;
+			return false;
+			
+//        	if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg1"))) { // Viga
+//        		// Only Fy, Mz
+//        		return c == 5 || c == 9;
+//        	} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg2"))) { // Pórtico Plano
+//        		// Only Fx, Fy, Mz
+//        		return c == 4 || c == 5 || c == 9;
+//        	} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg3"))) { // Treliça Plana
+//        		// Only Fx, Fy
+//        		return c == 4 || c == 5;
+//        	} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg4"))) { // Grelha
+//        		// Only Fy, Mx, Mz
+//        		return c == 5 || c == 7 || c == 9;
+//        	} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg5"))) { // Pórtico Espacial
+//        		// Only Fx, Fy, Fz, Mx, My, Mz
+//        		return c == 4 || c == 5 || c == 6 ||  c == 7 || c == 8 || c == 9;
+//        	} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg6"))) { // Treliça Espacial
+//        		// Only Fx, Fy, Fz
+//        		return c == 4 || c == 5 || c == 6;
+//        	}  else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg7"))) { // Estado Plano de Tensão
+//			   // Only Fx, Fy
+//				return c == 4 || c == 5;
+//			} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg8"))) { // Estado Plano de Deformação
+//				   // Only Fx, Fy
+//				return c == 4 || c == 5;				
+//			}
+//        	return false;
      	}
     	
     }

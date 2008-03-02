@@ -130,6 +130,7 @@ public class SaveOnExitCommand implements Command {
 			model.setHasFile(true);
 			model.setIsModified(false);
 			model.setPath(fileChooser.getSelectedFile().getPath());
+			model.setFileParent(fileChooser.getSelectedFile().getParent());
 
 			// Saves the file
 			this.msgSave = 1;

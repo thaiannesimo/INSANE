@@ -37,7 +37,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
 import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
-import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.ElemPlanePointLoadsDialog;
+import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.ElementPointLoadsDialog;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 
 /**
@@ -103,7 +103,7 @@ public class ElemPlanePointLoadsCommand implements Command, Cloneable {
 				state.getVertexVisualizable().setCoordsOn(true);
 				da.repaint();
 
-				ElemPlanePointLoadsDialog dlg = new ElemPlanePointLoadsDialog(intFrame, facesSelected);
+				ElementPointLoadsDialog dlg = new ElementPointLoadsDialog(intFrame, facesSelected);
 
 				if (dlg.getOptionButton() == 0) {
 					state.getVertexVisualizable().setLabelOn(false);

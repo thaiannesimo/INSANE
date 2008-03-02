@@ -168,7 +168,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 		cmbMatMedia.addItem("PolarVonMises");
 		cmbMatMedia.addItem("VonMises");
 		cmbMatMedia.setPreferredSize(dimComboBox);
-		cmbMatMedia.setSelectedIndex(0);
+		cmbMatMedia.setSelectedIndex(6);
 
 		panel1.add(cmbMatMedia);
 

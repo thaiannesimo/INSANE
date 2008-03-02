@@ -745,9 +745,43 @@ public class ModelLoadingListDialog2 extends JDialog implements ActionListener {
 	 */
 	private void verifyExistentLoadings() {
 		ArrayList<MeshLoading> loadingList = this.meshModel.getLoadingList();
+		
 		if (loadingList.isEmpty()) {
 			this.txtfLoadingName.setText(bundle.getString("dlgLoading_msg6"));
 			this.addLoading();
+			
+			ArrayList<MeshLoadCombination> combList = this.meshModel.getLoadCombinationsList();
+			if (combList.isEmpty()) {
+				MeshLoadCombination newLoadComb = new MeshLoadCombination();
+				newLoadComb.setLabel("PP");
+				
+				MeshLoadCase loadCase = new MeshLoadCase();
+				loadCase.setLabel(bundle.getString("dlgLoading_msg6"));
+				loadCase.setIsIncremental(false);
+				
+				ScalarFunction function = new ConstantFunction();
+				function.setLabel(bundle.getString("dlgLoading_msg25"));
+				function.setAmplitude(1.0);
+				
+				loadCase.setScalarFunction(function);
+				newLoadComb.add(loadCase);
+				
+				meshModel.getLoadCombinationsList().add(newLoadComb);
+				
+				combinationList.setListData(this.updateCombinationList());
+				combinationList.repaint();
+				combinationList.setSelectedIndex(0);
+				combinationList.setSelectedValue(newLoadComb.getLabel(), true);
+				combIndex = combinationList.getSelectedIndex();
+
+				this.btnModifyComb.setEnabled(true);
+				this.btnRemoveComb.setEnabled(true);
+
+				meshModel.setIsModified(true);
+				intFrame.setTitle("<+>  " + meshModel.getName() + " - " + intFrame.getName());
+	    		intFrame.setFemModel(null);
+	    		intFrame.updateMenuAndToolBarModel();
+			}
 		}
 	}	
 

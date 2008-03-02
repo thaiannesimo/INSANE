@@ -42,7 +42,7 @@ import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
 import br.ufmg.dees.insane.model.prep.mesh.tools.MeshModelTools;
 import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
-import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.ElementLineLoadsDialog;
+import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.FramedLineLoadsDialog;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 
 /** This command sets line loads to elements.
@@ -108,7 +108,7 @@ public class FramedLineLoadsCommand implements Command, Cloneable {
 				state.getVertexVisualizable().setLabelOn(true);
 				da.repaint();
 
-				ElementLineLoadsDialog dlg = new ElementLineLoadsDialog(intFrame, elemList, lengthRef, analysisModelList);
+				FramedLineLoadsDialog dlg = new FramedLineLoadsDialog(intFrame, elemList, lengthRef, analysisModelList);
 
 				if (dlg.getOptionButton() == 0) {
 					state.getVertexVisualizable().setLabelOn(false);

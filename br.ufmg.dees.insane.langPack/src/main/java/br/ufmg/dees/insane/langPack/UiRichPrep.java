@@ -150,8 +150,9 @@ public class UiRichPrep extends ListResourceBundle {
 		{"uiFem_Load", "Loads"},
 		{"uiFem_Combin",   "Define loadings and combinations..."},
 		{"uiFem_NForces",  "Apply concentrated loads at node"},
-		{"uiFem_ECForces", "Apply concentrated loads at element boundary"},
-		{"uiFem_EDForces", "Apply line loads at element boundary"},
+		{"uiFem_ECForces", "Apply concentrated loads at frame elements"},
+		{"uiFem_EDForces", "Apply line loads at frame elements"},
+		{"uiFem_EPlnLoad", "Apply line loads at plane elements"},
 		{"uiFem_ESForces", "Apply area loads at plane elements"},
 		{"uiFem_EPtForces", "Apply concentrated loads inside of plane elements"},
 
@@ -305,8 +306,9 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgSelectMsg", "Select any elements."},
 		{"dlgSelectNode", "Select any nodes."},
 		{"dlgSelectFramedEl", "Select any framed elements."},
-		{"dlgSelectEl", "Select framed elements or \nboundaries of plane elements."},
+		{"dlgSelectEl", "Select framed elements."},
 		{"dlgSelectPlaneEl", "Select any plane elements."},
+		{"dlgSelect1PlaneEl", "Select only one plane element."},
 		{"dlgSelectFace", "Select two faces to make a hole."},
 		{"dlgSelectHole", "Select the hole that will be removed."},
 		{"dlgExistFace", "Already exist a face or hole inside this bondary."},
@@ -525,7 +527,7 @@ public class UiRichPrep extends ListResourceBundle {
 
 
 		// Analisys Model Dialog
-		{"dlgAnalysis_msg0", "Global Analysis Model"},
+		{"dlgAnalysis_msg0", "Global Analysis Mode"},
 		{"dlgAnalysis_msg1", "Beam"},
 		{"dlgAnalysis_msg2", "Plane Frame"},
 		{"dlgAnalysis_msg3", "Plane Truss"},
@@ -535,14 +537,8 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgAnalysis_msg7", "Plane Stress"},
 		{"dlgAnalysis_msg8", "Plane Strain"},
 		{"dlgAnalysis_msg9", "Floor (Framed + Plane)"},
-		
-		{"dlgAnalysis_msg99", "For the Analysis Model: "},
-		{"dlgAnalysis_msg100", "\nit's not possible to combine elements."},
-		{"dlgAnalysis_msg101", "\n\nRemove the framed elements."},
-		{"dlgAnalysis_msg102", "\n\nRemove the plane elements."},
-		{"dlgAnalysis_msg103", "\nthe Model needs to have frame and plane elements."},
 
-		
+
 		// Vertex, Edge, Face Dialog
 		{"dlgVEF_msg0", "Element Settings"},
 		{"dlgVEF_msg1", "Vertex / Nodes"},
@@ -804,6 +800,18 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgProcessor_msg6", "The Finite Elements Model wasn't generated yet."},
 		{"dlgProcessor_msg7", "Binary file"},
 		{"dlgProcessor_msg8", "XML file"},
+		{"dlgProcessor_msg9", "The model was solved."},
+		
+		// Framed Attributes Dialog
+		{"dlgFramedAttr_msg0", "Attributes to frame elements"},
+		{"dlgFramedAttr_msg1", "Ts: Temperature at superior fiber"},
+		{"dlgFramedAttr_msg2", "Tn: Temperature at neutral fiber"},
+		{"dlgFramedAttr_msg3", "Ti: Temperature at inferior fiber"},
+		{"dlgFramedAttr_msg4", "Initial Node"},
+		{"dlgFramedAttr_msg5", "Final Node"},
+		{"dlgFramedAttr_msg6", "Image"},
+		{"dlgFramedAttr_msg7", "Loading"},
+		{"dlgFramedAttr_msg8", "Temperature variation"},
 
 //		------------------------------------------------------------------------------
 //		Commands
@@ -1170,6 +1178,8 @@ public class UiRichPrep extends ListResourceBundle {
 	// Make FemModelCommand
 	{"cmdMakeFEM_msg1", "The Finite Elements Model was created." 
 		            + "\nTo solution, press the button [PROCESSOR]."},
+    {"cmdMakeFEM_msg2", "The INSANE isn't able to process "
+		            + "\nmodels with combined elements."},
 
 //------------------------------------------------------------------------------		
 	// END OF LOCALIZED KEY/VALUE PAIRS

@@ -25,6 +25,7 @@
  */
 package br.ufmg.dees.insane.model.prep.mesh.tools;
 
+import java.util.ArrayList;
 import java.util.ResourceBundle;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
@@ -36,6 +37,7 @@ import br.ufmg.dees.insane.analysisModel.PlaneStress;
 import br.ufmg.dees.insane.analysisModel.PlaneTruss;
 import br.ufmg.dees.insane.analysisModel.SpaceFrame;
 import br.ufmg.dees.insane.analysisModel.SpaceTruss;
+import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
 
 
 /**
@@ -80,10 +82,144 @@ public class MeshModelTools {
 			
 		} else if (gAnModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg8"))) { // Plane Strain
 			gAnModel = new PlaneStrain();
+		} else if (gAnModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg9"))) { // Framed + Plane
+			gAnModel = null;
 		}
 		
 		return gAnModel;
 	}    
 
-// ****************************************************************************
+// *****************************************************************************
+	
+	/**
+	 * Returns the valid values of the forces.
+	 * @param bundle The ResourceBundle.
+	 * @param meshModel The MeshPrepModel
+	 * @return validValues
+	 */
+	@SuppressWarnings("unused")
+	public static ArrayList<Integer> getValidValues(ResourceBundle bundle, MeshPrepModel meshModel) {
+		
+    	String gAnalysisType = meshModel.getGlobalAnalysisModel();
+		
+    	ArrayList<Integer> validValues = new ArrayList<Integer>();
+
+		if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg1"))) { // Beam
+			// Only Fy, Mz
+			validValues.add(1);
+			validValues.add(5);
+
+		} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg2"))) { // Plane Frame
+			// Only Fx, Fy, Mz
+			validValues.add(0);
+			validValues.add(1);
+			validValues.add(5); 	
+
+		} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg3"))) { // Plane Truss
+			// Only Fx, Fy
+			validValues.add(0);
+			validValues.add(1);
+
+		} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg4"))) { // Grid
+			// Only Fy, Mx, Mz
+			validValues.add(1);
+			validValues.add(3);
+			validValues.add(5);
+
+		} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg5"))) { // Space Frame
+			// Only Fx, Fy, Fz, Mx, My, Mz
+			validValues.add(0);
+			validValues.add(1);
+			validValues.add(2);
+			validValues.add(3);
+			validValues.add(4);
+			validValues.add(5);
+
+		} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg6"))) { // Space Truss
+			// Only Fx, Fy, Fz
+			validValues.add(0);
+			validValues.add(1);
+			validValues.add(2);
+
+		}  else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg7"))) { // Plane Stress
+			// Only Fx, Fy
+			validValues.add(0);
+			validValues.add(1);
+
+		} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg8"))) { // Plane Strain
+			// Only Fx, Fy
+			validValues.add(0);
+			validValues.add(1);
+		}
+		
+		return validValues;
+	}
+	
+//  ****************************************************************************
+	
+	
+	/**
+	 * Returns the valid values of the forces.
+	 * @param bundle The ResourceBundle.
+	 * @param meshModel The MeshPrepModel
+	 * @return validValues
+	 */
+	@SuppressWarnings("unused")
+	public static ArrayList<Integer> getTableCellsEditable(ResourceBundle bundle, MeshPrepModel meshModel) {
+		
+    	String gAnalysisType = meshModel.getGlobalAnalysisModel();
+		
+    	ArrayList<Integer> tableCellsEditable = new ArrayList<Integer>();
+    	
+    	if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg1"))) { // Beam
+    		// Only Fy, Mz
+    		tableCellsEditable.add(5);
+    		tableCellsEditable.add(9);
+
+    	} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg2"))) { // Plane Frame
+    		// Only Fx, Fy, Mz
+    		tableCellsEditable.add(4);
+    		tableCellsEditable.add(5);
+    		tableCellsEditable.add(9); 	
+
+    	} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg3"))) { // Plane Truss
+    		// Only Fx, Fy
+    		tableCellsEditable.add(4);
+    		tableCellsEditable.add(5);
+
+    	} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg4"))) { // Grid
+    		// Only Fy, Mx, Mz
+    		tableCellsEditable.add(5);
+    		tableCellsEditable.add(7);
+    		tableCellsEditable.add(9);
+
+    	} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg5"))) { // Space Frame
+    		// Only Fx, Fy, Fz, Mx, My, Mz
+    		tableCellsEditable.add(4);
+    		tableCellsEditable.add(5);
+    		tableCellsEditable.add(6);
+    		tableCellsEditable.add(7);
+    		tableCellsEditable.add(8);
+    		tableCellsEditable.add(9);
+
+    	} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg6"))) { // Space Truss
+    		// Only Fx, Fy, Fz
+    		tableCellsEditable.add(4);
+    		tableCellsEditable.add(5);
+    		tableCellsEditable.add(6);
+
+    	}  else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg7"))) { // Plane Stress
+    		// Only Fx, Fy
+    		tableCellsEditable.add(4);
+    		tableCellsEditable.add(5);
+
+    	} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg8"))) { // Plane Strain
+    		// Only Fx, Fy
+    		tableCellsEditable.add(4);
+    		tableCellsEditable.add(5);
+    	}
+    	return tableCellsEditable;
+	}
+
+//  ****************************************************************************
 }

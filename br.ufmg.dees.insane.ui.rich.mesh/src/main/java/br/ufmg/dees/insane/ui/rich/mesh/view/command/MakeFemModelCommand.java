@@ -82,21 +82,30 @@ public class MakeFemModelCommand implements Command {
 			
 			MeshPrepModel meshModel = this.intFrame.getModel();
 
-			ParserMeshToFem parser = new ParserMeshToFem(bundle, meshModel);
+			// Verifying the Global Analysis Model
+			String gAnModelId = meshModel.getGlobalAnalysisModel();
 			
-			if (parser.getParserErrorCont() == 0) {
-				FemModel femModel = parser.getFemModel();
-				intFrame.setFemModel(femModel);
+			if (!gAnModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg9"))) {
+				ParserMeshToFem parser = new ParserMeshToFem(bundle, meshModel);
 				
-				intFrame.updateMenuAndToolBarModel();
-				
-				msg = bundle.getString("cmdMakeFEM_msg1");
+				if (parser.getParserErrorCont() == 0) {
+					FemModel femModel = parser.getFemModel();
+					intFrame.setFemModel(femModel);
+					
+					intFrame.updateMenuAndToolBarModel();
+					
+					msg = bundle.getString("cmdMakeFEM_msg1");
+					frame.getStatusBar().addText(msg);
+					JOptionPane.showMessageDialog(frame, msg, bundle.getString("dlgInfoMsg"), JOptionPane.INFORMATION_MESSAGE);
+				} else {
+					msg = "Parser error count = " + parser.getParserErrorCont();
+					frame.getStatusBar().addText(msg);
+					JOptionPane.showMessageDialog(frame, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
+				}
+			} else {
+				msg = bundle.getString("cmdMakeFEM_msg2");
 				frame.getStatusBar().addText(msg);
 				JOptionPane.showMessageDialog(frame, msg, bundle.getString("dlgInfoMsg"), JOptionPane.INFORMATION_MESSAGE);
-			} else {
-				msg = "Parser error count = " + parser.getParserErrorCont();
-				frame.getStatusBar().addText(msg);
-				JOptionPane.showMessageDialog(frame, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
 			}
 		}
 	}

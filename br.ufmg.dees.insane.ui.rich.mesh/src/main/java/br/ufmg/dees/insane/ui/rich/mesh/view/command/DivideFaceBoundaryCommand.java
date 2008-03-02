@@ -76,7 +76,10 @@ public class DivideFaceBoundaryCommand implements Command, Cloneable {
 
 // ****************************************************************************
 
-	/** This command divide a frame at n parts. */
+	/**
+	 * Default constructor.
+	 * @param parent The InternalInterfaceMesh
+	 */
 	public DivideFaceBoundaryCommand(InternalInterfaceMesh parent) {
 		this.intFrame = parent;
 	}
@@ -192,7 +195,10 @@ public class DivideFaceBoundaryCommand implements Command, Cloneable {
 
 // ****************************************************************************
 
-	/** Divides a edge in nParts and creates new edges. */
+	/** 
+	 * Divides a edge in nParts and creates new edges. 
+	 * @param edge The Edge
+	 */
 	private void divideEdge(Edge edge) {
 		Vertex vi, vf, lastV, newV;
 		double deltaX, deltaY, deltaZ;
@@ -262,7 +268,10 @@ public class DivideFaceBoundaryCommand implements Command, Cloneable {
 
 // ****************************************************************************
 
-	/** Updates the faces using the new edges. */
+	/** 
+	 * Updates the faces using the new edges. 
+	 * @param edge The Edge 
+	 */
 	private void updateFaces(Edge edge) {
 		OpEulerMF opMF = new OpEulerMF(dataStructure);
 		HalfEdge heL = edge.getLeftHalfEdge();
@@ -372,7 +381,11 @@ public class DivideFaceBoundaryCommand implements Command, Cloneable {
 
 // ****************************************************************************
 
-	/** Divides a curve edge in nParts and creates new edges. */
+	/** 
+	 * Divides a curve edge in nParts and creates new edges. 
+	 * @param edge The Edge
+	 * @param cv The Curve
+	 */
 	private void divideEdgeWithCurve(Edge edge, Curve cv) {
 		// Store the curve
 		controller.getMeshModel().getTempCurveList().add(cv);
@@ -490,15 +503,14 @@ public class DivideFaceBoundaryCommand implements Command, Cloneable {
 
 // ****************************************************************************
 
-	/** The redo method. */
+	/** {@inheritDoc} */
 	public void redo() {
 		frame.nothingToUndo();
 	}
 
 // ****************************************************************************
 
-	/** Clone this command. */
-	@Override
+	/** {@inheritDoc} */
 	public Object clone() {
 		try {
 			DivideFaceBoundaryCommand cmd = (DivideFaceBoundaryCommand) super.clone();

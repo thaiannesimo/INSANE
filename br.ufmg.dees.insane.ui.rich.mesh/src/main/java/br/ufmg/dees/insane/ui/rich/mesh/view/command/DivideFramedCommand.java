@@ -76,8 +76,10 @@ public class DivideFramedCommand implements Command, Cloneable {
 	private ResourceBundle				bundle;
 
 // ****************************************************************************
-
-	/** This command divide a frame at n parts. */
+	/**
+	 * Default constructor.
+	 * @param parent The InternalInterfaceMesh
+	 */
 	public DivideFramedCommand(InternalInterfaceMesh parent) {
 		this.intFrame = parent;
 	}
@@ -181,7 +183,10 @@ public class DivideFramedCommand implements Command, Cloneable {
 
 // ****************************************************************************
 
-	/** Divides a edge in nParts and creates new edges. */
+	/** 
+	 * Divides a edge in nParts and creates new edges.
+	 * @param edge The Edge
+	 */
 	private void divideEdge(Edge edge) {
 		Vertex vi, vf, lastV, newV;
 		double deltaX, deltaY, deltaZ;
@@ -387,7 +392,11 @@ public class DivideFramedCommand implements Command, Cloneable {
 
 // ****************************************************************************
 
-	/** Divides a curve edge in nParts and creates new edges. */
+	/** 
+	 * Divides a curve edge in nParts and creates new edges. 
+	 * @param edge The Edge
+	 * @param cv The Curve
+	 */
 	private void divideEdgeWithCurve(Edge edge, Curve cv) {
 		// Store the curve
 		controller.getMeshModel().getTempCurveList().add(cv);
@@ -473,7 +482,7 @@ public class DivideFramedCommand implements Command, Cloneable {
 	
 // ****************************************************************************
 
-	/** The undo for this command. */
+	/** {@inheritDoc} */
 	public void undo() {
 		Edge edge;
 		OpEulerME opMEV = new OpEulerME(dataStructure);
@@ -508,15 +517,14 @@ public class DivideFramedCommand implements Command, Cloneable {
 
 // ****************************************************************************
 
-	/** The redo method. */
+	/** {@inheritDoc} */
 	public void redo() {
 		frame.nothingToUndo();
 	}
 
 // ****************************************************************************
 
-	/** Clone this command. */
-	@Override
+	/** {@inheritDoc} */
 	public Object clone() {
 		try {
 			DivideFramedCommand cmd = (DivideFramedCommand) super.clone();

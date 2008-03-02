@@ -30,16 +30,11 @@ import java.util.ResourceBundle;
 
 import javax.swing.JOptionPane;
 
-import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
-import br.ufmg.dees.insane.model.prep.mesh.tools.MeshModelTools;
 import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.ElementLineLoadsDialog;
@@ -60,11 +55,8 @@ public class ElementLineLoadsCommand implements Command, Cloneable {
 	private ArrayList<Object> selected;
 	private ResourceBundle bundle;
 	private PrepViewState state;
-	private double lengthRef = 0;
     private ArrayList<Face> facesSelected;
-    private ArrayList<Edge> elemList, edgesSelected;
-    private HalfEdgeDataStructure dataStructure;
-    private ArrayList<AnalysisModel> analysisModelList;
+    private ArrayList<Face> elemList;
 	
 //*****************************************************************************
 	
@@ -83,37 +75,41 @@ public class ElementLineLoadsCommand implements Command, Cloneable {
 		this.frame = (InsaneInterface) intFrame.getOwner();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 		this.da = this.intFrame.getView().getDrawingArea();
-		this.dataStructure = (this.intFrame.getController().getMeshModel()).getDataStructure();
 		this.controller = (MeshPrepController) this.intFrame.getController();
 		this.meshModel = intFrame.getController().getMeshModel();
 		this.selected = controller.getSelection();
 		this.state = (PrepViewState) this.intFrame.getView().getViewState();
         this.facesSelected = new ArrayList<Face>();
-        this.edgesSelected = new ArrayList<Edge>();
-        this.analysisModelList = new ArrayList<AnalysisModel>();
 
 		if (!selected.isEmpty()) {
 			for (int i = 0; i < selected.size(); i++) {
 				Object obj = selected.get(i);
 				if (obj instanceof Face) { facesSelected.add((Face) obj); }
-				if (obj instanceof Edge) { edgesSelected.add((Edge) obj); }
 			}
 		}
-		elemList = new ArrayList<Edge>();
 		
-		this.filterElement();
+		elemList = new ArrayList<Face>();
+		for (int i = 0; i < facesSelected.size(); i++) {
+			Face face = facesSelected.get(i);						
+			String faceType = (String) face.getValue("FACETYPE");
+			if (faceType.equalsIgnoreCase("AREA")) {
+				elemList.add(face);
+			}
+		}
 		
 		if (!elemList.isEmpty()) { 
 			frame.getStatusBar().addText(bundle.getString("cmdElemAttributes_msg1"));
 
 			if (!meshModel.getLoadingList().isEmpty()) {
 				state.getVertexVisualizable().setLabelOn(true);
+				state.getVertexVisualizable().setCoordsOn(true);
 				da.repaint();
 
-				ElementLineLoadsDialog dlg = new ElementLineLoadsDialog(intFrame, elemList, lengthRef, analysisModelList);
+				ElementLineLoadsDialog dlg = new ElementLineLoadsDialog(intFrame, elemList);
 
 				if (dlg.getOptionButton() == 0) {
 					state.getVertexVisualizable().setLabelOn(false);
+					state.getVertexVisualizable().setCoordsOn(false);
 					intFrame.getController().composeOnlyLoads();
 					intFrame.getView().getDrawingArea().repaint();
 					frame.getStatusBar().addText(bundle.getString("cmdElemAttributes_msg2"));
@@ -121,6 +117,7 @@ public class ElementLineLoadsCommand implements Command, Cloneable {
 					cmd.execute();
 				} else {
 					state.getVertexVisualizable().setLabelOn(false);
+					state.getVertexVisualizable().setCoordsOn(false);
 					da.repaint();
 				}
 			} else {
@@ -129,72 +126,12 @@ public class ElementLineLoadsCommand implements Command, Cloneable {
 						bundle.getString("dlgInfoMsg"), JOptionPane.INFORMATION_MESSAGE);
 			}
 		} else {
-        	String msg = bundle.getString("dlgSelectEl");
+        	String msg = bundle.getString("dlgSelect1PlaneEl");
         	JOptionPane.showMessageDialog(null, msg,
             	    bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
 			
         	SelectClearCommand cmd = new SelectClearCommand(intFrame);
 			cmd.execute();
-		}
-	}
-	
-//  ****************************************************************************
-
-	/**
-	 * Filters the edges of each element.
-	 */
-	private void filterElement() {
-		Vertex vStart = null;
-		Vertex vEnd = null;
-		
-		for (int i = 0; i < facesSelected.size(); i++) {
-			Face face = facesSelected.get(i);						
-			String faceType = (String) face.getValue("FACETYPE");
-			
-			if ((faceType.equalsIgnoreCase("L2")) 
-			    || (faceType.equalsIgnoreCase("L3"))  
-				|| (faceType.equalsIgnoreCase("L4"))) {
-			
-				if (faceType.equalsIgnoreCase("L2")) {
-					vStart = dataStructure.getVerticesFace(face).get(0);
-					vEnd   = dataStructure.getVerticesFace(face).get(1);
-				} else if (faceType.equalsIgnoreCase("L3")) { 
-					vStart = dataStructure.getVerticesFace(face).get(0);
-					vEnd   = dataStructure.getVerticesFace(face).get(2);
-				} else if (faceType.equalsIgnoreCase("L4"))  {
-					vStart = dataStructure.getVerticesFace(face).get(0);
-					vEnd   = dataStructure.getVerticesFace(face).get(3);
-				}
-
-				AnalysisModel anModel = MeshModelTools.getAnalysisModel(bundle, (String) face.getValue("ANALYSISMODEL"));
-				analysisModelList.add(anModel);
-				
-				Edge auxEdge = new Edge(vStart, vEnd);
-				auxEdge.setId(face.getId());
-
-				// Filter the edges with the same length.
-				if (i == 0) {
-					lengthRef = auxEdge.getVStart().getCoords().distance(auxEdge.getVEnd().getCoords());
-					elemList.add(auxEdge);
-				} else {
-					double lenghtI = auxEdge.getVStart().getCoords().distance(auxEdge.getVEnd().getCoords());
-					if (lenghtI == lengthRef) { elemList.add(auxEdge); }
-				}
-			}
-		}
-		for (int i = 0; i < edgesSelected.size(); i++) {
-			Edge el = edgesSelected.get(i);	
-		
-			AnalysisModel anModel = MeshModelTools.getAnalysisModel(bundle, meshModel.getGlobalAnalysisModel());
-			analysisModelList.add(anModel);
-			
-			if (i == 0) {
-				lengthRef = el.getVStart().getCoords().distance(el.getVEnd().getCoords());
-				elemList.add(el);
-			} else {
-				double lenghtI = el.getVStart().getCoords().distance(el.getVEnd().getCoords());
-				if (lenghtI == lengthRef) { elemList.add(el); }
-			}
 		}
 	}
 

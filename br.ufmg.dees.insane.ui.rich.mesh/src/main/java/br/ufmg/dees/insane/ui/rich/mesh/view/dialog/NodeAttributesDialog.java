@@ -281,7 +281,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 			enableKey[2] = false;
 			enableKey[3] = false;
 			enableKey[4] = false;
-			enableKey[5] = true;
+			enableKey[5] = false;
 		}
 
 		this.setTitle(bundle.getString("dlgNodeAttr_msg0") + "  /  " + bundle.getString("dlgAnalysis_msg0") + ":  " + analysisType);
@@ -304,17 +304,6 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 			restraintRrx.setSelected(bpv.getBooleanPointValue(3));
 			restraintRry.setSelected(bpv.getBooleanPointValue(4));
 			restraintRrz.setSelected(bpv.getBooleanPointValue(5));
-		} else {
-			Iterator<Vertex> itr = vertexList.iterator();
-			while (itr.hasNext()) {
-				Vertex vertex = itr.next();
-
-				BooleanPointValues restrVar = new BooleanPointValues();
-				for (int i = 0; i < 6; i++) {
-					restrVar.addPointValue(false);
-				}
-				vertex.setValue("RESTRAINTS", restrVar);
-			}
 		}
 
 		// ----------------------------------------------------------------------
@@ -335,17 +324,6 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 			txtfRx.setText(nf.format(dpv.getDoublePointValue(3)));
 			txtfRy.setText(nf.format(dpv.getDoublePointValue(4)));
 			txtfRz.setText(nf.format(dpv.getDoublePointValue(5)));
-		} else {
-			Iterator<Vertex> itr = vertexList.iterator();
-			while (itr.hasNext()) {
-				Vertex vertex = itr.next();
-
-				DoublePointValues dualVar = new DoublePointValues();
-				for (int i = 0; i < 6; i++) {
-					dualVar.addPointValue(0.0);
-				}
-				vertex.setValue("PRE_STATE_VARIABLE", dualVar);
-			}
 		}
 
 		// ----------------------------------------------------------------------
@@ -366,17 +344,6 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 			txtfMsrx.setText(nf.format(dpv.getDoublePointValue(3)));
 			txtfMsry.setText(nf.format(dpv.getDoublePointValue(4)));
 			txtfMsrz.setText(nf.format(dpv.getDoublePointValue(5)));
-		} else {
-			Iterator<Vertex> itr = vertexList.iterator();
-			while (itr.hasNext()) {
-				Vertex vertex = itr.next();
-
-				DoublePointValues dualVar = new DoublePointValues();
-				for (int i = 0; i < 6; i++) {
-					dualVar.addPointValue(0.0);
-				}
-				vertex.setValue("COEFFICIENTS_A", dualVar);
-			}
 		}
 
 		// ----------------------------------------------------------------------
@@ -397,18 +364,6 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 			txtfCrx.setText(nf.format(dpv.getDoublePointValue(3)));
 			txtfCry.setText(nf.format(dpv.getDoublePointValue(4)));
 			txtfCrz.setText(nf.format(dpv.getDoublePointValue(5)));
-			
-		} else {
-			Iterator<Vertex> itr = vertexList.iterator();
-			while (itr.hasNext()) {
-				Vertex vertex = itr.next();
-
-				DoublePointValues dualVar = new DoublePointValues();
-				for (int i = 0; i < 6; i++) {
-					dualVar.addPointValue(0.0);
-				}
-				vertex.setValue("COEFFICIENTS_B", dualVar);
-			}
 		}
 
 		// ----------------------------------------------------------------------
@@ -420,17 +375,6 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 			txtfAngleX.setText(nf.format(dpv.getDoublePointValue(0)));
 			txtfAngleY.setText(nf.format(dpv.getDoublePointValue(1)));
 			txtfAngleZ.setText(nf.format(dpv.getDoublePointValue(2)));
-		} else {
-			Iterator<Vertex> itr = vertexList.iterator();
-			while (itr.hasNext()) {
-				Vertex vertex = itr.next();
-
-				DoublePointValues dualVar = new DoublePointValues();
-				for (int i = 0; i < 3; i++) {
-					dualVar.addPointValue(0.0);
-				}
-				vertex.setValue("ANGLE", dualVar);
-			}
 		}
 
 		// ----------------------------------------------------------------------

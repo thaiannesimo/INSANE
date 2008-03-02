@@ -150,9 +150,10 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"uiFem_Load", "Cargas"},
 		{"uiFem_Combin",   "Definir carregamentos e combina\u00e7\u00f5es..."},
 		{"uiFem_NForces",  "Aplicar cargas concentradas no n\u00f3"},
-		{"uiFem_ECForces", "Aplicar cargas concentradas no contorno do elemento"},
-		{"uiFem_EDForces", "Aplicar cargas de linha no contorno do elemento"},
-		{"uiFem_ESForces", "Aplicar cargas na superf\u00edcie de elementos planos"},
+		{"uiFem_ECForces", "Aplicar cargas concentradas em elementos de barra"},
+		{"uiFem_EDForces", "Aplicar cargas de linha em elementos de barra"},
+		{"uiFem_EPlnLoad", "Aplicar cargas de linha em elementos planos"},
+		{"uiFem_ESForces", "Aplicar cargas de \u00e1rea em elementos planos"},
 		{"uiFem_EPtForces", "Aplicar cargas concentradas no interior de elementos planos"},
 	
 		// Menu Break
@@ -307,8 +308,9 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgInfoMsg", "Informa\u00e7\u00e3o"},
 		{"dlgSelectMsg", "Selecione alguns elementos."},
 		{"dlgSelectFramedEl", "Selecione alguns elementos de barra."},
-		{"dlgSelectEl", "Selecione elementos de barra ou \ncontornos de elementos planos."},
+		{"dlgSelectEl", "Selecione elementos de barra."},
 		{"dlgSelectPlaneEl", "Selecione alguns elementos planos."},
+		{"dlgSelect1PlaneEl", "Selecione apenas um elemento plano."},
 		{"dlgSelectNode", "Selecione alguns n\u00f3s."},
 		{"dlgSelectFace", "Selecione duas faces para criar um furo."},
 		{"dlgSelectHole", "Selecione o furo a ser removido."},
@@ -523,7 +525,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgRectangle_msg4", "   Altura"},
 		
 		
-		// Analysis Model Dialog
+		// Analisys Model Dialog
 		{"dlgAnalysis_msg0", "Modelo de An\u00e1lise Global"},
 		{"dlgAnalysis_msg1", "Viga"},
 		{"dlgAnalysis_msg2", "P\u00f3rtico Plano"},
@@ -534,12 +536,6 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgAnalysis_msg7", "Estado Plano de Tens\u00e3o"},
 		{"dlgAnalysis_msg8", "Estado Plano de Deforma\u00e7\u00e3o"},
 		{"dlgAnalysis_msg9", "Pavimento (Barras + Planos)"},
-		
-		{"dlgAnalysis_msg99", "Para o modelo de análise: "},
-		{"dlgAnalysis_msg100", "\nnão é possível combinar elementos."},
-		{"dlgAnalysis_msg101", "\n\nRemova os elementos de barra."},
-		{"dlgAnalysis_msg102", "\n\nRemova os elementos planos."},
-		{"dlgAnalysis_msg103", "\no Modelo precisa ter elementos de barra e elementos planos."},
 		
 		
 		// Vertex, Edge, Face Dialog
@@ -804,7 +800,18 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgProcessor_msg6", "O Modelo de Elementos Finitos ainda n\u00e3o foi gerado."},
 		{"dlgProcessor_msg7", "Arquivo Binario"},
 		{"dlgProcessor_msg8", "Arquivo XML"},
-
+		{"dlgProcessor_msg9", "O modelo foi solucionado."},
+		
+		// Framed Attributes Dialog
+		{"dlgFramedAttr_msg0", "Atributos para elementos de barra"},
+		{"dlgFramedAttr_msg1", "Ts: Temperatura na fibra superior"},
+		{"dlgFramedAttr_msg2", "Tn: Temperatura na fibra neutra"},
+		{"dlgFramedAttr_msg3", "Ti: Temperatura na fibra inferior"},
+		{"dlgFramedAttr_msg4", "N\u00f3 Inicial"},
+		{"dlgFramedAttr_msg5", "N\u00f3 Final"},
+		{"dlgFramedAttr_msg6", "Imagem"},
+		{"dlgFramedAttr_msg7", "Carregamento"},
+		{"dlgFramedAttr_msg8", "Varia\u00e7\u00e3o da temperatura"},
 		
 //------------------------------------------------------------------------------
 //                            Commands
@@ -1178,6 +1185,9 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		// Make FemModelCommand
 		{"cmdMakeFEM_msg1", "O Modelo de Elementos Finitos foi criado." 
 			            + "\nPara solucionar, pressione o bot\u00e3o [PROCESSADOR]."},
+	    {"cmdMakeFEM_msg2", "O INSANE n\u00e3o est\u00e1 habilitado para processar"
+			              + "\nmodelos com elementos combinados."},	            
+			            
 
 //------------------------------------------------------------------------------				
 		// END OF LOCALIZED KEY/VALUE PAIRS

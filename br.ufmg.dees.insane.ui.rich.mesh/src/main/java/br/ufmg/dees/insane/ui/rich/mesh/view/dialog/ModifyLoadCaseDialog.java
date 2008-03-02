@@ -243,7 +243,7 @@ public class ModifyLoadCaseDialog extends JDialog implements ActionListener {
 		scalarFuncionPanel.add(panelC2);
 
 		this.enableScalarFunctionFields();
-		this.initScalarFunctionFieldsFields();
+		this.initScalarFunctionFields();
 
 		return scalarFuncionPanel;
 	}
@@ -300,11 +300,11 @@ public class ModifyLoadCaseDialog extends JDialog implements ActionListener {
 
 		if (e.getSource() == btn_Ok) {
 			try {
-				ampl = Double.valueOf(this.txtf_ampl.getText());
-				durat = Double.valueOf(this.txtf_durat.getText());
-				endAmpl = Double.valueOf(this.txtf_endAmpl.getText());
-				freq = Double.valueOf(this.txtf_freq.getText());
-				period = Double.valueOf(this.txtf_period.getText());
+				ampl     = Double.valueOf(this.txtf_ampl.getText());
+				durat    = Double.valueOf(this.txtf_durat.getText());
+				endAmpl  = Double.valueOf(this.txtf_endAmpl.getText());
+				freq     = Double.valueOf(this.txtf_freq.getText());
+				period   = Double.valueOf(this.txtf_period.getText());
 				phaseAng = Double.valueOf(this.txtf_phaseAng.getText());
 
 				loadComb.setLabel(txtf_CombName.getText());
@@ -376,7 +376,7 @@ public class ModifyLoadCaseDialog extends JDialog implements ActionListener {
 // ****************************************************************************
 
 	/** Initializes the fields at Scalar Function panel. */
-	private void initScalarFunctionFieldsFields() {
+	private void initScalarFunctionFields() {
 		ScalarFunction sf = loadCase.getScalarFunction();
 		chk_incr.setSelected(loadCase.isIncremental());
 
@@ -429,6 +429,7 @@ public class ModifyLoadCaseDialog extends JDialog implements ActionListener {
 			case 0: // ConstantFunction
 			{
 				ConstantFunction function = new ConstantFunction();
+				function.setLabel(bundle.getString("dlgLoading_msg25"));
 				function.setAmplitude(ampl);
 				function.setPeriod(period);
 				function.setPhaseAngle(phaseAng);
@@ -438,6 +439,7 @@ public class ModifyLoadCaseDialog extends JDialog implements ActionListener {
 			case 1: // HarmonicFunction
 			{
 				HarmonicFunction function = new HarmonicFunction();
+				function.setLabel(bundle.getString("dlgLoading_msg26"));
 				function.setAmplitude(ampl);
 				function.setPeriod(period);
 				function.setPhaseAngle(phaseAng);
@@ -448,6 +450,7 @@ public class ModifyLoadCaseDialog extends JDialog implements ActionListener {
 			case 2: // RampFunction
 			{
 				RampFunction function = new RampFunction();
+				function.setLabel(bundle.getString("dlgLoading_msg27"));
 				function.setAmplitude(ampl);
 				function.setPeriod(period);
 				function.setPhaseAngle(phaseAng);
@@ -459,6 +462,7 @@ public class ModifyLoadCaseDialog extends JDialog implements ActionListener {
 			case 3: // StepFunction
 			{
 				StepFunction function = new StepFunction();
+				function.setLabel(bundle.getString("dlgLoading_msg28"));
 				function.setAmplitude(ampl);
 				function.setPeriod(period);
 				function.setPhaseAngle(phaseAng);

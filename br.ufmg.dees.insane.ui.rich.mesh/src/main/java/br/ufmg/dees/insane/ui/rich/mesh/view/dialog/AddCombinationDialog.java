@@ -1,3 +1,28 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
 package br.ufmg.dees.insane.ui.rich.mesh.view.dialog;
 
 import java.awt.BorderLayout;
@@ -48,10 +73,10 @@ public class AddCombinationDialog extends JDialog implements ActionListener {
 	private static final long	serialVersionUID	= 1L;
 	public static final int		OK_OPTION			= 0;
 	public static final int		CANCEL_OPTION		= 1;
-	private JButton				btn_Ok, btn_Cancel;
-	private JButton				btn_AddLoadCase, btn_RemoveLoadCase;
-	private int					option_Button		= CANCEL_OPTION;
-	private JTextField			txtf_Name;
+	private JButton				btnOk, btnCancel;
+	private JButton				btnAddLoadCase, btnRemoveLoadCase;
+	private int					optionButton		= CANCEL_OPTION;
+	private JTextField			txtfName;
 	private Container			container;
 	private ResourceBundle		bundle;
 	private ArrayList<String>	listNames;
@@ -66,7 +91,13 @@ public class AddCombinationDialog extends JDialog implements ActionListener {
 // Constructor
 // -----------------------------------------------------------------------------
 
-	/** The default Constructor. */
+	/**
+	 * Default constructor.
+	 * @param frame The InsaneInterface
+	 * @param meshModel The MeshPrepModel
+	 * @param listNames The ArrayList of String
+	 * @param current The MeshLoadCombination
+	 */
 	public AddCombinationDialog(InsaneInterface frame, MeshPrepModel meshModel, ArrayList<String> listNames, MeshLoadCombination current) {
 		this.meshModel = meshModel;
 		this.listNames = listNames;
@@ -93,7 +124,10 @@ public class AddCombinationDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
-	/** Return the main panel. */
+	/** 
+	 * Return the main panel.
+	 * @return mainPanel
+	 */
 	private JPanel getMainPanel() {
 		JPanel mainPanel = new JPanel();
 		this.setDimensionComponent(mainPanel, new Dimension(w, 220));
@@ -109,7 +143,10 @@ public class AddCombinationDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
-	/** Initializes the components of the dialog. */
+	/** 
+	 * Initializes the components of the dialog. 
+	 * @return combNamePanel
+	 */
 	public JPanel getCombNamePanel() {
 		Dimension dimPanel = new Dimension(w, 60);
 		Dimension dimTxtFields = new Dimension(w - 20, 25);
@@ -119,17 +156,20 @@ public class AddCombinationDialog extends JDialog implements ActionListener {
 		combNamePanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgLoading_msg16")));
 		this.setDimensionComponent(combNamePanel, dimPanel);
 
-		txtf_Name = new JTextField(bundle.getString("dlgLoading_msg17") + (listNames.size() + 1));
-		this.setDimensionComponent(txtf_Name, dimTxtFields);
+		txtfName = new JTextField(bundle.getString("dlgLoading_msg17") + (listNames.size() + 1));
+		this.setDimensionComponent(txtfName, dimTxtFields);
 
-		combNamePanel.add(txtf_Name);
+		combNamePanel.add(txtfName);
 
 		return combNamePanel;
 	}
 
 // ****************************************************************************
 
-	/** Return the combination panel. */
+	/** 
+	 * Return the combination panel. 
+	 * @return combinationPanel
+	 */
 	private JPanel getCombinationPanel() {
 		Dimension dimCombPanel1 = new Dimension(w, 160);
 
@@ -193,20 +233,20 @@ public class AddCombinationDialog extends JDialog implements ActionListener {
 		combPanel1b.setLayout(new BoxLayout(combPanel1b, BoxLayout.Y_AXIS));
 		this.setDimensionComponent(combPanel1b, dimCombPanel1b);
 
-		btn_AddLoadCase = new JButton(bundle.getString("btnAdd"));
-		this.setDimensionComponent(btn_AddLoadCase, dimCombButtons);
-		btn_AddLoadCase.addActionListener(this);
+		btnAddLoadCase = new JButton(bundle.getString("btnAdd"));
+		this.setDimensionComponent(btnAddLoadCase, dimCombButtons);
+		btnAddLoadCase.addActionListener(this);
 
-		btn_RemoveLoadCase = new JButton(bundle.getString("btnRemove"));
-		this.setDimensionComponent(btn_RemoveLoadCase, dimCombButtons);
-		btn_RemoveLoadCase.addActionListener(this);
+		btnRemoveLoadCase = new JButton(bundle.getString("btnRemove"));
+		this.setDimensionComponent(btnRemoveLoadCase, dimCombButtons);
+		btnRemoveLoadCase.addActionListener(this);
 
 		JLabel space = new JLabel();
 		this.setDimensionComponent(space, new Dimension(10, 10));
 
-		combPanel1b.add(btn_AddLoadCase);
+		combPanel1b.add(btnAddLoadCase);
 		combPanel1b.add(this.includeSpace());
-		combPanel1b.add(btn_RemoveLoadCase);
+		combPanel1b.add(btnRemoveLoadCase);
 
 		// ----------------------------------------------------------------------
 
@@ -218,6 +258,9 @@ public class AddCombinationDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
+	/**
+	 * @return panelButtons
+	 */
 	private JPanel getButtonsPanel() {
 		Dimension dimButtons = new Dimension(85, 25);
 
@@ -225,24 +268,28 @@ public class AddCombinationDialog extends JDialog implements ActionListener {
 		this.setDimensionComponent(panelButtons, new Dimension(w, 35));
 		panelButtons.setLayout(new FlowLayout(FlowLayout.CENTER, 15, 0));
 
-		btn_Ok = new JButton(bundle.getString("btnOk"));
-		this.setDimensionComponent(btn_Ok, dimButtons);
-		btn_Ok.addActionListener(this);
+		btnOk = new JButton(bundle.getString("btnOk"));
+		this.setDimensionComponent(btnOk, dimButtons);
+		btnOk.addActionListener(this);
 
-		btn_Cancel = new JButton(bundle.getString("btnCancel"));
-		this.setDimensionComponent(btn_Cancel, dimButtons);
-		btn_Cancel.addActionListener(this);
-		getRootPane().setDefaultButton(btn_Cancel);
+		btnCancel = new JButton(bundle.getString("btnCancel"));
+		this.setDimensionComponent(btnCancel, dimButtons);
+		btnCancel.addActionListener(this);
+		getRootPane().setDefaultButton(btnCancel);
 
-		panelButtons.add(btn_Ok);
-		panelButtons.add(btn_Cancel);
+		panelButtons.add(btnOk);
+		panelButtons.add(btnCancel);
 
 		return panelButtons;
 	}
 
 // ****************************************************************************
 
-	/** Sets the dimensions for the components. */
+	/** 
+	 * Sets the dimensions for the components. 
+	 * @param comp The Component
+	 * @param dim The Dimension
+	 */
 	private void setDimensionComponent(Component comp, Dimension dim) {
 		comp.setSize(dim);
 		comp.setPreferredSize(dim);
@@ -252,42 +299,48 @@ public class AddCombinationDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
-	/** Returns the name. */
+	/** 
+	 * @return txtfName
+	 */
 	public String getLoadCombName() {
-		return this.txtf_Name.getText();
+		return this.txtfName.getText();
 	}
 
 // ****************************************************************************
 
-	/** Returns the option_button. */
+	/** 
+	 * @return optionButton
+	 */
 	public int getOptionButton() {
-		return this.option_Button;
+		return this.optionButton;
 	}
 
 // ****************************************************************************
 
-	/** The actionPerformed method. */
+	/** {@inheritDoc} */
 	public void actionPerformed(ActionEvent e) {
 
-		if (e.getSource() == btn_Ok) {
+		if (e.getSource() == btnOk) {
 			TableColumnModel columnModel = tableComb.getColumnModel();
 			columnModel.getColumn(1).getCellEditor().stopCellEditing();
 			this.makeCombination();
 			this.setVisible(false);
-			this.option_Button = OK_OPTION;
-		} else if (e.getSource() == btn_AddLoadCase) {
+			this.optionButton = OK_OPTION;
+		} else if (e.getSource() == btnAddLoadCase) {
 			this.addLoadCase();
-		} else if (e.getSource() == btn_RemoveLoadCase) {
+		} else if (e.getSource() == btnRemoveLoadCase) {
 			this.removeLoadCase();
 		} else {
 			this.setVisible(false);
-			this.option_Button = CANCEL_OPTION;
+			this.optionButton = CANCEL_OPTION;
 		}
 	}
 
 // ****************************************************************************
 
-	/** Makes a load combination and add it to FemModel. */
+	/** 
+	 * Makes a load combination and add it to FemModel.
+	 */
 	private void makeCombination() {
 		ScalarFunction function = new ConstantFunction();
 		function.setLabel(bundle.getString("dlgLoading_msg25"));
@@ -295,7 +348,7 @@ public class AddCombinationDialog extends JDialog implements ActionListener {
 
 		if (this.currentComb == null) {
 			MeshLoadCombination newLoadComb = new MeshLoadCombination();
-			newLoadComb.setLabel(txtf_Name.getText());
+			newLoadComb.setLabel(txtfName.getText());
 
 			for (int i = 0; i < tableComb.getRowCount(); i++) {
 				MeshLoadCase loadCase = new MeshLoadCase();
@@ -306,7 +359,7 @@ public class AddCombinationDialog extends JDialog implements ActionListener {
 			}
 			meshModel.getLoadCombinationsList().add(newLoadComb);
 		} else {
-			currentComb.setLabel(txtf_Name.getText());
+			currentComb.setLabel(txtfName.getText());
 			currentComb.getLoadCasesList().clear();
 
 			for (int i = 0; i < tableComb.getRowCount(); i++) {
@@ -321,7 +374,9 @@ public class AddCombinationDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
-	/** Adds a new line at load cases table */
+	/** 
+	 * Adds a new line at load cases table. 
+	 */
 	private void addLoadCase() {
 		int nL = tableComb.getRowCount() + 1;
 		Object[] newLine = new Object[2];
@@ -333,7 +388,9 @@ public class AddCombinationDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
-	/** Removes the selected line at load cases table */
+	/** 
+	 * Removes the selected line at load cases table .
+	 */
 	private void removeLoadCase() {
 		TableColumnModel columnModel = tableComb.getColumnModel();
 		columnModel.getColumn(1).getCellEditor().stopCellEditing();
@@ -351,10 +408,12 @@ public class AddCombinationDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
-	/** Updates the fields of this dialog. */
+	/** 
+	 * Updates the fields of this dialog. 
+	 */
 	private void updateFields() {
 		if (this.currentComb != null) {
-			this.txtf_Name.setText(currentComb.getLabel());
+			this.txtfName.setText(currentComb.getLabel());
 
 			int nlc = currentComb.getNumberOfLoadCases();
 
@@ -370,39 +429,45 @@ public class AddCombinationDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
-	/** Return a JLabel called space and put it between the buttons. */
+	/** 
+	 * Return a JLabel called space and put it between the buttons. 
+	 * @return space
+	 */
 	private JLabel includeSpace() {
 		JLabel space = new JLabel();
 		this.setDimensionComponent(space, new Dimension(10, 10));
 		return space;
 	}
 
-// ****************************************************************************
-
-	/** The main method to test this dialog. */
-	public static void main(String[] args) {
-		new AddCombinationDialog(null, null, null, null);
-	}
 
 // ****************************************************************************
 
-	/** This class represents a table model. */
+	/** 
+	 * This class represents a table model. 
+	 */
 	private class DTableModel extends DefaultTableModel {
 
 		private static final long	serialVersionUID	= 1L;
 
+		/**
+		 * 
+		 * Default constructor.
+		 * @param nRows The nRows
+		 * @param nColumns The nColumns
+		 */
 		public DTableModel(int nRows, int nColumns) {
 			super.setRowCount(nRows);
 			super.setColumnCount(nColumns);
 		}
 
-		@Override
+		/**
+		 * {@inheritDoc}
+		 */
 		public boolean isCellEditable(int row, int col) {
 			if (col < 1) {
 				return false;
-			} else {
-				return true;
 			}
+			return true;
 		}
 	}
 

@@ -27,18 +27,26 @@ package br.ufmg.dees.insane.model.prep.mesh.load;
 
 import java.io.Serializable;
 
+import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 
 /**
  * A class representing an initial equivalent nodal load.
  * @author Flavio Fonseca, Roque Pitangueira
  * @since October 2007
+ * @version 29/02/2008
  */
 public class MeshInitialEquivalentNodalLoad implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
-	/** The forces of this lLoad. */
+	/** The element.*/
+	private Element elm;
+	
+	/** The label of the node.*/
+	private String nodeLabel;
+
+	/** The forces of this lLoad.*/
 	private DoublePointValues load;
 
 	/**
@@ -53,6 +61,7 @@ public class MeshInitialEquivalentNodalLoad implements Serializable {
 	 * @param pl the PointLoad to be copied
 	 */
 	public MeshInitialEquivalentNodalLoad(MeshInitialEquivalentNodalLoad pl) {
+		this.nodeLabel = pl.getNodeLabel();
 		this.setLoad(new DoublePointValues(pl.getLoads()));
 	}
 
@@ -64,7 +73,7 @@ public class MeshInitialEquivalentNodalLoad implements Serializable {
 		return load.getSize();
 	}
 
-	/**
+	/** 
 	 * Returns the force of this PointLoad at the specified position.
 	 * @param a The position of the load.
 	 * @return The force at the specified position.
@@ -73,15 +82,15 @@ public class MeshInitialEquivalentNodalLoad implements Serializable {
 		return (load.getDoublePointValue(a));
 	}
 
-	/**
+	/** 
 	 * Return the force of this PointLoad.
 	 * @return The DoublePointValues with the all forces of this PointLoad.
 	 */
-	public DoublePointValues getLoads() {
+	public DoublePointValues getLoads()	{
 		return load;
 	}
 
-	/**
+	/** 
 	 * Sets the force of this PointLoad at the specified position.
 	 * @param a The position of the force.
 	 * @param b The force at the specified position.
@@ -92,11 +101,53 @@ public class MeshInitialEquivalentNodalLoad implements Serializable {
 
 	/**
 	 * Set the force of this PointLoad.
-	 * @param a The DoublePointValues with all possible forces of this
-	 *            PointLoad.
+	 * @param a  The DoublePointValues with all possible forces of this PointLoad.
 	 */
 	public void setLoad(DoublePointValues a) {
 		load = a;
 	}
 
+	/** 
+	 * Set the value of force to the sum of itself and a.
+	 * @param a The IVector that will be added.
+	 */
+	public void addLoad(DoublePointValues a) {
+		load.add(a);
+	}
+
+	/** 
+	 * Scales the load value of this PointLoad.
+	 * @param factor The scaling factor.
+	 */
+	public void scale(double factor) {
+		load.scale(factor);
+	}
+
+	/**
+	 * @return the nodeLabel
+	 */
+	public String getNodeLabel() {
+		return nodeLabel;
+	}
+
+	/**
+	 * @param nodeLabel the nodeLabel to set
+	 */
+	public void setNodeLabel(String nodeLabel) {
+		this.nodeLabel = nodeLabel;
+	}
+
+	/**
+	 * @return the element
+	 */
+	public Element getElement() {
+		return elm;
+	}
+
+	/**
+	 * @param elm the element to set
+	 */
+	public void setElement(Element elm) {
+		this.elm = elm;
+	}
 }

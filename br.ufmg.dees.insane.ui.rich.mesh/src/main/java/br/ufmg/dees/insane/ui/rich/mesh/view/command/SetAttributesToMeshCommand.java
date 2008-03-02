@@ -143,7 +143,7 @@ public class SetAttributesToMeshCommand implements Command, Cloneable {
 					dofLabels.addPointValue("Rz");
 					elementType = "FrameElement";
 					elementShape = "LinearCubic1DCart";
-					constitutiveModel = "LinearElastic";
+					constitutiveModel = "LinearElasticConstModel";
 					problemDriver = "Frame";
 					meshModel.setProblemDriver(problemDriver);
 				
@@ -153,7 +153,7 @@ public class SetAttributesToMeshCommand implements Command, Cloneable {
 					dofLabels.addPointValue("Rz");
 					elementType = "FrameElement";
 					elementShape = "LinearCubic1DCart";
-					constitutiveModel = "LinearElastic";
+					constitutiveModel = "LinearElasticConstModel";
 					problemDriver = "Frame";
 					meshModel.setProblemDriver(problemDriver);
 				
@@ -162,7 +162,7 @@ public class SetAttributesToMeshCommand implements Command, Cloneable {
 					dofLabels.addPointValue("Dy");
 					elementType = "FrameElement";
 					elementShape = "LinearCubic1DCart";
-					constitutiveModel = "LinearElastic";
+					constitutiveModel = "LinearElasticConstModel";
 					problemDriver = "Frame";
 					meshModel.setProblemDriver(problemDriver);
 				
@@ -172,7 +172,7 @@ public class SetAttributesToMeshCommand implements Command, Cloneable {
 					dofLabels.addPointValue("Rz");
 					elementType = "FrameElement";
 					elementShape = "LinearCubic1DCart";
-					constitutiveModel = "LinearElastic";
+					constitutiveModel = "LinearElasticConstModel";
 					problemDriver = "Frame";
 					meshModel.setProblemDriver(problemDriver);
 				
@@ -185,7 +185,7 @@ public class SetAttributesToMeshCommand implements Command, Cloneable {
 					dofLabels.addPointValue("Rz");
 					elementType = "FrameElement";
 					elementShape = "LinearCubic1DCart";
-					constitutiveModel = "LinearElastic";
+					constitutiveModel = "LinearElasticConstModel";
 					problemDriver = "Frame";
 					meshModel.setProblemDriver(problemDriver);
 				
@@ -195,7 +195,7 @@ public class SetAttributesToMeshCommand implements Command, Cloneable {
 					dofLabels.addPointValue("Dz");
 					elementType = "FrameElement";
 					elementShape = "LinearCubic1DCart";
-					constitutiveModel = "LinearElastic";
+					constitutiveModel = "LinearElasticConstModel";
 					problemDriver = "Frame";
 					meshModel.setProblemDriver(problemDriver);
 				
@@ -204,7 +204,7 @@ public class SetAttributesToMeshCommand implements Command, Cloneable {
 					dofLabels.addPointValue("Dy");
 					elementType = "ParametricElement";
 					elementShape = "NULL";
-					constitutiveModel = "LinearElastic";
+					constitutiveModel = "LinearElasticConstModel";
 					problemDriver = "Parametric";
 					meshModel.setProblemDriver(problemDriver);
 				
@@ -213,7 +213,7 @@ public class SetAttributesToMeshCommand implements Command, Cloneable {
 					dofLabels.addPointValue("Dy");
 					elementType = "ParametricElement";
 					elementShape = "NULL";
-					constitutiveModel = "LinearElastic";
+					constitutiveModel = "LinearElasticConstModel";
 					problemDriver = "Parametric";
 					meshModel.setProblemDriver(problemDriver);
 				
@@ -222,7 +222,7 @@ public class SetAttributesToMeshCommand implements Command, Cloneable {
 					dofLabels.addPointValue("Dy");
 					elementType = "ParametricElement";
 					elementShape = "NULL";
-					constitutiveModel = "LinearElastic";
+					constitutiveModel = "LinearElasticConstModel";
 					problemDriver = "Parametric";
 					meshModel.setProblemDriver(problemDriver);
 				}
@@ -263,7 +263,13 @@ public class SetAttributesToMeshCommand implements Command, Cloneable {
 					face.setValue("ELEMENT", elementType);
 					face.setValue("ANALYSISMODEL", gAnlType);
 					face.setValue("CONSTMODEL", constitutiveModel);
-					face.setValue("SHAPE", elementShape);
+					
+					if (!elementShape.equalsIgnoreCase("NULL")) {
+						face.setValue("SHAPE", elementShape);
+					} else {
+						face.setValue("SHAPE", (String) face.getValue("SHAPE"));
+					}
+					
 					face.setValue("PROBLEMDRIVER", problemDriver);
 					face.setValue("CROSSSECTION", bundle.getString("dlgCrossSec_msg26")); // Nenhuma
 				}

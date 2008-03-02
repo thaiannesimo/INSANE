@@ -115,7 +115,7 @@ import br.ufmg.dees.insane.util.scalarFunction.ScalarFunction;
  * This class represents a parser between MeshPrepModel and FemModel.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 29/01/2008
- * @version 19/02/2008
+ * @version 15/02/2008
  */
 public class ParserMeshToFem {
 
@@ -137,7 +137,9 @@ public class ParserMeshToFem {
 		this.femModel = new FemModel();
 
 		this.setProblemDriver();
-		this.setGlobalAnalysisModel();
+		this.setAnalysisModel();
+		this.setShapes();
+		this.setConstitutiveModel();
 		this.makeMaterialList();
 		this.makeDegenerationList();
 		this.makeNodesList();
@@ -212,7 +214,7 @@ public class ParserMeshToFem {
 	/**
 	 * Sets the global analysis model.
 	 */
-	private void setGlobalAnalysisModel() {
+	private void setAnalysisModel() {
 		this.printLineSeparator();
 		System.out.println("\nParser Step [2]: GlobalAnalysisModel");
 		this.printLineSeparator();
@@ -230,8 +232,111 @@ public class ParserMeshToFem {
 			JOptionPane.showMessageDialog(null, msg, "PARSER Mesh To Fem", JOptionPane.ERROR_MESSAGE);
 			parserErrorCont++;	
 		}
+		
+		// Setting the list of AnalysisModel
+		LinkedList<Face> faceList = this.meshModel.getDataStructure().getFacesList();
+		for (int i = 0; i < faceList.size(); i++) {
+			Face face = faceList.get(i);
+		    String anModelTxt = (String) face.getValue("ANALYSISMODEL");
+		    
+		    AnalysisModel anModel = MeshModelTools.getAnalysisModel(bundle, anModelTxt);
+		    AnalysisModel an = this.femModel.getAnalysisModel(anModel.getLabel());
+
+			if (an == null) {
+				AnalysisModel newAnModel = MeshModelTools.getAnalysisModel(bundle, anModelTxt);
+				this.femModel.getAnalysisModelsList().add(newAnModel);
+			}
+		}
+		
+		for (int i = 0; i < femModel.getAnalysisModelsList().size(); i++) {
+			System.out.println("\tAnalysisModel = " + femModel.getAnalysisModelsList().get(i));
+		}
 	}	
 	
+//  ****************************************************************************
+	
+	/**
+	 * Sets the ConstitutiveModel list.
+	 */
+	private void setConstitutiveModel() {
+		LinkedList<Face> faceList = this.meshModel.getDataStructure().getFacesList();
+		for (int i = 0; i < faceList.size(); i++) {
+			Face face = faceList.get(i);
+		    String cmModelTxt = (String) face.getValue("CONSTMODEL");
+		    ConstitutiveModel cm = femModel.getConstitutiveModel(cmModelTxt);
+		     
+		    if (cm == null) {
+		    	ConstitutiveModel constModel = null;
+				
+		    	if (cmModelTxt.equals("CohesiveCrackConstModel")) {
+					constModel = new CohesiveCrackConstModel();
+				
+		    	} else if (cmModelTxt.equals("LinearElasticConstModel")) {
+					constModel = new LinearElasticConstModel();
+				
+		    	} else if (cmModelTxt.equals("MicroplaneConstModel")) {
+					constModel = new MicroplaneConstModel();
+				
+		    	} else if (cmModelTxt.equals("MicroplaneConstModelPTV")) {
+					constModel = new MicroplaneConstModelPTV();
+				
+		    	} else if (cmModelTxt.equals("OnePointConstModel")) {
+					constModel = new OnePointConstModel();
+				
+		    	} else if (cmModelTxt.equals("PolarVonMisesConstModel")) {	
+					constModel = new PolarVonMisesConstModel();
+				
+		    	} else if (cmModelTxt.equals("VonMisesConstModel")) {
+					constModel = new VonMisesConstModel();
+				}
+		    	femModel.getConstitutiveModelsList().add(constModel);
+		    }
+		}
+		
+		for (int i = 0; i < femModel.getConstitutiveModelsList().size(); i++) {
+			System.out.println("\tConstModel = " + femModel.getConstitutiveModelsList().get(i));
+		}
+	}
+	
+//  ****************************************************************************
+	
+	/**
+	 * Sets the model's shape list.
+	 */
+	private void setShapes() {
+		
+		
+		LinkedList<Face> faceList = this.meshModel.getDataStructure().getFacesList();
+		for (int i = 0; i < faceList.size(); i++) {
+			Face face = faceList.get(i);
+
+			String shapeTxt = (String) face.getValue("SHAPE");
+			
+			Shape sh = this.femModel.getShape(shapeTxt);
+
+			if (sh == null) {
+				Shape shape = null;
+
+				if (shapeTxt.equals("LinearCubic1DCart")) {
+					shape = new LinearCubic1DCart();					
+				} else if (shapeTxt.equals("Q4")) {
+					shape = new Q4();
+				} else if (shapeTxt.equals("Q8")) {
+					shape = new Q8();
+				} else if (shapeTxt.equals("Q9")) {
+					shape = new Q9();
+				}  else if (shapeTxt.equals("T3")) {
+					shape = new T3();
+				}  else if (shapeTxt.equals("T6")) {
+					shape = new T6();
+				}  else if (shapeTxt.equals("T10")) {
+					shape = new T10();
+				} 
+				femModel.getShapesList().add(shape);
+			}
+		}
+	}
+
 //  ****************************************************************************
 	
 	/**
@@ -411,6 +516,7 @@ public class ParserMeshToFem {
 				pd.setFormFactorZ(meshSection.getFormFactorZ());
 				pd.setHeight(meshSection.getHeight());
 				pd.setMaterial(femModel.getMaterial(meshSection.getMaterial().getLabel()));
+				//pd.setRepresentation(representation)
 				femModel.getDegenerationsList().add(pd);
 				
 			} else if (type.equals(bundle.getString("dlgCrossSec_msg11"))) { // Rectangular
@@ -498,15 +604,46 @@ public class ParserMeshToFem {
 				angle = angles.getDoublePointValue(0);
 			} 
 			no.setAngle(angle);
-			no.setNodeValues(Node.DOF_LABELS,         (StringPointValues)  v.getValue("DOF_LABELS"));
-			no.setNodeValues(Node.RESTRAINTS,         (BooleanPointValues) v.getValue("RESTRAINTS"));
-			no.setNodeValues(Node.PRE_STATE_VARIABLE, (DoublePointValues)  v.getValue("PRE_STATE_VARIABLE")); // PreDisplacements
-			no.setNodeValues(Node.COEFFICIENTS_A,     (DoublePointValues)  v.getValue("COEFFICIENTS_A")); // Mass
-			no.setNodeValues(Node.COEFFICIENTS_B,     (DoublePointValues)  v.getValue("COEFFICIENTS_B")); // Damping
-			no.setNodeValues(Node.COEFFICIENTS_C,     (DoublePointValues)  v.getValue("COEFFICIENTS_C")); // Stiffness
+
+			StringPointValues  dofLabels   = (StringPointValues)  v.getValue("DOF_LABELS");
+			BooleanPointValues restr       = (BooleanPointValues) v.getValue("RESTRAINTS");
+			DoublePointValues  preStateVar = (DoublePointValues)  v.getValue("PRE_STATE_VARIABLE");
+			DoublePointValues  coefA       = (DoublePointValues)  v.getValue("COEFFICIENTS_A");
+			DoublePointValues  coefB       = (DoublePointValues)  v.getValue("COEFFICIENTS_B");
+			DoublePointValues  coefC       = (DoublePointValues)  v.getValue("COEFFICIENTS_C");
+			
+			BooleanPointValues bpvRestr		  = new BooleanPointValues();
+			DoublePointValues  dpvPreStateVar = new DoublePointValues();
+			DoublePointValues  dpvCoefA 	  = new DoublePointValues();
+			DoublePointValues  dpvCoefB       = new DoublePointValues();
+			DoublePointValues  dpvCoefC       = new DoublePointValues();
+			
+			ArrayList<Integer> validValues = MeshModelTools.getValidValues(bundle, meshModel);
+			
+			for (int j = 0; j < validValues.size(); j++) {
+				int pos = validValues.get(j);
+				bpvRestr.addPointValue(restr.getBooleanPointValue(pos));
+				dpvPreStateVar.addPointValue(preStateVar.getDoublePointValue(pos));
+				dpvCoefA.addPointValue(coefA.getDoublePointValue(pos));
+				dpvCoefB.addPointValue(coefB.getDoublePointValue(pos));
+				dpvCoefC.addPointValue(coefC.getDoublePointValue(pos));
+			}
+
+			no.setNodeValues(Node.DOF_LABELS, dofLabels);
+			no.setNodeValues(Node.RESTRAINTS, bpvRestr); // Restraints
+			no.setNodeValues(Node.PRE_STATE_VARIABLE, bpvRestr); // PreDisplacements
+			no.setNodeValues(Node.COEFFICIENTS_A, dpvCoefA); // Mass
+			no.setNodeValues(Node.COEFFICIENTS_B, dpvCoefB); // Damping
+			no.setNodeValues(Node.COEFFICIENTS_C, dpvCoefC); // Stiffness
 			femModel.add(no);
+			
+			String restrTxt = "";
+			BooleanPointValues bpv = (BooleanPointValues) no.getNodeValues("RESTRAINTS");
+			for (int j = 0; j < bpv.getSize(); j++) {
+				restrTxt += "" + bpv.getBooleanPointValue(j) + " | ";
+			}
+			System.out.println("\tNode [" + no.getLabel() + "] restraints: " + restrTxt);
 		}
-		System.out.println("\tTotal = " + femModel.getNumberOfNodes());
 	}
 	
 //  ****************************************************************************
@@ -528,45 +665,20 @@ public class ParserMeshToFem {
 			//..................................................................
 			// Getting the values of the face's map.
 			//String faceType 				= (String) face.getValue("FACETYPE");
+			//String problemDriver 			= (String) face.getValue("PROBLEMDRIVER");
 			String elementType 				= (String) face.getValue("ELEMENT");
 			String anModelTxt				= (String) face.getValue("ANALYSISMODEL");
-			String constitutModelTxt		= (String) face.getValue("CONSTMODEL");
+			String cmTxt		            = (String) face.getValue("CONSTMODEL");
 			String shapeTxt 				= (String) face.getValue("SHAPE");
-			//String problemDriver 			= (String) face.getValue("PROBLEMDRIVER");
 			ArrayList<String> incidList 	= (ArrayList<String>) face.getValue("INCIDENCE");
 			ArrayList<String> intVertex 	= (ArrayList<String>) face.getValue("INTVERTEX");
 			String degenTxt 				= (String) face.getValue("CROSSSECTION");
 			
-			//..................................................................
-			// Defining the AnalysisModel.
-			AnalysisModel anModel = MeshModelTools.getAnalysisModel(bundle, anModelTxt);
+		    AnalysisModel anModel = MeshModelTools.getAnalysisModel(bundle, anModelTxt);
 			
-			
-			//..................................................................
-			// Defining the ConstitutiveModel
-			ConstitutiveModel constModel = null;
-			
-			if (constitutModelTxt.equals("CohesiveCrack")) {
-				constModel = new CohesiveCrackConstModel();
-			} else if (constitutModelTxt.equals("LinearElastic")) {
-				constModel = new LinearElasticConstModel();
-			} else if (constitutModelTxt.equals("Microplane")) {
-				constModel = new MicroplaneConstModel();
-			} else if (constitutModelTxt.equals("MicroplanePTV")) {
-				constModel = new MicroplaneConstModelPTV();
-			} else if (constitutModelTxt.equals("OnePoint")) {
-				constModel = new OnePointConstModel();
-			} else if (constitutModelTxt.equals("PolarVonMises")) {	
-				constModel = new PolarVonMisesConstModel();
-			} else if (constitutModelTxt.equals("VonMises")) {
-				constModel = new VonMisesConstModel();
-			}
-
-						
 			//..................................................................
 			// Making the element.
 			Element elem = null;
-			Shape shape = null;
 			
 			if (elementType.equals("FrameElement")) {
 				elem = new FrameElement();
@@ -576,82 +688,53 @@ public class ParserMeshToFem {
 				}
 				
 				elem.setLabel(face.getId());
-				elem.setAnalysisModel(anModel);
-				elem.setConstitutiveModel(constModel);
-				elem.setShape(new LinearCubic1DCart());
+				
+				System.out.println("Elem " + face.getId() + " AnModel= " + femModel.getAnalysisModel(anModel.getLabel())
+						+ " CmModel= " + femModel.getConstitutiveModel(cmTxt));
+				
+				elem.setAnalysisModel(femModel.getAnalysisModel(anModel.getLabel()));
+				elem.setConstitutiveModel(femModel.getConstitutiveModel(cmTxt));
+				
+				
+				elem.setShape(femModel.getShape(shapeTxt));
 				elem.setProblemDriver(new Frame());
 				elem.addDegeneration(femModel.getDegeneration(degenTxt));
 
-				// ???? Falta definir  elementValues
-				// ???? Pontos de integração
-				
+
 			} else if (elementType.equals("ParametricElement")) {
 								
-				if (shapeTxt.equals("Q4")) {
-					shape = new Q4();
+				if (shapeTxt.equals("Q4") || shapeTxt.equals("Q8") || shapeTxt.equals("Q9")) {
 					elem = new Quadrilateral();
-					elem.setShape(shape);
-				} else if (shapeTxt.equals("Q8")) {
-					shape = new Q8();
-					elem = new Quadrilateral();
-					elem.setShape(shape);
-				} else if (shapeTxt.equals("Q9")) {
-					shape = new Q9();
-					elem = new Quadrilateral();
-					elem.setShape(shape);
-				}  else if (shapeTxt.equals("T3")) {
-					shape = new T3();
+					elem.setShape(femModel.getShape(shapeTxt));
+
+				} else if (shapeTxt.equals("T3") || shapeTxt.equals("T6") || shapeTxt.equals("T10")) {
 					elem = new Triangular();
-					elem.setShape(shape);
-				}  else if (shapeTxt.equals("T6")) {
-					shape = new T6();
-					elem = new Triangular();
-					elem.setShape(shape);
-				}  else if (shapeTxt.equals("T10")) {
-					shape = new T10();
-					elem = new Triangular();
-					elem.setShape(shape);
+					elem.setShape(femModel.getShape(shapeTxt));
 				}
 				
 				for (int j = 0; j < incidList.size(); j++) {
 					elem.addNode(femModel.getNode(incidList.get(j)));
 				}
-				for (int k = 0; k < intVertex.size(); k++) {
-					elem.addNode(femModel.getNode(intVertex.get(k)));
+				
+				if (intVertex != null) {
+					for (int k = 0; k < intVertex.size(); k++) {
+						elem.addNode(femModel.getNode(intVertex.get(k)));
+					}
 				}
 				
 				elem.setLabel(face.getId());
-				elem.setAnalysisModel(anModel);
-				elem.setConstitutiveModel(constModel);
+				elem.setAnalysisModel(femModel.getAnalysisModel(anModel.getLabel()));
+				elem.setConstitutiveModel(femModel.getConstitutiveModel(cmTxt));
 				elem.setProblemDriver(new Parametric());
 				elem.addDegeneration(femModel.getDegeneration(degenTxt));
 				
-				// ???? Falta definir  elementValues
-				// ???? Pontos de integração
 			}
 			
 			//..................................................................
 			// Adding values to the femModel's list.
 			if (elem != null) {
 				femModel.add(elem);
-				
-				Shape sh = this.femModel.getShape(shapeTxt);
-				if (sh == null) {
-					this.femModel.getShapesList().add(shape);
-				}
-				
-				AnalysisModel an = this.femModel.getAnalysisModel(anModelTxt);
-				if (an == null) {
-					this.femModel.getAnalysisModelsList().add(anModel);
-				}
-				
-				ConstitutiveModel cm = this.femModel.getConstitutiveModel(constitutModelTxt);
-				if (cm == null) {
-					this.femModel.getConstitutiveModelsList().add(constModel);
-				}
 			}
-//			Element el = femModel.getElementsList().get(i);
-//			System.out.println("\t" + el.getLabel() + "  Shape: " + el.getShape().getClass());
 		}
 		
 		// >>> ContinuosPointModel ???.
@@ -718,7 +801,7 @@ public class ParserMeshToFem {
 				ScalarFunction function = mlc.getScalarFunction();
 				loadCase.setScalarFunction(function);
 				
-				femComb.add(loadCase);
+				femComb.getLoadCasesList().add(loadCase);
 				
 				String sfId = function.getLabel();
 				ScalarFunction temp = this.femModel.getScalarFunction(sfId);
@@ -740,6 +823,7 @@ public class ParserMeshToFem {
 		LoadCombination firstCombination = this.femModel.getLoadCombinationsList().get(0);
 		this.femModel.setCurrentLoadCombination(firstCombination.getLabel());
 		
+		this.printLineSeparator();
 		System.out.println();
 	}
 	

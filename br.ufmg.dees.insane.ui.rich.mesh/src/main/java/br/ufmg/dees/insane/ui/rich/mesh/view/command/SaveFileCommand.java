@@ -137,6 +137,7 @@ public class SaveFileCommand implements Command {
 			model.setHasFile(true);
 			model.setIsModified(false);
 			model.setPath(fileChooser.getSelectedFile().getPath());
+			model.setFileParent(fileChooser.getSelectedFile().getParent());
 
 			// Saves the file and rename the title of the views
 			this.msgSave = 1;
