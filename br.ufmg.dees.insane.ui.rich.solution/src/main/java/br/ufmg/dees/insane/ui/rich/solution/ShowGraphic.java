@@ -26,12 +26,9 @@
 package br.ufmg.dees.insane.ui.rich.solution;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.parser.FemModelToPostpModel;
-import br.ufmg.dees.insane.parser.XYPlotPathPostp;
 import br.ufmg.dees.insane.persistence.PersistenceAsXML;
 import br.ufmg.dees.insane.ui.rich.solution.view.SynchronizedSettings;
-import br.ufmg.dees.insane.xyplot.view.InternalInterfaceXYPlot;
 
 /**
  * @author Samuel Penna, Roque Pitangueira
@@ -57,35 +54,35 @@ public class ShowGraphic implements Runnable {
 	 * Runs class.
 	 */
 	public void run() {
-		try {
-			Thread.sleep(125);
-
-			parser = new FemModelToPostpModel((FemModel) p.getModel());
-			parser.setSolution(p.getSolution());
-			(p.getModel()).addObserver(parser);
-
-			XYPlotPathPostp graph = new XYPlotPathPostp((FemModel) p.getModel());
-			graph.setNodeLabel(this.synchSettings.getNodeLabel());
-			graph.setXValueLabel(this.synchSettings.getXAxisValue());
-			graph.setYValueLabel(this.synchSettings.getYAxisValue());
-			graph.setGraphTitle(this.synchSettings.getGraphicTitle());
-			graph.setXAxisTitle(this.synchSettings.getXAxisTitle());
-			graph.setYAxisTitle(this.synchSettings.getYAxisTitle());
-			graph.setSequenceTitle(this.synchSettings.getSequenceTitle());
-			graph.initXYPlot();
-
-			parser.addObserver(graph);
-
-			InternalInterfaceXYPlot intFrame = new InternalInterfaceXYPlot();
-			intFrame.validate();
-			intFrame.setModel(graph.getXYPlotModel());
-			(this.parent).addInternalFrame(intFrame);
-			intFrame.toFront();
-			graph.addObserver(intFrame);
-
-		} catch (Exception e) {
-			System.out.println("ShowGraphic Class Thread Error");
-		}
+//		try {
+//			Thread.sleep(125);
+//
+//			parser = new FemModelToPostpModel((FemModel) p.getModel());
+//			parser.setSolution(p.getSolution());
+//			(p.getModel()).addObserver(parser);
+//
+//			XYPlotPathPostp graph = new XYPlotPathPostp((FemModel) p.getModel());
+//			graph.setNodeLabel(this.synchSettings.getNodeLabel());
+//			graph.setXValueLabel(this.synchSettings.getXAxisValue());
+//			graph.setYValueLabel(this.synchSettings.getYAxisValue());
+//			graph.setGraphTitle(this.synchSettings.getGraphicTitle());
+//			graph.setXAxisTitle(this.synchSettings.getXAxisTitle());
+//			graph.setYAxisTitle(this.synchSettings.getYAxisTitle());
+//			graph.setSequenceTitle(this.synchSettings.getSequenceTitle());
+//			graph.initXYPlot();
+//
+//			parser.addObserver(graph);
+//
+//			InternalInterfaceXYPlot intFrame = new InternalInterfaceXYPlot();
+//			intFrame.validate();
+//			intFrame.setModel(graph.getXYPlotModel());
+//			(this.parent).addInternalFrame(intFrame);
+//			intFrame.toFront();
+//			graph.addObserver(intFrame);
+//
+//		} catch (Exception e) {
+//			System.out.println("ShowGraphic Class Thread Error");
+//		}
 	}
 
 	/**
