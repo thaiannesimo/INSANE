@@ -56,6 +56,7 @@ import br.ufmg.dees.insane.commons.command.RedoCommand;
 import br.ufmg.dees.insane.commons.command.SetToEnglishCommand;
 import br.ufmg.dees.insane.commons.command.SetToPortugueseCommand;
 import br.ufmg.dees.insane.commons.command.UndoCommand;
+import br.ufmg.dees.insane.persistence.StepModel;
 
 /**
  * This class makes an Interface for INSANE.
@@ -68,6 +69,8 @@ public class InsaneInterface extends Interface {
 	private static final long serialVersionUID = 1L;
 
 	private ImportSettings importSettings;
+	private StepModel stepModel;
+	
 	
 	// Commands
 	private final Command englishCmd = new SetToEnglishCommand(this);
@@ -795,6 +798,20 @@ public class InsaneInterface extends Interface {
 	 */
 	public void setImportSettings(ImportSettings importSettings) {
 		this.importSettings = importSettings;
+	}
+
+	/**
+	 * @return the stepModel.
+	 */
+	public StepModel getStepModel() {
+		return stepModel;
+	}
+
+	/**
+	 * @param stepModel the stepModel to set.
+	 */
+	public void setStepModel(StepModel stepModel) {
+		this.stepModel = stepModel;
 	}
 
 }

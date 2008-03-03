@@ -342,6 +342,15 @@ public class StatusBar extends JPanel implements InterfaceComponent {
 		return this.proc;
 	}	
 	
+	
+	/** 
+	 * Returns postp button.
+	 * @return post button
+	 */
+	public CmdToggleButton getPostBtn() {
+		return this.post;
+	}	
+	
 
 	/**
 	 * @return the grid

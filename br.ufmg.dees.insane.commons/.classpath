@@ -9,5 +9,6 @@
 	<classpathentry kind="var" path="M2_REPO/javahelp/jh/2.0_02/jh-2.0_02.jar"/>
 	<classpathentry kind="var" path="M2_REPO/br/ufmg/dees/insane/images/1.0-SNAPSHOT/images-1.0-SNAPSHOT.jar"/>
 	<classpathentry kind="var" path="M2_REPO/br/ufmg/dees/insane/geometry/1.0-SNAPSHOT/geometry-1.0-SNAPSHOT.jar"/>
+	<classpathentry kind="var" path="M2_REPO/br/ufmg/dees/insane/persistence/1.0-SNAPSHOT/persistence-1.0-SNAPSHOT.jar" sourcepath="/dev/br.ufmg.dees.insane.persistence"/>
 	<classpathentry kind="output" path="target/classes"/>
 </classpath>

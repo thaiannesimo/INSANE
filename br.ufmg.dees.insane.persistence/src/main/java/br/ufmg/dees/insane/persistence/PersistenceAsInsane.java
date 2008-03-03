@@ -53,13 +53,20 @@ public class PersistenceAsInsane implements Persistence, Observer {
 	private static String fileName = "model";
 	private static String simpleName = "model";
 	private StepModel stepModel;
-	private int q = 0;
+	private int loadCombinationCounter;
 
 	/** The Model of this persistence. */
 	private Model model;
 
 	/** The Solution of this persistence. */
 	private Solution solution;
+
+	/**
+	 * Constructor of this class.
+	 */
+	public PersistenceAsInsane() {
+		loadCombinationCounter = 0;
+	}
 
 	/**
 	 * Returns the Model of this application.
@@ -172,8 +179,8 @@ public class PersistenceAsInsane implements Persistence, Observer {
 			if (solution instanceof SteadyState) {
 				File newdir2 = new File(newdir1.getAbsolutePath() + File.separator + "Insane");
 				newdir2.mkdir();
-				fileName = newdir1.getAbsolutePath() + File.separator + solution.getLabel() + "-LoadComb" + (model.getLoadCombinationsList().get(q)).getLabel() + ".isn";
-				q++;
+				fileName = newdir1.getAbsolutePath() + File.separator + solution.getLabel() + "-LoadComb" + (model.getLoadCombinationsList().get(loadCombinationCounter)).getLabel() + ".isn";
+				loadCombinationCounter++;
 			}
 
 			if (solution instanceof ModalVibration) {
@@ -191,7 +198,7 @@ public class PersistenceAsInsane implements Persistence, Observer {
 			if (newdir0.mkdir()) {
 			}
 			File newdir1 = new File(newdir0.getAbsolutePath() + File.separator + simpleName);
-			if (newdir1.mkdir()) {	
+			if (newdir1.mkdir()) {
 			}
 			DecimalFormat fmt = new DecimalFormat();
 			fmt.applyPattern("000");
@@ -221,8 +228,8 @@ public class PersistenceAsInsane implements Persistence, Observer {
 			}
 
 			if (solution instanceof SteadyState) {
-				fileName = newdir.getAbsolutePath() + File.separator + simpleName + "-LoadComb" + (model.getLoadCombinationsList().get(q)).getLabel() + ".isn";
-				q++;
+				fileName = newdir.getAbsolutePath() + File.separator + simpleName + "-LoadComb" + (model.getLoadCombinationsList().get(loadCombinationCounter)).getLabel() + ".isn";
+				loadCombinationCounter++;
 			}
 
 			if (solution instanceof ModalVibration) {
@@ -291,6 +298,20 @@ public class PersistenceAsInsane implements Persistence, Observer {
 	 */
 	public static void setSimpleName(String simpleName) {
 		PersistenceAsInsane.simpleName = simpleName;
+	}
+
+	/**
+	 * @return the loadCombinationCounter
+	 */
+	public int getLoadCombinationCounter() {
+		return loadCombinationCounter;
+	}
+
+	/**
+	 * @param loadCombinationCounter the loadCombinationConter to set
+	 */
+	public void setLoadCombinationCounter(int loadCombinationCounter) {
+		this.loadCombinationCounter = loadCombinationCounter;
 	}
 
 }

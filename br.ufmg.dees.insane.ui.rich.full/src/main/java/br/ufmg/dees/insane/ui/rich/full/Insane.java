@@ -111,6 +111,7 @@ public class Insane {
 
 		frame.getStatusBar().getMeshBtn().setCommand(new NewMeshModelCommand(frame));
 		frame.getStatusBar().getProcessorBtn().setCommand(new ProcessorCommand(frame));
+		frame.getStatusBar().getPostBtn().setCommand(new PostProcessorCommand(frame));
 	}
 
 	/**
