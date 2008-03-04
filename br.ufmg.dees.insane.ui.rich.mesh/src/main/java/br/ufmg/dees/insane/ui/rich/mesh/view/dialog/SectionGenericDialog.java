@@ -396,8 +396,8 @@ public class SectionGenericDialog extends JDialog implements ActionListener {
 			txtf_Iy.setText(nf.format(1.0));
 			txtf_Iz.setText(nf.format(1.0));
 			txtf_H.setText(nf.format(1.0));
-			txtf_FormFactorY.setText(nf.format(0.0));
-			txtf_FormFactorZ.setText(nf.format(0.0));
+			txtf_FormFactorY.setText(nf.format(1.0));
+			txtf_FormFactorZ.setText(nf.format(1.0));
 		} else {
 			newSection = currentSection;
 			txtf_Name.setText(currentSection.getLabel());

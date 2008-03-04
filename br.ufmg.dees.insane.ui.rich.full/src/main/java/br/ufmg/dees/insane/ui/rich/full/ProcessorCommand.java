@@ -87,123 +87,144 @@ public class ProcessorCommand implements Command {
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
 
 		MeshPrepModel meshModel = intFrame.getModel();
-		FemModel femModel = intFrame.getFemModel();
+		
+		if (meshModel.hasFile()) {
+			FemModel femModel = intFrame.getFemModel();
+			
+			if (femModel != null) {
+				frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_PROCESSOR);
+				
+				ProcessorDialog dlg = new ProcessorDialog(intFrame);
 
-		if (femModel != null) {
-			frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_PROCESSOR);
-			ProcessorDialog dlg = new ProcessorDialog(intFrame);
+				if (dlg.getOptionButton() == 0) {
 
-			if (dlg.getOptionButton() == 0) {
+					Assembler a = new FemAssembler();
+					a.setModel(femModel);
 
-				Assembler a = new FemAssembler();
-				a.setModel(femModel);
+					Solution solution = null;
+					if (dlg.getSolutionId().equals("SteadyState")) {
+						solution = new SteadyState();
 
-				Solution solution = null;
-				if (dlg.getSolutionId().equals("SteadyState")) {
-					solution = new SteadyState();
+					} else if (dlg.getSolutionId().equals("StaticEquilibriumPath")) {
+						solution = new StaticEquilibriumPath();
 
-				} else if (dlg.getSolutionId().equals("StaticEquilibriumPath")) {
-					solution = new StaticEquilibriumPath();
+					} else if (dlg.getSolutionId().equals("ModalVibration")) {
+						solution = new ModalVibration();
 
-				} else if (dlg.getSolutionId().equals("ModalVibration")) {
-					solution = new ModalVibration();
+					} else if (dlg.getSolutionId().equals("NewmarkBeta")) {
+						solution = new NewmarkBeta();
 
-				} else if (dlg.getSolutionId().equals("NewmarkBeta")) {
-					solution = new NewmarkBeta();
+					} else if (dlg.getSolutionId().equals("CentralDifference")) {
+						solution = new NewmarkBeta();
 
-				} else if (dlg.getSolutionId().equals("CentralDifference")) {
-					solution = new NewmarkBeta();
+					} else if (dlg.getSolutionId().equals("NewmarkBeta")) {
+						solution = new WilsonTheta();
 
-				} else if (dlg.getSolutionId().equals("NewmarkBeta")) {
-					solution = new WilsonTheta();
+					} else if (dlg.getSolutionId().equals("AccelerationSuperposition")) {
+						solution = new AccelerationSuperposition();
 
-				} else if (dlg.getSolutionId().equals("AccelerationSuperposition")) {
-					solution = new AccelerationSuperposition();
-
-				} else if (dlg.getSolutionId().equals("DisplacementSuperposition")) {
-					solution = new DisplacementSuperposition();
-				}
-
-				solution.setAssembler(a);
-				String aux = meshModel.getName().replace(".msh", "");
-
-				if (dlg.getChkXml().isSelected() && dlg.getChkBin().isSelected()) {
-
-					PersistenceAsXML pAsXML = new PersistenceAsXML();
-					PersistenceAsXML.setPath(meshModel.getFileParent());
-					PersistenceAsXML.setFileName(aux);
-					pAsXML.setModel(femModel);
-					pAsXML.setSolution(solution);
-
-					PersistenceAsInsane pAsIns = new PersistenceAsInsane();
-					pAsIns.setLoadCombinationCounter(0);
-					PersistenceAsInsane.setPath(meshModel.getFileParent());
-					PersistenceAsInsane.setFileName(aux);
-					PersistenceAsInsane.setSimpleName(aux);
-					pAsIns.setModel(pAsXML.getModel());
-					pAsIns.setSolution(pAsXML.getSolution());
-
-					femModel.addObserver(pAsXML);
-					femModel.addObserver(pAsIns);
-
-					solution.addObserver(pAsXML);
-					solution.addObserver(pAsIns);
-
-					int nError = 0;
-					Iterator<LoadCombination> it = femModel.getLoadCombinationsList().iterator();
-					while (it.hasNext()) {
-						LoadCombination lc = it.next();
-						solution.setLoadCombination(lc);
-						try {
-							solution.execute();
-							frame.getStatusBar().addText("Solving for Load Combination " + lc.getLabel());
-						} catch (Exception e) {
-							nError++;
-							e.printStackTrace();
-						}
-					}
-					double loadFactor = 0;
-					int stepLabel = 0;
-					if (solution instanceof StaticEquilibriumPath) {
-						loadFactor = ((StaticEquilibriumPath) solution).getStep().getLoadFactorTotal();
-						stepLabel = ((StaticEquilibriumPath) solution).getStep().getLabel();
-					} else {
-						loadFactor = 0;
-						stepLabel = 0;
+					} else if (dlg.getSolutionId().equals("DisplacementSuperposition")) {
+						solution = new DisplacementSuperposition();
 					}
 
-					frame.getStatusBar().getPostBtn().setEnabled(true);
+					solution.setAssembler(a);
 
-					StepModel stepModel = new StepModel(femModel, solution, loadFactor);
-					stepModel.setStepLabel(stepLabel);
-					((InsaneInterface) frame).setStepModel(stepModel);
-					if (nError == 0) {
-						String msg = bundle.getString("dlgProcessor_msg9");
-						frame.getStatusBar().addText(msg);
-						JOptionPane.showMessageDialog(frame, msg, bundle.getString("dlgInfoMsg"), JOptionPane.INFORMATION_MESSAGE);
-					}
-				} // end of >> if (dlg.getChkXml().isSelected() &&
-				// dlg.getChkBin().isSelected())
-			} // end of >> if (dlg.getOptionButton() == 0)
+					if (dlg.getChkXml().isSelected() && dlg.getChkBin().isSelected()) {
+						this.persistenceXmlAndObj(femModel, meshModel, solution);
+					} 
+				} // end of >> if (dlg.getOptionButton() == 0)
+			} else {
+				frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_MESH);
+				String msg = bundle.getString("dlgProcessor_msg6");
+				frame.getStatusBar().addText(msg);
+				JOptionPane.showMessageDialog(frame, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
+			}
 		} else {
-			frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_MESH);
-			String msg = bundle.getString("dlgProcessor_msg6");
+			String msg = bundle.getString("dlgProcessor_msg10");
 			frame.getStatusBar().addText(msg);
-			JOptionPane.showMessageDialog(frame, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
+			JOptionPane.showMessageDialog(frame, msg, bundle.getString("dlgInfoMsg"), JOptionPane.INFORMATION_MESSAGE);
 		}
 	}
+	
+//  ****************************************************************************
+	
+	/**
+	 * Solve the model and makes the persistence as XML and Obj.
+	 * @param femModel The FemModel
+	 * @param meshModel The MeshPrepModel
+	 * @param solution The Solution
+	 */
+	private void persistenceXmlAndObj(FemModel femModel, MeshPrepModel meshModel, Solution solution) {
+		String aux = meshModel.getName().replace(".msh", "");
+		
+		PersistenceAsXML pAsXML = new PersistenceAsXML();
+		PersistenceAsXML.setPath(meshModel.getFileParent());
+		PersistenceAsXML.setFileName(aux);
+		pAsXML.setModel(femModel);
+		pAsXML.setSolution(solution);
 
-	// ****************************************************************************
+		PersistenceAsInsane pAsIns = new PersistenceAsInsane();
+		pAsIns.setLoadCombinationCounter(0);
+		PersistenceAsInsane.setPath(meshModel.getFileParent());
+		PersistenceAsInsane.setFileName(aux);
+		PersistenceAsInsane.setSimpleName(aux);
+		pAsIns.setModel(pAsXML.getModel());
+		pAsIns.setSolution(pAsXML.getSolution());
+
+		femModel.addObserver(pAsXML);
+		femModel.addObserver(pAsIns);
+
+		solution.addObserver(pAsXML);
+		solution.addObserver(pAsIns);
+
+		int nError = 0;
+		Iterator<LoadCombination> it = femModel.getLoadCombinationsList().iterator();
+		while (it.hasNext()) {
+			LoadCombination lc = it.next();
+			solution.setLoadCombination(lc);
+			try {
+				solution.execute();
+				frame.getStatusBar().addText("Solving for Load Combination " + lc.getLabel());
+			} catch (Exception e) {
+				nError++;
+				e.printStackTrace();
+			}
+		}
+
+		if (nError == 0) {
+			double loadFactor = 0;
+			int stepLabel = 0;
+			if (solution instanceof StaticEquilibriumPath) {
+				loadFactor = ((StaticEquilibriumPath) solution).getStep().getLoadFactorTotal();
+				stepLabel = ((StaticEquilibriumPath) solution).getStep().getLabel();
+			} else {
+				loadFactor = 0;
+				stepLabel = 0;
+			}
+
+			frame.getStatusBar().getPostBtn().setEnabled(true);
+
+			StepModel stepModel = new StepModel(femModel, solution, loadFactor);
+			stepModel.setStepLabel(stepLabel);
+			((InsaneInterface) frame).setStepModel(stepModel);
+			
+			String msg = bundle.getString("dlgProcessor_msg9");
+			frame.getStatusBar().addText(msg);
+			JOptionPane.showMessageDialog(frame, msg, bundle.getString("dlgInfoMsg"), JOptionPane.INFORMATION_MESSAGE);
+		}
+	}
+	
+//  ****************************************************************************
 
 	/** {@inheritDoc} */
 	public void undo() {
 	}
 
-	// ****************************************************************************
+//  ****************************************************************************
 
 	/** {@inheritDoc} */
 	public void redo() {
 	}
 
-	// ****************************************************************************
+//  ****************************************************************************
 }

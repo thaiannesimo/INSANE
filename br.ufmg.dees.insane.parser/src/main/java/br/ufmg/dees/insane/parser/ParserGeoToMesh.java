@@ -245,8 +245,10 @@ public class ParserGeoToMesh {
 			String shape = null;
 			if (incidence.size() == 3) {
 				shape = "T3";
+				newFace.setIndex("E" + (nf + 1));
 			} else if (incidence.size() == 4) {
 				shape = "Q4";
+				newFace.setIndex("E" + (nf + 1));
 			}
 			newFace.setValue("SHAPE",  shape);
 			newFace.setValue("INCIDENCE", incidence);

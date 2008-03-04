@@ -801,6 +801,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgProcessor_msg7", "Binary file"},
 		{"dlgProcessor_msg8", "XML file"},
 		{"dlgProcessor_msg9", "The model was solved."},
+		{"dlgProcessor_msg10", "Save the model before solver."},
 		
 		// Framed Attributes Dialog
 		{"dlgFramedAttr_msg0", "Attributes to frame elements"},
@@ -1146,6 +1147,12 @@ public class UiRichPrep extends ListResourceBundle {
 		{"cmdMakeRegion_msg7", "Linear divisor"},
 		{"cmdMakeRegion_msg8", "Image"},
 		
+		
+		// Check Model
+		{"cmdCheckModel_msg1", "\nVerifying the model data:"},
+		{"cmdCheckModel_msg2", "Model's data:  errors found = [ "},
+		{"cmdCheckModel_msg3", " ]. \nVerify the error report through the history."},
+		{"cmdCheckModel_msg4", "The model's data are correct!"},
 		
 //------------------------------------------------------------------------------
 //	Commands to FEM Model

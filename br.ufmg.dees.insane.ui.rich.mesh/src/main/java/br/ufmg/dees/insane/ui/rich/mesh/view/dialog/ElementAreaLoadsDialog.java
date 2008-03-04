@@ -167,7 +167,7 @@ public class ElementAreaLoadsDialog extends JDialog implements ActionListener {
     	// Building the table
  		Object[][] cells = new Object[0][10];
   		columnName = new String[10];
-  		columnName[0] = "V";
+  		columnName[0] = "P";
   		columnName[1] = "x";
   		columnName[2] = "y";
   		columnName[3] = "z";
@@ -833,13 +833,6 @@ public class ElementAreaLoadsDialog extends JDialog implements ActionListener {
     		MeshLoading currentLoading = meshModel.getLoadingList().get(loadingIndex);
     		this.closeCellEditor();
     		
-//    		for (int k = 0; k < this.elementList.size(); k++) {
-//    			Face elem = elementList.get(k);
-//    			ArrayList<MeshElementLoad> elemLoadList = currentLoading.getElmAreaLoads().get(elem.getId());
-//    			MeshElementLoad elemLoad = elemLoadList.get(elemLoadIndex);
-//    			elemLoad.getPointLoadsList().remove(sel);
-//    		}
-    		
 			ArrayList<MeshElementLoad> elemLoadList = currentLoading.getElmAreaLoads().get(firstElem.getId());
 			MeshElementLoad elemLoad = elemLoadList.get(elemAreaLoadIndex);
 			elemLoad.getPointLoadsList().remove(sel);
@@ -852,9 +845,9 @@ public class ElementAreaLoadsDialog extends JDialog implements ActionListener {
 
     		tableModel.removeRow(sel);
 
-    		for (int k = 0; k < tablePointLoads.getRowCount(); k++) { 
-    			tableModel.setValueAt(k + 1, k, 0); 
-    		}
+//    		for (int k = 0; k < tablePointLoads.getRowCount(); k++) { 
+//    			tableModel.setValueAt(k + 1, k, 0); 
+//    		}
 
     		if (tablePointLoads.getRowCount() < 0) {
     			btnRemovePointLoad.setEnabled(false);
@@ -1257,7 +1250,7 @@ public class ElementAreaLoadsDialog extends JDialog implements ActionListener {
 		        		MeshPointLoad mpl = pointloadList.get(i);
 		        		DoublePointValues dpv = mpl.getLoads();
 
-		        		cells[i][0] = vertexList.get(i).getId();
+		        		cells[i][0] = i + 1;
 		        		cells[i][1] = "" + nf.format(mpl.getCoord().getX());
 		        		cells[i][2] = "" + nf.format(mpl.getCoord().getY());
 		        		cells[i][3] = "" + nf.format(mpl.getCoord().getZ());

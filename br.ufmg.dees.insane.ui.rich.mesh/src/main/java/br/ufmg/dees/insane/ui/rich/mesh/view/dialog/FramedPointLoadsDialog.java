@@ -80,7 +80,7 @@ import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
  * This class represents a dialog to set point loads at elements.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 27/10/2007
- * @version 27/10/2007
+ * @version 04/02/2008
  */
 public class FramedPointLoadsDialog extends JDialog implements ActionListener {
 
@@ -164,6 +164,10 @@ public class FramedPointLoadsDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
+    /**
+     * Gets the main panel.
+     * @return mainPanel
+     */
 	private JPanel getMainPanel() {
 		JPanel mainPanel = new JPanel();
 		mainPanel.setLayout(new BoxLayout(mainPanel, BoxLayout.Y_AXIS));
@@ -177,7 +181,10 @@ public class FramedPointLoadsDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
-	/** Return the loading panel. */
+	/** 
+	 * Return the loading panel. 
+	 * @return loadingPanel
+	 */
 	private JPanel getLoadingPanel() {
 		Dimension dimLoadingPanel = new Dimension(w, 120);
 
@@ -193,7 +200,10 @@ public class FramedPointLoadsDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
-	/** Return the loading column 1 panel. */
+	/** 
+	 * Return the loading column 1 panel. 
+	 * @return loadingColumn1Panel
+	 */
 	private JPanel getLoadingColumn1Panel() {
 		Dimension dimLoadingC1Panel1 = new Dimension(340, 120);
 
@@ -273,7 +283,10 @@ public class FramedPointLoadsDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
-	/** Return the loading column 2 panel. */
+	/** 
+	 * Return the loading column 2 panel. 
+	 * @return loadingColumn2Panel
+	 */
 	private JPanel getLoadingColumn2Panel() {
 		Dimension dimPanel = new Dimension(285, 120);
 		Dimension dimImgPanel = new Dimension(265, 90);
@@ -337,7 +350,10 @@ public class FramedPointLoadsDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
-	/** Return the combination panel. */
+	/** 
+	 * Return the combination panel. 
+	 * @return pointLoadsPanel
+	 */
 	private JPanel getPointLoadsPanel() {
 		Dimension dimLoadsPanel = new Dimension(w, 160);
 		Dimension dimScrollPanel = new Dimension(w - 30, 130);
@@ -393,6 +409,11 @@ public class FramedPointLoadsDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
+	
+	/**
+	 * Returns the buttons panel.
+	 * @return panelButtons
+	 */
 	private JPanel getPanelButtons() {
 		Dimension dimButtons = new Dimension(100, 25);
 
@@ -438,7 +459,10 @@ public class FramedPointLoadsDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
-	/** Updates the name of the loadings. */
+    /**
+     * Updates the list of the line loads.
+     * @return lineLoadsName
+     */
 	private String[] updateLoadingList() {
 		ArrayList<MeshLoading> loadingList = meshModel.getLoadingList();
 
@@ -461,7 +485,11 @@ public class FramedPointLoadsDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
-	/** Sets the dimensions for the components. */
+    /** 
+     * Sets the dimensions for the components.
+     * @param comp the component that will be dimensioned.
+     * @param dim the value of dimension.
+     */
 	private void setDimensionComponent(Component comp, Dimension dim) {
 		comp.setSize(dim);
 		comp.setPreferredSize(dim);
@@ -471,14 +499,17 @@ public class FramedPointLoadsDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
-	/** Returns the option_button. */
+    /** 
+     * Returns the option_button.
+     * @return option_Button
+     */
 	public int getOptionButton() {
 		return this.optionButton;
 	}
 
 // ****************************************************************************
 
-	/** The actionPerformed method. */
+    /** {@inheritDoc} */
 	public void actionPerformed(ActionEvent e) {
 
 		if (e.getSource() == btnApply) {
@@ -514,7 +545,9 @@ public class FramedPointLoadsDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
-	/** Adds a new line at point load table */
+    /** 
+     * Adds a point load to each element for the current loading. 
+     */
 	private void addPointLoad() {
 		dist = length / 2;
 
@@ -575,7 +608,9 @@ public class FramedPointLoadsDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
-	/** Removes the point load of the selected line table */
+	/** 
+	 * Removes the point load of the selected line table. 
+	 */
 	private void removePointLoad() {
 		this.closeCellEditor();
 
@@ -621,7 +656,9 @@ public class FramedPointLoadsDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
-	/** Applies the loads to each loading. */
+	/** 
+	 * Applies the loads to each loading. 
+	 */
 	private void applyLoads() {
 		
 		MeshLoading currentLoading = meshModel.getLoadingList().get(loadingIndex);
@@ -638,8 +675,10 @@ public class FramedPointLoadsDialog extends JDialog implements ActionListener {
 						MeshPointLoad mpl = ptLoadlist.get(i);
 
 						DoublePointValues dpv = new DoublePointValues();
-						for (int j = 4; j <= 9; j++) {
-							double value = Double.parseDouble((String) tablePointLoads.getModel().getValueAt(i, j));
+	    	    		for (int j = 0; j < this.tableCellsEditable.size(); j++) {
+	    	    			int col = tableCellsEditable.get(j);
+							double value = Double.parseDouble((String) tablePointLoads.getModel().getValueAt(i, col));
+							System.out.println("Getting force at column " + col + "  = " + value);
 							dpv.addPointValue(value);
 						}
 						mpl.setLoad(dpv);
@@ -663,7 +702,9 @@ public class FramedPointLoadsDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
-	/** Clears the loads of each point loads by loading. */
+	/** 
+	 * Clears the loads of each point loads by loading. 
+	 */
 	private void clearLoads() {
 		int value = JOptionPane.showConfirmDialog(this, bundle.getString("dlgNodalLoads_msg3"), bundle.getString("dlgNodalLoads_msg0"), JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
 
@@ -687,7 +728,9 @@ public class FramedPointLoadsDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
-	/** Updates the Point Load Table of this dialog. */
+	/** 
+	 * Updates the Point Load Table of this dialog. 
+	 */
 	private void updateTable() {
 		if (!meshModel.getLoadingList().isEmpty()) {
 			MeshLoading currentLoading = meshModel.getLoadingList().get(loadingIndex);
@@ -708,6 +751,12 @@ public class FramedPointLoadsDialog extends JDialog implements ActionListener {
 
 				int npl = pointloadList.size();
 				Object[][] cells = new Object[npl][10];
+				
+	        	for (int i = 0; i < npl; i++) {
+	        		for (int j = 4; j <= 9; j++) {
+	        			cells[i][j] = 0.0;
+	        		}
+	        	}
 
 				for (int i = 0; i < npl; i++) {
 					MeshPointLoad mpl = pointloadList.get(i);
@@ -717,12 +766,12 @@ public class FramedPointLoadsDialog extends JDialog implements ActionListener {
 					cells[i][1] = "" + mpl.getCoord().getX();
 					cells[i][2] = "" + mpl.getCoord().getY();
 					cells[i][3] = "" + mpl.getCoord().getZ();
-					cells[i][4] = "" + dpv.getDoublePointValue().get(0);
-					cells[i][5] = "" + dpv.getDoublePointValue().get(1);
-					cells[i][6] = "" + dpv.getDoublePointValue().get(2);
-					cells[i][7] = "" + dpv.getDoublePointValue().get(3);
-					cells[i][8] = "" + dpv.getDoublePointValue().get(4);
-					cells[i][9] = "" + dpv.getDoublePointValue().get(5);
+					
+	        		int col;
+	        		for (int j = 0; j < this.tableCellsEditable.size(); j++) {
+	        			col = tableCellsEditable.get(j);
+		        		cells[i][col] = "" + dpv.getDoublePointValue().get(j);
+	        		}
 				}
 				tableModel = new DTableModel(npl, 10);
 				tableModel.setDataVector(cells, columnName);
@@ -751,7 +800,12 @@ public class FramedPointLoadsDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
-	/** Returns the increments that will be added to each coordinate of a point. */
+    /**
+     * Returns the increments that will be added to each coordinate of a point.
+     * @param elem the edge of the element.
+     * @param dist the relative distance where the load was positioned.
+     * @return delta
+     */
 	private double[] getDelta(Edge elem, double dist) {
 		Vertex v1 = elem.getVStart();
 		Vertex v2 = elem.getVEnd();
@@ -774,14 +828,19 @@ public class FramedPointLoadsDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
-	/** Updates the coordinates of each point load by element. */
+    /** 
+     * Updates the coordinates of each point load by element.
+     * @param elem the edge that represents the element.
+     * @param dist the relative distance where the load was positioned.
+     * @return p3d
+     */
 	private IPoint3d updatesLoadCoordsByElement(Edge elem, double dist) {
 		IPoint3d p3d;
 
 		Vertex v1 = elem.getVStart();
 		Vertex v2 = elem.getVEnd();
 
-		double delta[] = this.getDelta(elem, dist);
+		double[] delta = this.getDelta(elem, dist);
 
 		if (vRef == 1) {
 			p3d = new IPoint3d(v1.getCoords().getX() + delta[0], v1.getCoords().getY() + delta[1], v1.getCoords().getZ() + delta[2]);
@@ -794,12 +853,14 @@ public class FramedPointLoadsDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
-	/** Calculates and changes the coordinates of the load. */
+    /** 
+     * Calculates and changes the coordinates of the load. 
+     */
 	private void changeLoadCoords() {
 		if (tablePointLoads.getSelectedRow() >= 0) {
 			this.closeCellEditor();
 
-			int current_pl = tablePointLoads.getSelectedRow();
+			int currentPl = tablePointLoads.getSelectedRow();
 
 			ReferencePointDialog dlg = new ReferencePointDialog(intFrame, this);
 
@@ -816,16 +877,16 @@ public class FramedPointLoadsDialog extends JDialog implements ActionListener {
 				for (int i = 0; i < this.elementList.size(); i++) {
 					Edge elem = elementList.get(i);
 					ArrayList<MeshPointLoad> ptLoadlist = currentLoading.getElmPointLoads().get(elem.getId());
-					MeshPointLoad mpl = ptLoadlist.get(current_pl);
+					MeshPointLoad mpl = ptLoadlist.get(currentPl);
 					mpl.setRelativeDistance(dist);
 				}
 
 				IPoint3d p3d = updatesLoadCoordsByElement(firstElem, dist);
 
 				// update the table and the model
-				tablePointLoads.setValueAt("" + p3d.getX(), current_pl, 1);
-				tablePointLoads.setValueAt("" + p3d.getY(), current_pl, 2);
-				tablePointLoads.setValueAt("" + p3d.getZ(), current_pl, 3);
+				tablePointLoads.setValueAt("" + p3d.getX(), currentPl, 1);
+				tablePointLoads.setValueAt("" + p3d.getY(), currentPl, 2);
+				tablePointLoads.setValueAt("" + p3d.getZ(), currentPl, 3);
 
 				this.applyLoads();
 			}
@@ -837,7 +898,10 @@ public class FramedPointLoadsDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
-	/** Return a JLabel called space and put it between the buttons. */
+    /** 
+     * Return a JLabel called space and put it between the buttons.
+     * @return space
+     */
 	private JLabel includeSpace() {
 		JLabel space = new JLabel();
 		this.setDimensionComponent(space, new Dimension(10, 10));

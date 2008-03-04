@@ -670,10 +670,12 @@ public class ElementPointLoadsDialog extends JDialog implements ActionListener {
 
 					if (isOnFacePlane && isInsideFace) {
 						DoublePointValues dpv = new DoublePointValues();
-						for (int j = 4; j <= 9; j++) {
-							double value = Double.parseDouble((String) tablePointLoads.getModel().getValueAt(i, j));
+	    	    		for (int j = 0; j < this.tableCellsEditable.size(); j++) {
+	    	    			int col = tableCellsEditable.get(j);
+							double value = Double.parseDouble((String) tablePointLoads.getModel().getValueAt(i, col));
+							System.out.println("Getting force at column " + col + "  = " + value);
 							dpv.addPointValue(value);
-						}
+	    	    		}
 						mpl.setCoord(x, y, z);
 						mpl.setLoad(dpv);
 					} else {
@@ -823,6 +825,12 @@ public class ElementPointLoadsDialog extends JDialog implements ActionListener {
 
 				int npl = pointloadList.size();
 				Object[][] cells = new Object[npl][10];
+				
+	        	for (int i = 0; i < npl; i++) {
+	        		for (int j = 4; j <= 9; j++) {
+	        			cells[i][j] = 0.0;
+	        		}
+	        	}
 
 				for (int i = 0; i < npl; i++) {
 					MeshPointLoad mpl = pointloadList.get(i);
@@ -832,12 +840,12 @@ public class ElementPointLoadsDialog extends JDialog implements ActionListener {
 	        		cells[i][1] = "" + nf.format(mpl.getCoord().getX());
 	        		cells[i][2] = "" + nf.format(mpl.getCoord().getY());
 	        		cells[i][3] = "" + nf.format(mpl.getCoord().getZ());
-					cells[i][4] = "" + dpv.getDoublePointValue().get(0);
-					cells[i][5] = "" + dpv.getDoublePointValue().get(1);
-					cells[i][6] = "" + dpv.getDoublePointValue().get(2);
-					cells[i][7] = "" + dpv.getDoublePointValue().get(3);
-					cells[i][8] = "" + dpv.getDoublePointValue().get(4);
-					cells[i][9] = "" + dpv.getDoublePointValue().get(5);
+	        		
+	        		int col;
+	        		for (int j = 0; j < this.tableCellsEditable.size(); j++) {
+	        			col = tableCellsEditable.get(j);
+		        		cells[i][col] = "" + dpv.getDoublePointValue().get(j);
+	        		}
 				}
 				tableModel = new DTableModel(npl, 10);
 				tableModel.setDataVector(cells, columnName);

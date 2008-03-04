@@ -158,7 +158,6 @@ public class ElementLineLoadsDialog extends JDialog implements ActionListener {
  		Object[][] cells = new Object[0][10];
   		columnName = new String[10];
   		columnName[0] = "P";
-  		
   		columnName[1] = "x";
   		columnName[2] = "y";
   		columnName[3] = "z";
@@ -648,28 +647,53 @@ public class ElementLineLoadsDialog extends JDialog implements ActionListener {
     /** 
      * Adds a new line at point load table.
      */
-    private void addPointLoad() {
+    @SuppressWarnings("unchecked")
+	private void addPointLoad() {
     	MeshLoading currentLoading = meshModel.getLoadingList().get(loadingIndex);
     	ArrayList<MeshElementLoad> elemLineLoadList = currentLoading.getElmLineLoads().get(firstElem.getId());
     	MeshElementLoad currentElemLoad = elemLineLoadList.get(elemLoadIndex);
+    	currentElemLoad.getPointLoadsList().clear();
     	
-        IPoint3d p3d = (IPoint3d) firstElem.getValue("CENTER");
-        		
-        // Updates the Table
-    	Object[] newLine = new Object[10];
-    	newLine[0] = tablePointLoads.getRowCount() + 1;
-    	newLine[1] = "" + nf.format(p3d.getX());
-    	newLine[2] = "" + nf.format(p3d.getY());
-    	newLine[3] = "" + nf.format(p3d.getZ());
-    	newLine[4] = "0.0";
-    	newLine[5] = "0.0";
-    	newLine[6] = "0.0";
-    	newLine[7] = "0.0";
-    	newLine[8] = "0.0";
-    	newLine[9] = "0.0";
-    	this.tableModel.addRow(newLine);
-    	tablePointLoads.repaint();
+    	ArrayList<String> incidence = (ArrayList<String>) firstElem.getValue("INCIDENCE");
+    	ArrayList<String> intVertex = (ArrayList<String>) firstElem.getValue("INTVERTEX");
+    	    	
+    	int totalVertex = 0;
+    	if (intVertex != null) {
+        	totalVertex = incidence.size() - intVertex.size();
+    	} else {
+        	totalVertex = incidence.size();
+    	}
     	
+    	for (int i = 0; i < totalVertex; i++) {
+    		Vertex v = meshModel.getDataStructure().getVertex(incidence.get(i));
+    		IPoint3d p3d = v.getCoords();
+
+    		// Updates the Table
+			Object[] newLine = new Object[10];
+			newLine[0] = v.getId();
+			newLine[1] = "" + nf.format(p3d.getX());
+			newLine[2] = "" + nf.format(p3d.getY());
+			newLine[3] = "" + nf.format(p3d.getZ());
+			newLine[4] = "0.0";
+			newLine[5] = "0.0";
+			newLine[6] = "0.0";
+			newLine[7] = "0.0";
+			newLine[8] = "0.0";
+			newLine[9] = "0.0";
+			this.tableModel.addRow(newLine);
+
+        	// Making the MeshPointLoads for the element.
+        	DoublePointValues dpv = new DoublePointValues();
+        	for (int j = 0; j < 6; j++) { 
+        		dpv.addPointValue(0.0); 
+        	}
+        	MeshPointLoad mpl = new MeshPointLoad();
+        	mpl.setLoad(dpv);
+        	mpl.setCoord(p3d);
+        	
+        	currentElemLoad.add(mpl);
+    	}
+
     	// Adding an editor to cells;
   		TableColumnModel columnModel = tablePointLoads.getColumnModel();
     	for (int i = 1; i <= 9; i++) { 
@@ -677,15 +701,6 @@ public class ElementLineLoadsDialog extends JDialog implements ActionListener {
         	txtf.setBackground(new Color(255, 255, 204));
         	columnModel.getColumn(i).setCellEditor(new DefaultCellEditor(txtf)); 
         }
-
-    	// Adding a point load to the current elementLoad
-    	DoublePointValues dpv = new DoublePointValues();
-    	for (int j = 0; j < 6; j++) { dpv.addPointValue(0.0); }
-    	
-    	MeshPointLoad mpl = new MeshPointLoad();
-    	mpl.setLoad(dpv);
-    	mpl.setCoord(p3d);
-    	currentElemLoad.add(mpl);
 
 		lineLoadList.setListData(this.updateLineLoadList());
 		lineLoadList.repaint();
@@ -739,7 +754,8 @@ public class ElementLineLoadsDialog extends JDialog implements ActionListener {
     /** 
      * Removes the point load of the selected line table.
      */
-    private void removePointLoad() {
+    @SuppressWarnings("unchecked")
+	private void removePointLoad() {
     	int sel = tablePointLoads.getSelectedRow();
  
     	if (sel >= 0) {
@@ -758,9 +774,9 @@ public class ElementLineLoadsDialog extends JDialog implements ActionListener {
 
     		tableModel.removeRow(sel);
 
-    		for (int k = 0; k < tablePointLoads.getRowCount(); k++) { 
-    			tableModel.setValueAt(k + 1, k, 0); 
-    		}
+//    		for (int k = 0; k < tablePointLoads.getRowCount(); k++) { 
+//    			tableModel.setValueAt(k + 1, k, 0); 
+//    		}
 
     		if (tablePointLoads.getRowCount() < 0) {
     			btnRemovePointLoad.setEnabled(false);
@@ -851,7 +867,9 @@ public class ElementLineLoadsDialog extends JDialog implements ActionListener {
 		    	    		
     						for (int q = 0; q < this.tableCellsEditable.size(); q++) {
 		    	    			int col = tableCellsEditable.get(q);
-		    	    			dpv.addPointValue(Double.parseDouble((String) tablePointLoads.getModel().getValueAt(n, col)));
+								double value = Double.parseDouble((String) tablePointLoads.getModel().getValueAt(n, col));
+								System.out.println("Getting force at table [" + n + "," + col + "] = " + value);
+								dpv.addPointValue(value);
 		    	    		}
     						mpl.setCoord(x, y, z);
     						mpl.setLoad(dpv);
@@ -883,56 +901,6 @@ public class ElementLineLoadsDialog extends JDialog implements ActionListener {
     	} // end of >> if (!elemAreaLoadList.isEmpty())
     }
         
-        
-//  ****************************************************************************
-    
-//    /** Applies the loads to each loading. */
-//    private void applyLoads() {
-//        MeshLoading currentLoading = meshModel.getLoadingList().get(loadingIndex);
-//
-//        ArrayList<MeshElementLoad> elemLineLoadList = currentLoading.getElmLineLoads().get(firstElem.getId());
-//        if (!elemLineLoadList.isEmpty()) {
-//
-//        	MeshElementLineLoad elemLineLoad = (MeshElementLineLoad) elemLineLoadList.get(elemLoadIndex);
-//        	ArrayList<MeshPointLoad> pointLoadList = elemLineLoad.getPointLoadsList();
-//
-//        	if (!pointLoadList.isEmpty()) {
-//        		this.closeCellEditor();
-//
-//        		elemLineLoad.initShape();
-//
-//        		try {
-//        			for (int ln = 0; ln < pointLoadList.size(); ln++) {
-//        				MeshPointLoad mpl = pointLoadList.get(ln);
-//        				DoublePointValues dpv = new DoublePointValues();
-//        				for (int j = 0; j < this.tableCellsEditable.size(); j++) {
-//        					int col = tableCellsEditable.get(j);
-//        					dpv.addPointValue(Double.parseDouble((String) tablePointLoads.getModel().getValueAt(ln, col)));
-//        				}
-//        				mpl.setLoad(dpv);
-//        			}
-//        		} catch (Exception ex) {
-//        			Toolkit.getDefaultToolkit().beep();
-//        			String msg = bundle.getString("dlgAlertMsg2");
-//        			JOptionPane.showMessageDialog(this, msg,
-//        					bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
-//        		}
-//
-//        		// Sets the mapping loads to the MeshElementLoad.
-//        		this.mappingLoads(firstElem, elemLineLoad);
-//
-//        	} // end of >> if (!pointLoadList.isEmpty())	
-//        } // end of >> if (!elemLineLoadList.isEmpty())
-//
-//        
-//		meshModel.setIsModified(true);
-//		intFrame.setTitle("<+>  " + meshModel.getName() + " - " + intFrame.getName());
-//		intFrame.setFemModel(null);
-//		intFrame.updateMenuAndToolBarModel();
-//		controller.composeOnlyLoads();
-//		intFrame.getView().getDrawingArea().repaint();
-//    }
-    
  // ****************************************************************************
     
     /**
@@ -1162,7 +1130,8 @@ public class ElementLineLoadsDialog extends JDialog implements ActionListener {
 //  ****************************************************************************
     
     /** Updates the Point Load Table of this dialog. */
-    private void updateTable() {
+    @SuppressWarnings("unchecked")
+	private void updateTable() {
     	if (!meshModel.getLoadingList().isEmpty()) {
 	    	MeshLoading currentLoading = meshModel.getLoadingList().get(loadingIndex);
 			ArrayList<MeshElementLoad> elemLoadList = currentLoading.getElmLineLoads().get(firstElem.getId());
@@ -1185,7 +1154,23 @@ public class ElementLineLoadsDialog extends JDialog implements ActionListener {
 		        if (!elemLoadList.isEmpty()) {
 		        	MeshElementLoad elemLoad = elemLoadList.get(elemLoadIndex);
 		        	ArrayList<MeshPointLoad> pointloadList = elemLoad.getPointLoadsList();
+		        	
+		        	ArrayList<String> incidence = (ArrayList<String>) firstElem.getValue("INCIDENCE");
+		        	ArrayList<String> intVertex = (ArrayList<String>) firstElem.getValue("INTVERTEX");
 
+		        	int totalVertex = 0;
+		        	if (intVertex != null) {
+		            	totalVertex = incidence.size() - intVertex.size();
+		        	} else {
+		            	totalVertex = incidence.size();
+		        	}
+		        	
+		        	ArrayList<Vertex> vertexList = new ArrayList<Vertex>();
+		        	for (int k = 0; k < totalVertex; k++) {
+		        		Vertex v = meshModel.getDataStructure().getVertex(incidence.get(k));
+		        		vertexList.add(v);
+		        	}
+		        	
 		        	nPointLoads = pointloadList.size();
 		        	Object[][] cells = new Object[nPointLoads][10];
 		        	
@@ -1200,9 +1185,9 @@ public class ElementLineLoadsDialog extends JDialog implements ActionListener {
 		        		DoublePointValues dpv = mpl.getLoads();
 
 		        		cells[i][0] = i + 1;
-		        		cells[i][1] = "" + mpl.getCoord().getX();
-		        		cells[i][2] = "" + mpl.getCoord().getY();
-		        		cells[i][3] = "" + mpl.getCoord().getZ();
+		        		cells[i][1] = "" + nf.format(mpl.getCoord().getX());
+		        		cells[i][2] = "" + nf.format(mpl.getCoord().getY());
+		        		cells[i][3] = "" + nf.format(mpl.getCoord().getZ());
 
 		        		int col;
 		        		for (int j = 0; j < this.tableCellsEditable.size(); j++) {

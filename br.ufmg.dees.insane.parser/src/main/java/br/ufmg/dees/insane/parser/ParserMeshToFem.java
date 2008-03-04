@@ -758,6 +758,8 @@ public class ParserMeshToFem {
 		for (int i = 0; i < meshLoadings.size(); i++) {
 			MeshLoading meshLoading = meshLoadings.get(i);
 			
+			System.out.println("Loading[" + i + "]: " + meshLoading.getLabel());
+			
 			Loading femLoading = new Loading();
 			femLoading.setLabel(meshLoading.getLabel());
 			femLoading.setNodalValues(this.buildNodalLoadsMap(meshLoading));
@@ -765,8 +767,7 @@ public class ParserMeshToFem {
 			femLoading.setElmLineLoads(this.buildLineLoadsMap(meshLoading));
 			femLoading.setElmAreaLoads(this.buildAreaLoadsMap(meshLoading));
 			this.femModel.add(femLoading);
-			
-			System.out.println("\tLoading[" + i + "]: " + femModel.getLoadingList().get(i).getLabel());
+			System.out.println("FEM Loading[" + i + "]: " + femModel.getLoadingList().get(i).getLabel() + "\n");
 		}
 		
 	}
@@ -835,6 +836,7 @@ public class ParserMeshToFem {
 	 * @return mapNodalLoads
 	 */
 	private HashMap<Node, PointValues> buildNodalLoadsMap(MeshLoading meshLoading) {
+		System.out.println("\n\tNodal Loads:");
 		
 		HashMap<Node, PointValues> newMap = new HashMap<Node, PointValues>();
 		
@@ -849,6 +851,12 @@ public class ParserMeshToFem {
 			Vertex v = keysList.get(i);
 			Node no = femModel.getNode(v.getId());
 			PointValues pv = meshLoading.getNodalValues(v);
+			
+			String pvTxt = "";
+			for (int j = 0; j < pv.getSize(); j++) {
+				pvTxt += "" + pv.getDoublePointValue(j) + " | ";
+			}
+			System.out.println("\tNo [" + no.getLabel() + "]  forces: " + pvTxt);
 			newMap.put(no, pv);
 		}
 		
@@ -863,6 +871,7 @@ public class ParserMeshToFem {
 	 * @return mapNodalLoads
 	 */
 	private HashMap<Element, ArrayList<PointLoad>> buildElemPointLoadsMap(MeshLoading meshLoading) {
+		System.out.println("\n\tElement Point Loads:");
 		
 		HashMap<Element, ArrayList<PointLoad>> newMap = new HashMap<Element, ArrayList<PointLoad>>();
 		
@@ -887,6 +896,12 @@ public class ParserMeshToFem {
 				pl.setCoord(mpl.getCoord());
 				pl.setLoad(mpl.getLoads());
 				newPointLoadList.add(pl);
+				
+				String pvTxt = "";
+				for (int k = 0; k < mpl.getLoads().getSize(); k++) {
+					pvTxt += "" + mpl.getLoads().getDoublePointValue(k) + " | ";
+				}
+				System.out.println("\tElem [" + elem.getLabel() + "]  forces: " + pvTxt);
 			}
 			newMap.put(elem, newPointLoadList);
 		}

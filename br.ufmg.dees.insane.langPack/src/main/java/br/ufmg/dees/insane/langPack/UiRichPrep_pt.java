@@ -801,6 +801,8 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgProcessor_msg7", "Arquivo Binario"},
 		{"dlgProcessor_msg8", "Arquivo XML"},
 		{"dlgProcessor_msg9", "O modelo foi solucionado."},
+		{"dlgProcessor_msg10", "Salve o modelo antes de processar."},
+		
 		
 		// Framed Attributes Dialog
 		{"dlgFramedAttr_msg0", "Atributos para elementos de barra"},
@@ -1153,6 +1155,12 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"cmdMakeRegion_msg6", "N\u00famero de elementos"},
 		{"cmdMakeRegion_msg7", "Divisor linear"},
 		{"cmdMakeRegion_msg8", "Imagem"},
+		
+		// Check Model
+		{"cmdCheckModel_msg1", "\nVerificando os dados do modelo:"},
+		{"cmdCheckModel_msg2", "Dados do modelo:  erros encontrados = [ "},
+		{"cmdCheckModel_msg3", " ]. \nVerifique o relat\u00f3rio de erros atrav\u00e9s do hist\u00f3rico."},
+		{"cmdCheckModel_msg4", "Os dados do modelo est\u00e3o corretos!"},
 		
 //------------------------------------------------------------------------------
 //                  Commands to FEM Model

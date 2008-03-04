@@ -774,7 +774,7 @@ public class FramedLineLoadsDialog extends JDialog implements ActionListener {
     	for (int j = 0; j < meshModel.getLoadingList().size(); j++) {
     		MeshLoading loading = meshModel.getLoadingList().get(j);
         	ArrayList<MeshElementLoad> lineLoadList = loading.getElmLineLoads().get(firstElem.getId());
-        	if (!lineLoadList.isEmpty()) {
+        	if (lineLoadList != null && !lineLoadList.isEmpty()) {
         		cont++;
         	}
     	}
@@ -859,7 +859,9 @@ public class FramedLineLoadsDialog extends JDialog implements ActionListener {
 		    	    		DoublePointValues dpv = new DoublePointValues();
 		    	    		for (int j = 0; j < this.tableCellsEditable.size(); j++) {
 		    	    			int col = tableCellsEditable.get(j);
-		    	    			dpv.addPointValue(Double.parseDouble((String) tablePointLoads.getModel().getValueAt(ln, col)));
+								double value = Double.parseDouble((String) tablePointLoads.getModel().getValueAt(ln, col));
+								System.out.println("Getting force at column " + col + "  = " + value);
+								dpv.addPointValue(value);
 		    	    		}
 		    	        	mpl.setLoad(dpv);
 		    	        }

@@ -66,14 +66,15 @@ public class CheckDataCommand implements Command {
 		ModelDataCheck check = new ModelDataCheck(intFrame);
 
 		if (check.getTotalError() != 0) {
-			frame.getStatusBar().addText("\nVerifying the model data:");
+			frame.getStatusBar().addText(bundle.getString("cmdCheckModel_msg1"));
 			frame.getStatusBar().addText(check.getErrorReport());
 
-			String msg = "Model's data:  errors found = [ " + check.getTotalError() + " ]." + " \nVerify the error report through the history.";
+			String msg = bundle.getString("cmdCheckModel_msg2") 
+			             + check.getTotalError() + bundle.getString("cmdCheckModel_msg3");
 			frame.getStatusBar().addText(msg);
 			JOptionPane.showMessageDialog(frame, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
 		} else {
-			String msg = "The model's data are correct!";
+			String msg = bundle.getString("cmdCheckModel_msg4");
 			frame.getStatusBar().addText(msg);
 			JOptionPane.showMessageDialog(frame, msg, bundle.getString("dlgInfoMsg"), JOptionPane.INFORMATION_MESSAGE);
 		}
