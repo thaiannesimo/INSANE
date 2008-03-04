@@ -247,7 +247,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 	/** The Model of this persistence.*/
 	private static Model model;
 
-	private int q = 0;
+	private int loadCombinationCounter = 0;
 
 	/** The Solution of this persistence.*/
 	private static Solution solution;
@@ -259,6 +259,14 @@ public class PersistenceAsXML implements Persistence, Observer {
 	/**  The OMElement (root xml element=insane) which will be serialized.*/
 	private static OMElement docOutput;
 
+	
+	/**
+	 * Constructor of this class.
+	 */
+	public PersistenceAsXML() {
+		loadCombinationCounter = 0;
+	}
+	
 	/**
 	 * Returns the Model of this application.
 	 * @return The Model of this application.
@@ -3932,7 +3940,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 			OMElement elmLoadCombinations = fac.createOMElement("LoadCombinations", null);
 			root.addChild(elmLoadCombinations);
 
-			lcomb = model.getLoadCombinationsList().get(q);
+			lcomb = model.getLoadCombinationsList().get(loadCombinationCounter);
 
 			// Creating DOM element "LoadCombination"
 			OMElement elmLoadCombination = fac.createOMElement("LoadCombination", null);
@@ -4038,8 +4046,8 @@ public class PersistenceAsXML implements Persistence, Observer {
 				fmt.applyPattern("000");
 				this.serializeTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + solution.getLabel() + "-STEP-" + fmt.format(((DynamicEquilibriumPath) solution).getCurrentStep()) + ".xml");
 			} else if (solution instanceof SteadyState) {
-				this.serializeTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + solution.getLabel() + "-LoadComb" + (model.getLoadCombinationsList().get(q)).getLabel() + ".xml");
-				q++;
+				this.serializeTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + solution.getLabel() + "-LoadComb" + (model.getLoadCombinationsList().get(loadCombinationCounter)).getLabel() + ".xml");
+				loadCombinationCounter++;
 			} else if (solution instanceof ModalVibration) {
 				DecimalFormat fmt = new DecimalFormat();
 				fmt.applyPattern("000");
@@ -4080,8 +4088,8 @@ public class PersistenceAsXML implements Persistence, Observer {
 				fmt.applyPattern("000");
 				this.serializeTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + fileName + "-STEP-" + fmt.format(((DynamicEquilibriumPath) solution).getCurrentStep()) + ".xml");
 			} else if (solution instanceof SteadyState) {
-				this.serializeTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + fileName + "-LoadComb" + (model.getLoadCombinationsList().get(q)).getLabel() + ".xml");
-				q++;
+				this.serializeTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + fileName + "-LoadComb" + (model.getLoadCombinationsList().get(loadCombinationCounter)).getLabel() + ".xml");
+				loadCombinationCounter++;
 			} else if (solution instanceof ModalVibration) {
 				fmt = new DecimalFormat();
 				fmt.applyPattern("000");

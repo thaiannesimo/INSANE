@@ -1161,6 +1161,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"cmdCheckModel_msg2", "Dados do modelo:  erros encontrados = [ "},
 		{"cmdCheckModel_msg3", " ]. \nVerifique o relatório de erros através do histórico."},
 		{"cmdCheckModel_msg4", "Os dados do modelo estão corretos!"},
+		{"cmdCheckModel_msg5", "MeshModel ok.  Gerando o FemModel..."},
 		
 //------------------------------------------------------------------------------
 //                  Commands to FEM Model
