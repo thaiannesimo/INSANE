@@ -247,7 +247,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 	/** The Model of this persistence.*/
 	private static Model model;
 
-	private int loadCombinationCounter = 0;
+	private int q = 0;
 
 	/** The Solution of this persistence.*/
 	private static Solution solution;
@@ -256,17 +256,36 @@ public class PersistenceAsXML implements Persistence, Observer {
 
 	private static String fileName = "model";
 
+	// creating the axiom factory
+	private static OMFactory fac;
+
+	// creating a namespace
+	private static OMNamespace omNs;
+
+	// Creating root element "Insane"
+	private static OMElement root;
+
+	// Creating root element "Model"
+	private static OMElement elmModel;
+
 	/**  The OMElement (root xml element=insane) which will be serialized.*/
 	private static OMElement docOutput;
 
-	
 	/**
-	 * Constructor of this class.
+	 * Initialize this persistence.
 	 */
-	public PersistenceAsXML() {
-		loadCombinationCounter = 0;
+	public void init() {
+		// creating the axiom factory
+		fac = OMAbstractFactory.getOMFactory();
+		// creating a namespace
+		omNs = fac.createOMNamespace("http://www.dees.ufmg.br", "ns");
+		// Creating root element "Insane"
+		root = fac.createOMElement("Insane", null);
+		root.declareNamespace(omNs);
+		root.declareNamespace("http://www.w3.org/2001/XMLSchema-instance", "xsi");
+		root.addAttribute("xsi:schemaLocation", "http://www.dees.ufmg.br insane.xsd", null);
 	}
-	
+
 	/**
 	 * Returns the Model of this application.
 	 * @return The Model of this application.
@@ -305,63 +324,37 @@ public class PersistenceAsXML implements Persistence, Observer {
 	 * @param fileName The output file name
 	 * @throws Exception An Exception can be thrown
 	 */
-	@SuppressWarnings({ "unchecked" })
+	//@SuppressWarnings({ "unchecked" })
+	@SuppressWarnings("unchecked")
 	public void fillInsaneFromFile(String fileName) throws Exception {
+		fillModelFromFile(fileName);
+		fillSolutionFromFile(fileName);
+		fillProblemDriverFromFile(fileName);
+		fillGlobalAnalysisModelFromFile(fileName);
+		fillNodesListFromFile(fileName);
+		fillMaterialsListFromFile(fileName);
+		fillCrossSetionsListFromFile(fileName);
+		fillElementsListFromFile(fileName);
+		fillLoadingsFromFile(fileName);
+	}
 
-		// All the classes which will be instantiated are declared here
-
-		Node node;
-
-		Element elm;
-
-		Shape shp;
-
-		IPoint3d coord;
-
-		AnalysisModel anl;
-
-		AnalysisModel globAnl;
-
-		ContinuousPointModel cpm;
-
-		ProblemDriver probDriver;
-
-		Material mat;
-
-		MaterialPoint degenerationPoint;
-
-		Degeneration dg;
-
-		ConstitutiveModel cm;
-
-		IVolume area;
-
+	/** 
+	 * This method fill the solution.
+	 * @param fileName the with data.
+	 * @throws Exception The exception.
+	 */
+	@SuppressWarnings("unchecked")
+	public void fillSolutionFromFile(String fileName) throws Exception {
 		Step step;
-
 		IterativeStrategy is;
-
 		IterativeStrategy[] isVector;
-
 		ArrayList<IterativeStrategy> isList;
-
-		Loading load;
-
-		LoadCombination loadComb;
-
-		ScalarFunction scalarFunction;
-
-		LoadCase loadCas;
-
-		PointLoad ptLoad;
-
-		ElementLoad elmLoad;
 
 		// ***********************************************************************************************************
 		// do a xml schema validation with sax.
 		// see: http://www.herongyang.com/xml/xsd_validation.html
 		// or see: http://www.oracle.com/technology/pub/articles/vohra_xmlschema.html
 		// ***********************************************************************************************************			
-
 		try {
 			// getting the root element: "Insane"
 			OMElement root = readXmlFile(fileName);
@@ -392,6 +385,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 			} else {
 				throw new Exception("Invalid Solution Class");
 			}
+
 			String text;
 			// Read "<NumMaxSteps ...>"
 			OMElement xmlElement = solElement.getFirstChildWithName(new QName(ns, "NumMaxSteps"));
@@ -502,7 +496,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 							text = xmlElement.getText().trim();
 							try {
 								((DisplacementControl) is).setDirectionControl(Integer.parseInt(text));
-							} catch (NumberFormatException  e) {
+							} catch (NumberFormatException e) {
 								text = text.toLowerCase();
 								if (text.equals("x")) {
 									((DisplacementControl) is).setDirectionControl(DisplacementControl.DIRECTION_X);
@@ -585,14 +579,14 @@ public class PersistenceAsXML implements Persistence, Observer {
 				text = xmlElement.getText().trim();
 				((NewmarkBeta) solution).setNumericalDampingFactor(Double.parseDouble(text));
 			}
-			
+
 			// Read "<ThetaFactor ...>"
 			xmlElement = solElement.getFirstChildWithName(new QName(ns, "ThetaFactor"));
 			if (!(xmlElement == null)) {
 				text = xmlElement.getText().trim();
 				((WilsonTheta) solution).setThetaFactor(Double.parseDouble(text));
 			}
-			
+
 			// Read "<DampingType ...>"
 			xmlElement = solElement.getFirstChildWithName(new QName(ns, "DampingType"));
 			if (!(xmlElement == null)) {
@@ -627,6 +621,29 @@ public class PersistenceAsXML implements Persistence, Observer {
 					throw new Exception("Invalid Damping Type");
 				}
 			}
+		} catch (Exception e) {
+			System.out.println("Error loading Solution from file!");
+		}
+	}
+
+	/** 
+	 * This method fill the model.
+	 * @param fileName the with data.
+	 * @throws Exception The exception.
+	 */
+	public void fillModelFromFile(String fileName) throws Exception {
+		// ***********************************************************************************************************
+		// do a xml schema validation with sax.
+		// see: http://www.herongyang.com/xml/xsd_validation.html
+		// or see: http://www.oracle.com/technology/pub/articles/vohra_xmlschema.html
+		// ***********************************************************************************************************			
+		try {
+			// getting the root element: "Insane"
+			OMElement root = readXmlFile(fileName);
+			PersistenceAsXML.fileName = fileName;
+
+			// ns= main namespace: needed when finding getFirstChildWithName;
+			String ns = root.getNamespace().getNamespaceURI();
 
 			// ***TAGS FOR MODEL DATA INPUT***
 
@@ -638,10 +655,43 @@ public class PersistenceAsXML implements Persistence, Observer {
 				} else {
 					throw new Exception("Invalid Model Class");
 				}
-			} // end of if (!(modelElement==null)){
+			}
+		} catch (Exception e) {
+			System.out.println("Error fill model");
+		}
+	}
+
+	/** 
+	 * This method fill the problem driver.
+	 * @param fileName the with data.
+	 * @throws Exception The exception.
+	 */
+	@SuppressWarnings("unchecked")
+	public void fillProblemDriverFromFile(String fileName) throws Exception {
+		// All the classes which will be instantiated are declared here
+		ProblemDriver probDriver;
+
+		// ***********************************************************************************************************
+		// do a xml schema validation with sax.
+		// see: http://www.herongyang.com/xml/xsd_validation.html
+		// or see: http://www.oracle.com/technology/pub/articles/vohra_xmlschema.html
+		// ***********************************************************************************************************		
+		try {
+			// getting the root element: "Insane"
+			OMElement root = readXmlFile(fileName);
+			PersistenceAsXML.fileName = fileName;
+
+			// ns= main namespace: needed when finding getFirstChildWithName;
+			String ns = root.getNamespace().getNamespaceURI();
+			String text;
+
+			// ***TAGS FOR MODEL DATA INPUT***
+
+			// Read "<Model ...>"
+			OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
 
 			// Read "<ProblemDriver ...>"
-			xmlElement = modelElement.getFirstChildWithName(new QName(ns, "ProblemDriver"));
+			OMElement xmlElement = modelElement.getFirstChildWithName(new QName(ns, "ProblemDriver"));
 			if (!(xmlElement == null)) {
 				probDriver = null;
 				text = xmlElement.getText().trim();
@@ -675,8 +725,44 @@ public class PersistenceAsXML implements Persistence, Observer {
 				model.setProblemDriver(probDriver);
 			} // end of if (!(xmlElement==null))
 
+		} catch (Exception e) {
+			System.out.println("Error fill Problem Driver!");
+			System.out.println(e.getLocalizedMessage());
+			throw new Exception("Error at the xml file.\n" + e.getLocalizedMessage());
+		}
+
+	}
+
+	/** 
+	 * This method fill the global analysis model.
+	 * @param fileName the with data.
+	 * @throws Exception The exception.
+	 */
+	@SuppressWarnings("unchecked")
+	public void fillGlobalAnalysisModelFromFile(String fileName) throws Exception {
+		// All the classes which will be instantiated are declared here
+		AnalysisModel globAnl;
+
+		// ***********************************************************************************************************
+		// do a xml schema validation with sax.
+		// see: http://www.herongyang.com/xml/xsd_validation.html
+		// or see: http://www.oracle.com/technology/pub/articles/vohra_xmlschema.html
+		// ***********************************************************************************************************		
+		try {
+			// getting the root element: "Insane"
+			OMElement root = readXmlFile(fileName);
+			PersistenceAsXML.fileName = fileName;
+
+			// ns= main namespace: needed when finding getFirstChildWithName;
+			String ns = root.getNamespace().getNamespaceURI();
+			String text;
+
+			// ***TAGS FOR MODEL DATA INPUT***
+			// Read "<Model ...>"
+			OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
+
 			// Read "<GlobalAnalysisModel>"
-			xmlElement = modelElement.getFirstChildWithName(new QName(ns, "GlobalAnalysisModel"));
+			OMElement xmlElement = modelElement.getFirstChildWithName(new QName(ns, "GlobalAnalysisModel"));
 			if (!(xmlElement == null)) {
 				text = xmlElement.getText().trim();
 				if (text.equals("ReissnerMindlinPlate")) {
@@ -801,8 +887,43 @@ public class PersistenceAsXML implements Persistence, Observer {
 				model.setGlobalAnalysisModel(globAnl);
 			} // end of if (!(xmlElement==null))
 
-			// ***TAGS FOR NODES DATA INPUT***
+		} catch (Exception e) {
+			System.out.println("Error filling Global Analysis Model!");
+			System.out.println(e.getLocalizedMessage());
+			throw new Exception("Error at the xml file.\n" + e.getLocalizedMessage());
+		}
 
+	}
+
+	/** 
+	 * This method fill the nodes list.
+	 * @param fileName the with data.
+	 * @throws Exception The exception.
+	 */
+	@SuppressWarnings("unchecked")
+	public void fillNodesListFromFile(String fileName) throws Exception {
+		// All the classes which will be instantiated are declared here
+		Node node;
+		IPoint3d coord;
+
+		// ***********************************************************************************************************
+		// do a xml schema validation with sax.
+		// see: http://www.herongyang.com/xml/xsd_validation.html
+		// or see: http://www.oracle.com/technology/pub/articles/vohra_xmlschema.html
+		// ***********************************************************************************************************			
+		try {
+			// getting the root element: "Insane"
+			OMElement root = readXmlFile(fileName);
+			PersistenceAsXML.fileName = fileName;
+
+			// ns= main namespace: needed when finding getFirstChildWithName;
+			String ns = root.getNamespace().getNamespaceURI();
+			String text;
+
+			OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
+			OMElement xmlElement;
+
+			// ***TAGS FOR NODES DATA INPUT***
 			// Read "<NodeList ...>"
 			OMElement nodeListElement = modelElement.getFirstChildWithName(new QName(ns, "NodeList"));
 			if (!(nodeListElement == null)) {
@@ -930,7 +1051,41 @@ public class PersistenceAsXML implements Persistence, Observer {
 						model.add(node);
 					} // end of each node
 				} // end of node list
-			} // end of if (!(nodeListElement==null)){
+			}
+		} catch (Exception e) {
+
+			System.out.println("Error fill node list");
+
+		}
+
+	}
+
+	/** 
+	 * This method fill the material list.
+	 * @param fileName the with data.
+	 * @throws Exception The exception.
+	 */
+	@SuppressWarnings("unchecked")
+	public void fillMaterialsListFromFile(String fileName) throws Exception {
+		// All the classes which will be instantiated are declared here
+		Material mat;
+
+		// ***********************************************************************************************************
+		// do a xml schema validation with sax.
+		// see: http://www.herongyang.com/xml/xsd_validation.html
+		// or see: http://www.oracle.com/technology/pub/articles/vohra_xmlschema.html
+		// ***********************************************************************************************************			
+		try {
+			// getting the root element: "Insane"
+			OMElement root = readXmlFile(fileName);
+			PersistenceAsXML.fileName = fileName;
+
+			// ns= main namespace: needed when finding getFirstChildWithName;
+			String ns = root.getNamespace().getNamespaceURI();
+			String text;
+
+			OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
+			OMElement xmlElement;
 
 			// ***TAGS FOR MATERIALS DATA INPUT***
 
@@ -1295,6 +1450,46 @@ public class PersistenceAsXML implements Persistence, Observer {
 					} // end of read each Material
 				} // end of while (materialListIter.hasNext())
 			} // end of MaterialListElement
+		} catch (Exception e) {
+			System.out.println("Erro fill material");
+		}
+
+	}
+
+	/** 
+	 * This method fill the cross sections list.
+	 * @param fileName the with data.
+	 * @throws Exception The exception.
+	 */
+	@SuppressWarnings("unchecked")
+	public void fillCrossSetionsListFromFile(String fileName) throws Exception {
+		// All the classes which will be instantiated are declared here
+		ContinuousPointModel cpm;
+
+		MaterialPoint degenerationPoint;
+
+		Degeneration dg;
+
+		ConstitutiveModel cm;
+
+		IVolume area;
+
+		// ***********************************************************************************************************
+		// do a xml schema validation with sax.
+		// see: http://www.herongyang.com/xml/xsd_validation.html
+		// or see: http://www.oracle.com/technology/pub/articles/vohra_xmlschema.html
+		// ***********************************************************************************************************			
+		try {
+			// getting the root element: "Insane"
+			OMElement root = readXmlFile(fileName);
+			PersistenceAsXML.fileName = fileName;
+
+			// ns= main namespace: needed when finding getFirstChildWithName;
+			String ns = root.getNamespace().getNamespaceURI();
+			String text;
+
+			OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
+			OMElement xmlElement;
 
 			// ***TAGS FOR CROSSSECTIONS DATA INPUT***
 
@@ -1324,7 +1519,9 @@ public class PersistenceAsXML implements Persistence, Observer {
 						} else {
 							throw new Exception("Invalid Degeneration Class");
 						}
+
 						dg.setOriginalLabel(degenerationNode.getAttributeValue(new QName(null, "label")).trim());
+
 						dg.setLabel(degenerationNode.getAttributeValue(new QName(null, "label")).trim());
 
 						// Read all the "<DegenerationPoint ...>"
@@ -1569,7 +1766,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 							}
 						} // end of Read "<radius ...>"
 
-						// Read "<material ...>"
+						// Read "<pmaterial ...>"
 						xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "MPmaterial"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
@@ -1591,14 +1788,51 @@ public class PersistenceAsXML implements Persistence, Observer {
 								for (int i = 0; i < nmp; i++) {
 									dg.add(new MicroplaneMaterialPoint(nmp, i, dg.getMaterial(), new MicroplaneConstModel(), new MicroplanePointModel()));
 								}
-							} 
+							}
 
-						} // end of Read "<material ...>"
+						} // end of Read "<pmaterial ...>"
 
 						model.add(dg);
 					} // end of each Degeneration
 				} // end of while (DegenerationListIter.hasNext())
-			} // end of DegenerationListElement
+			}
+		} catch (Exception e) {
+			System.out.println("Error fill Cross sections");
+		}
+	}
+
+	/** 
+	 * This method fill the elements list.
+	 * @param fileName the with data.
+	 * @throws Exception The exception.
+	 */
+	@SuppressWarnings("unchecked")
+	public void fillElementsListFromFile(String fileName) throws Exception {
+		// All the classes which will be instantiated are declared here
+		Element elm;
+
+		Shape shp;
+
+		AnalysisModel anl;
+
+		ConstitutiveModel cm;
+
+		// ***********************************************************************************************************
+		// do a xml schema validation with sax.
+		// see: http://www.herongyang.com/xml/xsd_validation.html
+		// or see: http://www.oracle.com/technology/pub/articles/vohra_xmlschema.html
+		// ***********************************************************************************************************			
+		try {
+			// getting the root element: "Insane"
+			OMElement root = readXmlFile(fileName);
+			PersistenceAsXML.fileName = fileName;
+
+			// ns= main namespace: needed when finding getFirstChildWithName;
+			String ns = root.getNamespace().getNamespaceURI();
+			String text;
+
+			OMElement modelElement = root.getFirstChildWithName(new QName(ns, "Model"));
+			OMElement xmlElement;
 
 			// ***TAGS FOR ELEMENTS DATA INPUT***
 			// Read "<ElementList ...>"
@@ -2077,6 +2311,51 @@ public class PersistenceAsXML implements Persistence, Observer {
 					} // end of each Element
 				} // end of while (ElementListIter.hasNext())
 			} // end of ElementListElement
+		} catch (Exception e) {
+			System.out.println("Error fill Elements list.");
+		}
+
+	}
+
+	/** 
+	 * This method fill the loadings.
+	 * @param fileName the with data.
+	 * @throws Exception The exception.
+	 */
+	@SuppressWarnings("unchecked")
+	public void fillLoadingsFromFile(String fileName) throws Exception {
+		// All the classes which will be instantiated are declared here
+		Node node;
+
+		Element elm;
+
+		Loading load;
+
+		LoadCombination loadComb;
+
+		ScalarFunction scalarFunction;
+
+		LoadCase loadCas;
+
+		PointLoad ptLoad;
+
+		ElementLoad elmLoad;
+
+		// ***********************************************************************************************************
+		// do a xml schema validation with sax.
+		// see: http://www.herongyang.com/xml/xsd_validation.html
+		// or see: http://www.oracle.com/technology/pub/articles/vohra_xmlschema.html
+		// ***********************************************************************************************************			
+		try {
+			// getting the root element: "Insane"
+			OMElement root = readXmlFile(fileName);
+			PersistenceAsXML.fileName = fileName;
+
+			// ns= main namespace: needed when finding getFirstChildWithName;
+			String ns = root.getNamespace().getNamespaceURI();
+			String text;
+
+			OMElement xmlElement;
 
 			// ***TAGS FOR LOADING DATA INPUT***
 			// Read "<LoadingList ...>"
@@ -2388,13 +2667,12 @@ public class PersistenceAsXML implements Persistence, Observer {
 					} // end of each LoadCombination
 				} // end of while (LoadCombinationIter.hasNext()) {
 			} // end of LoadCombinationsElement
-
 		} catch (Exception e) {
-			System.out.println("Error at the xml file.");
-			System.out.println(e.getLocalizedMessage());
-			throw new Exception("Error at the xml file.\n" + e.getLocalizedMessage());
+			System.out.println("Error fill loadings.");
 		}
 	}
+
+	//	***********************************************************************************************************
 
 	//	END OF FILLMODELFROMFILE**********************************************************
 
@@ -2404,41 +2682,40 @@ public class PersistenceAsXML implements Persistence, Observer {
 	 * Generates a XML file from the Insane Model Object.
 	 * The AXIOM (Axis2 api) is used to handle the creation of the xml.
 	 */
-	public void fillFileFromModel() {
+	public void fillFileFromModelInputData() {
+		fillFileFromSolution();
+		fillFileFromModelAtributes();
+		fillFileFromMaterial();
+		fillFileFromCrossSections();
+		fillFileFromNodesInputData();
+		fillFileFromElementsInputData();
+		fillFileFromLoadings();
+	}
 
+	/**
+	 * Generates a XML file from the Insane Model Object.
+	 * The AXIOM (Axis2 api) is used to handle the creation of the xml.
+	 */
+	public void fillFileFromModelOutputData() {
+		fillFileFromSolution();
+		fillFileFromModelAtributes();
+		fillFileFromMaterial();
+		fillFileFromCrossSections();
+		fillFileFromNodesOutputData();
+		fillFileFromElementsOutputData();
+		fillFileFromLoadings();
+	}
+
+	/**
+	 * This Method fill a xml file with solution data.
+	 */
+	public void fillFileFromSolution() {
 		try {
 			// Creating formator
 			DecimalFormat fmt = new DecimalFormat();
 			DecimalFormatSymbols fsym = new DecimalFormatSymbols();
 			fsym.setDecimalSeparator('.');
 			fmt.setDecimalFormatSymbols(fsym);
-
-			// All the objects which will be serializes are referenced here
-
-			Node node;
-			Element elm;
-			Material material;
-			MaterialPoint degenerationPoint;
-			MaterialPoint elemDegenerationPoint;
-			Degeneration dg;
-			LoadCase loadcase;
-			ScalarFunction scalarFunction;
-			LoadCombination lcomb;
-			Loading loading;
-			PointLoad ptLoad;
-			ElementLoad elLoad;
-
-			// creating the axiom factory
-			OMFactory fac = OMAbstractFactory.getOMFactory();
-
-			// creating a namespace
-			OMNamespace omNs = fac.createOMNamespace("http://www.dees.ufmg.br", "ns");
-
-			// Creating root element "Insane"
-			OMElement root = fac.createOMElement("Insane", null);
-			root.declareNamespace(omNs);
-			root.declareNamespace("http://www.w3.org/2001/XMLSchema-instance", "xsi");
-			root.addAttribute("xsi:schemaLocation", "http://www.dees.ufmg.br insane.xsd", null);
 
 			// ***SOLUTION TREE***
 
@@ -2587,9 +2864,9 @@ public class PersistenceAsXML implements Persistence, Observer {
 					elmSolution.addChild(elmNumericalDampingFactor);
 
 				}
-				
+
 				if (solution instanceof WilsonTheta) {
-					
+
 					// Creating element "ThetaFactor"
 					OMElement elmThetaFactor = fac.createOMElement("ThetaFactor", null);
 					elmThetaFactor.addChild(fac.createOMText(String.valueOf(((WilsonTheta) solution).getThetaFactor())));
@@ -2627,10 +2904,23 @@ public class PersistenceAsXML implements Persistence, Observer {
 
 			}
 
+			docOutput = root;
+
+		} catch (Exception e) {
+			System.out.println("Error fill file from solution!");
+		}
+
+	}
+
+	/**
+	 * This Method fill a xml file with model atributes data.
+	 */
+	public void fillFileFromModelAtributes() {
+		try {
 			// ***MODEL TREE***
 
 			// Creating element "Model"
-			OMElement elmModel = fac.createOMElement("Model", null);
+			elmModel = fac.createOMElement("Model", null);
 			elmModel.addAttribute("class", "" + model.getClass().getSimpleName(), null);
 			root.addChild(elmModel);
 
@@ -2643,6 +2933,32 @@ public class PersistenceAsXML implements Persistence, Observer {
 			OMElement elmGlobalAnalysisModel = fac.createOMElement("GlobalAnalysisModel", null);
 			elmGlobalAnalysisModel.addChild(fac.createOMText(String.valueOf(model.getGlobalAnalysisModel().getLabel())));
 			elmModel.addChild(elmGlobalAnalysisModel);
+
+			docOutput = root;
+
+		} catch (Exception e) {
+			System.out.println("Error fill file from model atributes");
+		}
+
+	}
+
+	/**
+	 * This Method fill a xml file with material data.
+	 */
+	public void fillFileFromMaterial() {
+
+		try {
+			// Creating formator
+			DecimalFormat fmt = new DecimalFormat();
+			DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+			fsym.setDecimalSeparator('.');
+			fmt.setDecimalFormatSymbols(fsym);
+
+			// All the objects which will be serializes are referenced here
+
+			Material material;
+
+			//OMElement elmModel = fac.createOMElement("Model", null);
 
 			// ***MATERIALS TREE***
 
@@ -3006,7 +3322,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 					elma3O.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicroplaneMaterial.A30))));
 					elmMaterial.addChild(elma3O);
 				}
-				
+
 				if (material.getMaterialValues().containsKey(MicroplaneMaterial.M)) {
 					// Creating element "m"
 					OMElement elmm = fac.createOMElement("m", null);
@@ -3015,6 +3331,31 @@ public class PersistenceAsXML implements Persistence, Observer {
 				}
 
 			}
+
+			docOutput = root;
+
+		} catch (Exception e) {
+			System.out.println("Error fill file from Material!");
+		}
+
+	}
+
+	/**
+	 * This Method fill a xml file with cross sections data.
+	 */
+	public void fillFileFromCrossSections() {
+
+		try {
+			// Creating formator
+			DecimalFormat fmt = new DecimalFormat();
+			DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+			fsym.setDecimalSeparator('.');
+			fmt.setDecimalFormatSymbols(fsym);
+
+			// All the objects which will be serializes are referenced here
+
+			MaterialPoint degenerationPoint;
+			Degeneration dg;
 
 			// ***DEGENERATIONS TREE***
 
@@ -3261,6 +3602,144 @@ public class PersistenceAsXML implements Persistence, Observer {
 			}
 			// End of creating elements "CrossSection"
 
+			docOutput = root;
+
+		} catch (Exception e) {
+			System.out.println("Error fill file from cross sections");
+		}
+
+	}
+
+	/**
+	 * This Method fill a xml file with nodes output data.
+	 */
+	public void fillFileFromNodesInputData() {
+
+		try {
+			// Creating formator
+			DecimalFormat fmt = new DecimalFormat();
+			DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+			fsym.setDecimalSeparator('.');
+			fmt.setDecimalFormatSymbols(fsym);
+
+			// All the objects which will be serializes are referenced here
+			Node node;
+
+			// ***NODES TREE***
+
+			// Creating element "NodeList"
+			OMElement elmNodeList = fac.createOMElement("NodeList", null);
+			elmModel.addChild(elmNodeList);
+
+			// Creating elements "Node"
+			ListIterator<Node> nodes = model.getNodesList().listIterator();
+			while (nodes.hasNext()) {
+				node = nodes.next();
+				OMElement elmNode = fac.createOMElement("Node", null);
+				elmNode.addAttribute("label", "" + node.getLabel(), null);
+				elmNodeList.addChild(elmNode);
+
+				// Creating elements "Coord"
+				OMElement elmCoord = fac.createOMElement("Coord", null);
+				fmt.applyPattern("###0.000");
+				elmCoord.addChild(fac.createOMText(String.valueOf(fmt.format(node.getPoint().getX()))));
+				elmCoord.addChild(fac.createOMText(" "));
+				elmCoord.addChild(fac.createOMText(String.valueOf(fmt.format(node.getPoint().getY()))));
+				elmCoord.addChild(fac.createOMText(" "));
+				elmCoord.addChild(fac.createOMText(String.valueOf(fmt.format(node.getPoint().getZ()))));
+				elmNode.addChild(elmCoord);
+
+				// Creating element "NodeValues"
+				OMElement elmNodeValues = fac.createOMElement("NodeValues", null);
+				elmNode.addChild(elmNodeValues);
+
+				// Creating elements "Restraints"
+				if (node.nodeValuesContainsKey(Node.RESTRAINTS)) {
+					OMElement elmRestraints = fac.createOMElement("Restraints", null);
+					for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
+						elmRestraints.addChild(fac.createOMText(String.valueOf(node.getNodeValues(Node.RESTRAINTS).getBooleanPointValue(i))));
+						if (i != node.getNumberOfDegreesOfFreedom() - 1) {
+							elmRestraints.addChild(fac.createOMText(" "));
+						}
+					}
+					elmNodeValues.addChild(elmRestraints);
+				}
+
+				// Creating element "Stiffness"
+				if (node.nodeValuesContainsKey(Node.COEFFICIENTS_C)) {
+					OMElement elmMySpring = fac.createOMElement("Stiffness", null);
+					fmt.applyPattern("0.000E00");
+					for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
+						elmMySpring.addChild(fac.createOMText(String.valueOf(fmt.format(node.getNodeValues(Node.COEFFICIENTS_C).getDoublePointValue(i)))));
+						if (i != node.getNumberOfDegreesOfFreedom() - 1) {
+							elmMySpring.addChild(fac.createOMText(" "));
+						}
+					}
+					elmNodeValues.addChild(elmMySpring);
+				}
+
+				// Creating element "Mass"
+				if (node.nodeValuesContainsKey(Node.COEFFICIENTS_A)) {
+					OMElement elmMyMass = fac.createOMElement("Mass", null);
+					fmt.applyPattern("0.000E00");
+					for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
+						elmMyMass.addChild(fac.createOMText(String.valueOf(fmt.format(node.getNodeValues(Node.COEFFICIENTS_A).getDoublePointValue(i)))));
+						if (i != node.getNumberOfDegreesOfFreedom() - 1) {
+							elmMyMass.addChild(fac.createOMText(" "));
+						}
+					}
+					elmNodeValues.addChild(elmMyMass);
+				}
+
+				// Creating element "Damping"
+				if (node.nodeValuesContainsKey(Node.COEFFICIENTS_B)) {
+					OMElement elmMyDamping = fac.createOMElement("Damping", null);
+					fmt.applyPattern("0.000E00");
+					for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
+						elmMyDamping.addChild(fac.createOMText(String.valueOf(fmt.format(node.getNodeValues(Node.COEFFICIENTS_B).getDoublePointValue(i)))));
+						if (i != node.getNumberOfDegreesOfFreedom() - 1) {
+							elmMyDamping.addChild(fac.createOMText(" "));
+						}
+					}
+					elmNodeValues.addChild(elmMyDamping);
+				}
+
+				// Creating elements "PreDisplacement"
+				if (node.nodeValuesContainsKey(Node.PRE_STATE_VARIABLE)) {
+					OMElement elmPreDisplacements = fac.createOMElement("PreDisplacements", null);
+					fmt.applyPattern("0.000E00");
+					for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
+						elmPreDisplacements.addChild(fac.createOMText(String.valueOf(fmt.format(node.getNodeValues(Node.PRE_STATE_VARIABLE).getDoublePointValue(i)))));
+						if (i != node.getNumberOfDegreesOfFreedom() - 1) {
+							elmPreDisplacements.addChild(fac.createOMText(" "));
+						}
+					}
+					elmNodeValues.addChild(elmPreDisplacements);
+				}
+			} // End of creating element "Node"
+
+			docOutput = root;
+
+		} catch (Exception e) {
+			System.out.println("Error fill file from nodes output data!");
+		}
+	}
+
+	/**
+	 * This Method fill a xml file with nodes output data.
+	 */
+	public void fillFileFromNodesOutputData() {
+
+		try {
+			// Creating formator
+			DecimalFormat fmt = new DecimalFormat();
+			DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+			fsym.setDecimalSeparator('.');
+			fmt.setDecimalFormatSymbols(fsym);
+
+			// All the objects which will be serializes are referenced here
+			Node node;
+
 			// ***NODES TREE***
 
 			// Creating element "NodeList"
@@ -3397,7 +3876,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 					}
 					elmNodeValues.addChild(elmVelocities);
 				}
-				
+
 				// Creating elements "Accelerations"
 				if (node.nodeValuesContainsKey(Node.DERIVED_STATE_VARIABLE)) {
 					OMElement elmAccelerations = fac.createOMElement("Accelerations", null);
@@ -3410,7 +3889,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 					}
 					elmNodeValues.addChild(elmAccelerations);
 				}
-				
+
 				if (!(solution instanceof ModalVibration)) {
 					// Creating elements "Reactions"
 					if (node.nodeValuesContainsKey(Node.UNKNOWN_DUAL_VARIABLE)) {
@@ -3425,8 +3904,30 @@ public class PersistenceAsXML implements Persistence, Observer {
 						elmNodeValues.addChild(elmReactions);
 					}
 				}
-			}
-			// End of creating element "Node"
+			} // End of creating element "Node"
+
+			docOutput = root;
+
+		} catch (Exception e) {
+			System.out.println("Error fill file from nodes output data!");
+		}
+
+	}
+
+	/**
+	 * This Method fill a xml file with nodes output data.
+	 */
+	public void fillFileFromElementsInputData() {
+		try {
+			// Creating formator
+			DecimalFormat fmt = new DecimalFormat();
+			DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+			fsym.setDecimalSeparator('.');
+			fmt.setDecimalFormatSymbols(fsym);
+
+			// All the objects which will be serializes are referenced here
+
+			Element elm;
 
 			// ***ELEMENTS TREE***
 
@@ -3466,17 +3967,148 @@ public class PersistenceAsXML implements Persistence, Observer {
 
 				// Creating DOM element "IntegrationOrder"
 				if (elm instanceof ParametricElement) {
-					OMElement elmIntegOrder = fac.createOMElement("IntegrationOrder", null);
 					int[] io = ((ParametricElement) elm).getIntegrationOrder();
 					if (io[0] != 0) {
+						OMElement elmIntegOrder = fac.createOMElement("IntegrationOrder", null);
 						for (int i = 0; i < io.length; i++) {
 							elmIntegOrder.addChild(fac.createOMText(String.valueOf(io[i])));
 							if (i != io.length - 1) {
 								elmIntegOrder.addChild(fac.createOMText(" "));
 							}
 						}
+						elmElement.addChild(elmIntegOrder);
 					}
-					elmElement.addChild(elmIntegOrder);
+				}
+
+				if (!(elm.getConstitutiveModel() == null)) {
+					// Creating element "ConstitutiveModel"
+					OMElement elmElementConstitutiveModel = fac.createOMElement("ConstitutiveModel", null);
+					elmElementConstitutiveModel.addChild(fac.createOMText(elm.getConstitutiveModel().getLabel()));
+					elmElement.addChild(elmElementConstitutiveModel);
+				}
+
+				// Creating element "ElementNodeValues"
+				OMElement elmNodeValues = fac.createOMElement("ElementNodeValues", null);
+				boolean existsElementNodeValues = false;
+				Iterator<ElementNode> enIter = elm.getIncidence().iterator();
+				while (enIter.hasNext()) {
+					ElementNode en = enIter.next();
+
+					// Creating element "Liberations"
+					if (en.elementNodeValuesContainsKey(ElementNode.LIBERATIONS)) {
+						existsElementNodeValues = true;
+						OMElement elmLiberations = fac.createOMElement("Liberations", null);
+						elmLiberations.addAttribute("node", "" + en.getLabel(), null);
+						PointValues pv = en.getElementNodeValues(ElementNode.LIBERATIONS);
+						for (int i = 0; i < pv.getSize(); i++) {
+							elmLiberations.addChild(fac.createOMText(String.valueOf(pv.getBooleanPointValue(i))));
+							if (i != pv.getSize() - 1) {
+								elmLiberations.addChild(fac.createOMText(" "));
+							}
+						}
+						elmNodeValues.addChild(elmLiberations);
+					}
+
+					// Creating element "ElmPreDisplacements"
+					if (en.elementNodeValuesContainsKey(ElementNode.ELEMENT_PRE_STATE_VARIABLE)) {
+						existsElementNodeValues = true;
+						OMElement elmElmPreDispl = fac.createOMElement("ElmPreDisplacements", null);
+						elmElmPreDispl.addAttribute("node", "" + en.getLabel(), null);
+						PointValues pv = en.getElementNodeValues(ElementNode.ELEMENT_PRE_STATE_VARIABLE);
+						for (int i = 0; i < pv.getSize(); i++) {
+							elmElmPreDispl.addChild(fac.createOMText(String.valueOf(pv.getDoublePointValue(i))));
+							if (i != pv.getSize() - 1) {
+								elmElmPreDispl.addChild(fac.createOMText(" "));
+							}
+						}
+						elmNodeValues.addChild(elmElmPreDispl);
+					}
+
+				}
+				if (existsElementNodeValues) {
+					elmElement.addChild(elmNodeValues);
+				}
+
+				// Creating element "ElmDegenerations"
+				OMElement elmElmDegenerations = fac.createOMElement("ElmDegenerations", null);
+				elmElmDegenerations.addChild(fac.createOMText(elm.getDegenerations().get(0).getOriginalLabel()));
+				elmElement.addChild(elmElmDegenerations);
+			}
+			// End of creating elements "Element"
+
+			docOutput = root;
+
+		} catch (Exception e) {
+			System.out.println("Error fill file from elements input data!");
+		}
+	}
+
+	/**
+	 * This Method fill a xml file with nodes output data.
+	 */
+	public void fillFileFromElementsOutputData() {
+		try {
+			// Creating formator
+			DecimalFormat fmt = new DecimalFormat();
+			DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+			fsym.setDecimalSeparator('.');
+			fmt.setDecimalFormatSymbols(fsym);
+
+			// All the objects which will be serializes are referenced here
+
+			Element elm;
+			MaterialPoint elemDegenerationPoint;
+			Degeneration dg;
+
+			// ***ELEMENTS TREE***
+
+			// Creating element "ElementList"
+			OMElement elmElementList = fac.createOMElement("ElementList", null);
+			elmModel.addChild(elmElementList);
+
+			// Creating elements "Element"
+			ListIterator<Element> elms = model.getElementsList().listIterator();
+			while (elms.hasNext()) {
+				elm = elms.next();
+				OMElement elmElement = fac.createOMElement("Element", null);
+				if (elm instanceof FrameElement) {
+					elmElement.addAttribute("class", "" + elm.getClass().getSimpleName(), null);
+				} else {
+					elmElement.addAttribute("class", "" + elm.getClass().getSuperclass().getSimpleName() + "." + elm.getClass().getSimpleName() + "." + elm.getShape().getClass().getSimpleName(), null);
+				}
+				elmElement.addAttribute("label", "" + elm.getLabel(), null);
+				elmElementList.addChild(elmElement);
+
+				// Creating element "Incidence"
+				OMElement elmIncidence = fac.createOMElement("Incidence", null);
+				ListIterator<ElementNode> elementNodes = elm.getIncidence().listIterator();
+				while (elementNodes.hasNext()) {
+					ElementNode en = elementNodes.next();
+					elmIncidence.addChild(fac.createOMText(String.valueOf(en.getNode().getLabel())));
+					if (elementNodes.hasNext()) {
+						elmIncidence.addChild(fac.createOMText(" "));
+					}
+					elmElement.addChild(elmIncidence);
+				}
+
+				// Creating element "AnalysisModel"
+				OMElement elmElementAnalysisModel = fac.createOMElement("AnalysisModel", null);
+				elmElementAnalysisModel.addChild(fac.createOMText(elm.getAnalysisModel().getLabel()));
+				elmElement.addChild(elmElementAnalysisModel);
+
+				// Creating DOM element "IntegrationOrder"
+				if (elm instanceof ParametricElement) {
+					int[] io = ((ParametricElement) elm).getIntegrationOrder();
+					if (io[0] != 0) {
+						OMElement elmIntegOrder = fac.createOMElement("IntegrationOrder", null);
+						for (int i = 0; i < io.length; i++) {
+							elmIntegOrder.addChild(fac.createOMText(String.valueOf(io[i])));
+							if (i != io.length - 1) {
+								elmIntegOrder.addChild(fac.createOMText(" "));
+							}
+						}
+						elmElement.addChild(elmIntegOrder);
+					}
 				}
 
 				if (!(elm.getConstitutiveModel() == null)) {
@@ -3693,16 +4325,46 @@ public class PersistenceAsXML implements Persistence, Observer {
 									}
 								}
 								elmElmDegeneration.addChild(elmSectionStress);
-
 							}
 
 						} // End of creating elements "Degeneration"
 					}
 					// End of creating elements "DegenerationList"
 				}
-
 			}
 			// End of creating elements "Element"
+
+			docOutput = root;
+
+		} catch (Exception e) {
+			System.out.println("Error fill file from elements!");
+		}
+	}
+
+	/**
+	 * This Method fill a xml file with loadings data.
+	 */
+	public void fillFileFromLoadings() {
+		try {
+			// Creating formator
+			DecimalFormat fmt = new DecimalFormat();
+			DecimalFormatSymbols fsym = new DecimalFormatSymbols();
+			fsym.setDecimalSeparator('.');
+			fmt.setDecimalFormatSymbols(fsym);
+
+			// All the objects which will be serializes are referenced here
+
+			Node node;
+			Element elm;
+			LoadCase loadcase;
+			ScalarFunction scalarFunction;
+			LoadCombination lcomb;
+			Loading loading;
+			PointLoad ptLoad;
+			ElementLoad elLoad;
+
+			ListIterator<Element> elms = model.getElementsList().listIterator();
+			ListIterator<Node> nodes = model.getNodesList().listIterator();
 
 			// ***LOADINGLIST TREE***
 
@@ -3934,7 +4596,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 			OMElement elmLoadCombinations = fac.createOMElement("LoadCombinations", null);
 			root.addChild(elmLoadCombinations);
 
-			lcomb = model.getLoadCombinationsList().get(loadCombinationCounter);
+			lcomb = model.getLoadCombinationsList().get(q);
 
 			// Creating DOM element "LoadCombination"
 			OMElement elmLoadCombination = fac.createOMElement("LoadCombination", null);
@@ -3954,18 +4616,13 @@ public class PersistenceAsXML implements Persistence, Observer {
 				elmLoadCase.addAttribute("scalarFunction", "" + loadcase.getScalarFunction().getLabel(), null);
 				elmLoadCombination.addChild(elmLoadCase);
 			}
-
 			// End of creating elements "LoadCombination"
 
 			docOutput = root;
-		} catch (Exception e) {
-			System.out.println("Problems creating the OMElement.");
-			System.out.println(e.getMessage());
-			System.exit(4);
-			// can't set the exception, because of update method.
-			// throw new Exception("Problems when coverting InsaneModel to OMElement.\n"+e.getLocalizedMessage());
-		}
 
+		} catch (Exception e) {
+			System.out.println("Fill file from Loadings");
+		}
 	}
 
 	// END OF FILLFILEFROMMODEL
@@ -4018,6 +4675,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 	 * @param arg object
 	 */
 	public void update(Observable o, Object arg) {
+		this.init();
 		Solver_XSD_WS.setEndTime(System.currentTimeMillis());
 		if (path.equals("")) {
 			File newdir0 = new File("RESULTS");
@@ -4027,9 +4685,9 @@ public class PersistenceAsXML implements Persistence, Observer {
 			if (newdir1.mkdir()) {
 			}
 			File newdir = new File(newdir1.getAbsolutePath() + File.separator + "XMLs");
-			if (newdir.mkdir()) {	
+			if (newdir.mkdir()) {
 			}
-			this.fillFileFromModel();
+			this.fillFileFromModelOutputData();
 
 			if (solution instanceof StaticEquilibriumPath) {
 				DecimalFormat fmt = new DecimalFormat();
@@ -4040,8 +4698,8 @@ public class PersistenceAsXML implements Persistence, Observer {
 				fmt.applyPattern("000");
 				this.serializeTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + solution.getLabel() + "-STEP-" + fmt.format(((DynamicEquilibriumPath) solution).getCurrentStep()) + ".xml");
 			} else if (solution instanceof SteadyState) {
-				this.serializeTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + solution.getLabel() + "-LoadComb" + (model.getLoadCombinationsList().get(loadCombinationCounter)).getLabel() + ".xml");
-				loadCombinationCounter++;
+				this.serializeTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + solution.getLabel() + "-LoadComb" + (model.getLoadCombinationsList().get(q)).getLabel() + ".xml");
+				q++;
 			} else if (solution instanceof ModalVibration) {
 				DecimalFormat fmt = new DecimalFormat();
 				fmt.applyPattern("000");
@@ -4072,7 +4730,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 			File newdir = new File(newdir2.getAbsolutePath() + File.separator + "XMLs");
 			if (newdir.mkdir()) {
 			}
-			this.fillFileFromModel();
+			this.fillFileFromModelOutputData();
 			if (solution instanceof StaticEquilibriumPath) {
 				fmt = new DecimalFormat();
 				fmt.applyPattern("000");
@@ -4082,8 +4740,8 @@ public class PersistenceAsXML implements Persistence, Observer {
 				fmt.applyPattern("000");
 				this.serializeTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + fileName + "-STEP-" + fmt.format(((DynamicEquilibriumPath) solution).getCurrentStep()) + ".xml");
 			} else if (solution instanceof SteadyState) {
-				this.serializeTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + fileName + "-LoadComb" + (model.getLoadCombinationsList().get(loadCombinationCounter)).getLabel() + ".xml");
-				loadCombinationCounter++;
+				this.serializeTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + fileName + "-LoadComb" + (model.getLoadCombinationsList().get(q)).getLabel() + ".xml");
+				q++;
 			} else if (solution instanceof ModalVibration) {
 				fmt = new DecimalFormat();
 				fmt.applyPattern("000");
