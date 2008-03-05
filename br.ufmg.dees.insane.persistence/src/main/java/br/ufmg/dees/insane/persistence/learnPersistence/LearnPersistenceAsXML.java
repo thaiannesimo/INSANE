@@ -112,7 +112,7 @@ public class LearnPersistenceAsXML implements Persistence, Observer {
 	 * Generates a XML file from the Insane Model Object.
 	 * The AXIOM (Axis2 api) is used to handle the creation of the xml.
 	 */
-	public void fillFileFromModel() {
+	public void fillFileFromModelOutputData() {
 		try {
 			// Creating formator
 			DecimalFormat fmt = new DecimalFormat();

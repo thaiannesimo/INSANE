@@ -64,6 +64,7 @@ public class SolverClass implements Runnable {
 		try {
 			Thread.sleep(500);
 			Assembler a = new FemAssembler();
+			p.init();
 			a.setModel(p.getModel());
 			p.getModel().addObserver(p);
 			p.getModel().addObserver(o);

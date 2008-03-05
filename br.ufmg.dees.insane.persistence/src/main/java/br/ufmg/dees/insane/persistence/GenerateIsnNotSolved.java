@@ -48,7 +48,7 @@ public class GenerateIsnNotSolved {
 			o.setModel(p.getModel());
 			o.setSolution(p.getSolution());
 			PersistenceAsInsane.setFileName(isnFileName);
-			o.fillFileFromModel();
+			o.fillFileFromModelOutputData();
 		} catch (Exception e) {			
 			throw new Exception("ERROR at persistence.generateISN " + e.getLocalizedMessage());
 		}

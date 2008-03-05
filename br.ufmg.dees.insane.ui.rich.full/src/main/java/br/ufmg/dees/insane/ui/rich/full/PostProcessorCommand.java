@@ -25,41 +25,20 @@
  */
 package br.ufmg.dees.insane.ui.rich.full;
 
-import java.util.Iterator;
-import java.util.ResourceBundle;
-
 import javax.swing.JOptionPane;
 
-import br.ufmg.dees.insane.assembler.Assembler;
-import br.ufmg.dees.insane.assembler.FemAssembler;
 import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.ModelList;
 import br.ufmg.dees.insane.model.femModel.FemModel;
-import br.ufmg.dees.insane.model.femModel.load.LoadCombination;
 import br.ufmg.dees.insane.model.postp.PostpModel;
-import br.ufmg.dees.insane.model.postp.StepPostp;
-import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
 import br.ufmg.dees.insane.parser.FemModelToPostpModel;
 import br.ufmg.dees.insane.parser.ParserState;
-import br.ufmg.dees.insane.persistence.PersistenceAsInsane;
-import br.ufmg.dees.insane.persistence.PersistenceAsXML;
 import br.ufmg.dees.insane.persistence.StepModel;
-import br.ufmg.dees.insane.solution.AccelerationSuperposition;
-import br.ufmg.dees.insane.solution.DisplacementSuperposition;
-import br.ufmg.dees.insane.solution.EquilibriumPath;
-import br.ufmg.dees.insane.solution.ModalVibration;
-import br.ufmg.dees.insane.solution.NewmarkBeta;
 import br.ufmg.dees.insane.solution.Solution;
-import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
-import br.ufmg.dees.insane.solution.SteadyState;
-import br.ufmg.dees.insane.solution.WilsonTheta;
-import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.controller.PostpController;
-import br.ufmg.dees.insane.ui.rich.postp.view.LoadingSplashScreen;
-import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 
 /**
  * This command calls a dialog to set processor parameters. from the Geometric
@@ -72,11 +51,11 @@ import br.ufmg.dees.insane.ui.rich.postp.view.PostpViewState;
 
 public class PostProcessorCommand implements Command {
 
-	private InternalInterfacePostp intFrame;
+	//private InternalInterfacePostp intFrame;
 	private InsaneInterface frame;
 	private PostpModel postpModelMesh;
 
-	private ResourceBundle bundle;
+	//private ResourceBundle bundle;
 
 	/**
 	 * This constructor receives frame.

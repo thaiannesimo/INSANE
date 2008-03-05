@@ -90,6 +90,7 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.command.ElementAttributesCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ElementLineLoadsCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ElementPointLoadsCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ExitCommand;
+import br.ufmg.dees.insane.ui.rich.mesh.view.command.ExportXMLCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.FramedElemAttrCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.FramedLineLoadsCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.HideSelectedCommand;
@@ -493,6 +494,10 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	private static CmdButton	btnCheckData           = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Settings16.gif")));
 	private static CmdButton	btnBuildFem            = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Model16.gif")));
 
+	private Command exportCmd = new ExportXMLCommand(this);
+	private static CmdButton	btnExportXMLFem            = new CmdButton("E");
+	
+	
 // *****************************************************************************
 
 	/**
@@ -1617,6 +1622,12 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 		btnBuildFem.removeListeners();
 		btnBuildFem.setCommand(cmdBuildFemModel);
 		btnBuildFem.addActionListener(this);
+		
+		modelToolBar.add(btnExportXMLFem);
+		setDimensionButtons(btnExportXMLFem);
+		btnExportXMLFem.removeListeners();
+		btnExportXMLFem.setCommand(exportCmd);
+		btnExportXMLFem.addActionListener(this);
 		
 		this.updateMenuAndToolBarModel();
 		

@@ -479,7 +479,7 @@
                 <xs:element maxOccurs="unbounded" minOccurs="0" ref="VolumeLoad"/>
                 <xs:element maxOccurs="unbounded" minOccurs="0" ref="ThermalLoad"/>
             </xs:sequence>
-            <xs:attribute name="label" type="xs:integer" use="required"/>
+            <xs:attribute name="label" type="xs:string" use="required"/>
         </xs:complexType>
     </xs:element>
     <xs:element name="NodeLoad">
@@ -589,7 +589,7 @@
     </xs:element>
     <xs:element name="LoadCase">
         <xs:complexType>
-            <xs:attribute name="loading" type="xs:double" use="required"/>
+            <xs:attribute name="loading" type="xs:string" use="required"/>
             <xs:attribute name="inc" type="xs:boolean" use="required"/>
             <xs:attribute name="scalarFunction" type="xs:string" use="required"/>
         </xs:complexType>

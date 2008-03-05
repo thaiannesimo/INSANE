@@ -300,7 +300,7 @@ public class PostpPersistenceAsXML implements Persistence, Observer {
 
 	/** {@inheritDoc} */
 	@Override
-	public void fillFileFromModel() {
+	public void fillFileFromModelOutputData() {
 
 		try {
 			DocumentBuilder builder = DocumentBuilderFactory.newInstance().newDocumentBuilder();
@@ -478,11 +478,11 @@ public class PostpPersistenceAsXML implements Persistence, Observer {
 		newdir1.mkdir();
 		File newdir = new File(newdir1.getAbsolutePath() + File.separator + "XMLs");
 		newdir.mkdir();
-		this.fillFileFromModel();
+		this.fillFileFromModelOutputData();
 
 		File newdir2 = new File(newdir1.getAbsolutePath() + File.separator + "XMLs");
 		newdir2.mkdir();
-		this.fillFileFromModel();
+		this.fillFileFromModelOutputData();
 		this.serializeDOMTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + "Result-" + stepPostp.getLabel() + ".xml");
 
 	}

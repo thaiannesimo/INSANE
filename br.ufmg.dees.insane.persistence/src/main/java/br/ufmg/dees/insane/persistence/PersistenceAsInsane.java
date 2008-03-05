@@ -131,7 +131,7 @@ public class PersistenceAsInsane implements Persistence, Observer {
 
 	/** {@inheritDoc} */
 	@Override
-	public void fillFileFromModel() {
+	public void fillFileFromModelOutputData() {
 		try {
 			FileOutputStream serialStream = new FileOutputStream(fileName);
 			ObjectOutputStream stream = new ObjectOutputStream(serialStream);
@@ -189,7 +189,7 @@ public class PersistenceAsInsane implements Persistence, Observer {
 				fileName = newdir1.getAbsolutePath() + File.separator + simpleName + "-MODE-" + fmt.format(((ModalVibration) solution).getCurrentMode()) + ".isn";
 			}
 
-			this.fillFileFromModel();
+			this.fillFileFromModelOutputData();
 		} else {
 			File newdirPath = new File(path);
 			if (newdirPath.mkdir()) {
@@ -238,7 +238,7 @@ public class PersistenceAsInsane implements Persistence, Observer {
 				fileName = newdir.getAbsolutePath() + File.separator + simpleName + "-MODE-" + fmt.format(((ModalVibration) solution).getCurrentMode()) + ".isn";
 			}
 
-			this.fillFileFromModel();
+			this.fillFileFromModelOutputData();
 		}
 	}
 

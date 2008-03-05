@@ -523,7 +523,7 @@ public class ReportDialog extends JDialog implements ActionListener {
 				learnPersist.setReportModelStiffness(modelStiffnessMatrixCheckBox.isSelected());
 				learnPersist.setReportModelEquilibrium(modelEquilibriumCheckBox.isSelected());
 				
-				learnPersist.fillFileFromModel();
+				learnPersist.fillFileFromModelOutputData();
 				
 				learnPersist.serializeTreeIntoXMLDocument(fileChooser.getSelectedFile().toString());
 				

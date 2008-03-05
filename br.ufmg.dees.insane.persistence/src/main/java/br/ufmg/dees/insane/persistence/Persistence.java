@@ -46,6 +46,6 @@ public interface Persistence {
 	 * Builds the File from the Model.
 	 * @throws Exception An Exception canbe thrown
 	 */
-	public abstract void fillFileFromModel() throws Exception;
+	public abstract void fillFileFromModelOutputData() throws Exception;
 
 }
