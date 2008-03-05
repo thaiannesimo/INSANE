@@ -23,7 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-package br.ufmg.dees.insane.util.imodal;
+package br.ufmg.dees.insane.util.eigenvalueSolver;
 
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
@@ -33,7 +33,7 @@ import br.ufmg.dees.insane.util.IVector;
  * @author Leibnitz Germanio, Roque Pitangueira, Flavio Fonseca
  * @since February 2005, last modified September 2007
  */
-public class IIIModal extends IModal implements java.io.Serializable {
+public class InverseIteration extends EigenvalueSolver implements java.io.Serializable {
 
 	private static final long serialVersionUID = 1L;
 

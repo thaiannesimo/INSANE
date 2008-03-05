@@ -30,7 +30,7 @@ import java.util.Iterator;
 import br.ufmg.dees.insane.model.femModel.load.LoadCombination;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
-import br.ufmg.dees.insane.util.imodal.IModal;
+import br.ufmg.dees.insane.util.eigenvalueSolver.EigenvalueSolver;
 import br.ufmg.dees.insane.util.numericalIntegration.GaussPoint;
 import br.ufmg.dees.insane.util.numericalIntegration.IntegrationPoint;
 
@@ -44,7 +44,7 @@ public abstract class ModeSuperposition extends DynamicEquilibriumPath implement
 	private static final long serialVersionUID = 1L;
 
 	/**The modal problem of this solution.*/
-	private IModal myModal;
+	private EigenvalueSolver myModal;
 	
 	/**The principal displacements of this solution.*/
 	private IVector principalDisplacements;
@@ -564,13 +564,13 @@ public abstract class ModeSuperposition extends DynamicEquilibriumPath implement
 
 	/** {@inheritDoc} */
 	@Override
-	public IModal getModalSolver() {
+	public EigenvalueSolver getModalSolver() {
 		return myModal;
 	}
 
 	/** {@inheritDoc} */
 	@Override
-	public void setModalSolver(IModal aux) {
+	public void setModalSolver(EigenvalueSolver aux) {
 		myModal = aux;
 	}
 
@@ -601,14 +601,14 @@ public abstract class ModeSuperposition extends DynamicEquilibriumPath implement
 	/**
 	 * @return the myModal
 	 */
-	public IModal getMyModal() {
+	public EigenvalueSolver getMyModal() {
 		return myModal;
 	}
 
 	/**
 	 * @param myModal the myModal to set
 	 */
-	public void setMyModal(IModal myModal) {
+	public void setMyModal(EigenvalueSolver myModal) {
 		this.myModal = myModal;
 	}
 

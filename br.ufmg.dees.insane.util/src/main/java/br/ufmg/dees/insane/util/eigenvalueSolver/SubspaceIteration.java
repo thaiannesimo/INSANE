@@ -23,7 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-package br.ufmg.dees.insane.util.imodal;
+package br.ufmg.dees.insane.util.eigenvalueSolver;
 
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
@@ -33,12 +33,12 @@ import br.ufmg.dees.insane.util.IVector;
  * @author Leibnitz Germanio, Roque Pitangueira, Flavio Fonseca
  * @since February 2005, last September 2007
  */
-public class ISIModal extends IModal implements java.io.Serializable {
+public class SubspaceIteration extends EigenvalueSolver implements java.io.Serializable {
 
 	private static final long serialVersionUID = 1L;
 
 	/** The Inverse Iteration problem of this Subspace problem. */
-	private final IIIModal myIIIModal = new IIIModal();
+	private final InverseIteration invIter = new InverseIteration();
 
 	/** The extended subspace number of modes. */
 	private int extendedNumOfModes;
@@ -83,28 +83,28 @@ public class ISIModal extends IModal implements java.io.Serializable {
 			sb.mulTransposeLeft(this.getPhi(), aux);
 
 			// Creates an instance of the Inverse Iteration Modal to obtain the inverse iteration solution
-			this.myIIIModal.setModalProblem(sa, sb);
-			this.myIIIModal.setNumOfModes(extendedNumOfModes);
-			this.myIIIModal.setPrecision(this.getPrecision());
+			this.invIter.setModalProblem(sa, sb);
+			this.invIter.setNumOfModes(extendedNumOfModes);
+			this.invIter.setPrecision(this.getPrecision());
 
-			myIIIModal.modalSolver();
-			aux = new IMatrix(myIIIModal.getEigenVectors());
-			q.set(myIIIModal.getEigenVectors());
+			invIter.modalSolver();
+			aux = new IMatrix(invIter.getEigenVectors());
+			q.set(invIter.getEigenVectors());
 
-			calculatedPrecision = Math.abs((this.getLambda().getElement(0) - myIIIModal.getEigenValues().getElement(0)) / this.getLambda().getElement(0));
+			calculatedPrecision = Math.abs((this.getLambda().getElement(0) - invIter.getEigenValues().getElement(0)) / this.getLambda().getElement(0));
 			for (int i = 1; i < extendedNumOfModes; i++) {
-				if (calculatedPrecision < Math.abs((this.getLambda().getElement(i) - myIIIModal.getEigenValues().getElement(i)) / this.getLambda().getElement(i))) {
-					calculatedPrecision = Math.abs((this.getLambda().getElement(i) - myIIIModal.getEigenValues().getElement(i)) / this.getLambda().getElement(i));
+				if (calculatedPrecision < Math.abs((this.getLambda().getElement(i) - invIter.getEigenValues().getElement(i)) / this.getLambda().getElement(i))) {
+					calculatedPrecision = Math.abs((this.getLambda().getElement(i) - invIter.getEigenValues().getElement(i)) / this.getLambda().getElement(i));
 				}
 			}
 
-			this.getLambda().set(myIIIModal.getEigenValues());
+			this.getLambda().set(invIter.getEigenValues());
 			aux = new IMatrix(this.getPhi());
 			this.getPhi().mul(aux, q);
 		}
 
 		for (int i = 0; i < extendedNumOfModes; i++) {
-			this.getLambda().setElement(i, myIIIModal.getEigenValues().getElement(i) + this.getSpectralShift());
+			this.getLambda().setElement(i, invIter.getEigenValues().getElement(i) + this.getSpectralShift());
 		}
 
 		this.getPhi().trim(this.getA().getNumRow(), this.getNumOfModes());

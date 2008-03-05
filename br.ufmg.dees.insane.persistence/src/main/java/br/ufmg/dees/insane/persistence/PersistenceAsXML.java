@@ -218,9 +218,9 @@ import br.ufmg.dees.insane.solution.step.Step;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.IVector;
 import br.ufmg.dees.insane.util.IVolume;
+import br.ufmg.dees.insane.util.eigenvalueSolver.InverseIteration;
+import br.ufmg.dees.insane.util.eigenvalueSolver.SubspaceIteration;
 import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
-import br.ufmg.dees.insane.util.imodal.IIIModal;
-import br.ufmg.dees.insane.util.imodal.ISIModal;
 import br.ufmg.dees.insane.util.pointValues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointValues.PointValues;
@@ -531,9 +531,9 @@ public class PersistenceAsXML implements Persistence, Observer {
 			xmlElement = solElement.getFirstChildWithName(new QName(ns, "ModalProblem"));
 			if (!(xmlElement == null)) {
 				if ((xmlElement.getAttributeValue(new QName(null, "type"))).trim().equals("InverseIteration")) {
-					((ModalSolution) solution).setModalSolver(new IIIModal());
+					((ModalSolution) solution).setModalSolver(new InverseIteration());
 				} else if ((xmlElement.getAttributeValue(new QName(null, "type"))).trim().equals("SubspaceIteration")) {
-					((ModalSolution) solution).setModalSolver(new ISIModal());
+					((ModalSolution) solution).setModalSolver(new SubspaceIteration());
 				} else {
 					throw new Exception("Invalid IterationType Class");
 				}
@@ -2601,13 +2601,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 
 				// Creating element "ModalProblem"
 				OMElement elmModalProblem = fac.createOMElement("ModalProblem", null);
-				String txt = "";
-				if (((ModalSolution) solution).getModalSolver() instanceof ISIModal) {
-					txt = "SubspaceIteration";
-				} else if (((ModalSolution) solution).getModalSolver() instanceof IIIModal) {
-					txt = "InverseIteration";
-				}
-				elmModalProblem.addAttribute("type", "" + txt, null);
+				elmModalProblem.addAttribute("type", "" + ((ModalSolution) solution).getModalSolver().getClass().getSimpleName(), null);
 				elmSolution.addChild(elmModalProblem);
 
 				// Creating element "Precision"

@@ -33,7 +33,7 @@ import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.model.femModel.load.LoadCombination;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
-import br.ufmg.dees.insane.util.imodal.IModal;
+import br.ufmg.dees.insane.util.eigenvalueSolver.EigenvalueSolver;
 
 /**
  * This Solution solves the eigenvalue problem for a vibration modal problem.
@@ -46,7 +46,7 @@ public class ModalVibration extends Observable implements Solution, ModalSolutio
 
 	private Assembler assembler;
 	private String label;
-	private IModal modalSolver;
+	private EigenvalueSolver modalSolver;
 	private LoadCombination loadCombination;
 
 	/**The current mode.*/
@@ -119,13 +119,13 @@ public class ModalVibration extends Observable implements Solution, ModalSolutio
 
 	/** {@inheritDoc} */
 	@Override
-	public IModal getModalSolver() {
+	public EigenvalueSolver getModalSolver() {
 		return modalSolver;
 	}
 
 	/** {@inheritDoc} */
 	@Override
-	public void setModalSolver(IModal modSolver) {
+	public void setModalSolver(EigenvalueSolver modSolver) {
 		this.modalSolver = modSolver;
 	}
 

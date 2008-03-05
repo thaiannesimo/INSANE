@@ -26,7 +26,7 @@
 package br.ufmg.dees.insane.solution;
 
 import br.ufmg.dees.insane.util.IVector;
-import br.ufmg.dees.insane.util.imodal.IModal;
+import br.ufmg.dees.insane.util.eigenvalueSolver.EigenvalueSolver;
 
 /** 
  * An interface defining a modal solution.
@@ -39,13 +39,13 @@ public interface ModalSolution {
 	 * Returns the modal solver.
 	 * @return the modalSolver
 	 */
-	public IModal getModalSolver();
+	public EigenvalueSolver getModalSolver();
 
 	/**
 	 * Sets the modal solver.
 	 * @param modalSolver the modalSolver to set
 	 */
-	public void setModalSolver(IModal modalSolver);
+	public void setModalSolver(EigenvalueSolver modalSolver);
 
 	/**
 	 * Returns the natural frequencies.

@@ -23,7 +23,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-package br.ufmg.dees.insane.util.imodal;
+package br.ufmg.dees.insane.util.eigenvalueSolver;
 
 import java.io.Serializable;
 
@@ -35,7 +35,7 @@ import br.ufmg.dees.insane.util.IVector;
  * @author Leibnitz Germanio, Roque Pitangueira
  * @since February 2005
  */
-public abstract class IModal implements Serializable, Cloneable {
+public abstract class EigenvalueSolver implements Serializable, Cloneable {
 	
 	/** A vector to store the eigenvalues. */
 	private IVector lambda;
