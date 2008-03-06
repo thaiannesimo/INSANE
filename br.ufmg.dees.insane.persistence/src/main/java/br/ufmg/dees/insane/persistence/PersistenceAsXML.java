@@ -2684,7 +2684,9 @@ public class PersistenceAsXML implements Persistence, Observer {
 	 */
 	public void fillFileFromModelInputData() {
 		fillFileFromSolution();
-		fillFileFromModelAtributes();
+		fillFileFromModelTree();
+		fillFileFromProblemDriver();
+		fillFileFromGlobalAnalysisModel();
 		fillFileFromMaterial();
 		fillFileFromCrossSections();
 		fillFileFromNodesInputData();
@@ -2698,7 +2700,9 @@ public class PersistenceAsXML implements Persistence, Observer {
 	 */
 	public void fillFileFromModelOutputData() {
 		fillFileFromSolution();
-		fillFileFromModelAtributes();
+		fillFileFromModelTree();
+		fillFileFromProblemDriver();
+		fillFileFromGlobalAnalysisModel();
 		fillFileFromMaterial();
 		fillFileFromCrossSections();
 		fillFileFromNodesOutputData();
@@ -2915,7 +2919,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 	/**
 	 * This Method fill a xml file with model atributes data.
 	 */
-	public void fillFileFromModelAtributes() {
+	public void fillFileFromModelTree() {
 		try {
 			// ***MODEL TREE***
 
@@ -2923,11 +2927,39 @@ public class PersistenceAsXML implements Persistence, Observer {
 			elmModel = fac.createOMElement("Model", null);
 			elmModel.addAttribute("class", "" + model.getClass().getSimpleName(), null);
 			root.addChild(elmModel);
+			
+			docOutput = root;
 
+		} catch (Exception e) {
+			System.out.println("Error fill file from model atributes");
+		}
+
+	}
+
+	/**
+	 * This Method fill a xml file with model atributes data.
+	 */
+	public void fillFileFromProblemDriver() {
+		try {
+			
 			// Creating element "ProblemDriver"
 			OMElement elmProblemDriver = fac.createOMElement("ProblemDriver", null);
 			elmProblemDriver.addChild(fac.createOMText(String.valueOf(model.getProblemDriver().getClass().getSimpleName())));
 			elmModel.addChild(elmProblemDriver);
+
+			docOutput = root;
+
+		} catch (Exception e) {
+			System.out.println("Error fill file from model atributes");
+		}
+
+	}
+	
+	/**
+	 * This Method fill a xml file with model atributes data.
+	 */
+	public void fillFileFromGlobalAnalysisModel() {
+		try {
 
 			// Creating element "GlobalAnalysisModel"
 			OMElement elmGlobalAnalysisModel = fac.createOMElement("GlobalAnalysisModel", null);

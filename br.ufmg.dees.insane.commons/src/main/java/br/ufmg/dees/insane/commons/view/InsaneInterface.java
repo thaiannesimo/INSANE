@@ -70,6 +70,7 @@ public class InsaneInterface extends Interface {
 
 	private ImportSettings importSettings;
 	private StepModel stepModel;
+	private boolean isSolved = false;
 	
 	
 	// Commands
@@ -812,6 +813,20 @@ public class InsaneInterface extends Interface {
 	 */
 	public void setStepModel(StepModel stepModel) {
 		this.stepModel = stepModel;
+	}
+
+	/**The method return the isSolved.
+	 * @return the isSolved
+	 */
+	public boolean isSolved() {
+		return isSolved;
+	}
+
+	/**The method sets the boolean.
+	 * @param isSolved the isSolved to set
+	 */
+	public void setSolved(boolean isSolved) {
+		this.isSolved = isSolved;
 	}
 
 }

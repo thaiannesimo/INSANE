@@ -275,7 +275,7 @@ public class ProcessorCommand implements Command {
 			String msg = bundle.getString("dlgProcessor_msg9");
 			frame.getStatusBar().addText(msg);
 			JOptionPane.showMessageDialog(frame, msg, bundle.getString("dlgInfoMsg"), JOptionPane.INFORMATION_MESSAGE);
-			
+			frame.setSolved(true);
 			intFrame.setFemModel(null);
 			intFrame.updateMenuAndToolBarModel();
 		}
