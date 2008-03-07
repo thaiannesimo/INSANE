@@ -275,7 +275,7 @@
                 <xs:element minOccurs="0" ref="GeometricProperties"/>
             </xs:choice>
             <xs:attribute name="class" type="xs:NCName" use="required"/>
-            <xs:attribute name="label" type="xs:NCName" use="required"/>
+            <xs:attribute name="label" type="xs:string" use="required"/>
         </xs:complexType>
     </xs:element>
     <xs:element name="Area" type="xs:string"/>
