@@ -248,7 +248,6 @@ public class DegenerationSettingsPanel extends SettingsPanel {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void approvedPerform() {
 		degenerationVisualizable.setLabelFontType((String) fontComboBox.getSelectedItem());
 

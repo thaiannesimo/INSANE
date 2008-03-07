@@ -456,7 +456,6 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void setInitialInterface() {
 		((LearnViewState) this.view.getViewState()).setDistort(true);
 		(this.view).getDrawingArea().setDistort(true);
@@ -494,7 +493,6 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public int getModule() {
 		return InsaneConstants.MODULE_PROCESSOR;
 	}
@@ -535,7 +533,6 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void setAllLabels(Locale currentLocale) {
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", currentLocale);
 
@@ -691,14 +688,12 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void actionPerformed(ActionEvent evt) {
 		CommandHolder obj = (CommandHolder) evt.getSource();
 		obj.getCommand().execute();
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public LearnView getView() {
 		return view;
 	}
@@ -716,7 +711,6 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	//	****************************************************************************
 
 	/** {@inheritDoc} */
-	@Override
 	public ArrayList<JMenu> getMenuList() {
 		ArrayList<JMenu> menus = new ArrayList<JMenu>();
 		menus.add(getMenuView());
@@ -1037,7 +1031,6 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	/** Inserts the Northern ToolBars.
 	 * @return tbs Northern ToolBars
 	 */
-	@Override
 	public ArrayList<JToolBar> getNorthToolBarList() {
 		return tbsNorth;
 	}
@@ -1045,7 +1038,6 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	/** Inserts the Eastern ToolBars.
 	 * @return tbs Eastern ToolBars
 	 */
-	@Override
 	public ArrayList<JToolBar> getEastToolBarList() {
 		return tbsEast;
 	}
@@ -1053,7 +1045,6 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	/** Inserts the Western ToolBars.
 	 * @return tbs Western ToolBars
 	 */
-	@Override
 	public ArrayList<JToolBar> getWestToolBarList() {
 		return tbsWest;
 	}
@@ -1693,7 +1684,6 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	}
 
 	/** Updates the status for the itemMenu Undo/Redo. */
-	@Override
 	public void setStateUndoRedo() {
 
 	}
@@ -1816,7 +1806,6 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		private String loadSelected;
 
 		/** {@inheritDoc} */
-		@Override
 		public void internalFrameActivated(InternalFrameEvent e) {
 			getOwner().getDesktop().setSelectedFrame(e.getInternalFrame());
 			if (firstTime) {
@@ -1830,17 +1819,14 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		}
 
 		/** {@inheritDoc} */
-		@Override
 		public void internalFrameClosed(InternalFrameEvent e) {
 		}
 
 		/** {@inheritDoc} */
-		@Override
 		public void internalFrameClosing(InternalFrameEvent e) {
 		}
 
 		/** {@inheritDoc} */
-		@Override
 		public void internalFrameDeactivated(InternalFrameEvent e) {
 			angIncrFieldLst = angIncrField.getValue();
 			isSolvedLst = isSolved;
@@ -1848,17 +1834,14 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		}
 
 		/** {@inheritDoc} */
-		@Override
 		public void internalFrameDeiconified(InternalFrameEvent e) {
 		}
 
 		/** {@inheritDoc} */
-		@Override
 		public void internalFrameIconified(InternalFrameEvent e) {
 		}
 
 		/** {@inheritDoc} */
-		@Override
 		public void internalFrameOpened(InternalFrameEvent e) {
 		}
 	}

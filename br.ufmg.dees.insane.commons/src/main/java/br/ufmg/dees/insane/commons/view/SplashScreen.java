@@ -168,13 +168,11 @@ public final class SplashScreen extends Window {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void update(Graphics g) {
 		paint(g);
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public synchronized void paint(Graphics g) {
 		Dimension size = getSize();
 
@@ -204,7 +202,6 @@ public final class SplashScreen extends Window {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void setLocale(Locale loc) {
 		currentLocale = loc;
 	}

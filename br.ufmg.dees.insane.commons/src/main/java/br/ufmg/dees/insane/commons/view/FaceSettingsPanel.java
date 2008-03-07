@@ -211,7 +211,6 @@ public class FaceSettingsPanel extends SettingsPanel {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void approvedPerform() {
 		faceVisualizable.setLabelFontType((String) fontComboBox.getSelectedItem());
 

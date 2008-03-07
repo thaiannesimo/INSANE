@@ -65,13 +65,11 @@ public class CmdToggleButton extends JToggleButton implements CommandHolder {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void setCommand(Command cmd) {
 		command = cmd;
 	}
 	
 	/** {@inheritDoc} */
-	@Override
 	public Command getCommand() {
 		return command;
 	}

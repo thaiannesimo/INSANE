@@ -159,7 +159,6 @@ public class AddPointsDialog extends JDialog implements ActionListener {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void actionPerformed(ActionEvent event) {
 		if (event.getSource().equals(addButton)) {
 			try {

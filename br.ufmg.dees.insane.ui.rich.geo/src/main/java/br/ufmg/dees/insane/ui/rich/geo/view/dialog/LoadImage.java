@@ -11,18 +11,17 @@ import java.net.URLClassLoader;
 /**
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 11/04/2007
- */ 
+ */
 public class LoadImage extends Canvas {
 
 	private static final long serialVersionUID = 1L;
 	private Image image;
 	private int width, height;
 
-//	****************************************************************************
+	//	****************************************************************************
 
-	public LoadImage(String imgNome)
-	{
-		URLClassLoader urlLoader = (URLClassLoader)this.getClass().getClassLoader();
+	public LoadImage(String imgNome) {
+		URLClassLoader urlLoader = (URLClassLoader) this.getClass().getClassLoader();
 		URL fileLoc = urlLoader.findResource("br/ufmg/dees/insane/images/" + imgNome);
 		image = Toolkit.getDefaultToolkit().getImage(fileLoc);
 
@@ -30,24 +29,18 @@ public class LoadImage extends Canvas {
 		traker.addImage(image, 0);
 		try {
 			traker.waitForID(0);
-		}
-		catch (Exception e){
+		} catch (Exception e) {
 			e.printStackTrace();
 		}
 
-		width  = image.getWidth(this);
+		width = image.getWidth(this);
 		height = image.getHeight(this);
-		setSize(width,height);
+		setSize(width, height);
 	}
 
-//	****************************************************************************
-
-	@Override
-	public void paint( Graphics g )
-	{
+	public void paint(Graphics g) {
 		g.drawImage(image, 0, 0, width, height, this);
 	}
-	
-//	****************************************************************************
-}
 
+	//	****************************************************************************
+}

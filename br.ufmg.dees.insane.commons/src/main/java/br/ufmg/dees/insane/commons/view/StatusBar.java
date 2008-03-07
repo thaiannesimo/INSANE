@@ -164,7 +164,6 @@ public class StatusBar extends JPanel implements InterfaceComponent {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void setAllLabels(Locale currentLocale) {
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichFull", currentLocale);
 		grid.setText(bundle.getString("gGrid"));

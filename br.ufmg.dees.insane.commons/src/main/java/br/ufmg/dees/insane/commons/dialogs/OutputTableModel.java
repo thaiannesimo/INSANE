@@ -111,13 +111,11 @@ public class OutputTableModel extends AbstractTableModel {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public String getColumnName(int c) {  
 		return columnNames[c];
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public Class< ? > getColumnClass(int c) {  
 		return cells[0][c].getClass();
 	}
@@ -138,13 +136,11 @@ public class OutputTableModel extends AbstractTableModel {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void setValueAt(Object obj, int r, int c) {
 		cells[r][c] = obj;
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public boolean isCellEditable(int r, int c)  {
 		return false;
 	}

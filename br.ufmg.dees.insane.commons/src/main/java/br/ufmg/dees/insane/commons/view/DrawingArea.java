@@ -284,7 +284,6 @@ public class DrawingArea extends PrintableGridCanvas {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void recompose() {
 		try {
 			this.getIView().getController().compose();
@@ -295,7 +294,6 @@ public class DrawingArea extends PrintableGridCanvas {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public synchronized void paintComponent(Graphics g) {
 		super.paintComponent(g);
 		Graphics2D g2 = (Graphics2D) g;
@@ -308,7 +306,6 @@ public class DrawingArea extends PrintableGridCanvas {
 
 
 	/** {@inheritDoc} */
-	@Override
 	public void mouseMoved(MouseEvent e) {
 		super.mouseMoved(e);
 		if (isRepainting()) {

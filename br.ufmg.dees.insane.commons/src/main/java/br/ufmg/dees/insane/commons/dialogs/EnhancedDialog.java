@@ -117,13 +117,11 @@ public abstract class EnhancedDialog extends JDialog {
 	class ContainerHandler extends ContainerAdapter {
 
 		/** {@inheritDoc} */
-		@Override
 		public void componentAdded(ContainerEvent evt) {
 			componentAdded(evt.getChild());
 		}
 
 		/** {@inheritDoc} */
-		@Override
 		public void componentRemoved(ContainerEvent evt) {
 			componentRemoved(evt.getChild());
 		}
@@ -168,7 +166,6 @@ public abstract class EnhancedDialog extends JDialog {
 	class KeyHandler extends KeyAdapter {
 
 		/** {@inheritDoc} */
-		@Override
 		public void keyPressed(KeyEvent evt) {
 			if (evt.isConsumed()) {
 				return;
@@ -205,7 +202,6 @@ public abstract class EnhancedDialog extends JDialog {
 	class WindowHandler extends WindowAdapter {
 
 		/** {@inheritDoc} */
-		@Override
 		public void windowClosing(WindowEvent evt) {
 			cancel();
 		}

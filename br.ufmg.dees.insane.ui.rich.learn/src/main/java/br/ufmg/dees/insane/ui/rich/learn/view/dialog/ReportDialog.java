@@ -398,7 +398,6 @@ public class ReportDialog extends JDialog implements ActionListener {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void actionPerformed(ActionEvent e) {
 		if (e.getSource().equals(elementsChangeButton) || e.getSource().equals(pointsChangeButton)) {
 			JList listHide = new JList();

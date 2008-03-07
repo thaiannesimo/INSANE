@@ -340,7 +340,6 @@ public class ElementLoadPanelSettings extends SettingsPanel {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void approvedPerform() {
 		elementLoadVisualizable.setLabelFontType((String) fontComboBox.getSelectedItem());
 		

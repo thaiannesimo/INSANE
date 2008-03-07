@@ -381,7 +381,6 @@ public class NodalLoadPanelSettings extends SettingsPanel {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void approvedPerform() {
 		nodalLoadVisualizable.setLabelFontType((String) fontComboBox.getSelectedItem());
 		

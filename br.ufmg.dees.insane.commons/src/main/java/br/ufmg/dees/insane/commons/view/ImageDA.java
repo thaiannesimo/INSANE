@@ -64,7 +64,6 @@ public class ImageDA extends JComponent {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void paintComponent(Graphics g) {
 		Rectangle me = new Rectangle();
 		me = this.getBounds();

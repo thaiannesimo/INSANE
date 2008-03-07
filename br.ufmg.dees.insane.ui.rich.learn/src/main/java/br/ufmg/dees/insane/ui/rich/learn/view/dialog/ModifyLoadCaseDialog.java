@@ -334,7 +334,6 @@ public class ModifyLoadCaseDialog extends JDialog implements ActionListener {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void actionPerformed(ActionEvent e) {
 
 		if (e.getSource() == btnOk) {

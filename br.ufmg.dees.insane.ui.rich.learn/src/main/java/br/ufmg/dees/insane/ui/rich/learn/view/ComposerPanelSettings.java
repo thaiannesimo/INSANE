@@ -174,7 +174,6 @@ public class ComposerPanelSettings extends SettingsPanel {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void approvedPerform() {
 		parent.getView().getController().getComposer(NodesComposer.NODES_COMPOSER).getVisualizable().setIsOn(nodesCheckBox.isSelected());
 

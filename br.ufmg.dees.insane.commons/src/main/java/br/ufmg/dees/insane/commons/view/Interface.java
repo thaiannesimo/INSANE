@@ -215,20 +215,17 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
 	public abstract void addOutputText(String str);
 
 	/** {@inheritDoc} */
-	@Override
 	public void actionPerformed(ActionEvent evt) {
 		CommandHolder obj = (CommandHolder) evt.getSource();
 		obj.getCommand().execute();
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void setLocale(Locale loc) {
 		currentLocale = loc;
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public Locale getLocale() {
 		return currentLocale;
 	}
@@ -410,7 +407,6 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
 	public abstract void addToolbar(JToolBar toolbars, int position);
 
 	/** {@inheritDoc} */
-	@Override
 	public void internalFrameActivated(InternalFrameEvent e) {
 		InternalInterface f = (InternalInterface) e.getInternalFrame();
 		f.getOwner().setActiveInternalFrame(f);
@@ -418,36 +414,30 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void internalFrameClosed(InternalFrameEvent e) {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void internalFrameClosing(InternalFrameEvent e) {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void internalFrameDeactivated(InternalFrameEvent e) {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void internalFrameDeiconified(InternalFrameEvent e) {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void internalFrameIconified(InternalFrameEvent e) {
 	}
 
 	/** {@inheritDoc} */
-	@Override	public void internalFrameOpened(InternalFrameEvent e) {
+    public void internalFrameOpened(InternalFrameEvent e) {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public JMenuBar getJMenuBar() {
 		return jMenuBar;
 	}

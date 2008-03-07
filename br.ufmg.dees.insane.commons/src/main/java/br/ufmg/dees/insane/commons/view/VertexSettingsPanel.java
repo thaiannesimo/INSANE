@@ -248,7 +248,6 @@ public class VertexSettingsPanel extends SettingsPanel {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void approvedPerform() {
 		vertexVisualizable.setLabelFontType((String) fontComboBox.getSelectedItem());
 

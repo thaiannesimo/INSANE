@@ -144,7 +144,6 @@ public class AxisPanelSettings extends SettingsPanel {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void approvedPerform() {
 		parent.getView().getController().getComposer("AXIS_COMPOSER").getVisualizable().setIsOn(visibleCheckBox.isSelected());
 

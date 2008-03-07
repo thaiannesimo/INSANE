@@ -271,7 +271,6 @@ public abstract class PrintableGridCanvas extends JComponent implements Printabl
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void paintComponent(Graphics g) {
 		Graphics2D g2 = (Graphics2D) g;
 

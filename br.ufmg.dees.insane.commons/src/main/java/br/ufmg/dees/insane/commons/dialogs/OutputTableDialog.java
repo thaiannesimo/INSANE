@@ -373,7 +373,6 @@ public final class OutputTableDialog extends TabbedDialog {
 	 * Method to be executed for the OK option.
 	 *
 	 */
-	@Override
 	public void approvedPerform() {
 		try {
 			this.setVisible(false);

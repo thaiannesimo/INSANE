@@ -338,7 +338,6 @@ public class PointsSettingsPanel extends SettingsPanel {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void approvedPerform() {
 		vertexVisualizable.setLabelFontType((String) fontComboBox.getSelectedItem());
 		

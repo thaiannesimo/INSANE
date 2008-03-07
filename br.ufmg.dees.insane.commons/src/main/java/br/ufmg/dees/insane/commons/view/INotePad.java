@@ -96,7 +96,6 @@ public class INotePad extends JFrame implements ActionListener {
 		super("New File - INotePad");
 		this.addWindowListener(new WindowAdapter() {
 
-			@Override
 			public void windowClosing(WindowEvent e) {
 				setVisible(false);
 				dispose();
@@ -436,7 +435,6 @@ public class INotePad extends JFrame implements ActionListener {
 	}
 	
 	/** {@inheritDoc} */
-	@Override
 	public void actionPerformed(ActionEvent e) {
 		if (e.getSource() == menuItemNew) {
 			newFile();
@@ -482,7 +480,6 @@ public class INotePad extends JFrame implements ActionListener {
 	public static void main(String[] args) {
 		Thread r = new Thread() {
 
-			@Override
 			public void run() {
 				window = new INotePad();
 				window.setVisible(true);

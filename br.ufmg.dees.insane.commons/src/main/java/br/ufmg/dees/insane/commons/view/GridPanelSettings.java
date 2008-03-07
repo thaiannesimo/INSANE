@@ -156,7 +156,6 @@ public class GridPanelSettings extends SettingsPanel {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void approvedPerform() {
 		parent.getView().getDrawingArea().setGridIncs(Double.parseDouble(widthDimensionTextField.getText()), Double.parseDouble(heightDimensionTextField.getText()));
 
