@@ -901,7 +901,6 @@ public class ElemPlanePointLoadsDialog extends JDialog implements ActionListener
 		}
 
 		/** {@inheritDoc} */
-		@Override
 		public boolean isCellEditable(int r, int c) {
 			if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg1"))) { // Viga
 				// Only Fy, Mz

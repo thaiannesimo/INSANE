@@ -215,7 +215,6 @@ public class ScaleColorsSettingsDialog extends JFrame {
 		rangeWidthJSlider.setValue(0);
 		rangeWidthJSlider.addChangeListener(new ChangeListener() {
 
-			@Override
 			public void stateChanged(ChangeEvent e) {
 				((PostpViewState) intFrame.getView().getViewState()).setRangeWidth(((rangeWidthJSlider.getValue()) * 6.5) / 100);
 				intFrame.getView().getDrawingArea().repaint();

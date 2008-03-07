@@ -384,7 +384,7 @@ public class ModelCrossSectionDialog extends JDialog implements ActionListener {
 		if (secIndex >= 0) {
 			MeshSection section = meshModel.getSectionsList().get(secIndex);
 
-			if (section.getType().equalsIgnoreCase(bundle.getString("dlgCrossSec_msg10"))) { //Genérica
+			if (section.getType().equalsIgnoreCase(bundle.getString("dlgCrossSec_msg10"))) { //Genï¿½rica
 				SectionGenericDialog dlg = new SectionGenericDialog(frame, meshModel, section);
 				if (dlg.getOptionButton() == 0) {
 					updateSectionTable();
@@ -506,7 +506,6 @@ public class ModelCrossSectionDialog extends JDialog implements ActionListener {
 			super.setColumnCount(nColumns);
 		}
 
-		@Override
 		public boolean isCellEditable(int row, int col) {
 			return false;
 		}

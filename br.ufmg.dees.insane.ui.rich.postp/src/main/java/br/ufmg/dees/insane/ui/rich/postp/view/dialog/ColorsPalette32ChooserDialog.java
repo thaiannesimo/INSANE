@@ -235,7 +235,6 @@ class ColorsPalete32Panel extends JPanel {
 	private static final long serialVersionUID = 1L;
 
 	/** {@inheritDoc} */
-	@Override
 	public void paintComponent(Graphics g) {
 		LinkedList<Color> palete = ColorsPalette.colorsPaletteFull32();
 		int deltaY = 0;
@@ -278,7 +277,6 @@ class Line32ColorsPanel extends JPanel {
 	private static final long serialVersionUID = 1L;
 
 	/** {@inheritDoc} */
-	@Override
 	public void paintComponent(Graphics g) {
 		g.setColor(Color.GRAY);
 		g.drawLine(0, 0, 1000, 0);

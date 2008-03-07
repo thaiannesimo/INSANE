@@ -913,7 +913,6 @@ public class ElementPointLoadsDialog extends JDialog implements ActionListener {
 		}
 
 		/** {@inheritDoc} */
-		@Override
 		public boolean isCellEditable(int r, int c) {
 			if (c == 1 || c == 2 || c == 3 || tableCellsEditable.contains(c)) {
 				return true;

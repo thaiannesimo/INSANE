@@ -209,7 +209,6 @@ public class ModelSelectionDialog extends SimpleDialog {
 	/**
 	 * This method is executed on OK button click.
 	 */
-	@Override
 	public void approvedPerform() {
 		try {
 

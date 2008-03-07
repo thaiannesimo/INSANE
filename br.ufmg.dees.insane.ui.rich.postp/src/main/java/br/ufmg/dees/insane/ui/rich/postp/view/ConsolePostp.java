@@ -71,7 +71,6 @@ public class ConsolePostp extends JInternalFrame implements Observer {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void update(Observable arg0, Object arg) {
 		cont++;
 		DecimalFormat fmt = new DecimalFormat();

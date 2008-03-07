@@ -139,14 +139,12 @@ public final class LoadingSplashScreen extends JProgressBar {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void update(Graphics g) {
 		paint(g);
 	}
 
 
 	/** {@inheritDoc} */
-	@Override
 	public synchronized void paint(Graphics g) {
 		Dimension size = getSize();
 

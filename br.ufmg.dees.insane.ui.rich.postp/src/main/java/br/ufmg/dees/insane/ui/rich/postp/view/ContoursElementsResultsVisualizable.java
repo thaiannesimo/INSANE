@@ -65,7 +65,6 @@ public class ContoursElementsResultsVisualizable implements Visualizable, Serial
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void setDefault() {
 
 	}
@@ -279,7 +278,6 @@ public class ContoursElementsResultsVisualizable implements Visualizable, Serial
 	}
 	
 	/** {@inheritDoc} */
-	@Override
 	public void setIsOn(boolean isOn) {
 		// TODO Auto-generated method stub
 

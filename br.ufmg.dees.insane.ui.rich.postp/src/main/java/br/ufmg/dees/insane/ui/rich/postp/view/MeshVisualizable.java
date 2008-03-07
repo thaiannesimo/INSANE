@@ -68,7 +68,6 @@ public class MeshVisualizable implements Visualizable, Serializable {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void setDefault() {
 
 	}

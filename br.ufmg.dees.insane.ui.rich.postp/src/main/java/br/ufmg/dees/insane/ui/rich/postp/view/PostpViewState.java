@@ -87,37 +87,31 @@ public class PostpViewState extends ViewState implements Serializable {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public Projection getProjection() {
 		return projection;
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void setProjection(Projection projection) {
 		this.projection = projection;
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public String getName() {
 		return name;
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void setName(String name) {
 		this.name = name;
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public String getPath() {
 		return path;
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void setPath(String path) {
 		this.path = path;
 	}

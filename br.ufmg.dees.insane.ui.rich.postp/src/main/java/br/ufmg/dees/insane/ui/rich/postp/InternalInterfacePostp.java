@@ -462,7 +462,6 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public int getModule() {
 		return InsaneConstants.MODULE_POSTPROCESSOR;
 	}
@@ -584,7 +583,6 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public ArrayList<JMenu> getMenuList() {
 		// Setting Menus
 		ArrayList<JMenu> menus = new ArrayList<JMenu>();
@@ -930,7 +928,6 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public ArrayList<JToolBar> getNorthToolBarList() {
 		// Setting tools
 		ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
@@ -1182,7 +1179,6 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public ArrayList<JToolBar> getEastToolBarList() {
 		ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
 
@@ -1366,7 +1362,6 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public ArrayList<JToolBar> getWestToolBarList() {
 		ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
 
@@ -1533,7 +1528,6 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void setInitialInterface() {
 		((PostpViewState) this.view.getViewState()).setDistort(true);
 		(this.view).getDrawingArea().setDistort(true);
@@ -1819,7 +1813,6 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 
 	/** Method which executes the desired action to each command. */
 	/** {@inheritDoc} */
-	@Override
 	public void actionPerformed(ActionEvent evt) {
 		this.setInterfaceCommands();
 		CommandHolder obj = (CommandHolder) evt.getSource();
@@ -1885,7 +1878,6 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void update(Observable arg0, Object arg1) {
 		try {
 			StepPostp step = ((FemModelToPostpModel) arg0).getStepPostp();
@@ -1898,37 +1890,31 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void internalFrameOpened(InternalFrameEvent e) {
 		// TODO Auto-generated method stub
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void internalFrameClosing(InternalFrameEvent e) {
 		// TODO Auto-generated method stub
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void internalFrameClosed(InternalFrameEvent e) {
 		// TODO Auto-generated method stub
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void internalFrameIconified(InternalFrameEvent e) {
 		// TODO Auto-generated method stub
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void internalFrameDeiconified(InternalFrameEvent e) {
 		// TODO Auto-generated method stub
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void internalFrameActivated(InternalFrameEvent e) {
 		getOwner().getDesktop().setSelectedFrame(e.getInternalFrame());
 		setInternalFrame();
@@ -2004,7 +1990,6 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void internalFrameDeactivated(InternalFrameEvent e) {
 		// TODO Auto-generated method stub
 	}
@@ -2021,7 +2006,6 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public PostpView getView() {
 		return view;
 	}
@@ -2115,7 +2099,6 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void setStateUndoRedo() {
 		// TODO Auto-generated method stub
 	}

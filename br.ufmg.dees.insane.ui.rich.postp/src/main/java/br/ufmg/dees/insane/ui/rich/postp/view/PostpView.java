@@ -49,7 +49,6 @@ public class PostpView extends IView {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void setCoord(String x, String y) {
 		// this.parent.setCoord(x, y);
 	}

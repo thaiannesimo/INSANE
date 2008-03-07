@@ -470,7 +470,6 @@ public class SectionLayersDialog extends JDialog implements ActionListener {
 			super.setColumnCount(nColumns);
 		}
 
-		@Override
 		public boolean isCellEditable(int row, int col) {
 			if (col == 0) {
 				return false;
