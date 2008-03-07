@@ -346,7 +346,6 @@ public class SequenceDialog extends SimpleDialog {
 	} 
 
 	/** {@inheritDoc} */
-	@Override
 	public void approvedPerform() {
 		try {
 			this.marksTypeIndex = this.marksTypeCombo.getSelectedIndex();

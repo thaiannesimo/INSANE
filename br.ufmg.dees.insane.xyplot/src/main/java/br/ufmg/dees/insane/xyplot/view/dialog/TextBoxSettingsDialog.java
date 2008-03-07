@@ -217,7 +217,6 @@ public class TextBoxSettingsDialog extends SimpleDialog {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void approvedPerform() {
 		try {
 

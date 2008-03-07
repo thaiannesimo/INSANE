@@ -234,13 +234,11 @@ public class InternalInterfaceXYPlot extends InsaneInternalInterface implements 
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public XYPlotView getView() {
 		return this.view;
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void setInitialInterface() {
 		(this.view).getDrawingArea().setSnap(true);
 		((XYPlotViewState) this.view.getViewState()).setSnap(true);
@@ -309,7 +307,6 @@ public class InternalInterfaceXYPlot extends InsaneInternalInterface implements 
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void actionPerformed(ActionEvent evt) {
 		CommandHolder obj = (CommandHolder) evt.getSource();
 		obj.getCommand().execute();
@@ -324,7 +321,6 @@ public class InternalInterfaceXYPlot extends InsaneInternalInterface implements 
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void update(Observable arg0, Object arg1) {
 		try {
 			this.getView().getController().fit();
@@ -342,20 +338,17 @@ public class InternalInterfaceXYPlot extends InsaneInternalInterface implements 
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public int getModule() {
 		return InsaneConstants.MODULE_POSTPROCESSOR;
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public ArrayList<JToolBar> getEastToolBarList() {
 		ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
 		return tbs;
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public ArrayList<JMenu> getMenuList() {
 		//Setting Menus
 		ArrayList<JMenu> menus = new ArrayList<JMenu>();
@@ -464,7 +457,6 @@ public class InternalInterfaceXYPlot extends InsaneInternalInterface implements 
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public ArrayList<JToolBar> getNorthToolBarList() {
 		//Setting tool bar
 		ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
@@ -525,7 +517,6 @@ public class InternalInterfaceXYPlot extends InsaneInternalInterface implements 
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public ArrayList<JToolBar> getWestToolBarList() {
 		//Setting tool bar
 		ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
@@ -589,8 +580,8 @@ public class InternalInterfaceXYPlot extends InsaneInternalInterface implements 
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void setStateUndoRedo() {
+	
 	}
 
 }

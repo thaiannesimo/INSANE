@@ -74,7 +74,6 @@ public class GridVisualizable implements Visualizable, Serializable {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void setDefault() {
 		color = Color.GRAY;
 		label = "";
@@ -102,97 +101,81 @@ public class GridVisualizable implements Visualizable, Serializable {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public Color getColor() {
 		return color;
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public String getLabel() {
 		return label;
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public Color getLabelColor() {
 		return labelColor;
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public String getLabelFontType() {
 		return labelFontType;
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public int getLabelSize() {
 		return labelSize;
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public byte getLabelStyle() {
 		return labelStyle;
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public boolean isLabelOn() {
 		return isLabelOn;
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public boolean isOn() {
 		return isOn;
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void setColor(Color color) {
 		this.color = color;
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void setIsOn(boolean isOn) {
 		this.isOn = isOn;
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void setLabel(String label) {
 		this.label = label;
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void setLabelColor(Color color) {
 		this.labelColor = color;
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void setLabelFontType(String font) {
 		this.labelFontType = font;
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void setLabelOn(boolean isOn) {
 		this.isLabelOn = isOn;
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void setLabelSize(int size) {
 		this.labelSize = size;
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void setLabelStyle(byte style) {
 		this.labelStyle = style;
 	}

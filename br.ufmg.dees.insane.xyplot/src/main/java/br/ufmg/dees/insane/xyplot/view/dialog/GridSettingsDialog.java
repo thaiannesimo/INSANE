@@ -127,7 +127,6 @@ public final class GridSettingsDialog extends SimpleDialog {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void approvedPerform() {
 		try {
 			state.setGridIncrements(gridwidthField.getValue(), gridheightField.getValue());

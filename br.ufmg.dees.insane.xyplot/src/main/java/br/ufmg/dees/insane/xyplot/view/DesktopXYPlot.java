@@ -87,7 +87,6 @@ public class DesktopXYPlot extends JFrame implements ActionListener {
 		this.getContentPane().setLayout(new BorderLayout());
 		this.setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
 		this.addWindowListener(new WindowAdapter() {
-			@Override
 			public void windowClosing(WindowEvent e) {
 				System.exit(JFrame.EXIT_ON_CLOSE);
 			}

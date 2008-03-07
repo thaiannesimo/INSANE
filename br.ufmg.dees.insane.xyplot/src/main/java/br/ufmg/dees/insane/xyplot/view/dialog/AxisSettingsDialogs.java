@@ -99,7 +99,6 @@ public class AxisSettingsDialogs extends TabbedDialog {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void approvedPerform() {
 		try {
 			for (int i = 0; i < state.getNumberOfAxisViewStates(); i++) {

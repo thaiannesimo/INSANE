@@ -223,7 +223,6 @@ public final class StateSettingsDialog extends TabbedDialog {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void approvedPerform() {
 		try {
 			limits.x = xField.getValue();

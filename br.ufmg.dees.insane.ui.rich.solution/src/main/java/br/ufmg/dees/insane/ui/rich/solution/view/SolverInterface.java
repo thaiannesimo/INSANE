@@ -387,7 +387,6 @@ public class SolverInterface extends JFrame {
 					t2.start();
 					Thread n = new Thread() {
 
-						@Override
 						public void run() {
 							long startTime = System.currentTimeMillis();
 							String str = "Start solve";
@@ -420,7 +419,6 @@ public class SolverInterface extends JFrame {
 
 					Thread n = new Thread() {
 
-						@Override
 						public void run() {
 							long startTime = System.currentTimeMillis();
 							String str = "Start solve";
@@ -453,7 +451,6 @@ public class SolverInterface extends JFrame {
 
 					Thread n = new Thread() {
 
-						@Override
 						public void run() {
 							long startTime = System.currentTimeMillis();
 							String str = "Start solve";

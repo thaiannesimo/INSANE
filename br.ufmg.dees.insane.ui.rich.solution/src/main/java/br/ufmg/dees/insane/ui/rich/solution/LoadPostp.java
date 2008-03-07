@@ -61,7 +61,6 @@ public class LoadPostp implements Runnable {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void run() {
 		try {
 			InsaneInterface frame = new InsaneInterface(null);

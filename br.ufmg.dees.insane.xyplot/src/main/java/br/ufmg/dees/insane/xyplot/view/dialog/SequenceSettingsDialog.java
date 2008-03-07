@@ -86,7 +86,6 @@ public class SequenceSettingsDialog extends TabbedDialog {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void approvedPerform() {
 		try {
 			for (int j = 0; j < state.getNumberOfSequencesViewStates(); j++) {

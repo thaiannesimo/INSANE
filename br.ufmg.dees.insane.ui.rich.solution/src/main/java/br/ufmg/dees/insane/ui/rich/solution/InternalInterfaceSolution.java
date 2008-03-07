@@ -102,7 +102,6 @@ public class InternalInterfaceSolution extends InsaneInternalInterface {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public int getModule() {
 		return InsaneConstants.MODULE_PROCESSOR;
 	}
@@ -124,7 +123,6 @@ public class InternalInterfaceSolution extends InsaneInternalInterface {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public ArrayList<JMenu> getMenuList() {
 		ArrayList<JMenu> menus = new ArrayList<JMenu>();
 
@@ -157,7 +155,6 @@ public class InternalInterfaceSolution extends InsaneInternalInterface {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public ArrayList<JToolBar> getNorthToolBarList() {
 		// Setting tools
 		ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
@@ -166,7 +163,6 @@ public class InternalInterfaceSolution extends InsaneInternalInterface {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public ArrayList<JToolBar> getEastToolBarList() {
 		ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
 
@@ -174,7 +170,6 @@ public class InternalInterfaceSolution extends InsaneInternalInterface {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public ArrayList<JToolBar> getWestToolBarList() {
 		ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
 
@@ -182,13 +177,11 @@ public class InternalInterfaceSolution extends InsaneInternalInterface {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void setInitialInterface() {
 
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void setAllLabels(Locale arg0) {
 
 	}
@@ -246,7 +239,6 @@ public class InternalInterfaceSolution extends InsaneInternalInterface {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void actionPerformed(ActionEvent evt) {
 		CommandHolder obj = (CommandHolder) evt.getSource();
 		obj.getCommand().execute();
@@ -258,19 +250,16 @@ public class InternalInterfaceSolution extends InsaneInternalInterface {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public IView getView() {
 		return view;
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void setView(IView view) {
 		this.view = view;
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void setStateUndoRedo() {
 		// TODO Auto-generated method stub
 

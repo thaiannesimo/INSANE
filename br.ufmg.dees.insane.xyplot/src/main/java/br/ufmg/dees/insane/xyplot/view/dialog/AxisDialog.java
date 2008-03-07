@@ -301,7 +301,6 @@ public class AxisDialog extends SimpleDialog {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void approvedPerform() {
 		try {
 			this.setVisible(false);

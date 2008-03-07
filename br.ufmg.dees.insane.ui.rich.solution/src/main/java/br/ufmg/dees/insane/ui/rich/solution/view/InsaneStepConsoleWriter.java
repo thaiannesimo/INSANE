@@ -148,7 +148,6 @@ public class InsaneStepConsoleWriter extends JFrame implements Observer {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void update(Observable o, Object arg) {
 		DecimalFormat fmt = new DecimalFormat();
 		DecimalFormatSymbols fsym = new DecimalFormatSymbols();

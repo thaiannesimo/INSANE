@@ -285,7 +285,6 @@ public final class GeneralSettingsDialog extends SimpleDialog {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void approvedPerform() {
 		try {
 			state.setPrecision(precision.getSelectedIndex());
