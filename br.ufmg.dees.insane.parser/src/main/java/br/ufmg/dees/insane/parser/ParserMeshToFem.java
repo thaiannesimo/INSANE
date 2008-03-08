@@ -70,6 +70,7 @@ import br.ufmg.dees.insane.model.femModel.load.LoadCase;
 import br.ufmg.dees.insane.model.femModel.load.LoadCombination;
 import br.ufmg.dees.insane.model.femModel.load.Loading;
 import br.ufmg.dees.insane.model.femModel.load.PointLoad;
+import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.femModel.problemDriver.BFSThinPlate;
 import br.ufmg.dees.insane.model.femModel.problemDriver.CKZThinPlate;
@@ -694,11 +695,33 @@ public class ParserMeshToFem {
 				
 				elem.setAnalysisModel(femModel.getAnalysisModel(anModel.getLabel()));
 				elem.setConstitutiveModel(femModel.getConstitutiveModel(cmTxt));
-				
-				
 				elem.setShape(femModel.getShape(shapeTxt));
 				elem.setProblemDriver(new Frame());
 				elem.addDegeneration(femModel.getDegeneration(degenTxt));
+				
+				
+				BooleanPointValues bpvNoI = (BooleanPointValues) face.getValue("LIBERATIONS-I");
+				if (bpvNoI != null) {
+					ElementNode elmNode = elem.getNode(0);
+					elmNode.getElementNodeValues().put(ElementNode.LIBERATIONS, bpvNoI);
+				}
+				BooleanPointValues bpvNoJ = (BooleanPointValues) face.getValue("LIBERATIONS-J");
+				if (bpvNoJ != null) {
+					ElementNode elmNode = elem.getNode(1);
+					elmNode.getElementNodeValues().put(ElementNode.LIBERATIONS, bpvNoJ);
+				}
+				
+				
+				DoublePointValues dpvPSNoI = (DoublePointValues) face.getValue("PRE-DISPLACEMENTS-I");
+				if (dpvPSNoI != null) {
+					ElementNode elmNode = elem.getNode(0);
+					elmNode.getElementNodeValues().put(ElementNode.ELEMENT_PRE_STATE_VARIABLE, dpvPSNoI);
+				}
+				BooleanPointValues dpvPSNoJ = (BooleanPointValues) face.getValue("PRE-DISPLACEMENTS-J");
+				if (dpvPSNoJ != null) {
+					ElementNode elmNode = elem.getNode(1);
+					elmNode.getElementNodeValues().put(ElementNode.ELEMENT_PRE_STATE_VARIABLE, dpvPSNoJ);
+				}
 
 
 			} else if (elementType.equals("ParametricElement")) {
@@ -728,6 +751,7 @@ public class ParserMeshToFem {
 				elem.setProblemDriver(new Parametric());
 				elem.addDegeneration(femModel.getDegeneration(degenTxt));
 				
+				// >>> Integration Order ???
 			}
 			
 			//..................................................................
@@ -737,7 +761,7 @@ public class ParserMeshToFem {
 			}
 		}
 		
-		// >>> ContinuosPointModel ???.
+		// >>> ContinuosPointModel ???
 		
 		System.out.println("\tTotal = " + femModel.getNumberOfElements());
 	}
@@ -766,6 +790,9 @@ public class ParserMeshToFem {
 			femLoading.setElmPointLoads(this.buildElemPointLoadsMap(meshLoading));
 			femLoading.setElmLineLoads(this.buildLineLoadsMap(meshLoading));
 			femLoading.setElmAreaLoads(this.buildAreaLoadsMap(meshLoading));
+			//femLoading.setElmThermalLoad((this.builtElmThermalLoad(meshLoading));
+			//femLoading.setIniEqNodalLoad((this.builtIniEqNodalLoads(meshLoading));
+			
 			this.femModel.add(femLoading);
 			System.out.println("FEM Loading[" + i + "]: " + femModel.getLoadingList().get(i).getLabel() + "\n");
 		}

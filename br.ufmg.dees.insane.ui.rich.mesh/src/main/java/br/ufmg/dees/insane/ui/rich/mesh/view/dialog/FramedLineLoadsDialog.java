@@ -156,16 +156,18 @@ public class FramedLineLoadsDialog extends JDialog implements ActionListener {
     	this.setTitle(bundle.getString("dlgElLineLoads_msg0") + "  /  " 
     			+ bundle.getString("dlgAnalysis_msg0") + ":  " + gAnalysisType);
     	
-    	this.tableCellsEditable = MeshModelTools.getTableCellsEditable(bundle, meshModel);
     	
+    	// Defining the cell that can be changed.
+    	this.tableCellsEditable = MeshModelTools.getTableCellsEditable(bundle, meshModel);
+
     	// Building the table
  		Object[][] cells = new Object[0][10];
   		columnName = new String[10];
   		columnName[0] = "P";
   		
-  		columnName[1] = "x";
-  		columnName[2] = "y";
-  		columnName[3] = "z";
+  		columnName[1] = "dx";
+  		columnName[2] = "dy";
+  		columnName[3] = "dz";
   		columnName[4] = "Fx";
   		columnName[5] = "Fy";
   		columnName[6] = "Fz";
@@ -176,6 +178,7 @@ public class FramedLineLoadsDialog extends JDialog implements ActionListener {
   		tableModel.setDataVector(cells, columnName);
   		tablePointLoads = new JTable(tableModel);
     	
+  		
     	// Building the dialog
         container = getContentPane();
         container.add(BorderLayout.SOUTH, getPanelButtons());
@@ -542,9 +545,8 @@ public class FramedLineLoadsDialog extends JDialog implements ActionListener {
         	lineLoadsName = new String[nL];
 	    	
 	    	for (int i = 0; i < nL; i++) {
-	    		lineLoadsName[i] = bundle.getString("dlgElLineLoads_msg7") + (i + 1) + ":  "
-	    						   + InquiryView.getVertexInfo(firstElem.getVStart(), bundle) 
-	    						   + "  >>  " + InquiryView.getVertexInfo(firstElem.getVEnd(), bundle);
+	    		lineLoadsName[i] = bundle.getString("dlgElLineLoads_msg7") + (i + 1) + ":  No "
+	    						   + firstElem.getVStart().getId() + "  >>   No " + firstElem.getVEnd().getId();
 	    	}
     	} else {
     		lineLoadsName = new String[1];
@@ -680,23 +682,29 @@ public class FramedLineLoadsDialog extends JDialog implements ActionListener {
         	dist = lenght / npl;
     	}
     	
-    	ArrayList<IPoint3d> loadCoords = new ArrayList<IPoint3d>();
-        
-    	for (int m = 0; m < this.elementList.size(); m++) {
-        	Edge el = elementList.get(m);
-    		double[] delta = this.getDelta(el, dist);
-        	IPoint3d p3d = new IPoint3d(el.getVStart().getCoords().getX() + delta[0], 
-        								el.getVStart().getCoords().getY() + delta[1], 
-        								el.getVStart().getCoords().getZ() + delta[2]);
-        	loadCoords.add(p3d);
-        }
-
+//    	ArrayList<IPoint3d> loadCoords = new ArrayList<IPoint3d>();
+//        
+//    	for (int m = 0; m < this.elementList.size(); m++) {
+//        	Edge el = elementList.get(m);
+//    		double[] delta = this.getDelta(el, dist);
+//        	IPoint3d p3d = new IPoint3d(el.getVStart().getCoords().getX() + delta[0], 
+//        								el.getVStart().getCoords().getY() + delta[1], 
+//        								el.getVStart().getCoords().getZ() + delta[2]);
+//        	loadCoords.add(p3d);
+//        }
+    	
+    	IPoint3d p3d = new IPoint3d(dist, 0, 0);
+    	
         // Updates the Table
     	Object[] newLine = new Object[10];
     	newLine[0] = tablePointLoads.getRowCount() + 1;
-    	newLine[1] = "" + nf.format(loadCoords.get(0).getX());
-    	newLine[2] = "" + nf.format(loadCoords.get(0).getY());
-    	newLine[3] = "" + nf.format(loadCoords.get(0).getZ());
+    	newLine[1] = "" + nf.format(p3d.getX());
+    	newLine[2] = "" + nf.format(p3d.getY());
+    	newLine[3] = "" + nf.format(p3d.getZ());
+    	
+//    	newLine[1] = "" + nf.format(loadCoords.get(0).getX());
+//    	newLine[2] = "" + nf.format(loadCoords.get(0).getY());
+//    	newLine[3] = "" + nf.format(loadCoords.get(0).getZ());
     	newLine[4] = "0.0";
     	newLine[5] = "0.0";
     	newLine[6] = "0.0";
@@ -723,8 +731,16 @@ public class FramedLineLoadsDialog extends JDialog implements ActionListener {
         	MeshPointLoad mpl = new MeshPointLoad();
         	mpl.setLoad(dpv);
         	mpl.setRelativeDistance(dist);
-        	mpl.setCoord(loadCoords.get(k));
+        	mpl.setCoord(p3d);
         	
+//    		IPoint3d vIni = elem.getVStart().getCoords();
+//    		double x = loadCoords.get(k).getX() - vIni.getX();
+//    		double y = loadCoords.get(k).getY() - vIni.getY();
+//    		double z = loadCoords.get(k).getZ() - vIni.getZ();
+//    		IPoint3d pLocal = new IPoint3d(x, y, z);
+//    		mpl.setCoord(pLocal);
+    		// global >> mpl.setCoord(loadCoords.get(k));
+
         	// Adding a new MeshPointLoad to the selected MeshElemLoad.
         	ArrayList<MeshElementLoad> elemLineLoadsList = currentLoading.getElmLineLoads().get(elem.getId());
         	MeshElementLoad elemLoad = elemLineLoadsList.get(elemLoadIndex);
@@ -784,6 +800,9 @@ public class FramedLineLoadsDialog extends JDialog implements ActionListener {
         	btnRemovePointLoad.setEnabled(false);
         	btnRemoveLineLoad.setEnabled(false);
         }
+        
+		controller.composeOnlyLoads();
+		intFrame.getView().getDrawingArea().repaint();
     }
        
 //  ****************************************************************************
@@ -831,6 +850,8 @@ public class FramedLineLoadsDialog extends JDialog implements ActionListener {
     		JOptionPane.showMessageDialog(this, msg,
     				bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
     	}
+    	
+    	this.applyLoads();
     }
         
 //  ****************************************************************************
@@ -852,7 +873,7 @@ public class FramedLineLoadsDialog extends JDialog implements ActionListener {
 		        	this.closeCellEditor();
 		        	
 		        	elemLineLoad.initShape();
-		    		
+
 		        	try {
 		    	        for (int ln = 0; ln < pointLoadList.size(); ln++) {
 		    	        	MeshPointLoad mpl = pointLoadList.get(ln);
@@ -860,10 +881,10 @@ public class FramedLineLoadsDialog extends JDialog implements ActionListener {
 		    	    		for (int j = 0; j < this.tableCellsEditable.size(); j++) {
 		    	    			int col = tableCellsEditable.get(j);
 								double value = Double.parseDouble((String) tablePointLoads.getModel().getValueAt(ln, col));
-								System.out.println("Getting force at column " + col + "  = " + value);
 								dpv.addPointValue(value);
 		    	    		}
 		    	        	mpl.setLoad(dpv);
+
 		    	        }
 		    		} catch (Exception ex) {
 		    			Toolkit.getDefaultToolkit().beep();
@@ -871,6 +892,8 @@ public class FramedLineLoadsDialog extends JDialog implements ActionListener {
 		    			JOptionPane.showMessageDialog(this, msg,
 		    					bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
 		    		}
+		    		
+		    		
 		    		
 	    			// Sets the mapping loads to the MeshElementLoad.
 	    			this.mappingLoads(edge, elemLineLoad, this.anModelList.get(k));
@@ -954,7 +977,6 @@ public class FramedLineLoadsDialog extends JDialog implements ActionListener {
 	 * @return rt.
 	 */
 	public IMatrix getRotationMatrixToGlobal(Vertex v1, Vertex v2, AnalysisModel anModel) {
-		//Cartesian coordinates matrix
 		IPoint3d point1 = v1.getCoords();
 		IPoint3d point2 = v2.getCoords();
 		IMatrix cn = new IMatrix(2, 3);
@@ -967,8 +989,8 @@ public class FramedLineLoadsDialog extends JDialog implements ActionListener {
 		cn.setElement(1, 2, point2.getZ());
 
 		IMatrix rt = anModel.getRotationMatrix(null, cn);
+		
 		rt.transpose();
-		rt.setIdentity();
 		return rt;
 	}   
 	
@@ -983,7 +1005,6 @@ public class FramedLineLoadsDialog extends JDialog implements ActionListener {
 	 * 
 	 */
 	public IMatrix getTranslationMatrix(Vertex v1, Vertex v2, AnalysisModel anModel) {
-		//Cartesian coordinates matrix
 		IPoint3d point1 = v1.getCoords();
 		IPoint3d point2 = v2.getCoords();
 		
@@ -997,11 +1018,43 @@ public class FramedLineLoadsDialog extends JDialog implements ActionListener {
 		cn.setElement(1, 2, point2.getZ());
 
 		IMatrix t = anModel.getTranslationMatrix(null, cn);
-		
-		t.setZero();
-		
+
 		return t;
 	}
+	
+//  ****************************************************************************
+	
+	
+//	/**
+//	 * Returns a point at the local system.
+//	 * @param p3d The point at the global system.
+//	 * @param edge The edge that represents the frame elem.
+//	 * @return localPt
+//	 */
+//	private IPoint3d getLocalCoordinates(IPoint3d p3d, Edge edge) {
+//		IPoint3d vIni = edge.getVStart().getCoords();
+//		
+//		double x = p3d.getX() - vIni.getX();
+//		double y = p3d.getY() - vIni.getY();
+//		double z = p3d.getZ() - vIni.getZ();
+//		IPoint3d localPt = new IPoint3d(x, y, z);
+//		
+//		IMatrix cn = new IMatrix(3, 1);
+//		cn.setZero();
+//		cn.setElement(0, 0, p3d.getX());
+//		cn.setElement(1, 0, p3d.getY());
+//		cn.setElement(2, 0, p3d.getZ());
+//		
+//		IMatrix temp = (IMatrix) elemRotMatrix.clone();
+//		temp.mul(cn);
+//		
+//		IPoint3d localPt = new IPoint3d(temp.getElement(0, 0), temp.getElement(1, 0), temp.getElement(2, 0));
+//		
+//		System.out.println();
+//		System.out.println("Global point: " + p3d.getX() + " , " + p3d.getY() + " , " + p3d.getZ());
+//		System.out.println("Local  point: " + localPt.getX() + " , " + localPt.getY() + " , " + localPt.getZ());
+//		return localPt;
+//	}
 
 //  ****************************************************************************
     
@@ -1162,23 +1215,38 @@ public class FramedLineLoadsDialog extends JDialog implements ActionListener {
      * @return p3d
      */
     private IPoint3d updatesLoadCoordsByElement(Edge ed, double dist) {
-    	IPoint3d p3d;
-    	
+    	IPoint3d p3d, pTemp;
+    	double dr = 0;
     	Vertex v1 = ed.getVStart();
     	Vertex v2 = ed.getVEnd();
     	
     	double[] delta = this.getDelta(ed, dist);
 
 		if (vRef == 1) {
-        	 p3d = new IPoint3d(v1.getCoords().getX() + delta[0], 
-        			 			v1.getCoords().getY() + delta[1], 
-        			 			v1.getCoords().getZ() + delta[2]);
+			pTemp = new IPoint3d(v1.getCoords().getX() + delta[0], 
+        			 			 v1.getCoords().getY() + delta[1], 
+        			 			 v1.getCoords().getZ() + delta[2]);
+			
+	 		double x = pTemp.getX() - v1.getCoords().getX();
+			double y = pTemp.getY() - v1.getCoords().getY();
+			double z = pTemp.getZ() - v1.getCoords().getZ();
+			
+			dr = Math.sqrt(Math.pow(x, 2) + Math.pow(y, 2) + Math.pow(z, 2));
+			
 		} else {
-        	 p3d = new IPoint3d(v2.getCoords().getX() - delta[0], 
-        			 			v2.getCoords().getY() - delta[1], 
-        			 			v2.getCoords().getZ() - delta[2]);
+			pTemp = new IPoint3d(v2.getCoords().getX() - delta[0], 
+        			 			 v2.getCoords().getY() - delta[1], 
+        			 			 v2.getCoords().getZ() - delta[2]);
+	 		
+			double x = pTemp.getX() - v1.getCoords().getX();
+			double y = pTemp.getY() - v1.getCoords().getY();
+			double z = pTemp.getZ() - v1.getCoords().getZ();
+			
+			dr = Math.sqrt(Math.pow(x, 2) + Math.pow(y, 2) + Math.pow(z, 2));
 		}
 
+		p3d = new IPoint3d(dr, 0, 0);
+		
     	return p3d;
     }
 
@@ -1276,37 +1344,10 @@ public class FramedLineLoadsDialog extends JDialog implements ActionListener {
      	
      	/** {@inheritDoc} */
 		public boolean isCellEditable(int r, int c) {
-			if (c == 1 || c == 2 || c == 3 || tableCellsEditable.contains(c)) {
+			if (tableCellsEditable.contains(c)) {
 				return true;
 			}
 			return false;
-			
-//        	if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg1"))) { // Viga
-//        		// Only Fy, Mz
-//        		return c == 5 || c == 9;
-//        	} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg2"))) { // Pórtico Plano
-//        		// Only Fx, Fy, Mz
-//        		return c == 4 || c == 5 || c == 9;
-//        	} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg3"))) { // Treliça Plana
-//        		// Only Fx, Fy
-//        		return c == 4 || c == 5;
-//        	} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg4"))) { // Grelha
-//        		// Only Fy, Mx, Mz
-//        		return c == 5 || c == 7 || c == 9;
-//        	} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg5"))) { // Pórtico Espacial
-//        		// Only Fx, Fy, Fz, Mx, My, Mz
-//        		return c == 4 || c == 5 || c == 6 ||  c == 7 || c == 8 || c == 9;
-//        	} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg6"))) { // Treliça Espacial
-//        		// Only Fx, Fy, Fz
-//        		return c == 4 || c == 5 || c == 6;
-//        	}  else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg7"))) { // Estado Plano de Tensão
-//			   // Only Fx, Fy
-//				return c == 4 || c == 5;
-//			} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg8"))) { // Estado Plano de Deformação
-//				   // Only Fx, Fy
-//				return c == 4 || c == 5;				
-//			}
-//        	return false;
      	}
     	
     }

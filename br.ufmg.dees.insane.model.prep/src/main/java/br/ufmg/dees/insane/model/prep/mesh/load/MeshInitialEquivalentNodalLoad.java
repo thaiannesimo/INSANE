@@ -27,7 +27,6 @@ package br.ufmg.dees.insane.model.prep.mesh.load;
 
 import java.io.Serializable;
 
-import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 
 /**
@@ -41,7 +40,7 @@ public class MeshInitialEquivalentNodalLoad implements Serializable {
 	private static final long serialVersionUID = 1L;
 
 	/** The element.*/
-	private Element elm;
+	private String elmId;
 	
 	/** The label of the node.*/
 	private String nodeLabel;
@@ -138,16 +137,16 @@ public class MeshInitialEquivalentNodalLoad implements Serializable {
 	}
 
 	/**
-	 * @return the element
+	 * @return the element id
 	 */
-	public Element getElement() {
-		return elm;
+	public String getElement() {
+		return elmId;
 	}
 
 	/**
-	 * @param elm the element to set
+	 * @param id the element id to set
 	 */
-	public void setElement(Element elm) {
-		this.elm = elm;
+	public void setElement(String id) {
+		this.elmId = id;
 	}
 }

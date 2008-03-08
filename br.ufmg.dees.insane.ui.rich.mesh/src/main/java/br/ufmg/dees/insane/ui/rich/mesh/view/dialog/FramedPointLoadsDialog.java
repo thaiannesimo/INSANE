@@ -551,21 +551,28 @@ public class FramedPointLoadsDialog extends JDialog implements ActionListener {
 	private void addPointLoad() {
 		dist = length / 2;
 
-		ArrayList<IPoint3d> loadCoords = new ArrayList<IPoint3d>();
+//		ArrayList<IPoint3d> loadCoords = new ArrayList<IPoint3d>();
+//
+//		for (int m = 0; m < this.elementList.size(); m++) {
+//			Edge el = elementList.get(m);
+//			double[] delta = this.getDelta(el, dist);
+//			IPoint3d p3d = new IPoint3d(el.getVStart().getCoords().getX() + delta[0], 
+//					                    el.getVStart().getCoords().getY() + delta[1], 
+//					                    el.getVStart().getCoords().getZ() + delta[2]);
+//			loadCoords.add(p3d);
+//		}
 
-		for (int m = 0; m < this.elementList.size(); m++) {
-			Edge el = elementList.get(m);
-			double[] delta = this.getDelta(el, dist);
-			IPoint3d p3d = new IPoint3d(el.getVStart().getCoords().getX() + delta[0], el.getVStart().getCoords().getY() + delta[1], el.getVStart().getCoords().getZ() + delta[2]);
-			loadCoords.add(p3d);
-		}
-
+		IPoint3d p3d = new IPoint3d(dist, 0, 0);
+		
 		// Updates the Table
 		Object[] newLine = new Object[10];
 		newLine[0] = tablePointLoads.getRowCount() + 1;
-		newLine[1] = "" + loadCoords.get(0).getX();
-		newLine[2] = "" + loadCoords.get(0).getY();
-		newLine[3] = "" + loadCoords.get(0).getZ();
+    	newLine[1] = "" + nf.format(p3d.getX());
+    	newLine[2] = "" + nf.format(p3d.getY());
+    	newLine[3] = "" + nf.format(p3d.getZ());
+//		newLine[1] = "" + loadCoords.get(0).getX();
+//		newLine[2] = "" + loadCoords.get(0).getY();
+//		newLine[3] = "" + loadCoords.get(0).getZ();
 		newLine[4] = "0.0";
 		newLine[5] = "0.0";
 		newLine[6] = "0.0";
@@ -593,7 +600,8 @@ public class FramedPointLoadsDialog extends JDialog implements ActionListener {
 			MeshPointLoad mpl = new MeshPointLoad();
 			mpl.setLoad(dpv);
 			mpl.setRelativeDistance(dist);
-			mpl.setCoord(loadCoords.get(k));
+			mpl.setCoord(p3d);
+			//mpl.setCoord(loadCoords.get(k));
 			currentLoading.addPointLoad(elem.getId(), mpl);
 		}
 
@@ -652,6 +660,9 @@ public class FramedPointLoadsDialog extends JDialog implements ActionListener {
 			String msg = bundle.getString("dlgElPtLoads_msg4");
 			JOptionPane.showMessageDialog(this, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
 		}
+		
+		controller.composeOnlyLoads();
+		intFrame.getView().getDrawingArea().repaint();
 	}
 
 // ****************************************************************************
@@ -678,7 +689,6 @@ public class FramedPointLoadsDialog extends JDialog implements ActionListener {
 	    	    		for (int j = 0; j < this.tableCellsEditable.size(); j++) {
 	    	    			int col = tableCellsEditable.get(j);
 							double value = Double.parseDouble((String) tablePointLoads.getModel().getValueAt(i, col));
-							System.out.println("Getting force at column " + col + "  = " + value);
 							dpv.addPointValue(value);
 						}
 						mpl.setLoad(dpv);
@@ -835,20 +845,39 @@ public class FramedPointLoadsDialog extends JDialog implements ActionListener {
      * @return p3d
      */
 	private IPoint3d updatesLoadCoordsByElement(Edge elem, double dist) {
-		IPoint3d p3d;
-
-		Vertex v1 = elem.getVStart();
-		Vertex v2 = elem.getVEnd();
-
-		double[] delta = this.getDelta(elem, dist);
+    	IPoint3d p3d, pTemp;
+    	double dr = 0;
+    	Vertex v1 = elem.getVStart();
+    	Vertex v2 = elem.getVEnd();
+    	
+    	double[] delta = this.getDelta(elem, dist);
 
 		if (vRef == 1) {
-			p3d = new IPoint3d(v1.getCoords().getX() + delta[0], v1.getCoords().getY() + delta[1], v1.getCoords().getZ() + delta[2]);
+			pTemp = new IPoint3d(v1.getCoords().getX() + delta[0], 
+        			 			 v1.getCoords().getY() + delta[1], 
+        			 			 v1.getCoords().getZ() + delta[2]);
+			
+	 		double x = pTemp.getX() - v1.getCoords().getX();
+			double y = pTemp.getY() - v1.getCoords().getY();
+			double z = pTemp.getZ() - v1.getCoords().getZ();
+			
+			dr = Math.sqrt(Math.pow(x, 2) + Math.pow(y, 2) + Math.pow(z, 2));
+			
 		} else {
-			p3d = new IPoint3d(v2.getCoords().getX() - delta[0], v2.getCoords().getY() - delta[1], v2.getCoords().getZ() - delta[2]);
+			pTemp = new IPoint3d(v2.getCoords().getX() - delta[0], 
+        			 			 v2.getCoords().getY() - delta[1], 
+        			 			 v2.getCoords().getZ() - delta[2]);
+	 		
+			double x = pTemp.getX() - v1.getCoords().getX();
+			double y = pTemp.getY() - v1.getCoords().getY();
+			double z = pTemp.getZ() - v1.getCoords().getZ();
+			
+			dr = Math.sqrt(Math.pow(x, 2) + Math.pow(y, 2) + Math.pow(z, 2));
 		}
 
-		return p3d;
+		p3d = new IPoint3d(dr, 0, 0);
+		
+    	return p3d;
 	}
 
 // ****************************************************************************
@@ -940,36 +969,11 @@ public class FramedPointLoadsDialog extends JDialog implements ActionListener {
 
 		/** {@inheritDoc} */
 		public boolean isCellEditable(int r, int c) {
-			if (c == 1 || c == 2 || c == 3 || tableCellsEditable.contains(c)) {
+			if (tableCellsEditable.contains(c)) {
 				return true;
 			}
 			return false;
-//			if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg1"))) { // Viga
-//				// Only Fy, Mz
-//				return c == 5 || c == 9;
-//			} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg2"))) { // Pórtico Plano
-//				// Only Fx, Fy, Mz
-//				return c == 4 || c == 5 || c == 9;
-//			} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg3"))) { // Treliça Plana
-//				// Only Fx, Fy
-//				return c == 4 || c == 5;
-//			} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg4"))) { // Grelha
-//				// Only Fy, Mx, Mz
-//				return c == 5 || c == 7 || c == 9;
-//			} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg5"))) { // Pórtico Espacial
-//				// Only Fx, Fy, Fz, Mx, My, Mz
-//				return c == 4 || c == 5 || c == 6 || c == 7 || c == 8 || c == 9;
-//			} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg6"))) { // Treliça Espacial
-//				// Only Fx, Fy, Fz
-//				return c == 4 || c == 5 || c == 6;
-//			}  else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg7"))) { // Estado Plano de Tensão
-//			   // Only Fx, Fy
-//				return c == 4 || c == 5;
-//			} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg8"))) { // Estado Plano de Deformação
-//				   // Only Fx, Fy
-//				return c == 4 || c == 5;				
-//			}
-//			return false;
+
 		}
 
 	}

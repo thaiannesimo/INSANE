@@ -56,6 +56,7 @@ import javax.swing.JTextField;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
+import br.ufmg.dees.insane.model.prep.mesh.load.MeshInitialEquivalentNodalLoad;
 import br.ufmg.dees.insane.model.prep.mesh.load.MeshLoading;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 import br.ufmg.dees.insane.util.pointValues.BooleanPointValues;
@@ -65,7 +66,7 @@ import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
  * This is a dialog to set framed element attributes.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 20/02/2008
- * @version 20/02/2008
+ * @version 08/03/2008
  */
 public class FramedElmAttributesDialog extends JDialog implements ActionListener {
 
@@ -107,8 +108,6 @@ public class FramedElmAttributesDialog extends JDialog implements ActionListener
 	private JCheckBox				liberationLrx1, liberationLry1, liberationLrz1;
 	private JCheckBox				liberationLdx2, liberationLdy2, liberationLdz2;
 	private JCheckBox				liberationLrx2, liberationLry2, liberationLrz2;
-	private boolean					ldx1, ldy1, ldz1, lrx1, lry1, lrz1;
-	private boolean					ldx2, ldy2, ldz2, lrx2, lry2, lrz2;
 
 	private JTabbedPane				tabbedPane;
 	private JComboBox				cmbLoadingTemp, cmbLoadingIniEqNL;
@@ -210,6 +209,8 @@ public class FramedElmAttributesDialog extends JDialog implements ActionListener
 			enableKey[5] = false;
 		}
 		
+		//......................................................................
+		
 		liberationLdx1.setEnabled(enableKey[0]);
 		liberationLdy1.setEnabled(enableKey[1]);
 		liberationLdz1.setEnabled(enableKey[2]);
@@ -224,19 +225,40 @@ public class FramedElmAttributesDialog extends JDialog implements ActionListener
 		liberationLry2.setEnabled(enableKey[4]);
 		liberationLrz2.setEnabled(enableKey[5]);
 		
-		liberationLdx1.setSelected(false);
-		liberationLdy1.setSelected(false);
-		liberationLdz1.setSelected(false);
-		liberationLrx1.setSelected(false);
-		liberationLry1.setSelected(false);
-		liberationLrz1.setSelected(false);
+		BooleanPointValues bpvNoI = (BooleanPointValues) firstElem.getValue("LIBERATIONS-I");
+		if (bpvNoI != null) {
+			liberationLdx1.setSelected(bpvNoI.getBooleanPointValue(0));
+			liberationLdy1.setSelected(bpvNoI.getBooleanPointValue(1));
+			liberationLdz1.setSelected(bpvNoI.getBooleanPointValue(2));
+			liberationLrx1.setSelected(bpvNoI.getBooleanPointValue(3));
+			liberationLry1.setSelected(bpvNoI.getBooleanPointValue(4));
+			liberationLrz1.setSelected(bpvNoI.getBooleanPointValue(5));
+		} else {
+			liberationLdx1.setSelected(false);
+			liberationLdy1.setSelected(false);
+			liberationLdz1.setSelected(false);
+			liberationLrx1.setSelected(false);
+			liberationLry1.setSelected(false);
+			liberationLrz1.setSelected(false);
+		}
 		
-		liberationLdx2.setSelected(false);
-		liberationLdy2.setSelected(false);
-		liberationLdz2.setSelected(false);
-		liberationLrx2.setSelected(false);
-		liberationLry2.setSelected(false);
-		liberationLrz2.setSelected(false);
+		BooleanPointValues bpvNoJ = (BooleanPointValues) firstElem.getValue("LIBERATIONS-J");
+		if (bpvNoJ != null) {
+			liberationLdx2.setSelected(bpvNoJ.getBooleanPointValue(0));
+			liberationLdy2.setSelected(bpvNoJ.getBooleanPointValue(1));
+			liberationLdz2.setSelected(bpvNoJ.getBooleanPointValue(2));
+			liberationLrx2.setSelected(bpvNoJ.getBooleanPointValue(3));
+			liberationLry2.setSelected(bpvNoJ.getBooleanPointValue(4));
+			liberationLrz2.setSelected(bpvNoJ.getBooleanPointValue(5));
+		} else {
+			liberationLdx2.setSelected(false);
+			liberationLdy2.setSelected(false);
+			liberationLdz2.setSelected(false);
+			liberationLrx2.setSelected(false);
+			liberationLry2.setSelected(false);
+			liberationLrz2.setSelected(false);
+		}
+			
 		
 		//......................................................................
 		
@@ -254,19 +276,39 @@ public class FramedElmAttributesDialog extends JDialog implements ActionListener
 		psRy2Field.setEnabled(enableKey[4]);
 		psRz2Field.setEnabled(enableKey[5]);
 		
-		psDx1Field.setText(nf.format(0.0));
-		psDy1Field.setText(nf.format(0.0));
-		psDz1Field.setText(nf.format(0.0));
-		psRx1Field.setText(nf.format(0.0));
-		psRy1Field.setText(nf.format(0.0));
-		psRz1Field.setText(nf.format(0.0));
-		
-		psDx2Field.setText(nf.format(0.0));
-		psDy2Field.setText(nf.format(0.0));
-		psDz2Field.setText(nf.format(0.0));
-		psRx2Field.setText(nf.format(0.0));
-		psRy2Field.setText(nf.format(0.0));
-		psRz2Field.setText(nf.format(0.0));
+		DoublePointValues dpvPSNoI = (DoublePointValues) firstElem.getValue("PRE-DISPLACEMENTS-I");
+		if (dpvPSNoI != null) {
+			psDx1Field.setText(nf.format(dpvPSNoI.getDoublePointValue(0)));
+			psDy1Field.setText(nf.format(dpvPSNoI.getDoublePointValue(1)));
+			psDz1Field.setText(nf.format(dpvPSNoI.getDoublePointValue(2)));
+			psRx1Field.setText(nf.format(dpvPSNoI.getDoublePointValue(3)));
+			psRy1Field.setText(nf.format(dpvPSNoI.getDoublePointValue(4)));
+			psRz1Field.setText(nf.format(dpvPSNoI.getDoublePointValue(5)));
+		} else {
+			psDx1Field.setText(nf.format(0.0));
+			psDy1Field.setText(nf.format(0.0));
+			psDz1Field.setText(nf.format(0.0));
+			psRx1Field.setText(nf.format(0.0));
+			psRy1Field.setText(nf.format(0.0));
+			psRz1Field.setText(nf.format(0.0));
+		}
+		DoublePointValues dpvPSNoJ = (DoublePointValues) firstElem.getValue("PRE-DISPLACEMENTS-J");
+		if (dpvPSNoJ != null) {
+			psDx2Field.setText(nf.format(dpvPSNoJ.getDoublePointValue(0)));
+			psDy2Field.setText(nf.format(dpvPSNoJ.getDoublePointValue(1)));
+			psDz2Field.setText(nf.format(dpvPSNoJ.getDoublePointValue(2)));
+			psRx2Field.setText(nf.format(dpvPSNoJ.getDoublePointValue(3)));
+			psRy2Field.setText(nf.format(dpvPSNoJ.getDoublePointValue(4)));
+			psRz2Field.setText(nf.format(dpvPSNoJ.getDoublePointValue(5)));
+		} else {
+			psDx2Field.setText(nf.format(0.0));
+			psDy2Field.setText(nf.format(0.0));
+			psDz2Field.setText(nf.format(0.0));
+			psRx2Field.setText(nf.format(0.0));
+			psRy2Field.setText(nf.format(0.0));
+			psRz2Field.setText(nf.format(0.0));
+		}
+
 		
 		//......................................................................
 		
@@ -284,23 +326,54 @@ public class FramedElmAttributesDialog extends JDialog implements ActionListener
 		eqMy2Field.setEnabled(enableKey[4]);
 		eqMz2Field.setEnabled(enableKey[5]);
 		
-		eqFx1Field.setText(nf.format(0.0));
-		eqFy1Field.setText(nf.format(0.0));
-		eqFz1Field.setText(nf.format(0.0));
-		eqMx1Field.setText(nf.format(0.0));
-		eqMy1Field.setText(nf.format(0.0));
-		eqMz1Field.setText(nf.format(0.0));
-		
-		eqFx2Field.setText(nf.format(0.0));
-		eqFy2Field.setText(nf.format(0.0));
-		eqFz2Field.setText(nf.format(0.0));
-		eqMx2Field.setText(nf.format(0.0));
-		eqMy2Field.setText(nf.format(0.0));
-		eqMz2Field.setText(nf.format(0.0));
-		
+		ArrayList<MeshLoading> loadings = meshModel.getLoadingList();
+		if (loadings.isEmpty()) {
+			MeshLoading loadingIniEqNL = loadings.get(0);
+			ArrayList<MeshInitialEquivalentNodalLoad> eqnList = loadingIniEqNL.getIniEqNodalLoad();
+			
+			for (int i = 0; i < eqnList.size(); i++) {
+				String elId = eqnList.get(i).getElement();
+				
+				if (elId.equalsIgnoreCase(firstElem.getId())) {
+					
+					if (!eqnList.isEmpty()) {
+						DoublePointValues dpv1 = eqnList.get(i).getLoads();
+						eqFx1Field.setText(nf.format(dpv1.getDoublePointValue(0)));
+						eqFy1Field.setText(nf.format(dpv1.getDoublePointValue(1)));
+						eqFz1Field.setText(nf.format(dpv1.getDoublePointValue(2)));
+						eqMx1Field.setText(nf.format(dpv1.getDoublePointValue(3)));
+						eqMy1Field.setText(nf.format(dpv1.getDoublePointValue(4)));
+						eqMz1Field.setText(nf.format(dpv1.getDoublePointValue(5)));
+						
+						DoublePointValues dpv2 = eqnList.get(i + 1).getLoads();
+						eqFx2Field.setText(nf.format(dpv2.getDoublePointValue(0)));
+						eqFy2Field.setText(nf.format(dpv2.getDoublePointValue(1)));
+						eqFz2Field.setText(nf.format(dpv2.getDoublePointValue(2)));
+						eqMx2Field.setText(nf.format(dpv2.getDoublePointValue(3)));
+						eqMy2Field.setText(nf.format(dpv2.getDoublePointValue(4)));
+						eqMz2Field.setText(nf.format(dpv2.getDoublePointValue(5)));
+					}
+				return;
+				}
+			}
+		} else {
+			eqFx1Field.setText(nf.format(0.0));
+			eqFy1Field.setText(nf.format(0.0));
+			eqFz1Field.setText(nf.format(0.0));
+			eqMx1Field.setText(nf.format(0.0));
+			eqMy1Field.setText(nf.format(0.0));
+			eqMz1Field.setText(nf.format(0.0));
+			
+			eqFx2Field.setText(nf.format(0.0));
+			eqFy2Field.setText(nf.format(0.0));
+			eqFz2Field.setText(nf.format(0.0));
+			eqMx2Field.setText(nf.format(0.0));
+			eqMy2Field.setText(nf.format(0.0));
+			eqMz2Field.setText(nf.format(0.0));	
+		}
+
 		//......................................................................
 
-		ArrayList<MeshLoading> loadings = meshModel.getLoadingList();
 		if (loadings.isEmpty()) {
 			txtfTs.setEnabled(false);
 			txtfTn.setEnabled(false);
@@ -311,11 +384,11 @@ public class FramedElmAttributesDialog extends JDialog implements ActionListener
 			txtfTi.setEnabled(true);
 			
 			MeshLoading loadingTemp = loadings.get(0);
-			DoublePointValues dpv = loadingTemp.getElmThermalLoad(firstElem.getId());
-			if (dpv != null) {
-				txtfTs.setText(nf.format(dpv.getDoublePointValue(0)));
-				txtfTn.setText(nf.format(dpv.getDoublePointValue(1)));
-				txtfTi.setText(nf.format(dpv.getDoublePointValue(2)));
+			DoublePointValues dpvT = loadingTemp.getElmThermalLoad(firstElem.getId());
+			if (dpvT != null) {
+				txtfTs.setText(nf.format(dpvT.getDoublePointValue(0)));
+				txtfTn.setText(nf.format(dpvT.getDoublePointValue(1)));
+				txtfTi.setText(nf.format(dpvT.getDoublePointValue(2)));
 			} else {
 				txtfTs.setText(nf.format(0.0));
 				txtfTn.setText(nf.format(0.0));
@@ -840,6 +913,7 @@ public class FramedElmAttributesDialog extends JDialog implements ActionListener
 // ****************************************************************************
 
 	/** {@inheritDoc} */
+	@SuppressWarnings("unchecked")
 	public void actionPerformed(ActionEvent e) {
 
 		if (e.getSource() == btnOk) {
@@ -861,37 +935,27 @@ public class FramedElmAttributesDialog extends JDialog implements ActionListener
 
 				//..............................................................
 				
-				ldx1 = liberationLdx1.isSelected();
-				ldy1 = liberationLdy1.isSelected(); 
-				ldz1 = liberationLdz1.isSelected();
-				lrx1 = liberationLrx1.isSelected();
-				lry1 = liberationLry1.isSelected();
-				lrz1 = liberationLrz1.isSelected();
-				ldx2 = liberationLdx2.isSelected();
-				ldy2 = liberationLdy2.isSelected();
-				ldz2 = liberationLdz2.isSelected();
-				lrx2 = liberationLrx2.isSelected();
-				lry2 = liberationLry2.isSelected();
-				lrz2 = liberationLrz2.isSelected();
-				
 				for (int i = 0; i < this.elemList.size(); i++) {
 					Face elem = elemList.get(i);
 					BooleanPointValues bpv = new BooleanPointValues();
-					bpv.addPointValue(ldx1);
-					bpv.addPointValue(ldy1);
-					bpv.addPointValue(ldz1);
-					bpv.addPointValue(lrx1);
-					bpv.addPointValue(lry1);
-					bpv.addPointValue(lrz1);
-					
-					bpv.addPointValue(ldx2);
-					bpv.addPointValue(ldy2);
-					bpv.addPointValue(ldz2);
-					bpv.addPointValue(lrx2);
-					bpv.addPointValue(lry2);
-					bpv.addPointValue(lrz2);
-					
-					elem.setValue("LIBERATIONS", dpvTemp);
+					bpv.addPointValue(liberationLdx1.isSelected());
+					bpv.addPointValue(liberationLdy1.isSelected());
+					bpv.addPointValue(liberationLdz1.isSelected());
+					bpv.addPointValue(liberationLrx1.isSelected());
+					bpv.addPointValue(liberationLry1.isSelected());
+					bpv.addPointValue(liberationLrz1.isSelected());
+					elem.setValue("LIBERATIONS-I", bpv);
+				}
+				for (int i = 0; i < this.elemList.size(); i++) {
+					Face elem = elemList.get(i);
+					BooleanPointValues bpv = new BooleanPointValues();
+					bpv.addPointValue(liberationLdx2.isSelected());
+					bpv.addPointValue(liberationLdy2.isSelected());
+					bpv.addPointValue(liberationLdz2.isSelected());
+					bpv.addPointValue(liberationLrx2.isSelected());
+					bpv.addPointValue(liberationLry2.isSelected());
+					bpv.addPointValue(liberationLrz2.isSelected());
+					elem.setValue("LIBERATIONS-J", bpv);
 				}
 				
 				//..............................................................
@@ -902,12 +966,46 @@ public class FramedElmAttributesDialog extends JDialog implements ActionListener
 				eqMx1 = Double.valueOf(this.eqMx1Field.getText());
 				eqMy1 = Double.valueOf(this.eqMy1Field.getText());
 				eqMz1 = Double.valueOf(this.eqMz1Field.getText());
+				DoublePointValues dpvNoI = new DoublePointValues();
+				dpvNoI.addPointValue(eqFx1);
+				dpvNoI.addPointValue(eqFy1);
+				dpvNoI.addPointValue(eqFz1);
+				dpvNoI.addPointValue(eqMx1);
+				dpvNoI.addPointValue(eqMy1);
+				dpvNoI.addPointValue(eqMz1);
+				
 				eqFx2 = Double.valueOf(this.eqFx2Field.getText());
 				eqFy2 = Double.valueOf(this.eqFy2Field.getText());
 				eqFz2 = Double.valueOf(this.eqFz2Field.getText());
 				eqMx2 = Double.valueOf(this.eqMx2Field.getText());
 				eqMy2 = Double.valueOf(this.eqMy2Field.getText());
 				eqMz2 = Double.valueOf(this.eqMz2Field.getText());
+				DoublePointValues dpvNoJ = new DoublePointValues();
+				dpvNoJ.addPointValue(eqFx2);
+				dpvNoJ.addPointValue(eqFy2);
+				dpvNoJ.addPointValue(eqFz2);
+				dpvNoJ.addPointValue(eqMx2);
+				dpvNoJ.addPointValue(eqMy2);
+				dpvNoJ.addPointValue(eqMz2);
+				
+				for (int i = 0; i < this.elemList.size(); i++) {
+					Face elem = elemList.get(i);
+					MeshLoading loadingTemp = meshModel.getLoading((String) cmbLoadingIniEqNL.getSelectedItem());
+					
+					ArrayList<String> incidList = (ArrayList<String>) elem.getValue("INCIDENCE");
+					
+					MeshInitialEquivalentNodalLoad eqnl1 = new MeshInitialEquivalentNodalLoad();
+					eqnl1.setElement(elem.getId());
+					eqnl1.setNodeLabel(incidList.get(0));
+					eqnl1.setLoad(dpvNoI);
+					loadingTemp.addInitialEquivalentNodalLoad(eqnl1);
+					
+					MeshInitialEquivalentNodalLoad eqnl2 = new MeshInitialEquivalentNodalLoad();
+					eqnl2.setElement(elem.getId());
+					eqnl2.setNodeLabel(incidList.get(0));
+					eqnl2.setLoad(dpvNoI);
+					loadingTemp.addInitialEquivalentNodalLoad(eqnl2);
+				}
 				
 				//..............................................................
 				
@@ -923,7 +1021,32 @@ public class FramedElmAttributesDialog extends JDialog implements ActionListener
 				psRx2 = Double.valueOf(this.psRx2Field.getText());
 				psRy2 = Double.valueOf(this.psRy2Field.getText());
 				psRz2 = Double.valueOf(this.psRz2Field.getText());
-			
+				
+				for (int i = 0; i < this.elemList.size(); i++) {
+					Face elem = elemList.get(i);
+					DoublePointValues dpv = new DoublePointValues();
+					dpv.addPointValue(psDx1);
+					dpv.addPointValue(psDy1);
+					dpv.addPointValue(psDz1);
+					dpv.addPointValue(psRx1);
+					dpv.addPointValue(psRy1);
+					dpv.addPointValue(psRz1);
+					elem.setValue("PRE-DISPLACEMENTS-I", dpv);
+				}
+				for (int i = 0; i < this.elemList.size(); i++) {
+					Face elem = elemList.get(i);
+					DoublePointValues dpv = new DoublePointValues();
+					dpv.addPointValue(psDx2);
+					dpv.addPointValue(psDy2);
+					dpv.addPointValue(psDz2);
+					dpv.addPointValue(psRx2);
+					dpv.addPointValue(psRy2);
+					dpv.addPointValue(psRz2);
+					elem.setValue("PRE-DISPLACEMENTS-J", dpv);
+				}
+				
+				//..............................................................
+				
 				this.optionButton = OK_OPTION;
 				this.setVisible(false);
 				this.dispose();
@@ -943,36 +1066,34 @@ public class FramedElmAttributesDialog extends JDialog implements ActionListener
 			} 
 		} else if (e.getSource() == cmbLoadingIniEqNL) {	
 			MeshLoading loadingIniEqNL = meshModel.getLoading((String) cmbLoadingIniEqNL.getSelectedItem());
-			DoublePointValues dpv = loadingIniEqNL.getElmThermalLoad(firstElem.getId());
-			if (dpv != null) {
-				eqFx1Field.setText(null);
-				eqFy1Field.setText(null);
-				eqFz1Field.setText(null);
-				eqMx1Field.setText(null);
-				eqMy1Field.setText(null);
-				eqMz1Field.setText(null);
+			ArrayList<MeshInitialEquivalentNodalLoad> eqnList = loadingIniEqNL.getIniEqNodalLoad();
+			
+			for (int i = 0; i < eqnList.size(); i++) {
+				String elId = eqnList.get(i).getElement();
 				
-				eqFx2Field.setText(null);
-				eqFy2Field.setText(null);
-				eqFz2Field.setText(null);
-				eqMx2Field.setText(null);
-				eqMy2Field.setText(null);
-				eqMz2Field.setText(null);
-			} else {
-				eqFx1Field.setText(nf.format(0.0));
-				eqFy1Field.setText(nf.format(0.0));
-				eqFz1Field.setText(nf.format(0.0));
-				eqMx1Field.setText(nf.format(0.0));
-				eqMy1Field.setText(nf.format(0.0));
-				eqMz1Field.setText(nf.format(0.0));
-				
-				eqFx2Field.setText(nf.format(0.0));
-				eqFy2Field.setText(nf.format(0.0));
-				eqFz2Field.setText(nf.format(0.0));
-				eqMx2Field.setText(nf.format(0.0));
-				eqMy2Field.setText(nf.format(0.0));
-				eqMz2Field.setText(nf.format(0.0));
-			}			
+				if (elId.equalsIgnoreCase(firstElem.getId())) {
+					
+					if (!eqnList.isEmpty()) {
+						DoublePointValues dpv1 = eqnList.get(i).getLoads();
+						eqFx1Field.setText(nf.format(dpv1.getDoublePointValue(0)));
+						eqFy1Field.setText(nf.format(dpv1.getDoublePointValue(1)));
+						eqFz1Field.setText(nf.format(dpv1.getDoublePointValue(2)));
+						eqMx1Field.setText(nf.format(dpv1.getDoublePointValue(3)));
+						eqMy1Field.setText(nf.format(dpv1.getDoublePointValue(4)));
+						eqMz1Field.setText(nf.format(dpv1.getDoublePointValue(5)));
+						
+						DoublePointValues dpv2 = eqnList.get(i + 1).getLoads();
+						eqFx2Field.setText(nf.format(dpv2.getDoublePointValue(0)));
+						eqFy2Field.setText(nf.format(dpv2.getDoublePointValue(1)));
+						eqFz2Field.setText(nf.format(dpv2.getDoublePointValue(2)));
+						eqMx2Field.setText(nf.format(dpv2.getDoublePointValue(3)));
+						eqMy2Field.setText(nf.format(dpv2.getDoublePointValue(4)));
+						eqMz2Field.setText(nf.format(dpv2.getDoublePointValue(5)));
+					}
+				return;
+				}
+			}
+ 
 		} else {
 			this.optionButton = CANCEL_OPTION;
 			this.setVisible(false);
@@ -1208,90 +1329,5 @@ public class FramedElmAttributesDialog extends JDialog implements ActionListener
 		return psRz2;
 	}
 
-//  ****************************************************************************
-	
-	/**
-	 * @return the ldx1
-	 */
-	public boolean isLdx1() {
-		return ldx1;
-	}
-
-	/**
-	 * @return the ldy1
-	 */
-	public boolean isLdy1() {
-		return ldy1;
-	}
-
-	/**
-	 * @return the ldz1
-	 */
-	public boolean isLdz1() {
-		return ldz1;
-	}
-
-	/**
-	 * @return the lrx1
-	 */
-	public boolean isLrx1() {
-		return lrx1;
-	}
-
-	/**
-	 * @return the lry1
-	 */
-	public boolean isLry1() {
-		return lry1;
-	}
-
-	/**
-	 * @return the lrz1
-	 */
-	public boolean isLrz1() {
-		return lrz1;
-	}
-
-	/**
-	 * @return the ldx2
-	 */
-	public boolean isLdx2() {
-		return ldx2;
-	}
-
-	/**
-	 * @return the ldy2
-	 */
-	public boolean isLdy2() {
-		return ldy2;
-	}
-
-	/**
-	 * @return the ldz2
-	 */
-	public boolean isLdz2() {
-		return ldz2;
-	}
-
-	/**
-	 * @return the lrx2
-	 */
-	public boolean isLrx2() {
-		return lrx2;
-	}
-
-	/**
-	 * @return the lry2
-	 */
-	public boolean isLry2() {
-		return lry2;
-	}
-
-	/**
-	 * @return the lrz2
-	 */
-	public boolean isLrz2() {
-		return lrz2;
-	}
 // *****************************************************************************
 }

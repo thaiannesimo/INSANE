@@ -174,7 +174,7 @@ public class ProcessorCommand implements Command {
 		pAsXML.setSolution(solution);
 
 		PersistenceAsInsane pAsIns = new PersistenceAsInsane();
-		pAsIns.setLoadCombinationCounter(0);
+		//pAsIns.setLoadCombinationCounter(0);
 		PersistenceAsInsane.setPath(meshModel.getFileParent());
 		PersistenceAsInsane.setFileName(aux);
 		PersistenceAsInsane.setSimpleName(aux);
@@ -222,7 +222,7 @@ public class ProcessorCommand implements Command {
 		String aux = meshModel.getName().replace(".msh", "");
 		
 		PersistenceAsInsane pAsIns = new PersistenceAsInsane();
-		pAsIns.setLoadCombinationCounter(0);
+		//pAsIns.setLoadCombinationCounter(0);
 		PersistenceAsInsane.setPath(meshModel.getFileParent());
 		PersistenceAsInsane.setFileName(aux);
 		PersistenceAsInsane.setSimpleName(aux);

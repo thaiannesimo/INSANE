@@ -123,6 +123,8 @@ public class ElementAreaLoadsCommand implements Command, Cloneable {
 				} else {
 					state.getVertexVisualizable().setLabelOn(false);
 					da.repaint();
+		        	SelectClearCommand cmd = new SelectClearCommand(intFrame);
+					cmd.execute();
 				}
 			} else {
 				String msg = bundle.getString("dlgLoading_msg39");

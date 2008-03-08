@@ -747,6 +747,9 @@ public class ElementLineLoadsDialog extends JDialog implements ActionListener {
         	btnRemovePointLoad.setEnabled(false);
         	btnRemoveLineLoad.setEnabled(false);
         }
+        
+		controller.composeOnlyLoads();
+		intFrame.getView().getDrawingArea().repaint();
     }
        
 //  ****************************************************************************
@@ -792,6 +795,9 @@ public class ElementLineLoadsDialog extends JDialog implements ActionListener {
     		JOptionPane.showMessageDialog(this, msg,
     				bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
     	}
+    	
+		controller.composeOnlyLoads();
+		intFrame.getView().getDrawingArea().repaint();
     }
     
 //  ****************************************************************************
@@ -1282,33 +1288,6 @@ public class ElementLineLoadsDialog extends JDialog implements ActionListener {
 				return true;
 			}
 			return false;
-			
-//        	if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg1"))) { // Viga
-//        		// Only Fy, Mz
-//        		return c == 1 || c == 2 || c == 3 || c == 5 || c == 9;
-//        	} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg2"))) { // Pórtico Plano
-//        		// Only Fx, Fy, Mz
-//        		return c == 1 || c == 2 || c == 3 || c == 4 || c == 5 || c == 9;
-//        	} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg3"))) { // Treliça Plana
-//        		// Only Fx, Fy
-//        		return c == 1 || c == 2 || c == 3 || c == 4 || c == 5;
-//        	} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg4"))) { // Grelha
-//        		// Only Fy, Mx, Mz
-//        		return c == 1 || c == 2 || c == 3 || c == 5 || c == 7 || c == 9;
-//        	} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg5"))) { // Pórtico Espacial
-//        		// Only Fx, Fy, Fz, Mx, My, Mz
-//        		return c == 1 || c == 2 || c == 3 || c == 4 || c == 5 || c == 6 ||  c == 7 || c == 8 || c == 9;
-//        	} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg6"))) { // Treliça Espacial
-//        		// Only Fx, Fy, Fz
-//        		return c == 1 || c == 2 || c == 3 || c == 4 || c == 5 || c == 6;
-//        	}  else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg7"))) { // Estado Plano de Tensão
-//			   // Only Fx, Fy
-//				return c == 1 || c == 2 || c == 3 || c == 4 || c == 5;
-//			} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg8"))) { // Estado Plano de Deformação
-//				   // Only Fx, Fy
-//				return c == 1 || c == 2 || c == 3 || c == 4 || c == 5;				
-//			}
-//        	return false;
      	} 
     	
     } // end of private class DTableModel

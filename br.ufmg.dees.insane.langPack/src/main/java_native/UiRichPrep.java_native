@@ -111,6 +111,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"uiModel_DataStructute", "List the data structure (V, E, F)"},
 		{"uiModel_CheckDate",     "Verify the date consistence"},
 		{"uiModel_BuiltFEM",      "Build the Finite Elements Model"},
+		{"uiModel_ExportFEM",     "Export the Finite Elements Model"},
 
 		
 		// Menu Mesh

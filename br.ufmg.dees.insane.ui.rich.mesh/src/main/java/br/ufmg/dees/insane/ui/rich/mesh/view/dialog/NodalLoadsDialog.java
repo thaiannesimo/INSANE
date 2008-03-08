@@ -1,3 +1,28 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
 package br.ufmg.dees.insane.ui.rich.mesh.view.dialog;
 
 import java.awt.BorderLayout;
@@ -33,6 +58,7 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
 import br.ufmg.dees.insane.model.prep.mesh.load.MeshLoading;
+import br.ufmg.dees.insane.model.prep.mesh.tools.MeshModelTools;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 
@@ -40,7 +66,7 @@ import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
  * This class represents a dialog to set nodal attributes.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 24/09/2007
- * @version 26/09/2007
+ * @version 08/03/2008
  */
 public class NodalLoadsDialog extends JDialog implements ActionListener {
 
@@ -50,9 +76,6 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
 	private int						optionButton		= CANCEL_OPTION;
 	private JButton					btnOk, btnCancel;
 	private JButton					btnApply, btnClearLoads;
-
-	public double					fx, fy, fz, mx, my, mz;
-
 	private InternalInterfaceMesh	intFrame;
 	private int						w;
 	private Container				container;
@@ -62,13 +85,12 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
 	private Vertex					firstVertex;
 	private ArrayList<Vertex>		nodeList;
 	private String					gAnalysisType;
-
 	private JTable					tableNodalLoads;
 	private ATableModel				nodalLoadsTabModel;
 	private String[]				columnName;
 
 	private JDialog					thisDlg;
-	//private ArrayList<Integer>      tableCellsEditable;
+	private ArrayList<Integer>      tableCellsEditable;
 	
 
 // ****************************************************************************
@@ -106,7 +128,7 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
 
 		this.setTitle(bundle.getString("dlgNodalLoads_msg0") + "  /  " + bundle.getString("dlgAnalysis_msg0") + ":  " + gAnalysisType);
 		
-		//this.tableCellsEditable = MeshModelTools.getValidValues(bundle, meshModel);
+		this.tableCellsEditable = MeshModelTools.getTableCellsEditable(bundle, meshModel);
 		
 		container = getContentPane();
 		container.add(BorderLayout.NORTH, getMainPanel());
@@ -115,6 +137,9 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
+	/**
+	 * @return mainPanel
+	 */
 	private JPanel getMainPanel() {
 		JPanel mainPanel = new JPanel();
 		mainPanel.setLayout(new BoxLayout(mainPanel, BoxLayout.Y_AXIS));
@@ -129,7 +154,9 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
-	/** Return the combination panel. */
+	/** Return the combination panel. 
+	 * @return nodalLoadsPanel
+	 */
 	private JPanel getNodalLoadsPanel() {
 		Dimension dimLoadsPanel = new Dimension(w, 200);
 		Dimension dimScrollPanel = new Dimension(w - 20, 190);
@@ -235,7 +262,11 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
-	/** Sets the dimensions for the components. */
+    /** 
+     * Sets the dimensions for the components.
+     * @param comp the component that will be dimensioned.
+     * @param dim the value of dimension.
+     */
 	private void setDimensionComponent(Component comp, Dimension dim) {
 		comp.setSize(dim);
 		comp.setPreferredSize(dim);
@@ -245,14 +276,17 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
-	/** Returns the option_button. */
+    /** 
+     * Returns the option_button.
+     * @return option_Button
+     */
 	public int getOptionButton() {
 		return this.optionButton;
 	}
 
 // ****************************************************************************
 
-	/** The actionPerformed method. */
+    /** {@inheritDoc} */
 	public void actionPerformed(ActionEvent e) {
 
 		if (e.getSource() == btnApply) {
@@ -311,8 +345,9 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
 
 				DoublePointValues dpv = new DoublePointValues();
 
-				for (int j = 2; j < 8; j++) {
-					Double value = ((Double) tableNodalLoads.getModel().getValueAt(i, j));
+    	    	for (int j = 0; j < this.tableCellsEditable.size(); j++) {
+    	    		int col = tableCellsEditable.get(j) - 2;
+					Double value = ((Double) tableNodalLoads.getModel().getValueAt(i, col));
 					dpv.addPointValue(value);
 				}
 
@@ -332,7 +367,10 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
 	
 // ****************************************************************************
 
-	/** Return a JLabel called space and put it between the buttons. */
+    /** 
+     * Return a JLabel called space and put it between the buttons.
+     * @return space
+     */
 	private JLabel includeSpace() {
 		JLabel space = new JLabel();
 		this.setDimensionComponent(space, new Dimension(10, 10));
@@ -350,25 +388,21 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
 
 			for (int i = 0; i < nl; i++) {
 				MeshLoading currentLoading = loadingList.get(i);
-				DoublePointValues dpv = (DoublePointValues) currentLoading.getNodalValues(firstVertex);
-
+				
+	        	for (int j = 2; j <= 7; j++) {
+	        		tableNodalLoads.setValueAt(0.0, i, j);
+	        	}
+				
 				tableNodalLoads.setValueAt(i + 1, i, 0);
 				tableNodalLoads.setValueAt(loadingList.get(i).getLabel(), i, 1);
-
-				if (dpv == null) {
-					tableNodalLoads.setValueAt(0.0, i, 2);
-					tableNodalLoads.setValueAt(0.0, i, 3);
-					tableNodalLoads.setValueAt(0.0, i, 4);
-					tableNodalLoads.setValueAt(0.0, i, 5);
-					tableNodalLoads.setValueAt(0.0, i, 6);
-					tableNodalLoads.setValueAt(0.0, i, 7);
-				} else {
-					tableNodalLoads.setValueAt(dpv.getDoublePointValue().get(0), i, 2);
-					tableNodalLoads.setValueAt(dpv.getDoublePointValue().get(1), i, 3);
-					tableNodalLoads.setValueAt(dpv.getDoublePointValue().get(2), i, 4);
-					tableNodalLoads.setValueAt(dpv.getDoublePointValue().get(3), i, 5);
-					tableNodalLoads.setValueAt(dpv.getDoublePointValue().get(4), i, 6);
-					tableNodalLoads.setValueAt(dpv.getDoublePointValue().get(5), i, 7);
+				
+				DoublePointValues dpv = (DoublePointValues) currentLoading.getNodalValues(firstVertex);
+				if (dpv != null) {
+	        		int col;
+	        		for (int k = 0; k < this.tableCellsEditable.size(); k++) {
+	        			col = tableCellsEditable.get(k) - 2;
+	        			tableNodalLoads.setValueAt(dpv.getDoublePointValue().get(k), i, col); 
+	        		}
 				}
 			}
 			tableNodalLoads.repaint();
@@ -383,19 +417,33 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
 		private String[]			columnNames;
 		private Object[][]			cell;
 
+     	/** 
+     	 * The default constructor.
+     	 * @param cell the cells
+     	 * @param columnNames the columnNames
+     	 */
 		public ATableModel(Object[][] cell, String[] columnNames) {
 			this.cell = cell;
 			this.columnNames = columnNames;
 		}
 
+		/**
+		 * {@inheritDoc}
+		 */
 		public int getColumnCount() {
 			return columnNames.length;
 		}
 
+		/**
+		 * {@inheritDoc}
+		 */
 		public int getRowCount() {
 			return cell.length;
 		}
 
+		/**
+		 * {@inheritDoc}
+		 */
 		public Object getValueAt(int row, int col) {
 			return cell[row][col];
 		}
@@ -407,33 +455,38 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
 
 		/** {@inheritDoc} */
 		public boolean isCellEditable(int r, int c) {
-			if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg1"))) { // Viga
-				// Only Fy, Mz
-				return c == 3 || c == 7;
-			} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg2"))) { // Pórtico Plano
-				// Only Fx, Fy, Mz
-				return c == 2 || c == 3 || c == 7;
-			} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg3"))) { // Treliça Plana
-				// Only Fx, Fy
-				return c == 2 || c == 3;
-			} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg4"))) { // Grelha
-				// Only Fy, Mx, Mz
-				return c == 3 || c == 5 || c == 7;
-			} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg5"))) { // Pórtico Espacial
-				// Only Fx, Fy, Fz, Mx, My, Mz
-				return c == 2 || c == 3 || c == 4 || c == 5 || c == 6 || c == 7;
-			} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg6"))) { // Treliça Espacial
-				// Only Fx, Fy, Fz
-				return c == 2 || c == 3 || c == 4;
-			} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg7"))) { // Estado Plano de Tensão
-			   // Only Fx, Fy
-				return c == 2 || c == 3;
-			} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg8"))) { // Estado Plano de Deformação
-				   // Only Fx, Fy
-				return c == 2 || c == 3;				
+			if (tableCellsEditable.contains(c + 2)) {
+				return true;
 			}
 			return false;
 		}
+//			if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg1"))) { // Viga
+//				// Only Fy, Mz
+//				return c == 3 || c == 7;
+//			} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg2"))) { // Pórtico Plano
+//				// Only Fx, Fy, Mz
+//				return c == 2 || c == 3 || c == 7;
+//			} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg3"))) { // Treliça Plana
+//				// Only Fx, Fy
+//				return c == 2 || c == 3;
+//			} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg4"))) { // Grelha
+//				// Only Fy, Mx, Mz
+//				return c == 3 || c == 5 || c == 7;
+//			} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg5"))) { // Pórtico Espacial
+//				// Only Fx, Fy, Fz, Mx, My, Mz
+//				return c == 2 || c == 3 || c == 4 || c == 5 || c == 6 || c == 7;
+//			} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg6"))) { // Treliça Espacial
+//				// Only Fx, Fy, Fz
+//				return c == 2 || c == 3 || c == 4;
+//			} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg7"))) { // Estado Plano de Tensão
+//			   // Only Fx, Fy
+//				return c == 2 || c == 3;
+//			} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg8"))) { // Estado Plano de Deformação
+//				   // Only Fx, Fy
+//				return c == 2 || c == 3;				
+//			}
+//			return false;
+//		}
 
 		/** {@inheritDoc} */
 		public void setValueAt(Object value, int row, int col) {

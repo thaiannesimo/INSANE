@@ -88,10 +88,7 @@ public class ExportDialog extends javax.swing.JFrame {
 	private JScrollPane optionsScrollPane;
 	// End of variables declaration
 
-	private String[] options = { "Input Model Data", "Input Nodes Data", "Input Elements Data",
-								 "Material Data", "Cross Section Data", "Loading Data", "Output Model Data",
-								 "Output Nodes Data", "Output Elements Data" };
-	
+	private String[] options = { "Input Model Data", "Input Nodes Data", "Input Elements Data", "Material Data", "Cross Section Data", "Output Model Data", "Output Nodes Data", "Output Elements Data" };
 	private String[] choices = {};
 
 	/**
@@ -149,24 +146,22 @@ public class ExportDialog extends javax.swing.JFrame {
 		optionsPanel.setLayout(new GridLayout());
 
 		if (((InsaneInterface) this.parent.getOwner()).isSolved()) {
-			options = new String[9];
+			options = new String[8];
 			options[0] = "Input Model Data";
 			options[1] = "Input Nodes Data";
 			options[2] = "Input Elements Data";
 			options[3] = "Material Data";
 			options[4] = "Cross Section Data";
-			options[5] = "Loading Data";
-			options[6] = "Output Model Data";
-			options[7] = "Output Nodes Data";
-			options[8] = "Output Elements Data";
+			options[5] = "Output Model Data";
+			options[6] = "Output Nodes Data";
+			options[7] = "Output Elements Data";
 		} else {
-			options = new String[6];
+			options = new String[5];
 			options[0] = "Input Model Data";
 			options[1] = "Input Nodes Data";
 			options[2] = "Input Elements Data";
 			options[3] = "Material Data";
 			options[4] = "Cross Section Data";
-			options[5] = "Loading Data";
 		}
 
 		optionsList.setModel(new AbstractListModel() {
@@ -437,19 +432,6 @@ public class ExportDialog extends javax.swing.JFrame {
 				p.fillFileFromCrossSections();
 				p.serializeTreeIntoXMLDocument(file + "");
 			}
-
-			if (temp.contains("Loading Data")) {
-				PersistenceAsXML p = new PersistenceAsXML();
-				p.init();
-				p.setModel(model);
-				p.setSolution(solution);
-				String name = fileChooser.getSelectedFile().getName();
-				name = name.substring(0, name.indexOf("."));
-				File file = new File(fileChooser.getSelectedFile().getParent() + File.separator + name + "-LoadingData.xml");
-				p.fillFileFromLoadings();
-				p.serializeTreeIntoXMLDocument(file + "");
-			}
-
 			if (((InsaneInterface) this.parent.getOwner()).isSolved()) {
 				if (temp.contains("Output Model Data")) {
 					PersistenceAsXML p = new PersistenceAsXML();

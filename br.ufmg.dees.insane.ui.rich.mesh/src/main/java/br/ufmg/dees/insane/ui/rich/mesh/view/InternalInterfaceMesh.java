@@ -255,6 +255,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	
 	private Command				cmdCheckData			= new CheckDataCommand(this);
 	private Command				cmdBuildFemModel		= new MakeFemModelCommand(this);
+	private Command             cmdExportFemModel       = new ExportXMLCommand(this);
 	
 	private Command				cmdTempChanges			= new FramedElemAttrCommand(this, 0);
 	private Command				cmdLiberations			= new FramedElemAttrCommand(this, 1);
@@ -359,7 +360,8 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	private static JMenu		menuModel				= new JMenu();	
 	private static CmdMenu		itemListData            = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Report16.gif")));
 	private static CmdMenu		itemCheckData           = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Settings16.gif")));
-	private static CmdMenu		itemBuildFEM            = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Model16.gif")));
+	private static CmdMenu		itemBuiltFEM            = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Model16.gif")));
+	private static CmdMenu		itemExportFEM           = new CmdMenu();
 	
 	// Menu Node
 	private static JMenu		menuNode				= new JMenu();
@@ -490,12 +492,12 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	private static CmdButton	btnSectionList			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Section.gif")));
 	private static CmdButton	btnMaterialList			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Material.gif")));
 	
-	private static JToolBar		modelToolBar		   = new JToolBar();
-	private static CmdButton	btnCheckData           = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Settings16.gif")));
-	private static CmdButton	btnBuildFem            = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Model16.gif")));
+	private static JToolBar		modelToolBar		    = new JToolBar();
+	private static CmdButton	btnCheckData            = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Settings16.gif")));
+	private static CmdButton	btnBuildFem             = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Model16.gif")));
 
-	private Command exportCmd = new ExportXMLCommand(this);
-	private static CmdButton	btnExportXMLFem            = new CmdButton("E");
+
+	private static CmdButton	btnExportXMLFem        = new CmdButton("E");
 	
 	
 // *****************************************************************************
@@ -866,8 +868,11 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 		menuModel.setText(bundle.getString("uiModel"));
 		itemListData.setText(bundle.getString("uiModel_DataStructute"));
 		itemCheckData.setText(bundle.getString("uiModel_CheckDate"));
-		itemBuildFEM.setText(bundle.getString("uiModel_BuiltFEM"));
+		itemBuiltFEM.setText(bundle.getString("uiModel_BuiltFEM"));
+		itemExportFEM.setText(bundle.getString("uiModel_ExportFEM"));
 		btnCheckData.setToolTipText(bundle.getString("uiModel_CheckDate"));
+		btnBuildFem.setToolTipText(bundle.getString("uiModel_BuiltFEM"));
+		btnExportXMLFem.setToolTipText(bundle.getString("uiModel_ExportFEM"));
 
 		
 		// Menu Element
@@ -1454,11 +1459,16 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 		itemCheckData.setCommand(cmdCheckData);
 		itemCheckData.addActionListener(this);
 		
-		menuModel.add(itemBuildFEM);
-		itemBuildFEM.removeListeners();
-		itemBuildFEM.setCommand(cmdBuildFemModel);
-		itemBuildFEM.addActionListener(this);
-
+		menuModel.add(itemBuiltFEM);
+		itemBuiltFEM.removeListeners();
+		itemBuiltFEM.setCommand(cmdBuildFemModel);
+		itemBuiltFEM.addActionListener(this);
+		
+		menuModel.add(itemExportFEM);
+		itemExportFEM.removeListeners();
+		itemExportFEM.setCommand(cmdExportFemModel);
+		itemExportFEM.addActionListener(this);
+		
 		this.updateMenuAndToolBarModel();
 
 		return menuModel;
@@ -1626,7 +1636,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 		modelToolBar.add(btnExportXMLFem);
 		setDimensionButtons(btnExportXMLFem);
 		btnExportXMLFem.removeListeners();
-		btnExportXMLFem.setCommand(exportCmd);
+		btnExportXMLFem.setCommand(cmdExportFemModel);
 		btnExportXMLFem.addActionListener(this);
 		
 		this.updateMenuAndToolBarModel();
@@ -2230,7 +2240,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	 * @return the btnBuildFem
 	 */
 	public static CmdMenu getItemBuildFem() {
-		return itemBuildFEM;
+		return itemBuiltFEM;
 	}
 
 	/**
@@ -2363,10 +2373,10 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	 */
 	public void updateMenuAndToolBarModel() {
 		if (this.getFemModel() == null) {
-			itemBuildFEM.setEnabled(true);
+			itemBuiltFEM.setEnabled(true);
 			btnBuildFem.setEnabled(true);
 		} else {
-			itemBuildFEM.setEnabled(false);
+			itemBuiltFEM.setEnabled(false);
 			btnBuildFem.setEnabled(false);
 		}
 	}

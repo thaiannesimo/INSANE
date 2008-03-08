@@ -119,6 +119,8 @@ public class ElementLineLoadsCommand implements Command, Cloneable {
 					state.getVertexVisualizable().setLabelOn(false);
 					state.getVertexVisualizable().setCoordsOn(false);
 					da.repaint();
+		        	SelectClearCommand cmd = new SelectClearCommand(intFrame);
+					cmd.execute();
 				}
 			} else {
 				String msg = bundle.getString("dlgLoading_msg39");

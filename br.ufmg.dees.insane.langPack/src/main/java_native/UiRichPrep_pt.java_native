@@ -110,7 +110,8 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"uiModel", "Modelo"},
 		{"uiModel_DataStructute", "Listar a estrutura de dados (V, A, F)"},
 		{"uiModel_CheckDate",     "Verificar a consistência dos dados"},
-		{"uiModel_BuiltFEM",      "Construir o modelo de elementos finitos"},
+		{"uiModel_BuiltFEM",      "Construir o Modelo de Elementos Finitos"},
+		{"uiModel_ExportFEM",     "Exportar o Modelo de Elementos Finitos"},
 
 		
 		// Menu Mesh
