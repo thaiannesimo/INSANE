@@ -2632,7 +2632,19 @@ public class PersistenceAsXML implements Persistence, Observer {
 						if (!(xmlElement == null)) {
 							((RampFunction) scalarFunction).setDuration(Double.parseDouble(xmlElement.getText().trim()));
 						} // end of Read "<Duration>"
-
+						
+						// Read "<FunctionStart>"
+						xmlElement = scalarFunctionNode.getFirstChildWithName(new QName(ns, "FunctionStart"));
+						if (!(xmlElement == null)) {
+							scalarFunction.setStart(Double.parseDouble(xmlElement.getText().trim()));
+						} // end of Read "<FunctionStart>"
+						
+						// Read "<FunctionEnd>"
+						xmlElement = scalarFunctionNode.getFirstChildWithName(new QName(ns, "FunctionEnd"));
+						if (!(xmlElement == null)) {
+							scalarFunction.setEnd(Double.parseDouble(xmlElement.getText().trim()));
+						} // end of Read "<FunctionEnd>"
+						
 						model.add(scalarFunction);
 					} // end of read each ScalarFunction
 				} // end of while (scalarFunctionsIter.hasNext())
@@ -4617,6 +4629,20 @@ public class PersistenceAsXML implements Persistence, Observer {
 					elmScalarFunction.addChild(elmDuration);
 				}
 
+				// Creating element "FunctionStart"
+				if (scalarFunction.getStart() != 0) {
+					OMElement elmFunctionStart = fac.createOMElement("FunctionStart", null);
+					elmFunctionStart.addChild(fac.createOMText(String.valueOf(fmt.format(scalarFunction.getStart()))));
+					elmScalarFunction.addChild(elmFunctionStart);
+				}
+				
+				// Creating element "FunctionEnd"
+				if (scalarFunction.getEnd() != 0) {
+					OMElement elmFunctionEnd = fac.createOMElement("FunctionEnd", null);
+					elmFunctionEnd.addChild(fac.createOMText(String.valueOf(fmt.format(scalarFunction.getEnd()))));
+					elmScalarFunction.addChild(elmFunctionEnd);
+				}
+				
 				elmScalarFunctions.addChild(elmScalarFunction);
 			}
 

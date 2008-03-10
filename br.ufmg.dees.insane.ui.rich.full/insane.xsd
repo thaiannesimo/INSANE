@@ -558,6 +558,8 @@
                 <xs:element minOccurs="0" ref="Frequency"/>
                 <xs:element minOccurs="0" ref="EndAmplitude"/>
                 <xs:element minOccurs="0" ref="Duration"/>
+                <xs:element minOccurs="0" ref="FunctionStart"/>
+                <xs:element minOccurs="0" ref="FunctionEnd"/>
             </xs:sequence>
             <xs:attribute name="type" type="xs:string" use="required"/>
             <xs:attribute name="label" type="xs:string" use="required"/>
@@ -569,6 +571,8 @@
     <xs:element name="Frequency" type="xs:double"/>
     <xs:element name="EndAmplitude" type="xs:double"/>
     <xs:element name="Duration" type="xs:double"/>
+    <xs:element name="FunctionStart" type="xs:double"/>
+    <xs:element name="FunctionEnd" type="xs:double"/>
         
 <!-- XML Schema for LOAD_COMBINATION -->
 	

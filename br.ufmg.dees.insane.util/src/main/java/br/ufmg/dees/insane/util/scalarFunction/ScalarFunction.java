@@ -45,6 +45,15 @@ public abstract class ScalarFunction implements java.io.Serializable {
 	/** The period of this function. */
 	private double period = 0;
 
+	/** The start of the interval in which this function is valid. */
+	private double start = 0;
+	
+	/** 
+	 * The end of the interval in which this function is valid.
+	 * For time functions, 0 mens its endless.
+	 */
+	private double end = 0;
+	
 	/** 
 	 * Gets the label of this function. 
 	 * @return the label of this function
@@ -116,4 +125,32 @@ public abstract class ScalarFunction implements java.io.Serializable {
 	 */
 	public abstract double getValue(double time);
 
+	/**
+	 * @return the start
+	 */
+	public double getStart() {
+		return start;
+	}
+
+	/**
+	 * @param start the start to set
+	 */
+	public void setStart(double start) {
+		this.start = start;
+	}
+
+	/**
+	 * @return the end
+	 */
+	public double getEnd() {
+		return end;
+	}
+
+	/**
+	 * @param end the end to set
+	 */
+	public void setEnd(double end) {
+		this.end = end;
+	}
+	
 }

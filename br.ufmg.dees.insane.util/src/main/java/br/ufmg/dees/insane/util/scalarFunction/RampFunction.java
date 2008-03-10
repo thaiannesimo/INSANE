@@ -43,7 +43,8 @@ public class RampFunction extends ScalarFunction implements java.io.Serializable
 	/** {@inheritDoc} */
 	@Override
 	public double getValue(double aux) {
-		if (aux >= this.getPhaseAngle() && aux < this.getPhaseAngle() + duration) {
+		boolean isInValidInterval = (aux >= this.getStart() && aux <= this.getEnd());
+		if (isInValidInterval && aux >= this.getPhaseAngle() && aux < this.getPhaseAngle() + duration) {
 			return (endAmplitude - this.getAmplitude()) / duration * (aux - this.getPhaseAngle()) + this.getAmplitude();
 		} else {
 			return 0;

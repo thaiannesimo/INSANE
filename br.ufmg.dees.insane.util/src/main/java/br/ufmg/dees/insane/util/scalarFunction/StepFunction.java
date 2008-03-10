@@ -39,7 +39,8 @@ public class StepFunction extends ScalarFunction implements java.io.Serializable
 	/** {@inheritDoc} */
 	@Override
 	public double getValue(double aux) {
-		if (aux >= this.getPhaseAngle()) {
+		boolean isInValidInterval = (aux >= this.getStart() && aux <= this.getEnd()); 
+		if (isInValidInterval && aux >= this.getPhaseAngle()) {
 			return this.getAmplitude();
 		} else {
 			return 0;

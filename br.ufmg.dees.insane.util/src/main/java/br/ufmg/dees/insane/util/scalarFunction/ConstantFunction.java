@@ -38,7 +38,13 @@ public class ConstantFunction extends ScalarFunction implements java.io.Serializ
 	/** {@inheritDoc} */
 	@Override
 	public double getValue(double aux) {
-		return this.getAmplitude();
+		boolean isInValidInterval = (aux >= this.getStart() && aux <= this.getEnd());
+		if (isInValidInterval) {
+			return this.getAmplitude();
+		} else {
+			return 0.0;
+		}
+		
 	}
 
 }
