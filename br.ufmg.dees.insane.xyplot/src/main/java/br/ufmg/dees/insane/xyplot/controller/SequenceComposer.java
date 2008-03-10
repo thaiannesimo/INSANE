@@ -76,15 +76,57 @@ public class SequenceComposer implements Composable {
 		if (!this.view.getViewState().isInAction()) {
 			sequencesDraw = new ArrayList<Draw>();
 			// Sequences
+			int k = 0;
 			ListIterator<ISequence> sq = this.sequences.listIterator();
 			while (sq.hasNext()) {
 				ISequence s = sq.next();
 				ArrayList<Point> points = new ArrayList<Point>();
 				for (int i = 0; i < s.getPointsList().size(); i++) {
-					Point pi = ((XYPlotView) this.view).getDrawingArea().getViewPoint(s.getPoint(i).getX(), s.getPoint(i).getY());
-					points.add(pi);
+					IPoint3d p3d = s.getPoint(i);
+
+					if (((XYPlotViewState) this.view.getViewState()).getSequenceState(k).isXDelimiterOn() && ((XYPlotViewState) this.view.getViewState()).getSequenceState(k).isYDelimiterOn()) {
+						if (p3d.getX() >= s.getInfLimit().getX()) {
+							if (p3d.getY() >= s.getInfLimit().getY()) {
+								if (p3d.getX() <= s.getSupLimit().getX()) {
+									if (p3d.getY() <= s.getSupLimit().getY()) {
+										Point pi = ((XYPlotView) this.view).getDrawingArea().getViewPoint(p3d.getX(), p3d.getY());
+										points.add(pi);
+									}
+								}
+							}
+						}
+
+					} else if (((XYPlotViewState) this.view.getViewState()).getSequenceState(k).isXDelimiterOn()) {
+						if (p3d.getX() >= s.getInfLimit().getX()) {
+							if (p3d.getX() <= s.getSupLimit().getX()) {
+								Point pi = ((XYPlotView) this.view).getDrawingArea().getViewPoint(p3d.getX(), p3d.getY());
+								points.add(pi);
+							}
+						}
+
+					} else if (((XYPlotViewState) this.view.getViewState()).getSequenceState(k).isYDelimiterOn()) {
+						if (p3d.getY() >= s.getInfLimit().getY()) {
+							if (p3d.getY() <= s.getSupLimit().getY()) {
+								Point pi = ((XYPlotView) this.view).getDrawingArea().getViewPoint(p3d.getX(), p3d.getY());
+								points.add(pi);
+							}
+						}
+					} else {
+						if (p3d.getX() >= s.getInfLimit().getX()) {
+							if (p3d.getY() >= s.getInfLimit().getY()) {
+								if (p3d.getX() <= s.getSupLimit().getX()) {
+									if (p3d.getY() <= s.getSupLimit().getY()) {
+										Point pi = ((XYPlotView) this.view).getDrawingArea().getViewPoint(p3d.getX(), p3d.getY());
+										points.add(pi);
+									}
+								}
+							}
+						}
+					}
+
 				}
 				sequencesDraw.add(new XYPlotSequenceDraw(points, s));
+				k++;
 			}
 		}
 	}
@@ -133,6 +175,40 @@ public class SequenceComposer implements Composable {
 	/** {@inheritDoc} */
 	@Override
 	public void select(Point p) {
+//		ArrayList<Object> selections = this.view.getController().getSelection();
+//		Draw draw;
+//		int index;
+//		Iterator<Draw> mdListIt = sequencesDraw.iterator();
+//		while (mdListIt.hasNext()) {
+//			XYPlotSequenceDraw seqDraw = (XYPlotSequenceDraw)mdListIt.next();
+//			
+//			ArrayList<Draw> list = seqDraw
+//			ListIterator<MarkDraw> mdIt = list.listIterator();
+//			while (mdIt.hasNext()) {
+//				draw = mdIt.next();
+//
+//				if (draw.contains(p)) {
+//					if (draw.isSelected()) {
+//						draw.setSelected(false);
+//						index = selections.indexOf(draw.getRepresents());
+//						selections.remove(index);
+//						((XYPlotController) this.view.getController()).getSelectedPoints().remove(index);
+//						return;
+//					} else {
+//						draw.setSelected(true);
+//						selections.add(draw.getRepresents());
+//						((XYPlotController) this.view.getController()).getSelectedPoints().add((IPoint3d) draw.getRepresents());
+//						return;
+//					}
+//				}
+//
+//			}
+//
+//		}
+//		this.view.getDrawingArea().repaint();
+
+		
+		
 	}
 
 	/** {@inheritDoc} */

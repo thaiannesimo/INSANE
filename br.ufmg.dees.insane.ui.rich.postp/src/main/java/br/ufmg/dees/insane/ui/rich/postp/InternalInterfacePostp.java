@@ -1997,7 +1997,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 	/**
 	 * @return the steps labels.
 	 */
-	private String[] getStepsLabels() {
+	public String[] getStepsLabels() {
 		String[] labels = new String[this.postpModel.getStepList().size()];
 		for (int i = 0; i < labels.length; i++) {
 			labels[i] = this.postpModel.getStepList().get(i).getLabel();

@@ -298,22 +298,22 @@ public class AxisComposer implements Composable {
 
 			}
 
-			// drawing the X axis title //
-
-			if (((XYPlotViewState) this.view.getViewState()).getXAxisViewState().isTitleOn()) {
-				g.setColor(((XYPlotViewState) this.view.getViewState()).getXAxisViewState().getAxisTitleColor());
-				double xCentreX = ((XYPlotViewState) this.view.getViewState()).getXAxisViewState().getTitleXCenter();
-				double xCentreY = ((XYPlotViewState) this.view.getViewState()).getXAxisViewState().getTitleYCenter();
-				Point locX = ((XYPlotView) this.view).getDrawingArea().getViewPoint(xCentreX, xCentreY);
-				StringDraw strX = new StringDraw(locX);
-				strX.setString(this.axis.get(0).getLabel());
-				strX.setAngle(((XYPlotViewState) this.view.getViewState()).getXAxisViewState().getTitleTextAngle());
-				strX.setCentre(locX);
-				strX.setLocation(locX);
-				strX.setFont(((XYPlotViewState) this.view.getViewState()).getXAxisViewState().getTitleTextFont(), ((XYPlotViewState) this.view.getViewState()).getXAxisViewState().getTitleTextSize(), ((XYPlotViewState) this.view.getViewState()).getXAxisViewState().getTitleTextStyle());
-				draw = strX;
-				draw.draw(g);
-			}
+//			// drawing the X axis title //
+//
+//			if (((XYPlotViewState) this.view.getViewState()).getXAxisViewState().isTitleOn()) {
+//				g.setColor(((XYPlotViewState) this.view.getViewState()).getXAxisViewState().getAxisTitleColor());
+//				double xCentreX = ((XYPlotViewState) this.view.getViewState()).getXAxisViewState().getTitleXCenter();
+//				double xCentreY = ((XYPlotViewState) this.view.getViewState()).getXAxisViewState().getTitleYCenter();
+//				Point locX = ((XYPlotView) this.view).getDrawingArea().getViewPoint(xCentreX, xCentreY);
+//				StringDraw strX = new StringDraw(locX);
+//				strX.setString(this.axis.get(0).getLabel());
+//				strX.setAngle(((XYPlotViewState) this.view.getViewState()).getXAxisViewState().getTitleTextAngle());
+//				strX.setCentre(locX);
+//				strX.setLocation(locX);
+//				strX.setFont(((XYPlotViewState) this.view.getViewState()).getXAxisViewState().getTitleTextFont(), ((XYPlotViewState) this.view.getViewState()).getXAxisViewState().getTitleTextSize(), ((XYPlotViewState) this.view.getViewState()).getXAxisViewState().getTitleTextStyle());
+//				draw = strX;
+//				draw.draw(g);
+//			}
 		}
 
 		//      ************** Draws the plot Y axis *************************************************

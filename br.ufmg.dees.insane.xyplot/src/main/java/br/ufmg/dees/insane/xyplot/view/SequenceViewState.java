@@ -62,6 +62,9 @@ public class SequenceViewState implements Serializable {
 	private byte titleStyle = Font.PLAIN;
 	private int jointStyle = BasicStroke.JOIN_ROUND;
 
+	private static boolean isXDelimiterOn = false;
+	private static boolean isYDelimiterOn = false;
+
 	private boolean isLineOn = true;
 	private byte lineType = 0;
 	private float[] dash = { 0f, 0f };
@@ -425,6 +428,34 @@ public class SequenceViewState implements Serializable {
 	 */
 	public byte getLineType() {
 		return lineType;
+	}
+
+	/**The method return the isXDelimiterOn.
+	 * @return the isXDelimiterOn
+	 */
+	public boolean isXDelimiterOn() {
+		return isXDelimiterOn;
+	}
+
+	/**The method sets the boolean.
+	 * @param isOn the isOn to set
+	 */
+	public void setXDelimiterOn(boolean isOn) {
+		isXDelimiterOn = isOn;
+	}
+
+	/**The method return the isYDelimiterOn.
+	 * @return the isYDelimiterOn
+	 */
+	public boolean isYDelimiterOn() {
+		return isYDelimiterOn;
+	}
+
+	/**The method sets the boolean.
+	 * @param isOn the isOn to set
+	 */
+	public void setYDelimiterOn(boolean isOn) {
+		isYDelimiterOn = isOn;
 	}
 
 }

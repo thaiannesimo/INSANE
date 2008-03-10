@@ -90,8 +90,47 @@ public class MarkComposer implements Composable {
 			}
 			for (int i = interval / 2; i < s.getPointsList().size(); i = i + interval) {
 				p3d = s.getPointsList().get(i);
-				pi = ((XYPlotView) this.view).getDrawingArea().getViewPoint(p3d.getX(), p3d.getY());
-				markDrawAux.add(new MarkDraw(pi, "", 1, (byte) 1, (byte) 1, p3d));
+
+				if (((XYPlotViewState) this.view.getViewState()).getSequenceState(k).isXDelimiterOn() && ((XYPlotViewState) this.view.getViewState()).getSequenceState(k).isYDelimiterOn()) {
+					if (p3d.getX() >= s.getInfLimit().getX()) {
+						if (p3d.getY() >= s.getInfLimit().getY()) {
+							if (p3d.getX() <= s.getSupLimit().getX()) {
+								if (p3d.getY() <= s.getSupLimit().getY()) {
+									pi = ((XYPlotView) this.view).getDrawingArea().getViewPoint(p3d.getX(), p3d.getY());
+									markDrawAux.add(new MarkDraw(pi, "", 1, (byte) 1, (byte) 1, p3d));
+								}
+							}
+						}
+					}
+
+				} else if (((XYPlotViewState) this.view.getViewState()).getSequenceState(k).isXDelimiterOn()) {
+					if (p3d.getX() >= s.getInfLimit().getX()) {
+						if (p3d.getX() <= s.getSupLimit().getX()) {
+							pi = ((XYPlotView) this.view).getDrawingArea().getViewPoint(p3d.getX(), p3d.getY());
+							markDrawAux.add(new MarkDraw(pi, "", 1, (byte) 1, (byte) 1, p3d));
+						}
+					}
+
+				} else if (((XYPlotViewState) this.view.getViewState()).getSequenceState(k).isYDelimiterOn()) {
+					if (p3d.getY() >= s.getInfLimit().getY()) {
+						if (p3d.getY() <= s.getSupLimit().getY()) {
+							pi = ((XYPlotView) this.view).getDrawingArea().getViewPoint(p3d.getX(), p3d.getY());
+							markDrawAux.add(new MarkDraw(pi, "", 1, (byte) 1, (byte) 1, p3d));
+						}
+					}
+				} else {
+					if (p3d.getX() >= s.getInfLimit().getX()) {
+						if (p3d.getY() >= s.getInfLimit().getY()) {
+							if (p3d.getX() <= s.getSupLimit().getX()) {
+								if (p3d.getY() <= s.getSupLimit().getY()) {
+									pi = ((XYPlotView) this.view).getDrawingArea().getViewPoint(p3d.getX(), p3d.getY());
+									markDrawAux.add(new MarkDraw(pi, "", 1, (byte) 1, (byte) 1, p3d));
+								}
+							}
+						}
+					}
+				}
+
 			}
 			k++;
 
@@ -140,6 +179,37 @@ public class MarkComposer implements Composable {
 	/** {@inheritDoc} */
 	@Override
 	public void select(Point p) {
+
+		ArrayList<Object> selections = this.view.getController().getSelection();
+		Draw draw;
+		int index;
+		ListIterator<ArrayList<MarkDraw>> mdListIt = marksDrawList.listIterator();
+		while (mdListIt.hasNext()) {
+			ArrayList<MarkDraw> list = mdListIt.next();
+			ListIterator<MarkDraw> mdIt = list.listIterator();
+			while (mdIt.hasNext()) {
+				draw = mdIt.next();
+
+				if (draw.contains(p)) {
+					if (draw.isSelected()) {
+						draw.setSelected(false);
+						index = selections.indexOf(draw.getRepresents());
+						selections.remove(index);
+						((XYPlotController) this.view.getController()).getSelectedPoints().remove(index);
+						return;
+					} else {
+						draw.setSelected(true);
+						selections.add(draw.getRepresents());
+						((XYPlotController) this.view.getController()).getSelectedPoints().add((IPoint3d) draw.getRepresents());
+						return;
+					}
+				}
+
+			}
+
+		}
+		this.view.getDrawingArea().repaint();
+
 	}
 
 	/** {@inheritDoc} */
@@ -177,7 +247,7 @@ public class MarkComposer implements Composable {
 	public Visualizable getVisualizable() {
 		return vertexVisualizable;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public void setVisualizable(Visualizable visualizable) {

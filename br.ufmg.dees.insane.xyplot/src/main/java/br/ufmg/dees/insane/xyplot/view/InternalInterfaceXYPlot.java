@@ -206,6 +206,7 @@ public class InternalInterfaceXYPlot extends InsaneInternalInterface implements 
 		this.view.getDrawingArea().setWheelCommand(new ZoomWheelCommand(this));
 		this.view.getDrawingArea().setMouseWheelDraggedCmd(new SetWheelMoveMouseCommand(this));
 		
+		this.view.getDrawingArea().setClickedCommand(new SelectCommand(this));
 		this.view.getDrawingArea().setRightClickedCommand(new RedrawCommand(this));
 
 		Rectangle2D.Double limits = ((XYPlotViewState) this.view.getViewState()).getLimits();

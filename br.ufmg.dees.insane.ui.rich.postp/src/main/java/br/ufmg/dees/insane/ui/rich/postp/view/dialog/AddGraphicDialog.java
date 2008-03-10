@@ -90,6 +90,8 @@ public class AddGraphicDialog extends JFrame {
 	private JButton modifySequenceButton;
 	private JButton viewSequenceButton;
 	private JButton clearSelectionButton;
+	private JComboBox initialStepField;
+	private JComboBox finalStepField;
 	private JButton okButton;
 	private JButton cancelButton;
 	private JCheckBox onNodes;
@@ -103,6 +105,9 @@ public class AddGraphicDialog extends JFrame {
 	private ArrayList<ISequence> sequences = new ArrayList<ISequence>();
 	private Axis xAxis;
 	private Axis yAxis;
+	private int ini;
+	private int fin;
+	private String[] stepLabels;
 
 	/**
 	 * The constructor of this class.
@@ -112,6 +117,9 @@ public class AddGraphicDialog extends JFrame {
 	public AddGraphicDialog(InternalInterfacePostp parent, ViewState vs) {
 		this.intFrame = parent;
 		this.xyPlotViewState = new XYPlotViewState();
+		stepLabels = this.intFrame.getStepLabels();
+		this.ini = 0;
+		this.fin = this.intFrame.getPostpModel().getStepList().size() - 1;
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", intFrame.getOwner().getLocale());
 		this.setTitle(bundle.getString("dlgAddGraphicTitle"));
 	}
@@ -311,6 +319,24 @@ public class AddGraphicDialog extends JFrame {
 			}
 		});
 
+		JLabel iniStep = new JLabel("Step i");
+
+		initialStepField = new JComboBox();
+		initialStepField.setEditable(false);
+		initialStepField.setBackground(Color.WHITE);
+		initialStepField.setAutoscrolls(true);
+		initialStepField.setModel(new DefaultComboBoxModel(this.stepLabels));
+		initialStepField.setSelectedIndex(0);
+
+		JLabel finStep = new JLabel("Step j");
+
+		finalStepField = new JComboBox();
+		finalStepField.setEditable(false);
+		finalStepField.setBackground(Color.WHITE);
+		finalStepField.setAutoscrolls(true);
+		finalStepField.setModel(new DefaultComboBoxModel(this.stepLabels));
+		finalStepField.setSelectedIndex(this.stepLabels.length - 1);
+
 		okButton.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent event) {
@@ -338,13 +364,19 @@ public class AddGraphicDialog extends JFrame {
 		addComponent(contentPane, deleteSequenceButton, 460, 185, 80, 25);
 		addComponent(contentPane, viewSequenceButton, 580, 30, 125, 25);
 		addComponent(contentPane, clearSelectionButton, 580, 60, 125, 25);
+
+		addComponent(contentPane, iniStep, 580, 90, 75, 25);
+		addComponent(contentPane, finStep, 655, 90, 75, 25);
+		addComponent(contentPane, initialStepField, 580, 120, 75, 25);
+		addComponent(contentPane, finalStepField, 655, 120, 75, 25);
+
 		addComponent(contentPane, okButton, 580, 185, 75, 25);
 		addComponent(contentPane, cancelButton, 660, 185, 75, 25);
 
 		this.setLocation(new Point(100, 100));
 		this.setSize(new Dimension(755, 255));
 		this.setResizable(false);
-		this.setUpDialogValues();
+		//	this.setUpDialogValues();
 		this.setAlwaysOnTop(true);
 		this.setVisible(true);
 
@@ -371,22 +403,26 @@ public class AddGraphicDialog extends JFrame {
 		container.add(c);
 	}
 
-	/**
-	 * The method sets up dialog values.
-	 */
-	private void setUpDialogValues() {
-		if (xyPlotViewState.getSequencesViewList().size() != 0) {
-			for (int i = 0; i < xyPlotViewState.getSequencesViewList().size(); i++) {
-				// sequences.add(((SequenceViewState)xyPlotViewState.getSequencesViewList().get(i)).getLabel());
-			}
-		}
-	}
+	//	/**
+	//	 * The method sets up dialog values.
+	//	 */
+	//	private void setUpDialogValues() {
+	//		if (xyPlotViewState.getSequencesViewList().size() != 0) {
+	//			for (int i = 0; i < xyPlotViewState.getSequencesViewList().size(); i++) {
+	//				// sequences.add(((SequenceViewState)xyPlotViewState.getSequencesViewList().get(i)).getLabel());
+	//			}
+	//		}
+	//	}
 
 	/**
 	 * The method creates a new sequence.
 	 * @return true or false.
 	 */
 	public boolean createSequence() {
+
+		ini = this.intFrame.getPostpModel().getStepList().indexOf(this.intFrame.getPostpModel().getStep((String) initialStepField.getSelectedItem()));
+		fin = this.intFrame.getPostpModel().getStepList().indexOf(this.intFrame.getPostpModel().getStep((String) finalStepField.getSelectedItem()));
+
 		StepPostp step = new StepPostp();
 		PointModel pointModel;
 		ArrayList<IPoint3d> pointList = new ArrayList<IPoint3d>();
@@ -395,7 +431,7 @@ public class AddGraphicDialog extends JFrame {
 		boolean pointExist = true;
 
 		this.postpModel = this.intFrame.getPostpModel();
-		for (int i = 0; i < this.postpModel.getStepList().size(); i++) {
+		for (int i = ini; i <= fin; i++) {
 			step = this.postpModel.getStepList().get(i);
 			// on nodes list
 			if (onNodes.isSelected()) {
@@ -489,8 +525,8 @@ public class AddGraphicDialog extends JFrame {
 		if (pointExist) {
 			Rectangle2D.Double minMax = findMinMax(pointList);
 
-			IPoint3d inf = new IPoint3d(minMax.getMinX(), minMax.getMinY());
-			IPoint3d sup = new IPoint3d(minMax.getMaxX(), minMax.getMaxY());
+			IPoint3d inf = new IPoint3d(minMax.x, minMax.y);
+			IPoint3d sup = new IPoint3d(minMax.width, minMax.height);
 
 			sequence = new ISequence(sequenceTitleField.getText(), pointList, inf, sup);
 		}
@@ -515,14 +551,14 @@ public class AddGraphicDialog extends JFrame {
 	public void viewGraphic(Object[] sequencesLabels) {
 		ArrayList<ISequence> sequencesSelection = new ArrayList<ISequence>();
 
-		double xMin = 0.0;
-		double yMin = 0.0;
-		double xMax = 0.0;
-		double yMax = 0.0;
-
 		for (int i = 0; i < sequencesLabels.length; i++) {
 			sequencesSelection.add(getSequence((String) sequencesLabels[i]));
 		}
+
+		double xMin = (sequencesSelection.get(0)).getPointsList().get(0).getX();
+		double yMin = (sequencesSelection.get(0)).getPointsList().get(0).getY();
+		double xMax = (sequencesSelection.get(0)).getPointsList().get(0).getX();
+		double yMax = (sequencesSelection.get(0)).getPointsList().get(0).getY();
 
 		if (createdSequencesList.getSelectedValues().length == 0) {
 			JOptionPane.showMessageDialog(this, bundle.getString("dlgError3"), bundle.getString("dlgErrorMessage3"), JOptionPane.ERROR_MESSAGE);
@@ -544,15 +580,15 @@ public class AddGraphicDialog extends JFrame {
 			}
 
 			// creating Axis
-			IPoint3d originX = new IPoint3d(xMin, 0);
-			IPoint3d endX = new IPoint3d(xMax, 0);
+			IPoint3d originX = new IPoint3d(xMin, yMin);
+			IPoint3d endX = new IPoint3d(xMax, yMin);
 
 			Axis xx = new Axis((xAxisValuesCombo.getSelectedItem() + "").trim(), originX, endX);
 			xx.setMainMark(Math.abs(xMax - xMin) / 10);
 			xx.setSecondaryMark(Math.abs(xMax - xMin) / 20);
 
-			IPoint3d originY = new IPoint3d(0, yMin);
-			IPoint3d endY = new IPoint3d(0, yMax);
+			IPoint3d originY = new IPoint3d(xMin, yMin);
+			IPoint3d endY = new IPoint3d(xMin, yMax);
 
 			Axis yy = new Axis((yAxisValuesCombo.getSelectedItem() + "").trim(), originY, endY);
 			yy.setMainMark(Math.abs(yMax - yMin) / 10);
@@ -659,8 +695,8 @@ public class AddGraphicDialog extends JFrame {
 
 		double xMin = pointsList.get(0).getX();
 		double yMin = pointsList.get(0).getY();
-		double xMax = 0.0;
-		double yMax = 0.0;
+		double xMax = pointsList.get(0).getX();
+		double yMax = pointsList.get(0).getY();
 
 		for (int i = 0; i < pointsList.size(); i++) {
 			if ((pointsList.get(i)).getX() <= xMin) {

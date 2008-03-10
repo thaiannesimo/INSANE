@@ -74,6 +74,12 @@ public class SequenceSettingsDialog extends TabbedDialog {
 			seqDialog[i].getMarksTypeCombo().setSelectedIndex(state.getSequenceState(i).getMarkType());
 			seqDialog[i].getLineTypeCombo().setSelectedIndex(state.getSequenceState(i).getLineType());
 
+//			seqDialog[i].getXInfLimitDecimalField().setValue(parent.getModel().getSequencesList().get(i).getInfLimit().getX());
+//			seqDialog[i].getYInfLimitDecimalField().setValue(parent.getModel().getSequencesList().get(i).getInfLimit().getY());
+//
+//			seqDialog[i].getXSupLimitDecimalField().setValue(parent.getModel().getSequencesList().get(i).getSupLimit().getX());
+//			seqDialog[i].getYSupLimitDecimalField().setValue(parent.getModel().getSequencesList().get(i).getSupLimit().getY());
+
 		}
 	}
 
@@ -117,6 +123,13 @@ public class SequenceSettingsDialog extends TabbedDialog {
 				state.getSequenceState(i).setMarkSize((int) seqDialog[i].getMarkSizeDecimalField().getValue());
 				state.getSequenceState(i).setMarkNumber((int) seqDialog[i].getMarkNumberDecimalField().getValue());
 				state.getSequenceState(i).setLineType((byte) seqDialog[i].getLineTypeCombo().getSelectedIndex());
+				
+//				parent.getModel().getSequencesList().get(i).getInfLimit().setX(seqDialog[i].getXInfLimitDecimalField().getValue());
+//				parent.getModel().getSequencesList().get(i).getInfLimit().setY(seqDialog[i].getYInfLimitDecimalField().getValue());
+//				parent.getModel().getSequencesList().get(i).getSupLimit().setX(seqDialog[i].getXSupLimitDecimalField().getValue());
+//				parent.getModel().getSequencesList().get(i).getSupLimit().setY(seqDialog[i].getYSupLimitDecimalField().getValue());
+				
+				
 			}
 			this.setVisible(false);
 			(parent.getView()).getController().compose();

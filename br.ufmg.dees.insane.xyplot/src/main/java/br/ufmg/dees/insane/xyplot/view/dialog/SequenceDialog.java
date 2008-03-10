@@ -108,6 +108,11 @@ public class SequenceDialog extends SimpleDialog {
 	private NumberFormat numberFormat;
 	private XYPlotViewState state;
 
+//	private DecimalField xInfLimitDecimalField;
+//	private DecimalField yInfLimitDecimalField;
+//	private DecimalField xSupLimitDecimalField;
+//	private DecimalField ySupLimitDecimalField;
+
 	/**
 	 * Constructor method.
 	 * @param title title
@@ -127,6 +132,8 @@ public class SequenceDialog extends SimpleDialog {
 
 		//Sets up the main panel
 		JPanel mainPane = new JPanel();
+		mainPane.setMaximumSize(new Dimension(350, 500));
+		mainPane.setMinimumSize(new Dimension(350, 500));
 		mainPane.setPreferredSize(new Dimension(350, 500));
 		mainPane.setLayout(new BoxLayout(mainPane, BoxLayout.Y_AXIS));
 
@@ -330,6 +337,56 @@ public class SequenceDialog extends SimpleDialog {
 			}
 		});
 
+		// title font size
+		JPanel limitsPane = new JPanel();
+		limitsPane.setLayout(new GridLayout(4, 2, 2, 2));
+		limitsPane.setMaximumSize(new Dimension(350, 150));
+		limitsPane.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createTitledBorder("Limits"), BorderFactory.createEmptyBorder(2, 2, 2, 2)));
+
+//		JLabel xInfLabel = new JLabel("X-Inferior Limit");
+//		limitsPane.add(xInfLabel);
+//
+//		JLabel yInfLabel = new JLabel("Y-Inferior Limit");
+//		limitsPane.add(yInfLabel);
+//
+//		xInfLimitDecimalField = new DecimalField(sizeFontSequenceTitle, 10, numberFormat);
+//		xInfLimitDecimalField.setMaximumSize(new Dimension(75, 25));
+//		xInfLimitDecimalField.setPreferredSize(new Dimension(75, 25));
+//		xInfLimitDecimalField.setMinimumSize(new Dimension(75, 25));
+//		xInfLimitDecimalField.setSize(new Dimension(75, 25));
+//		xInfLimitDecimalField.setEditable(true);
+//		limitsPane.add(xInfLimitDecimalField);
+//
+//		yInfLimitDecimalField = new DecimalField(sizeFontSequenceTitle, 10, numberFormat);
+//		yInfLimitDecimalField.setMaximumSize(new Dimension(75, 25));
+//		yInfLimitDecimalField.setPreferredSize(new Dimension(75, 25));
+//		yInfLimitDecimalField.setMinimumSize(new Dimension(75, 25));
+//		yInfLimitDecimalField.setSize(new Dimension(75, 25));
+//		yInfLimitDecimalField.setEditable(true);
+//		limitsPane.add(yInfLimitDecimalField);
+//
+//		JLabel xSupLabel = new JLabel("X-Superior Limit");
+//		limitsPane.add(xSupLabel);
+//
+//		JLabel ySupLabel = new JLabel("Y-Superior Limit");
+//		limitsPane.add(ySupLabel);
+//
+//		xSupLimitDecimalField = new DecimalField(sizeFontSequenceTitle, 10, numberFormat);
+//		xSupLimitDecimalField.setMaximumSize(new Dimension(75, 25));
+//		xSupLimitDecimalField.setPreferredSize(new Dimension(75, 25));
+//		xSupLimitDecimalField.setMinimumSize(new Dimension(75, 25));
+//		xSupLimitDecimalField.setSize(new Dimension(75, 25));
+//		xSupLimitDecimalField.setEditable(true);
+//		limitsPane.add(xSupLimitDecimalField);
+//
+//		ySupLimitDecimalField = new DecimalField(sizeFontSequenceTitle, 10, numberFormat);
+//		ySupLimitDecimalField.setMaximumSize(new Dimension(75, 25));
+//		ySupLimitDecimalField.setPreferredSize(new Dimension(75, 25));
+//		ySupLimitDecimalField.setMinimumSize(new Dimension(75, 25));
+//		ySupLimitDecimalField.setSize(new Dimension(75, 25));
+//		ySupLimitDecimalField.setEditable(true);
+//		limitsPane.add(ySupLimitDecimalField);
+
 		//Sets main panel
 		mainPane.add(titlePane);
 		mainPane.add(seqColorTitlePane);
@@ -337,13 +394,15 @@ public class SequenceDialog extends SimpleDialog {
 		mainPane.add(lineColorPane);
 		mainPane.add(mksPane);
 		mainPane.add(marksColorsPane);
+		//mainPane.add(limitsPane);
 		JPanel tablePane = new JPanel();
 		tablePane.setLayout(new GridLayout(1, 1, 0, 0));
+		this.setLocation(0, 0);
 		mainPane.add(tablePane);
 
 		return mainPane;
 
-	} 
+	}
 
 	/** {@inheritDoc} */
 	public void approvedPerform() {
@@ -388,7 +447,7 @@ public class SequenceDialog extends SimpleDialog {
 	 */
 	private void setUpFormat() {
 		numberFormat = NumberFormat.getNumberInstance(Locale.UK);
-		numberFormat.setMaximumFractionDigits(3);
+		numberFormat.setMaximumFractionDigits(10);
 	}
 
 	/**
@@ -1056,5 +1115,61 @@ public class SequenceDialog extends SimpleDialog {
 	public void setTitleFontCombo(JComboBox titleFontCombo) {
 		this.titleFontCombo = titleFontCombo;
 	}
-	
+
+//	/**The method return the getXInfLimitDecimalField.
+//	 * @return the xInfLimitDecimalField
+//	 */
+//	public DecimalField getXInfLimitDecimalField() {
+//		return xInfLimitDecimalField;
+//	}
+//
+//	/**The method sets the DecimalField.
+//	 * @param infLimitDecimalField the xInfLimitDecimalField to set
+//	 */
+//	public void setXInfLimitDecimalField(DecimalField infLimitDecimalField) {
+//		xInfLimitDecimalField = infLimitDecimalField;
+//	}
+//
+//	/**The method return the getYInfLimitDecimalField.
+//	 * @return the yInfLimitDecimalField
+//	 */
+//	public DecimalField getYInfLimitDecimalField() {
+//		return yInfLimitDecimalField;
+//	}
+//
+//	/**The method sets the DecimalField.
+//	 * @param infLimitDecimalField the yInfLimitDecimalField to set
+//	 */
+//	public void setYInfLimitDecimalField(DecimalField infLimitDecimalField) {
+//		yInfLimitDecimalField = infLimitDecimalField;
+//	}
+//
+//	/**The method return the getXSupLimitDecimalField.
+//	 * @return the xSupLimitDecimalField
+//	 */
+//	public DecimalField getXSupLimitDecimalField() {
+//		return xSupLimitDecimalField;
+//	}
+//
+//	/**The method sets the DecimalField.
+//	 * @param supLimitDecimalField the xSupLimitDecimalField to set
+//	 */
+//	public void setXSupLimitDecimalField(DecimalField supLimitDecimalField) {
+//		xSupLimitDecimalField = supLimitDecimalField;
+//	}
+//
+//	/**The method return the getYSupLimitDecimalField.
+//	 * @return the ySupLimitDecimalField
+//	 */
+//	public DecimalField getYSupLimitDecimalField() {
+//		return ySupLimitDecimalField;
+//	}
+//
+//	/**The method sets the DecimalField.
+//	 * @param supLimitDecimalField the ySupLimitDecimalField to set
+//	 */
+//	public void setYSupLimitDecimalField(DecimalField supLimitDecimalField) {
+//		ySupLimitDecimalField = supLimitDecimalField;
+//	}
+
 }

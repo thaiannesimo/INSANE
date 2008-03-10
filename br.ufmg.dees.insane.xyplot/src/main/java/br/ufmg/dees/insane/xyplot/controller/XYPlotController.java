@@ -66,7 +66,9 @@ public class XYPlotController extends Controller {
 	private ArrayList<ISequence> sequences = new ArrayList<ISequence>();
 	private ArrayList<Axis> axis = new ArrayList<Axis>();
 	private IView view;
-	private final ArrayList<Object> selections = new ArrayList<Object>();
+	private ArrayList<Object> selections = new ArrayList<Object>();
+	private ArrayList<IPoint3d> selectedPoints = new ArrayList<IPoint3d>();
+	private ArrayList<ISequence> selectedSequences = new ArrayList<ISequence>();
 	private XYTitleDraw title;
 
 	private SequenceComposer sequenceComposer;
@@ -137,7 +139,6 @@ public class XYPlotController extends Controller {
 		Draw draw;
 		g.setStroke(new BasicStroke(1.0f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
 
-		
 		// Draws the plot title
 		double xCentreT = ((XYPlotViewState) this.view.getViewState()).getTitleViewState().getXCenterPosition();
 		double yCentreT = ((XYPlotViewState) this.view.getViewState()).getTitleViewState().getYCenterPosition();
@@ -492,7 +493,7 @@ public class XYPlotController extends Controller {
 		yvs.setMarkTextSize(10);
 		yvs.setMarkTextStyle((byte) 1);
 		yvs.setTitleTextAngle(Math.PI / 2);
-		yvs.setTitleYCenter(limits.y + limits.height / 2);
+		yvs.setTitleYCenter((limits.y + limits.height) / 2);
 		yvs.setTitleXCenter(limits.x - 0.1 * limits.width);
 
 		// sets the sequences view
@@ -596,6 +597,34 @@ public class XYPlotController extends Controller {
 	/** {@inheritDoc} */
 	@Override
 	public void setBarycenter(Vertex barycenter) {
+	}
+
+	/**The method return the getSelectedPoints.
+	 * @return the selectedPoints
+	 */
+	public ArrayList<IPoint3d> getSelectedPoints() {
+		return selectedPoints;
+	}
+
+	/**The method sets the ArrayList.
+	 * @param selectedPoints the selectedPoints to set
+	 */
+	public void setSelectedPoints(ArrayList<IPoint3d> selectedPoints) {
+		this.selectedPoints = selectedPoints;
+	}
+
+	/**The method return the getSelectedSequences.
+	 * @return the selectedSequences
+	 */
+	public ArrayList<ISequence> getSelectedSequences() {
+		return selectedSequences;
+	}
+
+	/**The method sets the ArrayList.
+	 * @param selectedSequences the selectedSequences to set
+	 */
+	public void setSelectedSequences(ArrayList<ISequence> selectedSequences) {
+		this.selectedSequences = selectedSequences;
 	}
 
 }

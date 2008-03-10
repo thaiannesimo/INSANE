@@ -94,6 +94,13 @@ public class AxisDialog extends SimpleDialog {
 	private double positionX;
 	private double positionY;
 	private double step;
+	
+//	private DecimalField initialPXField;
+//	private DecimalField positionYField;
+//	
+//	private DecimalField positionXField;
+//	private DecimalField positionYField;
+	
 
 	/**
 	 * Constructor method.
