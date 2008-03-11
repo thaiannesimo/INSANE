@@ -61,7 +61,7 @@ public class EdgeStateVisualizable extends EdgeVisualizable implements Visualiza
 		this.setLabelStyle((byte) Font.PLAIN);
 		this.setLabelOn(false);
 		this.setIsOn(false);
-		this.setWidth(1.0f);
+		this.setWidth(0.5f);
 		this.setSelectable(true);
 		this.setInvisibleList(new ArrayList<Object>());
 		this.setLabelPlace((byte) 1);

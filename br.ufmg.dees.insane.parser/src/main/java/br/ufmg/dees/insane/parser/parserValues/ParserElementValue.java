@@ -107,7 +107,7 @@ public abstract class ParserElementValue {
 	 * @param keys The keys in a set.
 	 * @return the key in a array.
 	 */
-	private String[] getKeys(Set<String> keys) {
+	protected String[] getKeys(Set<String> keys) {
 		String[] result = new String[keys.size()];
 		for (int i = 0; i < keys.size(); i++) {
 			result[i] = (String) keys.toArray()[i];
@@ -198,7 +198,7 @@ public abstract class ParserElementValue {
 	 * @param p The point to be transformed.
 	 * @return the transformed point.
 	 */
-	private IPoint3d transformToGlobal(IPoint3d p) {
+	protected IPoint3d transformToGlobal(IPoint3d p) {
 		double[] aux = { p.getX(), p.getY(), p.getZ() };
 		IVector v = new IVector(aux);
 		IVector temp = rotation.mul(v);
@@ -212,7 +212,7 @@ public abstract class ParserElementValue {
 	 * @return the transformed point.
 	 */
 	@SuppressWarnings("unused")
-	private IPoint3d transformToLocal(IPoint3d p) {
+	protected IPoint3d transformToLocal(IPoint3d p) {
 		double[] aux = { p.getX(), p.getY(), p.getZ() };
 		IVector v = new IVector(aux);
 		IVector temp = rotation.mul(v);

@@ -74,7 +74,7 @@ public class EdgeVisualizable implements Visualizable, Serializable {
 		labelStyle = Font.PLAIN;
 		isLabelOn = false;
 		isOn = true;
-		width = 1.0f;
+		width = 0.75f;
 		isSelectable = true;
 		invisibleList = new ArrayList<Object>();
 		labelPlace = (byte) 1;

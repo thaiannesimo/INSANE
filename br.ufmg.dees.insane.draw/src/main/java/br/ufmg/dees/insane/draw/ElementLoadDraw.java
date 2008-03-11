@@ -286,7 +286,13 @@ public class ElementLoadDraw extends Draw {
 				NodalLoadDraw draw = new NodalLoadDraw.FX(pnt, this.getView(), pnt);
 				draw.setLoadColor(this.getLoadColor());
 				draw.setAngles(this.getAngles());
+				if (((IValue.PontualValue) this.getValue()).getValue() > 0) {
+					draw.setAngle(0);
+				} else if (((IValue.PontualValue) this.getValue()).getValue() < 0) {
+					draw.setAngle(Math.PI);
+				}
 				draw.draw(g);
+				return;
 			}
 			
 			if (key.equals("Dy")) {
@@ -294,7 +300,13 @@ public class ElementLoadDraw extends Draw {
 				NodalLoadDraw draw = new NodalLoadDraw.FY(pnt, this.getView(), pnt);
 				draw.setLoadColor(this.getLoadColor());
 				draw.setAngles(this.getAngles());
+				if (((IValue.PontualValue) this.getValue()).getValue() > 0) {
+					draw.setAngle(0);
+				} else if (((IValue.PontualValue) this.getValue()).getValue() < 0) {
+					draw.setAngle(Math.PI);
+				}
 				draw.draw(g);
+				return;
 			}
 			
 			if (key.equals("Dz")) {
@@ -302,7 +314,13 @@ public class ElementLoadDraw extends Draw {
 				NodalLoadDraw draw = new NodalLoadDraw.FZ(pnt, this.getView(), pnt);
 				draw.setLoadColor(this.getLoadColor());
 				draw.setAngles(this.getAngles());
+				if (((IValue.PontualValue) this.getValue()).getValue() > 0) {
+					draw.setAngle(0);
+				} else if (((IValue.PontualValue) this.getValue()).getValue() < 0) {
+					draw.setAngle(Math.PI);
+				}
 				draw.draw(g);
+				return;
 			}
 			
 			if (key.equals("Rx")) {
@@ -310,7 +328,13 @@ public class ElementLoadDraw extends Draw {
 				NodalLoadDraw draw = new NodalLoadDraw.MX(pnt, this.getView(), pnt);
 				draw.setLoadColor(this.getLoadColor());
 				draw.setAngles(this.getAngles());
+				if (((IValue.PontualValue) this.getValue()).getValue() > 0) {
+					draw.setAngle(0);
+				} else if (((IValue.PontualValue) this.getValue()).getValue() < 0) {
+					draw.setAngle(Math.PI);
+				}
 				draw.draw(g);
+				return;
 			}
 			
 			if (key.equals("Ry")) {
@@ -318,7 +342,13 @@ public class ElementLoadDraw extends Draw {
 				NodalLoadDraw draw = new NodalLoadDraw.MY(pnt, this.getView(), pnt);
 				draw.setLoadColor(this.getLoadColor());
 				draw.setAngles(this.getAngles());
+				if (((IValue.PontualValue) this.getValue()).getValue() > 0) {
+					draw.setAngle(0);
+				} else if (((IValue.PontualValue) this.getValue()).getValue() < 0) {
+					draw.setAngle(Math.PI);
+				}
 				draw.draw(g);
+				return;
 			}
 			
 			if (key.equals("Rz")) {
@@ -326,7 +356,13 @@ public class ElementLoadDraw extends Draw {
 				NodalLoadDraw draw = new NodalLoadDraw.MZ(pnt, this.getView(), pnt);
 				draw.setLoadColor(this.getLoadColor());
 				draw.setAngles(this.getAngles());
+				if (((IValue.PontualValue) this.getValue()).getValue() > 0) {
+					draw.setAngle(0);
+				} else if (((IValue.PontualValue) this.getValue()).getValue() < 0) {
+					draw.setAngle(Math.PI);
+				}
 				draw.draw(g);
+				return;
 			}
 			
 		}
