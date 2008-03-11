@@ -266,7 +266,8 @@ public class MicroplaneDegenerationOzboltPTV extends MicroplaneDegeneration {
 				a = 700; 
 			}
 			psiDev = Math.exp(-a);
-		} else {
+		} 
+		if (ed >= 0.0) {
 			psiDev = 1.0;
 		}    
 		// Shear component
