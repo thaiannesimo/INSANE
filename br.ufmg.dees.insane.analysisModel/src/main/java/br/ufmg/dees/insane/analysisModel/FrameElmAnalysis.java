@@ -54,7 +54,7 @@ public abstract class FrameElmAnalysis implements AnalysisModel, Serializable {
 	 * @return The local geometrically non-linear stiffness matrix for the type of FrameAnalysisModel.
 	 */
 	public abstract IMatrix getLocalGeoNonLinearStiffnessMatrix(double[] properties, IVector u, IVector f);
-	
+
 	/**
 	 * Returns the local mass matrix for the type of FrameAnalysisModel.
 	 * @param properties The properties array for the element.
@@ -79,7 +79,7 @@ public abstract class FrameElmAnalysis implements AnalysisModel, Serializable {
 	 * @return The local internal force vector for the type of FrameAnalysisModel.
 	 */
 	public abstract IVector getLocalInternalForceVector(double[] properties, IVector prevU, IVector u, IVector prevF, IVector f);
-	
+
 	/**
 	 * Returns the transformation matrix for the type of FrameAnalysisModel.
 	 * @param dl The matrix containing the values of shape function derived and evaluated in provided points.
@@ -107,11 +107,11 @@ public abstract class FrameElmAnalysis implements AnalysisModel, Serializable {
 		r.setElement(2, 2, point1.getZ());
 		return r;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public double[] getSpaceAngles(IMatrix dl, IMatrix cN) {
-		double[] angles = {0, 0, 0};
+		double[] angles = { 0, 0, 0 };
 		//Calculating element length, cos and sin
 		IPoint3d point1 = new IPoint3d(cN.getElement(0, 0), cN.getElement(0, 1), cN.getElement(0, 2));
 		IPoint3d point2 = new IPoint3d(cN.getElement(1, 0), cN.getElement(1, 1), cN.getElement(1, 2));
@@ -129,7 +129,7 @@ public abstract class FrameElmAnalysis implements AnalysisModel, Serializable {
 			} else if (vy < 0 && vx < 0) {
 				angles[2] = Math.PI + Math.atan(Math.abs(vy / vx));
 			} else if (vy < 0 && vx > 0) {
-				angles[2] = 3 * Math.PI / 2 + Math.atan(Math.abs(vy / vx));
+				angles[2] = Math.atan(-Math.abs(vy / vx));
 			} else {
 				angles[2] = Math.atan(vy / vx);
 			}
@@ -141,11 +141,12 @@ public abstract class FrameElmAnalysis implements AnalysisModel, Serializable {
 			} else if (vz < 0 && vx < 0) {
 				angles[1] = Math.PI + Math.atan(Math.abs(vx / vz));
 			} else if (vz < 0 && vx > 0) {
-				angles[1] = 3 * Math.PI / 2 + Math.atan(Math.abs(vx / vz));
+				angles[1] = Math.atan(-Math.abs(vx / vz));
 			} else {
 				angles[1] = Math.atan(vx / vz);
 			}
 			angles[2] = 0;
+			
 		} else if (vz == 0) {
 			//In ZY plane
 			if (vy > 0 && vz < 0) {
@@ -153,7 +154,7 @@ public abstract class FrameElmAnalysis implements AnalysisModel, Serializable {
 			} else if (vy < 0 && vz < 0) {
 				angles[0] = Math.PI + Math.atan(Math.abs(vy / vz));
 			} else if (vy < 0 && vz > 0) {
-				angles[0] = 3 * Math.PI / 2 + Math.atan(Math.abs(vy / vz));
+				angles[0] = Math.atan(-Math.abs(vy / vz));
 			} else {
 				angles[0] = Math.atan(vy / vz);
 			}
@@ -166,7 +167,7 @@ public abstract class FrameElmAnalysis implements AnalysisModel, Serializable {
 			} else if (vy < 0 && vz < 0) {
 				angles[0] = Math.PI + Math.atan(Math.abs(vy / vz));
 			} else if (vy < 0 && vz > 0) {
-				angles[0] = 3 * Math.PI / 2 + Math.atan(Math.abs(vy / vz));
+				angles[0] = Math.atan(-Math.abs(vy / vz));
 			} else {
 				angles[0] = Math.atan(vy / vz);
 			}
@@ -176,7 +177,7 @@ public abstract class FrameElmAnalysis implements AnalysisModel, Serializable {
 			} else if (vz < 0 && vx < 0) {
 				angles[1] = Math.PI + Math.atan(Math.abs(vx / vz));
 			} else if (vz < 0 && vx > 0) {
-				angles[1] = 3 * Math.PI / 2 + Math.atan(Math.abs(vx / vz));
+				angles[1] = Math.atan(-Math.abs(vx / vz));
 			} else {
 				angles[1] = Math.atan(vx / vz);
 			}
@@ -186,13 +187,13 @@ public abstract class FrameElmAnalysis implements AnalysisModel, Serializable {
 			} else if (vy < 0 && vx < 0) {
 				angles[2] = Math.PI + Math.atan(Math.abs(vy / vx));
 			} else if (vy < 0 && vx > 0) {
-				angles[2] = 3 * Math.PI / 2 + Math.atan(Math.abs(vy / vx));
+				angles[2] = Math.atan(-Math.abs(vy / vx));
 			} else {
 				angles[2] = Math.atan(vy / vx);
 			}
 
 		}
-
+		
 		return angles;
 	}
 
@@ -230,7 +231,7 @@ public abstract class FrameElmAnalysis implements AnalysisModel, Serializable {
 		geoOp.setElement(2, 5, n1.getElement(3));
 		return geoOp;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix toTensor(IVector a) {
@@ -391,14 +392,14 @@ public abstract class FrameElmAnalysis implements AnalysisModel, Serializable {
 		// TODO Auto-generated method stub
 		return null;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getNonLinearDualInternalVariablesMatrix(IVector a) {
 		// TODO Auto-generated method stub
 		return null;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public IVector getAlmansiInternalVariables(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u) {
@@ -412,12 +413,12 @@ public abstract class FrameElmAnalysis implements AnalysisModel, Serializable {
 		// TODO Auto-generated method stub
 		return null;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public IVector getPrincipalDualInternalVariables(IVector s) {
 		// TODO Auto-generated method stub
 		return null;
 	}
-	
+
 }

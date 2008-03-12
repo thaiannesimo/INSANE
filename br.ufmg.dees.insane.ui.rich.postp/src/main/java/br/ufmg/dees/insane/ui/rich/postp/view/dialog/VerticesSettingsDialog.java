@@ -407,7 +407,7 @@ public class VerticesSettingsDialog extends javax.swing.JDialog {
 		verticesStatePanel.add(jLabel7);
 		jLabel7.setBounds(10, 20, 100, 25);
 
-		markStateSizeTextField.setText(this.state.getVertexVisualizable().getMarkSize() + "");
+		markStateSizeTextField.setText(this.state.getVertexStateVisualizable().getMarkSize() + "");
 		markStateSizeTextField.setFont(new Font("Arial", Font.PLAIN, 12));
 		verticesStatePanel.add(markStateSizeTextField);
 		markStateSizeTextField.setBounds(115, 20, 60, 25);
@@ -551,7 +551,7 @@ public class VerticesSettingsDialog extends javax.swing.JDialog {
 
 					vertexVisualizable.setMarkSize(Integer.parseInt(this.markSizeTextField.getText()));
 					vertexVisualizable.setColor(this.verticesColorField.getBackground());
-					vertexVisualizable.setMarkSize(Integer.parseInt(this.markStateSizeTextField.getText()));
+					vertexStateVisualizable.setMarkSize(Integer.parseInt(this.markStateSizeTextField.getText()));
 					vertexStateVisualizable.setColor(this.verticesStateColorField.getBackground());
 
 					((InternalInterfacePostp) (this.intFrame.getOwner().getDesktop()).getAllFrames()[i]).getView().getDrawingArea().repaint();
@@ -587,7 +587,7 @@ public class VerticesSettingsDialog extends javax.swing.JDialog {
 
 			vertexVisualizable.setMarkSize(Integer.parseInt(this.markSizeTextField.getText()));
 			vertexVisualizable.setColor(this.verticesColorField.getBackground());
-			vertexVisualizable.setMarkSize(Integer.parseInt(this.markStateSizeTextField.getText()));
+			vertexStateVisualizable.setMarkSize(Integer.parseInt(this.markStateSizeTextField.getText()));
 			vertexStateVisualizable.setColor(this.verticesStateColorField.getBackground());
 
 			this.intFrame.getView().getDrawingArea().repaint();
@@ -601,7 +601,7 @@ public class VerticesSettingsDialog extends javax.swing.JDialog {
 	 * @param e the event
 	 */
 	private void fontColorActionPerformed(ActionEvent e) {
-		fontColorField.setBackground(JColorChooser.showDialog(this, bundle.getString("dlgVerticesSettingsChooseLabelColor"), fontColorField.getBackground()));
+		fontColorField.setBackground(JColorChooser.showDialog(this, bundle.getString("dlgVerticesSettingsChoose"), fontColorField.getBackground()));
 	}
 
 	/**
@@ -609,7 +609,7 @@ public class VerticesSettingsDialog extends javax.swing.JDialog {
 	 * @param e the event
 	 */
 	private void verticesColorActionPerformed(ActionEvent e) {
-		verticesColorField.setBackground(JColorChooser.showDialog(this, bundle.getString("dlgVerticesSettingsChooseLabelColor"), verticesColorField.getBackground()));
+		verticesColorField.setBackground(JColorChooser.showDialog(this, bundle.getString("dlgVerticesSettingsChoose"), verticesColorField.getBackground()));
 	}
 
 	/**
@@ -617,7 +617,7 @@ public class VerticesSettingsDialog extends javax.swing.JDialog {
 	 * @param e the event
 	 */
 	private void verticesStateColorActionPerformed(ActionEvent e) {
-		verticesStateColorField.setBackground(JColorChooser.showDialog(this, bundle.getString("dlgVerticesSettingsChooseLabelColor"), verticesStateColorField.getBackground()));
+		verticesStateColorField.setBackground(JColorChooser.showDialog(this, bundle.getString("dlgVerticesSettingsChoose"), verticesStateColorField.getBackground()));
 	}
 
 	/**

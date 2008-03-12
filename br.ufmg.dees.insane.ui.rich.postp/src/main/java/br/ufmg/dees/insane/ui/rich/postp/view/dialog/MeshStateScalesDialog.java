@@ -126,7 +126,7 @@ public final class MeshStateScalesDialog extends JFrame {
 		yScaleField.setBackground(Color.BLACK);
 		yScaleField.setForeground(Color.GREEN);
 		yScaleField.setEditable(true);
-		mainPane.add(new JLabel(bundle.getString("dlgMeshStateScaleXScale")));
+		mainPane.add(new JLabel(bundle.getString("dlgMeshStateScaleYScale")));
 		mainPane.add(yScaleField);
 		zScaleField = new DecimalField(meshVisualizable.getZScale(), 10, numberFormat);
 		zScaleField.setCaretColor(Color.GREEN);
@@ -137,7 +137,7 @@ public final class MeshStateScalesDialog extends JFrame {
 		zScaleField.setBackground(Color.BLACK);
 		zScaleField.setForeground(Color.GREEN);
 		zScaleField.setEditable(true);
-		mainPane.add(new JLabel(bundle.getString("dlgMeshStateScaleXScale")));
+		mainPane.add(new JLabel(bundle.getString("dlgMeshStateScaleZScale")));
 		mainPane.add(zScaleField);
 		viewButton = new JButton("  View  ");
 		resetButton = new JButton("  Reset ");
