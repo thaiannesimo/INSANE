@@ -39,7 +39,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
-import br.ufmg.dees.insane.model.prep.mesh.tools.MeshModelTools;
+import br.ufmg.dees.insane.model.prep.mesh.tools.MeshAnalysisModel;
 import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.FramedLineLoadsDialog;
@@ -166,7 +166,10 @@ public class FramedLineLoadsCommand implements Command, Cloneable {
 					vEnd   = dataStructure.getVerticesFace(face).get(3);
 				}
 
-				AnalysisModel anModel = MeshModelTools.getAnalysisModel(bundle, (String) face.getValue("ANALYSISMODEL"));
+				MeshAnalysisModel mam = new MeshAnalysisModel(bundle);
+				mam.makeAnalysis((String) face.getValue("ANALYSISMODEL"));
+				AnalysisModel anModel = mam.getAnalysisModel();
+				
 				analysisModelList.add(anModel);
 				
 				Edge auxEdge = new Edge(vStart, vEnd);

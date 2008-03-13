@@ -76,7 +76,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
 import br.ufmg.dees.insane.model.prep.mesh.load.MeshLoading;
 import br.ufmg.dees.insane.model.prep.mesh.load.MeshPointLoad;
-import br.ufmg.dees.insane.model.prep.mesh.tools.MeshModelTools;
+import br.ufmg.dees.insane.model.prep.mesh.tools.MeshAnalysisModel;
 import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
@@ -153,7 +153,9 @@ public class ElemPlanePointLoadsDialog extends JDialog implements ActionListener
 
 		this.setTitle(bundle.getString("dlgElPtLoads_msg0") + "  /  " + bundle.getString("dlgAnalysis_msg0") + ":  " + gAnalysisType);
 
-		this.tableCellsEditable = MeshModelTools.getTableCellsEditable(bundle, meshModel);
+		MeshAnalysisModel mam = new MeshAnalysisModel(bundle);
+		mam.makeAnalysis(meshModel.getGlobalAnalysisModel());
+		this.tableCellsEditable = mam.getTableCellsEditable();
 		
 		container = getContentPane();
 		container.add(BorderLayout.NORTH, getMainPanel());

@@ -78,7 +78,7 @@ import br.ufmg.dees.insane.model.prep.mesh.load.MeshElementAreaLoad;
 import br.ufmg.dees.insane.model.prep.mesh.load.MeshElementLoad;
 import br.ufmg.dees.insane.model.prep.mesh.load.MeshLoading;
 import br.ufmg.dees.insane.model.prep.mesh.load.MeshPointLoad;
-import br.ufmg.dees.insane.model.prep.mesh.tools.MeshModelTools;
+import br.ufmg.dees.insane.model.prep.mesh.tools.MeshAnalysisModel;
 import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
 import br.ufmg.dees.insane.ui.rich.mesh.mappingLoad.ParserElementAreaValue;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
@@ -162,7 +162,9 @@ public class ElementAreaLoadsDialog extends JDialog implements ActionListener {
     	this.setTitle(bundle.getString("dlgElAreaLoads_msg0") + "  /  " 
     			+ bundle.getString("dlgAnalysis_msg0") + ":  " + gAnalysisType);
     	
-    	this.tableCellsEditable = MeshModelTools.getTableCellsEditable(bundle, meshModel);
+		MeshAnalysisModel mam = new MeshAnalysisModel(bundle);
+		mam.makeAnalysis(meshModel.getGlobalAnalysisModel());
+    	this.tableCellsEditable = mam.getTableCellsEditable();
     	
     	// Building the table
  		Object[][] cells = new Object[0][10];
@@ -993,7 +995,9 @@ public class ElementAreaLoadsDialog extends JDialog implements ActionListener {
         	
         	ParserElementAreaValue parserElementAreaValue = new ParserElementAreaValue(tempAreaLoadList);
         	
-        	AnalysisModel anModel = MeshModelTools.getAnalysisModel(bundle, (String) face.getValue("ANALYSISMODEL"));
+    		MeshAnalysisModel mam = new MeshAnalysisModel(bundle);
+    		mam.makeAnalysis((String) face.getValue("ANALYSISMODEL"));
+        	AnalysisModel anModel = mam.getAnalysisModel();
         	ArrayList<String> incidence = (ArrayList<String>) face.getValue("INCIDENCE");
         	
         	Vertex v1 = meshModel.getDataStructure().getVertex(incidence.get(0));

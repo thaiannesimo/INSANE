@@ -67,7 +67,7 @@ import br.ufmg.dees.insane.model.prep.mesh.load.MeshElementLineLoad;
 import br.ufmg.dees.insane.model.prep.mesh.load.MeshElementLoad;
 import br.ufmg.dees.insane.model.prep.mesh.load.MeshLoading;
 import br.ufmg.dees.insane.model.prep.mesh.load.MeshPointLoad;
-import br.ufmg.dees.insane.model.prep.mesh.tools.MeshModelTools;
+import br.ufmg.dees.insane.model.prep.mesh.tools.MeshAnalysisModel;
 import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
 import br.ufmg.dees.insane.ui.rich.mesh.mappingLoad.ParserElementLineValue;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
@@ -156,9 +156,10 @@ public class FramedLineLoadsDialog extends JDialog implements ActionListener {
     	this.setTitle(bundle.getString("dlgElLineLoads_msg0") + "  /  " 
     			+ bundle.getString("dlgAnalysis_msg0") + ":  " + gAnalysisType);
     	
-    	
     	// Defining the cell that can be changed.
-    	this.tableCellsEditable = MeshModelTools.getTableCellsEditable(bundle, meshModel);
+    	MeshAnalysisModel mam = new MeshAnalysisModel(bundle);
+    	mam.makeAnalysis(meshModel.getGlobalAnalysisModel());
+    	this.tableCellsEditable = mam.getTableCellsEditable();
 
     	// Building the table
  		Object[][] cells = new Object[0][10];

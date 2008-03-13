@@ -46,6 +46,7 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
+import br.ufmg.dees.insane.model.prep.mesh.tools.MeshAnalysisModel;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 
 /**
@@ -71,6 +72,7 @@ public class GlobalAnalysisModelDialog extends JDialog implements ActionListener
 	private final int 				w;
 	private int 					nFramed, nPlane, anType;
 	private ArrayList<Face>			framedElemList, planeElemList;
+	private ArrayList<String>       analysisModelList;
 
 // ****************************************************************************
 
@@ -121,22 +123,18 @@ public class GlobalAnalysisModelDialog extends JDialog implements ActionListener
         JPanel analysisPanel = new JPanel();
 	    this.setDimensionComponent(analysisPanel, new Dimension(w, 35));
 	    
+		MeshAnalysisModel mam = new MeshAnalysisModel(bundle);
+		analysisModelList = mam.getAnalysisModelList();
+		
 		cmbAnModel = new JComboBox();
-		cmbAnModel.addItem(bundle.getString("dlgAnalysis_msg1"));
-		cmbAnModel.addItem(bundle.getString("dlgAnalysis_msg2"));
-		cmbAnModel.addItem(bundle.getString("dlgAnalysis_msg3"));
-		cmbAnModel.addItem(bundle.getString("dlgAnalysis_msg4"));
-		cmbAnModel.addItem(bundle.getString("dlgAnalysis_msg5"));
-		cmbAnModel.addItem(bundle.getString("dlgAnalysis_msg6"));
-		cmbAnModel.addItem(bundle.getString("dlgAnalysis_msg7"));
-		cmbAnModel.addItem(bundle.getString("dlgAnalysis_msg8"));
-		cmbAnModel.addItem(bundle.getString("dlgAnalysis_msg9"));
-		cmbAnModel.addItem(bundle.getString("dlgAnalysis_msg1001"));
+		for (int i = 0; i < analysisModelList.size(); i++) {
+			cmbAnModel.addItem(analysisModelList.get(i));
+		}
 		cmbAnModel.setPreferredSize(new Dimension(w - 20, 26));
 		cmbAnModel.setSelectedIndex(0);
 		cmbAnModel.addActionListener(this);
 		
-		analysisModel = bundle.getString("dlgAnalysis_msg1"); // Plane Frame
+		analysisModel = analysisModelList.get(0);
 		
 	    analysisPanel.add(cmbAnModel);
 	    
@@ -175,49 +173,15 @@ public class GlobalAnalysisModelDialog extends JDialog implements ActionListener
     /** {@inheritDoc} */
     public void actionPerformed(ActionEvent e) {
 		if (e.getSource() == cmbAnModel) {
-			switch (cmbAnModel.getSelectedIndex()) {
-				case 0: // Beam
-					analysisModel = bundle.getString("dlgAnalysis_msg1");
-					anType = 1;
-					break;
-				case 1: // Plane Frame
-					analysisModel = bundle.getString("dlgAnalysis_msg2");
-					anType = 1;
-					break;
-				case 2: // Plane Truss
-					analysisModel = bundle.getString("dlgAnalysis_msg3");
-					anType = 1;
-					break;
-				case 3: // Grid
-					analysisModel = bundle.getString("dlgAnalysis_msg4");
-					anType = 1;
-					break;
-				case 4: // Space Frame
-					analysisModel = bundle.getString("dlgAnalysis_msg5");
-					anType = 1;
-					break;
-				case 5: // Space Truss
-					analysisModel = bundle.getString("dlgAnalysis_msg6");
-					anType = 1;
-					break;
-				case 6: // Plane Stress
-					analysisModel = bundle.getString("dlgAnalysis_msg7");
-					anType = 2;
-					break;
-				case 7: // Plane Strain
-					analysisModel = bundle.getString("dlgAnalysis_msg8");
-					anType = 2;
-					break;
-				case 8: // Axisymmetric
-					analysisModel = bundle.getString("dlgAnalysis_msg9");
-					anType = 2;
-					break;					
-				case 9: // Floor (Framed + Plane)
-					analysisModel = bundle.getString("dlgAnalysis_msg1001");
-					anType = 3;
-					break;					
-				default:
-					break;
+			int sel = cmbAnModel.getSelectedIndex();
+			analysisModel = analysisModelList.get(sel);
+			
+			if ((sel == 0) || (sel == 1) || (sel == 2) || (sel == 3) || (sel == 4)) {
+				anType = 1;
+			} else if ((sel == 6) || (sel == 7) || (sel == 8)) {
+				anType = 2;
+			} else if (sel == 9) {
+				anType = 3;
 			}
 		} else if (e.getSource() == btnOk) {
 			boolean valid = this.isPossible(anType);

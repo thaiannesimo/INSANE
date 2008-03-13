@@ -106,7 +106,7 @@ import br.ufmg.dees.insane.model.prep.mesh.material.MeshPolarMaterial;
 import br.ufmg.dees.insane.model.prep.mesh.material.MeshVonMises;
 import br.ufmg.dees.insane.model.prep.mesh.section.MeshSection;
 import br.ufmg.dees.insane.model.prep.mesh.section.MeshThicknessSection;
-import br.ufmg.dees.insane.model.prep.mesh.tools.MeshModelTools;
+import br.ufmg.dees.insane.model.prep.mesh.tools.MeshAnalysisModel;
 import br.ufmg.dees.insane.util.pointValues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointValues.PointValues;
@@ -125,6 +125,7 @@ public class ParserMeshToFem {
 	private FemModel femModel;
 	private ResourceBundle bundle;
 	private int parserErrorCont = 0;
+	private MeshAnalysisModel meshAnalisysModel;
 
 //  ****************************************************************************
 	
@@ -137,6 +138,7 @@ public class ParserMeshToFem {
 		this.bundle = bundle;
 		this.meshModel = model;
 		this.femModel = new FemModel();
+		this.meshAnalisysModel = new MeshAnalysisModel(bundle);
 
 		this.setProblemDriver();
 		this.setAnalysisModel();
@@ -223,7 +225,9 @@ public class ParserMeshToFem {
 		System.out.println();
 		
 		String gAnModelId = meshModel.getGlobalAnalysisModel();
-		AnalysisModel gAnModel = MeshModelTools.getAnalysisModel(bundle, gAnModelId);
+		meshAnalisysModel.makeAnalysis(gAnModelId);
+		
+		AnalysisModel gAnModel = meshAnalisysModel.getAnalysisModel();
 
 		if (gAnModel != null) {
 			this.femModel.setGlobalAnalysisModel(gAnModel);
@@ -233,25 +237,6 @@ public class ParserMeshToFem {
 			String msg = "ERROR: Global Analysis Model not defined !";
 			JOptionPane.showMessageDialog(null, msg, "PARSER Mesh To Fem", JOptionPane.ERROR_MESSAGE);
 			parserErrorCont++;	
-		}
-		
-		// Setting the list of AnalysisModel
-		LinkedList<Face> faceList = this.meshModel.getDataStructure().getFacesList();
-		for (int i = 0; i < faceList.size(); i++) {
-			Face face = faceList.get(i);
-		    String anModelTxt = (String) face.getValue("ANALYSISMODEL");
-		    
-		    AnalysisModel anModel = MeshModelTools.getAnalysisModel(bundle, anModelTxt);
-		    AnalysisModel an = this.femModel.getAnalysisModel(anModel.getLabel());
-
-			if (an == null) {
-				AnalysisModel newAnModel = MeshModelTools.getAnalysisModel(bundle, anModelTxt);
-				this.femModel.getAnalysisModelsList().add(newAnModel);
-			}
-		}
-		
-		for (int i = 0; i < femModel.getAnalysisModelsList().size(); i++) {
-			System.out.println("\tAnalysisModel = " + femModel.getAnalysisModelsList().get(i));
 		}
 	}	
 	
@@ -620,10 +605,10 @@ public class ParserMeshToFem {
 			DoublePointValues  dpvCoefB       = new DoublePointValues();
 			DoublePointValues  dpvCoefC       = new DoublePointValues();
 			
-			ArrayList<Integer> validValues = MeshModelTools.getValidValues(bundle, meshModel);
+			ArrayList<Integer> validLoads = meshAnalisysModel.getValidLoad();
 			
-			for (int j = 0; j < validValues.size(); j++) {
-				int pos = validValues.get(j);
+			for (int j = 0; j < validLoads.size(); j++) {
+				int pos = validLoads.get(j);
 				bpvRestr.addPointValue(restr.getBooleanPointValue(pos));
 				dpvPreStateVar.addPointValue(preStateVar.getDoublePointValue(pos));
 				dpvCoefA.addPointValue(coefA.getDoublePointValue(pos));
@@ -662,15 +647,26 @@ public class ParserMeshToFem {
 		LinkedList<Face> faceList = this.meshModel.getDataStructure().getFacesList();
 		for (int i = 0; i < faceList.size(); i++) {
 			Face face = faceList.get(i);
+			
 			String elementType  = (String) face.getValue("ELEMENT");
+			String anModelTxt	= (String) face.getValue("ANALYSISMODEL");
 			
 			Element elem = null;
+		    
+			MeshAnalysisModel mam = new MeshAnalysisModel(bundle);
+			mam.makeAnalysis(anModelTxt);
+		    AnalysisModel elemAnModel = mam.getAnalysisModel();
+		    
+		    AnalysisModel an = this.femModel.getAnalysisModel(elemAnModel.getLabel());
+			if (an == null) {
+				this.femModel.getAnalysisModelsList().add(elemAnModel);
+			}
 			
 			if (elementType.equals("FrameElement")) {
-				elem = ((Element) this.makeFrameElement(face));
+				elem = ((Element) this.makeFrameElement(face, elemAnModel));
 								
 			} else if (elementType.equals("ParametricElement")) {
-				elem = ((Element) this.makeParametricElement(face));
+				elem = ((Element) this.makeParametricElement(face, elemAnModel));
 			}
 			
 			if (elem != null) {
@@ -679,23 +675,26 @@ public class ParserMeshToFem {
 		}
 		
 		System.out.println("\tTotal = " + femModel.getNumberOfElements());
+		
+		for (int i = 0; i < femModel.getAnalysisModelsList().size(); i++) {
+			System.out.println("\tAnalysisModel = " + femModel.getAnalysisModelsList().get(i));
+		}
 	}
 	
 //  ****************************************************************************
 	
 	/**
+	 * Returns a FrameElement.
+	 * @param anModel The AnalysisModel
 	 * @param face The face that represents the element
 	 * @return elem
 	 */
 	@SuppressWarnings("unchecked")
-	private FrameElement makeFrameElement(Face face) {
-		String anModelTxt				= (String) face.getValue("ANALYSISMODEL");
+	private FrameElement makeFrameElement(Face face, AnalysisModel anModel) {
 		String cmTxt		            = (String) face.getValue("CONSTMODEL");
 		String shapeTxt 				= (String) face.getValue("SHAPE");
 		ArrayList<String> incidList 	= (ArrayList<String>) face.getValue("INCIDENCE");
 		String degenTxt 				= (String) face.getValue("CROSSSECTION");
-		
-	    AnalysisModel anModel = MeshModelTools.getAnalysisModel(bundle, anModelTxt);
 		
 	    FrameElement elem = new FrameElement();
 
@@ -743,22 +742,20 @@ public class ParserMeshToFem {
 //  ****************************************************************************
 	
 	/**
+	 * Returns a ParametricElement.
 	 * @param face The face that represents the element
-	 * @return elem
+	 * @param anModel The AnalysisModel
+	 * @return parElem
 	 */
 	@SuppressWarnings({ "unchecked", "unused" })
-	private ParametricElement makeParametricElement(Face face) {
-		
-		String anModelTxt				= (String) face.getValue("ANALYSISMODEL");
+	private ParametricElement makeParametricElement(Face face, AnalysisModel anModel) {
 		String cmTxt		            = (String) face.getValue("CONSTMODEL");
 		String shapeTxt 				= (String) face.getValue("SHAPE");
 		ArrayList<String> incidList 	= (ArrayList<String>) face.getValue("INCIDENCE");
 		ArrayList<String> intVertex 	= (ArrayList<String>) face.getValue("INTVERTEX");
 		String degenTxt 				= (String) face.getValue("CROSSSECTION");
 		String intOrderType             = ((String) face.getValue("INTEGRATION"));
-		
-	    AnalysisModel anModel = MeshModelTools.getAnalysisModel(bundle, anModelTxt);
-		
+
 		ParametricElement parElem = null;			
 		
 		if (shapeTxt.equals("Q4") || shapeTxt.equals("Q8") || shapeTxt.equals("Q9")) {
@@ -786,7 +783,7 @@ public class ParserMeshToFem {
 				parElem.addNode(femModel.getNode(intVertex.get(k)));
 			}
 		}
-		
+
 		parElem.setLabel(face.getId());
 		parElem.setAnalysisModel(femModel.getAnalysisModel(anModel.getLabel()));
 		parElem.setConstitutiveModel(femModel.getConstitutiveModel(cmTxt));
