@@ -34,7 +34,7 @@ import br.ufmg.dees.insane.util.IVector;
 /** 
  * A class defining a Wilson-Theta Dynamic Solution.
  * @author Flavio Fonseca, Roque Pitangueira
- * @since February 2008
+ * @since February 2008, last modified March 2008
  */
 public class WilsonTheta extends DynamicEquilibriumPath {
 
@@ -45,18 +45,12 @@ public class WilsonTheta extends DynamicEquilibriumPath {
 	
 	/**The displacement variation of previous integration step of this solution.*/
 	private IVector deltaX;
-
-	/**The Q vector of the direct integration solution.*/
-	private IVector qVector;
-
-	/**The R vector of the direct integration solution.*/
-	private IVector rVector;
 	
 	/** {@inheritDoc} */
 	@Override
 	public void execute() throws Exception {
 		if (this.getAssembler().getSizeOfXu() != 0) {
-
+			
 			this.setCuu(this.getAssembler().getCuu());
 			this.setAuu(this.getAssembler().getAuu());
 			this.setCpu(this.getAssembler().getCpu());
@@ -172,94 +166,86 @@ public class WilsonTheta extends DynamicEquilibriumPath {
 	private void kinematicSolver() {
 		IVector deltaF = new IVector(this.getForces().getColumn(1));
 		deltaF.sub(this.getForces().getColumn(0));
-		double deltaT = thetaFactor * (this.getTimeVector()[1] - this.getTimeVector()[0]);
-		this.qVector(deltaT);		//initializes the Q vector
-		this.rVector(deltaT);		//initializes the R vector
+		double deltaT = (this.getTimeVector()[1] - this.getTimeVector()[0]);
+		double thetaDeltaT = thetaFactor * deltaT;
 
-		IMatrix kTilde = new IMatrix(this.kTilde(deltaT));
-		IVector deltaFTilde = this.deltaFTilde(deltaF, deltaT);
+		IMatrix kTilde = new IMatrix(this.kTilde(thetaDeltaT));
+		IVector deltaFTilde = this.deltaFTilde(deltaF, thetaDeltaT);
 		IMatrix lu = new IMatrix(kTilde.getNumRow(), kTilde.getNumCol());
 		IVector p = new IVector(kTilde.getNumRow());
 		kTilde.lud(lu, p);
 		deltaX.ludBackSolve(lu, deltaFTilde, p);
 		
 		IVector deltaAccelerations = new IVector(deltaX);
-		deltaAccelerations.scale(6.0 / (deltaT * deltaT));
-		deltaAccelerations.sub(qVector);
+		deltaAccelerations.scale(6.0 / (thetaDeltaT * thetaDeltaT));
+		IVector aux = new IVector(deltaF.getSize());
+		aux.scale(6.0 / thetaDeltaT, this.getDerivedX());
+		deltaAccelerations.sub(aux);
+		aux.scale(3.0, this.getSecondDerivedX());
+		deltaAccelerations.sub(aux);
 		deltaAccelerations.scale(1.0 / thetaFactor);
-		this.getSecondDerivedX().add(deltaAccelerations);
-		
-		deltaT = (this.getTimeVector()[1] - this.getTimeVector()[0]);
 		
 		IVector deltaVelocities = new IVector(deltaAccelerations);
 		deltaVelocities.scale(0.5 * deltaT);
-		IVector aux = new IVector(this.getSecondDerivedX());
+		aux = new IVector(this.getSecondDerivedX());
 		aux.scale(deltaT);
 		deltaVelocities.add(aux);
-		this.getDerivedX().add(deltaVelocities);
 		
-		IVector deltaDisplacements = new IVector(deltaVelocities);
-		deltaDisplacements.scale(0.5 * deltaT);
+		IVector deltaDisplacements = new IVector(deltaAccelerations);
+		deltaDisplacements.scale((deltaT * deltaT) / 6.0);
+		aux = new IVector(this.getSecondDerivedX());
+		aux.scale((deltaT * deltaT) / 2.0);
+		deltaDisplacements.add(aux);
 		aux = new IVector(this.getDerivedX());
 		aux.scale(deltaT);
 		deltaDisplacements.add(aux);
+		
+		this.getSecondDerivedX().add(deltaAccelerations);
+		this.getDerivedX().add(deltaVelocities);
 		this.getX().add(deltaDisplacements);
 		
 	}
-
-	/**
-	 * Returns the Q vector of this solution.
-	 * @param deltaT the time length of the current integration step.
-	 */
-	private void qVector(double deltaT) {
-		qVector = new IVector(this.getDerivedX());
-		qVector.scale(6.0 / deltaT);
-		IVector aux = new IVector(this.getSecondDerivedX());
-		aux.scale(3.0);
-		qVector.add(aux);		
-	}
-
-	/**
-	 * Returns the R vector of this solution.
-	 * @param deltaT the time length of the current integration step.
-	 */
-	private void rVector(double deltaT) {
-		rVector = new IVector(this.getDerivedX());
-		rVector.scale(3.0);
-		IVector aux = new IVector(this.getSecondDerivedX());
-		aux.scale(0.5 * deltaT);
-		rVector.add(aux);		
-	}
-
+	
 	/**
 	 * Returns the deltaF~ vector of this solution.
 	 * @param deltaF the force variation within the current time step.
-	 * @param deltaT the time length of the current integration step.
+	 * @param thetaDeltaT the time length of the current integration step.
 	 * @return The deltaFTilde vector
 	 */
-	private IVector deltaFTilde(IVector deltaF, double deltaT) {
-		IVector aux = new IVector(deltaF.getSize()); 
+	private IVector deltaFTilde(IVector deltaF, double thetaDeltaT) {
 		IVector deltaFTilde = new IVector(deltaF);
 		deltaFTilde.scale(thetaFactor);
-		aux.mul(this.getAuu(), qVector);
+		IVector aux = new IVector(deltaF.getSize());
+		IMatrix aux1 = new IMatrix(deltaF.getSize(), deltaF.getSize());
+		IMatrix aux2 = new IMatrix(deltaF.getSize(), deltaF.getSize());
+		
+		aux1.scale(6.0 / thetaDeltaT, this.getAuu());
+		aux2.scale(3.0, this.getBuu());
+		aux1.add(aux2);
+		aux.mul(aux1, this.getDerivedX());
 		deltaFTilde.add(aux);
-		aux.mul(this.getBuu(), rVector);
+		
+		aux1.scale(3.0, this.getAuu());
+		aux2.scale(0.5 * thetaDeltaT, this.getBuu());
+		aux1.add(aux2);
+		aux.mul(aux1, this.getSecondDerivedX());
 		deltaFTilde.add(aux);
+		
 		return deltaFTilde;
 	}
 
 	/**
 	 * Returns the K~ matrix of this solution.
-	 * @param deltaT the time length of the current integration step.
+	 * @param thetaDeltaT the time length of the current integration step.
 	 * @return The kTilde vector
 	 */
-	private IMatrix kTilde(double deltaT) {
+	private IMatrix kTilde(double thetaDeltaT) {
 		IMatrix kTilde = new IMatrix(this.getCuu());
 		IMatrix aux = new IMatrix(this.getAuu());
-		aux.scale(6.0 / (deltaT * deltaT));
+		aux.scale(6.0 / (thetaDeltaT * thetaDeltaT));
 		kTilde.add(aux);
 		aux = new IMatrix(this.getBuu());
-		aux.scale(3.0 / deltaT);
+		aux.scale(3.0 / thetaDeltaT);
 		kTilde.add(aux);
 		return kTilde;
 	}
