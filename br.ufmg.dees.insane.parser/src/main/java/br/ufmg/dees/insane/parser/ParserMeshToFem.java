@@ -61,6 +61,7 @@ import br.ufmg.dees.insane.materialMedia.material.VonMises;
 import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.element.FrameElement;
+import br.ufmg.dees.insane.model.femModel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femModel.element.Quadrilateral;
 import br.ufmg.dees.insane.model.femModel.element.Triangular;
 import br.ufmg.dees.insane.model.femModel.load.ElementAreaLoad;
@@ -652,7 +653,6 @@ public class ParserMeshToFem {
 	/**
 	 * Makes the elements list.
 	 */
-	@SuppressWarnings("unchecked")
 	private void makeElementslist() {
 		this.printLineSeparator();
 		System.out.println("\nParser Step [6]: Elements");
@@ -662,108 +662,175 @@ public class ParserMeshToFem {
 		LinkedList<Face> faceList = this.meshModel.getDataStructure().getFacesList();
 		for (int i = 0; i < faceList.size(); i++) {
 			Face face = faceList.get(i);
+			String elementType  = (String) face.getValue("ELEMENT");
 			
-			//..................................................................
-			// Getting the values of the face's map.
-			//String faceType 				= (String) face.getValue("FACETYPE");
-			//String problemDriver 			= (String) face.getValue("PROBLEMDRIVER");
-			String elementType 				= (String) face.getValue("ELEMENT");
-			String anModelTxt				= (String) face.getValue("ANALYSISMODEL");
-			String cmTxt		            = (String) face.getValue("CONSTMODEL");
-			String shapeTxt 				= (String) face.getValue("SHAPE");
-			ArrayList<String> incidList 	= (ArrayList<String>) face.getValue("INCIDENCE");
-			ArrayList<String> intVertex 	= (ArrayList<String>) face.getValue("INTVERTEX");
-			String degenTxt 				= (String) face.getValue("CROSSSECTION");
-			
-		    AnalysisModel anModel = MeshModelTools.getAnalysisModel(bundle, anModelTxt);
-			
-			//..................................................................
-			// Making the element.
 			Element elem = null;
 			
 			if (elementType.equals("FrameElement")) {
-				elem = new FrameElement();
-
-				for (int j = 0; j < incidList.size(); j++) {
-					elem.addNode(femModel.getNode(incidList.get(j)));
-				}
-				
-				elem.setLabel(face.getId());
-				
-				System.out.println("Elem " + face.getId() + " AnModel= " + femModel.getAnalysisModel(anModel.getLabel())
-						+ " CmModel= " + femModel.getConstitutiveModel(cmTxt));
-				
-				elem.setAnalysisModel(femModel.getAnalysisModel(anModel.getLabel()));
-				elem.setConstitutiveModel(femModel.getConstitutiveModel(cmTxt));
-				elem.setShape(femModel.getShape(shapeTxt));
-				elem.setProblemDriver(new Frame());
-				elem.addDegeneration(femModel.getDegeneration(degenTxt));
-				
-				
-				BooleanPointValues bpvNoI = (BooleanPointValues) face.getValue("LIBERATIONS-I");
-				if (bpvNoI != null) {
-					ElementNode elmNode = elem.getNode(0);
-					elmNode.getElementNodeValues().put(ElementNode.LIBERATIONS, bpvNoI);
-				}
-				BooleanPointValues bpvNoJ = (BooleanPointValues) face.getValue("LIBERATIONS-J");
-				if (bpvNoJ != null) {
-					ElementNode elmNode = elem.getNode(1);
-					elmNode.getElementNodeValues().put(ElementNode.LIBERATIONS, bpvNoJ);
-				}
-				
-				
-				DoublePointValues dpvPSNoI = (DoublePointValues) face.getValue("PRE-DISPLACEMENTS-I");
-				if (dpvPSNoI != null) {
-					ElementNode elmNode = elem.getNode(0);
-					elmNode.getElementNodeValues().put(ElementNode.ELEMENT_PRE_STATE_VARIABLE, dpvPSNoI);
-				}
-				BooleanPointValues dpvPSNoJ = (BooleanPointValues) face.getValue("PRE-DISPLACEMENTS-J");
-				if (dpvPSNoJ != null) {
-					ElementNode elmNode = elem.getNode(1);
-					elmNode.getElementNodeValues().put(ElementNode.ELEMENT_PRE_STATE_VARIABLE, dpvPSNoJ);
-				}
-
-
-			} else if (elementType.equals("ParametricElement")) {
+				elem = ((Element) this.makeFrameElement(face));
 								
-				if (shapeTxt.equals("Q4") || shapeTxt.equals("Q8") || shapeTxt.equals("Q9")) {
-					elem = new Quadrilateral();
-					elem.setShape(femModel.getShape(shapeTxt));
-
-				} else if (shapeTxt.equals("T3") || shapeTxt.equals("T6") || shapeTxt.equals("T10")) {
-					elem = new Triangular();
-					elem.setShape(femModel.getShape(shapeTxt));
-				}
-				
-				for (int j = 0; j < incidList.size(); j++) {
-					elem.addNode(femModel.getNode(incidList.get(j)));
-				}
-				
-				if (intVertex != null) {
-					for (int k = 0; k < intVertex.size(); k++) {
-						elem.addNode(femModel.getNode(intVertex.get(k)));
-					}
-				}
-				
-				elem.setLabel(face.getId());
-				elem.setAnalysisModel(femModel.getAnalysisModel(anModel.getLabel()));
-				elem.setConstitutiveModel(femModel.getConstitutiveModel(cmTxt));
-				elem.setProblemDriver(new Parametric());
-				elem.addDegeneration(femModel.getDegeneration(degenTxt));
-				
-				// >>> Integration Order ???
+			} else if (elementType.equals("ParametricElement")) {
+				elem = ((Element) this.makeParametricElement(face));
 			}
 			
-			//..................................................................
-			// Adding values to the femModel's list.
 			if (elem != null) {
 				femModel.add(elem);
 			}
 		}
 		
-		// >>> ContinuosPointModel ???
-		
 		System.out.println("\tTotal = " + femModel.getNumberOfElements());
+	}
+	
+//  ****************************************************************************
+	
+	/**
+	 * @param face The face that represents the element
+	 * @return elem
+	 */
+	@SuppressWarnings("unchecked")
+	private FrameElement makeFrameElement(Face face) {
+		String anModelTxt				= (String) face.getValue("ANALYSISMODEL");
+		String cmTxt		            = (String) face.getValue("CONSTMODEL");
+		String shapeTxt 				= (String) face.getValue("SHAPE");
+		ArrayList<String> incidList 	= (ArrayList<String>) face.getValue("INCIDENCE");
+		String degenTxt 				= (String) face.getValue("CROSSSECTION");
+		
+	    AnalysisModel anModel = MeshModelTools.getAnalysisModel(bundle, anModelTxt);
+		
+	    FrameElement elem = new FrameElement();
+
+	    for (int j = 0; j < incidList.size(); j++) {
+	    	elem.addNode(femModel.getNode(incidList.get(j)));
+	    }
+
+	    elem.setLabel(face.getId());
+
+	    System.out.println("Elem " + face.getId() + " AnModel= " + femModel.getAnalysisModel(anModel.getLabel())
+	    		+ " CmModel= " + femModel.getConstitutiveModel(cmTxt));
+
+	    elem.setAnalysisModel(femModel.getAnalysisModel(anModel.getLabel()));
+	    elem.setConstitutiveModel(femModel.getConstitutiveModel(cmTxt));
+	    elem.setShape(femModel.getShape(shapeTxt));
+	    elem.setProblemDriver(new Frame());
+	    elem.addDegeneration(femModel.getDegeneration(degenTxt));
+
+
+	    BooleanPointValues bpvNoI = (BooleanPointValues) face.getValue("LIBERATIONS-I");
+	    if (bpvNoI != null) {
+	    	ElementNode elmNode = elem.getNode(0);
+	    	elmNode.getElementNodeValues().put(ElementNode.LIBERATIONS, bpvNoI);
+	    }
+	    BooleanPointValues bpvNoJ = (BooleanPointValues) face.getValue("LIBERATIONS-J");
+	    if (bpvNoJ != null) {
+	    	ElementNode elmNode = elem.getNode(1);
+	    	elmNode.getElementNodeValues().put(ElementNode.LIBERATIONS, bpvNoJ);
+	    }
+
+	    DoublePointValues dpvPSNoI = (DoublePointValues) face.getValue("PRE-DISPLACEMENTS-I");
+	    if (dpvPSNoI != null) {
+	    	ElementNode elmNode = elem.getNode(0);
+	    	elmNode.getElementNodeValues().put(ElementNode.ELEMENT_PRE_STATE_VARIABLE, dpvPSNoI);
+	    }
+	    BooleanPointValues dpvPSNoJ = (BooleanPointValues) face.getValue("PRE-DISPLACEMENTS-J");
+	    if (dpvPSNoJ != null) {
+	    	ElementNode elmNode = elem.getNode(1);
+	    	elmNode.getElementNodeValues().put(ElementNode.ELEMENT_PRE_STATE_VARIABLE, dpvPSNoJ);
+	    }		
+
+		return elem;
+	}
+	
+//  ****************************************************************************
+	
+	/**
+	 * @param face The face that represents the element
+	 * @return elem
+	 */
+	@SuppressWarnings({ "unchecked", "unused" })
+	private ParametricElement makeParametricElement(Face face) {
+		
+		String anModelTxt				= (String) face.getValue("ANALYSISMODEL");
+		String cmTxt		            = (String) face.getValue("CONSTMODEL");
+		String shapeTxt 				= (String) face.getValue("SHAPE");
+		ArrayList<String> incidList 	= (ArrayList<String>) face.getValue("INCIDENCE");
+		ArrayList<String> intVertex 	= (ArrayList<String>) face.getValue("INTVERTEX");
+		String degenTxt 				= (String) face.getValue("CROSSSECTION");
+		String intOrderType             = ((String) face.getValue("INTEGRATION"));
+		
+	    AnalysisModel anModel = MeshModelTools.getAnalysisModel(bundle, anModelTxt);
+		
+		ParametricElement parElem = null;			
+		
+		if (shapeTxt.equals("Q4") || shapeTxt.equals("Q8") || shapeTxt.equals("Q9")) {
+			parElem = new Quadrilateral();
+			parElem.setShape(femModel.getShape(shapeTxt));
+
+		} else if (shapeTxt.equals("T3") || shapeTxt.equals("T6") || shapeTxt.equals("T10")) {
+			parElem = new Triangular();
+			parElem.setShape(femModel.getShape(shapeTxt));
+		
+		} else if (shapeTxt.equals("L2")) {
+
+		} else if (shapeTxt.equals("L3")) {
+		
+		} else if (shapeTxt.equals("L4")) {
+			
+		}
+		
+		for (int j = 0; j < incidList.size(); j++) {
+			parElem.addNode(femModel.getNode(incidList.get(j)));
+		}
+		
+		if (intVertex != null) {
+			for (int k = 0; k < intVertex.size(); k++) {
+				parElem.addNode(femModel.getNode(intVertex.get(k)));
+			}
+		}
+		
+		parElem.setLabel(face.getId());
+		parElem.setAnalysisModel(femModel.getAnalysisModel(anModel.getLabel()));
+		parElem.setConstitutiveModel(femModel.getConstitutiveModel(cmTxt));
+		parElem.setProblemDriver(new Parametric());
+		parElem.addDegeneration(femModel.getDegeneration(degenTxt));
+		
+		// Setting the Integration Order
+		int[] io = new int[3];
+		
+		if (intOrderType.equals(bundle.getString("cmdElemAttributes_msg17"))) { // Linear
+			if ((parElem instanceof Quadrilateral) || (parElem instanceof Triangular)) {
+				io[0] = 1;   io[1] = 1;   io[2] = 1;
+				parElem.setIntegrationOrder(io);
+			}
+			
+		} else if (intOrderType.equals(bundle.getString("cmdElemAttributes_msg18"))) { // Quadratic
+			if (parElem instanceof Quadrilateral) {
+				io[0] = 2;   io[1] = 2;   io[2] = 1;
+				parElem.setIntegrationOrder(io);
+			} else if (parElem instanceof Triangular) {
+				io[0] = 3;   io[1] = 0;   io[2] = 0;
+				parElem.setIntegrationOrder(io);
+			}
+			
+		} else if (intOrderType.equals(bundle.getString("cmdElemAttributes_msg19"))) { // Cubic
+			if (parElem instanceof Quadrilateral) {
+				io[0] = 2;   io[1] = 2;   io[2] = 1;
+				parElem.setIntegrationOrder(io);
+			} else if (parElem instanceof Triangular) {
+				io[0] = 4;   io[1] = 0;   io[2] = 0;
+				parElem.setIntegrationOrder(io);
+			}
+			
+		} else if (intOrderType.equals(bundle.getString("cmdElemAttributes_msg19"))) { // Quartic
+			if (parElem instanceof Quadrilateral) {
+				io[0] = 3;   io[1] = 3;   io[2] = 1;
+				parElem.setIntegrationOrder(io);
+			} else if (parElem instanceof Triangular) {
+				io[0] = 6;   io[1] = 0;   io[2] = 0;
+				parElem.setIntegrationOrder(io);
+			}
+		}
+	    
+		return parElem;
 	}
 	
 //  ****************************************************************************

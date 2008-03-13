@@ -536,7 +536,14 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgAnalysis_msg6", "Treli\u00e7a Espacial"},
 		{"dlgAnalysis_msg7", "Estado Plano de Tens\u00e3o"},
 		{"dlgAnalysis_msg8", "Estado Plano de Deforma\u00e7\u00e3o"},
-		{"dlgAnalysis_msg9", "Pavimento (Barras + Planos)"},
+		{"dlgAnalysis_msg9", "Axisim\u00e9trico"},
+		{"dlgAnalysis_msg1001", "Pavimento (Barras + Planos)"},
+		
+		{"dlgAnalysis_msg99", "Para o modelo de an\u00e1lise: "},
+		{"dlgAnalysis_msg100", "\nn\u00e3o \u00e9 poss\u00edvel combinar elementos."},
+		{"dlgAnalysis_msg101", "\n\nRemova os elementos de barra."},
+		{"dlgAnalysis_msg102", "\n\nRemova os elementos planos."},
+		{"dlgAnalysis_msg103", "\no Modelo precisa ter elementos de barra e elementos planos."},
 		
 		
 		// Vertex, Edge, Face Dialog
@@ -1191,6 +1198,14 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"cmdElemAttributes_msg12", "Libera\u00e7\u00e3o nas extremidades"},
 		{"cmdElemAttributes_msg13", "Deforma\u00e7\u00f5es preescritas"},
 		{"cmdElemAttributes_msg14", "For\u00e7a nodal equivalente"},
+		{"cmdElemAttributes_msg15", "Ordem de Integra\u00e7\u00e3o"},
+		{"cmdElemAttributes_msg16", "Autom\u00e1tica"},
+		{"cmdElemAttributes_msg17", "Linear"},
+		{"cmdElemAttributes_msg18", "Quadr\u00e1tica"},
+		{"cmdElemAttributes_msg19", "C\u00fabica"},
+		{"cmdElemAttributes_msg20", "Qu\u00e1rtica"},
+		
+		
 		
 		// Make FemModelCommand
 		{"cmdMakeFEM_msg1", "O Modelo de Elementos Finitos foi criado." 

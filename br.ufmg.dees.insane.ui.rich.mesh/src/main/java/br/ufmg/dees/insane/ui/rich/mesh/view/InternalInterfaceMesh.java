@@ -88,7 +88,7 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.command.ElemPlanePointLoadsCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ElementAreaLoadsCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ElementAttributesCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ElementLineLoadsCommand;
-import br.ufmg.dees.insane.ui.rich.mesh.view.command.ElementPointLoadsCommand;
+import br.ufmg.dees.insane.ui.rich.mesh.view.command.FramedPointLoadsCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ExitCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ExportXMLCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.FramedElemAttrCommand;
@@ -114,7 +114,7 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.command.SelectAllEdgesCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.SelectAllFacesCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.SelectAllVertexCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.SelectClearCommand;
-import br.ufmg.dees.insane.ui.rich.mesh.view.command.SetAttributesToMeshCommand;
+import br.ufmg.dees.insane.ui.rich.mesh.view.command.SetGlobalAnalysisModelCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.SetDistanceCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.SetMappingBilinearCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.SetMappingLoftingCommand;
@@ -227,7 +227,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	private Command				cmdNodeForces			= new NodalLoadsCommand(this);
 
 	// Element Attribute Commands
-	private Command				cmdElPointLoads			= new ElementPointLoadsCommand(this);
+	private Command				cmdElPointLoads			= new FramedPointLoadsCommand(this);
 	private Command				cmdElPlanePointLoads	= new ElemPlanePointLoadsCommand(this);
 	private Command				cmdFrameElLineLoads	    = new FramedLineLoadsCommand(this);
 	private Command		        cmdPlaneElLineLoads		= new ElementLineLoadsCommand(this);
@@ -246,7 +246,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	private Command				cmdColorsSettings		= new ColorsSettingsCommand(this);
 
 	// Mesh Commands
-	private Command				cmdSetAttributes		= new SetAttributesToMeshCommand(this);
+	private Command				cmdSetAttributes		= new SetGlobalAnalysisModelCommand(this);
 	private Command				cmdCrossSectionList		= new ModelCrossSectionCommand(this);
 	private Command				cmdMaterialList			= new ModelMaterialListCommand(this);
 	private Command				cmdLoadingList			= new ModelLoadinglListCommand(this);

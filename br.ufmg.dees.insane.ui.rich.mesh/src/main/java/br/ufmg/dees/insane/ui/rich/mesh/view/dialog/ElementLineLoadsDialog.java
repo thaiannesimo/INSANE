@@ -874,7 +874,6 @@ public class ElementLineLoadsDialog extends JDialog implements ActionListener {
     						for (int q = 0; q < this.tableCellsEditable.size(); q++) {
 		    	    			int col = tableCellsEditable.get(q);
 								double value = Double.parseDouble((String) tablePointLoads.getModel().getValueAt(n, col));
-								System.out.println("Getting force at table [" + n + "," + col + "] = " + value);
 								dpv.addPointValue(value);
 		    	    		}
     						mpl.setCoord(x, y, z);

@@ -76,6 +76,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
 import br.ufmg.dees.insane.model.prep.mesh.load.MeshLoading;
 import br.ufmg.dees.insane.model.prep.mesh.load.MeshPointLoad;
+import br.ufmg.dees.insane.model.prep.mesh.tools.MeshModelTools;
 import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
@@ -115,6 +116,7 @@ public class ElemPlanePointLoadsDialog extends JDialog implements ActionListener
 	private String[]					columnName;
 	private double						dist;
 	private PrepViewState 				state;
+	private ArrayList<Integer>          tableCellsEditable;
 
 // ****************************************************************************
 
@@ -151,6 +153,8 @@ public class ElemPlanePointLoadsDialog extends JDialog implements ActionListener
 
 		this.setTitle(bundle.getString("dlgElPtLoads_msg0") + "  /  " + bundle.getString("dlgAnalysis_msg0") + ":  " + gAnalysisType);
 
+		this.tableCellsEditable = MeshModelTools.getTableCellsEditable(bundle, meshModel);
+		
 		container = getContentPane();
 		container.add(BorderLayout.NORTH, getMainPanel());
 		container.add(BorderLayout.SOUTH, getPanelButtons());
@@ -666,8 +670,9 @@ public class ElemPlanePointLoadsDialog extends JDialog implements ActionListener
 
 					if (isOnFacePlane && isInsideFace) {
 						DoublePointValues dpv = new DoublePointValues();
-						for (int j = 4; j <= 9; j++) {
-							double value = Double.parseDouble((String) tablePointLoads.getModel().getValueAt(i, j));
+						for (int j = 0; j < this.tableCellsEditable.size(); j++) {
+	    	    			int col = tableCellsEditable.get(j);
+							double value = Double.parseDouble((String) tablePointLoads.getModel().getValueAt(i, col));
 							dpv.addPointValue(value);
 						}
 						mpl.setCoord(x, y, z);
@@ -819,6 +824,12 @@ public class ElemPlanePointLoadsDialog extends JDialog implements ActionListener
 
 				int npl = pointloadList.size();
 				Object[][] cells = new Object[npl][10];
+				
+	        	for (int i = 0; i < npl; i++) {
+	        		for (int j = 4; j <= 9; j++) {
+	        			cells[i][j] = 0.0;
+	        		}
+	        	}
 
 				for (int i = 0; i < npl; i++) {
 					MeshPointLoad mpl = pointloadList.get(i);
@@ -828,12 +839,12 @@ public class ElemPlanePointLoadsDialog extends JDialog implements ActionListener
 	        		cells[i][1] = "" + nf.format(mpl.getCoord().getX());
 	        		cells[i][2] = "" + nf.format(mpl.getCoord().getY());
 	        		cells[i][3] = "" + nf.format(mpl.getCoord().getZ());
-					cells[i][4] = "" + dpv.getDoublePointValue().get(0);
-					cells[i][5] = "" + dpv.getDoublePointValue().get(1);
-					cells[i][6] = "" + dpv.getDoublePointValue().get(2);
-					cells[i][7] = "" + dpv.getDoublePointValue().get(3);
-					cells[i][8] = "" + dpv.getDoublePointValue().get(4);
-					cells[i][9] = "" + dpv.getDoublePointValue().get(5);
+	        		
+	        		int col;
+	        		for (int j = 0; j < this.tableCellsEditable.size(); j++) {
+	        			col = tableCellsEditable.get(j);
+		        		cells[i][col] = "" + dpv.getDoublePointValue().get(j);
+	        		}
 				}
 				tableModel = new DTableModel(npl, 10);
 				tableModel.setDataVector(cells, columnName);
@@ -902,30 +913,8 @@ public class ElemPlanePointLoadsDialog extends JDialog implements ActionListener
 
 		/** {@inheritDoc} */
 		public boolean isCellEditable(int r, int c) {
-			if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg1"))) { // Viga
-				// Only Fy, Mz
-				return c == 1 || c == 2 || c == 3 || c == 5 || c == 9;
-			} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg2"))) { // Pórtico Plano
-				// Only Fx, Fy, Mz
-				return c == 1 || c == 2 || c == 3 || c == 4 || c == 5 || c == 9;
-			} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg3"))) { // Treliça Plana
-				// Only Fx, Fy
-				return c == 1 || c == 2 || c == 3 || c == 4 || c == 5;
-			} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg4"))) { // Grelha
-				// Only Fy, Mx, Mz
-				return c == 1 || c == 2 || c == 3 || c == 5 || c == 7 || c == 9;
-			} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg5"))) { // Pórtico Espacial
-				// Only Fx, Fy, Fz, Mx, My, Mz
-				return c == 1 || c == 2 || c == 3 || c == 4 || c == 5 || c == 6 || c == 7 || c == 8 || c == 9;
-			} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg6"))) { // Treliça Espacial
-				// Only Fx, Fy, Fz
-				return c == 1 || c == 2 || c == 3 || c == 4 || c == 5 || c == 6;
-			} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg7"))) { // Estado Plano de Tensão
-			   // Only Fx, Fy
-				return c == 1 || c == 2 || c == 3 || c == 4 || c == 5;
-			} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg8"))) { // Estado Plano de Deformação
-				   // Only Fx, Fy
-				return c == 1 || c == 2 || c == 3 || c == 4 || c == 5;				
+			if (c == 1 || c == 2 || c == 3 || tableCellsEditable.contains(c)) {
+				return true;
 			}
 			return false;
 		}

@@ -49,7 +49,7 @@ import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
  * @since 27/10/2007
  * @version 27/10/2007
  */
-public class ElementPointLoadsCommand implements Command, Cloneable {
+public class FramedPointLoadsCommand implements Command, Cloneable {
 
 	private InternalInterfaceMesh	intFrame;
 	private InsaneInterface			frame;
@@ -70,7 +70,7 @@ public class ElementPointLoadsCommand implements Command, Cloneable {
 	 * Default constructor.
 	 * @param parent The InternalInterfaceMesh
 	 */
-	public ElementPointLoadsCommand(InternalInterfaceMesh parent) {
+	public FramedPointLoadsCommand(InternalInterfaceMesh parent) {
 		this.intFrame = parent;
 	}
 
@@ -207,7 +207,7 @@ public class ElementPointLoadsCommand implements Command, Cloneable {
 	/** {@inheritDoc} */
 	public Object clone() {
 		try {
-			ElementPointLoadsCommand cmd = (ElementPointLoadsCommand) super.clone();
+			FramedPointLoadsCommand cmd = (FramedPointLoadsCommand) super.clone();
 			return cmd;
 		} catch (CloneNotSupportedException e) {
 			throw new Error("Clonning ERROR - This should never happen!");

@@ -131,11 +131,12 @@ public class GlobalAnalysisModelDialog extends JDialog implements ActionListener
 		cmbAnModel.addItem(bundle.getString("dlgAnalysis_msg7"));
 		cmbAnModel.addItem(bundle.getString("dlgAnalysis_msg8"));
 		cmbAnModel.addItem(bundle.getString("dlgAnalysis_msg9"));
+		cmbAnModel.addItem(bundle.getString("dlgAnalysis_msg1001"));
 		cmbAnModel.setPreferredSize(new Dimension(w - 20, 26));
-		cmbAnModel.setSelectedIndex(1);
+		cmbAnModel.setSelectedIndex(0);
 		cmbAnModel.addActionListener(this);
 		
-		analysisModel = bundle.getString("dlgAnalysis_msg2"); // Plane Frame
+		analysisModel = bundle.getString("dlgAnalysis_msg1"); // Plane Frame
 		
 	    analysisPanel.add(cmbAnModel);
 	    
@@ -207,8 +208,12 @@ public class GlobalAnalysisModelDialog extends JDialog implements ActionListener
 					analysisModel = bundle.getString("dlgAnalysis_msg8");
 					anType = 2;
 					break;
-				case 8: // Floor (Framed + Plane)
+				case 8: // Axisymmetric
 					analysisModel = bundle.getString("dlgAnalysis_msg9");
+					anType = 2;
+					break;					
+				case 9: // Floor (Framed + Plane)
+					analysisModel = bundle.getString("dlgAnalysis_msg1001");
 					anType = 3;
 					break;					
 				default:

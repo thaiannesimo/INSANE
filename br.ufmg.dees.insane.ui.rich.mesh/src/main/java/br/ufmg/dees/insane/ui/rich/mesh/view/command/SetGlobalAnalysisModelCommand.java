@@ -54,7 +54,7 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
  * @since 22/08/2007
  * @version 08/02/2008
  */
-public class SetAttributesToMeshCommand implements Command, Cloneable {
+public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 
 	private InternalInterfaceMesh	intFrame;
 	private InsaneInterface			frame;
@@ -69,7 +69,7 @@ public class SetAttributesToMeshCommand implements Command, Cloneable {
 	 * Default constructor.
 	 * @param parent The InternalInterfaceMesh
 	 */
-	public SetAttributesToMeshCommand(InternalInterfaceMesh parent) {
+	public SetGlobalAnalysisModelCommand(InternalInterfaceMesh parent) {
 		this.intFrame = parent;
 	}
 
@@ -138,7 +138,7 @@ public class SetAttributesToMeshCommand implements Command, Cloneable {
 				StringPointValues dofLabels = new StringPointValues();
 				String gAnlType = dlg.getAnalysisModel();
 
-				if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg1"))) { // Viga
+				if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg1"))) { // Beam
 					dofLabels.addPointValue("Dy");
 					dofLabels.addPointValue("Rz");
 					elementType = "FrameElement";
@@ -147,7 +147,7 @@ public class SetAttributesToMeshCommand implements Command, Cloneable {
 					problemDriver = "Frame";
 					meshModel.setProblemDriver(problemDriver);
 				
-				} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg2"))) { // Pórtico Plano
+				} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg2"))) { // Plane Frame
 					dofLabels.addPointValue("Dx");
 					dofLabels.addPointValue("Dy");
 					dofLabels.addPointValue("Rz");
@@ -157,7 +157,7 @@ public class SetAttributesToMeshCommand implements Command, Cloneable {
 					problemDriver = "Frame";
 					meshModel.setProblemDriver(problemDriver);
 				
-				} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg3"))) { // Treliça Plana
+				} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg3"))) { // Plane Truss
 					dofLabels.addPointValue("Dx");
 					dofLabels.addPointValue("Dy");
 					elementType = "FrameElement";
@@ -166,7 +166,7 @@ public class SetAttributesToMeshCommand implements Command, Cloneable {
 					problemDriver = "Frame";
 					meshModel.setProblemDriver(problemDriver);
 				
-				} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg4"))) { // Grelha
+				} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg4"))) { // Grid
 					dofLabels.addPointValue("Dy");
 					dofLabels.addPointValue("Rx");
 					dofLabels.addPointValue("Rz");
@@ -176,7 +176,7 @@ public class SetAttributesToMeshCommand implements Command, Cloneable {
 					problemDriver = "Frame";
 					meshModel.setProblemDriver(problemDriver);
 				
-				} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg5"))) { // Pórtico Espacial
+				} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg5"))) { // Space Frame
 					dofLabels.addPointValue("Dx");
 					dofLabels.addPointValue("Dy");
 					dofLabels.addPointValue("Dz");
@@ -189,7 +189,7 @@ public class SetAttributesToMeshCommand implements Command, Cloneable {
 					problemDriver = "Frame";
 					meshModel.setProblemDriver(problemDriver);
 				
-				} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg6"))) { // Treliça Espacial
+				} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg6"))) { // Space Truss
 					dofLabels.addPointValue("Dx");
 					dofLabels.addPointValue("Dy");
 					dofLabels.addPointValue("Dz");
@@ -199,7 +199,9 @@ public class SetAttributesToMeshCommand implements Command, Cloneable {
 					problemDriver = "Frame";
 					meshModel.setProblemDriver(problemDriver);
 				
-				} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg7"))) { // Estado Plano de Tensão
+				} else if ((gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg7"))) ||  // Plane Stress
+					       (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg8"))) ||  // Plane Strain
+					       (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg9")))) {  // Axisymmetric
 					dofLabels.addPointValue("Dx");
 					dofLabels.addPointValue("Dy");
 					elementType = "ParametricElement";
@@ -208,16 +210,7 @@ public class SetAttributesToMeshCommand implements Command, Cloneable {
 					problemDriver = "Parametric";
 					meshModel.setProblemDriver(problemDriver);
 				
-				} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg8"))) { // Estado Plano de Deformação
-					dofLabels.addPointValue("Dx");
-					dofLabels.addPointValue("Dy");
-					elementType = "ParametricElement";
-					elementShape = "NULL";
-					constitutiveModel = "LinearElasticConstModel";
-					problemDriver = "Parametric";
-					meshModel.setProblemDriver(problemDriver);
-				
-				} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg9"))) { // Framed + Plane
+				} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg1001"))) { // Framed + Plane
 					dofLabels.addPointValue("Dx");
 					dofLabels.addPointValue("Dy");
 					elementType = "ParametricElement";
@@ -333,7 +326,7 @@ public class SetAttributesToMeshCommand implements Command, Cloneable {
 	/** {@inheritDoc} */
 	public Object clone() {
 		try {
-			SetAttributesToMeshCommand cmd = (SetAttributesToMeshCommand) super.clone();
+			SetGlobalAnalysisModelCommand cmd = (SetGlobalAnalysisModelCommand) super.clone();
 			return cmd;
 		} catch (CloneNotSupportedException e) {
 			throw new Error("Clonning ERROR - This should never happen!");

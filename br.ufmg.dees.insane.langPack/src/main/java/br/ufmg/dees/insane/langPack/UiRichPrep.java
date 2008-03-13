@@ -537,7 +537,15 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgAnalysis_msg6", "Space Truss"},
 		{"dlgAnalysis_msg7", "Plane Stress"},
 		{"dlgAnalysis_msg8", "Plane Strain"},
-		{"dlgAnalysis_msg9", "Floor (Framed + Plane)"},
+		{"dlgAnalysis_msg9", "Axisymmetric"},
+		{"dlgAnalysis_msg100", "Floor (Framed + Plane)"},
+		
+		{"dlgAnalysis_msg99", "For the Analysis Model: "},
+		{"dlgAnalysis_msg100", "\nit's not possible to combine elements."},
+		{"dlgAnalysis_msg101", "\n\nRemove the framed elements."},
+		{"dlgAnalysis_msg102", "\n\nRemove the plane elements."},
+		{"dlgAnalysis_msg103", "\nthe Model needs to have frame and plane elements."},
+		
 
 
 		// Vertex, Edge, Face Dialog
@@ -1183,6 +1191,12 @@ public class UiRichPrep extends ListResourceBundle {
 	{"cmdElemAttributes_msg12", "Liberations at extremities"},
 	{"cmdElemAttributes_msg13", "Pre-Strains"},
 	{"cmdElemAttributes_msg14", "Initial equivalent nodal forces"},
+	{"cmdElemAttributes_msg15", "Integration Order"},
+	{"cmdElemAttributes_msg16", "Automatic"},
+	{"cmdElemAttributes_msg17", "Linear"},
+	{"cmdElemAttributes_msg18", "Quadratic"},
+	{"cmdElemAttributes_msg19", "Cubic"},
+	{"cmdElemAttributes_msg20", "Quartic"},
 	
 	// Make FemModelCommand
 	{"cmdMakeFEM_msg1", "The Finite Elements Model was created." 

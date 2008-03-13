@@ -551,17 +551,6 @@ public class FramedPointLoadsDialog extends JDialog implements ActionListener {
 	private void addPointLoad() {
 		dist = length / 2;
 
-//		ArrayList<IPoint3d> loadCoords = new ArrayList<IPoint3d>();
-//
-//		for (int m = 0; m < this.elementList.size(); m++) {
-//			Edge el = elementList.get(m);
-//			double[] delta = this.getDelta(el, dist);
-//			IPoint3d p3d = new IPoint3d(el.getVStart().getCoords().getX() + delta[0], 
-//					                    el.getVStart().getCoords().getY() + delta[1], 
-//					                    el.getVStart().getCoords().getZ() + delta[2]);
-//			loadCoords.add(p3d);
-//		}
-
 		IPoint3d p3d = new IPoint3d(dist, 0, 0);
 		
 		// Updates the Table
@@ -570,9 +559,6 @@ public class FramedPointLoadsDialog extends JDialog implements ActionListener {
     	newLine[1] = "" + nf.format(p3d.getX());
     	newLine[2] = "" + nf.format(p3d.getY());
     	newLine[3] = "" + nf.format(p3d.getZ());
-//		newLine[1] = "" + loadCoords.get(0).getX();
-//		newLine[2] = "" + loadCoords.get(0).getY();
-//		newLine[3] = "" + loadCoords.get(0).getZ();
 		newLine[4] = "0.0";
 		newLine[5] = "0.0";
 		newLine[6] = "0.0";
@@ -601,7 +587,6 @@ public class FramedPointLoadsDialog extends JDialog implements ActionListener {
 			mpl.setLoad(dpv);
 			mpl.setRelativeDistance(dist);
 			mpl.setCoord(p3d);
-			//mpl.setCoord(loadCoords.get(k));
 			currentLoading.addPointLoad(elem.getId(), mpl);
 		}
 

@@ -29,6 +29,7 @@ import java.util.ArrayList;
 import java.util.ResourceBundle;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.analysisModel.Axisymmetric;
 import br.ufmg.dees.insane.analysisModel.Beam;
 import br.ufmg.dees.insane.analysisModel.Grid;
 import br.ufmg.dees.insane.analysisModel.PlaneFrame;
@@ -82,7 +83,11 @@ public class MeshModelTools {
 			
 		} else if (gAnModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg8"))) { // Plane Strain
 			gAnModel = new PlaneStrain();
-		} else if (gAnModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg9"))) { // Framed + Plane
+		
+		} else if (gAnModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg9"))) { // Axisymmetric
+			gAnModel = new Axisymmetric();			
+			
+		} else if (gAnModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg1001"))) { // Framed + Plane
 			gAnModel = null;
 		}
 		
@@ -147,6 +152,11 @@ public class MeshModelTools {
 			validValues.add(1);
 
 		} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg8"))) { // Plane Strain
+			// Only Fx, Fy
+			validValues.add(0);
+			validValues.add(1);
+		
+		} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg9"))) { // Axisymmetric
 			// Only Fx, Fy
 			validValues.add(0);
 			validValues.add(1);
@@ -217,6 +227,12 @@ public class MeshModelTools {
     		// Only Fx, Fy
     		tableCellsEditable.add(4);
     		tableCellsEditable.add(5);
+    	
+    	} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg9"))) { // Axisymmetric
+    		// Only Fx, Fy
+    		tableCellsEditable.add(4);
+    		tableCellsEditable.add(5);	
+    		
     	}
     	return tableCellsEditable;
 	}
