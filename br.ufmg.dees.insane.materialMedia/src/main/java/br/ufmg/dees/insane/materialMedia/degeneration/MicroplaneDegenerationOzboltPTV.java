@@ -69,6 +69,7 @@ public class MicroplaneDegenerationOzboltPTV extends MicroplaneDegeneration {
 	/** {@inheritDoc} */ 
 	@Override
 	public IVector mountDualInternalVariableVector(IVector v) throws Exception {
+		v.setElement(2, v.getElement(2) / 2.0);
 		this.getRepresentation().getConstitutiveVariables().put(MicroplaneDegenerationOzboltPTV.GENERALIZED_STRAINS, v);
 		IVector aux1 = new IVector(this.getRepresentation().getAnalysisModel().getNumberOfDualInternalVariables());
 		IVector aux2 = new IVector(this.getRepresentation().getAnalysisModel().getNumberOfDualInternalVariables());
@@ -193,10 +194,7 @@ public class MicroplaneDegenerationOzboltPTV extends MicroplaneDegeneration {
 	@Override
 	public IVector getMPInternalVariables(String mplabel, IVector dgintvar) {
 		IVector mpintvar = new IVector(4);
-		IVector ddgintvar = new IVector(dgintvar.getSize());
-		ddgintvar.sub(dgintvar, (IVector) this.getRepresentation().getPreviousVariables(MicroplaneDegenerationOzboltPTV.GENERALIZED_STRAINS));
 		IVector aux =  this.getRepresentation().getAnalysisModel().expandVector(dgintvar);
-		IVector aux2 =  this.getRepresentation().getAnalysisModel().expandVector(ddgintvar);
 		MicroplaneMaterialPoint mp = (MicroplaneMaterialPoint) this.getMaterialPoint(mplabel);
 		IVector normal = mp.getNormal();
 		IVector v = this.getRepresentation().getAnalysisModel().reducedVector(((MicroplanePointModelOzboltPTV) mp.getContinuousPointModel()).getVolInternalVariableOperator());
@@ -206,16 +204,14 @@ public class MicroplaneDegenerationOzboltPTV extends MicroplaneDegeneration {
 		double defDev = d.dot(dgintvar);
 		IVector psi = this.discontinuityFunction(defDev, defVol, mp.getMaterial());
 		mpintvar.setElement(1, defDev * psi.getElement(0));
-		mpintvar.setElement(2, this.tanStrainComponents(normal.getElement(0), normal.getElement(1), normal.getElement(2), aux, aux2, mp.getLabel()).getElement(0) * psi.getElement(1));
-		mpintvar.setElement(3, this.tanStrainComponents(normal.getElement(0), normal.getElement(1), normal.getElement(2), aux, aux2, mp.getLabel()).getElement(1) * psi.getElement(1));
+		mpintvar.setElement(2, this.tanStrainComponents(normal.getElement(0), normal.getElement(1), normal.getElement(2), aux, mp.getLabel()).getElement(0) * psi.getElement(1));
+		mpintvar.setElement(3, this.tanStrainComponents(normal.getElement(0), normal.getElement(1), normal.getElement(2), aux, mp.getLabel()).getElement(1) * psi.getElement(1));
 		mp.setConstitutiveVariables(MicroplaneConstModelOzboltPTV.STRAINS, mpintvar);
 		IVector mpdintvar = new IVector(4);
-		double ddefVol = v.dot(ddgintvar);
-		mpdintvar.setElement(0, ddefVol);
-		double ddefDev = d.dot(ddgintvar);
-		mpdintvar.setElement(1, ddefDev * psi.getElement(0));
-		mpdintvar.setElement(2, this.tanStrainComponents(normal.getElement(0), normal.getElement(1), normal.getElement(2), aux, aux2, mp.getLabel()).getElement(2) * psi.getElement(1));
-		mpdintvar.setElement(3, this.tanStrainComponents(normal.getElement(0), normal.getElement(1), normal.getElement(2), aux, aux2, mp.getLabel()).getElement(3) * psi.getElement(1));
+		mpdintvar.setElement(0, ((IVector) mp.getConstitutiveVariables(MicroplaneConstModelOzboltPTV.STRAINS)).getElement(0) - ((IVector) mp.getPreviousVariables(MicroplaneConstModelOzboltPTV.STRAINS)).getElement(0));
+		mpdintvar.setElement(1, ((IVector) mp.getConstitutiveVariables(MicroplaneConstModelOzboltPTV.STRAINS)).getElement(1) - ((IVector) mp.getPreviousVariables(MicroplaneConstModelOzboltPTV.STRAINS)).getElement(1));
+		mpdintvar.setElement(2, ((IVector) mp.getConstitutiveVariables(MicroplaneConstModelOzboltPTV.STRAINS)).getElement(2) - ((IVector) mp.getPreviousVariables(MicroplaneConstModelOzboltPTV.STRAINS)).getElement(2));
+		mpdintvar.setElement(3, ((IVector) mp.getConstitutiveVariables(MicroplaneConstModelOzboltPTV.STRAINS)).getElement(3) - ((IVector) mp.getPreviousVariables(MicroplaneConstModelOzboltPTV.STRAINS)).getElement(3));
 		mp.setConstitutiveVariables(MicroplaneConstModelOzboltPTV.INC_STRAINS, mpdintvar);
 		return mpintvar;
 	}
@@ -288,13 +284,12 @@ public class MicroplaneDegenerationOzboltPTV extends MicroplaneDegeneration {
 	 * @param n2  The component of the normal vector to microplane in the direction 2.
 	 * @param n3  The component of the normal vector to microplane in the direction 3.
 	 * @param strain The strain vector.
-	 * @param dStrain The increment strain vector.
 	 * @param mplabel The label's microplane. 
 	 * @return The tangential strain components and its increments.
 	 */
-	public IVector tanStrainComponents(double n1, double n2, double n3, IVector strain, IVector dStrain, String mplabel) {
+	public IVector tanStrainComponents(double n1, double n2, double n3, IVector strain, String mplabel) {
 		MicroplaneMaterialPoint mp = (MicroplaneMaterialPoint) this.getMaterialPoint(mplabel);
-		IVector tanStrainComponents = new IVector(4);
+		IVector tanStrainComponents = new IVector(2);
 		if ((n1 == 0.0) && (n2 == 0.0)) {
 			mp.setConstitutiveVariables(MicroplaneConstModelOzboltPTV.M1, 1.0);
 			mp.setConstitutiveVariables(MicroplaneConstModelOzboltPTV.M2, 0.0);
@@ -318,26 +313,14 @@ public class MicroplaneDegenerationOzboltPTV extends MicroplaneDegeneration {
 		+ strain.getElement(4) * (m1 * n3 + m3 * n1) + strain.getElement(5) * (m2 * n3 + m3 * n2);
 		double eL  = strain.getElement(0) * k1 * n1 + strain.getElement(1) * k2 * n2 + strain.getElement(2) * k3 * n3 + strain.getElement(3) * (k1 * n2 + k2 * n1) 
 		+ strain.getElement(4) * (k1 * n3 + k3 * n1) + strain.getElement(5) * (k2 * n3 + k3 * n2);
-		double deM  = dStrain.getElement(0) * m1 * n1 + dStrain.getElement(1) * m2 * n2 + dStrain.getElement(2) * m3 * n3 + dStrain.getElement(3) * (m1 * n2 + m2 * n1) 
-		+ dStrain.getElement(4) * (m1 * n3 + m3 * n1) + dStrain.getElement(5) * (m2 * n3 + m3 * n2);
-		double deL  = dStrain.getElement(0) * k1 * n1 + dStrain.getElement(1) * k2 * n2 + dStrain.getElement(2) * k3 * n3 + dStrain.getElement(3) * (k1 * n2 + k2 * n1) 
-		+ dStrain.getElement(4) * (k1 * n3 + k3 * n1) + dStrain.getElement(5) * (k2 * n3 + k3 * n2);
 		if (Math.abs(eM) <= this.zero) {
 			eM = 0.0; 
-		}
-		if (Math.abs(deM) <= this.zero) {
-			deM = 0.0; 
 		}
 		if (Math.abs(eL) <= this.zero) {
 			eL = 0.0;
 		}
-		if (Math.abs(deL) <= this.zero) {
-			deL = 0.0;
-		}		
 		tanStrainComponents.setElement(0, eM);
 		tanStrainComponents.setElement(1, eL);
-		tanStrainComponents.setElement(2, deM);
-		tanStrainComponents.setElement(3, deL);
 		return tanStrainComponents;
 	}
 	
