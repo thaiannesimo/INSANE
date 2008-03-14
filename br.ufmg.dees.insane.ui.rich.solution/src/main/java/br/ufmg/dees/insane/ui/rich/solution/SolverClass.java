@@ -74,6 +74,7 @@ public class SolverClass implements Runnable {
 
 			Iterator<LoadCombination> it = p.getModel().getLoadCombinationsList().iterator();
 			while (it.hasNext()) {
+				a.assignInitialState();
 				LoadCombination loadCombination = it.next();
 				p.getSolution().setLoadCombination(loadCombination);
 				p.getSolution().execute();

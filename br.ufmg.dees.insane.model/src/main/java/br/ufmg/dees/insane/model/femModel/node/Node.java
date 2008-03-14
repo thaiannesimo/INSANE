@@ -374,7 +374,27 @@ public class Node extends IPoint3d implements java.io.Serializable {
 		this.setNodeValues(Node.EQUATIONS, equations);
 		this.setNodeValues(Node.DUAL_VARIABLE, dualVar);
 	}
-
+	
+	/**
+	 * Assigns initial state.
+	 */
+	public void assignInitialState() {
+		DoublePointValues stateVar = new DoublePointValues();
+		DoublePointValues derivedStateVar = new DoublePointValues();
+		DoublePointValues secondDerivedStateVar = new DoublePointValues();
+		DoublePointValues unknowDualVar = new DoublePointValues();
+		for (int i = 0; i < this.getNumberOfDegreesOfFreedom(); i++) {
+			stateVar.addPointValue(0.0);
+			derivedStateVar.addPointValue(0.0);
+			secondDerivedStateVar.addPointValue(0.0);
+			unknowDualVar.addPointValue(0.0);
+		}
+		this.setNodeValues(Node.STATE_VARIABLE, stateVar);
+		this.setNodeValues(Node.DERIVED_STATE_VARIABLE, derivedStateVar);
+		this.setNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE, secondDerivedStateVar);
+		this.setNodeValues(Node.UNKNOWN_DUAL_VARIABLE, unknowDualVar);
+	}
+	
 	/**
 	 * @return the nodeLabels
 	 */

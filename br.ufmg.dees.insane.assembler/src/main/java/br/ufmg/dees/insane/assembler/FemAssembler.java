@@ -1195,7 +1195,22 @@ public class FemAssembler implements Assembler, Serializable {
 			}
 		}
 	}
-
+	
+	/** {@inheritDoc} */
+	@Override
+	public void assignInitialState() {
+		Iterator<Node> iteratorNode = this.getModel().getNodesList().iterator();
+		while (iteratorNode.hasNext()) {
+			Node node = iteratorNode.next();
+			node.assignInitialState();
+		}
+		Iterator<Element> iteratorElm = this.getModel().getElementsList().iterator();
+		while (iteratorElm.hasNext()) {
+			Element elm = iteratorElm.next();
+			elm.assignInitialState();
+		}
+	}
+	
 	/** 
 	 * Returns the Cup*Xp of this Assembler FemModel.<p>
 	 * The data is stored in the same order of equations.<br>

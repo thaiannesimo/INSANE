@@ -292,6 +292,18 @@ public abstract class Element implements java.io.Serializable {
 		this.setDOFLabels();
 	}
 
+	/**
+	 * Assigns initial state.
+	 */
+	public void assignInitialState() {
+		this.initDegenerations();
+		ListIterator<Degeneration> dgs = this.degenerations.listIterator();
+		while (dgs.hasNext()) {
+			Degeneration dgn = dgs.next();
+			dgn.init();
+		}
+	}
+	
 	/** 
 	 * Returns the matrix A of this Element in the global coords.
 	 * @return The matrix A of this Element in the global coords.

@@ -625,6 +625,11 @@ public interface Assembler {
 	public abstract void numberEquations(ArrayList<Node> nodesList);
 
 	/**
+	 * Assigns the initial state.
+	 */
+	public abstract void assignInitialState();
+	
+	/**
 	 * Inits the loading.
 	 */
 	public abstract void initLoading();
