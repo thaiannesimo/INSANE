@@ -677,7 +677,8 @@ public class ElemPlanePointLoadsDialog extends JDialog implements ActionListener
 							double value = Double.parseDouble((String) tablePointLoads.getModel().getValueAt(i, col));
 							dpv.addPointValue(value);
 						}
-						mpl.setCoord(x, y, z);
+						mpl.setCoord(p3d);
+						mpl.setGlobalCoords(p3d);
 						mpl.setLoad(dpv);
 					} else {
 						String msg = bundle.getString("dlgElPtLoads_msg5");
@@ -689,13 +690,13 @@ public class ElemPlanePointLoadsDialog extends JDialog implements ActionListener
 				String msg = bundle.getString("dlgAlertMsg2");
 				JOptionPane.showMessageDialog(this, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
 			}
-			meshModel.setIsModified(true);
-			intFrame.setTitle("<+>  " + meshModel.getName() + " - " + intFrame.getName());
-			intFrame.setFemModel(null);
-			intFrame.updateMenuAndToolBarModel();
-			controller.composeOnlyLoads();
-			intFrame.getView().getDrawingArea().repaint();
 		}
+		meshModel.setIsModified(true);
+		intFrame.setTitle("<+>  " + meshModel.getName() + " - " + intFrame.getName());
+		intFrame.setFemModel(null);
+		intFrame.updateMenuAndToolBarModel();
+		controller.composeOnlyLoads();
+		intFrame.getView().getDrawingArea().repaint();
 	}
 	
 // ****************************************************************************

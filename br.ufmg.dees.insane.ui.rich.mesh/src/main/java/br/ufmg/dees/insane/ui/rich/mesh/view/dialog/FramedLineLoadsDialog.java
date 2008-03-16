@@ -69,7 +69,7 @@ import br.ufmg.dees.insane.model.prep.mesh.load.MeshLoading;
 import br.ufmg.dees.insane.model.prep.mesh.load.MeshPointLoad;
 import br.ufmg.dees.insane.model.prep.mesh.tools.MeshAnalysisModel;
 import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
-import br.ufmg.dees.insane.ui.rich.mesh.mappingLoad.ParserElementLineValue;
+import br.ufmg.dees.insane.ui.rich.mesh.mappingLoad.MeshParserElementLineValue;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
 import br.ufmg.dees.insane.util.IMatrix;
@@ -893,9 +893,7 @@ public class FramedLineLoadsDialog extends JDialog implements ActionListener {
 		    			JOptionPane.showMessageDialog(this, msg,
 		    					bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
 		    		}
-		    		
-		    		
-		    		
+
 	    			// Sets the mapping loads to the MeshElementLoad.
 	    			this.mappingLoads(edge, elemLineLoad, this.anModelList.get(k));
 
@@ -926,7 +924,7 @@ public class FramedLineLoadsDialog extends JDialog implements ActionListener {
         	ArrayList<MeshElementLoad> tempLineLoadList = new ArrayList<MeshElementLoad>();
         	tempLineLoadList.add(elemLineLoad);
         	
-    		ParserElementLineValue parserElementLineValue = new ParserElementLineValue(tempLineLoadList);
+    		MeshParserElementLineValue parserElementLineValue = new MeshParserElementLineValue(tempLineLoadList);
         	
         	Vertex v1 = edge.getVStart();
         	Vertex v2 = edge.getVEnd();
@@ -953,7 +951,6 @@ public class FramedLineLoadsDialog extends JDialog implements ActionListener {
 	 * @return rt.
 	 */
 	public double[] getAngles(Vertex v1, Vertex v2, AnalysisModel anModel) {
-		//Cartesian coordinates matrix
 		IPoint3d point1 = v1.getCoords();
 		IPoint3d point2 = v2.getCoords();
 		IMatrix cn = new IMatrix(2, 3);

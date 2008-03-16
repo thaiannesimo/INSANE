@@ -29,62 +29,40 @@ package br.ufmg.dees.insane.ui.rich.mesh.mappingLoad;
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.model.femModel.element.Element;
-import br.ufmg.dees.insane.model.femModel.shape.NCSTriangular;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.model.prep.mesh.load.MeshElementLoad;
 import br.ufmg.dees.insane.util.IVector;
 
 /**
- * The class parser area element values from information of an element to an array of double
+ * The class parser line element values from information of an element to an array of double
  * that was obtained from a mapping based on a shape function.
  * @author Samuel Silva Penna & Roque Pitangueira
  * @since October 2007
  *
  */
-public class ParserElementAreaValue extends ParserElementValue {
+public class MeshParserElementLineValue extends MeshParserElementValue {
 
 	/**
 	 * The Constructor method for this class.
 	 * @param elementLoadList The list of element loads.
 	 */
-	public ParserElementAreaValue(ArrayList<MeshElementLoad> elementLoadList) {
+	public MeshParserElementLineValue(ArrayList<MeshElementLoad> elementLoadList) {
 		super(elementLoadList);
-		this.setElementValues(Element.AREA_DUAL_VARIABLE);
+		this.setElementValues(Element.LINE_DUAL_VARIABLE);
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public ArrayList<Double> getValues(Shape shape, IVector values) {
 		ArrayList<Double> result = new ArrayList<Double>();
-		if (shape instanceof NCSTriangular) {
-			double delta1 = 0.1;
-			double delta2 = 0.1;
-			double qsi = 1.0;
-			double eta = 0.0;
-			while (qsi > 0) {
-				while (eta < 1 - qsi) {
-					double[] nC = { qsi, eta };
-					result.add(computeValue(shape, values, nC));
-					eta += delta2;
-				}
-				qsi -= delta1;
-				eta = 0;
-			}
-		} else {
-			double delta1 = 0.2;
-			double delta2 = 0.2;
-			double qsi = -1.0;
-			double eta = -1.0;
-			for (int i = 0; i < 11; i++) {
-				for (int j = 0; j < 11; j++) {
-					double[] nC = { qsi, eta };
-					result.add(computeValue(shape, values, nC));
-					eta += delta2;
-				}
-				qsi += delta1;
-				eta = -1.0;
-			}
+		double delta = 0.1;
+		double qsi1 = -1.0;
+		for (int i = 0; i < 21; i++) {
+			double[] nC = { qsi1 };
+			result.add(computeValue(shape, values, nC));
+			qsi1 += delta;
 		}
 		return result;
 	}
+
 }

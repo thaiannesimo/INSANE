@@ -75,7 +75,7 @@ import br.ufmg.dees.insane.model.prep.mesh.load.MeshLoading;
 import br.ufmg.dees.insane.model.prep.mesh.load.MeshPointLoad;
 import br.ufmg.dees.insane.model.prep.mesh.tools.MeshAnalysisModel;
 import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
-import br.ufmg.dees.insane.ui.rich.mesh.mappingLoad.ParserElementLineValue;
+import br.ufmg.dees.insane.ui.rich.mesh.mappingLoad.MeshParserElementLineValue;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
 import br.ufmg.dees.insane.util.IMatrix;
@@ -775,7 +775,6 @@ public class ElementLineLoadsDialog extends JDialog implements ActionListener {
 			intFrame.setTitle("<+>  " + meshModel.getName() + " - " + intFrame.getName());
     		intFrame.setFemModel(null);
     		intFrame.updateMenuAndToolBarModel();
-    		controller.composeOnlyLoads();
 
     		tableModel.removeRow(sel);
 
@@ -922,7 +921,7 @@ public class ElementLineLoadsDialog extends JDialog implements ActionListener {
         	ArrayList<MeshElementLoad> tempLineLoadList = new ArrayList<MeshElementLoad>();
         	tempLineLoadList.add(elemLineLoad);
         	
-    		ParserElementLineValue parserElementLineValue = new ParserElementLineValue(tempLineLoadList);
+    		MeshParserElementLineValue parserElementLineValue = new MeshParserElementLineValue(tempLineLoadList);
         	
     		MeshAnalysisModel mam = new MeshAnalysisModel(bundle);
     		mam.makeAnalysis((String) face.getValue("ANALYSISMODEL"));
@@ -939,7 +938,7 @@ public class ElementLineLoadsDialog extends JDialog implements ActionListener {
         	ArrayList<IValue> valueList = parserElementLineValue.computeValues();  
 
         	elemLineLoad.setLoadValues(valueList);
-        	elemLineLoad.setAngles(getAngles(v1, v2, anModel));
+        	elemLineLoad.setAngles(this.getAngles(v1, v2, anModel));
     	} else {
     		elemLineLoad.setLoadValues(new ArrayList<IValue>());
     	}

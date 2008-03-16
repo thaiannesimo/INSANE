@@ -38,13 +38,13 @@ import br.ufmg.dees.insane.commons.visualizable.NodalLoadVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.NodalLoadDraw;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
 import br.ufmg.dees.insane.model.prep.mesh.load.MeshLoading;
 import br.ufmg.dees.insane.model.prep.mesh.load.MeshPointLoad;
+import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
@@ -63,7 +63,6 @@ public class ElementPointLoadsComposer implements Composable {
 	private MeshPrepModel			meshPrepModel;
 	private ArrayList<Draw>			elemPointLoadsDrawList;
 	private NodalLoadVisualizable	nodalLoadVisualizable;
-	private StringPointValues 		dofLabels;
 	public static final String		ELEMPTLOADS_COMPOSER	= "ELEMPTLOADS_COMPOSER";
 
 // ****************************************************************************
@@ -94,23 +93,11 @@ public class ElementPointLoadsComposer implements Composable {
 
 		PlanarSubdivision plnSub = meshPrepModel.getDataStructure().getPlanarSubdivision();
 
-		// Composing the loads applied on boundaries of plane elements.
-		ListIterator<Edge> itr1 = plnSub.getEdgeList().listIterator();
-		while (itr1.hasNext()) {
-			Edge elem = itr1.next();
-			Vertex v1 = elem.getVStart();
-        	dofLabels = ((StringPointValues) v1.getValue("DOF_LABELS"));
-			this.makePlanePointLoadsDraw(elem.getId());
-		} 
-		
 		// Composing the loads applied on elements.
-		ListIterator<Face> itr2 = plnSub.getFaceList().listIterator();
-		while (itr2.hasNext()) {
-			Face elem = itr2.next();
-        	ArrayList<String> incidence = (ArrayList<String>) elem.getValue("INCIDENCE");
-        	Vertex v1 = meshPrepModel.getDataStructure().getVertex(incidence.get(0));
-        	dofLabels = ((StringPointValues) v1.getValue("DOF_LABELS"));
-			this.makePlanePointLoadsDraw(elem.getId());
+		ListIterator<Face> itr = plnSub.getFaceList().listIterator();
+		while (itr.hasNext()) {
+			Face face = itr.next();
+			this.makePointLoadsDraw(face);
 		}
 	}
 	
@@ -118,9 +105,9 @@ public class ElementPointLoadsComposer implements Composable {
 	
 	/**
 	 * Makes the plane point loads draw list.
-	 * @param idElem The id of the element.
+	 * @param face The element.
 	 */
-	private void makePlanePointLoadsDraw(String idElem) {
+	private void makePointLoadsDraw(Face face) {
 		ArrayList<MeshLoading> loadingList = meshPrepModel.getLoadingList();
 		
 		int nl = loadingList.size();
@@ -128,15 +115,13 @@ public class ElementPointLoadsComposer implements Composable {
 			MeshLoading loading = loadingList.get(i);
 			
 			if (loading.getIsVisible()) {
-				ArrayList<MeshPointLoad> mplList = loading.getElmPointLoad(idElem);
+				ArrayList<MeshPointLoad> mplList = loading.getElmPointLoad(face.getId());
 				
 				if (mplList != null) {
-					int id = 0;
 					for (int j = 0; j < mplList.size(); j++) {
-						id = j + 1;
 						DoublePointValues dpv = mplList.get(j).getLoads();
-						IPoint3d pt = mplList.get(j).getCoord();
-						composePointLoad(loading, pt, dpv, id);
+						IPoint3d pt = mplList.get(j).getGlobalCoords();
+						composePointLoad(loading, pt, dpv, face);
 					}  // end of for j
 				} // end if (mplList != null)
 			} // end if (loading.getIsVisible())
@@ -150,10 +135,30 @@ public class ElementPointLoadsComposer implements Composable {
 	 * @param loading The current MeshLoading
 	 * @param pt A IPoint3d
 	 * @param dpv The DoublePointValues
-	 * @param id The id of the point load.
+	 * @param face The element.
 	 */
-	private void composePointLoad(MeshLoading loading, IPoint3d pt, DoublePointValues dpv, int id) {
+	@SuppressWarnings("unchecked")
+	private void composePointLoad(MeshLoading loading, IPoint3d pt, DoublePointValues dpv, Face face) {
 
+    	ArrayList<String> incidence = (ArrayList<String>) face.getValue("INCIDENCE");
+    	Vertex v1 = meshPrepModel.getDataStructure().getVertex(incidence.get(0));
+    	Vertex v2 = meshPrepModel.getDataStructure().getVertex(incidence.get(1));
+    	StringPointValues dofLabels = ((StringPointValues) v1.getValue("DOF_LABELS"));
+    	
+    	double[] angles = {0, 0, 0};
+    	double angleTxt = 0;
+    	
+    	if (face.getValues().containsKey("PTLOAD-ANGLES")) {
+    		angles = (double[]) face.getValue("PTLOAD-ANGLES");
+    		Point p1 = InquiryView.getPointTransformed(view, v1.getCoords());
+    		Point p2 = InquiryView.getPointTransformed(view, v2.getCoords());
+    		double angleElem = InquiryView.getAngleElem(p1, p2);
+    		if (angleElem == 90.0) {
+    			angleElem = angleElem * -1; 
+    		}
+    		angleTxt = Math.toRadians(angleElem);
+    	}
+    	
 		Color loadColor = loading.getColor();
 		IPoint3d p3d = pt;
 
@@ -165,12 +170,13 @@ public class ElementPointLoadsComposer implements Composable {
 				if (fx != 0) {
 					NodalLoadDraw draw = new NodalLoadDraw.FX(p3d, this.view, fx);
 					draw.setLabel("Fx = " + fx);
-					draw.setLabelAngle(0);
+					draw.setLabelAngle(angleTxt);
 					draw.setLoadColor(loadColor);
 					draw.setLabelOn(nodalLoadVisualizable.isLabelOn());
 					draw.setLabelSize(nodalLoadVisualizable.getLabelSize());
 					draw.setCoordsOn(nodalLoadVisualizable.isCoordsOn());
 					draw.setCoordsSize(nodalLoadVisualizable.getCoordsSize());
+					draw.setAngles(angles);
 					if (fx > 0) {
 						draw.setAngle(0);
 					} else {
@@ -184,12 +190,13 @@ public class ElementPointLoadsComposer implements Composable {
 				if (fy != 0) {
 					NodalLoadDraw draw = new NodalLoadDraw.FY(p3d, this.view, fy);
 					draw.setLabel("Fy = " + fy);
-					draw.setLabelAngle(Math.PI / 2);
+					draw.setLabelAngle(angleTxt + Math.PI / 2);
 					draw.setLoadColor(loadColor);
 					draw.setLabelOn(nodalLoadVisualizable.isLabelOn());
 					draw.setLabelSize(nodalLoadVisualizable.getLabelSize());
 					draw.setCoordsOn(nodalLoadVisualizable.isCoordsOn());
 					draw.setCoordsSize(nodalLoadVisualizable.getCoordsSize());
+					draw.setAngles(angles);
 					if (fy > 0) {
 						draw.setAngle(0);
 					} else {
@@ -203,7 +210,7 @@ public class ElementPointLoadsComposer implements Composable {
 				if (fz != 0) {
 					NodalLoadDraw draw = new NodalLoadDraw.FZ(p3d, this.view, fz);
 					draw.setLabel("Fz = " + fz);
-					draw.setLabelAngle(0);
+					draw.setLabelAngle(angleTxt);
 					draw.setLoadColor(loadColor);
 					draw.setLabelOn(nodalLoadVisualizable.isLabelOn());
 					draw.setLabelSize(nodalLoadVisualizable.getLabelSize());
@@ -222,7 +229,7 @@ public class ElementPointLoadsComposer implements Composable {
 				if (mx != 0) {
 					NodalLoadDraw draw = new NodalLoadDraw.MX(p3d, this.view, mx);
 					draw.setLabel("Mx = " + mx);
-					draw.setLabelAngle(0);
+					draw.setLabelAngle(angleTxt);
 					draw.setLoadColor(loadColor);
 					draw.setLabelOn(nodalLoadVisualizable.isLabelOn());
 					draw.setLabelSize(nodalLoadVisualizable.getLabelSize());
@@ -241,7 +248,7 @@ public class ElementPointLoadsComposer implements Composable {
 				if (my != 0) {
 					NodalLoadDraw draw = new NodalLoadDraw.MY(p3d, this.view, my);
 					draw.setLabel("My = " + my);
-					draw.setLabelAngle(Math.PI / 2);
+					draw.setLabelAngle(angleTxt  + Math.PI / 2);
 					draw.setLoadColor(loadColor);
 					draw.setLabelOn(nodalLoadVisualizable.isLabelOn());
 					draw.setLabelSize(nodalLoadVisualizable.getLabelSize());
@@ -260,7 +267,7 @@ public class ElementPointLoadsComposer implements Composable {
 				if (mz != 0) {
 					NodalLoadDraw draw = new NodalLoadDraw.MZ(p3d, this.view, mz);
 					draw.setLabel("Mz = " + mz);
-					draw.setLabelAngle(0);
+					draw.setLabelAngle(angleTxt);
 					draw.setLoadColor(loadColor);
 					draw.setLabelOn(nodalLoadVisualizable.isLabelOn());
 					draw.setLabelSize(nodalLoadVisualizable.getLabelSize());

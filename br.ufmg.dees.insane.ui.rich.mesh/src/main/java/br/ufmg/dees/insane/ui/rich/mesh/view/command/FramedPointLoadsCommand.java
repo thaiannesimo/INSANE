@@ -33,7 +33,6 @@ import javax.swing.JOptionPane;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
@@ -59,9 +58,9 @@ public class FramedPointLoadsCommand implements Command, Cloneable {
 	private ArrayList<Object>		selected;
 	private ResourceBundle			bundle;
 	private PrepViewState			state;
-	private double					lenghtRef	= 0;
+	private double					lengthRef	= 0;
 	private ArrayList<Face>			facesSelected;
-    private ArrayList<Edge> 		elemList, edgesSelected;
+    private ArrayList<Face> 		elemList;
 	private HalfEdgeDataStructure	dataStructure;
 
 // *****************************************************************************
@@ -87,18 +86,18 @@ public class FramedPointLoadsCommand implements Command, Cloneable {
 		this.selected = controller.getSelection();
 		this.state = (PrepViewState) this.intFrame.getView().getViewState();
 		this.facesSelected = new ArrayList<Face>();
-        this.edgesSelected = new ArrayList<Edge>();
-
-		
+        
 		if (!selected.isEmpty()) {
 			for (int i = 0; i < selected.size(); i++) {
 				Object obj = selected.get(i);
-				if (obj instanceof Face) { facesSelected.add((Face) obj); }
-				if (obj instanceof Edge) { edgesSelected.add((Edge) obj); }
+				if (obj instanceof Face) { 
+					Face face = (Face) obj;
+					facesSelected.add(face);
+				}
 			}
 		}
-		
-		elemList = new ArrayList<Edge>();
+
+		elemList = new ArrayList<Face>();
 		this.filterElement();
 		if (!elemList.isEmpty()) {
 			frame.getStatusBar().addText(bundle.getString("cmdElemAttributes_msg1"));
@@ -108,22 +107,22 @@ public class FramedPointLoadsCommand implements Command, Cloneable {
 				state.getVertexVisualizable().setCoordsOn(true);
 				da.repaint();
 
-				FramedPointLoadsDialog dlg = new FramedPointLoadsDialog(intFrame, elemList, lenghtRef);
+				FramedPointLoadsDialog dlg = new FramedPointLoadsDialog(intFrame, elemList);
 
 				if (dlg.getOptionButton() == 0) {
 					state.getVertexVisualizable().setLabelOn(false);
 					state.getVertexVisualizable().setCoordsOn(false);
 					intFrame.getController().composeOnlyLoads();
-					intFrame.getView().getDrawingArea().repaint();
+		        	intFrame.getView().getController().unSelectAll();
+		        	da.repaint();
 					frame.getStatusBar().addText(bundle.getString("cmdElemAttributes_msg2"));
 					SelectClearCommand cmd = new SelectClearCommand(intFrame);
 					cmd.execute();
 				} else {
 					state.getVertexVisualizable().setLabelOn(false);
 					state.getVertexVisualizable().setCoordsOn(false);
-					da.repaint();
-		        	SelectClearCommand cmd = new SelectClearCommand(intFrame);
-					cmd.execute();
+		        	intFrame.getView().getController().unSelectAll();
+		        	da.repaint();
 				}
 			} else {
 				String msg = bundle.getString("dlgLoading_msg39");
@@ -164,28 +163,22 @@ public class FramedPointLoadsCommand implements Command, Cloneable {
 					vStart = dataStructure.getVerticesFace(face).get(0);
 					vEnd   = dataStructure.getVerticesFace(face).get(3);
 				}
-
-				Edge auxEdge = new Edge(vStart, vEnd);
-				auxEdge.setId(face.getId());
+				ArrayList<Vertex> endVertex = new ArrayList<Vertex>();
+				endVertex.add(vStart);
+				endVertex.add(vEnd);
+				face.setValue("ENDVERTEX", endVertex);
 
 				// Filter the edges with the same length.
 				if (i == 0) {
-					lenghtRef = auxEdge.getVStart().getCoords().distance(auxEdge.getVEnd().getCoords());
-					elemList.add(auxEdge);
+					lengthRef = vStart.getCoords().distance(vEnd.getCoords());
+					face.setValue("LENGTH", lengthRef);
+					elemList.add(face);
 				} else {
-					double lenghtI = auxEdge.getVStart().getCoords().distance(auxEdge.getVEnd().getCoords());
-					if (lenghtI == lenghtRef) { elemList.add(auxEdge); }
+					double lenghtI = vStart.getCoords().distance(vEnd.getCoords());
+					if (lenghtI == lengthRef) { 
+						elemList.add(face); 
+					}
 				}
-			}
-		}
-		for (int i = 0; i < edgesSelected.size(); i++) {
-			Edge el = edgesSelected.get(i);						
-			if (i == 0) {
-				lenghtRef = el.getVStart().getCoords().distance(el.getVEnd().getCoords());
-				elemList.add(el);
-			} else {
-				double lenghtI = el.getVStart().getCoords().distance(el.getVEnd().getCoords());
-				if (lenghtI == lenghtRef) { elemList.add(el); }
 			}
 		}
 	}

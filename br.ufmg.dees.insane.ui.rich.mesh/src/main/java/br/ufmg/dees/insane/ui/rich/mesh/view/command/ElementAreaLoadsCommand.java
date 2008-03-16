@@ -116,15 +116,13 @@ public class ElementAreaLoadsCommand implements Command, Cloneable {
 				if (dlg.getOptionButton() == 0) {
 					state.getVertexVisualizable().setLabelOn(false);
 					intFrame.getController().composeOnlyLoads();
-					intFrame.getView().getDrawingArea().repaint();
+		        	intFrame.getView().getController().unSelectAll();
+		        	da.repaint();
 					frame.getStatusBar().addText(bundle.getString("cmdElemAttributes_msg2"));
-					SelectClearCommand cmd = new SelectClearCommand(intFrame);
-					cmd.execute();
 				} else {
 					state.getVertexVisualizable().setLabelOn(false);
-					da.repaint();
-		        	SelectClearCommand cmd = new SelectClearCommand(intFrame);
-					cmd.execute();
+		        	intFrame.getView().getController().unSelectAll();
+		        	da.repaint();
 				}
 			} else {
 				String msg = bundle.getString("dlgLoading_msg39");

@@ -82,6 +82,10 @@ public class ModelCrossSectionDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
+	/**
+	 * Default constructor.
+	 * @param parent The InternalInterfaceMesh
+	 */
 	public ModelCrossSectionDialog(InternalInterfaceMesh parent) {
 		this.intFrame = parent;
 		this.frame = (InsaneInterface) intFrame.getOwner();

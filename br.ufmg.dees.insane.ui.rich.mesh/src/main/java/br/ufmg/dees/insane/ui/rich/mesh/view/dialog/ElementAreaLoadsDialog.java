@@ -80,7 +80,7 @@ import br.ufmg.dees.insane.model.prep.mesh.load.MeshLoading;
 import br.ufmg.dees.insane.model.prep.mesh.load.MeshPointLoad;
 import br.ufmg.dees.insane.model.prep.mesh.tools.MeshAnalysisModel;
 import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
-import br.ufmg.dees.insane.ui.rich.mesh.mappingLoad.ParserElementAreaValue;
+import br.ufmg.dees.insane.ui.rich.mesh.mappingLoad.MeshParserElementAreaValue;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
@@ -993,7 +993,7 @@ public class ElementAreaLoadsDialog extends JDialog implements ActionListener {
         	ArrayList<MeshElementLoad> tempAreaLoadList = new ArrayList<MeshElementLoad>();
         	tempAreaLoadList.add(elemAreaLoad);
         	
-        	ParserElementAreaValue parserElementAreaValue = new ParserElementAreaValue(tempAreaLoadList);
+        	MeshParserElementAreaValue parserElementAreaValue = new MeshParserElementAreaValue(tempAreaLoadList);
         	
     		MeshAnalysisModel mam = new MeshAnalysisModel(bundle);
     		mam.makeAnalysis((String) face.getValue("ANALYSISMODEL"));

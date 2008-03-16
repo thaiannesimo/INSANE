@@ -43,6 +43,9 @@ public class MeshPointLoad implements Serializable {
 	/** The coord of the application point of this PointLoad. */
 	private IPoint3d coord = new IPoint3d();
 	
+	/** The global coordinates of this MeshPointLoad. */
+	private IPoint3d globalCoords = new IPoint3d();
+	
 	/** The relative distance  from a point. */
 	private double relativeDistance;
 	
@@ -136,6 +139,20 @@ public class MeshPointLoad implements Serializable {
 		IPoint3d aux = new IPoint3d(x, y, z);
 		coord = aux;
 	}
+	
+	/**
+	 * @return the globalCoords
+	 */
+	public IPoint3d getGlobalCoords() {
+		return globalCoords;
+	}
+
+	/**
+	 * @param globalCoords the globalCoords to set
+	 */
+	public void setGlobalCoords(IPoint3d globalCoords) {
+		this.globalCoords = globalCoords;
+	}	
 
 	/**
 	 * @return the relativeDistance
@@ -149,5 +166,5 @@ public class MeshPointLoad implements Serializable {
 	 */
 	public void setRelativeDistance(double relativeDistance) {
 		this.relativeDistance = relativeDistance;
-	}	
+	}
 }

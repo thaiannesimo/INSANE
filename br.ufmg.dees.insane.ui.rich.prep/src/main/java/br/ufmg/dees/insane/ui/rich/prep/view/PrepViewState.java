@@ -59,7 +59,7 @@ public class PrepViewState extends ViewState implements Serializable {
 		super.setAxisXPosition(0.0);
 		super.setAxisYPosition(0.0);
 		super.setAxisZPosition(0.0);
-		axisVisible = true;
+		axisVisible = false;
 	}
 
 // ****************************************************************************
@@ -84,6 +84,7 @@ public class PrepViewState extends ViewState implements Serializable {
 		this.getFaceVisualizable().setLabelOn(false);
 		this.getFaceVisualizable().setLabelSize(12);
 		this.getFaceVisualizable().setFillType("TRANSPARENT");
+		this.getFaceVisualizable().setSectionIdOn(true);
 
 		this.getBoundaryVisualizable().setColor(Color.BLUE);
 		this.getBoundaryVisualizable().setWidth(8.0f);

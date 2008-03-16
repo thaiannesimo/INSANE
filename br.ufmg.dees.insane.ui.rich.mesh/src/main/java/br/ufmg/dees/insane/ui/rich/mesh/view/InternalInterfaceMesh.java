@@ -676,7 +676,6 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 			menus.add(getMenuModel());
 			menus.add(getMenuNode());
 			menus.add(getMenuElement());
-			//menus.add(getMenuLoads());
 			menus.add(getMenuWindow());
 		}
 
@@ -744,7 +743,9 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	public ArrayList<JToolBar> getWestToolBarList() {
 		ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
 		tbs.add(getToolBarSelect());
-		tbs.add(getToolBarModify());
+		if (!this.getController().getMeshModel().hasAttributes()) {
+			tbs.add(getToolBarModify());
+		}
 		tbs.add(getToolBarInquiry());
 		return tbs;
 	}

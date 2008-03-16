@@ -28,57 +28,43 @@ package br.ufmg.dees.insane.ui.rich.mesh.mappingLoad;
 
 import java.util.ArrayList;
 
-import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
-import br.ufmg.dees.insane.model.prep.mesh.load.MeshElementLoad;
+import br.ufmg.dees.insane.model.prep.mesh.load.MeshPointLoad;
+import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.IVector;
 
 /**
- * The class parser volume element values from information of an element to an array of double
- * that was obtained from a mapping based on a shape function.
- * @author Samuel Silva Penna & Roque Pitangueira
+ * The class parser point load values.
+ * @author Ferreira, Reginaldo & Roque Pitangueira
  * @since October 2007
- *
  */
-public class ParserElementVolumeValue extends ParserElementValue {
+public class MeshParserElementPontualValue extends MeshParserElementValue {
+
+	private ArrayList<MeshPointLoad> meshPointLoadList;
 
 	/**
 	 * The Constructor method for this class.
 	 * @param elementLoadList The list of element loads.
 	 */
-	public ParserElementVolumeValue(ArrayList<MeshElementLoad> elementLoadList) {
-		super(elementLoadList);
-		this.setElementValues(Element.VOLUME_DUAL_VARIABLE);
+	public MeshParserElementPontualValue(ArrayList<MeshPointLoad> elementLoadList) {
+		this.meshPointLoadList = elementLoadList;
 	}
-	
+
+	/**
+	 * This method computes the global coordinates of each MeshPointLoad.
+	 */
+	public void computeGlobalValues() {
+		for (int l = 0; l < meshPointLoadList.size(); l++) {
+			MeshPointLoad mpl = meshPointLoadList.get(l);
+			IPoint3d p = mpl.getCoord();
+			p = transformToGlobal(p);
+			mpl.setGlobalCoords(p);
+		}
+	}
+
 	/** {@inheritDoc} */
 	@Override
 	public ArrayList<Double> getValues(Shape shape, IVector values) {
-		ArrayList<Double> result = new ArrayList<Double>();
-		double delta1 = 0.2;
-		double delta2 = 0.2;
-		double delta3 = 0.2;
-		double qsi = -1.0;
-		double eta = -1.0;
-		double zeta = -1.0;
-
-		for (int m = 0; m < 11; m++) {
-			for (int i = 0; i < 11; i++) {
-				for (int j = 0; j < 11; j++) {
-					double[] nC = { qsi, eta, zeta };
-					result.add(computeValue(shape, values, nC));
-					eta += delta2;
-				}
-				qsi += delta1;
-				eta = -1.0;
-			}
-			zeta += delta3;
-			qsi = -1.0;
-			eta = -1.0;
-		}
-		return result;
+		return null;
 	}
-
 }
-
-

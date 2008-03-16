@@ -35,7 +35,7 @@ import br.ufmg.dees.insane.util.IPoint3d;
  * @since October 2007
  *
  */
-public class Value {
+public class MeshValue {
 
 	private String label;
 	private ArrayList<IPoint3d> points = new ArrayList<IPoint3d>();
@@ -47,7 +47,7 @@ public class Value {
 	 * @param points The list of points.
 	 * @param values The list of values
 	 */
-	public Value(String label, ArrayList<IPoint3d> points, ArrayList<Double> values) {
+	public MeshValue(String label, ArrayList<IPoint3d> points, ArrayList<Double> values) {
 		this.label = label;
 		this.points = points;
 		this.values = values;
@@ -56,7 +56,7 @@ public class Value {
 	/**
 	 * The Constructor default method for this class.
 	 */
-	public Value() {
+	public MeshValue() {
 	
 	}
 

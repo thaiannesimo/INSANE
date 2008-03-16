@@ -47,7 +47,7 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
  * @since October 2007
  *
  */
-public abstract class ParserElementValue {
+public abstract class MeshParserElementValue {
 
 	private ArrayList<MeshElementLoad> elementLoadList;
 	private String elementValues;
@@ -60,14 +60,14 @@ public abstract class ParserElementValue {
 	 * The Constructor method for this class.
 	 * @param elementLoadList The list of element loads
 	 */
-	public ParserElementValue(ArrayList<MeshElementLoad> elementLoadList) {
+	public MeshParserElementValue(ArrayList<MeshElementLoad> elementLoadList) {
 		this.elementLoadList = elementLoadList;
 	}
 
 	/**
 	 * The Constructor method for this class.
 	 */
-	public ParserElementValue() {
+	public MeshParserElementValue() {
 
 	}
 
@@ -198,7 +198,7 @@ public abstract class ParserElementValue {
 	 * @param p The point to be transformed.
 	 * @return the transformed point.
 	 */
-	private IPoint3d transformToGlobal(IPoint3d p) {
+	protected IPoint3d transformToGlobal(IPoint3d p) {
 		double[] aux = { p.getX(), p.getY(), p.getZ() };
 		IVector v = new IVector(aux);
 		IVector temp = rotation.mul(v);
@@ -212,7 +212,7 @@ public abstract class ParserElementValue {
 	 * @return the transformed point.
 	 */
 	@SuppressWarnings("unused")
-	private IPoint3d transformToLocal(IPoint3d p) {
+	protected IPoint3d transformToLocal(IPoint3d p) {
 		double[] aux = { p.getX(), p.getY(), p.getZ() };
 		IVector v = new IVector(aux);
 		IVector temp = rotation.mul(v);
