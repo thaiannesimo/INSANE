@@ -59,6 +59,7 @@ import br.ufmg.dees.insane.materialMedia.material.PolarLinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.PolarVonMises;
 import br.ufmg.dees.insane.materialMedia.material.VonMises;
 import br.ufmg.dees.insane.model.femModel.FemModel;
+import br.ufmg.dees.insane.model.femModel.element.Bar;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.element.FrameElement;
 import br.ufmg.dees.insane.model.femModel.element.ParametricElement;
@@ -519,7 +520,7 @@ public class ParserMeshToFem {
 				pd.setMaterial(femModel.getMaterial(meshSection.getMaterial().getLabel()));
 				femModel.getDegenerationsList().add(pd);
 			
-			// >>> Implementação Futura	<<<
+			// >>> Implementaï¿½ï¿½o Futura	<<<
 			//} else if (type.equals(bundle.getString("dlgCrossSec_msg12"))) { // Discrete
 				//femModel.getDegenerationsList().add(degen);
 				
@@ -667,6 +668,9 @@ public class ParserMeshToFem {
 								
 			} else if (elementType.equals("ParametricElement")) {
 				elem = ((Element) this.makeParametricElement(face, elemAnModel));
+			
+//			} else if (elementType.equals("ParametricElementRI")) {
+//				elem = ((Element) this.makeParametricElementRI(face, elemAnModel));
 			}
 			
 			if (elem != null) {
@@ -766,12 +770,9 @@ public class ParserMeshToFem {
 			parElem = new Triangular();
 			parElem.setShape(femModel.getShape(shapeTxt));
 		
-		} else if (shapeTxt.equals("L2")) {
-
-		} else if (shapeTxt.equals("L3")) {
-		
-		} else if (shapeTxt.equals("L4")) {
-			
+		} else if ((shapeTxt.equals("L2")) || (shapeTxt.equals("L3")) || (shapeTxt.equals("L4"))) {
+			parElem = new Bar();
+			parElem.setShape(femModel.getShape(shapeTxt));
 		}
 		
 		for (int j = 0; j < incidList.size(); j++) {

@@ -218,6 +218,152 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 					constitutiveModel = "LinearElasticConstModel";
 					problemDriver = "Parametric";
 					meshModel.setProblemDriver(problemDriver);
+				} else if (gAnlType.equalsIgnoreCase(bundle.getString("ReissnerThickPlate"))) { // 1 Reissner Mindlin Thick Plate
+					dofLabels.addPointValue("Dz");
+					dofLabels.addPointValue("Rx");
+					dofLabels.addPointValue("Ry");
+					elementType = "ParametricElement";
+					elementShape = "NULL";
+					constitutiveModel = "LinearElasticConstModel";
+					problemDriver = "Parametric";
+					meshModel.setProblemDriver(problemDriver);
+				} else if (gAnlType.equalsIgnoreCase(bundle.getString("ReissnerThinPlateRI"))) { // 2  Reissner Mindlin Thin Plate with Reduced Integration 
+					dofLabels.addPointValue("Dz");
+					dofLabels.addPointValue("Rx");
+					dofLabels.addPointValue("Ry");
+					elementType = "ParametricElementRI";
+					elementShape = "NULL";
+					constitutiveModel = "LinearElasticConstModel";
+					problemDriver = "Parametric";
+					meshModel.setProblemDriver(problemDriver);
+				} else if (gAnlType.equalsIgnoreCase(bundle.getString("ReissnerThinPlateSI"))) { // 3 Reissner Mindlin Thin Plate with Seletive Integration 
+					dofLabels.addPointValue("Dz");
+					dofLabels.addPointValue("Rx");
+					dofLabels.addPointValue("Ry");
+					elementType = "ParametricElementSI";
+					elementShape = "NULL";
+					constitutiveModel = "LinearElasticConstModel";
+					problemDriver = "ReissnerMindlinThinPlate";
+					meshModel.setProblemDriver(problemDriver);	
+					
+				} else if (gAnlType.equalsIgnoreCase(bundle.getString("ReissnerThinPlateSSS"))) { // 4 Reissner Mindlin Thin Plate with Substitutive Shear Strain 
+					dofLabels.addPointValue("Dz");
+					dofLabels.addPointValue("Rx");
+					dofLabels.addPointValue("Ry");
+					elementType = "ParametricElementSSS";
+					elementShape = "NULL";
+					constitutiveModel = "LinearElasticConstModel";
+					problemDriver = "RMThinPlateSubstituteShearStrain";
+					meshModel.setProblemDriver(problemDriver);	
+					
+				} else if (gAnlType.equalsIgnoreCase(bundle.getString("ReissnerThinPlateHRI"))) { // 5 Reissner Mindlin Heterosis Thin Plate with Reduced Integration
+					dofLabels.addPointValue("Dz");
+					dofLabels.addPointValue("Rx");
+					dofLabels.addPointValue("Ry");
+					elementType = "ParametricElementHRI";
+					elementShape = "NULL";
+					constitutiveModel = "LinearElasticConstModel";
+					problemDriver = "Parametric";
+					meshModel.setProblemDriver(problemDriver);
+					
+				} else if (gAnlType.equalsIgnoreCase(bundle.getString("ReissnerThinPlateHSI"))) { // 6 Reissner Mindlin Heterosis Thin Plate with Substitutive Integration
+					dofLabels.addPointValue("Dz");
+					dofLabels.addPointValue("Rx");
+					dofLabels.addPointValue("Ry");
+					elementType = "ParametricElementHSI";
+					elementShape = "NULL";
+					constitutiveModel = "LinearElasticConstModel";
+					problemDriver = "ReissnerMindlinThinPlate";
+					meshModel.setProblemDriver(problemDriver);
+					
+				} else if (gAnlType.equalsIgnoreCase(bundle.getString("KirchhoffThinPlateMZC"))) { // 7 Kirchhoff MZC Thin Plate
+					dofLabels.addPointValue("Dz");
+					dofLabels.addPointValue("Rx");
+					dofLabels.addPointValue("Ry");
+					elementType = "ParametricElementMZC";
+					elementShape = "NULL";
+					constitutiveModel = "LinearElasticConstModel";
+					problemDriver = "Parametric";
+					meshModel.setProblemDriver(problemDriver);
+					
+				} else if (gAnlType.equalsIgnoreCase(bundle.getString("KirchhoffThinPlateMZC-AI"))) { // 8 Kirchhoff MZC Thin Plate with Analytic Integration 
+					dofLabels.addPointValue("Dz");
+					dofLabels.addPointValue("Rx");
+					dofLabels.addPointValue("Ry");
+					elementType = "ThinPlateElementMZC";
+					elementShape = "NULL";
+					constitutiveModel = "LinearElasticConstModel";
+					problemDriver = "MZCThinPlate";
+					meshModel.setProblemDriver(problemDriver);
+					
+				} else if (gAnlType.equalsIgnoreCase(bundle.getString("KirchhoffThinPlateBFS"))) { // 9 Kirchhoff BFS Thin Plate
+					dofLabels.addPointValue("Dz");
+					dofLabels.addPointValue("Rx");
+					dofLabels.addPointValue("Ry");
+					dofLabels.addPointValue("Wxy");
+					elementType = "ParametricElementBFS";
+					elementShape = "NULL";
+					constitutiveModel = "LinearElasticConstModel";
+					problemDriver = "Parametric";
+					meshModel.setProblemDriver(problemDriver);
+					
+				} else if (gAnlType.equalsIgnoreCase(bundle.getString("KirchhoffThinPlateBFS-AI"))) { // 10 Kirchhoff BFS Thin Plate with Analytic Integration 
+					dofLabels.addPointValue("Dz");
+					dofLabels.addPointValue("Rx");
+					dofLabels.addPointValue("Ry");
+					dofLabels.addPointValue("Wxy");
+					elementType = "ThinPlateElementBFS";
+					elementShape = "NULL";
+					constitutiveModel = "LinearElasticConstModel";
+					problemDriver = "BFSThinPlate";
+					meshModel.setProblemDriver(problemDriver);	
+					
+				} else if (gAnlType.equalsIgnoreCase(bundle.getString("KirchhoffThinPlateCKZ"))) { // 11 Kirchhoff CKZ Thin Plate
+					dofLabels.addPointValue("Dz");
+					dofLabels.addPointValue("Rx");
+					dofLabels.addPointValue("Ry");
+					elementType = "ParametricElementCKZ";
+					elementShape = "NULL";
+					constitutiveModel = "LinearElasticConstModel";
+					problemDriver = "Parametric";
+					meshModel.setProblemDriver(problemDriver);
+					
+				} else if (gAnlType.equalsIgnoreCase(bundle.getString("KirchhoffThinPlateCKZ-AI"))) { // 12 Kirchhoff CKZ Thin Plate with Analytic Integration 
+					dofLabels.addPointValue("Dz");
+					dofLabels.addPointValue("Rx");
+					dofLabels.addPointValue("Ry");
+					elementType = "TriangularThinPlateCKZ";
+					elementShape = "NULL";
+					constitutiveModel = "LinearElasticConstModel";
+					problemDriver = "CKZThinPlate";
+					meshModel.setProblemDriver(problemDriver);
+					
+				} else if (gAnlType.equalsIgnoreCase(bundle.getString("KirchhoffThinPlateCowper"))) { // 13 Kirchhoff Cowper Thin Plate
+					dofLabels.addPointValue("Dz");
+					dofLabels.addPointValue("Rx");
+					dofLabels.addPointValue("Ry");
+					dofLabels.addPointValue("Wxx");
+					dofLabels.addPointValue("Wxy");
+					dofLabels.addPointValue("Wyy");
+					elementType = "ParametricElementCowper";
+					elementShape = "NULL";
+					constitutiveModel = "LinearElasticConstModel";
+					problemDriver = "Parametric";
+					meshModel.setProblemDriver(problemDriver);
+					
+				} else if (gAnlType.equalsIgnoreCase(bundle.getString("KirchhoffThinPlateCowper-AI"))) { // 14 Kirchhoff Cowper Thin Plate with Analytic Integration 
+					dofLabels.addPointValue("Dz");
+					dofLabels.addPointValue("Rx");
+					dofLabels.addPointValue("Ry");
+					dofLabels.addPointValue("Wxx");
+					dofLabels.addPointValue("Wxy");
+					dofLabels.addPointValue("Wyy");
+					elementType = "TriangularThinPlateCowper";
+					elementShape = "NULL";
+					constitutiveModel = "LinearElasticConstModel";
+					problemDriver = "CowperThinPlate";
+					meshModel.setProblemDriver(problemDriver);
+					
 				}
 
 				// Making PointValues to vertex's map.
