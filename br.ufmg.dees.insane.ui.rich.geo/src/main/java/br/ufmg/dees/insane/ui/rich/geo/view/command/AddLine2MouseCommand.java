@@ -103,7 +103,7 @@ public class AddLine2MouseCommand implements Command, Cloneable {
         clicks++;
        
         // captura um ponto da �rea de desenho
-        controller.unSelectAll();
+        controller.deSelectAll();
         da.repaint();
         this.getPoint();
         

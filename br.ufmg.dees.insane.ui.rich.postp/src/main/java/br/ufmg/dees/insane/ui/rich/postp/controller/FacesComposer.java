@@ -297,7 +297,7 @@ public class FacesComposer implements Composable {
 
 	/** {@inheritDoc} */
 	@Override
-	public void unSelectAll() {
+	public void deSelectAll() {
 		ArrayList<Object> selections = this.view.getController().getSelection();
 		ListIterator<Draw> pts = facesDraw.listIterator();
 		while (pts.hasNext()) {

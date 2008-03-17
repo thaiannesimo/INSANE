@@ -66,7 +66,7 @@ public class SelectClearCommand implements Command {
     	((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdSelect_msg13")
                 + "   " + bundle.getString("cmdSelect_msg0"));
 		
-		intFrame.getView().getController().unSelectAll();
+		intFrame.getView().getController().deSelectAll();
 		intFrame.getView().getDrawingArea().repaint();
 
 		intFrame.getView().getViewState().getFaceVisualizable().setSelectable(true);

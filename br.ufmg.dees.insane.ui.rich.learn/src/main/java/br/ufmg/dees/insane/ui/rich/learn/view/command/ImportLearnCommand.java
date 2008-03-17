@@ -36,6 +36,7 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.femModel.FemModel;
+import br.ufmg.dees.insane.model.learn.LearnModel;
 import br.ufmg.dees.insane.persistence.PersistenceAsXML;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
@@ -61,7 +62,6 @@ public class ImportLearnCommand implements Command {
 	} 
 
 	/** {@inheritDoc} */
-	@Override
 	public void execute() { 
 		fileChooser.setDialogTitle("Import XML"); 
 		int retVal = fileChooser.showDialog(parent, "Import"); 
@@ -82,9 +82,6 @@ public class ImportLearnCommand implements Command {
 				fileChooser.setSelectedFile(new File(file.getParent() + File.separator + s)); 
 			} 
 
-			InternalInterfaceLearn intFrame = new InternalInterfaceLearn(); 
-			intFrame.getView().getViewState().setPath(fileChooser.getSelectedFile().getPath());
-			intFrame.getView().getViewState().setName(fileChooser.getSelectedFile().getName());
 			PersistenceAsXML persistence = new PersistenceAsXML(); 
 			try { 
 				persistence.fillInsaneFromFile(fileChooser.getSelectedFile().getPath()); 
@@ -98,20 +95,19 @@ public class ImportLearnCommand implements Command {
 			Solution solution = persistence.getSolution();
 			a.setModel(model); 
 			solution.setAssembler(a);
-			intFrame.setSolution(solution);
-			intFrame.setAssembler(a);
+			InternalInterfaceLearn intFrame = new InternalInterfaceLearn(new LearnModel(solution)); 
+			intFrame.getView().getViewState().setPath(fileChooser.getSelectedFile().getPath());
+			intFrame.getView().getViewState().setName(fileChooser.getSelectedFile().getName());
 			intFrame.setTitle(fileChooser.getSelectedFile().getName().replaceAll(".learn", ""));
 			this.parent.addInternalFrame(intFrame); 
 		} 
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void undo() {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void redo() {
 	}
 

@@ -104,13 +104,13 @@ public class DrawRegionCommand implements Command, Cloneable {
     		} else {
             	String msg = bundle.getString("cmdFace_msg3");
             	this.printMessage(msg);
-                controller.unSelectAll();
+                controller.deSelectAll();
                 da.repaint();
     		}	
     	} else {
         	String msg = bundle.getString("cmdFace_msg5");
         	this.printMessage(msg);
-        	controller.unSelectAll();
+        	controller.deSelectAll();
         	da.repaint();
     	}
     } 
@@ -220,7 +220,7 @@ public class DrawRegionCommand implements Command, Cloneable {
 		if (opMF.isNewFace()) {
 			this.printFaceHalfEdge(heList);
 			updateModel();
-			controller.unSelectAll();
+			controller.deSelectAll();
 			da.repaint();
 			selected.clear();
 			frame.getStatusBar().addText(bundle.getString("cmdFace_msg6"));
@@ -228,7 +228,7 @@ public class DrawRegionCommand implements Command, Cloneable {
 		} else {
 			String msg = bundle.getString("dlgExistFace");
 			this.printMessage(msg);
-			controller.unSelectAll();
+			controller.deSelectAll();
 			da.repaint();
 		}	
 	}    

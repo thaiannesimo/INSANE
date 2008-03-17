@@ -69,7 +69,7 @@ public class ModelCompleteNodalForcesDialog {
 	private void execute() {
 		IVector p = null;
 		try {
-			p = parent.getAssembler().getN();
+			p = parent.getLearnModel().getAssembler().getN();
 		} catch (MismatchedSizeException e) {
 			e.printStackTrace();
 		} catch (Exception e) {

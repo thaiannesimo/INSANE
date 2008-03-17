@@ -53,7 +53,6 @@ public class CancelCommand implements Command {
     }
 
 	/** {@inheritDoc} */
-	@Override
     public void execute() {
 		this.parent = (InternalInterfaceLearn) parent.getOwner().getDesktop().getSelectedFrame();
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.Commons", parent.getOwner().getLocale());
@@ -68,12 +67,10 @@ public class CancelCommand implements Command {
 	}
 
 	/** {@inheritDoc} */
-	@Override
     public void redo() {
     }
 
 	/** {@inheritDoc} */
-	@Override
     public void undo() {
     }
 }

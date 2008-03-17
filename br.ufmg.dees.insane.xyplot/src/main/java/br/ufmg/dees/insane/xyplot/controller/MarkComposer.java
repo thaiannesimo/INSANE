@@ -231,7 +231,7 @@ public class MarkComposer implements Composable {
 
 	/** {@inheritDoc} */
 	@Override
-	public void unSelectAll() {
+	public void deSelectAll() {
 	}
 
 	/**

@@ -21,6 +21,7 @@
 	<module>br.ufmg.dees.insane.langPack</module>
 	<module>br.ufmg.dees.insane.materialMedia</module>
 	<module>br.ufmg.dees.insane.model</module>
+	<module>br.ufmg.dees.insane.model.learn</module>
 	<module>br.ufmg.dees.insane.model.postp</module>
 	<module>br.ufmg.dees.insane.model.prep</module>
 	<module>br.ufmg.dees.insane.parser</module>

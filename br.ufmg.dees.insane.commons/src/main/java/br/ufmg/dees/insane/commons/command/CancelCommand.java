@@ -51,7 +51,7 @@ public class CancelCommand implements Command {
     /** {@inheritDoc} */
     public void execute() {
     	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.Commons", intFrame.getOwner().getLocale());
-        intFrame.getView().getController().unSelectAll();
+        intFrame.getView().getController().deSelectAll();
 		intFrame.getView().getDrawingArea().removeAllCommands();
     	intFrame.getView().getController().compose();
     	intFrame.getView().getDrawingArea().repaint();

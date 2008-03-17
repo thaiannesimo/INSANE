@@ -35,19 +35,19 @@ import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @version 10/05/2007
  */
-public class UnSelectAllCommand implements Command {
+public class DeSelectAllCommand implements Command {
 	
     private InternalInterfaceGeo intFrame;
     
 //*****************************************************************************
 	
     /** This constructor receives an internal frame. */
-    public UnSelectAllCommand(InternalInterfaceGeo parent) {
+    public DeSelectAllCommand(InternalInterfaceGeo parent) {
         this.intFrame = parent;
     }
     
     /** The empty constructor */
-    public UnSelectAllCommand() {}
+    public DeSelectAllCommand() {}
     
 //*****************************************************************************
 	
@@ -55,7 +55,7 @@ public class UnSelectAllCommand implements Command {
     {
     	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
     	((InsaneInterface)intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdSelect_msg12"));
-    	intFrame.getView().getController().unSelectAll();
+    	intFrame.getView().getController().deSelectAll();
     	intFrame.getView().getDrawingArea().repaint();
     }
 	

@@ -53,7 +53,6 @@ public class BMatrixCommand implements Command {
     }
 	
 	/** {@inheritDoc} */
-	@Override
     public void execute() {
 		this.parent = (InternalInterfaceLearn) parent.getOwner().getDesktop().getSelectedFrame();
 		
@@ -79,12 +78,10 @@ public class BMatrixCommand implements Command {
 	}
     
 	/** {@inheritDoc} */
-	@Override
     public void undo() {
     }
     
 	/** {@inheritDoc} */
-	@Override
     public void redo() {
     }
 }

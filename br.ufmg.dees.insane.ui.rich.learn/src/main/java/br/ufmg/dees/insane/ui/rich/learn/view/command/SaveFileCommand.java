@@ -37,7 +37,6 @@ import javax.swing.JOptionPane;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
 import br.ufmg.dees.insane.ui.rich.learn.auxiliary.LearnFile;
-import br.ufmg.dees.insane.ui.rich.learn.controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
 import br.ufmg.dees.insane.ui.rich.learn.view.LearnViewState;
 
@@ -62,12 +61,10 @@ public class SaveFileCommand implements Command {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void execute() {
 		this.parent = (InternalInterfaceLearn) parent.getOwner().getDesktop().getSelectedFrame();
 		if (this.parent.isSaved()) {
 			save();
-			//parent.setTitle(fileChooser.getSelectedFile().getName().replaceAll(".learn", ""));
 			parent.getView().getViewState().setPath(fileChooser.getSelectedFile().getPath());
 			parent.getView().getViewState().setName(fileChooser.getSelectedFile().getName());
 		} else {
@@ -87,10 +84,8 @@ public class SaveFileCommand implements Command {
 			ObjectOutputStream stream = new ObjectOutputStream(serialStream);
 
 			LearnFile file = new LearnFile();
-			file.setModel(this.parent.getAssembler().getModel());
-			file.setPoints(((LearnController) this.parent.getView().getController()).getPoints());
+			file.setLearnModel(this.parent.getLearnModel());
 			file.setViewState((LearnViewState) this.parent.getView().getViewState());
-			file.setSolution(this.parent.getSolution());
 			
 			stream.writeObject(file);
 			serialStream.flush();
@@ -101,12 +96,10 @@ public class SaveFileCommand implements Command {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void undo() {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void redo() {
 	}
 }

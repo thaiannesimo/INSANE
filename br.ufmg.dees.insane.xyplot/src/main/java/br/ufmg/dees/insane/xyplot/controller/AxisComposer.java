@@ -543,7 +543,7 @@ public class AxisComposer implements Composable {
 
 	/** {@inheritDoc} */
 	@Override
-	public void unSelectAll() {
+	public void deSelectAll() {
 
 	}
 	

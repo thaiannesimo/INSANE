@@ -55,7 +55,6 @@ public class AddPointsCommand implements Command {
 	}    
 
 	/** {@inheritDoc} */
-	@Override
 	public void execute() {
 		this.parent = (InternalInterfaceLearn) parent.getOwner().getDesktop().getSelectedFrame();
 		Point2D worldPoint = parent.getView().getDrawingArea().getWorldPoint();
@@ -66,12 +65,10 @@ public class AddPointsCommand implements Command {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void undo() {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void redo() {
 	}
 }

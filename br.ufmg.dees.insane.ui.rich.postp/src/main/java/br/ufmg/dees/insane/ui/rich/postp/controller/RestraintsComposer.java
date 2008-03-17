@@ -304,7 +304,7 @@ public class RestraintsComposer implements Composable {
 
 	/** {@inheritDoc} */
 	@Override
-	public void unSelectAll() {
+	public void deSelectAll() {
 		// TODO Auto-generated method stub
 	}
 

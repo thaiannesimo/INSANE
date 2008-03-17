@@ -34,7 +34,6 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.ListIterator;
 
-import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.visualizable.DegenerationVisualizable;
@@ -42,8 +41,8 @@ import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.MarkDraw;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.femModel.element.Element;
+import br.ufmg.dees.insane.model.learn.LearnModel;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.IVector;
@@ -55,7 +54,7 @@ import br.ufmg.dees.insane.util.IVector;
  */	
 public class GaussComposer implements Composable {
 
-	private Assembler assembler;
+	private LearnModel learnModel;
 	private IView view;
 	private ArrayList<Draw> gaussMarks  = new ArrayList<Draw>();
 	private DegenerationVisualizable degenerationVisualizable;
@@ -63,26 +62,19 @@ public class GaussComposer implements Composable {
 
 	/**
 	 * The Constructor method for this class.
-	 */
-	public GaussComposer() {
-	}
-
-	/**
-	 * The Constructor method for this class.
 	 * @param view The view
-	 * @param assembler The assembler
+	 * @param learnModel The learnModel
 	 */
-	public GaussComposer(IView view, Assembler assembler) {
+	public GaussComposer(IView view, LearnModel learnModel) {
 		this.view = view;
-		this.assembler = assembler;
+		this.learnModel = learnModel;
 		this.degenerationVisualizable = view.getViewState().getDegenerationVisualizable();
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void compose() {
 		gaussMarks = new ArrayList<Draw>();
-		Iterator<Element> elms = ((FemModel) assembler.getModel()).getElementsList().iterator();
+		Iterator<Element> elms = learnModel.getFemModel().getElementsList().iterator();
 		while (elms.hasNext()) {
 			Element el = elms.next();
 			IVector coordsVector = el.getCartesianNodalCoordsVector(); 
@@ -128,7 +120,6 @@ public class GaussComposer implements Composable {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void draw(Graphics2D g) {
 		ListIterator<Draw> pts = gaussMarks.listIterator();
 		while (pts.hasNext()) {
@@ -158,7 +149,6 @@ public class GaussComposer implements Composable {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void select(Point p) {
 		if (degenerationVisualizable.isSelectable()) {
 			ListIterator<Draw> gaussDrawIt = gaussMarks.listIterator();
@@ -178,7 +168,6 @@ public class GaussComposer implements Composable {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void selectAll() {
 		ListIterator<Draw> pts = gaussMarks.listIterator();
 		while (pts.hasNext()) {
@@ -189,20 +178,17 @@ public class GaussComposer implements Composable {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public String getLabel() {
 		return GaussComposer.GAUSS_COMPOSER;
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public boolean contains(IPoint3d arg0) {
 		return false;
 	}
 
 	/** {@inheritDoc} */
-	@Override
-	public void unSelectAll() {
+	public void deSelectAll() {
 		ListIterator<Draw> pts = gaussMarks.listIterator();
 		while (pts.hasNext()) {
 			Draw draw = pts.next();
@@ -212,13 +198,11 @@ public class GaussComposer implements Composable {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public Visualizable getVisualizable() {
 		return degenerationVisualizable;
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void setVisualizable(Visualizable visualizable) {
 		this.degenerationVisualizable = (DegenerationVisualizable) visualizable;
 	}

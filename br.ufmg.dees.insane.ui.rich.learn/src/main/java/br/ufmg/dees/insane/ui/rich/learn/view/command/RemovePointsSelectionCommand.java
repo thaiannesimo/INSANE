@@ -48,20 +48,17 @@ public class RemovePointsSelectionCommand implements Command {
 	}    
 
 	/** {@inheritDoc} */
-	@Override
 	public void execute() {
 		this.parent = (InternalInterfaceLearn) parent.getOwner().getDesktop().getSelectedFrame();
-		((LearnController) parent.getView().getController()).unSelectAllPoints();
+		((LearnController) parent.getView().getController()).deSelectAllPoints();
 		parent.getView().getDrawingArea().repaint();
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void undo() {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void redo() {
 	}
 } 

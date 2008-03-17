@@ -23,52 +23,49 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-
 package br.ufmg.dees.insane.ui.rich.learn.view.command;
 
+import java.awt.Desktop;
+import java.io.IOException;
+import java.net.URISyntaxException;
+
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
-import br.ufmg.dees.insane.ui.rich.learn.view.learn_command.SolutionCommand;
 
 /**
- * PreviusStepCommand is a command for setting previus step of a Non-Linear Solution.
+ * HelpCommand is a command for openning the help.
  * @author Fernandez, Luiz Henrique & Pitangueira, Roque
  * @since January 2008
- */	
-public class PreviusStepCommand implements Command {
+ */
+public class HelpCommand implements Command {
 
-	private InternalInterfaceLearn parent;
-
-	/**
-	 * The Constructor method for this class.
-	 * @param parent A Internal Interface Learn.
+	/** 
+	 * Creates new HelpCommand.
+	 * @param parent The parent InsaneInterface
 	 */
-	public PreviusStepCommand(InternalInterfaceLearn parent) {
-		this.parent = parent;
-	}    
+	public HelpCommand(InternalInterfaceLearn parent) {
+
+	}  
 
 	/** {@inheritDoc} */
-	@Override
 	public void execute() {
-		if (parent.getCurrentStepField().getValue() > 0) {
-			parent.getCurrentStepField().setValue(parent.getCurrentStepField().getValue() - 1);
-			((StaticEquilibriumPath) parent.getSolution()).setCurrentStep(0);
-			((StaticEquilibriumPath) parent.getSolution()).setNumMaxSteps((int) parent.getCurrentStepField().getValue());
-			SolutionCommand solutionCmd = new SolutionCommand(parent);
-			solutionCmd.execute();
+		try {
+			Desktop desktop = Desktop.getDesktop();
+			desktop.browse(ClassLoader.getSystemResource("docbook/learnHelp/LearnHelp.html").toURI());
+		} catch (IOException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		} catch (URISyntaxException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
 		}
 	}
 
 	/** {@inheritDoc} */
-	@Override
-	public void redo() {
-		// TODO Auto-generated method stub
+	public void undo() {
 	}
 
 	/** {@inheritDoc} */
-	@Override
-	public void undo() {
-		// TODO Auto-generated method stub
+	public void redo() {
 	}
 }

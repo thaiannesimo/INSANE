@@ -113,7 +113,7 @@ public class MakeHoleStage2Command implements Command, Cloneable {
     			
     			controller.renumElements();
     			controller.getModel().update();
-    			controller.unSelectAll();
+    			controller.deSelectAll();
     			selected.clear();
     			frame.addToUndo((Command)this.clone());
     			

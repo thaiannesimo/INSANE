@@ -96,7 +96,7 @@ public class AddPolyLineMouseCommand implements Command, Cloneable {
     public void execute()
     {
         // captura um ponto da �rea de desenho
-        controller.unSelectAll();
+        controller.deSelectAll();
         da.repaint();
         this.getPoint();
         

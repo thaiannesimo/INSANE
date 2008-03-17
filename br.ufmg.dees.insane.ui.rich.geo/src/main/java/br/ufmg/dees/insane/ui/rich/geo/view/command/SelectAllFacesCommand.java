@@ -67,7 +67,7 @@ public class SelectAllFacesCommand implements Command {
 	
     /** The undo method. */
     public void undo() {
-    	intFrame.getView().getController().unSelectAll();
+    	intFrame.getView().getController().deSelectAll();
     	intFrame.getView().getDrawingArea().repaint();
     }
     

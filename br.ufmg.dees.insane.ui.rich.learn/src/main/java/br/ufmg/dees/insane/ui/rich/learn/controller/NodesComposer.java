@@ -34,7 +34,6 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.ListIterator;
 
-import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.visualizable.VertexVisualizable;
@@ -42,6 +41,7 @@ import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.MarkDraw;
 import br.ufmg.dees.insane.model.femModel.node.Node;
+import br.ufmg.dees.insane.model.learn.LearnModel;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IPoint3d;
 
@@ -52,7 +52,7 @@ import br.ufmg.dees.insane.util.IPoint3d;
  */	
 public class NodesComposer implements Composable {
 
-	private Assembler assembler;
+	private LearnModel learnModel;
 	private IView view;
 	private ArrayList<Draw> nodes  = new ArrayList<Draw>();
 	private VertexVisualizable vertexVisualizable;
@@ -60,26 +60,19 @@ public class NodesComposer implements Composable {
 
 	/**
 	 * The Constructor method for this class.
-	 */
-	public NodesComposer() {
-	}
-
-	/**
-	 * The Constructor method for this class.
 	 * @param view The view
-	 * @param assembler The assembler
+	 * @param learnModel The learnModel
 	 */
-	public NodesComposer(IView view, Assembler assembler) { 
+	public NodesComposer(IView view, LearnModel learnModel) { 
 		this.view = view;
-		this.assembler = assembler;
+		this.learnModel = learnModel;
 		this.vertexVisualizable = view.getViewState().getVertexVisualizable();
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void compose() {
 		nodes = new ArrayList<Draw>();
-		Iterator<Node> it = assembler.getModel().getNodesList().iterator();
+		Iterator<Node> it = learnModel.getFemModel().getNodesList().iterator();
 		while (it.hasNext()) {
 			Node node = it.next();
 
@@ -115,7 +108,6 @@ public class NodesComposer implements Composable {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void draw(Graphics2D g) {
 		ListIterator<Draw> pts = nodes.listIterator();
 		while (pts.hasNext()) {
@@ -136,7 +128,6 @@ public class NodesComposer implements Composable {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void select(Point p) {
 		if (vertexVisualizable.isSelectable()) {
 			ListIterator<Draw> nodesDrawIt = nodes.listIterator();
@@ -156,7 +147,6 @@ public class NodesComposer implements Composable {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void selectAll() {
 		ListIterator<Draw> pts = nodes.listIterator();
 		while (pts.hasNext()) {
@@ -184,53 +174,18 @@ public class NodesComposer implements Composable {
 		return false;
 	}
 
-	/**
-	 * Return the assembler.
-	 * @return assembler The assembler
-	 */
-	public Assembler getAssembler() {
-		return assembler;
-	}
-
-	/**
-	 * Set the assembler.
-	 * @param assembler The assembler
-	 */
-	public void setAssembler(Assembler assembler) {
-		this.assembler = assembler;
-	}
-
-	/**
-	 * Return the view.
-	 * @return view The view
-	 */
-	public IView getView() {
-		return view;
-	}
-
-	/**
-	 * Set the view.
-	 * @param view The view
-	 */
-	public void setView(IView view) {
-		this.view = view;
-	}
-
 	/** {@inheritDoc} */
-	@Override
 	public String getLabel() {
 		return NodesComposer.NODES_COMPOSER;
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public boolean contains(IPoint3d arg0) {
 		return false;
 	}
 
 	/** {@inheritDoc} */
-	@Override
-	public void unSelectAll() {
+	public void deSelectAll() {
 		ListIterator<Draw> pts = nodes.listIterator();
 		while (pts.hasNext()) {
 			Draw draw = pts.next();
@@ -240,13 +195,11 @@ public class NodesComposer implements Composable {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public Visualizable getVisualizable() {
 		return vertexVisualizable;
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void setVisualizable(Visualizable visualizable) {
 		this.vertexVisualizable = (VertexVisualizable) visualizable;
 	}

@@ -59,7 +59,7 @@ public class SetHoleCirCommand implements Command {
 	/** Execute method.*/
 	public void execute() 
 	{
-		((GeoPrepController)this.intFrame.getView().getController()).unSelectAll();
+		((GeoPrepController)this.intFrame.getView().getController()).deSelectAll();
 		this.intFrame.getView().getDrawingArea().repaint();
 		
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());

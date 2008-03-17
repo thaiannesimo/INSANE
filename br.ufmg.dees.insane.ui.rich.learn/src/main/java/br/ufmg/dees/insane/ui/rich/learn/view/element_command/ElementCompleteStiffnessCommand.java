@@ -53,7 +53,6 @@ public class ElementCompleteStiffnessCommand implements Command {
     }
 
 	/** {@inheritDoc} */
-	@Override
     public void execute() {
 		this.parent = (InternalInterfaceLearn) parent.getOwner().getDesktop().getSelectedFrame();
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
@@ -77,12 +76,10 @@ public class ElementCompleteStiffnessCommand implements Command {
 	}
 
 	/** {@inheritDoc} */
-	@Override
     public void undo() {
     }
 
 	/** {@inheritDoc} */
-	@Override
     public void redo() {
     }
 }

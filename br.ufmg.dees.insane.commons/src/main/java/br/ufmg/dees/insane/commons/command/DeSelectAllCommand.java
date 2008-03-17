@@ -31,23 +31,23 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @version 16/08/2007
  */
-public class UnSelectAllCommand implements Command {
+public class DeSelectAllCommand implements Command {
 	
     private InternalInterface intFrame;
     
     /** Creates new UnSelectAllCommand.
 	 * @param parent The parent InternalInterface
 	 */   
-    public UnSelectAllCommand(InternalInterface parent) {
+    public DeSelectAllCommand(InternalInterface parent) {
         this.intFrame = parent;
     }
     
     /** The empty constructor. */
-    public UnSelectAllCommand() { }
+    public DeSelectAllCommand() { }
     
     /** {@inheritDoc} */
     public void execute() {
-    	intFrame.getView().getController().unSelectAll();
+    	intFrame.getView().getController().deSelectAll();
     	intFrame.getView().getDrawingArea().repaint();
     }
 	

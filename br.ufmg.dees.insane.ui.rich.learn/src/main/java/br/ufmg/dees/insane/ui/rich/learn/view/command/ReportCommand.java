@@ -54,7 +54,6 @@ public class ReportCommand implements Command {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void execute() {
 		this.parent = (InternalInterfaceLearn) parent.getOwner().getDesktop().getSelectedFrame();
 		if (parent.isSolved()) {
@@ -77,12 +76,10 @@ public class ReportCommand implements Command {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void redo() {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void undo() {
 	}
 }

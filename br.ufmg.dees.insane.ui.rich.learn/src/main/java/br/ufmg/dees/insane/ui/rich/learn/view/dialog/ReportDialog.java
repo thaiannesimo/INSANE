@@ -53,7 +53,6 @@ import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.element.FrameElement;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.persistence.learnPersistence.LearnPersistenceAsXML;
-import br.ufmg.dees.insane.ui.rich.learn.controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
 
 /**
@@ -70,7 +69,7 @@ public class ReportDialog extends JDialog implements ActionListener {
 	private final HashMap<String, Object> elementsHideData = new HashMap<String, Object>();
 	private final HashMap<String, Object> pointsShowData = new HashMap<String, Object>();
 	private final HashMap<String, Object> pointsHideData = new HashMap<String, Object>();
-	
+
 	private final JPanel mainPanel = new JPanel();
 	private final JCheckBox constitutiveMatrixCheckBox = new JCheckBox();
 	private final JCheckBox derivedShapeFunctionsCheckBox = new JCheckBox();
@@ -131,7 +130,7 @@ public class ReportDialog extends JDialog implements ActionListener {
 	 * The method initializes the Element list.
 	 */
 	private void initElementsList() {
-		ListIterator<Element> elementsIt = ((LearnController) parent.getView().getController()).getAssembler().getModel().getElementsList().listIterator();
+		ListIterator<Element> elementsIt = parent.getLearnModel().getFemModel().getElementsList().listIterator();
 		while (elementsIt.hasNext()) {
 			Element element = elementsIt.next();
 			elementsShowListModel.addElement(bundle.getString("uiMsgElement") + " " + element.getLabel());
@@ -143,14 +142,14 @@ public class ReportDialog extends JDialog implements ActionListener {
 	 * The method initializes the Points list.
 	 */
 	private void initPointsList() {
-		ListIterator<Node> nodesIt = ((LearnController) parent.getView().getController()).getAssembler().getModel().getNodesList().listIterator();
+		ListIterator<Node> nodesIt = parent.getLearnModel().getFemModel().getNodesList().listIterator();
 		while (nodesIt.hasNext()) {
 			Node node = nodesIt.next();
 			pointsShowListModel.addElement(bundle.getString("uiMsgNode") + " " + node.getLabel());
 			pointsShowData.put(bundle.getString("uiMsgNode") + " " + node.getLabel(), node);
 		}
-		
-		Iterator<Element> elementsIt = ((LearnController) parent.getView().getController()).getAssembler().getModel().getElementsList().iterator();
+
+		Iterator<Element> elementsIt = parent.getLearnModel().getFemModel().getElementsList().iterator();
 		while (elementsIt.hasNext()) {
 			Element element = elementsIt.next();
 			Iterator<Degeneration> ipts = element.getDegenerations().iterator();
@@ -160,12 +159,16 @@ public class ReportDialog extends JDialog implements ActionListener {
 				pointsShowData.put(bundle.getString("uiMsgGauss") + " " + ip.getLabel() + " \u2192 " + "Elem. " + element.getLabel(), ip);
 			}
 		}
-		
-		ListIterator<Vertex> pointsIt = ((LearnController) parent.getView().getController()).getPoints().listIterator();
-		while (pointsIt.hasNext()) {
-			Vertex point = pointsIt.next();
-			pointsShowListModel.addElement(point.getId());
-			pointsShowData.put(point.getId(), point);
+
+		elementsIt = parent.getLearnModel().getFemModel().getElementsList().iterator();
+		while (elementsIt.hasNext()) {
+			Element element = elementsIt.next();
+			ListIterator<Vertex> pointsIt = parent.getLearnModel().getElementValues(element).getPoints().listIterator();
+			while (pointsIt.hasNext()) {
+				Vertex point = pointsIt.next();
+				pointsShowListModel.addElement(point.getId());
+				pointsShowData.put(point.getId(), point);
+			}
 		}
 	}
 
@@ -312,19 +315,19 @@ public class ReportDialog extends JDialog implements ActionListener {
 		transformationMatrixCheckBox.setSelected(true);
 		reportPanel.add(transformationMatrixCheckBox);
 		transformationMatrixCheckBox.setBounds(20, 280, 180, 23);
-		
+
 		localStiffnessCheckBox.setText(bundle.getString("uiLocalStiffnessReport"));
 		localStiffnessCheckBox.setSelected(true);
 		reportPanel.add(localStiffnessCheckBox);
 		localStiffnessCheckBox.setBounds(20, 300, 180, 23);
 
-		if (!(((LearnController) parent.getView().getController()).getAssembler().getModel().getElementsList().get(0) instanceof FrameElement)) {
+		if (!(parent.getLearnModel().getFemModel().getElementsList().get(0) instanceof FrameElement)) {
 			transformationMatrixCheckBox.setEnabled(false);
 			transformationMatrixCheckBox.setSelected(false);
 			localStiffnessCheckBox.setEnabled(false);
 			localStiffnessCheckBox.setSelected(false);
 		}
-		
+
 		elementStiffnessMatrixCheckBox.setText(bundle.getString("uiElementStiffnessReport"));
 		elementStiffnessMatrixCheckBox.setSelected(true);
 		reportPanel.add(elementStiffnessMatrixCheckBox);
@@ -374,7 +377,7 @@ public class ReportDialog extends JDialog implements ActionListener {
 		mainPanel.add(buttonPanel);
 		buttonPanel.setBounds(0, 460, 570, 40);
 	}
-	
+
 	/**
 	 * The method that shows the dialog.
 	 */
@@ -421,7 +424,7 @@ public class ReportDialog extends JDialog implements ActionListener {
 				hideData = pointsHideData;
 				showData = pointsShowData;
 			}
-			
+
 			for (int i = 0; i < listShow.getSelectedValues().length; i++) {
 				hideData.put("" + listShow.getSelectedValues()[i], showData.get(listShow.getSelectedValues()[i]));
 				listHideModel.addElement(listShow.getSelectedValues()[i]);
@@ -481,7 +484,7 @@ public class ReportDialog extends JDialog implements ActionListener {
 					return;
 				}
 			}
-			
+
 			if (validFile) {
 				ArrayList<Element> elementToReport = new ArrayList<Element>();
 				Iterator<Object> elmIt = elementsShowData.values().iterator();
@@ -489,25 +492,25 @@ public class ReportDialog extends JDialog implements ActionListener {
 					Element element = (Element) elmIt.next();
 					elementToReport.add(element);
 				}
-				
+
 				ArrayList<Object> pointsToReport = new ArrayList<Object>();
 				Iterator<Object> pointsIt = pointsShowData.values().iterator();
 				while (pointsIt.hasNext()) {
 					Object point = pointsIt.next();
 					pointsToReport.add(point);
 				}
-				
+
 				LearnPersistenceAsXML learnPersist = new LearnPersistenceAsXML();
-				learnPersist.setElementsData(((LearnController) parent.getView().getController()).getElementsData());
+				//learnPersist.setElementsData(((LearnController) parent.getView().getController()).getElementsData());
 				learnPersist.setElementsToReport(elementToReport);
 				learnPersist.setPointsToReport(pointsToReport);
-				learnPersist.setAssembler(((LearnController) parent.getView().getController()).getAssembler());
-				
+				learnPersist.setAssembler(parent.getLearnModel().getAssembler());
+
 				learnPersist.setReportNodeEquations(nodeEquationsCheckBox.isSelected());
 				learnPersist.setReportDisplacements(displacementsCheckBox.isSelected());
 				learnPersist.setReportStrain(strainCheckBox.isSelected());
 				learnPersist.setReportStress(stressCheckBox.isSelected());
-				
+
 				learnPersist.setReportShapeFunctions(shapeFunctionsCheckBox.isSelected());
 				learnPersist.setReportDerivedShapeFunctions(derivedShapeFunctionsCheckBox.isSelected());
 				learnPersist.setReportConstitutiveMatrix(constitutiveMatrixCheckBox.isSelected());
@@ -518,14 +521,14 @@ public class ReportDialog extends JDialog implements ActionListener {
 				learnPersist.setReportElementLocalStiffness(localStiffnessCheckBox.isSelected());
 				learnPersist.setReportElementStiffness(elementStiffnessMatrixCheckBox.isSelected());
 				learnPersist.setReportElementEquilibrium(elementEquilibriumCheckBox.isSelected());
-				
+
 				learnPersist.setReportModelStiffness(modelStiffnessMatrixCheckBox.isSelected());
 				learnPersist.setReportModelEquilibrium(modelEquilibriumCheckBox.isSelected());
-				
+
 				learnPersist.fillFileFromModelOutputData();
-				
+
 				learnPersist.serializeTreeIntoXMLDocument(fileChooser.getSelectedFile().toString());
-				
+
 				this.setVisible(false);
 				this.dispose();
 			}
@@ -533,6 +536,6 @@ public class ReportDialog extends JDialog implements ActionListener {
 			this.setVisible(false);
 			this.dispose();
 		}
-		
+
 	}
 }

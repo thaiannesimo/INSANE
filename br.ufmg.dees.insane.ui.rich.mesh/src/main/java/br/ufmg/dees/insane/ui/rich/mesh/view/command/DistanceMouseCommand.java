@@ -77,7 +77,7 @@ public class DistanceMouseCommand implements Command, Cloneable {
 		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 
 		// remove as marcas de selecao
-		controller.unSelectAll();
+		controller.deSelectAll();
 
 		// contador de cliques do mouse
 		clicks++;

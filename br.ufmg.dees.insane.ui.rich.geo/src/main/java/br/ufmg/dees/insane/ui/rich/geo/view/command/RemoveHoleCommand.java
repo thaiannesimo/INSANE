@@ -82,7 +82,7 @@ public class RemoveHoleCommand implements Command, Cloneable {
     	this.controller = (GeoPrepController)this.intFrame.getView().getController();
     	this.state = (PrepViewState)this.intFrame.getView().getViewState();
 
-    	controller.unSelectAll();
+    	controller.deSelectAll();
     	
     	state.getVertexVisualizable().setSelectable(false);
     	state.getEdgeVisualizable().setSelectable(false);

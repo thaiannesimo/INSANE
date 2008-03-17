@@ -32,7 +32,6 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.ListIterator;
 
-import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.visualizable.NodalLoadVisualizable;
@@ -40,6 +39,7 @@ import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.NodalLoadDraw;
 import br.ufmg.dees.insane.model.femModel.node.Node;
+import br.ufmg.dees.insane.model.learn.LearnModel;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.pointValues.PointValues;
 
@@ -51,34 +51,27 @@ import br.ufmg.dees.insane.util.pointValues.PointValues;
 public class NodalLoadsComposer implements Composable {
 
 	private IView view;
-	private Assembler assembler;
+	private LearnModel learnModel;
 	private NodalLoadVisualizable nodalLoadVisualizable;
 	private ArrayList<Draw> nodalLoadsDraw = new ArrayList<Draw>();
 	public static final String NODAL_LOADS_COMPOSER = "NODAL_LOADS_COMPOSER";
 
 	/**
 	 * The Constructor method for this class.
-	 */
-	public NodalLoadsComposer() {
-	}
-
-	/**
-	 * The Constructor method for this class.
 	 * @param view The view
-	 * @param assembler The assembler
+	 * @param learnModel The learnModel
 	 */
-	public NodalLoadsComposer(IView view, Assembler assembler) {
+	public NodalLoadsComposer(IView view, LearnModel learnModel) {
 		this.view = view;
 		this.nodalLoadVisualizable = view.getViewState().getNodalLoadVisualizable();
-		this.assembler = assembler;
+		this.learnModel = learnModel;
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void compose() {
 		nodalLoadsDraw = new ArrayList<Draw>();
 
-		Iterator<Node> it = this.assembler.getModel().getNodesList().iterator();
+		Iterator<Node> it = this.learnModel.getFemModel().getNodesList().iterator();
 		while (it.hasNext()) {
 			Node node = it.next();
 			PointValues pv = node.getNodeValues(Node.DUAL_VARIABLE);
@@ -183,7 +176,6 @@ public class NodalLoadsComposer implements Composable {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void draw(Graphics2D g) {
 		ListIterator<Draw> sts = nodalLoadsDraw.listIterator();
 		while (sts.hasNext()) { 
@@ -202,40 +194,33 @@ public class NodalLoadsComposer implements Composable {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void select(Point arg0) {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void selectAll() {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public String getLabel() {
 		return NodalLoadsComposer.NODAL_LOADS_COMPOSER;
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public boolean contains(IPoint3d arg0) {
 		return false;
 	}
 
 	/** {@inheritDoc} */
-	@Override
-	public void unSelectAll() {
+	public void deSelectAll() {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public Visualizable getVisualizable() {
 		return nodalLoadVisualizable;
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void setVisualizable(Visualizable visualizable) {
 		this.nodalLoadVisualizable = (NodalLoadVisualizable) visualizable;
 	}

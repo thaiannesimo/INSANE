@@ -61,7 +61,7 @@ public class SelectAllCommand implements Command {
 	
     public void undo()
     {
-    	intFrame.getView().getController().unSelectAll();
+    	intFrame.getView().getController().deSelectAll();
     	intFrame.getView().getDrawingArea().repaint();
     }
     

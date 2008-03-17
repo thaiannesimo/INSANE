@@ -69,8 +69,8 @@ public class ModelReducedForcesDialog {
 	private void execute() {
 		IVector fe = null;
 		try {
-			fe = parent.getAssembler().getNp();
-			fe.add(parent.getAssembler().getEp());
+			fe = parent.getLearnModel().getAssembler().getNp();
+			fe.add(parent.getLearnModel().getAssembler().getEp());
 		} catch (MismatchedSizeException e) {
 			e.printStackTrace();
 		} catch (Exception e) {

@@ -32,7 +32,6 @@ import java.awt.geom.Point2D;
 import java.util.ArrayList;
 import java.util.ListIterator;
 
-import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.visualizable.ElementLoadVisualizable;
@@ -46,6 +45,7 @@ import br.ufmg.dees.insane.model.femModel.load.LoadCombination;
 import br.ufmg.dees.insane.model.femModel.load.Loading;
 import br.ufmg.dees.insane.model.femModel.load.PointLoad;
 import br.ufmg.dees.insane.model.femModel.node.Node;
+import br.ufmg.dees.insane.model.learn.LearnModel;
 import br.ufmg.dees.insane.parser.parserValues.ParserElementAreaValue;
 import br.ufmg.dees.insane.parser.parserValues.ParserElementLineValue;
 import br.ufmg.dees.insane.parser.parserValues.ParserElementVolumeValue;
@@ -63,37 +63,30 @@ public class ElementLoadsComposer implements Composable {
 
 	private IView view;
 	private ArrayList<Draw> elementValuesDraw = new ArrayList<Draw>();
-	private Assembler assembler;
+	private LearnModel learnModel;
 	private ElementLoadVisualizable elementLoadVisualizable;
 	public static final String ELEMENT_LOAD_COMPOSER = "ELEMENT_LOAD_COMPOSER";
 
 	/**
 	 * The Constructor method for this class.
-	 */
-	public ElementLoadsComposer() {
-	}
-
-	/**
-	 * The Constructor method for this class.
 	 * @param view The view
-	 * @param assembler The assembler
+	 * @param learnModel The learnModel
 	 */
-	public ElementLoadsComposer(IView view, Assembler assembler) {
+	public ElementLoadsComposer(IView view, LearnModel learnModel) {
 		this.view = view;
-		this.assembler = assembler;
+		this.learnModel = learnModel;
 		this.elementLoadVisualizable = view.getViewState().getElementLoadVisualizable();
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void compose() {
 		elementValuesDraw = new ArrayList<Draw>();
-		LoadCombination loadComb = assembler.getModel().getLoadCombination(assembler.getModel().getCurrentLoadCombination());
+		LoadCombination loadComb = learnModel.getFemModel().getLoadCombination(learnModel.getFemModel().getCurrentLoadCombination());
 		for (int i = 0; i < loadComb.getNumberOfLoadCases(); i++) {
 			LoadCase loadCase = loadComb.getLoadCasesList().get(i);
 
 			String loadCaseLabel = loadCase.getLabel();
-			Loading loading = assembler.getModel().getLoading(loadCaseLabel);
+			Loading loading = learnModel.getFemModel().getLoading(loadCaseLabel);
 
 			//Fill the elements point dual variable
 			for (int j = 0; j < loading.getElmPointLoads().keySet().size(); j++) {
@@ -326,7 +319,6 @@ public class ElementLoadsComposer implements Composable {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void draw(Graphics2D g) {
 		ListIterator<Draw> evd = elementValuesDraw.listIterator();
 		while (evd.hasNext()) {
@@ -336,41 +328,34 @@ public class ElementLoadsComposer implements Composable {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void select(Point p) {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void selectAll() {
 		// TODO Auto-generated method stub
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public String getLabel() {
 		return ElementLoadsComposer.ELEMENT_LOAD_COMPOSER;
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public boolean contains(IPoint3d arg0) {
 		return false;
 	}
 
 	/** {@inheritDoc} */
-	@Override
-	public void unSelectAll() {
+	public void deSelectAll() {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public Visualizable getVisualizable() {
 		return elementLoadVisualizable;
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void setVisualizable(Visualizable visualizable) {
 		this.elementLoadVisualizable = (ElementLoadVisualizable) visualizable;
 	}

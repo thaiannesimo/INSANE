@@ -32,7 +32,6 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.ListIterator;
 
-import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.visualizable.FaceVisualizable;
@@ -42,6 +41,7 @@ import br.ufmg.dees.insane.draw.ElementDraw;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
+import br.ufmg.dees.insane.model.learn.LearnModel;
 import br.ufmg.dees.insane.util.IPoint3d;
 
 /**
@@ -51,7 +51,7 @@ import br.ufmg.dees.insane.util.IPoint3d;
  */	
 public class ElementsComposer implements Composable {
 
-	private Assembler assembler;
+	private LearnModel learnModel;
 	private IView view;
 	private ArrayList<Draw> elements  = new ArrayList<Draw>();
 	private FaceVisualizable faceVisualizable;
@@ -59,28 +59,21 @@ public class ElementsComposer implements Composable {
 
 	/**
 	 * The Constructor method for this class.
-	 */
-	public ElementsComposer() {
-	}
-
-	/**
-	 * The Constructor method for this class.
 	 * @param view The view
-	 * @param assembler The assembler
+	 * @param learnModel The learnModel
 	 */
-	public ElementsComposer(IView view, Assembler assembler) {
+	public ElementsComposer(IView view, LearnModel learnModel) {
 		this.view = view;
-		this.assembler = assembler; 
+		this.learnModel = learnModel; 
 		this.faceVisualizable = view.getViewState().getFaceVisualizable();
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void compose() {
 		elements = new ArrayList<Draw>();
 
 		Element element;
-		Iterator<Element> it = assembler.getModel().getElementsList().iterator();
+		Iterator<Element> it = learnModel.getFemModel().getElementsList().iterator();
 		while (it.hasNext()) {
 			element = it.next();
 			Iterator<ElementNode> incid = element.getIncidence().iterator();
@@ -102,7 +95,6 @@ public class ElementsComposer implements Composable {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void draw(Graphics2D g) {
 		ListIterator<Draw> elms = elements.listIterator();
 		while (elms.hasNext()) {
@@ -121,43 +113,9 @@ public class ElementsComposer implements Composable {
 			}
 			ed.draw(g);
 		}
-
-	}
-
-	/**
-	 * Return the assembler.
-	 * @return assembler The assembler
-	 */
-	public Assembler getAssembler() {
-		return assembler;
-	}
-
-	/**
-	 * Set the assembler.
-	 * @param assembler The assembler
-	 */
-	public void setAssembler(Assembler assembler) {
-		this.assembler = assembler;
-	}
-
-	/**
-	 * Return the view.
-	 * @return view The view
-	 */
-	public IView getView() {
-		return view;
-	}
-
-	/**
-	 * Set the view.
-	 * @param view The view
-	 */
-	public void setView(IView view) {
-		this.view = view;
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void select(Point p) {
 		if (faceVisualizable.isSelectable()) {
 			ListIterator<Draw> elmsDrawIt = elements.listIterator();
@@ -177,7 +135,6 @@ public class ElementsComposer implements Composable {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void selectAll() {
 		ListIterator<Draw> elms = elements.listIterator();
 		while (elms.hasNext()) {
@@ -206,7 +163,6 @@ public class ElementsComposer implements Composable {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public boolean contains(IPoint3d p3d) {
 		Point p = view.getDrawingArea().getViewPoint(p3d);
 
@@ -221,14 +177,12 @@ public class ElementsComposer implements Composable {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public String getLabel() {
 		return ElementsComposer.ELEMENTS_COMPOSER;
 	}
 
 	/** {@inheritDoc} */
-	@Override
-	public void unSelectAll() {
+	public void deSelectAll() {
 		ListIterator<Draw> elms = elements.listIterator();
 		while (elms.hasNext()) {
 			Draw draw = elms.next();
@@ -238,14 +192,12 @@ public class ElementsComposer implements Composable {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public Visualizable getVisualizable() {
 		// TODO Auto-generated method stub
 		return faceVisualizable;
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void setVisualizable(Visualizable visualizable) {
 		this.faceVisualizable = (FaceVisualizable) visualizable;
 		

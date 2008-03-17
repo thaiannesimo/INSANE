@@ -116,12 +116,12 @@ public abstract class Controller {
 	}
 
 	/**
-	 * Unselects all draw in the draws list.
+	 * Deselects all draw in the draws list.
 	 */
-	public void unSelectAll() {
+	public void deSelectAll() {
 		Iterator<Composable> it = this.composers.iterator();
 		while (it.hasNext()) {
-			it.next().unSelectAll();
+			it.next().deSelectAll();
 		}
 	}
 

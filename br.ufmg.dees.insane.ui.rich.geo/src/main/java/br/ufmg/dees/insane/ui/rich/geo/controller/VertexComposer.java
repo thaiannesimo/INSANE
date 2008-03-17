@@ -193,7 +193,7 @@ public class VertexComposer implements Composable {
 // ****************************************************************************
 
 	/** {@inheritDoc} */
-	public void unSelectAll() {
+	public void deSelectAll() {
 		ArrayList<Object> selections = this.view.getController().getSelection();
 
 		ListIterator<Draw> pts = pointsDrawList.listIterator();

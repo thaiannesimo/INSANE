@@ -141,7 +141,7 @@ public class ShowOnlyCommand implements Command {
         	}
         	
         	//------------------------------------------------------------------
-    		controller.unSelectAll();
+    		controller.deSelectAll();
     		controller.getModel().update();
     		da.repaint();
     		selected.clear();

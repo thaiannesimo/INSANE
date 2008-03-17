@@ -310,7 +310,7 @@ public class ElementPointLoadsComposer implements Composable {
 // ****************************************************************************
 
 	/** {@inheritDoc} */
-	public void unSelectAll() {
+	public void deSelectAll() {
 	}
 
 // ****************************************************************************

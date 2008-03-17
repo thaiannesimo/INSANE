@@ -51,13 +51,12 @@ public class NodeByNodeEquationsCommand implements Command {
     }
 
 	/** {@inheritDoc} */
-	@Override
     public void execute() {
 		this.parent = (InternalInterfaceLearn) parent.getOwner().getDesktop().getSelectedFrame();
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
 		
 		if (((LearnController) parent.getView().getController()).getNodesSelection().size() > 0) {
-			parent.getAssembler().numberEquations(((LearnController) parent.getView().getController()).getNodesSelection());
+			parent.getLearnModel().getAssembler().numberEquations(((LearnController) parent.getView().getController()).getNodesSelection());
 			parent.getView().getController().compose();
 			parent.getView().getDrawingArea().repaint();
 			((InsaneInterface) parent.getOwner()).getStatusBar().addText(bundle.getString("uiMsgCommand"));
@@ -69,12 +68,10 @@ public class NodeByNodeEquationsCommand implements Command {
 	}
 
 	/** {@inheritDoc} */
-	@Override
     public void undo() {
     }
 
 	/** {@inheritDoc} */
-	@Override
     public void redo() {
     }
 }

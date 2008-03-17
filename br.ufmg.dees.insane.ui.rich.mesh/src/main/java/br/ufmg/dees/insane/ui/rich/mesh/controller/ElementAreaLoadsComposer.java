@@ -316,7 +316,7 @@ public class ElementAreaLoadsComposer implements Composable {
 // ****************************************************************************
 
 	/** {@inheritDoc} */
-	public void unSelectAll() {
+	public void deSelectAll() {
 	}
 
 // ****************************************************************************

@@ -127,7 +127,7 @@ public class StretchStage1Command implements Command , Cloneable {
     	// Indica��o do ponto base
     	else if (clicks == 2)
     	{
-    		controller.unSelectAll();
+    		controller.deSelectAll();
     		p3d1 = new IPoint3d(da.getWorldPoint());
     		Point p = da.getViewPoint();
     		controller.select(p);
@@ -181,7 +181,7 @@ public class StretchStage1Command implements Command , Cloneable {
     		da.setMovedCommand(null);
 			da.setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
     		da.repaint();
-			controller.unSelectAll();
+			controller.deSelectAll();
     		clicks = 0;
 			controller.getModel().update();
         	frame.addToUndo((Command)this.clone());
@@ -195,7 +195,7 @@ public class StretchStage1Command implements Command , Cloneable {
     {
 		Toolkit.getDefaultToolkit().beep();
 		frame.getStatusBar().addText(bundle.getString("cmdStretch_msg0"));
-		controller.unSelectAll();
+		controller.deSelectAll();
 		clicks = 0;
     }    
     

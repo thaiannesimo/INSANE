@@ -405,7 +405,7 @@ public class NodalLoadsComposer implements Composable {
 
 	/** {@inheritDoc} */
 	@Override
-	public void unSelectAll() {
+	public void deSelectAll() {
 		// TODO Auto-generated method stub
 	}
 

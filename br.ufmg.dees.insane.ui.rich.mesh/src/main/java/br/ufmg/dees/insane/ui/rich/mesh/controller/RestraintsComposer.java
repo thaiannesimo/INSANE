@@ -158,7 +158,7 @@ public class RestraintsComposer implements Composable {
 // ****************************************************************************
 
 	/** {@inheritDoc} */
-	public void unSelectAll() {
+	public void deSelectAll() {
 	}
 
 // ****************************************************************************

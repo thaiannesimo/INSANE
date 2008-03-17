@@ -230,7 +230,7 @@ public class SequenceComposer implements Composable {
 
 	/** {@inheritDoc} */
 	@Override
-	public void unSelectAll() {
+	public void deSelectAll() {
 	}
 
 	/**

@@ -60,7 +60,7 @@ public class SelectAllVertexCommand implements Command {
     	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
     	((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdSelect_msg11"));
     	
-    	intFrame.getView().getController().unSelectAll();
+    	intFrame.getView().getController().deSelectAll();
     	intFrame.getView().getDrawingArea().repaint();
     	
     	((MeshPrepController) intFrame.getView().getController()).selectAllVertex();
@@ -71,7 +71,7 @@ public class SelectAllVertexCommand implements Command {
 	
     /** The undo method. */ 
     public void undo() {
-    	intFrame.getView().getController().unSelectAll();
+    	intFrame.getView().getController().deSelectAll();
     	intFrame.getView().getDrawingArea().repaint();
     }
     

@@ -99,13 +99,13 @@ public class RemoveBoundaryCommand implements Command, Cloneable {
 			intFrame.updateMapMenuAndBar();
 			frame.getStatusBar().addText(bundle.getString("cmdMakeBoundary_msg2"));
 			frame.addToUndo((Command) this.clone());
-			controller.unSelectAll();
+			controller.deSelectAll();
 			controller.getMeshModel().update();
 		} else {
 			String msg = bundle.getString("cmdMakeBoundary_msg0");
 			JOptionPane.showMessageDialog(null, msg,
 					bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
-			controller.unSelectAll();
+			controller.deSelectAll();
 			da.repaint();
 		}
     }

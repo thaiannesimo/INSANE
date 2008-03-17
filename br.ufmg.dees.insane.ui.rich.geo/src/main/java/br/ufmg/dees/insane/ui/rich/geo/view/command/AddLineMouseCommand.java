@@ -105,7 +105,7 @@ public class AddLineMouseCommand implements Command, Cloneable {
         this.removedVertex = new ArrayList<Vertex>();
        
         // captura um ponto da �rea de desenho
-        controller.unSelectAll();
+        controller.deSelectAll();
         da.repaint();
         this.getPoint();
         

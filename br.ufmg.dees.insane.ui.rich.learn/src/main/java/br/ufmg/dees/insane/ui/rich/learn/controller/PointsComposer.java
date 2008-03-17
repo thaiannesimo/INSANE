@@ -33,7 +33,6 @@ import java.awt.geom.Point2D;
 import java.util.ArrayList;
 import java.util.ListIterator;
 
-import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.visualizable.VertexVisualizable;
@@ -41,6 +40,8 @@ import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.MarkDraw;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
+import br.ufmg.dees.insane.model.femModel.element.Element;
+import br.ufmg.dees.insane.model.learn.LearnModel;
 import br.ufmg.dees.insane.ui.rich.learn.view.LearnViewState;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IPoint3d;
@@ -52,7 +53,7 @@ import br.ufmg.dees.insane.util.IPoint3d;
  */	
 public class PointsComposer implements Composable {
 
-	private Assembler assembler;
+	private LearnModel learnModel;
 	private IView view;
 	private ArrayList<Draw> points  = new ArrayList<Draw>();
 	public static final String POINTS_COMPOSER = "POINTS_COMPOSER";
@@ -60,43 +61,41 @@ public class PointsComposer implements Composable {
 
 	/**
 	 * The Constructor method for this class.
-	 */
-	public PointsComposer() {
-	}
-
-	/**
-	 * The Constructor method for this class.
 	 * @param view The view
-	 * @param assembler The assembler
+	 * @param learnModel The learnModel
 	 */
-	public PointsComposer(IView view, Assembler assembler) {
+	public PointsComposer(IView view, LearnModel learnModel) {
 		this.view = view;
-		this.assembler = assembler;
+		this.learnModel = learnModel;
 		this.vertexVisualizable = ((LearnViewState) view.getViewState()).getPointVisualizable();
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void compose() {
 		points = new ArrayList<Draw>();
-		ListIterator<Vertex> it = ((LearnController) view.getController()).getPoints().listIterator();
-		while (it.hasNext()) {
-			Vertex point = it.next();
-			
-			MarkDraw draw = new MarkDraw();
-			if (view.getController().getSelection().contains(point)) {
-				draw.setSelected(true);
-			}
-			draw.setLocation(transform(point.getCoords()));
-		    draw.setLabel(point.getId());
-		    draw.setRepresents(point);
+		ListIterator<Element> elmIt = learnModel.getFemModel().getElementsList().listIterator();
+		while (elmIt.hasNext()) {
+			Element element = elmIt.next();
+			ListIterator<Vertex> pointsIt = learnModel.getElementValues(element).getPoints().listIterator();
+			while (pointsIt.hasNext()) {
+				Vertex point = pointsIt.next();
+				
+				MarkDraw draw = new MarkDraw();
+				if (view.getController().getSelection().contains(point)) {
+					draw.setSelected(true);
+				}
+				draw.setLocation(transform(point.getCoords()));
+			    draw.setLabel(point.getId());
+			    draw.setRepresents(point);
 
-			points.add(draw);	
+				points.add(draw);	
+			}
+			
 		}
+		
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void draw(Graphics2D g) {
 		ListIterator<Draw> pts = points.listIterator();
 		while (pts.hasNext()) {
@@ -114,7 +113,6 @@ public class PointsComposer implements Composable {
 		    
 			pd.draw(g);
 		}
-
 	}
 	
 	/**
@@ -138,7 +136,6 @@ public class PointsComposer implements Composable {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void select(Point p) {
 		if (vertexVisualizable.isSelectable()) {
 			ListIterator<Draw> nodesDrawIt = points.listIterator();
@@ -158,7 +155,6 @@ public class PointsComposer implements Composable {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void selectAll() {
 		ListIterator<Draw> pts = points.listIterator();
 		while (pts.hasNext()) {
@@ -186,53 +182,18 @@ public class PointsComposer implements Composable {
 		return false;
 	}
 
-	/**
-	 * Return the assembler.
-	 * @return assembler The assembler
-	 */
-	public Assembler getAssembler() {
-		return assembler;
-	}
-
-	/**
-	 * Set the assembler.
-	 * @param assembler The assembler
-	 */
-	public void setAssembler(Assembler assembler) {
-		this.assembler = assembler;
-	}
-
-	/**
-	 * Return the view.
-	 * @return view The view
-	 */
-	public IView getView() {
-		return view;
-	}
-
-	/**
-	 * Set the view.
-	 * @param view The view
-	 */
-	public void setView(IView view) {
-		this.view = view;
-	}
-
 	/** {@inheritDoc} */
-	@Override
 	public String getLabel() {
 		return PointsComposer.POINTS_COMPOSER;
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public boolean contains(IPoint3d arg0) {
 		return false;
 	}
 
 	/** {@inheritDoc} */
-	@Override
-	public void unSelectAll() {
+	public void deSelectAll() {
 		ListIterator<Draw> pts = points.listIterator();
 		while (pts.hasNext()) {
 			Draw draw = pts.next();
@@ -242,13 +203,11 @@ public class PointsComposer implements Composable {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public Visualizable getVisualizable() {
 		return vertexVisualizable;
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void setVisualizable(Visualizable visualizable) {
 		this.vertexVisualizable = (VertexVisualizable) visualizable;
 		

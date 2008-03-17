@@ -57,7 +57,7 @@ public class SelectAllBoundariesCommand implements Command {
     	ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
     	((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdSelect_msg27"));
     	
-    	intFrame.getView().getController().unSelectAll();
+    	intFrame.getView().getController().deSelectAll();
     	intFrame.getView().getDrawingArea().repaint();
     	
     	((MeshPrepController) intFrame.getView().getController()).selectAllBoundaries();
@@ -68,7 +68,7 @@ public class SelectAllBoundariesCommand implements Command {
 	
     /** The undo method. */
     public void undo() {
-    	intFrame.getView().getController().unSelectAll();
+    	intFrame.getView().getController().deSelectAll();
     	intFrame.getView().getDrawingArea().repaint();
     }
     

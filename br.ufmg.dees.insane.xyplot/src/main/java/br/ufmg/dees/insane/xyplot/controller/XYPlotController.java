@@ -258,7 +258,7 @@ public class XYPlotController extends Controller {
 
 	/** {@inheritDoc} */
 	@Override
-	public void unSelectAll() {
+	public void deSelectAll() {
 	}
 
 	/** {@inheritDoc} */

@@ -96,7 +96,7 @@ public class ModelLoadingListDialog extends JDialog implements ActionListener {
 	public ModelLoadingListDialog(InternalInterfaceLearn parent) {
 		this.intFrame = parent;
 		this.frame = (InsaneInterface) intFrame.getOwner();
-		this.model = intFrame.getAssembler().getModel();
+		this.model = intFrame.getLearnModel().getAssembler().getModel();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
 		this.w = 440;
 		this.setTitle(bundle.getString("dlgLoading_msg0"));

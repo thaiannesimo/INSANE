@@ -159,7 +159,7 @@ public class MakeBoundaryCommand implements Command, Cloneable {
     		} else {
     			String msg = bundle.getString("cmdSelect_msg28");
     			JOptionPane.showMessageDialog(frame, msg, bundle.getString("dlgInfoMsg"), JOptionPane.INFORMATION_MESSAGE);
-    			controller.unSelectAll();
+    			controller.deSelectAll();
     			da.repaint();
     		}
     	} else {

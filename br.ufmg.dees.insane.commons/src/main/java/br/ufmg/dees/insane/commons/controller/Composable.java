@@ -66,9 +66,9 @@ public interface Composable {
 	public void selectAll();
 
 	/**
-	 * selects all the draw objects of the compose.
+	 * Deselects all the draw objects of the compose.
 	 */
-	public void unSelectAll();
+	public void deSelectAll();
 
 	/**
 	 * Verifies if any draw contains a given point.

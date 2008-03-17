@@ -51,7 +51,6 @@ public class SolutionCommand implements Command {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void execute() {
 		this.parent = (InternalInterfaceLearn) parent.getOwner().getDesktop().getSelectedFrame();
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
@@ -59,7 +58,7 @@ public class SolutionCommand implements Command {
 		((InsaneInterface) parent.getOwner()).getStatusBar().addText(bundle.getString("uiMsgProcessing"));
 		long startTime = System.currentTimeMillis();
 		try {
-			parent.getSolution().execute();
+			parent.getLearnModel().getSolution().execute();
 		} catch (Exception e) {
 			System.out.println("Exception occurred: " + e.getClass());
 		}
@@ -80,12 +79,10 @@ public class SolutionCommand implements Command {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void undo() {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void redo() {
 	}
 }

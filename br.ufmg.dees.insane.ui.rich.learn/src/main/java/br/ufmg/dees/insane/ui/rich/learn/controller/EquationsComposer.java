@@ -33,7 +33,6 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.ListIterator;
 
-import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.visualizable.NodalLoadVisualizable;
@@ -41,6 +40,7 @@ import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.NodalLoadDraw;
 import br.ufmg.dees.insane.model.femModel.node.Node;
+import br.ufmg.dees.insane.model.learn.LearnModel;
 import br.ufmg.dees.insane.ui.rich.learn.view.LearnViewState;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.pointValues.PointValues;
@@ -52,7 +52,7 @@ import br.ufmg.dees.insane.util.pointValues.PointValues;
  */	
 public class EquationsComposer implements Composable {
 
-	private Assembler assembler;
+	private LearnModel learnModel;
 	private IView view;
 	private ArrayList<Draw> equationsDraw  = new ArrayList<Draw>();
 	public static final String EQUATIONS_COMPOSER = "EQUATIONS_COMPOSER";
@@ -60,26 +60,19 @@ public class EquationsComposer implements Composable {
 
 	/**
 	 * The Constructor method for this class.
-	 */
-	public EquationsComposer() {
-	}
-
-	/**
-	 * The Constructor method for this class.
 	 * @param view The view
-	 * @param assembler The assembler
+	 * @param learnModel The learnModel
 	 */
-	public EquationsComposer(IView view, Assembler assembler) {
+	public EquationsComposer(IView view, LearnModel learnModel) {
 		this.view = view;
-		this.assembler = assembler; 
+		this.learnModel = learnModel; 
 		this.nodalLoadVisualizable = ((LearnViewState) view.getViewState()).getEquationsVisualizable();
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void compose() {
 		equationsDraw = new ArrayList<Draw>();
-		ArrayList<Node> nodes = ((LearnController) view.getController()).getAssembler().getModel().getNodesList();
+		ArrayList<Node> nodes = learnModel.getFemModel().getNodesList();
 
 		Iterator<Node> it = nodes.iterator();
 		while (it.hasNext()) {
@@ -171,7 +164,6 @@ public class EquationsComposer implements Composable {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void draw(Graphics2D g) {
 		ListIterator<Draw> sts = equationsDraw.listIterator();
 		while (sts.hasNext()) {
@@ -189,56 +181,33 @@ public class EquationsComposer implements Composable {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void select(Point arg0) {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void selectAll() {
 	}
 	
-	/**
-	 * Return the assembler.
-	 * @return assembler The assembler
-	 */
-	public Assembler getAssembler() {
-		return assembler;
-	}
-
-	/**
-	 * Set the assembler.
-	 * @param assembler The assembler
-	 */
-	public void setAssembler(Assembler assembler) {
-		this.assembler = assembler;
-	}
-
 	/** {@inheritDoc} */
-	@Override
 	public String getLabel() {
 		return EquationsComposer.EQUATIONS_COMPOSER;
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public boolean contains(IPoint3d arg0) {
 		return false;
 	}
 
 	/** {@inheritDoc} */
-	@Override
-	public void unSelectAll() {
+	public void deSelectAll() {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public Visualizable getVisualizable() {
 		return nodalLoadVisualizable;
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void setVisualizable(Visualizable visualizable) {
 		this.nodalLoadVisualizable = (NodalLoadVisualizable) visualizable;
 	}

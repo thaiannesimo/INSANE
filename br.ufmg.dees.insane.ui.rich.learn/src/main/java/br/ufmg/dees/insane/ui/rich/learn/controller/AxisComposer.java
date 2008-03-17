@@ -54,12 +54,6 @@ public class AxisComposer implements Composable {
 
 	/**
 	 * The Constructor method for this class.
-	 */
-	public AxisComposer() {
-	}
-
-	/**
-	 * The Constructor method for this class.
 	 * @param view The view
 	 */
 	public AxisComposer(IView view) {
@@ -68,7 +62,6 @@ public class AxisComposer implements Composable {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void compose() {
 		axis = new ArrayList<Draw>();
 		double x, y, z;
@@ -90,7 +83,6 @@ public class AxisComposer implements Composable {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void draw(Graphics2D g) {
 		ListIterator<Draw> pts = axis.listIterator();
 		while (pts.hasNext()) {
@@ -102,12 +94,10 @@ public class AxisComposer implements Composable {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void select(Point p) {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void selectAll() {
 	}
 
@@ -120,47 +110,26 @@ public class AxisComposer implements Composable {
 		return false;
 	}
 
-	/**
-	 * Return the view.
-	 * @return view The view
-	 */
-	public IView getView() {
-		return view;
-	}
-
-	/**
-	 * Set the view.
-	 * @param view The view
-	 */
-	public void setView(IView view) {
-		this.view = view;
-	}
-
 	/** {@inheritDoc} */
-	@Override
 	public String getLabel() {
 		return AxisComposer.AXIS_COMPOSER;
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public boolean contains(IPoint3d arg0) {
 		return false;
 	}
 
 	/** {@inheritDoc} */
-	@Override
-	public void unSelectAll() {
+	public void deSelectAll() {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public Visualizable getVisualizable() {
 		return axisVisualizable;
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void setVisualizable(Visualizable visualizable) {
 		this.axisVisualizable = (AxisVisualizable) visualizable;		
 	}

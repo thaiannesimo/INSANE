@@ -30,12 +30,9 @@ import java.awt.Point;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
-import java.util.ListIterator;
 
-import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.commons.controller.Controller;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
@@ -43,6 +40,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.node.Node;
+import br.ufmg.dees.insane.model.learn.LearnModel;
 import br.ufmg.dees.insane.util.IPoint3d;
 
 /**
@@ -52,9 +50,7 @@ import br.ufmg.dees.insane.util.IPoint3d;
  */
 public class LearnController extends Controller {
 
-	private Assembler assembler;
-	private ArrayList<Vertex> points = new ArrayList<Vertex>();
-	private final HashMap<Element, ArrayList<Object>> elementsData = new HashMap<Element, ArrayList<Object>>();
+	private LearnModel learnModel;
 
 	/**
 	 * The Constructor method for this class.
@@ -65,14 +61,12 @@ public class LearnController extends Controller {
 	/**
 	 * The Constructor method for this class.
 	 * @param view The view
-	 * @param assembler The assembler
+	 * @param learnModel The learnModel
 	 */
-	public LearnController(IView view, Assembler assembler) {
+	public LearnController(IView view, LearnModel learnModel) {
 		this.setView(view);
-		this.assembler = assembler;
+		this.learnModel = learnModel;
 		computeBarycenter();
-		init();
-		initData();
 	}
 
 	/**
@@ -84,79 +78,56 @@ public class LearnController extends Controller {
 	}
 
 	/**
-	 * Return the assembler.
-	 * @return assembler The assembler
+	 * Return the model.
+	 * @return learnModel The learnModel
 	 */
-	public Assembler getAssembler() {
-		return assembler;
+	public LearnModel getLearnModel() {
+		return learnModel;
 	}
 
 	/**
-	 * Set the assembler.
-	 * @param assembler The assembler
+	 * Set the model.
+	 * @param learnModel The learnModel
 	 */
-	public void setAssembler(Assembler assembler) {
-		this.assembler = assembler;
-		computeBarycenter();
-		init();
-		initData();
+	public void setLearnModel(LearnModel learnModel) {
+		this.learnModel = learnModel;
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void init() {
 		this.clearComposers();
 
-		RestraintsComposer restraintsComposer = new RestraintsComposer(this.getView(), this.assembler);
+		RestraintsComposer restraintsComposer = new RestraintsComposer(this.getView(), this.learnModel);
 		this.addComposer(restraintsComposer);
 
-		ElementsComposer elementsComposer = new ElementsComposer(this.getView(), this.assembler);
+		ElementsComposer elementsComposer = new ElementsComposer(this.getView(), this.learnModel);
 		this.addComposer(elementsComposer);
 
-		NodesComposer nodesComposer = new NodesComposer(this.getView(), this.assembler);
+		NodesComposer nodesComposer = new NodesComposer(this.getView(), this.learnModel);
 		this.addComposer(nodesComposer);
 
-		GaussComposer gaussComposer = new GaussComposer(this.getView(), this.assembler);
+		GaussComposer gaussComposer = new GaussComposer(this.getView(), this.learnModel);
 		this.addComposer(gaussComposer);
 
-		ElementLoadsComposer elementLoadComposer = new ElementLoadsComposer(this.getView(), this.assembler);
+		ElementLoadsComposer elementLoadComposer = new ElementLoadsComposer(this.getView(), this.learnModel);
 		this.addComposer(elementLoadComposer);
 
-		NodalLoadsComposer nodalLoadsComposer = new NodalLoadsComposer(this.getView(), this.assembler);
+		NodalLoadsComposer nodalLoadsComposer = new NodalLoadsComposer(this.getView(), this.learnModel);
 		this.addComposer(nodalLoadsComposer);
 
 		AxisComposer axisComposer = new AxisComposer(this.getView());
 		this.addComposer(axisComposer);
 
-		EquationsComposer equationsComposer = new EquationsComposer(this.getView(), this.assembler);
+		EquationsComposer equationsComposer = new EquationsComposer(this.getView(), this.learnModel);
 		this.addComposer(equationsComposer);
 
-		PointsComposer pointsComposer = new PointsComposer(this.getView(), this.assembler);
+		PointsComposer pointsComposer = new PointsComposer(this.getView(), this.learnModel);
 		this.addComposer(pointsComposer);
 	}
 
-	/**
-	 * The method initialize the data within the Learn processor works.
-	 */
-	public void initData() {
-		ListIterator<Element> elmIt = assembler.getModel().getElementsList().listIterator();
-		while (elmIt.hasNext()) {
-			Element element = elmIt.next();
-			ArrayList<Object> data = new ArrayList<Object>();
-			for (int i = 0; i < element.getIncidence().size(); i++) {
-				data.add(element.getIncidence().get(i).getNode());
-			}
-			for (int j = 0; j < element.getDegenerations().size(); j++) {
-				data.add(element.getDegenerations().get(j));
-			}
-			elementsData.put(element, data);
-		}
-	}
-
 	/** {@inheritDoc} */
-	@Override
 	public Vertex computeBarycenter() {
-		ArrayList<Node> nodes = this.getAssembler().getModel().getNodesList();
+		ArrayList<Node> nodes = learnModel.getFemModel().getNodesList();
 		ArrayList<Vertex> vertices = new ArrayList<Vertex>();
 		Iterator<Node> it = nodes.iterator();
 		int cont = 0;
@@ -171,9 +142,8 @@ public class LearnController extends Controller {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	protected Rectangle2D.Double findMinMax() {
-		ArrayList<Node> nodesList = this.assembler.getModel().getNodesList();
+		ArrayList<Node> nodesList = learnModel.getFemModel().getNodesList();
 		IPoint3d pI = nodesList.get(0).getPoint();
 
 		double xMin = pI.getX();
@@ -222,22 +192,24 @@ public class LearnController extends Controller {
 	public ArrayList<Vertex> getVertexSelection(Element element) {
 		ArrayList<Vertex> vertexSelection = new ArrayList<Vertex>();
 
-		ArrayList<Object> data = elementsData.get(element);
 		for (int j = 0; j < this.getSelections().size(); j++) {
-			if (data.contains(this.getSelections().get(j))) {
-				Vertex vertex = new Vertex();
-				if (this.getSelections().get(j) instanceof Node) {
-					vertex.setCoords(element.getNaturalCoords(((Node) this.getSelections().get(j)).getPoint()));
-					vertex.setId("Node " + ((Node) this.getSelections().get(j)).getLabel());
-				} else if (this.getSelections().get(j) instanceof Degeneration) {
-					vertex.setCoords(((Degeneration) this.getSelections().get(j)).getRepresentation().getNaturalcoords().toDouble());
-					vertex.setId("Gauss " + ((Degeneration) this.getSelections().get(j)).getLabel());
-				} else if (this.getSelections().get(j) instanceof Vertex) {
-					vertex.setCoords(element.getNaturalCoords(((Vertex) this.getSelections().get(j)).getCoords()));
-					vertex.setId(((Vertex) this.getSelections().get(j)).getId());
+			Vertex vertex = new Vertex();
+			if (this.getSelections().get(j) instanceof Node) {
+				for (int i = 0; i < element.getIncidence().size(); i++) {
+					if (element.getIncidence().get(i).equals(this.getSelections().get(j))) {
+						vertex.setCoords(element.getNaturalCoords(((Node) this.getSelections().get(j)).getPoint()));
+						vertex.setId("Node " + ((Node) this.getSelections().get(j)).getLabel());
+						break;
+					}
 				}
-				vertexSelection.add(vertex);
+			} else if (element.getDegenerations().contains(this.getSelection().get(j))) {
+				vertex.setCoords(((Degeneration) this.getSelections().get(j)).getRepresentation().getNaturalcoords().toDouble());
+				vertex.setId("Gauss " + ((Degeneration) this.getSelections().get(j)).getLabel());
+			} else if (learnModel.getElementValues(element).getPoints().contains(this.getSelection().get(j))) {
+				vertex.setCoords(element.getNaturalCoords(((Vertex) this.getSelections().get(j)).getCoords()));
+				vertex.setId(((Vertex) this.getSelections().get(j)).getId());
 			}
+			vertexSelection.add(vertex);
 		}
 		return vertexSelection;
 	}
@@ -255,7 +227,7 @@ public class LearnController extends Controller {
 		}
 
 		if (elementsSelection.size() < 1) {
-			elementsSelection = assembler.getModel().getElementsList();
+			elementsSelection = learnModel.getFemModel().getElementsList();
 		}
 
 		return elementsSelection;
@@ -290,30 +262,13 @@ public class LearnController extends Controller {
 	}
 
 	/**
-	 * Set a list of points.
-	 * @param points The list of points
-	 */
-	public void setPoints(ArrayList<Vertex> points) {
-		this.points = points;
-	}
-
-	/**
-	 * Return a list of points.
-	 * @return points The points list
-	 */
-	public ArrayList<Vertex> getPoints() {
-		return points;
-	}
-
-	/**
 	 * Adds a point in the list.
 	 * @param point The point to be added
 	 */
 	public void addPoint(Vertex point) {
 		ArrayList<Element> elements = containsElements(point.getCoords());
 		for (int i = 0; i < elements.size(); i++) {
-			points.add(point);
-			elementsData.get(elements.get(i)).add(point);
+			learnModel.getElementValues(elements.get(i)).addPoint(point);
 		}
 	}
 
@@ -324,73 +279,55 @@ public class LearnController extends Controller {
 	public void removePoint(Vertex point) {
 		ArrayList<Element> elements = containsElements(point.getCoords());
 		for (int i = 0; i < elements.size(); i++) {
-			points.remove(point);
-			elementsData.get(elements.get(i)).remove(point);
+			learnModel.getElementValues(elements.get(i)).removePoint(point);
 		}
 	}
 
 	/**
-	 * The method unselect all elements that are selected. 
+	 * The method deselect all elements that are selected.
 	 */
-	public void unSelectAllElements() {
-		this.getComposer(ElementsComposer.ELEMENTS_COMPOSER).unSelectAll();
+	public void deSelectAllElements() {
+		this.getComposer(ElementsComposer.ELEMENTS_COMPOSER).deSelectAll();
 	}
 
 	/**
-	 * The method unselect all points that are selected. 
+	 * The method deselect all points that are selected. 
 	 */
-	public void unSelectAllPoints() {
-		this.getComposer(PointsComposer.POINTS_COMPOSER).unSelectAll();
-		this.getComposer(GaussComposer.GAUSS_COMPOSER).unSelectAll();
-		this.getComposer(NodesComposer.NODES_COMPOSER).unSelectAll();
+	public void deSelectAllPoints() {
+		this.getComposer(PointsComposer.POINTS_COMPOSER).deSelectAll();
+		this.getComposer(GaussComposer.GAUSS_COMPOSER).deSelectAll();
+		this.getComposer(NodesComposer.NODES_COMPOSER).deSelectAll();
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void add(Object arg0) {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public Object get(Point2D arg0) {
 		return null;
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public boolean isSelected() {
 		return false;
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public Point pick(Point arg0) {
 		return null;
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void remove(Object arg0) {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public void removeAll() {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public List<ArrayList<Object>> removeSelection() {
 		return null;
-	}
-
-	/**
-	 * Return the element data from INSANE Learn.
-	 * It's a HashMap that the key is the element and the value is
-	 * a ArrayList containing all points, nodes and gauss on the element.
-	 * @return elementsData The element data from INSANE Learn.
-	 */
-	public HashMap<Element, ArrayList<Object>> getElementsData() {
-		return elementsData;
 	}
 }

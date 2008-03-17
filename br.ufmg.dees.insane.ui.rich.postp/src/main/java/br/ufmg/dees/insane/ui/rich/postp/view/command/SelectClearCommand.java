@@ -56,7 +56,7 @@ public class SelectClearCommand implements Command {
     /** {@inheritDoc} */
 	@Override
     public void execute() {
-    	parent.getView().getController().unSelectAll();
+    	parent.getView().getController().deSelectAll();
     	parent.getView().getDrawingArea().repaint();
     	
     	parent.getView().getViewState().getFaceVisualizable().setSelectable(false);

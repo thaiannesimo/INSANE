@@ -53,7 +53,6 @@ public class SetRotationXCommand implements Command {
     }
     
 	/** {@inheritDoc} */
-	@Override
     public void execute() {
 		this.parent = (InternalInterfaceLearn) parent.getOwner().getDesktop().getSelectedFrame();
 		Vertex baricenter = parent.getView().getController().computeBarycenter();
@@ -76,12 +75,10 @@ public class SetRotationXCommand implements Command {
      }
 
 	/** {@inheritDoc} */
-	@Override
     public void undo() {
     }
 
 	/** {@inheritDoc} */
-	@Override
     public void redo() {
     }
 }

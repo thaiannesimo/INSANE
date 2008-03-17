@@ -51,7 +51,6 @@ public class EquationsCommand implements Command, Cloneable {
     }
 
 	/** {@inheritDoc} */
-	@Override
     public void execute() {
 		this.parent = (InternalInterfaceLearn) parent.getOwner().getDesktop().getSelectedFrame();
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
@@ -69,12 +68,10 @@ public class EquationsCommand implements Command, Cloneable {
 	}
 
 	/** {@inheritDoc} */
-	@Override
     public void redo() {
     }
 
 	/** {@inheritDoc} */
-	@Override
     public void undo() {
     }
 }

@@ -164,7 +164,7 @@ public class ElementLineLoadsComposer implements Composable {
 // ****************************************************************************
 
 	/** {@inheritDoc} */
-	public void unSelectAll() {
+	public void deSelectAll() {
 	}
 
 // ****************************************************************************

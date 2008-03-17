@@ -79,12 +79,12 @@ public class ModelEquilibriumDialog {
 		//Stiffness Matrix
 		IMatrix kMatrix = null;
 		try {
-			kMatrix = parent.getAssembler().getC(); 
+			kMatrix = parent.getLearnModel().getAssembler().getC(); 
 		} catch (Exception e) {
 			e.printStackTrace();
 		} 
 		
-		ListIterator<Node> nodsList = parent.getAssembler().getModel().getNodesList().listIterator();
+		ListIterator<Node> nodsList = parent.getLearnModel().getAssembler().getModel().getNodesList().listIterator();
 		int[] label = new int[kMatrix.getNumCol()];
 		int cont = 0;
 		while (nodsList.hasNext()) {
@@ -98,7 +98,7 @@ public class ModelEquilibriumDialog {
 			}
 		}
 		
-		nodsList = parent.getAssembler().getModel().getNodesList().listIterator();
+		nodsList = parent.getLearnModel().getAssembler().getModel().getNodesList().listIterator();
 		while (nodsList.hasNext()) {
 			Node node = nodsList.next();
 			IntPointValues equations = (IntPointValues) node.getNodeValues(Node.EQUATIONS);
@@ -124,8 +124,8 @@ public class ModelEquilibriumDialog {
 		//Forces Vector
 		IMatrix fVector = null;
 		try {
-			fVector = parent.getAssembler().getE().toMatrix();
-			fVector.add(parent.getAssembler().getN().toMatrix());
+			fVector = parent.getLearnModel().getAssembler().getE().toMatrix();
+			fVector.add(parent.getLearnModel().getAssembler().getN().toMatrix());
 		} catch (MismatchedSizeException e) {
 			e.printStackTrace();
 		} catch (Exception e) {
@@ -183,10 +183,10 @@ public class ModelEquilibriumDialog {
 	 * The method that initialize the displacement fields according with progress of resolution of the problem.
 	 */
 	private void initDisplacementMatrix() {
-		this.displacementMatrix = new IMatrix(parent.getAssembler().getSizeOfX(), 1);
+		this.displacementMatrix = new IMatrix(parent.getLearnModel().getAssembler().getSizeOfX(), 1);
 		displacementMatrix.setZero();
 		if (parent.isSolved()) {
-			displacementMatrix.set(parent.getAssembler().getX().toMatrix());
+			displacementMatrix.set(parent.getLearnModel().getAssembler().getX().toMatrix());
 		}
 	}
 	

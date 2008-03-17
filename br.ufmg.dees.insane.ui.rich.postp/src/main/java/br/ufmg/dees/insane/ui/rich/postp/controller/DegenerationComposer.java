@@ -247,7 +247,7 @@ public class DegenerationComposer implements Composable {
 
 	/** {@inheritDoc} */
 	@Override
-	public void unSelectAll() {
+	public void deSelectAll() {
 		ArrayList<Object> selections = this.view.getController().getSelection();
 		ListIterator<Draw> pts = degenerationDraw.listIterator();
 		while (pts.hasNext()) {

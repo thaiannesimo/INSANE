@@ -49,7 +49,6 @@ public class ModelCompleteNodalForcesCommand implements Command {
     }
 
 	/** {@inheritDoc} */
-	@Override
     public void execute() {
 		this.parent = (InternalInterfaceLearn) parent.getOwner().getDesktop().getSelectedFrame();
 		try {
@@ -63,12 +62,10 @@ public class ModelCompleteNodalForcesCommand implements Command {
 	}
 
 	/** {@inheritDoc} */
-	@Override
     public void undo() {
     }
 
 	/** {@inheritDoc} */
-	@Override
     public void redo() {
     }
 }

@@ -61,7 +61,7 @@ public class MakeHoleStage1Command implements Command, Cloneable {
 		this.controller = (GeoPrepController) this.intFrame.getView().getController();
 		this.state = (PrepViewState) this.intFrame.getView().getViewState();
 
-		controller.unSelectAll();
+		controller.deSelectAll();
 		da.repaint();
 		state.getVertexVisualizable().setSelectable(false);
 		state.getEdgeVisualizable().setSelectable(false);
@@ -75,7 +75,7 @@ public class MakeHoleStage1Command implements Command, Cloneable {
 			MakeHoleStage2Command cmd = new MakeHoleStage2Command(intFrame);
 			cmd.setMainFace(face1);
 
-			controller.unSelectAll();
+			controller.deSelectAll();
 			da.repaint();
 			state.getVertexVisualizable().setSelectable(false);
 			state.getEdgeVisualizable().setSelectable(true);

@@ -251,7 +251,7 @@ public class NodalLoadsComposer implements Composable {
 // ****************************************************************************
 
 	/** {@inheritDoc} */
-	public void unSelectAll() {
+	public void deSelectAll() {
 	}
 
 // ****************************************************************************

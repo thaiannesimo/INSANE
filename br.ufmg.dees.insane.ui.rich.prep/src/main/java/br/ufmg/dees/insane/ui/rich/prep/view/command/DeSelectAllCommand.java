@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @version 10/05/2007
  */
-public class UnSelectAllCommand implements Command {
+public class DeSelectAllCommand implements Command {
 
 	private InternalInterface	intFrame;
 
@@ -46,12 +46,12 @@ public class UnSelectAllCommand implements Command {
 	 * Default constructor.
 	 * @param parent The InternalInterface.
 	 */
-	public UnSelectAllCommand(InternalInterface parent) {
+	public DeSelectAllCommand(InternalInterface parent) {
 		this.intFrame = parent;
 	}
 
 	/** The empty constructor. */
-	public UnSelectAllCommand() {
+	public DeSelectAllCommand() {
 	}
 
 // *****************************************************************************
@@ -61,7 +61,7 @@ public class UnSelectAllCommand implements Command {
 	public void execute() {
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 		((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdSelect_msg12"));
-		intFrame.getView().getController().unSelectAll();
+		intFrame.getView().getController().deSelectAll();
 		intFrame.getView().getDrawingArea().repaint();
 	}
 

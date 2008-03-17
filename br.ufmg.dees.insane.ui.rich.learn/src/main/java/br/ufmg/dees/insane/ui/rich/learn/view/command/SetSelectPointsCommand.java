@@ -51,7 +51,6 @@ public class SetSelectPointsCommand implements Command {
     }
 
 	/** {@inheritDoc} */
-	@Override
     public void execute() {
 		this.parent = (InternalInterfaceLearn) parent.getOwner().getDesktop().getSelectedFrame();
 		parent.getView().getViewState().getDegenerationVisualizable().setSelectable(true);
@@ -65,12 +64,10 @@ public class SetSelectPointsCommand implements Command {
 	}
 
 	/** {@inheritDoc} */
-	@Override
     public void undo() {
     }
 
 	/** {@inheritDoc} */
-	@Override
     public void redo() {
     }
 }

@@ -135,7 +135,7 @@ public class ShowOnlyCommand implements Command {
 	 
         	//------------------------------------------------------------------
         	
-    		controller.unSelectAll();
+    		controller.deSelectAll();
     		controller.getMeshModel().update();
     		selected.clear();
     		frame.getStatusBar().addText("\n"+bundle.getString("cmdShow_msg3"));

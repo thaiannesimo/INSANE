@@ -143,7 +143,7 @@ public class DivideFramedCommand implements Command, Cloneable {
 					selected.clear();
 					frame.addToUndo((Command) this.clone());
 				} else {
-					intFrame.getView().getController().unSelectAll();
+					intFrame.getView().getController().deSelectAll();
 					intFrame.getView().getDrawingArea().repaint();
 				}
 			} else {
@@ -151,7 +151,7 @@ public class DivideFramedCommand implements Command, Cloneable {
 				frame.getStatusBar().addText(msg);
 				JOptionPane.showMessageDialog(frame, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
 
-				intFrame.getView().getController().unSelectAll();
+				intFrame.getView().getController().deSelectAll();
 				intFrame.getView().getDrawingArea().repaint();
 			}
 		} else {

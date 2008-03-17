@@ -66,7 +66,7 @@ public class SetStretchCommand implements Command {
     	this.controller = (GeoPrepController)this.intFrame.getView().getController();
     	this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 
-    	controller.unSelectAll();
+    	controller.deSelectAll();
     	
     	// {"cmdStretch_msg0", "Esticar/Mover: Selecione um v�rtice ou uma aresta."},
     	frame.getStatusBar().addText(bundle.getString("cmdStretch_msg0"));

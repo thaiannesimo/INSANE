@@ -87,12 +87,12 @@ public class ElementAttributesCommand implements Command, Cloneable {
 		
 					if (dlg.getOptionButton() == 0) {
 						selected.clear();
-			        	intFrame.getView().getController().unSelectAll();
+			        	intFrame.getView().getController().deSelectAll();
 			        	intFrame.getView().getDrawingArea().repaint();
 						frame.getStatusBar().addText(bundle.getString("cmdElemAttributes_msg3"));
 					} else {
 						selected.clear();
-			        	intFrame.getView().getController().unSelectAll();
+			        	intFrame.getView().getController().deSelectAll();
 			        	intFrame.getView().getDrawingArea().repaint();
 			        	frame.getStatusBar().addText(bundle.getString("cmdCancel_msg2"));
 					}
@@ -108,7 +108,7 @@ public class ElementAttributesCommand implements Command, Cloneable {
 	            	    bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
 			}
 		} else {
-        	intFrame.getView().getController().unSelectAll();
+        	intFrame.getView().getController().deSelectAll();
         	intFrame.getView().getDrawingArea().repaint();
         	String msg = bundle.getString("cmdElemAttributes_msg9");
 			frame.getStatusBar().addText(msg);

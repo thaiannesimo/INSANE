@@ -247,7 +247,7 @@ public class FacesComposer implements Composable {
 // ****************************************************************************
 
 	/** {@inheritDoc} */
-	public void unSelectAll() {
+	public void deSelectAll() {
 		ArrayList<Object> selections = this.view.getController().getSelection();
 		Draw draw;
 

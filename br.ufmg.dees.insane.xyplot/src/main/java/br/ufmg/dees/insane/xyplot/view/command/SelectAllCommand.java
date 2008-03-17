@@ -56,7 +56,7 @@ public class SelectAllCommand implements Command {
 	/** {@inheritDoc} */
 	@Override
     public void undo() {
-        parent.getView().getController().unSelectAll();
+        parent.getView().getController().deSelectAll();
         parent.getView().getDrawingArea().repaint();
     }
 

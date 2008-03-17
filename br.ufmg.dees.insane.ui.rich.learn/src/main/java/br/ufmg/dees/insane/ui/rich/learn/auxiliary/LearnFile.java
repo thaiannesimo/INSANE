@@ -27,11 +27,8 @@
 package br.ufmg.dees.insane.ui.rich.learn.auxiliary;
 
 import java.io.Serializable;
-import java.util.ArrayList;
 
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.model.Model;
-import br.ufmg.dees.insane.solution.Solution;
+import br.ufmg.dees.insane.model.learn.LearnModel;
 import br.ufmg.dees.insane.ui.rich.learn.view.LearnViewState;
 
 /**
@@ -42,9 +39,7 @@ import br.ufmg.dees.insane.ui.rich.learn.view.LearnViewState;
 public class LearnFile implements Serializable {
 
 	private static final long serialVersionUID = 1L;
-	private Model model;
-	private Solution solution;
-	private ArrayList<Vertex> points;
+	private LearnModel learnModel;
 	private LearnViewState viewState;
 
 	/**
@@ -54,35 +49,19 @@ public class LearnFile implements Serializable {
 	}
 
 	/**
-	 * Return the model.
-	 * @return model The femModel
+	 * Return the learnModel.
+	 * @return learnModel The learnModel
 	 */
-	public Model getModel() {
-		return model;
+	public LearnModel getLearnModel() {
+		return learnModel;
 	}
 
 	/**
-	 * Set the model.
-	 * @param model The femModel
+	 * Set the learnModel.
+	 * @param learnModel The learnModel
 	 */
-	public void setModel(Model model) {
-		this.model = model;
-	}
-
-	/**
-	 * Return the points.
-	 * @return points The points
-	 */
-	public ArrayList<Vertex> getPoints() {
-		return points;
-	}
-
-	/**
-	 * Set the points.
-	 * @param points The points
-	 */
-	public void setPoints(ArrayList<Vertex> points) {
-		this.points = points;
+	public void setLearnModel(LearnModel learnModel) {
+		this.learnModel = learnModel;
 	}
 
 	/**
@@ -99,21 +78,5 @@ public class LearnFile implements Serializable {
 	 */
 	public void setViewState(LearnViewState viewState) {
 		this.viewState = viewState;
-	}
-
-	/**
-	 * Return the solution.
-	 * @return solution The solution
-	 */
-	public Solution getSolution() {
-		return solution;
-	}
-
-	/**
-	 * Set the solution.
-	 * @param solution The solution
-	 */
-	public void setSolution(Solution solution) {
-		this.solution = solution;
 	}
 }
