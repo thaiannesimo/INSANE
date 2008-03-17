@@ -113,7 +113,7 @@ public class FramedPointLoadsCommand implements Command, Cloneable {
 					state.getVertexVisualizable().setLabelOn(false);
 					state.getVertexVisualizable().setCoordsOn(false);
 					intFrame.getController().composeOnlyLoads();
-		        	intFrame.getView().getController().unSelectAll();
+		        	intFrame.getView().getController().deSelectAll();
 		        	da.repaint();
 					frame.getStatusBar().addText(bundle.getString("cmdElemAttributes_msg2"));
 					SelectClearCommand cmd = new SelectClearCommand(intFrame);
@@ -121,7 +121,7 @@ public class FramedPointLoadsCommand implements Command, Cloneable {
 				} else {
 					state.getVertexVisualizable().setLabelOn(false);
 					state.getVertexVisualizable().setCoordsOn(false);
-		        	intFrame.getView().getController().unSelectAll();
+		        	intFrame.getView().getController().deSelectAll();
 		        	da.repaint();
 				}
 			} else {

@@ -114,14 +114,14 @@ public class FramedLineLoadsCommand implements Command, Cloneable {
 					selected.clear();
 					state.getVertexVisualizable().setLabelOn(false);
 					intFrame.getController().composeOnlyLoads();
-		        	intFrame.getView().getController().unSelectAll();
+		        	intFrame.getView().getController().deSelectAll();
 		        	da.repaint();
 					frame.getStatusBar().addText(bundle.getString("cmdElemAttributes_msg2"));
 		        	SelectClearCommand cmd = new SelectClearCommand(intFrame);
 					cmd.execute();
 				} else {
 					state.getVertexVisualizable().setLabelOn(false);
-		        	intFrame.getView().getController().unSelectAll();
+		        	intFrame.getView().getController().deSelectAll();
 		        	da.repaint();
 				}
 			} else {
