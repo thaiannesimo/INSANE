@@ -73,19 +73,6 @@ public class CentralDifference extends DynamicEquilibriumPath {
 			}
 
 			System.out.println("Solving for Load Combination " + this.getLoadCombination().getLabel());
-
-			//Persisting initial conditions
-			this.getAssembler().setXp();
-			this.getAssembler().setDerivedXp();
-			this.setCurrentStep(0);
-			this.getTimeVector()[0] = 0.0;
-			this.getTimeVector()[1] = 0.0;
-			this.getAssembler().initLoading();
-			this.getAssembler().addLoading(this.getLoadCombination(), this.getTimeVector()[0]);
-			this.getAssembler().update();
-			this.hasChanged();
-			this.setChanged();
-			this.notifyObservers(this);
 			
 			IVector aux = new IVector(this.getAssembler().getSizeOfXu());
 			this.setForces(new IMatrix(this.getAssembler().getSizeOfXu(), 2));
@@ -123,16 +110,16 @@ public class CentralDifference extends DynamicEquilibriumPath {
 			
 			this.staticSolver();
 
-			this.setCurrentStep(1);
+			this.setCurrentStep(0);
 			this.getAssembler().update();
 			this.hasChanged();
 			this.setChanged();
 			this.notifyObservers(this);
 			//End of the first integration step
 
-			for (this.setCurrentStep(2); this.getCurrentStep() <= this.getNumMaxSteps(); this.setCurrentStep(this.getCurrentStep() + 1))	{
+			for (this.setCurrentStep(1); this.getCurrentStep() <= this.getNumMaxSteps(); this.setCurrentStep(this.getCurrentStep() + 1))	{
 				this.getTimeVector()[0] = this.getTimeVector()[1];
-				this.getTimeVector()[1] = this.getCurrentStep() * this.getTimeStepLength();
+				this.getTimeVector()[1] += this.getTimeStepLength();
 
 				this.getAssembler().initLoading();
 				this.getAssembler().addLoading(this.getLoadCombination(), this.getTimeVector()[0]);
