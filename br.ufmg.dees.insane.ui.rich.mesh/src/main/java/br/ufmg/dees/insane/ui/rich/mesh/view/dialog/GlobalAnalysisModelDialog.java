@@ -54,7 +54,7 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
  * @author Ferreira, Reginaldo & Fonseca, Flavio & Pitangueira, Roque
  * @see gui.Interface
  * @since April 2004
- * @version 30/10/2007
+ * @version 18/03/2008
  */
 public class GlobalAnalysisModelDialog extends JDialog implements ActionListener { 
 
@@ -84,7 +84,7 @@ public class GlobalAnalysisModelDialog extends JDialog implements ActionListener
 		this.intFrame = parent;
 		this.frame = (InsaneInterface) intFrame.getOwner();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
-    	this.w = 220;
+    	this.w = 400;
     	init();
     	this.setDimensionComponent(this, new Dimension(w, 105));
     	this.setLocationRelativeTo(intFrame.getOwner()); 
@@ -132,6 +132,7 @@ public class GlobalAnalysisModelDialog extends JDialog implements ActionListener
 		}
 		cmbAnModel.setPreferredSize(new Dimension(w - 20, 26));
 		cmbAnModel.setSelectedIndex(0);
+		cmbAnModel.setMaximumRowCount(26);
 		cmbAnModel.addActionListener(this);
 		
 		analysisModel = analysisModelList.get(0);
@@ -147,11 +148,11 @@ public class GlobalAnalysisModelDialog extends JDialog implements ActionListener
      * @return panelButtons
      */
     private JPanel getPanelButtons() {
-    	Dimension dimButtons = new Dimension(85, 25);
+    	Dimension dimButtons = new Dimension(100, 25);
     	
         JPanel panelButtons = new JPanel();
 	    this.setDimensionComponent(panelButtons, new Dimension(w, 35));
-        panelButtons.setLayout(new FlowLayout(FlowLayout.CENTER, 15, 3));
+        panelButtons.setLayout(new FlowLayout(FlowLayout.CENTER, 25, 3));
         
         btnOk = new JButton(bundle.getString("btnOk"));
         this.setDimensionComponent(btnOk, dimButtons);
@@ -168,7 +169,33 @@ public class GlobalAnalysisModelDialog extends JDialog implements ActionListener
     }   
  	
 // ****************************************************************************
-
+    
+// Analysis Model List    
+// [00] Beam
+// [01] Plane Frame
+// [02] Plane Truss
+// [03] Grid
+// [04] Space Frame
+// [05] Space Truss
+// [06] Plane Stress
+// [07] Plane Strain
+// [08] Axisymmetric
+// [09] Euler Space Frame
+// [10] Timoshenko Space Frame
+// [11] Reissner Mindlin Thick Plate
+// [12] Reissner Mindlin Thin Plate with Reduced Integration
+// [13] Reissner Mindlin Thin Plate with Seletive Integration
+// [14] Reissner Mindlin Thin Plate with Substitutive Shear Strain
+// [15] Reissner Mindlin Heterosis Thin Plate with Reduced Integration
+// [16] Reissner Mindlin Heterosis Thin Plate with Substitutive Integration
+// [17] Kirchhoff MZC Thin Plate with Numeric Integration
+// [18] Kirchhoff MZC Thin Plate with Analytic Integration
+// [19] Kirchhoff BFS Thin Plate with Numeric Integration
+// [20] Kirchhoff BFS Thin Plate with Analytic Integration
+// [21] Kirchhoff CKZ Thin Plate with Numeric Integration
+// [22] Kirchhoff CKZ Thin Plate with Analytic Integration
+// [23] Kirchhoff Cowper Thin Plate with Numeric Integration
+// [24] Kirchhoff Cowper Thin Plate with Analytic Integration    
 
     /** {@inheritDoc} */
     public void actionPerformed(ActionEvent e) {
@@ -176,12 +203,19 @@ public class GlobalAnalysisModelDialog extends JDialog implements ActionListener
 			int sel = cmbAnModel.getSelectedIndex();
 			analysisModel = analysisModelList.get(sel);
 			
-			if ((sel == 0) || (sel == 1) || (sel == 2) || (sel == 3) || (sel == 4)) {
-				anType = 1;
-			} else if ((sel == 6) || (sel == 7) || (sel == 8)) {
-				anType = 2;
+			if ((sel == 0) || (sel == 1) || (sel == 2) || (sel == 3) 
+			 || (sel == 4) || (sel == 5) || (sel == 9) || (sel == 10)) {
+				anType = 1; // Only Framed elements
+				
+			} else if ((sel == 6)  || (sel == 7)  || (sel == 8)  || (sel == 11)
+				    || (sel == 12) || (sel == 13) || (sel == 14) || (sel == 15)
+				    || (sel == 16) || (sel == 17) || (sel == 18) || (sel == 19)
+				    || (sel == 20) || (sel == 21) || (sel == 22) || (sel == 23)
+				    || (sel == 24)) {
+				anType = 2; // Only Plane elements
+				
 			} else if (sel == 9) {
-				anType = 3;
+				anType = 3; // Frame + Plane
 			}
 		} else if (e.getSource() == btnOk) {
 			boolean valid = this.isPossible(anType);

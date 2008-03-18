@@ -138,7 +138,7 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 				StringPointValues dofLabels = new StringPointValues();
 				String gAnlType = dlg.getAnalysisModel();
 
-				if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg1"))) { // Beam
+				if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg1"))) { // [00] Beam
 					dofLabels.addPointValue("Dy");
 					dofLabels.addPointValue("Rz");
 					elementType = "FrameElement";
@@ -147,7 +147,7 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 					problemDriver = "Frame";
 					meshModel.setProblemDriver(problemDriver);
 				
-				} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg2"))) { // Plane Frame
+				} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg2"))) { // [01] Plane Frame
 					dofLabels.addPointValue("Dx");
 					dofLabels.addPointValue("Dy");
 					dofLabels.addPointValue("Rz");
@@ -157,7 +157,7 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 					problemDriver = "Frame";
 					meshModel.setProblemDriver(problemDriver);
 				
-				} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg3"))) { // Plane Truss
+				} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg3"))) { // [02] Plane Truss
 					dofLabels.addPointValue("Dx");
 					dofLabels.addPointValue("Dy");
 					elementType = "FrameElement";
@@ -166,7 +166,7 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 					problemDriver = "Frame";
 					meshModel.setProblemDriver(problemDriver);
 				
-				} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg4"))) { // Grid
+				} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg4"))) { // [03] Grid
 					dofLabels.addPointValue("Dy");
 					dofLabels.addPointValue("Rx");
 					dofLabels.addPointValue("Rz");
@@ -176,7 +176,7 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 					problemDriver = "Frame";
 					meshModel.setProblemDriver(problemDriver);
 				
-				} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg5"))) { // Space Frame
+				} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg5"))) { // [04] Space Frame
 					dofLabels.addPointValue("Dx");
 					dofLabels.addPointValue("Dy");
 					dofLabels.addPointValue("Dz");
@@ -189,7 +189,7 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 					problemDriver = "Frame";
 					meshModel.setProblemDriver(problemDriver);
 				
-				} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg6"))) { // Space Truss
+				} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg6"))) { // [05] Space Truss
 					dofLabels.addPointValue("Dx");
 					dofLabels.addPointValue("Dy");
 					dofLabels.addPointValue("Dz");
@@ -199,9 +199,9 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 					problemDriver = "Frame";
 					meshModel.setProblemDriver(problemDriver);
 				
-				} else if ((gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg7"))) ||  // Plane Stress
-					       (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg8"))) ||  // Plane Strain
-					       (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg9")))) {  // Axisymmetric
+				} else if ((gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg7"))) ||  // [06] Plane Stress
+					       (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg8"))) ||  // [07] Plane Strain
+					       (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg9")))) {  // [08] Axisymmetric
 					dofLabels.addPointValue("Dx");
 					dofLabels.addPointValue("Dy");
 					elementType = "ParametricElement";
@@ -209,16 +209,22 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 					constitutiveModel = "LinearElasticConstModel";
 					problemDriver = "Parametric";
 					meshModel.setProblemDriver(problemDriver);
-				
-				} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg1001"))) { // Framed + Plane
+					
+				} else if ((gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg10"))) || // [09] Euler Space Frame
+						   (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg11")))) { // [10] Timoshenko Space Frame
 					dofLabels.addPointValue("Dx");
 					dofLabels.addPointValue("Dy");
+					dofLabels.addPointValue("Dz");
+					dofLabels.addPointValue("Rx");
+					dofLabels.addPointValue("Ry");
+					dofLabels.addPointValue("Rz");
 					elementType = "ParametricElement";
 					elementShape = "NULL";
 					constitutiveModel = "LinearElasticConstModel";
 					problemDriver = "Parametric";
-					meshModel.setProblemDriver(problemDriver);
-				} else if (gAnlType.equalsIgnoreCase(bundle.getString("ReissnerThickPlate"))) { // 1 Reissner Mindlin Thick Plate
+					meshModel.setProblemDriver(problemDriver);	
+			
+				} else if (gAnlType.equalsIgnoreCase(bundle.getString("ReissnerThickPlate"))) { // [11] Reissner Mindlin Thick Plate
 					dofLabels.addPointValue("Dz");
 					dofLabels.addPointValue("Rx");
 					dofLabels.addPointValue("Ry");
@@ -227,7 +233,8 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 					constitutiveModel = "LinearElasticConstModel";
 					problemDriver = "Parametric";
 					meshModel.setProblemDriver(problemDriver);
-				} else if (gAnlType.equalsIgnoreCase(bundle.getString("ReissnerThinPlateRI"))) { // 2  Reissner Mindlin Thin Plate with Reduced Integration 
+					
+				} else if (gAnlType.equalsIgnoreCase(bundle.getString("ReissnerThinPlateRI"))) { // [12] Reissner Mindlin Thin Plate with Reduced Integration 
 					dofLabels.addPointValue("Dz");
 					dofLabels.addPointValue("Rx");
 					dofLabels.addPointValue("Ry");
@@ -236,7 +243,8 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 					constitutiveModel = "LinearElasticConstModel";
 					problemDriver = "Parametric";
 					meshModel.setProblemDriver(problemDriver);
-				} else if (gAnlType.equalsIgnoreCase(bundle.getString("ReissnerThinPlateSI"))) { // 3 Reissner Mindlin Thin Plate with Seletive Integration 
+					
+				} else if (gAnlType.equalsIgnoreCase(bundle.getString("ReissnerThinPlateSI"))) { // [13] Reissner Mindlin Thin Plate with Seletive Integration 
 					dofLabels.addPointValue("Dz");
 					dofLabels.addPointValue("Rx");
 					dofLabels.addPointValue("Ry");
@@ -246,7 +254,7 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 					problemDriver = "ReissnerMindlinThinPlate";
 					meshModel.setProblemDriver(problemDriver);	
 					
-				} else if (gAnlType.equalsIgnoreCase(bundle.getString("ReissnerThinPlateSSS"))) { // 4 Reissner Mindlin Thin Plate with Substitutive Shear Strain 
+				} else if (gAnlType.equalsIgnoreCase(bundle.getString("ReissnerThinPlateSSS"))) { // [14] Reissner Mindlin Thin Plate with Substitutive Shear Strain 
 					dofLabels.addPointValue("Dz");
 					dofLabels.addPointValue("Rx");
 					dofLabels.addPointValue("Ry");
@@ -256,7 +264,7 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 					problemDriver = "RMThinPlateSubstituteShearStrain";
 					meshModel.setProblemDriver(problemDriver);	
 					
-				} else if (gAnlType.equalsIgnoreCase(bundle.getString("ReissnerThinPlateHRI"))) { // 5 Reissner Mindlin Heterosis Thin Plate with Reduced Integration
+				} else if (gAnlType.equalsIgnoreCase(bundle.getString("ReissnerThinPlateHRI"))) { // [15] Reissner Mindlin Heterosis Thin Plate with Reduced Integration
 					dofLabels.addPointValue("Dz");
 					dofLabels.addPointValue("Rx");
 					dofLabels.addPointValue("Ry");
@@ -266,7 +274,7 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 					problemDriver = "Parametric";
 					meshModel.setProblemDriver(problemDriver);
 					
-				} else if (gAnlType.equalsIgnoreCase(bundle.getString("ReissnerThinPlateHSI"))) { // 6 Reissner Mindlin Heterosis Thin Plate with Substitutive Integration
+				} else if (gAnlType.equalsIgnoreCase(bundle.getString("ReissnerThinPlateHSI"))) { // [16] Reissner Mindlin Heterosis Thin Plate with Substitutive Integration
 					dofLabels.addPointValue("Dz");
 					dofLabels.addPointValue("Rx");
 					dofLabels.addPointValue("Ry");
@@ -276,7 +284,7 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 					problemDriver = "ReissnerMindlinThinPlate";
 					meshModel.setProblemDriver(problemDriver);
 					
-				} else if (gAnlType.equalsIgnoreCase(bundle.getString("KirchhoffThinPlateMZC"))) { // 7 Kirchhoff MZC Thin Plate
+				} else if (gAnlType.equalsIgnoreCase(bundle.getString("KirchhoffThinPlateMZC"))) { //[17] Kirchhoff MZC Thin Plate
 					dofLabels.addPointValue("Dz");
 					dofLabels.addPointValue("Rx");
 					dofLabels.addPointValue("Ry");
@@ -286,7 +294,7 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 					problemDriver = "Parametric";
 					meshModel.setProblemDriver(problemDriver);
 					
-				} else if (gAnlType.equalsIgnoreCase(bundle.getString("KirchhoffThinPlateMZC-AI"))) { // 8 Kirchhoff MZC Thin Plate with Analytic Integration 
+				} else if (gAnlType.equalsIgnoreCase(bundle.getString("KirchhoffThinPlateMZC-AI"))) { // [18] Kirchhoff MZC Thin Plate with Analytic Integration 
 					dofLabels.addPointValue("Dz");
 					dofLabels.addPointValue("Rx");
 					dofLabels.addPointValue("Ry");
@@ -296,7 +304,7 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 					problemDriver = "MZCThinPlate";
 					meshModel.setProblemDriver(problemDriver);
 					
-				} else if (gAnlType.equalsIgnoreCase(bundle.getString("KirchhoffThinPlateBFS"))) { // 9 Kirchhoff BFS Thin Plate
+				} else if (gAnlType.equalsIgnoreCase(bundle.getString("KirchhoffThinPlateBFS"))) { // [19] Kirchhoff BFS Thin Plate
 					dofLabels.addPointValue("Dz");
 					dofLabels.addPointValue("Rx");
 					dofLabels.addPointValue("Ry");
@@ -307,7 +315,7 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 					problemDriver = "Parametric";
 					meshModel.setProblemDriver(problemDriver);
 					
-				} else if (gAnlType.equalsIgnoreCase(bundle.getString("KirchhoffThinPlateBFS-AI"))) { // 10 Kirchhoff BFS Thin Plate with Analytic Integration 
+				} else if (gAnlType.equalsIgnoreCase(bundle.getString("KirchhoffThinPlateBFS-AI"))) { // [20] Kirchhoff BFS Thin Plate with Analytic Integration 
 					dofLabels.addPointValue("Dz");
 					dofLabels.addPointValue("Rx");
 					dofLabels.addPointValue("Ry");
@@ -318,7 +326,7 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 					problemDriver = "BFSThinPlate";
 					meshModel.setProblemDriver(problemDriver);	
 					
-				} else if (gAnlType.equalsIgnoreCase(bundle.getString("KirchhoffThinPlateCKZ"))) { // 11 Kirchhoff CKZ Thin Plate
+				} else if (gAnlType.equalsIgnoreCase(bundle.getString("KirchhoffThinPlateCKZ"))) { // [21] Kirchhoff CKZ Thin Plate
 					dofLabels.addPointValue("Dz");
 					dofLabels.addPointValue("Rx");
 					dofLabels.addPointValue("Ry");
@@ -328,7 +336,7 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 					problemDriver = "Parametric";
 					meshModel.setProblemDriver(problemDriver);
 					
-				} else if (gAnlType.equalsIgnoreCase(bundle.getString("KirchhoffThinPlateCKZ-AI"))) { // 12 Kirchhoff CKZ Thin Plate with Analytic Integration 
+				} else if (gAnlType.equalsIgnoreCase(bundle.getString("KirchhoffThinPlateCKZ-AI"))) { // [22] Kirchhoff CKZ Thin Plate with Analytic Integration 
 					dofLabels.addPointValue("Dz");
 					dofLabels.addPointValue("Rx");
 					dofLabels.addPointValue("Ry");
@@ -338,7 +346,7 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 					problemDriver = "CKZThinPlate";
 					meshModel.setProblemDriver(problemDriver);
 					
-				} else if (gAnlType.equalsIgnoreCase(bundle.getString("KirchhoffThinPlateCowper"))) { // 13 Kirchhoff Cowper Thin Plate
+				} else if (gAnlType.equalsIgnoreCase(bundle.getString("KirchhoffThinPlateCowper"))) { // [23] Kirchhoff Cowper Thin Plate
 					dofLabels.addPointValue("Dz");
 					dofLabels.addPointValue("Rx");
 					dofLabels.addPointValue("Ry");
@@ -351,7 +359,7 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 					problemDriver = "Parametric";
 					meshModel.setProblemDriver(problemDriver);
 					
-				} else if (gAnlType.equalsIgnoreCase(bundle.getString("KirchhoffThinPlateCowper-AI"))) { // 14 Kirchhoff Cowper Thin Plate with Analytic Integration 
+				} else if (gAnlType.equalsIgnoreCase(bundle.getString("KirchhoffThinPlateCowper-AI"))) { // [24] Kirchhoff Cowper Thin Plate with Analytic Integration 
 					dofLabels.addPointValue("Dz");
 					dofLabels.addPointValue("Rx");
 					dofLabels.addPointValue("Ry");
@@ -364,6 +372,14 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 					problemDriver = "CowperThinPlate";
 					meshModel.setProblemDriver(problemDriver);
 					
+				} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg1001"))) { // [101] Framed + Plane
+					dofLabels.addPointValue("Dx");
+					dofLabels.addPointValue("Dy");
+					elementType = "ParametricElement";
+					elementShape = "NULL";
+					constitutiveModel = "LinearElasticConstModel";
+					problemDriver = "Parametric";
+					meshModel.setProblemDriver(problemDriver);					
 				}
 
 				// Making PointValues to vertex's map.

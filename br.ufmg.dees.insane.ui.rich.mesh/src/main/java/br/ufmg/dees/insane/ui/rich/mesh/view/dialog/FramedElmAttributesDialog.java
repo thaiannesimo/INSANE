@@ -145,7 +145,7 @@ public class FramedElmAttributesDialog extends JDialog implements ActionListener
 		this.setDimensionComponent(tabbedPane, new Dimension(320, 420));
 		tabbedPane.add(bundle.getString("cmdElemAttributes_msg11"), getTabTemperature());
 		tabbedPane.add(bundle.getString("cmdElemAttributes_msg14"), getTabEqNodalForces());
-		tabbedPane.add(bundle.getString("cmdElemAttributes_msg12"), getTabLiberations());
+		tabbedPane.add(bundle.getString("cmdElemAttributes_msg12"), getTabEndReleases());
 		tabbedPane.add(bundle.getString("cmdElemAttributes_msg13"), getTabPreStrains());
 
 		nf = (DecimalFormat) NumberFormat.getNumberInstance(Locale.UK);
@@ -501,7 +501,7 @@ public class FramedElmAttributesDialog extends JDialog implements ActionListener
 	 * Returns the [ Liberations at extremities ] tab.  
 	 * @return panelLiberation
 	 */
-	private JPanel getTabLiberations() {
+	private JPanel getTabEndReleases() {
 		
 		Dimension	dimPanelLine = new Dimension(w - 40, 35);
 		

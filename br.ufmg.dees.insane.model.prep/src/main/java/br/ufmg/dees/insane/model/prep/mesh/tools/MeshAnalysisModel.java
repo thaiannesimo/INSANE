@@ -74,34 +74,33 @@ public class MeshAnalysisModel {
 	public ArrayList<String> getAnalysisModelList() {
 		ArrayList<String> anModelList  = new ArrayList<String>();
 		
-		anModelList.add(bundle.getString("dlgAnalysis_msg1"));    // [00] Beam
-		anModelList.add(bundle.getString("dlgAnalysis_msg2"));    // [01] Plane Frame
-		anModelList.add(bundle.getString("dlgAnalysis_msg3"));    // [02] Plane Truss
-		anModelList.add(bundle.getString("dlgAnalysis_msg4"));    // [03] Grid
-		anModelList.add(bundle.getString("dlgAnalysis_msg5"));    // [04] Space Frame
-		anModelList.add(bundle.getString("dlgAnalysis_msg6"));    // [05] Space Truss
-		anModelList.add(bundle.getString("dlgAnalysis_msg7"));    // [06] Plane Stress
-		anModelList.add(bundle.getString("dlgAnalysis_msg8"));    // [07] Plane Strain
-		anModelList.add(bundle.getString("dlgAnalysis_msg9"));    // [08] Axisymmetric
+		anModelList.add(bundle.getString("dlgAnalysis_msg1"));  // [00] Beam
+		anModelList.add(bundle.getString("dlgAnalysis_msg2"));  // [01] Plane Frame
+		anModelList.add(bundle.getString("dlgAnalysis_msg3"));  // [02] Plane Truss
+		anModelList.add(bundle.getString("dlgAnalysis_msg4"));  // [03] Grid
+		anModelList.add(bundle.getString("dlgAnalysis_msg5"));  // [04] Space Frame
+		anModelList.add(bundle.getString("dlgAnalysis_msg6"));  // [05] Space Truss
+		anModelList.add(bundle.getString("dlgAnalysis_msg7"));  // [06] Plane Stress
+		anModelList.add(bundle.getString("dlgAnalysis_msg8"));  // [07] Plane Strain
+		anModelList.add(bundle.getString("dlgAnalysis_msg9"));  // [08] Axisymmetric
 		
-		//anModelList.add(bundle.getString("dlgAnalysis_msg10")); // [09] Euler Space Frame
-		//anModelList.add(bundle.getString("dlgAnalysis_msg11")); // [10] Timoshenko Space Frame
+		anModelList.add(bundle.getString("dlgAnalysis_msg10")); // [09] Euler Space Frame
+		anModelList.add(bundle.getString("dlgAnalysis_msg11")); // [10] Timoshenko Space Frame
 		
-		//anModelList.add(bundle.getString("dlgAnalysis_msg12")); // [11]
-		//anModelList.add(bundle.getString("dlgAnalysis_msg13")); // [12]
-		//anModelList.add(bundle.getString("dlgAnalysis_msg14")); // [13]
-		//anModelList.add(bundle.getString("dlgAnalysis_msg15")); // [14]
-		//anModelList.add(bundle.getString("dlgAnalysis_msg16")); // [15]
-		//anModelList.add(bundle.getString("dlgAnalysis_msg17")); // [16]
-		//anModelList.add(bundle.getString("dlgAnalysis_msg18")); // [17]
-		//anModelList.add(bundle.getString("dlgAnalysis_msg19")); // [18]
-		//anModelList.add(bundle.getString("dlgAnalysis_msg20")); // [19]
-		//anModelList.add(bundle.getString("dlgAnalysis_msg21")); // [20]
-		
-		//anModelList.add(bundle.getString("dlgAnalysis_msg22")); // [21]
-		//anModelList.add(bundle.getString("dlgAnalysis_msg23")); // [22]
-		//anModelList.add(bundle.getString("dlgAnalysis_msg24")); // [23]
-		//anModelList.add(bundle.getString("dlgAnalysis_msg25")); // [24]
+		anModelList.add(bundle.getString("dlgAnalysis_msg12")); // [11] Reissner Mindlin Thick Plate
+		anModelList.add(bundle.getString("dlgAnalysis_msg13")); // [12] Reissner Mindlin Thin Plate with Reduced Integration
+		anModelList.add(bundle.getString("dlgAnalysis_msg14")); // [13] Reissner Mindlin Thin Plate with Seletive Integration
+		anModelList.add(bundle.getString("dlgAnalysis_msg15")); // [14] Reissner Mindlin Thin Plate with Substitutive Shear Strain
+		anModelList.add(bundle.getString("dlgAnalysis_msg16")); // [15] Reissner Mindlin Heterosis Thin Plate with Reduced Integration
+		anModelList.add(bundle.getString("dlgAnalysis_msg17")); // [16] Reissner Mindlin Heterosis Thin Plate with Substitutive Integration
+		anModelList.add(bundle.getString("dlgAnalysis_msg18")); // [17] Kirchhoff MZC Thin Plate with Numeric Integration
+		anModelList.add(bundle.getString("dlgAnalysis_msg19")); // [18] Kirchhoff MZC Thin Plate with Analytic Integration
+		anModelList.add(bundle.getString("dlgAnalysis_msg20")); // [19] Kirchhoff BFS Thin Plate with Numeric Integration
+		anModelList.add(bundle.getString("dlgAnalysis_msg21")); // [20] Kirchhoff BFS Thin Plate with Analytic Integration
+		anModelList.add(bundle.getString("dlgAnalysis_msg22")); // [21] Kirchhoff CKZ Thin Plate with Numeric Integration
+		anModelList.add(bundle.getString("dlgAnalysis_msg23")); // [22] Kirchhoff CKZ Thin Plate with Analytic Integration
+		anModelList.add(bundle.getString("dlgAnalysis_msg24")); // [23] Kirchhoff Cowper Thin Plate with Numeric Integration
+		anModelList.add(bundle.getString("dlgAnalysis_msg25")); // [24] Kirchhoff Cowper Thin Plate with Analytic Integration
 		
 		
 		anModelList.add(bundle.getString("dlgAnalysis_msg1001")); // [] Framed + Plane
