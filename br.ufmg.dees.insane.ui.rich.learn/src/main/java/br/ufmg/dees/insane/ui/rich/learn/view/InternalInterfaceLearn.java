@@ -403,6 +403,10 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	 */
 	public InternalInterfaceLearn(LearnModel learnModel) {
 		this.learnModel = learnModel;
+		LearnController controller = (LearnController) this.view.getController();
+		controller.setLearnModel(learnModel);
+		controller.setView(this.view);
+		controller.init();
 		try {
 			init();
 		} catch (Exception e) {
