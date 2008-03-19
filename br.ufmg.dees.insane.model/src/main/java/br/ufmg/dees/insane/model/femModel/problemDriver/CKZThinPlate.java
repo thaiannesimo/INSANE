@@ -88,7 +88,59 @@ public class CKZThinPlate extends KirchhoffThinPlate implements Serializable {
 
 		return (this.signal(this.adjustMatrix(finalStiffnessMatrix)));
 	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getA(Element e) {
+		IMatrix cartesianNodalCoordsMatrix = ((ThinPlateElement) e).getCartesianNodalCoordsMatrix();
+		IVector centroid = this.getCentroid(cartesianNodalCoordsMatrix);
 
+		double x1 = cartesianNodalCoordsMatrix.getElement(0,0) - centroid.getElement(0);
+		double x2 = cartesianNodalCoordsMatrix.getElement(1,0) - centroid.getElement(0);
+		double x3 = cartesianNodalCoordsMatrix.getElement(2,0) - centroid.getElement(0);
+
+		double y1 = cartesianNodalCoordsMatrix.getElement(0,1) - centroid.getElement(1);
+		double y2 = cartesianNodalCoordsMatrix.getElement(1,1) - centroid.getElement(1);
+		double y3 = cartesianNodalCoordsMatrix.getElement(2,1) - centroid.getElement(1);
+
+		double a1 = x3-x2;
+		double a2 = x1-x3;
+		double a3 = x2-x1;
+
+		double b1 = y2-y3;
+		double b2 = y3-y1;
+		double b3 = y1-y2;
+
+		double A = 0.5*(x2*y3+x3*y1+x1*y2-x2*y1-x1*y3-x3*y2);
+
+		double t = ((ThinPlateElement)e).getThickness();
+		double d = ((ThinPlateElement)e).getDensity();
+
+		double c = d*t*A/384.0;
+
+		IMatrix m = new IMatrix(9,9);
+		m.setZero();
+
+		m.setElement( 0,0, 31       );  
+		m.setElement( 1,0, 4*a3-4*a2);  m.setElement( 1,1, a3*a3+a2*a2); 
+		m.setElement( 2,0, 4*b3-4*b2);  m.setElement( 2,1, a3*b3+a2*b2);  m.setElement( 2,2, b3*b3+b2*b2); 
+		m.setElement( 3,0, 16       );  m.setElement( 3,1, 4*a3       );  m.setElement( 3,2, 4*b3       );  m.setElement( 3,3, 32       );    
+		m.setElement( 4,0,-4*a3     );  m.setElement( 4,1,-a3*a3      );  m.setElement( 4,2,-a3*b3      );  m.setElement( 4,3,-4*a3+4*a1);  m.setElement( 4,4, a3*a3+a1*a1); 
+		m.setElement( 5,0,-4*b3     );  m.setElement( 5,1,-a3*b3      );  m.setElement( 5,2,-b3*b3      );  m.setElement( 5,3,-4*b3+4*b1);  m.setElement( 5,4, a3*b3+a1*b1);  m.setElement( 5,5, b3*b3+b1*b1); 
+		m.setElement( 6,0, 16       );  m.setElement( 6,1,-4*a2       );  m.setElement( 6,2,-4*b2       );  m.setElement( 6,3, 16       );  m.setElement( 6,4, 4*a1       );  m.setElement( 6,5, 4*b1       );  m.setElement( 6,6, 32       );
+		m.setElement( 7,0, 4*a2     );  m.setElement( 7,1,-a2*a2      );  m.setElement( 7,2,-a2*b2      );  m.setElement( 7,3,-4*a1     );  m.setElement( 7,4,-a1*a1      );  m.setElement( 7,5,-a1*b1      );  m.setElement( 7,6,-4*a1+4*a2);  m.setElement( 7,7,a1*a1+a2*a2);
+		m.setElement( 8,0, 4*b2     );  m.setElement( 8,1,-a2*b2      );  m.setElement( 8,2,-b2*b2      );  m.setElement( 8,3,-4*b1     );  m.setElement( 8,4,-a1*b1      );  m.setElement( 8,5,-b1*b1      );  m.setElement( 8,6,-4*b1+4*b2);  m.setElement( 8,7,a1*b1+a2*b2);  m.setElement( 8,8,b1*b1+b2*b2);
+
+		for(int i = 0; i < 9; i++){
+			for(int j = 0; j < 9; j++){
+				m.setElement(i,j,(m.getElement(j,i)));
+			}
+		}
+				
+		m.setScale(c);
+		return m;
+	}
+	
 	/**
 	 * Mounts the geometric properties matrix.
 	 * @param x1 nodal coordinate of the corner 1 in direction x in cartesian system. 

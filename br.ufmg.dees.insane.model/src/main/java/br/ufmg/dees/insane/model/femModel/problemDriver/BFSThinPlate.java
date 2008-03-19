@@ -70,6 +70,53 @@ public class BFSThinPlate extends KirchhoffThinPlate implements Serializable {
 		finalStiffnessMatrix.setScale(d);
 		return (finalStiffnessMatrix);
 	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getA(Element e) {
+		IMatrix cartesianNodalCoordsMatrix = ((ThinPlateElement)e).getCartesianNodalCoordsMatrix();
+		double a1 = (Math.abs(cartesianNodalCoordsMatrix.getElement(1,0)-cartesianNodalCoordsMatrix.getElement(0,0))+Math.abs(cartesianNodalCoordsMatrix.getElement(3,0)-cartesianNodalCoordsMatrix.getElement(2,0)))/4;
+		double a2 = (Math.abs(cartesianNodalCoordsMatrix.getElement(1,1)-cartesianNodalCoordsMatrix.getElement(0,1))+Math.abs(cartesianNodalCoordsMatrix.getElement(3,1)-cartesianNodalCoordsMatrix.getElement(2,1)))/4;
+		double b1 = (Math.abs(cartesianNodalCoordsMatrix.getElement(3,1)-cartesianNodalCoordsMatrix.getElement(0,1))+Math.abs(cartesianNodalCoordsMatrix.getElement(2,1)-cartesianNodalCoordsMatrix.getElement(1,1)))/4;
+		double b2 = (Math.abs(cartesianNodalCoordsMatrix.getElement(3,0)-cartesianNodalCoordsMatrix.getElement(0,0))+Math.abs(cartesianNodalCoordsMatrix.getElement(2,0)-cartesianNodalCoordsMatrix.getElement(1,0)))/4;
+
+		double a = this.getCte(a1,a2);
+		double b = this.getCte(b1,b2);
+
+		double t = ((ThinPlateElement)e).getThickness();
+		double d = ((ThinPlateElement)e).getDensity();
+
+		double c = d*t*a*b/11025.0;
+
+		IMatrix m = new IMatrix(16,16);
+		m.setZero();
+
+		m.setElement( 0,0, 6084   );  
+		m.setElement( 1,0, 1716*a );  m.setElement( 1,1, 624*a*a  ); 
+		m.setElement( 2,0, 1716*b );  m.setElement( 2,1, 484*a*b  );  m.setElement( 2,2, 624*b*b  ); 
+		m.setElement( 3,0, 484*a*b);  m.setElement( 3,1, 176*a*a*b);  m.setElement( 3,2, 176*b*b*a);  m.setElement( 3,3, 64*a*a*b*b);    
+		m.setElement( 4,0, 2106   );  m.setElement( 4,1, 1014*a   );  m.setElement( 4,2, 594*b    );  m.setElement( 4,3, 286*a*b   );  m.setElement( 4,4, 6084   ); 
+		m.setElement( 5,0,-1014*a );  m.setElement( 5,1,-468*a*a  );  m.setElement( 5,2,-286*a*b  );  m.setElement( 5,3,-132*a*a*b );  m.setElement( 5,4,-1716*a );  m.setElement( 5,5, 624*a*a  ); 
+		m.setElement( 6,0, 594*b  );  m.setElement( 6,1, 286*a*b  );  m.setElement( 6,2, 216*b*b  );  m.setElement( 6,3, 104*b*b*a );  m.setElement( 6,4, 1716*b );  m.setElement( 6,5,-484*a*b  );  m.setElement( 6,6, 624*b*b  );
+		m.setElement( 7,0,-286*a*b);  m.setElement( 7,1,-132*a*a*b);  m.setElement( 7,2,-104*b*b*a);  m.setElement( 7,3,-48*a*a*b*b);  m.setElement( 7,4,-484*a*b);  m.setElement( 7,5, 176*a*a*b);  m.setElement( 7,6,-176*b*b*a);  m.setElement( 7,7, 64*a*a*b*b);
+		m.setElement( 8,0, 729    );  m.setElement( 8,1, 351*a    );  m.setElement( 8,2, 351*b    );  m.setElement( 8,3, 169*a*b   );  m.setElement( 8,4, 2106   );  m.setElement( 8,5,-594*a    );  m.setElement( 8,6, 1014*b   );  m.setElement( 8,7,-286*a*b   );  m.setElement( 8,8, 6084   );
+		m.setElement( 9,0,-351*a  );  m.setElement( 9,1,-162*a*a  );  m.setElement( 9,2,-169*a*b  );  m.setElement( 9,3,-78*a*a*b  );  m.setElement( 9,4,-594*a  );  m.setElement( 9,5, 216*a*a  );  m.setElement( 9,6,-286*a*b  );  m.setElement( 9,7, 104*a*a*b );  m.setElement( 9,8,-1716*a );  m.setElement( 9,9, 624*a*a  );
+		m.setElement(10,0,-351*b  );  m.setElement(10,1,-169*a*b  );  m.setElement(10,2,-162*b*b  );  m.setElement(10,3,-78*b*b*a  );  m.setElement(10,4,-1014*b );  m.setElement(10,5, 286*a*b  );  m.setElement(10,6,-468*b*b  );  m.setElement(10,7, 132*b*b*a );  m.setElement(10,8,-1716*b );  m.setElement(10,9, 484*a*b  );  m.setElement(10,10, 624*b*b  );
+		m.setElement(11,0, 169*a*b);  m.setElement(11,1, 78*a*a*b );  m.setElement(11,2, 78*b*b*a );  m.setElement(11,3, 36*a*a*b*b);  m.setElement(11,4, 286*a*b);  m.setElement(11,5,-104*a*a*b);  m.setElement(11,6, 132*b*b*a);  m.setElement(11,7,-48*a*a*b*b);  m.setElement(11,8, 484*a*b);  m.setElement(11,9,-176*a*a*b);  m.setElement(11,10,-176*b*b*a);  m.setElement(11,11, 64*a*a*b*b);
+		m.setElement(12,0, 2106   );  m.setElement(12,1, 594*a    );  m.setElement(12,2, 1014*b   );  m.setElement(12,3, 286*a*b   );  m.setElement(12,4, 729    );  m.setElement(12,5,-351*a    );  m.setElement(12,6, 351*b    );  m.setElement(12,7,-169*a*b   );  m.setElement(12,8, 2106   );  m.setElement(12,9,-1014*a   );  m.setElement(12,10,-594*b    );  m.setElement(12,11, 286*a*b   );  m.setElement(12,12, 6084   );
+		m.setElement(13,0, 594*a  );  m.setElement(13,1, 216*a*a  );  m.setElement(13,2, 286*a*b  );  m.setElement(13,3, 104*a*a*b );  m.setElement(13,4, 351*a  );  m.setElement(13,5,-162*a*a  );  m.setElement(13,6, 169*a*b  );  m.setElement(13,7,-78*a*a*b  );  m.setElement(13,8, 1014*a );  m.setElement(13,9,-468*a*a  );  m.setElement(13,10,-286*a*b  );  m.setElement(13,11, 132*a*a*b );  m.setElement(13,12, 1716*a );  m.setElement(13,13, 624*a*a  );
+		m.setElement(14,0,-1014*b );  m.setElement(14,1,-286*a*b  );  m.setElement(14,2,-486*b*b  );  m.setElement(14,3,-132*b*b*a );  m.setElement(14,4,-351*b  );  m.setElement(14,5, 169*a*b  );  m.setElement(14,6,-162*b*b  );  m.setElement(14,7, 78*b*b*a  );  m.setElement(14,8,-594*b  );  m.setElement(14,9, 286*a*b  );  m.setElement(14,10, 216*b*b  );  m.setElement(14,11,-104*b*b*a );  m.setElement(14,12,-1716*b );  m.setElement(14,13,-484*a*b  );  m.setElement(14,14,624*b*b  );
+		m.setElement(15,0,-286*a*b);  m.setElement(15,1,-104*a*a*b);  m.setElement(15,2,-132*b*b*a);  m.setElement(15,3,-48*a*a*b*b);  m.setElement(15,4,-169*a*b);  m.setElement(15,5, 78*a*a*b );  m.setElement(15,6,-78*b*b*a );  m.setElement(15,7, 36*a*a*b*b);  m.setElement(15,8,-286*a*b);  m.setElement(15,9, 132*a*a*b);  m.setElement(15,10, 104*b*b*a);  m.setElement(15,11,-48*a*a*b*b);  m.setElement(15,12,-484*a*b);  m.setElement(15,13,-176*a*a*b);  m.setElement(15,14,176*b*b*a);  m.setElement(15,15,-286*a*b);
+
+		for(int i = 0; i < 16; i++){
+			for(int j = 0; j < 16; j++){
+				m.setElement(i,j,(m.getElement(j,i)));
+			}
+		}
+				
+		m.setScale(c);
+		return m;
+	}
 
 	/**
 	 * Mounts the stiffness matrix K.

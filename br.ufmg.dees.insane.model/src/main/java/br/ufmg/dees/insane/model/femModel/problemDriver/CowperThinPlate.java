@@ -89,6 +89,58 @@ public class CowperThinPlate extends KirchhoffThinPlate implements Serializable 
 		return (finalStiffnessMatrix);
 	}
 
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getA(Element e){
+		int numberOfDegreesOfFreedom = ((ThinPlateElement)e).getNumberOfDegreesOfFreedom();
+		IMatrix massMatrix = new IMatrix(numberOfDegreesOfFreedom,numberOfDegreesOfFreedom);
+		massMatrix.setZero();
+		IMatrix cartesianNodalCoordsMatrix = e.getCartesianNodalCoordsMatrix();
+
+		double x1 = cartesianNodalCoordsMatrix.getElement(0,0);
+		double x2 = cartesianNodalCoordsMatrix.getElement(1,0);
+		double x3 = cartesianNodalCoordsMatrix.getElement(2,0);
+
+		double y1 = cartesianNodalCoordsMatrix.getElement(0,1);
+		double y2 = cartesianNodalCoordsMatrix.getElement(1,1);
+		double y3 = cartesianNodalCoordsMatrix.getElement(2,1);
+
+		double r = Math.sqrt(Math.pow((x2-x1),2)+Math.pow((y2-y1),2));
+
+		this.a = ((x2-x3)*(x2-x1)+(y2-y3)*(y2-y1))/r;
+		this.b = ((x3-x1)*(x2-x1)+(y3-y1)*(y2-y1))/r;
+		this.c = ((x2-x1)*(y3-y1)-(x3-x1)*(y2-y1))/r;
+
+		double t = ((ThinPlateElement)e).getThickness();
+		double d = ((ThinPlateElement)e).getDensity();
+
+		IMatrix t1 = this.t();
+		IMatrix r1 = this.r(x1,x2,y1,y2);
+
+		IMatrix m1 = new IMatrix(20,20);
+		m1.setZero();
+		int[] m = this.m();
+		int[] n = this.n();
+		
+		for(int i = 0; i > 20; i++){
+			for(int j = 0; j > 20; j++){
+				m1.setElement(i,j,this.f(m[i]+m[j],n[i]+n[j]));
+			}
+		}
+
+		IMatrix t2r = new IMatrix(20,18);
+		t2r.setZero();
+		t2r.mul(this.t2(t1),r1);
+
+		IMatrix m2 = new IMatrix(t2r.getNumCol(),m1.getNumCol());
+		m2.mulTransposeLeft(t2r,m1);
+
+		massMatrix.mul(m2,t2r);
+		massMatrix.setScale(d*t);
+
+		return(massMatrix);
+	}
+
 	/**
 	 * 
 	 * @return m
