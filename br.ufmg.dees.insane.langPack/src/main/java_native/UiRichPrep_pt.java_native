@@ -542,7 +542,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgAnalysis_msg12", "Reissner Mindlin Placa Espessa"},
 		{"dlgAnalysis_msg13", "Reissner Mindlin Placa Fina - Integração Reduzida"},
 		{"dlgAnalysis_msg14", "Reissner Mindlin Placa Fina - Integração Seletiva"},
-		{"dlgAnalysis_msg15", "Reissner Mindlin Placa Fina - SSS"},
+		{"dlgAnalysis_msg15", "Reissner Mindlin Placa Fina - Deformação de Cisalhamento Imposta"},
 		{"dlgAnalysis_msg16", "Reissner Mindlin Placa Fina - Heterosis Integração Reduzida"},
 		{"dlgAnalysis_msg17", "Reissner Mindlin Placa Fina - Heterosis Integração Seletiva"},
 		{"dlgAnalysis_msg18", "Kirchhoff Placa Fina - MZC"},

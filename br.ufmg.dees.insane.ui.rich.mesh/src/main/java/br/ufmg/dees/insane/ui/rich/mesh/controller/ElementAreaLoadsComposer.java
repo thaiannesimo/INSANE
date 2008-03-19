@@ -42,6 +42,7 @@ import br.ufmg.dees.insane.draw.ElementLoadDraw;
 import br.ufmg.dees.insane.draw.NodalLoadDraw;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.PlanarSubdivision;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
 import br.ufmg.dees.insane.model.prep.mesh.load.MeshElementLoad;
 import br.ufmg.dees.insane.model.prep.mesh.load.MeshLoading;
@@ -49,6 +50,7 @@ import br.ufmg.dees.insane.model.prep.mesh.load.MeshPointLoad;
 import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.IValue;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
+import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /**
  * The area loads composer for the Mesh model.
@@ -130,17 +132,15 @@ public class ElementAreaLoadsComposer implements Composable {
 						ArrayList<MeshPointLoad> mplList = elemAreaLoad.getPointLoadsList();
 						
 						if (mplList.size() >= 3) {
-							int id = 0;
 							ArrayList<IPoint3d> points3dList = new ArrayList<IPoint3d>();
 							
 							if (pointLoadVisualizable.isCoordsOn()) {
 								// Composing the point loads at the vertex.
 								for (int k = 0; k < mplList.size(); k++) {
-									id = k + 1;
 									IPoint3d p3d = mplList.get(k).getCoord();
 									points3dList.add(p3d);
 									DoublePointValues dpv = mplList.get(k).getLoads();
-									composePointLoad(loading, p3d, dpv, id);
+									composePointLoad(loading, p3d, dpv, face);
 								}  // end of for k
 								
 								
@@ -177,105 +177,128 @@ public class ElementAreaLoadsComposer implements Composable {
 	 * Composes the elemPointLoadsDrawList to each MeshPointLoad. 
 	 * @param loading The current MeshLoading
 	 * @param pt A IPoint3d
-	 * @param id The id of the point load.
+	 * @param face The element
 	 * @param dpv The DoublePointValues
 	 */
-	private void composePointLoad(MeshLoading loading, IPoint3d pt, DoublePointValues dpv, int id) {
+	@SuppressWarnings("unchecked")
+	private void composePointLoad(MeshLoading loading, IPoint3d pt, DoublePointValues dpv, Face face) {
 		
-		double fx = dpv.getDoublePointValue(0);
-		double fy = dpv.getDoublePointValue(1);
-		double fz = dpv.getDoublePointValue(2);
-		double mx = dpv.getDoublePointValue(3);
-		double my = dpv.getDoublePointValue(4);
-		double mz = dpv.getDoublePointValue(5);
-
+		double[] angles = {0, 0, 0};
 		Color loadColor = loading.getColor();
 		IPoint3d p3d = pt;
 
-		if (fx != 0) {
-			NodalLoadDraw draw = new NodalLoadDraw.FX(p3d, this.view, fx);
-			draw.setLabel("Fx = " + fx);
-			draw.setLabelAngle(0);
-			draw.setLoadColor(loadColor);
-			draw.setLabelOn(pointLoadVisualizable.isLabelOn());
-			draw.setLabelSize(pointLoadVisualizable.getLabelSize());
-			if (dpv.getDoublePointValue(0) > 0) {
-				draw.setAngle(0);
-			} else {
-				draw.setAngle(Math.PI);
+    	ArrayList<String> incidence = (ArrayList<String>) face.getValue("INCIDENCE");
+    	Vertex v1 = meshPrepModel.getDataStructure().getVertex(incidence.get(0));
+		StringPointValues dofLabels = ((StringPointValues) v1.getValue("DOF_LABELS"));
+		
+		for (int i = 0; i < dofLabels.getSize(); i++) {
+			String dof = dofLabels.getStringPointValue(i);
+			
+			if (dof.equalsIgnoreCase("Dx")) {
+				double fx = dpv.getDoublePointValue(i);
+				if (fx != 0) {
+					NodalLoadDraw draw = new NodalLoadDraw.FX(p3d, this.view, fx);
+					draw.setLabel("Fx = " + fx);
+					draw.setLabelAngle(0);
+					draw.setLoadColor(loadColor);
+					draw.setLabelOn(pointLoadVisualizable.isLabelOn());
+					draw.setLabelSize(pointLoadVisualizable.getLabelSize());
+					draw.setAngles(angles);
+					if (fx > 0) {
+						draw.setAngle(0);
+					} else {
+						draw.setAngle(Math.PI);
+					}
+					elemPointLoadsDrawList.add(draw);
+				}
 			}
-			elemPointLoadsDrawList.add(draw);
-		}
-		if (fy != 0) {
-			NodalLoadDraw draw = new NodalLoadDraw.FY(p3d, this.view, fy);
-			draw.setLabel("Fy = " + fy);
-			draw.setLabelAngle(Math.PI / 2);
-			draw.setLoadColor(loadColor);
-			draw.setLabelOn(pointLoadVisualizable.isLabelOn());
-			draw.setLabelSize(pointLoadVisualizable.getLabelSize());
-			if (dpv.getDoublePointValue(1) > 0) {
-				draw.setAngle(0);
-			} else {
-				draw.setAngle(Math.PI);
+			if (dof.equalsIgnoreCase("Dy")) {
+				double fy = dpv.getDoublePointValue(i);
+				if (fy != 0) {
+					NodalLoadDraw draw = new NodalLoadDraw.FY(p3d, this.view, fy);
+					draw.setLabel("Fy = " + fy);
+					draw.setLabelAngle(Math.PI / 2);
+					draw.setLoadColor(loadColor);
+					draw.setLabelOn(pointLoadVisualizable.isLabelOn());
+					draw.setLabelSize(pointLoadVisualizable.getLabelSize());
+					draw.setAngles(angles);
+					if (fy > 0) {
+						draw.setAngle(0);
+					} else {
+						draw.setAngle(Math.PI);
+					}
+					elemPointLoadsDrawList.add(draw);
+				}
 			}
-			elemPointLoadsDrawList.add(draw);
-		}
-		if (fz != 0) {
-			NodalLoadDraw draw = new NodalLoadDraw.FZ(p3d, this.view, fz);
-			draw.setLabel("Fz = " + fz);
-			draw.setLabelAngle(0);
-			draw.setLoadColor(loadColor);
-			draw.setLabelOn(pointLoadVisualizable.isLabelOn());
-			draw.setLabelSize(pointLoadVisualizable.getLabelSize());
-			if (dpv.getDoublePointValue(2) > 0) {
-				draw.setAngle(0);
-			} else {
-				draw.setAngle(Math.PI);
+			if (dof.equalsIgnoreCase("Dz")) {
+				double fz = dpv.getDoublePointValue(i);
+				if (fz != 0) {
+					NodalLoadDraw draw = new NodalLoadDraw.FZ(p3d, this.view, fz);
+					draw.setLabel("Fz = " + fz);
+					draw.setLabelAngle(0);
+					draw.setLoadColor(loadColor);
+					draw.setLabelOn(pointLoadVisualizable.isLabelOn());
+					draw.setLabelSize(pointLoadVisualizable.getLabelSize());
+					if (fz > 0) {
+						draw.setAngle(0);
+					} else {
+						draw.setAngle(Math.PI);
+					}
+					elemPointLoadsDrawList.add(draw);	
+				}
 			}
-			elemPointLoadsDrawList.add(draw);
-		}
-		if (mx != 0) {
-			NodalLoadDraw draw = new NodalLoadDraw.MX(p3d, this.view, mx);
-			draw.setLabel("Mx = " + mx);
-			draw.setLabelAngle(0);
-			draw.setLoadColor(loadColor);
-			draw.setLabelOn(pointLoadVisualizable.isLabelOn());
-			draw.setLabelSize(pointLoadVisualizable.getLabelSize());
-			if (dpv.getDoublePointValue(3) > 0) {
-				draw.setAngle(0);
-			} else {
-				draw.setAngle(Math.PI);
+			if (dof.equalsIgnoreCase("Rx")) {
+				double mx = dpv.getDoublePointValue(i);
+				if (mx != 0) {
+					NodalLoadDraw draw = new NodalLoadDraw.MX(p3d, this.view, mx);
+					draw.setLabel("Mx = " + mx);
+					draw.setLabelAngle(0);
+					draw.setLoadColor(loadColor);
+					draw.setLabelOn(pointLoadVisualizable.isLabelOn());
+					draw.setLabelSize(pointLoadVisualizable.getLabelSize());
+					if (mx > 0) {
+						draw.setAngle(0);
+					} else {
+						draw.setAngle(Math.PI);
+					}
+					elemPointLoadsDrawList.add(draw);
+				}
 			}
-			elemPointLoadsDrawList.add(draw);
-		}
-		if (my != 0) {
-			NodalLoadDraw draw = new NodalLoadDraw.MY(p3d, this.view, my);
-			draw.setLabel("My = " + my);
-			draw.setLabelAngle(Math.PI / 2);
-			draw.setLoadColor(loadColor);
-			draw.setLabelOn(pointLoadVisualizable.isLabelOn());
-			draw.setLabelSize(pointLoadVisualizable.getLabelSize());
-			if (dpv.getDoublePointValue(4) > 0) {
-				draw.setAngle(0);
-			} else {
-				draw.setAngle(Math.PI);
+			if (dof.equalsIgnoreCase("Ry")) {
+				double my = dpv.getDoublePointValue(i);
+				if (my != 0) {
+					NodalLoadDraw draw = new NodalLoadDraw.MY(p3d, this.view, my);
+					draw.setLabel("My = " + my);
+					draw.setLabelAngle(Math.PI / 2);
+					draw.setLoadColor(loadColor);
+					draw.setLabelOn(pointLoadVisualizable.isLabelOn());
+					draw.setLabelSize(pointLoadVisualizable.getLabelSize());
+					if (my > 0) {
+						draw.setAngle(0);
+					} else {
+						draw.setAngle(Math.PI);
+					}
+					elemPointLoadsDrawList.add(draw);
+				}
 			}
-			elemPointLoadsDrawList.add(draw);
-		}
-		if (mz != 0) {
-			NodalLoadDraw draw = new NodalLoadDraw.MZ(p3d, this.view, mz);
-			draw.setLabel("Mz = " + mz);
-			draw.setLabelAngle(0);
-			draw.setLoadColor(loadColor);
-			draw.setLabelOn(pointLoadVisualizable.isLabelOn());
-			draw.setLabelSize(pointLoadVisualizable.getLabelSize());
-			if (dpv.getDoublePointValue(5) > 0) {
-				draw.setAngle(0);
-			} else {
-				draw.setAngle(Math.PI);
+			if (dof.equalsIgnoreCase("Rz")) {
+				double mz = dpv.getDoublePointValue(i);
+				if (mz != 0) {
+					NodalLoadDraw draw = new NodalLoadDraw.MZ(p3d, this.view, mz);
+					draw.setLabel("Mz = " + mz);
+					draw.setLabelAngle(0);
+					draw.setLoadColor(loadColor);
+					draw.setLabelOn(pointLoadVisualizable.isLabelOn());
+					draw.setLabelSize(pointLoadVisualizable.getLabelSize());
+					if (mz > 0) {
+						draw.setAngle(0);
+					} else {
+						draw.setAngle(Math.PI);
+					}
+					elemPointLoadsDrawList.add(draw);	
+				}
 			}
-			elemPointLoadsDrawList.add(draw);
-		}
+		}		
 	}
 
 // ****************************************************************************

@@ -756,7 +756,6 @@ public class ParserMeshToFem {
 		String cmTxt		            = (String) face.getValue("CONSTMODEL");
 		String shapeTxt 				= (String) face.getValue("SHAPE");
 		ArrayList<String> incidList 	= (ArrayList<String>) face.getValue("INCIDENCE");
-		ArrayList<String> intVertex 	= (ArrayList<String>) face.getValue("INTVERTEX");
 		String degenTxt 				= (String) face.getValue("CROSSSECTION");
 		String intOrderType             = ((String) face.getValue("INTEGRATION"));
 
@@ -779,12 +778,6 @@ public class ParserMeshToFem {
 			parElem.addNode(femModel.getNode(incidList.get(j)));
 		}
 		
-		if (intVertex != null) {
-			for (int k = 0; k < intVertex.size(); k++) {
-				parElem.addNode(femModel.getNode(intVertex.get(k)));
-			}
-		}
-
 		parElem.setLabel(face.getId());
 		parElem.setAnalysisModel(femModel.getAnalysisModel(anModel.getLabel()));
 		parElem.setConstitutiveModel(femModel.getConstitutiveModel(cmTxt));

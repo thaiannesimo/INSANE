@@ -526,7 +526,6 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgRectangle_msg3", "Width"},
 		{"dlgRectangle_msg4", "   Height"},
 
-
 		// Analisys Model Dialog
 		{"dlgAnalysis_msg0", "Global Analysis Mode"},
 		{"dlgAnalysis_msg1", "Beam"},
