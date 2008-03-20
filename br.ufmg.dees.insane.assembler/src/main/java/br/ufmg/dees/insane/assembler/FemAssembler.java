@@ -1741,11 +1741,7 @@ public class FemAssembler implements Assembler, Serializable {
 			for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
 				int a = node.getNodeValues(Node.EQUATIONS).getIntPointValue(i);
 				if (a < 0) {
-					if (node.nodeValuesContainsKey(Node.PRE_SECOND_DERIVED_STATE_VARIABLE)) {
-						pdv.setElement(-a - 1, node.getNodeValues(Node.PRE_SECOND_DERIVED_STATE_VARIABLE).getDoublePointValue(i));
-					} else {
-						pdv.setElement(-a - 1, 0.0);
-					}
+					pdv.setElement(-a - 1, 0.0);
 				}
 			}
 		}
@@ -1809,10 +1805,9 @@ public class FemAssembler implements Assembler, Serializable {
 		ListIterator<Node> nodes = femModel.getNodesList().listIterator();
 		while (nodes.hasNext())	{
 			Node node = nodes.next();
-			if (node.nodeValuesContainsKey(Node.PRE_SECOND_DERIVED_STATE_VARIABLE) && node.nodeValuesContainsKey(Node.SECOND_DERIVED_STATE_VARIABLE)) {
+			if (node.nodeValuesContainsKey(Node.SECOND_DERIVED_STATE_VARIABLE)) {
 				for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
-					double value = node.getNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE).getDoublePointValue(i) + node.getNodeValues(Node.PRE_SECOND_DERIVED_STATE_VARIABLE).getDoublePointValue(i);
-					((DoublePointValues) node.getNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE)).setPointValueAsDouble(i, value);
+					((DoublePointValues) node.getNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE)).setPointValueAsDouble(i, node.getNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE).getDoublePointValue(i));
 				}
 			}
 		}

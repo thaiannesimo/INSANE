@@ -348,6 +348,7 @@
                 <xs:element minOccurs="0" ref="DOFLabels"/>
                 <xs:element minOccurs="0" ref="Restraints"/>
                 <xs:element minOccurs="0" ref="PreDisplacements"/>
+                <xs:element minOccurs="0" ref="PreVelocities"/>
 				<xs:element minOccurs="0" ref="Mass"/>
 				<xs:element minOccurs="0" ref="Damping"/>
 				<xs:element minOccurs="0" ref="Stiffness"/>
@@ -362,6 +363,7 @@
     <xs:element name="DOFLabels" type="xs:string"/>
     <xs:element name="Restraints" type="xs:string"/>
     <xs:element name="PreDisplacements" type="xs:string"/>
+    <xs:element name="PreVelocities" type="xs:string"/>
 	<xs:element name="Mass" type="xs:string"/>
 	<xs:element name="Damping" type="xs:string"/>
 	<xs:element name="Stiffness" type="xs:string"/>
