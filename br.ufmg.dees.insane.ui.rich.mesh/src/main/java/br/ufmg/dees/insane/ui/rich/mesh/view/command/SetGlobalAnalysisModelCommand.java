@@ -56,12 +56,17 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
  */
 public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 
-	private InternalInterfaceMesh	intFrame;
-	private InsaneInterface			frame;
-	private DrawingArea				da;
-	private MeshPrepController		controller;
-	private MeshPrepModel			meshModel;
-	private ResourceBundle			bundle;
+	private InternalInterfaceMesh		intFrame;
+	private InsaneInterface				frame;
+	private DrawingArea					da;
+	private MeshPrepController			controller;
+	private MeshPrepModel				meshModel;
+	private ResourceBundle				bundle;
+	private String 						constitutiveModel;
+	private String 						problemDriver;
+	private String 						elementType;
+	private String 						elementShape;
+	private StringPointValues 			dofLabels;
 
 // ****************************************************************************
 
@@ -119,6 +124,7 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 			String msg = bundle.getString("cmdSetAttributesTo_msg5");
 			frame.getStatusBar().addText(msg);
 			JOptionPane.showMessageDialog(frame, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
+		
 		} else {
 			
 			// Show a dialog to choose the analysis model.
@@ -128,260 +134,17 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 				meshModel.setGlobalAnalysisModel(dlg.getAnalysisModel());
 				meshModel.getAnalysisModelsList().add(dlg.getAnalysisModel());
 
-				String constitutiveModel = "";
-				String problemDriver = "";
-				String elementType = "";
-				String elementShape = "";
+				constitutiveModel = "";
+				problemDriver = "";
+				elementType = "";
+				elementShape = "";
+				dofLabels = new StringPointValues();
 				
-				// ..................................................................
-				// Initing DOFLabels
-				StringPointValues dofLabels = new StringPointValues();
 				String gAnlType = dlg.getAnalysisModel();
+				this.initVariables(gAnlType);
 
-				if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg1"))) { // [00] Beam
-					dofLabels.addPointValue("Dy");
-					dofLabels.addPointValue("Rz");
-					elementType = "FrameElement";
-					elementShape = "LinearCubic1DCart";
-					constitutiveModel = "LinearElasticConstModel";
-					problemDriver = "Frame";
-					meshModel.setProblemDriver(problemDriver);
 				
-				} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg2"))) { // [01] Plane Frame
-					dofLabels.addPointValue("Dx");
-					dofLabels.addPointValue("Dy");
-					dofLabels.addPointValue("Rz");
-					elementType = "FrameElement";
-					elementShape = "LinearCubic1DCart";
-					constitutiveModel = "LinearElasticConstModel";
-					problemDriver = "Frame";
-					meshModel.setProblemDriver(problemDriver);
-				
-				} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg3"))) { // [02] Plane Truss
-					dofLabels.addPointValue("Dx");
-					dofLabels.addPointValue("Dy");
-					elementType = "FrameElement";
-					elementShape = "LinearCubic1DCart";
-					constitutiveModel = "LinearElasticConstModel";
-					problemDriver = "Frame";
-					meshModel.setProblemDriver(problemDriver);
-				
-				} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg4"))) { // [03] Grid
-					dofLabels.addPointValue("Dy");
-					dofLabels.addPointValue("Rx");
-					dofLabels.addPointValue("Rz");
-					elementType = "FrameElement";
-					elementShape = "LinearCubic1DCart";
-					constitutiveModel = "LinearElasticConstModel";
-					problemDriver = "Frame";
-					meshModel.setProblemDriver(problemDriver);
-				
-				} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg5"))) { // [04] Space Frame
-					dofLabels.addPointValue("Dx");
-					dofLabels.addPointValue("Dy");
-					dofLabels.addPointValue("Dz");
-					dofLabels.addPointValue("Rx");
-					dofLabels.addPointValue("Ry");
-					dofLabels.addPointValue("Rz");
-					elementType = "FrameElement";
-					elementShape = "LinearCubic1DCart";
-					constitutiveModel = "LinearElasticConstModel";
-					problemDriver = "Frame";
-					meshModel.setProblemDriver(problemDriver);
-				
-				} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg6"))) { // [05] Space Truss
-					dofLabels.addPointValue("Dx");
-					dofLabels.addPointValue("Dy");
-					dofLabels.addPointValue("Dz");
-					elementType = "FrameElement";
-					elementShape = "LinearCubic1DCart";
-					constitutiveModel = "LinearElasticConstModel";
-					problemDriver = "Frame";
-					meshModel.setProblemDriver(problemDriver);
-				
-				} else if ((gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg7"))) ||  // [06] Plane Stress
-					       (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg8"))) ||  // [07] Plane Strain
-					       (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg9")))) {  // [08] Axisymmetric
-					dofLabels.addPointValue("Dx");
-					dofLabels.addPointValue("Dy");
-					elementType = "ParametricElement";
-					elementShape = "NULL";
-					constitutiveModel = "LinearElasticConstModel";
-					problemDriver = "Parametric";
-					meshModel.setProblemDriver(problemDriver);
-					
-				} else if ((gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg10"))) || // [09] Euler Space Frame
-						   (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg11")))) { // [10] Timoshenko Space Frame
-					dofLabels.addPointValue("Dx");
-					dofLabels.addPointValue("Dy");
-					dofLabels.addPointValue("Dz");
-					dofLabels.addPointValue("Rx");
-					dofLabels.addPointValue("Ry");
-					dofLabels.addPointValue("Rz");
-					elementType = "ParametricElement";
-					elementShape = "NULL";
-					constitutiveModel = "LinearElasticConstModel";
-					problemDriver = "Parametric";
-					meshModel.setProblemDriver(problemDriver);	
-			
-				} else if (gAnlType.equalsIgnoreCase(bundle.getString("ReissnerThickPlate"))) { // [11] Reissner Mindlin Thick Plate
-					dofLabels.addPointValue("Dz");
-					dofLabels.addPointValue("Rx");
-					dofLabels.addPointValue("Ry");
-					elementType = "ParametricElement";
-					elementShape = "NULL";
-					constitutiveModel = "LinearElasticConstModel";
-					problemDriver = "Parametric";
-					meshModel.setProblemDriver(problemDriver);
-					
-				} else if (gAnlType.equalsIgnoreCase(bundle.getString("ReissnerThinPlateRI"))) { // [12] Reissner Mindlin Thin Plate with Reduced Integration 
-					dofLabels.addPointValue("Dz");
-					dofLabels.addPointValue("Rx");
-					dofLabels.addPointValue("Ry");
-					elementType = "ParametricElementRI";
-					elementShape = "NULL";
-					constitutiveModel = "LinearElasticConstModel";
-					problemDriver = "Parametric";
-					meshModel.setProblemDriver(problemDriver);
-					
-				} else if (gAnlType.equalsIgnoreCase(bundle.getString("ReissnerThinPlateSI"))) { // [13] Reissner Mindlin Thin Plate with Seletive Integration 
-					dofLabels.addPointValue("Dz");
-					dofLabels.addPointValue("Rx");
-					dofLabels.addPointValue("Ry");
-					elementType = "ParametricElementSI";
-					elementShape = "NULL";
-					constitutiveModel = "LinearElasticConstModel";
-					problemDriver = "ReissnerMindlinThinPlate";
-					meshModel.setProblemDriver(problemDriver);	
-					
-				} else if (gAnlType.equalsIgnoreCase(bundle.getString("ReissnerThinPlateSSS"))) { // [14] Reissner Mindlin Thin Plate with Substitutive Shear Strain 
-					dofLabels.addPointValue("Dz");
-					dofLabels.addPointValue("Rx");
-					dofLabels.addPointValue("Ry");
-					elementType = "ParametricElementSSS";
-					elementShape = "NULL";
-					constitutiveModel = "LinearElasticConstModel";
-					problemDriver = "RMThinPlateSubstituteShearStrain";
-					meshModel.setProblemDriver(problemDriver);	
-					
-				} else if (gAnlType.equalsIgnoreCase(bundle.getString("ReissnerThinPlateHRI"))) { // [15] Reissner Mindlin Heterosis Thin Plate with Reduced Integration
-					dofLabels.addPointValue("Dz");
-					dofLabels.addPointValue("Rx");
-					dofLabels.addPointValue("Ry");
-					elementType = "ParametricElementHRI";
-					elementShape = "NULL";
-					constitutiveModel = "LinearElasticConstModel";
-					problemDriver = "Parametric";
-					meshModel.setProblemDriver(problemDriver);
-					
-				} else if (gAnlType.equalsIgnoreCase(bundle.getString("ReissnerThinPlateHSI"))) { // [16] Reissner Mindlin Heterosis Thin Plate with Substitutive Integration
-					dofLabels.addPointValue("Dz");
-					dofLabels.addPointValue("Rx");
-					dofLabels.addPointValue("Ry");
-					elementType = "ParametricElementHSI";
-					elementShape = "NULL";
-					constitutiveModel = "LinearElasticConstModel";
-					problemDriver = "ReissnerMindlinThinPlate";
-					meshModel.setProblemDriver(problemDriver);
-					
-				} else if (gAnlType.equalsIgnoreCase(bundle.getString("KirchhoffThinPlateMZC"))) { //[17] Kirchhoff MZC Thin Plate
-					dofLabels.addPointValue("Dz");
-					dofLabels.addPointValue("Rx");
-					dofLabels.addPointValue("Ry");
-					elementType = "ParametricElementMZC";
-					elementShape = "NULL";
-					constitutiveModel = "LinearElasticConstModel";
-					problemDriver = "Parametric";
-					meshModel.setProblemDriver(problemDriver);
-					
-				} else if (gAnlType.equalsIgnoreCase(bundle.getString("KirchhoffThinPlateMZC-AI"))) { // [18] Kirchhoff MZC Thin Plate with Analytic Integration 
-					dofLabels.addPointValue("Dz");
-					dofLabels.addPointValue("Rx");
-					dofLabels.addPointValue("Ry");
-					elementType = "ThinPlateElementMZC";
-					elementShape = "NULL";
-					constitutiveModel = "LinearElasticConstModel";
-					problemDriver = "MZCThinPlate";
-					meshModel.setProblemDriver(problemDriver);
-					
-				} else if (gAnlType.equalsIgnoreCase(bundle.getString("KirchhoffThinPlateBFS"))) { // [19] Kirchhoff BFS Thin Plate
-					dofLabels.addPointValue("Dz");
-					dofLabels.addPointValue("Rx");
-					dofLabels.addPointValue("Ry");
-					dofLabels.addPointValue("Wxy");
-					elementType = "ParametricElementBFS";
-					elementShape = "NULL";
-					constitutiveModel = "LinearElasticConstModel";
-					problemDriver = "Parametric";
-					meshModel.setProblemDriver(problemDriver);
-					
-				} else if (gAnlType.equalsIgnoreCase(bundle.getString("KirchhoffThinPlateBFS-AI"))) { // [20] Kirchhoff BFS Thin Plate with Analytic Integration 
-					dofLabels.addPointValue("Dz");
-					dofLabels.addPointValue("Rx");
-					dofLabels.addPointValue("Ry");
-					dofLabels.addPointValue("Wxy");
-					elementType = "ThinPlateElementBFS";
-					elementShape = "NULL";
-					constitutiveModel = "LinearElasticConstModel";
-					problemDriver = "BFSThinPlate";
-					meshModel.setProblemDriver(problemDriver);	
-					
-				} else if (gAnlType.equalsIgnoreCase(bundle.getString("KirchhoffThinPlateCKZ"))) { // [21] Kirchhoff CKZ Thin Plate
-					dofLabels.addPointValue("Dz");
-					dofLabels.addPointValue("Rx");
-					dofLabels.addPointValue("Ry");
-					elementType = "ParametricElementCKZ";
-					elementShape = "NULL";
-					constitutiveModel = "LinearElasticConstModel";
-					problemDriver = "Parametric";
-					meshModel.setProblemDriver(problemDriver);
-					
-				} else if (gAnlType.equalsIgnoreCase(bundle.getString("KirchhoffThinPlateCKZ-AI"))) { // [22] Kirchhoff CKZ Thin Plate with Analytic Integration 
-					dofLabels.addPointValue("Dz");
-					dofLabels.addPointValue("Rx");
-					dofLabels.addPointValue("Ry");
-					elementType = "TriangularThinPlateCKZ";
-					elementShape = "NULL";
-					constitutiveModel = "LinearElasticConstModel";
-					problemDriver = "CKZThinPlate";
-					meshModel.setProblemDriver(problemDriver);
-					
-				} else if (gAnlType.equalsIgnoreCase(bundle.getString("KirchhoffThinPlateCowper"))) { // [23] Kirchhoff Cowper Thin Plate
-					dofLabels.addPointValue("Dz");
-					dofLabels.addPointValue("Rx");
-					dofLabels.addPointValue("Ry");
-					dofLabels.addPointValue("Wxx");
-					dofLabels.addPointValue("Wxy");
-					dofLabels.addPointValue("Wyy");
-					elementType = "ParametricElementCowper";
-					elementShape = "NULL";
-					constitutiveModel = "LinearElasticConstModel";
-					problemDriver = "Parametric";
-					meshModel.setProblemDriver(problemDriver);
-					
-				} else if (gAnlType.equalsIgnoreCase(bundle.getString("KirchhoffThinPlateCowper-AI"))) { // [24] Kirchhoff Cowper Thin Plate with Analytic Integration 
-					dofLabels.addPointValue("Dz");
-					dofLabels.addPointValue("Rx");
-					dofLabels.addPointValue("Ry");
-					dofLabels.addPointValue("Wxx");
-					dofLabels.addPointValue("Wxy");
-					dofLabels.addPointValue("Wyy");
-					elementType = "TriangularThinPlateCowper";
-					elementShape = "NULL";
-					constitutiveModel = "LinearElasticConstModel";
-					problemDriver = "CowperThinPlate";
-					meshModel.setProblemDriver(problemDriver);
-					
-				} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg1001"))) { // [101] Framed + Plane
-					dofLabels.addPointValue("Dx");
-					dofLabels.addPointValue("Dy");
-					elementType = "ParametricElement";
-					elementShape = "NULL";
-					constitutiveModel = "LinearElasticConstModel";
-					problemDriver = "Parametric";
-					meshModel.setProblemDriver(problemDriver);					
-				}
-
+				// .............................................................
 				// Making PointValues to vertex's map.
 				BooleanPointValues restrVar = new BooleanPointValues();
 				for (int i = 0; i < 6; i++) {
@@ -398,7 +161,7 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 					angleValues.addPointValue(0.0);
 				}
 				
-				
+
 				for (int i = 0; i < meshPlnSub.getVertexList().size(); i++) {
 					Vertex vertex = meshPlnSub.getVertexList().get(i);
 					vertex.setValue("DOF_LABELS", dofLabels);
@@ -411,7 +174,7 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 				}
 				
 				
-				// ..................................................................
+				// .............................................................
 				// Setting the analysis model to each face
 				for (int i = 0; i < meshPlnSub.getFaceList().size(); i++) {
 					Face face = meshPlnSub.getFaceList().get(i);
@@ -430,6 +193,7 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 				}
 
 				meshModel.setHasAttributes(true);
+				meshModel.setProblemDriver(problemDriver);
 
 				// ..................................................................
 				// Finalizing this command.
@@ -446,11 +210,297 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 				JOptionPane.showMessageDialog(null, msg, bundle.getString("dlgInfoMsg"), JOptionPane.INFORMATION_MESSAGE);
 
 				frame.addToUndo((Command) this.clone());
-			}
+				
+			} // end of >>> if (dlg.getOptionButton() == 0)
 		}
 	}
 
-// ****************************************************************************
+//  ****************************************************************************
+	
+	/**
+	 * @param gAnlType The String with the AnalysisModel
+	 */
+	private void initVariables(String gAnlType) {
+		
+		if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg1"))) { // Beam
+			dofLabels.addPointValue("Dy");
+			dofLabels.addPointValue("Rz");
+			elementType = "FrameElement";
+			elementShape = "LinearCubic1DCart";
+			constitutiveModel = "LinearElasticConstModel";
+			problemDriver = "Frame";
+			
+		
+		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg2"))) { // Plane Frame
+			dofLabels.addPointValue("Dx");
+			dofLabels.addPointValue("Dy");
+			dofLabels.addPointValue("Rz");
+			elementType = "FrameElement";
+			elementShape = "LinearCubic1DCart";
+			constitutiveModel = "LinearElasticConstModel";
+			problemDriver = "Frame";
+		
+		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg3"))) { // Plane Truss
+			dofLabels.addPointValue("Dx");
+			dofLabels.addPointValue("Dy");
+			elementType = "FrameElement";
+			elementShape = "LinearCubic1DCart";
+			constitutiveModel = "LinearElasticConstModel";
+			problemDriver = "Frame";
+		
+		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg4"))) { // Grid
+			dofLabels.addPointValue("Dy");
+			dofLabels.addPointValue("Rx");
+			dofLabels.addPointValue("Rz");
+			elementType = "FrameElement";
+			elementShape = "LinearCubic1DCart";
+			constitutiveModel = "LinearElasticConstModel";
+			problemDriver = "Frame";
+		
+		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg5"))) { // Space Frame
+			dofLabels.addPointValue("Dx");
+			dofLabels.addPointValue("Dy");
+			dofLabels.addPointValue("Dz");
+			dofLabels.addPointValue("Rx");
+			dofLabels.addPointValue("Ry");
+			dofLabels.addPointValue("Rz");
+			elementType = "FrameElement";
+			elementShape = "LinearCubic1DCart";
+			constitutiveModel = "LinearElasticConstModel";
+			problemDriver = "Frame";
+		
+		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg6"))) { // Space Truss
+			dofLabels.addPointValue("Dx");
+			dofLabels.addPointValue("Dy");
+			dofLabels.addPointValue("Dz");
+			elementType = "FrameElement";
+			elementShape = "LinearCubic1DCart";
+			constitutiveModel = "LinearElasticConstModel";
+			problemDriver = "Frame";
+		
+		} else if ((gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg7"))) ||  // Plane Stress
+			       (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg8"))) ||  // Plane Strain
+			       (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg9")))) {  // Axisymmetric
+			dofLabels.addPointValue("Dx");
+			dofLabels.addPointValue("Dy");
+			elementType = "ParametricElement";
+			elementShape = "NULL";
+			constitutiveModel = "LinearElasticConstModel";
+			problemDriver = "Parametric";
+			
+		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg10"))) { // Euler Space Frame
+
+			dofLabels.addPointValue("Dx");
+			dofLabels.addPointValue("Dy");
+			dofLabels.addPointValue("Dz");
+			dofLabels.addPointValue("Rx");
+			dofLabels.addPointValue("Ry");
+			dofLabels.addPointValue("Rz");
+			elementType = "BarElement";
+			elementShape = "HermiteL2";
+			constitutiveModel = "LinearElasticConstModel";
+			problemDriver = "Parametric";
+			
+		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg11"))) { // Timoshenko Space Frame
+			dofLabels.addPointValue("Dx");
+			dofLabels.addPointValue("Dy");
+			dofLabels.addPointValue("Dz");
+			dofLabels.addPointValue("Rx");
+			dofLabels.addPointValue("Ry");
+			dofLabels.addPointValue("Rz");
+			elementType = "BarElement";
+			elementShape = "NULL"; // L2, L3 or L4
+			constitutiveModel = "LinearElasticConstModel";
+			problemDriver = "Parametric";			
+	
+		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg12"))) { // Reissner Mindlin Thick Plate
+			dofLabels.addPointValue("Dz");
+			dofLabels.addPointValue("Rx");
+			dofLabels.addPointValue("Ry");
+			elementType = "ParametricElement";
+			elementShape = "NULL";
+			constitutiveModel = "LinearElasticConstModel";
+			problemDriver = "Parametric";
+			
+		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg13"))) { // Reissner Mindlin Thin Plate with Reduced Integration 
+			dofLabels.addPointValue("Dz");
+			dofLabels.addPointValue("Rx");
+			dofLabels.addPointValue("Ry");
+			elementType = "PlateRMRI";
+			elementShape = "NULL";
+			constitutiveModel = "LinearElasticConstModel";
+			problemDriver = "Parametric";
+			
+		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg14"))) { // Reissner Mindlin Thin Plate with Seletive Integration 
+			dofLabels.addPointValue("Dz");
+			dofLabels.addPointValue("Rx");
+			dofLabels.addPointValue("Ry");
+			elementType = "PlateRMSI";
+			elementShape = "NULL";
+			constitutiveModel = "LinearElasticConstModel";
+			problemDriver = "ReissnerMindlinThinPlate";
+			
+		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg15"))) { // Reissner Mindlin Thin Plate with Substitutive Shear Strain 
+			dofLabels.addPointValue("Dz");
+			dofLabels.addPointValue("Rx");
+			dofLabels.addPointValue("Ry");
+			elementType = "PlateRMSSS";
+			elementShape = "NULL";
+			constitutiveModel = "LinearElasticConstModel";
+			problemDriver = "RMThinPlateSubstituteShearStrain";
+			
+		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg16"))) { // Reissner Mindlin Heterosis Thin Plate with Reduced Integration
+			dofLabels.addPointValue("Dz");
+			dofLabels.addPointValue("Rx");
+			dofLabels.addPointValue("Ry");
+			elementType = "PlateRMHRI";
+			elementShape = "NULL";
+			constitutiveModel = "LinearElasticConstModel";
+			problemDriver = "Parametric";
+			
+		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg17"))) { // Reissner Mindlin Heterosis Thin Plate with Substitutive Integration
+			dofLabels.addPointValue("Dz");
+			dofLabels.addPointValue("Rx");
+			dofLabels.addPointValue("Ry");
+			elementType = "PlateRMHSI";
+			elementShape = "NULL";
+			constitutiveModel = "LinearElasticConstModel";
+			problemDriver = "ReissnerMindlinThinPlate";
+			
+		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg18"))) { // Kirchhoff MZC Thin Plate
+			dofLabels.addPointValue("Dz");
+			dofLabels.addPointValue("Rx");
+			dofLabels.addPointValue("Ry");
+			elementType = "PlateKMZC_NI";
+			elementShape = "NULL";
+			constitutiveModel = "LinearElasticConstModel";
+			problemDriver = "Parametric";
+			
+		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg19"))) { // Kirchhoff MZC Thin Plate with Analytic Integration 
+			dofLabels.addPointValue("Dz");
+			dofLabels.addPointValue("Rx");
+			dofLabels.addPointValue("Ry");
+			elementType = "PlateKMZC_AI";
+			elementShape = "NULL";
+			constitutiveModel = "LinearElasticConstModel";
+			problemDriver = "MZCThinPlate";
+			
+		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg20"))) { // Kirchhoff BFS Thin Plate
+			dofLabels.addPointValue("Dz");
+			dofLabels.addPointValue("Rx");
+			dofLabels.addPointValue("Ry");
+			dofLabels.addPointValue("Wxy");
+			elementType = "PlateKBFS_NI";
+			elementShape = "NULL";
+			constitutiveModel = "LinearElasticConstModel";
+			problemDriver = "Parametric";
+			
+		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg21"))) { // Kirchhoff BFS Thin Plate with Analytic Integration 
+			dofLabels.addPointValue("Dz");
+			dofLabels.addPointValue("Rx");
+			dofLabels.addPointValue("Ry");
+			dofLabels.addPointValue("Wxy");
+			elementType = "PlateKBFS_AI";
+			elementShape = "NULL";
+			constitutiveModel = "LinearElasticConstModel";
+			problemDriver = "BFSThinPlate";	
+			
+		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg22"))) { // Kirchhoff CKZ Thin Plate
+			dofLabels.addPointValue("Dz");
+			dofLabels.addPointValue("Rx");
+			dofLabels.addPointValue("Ry");
+			elementType = "PlateKCKZ_NI";
+			elementShape = "NULL";
+			constitutiveModel = "LinearElasticConstModel";
+			problemDriver = "Parametric";
+			
+		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg23"))) { // Kirchhoff CKZ Thin Plate with Analytic Integration 
+			dofLabels.addPointValue("Dz");
+			dofLabels.addPointValue("Rx");
+			dofLabels.addPointValue("Ry");
+			elementType = "PlateKCKZ_AI";
+			elementShape = "NULL";
+			constitutiveModel = "LinearElasticConstModel";
+			problemDriver = "CKZThinPlate";
+			
+		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg24"))) { // Kirchhoff Cowper Thin Plate
+			dofLabels.addPointValue("Dz");
+			dofLabels.addPointValue("Rx");
+			dofLabels.addPointValue("Ry");
+			dofLabels.addPointValue("Wxx");
+			dofLabels.addPointValue("Wxy");
+			dofLabels.addPointValue("Wyy");
+			elementType = "PlateKCowper_NI";
+			elementShape = "NULL";
+			constitutiveModel = "LinearElasticConstModel";
+			problemDriver = "Parametric";
+			
+		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg25"))) { // Kirchhoff Cowper Thin Plate with Analytic Integration 
+			dofLabels.addPointValue("Dz");
+			dofLabels.addPointValue("Rx");
+			dofLabels.addPointValue("Ry");
+			dofLabels.addPointValue("Wxx");
+			dofLabels.addPointValue("Wxy");
+			dofLabels.addPointValue("Wyy");
+			elementType = "PlateKCowper_AI";
+			elementShape = "NULL";
+			constitutiveModel = "LinearElasticConstModel";
+			problemDriver = "CowperThinPlate";
+			
+		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg26"))) { // 1D Straight Line
+			dofLabels.addPointValue("Dx");
+			elementType = "BarElement";
+			elementShape = "NULL";
+			constitutiveModel = "LinearElasticConstModel";
+			problemDriver = "Parametric";
+			
+		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg27"))) { // 2D Straight Line
+			dofLabels.addPointValue("Dx");
+			dofLabels.addPointValue("Dy");
+			elementType = "BarElement";
+			elementShape = "NULL";
+			constitutiveModel = "LinearElasticConstModel";
+			problemDriver = "Parametric";
+			
+		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg28"))) { // 3D Straight Line
+			dofLabels.addPointValue("Dx");
+			dofLabels.addPointValue("Dy");
+			dofLabels.addPointValue("Dz");
+			elementType = "BarElement";
+			elementShape = "NULL";
+			constitutiveModel = "LinearElasticConstModel";
+			problemDriver = "Parametric";
+	
+		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg29"))) { // Solid
+			dofLabels.addPointValue("Dx");
+			dofLabels.addPointValue("Dy");
+			dofLabels.addPointValue("Dz");
+			elementType = "HexahedralElement";
+			elementShape = "NULL";
+			constitutiveModel = "LinearElasticConstModel";
+			problemDriver = "Parametric";
+						
+		} else if ((gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg30")))    // Micropolar Continua Plane Stress
+				|| (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg31")))) { // Micropolar Continua Plane Strain
+			dofLabels.addPointValue("Dx");
+			dofLabels.addPointValue("Dy");
+			dofLabels.addPointValue("Mrz");
+			elementType = "ParametricElement";
+			elementShape = "NULL";
+			constitutiveModel = "LinearElasticConstModel";
+			problemDriver = "Parametric";		
+			
+		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg1001"))) { // [101] Framed + Plane
+			dofLabels.addPointValue("Dx");
+			dofLabels.addPointValue("Dy");
+			elementType = "NULL";
+			elementShape = "NULL";
+			constitutiveModel = "LinearElasticConstModel";
+			problemDriver = "NULL";					
+		}
+	}
+	
+//  ****************************************************************************
 
 	/** The undo command. */
 	public void undo() {

@@ -30,14 +30,28 @@ import java.util.ResourceBundle;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.Axisymmetric;
+import br.ufmg.dees.insane.analysisModel.BFSKirchhoffPlate;
 import br.ufmg.dees.insane.analysisModel.Beam;
+import br.ufmg.dees.insane.analysisModel.CKZKirchhoffPlate;
+import br.ufmg.dees.insane.analysisModel.CowperKirchhoffPlate;
+import br.ufmg.dees.insane.analysisModel.EulerSpaceFrame;
 import br.ufmg.dees.insane.analysisModel.Grid;
+import br.ufmg.dees.insane.analysisModel.Heterosis;
+import br.ufmg.dees.insane.analysisModel.Line_1D;
+import br.ufmg.dees.insane.analysisModel.Line_2D;
+import br.ufmg.dees.insane.analysisModel.Line_3D;
+import br.ufmg.dees.insane.analysisModel.MZCKirchhoffPlate;
 import br.ufmg.dees.insane.analysisModel.PlaneFrame;
 import br.ufmg.dees.insane.analysisModel.PlaneStrain;
 import br.ufmg.dees.insane.analysisModel.PlaneStress;
 import br.ufmg.dees.insane.analysisModel.PlaneTruss;
+import br.ufmg.dees.insane.analysisModel.PolarPlaneStrain;
+import br.ufmg.dees.insane.analysisModel.PolarPlaneStress;
+import br.ufmg.dees.insane.analysisModel.ReissnerMindlinPlate;
+import br.ufmg.dees.insane.analysisModel.Solid;
 import br.ufmg.dees.insane.analysisModel.SpaceFrame;
 import br.ufmg.dees.insane.analysisModel.SpaceTruss;
+import br.ufmg.dees.insane.analysisModel.TimoSpaceFrame;
 
 
 /**
@@ -101,7 +115,12 @@ public class MeshAnalysisModel {
 		anModelList.add(bundle.getString("dlgAnalysis_msg23")); // [22] Kirchhoff CKZ Thin Plate with Analytic Integration
 		anModelList.add(bundle.getString("dlgAnalysis_msg24")); // [23] Kirchhoff Cowper Thin Plate with Numeric Integration
 		anModelList.add(bundle.getString("dlgAnalysis_msg25")); // [24] Kirchhoff Cowper Thin Plate with Analytic Integration
-		
+		anModelList.add(bundle.getString("dlgAnalysis_msg26")); // [25] 1D Straight Line
+		anModelList.add(bundle.getString("dlgAnalysis_msg27")); // [26] 2D Straight Line
+		anModelList.add(bundle.getString("dlgAnalysis_msg28")); // [27] 3D Straight Line
+		anModelList.add(bundle.getString("dlgAnalysis_msg29")); // [28] Solid
+		anModelList.add(bundle.getString("dlgAnalysis_msg30")); // [29] Micropolar Continua Plane Stress
+		anModelList.add(bundle.getString("dlgAnalysis_msg31")); // [30] Micropolar Continua Plane Strain
 		
 		anModelList.add(bundle.getString("dlgAnalysis_msg1001")); // [] Framed + Plane
 		
@@ -118,7 +137,7 @@ public class MeshAnalysisModel {
 	public void makeAnalysis(String gAnModelId) {
 		ArrayList<String> anModelList = this.getAnalysisModelList();
 
-		if (gAnModelId.equalsIgnoreCase(anModelList.get(0))) {
+		if (gAnModelId.equalsIgnoreCase(anModelList.get(0))) { // Beam
 			gAnModel = new Beam();
     		
 			tableCellsEditable.add(5); // Fx
@@ -126,7 +145,7 @@ public class MeshAnalysisModel {
 			validLoad.add(1);
 			validLoad.add(5);
 			
-		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(1))) {
+		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(1))) { // Plane Frame
 			gAnModel = new PlaneFrame();
     		
 			tableCellsEditable.add(4); // Fx
@@ -136,7 +155,7 @@ public class MeshAnalysisModel {
 			validLoad.add(1);
 			validLoad.add(5); 
 			
-		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(2))) {
+		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(2))) { // Plane Truss
 			gAnModel = new PlaneTruss();
 			
     		tableCellsEditable.add(4); // Fx
@@ -144,7 +163,7 @@ public class MeshAnalysisModel {
 			validLoad.add(0);
 			validLoad.add(1);
 			
-		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(3))) {
+		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(3))) { // Grid
 			gAnModel = new Grid();
 			
     		tableCellsEditable.add(5); // Fy
@@ -154,7 +173,7 @@ public class MeshAnalysisModel {
 			validLoad.add(3);
 			validLoad.add(5);
 			
-		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(4))) {
+		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(4))) { // Space Frame
 			gAnModel = new SpaceFrame();
 			
     		tableCellsEditable.add(4); // Fx
@@ -171,7 +190,7 @@ public class MeshAnalysisModel {
 			validLoad.add(5);
     		
 			
-		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(5))) {
+		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(5))) { // Space Truss
 			gAnModel = new SpaceTruss();
 			
     		tableCellsEditable.add(4); // Fx
@@ -181,7 +200,7 @@ public class MeshAnalysisModel {
 			validLoad.add(1);
 			validLoad.add(2);
 			
-		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(6))) {
+		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(6))) { // Plane Stress
 			gAnModel = new PlaneStress();
 			
     		tableCellsEditable.add(4);  // Fx
@@ -189,7 +208,7 @@ public class MeshAnalysisModel {
 			validLoad.add(0);
 			validLoad.add(1);
 			
-		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(7))) {
+		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(7))) { // Plane Strain
 			gAnModel = new PlaneStrain();
 			
     		tableCellsEditable.add(4);  // Fx
@@ -197,7 +216,7 @@ public class MeshAnalysisModel {
 			validLoad.add(0);
 			validLoad.add(1);
 		
-		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(8))) {
+		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(8))) { // Axisymmetric
 			gAnModel = new Axisymmetric();		
 			
     		tableCellsEditable.add(4);  // Fx
@@ -205,8 +224,182 @@ public class MeshAnalysisModel {
 			validLoad.add(0);
 			validLoad.add(1);
 			
-		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(9))) {
+		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(9))) { // Euler Space Frame
+			gAnModel = new EulerSpaceFrame();
+			
+    		tableCellsEditable.add(4); // Fx
+    		tableCellsEditable.add(5); // Fy
+    		tableCellsEditable.add(6); // Fz
+    		tableCellsEditable.add(7); // Mx
+    		tableCellsEditable.add(8); // My
+    		tableCellsEditable.add(9); // Mz
+			validLoad.add(0);
+			validLoad.add(1);
+			validLoad.add(2);
+			validLoad.add(3);
+			validLoad.add(4);
+			validLoad.add(5);
+			
+		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(10))) { // Timoshenko Space Frame
+			gAnModel = new TimoSpaceFrame();
+			
+    		tableCellsEditable.add(4); // Fx
+    		tableCellsEditable.add(5); // Fy
+    		tableCellsEditable.add(6); // Fz
+    		tableCellsEditable.add(7); // Mx
+    		tableCellsEditable.add(8); // My
+    		tableCellsEditable.add(9); // Mz
+			validLoad.add(0);
+			validLoad.add(1);
+			validLoad.add(2);
+			validLoad.add(3);
+			validLoad.add(4);
+			validLoad.add(5);
+
+		} else if ((gAnModelId.equalsIgnoreCase(anModelList.get(11))) // Reissner Mindlin Thick Plate
+			    || (gAnModelId.equalsIgnoreCase(anModelList.get(12))) // Reissner Mindlin Thin Plate with Reduced Integration
+			    || (gAnModelId.equalsIgnoreCase(anModelList.get(13))) // Reissner Mindlin Thin Plate with Seletive Integration
+			    || (gAnModelId.equalsIgnoreCase(anModelList.get(14))) // Reissner Mindlin Thin Plate with Substitutive Shear Strain
+			      ) {
+			gAnModel = new ReissnerMindlinPlate();
+			
+    		tableCellsEditable.add(6); // Fz
+    		tableCellsEditable.add(7); // Mx
+    		tableCellsEditable.add(8); // My
+			validLoad.add(2); // Fz
+			validLoad.add(3); // Mx
+			validLoad.add(4); // My
+			
+		} else if ((gAnModelId.equalsIgnoreCase(anModelList.get(15))) // Reissner Mindlin Heterosis Thin Plate with Reduced Integration
+				|| (gAnModelId.equalsIgnoreCase(anModelList.get(16))) // Reissner Mindlin Heterosis Thin Plate with Substitutive Integration
+				  ) {
+			gAnModel = new Heterosis();
+		
+    		tableCellsEditable.add(6); // Fz
+    		tableCellsEditable.add(7); // Mx
+    		tableCellsEditable.add(8); // My
+			validLoad.add(2); // Fz
+			validLoad.add(3); // Mx
+			validLoad.add(4); // My
+			
+		} else if ((gAnModelId.equalsIgnoreCase(anModelList.get(17))) // Kirchhoff MZC Thin Plate with Numeric Integration
+				|| (gAnModelId.equalsIgnoreCase(anModelList.get(18))) // Kirchhoff MZC Thin Plate with Analytic Integration
+				  ) {
+			gAnModel = new MZCKirchhoffPlate();
+		
+    		tableCellsEditable.add(6); // Fz
+    		tableCellsEditable.add(7); // Mx
+    		tableCellsEditable.add(8); // My
+			validLoad.add(2); // Fz
+			validLoad.add(3); // Mx
+			validLoad.add(4); // My		
+			
+		} else if ((gAnModelId.equalsIgnoreCase(anModelList.get(19))) // Kirchhoff BFS Thin Plate with Numeric Integration
+				|| (gAnModelId.equalsIgnoreCase(anModelList.get(20))) // Kirchhoff BFS Thin Plate with Analytic Integration
+				  ) {
+			gAnModel = new BFSKirchhoffPlate();
+		
+    		tableCellsEditable.add(6); // Fz
+    		tableCellsEditable.add(7); // Mx
+    		tableCellsEditable.add(8); // My
+			validLoad.add(2); // Fz
+			validLoad.add(3); // Mx
+			validLoad.add(4); // My				
+			
+		} else if ((gAnModelId.equalsIgnoreCase(anModelList.get(21))) // Kirchhoff CKZ Thin Plate with Numeric Integration
+				|| (gAnModelId.equalsIgnoreCase(anModelList.get(22))) // Kirchhoff CKZ Thin Plate with Analytic Integration
+				  ) {
+			gAnModel = new CKZKirchhoffPlate();
+		
+    		tableCellsEditable.add(6); // Fz
+    		tableCellsEditable.add(7); // Mx
+    		tableCellsEditable.add(8); // My
+			validLoad.add(2); // Fz
+			validLoad.add(3); // Mx
+			validLoad.add(4); // My	
+			
+		} else if ((gAnModelId.equalsIgnoreCase(anModelList.get(23))) // Kirchhoff Cowper Thin Plate with Numeric Integration
+				|| (gAnModelId.equalsIgnoreCase(anModelList.get(24))) // Kirchhoff Cowper Thin Plate with Analytic Integration  
+				  ) {
+			gAnModel = new CowperKirchhoffPlate();
+		
+    		tableCellsEditable.add(6); // Fz
+    		tableCellsEditable.add(7); // Mx
+    		tableCellsEditable.add(8); // My
+			validLoad.add(2); // Fz
+			validLoad.add(3); // Mx
+			validLoad.add(4); // My				
+			
+		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(25))) { // 1D Straight Line
+			gAnModel = new Line_1D();
+			
+    		tableCellsEditable.add(4); // Fx
+			validLoad.add(0);
+			
+		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(26))) { // 2D Straight Line
+			gAnModel = new Line_2D();
+			
+    		tableCellsEditable.add(4); // Fx
+    		tableCellsEditable.add(5); // Fy
+			validLoad.add(0);
+			validLoad.add(1);
+			
+		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(27))) { // 3D Straight Line
+			gAnModel = new Line_3D();
+			
+    		tableCellsEditable.add(4); // Fx
+    		tableCellsEditable.add(5); // Fy
+    		tableCellsEditable.add(6); // Fz
+			validLoad.add(0);
+			validLoad.add(1);
+			validLoad.add(2);
+
+			
+		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(28))) { // Solid
+			gAnModel = new Solid();
+			
+    		tableCellsEditable.add(4); // Fx
+    		tableCellsEditable.add(5); // Fy
+    		tableCellsEditable.add(6); // Fz
+			validLoad.add(0);
+			validLoad.add(1);
+			validLoad.add(2);
+			
+		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(29))) { // Micropolar Continua Plane Stress
+			gAnModel = new PolarPlaneStress();
+			
+    		tableCellsEditable.add(4); // Fx
+    		tableCellsEditable.add(5); // Fy
+    		tableCellsEditable.add(9); // Mz
+			validLoad.add(0);
+			validLoad.add(1);
+			validLoad.add(5);
+			
+		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(30))) { // Micropolar Continua Plane Strain
+			gAnModel = new PolarPlaneStrain();
+			
+    		tableCellsEditable.add(4); // Fx
+    		tableCellsEditable.add(5); // Fy
+    		tableCellsEditable.add(9); // Mz
+			validLoad.add(0);
+			validLoad.add(1);
+			validLoad.add(5);
+			
+		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(1001))) {
 			gAnModel = null;
+
+    		tableCellsEditable.add(4); // Fx
+    		tableCellsEditable.add(5); // Fy
+    		tableCellsEditable.add(6); // Fz
+    		tableCellsEditable.add(7); // Mx
+    		tableCellsEditable.add(8); // My
+    		tableCellsEditable.add(9); // Mz
+			validLoad.add(0);
+			validLoad.add(1);
+			validLoad.add(2);
+			validLoad.add(3);
+			validLoad.add(4);
+			validLoad.add(5);
 		}
 	}
 

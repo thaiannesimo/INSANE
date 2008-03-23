@@ -84,7 +84,7 @@ public class GlobalAnalysisModelDialog extends JDialog implements ActionListener
 		this.intFrame = parent;
 		this.frame = (InsaneInterface) intFrame.getOwner();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
-    	this.w = 400;
+    	this.w = 450;
     	init();
     	this.setDimensionComponent(this, new Dimension(w, 105));
     	this.setLocationRelativeTo(intFrame.getOwner()); 
@@ -132,7 +132,7 @@ public class GlobalAnalysisModelDialog extends JDialog implements ActionListener
 		}
 		cmbAnModel.setPreferredSize(new Dimension(w - 20, 26));
 		cmbAnModel.setSelectedIndex(0);
-		cmbAnModel.setMaximumRowCount(26);
+		cmbAnModel.setMaximumRowCount(15);
 		cmbAnModel.addActionListener(this);
 		
 		analysisModel = analysisModelList.get(0);
@@ -195,7 +195,13 @@ public class GlobalAnalysisModelDialog extends JDialog implements ActionListener
 // [21] Kirchhoff CKZ Thin Plate with Numeric Integration
 // [22] Kirchhoff CKZ Thin Plate with Analytic Integration
 // [23] Kirchhoff Cowper Thin Plate with Numeric Integration
-// [24] Kirchhoff Cowper Thin Plate with Analytic Integration    
+// [24] Kirchhoff Cowper Thin Plate with Analytic Integration   
+// [25] 1D Straight Line
+// [26] 2D Straight Line
+// [27] 3D Straight Line
+// [28] Solid
+// [29] Micropolar Continua Plane Stress
+// [30] Micropolar Continua Plane Strain
 
     /** {@inheritDoc} */
     public void actionPerformed(ActionEvent e) {
@@ -204,14 +210,15 @@ public class GlobalAnalysisModelDialog extends JDialog implements ActionListener
 			analysisModel = analysisModelList.get(sel);
 			
 			if ((sel == 0) || (sel == 1) || (sel == 2) || (sel == 3) 
-			 || (sel == 4) || (sel == 5) || (sel == 9) || (sel == 10)) {
+			 || (sel == 4) || (sel == 5) || (sel == 9) || (sel == 10) 
+			 || (sel == 25) || (sel == 26) || (sel == 27)) {
 				anType = 1; // Only Framed elements
 				
 			} else if ((sel == 6)  || (sel == 7)  || (sel == 8)  || (sel == 11)
 				    || (sel == 12) || (sel == 13) || (sel == 14) || (sel == 15)
 				    || (sel == 16) || (sel == 17) || (sel == 18) || (sel == 19)
 				    || (sel == 20) || (sel == 21) || (sel == 22) || (sel == 23)
-				    || (sel == 24)) {
+				    || (sel == 24) || (sel == 28) || (sel == 29) || (sel == 30)) {
 				anType = 2; // Only Plane elements
 				
 			} else if (sel == 9) {
