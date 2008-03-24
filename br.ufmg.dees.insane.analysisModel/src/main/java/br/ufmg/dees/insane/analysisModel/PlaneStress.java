@@ -271,20 +271,7 @@ public class PlaneStress extends Plane implements Serializable {
 	public IVector getdI3dSIG(IVector s) {
 		return null;
 	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix modifyInternalVariablesOperator(IMatrix e, IMatrix p) {
-		return e;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getPMatrix() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
+	
 	/** {@inheritDoc} */
 	@Override
 	public int getNumberOfInternalVariables() {

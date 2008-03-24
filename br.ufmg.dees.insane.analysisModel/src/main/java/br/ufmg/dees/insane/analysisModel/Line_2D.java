@@ -176,12 +176,6 @@ public class Line_2D extends Line {
 		return b;
 		
 	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix modifyNonLinearInternalVariablesOperator(IMatrix e, IMatrix p) {
-		return e;
-	}
 	
 	/** {@inheritDoc} */
 	@Override

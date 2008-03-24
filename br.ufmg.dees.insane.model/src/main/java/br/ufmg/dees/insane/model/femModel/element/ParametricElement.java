@@ -69,10 +69,6 @@ public abstract class ParametricElement extends Element {
 
 	/** {@inheritDoc} */
 	@Override
-	public abstract void initDegenerations();
-
-	/** {@inheritDoc} */
-	@Override
 	public double[] getStateVariables() {
 		double[] elmNodeStateVariables = new double[(this.getNumberOfDegreesOfFreedom())];
 		ListIterator<ElementNode> nodes = this.getIncidence().listIterator();
@@ -176,14 +172,6 @@ public abstract class ParametricElement extends Element {
 		pointCoords.mul(matrixN, this.getCartesianNodalCoordsVector());
 		return pointCoords;
 	}
-
-	/** {@inheritDoc} */
-	@Override
-	public abstract double getElmCoefficient();
-
-	/** {@inheritDoc} */
-	@Override
-	public abstract void addDegeneration(Degeneration dg);
 
 	/** {@inheritDoc} */
 	@Override

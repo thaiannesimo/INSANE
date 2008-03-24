@@ -32,15 +32,9 @@ import br.ufmg.dees.insane.model.femModel.element.ThinPlateElement;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
 
-/** 
- * A class mounts the stiffness matrix of one isotropic element CKZ
- * (triagular plate-bending element nonconforming of 
- * three node developed by Cheung, king and Zienkiewicz), 
- * according to: Cheung, Y. K., king, I. P. and Zienkiewicz, O. C. -
- * "Slab bridges with arbitrary shape and support conditions:
- * a general method of analysis based on finit elements", Proc. Inst.
- * Civil Engng., Vol. 40, pp. 9-36, 1968.
- *
+/**
+ * A class mounts the stiffness matrix of one isotropic element CKZ (triagular plate-bending element nonconforming of three node developed by Cheung, king and Zienkiewicz), according to: Cheung, Y. K., king, I. P. and Zienkiewicz, O. C. - "Slab bridges with arbitrary shape and support conditions: a general method of analysis based on finit elements", Proc. Inst. Civil Engng., Vol. 40, pp. 9-36, 1968.
+ * 
  * @author Samir Silva
  * @since 15/09/2006
  */
@@ -88,72 +82,112 @@ public class CKZThinPlate extends KirchhoffThinPlate implements Serializable {
 
 		return (this.signal(this.adjustMatrix(finalStiffnessMatrix)));
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getA(Element e) {
 		IMatrix cartesianNodalCoordsMatrix = ((ThinPlateElement) e).getCartesianNodalCoordsMatrix();
 		IVector centroid = this.getCentroid(cartesianNodalCoordsMatrix);
 
-		double x1 = cartesianNodalCoordsMatrix.getElement(0,0) - centroid.getElement(0);
-		double x2 = cartesianNodalCoordsMatrix.getElement(1,0) - centroid.getElement(0);
-		double x3 = cartesianNodalCoordsMatrix.getElement(2,0) - centroid.getElement(0);
+		double x1 = cartesianNodalCoordsMatrix.getElement(0, 0) - centroid.getElement(0);
+		double x2 = cartesianNodalCoordsMatrix.getElement(1, 0) - centroid.getElement(0);
+		double x3 = cartesianNodalCoordsMatrix.getElement(2, 0) - centroid.getElement(0);
 
-		double y1 = cartesianNodalCoordsMatrix.getElement(0,1) - centroid.getElement(1);
-		double y2 = cartesianNodalCoordsMatrix.getElement(1,1) - centroid.getElement(1);
-		double y3 = cartesianNodalCoordsMatrix.getElement(2,1) - centroid.getElement(1);
+		double y1 = cartesianNodalCoordsMatrix.getElement(0, 1) - centroid.getElement(1);
+		double y2 = cartesianNodalCoordsMatrix.getElement(1, 1) - centroid.getElement(1);
+		double y3 = cartesianNodalCoordsMatrix.getElement(2, 1) - centroid.getElement(1);
 
-		double a1 = x3-x2;
-		double a2 = x1-x3;
-		double a3 = x2-x1;
+		double a1 = x3 - x2;
+		double a2 = x1 - x3;
+		double a3 = x2 - x1;
 
-		double b1 = y2-y3;
-		double b2 = y3-y1;
-		double b3 = y1-y2;
+		double b1 = y2 - y3;
+		double b2 = y3 - y1;
+		double b3 = y1 - y2;
 
-		double A = 0.5*(x2*y3+x3*y1+x1*y2-x2*y1-x1*y3-x3*y2);
+		double a = 0.5 * (x2 * y3 + x3 * y1 + x1 * y2 - x2 * y1 - x1 * y3 - x3 * y2);
 
-		double t = ((ThinPlateElement)e).getThickness();
-		double d = ((ThinPlateElement)e).getDensity();
+		double t = ((ThinPlateElement) e).getThickness();
+		double d = ((ThinPlateElement) e).getDensity();
 
-		double c = d*t*A/384.0;
+		double c = d * t * a / 384.0;
 
-		IMatrix m = new IMatrix(9,9);
+		IMatrix m = new IMatrix(9, 9);
 		m.setZero();
 
-		m.setElement( 0,0, 31       );  
-		m.setElement( 1,0, 4*a3-4*a2);  m.setElement( 1,1, a3*a3+a2*a2); 
-		m.setElement( 2,0, 4*b3-4*b2);  m.setElement( 2,1, a3*b3+a2*b2);  m.setElement( 2,2, b3*b3+b2*b2); 
-		m.setElement( 3,0, 16       );  m.setElement( 3,1, 4*a3       );  m.setElement( 3,2, 4*b3       );  m.setElement( 3,3, 32       );    
-		m.setElement( 4,0,-4*a3     );  m.setElement( 4,1,-a3*a3      );  m.setElement( 4,2,-a3*b3      );  m.setElement( 4,3,-4*a3+4*a1);  m.setElement( 4,4, a3*a3+a1*a1); 
-		m.setElement( 5,0,-4*b3     );  m.setElement( 5,1,-a3*b3      );  m.setElement( 5,2,-b3*b3      );  m.setElement( 5,3,-4*b3+4*b1);  m.setElement( 5,4, a3*b3+a1*b1);  m.setElement( 5,5, b3*b3+b1*b1); 
-		m.setElement( 6,0, 16       );  m.setElement( 6,1,-4*a2       );  m.setElement( 6,2,-4*b2       );  m.setElement( 6,3, 16       );  m.setElement( 6,4, 4*a1       );  m.setElement( 6,5, 4*b1       );  m.setElement( 6,6, 32       );
-		m.setElement( 7,0, 4*a2     );  m.setElement( 7,1,-a2*a2      );  m.setElement( 7,2,-a2*b2      );  m.setElement( 7,3,-4*a1     );  m.setElement( 7,4,-a1*a1      );  m.setElement( 7,5,-a1*b1      );  m.setElement( 7,6,-4*a1+4*a2);  m.setElement( 7,7,a1*a1+a2*a2);
-		m.setElement( 8,0, 4*b2     );  m.setElement( 8,1,-a2*b2      );  m.setElement( 8,2,-b2*b2      );  m.setElement( 8,3,-4*b1     );  m.setElement( 8,4,-a1*b1      );  m.setElement( 8,5,-b1*b1      );  m.setElement( 8,6,-4*b1+4*b2);  m.setElement( 8,7,a1*b1+a2*b2);  m.setElement( 8,8,b1*b1+b2*b2);
+		m.setElement(0, 0, 31);
+		m.setElement(1, 0, 4 * a3 - 4 * a2);
+		m.setElement(1, 1, a3 * a3 + a2 * a2);
+		m.setElement(2, 0, 4 * b3 - 4 * b2);
+		m.setElement(2, 1, a3 * b3 + a2 * b2);
+		m.setElement(2, 2, b3 * b3 + b2 * b2);
+		m.setElement(3, 0, 16);
+		m.setElement(3, 1, 4 * a3);
+		m.setElement(3, 2, 4 * b3);
+		m.setElement(3, 3, 32);
+		m.setElement(4, 0, -4 * a3);
+		m.setElement(4, 1, -a3 * a3);
+		m.setElement(4, 2, -a3 * b3);
+		m.setElement(4, 3, -4 * a3 + 4 * a1);
+		m.setElement(4, 4, a3 * a3 + a1 * a1);
+		m.setElement(5, 0, -4 * b3);
+		m.setElement(5, 1, -a3 * b3);
+		m.setElement(5, 2, -b3 * b3);
+		m.setElement(5, 3, -4 * b3 + 4 * b1);
+		m.setElement(5, 4, a3 * b3 + a1 * b1);
+		m.setElement(5, 5, b3 * b3 + b1 * b1);
+		m.setElement(6, 0, 16);
+		m.setElement(6, 1, -4 * a2);
+		m.setElement(6, 2, -4 * b2);
+		m.setElement(6, 3, 16);
+		m.setElement(6, 4, 4 * a1);
+		m.setElement(6, 5, 4 * b1);
+		m.setElement(6, 6, 32);
+		m.setElement(7, 0, 4 * a2);
+		m.setElement(7, 1, -a2 * a2);
+		m.setElement(7, 2, -a2 * b2);
+		m.setElement(7, 3, -4 * a1);
+		m.setElement(7, 4, -a1 * a1);
+		m.setElement(7, 5, -a1 * b1);
+		m.setElement(7, 6, -4 * a1 + 4 * a2);
+		m.setElement(7, 7, a1 * a1 + a2 * a2);
+		m.setElement(8, 0, 4 * b2);
+		m.setElement(8, 1, -a2 * b2);
+		m.setElement(8, 2, -b2 * b2);
+		m.setElement(8, 3, -4 * b1);
+		m.setElement(8, 4, -a1 * b1);
+		m.setElement(8, 5, -b1 * b1);
+		m.setElement(8, 6, -4 * b1 + 4 * b2);
+		m.setElement(8, 7, a1 * b1 + a2 * b2);
+		m.setElement(8, 8, b1 * b1 + b2 * b2);
 
-		for(int i = 0; i < 9; i++){
-			for(int j = 0; j < 9; j++){
-				m.setElement(i,j,(m.getElement(j,i)));
+		for (int i = 0; i < 9; i++) {
+			for (int j = 0; j < 9; j++) {
+				m.setElement(i, j, (m.getElement(j, i)));
 			}
 		}
-				
+
 		m.setScale(c);
 		return m;
 	}
-	
+
 	/**
 	 * Mounts the geometric properties matrix.
-	 * @param x1 nodal coordinate of the corner 1 in direction x in cartesian system. 
-	 * @param x2 nodal coordinate of the corner 2 in direction x in cartesian system. 
-	 * @param x3 nodal coordinate of the corner 3 in direction x in cartesian system. 
-	 * @param y1 nodal coordinate of the corner 1 in direction y in cartesian system. 
-	 * @param y2 nodal coordinate of the corner 2 in direction y in cartesian system. 
-	 * @param y3 nodal coordinate of the corner 3 in direction y in cartesian system. 
+	 * @param x1 nodal coordinate of the corner 1 in direction x in cartesian system.
+	 * @param x2 nodal coordinate of the corner 2 in direction x in cartesian system.
+	 * @param x3 nodal coordinate of the corner 3 in direction x in cartesian system.
+	 * @param y1 nodal coordinate of the corner 1 in direction y in cartesian system.
+	 * @param y2 nodal coordinate of the corner 2 in direction y in cartesian system.
+	 * @param y3 nodal coordinate of the corner 3 in direction y in cartesian system.
 	 * @return B matrix.
 	 */
 	private IMatrix getB(double x1, double x2, double x3, double y1, double y2, double y3) {
-		double b1 = y2 - y3;   double b2 = y3 - y1;   double b3 = y1 - y2;
-		double c1 = x3 - x2;   double c2 = x1 - x3;   double c3 = x2 - x1;
+		double b1 = y2 - y3;
+		double b2 = y3 - y1;
+		double b3 = y1 - y2;
+		double c1 = x3 - x2;
+		double c2 = x1 - x3;
+		double c3 = x2 - x1;
 
 		double a1 = 0.5 * (x2 * y3 + x3 * y1 + x1 * y2 - x2 * y1 - x1 * y3 - x3 * y2);
 		double a = a1 / 1.5;
@@ -274,67 +308,126 @@ public class CKZThinPlate extends KirchhoffThinPlate implements Serializable {
 		IMatrix b = new IMatrix(7, 6);
 		b.setZero();
 
-		b.setElement(0, 0, bx11); b.setElement(0, 1, by11); b.setElement(0, 2, bx12); b.setElement(0, 3, by12); b.setElement(0, 4, bx13); b.setElement(0, 5, by13);
-		b.setElement(1, 0, bx21); b.setElement(1, 1, by21); b.setElement(1, 2, bx22); b.setElement(1, 3, by22); b.setElement(1, 4, bx23); b.setElement(1, 5, by23);
-		b.setElement(2, 0, bx31); b.setElement(2, 1, by31); b.setElement(2, 2, bx32); b.setElement(2, 3, by32); b.setElement(2, 4, bx33); b.setElement(2, 5, by33);
-		b.setElement(3, 0, bx41); b.setElement(3, 1, by41); b.setElement(3, 2, bx42); b.setElement(3, 3, by42); b.setElement(3, 4, bx43); b.setElement(3, 5, by43);
-		b.setElement(4, 0, bx51); b.setElement(4, 1, by51); b.setElement(4, 2, bx52); b.setElement(4, 3, by52); b.setElement(4, 4, bx53); b.setElement(4, 5, by53);
-		b.setElement(5, 0, bx61); b.setElement(5, 1, by61); b.setElement(5, 2, bx62); b.setElement(5, 3, by62); b.setElement(5, 4, bx63); b.setElement(5, 5, by63);
-		b.setElement(6, 0, bx71); b.setElement(6, 1, by71); b.setElement(6, 2, bx72); b.setElement(6, 3, by72); b.setElement(6, 4, bx73); b.setElement(6, 5, by73);
+		b.setElement(0, 0, bx11);
+		b.setElement(0, 1, by11);
+		b.setElement(0, 2, bx12);
+		b.setElement(0, 3, by12);
+		b.setElement(0, 4, bx13);
+		b.setElement(0, 5, by13);
+		b.setElement(1, 0, bx21);
+		b.setElement(1, 1, by21);
+		b.setElement(1, 2, bx22);
+		b.setElement(1, 3, by22);
+		b.setElement(1, 4, bx23);
+		b.setElement(1, 5, by23);
+		b.setElement(2, 0, bx31);
+		b.setElement(2, 1, by31);
+		b.setElement(2, 2, bx32);
+		b.setElement(2, 3, by32);
+		b.setElement(2, 4, bx33);
+		b.setElement(2, 5, by33);
+		b.setElement(3, 0, bx41);
+		b.setElement(3, 1, by41);
+		b.setElement(3, 2, bx42);
+		b.setElement(3, 3, by42);
+		b.setElement(3, 4, bx43);
+		b.setElement(3, 5, by43);
+		b.setElement(4, 0, bx51);
+		b.setElement(4, 1, by51);
+		b.setElement(4, 2, bx52);
+		b.setElement(4, 3, by52);
+		b.setElement(4, 4, bx53);
+		b.setElement(4, 5, by53);
+		b.setElement(5, 0, bx61);
+		b.setElement(5, 1, by61);
+		b.setElement(5, 2, bx62);
+		b.setElement(5, 3, by62);
+		b.setElement(5, 4, bx63);
+		b.setElement(5, 5, by63);
+		b.setElement(6, 0, bx71);
+		b.setElement(6, 1, by71);
+		b.setElement(6, 2, bx72);
+		b.setElement(6, 3, by72);
+		b.setElement(6, 4, bx73);
+		b.setElement(6, 5, by73);
 
 		return b;
 	}
 
 	/**
 	 * Mounts the transformation matrix.
-	 * @param x1 nodal coordinate of the corner 1 in direction x in cartesian system. 
-	 * @param x2 nodal coordinate of the corner 2 in direction x in cartesian system. 
-	 * @param x3 nodal coordinate of the corner 3 in direction x in cartesian system. 
-	 * @param y1 nodal coordinate of the corner 1 in direction y in cartesian system. 
-	 * @param y2 nodal coordinate of the corner 2 in direction y in cartesian system. 
-	 * @param y3 nodal coordinate of the corner 3 in direction y in cartesian system. 
+	 * @param x1 nodal coordinate of the corner 1 in direction x in cartesian system.
+	 * @param x2 nodal coordinate of the corner 2 in direction x in cartesian system.
+	 * @param x3 nodal coordinate of the corner 3 in direction x in cartesian system.
+	 * @param y1 nodal coordinate of the corner 1 in direction y in cartesian system.
+	 * @param y2 nodal coordinate of the corner 2 in direction y in cartesian system.
+	 * @param y3 nodal coordinate of the corner 3 in direction y in cartesian system.
 	 * @return T matrix.
 	 */
 	private IMatrix getT(double x1, double x2, double x3, double y1, double y2, double y3) {
-		double b1 = y2 - y3;   double b2 = y3 - y1;   double b3 = y1 - y2;
-		double c1 = x3 - x2;   double c2 = x1 - x3;   double c3 = x2 - x1;
+		double b1 = y2 - y3;
+		double b2 = y3 - y1;
+		double b3 = y1 - y2;
+		double c1 = x3 - x2;
+		double c2 = x1 - x3;
+		double c3 = x2 - x1;
 
 		double a = 0.5 * (x2 * y3 + x3 * y1 + x1 * y2 - x2 * y1 - x1 * y3 - x3 * y2);
 
 		IMatrix t = new IMatrix(6, 9);
 		t.setZero();
 
-		t.setElement(0, 0, (c1 / (2 * a)));  t.setElement(0, 1, 1); t.setElement(0, 3, (c2 / (2 * a)));  t.setElement(0, 6, (c3 / (2 * a)));
-		t.setElement(1, 0, (-b1 / (2 * a))); t.setElement(1, 2, 1); t.setElement(1, 3, (-b2 / (2 * a))); t.setElement(1, 6, (-b3 / (2 * a)));
+		t.setElement(0, 0, (c1 / (2 * a)));
+		t.setElement(0, 1, 1);
+		t.setElement(0, 3, (c2 / (2 * a)));
+		t.setElement(0, 6, (c3 / (2 * a)));
+		t.setElement(1, 0, (-b1 / (2 * a)));
+		t.setElement(1, 2, 1);
+		t.setElement(1, 3, (-b2 / (2 * a)));
+		t.setElement(1, 6, (-b3 / (2 * a)));
 
-		t.setElement(2, 0, (c1 / (2 * a)));  t.setElement(2, 3, (c2 / (2 * a)));  t.setElement(2, 4, 1); t.setElement(2, 6, (c3 / (2 * a)));
-		t.setElement(3, 0, (-b1 / (2 * a))); t.setElement(3, 3, (-b2 / (2 * a))); t.setElement(3, 5, 1); t.setElement(3, 6, (-b3 / (2 * a)));
+		t.setElement(2, 0, (c1 / (2 * a)));
+		t.setElement(2, 3, (c2 / (2 * a)));
+		t.setElement(2, 4, 1);
+		t.setElement(2, 6, (c3 / (2 * a)));
+		t.setElement(3, 0, (-b1 / (2 * a)));
+		t.setElement(3, 3, (-b2 / (2 * a)));
+		t.setElement(3, 5, 1);
+		t.setElement(3, 6, (-b3 / (2 * a)));
 
-		t.setElement(4, 0, (c1 / (2 * a)));  t.setElement(4, 3, (c2 / (2 * a)));  t.setElement(4, 6, (c3 / (2 * a)));  t.setElement(4, 7, 1); 
-		t.setElement(5, 0, (-b1 / (2 * a))); t.setElement(5, 3, (-b2 / (2 * a))); t.setElement(5, 6, (-b3 / (2 * a))); t.setElement(5, 8, 1); 
+		t.setElement(4, 0, (c1 / (2 * a)));
+		t.setElement(4, 3, (c2 / (2 * a)));
+		t.setElement(4, 6, (c3 / (2 * a)));
+		t.setElement(4, 7, 1);
+		t.setElement(5, 0, (-b1 / (2 * a)));
+		t.setElement(5, 3, (-b2 / (2 * a)));
+		t.setElement(5, 6, (-b3 / (2 * a)));
+		t.setElement(5, 8, 1);
 
 		return t;
 	}
 
 	/**
 	 * Mounts the material properties matrix.
-	 * @param x1 nodal coordinate of the corner 1 in direction x in cartesian system. 
-	 * @param x2 nodal coordinate of the corner 2 in direction x in cartesian system. 
-	 * @param x3 nodal coordinate of the corner 3 in direction x in cartesian system. 
-	 * @param y1 nodal coordinate of the corner 1 in direction y in cartesian system. 
-	 * @param y2 nodal coordinate of the corner 2 in direction y in cartesian system. 
+	 * @param x1 nodal coordinate of the corner 1 in direction x in cartesian system.
+	 * @param x2 nodal coordinate of the corner 2 in direction x in cartesian system.
+	 * @param x3 nodal coordinate of the corner 3 in direction x in cartesian system.
+	 * @param y1 nodal coordinate of the corner 1 in direction y in cartesian system.
+	 * @param y2 nodal coordinate of the corner 2 in direction y in cartesian system.
 	 * @param y3 nodal coordinate of the corner 3 in direction y in cartesian system.
 	 * @param e young's modulus.
 	 * @param v Poisson's ratio.
-	 * @param t thickness of the plate. 
+	 * @param t thickness of the plate.
 	 * @return B matrix.
 	 */
 	private IMatrix getADA(double x1, double x2, double x3, double y1, double y2, double y3, double e, double v, double t) {
-		IMatrix ada = new IMatrix(7, 7); 
+		IMatrix ada = new IMatrix(7, 7);
 		ada.setZero();
 
 		double a = 0.5 * (x2 * y3 + x3 * y1 + x1 * y2 - x2 * y1 - x1 * y3 - x3 * y2);
-		double d0 = (e * t * t * t) / (12 * (1 - v * v));   double d1 = v * d0;   double dxy = d0 * (1 - v) / 2; 
+		double d0 = (e * t * t * t) / (12 * (1 - v * v));
+		double d1 = v * d0;
+		double dxy = d0 * (1 - v) / 2;
 		double i1 = a * (x1 * x1 + x2 * x2 + x3 * x3) / 12;
 		double i2 = a * (y1 * y1 + y2 * y2 + y3 * y3) / 12;
 		double i3 = a * (x1 * y1 + x2 * y2 + x3 * y3) / 12;

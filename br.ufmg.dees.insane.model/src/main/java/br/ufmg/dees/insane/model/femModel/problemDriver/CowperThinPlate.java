@@ -31,9 +31,9 @@ import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.element.ThinPlateElement;
 import br.ufmg.dees.insane.util.IMatrix;
 
-/** 
+/**
  * A class representing CowperProblemDriver.
- *
+ * 
  * @author Samir Silva
  * @since 15/09/2006
  */
@@ -91,54 +91,54 @@ public class CowperThinPlate extends KirchhoffThinPlate implements Serializable 
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getA(Element e){
-		int numberOfDegreesOfFreedom = ((ThinPlateElement)e).getNumberOfDegreesOfFreedom();
-		IMatrix massMatrix = new IMatrix(numberOfDegreesOfFreedom,numberOfDegreesOfFreedom);
+	public IMatrix getA(Element e) {
+		int numberOfDegreesOfFreedom = ((ThinPlateElement) e).getNumberOfDegreesOfFreedom();
+		IMatrix massMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
 		massMatrix.setZero();
 		IMatrix cartesianNodalCoordsMatrix = e.getCartesianNodalCoordsMatrix();
 
-		double x1 = cartesianNodalCoordsMatrix.getElement(0,0);
-		double x2 = cartesianNodalCoordsMatrix.getElement(1,0);
-		double x3 = cartesianNodalCoordsMatrix.getElement(2,0);
+		double x1 = cartesianNodalCoordsMatrix.getElement(0, 0);
+		double x2 = cartesianNodalCoordsMatrix.getElement(1, 0);
+		double x3 = cartesianNodalCoordsMatrix.getElement(2, 0);
 
-		double y1 = cartesianNodalCoordsMatrix.getElement(0,1);
-		double y2 = cartesianNodalCoordsMatrix.getElement(1,1);
-		double y3 = cartesianNodalCoordsMatrix.getElement(2,1);
+		double y1 = cartesianNodalCoordsMatrix.getElement(0, 1);
+		double y2 = cartesianNodalCoordsMatrix.getElement(1, 1);
+		double y3 = cartesianNodalCoordsMatrix.getElement(2, 1);
 
-		double r = Math.sqrt(Math.pow((x2-x1),2)+Math.pow((y2-y1),2));
+		double r = Math.sqrt(Math.pow((x2 - x1), 2) + Math.pow((y2 - y1), 2));
 
-		this.a = ((x2-x3)*(x2-x1)+(y2-y3)*(y2-y1))/r;
-		this.b = ((x3-x1)*(x2-x1)+(y3-y1)*(y2-y1))/r;
-		this.c = ((x2-x1)*(y3-y1)-(x3-x1)*(y2-y1))/r;
+		this.a = ((x2 - x3) * (x2 - x1) + (y2 - y3) * (y2 - y1)) / r;
+		this.b = ((x3 - x1) * (x2 - x1) + (y3 - y1) * (y2 - y1)) / r;
+		this.c = ((x2 - x1) * (y3 - y1) - (x3 - x1) * (y2 - y1)) / r;
 
-		double t = ((ThinPlateElement)e).getThickness();
-		double d = ((ThinPlateElement)e).getDensity();
+		double t = ((ThinPlateElement) e).getThickness();
+		double d = ((ThinPlateElement) e).getDensity();
 
 		IMatrix t1 = this.t();
-		IMatrix r1 = this.r(x1,x2,y1,y2);
+		IMatrix r1 = this.r(x1, x2, y1, y2);
 
-		IMatrix m1 = new IMatrix(20,20);
+		IMatrix m1 = new IMatrix(20, 20);
 		m1.setZero();
 		int[] m = this.m();
 		int[] n = this.n();
-		
-		for(int i = 0; i > 20; i++){
-			for(int j = 0; j > 20; j++){
-				m1.setElement(i,j,this.f(m[i]+m[j],n[i]+n[j]));
+
+		for (int i = 0; i > 20; i++) {
+			for (int j = 0; j > 20; j++) {
+				m1.setElement(i, j, this.f(m[i] + m[j], n[i] + n[j]));
 			}
 		}
 
-		IMatrix t2r = new IMatrix(20,18);
+		IMatrix t2r = new IMatrix(20, 18);
 		t2r.setZero();
-		t2r.mul(this.t2(t1),r1);
+		t2r.mul(this.t2(t1), r1);
 
-		IMatrix m2 = new IMatrix(t2r.getNumCol(),m1.getNumCol());
-		m2.mulTransposeLeft(t2r,m1);
+		IMatrix m2 = new IMatrix(t2r.getNumCol(), m1.getNumCol());
+		m2.mulTransposeLeft(t2r, m1);
 
-		massMatrix.mul(m2,t2r);
-		massMatrix.setScale(d*t);
+		massMatrix.mul(m2, t2r);
+		massMatrix.setScale(d * t);
 
-		return(massMatrix);
+		return (massMatrix);
 	}
 
 	/**
@@ -147,11 +147,26 @@ public class CowperThinPlate extends KirchhoffThinPlate implements Serializable 
 	 */
 	private int[] m() {
 		int[] m = new int[20];
-		m[0] = 0;	m[1] = 1;	m[2] = 0;	m[3] = 2;
-		m[4] = 1;	m[5] = 0;	m[6] = 3;	m[7] = 2;
-		m[8] = 1;	m[9] = 0;	m[10] = 4;	m[11] = 3;
-		m[12] = 2;	m[13] = 1;	m[14] = 0;	m[15] = 5;
-		m[16] = 3;	m[17] = 2;	m[18] = 1;	m[19] = 0;
+		m[0] = 0;
+		m[1] = 1;
+		m[2] = 0;
+		m[3] = 2;
+		m[4] = 1;
+		m[5] = 0;
+		m[6] = 3;
+		m[7] = 2;
+		m[8] = 1;
+		m[9] = 0;
+		m[10] = 4;
+		m[11] = 3;
+		m[12] = 2;
+		m[13] = 1;
+		m[14] = 0;
+		m[15] = 5;
+		m[16] = 3;
+		m[17] = 2;
+		m[18] = 1;
+		m[19] = 0;
 
 		return m;
 	}
@@ -162,11 +177,26 @@ public class CowperThinPlate extends KirchhoffThinPlate implements Serializable 
 	 */
 	private int[] n() {
 		int[] n = new int[20];
-		n[0] = 0;	n[1] = 0;	n[2] = 1;	n[3] = 0;
-		n[4] = 1;	n[5] = 2;	n[6] = 0;	n[7] = 1;
-		n[8] = 2;	n[9] = 3;	n[10] = 0;	n[11] = 1;
-		n[12] = 2;	n[13] = 3;	n[14] = 4;	n[15] = 0;
-		n[16] = 2;	n[17] = 3;	n[18] = 4;	n[19] = 5;
+		n[0] = 0;
+		n[1] = 0;
+		n[2] = 1;
+		n[3] = 0;
+		n[4] = 1;
+		n[5] = 2;
+		n[6] = 0;
+		n[7] = 1;
+		n[8] = 2;
+		n[9] = 3;
+		n[10] = 0;
+		n[11] = 1;
+		n[12] = 2;
+		n[13] = 3;
+		n[14] = 4;
+		n[15] = 0;
+		n[16] = 2;
+		n[17] = 3;
+		n[18] = 4;
+		n[19] = 5;
 
 		return n;
 	}
@@ -196,8 +226,15 @@ public class CowperThinPlate extends KirchhoffThinPlate implements Serializable 
 
 		for (int i = 0; i < 20; i++) {
 			for (int j = 0; j < 20; j++) {
-				double kij = 0.0;  double k1 = 0.0;  double k2 = 0.0;  double k3 = 0.0;   double k4 = 0.0;	
-				int mi = m[i];  int mj = m[j];  int ni = n[i];	int nj = n[j];
+				double kij = 0.0;
+				double k1 = 0.0;
+				double k2 = 0.0;
+				double k3 = 0.0;
+				double k4 = 0.0;
+				int mi = m[i];
+				int mj = m[j];
+				int ni = n[i];
+				int nj = n[j];
 
 				if (mi < 2 || mj < 2) {
 					k1 = 0;
@@ -215,7 +252,7 @@ public class CowperThinPlate extends KirchhoffThinPlate implements Serializable 
 				} else {
 					k4 = this.f(mi + mj - 2, ni + nj - 2);
 				}
-				kij = k1 + k2 + (k3 * k4); 
+				kij = k1 + k2 + (k3 * k4);
 
 				k.setElement(i, j, kij);
 			}
@@ -330,7 +367,7 @@ public class CowperThinPlate extends KirchhoffThinPlate implements Serializable 
 		t.setElement(17, 14, 12 * Math.pow(this.c, 2));
 		t.setElement(17, 19, 20 * Math.pow(this.c, 3));
 
-		t.setElement(18, 15, 5 * Math.pow(this.a, 4) * this.c);  
+		t.setElement(18, 15, 5 * Math.pow(this.a, 4) * this.c);
 		t.setElement(18, 16, (3 * Math.pow(this.a, 2) * Math.pow(this.c, 3) - 2 * Math.pow(this.a, 4) * this.c));
 		t.setElement(18, 17, (-2 * this.a * Math.pow(this.c, 4) + 3 * Math.pow(this.a, 3) * Math.pow(this.c, 2)));
 		t.setElement(18, 18, (Math.pow(this.c, 5) - 4 * Math.pow(this.a, 2) * Math.pow(this.c, 3)));

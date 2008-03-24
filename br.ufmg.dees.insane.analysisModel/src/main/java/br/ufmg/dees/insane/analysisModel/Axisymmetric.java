@@ -396,19 +396,6 @@ public class Axisymmetric extends Plane implements Serializable {
 		derivate.setElement(3, -2.0 * s2 * s3);
 		return derivate;
 	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix modifyInternalVariablesOperator(IMatrix e, IMatrix p) {
-		return e;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getPMatrix() {
-		// TODO Auto-generated method stub
-		return null;
-	}
 	
 	/** {@inheritDoc} */
 	@Override

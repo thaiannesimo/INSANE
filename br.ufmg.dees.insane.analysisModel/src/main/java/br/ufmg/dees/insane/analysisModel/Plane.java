@@ -97,6 +97,12 @@ public abstract class Plane implements AnalysisModel {
 		return s;
 	}
 
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix modifyInternalVariablesOperator(IMatrix e, IMatrix p) {
+		return e;
+	}
+	
 	/**
 	 * completar.
 	 * @param s completar
@@ -281,4 +287,11 @@ public abstract class Plane implements AnalysisModel {
 		
 	}
 
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getPMatrix() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+	
 }

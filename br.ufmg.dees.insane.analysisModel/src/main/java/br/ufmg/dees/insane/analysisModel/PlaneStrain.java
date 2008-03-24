@@ -311,19 +311,6 @@ public class PlaneStrain extends Plane implements Serializable {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix modifyInternalVariablesOperator(IMatrix e, IMatrix p) {
-		return e;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getPMatrix() {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	@Override
 	public int getNumberOfInternalVariables() {
 		return 4;
 	}

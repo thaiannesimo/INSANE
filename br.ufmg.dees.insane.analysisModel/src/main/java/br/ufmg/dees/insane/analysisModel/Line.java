@@ -205,9 +205,15 @@ public abstract class Line implements Serializable, AnalysisModel {
 	/** {@inheritDoc}*/
 	@Override
 	public double getIntegrationFactor(IVector n, IMatrix cn, GeometricProperties gps) {
-		return 1;
+		return 1.0;
 	}
 
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix modifyNonLinearInternalVariablesOperator(IMatrix e, IMatrix p) {
+		return e;
+	}
+	
 	/** {@inheritDoc}*/
 	@Override
 	public IMatrix expandTensor(IMatrix a) {

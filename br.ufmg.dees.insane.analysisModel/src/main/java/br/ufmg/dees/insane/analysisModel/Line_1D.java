@@ -114,13 +114,6 @@ public class Line_1D extends Line {
 		// Geometrically non-linear analysis not possible
 		return null;
 	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix modifyNonLinearInternalVariablesOperator(IMatrix e, IMatrix p) {
-		// Geometrically non-linear analysis not possible
-		return null;
-	}
 	
 	/** {@inheritDoc} */
 	@Override
