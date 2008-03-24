@@ -127,7 +127,7 @@ public class ReissnerMindlinPlate implements AnalysisModel, Serializable {
 	/** {@inheritDoc} */
 	@Override
 	public double getIntegrationFactor(IVector n, IMatrix cN, GeometricProperties gps) {
-		return 1;
+		return gps.getThickness();
 	}
 
 	/** {@inheritDoc} */
@@ -179,11 +179,6 @@ public class ReissnerMindlinPlate implements AnalysisModel, Serializable {
 	public IMatrix modifyDualInternalVariablesOperator(IMatrix e, GeometricProperties gps) {
 		double t = gps.getThickness();
 		double cf = t * t / 12;
-		for (int i = 0; i < 5; i++) {
-			for (int j = 0; j < 5; j++) {
-				e.setElement(i, j, e.getElement(i, j) * t);
-			}
-		}
 		for (int i = 0; i < 3; i++) {
 			for (int j = 0; j < 3; j++) {
 				e.setElement(i, j, e.getElement(i, j) * cf);
@@ -197,9 +192,6 @@ public class ReissnerMindlinPlate implements AnalysisModel, Serializable {
 	public IVector modifyDualInternalVariablesVector(IVector s, GeometricProperties gps) {
 		double t = gps.getThickness();
 		double cf = t * t / 12;
-		for (int i = 0; i < 5; i++) {
-			s.setElement(i, s.getElement(i) * t);
-		}
 		for (int i = 0; i < 3; i++) {
 			s.setElement(i, s.getElement(i) * cf);
 		}

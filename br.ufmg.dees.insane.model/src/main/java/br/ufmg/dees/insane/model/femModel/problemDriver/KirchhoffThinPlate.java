@@ -25,31 +25,45 @@
  */
 package br.ufmg.dees.insane.model.femModel.problemDriver;
 
+import br.ufmg.dees.insane.analysisModel.KirchhoffPlate;
 import br.ufmg.dees.insane.model.femModel.element.Element;
+import br.ufmg.dees.insane.model.femModel.element.ThinPlateElement;
 import br.ufmg.dees.insane.util.IMatrix;
 import br.ufmg.dees.insane.util.IVector;
 
 /**
  * Class representing KirchhoffThinPlate.
  * @author Samir Silva, Flavio Fonseca
- * @since 12/09/2006, last modified September 2007
+ * @since 12/09/2006, last modified March 2008
  */
-public abstract class KirchhoffThinPlate extends SolidMech {
+public class KirchhoffThinPlate extends SolidMech {
 	
+	private static final long serialVersionUID = 1L;
+
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getA(Element e) {
-		// TODO Auto-generated method stub
-		return null;
+		IMatrix cartesianNodalCoordsMatrix = ((ThinPlateElement) e).getCartesianNodalCoordsMatrix();
+		double[] propertiesArray = ((ThinPlateElement) e).getPropertiesArray();
+		return ((KirchhoffPlate) e.getAnalysisModel()).getA(cartesianNodalCoordsMatrix, propertiesArray);
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getB(Element e) {
-		// TODO Auto-generated method stub
-		return null;
+		IMatrix cartesianNodalCoordsMatrix = ((ThinPlateElement) e).getCartesianNodalCoordsMatrix();
+		double[] propertiesArray = ((ThinPlateElement) e).getPropertiesArray();
+		return ((KirchhoffPlate) e.getAnalysisModel()).getB(cartesianNodalCoordsMatrix, propertiesArray);
 	}
 
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getC(Element e) {
+		IMatrix cartesianNodalCoordsMatrix = ((ThinPlateElement) e).getCartesianNodalCoordsMatrix();
+		double[] propertiesArray = ((ThinPlateElement) e).getPropertiesArray();
+		return ((KirchhoffPlate) e.getAnalysisModel()).getC(cartesianNodalCoordsMatrix, propertiesArray);
+	}
+	
 	/** {@inheritDoc} */
 	@Override
 	public IVector getE(Element e) {

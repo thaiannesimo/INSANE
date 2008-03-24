@@ -74,14 +74,10 @@ import br.ufmg.dees.insane.model.femModel.load.Loading;
 import br.ufmg.dees.insane.model.femModel.load.PointLoad;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
-import br.ufmg.dees.insane.model.femModel.problemDriver.BFSThinPlate;
-import br.ufmg.dees.insane.model.femModel.problemDriver.CKZThinPlate;
-import br.ufmg.dees.insane.model.femModel.problemDriver.CowperThinPlate;
 import br.ufmg.dees.insane.model.femModel.problemDriver.Frame;
 import br.ufmg.dees.insane.model.femModel.problemDriver.FrameGeometricallyNonLinear;
 import br.ufmg.dees.insane.model.femModel.problemDriver.GeometricallyNonLinearTL;
 import br.ufmg.dees.insane.model.femModel.problemDriver.GeometricallyNonLinearUL;
-import br.ufmg.dees.insane.model.femModel.problemDriver.MZCThinPlate;
 import br.ufmg.dees.insane.model.femModel.problemDriver.Parametric;
 import br.ufmg.dees.insane.model.femModel.problemDriver.PhysicallyNonLinear;
 import br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver;
@@ -124,9 +120,9 @@ public class ParserMeshToFem {
 
 	private MeshPrepModel meshModel;
 	private FemModel femModel;
-	private ResourceBundle bundle;
+	private final ResourceBundle bundle;
 	private int parserErrorCont = 0;
-	private MeshAnalysisModel meshAnalisysModel;
+	private final MeshAnalysisModel meshAnalisysModel;
 
 //  ****************************************************************************
 	
@@ -178,19 +174,7 @@ public class ParserMeshToFem {
 			
 		} else if (text.equals("RMThinPlateSubstituteShearStrain")) {
 			probDriver = new RMThinPlateSubstituteShearStrain();
-			
-		} else if (text.equals("MZCThinPlate")) {
-			probDriver = new MZCThinPlate();
-			
-		} else if (text.equals("BFSThinPlate")) {
-			probDriver = new BFSThinPlate();
-			
-		} else if (text.equals("CKZThinPlate")) {
-			probDriver = new CKZThinPlate();
-			
-		} else if (text.equals("CowperThinPlate")) {
-			probDriver = new CowperThinPlate();
-			
+		
 		} else if (text.equals("Frame")) {
 			probDriver = new Frame();
 			
@@ -664,10 +648,10 @@ public class ParserMeshToFem {
 			}
 			
 			if (elementType.equals("FrameElement")) {
-				elem = ((Element) this.makeFrameElement(face, elemAnModel));
+				elem = (this.makeFrameElement(face, elemAnModel));
 								
 			} else if (elementType.equals("ParametricElement")) {
-				elem = ((Element) this.makeParametricElement(face, elemAnModel));
+				elem = (this.makeParametricElement(face, elemAnModel));
 			
 //			} else if (elementType.equals("ParametricElementRI")) {
 //				elem = ((Element) this.makeParametricElementRI(face, elemAnModel));

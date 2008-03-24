@@ -224,7 +224,7 @@ public class KirchhoffPlateTest extends TestCase {
 		double g = 420000;
 		double cte = 1 / (1 - v * v);
 		double t = 0.1;    
-		double cf = t * t * t / 12;
+		double cf = t * t / 12;
 		
 		ArrayList<Double> a2 = new ArrayList<Double>(5);
         a2.add(0, 0.0);

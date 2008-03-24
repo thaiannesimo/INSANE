@@ -83,7 +83,7 @@ public abstract class KirchhoffPlate implements AnalysisModel {
 	/** {@inheritDoc} */
 	@Override
 	public double getIntegrationFactor(IVector n, IMatrix cN, GeometricProperties gps) {
-		return 1.0;
+		return (gps.getThickness());
 	}
 
 	/** {@inheritDoc} */
@@ -139,7 +139,7 @@ public abstract class KirchhoffPlate implements AnalysisModel {
 	@Override
 	public IMatrix modifyDualInternalVariablesOperator(IMatrix e, GeometricProperties gps)	{
 		double t = gps.getThickness();
-		double cf = t * t * t / 12;
+		double cf = t * t / 12;
 		e.setScale(cf);
 		return e;
 	}
@@ -148,7 +148,7 @@ public abstract class KirchhoffPlate implements AnalysisModel {
 	@Override
 	public IVector modifyDualInternalVariablesVector(IVector s, GeometricProperties gps) {
 		double t = gps.getThickness();
-		double cf = t * t * t / 12;
+		double cf = t * t / 12;
 		s.scale(cf);
 		return s;
 	}
@@ -243,6 +243,80 @@ public abstract class KirchhoffPlate implements AnalysisModel {
 		return detJ;
 	}
 
+	/**
+	 * Returns the mass matrix.
+	 * @param cN the cartesian nodal coords matrix.
+	 * @param properties an array containing the properties.
+	 * @return the mass matrix
+	 */
+	public abstract IMatrix getA(IMatrix cN, double[] properties);
+	
+	/**
+	 * Returns the damping matrix.
+	 * @param cN the cartesian nodal coords matrix.
+	 * @param properties an array containing the properties.
+	 * @return the damping matrix
+	 */
+	public abstract IMatrix getB(IMatrix cN, double[] properties);
+	
+	/**
+	 * Returns the stiffness matrix.
+	 * @param cN the cartesian nodal coords matrix.
+	 * @param properties an array containing the properties.
+	 * @return the stiffness matrix
+	 */
+	public abstract IMatrix getC(IMatrix cN, double[] properties);
+	
+	/** 
+	 * Returns the centroid of the element.
+	 * @param cN The matrix containing nodal coordinates in cartesian system.
+	 * @return the centroid of the element.
+	 */
+	public IVector getCentroid(IMatrix cN) {
+		IVector c = new IVector(2);
+		double n = cN.getNumRow();
+
+		double x = (cN.getElement(0, 0) + cN.getElement(1, 0)) / 2;
+		double y = (cN.getElement(0, 1) + cN.getElement(1, 1)) / 2;
+
+		double xAF = 0.0;
+		double yAF = 0.0;
+		double af = 0.0;
+
+		for (int i = 0; i < (n - 1); i++) {
+			double a = 0.0;
+			double xo = 0.0;
+			double yo = 0.0;
+			double x1 = 0.0;
+			double y1 = 0.0;
+			double x2 = 0.0;
+			double y2 = 0.0;
+
+			x1 = cN.getElement((i + 1), 0);
+			y1 = cN.getElement((i + 1), 1);
+			if (i == (n - 2)) {
+				x2 = cN.getElement(0, 0);
+				y2 = cN.getElement(0, 1);
+			} else {
+				x2 = cN.getElement((i + 2), 0);
+				y2 = cN.getElement((i + 2), 1);
+			}
+
+			a = 0.5 * (x * y1 + y * x2 + y2 * x1 - y1 * x2 - y * x1 - x * y2);
+			xo = (x + x1 + x2) / 3;
+			yo = (y + y1 + y2) / 3;
+
+			xAF = xAF + (xo * a);
+			yAF = yAF + (yo * a);
+			af = af + a;
+		}
+
+		c.setElement(0, (xAF / af));
+		c.setElement(1, (yAF / af));
+
+		return c;
+	}
+	
 	/** {@inheritDoc} */
 	@Override
 	public double getJ2(IVector s) {

@@ -61,7 +61,7 @@ public abstract class Plane implements AnalysisModel {
 	/** {@inheritDoc}*/
 	@Override
 	public double getIntegrationFactor(IVector n, IMatrix cN, GeometricProperties gps) {
-		return 1.0;
+		return (gps.getThickness());
 	}
 
 	/** {@inheritDoc}*/
@@ -86,14 +86,12 @@ public abstract class Plane implements AnalysisModel {
 	/** {@inheritDoc}*/
 	@Override
 	public IMatrix modifyDualInternalVariablesOperator(IMatrix e, GeometricProperties gps) {
-		e.setScale(gps.getThickness());
 		return e;
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public IVector modifyDualInternalVariablesVector(IVector s, GeometricProperties gps) {
-		s.scale(gps.getThickness());
 		return s;
 	}
 

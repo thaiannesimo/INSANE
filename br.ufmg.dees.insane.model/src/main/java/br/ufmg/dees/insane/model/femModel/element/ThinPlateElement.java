@@ -149,9 +149,27 @@ public class ThinPlateElement extends Element {
 	 */
 	public double getDensity() {
 		Material mat = (((PrescribedDegeneration) this.getDegenerations().get(0)).getMaterial());
-		return mat.getMaterialValues(Material.DENSITY);
+		if (mat.getMaterialValues(Material.DENSITY) != null) {
+			return mat.getMaterialValues(Material.DENSITY);
+		} else {
+			return 0.0;
+		}
+		
 	}
 
+	/**
+	 * 
+	 * @return damping
+	 */
+	public double getDampingFactor() {
+		Material mat = (((PrescribedDegeneration) this.getDegenerations().get(0)).getMaterial());
+		if (mat.getMaterialValues(Material.DAMPING_FACTOR) != null) {
+			return mat.getMaterialValues(Material.DAMPING_FACTOR);
+		} else {
+			return 0.0;
+		}
+	}
+	
 	/** {@inheritDoc} */
 	@Override
 	public IVector getCartesianPointCoords(double[] point) {
@@ -174,18 +192,18 @@ public class ThinPlateElement extends Element {
 		return values;
 	}
 
-//	/** {@inheritDoc} */
-//	@Override
-//	public IPoint3d toLocal(IPoint3d p) {
-//		//TODO
-//		return p;
-//	}
-//
-//	/** {@inheritDoc} */
-//	@Override
-//	public IPoint3d toGlobal(IPoint3d p) {
-//		//TODO
-//		return p;
-//	}
+	/**
+	 * Returns an array with this ThinPlateElement's properties.
+	 * @return An array with this ThinPlateElement's properties
+	 */
+	public double[] getPropertiesArray() {
+		double[] prop = new double[5];
+		prop[0] = this.getThickness();
+		prop[1] = this.getYoungsModulus();
+		prop[2] = this.getPoissonsRatio();
+		prop[3] = this.getDensity();
+		prop[4] = this.getDampingFactor();
+		return prop;
+	}
 
 }
