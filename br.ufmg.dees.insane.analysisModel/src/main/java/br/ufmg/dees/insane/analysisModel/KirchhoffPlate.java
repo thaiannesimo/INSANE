@@ -249,7 +249,7 @@ public abstract class KirchhoffPlate implements AnalysisModel {
 	 * @param properties an array containing the properties.
 	 * @return the mass matrix
 	 */
-	public abstract IMatrix getA(IMatrix cN, double[] properties);
+	public abstract IMatrix getMassMatrix(IMatrix cN, double[] properties);
 	
 	/**
 	 * Returns the damping matrix.
@@ -257,7 +257,7 @@ public abstract class KirchhoffPlate implements AnalysisModel {
 	 * @param properties an array containing the properties.
 	 * @return the damping matrix
 	 */
-	public abstract IMatrix getB(IMatrix cN, double[] properties);
+	public abstract IMatrix getDampingMatrix(IMatrix cN, double[] properties);
 	
 	/**
 	 * Returns the stiffness matrix.
@@ -265,7 +265,7 @@ public abstract class KirchhoffPlate implements AnalysisModel {
 	 * @param properties an array containing the properties.
 	 * @return the stiffness matrix
 	 */
-	public abstract IMatrix getC(IMatrix cN, double[] properties);
+	public abstract IMatrix getStiffnessMatrix(IMatrix cN, double[] properties);
 	
 	/** 
 	 * Returns the centroid of the element.

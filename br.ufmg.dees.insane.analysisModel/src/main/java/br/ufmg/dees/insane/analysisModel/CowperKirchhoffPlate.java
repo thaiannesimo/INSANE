@@ -115,7 +115,7 @@ public class CowperKirchhoffPlate extends KirchhoffPlate implements Serializable
  
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getC(IMatrix cN, double[] properties) {
+	public IMatrix getStiffnessMatrix(IMatrix cN, double[] properties) {
 		int numberOfDegreesOfFreedom = this.getDOFLabels(1).get(0).getSize() * cN.getNumRow();
 		IMatrix finalStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
 		finalStiffnessMatrix.setZero();
@@ -159,7 +159,7 @@ public class CowperKirchhoffPlate extends KirchhoffPlate implements Serializable
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getA(IMatrix cN, double[] properties) {
+	public IMatrix getMassMatrix(IMatrix cN, double[] properties) {
 		int numberOfDegreesOfFreedom = this.getDOFLabels(1).get(0).getSize() * cN.getNumRow();
 		IMatrix massMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
 		massMatrix.setZero();
@@ -210,7 +210,7 @@ public class CowperKirchhoffPlate extends KirchhoffPlate implements Serializable
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getB(IMatrix cN, double[] properties) {
+	public IMatrix getDampingMatrix(IMatrix cN, double[] properties) {
 		int numberOfDegreesOfFreedom = this.getDOFLabels(1).get(0).getSize();
 		IMatrix dampMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
 		dampMatrix.setZero();

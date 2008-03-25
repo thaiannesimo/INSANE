@@ -109,7 +109,7 @@ public class CKZKirchhoffPlate extends KirchhoffPlate implements Serializable {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getC(IMatrix cN, double[] properties) {
+	public IMatrix getStiffnessMatrix(IMatrix cN, double[] properties) {
 		int numberOfDegreesOfFreedom = this.getDOFLabels(1).get(0).getSize() * cN.getNumRow();
 		IMatrix finalStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
 		finalStiffnessMatrix.setZero();
@@ -127,7 +127,7 @@ public class CKZKirchhoffPlate extends KirchhoffPlate implements Serializable {
 		double elast = properties[1];
 		double v = properties[2];
 		
-		IMatrix b = this.getB2(x1, x2, x3, y1, y2, y3);
+		IMatrix b = this.getB(x1, x2, x3, y1, y2, y3);
 		IMatrix t1 = this.getT(x1, x2, x3, y1, y2, y3);
 		IMatrix ada = this.getADA(x1, x2, x3, y1, y2, y3, elast, v, t);
 
@@ -149,7 +149,7 @@ public class CKZKirchhoffPlate extends KirchhoffPlate implements Serializable {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getA(IMatrix cN, double[] properties) {
+	public IMatrix getMassMatrix(IMatrix cN, double[] properties) {
 		IVector centroid = this.getCentroid(cN);
 
 		double x1 = cN.getElement(0, 0) - centroid.getElement(0);
@@ -236,7 +236,7 @@ public class CKZKirchhoffPlate extends KirchhoffPlate implements Serializable {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getB(IMatrix cN, double[] properties) {
+	public IMatrix getDampingMatrix(IMatrix cN, double[] properties) {
 		IVector centroid = this.getCentroid(cN);
 
 		double x1 = cN.getElement(0, 0) - centroid.getElement(0);
@@ -331,7 +331,7 @@ public class CKZKirchhoffPlate extends KirchhoffPlate implements Serializable {
 	 * @param y3 nodal coordinate of the corner 3 in direction y in cartesian system.
 	 * @return B matrix.
 	 */
-	private IMatrix getB2(double x1, double x2, double x3, double y1, double y2, double y3) {
+	private IMatrix getB(double x1, double x2, double x3, double y1, double y2, double y3) {
 		double b1 = y2 - y3;
 		double b2 = y3 - y1;
 		double b3 = y1 - y2;

@@ -119,7 +119,7 @@ public class MZCKirchhoffPlate extends KirchhoffPlate implements Serializable {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getC(IMatrix cN, double[] properties) {
+	public IMatrix getStiffnessMatrix(IMatrix cN, double[] properties) {
 		int numberOfDegreesOfFreedom = this.getDOFLabels(1).get(0).getSize() * cN.getNumRow();
 		IMatrix finalStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);
 		finalStiffnessMatrix.setZero();
@@ -154,7 +154,7 @@ public class MZCKirchhoffPlate extends KirchhoffPlate implements Serializable {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getA(IMatrix cN, double[] properties) {
+	public IMatrix getMassMatrix(IMatrix cN, double[] properties) {
 		double a1 = (Math.abs(cN.getElement(1, 0) - cN.getElement(0, 0)) + Math.abs(cN.getElement(3, 0) - cN.getElement(2, 0))) / 4;
 		double a2 = (Math.abs(cN.getElement(1, 1) - cN.getElement(0, 1)) + Math.abs(cN.getElement(3, 1) - cN.getElement(2, 1))) / 4;
 		double b1 = (Math.abs(cN.getElement(3, 1) - cN.getElement(0, 1)) + Math.abs(cN.getElement(2, 1) - cN.getElement(1, 1))) / 4;
@@ -262,7 +262,7 @@ public class MZCKirchhoffPlate extends KirchhoffPlate implements Serializable {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getB(IMatrix cN, double[] properties) {
+	public IMatrix getDampingMatrix(IMatrix cN, double[] properties) {
 		double a1 = (Math.abs(cN.getElement(1, 0) - cN.getElement(0, 0)) + Math.abs(cN.getElement(3, 0) - cN.getElement(2, 0))) / 4;
 		double a2 = (Math.abs(cN.getElement(1, 1) - cN.getElement(0, 1)) + Math.abs(cN.getElement(3, 1) - cN.getElement(2, 1))) / 4;
 		double b1 = (Math.abs(cN.getElement(3, 1) - cN.getElement(0, 1)) + Math.abs(cN.getElement(2, 1) - cN.getElement(1, 1))) / 4;
