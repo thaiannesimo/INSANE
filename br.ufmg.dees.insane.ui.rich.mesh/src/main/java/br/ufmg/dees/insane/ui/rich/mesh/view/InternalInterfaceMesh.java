@@ -88,14 +88,15 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.command.ElemPlanePointLoadsCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ElementAreaLoadsCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ElementAttributesCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ElementLineLoadsCommand;
-import br.ufmg.dees.insane.ui.rich.mesh.view.command.FramedPointLoadsCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ExitCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ExportXMLCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.FramedElemAttrCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.FramedLineLoadsCommand;
+import br.ufmg.dees.insane.ui.rich.mesh.view.command.FramedPointLoadsCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.HideSelectedCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.InquiryCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ListElementsCommand;
+import br.ufmg.dees.insane.ui.rich.mesh.view.command.MakeMesh;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.MakeBoundaryCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.MakeFemModelCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.MeshModelListCommand;
@@ -114,8 +115,8 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.command.SelectAllEdgesCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.SelectAllFacesCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.SelectAllVertexCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.SelectClearCommand;
-import br.ufmg.dees.insane.ui.rich.mesh.view.command.SetGlobalAnalysisModelCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.SetDistanceCommand;
+import br.ufmg.dees.insane.ui.rich.mesh.view.command.SetGlobalAnalysisModelCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.SetMappingBilinearCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.SetMappingLoftingCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.SetMappingTrilinearCommand;
@@ -153,7 +154,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	
 	private static DecimalField	dcfAngIncr				= new DecimalField();
 
-	//private Command				cmdInformation			= new NotImplementedCommand(this);
+	//private Command			cmdInformation			= new NotImplementedCommand(this);
 
 	// File Commands
 	private Command				cmdOpenMesh				= new OpenMeshCommand(this);
@@ -218,6 +219,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	private Command				cmdMappingTrilinear		= new SetMappingTrilinearCommand(this);
 	private Command				cmdMappingBilinear		= new SetMappingBilinearCommand(this);
 	private Command				cmdMakeBoundary			= new MakeBoundaryCommand(this);
+	private Command				cmdMakeAllBoundaries	= new MakeMesh(this);
 	private Command				cmdDelBoundary			= new RemoveBoundaryCommand(this);
 	private Command				cmdDelete				= new DeleteCommand(this);
 	private Command				cmdTriangulate			= new TriangulateCommand(this);
@@ -353,6 +355,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	private static CmdMenu		itemMkRegion2			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Lofting16.gif")));
 	private static CmdMenu		itemMkRegion3			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Trilinear16.gif")));
 	private static CmdMenu		itemMkRegion4			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Bilinear16.gif")));
+	private static CmdMenu		itemMkMesh			    = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Mesh16.gif")));
 	private static CmdMenu		itemTriangulate			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Triangulate.gif")));	
 
 	
@@ -461,6 +464,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	private static CmdButton	btnDivideBoundary		= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/DivideFace16.gif")));
 	private static CmdButton	btnL3L4					= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ElemL3L4.gif")));
 	private static CmdButton	btnMkBoundary			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MakeBoundary.gif")));
+	private static CmdButton	btnMkMesh		        = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Mesh16.gif")));
 	private static CmdButton	btnDelBoundary			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/DelBoundary.gif")));
 	private static CmdButton	btnMkRegion2			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Lofting16.gif")));
 	private static CmdButton	btnMkRegion3			= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Trilinear16.gif")));
@@ -841,6 +845,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 		itemSetAttributes.setText(bundle.getString("uiMesh_SetAttributes"));
 		btnSetAttributes.setToolTipText(bundle.getString("uiMesh_SetAttributes"));
 
+		itemMkMesh.setText(bundle.getString("uiMesh_MkMesh"));
 		itemMkBoundary.setText(bundle.getString("uiMesh_MkBoundary"));
 		itemDelBoundary.setText(bundle.getString("uiMesh_DelBoundary"));
 		itemMkRegion2.setText(bundle.getString("uiMesh_MkRegion2"));
@@ -848,6 +853,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 		itemMkRegion4.setText(bundle.getString("uiMesh_MkRegion4"));
 		itemTriangulate.setText(bundle.getString("uiMeshTriangulate"));
 		
+		btnMkMesh.setToolTipText(bundle.getString("uiMesh_MkMesh"));
 		btnMkBoundary.setToolTipText(bundle.getString("uiMesh_MkBoundary"));
 		btnDelBoundary.setToolTipText(bundle.getString("uiMesh_DelBoundary"));
 		btnMkRegion2.setToolTipText(bundle.getString("uiMesh_MkRegion2"));
@@ -1364,6 +1370,11 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 		itemDivideBoundary.addActionListener(this);
 
 		menuMesh.addSeparator();
+		
+		menuMesh.add(itemMkMesh);
+		itemMkMesh.removeListeners();
+		itemMkMesh.setCommand(cmdMakeAllBoundaries);
+		itemMkMesh.addActionListener(this);
 
 		menuMesh.add(itemMkBoundary);
 		itemMkBoundary.removeListeners();
@@ -1678,6 +1689,12 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 		btnDivideBoundary.removeListeners();
 		btnDivideBoundary.setCommand(cmdDivideFaceBoundary);
 		btnDivideBoundary.addActionListener(this);
+		
+		meshToolBar.add(btnMkMesh);
+		setDimensionButtons(btnMkMesh);
+		btnMkMesh.removeListeners();
+		btnMkMesh.setCommand(cmdMakeAllBoundaries);
+		btnMkMesh.addActionListener(this);
 
 		meshToolBar.addSeparator();
 
@@ -1686,7 +1703,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 		btnMkBoundary.removeListeners();
 		btnMkBoundary.setCommand(cmdMakeBoundary);
 		btnMkBoundary.addActionListener(this);
-
+		
 		meshToolBar.add(btnMkRegion2);
 		setDimensionButtons(btnMkRegion2);
 		btnMkRegion2.removeListeners();
@@ -1704,7 +1721,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 		btnMkRegion4.removeListeners();
 		btnMkRegion4.setCommand(cmdMappingBilinear);
 		btnMkRegion4.addActionListener(this);
-		
+				
 		meshToolBar.add(btnTriangulate);
 		setDimensionButtons(btnTriangulate);
 		btnTriangulate.removeListeners();

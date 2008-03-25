@@ -179,7 +179,7 @@ public class MappingCommand implements Command, Cloneable {
     
     		
     		// Verifying if the division of all boundaries is consistent.
-    		if (mappingKey1) {
+    		if ((mappingKey1) && (meshModel.getBoundaryList().size() >= 2)) {
     			
 	        	if (mappingType == 1) {
 	        		mappingKey2 = this.verifyLoftingBoundary();
@@ -224,6 +224,10 @@ public class MappingCommand implements Command, Cloneable {
     	    		SelectClearCommand cmd = new SelectClearCommand(intFrame);
     	    		cmd.execute();
     	        }
+    		} else {
+        		String msg = bundle.getString("cmdSelect_msg28");
+        		frame.getStatusBar().addText(msg);
+            	JOptionPane.showMessageDialog(frame, msg, bundle.getString("dlgInfoMsg"), JOptionPane.INFORMATION_MESSAGE);
     		}
     	} else {
     		String msg = bundle.getString("cmdSelect_msg32");
@@ -619,8 +623,8 @@ public class MappingCommand implements Command, Cloneable {
 
 		ArrayList<Vertex> vertexFace = new ArrayList<Vertex>();
 		ArrayList<Edge> edgesList = new ArrayList<Edge>();
-		
-		
+
+
 		// Making the boundary points and the edges.
 		ArrayList<IPoint3d> pBoundary = mapEl.getCcwBoundaryPoints();
 		for (int i = 0; i < pBoundary.size(); i++) { 
@@ -682,6 +686,7 @@ public class MappingCommand implements Command, Cloneable {
 		}
 		newFace.setValue("ANALYSISMODEL", null);
 		newFace.setValue("CROSSSECTION", null);
+		newFace.setValue("CORNER_VERTEX", null);
 		
 		/* Just for remember >> the list of face's keys		
 			newFace.setValue("CENTER", IPoint3d);

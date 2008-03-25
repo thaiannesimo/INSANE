@@ -58,6 +58,7 @@ import javax.swing.event.ChangeListener;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
+import br.ufmg.dees.insane.model.prep.mesh.tools.MeshAnalysisModel;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 import br.ufmg.dees.insane.util.pointValues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
@@ -115,6 +116,9 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 	private JCheckBox				restraintRrx;
 	private JCheckBox				restraintRry;
 	private JCheckBox				restraintRrz;
+	private JCheckBox				restraintWxx;
+	private JCheckBox				restraintWxy;
+	private JCheckBox				restraintWyy;
 
 	private JTextField				txtfDx;
 	private JTextField				txtfDy;
@@ -164,7 +168,6 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 	private MeshPrepModel			meshModel;
 	private Vertex					firstVertex;
 	private ArrayList<Vertex>		vertexList;
-	private String					analysisType;
 
 	private static Dimension		dimPanelC1			= new Dimension(270, 190);
 	private static Dimension		dimPanelC2			= new Dimension(70, 190);
@@ -185,7 +188,6 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 		this.vertexList = vertexList;
 		this.firstVertex = vertexList.get(0);
 		this.meshModel = intFrame.getController().getMeshModel();
-		this.analysisType = meshModel.getGlobalAnalysisModel();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 		this.w = 520;
 		init();
@@ -230,62 +232,12 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 
 	/** Initializes all fields. */
 	private void initFields() {
-		boolean[] enableKey = new boolean[6];
-
-		if (analysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg1"))) { // Beam
-			enableKey[0] = false;
-			enableKey[1] = true;
-			enableKey[2] = false;
-			enableKey[3] = false;
-			enableKey[4] = false;
-			enableKey[5] = true;
-		} else if (analysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg2"))) { // Plane Frame
-			enableKey[0] = true;
-			enableKey[1] = true;
-			enableKey[2] = false;
-			enableKey[3] = false;
-			enableKey[4] = false;
-			enableKey[5] = true;
-		} else if (analysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg3"))) { // Plane Truss
-			enableKey[0] = true;
-			enableKey[1] = true;
-			enableKey[2] = false;
-			enableKey[3] = false;
-			enableKey[4] = false;
-			enableKey[5] = false;
-		} else if (analysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg4"))) { // Grid
-			enableKey[0] = false;
-			enableKey[1] = true;
-			enableKey[2] = false;
-			enableKey[3] = true;
-			enableKey[4] = false;
-			enableKey[5] = true;
-		} else if (analysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg5"))) { // Space Frame
-			enableKey[0] = true;
-			enableKey[1] = true;
-			enableKey[2] = true;
-			enableKey[3] = true;
-			enableKey[4] = true;
-			enableKey[5] = true;
-		} else if (analysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg6"))) { // Space Truss
-			enableKey[0] = true;
-			enableKey[1] = true;
-			enableKey[2] = true;
-			enableKey[3] = false;
-			enableKey[4] = false;
-			enableKey[5] = false;
-		} else if (analysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg7"))  // Plane Stress or
-				|| analysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg8")) // Plane Strain
-			    || analysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg9"))) { // Plane Strain
-			enableKey[0] = true;
-			enableKey[1] = true;
-			enableKey[2] = false;
-			enableKey[3] = false;
-			enableKey[4] = false;
-			enableKey[5] = false;
-		}
-
-		this.setTitle(bundle.getString("dlgNodeAttr_msg0") + "  /  " + bundle.getString("dlgAnalysis_msg0") + ":  " + analysisType);
+    	// Defining the cell that can be changed.
+    	MeshAnalysisModel mam = new MeshAnalysisModel(bundle);
+    	mam.makeAnalysis(meshModel.getGlobalAnalysisModel());
+    	boolean[] enableKey = mam.getNodeAttrField();
+		
+		this.setTitle(bundle.getString("dlgNodeAttr_msg0") + "  /  " + bundle.getString("dlgAnalysis_msg0") + ":  " + meshModel.getGlobalAnalysisModel());
 
 		// ----------------------------------------------------------------------
 		// Filling the restraints fields
@@ -295,6 +247,9 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 		restraintRrx.setEnabled(enableKey[3]);
 		restraintRry.setEnabled(enableKey[4]);
 		restraintRrz.setEnabled(enableKey[5]);
+		restraintWxx.setEnabled(enableKey[6]);
+		restraintWxy.setEnabled(enableKey[7]);
+		restraintWyy.setEnabled(enableKey[8]);
 		
 
 		if (firstVertex.getValue("RESTRAINTS") != null) {

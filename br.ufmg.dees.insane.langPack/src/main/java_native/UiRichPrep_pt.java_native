@@ -117,6 +117,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		// Menu Mesh
 	    {"uiMesh", "Malha"},
 		{"uiMesh_SetAttributes", "Definir modelo de análise e atributos..."},
+		{"uiMesh_MkMesh", "Gerar malha (fronteiras automáticas)"},
 		{"uiMesh_MkBoundary", "Definir fronteira para região"},
 		{"uiMesh_DelBoundary", "Remover fronteira da região"},
 		{"uiMesh_MkRegion2", "Map. Transfinito Lofting"},
@@ -543,8 +544,8 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgAnalysis_msg13", "Reissner Mindlin Placa Fina com Integração Reduzida"},
 		{"dlgAnalysis_msg14", "Reissner Mindlin Placa Fina com Integração Seletiva"},
 		{"dlgAnalysis_msg15", "Reissner Mindlin Placa Fina com Deformação de Cisalhamento Imposta"},
-		{"dlgAnalysis_msg16", "Reissner Mindlin Placa Fina com Heterosis e Integração Reduzida"},
-		{"dlgAnalysis_msg17", "Reissner Mindlin Placa Fina com Heterosis e Integração Seletiva"},
+		{"dlgAnalysis_msg16", "Reissner Mindlin Placa Fina com Heterosis"},
+		{"dlgAnalysis_msg17", "Reissner Mindlin Placa Fina com Heterosis e Integração Reduzida"},
 		{"dlgAnalysis_msg18", "Kirchhoff Placa Fina com elemento MZC e Integração Numérica"},
 		{"dlgAnalysis_msg19", "Kirchhoff Placa Fina com elemento MZC e Integração Analítica"},
 		{"dlgAnalysis_msg20", "Kirchhoff Placa Fina com elemento BFS e Integração Numérica"},
@@ -553,12 +554,12 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgAnalysis_msg23", "Kirchhoff Placa Fina com elemento CKZ e Integração Analítica"},
 		{"dlgAnalysis_msg24", "Kirchhoff Placa Fina com elemento Cowper e Integração Numérica"},
 		{"dlgAnalysis_msg25", "Kirchhoff Placa Fina com elemento Cowper e Integração Analítica"},
-		{"dlgAnalysis_msg26", "1D Straight Line"},
-		{"dlgAnalysis_msg27", "2D Straight Line"},
-		{"dlgAnalysis_msg28", "3D Straight Line"},
+		{"dlgAnalysis_msg26", "Linha Reta 1D"},
+		{"dlgAnalysis_msg27", "Linha Reta 2D"},
+		{"dlgAnalysis_msg28", "Linha Reta 3D"},
 		{"dlgAnalysis_msg29", "Sólido"},
-		{"dlgAnalysis_msg30", "Micropolar Continua Plane Stress"},
-		{"dlgAnalysis_msg31", "Micropolar Continua Plane Strain"},
+		{"dlgAnalysis_msg30", "Estado Plano de Tensão em Meio Contínuo Micropolar"},
+		{"dlgAnalysis_msg31", "Estado Plano de Deformação em Meio Contínuo Micropolar"},
 		
 		{"dlgAnalysis_msg1001", "Pavimento (Barras + Planos)"},
 		
@@ -957,7 +958,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"cmdSelect_msg27", "Todas as fronteiras foram selecionadas."},
 		{"cmdSelect_msg28", "Para definir uma fronteira, selecione uma região e alguns dos seus vértices.\n\n"
 							+ "A escolha dos vértices pode ser feita das seguintes maneiras:\n\n"
-							+ "a) Selecione < penas um vértice > para definir uma fronteira cíclica (ela começa e \n"
+							+ "a) Selecione < apenas um vértice > para definir uma fronteira cíclica (ela começa e \n"
 							   + "termina no mesmo vértice) ou para definir uma fronteira representada apenas por ele;\n\n"
 							+ "b) Selecione < dois vértices >: um para definir o início e outro para o final;\n\n"
 							+ "c) Selecione < um a um > no sentido anti-horário.\n\n"
@@ -971,6 +972,9 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"cmdSelect_msg31", "Não existem objetos selecionados."},
 		{"cmdSelect_msg32", "Selecione uma região para o mapeamento."},
 		{"cmdSelect_msg33", "Selecione uma região para a triangulação."},
+		{"cmdSelect_msg34", "Selecione uma região Triangular ou Quadrilateral" +
+				         "\n que possua pelo menos um vértice por lado."},
+		{"cmdSelect_msg35", "Selecione um elemento do tipo T3 ou Q4 para triangulação."},
 		
 		
         // Command Triangulate
@@ -1186,6 +1190,8 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"cmdMakeRegion_msg6", "Número de elementos"},
 		{"cmdMakeRegion_msg7", "Divisor linear"},
 		{"cmdMakeRegion_msg8", "Imagem"},
+		{"cmdMakeRegion_msg9", "A malha já foi gerada!" +
+				             "\nO objeto selecionado não é uma região."},
 		
 		// Check Model
 		{"cmdCheckModel_msg1", "\nVerificando os dados do modelo:"},

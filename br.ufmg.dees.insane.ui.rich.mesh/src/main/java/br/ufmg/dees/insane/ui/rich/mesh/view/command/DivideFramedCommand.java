@@ -296,6 +296,7 @@ public class DivideFramedCommand implements Command, Cloneable {
 	/** Updates the faces using the new edges. 
 	 * @param edge The edge
 	 */
+	@SuppressWarnings("unchecked")
 	private void updateFaces(Edge edge) {
 		OpEulerMF opMF = new OpEulerMF(dataStructure);
 		HalfEdge heL = edge.getLeftHalfEdge();
@@ -383,6 +384,10 @@ public class DivideFramedCommand implements Command, Cloneable {
 				newFace.setValue("INTVERTEX", null);
 				newFace.setValue("ANALYSISMODEL", null);
 				newFace.setValue("CROSSSECTION", null);
+				
+				ArrayList<Vertex> cornerVertex = (ArrayList<Vertex>) face.getValue("CORNER_VERTEX");
+				newFace.setValue("CORNER_VERTEX", cornerVertex);
+				
 				opMF.addFace(newFace);
 				facesToUpdate.set(i, newFace);
 			}

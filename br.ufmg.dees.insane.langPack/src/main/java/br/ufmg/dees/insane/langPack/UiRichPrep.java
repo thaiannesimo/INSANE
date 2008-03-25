@@ -117,6 +117,7 @@ public class UiRichPrep extends ListResourceBundle {
 		// Menu Mesh
 		{"uiMesh", "Mesh"},
 		{"uiMesh_SetAttributes", "Define analysis model and attributes..."},
+		{"uiMesh_MkMesh", "Make mesh (automatic boundaries)"},
 		{"uiMesh_MkBoundary", "Define boundary to region"},
 		{"uiMesh_DelBoundary", "Remove boundary from region"},
 		{"uiMesh_MkRegion2", "Map. Transfinite Lofting"},
@@ -543,8 +544,8 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgAnalysis_msg13", "Reissner Mindlin Thin Plate with Reduced Integration"},
 		{"dlgAnalysis_msg14", "Reissner Mindlin Thin Plate with Selected Integration"},
 		{"dlgAnalysis_msg15", "Reissner Mindlin Thin Plate with Substitutive Shear Strain"},
-		{"dlgAnalysis_msg16", "Reissner Mindlin Thin Plate with Heterosis and Reduced Integration"},
-		{"dlgAnalysis_msg17", "Reissner Mindlin Thin Plate with Heterosis and Selected Integration"},
+		{"dlgAnalysis_msg16", "Reissner Mindlin Thin Plate with Heterosis"},
+		{"dlgAnalysis_msg17", "Reissner Mindlin Thin Plate with Heterosis and Reduced Integration"},
 		{"dlgAnalysis_msg18", "Kirchhoff Thin Plate with MZC element and Numerical Integration"},
 		{"dlgAnalysis_msg19", "Kirchhoff Thin Plate with MZC and Analyticall Integration"},
 		{"dlgAnalysis_msg20", "Kirchhoff Thin Plate with BFS element and Numerical Integration"},
@@ -971,6 +972,9 @@ public class UiRichPrep extends ListResourceBundle {
         {"cmdSelect_msg31", "There aren't selected objects."},
         {"cmdSelect_msg32", "Select one region for mapping."},
         {"cmdSelect_msg33", "Select one region for triangulation."},
+		{"cmdSelect_msg34", "Select one Triangular or Quadrilateral region" +
+				          "\nthat has at least one vertex by side."},
+		{"cmdSelect_msg35", "Select one T3 or Q4 element for triangulation."},
         
         
         // Command Triangulate
@@ -1177,6 +1181,8 @@ public class UiRichPrep extends ListResourceBundle {
 		{"cmdMakeRegion_msg6", "Number of elements"},
 		{"cmdMakeRegion_msg7", "Linear divisor"},
 		{"cmdMakeRegion_msg8", "Image"},
+		{"cmdMakeRegion_msg9", "The mesh has been generated!" +
+        					 "\nThe selected object isn't a region."},
 		
 		
 		// Check Model

@@ -117,6 +117,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		// Menu Mesh
 	    {"uiMesh", "Malha"},
 		{"uiMesh_SetAttributes", "Definir modelo de an\u00e1lise e atributos..."},
+		{"uiMesh_MkMesh", "Gerar malha (fronteiras autom\u00e1ticas)"},
 		{"uiMesh_MkBoundary", "Definir fronteira para regi\u00e3o"},
 		{"uiMesh_DelBoundary", "Remover fronteira da regi\u00e3o"},
 		{"uiMesh_MkRegion2", "Map. Transfinito Lofting"},
@@ -543,8 +544,8 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgAnalysis_msg13", "Reissner Mindlin Placa Fina com Integra\u00e7\u00e3o Reduzida"},
 		{"dlgAnalysis_msg14", "Reissner Mindlin Placa Fina com Integra\u00e7\u00e3o Seletiva"},
 		{"dlgAnalysis_msg15", "Reissner Mindlin Placa Fina com Deforma\u00e7\u00e3o de Cisalhamento Imposta"},
-		{"dlgAnalysis_msg16", "Reissner Mindlin Placa Fina com Heterosis e Integra\u00e7\u00e3o Reduzida"},
-		{"dlgAnalysis_msg17", "Reissner Mindlin Placa Fina com Heterosis e Integra\u00e7\u00e3o Seletiva"},
+		{"dlgAnalysis_msg16", "Reissner Mindlin Placa Fina com Heterosis"},
+		{"dlgAnalysis_msg17", "Reissner Mindlin Placa Fina com Heterosis e Integra\u00e7\u00e3o Reduzida"},
 		{"dlgAnalysis_msg18", "Kirchhoff Placa Fina com elemento MZC e Integra\u00e7\u00e3o Num\u00e9rica"},
 		{"dlgAnalysis_msg19", "Kirchhoff Placa Fina com elemento MZC e Integra\u00e7\u00e3o Anal\u00edtica"},
 		{"dlgAnalysis_msg20", "Kirchhoff Placa Fina com elemento BFS e Integra\u00e7\u00e3o Num\u00e9rica"},
@@ -553,12 +554,12 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgAnalysis_msg23", "Kirchhoff Placa Fina com elemento CKZ e Integra\u00e7\u00e3o Anal\u00edtica"},
 		{"dlgAnalysis_msg24", "Kirchhoff Placa Fina com elemento Cowper e Integra\u00e7\u00e3o Num\u00e9rica"},
 		{"dlgAnalysis_msg25", "Kirchhoff Placa Fina com elemento Cowper e Integra\u00e7\u00e3o Anal\u00edtica"},
-		{"dlgAnalysis_msg26", "1D Straight Line"},
-		{"dlgAnalysis_msg27", "2D Straight Line"},
-		{"dlgAnalysis_msg28", "3D Straight Line"},
+		{"dlgAnalysis_msg26", "Linha Reta 1D"},
+		{"dlgAnalysis_msg27", "Linha Reta 2D"},
+		{"dlgAnalysis_msg28", "Linha Reta 3D"},
 		{"dlgAnalysis_msg29", "S\u00f3lido"},
-		{"dlgAnalysis_msg30", "Micropolar Continua Plane Stress"},
-		{"dlgAnalysis_msg31", "Micropolar Continua Plane Strain"},
+		{"dlgAnalysis_msg30", "Estado Plano de Tens\u00e3o em Meio Cont\u00ednuo Micropolar"},
+		{"dlgAnalysis_msg31", "Estado Plano de Deforma\u00e7\u00e3o em Meio Cont\u00ednuo Micropolar"},
 		
 		{"dlgAnalysis_msg1001", "Pavimento (Barras + Planos)"},
 		
@@ -957,7 +958,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"cmdSelect_msg27", "Todas as fronteiras foram selecionadas."},
 		{"cmdSelect_msg28", "Para definir uma fronteira, selecione uma regi\u00e3o e alguns dos seus v\u00e9rtices.\n\n"
 							+ "A escolha dos v\u00e9rtices pode ser feita das seguintes maneiras:\n\n"
-							+ "a) Selecione < penas um v\u00e9rtice > para definir uma fronteira c\u00edclica (ela come\u00e7a e \n"
+							+ "a) Selecione < apenas um v\u00e9rtice > para definir uma fronteira c\u00edclica (ela come\u00e7a e \n"
 							   + "termina no mesmo v\u00e9rtice) ou para definir uma fronteira representada apenas por ele;\n\n"
 							+ "b) Selecione < dois v\u00e9rtices >: um para definir o in\u00edcio e outro para o final;\n\n"
 							+ "c) Selecione < um a um > no sentido anti-hor\u00e1rio.\n\n"
@@ -971,6 +972,9 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"cmdSelect_msg31", "N\u00e3o existem objetos selecionados."},
 		{"cmdSelect_msg32", "Selecione uma regi\u00e3o para o mapeamento."},
 		{"cmdSelect_msg33", "Selecione uma regi\u00e3o para a triangula\u00e7\u00e3o."},
+		{"cmdSelect_msg34", "Selecione uma regi\u00e3o Triangular ou Quadrilateral" +
+				         "\n que possua pelo menos um v\u00e9rtice por lado."},
+		{"cmdSelect_msg35", "Selecione um elemento do tipo T3 ou Q4 para triangula\u00e7\u00e3o."},
 		
 		
         // Command Triangulate
@@ -1186,6 +1190,8 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"cmdMakeRegion_msg6", "N\u00famero de elementos"},
 		{"cmdMakeRegion_msg7", "Divisor linear"},
 		{"cmdMakeRegion_msg8", "Imagem"},
+		{"cmdMakeRegion_msg9", "A malha j\u00e1 foi gerada!" +
+				             "\nO objeto selecionado n\u00e3o \u00e9 uma regi\u00e3o."},
 		
 		// Check Model
 		{"cmdCheckModel_msg1", "\nVerificando os dados do modelo:"},

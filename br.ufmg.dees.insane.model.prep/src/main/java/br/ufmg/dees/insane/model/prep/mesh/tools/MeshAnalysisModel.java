@@ -64,6 +64,7 @@ public class MeshAnalysisModel {
 	
 	private ArrayList<Integer> tableCellsEditable;
 	private ArrayList<Integer> validLoad;
+	private boolean[] nodeAttrField;
 	private AnalysisModel gAnModel;
 	private ResourceBundle bundle;
 	
@@ -77,6 +78,7 @@ public class MeshAnalysisModel {
 		this.bundle = b;
 		tableCellsEditable = new ArrayList<Integer>();
 		validLoad          = new ArrayList<Integer>();
+		nodeAttrField      = new boolean[9];
 	}
 	
 // *****************************************************************************	
@@ -105,8 +107,8 @@ public class MeshAnalysisModel {
 		anModelList.add(bundle.getString("dlgAnalysis_msg13")); // [12] Reissner Mindlin Thin Plate with Reduced Integration
 		anModelList.add(bundle.getString("dlgAnalysis_msg14")); // [13] Reissner Mindlin Thin Plate with Seletive Integration
 		anModelList.add(bundle.getString("dlgAnalysis_msg15")); // [14] Reissner Mindlin Thin Plate with Substitutive Shear Strain
-		anModelList.add(bundle.getString("dlgAnalysis_msg16")); // [15] Reissner Mindlin Heterosis Thin Plate with Reduced Integration
-		anModelList.add(bundle.getString("dlgAnalysis_msg17")); // [16] Reissner Mindlin Heterosis Thin Plate with Substitutive Integration
+		anModelList.add(bundle.getString("dlgAnalysis_msg16")); // [15] Reissner Mindlin Heterosis Thin Plate
+		anModelList.add(bundle.getString("dlgAnalysis_msg17")); // [16] Reissner Mindlin Heterosis Thin Plate with Reduced Integration
 		anModelList.add(bundle.getString("dlgAnalysis_msg18")); // [17] Kirchhoff MZC Thin Plate with Numeric Integration
 		anModelList.add(bundle.getString("dlgAnalysis_msg19")); // [18] Kirchhoff MZC Thin Plate with Analytic Integration
 		anModelList.add(bundle.getString("dlgAnalysis_msg20")); // [19] Kirchhoff BFS Thin Plate with Numeric Integration
@@ -144,6 +146,15 @@ public class MeshAnalysisModel {
     		tableCellsEditable.add(9); // Mz
 			validLoad.add(1);
 			validLoad.add(5);
+			nodeAttrField[0] = false; // Dx
+			nodeAttrField[1] = true;  // Dy
+			nodeAttrField[2] = false; // Dz
+			nodeAttrField[3] = false; // Rx
+			nodeAttrField[4] = false; // Ry
+			nodeAttrField[5] = true;  // Rz
+			nodeAttrField[6] = false; // Wxx
+			nodeAttrField[7] = false; // Wxy
+			nodeAttrField[8] = false; // Wyy
 			
 		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(1))) { // Plane Frame
 			gAnModel = new PlaneFrame();
@@ -154,6 +165,15 @@ public class MeshAnalysisModel {
 			validLoad.add(0);
 			validLoad.add(1);
 			validLoad.add(5); 
+			nodeAttrField[0] = true;  // Dx
+			nodeAttrField[1] = true;  // Dy
+			nodeAttrField[2] = false; // Dz
+			nodeAttrField[3] = false; // Rx
+			nodeAttrField[4] = false; // Ry
+			nodeAttrField[5] = true;  // Rz
+			nodeAttrField[6] = false; // Wxx
+			nodeAttrField[7] = false; // Wxy
+			nodeAttrField[8] = false; // Wyy
 			
 		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(2))) { // Plane Truss
 			gAnModel = new PlaneTruss();
@@ -162,6 +182,15 @@ public class MeshAnalysisModel {
     		tableCellsEditable.add(5); // Fy
 			validLoad.add(0);
 			validLoad.add(1);
+			nodeAttrField[0] = true;  // Dx
+			nodeAttrField[1] = true;  // Dy
+			nodeAttrField[2] = false; // Dz
+			nodeAttrField[3] = false; // Rx
+			nodeAttrField[4] = false; // Ry
+			nodeAttrField[5] = false; // Rz
+			nodeAttrField[6] = false; // Wxx
+			nodeAttrField[7] = false; // Wxy
+			nodeAttrField[8] = false; // Wyy
 			
 		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(3))) { // Grid
 			gAnModel = new Grid();
@@ -172,6 +201,15 @@ public class MeshAnalysisModel {
 			validLoad.add(1);
 			validLoad.add(3);
 			validLoad.add(5);
+			nodeAttrField[0] = false; // Dx
+			nodeAttrField[1] = true;  // Dy
+			nodeAttrField[2] = false; // Dz
+			nodeAttrField[3] = true;  // Rx
+			nodeAttrField[4] = false; // Ry
+			nodeAttrField[5] = true;  // Rz
+			nodeAttrField[6] = false; // Wxx
+			nodeAttrField[7] = false; // Wxy
+			nodeAttrField[8] = false; // Wyy
 			
 		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(4))) { // Space Frame
 			gAnModel = new SpaceFrame();
@@ -188,7 +226,15 @@ public class MeshAnalysisModel {
 			validLoad.add(3);
 			validLoad.add(4);
 			validLoad.add(5);
-    		
+			nodeAttrField[0] = true;  // Dx
+			nodeAttrField[1] = true;  // Dy
+			nodeAttrField[2] = true;  // Dz
+			nodeAttrField[3] = true;  // Rx
+			nodeAttrField[4] = true;  // Ry
+			nodeAttrField[5] = true;  // Rz
+			nodeAttrField[6] = false; // Wxx
+			nodeAttrField[7] = false; // Wxy
+			nodeAttrField[8] = false; // Wyy
 			
 		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(5))) { // Space Truss
 			gAnModel = new SpaceTruss();
@@ -199,6 +245,15 @@ public class MeshAnalysisModel {
 			validLoad.add(0);
 			validLoad.add(1);
 			validLoad.add(2);
+			nodeAttrField[0] = true;  // Dx
+			nodeAttrField[1] = true;  // Dy
+			nodeAttrField[2] = true;  // Dz
+			nodeAttrField[3] = false; // Rx
+			nodeAttrField[4] = false; // Ry
+			nodeAttrField[5] = false; // Rz
+			nodeAttrField[6] = false; // Wxx
+			nodeAttrField[7] = false; // Wxy
+			nodeAttrField[8] = false; // Wyy
 			
 		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(6))) { // Plane Stress
 			gAnModel = new PlaneStress();
@@ -207,6 +262,15 @@ public class MeshAnalysisModel {
     		tableCellsEditable.add(5);  // Fy
 			validLoad.add(0);
 			validLoad.add(1);
+			nodeAttrField[0] = true;  // Dx
+			nodeAttrField[1] = true;  // Dy
+			nodeAttrField[2] = false; // Dz
+			nodeAttrField[3] = false; // Rx
+			nodeAttrField[4] = false; // Ry
+			nodeAttrField[5] = false; // Rz
+			nodeAttrField[6] = false; // Wxx
+			nodeAttrField[7] = false; // Wxy
+			nodeAttrField[8] = false; // Wyy
 			
 		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(7))) { // Plane Strain
 			gAnModel = new PlaneStrain();
@@ -215,6 +279,15 @@ public class MeshAnalysisModel {
     		tableCellsEditable.add(5);  // Fy
 			validLoad.add(0);
 			validLoad.add(1);
+			nodeAttrField[0] = true;  // Dx
+			nodeAttrField[1] = true;  // Dy
+			nodeAttrField[2] = false; // Dz
+			nodeAttrField[3] = false; // Rx
+			nodeAttrField[4] = false; // Ry
+			nodeAttrField[5] = false; // Rz
+			nodeAttrField[6] = false; // Wxx
+			nodeAttrField[7] = false; // Wxy
+			nodeAttrField[8] = false; // Wyy
 		
 		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(8))) { // Axisymmetric
 			gAnModel = new Axisymmetric();		
@@ -223,6 +296,15 @@ public class MeshAnalysisModel {
     		tableCellsEditable.add(5);  // Fy
 			validLoad.add(0);
 			validLoad.add(1);
+			nodeAttrField[0] = true;  // Dx
+			nodeAttrField[1] = true;  // Dy
+			nodeAttrField[2] = false; // Dz
+			nodeAttrField[3] = false; // Rx
+			nodeAttrField[4] = false; // Ry
+			nodeAttrField[5] = false; // Rz
+			nodeAttrField[6] = false; // Wxx
+			nodeAttrField[7] = false; // Wxy
+			nodeAttrField[8] = false; // Wyy
 			
 		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(9))) { // Euler Space Frame
 			gAnModel = new EulerSpaceFrame();
@@ -239,6 +321,15 @@ public class MeshAnalysisModel {
 			validLoad.add(3);
 			validLoad.add(4);
 			validLoad.add(5);
+			nodeAttrField[0] = true;  // Dx
+			nodeAttrField[1] = true;  // Dy
+			nodeAttrField[2] = true;  // Dz
+			nodeAttrField[3] = true;  // Rx
+			nodeAttrField[4] = true;  // Ry
+			nodeAttrField[5] = true;  // Rz
+			nodeAttrField[6] = false; // Wxx
+			nodeAttrField[7] = false; // Wxy
+			nodeAttrField[8] = false; // Wyy
 			
 		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(10))) { // Timoshenko Space Frame
 			gAnModel = new TimoSpaceFrame();
@@ -255,6 +346,15 @@ public class MeshAnalysisModel {
 			validLoad.add(3);
 			validLoad.add(4);
 			validLoad.add(5);
+			nodeAttrField[0] = true;  // Dx
+			nodeAttrField[1] = true;  // Dy
+			nodeAttrField[2] = true;  // Dz
+			nodeAttrField[3] = true;  // Rx
+			nodeAttrField[4] = true;  // Ry
+			nodeAttrField[5] = true;  // Rz
+			nodeAttrField[6] = false; // Wxx
+			nodeAttrField[7] = false; // Wxy
+			nodeAttrField[8] = false; // Wyy
 
 		} else if ((gAnModelId.equalsIgnoreCase(anModelList.get(11))) // Reissner Mindlin Thick Plate
 			    || (gAnModelId.equalsIgnoreCase(anModelList.get(12))) // Reissner Mindlin Thin Plate with Reduced Integration
@@ -269,9 +369,18 @@ public class MeshAnalysisModel {
 			validLoad.add(2); // Fz
 			validLoad.add(3); // Mx
 			validLoad.add(4); // My
+			nodeAttrField[0] = false; // Dx
+			nodeAttrField[1] = false; // Dy
+			nodeAttrField[2] = true;  // Dz
+			nodeAttrField[3] = true;  // Rx
+			nodeAttrField[4] = true;  // Ry
+			nodeAttrField[5] = false; // Rz
+			nodeAttrField[6] = false; // Wxx
+			nodeAttrField[7] = false; // Wxy
+			nodeAttrField[8] = false; // Wyy
 			
-		} else if ((gAnModelId.equalsIgnoreCase(anModelList.get(15))) // Reissner Mindlin Heterosis Thin Plate with Reduced Integration
-				|| (gAnModelId.equalsIgnoreCase(anModelList.get(16))) // Reissner Mindlin Heterosis Thin Plate with Substitutive Integration
+		} else if ((gAnModelId.equalsIgnoreCase(anModelList.get(15))) // Reissner Mindlin Heterosis Thin Plate
+				|| (gAnModelId.equalsIgnoreCase(anModelList.get(16))) // Reissner Mindlin Heterosis Thin Plate with Reduced Integration 
 				  ) {
 			gAnModel = new Heterosis();
 		
@@ -281,6 +390,15 @@ public class MeshAnalysisModel {
 			validLoad.add(2); // Fz
 			validLoad.add(3); // Mx
 			validLoad.add(4); // My
+			nodeAttrField[0] = false; // Dx
+			nodeAttrField[1] = false; // Dy
+			nodeAttrField[2] = true;  // Dz
+			nodeAttrField[3] = true;  // Rx
+			nodeAttrField[4] = true;  // Ry
+			nodeAttrField[5] = false; // Rz
+			nodeAttrField[6] = false; // Wxx
+			nodeAttrField[7] = false; // Wxy
+			nodeAttrField[8] = false; // Wyy
 			
 		} else if ((gAnModelId.equalsIgnoreCase(anModelList.get(17))) // Kirchhoff MZC Thin Plate with Numeric Integration
 				|| (gAnModelId.equalsIgnoreCase(anModelList.get(18))) // Kirchhoff MZC Thin Plate with Analytic Integration
@@ -292,7 +410,16 @@ public class MeshAnalysisModel {
     		tableCellsEditable.add(8); // My
 			validLoad.add(2); // Fz
 			validLoad.add(3); // Mx
-			validLoad.add(4); // My		
+			validLoad.add(4); // My
+			nodeAttrField[0] = false; // Dx
+			nodeAttrField[1] = false; // Dy
+			nodeAttrField[2] = true;  // Dz
+			nodeAttrField[3] = true;  // Rx
+			nodeAttrField[4] = true;  // Ry
+			nodeAttrField[5] = false; // Rz
+			nodeAttrField[6] = false; // Wxx
+			nodeAttrField[7] = false; // Wxy
+			nodeAttrField[8] = false; // Wyy
 			
 		} else if ((gAnModelId.equalsIgnoreCase(anModelList.get(19))) // Kirchhoff BFS Thin Plate with Numeric Integration
 				|| (gAnModelId.equalsIgnoreCase(anModelList.get(20))) // Kirchhoff BFS Thin Plate with Analytic Integration
@@ -304,7 +431,16 @@ public class MeshAnalysisModel {
     		tableCellsEditable.add(8); // My
 			validLoad.add(2); // Fz
 			validLoad.add(3); // Mx
-			validLoad.add(4); // My				
+			validLoad.add(4); // My	
+			nodeAttrField[0] = false; // Dx
+			nodeAttrField[1] = false; // Dy
+			nodeAttrField[2] = true;  // Dz
+			nodeAttrField[3] = true;  // Rx
+			nodeAttrField[4] = true;  // Ry
+			nodeAttrField[5] = false; // Rz
+			nodeAttrField[6] = false; // Wxx
+			nodeAttrField[7] = true;  // Wxy
+			nodeAttrField[8] = false; // Wyy
 			
 		} else if ((gAnModelId.equalsIgnoreCase(anModelList.get(21))) // Kirchhoff CKZ Thin Plate with Numeric Integration
 				|| (gAnModelId.equalsIgnoreCase(anModelList.get(22))) // Kirchhoff CKZ Thin Plate with Analytic Integration
@@ -317,6 +453,15 @@ public class MeshAnalysisModel {
 			validLoad.add(2); // Fz
 			validLoad.add(3); // Mx
 			validLoad.add(4); // My	
+			nodeAttrField[0] = false; // Dx
+			nodeAttrField[1] = false; // Dy
+			nodeAttrField[2] = true;  // Dz
+			nodeAttrField[3] = true;  // Rx
+			nodeAttrField[4] = true;  // Ry
+			nodeAttrField[5] = false; // Rz
+			nodeAttrField[6] = false; // Wxx
+			nodeAttrField[7] = false; // Wxy
+			nodeAttrField[8] = false; // Wyy
 			
 		} else if ((gAnModelId.equalsIgnoreCase(anModelList.get(23))) // Kirchhoff Cowper Thin Plate with Numeric Integration
 				|| (gAnModelId.equalsIgnoreCase(anModelList.get(24))) // Kirchhoff Cowper Thin Plate with Analytic Integration  
@@ -328,13 +473,31 @@ public class MeshAnalysisModel {
     		tableCellsEditable.add(8); // My
 			validLoad.add(2); // Fz
 			validLoad.add(3); // Mx
-			validLoad.add(4); // My				
+			validLoad.add(4); // My	
+			nodeAttrField[0] = false; // Dx
+			nodeAttrField[1] = false; // Dy
+			nodeAttrField[2] = true;  // Dz
+			nodeAttrField[3] = true;  // Rx
+			nodeAttrField[4] = true;  // Ry
+			nodeAttrField[5] = false; // Rz
+			nodeAttrField[6] = true;  // Wxx
+			nodeAttrField[7] = true;  // Wxy
+			nodeAttrField[8] = true;  // Wyy
 			
 		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(25))) { // 1D Straight Line
 			gAnModel = new Line_1D();
 			
     		tableCellsEditable.add(4); // Fx
 			validLoad.add(0);
+			nodeAttrField[0] = true;  // Dx
+			nodeAttrField[1] = false; // Dy
+			nodeAttrField[2] = false; // Dz
+			nodeAttrField[3] = false; // Rx
+			nodeAttrField[4] = false; // Ry
+			nodeAttrField[5] = false; // Rz
+			nodeAttrField[6] = false; // Wxx
+			nodeAttrField[7] = false; // Wxy
+			nodeAttrField[8] = false; // Wyy
 			
 		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(26))) { // 2D Straight Line
 			gAnModel = new Line_2D();
@@ -343,6 +506,15 @@ public class MeshAnalysisModel {
     		tableCellsEditable.add(5); // Fy
 			validLoad.add(0);
 			validLoad.add(1);
+			nodeAttrField[0] = true;  // Dx
+			nodeAttrField[1] = true;  // Dy
+			nodeAttrField[2] = false; // Dz
+			nodeAttrField[3] = false; // Rx
+			nodeAttrField[4] = false; // Ry
+			nodeAttrField[5] = false; // Rz
+			nodeAttrField[6] = false; // Wxx
+			nodeAttrField[7] = false; // Wxy
+			nodeAttrField[8] = false; // Wyy
 			
 		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(27))) { // 3D Straight Line
 			gAnModel = new Line_3D();
@@ -353,6 +525,15 @@ public class MeshAnalysisModel {
 			validLoad.add(0);
 			validLoad.add(1);
 			validLoad.add(2);
+			nodeAttrField[0] = true;  // Dx
+			nodeAttrField[1] = true;  // Dy
+			nodeAttrField[2] = true;  // Dz
+			nodeAttrField[3] = false; // Rx
+			nodeAttrField[4] = false; // Ry
+			nodeAttrField[5] = false; // Rz
+			nodeAttrField[6] = false; // Wxx
+			nodeAttrField[7] = false; // Wxy
+			nodeAttrField[8] = false; // Wyy
 
 			
 		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(28))) { // Solid
@@ -364,6 +545,15 @@ public class MeshAnalysisModel {
 			validLoad.add(0);
 			validLoad.add(1);
 			validLoad.add(2);
+			nodeAttrField[0] = true;  // Dx
+			nodeAttrField[1] = true;  // Dy
+			nodeAttrField[2] = true;  // Dz
+			nodeAttrField[3] = false; // Rx
+			nodeAttrField[4] = false; // Ry
+			nodeAttrField[5] = false; // Rz
+			nodeAttrField[6] = false; // Wxx
+			nodeAttrField[7] = false; // Wxy
+			nodeAttrField[8] = false; // Wyy
 			
 		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(29))) { // Micropolar Continua Plane Stress
 			gAnModel = new PolarPlaneStress();
@@ -374,6 +564,15 @@ public class MeshAnalysisModel {
 			validLoad.add(0);
 			validLoad.add(1);
 			validLoad.add(5);
+			nodeAttrField[0] = true;  // Dx
+			nodeAttrField[1] = true;  // Dy
+			nodeAttrField[2] = false; // Dz
+			nodeAttrField[3] = false; // Rx
+			nodeAttrField[4] = false; // Ry
+			nodeAttrField[5] = true;  // Rz
+			nodeAttrField[6] = false; // Wxx
+			nodeAttrField[7] = false; // Wxy
+			nodeAttrField[8] = false; // Wyy
 			
 		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(30))) { // Micropolar Continua Plane Strain
 			gAnModel = new PolarPlaneStrain();
@@ -384,6 +583,15 @@ public class MeshAnalysisModel {
 			validLoad.add(0);
 			validLoad.add(1);
 			validLoad.add(5);
+			nodeAttrField[0] = true;  // Dx
+			nodeAttrField[1] = true;  // Dy
+			nodeAttrField[2] = false; // Dz
+			nodeAttrField[3] = false; // Rx
+			nodeAttrField[4] = false; // Ry
+			nodeAttrField[5] = true;  // Rz
+			nodeAttrField[6] = false; // Wxx
+			nodeAttrField[7] = false; // Wxy
+			nodeAttrField[8] = false; // Wyy
 			
 		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(1001))) {
 			gAnModel = null;
@@ -400,6 +608,15 @@ public class MeshAnalysisModel {
 			validLoad.add(3);
 			validLoad.add(4);
 			validLoad.add(5);
+			nodeAttrField[0] = false; // Dx
+			nodeAttrField[1] = false; // Dy
+			nodeAttrField[2] = false; // Dz
+			nodeAttrField[3] = false; // Rx
+			nodeAttrField[4] = false; // Ry
+			nodeAttrField[5] = false; // Rz
+			nodeAttrField[6] = false; // Wxx
+			nodeAttrField[7] = false; // Wxy
+			nodeAttrField[8] = false; // Wyy
 		}
 	}
 
@@ -424,7 +641,15 @@ public class MeshAnalysisModel {
 	 */
 	public AnalysisModel getAnalysisModel() {
 		return gAnModel;
-	}    
+	}
+
+	/**
+	 * @return the nodeAttrField
+	 */
+	public boolean[] getNodeAttrField() {
+		return nodeAttrField;
+	}   
 	
+
 //  ****************************************************************************
 }

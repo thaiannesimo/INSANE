@@ -67,6 +67,7 @@ public class ParserGeoToMesh {
 	 * @param geoModel The preprocessor geometric model
 	 * @return a copy of the geometric model
 	 */
+	@SuppressWarnings("unchecked")
 	public HalfEdgeDataStructure copyDataStructure(GeoPrepModel geoModel) {
 		// Making a new HalfEdge Data Structure
 		HalfEdgeDataStructure newDataStructure = new HalfEdgeDataStructure();
@@ -241,6 +242,14 @@ public class ParserGeoToMesh {
 			// Starting the face's keys
 			newFace.setValue("CENTER", (IPoint3d) oldFace.getValue("CENTER"));
 			newFace.setValue("FACETYPE",  "AREA");
+			
+			ArrayList<Vertex> cornerVertex = new ArrayList<Vertex>();
+			ArrayList<Vertex> oldCornerVertex = (ArrayList<Vertex>) oldFace.getValue("CORNER_VERTEX");
+			for (int m = 0; m < oldCornerVertex.size(); m++) {
+				String idV = oldCornerVertex.get(m).getId();
+				cornerVertex.add(newDataStructure.getVertex(idV));
+			}
+			newFace.setValue("CORNER_VERTEX", cornerVertex);
 			
 			String shape = null;
 			if (incidence.size() == 3) {

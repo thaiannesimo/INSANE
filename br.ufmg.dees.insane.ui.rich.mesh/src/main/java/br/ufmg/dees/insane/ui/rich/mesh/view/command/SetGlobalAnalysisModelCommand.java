@@ -349,20 +349,20 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 			constitutiveModel = "LinearElasticConstModel";
 			problemDriver = "RMThinPlateSubstituteShearStrain";
 			
-		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg16"))) { // Reissner Mindlin Heterosis Thin Plate with Reduced Integration
+		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg16"))) { // Reissner Mindlin Heterosis Thin Plate
 			dofLabels.addPointValue("Dz");
 			dofLabels.addPointValue("Rx");
 			dofLabels.addPointValue("Ry");
-			elementType = "PlateRMHRI";
+			elementType = "PlateRMH";
 			elementShape = "NULL";
 			constitutiveModel = "LinearElasticConstModel";
 			problemDriver = "Parametric";
 			
-		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg17"))) { // Reissner Mindlin Heterosis Thin Plate with Substitutive Integration
+		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg17"))) { // Reissner Mindlin Heterosis Thin Plate with Reduced Integration
 			dofLabels.addPointValue("Dz");
 			dofLabels.addPointValue("Rx");
 			dofLabels.addPointValue("Ry");
-			elementType = "PlateRMHSI";
+			elementType = "PlateRMHRI";
 			elementShape = "NULL";
 			constitutiveModel = "LinearElasticConstModel";
 			problemDriver = "ReissnerMindlinThinPlate";

@@ -175,7 +175,7 @@ public class NewMeshModelDialog extends JDialog implements ActionListener {
 			rdbPlane.setEnabled(true);
 			rdbComb.setEnabled(true);
 
-			rdbComb.setSelected(true);
+			rdbPlane.setSelected(true);
 		}
 
 		ButtonGroup btnGrupo = new ButtonGroup();

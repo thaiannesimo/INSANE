@@ -106,7 +106,8 @@ public class TriangulateCommand implements Command, Cloneable {
 			}
 		}
 
-		if (region != null) {
+		String shape = (String) region.getValue("SHAPE");
+		if ((region != null) && ((shape.equalsIgnoreCase("Q4")) || (shape.equalsIgnoreCase("T3")))) {
 			LinkedList<Vertex> vertexList = dataStructure.getVerticesFace(region);
 			vertexList.add(vertexList.getFirst());
 			
@@ -188,7 +189,7 @@ public class TriangulateCommand implements Command, Cloneable {
     		SelectClearCommand cmd = new SelectClearCommand(intFrame);
     		cmd.execute();
 		} else {
-			String msg = bundle.getString("cmdSelect_msg33");
+			String msg = bundle.getString("cmdSelect_msg35");
 			JOptionPane.showMessageDialog(frame, msg, bundle.getString("dlgInfoMsg"), JOptionPane.INFORMATION_MESSAGE);
 
 			SelectClearCommand cmd = new SelectClearCommand(intFrame);
