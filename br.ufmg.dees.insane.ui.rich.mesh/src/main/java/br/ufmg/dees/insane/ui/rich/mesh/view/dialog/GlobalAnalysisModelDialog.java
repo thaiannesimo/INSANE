@@ -205,21 +205,22 @@ public class GlobalAnalysisModelDialog extends JDialog implements ActionListener
 
     /** {@inheritDoc} */
     public void actionPerformed(ActionEvent e) {
-		if (e.getSource() == cmbAnModel) {
+		
+    	if (e.getSource() == cmbAnModel) {
 			int sel = cmbAnModel.getSelectedIndex();
 			analysisModel = analysisModelList.get(sel);
 			
 			if ((sel == 0) || (sel == 1) || (sel == 2) || (sel == 3) 
 			 || (sel == 4) || (sel == 5) || (sel == 9) || (sel == 10) 
 			 || (sel == 25) || (sel == 26) || (sel == 27)) {
-				anType = 1; // Only Framed elements
+				 anType = 1; // Only Framed elements
 				
 			} else if ((sel == 6)  || (sel == 7)  || (sel == 8)  || (sel == 11)
 				    || (sel == 12) || (sel == 13) || (sel == 14) || (sel == 15)
 				    || (sel == 16) || (sel == 17) || (sel == 18) || (sel == 19)
 				    || (sel == 20) || (sel == 21) || (sel == 22) || (sel == 23)
 				    || (sel == 24) || (sel == 28) || (sel == 29) || (sel == 30)) {
-				anType = 2; // Only Plane elements
+				    anType = 2; // Only Plane elements
 				
 			} else if (sel == 9) {
 				anType = 3; // Frame + Plane

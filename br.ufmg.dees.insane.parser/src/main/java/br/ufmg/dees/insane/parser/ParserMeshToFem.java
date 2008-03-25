@@ -62,9 +62,13 @@ import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.femModel.element.Bar;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.element.FrameElement;
+import br.ufmg.dees.insane.model.femModel.element.Hexahedral;
 import br.ufmg.dees.insane.model.femModel.element.ParametricElement;
 import br.ufmg.dees.insane.model.femModel.element.Quadrilateral;
+import br.ufmg.dees.insane.model.femModel.element.Tetrahedral;
+import br.ufmg.dees.insane.model.femModel.element.ThinPlateElement;
 import br.ufmg.dees.insane.model.femModel.element.Triangular;
+import br.ufmg.dees.insane.model.femModel.element.TriangularThinPlate;
 import br.ufmg.dees.insane.model.femModel.load.ElementAreaLoad;
 import br.ufmg.dees.insane.model.femModel.load.ElementLineLoad;
 import br.ufmg.dees.insane.model.femModel.load.ElementLoad;
@@ -78,15 +82,28 @@ import br.ufmg.dees.insane.model.femModel.problemDriver.Frame;
 import br.ufmg.dees.insane.model.femModel.problemDriver.FrameGeometricallyNonLinear;
 import br.ufmg.dees.insane.model.femModel.problemDriver.GeometricallyNonLinearTL;
 import br.ufmg.dees.insane.model.femModel.problemDriver.GeometricallyNonLinearUL;
+import br.ufmg.dees.insane.model.femModel.problemDriver.KirchhoffThinPlate;
 import br.ufmg.dees.insane.model.femModel.problemDriver.Parametric;
 import br.ufmg.dees.insane.model.femModel.problemDriver.PhysicallyNonLinear;
 import br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver;
 import br.ufmg.dees.insane.model.femModel.problemDriver.RMThinPlateSubstituteShearStrain;
 import br.ufmg.dees.insane.model.femModel.problemDriver.ReissnerMindlinThinPlate;
+import br.ufmg.dees.insane.model.femModel.shape.BFS;
+import br.ufmg.dees.insane.model.femModel.shape.CKZ;
+import br.ufmg.dees.insane.model.femModel.shape.Cowper;
+import br.ufmg.dees.insane.model.femModel.shape.L2;
+import br.ufmg.dees.insane.model.femModel.shape.L3;
+import br.ufmg.dees.insane.model.femModel.shape.L4;
 import br.ufmg.dees.insane.model.femModel.shape.LinearCubic1DCart;
+import br.ufmg.dees.insane.model.femModel.shape.MZC;
 import br.ufmg.dees.insane.model.femModel.shape.Q4;
 import br.ufmg.dees.insane.model.femModel.shape.Q8;
 import br.ufmg.dees.insane.model.femModel.shape.Q9;
+import br.ufmg.dees.insane.model.femModel.shape.Q9H;
+import br.ufmg.dees.insane.model.femModel.shape.RMCIQ4;
+import br.ufmg.dees.insane.model.femModel.shape.RMCIQ8;
+import br.ufmg.dees.insane.model.femModel.shape.RMCIQ9;
+import br.ufmg.dees.insane.model.femModel.shape.RMCIT6;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.model.femModel.shape.T10;
 import br.ufmg.dees.insane.model.femModel.shape.T3;
@@ -114,7 +131,7 @@ import br.ufmg.dees.insane.util.scalarFunction.ScalarFunction;
  * This class represents a parser between MeshPrepModel and FemModel.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 29/01/2008
- * @version 15/02/2008
+ * @version 25/03/2008
  */
 public class ParserMeshToFem {
 
@@ -291,19 +308,34 @@ public class ParserMeshToFem {
 
 				if (shapeTxt.equals("LinearCubic1DCart")) {
 					shape = new LinearCubic1DCart();					
+				
 				} else if (shapeTxt.equals("Q4")) {
 					shape = new Q4();
+				
 				} else if (shapeTxt.equals("Q8")) {
 					shape = new Q8();
+				
 				} else if (shapeTxt.equals("Q9")) {
 					shape = new Q9();
-				}  else if (shapeTxt.equals("T3")) {
+				
+				} else if (shapeTxt.equals("T3")) {
 					shape = new T3();
-				}  else if (shapeTxt.equals("T6")) {
+				
+				} else if (shapeTxt.equals("T6")) {
 					shape = new T6();
-				}  else if (shapeTxt.equals("T10")) {
+				
+				} else if (shapeTxt.equals("T10")) {
 					shape = new T10();
-				} 
+				
+				} else if (shapeTxt.equals("L2")) {
+					shape = new L2();
+					
+				} else if (shapeTxt.equals("L3")) {
+					shape = new L3();	
+					
+				} else if (shapeTxt.equals("L4")) {
+					shape = new L4();					
+				}
 				femModel.getShapesList().add(shape);
 			}
 		}
@@ -648,13 +680,33 @@ public class ParserMeshToFem {
 			}
 			
 			if (elementType.equals("FrameElement")) {
-				elem = (this.makeFrameElement(face, elemAnModel));
+				elem = (this.makeElemTypeFrame(face, elemAnModel));
 								
 			} else if (elementType.equals("ParametricElement")) {
-				elem = (this.makeParametricElement(face, elemAnModel));
+				elem = (this.makeElemTypeParametric(face, elemAnModel));
 			
-//			} else if (elementType.equals("ParametricElementRI")) {
-//				elem = ((Element) this.makeParametricElementRI(face, elemAnModel));
+			} else if (elementType.equals("BarElement")) {
+				elem = ((Element) this.makeElemTypeBar(face, elemAnModel));
+			
+			} else if (elementType.equals("SolidElement")) {
+				elem = ((Element) this.makeElemTypeSolid(face, elemAnModel));
+			
+			} else if ((elementType.equals("PlateRMRI")) 
+					|| (elementType.equals("PlateRMSI")) 
+					|| (elementType.equals("PlateRMSSS"))
+					|| (elementType.equals("PlateRMH"))  
+					|| (elementType.equals("PlateRMHRI"))) {
+				elem = ((Element) this.makeElemTypeRMThinPlate(face, elemAnModel, elementType));
+
+			} else if ((elementType.equals("PlateKMZC_NI")) 
+					|| (elementType.equals("PlateKMZC_AI")) 
+					|| (elementType.equals("PlateKBFS_NI"))
+					|| (elementType.equals("PlateKBFS_AI")) 
+					|| (elementType.equals("PlateKCKZ_NI")) 
+					|| (elementType.equals("PlateKCKZ_AI"))
+					|| (elementType.equals("PlateKCowper_NI")) 
+					|| (elementType.equals("PlateKCowper_AI"))) {
+				elem = ((Element) this.makeElemTypeKirchhofThinPlate(face, elemAnModel, elementType));
 			}
 			
 			if (elem != null) {
@@ -678,53 +730,53 @@ public class ParserMeshToFem {
 	 * @return elem
 	 */
 	@SuppressWarnings("unchecked")
-	private FrameElement makeFrameElement(Face face, AnalysisModel anModel) {
+	private FrameElement makeElemTypeFrame(Face face, AnalysisModel anModel) {
 		String cmTxt		            = (String) face.getValue("CONSTMODEL");
 		String shapeTxt 				= (String) face.getValue("SHAPE");
 		ArrayList<String> incidList 	= (ArrayList<String>) face.getValue("INCIDENCE");
 		String degenTxt 				= (String) face.getValue("CROSSSECTION");
 		
-	    FrameElement elem = new FrameElement();
+	    FrameElement frameElem = new FrameElement();
 
 	    for (int j = 0; j < incidList.size(); j++) {
-	    	elem.addNode(femModel.getNode(incidList.get(j)));
+	    	frameElem.addNode(femModel.getNode(incidList.get(j)));
 	    }
 
-	    elem.setLabel(face.getId());
+	    frameElem.setLabel(face.getId());
 
 	    System.out.println("Elem " + face.getId() + " AnModel= " + femModel.getAnalysisModel(anModel.getLabel())
 	    		+ " CmModel= " + femModel.getConstitutiveModel(cmTxt));
 
-	    elem.setAnalysisModel(femModel.getAnalysisModel(anModel.getLabel()));
-	    elem.setConstitutiveModel(femModel.getConstitutiveModel(cmTxt));
-	    elem.setShape(femModel.getShape(shapeTxt));
-	    elem.setProblemDriver(new Frame());
-	    elem.addDegeneration(femModel.getDegeneration(degenTxt));
+	    frameElem.setAnalysisModel(femModel.getAnalysisModel(anModel.getLabel()));
+	    frameElem.setConstitutiveModel(femModel.getConstitutiveModel(cmTxt));
+	    frameElem.setShape(femModel.getShape(shapeTxt));
+	    frameElem.setProblemDriver(new Frame());
+	    frameElem.addDegeneration(femModel.getDegeneration(degenTxt));
 
 
 	    BooleanPointValues bpvNoI = (BooleanPointValues) face.getValue("LIBERATIONS-I");
 	    if (bpvNoI != null) {
-	    	ElementNode elmNode = elem.getNode(0);
+	    	ElementNode elmNode = frameElem.getNode(0);
 	    	elmNode.getElementNodeValues().put(ElementNode.LIBERATIONS, bpvNoI);
 	    }
 	    BooleanPointValues bpvNoJ = (BooleanPointValues) face.getValue("LIBERATIONS-J");
 	    if (bpvNoJ != null) {
-	    	ElementNode elmNode = elem.getNode(1);
+	    	ElementNode elmNode = frameElem.getNode(1);
 	    	elmNode.getElementNodeValues().put(ElementNode.LIBERATIONS, bpvNoJ);
 	    }
 
 	    DoublePointValues dpvPSNoI = (DoublePointValues) face.getValue("PRE-DISPLACEMENTS-I");
 	    if (dpvPSNoI != null) {
-	    	ElementNode elmNode = elem.getNode(0);
+	    	ElementNode elmNode = frameElem.getNode(0);
 	    	elmNode.getElementNodeValues().put(ElementNode.ELEMENT_PRE_STATE_VARIABLE, dpvPSNoI);
 	    }
 	    BooleanPointValues dpvPSNoJ = (BooleanPointValues) face.getValue("PRE-DISPLACEMENTS-J");
 	    if (dpvPSNoJ != null) {
-	    	ElementNode elmNode = elem.getNode(1);
+	    	ElementNode elmNode = frameElem.getNode(1);
 	    	elmNode.getElementNodeValues().put(ElementNode.ELEMENT_PRE_STATE_VARIABLE, dpvPSNoJ);
 	    }		
 
-		return elem;
+		return frameElem;
 	}
 	
 //  ****************************************************************************
@@ -736,7 +788,7 @@ public class ParserMeshToFem {
 	 * @return parElem
 	 */
 	@SuppressWarnings({ "unchecked", "unused" })
-	private ParametricElement makeParametricElement(Face face, AnalysisModel anModel) {
+	private ParametricElement makeElemTypeParametric(Face face, AnalysisModel anModel) {
 		String cmTxt		            = (String) face.getValue("CONSTMODEL");
 		String shapeTxt 				= (String) face.getValue("SHAPE");
 		ArrayList<String> incidList 	= (ArrayList<String>) face.getValue("INCIDENCE");
@@ -752,11 +804,7 @@ public class ParserMeshToFem {
 		} else if (shapeTxt.equals("T3") || shapeTxt.equals("T6") || shapeTxt.equals("T10")) {
 			parElem = new Triangular();
 			parElem.setShape(femModel.getShape(shapeTxt));
-		
-		} else if ((shapeTxt.equals("L2")) || (shapeTxt.equals("L3")) || (shapeTxt.equals("L4"))) {
-			parElem = new Bar();
-			parElem.setShape(femModel.getShape(shapeTxt));
-		}
+		} 
 		
 		for (int j = 0; j < incidList.size(); j++) {
 			parElem.addNode(femModel.getNode(incidList.get(j)));
@@ -769,16 +817,406 @@ public class ParserMeshToFem {
 		parElem.addDegeneration(femModel.getDegeneration(degenTxt));
 		
 		// Setting the Integration Order
+		this.setIntegrationOrder(parElem, intOrderType);
+	    
+		return parElem;
+	}
+	
+//  ****************************************************************************
+	
+	/**
+	 * Returns a BarElement.
+	 * @param face The face that represents the element
+	 * @param anModel The AnalysisModel
+	 * @return parElem
+	 */
+	@SuppressWarnings({ "unchecked", "unused" })
+	private ParametricElement makeElemTypeBar(Face face, AnalysisModel anModel) {
+		String cmTxt		            = (String) face.getValue("CONSTMODEL");
+		String shapeTxt 				= (String) face.getValue("SHAPE");
+		ArrayList<String> incidList 	= (ArrayList<String>) face.getValue("INCIDENCE");
+		String degenTxt 				= (String) face.getValue("CROSSSECTION");
+		String intOrderType             = ((String) face.getValue("INTEGRATION"));
+
+		ParametricElement barElem = null;			
+		
+		if ((shapeTxt.equals("L2")) || (shapeTxt.equals("L3")) 
+		 || (shapeTxt.equals("L4")) || (shapeTxt.equals("HermiteL2"))) {
+			barElem = new Bar();
+			barElem.setShape(femModel.getShape(shapeTxt));
+		}
+		
+		for (int j = 0; j < incidList.size(); j++) {
+			barElem.addNode(femModel.getNode(incidList.get(j)));
+		}
+		
+		barElem.setLabel(face.getId());
+		barElem.setAnalysisModel(femModel.getAnalysisModel(anModel.getLabel()));
+		barElem.setConstitutiveModel(femModel.getConstitutiveModel(cmTxt));
+		barElem.setProblemDriver(new Parametric());
+		barElem.addDegeneration(femModel.getDegeneration(degenTxt));
+		
+		// Setting the Integration Order
+		this.setIntegrationOrder(barElem, intOrderType);
+	    
+		return barElem;
+	}
+	
+//  ****************************************************************************
+	
+	/**
+	 * Returns a SolidElement.
+	 * @param face The face that represents the element
+	 * @param anModel The AnalysisModel
+	 * @return parElem
+	 */
+	@SuppressWarnings("unchecked")
+	private ParametricElement makeElemTypeSolid(Face face, AnalysisModel anModel) {
+		String cmTxt		            = (String) face.getValue("CONSTMODEL");
+		String shapeTxt 				= (String) face.getValue("SHAPE");
+		ArrayList<String> incidList 	= (ArrayList<String>) face.getValue("INCIDENCE");
+		String degenTxt 				= (String) face.getValue("CROSSSECTION");
+		String intOrderType             = ((String) face.getValue("INTEGRATION"));
+
+		ParametricElement solidElem = null;			
+		
+		if ((shapeTxt.equals("H8")) || (shapeTxt.equals("H20"))) {
+			solidElem = new Hexahedral();
+			solidElem.setShape(femModel.getShape(shapeTxt));
+		
+		} else if ((shapeTxt.equals("Tetra4")) || (shapeTxt.equals("Tetra10"))) {
+			solidElem = new Tetrahedral();
+			solidElem.setShape(femModel.getShape(shapeTxt));
+		}
+		
+		for (int j = 0; j < incidList.size(); j++) {
+			solidElem.addNode(femModel.getNode(incidList.get(j)));
+		}
+		
+		solidElem.setLabel(face.getId());
+		solidElem.setAnalysisModel(femModel.getAnalysisModel(anModel.getLabel()));
+		solidElem.setConstitutiveModel(femModel.getConstitutiveModel(cmTxt));
+		solidElem.setProblemDriver(new Parametric());
+		solidElem.addDegeneration(femModel.getDegeneration(degenTxt));
+		
+		// Setting the Integration Order
 		int[] io = new int[3];
 		
 		if (intOrderType.equals(bundle.getString("cmdElemAttributes_msg17"))) { // Linear
-			if ((parElem instanceof Quadrilateral) || (parElem instanceof Triangular)) {
+			io[0] = 1;   io[1] = 1;   io[2] = 1;
+			solidElem.setIntegrationOrder(io);
+		
+		} else if (intOrderType.equals(bundle.getString("cmdElemAttributes_msg18"))) { // Quadratic
+			io[0] = 2;   io[1] = 2;   io[2] = 1;
+			solidElem.setIntegrationOrder(io);
+			
+		} else if (intOrderType.equals(bundle.getString("cmdElemAttributes_msg19"))) { // Cubic
+			io[0] = 2;   io[1] = 2;   io[2] = 1;
+			solidElem.setIntegrationOrder(io);
+
+			
+		} else if (intOrderType.equals(bundle.getString("cmdElemAttributes_msg19"))) { // Quartic
+			io[0] = 3;   io[1] = 3;   io[2] = 1;
+			solidElem.setIntegrationOrder(io);
+		}
+	    
+		return solidElem;
+	}	
+	
+//  ****************************************************************************
+	
+	/**
+	 * Returns a PlateRMRI_Element.
+	 * @param face The face that represents the element
+	 * @param anModel The AnalysisModel
+	 * @param elementType The String
+	 * @return parElem
+	 */
+	@SuppressWarnings({ "unchecked", "unused" })
+	private ParametricElement makeElemTypeRMThinPlate(Face face, AnalysisModel anModel, String elementType) {
+		String cmTxt		            = (String) face.getValue("CONSTMODEL");
+		String shapeTxt 				= (String) face.getValue("SHAPE");
+		ArrayList<String> incidList 	= (ArrayList<String>) face.getValue("INCIDENCE");
+		String degenTxt 				= (String) face.getValue("CROSSSECTION");
+		String intOrderType             = ((String) face.getValue("INTEGRATION"));
+
+		ParametricElement parElem = null;			
+		
+	    // Reissner Mindlin Thin Plate with Reduced Integration
+		if (elementType.equals("PlateRMRI")) { 
+			if (shapeTxt.equals("Q4") || shapeTxt.equals("Q8") || shapeTxt.equals("Q9")) {
+				parElem = new Quadrilateral();
+				parElem.setShape(femModel.getShape(shapeTxt));
+				parElem.setProblemDriver(new Parametric());
+			}  
+		}
+		
+		
+		// Reissner Mindlin Thin Plate with Seletive Integration
+		if (elementType.equals("PlateRMSI")) {
+			if (shapeTxt.equals("Q4") || shapeTxt.equals("Q8") || shapeTxt.equals("Q9")) {
+				parElem = new Quadrilateral();
+				parElem.setShape(femModel.getShape(shapeTxt));
+				parElem.setProblemDriver(new ReissnerMindlinThinPlate());
+			} 
+		}
+		
+		
+		// Reissner Mindlin Thin Plate with Substitutive Shear Strain
+		if (elementType.equals("PlateRMSSS")) {
+			Shape plateShape = null;
+			
+			if (shapeTxt.equals("Q4")) {
+				parElem = new Quadrilateral();
+				Shape sh = femModel.getShape("RMCIQ4");
+				if (sh == null) {
+					femModel.getShapesList().add(new RMCIQ4());	
+				}
+				parElem.setShape(femModel.getShape("RMCIQ4"));
+				parElem.setProblemDriver(new RMThinPlateSubstituteShearStrain());
+				
+			} else if (shapeTxt.equals("Q8")) {
+				parElem = new Quadrilateral();
+				Shape sh = femModel.getShape("RMCIQ8");
+				if (sh == null) {
+					femModel.getShapesList().add(new RMCIQ8());	
+				}
+				parElem.setShape(femModel.getShape("RMCIQ8"));
+				parElem.setProblemDriver(new RMThinPlateSubstituteShearStrain());
+				
+			} else if (shapeTxt.equals("Q9")) {
+				parElem = new Quadrilateral();
+				Shape sh = femModel.getShape("RMCIQ9");
+				if (sh == null) {
+					femModel.getShapesList().add(new RMCIQ9());	
+				}
+				parElem.setShape(femModel.getShape("RMCIQ9"));
+				parElem.setProblemDriver(new RMThinPlateSubstituteShearStrain());
+				
+			} else if (shapeTxt.equals("T6")) {
+				parElem = new Triangular();
+				Shape sh = femModel.getShape("RMCIT6");
+				if (sh == null) {
+					femModel.getShapesList().add(new RMCIT6());	
+				}
+				parElem.setShape(femModel.getShape("RMCIT6"));
+				parElem.setProblemDriver(new RMThinPlateSubstituteShearStrain());
+			}
+		}
+		
+		
+		// Reissner Mindlin Heterosis Thin Plate
+		if (elementType.equals("PlateRMH")) {
+			if (shapeTxt.equals("Q9")) {
+				parElem = new Quadrilateral();
+				Shape sh = femModel.getShape("Q9H");
+				if (sh == null) {
+					femModel.getShapesList().add(new Q9H());	
+				}
+				parElem.setShape(femModel.getShape("Q9H"));
+				parElem.setProblemDriver(new Parametric());
+			} 
+		}
+		
+		
+		// Reissner Mindlin Heterosis Thin Plate with Reduced Integration
+		if (elementType.equals("PlateRMHRI")) {
+			if (shapeTxt.equals("Q9")) {
+				parElem = new Quadrilateral();
+				Shape sh = femModel.getShape("Q9H");
+				if (sh == null) {
+					femModel.getShapesList().add(new Q9H());	
+				}
+				parElem.setShape(femModel.getShape("Q9H"));
+				parElem.setProblemDriver(new ReissnerMindlinThinPlate());
+			} 
+		}
+		
+		
+		for (int j = 0; j < incidList.size(); j++) {
+			parElem.addNode(femModel.getNode(incidList.get(j)));
+		}
+		
+		parElem.setLabel(face.getId());
+		parElem.setAnalysisModel(femModel.getAnalysisModel(anModel.getLabel()));
+		parElem.setConstitutiveModel(femModel.getConstitutiveModel(cmTxt));
+		parElem.addDegeneration(femModel.getDegeneration(degenTxt));
+		
+		// Setting the Integration Order
+		this.setIntegrationOrder(parElem, intOrderType);
+	    
+		return parElem;
+	}
+	
+//  ****************************************************************************
+	
+	/**
+	 * Returns a PlateRMRI_Element.
+	 * @param face The face that represents the element
+	 * @param anModel The AnalysisModel
+	 * @param elementType The String
+	 * @return parElem
+	 */
+	@SuppressWarnings({ "unchecked", "unused" })
+	private Element makeElemTypeKirchhofThinPlate(Face face, AnalysisModel anModel, String elementType) {
+		String cmTxt		            = (String) face.getValue("CONSTMODEL");
+		String shapeTxt 				= (String) face.getValue("SHAPE");
+		ArrayList<String> incidList 	= (ArrayList<String>) face.getValue("INCIDENCE");
+		String degenTxt 				= (String) face.getValue("CROSSSECTION");
+		String intOrderType             = ((String) face.getValue("INTEGRATION"));
+
+		Element elem = null;			
+		
+		// Kirchhoff MZC Thin Plate with Numeric Integration
+		if (elementType.equals("PlateKMZC_NI")) {
+			if (shapeTxt.equals("Q4")) {
+				elem = new Quadrilateral();
+				Shape sh = femModel.getShape("MZC");
+				if (sh == null) {
+					femModel.getShapesList().add(new MZC());	
+				}
+				elem.setShape(femModel.getShape("MZC"));
+				elem.setProblemDriver(new Parametric());
+			} 
+			this.setIntegrationOrder((ParametricElement) elem, intOrderType);
+		}
+		
+		
+		// Kirchhoff MZC Thin Plate with Analytic Integration
+		if (elementType.equals("PlateKMZC_AI")) {
+			if (shapeTxt.equals("Q4")) {
+				elem = new ThinPlateElement();
+				Shape sh = femModel.getShape("MZC");
+				if (sh == null) {
+					femModel.getShapesList().add(new MZC());	
+				}
+				elem.setShape(femModel.getShape("MZC"));
+				elem.setProblemDriver(new KirchhoffThinPlate());
+			} 
+		}
+		
+		
+		// Kirchhoff BFS Thin Plate with Numeric Integration
+		if (elementType.equals("PlateKBFS_NI")) {
+			if (shapeTxt.equals("Q4")) {
+				elem = new Quadrilateral();
+				Shape sh = femModel.getShape("BFS");
+				if (sh == null) {
+					femModel.getShapesList().add(new BFS());	
+				}
+				elem.setShape(femModel.getShape("BFS"));
+				elem.setProblemDriver(new Parametric());
+			} 
+			this.setIntegrationOrder((ParametricElement) elem, intOrderType);
+		}
+		
+		
+		// Kirchhoff BFS Thin Plate with Analytic Integration
+		if (elementType.equals("PlateKBFS_AI")) {
+			if (shapeTxt.equals("Q4")) {
+				elem = new ThinPlateElement();
+				Shape sh = femModel.getShape("BFS");
+				if (sh == null) {
+					femModel.getShapesList().add(new BFS());	
+				}
+				elem.setShape(femModel.getShape("BFS"));
+				elem.setProblemDriver(new KirchhoffThinPlate());
+			} 
+		}
+		
+		
+		// Kirchhoff CKZ Thin Plate with Numeric Integration
+		if (elementType.equals("PlateKCKZ_NI")) {
+			if (shapeTxt.equals("T3")) {
+				elem = new Triangular();
+				Shape sh = femModel.getShape("CKZ");
+				if (sh == null) {
+					femModel.getShapesList().add(new CKZ());	
+				}
+				elem.setShape(femModel.getShape("CKZ"));
+				elem.setProblemDriver(new Parametric());
+			} 
+			this.setIntegrationOrder((ParametricElement) elem, intOrderType);
+		}
+		
+		
+		// Kirchhoff CKZ Thin Plate with Analytic Integration
+		if (elementType.equals("PlateKCKZ_AI")) {
+			if (shapeTxt.equals("T3")) {
+				elem = new TriangularThinPlate();
+				Shape sh = femModel.getShape("CKZ");
+				if (sh == null) {
+					femModel.getShapesList().add(new CKZ());	
+				}
+				elem.setShape(femModel.getShape("CKZ"));
+				elem.setProblemDriver(new KirchhoffThinPlate());
+			} 
+		}
+
+		
+		// Kirchhoff Cowper Thin Plate with Numeric Integration
+		if (elementType.equals("PlateKCowper_NI")) {
+			if (shapeTxt.equals("T3")) {
+				elem = new Triangular();
+				Shape sh = femModel.getShape("Cowper");
+				if (sh == null) {
+					femModel.getShapesList().add(new Cowper());	
+				}
+				elem.setShape(femModel.getShape("Cowper"));
+				elem.setProblemDriver(new Parametric());
+			} 
+			this.setIntegrationOrder((ParametricElement) elem, intOrderType);
+		}
+	
+		
+		// Kirchhoff Cowper Thin Plate with Analytic Integration
+		if (elementType.equals("PlateKCowper_AI")) {
+			if (shapeTxt.equals("T3")) {
+				elem = new TriangularThinPlate();
+				Shape sh = femModel.getShape("Cowper");
+				if (sh == null) {
+					femModel.getShapesList().add(new Cowper());	
+				}
+				elem.setShape(femModel.getShape("Cowper"));
+				elem.setProblemDriver(new KirchhoffThinPlate());
+			} 
+		}
+		
+		
+		for (int j = 0; j < incidList.size(); j++) {
+			elem.addNode(femModel.getNode(incidList.get(j)));
+		}
+		
+		elem.setLabel(face.getId());
+		elem.setAnalysisModel(femModel.getAnalysisModel(anModel.getLabel()));
+		elem.setConstitutiveModel(femModel.getConstitutiveModel(cmTxt));
+		elem.addDegeneration(femModel.getDegeneration(degenTxt));
+		
+		return elem;
+	}	
+	
+//  ****************************************************************************
+	
+	
+	/**
+	 * Sets the Integration Order to the element.
+	 * @param parElem The ParametricElement
+	 * @param intOrderType The String that represents the intOrderType
+	 */
+	private void setIntegrationOrder(ParametricElement parElem, String intOrderType) {
+
+		int[] io = new int[3];
+		
+		if (intOrderType.equals(bundle.getString("cmdElemAttributes_msg17"))) { // Linear
+			if ((parElem instanceof Bar) 
+			 || (parElem instanceof Quadrilateral)
+			 || (parElem instanceof Triangular)) {
 				io[0] = 1;   io[1] = 1;   io[2] = 1;
 				parElem.setIntegrationOrder(io);
 			}
 			
 		} else if (intOrderType.equals(bundle.getString("cmdElemAttributes_msg18"))) { // Quadratic
-			if (parElem instanceof Quadrilateral) {
+			if ((parElem instanceof Quadrilateral) || (parElem instanceof Bar)) {
 				io[0] = 2;   io[1] = 2;   io[2] = 1;
 				parElem.setIntegrationOrder(io);
 			} else if (parElem instanceof Triangular) {
@@ -787,7 +1225,7 @@ public class ParserMeshToFem {
 			}
 			
 		} else if (intOrderType.equals(bundle.getString("cmdElemAttributes_msg19"))) { // Cubic
-			if (parElem instanceof Quadrilateral) {
+			if ((parElem instanceof Quadrilateral) || (parElem instanceof Bar)) {
 				io[0] = 2;   io[1] = 2;   io[2] = 1;
 				parElem.setIntegrationOrder(io);
 			} else if (parElem instanceof Triangular) {
@@ -796,7 +1234,7 @@ public class ParserMeshToFem {
 			}
 			
 		} else if (intOrderType.equals(bundle.getString("cmdElemAttributes_msg19"))) { // Quartic
-			if (parElem instanceof Quadrilateral) {
+			if ((parElem instanceof Quadrilateral) || (parElem instanceof Bar)) {
 				io[0] = 3;   io[1] = 3;   io[2] = 1;
 				parElem.setIntegrationOrder(io);
 			} else if (parElem instanceof Triangular) {
@@ -804,8 +1242,6 @@ public class ParserMeshToFem {
 				parElem.setIntegrationOrder(io);
 			}
 		}
-	    
-		return parElem;
 	}
 	
 //  ****************************************************************************

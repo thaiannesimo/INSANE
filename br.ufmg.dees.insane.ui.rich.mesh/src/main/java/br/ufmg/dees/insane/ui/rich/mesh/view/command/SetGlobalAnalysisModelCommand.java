@@ -475,7 +475,7 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 			dofLabels.addPointValue("Dx");
 			dofLabels.addPointValue("Dy");
 			dofLabels.addPointValue("Dz");
-			elementType = "HexahedralElement";
+			elementType = "SolidElement";
 			elementShape = "NULL";
 			constitutiveModel = "LinearElasticConstModel";
 			problemDriver = "Parametric";
