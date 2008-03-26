@@ -61,6 +61,8 @@ public class CentralDifference extends DynamicEquilibriumPath {
 			this.previousX = new IVector(this.getAssembler().getSizeOfXu());
 			this.actualX = new IVector(this.getAssembler().getSizeOfXu());
 			this.nextX = new IVector(this.getAssembler().getSizeOfXu());
+			this.getAssembler().setXp();
+			this.getAssembler().setDerivedXp();
 			
 			//Creating damping matrix accordingly to damping type 
 			if (this.getDampingType().equals(DynamicEquilibriumPath.MATERIAL_DAMPING)) {
