@@ -236,6 +236,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
     	MeshAnalysisModel mam = new MeshAnalysisModel(bundle);
     	mam.makeAnalysis(meshModel.getGlobalAnalysisModel());
     	boolean[] enableKey = mam.getNodeAttrField();
+    	System.out.println("enableKey=" + enableKey);
 		
 		this.setTitle(bundle.getString("dlgNodeAttr_msg0") + "  /  " + bundle.getString("dlgAnalysis_msg0") + ":  " + meshModel.getGlobalAnalysisModel());
 
@@ -247,9 +248,9 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 		restraintRrx.setEnabled(enableKey[3]);
 		restraintRry.setEnabled(enableKey[4]);
 		restraintRrz.setEnabled(enableKey[5]);
-		restraintWxx.setEnabled(enableKey[6]);
-		restraintWxy.setEnabled(enableKey[7]);
-		restraintWyy.setEnabled(enableKey[8]);
+		//restraintWxx.setEnabled(enableKey[6]);
+		//restraintWxy.setEnabled(enableKey[7]);
+		//restraintWyy.setEnabled(enableKey[8]);
 		
 
 		if (firstVertex.getValue("RESTRAINTS") != null) {

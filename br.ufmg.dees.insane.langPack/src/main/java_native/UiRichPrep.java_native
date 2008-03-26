@@ -744,6 +744,8 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgLoading_msg37", "Choose a name!"},
 		{"dlgLoading_msg38", "Change selected case..."},
 		{"dlgLoading_msg39", "The loadings wasn't defined yet."},
+		{"dlgLoading_msg40", "Start"},
+		{"dlgLoading_msg41", "End"},
 
 
 		// Nodal Loads Dialog

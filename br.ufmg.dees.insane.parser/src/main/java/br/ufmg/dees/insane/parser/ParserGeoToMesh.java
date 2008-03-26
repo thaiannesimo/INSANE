@@ -177,105 +177,108 @@ public class ParserGeoToMesh {
 
 		//......................................................................
 		// Copying the faces.
-		LinkedList<HalfEdge> halfEdgesOldLoop;
-		LinkedList<HalfEdge> newHalfEdgesList;
-		LinkedList<Loop> newLoopList;
+		if (combineElements.equalsIgnoreCase("COMB") || combineElements.equalsIgnoreCase("PLANE")) {
+			
+			LinkedList<HalfEdge> halfEdgesOldLoop;
+			LinkedList<HalfEdge> newHalfEdgesList;
+			LinkedList<Loop> newLoopList;
 
-		for (int i = 0; i < geoPlnSub.getFaceList().size(); i++) {
-			Face oldFace = geoPlnSub.getFaceList().get(i);
+			for (int i = 0; i < geoPlnSub.getFaceList().size(); i++) {
+				Face oldFace = geoPlnSub.getFaceList().get(i);
 
-			Face newFace = new Face();
+				Face newFace = new Face();
 
-			newLoopList = new LinkedList<Loop>();
+				newLoopList = new LinkedList<Loop>();
 
-			int nLoop = 0;
-			Iterator<Loop> itrLoop = oldFace.getLoopList().iterator();
-			while (itrLoop.hasNext()) {
-				Loop oldLoop = itrLoop.next();
-				halfEdgesOldLoop = (LinkedList<HalfEdge>) oldLoop.getHalfEdgeList();
+				int nLoop = 0;
+				Iterator<Loop> itrLoop = oldFace.getLoopList().iterator();
+				while (itrLoop.hasNext()) {
+					Loop oldLoop = itrLoop.next();
+					halfEdgesOldLoop = (LinkedList<HalfEdge>) oldLoop.getHalfEdgeList();
 
-				newHalfEdgesList = new LinkedList<HalfEdge>();
+					newHalfEdgesList = new LinkedList<HalfEdge>();
 
-				// Making the newHalfEdgesList
-				for (int j = 0; j < halfEdgesOldLoop.size(); j++) {
-					HalfEdge oldHe = halfEdgesOldLoop.get(j);
-					Edge newEdge = this.getEdgeWithId(oldHe.getEdge().getId());
+					// Making the newHalfEdgesList
+					for (int j = 0; j < halfEdgesOldLoop.size(); j++) {
+						HalfEdge oldHe = halfEdgesOldLoop.get(j);
+						Edge newEdge = this.getEdgeWithId(oldHe.getEdge().getId());
 
-					int pos = oldHe.getId().length() - 1;
-					if (oldHe.getId().charAt(pos) == 'L') {
-						newHalfEdgesList.add(newEdge.getLeftHalfEdge());
-					} else {
-						newHalfEdgesList.add(newEdge.getRightHalfEdge());
+						int pos = oldHe.getId().length() - 1;
+						if (oldHe.getId().charAt(pos) == 'L') {
+							newHalfEdgesList.add(newEdge.getLeftHalfEdge());
+						} else {
+							newHalfEdgesList.add(newEdge.getRightHalfEdge());
+						}
 					}
+					// Making the new loop
+					Loop newLoop = new Loop();
+					newLoop.setHalfEdgeList(newHalfEdgesList);
+					newLoop.setFace(newFace);
+
+					newLoop.setId("");
+
+					// Setting the newLoop to each halfEdge
+					for (int k = 0; k < newHalfEdgesList.size(); k++) {
+						HalfEdge he = newHalfEdgesList.get(k);
+						he.setLoop(newLoop);
+					}
+
+					newLoopList.add(newLoop);
+
+					nLoop++;
+				} // end while
+
+				// Setting the newLoopList to the newFace
+				int nf = newDataStructure.getPlanarSubdivision().getFaceList().size();
+				newFace.setIndex("R" + (nf + 1));
+				newFace.setLoopList(newLoopList);
+				
+				// Making the incidence
+				LinkedList<HalfEdge> firstHalfEdgeList = (LinkedList<HalfEdge>) newLoopList.getFirst().getHalfEdgeList();
+				ArrayList<String> incidence = new ArrayList<String>();
+				for (int m = 0; m < firstHalfEdgeList.size(); m++) {
+					HalfEdge he = firstHalfEdgeList.get(m);
+					incidence.add(he.getVertex().getId());
 				}
-				// Making the new loop
-				Loop newLoop = new Loop();
-				newLoop.setHalfEdgeList(newHalfEdgesList);
-				newLoop.setFace(newFace);
+				
+				// Starting the face's keys
+				newFace.setValue("CENTER", (IPoint3d) oldFace.getValue("CENTER"));
+				newFace.setValue("FACETYPE",  "AREA");
+				
+				ArrayList<Vertex> cornerVertex = new ArrayList<Vertex>();
+				ArrayList<Vertex> oldCornerVertex = (ArrayList<Vertex>) oldFace.getValue("CORNER_VERTEX");
+				for (int m = 0; m < oldCornerVertex.size(); m++) {
+					String idV = oldCornerVertex.get(m).getId();
+					cornerVertex.add(newDataStructure.getVertex(idV));
+				}
+				newFace.setValue("CORNER_VERTEX", cornerVertex);
+				
+				String shape = null;
+				if (incidence.size() == 3) {
+					shape = "T3";
+					newFace.setIndex("E" + (nf + 1));
+				} else if (incidence.size() == 4) {
+					shape = "Q4";
+					newFace.setIndex("E" + (nf + 1));
+				}
+				newFace.setValue("SHAPE",  shape);
+				newFace.setValue("INCIDENCE", incidence);
+				newFace.setValue("INTVERTEX", null);
+				newFace.setValue("ANALYSISMODEL", null);
+				newFace.setValue("CROSSSECTION", null);
 
-				newLoop.setId("");
-
-				// Setting the newLoop to each halfEdge
-				for (int k = 0; k < newHalfEdgesList.size(); k++) {
-					HalfEdge he = newHalfEdgesList.get(k);
-					he.setLoop(newLoop);
+				// Renaming the loops.
+				for (int n = 0; n < newLoopList.size(); n++) {
+					Loop lp = newLoopList.get(n);
+					lp.setId("L" + n + "-" + newFace.getId());
 				}
 
-				newLoopList.add(newLoop);
-
-				nLoop++;
-			} // end while
-
-			// Setting the newLoopList to the newFace
-			int nf = newDataStructure.getPlanarSubdivision().getFaceList().size();
-			newFace.setIndex("R" + (nf + 1));
-			newFace.setLoopList(newLoopList);
-			
-			// Making the incidence
-			LinkedList<HalfEdge> firstHalfEdgeList = (LinkedList<HalfEdge>) newLoopList.getFirst().getHalfEdgeList();
-			ArrayList<String> incidence = new ArrayList<String>();
-			for (int m = 0; m < firstHalfEdgeList.size(); m++) {
-				HalfEdge he = firstHalfEdgeList.get(m);
-				incidence.add(he.getVertex().getId());
-			}
-			
-			// Starting the face's keys
-			newFace.setValue("CENTER", (IPoint3d) oldFace.getValue("CENTER"));
-			newFace.setValue("FACETYPE",  "AREA");
-			
-			ArrayList<Vertex> cornerVertex = new ArrayList<Vertex>();
-			ArrayList<Vertex> oldCornerVertex = (ArrayList<Vertex>) oldFace.getValue("CORNER_VERTEX");
-			for (int m = 0; m < oldCornerVertex.size(); m++) {
-				String idV = oldCornerVertex.get(m).getId();
-				cornerVertex.add(newDataStructure.getVertex(idV));
-			}
-			newFace.setValue("CORNER_VERTEX", cornerVertex);
-			
-			String shape = null;
-			if (incidence.size() == 3) {
-				shape = "T3";
-				newFace.setIndex("E" + (nf + 1));
-			} else if (incidence.size() == 4) {
-				shape = "Q4";
-				newFace.setIndex("E" + (nf + 1));
-			}
-			newFace.setValue("SHAPE",  shape);
-			newFace.setValue("INCIDENCE", incidence);
-			newFace.setValue("INTVERTEX", null);
-			newFace.setValue("ANALYSISMODEL", null);
-			newFace.setValue("CROSSSECTION", null);
-
-			// Renaming the loops.
-			for (int n = 0; n < newLoopList.size(); n++) {
-				Loop lp = newLoopList.get(n);
-				lp.setId("L" + n + "-" + newFace.getId());
-			}
-
-			// Adding each newface to the newPlanarSubdivision
-			newDataStructure.addFaceInPSList(newFace);
-
-		}
-
+				// Adding each newface to the newPlanarSubdivision
+				newDataStructure.addFaceInPSList(newFace);
+			} // end of >> for (int i = 0; i < geoPlnSub.getFaceList().size(); i++)	
+		
+		} // end of >> if (combineElements.equalsIgnoreCase("COMB") || combineElements.equalsIgnoreCase("PLANE"))
+		
 		return newDataStructure;
 	}
 

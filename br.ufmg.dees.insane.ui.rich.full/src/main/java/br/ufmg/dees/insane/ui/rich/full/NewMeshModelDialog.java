@@ -171,7 +171,7 @@ public class NewMeshModelDialog extends JDialog implements ActionListener {
 			
 			rdbFramed.setSelected(true);
 		} else {
-			rdbFramed.setEnabled(false);
+			rdbFramed.setEnabled(true);
 			rdbPlane.setEnabled(true);
 			rdbComb.setEnabled(true);
 

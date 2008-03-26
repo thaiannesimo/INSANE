@@ -732,7 +732,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgLoading_msg24", "Tipo de fun\u00e7\u00e3o"},
 		{"dlgLoading_msg25", "Constante"},
 		{"dlgLoading_msg26", "Harm\u00f3nica"},
-		{"dlgLoading_msg27", "Ramp"},
+		{"dlgLoading_msg27", "Rampa"},
 		{"dlgLoading_msg28", "Passo"},
 		{"dlgLoading_msg29", "Amplitude"},
 		{"dlgLoading_msg30", "Dura\u00e7\u00e3o"},
@@ -745,6 +745,8 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgLoading_msg37", "Escolha um nome!"},
 		{"dlgLoading_msg38", "Modificar caso selecionado..."},
 		{"dlgLoading_msg39", "Os carregamentos ainda n\u00e3o foram definidos."},
+		{"dlgLoading_msg40", "In\u00edcio"},
+		{"dlgLoading_msg41", "Fim"},
 		
 		
 		// Nodal Loads Dialog

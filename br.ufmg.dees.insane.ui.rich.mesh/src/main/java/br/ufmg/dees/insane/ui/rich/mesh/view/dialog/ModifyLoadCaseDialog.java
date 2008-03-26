@@ -43,9 +43,9 @@ public class ModifyLoadCaseDialog extends JDialog implements ActionListener {
 	private static final long	serialVersionUID	= 1L;
 	public static final int		OK_OPTION			= 0;
 	public static final int		CANCEL_OPTION		= 1;
-	private int					option_Button		= CANCEL_OPTION;
-	private JButton				btn_Cancel;
-	private JButton				btn_Ok;
+	private int					optionButton		= CANCEL_OPTION;
+	private JButton				btnCancel;
+	private JButton				btnOk;
 
 	private JTextField			txtf_ampl;
 	private JTextField			txtf_durat;
@@ -53,12 +53,14 @@ public class ModifyLoadCaseDialog extends JDialog implements ActionListener {
 	private JTextField			txtf_freq;
 	private JTextField			txtf_period;
 	private JTextField			txtf_phaseAng;
+	private JTextField			txtf_start;
+	private JTextField			txtf_end;
 	private JTextField			txtf_CombName;
 
-	private JCheckBox			chk_incr;
+	private JCheckBox			chkIncr;
 
-	private JComboBox			cmb_Function;
-	public double				ampl, durat, endAmpl, freq, period, phaseAng;
+	private JComboBox			cmbFunction;
+	public double				ampl, durat, endAmpl, freq, period, phaseAng, start, end;
 
 	private InsaneInterface		frame;
 	private int					w;
@@ -78,7 +80,7 @@ public class ModifyLoadCaseDialog extends JDialog implements ActionListener {
 		this.w = 350;
 		init();
 		this.setTitle(bundle.getString("dlgLoading_msg38"));
-		this.setDimensionComponent(this, new Dimension(w, 430));
+		this.setDimensionComponent(this, new Dimension(w, 480));
 		this.setLocation(owner.getX() + owner.getWidth() + 5, owner.getY());
 		this.setResizable(false);
 		this.setModal(true);
@@ -107,7 +109,7 @@ public class ModifyLoadCaseDialog extends JDialog implements ActionListener {
 	private JPanel getMainPanel() {
 		JPanel mainPanel = new JPanel();
 		mainPanel.setLayout(new BoxLayout(mainPanel, BoxLayout.Y_AXIS));
-		this.setDimensionComponent(mainPanel, new Dimension(w, 360));
+		this.setDimensionComponent(mainPanel, new Dimension(w, 410));
 
 		mainPanel.add(getCombNamePanel());
 		mainPanel.add(getScalarFuncionPanel());
@@ -148,68 +150,80 @@ public class ModifyLoadCaseDialog extends JDialog implements ActionListener {
 
 	/** Return the tab Forces. */
 	private JPanel getScalarFuncionPanel() {
-		Dimension dimPanelC1 = new Dimension(230, 270);
-		Dimension dim_lbl = new Dimension(220, 25);
+		Dimension dimPanelC1 = new Dimension(230, 320);
+		Dimension dimLbl = new Dimension(220, 25);
 
-		Dimension dimPanelC2 = new Dimension(100, 270);
-		Dimension dim_txtf = new Dimension(90, 25);
+		Dimension dimPanelC2 = new Dimension(100, 320);
+		Dimension dimTxtf = new Dimension(90, 25);
 		Dimension dimComboBox = new Dimension(90, 25);
 
 		JPanel scalarFuncionPanel = new JPanel();
 		scalarFuncionPanel.setLayout(new BoxLayout(scalarFuncionPanel, BoxLayout.X_AXIS));
 		scalarFuncionPanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgLoading_msg35")));
-		this.setDimensionComponent(scalarFuncionPanel, new Dimension(w, 270));
+		this.setDimensionComponent(scalarFuncionPanel, new Dimension(w, 320));
 
-		JLabel lbl_functionType = new JLabel(bundle.getString("dlgLoading_msg24"));
-		this.setDimensionComponent(lbl_functionType, dim_lbl);
+		JLabel lblFunctionType = new JLabel(bundle.getString("dlgLoading_msg24"));
+		this.setDimensionComponent(lblFunctionType, dimLbl);
 
-		cmb_Function = new JComboBox();
-		cmb_Function.addItem(bundle.getString("dlgLoading_msg25"));
-		cmb_Function.addItem(bundle.getString("dlgLoading_msg26"));
-		cmb_Function.addItem(bundle.getString("dlgLoading_msg27"));
-		cmb_Function.addItem(bundle.getString("dlgLoading_msg28"));
-		cmb_Function.setSelectedIndex(0);
-		cmb_Function.setPreferredSize(dimComboBox);
-		cmb_Function.addActionListener(this);
+		cmbFunction = new JComboBox();
+		cmbFunction.addItem(bundle.getString("dlgLoading_msg25")); // Constante
+		cmbFunction.addItem(bundle.getString("dlgLoading_msg26")); // Harmonic
+		cmbFunction.addItem(bundle.getString("dlgLoading_msg27")); // Ramp
+		//cmb_Function.addItem(bundle.getString("dlgLoading_msg28"));
+		cmbFunction.setSelectedIndex(0);
+		cmbFunction.setPreferredSize(dimComboBox);
+		cmbFunction.addActionListener(this);
 
-		JLabel lbl_ampl = new JLabel(bundle.getString("dlgLoading_msg29"));
-		this.setDimensionComponent(lbl_ampl, dim_lbl);
+		JLabel lblAmpl = new JLabel(bundle.getString("dlgLoading_msg29"));
+		this.setDimensionComponent(lblAmpl, dimLbl);
 
 		txtf_ampl = new JTextField();
-		this.setDimensionComponent(txtf_ampl, dim_txtf);
+		this.setDimensionComponent(txtf_ampl, dimTxtf);
 
-		JLabel lbl_durat = new JLabel(bundle.getString("dlgLoading_msg30"));
-		this.setDimensionComponent(lbl_durat, dim_lbl);
+		JLabel lblDurat = new JLabel(bundle.getString("dlgLoading_msg30"));
+		this.setDimensionComponent(lblDurat, dimLbl);
 
 		txtf_durat = new JTextField();
-		this.setDimensionComponent(txtf_durat, dim_txtf);
+		this.setDimensionComponent(txtf_durat, dimTxtf);
 
-		JLabel lbl_endAmpl = new JLabel(bundle.getString("dlgLoading_msg31"));
-		this.setDimensionComponent(lbl_endAmpl, dim_lbl);
+		JLabel lblEndAmpl = new JLabel(bundle.getString("dlgLoading_msg31"));
+		this.setDimensionComponent(lblEndAmpl, dimLbl);
 
 		txtf_endAmpl = new JTextField();
-		this.setDimensionComponent(txtf_endAmpl, dim_txtf);
+		this.setDimensionComponent(txtf_endAmpl, dimTxtf);
 
-		JLabel lbl_freq = new JLabel(bundle.getString("dlgLoading_msg32"));
-		this.setDimensionComponent(lbl_freq, dim_lbl);
+		JLabel lblFreq = new JLabel(bundle.getString("dlgLoading_msg32"));
+		this.setDimensionComponent(lblFreq, dimLbl);
 
 		txtf_freq = new JTextField();
-		this.setDimensionComponent(txtf_freq, dim_txtf);
+		this.setDimensionComponent(txtf_freq, dimTxtf);
 
-		JLabel lbl_period = new JLabel(bundle.getString("dlgLoading_msg33"));
-		this.setDimensionComponent(lbl_period, dim_lbl);
+		JLabel lblPeriod = new JLabel(bundle.getString("dlgLoading_msg33"));
+		this.setDimensionComponent(lblPeriod, dimLbl);
 
 		txtf_period = new JTextField();
-		this.setDimensionComponent(txtf_period, dim_txtf);
+		this.setDimensionComponent(txtf_period, dimTxtf);
 
-		JLabel lbl_phaseAng = new JLabel(bundle.getString("dlgLoading_msg34"));
-		this.setDimensionComponent(lbl_phaseAng, dim_lbl);
+		JLabel lblPhaseAng = new JLabel(bundle.getString("dlgLoading_msg34"));
+		this.setDimensionComponent(lblPhaseAng, dimLbl);
 
 		txtf_phaseAng = new JTextField();
-		this.setDimensionComponent(txtf_phaseAng, dim_txtf);
+		this.setDimensionComponent(txtf_phaseAng, dimTxtf);
+		
+		JLabel lblStart = new JLabel(bundle.getString("dlgLoading_msg40"));
+		this.setDimensionComponent(lblStart, dimLbl);
+		
+		txtf_start = new JTextField();
+		this.setDimensionComponent(txtf_start, dimTxtf);
+		
+		JLabel lblEnd = new JLabel(bundle.getString("dlgLoading_msg41"));
+		this.setDimensionComponent(lblEnd, dimLbl);
+		
+		txtf_end = new JTextField();
+		this.setDimensionComponent(txtf_end, dimTxtf);
 
-		chk_incr = new JCheckBox(bundle.getString("dlgLoading_msg36"));
-		this.setDimensionComponent(chk_incr, new Dimension(210, 20));
+		chkIncr = new JCheckBox(bundle.getString("dlgLoading_msg36"));
+		this.setDimensionComponent(chkIncr, new Dimension(210, 20));
 
 		FlowLayout flow1;
 		flow1 = new FlowLayout();
@@ -219,25 +233,29 @@ public class ModifyLoadCaseDialog extends JDialog implements ActionListener {
 		JPanel panelC1 = new JPanel();
 		this.setDimensionComponent(panelC1, dimPanelC1);
 		panelC1.setLayout(flow1);
-		panelC1.add(lbl_functionType);
-		panelC1.add(lbl_ampl);
-		panelC1.add(lbl_durat);
-		panelC1.add(lbl_endAmpl);
-		panelC1.add(lbl_freq);
-		panelC1.add(lbl_period);
-		panelC1.add(lbl_phaseAng);
-		panelC1.add(chk_incr);
+		panelC1.add(lblFunctionType);
+		panelC1.add(lblAmpl);
+		panelC1.add(lblDurat);
+		panelC1.add(lblEndAmpl);
+		panelC1.add(lblFreq);
+		panelC1.add(lblPeriod);
+		panelC1.add(lblPhaseAng);
+		panelC1.add(lblStart);
+		panelC1.add(lblEnd);
+		panelC1.add(chkIncr);
 
 		JPanel panelC2 = new JPanel();
 		this.setDimensionComponent(panelC2, dimPanelC2);
 		panelC2.setLayout(flow1);
-		panelC2.add(cmb_Function);
+		panelC2.add(cmbFunction);
 		panelC2.add(txtf_ampl);
 		panelC2.add(txtf_durat);
 		panelC2.add(txtf_endAmpl);
 		panelC2.add(txtf_freq);
 		panelC2.add(txtf_period);
 		panelC2.add(txtf_phaseAng);
+		panelC2.add(txtf_start);
+		panelC2.add(txtf_end);
 
 		scalarFuncionPanel.add(panelC1);
 		scalarFuncionPanel.add(panelC2);
@@ -253,14 +271,14 @@ public class ModifyLoadCaseDialog extends JDialog implements ActionListener {
 	private JPanel getPanelButtons() {
 		Dimension dimButtons = new Dimension(85, 25);
 
-		btn_Ok = new JButton(bundle.getString("btnOk"));
-		this.setDimensionComponent(btn_Ok, dimButtons);
-		btn_Ok.addActionListener(this);
-		getRootPane().setDefaultButton(btn_Ok);
+		btnOk = new JButton(bundle.getString("btnOk"));
+		this.setDimensionComponent(btnOk, dimButtons);
+		btnOk.addActionListener(this);
+		getRootPane().setDefaultButton(btnOk);
 
-		btn_Cancel = new JButton(bundle.getString("btnCancel"));
-		this.setDimensionComponent(btn_Cancel, dimButtons);
-		btn_Cancel.addActionListener(this);
+		btnCancel = new JButton(bundle.getString("btnCancel"));
+		this.setDimensionComponent(btnCancel, dimButtons);
+		btnCancel.addActionListener(this);
 
 		FlowLayout flow = new FlowLayout();
 		flow.setAlignment(FlowLayout.CENTER);
@@ -270,8 +288,8 @@ public class ModifyLoadCaseDialog extends JDialog implements ActionListener {
 		this.setDimensionComponent(panelButtons, new Dimension(w, 35));
 		panelButtons.setLayout(flow);
 
-		panelButtons.add(btn_Ok);
-		panelButtons.add(btn_Cancel);
+		panelButtons.add(btnOk);
+		panelButtons.add(btnCancel);
 
 		return panelButtons;
 	}
@@ -290,7 +308,7 @@ public class ModifyLoadCaseDialog extends JDialog implements ActionListener {
 
 	/** Returns the option_button. */
 	public int getOptionButton() {
-		return this.option_Button;
+		return this.optionButton;
 	}
 
 // ****************************************************************************
@@ -298,7 +316,7 @@ public class ModifyLoadCaseDialog extends JDialog implements ActionListener {
 	/** The actionPerformed method. */
 	public void actionPerformed(ActionEvent e) {
 
-		if (e.getSource() == btn_Ok) {
+		if (e.getSource() == btnOk) {
 			try {
 				ampl     = Double.valueOf(this.txtf_ampl.getText());
 				durat    = Double.valueOf(this.txtf_durat.getText());
@@ -306,21 +324,23 @@ public class ModifyLoadCaseDialog extends JDialog implements ActionListener {
 				freq     = Double.valueOf(this.txtf_freq.getText());
 				period   = Double.valueOf(this.txtf_period.getText());
 				phaseAng = Double.valueOf(this.txtf_phaseAng.getText());
+				start    = Double.valueOf(this.txtf_start.getText());
+				end      = Double.valueOf(this.txtf_end.getText());
 
 				loadComb.setLabel(txtf_CombName.getText());
 
 				this.modifyLoadCase();
 
-				this.option_Button = OK_OPTION;
+				this.optionButton = OK_OPTION;
 				this.setVisible(false);
 			} catch (Exception ex) {
 				Toolkit.getDefaultToolkit().beep();
 				this.setVisible(false);
 			}
-		} else if (e.getSource() == cmb_Function) {
+		} else if (e.getSource() == cmbFunction) {
 			enableScalarFunctionFields();
 		} else {
-			this.option_Button = CANCEL_OPTION;
+			this.optionButton = CANCEL_OPTION;
 			this.setVisible(false);
 			this.dispose();
 		}
@@ -328,8 +348,11 @@ public class ModifyLoadCaseDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
+	/**
+	 *  Enables the fields.
+	 */
 	private void enableScalarFunctionFields() {
-		switch (cmb_Function.getSelectedIndex()) {
+		switch (cmbFunction.getSelectedIndex()) {
 			case 0: // ConstantFunction
 			{
 				txtf_ampl.setEnabled(true);
@@ -338,6 +361,8 @@ public class ModifyLoadCaseDialog extends JDialog implements ActionListener {
 				txtf_durat.setEnabled(false);
 				txtf_endAmpl.setEnabled(false);
 				txtf_freq.setEnabled(false);
+				txtf_start.setEnabled(true);
+				txtf_end.setEnabled(true);
 				break;
 			}
 			case 1: // HarmonicFunction
@@ -348,6 +373,8 @@ public class ModifyLoadCaseDialog extends JDialog implements ActionListener {
 				txtf_durat.setEnabled(false);
 				txtf_endAmpl.setEnabled(false);
 				txtf_freq.setEnabled(true);
+				txtf_start.setEnabled(true);
+				txtf_end.setEnabled(true);
 				break;
 			}
 			case 2: // RampFunction
@@ -358,18 +385,20 @@ public class ModifyLoadCaseDialog extends JDialog implements ActionListener {
 				txtf_durat.setEnabled(true);
 				txtf_endAmpl.setEnabled(true);
 				txtf_freq.setEnabled(false);
+				txtf_start.setEnabled(true);
+				txtf_end.setEnabled(true);
 				break;
 			}
-			case 3: // StepFunction
-			{
-				txtf_ampl.setEnabled(true);
-				txtf_period.setEnabled(true);
-				txtf_phaseAng.setEnabled(true);
-				txtf_durat.setEnabled(false);
-				txtf_endAmpl.setEnabled(false);
-				txtf_freq.setEnabled(false);
-				break;
-			}
+//			case 3: // StepFunction
+//			{
+//				txtf_ampl.setEnabled(true);
+//				txtf_period.setEnabled(true);
+//				txtf_phaseAng.setEnabled(true);
+//				txtf_durat.setEnabled(false);
+//				txtf_endAmpl.setEnabled(false);
+//				txtf_freq.setEnabled(false);
+//				break;
+//			}
 		}
 	}
 
@@ -378,54 +407,63 @@ public class ModifyLoadCaseDialog extends JDialog implements ActionListener {
 	/** Initializes the fields at Scalar Function panel. */
 	private void initScalarFunctionFields() {
 		ScalarFunction sf = loadCase.getScalarFunction();
-		chk_incr.setSelected(loadCase.isIncremental());
+		chkIncr.setSelected(loadCase.isIncremental());
 
 		if (sf instanceof ConstantFunction) {
 			ConstantFunction function = (ConstantFunction) sf;
-			cmb_Function.setSelectedIndex(0);
+			cmbFunction.setSelectedIndex(0);
 			txtf_ampl.setText(nf.format(function.getAmplitude()));
 			txtf_period.setText(nf.format(function.getPeriod()));
 			txtf_phaseAng.setText(nf.format(function.getPhaseAngle()));
 			txtf_durat.setText(nf.format(0));
 			txtf_endAmpl.setText(nf.format(0));
 			txtf_freq.setText(nf.format(0));
+			txtf_start.setText(nf.format(0));
+			txtf_end.setText(nf.format(0));
+		
 		} else if (sf instanceof HarmonicFunction) {
 			HarmonicFunction function = (HarmonicFunction) sf;
-			cmb_Function.setSelectedIndex(1);
+			cmbFunction.setSelectedIndex(1);
 			txtf_ampl.setText(nf.format(function.getAmplitude()));
 			txtf_period.setText(nf.format(function.getPeriod()));
 			txtf_phaseAng.setText(nf.format(function.getPhaseAngle()));
 			txtf_durat.setText(nf.format(0));
 			txtf_endAmpl.setText(nf.format(0));
 			txtf_freq.setText(nf.format(function.getFrequency()));
+			txtf_start.setText(nf.format(0));
+			txtf_end.setText(nf.format(0));
+		
 		} else if (sf instanceof RampFunction) {
 			RampFunction function = (RampFunction) sf;
-			cmb_Function.setSelectedIndex(2);
+			cmbFunction.setSelectedIndex(2);
 			txtf_ampl.setText(nf.format(function.getAmplitude()));
 			txtf_period.setText(nf.format(function.getPeriod()));
 			txtf_phaseAng.setText(nf.format(function.getPhaseAngle()));
 			txtf_durat.setText(nf.format(function.getDuration()));
 			txtf_endAmpl.setText(nf.format(function.getEndAmplitude()));
 			txtf_freq.setText(nf.format(0));
-		} else if (sf instanceof StepFunction) {
-			StepFunction function = (StepFunction) sf;
-			cmb_Function.setSelectedIndex(3);
-			txtf_ampl.setText(nf.format(function.getAmplitude()));
-			txtf_period.setText(nf.format(function.getPeriod()));
-			txtf_phaseAng.setText(nf.format(function.getPhaseAngle()));
-			txtf_durat.setText(nf.format(0));
-			txtf_endAmpl.setText(nf.format(0));
-			txtf_freq.setText(nf.format(0));
+			txtf_start.setText(nf.format(0));
+			txtf_end.setText(nf.format(0));
 		}
+//		} else if (sf instanceof StepFunction) {
+//			StepFunction function = (StepFunction) sf;
+//			cmb_Function.setSelectedIndex(3);
+//			txtf_ampl.setText(nf.format(function.getAmplitude()));
+//			txtf_period.setText(nf.format(function.getPeriod()));
+//			txtf_phaseAng.setText(nf.format(function.getPhaseAngle()));
+//			txtf_durat.setText(nf.format(0));
+//			txtf_endAmpl.setText(nf.format(0));
+//			txtf_freq.setText(nf.format(0));
+//		}
 	}
 
 // ****************************************************************************
 
 	/** Applies the changes to the current load case. */
 	private void modifyLoadCase() {
-		loadCase.setIsIncremental(chk_incr.isSelected());
+		loadCase.setIsIncremental(chkIncr.isSelected());
 
-		switch (cmb_Function.getSelectedIndex()) {
+		switch (cmbFunction.getSelectedIndex()) {
 			case 0: // ConstantFunction
 			{
 				ConstantFunction function = new ConstantFunction();
@@ -433,6 +471,8 @@ public class ModifyLoadCaseDialog extends JDialog implements ActionListener {
 				function.setAmplitude(ampl);
 				function.setPeriod(period);
 				function.setPhaseAngle(phaseAng);
+				function.setStart(start);
+				function.setEnd(end);
 				loadCase.setScalarFunction(function);
 				break;
 			}
@@ -444,6 +484,8 @@ public class ModifyLoadCaseDialog extends JDialog implements ActionListener {
 				function.setPeriod(period);
 				function.setPhaseAngle(phaseAng);
 				function.setFrequency(freq);
+				function.setStart(start);
+				function.setEnd(end);
 				loadCase.setScalarFunction(function);
 				break;
 			}
@@ -456,19 +498,21 @@ public class ModifyLoadCaseDialog extends JDialog implements ActionListener {
 				function.setPhaseAngle(phaseAng);
 				function.setDuration(durat);
 				function.setEndAmplitude(endAmpl);
+				function.setStart(start);
+				function.setEnd(end);
 				loadCase.setScalarFunction(function);
 				break;
 			}
-			case 3: // StepFunction
-			{
-				StepFunction function = new StepFunction();
-				function.setLabel(bundle.getString("dlgLoading_msg28"));
-				function.setAmplitude(ampl);
-				function.setPeriod(period);
-				function.setPhaseAngle(phaseAng);
-				loadCase.setScalarFunction(function);
-				break;
-			}
+//			case 3: // StepFunction
+//			{
+//				StepFunction function = new StepFunction();
+//				function.setLabel(bundle.getString("dlgLoading_msg28"));
+//				function.setAmplitude(ampl);
+//				function.setPeriod(period);
+//				function.setPhaseAngle(phaseAng);
+//				loadCase.setScalarFunction(function);
+//				break;
+//			}
 		}
 	}
 
