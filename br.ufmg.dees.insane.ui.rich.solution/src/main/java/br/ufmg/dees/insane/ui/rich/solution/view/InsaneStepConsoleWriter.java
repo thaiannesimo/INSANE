@@ -186,6 +186,14 @@ public class InsaneStepConsoleWriter extends JFrame implements Observer {
 			this.textArea.append(s);
 			cont++;
 			
+			try {
+				Thread.sleep(25);
+			} catch (InterruptedException e) {
+				e.printStackTrace();
+			}
+		
+		
+		
 		} else if (arg instanceof DynamicEquilibriumPath) {
 			String nbStep = String.valueOf(fmt2.format(((DynamicEquilibriumPath) arg).getCurrentStep()));
 			String nbLc = ((DynamicEquilibriumPath) arg).getLoadCombination().getLabel();

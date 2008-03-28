@@ -26,6 +26,8 @@
 package br.ufmg.dees.insane.solution.step;
 
 import java.io.Serializable;
+import java.text.NumberFormat;
+import java.util.Locale;
 import java.util.Observable;
 
 import br.ufmg.dees.insane.assembler.Assembler;
@@ -140,6 +142,17 @@ public class StandardNewtonRaphson extends Observable implements Step, Cloneable
 		aux2.scale(lambda, dxp);
 		dx.add(aux2, dxq);
 		x.add(x, dx);
+		
+		NumberFormat format;
+		format = NumberFormat.getNumberInstance(Locale.UK);
+		format.setMaximumFractionDigits(14);
+		format.setMinimumFractionDigits(14);
+		IVector temp = new IVector(x.getSize());
+		for (int i = 0; i < x.getSize(); i++) {
+			temp.setElement(i, Double.parseDouble(format.format(x.getElement(i))));
+		}
+		x = temp;
+		
 		assembler.setXu(x);
 	}
 

@@ -406,6 +406,7 @@ public class MicroplaneConstModelOzboltPTV extends MicroplaneConstModel {
 		double tol = 700;
 		double ev = ((IVector) cv.get(MicroplaneConstModelOzboltPTV.STRAINS)).getElement(0);
 		double dEv = ((IVector) cv.get(MicroplaneConstModelOzboltPTV.INC_STRAINS)).getElement(0);
+		
 		if (Math.abs((Double) previous.get(MicroplaneConstModelOzboltPTV.VOLSTRAIN_MAX)) != 0.0 && Math.abs((Double) previous.get(MicroplaneConstModelOzboltPTV.VOLSTRAIN_MAX)) < 1.0e-15) {
 			previous.put(MicroplaneConstModelOzboltPTV.VOLSTRAIN_MAX, 0.0);
 		}
@@ -501,6 +502,7 @@ public class MicroplaneConstModelOzboltPTV extends MicroplaneConstModel {
 		double tol = 700;
 		double ed = ((IVector) cv.get(MicroplaneConstModelOzboltPTV.STRAINS)).getElement(1);
 		double dEd = ((IVector) cv.get(MicroplaneConstModelOzboltPTV.INC_STRAINS)).getElement(1);
+		
 		if (Math.abs((Double) previous.get(MicroplaneConstModelOzboltPTV.DEVSTRAIN_MAX)) != 0.0 && Math.abs((Double) previous.get(MicroplaneConstModelOzboltPTV.DEVSTRAIN_MAX)) < 1.0e-15) {
 			previous.put(MicroplaneConstModelOzboltPTV.DEVSTRAIN_MAX, 0.0);
 		}
@@ -602,6 +604,7 @@ public class MicroplaneConstModelOzboltPTV extends MicroplaneConstModel {
 		}
 		double eM = ((IVector) cv.get(MicroplaneConstModelOzboltPTV.STRAINS)).getElement(2);
 		double deM = ((IVector) cv.get(MicroplaneConstModelOzboltPTV.INC_STRAINS)).getElement(2);
+		
 		if (Math.abs((Double) previous.get(MicroplaneConstModelOzboltPTV.STRAIN_M_MAX)) != 0.0 && Math.abs((Double) previous.get(MicroplaneConstModelOzboltPTV.STRAIN_M_MAX)) < 1.0e-15) {
 			previous.put(MicroplaneConstModelOzboltPTV.STRAIN_M_MAX, 0.0);
 		}
