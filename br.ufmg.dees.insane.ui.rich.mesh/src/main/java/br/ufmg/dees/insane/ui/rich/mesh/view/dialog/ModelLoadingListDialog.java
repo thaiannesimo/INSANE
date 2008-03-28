@@ -1,3 +1,28 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
 package br.ufmg.dees.insane.ui.rich.mesh.view.dialog;
 
 import java.awt.BorderLayout;
@@ -42,7 +67,6 @@ import br.ufmg.dees.insane.util.scalarFunction.ConstantFunction;
 import br.ufmg.dees.insane.util.scalarFunction.HarmonicFunction;
 import br.ufmg.dees.insane.util.scalarFunction.RampFunction;
 import br.ufmg.dees.insane.util.scalarFunction.ScalarFunction;
-import br.ufmg.dees.insane.util.scalarFunction.StepFunction;
 
 /**
  * This class represents a dialog to set loading/combination to a FEM Model.
@@ -50,7 +74,7 @@ import br.ufmg.dees.insane.util.scalarFunction.StepFunction;
  * @since 12/10/2007
  * @version 19/10/2007
  */
-public class ModelLoadingListDialog2 extends JDialog implements ActionListener {
+public class ModelLoadingListDialog extends JDialog implements ActionListener {
 
 	private static final long		serialVersionUID	= 1L;
 	public static final int			OK_OPTION			= 0;
@@ -77,7 +101,7 @@ public class ModelLoadingListDialog2 extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
-	public ModelLoadingListDialog2(InternalInterfaceMesh parent) {
+	public ModelLoadingListDialog(InternalInterfaceMesh parent) {
 		this.intFrame = parent;
 		this.frame = (InsaneInterface) intFrame.getOwner();
 		this.meshModel = intFrame.getController().getMeshModel();
@@ -505,8 +529,6 @@ public class ModelLoadingListDialog2 extends JDialog implements ActionListener {
 					sfName = bundle.getString("dlgLoading_msg26");
 				} else if (sf instanceof RampFunction) {
 					sfName = bundle.getString("dlgLoading_msg27");
-				} else if (sf instanceof StepFunction) {
-					sfName = bundle.getString("dlgLoading_msg28");
 				}
 
 				cells[i][0] = i + 1;
