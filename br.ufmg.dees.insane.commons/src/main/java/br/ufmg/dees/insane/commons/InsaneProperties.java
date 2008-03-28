@@ -31,27 +31,28 @@ import java.util.ResourceBundle;
 /**
  * A class containing the properties of INSANE.
  * 
- * @author Fonseca, Flavio & Pitangueira, Roque
- * @since August 2004 - Last Modified: April 2007 
+ * @author Flavio Fonseca, Roque Pitangueira
+ * @since August 2004 - Last Modified: March 2008 
  */
 public class InsaneProperties {
-	
-	
+
+
 	/** 
 	 * The Constructor. 
 	 * */
 	public InsaneProperties() {
 	}
-	
-	
-	/** Returns the about text.
-	* @param currentLocale The Locale
-	* @return The aboutText.
-	*/
+
+
+	/** 
+	 * Returns the about text.
+	 * @param currentLocale The Locale
+	 * @return The aboutText.
+	 */
 	public String getAboutText(Locale currentLocale) {
-		
+
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.Commons", currentLocale);
-		
+
 		//"||" is the line separator which may be used by a StringTokenizer object
 		String aboutText;
 		aboutText = bundle.getString("about1") + "|| ||";
@@ -60,7 +61,6 @@ public class InsaneProperties {
 		aboutText += "Departamento de Engenharia de Estruturas" + "||";
 		aboutText += " || || ||";
 		aboutText += bundle.getString("about2") + "|| ||";
-		aboutText += "Alda Carolina de Carvalho" + "||";
 		aboutText += "Flavio Torres da Fonseca" + "||";
 		aboutText += "Jamile Salim Fuina" + "||";
 		aboutText += "Kelson Pothin Wolff" + "||";
@@ -95,23 +95,25 @@ public class InsaneProperties {
 		aboutText += this.getDate(currentLocale) + "||";
 		return aboutText;
 	}
-	
-	/** Returns the version of INSANE.
-	* @return The version of INSANE.
-	*/
+
+	/** 
+	 * Returns the version of INSANE.
+	 * @return The version of INSANE.
+	 */
 	public String getVersion() {
 		String version = "2.0 BETA";
 		return version;
 	}
-	
-	/** Returns the date of INSANE.
-	* @param currentLocale The Locale
-	* @return The date of INSANE.
-	*/
+
+	/** 
+	 * Returns the date of INSANE.
+	 * @param currentLocale The Locale
+	 * @return The date of INSANE.
+	 */
 	public String getDate(Locale currentLocale) {
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.Commons", currentLocale);
 		String date = bundle.getString("month4") + " 2007";
 		return date;
 	}
-	
+
 }

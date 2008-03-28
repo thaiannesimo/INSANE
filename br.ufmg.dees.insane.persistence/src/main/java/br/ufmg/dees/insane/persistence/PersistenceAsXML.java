@@ -226,7 +226,6 @@ import br.ufmg.dees.insane.util.scalarFunction.ConstantFunction;
 import br.ufmg.dees.insane.util.scalarFunction.HarmonicFunction;
 import br.ufmg.dees.insane.util.scalarFunction.RampFunction;
 import br.ufmg.dees.insane.util.scalarFunction.ScalarFunction;
-import br.ufmg.dees.insane.util.scalarFunction.StepFunction;
 
 /**
  * A class representing PersistenceAsXML using XML Schema for validation
@@ -2583,10 +2582,6 @@ public class PersistenceAsXML implements Persistence, Observer {
 						if (text.equals("ConstantFunction")) {
 							if (model.getScalarFunction(label) == null) {
 								scalarFunction = new ConstantFunction();
-							}
-						} else if (text.equals("StepFunction")) {
-							if (model.getScalarFunction(label) == null) {
-								scalarFunction = new StepFunction();
 							}
 						} else if (text.equals("RampFunction")) {
 							if (model.getScalarFunction(label) == null) {

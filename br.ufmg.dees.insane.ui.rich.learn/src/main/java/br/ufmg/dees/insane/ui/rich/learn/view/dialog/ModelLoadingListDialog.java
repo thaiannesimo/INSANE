@@ -33,7 +33,6 @@ import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.text.DecimalFormat;
 import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.Locale;
@@ -62,7 +61,6 @@ import br.ufmg.dees.insane.util.scalarFunction.ConstantFunction;
 import br.ufmg.dees.insane.util.scalarFunction.HarmonicFunction;
 import br.ufmg.dees.insane.util.scalarFunction.RampFunction;
 import br.ufmg.dees.insane.util.scalarFunction.ScalarFunction;
-import br.ufmg.dees.insane.util.scalarFunction.StepFunction;
 
 /**
  * ModelLoadingListDialog is a class that displays a dialog.
@@ -76,13 +74,13 @@ public class ModelLoadingListDialog extends JDialog implements ActionListener {
 	public static final int			CANCEL_OPTION		= 1;
 	private JButton					btnClose;
 	private JList					combinationList;
-	private InternalInterfaceLearn	intFrame;
-	private InsaneInterface			frame;
-	private int						w;
+	private final InternalInterfaceLearn	intFrame;
+	private final InsaneInterface			frame;
+	private final int						w;
 	private Container				container;
 	private NumberFormat			nf;
-	private ResourceBundle			bundle;
-	private Model					model;
+	private final ResourceBundle			bundle;
+	private final Model					model;
 	private int						combIndex			= 0;
 	private int						loadCaseIndex		= 0;
 	private JTable					tableLoadCase;
@@ -105,7 +103,7 @@ public class ModelLoadingListDialog extends JDialog implements ActionListener {
 
 	/** Initializes the components of the dialog. */
 	public void init() {
-		nf = (DecimalFormat) NumberFormat.getNumberInstance(Locale.UK);
+		nf = NumberFormat.getNumberInstance(Locale.UK);
 		nf.setMaximumFractionDigits(3);
 		nf.setMinimumFractionDigits(3);
 
@@ -225,6 +223,7 @@ public class ModelLoadingListDialog extends JDialog implements ActionListener {
 		tableLoadCase.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
 		tableLoadCase.addMouseListener(new java.awt.event.MouseAdapter() {
+			@Override
 			public void mouseClicked(java.awt.event.MouseEvent evt) {
 				modifyLoadCase();
 			}
@@ -303,8 +302,6 @@ public class ModelLoadingListDialog extends JDialog implements ActionListener {
 					sfName = bundle.getString("dlgLoading_msg26");
 				} else if (sf instanceof RampFunction) {
 					sfName = bundle.getString("dlgLoading_msg27");
-				} else if (sf instanceof StepFunction) {
-					sfName = bundle.getString("dlgLoading_msg28");
 				}
 
 				cells[i][0] = i + 1;
@@ -382,12 +379,14 @@ public class ModelLoadingListDialog extends JDialog implements ActionListener {
 		}
 
 		/** {@inheritDoc} */
+		@Override
 		public Class< ? > getColumnClass(int c) {
 			Object obj = super.getValueAt(0, c);
 			return obj.getClass();
 		}
 
 		/** {@inheritDoc} */
+		@Override
 		public boolean isCellEditable(int row, int col) {
 			return false;
 		}
