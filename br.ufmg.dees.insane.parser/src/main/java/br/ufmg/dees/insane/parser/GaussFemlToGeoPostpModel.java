@@ -36,8 +36,8 @@ import br.ufmg.dees.insane.model.postp.Boundary;
 import br.ufmg.dees.insane.model.postp.GeoPostpModel;
 import br.ufmg.dees.insane.model.postp.Patch;
 import br.ufmg.dees.insane.model.postp.PointModel;
-import br.ufmg.dees.insane.util.IPoint3d;
-import br.ufmg.dees.insane.util.IVector;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /**
  * This class fill a PostpModel from the Gauss points of a FemModel.

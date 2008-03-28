@@ -32,9 +32,9 @@ import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
 import br.ufmg.dees.insane.continuousPointModel.TimoPoint;
 import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.Material;
-import br.ufmg.dees.insane.util.IMatrix;
-import br.ufmg.dees.insane.util.IPoint3d;
-import br.ufmg.dees.insane.util.IVector;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /** 
  * A class representing OnePointConstModelTest.

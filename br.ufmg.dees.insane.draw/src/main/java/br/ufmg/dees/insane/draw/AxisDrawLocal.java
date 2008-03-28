@@ -35,7 +35,7 @@ import java.util.Iterator;
 import java.util.Vector;
 
 import br.ufmg.dees.insane.commons.view.IView;
-import br.ufmg.dees.insane.util.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * @author Flavio Fonseca, Roque Pitangueira

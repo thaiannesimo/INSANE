@@ -37,8 +37,8 @@ import java.util.ListIterator;
 import java.util.Vector;
 
 import br.ufmg.dees.insane.commons.view.IView;
-import br.ufmg.dees.insane.util.IMatrix;
-import br.ufmg.dees.insane.util.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /**
  * @author Flavio Fonseca, Marco Brugiolo, Roque Pitangueira, Samuel Penna

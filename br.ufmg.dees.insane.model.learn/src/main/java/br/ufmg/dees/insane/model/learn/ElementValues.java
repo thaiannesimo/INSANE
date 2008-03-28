@@ -33,13 +33,13 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
-import br.ufmg.dees.insane.util.IVector;
+import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.pointValues.IntPointValues;
 
 public class ElementValues {
 
-	private Element element;
-	private ArrayList<Vertex> points = new ArrayList<Vertex>();
+	private final Element element;
+	private final ArrayList<Vertex> points = new ArrayList<Vertex>();
 	private int[] equationsNumbers;
 	private IVector displacementsVector;
 

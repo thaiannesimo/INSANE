@@ -30,8 +30,8 @@ import java.util.ListIterator;
 
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.OnePointConstModel;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
-import br.ufmg.dees.insane.util.IMatrix;
-import br.ufmg.dees.insane.util.IVector;
+import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /** 
  * A class representing Thickness Degeneration.

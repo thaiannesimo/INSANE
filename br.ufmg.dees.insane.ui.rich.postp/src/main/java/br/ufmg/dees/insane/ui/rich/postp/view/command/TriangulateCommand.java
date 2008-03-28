@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
 import br.ufmg.dees.insane.ui.rich.postp.controller.PostpController;
-import br.ufmg.dees.insane.util.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * This class is a implementation of the interface Command.

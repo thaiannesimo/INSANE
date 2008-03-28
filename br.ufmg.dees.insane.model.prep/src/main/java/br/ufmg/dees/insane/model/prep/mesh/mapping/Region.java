@@ -28,7 +28,7 @@ package br.ufmg.dees.insane.model.prep.mesh.mapping;
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
-import br.ufmg.dees.insane.util.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * A class representing a region.

@@ -30,7 +30,7 @@ import java.text.NumberFormat;
 import java.util.LinkedList;
 import java.util.Locale;
 
-import br.ufmg.dees.insane.util.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * @author Penna, S.S. Pitangueira, Roque

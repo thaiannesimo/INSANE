@@ -31,9 +31,9 @@ import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.ListIterator;
 
-import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.Arc;
 import br.ufmg.dees.insane.util.geometry.Circle;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * This class represents the HalfEdgeDataStructure.

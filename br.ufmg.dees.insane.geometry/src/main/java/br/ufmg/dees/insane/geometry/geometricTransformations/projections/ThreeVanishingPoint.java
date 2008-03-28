@@ -28,7 +28,7 @@ package br.ufmg.dees.insane.geometry.geometricTransformations.projections;
 
 import java.io.Serializable;
 
-import br.ufmg.dees.insane.util.IMatrix;
+import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /**
  * This class represents a vanish point projection.

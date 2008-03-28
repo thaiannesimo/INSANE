@@ -53,14 +53,11 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
  * drawingArea.setMovedCommand(pl);
  *</pre>
  *
- * @author Penna, Samuel & Pitangueira, Roque
- * @see    DrawingArea#getViewPoint
- * @see    DrawingArea#setShape
- * @see    DrawingArea#mouseMoved
+ * @author Samuel Penna, Roque Pitangueira
  */
 public class PreviewZoomCommand implements Command {
 
-	private InternalInterface parent;
+	private final InternalInterface parent;
 	private Point init;
 
 	/**
@@ -68,7 +65,6 @@ public class PreviewZoomCommand implements Command {
 	 * DrawingArea from parent.
 	 *
 	 * @param   parent The parent JFrame
-	 * @see   Interface#getDrawing
 	 */
 	public PreviewZoomCommand(InternalInterface parent) {
 		this.parent = parent;

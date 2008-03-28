@@ -41,7 +41,7 @@ import br.ufmg.dees.insane.ui.rich.geo.controller.GeoPrepController;
 import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
 import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
-import br.ufmg.dees.insane.util.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * This command is used to select the objects crossed by a line.

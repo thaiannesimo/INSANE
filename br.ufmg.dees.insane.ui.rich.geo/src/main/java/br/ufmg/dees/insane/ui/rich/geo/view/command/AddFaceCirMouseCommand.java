@@ -48,9 +48,9 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.ui.rich.geo.controller.GeoPrepController;
 import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
 import br.ufmg.dees.insane.ui.rich.geo.view.dialog.DrawCircleDialog;
-import br.ufmg.dees.insane.util.IPoint3d;
 import br.ufmg.dees.insane.util.geometry.Circle;
 import br.ufmg.dees.insane.util.geometry.Curve;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * A command to add circular face using the mouse to enter data.

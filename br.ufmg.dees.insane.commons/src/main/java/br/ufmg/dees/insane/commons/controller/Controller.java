@@ -35,7 +35,7 @@ import java.util.List;
 
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.util.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * A abstract class defining a model controller.

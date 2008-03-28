@@ -30,8 +30,8 @@ import java.util.ArrayList;
 
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.model.prep.mesh.load.MeshPointLoad;
-import br.ufmg.dees.insane.util.IPoint3d;
-import br.ufmg.dees.insane.util.IVector;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /**
  * The class parser point load values.

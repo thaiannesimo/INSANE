@@ -27,7 +27,8 @@ package br.ufmg.dees.insane.model.prep.mesh.mapping;
 
 import java.awt.geom.Point2D;
 import java.util.ArrayList;
-import br.ufmg.dees.insane.util.IPoint3d;
+
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * A class to represents a BilinearToSerenQ Mapping.

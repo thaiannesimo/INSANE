@@ -59,7 +59,7 @@ import br.ufmg.dees.insane.model.postp.PointModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.parser.FemModelToPostpModel;
 import br.ufmg.dees.insane.persistence.Persistence;
-import br.ufmg.dees.insane.util.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /** 
  * A class representing postpPersistenceAsXML.

@@ -29,7 +29,7 @@ import java.awt.Graphics2D;
 import java.awt.Point;
 
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
-import br.ufmg.dees.insane.util.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * An auxiliar interface for the controller classes of the insane system.

@@ -25,7 +25,7 @@
  */
 package br.ufmg.dees.insane.solution.iterativeStrategy;
 
-import br.ufmg.dees.insane.util.IVector;
+import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /** 
  * A class defining an Update Orthogonal Arc Length Control.

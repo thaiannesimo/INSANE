@@ -29,7 +29,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import junit.framework.TestCase;
-import br.ufmg.dees.insane.util.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.xyplot.model.Axis;
 import br.ufmg.dees.insane.xyplot.model.ISequence;
 import br.ufmg.dees.insane.xyplot.model.XYPlot;

@@ -84,11 +84,11 @@ import br.ufmg.dees.insane.ui.rich.mesh.mappingLoad.MeshParserElementAreaValue;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
-import br.ufmg.dees.insane.util.IMatrix;
-import br.ufmg.dees.insane.util.IPoint3d;
-import br.ufmg.dees.insane.util.IValue;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
+import br.ufmg.dees.insane.util.scalarFunction.IValue;
 
 /** This class represents a dialog to set area loads at elements.
  * @author Ferreira, Reginaldo & Pitangueira, Roque

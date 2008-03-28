@@ -25,7 +25,7 @@
  */
 package br.ufmg.dees.insane.model.femModel.shape;
 
-import br.ufmg.dees.insane.util.IMatrix;
+import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /**
  * Class representing a colocation.

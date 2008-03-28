@@ -38,8 +38,8 @@ import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.ElementLoadDraw;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
-import br.ufmg.dees.insane.util.IPoint3d;
-import br.ufmg.dees.insane.util.IValue;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.scalarFunction.IValue;
 
 /**
  * The class compose the element values.

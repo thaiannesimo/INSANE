@@ -30,7 +30,7 @@ import java.awt.Point;
 import br.ufmg.dees.insane.commons.view.InternalInterface;
 import br.ufmg.dees.insane.geometry.geometricTransformations.transformations.RotationInZ;
 import br.ufmg.dees.insane.geometry.geometricTransformations.transformations.Translation;
-import br.ufmg.dees.insane.util.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * Command which prepares the Interface to receive data to add lines.

@@ -45,8 +45,8 @@ import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.geometry.geometricTransformations.transformations.RotationInX;
 import br.ufmg.dees.insane.geometry.geometricTransformations.transformations.RotationInY;
 import br.ufmg.dees.insane.geometry.geometricTransformations.transformations.RotationInZ;
-import br.ufmg.dees.insane.util.IMatrix;
-import br.ufmg.dees.insane.util.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /**
  * @author Flavio Fonseca, Roque Pitangueira, Samuel Penna, Reginaldo Ferreira

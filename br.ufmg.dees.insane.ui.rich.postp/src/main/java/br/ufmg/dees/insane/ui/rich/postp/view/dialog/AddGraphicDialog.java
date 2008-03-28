@@ -60,7 +60,7 @@ import br.ufmg.dees.insane.model.postp.PointModel;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
-import br.ufmg.dees.insane.util.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.xyplot.model.Axis;
 import br.ufmg.dees.insane.xyplot.model.ISequence;
 import br.ufmg.dees.insane.xyplot.model.XYPlot;

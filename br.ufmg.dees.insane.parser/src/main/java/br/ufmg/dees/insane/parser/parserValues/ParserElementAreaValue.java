@@ -32,7 +32,7 @@ import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.load.ElementLoad;
 import br.ufmg.dees.insane.model.femModel.shape.NCSTriangular;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
-import br.ufmg.dees.insane.util.IVector;
+import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /**
  * The class parser area element values from information of an element to an array of double

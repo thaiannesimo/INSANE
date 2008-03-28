@@ -34,8 +34,8 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModelP
 import br.ufmg.dees.insane.materialMedia.material.MicroplaneDamageMaterial;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MicroplaneMaterialPoint;
-import br.ufmg.dees.insane.util.IMatrix;
-import br.ufmg.dees.insane.util.IVector;
+import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /**
  * @author Jamile Fuina, Roque Pitangueira

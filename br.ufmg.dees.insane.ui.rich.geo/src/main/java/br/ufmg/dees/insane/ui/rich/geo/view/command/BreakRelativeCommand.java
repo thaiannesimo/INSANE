@@ -53,7 +53,7 @@ import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
 import br.ufmg.dees.insane.ui.rich.geo.view.dialog.BreakAtDialog;
 import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.auxiliar.FaceTools;
-import br.ufmg.dees.insane.util.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /** This command breaks an edge with a relative distance.
  * @author Ferreira, Reginaldo & Pitangueira, Roque

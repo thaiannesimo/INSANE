@@ -31,7 +31,7 @@ import java.util.ArrayList;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.model.prep.mesh.load.MeshElementLoad;
-import br.ufmg.dees.insane.util.IVector;
+import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /**
  * The class parser volume element values from information of an element to an array of double

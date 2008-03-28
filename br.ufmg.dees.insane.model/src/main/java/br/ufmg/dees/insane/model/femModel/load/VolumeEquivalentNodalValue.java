@@ -28,7 +28,7 @@ package br.ufmg.dees.insane.model.femModel.load;
 import java.util.ListIterator;
 
 import br.ufmg.dees.insane.model.femModel.element.Element;
-import br.ufmg.dees.insane.util.IMatrix;
+import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /**
  * A class to obtain the equivalente nodal values associated with a dual value prescribed in a volume of an element.

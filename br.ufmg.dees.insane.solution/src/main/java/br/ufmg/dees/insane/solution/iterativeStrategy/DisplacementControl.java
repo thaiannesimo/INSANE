@@ -29,7 +29,7 @@ import java.io.Serializable;
 
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.solution.step.Step;
-import br.ufmg.dees.insane.util.IVector;
+import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 
 /** 

@@ -28,7 +28,7 @@ package br.ufmg.dees.insane.geometry.geometricTransformations.transformations;
 
 import java.io.Serializable;
 
-import br.ufmg.dees.insane.util.IMatrix;
+import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /**
  * The class represents a shear tranformation.

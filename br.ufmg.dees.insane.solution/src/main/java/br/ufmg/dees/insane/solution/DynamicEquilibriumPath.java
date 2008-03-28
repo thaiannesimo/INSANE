@@ -27,8 +27,8 @@ package br.ufmg.dees.insane.solution;
 
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.model.femModel.load.LoadCombination;
-import br.ufmg.dees.insane.util.IMatrix;
-import br.ufmg.dees.insane.util.IVector;
+import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /** 
  * A class defining a Dynamic Equilibrium Path.

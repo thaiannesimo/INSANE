@@ -42,7 +42,7 @@ import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.MarkDraw;
 import br.ufmg.dees.insane.draw.StringDraw;
 import br.ufmg.dees.insane.draw.XYPlotAxisDraw;
-import br.ufmg.dees.insane.util.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.xyplot.model.Axis;
 import br.ufmg.dees.insane.xyplot.view.XYPlotView;
 import br.ufmg.dees.insane.xyplot.view.XYPlotViewState;

@@ -66,7 +66,7 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.MappingDialog;
 import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.MappingTriLinearDialog;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.auxiliar.FaceTools;
-import br.ufmg.dees.insane.util.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * This command applies a type of mapping at a region.

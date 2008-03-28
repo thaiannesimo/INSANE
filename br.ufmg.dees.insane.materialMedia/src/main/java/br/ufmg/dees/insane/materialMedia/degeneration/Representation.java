@@ -30,7 +30,7 @@ import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
-import br.ufmg.dees.insane.util.INaturalCoords;
+import br.ufmg.dees.insane.util.geometry.INaturalCoords;
 
 /**
  * A class representing MaterialPoint.

@@ -27,8 +27,6 @@ package br.ufmg.dees.insane.util.geometry;
 
 import java.io.Serializable;
 
-import br.ufmg.dees.insane.util.IPoint3d;
-
 /**
  * A class representing a cubic curve.
  * @author Reginaldo Ferreira, Roque Pitangueira

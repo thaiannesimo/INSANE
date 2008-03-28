@@ -25,7 +25,7 @@
  */
 package br.ufmg.dees.insane.solution;
 
-import br.ufmg.dees.insane.util.IVector;
+import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /**
  * A class representing a modal solution by displacement superposition.

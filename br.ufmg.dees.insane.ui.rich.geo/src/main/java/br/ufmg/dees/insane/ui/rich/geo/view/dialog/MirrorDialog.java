@@ -34,7 +34,7 @@ import br.ufmg.dees.insane.geometry.geometricTransformations.transformations.Ref
 import br.ufmg.dees.insane.geometry.geometricTransformations.transformations.ReflexionPlaneYZ;
 import br.ufmg.dees.insane.geometry.geometricTransformations.transformations.Transformation;
 import br.ufmg.dees.insane.geometry.geometricTransformations.transformations.Translation;
-import br.ufmg.dees.insane.util.IMatrix;
+import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /**
  * A dialog to Mirror Commnad  <br>

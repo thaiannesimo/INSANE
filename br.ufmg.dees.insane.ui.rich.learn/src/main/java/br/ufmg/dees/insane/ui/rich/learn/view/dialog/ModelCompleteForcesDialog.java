@@ -39,8 +39,8 @@ import br.ufmg.dees.insane.commons.dialogs.TabbedDialog;
 import br.ufmg.dees.insane.commons.view.MatrixPanel;
 import br.ufmg.dees.insane.ui.rich.learn.auxiliary.HypothesisPanel;
 import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
-import br.ufmg.dees.insane.util.IVector;
-import br.ufmg.dees.insane.util.MismatchedSizeException;
+import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.linearAlgebra.MismatchedSizeException;
 
 /**
  * ModelCompleteForcesDialog is a class that displays a dialog.

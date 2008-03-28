@@ -23,11 +23,13 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-package br.ufmg.dees.insane.util;
+package br.ufmg.dees.insane.util.geometry;
 
 import java.awt.Point;
 import java.awt.geom.Point2D;
 import java.io.Serializable;
+
+import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /**A 3 element point that is represented by double precision floating point x,y,z coordinates.
  * @author Fonseca, Flavio & Pitangueira, Roque

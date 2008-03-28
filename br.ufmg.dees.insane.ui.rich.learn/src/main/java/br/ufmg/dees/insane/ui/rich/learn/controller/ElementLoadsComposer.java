@@ -49,10 +49,10 @@ import br.ufmg.dees.insane.model.learn.LearnModel;
 import br.ufmg.dees.insane.parser.parserValues.ParserElementAreaValue;
 import br.ufmg.dees.insane.parser.parserValues.ParserElementLineValue;
 import br.ufmg.dees.insane.parser.parserValues.ParserElementVolumeValue;
-import br.ufmg.dees.insane.util.IMatrix;
-import br.ufmg.dees.insane.util.IPoint3d;
-import br.ufmg.dees.insane.util.IValue;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
+import br.ufmg.dees.insane.util.scalarFunction.IValue;
 
 /**
  * ElementLoadsComposer is a class responsible to compose the elements loads.

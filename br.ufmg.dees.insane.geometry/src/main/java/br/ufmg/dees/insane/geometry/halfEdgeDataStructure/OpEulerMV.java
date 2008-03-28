@@ -28,7 +28,7 @@ package br.ufmg.dees.insane.geometry.halfEdgeDataStructure;
 import java.awt.geom.Point2D;
 import java.util.ListIterator;
 
-import br.ufmg.dees.insane.util.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * This class represents the Euler operator MVFS (Make Vertex, Face, SubdivPlanar).

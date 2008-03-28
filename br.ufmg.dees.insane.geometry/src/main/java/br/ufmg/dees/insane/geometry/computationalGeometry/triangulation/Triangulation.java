@@ -32,7 +32,7 @@ import java.util.LinkedList;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.HalfEdgeDataStructure;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.util.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * @author Penna,S.S. & Pitangueira, Roque
@@ -104,7 +104,7 @@ public class Triangulation {
 	 * Returns the new points after triangulation.
 	 */
 	public void getNewPoints() {
-		//System.out.println("Triangulação");
+		//System.out.println("Triangulaï¿½ï¿½o");
 		for (int i = 0; i < this.delaunay.getTris().size(); i++) {
 			TriangleD t = this.delaunay.getTris().elementAt(i);
 			ArrayList<IPoint3d> triPoints = new ArrayList<IPoint3d>();

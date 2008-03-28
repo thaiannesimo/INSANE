@@ -30,7 +30,7 @@ import java.util.ArrayList;
 import java.util.ListIterator;
 
 import br.ufmg.dees.insane.model.femModel.shape.Shape;
-import br.ufmg.dees.insane.util.IValue;
+import br.ufmg.dees.insane.util.scalarFunction.IValue;
 
 /**
  * A class representing a distributed load.<br>

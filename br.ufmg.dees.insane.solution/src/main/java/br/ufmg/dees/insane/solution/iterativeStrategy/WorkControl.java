@@ -26,7 +26,7 @@
 package br.ufmg.dees.insane.solution.iterativeStrategy;
 
 import br.ufmg.dees.insane.solution.step.Step;
-import br.ufmg.dees.insane.util.IMatrix;
+import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /** 
  * A class defining a Work Control.

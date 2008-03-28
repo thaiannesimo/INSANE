@@ -46,7 +46,7 @@ import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
 import br.ufmg.dees.insane.ui.rich.geo.view.dialog.MoveNodeOrFrameDialog;
 import br.ufmg.dees.insane.ui.rich.prep.view.InquiryView;
 import br.ufmg.dees.insane.ui.rich.prep.view.command.auxiliar.CurveTools;
-import br.ufmg.dees.insane.util.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /** This command is used to move the selected vertex.
  * @author Ferreira, Reginaldo & Pitangueira, Roque

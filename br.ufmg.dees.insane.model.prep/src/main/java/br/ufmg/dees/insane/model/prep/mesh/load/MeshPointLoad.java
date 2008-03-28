@@ -27,7 +27,7 @@ package br.ufmg.dees.insane.model.prep.mesh.load;
 
 import java.io.Serializable;
 
-import br.ufmg.dees.insane.util.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 
 /**

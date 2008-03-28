@@ -55,14 +55,14 @@ import br.ufmg.dees.insane.commons.view.InternalInterface;
  * drawingArea.setMovedCommand(pl);
  *</pre>
  *
- * @author Ferreira Reginaldo &, Fonseca, Flavio & Pitangueira, Roque
+ * @author Flavio Fonseca, Reginaldo Ferreira, Roque Pitangueira
  * @since november 2006
  * @version 16/08/2007
  */
 public class PreviewLineCommand implements Command {
     
-    private InternalInterface intFrame;
-    private DrawingArea da;
+    private final InternalInterface intFrame;
+    private final DrawingArea da;
     private Point ini, fin;
     private Point2D p2d;
     
@@ -73,7 +73,6 @@ public class PreviewLineCommand implements Command {
      * DrawingArea from parent.
      *
      * @param   parent The parent JInternalFrame
-     * @see   InsaneInternalInterface#getDrawing
      */
     public PreviewLineCommand(InternalInterface parent) {
         this.intFrame = parent;

@@ -42,7 +42,7 @@ import br.ufmg.dees.insane.draw.NodalLoadDraw;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.learn.LearnModel;
 import br.ufmg.dees.insane.ui.rich.learn.view.LearnViewState;
-import br.ufmg.dees.insane.util.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.pointValues.PointValues;
 
 /**

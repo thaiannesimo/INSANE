@@ -25,7 +25,7 @@
  */
 package br.ufmg.dees.insane.solution.step;
 
-import br.ufmg.dees.insane.util.IVector;
+import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /**
  * Class representing an Orthogonal Residue Standard Newton-Raphson.

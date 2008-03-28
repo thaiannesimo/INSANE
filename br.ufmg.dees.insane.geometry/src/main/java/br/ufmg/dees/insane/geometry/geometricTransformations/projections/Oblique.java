@@ -26,7 +26,7 @@
 
 package br.ufmg.dees.insane.geometry.geometricTransformations.projections;
 
-import br.ufmg.dees.insane.util.IMatrix;
+import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /**
  * This class represents oblique parallels projection.

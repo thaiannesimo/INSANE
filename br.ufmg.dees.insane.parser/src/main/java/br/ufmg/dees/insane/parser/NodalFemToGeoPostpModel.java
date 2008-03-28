@@ -58,12 +58,12 @@ import br.ufmg.dees.insane.parser.parserValues.ParserElementLineValue;
 import br.ufmg.dees.insane.parser.parserValues.ParserElementPontualValue;
 import br.ufmg.dees.insane.parser.parserValues.ParserElementVolumeValue;
 import br.ufmg.dees.insane.solution.Solution;
-import br.ufmg.dees.insane.util.IMatrix;
-import br.ufmg.dees.insane.util.IPoint3d;
-import br.ufmg.dees.insane.util.IValue;
-import br.ufmg.dees.insane.util.IVector;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.pointValues.PointValues;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
+import br.ufmg.dees.insane.util.scalarFunction.IValue;
 
 /**
  * This class fill a PostpModel from a FemModel.

@@ -30,7 +30,6 @@ import br.ufmg.dees.insane.util.scalarFunction.ConstantFunction;
 import br.ufmg.dees.insane.util.scalarFunction.HarmonicFunction;
 import br.ufmg.dees.insane.util.scalarFunction.RampFunction;
 import br.ufmg.dees.insane.util.scalarFunction.ScalarFunction;
-import br.ufmg.dees.insane.util.scalarFunction.StepFunction;
 
 /**
  * This class represents a dialog to modify the load case.

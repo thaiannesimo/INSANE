@@ -25,7 +25,7 @@
  */
 package br.ufmg.dees.insane.continuousPointModel;
 
-import br.ufmg.dees.insane.util.IMatrix;
+import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /** 
  * A class representing MicroplanePointModel.

@@ -45,7 +45,7 @@ import java.awt.print.Printable;
 
 import javax.swing.JComponent;
 
-import br.ufmg.dees.insane.util.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * @author Flavio Fonseca, Roque Pitangueira

@@ -36,7 +36,7 @@ import java.awt.geom.Point2D;
 import java.text.NumberFormat;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.util.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 
 /**
  * @author Flavio Fonseca, Marco Brugiolo, Roque Pitangueira, Samuel Penna

@@ -31,10 +31,10 @@ import java.util.HashMap;
 import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.material.Material;
-import br.ufmg.dees.insane.util.IPoint3d;
-import br.ufmg.dees.insane.util.IVector;
-import br.ufmg.dees.insane.util.IVolume;
 import br.ufmg.dees.insane.util.geometricProperties.IGeometricPoint;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.IVolume;
+import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /**
  *A class representing MaterialPoint.<p>

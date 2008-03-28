@@ -27,8 +27,8 @@
 package br.ufmg.dees.insane.continuousPointModel;
 
 import junit.framework.TestCase;
-import br.ufmg.dees.insane.util.IMatrix;
-import br.ufmg.dees.insane.util.IVector;
+import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /** 
  * A test of class KirchhoffPlatePoint.

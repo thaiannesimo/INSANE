@@ -28,9 +28,9 @@ package br.ufmg.dees.insane.model.prep.mesh.material;
 import java.io.Serializable;
 import java.util.HashMap;
 
-import br.ufmg.dees.insane.util.IPoint3d;
-import br.ufmg.dees.insane.util.IVolume;
 import br.ufmg.dees.insane.util.geometricProperties.IGeometricPoint;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.IVolume;
 
 /**
  *A class representing MaterialPoint.<p>

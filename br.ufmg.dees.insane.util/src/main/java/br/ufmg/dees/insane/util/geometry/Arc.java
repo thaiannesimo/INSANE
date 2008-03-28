@@ -27,8 +27,7 @@ package br.ufmg.dees.insane.util.geometry;
 
 import java.io.Serializable;
 
-import br.ufmg.dees.insane.util.IPoint3d;
-import br.ufmg.dees.insane.util.IVector;
+import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /**
  * A class representing an arc.

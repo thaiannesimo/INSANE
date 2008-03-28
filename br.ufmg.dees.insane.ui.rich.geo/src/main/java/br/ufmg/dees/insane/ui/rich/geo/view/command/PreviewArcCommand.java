@@ -35,7 +35,7 @@ import javax.swing.JOptionPane;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
-import br.ufmg.dees.insane.util.IVector;
+import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /** This command genarates a previous shape of an arc.
  * @author Ferreira Reginaldo & Pitangueira, Roque

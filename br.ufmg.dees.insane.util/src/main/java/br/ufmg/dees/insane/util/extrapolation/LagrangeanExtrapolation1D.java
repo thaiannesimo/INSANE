@@ -27,8 +27,8 @@ package br.ufmg.dees.insane.util.extrapolation;
 
 import java.util.ArrayList;
 
-import br.ufmg.dees.insane.util.IMatrix;
-import br.ufmg.dees.insane.util.INaturalCoords;
+import br.ufmg.dees.insane.util.geometry.INaturalCoords;
+import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /**
  * The class represents an extrapolation of values in one dimension.

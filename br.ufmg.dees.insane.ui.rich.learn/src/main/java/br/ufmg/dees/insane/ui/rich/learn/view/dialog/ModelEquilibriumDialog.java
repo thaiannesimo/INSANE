@@ -43,8 +43,8 @@ import br.ufmg.dees.insane.commons.view.MatrixPanel;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.ui.rich.learn.auxiliary.HypothesisPanel;
 import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
-import br.ufmg.dees.insane.util.IMatrix;
-import br.ufmg.dees.insane.util.MismatchedSizeException;
+import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearAlgebra.MismatchedSizeException;
 import br.ufmg.dees.insane.util.pointValues.IntPointValues;
 
 /**

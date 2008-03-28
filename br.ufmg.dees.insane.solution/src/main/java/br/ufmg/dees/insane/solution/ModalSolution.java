@@ -25,8 +25,8 @@
  */
 package br.ufmg.dees.insane.solution;
 
-import br.ufmg.dees.insane.util.IVector;
 import br.ufmg.dees.insane.util.eigenvalueSolver.EigenvalueSolver;
+import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /** 
  * An interface defining a modal solution.

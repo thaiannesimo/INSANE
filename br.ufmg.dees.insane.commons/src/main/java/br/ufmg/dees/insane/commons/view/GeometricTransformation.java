@@ -29,7 +29,7 @@ import java.io.Serializable;
 
 import br.ufmg.dees.insane.geometry.geometricTransformations.GeneralTransform;
 import br.ufmg.dees.insane.geometry.geometricTransformations.GeoTransform;
-import br.ufmg.dees.insane.util.IMatrix;
+import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /**
  * A class representing the state of the model.

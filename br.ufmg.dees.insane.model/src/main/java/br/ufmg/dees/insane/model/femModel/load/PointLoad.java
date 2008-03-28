@@ -25,7 +25,7 @@
  */
 package br.ufmg.dees.insane.model.femModel.load;
 
-import br.ufmg.dees.insane.util.IPoint3d;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 
 
