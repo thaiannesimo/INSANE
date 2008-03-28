@@ -196,20 +196,22 @@ public class LearnController extends Controller {
 			Vertex vertex = new Vertex();
 			if (this.getSelections().get(j) instanceof Node) {
 				for (int i = 0; i < element.getIncidence().size(); i++) {
-					if (element.getIncidence().get(i).equals(this.getSelections().get(j))) {
+					if (element.getIncidence().get(i).getNode().equals(this.getSelections().get(j))) {
 						vertex.setCoords(element.getNaturalCoords(((Node) this.getSelections().get(j)).getPoint()));
 						vertex.setId("Node " + ((Node) this.getSelections().get(j)).getLabel());
+						vertexSelection.add(vertex);
 						break;
 					}
 				}
 			} else if (element.getDegenerations().contains(this.getSelection().get(j))) {
 				vertex.setCoords(((Degeneration) this.getSelections().get(j)).getRepresentation().getNaturalcoords().toDouble());
 				vertex.setId("Gauss " + ((Degeneration) this.getSelections().get(j)).getLabel());
-			} else if (learnModel.getElementValues(element).getPoints().contains(this.getSelection().get(j))) {
+				vertexSelection.add(vertex);
+			} else if (learnModel.getInteractiveData().getElementValues(element).getPoints().contains(this.getSelection().get(j))) {
 				vertex.setCoords(element.getNaturalCoords(((Vertex) this.getSelections().get(j)).getCoords()));
 				vertex.setId(((Vertex) this.getSelections().get(j)).getId());
+				vertexSelection.add(vertex);
 			}
-			vertexSelection.add(vertex);
 		}
 		return vertexSelection;
 	}
@@ -268,7 +270,7 @@ public class LearnController extends Controller {
 	public void addPoint(Vertex point) {
 		ArrayList<Element> elements = containsElements(point.getCoords());
 		for (int i = 0; i < elements.size(); i++) {
-			learnModel.getElementValues(elements.get(i)).addPoint(point);
+			learnModel.getInteractiveData().getElementValues(elements.get(i)).addPoint(point);
 		}
 	}
 
@@ -279,7 +281,7 @@ public class LearnController extends Controller {
 	public void removePoint(Vertex point) {
 		ArrayList<Element> elements = containsElements(point.getCoords());
 		for (int i = 0; i < elements.size(); i++) {
-			learnModel.getElementValues(elements.get(i)).removePoint(point);
+			learnModel.getInteractiveData().getElementValues(elements.get(i)).removePoint(point);
 		}
 	}
 

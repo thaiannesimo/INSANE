@@ -163,7 +163,7 @@ public class ReportDialog extends JDialog implements ActionListener {
 		elementsIt = parent.getLearnModel().getFemModel().getElementsList().iterator();
 		while (elementsIt.hasNext()) {
 			Element element = elementsIt.next();
-			ListIterator<Vertex> pointsIt = parent.getLearnModel().getElementValues(element).getPoints().listIterator();
+			ListIterator<Vertex> pointsIt = parent.getLearnModel().getInteractiveData().getElementValues(element).getPoints().listIterator();
 			while (pointsIt.hasNext()) {
 				Vertex point = pointsIt.next();
 				pointsShowListModel.addElement(point.getId());

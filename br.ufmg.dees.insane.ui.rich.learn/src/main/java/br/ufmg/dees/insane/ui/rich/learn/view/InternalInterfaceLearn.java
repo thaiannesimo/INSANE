@@ -84,6 +84,7 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.model.femModel.element.FrameElement;
 import br.ufmg.dees.insane.model.learn.LearnModel;
+import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.ui.rich.learn.controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.view.command.CancelCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.command.HelpCommand;
@@ -142,6 +143,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 
 	private static final long serialVersionUID = 1L;
 
+	private Solution solution;
 	private LearnModel learnModel;
 	private LearnView view = new LearnView(this);
 	private final InsaneProperties properties = new InsaneProperties();
@@ -1280,7 +1282,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		initMenuLoadCombination();
 		menuLoadCombination.setMinimumSize(new Dimension(84, 30));
 		menuLoadCombination.setText(learnModel.getFemModel().getLoadCombinationsList().get(0).getLabel());
-		learnModel.getSolution().setLoadCombination(learnModel.getFemModel().getLoadCombination(learnModel.getFemModel().getLoadCombinationsList().get(0).getLabel()));
+		this.solution.setLoadCombination(learnModel.getFemModel().getLoadCombination(learnModel.getFemModel().getLoadCombinationsList().get(0).getLabel()));
 		learnModel.getAssembler().addLoading(learnModel.getFemModel().getLoadCombination(learnModel.getAssembler().getModel().getLoadCombinationsList().get(0).getLabel()));
 
 		toolBarLoadCombinations.add(btnLoadCombination);
@@ -1584,7 +1586,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 			JMenuItem menuItemLoadCombination = new JMenuItem(learnModel.getFemModel().getLoadCombinationsList().get(i).getLabel());
 			menuItemLoadCombination.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
-					learnModel.getSolution().setLoadCombination(learnModel.getFemModel().getLoadCombination(((JMenuItem) e.getSource()).getText()));
+					solution.setLoadCombination(learnModel.getFemModel().getLoadCombination(((JMenuItem) e.getSource()).getText()));
 					menuLoadCombination.setText(((JMenuItem) e.getSource()).getText());
 					setSolved(false);
 					view.getController().compose();
@@ -1601,6 +1603,14 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	 */
 	public double getAngIncr() {
 		return angIncrField.getValue();
+	}
+	
+	/**
+	 * Return the solution.
+	 * @return solution The solution
+	 */
+	public Solution getSolution() {
+		return solution;
 	}
 
 	/** Updates the status for the itemMenu Undo/Redo. */

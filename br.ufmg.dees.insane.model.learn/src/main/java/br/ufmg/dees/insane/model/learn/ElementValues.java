@@ -27,28 +27,68 @@
 package br.ufmg.dees.insane.model.learn;
 
 import java.util.ArrayList;
+import java.util.ListIterator;
 
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.femModel.element.Element;
+import br.ufmg.dees.insane.model.femModel.node.ElementNode;
+import br.ufmg.dees.insane.model.femModel.node.Node;
+import br.ufmg.dees.insane.util.IVector;
+import br.ufmg.dees.insane.util.pointValues.IntPointValues;
 
 public class ElementValues {
-	
+
 	private Element element;
 	private ArrayList<Vertex> points = new ArrayList<Vertex>();
-	
+	private int[] equationsNumbers;
+	private IVector displacementsVector;
+
 	public ElementValues(Element element) {
 		this.element = element;
+		initEquationsNumbers();
+		initDisplacements();
 	}
 	
+	private void initEquationsNumbers() {
+		equationsNumbers = new int[element.getIncidence().size() * element.getIncidence().get(0).getNumberOfDegreesOfFreedom()];
+		ListIterator<ElementNode> incidenceIt = element.getIncidence().listIterator();
+		int count = 0;
+		while (incidenceIt.hasNext()) {
+			Node node = incidenceIt.next().getNode();
+			IntPointValues equations = (IntPointValues) node.getNodeValues(Node.EQUATIONS);
+			for (int i = 0; i < equations.getSize(); i++) {
+				equationsNumbers[count] = equations.getIntPointValue(i);
+				count++;
+			}
+		}
+	}
+	
+	private void initDisplacements() {
+		displacementsVector = new IVector(element.getIncidence().size() * element.getIncidence().get(0).getNumberOfDegreesOfFreedom());
+		displacementsVector.zero();
+	}
+
 	public void removePoint(Vertex point) {
 		points.remove(point);
 	}
-	
+
 	public void addPoint(Vertex point) {
 		points.add(point);
 	}
-	
+
 	public ArrayList<Vertex> getPoints() {
 		return points;
+	}
+
+	public int[] getEquationsNumbers() {
+		return equationsNumbers;
+	}
+	
+	public void setDisplacementsVector(IVector displacementsVector) {
+		this.displacementsVector = displacementsVector;
+	}
+	
+	public IVector getDisplacementsVector() {
+		return displacementsVector;
 	}
 }

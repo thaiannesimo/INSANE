@@ -58,7 +58,7 @@ public class SolutionCommand implements Command {
 		((InsaneInterface) parent.getOwner()).getStatusBar().addText(bundle.getString("uiMsgProcessing"));
 		long startTime = System.currentTimeMillis();
 		try {
-			parent.getLearnModel().getSolution().execute();
+			parent.getSolution().execute();
 		} catch (Exception e) {
 			System.out.println("Exception occurred: " + e.getClass());
 		}

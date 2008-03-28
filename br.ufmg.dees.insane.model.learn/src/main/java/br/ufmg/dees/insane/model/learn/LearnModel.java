@@ -27,13 +27,9 @@
 package br.ufmg.dees.insane.model.learn;
 
 import java.io.Serializable;
-import java.util.HashMap;
-import java.util.ListIterator;
 
 import br.ufmg.dees.insane.assembler.FemAssembler;
 import br.ufmg.dees.insane.model.femModel.FemModel;
-import br.ufmg.dees.insane.model.femModel.element.Element;
-import br.ufmg.dees.insane.solution.Solution;
 
 /**
  * This class represent the structures of the Learn Model.
@@ -43,28 +39,14 @@ import br.ufmg.dees.insane.solution.Solution;
 public class LearnModel implements Serializable {
 
 	private static final long serialVersionUID = 1L;
-	private Solution solution;
 	private FemModel femModel;
 	private FemAssembler femAssembler;
-	private HashMap<Element, ElementValues> elementMap;
+	private InteractiveData interactiveData;
 	
-	public LearnModel(Solution solution) {
-		this.solution = solution;
-		this.femModel = (FemModel) solution.getAssembler().getModel();
-		this.femAssembler = (FemAssembler) solution.getAssembler();
-		initElementMap();
-	}
-	
-	private void initElementMap() {
-		ListIterator<Element> elmIt = femModel.getElementsList().listIterator();
-		while (elmIt.hasNext()) {
-			Element element = elmIt.next();
-			elementMap.put(element, new ElementValues(element));
-		}
-	}
-	
-	public ElementValues getElementValues(Element element) {
-		return  elementMap.get(element);
+	public LearnModel(FemModel femModel, FemAssembler femAssembler) {
+		this.femModel = femModel;
+		this.femAssembler = femAssembler;
+		this.interactiveData = new InteractiveData(this);
 	}
 	
 	public FemModel getFemModel() {
@@ -75,7 +57,7 @@ public class LearnModel implements Serializable {
 		return femAssembler;
 	}
 	
-	public Solution getSolution() {
-		return solution;
+	public InteractiveData getInteractiveData() {
+		return interactiveData;
 	}
 }

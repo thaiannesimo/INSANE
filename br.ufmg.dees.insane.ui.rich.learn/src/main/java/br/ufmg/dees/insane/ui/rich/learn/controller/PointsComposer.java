@@ -76,7 +76,7 @@ public class PointsComposer implements Composable {
 		ListIterator<Element> elmIt = learnModel.getFemModel().getElementsList().listIterator();
 		while (elmIt.hasNext()) {
 			Element element = elmIt.next();
-			ListIterator<Vertex> pointsIt = learnModel.getElementValues(element).getPoints().listIterator();
+			ListIterator<Vertex> pointsIt = learnModel.getInteractiveData().getElementValues(element).getPoints().listIterator();
 			while (pointsIt.hasNext()) {
 				Vertex point = pointsIt.next();
 				

@@ -30,7 +30,6 @@ import java.io.File;
 
 import javax.swing.JFileChooser;
 
-import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.assembler.FemAssembler;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
@@ -91,11 +90,11 @@ public class ImportLearnCommand implements Command {
 			} 
 
 			FemModel model = (FemModel) persistence.getModel(); 
-			Assembler a = new FemAssembler(); 
+			FemAssembler a = new FemAssembler(); 
 			Solution solution = persistence.getSolution();
 			a.setModel(model); 
 			solution.setAssembler(a);
-			InternalInterfaceLearn intFrame = new InternalInterfaceLearn(new LearnModel(solution)); 
+			InternalInterfaceLearn intFrame = new InternalInterfaceLearn(new LearnModel(model, a)); 
 			intFrame.getView().getViewState().setPath(fileChooser.getSelectedFile().getPath());
 			intFrame.getView().getViewState().setName(fileChooser.getSelectedFile().getName());
 			intFrame.setTitle(fileChooser.getSelectedFile().getName().replaceAll(".learn", ""));
