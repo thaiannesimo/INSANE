@@ -58,7 +58,7 @@ import javax.swing.event.ChangeListener;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
-import br.ufmg.dees.insane.model.prep.mesh.tools.MeshAnalysisModel;
+import br.ufmg.dees.insane.model.prep.mesh.analysis.MeshAnalysisModel;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 import br.ufmg.dees.insane.util.pointValues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
@@ -236,7 +236,6 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
     	MeshAnalysisModel mam = new MeshAnalysisModel(bundle);
     	mam.makeAnalysis(meshModel.getGlobalAnalysisModel());
     	boolean[] enableKey = mam.getNodeAttrField();
-    	System.out.println("enableKey=" + enableKey);
 		
 		this.setTitle(bundle.getString("dlgNodeAttr_msg0") + "  /  " + bundle.getString("dlgAnalysis_msg0") + ":  " + meshModel.getGlobalAnalysisModel());
 

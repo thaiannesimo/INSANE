@@ -729,7 +729,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgLoading_msg22", "Load Case"},
 		{"dlgLoading_msg23", "Combination / Load Case"},
 		{"dlgLoading_msg24", "Function Type"},
-		{"dlgLoading_msg25", "Constante"},
+		{"dlgLoading_msg25", "Constant"},
 		{"dlgLoading_msg26", "Harmonic"},
 		{"dlgLoading_msg27", "Ramp"},
 		{"dlgLoading_msg28", "Step"},
@@ -974,8 +974,8 @@ public class UiRichPrep extends ListResourceBundle {
         {"cmdSelect_msg31", "There aren't selected objects."},
         {"cmdSelect_msg32", "Select one region for mapping."},
         {"cmdSelect_msg33", "Select one region for triangulation."},
-		{"cmdSelect_msg34", "Select one Triangular or Quadrilateral region" +
-				          "\nthat has at least one vertex by side."},
+		{"cmdSelect_msg34", "Select one Triangular or Quadrilateral region"
+				          + "\nthat has at least one vertex by side."},
 		{"cmdSelect_msg35", "Select one T3 or Q4 element for triangulation."},
         
         

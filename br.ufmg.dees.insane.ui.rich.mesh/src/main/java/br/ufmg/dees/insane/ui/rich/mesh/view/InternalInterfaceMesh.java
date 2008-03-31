@@ -96,7 +96,7 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.command.FramedPointLoadsCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.HideSelectedCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.InquiryCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ListElementsCommand;
-import br.ufmg.dees.insane.ui.rich.mesh.view.command.MakeMesh;
+import br.ufmg.dees.insane.ui.rich.mesh.view.command.MakeAutomaticMesh;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.MakeBoundaryCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.MakeFemModelCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.MeshModelListCommand;
@@ -219,7 +219,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	private Command				cmdMappingTrilinear		= new SetMappingTrilinearCommand(this);
 	private Command				cmdMappingBilinear		= new SetMappingBilinearCommand(this);
 	private Command				cmdMakeBoundary			= new MakeBoundaryCommand(this);
-	private Command				cmdMakeAllBoundaries	= new MakeMesh(this);
+	private Command				cmdMakeAllBoundaries	= new MakeAutomaticMesh(this);
 	private Command				cmdDelBoundary			= new RemoveBoundaryCommand(this);
 	private Command				cmdDelete				= new DeleteCommand(this);
 	private Command				cmdTriangulate			= new TriangulateCommand(this);

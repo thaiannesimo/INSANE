@@ -54,7 +54,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
  * @since 03/12/2007
  * @version 05/12/2007
  */
-public class MakeMesh implements Command, Cloneable {
+public class MakeAutomaticMesh implements Command, Cloneable {
 	
     private InternalInterfaceMesh intFrame;
     private InsaneInterface frame;
@@ -65,6 +65,7 @@ public class MakeMesh implements Command, Cloneable {
     private MeshPrepModel meshModel;
     private DrawingArea da;
     private ResourceBundle bundle;
+    //private ArrayList<Face> regionList;
     private Face region;
     private HalfEdgeDataStructure dataStructure;
     
@@ -74,7 +75,7 @@ public class MakeMesh implements Command, Cloneable {
      * The default constructor.
      * @param parent The InternalInterfaceMesh.
      */
-    public MakeMesh(InternalInterfaceMesh parent) {
+    public MakeAutomaticMesh(InternalInterfaceMesh parent) {
         this.intFrame = parent;
     }
 	
@@ -91,6 +92,7 @@ public class MakeMesh implements Command, Cloneable {
     	this.dataStructure = meshModel.getDataStructure();
     	this.selected  = new ArrayList<Object>();
     	this.region = null;
+    	//this.regionList = new ArrayList<Face>();
     	
     	int nBondary = meshModel.getBoundaryList().size();
     	
@@ -106,6 +108,7 @@ public class MakeMesh implements Command, Cloneable {
         				Face face = (Face) obj;
         				String faceType = (String) face.getValue("FACETYPE");
         				if (faceType.equalsIgnoreCase("AREA")) {
+        					//regionList.add(face);
         					region = face;
         					i = selected.size();
         				}
@@ -117,50 +120,49 @@ public class MakeMesh implements Command, Cloneable {
     		
     		if (region != null) {
     			
-        		ArrayList<Vertex> cornerVertex = (ArrayList<Vertex>) region.getValue("CORNER_VERTEX");
-        		if (cornerVertex != null) {
-            		
-        			ArrayList<String> incidence = (ArrayList<String>) region.getValue("INCIDENCE");
-            		if (incidence.size() >= 6) {
+    			ArrayList<Vertex> cornerVertex = (ArrayList<Vertex>) region.getValue("CORNER_VERTEX");
+    			if (cornerVertex != null) {
 
-            			boundaryList = new ArrayList<Boundary>(); 
-            			for (int i = 0; i < cornerVertex.size(); i++) {
-            				Vertex v1 = cornerVertex.get(i);
-            				Vertex v2 = null;
-            				if (i == cornerVertex.size() - 1) {
-                				v2 = cornerVertex.get(0);
-            				} else {
-                				v2 = cornerVertex.get(i + 1);
-            				}
-            				if (v1 != v2) {
-                				System.out.println("Criando boundary entre V" + v1.getId() + " e V" + v2.getId());
-                				newBoundary = new Boundary();
-                				this.makeBoundaryBetweenVertex(v1, v2);
-                    			boundaryList.add(newBoundary);
-                    			meshModel.addBoundary(newBoundary);
-            				}
-            			}
+    				ArrayList<String> incidence = (ArrayList<String>) region.getValue("INCIDENCE");
+    				if (incidence.size() >= 6) {
 
-            			controller.getMeshModel().update();
-            			frame.addToUndo((Command) this.clone());
+    					boundaryList = new ArrayList<Boundary>(); 
+    					for (int j = 0; j < cornerVertex.size(); j++) {
+    						Vertex v1 = cornerVertex.get(j);
+    						Vertex v2 = null;
+    						if (j == cornerVertex.size() - 1) {
+    							v2 = cornerVertex.get(0);
+    						} else {
+    							v2 = cornerVertex.get(j + 1);
+    						}
+    						if (v1 != v2) {
+    							System.out.println("Criando boundary entre V" + v1.getId() + " e V" + v2.getId());
+    							newBoundary = new Boundary();
+    							this.makeBoundaryBetweenVertex(v1, v2);
+    							boundaryList.add(newBoundary);
+    							meshModel.addBoundary(newBoundary);
+    						}
+    					}
 
-            			// Making the mapping
-            			this.apllyMapping();
-            		
-            		} else { // end of >> if (incidence.size() >= 6)
-            			String msg = bundle.getString("cmdSelect_msg34");
-            			JOptionPane.showMessageDialog(frame, msg, bundle.getString("dlgInfoMsg"), JOptionPane.INFORMATION_MESSAGE);
-            			controller.deSelectAll();
-            			da.repaint();
-            		}
-            		
-        		} else { // end of >> if (cornerVertex != null)
-        			String msg = bundle.getString("cmdMakeRegion_msg9");
-        			JOptionPane.showMessageDialog(frame, msg, bundle.getString("dlgInfoMsg"), JOptionPane.INFORMATION_MESSAGE);
-        			controller.deSelectAll();
-        			da.repaint();
-        		}
-        		
+    					controller.getMeshModel().update();
+    					frame.addToUndo((Command) this.clone());
+
+    					// Making the mapping
+    					this.apllyMapping();
+
+    				} else { // end of >> if (incidence.size() >= 6)
+    					String msg = bundle.getString("cmdSelect_msg34");
+    					JOptionPane.showMessageDialog(frame, msg, bundle.getString("dlgInfoMsg"), JOptionPane.INFORMATION_MESSAGE);
+    					controller.deSelectAll();
+    					da.repaint();
+    				}
+
+    			} else { // end of >> if (cornerVertex != null)
+    				String msg = bundle.getString("cmdMakeRegion_msg9");
+    				JOptionPane.showMessageDialog(frame, msg, bundle.getString("dlgInfoMsg"), JOptionPane.INFORMATION_MESSAGE);
+    				controller.deSelectAll();
+    				da.repaint();
+    			}
     		} else { // end of >> if (region != null)
     			String msg = bundle.getString("cmdSelect_msg34");
     			JOptionPane.showMessageDialog(frame, msg, bundle.getString("dlgInfoMsg"), JOptionPane.INFORMATION_MESSAGE);
@@ -333,7 +335,7 @@ public class MakeMesh implements Command, Cloneable {
 	/** {@inheritDoc} */
 	public Object clone() {
         try {
-        	MakeMesh cmd = (MakeMesh) super.clone();
+        	MakeAutomaticMesh cmd = (MakeAutomaticMesh) super.clone();
             return cmd;
         } catch (CloneNotSupportedException e) {
             throw new Error("Clonning ERROR - This should never happen!");

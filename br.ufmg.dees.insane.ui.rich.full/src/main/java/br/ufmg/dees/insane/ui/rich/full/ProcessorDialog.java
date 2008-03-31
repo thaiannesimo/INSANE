@@ -137,14 +137,15 @@ public class ProcessorDialog extends JDialog implements ActionListener {
 
     	cmbSolutionType = new JComboBox();
 		cmbSolutionType.addItem("SteadyState");
-		cmbSolutionType.addItem("StaticEquilibriumPath");
-		cmbSolutionType.addItem("ModalVibration");
-		cmbSolutionType.addItem("NewmarkBeta");
-		cmbSolutionType.addItem("CentralDifference");
-		cmbSolutionType.addItem("WilsonTheta");
-		cmbSolutionType.addItem("AccelerationSuperposition");
-		cmbSolutionType.addItem("DisplacementSuperposition");
+//		cmbSolutionType.addItem("StaticEquilibriumPath");
+//		cmbSolutionType.addItem("ModalVibration");
+//		cmbSolutionType.addItem("NewmarkBeta");
+//		cmbSolutionType.addItem("CentralDifference");
+//		cmbSolutionType.addItem("WilsonTheta");
+//		cmbSolutionType.addItem("AccelerationSuperposition");
+//		cmbSolutionType.addItem("DisplacementSuperposition");
 		cmbSolutionType.setSelectedItem("SteadyState");
+		
 		this.setDimensionComponent(cmbSolutionType, dimComboBox);
 
 		solutionTypePanel.add(cmbSolutionType);

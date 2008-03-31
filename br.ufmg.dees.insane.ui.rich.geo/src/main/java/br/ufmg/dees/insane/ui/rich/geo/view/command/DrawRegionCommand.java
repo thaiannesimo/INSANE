@@ -94,7 +94,7 @@ public class DrawRegionCommand implements Command, Cloneable {
 		if (!selected.isEmpty() && (selected.size() >= 3)) {
 			this.putEdgesInOrder();
 
-			if ((edgeSortedList.size() >= 3) && (closedPolygon == true)) {
+			if ((edgeSortedList.size() >= 3) && (closedPolygon)) {
 				this.makeTheFace();
 			} else {
 				String msg = bundle.getString("cmdFace_msg3");

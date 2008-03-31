@@ -85,7 +85,7 @@ public class MeshPrepModel extends PrepModel implements Serializable {
 	/** The default constructor. */
 	public MeshPrepModel() {
 	}
-
+	
 //  ****************************************************************************
 
 	/**
@@ -321,7 +321,7 @@ public class MeshPrepModel extends PrepModel implements Serializable {
 	public void setBoundaryList(ArrayList<Boundary> boundaryList) {
 		this.boundaryList = boundaryList;
 	}
-
+	
 //  ****************************************************************************
 
 	/**

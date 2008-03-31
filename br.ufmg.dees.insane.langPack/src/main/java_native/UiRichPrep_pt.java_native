@@ -974,8 +974,8 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"cmdSelect_msg31", "Não existem objetos selecionados."},
 		{"cmdSelect_msg32", "Selecione uma região para o mapeamento."},
 		{"cmdSelect_msg33", "Selecione uma região para a triangulação."},
-		{"cmdSelect_msg34", "Selecione uma região Triangular ou Quadrilateral" +
-				         "\n que possua pelo menos um vértice por lado."},
+		{"cmdSelect_msg34", "Selecione uma região Triangular ou Quadrilateral"
+				         + "\n que possua pelo menos um vértice por lado."},
 		{"cmdSelect_msg35", "Selecione um elemento do tipo T3 ou Q4 para triangulação."},
 		
 		

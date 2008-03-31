@@ -31,8 +31,7 @@ import java.util.List;
 import java.util.ListIterator;
 
 /**
- * This class represents the Euler operator KVFS (Kill Vertex, Face,
- * SubdivPlanar).
+ * This class represents the Euler operator KVF (Kill Vertex, Face).
  * @author Ferreira, Reginaldo
  * @since 17/12/2007
  * @version 17/12/2007

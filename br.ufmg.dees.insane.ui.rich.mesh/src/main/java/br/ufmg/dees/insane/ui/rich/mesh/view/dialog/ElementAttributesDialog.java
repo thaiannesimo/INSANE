@@ -91,7 +91,7 @@ public class ElementAttributesDialog extends JDialog implements ActionListener {
 		this.firstElem = elementList.get(0);
 		this.meshModel = intFrame.getController().getMeshModel();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
-    	this.w = 250;
+    	this.w = 450;
     	init();
     	this.setTitle(bundle.getString("cmdElemAttributes_msg0"));
     	this.setDimensionComponent(this, new Dimension(w, 345));
@@ -306,7 +306,7 @@ public class ElementAttributesDialog extends JDialog implements ActionListener {
     	
         JPanel panelButtons = new JPanel();
 	    this.setDimensionComponent(panelButtons, new Dimension(w, 35));
-        panelButtons.setLayout(new FlowLayout(FlowLayout.CENTER, 15, 3));
+        panelButtons.setLayout(new FlowLayout(FlowLayout.CENTER, 25, 3));
 
     	btnOk = new JButton(bundle.getString("btnOk"));
         this.setDimensionComponent(btnOk, dimButtons);

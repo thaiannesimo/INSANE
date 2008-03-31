@@ -97,9 +97,6 @@ public class NewMeshModelCommand implements Command {
 		// Making a new MeshPrepModel
 		meshModel = new MeshPrepModel();
 
-		// Preparing the parser 
-		ParserGeoToMesh parser = new ParserGeoToMesh();
-
 		// Getting the GeoDataStructure. 
 		GeoPrepModel geoModel = ((InternalInterfaceGeo) intFrame).getModel();
 		HalfEdgeDataStructure geoDataStructure = geoModel.getDataStructure();
@@ -129,6 +126,7 @@ public class NewMeshModelCommand implements Command {
 				frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_GEOMETRY);
 			} else {
 				combOption = dlg.getCombOption(); 
+				ParserGeoToMesh parser = new ParserGeoToMesh();
 				parser.setCombineElements(combOption); 
 				meshModel.setCombinedElemType(combOption); // FRAMED or PLANE or COMB
 

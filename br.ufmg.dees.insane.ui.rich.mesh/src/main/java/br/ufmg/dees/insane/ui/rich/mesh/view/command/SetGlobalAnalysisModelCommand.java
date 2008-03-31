@@ -39,6 +39,13 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
+import br.ufmg.dees.insane.model.prep.mesh.load.MeshLoadCase;
+import br.ufmg.dees.insane.model.prep.mesh.load.MeshLoadCombination;
+import br.ufmg.dees.insane.model.prep.mesh.load.MeshLoading;
+import br.ufmg.dees.insane.model.prep.mesh.material.MeshLinearElasticIsotropic;
+import br.ufmg.dees.insane.model.prep.mesh.material.MeshMaterial;
+import br.ufmg.dees.insane.model.prep.mesh.section.MeshSection;
+import br.ufmg.dees.insane.model.prep.mesh.section.MeshThicknessSection;
 import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.GlobalAnalysisModelDialog;
@@ -47,6 +54,8 @@ import br.ufmg.dees.insane.util.geometry.Curve;
 import br.ufmg.dees.insane.util.pointValues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
+import br.ufmg.dees.insane.util.scalarFunction.ConstantFunction;
+import br.ufmg.dees.insane.util.scalarFunction.ScalarFunction;
 
 /**
  * This command transform a Planar Subdivision from a Mesh Model to a FemModel.
@@ -194,7 +203,9 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 
 				meshModel.setHasAttributes(true);
 				meshModel.setProblemDriver(problemDriver);
-
+				this.initMeshModelList(meshModel);
+				
+			
 				// ..................................................................
 				// Finalizing this command.
 				controller.init();
@@ -499,6 +510,68 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 			problemDriver = "NULL";					
 		}
 	}
+	
+//  ****************************************************************************
+	
+	/**
+	 *  Initializes the model's list.
+	 * @param meshModel The MeshPrepModel
+	 */
+	private void initMeshModelList(MeshPrepModel meshModel) {
+		
+		// Adding material
+		double shearmod = 0.4167; // = 1.0 / [ 2 x (1 + 0.2) ]
+		MeshMaterial mat = new MeshLinearElasticIsotropic(1.0, shearmod, 0.2, 1.0, 1.0);
+		mat.setLabel("M1-LinearElasticIsotropic");
+		mat.setMaterialMedia("LinearElasticIsotropic");
+		meshModel.getMaterialsList().add(mat);
+		
+		// Adding Sections
+		String label = bundle.getString("dlgCrossSec_msg5") + "1 - esp= 0.10";
+		MeshThicknessSection sec1 = new MeshThicknessSection();
+		sec1.setLabel(label);
+		sec1.setType(bundle.getString("dlgCrossSec_msg13")); // Thickness
+		sec1.setThickness(0.10);
+		sec1.setMaterial(meshModel.getMaterialsList().get(0));
+		meshModel.getSectionsList().add(sec1);
+		
+		label = bundle.getString("dlgCrossSec_msg5") + "2 - A=1.0, Ix=Iy=Iz= 11.0";
+		MeshSection sec2 = new MeshSection();
+		sec2.setLabel(label);
+		sec2.setType(bundle.getString("dlgCrossSec_msg10")); // Generic
+		sec2.setArea(1.0);
+		sec2.setIx(1.0);
+		sec2.setIy(1.0);
+		sec2.setIz(1.0);
+		sec2.setHeight(1.0);
+		sec2.setFormFactorY(1.0);
+		sec2.setFormFactorZ(1.0);
+		sec2.setMaterial(meshModel.getMaterialsList().get(0));
+		meshModel.getSectionsList().add(sec2);
+		
+		
+		// Adding Loading
+		MeshLoading newLoading = new MeshLoading();
+		String loadLabel = bundle.getString("dlgLoading_msg6"); // Self weight
+		newLoading.setLabel(loadLabel);
+		meshModel.getLoadingList().add(newLoading);
+
+		MeshLoadCombination newLoadComb = new MeshLoadCombination();
+		newLoadComb.setLabel("1_PP");
+			
+		MeshLoadCase loadCase = new MeshLoadCase();
+		loadCase.setLabel(loadLabel);
+		loadCase.setIsIncremental(false);
+			
+		ScalarFunction function = new ConstantFunction();
+		function.setLabel(bundle.getString("dlgLoading_msg25")); // Constant
+		function.setAmplitude(1.0);
+			
+		loadCase.setScalarFunction(function);
+		newLoadComb.add(loadCase);
+			
+		meshModel.getLoadCombinationsList().add(newLoadComb);
+	}		
 	
 //  ****************************************************************************
 
