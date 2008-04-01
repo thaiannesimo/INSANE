@@ -569,6 +569,12 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgAnalysis_msg102", "\n\nRemove the plane elements."},
 		{"dlgAnalysis_msg103", "\nthe Model needs to have frame and plane elements."},
 		
+		{"dlgAnalysis_msg104", "The elements found in the mesh aren't "
+				           + "\nvalid to this Analysis Model."},
+				           
+	    {"dlgAnalysis_msg105", "\n\nChoose another Analysis Model or remake the mesh"
+	    		               + "\nwith elements of the type: "},
+		
 
 
 		// Vertex, Edge, Face Dialog

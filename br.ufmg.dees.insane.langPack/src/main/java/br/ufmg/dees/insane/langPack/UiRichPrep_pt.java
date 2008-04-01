@@ -569,6 +569,12 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgAnalysis_msg102", "\n\nRemova os elementos planos."},
 		{"dlgAnalysis_msg103", "\no Modelo precisa ter elementos de barra e elementos planos."},
 		
+		{"dlgAnalysis_msg104", "Os elementos encontrados na malha n\u00e3o s\u00e3o"
+	                       + "\nv\u00e1lidos para esse Modelo de An\u00e1lise."},
+	    
+	    {"dlgAnalysis_msg105", "\n\nEscolha outro Modelo de An\u00e1lise ou refa\u00e7a a malha"
+	    		               + "\ncom elementos do tipo: "},                       
+		
 		
 		// Vertex, Edge, Face Dialog
 		{"dlgVEF_msg0", "Configura\u00e7\u00e3o dos elementos"},

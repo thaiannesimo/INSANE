@@ -70,9 +70,10 @@ public class GlobalAnalysisModelDialog extends JDialog implements ActionListener
 	private String					analysisModel;
 	private ResourceBundle			bundle;
 	private final int 				w;
-	private int 					nFramed, nPlane, anType;
+	private int 					nFramed, nPlane;
 	private ArrayList<Face>			framedElemList, planeElemList;
 	private ArrayList<String>       analysisModelList;
+	
 
 // ****************************************************************************
 
@@ -85,7 +86,7 @@ public class GlobalAnalysisModelDialog extends JDialog implements ActionListener
 		this.frame = (InsaneInterface) intFrame.getOwner();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
     	this.w = 450;
-    	init();
+    	this.init();
     	this.setDimensionComponent(this, new Dimension(w, 105));
     	this.setLocationRelativeTo(intFrame.getOwner()); 
     	this.setResizable(false);
@@ -104,7 +105,6 @@ public class GlobalAnalysisModelDialog extends JDialog implements ActionListener
     	this.makeFrameElemList();
     	this.makePlaneElemList();
     	
-    	anType = 1;
 		nFramed = framedElemList.size();
 		nPlane  = planeElemList.size();
 		
@@ -133,8 +133,7 @@ public class GlobalAnalysisModelDialog extends JDialog implements ActionListener
 		cmbAnModel.setPreferredSize(new Dimension(w - 20, 26));
 		cmbAnModel.setSelectedIndex(0);
 		cmbAnModel.setMaximumRowCount(15);
-		cmbAnModel.addActionListener(this);
-		
+
 		analysisModel = analysisModelList.get(0);
 		
 	    analysisPanel.add(cmbAnModel);
@@ -206,36 +205,20 @@ public class GlobalAnalysisModelDialog extends JDialog implements ActionListener
     /** {@inheritDoc} */
     public void actionPerformed(ActionEvent e) {
 		
-    	if (e.getSource() == cmbAnModel) {
-			int sel = cmbAnModel.getSelectedIndex();
-			analysisModel = analysisModelList.get(sel);
-			
-			if ((sel == 0) || (sel == 1) || (sel == 2) || (sel == 3) 
-			 || (sel == 4) || (sel == 5) || (sel == 9) || (sel == 10) 
-			 || (sel == 25) || (sel == 26) || (sel == 27)) {
-				 anType = 1; // Only Framed elements
-				
-			} else if ((sel == 6)  || (sel == 7)  || (sel == 8)  || (sel == 11)
-				    || (sel == 12) || (sel == 13) || (sel == 14) || (sel == 15)
-				    || (sel == 16) || (sel == 17) || (sel == 18) || (sel == 19)
-				    || (sel == 20) || (sel == 21) || (sel == 22) || (sel == 23)
-				    || (sel == 24) || (sel == 28) || (sel == 29) || (sel == 30)) {
-				    anType = 2; // Only Plane elements
-				
-			} else if (sel == 9) {
-				anType = 3; // Frame + Plane
-			}
-		} else if (e.getSource() == btnOk) {
-			boolean valid = this.isPossible(anType);
-			
-			if (valid) {
-				this.optionButton = OK_OPTION;
-			} else {
-				this.optionButton = CANCEL_OPTION;
-			}
-			this.setVisible(false);
-			this.dispose();    		
-		} else {
+    	if (e.getSource() == btnOk) {
+    		
+    		boolean isPossible = this.verifyChoose();
+    		
+    		if (isPossible) {
+    			this.optionButton = OK_OPTION;
+    			this.setVisible(false);
+    			this.dispose(); 
+    		} else {
+    			this.optionButton = CANCEL_OPTION;
+    			this.setVisible(true);
+    		}
+   	
+    	} else {
 			this.optionButton = CANCEL_OPTION;
 			this.setVisible(false);
 			this.dispose();
@@ -245,14 +228,32 @@ public class GlobalAnalysisModelDialog extends JDialog implements ActionListener
 // ****************************************************************************
     
     /**
-     * Verify if the analysis model is possible.
-     * @param anType The type of analysis model
      * @return validModel
      */
-    private boolean isPossible(int anType) {
+    private Boolean verifyChoose() {
+    	int analysisGroup = 1;
+		int sel = cmbAnModel.getSelectedIndex();
+		analysisModel = analysisModelList.get(sel);
+		
+		if ((sel == 0) || (sel == 1) || (sel == 2) || (sel == 3) 
+		 || (sel == 4) || (sel == 5) || (sel == 9) || (sel == 10) 
+		 || (sel == 25) || (sel == 26) || (sel == 27)) {
+			 analysisGroup = 1; // Only Framed elements
+			
+		} else if ((sel == 6)  || (sel == 7)  || (sel == 8)  || (sel == 11)
+			    || (sel == 12) || (sel == 13) || (sel == 14) || (sel == 15)
+			    || (sel == 16) || (sel == 17) || (sel == 18) || (sel == 19)
+			    || (sel == 20) || (sel == 21) || (sel == 22) || (sel == 23)
+			    || (sel == 24) || (sel == 28) || (sel == 29) || (sel == 30)) {
+			    analysisGroup = 2; // Only Plane elements
+			
+		} else if (sel == 9) {
+			analysisGroup = 3; // Frame + Plane
+		}
+		
     	boolean validModel = true;
     	
-    	if (anType == 1) { // Only Framed elements
+    	if (analysisGroup == 1) { // Only Framed elements
 			if (nPlane != 0) {
 				validModel = false;
 				String msg = bundle.getString("dlgAnalysis_msg99") + analysisModel
@@ -260,15 +261,19 @@ public class GlobalAnalysisModelDialog extends JDialog implements ActionListener
 						   + bundle.getString("dlgAnalysis_msg102");
 				this.showMessage(msg);
 			}
-		} else if (anType == 2) { // Only Plane elements
+		
+    	} else if (analysisGroup == 2) { // Only Plane elements
 			if (nFramed != 0) {
 				validModel = false;
 				String msg = bundle.getString("dlgAnalysis_msg99") + analysisModel
 				   + bundle.getString("dlgAnalysis_msg100")
 				   + bundle.getString("dlgAnalysis_msg101");
 				this.showMessage(msg);
+			} else {
+				validModel = this.verifyElemShapeInMesh(sel);
 			}
-		} else if (anType == 3) { // Frame + Plane
+		
+    	} else if (analysisGroup == 3) { // Frame + Plane
 			if ((nFramed == 0 && nPlane != 0) || (nFramed != 0 && nPlane == 0)) {
 				validModel = false;
 				String msg = bundle.getString("dlgAnalysis_msg99") + analysisModel
@@ -280,7 +285,131 @@ public class GlobalAnalysisModelDialog extends JDialog implements ActionListener
     	return validModel;
     }
     
-  
+// ****************************************************************************	
+    
+    
+    /**
+     * Verify if the mesh has the correct element to the plate.
+     * @param sel The analysis model selected.
+     * @return validPlate
+     */
+    private Boolean verifyElemShapeInMesh(int sel) {
+    	
+    	String bestType = "";
+    	boolean validPlate = true;
+
+    	//......................................................................
+    	// [12] Reissner Mindlin Thin Plate with Reduced Integration
+    	// [13] Reissner Mindlin Thin Plate with Seletive Integration
+    	// Only Q4, Q8 or Q9
+    	if ((sel == 12) || (sel == 13)) {
+    		int nT3  = this.getElemWithShapeFunc("T3");
+    		int nT6  = this.getElemWithShapeFunc("T6");
+    		int nT10 = this.getElemWithShapeFunc("T10");
+    		int sum = nT3 + nT6 + nT10;
+   
+    		if ((sum) != 0) {
+    			bestType = "Q4  /  Q8  /  Q9";
+    			validPlate = false;
+    		} else {
+    			validPlate = true;
+    		}
+    	}
+    	
+    	
+    	//......................................................................
+    	// [14] Reissner Mindlin Thin Plate with Substitutive Shear Strain
+    	// Only Q4, Q8, Q9 or T6
+    	if (sel == 14) {
+    		int nT3  = this.getElemWithShapeFunc("T3");
+    		int nT10 = this.getElemWithShapeFunc("T10");
+    		int sum = nT3 + nT10;
+    		
+    		if ((sum) != 0) {
+    			bestType = "T6  / Q4  /  Q8  /  Q9";
+    			validPlate = false;
+    		} else {
+    			validPlate = true;
+    		}
+    	}
+    	
+    	
+    	//......................................................................
+    	// [15] Reissner Mindlin Heterosis Thin Plate with Reduced Integration
+    	// [16] Reissner Mindlin Heterosis Thin Plate with Substitutive Integration
+    	// Only Q9
+    	if ((sel == 15) || (sel == 16)) {
+    		int nT3  = this.getElemWithShapeFunc("T3");
+    		int nT6  = this.getElemWithShapeFunc("T6");
+    		int nT10 = this.getElemWithShapeFunc("T10");
+    		int nQ4  = this.getElemWithShapeFunc("Q4");
+    		int nQ8  = this.getElemWithShapeFunc("Q8");
+    		int sum = nT3 + nT6 + nT10 + nQ4 + nQ8;
+    		
+    		if ((sum) != 0) {
+    			bestType = "Q9";
+    			validPlate = false;
+    		} else {
+    			validPlate = true;
+    		}
+    	}
+    	
+    	
+    	//......................................................................
+    	
+    	// [17] Kirchhoff MZC Thin Plate with Numeric Integration
+    	// [18] Kirchhoff MZC Thin Plate with Analytic Integration
+    	// [19] Kirchhoff BFS Thin Plate with Numeric Integration
+    	// [20] Kirchhoff BFS Thin Plate with Analytic Integration
+    	// Only Q4
+    	if ((sel == 17) || (sel == 18) || (sel == 19) || (sel == 20)) {
+    		int nT3  = this.getElemWithShapeFunc("T3");
+    		int nT6  = this.getElemWithShapeFunc("T6");
+    		int nT10 = this.getElemWithShapeFunc("T10");
+    		int nQ8  = this.getElemWithShapeFunc("Q8");
+    		int nQ9  = this.getElemWithShapeFunc("Q9");
+    		int sum = nT3 + nT6 + nT10 + nQ8 + nQ9;
+    		
+    		if ((sum) != 0) {
+    			bestType = "Q4";
+    			validPlate = false;
+    		} else {
+    			validPlate = true;
+    		}
+    	}
+    	
+    	//......................................................................
+    	
+    	// [21] Kirchhoff CKZ Thin Plate with Numeric Integration
+    	// [22] Kirchhoff CKZ Thin Plate with Analytic Integration
+    	// [23] Kirchhoff Cowper Thin Plate with Numeric Integration
+    	// [24] Kirchhoff Cowper Thin Plate with Analytic Integration  
+    	// Only T3
+    	if ((sel == 21) || (sel == 22) || (sel == 23) || (sel == 24)) {
+    		int nT6  = this.getElemWithShapeFunc("T6");
+    		int nT10 = this.getElemWithShapeFunc("T10");
+    		int nQ4  = this.getElemWithShapeFunc("Q4");
+    		int nQ8  = this.getElemWithShapeFunc("Q8");
+    		int nQ9  = this.getElemWithShapeFunc("Q9");
+    		int sum = nT6 + nT10 + nQ4 + nQ8 + nQ9;
+    		
+    		if ((sum) != 0) {
+    			bestType = "T3";
+    			validPlate = false;
+    		} else {
+    			validPlate = true;
+    		}
+    	}
+    	
+    	if (!validPlate) {
+			String msg = bundle.getString("dlgAnalysis_msg104")
+			           + bundle.getString("dlgAnalysis_msg105") + bestType;
+			this.showMessage(msg);
+    	}
+
+    	return validPlate;
+    }
+
 // ****************************************************************************	
 	
 	/**
@@ -289,7 +418,7 @@ public class GlobalAnalysisModelDialog extends JDialog implements ActionListener
 	 */
 	private void showMessage(String msg) {
 		frame.getStatusBar().addText(msg);
-		JOptionPane.showMessageDialog(frame, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
+		JOptionPane.showMessageDialog(this, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
 	}
 	
 // ****************************************************************************	
@@ -333,6 +462,35 @@ public class GlobalAnalysisModelDialog extends JDialog implements ActionListener
 			}
 		}
 	}	
+	
+// ****************************************************************************
+	
+	
+	/**
+	 * Returns the number of elements in the mesh with a specific shape.
+	 * @param sh The String that represents the shape function
+	 * @return cont
+	 */
+	private int getElemWithShapeFunc(String sh) {
+		int cont = 0;
+		String faceType = "";
+		MeshPrepModel meshModel = intFrame.getModel();
+		PlanarSubdivision plnSub = meshModel.getDataStructure().getPlanarSubdivision();
+		
+		ListIterator<Face> itr = plnSub.getFaceList().listIterator();
+		while (itr.hasNext()) {
+			Face face = itr.next();
+			faceType = (String) face.getValue("FACETYPE");
+			if (faceType.equals("AREA")) {
+
+				String shapeTxt = (String) face.getValue("SHAPE");
+				if (shapeTxt.equals(sh)) {
+					cont++;
+				}
+			}
+		}
+		return cont;
+	}
 	
 //  ****************************************************************************
     

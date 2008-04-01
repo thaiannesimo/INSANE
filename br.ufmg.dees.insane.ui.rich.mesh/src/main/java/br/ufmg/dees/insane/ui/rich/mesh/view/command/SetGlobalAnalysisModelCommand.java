@@ -535,7 +535,7 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 		sec1.setMaterial(meshModel.getMaterialsList().get(0));
 		meshModel.getSectionsList().add(sec1);
 		
-		label = bundle.getString("dlgCrossSec_msg5") + "2 - A=1.0, Ix=Iy=Iz= 11.0";
+		label = bundle.getString("dlgCrossSec_msg5") + "2 - A=1.0, Ix=Iy=Iz= 1.0";
 		MeshSection sec2 = new MeshSection();
 		sec2.setLabel(label);
 		sec2.setType(bundle.getString("dlgCrossSec_msg10")); // Generic
