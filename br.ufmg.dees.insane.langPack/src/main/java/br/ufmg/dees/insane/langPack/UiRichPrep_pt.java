@@ -795,6 +795,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgElAreaLoads_msg5", "Cargas de \u00e1rea"},
 		{"dlgElAreaLoads_msg6", "Elem: "},
 		{"dlgElAreaLoads_msg7", "Carga n\u00ba "},
+		{"dlgElAreaLoads_msg8", "Uniforme"},
 
 		
 		// ReferencePoint Dialog

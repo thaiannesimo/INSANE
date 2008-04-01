@@ -794,6 +794,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgElAreaLoads_msg5", "Area loads"},
 		{"dlgElAreaLoads_msg6", "Elem: "},
 		{"dlgElAreaLoads_msg7", "Load nº "},
+		{"dlgElAreaLoads_msg8", "Uniform"},
 		
 
 

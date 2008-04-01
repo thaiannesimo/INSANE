@@ -64,6 +64,7 @@ import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumnModel;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.analysisModel.FrameElmAnalysis;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
@@ -713,7 +714,6 @@ public class FramedPointLoadsDialog extends JDialog implements ActionListener {
      * Mapping the loading.
      * @param face The face that represents the element
      * @param mplList The  ArrayList of MeshPointLoad
-     * @param loading The current loading
      */
     @SuppressWarnings("unchecked")
 	private void mappingLoads(Face face, ArrayList<MeshPointLoad> mplList) {
@@ -726,6 +726,8 @@ public class FramedPointLoadsDialog extends JDialog implements ActionListener {
     	ArrayList<Vertex> endVertex = (ArrayList<Vertex>) face.getValue("ENDVERTEX");
     	Vertex vi = endVertex.get(0);
     	Vertex vf = endVertex.get(1);
+    	System.out.println("AnalysisModel= " + anModel);
+    	System.out.println("vStart= " + vi.getId() + "  vEnd= " + vf.getId());
 
     	parserPointLoadValue.setDoflabels((StringPointValues) vi.getValue("DOF_LABELS"));
     	parserPointLoadValue.setRotation(getRotationMatrixToGlobal(vi, vf, anModel));
@@ -781,8 +783,10 @@ public class FramedPointLoadsDialog extends JDialog implements ActionListener {
 		cn.setElement(1, 2, point2.getZ());
 
 		IMatrix rt = anModel.getRotationMatrix(null, cn);
-		
-		rt.transpose();
+		if (anModel instanceof FrameElmAnalysis) {
+			rt.transpose();
+		}
+
 		return rt;
 	}   
 	
@@ -810,7 +814,7 @@ public class FramedPointLoadsDialog extends JDialog implements ActionListener {
 		cn.setElement(1, 2, point2.getZ());
 
 		IMatrix t = anModel.getTranslationMatrix(null, cn);
-
+	
 		return t;
 	}	
 

@@ -846,7 +846,15 @@ public class ParserMeshToFem {
 			barElem.setShape(femModel.getShape(shapeTxt));
 		}
 		
-		for (int j = 0; j < incidList.size(); j++) {
+		int nVertex = 2;
+		
+		if (shapeTxt.equals("L3")) {
+			nVertex = 3;
+		} else if (shapeTxt.equals("L4")) {
+			nVertex = 4;
+		}
+			
+		for (int j = 0; j < nVertex; j++) {
 			barElem.addNode(femModel.getNode(incidList.get(j)));
 		}
 		
