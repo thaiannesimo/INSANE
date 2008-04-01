@@ -91,7 +91,7 @@ public class PostProcessorCommand implements Command {
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
-		postpModelMesh.setLabel(frame.getStepModel().getStepLabel() + "");
+		postpModelMesh.setLabel(frame.getMeshName());
 
 		// Creating the internal frame
 		InternalInterfacePostp intFrame = new InternalInterfacePostp();

@@ -519,7 +519,6 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 	/** Sets the initial Interface. */
 	public void setInitialInterface() {
 		this.setView(new GeoView(this));
-
 		// Makes the panelDraw
 		this.getDrawArea().setLayout(new BorderLayout());
 		this.getDrawArea().removeAll();

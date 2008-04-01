@@ -76,7 +76,7 @@ public class FaceVisualizable implements Visualizable, Serializable {
 		isSectionIdOn = false;
 		isOn = true;
 		isBoundarySelectable = false;
-		fillType = "NONE";
+		fillType = "TRANSPARENT";
 		intensity = 0.5f;
 		isSelectable = true;
 		invisibleList = new ArrayList<Object>();

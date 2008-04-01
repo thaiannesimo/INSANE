@@ -35,6 +35,7 @@ import br.ufmg.dees.insane.ui.rich.geo.view.dialog.GeoModelListDialog;
 
 /**
  * The class creates a new geometric model.
+ * 
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since october 2006
  * @version 12/10/2007
@@ -42,10 +43,10 @@ import br.ufmg.dees.insane.ui.rich.geo.view.dialog.GeoModelListDialog;
 
 public class NewGeoModelCommand implements Command {
 
-	private InsaneInterface	frame;
-	private JFileChooser	fileChooser;
+	private InsaneInterface frame;
+	private JFileChooser fileChooser;
 
-// *****************************************************************************
+	// *****************************************************************************
 	/**
 	 * This constructor receives frame.
 	 */
@@ -53,7 +54,7 @@ public class NewGeoModelCommand implements Command {
 		this.frame = parent;
 	}
 
-// *****************************************************************************
+	// *****************************************************************************
 
 	/**
 	 * Makes the model
@@ -67,12 +68,13 @@ public class NewGeoModelCommand implements Command {
 			fileChooser.setFileFilter(new ExtensionFileFilter("geo", "INSANE-PREP Files"));
 			fileChooser.setDialogTitle(bundle.getString("dlgModelName_msg0"));
 			fileChooser.setApproveButtonText(bundle.getString("btnOk"));
-
+			
 			int optionButton = fileChooser.showDialog(frame, null);
 
 			if (optionButton == JFileChooser.APPROVE_OPTION) {
 				String modelName = fileChooser.getSelectedFile().getName();
-
+				this.frame.setPath(fileChooser.getSelectedFile().getParent());
+				
 				// Creating the model
 				GeoPrepModel geoModel = new GeoPrepModel();
 				geoModel.setName(modelName);
@@ -100,7 +102,7 @@ public class NewGeoModelCommand implements Command {
 		}
 	}
 
-// ****************************************************************************
+	// ****************************************************************************
 
 	private void saveNewModel(GeoPrepModel model) {
 		File modelFile;
@@ -140,7 +142,7 @@ public class NewGeoModelCommand implements Command {
 		}
 	}
 
-// ****************************************************************************
+	// ****************************************************************************
 
 	/**
 	 * Impossible to undo - Not implemented.
@@ -148,7 +150,7 @@ public class NewGeoModelCommand implements Command {
 	public void undo() {
 	}
 
-// ****************************************************************************
+	// ****************************************************************************
 
 	/**
 	 * Impossible to redo - Not implemented.
@@ -156,13 +158,14 @@ public class NewGeoModelCommand implements Command {
 	public void redo() {
 	}
 
-// ****************************************************************************
+	// ****************************************************************************
 	/**
-	 * @param frame the frame to set
+	 * @param frame
+	 *            the frame to set
 	 */
 	public void setFrame(InsaneInterface frame) {
 		this.frame = frame;
 	}
 
-// *****************************************************************************
+	// *****************************************************************************
 }

@@ -50,9 +50,11 @@ import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.solution.SteadyState;
 import br.ufmg.dees.insane.solution.WilsonTheta;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
+import br.ufmg.dees.insane.ui.rich.solution.view.ShowConsoleWriter;
 
 /**
  * This command calls a dialog to set processor parameters.
+ * 
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 08/02/2008
  * @version 04/03/2008
@@ -64,7 +66,7 @@ public class ProcessorCommand implements Command {
 	private InsaneInterface frame;
 	private ResourceBundle bundle;
 
-// ****************************************************************************
+	// ****************************************************************************
 
 	/**
 	 * This constructor receives frame.
@@ -85,13 +87,13 @@ public class ProcessorCommand implements Command {
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
 
 		MeshPrepModel meshModel = intFrame.getModel();
-		
+
 		if (meshModel.hasFile()) {
 			FemModel femModel = intFrame.getFemModel();
-			
+
 			if (femModel != null) {
 				frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_PROCESSOR);
-				
+
 				ProcessorDialog dlg = new ProcessorDialog(intFrame);
 
 				if (dlg.getOptionButton() == 0) {
@@ -128,22 +130,26 @@ public class ProcessorCommand implements Command {
 					solution.setAssembler(a);
 
 					if (dlg.getChkXml().isSelected() && dlg.getChkBin().isSelected()) {
-						this.makePersistenceAsXmlAndObj(femModel, meshModel, solution);
+						// this.makePersistenceAsXmlAndObj(femModel, meshModel,
+						// solution);
 						this.solver(femModel, solution);
-					
+
 					} else if (dlg.getChkXml().isSelected() && !dlg.getChkBin().isSelected()) {
-						this.makePersistenceAsXml(femModel, meshModel, solution);
+						// this.makePersistenceAsXml(femModel, meshModel,
+						// solution);
 						this.solver(femModel, solution);
-					
+
 					} else if (!dlg.getChkXml().isSelected() && dlg.getChkBin().isSelected()) {
-						this.makePersistenceAsObj(femModel, meshModel, solution);
+						// this.makePersistenceAsObj(femModel, meshModel,
+						// solution);
 						this.solver(femModel, solution);
 					} else {
 						this.solver(femModel, solution);
 					}
 				} // end of >> if (dlg.getOptionButton() == 0)
 			} else {
-				// {"dlgProcessor_msg6", "The Finite Elements Model wasn't generated yet."},
+				// {"dlgProcessor_msg6", "The Finite Elements Model wasn't
+				// generated yet."},
 				frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_MESH);
 				String msg = bundle.getString("dlgProcessor_msg6");
 				frame.getStatusBar().addText(msg);
@@ -155,104 +161,143 @@ public class ProcessorCommand implements Command {
 			JOptionPane.showMessageDialog(frame, msg, bundle.getString("dlgInfoMsg"), JOptionPane.INFORMATION_MESSAGE);
 		}
 	}
-	
-//  ****************************************************************************
-	
-	/**
-	 * Solve the model and makes the persistence as XML and Obj.
-	 * @param femModel The FemModel
-	 * @param meshModel The MeshPrepModel
-	 * @param solution The Solution
-	 */
-	private void makePersistenceAsXmlAndObj(FemModel femModel, MeshPrepModel meshModel, Solution solution) {
-		String aux = meshModel.getName().replace(".msh", "");
-		
-		PersistenceAsXML pAsXML = new PersistenceAsXML();
-		PersistenceAsXML.setPath(meshModel.getFileParent());
-		PersistenceAsXML.setFileName(aux);
-		pAsXML.setModel(femModel);
-		pAsXML.setSolution(solution);
 
-		PersistenceAsInsane pAsIns = new PersistenceAsInsane();
-		PersistenceAsInsane.setPath(meshModel.getFileParent());
-		PersistenceAsInsane.setFileName(aux);
-		PersistenceAsInsane.setSimpleName(aux);
-		pAsIns.setModel(pAsXML.getModel());
-		pAsIns.setSolution(pAsXML.getSolution());
+	// ****************************************************************************
 
-		femModel.addObserver(pAsXML);
-		femModel.addObserver(pAsIns);
+	// /**
+	// * Solve the model and makes the persistence as XML and Obj.
+	// * @param femModel The FemModel
+	// * @param meshModel The MeshPrepModel
+	// * @param solution The Solution
+	// */
+	// private void makePersistenceAsXmlAndObj(FemModel femModel, MeshPrepModel
+	// meshModel, Solution solution) {
+	// String aux = meshModel.getName().replace(".msh", "");
+	//		
+	// PersistenceAsXML pAsXML = new PersistenceAsXML();
+	// PersistenceAsXML.setPath(meshModel.getFileParent());
+	// PersistenceAsXML.setFileName(aux);
+	// pAsXML.setModel(femModel);
+	// pAsXML.setSolution(solution);
+	//
+	// PersistenceAsInsane pAsIns = new PersistenceAsInsane();
+	// PersistenceAsInsane.setPath(meshModel.getFileParent());
+	// PersistenceAsInsane.setFileName(aux);
+	// PersistenceAsInsane.setSimpleName(aux);
+	// pAsIns.setModel(pAsXML.getModel());
+	// pAsIns.setSolution(pAsXML.getSolution());
+	//
+	// femModel.addObserver(pAsXML);
+	// femModel.addObserver(pAsIns);
+	//
+	// solution.addObserver(pAsXML);
+	// solution.addObserver(pAsIns);
+	// }
 
-		solution.addObserver(pAsXML);
-		solution.addObserver(pAsIns);
-	}
-	
-	
-//  ****************************************************************************
-	
-	/**
-	 * Solve the model and makes the persistence as XML.
-	 * @param femModel The FemModel
-	 * @param meshModel The MeshPrepModel
-	 * @param solution The Solution
-	 */
-	private void makePersistenceAsXml(FemModel femModel, MeshPrepModel meshModel, Solution solution) {
-		String aux = meshModel.getName().replace(".msh", "");
-		
-		PersistenceAsXML pAsXML = new PersistenceAsXML();
-		PersistenceAsXML.setPath(meshModel.getFileParent());
-		PersistenceAsXML.setFileName(aux);
-		pAsXML.setModel(femModel);
-		pAsXML.setSolution(solution);
+	// ****************************************************************************
 
-		femModel.addObserver(pAsXML);
-		solution.addObserver(pAsXML);
-	}
-	
-//  ****************************************************************************
-	
-	/**
-	 * Solve the model and makes the persistence as Obj.
-	 * @param femModel The FemModel
-	 * @param meshModel The MeshPrepModel
-	 * @param solution The Solution
-	 */
-	private void makePersistenceAsObj(FemModel femModel, MeshPrepModel meshModel, Solution solution) {
-		String aux = meshModel.getName().replace(".msh", "");
-		
-		PersistenceAsInsane pAsIns = new PersistenceAsInsane();
-		PersistenceAsInsane.setPath(meshModel.getFileParent());
-		PersistenceAsInsane.setFileName(aux);
-		PersistenceAsInsane.setSimpleName(aux);
-		pAsIns.setModel(femModel);
-		pAsIns.setSolution(solution);
+	// /**
+	// * Solve the model and makes the persistence as XML.
+	// * @param femModel The FemModel
+	// * @param meshModel The MeshPrepModel
+	// * @param solution The Solution
+	// */
+	// private void makePersistenceAsXml(FemModel femModel, MeshPrepModel
+	// meshModel, Solution solution) {
+	// String aux = meshModel.getName().replace(".msh", "");
+	//		
+	// PersistenceAsXML pAsXML = new PersistenceAsXML();
+	// PersistenceAsXML.setPath(meshModel.getFileParent());
+	// PersistenceAsXML.setFileName(aux);
+	// pAsXML.setModel(femModel);
+	// pAsXML.setSolution(solution);
+	//
+	// femModel.addObserver(pAsXML);
+	// solution.addObserver(pAsXML);
+	// }
 
-		femModel.addObserver(pAsIns);
-		solution.addObserver(pAsIns);
-	}	
-	
-//  ****************************************************************************
-	
+	// ****************************************************************************
+
+	// /**
+	// * Solve the model and makes the persistence as Obj.
+	// * @param femModel The FemModel
+	// * @param meshModel The MeshPrepModel
+	// * @param solution The Solution
+	// */
+	// private void makePersistenceAsObj(FemModel femModel, MeshPrepModel
+	// meshModel, Solution solution) {
+	// String aux = meshModel.getName().replace(".msh", "");
+	//		
+	// PersistenceAsInsane pAsIns = new PersistenceAsInsane();
+	// PersistenceAsInsane.setPath(meshModel.getFileParent());
+	// PersistenceAsInsane.setFileName(aux);
+	// PersistenceAsInsane.setSimpleName(aux);
+	// pAsIns.setModel(femModel);
+	// pAsIns.setSolution(solution);
+	//
+	// femModel.addObserver(pAsIns);
+	// solution.addObserver(pAsIns);
+	// }
+
+	// ****************************************************************************
+
 	/**
 	 * Solve the model.
-	 * @param femModel The FemModel
-	 * @param solution The Solution
+	 * 
+	 * @param femModel
+	 *            The FemModel
+	 * @param solution
+	 *            The Solution
 	 */
 	private void solver(FemModel femModel, Solution solution) {
 		int nError = 0;
-		Iterator<LoadCombination> it = femModel.getLoadCombinationsList().iterator();
-		while (it.hasNext()) {
-			solution.getAssembler().assignInitialState();
-			LoadCombination lc = it.next();
-			solution.setLoadCombination(lc);
-			try {
-				solution.execute();
-				frame.getStatusBar().addText("Solving for Load Combination " + lc.getLabel());
-			} catch (Exception e) {
-				nError++;
-				e.printStackTrace();
+
+		String aux = intFrame.getModel().getName().replace(".msh", "");
+
+		PersistenceAsXML pXML = new PersistenceAsXML();
+		pXML.setModel(femModel);
+		pXML.setSolution(solution);
+		pXML.init();
+		pXML.getModel().addObserver(pXML);
+		PersistenceAsXML.setPath(frame.getPath());
+		PersistenceAsXML.setFileName(aux);
+
+		PersistenceAsInsane pInsane = new PersistenceAsInsane();
+		pInsane.setModel(femModel);
+		pInsane.setSolution(solution);
+		pXML.getModel().addObserver(pInsane);
+		PersistenceAsInsane.setPath(frame.getPath());
+		PersistenceAsXML.setFileName(aux);
+
+		frame.setMeshName(aux);
+
+		final ShowConsoleWriter console = new ShowConsoleWriter(frame, pXML);
+		final Solver solver = new Solver(pXML);
+		final Thread t1 = new Thread(console);
+		final Thread t2 = new Thread(solver);
+		t1.start();
+		t2.start();
+		Thread n = new Thread() {
+
+			public void run() {
+				long startTime = System.currentTimeMillis();
+				String str = "Start solve";
+				console.getConsole().getTextArea().append(str + "\n\n");
+				while (t2.isAlive()) {
+					try {
+						sleep(100);
+					} catch (InterruptedException e) {
+						e.printStackTrace();
+					}
+				}
+				long endTime = System.currentTimeMillis();
+				double dif = (endTime - startTime) / 1000.0;
+				console.getConsole().getTextArea().append("\nSolved in " + dif + " seconds.");
+				console.getConsole().getTextArea().append("\nEnd solve");
+				console.getConsole().getTextAreaScrollPane().getVerticalScrollBar().setValue(console.getConsole().getTextAreaScrollPane().getVerticalScrollBar().getMaximum());
 			}
-		}
+		};
+		n.start();
 
 		if (nError == 0) {
 			double loadFactor = 0;
@@ -270,27 +315,76 @@ public class ProcessorCommand implements Command {
 			StepModel stepModel = new StepModel(femModel, solution, loadFactor);
 			stepModel.setStepLabel(stepLabel);
 			((InsaneInterface) frame).setStepModel(stepModel);
-			
+
 			String msg = bundle.getString("dlgProcessor_msg9");
 			frame.getStatusBar().addText(msg);
-			JOptionPane.showMessageDialog(frame, msg, bundle.getString("dlgInfoMsg"), JOptionPane.INFORMATION_MESSAGE);
+			// JOptionPane.showMessageDialog(frame, msg,
+			// bundle.getString("dlgInfoMsg"), JOptionPane.INFORMATION_MESSAGE);
 			frame.setSolved(true);
 			intFrame.setFemModel(null);
 			intFrame.updateMenuAndToolBarModel();
 		}
 	}
-	
-//  ****************************************************************************
+
 
 	/** {@inheritDoc} */
 	public void undo() {
 	}
 
-//  ****************************************************************************
 
 	/** {@inheritDoc} */
 	public void redo() {
 	}
 
-//  ****************************************************************************
+	/**
+	 * This is a new thread.
+	 * 
+	 * @author Samuel Penna, Roque Pitangueira.
+	 * @since March 2008.
+	 */
+	 class Solver implements Runnable {
+
+		private FemModel femModel;
+		private Solution solution;
+
+		/**
+		 * The Constructor.
+		 * @param persistence the pesistence.
+		 */
+		public Solver(PersistenceAsXML persistence) {
+			this.femModel = (FemModel) persistence.getModel();
+			this.solution = persistence.getSolution();
+		}
+
+		/**
+		 * Solve the model.
+		 * 
+		 * @param femModel The FemModel
+		 * @param solution The Solution
+		 */
+		private void solver(FemModel femModel, Solution solution) {
+			int nError = 0;
+			Iterator<LoadCombination> it = femModel.getLoadCombinationsList().iterator();
+			while (it.hasNext()) {
+				solution.getAssembler().assignInitialState();
+				LoadCombination lc = it.next();
+				solution.setLoadCombination(lc);
+				try {
+					solution.execute();
+					// frame.getStatusBar().addText("Solving for Load Combination "
+					// + lc.getLabel());
+				} catch (Exception e) {
+					nError++;
+					e.printStackTrace();
+				}
+			}
+		}
+
+		/** {@inheritDoc} */
+		public void run() {
+			solver(femModel, solution);
+		}
+	}
+	
 }
+

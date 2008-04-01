@@ -431,7 +431,7 @@ public class LimitsSettingsDialog extends JDialog implements ActionListener {
 				intF.getView().getDrawingArea().setGridColor(txtfGridColor.getBackground());
 
 				((ViewState) intF.getView().getViewState()).setBgcolor(txtfBackground.getBackground());
-				intF.getView().getDrawingArea().setBackground(txtfBackground.getBackground());
+				//intF.getView().getDrawingArea().setBackground(txtfBackground.getBackground());
 
 				intF.getView().getDrawingArea().repaint();
 			}

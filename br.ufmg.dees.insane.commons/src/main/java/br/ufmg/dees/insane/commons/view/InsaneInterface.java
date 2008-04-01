@@ -71,7 +71,8 @@ public class InsaneInterface extends Interface {
 	private ImportSettings importSettings;
 	private StepModel stepModel;
 	private boolean isSolved = false;
-	
+	private static String path = "";
+	private static String meshName = "";
 	
 	// Commands
 	private final Command englishCmd = new SetToEnglishCommand(this);
@@ -813,6 +814,34 @@ public class InsaneInterface extends Interface {
 	 */
 	public void setSolved(boolean isSolved) {
 		this.isSolved = isSolved;
+	}
+
+	/**
+	 * @return the path
+	 */
+	public String getPath() {
+		return path;
+	}
+
+	/**
+	 * @param path the path to set
+	 */
+	public void setPath(String path) {
+		InsaneInterface.path = path;
+	}
+
+	/**
+	 * @return the meshName
+	 */
+	public String getMeshName() {
+		return meshName;
+	}
+
+	/**
+	 * @param meshName the meshName to set
+	 */
+	public void setMeshName(String meshName) {
+		InsaneInterface.meshName = meshName;
 	}
 
 }

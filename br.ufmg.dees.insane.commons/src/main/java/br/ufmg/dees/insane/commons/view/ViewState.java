@@ -79,7 +79,7 @@ public class ViewState implements Serializable {
 	private int precision = 2;
 
 	// Set Initial Limits
-	private Rectangle2D.Double initialLimits = new Rectangle2D.Double();
+	private static Rectangle2D.Double initialLimits = new Rectangle2D.Double();
 
 	// The limits of the view
 	private double vx = 0;
@@ -94,13 +94,13 @@ public class ViewState implements Serializable {
 	private double zheight = 10;
 
 	// The limits and increments of the grid
-	private double gx = 1;
-	private double gy = 1;
-	private double gwidth = 10;
-	private double gheight = 10;
-	private double gxInc = 2;
-	private double gyInc = 2;
-	private double gridLineWidth = 0.5;
+	private static double gx = 1;
+	private static double gy = 1;
+	private static double gwidth = 10;
+	private static double gheight = 10;
+	private static double gxInc = 2;
+	private static double gyInc = 2;
+	private static double gridLineWidth = 0.5;
 
 	// The snap, grid and boundary existence
 	private boolean snap = true;
@@ -111,11 +111,11 @@ public class ViewState implements Serializable {
 	private double boundaryLineWidth = 1.0;
 
 	// The view background color
-	private Color bgcolor = Color.BLACK;
+	private static Color bgcolor;
 
 	// The grid and boundary color
-	private Color gridColor = Color.lightGray;
-	private Color boundaryColor = gridColor;
+	private static Color gridColor;
+	private static Color boundaryColor = gridColor;
 
 	// The current geometric transformation
 	private GeometricTransformation geoTransform;
@@ -139,9 +139,25 @@ public class ViewState implements Serializable {
 		geoTransform.addTransformation(projection);
 	}
 
+	public void init() {
+		this.setBgcolor(Color.BLACK);
+		this.setGridColor(Color.WHITE);
+		this.setGridIncrements(1.0, 1.0);
+		Rectangle2D.Double limitsIni = new Rectangle2D.Double(0.0, 0.0, 15.0, 15.0);
+		this.setLimits(limitsIni);
+		this.setInitialLimits(limitsIni);
+		this.setAxisMarkSize(0.5);
+		this.setAxisAtBaricenter(true);
+		this.setAxisXPosition(0.0);
+		this.setAxisYPosition(0.0);
+		this.setAxisZPosition(0.0);
+	}
+	
 	/**
 	 * Sets path.
-	 * @param s path
+	 * 
+	 * @param s
+	 *            path
 	 */
 	public void setPath(String s) {
 		path = s;
@@ -953,7 +969,10 @@ public class ViewState implements Serializable {
 	 * @param bgcolor the bgcolor to set
 	 */
 	public void setBgcolor(Color bgcolor) {
-		this.bgcolor = bgcolor;
+		
+		System.out.println("passou: "+bgcolor);
+		
+		ViewState.bgcolor = bgcolor;
 	}
 
 	/**
@@ -967,7 +986,7 @@ public class ViewState implements Serializable {
 	 * @param boundaryColor the boundaryColor to set
 	 */
 	public void setBoundaryColor(Color boundaryColor) {
-		this.boundaryColor = boundaryColor;
+		ViewState.boundaryColor = boundaryColor;
 	}
 
 	/**

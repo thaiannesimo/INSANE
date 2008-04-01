@@ -99,6 +99,8 @@ public class OpenCommand implements Command {
 
 		}
 
+		this.frame.setPath(fileChooser.getSelectedFile().getParent());
+		
 		Object objAux = new Object();
 		try {
 			ObjectInputStream stream = new ObjectInputStream(new FileInputStream(fileChooser.getSelectedFile()));
