@@ -37,7 +37,6 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.femModel.load.LoadCombination;
-import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
 import br.ufmg.dees.insane.persistence.PersistenceAsInsane;
 import br.ufmg.dees.insane.persistence.PersistenceAsXML;
 import br.ufmg.dees.insane.persistence.StepModel;
@@ -57,7 +56,7 @@ import br.ufmg.dees.insane.ui.rich.solution.view.ShowConsoleWriter;
  * 
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 08/02/2008
- * @version 04/03/2008
+ * @version 01/04/2008
  */
 
 public class ProcessorCommand implements Command {
@@ -86,79 +85,71 @@ public class ProcessorCommand implements Command {
 		this.intFrame = (InternalInterfaceMesh) this.frame.getActiveInternalFrame();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
 
-		MeshPrepModel meshModel = intFrame.getModel();
+		FemModel femModel = intFrame.getFemModel();
 
-		if (meshModel.hasFile()) {
-			FemModel femModel = intFrame.getFemModel();
+		if (femModel != null) {
+			frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_PROCESSOR);
 
-			if (femModel != null) {
-				frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_PROCESSOR);
+			ProcessorDialog dlg = new ProcessorDialog(intFrame);
 
-				ProcessorDialog dlg = new ProcessorDialog(intFrame);
+			if (dlg.getOptionButton() == 0) {
 
-				if (dlg.getOptionButton() == 0) {
+				Assembler a = new FemAssembler();
+				a.setModel(femModel);
 
-					Assembler a = new FemAssembler();
-					a.setModel(femModel);
+				Solution solution = null;
+				if (dlg.getSolutionId().equals("SteadyState")) {
+					solution = new SteadyState();
 
-					Solution solution = null;
-					if (dlg.getSolutionId().equals("SteadyState")) {
-						solution = new SteadyState();
+				} else if (dlg.getSolutionId().equals("StaticEquilibriumPath")) {
+					solution = new StaticEquilibriumPath();
 
-					} else if (dlg.getSolutionId().equals("StaticEquilibriumPath")) {
-						solution = new StaticEquilibriumPath();
+				} else if (dlg.getSolutionId().equals("ModalVibration")) {
+					solution = new ModalVibration();
 
-					} else if (dlg.getSolutionId().equals("ModalVibration")) {
-						solution = new ModalVibration();
+				} else if (dlg.getSolutionId().equals("NewmarkBeta")) {
+					solution = new NewmarkBeta();
 
-					} else if (dlg.getSolutionId().equals("NewmarkBeta")) {
-						solution = new NewmarkBeta();
+				} else if (dlg.getSolutionId().equals("CentralDifference")) {
+					solution = new NewmarkBeta();
 
-					} else if (dlg.getSolutionId().equals("CentralDifference")) {
-						solution = new NewmarkBeta();
+				} else if (dlg.getSolutionId().equals("NewmarkBeta")) {
+					solution = new WilsonTheta();
 
-					} else if (dlg.getSolutionId().equals("NewmarkBeta")) {
-						solution = new WilsonTheta();
+				} else if (dlg.getSolutionId().equals("AccelerationSuperposition")) {
+					solution = new AccelerationSuperposition();
 
-					} else if (dlg.getSolutionId().equals("AccelerationSuperposition")) {
-						solution = new AccelerationSuperposition();
+				} else if (dlg.getSolutionId().equals("DisplacementSuperposition")) {
+					solution = new DisplacementSuperposition();
+				}
 
-					} else if (dlg.getSolutionId().equals("DisplacementSuperposition")) {
-						solution = new DisplacementSuperposition();
-					}
+				solution.setAssembler(a);
 
-					solution.setAssembler(a);
+				if (dlg.getChkXml().isSelected() && dlg.getChkBin().isSelected()) {
+					// this.makePersistenceAsXmlAndObj(femModel, meshModel,
+					// solution);
+					this.solver(femModel, solution);
 
-					if (dlg.getChkXml().isSelected() && dlg.getChkBin().isSelected()) {
-						// this.makePersistenceAsXmlAndObj(femModel, meshModel,
-						// solution);
-						this.solver(femModel, solution);
+				} else if (dlg.getChkXml().isSelected() && !dlg.getChkBin().isSelected()) {
+					// this.makePersistenceAsXml(femModel, meshModel,
+					// solution);
+					this.solver(femModel, solution);
 
-					} else if (dlg.getChkXml().isSelected() && !dlg.getChkBin().isSelected()) {
-						// this.makePersistenceAsXml(femModel, meshModel,
-						// solution);
-						this.solver(femModel, solution);
-
-					} else if (!dlg.getChkXml().isSelected() && dlg.getChkBin().isSelected()) {
-						// this.makePersistenceAsObj(femModel, meshModel,
-						// solution);
-						this.solver(femModel, solution);
-					} else {
-						this.solver(femModel, solution);
-					}
-				} // end of >> if (dlg.getOptionButton() == 0)
-			} else {
-				// {"dlgProcessor_msg6", "The Finite Elements Model wasn't
-				// generated yet."},
-				frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_MESH);
-				String msg = bundle.getString("dlgProcessor_msg6");
-				frame.getStatusBar().addText(msg);
-				JOptionPane.showMessageDialog(frame, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
-			}
+				} else if (!dlg.getChkXml().isSelected() && dlg.getChkBin().isSelected()) {
+					// this.makePersistenceAsObj(femModel, meshModel,
+					// solution);
+					this.solver(femModel, solution);
+				} else {
+					this.solver(femModel, solution);
+				}
+			} // end of >> if (dlg.getOptionButton() == 0)
 		} else {
-			String msg = bundle.getString("dlgProcessor_msg10");
+			// {"dlgProcessor_msg6", "The Finite Elements Model wasn't
+			// generated yet."},
+			frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_MESH);
+			String msg = bundle.getString("dlgProcessor_msg6");
 			frame.getStatusBar().addText(msg);
-			JOptionPane.showMessageDialog(frame, msg, bundle.getString("dlgInfoMsg"), JOptionPane.INFORMATION_MESSAGE);
+			JOptionPane.showMessageDialog(frame, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
 		}
 	}
 
