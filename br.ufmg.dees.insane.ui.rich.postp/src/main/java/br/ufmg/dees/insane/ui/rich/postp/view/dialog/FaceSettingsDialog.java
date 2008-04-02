@@ -330,14 +330,14 @@ public class FaceSettingsDialog extends JDialog {
 		faceSettingsPanel.add(jLabel3);
 		jLabel3.setBounds(10, 20, 50, 25);
 
-		fillTypeFaceComboBox.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "NONE", "Transparent", "Opaque" }));
+		fillTypeFaceComboBox.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "NONE", "TRANSPARENT", "OPAQUE" }));
 		fillTypeFaceComboBox.setFont(new Font("Arial", 0, 11));
 		fillTypeFaceComboBox.setSelectedItem(this.state.getFaceVisualizable().getFillType());
 		faceSettingsPanel.add(fillTypeFaceComboBox);
 		fillTypeFaceComboBox.addActionListener(new ActionListener() {
 
 			public void actionPerformed(ActionEvent e) {
-				if (fillTypeFaceComboBox.getSelectedItem() == "Transparent") {
+				if (fillTypeFaceComboBox.getSelectedItem() == "TRANSPARENT") {
 					intensityFillFaceTextField.setEnabled(true);
 				} else {
 					intensityFillFaceTextField.setEnabled(false);
@@ -352,7 +352,7 @@ public class FaceSettingsDialog extends JDialog {
 		jLabel5.setBounds(195, 20, 50, 25);
 
 		intensityFillFaceTextField.setText(this.state.getFaceVisualizable().getIntensity() + "");
-		if (fillTypeFaceComboBox.getSelectedItem() == "Transparent") {
+		if (fillTypeFaceComboBox.getSelectedItem() == "TRANSPARENT") {
 			intensityFillFaceTextField.setEnabled(true);
 		} else {
 			intensityFillFaceTextField.setEnabled(false);
@@ -396,13 +396,13 @@ public class FaceSettingsDialog extends JDialog {
 		stateFacePanel.add(jLabel6);
 		jLabel6.setBounds(10, 20, 50, 25);
 
-		fillTypeStateFaceComboBox.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "NONE", "Transparent", "Opaque" }));
+		fillTypeStateFaceComboBox.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "NONE", "TRANSPARENT", "OPAQUE" }));
 		fillTypeStateFaceComboBox.setSelectedItem(this.state.getFaceStateVisualizable().getFillType());
 		fillTypeStateFaceComboBox.setFont(new Font("Arial", 0, 11));
 		stateFacePanel.add(fillTypeStateFaceComboBox);
 		fillTypeStateFaceComboBox.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				if (fillTypeStateFaceComboBox.getSelectedItem() == "Transparent") {
+				if (fillTypeStateFaceComboBox.getSelectedItem() == "TRANSPARENT") {
 					intensityFillStateFaceTextField.setEnabled(true);
 				} else {
 					intensityFillStateFaceTextField.setEnabled(false);
@@ -422,7 +422,7 @@ public class FaceSettingsDialog extends JDialog {
 		jLabel7.setBounds(110, 60, 60, 25);
 
 		intensityFillStateFaceTextField.setText(this.state.getFaceVisualizable().getIntensity() + "");
-		if (fillTypeStateFaceComboBox.getSelectedItem() == "Transparent") {
+		if (fillTypeStateFaceComboBox.getSelectedItem() == "TRANSPARENT") {
 			intensityFillStateFaceTextField.setEnabled(true);
 		} else {
 			intensityFillStateFaceTextField.setEnabled(false);

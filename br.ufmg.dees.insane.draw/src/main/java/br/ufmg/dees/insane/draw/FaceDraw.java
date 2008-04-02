@@ -116,11 +116,6 @@ public class FaceDraw extends Draw {
 		Color color;
 		switch (this.fillType) {
 		case NONE:
-			if (isBoundaryOn) {
-				g2.setStroke(new BasicStroke(0.0f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-				g2.setColor(this.fillColor);
-				g2.draw(shape);
-			}
 			break;
 		case TRANSPARENT:
 			color = this.fillColor;
@@ -131,19 +126,11 @@ public class FaceDraw extends Draw {
 			g2.setPaint(trans);
 			g2.setStroke(new BasicStroke(0.0f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
 			g2.fill(shape);
-			if (isBoundaryOn) {
-				g2.setColor(this.fillColor);
-				g2.draw(shape);
-			}
 			break;
 		case OPAQUE:
 			color = this.fillColor;
 			g2.setPaint(color);
 			g2.fill(shape);
-			if (isBoundaryOn) {
-				g2.setColor(this.fillColor);
-				g2.draw(shape);
-			}
 			break;
 		default:
 			break;
@@ -165,13 +152,13 @@ public class FaceDraw extends Draw {
 			Point p = this.transform(points.get(j));
 			shape.addPoint(p.x, p.y);
 		}
-		Color trans = new Color(0.0f, 1.0f, 1.0f, 0.5f);
-		g2.setPaint(trans);
+		Color color = Color.RED;
+		float red = (color.getRed() / 255f);
+		float green = (color.getGreen() / 255f);
+		float blue = (color.getBlue() / 255f);
+		Color selectColor = new Color(red, green, blue, 0.5f);
+		g2.setPaint(selectColor);
 		g2.fill(shape);
-		if (isBoundaryOn) {
-			g2.draw(shape);
-		}
-
 		g2.setStroke(new BasicStroke(1.5f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
 		g2.setColor(new Color(0.0f, 1.0f, 1.0f));
 

@@ -122,7 +122,7 @@ public class MakeHoleCir2Command implements Command, Cloneable {
 			controller.getModel().update();
 			
 			// {"cmdMakeHole_msg15", "Furo Circular: indique o raio."},
-			frame.getStatusBar().addText(bundle.getString("cmdMakeHole_msg15"));
+			frame.getStatusBar().addText(bundle.getString("cmdMakeHole_msg14"));
 			
 			workPlane = 1;
 	    	if (intFrame.isKeyboardOn())

@@ -73,7 +73,9 @@ public class NewGeoModelCommand implements Command {
 
 			if (optionButton == JFileChooser.APPROVE_OPTION) {
 				String modelName = fileChooser.getSelectedFile().getName();
-				this.frame.setPath(fileChooser.getSelectedFile().getParent());
+				this.frame.setPath(fileChooser.getSelectedFile().getPath());
+				
+				frame.setMeshName(modelName.replace(".geo",""));
 				
 				// Creating the model
 				GeoPrepModel geoModel = new GeoPrepModel();

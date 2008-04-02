@@ -403,8 +403,8 @@ public final class GeneralSettingsDialog extends JFrame {
 		facesPane.add(facesLabelsOffCheckBox);
 		// Sets the fill type ComboBox
 		fillTypeStr = new String[3];
-		fillTypeStr[0] = "Opaque";
-		fillTypeStr[1] = "Transparent";
+		fillTypeStr[0] = "OPAQUE";
+		fillTypeStr[1] = "TRANSPARENT";
 		fillTypeStr[2] = "NONE";
 		facesFillTypeCombo = new JComboBox(fillTypeStr);
 		facesPane.add(new JLabel("Fill Type:"));

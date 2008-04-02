@@ -166,11 +166,11 @@ public class FacesComposer implements Composable {
 				if (faceVisualizable.getFillType().equals("NONE")) {
 					face.setFillType((byte) 1);
 				}
-				if (faceVisualizable.getFillType().equals("Transparent")) {
+				if (faceVisualizable.getFillType().equals("TRANSPARENT")) {
 					face.setFillType((byte) 2);
 					face.setIntensity(faceVisualizable.getIntensity());
 				}
-				if (faceVisualizable.getFillType().equals("Opaque")) {
+				if (faceVisualizable.getFillType().equals("OPAQUE")) {
 					face.setFillType((byte) 3);
 				}
 				face.draw(g);
@@ -185,11 +185,11 @@ public class FacesComposer implements Composable {
 				if (faceVisualizable.getFillType().equals("NONE")) {
 					face.setFillType((byte) 1);
 				}
-				if (faceVisualizable.getFillType().equals("Transparent")) {
+				if (faceVisualizable.getFillType().equals("TRANSPARENT")) {
 					face.setFillType((byte) 2);
 					face.setIntensity(faceVisualizable.getIntensity());
 				}
-				if (faceVisualizable.getFillType().equals("Opaque")) {
+				if (faceVisualizable.getFillType().equals("OPAQUE")) {
 					face.setFillType((byte) 3);
 				}
 				face.draw(g);

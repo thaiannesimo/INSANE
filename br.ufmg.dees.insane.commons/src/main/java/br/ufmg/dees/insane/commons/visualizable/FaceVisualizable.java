@@ -66,7 +66,7 @@ public class FaceVisualizable implements Visualizable, Serializable {
 	/** {@inheritDoc} */
 	@Override
 	public void setDefault() {
-		color = Color.YELLOW;
+		color = new Color(153, 255, 153);
 		label = "";
 		labelColor = Color.RED;
 		labelFontType = "Arial";

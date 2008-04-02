@@ -199,7 +199,7 @@ public class MeshSettingsDialog extends JDialog implements ActionListener {
 
 		btnColorE = new JButton();
 		btnColorE.setPreferredSize(new Dimension(70, 20));
-		btnColorE.setBackground(state.getEdgeVisualizable().getLabelColor());
+		btnColorE.setBackground(state.getEdgeVisualizable().getColor());
 		btnColorE.addActionListener(this);
 
 		btnColorF = new JButton();

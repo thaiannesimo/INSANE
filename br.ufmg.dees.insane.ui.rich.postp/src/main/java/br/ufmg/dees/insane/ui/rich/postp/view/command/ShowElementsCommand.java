@@ -61,11 +61,11 @@ public class ShowElementsCommand implements Command {
 	public void execute() {
 		Color c = new Color(238, 238, 238);
 		this.state = (PostpViewState) (parent.getView().getViewState());
-		if (this.state.getFaceVisualizable().getFillType() == "Transparent") {
+		if (this.state.getFaceVisualizable().getFillType() == "TRANSPARENT") {
 			this.state.getFaceVisualizable().setFillType("NONE");
 			InternalInterfacePostp.getShowElementsButton().setBackground(c);
 		} else {
-			this.state.getFaceVisualizable().setFillType("Transparent");
+			this.state.getFaceVisualizable().setFillType("TRANSPARENT");
 			InternalInterfacePostp.getShowElementsButton().setBackground(Color.cyan);
 		}
 		this.parent.getView().getDrawingArea().recompose();

@@ -99,12 +99,6 @@ public class AreaGPDraw extends Draw {
 			}
 			this.fillArea(g2);
 
-			if (isBoundaryOn) {
-				g2.setStroke(new BasicStroke(lineWidth, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-				g2.setColor(faceColor);
-				GeneralPath gPath = (faceGenPaths.get(0));
-				g2.draw(gPath);
-			}
 		}
 
 		Stroke currentStroke = g2.getStroke();
@@ -123,13 +117,6 @@ public class AreaGPDraw extends Draw {
 		Color color;
 		switch (this.fillType) {
 		case NONE:
-			g2.setStroke(new BasicStroke(lineWidth * 2, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-			g2.setColor(faceColor);
-
-			for (int k = 0; k < faceGenPaths.size(); k++) {
-				GeneralPath gPath = (faceGenPaths.get(k));
-				g2.draw(gPath);
-			}
 			break;
 		case TRANSPARENT:
 			color = this.fillColor;

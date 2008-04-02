@@ -1933,7 +1933,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 			InternalInterfacePostp.getShowNodesButton().setBackground(c);
 		}
 
-		if (((PostpViewState) view.getViewState()).getFaceVisualizable().getFillType() == "Transparent") {
+		if (((PostpViewState) view.getViewState()).getFaceVisualizable().getFillType() == "TRANSPARENT") {
 			InternalInterfacePostp.getShowElementsButton().setBackground(Color.cyan);
 		} else {
 			InternalInterfacePostp.getShowElementsButton().setBackground(c);

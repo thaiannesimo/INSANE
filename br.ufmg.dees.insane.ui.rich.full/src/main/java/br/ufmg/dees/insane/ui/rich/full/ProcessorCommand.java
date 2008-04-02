@@ -243,7 +243,7 @@ public class ProcessorCommand implements Command {
 	private void solver(FemModel femModel, Solution solution) {
 		int nError = 0;
 
-		String aux = intFrame.getModel().getName().replace(".msh", "");
+		String aux = frame.getMeshName().replace(".msh", "");
 
 		PersistenceAsXML pXML = new PersistenceAsXML();
 		pXML.setModel(femModel);
@@ -258,9 +258,8 @@ public class ProcessorCommand implements Command {
 		pInsane.setSolution(solution);
 		pXML.getModel().addObserver(pInsane);
 		PersistenceAsInsane.setPath(frame.getPath());
-		PersistenceAsXML.setFileName(aux);
-
-		frame.setMeshName(aux);
+		PersistenceAsInsane.setFileName(aux);
+		PersistenceAsInsane.setSimpleName(aux);
 
 		final ShowConsoleWriter console = new ShowConsoleWriter(frame, pXML);
 		final Solver solver = new Solver(pXML);
@@ -309,8 +308,6 @@ public class ProcessorCommand implements Command {
 
 			String msg = bundle.getString("dlgProcessor_msg9");
 			frame.getStatusBar().addText(msg);
-			// JOptionPane.showMessageDialog(frame, msg,
-			// bundle.getString("dlgInfoMsg"), JOptionPane.INFORMATION_MESSAGE);
 			frame.setSolved(true);
 			intFrame.setFemModel(null);
 			intFrame.updateMenuAndToolBarModel();

@@ -191,11 +191,11 @@ public class FacesStateComposer implements Composable {
 					if (this.faceStateVisualizable.getFillType().equals("NONE")) {
 						face.setFillType((byte) 1);
 					}
-					if (this.faceStateVisualizable.getFillType().equals("Transparent")) {
+					if (this.faceStateVisualizable.getFillType().equals("TRANSPARENT")) {
 						face.setFillType((byte) 2);
 						face.setIntensity(this.faceStateVisualizable.getIntensity());
 					}
-					if (this.faceStateVisualizable.getFillType().equals("Opaque")) {
+					if (this.faceStateVisualizable.getFillType().equals("OPAQUE")) {
 						face.setFillType((byte) 3);
 					}
 
