@@ -49,6 +49,7 @@ public class MeshConcreteCarreira extends MeshConcrete implements Serializable {
 	 */
 	public MeshConcreteCarreira(double e0, double fc, double ec, double ft, double et, double ni, double shearfactor) {
 		this.setLabel("ConcreteCarreira");
+		this.setMatContitutiveModel("LinearElasticConstModel");
 		this.setMaterialValues(new HashMap<String, Double>(7, 1)); 
 		this.setMaterialValues(MeshConcrete.E0, e0);
 		this.setMaterialValues(MeshConcrete.F_C, fc);

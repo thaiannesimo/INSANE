@@ -62,7 +62,9 @@ import javax.swing.table.TableModel;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
+import br.ufmg.dees.insane.model.prep.mesh.analysis.MeshAnalysisModel;
 import br.ufmg.dees.insane.model.prep.mesh.material.MeshBilinearPlasticIsotropic;
+import br.ufmg.dees.insane.model.prep.mesh.material.MeshCarreiraIngraffea;
 import br.ufmg.dees.insane.model.prep.mesh.material.MeshConcreteCarreira;
 import br.ufmg.dees.insane.model.prep.mesh.material.MeshConcreteEC2;
 import br.ufmg.dees.insane.model.prep.mesh.material.MeshConcreteIzzudin2002;
@@ -104,13 +106,10 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 	private NumberFormat			nf;
 	private ResourceBundle			bundle;
 	private MeshPrepModel			meshModel;
-
 	private int						matIndex;
-
 	private String[]				columnName;
 	private Object[][]				tabLines;
 	private String[]				materialNames;
-
 	private JComboBox				cmbMatMedia;
 
 // ****************************************************************************
@@ -155,7 +154,10 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
-	/** Return the tab Restraints. */
+	/** 
+	 * Return the tab Restraints.
+	 * @return sectionPanel
+	 */
 	private JPanel getMaterialPanel() {
 		JPanel sectionPanel = new JPanel();
 		this.setDimensionComponent(sectionPanel, new Dimension(w, 270));
@@ -168,6 +170,9 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
+	/**
+	 * @return materialPanel
+	 */
 	private JPanel getMaterialListPanel() {
 		Dimension dimMaterialPanel = new Dimension(200, 270);
 		Dimension dimPanelCombo = new Dimension(200, 60);
@@ -183,21 +188,16 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 		this.setDimensionComponent(panel1, dimPanelCombo);
 
 		// ComboBox
+		MeshAnalysisModel mam = new MeshAnalysisModel(bundle);
+		mam.makeAnalysis(meshModel.getGlobalAnalysisModel());
+		ArrayList<String> idMaterialList = mam.getIdMaterialList();
+		
 		cmbMatMedia = new JComboBox();
-		cmbMatMedia.addItem("BilinearPlasticIsotropic");
-		cmbMatMedia.addItem("ConcreteCarreira");
-		cmbMatMedia.addItem("ConcreteEC2");
-		cmbMatMedia.addItem("ConcreteIzzudin2002");
-		cmbMatMedia.addItem("ConcreteNB1");
-		cmbMatMedia.addItem("ConcreteSun1993");
-		cmbMatMedia.addItem("LinearElasticIsotropic");
-		cmbMatMedia.addItem("LinearElasticOrthotropic");
-		cmbMatMedia.addItem("LinearPlasticIsotropic");
-		cmbMatMedia.addItem("PolarLinearElasticIsotropic");
-		cmbMatMedia.addItem("PolarVonMises");
-		cmbMatMedia.addItem("VonMises");
+		for (int i = 0; i < idMaterialList.size(); i++) {
+			cmbMatMedia.addItem(idMaterialList.get(i));
+		}
 		cmbMatMedia.setPreferredSize(dimComboBox);
-		cmbMatMedia.setSelectedIndex(6);
+		cmbMatMedia.setSelectedIndex(0);
 
 		panel1.add(cmbMatMedia);
 
@@ -252,6 +252,9 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
+	/**
+	 * @return propertiesPanel
+	 */
 	private JPanel getPropertiesPanel() {
 		Dimension dimPanelC2 = new Dimension(290, 270);
 		Dimension dimScrollPanel = new Dimension(270, 240);
@@ -296,6 +299,9 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
+	/**
+	 * @return panelButtons
+	 */
 	private JPanel getButtonsPanel() {
 		JPanel panelButtons = new JPanel();
 		panelButtons.setLayout(new BoxLayout(panelButtons, BoxLayout.Y_AXIS));
@@ -359,7 +365,9 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
-	/** Updates the material names. */
+	/** Updates the material names.
+	 * @return materialNames
+	 */
 	private String[] updatesMaterialNames() {
 		ArrayList<MeshMaterial> materialList = meshModel.getMaterialsList();
 
@@ -375,37 +383,42 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
-	/** Updates the names CrossSections. */
+	/** 
+	 * Updates the names CrossSections. 
+	 * @param mat The MeshMaterial
+	 */
 	private void updateMatPropertiesPanel(MeshMaterial mat) {
 		HashMap<String, Double> matValues = mat.getMaterialValues();
+		 
+		if (matValues != null) {
+			ArrayList<String> keys = new ArrayList<String>();
 
-		ArrayList<String> keys = new ArrayList<String>();
+			Iterator<String> itr = matValues.keySet().iterator();
+			while (itr.hasNext()) {
+				String st = itr.next();
+				keys.add(st);
+			}
+			Collections.sort(keys);
 
-		Iterator<String> itr = matValues.keySet().iterator();
-		while (itr.hasNext()) {
-			String st = itr.next();
-			keys.add(st);
+			tabLines = new Object[keys.size()][2];
+
+			TableModel tblModel = new MaterialTableModel(tabLines, columnName);
+			tableMat.setModel(tblModel);
+
+			for (int i = 0; i < keys.size(); i++) {
+				tableMat.setValueAt(keys.get(i), i, 0);
+				tableMat.setValueAt(matValues.get(keys.get(i)), i, 1);
+			}
+
+			tableMat.setEnabled(false);
+			tableMat.setBackground(new Color(255, 255, 204));
+			TableColumn column0 = tableMat.getColumnModel().getColumn(0);
+			TableColumn column1 = tableMat.getColumnModel().getColumn(1);
+
+			column0.setPreferredWidth(140);
+			column1.setPreferredWidth(30);
+			tableMat.repaint();
 		}
-		Collections.sort(keys);
-
-		tabLines = new Object[keys.size()][2];
-
-		TableModel tblModel = new MaterialTableModel(tabLines, columnName);
-		tableMat.setModel(tblModel);
-
-		for (int i = 0; i < keys.size(); i++) {
-			tableMat.setValueAt(keys.get(i), i, 0);
-			tableMat.setValueAt(matValues.get(keys.get(i)), i, 1);
-		}
-
-		tableMat.setEnabled(false);
-		tableMat.setBackground(new Color(255, 255, 204));
-		TableColumn column0 = tableMat.getColumnModel().getColumn(0);
-		TableColumn column1 = tableMat.getColumnModel().getColumn(1);
-
-		column0.setPreferredWidth(140);
-		column1.setPreferredWidth(30);
-		tableMat.repaint();
 	}
 
 // ****************************************************************************
@@ -492,6 +505,13 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 				mat.setLabel(newName);
 				mat.setMaterialMedia("ConcreteSun1993");
 				meshModel.getMaterialsList().add(mat);
+				
+			} else if (currentMatMedia.equals("CarreiraIngraffea")) {
+				// (e0, es, nu, fc, ec, ft, gf, b )
+				mat = new MeshCarreiraIngraffea(1.0, 1.0, 0.2, 1.0, 1.0, 1.0, 1.0, 1.0);
+				mat.setLabel(newName);
+				mat.setMaterialMedia("CarreiraIngraffea");
+				meshModel.getMaterialsList().add(mat);
 			
 			} else if (currentMatMedia.equals("VonMises")) {
 				// (elast, hardening, ni, fy )
@@ -505,6 +525,24 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 				mat = new MeshPolarVonMises(1.0, 1.0, 0.2, 1.0, 1.0, 1.0, 1.0, 1.0);
 				mat.setLabel(newName);
 				mat.setMaterialMedia("PolarVonMises");
+				meshModel.getMaterialsList().add(mat);
+						
+			} else if (currentMatMedia.equals("Carol")) {
+				mat = new MeshMaterial(); // << corrigir
+				mat.setLabel(newName);
+				mat.setMaterialMedia("Carol");
+				meshModel.getMaterialsList().add(mat);
+				
+			} else if (currentMatMedia.equals("Kuhl")) {
+				mat = new MeshMaterial(); // << corrigir
+				mat.setLabel(newName);
+				mat.setMaterialMedia("Kuhl");
+				meshModel.getMaterialsList().add(mat);
+				
+			} else if (currentMatMedia.equals("OzboltPTV")) {
+				mat = new MeshMaterial(); // << corrigir
+				mat.setLabel(newName);
+				mat.setMaterialMedia("OzboltPTV");
 				meshModel.getMaterialsList().add(mat);
 			}
 
@@ -594,7 +632,9 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 
 	// ****************************************************************************
 
-	/** Modifies a cross section from a FEM Model */
+	/** 
+	 * Modifies a cross section from a FEM Model.
+	 */
 	private void modifyMaterial() {
 		if (listPanel.getSelectedValues().length != 0) {
 			matIndex = listPanel.getSelectedIndex();
@@ -611,7 +651,11 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 
 	// ****************************************************************************
 
-	/** Sets the dimensions for the components. */
+	/** 
+	 * Sets the dimensions for the components. 
+	 * @param comp The Component
+	 * @param dim The Dimension
+	 */
 	private void setDimensionComponent(Component comp, Dimension dim) {
 		comp.setSize(dim);
 		comp.setPreferredSize(dim);
@@ -719,35 +763,58 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 		private String[]			columnNames;
 		private Object[][]			cell;
 
+		/**
+		 * 
+		 * Default constructor.
+		 * @param cell The Object[][]
+		 * @param columnNames The String[]
+		 */
 		public MaterialTableModel(Object[][] cell, String[] columnNames) {
 			this.cell = cell;
 			this.columnNames = columnNames;
 		}
 
+		/**
+		 * {@inheritDoc}
+		 */
 		public int getColumnCount() {
 			return columnNames.length;
 		}
 
+		/**
+		 * {@inheritDoc}
+		 */
 		public int getRowCount() {
 			return cell.length;
 		}
 
+		/**
+		 * {@inheritDoc}
+		 */
 		public Object getValueAt(int row, int col) {
 			return cell[row][col];
 		}
 
+		/**
+		 * {@inheritDoc}
+		 */
 		public String getColumnName(int col) {
 			return columnNames[col];
 		}
 
+		/**
+		 * {@inheritDoc}
+		 */
 		public boolean isCellEditable(int row, int col) {
-			if (col < 1) {
-				return false;
-			} else {
+			if (col > 1) {
 				return true;
 			}
+			return true;
 		}
 
+		/**
+		 * {@inheritDoc}
+		 */
 		public void setValueAt(Object value, int row, int col) {
 			if ((col == 1) && (value instanceof String)) {
 				try {
@@ -765,12 +832,5 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 
 	}
 
-	// ****************************************************************************
-
-	/** The main method to test this dialog. */
-	public static void main(String[] args) {
-		new ModelMaterialListDialog(null);
-	}
-
-	// ****************************************************************************
+// ****************************************************************************
 }

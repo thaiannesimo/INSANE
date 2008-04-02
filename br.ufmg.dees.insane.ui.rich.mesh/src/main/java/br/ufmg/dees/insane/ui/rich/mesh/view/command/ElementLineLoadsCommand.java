@@ -101,6 +101,7 @@ public class ElementLineLoadsCommand implements Command, Cloneable {
 			frame.getStatusBar().addText(bundle.getString("cmdElemAttributes_msg1"));
 
 			if (!meshModel.getLoadingList().isEmpty()) {
+				state.getFaceVisualizable().setLabelOn(true);
 				state.getVertexVisualizable().setLabelOn(true);
 				state.getVertexVisualizable().setCoordsOn(true);
 				da.repaint();
@@ -108,6 +109,7 @@ public class ElementLineLoadsCommand implements Command, Cloneable {
 				ElementLineLoadsDialog dlg = new ElementLineLoadsDialog(intFrame, elemList);
 
 				if (dlg.getOptionButton() == 0) {
+					state.getFaceVisualizable().setLabelOn(false);
 					state.getVertexVisualizable().setLabelOn(false);
 					state.getVertexVisualizable().setCoordsOn(false);
 					intFrame.getController().composeOnlyLoads();
@@ -115,6 +117,7 @@ public class ElementLineLoadsCommand implements Command, Cloneable {
 		        	da.repaint();
 					frame.getStatusBar().addText(bundle.getString("cmdElemAttributes_msg2"));
 				} else {
+					state.getFaceVisualizable().setLabelOn(false);
 					state.getVertexVisualizable().setLabelOn(false);
 					state.getVertexVisualizable().setCoordsOn(false);
 		        	intFrame.getView().getController().deSelectAll();

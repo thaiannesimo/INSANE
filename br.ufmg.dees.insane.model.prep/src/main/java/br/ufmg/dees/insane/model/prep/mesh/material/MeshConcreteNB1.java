@@ -45,6 +45,7 @@ public class MeshConcreteNB1 extends MeshConcrete implements  Serializable {
 	 */
 	public MeshConcreteNB1(double fck, double ni, double shearfactor) {
 		this.setLabel("ConcreteNB1");
+		this.setMatContitutiveModel("LinearElasticConstModel");
 		this.setMaterialValues(new HashMap<String, Double>(4, 1));
 		this.setMaterialValues(MeshConcrete.F_CK, fck);
 		this.setMaterialValues(MeshMaterial.POISSON, ni);

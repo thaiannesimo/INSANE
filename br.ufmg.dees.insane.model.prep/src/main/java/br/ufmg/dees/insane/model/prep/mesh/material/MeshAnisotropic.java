@@ -43,5 +43,6 @@ public class MeshAnisotropic extends MeshMaterial implements Serializable {
 	 */
 	public MeshAnisotropic() {
 		this.setLabel("Anisotropic");
+		this.setMatContitutiveModel("LinearElasticConstModel");
 	}
 }

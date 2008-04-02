@@ -49,6 +49,7 @@ public class MeshBilinearPlasticIsotropic extends MeshMaterial implements Serial
 	 */
 	public MeshBilinearPlasticIsotropic(double elast, double shearmod, double ni, double fy, double thermalcoeff) {
 		this.setLabel("BilinearPlasticIsotropic");
+		this.setMatContitutiveModel("LinearElasticConstModel");
 		this.setMaterialValues(new HashMap<String, Double>(5));
 		this.setMaterialValues(MeshMaterial.ELASTICITY, elast);
 		this.setMaterialValues(MeshMaterial.SHEAR_MODULUS, shearmod);

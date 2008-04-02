@@ -50,6 +50,7 @@ public class MeshLinearPlasticIsotropic extends MeshMaterial implements Serializ
 	 */
 	public MeshLinearPlasticIsotropic(double elast, double shearmod, double ni, double fy, double thermalcoeff, double shearfactor) {
 		this.setLabel("LinearPlasticIsotropic");
+		this.setMatContitutiveModel("LinearElasticConstModel");
 		this.setMaterialValues(new HashMap<String, Double>(6));
 		this.setMaterialValues(MeshMaterial.ELASTICITY, elast);
 		this.setMaterialValues(MeshMaterial.SHEAR_MODULUS, shearmod);

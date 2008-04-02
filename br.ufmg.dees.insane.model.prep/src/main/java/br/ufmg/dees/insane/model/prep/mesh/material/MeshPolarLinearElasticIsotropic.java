@@ -51,6 +51,7 @@ public class MeshPolarLinearElasticIsotropic extends MeshPolarMaterial implement
 	 */
 	public MeshPolarLinearElasticIsotropic(double elast, double shearmod, double ni, double thermalcoeff, double alpha, double eta, double lf, double lt) {
 		this.setLabel("PolarLinearElasticIsotropic");
+		this.setMatContitutiveModel("LinearElasticConstModel");
 		this.setMaterialValues(new HashMap<String, Double>(4, 1));
 		this.setMaterialValues(MeshMaterial.ELASTICITY, elast);
 		this.setMaterialValues(MeshMaterial.SHEAR_MODULUS, shearmod);

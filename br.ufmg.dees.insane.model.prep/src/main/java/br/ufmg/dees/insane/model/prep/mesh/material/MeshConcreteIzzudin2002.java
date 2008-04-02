@@ -46,6 +46,7 @@ public class MeshConcreteIzzudin2002 extends MeshConcrete implements Serializabl
 	 */
 	public MeshConcreteIzzudin2002(double fc, double ec0, double ni, double shearfactor) {
 		this.setLabel("ConcreteIzzudin2002");
+		this.setMatContitutiveModel("LinearElasticConstModel");
 		this.setMaterialValues(new HashMap<String, Double>(4));
 		this.setMaterialValues(MeshConcrete.F_C, fc);
 		this.setMaterialValues(MeshConcrete.E_C0, ec0);

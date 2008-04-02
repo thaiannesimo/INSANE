@@ -43,6 +43,9 @@ public class MeshMaterial implements Serializable {
 	
 	/** A string to represents the material media. */
 	private String materialMedia;
+	
+	/** A string to represents the constitutive model associated with this material. */
+	private String matContitutiveModel;
 
 	/** The values of this Material. */
 	private HashMap<String, Double> materialValues;
@@ -173,5 +176,20 @@ public class MeshMaterial implements Serializable {
 	 */
 	public void setMaterialMedia(String materialMedia) {
 		this.materialMedia = materialMedia;
-	}	
+	}
+
+	/**
+	 * @return the matContitutiveModel
+	 */
+	public String getMatContitutiveModel() {
+		return matContitutiveModel;
+	}
+
+	/**
+	 * @param matContitutiveModel the matContitutiveModel to set
+	 */
+	public void setMatContitutiveModel(String matContitutiveModel) {
+		this.matContitutiveModel = matContitutiveModel;
+	}
+
 }

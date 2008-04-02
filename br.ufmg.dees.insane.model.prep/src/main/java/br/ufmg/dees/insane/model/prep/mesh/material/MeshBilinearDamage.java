@@ -52,6 +52,7 @@ public class MeshBilinearDamage extends MeshConcrete implements Serializable {
 	 */
 	public MeshBilinearDamage(double e0, double es, double nu, double fc, double ec, double ft, double gf, double b) {
 		this.setLabel("BilinearDamage");
+		this.setMatContitutiveModel("LinearElasticConstModel");
 		this.setMaterialValues(new HashMap<String, Double>(7));
 		this.setMaterialValues(MeshConcrete.E0, e0);
 		this.setMaterialValues(MeshConcrete.E_S, es);

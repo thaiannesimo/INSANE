@@ -57,6 +57,7 @@ public class MeshLinearElasticOrthotropic extends MeshMaterial implements Serial
 	 */
 	public MeshLinearElasticOrthotropic(double e1, double e2, double e3, double nu12, double nu13, double nu23, double g12, double g13, double g23, double thermalcoeff, double shearfactor) {
 		this.setLabel("LinearElasticOrthotropic");
+		this.setMatContitutiveModel("LinearElasticConstModel");
 		this.setMaterialValues(new HashMap<String, Double>(11));
 		this.setMaterialValues(MeshMaterial.ELASTICITY, e1);
 		this.setMaterialValues(MeshMaterial.ELASTICITY22, e2);

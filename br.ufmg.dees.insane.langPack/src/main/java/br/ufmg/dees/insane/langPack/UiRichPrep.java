@@ -780,9 +780,10 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgElLineLoads_msg3", "Example"},
 		{"dlgElLineLoads_msg4", "Select one load at table."},
 		{"dlgElLineLoads_msg5", "Line loads."},
-		{"dlgElLineLoads_msg6", "Elem: "},
-		{"dlgElLineLoads_msg7", "Load n\u00ba "},
+		{"dlgElLineLoads_msg6", "Elem ref: "},
+		{"dlgElLineLoads_msg7", "- line load n\u00ba "},
 		{"dlgElLineLoads_msg8", "Segment: "},
+		{"dlgElLineLoads_msg9", "On boundary"},
 		
 		
 		// Element Area Loads Dialog
@@ -792,8 +793,8 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgElAreaLoads_msg3", "Example"},
 		{"dlgElAreaLoads_msg4", "Select one load at table."},
 		{"dlgElAreaLoads_msg5", "Area loads"},
-		{"dlgElAreaLoads_msg6", "Elem: "},
-		{"dlgElAreaLoads_msg7", "Load n\u00ba "},
+		{"dlgElAreaLoads_msg6", "Elem ref: "},
+		{"dlgElAreaLoads_msg7", "- area load n\u00ba "},
 		{"dlgElAreaLoads_msg8", "Uniform"},
 		
 
@@ -1234,6 +1235,8 @@ public class UiRichPrep extends ListResourceBundle {
 	{"cmdElemAttributes_msg18", "Quadratic"},
 	{"cmdElemAttributes_msg19", "Cubic"},
 	{"cmdElemAttributes_msg20", "Quartic"},
+	{"cmdElemAttributes_msg21", "Problem Driver"},
+	
 	
 	// Make FemModelCommand
 	{"cmdMakeFEM_msg1", "The Finite Elements Model was created." 

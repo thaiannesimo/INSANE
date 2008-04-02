@@ -288,7 +288,7 @@ public class SectionThicknessDialog extends JDialog implements ActionListener {
 			newSection.setMaterial(meshModel.getMaterialsList().get(0));
 			meshModel.getSectionsList().add(newSection);
 			txtf_Name.setText(label);
-			txtf_t.setText(nf.format(0.0));
+			txtf_t.setText(nf.format(0.10));
 		} else {
 			newSection = currentSection;
 			txtf_Name.setText(currentSection.getLabel());

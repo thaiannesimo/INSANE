@@ -106,6 +106,7 @@ public class ElementAreaLoadsCommand implements Command, Cloneable {
 			frame.getStatusBar().addText(bundle.getString("cmdElemAttributes_msg1"));
 
 			if (!meshModel.getLoadingList().isEmpty()) {
+				state.getFaceVisualizable().setLabelOn(true);
 				state.getVertexVisualizable().setLabelOn(true);
 				da.repaint();
 				
@@ -114,12 +115,14 @@ public class ElementAreaLoadsCommand implements Command, Cloneable {
 				ElementAreaLoadsDialog dlg = new ElementAreaLoadsDialog(intFrame, facesSelected);
 
 				if (dlg.getOptionButton() == 0) {
+					state.getFaceVisualizable().setLabelOn(false);
 					state.getVertexVisualizable().setLabelOn(false);
 					intFrame.getController().composeOnlyLoads();
 		        	intFrame.getView().getController().deSelectAll();
 		        	da.repaint();
 					frame.getStatusBar().addText(bundle.getString("cmdElemAttributes_msg2"));
 				} else {
+					state.getFaceVisualizable().setLabelOn(false);
 					state.getVertexVisualizable().setLabelOn(false);
 		        	intFrame.getView().getController().deSelectAll();
 		        	da.repaint();

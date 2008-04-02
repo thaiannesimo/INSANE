@@ -57,6 +57,7 @@ public class MeshLinearElasticIsotropic extends  MeshMaterial implements Seriali
 	 */
 	public MeshLinearElasticIsotropic(double elast, double shearmod, double ni, double shearfactor, double thermalcoeff) {
 		this.setLabel("LinearElasticIsotropic");
+		this.setMatContitutiveModel("LinearElasticConstModel");
 		this.setMaterialValues(new HashMap<String, Double>(8));
 		this.setMaterialValues(MeshMaterial.ELASTICITY, elast);
 		this.setMaterialValues(MeshMaterial.SHEAR_MODULUS, shearmod);

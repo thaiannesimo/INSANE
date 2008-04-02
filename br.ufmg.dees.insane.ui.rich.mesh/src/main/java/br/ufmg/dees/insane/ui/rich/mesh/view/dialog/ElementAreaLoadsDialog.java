@@ -306,7 +306,6 @@ public class ElementAreaLoadsDialog extends JDialog implements ActionListener {
         loadingC1Panel1b.add(btnAddAreaLoad);
         loadingC1Panel1b.add(this.includeSpace());
         loadingC1Panel1b.add(btnRemoveAreaLoad);
-        //loadingC1Panel1b.add(this.includeSpace());
         loadingC1Panel1b.add(chkUniform);
         
     	MeshLoading currentLoading = meshModel.getLoadingList().get(loadingIndex);
@@ -752,7 +751,7 @@ public class ElementAreaLoadsDialog extends JDialog implements ActionListener {
                 currentElemLoad.getPointLoadsList().clear();
                 
             	ArrayList<String> incidence = (ArrayList<String>) elem.getValue("INCIDENCE");
-            	ArrayList<String> intVertex = (ArrayList<String>) firstElem.getValue("INTVERTEX");
+            	ArrayList<String> intVertex = (ArrayList<String>) elem.getValue("INTVERTEX");
             	
             	int totalVertex = 0;
             	if (intVertex != null) {
@@ -1480,7 +1479,6 @@ public class ElementAreaLoadsDialog extends JDialog implements ActionListener {
 					return true;
 				}
 			}
-			
 			return false;
      	}
     }

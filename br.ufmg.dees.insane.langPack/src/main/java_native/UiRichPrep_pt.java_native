@@ -781,9 +781,10 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgElLineLoads_msg3", "Exemplo"},
 		{"dlgElLineLoads_msg4", "Selecione um ponto na tabela."},
 		{"dlgElLineLoads_msg5", "Cargas de linha."},
-		{"dlgElLineLoads_msg6", "Elem: "},
-		{"dlgElLineLoads_msg7", "Carga nº "},
+		{"dlgElLineLoads_msg6", "Elem ref: "},
+		{"dlgElLineLoads_msg7", "- carga de linha nº "},
 		{"dlgElLineLoads_msg8", "Segmento: "},
+		{"dlgElLineLoads_msg9", "No contorno"},
 		
 		
 		// Element Area Loads Dialog
@@ -793,8 +794,8 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgElAreaLoads_msg3", "Exemplo"},
 		{"dlgElAreaLoads_msg4", "Selecione um ponto na tabela."},
 		{"dlgElAreaLoads_msg5", "Cargas de área"},
-		{"dlgElAreaLoads_msg6", "Elem: "},
-		{"dlgElAreaLoads_msg7", "Carga nº "},
+		{"dlgElAreaLoads_msg6", "Elem ref: "},
+		{"dlgElAreaLoads_msg7", "- carga de área nº "},
 		{"dlgElAreaLoads_msg8", "Uniforme"},
 
 		
@@ -1242,7 +1243,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"cmdElemAttributes_msg18", "Quadrática"},
 		{"cmdElemAttributes_msg19", "Cúbica"},
 		{"cmdElemAttributes_msg20", "Quártica"},
-		
+		{"cmdElemAttributes_msg21", "Controlador do Problema"},
 		
 		
 		// Make FemModelCommand

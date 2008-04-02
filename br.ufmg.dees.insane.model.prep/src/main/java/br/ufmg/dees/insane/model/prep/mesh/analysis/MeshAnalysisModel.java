@@ -64,6 +64,7 @@ public class MeshAnalysisModel {
 	
 	private ArrayList<Integer> tableCellsEditable;
 	private ArrayList<Integer> validLoad;
+	private ArrayList<String> idMaterialList;
 	private boolean[] nodeAttrField;
 	private AnalysisModel gAnModel;
 	private ResourceBundle bundle;
@@ -78,6 +79,7 @@ public class MeshAnalysisModel {
 		this.bundle = b;
 		tableCellsEditable = new ArrayList<Integer>();
 		validLoad          = new ArrayList<Integer>();
+		idMaterialList     = new ArrayList<String>();
 		nodeAttrField      = new boolean[9];
 	}
 	
@@ -139,7 +141,7 @@ public class MeshAnalysisModel {
 	public void makeAnalysis(String gAnModelId) {
 		ArrayList<String> anModelList = this.getAnalysisModelList();
 
-		if (gAnModelId.equalsIgnoreCase(anModelList.get(0))) { // Beam
+		if (gAnModelId.equalsIgnoreCase(anModelList.get(0))) { // Beam [Tab-Roque = 1]
 			gAnModel = new Beam();
     		
 			tableCellsEditable.add(5); // Fx
@@ -156,7 +158,9 @@ public class MeshAnalysisModel {
 			nodeAttrField[7] = false; // Wxy
 			nodeAttrField[8] = false; // Wyy
 			
-		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(1))) { // Plane Frame
+			idMaterialList.add("LinearElasticIsotropic");
+			
+		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(1))) { // Plane Frame [Tab-Roque = 3]
 			gAnModel = new PlaneFrame();
     		
 			tableCellsEditable.add(4); // Fx
@@ -175,7 +179,9 @@ public class MeshAnalysisModel {
 			nodeAttrField[7] = false; // Wxy
 			nodeAttrField[8] = false; // Wyy
 			
-		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(2))) { // Plane Truss
+			idMaterialList.add("LinearElasticIsotropic");
+			
+		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(2))) { // Plane Truss [Tab-Roque = 4]
 			gAnModel = new PlaneTruss();
 			
     		tableCellsEditable.add(4); // Fx
@@ -192,7 +198,9 @@ public class MeshAnalysisModel {
 			nodeAttrField[7] = false; // Wxy
 			nodeAttrField[8] = false; // Wyy
 			
-		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(3))) { // Grid
+			idMaterialList.add("LinearElasticIsotropic");
+			
+		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(3))) { // Grid [Tab-Roque = 2]
 			gAnModel = new Grid();
 			
     		tableCellsEditable.add(5); // Fy
@@ -211,7 +219,9 @@ public class MeshAnalysisModel {
 			nodeAttrField[7] = false; // Wxy
 			nodeAttrField[8] = false; // Wyy
 			
-		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(4))) { // Space Frame
+			idMaterialList.add("LinearElasticIsotropic");
+			
+		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(4))) { // Space Frame [Tab-Roque = 5]
 			gAnModel = new SpaceFrame();
 			
     		tableCellsEditable.add(4); // Fx
@@ -236,7 +246,9 @@ public class MeshAnalysisModel {
 			nodeAttrField[7] = false; // Wxy
 			nodeAttrField[8] = false; // Wyy
 			
-		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(5))) { // Space Truss
+			idMaterialList.add("LinearElasticIsotropic");
+			
+		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(5))) { // Space Truss [Tab-Roque = 6]
 			gAnModel = new SpaceTruss();
 			
     		tableCellsEditable.add(4); // Fx
@@ -255,6 +267,8 @@ public class MeshAnalysisModel {
 			nodeAttrField[7] = false; // Wxy
 			nodeAttrField[8] = false; // Wyy
 			
+			idMaterialList.add("LinearElasticIsotropic");
+			
 		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(6))) { // Plane Stress
 			gAnModel = new PlaneStress();
 			
@@ -272,6 +286,14 @@ public class MeshAnalysisModel {
 			nodeAttrField[7] = false; // Wxy
 			nodeAttrField[8] = false; // Wyy
 			
+			idMaterialList.add("LinearElasticIsotropic");
+			idMaterialList.add("LinearElasticOrthotropic");
+			idMaterialList.add("PolarVonMises");
+			idMaterialList.add("VonMises");
+			idMaterialList.add("Carol");
+			idMaterialList.add("Kuhl");
+			idMaterialList.add("OzboltPTV");
+			
 		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(7))) { // Plane Strain
 			gAnModel = new PlaneStrain();
 			
@@ -288,6 +310,14 @@ public class MeshAnalysisModel {
 			nodeAttrField[6] = false; // Wxx
 			nodeAttrField[7] = false; // Wxy
 			nodeAttrField[8] = false; // Wyy
+			
+			idMaterialList.add("LinearElasticIsotropic");
+			idMaterialList.add("LinearElasticOrthotropic");
+			idMaterialList.add("PolarVonMises");
+			idMaterialList.add("VonMises");
+			idMaterialList.add("Carol");
+			idMaterialList.add("Kuhl");
+			idMaterialList.add("OzboltPTV");
 		
 		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(8))) { // Axisymmetric
 			gAnModel = new Axisymmetric();		
@@ -305,6 +335,14 @@ public class MeshAnalysisModel {
 			nodeAttrField[6] = false; // Wxx
 			nodeAttrField[7] = false; // Wxy
 			nodeAttrField[8] = false; // Wyy
+			
+			idMaterialList.add("LinearElasticIsotropic");
+			idMaterialList.add("LinearElasticOrthotropic");
+			idMaterialList.add("PolarVonMises");
+			idMaterialList.add("VonMises");
+			idMaterialList.add("Carol");
+			idMaterialList.add("Kuhl");
+			idMaterialList.add("OzboltPTV");
 			
 		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(9))) { // Euler Space Frame
 			gAnModel = new EulerSpaceFrame();
@@ -331,6 +369,15 @@ public class MeshAnalysisModel {
 			nodeAttrField[7] = false; // Wxy
 			nodeAttrField[8] = false; // Wyy
 			
+			idMaterialList.add("LinearElasticIsotropic");
+			idMaterialList.add("BilinearPlasticIsotropic");
+			idMaterialList.add("CarreiraIngraffea");
+			idMaterialList.add("ConcreteCarreira");
+			idMaterialList.add("ConcreteEC2");
+			idMaterialList.add("ConcreteIzzudin2002");
+			idMaterialList.add("ConcreteNB1");
+			idMaterialList.add("ConcreteSun1993");
+			
 		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(10))) { // Timoshenko Space Frame
 			gAnModel = new TimoSpaceFrame();
 			
@@ -355,6 +402,15 @@ public class MeshAnalysisModel {
 			nodeAttrField[6] = false; // Wxx
 			nodeAttrField[7] = false; // Wxy
 			nodeAttrField[8] = false; // Wyy
+			
+			idMaterialList.add("LinearElasticIsotropic");
+			idMaterialList.add("BilinearPlasticIsotropic");
+			idMaterialList.add("CarreiraIngraffea");
+			idMaterialList.add("ConcreteCarreira");
+			idMaterialList.add("ConcreteEC2");
+			idMaterialList.add("ConcreteIzzudin2002");
+			idMaterialList.add("ConcreteNB1");
+			idMaterialList.add("ConcreteSun1993");
 
 		} else if ((gAnModelId.equalsIgnoreCase(anModelList.get(11))) // Reissner Mindlin Thick Plate
 			    || (gAnModelId.equalsIgnoreCase(anModelList.get(12))) // Reissner Mindlin Thin Plate with Reduced Integration
@@ -379,6 +435,8 @@ public class MeshAnalysisModel {
 			nodeAttrField[7] = false; // Wxy
 			nodeAttrField[8] = false; // Wyy
 			
+			idMaterialList.add("LinearElasticIsotropic");
+			
 		} else if ((gAnModelId.equalsIgnoreCase(anModelList.get(15))) // Reissner Mindlin Heterosis Thin Plate
 				|| (gAnModelId.equalsIgnoreCase(anModelList.get(16))) // Reissner Mindlin Heterosis Thin Plate with Reduced Integration 
 				  ) {
@@ -399,6 +457,8 @@ public class MeshAnalysisModel {
 			nodeAttrField[6] = false; // Wxx
 			nodeAttrField[7] = false; // Wxy
 			nodeAttrField[8] = false; // Wyy
+			
+			idMaterialList.add("LinearElasticIsotropic");
 			
 		} else if ((gAnModelId.equalsIgnoreCase(anModelList.get(17))) // Kirchhoff MZC Thin Plate with Numeric Integration
 				|| (gAnModelId.equalsIgnoreCase(anModelList.get(18))) // Kirchhoff MZC Thin Plate with Analytic Integration
@@ -421,6 +481,8 @@ public class MeshAnalysisModel {
 			nodeAttrField[7] = false; // Wxy
 			nodeAttrField[8] = false; // Wyy
 			
+			idMaterialList.add("LinearElasticIsotropic");
+			
 		} else if ((gAnModelId.equalsIgnoreCase(anModelList.get(19))) // Kirchhoff BFS Thin Plate with Numeric Integration
 				|| (gAnModelId.equalsIgnoreCase(anModelList.get(20))) // Kirchhoff BFS Thin Plate with Analytic Integration
 				  ) {
@@ -441,6 +503,8 @@ public class MeshAnalysisModel {
 			nodeAttrField[6] = false; // Wxx
 			nodeAttrField[7] = true;  // Wxy
 			nodeAttrField[8] = false; // Wyy
+			
+			idMaterialList.add("LinearElasticIsotropic");
 			
 		} else if ((gAnModelId.equalsIgnoreCase(anModelList.get(21))) // Kirchhoff CKZ Thin Plate with Numeric Integration
 				|| (gAnModelId.equalsIgnoreCase(anModelList.get(22))) // Kirchhoff CKZ Thin Plate with Analytic Integration
@@ -463,6 +527,8 @@ public class MeshAnalysisModel {
 			nodeAttrField[7] = false; // Wxy
 			nodeAttrField[8] = false; // Wyy
 			
+			idMaterialList.add("LinearElasticIsotropic");
+			
 		} else if ((gAnModelId.equalsIgnoreCase(anModelList.get(23))) // Kirchhoff Cowper Thin Plate with Numeric Integration
 				|| (gAnModelId.equalsIgnoreCase(anModelList.get(24))) // Kirchhoff Cowper Thin Plate with Analytic Integration  
 				  ) {
@@ -484,6 +550,8 @@ public class MeshAnalysisModel {
 			nodeAttrField[7] = true;  // Wxy
 			nodeAttrField[8] = true;  // Wyy
 			
+			idMaterialList.add("LinearElasticIsotropic");
+			
 		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(25))) { // 1D Straight Line
 			gAnModel = new Line_1D();
 			
@@ -498,6 +566,10 @@ public class MeshAnalysisModel {
 			nodeAttrField[6] = false; // Wxx
 			nodeAttrField[7] = false; // Wxy
 			nodeAttrField[8] = false; // Wyy
+			
+			idMaterialList.add("LinearElasticIsotropic");
+			idMaterialList.add("PolarVonMises");
+			idMaterialList.add("VonMises");
 			
 		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(26))) { // 2D Straight Line
 			gAnModel = new Line_2D();
@@ -515,6 +587,10 @@ public class MeshAnalysisModel {
 			nodeAttrField[6] = false; // Wxx
 			nodeAttrField[7] = false; // Wxy
 			nodeAttrField[8] = false; // Wyy
+			
+			idMaterialList.add("LinearElasticIsotropic");
+			idMaterialList.add("PolarVonMises");
+			idMaterialList.add("VonMises");
 			
 		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(27))) { // 3D Straight Line
 			gAnModel = new Line_3D();
@@ -534,6 +610,10 @@ public class MeshAnalysisModel {
 			nodeAttrField[6] = false; // Wxx
 			nodeAttrField[7] = false; // Wxy
 			nodeAttrField[8] = false; // Wyy
+			
+			idMaterialList.add("LinearElasticIsotropic");
+			idMaterialList.add("PolarVonMises");
+			idMaterialList.add("VonMises");
 
 			
 		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(28))) { // Solid
@@ -555,6 +635,14 @@ public class MeshAnalysisModel {
 			nodeAttrField[7] = false; // Wxy
 			nodeAttrField[8] = false; // Wyy
 			
+			idMaterialList.add("LinearElasticIsotropic");
+			idMaterialList.add("LinearElasticOrthotropic");
+			idMaterialList.add("PolarVonMises");
+			idMaterialList.add("VonMises");
+			idMaterialList.add("Carol");
+			idMaterialList.add("Kuhl");
+			idMaterialList.add("OzboltPTV");
+			
 		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(29))) { // Micropolar Continua Plane Stress
 			gAnModel = new PolarPlaneStress();
 			
@@ -574,6 +662,11 @@ public class MeshAnalysisModel {
 			nodeAttrField[7] = false; // Wxy
 			nodeAttrField[8] = false; // Wyy
 			
+			idMaterialList.add("LinearElasticIsotropic");
+			idMaterialList.add("PolarLinearElasticIsotropic");
+			idMaterialList.add("PolarVonMises");
+			idMaterialList.add("VonMises");
+			
 		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(30))) { // Micropolar Continua Plane Strain
 			gAnModel = new PolarPlaneStrain();
 			
@@ -592,6 +685,11 @@ public class MeshAnalysisModel {
 			nodeAttrField[6] = false; // Wxx
 			nodeAttrField[7] = false; // Wxy
 			nodeAttrField[8] = false; // Wyy
+			
+			idMaterialList.add("LinearElasticIsotropic");
+			idMaterialList.add("PolarLinearElasticIsotropic");
+			idMaterialList.add("PolarVonMises");
+			idMaterialList.add("VonMises");
 			
 		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(1001))) {
 			gAnModel = null;
@@ -617,6 +715,8 @@ public class MeshAnalysisModel {
 			nodeAttrField[6] = false; // Wxx
 			nodeAttrField[7] = false; // Wxy
 			nodeAttrField[8] = false; // Wyy
+			
+			idMaterialList.add("LinearElasticIsotropic");
 		}
 	}
 
@@ -648,7 +748,14 @@ public class MeshAnalysisModel {
 	 */
 	public boolean[] getNodeAttrField() {
 		return nodeAttrField;
-	}   
+	}
+
+	/**
+	 * @return the idMaterialList
+	 */
+	public ArrayList<String> getIdMaterialList() {
+		return idMaterialList;
+	}  
 	
 
 //  ****************************************************************************

@@ -59,6 +59,7 @@ public class MeshVonMises extends MeshMaterial implements Serializable {
 	 */
 	public MeshVonMises(double elast, double hardening, double ni, double fy) {
 		this.setLabel("VonMises");
+		this.setMatContitutiveModel("ElastoPlasticConstModel");
 		this.setMaterialValues(new HashMap<String, Double>(4));
 		this.setMaterialValues(MeshVonMises.ELASTICITY, elast);
 		this.setMaterialValues(MeshVonMises.HARDENING_MODULUS, hardening);

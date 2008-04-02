@@ -46,6 +46,7 @@ public class MeshConcreteSun1993 extends  MeshConcrete implements Serializable {
 	 */
 	public MeshConcreteSun1993(double fc, double ni, double shearfactor) {
 		this.setLabel("ConcreteSun1993");
+		this.setMatContitutiveModel("LinearElasticConstModel");
 		this.setMaterialValues(new HashMap<String, Double>(4, 1));
 		this.setMaterialValues(MeshConcrete.F_C, fc);
 		this.setMaterialValues(MeshMaterial.POISSON, ni);

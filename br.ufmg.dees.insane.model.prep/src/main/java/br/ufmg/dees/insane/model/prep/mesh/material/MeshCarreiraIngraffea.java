@@ -52,10 +52,13 @@ public class MeshCarreiraIngraffea extends MeshConcrete implements Serializable 
 	 */
 	public MeshCarreiraIngraffea(double e0, double es, double nu, double fc, double ec, double ft, double gf, double b) {
 		this.setLabel("CarreiraIngraffea");
+		this.setMatContitutiveModel("LinearElasticConstModel");
 		this.setMaterialValues(new HashMap<String, Double>(6)); 
 		this.setMaterialValues(MeshConcrete.E0, e0);
+		this.setMaterialValues(MeshConcrete.E_S, es);
 		this.setMaterialValues(MeshMaterial.POISSON, nu);
 		this.setMaterialValues(MeshConcrete.F_C, fc);
+		this.setMaterialValues(MeshConcrete.E_C, fc);
 		this.setMaterialValues(MeshConcrete.F_T, ft);
 		this.setMaterialValues(MeshConcrete.GF, gf);
 		this.setMaterialValues(MeshConcrete.BETA, b);
