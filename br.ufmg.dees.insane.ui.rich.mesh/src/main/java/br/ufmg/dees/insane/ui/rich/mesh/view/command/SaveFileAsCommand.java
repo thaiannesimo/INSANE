@@ -143,6 +143,13 @@ public class SaveFileAsCommand implements Command {
 		// Sets the model's path
 		model.setPath(fileChooser.getSelectedFile().getPath());
 		model.setFileParent(fileChooser.getSelectedFile().getParent());
+		
+		InsaneInterface frame = (InsaneInterface) intFrame.getOwner();
+		frame.setMeshName(fileChooser.getSelectedFile().getName().replace(".geo", ""));
+		frame.setPath(fileChooser.getSelectedFile().getParent());
+		
+		System.out.println("Geo SaveFileAsCommand >> File Name: " + frame.getMeshName());
+		System.out.println("Geo SaveFileAsCommand >> Path: " + frame.getPath());
 
 		save();
 	}

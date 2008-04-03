@@ -243,7 +243,9 @@ public class ProcessorCommand implements Command {
 	private void solver(FemModel femModel, Solution solution) {
 		int nError = 0;
 
-		String aux = frame.getMeshName().replace(".msh", "");
+		String aux = frame.getMeshName();
+		System.out.println("ProcessorCommand >> File Name: " + frame.getMeshName());
+		System.out.println("ProcessorCommand >> Path: " + frame.getPath());
 
 		PersistenceAsXML pXML = new PersistenceAsXML();
 		pXML.setModel(femModel);

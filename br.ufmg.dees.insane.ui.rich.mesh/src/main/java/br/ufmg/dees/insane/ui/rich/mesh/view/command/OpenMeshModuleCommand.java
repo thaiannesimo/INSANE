@@ -93,7 +93,7 @@ public class OpenMeshModuleCommand implements Command {
 			}
 
 		}
-
+		
 		Object objAux = new Object();
 		try {
 			ObjectInputStream stream = new ObjectInputStream(new FileInputStream(fileChooser.getSelectedFile()));
@@ -127,6 +127,12 @@ public class OpenMeshModuleCommand implements Command {
 				newIntFrame.setName("v1");
 				newIntFrame.setTitle(bundle.getString("gIntFrameMesh") + modelToOpen.getName() + " - " + newIntFrame.getName());
 
+				frame.setMeshName(modelToOpen.getName().replace(".msh", ""));
+				frame.setPath(modelToOpen.getFileParent());
+				
+				System.out.println("OpenMeshModuleCommand >> File Name: " + frame.getMeshName());
+				System.out.println("OpenMeshModuleCommand >> Path: " + frame.getPath());
+				
 				frame.addInternalFrame(newIntFrame);
 				newIntFrame.toFront();
 

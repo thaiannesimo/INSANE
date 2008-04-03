@@ -131,6 +131,7 @@ public class SaveOnExitCommand implements Command {
 			model.setHasFile(true);
 			model.setIsModified(false);
 			model.setPath(modelFile.getPath());
+			model.setFileParent(modelFile.getParent());
 
 			this.save();
 

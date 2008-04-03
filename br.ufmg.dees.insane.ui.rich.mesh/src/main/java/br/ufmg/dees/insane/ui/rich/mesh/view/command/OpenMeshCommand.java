@@ -135,6 +135,12 @@ public class OpenMeshCommand implements Command {
 				newIntFrame.setName("v1");
 				newIntFrame.setTitle(bundle.getString("gIntFrameMesh") + modelToOpen.getName() + " - " + newIntFrame.getName());
 
+				frame.setMeshName(modelToOpen.getName().replace(".msh", ""));
+				frame.setPath(modelToOpen.getFileParent());
+				
+				System.out.println("OpenMeshCommand >> File Name: " + frame.getMeshName());
+				System.out.println("OpenMeshCommand >> Path: " + frame.getPath());
+				
 				frame.addInternalFrame(newIntFrame);
 				newIntFrame.toFront();
 

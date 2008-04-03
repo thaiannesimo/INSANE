@@ -97,7 +97,7 @@ public class MeshPrepController extends Controller {
 		if (meshModel.hasAttributes()) {
 			meshModel.getTempCurveList().clear();
 
-			ElementsComposer elementsComposer = new ElementsComposer(this.getView(), meshModel);
+			ElementsComposerOr elementsComposer = new ElementsComposerOr(this.getView(), meshModel);
 			elementsComposer.getVisualizable().setIsOn(true);
 			this.addComposer(elementsComposer);
 
@@ -126,7 +126,7 @@ public class MeshPrepController extends Controller {
 			this.addComposer(elAreaLoadsComposer);
 			
 		} else {
-			ElementsComposer elementsComposer = new ElementsComposer(this.getView(), meshModel);
+			ElementsComposerOr elementsComposer = new ElementsComposerOr(this.getView(), meshModel);
 			elementsComposer.getVisualizable().setIsOn(true);
 			this.addComposer(elementsComposer);
 
