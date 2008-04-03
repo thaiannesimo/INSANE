@@ -637,6 +637,10 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgNodeAttr_msg37", "x / X: ângulo entre eixo x local e X Global"},
 		{"dlgNodeAttr_msg38", "y / Y: ângulo entre eixo y local e Y Global"},
 		{"dlgNodeAttr_msg39", "z / Z: ângulo entre eixo z local e Z Global"},
+		{"dlgNodeAttr_msg40", "Wxx: curvatura em X"},
+		{"dlgNodeAttr_msg41", "Wxy: curvatura de torção"},
+		{"dlgNodeAttr_msg42", "Wyy: curvatura em Y"},
+		{"dlgNodeAttr_msg43", "Curvaturas"},
 
 		
 		// Cross Section Dialog

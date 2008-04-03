@@ -622,10 +622,10 @@ public class ParserMeshToFem {
 			DoublePointValues  dpvCoefB       = new DoublePointValues();
 			DoublePointValues  dpvCoefC       = new DoublePointValues();
 			
-			ArrayList<Integer> validLoads = meshAnalisysModel.getValidLoad();
+			ArrayList<Integer> validDOFs = meshAnalisysModel.getValidDOFs();
 			
-			for (int j = 0; j < validLoads.size(); j++) {
-				int pos = validLoads.get(j);
+			for (int j = 0; j < validDOFs.size(); j++) {
+				int pos = validDOFs.get(j);
 				bpvRestr.addPointValue(restr.getBooleanPointValue(pos));
 				dpvPreStateVar.addPointValue(preStateVar.getDoublePointValue(pos));
 				dpvCoefA.addPointValue(coefA.getDoublePointValue(pos));

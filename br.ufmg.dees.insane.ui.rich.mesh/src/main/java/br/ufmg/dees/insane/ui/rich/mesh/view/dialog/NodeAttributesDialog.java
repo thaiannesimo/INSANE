@@ -55,6 +55,9 @@ import javax.swing.JTextField;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 
+import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.analysisModel.BFSKirchhoffPlate;
+import br.ufmg.dees.insane.analysisModel.CowperKirchhoffPlate;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
@@ -77,6 +80,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 	private int						optionButton		= CANCEL_OPTION;
 	private JButton					btnCancel;
 	private JButton					btnOk;
+	private JButton					btnBend;
 
 	private JLabel					lblDx;
 	private JLabel					lblDy;
@@ -110,15 +114,8 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 	private JLabel					lblAngleY;
 	private JLabel					lblAngleZ;
 
-	private JCheckBox				restraintRdx;
-	private JCheckBox				restraintRdy;
-	private JCheckBox				restraintRdz;
-	private JCheckBox				restraintRrx;
-	private JCheckBox				restraintRry;
-	private JCheckBox				restraintRrz;
-	private JCheckBox				restraintWxx;
-	private JCheckBox				restraintWxy;
-	private JCheckBox				restraintWyy;
+	private JCheckBox				restraintRdx, restraintRdy, restraintRdz;
+	private JCheckBox				restraintRrx, restraintRry, restraintRrz;
 
 	private JTextField				txtfDx;
 	private JTextField				txtfDy;
@@ -152,7 +149,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 	private JTextField				txtfAngleY;
 	private JTextField				txtfAngleZ;
 
-	private boolean					rdx, rdy, rdz, rrx, rry, rrz;
+	private boolean					rdx, rdy, rdz, rrx, rry, rrz, wxx, wxy, wyy;
 	private double					angX, angY, angZ;
 	private double					kx, ky, kz, krx, kry, krz;
 	private double					dx, dy, dz, rx, ry, rz;
@@ -168,13 +165,15 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 	private MeshPrepModel			meshModel;
 	private Vertex					firstVertex;
 	private ArrayList<Vertex>		vertexList;
+	private AnalysisModel			gAnalysisModel;
+	private boolean[]                enableKey;
 
 	private static Dimension		dimPanelC1			= new Dimension(270, 190);
 	private static Dimension		dimPanelC2			= new Dimension(70, 190);
 	private static Dimension		dimPanelImg			= new Dimension(160, 190);
 	private static Dimension		dimLbl				= new Dimension(270, 20);
 	private static Dimension		dimTxtf				= new Dimension(60, 20);
-	private static Dimension		dimButtons			= new Dimension(85, 25);
+	private static Dimension		dimButtons			= new Dimension(100, 25);
 
 // ****************************************************************************
 
@@ -191,12 +190,12 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 		this.w = 520;
 		init();
-		this.setDimensionComponent(this, new Dimension(w, 290));
+		this.setDimensionComponent(this, new Dimension(w, 335));
 		this.setLocationRelativeTo((InsaneInterface) intFrame.getOwner());
 		this.setResizable(false);
 		this.setModal(true);
 		this.validate();
-		this.setAlwaysOnTop(true);
+		//this.setAlwaysOnTop(true);
 		this.setVisible(true);
 	}
 
@@ -204,6 +203,16 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 
 	/** Initializes the components of the dialog. */
 	public void init() {
+		nf = (DecimalFormat) NumberFormat.getNumberInstance(Locale.UK);
+		nf.setMaximumFractionDigits(3);
+		nf.setMinimumFractionDigits(3);
+		
+    	// Defining the cell that can be changed.
+    	MeshAnalysisModel mam = new MeshAnalysisModel(bundle);
+    	mam.makeAnalysis(meshModel.getGlobalAnalysisModel());
+    	gAnalysisModel = mam.getAnalysisModel();
+    	enableKey = mam.getNodeAttrField();
+		
 		tabbedPane = new JTabbedPane();
 		this.setDimensionComponent(tabbedPane, new Dimension(480, 215));
 		tabbedPane.add(bundle.getString("dlgNodeAttr_msg1"), getTabRestraints());
@@ -212,34 +221,47 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 		tabbedPane.add(bundle.getString("dlgNodeAttr_msg4"), getTabConstraints());
 		tabbedPane.add(bundle.getString("dlgNodeAttr_msg5"), getTabPreDesloc());
 		tabbedPane.add(bundle.getString("dlgNodeAttr_msg6"), getTabAngle());
-		tabbedPane.addChangeListener(this);
-
-		// ----------------------------------------------------------------------
-
-		nf = (DecimalFormat) NumberFormat.getNumberInstance(Locale.UK);
-		nf.setMaximumFractionDigits(3);
-		nf.setMinimumFractionDigits(3);
+		
 		this.initFields();
 
-		// ----------------------------------------------------------------------
-
 		container = getContentPane();
-		container.add(BorderLayout.CENTER, tabbedPane);
+		container.add(BorderLayout.NORTH, tabbedPane);
+		container.add(BorderLayout.CENTER, getAnalysisPanel());
 		container.add(BorderLayout.SOUTH, this.getPanelButtons());
 	}
+	
+//  ****************************************************************************
+    
+    /**
+     * Returns the analysis model panel.
+     * @return elemAnalysisPanel
+     */
+    private JPanel getAnalysisPanel() {
+        
+    	Dimension dimAnalysisPanel  = new Dimension(w, 45);
+    	Dimension dimTxtf           = new Dimension(w - 20, 20);
+    	
+    	JPanel elemAnalysisPanel = new JPanel();
+    	elemAnalysisPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
+    	elemAnalysisPanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgAnalysis_msg0")));
+    	this.setDimensionComponent(elemAnalysisPanel, dimAnalysisPanel);
+
+    	JLabel label = new JLabel(meshModel.getGlobalAnalysisModel());
+  		this.setDimensionComponent(label, dimTxtf);
+    
+		elemAnalysisPanel.add(label);
+        
+	    return elemAnalysisPanel;
+    } 	
 
 // ****************************************************************************
 
 	/** Initializes all fields. */
 	private void initFields() {
-    	// Defining the cell that can be changed.
-    	MeshAnalysisModel mam = new MeshAnalysisModel(bundle);
-    	mam.makeAnalysis(meshModel.getGlobalAnalysisModel());
-    	boolean[] enableKey = mam.getNodeAttrField();
-		
-		this.setTitle(bundle.getString("dlgNodeAttr_msg0") + "  /  " + bundle.getString("dlgAnalysis_msg0") + ":  " + meshModel.getGlobalAnalysisModel());
 
-		// ----------------------------------------------------------------------
+		this.setTitle(bundle.getString("dlgNodeAttr_msg0"));
+
+		// ---------------------------------------------------------------------
 		// Filling the restraints fields
 		restraintRdx.setEnabled(enableKey[0]);
 		restraintRdy.setEnabled(enableKey[1]);
@@ -247,11 +269,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 		restraintRrx.setEnabled(enableKey[3]);
 		restraintRry.setEnabled(enableKey[4]);
 		restraintRrz.setEnabled(enableKey[5]);
-		//restraintWxx.setEnabled(enableKey[6]);
-		//restraintWxy.setEnabled(enableKey[7]);
-		//restraintWyy.setEnabled(enableKey[8]);
 		
-
 		if (firstVertex.getValue("RESTRAINTS") != null) {
 			BooleanPointValues bpv = (BooleanPointValues) firstVertex.getValue("RESTRAINTS");
 			restraintRdx.setSelected(bpv.getBooleanPointValue(0));
@@ -260,9 +278,15 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 			restraintRrx.setSelected(bpv.getBooleanPointValue(3));
 			restraintRry.setSelected(bpv.getBooleanPointValue(4));
 			restraintRrz.setSelected(bpv.getBooleanPointValue(5));
+		
+			wxx = bpv.getBooleanPointValue(6);
+			wxy = bpv.getBooleanPointValue(7);
+			wyy = bpv.getBooleanPointValue(8);
+			
+			this.setButtonBendText();
 		}
 
-		// ----------------------------------------------------------------------
+		// ---------------------------------------------------------------------
 		// Filling the prescribed displacement fields
 		txtfDx.setEnabled(enableKey[0]);
 		txtfDy.setEnabled(enableKey[1]);
@@ -282,7 +306,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 			txtfRz.setText(nf.format(dpv.getDoublePointValue(5)));
 		}
 
-		// ----------------------------------------------------------------------
+		// ---------------------------------------------------------------------
 		// Filling the masses fields
 		txtfMsx.setEnabled(enableKey[0]);
 		txtfMsy.setEnabled(enableKey[1]);
@@ -302,7 +326,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 			txtfMsrz.setText(nf.format(dpv.getDoublePointValue(5)));
 		}
 
-		// ----------------------------------------------------------------------
+		// ---------------------------------------------------------------------
 		// Filling the constraints fields
 		txtfCx.setEnabled(enableKey[0]);
 		txtfCy.setEnabled(enableKey[1]);
@@ -322,7 +346,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 			txtfCrz.setText(nf.format(dpv.getDoublePointValue(5)));
 		}
 
-		// ----------------------------------------------------------------------
+		// ---------------------------------------------------------------------
 		// Filling the angle fields
 
 		if (firstVertex.getValue("ANGLE") != null) {
@@ -333,7 +357,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 			txtfAngleZ.setText(nf.format(dpv.getDoublePointValue(2)));
 		}
 
-		// ----------------------------------------------------------------------
+		// ---------------------------------------------------------------------
 		// Filling the springs fields
 		txtfKx.setEnabled(enableKey[0]);
 		txtfKy.setEnabled(enableKey[1]);
@@ -434,6 +458,10 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 		restraintRrz = new JCheckBox(bundle.getString("dlgNodeAttr_msg12"));
 		restraintRrz.addActionListener(this);
 		this.setDimensionComponent(restraintRrz, dimCheckBox);
+		
+		btnBend = new JButton(bundle.getString("dlgNodeAttr_msg43"));
+		this.setDimensionComponent(btnBend, new Dimension(260, 20));
+		btnBend.addActionListener(this);
 
 		FlowLayout flow1;
 		flow1 = new FlowLayout();
@@ -449,7 +477,14 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 		panelC1.add(restraintRdz);
 		panelC1.add(restraintRrx);
 		panelC1.add(restraintRry);
-		panelC1.add(restraintRrz);
+
+		if ((gAnalysisModel instanceof BFSKirchhoffPlate) 
+		 || (gAnalysisModel instanceof CowperKirchhoffPlate)) {
+			panelC1.add(btnBend);
+		} else {
+			panelC1.add(restraintRrz);
+		}
+
 
 		JPanel panelC2 = new JPanel();
 		this.setDimensionComponent(panelC2, dimPanelC2);
@@ -878,13 +913,9 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 		this.setDimensionComponent(btnCancel, dimButtons);
 		btnCancel.addActionListener(this);
 
-		FlowLayout flow = new FlowLayout();
-		flow.setAlignment(FlowLayout.CENTER);
-		flow.setHgap(15);
-
 		JPanel panelButtons = new JPanel();
 		this.setDimensionComponent(panelButtons, new Dimension(w, 35));
-		panelButtons.setLayout(flow);
+		panelButtons.setLayout(new FlowLayout(FlowLayout.CENTER, 25, 3));
 
 		panelButtons.add(btnOk);
 		panelButtons.add(btnCancel);
@@ -964,7 +995,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 
 	    		intFrame.setFemModel(null);
 	    		intFrame.updateMenuAndToolBarModel();
-	    		
+	
 				this.optionButton = OK_OPTION;
 				this.setVisible(false);
 			} catch (Exception ex) {
@@ -973,6 +1004,22 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 				JOptionPane.showMessageDialog(this, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.INFORMATION_MESSAGE);
 				this.setVisible(true);
 			}
+		} else if (e.getSource() == btnBend) {
+			
+			PlateBendDialog dlgBend = new PlateBendDialog(intFrame, gAnalysisModel);
+			
+			dlgBend.getRestraintWxx().setSelected(wxx);
+			dlgBend.getRestraintWxy().setSelected(wxy);
+			dlgBend.getRestraintWyy().setSelected(wyy);
+			dlgBend.setVisible(true);
+			
+			if (dlgBend.getOptionButton() == 0) {
+				this.wxx = dlgBend.isBendWxx();
+				this.wxy = dlgBend.isBendWxy();
+				this.wyy = dlgBend.isBendWyy();
+				this.setButtonBendText();
+			}
+		
 		} else if (e.getSource() == restraintRdx) {
 			txtfKx.setText(nf.format(0.0));
 			txtfMsx.setText(nf.format(0.0));
@@ -1062,6 +1109,26 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 			this.setVisible(false);
 		}
 	}
+	
+//  ****************************************************************************
+	
+	/**
+	 * Sets the button bend text.
+	 */
+	private void setButtonBendText() {
+		String bends = "";
+		if (wxx) {
+			bends += "Wxx  ";
+		}
+		if (wxy) {
+			bends += "Wxy  ";
+		}
+		if (wyy) {
+			bends += "Wyy  ";
+		}
+		btnBend.setText(bundle.getString("dlgNodeAttr_msg43") + "  [ " + bends + " ]");
+	}
+
 
 //  ****************************************************************************
 	
@@ -1540,6 +1607,48 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 	 */
 	public JTabbedPane getTabbedPane() {
 		return tabbedPane;
+	}
+
+	/**
+	 * @return the wxx
+	 */
+	public boolean isWxx() {
+		return wxx;
+	}
+
+	/**
+	 * @param wxx the wxx to set
+	 */
+	public void setWxx(boolean wxx) {
+		this.wxx = wxx;
+	}
+
+	/**
+	 * @return the wxy
+	 */
+	public boolean isWxy() {
+		return wxy;
+	}
+
+	/**
+	 * @param wxy the wxy to set
+	 */
+	public void setWxy(boolean wxy) {
+		this.wxy = wxy;
+	}
+
+	/**
+	 * @return the wyy
+	 */
+	public boolean isWyy() {
+		return wyy;
+	}
+
+	/**
+	 * @param wyy the wyy to set
+	 */
+	public void setWyy(boolean wyy) {
+		this.wyy = wyy;
 	}
 
 // ****************************************************************************

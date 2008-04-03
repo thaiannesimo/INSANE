@@ -638,6 +638,10 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgNodeAttr_msg37", "x / X: angle between axis local x and Global X"},
 		{"dlgNodeAttr_msg38", "y / Y: angle between axis local y and Global Y"},
 		{"dlgNodeAttr_msg39", "z / Z: angle between axis local z and Global Z"},
+		{"dlgNodeAttr_msg40", "Wxx: bend at X"},
+		{"dlgNodeAttr_msg41", "Wxy: twisting bend"},
+		{"dlgNodeAttr_msg42", "Wyy: bend at Y"},
+		{"dlgNodeAttr_msg43", "Bends"},
 
 
 		// Cross Section Dialog

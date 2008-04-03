@@ -63,7 +63,7 @@ import br.ufmg.dees.insane.analysisModel.TimoSpaceFrame;
 public class MeshAnalysisModel {
 	
 	private ArrayList<Integer> tableCellsEditable;
-	private ArrayList<Integer> validLoad;
+	private ArrayList<Integer> validDOFs;
 	private ArrayList<String> idMaterialList;
 	private boolean[] nodeAttrField;
 	private AnalysisModel gAnModel;
@@ -78,7 +78,7 @@ public class MeshAnalysisModel {
 	public MeshAnalysisModel(ResourceBundle b) {
 		this.bundle = b;
 		tableCellsEditable = new ArrayList<Integer>();
-		validLoad          = new ArrayList<Integer>();
+		validDOFs          = new ArrayList<Integer>();
 		idMaterialList     = new ArrayList<String>();
 		nodeAttrField      = new boolean[9];
 	}
@@ -146,8 +146,8 @@ public class MeshAnalysisModel {
     		
 			tableCellsEditable.add(5); // Fx
     		tableCellsEditable.add(9); // Mz
-			validLoad.add(1);
-			validLoad.add(5);
+			validDOFs.add(1);
+			validDOFs.add(5);
 			nodeAttrField[0] = false; // Dx
 			nodeAttrField[1] = true;  // Dy
 			nodeAttrField[2] = false; // Dz
@@ -166,9 +166,9 @@ public class MeshAnalysisModel {
 			tableCellsEditable.add(4); // Fx
     		tableCellsEditable.add(5); // Fy
     		tableCellsEditable.add(9); // Mz
-			validLoad.add(0);
-			validLoad.add(1);
-			validLoad.add(5); 
+			validDOFs.add(0);
+			validDOFs.add(1);
+			validDOFs.add(5); 
 			nodeAttrField[0] = true;  // Dx
 			nodeAttrField[1] = true;  // Dy
 			nodeAttrField[2] = false; // Dz
@@ -186,8 +186,8 @@ public class MeshAnalysisModel {
 			
     		tableCellsEditable.add(4); // Fx
     		tableCellsEditable.add(5); // Fy
-			validLoad.add(0);
-			validLoad.add(1);
+			validDOFs.add(0);
+			validDOFs.add(1);
 			nodeAttrField[0] = true;  // Dx
 			nodeAttrField[1] = true;  // Dy
 			nodeAttrField[2] = false; // Dz
@@ -206,9 +206,9 @@ public class MeshAnalysisModel {
     		tableCellsEditable.add(5); // Fy
     		tableCellsEditable.add(7); // Mx
     		tableCellsEditable.add(9); // Mz
-			validLoad.add(1);
-			validLoad.add(3);
-			validLoad.add(5);
+			validDOFs.add(1);
+			validDOFs.add(3);
+			validDOFs.add(5);
 			nodeAttrField[0] = false; // Dx
 			nodeAttrField[1] = true;  // Dy
 			nodeAttrField[2] = false; // Dz
@@ -230,12 +230,12 @@ public class MeshAnalysisModel {
     		tableCellsEditable.add(7); // Mx
     		tableCellsEditable.add(8); // My
     		tableCellsEditable.add(9); // Mz
-			validLoad.add(0);
-			validLoad.add(1);
-			validLoad.add(2);
-			validLoad.add(3);
-			validLoad.add(4);
-			validLoad.add(5);
+			validDOFs.add(0);
+			validDOFs.add(1);
+			validDOFs.add(2);
+			validDOFs.add(3);
+			validDOFs.add(4);
+			validDOFs.add(5);
 			nodeAttrField[0] = true;  // Dx
 			nodeAttrField[1] = true;  // Dy
 			nodeAttrField[2] = true;  // Dz
@@ -254,9 +254,9 @@ public class MeshAnalysisModel {
     		tableCellsEditable.add(4); // Fx
     		tableCellsEditable.add(5); // Fy
     		tableCellsEditable.add(6); // Fz
-			validLoad.add(0);
-			validLoad.add(1);
-			validLoad.add(2);
+			validDOFs.add(0);
+			validDOFs.add(1);
+			validDOFs.add(2);
 			nodeAttrField[0] = true;  // Dx
 			nodeAttrField[1] = true;  // Dy
 			nodeAttrField[2] = true;  // Dz
@@ -274,8 +274,8 @@ public class MeshAnalysisModel {
 			
     		tableCellsEditable.add(4);  // Fx
     		tableCellsEditable.add(5);  // Fy
-			validLoad.add(0);
-			validLoad.add(1);
+			validDOFs.add(0);
+			validDOFs.add(1);
 			nodeAttrField[0] = true;  // Dx
 			nodeAttrField[1] = true;  // Dy
 			nodeAttrField[2] = false; // Dz
@@ -299,8 +299,8 @@ public class MeshAnalysisModel {
 			
     		tableCellsEditable.add(4);  // Fx
     		tableCellsEditable.add(5);  // Fy
-			validLoad.add(0);
-			validLoad.add(1);
+			validDOFs.add(0);
+			validDOFs.add(1);
 			nodeAttrField[0] = true;  // Dx
 			nodeAttrField[1] = true;  // Dy
 			nodeAttrField[2] = false; // Dz
@@ -324,8 +324,8 @@ public class MeshAnalysisModel {
 			
     		tableCellsEditable.add(4);  // Fx
     		tableCellsEditable.add(5);  // Fy
-			validLoad.add(0);
-			validLoad.add(1);
+			validDOFs.add(0);
+			validDOFs.add(1);
 			nodeAttrField[0] = true;  // Dx
 			nodeAttrField[1] = true;  // Dy
 			nodeAttrField[2] = false; // Dz
@@ -353,12 +353,12 @@ public class MeshAnalysisModel {
     		tableCellsEditable.add(7); // Mx
     		tableCellsEditable.add(8); // My
     		tableCellsEditable.add(9); // Mz
-			validLoad.add(0);
-			validLoad.add(1);
-			validLoad.add(2);
-			validLoad.add(3);
-			validLoad.add(4);
-			validLoad.add(5);
+			validDOFs.add(0);
+			validDOFs.add(1);
+			validDOFs.add(2);
+			validDOFs.add(3);
+			validDOFs.add(4);
+			validDOFs.add(5);
 			nodeAttrField[0] = true;  // Dx
 			nodeAttrField[1] = true;  // Dy
 			nodeAttrField[2] = true;  // Dz
@@ -387,12 +387,12 @@ public class MeshAnalysisModel {
     		tableCellsEditable.add(7); // Mx
     		tableCellsEditable.add(8); // My
     		tableCellsEditable.add(9); // Mz
-			validLoad.add(0);
-			validLoad.add(1);
-			validLoad.add(2);
-			validLoad.add(3);
-			validLoad.add(4);
-			validLoad.add(5);
+			validDOFs.add(0);
+			validDOFs.add(1);
+			validDOFs.add(2);
+			validDOFs.add(3);
+			validDOFs.add(4);
+			validDOFs.add(5);
 			nodeAttrField[0] = true;  // Dx
 			nodeAttrField[1] = true;  // Dy
 			nodeAttrField[2] = true;  // Dz
@@ -422,9 +422,9 @@ public class MeshAnalysisModel {
     		tableCellsEditable.add(6); // Fz
     		tableCellsEditable.add(7); // Mx
     		tableCellsEditable.add(8); // My
-			validLoad.add(2); // Fz
-			validLoad.add(3); // Mx
-			validLoad.add(4); // My
+			validDOFs.add(2); // Fz
+			validDOFs.add(3); // Mx
+			validDOFs.add(4); // My
 			nodeAttrField[0] = false; // Dx
 			nodeAttrField[1] = false; // Dy
 			nodeAttrField[2] = true;  // Dz
@@ -445,9 +445,9 @@ public class MeshAnalysisModel {
     		tableCellsEditable.add(6); // Fz
     		tableCellsEditable.add(7); // Mx
     		tableCellsEditable.add(8); // My
-			validLoad.add(2); // Fz
-			validLoad.add(3); // Mx
-			validLoad.add(4); // My
+			validDOFs.add(2); // Fz
+			validDOFs.add(3); // Mx
+			validDOFs.add(4); // My
 			nodeAttrField[0] = false; // Dx
 			nodeAttrField[1] = false; // Dy
 			nodeAttrField[2] = true;  // Dz
@@ -468,9 +468,9 @@ public class MeshAnalysisModel {
     		tableCellsEditable.add(6); // Fz
     		tableCellsEditable.add(7); // Mx
     		tableCellsEditable.add(8); // My
-			validLoad.add(2); // Fz
-			validLoad.add(3); // Mx
-			validLoad.add(4); // My
+			validDOFs.add(2); // Fz
+			validDOFs.add(3); // Mx
+			validDOFs.add(4); // My
 			nodeAttrField[0] = false; // Dx
 			nodeAttrField[1] = false; // Dy
 			nodeAttrField[2] = true;  // Dz
@@ -491,9 +491,10 @@ public class MeshAnalysisModel {
     		tableCellsEditable.add(6); // Fz
     		tableCellsEditable.add(7); // Mx
     		tableCellsEditable.add(8); // My
-			validLoad.add(2); // Fz
-			validLoad.add(3); // Mx
-			validLoad.add(4); // My	
+			validDOFs.add(2); // Fz
+			validDOFs.add(3); // Mx
+			validDOFs.add(4); // My	
+			validDOFs.add(7);
 			nodeAttrField[0] = false; // Dx
 			nodeAttrField[1] = false; // Dy
 			nodeAttrField[2] = true;  // Dz
@@ -514,9 +515,9 @@ public class MeshAnalysisModel {
     		tableCellsEditable.add(6); // Fz
     		tableCellsEditable.add(7); // Mx
     		tableCellsEditable.add(8); // My
-			validLoad.add(2); // Fz
-			validLoad.add(3); // Mx
-			validLoad.add(4); // My	
+			validDOFs.add(2); // Fz
+			validDOFs.add(3); // Mx
+			validDOFs.add(4); // My	
 			nodeAttrField[0] = false; // Dx
 			nodeAttrField[1] = false; // Dy
 			nodeAttrField[2] = true;  // Dz
@@ -537,9 +538,12 @@ public class MeshAnalysisModel {
     		tableCellsEditable.add(6); // Fz
     		tableCellsEditable.add(7); // Mx
     		tableCellsEditable.add(8); // My
-			validLoad.add(2); // Fz
-			validLoad.add(3); // Mx
-			validLoad.add(4); // My	
+			validDOFs.add(2); // Fz
+			validDOFs.add(3); // Mx
+			validDOFs.add(4); // My	
+			validDOFs.add(6);
+			validDOFs.add(7);
+			validDOFs.add(8);
 			nodeAttrField[0] = false; // Dx
 			nodeAttrField[1] = false; // Dy
 			nodeAttrField[2] = true;  // Dz
@@ -556,7 +560,7 @@ public class MeshAnalysisModel {
 			gAnModel = new Line_1D();
 			
     		tableCellsEditable.add(4); // Fx
-			validLoad.add(0);
+			validDOFs.add(0);
 			nodeAttrField[0] = true;  // Dx
 			nodeAttrField[1] = false; // Dy
 			nodeAttrField[2] = false; // Dz
@@ -576,8 +580,8 @@ public class MeshAnalysisModel {
 			
     		tableCellsEditable.add(4); // Fx
     		tableCellsEditable.add(5); // Fy
-			validLoad.add(0);
-			validLoad.add(1);
+			validDOFs.add(0);
+			validDOFs.add(1);
 			nodeAttrField[0] = true;  // Dx
 			nodeAttrField[1] = true;  // Dy
 			nodeAttrField[2] = false; // Dz
@@ -598,9 +602,9 @@ public class MeshAnalysisModel {
     		tableCellsEditable.add(4); // Fx
     		tableCellsEditable.add(5); // Fy
     		tableCellsEditable.add(6); // Fz
-			validLoad.add(0);
-			validLoad.add(1);
-			validLoad.add(2);
+			validDOFs.add(0);
+			validDOFs.add(1);
+			validDOFs.add(2);
 			nodeAttrField[0] = true;  // Dx
 			nodeAttrField[1] = true;  // Dy
 			nodeAttrField[2] = true;  // Dz
@@ -622,9 +626,9 @@ public class MeshAnalysisModel {
     		tableCellsEditable.add(4); // Fx
     		tableCellsEditable.add(5); // Fy
     		tableCellsEditable.add(6); // Fz
-			validLoad.add(0);
-			validLoad.add(1);
-			validLoad.add(2);
+			validDOFs.add(0);
+			validDOFs.add(1);
+			validDOFs.add(2);
 			nodeAttrField[0] = true;  // Dx
 			nodeAttrField[1] = true;  // Dy
 			nodeAttrField[2] = true;  // Dz
@@ -649,9 +653,9 @@ public class MeshAnalysisModel {
     		tableCellsEditable.add(4); // Fx
     		tableCellsEditable.add(5); // Fy
     		tableCellsEditable.add(9); // Mz
-			validLoad.add(0);
-			validLoad.add(1);
-			validLoad.add(5);
+			validDOFs.add(0);
+			validDOFs.add(1);
+			validDOFs.add(5);
 			nodeAttrField[0] = true;  // Dx
 			nodeAttrField[1] = true;  // Dy
 			nodeAttrField[2] = false; // Dz
@@ -673,9 +677,9 @@ public class MeshAnalysisModel {
     		tableCellsEditable.add(4); // Fx
     		tableCellsEditable.add(5); // Fy
     		tableCellsEditable.add(9); // Mz
-			validLoad.add(0);
-			validLoad.add(1);
-			validLoad.add(5);
+			validDOFs.add(0);
+			validDOFs.add(1);
+			validDOFs.add(5);
 			nodeAttrField[0] = true;  // Dx
 			nodeAttrField[1] = true;  // Dy
 			nodeAttrField[2] = false; // Dz
@@ -700,12 +704,12 @@ public class MeshAnalysisModel {
     		tableCellsEditable.add(7); // Mx
     		tableCellsEditable.add(8); // My
     		tableCellsEditable.add(9); // Mz
-			validLoad.add(0);
-			validLoad.add(1);
-			validLoad.add(2);
-			validLoad.add(3);
-			validLoad.add(4);
-			validLoad.add(5);
+			validDOFs.add(0);
+			validDOFs.add(1);
+			validDOFs.add(2);
+			validDOFs.add(3);
+			validDOFs.add(4);
+			validDOFs.add(5);
 			nodeAttrField[0] = false; // Dx
 			nodeAttrField[1] = false; // Dy
 			nodeAttrField[2] = false; // Dz
@@ -732,8 +736,8 @@ public class MeshAnalysisModel {
 	/**
 	 * @return the validLoad
 	 */
-	public ArrayList<Integer> getValidLoad() {
-		return validLoad;
+	public ArrayList<Integer> getValidDOFs() {
+		return validDOFs;
 	}
 
 	/**

@@ -262,8 +262,8 @@ public class ElementsComposer implements Composable {
 			this.drawFaceBondary(g);
 		} else if (meshPrepModel.getCombinedElemType().equalsIgnoreCase("COMB")) {
 			this.drawClosedFaces(g);
-			this.drawOpeneddFaces(g);
 			this.drawFaceBondary(g);
+			this.drawOpeneddFaces(g);
 		} else {
 			this.drawOpeneddFaces(g);
 		}
@@ -349,7 +349,7 @@ public class ElementsComposer implements Composable {
 		ListIterator<Draw> lns = linesDrawList.listIterator();
 		while (lns.hasNext()) {
 			LineDraw drawLine = (LineDraw) lns.next();
-			drawLine.setColor(this.edgeViewState.getColor());
+			drawLine.setColor(this.faceViewState.getColor());
 			drawLine.setWidth(this.edgeViewState.getWidth());
 			drawLine.draw(g);
 			if (view.getController().getSelection().contains(drawLine.getRepresents())) {
@@ -361,7 +361,7 @@ public class ElementsComposer implements Composable {
 		ListIterator<Draw> qds = quadsDrawList.listIterator();
 		while (qds.hasNext()) {
 			drawQuad = (QuadCurveDraw) qds.next();
-			drawQuad.setColor(this.edgeViewState.getColor());
+			drawQuad.setColor(this.faceViewState.getColor());
 			drawQuad.setWidth(this.edgeViewState.getWidth());
 			drawQuad.draw(g);
 			if (view.getController().getSelection().contains(drawQuad.getRepresents())) {
@@ -373,7 +373,7 @@ public class ElementsComposer implements Composable {
 		ListIterator<Draw> cbs = cubicsDrawList.listIterator();
 		while (cbs.hasNext()) {
 			drawCubic = (CubicCurveDraw) cbs.next();
-			drawCubic.setColor(this.edgeViewState.getColor());
+			drawCubic.setColor(this.faceViewState.getColor());
 			drawCubic.setWidth(this.edgeViewState.getWidth());
 			drawCubic.draw(g);
 			if (view.getController().getSelection().contains(drawCubic.getRepresents())) {
@@ -385,7 +385,7 @@ public class ElementsComposer implements Composable {
 		ListIterator<Draw> cir = circleDrawList.listIterator();
 		while (cir.hasNext()) {
 			drawCircle = (CircleDraw) cir.next();
-			drawCircle.setColor(this.edgeViewState.getColor());
+			drawCircle.setColor(this.faceViewState.getColor());
 			drawCircle.setWidth(this.edgeViewState.getWidth());
 			drawCircle.draw(g);
 			if (view.getController().getSelection().contains(drawCircle.getRepresents())) {
@@ -397,7 +397,7 @@ public class ElementsComposer implements Composable {
 		ListIterator<Draw> arc = arcDrawList.listIterator();
 		while (arc.hasNext()) {
 			drawArc = (ArcDraw) arc.next();
-			drawArc.setColor(this.edgeViewState.getColor());
+			drawArc.setColor(this.faceViewState.getColor());
 			drawArc.setWidth(this.edgeViewState.getWidth());
 			drawArc.draw(g);
 			if (view.getController().getSelection().contains(drawArc.getRepresents())) {
@@ -421,7 +421,7 @@ public class ElementsComposer implements Composable {
 			face = (Face) areaDraw.getRepresents();
 
 			areaDraw.setFaceColor(edgeViewState.getColor());
-			areaDraw.setFillColor(edgeViewState.getColor());
+			areaDraw.setFillColor(faceViewState.getColor());
 			areaDraw.setLineWidth(edgeViewState.getWidth());
 			areaDraw.draw(g);
 			

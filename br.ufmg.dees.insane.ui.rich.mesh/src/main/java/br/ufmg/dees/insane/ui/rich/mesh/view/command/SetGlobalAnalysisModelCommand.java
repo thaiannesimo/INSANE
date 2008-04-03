@@ -154,12 +154,12 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 				// .............................................................
 				// Making PointValues to vertex's map.
 				BooleanPointValues restrVar = new BooleanPointValues();
-				for (int i = 0; i < 6; i++) {
+				for (int i = 0; i <= 8; i++) {
 					restrVar.addPointValue(false);
 				}
 				
 				DoublePointValues dualVar = new DoublePointValues();
-				for (int i = 0; i < 6; i++) {
+				for (int i = 0; i <= 8; i++) {
 					dualVar.addPointValue(0.0);
 				}
 				

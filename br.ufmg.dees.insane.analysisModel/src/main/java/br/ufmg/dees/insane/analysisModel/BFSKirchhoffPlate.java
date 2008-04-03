@@ -71,7 +71,7 @@ public class BFSKirchhoffPlate extends KirchhoffPlate implements Serializable {
 		spv.addPointValue("Dz");
 		spv.addPointValue("Rx");
 		spv.addPointValue("Ry");
-		spv.addPointValue("Rxy");
+		spv.addPointValue("Wxy");
 		for (int i = 0; i < n; i++) {
 			al.add(i, spv);
 		}

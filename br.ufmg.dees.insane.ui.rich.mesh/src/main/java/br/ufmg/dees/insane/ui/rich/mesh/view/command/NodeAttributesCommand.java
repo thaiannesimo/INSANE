@@ -90,12 +90,15 @@ public class NodeAttributesCommand implements Command, Cloneable {
 
 			if (dlg.getOptionButton() == 0) {
 				BooleanPointValues restr = new BooleanPointValues();
-				restr.addPointValue(dlg.isRdx());
-				restr.addPointValue(dlg.isRdy());
-				restr.addPointValue(dlg.isRdz());
-				restr.addPointValue(dlg.isRrx());
-				restr.addPointValue(dlg.isRry());
-				restr.addPointValue(dlg.isRrz());
+				restr.addPointValue(dlg.isRdx()); // Dx
+				restr.addPointValue(dlg.isRdy()); // Dy
+				restr.addPointValue(dlg.isRdz()); // Dz
+				restr.addPointValue(dlg.isRrx()); // Rx
+				restr.addPointValue(dlg.isRry()); // Ry
+				restr.addPointValue(dlg.isRrz()); // Rz
+				restr.addPointValue(dlg.isWxx()); // Wxx
+				restr.addPointValue(dlg.isWxy()); // Wxy
+				restr.addPointValue(dlg.isWyy()); // Wyy
 
 				DoublePointValues preStateVar = new DoublePointValues();
 				preStateVar.addPointValue(dlg.getDx());
@@ -104,6 +107,9 @@ public class NodeAttributesCommand implements Command, Cloneable {
 				preStateVar.addPointValue(dlg.getRx());
 				preStateVar.addPointValue(dlg.getRy());
 				preStateVar.addPointValue(dlg.getRz());
+				preStateVar.addPointValue(0.0);
+				preStateVar.addPointValue(0.0);
+				preStateVar.addPointValue(0.0);
 
 				DoublePointValues coefA = new DoublePointValues();
 				coefA.addPointValue(dlg.getMsx());
@@ -112,6 +118,9 @@ public class NodeAttributesCommand implements Command, Cloneable {
 				coefA.addPointValue(dlg.getMsrx());
 				coefA.addPointValue(dlg.getMsry());
 				coefA.addPointValue(dlg.getMsrz());
+				coefA.addPointValue(0.0);
+				coefA.addPointValue(0.0);
+				coefA.addPointValue(0.0);
 
 				DoublePointValues coefB = new DoublePointValues();
 				coefB.addPointValue(dlg.getCx());
@@ -120,6 +129,9 @@ public class NodeAttributesCommand implements Command, Cloneable {
 				coefB.addPointValue(dlg.getCrx());
 				coefB.addPointValue(dlg.getCry());
 				coefB.addPointValue(dlg.getCrz());
+				coefB.addPointValue(0.0);
+				coefB.addPointValue(0.0);
+				coefB.addPointValue(0.0);
 
 				DoublePointValues coefC = new DoublePointValues();
 				coefC.addPointValue(dlg.getKx());
@@ -128,6 +140,9 @@ public class NodeAttributesCommand implements Command, Cloneable {
 				coefC.addPointValue(dlg.getKrx());
 				coefC.addPointValue(dlg.getKry());
 				coefC.addPointValue(dlg.getKrz());
+				coefC.addPointValue(0.0);
+				coefC.addPointValue(0.0);
+				coefC.addPointValue(0.0);
 				
 
 				for (int i = 0; i < vertexList.size(); i++) {
