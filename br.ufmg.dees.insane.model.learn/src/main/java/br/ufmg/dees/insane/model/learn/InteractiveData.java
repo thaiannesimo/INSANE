@@ -37,6 +37,7 @@ public class InteractiveData {
 	private HashMap<Element, ElementValues> elementMap = new HashMap<Element, ElementValues>();
 	
 	public InteractiveData(LearnModel learnModel) {
+		this.learnModel = learnModel;
 		initElementMap();
 	}
 	

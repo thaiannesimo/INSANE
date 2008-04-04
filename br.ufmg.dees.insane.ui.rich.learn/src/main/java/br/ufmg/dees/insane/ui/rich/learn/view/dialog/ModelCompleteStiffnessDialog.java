@@ -69,7 +69,7 @@ public class ModelCompleteStiffnessDialog {
 		//Stiffness Matrix
 		IMatrix kMatrix = null;
 		try {
-			kMatrix = parent.getLearnModel().getAssembler().getC(); 
+			kMatrix = parent.getFemAssembler().getC(); 
 		} catch (Exception e) {
 			e.printStackTrace();
 		} 

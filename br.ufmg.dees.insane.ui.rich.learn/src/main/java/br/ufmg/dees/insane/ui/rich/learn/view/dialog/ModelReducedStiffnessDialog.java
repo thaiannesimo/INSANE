@@ -69,7 +69,7 @@ public class ModelReducedStiffnessDialog {
 		//Stiffness Matrix
 		IMatrix kredMatrix = null;
 		try {
-			kredMatrix = parent.getLearnModel().getAssembler().getCuu(); 
+			kredMatrix = parent.getFemAssembler().getCuu(); 
 		} catch (Exception e) {
 			e.printStackTrace();
 		} 

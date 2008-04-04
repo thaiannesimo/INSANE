@@ -28,7 +28,6 @@ package br.ufmg.dees.insane.model.learn;
 
 import java.io.Serializable;
 
-import br.ufmg.dees.insane.assembler.FemAssembler;
 import br.ufmg.dees.insane.model.femModel.FemModel;
 
 /**
@@ -40,21 +39,15 @@ public class LearnModel implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 	private FemModel femModel;
-	private FemAssembler femAssembler;
 	private InteractiveData interactiveData;
 	
-	public LearnModel(FemModel femModel, FemAssembler femAssembler) {
+	public LearnModel(FemModel femModel) {
 		this.femModel = femModel;
-		this.femAssembler = femAssembler;
 		this.interactiveData = new InteractiveData(this);
 	}
 	
 	public FemModel getFemModel() {
 		return femModel;
-	}
-	
-	public FemAssembler getAssembler() {
-		return femAssembler;
 	}
 	
 	public InteractiveData getInteractiveData() {

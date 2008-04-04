@@ -90,11 +90,11 @@ public class ImportLearnCommand implements Command {
 			} 
 
 			FemModel model = (FemModel) persistence.getModel(); 
-			FemAssembler a = new FemAssembler(); 
 			Solution solution = persistence.getSolution();
+			FemAssembler a = new FemAssembler(); 
 			a.setModel(model); 
 			solution.setAssembler(a);
-			InternalInterfaceLearn intFrame = new InternalInterfaceLearn(new LearnModel(model, a)); 
+			InternalInterfaceLearn intFrame = new InternalInterfaceLearn(new LearnModel(model), solution); 
 			intFrame.getView().getViewState().setPath(fileChooser.getSelectedFile().getPath());
 			intFrame.getView().getViewState().setName(fileChooser.getSelectedFile().getName());
 			intFrame.setTitle(fileChooser.getSelectedFile().getName().replaceAll(".learn", ""));

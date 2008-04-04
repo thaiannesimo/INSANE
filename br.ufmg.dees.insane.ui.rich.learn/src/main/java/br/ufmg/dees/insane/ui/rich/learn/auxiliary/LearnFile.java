@@ -29,6 +29,7 @@ package br.ufmg.dees.insane.ui.rich.learn.auxiliary;
 import java.io.Serializable;
 
 import br.ufmg.dees.insane.model.learn.LearnModel;
+import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.ui.rich.learn.view.LearnViewState;
 
 /**
@@ -40,6 +41,7 @@ public class LearnFile implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 	private LearnModel learnModel;
+	private Solution solution;
 	private LearnViewState viewState;
 
 	/**
@@ -78,5 +80,21 @@ public class LearnFile implements Serializable {
 	 */
 	public void setViewState(LearnViewState viewState) {
 		this.viewState = viewState;
+	}
+	
+	/**
+	 * Return the solution.
+	 * @return solution The solution
+	 */
+	public Solution getSolution() {
+		return solution;
+	}
+
+	/**
+	 * Set the solution.
+	 * @param solution The solution
+	 */
+	public void setSolution(Solution solution) {
+		this.solution = solution;
 	}
 }

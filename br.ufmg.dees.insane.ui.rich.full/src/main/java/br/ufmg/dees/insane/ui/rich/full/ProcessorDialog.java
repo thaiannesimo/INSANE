@@ -44,6 +44,11 @@ import javax.swing.JDialog;
 import javax.swing.JPanel;
 import javax.swing.JRadioButton;
 
+import br.ufmg.dees.insane.assembler.FemAssembler;
+import br.ufmg.dees.insane.model.femModel.FemModel;
+import br.ufmg.dees.insane.model.learn.LearnModel;
+import br.ufmg.dees.insane.solution.SteadyState;
+import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 
 /**
@@ -64,6 +69,8 @@ public class ProcessorDialog extends JDialog implements ActionListener {
 	private JCheckBox chkBin, chkXml;
 	private JRadioButton rdbAuto, rdbInter;
 	private int processorType = 1;
+	private static final int AUTOMATIC_PROCESSOR = 1;
+	private static final int INTERACTIVE_PROCESSOR = 2;
 	private final ResourceBundle bundle;
 	private final int w;
 	private Container container;
@@ -259,12 +266,31 @@ public class ProcessorDialog extends JDialog implements ActionListener {
     	if (e.getSource() == btnOk) { 
     		this.solutionId = (String) cmbSolutionType.getSelectedItem();
     		this.optionButton = OK_OPTION;
+    		if (processorType == ProcessorDialog.AUTOMATIC_PROCESSOR) {
+
+    		} else if (processorType == ProcessorDialog.INTERACTIVE_PROCESSOR) {
+    			FemModel femModel = intFrame.getFemModel();
+    			FemAssembler femAssembler = new FemAssembler();
+    			femAssembler.setModel(femModel);
+    			SteadyState solution = new SteadyState();
+    			solution.setAssembler(femAssembler);
+    			LearnModel learnModel = new LearnModel(femModel);
+				InternalInterfaceLearn learnIntFrame = new InternalInterfaceLearn(learnModel, solution);
+				intFrame.getOwner().addInternalFrame(learnIntFrame);
+			}
     		this.setVisible(false);
     		this.dispose();
 		} else if (e.getSource() == rdbAuto) {
-			this.processorType = 1;
+			this.processorType = ProcessorDialog.AUTOMATIC_PROCESSOR;
+			cmbSolutionType.setEnabled(true);
+			chkBin.setEnabled(true);
+			chkXml.setEnabled(true);
 		} else if (e.getSource() == rdbInter) {
-			this.processorType = 2;    		
+			this.processorType = ProcessorDialog.INTERACTIVE_PROCESSOR;    		
+			cmbSolutionType.setSelectedItem("SteadyState");
+			cmbSolutionType.setEnabled(false);
+			chkBin.setEnabled(false);
+			chkXml.setEnabled(false);
     	} else {
     		this.optionButton = CANCEL_OPTION;
     		this.setVisible(false);

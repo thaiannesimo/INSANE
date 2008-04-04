@@ -52,6 +52,7 @@ import javax.swing.WindowConstants;
 import javax.swing.event.InternalFrameEvent;
 import javax.swing.event.InternalFrameListener;
 
+import br.ufmg.dees.insane.assembler.FemAssembler;
 import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.InsaneProperties;
 import br.ufmg.dees.insane.commons.command.CascadeViewCommand;
@@ -144,6 +145,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	private static final long serialVersionUID = 1L;
 
 	private Solution solution;
+	private FemAssembler femAssembler;
 	private LearnModel learnModel;
 	private LearnView view = new LearnView(this);
 	private final InsaneProperties properties = new InsaneProperties();
@@ -402,9 +404,12 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	/**
 	 * The Constructor method for this class.
 	 * @param learnModel The learnModel
+	 * @param solution The solution
 	 */
-	public InternalInterfaceLearn(LearnModel learnModel) {
+	public InternalInterfaceLearn(LearnModel learnModel, Solution solution) {
 		this.learnModel = learnModel;
+		this.solution = solution;
+		this.femAssembler = (FemAssembler) solution.getAssembler();
 		LearnController controller = (LearnController) this.view.getController();
 		controller.setLearnModel(learnModel);
 		controller.setView(this.view);
@@ -420,10 +425,13 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	 * The Constructor method for this class.
 	 * @param viewState The view state
 	 * @param learnModel The learnModel
+	 * @param solution The solution
 	 */
-	public InternalInterfaceLearn(LearnViewState viewState, LearnModel learnModel) {
+	public InternalInterfaceLearn(LearnViewState viewState, LearnModel learnModel, Solution solution) {
 		this.view.setViewState(viewState);
 		this.learnModel = learnModel;
+		this.solution = solution;
+		this.femAssembler = (FemAssembler) solution.getAssembler();
 		LearnController controller = (LearnController) this.view.getController();
 		controller.setLearnModel(learnModel);
 		controller.setView(this.view);
@@ -1283,7 +1291,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		menuLoadCombination.setMinimumSize(new Dimension(84, 30));
 		menuLoadCombination.setText(learnModel.getFemModel().getLoadCombinationsList().get(0).getLabel());
 		this.solution.setLoadCombination(learnModel.getFemModel().getLoadCombination(learnModel.getFemModel().getLoadCombinationsList().get(0).getLabel()));
-		learnModel.getAssembler().addLoading(learnModel.getFemModel().getLoadCombination(learnModel.getAssembler().getModel().getLoadCombinationsList().get(0).getLabel()));
+		femAssembler.addLoading(learnModel.getFemModel().getLoadCombination(femAssembler.getModel().getLoadCombinationsList().get(0).getLabel()));
 
 		toolBarLoadCombinations.add(btnLoadCombination);
 		btnLoadCombination.setCommand(loadCombinationCmd);
@@ -1721,6 +1729,14 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	 */
 	public void setLearnModel(LearnModel learnModel) {
 		this.learnModel = learnModel;
+	}
+	
+	/**
+	 * Return the femAssembler.
+	 * @return femAssembler
+	 */
+	public FemAssembler getFemAssembler() {
+		return femAssembler;
 	}
 
 	/**

@@ -69,8 +69,8 @@ public class ModelCompleteForcesDialog {
 	private void execute() {
 		IVector fe = null;
 		try {
-			fe = parent.getLearnModel().getAssembler().getN(); 
-			fe.add(parent.getLearnModel().getAssembler().getE()); 
+			fe = parent.getFemAssembler().getN(); 
+			fe.add(parent.getFemAssembler().getE()); 
 		} catch (MismatchedSizeException e) {
 			e.printStackTrace();
 		} catch (Exception e) {

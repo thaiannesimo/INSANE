@@ -69,7 +69,7 @@ public class ModelReducedNodalForcesDialog {
 	private void execute() {
 		IVector p = null;
 		try {
-			p = parent.getLearnModel().getAssembler().getEp();
+			p = parent.getFemAssembler().getEp();
 		} catch (MismatchedSizeException e) {
 			e.printStackTrace();
 		} catch (Exception e) {

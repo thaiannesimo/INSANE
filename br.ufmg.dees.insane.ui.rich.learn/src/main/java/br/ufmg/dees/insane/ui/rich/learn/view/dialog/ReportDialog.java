@@ -504,7 +504,7 @@ public class ReportDialog extends JDialog implements ActionListener {
 				//learnPersist.setElementsData(((LearnController) parent.getView().getController()).getElementsData());
 				learnPersist.setElementsToReport(elementToReport);
 				learnPersist.setPointsToReport(pointsToReport);
-				learnPersist.setAssembler(parent.getLearnModel().getAssembler());
+				learnPersist.setAssembler(parent.getFemAssembler());
 
 				learnPersist.setReportNodeEquations(nodeEquationsCheckBox.isSelected());
 				learnPersist.setReportDisplacements(displacementsCheckBox.isSelected());

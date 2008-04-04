@@ -37,6 +37,7 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.model.learn.LearnModel;
+import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.ui.rich.learn.auxiliary.LearnFile;
 import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
 import br.ufmg.dees.insane.ui.rich.learn.view.LearnViewState;
@@ -73,7 +74,8 @@ public class OpenLearnCommand implements Command {
 				viewState.setPath(fileChooser.getSelectedFile().getPath());
 				viewState.setName(fileChooser.getSelectedFile().getName());
 				LearnModel learnModel = (LearnModel) learnFile.getLearnModel();
-				InternalInterfaceLearn intFrame = new InternalInterfaceLearn(viewState, learnModel);
+				Solution solution = (Solution) learnFile.getSolution();
+				InternalInterfaceLearn intFrame = new InternalInterfaceLearn(viewState, learnModel, solution);
 				intFrame.setSaved(true);
 				intFrame.setTitle(fileChooser.getSelectedFile().getName().replaceAll(".learn", ""));
 				intFrame.getView().getController().compose();

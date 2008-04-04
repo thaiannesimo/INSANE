@@ -120,7 +120,8 @@ public class SaveFileAsCommand implements Command {
 			LearnFile file = new LearnFile();
 			file.setLearnModel(this.parent.getLearnModel());
 			file.setViewState((LearnViewState) this.parent.getView().getViewState());
-
+			file.setSolution(this.parent.getSolution());
+			
 			stream.writeObject(file);
 			serialStream.flush();
 		} catch (Exception exc) {
