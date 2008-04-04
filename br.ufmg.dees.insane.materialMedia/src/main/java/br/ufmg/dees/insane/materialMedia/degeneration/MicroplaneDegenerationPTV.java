@@ -235,6 +235,7 @@ public class MicroplaneDegenerationPTV extends MicroplaneDegeneration {
 		mpdg.setMaterial(this.getMaterial());
 		mpdg.setNumMaxMicroplanes(this.getNumMaxMicroplanes());
 		mpdg.setRadius(this.getRadius());
+		mpdg.setThickness(this.getThickness());
 		return mpdg;
 	}
 

@@ -1768,6 +1768,21 @@ public class PersistenceAsXML implements Persistence, Observer {
 								((MicroplaneDegenerationOzboltPTV) dg).setRadius(Double.parseDouble(text));
 							}
 						} // end of Read "<radius ...>"
+						
+						// Read "<thickness ...>"
+						xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "Thickness"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							if (dg instanceof MicroplaneDegeneration) {
+								((MicroplaneDegeneration) dg).setThickness(Double.parseDouble(text));
+							}
+							if (dg instanceof MicroplaneDegenerationPTV) {
+								((MicroplaneDegenerationPTV) dg).setThickness(Double.parseDouble(text));
+							}
+							if (dg instanceof MicroplaneDegenerationOzboltPTV) {
+								((MicroplaneDegenerationOzboltPTV) dg).setThickness(Double.parseDouble(text));
+							}
+						} // end of Read "<thickness ...>"
 
 						// Read "<pmaterial ...>"
 						xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "MPmaterial"));
@@ -3543,6 +3558,14 @@ public class PersistenceAsXML implements Persistence, Observer {
 						elmRadius.addChild(fac.createOMText(String.valueOf(fmt.format(((MicroplaneDegeneration) dg).getRadius()))));
 						elmDegeneration.addChild(elmRadius);
 					}
+					
+					// Creating elements "thickness"
+					if (((MicroplaneDegeneration) dg).getThickness() != 0) {
+						OMElement elmThickness = fac.createOMElement("Thickness", null);
+						fmt.applyPattern("##0.000");
+						elmThickness.addChild(fac.createOMText(String.valueOf(fmt.format(((MicroplaneDegeneration) dg).getThickness()))));
+						elmDegeneration.addChild(elmThickness);
+					}
 
 					// Creating elements "MPmaterial"
 					OMElement elmMPmaterial = fac.createOMElement("MPmaterial", null);
@@ -3565,6 +3588,14 @@ public class PersistenceAsXML implements Persistence, Observer {
 						elmRadius.addChild(fac.createOMText(String.valueOf(fmt.format(((MicroplaneDegenerationPTV) dg).getRadius()))));
 						elmDegeneration.addChild(elmRadius);
 					}
+					
+					// Creating elements "thickness"
+					if (((MicroplaneDegenerationPTV) dg).getThickness() != 0) {
+						OMElement elmThickness = fac.createOMElement("Thickness", null);
+						fmt.applyPattern("##0.000");
+						elmThickness.addChild(fac.createOMText(String.valueOf(fmt.format(((MicroplaneDegenerationPTV) dg).getThickness()))));
+						elmDegeneration.addChild(elmThickness);
+					}
 
 					// Creating elements "MPmaterial"
 					OMElement elmMPmaterial = fac.createOMElement("MPmaterial", null);
@@ -3586,6 +3617,14 @@ public class PersistenceAsXML implements Persistence, Observer {
 						fmt.applyPattern("##0.000");
 						elmRadius.addChild(fac.createOMText(String.valueOf(fmt.format(((MicroplaneDegenerationOzboltPTV) dg).getRadius()))));
 						elmDegeneration.addChild(elmRadius);
+					}
+					
+					// Creating elements "thickness"
+					if (((MicroplaneDegenerationOzboltPTV) dg).getThickness() != 0) {
+						OMElement elmThickness = fac.createOMElement("Thickness", null);
+						fmt.applyPattern("##0.000");
+						elmThickness.addChild(fac.createOMText(String.valueOf(fmt.format(((MicroplaneDegenerationOzboltPTV) dg).getThickness()))));
+						elmDegeneration.addChild(elmThickness);
 					}
 
 					// Creating elements "MPmaterial"

@@ -25,6 +25,7 @@
  */
 package br.ufmg.dees.insane.materialMedia.degeneration;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.ListIterator;
 
@@ -33,6 +34,8 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModel;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MicroplaneMaterialPoint;
+import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
+import br.ufmg.dees.insane.util.geometricProperties.PrescribedGeometricProperties;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
@@ -53,6 +56,9 @@ public class MicroplaneDegeneration extends Degeneration {
 	/** The radius of the sphere of microplanes.*/
 	private double radius;
 
+	/** The thickness of this degeneration.*/
+	private double thickness;
+	
 	/** The material of this Degeneration.*/
 	private Material material;
 
@@ -129,6 +135,22 @@ public class MicroplaneDegeneration extends Degeneration {
 	 */
 	public void setRadius(double a) {
 		radius = a;
+	}
+	
+	/** 
+	 * Returns the thickness of this Degeneration.
+	 * @return The thickness of this Degeneration.
+	 */
+	public double getThickness() {
+		return (thickness);
+	}
+
+	/** 
+	 * Sets the thickness of this Degeneration.
+	 * @param a The thickness of this Degeneration.
+	 */
+	public void setThickness(double a) {
+		thickness = a;
 	}
 
 	/** {@inheritDoc} */ 
@@ -310,6 +332,23 @@ public class MicroplaneDegeneration extends Degeneration {
 		mpdg.material = this.material;
 		mpdg.numMaxMicroplanes = this.numMaxMicroplanes;
 		mpdg.radius = this.radius;
+		mpdg.thickness = this.thickness;
 		return mpdg;
 	}
+	
+	/** 
+	 * Returns the GeometricProperties of this Degeneration.
+	 * @return Returns the GeometricProperties of this Degeneration.
+	 */
+	public GeometricProperties getGeometricProperties() {
+		ArrayList<Double> properties = new ArrayList<Double>();
+		properties.add(0, 0.0);
+		properties.add(1, 0.0);
+		properties.add(2, 0.0);
+		properties.add(3, 0.0);
+		properties.add(4, this.getThickness());
+		GeometricProperties gp = new PrescribedGeometricProperties(properties);
+		return gp;
+	}
+
 }
