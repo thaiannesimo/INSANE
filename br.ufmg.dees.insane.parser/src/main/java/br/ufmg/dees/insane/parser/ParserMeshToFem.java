@@ -72,6 +72,7 @@ import br.ufmg.dees.insane.model.femModel.element.TriangularThinPlate;
 import br.ufmg.dees.insane.model.femModel.load.ElementAreaLoad;
 import br.ufmg.dees.insane.model.femModel.load.ElementLineLoad;
 import br.ufmg.dees.insane.model.femModel.load.ElementLoad;
+import br.ufmg.dees.insane.model.femModel.load.InitialEquivalentNodalLoad;
 import br.ufmg.dees.insane.model.femModel.load.LoadCase;
 import br.ufmg.dees.insane.model.femModel.load.LoadCombination;
 import br.ufmg.dees.insane.model.femModel.load.Loading;
@@ -111,6 +112,7 @@ import br.ufmg.dees.insane.model.femModel.shape.T6;
 import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
 import br.ufmg.dees.insane.model.prep.mesh.analysis.MeshAnalysisModel;
 import br.ufmg.dees.insane.model.prep.mesh.load.MeshElementLoad;
+import br.ufmg.dees.insane.model.prep.mesh.load.MeshInitialEquivalentNodalLoad;
 import br.ufmg.dees.insane.model.prep.mesh.load.MeshLoadCase;
 import br.ufmg.dees.insane.model.prep.mesh.load.MeshLoadCombination;
 import br.ufmg.dees.insane.model.prep.mesh.load.MeshLoading;
@@ -754,26 +756,56 @@ public class ParserMeshToFem {
 	    frameElem.addDegeneration(femModel.getDegeneration(degenTxt));
 
 
-	    BooleanPointValues bpvNoI = (BooleanPointValues) face.getValue("LIBERATIONS-I");
+	    ArrayList<Integer> validDOFs = meshAnalisysModel.getValidDOFs();
+
+		//......................................................................
+	    //                          END RELEASES
+	    //......................................................................
+	    BooleanPointValues bpvNoI = (BooleanPointValues) face.getValue("ENDRELEASE-I");
 	    if (bpvNoI != null) {
-	    	ElementNode elmNode = frameElem.getNode(0);
-	    	elmNode.getElementNodeValues().put(ElementNode.LIBERATIONS, bpvNoI);
+	    	BooleanPointValues newBpvNoI = new BooleanPointValues();
+			for (int j = 0; j < validDOFs.size(); j++) {
+				int pos = validDOFs.get(j);
+				newBpvNoI.addPointValue(bpvNoI.getBooleanPointValue(pos));
+			}
+			ElementNode elmNode = frameElem.getNode(0);
+	    	elmNode.getElementNodeValues().put(ElementNode.LIBERATIONS, newBpvNoI);
 	    }
-	    BooleanPointValues bpvNoJ = (BooleanPointValues) face.getValue("LIBERATIONS-J");
+	    
+	    BooleanPointValues bpvNoJ = (BooleanPointValues) face.getValue("ENDRELEASE-J");
 	    if (bpvNoJ != null) {
+	    	BooleanPointValues newBpvNoJ = new BooleanPointValues();
+			for (int j = 0; j < validDOFs.size(); j++) {
+				int pos = validDOFs.get(j);
+				newBpvNoJ.addPointValue(bpvNoJ.getBooleanPointValue(pos));
+			}
 	    	ElementNode elmNode = frameElem.getNode(1);
-	    	elmNode.getElementNodeValues().put(ElementNode.LIBERATIONS, bpvNoJ);
+	    	elmNode.getElementNodeValues().put(ElementNode.LIBERATIONS, newBpvNoJ);
 	    }
 
+		//......................................................................
+	    //                          PRE-DISPLACEMENTS
+	    //......................................................................
 	    DoublePointValues dpvPSNoI = (DoublePointValues) face.getValue("PRE-DISPLACEMENTS-I");
 	    if (dpvPSNoI != null) {
+	    	DoublePointValues newDpvPSNoI = new DoublePointValues();
+			for (int j = 0; j < validDOFs.size(); j++) {
+				int pos = validDOFs.get(j);
+				newDpvPSNoI.addPointValue(dpvPSNoI.getDoublePointValue(pos));
+			}
 	    	ElementNode elmNode = frameElem.getNode(0);
-	    	elmNode.getElementNodeValues().put(ElementNode.ELEMENT_PRE_STATE_VARIABLE, dpvPSNoI);
+	    	elmNode.getElementNodeValues().put(ElementNode.ELEMENT_PRE_STATE_VARIABLE, newDpvPSNoI);
 	    }
-	    BooleanPointValues dpvPSNoJ = (BooleanPointValues) face.getValue("PRE-DISPLACEMENTS-J");
+	    
+	    DoublePointValues dpvPSNoJ = (DoublePointValues) face.getValue("PRE-DISPLACEMENTS-J");
 	    if (dpvPSNoJ != null) {
+	    	DoublePointValues newDpvPSNoJ = new DoublePointValues();
+			for (int j = 0; j < validDOFs.size(); j++) {
+				int pos = validDOFs.get(j);
+				newDpvPSNoJ.addPointValue(dpvPSNoJ.getDoublePointValue(pos));
+			}
 	    	ElementNode elmNode = frameElem.getNode(1);
-	    	elmNode.getElementNodeValues().put(ElementNode.ELEMENT_PRE_STATE_VARIABLE, dpvPSNoJ);
+	    	elmNode.getElementNodeValues().put(ElementNode.ELEMENT_PRE_STATE_VARIABLE, newDpvPSNoJ);
 	    }		
 
 		return frameElem;
@@ -1276,8 +1308,8 @@ public class ParserMeshToFem {
 			femLoading.setElmPointLoads(this.buildElemPointLoadsMap(meshLoading));
 			femLoading.setElmLineLoads(this.buildLineLoadsMap(meshLoading));
 			femLoading.setElmAreaLoads(this.buildAreaLoadsMap(meshLoading));
-			//femLoading.setElmThermalLoad((this.builtElmThermalLoad(meshLoading));
-			//femLoading.setIniEqNodalLoad((this.builtIniEqNodalLoads(meshLoading));
+			femLoading.setElmThermalLoad(this.builtElmThermalLoad(meshLoading));
+			femLoading.setIniEqNodalLoad(this.builtIniEqNodalLoads(meshLoading));
 			
 			this.femModel.add(femLoading);
 			System.out.println("FEM Loading[" + i + "]: " + femModel.getLoadingList().get(i).getLabel() + "\n");
@@ -1430,6 +1462,7 @@ public class ParserMeshToFem {
 	 * @return mapNodalLoads
 	 */
 	private HashMap<Element, ArrayList<ElementLoad>> buildLineLoadsMap(MeshLoading meshLoading) {
+		System.out.println("\n\tElement Line Loads:");
 		
 		HashMap<Element, ArrayList<ElementLoad>> newMap = new HashMap<Element, ArrayList<ElementLoad>>();
 		
@@ -1469,7 +1502,6 @@ public class ParserMeshToFem {
 		return newMap;
 	}
 	
-	
 //  ****************************************************************************
 	
 	/**
@@ -1478,6 +1510,7 @@ public class ParserMeshToFem {
 	 * @return mapNodalLoads
 	 */
 	private HashMap<Element, ArrayList<ElementLoad>> buildAreaLoadsMap(MeshLoading meshLoading) {
+		System.out.println("\n\tElement Area Loads:");
 		
 		HashMap<Element, ArrayList<ElementLoad>> newMap = new HashMap<Element, ArrayList<ElementLoad>>();
 		
@@ -1516,7 +1549,88 @@ public class ParserMeshToFem {
 		
 		return newMap;
 	}	
+	
+//  ****************************************************************************
+	
+	/**
+	 * Builds a HashMap to the thermal loads.
+	 * @param meshLoading The MeshLoading
+	 * @return mapThermalLoads
+	 */
+	private HashMap<Element, DoublePointValues> builtElmThermalLoad(MeshLoading meshLoading) {
+		System.out.println("\n\tElement Thermal Loads:");
+		
+		HashMap<Element, DoublePointValues> newMapThermalLoads = new HashMap<Element, DoublePointValues>();
+		
+		HashMap<String, DoublePointValues> meshTempLoads = meshLoading.getThermalLoads();
+		ArrayList<String> keysList = new ArrayList<String>();
+		
+		Iterator<String> itr = meshTempLoads.keySet().iterator();
+		while (itr.hasNext()) {
+			keysList.add(itr.next());
+		}
+		
+		for (int i = 0; i < keysList.size(); i++) {
+			String key = keysList.get(i);
+			
+			Element elem = femModel.getElement(key);
+			DoublePointValues dpvTemp = meshTempLoads.get(key);
+			newMapThermalLoads.put(elem, dpvTemp);
+		}
+		
+		return newMapThermalLoads;
+	}
+	
+//  ****************************************************************************
+	
+	/**
+	 * Builds a ArrayList to the Initial Equivalent Nodal Loads.
+	 * @param meshLoading The MeshLoading
+	 * @return newIniEqLoadList
+	 */
+	private ArrayList<InitialEquivalentNodalLoad> builtIniEqNodalLoads(MeshLoading meshLoading) {
+		System.out.println("\n\tElement Initial Equivalent Nodal Loads:");
+		
 
+		
+		ArrayList<InitialEquivalentNodalLoad> newIniEqLoadList = new ArrayList<InitialEquivalentNodalLoad>();
+		
+		ArrayList<MeshInitialEquivalentNodalLoad> meshIniEqLoadList = meshLoading.getIniEqNodalLoad();
+		
+		if (!meshIniEqLoadList.isEmpty()) {
+			for (int i = 0; i < meshIniEqLoadList.size(); i++) {
+				MeshInitialEquivalentNodalLoad meshEqLoad1 = meshIniEqLoadList.get(i);
+				MeshInitialEquivalentNodalLoad meshEqLoad2 = meshIniEqLoadList.get(i + 1);
+				
+				ArrayList<Integer> validDOFs = meshAnalisysModel.getValidDOFs();
+				DoublePointValues dpv1 = new DoublePointValues();
+				DoublePointValues dpv2 = new DoublePointValues();
+
+				for (int j = 0; j < validDOFs.size(); j++) {
+					int pos = validDOFs.get(j);
+					dpv1.addPointValue(meshEqLoad1.getLoads().getDoublePointValue(pos));
+					dpv2.addPointValue(meshEqLoad2.getLoads().getDoublePointValue(pos));
+				}
+				
+				InitialEquivalentNodalLoad eqnl1 = new InitialEquivalentNodalLoad();
+				eqnl1.setElement(femModel.getElement(meshEqLoad1.getElement()));
+				eqnl1.setNodeLabel(meshEqLoad1.getNodeLabel());
+				eqnl1.setLoad(dpv1);
+				newIniEqLoadList.add(eqnl1);
+			
+				InitialEquivalentNodalLoad eqnl2 = new InitialEquivalentNodalLoad();
+				eqnl2.setElement(femModel.getElement(meshEqLoad2.getElement()));
+				eqnl2.setNodeLabel(meshEqLoad2.getNodeLabel());
+				eqnl2.setLoad(dpv2);
+				newIniEqLoadList.add(eqnl2);
+				
+				i = i + 1;
+			}
+		}
+
+		return newIniEqLoadList;
+	}	
+	
 //  ****************************************************************************
 	
 	/**

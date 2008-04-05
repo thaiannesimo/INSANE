@@ -141,12 +141,6 @@ public class OpenGeometryCommand implements Command {
 				modelToOpen.setIsModified(false);
 				modelToOpen.setHasFile(true);
 				modelToOpen.setPath(fileChooser.getSelectedFile().getPath());
-				
-				frame.setMeshName(modelToOpen.getName());
-				frame.setPath(fileChooser.getSelectedFile().getParent());
-				
-				System.out.println("OpenGeometryCommand >> File Name: " + frame.getMeshName());
-				System.out.println("OpenGeometryCommand >> Path: " + frame.getPath());
 
 				ModelList.getGeoModelList().add(modelToOpen);
 				frame.nothingToUndo();

@@ -162,17 +162,13 @@ public class NodeAttributesCommand implements Command, Cloneable {
 				
 				controller.getMeshModel().update();
 				frame.getStatusBar().addText(bundle.getString("cmdNodalAttributes_msg2"));
-				SelectClearCommand cmd = new SelectClearCommand(intFrame);
-				cmd.execute();
+
 			} else {
-	        	SelectClearCommand cmd = new SelectClearCommand(intFrame);
-				cmd.execute();
+				frame.getStatusBar().addText(bundle.getString("cmdNodalAttributes_msg6"));
 			}
 		} else {
 			String msg = bundle.getString("dlgSelectNode");
 			JOptionPane.showMessageDialog(null, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
-        	SelectClearCommand cmd = new SelectClearCommand(intFrame);
-			cmd.execute();
 		}
 	}
 	

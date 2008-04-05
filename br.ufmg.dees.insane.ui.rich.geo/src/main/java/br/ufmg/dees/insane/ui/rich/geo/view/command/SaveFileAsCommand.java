@@ -137,13 +137,6 @@ public class SaveFileAsCommand implements Command {
 		model.setName(fileChooser.getSelectedFile().getName());
 		model.setPath(fileChooser.getSelectedFile().getPath());
 		model.setFileParent(fileChooser.getSelectedFile().getParent());
-		
-		InsaneInterface frame = (InsaneInterface) intFrame.getOwner();
-		frame.setMeshName(fileChooser.getSelectedFile().getName().replace(".msh", ""));
-		frame.setPath(fileChooser.getSelectedFile().getParent());
-		
-		System.out.println("Mesh SaveFileAsCommand >> File Name: " + frame.getMeshName());
-		System.out.println("Mesh SaveFileAsCommand >> Path: " + frame.getPath());
 
 		save();
 	}

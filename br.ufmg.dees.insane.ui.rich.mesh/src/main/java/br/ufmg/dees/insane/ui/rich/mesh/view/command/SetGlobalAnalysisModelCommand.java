@@ -220,6 +220,9 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 
 				frame.addToUndo((Command) this.clone());
 				
+				SetSelectCommand cmdSelect = new SetSelectCommand(intFrame);
+				cmdSelect.execute();
+				
 			} // end of >>> if (dlg.getOptionButton() == 0)
 		}
 	}

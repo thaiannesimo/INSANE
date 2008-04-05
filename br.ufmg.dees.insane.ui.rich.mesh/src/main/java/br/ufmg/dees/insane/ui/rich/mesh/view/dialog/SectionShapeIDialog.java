@@ -497,7 +497,7 @@ public class SectionShapeIDialog extends JDialog implements ActionListener {
 		nf.setMinimumFractionDigits(1);
 
 		if (this.currentSection == null) {
-			String label = bundle.getString("dlgCrossSec_msg5") + (listNames.size() + 1);
+			String label = bundle.getString("dlgCrossSec_msg5") + " " + (listNames.size() + 1);
 			newSection = new MeshISection();
 			newSection.setLabel(label);
 			newSection.setType(bundle.getString("dlgCrossSec_msg25")); // Perfil I

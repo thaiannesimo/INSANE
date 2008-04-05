@@ -23,8 +23,6 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
-
-
 package br.ufmg.dees.insane.ui.rich.geo.view;
 
 import java.awt.BorderLayout;
@@ -43,6 +41,7 @@ import javax.swing.JLabel;
 import javax.swing.JMenu;
 import javax.swing.JTextField;
 import javax.swing.JToolBar;
+import javax.swing.KeyStroke;
 
 import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.command.CancelCommand;
@@ -352,7 +351,7 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 	private static CmdMenu		itemSelAllEdges			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionE16.gif")));
 	private static CmdMenu		itemSelAllVertex		= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionV16.gif")));
 	private static CmdMenu		itemSelectAll			= new CmdMenu();
-	private static CmdMenu		itemUnSelectAll			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionClear16.gif")));
+	private static CmdMenu		itemDeSelectAll			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionClear16.gif")));
 
 	// Menu View
 	private static JMenu		menuView				= new JMenu();
@@ -907,7 +906,7 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 		itemSelAllEdges.setText(bundle.getString("uiSelectAllEdges"));
 		itemSelAllVertex.setText(bundle.getString("uiSelectAllVertex"));
 		itemSelectAll.setText(bundle.getString("uiSelectAll"));
-		itemUnSelectAll.setText(bundle.getString("uiUnselectAll"));
+		itemDeSelectAll.setText(bundle.getString("uiUnselectAll"));
 
 		selectToolBar.setName(bundle.getString("uiSelectToolBar"));
 		btnSelect.setToolTipText(bundle.getString("uiMnuSelect"));
@@ -1096,6 +1095,7 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 		itemDelete.removeListeners();
 		itemDelete.setCommand(cmdDelete);
 		itemDelete.addActionListener(this);
+		itemDelete.setAccelerator(KeyStroke.getKeyStroke("DELETE"));
 
 		menuModify.addSeparator();
 
@@ -1518,13 +1518,13 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 		itemDelete.removeListeners();
 		itemDelete.setCommand(cmdDelete);
 		itemDelete.addActionListener(this);
+		itemDelete.setAccelerator(KeyStroke.getKeyStroke("DELETE"));
 
 		menuEdit.add(itemCancel);
 		itemCancel.removeListeners();
 		itemCancel.setCommand(cmdCancel);
 		itemCancel.addActionListener(this);
-		// itemCancel.setAccelerator(KeyStroke.getKeyStroke("Esc"));
-
+		
 		return menuEdit;
 	}
 
@@ -1547,11 +1547,13 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 		itemSelectByLine.removeListeners();
 		itemSelectByLine.setCommand(cmdSelectByLine);
 		itemSelectByLine.addActionListener(this);
+		itemSelectByLine.setAccelerator(KeyStroke.getKeyStroke("F3"));
 
 		menuSelect.add(itemSelectByWindow);
 		itemSelectByWindow.removeListeners();
 		itemSelectByWindow.setCommand(cmdSelectByWindow);
 		itemSelectByWindow.addActionListener(this);
+		itemSelectByWindow.setAccelerator(KeyStroke.getKeyStroke("F4"));
 
 		menuSelect.addSeparator();
 
@@ -1559,16 +1561,19 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 		itemSelAllVertex.removeListeners();
 		itemSelAllVertex.setCommand(cmdSelectAllVertex);
 		itemSelAllVertex.addActionListener(this);
+		itemSelAllVertex.setAccelerator(KeyStroke.getKeyStroke("F5"));
 
 		menuSelect.add(itemSelAllEdges);
 		itemSelAllEdges.removeListeners();
 		itemSelAllEdges.setCommand(cmdSelectAllEdges);
 		itemSelAllEdges.addActionListener(this);
+		itemSelAllEdges.setAccelerator(KeyStroke.getKeyStroke("F6"));
 
 		menuSelect.add(itemSelAllFaces);
 		itemSelAllFaces.removeListeners();
 		itemSelAllFaces.setCommand(cmdSelectAllFaces);
 		itemSelAllFaces.addActionListener(this);
+		itemSelAllFaces.setAccelerator(KeyStroke.getKeyStroke("F7"));
 
 		menuSelect.addSeparator();
 
@@ -1576,13 +1581,15 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 		itemSelectAll.removeListeners();
 		itemSelectAll.setCommand(cmdSelectAll);
 		itemSelectAll.addActionListener(this);
+		itemSelectAll.setAccelerator(KeyStroke.getKeyStroke("F8"));
 
 		menuSelect.addSeparator();
 
-		menuSelect.add(itemUnSelectAll);
-		itemUnSelectAll.removeListeners();
-		itemUnSelectAll.setCommand(cmdSelectClear);
-		itemUnSelectAll.addActionListener(this);
+		menuSelect.add(itemDeSelectAll);
+		itemDeSelectAll.removeListeners();
+		itemDeSelectAll.setCommand(cmdSelectClear);
+		itemDeSelectAll.addActionListener(this);
+		itemDeSelectAll.setAccelerator(KeyStroke.getKeyStroke("F9"));
 
 		return menuSelect;
 	}
@@ -2217,6 +2224,8 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 	 */
 	public static CmdButton getBtnSelectVertex() {
 		return btnSelectVertex;
-	}
 
+    }
+		
+//------------------------------------------------------------------------------	
 } // end of this class

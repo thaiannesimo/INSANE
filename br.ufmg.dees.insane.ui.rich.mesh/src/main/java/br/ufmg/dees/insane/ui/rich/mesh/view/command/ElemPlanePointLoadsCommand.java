@@ -109,13 +109,13 @@ public class ElemPlanePointLoadsCommand implements Command, Cloneable {
 					state.getVertexVisualizable().setLabelOn(false);
 					state.getVertexVisualizable().setCoordsOn(false);
 					intFrame.getController().composeOnlyLoads();
-		        	intFrame.getView().getController().deSelectAll();
+		        	//intFrame.getView().getController().deSelectAll();
 		        	da.repaint();
 					frame.getStatusBar().addText(bundle.getString("cmdElemAttributes_msg2"));
 				} else {
 					state.getVertexVisualizable().setLabelOn(false);
 					state.getVertexVisualizable().setCoordsOn(false);
-		        	intFrame.getView().getController().deSelectAll();
+		        	//intFrame.getView().getController().deSelectAll();
 		        	da.repaint();
 				}
 			} else {
@@ -125,8 +125,6 @@ public class ElemPlanePointLoadsCommand implements Command, Cloneable {
 		} else {
 			String msg = bundle.getString("dlgSelectPlaneEl");
 			JOptionPane.showMessageDialog(null, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
-			SelectClearCommand cmd = new SelectClearCommand(intFrame);
-			cmd.execute();
 		}
 	}
 

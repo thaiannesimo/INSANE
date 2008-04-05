@@ -32,9 +32,7 @@ import java.util.ResourceBundle;
 import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.commons.view.Interface;
 import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 
@@ -90,8 +88,12 @@ public class SelectObjsCommand implements Command {
             Point p = intFrame.getView().getDrawingArea().getViewPoint();
             controller.select(p);
             
+			// {"cmdSelect_msg36", "[ Right Button = Remove selection. ]"},
+			// {"cmdSelect_msg13", "Select objects:  "},
+			// {"cmdSelect_msg14", " selected)"},
             String msg = controller.getSelection().size() + bundle.getString("cmdSelect_msg14");
-            frame.getStatusBar().addText(bundle.getString("cmdSelect_msg13") + msg + "  " + bundle.getString("cmdSelect_msg0"));
+            
+            frame.getStatusBar().addText(bundle.getString("cmdSelect_msg13") + msg + "  " + bundle.getString("cmdSelect_msg36"));
             
             intFrame.getView().getDrawingArea().repaint();
         } catch (Exception e) {

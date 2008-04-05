@@ -135,12 +135,6 @@ public class OpenMeshCommand implements Command {
 				newIntFrame.setName("v1");
 				newIntFrame.setTitle(bundle.getString("gIntFrameMesh") + modelToOpen.getName() + " - " + newIntFrame.getName());
 
-				frame.setMeshName(modelToOpen.getName().replace(".msh", ""));
-				frame.setPath(modelToOpen.getFileParent());
-				
-				System.out.println("OpenMeshCommand >> File Name: " + frame.getMeshName());
-				System.out.println("OpenMeshCommand >> Path: " + frame.getPath());
-				
 				frame.addInternalFrame(newIntFrame);
 				newIntFrame.toFront();
 
@@ -148,6 +142,13 @@ public class OpenMeshCommand implements Command {
 				modelToOpen.setIsModified(false);
 				modelToOpen.setHasFile(true);
 				modelToOpen.setPath(fileChooser.getSelectedFile().getPath());
+				
+				frame.setMeshName(modelToOpen.getName().replaceAll(".msh", ""));
+				frame.setPath(modelToOpen.getFileParent());
+				
+				System.out.println("OpenMeshCommand >> File Name: " + frame.getMeshName());
+				System.out.println("OpenMeshCommand >> Path: " + frame.getPath());
+				
 
 				ModelList.getMeshModelList().add(modelToOpen);
 				frame.nothingToUndo();
@@ -156,11 +157,8 @@ public class OpenMeshCommand implements Command {
 				intFrame.getView().getDrawingArea().setZoom(intFrame.getView().getViewState().getInitialLimits());
 				intFrame.getView().getDrawingArea().repaint();
 
-				// {"cmdOpen_msg1", "Arquivo aberto: "},
 				frame.getStatusBar().addText(bundle.getString("cmdOpen_msg1") + modelToOpen.getPath());
 			} else {
-				// {"cmdOpen_msg2", "O arquivo"}, {"cmdOpen_msg3", "ja esta
-				// aberto."},
 				String message = bundle.getString("cmdOpen_msg2") + "  [  " + modelToOpen.getName() + "  ]  " + bundle.getString("cmdOpen_msg3");
 				frame.getStatusBar().addText(message);
 				JOptionPane.showMessageDialog(frame, message, bundle.getString("dlgInfoMsg"), JOptionPane.INFORMATION_MESSAGE);

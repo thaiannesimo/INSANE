@@ -31,6 +31,7 @@ import java.util.ResourceBundle;
 import javax.swing.JOptionPane;
 
 import br.ufmg.dees.insane.commons.command.Command;
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
@@ -40,11 +41,12 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.FramedElmAttributesDialog;
  * This class is a command to set attributes to the framed elements.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 20/02/2008
- * @version 20/02/2008
+ * @version 04/04/2008
  */
 public class FramedElemAttrCommand implements Command {
 
 	private InternalInterfaceMesh	intFrame;
+	private InsaneInterface         frame;
 	private ResourceBundle			bundle;
 	private int 					attrType;
 	private MeshPrepController 		controller;
@@ -66,6 +68,7 @@ public class FramedElemAttrCommand implements Command {
 
 	/** {@inheritDoc} */
 	public void execute() {
+		this.frame = (InsaneInterface) intFrame.getOwner();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 		this.controller = (MeshPrepController) this.intFrame.getController();
 		this.facesSelected = new ArrayList<Face>();
@@ -100,7 +103,13 @@ public class FramedElemAttrCommand implements Command {
 			FramedElmAttributesDialog dlg = new FramedElmAttributesDialog(intFrame, elementList);
 			dlg.getTabbedPane().setSelectedIndex(attrType);
 			dlg.setVisible(true);
-			//this.applyValues(dlg);
+			
+			if (dlg.getOptionButton() == 0) {
+				frame.getStatusBar().addText(bundle.getString("cmdElemAttributes_msg3"));
+			} else {
+	        	frame.getStatusBar().addText(bundle.getString("cmdCancel_msg2"));
+			}
+			
 		} else {
         	String msg = bundle.getString("dlgSelectFramedEl");
         	JOptionPane.showMessageDialog(null, msg,
@@ -111,24 +120,6 @@ public class FramedElemAttrCommand implements Command {
 		}
 	}
 	
-// ****************************************************************************
-	
-//	/**
-//	 * Applies the values defined at dialog.
-//	 * @param dlg The FramedElmAttributesDialog
-//	 */
-//	private void applyValues(FramedElmAttributesDialog dlg) {
-//		for (int i = 0; i < elementList.size(); i++) {
-//			Face face = elementList.get(i);
-//			
-//			DoublePointValues dpvTemp = new DoublePointValues();
-//			dpvTemp.addPointValue(dlg.getTs());
-//			dpvTemp.addPointValue(dlg.getTn());
-//			dpvTemp.addPointValue(dlg.getTi());
-//			face.setValue("ThermalLoad", dpvTemp);
-//		}
-//	}
-
 // ****************************************************************************
 
 	/** {@inheritDoc} */

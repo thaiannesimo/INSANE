@@ -111,17 +111,14 @@ public class FramedLineLoadsCommand implements Command, Cloneable {
 				FramedLineLoadsDialog dlg = new FramedLineLoadsDialog(intFrame, elemList, lengthRef, analysisModelList);
 
 				if (dlg.getOptionButton() == 0) {
-					selected.clear();
 					state.getVertexVisualizable().setLabelOn(false);
 					intFrame.getController().composeOnlyLoads();
-		        	intFrame.getView().getController().deSelectAll();
+		        	//intFrame.getView().getController().deSelectAll();
 		        	da.repaint();
 					frame.getStatusBar().addText(bundle.getString("cmdElemAttributes_msg2"));
-		        	SelectClearCommand cmd = new SelectClearCommand(intFrame);
-					cmd.execute();
 				} else {
 					state.getVertexVisualizable().setLabelOn(false);
-		        	intFrame.getView().getController().deSelectAll();
+		        	//intFrame.getView().getController().deSelectAll();
 		        	da.repaint();
 				}
 			} else {
@@ -133,9 +130,6 @@ public class FramedLineLoadsCommand implements Command, Cloneable {
         	String msg = bundle.getString("dlgSelectEl");
         	JOptionPane.showMessageDialog(null, msg,
             	    bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
-			
-        	SelectClearCommand cmd = new SelectClearCommand(intFrame);
-			cmd.execute();
 		}
 	}
 	

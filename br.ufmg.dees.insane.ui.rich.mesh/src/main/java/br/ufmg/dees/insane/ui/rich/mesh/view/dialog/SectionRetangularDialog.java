@@ -463,7 +463,7 @@ public class SectionRetangularDialog extends JDialog implements ActionListener {
 		nf.setMinimumFractionDigits(1);
 
 		if (this.currentSection == null) {
-			String label = bundle.getString("dlgCrossSec_msg5") + (listNames.size() + 1);
+			String label = bundle.getString("dlgCrossSec_msg5") + " " + (listNames.size() + 1);
 			newSection = new MeshRetangularSection();
 			newSection.setLabel(label);
 			newSection.setType(bundle.getString("dlgCrossSec_msg11")); // Retangular

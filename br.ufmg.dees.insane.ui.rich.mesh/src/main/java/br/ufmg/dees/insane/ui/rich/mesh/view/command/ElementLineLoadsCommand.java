@@ -113,14 +113,14 @@ public class ElementLineLoadsCommand implements Command, Cloneable {
 					state.getVertexVisualizable().setLabelOn(false);
 					state.getVertexVisualizable().setCoordsOn(false);
 					intFrame.getController().composeOnlyLoads();
-		        	intFrame.getView().getController().deSelectAll();
+		        	//intFrame.getView().getController().deSelectAll();
 		        	da.repaint();
 					frame.getStatusBar().addText(bundle.getString("cmdElemAttributes_msg2"));
 				} else {
 					state.getFaceVisualizable().setLabelOn(false);
 					state.getVertexVisualizable().setLabelOn(false);
 					state.getVertexVisualizable().setCoordsOn(false);
-		        	intFrame.getView().getController().deSelectAll();
+		        	//intFrame.getView().getController().deSelectAll();
 		        	da.repaint();
 				}
 			} else {
@@ -132,9 +132,6 @@ public class ElementLineLoadsCommand implements Command, Cloneable {
         	String msg = bundle.getString("dlgSelect1PlaneEl");
         	JOptionPane.showMessageDialog(null, msg,
             	    bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
-			
-        	SelectClearCommand cmd = new SelectClearCommand(intFrame);
-			cmd.execute();
 		}
 	}
 

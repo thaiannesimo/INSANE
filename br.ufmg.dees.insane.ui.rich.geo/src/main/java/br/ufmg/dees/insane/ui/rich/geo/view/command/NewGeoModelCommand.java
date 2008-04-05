@@ -145,12 +145,6 @@ public class NewGeoModelCommand implements Command {
 		model.setName(fileChooser.getSelectedFile().getName());
 		model.setPath(fileChooser.getSelectedFile().getPath());
 		model.setFileParent(fileChooser.getSelectedFile().getParent());
-		
-		frame.setMeshName(fileChooser.getSelectedFile().getName().replace(".geo", ""));
-		frame.setPath(fileChooser.getSelectedFile().getParent());
-		
-		System.out.println("NewGeoModelCommand >> File Name: " + frame.getMeshName());
-		System.out.println("NewGeoModelCommand >> Path: " + frame.getPath());
 
 		try {
 			FileOutputStream serialStream = new FileOutputStream(fileChooser.getSelectedFile());

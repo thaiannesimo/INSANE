@@ -1,28 +1,28 @@
 /*
-* INSANE - Interactive Structural Analysis Environment
-*
-* Copyright (C) 2003-2005
-* Universidade Federal de Minas Gerais
-* Escola de Engenharia
-* Departamento de Engenharia de Estruturas
-* 
-* Author's email :    insane@dees.ufmg.br
-* Author's website :  http://www.dees.ufmg.br/insane
-* 
-* This program is free software; you can redistribute it and/or
-* modify it under the terms of the GNU General Public License
-* as published by the Free Software Foundation; either version 2
-* of the License, or any later version.
-* 
-* This program is distributed in the hope that it will be useful,
-* but WITHOUT ANY WARRANTY; without even the implied warranty of
-* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-* GNU General Public License for more details.
-* 
-* You should have received a copy of the GNU General Public License
-* along with this program; if not, write to the Free Software
-* Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
-*/
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
 package br.ufmg.dees.insane.ui.rich.mesh.view.command;
 
 import java.util.ArrayList;
@@ -42,182 +42,174 @@ import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 
-/** This command turns to true the state of visibility of the selected elements.
- *
+/**
+ * This command turns to true the state of visibility of the selected elements.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 16/03/2007
  * @version 30/10/2007
  */
 public class ShowOnlyCommand implements Command {
-	
-    private InternalInterfaceMesh intFrame;
-    private InsaneInterface frame;
-    private DrawingArea da;
-    private MeshPrepController controller;
-    private HalfEdgeDataStructure dataStructure;
-    private ArrayList<Object> selected;
-    private LinkedList<HalfEdge> halfEdgesList;
-    private ArrayList<Vertex> vertexList;
-    private ArrayList<Edge> edgeList;
-    private ResourceBundle bundle;
-    
+
+	private InternalInterfaceMesh	intFrame;
+	private InsaneInterface			frame;
+	private DrawingArea				da;
+	private MeshPrepController		controller;
+	private HalfEdgeDataStructure	dataStructure;
+	private ArrayList<Object>		selected;
+	private LinkedList<HalfEdge>	halfEdgesList;
+	private ArrayList<Vertex>		vertexList;
+	private ArrayList<Edge>			edgeList;
+	private ResourceBundle			bundle;
+
 // *****************************************************************************
-    
-    /** This constructor receives an internal frame. */
-    public ShowOnlyCommand(InternalInterfaceMesh parent)
-    {
-    	this.intFrame = parent;
-    }
-    
-//*****************************************************************************
-	
-	/** The execute method. */
-    public void execute()
-    {
-        selected = new ArrayList<Object>();
-        halfEdgesList = new LinkedList<HalfEdge>();
-        vertexList = new ArrayList<Vertex>();
-        edgeList = new ArrayList<Edge>();
-    	
-    	this.frame = (InsaneInterface)intFrame.getOwner();
-    	this.controller = (MeshPrepController)this.intFrame.getView().getController();
-    	this.dataStructure = (this.intFrame.getController().getMeshModel()).getDataStructure();
-        this.da = this.intFrame.getView().getDrawingArea();
-        this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
-        this.selected = controller.getSelection();
-        
-        if (!selected.isEmpty())
-        {
-        	this.turnAllInvisible();
-        	
-        	for (int i=0; i<selected.size(); i++)
-        	{
-        		Object obj = selected.get(i);
-        		
-        		if (obj instanceof Face)
-        		{
-        			Face face = (Face)obj;
-        			((PrepViewState)this.intFrame.getView().getViewState()).getFaceVisualizable().getInvisibleList().remove(face);
-        			LinkedList<HalfEdge> halfEdgesFace = new LinkedList<HalfEdge>(dataStructure.getHalfEdges(face));
-        			for (int j=0; j<halfEdgesFace.size(); j++)
-        			{
-        				halfEdgesList.add(halfEdgesFace.get(j));
-        			}
-        			this.edgeFilter();
-        		}
-        		
-        		if (obj instanceof Edge)
-        		{
-        			((PrepViewState)this.intFrame.getView().getViewState()).getEdgeVisualizable().getInvisibleList().remove(obj);
-        			this.vertexFilter((Edge)obj);
-        		}
 
-        		
-        		if (obj instanceof Vertex)
-        		{
-        			((PrepViewState)this.intFrame.getView().getViewState()).getVertexVisualizable().getInvisibleList().remove(obj);
-        		}
-      
-        	}// end for i
-        	
-        	//------------------------------------------------------------------
-        	for (int j=0; j<edgeList.size(); j++)
-        	{
-        		Edge edge = edgeList.get(j);
-        		((PrepViewState)this.intFrame.getView().getViewState()).getEdgeVisualizable().getInvisibleList().remove(edge);
-        	}
-        	
-        	for (int l=0; l<vertexList.size(); l++)
-        	{
-        		Vertex v = vertexList.get(l);
-        	    ((PrepViewState)this.intFrame.getView().getViewState()).getVertexVisualizable().getInvisibleList().remove(v);
-        	}
-	 
-        	//------------------------------------------------------------------
-        	
-    		controller.deSelectAll();
-    		controller.getMeshModel().update();
-    		selected.clear();
-    		frame.getStatusBar().addText("\n"+bundle.getString("cmdShow_msg3"));
-     	}
-        else
-        	frame.getStatusBar().addText("\n"+bundle.getString("cmdSelect_msg13"));
+	/**
+	 * Default constructor.
+	 * @param parent The InternalInterface
+	 */
+	public ShowOnlyCommand(InternalInterfaceMesh parent) {
+		this.intFrame = parent;
 	}
-        
-//  ****************************************************************************    
-    
-    /** Stores the edges of the selected face in a list. */
-    private void edgeFilter()
-    {
+
+// *****************************************************************************
+
+	/** The execute method. */
+	public void execute() {
+		selected = new ArrayList<Object>();
+		halfEdgesList = new LinkedList<HalfEdge>();
+		vertexList = new ArrayList<Vertex>();
+		edgeList = new ArrayList<Edge>();
+
+		this.frame = (InsaneInterface) intFrame.getOwner();
+		this.controller = (MeshPrepController) this.intFrame.getView().getController();
+		this.dataStructure = (this.intFrame.getController().getMeshModel()).getDataStructure();
+		this.da = this.intFrame.getView().getDrawingArea();
+		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
+		this.selected = controller.getSelection();
+
+		if (!selected.isEmpty()) {
+			this.turnAllInvisible();
+
+			for (int i = 0; i < selected.size(); i++) {
+				Object obj = selected.get(i);
+
+				if (obj instanceof Face) {
+					Face face = (Face) obj;
+					((PrepViewState) this.intFrame.getView().getViewState()).getFaceVisualizable().getInvisibleList().remove(face);
+					LinkedList<HalfEdge> halfEdgesFace = new LinkedList<HalfEdge>(dataStructure.getHalfEdges(face));
+					for (int j = 0; j < halfEdgesFace.size(); j++) {
+						halfEdgesList.add(halfEdgesFace.get(j));
+					}
+					this.edgeFilter();
+				}
+
+				if (obj instanceof Edge) {
+					((PrepViewState) this.intFrame.getView().getViewState()).getEdgeVisualizable().getInvisibleList().remove(obj);
+					this.vertexFilter((Edge) obj);
+				}
+
+				if (obj instanceof Vertex) {
+					((PrepViewState) this.intFrame.getView().getViewState()).getVertexVisualizable().getInvisibleList().remove(obj);
+				}
+
+			} // end for i
+
+			// ------------------------------------------------------------------
+			for (int j = 0; j < edgeList.size(); j++) {
+				Edge edge = edgeList.get(j);
+				((PrepViewState) this.intFrame.getView().getViewState()).getEdgeVisualizable().getInvisibleList().remove(edge);
+			}
+
+			for (int l = 0; l < vertexList.size(); l++) {
+				Vertex v = vertexList.get(l);
+				((PrepViewState) this.intFrame.getView().getViewState()).getVertexVisualizable().getInvisibleList().remove(v);
+			}
+
+			// ------------------------------------------------------------------
+
+			controller.deSelectAll();
+			controller.getMeshModel().update();
+			selected.clear();
+			frame.getStatusBar().addText("\n" + bundle.getString("cmdShow_msg3"));
+		} else {
+			frame.getStatusBar().addText("\n" + bundle.getString("cmdSelect_msg13"));
+		}
+	}
+
+// ****************************************************************************
+
+	/** Stores the edges of the selected face in a list. */
+	private void edgeFilter() {
 		Edge edge;
-		
-    	for (int i=0; i<halfEdgesList.size(); i++)
-    	{
-    		edge = halfEdgesList.get(i).getEdge();
-    		if (!edgeList.contains(edge))
-    		{
-    			edgeList.add(edge);
-    			this.vertexFilter(edge);
-    		}
-    	}
-    }   
-    
-//  ****************************************************************************    
-    
-    /** Stores the vertex of the selected edge in a list. */
-    private void vertexFilter(Edge edge)
-    {
-    	Vertex v1, v2;
-    	
+
+		for (int i = 0; i < halfEdgesList.size(); i++) {
+			edge = halfEdgesList.get(i).getEdge();
+			if (!edgeList.contains(edge)) {
+				edgeList.add(edge);
+				this.vertexFilter(edge);
+			}
+		}
+	}
+
+// ****************************************************************************
+
+	/** 
+	 * Stores the vertex of the selected edge in a list.
+	 * @param edge The Edge
+	 */
+	private void vertexFilter(Edge edge) {
+		Vertex v1, v2;
+
 		v1 = edge.getVStart();
-		if (!vertexList.contains(v1)) { vertexList.add(v1); }
-	
+		if (!vertexList.contains(v1)) {
+			vertexList.add(v1);
+		}
+
 		v2 = edge.getVEnd();
-		if (!vertexList.contains(v2)) { vertexList.add(v2); }
-    }
-    
+		if (!vertexList.contains(v2)) {
+			vertexList.add(v2);
+		}
+	}
 
-//  *****************************************************************************		
-		
-    private void turnAllInvisible()
-    {
-    	// Turn all faces invisible
-    	ListIterator<Face> itrf = dataStructure.getPlanarSubdivision().getFaceList().listIterator(); 
-    	while (itrf.hasNext())
-    	{
-    		((PrepViewState)this.intFrame.getView().getViewState()).getFaceVisualizable().getInvisibleList().add(itrf.next());
-    	}
+// *****************************************************************************
 
-    	
-    	// Turn all edges or elements  invisible
-    	ListIterator<Edge> itre = dataStructure.getPlanarSubdivision().getEdgeList().listIterator(); 
-    	while (itre.hasNext())
-    	{
-    		((PrepViewState)this.intFrame.getView().getViewState()).getEdgeVisualizable().getInvisibleList().add(itre.next());
-    	}
+	
+	/**
+	 *  Turns all selection invisible.
+	 */
+	private void turnAllInvisible() {
+		// Turn all faces invisible
+		ListIterator<Face> itrf = dataStructure.getPlanarSubdivision().getFaceList().listIterator();
+		while (itrf.hasNext()) {
+			((PrepViewState) this.intFrame.getView().getViewState()).getFaceVisualizable().getInvisibleList().add(itrf.next());
+		}
 
+		// Turn all edges or elements invisible
+		ListIterator<Edge> itre = dataStructure.getPlanarSubdivision().getEdgeList().listIterator();
+		while (itre.hasNext()) {
+			((PrepViewState) this.intFrame.getView().getViewState()).getEdgeVisualizable().getInvisibleList().add(itre.next());
+		}
 
-    	// Turn all vertex or nodes invisible
-    	ListIterator<Vertex> itrv = dataStructure.getPlanarSubdivision().getVertexList().listIterator(); 
-    	while (itrv.hasNext())
-    	{
-    		((PrepViewState)this.intFrame.getView().getViewState()).getVertexVisualizable().getInvisibleList().add(itrv.next());
-    	}
+		// Turn all vertex or nodes invisible
+		ListIterator<Vertex> itrv = dataStructure.getPlanarSubdivision().getVertexList().listIterator();
+		while (itrv.hasNext()) {
+			((PrepViewState) this.intFrame.getView().getViewState()).getVertexVisualizable().getInvisibleList().add(itrv.next());
+		}
 
 		da.repaint();
-    }
-	
+	}
+
 // *****************************************************************************
-	
-	/** Impossible to redo - Not implemented */
-    public void redo() {
-    }
-    
-//*****************************************************************************
-	
-	/** Impossible to undo - Not implemented */
-    public void undo() {
-    }
-      
-//  **************************************************************************** 	
+
+	/** {@inheritDoc} */
+	public void redo() {
+	}
+
+// *****************************************************************************
+
+	/** {@inheritDoc} */
+	public void undo() {
+	}
+
+// ****************************************************************************
 }

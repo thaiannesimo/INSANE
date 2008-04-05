@@ -86,14 +86,14 @@ public class ElementAttributesCommand implements Command, Cloneable {
 					ElementAttributesDialog dlg = new ElementAttributesDialog(intFrame, facesSelected);
 		
 					if (dlg.getOptionButton() == 0) {
-						selected.clear();
-			        	intFrame.getView().getController().deSelectAll();
-			        	intFrame.getView().getDrawingArea().repaint();
+						//selected.clear();
+			        	//intFrame.getView().getController().deSelectAll();
+			        	//intFrame.getView().getDrawingArea().repaint();
 						frame.getStatusBar().addText(bundle.getString("cmdElemAttributes_msg3"));
 					} else {
-						selected.clear();
-			        	intFrame.getView().getController().deSelectAll();
-			        	intFrame.getView().getDrawingArea().repaint();
+						//selected.clear();
+			        	//intFrame.getView().getController().deSelectAll();
+			        	//intFrame.getView().getDrawingArea().repaint();
 			        	frame.getStatusBar().addText(bundle.getString("cmdCancel_msg2"));
 					}
 				} else {

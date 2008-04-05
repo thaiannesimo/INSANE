@@ -649,7 +649,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgCrossSec_msg2", "Propriedades"},
 		{"dlgCrossSec_msg3", "Opções"},
 		{"dlgCrossSec_msg4", "Nome"},
-		{"dlgCrossSec_msg5", "Seção "},
+		{"dlgCrossSec_msg5", "Seção"},
 		{"dlgCrossSec_msg6", "Remover a seção:  "},
 		{"dlgCrossSec_msg7", "Nova seção"},
 		{"dlgCrossSec_msg8", "Já existe uma seção com este nome."},
@@ -672,6 +672,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgCrossSec_msg25", "Perfil I"},
 		{"dlgCrossSec_msg26", "Nenhuma"},
 		{"dlgCrossSec_msg27", "Nome ligado"},
+		{"dlgCrossSec_msg28", "A lista de seções foi atualizada."},
 
 		
 
@@ -989,6 +990,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"cmdSelect_msg34", "Selecione uma região Triangular ou Quadrilateral"
 				         + "\n que possua pelo menos um vértice por lado."},
 		{"cmdSelect_msg35", "Selecione um elemento do tipo T3 ou Q4 para triangulação."},
+		{"cmdSelect_msg36", "[ Botão Direito = Remove todos objetos selecionados. ]"},
 		
 		
         // Command Triangulate
@@ -1224,6 +1226,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"cmdNodalAttributes_msg3", "Algumas molas foram definidas."},
 		{"cmdNodalAttributes_msg4", "Carregamento aplicado."},
 		{"cmdNodalAttributes_msg5", "Alguns deslocamentos foram impostos."},
+		{"cmdNodalAttributes_msg6", "Atributos para os nós cancelado"},
 		
 		// ElementAttributes
 		{"cmdElemAttributes_msg0", "Atributos do Elemento"},

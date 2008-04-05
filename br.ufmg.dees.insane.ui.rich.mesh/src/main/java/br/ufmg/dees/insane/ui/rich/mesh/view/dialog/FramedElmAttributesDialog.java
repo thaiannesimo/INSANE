@@ -104,10 +104,10 @@ public class FramedElmAttributesDialog extends JDialog implements ActionListener
 	private double					psDx1, psDy1, psDz1, psRx1, psRy1, psRz1;
 	private double					psDx2, psDy2, psDz2, psRx2, psRy2, psRz2;
 
-	private JCheckBox				liberationLdx1, liberationLdy1, liberationLdz1;
-	private JCheckBox				liberationLrx1, liberationLry1, liberationLrz1;
-	private JCheckBox				liberationLdx2, liberationLdy2, liberationLdz2;
-	private JCheckBox				liberationLrx2, liberationLry2, liberationLrz2;
+	private JCheckBox				endReleaseLdx1, endReleaseLdy1, endReleaseLdz1;
+	private JCheckBox				endReleaseLrx1, endReleaseLry1, endReleaseLrz1;
+	private JCheckBox				endReleaseLdx2, endReleaseLdy2, endReleaseLdz2;
+	private JCheckBox				endReleaseLrx2, endReleaseLry2, endReleaseLrz2;
 
 	private JTabbedPane				tabbedPane;
 	private JComboBox				cmbLoadingTemp, cmbLoadingIniEqNL;
@@ -211,52 +211,52 @@ public class FramedElmAttributesDialog extends JDialog implements ActionListener
 		
 		//......................................................................
 		
-		liberationLdx1.setEnabled(enableKey[0]);
-		liberationLdy1.setEnabled(enableKey[1]);
-		liberationLdz1.setEnabled(enableKey[2]);
-		liberationLrx1.setEnabled(enableKey[3]);
-		liberationLry1.setEnabled(enableKey[4]);
-		liberationLrz1.setEnabled(enableKey[5]);
+		endReleaseLdx1.setEnabled(enableKey[0]);
+		endReleaseLdy1.setEnabled(enableKey[1]);
+		endReleaseLdz1.setEnabled(enableKey[2]);
+		endReleaseLrx1.setEnabled(enableKey[3]);
+		endReleaseLry1.setEnabled(enableKey[4]);
+		endReleaseLrz1.setEnabled(enableKey[5]);
 		
-		liberationLdx2.setEnabled(enableKey[0]);
-		liberationLdy2.setEnabled(enableKey[1]);
-		liberationLdz2.setEnabled(enableKey[2]);
-		liberationLrx2.setEnabled(enableKey[3]);
-		liberationLry2.setEnabled(enableKey[4]);
-		liberationLrz2.setEnabled(enableKey[5]);
+		endReleaseLdx2.setEnabled(enableKey[0]);
+		endReleaseLdy2.setEnabled(enableKey[1]);
+		endReleaseLdz2.setEnabled(enableKey[2]);
+		endReleaseLrx2.setEnabled(enableKey[3]);
+		endReleaseLry2.setEnabled(enableKey[4]);
+		endReleaseLrz2.setEnabled(enableKey[5]);
 		
-		BooleanPointValues bpvNoI = (BooleanPointValues) firstElem.getValue("LIBERATIONS-I");
+		BooleanPointValues bpvNoI = (BooleanPointValues) firstElem.getValue("ENDRELEASE-I");
 		if (bpvNoI != null) {
-			liberationLdx1.setSelected(bpvNoI.getBooleanPointValue(0));
-			liberationLdy1.setSelected(bpvNoI.getBooleanPointValue(1));
-			liberationLdz1.setSelected(bpvNoI.getBooleanPointValue(2));
-			liberationLrx1.setSelected(bpvNoI.getBooleanPointValue(3));
-			liberationLry1.setSelected(bpvNoI.getBooleanPointValue(4));
-			liberationLrz1.setSelected(bpvNoI.getBooleanPointValue(5));
+			endReleaseLdx1.setSelected(bpvNoI.getBooleanPointValue(0));
+			endReleaseLdy1.setSelected(bpvNoI.getBooleanPointValue(1));
+			endReleaseLdz1.setSelected(bpvNoI.getBooleanPointValue(2));
+			endReleaseLrx1.setSelected(bpvNoI.getBooleanPointValue(3));
+			endReleaseLry1.setSelected(bpvNoI.getBooleanPointValue(4));
+			endReleaseLrz1.setSelected(bpvNoI.getBooleanPointValue(5));
 		} else {
-			liberationLdx1.setSelected(false);
-			liberationLdy1.setSelected(false);
-			liberationLdz1.setSelected(false);
-			liberationLrx1.setSelected(false);
-			liberationLry1.setSelected(false);
-			liberationLrz1.setSelected(false);
+			endReleaseLdx1.setSelected(false);
+			endReleaseLdy1.setSelected(false);
+			endReleaseLdz1.setSelected(false);
+			endReleaseLrx1.setSelected(false);
+			endReleaseLry1.setSelected(false);
+			endReleaseLrz1.setSelected(false);
 		}
 		
-		BooleanPointValues bpvNoJ = (BooleanPointValues) firstElem.getValue("LIBERATIONS-J");
+		BooleanPointValues bpvNoJ = (BooleanPointValues) firstElem.getValue("ENDRELEASE-J");
 		if (bpvNoJ != null) {
-			liberationLdx2.setSelected(bpvNoJ.getBooleanPointValue(0));
-			liberationLdy2.setSelected(bpvNoJ.getBooleanPointValue(1));
-			liberationLdz2.setSelected(bpvNoJ.getBooleanPointValue(2));
-			liberationLrx2.setSelected(bpvNoJ.getBooleanPointValue(3));
-			liberationLry2.setSelected(bpvNoJ.getBooleanPointValue(4));
-			liberationLrz2.setSelected(bpvNoJ.getBooleanPointValue(5));
+			endReleaseLdx2.setSelected(bpvNoJ.getBooleanPointValue(0));
+			endReleaseLdy2.setSelected(bpvNoJ.getBooleanPointValue(1));
+			endReleaseLdz2.setSelected(bpvNoJ.getBooleanPointValue(2));
+			endReleaseLrx2.setSelected(bpvNoJ.getBooleanPointValue(3));
+			endReleaseLry2.setSelected(bpvNoJ.getBooleanPointValue(4));
+			endReleaseLrz2.setSelected(bpvNoJ.getBooleanPointValue(5));
 		} else {
-			liberationLdx2.setSelected(false);
-			liberationLdy2.setSelected(false);
-			liberationLdz2.setSelected(false);
-			liberationLrx2.setSelected(false);
-			liberationLry2.setSelected(false);
-			liberationLrz2.setSelected(false);
+			endReleaseLdx2.setSelected(false);
+			endReleaseLdy2.setSelected(false);
+			endReleaseLdz2.setSelected(false);
+			endReleaseLrx2.setSelected(false);
+			endReleaseLry2.setSelected(false);
+			endReleaseLrz2.setSelected(false);
 		}
 			
 		
@@ -327,7 +327,9 @@ public class FramedElmAttributesDialog extends JDialog implements ActionListener
 		eqMz2Field.setEnabled(enableKey[5]);
 		
 		ArrayList<MeshLoading> loadings = meshModel.getLoadingList();
-		if (loadings.isEmpty()) {
+		
+		if (!loadings.isEmpty()) {
+			
 			MeshLoading loadingIniEqNL = loadings.get(0);
 			ArrayList<MeshInitialEquivalentNodalLoad> eqnList = loadingIniEqNL.getIniEqNodalLoad();
 			
@@ -498,16 +500,16 @@ public class FramedElmAttributesDialog extends JDialog implements ActionListener
 // ****************************************************************************
 
 	/** 
-	 * Returns the [ Liberations at extremities ] tab.  
-	 * @return panelLiberation
+	 * Returns the [ endReleases at extremities ] tab.  
+	 * @return panelendRelease
 	 */
 	private JPanel getTabEndReleases() {
 		
 		Dimension	dimPanelLine = new Dimension(w - 40, 35);
 		
-		JPanel panelLiberation = new JPanel();
-		panelLiberation.setLayout(new BoxLayout(panelLiberation, BoxLayout.Y_AXIS));
-		this.setDimensionComponent(panelLiberation, new Dimension(w, htab));
+		JPanel panelendRelease = new JPanel();
+		panelendRelease.setLayout(new BoxLayout(panelendRelease, BoxLayout.Y_AXIS));
+		this.setDimensionComponent(panelendRelease, new Dimension(w, htab));
 
 		//......................................................................
         
@@ -534,34 +536,34 @@ public class FramedElmAttributesDialog extends JDialog implements ActionListener
 		flow1.setHgap(50);
 		flow1.setVgap(10);
 		
-		liberationLdx1	= new JCheckBox("Dx");
-		liberationLdy1	= new JCheckBox("Dy");
-		liberationLdz1	= new JCheckBox("Dz");
-		liberationLrx1	= new JCheckBox("Rx");
-		liberationLry1	= new JCheckBox("Ry");
-		liberationLrz1	= new JCheckBox("Rz");
+		endReleaseLdx1	= new JCheckBox("Dx");
+		endReleaseLdy1	= new JCheckBox("Dy");
+		endReleaseLdz1	= new JCheckBox("Dz");
+		endReleaseLrx1	= new JCheckBox("Rx");
+		endReleaseLry1	= new JCheckBox("Ry");
+		endReleaseLrz1	= new JCheckBox("Rz");
 		
-		liberationLdx2	= new JCheckBox("Dx");
-		liberationLdy2	= new JCheckBox("Dy");
-		liberationLdz2	= new JCheckBox("Dz");
-		liberationLrx2	= new JCheckBox("Rx");
-		liberationLry2	= new JCheckBox("Ry");
-		liberationLrz2	= new JCheckBox("Rz");
+		endReleaseLdx2	= new JCheckBox("Dx");
+		endReleaseLdy2	= new JCheckBox("Dy");
+		endReleaseLdz2	= new JCheckBox("Dz");
+		endReleaseLrx2	= new JCheckBox("Rx");
+		endReleaseLry2	= new JCheckBox("Ry");
+		endReleaseLrz2	= new JCheckBox("Rz");
 		
 		
 		JPanel panelAL1 = new JPanel();
 		panelAL1.setLayout(flow1);
 		this.setDimensionComponent(panelAL1, dimPanelLine);
-		panelAL1.add(liberationLdx1);
-		panelAL1.add(liberationLdy1);
-		panelAL1.add(liberationLdz1);
+		panelAL1.add(endReleaseLdx1);
+		panelAL1.add(endReleaseLdy1);
+		panelAL1.add(endReleaseLdz1);
 
 		JPanel panelAL2 = new JPanel();
 		panelAL2.setLayout(flow1);
 		this.setDimensionComponent(panelAL2, dimPanelLine);
-		panelAL2.add(liberationLrx1);
-		panelAL2.add(liberationLry1);
-		panelAL2.add(liberationLrz1);
+		panelAL2.add(endReleaseLrx1);
+		panelAL2.add(endReleaseLry1);
+		panelAL2.add(endReleaseLrz1);
 
 		panelA.add(panelAL1);
 		panelA.add(panelAL2);
@@ -571,27 +573,27 @@ public class FramedElmAttributesDialog extends JDialog implements ActionListener
 		JPanel panelBL1 = new JPanel();
 		panelBL1.setLayout(flow1);
 		this.setDimensionComponent(panelBL1, dimPanelLine);
-		panelBL1.add(liberationLdx2);
-		panelBL1.add(liberationLdy2);
-		panelBL1.add(liberationLdz2);
+		panelBL1.add(endReleaseLdx2);
+		panelBL1.add(endReleaseLdy2);
+		panelBL1.add(endReleaseLdz2);
 
 		JPanel panelBL2 = new JPanel();
 		panelBL2.setLayout(flow1);
 		this.setDimensionComponent(panelBL2, dimPanelLine);
 
-		panelBL2.add(liberationLrx2);
-		panelBL2.add(liberationLry2);
-		panelBL2.add(liberationLrz2);
+		panelBL2.add(endReleaseLrx2);
+		panelBL2.add(endReleaseLry2);
+		panelBL2.add(endReleaseLrz2);
 		panelB.add(panelBL1);
 		panelB.add(panelBL2);
 		
 		//......................................................................
 		
-		panelLiberation.add(imagePanel);
-		panelLiberation.add(panelA);
-		panelLiberation.add(panelB);
+		panelendRelease.add(imagePanel);
+		panelendRelease.add(panelA);
+		panelendRelease.add(panelB);
 
-		return panelLiberation;
+		return panelendRelease;
 	}		
 	
 // ****************************************************************************
@@ -756,7 +758,7 @@ public class FramedElmAttributesDialog extends JDialog implements ActionListener
 			cmbLoadingIniEqNL.addItem(loading.getLabel());
 		}
 		cmbLoadingIniEqNL.setSelectedIndex(0);
-		//cmbLoadingIniEqNL.addActionListener(this);
+		cmbLoadingIniEqNL.addActionListener(this);
 		loadingPanel.add(cmbLoadingIniEqNL);
 		
 		//......................................................................
@@ -938,24 +940,24 @@ public class FramedElmAttributesDialog extends JDialog implements ActionListener
 				for (int i = 0; i < this.elemList.size(); i++) {
 					Face elem = elemList.get(i);
 					BooleanPointValues bpv = new BooleanPointValues();
-					bpv.addPointValue(liberationLdx1.isSelected());
-					bpv.addPointValue(liberationLdy1.isSelected());
-					bpv.addPointValue(liberationLdz1.isSelected());
-					bpv.addPointValue(liberationLrx1.isSelected());
-					bpv.addPointValue(liberationLry1.isSelected());
-					bpv.addPointValue(liberationLrz1.isSelected());
-					elem.setValue("LIBERATIONS-I", bpv);
+					bpv.addPointValue(endReleaseLdx1.isSelected());
+					bpv.addPointValue(endReleaseLdy1.isSelected());
+					bpv.addPointValue(endReleaseLdz1.isSelected());
+					bpv.addPointValue(endReleaseLrx1.isSelected());
+					bpv.addPointValue(endReleaseLry1.isSelected());
+					bpv.addPointValue(endReleaseLrz1.isSelected());
+					elem.setValue("ENDRELEASE-I", bpv);
 				}
 				for (int i = 0; i < this.elemList.size(); i++) {
 					Face elem = elemList.get(i);
 					BooleanPointValues bpv = new BooleanPointValues();
-					bpv.addPointValue(liberationLdx2.isSelected());
-					bpv.addPointValue(liberationLdy2.isSelected());
-					bpv.addPointValue(liberationLdz2.isSelected());
-					bpv.addPointValue(liberationLrx2.isSelected());
-					bpv.addPointValue(liberationLry2.isSelected());
-					bpv.addPointValue(liberationLrz2.isSelected());
-					elem.setValue("LIBERATIONS-J", bpv);
+					bpv.addPointValue(endReleaseLdx2.isSelected());
+					bpv.addPointValue(endReleaseLdy2.isSelected());
+					bpv.addPointValue(endReleaseLdz2.isSelected());
+					bpv.addPointValue(endReleaseLrx2.isSelected());
+					bpv.addPointValue(endReleaseLry2.isSelected());
+					bpv.addPointValue(endReleaseLrz2.isSelected());
+					elem.setValue("ENDRELEASE-J", bpv);
 				}
 				
 				//..............................................................
@@ -994,17 +996,21 @@ public class FramedElmAttributesDialog extends JDialog implements ActionListener
 					
 					ArrayList<String> incidList = (ArrayList<String>) elem.getValue("INCIDENCE");
 					
+					ArrayList<MeshInitialEquivalentNodalLoad> iniEqLoadList = new ArrayList<MeshInitialEquivalentNodalLoad>();
+					
 					MeshInitialEquivalentNodalLoad eqnl1 = new MeshInitialEquivalentNodalLoad();
 					eqnl1.setElement(elem.getId());
 					eqnl1.setNodeLabel(incidList.get(0));
 					eqnl1.setLoad(dpvNoI);
-					loadingTemp.addInitialEquivalentNodalLoad(eqnl1);
-					
+					iniEqLoadList.add(eqnl1);
+
 					MeshInitialEquivalentNodalLoad eqnl2 = new MeshInitialEquivalentNodalLoad();
 					eqnl2.setElement(elem.getId());
-					eqnl2.setNodeLabel(incidList.get(0));
-					eqnl2.setLoad(dpvNoI);
-					loadingTemp.addInitialEquivalentNodalLoad(eqnl2);
+					eqnl2.setNodeLabel(incidList.get(incidList.size() - 1));
+					eqnl2.setLoad(dpvNoJ);
+					iniEqLoadList.add(eqnl2);
+					
+					loadingTemp.setIniEqNodalLoad(iniEqLoadList);
 				}
 				
 				//..............................................................
@@ -1064,6 +1070,7 @@ public class FramedElmAttributesDialog extends JDialog implements ActionListener
 				txtfTn.setText(nf.format(dpv.getDoublePointValue(1)));
 				txtfTi.setText(nf.format(dpv.getDoublePointValue(2)));
 			} 
+		
 		} else if (e.getSource() == cmbLoadingIniEqNL) {	
 			MeshLoading loadingIniEqNL = meshModel.getLoading((String) cmbLoadingIniEqNL.getSelectedItem());
 			ArrayList<MeshInitialEquivalentNodalLoad> eqnList = loadingIniEqNL.getIniEqNodalLoad();

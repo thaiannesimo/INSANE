@@ -40,6 +40,7 @@ import javax.swing.ImageIcon;
 import javax.swing.JMenu;
 import javax.swing.JTextField;
 import javax.swing.JToolBar;
+import javax.swing.KeyStroke;
 
 import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.command.CancelCommand;
@@ -260,9 +261,10 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	private Command             cmdExportFemModel       = new ExportXMLCommand(this);
 	
 	private Command				cmdTempChanges			= new FramedElemAttrCommand(this, 0);
-	private Command				cmdEndReleases			= new FramedElemAttrCommand(this, 1);
-	private Command				cmdPreStrains			= new FramedElemAttrCommand(this, 2);
-	private Command				cmdIniEqNodalForces		= new FramedElemAttrCommand(this, 3);
+	private Command				cmdIniEqNodalForces		= new FramedElemAttrCommand(this, 1);
+	private Command				cmdEndReleases			= new FramedElemAttrCommand(this, 2);
+	private Command				cmdPreStrains			= new FramedElemAttrCommand(this, 3);
+
 	
 // ****************************************************************************
 // Menu Itens
@@ -317,7 +319,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	private static CmdMenu		itemSelAllFaces			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionF16.gif")));
 	private static CmdMenu		itemSelAllBoundaries	= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectBoundary.gif")));
 	private static CmdMenu		itemSelectAll			= new CmdMenu();
-	private static CmdMenu		itemUnSelectAll			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionClear16.gif")));
+	private static CmdMenu		itemDeSelectAll			= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionClear16.gif")));
 
 	// Menu View
 	private static JMenu		menuView				= new JMenu();
@@ -962,7 +964,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 		itemSelectByLine.setText(bundle.getString("uiSelectByLine"));
 		itemSelectByWindow.setText(bundle.getString("uiSelectByWindow"));
 		itemSelectAll.setText(bundle.getString("uiSelectAll"));
-		itemUnSelectAll.setText(bundle.getString("uiUnselectAll"));
+		itemDeSelectAll.setText(bundle.getString("uiUnselectAll"));
 		itemSelAllVertex.setText(bundle.getString("uiSelectAllNodes"));
 		itemSelAllEdges.setText(bundle.getString("uiSelectAllBarElem"));
 		itemSelAllFaces.setText(bundle.getString("uiSelectAllParElem"));
@@ -1294,11 +1296,13 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 		itemSelectByLine.removeListeners();
 		itemSelectByLine.setCommand(cmdSelectByLine);
 		itemSelectByLine.addActionListener(this);
+		itemSelectByLine.setAccelerator(KeyStroke.getKeyStroke("F3"));
 
 		menuSelect.add(itemSelectByWindow);
 		itemSelectByWindow.removeListeners();
 		itemSelectByWindow.setCommand(cmdSelectByWindow);
 		itemSelectByWindow.addActionListener(this);
+		itemSelectByWindow.setAccelerator(KeyStroke.getKeyStroke("F4"));
 
 		menuSelect.addSeparator();
 
@@ -1306,35 +1310,42 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 		itemSelAllVertex.removeListeners();
 		itemSelAllVertex.setCommand(cmdSelectAllVertex);
 		itemSelAllVertex.addActionListener(this);
+		itemSelAllVertex.setAccelerator(KeyStroke.getKeyStroke("F5"));
 
 		menuSelect.add(itemSelAllEdges);
 		itemSelAllEdges.removeListeners();
 		itemSelAllEdges.setCommand(cmdSelectAllEdges);
 		itemSelAllEdges.addActionListener(this);
+		itemSelAllEdges.setAccelerator(KeyStroke.getKeyStroke("F6"));
 
 		menuSelect.add(itemSelAllFaces);
 		itemSelAllFaces.removeListeners();
 		itemSelAllFaces.setCommand(cmdSelectAllFaces);
 		itemSelAllFaces.addActionListener(this);
-
-		menuSelect.add(itemSelAllBoundaries);
-		itemSelAllBoundaries.removeListeners();
-		itemSelAllBoundaries.setCommand(cmdSelectAllBoundaries);
-		itemSelAllBoundaries.addActionListener(this);
+		itemSelAllFaces.setAccelerator(KeyStroke.getKeyStroke("F7"));
 		
+		if (!this.getController().getMeshModel().hasAttributes()) {
+			menuSelect.add(itemSelAllBoundaries);
+			itemSelAllBoundaries.removeListeners();
+			itemSelAllBoundaries.setCommand(cmdSelectAllBoundaries);
+			itemSelAllBoundaries.addActionListener(this);
+		}
+
 		menuSelect.addSeparator();
 
 		menuSelect.add(itemSelectAll);
 		itemSelectAll.removeListeners();
 		itemSelectAll.setCommand(cmdSelectAll);
 		itemSelectAll.addActionListener(this);
+		itemSelectAll.setAccelerator(KeyStroke.getKeyStroke("F8"));
 
 		menuSelect.addSeparator();
 
-		menuSelect.add(itemUnSelectAll);
-		itemUnSelectAll.removeListeners();
-		itemUnSelectAll.setCommand(cmdSelectClear);
-		itemUnSelectAll.addActionListener(this);
+		menuSelect.add(itemDeSelectAll);
+		itemDeSelectAll.removeListeners();
+		itemDeSelectAll.setCommand(cmdSelectClear);
+		itemDeSelectAll.addActionListener(this);
+		itemDeSelectAll.setAccelerator(KeyStroke.getKeyStroke("F9"));
 
 		return menuSelect;
 	}

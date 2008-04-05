@@ -142,12 +142,6 @@ public class OpenCommand implements Command {
 				modelToOpen.setIsModified(false);
 				modelToOpen.setHasFile(true);
 				modelToOpen.setPath(fileChooser.getSelectedFile().getPath());
-				
-				frame.setMeshName(modelToOpen.getName());
-				frame.setPath(fileChooser.getSelectedFile().getParent());
-				
-				System.out.println("OpenCommand >> File Name: " + frame.getMeshName());
-				System.out.println("OpenCommand >> Path: " + frame.getPath());
 
 				ModelList.getGeoModelList().add(modelToOpen);
 				frame.nothingToUndo();

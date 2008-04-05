@@ -649,7 +649,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgCrossSec_msg2", "Propriedades"},
 		{"dlgCrossSec_msg3", "Op\u00e7\u00f5es"},
 		{"dlgCrossSec_msg4", "Nome"},
-		{"dlgCrossSec_msg5", "Se\u00e7\u00e3o "},
+		{"dlgCrossSec_msg5", "Se\u00e7\u00e3o"},
 		{"dlgCrossSec_msg6", "Remover a se\u00e7\u00e3o:  "},
 		{"dlgCrossSec_msg7", "Nova se\u00e7\u00e3o"},
 		{"dlgCrossSec_msg8", "J\u00e1 existe uma se\u00e7\u00e3o com este nome."},
@@ -672,6 +672,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgCrossSec_msg25", "Perfil I"},
 		{"dlgCrossSec_msg26", "Nenhuma"},
 		{"dlgCrossSec_msg27", "Nome ligado"},
+		{"dlgCrossSec_msg28", "A lista de se\u00e7\u00f5es foi atualizada."},
 
 		
 
@@ -989,6 +990,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"cmdSelect_msg34", "Selecione uma regi\u00e3o Triangular ou Quadrilateral"
 				         + "\n que possua pelo menos um v\u00e9rtice por lado."},
 		{"cmdSelect_msg35", "Selecione um elemento do tipo T3 ou Q4 para triangula\u00e7\u00e3o."},
+		{"cmdSelect_msg36", "[ Bot\u00e3o Direito = Remove todos objetos selecionados. ]"},
 		
 		
         // Command Triangulate
@@ -1224,6 +1226,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"cmdNodalAttributes_msg3", "Algumas molas foram definidas."},
 		{"cmdNodalAttributes_msg4", "Carregamento aplicado."},
 		{"cmdNodalAttributes_msg5", "Alguns deslocamentos foram impostos."},
+		{"cmdNodalAttributes_msg6", "Atributos para os n\u00f3s cancelado"},
 		
 		// ElementAttributes
 		{"cmdElemAttributes_msg0", "Atributos do Elemento"},

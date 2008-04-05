@@ -57,6 +57,7 @@ import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 public class SaveFileCommand implements Command {
 
 	private InternalInterfaceMesh	intFrame;
+	private InsaneInterface 		frame;
 	private JFileChooser			fileChooser	= new JFileChooser();
 	private ExtensionFileFilter		filter		= new ExtensionFileFilter("msh", "INSANE-PREP Files");
 	private boolean					validFile;
@@ -83,6 +84,7 @@ public class SaveFileCommand implements Command {
 	 * @see gui.command.AAAcommand#execute()
 	 */
 	public void execute() {
+		frame = (InsaneInterface) intFrame.getOwner();
 		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", ((InsaneInterface) intFrame.getOwner()).getLocale());
 		model = intFrame.getController().getMeshModel();
 
@@ -138,6 +140,13 @@ public class SaveFileCommand implements Command {
 			model.setIsModified(false);
 			model.setPath(fileChooser.getSelectedFile().getPath());
 			model.setFileParent(fileChooser.getSelectedFile().getParent());
+			
+			// Setting the mesh name and path to the frame
+			frame.setMeshName(fileChooser.getSelectedFile().getName().replace(".msh", ""));
+			frame.setPath(fileChooser.getSelectedFile().getParent());
+			
+			System.out.println("Mesh SaveFileCommand >> File Name: " + frame.getMeshName());
+			System.out.println("Mesh SaveFileCommand >> Path: " + frame.getPath());
 
 			// Saves the file and rename the title of the views
 			this.msgSave = 1;
@@ -154,9 +163,9 @@ public class SaveFileCommand implements Command {
 
 		// Prompts a message.
 		if (msgSave == 1) {
-			((InsaneInterface) intFrame.getOwner()).getStatusBar().addText("The model was saved at:  " + model.getPath());
+			frame.getStatusBar().addText("The model was saved at:  " + model.getPath());
 		} else {
-			((InsaneInterface) intFrame.getOwner()).getStatusBar().addText("The model  [ " + model.getName() + " ]  was saved.");
+			frame.getStatusBar().addText("The model  [ " + model.getName() + " ]  was saved.");
 		}
 
 	} // end of method

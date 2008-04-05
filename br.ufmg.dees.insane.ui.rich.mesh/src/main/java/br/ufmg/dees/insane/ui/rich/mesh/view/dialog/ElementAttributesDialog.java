@@ -40,6 +40,7 @@ import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JDialog;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 
@@ -62,7 +63,7 @@ public class ElementAttributesDialog extends JDialog implements ActionListener {
 	public static final int OK_OPTION = 0;
     public static final int CANCEL_OPTION = 1;
     private int optionButton = CANCEL_OPTION;
-    private JButton btnCancel, btnOk;
+    private JButton btnCancel, btnOk, btnMaterial, btnSection;
     private InternalInterfaceMesh intFrame;
 	private JComboBox cmbSectionList;
 	private JComboBox cmbIntegration;
@@ -305,7 +306,15 @@ public class ElementAttributesDialog extends JDialog implements ActionListener {
     	
         JPanel panelButtons = new JPanel();
 	    this.setDimensionComponent(panelButtons, new Dimension(w, 35));
-        panelButtons.setLayout(new FlowLayout(FlowLayout.CENTER, 25, 3));
+        panelButtons.setLayout(new FlowLayout(FlowLayout.CENTER, 5, 3));
+        
+        btnSection = new JButton(bundle.getString("dlgCrossSec_msg5") + "...");
+        this.setDimensionComponent(btnSection, dimButtons);
+        btnSection.addActionListener(this);
+          
+        btnMaterial = new JButton(bundle.getString("dlgMaterial_msg0") + "...");
+        this.setDimensionComponent(btnMaterial, dimButtons);
+        btnMaterial.addActionListener(this);
 
     	btnOk = new JButton(bundle.getString("btnOk"));
         this.setDimensionComponent(btnOk, dimButtons);
@@ -316,6 +325,8 @@ public class ElementAttributesDialog extends JDialog implements ActionListener {
         this.setDimensionComponent(btnCancel, dimButtons);
         btnCancel.addActionListener(this);
         
+        panelButtons.add(btnSection);
+        panelButtons.add(btnMaterial);
         panelButtons.add(btnOk);
         panelButtons.add(btnCancel);
         
@@ -341,6 +352,29 @@ public class ElementAttributesDialog extends JDialog implements ActionListener {
     		this.setVisible(false);
     		this.dispose();
     		
+    	} else if (e.getSource() == btnMaterial) {
+    		new ModelMaterialListDialog(intFrame);
+    		    		
+    	} else if (e.getSource() == btnSection) {
+    		int currSection = cmbSectionList.getSelectedIndex();
+    		
+    		new ModelCrossSectionDialog(intFrame);
+    		
+    		cmbSectionList.removeAllItems();
+    		cmbSectionList.addItem(bundle.getString("dlgCrossSec_msg26")); // Nenhuma
+    		for (int i = 0; i < meshModel.getSectionsList().size(); i++) {
+        		cmbSectionList.addItem(meshModel.getSectionsList().get(i).getLabel());
+        	}    
+    		int nItens = cmbSectionList.getItemCount() - 1;
+    		if (currSection <= nItens) {
+    			cmbSectionList.setSelectedIndex(currSection);
+    		} else {
+    			cmbSectionList.setSelectedIndex(0);
+    		}
+			String msg = bundle.getString("dlgCrossSec_msg28");
+			JOptionPane.showMessageDialog(this, msg, bundle.getString("dlgInfoMsg"), JOptionPane.INFORMATION_MESSAGE);
+    		
+    		
     	} else if (e.getSource() == cmbSectionList) {
     		MeshSection section = meshModel.getSection((String) cmbSectionList.getSelectedItem());
         	if (section != null) {
@@ -355,6 +389,7 @@ public class ElementAttributesDialog extends JDialog implements ActionListener {
     		this.dispose();
     	} 
 	}
+    
 
 //  ****************************************************************************
 	

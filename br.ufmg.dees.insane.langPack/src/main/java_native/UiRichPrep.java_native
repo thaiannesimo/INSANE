@@ -650,7 +650,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgCrossSec_msg2", "Properties"},
 		{"dlgCrossSec_msg3", "Options"},
 		{"dlgCrossSec_msg4", "Name"},
-		{"dlgCrossSec_msg5", "Section "},
+		{"dlgCrossSec_msg5", "Section"},
 		{"dlgCrossSec_msg6", "Remove the section:  "},
 		{"dlgCrossSec_msg7", "New section"},
 		{"dlgCrossSec_msg8", "Already exist a section with this name."},
@@ -673,6 +673,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgCrossSec_msg25", "Shape I"},
 		{"dlgCrossSec_msg26", "None"},
 		{"dlgCrossSec_msg27", "Name on"},
+		{"dlgCrossSec_msg28", "The list of sections was brought up to date."},
 
 
 		// Section Generic Dialog
@@ -989,6 +990,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"cmdSelect_msg34", "Select one Triangular or Quadrilateral region"
 				          + "\nthat has at least one vertex by side."},
 		{"cmdSelect_msg35", "Select one T3 or Q4 element for triangulation."},
+		{"cmdSelect_msg36", "[ Right Button = Remove all selection. ]"},
         
         
         // Command Triangulate
@@ -1216,6 +1218,7 @@ public class UiRichPrep extends ListResourceBundle {
 	{"cmdNodalAttributes_msg3", "Some springs has been defined."},
 	{"cmdNodalAttributes_msg4", "Load apllied."},
 	{"cmdNodalAttributes_msg5", "Some displacements has been defined."},
+	{"cmdNodalAttributes_msg6", "Node attributes canceled."},
 
 	// ElementAttributes
 	{"cmdElemAttributes_msg0", "Element Attributes"},

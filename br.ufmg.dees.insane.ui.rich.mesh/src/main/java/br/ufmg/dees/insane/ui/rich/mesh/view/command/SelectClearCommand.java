@@ -60,8 +60,7 @@ public class SelectClearCommand implements Command {
     public void execute() {
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 		((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdSelect_msg12"));
-    	((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdSelect_msg13")
-                + "   " + bundle.getString("cmdSelect_msg0"));
+    	((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(bundle.getString("cmdSelect_msg13"));
     	
     	intFrame.getView().getController().deSelectAll();
     	intFrame.getView().getDrawingArea().repaint();

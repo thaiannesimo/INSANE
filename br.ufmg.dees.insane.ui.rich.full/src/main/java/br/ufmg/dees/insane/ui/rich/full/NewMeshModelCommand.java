@@ -138,10 +138,15 @@ public class NewMeshModelCommand implements Command {
 
 				// Setting another attributes
 				meshModel.setIsModified(false);
-				int nMdl = ModelList.getMeshModelList().size() + 1;
-				meshModel.setName(geoModel.getName() + "@M" + nMdl);
-				meshModel.setPath(geoModel.getPath());
 				meshModel.setHasAttributes(false);
+				int nMdl = ModelList.getMeshModelList().size() + 1; //
+				meshModel.setName(geoModel.getName().replace(".geo", "") + "@M" + nMdl);
+				meshModel.setPath(geoModel.getPath());
+				meshModel.setFileParent(geoModel.getFileParent());
+				
+				// Setting the mesh name and path to the frame
+				frame.setMeshName(meshModel.getName());
+				frame.setPath(geoModel.getFileParent());
 
 				// Makes the Internal Interface Mesh
 				InternalInterfaceMesh newIntFrame = new InternalInterfaceMesh();
@@ -156,6 +161,9 @@ public class NewMeshModelCommand implements Command {
 
 				frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_MESH);
 				frame.getStatusBar().addText(bundle.getString("cmdNew_msg1") + meshModel.getName() + bundle.getString("cmdNew_msg2"));
+				
+				System.out.println("NewMeshModelCommand >> File Name: " + frame.getMeshName());
+				System.out.println("NewMeshModelCommand >> Path: " + frame.getPath());
 				
 				// Clear the undo list.
 				frame.getUndoCmd().getUndoList().clear();

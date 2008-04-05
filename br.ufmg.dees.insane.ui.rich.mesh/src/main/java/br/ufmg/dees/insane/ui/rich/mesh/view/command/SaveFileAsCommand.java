@@ -57,6 +57,7 @@ import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 public class SaveFileAsCommand implements Command {
 
 	private InternalInterfaceMesh	intFrame;
+	private InsaneInterface 		frame;
 	private JFileChooser			fileChooser	= new JFileChooser();
 	private ExtensionFileFilter		filter		= new ExtensionFileFilter("msh", "INSANE-PREP Files");
 	private boolean					validFile;
@@ -82,6 +83,7 @@ public class SaveFileAsCommand implements Command {
 	 * @see gui.command.AAAcommand#execute()
 	 */
 	public void execute() {
+		frame = (InsaneInterface) intFrame.getOwner();
 		bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", ((InsaneInterface) intFrame.getOwner()).getLocale());
 		model = intFrame.getController().getMeshModel();
 
@@ -132,24 +134,18 @@ public class SaveFileAsCommand implements Command {
 			}
 		} // while
 
-		model.setName(fileChooser.getSelectedFile().getName().replaceAll(".isn", ""));
-
-		// Informs the model that its file exists
 		model.setHasFile(true);
-
-		// Informs the model that its file exists
 		model.setIsModified(false);
-
-		// Sets the model's path
+		model.setName(fileChooser.getSelectedFile().getName());
 		model.setPath(fileChooser.getSelectedFile().getPath());
 		model.setFileParent(fileChooser.getSelectedFile().getParent());
 		
-		InsaneInterface frame = (InsaneInterface) intFrame.getOwner();
-		frame.setMeshName(fileChooser.getSelectedFile().getName().replace(".geo", ""));
+		// Setting the mesh name and path to the frame
+		frame.setMeshName(fileChooser.getSelectedFile().getName().replace(".msh", ""));
 		frame.setPath(fileChooser.getSelectedFile().getParent());
-		
-		System.out.println("Geo SaveFileAsCommand >> File Name: " + frame.getMeshName());
-		System.out.println("Geo SaveFileAsCommand >> Path: " + frame.getPath());
+
+		System.out.println("Mesh SaveFileAsCommand >> File Name: " + frame.getMeshName());
+		System.out.println("Mesh SaveFileAsCommand >> Path: " + frame.getPath());
 
 		save();
 	}
