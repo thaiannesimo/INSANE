@@ -152,7 +152,7 @@ public class FaceDraw extends Draw {
 			Point p = this.transform(points.get(j));
 			shape.addPoint(p.x, p.y);
 		}
-		Color color = Color.RED;
+		Color color = Color.YELLOW;
 		float red = (color.getRed() / 255f);
 		float green = (color.getGreen() / 255f);
 		float blue = (color.getBlue() / 255f);

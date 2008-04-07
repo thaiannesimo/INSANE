@@ -67,10 +67,11 @@ public class ProcessorDialog extends JDialog implements ActionListener {
     private final InternalInterfaceMesh intFrame;
 	private JComboBox cmbSolutionType;
 	private JCheckBox chkBin, chkXml;
-	private JRadioButton rdbAuto, rdbInter;
+	private JRadioButton rdbAuto, rdbInter, rdbRemote;
 	private int processorType = 1;
 	private static final int AUTOMATIC_PROCESSOR = 1;
 	private static final int INTERACTIVE_PROCESSOR = 2;
+	private static final int REMOTE_PROCESSOR = 3;
 	private final ResourceBundle bundle;
 	private final int w;
 	private Container container;
@@ -87,10 +88,10 @@ public class ProcessorDialog extends JDialog implements ActionListener {
 	public ProcessorDialog(InternalInterfaceMesh parent) {
 		this.intFrame = parent;
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
-    	this.w = 250;
+    	this.w = 365;
     	init();
     	this.setTitle(bundle.getString("dlgProcessor_msg0"));
-    	this.setDimensionComponent(this, new Dimension(w, 235));
+    	this.setDimensionComponent(this, new Dimension(w, 180));
     	this.setLocationRelativeTo(intFrame.getOwner()); 
     	this.setResizable(false);
         this.setModal(true);
@@ -117,11 +118,11 @@ public class ProcessorDialog extends JDialog implements ActionListener {
         
     	JPanel mainPanel = new JPanel();
         mainPanel.setLayout(new BoxLayout(mainPanel, BoxLayout.Y_AXIS));
-	    this.setDimensionComponent(mainPanel, new Dimension(w, 165));
+	    this.setDimensionComponent(mainPanel, new Dimension(w, 110));
 	    
 	    mainPanel.add(getProcessorModePanel());
 	    mainPanel.add(getSolutionTypePanel());
-	    mainPanel.add(getPersistenceModePanel());
+	    //mainPanel.add(getPersistenceModePanel());
 	    
 	    return mainPanel;
     }   
@@ -144,13 +145,6 @@ public class ProcessorDialog extends JDialog implements ActionListener {
 
     	cmbSolutionType = new JComboBox();
 		cmbSolutionType.addItem("SteadyState");
-//		cmbSolutionType.addItem("StaticEquilibriumPath");
-//		cmbSolutionType.addItem("ModalVibration");
-//		cmbSolutionType.addItem("NewmarkBeta");
-//		cmbSolutionType.addItem("CentralDifference");
-//		cmbSolutionType.addItem("WilsonTheta");
-//		cmbSolutionType.addItem("AccelerationSuperposition");
-//		cmbSolutionType.addItem("DisplacementSuperposition");
 		cmbSolutionType.setSelectedItem("SteadyState");
 		
 		this.setDimensionComponent(cmbSolutionType, dimComboBox);
@@ -172,7 +166,7 @@ public class ProcessorDialog extends JDialog implements ActionListener {
     	Dimension dimRadioButton  = new Dimension(110, 25);
     	
     	JPanel procModelPanel = new JPanel();
-    	procModelPanel.setLayout(new FlowLayout(FlowLayout.LEFT, 5, 0));
+    	procModelPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 5, 0));
     	procModelPanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgProcessor_msg2")));
     	this.setDimensionComponent(procModelPanel, dimProcPanel);
     	
@@ -186,13 +180,22 @@ public class ProcessorDialog extends JDialog implements ActionListener {
     	rdbInter.setText(bundle.getString("dlgProcessor_msg4"));
     	rdbInter.addActionListener(this);
 		this.setDimensionComponent(rdbInter, dimRadioButton);
+		
+		rdbRemote = new JRadioButton();
+		rdbRemote.setText(bundle.getString("dlgProcessor_msg11"));
+		//rdbRemote.addActionListener(this);
+		rdbRemote.setEnabled(false);
+		this.setDimensionComponent(rdbRemote, dimRadioButton);
+		
     	
 		ButtonGroup btnGrupo = new ButtonGroup();
 		btnGrupo.add(rdbAuto);
 		btnGrupo.add(rdbInter);
+		btnGrupo.add(rdbRemote);
     	
     	procModelPanel.add(rdbAuto);
     	procModelPanel.add(rdbInter);
+    	procModelPanel.add(rdbRemote);
     	
 	    return procModelPanel;
     }
@@ -200,35 +203,35 @@ public class ProcessorDialog extends JDialog implements ActionListener {
     
 //  ****************************************************************************
     
-    /**
-     * Returns the persistence panel.
-     * @return persistencePanel
-     */
-    private JPanel getPersistenceModePanel() {
-        
-    	Dimension dimPersistPanel  = new Dimension(w, 55);
-    	Dimension dimCheckBox      = new Dimension(110, 25);
-    	
-    	JPanel persistencePanel = new JPanel();
-    	persistencePanel.setLayout(new FlowLayout(FlowLayout.LEFT, 5, 0));
-    	persistencePanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgProcessor_msg5")));
-    	this.setDimensionComponent(persistencePanel, dimPersistPanel);  
-    	
-    	chkBin = new JCheckBox();
-    	chkBin.setText(bundle.getString("dlgProcessor_msg7"));
-    	chkBin.setSelected(true);
-    	this.setDimensionComponent(chkBin, dimCheckBox);
-    	
-    	chkXml = new JCheckBox();
-    	chkXml.setText(bundle.getString("dlgProcessor_msg8"));
-    	chkXml.setSelected(true);
-    	this.setDimensionComponent(chkXml, dimCheckBox);
-    	
-    	persistencePanel.add(chkBin);
-    	persistencePanel.add(chkXml);
-    	
-	    return persistencePanel;
-    }
+//    /**
+//     * Returns the persistence panel.
+//     * @return persistencePanel
+//     */
+//    private JPanel getPersistenceModePanel() {
+//        
+//    	Dimension dimPersistPanel  = new Dimension(w, 55);
+//    	Dimension dimCheckBox      = new Dimension(110, 25);
+//    	
+//    	JPanel persistencePanel = new JPanel();
+//    	persistencePanel.setLayout(new FlowLayout(FlowLayout.LEFT, 5, 0));
+//    	persistencePanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgProcessor_msg5")));
+//    	this.setDimensionComponent(persistencePanel, dimPersistPanel);  
+//    	
+//    	chkBin = new JCheckBox();
+//    	chkBin.setText(bundle.getString("dlgProcessor_msg7"));
+//    	chkBin.setSelected(true);
+//    	this.setDimensionComponent(chkBin, dimCheckBox);
+//    	
+//    	chkXml = new JCheckBox();
+//    	chkXml.setText(bundle.getString("dlgProcessor_msg8"));
+//    	chkXml.setSelected(true);
+//    	this.setDimensionComponent(chkXml, dimCheckBox);
+//    	
+//    	persistencePanel.add(chkBin);
+//    	persistencePanel.add(chkXml);
+//    	
+//	    return persistencePanel;
+//    }
 
 //  ****************************************************************************    
     
@@ -241,7 +244,7 @@ public class ProcessorDialog extends JDialog implements ActionListener {
     	
         JPanel panelButtons = new JPanel();
 	    this.setDimensionComponent(panelButtons, new Dimension(w, 35));
-        panelButtons.setLayout(new FlowLayout(FlowLayout.CENTER, 15, 3));
+        panelButtons.setLayout(new FlowLayout(FlowLayout.CENTER, 25, 3));
 
     	btnOk = new JButton(bundle.getString("btnOk"));
         this.setDimensionComponent(btnOk, dimButtons);
@@ -280,17 +283,21 @@ public class ProcessorDialog extends JDialog implements ActionListener {
 			}
     		this.setVisible(false);
     		this.dispose();
+    		
 		} else if (e.getSource() == rdbAuto) {
 			this.processorType = ProcessorDialog.AUTOMATIC_PROCESSOR;
 			cmbSolutionType.setEnabled(true);
-			chkBin.setEnabled(true);
-			chkXml.setEnabled(true);
+
+			
 		} else if (e.getSource() == rdbInter) {
 			this.processorType = ProcessorDialog.INTERACTIVE_PROCESSOR;    		
 			cmbSolutionType.setSelectedItem("SteadyState");
 			cmbSolutionType.setEnabled(false);
-			chkBin.setEnabled(false);
-			chkXml.setEnabled(false);
+
+		} else if (e.getSource() == rdbRemote) {
+			this.processorType = ProcessorDialog.REMOTE_PROCESSOR;    		
+			cmbSolutionType.setEnabled(false);
+			
     	} else {
     		this.optionButton = CANCEL_OPTION;
     		this.setVisible(false);

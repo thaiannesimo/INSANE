@@ -42,6 +42,7 @@ public class FaceVisualizable implements Visualizable, Serializable {
 	private static final long serialVersionUID = 1L;
 
 	private Color color;
+	private Color openFaceColor;
 	private String label;
 	private Color labelColor;
 	private String labelFontType;
@@ -67,6 +68,7 @@ public class FaceVisualizable implements Visualizable, Serializable {
 	@Override
 	public void setDefault() {
 		color = new Color(153, 255, 153);
+		openFaceColor = Color.CYAN;
 		label = "";
 		labelColor = Color.RED;
 		labelFontType = "Arial";
@@ -94,6 +96,20 @@ public class FaceVisualizable implements Visualizable, Serializable {
 	 */
 	public void setColor(Color color) {
 		this.color = color;
+	}
+	
+	/**
+	 * @return the openFaceColor
+	 */
+	public Color getOpenFaceColor() {
+		return openFaceColor;
+	}
+
+	/**
+	 * @param openFaceColor the openFaceColor to set
+	 */
+	public void setOpenFaceColor(Color openFaceColor) {
+		this.openFaceColor = openFaceColor;
 	}
 
 	/**The method return the getLabel.

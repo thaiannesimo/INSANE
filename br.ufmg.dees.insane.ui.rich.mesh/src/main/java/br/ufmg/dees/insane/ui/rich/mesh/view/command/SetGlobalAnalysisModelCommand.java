@@ -378,7 +378,7 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 			dofLabels.addPointValue("Ry");
 			elementType = "PlateKMZC_AI";
 			elementShape = "NULL";
-			problemDriver = "MZCThinPlate";
+			problemDriver = "KirchhoffThinPlate";
 			
 		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg20"))) { // Kirchhoff BFS Thin Plate
 			dofLabels.addPointValue("Dz");
@@ -396,7 +396,7 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 			dofLabels.addPointValue("Wxy");
 			elementType = "PlateKBFS_AI";
 			elementShape = "NULL";
-			problemDriver = "BFSThinPlate";	
+			problemDriver = "KirchhoffThinPlate";	
 			
 		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg22"))) { // Kirchhoff CKZ Thin Plate
 			dofLabels.addPointValue("Dz");
@@ -412,7 +412,7 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 			dofLabels.addPointValue("Ry");
 			elementType = "PlateKCKZ_AI";
 			elementShape = "NULL";
-			problemDriver = "CKZThinPlate";
+			problemDriver = "KirchhoffThinPlate";
 			
 		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg24"))) { // Kirchhoff Cowper Thin Plate
 			dofLabels.addPointValue("Dz");
@@ -434,7 +434,7 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 			dofLabels.addPointValue("Wyy");
 			elementType = "PlateKCowper_AI";
 			elementShape = "NULL";
-			problemDriver = "CowperThinPlate";
+			problemDriver = "KirchhoffThinPlate";
 			
 		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg26"))) { // 1D Straight Line
 			dofLabels.addPointValue("Dx");

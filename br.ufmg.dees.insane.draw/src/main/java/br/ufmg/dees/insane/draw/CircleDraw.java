@@ -105,7 +105,7 @@ public class CircleDraw extends Draw {
 
 		if (isSelected()) {
 			g2.setStroke(new BasicStroke(this.width + 2, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-			this.setColor(new Color(255, 0, 0));
+			this.setColor(Color.YELLOW);
 			this.drawCircle(g2);
 		}
 

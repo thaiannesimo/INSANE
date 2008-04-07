@@ -26,11 +26,13 @@
 package br.ufmg.dees.insane.ui.rich.geo.view.command;
 
 import java.awt.Color;
+import java.awt.Cursor;
 import java.util.ResourceBundle;
 
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.ui.rich.geo.view.InternalInterfaceGeo;
+
 
 /**
  * This command calls the controller to unselect all elements.
@@ -75,6 +77,12 @@ public class SelectClearCommand implements Command {
 		InternalInterfaceGeo.getBtnSelectVertex().setBackground(new Color(238, 238, 238));
 		InternalInterfaceGeo.getBtnSelectEdge().setBackground(new Color(238, 238, 238));
 		InternalInterfaceGeo.getBtnSelectFace().setBackground(new Color(238, 238, 238));
+		
+		intFrame.getView().getDrawingArea().removeAllCommands();
+		intFrame.getView().getDrawingArea().setClickedCommand(new SelectObjsCommand(intFrame));
+		intFrame.getView().getDrawingArea().setRightClickedCommand(new SelectClearCommand(intFrame));
+		intFrame.getView().getDrawingArea().setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
+		intFrame.getView().getDrawingArea().setShape(null);
 	}
 
 // *****************************************************************************

@@ -370,6 +370,7 @@ public class MeshAnalysisModel {
 			nodeAttrField[8] = false; // Wyy
 			
 			idMaterialList.add("LinearElasticIsotropic");
+			idMaterialList.add("LinearPlasticIsotropic");
 			idMaterialList.add("BilinearPlasticIsotropic");
 			idMaterialList.add("CarreiraIngraffea");
 			idMaterialList.add("ConcreteCarreira");
@@ -404,6 +405,7 @@ public class MeshAnalysisModel {
 			nodeAttrField[8] = false; // Wyy
 			
 			idMaterialList.add("LinearElasticIsotropic");
+			idMaterialList.add("LinearPlasticIsotropic");
 			idMaterialList.add("BilinearPlasticIsotropic");
 			idMaterialList.add("CarreiraIngraffea");
 			idMaterialList.add("ConcreteCarreira");
@@ -411,6 +413,7 @@ public class MeshAnalysisModel {
 			idMaterialList.add("ConcreteIzzudin2002");
 			idMaterialList.add("ConcreteNB1");
 			idMaterialList.add("ConcreteSun1993");
+			
 
 		} else if ((gAnModelId.equalsIgnoreCase(anModelList.get(11))) // Reissner Mindlin Thick Plate
 			    || (gAnModelId.equalsIgnoreCase(anModelList.get(12))) // Reissner Mindlin Thin Plate with Reduced Integration

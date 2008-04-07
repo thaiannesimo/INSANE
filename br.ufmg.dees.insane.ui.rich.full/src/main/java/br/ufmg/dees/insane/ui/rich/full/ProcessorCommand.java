@@ -124,28 +124,11 @@ public class ProcessorCommand implements Command {
 				}
 
 				solution.setAssembler(a);
-
-				if (dlg.getChkXml().isSelected() && dlg.getChkBin().isSelected()) {
-					// this.makePersistenceAsXmlAndObj(femModel, meshModel,
-					// solution);
-					this.solver(femModel, solution);
-
-				} else if (dlg.getChkXml().isSelected() && !dlg.getChkBin().isSelected()) {
-					// this.makePersistenceAsXml(femModel, meshModel,
-					// solution);
-					this.solver(femModel, solution);
-
-				} else if (!dlg.getChkXml().isSelected() && dlg.getChkBin().isSelected()) {
-					// this.makePersistenceAsObj(femModel, meshModel,
-					// solution);
-					this.solver(femModel, solution);
-				} else {
-					this.solver(femModel, solution);
-				}
-			} // end of >> if (dlg.getOptionButton() == 0)
+				
+				this.solver(femModel, solution);
+			}
 		} else {
-			// {"dlgProcessor_msg6", "The Finite Elements Model wasn't
-			// generated yet."},
+			// {"dlgProcessor_msg6", "The Finite Elements Model wasn't generated yet."},
 			frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_MESH);
 			String msg = bundle.getString("dlgProcessor_msg6");
 			frame.getStatusBar().addText(msg);
@@ -153,99 +136,17 @@ public class ProcessorCommand implements Command {
 		}
 	}
 
-	// ****************************************************************************
-
-	// /**
-	// * Solve the model and makes the persistence as XML and Obj.
-	// * @param femModel The FemModel
-	// * @param meshModel The MeshPrepModel
-	// * @param solution The Solution
-	// */
-	// private void makePersistenceAsXmlAndObj(FemModel femModel, MeshPrepModel
-	// meshModel, Solution solution) {
-	// String aux = meshModel.getName().replace(".msh", "");
-	//		
-	// PersistenceAsXML pAsXML = new PersistenceAsXML();
-	// PersistenceAsXML.setPath(meshModel.getFileParent());
-	// PersistenceAsXML.setFileName(aux);
-	// pAsXML.setModel(femModel);
-	// pAsXML.setSolution(solution);
-	//
-	// PersistenceAsInsane pAsIns = new PersistenceAsInsane();
-	// PersistenceAsInsane.setPath(meshModel.getFileParent());
-	// PersistenceAsInsane.setFileName(aux);
-	// PersistenceAsInsane.setSimpleName(aux);
-	// pAsIns.setModel(pAsXML.getModel());
-	// pAsIns.setSolution(pAsXML.getSolution());
-	//
-	// femModel.addObserver(pAsXML);
-	// femModel.addObserver(pAsIns);
-	//
-	// solution.addObserver(pAsXML);
-	// solution.addObserver(pAsIns);
-	// }
-
-	// ****************************************************************************
-
-	// /**
-	// * Solve the model and makes the persistence as XML.
-	// * @param femModel The FemModel
-	// * @param meshModel The MeshPrepModel
-	// * @param solution The Solution
-	// */
-	// private void makePersistenceAsXml(FemModel femModel, MeshPrepModel
-	// meshModel, Solution solution) {
-	// String aux = meshModel.getName().replace(".msh", "");
-	//		
-	// PersistenceAsXML pAsXML = new PersistenceAsXML();
-	// PersistenceAsXML.setPath(meshModel.getFileParent());
-	// PersistenceAsXML.setFileName(aux);
-	// pAsXML.setModel(femModel);
-	// pAsXML.setSolution(solution);
-	//
-	// femModel.addObserver(pAsXML);
-	// solution.addObserver(pAsXML);
-	// }
-
-	// ****************************************************************************
-
-	// /**
-	// * Solve the model and makes the persistence as Obj.
-	// * @param femModel The FemModel
-	// * @param meshModel The MeshPrepModel
-	// * @param solution The Solution
-	// */
-	// private void makePersistenceAsObj(FemModel femModel, MeshPrepModel
-	// meshModel, Solution solution) {
-	// String aux = meshModel.getName().replace(".msh", "");
-	//		
-	// PersistenceAsInsane pAsIns = new PersistenceAsInsane();
-	// PersistenceAsInsane.setPath(meshModel.getFileParent());
-	// PersistenceAsInsane.setFileName(aux);
-	// PersistenceAsInsane.setSimpleName(aux);
-	// pAsIns.setModel(femModel);
-	// pAsIns.setSolution(solution);
-	//
-	// femModel.addObserver(pAsIns);
-	// solution.addObserver(pAsIns);
-	// }
-
-	// ****************************************************************************
+// ****************************************************************************
 
 	/**
 	 * Solve the model.
-	 * 
-	 * @param femModel
-	 *            The FemModel
-	 * @param solution
-	 *            The Solution
+	 * @param femModel The FemModel
+	 * @param solution The Solution
 	 */
 	private void solver(FemModel femModel, Solution solution) {
 		int nError = 0;
 
 		String aux = frame.getMeshName();
-		System.out.println("ProcessorCommand >> File Name: " + frame.getMeshName());
-		System.out.println("ProcessorCommand >> Path: " + frame.getPath());
 
 		PersistenceAsXML pXML = new PersistenceAsXML();
 		pXML.setModel(femModel);

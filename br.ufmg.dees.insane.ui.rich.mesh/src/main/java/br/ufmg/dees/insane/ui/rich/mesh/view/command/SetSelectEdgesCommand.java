@@ -76,7 +76,7 @@ public class SetSelectEdgesCommand implements Command {
 
 		intFrame.getView().getDrawingArea().removeAllCommands();
 		intFrame.getView().getDrawingArea().setClickedCommand(new SelectObjsCommand(intFrame));
-		intFrame.getView().getDrawingArea().setRightClickedCommand(new SetSelectByWindowCommand(intFrame));
+		intFrame.getView().getDrawingArea().setRightClickedCommand(new SelectClearCommand(intFrame));
 		intFrame.getView().getDrawingArea().setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
 		intFrame.getView().getDrawingArea().setShape(null);
 	}
