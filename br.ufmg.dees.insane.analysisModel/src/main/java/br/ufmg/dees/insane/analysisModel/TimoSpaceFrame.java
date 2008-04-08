@@ -327,17 +327,17 @@ public class TimoSpaceFrame implements AnalysisModel, Serializable {
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getRotationMatrix(IMatrix dl, IMatrix cN) {
-		IMatrix r = new IMatrix(3, 3);
-		r.setIdentity();
+		SpaceFrame sf = new SpaceFrame();
+		IMatrix r = sf.getRotationMatrix(null, cN);
 		return r;
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getTranslationMatrix(IMatrix dl, IMatrix cN) {
-		IMatrix r = new IMatrix(3, 3);
-		r.setZero();
-		return r;
+		SpaceFrame sf = new SpaceFrame();
+		IMatrix t = sf.getTranslationMatrix(null, cN);
+		return t;
 	}
 
 	/** {@inheritDoc} */
