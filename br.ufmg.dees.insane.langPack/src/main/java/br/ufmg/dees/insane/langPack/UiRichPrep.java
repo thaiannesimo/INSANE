@@ -839,7 +839,7 @@ public class UiRichPrep extends ListResourceBundle {
 		
 		// Processor Dialog
 		{"dlgProcessor_msg0", "Processor"},
-		{"dlgProcessor_msg1", "Solution Type"},
+		{"dlgProcessor_msg1", "Solution"},
 		{"dlgProcessor_msg2", "Processor type"},
 		{"dlgProcessor_msg3", "Automatic"},
 		{"dlgProcessor_msg4", "Interactive"},
@@ -853,39 +853,33 @@ public class UiRichPrep extends ListResourceBundle {
 		
 		
 		// Processor Dialog Solution List
-		{"dlgSolution_msg0", "Solution List"},
+		{"dlgSolution_msg0", "Solution Type"},
 
 		{"dlgSolution_msg1", "Linear Static Analisys"},
+		{"dlgSolution_msg2", "Physicall Non-Linear Analysis"},
+		{"dlgSolution_msg3", "Static Geometrically Non-Linear Analysis"},
+		{"dlgSolution_msg4", "Dynamic Linear Anbalysis"},
+		{"dlgSolution_msg5", "Dynamic Geometrically Non-Linear Analysis"},
 		
-		{"dlgSolution_msg2",  "Physicall Non-Linear Analysis"},
-		{"dlgSolution_msg3",  "Load Control"},
-		{"dlgSolution_msg4",  "Direct Displacement Control"},
-		{"dlgSolution_msg5",  "Generalized Displacement Control"},
-		{"dlgSolution_msg6",  "Orthogonal Residue Control"},
-		{"dlgSolution_msg7",  "Work Control"},
+	    {"dlgSolution_msg6",  "Load Control"},
+	    {"dlgSolution_msg7",  "Direct Displacement Control"},
+		{"dlgSolution_msg8",  "Generalized Displacement Control"},
+	    {"dlgSolution_msg9",  "Orthogonal Residue Control"},
+		{"dlgSolution_msg10", "Work Control"},
+		{"dlgSolution_msg11", "Cilindrical Arc Length Control"},
+		{"dlgSolution_msg12", "Initialy Orthogonal Arc Length Control"},
+		{"dlgSolution_msg13", "Iteratively Orthogonal Arc Length Control"},
 		
-		{"dlgSolution_msg8",  "Arc Length Control"},
-		{"dlgSolution_msg9",  "Cilindrical Arc Length Control"},
-		{"dlgSolution_msg10", "Initialy Orthogonal ArcLength Control"},
-		{"dlgSolution_msg11", "Iteratively Orthogonal ArcLength Control"},
+		{"dlgSolution_msg101", "Arc Length Control"},
+		{"dlgSolution_msg102", "Frequencies and Vibration Modes"},
+		{"dlgSolution_msg103", "Time History"},
 		
-		{"dlgSolution_msg12", "Static Geometrically Non-Linear Analysis"},
-		{"dlgSolution_msg13", "Dynamic Linear Anbalysis"},
-		{"dlgSolution_msg14", "Dynamic Geometrically Non-Linear Analysis"},
-		
-		{"dlgSolution_msg15", "Static Geometrically Non-Linear Analysis"},
-		
-		{"dlgSolution_msg16", "Dynamic Linear Analysis"},
-		{"dlgSolution_msg17", "Frequencies and Vibration Modes"},
-		{"dlgSolution_msg18", "Time History"},
-		{"dlgSolution_msg19", "Modal Vibration"},
-		{"dlgSolution_msg20", "Displacement Superposition"},
-		{"dlgSolution_msg21", "Aceleration Superposition"},
-		{"dlgSolution_msg22", "Newmark-Betha"},
-		{"dlgSolution_msg23", "Wilson-Theta"},
-		{"dlgSolution_msg24", "Central Difference"},
-
-		
+		{"dlgSolution_msg14", "Modal Vibration"},
+		{"dlgSolution_msg15", "Displacement Superposition"},
+		{"dlgSolution_msg16", "Aceleration Superposition"},
+		{"dlgSolution_msg17", "Newmark-Betha"},
+		{"dlgSolution_msg18", "Wilson-Theta"},
+		{"dlgSolution_msg19", "Central Difference"},
 
 		
 		// Framed Attributes Dialog

@@ -212,6 +212,8 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 				InternalInterfaceMesh.getItemSelAllVertex().setText(bundle.getString("uiSelectAllNodes"));
 				InternalInterfaceMesh.getItemSelAllEdges().setText(bundle.getString("uiSelectAllBarElem"));
 				InternalInterfaceMesh.getItemSelAllFaces().setText(bundle.getString("uiSelectAllParElem"));
+				
+				
 				intFrame.updateOwner();
 
 				String msg = bundle.getString("cmdSetAttributesTo_msg1");
@@ -240,8 +242,8 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 			elementType = "FrameElement";
 			elementShape = "LinearCubic1DCart";
 			problemDriver = "Frame";
+			intFrame.enableLoadButtons(true);
 			
-		
 		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg2"))) { // Plane Frame
 			dofLabels.addPointValue("Dx");
 			dofLabels.addPointValue("Dy");
@@ -249,6 +251,7 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 			elementType = "FrameElement";
 			elementShape = "LinearCubic1DCart";
 			problemDriver = "Frame";
+			intFrame.enableLoadButtons(true);
 		
 		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg3"))) { // Plane Truss
 			dofLabels.addPointValue("Dx");
@@ -256,6 +259,7 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 			elementType = "FrameElement";
 			elementShape = "LinearCubic1DCart";
 			problemDriver = "Frame";
+			intFrame.enableLoadButtons(true);
 		
 		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg4"))) { // Grid
 			dofLabels.addPointValue("Dy");
@@ -264,6 +268,7 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 			elementType = "FrameElement";
 			elementShape = "LinearCubic1DCart";
 			problemDriver = "Frame";
+			intFrame.enableLoadButtons(true);
 		
 		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg5"))) { // Space Frame
 			dofLabels.addPointValue("Dx");
@@ -275,6 +280,7 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 			elementType = "FrameElement";
 			elementShape = "LinearCubic1DCart";
 			problemDriver = "Frame";
+			intFrame.enableLoadButtons(true);
 		
 		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg6"))) { // Space Truss
 			dofLabels.addPointValue("Dx");
@@ -283,6 +289,7 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 			elementType = "FrameElement";
 			elementShape = "LinearCubic1DCart";
 			problemDriver = "Frame";
+			intFrame.enableLoadButtons(true);
 		
 		} else if ((gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg7"))) ||  // Plane Stress
 			       (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg8"))) ||  // Plane Strain
@@ -292,6 +299,7 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 			elementType = "ParametricElement";
 			elementShape = "NULL";
 			problemDriver = "Parametric";
+			intFrame.enableLoadButtons(true);
 			
 		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg10"))) { // Euler Space Frame
 
@@ -304,6 +312,7 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 			elementType = "BarElement";
 			elementShape = "HermiteL2";
 			problemDriver = "Parametric";
+			intFrame.enableLoadButtons(false);
 			
 		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg11"))) { // Timoshenko Space Frame
 			dofLabels.addPointValue("Dx");
@@ -314,7 +323,8 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 			dofLabels.addPointValue("Rz");
 			elementType = "BarElement";
 			elementShape = "NULL"; // L2, L3 or L4
-			problemDriver = "Parametric";			
+			problemDriver = "Parametric";
+			intFrame.enableLoadButtons(false);
 	
 		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg12"))) { // Reissner Mindlin Thick Plate
 			dofLabels.addPointValue("Dz");
@@ -323,6 +333,7 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 			elementType = "ParametricElement";
 			elementShape = "NULL";
 			problemDriver = "Parametric";
+			intFrame.enableLoadButtons(true);
 			
 		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg13"))) { // Reissner Mindlin Thin Plate with Reduced Integration 
 			dofLabels.addPointValue("Dz");
@@ -331,6 +342,7 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 			elementType = "PlateRMRI";
 			elementShape = "NULL";
 			problemDriver = "Parametric";
+			intFrame.enableLoadButtons(true);
 			
 		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg14"))) { // Reissner Mindlin Thin Plate with Seletive Integration 
 			dofLabels.addPointValue("Dz");
@@ -339,6 +351,7 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 			elementType = "PlateRMSI";
 			elementShape = "NULL";
 			problemDriver = "ReissnerMindlinThinPlate";
+			intFrame.enableLoadButtons(true);
 			
 		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg15"))) { // Reissner Mindlin Thin Plate with Substitutive Shear Strain 
 			dofLabels.addPointValue("Dz");
@@ -347,6 +360,7 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 			elementType = "PlateRMSSS";
 			elementShape = "NULL";
 			problemDriver = "RMThinPlateSubstituteShearStrain";
+			intFrame.enableLoadButtons(true);
 			
 		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg16"))) { // Reissner Mindlin Heterosis Thin Plate
 			dofLabels.addPointValue("Dz");
@@ -355,6 +369,7 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 			elementType = "PlateRMH";
 			elementShape = "NULL";
 			problemDriver = "Parametric";
+			intFrame.enableLoadButtons(true);
 			
 		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg17"))) { // Reissner Mindlin Heterosis Thin Plate with Reduced Integration
 			dofLabels.addPointValue("Dz");
@@ -363,6 +378,7 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 			elementType = "PlateRMHRI";
 			elementShape = "NULL";
 			problemDriver = "ReissnerMindlinThinPlate";
+			intFrame.enableLoadButtons(true);
 			
 		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg18"))) { // Kirchhoff MZC Thin Plate
 			dofLabels.addPointValue("Dz");
@@ -371,6 +387,7 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 			elementType = "PlateKMZC_NI";
 			elementShape = "NULL";
 			problemDriver = "Parametric";
+			intFrame.enableLoadButtons(false);
 			
 		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg19"))) { // Kirchhoff MZC Thin Plate with Analytic Integration 
 			dofLabels.addPointValue("Dz");
@@ -379,6 +396,7 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 			elementType = "PlateKMZC_AI";
 			elementShape = "NULL";
 			problemDriver = "KirchhoffThinPlate";
+			intFrame.enableLoadButtons(false);
 			
 		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg20"))) { // Kirchhoff BFS Thin Plate
 			dofLabels.addPointValue("Dz");
@@ -388,6 +406,7 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 			elementType = "PlateKBFS_NI";
 			elementShape = "NULL";
 			problemDriver = "Parametric";
+			intFrame.enableLoadButtons(false);
 			
 		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg21"))) { // Kirchhoff BFS Thin Plate with Analytic Integration 
 			dofLabels.addPointValue("Dz");
@@ -396,7 +415,8 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 			dofLabels.addPointValue("Wxy");
 			elementType = "PlateKBFS_AI";
 			elementShape = "NULL";
-			problemDriver = "KirchhoffThinPlate";	
+			problemDriver = "KirchhoffThinPlate";
+			intFrame.enableLoadButtons(false);
 			
 		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg22"))) { // Kirchhoff CKZ Thin Plate
 			dofLabels.addPointValue("Dz");
@@ -405,6 +425,7 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 			elementType = "PlateKCKZ_NI";
 			elementShape = "NULL";
 			problemDriver = "Parametric";
+			intFrame.enableLoadButtons(false);
 			
 		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg23"))) { // Kirchhoff CKZ Thin Plate with Analytic Integration 
 			dofLabels.addPointValue("Dz");
@@ -413,6 +434,7 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 			elementType = "PlateKCKZ_AI";
 			elementShape = "NULL";
 			problemDriver = "KirchhoffThinPlate";
+			intFrame.enableLoadButtons(false);
 			
 		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg24"))) { // Kirchhoff Cowper Thin Plate
 			dofLabels.addPointValue("Dz");
@@ -424,6 +446,7 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 			elementType = "PlateKCowper_NI";
 			elementShape = "NULL";
 			problemDriver = "Parametric";
+			intFrame.enableLoadButtons(false);
 			
 		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg25"))) { // Kirchhoff Cowper Thin Plate with Analytic Integration 
 			dofLabels.addPointValue("Dz");
@@ -435,12 +458,14 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 			elementType = "PlateKCowper_AI";
 			elementShape = "NULL";
 			problemDriver = "KirchhoffThinPlate";
+			intFrame.enableLoadButtons(false);
 			
 		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg26"))) { // 1D Straight Line
 			dofLabels.addPointValue("Dx");
 			elementType = "BarElement";
 			elementShape = "NULL";
 			problemDriver = "Parametric";
+			intFrame.enableLoadButtons(true);
 			
 		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg27"))) { // 2D Straight Line
 			dofLabels.addPointValue("Dx");
@@ -448,6 +473,7 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 			elementType = "BarElement";
 			elementShape = "NULL";
 			problemDriver = "Parametric";
+			intFrame.enableLoadButtons(true);
 			
 		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg28"))) { // 3D Straight Line
 			dofLabels.addPointValue("Dx");
@@ -456,6 +482,7 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 			elementType = "BarElement";
 			elementShape = "NULL";
 			problemDriver = "Parametric";
+			intFrame.enableLoadButtons(true);
 	
 		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg29"))) { // Solid
 			dofLabels.addPointValue("Dx");
@@ -464,6 +491,7 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 			elementType = "SolidElement";
 			elementShape = "NULL";
 			problemDriver = "Parametric";
+			intFrame.enableLoadButtons(false);
 						
 		} else if ((gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg30")))    // Micropolar Continua Plane Stress
 				|| (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg31")))) { // Micropolar Continua Plane Strain
@@ -472,14 +500,16 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 			dofLabels.addPointValue("Mrz");
 			elementType = "ParametricElement";
 			elementShape = "NULL";
-			problemDriver = "Parametric";		
+			problemDriver = "Parametric";
+			intFrame.enableLoadButtons(true);
 			
 		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg1001"))) { // [101] Framed + Plane
 			dofLabels.addPointValue("Dx");
 			dofLabels.addPointValue("Dy");
 			elementType = "NULL";
 			elementShape = "NULL";
-			problemDriver = "NULL";					
+			problemDriver = "NULL";
+			intFrame.enableLoadButtons(true);
 		}
 	}
 	

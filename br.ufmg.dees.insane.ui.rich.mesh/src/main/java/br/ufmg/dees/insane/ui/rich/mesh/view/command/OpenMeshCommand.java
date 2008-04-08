@@ -137,19 +137,15 @@ public class OpenMeshCommand implements Command {
 
 				frame.addInternalFrame(newIntFrame);
 				newIntFrame.toFront();
+				
+				frame.setMeshName(modelToOpen.getName().replaceAll(".msh", ""));
+				frame.setPath(modelToOpen.getFileParent());
 
 				modelToOpen.addObserver(newIntFrame);
 				modelToOpen.setIsModified(false);
 				modelToOpen.setHasFile(true);
 				modelToOpen.setPath(fileChooser.getSelectedFile().getPath());
 				
-				frame.setMeshName(modelToOpen.getName().replaceAll(".msh", ""));
-				frame.setPath(modelToOpen.getFileParent());
-				
-				System.out.println("OpenMeshCommand >> File Name: " + frame.getMeshName());
-				System.out.println("OpenMeshCommand >> Path: " + frame.getPath());
-				
-
 				ModelList.getMeshModelList().add(modelToOpen);
 				frame.nothingToUndo();
 				frame.nothingToRedo();

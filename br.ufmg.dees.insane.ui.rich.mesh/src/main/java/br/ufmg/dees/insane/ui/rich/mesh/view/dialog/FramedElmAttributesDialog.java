@@ -207,6 +207,13 @@ public class FramedElmAttributesDialog extends JDialog implements ActionListener
 			enableKey[3] = false;
 			enableKey[4] = false;
 			enableKey[5] = false;
+		} else {
+			enableKey[0] = false;
+			enableKey[1] = false;
+			enableKey[2] = false;
+			enableKey[3] = false;
+			enableKey[4] = false;
+			enableKey[5] = false;
 		}
 		
 		//......................................................................

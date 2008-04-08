@@ -144,9 +144,6 @@ public class SaveFileCommand implements Command {
 			// Setting the mesh name and path to the frame
 			frame.setMeshName(fileChooser.getSelectedFile().getName().replace(".msh", ""));
 			frame.setPath(fileChooser.getSelectedFile().getParent());
-			
-			System.out.println("Mesh SaveFileCommand >> File Name: " + frame.getMeshName());
-			System.out.println("Mesh SaveFileCommand >> Path: " + frame.getPath());
 
 			// Saves the file and rename the title of the views
 			this.msgSave = 1;
