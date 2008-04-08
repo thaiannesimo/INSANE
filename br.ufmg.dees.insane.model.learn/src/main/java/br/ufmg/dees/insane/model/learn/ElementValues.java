@@ -35,30 +35,73 @@ import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.pointValues.IntPointValues;
+import br.ufmg.dees.insane.util.pointValues.PointValues;
 
 public class ElementValues {
 
 	private final Element element;
 	private final ArrayList<Vertex> points = new ArrayList<Vertex>();
-	private int[] equationsNumbers;
+	private ArrayList<Integer> equationsNumbers;
+	private ArrayList<Boolean> restraints;
 	private IVector displacementsVector;
 
 	public ElementValues(Element element) {
 		this.element = element;
 		initEquationsNumbers();
+		initRestraints();
 		initDisplacements();
 	}
 	
-	private void initEquationsNumbers() {
-		equationsNumbers = new int[element.getIncidence().size() * element.getIncidence().get(0).getNumberOfDegreesOfFreedom()];
+	public void initEquationsNumbers() {
+		equationsNumbers = new ArrayList<Integer>(element.getIncidence().size() * element.getIncidence().get(0).getNumberOfDegreesOfFreedom());
 		ListIterator<ElementNode> incidenceIt = element.getIncidence().listIterator();
 		int count = 0;
 		while (incidenceIt.hasNext()) {
 			Node node = incidenceIt.next().getNode();
 			IntPointValues equations = (IntPointValues) node.getNodeValues(Node.EQUATIONS);
 			for (int i = 0; i < equations.getSize(); i++) {
-				equationsNumbers[count] = equations.getIntPointValue(i);
+				equationsNumbers.add(count, equations.getIntPointValue(i));
 				count++;
+			}
+		}
+	}
+	
+	public void initRestraints() {
+		restraints = new ArrayList<Boolean>();
+		for (int i = 0; i < element.getIncidence().size() * element.getIncidence().get(0).getNumberOfDegreesOfFreedom(); i++) {
+			restraints.add(false);
+		}
+		ListIterator<ElementNode> incidenceIt = element.getIncidence().listIterator();
+		int cont = 0;
+		while (incidenceIt.hasNext()) {
+			Node node = incidenceIt.next().getNode();
+			PointValues pv = node.getNodeValues(Node.RESTRAINTS);
+			if (pv != null) {
+				PointValues labels = node.getNodeValues(Node.DOF_LABELS);
+
+				for (int j = 0; j < labels.getSize(); j++) {
+					if (labels.getStringPointValue(j).equals("Dx") && pv.getBooleanPointValue(j)) {
+						restraints.add(cont, true);
+					}
+					if (labels.getStringPointValue(j).equals("Dy") && pv.getBooleanPointValue(j)) {
+						restraints.add(cont, true);
+					}
+					if (labels.getStringPointValue(j).equals("Dz") && pv.getBooleanPointValue(j)) {
+						restraints.add(cont, true);
+					}
+					if (labels.getStringPointValue(j).equals("Rx") && pv.getBooleanPointValue(j)) {
+						restraints.add(cont, true);
+					}
+					if (labels.getStringPointValue(j).equals("Ry") && pv.getBooleanPointValue(j)) {
+						restraints.add(cont, true);
+					}
+					if (labels.getStringPointValue(j).equals("Rz") && pv.getBooleanPointValue(j)) {
+						restraints.add(cont, true);
+					}
+					cont++;
+				}
+			} else {
+				cont += node.getNodeValues(Node.DOF_LABELS).getSize();
 			}
 		}
 	}
@@ -66,6 +109,16 @@ public class ElementValues {
 	private void initDisplacements() {
 		displacementsVector = new IVector(element.getIncidence().size() * element.getIncidence().get(0).getNumberOfDegreesOfFreedom());
 		displacementsVector.zero();
+		
+		ListIterator<ElementNode> nodesIt = element.getIncidence().listIterator();
+		int cont = 0;
+		while (nodesIt.hasNext()) {
+			Node node = nodesIt.next().getNode();
+			for (int j = 0; j < node.getNumberOfDegreesOfFreedom(); j++) {
+				displacementsVector.setElement(cont, node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(j));
+				cont++;
+			}
+		}
 	}
 
 	public void removePoint(Vertex point) {
@@ -80,8 +133,12 @@ public class ElementValues {
 		return points;
 	}
 
-	public int[] getEquationsNumbers() {
+	public ArrayList<Integer> getEquationsNumbers() {
 		return equationsNumbers;
+	}
+	
+	public ArrayList<Boolean> getRestraints() {
+		return restraints;
 	}
 	
 	public void setDisplacementsVector(IVector displacementsVector) {

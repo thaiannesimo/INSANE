@@ -842,7 +842,23 @@ public class FemAssembler implements Assembler, Serializable {
 		this.numberEquations();
 		this.initLoading();
 	}
-
+	
+	/** {@inheritDoc} */
+	@Override
+	public void init(Node node) {
+		this.femModel.init();
+		this.numberEquations(node);
+		this.initLoading();
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public void init(ArrayList<Node> nodesList) {
+		this.femModel.init();
+		this.numberEquations(nodesList);
+		this.initLoading();
+	}
+	
 	/** {@inheritDoc} */
 	@Override
 	public void numberEquations(Node node) {

@@ -607,6 +607,18 @@ public interface Assembler {
 	public abstract void init();
 
 	/** 
+	 * Init all variables of this Assembler.<p>
+	 * @param node The node that will have its equations first numbered.
+	 */
+	public abstract void init(Node node);
+	
+	/** 
+	 * Init all variables of this Assembler.<p>
+	 * @param nodesList The list of nodes to number its equations at the given order.
+	 */
+	public abstract void init(ArrayList<Node> nodesList);
+
+	/** 
 	 * Numbers the equations of one Nodes.<p>
 	 * Positive numbers are related to possible state variables.<br>
 	 * Negative numbers are related to restraints to that state variables.<br>

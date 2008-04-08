@@ -29,6 +29,7 @@ package br.ufmg.dees.insane.ui.rich.learn.view.dialog;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.text.NumberFormat;
+import java.util.ArrayList;
 import java.util.ListIterator;
 import java.util.ResourceBundle;
 
@@ -39,13 +40,10 @@ import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.dialogs.TabbedDialog;
 import br.ufmg.dees.insane.commons.view.MatrixPanel;
 import br.ufmg.dees.insane.model.femModel.element.Element;
-import br.ufmg.dees.insane.model.femModel.node.ElementNode;
-import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.ui.rich.learn.auxiliary.HypothesisPanel;
 import br.ufmg.dees.insane.ui.rich.learn.controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
-import br.ufmg.dees.insane.util.pointValues.IntPointValues;
 
 /**
  * ElementCompleteStiffnessDialog is a class that displays a dialog.
@@ -83,24 +81,14 @@ public class ElementCompleteStiffnessDialog {
 			} catch (Exception e) {
 				e.printStackTrace();
 			} 
-
-			ListIterator<ElementNode> nodsList = elm.getIncidence().listIterator();
-			int[] label = new int[kMatrix.getNumCol()];
-			int cont = 0;
-			while (nodsList.hasNext()) {
-				Node node = nodsList.next();
-				IntPointValues equations = (IntPointValues) node.getNodeValues(Node.EQUATIONS);
-				for (int i = 0; i < equations.getSize(); i++) {
-					label[cont] = equations.getIntPointValue(i);
-					cont++;
-				}
-			}
+			
+			ArrayList<Integer> label = parent.getLearnModel().getInteractiveData().getElementValues(elm).getEquationsNumbers();
 
 			DecimalField[][] kMatrixField = new DecimalField[kMatrix.getNumRow()][kMatrix.getNumCol()];
 			for (int i = 0; i < kMatrix.getNumRow(); i++) {
 				for (int j = 0; j < kMatrix.getNumCol(); j++) {
 					kMatrixField[i][j] = new DecimalField(kMatrix.getElement(i, j), 7, formatNumber());
-					kMatrixField[i][j].setToolTipText(bundle.getString("uiMsgEquation") + " [" + label[i] + "][" + label[j] + "] " + bundle.getString("uiMsgOfTheElement") + " " + bundle.getString("uiMsgElement") + " " + elm.getLabel() + " " + bundle.getString("uiMsgStiffnessMatrix"));
+					kMatrixField[i][j].setToolTipText(bundle.getString("uiMsgEquation") + " [" + label.get(i) + "][" + label.get(j) + "] " + bundle.getString("uiMsgOfTheElement") + " " + bundle.getString("uiMsgElement") + " " + elm.getLabel() + " " + bundle.getString("uiMsgStiffnessMatrix"));
 					kMatrixField[i][j].setBorder(BorderFactory.createEmptyBorder());
 					kMatrixField[i][j].setHorizontalAlignment(SwingConstants.CENTER);
 					kMatrixField[i][j].setEditable(false);

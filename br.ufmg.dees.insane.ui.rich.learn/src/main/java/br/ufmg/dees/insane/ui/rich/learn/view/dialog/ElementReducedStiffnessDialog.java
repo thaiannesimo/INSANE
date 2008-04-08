@@ -29,6 +29,7 @@ package br.ufmg.dees.insane.ui.rich.learn.view.dialog;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.text.NumberFormat;
+import java.util.ArrayList;
 import java.util.ListIterator;
 import java.util.ResourceBundle;
 
@@ -40,14 +41,10 @@ import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.dialogs.TabbedDialog;
 import br.ufmg.dees.insane.commons.view.MatrixPanel;
 import br.ufmg.dees.insane.model.femModel.element.Element;
-import br.ufmg.dees.insane.model.femModel.node.ElementNode;
-import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.ui.rich.learn.auxiliary.HypothesisPanel;
 import br.ufmg.dees.insane.ui.rich.learn.controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
-import br.ufmg.dees.insane.util.pointValues.IntPointValues;
-import br.ufmg.dees.insane.util.pointValues.PointValues;
 
 /**
  * ElementReducedStiffnessDialog is a class that displays a dialog.
@@ -85,66 +82,23 @@ public class ElementReducedStiffnessDialog {
 				e.printStackTrace();
 			} 
 
-			ListIterator<ElementNode> nodsList = elm.getIncidence().listIterator();
-			int[] label = new int[kMatrix.getNumCol()];
-			int cont = 0;
-			while (nodsList.hasNext()) {
-				Node node = nodsList.next();
-				IntPointValues equations = (IntPointValues) node.getNodeValues(Node.EQUATIONS);
-				for (int i = 0; i < equations.getSize(); i++) {
-					label[cont] = equations.getIntPointValue(i);
-					cont++;
-				}
-			}
+			ArrayList<Integer> label = parent.getLearnModel().getInteractiveData().getElementValues(elm).getEquationsNumbers();
 
-			nodsList = elm.getIncidence().listIterator();
-			boolean[] restraints = new boolean[kMatrix.getNumCol()];
-			cont = 0;
-			while (nodsList.hasNext()) {
-				Node node = nodsList.next();
-				PointValues pv = node.getNodeValues(Node.RESTRAINTS);
-				if (pv != null) {
-					PointValues labels = node.getNodeValues(Node.DOF_LABELS);
-
-					for (int j = 0; j < labels.getSize(); j++) {
-						if (labels.getStringPointValue(j).equals("Dx") && pv.getBooleanPointValue(j)) {
-							restraints[cont] = true;
-						}
-						if (labels.getStringPointValue(j).equals("Dy") && pv.getBooleanPointValue(j)) {
-							restraints[cont] = true;
-						}
-						if (labels.getStringPointValue(j).equals("Dz") && pv.getBooleanPointValue(j)) {
-							restraints[cont] = true;
-						}
-						if (labels.getStringPointValue(j).equals("Rx") && pv.getBooleanPointValue(j)) {
-							restraints[cont] = true;
-						}
-						if (labels.getStringPointValue(j).equals("Ry") && pv.getBooleanPointValue(j)) {
-							restraints[cont] = true;
-						}
-						if (labels.getStringPointValue(j).equals("Rz") && pv.getBooleanPointValue(j)) {
-							restraints[cont] = true;
-						}
-						cont++;
-					}
-				} else {
-					cont += node.getNodeValues(Node.DOF_LABELS).getSize();
-				}
-			}
+			ArrayList<Boolean> restraints = parent.getLearnModel().getInteractiveData().getElementValues(elm).getRestraints();
 
 			JTextField[][] kMatrixField = new JTextField[kMatrix.getNumRow()][kMatrix.getNumCol()];
 			for (int i = 0; i <  kMatrix.getNumRow(); i++) {
 				for (int j = 0; j < kMatrix.getNumCol(); j++) {
-					if (restraints[i] || restraints[j]) {
+					if (restraints.get(i) || restraints.get(j)) {
 						kMatrixField[i][j] = new JTextField("-");
 						kMatrixField[i][j].setColumns(7);
-						kMatrixField[i][j].setToolTipText(bundle.getString("uiMsgEquation") + " [" + label[i] + "][" + label[j] + "] " + bundle.getString("uiMsgOfTheElement") + " " + bundle.getString("uiMsgElement") + " " + elm.getLabel() + " " + bundle.getString("uiMsgStiffnessMatrix"));
+						kMatrixField[i][j].setToolTipText(bundle.getString("uiMsgEquation") + " [" + label.get(i) + "][" + label.get(j) + "] " + bundle.getString("uiMsgOfTheElement") + " " + bundle.getString("uiMsgElement") + " " + elm.getLabel() + " " + bundle.getString("uiMsgStiffnessMatrix"));
 						kMatrixField[i][j].setBorder(BorderFactory.createEmptyBorder());
 						kMatrixField[i][j].setHorizontalAlignment(SwingConstants.CENTER);
 						kMatrixField[i][j].setEditable(false);
 					} else {
 						kMatrixField[i][j] = new DecimalField(kMatrix.getElement(i, j), 7, formatNumber());
-						kMatrixField[i][j].setToolTipText(bundle.getString("uiMsgEquation") + " [" + label[i] + "][" + label[j] + "] " + bundle.getString("uiMsgOfTheElement") + " " + bundle.getString("uiMsgElement") + " " + elm.getLabel() + " " + bundle.getString("uiMsgStiffnessMatrix"));
+						kMatrixField[i][j].setToolTipText(bundle.getString("uiMsgEquation") + " [" + label.get(i) + "][" + label.get(j) + "] " + bundle.getString("uiMsgOfTheElement") + " " + bundle.getString("uiMsgElement") + " " + elm.getLabel() + " " + bundle.getString("uiMsgStiffnessMatrix"));
 						kMatrixField[i][j].setBorder(BorderFactory.createEmptyBorder());
 						kMatrixField[i][j].setHorizontalAlignment(SwingConstants.CENTER);
 						kMatrixField[i][j].setEditable(false);

@@ -29,6 +29,7 @@ package br.ufmg.dees.insane.ui.rich.learn.view.dialog;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.text.NumberFormat;
+import java.util.ArrayList;
 import java.util.ListIterator;
 import java.util.ResourceBundle;
 
@@ -40,13 +41,10 @@ import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.dialogs.TabbedDialog;
 import br.ufmg.dees.insane.commons.view.MatrixPanel;
 import br.ufmg.dees.insane.model.femModel.element.Element;
-import br.ufmg.dees.insane.model.femModel.node.ElementNode;
-import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.ui.rich.learn.auxiliary.HypothesisPanel;
 import br.ufmg.dees.insane.ui.rich.learn.controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
-import br.ufmg.dees.insane.util.pointValues.PointValues;
 
 /**
  * ElementReducedForcesDialog is a class that displays a dialog.
@@ -84,45 +82,11 @@ public class ElementReducedEquivalentNodalForcesDialog {
 				e.printStackTrace();
 			} 
 
-			ListIterator<ElementNode> nodsList = elm.getIncidence().listIterator();
-			nodsList = elm.getIncidence().listIterator();
-			boolean[] restraints = new boolean[feReducedVector.getSize()];
-			int cont = 0;
-			while (nodsList.hasNext()) {
-				Node node = nodsList.next();
-				PointValues pv = node.getNodeValues(Node.RESTRAINTS);
-				if (pv != null) {
-					PointValues labels = node.getNodeValues(Node.DOF_LABELS);
-
-					for (int j = 0; j < labels.getSize(); j++) {
-						if (labels.getStringPointValue(j).equals("Dx") && pv.getBooleanPointValue(j)) {
-							restraints[cont] = true;
-						}
-						if (labels.getStringPointValue(j).equals("Dy") && pv.getBooleanPointValue(j)) {
-							restraints[cont] = true;
-						}
-						if (labels.getStringPointValue(j).equals("Dz") && pv.getBooleanPointValue(j)) {
-							restraints[cont] = true;
-						}
-						if (labels.getStringPointValue(j).equals("Rx") && pv.getBooleanPointValue(j)) {
-							restraints[cont] = true;
-						}
-						if (labels.getStringPointValue(j).equals("Ry") && pv.getBooleanPointValue(j)) {
-							restraints[cont] = true;
-						}
-						if (labels.getStringPointValue(j).equals("Rz") && pv.getBooleanPointValue(j)) {
-							restraints[cont] = true;
-						}
-						cont++;
-					}
-				} else {
-					cont += node.getNodeValues(Node.DOF_LABELS).getSize();
-				}
-			}
-
+			ArrayList<Boolean> restraints = parent.getLearnModel().getInteractiveData().getElementValues(elm).getRestraints();
+			
 			JTextField[][] feReducedVectorField = new JTextField[feReducedVector.getSize()][1];
 			for (int i = 0; i < feReducedVector.getSize(); i++) { 
-				if (restraints[i]) {
+				if (restraints.get(i)) {
 					feReducedVectorField[i][0] = new JTextField("-");
 					feReducedVectorField[i][0].setColumns(7);
 					feReducedVectorField[i][0].setBorder(BorderFactory.createEmptyBorder());

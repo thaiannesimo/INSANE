@@ -34,10 +34,12 @@ import br.ufmg.dees.insane.model.femModel.element.Element;
 public class InteractiveData {
 	
 	private LearnModel learnModel;
+	private ModelValues modelValues;
 	private HashMap<Element, ElementValues> elementMap = new HashMap<Element, ElementValues>();
 	
 	public InteractiveData(LearnModel learnModel) {
 		this.learnModel = learnModel;
+		modelValues = new ModelValues(learnModel);
 		initElementMap();
 	}
 	
@@ -51,5 +53,21 @@ public class InteractiveData {
 	
 	public ElementValues getElementValues(Element element) {
 		return  elementMap.get(element);
+	}
+	
+	public ModelValues getModelValues(){
+		return modelValues;
+	}
+	
+	public void updateEquations() {
+		ListIterator<Element> elmIt = learnModel.getFemModel().getElementsList().listIterator();
+		while (elmIt.hasNext()) {
+			Element element = elmIt.next();
+			elementMap.get(element).initEquationsNumbers();
+			elementMap.get(element).initRestraints();
+		}
+		
+		modelValues.initEquationsNumbers();
+		modelValues.initRestraints();
 	}
 }

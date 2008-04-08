@@ -49,7 +49,6 @@ import br.ufmg.dees.insane.ui.rich.learn.controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.MismatchedSizeException;
-import br.ufmg.dees.insane.util.pointValues.IntPointValues;
 
 /**
  * ElementEquilibriumDialog is a class that displays a dialog.
@@ -94,23 +93,13 @@ public class ElementEquilibriumDialog {
 				e.printStackTrace();
 			} 
 
-			ListIterator<ElementNode> nodsList = elm.getIncidence().listIterator();
-			int[] label = new int[kMatrix.getNumCol()];
-			int cont = 0;
-			while (nodsList.hasNext()) {
-				Node node = nodsList.next();
-				IntPointValues equations = (IntPointValues) node.getNodeValues(Node.EQUATIONS);
-				for (int i = 0; i < equations.getSize(); i++) {
-					label[cont] = equations.getIntPointValue(i);
-					cont++;
-				}
-			}
-
+			ArrayList<Integer> label = parent.getLearnModel().getInteractiveData().getElementValues(elm).getEquationsNumbers();
+			
 			DecimalField[][] kField = new DecimalField[kMatrix.getNumRow()][kMatrix.getNumCol()];
 			for (int i = 0; i < kMatrix.getNumRow(); i++) {
 				for (int j = 0; j < kMatrix.getNumCol(); j++) {
 					kField[i][j] = new DecimalField(kMatrix.getElement(i, j), 7, formatNumber());
-					kField[i][j].setToolTipText(bundle.getString("uiMsgEquation") + " [" + label[i] + "][" + label[j] + "] " + bundle.getString("uiMsgOfTheElement") + " " + bundle.getString("uiMsgElement") + " " + elm.getLabel() + " " + bundle.getString("uiMsgStiffnessMatrix"));
+					kField[i][j].setToolTipText(bundle.getString("uiMsgEquation") + " [" + label.get(i) + "][" + label.get(j) + "] " + bundle.getString("uiMsgOfTheElement") + " " + bundle.getString("uiMsgElement") + " " + elm.getLabel() + " " + bundle.getString("uiMsgStiffnessMatrix"));
 					kField[i][j].setBorder(BorderFactory.createEmptyBorder());
 					kField[i][j].setHorizontalAlignment(SwingConstants.CENTER);
 					kField[i][j].setEditable(false);
@@ -130,7 +119,7 @@ public class ElementEquilibriumDialog {
 			DecimalField[][] feField = new DecimalField[fVector.getNumRow()][fVector.getNumCol()];
 			for (int i = 0; i < fVector.getNumRow(); i++) {
 				feField[i][0] = new DecimalField(fVector.getElement(i, 0), 7, formatNumber());
-				feField[i][0].setToolTipText(bundle.getString("uiMsgEquation") + " [" + label[i] + "][1] " + bundle.getString("uiMsgOfTheElement") + " " + bundle.getString("uiMsgElement") + " " + elm.getLabel() + " " + bundle.getString("uiMsgForcesVector"));
+				feField[i][0].setToolTipText(bundle.getString("uiMsgEquation") + " [" + label.get(i) + "][1] " + bundle.getString("uiMsgOfTheElement") + " " + bundle.getString("uiMsgElement") + " " + elm.getLabel() + " " + bundle.getString("uiMsgForcesVector"));
 				feField[i][0].setBorder(BorderFactory.createEmptyBorder());
 				feField[i][0].setHorizontalAlignment(SwingConstants.CENTER);
 				feField[i][0].setEditable(false);
@@ -143,7 +132,7 @@ public class ElementEquilibriumDialog {
 			DecimalField[][] pField = new DecimalField[kMatrix.getNumRow()][kMatrix.getNumCol()];
 			for (int i = 0; i < kMatrix.getNumRow(); i++) {
 				pField[i][0] = new DecimalField(kMatrix.getElement(i, 0), 7, formatNumber());
-				pField[i][0].setToolTipText(bundle.getString("uiMsgEquation") + " [" + label[i] + "][1] " + bundle.getString("uiMsgOfTheElement") + " " + bundle.getString("uiMsgElement") + " " + elm.getLabel() + " " + bundle.getString("uiMsgForcesVector"));
+				pField[i][0].setToolTipText(bundle.getString("uiMsgEquation") + " [" + label.get(i) + "][1] " + bundle.getString("uiMsgOfTheElement") + " " + bundle.getString("uiMsgElement") + " " + elm.getLabel() + " " + bundle.getString("uiMsgForcesVector"));
 				pField[i][0].setBorder(BorderFactory.createEmptyBorder());
 				pField[i][0].setHorizontalAlignment(SwingConstants.CENTER);
 				pField[i][0].setEditable(false);

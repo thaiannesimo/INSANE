@@ -56,9 +56,10 @@ public class NodeByNodeEquationsCommand implements Command {
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
 		
 		if (((LearnController) parent.getView().getController()).getNodesSelection().size() > 0) {
-			parent.getFemAssembler().numberEquations(((LearnController) parent.getView().getController()).getNodesSelection());
+			parent.getFemAssembler().init(((LearnController) parent.getView().getController()).getNodesSelection());
 			parent.getView().getController().compose();
 			parent.getView().getDrawingArea().repaint();
+			parent.getLearnModel().getInteractiveData().updateEquations();
 			((InsaneInterface) parent.getOwner()).getStatusBar().addText(bundle.getString("uiMsgCommand"));
 		} else {
 			((InsaneInterface) parent.getOwner()).getStatusBar().addText(bundle.getString("uiMsgNoSelectedNodes"));

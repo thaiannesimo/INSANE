@@ -364,38 +364,36 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	private static CmdButton btnNBNEquations = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/EqNo.gif")));
 
 	private static JToolBar toolBarDisplacements = new JToolBar();
-	private static CmdButton btnMatricialShape = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Form.gif")));
-	private static CmdButton btnGetU = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/FormElement.gif")));
+	private static CmdButton btnMatricialShape = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/N.png")));
+	private static CmdButton btnGetU = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/u.png")));
 
 	private static JToolBar toolBarStrainXDisplacements = new JToolBar();
-	private static CmdButton btnBMatrix = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Deform.gif")));
-	private static CmdButton btnGetStrain = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Stress.gif")));
+	private static CmdButton btnBMatrix = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/B.png")));
+	private static CmdButton btnGetStrain = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/strain.png")));
 
 	private static JToolBar toolBarStressXStrain = new JToolBar();
-	private static CmdButton btnCMatrix = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Material.gif")));
-	private static CmdButton btnGetStress = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Stress2.gif")));
+	private static CmdButton btnCMatrix = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/D.png")));
+	private static CmdButton btnGetStress = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/stress.png")));
 
 	private static JToolBar toolBarElementEquilibrium = new JToolBar();
-	private static CmdButton btnCompleteStiffness = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Stifiness.gif")));
-	private static CmdButton btnReducedStiffness = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/StifinessRedM1.gif")));
-	private static CmdButton btnCompleteNodalForces = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ForcM1.gif")));
-	private static CmdButton btnReducedNodalForces = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ForcRedM1.gif")));
-	private static CmdButton btnCompleteEquivalentNodalForces = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ForcM1.gif")));
-	private static CmdButton btnReducedEquivalentNodalForces = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ForcRedM1.gif")));
-	private static CmdButton btnCompleteForces = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ForcM1.gif")));
-	private static CmdButton btnReducedForces = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ForcRedM1.gif")));
-	private static CmdButton btnLocalStiffness = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/StifinessLocal.gif")));
-	private static CmdButton btnGetTransformationMatrix = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/T16.gif")));
+	private static CmdButton btnCompleteStiffness = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/elmK.png")));
+	private static CmdButton btnReducedStiffness = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/elmRedK.png")));
+	private static CmdButton btnCompleteNodalForces = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/carregNodal.png")));
+	private static CmdButton btnReducedNodalForces = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/carregNodalRed.png")));
+	private static CmdButton btnCompleteEquivalentNodalForces = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/carregNodalEq.png")));
+	private static CmdButton btnReducedEquivalentNodalForces = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/carregNodalEqRed.png")));
+	private static CmdButton btnLocalStiffness = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/elmLocalK.png")));
+	private static CmdButton btnGetTransformationMatrix = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/T.png")));
 	private static CmdButton btnElementEquilibrium = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Equil.gif")));
 
 	private static JToolBar toolBarModelEquilibrium = new JToolBar();
 	private static CmdButton btnModelEquilibrium = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/EquilM1.gif")));
-	private static CmdButton btnModelStiffness = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Stifiness.gif")));
-	private static CmdButton btnModelReducedStiffness = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/StifinessRedM1.gif")));
-	private static CmdButton btnModelForces = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ForcM1.gif")));
-	private static CmdButton btnModelReducedForces = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ForcRedM1.gif")));
-	private static CmdButton btnModelNodalForces = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/NodalforcM1.gif")));
-	private static CmdButton btnModelReducedNodalForces = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/NodalforcredM1.gif")));
+	private static CmdButton btnModelStiffness = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/modelK.png")));
+	private static CmdButton btnModelReducedStiffness = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/modelRedK.png")));
+	private static CmdButton btnModelForces = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/carregNodalEqModelo.png")));
+	private static CmdButton btnModelReducedForces = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/carregNodalEqModeloRed.png")));
+	private static CmdButton btnModelNodalForces = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/carregNodalModelo.png")));
+	private static CmdButton btnModelReducedNodalForces = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/carregNodalModeloRed.png")));
 
 	private static JToolBar toolBarElementSolution = new JToolBar();
 
@@ -624,8 +622,6 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		btnElementEquilibrium.setToolTipText(bundle.getString("uiItemElementEquilibrium"));
 		btnCompleteStiffness.setToolTipText(bundle.getString("uiItemCompleteStiffness"));
 		btnReducedStiffness.setToolTipText(bundle.getString("uiItemReducedStiffness"));
-		btnCompleteForces.setToolTipText(bundle.getString("uiItemCompleteForces"));
-		btnReducedForces.setToolTipText(bundle.getString("uiItemReducedForces"));
 		btnGetTransformationMatrix.setText(bundle.getString("uiItemTransformationMatrix"));
 		btnLocalStiffness.setText(bundle.getString("uiItemLocalStiffness"));
 
@@ -1327,7 +1323,6 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		btnSolution.setCommand(solutionCmd);
 		btnSolution.removeListeners();
 		btnSolution.addActionListener(this);
-		btnSolution.setBackground(Color.RED);
 
 		toolBarLearn.add(btnReport);
 		btnReport.setCommand(reportCmd);
@@ -1460,32 +1455,20 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		btnReducedEquivalentNodalForces.removeListeners();
 		btnReducedEquivalentNodalForces.addActionListener(this);
 
-		toolBarElementEquilibrium.add(btnCompleteForces);
-		btnCompleteForces.setCommand(elementCompleteForcesCmd);
-		btnCompleteForces.removeListeners();
-		btnCompleteForces.addActionListener(this);
-
-		toolBarElementEquilibrium.add(btnReducedForces);
-		btnReducedForces.setCommand(elementReducedForcesCmd);
-		btnReducedForces.removeListeners();
-		btnReducedForces.addActionListener(this);
-
 		toolBarElementEquilibrium.add(btnGetTransformationMatrix);
-		setDimensionButtons(btnGetTransformationMatrix);
 		btnGetTransformationMatrix.setCommand(frameElementTransformationMatrixCmd);
 		btnGetTransformationMatrix.removeListeners();
 		btnGetTransformationMatrix.addActionListener(this);
 
 		toolBarElementEquilibrium.add(btnLocalStiffness);
-		setDimensionButtons(btnLocalStiffness);
 		btnLocalStiffness.setCommand(frameElementLocalStiffnessCmd);
 		btnLocalStiffness.removeListeners();
 		btnLocalStiffness.addActionListener(this);
 
-		if (!(learnModel.getFemModel().getElementsList().get(0) instanceof FrameElement)) {
-			btnGetTransformationMatrix.setEnabled(false);
-			btnLocalStiffness.setEnabled(false);
-		}
+//		if (!(learnModel.getFemModel().getElementsList().get(0) instanceof FrameElement)) {
+//			btnGetTransformationMatrix.setEnabled(false);
+//			btnLocalStiffness.setEnabled(false);
+//		}
 
 		toolBarElementEquilibrium.add(btnElementEquilibrium);
 		btnElementEquilibrium.setCommand(elementEquilibriumCmd);
@@ -1701,9 +1684,9 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	 */
 	public void setSolved(boolean isSolved) {
 		if (isSolved) {
-			btnSolution.setBackground(Color.GREEN);
+			btnSolution.setIcon(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Solved.gif")));
 		} else {
-			btnSolution.setBackground(Color.RED);
+			btnSolution.setIcon(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Solve16.gif")));
 		}
 		this.isSolved = isSolved;
 	}

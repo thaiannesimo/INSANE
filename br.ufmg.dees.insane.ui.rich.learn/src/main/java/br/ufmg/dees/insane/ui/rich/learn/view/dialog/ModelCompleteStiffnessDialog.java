@@ -29,6 +29,7 @@ package br.ufmg.dees.insane.ui.rich.learn.view.dialog;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.text.NumberFormat;
+import java.util.ArrayList;
 import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
@@ -74,10 +75,13 @@ public class ModelCompleteStiffnessDialog {
 			e.printStackTrace();
 		} 
 		
+		ArrayList<Integer> label = parent.getLearnModel().getInteractiveData().getModelValues().getEquationsNumbers();
+		
 		DecimalField[][] kMatrixField = new DecimalField[kMatrix.getNumRow()][kMatrix.getNumCol()];
 		for (int i = 0; i < kMatrix.getNumRow(); i++) {
 			for (int j = 0; j < kMatrix.getNumCol(); j++) {
 				kMatrixField[i][j] = new DecimalField(kMatrix.getElement(i, j), 7, formatNumber());
+				kMatrixField[i][j].setToolTipText(bundle.getString("uiMsgEquation") + " [" + label.get(i) + "][" + label.get(j) + "]");
 				kMatrixField[i][j].setBorder(BorderFactory.createEmptyBorder());
 				kMatrixField[i][j].setHorizontalAlignment(SwingConstants.CENTER);
 				kMatrixField[i][j].setEditable(false);

@@ -30,6 +30,7 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
 import br.ufmg.dees.insane.ui.rich.learn.view.dialog.ErrorDialog;
 import br.ufmg.dees.insane.ui.rich.learn.view.dialog.ModelCompleteStiffnessDialog;
+import br.ufmg.dees.insane.ui.rich.learn.view.dialog.ModelInteractiveStiffnessDialog;
 
 /**
  * ModelCompleteStiffnessCommand is a class responsible to create a dialog with model complete stiffness matrix.
@@ -52,7 +53,7 @@ public class ModelCompleteStiffnessCommand implements Command {
 	public void execute() {
 		this.parent = (InternalInterfaceLearn) parent.getOwner().getDesktop().getSelectedFrame();
     	try {
-    		ModelCompleteStiffnessDialog dlg = new ModelCompleteStiffnessDialog(parent);
+    		ModelInteractiveStiffnessDialog dlg = new ModelInteractiveStiffnessDialog(parent);
     		dlg.showDialog();
 		} catch (OutOfMemoryError e) {
 			ErrorDialog dlg = new ErrorDialog(parent);
