@@ -49,7 +49,8 @@ public class ColorsSettingsDialog extends JDialog implements ActionListener {
 	private final ResourceBundle bundle;
 	private final PrepViewState state;
 	private final String dlgColorTitle;
-	private JButton btn_ColorV, btn_ColorE, btn_ColorF, btn_ColorFid, btn_ColorGrid, btn_ColorDA, btn_ColorCtrl;
+	private JButton btn_ColorV, btn_ColorE, btn_ColorF, btn_ColorFid, btn_ColorGrid, 
+	                btn_ColorDA, btn_ColorCtrl;
 
 	// -----------------------------------------------------------------------------
 	// Construtor
