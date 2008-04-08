@@ -987,8 +987,8 @@ public class FramedLineLoadsDialog extends JDialog implements ActionListener {
 		cn.setElement(1, 2, point2.getZ());
 
 		IMatrix rt = anModel.getRotationMatrix(null, cn);
-		
 		rt.transpose();
+		
 		return rt;
 	}   
 	

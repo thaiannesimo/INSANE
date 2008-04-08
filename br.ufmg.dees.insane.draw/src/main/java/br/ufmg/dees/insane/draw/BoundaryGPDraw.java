@@ -115,7 +115,7 @@ public class BoundaryGPDraw extends Draw {
       */
     private void selectedDraw(Graphics2D g2) {
 
-		g2.setColor(Color.YELLOW);
+		g2.setColor(this.getGeneralVisualizable().getSelectColor());
     	
 		if (this.points.size() > 1) {
 			g2.setStroke(new BasicStroke(lineWidth, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));

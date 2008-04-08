@@ -70,9 +70,9 @@ public class VertexVisualizable implements Visualizable, Serializable {
 	/** {@inheritDoc} */
 	@Override
 	public void setDefault() {
-		color = Color.RED;
+		color = Color.WHITE;
 		label = "";
-		labelColor = Color.RED;
+		labelColor = Color.WHITE;
 		labelFontType = "Arial";
 		labelSize = 10;
 		labelStyle = Font.PLAIN;

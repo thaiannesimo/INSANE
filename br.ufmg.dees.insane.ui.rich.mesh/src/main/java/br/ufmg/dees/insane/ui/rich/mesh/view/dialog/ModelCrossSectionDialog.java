@@ -159,7 +159,7 @@ public class ModelCrossSectionDialog extends JDialog implements ActionListener {
 		cmbDegeneration.addItem(bundle.getString("dlgCrossSec_msg19"));
 		cmbDegeneration.addItem(bundle.getString("dlgCrossSec_msg20"));
 		cmbDegeneration.addItem(bundle.getString("dlgCrossSec_msg21"));
-		cmbDegeneration.addItem(bundle.getString("dlgCrossSec_msg22"));
+		//cmbDegeneration.addItem(bundle.getString("dlgCrossSec_msg22"));
 		cmbDegeneration.setPreferredSize(dimComboBox);
 		cmbDegeneration.setSelectedIndex(0);
 

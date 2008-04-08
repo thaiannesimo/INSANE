@@ -44,6 +44,7 @@ public class GeneralVisualizable implements Visualizable, Serializable {
 	private Color color;
 	private String label;
 	private Color labelColor;
+	private Color selectColor;
 	private String labelFontType;
 	private int labelSize;
 	private byte labelStyle;
@@ -63,6 +64,7 @@ public class GeneralVisualizable implements Visualizable, Serializable {
 	/** {@inheritDoc} */
 	@Override
 	public void setDefault() {
+		selectColor = Color.YELLOW;
 		color = Color.RED;
 		label = "";
 		labelColor = Color.RED;
@@ -87,6 +89,20 @@ public class GeneralVisualizable implements Visualizable, Serializable {
 	 */
 	public void setColor(Color color) {
 		this.color = color;
+	}
+
+	/**
+	 * @return the selectColor
+	 */
+	public Color getSelectColor() {
+		return selectColor;
+	}
+
+	/**
+	 * @param selectColor the selectColor to set
+	 */
+	public void setSelectColor(Color selectColor) {
+		this.selectColor = selectColor;
 	}
 
 	/**The method return the getLabel.

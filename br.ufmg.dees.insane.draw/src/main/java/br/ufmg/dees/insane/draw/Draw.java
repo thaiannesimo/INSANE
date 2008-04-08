@@ -37,6 +37,7 @@ import java.util.ListIterator;
 import java.util.Vector;
 
 import br.ufmg.dees.insane.commons.view.IView;
+import br.ufmg.dees.insane.commons.visualizable.GeneralVisualizable;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
@@ -67,6 +68,7 @@ public abstract class Draw implements Drawable, Cloneable, Constants, Selectable
 	private int labelPosition = NORTH_EAST;
 	private boolean isCoordsOn = false;
 	private int coordsSize = 10;
+	private GeneralVisualizable generalVisualizable = new GeneralVisualizable();
 
 	/**
 	 * Constructor.
@@ -102,7 +104,7 @@ public abstract class Draw implements Drawable, Cloneable, Constants, Selectable
 		}
 		Color currentColor = g2.getColor();
 		if (isSelected()) {
-			g2.setColor(new Color(255, 0, 0));
+			g2.setColor(generalVisualizable.getSelectColor());
 			Shape s = this.getRotatedBounds();
 			g2.draw(s);
 		}
@@ -520,4 +522,18 @@ public abstract class Draw implements Drawable, Cloneable, Constants, Selectable
 	public void setCoordsSize(int coordsSize) {
 		this.coordsSize = coordsSize;
 	}
+
+	/**
+	 * @return the generalVisualizable
+	 */
+	public GeneralVisualizable getGeneralVisualizable() {
+		return generalVisualizable;
+	}
+
+	/**
+	 * @param generalVisualizable the generalVisualizable to set
+	 */
+	public void setGeneralVisualizable(GeneralVisualizable generalVisualizable) {
+		this.generalVisualizable = generalVisualizable;
+	}	
 }

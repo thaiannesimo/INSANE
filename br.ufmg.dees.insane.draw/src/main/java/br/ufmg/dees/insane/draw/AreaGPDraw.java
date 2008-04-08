@@ -144,11 +144,11 @@ public class AreaGPDraw extends Draw {
 	private void selectedDraw(Graphics2D g2) {
 		if (faceArea.isEmpty()) {
 			g2.setStroke(new BasicStroke(lineWidth + 2, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-			g2.setColor(Color.YELLOW);
+			g2.setColor(this.getGeneralVisualizable().getSelectColor());
 			GeneralPath gPath = (faceGenPaths.get(0));
 			g2.draw(gPath);
 		} else {
-			Color color = Color.YELLOW;
+			Color color = this.getGeneralVisualizable().getSelectColor();
 			float red = (color.getRed() / 255f);
 			float green = (color.getGreen() / 255f);
 			float blue = (color.getBlue() / 255f);

@@ -54,6 +54,7 @@ import javax.swing.JTextField;
 import javax.swing.table.AbstractTableModel;
 import javax.swing.table.TableColumnModel;
 
+import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
@@ -84,11 +85,10 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
 	private MeshPrepModel			meshModel;
 	private Vertex					firstVertex;
 	private ArrayList<Vertex>		nodeList;
-	private String					gAnalysisType;
 	private JTable					tableNodalLoads;
 	private ATableModel				nodalLoadsTabModel;
 	private String[]				columnName;
-
+	private AnalysisModel			gAnalysisModel;
 	private JDialog					thisDlg;
 	private ArrayList<Integer>      tableCellsEditable;
 	
@@ -105,7 +105,6 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
 		this.nodeList = nodelist;
 		this.firstVertex = nodelist.get(0);
 		this.meshModel = intFrame.getController().getMeshModel();
-		this.gAnalysisType = meshModel.getGlobalAnalysisModel();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 		thisDlg = this;
 		this.w = 635;
@@ -126,11 +125,14 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
 		nf.setMaximumFractionDigits(3);
 		nf.setMinimumFractionDigits(3);
 
-		this.setTitle(bundle.getString("dlgNodalLoads_msg0") + "  /  " + bundle.getString("dlgAnalysis_msg0") + ":  " + gAnalysisType);
-		
-		MeshAnalysisModel mam = new MeshAnalysisModel(bundle);
-		mam.makeAnalysis(meshModel.getGlobalAnalysisModel());
+    	MeshAnalysisModel mam = new MeshAnalysisModel(bundle);
+    	mam.makeAnalysis(meshModel.getGlobalAnalysisModel());
+    	gAnalysisModel = mam.getAnalysisModel();
 		this.tableCellsEditable = mam.getTableCellsEditable();
+		
+		this.setTitle(bundle.getString("dlgNodalLoads_msg0") + "  /  " 
+				     + bundle.getString("dlgAnalysis_msg0") + ":  " 
+				     + gAnalysisModel.getLabel());
 		
 		container = getContentPane();
 		container.add(BorderLayout.NORTH, getMainPanel());
@@ -293,13 +295,16 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
 
 		if (e.getSource() == btnApply) {
 			this.applyLoads();
+			
 		} else if (e.getSource() == btnClearLoads) {
 			clearLoads();
+			
 		} else if (e.getSource() == btnOk) {
 			this.applyLoads();
 			this.optionButton = OK_OPTION;
 			this.setVisible(false);
-			this.dispose(); 			
+			this.dispose(); 	
+			
 		} else {
 			this.optionButton = CANCEL_OPTION;
 			this.setVisible(false);
@@ -352,7 +357,7 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
 					Double value = ((Double) tableNodalLoads.getModel().getValueAt(i, col));
 					dpv.addPointValue(value);
 				}
-
+    	    	
 				for (int k = 0; k < nodeList.size(); k++) {
 					Vertex no = nodeList.get(k);
 					currentLoading.setNodalValues(no, dpv);
@@ -462,33 +467,6 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
 			}
 			return false;
 		}
-//			if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg1"))) { // Viga
-//				// Only Fy, Mz
-//				return c == 3 || c == 7;
-//			} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg2"))) { // Pórtico Plano
-//				// Only Fx, Fy, Mz
-//				return c == 2 || c == 3 || c == 7;
-//			} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg3"))) { // Treliça Plana
-//				// Only Fx, Fy
-//				return c == 2 || c == 3;
-//			} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg4"))) { // Grelha
-//				// Only Fy, Mx, Mz
-//				return c == 3 || c == 5 || c == 7;
-//			} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg5"))) { // Pórtico Espacial
-//				// Only Fx, Fy, Fz, Mx, My, Mz
-//				return c == 2 || c == 3 || c == 4 || c == 5 || c == 6 || c == 7;
-//			} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg6"))) { // Treliça Espacial
-//				// Only Fx, Fy, Fz
-//				return c == 2 || c == 3 || c == 4;
-//			} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg7"))) { // Estado Plano de Tensão
-//			   // Only Fx, Fy
-//				return c == 2 || c == 3;
-//			} else if (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg8"))) { // Estado Plano de Deformação
-//				   // Only Fx, Fy
-//				return c == 2 || c == 3;				
-//			}
-//			return false;
-//		}
 
 		/** {@inheritDoc} */
 		public void setValueAt(Object value, int row, int col) {

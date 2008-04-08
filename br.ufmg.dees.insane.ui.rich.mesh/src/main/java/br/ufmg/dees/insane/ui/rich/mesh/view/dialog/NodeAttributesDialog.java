@@ -58,6 +58,8 @@ import javax.swing.event.ChangeListener;
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.BFSKirchhoffPlate;
 import br.ufmg.dees.insane.analysisModel.CowperKirchhoffPlate;
+import br.ufmg.dees.insane.analysisModel.KirchhoffPlate;
+import br.ufmg.dees.insane.analysisModel.ReissnerMindlinPlate;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
@@ -259,6 +261,19 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 	/** Initializes all fields. */
 	private void initFields() {
 
+//      The values listed bellow is defined to each Analysis Model at
+//	    br.ufmg.dees.insane.model.prep.mesh.analysis
+//	
+//		nodeAttrField[0] = Dx
+//		nodeAttrField[1] = Dy
+//		nodeAttrField[2] = Dz
+//		nodeAttrField[3] = Rx
+//		nodeAttrField[4] = Ry
+//		nodeAttrField[5] = Rz
+//		nodeAttrField[6] = Wxx
+//		nodeAttrField[7] = Wxy
+//		nodeAttrField[8] = Wyy
+
 		this.setTitle(bundle.getString("dlgNodeAttr_msg0"));
 
 		// ---------------------------------------------------------------------
@@ -278,11 +293,17 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 			restraintRrx.setSelected(bpv.getBooleanPointValue(3));
 			restraintRry.setSelected(bpv.getBooleanPointValue(4));
 			restraintRrz.setSelected(bpv.getBooleanPointValue(5));
-		
 			wxx = bpv.getBooleanPointValue(6);
 			wxy = bpv.getBooleanPointValue(7);
 			wyy = bpv.getBooleanPointValue(8);
 			
+			// Verifying the plates and changing the attributes
+			if ((gAnalysisModel instanceof ReissnerMindlinPlate) 
+			 || (gAnalysisModel instanceof KirchhoffPlate)) {
+				restraintRrx.setSelected(bpv.getBooleanPointValue(4));
+				restraintRry.setSelected(bpv.getBooleanPointValue(3));
+			}
+
 			this.setButtonBendText();
 		}
 
@@ -960,6 +981,13 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 				rrx = restraintRrx.isSelected();
 				rry = restraintRry.isSelected();
 				rrz = restraintRrz.isSelected();
+				
+				// Verifying the plates and changing the attributes
+				if ((gAnalysisModel instanceof ReissnerMindlinPlate) 
+				 || (gAnalysisModel instanceof KirchhoffPlate)) {
+					rrx = restraintRry.isSelected();
+					rry = restraintRrx.isSelected();
+				}
 
 				angX = Double.valueOf(this.txtfAngleX.getText());
 				angY = Double.valueOf(this.txtfAngleY.getText());

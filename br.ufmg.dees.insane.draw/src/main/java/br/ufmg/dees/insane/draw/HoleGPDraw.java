@@ -65,7 +65,7 @@ public class HoleGPDraw extends Draw {
 	@Override
 	public void draw(Graphics2D g2) {
 		if (isSelected()) {
-			Color color = Color.YELLOW;
+			Color color = this.getGeneralVisualizable().getSelectColor();
 			float red = (color.getRed() / 255f);
 			float green = (color.getGreen() / 255f);
 			float blue = (color.getBlue() / 255f);

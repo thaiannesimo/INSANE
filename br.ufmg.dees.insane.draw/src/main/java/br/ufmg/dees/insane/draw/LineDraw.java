@@ -152,7 +152,7 @@ public class LineDraw extends Draw {
 		Color currentColor = g2.getColor();
 		if (isSelected()) {
 			g2.setStroke(new BasicStroke(this.width + 2, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-			g2.setColor(Color.YELLOW);
+			g2.setColor(this.getGeneralVisualizable().getSelectColor());
 			g2.draw(new Line2D.Double(x1, y1, x2, y2));
 		}
 		g2.setColor(currentColor);

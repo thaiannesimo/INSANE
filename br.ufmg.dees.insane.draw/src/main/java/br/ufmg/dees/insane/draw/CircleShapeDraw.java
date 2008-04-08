@@ -101,7 +101,7 @@ public class CircleShapeDraw extends Draw {
 		Color currentColor = g2.getColor();
 
 		if (isSelected()) {
-			g2.setColor(new Color(255, 0, 0));
+			g2.setColor(this.getGeneralVisualizable().getSelectColor());
 			g2.draw(new Ellipse2D.Double(x, y, w, h));
 		}
 
