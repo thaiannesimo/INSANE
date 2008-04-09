@@ -117,5 +117,4 @@ public final class MatrixPanel {
 	public void setCells(Component[][] cells) {
 		this.cells = cells;
 	}
-	
 }
