@@ -98,7 +98,7 @@ public class BoundaryDraw extends Draw {
             shape.addPoint(p.x, p.y);
         }
 		g2.setStroke(new BasicStroke(lineWidth, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-		g2.setColor(this.getGeneralVisualizable().getSelectColor());
+		g2.setColor(this.getSelectColor());
 		g2.draw(shape);
     }
 

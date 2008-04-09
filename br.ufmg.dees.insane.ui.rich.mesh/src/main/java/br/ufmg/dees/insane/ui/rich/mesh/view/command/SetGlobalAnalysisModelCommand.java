@@ -139,7 +139,14 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 			GlobalAnalysisModelDialog dlg = new GlobalAnalysisModelDialog(intFrame);
 
 			if (dlg.getOptionButton() == 0) {
-				meshModel.setGlobalAnalysisModel(dlg.getAnalysisModel());
+				String gAnlType = dlg.getAnalysisModel();
+				
+				if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg1001"))) {
+					// Timoshenko Space Frame
+					meshModel.setGlobalAnalysisModel(bundle.getString("dlgAnalysis_msg11"));
+				} else {
+					meshModel.setGlobalAnalysisModel(gAnlType);
+				}
 				meshModel.getAnalysisModelsList().add(dlg.getAnalysisModel());
 
 				problemDriver = "";
@@ -147,7 +154,6 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 				elementShape = "";
 				dofLabels = new StringPointValues();
 				
-				String gAnlType = dlg.getAnalysisModel();
 				this.initVariables(gAnlType);
 
 				
@@ -185,8 +191,6 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 				// Setting the analysis model to each face
 				for (int i = 0; i < meshPlnSub.getFaceList().size(); i++) {
 					Face face = meshPlnSub.getFaceList().get(i);
-					face.setValue("ELEMENT", elementType);
-					face.setValue("ANALYSISMODEL", gAnlType);
 					face.setValue("CONSTMODEL", bundle.getString("dlgMaterial_msg15"));
 					
 					if (!elementShape.equalsIgnoreCase("NULL")) {
@@ -197,6 +201,25 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 					
 					face.setValue("PROBLEMDRIVER", problemDriver);
 					face.setValue("CROSSSECTION", bundle.getString("dlgCrossSec_msg26")); // Nenhuma
+					
+					
+					if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg1001"))) {
+						
+						String faceType = (String) face.getValue("FACETYPE"); 
+						
+						if (faceType.equalsIgnoreCase("AREA")) {
+							// Reissner Mindlin Thick Plate
+							face.setValue("ANALYSISMODEL", (bundle.getString("dlgAnalysis_msg12")));
+							face.setValue("ELEMENT", "ParametricElement");
+						} else {
+							// Timoshenko Space Frame
+							face.setValue("ANALYSISMODEL", (bundle.getString("dlgAnalysis_msg11")));
+							face.setValue("ELEMENT", elementType);
+						}
+					} else {
+						face.setValue("ANALYSISMODEL", gAnlType);
+						face.setValue("ELEMENT", elementType);
+					}
 				}
 
 				meshModel.setHasAttributes(true);
@@ -506,9 +529,13 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg1001"))) { // [101] Framed + Plane
 			dofLabels.addPointValue("Dx");
 			dofLabels.addPointValue("Dy");
-			elementType = "NULL";
-			elementShape = "NULL";
-			problemDriver = "NULL";
+			dofLabels.addPointValue("Dz");
+			dofLabels.addPointValue("Rx");
+			dofLabels.addPointValue("Ry");
+			dofLabels.addPointValue("Rz");
+			elementType = "BarElement";
+			elementShape = "NULL"; // L2, L3, L4, Q4, Q8, Q9, T3, T6, T10
+			problemDriver = "Parametric";
 			intFrame.enableLoadButtons(true);
 		}
 	}

@@ -126,7 +126,7 @@ public class MeshAnalysisModel {
 		anModelList.add(bundle.getString("dlgAnalysis_msg30")); // [29] Micropolar Continua Plane Stress
 		anModelList.add(bundle.getString("dlgAnalysis_msg31")); // [30] Micropolar Continua Plane Strain
 		
-		anModelList.add(bundle.getString("dlgAnalysis_msg1001")); // [] Framed + Plane
+		anModelList.add(bundle.getString("dlgAnalysis_msg1001")); // [101] Framed + Plane
 		
 		
 		return anModelList;

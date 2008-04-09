@@ -283,9 +283,9 @@ public class MarkDraw extends Draw {
 
 		if (isSelected()) {
 			g2.setStroke(new BasicStroke((float) 0.75, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-			g2.setColor(this.getGeneralVisualizable().getSelectColor());
+			g2.setColor(this.getSelectColor());
 			g2.draw(getBounds());
-			g2.setColor(this.getGeneralVisualizable().getSelectColor());
+			g2.setColor(this.getSelectColor());
 			g2.fill(getBounds());
 		}
 		g2.setStroke(currentStroke);

@@ -462,6 +462,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgColors_msg8",  " Id Faces"},
 		{"dlgColors_msg9",  " Drawing Area"},
 		{"dlgColors_msg10", " Grid"},
+		{"dlgColors_msg11", " Selections"},
 
 
 
@@ -853,12 +854,12 @@ public class UiRichPrep extends ListResourceBundle {
 		
 		
 		// Processor Dialog Solution List
-		{"dlgSolution_msg0", "Solution Type"},
+		{"dlgSolution_msg0", "Categoria"},
 
 		{"dlgSolution_msg1", "Linear Static Analisys"},
-		{"dlgSolution_msg2", "Physicall Non-Linear Analysis"},
-		{"dlgSolution_msg3", "Static Geometrically Non-Linear Analysis"},
-		{"dlgSolution_msg4", "Dynamic Linear Anbalysis"},
+		{"dlgSolution_msg2", "Physically Non-Linear Static Analysis"},
+		{"dlgSolution_msg3", "Geometrically Non-Linear Static Analysis"},
+		{"dlgSolution_msg4", "Dynamic Linear Analysis"},
 		{"dlgSolution_msg5", "Dynamic Geometrically Non-Linear Analysis"},
 		
 	    {"dlgSolution_msg6",  "Load Control"},
@@ -870,16 +871,18 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgSolution_msg12", "Initialy Orthogonal Arc Length Control"},
 		{"dlgSolution_msg13", "Iteratively Orthogonal Arc Length Control"},
 		
-		{"dlgSolution_msg101", "Arc Length Control"},
-		{"dlgSolution_msg102", "Frequencies and Vibration Modes"},
-		{"dlgSolution_msg103", "Time History"},
-		
 		{"dlgSolution_msg14", "Modal Vibration"},
 		{"dlgSolution_msg15", "Displacement Superposition"},
 		{"dlgSolution_msg16", "Aceleration Superposition"},
 		{"dlgSolution_msg17", "Newmark-Betha"},
 		{"dlgSolution_msg18", "Wilson-Theta"},
 		{"dlgSolution_msg19", "Central Difference"},
+		
+		{"dlgSolution_msg101", "Arc Length Control"},
+		{"dlgSolution_msg102", "Frequencies and Vibration Modes"},
+		{"dlgSolution_msg103", "Time History"},
+		
+		{"dlgSolution_msg104", "Par\u00e2metros"},
 
 		
 		// Framed Attributes Dialog

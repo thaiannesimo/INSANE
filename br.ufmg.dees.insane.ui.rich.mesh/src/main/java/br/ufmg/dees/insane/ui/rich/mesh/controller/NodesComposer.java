@@ -131,6 +131,7 @@ public class NodesComposer implements Composable {
 				mark.setLabelOn(false);
 			}
 			mark.setMarkColor(vertexViewState.getColor());
+			mark.setSelectColor(this.view.getViewState().getGeneralVisualizable().getSelectColor());
 			mark.draw(g);
 
 			if (view.getController().getSelection().contains(mark.getRepresents())) {

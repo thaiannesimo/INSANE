@@ -234,7 +234,7 @@ public class QuadCurveDraw extends Draw {
 
 		if (isSelected()) {
 			g2.setStroke(new BasicStroke(this.width + 2, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-			g2.setColor(this.getGeneralVisualizable().getSelectColor());
+			g2.setColor(this.getSelectColor());
 			g2.draw(new QuadCurve2D.Double(x1, y1, cx, cy, x2, y2));
 		}
 

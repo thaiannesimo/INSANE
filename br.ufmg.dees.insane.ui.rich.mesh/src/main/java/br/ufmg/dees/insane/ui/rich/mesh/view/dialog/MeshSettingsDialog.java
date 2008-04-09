@@ -80,15 +80,21 @@ public class MeshSettingsDialog extends JDialog implements ActionListener {
 	private JLabel					lblFontF			= null;
 	private JLabel					lblFillType			= null;
 	private JLabel					lblSizeV			= null;
-	private JComboBox				cmb_fillType;
+	private JComboBox				cmbFillType;
 	private Container				container;
 	private InternalInterface		intFrame;
 	private PrepViewState			state;
-	private static final Dimension	DimPanel			= new Dimension(170, 70);
+	private static final Dimension	dimPanel = new Dimension(170, 70);
 	private ResourceBundle			bundle;
+
 
 // ****************************************************************************
 
+	
+	/**
+	 * Default constructor.
+	 * @param parent The InternalInterface
+	 */
 	public MeshSettingsDialog(JInternalFrame parent) {
 		this.intFrame = (InternalInterface) parent;
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
@@ -111,12 +117,15 @@ public class MeshSettingsDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
+	/**
+	 *  Initialize the components.
+	 */
 	public void initialize() {
 		// ComboBox
-		cmb_fillType = new JComboBox();
-		cmb_fillType.addItem(bundle.getString("dlgVEF_msg8"));
-		cmb_fillType.addItem(bundle.getString("dlgVEF_msg9"));
-		cmb_fillType.addItem(bundle.getString("dlgVEF_msg10"));
+		cmbFillType = new JComboBox();
+		cmbFillType.addItem(bundle.getString("dlgVEF_msg8"));
+		cmbFillType.addItem(bundle.getString("dlgVEF_msg9"));
+		cmbFillType.addItem(bundle.getString("dlgVEF_msg10"));
 
 		int selIndex = 1;
 		String fillType = state.getFaceVisualizable().getFillType();
@@ -130,10 +139,10 @@ public class MeshSettingsDialog extends JDialog implements ActionListener {
 			selIndex = 2;
 		}
 
-		cmb_fillType.setSelectedIndex(selIndex);
+		cmbFillType.setSelectedIndex(selIndex);
 
-		cmb_fillType.setPreferredSize(new Dimension(75, 20));
-		cmb_fillType.add(new Container());
+		cmbFillType.setPreferredSize(new Dimension(75, 20));
+		cmbFillType.add(new Container());
 
 		// ----------------------------------------------------------------------
 		// CheckBox
@@ -206,7 +215,7 @@ public class MeshSettingsDialog extends JDialog implements ActionListener {
 		btnColorF.setPreferredSize(new Dimension(70, 20));
 		btnColorF.setBackground(state.getFaceVisualizable().getColor());
 		btnColorF.addActionListener(this);
-
+		
 		// ----------------------------------------------------------------------
 		// TextFields
 		int w1 = 30;
@@ -299,7 +308,7 @@ public class MeshSettingsDialog extends JDialog implements ActionListener {
 		JPanel panelVertex = new JPanel();
 		panelVertex.setLayout(new BoxLayout(panelVertex, BoxLayout.Y_AXIS));
 		panelVertex.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgVEF_msg1")));
-		panelVertex.setPreferredSize(DimPanel);
+		panelVertex.setPreferredSize(dimPanel);
 
 		FlowLayout flow1 = new FlowLayout();
 		flow1.setAlignment(FlowLayout.LEFT);
@@ -344,7 +353,7 @@ public class MeshSettingsDialog extends JDialog implements ActionListener {
 		JPanel panelEdge = new JPanel();
 		panelEdge.setLayout(new BoxLayout(panelEdge, BoxLayout.Y_AXIS));
 		panelEdge.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgVEF_msg2")));
-		panelEdge.setPreferredSize(DimPanel);
+		panelEdge.setPreferredSize(dimPanel);
 
 		FlowLayout flow2 = new FlowLayout();
 		flow2.setAlignment(FlowLayout.LEFT);
@@ -388,7 +397,7 @@ public class MeshSettingsDialog extends JDialog implements ActionListener {
 		JPanel panelFace = new JPanel();
 		panelFace.setLayout(new BoxLayout(panelFace, BoxLayout.Y_AXIS));
 		panelFace.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgVEF_msg3")));
-		panelFace.setPreferredSize(DimPanel);
+		panelFace.setPreferredSize(dimPanel);
 
 		FlowLayout flow3 = new FlowLayout();
 		flow3.setAlignment(FlowLayout.LEFT);
@@ -412,7 +421,7 @@ public class MeshSettingsDialog extends JDialog implements ActionListener {
 		JPanel pFaceRow4 = new JPanel();
 		pFaceRow4.setLayout(flow3);
 		pFaceRow4.add(lblFillType);
-		pFaceRow4.add(cmb_fillType);
+		pFaceRow4.add(cmbFillType);
 
 		JPanel pFaceRow5 = new JPanel();
 		pFaceRow5.setLayout(flow3);
@@ -484,7 +493,7 @@ public class MeshSettingsDialog extends JDialog implements ActionListener {
 			state.getFaceVisualizable().setColor(btnColorF.getBackground());
 			state.getFaceVisualizable().setLabelSize(Integer.valueOf(txtfFontF.getText()));
 
-			int selIndex = cmb_fillType.getSelectedIndex();
+			int selIndex = cmbFillType.getSelectedIndex();
 			if (selIndex == 0) {
 				state.getFaceVisualizable().setFillType("NONE");
 			}

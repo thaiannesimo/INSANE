@@ -201,6 +201,7 @@ public class GlobalAnalysisModelDialog extends JDialog implements ActionListener
 // [28] Solid
 // [29] Micropolar Continua Plane Stress
 // [30] Micropolar Continua Plane Strain
+// [101] Framed + Plane
 
     /** {@inheritDoc} */
     public void actionPerformed(ActionEvent e) {
@@ -247,7 +248,7 @@ public class GlobalAnalysisModelDialog extends JDialog implements ActionListener
 			    || (sel == 24) || (sel == 28) || (sel == 29) || (sel == 30)) {
 			    analysisGroup = 2; // Only Plane elements
 			
-		} else if (sel == 9) {
+		} else if (sel == 31) {
 			analysisGroup = 3; // Frame + Plane
 		}
 		

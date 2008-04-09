@@ -37,7 +37,6 @@ import java.util.ListIterator;
 import java.util.Vector;
 
 import br.ufmg.dees.insane.commons.view.IView;
-import br.ufmg.dees.insane.commons.visualizable.GeneralVisualizable;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
@@ -54,6 +53,7 @@ public abstract class Draw implements Drawable, Cloneable, Constants, Selectable
 	private byte labelStyle = Font.PLAIN;
 	private String labelFont = "Arial";
 	private Color labelColor = Color.RED;
+	private Color selectColor = Color.YELLOW;
 	private Object represents;
 	private Point location = new Point(0, 0);
 	private Point control = new Point(0, 0);
@@ -68,7 +68,6 @@ public abstract class Draw implements Drawable, Cloneable, Constants, Selectable
 	private int labelPosition = NORTH_EAST;
 	private boolean isCoordsOn = false;
 	private int coordsSize = 10;
-	private GeneralVisualizable generalVisualizable = new GeneralVisualizable();
 
 	/**
 	 * Constructor.
@@ -104,7 +103,7 @@ public abstract class Draw implements Drawable, Cloneable, Constants, Selectable
 		}
 		Color currentColor = g2.getColor();
 		if (isSelected()) {
-			g2.setColor(generalVisualizable.getSelectColor());
+			g2.setColor(selectColor);
 			Shape s = this.getRotatedBounds();
 			g2.draw(s);
 		}
@@ -524,16 +523,16 @@ public abstract class Draw implements Drawable, Cloneable, Constants, Selectable
 	}
 
 	/**
-	 * @return the generalVisualizable
+	 * @return the selectColor
 	 */
-	public GeneralVisualizable getGeneralVisualizable() {
-		return generalVisualizable;
+	public Color getSelectColor() {
+		return selectColor;
 	}
 
 	/**
-	 * @param generalVisualizable the generalVisualizable to set
+	 * @param selectColor the selectColor to set
 	 */
-	public void setGeneralVisualizable(GeneralVisualizable generalVisualizable) {
-		this.generalVisualizable = generalVisualizable;
+	public void setSelectColor(Color selectColor) {
+		this.selectColor = selectColor;
 	}	
 }

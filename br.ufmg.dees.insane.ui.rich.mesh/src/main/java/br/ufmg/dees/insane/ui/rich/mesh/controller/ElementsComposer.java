@@ -307,6 +307,7 @@ public class ElementsComposer implements Composable {
 				areaDraw.setFillType((byte) 3);
 			}
 
+			areaDraw.setSelectColor(this.view.getViewState().getGeneralVisualizable().getSelectColor());
 			areaDraw.draw(g);
 			
 			if (view.getController().getSelection().contains(face)) {
@@ -355,6 +356,7 @@ public class ElementsComposer implements Composable {
 			LineDraw drawLine = (LineDraw) lns.next();
 			drawLine.setColor(this.edgeViewState.getColor());
 			drawLine.setWidth(this.edgeViewState.getWidth());
+			drawLine.setSelectColor(this.view.getViewState().getGeneralVisualizable().getSelectColor());
 			drawLine.draw(g);
 			if (view.getController().getSelection().contains(drawLine.getRepresents())) {
 				drawLine.setSelected(true);
@@ -367,6 +369,7 @@ public class ElementsComposer implements Composable {
 			drawQuad = (QuadCurveDraw) qds.next();
 			drawQuad.setColor(this.edgeViewState.getColor());
 			drawQuad.setWidth(this.edgeViewState.getWidth());
+			drawQuad.setSelectColor(this.view.getViewState().getGeneralVisualizable().getSelectColor());
 			drawQuad.draw(g);
 			if (view.getController().getSelection().contains(drawQuad.getRepresents())) {
 				drawQuad.setSelected(true);
@@ -379,6 +382,7 @@ public class ElementsComposer implements Composable {
 			drawCubic = (CubicCurveDraw) cbs.next();
 			drawCubic.setColor(this.edgeViewState.getColor());
 			drawCubic.setWidth(this.edgeViewState.getWidth());
+			drawCubic.setSelectColor(this.view.getViewState().getGeneralVisualizable().getSelectColor());
 			drawCubic.draw(g);
 			if (view.getController().getSelection().contains(drawCubic.getRepresents())) {
 				drawCubic.setSelected(true);
@@ -391,6 +395,7 @@ public class ElementsComposer implements Composable {
 			drawCircle = (CircleDraw) cir.next();
 			drawCircle.setColor(this.edgeViewState.getColor());
 			drawCircle.setWidth(this.edgeViewState.getWidth());
+			drawCircle.setSelectColor(this.view.getViewState().getGeneralVisualizable().getSelectColor());
 			drawCircle.draw(g);
 			if (view.getController().getSelection().contains(drawCircle.getRepresents())) {
 				drawCircle.setSelected(true);
@@ -403,6 +408,7 @@ public class ElementsComposer implements Composable {
 			drawArc = (ArcDraw) arc.next();
 			drawArc.setColor(this.edgeViewState.getColor());
 			drawArc.setWidth(this.edgeViewState.getWidth());
+			drawArc.setSelectColor(this.view.getViewState().getGeneralVisualizable().getSelectColor());
 			drawArc.draw(g);
 			if (view.getController().getSelection().contains(drawArc.getRepresents())) {
 				drawArc.setSelected(true);
@@ -427,6 +433,7 @@ public class ElementsComposer implements Composable {
 			areaDraw.setFaceColor(faceViewState.getOpenFaceColor());
 			areaDraw.setFillColor(faceViewState.getOpenFaceColor());
 			areaDraw.setLineWidth(edgeViewState.getWidth());
+			areaDraw.setSelectColor(this.view.getViewState().getGeneralVisualizable().getSelectColor());
 			areaDraw.draw(g);
 			
 			if (view.getController().getSelection().contains(face)) {
@@ -563,24 +570,28 @@ public class ElementsComposer implements Composable {
 				QuadCurveDraw cdr = (QuadCurveDraw) curveDraw;
 				cdr.setColor(color);
 				cdr.setWidth(width);
+				cdr.setSelectColor(this.view.getViewState().getGeneralVisualizable().getSelectColor());
 				cdr.draw(g);
 			
 			} else if (curveDraw instanceof CubicCurveDraw) {
 				CubicCurveDraw cdr = (CubicCurveDraw) curveDraw;
 				cdr.setColor(color);
 				cdr.setWidth(width);
+				cdr.setSelectColor(this.view.getViewState().getGeneralVisualizable().getSelectColor());
 				cdr.draw(g);
 			
 			} else if (curveDraw instanceof CircleDraw) {
 				CircleDraw cdr = (CircleDraw) curveDraw;
 				cdr.setColor(color);
 				cdr.setWidth(width);
+				cdr.setSelectColor(this.view.getViewState().getGeneralVisualizable().getSelectColor());
 				cdr.draw(g);
 			
 			} else if (curveDraw instanceof ArcDraw) {
 				ArcDraw cdr = (ArcDraw) curveDraw;
 				cdr.setColor(color);
 				cdr.setWidth(width);
+				cdr.setSelectColor(this.view.getViewState().getGeneralVisualizable().getSelectColor());
 				cdr.draw(g);
 			}
 		}

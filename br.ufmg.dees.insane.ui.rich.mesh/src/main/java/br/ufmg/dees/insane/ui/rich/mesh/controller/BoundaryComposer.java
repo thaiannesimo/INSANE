@@ -109,6 +109,7 @@ public class BoundaryComposer implements Composable {
 			BoundaryGPDraw bDraw = (BoundaryGPDraw) itr.next();
 			bDraw.setColor(bondaryVisualizable.getColor());
 			bDraw.setLineWidth(bondaryVisualizable.getWidth());
+			bDraw.setSelectColor(this.view.getViewState().getGeneralVisualizable().getSelectColor());
 			bDraw.draw(g);
 			if (view.getController().getSelection().contains(bDraw.getRepresents())) {
 				bDraw.setSelected(true);
