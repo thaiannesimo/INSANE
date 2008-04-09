@@ -24,23 +24,18 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 
-package br.ufmg.dees.insane.ui.rich.learn.view.element_command;
-
-import java.util.ResourceBundle;
+package br.ufmg.dees.insane.ui.rich.learn.view.command;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.ui.rich.learn.controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
-import br.ufmg.dees.insane.ui.rich.learn.view.dialog.ElementCompleteForcesDialog;
-import br.ufmg.dees.insane.ui.rich.learn.view.dialog.ErrorDialog;
 
 /**
- * ElementCompleteForcesCommand is a class responsible to create a dialog with element complete forces matrix.
+ * RemovePointsSelectionCommand is a command for removing points from selection.
  * @author Fernandez, Luiz Henrique & Pitangueira, Roque
  * @since January 2008
  */	
-public class ElementCompleteForcesCommand implements Command {
+public class RemoveSelectionCommand implements Command {
 
 	private InternalInterfaceLearn parent;
 	
@@ -48,38 +43,24 @@ public class ElementCompleteForcesCommand implements Command {
 	 * The Constructor method for this class.
 	 * @param parent A Internal Interface Learn.
 	 */
-    public ElementCompleteForcesCommand(InternalInterfaceLearn parent) {
-        this.parent = parent;
-    }
+	public RemoveSelectionCommand(InternalInterfaceLearn parent) {
+		this.parent = parent;
+	}    
 
 	/** {@inheritDoc} */
-    public void execute() {
+	public void execute() {
 		this.parent = (InternalInterfaceLearn) parent.getOwner().getDesktop().getSelectedFrame();
-		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
+		((LearnController) parent.getView().getController()).deSelectAllElements();
+		((LearnController) parent.getView().getController()).deSelectAllPoints();
 		
-		if (((LearnController) parent.getView().getController()).getElementsSelection().size() > 0) {
-			try {
-				ElementCompleteForcesDialog dlg = new ElementCompleteForcesDialog(parent);
-				if (dlg.getNumberOfTabs() > 0) {
-					dlg.showDialog();
-				} else {
-					((InsaneInterface) parent.getOwner()).getStatusBar().addText(bundle.getString("uiMsgNoPointsOnSelectedElements"));
-				}
-			} catch (OutOfMemoryError e) {
-				ErrorDialog dlg = new ErrorDialog(parent);
-				dlg.execute();
-			}
-		} else {
-			((InsaneInterface) parent.getOwner()).getStatusBar().addText(bundle.getString("uiMsgNoSelectedElements"));
-		}
-		((InsaneInterface) parent.getOwner()).getStatusBar().addText(bundle.getString("uiMsgCommand"));
+		parent.getView().getDrawingArea().repaint();
+	}
+	
+	/** {@inheritDoc} */
+	public void undo() {
 	}
 
 	/** {@inheritDoc} */
-    public void undo() {
-    }
-
-	/** {@inheritDoc} */
-    public void redo() {
-    }
-}
+	public void redo() {
+	}
+} 

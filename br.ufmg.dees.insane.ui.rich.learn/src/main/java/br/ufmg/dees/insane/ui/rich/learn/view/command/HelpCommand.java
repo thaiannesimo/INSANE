@@ -51,7 +51,7 @@ public class HelpCommand implements Command {
 	public void execute() {
 		try {
 			Desktop desktop = Desktop.getDesktop();
-			desktop.browse(ClassLoader.getSystemResource("docbook/learnHelp/LearnHelp.html").toURI());
+			desktop.browse(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Zoom16.gif").toURI());
 		} catch (IOException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();

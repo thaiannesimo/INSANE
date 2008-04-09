@@ -31,18 +31,30 @@ import java.util.ListIterator;
 
 import br.ufmg.dees.insane.model.femModel.element.Element;
 
+/**
+ * InteractiveData is a class that contains information about the interaction with the user.
+ * @author Fernandez, Luiz Henrique & Pitangueira, Roque
+ * @since January 2008
+ */
 public class InteractiveData {
 	
 	private LearnModel learnModel;
 	private ModelValues modelValues;
 	private HashMap<Element, ElementValues> elementMap = new HashMap<Element, ElementValues>();
 	
+	/**
+	 * Default constructor.
+	 * @param learnModel The learnModel
+	 */
 	public InteractiveData(LearnModel learnModel) {
 		this.learnModel = learnModel;
 		modelValues = new ModelValues(learnModel);
 		initElementMap();
 	}
 	
+	/**
+	 * Initializes the map of elements.
+	 */
 	private void initElementMap() {
 		ListIterator<Element> elmIt = learnModel.getFemModel().getElementsList().listIterator();
 		while (elmIt.hasNext()) {
@@ -51,14 +63,26 @@ public class InteractiveData {
 		}
 	}
 	
+	/**
+	 * Return the elementMap.get(element).
+	 * @param element The element
+	 * @return elementMap.get(element) The elementMap.get(element)
+	 */
 	public ElementValues getElementValues(Element element) {
 		return  elementMap.get(element);
 	}
 	
-	public ModelValues getModelValues(){
+	/**
+	 * Return the view state.
+	 * @return viewState The view state
+	 */
+	public ModelValues getModelValues() {
 		return modelValues;
 	}
 	
+	/**
+	 * Update the interactive data about equations.
+	 */
 	public void updateEquations() {
 		ListIterator<Element> elmIt = learnModel.getFemModel().getElementsList().listIterator();
 		while (elmIt.hasNext()) {

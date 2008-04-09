@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.ui.rich.learn.view.command;
 
+import java.awt.Color;
 import java.awt.Cursor;
 
 import br.ufmg.dees.insane.commons.command.Command;
@@ -58,10 +59,21 @@ public class SetSelectPointsCommand implements Command {
     	parent.getView().getViewState().getFaceVisualizable().setSelectable(false);
     	((LearnViewState) parent.getView().getViewState()).getPointVisualizable().setSelectable(true);
     	
+    	setButtonsColor();
+    	
 		parent.getView().getDrawingArea().setCursor(new Cursor(Cursor.DEFAULT_CURSOR));
 		parent.getView().getDrawingArea().setRightClickedCommand(new CancelCommand(parent));
 		parent.getView().getDrawingArea().setClickedCommand(new SelectCommand(parent));
 	}
+    
+    /**
+     * The method that sets button's color.
+     */
+    private void setButtonsColor() {
+    	InternalInterfaceLearn.getBtnAddPoints().setBackground(new Color(238, 238, 238));
+    	InternalInterfaceLearn.getBtnSelectElements().setBackground(new Color(238, 238, 238));
+    	InternalInterfaceLearn.getBtnSelectPoints().setBackground(new Color(204, 255, 204));
+    }
 
 	/** {@inheritDoc} */
     public void undo() {

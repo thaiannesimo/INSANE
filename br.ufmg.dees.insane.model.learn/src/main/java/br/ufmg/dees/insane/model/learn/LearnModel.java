@@ -41,15 +41,27 @@ public class LearnModel implements Serializable {
 	private FemModel femModel;
 	private InteractiveData interactiveData;
 	
+	/**
+	 * The Constructor method for this class.
+	 * @param femModel The femModel
+	 */
 	public LearnModel(FemModel femModel) {
 		this.femModel = femModel;
 		this.interactiveData = new InteractiveData(this);
 	}
 	
+	/**
+	 * Return the femModel.
+	 * @return femModel The femModel
+	 */
 	public FemModel getFemModel() {
 		return femModel;
 	}
 	
+	/**
+	 * Return the interactiveData.
+	 * @return interactiveData The interactiveData
+	 */
 	public InteractiveData getInteractiveData() {
 		return interactiveData;
 	}

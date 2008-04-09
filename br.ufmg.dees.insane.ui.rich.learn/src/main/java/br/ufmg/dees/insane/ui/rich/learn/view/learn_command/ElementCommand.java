@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.ui.rich.learn.view.learn_command;
 
+import java.awt.Color;
 import java.util.ResourceBundle;
 
 import br.ufmg.dees.insane.commons.command.Command;
@@ -54,6 +55,8 @@ public class ElementCommand implements Command, Cloneable {
 		this.parent = (InternalInterfaceLearn) parent.getOwner().getDesktop().getSelectedFrame();
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
     	
+		setButtonsColor();
+		
     	parent.clearWestToolBarList();
     	parent.setWestToolBarList(parent.getToolBarDisplacements());
     	parent.setWestToolBarList(parent.getToolBarStrainXDisplacements());
@@ -64,6 +67,16 @@ public class ElementCommand implements Command, Cloneable {
 		parent.getView().getDrawingArea().repaint();
     	((InsaneInterface) parent.getOwner()).getStatusBar().addText(bundle.getString("uiMsgCommand"));
 	}
+    
+    /**
+     * The method that sets button's color.
+     */
+    private void setButtonsColor() {
+    	InternalInterfaceLearn.getBtnElement().setBackground(new Color(204, 255, 204));
+    	InternalInterfaceLearn.getBtnEquations().setBackground(new Color(238, 238, 238));
+    	InternalInterfaceLearn.getBtnModel().setBackground(new Color(238, 238, 238));
+    	InternalInterfaceLearn.getBtnSolution().setBackground(new Color(238, 238, 238));
+    }
 
 	/** {@inheritDoc} */
     public void redo() {

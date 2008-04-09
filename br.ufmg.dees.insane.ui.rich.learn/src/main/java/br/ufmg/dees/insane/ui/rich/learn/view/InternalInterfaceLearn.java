@@ -27,7 +27,6 @@
 package br.ufmg.dees.insane.ui.rich.learn.view;
 
 import java.awt.BorderLayout;
-import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -91,9 +90,8 @@ import br.ufmg.dees.insane.ui.rich.learn.view.command.CancelCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.command.HelpCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.command.LoadCombinationCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.command.OpenLearnCommand;
-import br.ufmg.dees.insane.ui.rich.learn.view.command.RemoveElementsSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.command.RemovePointsCommand;
-import br.ufmg.dees.insane.ui.rich.learn.view.command.RemovePointsSelectionCommand;
+import br.ufmg.dees.insane.ui.rich.learn.view.command.RemoveSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.command.ReportCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.command.SaveFileAsCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.command.SaveFileCommand;
@@ -107,12 +105,10 @@ import br.ufmg.dees.insane.ui.rich.learn.view.command.SettingsCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.displacements_command.MatricialShapeCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.displacements_command.UCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.element_command.ElementCompleteEquivalentNodalForcesCommand;
-import br.ufmg.dees.insane.ui.rich.learn.view.element_command.ElementCompleteForcesCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.element_command.ElementCompleteNodalForcesCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.element_command.ElementCompleteStiffnessCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.element_command.ElementEquilibriumCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.element_command.ElementReducedEquivalentNodalForcesCommand;
-import br.ufmg.dees.insane.ui.rich.learn.view.element_command.ElementReducedForcesCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.element_command.ElementReducedNodalForcesCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.element_command.ElementReducedStiffnessCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.element_command.FrameElementLocalStiffnessCommand;
@@ -182,8 +178,6 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	private final Command elementReducedEquivalentNodalForcesCmd = new ElementReducedEquivalentNodalForcesCommand(this);
 	private final Command frameElementLocalStiffnessCmd = new FrameElementLocalStiffnessCommand(this);
 	private final Command frameElementTransformationMatrixCmd = new FrameElementTransformationMatrixCommand(this);
-	private final Command elementCompleteForcesCmd = new ElementCompleteForcesCommand(this);
-	private final Command elementReducedForcesCmd = new ElementReducedForcesCommand(this);
 
 	private final Command modelEquilibriumCmd = new ModelEquilibriumCommand(this);
 	private final Command modelCompleteStiffnessCmd = new ModelCompleteStiffnessCommand(this);
@@ -205,8 +199,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 
 	private final Command setSelectetPointsCmd = new SetSelectPointsCommand(this);
 	private final Command setSelectetElementsCmd = new SetSelectElementsCommand(this);
-	private final Command removePointsSelectionCmd = new RemovePointsSelectionCommand(this);
-	private final Command removeElementsSelectionCmd = new RemoveElementsSelectionCommand(this);
+	private final Command removeSelectionCmd = new RemoveSelectionCommand(this);
 
 	private final Command redrawCmd = new RedrawCommand(this);
 	private final Command zoomCmd = new ZoomCommand(this);
@@ -318,14 +311,13 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	private static CmdButton btnZoomPrevious = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomPrevious16.gif")));
 
 	private static JToolBar toolBarPoints = new JToolBar();
-	private static CmdButton btnAddPoints = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Point.gif")));
+	private static CmdButton btnAddPoints = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Point16.gif")));
 	private static CmdButton btnRemovePoints = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Delete16.gif")));
 
 	private static JToolBar toolBarSelection = new JToolBar();
-	private static CmdButton btnSelectPoints = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Point.gif")));
-	private static CmdButton btnSelectElements = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Face.gif")));
-	private static CmdButton btnRemovePointsSelection = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/PointDSelection.gif")));
-	private static CmdButton btnRemoveElementsSelection = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/FaceDSelection.gif")));
+	private static CmdButton btnSelectPoints = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionV16.gif")));
+	private static CmdButton btnSelectElements = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionF16.gif")));
+	private static CmdButton btnRemoveSelection = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionClear16.gif")));
 
 	private static JToolBar toolBarView = new JToolBar();
 	private static CmdButton btnXY = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Project-XY.gif")));
@@ -922,16 +914,6 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		itemReducedStiffness.removeListeners();
 		itemReducedStiffness.addActionListener(this);
 
-		menuElementEquilibrium.add(itemCompleteForces);
-		itemCompleteForces.setCommand(elementCompleteForcesCmd);
-		itemCompleteForces.removeListeners();
-		itemCompleteForces.addActionListener(this);
-
-		menuElementEquilibrium.add(itemReducedForces);
-		itemReducedForces.setCommand(elementReducedForcesCmd);
-		itemReducedForces.removeListeners();
-		itemReducedForces.addActionListener(this);
-
 		menuElementEquilibrium.addSeparator();
 
 		menuElementEquilibrium.add(itemTransformationMatrix);
@@ -1162,15 +1144,10 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		btnSelectElements.removeListeners();
 		btnSelectElements.addActionListener(this);
 
-		toolBarSelection.add(btnRemovePointsSelection);
-		btnRemovePointsSelection.setCommand(removePointsSelectionCmd);
-		btnRemovePointsSelection.removeListeners();
-		btnRemovePointsSelection.addActionListener(this);
-
-		toolBarSelection.add(btnRemoveElementsSelection);
-		btnRemoveElementsSelection.setCommand(removeElementsSelectionCmd);
-		btnRemoveElementsSelection.removeListeners();
-		btnRemoveElementsSelection.addActionListener(this);
+		toolBarSelection.add(btnRemoveSelection);
+		btnRemoveSelection.setCommand(removeSelectionCmd);
+		btnRemoveSelection.removeListeners();
+		btnRemoveSelection.addActionListener(this);
 
 		return toolBarSelection;
 	}
@@ -1721,7 +1698,63 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	public FemAssembler getFemAssembler() {
 		return femAssembler;
 	}
-
+	
+	/**
+	 * Return the btnEquations.
+	 * @return btnEquations
+	 */
+	public static CmdButton getBtnEquations() {
+		return btnEquations;
+	}
+	
+	/**
+	 * Return the btnElement.
+	 * @return btnElement
+	 */
+	public static CmdButton getBtnElement() {
+		return btnElement;
+	}
+	
+	/**
+	 * Return the btnModel.
+	 * @return btnModel
+	 */
+	public static CmdButton getBtnModel() {
+		return btnModel;
+	}
+	
+	/**
+	 * Return the btnSolution.
+	 * @return btnSolution
+	 */
+	public static CmdButton getBtnSolution() {
+		return btnSolution;
+	}
+	
+	/**
+	 * Return the btnAddPoints.
+	 * @return btnAddPoints
+	 */
+	public static CmdButton getBtnAddPoints() {
+		return btnAddPoints;
+	}
+	
+	/**
+	 * Return the btnSelectPoints.
+	 * @return btnSelectPoints
+	 */
+	public static CmdButton getBtnSelectPoints() {
+		return btnSelectPoints;
+	}
+	
+	/**
+	 * Return the btnSelectElements.
+	 * @return btnSelectElements
+	 */
+	public static CmdButton getBtnSelectElements() {
+		return btnSelectElements;
+	}
+	
 	/**
 	 * This class sets the necessary things to change between one or more Intenalframe.
 	 * @author Fernandez, Luiz Henrique & Pitangueira, Roque

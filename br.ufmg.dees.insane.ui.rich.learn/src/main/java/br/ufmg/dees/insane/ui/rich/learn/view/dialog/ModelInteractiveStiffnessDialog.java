@@ -34,6 +34,7 @@ import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.SwingConstants;
+import javax.swing.ToolTipManager;
 
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.dialogs.TabbedDialog;
@@ -103,6 +104,7 @@ public class ModelInteractiveStiffnessDialog {
 		for (int i = 0; i < kMatrix.getNumRow(); i++) {
 			for (int j = 0; j < kMatrix.getNumCol(); j++) {
 				kMatrixField[i][j] = new DecimalField(kMatrix.getElement(i, j), 7, formatNumber());
+				ToolTipManager.sharedInstance().setInitialDelay(0);
 				kMatrixField[i][j].setToolTipText("<HTML>" + toolTips[i][j] + "</HTML>");
 				kMatrixField[i][j].setBorder(BorderFactory.createEmptyBorder());
 				kMatrixField[i][j].setHorizontalAlignment(SwingConstants.CENTER);

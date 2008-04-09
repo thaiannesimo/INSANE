@@ -57,9 +57,10 @@ public class NodeByNodeEquationsCommand implements Command {
 		
 		if (((LearnController) parent.getView().getController()).getNodesSelection().size() > 0) {
 			parent.getFemAssembler().init(((LearnController) parent.getView().getController()).getNodesSelection());
+			parent.getLearnModel().getInteractiveData().updateEquations();
+			
 			parent.getView().getController().compose();
 			parent.getView().getDrawingArea().repaint();
-			parent.getLearnModel().getInteractiveData().updateEquations();
 			((InsaneInterface) parent.getOwner()).getStatusBar().addText(bundle.getString("uiMsgCommand"));
 		} else {
 			((InsaneInterface) parent.getOwner()).getStatusBar().addText(bundle.getString("uiMsgNoSelectedNodes"));

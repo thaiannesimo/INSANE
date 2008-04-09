@@ -34,20 +34,32 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.pointValues.IntPointValues;
 import br.ufmg.dees.insane.util.pointValues.PointValues;
 
+/**
+ * ModelValues is a class that contains information about the interaction with the user about the model.
+ * @author Fernandez, Luiz Henrique & Pitangueira, Roque
+ * @since January 2008
+ */
 public class ModelValues {
 
 	private LearnModel learnModel;
 	private ArrayList<Integer> equationsNumbers;
 	private ArrayList<Boolean> restraints;
 	private IVector displacementsVector;
-
+	
+	/**
+	 * Default constructor.
+	 * @param learnModel The learnModel
+	 */
 	public ModelValues(LearnModel learnModel) {
 		this.learnModel = learnModel;
 		initEquationsNumbers();
 		initRestraints();
 		initDisplacements();
 	}
-
+	
+	/**
+	 * Initializes the equations' number list. 
+	 */
 	public void initEquationsNumbers() {
 		equationsNumbers = new ArrayList<Integer>(learnModel.getFemModel().getNodesList().size() * learnModel.getFemModel().getNodesList().get(0).getNumberOfDegreesOfFreedom());
 		ListIterator<Node> nodesIt = learnModel.getFemModel().getNodesList().listIterator();
@@ -61,7 +73,10 @@ public class ModelValues {
 			}
 		}
 	}
-
+	
+	/**
+	 * Initializes the restraints list of booleans. 
+	 */
 	public void initRestraints() {
 		restraints = new ArrayList<Boolean>();
 		for (int i = 0; i < learnModel.getFemModel().getNodesList().size() * learnModel.getFemModel().getNodesList().get(0).getNumberOfDegreesOfFreedom(); i++) {
@@ -101,7 +116,10 @@ public class ModelValues {
 			}
 		}
 	}
-
+	
+	/**
+	 * Initializes the diplacement's matrix. 
+	 */
 	public void initDisplacements() {
 		displacementsVector = new IVector(learnModel.getFemModel().getNodesList().size() * learnModel.getFemModel().getNodesList().get(0).getNumberOfDegreesOfFreedom());
 		displacementsVector.zero();
@@ -116,19 +134,35 @@ public class ModelValues {
 			}
 		}
 	}
-
+	
+	/**
+	 * Return the equationsNumbers.
+	 * @return equationsNumbers The equationsNumbers
+	 */
 	public ArrayList<Integer> getEquationsNumbers() {
 		return equationsNumbers;
 	}
-
+	
+	/**
+	 * Return the restraints.
+	 * @return restraints The restraints
+	 */
 	public ArrayList<Boolean> getRestraints() {
 		return restraints;
 	}
-
+	
+	/**
+	 * Set the displacementsVector.
+	 * @param displacementsVector The displacementsVector
+	 */
 	public void setDisplacementsVector(IVector displacementsVector) {
 		this.displacementsVector = displacementsVector;
 	}
-
+	
+	/**
+	 * Return the displacementsVector.
+	 * @return displacementsVector The displacementsVector
+	 */
 	public IVector getDisplacementsVector() {
 		return displacementsVector;
 	}

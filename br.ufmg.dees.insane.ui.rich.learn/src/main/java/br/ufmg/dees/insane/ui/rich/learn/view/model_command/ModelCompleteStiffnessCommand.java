@@ -29,7 +29,6 @@ package br.ufmg.dees.insane.ui.rich.learn.view.model_command;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
 import br.ufmg.dees.insane.ui.rich.learn.view.dialog.ErrorDialog;
-import br.ufmg.dees.insane.ui.rich.learn.view.dialog.ModelCompleteStiffnessDialog;
 import br.ufmg.dees.insane.ui.rich.learn.view.dialog.ModelInteractiveStiffnessDialog;
 
 /**

@@ -37,6 +37,11 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.pointValues.IntPointValues;
 import br.ufmg.dees.insane.util.pointValues.PointValues;
 
+/**
+ * ElementValues is a class that contains information about the interaction with the user about the elements.
+ * @author Fernandez, Luiz Henrique & Pitangueira, Roque
+ * @since January 2008
+ */
 public class ElementValues {
 
 	private final Element element;
@@ -44,7 +49,11 @@ public class ElementValues {
 	private ArrayList<Integer> equationsNumbers;
 	private ArrayList<Boolean> restraints;
 	private IVector displacementsVector;
-
+	
+	/**
+	 * Default constructor.
+	 * @param element The element
+	 */
 	public ElementValues(Element element) {
 		this.element = element;
 		initEquationsNumbers();
@@ -52,6 +61,9 @@ public class ElementValues {
 		initDisplacements();
 	}
 	
+	/**
+	 * Initializes the equations' number list. 
+	 */
 	public void initEquationsNumbers() {
 		equationsNumbers = new ArrayList<Integer>(element.getIncidence().size() * element.getIncidence().get(0).getNumberOfDegreesOfFreedom());
 		ListIterator<ElementNode> incidenceIt = element.getIncidence().listIterator();
@@ -66,6 +78,9 @@ public class ElementValues {
 		}
 	}
 	
+	/**
+	 * Initializes the restraints list of booleans. 
+	 */
 	public void initRestraints() {
 		restraints = new ArrayList<Boolean>();
 		for (int i = 0; i < element.getIncidence().size() * element.getIncidence().get(0).getNumberOfDegreesOfFreedom(); i++) {
@@ -106,6 +121,9 @@ public class ElementValues {
 		}
 	}
 	
+	/**
+	 * Initializes the diplacement's matrix. 
+	 */
 	private void initDisplacements() {
 		displacementsVector = new IVector(element.getIncidence().size() * element.getIncidence().get(0).getNumberOfDegreesOfFreedom());
 		displacementsVector.zero();
@@ -120,31 +138,59 @@ public class ElementValues {
 			}
 		}
 	}
-
+	
+	/**
+	 * Removes a point from the list.
+	 * @param point The point
+	 */
 	public void removePoint(Vertex point) {
 		points.remove(point);
 	}
-
+	
+	/**
+	 * Adds a point to the list.
+	 * @param point The point
+	 */
 	public void addPoint(Vertex point) {
 		points.add(point);
 	}
-
+	
+	/**
+	 * Return the points.
+	 * @return points The view points
+	 */
 	public ArrayList<Vertex> getPoints() {
 		return points;
 	}
-
+	
+	/**
+	 * Return the equationsNumbers.
+	 * @return equationsNumbers The equationsNumbers
+	 */
 	public ArrayList<Integer> getEquationsNumbers() {
 		return equationsNumbers;
 	}
 	
+	/**
+	 * Return the restraints.
+	 * @return restraints The restraints
+	 */
 	public ArrayList<Boolean> getRestraints() {
 		return restraints;
 	}
 	
+	/**
+	 * Set the displacementsVector.
+	 * @param displacementsVector The displacementsVector
+	 */
 	public void setDisplacementsVector(IVector displacementsVector) {
 		this.displacementsVector = displacementsVector;
 	}
 	
+	/**
+	 * Return the displacementsVector.
+	 * @return displacementsVector The displacementsVector
+	 */
 	public IVector getDisplacementsVector() {
 		return displacementsVector;
 	}

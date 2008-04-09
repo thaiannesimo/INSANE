@@ -26,10 +26,10 @@
 
 package br.ufmg.dees.insane.ui.rich.learn.view.learn_command;
 
+import java.awt.Color;
 import java.util.ResourceBundle;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
 
@@ -55,9 +55,8 @@ public class EquationsCommand implements Command, Cloneable {
 		this.parent = (InternalInterfaceLearn) parent.getOwner().getDesktop().getSelectedFrame();
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
     	
-    	parent.getView().getDrawingArea().setClickedCommand(new DoesNothingCommand());
-    	parent.getView().getDrawingArea().setRightClickedCommand(new DoesNothingCommand());
-    	
+		setButtonsColor();
+		
     	parent.clearWestToolBarList();
     	parent.setWestToolBarList(parent.getToolBarEquations());
     	parent.updateOwner();
@@ -66,6 +65,16 @@ public class EquationsCommand implements Command, Cloneable {
     	
     	((InsaneInterface) parent.getOwner()).getStatusBar().addText(bundle.getString("uiMsgCommand"));
 	}
+    
+    /**
+     * The method that sets button's color.
+     */
+    private void setButtonsColor() {
+    	InternalInterfaceLearn.getBtnElement().setBackground(new Color(238, 238, 238));
+    	InternalInterfaceLearn.getBtnEquations().setBackground(new Color(204, 255, 204));
+    	InternalInterfaceLearn.getBtnModel().setBackground(new Color(238, 238, 238));
+    	InternalInterfaceLearn.getBtnSolution().setBackground(new Color(238, 238, 238));
+    }
 
 	/** {@inheritDoc} */
     public void redo() {

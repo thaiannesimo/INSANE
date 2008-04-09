@@ -32,6 +32,7 @@ import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.text.NumberFormat;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.ListIterator;
 import java.util.ResourceBundle;
 
@@ -42,12 +43,11 @@ import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.dialogs.TabbedDialog;
 import br.ufmg.dees.insane.commons.view.MatrixPanel;
 import br.ufmg.dees.insane.model.femModel.element.Element;
-import br.ufmg.dees.insane.model.femModel.node.ElementNode;
-import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.ui.rich.learn.auxiliary.HypothesisPanel;
 import br.ufmg.dees.insane.ui.rich.learn.controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.MismatchedSizeException;
 
 /**
@@ -60,9 +60,8 @@ public class ElementEquilibriumDialog {
 	private InternalInterfaceLearn parent;
 	private TabbedDialog dialog = new TabbedDialog();
 	private ResourceBundle bundle;
-	private ArrayList<IMatrix> displacementMatrix = new ArrayList<IMatrix>();
-	private ArrayList<DecimalField[][]> displacementField = new ArrayList<DecimalField[][]>();
-
+	private HashMap<Element, DecimalField[][]> elementDisplacement;
+	
 	/**
 	 * The Constructor method for this class.
 	 * @param parent A Internal Interface Learn.
@@ -70,8 +69,7 @@ public class ElementEquilibriumDialog {
 	public ElementEquilibriumDialog(InternalInterfaceLearn parent) {
 		this.parent = parent;
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
-		initDisplacementMatrix();
-		initDisplacementField();
+		initElementDisplacement();
 		execute();
 	}
 
@@ -125,7 +123,7 @@ public class ElementEquilibriumDialog {
 				feField[i][0].setEditable(false);
 			}
 
-			kMatrix.mul(displacementMatrix.get(count));
+			kMatrix.mul(parent.getLearnModel().getInteractiveData().getElementValues(elm).getDisplacementsVector().toMatrix());
 
 			kMatrix.sub(fVector);
 
@@ -140,7 +138,7 @@ public class ElementEquilibriumDialog {
 
 			MatrixPanel dlgK = new MatrixPanel(kField);
 			MatrixPanel dlgF = new MatrixPanel(feField);
-			MatrixPanel dlgD = new MatrixPanel(displacementField.get(count));
+			MatrixPanel dlgD = new MatrixPanel(elementDisplacement.get(elm));
 			MatrixPanel dlgP = new MatrixPanel(pField);
 
 			HypothesisPanel f = new HypothesisPanel(dlgP, "p", "=", dlgK, "k", "*", dlgD, "d", "-", dlgF, "fe");
@@ -151,40 +149,20 @@ public class ElementEquilibriumDialog {
 	}
 
 	/**
-	 * The method that initialize the displacement matrix according with progress of resolution of the problem.
+	 * The method that initialize the displacement fields according with progress of resolution of the problem.
 	 */
-	private void initDisplacementMatrix() {
+	private void initElementDisplacement() {
+		elementDisplacement = new HashMap<Element, DecimalField[][]>();
 		ListIterator<Element> elmIt = ((LearnController) parent.getView().getController()).getElementsSelection().listIterator();
 		while (elmIt.hasNext()) {
 			Element elm = elmIt.next();
-			IMatrix displacement = new IMatrix(elm.getNumberOfDegreesOfFreedom(), 1);
-			displacement.setZero();
-			if (parent.isSolved()) {
-				ListIterator<ElementNode> nodeList = elm.getIncidence().listIterator();
-				int cont = 0;
-				while (nodeList.hasNext()) {
-					Node node = nodeList.next();
-					for (int j = 0; j < node.getNumberOfDegreesOfFreedom(); j++) {
-						displacement.setElement(cont, 0, node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(j));
-						cont++;
-					}
-				}
-			}
-			displacementMatrix.add(displacement);
-		}
-	}
-
-	/**
-	 * The method that initialize the displacement fields according with progress of resolution of the problem.
-	 */
-	private void initDisplacementField() {
-		for (int i = 0; i < displacementMatrix.size(); i++) {
-			final DecimalField[][] displacement = new DecimalField[displacementMatrix.get(i).getNumRow()][displacementMatrix.get(i).getNumCol()];
+			IVector displacementsVector = parent.getLearnModel().getInteractiveData().getElementValues(elm).getDisplacementsVector();
+			final DecimalField[][] displacement = new DecimalField[displacementsVector.getSize()][1];
 			for (int k = 0; k < displacement.length; k++) {
-				displacement[k][0] = new DecimalField(displacementMatrix.get(i).getElement(k, 0), 7, formatNumber());
+				displacement[k][0] = new DecimalField(displacementsVector.getElement(k), 7, formatNumber());
 				displacement[k][0].setBorder(BorderFactory.createEmptyBorder());
 				displacement[k][0].setHorizontalAlignment(SwingConstants.CENTER);
-				displacement[k][0].setEditable(true);
+				displacement[k][0].setEditable(true); 
 				displacement[k][0].addActionListener(new ActionListener() {
 					public void actionPerformed(ActionEvent event) {
 						setD();
@@ -192,7 +170,7 @@ public class ElementEquilibriumDialog {
 					}
 				});
 			}
-			displacementField.add(displacement);
+			elementDisplacement.put(elm, displacement);
 		}
 	}
 
@@ -200,11 +178,14 @@ public class ElementEquilibriumDialog {
 	 * The method that set the displacements according with the change made by the user.
 	 */
 	private void setD() {
-		for (int i = 0; i < displacementField.size(); i++) {
-			for (int j = 0; j < displacementField.get(i).length; j++) {
-				displacementMatrix.get(i).setElement(j, 0, displacementField.get(i)[j][0].getValue());
-				displacementField.get(i)[j][0].setValue(displacementField.get(i)[j][0].getValue());
+		ListIterator<Element> elmIt = ((LearnController) parent.getView().getController()).getElementsSelection().listIterator();
+		while (elmIt.hasNext()) {
+			Element elm = elmIt.next();
+			IVector displacementVector = new IVector(elementDisplacement.get(elm).length);
+			for (int i = 0; i < elementDisplacement.get(elm).length; i++) {
+				displacementVector.setElement(i, elementDisplacement.get(elm)[i][0].getValue());
 			}
+			parent.getLearnModel().getInteractiveData().getElementValues(elm).setDisplacementsVector(displacementVector);
 		}
 	}
 

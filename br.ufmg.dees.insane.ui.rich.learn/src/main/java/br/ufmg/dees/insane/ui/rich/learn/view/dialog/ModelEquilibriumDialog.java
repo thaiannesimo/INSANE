@@ -44,6 +44,7 @@ import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.ui.rich.learn.auxiliary.HypothesisPanel;
 import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.linearAlgebra.MismatchedSizeException;
 import br.ufmg.dees.insane.util.pointValues.IntPointValues;
 
@@ -56,7 +57,7 @@ public class ModelEquilibriumDialog {
 	
 	private InternalInterfaceLearn parent;
 	private TabbedDialog dialog = new TabbedDialog();
-	private IMatrix displacementMatrix;
+	private DecimalField[][] displacementField;
 	private ResourceBundle bundle;
 	
 	/**
@@ -66,7 +67,7 @@ public class ModelEquilibriumDialog {
 	public ModelEquilibriumDialog(InternalInterfaceLearn parent) {
 		this.parent = parent;
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
-		initDisplacementMatrix();
+		initDisplacementsField();
 		execute();
 	}
 	
@@ -142,22 +143,7 @@ public class ModelEquilibriumDialog {
 		}
 		
 		//D
-		final DecimalField[][] displacementField = new DecimalField[displacementMatrix.getNumRow()][displacementMatrix.getNumCol()];
-		for (int k = 0; k < displacementField.length; k++) {
-			displacementField[k][0] = new DecimalField(displacementMatrix.getElement(k, 0), 7, formatNumber());
-			displacementField[k][0].setToolTipText(bundle.getString("uiMsgEquation") + " [" + label[k] + "]");
-			displacementField[k][0].setBorder(BorderFactory.createEmptyBorder());
-			displacementField[k][0].setHorizontalAlignment(SwingConstants.CENTER);
-			displacementField[k][0].setEditable(true);
-			displacementField[k][0].addActionListener(new ActionListener() {
-				public void actionPerformed(ActionEvent event) {
-					setD(displacementField);
-					execute();
-				}
-			});
-		}
-		
-		kMatrix.mul(displacementMatrix);
+		kMatrix.mul(parent.getLearnModel().getInteractiveData().getModelValues().getDisplacementsVector().toMatrix());
 		
 		kMatrix.sub(fVector);
 		
@@ -182,22 +168,31 @@ public class ModelEquilibriumDialog {
 	/**
 	 * The method that initialize the displacement fields according with progress of resolution of the problem.
 	 */
-	private void initDisplacementMatrix() {
-		this.displacementMatrix = new IMatrix(parent.getFemAssembler().getSizeOfX(), 1);
-		displacementMatrix.setZero();
-		if (parent.isSolved()) {
-			displacementMatrix.set(parent.getFemAssembler().getX().toMatrix());
+	private void initDisplacementsField() {
+		IVector displacementMatrix = parent.getLearnModel().getInteractiveData().getModelValues().getDisplacementsVector();
+		for (int i = 0; i < displacementMatrix.getSize(); i++) {
+				displacementField[i][0] = new DecimalField(displacementMatrix.getElement(i), 7, formatNumber());
+				displacementField[i][0].setBorder(BorderFactory.createEmptyBorder());
+				displacementField[i][0].setHorizontalAlignment(SwingConstants.CENTER);
+				displacementField[i][0].setEditable(true);
+				displacementField[i][0].addActionListener(new ActionListener() {
+					public void actionPerformed(ActionEvent event) {
+						setD();
+						execute();
+					}
+				});
 		}
 	}
 	
 	/**
 	 * The method that set the displacements according with the change made by the user.
-	 * @param displacementField The Displacement Field Array
 	 */
-	private void setD(DecimalField[][] displacementField) { 
-		for (int i = 0; i < displacementField.length; i++) {
-			displacementMatrix.setElement(i, 0, displacementField[i][0].getValue());
+	private void setD() { 
+		IVector displacementVector = new IVector(parent.getLearnModel().getInteractiveData().getModelValues().getDisplacementsVector().getSize());
+		for (int i = 0; i < parent.getLearnModel().getInteractiveData().getModelValues().getDisplacementsVector().getSize(); i++) {
+			displacementVector.setElement(i, displacementField[i][0].getValue());
 		}
+		parent.getLearnModel().getInteractiveData().getModelValues().setDisplacementsVector(displacementVector);
 	}
 	
 	/**

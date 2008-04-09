@@ -26,10 +26,10 @@
 
 package br.ufmg.dees.insane.ui.rich.learn.view.learn_command;
 
+import java.awt.Color;
 import java.util.ResourceBundle;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
 
@@ -65,9 +65,8 @@ public class SolutionCommand implements Command {
 		long endTime = System.currentTimeMillis();
 		((InsaneInterface) parent.getOwner()).getStatusBar().addText(bundle.getString("uiMsgSolution1") + (endTime - startTime) + bundle.getString("uiMsgSolution2"));
 		parent.setSolved(true);
-
-		parent.getView().getDrawingArea().setClickedCommand(new DoesNothingCommand());
-		parent.getView().getDrawingArea().setRightClickedCommand(new DoesNothingCommand());
+		
+		setButtonsColor();
 
 		parent.clearWestToolBarList();
 		parent.setWestToolBarList(parent.getToolBarElementSolution());
@@ -77,6 +76,16 @@ public class SolutionCommand implements Command {
 		parent.getView().getController().compose();
 		parent.getView().getDrawingArea().repaint();
 	}
+	
+	/**
+     * The method that sets button's color.
+     */
+    private void setButtonsColor() {
+    	InternalInterfaceLearn.getBtnElement().setBackground(new Color(238, 238, 238));
+    	InternalInterfaceLearn.getBtnEquations().setBackground(new Color(238, 238, 238));
+    	InternalInterfaceLearn.getBtnModel().setBackground(new Color(238, 238, 238));
+    	InternalInterfaceLearn.getBtnSolution().setBackground(new Color(204, 255, 204));
+    }
 
 	/** {@inheritDoc} */
 	public void undo() {

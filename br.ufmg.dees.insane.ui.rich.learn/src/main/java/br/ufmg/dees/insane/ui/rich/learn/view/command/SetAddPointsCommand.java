@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.ui.rich.learn.view.command;
 
+import java.awt.Color;
 import java.awt.Cursor;
 
 import br.ufmg.dees.insane.commons.command.Command;
@@ -52,6 +53,9 @@ public class SetAddPointsCommand implements Command {
 	/** {@inheritDoc} */
 	public void execute() {
 		this.parent = (InternalInterfaceLearn) parent.getOwner().getDesktop().getSelectedFrame();
+		
+		setButtonsColor();
+		
 		if (parent.isKeyboardOn()) {
 			AddPointsDialog addPointsDialog = new AddPointsDialog(parent);
 			addPointsDialog.showDialog();
@@ -61,6 +65,15 @@ public class SetAddPointsCommand implements Command {
 			parent.getView().getDrawingArea().setClickedCommand(new AddPointsCommand(parent));
 		}
 	}
+	  
+    /**
+     * The method that sets button's color.
+     */
+    private void setButtonsColor() {
+    	InternalInterfaceLearn.getBtnAddPoints().setBackground(new Color(204, 255, 204));
+    	InternalInterfaceLearn.getBtnSelectElements().setBackground(new Color(238, 238, 238));
+    	InternalInterfaceLearn.getBtnSelectPoints().setBackground(new Color(238, 238, 238));
+    }
 
 	/** {@inheritDoc} */
 	public void undo() {
