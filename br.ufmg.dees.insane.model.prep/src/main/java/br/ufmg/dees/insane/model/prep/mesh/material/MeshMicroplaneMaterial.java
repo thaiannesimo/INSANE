@@ -1,0 +1,78 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+package br.ufmg.dees.insane.model.prep.mesh.material;
+
+import java.io.Serializable;
+
+/**
+ * A class representing MicroplaneMaterial.
+ *
+ * @author Jamile Fuina
+ * @since September 2007
+ */
+public class MeshMicroplaneMaterial extends MeshMaterial implements Serializable {
+	
+	private static final long serialVersionUID = 1L;
+
+	/* The keys for the Map. */
+	
+	/** Parameter of the volumetric and deviatoric laws in tension, that depends of the used material.*/
+	public static final String A1 = "a1";
+
+	/** Parameter of the volumetric and deviatoric laws in tension, that depends of the used material.*/
+	public static final String P1 = "p1";
+
+	/** Parameter of the volumetric law in compression, that depends of the used material.*/
+	public static final String A = "a";
+
+	/** Parameter of the volumetric law in compression, that depends of the used material.*/
+	public static final String B = "b";
+
+	/** Parameter of the volumetric law in compression, that depends of the used material.*/
+	public static final String P = "p";
+
+	/** Parameter of the volumetric law in compression, that depends of the used material.*/
+	public static final String Q = "q";
+
+	/** Parameter of the deviatoric law in compression, that depends of the used material.*/
+	public static final String A2 = "a2";
+
+	/** Parameter of the deviatoric law in compression, that depends of the used material.*/
+	public static final String P2 = "p2";
+
+	/** Parameter of the tangential law in tension and compression, that depends of the used material.*/
+	public static final String P3 = "p3";
+	
+	/** Parameter used to define the deviatoric and tangential initial elasticity modulus, that depends of the used material.*/
+	public static final String ETAO = "etaO";
+	
+	/** Parameter of the tangential law, that depends of the used material.*/
+	public static final String A30 = "a30";
+	
+	/** Parameter of the tangential law, that depends of the used material.*/
+	public static final String KA = "ka";	
+	
+}
