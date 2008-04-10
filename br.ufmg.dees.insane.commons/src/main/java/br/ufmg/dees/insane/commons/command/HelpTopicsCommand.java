@@ -50,7 +50,8 @@ public class HelpTopicsCommand implements Command {
 	public void execute() {
 		try {
 			Desktop desktop = Desktop.getDesktop();
-			desktop.browse(new URI("http://www.insane.dees.ufmg.br/insane"));
+			//desktop.browse(new URI("http://www.insane.dees.ufmg.br/insane"));
+			desktop.browse(new URI("http://www.insane.dees.ufmg.br/help/InsaneHelp.html"));
 		} catch (IOException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();

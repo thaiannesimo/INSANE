@@ -27,6 +27,7 @@ package br.ufmg.dees.insane.ui.rich.learn.view.command;
 
 import java.awt.Desktop;
 import java.io.IOException;
+import java.net.URI;
 import java.net.URISyntaxException;
 
 import br.ufmg.dees.insane.commons.command.Command;
@@ -51,7 +52,7 @@ public class HelpCommand implements Command {
 	public void execute() {
 		try {
 			Desktop desktop = Desktop.getDesktop();
-			desktop.browse(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Zoom16.gif").toURI());
+			desktop.browse(new URI("http://www.insane.dees.ufmg.br/help/learnHelp/LearnHelp.html"));
 		} catch (IOException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
