@@ -44,7 +44,6 @@ public class ModelValues {
 	private LearnModel learnModel;
 	private ArrayList<Integer> equationsNumbers;
 	private ArrayList<Boolean> restraints;
-	private IVector displacementsVector;
 	
 	/**
 	 * Default constructor.
@@ -54,7 +53,6 @@ public class ModelValues {
 		this.learnModel = learnModel;
 		initEquationsNumbers();
 		initRestraints();
-		initDisplacements();
 	}
 	
 	/**
@@ -118,24 +116,6 @@ public class ModelValues {
 	}
 	
 	/**
-	 * Initializes the diplacement's matrix. 
-	 */
-	public void initDisplacements() {
-		displacementsVector = new IVector(learnModel.getFemModel().getNodesList().size() * learnModel.getFemModel().getNodesList().get(0).getNumberOfDegreesOfFreedom());
-		displacementsVector.zero();
-
-		ListIterator<Node> nodesIt = learnModel.getFemModel().getNodesList().listIterator();
-		int cont = 0;
-		while (nodesIt.hasNext()) {
-			Node node = nodesIt.next();
-			for (int j = 0; j < node.getNumberOfDegreesOfFreedom(); j++) {
-				displacementsVector.setElement(cont, node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(j));
-				cont++;
-			}
-		}
-	}
-	
-	/**
 	 * Return the equationsNumbers.
 	 * @return equationsNumbers The equationsNumbers
 	 */
@@ -156,7 +136,15 @@ public class ModelValues {
 	 * @param displacementsVector The displacementsVector
 	 */
 	public void setDisplacementsVector(IVector displacementsVector) {
-		this.displacementsVector = displacementsVector;
+		ListIterator<Node> nodesIt = learnModel.getFemModel().getNodesList().listIterator();
+		int cont = 0;
+		while (nodesIt.hasNext()) {
+			Node node = nodesIt.next();
+			for (int j = 0; j < node.getNumberOfDegreesOfFreedom(); j++) {
+				node.getNodeValues(Node.STATE_VARIABLE).setPointValueAsDouble(j, displacementsVector.getElement(cont));
+				cont++;
+			}
+		}
 	}
 	
 	/**
@@ -164,6 +152,19 @@ public class ModelValues {
 	 * @return displacementsVector The displacementsVector
 	 */
 	public IVector getDisplacementsVector() {
+		IVector displacementsVector = new IVector(learnModel.getFemModel().getNodesList().size() * learnModel.getFemModel().getNodesList().get(0).getNumberOfDegreesOfFreedom());
+		displacementsVector.zero();
+
+		ListIterator<Node> nodesIt = learnModel.getFemModel().getNodesList().listIterator();
+		int cont = 0;
+		while (nodesIt.hasNext()) {
+			Node node = nodesIt.next();
+			for (int j = 0; j < node.getNumberOfDegreesOfFreedom(); j++) {
+				displacementsVector.setElement(cont, node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(j));
+				cont++;
+			}
+		}
+		
 		return displacementsVector;
 	}
 }

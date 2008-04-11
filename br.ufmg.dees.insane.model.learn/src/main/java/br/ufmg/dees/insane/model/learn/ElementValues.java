@@ -48,7 +48,6 @@ public class ElementValues {
 	private final ArrayList<Vertex> points = new ArrayList<Vertex>();
 	private ArrayList<Integer> equationsNumbers;
 	private ArrayList<Boolean> restraints;
-	private IVector displacementsVector;
 	
 	/**
 	 * Default constructor.
@@ -58,7 +57,6 @@ public class ElementValues {
 		this.element = element;
 		initEquationsNumbers();
 		initRestraints();
-		initDisplacements();
 	}
 	
 	/**
@@ -122,24 +120,6 @@ public class ElementValues {
 	}
 	
 	/**
-	 * Initializes the diplacement's matrix. 
-	 */
-	private void initDisplacements() {
-		displacementsVector = new IVector(element.getIncidence().size() * element.getIncidence().get(0).getNumberOfDegreesOfFreedom());
-		displacementsVector.zero();
-		
-		ListIterator<ElementNode> nodesIt = element.getIncidence().listIterator();
-		int cont = 0;
-		while (nodesIt.hasNext()) {
-			Node node = nodesIt.next().getNode();
-			for (int j = 0; j < node.getNumberOfDegreesOfFreedom(); j++) {
-				displacementsVector.setElement(cont, node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(j));
-				cont++;
-			}
-		}
-	}
-	
-	/**
 	 * Removes a point from the list.
 	 * @param point The point
 	 */
@@ -184,7 +164,15 @@ public class ElementValues {
 	 * @param displacementsVector The displacementsVector
 	 */
 	public void setDisplacementsVector(IVector displacementsVector) {
-		this.displacementsVector = displacementsVector;
+		ListIterator<ElementNode> nodesIt = element.getIncidence().listIterator();
+		int cont = 0;
+		while (nodesIt.hasNext()) {
+			Node node = nodesIt.next().getNode();
+			for (int j = 0; j < node.getNumberOfDegreesOfFreedom(); j++) {
+				node.getNodeValues(Node.STATE_VARIABLE).setPointValueAsDouble(j, displacementsVector.getElement(cont));
+				cont++;
+			}
+		}
 	}
 	
 	/**
@@ -192,6 +180,18 @@ public class ElementValues {
 	 * @return displacementsVector The displacementsVector
 	 */
 	public IVector getDisplacementsVector() {
+		IVector displacementsVector = new IVector(element.getIncidence().size() * element.getIncidence().get(0).getNumberOfDegreesOfFreedom());
+		displacementsVector.zero();
+		
+		ListIterator<ElementNode> nodesIt = element.getIncidence().listIterator();
+		int cont = 0;
+		while (nodesIt.hasNext()) {
+			Node node = nodesIt.next().getNode();
+			for (int j = 0; j < node.getNumberOfDegreesOfFreedom(); j++) {
+				displacementsVector.setElement(cont, node.getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(j));
+				cont++;
+			}
+		}
 		return displacementsVector;
 	}
 }
