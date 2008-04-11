@@ -141,9 +141,9 @@ public interface AnalysisModel {
 
 	/** 
 	 * Returns the non zero internal variables tensor that performs in one point. 
-	 * @param a The IVector containing internal variables tensor of the point.
+	 * @param a The IVector containing internal variables of the point.
 	 * @param b The Material that will be used to obtain material properties.
-	 * @return The IVector according this Analysis Model.
+	 * @return The internal variable tensor.
 	 */
 	public IMatrix getInternalVariablesTensor(IVector a, IMatrix b);
 

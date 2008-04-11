@@ -120,8 +120,8 @@ public interface ContinuousPointModel {
 
 	/**
 	 * Obtains the internal variable in tensor format.
-	 * @param a The state variable vector
-	 * @param b The internal variable operator
+	 * @param a The vector containing internal variables of the point.
+	 * @param b The Material that will be used to obtain material properties.
 	 * @return The internal variable tensor
 	 */
 	public IMatrix getInternalVariablesTensor(IVector a, IMatrix b);

@@ -31,7 +31,6 @@ import java.util.HashMap;
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.PolarPlaneStrain;
 import br.ufmg.dees.insane.analysisModel.PolarPlaneStress;
-import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.material.PolarVonMises;
 import br.ufmg.dees.insane.materialMedia.material.VonMises;
@@ -43,7 +42,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  * @author Jamile Fuina
  * @since 16/11/2005
  */
-public class PolarVonMisesConstModel implements ConstitutiveModel, Serializable {
+public class PolarVonMisesConstModel extends ConstitutiveModel implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
@@ -161,11 +160,7 @@ public class PolarVonMisesConstModel implements ConstitutiveModel, Serializable 
 
 	}
 
-	/** {@inheritDoc} */
-	@Override
-	public void check(ContinuousPointModel am) throws ContinuousPointModelNotValid {
-	}
-
+	
 	/** {@inheritDoc} */
 	@Override
 	public void check(Material mat) throws MaterialNotValid {
@@ -191,11 +186,6 @@ public class PolarVonMisesConstModel implements ConstitutiveModel, Serializable 
 		cv.put(PolarVonMisesConstModel.PLASTIC_MULTIPLIER, new Double(0.0));
 		cv.put(PolarVonMisesConstModel.INC_PLASTIC_MULTIPLIER, new Double(0.0));
 		cv.put(PolarVonMisesConstModel.DF_DSIG, new IVector(am.getNumberOfInternalVariables()));
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, ContinuousPointModel am, Material mat) {
 	}
 
 	/** {@inheritDoc} */
@@ -281,34 +271,6 @@ public class PolarVonMisesConstModel implements ConstitutiveModel, Serializable 
 			e.printStackTrace();
 			throw new Exception("Error MaterialNotValid: " + e.getLocalizedMessage());
 		}
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix mountC(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IVector mountDualInternalVariableVector(IVector e, ContinuousPointModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> pr) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix mountCt(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix mountCs(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) {
-		// TODO Auto-generated method stub
-		return null;
-	}
+	}	
 
 }

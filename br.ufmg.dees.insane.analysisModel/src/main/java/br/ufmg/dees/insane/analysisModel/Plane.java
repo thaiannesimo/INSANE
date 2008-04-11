@@ -27,6 +27,8 @@ package br.ufmg.dees.insane.analysisModel;
 
 import java.util.ArrayList;
 
+import br.ufmg.dees.insane.util.eigenvalueSolver.EigenvalueSolver;
+import br.ufmg.dees.insane.util.eigenvalueSolver.InverseIteration;
 import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
@@ -291,5 +293,20 @@ public abstract class Plane implements AnalysisModel {
 		// TODO Auto-generated method stub
 		return null;
 	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IVector getPrincipalDualInternalVariables(IVector s) {		
+		IMatrix stress = this.toTensor(s);
+		IMatrix ident = new IMatrix(3, 3);
+		EigenvalueSolver myModal = new InverseIteration();
+		myModal.setModalProblem(stress, ident);
+		myModal.setNumOfModes(3);
+		myModal.setPrecision(0.0001);
+		myModal.modalSolver();
+		return (new IVector(myModal.getEigenValues()));
+		
+	}
+
 	
 }

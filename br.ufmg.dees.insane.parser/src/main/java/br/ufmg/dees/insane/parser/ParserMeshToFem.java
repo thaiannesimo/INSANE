@@ -38,11 +38,8 @@ import br.ufmg.dees.insane.analysisModel.KirchhoffPlate;
 import br.ufmg.dees.insane.analysisModel.ReissnerMindlinPlate;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.CohesiveCrackConstModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.LinearElasticConstModel;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModel;
-import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModelPTV;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.OnePointConstModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.PolarVonMisesConstModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.VonMisesConstModel;
@@ -265,17 +262,8 @@ public class ParserMeshToFem {
 		    if (cm == null) {
 		    	ConstitutiveModel constModel = null;
 				
-		    	if (cmModelTxt.equals("CohesiveCrackConstModel")) {
-					constModel = new CohesiveCrackConstModel();
-				
-		    	} else if (cmModelTxt.equals("LinearElasticConstModel")) {
+		    	if (cmModelTxt.equals("LinearElasticConstModel")) {
 					constModel = new LinearElasticConstModel();
-				
-		    	} else if (cmModelTxt.equals("MicroplaneConstModel")) {
-					constModel = new MicroplaneConstModel();
-				
-		    	} else if (cmModelTxt.equals("MicroplaneConstModelPTV")) {
-					constModel = new MicroplaneConstModelPTV();
 				
 		    	} else if (cmModelTxt.equals("OnePointConstModel")) {
 					constModel = new OnePointConstModel();

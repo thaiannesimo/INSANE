@@ -35,7 +35,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
  * @author Jamile Fuina, Roque Pitangueira
  *
  */
-public abstract class MicroplaneDamageMaterial implements MicroplaneMaterial, Serializable { 
+public abstract class MicroplaneNonLinearMaterial implements MicroplaneMaterial, Serializable { 
 	
 	private static final long serialVersionUID = 1L;
 	
@@ -46,10 +46,10 @@ public abstract class MicroplaneDamageMaterial implements MicroplaneMaterial, Se
 	private final HashMap<String, Double> materialValues;
 	
 	/**
-	 * Constructs a material used in the microplane constitutive model and sets its type to "MicroplaneDamageMaterial".
+	 * Constructs a material used in the microplane constitutive model and sets its type to "MicroplaneNonLinearMaterial".
 	 */
-	public MicroplaneDamageMaterial() {
-		label = "MicroplaneDamageMaterial";
+	public MicroplaneNonLinearMaterial() {
+		label = "MicroplaneNonLinearMaterial";
 		this.materialValues = new HashMap<String, Double>(13);
 	}
 	
@@ -91,15 +91,8 @@ public abstract class MicroplaneDamageMaterial implements MicroplaneMaterial, Se
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getPs(IMatrix m) {
-		IMatrix ps = new IMatrix(3, 2);
-		ps.setElement(0, 0, this.volDamage(m.getElement(0, 1), m.getElement(0, 0)));
-		ps.setElement(1, 0, this.devDamage(m.getElement(1, 1), m.getElement(1, 0)));
-		ps.setElement(2, 0, this.tanDamage(m.getElement(2, 3), m.getElement(0, 0)));
-		ps.setElement(0, 1, this.getEvo());
-		ps.setElement(1, 1, this.getEdo());
-		ps.setElement(2, 1, this.getEto().getElement(0, 0));
-		return ps;
+	public IMatrix getPs(IMatrix e) {
+		return this.getPs();
 	}
 
 	/** {@inheritDoc} */
@@ -155,7 +148,7 @@ public abstract class MicroplaneDamageMaterial implements MicroplaneMaterial, Se
 	 * Returns the initial tangential elasticity module.
 	 * @return the initial tangential elasticity module.
 	 */
-	public abstract IMatrix getEto();
+	public abstract double getEto();
 
 	/** 
 	 * Returns the partial derivative of the volumetric damage loading function w.r.t. their history parameters.
@@ -204,31 +197,5 @@ public abstract class MicroplaneDamageMaterial implements MicroplaneMaterial, Se
 	 * @return The shear damage.
 	 */
 	public abstract double tanDamage(double var, double ev);
-	
-	/** 
-	 * Returns the volumetric strain energy.
-	 * @param ev ev
-	 * @param cv cv
-	 * @return The volumetric strain energy.
-	 */
-	public abstract double volEnergy(double ev, HashMap<Object, Object> cv);
-	
-	/** 
-	 * Returns the deviatoric strain energy.
-	 * @param ed ed
-	 * @param mp mp 
-	 * @return The deviatoric strain energy.
-	 */
-	public abstract double devEnergy(double ed, HashMap<Object, Object> mp);
-	
-	/** 
-	 * Returns the shear strain energy.
-	 * @param et1 et1
-	 * @param et2 et2
-	 * @param et3 et3
-	 * @param mp mp
-	 * @return The shear strain energy.
-	 */
-	public abstract double tanEnergy(double et1, double et2, double et3, HashMap<Object, Object> mp);
 
 }

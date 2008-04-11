@@ -28,7 +28,6 @@ package br.ufmg.dees.insane.materialMedia.constitutiveModel;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.material.VonMises;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -185,21 +184,6 @@ public class VonMisesConstModel extends ElastoPlasticConstModel {
 		((IMatrix) cv.get(ElastoPlasticConstModel.ALGORIT_MOD)).setZero();
 		cv.put(ElastoPlasticConstModel.DFDSIG, new IVector(am.getNumberOfDualInternalVariables()));
 		cv.put(ElastoPlasticConstModel.DFDQ, new IVector(((Integer) cv.get(ElastoPlasticConstModel.DIMA))));
-		cv.put(ElastoPlasticConstModel.DENOM, new Double(0.0));
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, ContinuousPointModel am, Material mat) {
-		cv.put(ElastoPlasticConstModel.DIMA, new Integer(am.getNumberOfDualInternalVariables() + this.getNumInternalVar(mat)));
-		previous.put(ElastoPlasticConstModel.PLASTIC_DEFORM, new IVector(am.getNumberOfDualInternalVariables()));
-		previous.put(VonMisesConstModel.ALPHA, new IVector(((Integer) cv.get(ElastoPlasticConstModel.DIMA))));
-		cv.put(ElastoPlasticConstModel.ITE_PLASTIC_DEFORM, new IVector(am.getNumberOfDualInternalVariables()));
-		cv.put(VonMisesConstModel.ITE_ALPHA, new IVector(((Integer) cv.get(ElastoPlasticConstModel.DIMA))));
-		cv.put(ElastoPlasticConstModel.PLASTIC_MULTIPLIER, new Double(0.0));
-		cv.put(ElastoPlasticConstModel.ALGORIT_MOD, new IMatrix(am.getNumberOfDualInternalVariables(), am.getNumberOfDualInternalVariables()));
-		cv.put(ElastoPlasticConstModel.DFDSIG, new IVector(am.getNumberOfDualInternalVariables()));
-		cv.put(ElastoPlasticConstModel.DFDQ, new IVector(this.getNumInternalVar(mat)));
 		cv.put(ElastoPlasticConstModel.DENOM, new Double(0.0));
 	}
 

@@ -33,7 +33,6 @@ import br.ufmg.dees.insane.analysisModel.PlaneStrain;
 import br.ufmg.dees.insane.analysisModel.PlaneStress;
 import br.ufmg.dees.insane.analysisModel.PolarPlaneStrain;
 import br.ufmg.dees.insane.analysisModel.PolarPlaneStress;
-import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.material.VonMises;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -44,7 +43,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.LinearEquationSystems;
  * @author Jamile Fuina
  * @since 22/05/2005
  */
-public abstract class ElastoPlasticConstModel implements ConstitutiveModel, Serializable {
+public abstract class ElastoPlasticConstModel extends ConstitutiveModel implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
@@ -441,38 +440,7 @@ public abstract class ElastoPlasticConstModel implements ConstitutiveModel, Seri
 	 */
 	public abstract void yieldGradStress(IVector s, IVector q, AnalysisModel am, HashMap<Object, Object> hm);
 
-	/** {@inheritDoc} */
-	@Override
-	public IVector mountDualInternalVariableVector(IVector e, ContinuousPointModel am, Material mat, HashMap<Object, Object> mp, HashMap<Object, Object> pr) {
-		return null;
-	}    
-
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix mountCt(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
-		// TODO Auto-generated method stub
-		return null;
 	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix mountCs(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) {
-		// TODO Auto-generated method stub
-		return null;
-	}	
-
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix mountC(ContinuousPointModel am, Material mat, HashMap<Object, Object> mp) {
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public void check(ContinuousPointModel am) throws ContinuousPointModelNotValid {
-	}    
-
-}
 
 /**
  * 

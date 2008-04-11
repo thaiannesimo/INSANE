@@ -39,7 +39,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  * @author Marcos Fonseca, Roque Pitangueira
  * @since 04/05/2005
  */
-public interface ConstitutiveModel {
+public abstract class ConstitutiveModel {
 
 	/** 
 	 * Mounts the constitutive matrix for the non-informed internal variable.
@@ -50,7 +50,9 @@ public interface ConstitutiveModel {
 	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
 	 * by web Service - substitution of system.exit)
 	 */
-	public abstract IMatrix mountC(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception;
+	public IMatrix mountC(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
+		return null;
+	}
 
 	/** 
 	 * Mounts the constitutive matrix for the non-informed internal variable.
@@ -61,7 +63,9 @@ public interface ConstitutiveModel {
 	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
 	 * by web Service - substitution of system.exit)
 	 */
-	public abstract IMatrix mountC(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception;
+	public IMatrix mountC(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
+		return null;
+	}
 
 	/** 
 	 * Mounts the tangent constitutive matrix for the informed internal variable.
@@ -72,7 +76,9 @@ public interface ConstitutiveModel {
 	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
 	 * by web Service - substitution of system.exit)
 	 */
-	public abstract IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception;
+	public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
+		return null;
+	}
 
 	/** 
 	 * Mounts the tangent constitutive matrix for the informed internal variable.
@@ -84,7 +90,9 @@ public interface ConstitutiveModel {
 	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
 	 * by web Service - substitution of system.exit)
 	 */
-	public abstract IMatrix mountCt(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception;
+	public IMatrix mountCt(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
+		return null;
+	}
 
 	/** 
 	 * Mounts the secant constitutive matrix for the informed internal variable.
@@ -95,7 +103,9 @@ public interface ConstitutiveModel {
 	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
 	 * by web Service - substitution of system.exit)
 	 */
-	public abstract IMatrix mountCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception;
+	public IMatrix mountCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
+		return null;
+	}
 
 	/**
 	 * Mounts the secant constitutive matrix for the informed internal variable.
@@ -106,7 +116,9 @@ public interface ConstitutiveModel {
 	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
 	 * by web Service - substitution of system.exit)
 	 */
-	public abstract IMatrix mountCs(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception;
+	public IMatrix mountCs(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
+		return null;
+	}
 
 	/** 
 	 * Mounts the matrix of the dual internal variable for the informed internal variable.
@@ -119,7 +131,9 @@ public interface ConstitutiveModel {
 	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
 	 * by web Service - substitution of system.exit)
 	 */
-	public abstract IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception;
+	public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
+		return null;
+	}
 
 	/** 
 	 * Mounts the matrix of the dual internal variable for the informed internal variable.
@@ -132,21 +146,27 @@ public interface ConstitutiveModel {
 	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
 	 * by web Service - substitution of system.exit)
 	 */
-	public abstract IVector mountDualInternalVariableVector(IVector e, ContinuousPointModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception;
+	public IVector mountDualInternalVariableVector(IVector e, ContinuousPointModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
+		return null;
+	}
 
 	/** 
 	 * Checks the AnalysisModel of the constitutiveModel owner.
 	 * @param am The AnalysisModel to check.
 	 * @throws AnalysisModelNotValid To prevent an invalid AnalysisModel for the ConstitutiveModel
 	 */
-	public abstract void check(AnalysisModel am) throws AnalysisModelNotValid;
+	public void check(AnalysisModel am) throws AnalysisModelNotValid {
+		
+	}
 
 	/** 
 	 * Checks the the ContinuousPointModel of the constitutiveModel owner.
 	 * @param am The ContinuousPointModel to check.
 	 * @throws ContinuousPointModelNotValid To prevent an invalid ContinuousPointModel for the ConstitutiveModel
 	 */
-	public abstract void check(ContinuousPointModel am) throws ContinuousPointModelNotValid;
+	public void check(ContinuousPointModel am) throws ContinuousPointModelNotValid {
+		
+	}
 
 	/** 
 	 * Checks the the material of the constitutiveModel owner.
@@ -176,7 +196,9 @@ public interface ConstitutiveModel {
 	 * @param mat A Material
 	 * 
 	 */
-	public abstract void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat);
+	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
+		
+	}
 
 	/**
 	 * Inits the state of the constitutiveModel owner's variables map.
@@ -186,7 +208,9 @@ public interface ConstitutiveModel {
 	 * @param mat A Material
 	 * 
 	 */
-	public abstract void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, ContinuousPointModel am, Material mat);
+	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, ContinuousPointModel am, Material mat) {
+		
+	}
 
 	/**
 	 * Returns the number of previous variables of this ConstitutiveModel.

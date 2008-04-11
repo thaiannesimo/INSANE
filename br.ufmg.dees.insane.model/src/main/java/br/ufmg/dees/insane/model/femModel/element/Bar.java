@@ -29,7 +29,6 @@ import java.util.ArrayList;
 
 import br.ufmg.dees.insane.materialMedia.degeneration.CrossSection;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.Representation;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
@@ -58,21 +57,6 @@ public class Bar extends ParametricElement {
 			} catch (CloneNotSupportedException e) {
 				e.printStackTrace();
 			}
-		} else if (dg instanceof MicroplaneDegeneration)  {
-			MicroplaneDegeneration dgn = (MicroplaneDegeneration) dg;
-			try {
-				dgn = (MicroplaneDegeneration) ((MicroplaneDegeneration) dg).clone();
-				for (int i = 0; i < dg.getMaterialPoints().size(); i++) {
-					try {
-						dgn.add((MaterialPoint) (dg.getMaterialPoint(i)).clone());
-					} catch (CloneNotSupportedException e) {
-						e.printStackTrace();
-					}
-				}
-			} catch (CloneNotSupportedException e1) {
-				e1.printStackTrace();
-			}
-			this.getDegenerations().add(dgn);
 		} else {
 			Degeneration dgn = new CrossSection();
 			dgn.setOriginalLabel(dg.getOriginalLabel());

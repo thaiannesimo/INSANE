@@ -28,7 +28,6 @@ package br.ufmg.dees.insane.materialMedia.constitutiveModel;
 import java.io.Serializable;
 import java.util.HashMap;
 
-import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
 import br.ufmg.dees.insane.materialMedia.material.BilinearPlasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.ConcreteCarreira;
@@ -51,7 +50,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  * @author Marcos Fonseca
  * @since 22/05/2005
  */
-public class OnePointConstModel implements ConstitutiveModel, Serializable {
+public class OnePointConstModel extends ConstitutiveModel implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
@@ -115,12 +114,7 @@ public class OnePointConstModel implements ConstitutiveModel, Serializable {
 		this.check(am, mat);
 		IMatrix aux = am.getDualInternalVariableOperator(mat.getPs(am.toTensor(e)));
 		return aux.mul(e);
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public void check(AnalysisModel am)throws AnalysisModelNotValid {
-	}
+	}	
 	
 	/** {@inheritDoc} */
 	@Override
@@ -151,12 +145,6 @@ public class OnePointConstModel implements ConstitutiveModel, Serializable {
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix mountC(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	@Override
 	public IMatrix mountC(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
 		this.check(am, mat);
 		IMatrix pointCoords = new IMatrix(3, 1);
@@ -177,15 +165,7 @@ public class OnePointConstModel implements ConstitutiveModel, Serializable {
 	@Override
 	public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
 		previous.put(OnePointConstModel.STRAINS, cv.get(OnePointConstModel.STRAINS));
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
-		previous.put(OnePointConstModel.STRAINS, new IVector(am.getNumberOfInternalVariables()));
-		cv.put(OnePointConstModel.STRAINS, new IVector(am.getNumberOfInternalVariables()));
-		cv.put(OnePointConstModel.COORDS, new IPoint3d());
-	}
+	}	
 
 	/** {@inheritDoc} */
 	@Override
@@ -224,25 +204,5 @@ public class OnePointConstModel implements ConstitutiveModel, Serializable {
 			throw new Exception("Error MaterialNotValidd: " + e.getLocalizedMessage());
 		}
 	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix mountCs(AnalysisModel am, Material mat, HashMap<Object, Object> cv) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> pr) {
-		// TODO Auto-generated method stub
-		return null;
-	}
+	
 }

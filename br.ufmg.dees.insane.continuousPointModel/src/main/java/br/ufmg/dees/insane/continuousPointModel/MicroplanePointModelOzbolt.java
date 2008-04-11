@@ -25,36 +25,22 @@
  */
 package br.ufmg.dees.insane.continuousPointModel;
 
-import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /** 
  * A class representing MicroplanePointModel.
  * @author Jamile Fuina
  * @since 26/09/2007, last modified October 2007
  */
-public class MicroplanePointModelOzboltPTV extends MicroplanePointModel {
+public class MicroplanePointModelOzbolt extends MicroplanePointModel {
 
 	private static final long serialVersionUID = 1L;
 
 	/**
 	 * Constructs a Microplane Point Analysis Model.
 	 */
-	public MicroplanePointModelOzboltPTV() {
+	public MicroplanePointModelOzbolt() {
 	}
 
-	/** {@inheritDoc} */ 
-	@Override
-	public IMatrix getDualInternalVariableOperator(IMatrix e) {
-		IMatrix d = new IMatrix(5, 5);
-		d.setZero();
-		d.setElement(0, 0, (e.getElement(0, 0)) * e.getElement(0, 1));
-		d.setElement(1, 1, (e.getElement(1, 0)) * e.getElement(1, 1));
-		d.setElement(2, 2, (e.getElement(2, 0)) * e.getElement(2, 1));
-		d.setElement(3, 3, (e.getElement(2, 0)) * e.getElement(2, 1));
-		d.setElement(4, 4, (e.getElement(2, 0)) * e.getElement(2, 1));
-		return d;
-	}
-	
 	/** {@inheritDoc} */ 
 	@Override
 	public int getNumberOfInternalVariables() {
@@ -65,6 +51,28 @@ public class MicroplanePointModelOzboltPTV extends MicroplanePointModel {
 	@Override
 	public int getNumberOfDualInternalVariables() {
 		return 4;
+	}
+	
+	/** {@inheritDoc} */ 
+	@Override
+	public String[] getInternalVariablesLabels() {
+		//EPSILONvol, EPSILONdev, EPSILONtan1, EPSILONtan2, EPSILONtan3
+		String[] dlabels = {"\u03b5vol", "\u03b5dev", "\u03b5tanM", "\u03b5tanL"};
+		return dlabels;
+	}
+
+	/** {@inheritDoc} */ 
+	@Override
+	public String[] getDualInternalVariablesLabels() {
+		//SIGMAvol, SIGMAdev, SIGMAtan1, SIGMAtan2, SIGMAtan3
+		String[] tlabels =  {"\u03c3vol", "\u03c3dev", "\u03c3tanM", "\u03c3tanL"};
+		return tlabels;
+	}
+	
+	/** {@inheritDoc} */ 
+	@Override
+	public String getLabel() {
+		return "MicroplanePointModelOzbolt";
 	}
 
 	}

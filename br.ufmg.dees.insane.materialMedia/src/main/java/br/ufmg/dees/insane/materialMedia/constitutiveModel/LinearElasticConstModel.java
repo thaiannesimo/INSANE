@@ -32,6 +32,7 @@ import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.Axisymmetric;
 import br.ufmg.dees.insane.analysisModel.EulerSpaceFrame;
 import br.ufmg.dees.insane.analysisModel.FrameElmAnalysis;
+import br.ufmg.dees.insane.analysisModel.Heterosis;
 import br.ufmg.dees.insane.analysisModel.KirchhoffPlate;
 import br.ufmg.dees.insane.analysisModel.Line;
 import br.ufmg.dees.insane.analysisModel.PlaneStrain;
@@ -41,10 +42,6 @@ import br.ufmg.dees.insane.analysisModel.PolarPlaneStress;
 import br.ufmg.dees.insane.analysisModel.ReissnerMindlinPlate;
 import br.ufmg.dees.insane.analysisModel.Solid;
 import br.ufmg.dees.insane.analysisModel.TimoSpaceFrame;
-import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
-import br.ufmg.dees.insane.continuousPointModel.KirchhoffPlatePoint;
-import br.ufmg.dees.insane.continuousPointModel.PolarPlaneStressPoint;
-import br.ufmg.dees.insane.continuousPointModel.ReissnerMindlinPlatePoint;
 import br.ufmg.dees.insane.materialMedia.material.BilinearDamage;
 import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.LinearElasticOrthotropic;
@@ -58,7 +55,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  * @author Roque Pitangueira, Flavio Fonseca
  * @since November 2005, last modified September 2007
  */
-public class LinearElasticConstModel implements ConstitutiveModel, Serializable {
+public class LinearElasticConstModel extends ConstitutiveModel implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
@@ -80,27 +77,14 @@ public class LinearElasticConstModel implements ConstitutiveModel, Serializable 
 		this.check(am, mat);
 		return am.getDualInternalVariablesOperator(mat.getPs());
 	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix mountC(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
-		this.check(am, mat);
-		return am.getDualInternalVariableOperator(mat.getPs());
-	}
+	
 	
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix mountCt(AnalysisModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
 		this.check(am, mat);
 		return am.getDualInternalVariablesOperator(mat.getPs());
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix mountCt(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
-		this.check(am, mat);
-		return am.getDualInternalVariableOperator(mat.getPs());
-	}
+	}	
 
 	/** {@inheritDoc} */
 	@Override
@@ -111,23 +95,7 @@ public class LinearElasticConstModel implements ConstitutiveModel, Serializable 
 
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix mountCs(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
-		this.check(am, mat);
-		return am.getDualInternalVariableOperator(mat.getPs());
-	}
-
-	/** {@inheritDoc} */
-	@Override
 	public IVector mountDualInternalVariableVector(IVector e, AnalysisModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> pr) throws Exception {
-		this.check(am, mat);
-		IVector s = new IVector(e.getSize());
-		s.mul(this.mountCs(am, mat, cv), e);
-		return s;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public IVector mountDualInternalVariableVector(IVector e, ContinuousPointModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> pr) throws Exception {
 		this.check(am, mat);
 		IVector s = new IVector(e.getSize());
 		s.mul(this.mountCs(am, mat, cv), e);
@@ -142,7 +110,7 @@ public class LinearElasticConstModel implements ConstitutiveModel, Serializable 
 				|| am instanceof Axisymmetric            
 				|| am instanceof Solid
 				|| am instanceof ReissnerMindlinPlate
-				// ||   am instanceof Heterosis
+				|| am instanceof Heterosis
 				|| am instanceof KirchhoffPlate
 				|| am instanceof PolarPlaneStrain
 				|| am instanceof PolarPlaneStress
@@ -153,16 +121,7 @@ public class LinearElasticConstModel implements ConstitutiveModel, Serializable 
 			throw new AnalysisModelNotValid(this.getLabel() + " and " + am.getLabel());
 		}
 	}
-
-	/** {@inheritDoc} */
-	@Override
-	public void check(ContinuousPointModel am) throws ContinuousPointModelNotValid {
-		if (!(am instanceof ReissnerMindlinPlatePoint 
-				|| am instanceof KirchhoffPlatePoint
-				|| am instanceof PolarPlaneStressPoint)) {
-			throw new ContinuousPointModelNotValid(this.getLabel() + " and " + am.getLabel());
-		}
-	}
+	
 
 	/** {@inheritDoc} */
 	@Override
@@ -180,11 +139,6 @@ public class LinearElasticConstModel implements ConstitutiveModel, Serializable 
 	/** {@inheritDoc} */
 	@Override
 	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, AnalysisModel am, Material mat) {
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public void init(HashMap<Object, Object> previous, HashMap<Object, Object> cv, ContinuousPointModel am, Material mat) {
 	}
 
 	/** {@inheritDoc} */
@@ -217,24 +171,6 @@ public class LinearElasticConstModel implements ConstitutiveModel, Serializable 
 			throw new Exception("Error: Material not valid: " + e.getLocalizedMessage());
 		}
 	}
-
-	/**
-	 * 
-	 * @param am am
-	 * @param mat mat
-	 * @throws Exception Exception
-	 */
-	private void check(ContinuousPointModel am, Material mat) throws Exception {
-		try {
-			this.check(am);
-			this.check(mat);
-		} catch (ContinuousPointModelNotValid e) {
-			e.printStackTrace();
-			throw new Exception("Error: Continuous Point Model not valid: " + e.getLocalizedMessage());
-		} catch (MaterialNotValid e) {
-			e.printStackTrace();
-			throw new Exception("Error: Material not valid: " + e.getLocalizedMessage());
-		}
-	}
+	
 	
 }
