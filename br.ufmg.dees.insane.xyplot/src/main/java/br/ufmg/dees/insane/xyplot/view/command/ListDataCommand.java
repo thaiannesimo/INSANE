@@ -36,6 +36,7 @@ import br.ufmg.dees.insane.xyplot.model.Axis;
 import br.ufmg.dees.insane.xyplot.model.ISequence;
 import br.ufmg.dees.insane.xyplot.model.XYPlot;
 import br.ufmg.dees.insane.xyplot.view.InternalInterfaceXYPlot;
+import br.ufmg.dees.insane.xyplot.view.XYPlotViewState;
 
 /**
  * List data command.
@@ -82,7 +83,7 @@ public class ListDataCommand implements Command {
 		numberFormat.setMaximumFractionDigits(15);
 		numberFormat.setMinimumFractionDigits(15);
 		DecimalFormatSymbols fsym = new DecimalFormatSymbols();
-		fsym.setDecimalSeparator('.');
+		fsym.setDecimalSeparator(((XYPlotViewState) this.intFrame.getView().getViewState()).getDecimalSeparator());
 		numberFormat.setDecimalFormatSymbols(fsym);
 
 		String data = "";

@@ -54,6 +54,8 @@ public class XYPlotViewState extends ViewState implements Serializable {
 	private ArrayList<AxisViewState> axisView = new ArrayList<AxisViewState>();
 	private ArrayList<SequenceViewState> sequencesView = new ArrayList<SequenceViewState>();
 
+	private char decimalSeparator = ',';
+	
 	/**
 	 * The class constructor.
 	 */
@@ -360,6 +362,20 @@ public class XYPlotViewState extends ViewState implements Serializable {
 	 */
 	public void setGridVisualizable(GridVisualizable gridVisualizable) {
 		this.gridVisualizable = gridVisualizable;
+	}
+
+	/**The method return the getDecimalSeparetor.
+	 * @return the decimalSeparetor
+	 */
+	public char getDecimalSeparator() {
+		return decimalSeparator;
+	}
+
+	/**The method sets the String.
+	 * @param decimalSeparetor the decimalSeparetor to set
+	 */
+	public void setDecimalSeparator(char decimalSeparetor) {
+		this.decimalSeparator = decimalSeparetor;
 	}
 
 }

@@ -75,6 +75,8 @@ public final class GeneralSettingsDialog extends SimpleDialog {
 	private final String[] textFontStr;
 	private final String[] textStyle;
 	private final JComboBox precision = new JComboBox(precisionStr);
+	private final String[] decSeparatorStr = { ",", "." };
+	private final JComboBox decimalSeparator = new JComboBox(decSeparatorStr);
 	private final JComboBox titleFontCombo;
 	private final JComboBox titleStyleCombo;
 	private JButton chooseTitleColor = new JButton("Choose");
@@ -86,7 +88,7 @@ public final class GeneralSettingsDialog extends SimpleDialog {
 	private double positionY;
 
 	/**
-	 * Constructor method, calling super with the especific title.
+	 * Constructor method, calling super with the specific title.
 	 * @param parent The parent of the class.
 	 * @param s ViewState
 	 * @see xyplot_view.Interface
@@ -99,19 +101,28 @@ public final class GeneralSettingsDialog extends SimpleDialog {
 		//Sets up the main panel
 		JPanel mainPane = new JPanel();
 		mainPane.setLayout(new GridLayout(2, 2, 2, 2));
-		mainPane.setPreferredSize(new Dimension(350, 430));
-		mainPane.setMaximumSize(new Dimension(350, 430));
+		mainPane.setPreferredSize(new Dimension(350, 460));
+		mainPane.setMaximumSize(new Dimension(350, 460));
 		mainPane.setLayout(new BoxLayout(mainPane, BoxLayout.Y_AXIS));
 
 		//Sets fields according to state
 		precision.setSelectedIndex(state.getPrecision());
 		//set the precisionPane
 		JPanel precisionPane = new JPanel();
-		precisionPane.setLayout(new GridLayout(1, 2, 2, 2));
+		precisionPane.setLayout(new GridLayout(2, 2, 2, 2));
 		precisionPane.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createTitledBorder("Precision"), BorderFactory.createEmptyBorder(2, 2, 2, 2)));
 		precisionPane.setMaximumSize(new Dimension(500, 55));
 		precisionPane.add(new JLabel("Precision:"));
 		precisionPane.add(precision);
+		precisionPane.add(new JLabel("Decimal Separator:"));
+		precisionPane.add(decimalSeparator);
+		if (state.getDecimalSeparator() == ',') {
+			decimalSeparator.setSelectedIndex(0);
+		} else if (state.getDecimalSeparator() == '.') {
+			decimalSeparator.setSelectedIndex(1);
+		} else {
+			decimalSeparator.setSelectedIndex(0);
+		}
 
 		//set up the titlePane
 		JPanel titlePane = new JPanel();
@@ -298,6 +309,15 @@ public final class GeneralSettingsDialog extends SimpleDialog {
 			state.setBgcolor(backColorField.getBackground());
 			state.setBoundaryLineWidth(this.lineWidthDecimalField.getValue());
 			state.setBoundaryColor(this.boundLineColorField.getBackground());
+
+			if (decimalSeparator.getSelectedIndex() == 0) {
+				state.setDecimalSeparator(',');
+			} else if (decimalSeparator.getSelectedIndex() == 1) {
+				state.setDecimalSeparator('.');
+			} else {
+				state.setDecimalSeparator(',');
+			}
+
 			this.setVisible(false);
 			(parent.getView()).getDrawingArea().repaint();
 
