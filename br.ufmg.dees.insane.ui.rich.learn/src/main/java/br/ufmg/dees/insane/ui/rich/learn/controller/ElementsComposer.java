@@ -91,7 +91,6 @@ public class ElementsComposer implements Composable {
 			}
 			elements.add(draw);
 		}
-
 	}
 
 	/** {@inheritDoc} */

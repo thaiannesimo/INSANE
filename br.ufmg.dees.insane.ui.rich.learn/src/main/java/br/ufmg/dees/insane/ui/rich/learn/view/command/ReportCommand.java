@@ -56,10 +56,7 @@ public class ReportCommand implements Command {
 	/** {@inheritDoc} */
 	public void execute() {
 		this.parent = (InternalInterfaceLearn) parent.getOwner().getDesktop().getSelectedFrame();
-		if (parent.isSolved()) {
-			ReportDialog reportDialog = new ReportDialog(parent);
-			reportDialog.showDialog();
-		} else {
+		if (!(parent.isSolved())) {
 			int solve = JOptionPane.showConfirmDialog(parent, 
 					bundle.getString("uiMsg1Report") + "\n" 
 					+ bundle.getString("uiMsg2Report"), 
@@ -69,10 +66,10 @@ public class ReportCommand implements Command {
 					null); 
 			if (solve == JOptionPane.YES_OPTION) { 
 				parent.solveProblem();
-				ReportDialog reportDialog = new ReportDialog(parent);
-				reportDialog.showDialog();
 			} 
-		} 
+		}
+		ReportDialog reportDialog = new ReportDialog(parent);
+		reportDialog.showDialog();
 	}
 
 	/** {@inheritDoc} */

@@ -22,5 +22,6 @@
 	<classpathentry kind="var" path="M2_REPO/commons-logging/commons-logging/1.1/commons-logging-1.1.jar"/>
 	<classpathentry kind="var" path="M2_REPO/net/java/dev/stax-utils/stax-utils/20060502/stax-utils-20060502.jar"/>
 	<classpathentry kind="var" path="M2_REPO/br/ufmg/dees/insane/geometry/1.0-SNAPSHOT/geometry-1.0-SNAPSHOT.jar"/>
+	<classpathentry kind="var" path="M2_REPO/br/ufmg/dees/insane/model.learn/1.0-SNAPSHOT/model.learn-1.0-SNAPSHOT.jar" sourcepath="/INSANE_SRC"/>
 	<classpathentry kind="output" path="target/classes"/>
 </classpath>

@@ -96,6 +96,7 @@ import br.ufmg.dees.insane.ui.rich.learn.view.command.ReportCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.command.SaveFileAsCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.command.SaveFileCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.command.SetAddPointsCommand;
+import br.ufmg.dees.insane.ui.rich.learn.view.command.SetNaturalCoordsToolTipCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.command.SetRotationXCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.command.SetRotationYCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.command.SetRotationZCommand;
@@ -148,6 +149,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	private final JPanel drawArea = new JPanel();
 	private boolean isSolved = false;
 	private boolean isSaved = false;
+	private boolean isNaturalCoordsOn = false;
 
 	private final ArrayList<JToolBar> tbsNorth = new ArrayList<JToolBar>();
 	private final ArrayList<JToolBar> tbsWest = new ArrayList<JToolBar>();
@@ -233,6 +235,8 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 
 	private final Command tileCmd = new TileViewCommand(this);
 	private final Command cascadeCmd = new CascadeViewCommand(this);
+	
+	private final Command naturalCoordsCmd = new SetNaturalCoordsToolTipCommand(this);
 
 	//	****************************************************************************
 	//									Menus
@@ -350,6 +354,9 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	private static CmdButton btnReport = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Report16.gif")));
 	private static CmdButton btnHelp = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Help16.gif")));
 
+	private static JToolBar toolBarNaturalCoords = new JToolBar();
+	private static CmdButton btnNaturalCoords = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/NaturalCoords.png")));
+	
 	private static JToolBar toolBarEquations = new JToolBar();
 	private static CmdButton btnAutoEquations = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Eq11.gif")));
 	private static CmdButton btnShowSelEquations = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/EqSel.gif")));
@@ -370,8 +377,8 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	private static JToolBar toolBarElementEquilibrium = new JToolBar();
 	private static CmdButton btnCompleteStiffness = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/elmK.png")));
 	private static CmdButton btnReducedStiffness = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/elmRedK.png")));
-	private static CmdButton btnCompleteNodalForces = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/carregNodal.png")));
-	private static CmdButton btnReducedNodalForces = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/carregNodalRed.png")));
+	private static CmdButton btnCompleteNodalForces = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/carregNodalElem.png")));
+	private static CmdButton btnReducedNodalForces = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/carregNodalRedElem.png")));
 	private static CmdButton btnCompleteEquivalentNodalForces = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/carregNodalEq.png")));
 	private static CmdButton btnReducedEquivalentNodalForces = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/carregNodalEqRed.png")));
 	private static CmdButton btnLocalStiffness = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/elmLocalK.png")));
@@ -385,7 +392,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	private static CmdButton btnModelForces = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/carregNodalEqModelo.png")));
 	private static CmdButton btnModelReducedForces = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/carregNodalEqModeloRed.png")));
 	private static CmdButton btnModelNodalForces = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/carregNodalModelo.png")));
-	private static CmdButton btnModelReducedNodalForces = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/carregNodalModeloRed.png")));
+	private static CmdButton btnModelReducedNodalForces = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/carregNodalRedModelo.png")));
 
 	private static JToolBar toolBarElementSolution = new JToolBar();
 
@@ -500,6 +507,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		//North ToolBars
 		setNorthToolBarList(getToolBarFile());
 		setNorthToolBarList(getToolBarLearn());
+		setNorthToolBarList(getToolBarNaturalCoords());
 		setNorthToolBarList(getToolBarPoints());
 		setNorthToolBarList(getToolBarSelection());
 		setNorthToolBarList(getToolBarLoadCombinations());
@@ -614,8 +622,8 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		btnElementEquilibrium.setToolTipText(bundle.getString("uiItemElementEquilibrium"));
 		btnCompleteStiffness.setToolTipText(bundle.getString("uiItemCompleteStiffness"));
 		btnReducedStiffness.setToolTipText(bundle.getString("uiItemReducedStiffness"));
-		btnGetTransformationMatrix.setText(bundle.getString("uiItemTransformationMatrix"));
-		btnLocalStiffness.setText(bundle.getString("uiItemLocalStiffness"));
+		btnGetTransformationMatrix.setToolTipText(bundle.getString("uiItemTransformationMatrix"));
+		btnLocalStiffness.setToolTipText(bundle.getString("uiItemLocalStiffness"));
 
 		toolBarModelEquilibrium.setName(bundle.getString("uiMenuModelEquilibrium"));
 		btnModelEquilibrium.setToolTipText(bundle.getString("uiItemModelEquilibrium"));
@@ -1061,6 +1069,21 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 
 		return toolBarFile;
 	}
+	
+	/** Makes the ToolBar Natural Coords with its components.
+	 * @return toolBarNaturalCoords Natural Coords ToolBar 
+	 */
+	private JToolBar getToolBarNaturalCoords() {
+		toolBarNaturalCoords.removeAll();
+		toolBarNaturalCoords.setFloatable(true);
+
+		toolBarNaturalCoords.add(btnNaturalCoords);
+		btnNaturalCoords.removeListeners();
+		btnNaturalCoords.setCommand(naturalCoordsCmd);
+		btnNaturalCoords.addActionListener(this);
+
+		return toolBarNaturalCoords;
+	}
 
 	/** Makes the ToolBar Zoom with its components. 
 	 * @return toolBarZoom Zoom ToolBar 
@@ -1432,20 +1455,20 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		btnReducedEquivalentNodalForces.removeListeners();
 		btnReducedEquivalentNodalForces.addActionListener(this);
 
-		toolBarElementEquilibrium.add(btnGetTransformationMatrix);
-		btnGetTransformationMatrix.setCommand(frameElementTransformationMatrixCmd);
-		btnGetTransformationMatrix.removeListeners();
-		btnGetTransformationMatrix.addActionListener(this);
-
 		toolBarElementEquilibrium.add(btnLocalStiffness);
 		btnLocalStiffness.setCommand(frameElementLocalStiffnessCmd);
 		btnLocalStiffness.removeListeners();
 		btnLocalStiffness.addActionListener(this);
 
-//		if (!(learnModel.getFemModel().getElementsList().get(0) instanceof FrameElement)) {
-//			btnGetTransformationMatrix.setEnabled(false);
-//			btnLocalStiffness.setEnabled(false);
-//		}
+		toolBarElementEquilibrium.add(btnGetTransformationMatrix);
+		btnGetTransformationMatrix.setCommand(frameElementTransformationMatrixCmd);
+		btnGetTransformationMatrix.removeListeners();
+		btnGetTransformationMatrix.addActionListener(this);
+
+		if (!(learnModel.getFemModel().getElementsList().get(0) instanceof FrameElement)) {
+			btnGetTransformationMatrix.setEnabled(false);
+			btnLocalStiffness.setEnabled(false);
+		}
 
 		toolBarElementEquilibrium.add(btnElementEquilibrium);
 		btnElementEquilibrium.setCommand(elementEquilibriumCmd);
@@ -1555,6 +1578,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 			menuItemLoadCombination.addActionListener(new ActionListener() {
 				public void actionPerformed(ActionEvent e) {
 					solution.setLoadCombination(learnModel.getFemModel().getLoadCombination(((JMenuItem) e.getSource()).getText()));
+					femAssembler.addLoading(learnModel.getFemModel().getLoadCombination(((JMenuItem) e.getSource()).getText()));
 					menuLoadCombination.setText(((JMenuItem) e.getSource()).getText());
 					setSolved(false);
 					view.getController().compose();
@@ -1753,6 +1777,30 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	 */
 	public static CmdButton getBtnSelectElements() {
 		return btnSelectElements;
+	}
+	
+	/**
+	 * Return the btnNaturalCoords.
+	 * @return btnNaturalCoords
+	 */
+	public static CmdButton getBtnNaturalCoords() {
+		return btnNaturalCoords;
+	}
+	
+	/**
+	 * Return the isNaturalCoordsOn.
+	 * @return isNaturalCoordsOn
+	 */
+	public boolean isNaturalCoordsOn() {
+		return isNaturalCoordsOn;
+	}
+
+	/**
+	 * Set the isNaturalCoordsOn.
+	 * @param isNaturalCoordsOn The isNaturalCoordsOn
+	 */
+	public void setNaturalCoordsOn(boolean isNaturalCoordsOn) {
+		this.isNaturalCoordsOn = isNaturalCoordsOn;
 	}
 	
 	/**

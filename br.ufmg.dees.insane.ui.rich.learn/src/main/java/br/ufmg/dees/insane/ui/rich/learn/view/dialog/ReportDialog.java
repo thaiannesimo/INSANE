@@ -501,7 +501,7 @@ public class ReportDialog extends JDialog implements ActionListener {
 				}
 
 				LearnPersistenceAsXML learnPersist = new LearnPersistenceAsXML();
-				//learnPersist.setElementsData(((LearnController) parent.getView().getController()).getElementsData());
+				learnPersist.setLearnModel(parent.getLearnModel());
 				learnPersist.setElementsToReport(elementToReport);
 				learnPersist.setPointsToReport(pointsToReport);
 				learnPersist.setAssembler(parent.getFemAssembler());

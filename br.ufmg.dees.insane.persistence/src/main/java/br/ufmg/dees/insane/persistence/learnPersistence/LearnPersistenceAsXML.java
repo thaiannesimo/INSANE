@@ -31,7 +31,6 @@ import java.io.OutputStream;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.ListIterator;
 import java.util.Observable;
 import java.util.Observer;
@@ -55,6 +54,7 @@ import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.element.FrameElement;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
+import br.ufmg.dees.insane.model.learn.LearnModel;
 import br.ufmg.dees.insane.persistence.Persistence;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -74,9 +74,9 @@ import br.ufmg.dees.insane.util.pointValues.PointValues;
 public class LearnPersistenceAsXML implements Persistence, Observer {
 
 	private Assembler assembler;
+	private LearnModel learnModel;
 	private ArrayList<Element> elementsToReport = new ArrayList<Element>();
 	private ArrayList<Object> pointsToReport = new ArrayList<Object>();
-	private HashMap<Element, ArrayList<Object>> elementsData = new HashMap<Element, ArrayList<Object>>();
 
 	private Boolean reportNodeEquations = false;
 	private Boolean reportDisplacements = false; 
@@ -243,15 +243,15 @@ public class LearnPersistenceAsXML implements Persistence, Observer {
 	 * The method responsible for creating the table with node equations information.
 	 */
 	private void nodeEquations() {
-		String[][] table = new String[assembler.getModel().getNodesList().size() + 1][assembler.getModel().getNodesList().get(0).getNumberOfDegreesOfFreedom() + 1];
+		String[][] table = new String[learnModel.getFemModel().getNodesList().size() + 1][learnModel.getFemModel().getNodesList().get(0).getNumberOfDegreesOfFreedom() + 1];
 
 		table[0][0] = "Nodes";
-		for (int i = 0; i < assembler.getModel().getNodesList().get(0).getNumberOfDegreesOfFreedom(); i++) {
-			table[0][i + 1] = assembler.getModel().getNodesList().get(0).getNodeValues(Node.DOF_LABELS).getStringPointValue().get(i);
+		for (int i = 0; i < learnModel.getFemModel().getNodesList().get(0).getNumberOfDegreesOfFreedom(); i++) {
+			table[0][i + 1] = learnModel.getFemModel().getNodesList().get(0).getNodeValues(Node.DOF_LABELS).getStringPointValue().get(i);
 		}
 
-		for (int i = 0; i < assembler.getModel().getNodesList().size(); i++) {
-			Node node = assembler.getModel().getNodesList().get(i);
+		for (int i = 0; i < learnModel.getFemModel().getNodesList().size(); i++) {
+			Node node = learnModel.getFemModel().getNodesList().get(i);
 			table[i + 1][0] = node.getLabel();
 			PointValues pv = node.getNodeValues(Node.EQUATIONS);
 			if (pv != null) {
@@ -294,7 +294,7 @@ public class LearnPersistenceAsXML implements Persistence, Observer {
 	 * The method responsible for creating matrix displacements.
 	 */
 	private void pointDisplacements() {
-		ListIterator<Element> elmIt = assembler.getModel().getElementsList().listIterator();
+		ListIterator<Element> elmIt = learnModel.getFemModel().getElementsList().listIterator();
 		while (elmIt.hasNext()) {
 			Element elm = elmIt.next();
 			IMatrix displacementMatrix = getDisplacementMatrix(elm);
@@ -320,7 +320,7 @@ public class LearnPersistenceAsXML implements Persistence, Observer {
 	 * The method responsible for creating matrix strain.
 	 */
 	private void pointStrain() {
-		ListIterator<Element> elmIt = assembler.getModel().getElementsList().listIterator();
+		ListIterator<Element> elmIt = learnModel.getFemModel().getElementsList().listIterator();
 		while (elmIt.hasNext()) {
 			Element elm = elmIt.next();
 			IMatrix displacementMatrix = getDisplacementMatrix(elm);
@@ -348,7 +348,7 @@ public class LearnPersistenceAsXML implements Persistence, Observer {
 	 * The method responsible for creating matrix stress.
 	 */
 	private void pointStress() {
-		ListIterator<Element> elmIt = assembler.getModel().getElementsList().listIterator();
+		ListIterator<Element> elmIt = learnModel.getFemModel().getElementsList().listIterator();
 		while (elmIt.hasNext()) { 
 			Element elm = elmIt.next();
 			IMatrix displacementMatrix = getDisplacementMatrix(elm);
@@ -749,20 +749,24 @@ public class LearnPersistenceAsXML implements Persistence, Observer {
 	public ArrayList<Vertex> getVertexSelection(Element element) {
 		ArrayList<Vertex> vertexSelection = new ArrayList<Vertex>();
 
-		ArrayList<Object> data = elementsData.get(element);
 		for (int j = 0; j < pointsToReport.size(); j++) {
-			if (data.contains(pointsToReport.get(j))) {
-				Vertex vertex = new Vertex();
-				if (pointsToReport.get(j) instanceof Node) {
-					vertex.setCoords(element.getNaturalCoords(((Node) pointsToReport.get(j)).getPoint()));
-					vertex.setId("Node " + ((Node) pointsToReport.get(j)).getLabel());
-				} else if (pointsToReport.get(j) instanceof Degeneration) {
-					vertex.setCoords(((Degeneration) pointsToReport.get(j)).getRepresentation().getNaturalcoords().toDouble());
-					vertex.setId("Gauss " + ((Degeneration) pointsToReport.get(j)).getLabel());
-				} else if (pointsToReport.get(j) instanceof Vertex) {
-					vertex.setCoords(element.getNaturalCoords(((Vertex) pointsToReport.get(j)).getCoords()));
-					vertex.setId(((Vertex) pointsToReport.get(j)).getId());
+			Vertex vertex = new Vertex();
+			if (pointsToReport.get(j) instanceof Node) {
+				for (int i = 0; i < element.getIncidence().size(); i++) {
+					if (element.getIncidence().get(i).getNode().equals(pointsToReport.get(j))) {
+						vertex.setCoords(element.getNaturalCoords(((Node) pointsToReport.get(j)).getPoint()));
+						vertex.setId("Node " + ((Node) pointsToReport.get(j)).getLabel());
+						vertexSelection.add(vertex);
+						break;
+					}
 				}
+			} else if (element.getDegenerations().contains(pointsToReport.get(j))) {
+				vertex.setCoords(((Degeneration) pointsToReport.get(j)).getRepresentation().getNaturalcoords().toDouble());
+				vertex.setId("Gauss " + ((Degeneration) pointsToReport.get(j)).getLabel());
+				vertexSelection.add(vertex);
+			} else if (learnModel.getInteractiveData().getElementValues(element).getPoints().contains(pointsToReport.get(j))) {
+				vertex.setCoords(element.getNaturalCoords(((Vertex) pointsToReport.get(j)).getCoords()));
+				vertex.setId(((Vertex) pointsToReport.get(j)).getId());
 				vertexSelection.add(vertex);
 			}
 		}
@@ -782,7 +786,7 @@ public class LearnPersistenceAsXML implements Persistence, Observer {
 		}
 
 		if (elementsSelection.size() < 1) {
-			elementsSelection = assembler.getModel().getElementsList();
+			elementsSelection = learnModel.getFemModel().getElementsList();
 		}
 
 		return elementsSelection;
@@ -1156,6 +1160,22 @@ public class LearnPersistenceAsXML implements Persistence, Observer {
 	}
 
 	/**
+	 * Return the learnModel.
+	 * @return learnModel
+	 */
+	public LearnModel getLearnModel() {
+		return learnModel;
+	}
+
+	/**
+	 * Set the learnModel.
+	 * @param learnModel The learnModel
+	 */
+	public void setLearnModel(LearnModel learnModel) {
+		this.learnModel = learnModel;
+	}
+
+	/**
 	 * Set if node equations will or not be reported.
 	 * @param reportNodeEquations The reportNodeEquations
 	 */
@@ -1281,14 +1301,6 @@ public class LearnPersistenceAsXML implements Persistence, Observer {
 	 */
 	public void setReportModelEquilibrium(Boolean reportModelEquilibrium) {
 		this.reportModelEquilibrium = reportModelEquilibrium;
-	}
-
-	/**
-	 * Set the element data.
-	 * @param elementData The elementData
-	 */
-	public void setElementsData(HashMap<Element, ArrayList<Object>> elementData) {
-		this.elementsData = elementData;
 	}
 
 	/**

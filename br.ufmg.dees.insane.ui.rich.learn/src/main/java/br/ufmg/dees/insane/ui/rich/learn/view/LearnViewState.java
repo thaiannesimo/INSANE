@@ -98,7 +98,9 @@ public class LearnViewState extends ViewState implements Serializable {
 		this.getNodalLoadVisualizable().setColorRZ(Color.GREEN);
 
 		this.equationsVisualizable.setLabelOn(true);
-		this.equationsVisualizable.setLabelSize(10);
+		this.getNodalLoadVisualizable().setCoordsOn(false);
+		this.equationsVisualizable.setLabelSize(12);
+		this.equationsVisualizable.setCoordsSize(10);
 
 		this.pointVisualizable.setMarkType((byte) 9);
 		this.pointVisualizable.setLabelOn(true);

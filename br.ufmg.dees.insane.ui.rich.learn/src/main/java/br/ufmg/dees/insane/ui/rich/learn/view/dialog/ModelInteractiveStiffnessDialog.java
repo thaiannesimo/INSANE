@@ -105,6 +105,7 @@ public class ModelInteractiveStiffnessDialog {
 			for (int j = 0; j < kMatrix.getNumCol(); j++) {
 				kMatrixField[i][j] = new DecimalField(kMatrix.getElement(i, j), 7, formatNumber());
 				ToolTipManager.sharedInstance().setInitialDelay(0);
+				ToolTipManager.sharedInstance().setDismissDelay(Integer.MAX_VALUE);
 				kMatrixField[i][j].setToolTipText("<HTML>" + toolTips[i][j] + "</HTML>");
 				kMatrixField[i][j].setBorder(BorderFactory.createEmptyBorder());
 				kMatrixField[i][j].setHorizontalAlignment(SwingConstants.CENTER);
