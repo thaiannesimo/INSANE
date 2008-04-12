@@ -1,3 +1,28 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
 package br.ufmg.dees.insane.ui.rich.mesh.view.dialog;
 
 import java.awt.BorderLayout;
@@ -52,10 +77,10 @@ public class SectionLayersDialog extends JDialog implements ActionListener {
 	private static final long	serialVersionUID	= 1L;
 	public static final int		OK_OPTION			= 0;
 	public static final int		CANCEL_OPTION		= 1;
-	private int					option_Button		= CANCEL_OPTION;
-	private JButton				btn_Ok, btn_Cancel;
-	private JButton				btn_Add, btn_Remove, btn_Example;
-	private JTextField			txtf_Name;
+	private int					optionButton		= CANCEL_OPTION;
+	private JButton				btnOk, btnCancel;
+	private JButton				btnAdd, btnRemove, btnExample;
+	private JTextField			txtfName;
 	private int					w;
 	private Container			container;
 	private NumberFormat		nf;
@@ -63,19 +88,25 @@ public class SectionLayersDialog extends JDialog implements ActionListener {
 	private MeshPrepModel		meshModel;
 	private ArrayList<String>	listNames;
 	private MeshLayersSection	currentSection, newSection;
-	private JComboBox			cmb_Material;
+	private JComboBox			cmbMaterial;
 	private DTableModel			tabModel;
 	private JTable				table;
 	private String[]			columnName;
 
 // ****************************************************************************
 
+	/**
+	 * Default constructor.
+	 * @param frame The InsaneInterface
+	 * @param meshModel The MeshPrepModel
+	 * @param currentSection The MeshSection
+	 */
 	public SectionLayersDialog(InsaneInterface frame, MeshPrepModel meshModel, MeshSection currentSection) {
 		this.currentSection = (MeshLayersSection) currentSection;
 		this.meshModel = meshModel;
 		this.listNames = meshModel.getSectionsLabels();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
-		this.w = 455;
+		this.w = 495;
 		init();
 		this.setTitle(bundle.getString("dlgCrossSec_msg14"));
 		this.setDimensionComponent(this, new Dimension(w, 295));
@@ -98,7 +129,10 @@ public class SectionLayersDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
-	/** Return the main panel. */
+	/** 
+	 * Return the main panel.
+	 * @return mainPanel
+	 */
 	private JPanel getMainPanel() {
 		JPanel mainPanel = new JPanel();
 		this.setDimensionComponent(mainPanel, new Dimension(w, 225));
@@ -113,7 +147,9 @@ public class SectionLayersDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
-	/** Initializes the components of the dialog. */
+	/**
+	 * @return namePanel
+	 */
 	public JPanel getNamePanel() {
 		Dimension dimPanel = new Dimension(w, 55);
 		Dimension dimTxtf = new Dimension(w - 20, 25);
@@ -123,22 +159,25 @@ public class SectionLayersDialog extends JDialog implements ActionListener {
 		namePanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgCrossSec_msg4")));
 		this.setDimensionComponent(namePanel, dimPanel);
 
-		txtf_Name = new JTextField();
-		this.setDimensionComponent(txtf_Name, dimTxtf);
+		txtfName = new JTextField();
+		this.setDimensionComponent(txtfName, dimTxtf);
 
-		namePanel.add(txtf_Name);
+		namePanel.add(txtfName);
 
 		return namePanel;
 	}
 
 // ****************************************************************************
 
+	/**
+	 * @return sectionPanel
+	 */
 	private JPanel getSectionPanel() {
 		Dimension dimPanel = new Dimension(w, 170);
 
-		Dimension dimPanelTable = new Dimension(315, 140);
-		Dimension dimScrollPanel = new Dimension(315, 140);
-		Dimension dimTable = new Dimension(290, 140);
+		Dimension dimPanelTable = new Dimension(355, 140);
+		Dimension dimScrollPanel = new Dimension(355, 140);
+		Dimension dimTable = new Dimension(330, 140);
 
 		Dimension dimPanelButtons = new Dimension(100, 140);
 		Dimension dimButtons = new Dimension(100, 25);
@@ -154,13 +193,14 @@ public class SectionLayersDialog extends JDialog implements ActionListener {
 		panelTable.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
 		this.setDimensionComponent(panelTable, dimPanelTable);
 
-		columnName = new String[3];
+		columnName = new String[4];
 		columnName[0] = bundle.getString("dlgSecLayers_msg1");
-		columnName[1] = "h";
-		columnName[2] = "Material";
-		Object[][] cells = new Object[0][3];
+		columnName[1] = "b";
+		columnName[2] = "h";
+		columnName[3] = "Material";
+		Object[][] cells = new Object[0][4];
 
-		tabModel = new DTableModel(0, 3);
+		tabModel = new DTableModel(0, 4);
 		tabModel.setDataVector(cells, columnName);
 
 		table = new JTable(tabModel);
@@ -185,23 +225,23 @@ public class SectionLayersDialog extends JDialog implements ActionListener {
 		panelButtons.setLayout(new BoxLayout(panelButtons, BoxLayout.Y_AXIS));
 		this.setDimensionComponent(panelButtons, dimPanelButtons);
 
-		btn_Add = new JButton(bundle.getString("btnAdd"));
-		this.setDimensionComponent(btn_Add, dimButtons);
-		btn_Add.addActionListener(this);
+		btnAdd = new JButton(bundle.getString("btnAdd"));
+		this.setDimensionComponent(btnAdd, dimButtons);
+		btnAdd.addActionListener(this);
 
-		btn_Remove = new JButton(bundle.getString("btnRemove"));
-		this.setDimensionComponent(btn_Remove, dimButtons);
-		btn_Remove.addActionListener(this);
+		btnRemove = new JButton(bundle.getString("btnRemove"));
+		this.setDimensionComponent(btnRemove, dimButtons);
+		btnRemove.addActionListener(this);
 
-		btn_Example = new JButton(bundle.getString("btnExample"));
-		this.setDimensionComponent(btn_Example, dimButtons);
-		btn_Example.addActionListener(this);
+		btnExample = new JButton(bundle.getString("btnExample"));
+		this.setDimensionComponent(btnExample, dimButtons);
+		btnExample.addActionListener(this);
 
-		panelButtons.add(btn_Add);
+		panelButtons.add(btnAdd);
 		panelButtons.add(this.includeSpace());
-		panelButtons.add(btn_Remove);
+		panelButtons.add(btnRemove);
 		panelButtons.add(this.includeSpace());
-		panelButtons.add(btn_Example);
+		panelButtons.add(btnExample);
 
 		// ----------------------------------------------------------------------
 
@@ -213,6 +253,9 @@ public class SectionLayersDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
+	/**
+	 * @return panelButtons
+	 */
 	private JPanel getButtonsPanel() {
 		Dimension dimButtons = new Dimension(85, 25);
 
@@ -220,43 +263,50 @@ public class SectionLayersDialog extends JDialog implements ActionListener {
 		this.setDimensionComponent(panelButtons, new Dimension(w, 35));
 		panelButtons.setLayout(new FlowLayout(FlowLayout.CENTER, 15, 0));
 
-		btn_Ok = new JButton(bundle.getString("btnOk"));
-		this.setDimensionComponent(btn_Ok, dimButtons);
-		btn_Ok.addActionListener(this);
+		btnOk = new JButton(bundle.getString("btnOk"));
+		this.setDimensionComponent(btnOk, dimButtons);
+		btnOk.addActionListener(this);
 
-		btn_Cancel = new JButton(bundle.getString("btnCancel"));
-		this.setDimensionComponent(btn_Cancel, dimButtons);
-		btn_Cancel.addActionListener(this);
-		getRootPane().setDefaultButton(btn_Cancel);
+		btnCancel = new JButton(bundle.getString("btnCancel"));
+		this.setDimensionComponent(btnCancel, dimButtons);
+		btnCancel.addActionListener(this);
+		getRootPane().setDefaultButton(btnCancel);
 
-		panelButtons.add(btn_Ok);
-		panelButtons.add(btn_Cancel);
+		panelButtons.add(btnOk);
+		panelButtons.add(btnCancel);
 
 		return panelButtons;
 	}
 
 // ****************************************************************************
-
+	
+	/**
+	 * @return cmbMaterial
+	 */
 	private JComboBox initMaterialList() {
-		cmb_Material = new JComboBox();
+		cmbMaterial = new JComboBox();
 
 		if (meshModel.getMaterialsList().size() != 0) {
 			for (int i = 0; i < meshModel.getMaterialsList().size(); i++) {
-				cmb_Material.addItem(meshModel.getMaterialsList().get(i).getLabel());
+				cmbMaterial.addItem(meshModel.getMaterialsList().get(i).getLabel());
 			}
 		} else {
-			cmb_Material.addItem(bundle.getString("dlgMaterial_msg12"));
+			cmbMaterial.addItem(bundle.getString("dlgMaterial_msg12"));
 		}
 
-		cmb_Material.setPreferredSize(new Dimension(255, 25));
-		cmb_Material.setSelectedIndex(0);
+		cmbMaterial.setPreferredSize(new Dimension(255, 25));
+		cmbMaterial.setSelectedIndex(0);
 
-		return cmb_Material;
+		return cmbMaterial;
 	}
 
 // ****************************************************************************
 
-	/** Sets the dimensions for the components. */
+	/** 
+	 * Sets the dimensions for the components.
+	 * @param comp The Component
+	 * @param dim The Dimension
+	 */
 	private void setDimensionComponent(Component comp, Dimension dim) {
 		comp.setSize(dim);
 		comp.setPreferredSize(dim);
@@ -266,15 +316,18 @@ public class SectionLayersDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
+	/**
+	 *  Applies the changes.
+	 */
 	private void applyChanges() {
 		this.closeTableEditors();
 		try {
 			String currentLabel = newSection.getLabel();
-			String newLabel = txtf_Name.getText();
-			
+			String newLabel = txtfName.getText();
+
 			if (!currentLabel.equals(newLabel)) {
 				LinkedList<Face> faceList = this.meshModel.getDataStructure().getFacesList();
-				
+
 				ListIterator<Face> itr = faceList.listIterator();
 				while (itr.hasNext()) {
 					Face face = itr.next();
@@ -285,11 +338,13 @@ public class SectionLayersDialog extends JDialog implements ActionListener {
 				}
 			}
 			newSection.setLabel(newLabel);
-			
-			for (int i = 0; i < table.getRowCount(); i++) {
-				double h = Double.parseDouble((String) table.getModel().getValueAt(i, 1));
-				MeshMaterial mat = meshModel.getMaterial(((String) table.getModel().getValueAt(i, 2)));
 
+			for (int i = 0; i < table.getRowCount(); i++) {
+				double b = Double.parseDouble((String) table.getModel().getValueAt(i, 1));
+				double h = Double.parseDouble((String) table.getModel().getValueAt(i, 2));
+				MeshMaterial mat = meshModel.getMaterial(((String) table.getModel().getValueAt(i, 3)));
+
+				newSection.getBLayers().set(i, b);
 				newSection.getHLayers().set(i, h);
 				newSection.getLayerMaterial().set(i, mat);
 			}
@@ -302,7 +357,7 @@ public class SectionLayersDialog extends JDialog implements ActionListener {
 			newSection.setHeight(hTotal);
 
 			this.setVisible(false);
-			this.option_Button = OK_OPTION;
+			this.optionButton = OK_OPTION;
 		} catch (Exception ex) {
 			Toolkit.getDefaultToolkit().beep();
 			String msg = bundle.getString("dlgAlertMsg2");
@@ -313,26 +368,33 @@ public class SectionLayersDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
-	/** Adds a new line at load cases table */
+	/** 
+	 * Adds a new line at load cases table. 
+	 */
 	private void addLayer() {
-		double h = 1.0;
+		double b = 1.0;
+		double h = 0.10;
 		MeshMaterial mat = meshModel.getMaterialsList().get(0);
 
+		newSection.getBLayers().add(b);
 		newSection.getHLayers().add(h);
 		newSection.getLayerMaterial().add(mat);
 		int nL = table.getRowCount() + 1;
 
-		Object[] newLine = new Object[3];
+		Object[] newLine = new Object[4];
 		newLine[0] = nL;
-		newLine[1] = "" + h;
-		newLine[2] = mat.getLabel();
+		newLine[1] = "" + b;
+		newLine[2] = "" + h;
+		newLine[3] = mat.getLabel();
 		this.tabModel.addRow(newLine);
-		this.setDimensionComponent(table, new Dimension(290, nL * 25));
+		this.setDimensionComponent(table, new Dimension(330, nL * 25));
 	}
 
 // ****************************************************************************
 
-	/** Removes the selected line at load cases table */
+	/** 
+	 * Removes the selected line at load cases table.
+	 */
 	private void removeLayer() {
 		this.closeTableEditors();
 
@@ -340,6 +402,7 @@ public class SectionLayersDialog extends JDialog implements ActionListener {
 
 		if (sel >= 0) {
 			tabModel.removeRow(sel);
+			newSection.getBLayers().remove(sel);
 			newSection.getHLayers().remove(sel);
 			newSection.getLayerMaterial().remove(sel);
 
@@ -363,22 +426,23 @@ public class SectionLayersDialog extends JDialog implements ActionListener {
 			newSection.setLabel(label);
 			newSection.setType(bundle.getString("dlgCrossSec_msg14")); // Layers
 			meshModel.getSectionsList().add(newSection);
-			txtf_Name.setText(label);
+			txtfName.setText(label);
 		} else {
 			newSection = currentSection;
-			txtf_Name.setText(currentSection.getLabel());
+			txtfName.setText(currentSection.getLabel());
 
 			int nL = currentSection.getHLayers().size();
-			Object[][] cells = new Object[nL][3];
+			Object[][] cells = new Object[nL][4];
 			for (int i = 0; i < nL; i++) {
 				cells[i][0] = i + 1;
-				cells[i][1] = "" + currentSection.getHLayers().get(i);
-				cells[i][2] = "" + currentSection.getLayerMaterial().get(i).getLabel();
+				cells[i][1] = "" + currentSection.getBLayers().get(i);
+				cells[i][2] = "" + currentSection.getHLayers().get(i);
+				cells[i][3] = "" + currentSection.getLayerMaterial().get(i).getLabel();
 			}
-			tabModel = new DTableModel(nL, 3);
+			tabModel = new DTableModel(nL, 4);
 			tabModel.setDataVector(cells, columnName);
 			table.setModel(tabModel);
-			this.setDimensionComponent(table, new Dimension(290, nL * 25));
+			this.setDimensionComponent(table, new Dimension(330, nL * 25));
 			this.setTableFeatures();
 			table.repaint();
 		}
@@ -391,46 +455,50 @@ public class SectionLayersDialog extends JDialog implements ActionListener {
 		TableColumnModel columnModel = table.getColumnModel();
 		columnModel.getColumn(1).getCellEditor().stopCellEditing();
 		columnModel.getColumn(2).getCellEditor().stopCellEditing();
+		columnModel.getColumn(3).getCellEditor().stopCellEditing();
 	}
 
 // ****************************************************************************
 
-	/** The actionPerformed method. */
+	/** {@inheritDoc} */
 	public void actionPerformed(ActionEvent e) {
 
-		if (e.getSource() == btn_Ok) {
+		if (e.getSource() == btnOk) {
 			this.applyChanges();
-		} else if (e.getSource() == btn_Add) {
+		
+		} else if (e.getSource() == btnAdd) {
 			this.addLayer();
-		}
-
-		else if (e.getSource() == btn_Remove) {
+		
+		} else if (e.getSource() == btnRemove) {
 			this.removeLayer();
-		}
-
-		else if (e.getSource() == btn_Example) {
+		
+		} else if (e.getSource() == btnExample) {
 			String titulo = bundle.getString("dlgSecLayers_msg2");
 			String fig = "SecLayers.gif";
 			new ShowImageDialog(this, titulo, fig);
 		} else {
 			this.setVisible(false);
-			this.option_Button = CANCEL_OPTION;
+			this.optionButton = CANCEL_OPTION;
 			this.dispose();
 		}
 	}
 
 // ****************************************************************************
 
-	/** Returns the option_button. */
+	/**
+	 * @return optionButton
+	 */
 	public int getOptionButton() {
-		return this.option_Button;
+		return this.optionButton;
 	}
 
 // ****************************************************************************
 
-	/** Returns the section name. */
+	/**
+	 * @return txtfName
+	 */
 	public String getSectionName() {
-		return this.txtf_Name.getText();
+		return this.txtfName.getText();
 	}
 
 // ****************************************************************************
@@ -439,19 +507,24 @@ public class SectionLayersDialog extends JDialog implements ActionListener {
 	private void setTableFeatures() {
 		table.getColumnModel().getColumn(0).setPreferredWidth(30);
 		table.getColumnModel().getColumn(1).setPreferredWidth(40);
-		table.getColumnModel().getColumn(2).setPreferredWidth(220);
+		table.getColumnModel().getColumn(2).setPreferredWidth(40);
+		table.getColumnModel().getColumn(3).setPreferredWidth(220);
 
 		TableColumnModel columnModel = table.getColumnModel();
 
 		JTextField txtf = new JTextField("");
 		txtf.setBackground(new Color(255, 255, 204));
 		columnModel.getColumn(1).setCellEditor(new DefaultCellEditor(txtf));
-		columnModel.getColumn(2).setCellEditor(new DefaultCellEditor(this.cmb_Material));
+		columnModel.getColumn(2).setCellEditor(new DefaultCellEditor(txtf));
+		columnModel.getColumn(3).setCellEditor(new DefaultCellEditor(this.cmbMaterial));
 	}
 
 // ****************************************************************************
 
-	/** Return a JLabel called space and put it between the buttons. */
+	/** 
+	 * Return a JLabel called space and put it between the buttons.
+	 * @return space
+	 */
 	private JLabel includeSpace() {
 		JLabel space = new JLabel();
 		this.setDimensionComponent(space, new Dimension(10, 10));
@@ -465,17 +538,24 @@ public class SectionLayersDialog extends JDialog implements ActionListener {
 
 		private static final long	serialVersionUID	= 1L;
 
+		/**
+		 * Default constructor.
+		 * @param nRows The number of rows
+		 * @param nColumns The number of columns
+		 */
 		public DTableModel(int nRows, int nColumns) {
 			super.setRowCount(nRows);
 			super.setColumnCount(nColumns);
 		}
 
+		/**
+		 * {@inheritDoc}
+		 */
 		public boolean isCellEditable(int row, int col) {
 			if (col == 0) {
 				return false;
-			} else {
-				return true;
 			}
+			return true;
 		}
 	}
 

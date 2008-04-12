@@ -85,7 +85,7 @@ public class MakeHoleStage1Command implements Command, Cloneable {
 			intFrame.getView().getDrawingArea().setClickedCommand(new SelectToMakeHoleCommand(intFrame));
 			intFrame.getView().getDrawingArea().setRightClickedCommand(cmd);
 		} else {
-			// {"cmdMakeHole_msg6", "O objeto selecionado n�o � uma face."},
+			// {"cmdMakeHole_msg6", "The selected object is not a face."}
 			String msg = bundle.getString("cmdMakeHole_msg6");
 			((InsaneInterface) intFrame.getOwner()).getStatusBar().addText(msg);
 			JOptionPane.showMessageDialog(null, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);

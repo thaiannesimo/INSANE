@@ -103,7 +103,6 @@ public class OpEulerKV {
 		}
 
 		for (int i = 0; i < facesToRemove.size(); i++) {
-			System.out.println("Removendo face " + facesToRemove.get(i).getId());
 			dataStructure.removeFaceList(facesToRemove.get(i));
 		}
 

@@ -188,7 +188,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"uiMnuDraw", "Desenhar"},
 		{"uiVertex", "Ponto"},
 		{"uiEdge", "Linha"},
-		{"uiFace", "Região Poligonal"},
+		{"uiFace", "Região Retangular"},
 		{"uiFaceC", "Região Circular"},
 		{"uiPolyline", "MultiLinha"},
 		{"uiRectangle", "Ret\u00e2ngulo"},
@@ -436,8 +436,8 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		
 		
 		// Grid Dialog
-		{"dlgGrid_msg1", "Grid"},
-		{"dlgGrid_msg2", "Dimens\u00f5es do grid"},
+		{"dlgGrid_msg1", "Grade"},
+		{"dlgGrid_msg2", "Dimens\u00f5es da grade"},
 		{"dlgGrid_msg3", "Cor"},
 		{"dlgGrid_msg4", "Largura"},
 		{"dlgGrid_msg5", "Altura"},
@@ -840,7 +840,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		
 		// Processor Dialog
 		{"dlgProcessor_msg0", "Processar Modelo"},
-		{"dlgProcessor_msg1", "Solução"},
+		{"dlgProcessor_msg1", "Tipo de Análise"},
 		{"dlgProcessor_msg2", "Tipo de processador"},
 		{"dlgProcessor_msg3", "Automático"},
 		{"dlgProcessor_msg4", "Interativo"},
@@ -854,7 +854,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		
 		
 		// Processor Dialog Solution List
-		{"dlgSolution_msg0", "Categoria"},
+		{"dlgSolution_msg0", "Tipo de Solução"},
 
 		{"dlgSolution_msg1", "Linear Static Analisys"},
 		{"dlgSolution_msg2", "Physically Non-Linear Static Analysis"},
@@ -870,7 +870,6 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgSolution_msg11", "Cilindrical Arc Length Control"},
 		{"dlgSolution_msg12", "Initialy Orthogonal Arc Length Control"},
 		{"dlgSolution_msg13", "Iteratively Orthogonal Arc Length Control"},
-		
 		{"dlgSolution_msg14", "Modal Vibration"},
 		{"dlgSolution_msg15", "Displacement Superposition"},
 		{"dlgSolution_msg16", "Aceleration Superposition"},
@@ -878,14 +877,49 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgSolution_msg18", "Wilson-Theta"},
 		{"dlgSolution_msg19", "Central Difference"},
 		
+		{"dlgSolution_msg20", "Step"},
+		{"dlgSolution_msg21", "Standard Newton Raphson"},
+		{"dlgSolution_msg22", "Modified Newton Raphson"},
+		{"dlgSolution_msg23", "Orthogonal Residue Standard Newton Raphson"},
+		
+		{"dlgSolution_msg24", "Damping Type"},
+		{"dlgSolution_msg25", "prescribed"},
+		{"dlgSolution_msg26", "material"},
+		{"dlgSolution_msg27", "rayleigh"},
+		
+		{"dlgSolution_msg28", "Modal Problem"},
+		{"dlgSolution_msg29", "Inverse Iteration"},
+		{"dlgSolution_msg30", "Subspace Iteration"},
+		
+		{"dlgSolution_msg31", "Direction Control"},
+		{"dlgSolution_msg32", "Direction X"},
+		{"dlgSolution_msg33", "Direction Y"},
+		{"dlgSolution_msg34", "Direction Z"},
+		
+		{"dlgSolution_msg201", "End Time"},
+		{"dlgSolution_msg202", "Time Step Length"},
+		{"dlgSolution_msg203", "Precision"},
+		{"dlgSolution_msg204", "Number Of Modes"},
+		{"dlgSolution_msg205", "Hilber Factor"},
+		{"dlgSolution_msg206", "Newmark Factor"},
+		{"dlgSolution_msg207", "Theta Factor"},
+		{"dlgSolution_msg208", "Numerical Damping Factor"},
+		{"dlgSolution_msg209", "Num Max Steps"},
+		{"dlgSolution_msg210", "Num Max Iterations"},
+		{"dlgSolution_msg211", "Tolerance"},
+		{"dlgSolution_msg212", "Load Factor"},
+		{"dlgSolution_msg213", "Node Control"},
+
+		{"dlgSolution_msg000", "Modal Damping Vector"},
+		{"dlgSolution_msg000", "Convergence Type"},
+		{"dlgSolution_msg000", "Displacement Max"},
+
 		{"dlgSolution_msg101", "Arc Length Control"},
 		{"dlgSolution_msg102", "Frequencies and Vibration Modes"},
 		{"dlgSolution_msg103", "Time History"},
 		
 		{"dlgSolution_msg104", "Parâmetros"},
 
-		
-		
 		
 		// Framed Attributes Dialog
 		{"dlgFramedAttr_msg0", "Atributos para elementos de barra"},

@@ -38,27 +38,29 @@ import br.ufmg.dees.insane.model.prep.mesh.material.MeshMaterial;
 public class MeshLayersSection extends MeshSection implements Serializable {
 
 	private static final long		serialVersionUID	= 1L;
+	
 
-	private double					b					= 1.0;
+	private ArrayList<Double>		bLayers				= new ArrayList<Double>();
 
 	private ArrayList<Double>		hLayers				= new ArrayList<Double>();
 
 	private ArrayList<MeshMaterial>	layerMaterial		= new ArrayList<MeshMaterial>();
 
+
 	/**
-	 * @return the b
+	 * @return the bLayers
 	 */
-	public double getB() {
-		return b;
+	public ArrayList<Double> getBLayers() {
+		return bLayers;
 	}
 
 	/**
-	 * @param b the b to set
+	 * @param layers the bLayers to set
 	 */
-	public void setB(double b) {
-		this.b = b;
+	public void setBLayers(ArrayList<Double> layers) {
+		bLayers = layers;
 	}
-
+	
 	/**
 	 * @return the h_layers
 	 */
@@ -85,5 +87,5 @@ public class MeshLayersSection extends MeshSection implements Serializable {
 	 */
 	public void setLayerMaterial(ArrayList<MeshMaterial> layerMaterial) {
 		this.layerMaterial = layerMaterial;
-	}
+	}	
 }

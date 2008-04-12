@@ -266,10 +266,10 @@ public class ElementsComposer implements Composable {
 		} else if (meshPrepModel.getCombinedElemType().equalsIgnoreCase("COMB")) {
 			this.drawClosedFaces(g);
 			this.drawFaceBondary(g);
-			this.drawOpeneddFaces(g);
+			this.drawOpenedFaces(g);
 			
 		} else {
-			this.drawOpeneddFaces(g);
+			this.drawOpenedFaces(g);
 		}
 
 		if (!meshPrepModel.getTempCurveList().isEmpty()) {
@@ -422,7 +422,7 @@ public class ElementsComposer implements Composable {
 	 * Draws the opened faces.
 	 * @param g The Graphics2D.
 	 */
-	private void drawOpeneddFaces(Graphics2D g) {
+	private void drawOpenedFaces(Graphics2D g) {
 		Face face;
 
 		ListIterator<Draw> fcs = openedFacesDrawList.listIterator();
@@ -430,8 +430,14 @@ public class ElementsComposer implements Composable {
 			AreaGPDraw areaDraw = (AreaGPDraw) fcs.next();
 			face = (Face) areaDraw.getRepresents();
 
-			areaDraw.setFaceColor(faceViewState.getOpenFaceColor());
-			areaDraw.setFillColor(faceViewState.getOpenFaceColor());
+			if (meshPrepModel.getCombinedElemType().equalsIgnoreCase("COMB")) {
+				areaDraw.setFaceColor(faceViewState.getOpenFaceColor());
+				areaDraw.setFillColor(faceViewState.getOpenFaceColor());
+			} else {
+				areaDraw.setFaceColor(edgeViewState.getColor());
+				areaDraw.setFillColor(edgeViewState.getColor());
+			}
+
 			areaDraw.setLineWidth(edgeViewState.getWidth());
 			areaDraw.setSelectColor(this.view.getViewState().getGeneralVisualizable().getSelectColor());
 			areaDraw.draw(g);
