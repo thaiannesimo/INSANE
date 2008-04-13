@@ -28,18 +28,13 @@ package br.ufmg.dees.insane.ui.rich.learn.view.dialog;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.text.DecimalFormat;
-import java.text.DecimalFormatSymbols;
-import java.text.NumberFormat;
 import java.util.HashMap;
 import java.util.ListIterator;
-import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.SwingConstants;
 
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
-import br.ufmg.dees.insane.commons.dialogs.TabbedDialog;
 import br.ufmg.dees.insane.commons.view.MatrixPanel;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.femModel.element.Element;
@@ -54,11 +49,8 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  * @author Fernandez, Luiz Henrique & Pitangueira, Roque
  * @since January 2008
  */	
-public class UDialog {
+public class UDialog extends LearnDialog {
 
-	private final InternalInterfaceLearn parent;
-	private final TabbedDialog dialog = new TabbedDialog();
-	private final ResourceBundle bundle;
 	private HashMap<Element, DecimalField[][]> elementDisplacement;
 
 	/**
@@ -66,8 +58,7 @@ public class UDialog {
 	 * @param parent A Internal Interface Learn.
 	 */
 	public UDialog(InternalInterfaceLearn parent) {
-		this.parent = parent;
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
+		super(parent);
 		initElementDisplacement();
 		execute();
 	}
@@ -75,13 +66,13 @@ public class UDialog {
 	/**
 	 * The method that executes and prepares the dialog to be shown.
 	 */
-	private void execute() {
+	protected void execute() {
 		int count = 0;
-		dialog.removeAllTabs();
-		ListIterator<Element> elmIt = ((LearnController) parent.getView().getController()).getElementsSelection().listIterator();
+		this.getDialog().removeAll();
+		ListIterator<Element> elmIt = ((LearnController) this.getParent().getView().getController()).getElementsSelection().listIterator();
 		while (elmIt.hasNext()) {
 			Element elm = elmIt.next();
-			ListIterator<Vertex> it = ((LearnController) parent.getView().getController()).getVertexSelection(elm).listIterator();
+			ListIterator<Vertex> it = ((LearnController) this.getParent().getView().getController()).getVertexSelection(elm).listIterator();
 			while (it.hasNext()) {
 				Vertex point = it.next();
 				double[] nc = point.getCoords().getCoords();
@@ -99,7 +90,7 @@ public class UDialog {
 				}
 
 				//U
-				IVector uVector = matrixN.mul(parent.getLearnModel().getInteractiveData().getElementValues(elm).getDisplacementsVector());
+				IVector uVector = matrixN.mul(this.getParent().getLearnModel().getInteractiveData().getElementValues(elm).getDisplacementsVector());
 
 				DecimalField[][] uField = new DecimalField[uVector.getSize()][1];
 				for (int i = 0; i < uVector.getSize(); i++) {
@@ -113,7 +104,7 @@ public class UDialog {
 				MatrixPanel displacementsDlg = new MatrixPanel(elementDisplacement.get(elm));
 				MatrixPanel matrixUDlg = new MatrixPanel(uField);
 				HypothesisPanel f = new HypothesisPanel(matrixUDlg, "u", "=", shapeMatrixDlg, "N", "*", displacementsDlg, "d");
-				dialog.addTab(bundle.getString("uiMsgElement") + " " + elm.getLabel() + " \u2192 " + point.getId(), f);
+				this.getTabbedPane().addTab(this.getBundle().getString("uiMsgElement") + " " + elm.getLabel() + " \u2192 " + point.getId(), f);
 
 				count++;
 			}
@@ -125,10 +116,10 @@ public class UDialog {
 	 */
 	private void initElementDisplacement() {
 		elementDisplacement = new HashMap<Element, DecimalField[][]>();
-		ListIterator<Element> elmIt = ((LearnController) parent.getView().getController()).getElementsSelection().listIterator();
+		ListIterator<Element> elmIt = ((LearnController) this.getParent().getView().getController()).getElementsSelection().listIterator();
 		while (elmIt.hasNext()) {
 			Element elm = elmIt.next();
-			IVector displacementsVector = parent.getLearnModel().getInteractiveData().getElementValues(elm).getDisplacementsVector();
+			IVector displacementsVector = this.getParent().getLearnModel().getInteractiveData().getElementValues(elm).getDisplacementsVector();
 			final DecimalField[][] displacement = new DecimalField[displacementsVector.getSize()][1];
 			for (int k = 0; k < displacement.length; k++) {
 				displacement[k][0] = new DecimalField(displacementsVector.getElement(k), 7, formatNumber());
@@ -150,42 +141,14 @@ public class UDialog {
 	 * The method that set the displacements according with the change made by the user.
 	 */
 	private void setD() {
-		ListIterator<Element> elmIt = ((LearnController) parent.getView().getController()).getElementsSelection().listIterator();
+		ListIterator<Element> elmIt = ((LearnController) this.getParent().getView().getController()).getElementsSelection().listIterator();
 		while (elmIt.hasNext()) {
 			Element elm = elmIt.next();
 			IVector displacementVector = new IVector(elementDisplacement.get(elm).length);
 			for (int i = 0; i < elementDisplacement.get(elm).length; i++) {
 				displacementVector.setElement(i, elementDisplacement.get(elm)[i][0].getValue());
 			}
-			parent.getLearnModel().getInteractiveData().getElementValues(elm).setDisplacementsVector(displacementVector);
+			this.getParent().getLearnModel().getInteractiveData().getElementValues(elm).setDisplacementsVector(displacementVector);
 		}
-	}
-
-	/**
-	 * The method return a NumberFormat.
-	 * @return fmt The Number Format.
-	 */
-	private NumberFormat formatNumber() {
-		DecimalFormat fmt = new DecimalFormat();
-		DecimalFormatSymbols fsym = new DecimalFormatSymbols();
-		fsym.setDecimalSeparator('.');
-		fmt.setDecimalFormatSymbols(fsym);
-		fmt.applyPattern("0.000E00");
-		return fmt;
-	}
-
-	/**
-	 * The method that shows the dialog.
-	 */
-	public void showDialog() {
-		dialog.showDialog(parent, bundle.getString("uiUDialog"));
-	}
-
-	/**
-	 * The method that return the number of tabs in the dialog.
-	 * @return The number of tabs in the dialog.
-	 */
-	public int getNumberOfTabs() {
-		return dialog.getTablePane().getTabCount();
 	}
 }

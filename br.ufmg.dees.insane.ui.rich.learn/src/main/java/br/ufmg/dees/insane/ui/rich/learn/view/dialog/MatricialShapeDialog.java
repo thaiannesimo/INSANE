@@ -26,17 +26,12 @@
 
 package br.ufmg.dees.insane.ui.rich.learn.view.dialog;
 
-import java.text.DecimalFormat;
-import java.text.DecimalFormatSymbols;
-import java.text.NumberFormat;
 import java.util.ListIterator;
-import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.SwingConstants;
 
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
-import br.ufmg.dees.insane.commons.dialogs.TabbedDialog;
 import br.ufmg.dees.insane.commons.view.MatrixPanel;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.femModel.element.Element;
@@ -51,30 +46,25 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  * @author Fernandez, Luiz Henrique & Pitangueira, Roque
  * @since January 2008
  */	
-public class MatricialShapeDialog {
-
-	private final InternalInterfaceLearn parent;
-	private final TabbedDialog dialog = new TabbedDialog();
-	private final ResourceBundle bundle;
+public class MatricialShapeDialog extends LearnDialog {
 
 	/**
 	 * The Constructor method for this class.
 	 * @param parent A Internal Interface Learn.
 	 */
 	public MatricialShapeDialog(InternalInterfaceLearn parent) {
-		this.parent = parent;
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
+		super(parent);
 		execute();
 	}
 
 	/**
 	 * The method that executes and prepares the dialog to be shown.
 	 */
-	private void execute() {
-		ListIterator<Element> elmIt = ((LearnController) parent.getView().getController()).getElementsSelection().listIterator();
+	protected void execute() {
+		ListIterator<Element> elmIt = ((LearnController) this.getParent().getView().getController()).getElementsSelection().listIterator();
 		while (elmIt.hasNext()) {
 			Element elm = elmIt.next();
-			ListIterator<Vertex> pointIt = ((LearnController) parent.getView().getController()).getVertexSelection(elm).listIterator();
+			ListIterator<Vertex> pointIt = ((LearnController) this.getParent().getView().getController()).getVertexSelection(elm).listIterator();
 			while (pointIt.hasNext()) {
 				Vertex point = pointIt.next();
 				double[] nc = point.getCoords().getCoords();
@@ -93,36 +83,8 @@ public class MatricialShapeDialog {
 
 				MatrixPanel matrixNDlg = new MatrixPanel(nMatrix);
 				HypothesisPanel f = new HypothesisPanel(matrixNDlg, "N", "=");
-				dialog.addTab(bundle.getString("uiMsgElement") + " " + elm.getLabel() + " \u2192 " + point.getId(), f);
+				this.getTabbedPane().addTab(this.getBundle().getString("uiMsgElement") + " " + elm.getLabel() + " \u2192 " + point.getId(), f);
 			}
 		}
-	}
-
-	/**
-	 * The method return a NumberFormat.
-	 * @return fmt The Number Format.
-	 */
-	private NumberFormat formatNumber() {
-		DecimalFormat fmt = new DecimalFormat();
-		DecimalFormatSymbols fsym = new DecimalFormatSymbols();
-		fsym.setDecimalSeparator('.');
-		fmt.setDecimalFormatSymbols(fsym);
-		fmt.applyPattern("0.000E00");
-		return fmt;
-	}
-
-	/**
-	 * The method that shows the dialog.
-	 */
-	public void showDialog() {
-		dialog.showDialog(parent, bundle.getString("uiMatricialShapeDialog"));
-	}
-
-	/**
-	 * The method that return the number of tabs in the dialog.
-	 * @return The number of tabs in the dialog.
-	 */
-	public int getNumberOfTabs() {
-		return dialog.getTablePane().getTabCount();
 	}
 }

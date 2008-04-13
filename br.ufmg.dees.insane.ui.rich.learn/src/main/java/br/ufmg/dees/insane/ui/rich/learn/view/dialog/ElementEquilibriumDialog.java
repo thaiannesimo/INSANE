@@ -28,19 +28,14 @@ package br.ufmg.dees.insane.ui.rich.learn.view.dialog;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.text.DecimalFormat;
-import java.text.DecimalFormatSymbols;
-import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.ListIterator;
-import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.SwingConstants;
 
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
-import br.ufmg.dees.insane.commons.dialogs.TabbedDialog;
 import br.ufmg.dees.insane.commons.view.MatrixPanel;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.ui.rich.learn.auxiliary.HypothesisPanel;
@@ -55,11 +50,8 @@ import br.ufmg.dees.insane.util.linearAlgebra.MismatchedSizeException;
  * @author Fernandez, Luiz Henrique & Pitangueira, Roque
  * @since January 2008
  */	
-public class ElementEquilibriumDialog {
+public class ElementEquilibriumDialog extends LearnDialog {
 
-	private InternalInterfaceLearn parent;
-	private TabbedDialog dialog = new TabbedDialog();
-	private ResourceBundle bundle;
 	private HashMap<Element, DecimalField[][]> elementDisplacement;
 	
 	/**
@@ -67,8 +59,7 @@ public class ElementEquilibriumDialog {
 	 * @param parent A Internal Interface Learn.
 	 */
 	public ElementEquilibriumDialog(InternalInterfaceLearn parent) {
-		this.parent = parent;
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
+		super(parent);
 		initElementDisplacement();
 		execute();
 	}
@@ -76,11 +67,11 @@ public class ElementEquilibriumDialog {
 	/**
 	 * The method that executes and prepares the dialog to be shown.
 	 */
-	private void execute() {
-		dialog.removeAllTabs();
+	protected void execute() {
+		this.getTabbedPane().removeAll();
 
 		int count = 0;
-		ListIterator<Element> elmIt = ((LearnController) parent.getView().getController()).getElementsSelection().listIterator();
+		ListIterator<Element> elmIt = ((LearnController) this.getParent().getView().getController()).getElementsSelection().listIterator();
 		while (elmIt.hasNext()) {
 			Element elm = elmIt.next();
 			//Stiffness Matrix
@@ -91,13 +82,13 @@ public class ElementEquilibriumDialog {
 				e.printStackTrace();
 			} 
 
-			ArrayList<Integer> label = parent.getLearnModel().getInteractiveData().getElementValues(elm).getEquationsNumbers();
+			ArrayList<Integer> label = this.getParent().getLearnModel().getInteractiveData().getElementValues(elm).getEquationsNumbers();
 			
 			DecimalField[][] kField = new DecimalField[kMatrix.getNumRow()][kMatrix.getNumCol()];
 			for (int i = 0; i < kMatrix.getNumRow(); i++) {
 				for (int j = 0; j < kMatrix.getNumCol(); j++) {
 					kField[i][j] = new DecimalField(kMatrix.getElement(i, j), 7, formatNumber());
-					kField[i][j].setToolTipText(bundle.getString("uiMsgEquation") + " [" + label.get(i) + "][" + label.get(j) + "] " + bundle.getString("uiMsgOfTheElement") + " " + bundle.getString("uiMsgElement") + " " + elm.getLabel() + " " + bundle.getString("uiMsgStiffnessMatrix"));
+					kField[i][j].setToolTipText(this.getBundle().getString("uiMsgEquation") + " [" + label.get(i) + "][" + label.get(j) + "] " + this.getBundle().getString("uiMsgOfTheElement") + " " + this.getBundle().getString("uiMsgElement") + " " + elm.getLabel() + " " + this.getBundle().getString("uiMsgStiffnessMatrix"));
 					kField[i][j].setBorder(BorderFactory.createEmptyBorder());
 					kField[i][j].setHorizontalAlignment(SwingConstants.CENTER);
 					kField[i][j].setEditable(false);
@@ -117,20 +108,20 @@ public class ElementEquilibriumDialog {
 			DecimalField[][] feField = new DecimalField[fVector.getNumRow()][fVector.getNumCol()];
 			for (int i = 0; i < fVector.getNumRow(); i++) {
 				feField[i][0] = new DecimalField(fVector.getElement(i, 0), 7, formatNumber());
-				feField[i][0].setToolTipText(bundle.getString("uiMsgEquation") + " [" + label.get(i) + "][1] " + bundle.getString("uiMsgOfTheElement") + " " + bundle.getString("uiMsgElement") + " " + elm.getLabel() + " " + bundle.getString("uiMsgForcesVector"));
+				feField[i][0].setToolTipText(this.getBundle().getString("uiMsgEquation") + " [" + label.get(i) + "][1] " + this.getBundle().getString("uiMsgOfTheElement") + " " + this.getBundle().getString("uiMsgElement") + " " + elm.getLabel() + " " + this.getBundle().getString("uiMsgForcesVector"));
 				feField[i][0].setBorder(BorderFactory.createEmptyBorder());
 				feField[i][0].setHorizontalAlignment(SwingConstants.CENTER);
 				feField[i][0].setEditable(false);
 			}
 
-			kMatrix.mul(parent.getLearnModel().getInteractiveData().getElementValues(elm).getDisplacementsVector().toMatrix());
+			kMatrix.mul(this.getParent().getLearnModel().getInteractiveData().getElementValues(elm).getDisplacementsVector().toMatrix());
 
 			kMatrix.sub(fVector);
 
 			DecimalField[][] pField = new DecimalField[kMatrix.getNumRow()][kMatrix.getNumCol()];
 			for (int i = 0; i < kMatrix.getNumRow(); i++) {
 				pField[i][0] = new DecimalField(kMatrix.getElement(i, 0), 7, formatNumber());
-				pField[i][0].setToolTipText(bundle.getString("uiMsgEquation") + " [" + label.get(i) + "][1] " + bundle.getString("uiMsgOfTheElement") + " " + bundle.getString("uiMsgElement") + " " + elm.getLabel() + " " + bundle.getString("uiMsgForcesVector"));
+				pField[i][0].setToolTipText(this.getBundle().getString("uiMsgEquation") + " [" + label.get(i) + "][1] " + this.getBundle().getString("uiMsgOfTheElement") + " " + this.getBundle().getString("uiMsgElement") + " " + elm.getLabel() + " " + this.getBundle().getString("uiMsgForcesVector"));
 				pField[i][0].setBorder(BorderFactory.createEmptyBorder());
 				pField[i][0].setHorizontalAlignment(SwingConstants.CENTER);
 				pField[i][0].setEditable(false);
@@ -142,7 +133,7 @@ public class ElementEquilibriumDialog {
 			MatrixPanel dlgP = new MatrixPanel(pField);
 
 			HypothesisPanel f = new HypothesisPanel(dlgP, "p", "=", dlgK, "k", "*", dlgD, "d", "-", dlgF, "fe");
-			dialog.addTab(bundle.getString("uiMsgElement") + " " + elm.getLabel(), f);
+			this.getTabbedPane().addTab(this.getBundle().getString("uiMsgElement") + " " + elm.getLabel(), f);
 
 			count++;
 		}
@@ -153,10 +144,10 @@ public class ElementEquilibriumDialog {
 	 */
 	private void initElementDisplacement() {
 		elementDisplacement = new HashMap<Element, DecimalField[][]>();
-		ListIterator<Element> elmIt = ((LearnController) parent.getView().getController()).getElementsSelection().listIterator();
+		ListIterator<Element> elmIt = ((LearnController) this.getParent().getView().getController()).getElementsSelection().listIterator();
 		while (elmIt.hasNext()) {
 			Element elm = elmIt.next();
-			IVector displacementsVector = parent.getLearnModel().getInteractiveData().getElementValues(elm).getDisplacementsVector();
+			IVector displacementsVector = this.getParent().getLearnModel().getInteractiveData().getElementValues(elm).getDisplacementsVector();
 			final DecimalField[][] displacement = new DecimalField[displacementsVector.getSize()][1];
 			for (int k = 0; k < displacement.length; k++) {
 				displacement[k][0] = new DecimalField(displacementsVector.getElement(k), 7, formatNumber());
@@ -178,42 +169,14 @@ public class ElementEquilibriumDialog {
 	 * The method that set the displacements according with the change made by the user.
 	 */
 	private void setD() {
-		ListIterator<Element> elmIt = ((LearnController) parent.getView().getController()).getElementsSelection().listIterator();
+		ListIterator<Element> elmIt = ((LearnController) this.getParent().getView().getController()).getElementsSelection().listIterator();
 		while (elmIt.hasNext()) {
 			Element elm = elmIt.next();
 			IVector displacementVector = new IVector(elementDisplacement.get(elm).length);
 			for (int i = 0; i < elementDisplacement.get(elm).length; i++) {
 				displacementVector.setElement(i, elementDisplacement.get(elm)[i][0].getValue());
 			}
-			parent.getLearnModel().getInteractiveData().getElementValues(elm).setDisplacementsVector(displacementVector);
+			this.getParent().getLearnModel().getInteractiveData().getElementValues(elm).setDisplacementsVector(displacementVector);
 		}
-	}
-
-	/**
-	 * The method return a NumberFormat.
-	 * @return fmt The Number Format.
-	 */
-	private NumberFormat formatNumber() {
-		DecimalFormat fmt = new DecimalFormat();
-		DecimalFormatSymbols fsym = new DecimalFormatSymbols();
-		fsym.setDecimalSeparator('.');
-		fmt.setDecimalFormatSymbols(fsym);
-		fmt.applyPattern("0.000E00");
-		return fmt;
-	}
-
-	/**
-	 * The method that shows the dialog.
-	 */
-	public void showDialog() {
-		dialog.showDialog(parent, bundle.getString("uiElementEquilibriumDialog"));
-	}
-
-	/**
-	 * The method that return the number of tabs in the dialog.
-	 * @return The number of tabs in the dialog.
-	 */
-	public int getNumberOfTabs() {
-		return dialog.getTablePane().getTabCount();
 	}
 }

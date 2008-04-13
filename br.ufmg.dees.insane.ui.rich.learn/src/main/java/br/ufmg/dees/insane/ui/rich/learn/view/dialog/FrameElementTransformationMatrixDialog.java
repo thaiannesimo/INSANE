@@ -26,18 +26,13 @@
 
 package br.ufmg.dees.insane.ui.rich.learn.view.dialog;
 
-import java.text.DecimalFormat;
-import java.text.DecimalFormatSymbols;
-import java.text.NumberFormat;
 import java.util.ListIterator;
-import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.SwingConstants;
 
 import br.ufmg.dees.insane.analysisModel.FrameElmAnalysis;
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
-import br.ufmg.dees.insane.commons.dialogs.TabbedDialog;
 import br.ufmg.dees.insane.commons.view.MatrixPanel;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.node.Node;
@@ -52,27 +47,22 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
  * @author Fernandez, Luiz Henrique & Pitangueira, Roque
  * @since January 2008
  */	
-public class FrameElementTransformationMatrixDialog {
-
-	private InternalInterfaceLearn parent;
-	private TabbedDialog dialog = new TabbedDialog();
-	private ResourceBundle bundle;
+public class FrameElementTransformationMatrixDialog extends LearnDialog {
 
 	/**
 	 * The Constructor method for this class.
 	 * @param parent A Internal Interface Learn.
 	 */
 	public FrameElementTransformationMatrixDialog(InternalInterfaceLearn parent) {
-		this.parent = parent;
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
+		super(parent);
 		execute();
 	}
 
 	/**
 	 * The method that executes and prepares the dialog to be shown.
 	 */
-	private void execute() {
-		ListIterator<Element> elmIt = ((LearnController) parent.getView().getController()).getElementsSelection().listIterator();
+	protected void execute() {
+		ListIterator<Element> elmIt = ((LearnController) this.getParent().getView().getController()).getElementsSelection().listIterator();
 		while (elmIt.hasNext()) {
 			Element elm = elmIt.next();
 
@@ -101,35 +91,7 @@ public class FrameElementTransformationMatrixDialog {
 
 			MatrixPanel transformationMatrixDlg = new MatrixPanel(transformationMatrixField);
 			HypothesisPanel f = new HypothesisPanel(transformationMatrixDlg, "T", "=");
-			dialog.addTab(bundle.getString("uiMsgElement") + " " + elm.getLabel(), f);
+			this.getTabbedPane().addTab(this.getBundle().getString("uiMsgElement") + " " + elm.getLabel(), f);
 		}
-	}
-
-	/**
-	 * The method that shows the dialog.
-	 */
-	public void showDialog() {
-		dialog.showDialog(parent, bundle.getString("uiFrameElementTransformationMatrixDialog"));
-	}
-
-	/**
-	 * The method return a NumberFormat.
-	 * @return fmt The Number Format.
-	 */
-	private NumberFormat formatNumber() {
-		DecimalFormat fmt = new DecimalFormat();
-		DecimalFormatSymbols fsym = new DecimalFormatSymbols();
-		fsym.setDecimalSeparator('.');
-		fmt.setDecimalFormatSymbols(fsym);
-		fmt.applyPattern("0.000E00");
-		return fmt;
-	}
-
-	/**
-	 * The method that return the number of tabs in the dialog.
-	 * @return The number of tabs in the dialog.
-	 */
-	public int getNumberOfTabs() {
-		return dialog.getTablePane().getTabCount();
 	}
 }

@@ -86,6 +86,7 @@ public class LearnViewState extends ViewState implements Serializable {
 		this.getVertexVisualizable().setLabelOn(true);
 		this.getVertexVisualizable().setLabelColor(Color.RED);
 
+		this.getNodalLoadVisualizable().setIsOn(true);
 		this.getNodalLoadVisualizable().setLabelOn(true);
 		this.getNodalLoadVisualizable().setCoordsOn(false);
 		this.getNodalLoadVisualizable().setLabelSize(12);
@@ -96,9 +97,11 @@ public class LearnViewState extends ViewState implements Serializable {
 		this.getNodalLoadVisualizable().setColorRX(Color.GREEN);
 		this.getNodalLoadVisualizable().setColorRY(Color.GREEN);
 		this.getNodalLoadVisualizable().setColorRZ(Color.GREEN);
+		
+		this.getElementLoadVisualizable().setIsOn(true);
 
 		this.equationsVisualizable.setLabelOn(true);
-		this.getNodalLoadVisualizable().setCoordsOn(false);
+		this.equationsVisualizable.setCoordsOn(false);
 		this.equationsVisualizable.setLabelSize(12);
 		this.equationsVisualizable.setCoordsSize(10);
 

@@ -26,17 +26,12 @@
 
 package br.ufmg.dees.insane.ui.rich.learn.view.dialog;
 
-import java.text.DecimalFormat;
-import java.text.DecimalFormatSymbols;
-import java.text.NumberFormat;
 import java.util.ListIterator;
-import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.SwingConstants;
 
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
-import br.ufmg.dees.insane.commons.dialogs.TabbedDialog;
 import br.ufmg.dees.insane.commons.view.MatrixPanel;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.ui.rich.learn.auxiliary.HypothesisPanel;
@@ -48,28 +43,23 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  * @author Fernandez, Luiz Henrique & Pitangueira, Roque
  * @since January 2008
  */	
-public class ModelCompleteNodalForcesDialog {
-
-	private InternalInterfaceLearn parent;
-	private TabbedDialog dlg = new TabbedDialog();
-	private ResourceBundle bundle;
+public class ModelCompleteNodalForcesDialog extends LearnDialog {
 
 	/**
 	 * The Constructor method for this class.
 	 * @param parent A Internal Interface Learn.
 	 */
 	public ModelCompleteNodalForcesDialog(InternalInterfaceLearn parent) {
-		this.parent = parent;
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
+		super(parent);
 		execute();
 	}
 
 	/**
 	 * The method that executes and prepares the dialog to be shown.
 	 */
-	private void execute() {
-		IVector p = new IVector(parent.getLearnModel().getFemModel().getNodesList().size() * parent.getLearnModel().getFemModel().getNodesList().get(0).getNumberOfDegreesOfFreedom());
-		ListIterator<Node> nodes = parent.getLearnModel().getFemModel().getNodesList().listIterator();
+	protected void execute() {
+		IVector p = new IVector(this.getParent().getLearnModel().getFemModel().getNodesList().size() * this.getParent().getLearnModel().getFemModel().getNodesList().get(0).getNumberOfDegreesOfFreedom());
+		ListIterator<Node> nodes = this.getParent().getLearnModel().getFemModel().getNodesList().listIterator();
 		int cont = 0;
 		while (nodes.hasNext()) {
 			Node node = nodes.next();
@@ -89,26 +79,6 @@ public class ModelCompleteNodalForcesDialog {
 
 		MatrixPanel feVector = new MatrixPanel(pField);
 		HypothesisPanel f = new HypothesisPanel(feVector, "p", "=");
-		dlg.addTab(bundle.getString("uiMsgModel"), f);
-	}
-
-	/**
-	 * The method that shows the dialog.
-	 */
-	public void showDialog() {
-		dlg.showDialog(parent, bundle.getString("uiModelCompleteNodalForcesDialog"));
-	}
-
-	/**
-	 * The method return a NumberFormat.
-	 * @return fmt The Number Format.
-	 */
-	private NumberFormat formatNumber() {
-		DecimalFormat fmt = new DecimalFormat();
-		DecimalFormatSymbols fsym = new DecimalFormatSymbols();
-		fsym.setDecimalSeparator('.');
-		fmt.setDecimalFormatSymbols(fsym);
-		fmt.applyPattern("0.000E00");
-		return fmt;
+		this.getTabbedPane().addTab(this.getBundle().getString("uiMsgModel"), f);
 	}
 }

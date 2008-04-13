@@ -28,17 +28,12 @@ package br.ufmg.dees.insane.ui.rich.learn.view.dialog;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.text.DecimalFormat;
-import java.text.DecimalFormatSymbols;
-import java.text.NumberFormat;
 import java.util.ListIterator;
-import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.SwingConstants;
 
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
-import br.ufmg.dees.insane.commons.dialogs.TabbedDialog;
 import br.ufmg.dees.insane.commons.view.MatrixPanel;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.ui.rich.learn.auxiliary.HypothesisPanel;
@@ -53,20 +48,16 @@ import br.ufmg.dees.insane.util.pointValues.IntPointValues;
  * @author Fernandez, Luiz Henrique & Pitangueira, Roque
  * @since January 2008
  */
-public class ModelEquilibriumDialog {
+public class ModelEquilibriumDialog extends LearnDialog {
 	
-	private InternalInterfaceLearn parent;
-	private TabbedDialog dialog = new TabbedDialog();
 	private DecimalField[][] displacementField;
-	private ResourceBundle bundle;
 	
 	/**
 	 * The Constructor method for this class.
 	 * @param parent A Internal Interface Learn.
 	 */
 	public ModelEquilibriumDialog(InternalInterfaceLearn parent) {
-		this.parent = parent;
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
+		super(parent);
 		initDisplacementsField();
 		execute();
 	}
@@ -74,18 +65,18 @@ public class ModelEquilibriumDialog {
 	/**
 	 * The method that executes and prepares the dialog to be shown.
 	 */
-	private void execute() {
-		dialog.removeAllTabs();
+	protected void execute() {
+		this.getTabbedPane().removeAll();
 		
 		//Stiffness Matrix
 		IMatrix kMatrix = null;
 		try {
-			kMatrix = parent.getFemAssembler().getC(); 
+			kMatrix = this.getParent().getFemAssembler().getC(); 
 		} catch (Exception e) {
 			e.printStackTrace();
 		} 
 		
-		ListIterator<Node> nodsList = parent.getFemAssembler().getModel().getNodesList().listIterator();
+		ListIterator<Node> nodsList = this.getParent().getFemAssembler().getModel().getNodesList().listIterator();
 		int[] label = new int[kMatrix.getNumCol()];
 		int cont = 0;
 		while (nodsList.hasNext()) {
@@ -99,7 +90,7 @@ public class ModelEquilibriumDialog {
 			}
 		}
 		
-		nodsList = parent.getFemAssembler().getModel().getNodesList().listIterator();
+		nodsList = this.getParent().getFemAssembler().getModel().getNodesList().listIterator();
 		while (nodsList.hasNext()) {
 			Node node = nodsList.next();
 			IntPointValues equations = (IntPointValues) node.getNodeValues(Node.EQUATIONS);
@@ -115,7 +106,7 @@ public class ModelEquilibriumDialog {
 		for (int i = 0; i < kMatrix.getNumRow(); i++) {
 			for (int j = 0; j < kMatrix.getNumCol(); j++) {
 				kMatrixField[i][j] = new DecimalField(kMatrix.getElement(i, j), 7, formatNumber());
-				kMatrixField[i][j].setToolTipText(bundle.getString("uiMsgEquation") + " [" + label[i] + "][" + label[j] + "]");
+				kMatrixField[i][j].setToolTipText(this.getBundle().getString("uiMsgEquation") + " [" + label[i] + "][" + label[j] + "]");
 				kMatrixField[i][j].setBorder(BorderFactory.createEmptyBorder());
 				kMatrixField[i][j].setHorizontalAlignment(SwingConstants.CENTER);
 				kMatrixField[i][j].setEditable(false);
@@ -125,8 +116,8 @@ public class ModelEquilibriumDialog {
 		//Forces Vector
 		IMatrix fVector = null;
 		try {
-			fVector = parent.getFemAssembler().getE().toMatrix();
-			fVector.add(parent.getFemAssembler().getN().toMatrix());
+			fVector = this.getParent().getFemAssembler().getE().toMatrix();
+			fVector.add(this.getParent().getFemAssembler().getN().toMatrix());
 		} catch (MismatchedSizeException e) {
 			e.printStackTrace();
 		} catch (Exception e) {
@@ -136,21 +127,21 @@ public class ModelEquilibriumDialog {
 		DecimalField[][] fVectorField = new DecimalField[fVector.getNumRow()][fVector.getNumCol()];
 		for (int i = 0; i < fVector.getNumRow(); i++) {
 			fVectorField[i][0] = new DecimalField(fVector.getElement(i, 0), 7, formatNumber());
-			fVectorField[i][0].setToolTipText(bundle.getString("uiMsgEquation") + " [" + label[i] + "]");
+			fVectorField[i][0].setToolTipText(this.getBundle().getString("uiMsgEquation") + " [" + label[i] + "]");
 			fVectorField[i][0].setBorder(BorderFactory.createEmptyBorder());
 			fVectorField[i][0].setHorizontalAlignment(SwingConstants.CENTER);
 			fVectorField[i][0].setEditable(false);
 		}
 		
 		//D
-		kMatrix.mul(parent.getLearnModel().getInteractiveData().getModelValues().getDisplacementsVector().toMatrix());
+		kMatrix.mul(this.getParent().getLearnModel().getInteractiveData().getModelValues().getDisplacementsVector().toMatrix());
 		
 		kMatrix.sub(fVector);
 		
 		DecimalField[][] pVectorField = new DecimalField[kMatrix.getNumRow()][kMatrix.getNumCol()];
 		for (int i = 0; i < kMatrix.getNumRow(); i++) {
 			pVectorField[i][0] = new DecimalField(kMatrix.getElement(i, 0), 7, formatNumber());
-			pVectorField[i][0].setToolTipText(bundle.getString("uiMsgEquation") + " [" + label[i] + "]");
+			pVectorField[i][0].setToolTipText(this.getBundle().getString("uiMsgEquation") + " [" + label[i] + "]");
 			pVectorField[i][0].setBorder(BorderFactory.createEmptyBorder());
 			pVectorField[i][0].setHorizontalAlignment(SwingConstants.CENTER);
 			pVectorField[i][0].setEditable(false);
@@ -162,14 +153,14 @@ public class ModelEquilibriumDialog {
 		MatrixPanel dlgP = new MatrixPanel(pVectorField);
 		
 		HypothesisPanel f = new HypothesisPanel(dlgP, "p", "=", dlgK, "k", "*", dlgD, "d", "-", dlgF, "fe");
-		dialog.addTab(bundle.getString("uiMsgModel"), f);
+		this.getTabbedPane().addTab(this.getBundle().getString("uiMsgModel"), f);
 	}
 	
 	/**
 	 * The method that initialize the displacement fields according with progress of resolution of the problem.
 	 */
 	private void initDisplacementsField() {
-		IVector displacementMatrix = parent.getLearnModel().getInteractiveData().getModelValues().getDisplacementsVector();
+		IVector displacementMatrix = this.getParent().getLearnModel().getInteractiveData().getModelValues().getDisplacementsVector();
 		for (int i = 0; i < displacementMatrix.getSize(); i++) {
 				displacementField[i][0] = new DecimalField(displacementMatrix.getElement(i), 7, formatNumber());
 				displacementField[i][0].setBorder(BorderFactory.createEmptyBorder());
@@ -188,30 +179,10 @@ public class ModelEquilibriumDialog {
 	 * The method that set the displacements according with the change made by the user.
 	 */
 	private void setD() { 
-		IVector displacementVector = new IVector(parent.getLearnModel().getInteractiveData().getModelValues().getDisplacementsVector().getSize());
-		for (int i = 0; i < parent.getLearnModel().getInteractiveData().getModelValues().getDisplacementsVector().getSize(); i++) {
+		IVector displacementVector = new IVector(this.getParent().getLearnModel().getInteractiveData().getModelValues().getDisplacementsVector().getSize());
+		for (int i = 0; i < this.getParent().getLearnModel().getInteractiveData().getModelValues().getDisplacementsVector().getSize(); i++) {
 			displacementVector.setElement(i, displacementField[i][0].getValue());
 		}
-		parent.getLearnModel().getInteractiveData().getModelValues().setDisplacementsVector(displacementVector);
+		this.getParent().getLearnModel().getInteractiveData().getModelValues().setDisplacementsVector(displacementVector);
 	}
-	
-	/**
-	 * The method return a NumberFormat.
-	 * @return fmt The Number Format.
-	 */
-	private NumberFormat formatNumber() {
-		DecimalFormat fmt = new DecimalFormat();
-        DecimalFormatSymbols fsym = new DecimalFormatSymbols();
-        fsym.setDecimalSeparator('.');
-        fmt.setDecimalFormatSymbols(fsym);
-        fmt.applyPattern("0.000E00");
-        return fmt;
-	}
-	
-	/**
-	 * The method that shows the dialog.
-	 */
-	public void showDialog() {
-    	dialog.showDialog(parent, bundle.getString("uiModelEquilibriumDialog"));
-    }
 }

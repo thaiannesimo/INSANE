@@ -26,19 +26,14 @@
 
 package br.ufmg.dees.insane.ui.rich.learn.view.dialog;
 
-import java.text.DecimalFormat;
-import java.text.DecimalFormatSymbols;
-import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.ListIterator;
-import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
-import br.ufmg.dees.insane.commons.dialogs.TabbedDialog;
 import br.ufmg.dees.insane.commons.view.MatrixPanel;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.ui.rich.learn.auxiliary.HypothesisPanel;
@@ -51,27 +46,22 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
  * @author Fernandez, Luiz Henrique & Pitangueira, Roque
  * @since January 2008
  */	
-public class ElementReducedStiffnessDialog {
-	
-	private InternalInterfaceLearn parent;
-	private TabbedDialog dialog = new TabbedDialog();
-	private ResourceBundle bundle;
+public class ElementReducedStiffnessDialog extends LearnDialog {
 	
 	/**
 	 * The Constructor method for this class.
 	 * @param parent A Internal Interface Learn.
 	 */
 	public ElementReducedStiffnessDialog(InternalInterfaceLearn parent) {
-		this.parent = parent;
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
+		super(parent);
 		execute();
 	}
 	
 	/**
 	 * The method that executes and prepares the dialog to be shown.
 	 */
-	private void execute() {
-		ListIterator<Element> elmIt = ((LearnController) parent.getView().getController()).getElementsSelection().listIterator();
+	protected void execute() {
+		ListIterator<Element> elmIt = ((LearnController) this.getParent().getView().getController()).getElementsSelection().listIterator();
 		while (elmIt.hasNext()) {
 			Element elm = elmIt.next();
 			//Stiffness Matrix
@@ -82,9 +72,9 @@ public class ElementReducedStiffnessDialog {
 				e.printStackTrace();
 			} 
 
-			ArrayList<Integer> label = parent.getLearnModel().getInteractiveData().getElementValues(elm).getEquationsNumbers();
+			ArrayList<Integer> label = this.getParent().getLearnModel().getInteractiveData().getElementValues(elm).getEquationsNumbers();
 
-			ArrayList<Boolean> restraints = parent.getLearnModel().getInteractiveData().getElementValues(elm).getRestraints();
+			ArrayList<Boolean> restraints = this.getParent().getLearnModel().getInteractiveData().getElementValues(elm).getRestraints();
 
 			JTextField[][] kMatrixField = new JTextField[kMatrix.getNumRow()][kMatrix.getNumCol()];
 			for (int i = 0; i <  kMatrix.getNumRow(); i++) {
@@ -92,13 +82,13 @@ public class ElementReducedStiffnessDialog {
 					if (restraints.get(i) || restraints.get(j)) {
 						kMatrixField[i][j] = new JTextField("-");
 						kMatrixField[i][j].setColumns(7);
-						kMatrixField[i][j].setToolTipText(bundle.getString("uiMsgEquation") + " [" + label.get(i) + "][" + label.get(j) + "] " + bundle.getString("uiMsgOfTheElement") + " " + bundle.getString("uiMsgElement") + " " + elm.getLabel() + " " + bundle.getString("uiMsgStiffnessMatrix"));
+						kMatrixField[i][j].setToolTipText(this.getBundle().getString("uiMsgEquation") + " [" + label.get(i) + "][" + label.get(j) + "] " + this.getBundle().getString("uiMsgOfTheElement") + " " + this.getBundle().getString("uiMsgElement") + " " + elm.getLabel() + " " + this.getBundle().getString("uiMsgStiffnessMatrix"));
 						kMatrixField[i][j].setBorder(BorderFactory.createEmptyBorder());
 						kMatrixField[i][j].setHorizontalAlignment(SwingConstants.CENTER);
 						kMatrixField[i][j].setEditable(false);
 					} else {
 						kMatrixField[i][j] = new DecimalField(kMatrix.getElement(i, j), 7, formatNumber());
-						kMatrixField[i][j].setToolTipText(bundle.getString("uiMsgEquation") + " [" + label.get(i) + "][" + label.get(j) + "] " + bundle.getString("uiMsgOfTheElement") + " " + bundle.getString("uiMsgElement") + " " + elm.getLabel() + " " + bundle.getString("uiMsgStiffnessMatrix"));
+						kMatrixField[i][j].setToolTipText(this.getBundle().getString("uiMsgEquation") + " [" + label.get(i) + "][" + label.get(j) + "] " + this.getBundle().getString("uiMsgOfTheElement") + " " + this.getBundle().getString("uiMsgElement") + " " + elm.getLabel() + " " + this.getBundle().getString("uiMsgStiffnessMatrix"));
 						kMatrixField[i][j].setBorder(BorderFactory.createEmptyBorder());
 						kMatrixField[i][j].setHorizontalAlignment(SwingConstants.CENTER);
 						kMatrixField[i][j].setEditable(false);
@@ -108,35 +98,7 @@ public class ElementReducedStiffnessDialog {
 
 			MatrixPanel kRedMatrixDlg = new MatrixPanel(kMatrixField);
 			HypothesisPanel f = new HypothesisPanel(kRedMatrixDlg, "k red", "=");
-			dialog.addTab(bundle.getString("uiMsgElement") + " " + elm.getLabel(), f);
+			this.getTabbedPane().addTab(this.getBundle().getString("uiMsgElement") + " " + elm.getLabel(), f);
 		}
-	}
-		
-	/**
-	 * The method that shows the dialog.
-	 */
-    public void showDialog() {
-    	dialog.showDialog(parent, bundle.getString("uiElementReducedStiffnessDialog"));
-    }
-    
-	/**
-	 * The method return a NumberFormat.
-	 * @return fmt The Number Format.
-	 */
-	private NumberFormat formatNumber() {
-		DecimalFormat fmt = new DecimalFormat();
-        DecimalFormatSymbols fsym = new DecimalFormatSymbols();
-        fsym.setDecimalSeparator('.');
-        fmt.setDecimalFormatSymbols(fsym);
-        fmt.applyPattern("0.000E00");
-        return fmt;
-	}
-	
-	/**
-	 * The method that return the number of tabs in the dialog.
-	 * @return The number of tabs in the dialog.
-	 */
-	public int getNumberOfTabs() {
-		return dialog.getTablePane().getTabCount();
 	}
 }

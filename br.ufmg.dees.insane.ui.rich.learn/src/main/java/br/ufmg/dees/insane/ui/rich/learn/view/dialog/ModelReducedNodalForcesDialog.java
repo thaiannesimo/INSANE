@@ -26,16 +26,10 @@
 
 package br.ufmg.dees.insane.ui.rich.learn.view.dialog;
 
-import java.text.DecimalFormat;
-import java.text.DecimalFormatSymbols;
-import java.text.NumberFormat;
-import java.util.ResourceBundle;
-
 import javax.swing.BorderFactory;
 import javax.swing.SwingConstants;
 
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
-import br.ufmg.dees.insane.commons.dialogs.TabbedDialog;
 import br.ufmg.dees.insane.commons.view.MatrixPanel;
 import br.ufmg.dees.insane.ui.rich.learn.auxiliary.HypothesisPanel;
 import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
@@ -47,29 +41,24 @@ import br.ufmg.dees.insane.util.linearAlgebra.MismatchedSizeException;
  * @author Fernandez, Luiz Henrique & Pitangueira, Roque
  * @since January 2008
  */
-public class ModelReducedNodalForcesDialog {
-	
-	private InternalInterfaceLearn parent;
-	private TabbedDialog dlg = new TabbedDialog();
-	private ResourceBundle bundle;
+public class ModelReducedNodalForcesDialog extends LearnDialog {
 	
 	/**
 	 * The Constructor method for this class.
 	 * @param parent A Internal Interface Learn.
 	 */
 	public ModelReducedNodalForcesDialog(InternalInterfaceLearn parent) {
-		this.parent = parent;
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
+		super(parent);
 		execute();
 	}
 	
 	/**
 	 * The method that executes and prepares the dialog to be shown.
 	 */
-	private void execute() {
+	protected void execute() {
 		IVector p = null;
 		try {
-			p = parent.getFemAssembler().getEp();
+			p = this.getParent().getFemAssembler().getEp();
 		} catch (MismatchedSizeException e) {
 			e.printStackTrace();
 		} catch (Exception e) {
@@ -86,26 +75,6 @@ public class ModelReducedNodalForcesDialog {
 		
 		MatrixPanel feVector = new MatrixPanel(feField);
 		HypothesisPanel f = new HypothesisPanel(feVector, "p red", "=");
-		dlg.addTab(bundle.getString("uiMsgModel"), f);
+		this.getTabbedPane().addTab(this.getBundle().getString("uiMsgModel"), f);
     }
-	
-	/**
-	 * The method that shows the dialog.
-	 */
-    public void showDialog() {
-    	dlg.showDialog(parent, bundle.getString("uiModelReducedNodalForcesDialog"));
-    }
-    
-	/**
-	 * The method return a NumberFormat.
-	 * @return fmt The Number Format.
-	 */
-	private NumberFormat formatNumber() {
-		DecimalFormat fmt = new DecimalFormat();
-        DecimalFormatSymbols fsym = new DecimalFormatSymbols();
-        fsym.setDecimalSeparator('.');
-        fmt.setDecimalFormatSymbols(fsym);
-        fmt.applyPattern("0.000E00");
-        return fmt;
-	}
 }

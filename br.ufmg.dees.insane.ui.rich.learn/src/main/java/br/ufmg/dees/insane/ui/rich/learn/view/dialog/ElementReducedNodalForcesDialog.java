@@ -26,108 +26,88 @@
 
 package br.ufmg.dees.insane.ui.rich.learn.view.dialog;
 
-import java.text.DecimalFormat;
-import java.text.DecimalFormatSymbols;
-import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.ListIterator;
-import java.util.ResourceBundle;
 
 import javax.swing.BorderFactory;
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
-import br.ufmg.dees.insane.commons.dialogs.TabbedDialog;
 import br.ufmg.dees.insane.commons.view.MatrixPanel;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.ui.rich.learn.auxiliary.HypothesisPanel;
 import br.ufmg.dees.insane.ui.rich.learn.controller.LearnController;
 import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
-import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearAlgebra.MismatchedSizeException;
 
 /**
  * ElementReducedForcesDialog is a class that displays a dialog.
  * @author Fernandez, Luiz Henrique & Pitangueira, Roque
  * @since January 2008
  */	
-public class ElementReducedNodalForcesDialog {
-	
-	private InternalInterfaceLearn parent;
-	private TabbedDialog dialog = new TabbedDialog();
-	private ResourceBundle bundle;
-	
+public class ElementReducedNodalForcesDialog extends LearnDialog {
+
 	/**
 	 * The Constructor method for this class.
 	 * @param parent A Internal Interface Learn.
 	 */
 	public ElementReducedNodalForcesDialog(InternalInterfaceLearn parent) {
-		this.parent = parent;
-		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
+		super(parent);
 		execute();
 	}
-	
+
 	/**
 	 * The method that executes and prepares the dialog to be shown.
 	 */
-	private void execute() {
-		ListIterator<Element> elmIt = ((LearnController) parent.getView().getController()).getElementsSelection().listIterator();
+	protected void execute() {
+		ListIterator<Element> elmIt = ((LearnController) this.getParent().getView().getController()).getElementsSelection().listIterator();
 		while (elmIt.hasNext()) {
 			Element elm = elmIt.next();
-			
-			//Element Reduced Nodal Loads Matrix
-			double[] nodalForces = new double[elm.getIncidence().size() * elm.getIncidence().get(0).getNumberOfDegreesOfFreedom()];
 
-			ArrayList<Boolean> restraints = parent.getLearnModel().getInteractiveData().getElementValues(elm).getRestraints();
-			
-			IVector feReducedVector = new IVector(nodalForces);
-			JTextField[][] feReducedVectorField = new JTextField[feReducedVector.getSize()][1];
-			for (int i = 0; i < feReducedVector.getSize(); i++) { 
+			//Stiffness Matrix
+			IMatrix kMatrix = null;
+			try {
+				kMatrix = elm.getC(); 
+			} catch (Exception e) {
+				e.printStackTrace();
+			} 
+
+			//Forces Vector
+			IMatrix fVector = null;
+			try {
+				fVector = elm.getE().toMatrix();
+			} catch (MismatchedSizeException e) {
+				e.printStackTrace();
+			} catch (Exception e) {
+				e.printStackTrace();
+			}
+
+			kMatrix.mul(this.getParent().getLearnModel().getInteractiveData().getElementValues(elm).getDisplacementsVector().toMatrix());
+
+			kMatrix.sub(fVector);
+
+			ArrayList<Boolean> restraints = this.getParent().getLearnModel().getInteractiveData().getElementValues(elm).getRestraints();
+
+			JTextField[][] pField = new JTextField[kMatrix.getNumRow()][kMatrix.getNumCol()];
+			for (int i = 0; i < kMatrix.getNumRow(); i++) {
 				if (restraints.get(i)) {
-					feReducedVectorField[i][0] = new JTextField("-");
-					feReducedVectorField[i][0].setColumns(7);
-					feReducedVectorField[i][0].setBorder(BorderFactory.createEmptyBorder());
-					feReducedVectorField[i][0].setHorizontalAlignment(SwingConstants.CENTER);
-					feReducedVectorField[i][0].setEditable(false);
+					pField[i][0] = new JTextField("-");
+					pField[i][0].setBorder(BorderFactory.createEmptyBorder());
+					pField[i][0].setHorizontalAlignment(SwingConstants.CENTER);
+					pField[i][0].setEditable(false);
 				} else {
-					feReducedVectorField[i][0] = new DecimalField(feReducedVector.getElement(i), 7, formatNumber());
-					feReducedVectorField[i][0].setBorder(BorderFactory.createEmptyBorder());
-					feReducedVectorField[i][0].setHorizontalAlignment(SwingConstants.CENTER);
-					feReducedVectorField[i][0].setEditable(false);
+					pField[i][0] = new DecimalField(kMatrix.getElement(i, 0), 7, formatNumber());
+					pField[i][0].setBorder(BorderFactory.createEmptyBorder());
+					pField[i][0].setHorizontalAlignment(SwingConstants.CENTER);
+					pField[i][0].setEditable(false);
 				}
 			}
 
-			MatrixPanel feRedVectorDlg = new MatrixPanel(feReducedVectorField);
-			HypothesisPanel f = new HypothesisPanel(feRedVectorDlg, "f red", "=");
-			dialog.addTab(bundle.getString("uiMsgElement") + " " + elm.getLabel(), f);
+			MatrixPanel pVector = new MatrixPanel(pField);
+			HypothesisPanel f = new HypothesisPanel(pVector, "p", "=");
+			this.getTabbedPane().addTab(this.getBundle().getString("uiMsgElement") + " " + elm.getLabel(), f);
 		}
-	}
-		
-	/**
-	 * The method that shows the dialog.
-	 */
-    public void showDialog() {
-    	dialog.showDialog(parent, bundle.getString("uiElementReducedNodalForcesDialog"));
-    }
-
-	/**
-	 * The method return a NumberFormat.
-	 * @return fmt The Number Format.
-	 */
-	private NumberFormat formatNumber() {
-		DecimalFormat fmt = new DecimalFormat();
-        DecimalFormatSymbols fsym = new DecimalFormatSymbols();
-        fsym.setDecimalSeparator('.');
-        fmt.setDecimalFormatSymbols(fsym);
-        fmt.applyPattern("0.000E00");
-        return fmt;
-	}
-	
-	/**
-	 * The method that return the number of tabs in the dialog.
-	 * @return The number of tabs in the dialog.
-	 */
-	public int getNumberOfTabs() {
-		return dialog.getTablePane().getTabCount();
 	}
 }
