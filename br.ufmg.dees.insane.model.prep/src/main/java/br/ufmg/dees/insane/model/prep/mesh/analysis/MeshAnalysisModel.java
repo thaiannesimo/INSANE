@@ -291,8 +291,6 @@ public class MeshAnalysisModel {
 			idMaterialList.add("PolarVonMises");
 			idMaterialList.add("VonMises");
 			idMaterialList.add("Carol");
-			idMaterialList.add("Kuhl");
-			idMaterialList.add("OzboltPTV");
 			
 		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(7))) { // Plane Strain
 			gAnModel = new PlaneStrain();
@@ -316,8 +314,6 @@ public class MeshAnalysisModel {
 			idMaterialList.add("PolarVonMises");
 			idMaterialList.add("VonMises");
 			idMaterialList.add("Carol");
-			idMaterialList.add("Kuhl");
-			idMaterialList.add("OzboltPTV");
 		
 		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(8))) { // Axisymmetric
 			gAnModel = new Axisymmetric();		
@@ -341,8 +337,6 @@ public class MeshAnalysisModel {
 			idMaterialList.add("PolarVonMises");
 			idMaterialList.add("VonMises");
 			idMaterialList.add("Carol");
-			idMaterialList.add("Kuhl");
-			idMaterialList.add("OzboltPTV");
 			
 		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(9))) { // Euler Space Frame
 			gAnModel = new EulerSpaceFrame();
@@ -647,8 +641,6 @@ public class MeshAnalysisModel {
 			idMaterialList.add("PolarVonMises");
 			idMaterialList.add("VonMises");
 			idMaterialList.add("Carol");
-			idMaterialList.add("Kuhl");
-			idMaterialList.add("OzboltPTV");
 			
 		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(29))) { // Micropolar Continua Plane Stress
 			gAnModel = new PolarPlaneStress();
