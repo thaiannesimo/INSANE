@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  * @author Flavio Fonseca, Leibnitz Germanio, Roque Pitangueira
  * @since January 2005, last modified February 2008
  */
-public class NewmarkBeta extends DynamicEquilibriumPath {
+public class NewmarkBeta extends DirectIntegration {
 
 	private static final long serialVersionUID = 1L;
 
@@ -278,17 +278,6 @@ public class NewmarkBeta extends DynamicEquilibriumPath {
 		this.getAuu().lud(lu, p);
 		aux.ludBackSolve(lu, f, p);
 		this.setSecondDerivedX(new IVector(aux));
-	}
-	
-	/** {@inheritDoc} */
-	@Override
-	protected IMatrix getRayleighDampingMatrix() {
-		IMatrix aux = new IMatrix(this.getAuu());
-		aux.scale(this.getRayleighCoefficientA());
-		IMatrix aux1 = new IMatrix(this.getCuu());
-		aux1.scale(this.getRayleighCoefficientB());
-		aux.add(aux1);
-		return aux;
 	}
 	
 	/**

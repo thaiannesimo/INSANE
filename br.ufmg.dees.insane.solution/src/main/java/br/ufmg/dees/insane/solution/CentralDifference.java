@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  * @author Flavio Fonseca, Roque Pitangueira
  * @since February 2008
  */
-public class CentralDifference extends DynamicEquilibriumPath {
+public class CentralDifference extends DirectIntegration {
 
 	private static final long serialVersionUID = 1L;
 	
@@ -273,17 +273,6 @@ public class CentralDifference extends DynamicEquilibriumPath {
 		this.setPreviousX(new IVector(disp));
 	}
 	
-	/** {@inheritDoc} */
-	@Override
-	protected IMatrix getRayleighDampingMatrix() {
-		IMatrix aux = new IMatrix(this.getAuu());
-		aux.scale(this.getRayleighCoefficientA());
-		IMatrix aux1 = new IMatrix(this.getCuu());
-		aux1.scale(this.getRayleighCoefficientB());
-		aux.add(aux1);
-		return aux;
-	}
-
 	/**
 	 * @return the previousX
 	 */
