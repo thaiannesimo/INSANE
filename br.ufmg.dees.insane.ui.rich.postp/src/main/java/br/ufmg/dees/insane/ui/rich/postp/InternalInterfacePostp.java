@@ -1075,7 +1075,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 		meshStateButton.addActionListener(this);
 
 		resultsToolBar.add(graphButton);
-		setDimensionButtons(meshStateButton);
+		setDimensionButtons(graphButton);
 		graphButton.setToolTipText("Add graphic");
 		graphButton.setCommand(graphicCmd);
 		graphButton.removeListeners();

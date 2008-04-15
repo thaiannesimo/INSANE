@@ -25,7 +25,6 @@
  */
 package br.ufmg.dees.insane.ui.rich.postp.controller;
 
-import java.awt.BasicStroke;
 import java.awt.Dimension;
 import java.awt.Graphics2D;
 import java.awt.Point;
@@ -56,7 +55,7 @@ public class VerticesStateComposer implements Composable {
 
 	private IView view;
 	private ArrayList<Draw> verticesStateDraw = new ArrayList<Draw>();
-	public static final String VERTICES_COMPOSER = "VERTICES_COMPOSER";
+	public static final String VERTICES_STATE_COMPOSER = "VERTICES_STATE_COMPOSER";
 	private LinkedList<Vertex> vertices;
 	private VertexStateVisualizable vertexStateVisualizable;
 	private VertexVisualizable vertexVisualizable;
@@ -85,13 +84,15 @@ public class VerticesStateComposer implements Composable {
 	/** {@inheritDoc} */
 	@Override
 	public synchronized void compose() {
-		if (this.meshVisualizable.isMeshStateOnOff() && vertexStateVisualizable.isOn()) {
-			if (((PostpController) view.getController()).getVisibleVerticesList().size() == 0) {
-				composeVerticesStateDraw();
-			} else {
-				composeVerticesStateSelection();
+		if (!this.view.getViewState().isInAction()) {
+			if (this.meshVisualizable.isMeshStateOnOff() && vertexStateVisualizable.isOn()) {
+				if (((PostpController) view.getController()).getVisibleVerticesList().size() == 0) {
+					composeVerticesStateDraw();
+				} else {
+					composeVerticesStateSelection();
+				}
+
 			}
-			
 		}
 	}
 
@@ -133,7 +134,7 @@ public class VerticesStateComposer implements Composable {
 			}
 		}
 	}
-	
+
 	/**
 	 * The method compose the vertices state draws.
 	 */
@@ -174,10 +175,14 @@ public class VerticesStateComposer implements Composable {
 	}
 
 	/** {@inheritDoc} */
-	@Override
 	public synchronized void draw(Graphics2D g) {
-		if (this.vertexStateVisualizable.isOn() && meshVisualizable.isMeshStateOnOff() && !this.view.getViewState().isInAction()) {
-			verticesStateDraw(g);
+		if (!this.view.getViewState().isInAction()) {
+			if (meshVisualizable.isMeshStateOnOff()) {
+				if (this.vertexStateVisualizable.isOn()) {
+					System.out.print(this.vertexStateVisualizable.isOn());
+					verticesStateDraw(g);
+				}
+			}
 		}
 	}
 
@@ -191,7 +196,6 @@ public class VerticesStateComposer implements Composable {
 			MarkDraw point = ((MarkDraw) verticesStateDraw.get(i));
 			point.setMarkColor(vertexStateVisualizable.getColor());
 			point.setSize(new Dimension(vertexStateVisualizable.getMarkSize(), vertexStateVisualizable.getMarkSize()));
-			g.setStroke(new BasicStroke(3.0f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
 			point.setType(vertexStateVisualizable.getMarkType());
 			point.draw(g);
 		}
@@ -212,7 +216,7 @@ public class VerticesStateComposer implements Composable {
 	/** {@inheritDoc} */
 	@Override
 	public String getLabel() {
-		return VerticesStateComposer.VERTICES_COMPOSER;
+		return VerticesStateComposer.VERTICES_STATE_COMPOSER;
 	}
 
 	/** {@inheritDoc} */
@@ -261,4 +265,3 @@ public class VerticesStateComposer implements Composable {
 	}
 
 }
-

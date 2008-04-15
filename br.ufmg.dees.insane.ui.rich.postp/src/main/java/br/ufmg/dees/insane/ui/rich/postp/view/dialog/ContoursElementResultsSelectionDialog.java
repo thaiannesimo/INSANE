@@ -295,8 +295,6 @@ public class ContoursElementResultsSelectionDialog extends JFrame {
 			this.intFrame.getOwner().addInternalFrame(intFrame);
 			intFrame.toFront();
 			this.state = (PostpViewState) (intFrame).getView().getViewState();
-			this.state.getEdgeVisualizable().setColor(Color.WHITE);
-			this.state.getEdgeVisualizable().setWidth(0.5f);
 			this.state.getNodalsPlotContoursViewState().setContourOnOff(false);
 			
 			//setting the contours configurations (on/off)
@@ -331,8 +329,6 @@ public class ContoursElementResultsSelectionDialog extends JFrame {
 			(intFrame).getView().getDrawingArea().repaint();
 		} else {
 			this.state = (PostpViewState) (intFrame).getView().getViewState();
-			this.state.getEdgeVisualizable().setColor(Color.WHITE);
-			this.state.getEdgeVisualizable().setWidth(0.5f);
 
 			//setting the contours configurations (on/off)
 			this.state.getElementsPlotContoursViewState().setIsOn(true);

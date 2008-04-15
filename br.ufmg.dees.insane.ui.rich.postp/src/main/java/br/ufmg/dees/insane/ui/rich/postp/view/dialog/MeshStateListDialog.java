@@ -364,7 +364,7 @@ public class MeshStateListDialog extends JFrame {
 		this.state.getMeshVisualizable().setMeshStateOnOff(true);
 		this.state.getEdgeStateVisualizable().setIsOn(true);
 		this.state.getFaceStateVisualizable().setIsOn(true);
-		this.state.getVertexStateVisualizable().setIsOn(true);
+		this.state.getVertexStateVisualizable().setIsOn(false);
 		this.state.getMeshVisualizable().setXKey(this.textField1.getText());
 		this.state.getMeshVisualizable().setYKey(this.textField2.getText());
 		this.state.getMeshVisualizable().setZKey(this.textField3.getText());
@@ -397,7 +397,6 @@ public class MeshStateListDialog extends JFrame {
 			this.state.getMeshVisualizable().setMeshStateOnOff(true);
 			this.state.getEdgeStateVisualizable().setIsOn(true);
 			this.state.getFaceStateVisualizable().setIsOn(true);
-			this.state.getVertexStateVisualizable().setIsOn(true);
 			this.state.getMeshVisualizable().setXKey(this.textField1.getText());
 			this.state.getMeshVisualizable().setYKey(this.textField2.getText());
 			this.state.getMeshVisualizable().setZKey(this.textField3.getText());
@@ -408,7 +407,6 @@ public class MeshStateListDialog extends JFrame {
 			this.state.getMeshVisualizable().setMeshStateOnOff(true);
 			this.state.getEdgeStateVisualizable().setIsOn(true);
 			this.state.getFaceStateVisualizable().setIsOn(true);
-			this.state.getVertexStateVisualizable().setIsOn(true);
 			this.state.getMeshVisualizable().setXKey(this.textField1.getText());
 			this.state.getMeshVisualizable().setYKey(this.textField2.getText());
 			this.state.getMeshVisualizable().setZKey(this.textField3.getText());

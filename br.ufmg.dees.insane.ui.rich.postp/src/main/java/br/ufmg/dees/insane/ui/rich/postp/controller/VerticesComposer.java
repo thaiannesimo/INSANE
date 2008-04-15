@@ -155,7 +155,6 @@ public class VerticesComposer implements Composable {
 	 * @param g the java graphics 2D.
 	 */
 	private synchronized void verticesDraw(Graphics2D g) {
-		// g.setStroke(new BasicStroke(3f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
 		nf = NumberFormat.getNumberInstance();
 		for (int i = 0; i < this.verticesDraw.size(); i++) {
 			MarkDraw point = ((MarkDraw) verticesDraw.get(i));

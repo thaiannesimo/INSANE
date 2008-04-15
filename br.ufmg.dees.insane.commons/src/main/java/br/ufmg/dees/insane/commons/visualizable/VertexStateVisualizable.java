@@ -51,8 +51,8 @@ public class VertexStateVisualizable extends VertexVisualizable implements Visua
 	/** {@inheritDoc} */
 	@Override
 	public void setDefault() {
-		setColor(Color.DARK_GRAY);
 		this.setLabel("");
+		this.setColor(Color.RED);
 		this.setLabelColor(Color.RED);
 		this.setLabelFontType("Arial");
 		this.setLabelSize(10);

@@ -375,8 +375,6 @@ public class VectorResultsNodalsDialog extends JFrame {
 	public void view() {
 		if (this.openInANewWindowCheckBox.isSelected()) {
 			this.state = (PostpViewState) (intFrame).getView().getViewState();
-			this.state.getEdgeVisualizable().setColor(Color.WHITE);
-			this.state.getEdgeVisualizable().setWidth(0.5f);
 
 			// setting the contours configurations (on/off)
 			this.state.getElementsPlotContoursViewState().setIsOn(false);
@@ -400,8 +398,6 @@ public class VectorResultsNodalsDialog extends JFrame {
 		} else {
 
 			this.state = (PostpViewState) (intFrame).getView().getViewState();
-			this.state.getEdgeVisualizable().setColor(Color.WHITE);
-			this.state.getEdgeVisualizable().setWidth(0.5f);
 
 			// setting the contours configurations (on/off)
 			this.state.getElementsPlotContoursViewState().setIsOn(false);

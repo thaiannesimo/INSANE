@@ -49,7 +49,6 @@ import br.ufmg.dees.insane.model.postp.StepPostp;
 import br.ufmg.dees.insane.ui.rich.learn.view.command.OpenLearnCommand;
 import br.ufmg.dees.insane.ui.rich.solution.view.SolutionView;
 import br.ufmg.dees.insane.ui.rich.solution.view.command.LoadSolverCommand;
-import br.ufmg.dees.insane.ui.rich.solution.view.command.LoadSolverRemoteCommand;
 
 /**
  * @author Samuel Penna
@@ -65,13 +64,13 @@ public class InternalInterfaceSolution extends InsaneInternalInterface {
 	// Commands
 	private final Command openCmd = new OpenLearnCommand(this);
 	private final Command loadSolverCmd = new LoadSolverCommand(this);
-	private final Command loadSolverRemoteCmd = new LoadSolverRemoteCommand(this);
+	//private final Command loadSolverRemoteCmd = new LoadSolverRemoteCommand(this);
 
 	// Menu Solution
 	private static JMenu menuSolution = new JMenu("Solution");
 	private static CmdMenu itemLearn = new CmdMenu("Open Learn");
 	private static CmdMenu itemSolver = new CmdMenu("Load Solver");
-	private static CmdMenu itemSolverRemote = new CmdMenu("Remote Solver");
+	//private static CmdMenu itemSolverRemote = new CmdMenu("Remote Solver");
 
 	/**
 	 * Constructor method.
@@ -144,11 +143,11 @@ public class InternalInterfaceSolution extends InsaneInternalInterface {
 		itemSolver.removeListeners();
 		itemSolver.addActionListener(this);
 
-		menuSolution.add(itemSolverRemote);
-		itemSolverRemote.setCommand(loadSolverRemoteCmd);
-		itemSolverRemote.setMnemonic(KeyEvent.VK_R);
-		itemSolverRemote.removeListeners();
-		itemSolverRemote.addActionListener(this);
+//		menuSolution.add(itemSolverRemote);
+//		itemSolverRemote.setCommand(loadSolverRemoteCmd);
+//		itemSolverRemote.setMnemonic(KeyEvent.VK_R);
+//		itemSolverRemote.removeListeners();
+//		itemSolverRemote.addActionListener(this);
 
 		menus.add(menuSolution);
 		return menus;

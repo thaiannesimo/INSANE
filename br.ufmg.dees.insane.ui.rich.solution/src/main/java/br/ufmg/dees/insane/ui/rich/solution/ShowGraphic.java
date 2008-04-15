@@ -26,7 +26,6 @@
 package br.ufmg.dees.insane.ui.rich.solution;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
-import br.ufmg.dees.insane.parser.FemModelToPostpModel;
 import br.ufmg.dees.insane.persistence.PersistenceAsXML;
 import br.ufmg.dees.insane.ui.rich.solution.view.SynchronizedSettings;
 
@@ -35,9 +34,9 @@ import br.ufmg.dees.insane.ui.rich.solution.view.SynchronizedSettings;
  * @since 14/12/2006
  */
 public class ShowGraphic implements Runnable {
-	private FemModelToPostpModel parser;
-	private final InsaneInterface parent;
-	private final PersistenceAsXML p;
+	//private FemModelToPostpModel parser;
+	//private final InsaneInterface parent;
+	//private final PersistenceAsXML p;
 	private SynchronizedSettings synchSettings;
 
 	/**
@@ -46,8 +45,8 @@ public class ShowGraphic implements Runnable {
 	 * @param p PersistenceAsXML
 	 */
 	public ShowGraphic(InsaneInterface parent, PersistenceAsXML p) {
-		this.parent = parent;
-		this.p = p;
+	//	this.parent = parent;
+	//	this.p = p;
 	}
 
 	/**
