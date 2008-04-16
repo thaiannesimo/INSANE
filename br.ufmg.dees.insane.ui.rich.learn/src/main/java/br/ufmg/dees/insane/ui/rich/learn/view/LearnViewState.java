@@ -71,35 +71,6 @@ public class LearnViewState extends ViewState implements Serializable {
 	 * Initializes the state of the elements. 
 	 */
 	public void initVisualizables() {
-		this.getFaceVisualizable().setFillType("Transparent");
-		this.getFaceVisualizable().setColor(Color.RED);
-
-		this.getDegenerationVisualizable().setColor(Color.WHITE);
-		this.getDegenerationVisualizable().setMarkType((byte) 9);
-		this.getDegenerationVisualizable().setMarkSize(5);
-		this.getDegenerationVisualizable().setLabelOn(true);
-		this.getDegenerationVisualizable().setLabelColor(Color.WHITE);
-
-		this.getVertexVisualizable().setColor(Color.RED);
-		this.getVertexVisualizable().setMarkType((byte) 9);
-		this.getVertexVisualizable().setMarkSize(5);
-		this.getVertexVisualizable().setLabelOn(true);
-		this.getVertexVisualizable().setLabelColor(Color.RED);
-
-		this.getNodalLoadVisualizable().setIsOn(true);
-		this.getNodalLoadVisualizable().setLabelOn(true);
-		this.getNodalLoadVisualizable().setCoordsOn(false);
-		this.getNodalLoadVisualizable().setLabelSize(12);
-		this.getNodalLoadVisualizable().setCoordsSize(10);
-		this.getNodalLoadVisualizable().setColorMX(Color.GREEN);
-		this.getNodalLoadVisualizable().setColorMY(Color.GREEN);
-		this.getNodalLoadVisualizable().setColorMZ(Color.GREEN);
-		this.getNodalLoadVisualizable().setColorRX(Color.GREEN);
-		this.getNodalLoadVisualizable().setColorRY(Color.GREEN);
-		this.getNodalLoadVisualizable().setColorRZ(Color.GREEN);
-		
-		this.getElementLoadVisualizable().setIsOn(true);
-
 		this.equationsVisualizable.setLabelOn(true);
 		this.equationsVisualizable.setCoordsOn(false);
 		this.equationsVisualizable.setLabelSize(12);

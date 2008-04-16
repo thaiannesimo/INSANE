@@ -179,7 +179,7 @@ public abstract class NodalLoadDraw extends Draw {
 			g2.rotate(-this.getAngle(), p1.x, p1.y);
 
 			if (this.isLabelOn()) {
-				drawLabel(g2);
+				drawLabel(g2, p0);
 			}
 		}
 
@@ -296,7 +296,7 @@ public abstract class NodalLoadDraw extends Draw {
 			g2.rotate(-this.getAngle(), p1.x, p1.y);
 
 			if (this.isLabelOn()) {
-				drawLabel(g2);
+				drawLabel(g2, p0);
 			}
 		}
 
@@ -413,7 +413,7 @@ public abstract class NodalLoadDraw extends Draw {
 			g2.rotate(-this.getAngle(), p1.x, p1.y);
 
 			if (this.isLabelOn()) {
-				drawLabel(g2);
+				drawLabel(g2, p0);
 			}
 		}
 
@@ -575,7 +575,7 @@ public abstract class NodalLoadDraw extends Draw {
 			g2.rotate(-this.getAngle(), p1.x, p1.y);
 
 			if (this.isLabelOn()) {
-				drawLabel(g2);
+				drawLabel(g2, p0);
 			}
 		}
 
@@ -737,7 +737,7 @@ public abstract class NodalLoadDraw extends Draw {
 			g2.rotate(-this.getAngle(), p1.x, p1.y);
 
 			if (this.isLabelOn()) {
-				drawLabel(g2);
+				drawLabel(g2, p0);
 			}
 		}
 
@@ -898,7 +898,7 @@ public abstract class NodalLoadDraw extends Draw {
 			g2.rotate(-this.getAngle(), p1.x, p1.y);
 
 			if (this.isLabelOn()) {
-				drawLabel(g2);
+				drawLabel(g2, p0);
 			}
 		}
 
@@ -928,96 +928,96 @@ public abstract class NodalLoadDraw extends Draw {
 		this.loadColor = loadColor;
 	}
 
-	/**
-	 * Drawing the label.
-	 * @param g2 The Graphics
-	 */
-	protected void drawLabel(Graphics2D g2) {
-		Point pLabel = this.transform(vo);
-		int x = pLabel.x;
-		int y = pLabel.y;
-		int xc, yc;
+//	/**
+//	 * Drawing the label.
+//	 * @param g2 The Graphics
+//	 */
+//	protected void drawLabel(Graphics2D g2) {
+//		Point pLabel = this.transform(vo);
+//		int x = pLabel.x;
+//		int y = pLabel.y;
+//		int xc, yc;
+//
+//		g2.setColor(this.getLoadColor());
+//		g2.setFont(new Font(this.getLabelFont(), this.getLabelStyle(), this.getLabelSize()));
+//
+//		if (this.getAngle() == 0) {
+//			FontMetrics metrics = g2.getFontMetrics();
+//			int txtWidth = metrics.stringWidth(this.getLabel());
+//			xc = x - (17 + txtWidth);
+//			yc = y - 3;
+//		} else {
+//			xc = x + 17;
+//			yc = y - 3;
+//		}
+//
+//		AffineTransform saved = g2.getTransform();
+//		AffineTransform rotate = AffineTransform.getRotateInstance(this.getLabelAngle() * -1, x, y);
+//		g2.transform(rotate);
+//		g2.drawString(this.getLabel(), xc, yc);
+//		g2.setTransform(saved);
+//
+//		if (this.isCoordsOn()) {
+//			NumberFormat nf = NumberFormat.getNumberInstance(Locale.UK);
+//			nf.setMaximumFractionDigits(2);
+//			nf.setMinimumFractionDigits(2);
+//			String coords = " (" + nf.format(vo.getX()) + "," + nf.format(vo.getY()) + "," + nf.format(vo.getZ()) + ")";
+//			FontMetrics metrics = g2.getFontMetrics();
+//			int txtWidth = metrics.stringWidth(coords);
+//			int xc2 = x - (txtWidth / 2);
+//			int yc2 = y + 15;
+//			g2.setFont(new Font(this.getLabelFont(), this.getLabelStyle(), this.getCoordsSize()));
+//			g2.drawString(coords, xc2, yc2);
+//		}
+//	}
 
-		g2.setColor(this.getLoadColor());
-		g2.setFont(new Font(this.getLabelFont(), this.getLabelStyle(), this.getLabelSize()));
-
-		if (this.getAngle() == 0) {
-			FontMetrics metrics = g2.getFontMetrics();
-			int txtWidth = metrics.stringWidth(this.getLabel());
-			xc = x - (17 + txtWidth);
-			yc = y - 3;
-		} else {
-			xc = x + 17;
-			yc = y - 3;
+		/**
+		 * Drawing the label.
+		 * @param g2 The Graphics.
+		 * @param p0 The point.
+		 */
+		protected void drawLabel(Graphics2D g2, Point p0) {
+			int x = p0.x;
+			int y = p0.y;
+			int xc, yc;
+	
+			g2.setColor(this.getLabelColor());
+			g2.setFont(new Font(this.getLabelFont(), this.getLabelStyle(), this
+					.getLabelSize()));
+	
+			if (this.getAngle() == 0) {
+				FontMetrics metrics = g2.getFontMetrics();
+				int txtWidth = metrics.stringWidth(this.getLabel());
+				xc = x - (17 + txtWidth);
+				yc = y - 3;
+			} else {
+				xc = x + 17;
+				yc = y - 3;
+			}
+	
+			AffineTransform saved = g2.getTransform();
+			AffineTransform rotate = AffineTransform.getRotateInstance(this
+					.getLabelAngle()
+					* -1, x, y);
+			g2.transform(rotate);
+			g2.drawString(this.getLabel(), xc, yc);
+			g2.setTransform(saved);
+	
+			if (this.isCoordsOn()) {
+				NumberFormat nf = NumberFormat.getNumberInstance(Locale.UK);
+				nf.setMaximumFractionDigits(2);
+				nf.setMinimumFractionDigits(2);
+				String coords = " (" + nf.format(vo.getX()) + ","
+						+ nf.format(vo.getY()) + "," + nf.format(vo.getZ()) + ")";
+				FontMetrics metrics = g2.getFontMetrics();
+				int txtWidth = metrics.stringWidth(coords);
+				int xc2 = x - (txtWidth / 2);
+				int yc2 = y + 15;
+				g2.setFont(new Font(this.getLabelFont(), this.getLabelStyle(), this
+						.getCoordsSize()));
+				g2.drawString(coords, xc2, yc2);
+			}
 		}
-
-		AffineTransform saved = g2.getTransform();
-		AffineTransform rotate = AffineTransform.getRotateInstance(this.getLabelAngle() * -1, x, y);
-		g2.transform(rotate);
-		g2.drawString(this.getLabel(), xc, yc);
-		g2.setTransform(saved);
-
-		if (this.isCoordsOn()) {
-			NumberFormat nf = NumberFormat.getNumberInstance(Locale.UK);
-			nf.setMaximumFractionDigits(2);
-			nf.setMinimumFractionDigits(2);
-			String coords = " (" + nf.format(vo.getX()) + "," + nf.format(vo.getY()) + "," + nf.format(vo.getZ()) + ")";
-			FontMetrics metrics = g2.getFontMetrics();
-			int txtWidth = metrics.stringWidth(coords);
-			int xc2 = x - (txtWidth / 2);
-			int yc2 = y + 15;
-			g2.setFont(new Font(this.getLabelFont(), this.getLabelStyle(), this.getCoordsSize()));
-			g2.drawString(coords, xc2, yc2);
-		}
-	}
-
-	//	/**
-	//	 * Drawing the label.
-	//	 * @param g2 The Graphics.
-	//	 * @param p0 The point.
-	//	 */
-	//	protected void drawLabel(Graphics2D g2, Point p0) {
-	//		int x = p0.x;
-	//		int y = p0.y;
-	//		int xc, yc;
-	//
-	//		g2.setColor(this.getLabelColor());
-	//		g2.setFont(new Font(this.getLabelFont(), this.getLabelStyle(), this
-	//				.getLabelSize()));
-	//
-	//		if (this.getAngle() == 0) {
-	//			FontMetrics metrics = g2.getFontMetrics();
-	//			int txtWidth = metrics.stringWidth(this.getLabel());
-	//			xc = x - (17 + txtWidth);
-	//			yc = y - 3;
-	//		} else {
-	//			xc = x + 17;
-	//			yc = y - 3;
-	//		}
-	//
-	//		AffineTransform saved = g2.getTransform();
-	//		AffineTransform rotate = AffineTransform.getRotateInstance(this
-	//				.getLabelAngle()
-	//				* -1, x, y);
-	//		g2.transform(rotate);
-	//		g2.drawString(this.getLabel(), xc, yc);
-	//		g2.setTransform(saved);
-	//
-	//		if (this.isCoordsOn()) {
-	//			NumberFormat nf = NumberFormat.getNumberInstance(Locale.UK);
-	//			nf.setMaximumFractionDigits(2);
-	//			nf.setMinimumFractionDigits(2);
-	//			String coords = " (" + nf.format(vo.getX()) + ","
-	//					+ nf.format(vo.getY()) + "," + nf.format(vo.getZ()) + ")";
-	//			FontMetrics metrics = g2.getFontMetrics();
-	//			int txtWidth = metrics.stringWidth(coords);
-	//			int xc2 = x - (txtWidth / 2);
-	//			int yc2 = y + 15;
-	//			g2.setFont(new Font(this.getLabelFont(), this.getLabelStyle(), this
-	//					.getCoordsSize()));
-	//			g2.drawString(coords, xc2, yc2);
-	//		}
-	//	}
 
 	/** {@inheritDoc} */
 	@Override
