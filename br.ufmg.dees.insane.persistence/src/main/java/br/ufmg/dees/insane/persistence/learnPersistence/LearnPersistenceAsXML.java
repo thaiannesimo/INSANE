@@ -87,7 +87,6 @@ public class LearnPersistenceAsXML implements Persistence, Observer {
 	private Boolean reportConstitutiveMatrix = false;
 	private Boolean reportNodalLoads = false;
 	private Boolean reportEquivalentNodalLoads = false;
-	private Boolean reportTotalNodalLoads = false;
 	private Boolean reportTransformationMatrix = false;
 	private Boolean reportElementLocalStiffness = false;
 	private Boolean reportElementStiffness = false;
@@ -160,7 +159,7 @@ public class LearnPersistenceAsXML implements Persistence, Observer {
 			}
 			
 			if (reportShapeFunctions && reportDerivedShapeFunctions && reportConstitutiveMatrix && reportNodalLoads 
-					&& reportEquivalentNodalLoads && reportTotalNodalLoads && reportTransformationMatrix && reportElementLocalStiffness 
+					&& reportEquivalentNodalLoads && reportTransformationMatrix && reportElementLocalStiffness 
 					&& reportElementStiffness && reportElementEquilibrium) {
 				makeSect1("Elements");
 			}
@@ -188,11 +187,6 @@ public class LearnPersistenceAsXML implements Persistence, Observer {
 			if (reportEquivalentNodalLoads) {
 				makeSect2("Equivalent Nodal Loads");
 				elementEquivalentNodalLoads();
-			}
-			
-			if (reportTotalNodalLoads) {
-				makeSect2("Total Nodal Loads");
-				elementTotalNodalLoads();
 			}
 			
 			if (reportTransformationMatrix) {
@@ -440,20 +434,30 @@ public class LearnPersistenceAsXML implements Persistence, Observer {
 		while (elmIt.hasNext()) {
 			Element elm = elmIt.next();
 			makeSect3("Element " + elm.getLabel());
-			double[] nodalForces = new double[elm.getIncidence().size() * elm.getIncidence().get(0).getNumberOfDegreesOfFreedom()];
 
-			int count = 0;
-			ListIterator<ElementNode> nodeIt = elm.getIncidence().listIterator();
-			while (nodeIt.hasNext()) {
-				Node node = nodeIt.next();
-				for (int i = 0; i < node.getNodeValues(Node.DUAL_VARIABLE).getDoublePointValue().size(); i++) {
-					nodalForces[count] = node.getNodeValues(Node.DUAL_VARIABLE).getDoublePointValue().get(i);
-					count++;
-				}
+			//Stiffness Matrix
+			IMatrix kMatrix = null;
+			try {
+				kMatrix = elm.getC(); 
+			} catch (Exception e) {
+				e.printStackTrace();
+			} 
+
+			//Forces Vector
+			IMatrix fVector = null;
+			try {
+				fVector = elm.getE().toMatrix();
+			} catch (MismatchedSizeException e) {
+				e.printStackTrace();
+			} catch (Exception e) {
+				e.printStackTrace();
 			}
-			IVector vector = new IVector(nodalForces);
 
-			makeMatrix(elm.getLabel(), vector.toMatrix());
+			kMatrix.mul(learnModel.getInteractiveData().getElementValues(elm).getDisplacementsVector().toMatrix());
+
+			kMatrix.sub(fVector);
+			
+			makeMatrix(elm.getLabel(), kMatrix);
 		}
 	}
 
@@ -465,7 +469,7 @@ public class LearnPersistenceAsXML implements Persistence, Observer {
 		while (elmIt.hasNext()) {
 			Element elm = elmIt.next();
 			makeSect3("Element " + elm.getLabel());
-
+			
 			IVector fe = null;
 			try {
 				fe = elm.getE();
@@ -474,40 +478,6 @@ public class LearnPersistenceAsXML implements Persistence, Observer {
 			} catch (Exception e) {
 				e.printStackTrace();
 			}
-
-			makeMatrix(elm.getLabel(), fe.toMatrix());
-		}
-	}
-
-	/**
-	 * The method responsible for creating element total nodal loads.
-	 */
-	private void elementTotalNodalLoads() {
-		ListIterator<Element> elmIt = this.getElementsSelection().listIterator();
-		while (elmIt.hasNext()) {
-			Element elm = elmIt.next();
-			makeSect3("Element " + elm.getLabel());
-
-			IVector fe = null;
-			try {
-				fe = elm.getE();
-			} catch (MismatchedSizeException e) {
-				e.printStackTrace();
-			} catch (Exception e) {
-				e.printStackTrace();
-			}
-
-			double[] nodalForces = new double[elm.getIncidence().size() * elm.getIncidence().get(0).getNumberOfDegreesOfFreedom()];
-			int count = 0;
-			ListIterator<ElementNode> nodeIt = elm.getIncidence().listIterator();
-			while (nodeIt.hasNext()) {
-				Node node = nodeIt.next();
-				for (int i = 0; i < node.getNodeValues(Node.DUAL_VARIABLE).getDoublePointValue().size(); i++) {
-					nodalForces[count] = node.getNodeValues(Node.DUAL_VARIABLE).getDoublePointValue().get(i);
-					count++;
-				}
-			}
-			fe.add(new IVector(nodalForces));
 
 			makeMatrix(elm.getLabel(), fe.toMatrix());
 		}
@@ -584,14 +554,15 @@ public class LearnPersistenceAsXML implements Persistence, Observer {
 		ListIterator<Element> elmIt = this.getElementsSelection().listIterator();
 		while (elmIt.hasNext()) {
 			Element elm = elmIt.next();
-			IMatrix displacementMatrix = getDisplacementMatrix(elm);
+
 			makeSect3("Element " + elm.getLabel());
+			
 			//Stiffness Matrix
 			IMatrix kMatrix = null;
-			IMatrix kMMatrix = null;
+			IMatrix kToPMatriz = null;
 			try {
 				kMatrix = elm.getC(); 
-				kMMatrix = elm.getC(); 
+				kToPMatriz = elm.getC();
 			} catch (Exception e) {
 				e.printStackTrace();
 			} 
@@ -606,27 +577,41 @@ public class LearnPersistenceAsXML implements Persistence, Observer {
 				e.printStackTrace();
 			}
 
-			kMatrix.mul(displacementMatrix);
+			kToPMatriz.mul(learnModel.getInteractiveData().getElementValues(elm).getDisplacementsVector().toMatrix());
 
-			kMatrix.sub(fVector);
+			kToPMatriz.sub(fVector);
 
-			makeMatrixEquation(kMatrix, " = ", kMMatrix, " X ", displacementMatrix, " - ", fVector);
+			makeMatrixEquation(kToPMatriz, " = ", kMatrix, " X ", learnModel.getInteractiveData().getElementValues(elm).getDisplacementsVector().toMatrix(), " - ", fVector);
 			count++;
 		}
 	}
-
+	
 	/**
 	 * The method responsible for creating model stiffness matrix.
 	 */
 	private void modelStiffnessMatrix() {
 		makeSect3("Model");
 		//Stiffness Matrix
-		IMatrix kMatrix = null;
-		try {
-			kMatrix = assembler.getC(); 
-		} catch (Exception e) {
-			e.printStackTrace();
-		} 
+		IMatrix kMatrix = new IMatrix(learnModel.getFemModel().getNodesList().size() * learnModel.getFemModel().getNodesList().get(0).getNumberOfDegreesOfFreedom(), learnModel.getFemModel().getNodesList().size() * learnModel.getFemModel().getNodesList().get(0).getNumberOfDegreesOfFreedom());
+		kMatrix.setZero();
+		ArrayList<Integer> labelModel = learnModel.getInteractiveData().getModelValues().getEquationsNumbers();
+		ArrayList<Element> elementList = learnModel.getFemModel().getElementsList();
+		for (int i = 0; i < elementList.size(); i++) {
+			ArrayList<Integer> labelElm = learnModel.getInteractiveData().getElementValues(elementList.get(i)).getEquationsNumbers();
+			IMatrix kElmMatrix = null;
+			try {
+				kElmMatrix = elementList.get(i).getC(); 
+				for (int j = 0; j < kElmMatrix.getNumRow(); j++) {
+					for (int k = 0; k < kElmMatrix.getNumCol(); k++) {
+						int numRow = labelModel.indexOf(labelElm.get(j));
+						int numCol = labelModel.indexOf(labelElm.get(k));
+						kMatrix.setElement(numRow, numCol, kElmMatrix.getElement(j, k) + kMatrix.getElement(numRow, numCol));
+					}
+				}
+			} catch (Exception e) {
+				e.printStackTrace();
+			} 
+		}
 
 		makeMatrix("Model", kMatrix);
 	}
@@ -637,35 +622,64 @@ public class LearnPersistenceAsXML implements Persistence, Observer {
 	private void modelEquilibrium() {
 		makeSect3("Model Equilibrium");
 
-		//Stiffness Matrix
-		IMatrix kMatrix = null;
-		IMatrix kMMatrix = null;
-		try {
-			kMatrix = assembler.getC(); 
-			kMMatrix = assembler.getC(); 
-		} catch (Exception e) {
-			e.printStackTrace();
-		} 
+		IMatrix kMatrix = new IMatrix(learnModel.getFemModel().getNodesList().size() * learnModel.getFemModel().getNodesList().get(0).getNumberOfDegreesOfFreedom(), learnModel.getFemModel().getNodesList().size() * learnModel.getFemModel().getNodesList().get(0).getNumberOfDegreesOfFreedom());
+		kMatrix.setZero();
 
-		//Forces Vector
-		IMatrix fVector = null;
-		try {
-			fVector = assembler.getE().toMatrix();
-			fVector.add(assembler.getN().toMatrix());
-		} catch (MismatchedSizeException e) {
-			e.printStackTrace();
-		} catch (Exception e) {
-			e.printStackTrace();
+		IMatrix kToPMatrix = new IMatrix(learnModel.getFemModel().getNodesList().size() * learnModel.getFemModel().getNodesList().get(0).getNumberOfDegreesOfFreedom(), learnModel.getFemModel().getNodesList().size() * learnModel.getFemModel().getNodesList().get(0).getNumberOfDegreesOfFreedom());
+		kToPMatrix.setZero();
+		
+		ArrayList<Integer> labelModel = learnModel.getInteractiveData().getModelValues().getEquationsNumbers();
+		ArrayList<Element> elementList = learnModel.getFemModel().getElementsList();
+		for (int i = 0; i < elementList.size(); i++) {
+			ArrayList<Integer> labelElm = learnModel.getInteractiveData().getElementValues(elementList.get(i)).getEquationsNumbers();
+			IMatrix kElmMatrix = null;
+			try {
+				kElmMatrix = elementList.get(i).getC(); 
+				for (int j = 0; j < kElmMatrix.getNumRow(); j++) {
+					for (int k = 0; k < kElmMatrix.getNumCol(); k++) {
+						int numRow = labelModel.indexOf(labelElm.get(j));
+						int numCol = labelModel.indexOf(labelElm.get(k));
+						kMatrix.setElement(numRow, numCol, kElmMatrix.getElement(j, k) + kMatrix.getElement(numRow, numCol));
+						kToPMatrix.setElement(numRow, numCol, kElmMatrix.getElement(j, k) + kMatrix.getElement(numRow, numCol));
+					}
+				}
+			} catch (Exception e) {
+				e.printStackTrace();
+			} 
 		}
 
-		//D
-		IMatrix displacementMatrix = assembler.getX().toMatrix();
+		kToPMatrix.mul(learnModel.getInteractiveData().getModelValues().getDisplacementsVector().toMatrix());
 
-		kMatrix.mul(displacementMatrix);
+		IVector feVector = new IVector(labelModel.size());
+		feVector.zero();
+		ListIterator<Element> elemIt = learnModel.getFemModel().getElementsList().listIterator();
+		while (elemIt.hasNext()) {
+			Element elem = elemIt.next();
+			ArrayList<Integer> equationsNumberElem = learnModel.getInteractiveData().getElementValues(elem).getEquationsNumbers();
+			IVector feElemVector = elem.getE();
+			for (int i = 0; i < equationsNumberElem.size(); i++) {
+				int index = labelModel.indexOf(equationsNumberElem.get(i));
+				feVector.setElement(index, feVector.getElement(index) + feElemVector.getElement(i));
+			}
+		}
 
-		kMatrix.sub(fVector);
+		kToPMatrix.sub(feVector.toMatrix());
 
-		makeMatrixEquation(kMatrix, " = ", kMMatrix, " X ", displacementMatrix, " - ", fVector);
+		IVector pVector = new IVector(labelModel.size());
+		pVector.zero();
+		ListIterator<Node> nodes = learnModel.getFemModel().getNodesList().listIterator();
+		while (nodes.hasNext()) {
+			Node node = nodes.next();
+			if (node.nodeValuesContainsKey(Node.DUAL_VARIABLE)) {
+				for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
+					pVector.setElement(labelModel.indexOf(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i)), node.getNodeValues(Node.DUAL_VARIABLE).getDoublePointValue(i));
+				}
+			}
+		}
+
+		kToPMatrix.add(pVector.toMatrix());
+
+		makeMatrixEquation(kToPMatrix, " = ", kMatrix, " X ", learnModel.getInteractiveData().getModelValues().getDisplacementsVector().toMatrix(), " - ", feVector.toMatrix());
 	}
 
 	/**
@@ -1245,14 +1259,6 @@ public class LearnPersistenceAsXML implements Persistence, Observer {
 	 */
 	public void setReportEquivalentNodalLoads(Boolean reportEquivalentNodalLoads) {
 		this.reportEquivalentNodalLoads = reportEquivalentNodalLoads;
-	}
-
-	/**
-	 * Set if total nodal loads will or not be reported.
-	 * @param reportTotalNodalLoads The reportTotalNodalLoads
-	 */
-	public void setReportTotalNodalLoads(Boolean reportTotalNodalLoads) {
-		this.reportTotalNodalLoads = reportTotalNodalLoads;
 	}
 
 	/**

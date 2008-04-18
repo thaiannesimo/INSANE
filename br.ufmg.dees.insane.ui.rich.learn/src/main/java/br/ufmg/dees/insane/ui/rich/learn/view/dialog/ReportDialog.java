@@ -45,7 +45,6 @@ import javax.swing.JList;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
-import javax.swing.JSeparator;
 
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
@@ -101,8 +100,6 @@ public class ReportDialog extends JDialog implements ActionListener {
 	private final JLabel pointsShowLabel = new JLabel();
 	private final JList pointsShowList = new JList();
 	private final JPanel reportPanel = new JPanel();
-	private final JSeparator separator1 = new JSeparator();
-	private final JSeparator separator2 = new JSeparator();
 	private final JCheckBox shapeFunctionsCheckBox = new JCheckBox();
 	private final JCheckBox strainCheckBox = new JCheckBox();
 	private final JCheckBox stressCheckBox = new JCheckBox();
@@ -113,7 +110,6 @@ public class ReportDialog extends JDialog implements ActionListener {
 	private final JPanel buttonPanel = new JPanel();
 	private final JButton okButton = new JButton();
 	private final JButton cancelButton = new JButton();
-	private final JCheckBox nodalTotalLoadsCheckBox = new JCheckBox();
 	private final JCheckBox transformationMatrixCheckBox = new JCheckBox();
 	private final JCheckBox localStiffnessCheckBox = new JCheckBox();
 
@@ -274,8 +270,6 @@ public class ReportDialog extends JDialog implements ActionListener {
 		stressCheckBox.setSelected(true);
 		reportPanel.add(stressCheckBox);
 		stressCheckBox.setBounds(20, 100, 180, 23);
-		reportPanel.add(separator1);
-		separator1.setBounds(60, 370, 100, 10);
 
 		elementsLabel.setText(bundle.getString("uiElementsSettingsDialog"));
 		reportPanel.add(elementsLabel);
@@ -306,20 +300,15 @@ public class ReportDialog extends JDialog implements ActionListener {
 		reportPanel.add(nodalEquivalentLoadsCheckBox);
 		nodalEquivalentLoadsCheckBox.setBounds(20, 240, 180, 23);
 
-		nodalTotalLoadsCheckBox.setText(bundle.getString("uiTotalNodalLoadReport"));
-		nodalTotalLoadsCheckBox.setSelected(true);
-		reportPanel.add(nodalTotalLoadsCheckBox);
-		nodalTotalLoadsCheckBox.setBounds(20, 260, 180, 23);
-
 		transformationMatrixCheckBox.setText(bundle.getString("uiTransformationReport"));
 		transformationMatrixCheckBox.setSelected(true);
 		reportPanel.add(transformationMatrixCheckBox);
-		transformationMatrixCheckBox.setBounds(20, 280, 180, 23);
+		transformationMatrixCheckBox.setBounds(20, 260, 180, 23);
 
 		localStiffnessCheckBox.setText(bundle.getString("uiLocalStiffnessReport"));
 		localStiffnessCheckBox.setSelected(true);
 		reportPanel.add(localStiffnessCheckBox);
-		localStiffnessCheckBox.setBounds(20, 300, 180, 23);
+		localStiffnessCheckBox.setBounds(20, 280, 180, 23);
 
 		if (!(parent.getLearnModel().getFemModel().getElementsList().get(0) instanceof FrameElement)) {
 			transformationMatrixCheckBox.setEnabled(false);
@@ -331,28 +320,26 @@ public class ReportDialog extends JDialog implements ActionListener {
 		elementStiffnessMatrixCheckBox.setText(bundle.getString("uiElementStiffnessReport"));
 		elementStiffnessMatrixCheckBox.setSelected(true);
 		reportPanel.add(elementStiffnessMatrixCheckBox);
-		elementStiffnessMatrixCheckBox.setBounds(20, 320, 180, 23);
+		elementStiffnessMatrixCheckBox.setBounds(20, 300, 180, 23);
 
 		elementEquilibriumCheckBox.setText(bundle.getString("uiElementEquilibriumReport"));
 		elementEquilibriumCheckBox.setSelected(true);
 		reportPanel.add(elementEquilibriumCheckBox);
-		elementEquilibriumCheckBox.setBounds(20, 340, 180, 23);
-		reportPanel.add(separator2);
-		separator2.setBounds(60, 130, 100, 10);
+		elementEquilibriumCheckBox.setBounds(20, 320, 180, 23);
 
 		modelLabel.setText(bundle.getString("uiModelReport"));
 		reportPanel.add(modelLabel);
-		modelLabel.setBounds(90, 380, 100, 14);
+		modelLabel.setBounds(90, 360, 100, 14);
 
 		modelStiffnessMatrixCheckBox.setText(bundle.getString("uiModelStiffnessReport"));
 		modelStiffnessMatrixCheckBox.setSelected(true);
 		reportPanel.add(modelStiffnessMatrixCheckBox);
-		modelStiffnessMatrixCheckBox.setBounds(20, 400, 180, 23);
+		modelStiffnessMatrixCheckBox.setBounds(20, 380, 180, 23);
 
 		modelEquilibriumCheckBox.setText(bundle.getString("uiModelEquilibriumReport"));
 		modelEquilibriumCheckBox.setSelected(true);
 		reportPanel.add(modelEquilibriumCheckBox);
-		modelEquilibriumCheckBox.setBounds(20, 420, 180, 23);
+		modelEquilibriumCheckBox.setBounds(20, 400, 180, 23);
 
 		mainPanel.add(reportPanel);
 		reportPanel.setBounds(360, 0, 210, 460);
@@ -516,7 +503,6 @@ public class ReportDialog extends JDialog implements ActionListener {
 				learnPersist.setReportConstitutiveMatrix(constitutiveMatrixCheckBox.isSelected());
 				learnPersist.setReportNodalLoads(nodalLoadsCheckBox.isSelected());
 				learnPersist.setReportEquivalentNodalLoads(nodalEquivalentLoadsCheckBox.isSelected());
-				learnPersist.setReportTotalNodalLoads(nodalTotalLoadsCheckBox.isSelected());
 				learnPersist.setReportTransformationMatrix(transformationMatrixCheckBox.isSelected());
 				learnPersist.setReportElementLocalStiffness(localStiffnessCheckBox.isSelected());
 				learnPersist.setReportElementStiffness(elementStiffnessMatrixCheckBox.isSelected());
