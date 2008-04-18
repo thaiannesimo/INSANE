@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.ui.rich.learn.view.dialog;
 
+import java.awt.event.MouseEvent;
 import java.util.ArrayList;
 import java.util.ListIterator;
 
@@ -55,6 +56,7 @@ public class ElementReducedNodalForcesDialog extends LearnDialog {
 	 */
 	public ElementReducedNodalForcesDialog(InternalInterfaceLearn parent) {
 		super(parent);
+		this.setSelectionElemsNumber(((LearnController) this.getParent().getView().getController()).getElementsSelection().size());
 		execute();
 	}
 
@@ -62,6 +64,7 @@ public class ElementReducedNodalForcesDialog extends LearnDialog {
 	 * The method that executes and prepares the dialog to be shown.
 	 */
 	protected void execute() {
+		this.getTabbedPane().removeAll();
 		ListIterator<Element> elmIt = ((LearnController) this.getParent().getView().getController()).getElementsSelection().listIterator();
 		while (elmIt.hasNext()) {
 			Element elm = elmIt.next();
@@ -94,20 +97,31 @@ public class ElementReducedNodalForcesDialog extends LearnDialog {
 			for (int i = 0; i < kMatrix.getNumRow(); i++) {
 				if (restraints.get(i)) {
 					pField[i][0] = new JTextField("-");
-					pField[i][0].setBorder(BorderFactory.createEmptyBorder());
-					pField[i][0].setHorizontalAlignment(SwingConstants.CENTER);
-					pField[i][0].setEditable(false);
+					pField[i][0].setColumns(7);
 				} else {
 					pField[i][0] = new DecimalField(kMatrix.getElement(i, 0), 7, formatNumber());
-					pField[i][0].setBorder(BorderFactory.createEmptyBorder());
-					pField[i][0].setHorizontalAlignment(SwingConstants.CENTER);
-					pField[i][0].setEditable(false);
 				}
+				pField[i][0].setBorder(BorderFactory.createEmptyBorder());
+				pField[i][0].setHorizontalAlignment(SwingConstants.CENTER);
+				pField[i][0].setEditable(false);
 			}
 
 			MatrixPanel pVector = new MatrixPanel(pField);
 			HypothesisPanel f = new HypothesisPanel(pVector, "p", "=");
 			this.getTabbedPane().addTab(this.getBundle().getString("uiMsgElement") + " " + elm.getLabel(), f);
 		}
+	}	
+	
+	/** {@inheritDoc} */
+	public void mouseClicked(MouseEvent e) {
+		if (!(this.getSelectionElemsNumber() == ((LearnController) this.getParent().getView().getController()).getElementsSelection().size())) {
+			this.execute();
+			this.setSelectionElemsNumber(((LearnController) this.getParent().getView().getController()).getElementsSelection().size());
+		}
+	}
+	
+	/** {@inheritDoc} */
+	public void showDialog() {
+		this.showDialog("TESTE");
 	}
 }

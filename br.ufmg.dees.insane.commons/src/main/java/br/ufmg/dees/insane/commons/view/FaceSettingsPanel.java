@@ -189,7 +189,7 @@ public class FaceSettingsPanel extends SettingsPanel {
 		facePanel.setBorder(BorderFactory.createTitledBorder(this.getLabel()));
 
 		fillTypeLabel.setText(bundle.getString("uiFillTypeFaceSettings"));
-		fillTypeComboBox.setModel(new DefaultComboBoxModel(new String[] { "NONE", "Transparent", "Opaque" }));
+		fillTypeComboBox.setModel(new DefaultComboBoxModel(new String[] { "NONE", "TRANSPARENT", "OPAQUE" }));
 		fillTypeComboBox.setSelectedItem(faceVisualizable.getFillType());
 
 		intensityLabel.setText(bundle.getString("uiIntensityFaceSettings"));

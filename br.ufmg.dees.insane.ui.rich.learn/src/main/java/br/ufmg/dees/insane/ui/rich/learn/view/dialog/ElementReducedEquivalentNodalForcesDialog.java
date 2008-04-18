@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.ui.rich.learn.view.dialog;
 
+import java.awt.event.MouseEvent;
 import java.util.ArrayList;
 import java.util.ListIterator;
 
@@ -54,6 +55,7 @@ public class ElementReducedEquivalentNodalForcesDialog extends LearnDialog {
 	 */
 	public ElementReducedEquivalentNodalForcesDialog(InternalInterfaceLearn parent) {
 		super(parent);
+		this.setSelectionElemsNumber(((LearnController) this.getParent().getView().getController()).getElementsSelection().size());
 		execute();
 	}
 	
@@ -61,6 +63,7 @@ public class ElementReducedEquivalentNodalForcesDialog extends LearnDialog {
 	 * The method that executes and prepares the dialog to be shown.
 	 */
 	protected void execute() {
+		this.getTabbedPane().removeAll();
 		ListIterator<Element> elmIt = ((LearnController) this.getParent().getView().getController()).getElementsSelection().listIterator();
 		while (elmIt.hasNext()) {
 			Element elm = elmIt.next();
@@ -71,7 +74,8 @@ public class ElementReducedEquivalentNodalForcesDialog extends LearnDialog {
 			} catch (Exception e) {
 				e.printStackTrace();
 			} 
-
+			
+			ArrayList<Integer> equations = this.getParent().getLearnModel().getInteractiveData().getElementValues(elm).getEquationsNumbers();
 			ArrayList<Boolean> restraints = this.getParent().getLearnModel().getInteractiveData().getElementValues(elm).getRestraints();
 			
 			JTextField[][] feReducedVectorField = new JTextField[feReducedVector.getSize()][1];
@@ -79,20 +83,31 @@ public class ElementReducedEquivalentNodalForcesDialog extends LearnDialog {
 				if (restraints.get(i)) {
 					feReducedVectorField[i][0] = new JTextField("-");
 					feReducedVectorField[i][0].setColumns(7);
-					feReducedVectorField[i][0].setBorder(BorderFactory.createEmptyBorder());
-					feReducedVectorField[i][0].setHorizontalAlignment(SwingConstants.CENTER);
-					feReducedVectorField[i][0].setEditable(false);
 				} else {
 					feReducedVectorField[i][0] = new DecimalField(feReducedVector.getElement(i), 7, formatNumber());
-					feReducedVectorField[i][0].setBorder(BorderFactory.createEmptyBorder());
-					feReducedVectorField[i][0].setHorizontalAlignment(SwingConstants.CENTER);
-					feReducedVectorField[i][0].setEditable(false);
 				}
+				feReducedVectorField[i][0].setBorder(BorderFactory.createEmptyBorder());
+				feReducedVectorField[i][0].setHorizontalAlignment(SwingConstants.CENTER);
+				feReducedVectorField[i][0].setEditable(false);
+				feReducedVectorField[i][0].setToolTipText("equation" + equations.get(i));
 			}
 
 			MatrixPanel feRedVectorDlg = new MatrixPanel(feReducedVectorField);
 			HypothesisPanel f = new HypothesisPanel(feRedVectorDlg, "f red", "=");
 			this.getTabbedPane().addTab(this.getBundle().getString("uiMsgElement") + " " + elm.getLabel(), f);
 		}
+	}	
+	
+	/** {@inheritDoc} */
+	public void mouseClicked(MouseEvent e) {
+		if (!(this.getSelectionElemsNumber() == ((LearnController) this.getParent().getView().getController()).getElementsSelection().size())) {
+			this.execute();
+			this.setSelectionElemsNumber(((LearnController) this.getParent().getView().getController()).getElementsSelection().size());
+		}
+	}
+	
+	/** {@inheritDoc} */
+	public void showDialog() {
+		this.showDialog("TESTE");
 	}
 }

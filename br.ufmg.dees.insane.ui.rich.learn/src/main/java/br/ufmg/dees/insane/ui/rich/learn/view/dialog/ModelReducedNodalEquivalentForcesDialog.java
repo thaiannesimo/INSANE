@@ -26,28 +26,33 @@
 
 package br.ufmg.dees.insane.ui.rich.learn.view.dialog;
 
+import java.awt.event.MouseEvent;
+import java.util.ArrayList;
+import java.util.ListIterator;
+
 import javax.swing.BorderFactory;
+import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.view.MatrixPanel;
+import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.ui.rich.learn.auxiliary.HypothesisPanel;
 import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
-import br.ufmg.dees.insane.util.linearAlgebra.MismatchedSizeException;
 
 /**
- * ModelCompleteForcesDialog is a class that displays a dialog.
+ * ModelReducedForcesDialog is a class that displays a dialog.
  * @author Fernandez, Luiz Henrique & Pitangueira, Roque
  * @since January 2008
- */	
-public class ModelCompleteForcesDialog extends LearnDialog {
+ */
+public class ModelReducedNodalEquivalentForcesDialog extends LearnDialog {
 	
 	/**
 	 * The Constructor method for this class.
 	 * @param parent A Internal Interface Learn.
 	 */
-	public ModelCompleteForcesDialog(InternalInterfaceLearn parent) {
+	public ModelReducedNodalEquivalentForcesDialog(InternalInterfaceLearn parent) {
 		super(parent);
 		execute();
 	}
@@ -56,26 +61,47 @@ public class ModelCompleteForcesDialog extends LearnDialog {
 	 * The method that executes and prepares the dialog to be shown.
 	 */
 	protected void execute() {
-		IVector fe = null;
-		try {
-			fe = this.getParent().getFemAssembler().getN(); 
-			fe.add(this.getParent().getFemAssembler().getE()); 
-		} catch (MismatchedSizeException e) {
-			e.printStackTrace();
-		} catch (Exception e) {
-			e.printStackTrace();
+		ArrayList<Integer> equationsNumberModel = this.getParent().getLearnModel().getInteractiveData().getModelValues().getEquationsNumbers();
+		IVector feVector = new IVector(equationsNumberModel.size());
+		feVector.zero();
+		ListIterator<Element> elemIt = this.getParent().getLearnModel().getFemModel().getElementsList().listIterator();
+		while (elemIt.hasNext()) {
+			Element elem = elemIt.next();
+			ArrayList<Integer> equationsNumberElem = this.getParent().getLearnModel().getInteractiveData().getElementValues(elem).getEquationsNumbers();
+			IVector feElemVector = elem.getE();
+			for (int i = 0; i < equationsNumberElem.size(); i++) {
+				int index = equationsNumberModel.indexOf(equationsNumberElem.get(i));
+				feVector.setElement(index, feVector.getElement(index) + feElemVector.getElement(i));
+			}
 		}
 		
-		DecimalField[][] feField = new DecimalField[fe.getSize()][1];
-		for (int i = 0; i < fe.getSize(); i++) {
-			feField[i][0] = new DecimalField(fe.getElement(i), 7, formatNumber());
+		ArrayList<Boolean> restraintsModel = this.getParent().getLearnModel().getInteractiveData().getModelValues().getRestraints();
+		
+		JTextField[][] feField = new JTextField[feVector.getSize()][1];
+		for (int i = 0; i < feVector.getSize(); i++) {
+			if (restraintsModel.get(i)) {
+				feField[i][0] = new JTextField("-");
+				feField[i][0].setColumns(7);
+			} else {
+				feField[i][0] = new DecimalField(feVector.getElement(i), 7, formatNumber());
+			}
 			feField[i][0].setBorder(BorderFactory.createEmptyBorder());
 			feField[i][0].setHorizontalAlignment(SwingConstants.CENTER);
 			feField[i][0].setEditable(false);
+			feField[i][0].setToolTipText("equation" + equationsNumberModel.get(i));
 		}
 		
-		MatrixPanel feVector = new MatrixPanel(feField);
-		HypothesisPanel f = new HypothesisPanel(feVector, "f", "=");
+		MatrixPanel feVectorPanel = new MatrixPanel(feField);
+		HypothesisPanel f = new HypothesisPanel(feVectorPanel, "Feq-red", "=");
 		this.getTabbedPane().addTab(this.getBundle().getString("uiMsgModel"), f);
     }
+	
+	/** {@inheritDoc} */
+	public void mouseClicked(MouseEvent e) {
+	}
+	
+	/** {@inheritDoc} */
+	public void showDialog() {
+		this.showDialog("TESTE");
+	}
 }

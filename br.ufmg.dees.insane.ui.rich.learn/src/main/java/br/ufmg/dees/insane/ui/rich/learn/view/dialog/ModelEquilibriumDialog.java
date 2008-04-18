@@ -28,20 +28,22 @@ package br.ufmg.dees.insane.ui.rich.learn.view.dialog;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.MouseEvent;
+import java.util.ArrayList;
 import java.util.ListIterator;
 
 import javax.swing.BorderFactory;
 import javax.swing.SwingConstants;
+import javax.swing.ToolTipManager;
 
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.view.MatrixPanel;
+import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.ui.rich.learn.auxiliary.HypothesisPanel;
 import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
-import br.ufmg.dees.insane.util.linearAlgebra.MismatchedSizeException;
-import br.ufmg.dees.insane.util.pointValues.IntPointValues;
 
 /**
  * ModelEquilibriumDialog is a class that displays a dialog.
@@ -49,9 +51,9 @@ import br.ufmg.dees.insane.util.pointValues.IntPointValues;
  * @since January 2008
  */
 public class ModelEquilibriumDialog extends LearnDialog {
-	
+
 	private DecimalField[][] displacementField;
-	
+
 	/**
 	 * The Constructor method for this class.
 	 * @param parent A Internal Interface Learn.
@@ -61,120 +63,131 @@ public class ModelEquilibriumDialog extends LearnDialog {
 		initDisplacementsField();
 		execute();
 	}
-	
+
 	/**
 	 * The method that executes and prepares the dialog to be shown.
 	 */
 	protected void execute() {
 		this.getTabbedPane().removeAll();
-		
-		//Stiffness Matrix
-		IMatrix kMatrix = null;
-		try {
-			kMatrix = this.getParent().getFemAssembler().getC(); 
-		} catch (Exception e) {
-			e.printStackTrace();
-		} 
-		
-		ListIterator<Node> nodsList = this.getParent().getFemAssembler().getModel().getNodesList().listIterator();
-		int[] label = new int[kMatrix.getNumCol()];
-		int cont = 0;
-		while (nodsList.hasNext()) {
-			Node node = nodsList.next();
-			IntPointValues equations = (IntPointValues) node.getNodeValues(Node.EQUATIONS);
-			for (int i = 0; i < equations.getSize(); i++) {
-				if (equations.getIntPointValue(i) > 0) {
-					label[cont] = equations.getIntPointValue(i);
-					cont++;
-				}
+		IMatrix kMatrix = new IMatrix(this.getParent().getLearnModel().getFemModel().getNodesList().size() * this.getParent().getLearnModel().getFemModel().getNodesList().get(0).getNumberOfDegreesOfFreedom(), this.getParent().getLearnModel().getFemModel().getNodesList().size() * this.getParent().getLearnModel().getFemModel().getNodesList().get(0).getNumberOfDegreesOfFreedom());
+		kMatrix.setZero();
+
+		ArrayList<Integer> labelModel = this.getParent().getLearnModel().getInteractiveData().getModelValues().getEquationsNumbers();
+		String[][] toolTips = new String[this.getParent().getLearnModel().getFemModel().getNodesList().size() * this.getParent().getLearnModel().getFemModel().getNodesList().get(0).getNumberOfDegreesOfFreedom()][this.getParent().getLearnModel().getFemModel().getNodesList().size() * this.getParent().getLearnModel().getFemModel().getNodesList().get(0).getNumberOfDegreesOfFreedom()];
+		for (int i = 0; i < toolTips.length; i++) {
+			for (int j = 0; j < toolTips[0].length; j++) {
+				toolTips[i][j] = "<B>" + this.getBundle().getString("uiMsgEquation") + " [" + labelModel.get(i) + "] [" + labelModel.get(j) + "]" + "</B><BR>";
 			}
 		}
-		
-		nodsList = this.getParent().getFemAssembler().getModel().getNodesList().listIterator();
-		while (nodsList.hasNext()) {
-			Node node = nodsList.next();
-			IntPointValues equations = (IntPointValues) node.getNodeValues(Node.EQUATIONS);
-			for (int i = 0; i < equations.getSize(); i++) {
-				if (equations.getIntPointValue(i) < 0) {
-					label[cont] = equations.getIntPointValue(i);
-					cont++;
+		ArrayList<Element> elementList = this.getParent().getLearnModel().getFemModel().getElementsList();
+		for (int i = 0; i < elementList.size(); i++) {
+			ArrayList<Integer> labelElm = this.getParent().getLearnModel().getInteractiveData().getElementValues(elementList.get(i)).getEquationsNumbers();
+			IMatrix kElmMatrix = null;
+			try {
+				kElmMatrix = elementList.get(i).getC(); 
+				String color = getColor();
+				for (int j = 0; j < kElmMatrix.getNumRow(); j++) {
+					for (int k = 0; k < kElmMatrix.getNumCol(); k++) {
+						int numRow = labelModel.indexOf(labelElm.get(j));
+						int numCol = labelModel.indexOf(labelElm.get(k));
+						kMatrix.setElement(numRow, numCol, kElmMatrix.getElement(j, k) + kMatrix.getElement(numRow, numCol));
+						toolTips[numRow][numCol] += "<FONT COLOR=\"" + color + "\">" + this.getBundle().getString("uiMsgElement") + elementList.get(i).getLabel() + " \u2192 " + kElmMatrix.getElement(j, k) + "</FONT>" + "<BR>";
+					}
 				}
-			}
+			} catch (Exception e) {
+				e.printStackTrace();
+			} 
 		}
-		
+
 		DecimalField[][] kMatrixField = new DecimalField[kMatrix.getNumRow()][kMatrix.getNumCol()];
 		for (int i = 0; i < kMatrix.getNumRow(); i++) {
 			for (int j = 0; j < kMatrix.getNumCol(); j++) {
 				kMatrixField[i][j] = new DecimalField(kMatrix.getElement(i, j), 7, formatNumber());
-				kMatrixField[i][j].setToolTipText(this.getBundle().getString("uiMsgEquation") + " [" + label[i] + "][" + label[j] + "]");
+				ToolTipManager.sharedInstance().setInitialDelay(0);
+				kMatrixField[i][j].setToolTipText("<HTML>" + toolTips[i][j] + "</HTML>");
 				kMatrixField[i][j].setBorder(BorderFactory.createEmptyBorder());
 				kMatrixField[i][j].setHorizontalAlignment(SwingConstants.CENTER);
 				kMatrixField[i][j].setEditable(false);
 			}
 		}
-		
-		//Forces Vector
-		IMatrix fVector = null;
-		try {
-			fVector = this.getParent().getFemAssembler().getE().toMatrix();
-			fVector.add(this.getParent().getFemAssembler().getN().toMatrix());
-		} catch (MismatchedSizeException e) {
-			e.printStackTrace();
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
-		
-		DecimalField[][] fVectorField = new DecimalField[fVector.getNumRow()][fVector.getNumCol()];
-		for (int i = 0; i < fVector.getNumRow(); i++) {
-			fVectorField[i][0] = new DecimalField(fVector.getElement(i, 0), 7, formatNumber());
-			fVectorField[i][0].setToolTipText(this.getBundle().getString("uiMsgEquation") + " [" + label[i] + "]");
-			fVectorField[i][0].setBorder(BorderFactory.createEmptyBorder());
-			fVectorField[i][0].setHorizontalAlignment(SwingConstants.CENTER);
-			fVectorField[i][0].setEditable(false);
-		}
-		
-		//D
+
 		kMatrix.mul(this.getParent().getLearnModel().getInteractiveData().getModelValues().getDisplacementsVector().toMatrix());
-		
-		kMatrix.sub(fVector);
-		
-		DecimalField[][] pVectorField = new DecimalField[kMatrix.getNumRow()][kMatrix.getNumCol()];
-		for (int i = 0; i < kMatrix.getNumRow(); i++) {
-			pVectorField[i][0] = new DecimalField(kMatrix.getElement(i, 0), 7, formatNumber());
-			pVectorField[i][0].setToolTipText(this.getBundle().getString("uiMsgEquation") + " [" + label[i] + "]");
-			pVectorField[i][0].setBorder(BorderFactory.createEmptyBorder());
-			pVectorField[i][0].setHorizontalAlignment(SwingConstants.CENTER);
-			pVectorField[i][0].setEditable(false);
+
+		IVector feVector = new IVector(labelModel.size());
+		feVector.zero();
+		ListIterator<Element> elemIt = this.getParent().getLearnModel().getFemModel().getElementsList().listIterator();
+		while (elemIt.hasNext()) {
+			Element elem = elemIt.next();
+			ArrayList<Integer> equationsNumberElem = this.getParent().getLearnModel().getInteractiveData().getElementValues(elem).getEquationsNumbers();
+			IVector feElemVector = elem.getE();
+			for (int i = 0; i < equationsNumberElem.size(); i++) {
+				int index = labelModel.indexOf(equationsNumberElem.get(i));
+				feVector.setElement(index, feVector.getElement(index) + feElemVector.getElement(i));
+			}
 		}
-		
+
+		kMatrix.sub(feVector.toMatrix());
+
+		DecimalField[][] feField = new DecimalField[feVector.getSize()][1];
+		for (int i = 0; i < feVector.getSize(); i++) {
+			feField[i][0] = new DecimalField(feVector.getElement(i), 7, formatNumber());
+			feField[i][0].setBorder(BorderFactory.createEmptyBorder());
+			feField[i][0].setHorizontalAlignment(SwingConstants.CENTER);
+			feField[i][0].setEditable(false);
+		}
+
+		IVector pVector = new IVector(labelModel.size());
+		pVector.zero();
+		ListIterator<Node> nodes = this.getParent().getLearnModel().getFemModel().getNodesList().listIterator();
+		while (nodes.hasNext()) {
+			Node node = nodes.next();
+			if (node.nodeValuesContainsKey(Node.DUAL_VARIABLE)) {
+				for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
+					pVector.setElement(labelModel.indexOf(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i)), node.getNodeValues(Node.DUAL_VARIABLE).getDoublePointValue(i));
+				}
+			}
+		}
+
+		kMatrix.add(pVector.toMatrix());
+
+		DecimalField[][] pField = new DecimalField[pVector.getSize()][1];
+		for (int i = 0; i < pVector.getSize(); i++) {
+			pField[i][0] = new DecimalField(kMatrix.getElement(i, 0), 7, formatNumber());
+			pField[i][0].setBorder(BorderFactory.createEmptyBorder());
+			pField[i][0].setHorizontalAlignment(SwingConstants.CENTER);
+			pField[i][0].setEditable(false);
+		}
+
 		MatrixPanel dlgK = new MatrixPanel(kMatrixField);
-		MatrixPanel dlgF = new MatrixPanel(fVectorField);
+		MatrixPanel dlgF = new MatrixPanel(feField);
 		MatrixPanel dlgD = new MatrixPanel(displacementField);
-		MatrixPanel dlgP = new MatrixPanel(pVectorField);
-		
-		HypothesisPanel f = new HypothesisPanel(dlgP, "p", "=", dlgK, "k", "*", dlgD, "d", "-", dlgF, "fe");
+		MatrixPanel dlgP = new MatrixPanel(pField);
+
+		HypothesisPanel f = new HypothesisPanel(dlgP, "P", "=", dlgK, "K", "*", dlgD, "d", "-", dlgF, "Feq");
 		this.getTabbedPane().addTab(this.getBundle().getString("uiMsgModel"), f);
 	}
-	
+
 	/**
 	 * The method that initialize the displacement fields according with progress of resolution of the problem.
 	 */
 	private void initDisplacementsField() {
 		IVector displacementMatrix = this.getParent().getLearnModel().getInteractiveData().getModelValues().getDisplacementsVector();
+		displacementField = new DecimalField[displacementMatrix.getSize()][1];
 		for (int i = 0; i < displacementMatrix.getSize(); i++) {
-				displacementField[i][0] = new DecimalField(displacementMatrix.getElement(i), 7, formatNumber());
-				displacementField[i][0].setBorder(BorderFactory.createEmptyBorder());
-				displacementField[i][0].setHorizontalAlignment(SwingConstants.CENTER);
-				displacementField[i][0].setEditable(true);
-				displacementField[i][0].addActionListener(new ActionListener() {
-					public void actionPerformed(ActionEvent event) {
-						setD();
-						execute();
-					}
-				});
+			displacementField[i][0] = new DecimalField(displacementMatrix.getElement(i), 7, formatNumber());
+			displacementField[i][0].setBorder(BorderFactory.createEmptyBorder());
+			displacementField[i][0].setHorizontalAlignment(SwingConstants.CENTER);
+			displacementField[i][0].setEditable(true);
+			displacementField[i][0].addActionListener(new ActionListener() {
+				public void actionPerformed(ActionEvent event) {
+					setD();
+					initDisplacementsField();
+					execute();
+				}
+			});
 		}
 	}
-	
+
 	/**
 	 * The method that set the displacements according with the change made by the user.
 	 */
@@ -184,5 +197,85 @@ public class ModelEquilibriumDialog extends LearnDialog {
 			displacementVector.setElement(i, displacementField[i][0].getValue());
 		}
 		this.getParent().getLearnModel().getInteractiveData().getModelValues().setDisplacementsVector(displacementVector);
+	}
+
+	/**
+	 * The method return a string representing a color in HMTL.
+	 * @return colorString
+	 */
+	private String getColor() {
+		int[] colorNumber = {(int) Math.round(Math.random() * 13),
+				(int) Math.round(Math.random() * 13),
+				(int) Math.round(Math.random() * 13),
+				(int) Math.round(Math.random() * 13),
+				(int) Math.round(Math.random() * 13),
+				(int) Math.round(Math.random() * 13)};
+
+		String colorString = "#";
+		for (int i = 0; i < colorNumber.length; i++) {
+			switch (colorNumber[i]) {
+			case 0:
+				colorString += "0";
+				break;
+			case 1:
+				colorString += "1";
+				break;
+			case 2:
+				colorString += "2";
+				break;
+			case 3:
+				colorString += "3";
+				break;
+			case 4:
+				colorString += "4";
+				break;
+			case 5:
+				colorString += "5";
+				break;
+			case 6:
+				colorString += "6";
+				break;
+			case 7:
+				colorString += "7";
+				break;
+			case 8:
+				colorString += "8";
+				break;
+			case 9:
+				colorString += "9";
+				break;
+			case 10:
+				colorString += "A";
+				break;
+			case 11:
+				colorString += "B";
+				break;
+			case 12:
+				colorString += "C";
+				break;
+			case 13:
+				colorString += "D";
+				break;
+			case 14:
+				colorString += "E";
+				break;
+			case 15:
+				colorString += "F";
+				break;
+			default:
+				break;
+			}
+		}
+
+		return colorString;
+	}
+
+	/** {@inheritDoc} */
+	public void mouseClicked(MouseEvent e) {
+	}
+
+	/** {@inheritDoc} */
+	public void showDialog() {
+		this.showDialog("TESTE");
 	}
 }

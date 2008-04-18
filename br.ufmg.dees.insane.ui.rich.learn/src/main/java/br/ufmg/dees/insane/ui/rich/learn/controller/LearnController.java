@@ -91,6 +91,7 @@ public class LearnController extends Controller {
 	 */
 	public void setLearnModel(LearnModel learnModel) {
 		this.learnModel = learnModel;
+		computeBarycenter();
 	}
 
 	/** {@inheritDoc} */
@@ -140,7 +141,7 @@ public class LearnController extends Controller {
 
 		return this.getBarycenter();
 	}
-
+	
 	/** {@inheritDoc} */
 	protected Rectangle2D.Double findMinMax() {
 		ArrayList<Node> nodesList = learnModel.getFemModel().getNodesList();
@@ -261,6 +262,24 @@ public class LearnController extends Controller {
 			}
 		}
 		return pointsSelection;
+	}
+	
+	/**
+	 * Return all points selected.
+	 * @return pointsSelection The points selection
+	 */
+	public int getNumberVertexSelection() {
+		int numberVertexSelection = 0;
+		for (int count = 0; count < this.getSelections().size(); count++) {
+			if (this.getSelections().get(count) instanceof Vertex) {
+				numberVertexSelection++;
+			} else if (this.getSelections().get(count) instanceof Node) {
+				numberVertexSelection++;
+			} else if (this.getSelections().get(count) instanceof Degeneration) {
+				numberVertexSelection++;
+			}
+		}
+		return numberVertexSelection;
 	}
 
 	/**

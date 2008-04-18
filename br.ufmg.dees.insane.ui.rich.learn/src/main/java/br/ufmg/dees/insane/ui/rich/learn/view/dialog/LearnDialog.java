@@ -31,6 +31,10 @@ import java.awt.Dimension;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.KeyEvent;
+import java.awt.event.MouseEvent;
+import java.awt.event.MouseListener;
+import java.awt.event.WindowEvent;
+import java.awt.event.WindowListener;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.text.NumberFormat;
@@ -40,6 +44,7 @@ import javax.swing.JButton;
 import javax.swing.JDialog;
 import javax.swing.JPanel;
 import javax.swing.JTabbedPane;
+import javax.swing.ToolTipManager;
 
 import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
 
@@ -48,10 +53,12 @@ import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
  * @author Fernandez, Luiz Henrique & Pitangueira, Roque
  * @since January 2008
  */	
-public abstract class LearnDialog implements ActionListener {
+public abstract class LearnDialog implements ActionListener, MouseListener, WindowListener {
 	
 	private InternalInterfaceLearn parent;
 	private ResourceBundle bundle;
+	private int selectionElemsNumber = 0;
+	private int selectionPointsNumber = 0;
 	public static final int OK_OPTION = 0;
 	public static final int CANCEL_OPTION = 1;
 	private JTabbedPane tabbedPane = new JTabbedPane();
@@ -66,8 +73,11 @@ public abstract class LearnDialog implements ActionListener {
 	 */
 	public LearnDialog(InternalInterfaceLearn parent) {
 		this.parent = parent;
+		this.dlg = new JDialog(parent.getOwner());
+		this.getParent().getView().getDrawingArea().addMouseListener(this);
+		this.getDialog().addWindowListener(this);
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
-		dlg = new JDialog(parent.getOwner());
+		ToolTipManager.sharedInstance().setInitialDelay(0);
 	}
 	
 	/**
@@ -77,9 +87,10 @@ public abstract class LearnDialog implements ActionListener {
 	
 	/**
 	 * The method that shows the dialog.
+	 * @param title The title.
 	 */
-	public void showDialog() {
-		dlg.setTitle(bundle.getString("uiFrameElementLocalStiffnessDialog"));
+	protected void showDialog(String title) {
+		dlg.setTitle(title); //bundle.getString(title)
 		dlg.setModal(false);
 		dlg.setMaximumSize(new Dimension(400, 300));
 		dlg.setLocationRelativeTo(parent);
@@ -107,12 +118,14 @@ public abstract class LearnDialog implements ActionListener {
 		} else {
 			approvedPerform(CANCEL_OPTION);
 		}
-		
+		dlg.setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
+		dlg.dispose();
 		dlg.setVisible(false);
 	}
 	
 	/** {@inheritDoc} */
 	protected void approvedPerform(int command) {
+		this.getParent().getView().getDrawingArea().removeMouseListener(this);
 	}
 
 	/**
@@ -133,6 +146,10 @@ public abstract class LearnDialog implements ActionListener {
 	 * @return The number of tabs in the dialog.
 	 */
 	public int getNumberOfTabs() {
+		if (!(this.tabbedPane.getTabCount() > 0)) {
+			this.getParent().getView().getDrawingArea().removeMouseListener(this);
+			dlg.dispose();
+		}
 		return this.tabbedPane.getTabCount();
 	}
 	
@@ -182,5 +199,83 @@ public abstract class LearnDialog implements ActionListener {
 	 */
 	public void setBundle(ResourceBundle bundle) {
 		this.bundle = bundle;
+	}
+
+	/**
+	 * Return the selectionElemsNumber.
+	 * @return selectionElemsNumber The selectionElemsNumber.
+	 */
+	public int getSelectionElemsNumber() {
+		return selectionElemsNumber;
+	}
+
+	/**
+	 * Set the selectionElemsNumber.
+	 * @param selectionElemsNumber The selectionElemsNumber
+	 */
+	public void setSelectionElemsNumber(int selectionElemsNumber) {
+		this.selectionElemsNumber = selectionElemsNumber;
+	}
+
+	/**
+	 * Return the selectionPointsNumber.
+	 * @return selectionPointsNumber The selectionPointsNumber.
+	 */
+	public int getSelectionPointsNumber() {
+		return selectionPointsNumber;
+	}
+
+	/**
+	 * Set the selectionPointsNumber.
+	 * @param selectionPointsNumber The selectionPointsNumber
+	 */
+	public void setSelectionPointsNumber(int selectionPointsNumber) {
+		this.selectionPointsNumber = selectionPointsNumber;
+	}
+	
+	/** {@inheritDoc} */
+	public void mouseEntered(MouseEvent e) {
+	}
+
+	/** {@inheritDoc} */
+	public void mouseExited(MouseEvent e) {
+	}
+
+	/** {@inheritDoc} */
+	public void mousePressed(MouseEvent e) {
+	}
+
+	/** {@inheritDoc} */
+	public void mouseReleased(MouseEvent arg0) {
+	}
+	
+	/** {@inheritDoc} */
+	public void windowActivated(WindowEvent e) {
+	}
+
+	/** {@inheritDoc} */
+	public void windowClosed(WindowEvent e) {
+	}
+
+	/** {@inheritDoc} */
+	public void windowClosing(WindowEvent e) {
+		this.getParent().getView().getDrawingArea().removeMouseListener(this);
+		dlg.dispose();
+	}
+
+	/** {@inheritDoc} */
+	public void windowDeactivated(WindowEvent e) {
+	}
+
+	/** {@inheritDoc} */
+	public void windowDeiconified(WindowEvent e) {
+	}
+
+	/** {@inheritDoc} */
+	public void windowIconified(WindowEvent e) {
+	}
+
+	/** {@inheritDoc} */
+	public void windowOpened(WindowEvent e) {
 	}
 }

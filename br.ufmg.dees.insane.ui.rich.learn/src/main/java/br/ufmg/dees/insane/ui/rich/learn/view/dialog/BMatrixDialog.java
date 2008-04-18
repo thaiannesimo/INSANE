@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.ui.rich.learn.view.dialog;
 
+import java.awt.event.MouseEvent;
 import java.util.ListIterator;
 
 import javax.swing.BorderFactory;
@@ -54,6 +55,8 @@ public class BMatrixDialog extends LearnDialog {
 	 */
 	public BMatrixDialog(InternalInterfaceLearn parent) {
 		super(parent);
+		this.setSelectionElemsNumber(((LearnController) this.getParent().getView().getController()).getElementsSelection().size());
+		this.setSelectionPointsNumber(((LearnController) this.getParent().getView().getController()).getNumberVertexSelection());
 		execute();
 	}
 
@@ -61,6 +64,7 @@ public class BMatrixDialog extends LearnDialog {
 	 * The method that executes and prepares the dialog to be shown.
 	 */
 	protected void execute() {
+		this.getTabbedPane().removeAll();
 		ListIterator<Element> elmIt = ((LearnController) this.getParent().getView().getController()).getElementsSelection().listIterator();
 		while (elmIt.hasNext()) {
 			Element elm = elmIt.next();
@@ -88,5 +92,19 @@ public class BMatrixDialog extends LearnDialog {
 				this.getTabbedPane().addTab(this.getBundle().getString("uiMsgElement") + " " + elm.getLabel() + " \u2192 " + point.getId(), f);
 			}
 		}
+	}
+	
+	/** {@inheritDoc} */
+	public void mouseClicked(MouseEvent e) {
+		if (!(this.getSelectionElemsNumber() == ((LearnController) this.getParent().getView().getController()).getElementsSelection().size()) || !(this.getSelectionPointsNumber() == ((LearnController) this.getParent().getView().getController()).getNumberVertexSelection())) {
+			this.execute();
+			this.setSelectionElemsNumber(((LearnController) this.getParent().getView().getController()).getElementsSelection().size());
+			this.setSelectionPointsNumber(((LearnController) this.getParent().getView().getController()).getNumberVertexSelection());
+		}
+	}
+	
+	/** {@inheritDoc} */
+	public void showDialog() {
+		this.showDialog("TESTE");
 	}
 }

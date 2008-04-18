@@ -58,6 +58,7 @@ import br.ufmg.dees.insane.commons.command.CascadeViewCommand;
 import br.ufmg.dees.insane.commons.command.CloseCommand;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.CommandHolder;
+import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.commons.command.FitCommand;
 import br.ufmg.dees.insane.commons.command.LastZoomCommand;
 import br.ufmg.dees.insane.commons.command.RedrawCommand;
@@ -86,7 +87,6 @@ import br.ufmg.dees.insane.model.femModel.element.FrameElement;
 import br.ufmg.dees.insane.model.learn.LearnModel;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.ui.rich.learn.controller.LearnController;
-import br.ufmg.dees.insane.ui.rich.learn.view.command.CancelCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.command.HelpCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.command.LoadCombinationCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.command.OpenLearnCommand;
@@ -458,23 +458,23 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		this.addInternalFrameListener(new IntFrameListner());
 		this.setInitialInterface();
 
-		(this.view).getDrawingArea().setZoom(((LearnViewState) this.view.getViewState()).getLimits());
-		(this.view).getDrawingArea().setPrecision(((LearnViewState) this.view.getViewState()).getPrecision());
-		(this.view).getDrawingArea().setSnap(false);
+		this.view.getDrawingArea().setZoom(((LearnViewState) this.view.getViewState()).getLimits());
+		this.view.getDrawingArea().setPrecision(((LearnViewState) this.view.getViewState()).getPrecision());
+		this.view.getDrawingArea().setSnap(false);
 
-		(this.view).getDrawingArea().setGridColor(((LearnViewState) this.view.getViewState()).getGridColor());
-		(this.view).getDrawingArea().setGrid((this.view.getViewState()).isGridOn());
-		(this.view).getDrawingArea().setGridIncs(((LearnViewState) this.view.getViewState()).getGridXInc(), ((LearnViewState) this.view.getViewState()).getGridYInc());
-		(this.view).getDrawingArea().setBackground(((LearnViewState) this.view.getViewState()).getBgcolor());
+		this.view.getDrawingArea().setGridColor(((LearnViewState) this.view.getViewState()).getGridColor());
+		this.view.getDrawingArea().setGrid((this.view.getViewState()).isGridOn());
+		this.view.getDrawingArea().setGridIncs(((LearnViewState) this.view.getViewState()).getGridXInc(), ((LearnViewState) this.view.getViewState()).getGridYInc());
+		this.view.getDrawingArea().setBackground(((LearnViewState) this.view.getViewState()).getBgcolor());
 
-		this.getView().getViewState().setDistort(false);
-		this.getView().getDrawingArea().setDistort(false);
+		this.view.getViewState().setDistort(false);
+		this.view.getDrawingArea().setDistort(false);
 		this.view.getController().compose();
 		this.view.getController().fit();
-
+		
 		this.view.getViewState().setInitialLimits(this.view.getViewState().getLimits());
 		double gridInc = this.view.getViewState().getInitialLimits().getWidth() * 0.3;
-		(this.view).getDrawingArea().setGridIncs(gridInc, gridInc);
+		this.view.getDrawingArea().setGridIncs(gridInc, gridInc);
 		this.view.getViewState().setGridIncrements(gridInc, gridInc);
 
 		this.setInitialToolBars();
@@ -490,8 +490,8 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		drawArea.add((this.view).getDrawingArea(), BorderLayout.CENTER);
 		(this.view).getDrawingArea().removeAllCommands();
 
-		(this.view).getDrawingArea().setRightClickedCommand(new CancelCommand(this));
-		(this.view).getDrawingArea().setClickedCommand(new CancelCommand(this));
+		(this.view).getDrawingArea().setRightClickedCommand(new DoesNothingCommand());
+		(this.view).getDrawingArea().setClickedCommand(new DoesNothingCommand());
 		(this.view).getDrawingArea().setWheelCommand(new ZoomWheelCommand(this));
 		(this.view).getDrawingArea().setMouseWheelDraggedCmd(new SetWheelMoveMouseB2Command(this));
 
@@ -1146,7 +1146,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		btnRemovePoints.setCommand(removePointsCmd);
 		btnRemovePoints.removeListeners();
 		btnRemovePoints.addActionListener(this);
-
+		
 		return toolBarPoints;
 	}
 
@@ -1485,11 +1485,6 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		toolBarModelEquilibrium.removeAll();
 		toolBarModelEquilibrium.setFloatable(true);
 
-		toolBarModelEquilibrium.add(btnModelEquilibrium);
-		btnModelEquilibrium.setCommand(modelEquilibriumCmd);
-		btnModelEquilibrium.removeListeners();
-		btnModelEquilibrium.addActionListener(this);
-
 		toolBarModelEquilibrium.add(btnModelStiffness);
 		btnModelStiffness.setCommand(modelCompleteStiffnessCmd);
 		btnModelStiffness.removeListeners();
@@ -1520,6 +1515,11 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		btnModelReducedNodalForces.removeListeners();
 		btnModelReducedNodalForces.addActionListener(this);
 
+		toolBarModelEquilibrium.add(btnModelEquilibrium);
+		btnModelEquilibrium.setCommand(modelEquilibriumCmd);
+		btnModelEquilibrium.removeListeners();
+		btnModelEquilibrium.addActionListener(this);
+		
 		return toolBarModelEquilibrium;
 	}
 

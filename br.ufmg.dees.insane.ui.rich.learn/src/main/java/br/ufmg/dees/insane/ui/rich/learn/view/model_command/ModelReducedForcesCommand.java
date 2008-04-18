@@ -29,7 +29,7 @@ package br.ufmg.dees.insane.ui.rich.learn.view.model_command;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
 import br.ufmg.dees.insane.ui.rich.learn.view.dialog.ErrorDialog;
-import br.ufmg.dees.insane.ui.rich.learn.view.dialog.ModelReducedForcesDialog;
+import br.ufmg.dees.insane.ui.rich.learn.view.dialog.ModelReducedNodalEquivalentForcesDialog;
 
 /**
  * ModelReducedForcesCommand is a class responsible to create a dialog with model reduced forces matrix.
@@ -52,7 +52,7 @@ public class ModelReducedForcesCommand implements Command {
     public void execute() {
 		this.parent = (InternalInterfaceLearn) parent.getOwner().getDesktop().getSelectedFrame();
 		try {
-			ModelReducedForcesDialog dlg = new ModelReducedForcesDialog(parent);
+			ModelReducedNodalEquivalentForcesDialog dlg = new ModelReducedNodalEquivalentForcesDialog(parent);
 			dlg.showDialog();
 		} catch (OutOfMemoryError e) {
 			ErrorDialog dlg = new ErrorDialog(parent);

@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.ui.rich.learn.view.dialog;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.MouseEvent;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.ListIterator;
@@ -52,6 +53,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.MismatchedSizeException;
  */	
 public class ElementEquilibriumDialog extends LearnDialog {
 
+	private HashMap<Integer, Element> tabsElements;
 	private HashMap<Element, DecimalField[][]> elementDisplacement;
 	
 	/**
@@ -61,6 +63,7 @@ public class ElementEquilibriumDialog extends LearnDialog {
 	public ElementEquilibriumDialog(InternalInterfaceLearn parent) {
 		super(parent);
 		initElementDisplacement();
+		this.setSelectionElemsNumber(((LearnController) this.getParent().getView().getController()).getElementsSelection().size());
 		execute();
 	}
 
@@ -69,8 +72,7 @@ public class ElementEquilibriumDialog extends LearnDialog {
 	 */
 	protected void execute() {
 		this.getTabbedPane().removeAll();
-
-		int count = 0;
+		tabsElements = new HashMap<Integer, Element>();
 		ListIterator<Element> elmIt = ((LearnController) this.getParent().getView().getController()).getElementsSelection().listIterator();
 		while (elmIt.hasNext()) {
 			Element elm = elmIt.next();
@@ -134,8 +136,7 @@ public class ElementEquilibriumDialog extends LearnDialog {
 
 			HypothesisPanel f = new HypothesisPanel(dlgP, "p", "=", dlgK, "k", "*", dlgD, "d", "-", dlgF, "fe");
 			this.getTabbedPane().addTab(this.getBundle().getString("uiMsgElement") + " " + elm.getLabel(), f);
-
-			count++;
+			tabsElements.put(this.getNumberOfTabs(), elm);
 		}
 	}
 
@@ -157,6 +158,7 @@ public class ElementEquilibriumDialog extends LearnDialog {
 				displacement[k][0].addActionListener(new ActionListener() {
 					public void actionPerformed(ActionEvent event) {
 						setD();
+						initElementDisplacement();
 						execute();
 					}
 				});
@@ -169,14 +171,24 @@ public class ElementEquilibriumDialog extends LearnDialog {
 	 * The method that set the displacements according with the change made by the user.
 	 */
 	private void setD() {
-		ListIterator<Element> elmIt = ((LearnController) this.getParent().getView().getController()).getElementsSelection().listIterator();
-		while (elmIt.hasNext()) {
-			Element elm = elmIt.next();
-			IVector displacementVector = new IVector(elementDisplacement.get(elm).length);
-			for (int i = 0; i < elementDisplacement.get(elm).length; i++) {
-				displacementVector.setElement(i, elementDisplacement.get(elm)[i][0].getValue());
-			}
-			this.getParent().getLearnModel().getInteractiveData().getElementValues(elm).setDisplacementsVector(displacementVector);
+		Element elm = tabsElements.get(this.getTabbedPane().getSelectedIndex() + 1);
+		IVector displacementVector = new IVector(elementDisplacement.get(elm).length);
+		for (int i = 0; i < elementDisplacement.get(elm).length; i++) {
+			displacementVector.setElement(i, elementDisplacement.get(elm)[i][0].getValue());
 		}
+		this.getParent().getLearnModel().getInteractiveData().getElementValues(elm).setDisplacementsVector(displacementVector);
+	}	
+	
+	/** {@inheritDoc} */
+	public void mouseClicked(MouseEvent e) {
+		if (!(this.getSelectionElemsNumber() == ((LearnController) this.getParent().getView().getController()).getElementsSelection().size())) {
+			this.execute();
+			this.setSelectionElemsNumber(((LearnController) this.getParent().getView().getController()).getElementsSelection().size());
+		}
+	}
+	
+	/** {@inheritDoc} */
+	public void showDialog() {
+		this.showDialog("TESTE");
 	}
 }

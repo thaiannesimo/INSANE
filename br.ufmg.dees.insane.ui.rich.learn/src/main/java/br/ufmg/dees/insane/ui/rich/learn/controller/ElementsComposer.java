@@ -38,11 +38,13 @@ import br.ufmg.dees.insane.commons.visualizable.FaceVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.draw.ElementDraw;
+import br.ufmg.dees.insane.draw.StringDraw;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.learn.LearnModel;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /**
  * ElementsComposer is a class responsible to compose the elements.
@@ -54,6 +56,7 @@ public class ElementsComposer implements Composable {
 	private LearnModel learnModel;
 	private IView view;
 	private ArrayList<Draw> elements  = new ArrayList<Draw>();
+	private ArrayList<Draw> labels = new ArrayList<Draw>();
 	private FaceVisualizable faceVisualizable;
 	public static final String ELEMENTS_COMPOSER = "ELEMENTS_COMPOSER";
 
@@ -71,7 +74,8 @@ public class ElementsComposer implements Composable {
 	/** {@inheritDoc} */
 	public void compose() {
 		elements = new ArrayList<Draw>();
-
+		labels = new ArrayList<Draw>();
+		
 		Element element;
 		Iterator<Element> it = learnModel.getFemModel().getElementsList().iterator();
 		while (it.hasNext()) {
@@ -90,6 +94,16 @@ public class ElementsComposer implements Composable {
 				draw.setSelected(true);
 			}
 			elements.add(draw);
+
+			StringDraw label = new StringDraw();
+			Point locT = this.view.getDrawingArea().getViewPoint(center(element)[0], center(element)[1]);
+			label.setString(element.getLabel());
+			label.setCentre(locT);
+			label.setLocation(locT);
+			label.setFontType(faceVisualizable.getLabelFontType());
+			label.setFontSize(faceVisualizable.getLabelSize());
+			label.setFontStyle(faceVisualizable.getLabelStyle());
+			labels.add(label);
 		}
 	}
 
@@ -112,7 +126,41 @@ public class ElementsComposer implements Composable {
 			}
 			ed.draw(g);
 		}
+		for (int i = 0; i < labels.size(); i++) {
+			g.setColor(faceVisualizable.getLabelColor());
+			labels.get(i).draw(g);
+		}
 	}
+
+	/**
+	 * The method return the center's coordinates of the face passed as parameter.
+	 * @param elem the elem.
+	 * @return the coordinates.
+	 */
+	private double[] center(Element elem) {
+		ArrayList<ElementNode> incidence = elem.getIncidence();
+		double x = 0;
+		double y = 0;
+		double z = 0;
+		for (int i = 0; i < incidence.size(); i++) {
+			IMatrix m = new IMatrix(4, 4);
+			m = this.view.getViewState().getGeoTransform().getMatrix();
+			IMatrix pt = new IMatrix(1, 4);
+			pt.setElement(0, 0, (incidence.get(i)).getNode().getX());
+			pt.setElement(0, 1, (incidence.get(i)).getNode().getY());
+			pt.setElement(0, 2, (incidence.get(i)).getNode().getZ());
+			pt.setElement(0, 3, 1);
+			pt.mul(m);
+			x += pt.getElement(0, 0);
+			y += pt.getElement(0, 1);
+			z += pt.getElement(0, 2);
+		}
+		double[] d = new double[2];
+		d[0] = x / incidence.size();
+		d[1] = y / incidence.size();
+		return d;
+	}
+
 
 	/** {@inheritDoc} */
 	public void select(Point p) {
@@ -199,6 +247,6 @@ public class ElementsComposer implements Composable {
 	/** {@inheritDoc} */
 	public void setVisualizable(Visualizable visualizable) {
 		this.faceVisualizable = (FaceVisualizable) visualizable;
-		
+
 	}
 }

@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.ui.rich.learn.view.dialog;
 
+import java.awt.event.MouseEvent;
 import java.util.ArrayList;
 
 import javax.swing.BorderFactory;
@@ -91,28 +92,21 @@ public class ModelReducedStiffnessDialog extends LearnDialog {
 		}
 		
 		ArrayList<Boolean> restraints = this.getParent().getLearnModel().getInteractiveData().getModelValues().getRestraints();
-
 		
 		JTextField[][] kredMatrixField = new JTextField[kredMatrix.getNumRow()][kredMatrix.getNumCol()];
 		for (int i = 0; i < kredMatrix.getNumRow(); i++) {
 			for (int j = 0; j < kredMatrix.getNumCol(); j++) {
 				if (restraints.get(i) || restraints.get(j)) {
 					kredMatrixField[i][j] = new JTextField("-");
-					ToolTipManager.sharedInstance().setInitialDelay(0);
-					ToolTipManager.sharedInstance().setDismissDelay(Integer.MAX_VALUE);
-					kredMatrixField[i][j].setToolTipText("<HTML>" + toolTips[i][j] + "</HTML>");
-					kredMatrixField[i][j].setBorder(BorderFactory.createEmptyBorder());
-					kredMatrixField[i][j].setHorizontalAlignment(SwingConstants.CENTER);
-					kredMatrixField[i][j].setEditable(false);
+					kredMatrixField[i][j].setColumns(7);
 				} else {
 					kredMatrixField[i][j] = new DecimalField(kredMatrix.getElement(i, j), 7, formatNumber());
-					ToolTipManager.sharedInstance().setInitialDelay(0);
-					ToolTipManager.sharedInstance().setDismissDelay(Integer.MAX_VALUE);
-					kredMatrixField[i][j].setToolTipText("<HTML>" + toolTips[i][j] + "</HTML>");
-					kredMatrixField[i][j].setBorder(BorderFactory.createEmptyBorder());
-					kredMatrixField[i][j].setHorizontalAlignment(SwingConstants.CENTER);
-					kredMatrixField[i][j].setEditable(false);
 				}
+				ToolTipManager.sharedInstance().setInitialDelay(0);
+				kredMatrixField[i][j].setToolTipText("<HTML>" + toolTips[i][j] + "</HTML>");
+				kredMatrixField[i][j].setBorder(BorderFactory.createEmptyBorder());
+				kredMatrixField[i][j].setHorizontalAlignment(SwingConstants.CENTER);
+				kredMatrixField[i][j].setEditable(false);
 			}
 		}
 		
@@ -190,5 +184,14 @@ public class ModelReducedStiffnessDialog extends LearnDialog {
 		}
 		
 		return colorString;
+	}
+	
+	/** {@inheritDoc} */
+	public void mouseClicked(MouseEvent e) {
+	}
+	
+	/** {@inheritDoc} */
+	public void showDialog() {
+		this.showDialog("TESTE");
 	}
 }

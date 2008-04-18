@@ -29,7 +29,7 @@ package br.ufmg.dees.insane.ui.rich.learn.view.model_command;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
 import br.ufmg.dees.insane.ui.rich.learn.view.dialog.ErrorDialog;
-import br.ufmg.dees.insane.ui.rich.learn.view.dialog.ModelCompleteForcesDialog;
+import br.ufmg.dees.insane.ui.rich.learn.view.dialog.ModelCompleteNodalEquivalentForcesDialog;
 
 /**
  * ModelCompleteForcesCommand is a class responsible to create a dialog with model complete forces matrix.
@@ -52,7 +52,7 @@ public class ModelCompleteForcesCommand implements Command {
     public void execute() {
 		this.parent = (InternalInterfaceLearn) parent.getOwner().getDesktop().getSelectedFrame();
 		try {
-			ModelCompleteForcesDialog dlg = new ModelCompleteForcesDialog(parent);
+			ModelCompleteNodalEquivalentForcesDialog dlg = new ModelCompleteNodalEquivalentForcesDialog(parent);
 			dlg.showDialog();
 		} catch (OutOfMemoryError e) {
 			ErrorDialog dlg = new ErrorDialog(parent);

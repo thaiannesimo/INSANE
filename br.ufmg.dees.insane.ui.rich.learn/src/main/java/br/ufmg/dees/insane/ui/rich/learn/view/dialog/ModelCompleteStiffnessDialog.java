@@ -27,14 +27,10 @@
 package br.ufmg.dees.insane.ui.rich.learn.view.dialog;
 
 import java.awt.event.MouseEvent;
-import java.awt.event.MouseListener;
-import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
 import java.util.ArrayList;
 
 import javax.swing.BorderFactory;
 import javax.swing.SwingConstants;
-import javax.swing.ToolTipManager;
 
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.view.MatrixPanel;
@@ -49,10 +45,9 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
  * @author Fernandez, Luiz Henrique & Pitangueira, Roque
  * @since January 2008
  */
-public class ModelCompleteStiffnessDialog extends LearnDialog implements MouseListener, WindowListener {
+public class ModelCompleteStiffnessDialog extends LearnDialog {
 
 	private static final long serialVersionUID = 1L;
-	private int selectionNumber;
 	
 	/**
 	 * The Constructor method for this class.
@@ -60,8 +55,7 @@ public class ModelCompleteStiffnessDialog extends LearnDialog implements MouseLi
 	 */
 	public ModelCompleteStiffnessDialog(InternalInterfaceLearn parent) {
 		super(parent);
-		this.getParent().getView().getDrawingArea().addMouseListener(this);
-		this.getDialog().addWindowListener(this);
+		this.setSelectionElemsNumber(((LearnController) this.getParent().getView().getController()).getElementsSelection().size());
 		execute();
 	}
 	
@@ -79,7 +73,6 @@ public class ModelCompleteStiffnessDialog extends LearnDialog implements MouseLi
 				toolTips[i][j] = "<B>" + this.getBundle().getString("uiMsgEquation") + " [" + labelModel.get(i) + "] [" + labelModel.get(j) + "]" + "</B><BR>";
 			}
 		}
-		selectionNumber = ((LearnController) this.getParent().getView().getController()).getElementsSelection().size();
 		ArrayList<Element> elementList = ((LearnController) this.getParent().getView().getController()).getElementsSelection();
 		for (int i = 0; i < elementList.size(); i++) {
 			ArrayList<Integer> labelElm = this.getParent().getLearnModel().getInteractiveData().getElementValues(elementList.get(i)).getEquationsNumbers();
@@ -100,13 +93,10 @@ public class ModelCompleteStiffnessDialog extends LearnDialog implements MouseLi
 			} 
 		}
 		
-		
 		DecimalField[][] kMatrixField = new DecimalField[kMatrix.getNumRow()][kMatrix.getNumCol()];
 		for (int i = 0; i < kMatrix.getNumRow(); i++) {
 			for (int j = 0; j < kMatrix.getNumCol(); j++) {
 				kMatrixField[i][j] = new DecimalField(kMatrix.getElement(i, j), 7, formatNumber());
-				ToolTipManager.sharedInstance().setInitialDelay(0);
-				ToolTipManager.sharedInstance().setDismissDelay(Integer.MAX_VALUE);
 				kMatrixField[i][j].setToolTipText("<HTML>" + toolTips[i][j] + "</HTML>");
 				kMatrixField[i][j].setBorder(BorderFactory.createEmptyBorder());
 				kMatrixField[i][j].setHorizontalAlignment(SwingConstants.CENTER);
@@ -192,58 +182,14 @@ public class ModelCompleteStiffnessDialog extends LearnDialog implements MouseLi
 	
 	/** {@inheritDoc} */
 	public void mouseClicked(MouseEvent e) {
-		if (!(selectionNumber == ((LearnController) this.getParent().getView().getController()).getElementsSelection().size())) {
+		if (!(this.getSelectionElemsNumber() == ((LearnController) this.getParent().getView().getController()).getElementsSelection().size())) {
 			this.execute();
+			this.setSelectionElemsNumber(((LearnController) this.getParent().getView().getController()).getElementsSelection().size());
 		}
-	}
-
-	/** {@inheritDoc} */
-	public void mouseEntered(MouseEvent e) {
-	}
-
-	/** {@inheritDoc} */
-	public void mouseExited(MouseEvent e) {
-	}
-
-	/** {@inheritDoc} */
-	public void mousePressed(MouseEvent e) {
-	}
-
-	/** {@inheritDoc} */
-	public void mouseReleased(MouseEvent arg0) {
 	}
 	
 	/** {@inheritDoc} */
-	protected void approvedPerform(int command) {
-		this.getParent().getView().getDrawingArea().removeMouseListener(this);
-	}
-
-	/** {@inheritDoc} */
-	public void windowActivated(WindowEvent e) {
-	}
-
-	/** {@inheritDoc} */
-	public void windowClosed(WindowEvent e) {
-	}
-
-	/** {@inheritDoc} */
-	public void windowClosing(WindowEvent e) {
-		this.getParent().getView().getDrawingArea().removeMouseListener(this);
-	}
-
-	/** {@inheritDoc} */
-	public void windowDeactivated(WindowEvent e) {
-	}
-
-	/** {@inheritDoc} */
-	public void windowDeiconified(WindowEvent e) {
-	}
-
-	/** {@inheritDoc} */
-	public void windowIconified(WindowEvent e) {
-	}
-
-	/** {@inheritDoc} */
-	public void windowOpened(WindowEvent e) {
+	public void showDialog() {
+		this.showDialog("TESTE");
 	}
 }
