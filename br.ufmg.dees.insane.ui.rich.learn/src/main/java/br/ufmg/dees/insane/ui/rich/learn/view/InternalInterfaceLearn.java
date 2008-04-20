@@ -95,11 +95,15 @@ import br.ufmg.dees.insane.ui.rich.learn.view.command.RemoveSelectionCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.command.ReportCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.command.SaveFileAsCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.command.SaveFileCommand;
+import br.ufmg.dees.insane.ui.rich.learn.view.command.SelectAllElementsCommand;
+import br.ufmg.dees.insane.ui.rich.learn.view.command.SelectAllInternalPointsCommand;
+import br.ufmg.dees.insane.ui.rich.learn.view.command.SelectAllNodesCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.command.SetAddPointsCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.command.SetNaturalCoordsToolTipCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.command.SetRotationXCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.command.SetRotationYCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.command.SetRotationZCommand;
+import br.ufmg.dees.insane.ui.rich.learn.view.command.SetSelectByWindowCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.command.SetSelectElementsCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.command.SetSelectPointsCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.command.SettingsCommand;
@@ -201,6 +205,11 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 
 	private final Command setSelectetPointsCmd = new SetSelectPointsCommand(this);
 	private final Command setSelectetElementsCmd = new SetSelectElementsCommand(this);
+	private final Command selectAllNodesCmd = new SelectAllNodesCommand(this);
+	private final Command selectByWindowCmd = new SetSelectByWindowCommand(this);
+	private final Command selectAllInternalPointsCmd = new SelectAllInternalPointsCommand(this);
+	private final Command selectAllElementsCmd = new SelectAllElementsCommand(this);
+	private final Command selectAllCmd = new br.ufmg.dees.insane.ui.rich.learn.view.command.SelectAllCommand(this);
 	private final Command removeSelectionCmd = new RemoveSelectionCommand(this);
 
 	private final Command redrawCmd = new RedrawCommand(this);
@@ -251,7 +260,15 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	private static CmdMenu itemLastZoom = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomPrevious16.gif")));
 	private static CmdMenu itemRedraw = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Redraw16.gif")));
 	private static CmdMenu itemSettings = new CmdMenu();
-
+	
+	private static JMenu menuSelect = new JMenu();
+	private static CmdMenu itemSelByWindow = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Zoom16.gif")));
+	private static CmdMenu itemSelAllNodes = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionV16.gif")));
+	private static CmdMenu itemSelAllInternalPoints = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionV16.gif")));
+	private static CmdMenu itemSelAllElements = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionF16.gif")));
+	private static CmdMenu itemSelAll = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomOut16.gif")));
+	private static CmdMenu itemRemoveAllSel = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionClear16.gif")));
+	
 	private static JMenu menuWindow = new JMenu();
 	private static CmdMenu itemCascade = new CmdMenu();
 	private static CmdMenu itemTile = new CmdMenu();
@@ -471,11 +488,6 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		this.view.getDrawingArea().setDistort(false);
 		this.view.getController().compose();
 		this.view.getController().fit();
-		
-		this.view.getViewState().setInitialLimits(this.view.getViewState().getLimits());
-		double gridInc = this.view.getViewState().getInitialLimits().getWidth() * 0.3;
-		this.view.getDrawingArea().setGridIncs(gridInc, gridInc);
-		this.view.getViewState().setGridIncrements(gridInc, gridInc);
 
 		this.setInitialToolBars();
 	}
@@ -703,6 +715,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	public ArrayList<JMenu> getMenuList() {
 		ArrayList<JMenu> menus = new ArrayList<JMenu>();
 		menus.add(getMenuView());
+		menus.add(getMenuSelect());
 		menus.add(getMenuInteractiveProc());
 		menus.add(getMenuWindow());
 		this.setMenuFile();
@@ -784,7 +797,53 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 
 		return menuView;
 	}
+	
+	/** Makes the Selection menu with its components. 
+	 * @return menuSelect Menu select
+	 */
+	private JMenu getMenuSelect() {
+		menuSelect.removeAll();
+		menuSelect.setMnemonic(KeyEvent.VK_S);
 
+		menuSelect.add(itemSelByWindow);
+		itemSelByWindow.removeListeners();
+		itemSelByWindow.addActionListener(this);
+		itemSelByWindow.setCommand(selectByWindowCmd);
+		itemSelByWindow.setAccelerator(KeyStroke.getKeyStroke("F4"));
+
+		menuSelect.add(itemSelAllNodes);
+		itemSelAllNodes.removeListeners();
+		itemSelAllNodes.addActionListener(this);
+		itemSelAllNodes.setCommand(selectAllNodesCmd);
+		itemSelAllNodes.setAccelerator(KeyStroke.getKeyStroke("F5"));
+
+		menuSelect.add(itemSelAllInternalPoints);
+		itemSelAllInternalPoints.removeListeners();
+		itemSelAllInternalPoints.addActionListener(this);
+		itemSelAllInternalPoints.setCommand(selectAllInternalPointsCmd);
+		itemSelAllInternalPoints.setAccelerator(KeyStroke.getKeyStroke("F6"));
+
+		menuSelect.add(itemSelAllElements);
+		itemSelAllElements.removeListeners();
+		itemSelAllElements.addActionListener(this);
+		itemSelAllElements.setCommand(selectAllElementsCmd);
+		itemSelAllElements.setAccelerator(KeyStroke.getKeyStroke("F7"));
+
+		menuSelect.add(itemSelAll);
+		itemSelAll.removeListeners();
+		itemSelAll.addActionListener(this);
+		itemSelAll.setCommand(selectAllCmd);
+		itemSelAll.setAccelerator(KeyStroke.getKeyStroke("F8"));
+		
+		menuSelect.add(itemRemoveAllSel);
+		itemRemoveAllSel.removeListeners();
+		itemRemoveAllSel.addActionListener(this);
+		itemRemoveAllSel.setCommand(removeSelectionCmd);
+		itemRemoveAllSel.setAccelerator(KeyStroke.getKeyStroke("F9"));
+
+		return menuSelect;
+	}
+	
 	/** Makes the Interactive Processor menu with its components. 
 	 * @return menuProcInteractive Menu Interactive Processor
 	 */

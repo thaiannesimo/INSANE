@@ -28,12 +28,14 @@ package br.ufmg.dees.insane.ui.rich.learn.controller;
 
 import java.awt.Graphics2D;
 import java.awt.Point;
+import java.awt.geom.Rectangle2D;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.ListIterator;
 
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.view.IView;
+import br.ufmg.dees.insane.commons.visualizable.EdgeVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.FaceVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.draw.Draw;
@@ -58,6 +60,7 @@ public class ElementsComposer implements Composable {
 	private ArrayList<Draw> elements  = new ArrayList<Draw>();
 	private ArrayList<Draw> labels = new ArrayList<Draw>();
 	private FaceVisualizable faceVisualizable;
+	private EdgeVisualizable edgeVisualizable;
 	public static final String ELEMENTS_COMPOSER = "ELEMENTS_COMPOSER";
 
 	/**
@@ -68,6 +71,7 @@ public class ElementsComposer implements Composable {
 	public ElementsComposer(IView view, LearnModel learnModel) {
 		this.view = view;
 		this.learnModel = learnModel; 
+		this.edgeVisualizable = view.getViewState().getEdgeVisualizable();
 		this.faceVisualizable = view.getViewState().getFaceVisualizable();
 	}
 
@@ -90,6 +94,7 @@ public class ElementsComposer implements Composable {
 
 			ElementDraw draw = new ElementDraw(points, this.view, element);
 			draw.setLabel(element.getLabel());
+			draw.setLocation(this.view.getDrawingArea().getViewPoint(center(element)[0], center(element)[1]));
 			if (view.getController().getSelection().contains(element)) {
 				draw.setSelected(true);
 			}
@@ -113,17 +118,19 @@ public class ElementsComposer implements Composable {
 		while (elms.hasNext()) {
 			ElementDraw ed = (ElementDraw) elms.next();
 			ed.setFillColor(faceVisualizable.getColor());
-
+			ed.setFaceColor(edgeVisualizable.getColor());
+			ed.setLineWidth(edgeVisualizable.getWidth());
 			if (faceVisualizable.getFillType().equals("NONE")) {
 				ed.setFillType((byte) 1);
 			}
-			if (faceVisualizable.getFillType().equals("Transparent")) {
+			if (faceVisualizable.getFillType().equals("TRANSPARENT")) {
 				ed.setFillType((byte) 2);
 				ed.setIntensity(faceVisualizable.getIntensity());
 			}
-			if (faceVisualizable.getFillType().equals("Opaque")) {
+			if (faceVisualizable.getFillType().equals("OPAQUE")) {
 				ed.setFillType((byte) 3);
 			}
+			ed.setSelectColor(this.view.getViewState().getGeneralVisualizable().getSelectColor());
 			ed.draw(g);
 		}
 		for (int i = 0; i < labels.size(); i++) {
@@ -180,14 +187,35 @@ public class ElementsComposer implements Composable {
 			}
 		}
 	}
-
+	
+	/** {@inheritDoc} */
+	public void select(Rectangle2D rect) {
+		if (faceVisualizable.isSelectable()) {
+			ListIterator<Draw> elmsDrawIt = elements.listIterator();
+			while (elmsDrawIt.hasNext()) {
+				Draw draw = elmsDrawIt.next();
+				if (rect.contains(draw.getLocation())) {
+					if (view.getController().getSelection().contains(draw.getRepresents())) {
+						view.getController().getSelection().remove(draw.getRepresents());
+						draw.setSelected(false);
+					} else {
+						view.getController().getSelection().add(draw.getRepresents());
+						draw.setSelected(true);
+					}
+				}
+			}
+		}
+	}
+	
 	/** {@inheritDoc} */
 	public void selectAll() {
-		ListIterator<Draw> elms = elements.listIterator();
-		while (elms.hasNext()) {
-			Draw draw = elms.next();
-			draw.setSelected(true);
-			view.getController().getSelection().add(draw.getRepresents());
+		if (faceVisualizable.isSelectable()) {
+			ListIterator<Draw> elms = elements.listIterator();
+			while (elms.hasNext()) {
+				Draw draw = elms.next();
+				draw.setSelected(true);
+				view.getController().getSelection().add(draw.getRepresents());
+			}
 		}
 	}
 

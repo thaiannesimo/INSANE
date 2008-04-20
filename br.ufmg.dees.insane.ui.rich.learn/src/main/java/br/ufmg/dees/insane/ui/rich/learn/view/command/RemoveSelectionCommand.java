@@ -52,6 +52,8 @@ public class RemoveSelectionCommand implements Command {
 		this.parent = (InternalInterfaceLearn) parent.getOwner().getDesktop().getSelectedFrame();
 		((LearnController) parent.getView().getController()).deSelectAllElements();
 		((LearnController) parent.getView().getController()).deSelectAllPoints();
+		((LearnController) parent.getView().getController()).deSelectAllGauss();
+		((LearnController) parent.getView().getController()).deSelectAllNodes();
 		
 		parent.getView().getDrawingArea().repaint();
 	}

@@ -200,14 +200,6 @@ public class RestraintsComposer implements Composable {
 
 	/** {@inheritDoc} */
 	public void selectAll() {
-		ArrayList<Object> selections = this.view.getController().getSelection();
-		Draw draw;
-		ListIterator<Draw> pts = restraintsDraw.listIterator();
-		while (pts.hasNext()) {
-			draw = pts.next();
-			draw.setSelected(true);
-			selections.add(draw.getRepresents());
-		}
 	}
 
 	/** {@inheritDoc} */

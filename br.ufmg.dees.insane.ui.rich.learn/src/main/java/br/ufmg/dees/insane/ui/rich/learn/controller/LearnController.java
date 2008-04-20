@@ -172,7 +172,8 @@ public class LearnController extends Controller {
 		}
 
 		Rectangle2D.Double r = new Rectangle2D.Double(xMin, yMin, Math.abs(xMax - xMin), Math.abs(yMax - yMin));
-
+		r.width = r.x + r.width;
+		r.height = r.y + r.height;
 		return r;
 	}
 
@@ -303,6 +304,17 @@ public class LearnController extends Controller {
 			learnModel.getInteractiveData().getElementValues(elements.get(i)).removePoint(point);
 		}
 	}
+	
+	/**
+	 * Selects a rectangle that contains the draw.
+	 * @param rect The given rectangle
+	 */
+	public void select(Rectangle2D rect) {
+		((ElementsComposer) this.getComposer(ElementsComposer.ELEMENTS_COMPOSER)).select(rect);
+		((PointsComposer) this.getComposer(PointsComposer.POINTS_COMPOSER)).select(rect);
+		((NodesComposer) this.getComposer(NodesComposer.NODES_COMPOSER)).select(rect);
+		((GaussComposer) this.getComposer(GaussComposer.GAUSS_COMPOSER)).select(rect);
+	}
 
 	/**
 	 * The method deselect all elements that are selected.
@@ -316,8 +328,20 @@ public class LearnController extends Controller {
 	 */
 	public void deSelectAllPoints() {
 		this.getComposer(PointsComposer.POINTS_COMPOSER).deSelectAll();
-		this.getComposer(GaussComposer.GAUSS_COMPOSER).deSelectAll();
+	}
+	
+	/**
+	 * The method deselect all nodes that are selected. 
+	 */
+	public void deSelectAllNodes() {
 		this.getComposer(NodesComposer.NODES_COMPOSER).deSelectAll();
+	}
+	
+	/**
+	 * The method deselect all gauss that are selected. 
+	 */
+	public void deSelectAllGauss() {
+		this.getComposer(GaussComposer.GAUSS_COMPOSER).deSelectAll();
 	}
 
 	/** {@inheritDoc} */

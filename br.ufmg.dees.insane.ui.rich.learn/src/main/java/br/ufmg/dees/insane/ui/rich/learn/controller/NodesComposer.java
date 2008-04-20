@@ -30,6 +30,7 @@ import java.awt.Dimension;
 import java.awt.Graphics2D;
 import java.awt.Point;
 import java.awt.geom.Point2D;
+import java.awt.geom.Rectangle2D;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.ListIterator;
@@ -122,7 +123,7 @@ public class NodesComposer implements Composable {
 			pd.setLabelStyle(vertexVisualizable.getLabelStyle());
 			pd.setLabelFont(vertexVisualizable.getLabelFontType());
 			pd.setLabelColor(vertexVisualizable.getLabelColor());
-			
+			pd.setSelectColor(this.view.getViewState().getGeneralVisualizable().getSelectColor());
 			pd.draw(g);
 		}
 	}
@@ -145,14 +146,37 @@ public class NodesComposer implements Composable {
 			}
 		}
 	}
+	
+	/** {@inheritDoc} */
+	public void select(Rectangle2D rect) {
+		if (vertexVisualizable.isSelectable()) {
+			ListIterator<Draw> nodesDrawIt = nodes.listIterator();
+			while (nodesDrawIt.hasNext()) {
+				Draw draw = nodesDrawIt.next();
+				if (rect.contains(draw.getLocation())) {
+					if (view.getController().getSelection().contains(draw.getRepresents())) {
+						view.getController().getSelection().remove(draw.getRepresents());
+						draw.setSelected(false);
+					} else {
+						view.getController().getSelection().add(draw.getRepresents());
+						draw.setSelected(true);
+					}
+				}
+			}
+		}
+	}
 
 	/** {@inheritDoc} */
 	public void selectAll() {
-		ListIterator<Draw> pts = nodes.listIterator();
-		while (pts.hasNext()) {
-			Draw draw = pts.next();
-			draw.setSelected(true);
-			view.getController().getSelection().add(draw.getRepresents());
+		if (vertexVisualizable.isSelectable()) {
+			ListIterator<Draw> pts = nodes.listIterator();
+			while (pts.hasNext()) {
+				Draw draw = pts.next();
+				draw.setSelected(true);
+				if (!(view.getController().getSelection().contains(draw.getRepresents()))) {
+					view.getController().getSelection().add(draw.getRepresents());
+				}
+			}
 		}
 	}
 

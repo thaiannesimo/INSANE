@@ -172,17 +172,15 @@ public class ElementDraw extends Draw {
 			Point p = this.transform(points.get(j));
 			shape.addPoint(p.x, p.y);
 		}
-		Color trans = new Color(0.0f, 1.0f, 1.0f, 0.5f);
-		g2.setPaint(trans);
+		g2.setPaint(new Color(this.getSelectColor().getRed() / 255f, this.getSelectColor().getGreen() / 255f, this.getSelectColor().getBlue() / 255f, 0.5f));
 		g2.fill(shape);
 		g2.draw(shape);
-
 		g2.setStroke(new BasicStroke(1.5f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-		g2.setColor(new Color(0.0f, 1.0f, 1.0f));
+		g2.setColor(new Color(this.getSelectColor().getRed() / 255f, this.getSelectColor().getGreen() / 255f, this.getSelectColor().getBlue() / 255f, 0.5f));
 		LineDraw line = new LineDraw();
 		if (isBoundaryOn) {
 			g2.setStroke(new BasicStroke(lineWidth, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-			g2.setColor(new Color(0.0f, 1.0f, 1.0f));
+			g2.setColor(new Color(this.getSelectColor().getRed() / 255f, this.getSelectColor().getGreen() / 255f, this.getSelectColor().getBlue() / 255f, 0.5f));
 			for (int i = 0; i < this.points.size(); i++) {
 				if (i != this.points.size() - 1) {
 					line = new LineDraw(points.get(i), points.get(i + 1), this.getView(), null);

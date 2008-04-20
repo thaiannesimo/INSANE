@@ -30,6 +30,7 @@ import java.awt.Dimension;
 import java.awt.Graphics2D;
 import java.awt.Point;
 import java.awt.geom.Point2D;
+import java.awt.geom.Rectangle2D;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.ListIterator;
@@ -134,7 +135,7 @@ public class GaussComposer implements Composable {
 			pd.setLabelStyle(degenerationVisualizable.getLabelStyle());
 			pd.setLabelFont(degenerationVisualizable.getLabelFontType());
 			pd.setLabelColor(degenerationVisualizable.getLabelColor());
-
+			pd.setSelectColor(this.view.getViewState().getGeneralVisualizable().getSelectColor());
 			pd.draw(g);
 		}
 	}
@@ -168,12 +169,35 @@ public class GaussComposer implements Composable {
 	}
 
 	/** {@inheritDoc} */
+	public void select(Rectangle2D rect) {
+		if (degenerationVisualizable.isSelectable()) {
+			ListIterator<Draw> gaussDrawIt = gaussMarks.listIterator();
+			while (gaussDrawIt.hasNext()) {
+				Draw draw = gaussDrawIt.next();
+				if (rect.contains(draw.getLocation())) {
+					if (view.getController().getSelection().contains(draw.getRepresents())) {
+						view.getController().getSelection().remove(draw.getRepresents());
+						draw.setSelected(false);
+					} else {
+						view.getController().getSelection().add(draw.getRepresents());
+						draw.setSelected(true);
+					}
+				}
+			}
+		}
+	}
+	
+	/** {@inheritDoc} */
 	public void selectAll() {
-		ListIterator<Draw> pts = gaussMarks.listIterator();
-		while (pts.hasNext()) {
-			Draw draw = pts.next();
-			draw.setSelected(true);
-			view.getController().getSelection().add(draw.getRepresents());
+		if (degenerationVisualizable.isSelectable()) {
+			ListIterator<Draw> pts = gaussMarks.listIterator();
+			while (pts.hasNext()) {
+				Draw draw = pts.next();
+				draw.setSelected(true);
+				if (!(view.getController().getSelection().contains(draw.getRepresents()))) {
+					view.getController().getSelection().add(draw.getRepresents());
+				}
+			}
 		}
 	}
 

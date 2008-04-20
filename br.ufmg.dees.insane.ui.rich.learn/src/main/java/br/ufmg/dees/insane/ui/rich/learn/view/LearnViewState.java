@@ -53,7 +53,7 @@ public class LearnViewState extends ViewState implements Serializable {
 		super.setGridColor(Color.WHITE);
 		super.setGridIncrements(1.0, 1.0);
 		super.setSnap(true);
-		super.setGrid(true);
+		super.setGrid(false);
 		super.setDistort(false);
 		super.setLimits(new Rectangle2D.Double(0.0, 0.0, 15.0, 15.0));
 		super.setInitialLimits(new Rectangle2D.Double(0.0, 0.0, 15.0, 15.0));
@@ -72,6 +72,7 @@ public class LearnViewState extends ViewState implements Serializable {
 	 */
 	public void initVisualizables() {
 		this.equationsVisualizable.setLabelOn(true);
+		this.equationsVisualizable.setIsOn(true);
 		this.equationsVisualizable.setCoordsOn(false);
 		this.equationsVisualizable.setLabelSize(12);
 		this.equationsVisualizable.setCoordsSize(10);

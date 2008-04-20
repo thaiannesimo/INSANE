@@ -29,11 +29,12 @@ package br.ufmg.dees.insane.ui.rich.learn.view.command;
 import java.util.ResourceBundle;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.command.SelectCommand;
+import br.ufmg.dees.insane.commons.command.DoesNothingCommand;
 import br.ufmg.dees.insane.commons.command.SetWheelMoveMouseB2Command;
 import br.ufmg.dees.insane.commons.command.ZoomWheelCommand;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
+import br.ufmg.dees.insane.ui.rich.learn.view.LearnViewState;
 
 /**
  * CancelCommand is a command that cancel all other commands.
@@ -57,12 +58,15 @@ public class CancelCommand implements Command {
 		this.parent = (InternalInterfaceLearn) parent.getOwner().getDesktop().getSelectedFrame();
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.Commons", parent.getOwner().getLocale());
         parent.getView().getController().compose();
+        parent.getView().getViewState().getDegenerationVisualizable().setSelectable(false);
+    	parent.getView().getViewState().getVertexVisualizable().setSelectable(false);
+    	parent.getView().getViewState().getFaceVisualizable().setSelectable(false);
+    	((LearnViewState) parent.getView().getViewState()).getPointVisualizable().setSelectable(false);
 		parent.getView().getDrawingArea().removeAllCommands();
 		parent.getView().getDrawingArea().setRightClickedCommand(this);
-		parent.getView().getDrawingArea().setClickedCommand(new SelectCommand(parent));
+		parent.getView().getDrawingArea().setClickedCommand(new DoesNothingCommand());
 		parent.getView().getDrawingArea().setWheelCommand(new ZoomWheelCommand(parent));
 		parent.getView().getDrawingArea().setMouseWheelDraggedCmd(new SetWheelMoveMouseB2Command(parent));
-    	parent.getView().getDrawingArea().setCursor();
     	((InsaneInterface) parent.getOwner()).getStatusBar().addText(bundle.getString("cmdCancel"));
 	}
 
