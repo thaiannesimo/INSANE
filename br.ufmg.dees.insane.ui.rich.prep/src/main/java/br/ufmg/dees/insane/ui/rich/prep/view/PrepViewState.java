@@ -61,7 +61,26 @@ public class PrepViewState extends ViewState implements Serializable {
 		super.setAxisZPosition(0.0);
 		axisVisible = false;
 	}
+	
+// ****************************************************************************
 
+	/** Initializes the state of the MeshPrepModel elements. */
+	public void initMeshVisualizables() {
+		this.getBoundaryVisualizable().setColor(Color.BLUE);
+		this.getBoundaryVisualizable().setWidth(8.0f);
+		this.getBoundaryVisualizable().setLabelColor(Color.BLUE);
+		this.getBoundaryVisualizable().setLabelOn(true);
+		this.getBoundaryVisualizable().setLabelSize(12);
+		
+		this.getNodalLoadVisualizable().setLabelOn(true);
+		this.getNodalLoadVisualizable().setCoordsOn(false);
+		this.getNodalLoadVisualizable().setLabelSize(12);
+		this.getNodalLoadVisualizable().setCoordsSize(10);
+		
+		this.getElementLoadVisualizable().setLabelOn(true);
+		this.getElementLoadVisualizable().setLabelSize(10);
+	}
+	
 	/**
 	 * Gets the axisVisible.
 	 * @return axisVisible variable.

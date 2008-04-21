@@ -57,7 +57,7 @@ public class AreaGPDraw extends Draw {
 	public static final byte OPAQUE = 3;
 	private byte fillType = 2;
 	private float intensity = 0.5f;
-	private Float lineWidth = 1.0f;
+	private Float lineWidth = 0.75f;
 	private Color faceColor = Color.BLUE;
 	private Color fillColor = Color.MAGENTA;
 

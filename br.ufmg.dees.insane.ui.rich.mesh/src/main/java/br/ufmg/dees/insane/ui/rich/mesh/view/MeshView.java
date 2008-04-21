@@ -53,6 +53,7 @@ public class MeshView extends IView {
 		meshViewState.setSnap(false);
 		meshViewState.setGrid(false);
 		meshViewState.setDistort(false);
+		meshViewState.initMeshVisualizables();
 	    
 		super.setViewState(meshViewState);
 		super.setDrawingArea(new DrawingArea(this));

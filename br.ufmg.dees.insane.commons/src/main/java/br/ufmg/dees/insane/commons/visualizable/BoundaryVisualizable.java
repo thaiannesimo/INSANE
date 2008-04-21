@@ -63,9 +63,9 @@ public class BoundaryVisualizable implements Visualizable, Serializable {
 
 	/** {@inheritDoc} */
 	public void setDefault() {
-		color = Color.YELLOW;
+		color = Color.GREEN;
 		label = "";
-		labelColor = Color.YELLOW;
+		labelColor = Color.GREEN;
 		labelFontType = "Arial";
 		labelSize = 10;
 		labelStyle = Font.PLAIN;

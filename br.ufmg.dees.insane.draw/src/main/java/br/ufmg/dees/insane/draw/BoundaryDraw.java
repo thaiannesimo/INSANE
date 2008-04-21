@@ -50,7 +50,7 @@ public class BoundaryDraw extends Draw {
     private Polygon shape;
     private final ArrayList<IPoint3d> points;
 	private Float lineWidth = 2.0f;
-    private Color color = Color.CYAN;
+    private Color color = Color.GREEN;
 
     /**
      * The constructor.

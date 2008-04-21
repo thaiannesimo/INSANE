@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.ui.rich.mesh.view;
 
 import java.awt.BorderLayout;
+import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
@@ -133,6 +134,8 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.command.SetSelectFacesCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.SetSelectVertexCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.SettingsCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ShowAllCommand;
+import br.ufmg.dees.insane.ui.rich.mesh.view.command.ShowElementLoadsCommand;
+import br.ufmg.dees.insane.ui.rich.mesh.view.command.ShowNodalLoadsCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.ShowOnlyCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.command.TriangulateCommand;
 import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.DecimalField;
@@ -264,6 +267,9 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	private Command				cmdIniEqNodalForces		= new FramedElemAttrCommand(this, 1);
 	private Command				cmdEndReleases			= new FramedElemAttrCommand(this, 2);
 	private Command				cmdPreStrains			= new FramedElemAttrCommand(this, 3);
+	
+	private Command             showNodalLoadsCmd       = new ShowNodalLoadsCommand(this);
+	private Command             showElementLoadsCmd     = new ShowElementLoadsCommand(this);
 
 	
 // ****************************************************************************
@@ -504,6 +510,10 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 
 
 	private static CmdButton	btnExportXMLFem         = new CmdButton("E");
+	
+	private static JToolBar		showToolBar				= new JToolBar();
+	private static CmdButton    showElementLoadsButton 	= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowElementLoad.gif")));
+	private static CmdButton    showNodalLoadsButton 	= new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowNodalLoad.gif")));
 	
 // *****************************************************************************
 
@@ -794,6 +804,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 			tbs.add(getToolBarModify());
 		}
 		tbs.add(getToolBarInquiry());
+		tbs.add(getToolBarShow());
 		return tbs;
 	}
 
@@ -2236,7 +2247,34 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 
 		return selectToolBar;
 	}
+	
+// ****************************************************************************
 
+	/** 
+	 * Makes the Show/Hide ToolBar with its components.
+	 * @return loadsToolBar
+	 */
+	private JToolBar getToolBarShow() {
+		showToolBar.removeAll();
+		showToolBar.setFloatable(true);
+
+		showToolBar.add(showNodalLoadsButton);
+		setDimensionButtons(showNodalLoadsButton);
+		showNodalLoadsButton.removeListeners();
+		showNodalLoadsButton.setCommand(showNodalLoadsCmd);
+		showNodalLoadsButton.addActionListener(this);
+		
+		showToolBar.add(showElementLoadsButton);
+		setDimensionButtons(showElementLoadsButton);
+		showElementLoadsButton.removeListeners();
+		showElementLoadsButton.setCommand(showElementLoadsCmd);
+		showElementLoadsButton.addActionListener(this);
+		
+		this.updateShowButtons();
+		
+		return showToolBar;
+	}
+	
 // ****************************************************************************
 
 	/** 
@@ -2325,7 +2363,22 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	public static CmdButton getBtnBuildFem() {
 		return btnBuildFem;
 	}	
+
+	/**
+	 * The method return the getShowNodesButton.
+	 * @return the showNodesButton
+	 */
+	public static CmdButton getShowNodalLoadsButton() {
+		return showNodalLoadsButton;
+	}	
 	
+	/**
+	 * The method return the getShowLoadsButton.
+	 * @return the showElementLoadsButton
+	 */
+	public static CmdButton getShowElementLoadsButton() {
+		return showElementLoadsButton;
+	}	
 	
 	/**
 	 * @return the btnBuildFem
@@ -2353,6 +2406,26 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 	 */
 	public static CmdMenu getItemSelAllFaces() {
 		return itemSelAllFaces;
+	}
+	
+// ****************************************************************************
+	
+	/**
+	 * Updates the state of the show buttons.
+	 */
+	private void updateShowButtons() {
+		
+		if (this.getView().getViewState().getNodalLoadVisualizable().isOn()) {
+			InternalInterfaceMesh.getShowNodalLoadsButton().setBackground(Color.cyan);
+		} else {
+			InternalInterfaceMesh.getShowNodalLoadsButton().setBackground(new Color(238, 238, 238));
+		}
+		
+		if (this.getView().getViewState().getElementLoadVisualizable().isOn()) {
+			InternalInterfaceMesh.getShowElementLoadsButton().setBackground(Color.cyan);
+		} else {
+			InternalInterfaceMesh.getShowElementLoadsButton().setBackground(new Color(238, 238, 238));
+		}
 	}
 
 // ****************************************************************************

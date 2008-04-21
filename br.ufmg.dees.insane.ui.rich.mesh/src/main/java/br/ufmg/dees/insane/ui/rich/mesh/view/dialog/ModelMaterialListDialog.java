@@ -74,6 +74,7 @@ import br.ufmg.dees.insane.model.prep.mesh.material.MeshLinearElasticIsotropic;
 import br.ufmg.dees.insane.model.prep.mesh.material.MeshLinearElasticOrthotropic;
 import br.ufmg.dees.insane.model.prep.mesh.material.MeshLinearPlasticIsotropic;
 import br.ufmg.dees.insane.model.prep.mesh.material.MeshMaterial;
+import br.ufmg.dees.insane.model.prep.mesh.material.MeshOzbolt;
 import br.ufmg.dees.insane.model.prep.mesh.material.MeshPolarLinearElasticIsotropic;
 import br.ufmg.dees.insane.model.prep.mesh.material.MeshPolarVonMises;
 import br.ufmg.dees.insane.model.prep.mesh.material.MeshVonMises;
@@ -258,7 +259,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 	private JPanel getPropertiesPanel() {
 		Dimension dimPanelC2 = new Dimension(290, 270);
 		Dimension dimScrollPanel = new Dimension(270, 240);
-		Dimension dimTable = new Dimension(260, 240);
+		Dimension dimTable = new Dimension(260, 300);
 
 		propertiesPanel = new JPanel();
 		propertiesPanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgMaterial_msg3")));
@@ -527,22 +528,11 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 				mat.setMaterialMedia("PolarVonMises");
 				meshModel.getMaterialsList().add(mat);
 						
-			} else if (currentMatMedia.equals("Carol")) {
-				mat = new MeshMaterial(); // << corrigir
+			} else if (currentMatMedia.equals("Ozbolt")) {
+				// MeshOzbolt(elast, nu, a1, p1, a, b, p, q, a2, p2, p3, etaO, ka, a30)
+				mat = new MeshOzbolt(1.0, 0.2, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0);
 				mat.setLabel(newName);
-				mat.setMaterialMedia("Carol");
-				meshModel.getMaterialsList().add(mat);
-				
-			} else if (currentMatMedia.equals("Kuhl")) {
-				mat = new MeshMaterial(); // << corrigir
-				mat.setLabel(newName);
-				mat.setMaterialMedia("Kuhl");
-				meshModel.getMaterialsList().add(mat);
-				
-			} else if (currentMatMedia.equals("OzboltPTV")) {
-				mat = new MeshMaterial(); // << corrigir
-				mat.setLabel(newName);
-				mat.setMaterialMedia("OzboltPTV");
+				mat.setMaterialMedia("Ozbolt");
 				meshModel.getMaterialsList().add(mat);
 			}
 

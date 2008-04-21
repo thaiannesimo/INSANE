@@ -37,17 +37,13 @@ import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.femModel.load.LoadCombination;
+import br.ufmg.dees.insane.model.learn.LearnModel;
 import br.ufmg.dees.insane.persistence.PersistenceAsInsane;
 import br.ufmg.dees.insane.persistence.PersistenceAsXML;
 import br.ufmg.dees.insane.persistence.StepModel;
-import br.ufmg.dees.insane.solution.AccelerationSuperposition;
-import br.ufmg.dees.insane.solution.DisplacementSuperposition;
-import br.ufmg.dees.insane.solution.ModalVibration;
-import br.ufmg.dees.insane.solution.NewmarkBeta;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
-import br.ufmg.dees.insane.solution.SteadyState;
-import br.ufmg.dees.insane.solution.WilsonTheta;
+import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 import br.ufmg.dees.insane.ui.rich.solution.view.ShowConsoleWriter;
 
@@ -56,7 +52,7 @@ import br.ufmg.dees.insane.ui.rich.solution.view.ShowConsoleWriter;
  * 
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 08/02/2008
- * @version 01/04/2008
+ * @version 21/04/2008
  */
 
 public class ProcessorCommand implements Command {
@@ -77,10 +73,9 @@ public class ProcessorCommand implements Command {
 		this.frame = owner;
 	}
 
-	// ****************************************************************************
-	/**
-	 * Makes the model.
-	 */
+// ****************************************************************************
+
+	/** {@inheritDoc} */
 	public void execute() {
 		this.intFrame = (InternalInterfaceMesh) this.frame.getActiveInternalFrame();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", frame.getLocale());
@@ -90,42 +85,25 @@ public class ProcessorCommand implements Command {
 		if (femModel != null) {
 			frame.getStatusBar().setModuleButtons(InsaneConstants.MODULE_PROCESSOR);
 
-			ProcessorDialog dlg = new ProcessorDialog(intFrame);
+			ProcessorFullDialog dlg = new ProcessorFullDialog(intFrame);
 
 			if (dlg.getOptionButton() == 0) {
 
-				Assembler a = new FemAssembler();
-				a.setModel(femModel);
+				Assembler femAssembler = new FemAssembler();
+				femAssembler.setModel(femModel);
+				
+				Solution solution = dlg.getSolution();
+				solution.setAssembler(femAssembler);
 
-				Solution solution = null;
-				if (dlg.getSolutionId().equals("SteadyState")) {
-					solution = new SteadyState();
-
-				} else if (dlg.getSolutionId().equals("StaticEquilibriumPath")) {
-					solution = new StaticEquilibriumPath();
-
-				} else if (dlg.getSolutionId().equals("ModalVibration")) {
-					solution = new ModalVibration();
-
-				} else if (dlg.getSolutionId().equals("NewmarkBeta")) {
-					solution = new NewmarkBeta();
-
-				} else if (dlg.getSolutionId().equals("CentralDifference")) {
-					solution = new NewmarkBeta();
-
-				} else if (dlg.getSolutionId().equals("NewmarkBeta")) {
-					solution = new WilsonTheta();
-
-				} else if (dlg.getSolutionId().equals("AccelerationSuperposition")) {
-					solution = new AccelerationSuperposition();
-
-				} else if (dlg.getSolutionId().equals("DisplacementSuperposition")) {
-					solution = new DisplacementSuperposition();
+				if (dlg.getProcessorType() == 1) {        // AUTOMATIC_PROCESSOR
+					this.solver(femModel, solution);
+					
+				} else if (dlg.getProcessorType() == 2) { // INTERACTIVE_PROCESSOR
+					LearnModel learnModel = new LearnModel(femModel);
+					InternalInterfaceLearn learnIntFrame = new InternalInterfaceLearn(learnModel, solution);
+					intFrame.getOwner().addInternalFrame(learnIntFrame);
 				}
 
-				solution.setAssembler(a);
-				
-				this.solver(femModel, solution);
 			}
 		} else {
 			// {"dlgProcessor_msg6", "The Finite Elements Model wasn't generated yet."},
@@ -136,7 +114,7 @@ public class ProcessorCommand implements Command {
 		}
 	}
 
-// ****************************************************************************
+//  ****************************************************************************
 
 	/**
 	 * Solve the model.
@@ -227,6 +205,8 @@ public class ProcessorCommand implements Command {
 	public void redo() {
 	}
 
+//  ****************************************************************************
+	
 	/**
 	 * This is a new thread.
 	 * 
@@ -276,6 +256,7 @@ public class ProcessorCommand implements Command {
 			solver(femModel, solution);
 		}
 	}
-	
+	 
+//  ****************************************************************************	
 }
 

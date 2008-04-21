@@ -36,11 +36,17 @@ import java.util.ArrayList;
 import java.util.ListIterator;
 import java.util.ResourceBundle;
 
+import javax.swing.BorderFactory;
+import javax.swing.BoxLayout;
 import javax.swing.JButton;
-import javax.swing.JComboBox;
 import javax.swing.JDialog;
+import javax.swing.JList;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.ListSelectionModel;
+import javax.swing.event.ListSelectionEvent;
+import javax.swing.event.ListSelectionListener;
 
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
@@ -66,13 +72,13 @@ public class GlobalAnalysisModelDialog extends JDialog implements ActionListener
     private Container container;
 	private InternalInterfaceMesh	intFrame;
 	private InsaneInterface			frame;
-	private JComboBox				cmbAnModel;
 	private String					analysisModel;
 	private ResourceBundle			bundle;
 	private final int 				w;
 	private int 					nFramed, nPlane;
 	private ArrayList<Face>			framedElemList, planeElemList;
 	private ArrayList<String>       analysisModelList;
+	private JList 					groupList, analisysTypeList;
 	
 
 // ****************************************************************************
@@ -87,7 +93,7 @@ public class GlobalAnalysisModelDialog extends JDialog implements ActionListener
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
     	this.w = 450;
     	this.init();
-    	this.setDimensionComponent(this, new Dimension(w, 105));
+    	this.setDimensionComponent(this, new Dimension(w, 390));
     	this.setLocationRelativeTo(intFrame.getOwner()); 
     	this.setResizable(false);
         this.setModal(true);
@@ -107,38 +113,160 @@ public class GlobalAnalysisModelDialog extends JDialog implements ActionListener
     	
 		nFramed = framedElemList.size();
 		nPlane  = planeElemList.size();
+    	
+		MeshAnalysisModel mam = new MeshAnalysisModel(bundle);
+		analysisModelList = mam.getAnalysisModelList();
+		analysisModel = analysisModelList.get(0);
 		
         container = getContentPane();
-        container.add(BorderLayout.NORTH, getAnalysisPanel());
+        container.add(BorderLayout.NORTH, getAnalysisGroupPanel());
+        container.add(BorderLayout.CENTER, getAnalysisTypePanel());
         container.add(BorderLayout.SOUTH, getPanelButtons());
     }
     
-//  **************************************************************************** 
+//  ****************************************************************************
+    
+    /** 
+     * Returns the loading column 1 panel.
+     * @return loadingColumn1Panel
+     */
+    private JPanel getAnalysisGroupPanel() {
+    	Dimension dimGroupPanel     = new Dimension(w, 160);
+    	Dimension dimScrollPanel    = new Dimension(w - 20, 130);
+    	
+    	JPanel anGroupPanel = new JPanel();
+    	anGroupPanel.setLayout(new BoxLayout(anGroupPanel, BoxLayout.Y_AXIS));
+    	anGroupPanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgAnalysis_msg201")));
+  		this.setDimensionComponent(anGroupPanel, dimGroupPanel);
+  		
+  		//----------------------------------------------------------------------
+
+  		String[] options = new String[6];
+  		options[0] = bundle.getString("dlgAnalysis_msg202");
+  		options[1] = bundle.getString("dlgAnalysis_msg203");
+  		options[2] = bundle.getString("dlgAnalysis_msg204");
+  		options[3] = bundle.getString("dlgAnalysis_msg205");
+  		options[4] = bundle.getString("dlgAnalysis_msg206");
+  		options[5] = bundle.getString("dlgAnalysis_msg207");
+  		
+  		groupList = new JList(options);
+  		groupList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+  		groupList.setSelectedIndex(0);
+  		groupList.setVisibleRowCount(6);
+  		groupList.setFixedCellHeight(20);
+  		groupList.setAutoscrolls(true);
+  		groupList.addListSelectionListener(
+                new ListSelectionListener() {
+             	   public void valueChanged(ListSelectionEvent e) {
+             		  updateAnalysisModelList();
+ 					}
+ 				});
+
+  		JScrollPane scrollPanel = new JScrollPane(groupList);
+  		scrollPanel.setBorder(BorderFactory.createLoweredBevelBorder());
+  		scrollPanel.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
+  		this.setDimensionComponent(scrollPanel, dimScrollPanel);
+
+  		anGroupPanel.add(scrollPanel);
+  		
+  		return anGroupPanel;
+    }  	
+    
+//  ****************************************************************************
+    
+    /** 
+     * Returns the loading column 1 panel.
+     * @return loadingColumn1Panel
+     */
+    private JPanel getAnalysisTypePanel() {
+    	Dimension dimAnalysisPanel     = new Dimension(w, 150);
+    	Dimension dimScrollPanel    = new Dimension(w - 20, 130);
+    	
+    	JPanel anTypePanel = new JPanel();
+    	anTypePanel.setLayout(new BoxLayout(anTypePanel, BoxLayout.Y_AXIS));
+    	anTypePanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgAnalysis_msg301")));
+  		this.setDimensionComponent(anTypePanel, dimAnalysisPanel);
+  		
+  		//----------------------------------------------------------------------
+  		
+  		analisysTypeList = new JList();
+  		analisysTypeList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+  		analisysTypeList.setSelectedIndex(0);
+  		analisysTypeList.setVisibleRowCount(6);
+  		analisysTypeList.setFixedCellHeight(20);
+  		analisysTypeList.setAutoscrolls(true);
+  		this.updateAnalysisModelList();
+
+  		JScrollPane scrollPanel = new JScrollPane(analisysTypeList);
+  		scrollPanel.setBorder(BorderFactory.createLoweredBevelBorder());
+  		scrollPanel.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
+  		this.setDimensionComponent(scrollPanel, dimScrollPanel);
+
+  		anTypePanel.add(scrollPanel);
+  		
+  		return anTypePanel;
+    }  	
+    
+//  ****************************************************************************
     
     /**
-     * Returns the analysisPanel.
-     * @return analysisPanel
+     *  Updates the analysis model list component.
      */
-    private JPanel getAnalysisPanel() {
-        JPanel analysisPanel = new JPanel();
-	    this.setDimensionComponent(analysisPanel, new Dimension(w, 35));
-	    
-		MeshAnalysisModel mam = new MeshAnalysisModel(bundle);
-		analysisModelList = mam.getAnalysisModelList();
-		
-		cmbAnModel = new JComboBox();
-		for (int i = 0; i < analysisModelList.size(); i++) {
-			cmbAnModel.addItem(analysisModelList.get(i));
-		}
-		cmbAnModel.setPreferredSize(new Dimension(w - 20, 26));
-		cmbAnModel.setSelectedIndex(0);
-		cmbAnModel.setMaximumRowCount(15);
-
-		analysisModel = analysisModelList.get(0);
-		
-	    analysisPanel.add(cmbAnModel);
-	    
-	    return analysisPanel;
+    private void updateAnalysisModelList() {
+    	int sel = groupList.getSelectedIndex();
+    	String[] options = null;
+    	
+    	if (sel == 0) { // Framed
+      		options = new String[6];
+      		options[0] = analysisModelList.get(0);
+      		options[1] = analysisModelList.get(1);
+      		options[2] = analysisModelList.get(2);
+      		options[3] = analysisModelList.get(3);
+      		options[4] = analysisModelList.get(4);
+      		options[5] = analysisModelList.get(5);
+    		
+    	} else if (sel == 1) { // Reissner Mindlin Plate
+      		options = new String[6];
+      		options[0]  = analysisModelList.get(11);
+      		options[1]  = analysisModelList.get(12);
+      		options[2]  = analysisModelList.get(13);
+      		options[3]  = analysisModelList.get(14);
+      		options[4]  = analysisModelList.get(15);
+      		options[5]  = analysisModelList.get(16);
+      		
+    	} else if (sel == 2) { // Kirchhoff Plate
+      		options = new String[8];
+      		options[0]  = analysisModelList.get(17);
+      		options[1]  = analysisModelList.get(18);
+      		options[2]  = analysisModelList.get(19);
+      		options[3]  = analysisModelList.get(20);
+      		options[4] = analysisModelList.get(21);
+      		options[5] = analysisModelList.get(22);
+      		options[6] = analysisModelList.get(23);
+      		options[7] = analysisModelList.get(24);      		
+    		
+    	} else if (sel == 3) { // Plane
+      		options = new String[5];
+      		options[0] = analysisModelList.get(6);
+      		options[1] = analysisModelList.get(7);
+      		options[2] = analysisModelList.get(8);
+      		options[3] = analysisModelList.get(29);
+      		options[4] = analysisModelList.get(30);
+    	
+    	} else if (sel == 4) { // Unidimensional
+    		options = new String[3];
+    		options[0] = analysisModelList.get(25);
+    		options[1] = analysisModelList.get(26);
+    		options[2] = analysisModelList.get(27);
+    	
+    	} else if (sel == 5) { // Unidimensional
+    		options = new String[1];
+    		options[0] = analysisModelList.get(31);
+    	}
+    	
+		analisysTypeList.setListData(options);
+		analisysTypeList.setSelectedIndex(0);
+		analisysTypeList.repaint();
     }
     
 //  ****************************************************************************    
@@ -232,29 +360,13 @@ public class GlobalAnalysisModelDialog extends JDialog implements ActionListener
      * @return validModel
      */
     private Boolean verifyChoose() {
-    	int analysisGroup = 1;
-		int sel = cmbAnModel.getSelectedIndex();
-		analysisModel = analysisModelList.get(sel);
-		
-		if ((sel == 0) || (sel == 1) || (sel == 2) || (sel == 3) 
-		 || (sel == 4) || (sel == 5) || (sel == 9) || (sel == 10) 
-		 || (sel == 25) || (sel == 26) || (sel == 27)) {
-			 analysisGroup = 1; // Only Framed elements
-			
-		} else if ((sel == 6)  || (sel == 7)  || (sel == 8)  || (sel == 11)
-			    || (sel == 12) || (sel == 13) || (sel == 14) || (sel == 15)
-			    || (sel == 16) || (sel == 17) || (sel == 18) || (sel == 19)
-			    || (sel == 20) || (sel == 21) || (sel == 22) || (sel == 23)
-			    || (sel == 24) || (sel == 28) || (sel == 29) || (sel == 30)) {
-			    analysisGroup = 2; // Only Plane elements
-			
-		} else if (sel == 31) {
-			analysisGroup = 3; // Frame + Plane
-		}
-		
+    	int analysisGroup = groupList.getSelectedIndex();
+		analysisModel     = (String) analisysTypeList.getSelectedValue();
+
     	boolean validModel = true;
     	
-    	if (analysisGroup == 1) { // Only Framed elements
+    	if ((analysisGroup == 0) 
+    	 || (analysisGroup == 4)) { // Only Framed elements
 			if (nPlane != 0) {
 				validModel = false;
 				String msg = bundle.getString("dlgAnalysis_msg99") + analysisModel
@@ -263,7 +375,8 @@ public class GlobalAnalysisModelDialog extends JDialog implements ActionListener
 				this.showMessage(msg);
 			}
 		
-    	} else if (analysisGroup == 2) { // Only Plane elements
+    	} else if ((analysisGroup == 1)    // Reissner Mindlin Plates
+    			|| (analysisGroup == 2)) { // Kirchhoff Plates
 			if (nFramed != 0) {
 				validModel = false;
 				String msg = bundle.getString("dlgAnalysis_msg99") + analysisModel
@@ -271,10 +384,19 @@ public class GlobalAnalysisModelDialog extends JDialog implements ActionListener
 				   + bundle.getString("dlgAnalysis_msg101");
 				this.showMessage(msg);
 			} else {
-				validModel = this.verifyElemShapeInMesh(sel);
+				validModel = this.verifyElemShapeInMesh(analysisModel);
 			}
+			
+    	} else if ((analysisGroup == 3)) {   // Plane elements
+			if (nFramed != 0) {
+				validModel = false;
+				String msg = bundle.getString("dlgAnalysis_msg99") + analysisModel
+				   + bundle.getString("dlgAnalysis_msg100")
+				   + bundle.getString("dlgAnalysis_msg101");
+				this.showMessage(msg);
+			}			
 		
-    	} else if (analysisGroup == 3) { // Frame + Plane
+    	} else if (analysisGroup == 5) { // Frame + Plane
 			if ((nFramed == 0 && nPlane != 0) || (nFramed != 0 && nPlane == 0)) {
 				validModel = false;
 				String msg = bundle.getString("dlgAnalysis_msg99") + analysisModel
@@ -291,10 +413,10 @@ public class GlobalAnalysisModelDialog extends JDialog implements ActionListener
     
     /**
      * Verify if the mesh has the correct element to the plate.
-     * @param sel The analysis model selected.
+     * @param analysisModel The analysis model selected.
      * @return validPlate
      */
-    private Boolean verifyElemShapeInMesh(int sel) {
+    private Boolean verifyElemShapeInMesh(String analysisModel) {
     	
     	String bestType = "";
     	boolean validPlate = true;
@@ -303,7 +425,8 @@ public class GlobalAnalysisModelDialog extends JDialog implements ActionListener
     	// [12] Reissner Mindlin Thin Plate with Reduced Integration
     	// [13] Reissner Mindlin Thin Plate with Seletive Integration
     	// Only Q4, Q8 or Q9
-    	if ((sel == 12) || (sel == 13)) {
+    	if ((analysisModel.equalsIgnoreCase(analysisModelList.get(12)))
+    	 || (analysisModel.equalsIgnoreCase(analysisModelList.get(13)))) {
     		int nT3  = this.getElemWithShapeFunc("T3");
     		int nT6  = this.getElemWithShapeFunc("T6");
     		int nT10 = this.getElemWithShapeFunc("T10");
@@ -321,7 +444,7 @@ public class GlobalAnalysisModelDialog extends JDialog implements ActionListener
     	//......................................................................
     	// [14] Reissner Mindlin Thin Plate with Substitutive Shear Strain
     	// Only Q4, Q8, Q9 or T6
-    	if (sel == 14) {
+    	if (analysisModel.equalsIgnoreCase(analysisModelList.get(14))) {
     		int nT3  = this.getElemWithShapeFunc("T3");
     		int nT10 = this.getElemWithShapeFunc("T10");
     		int sum = nT3 + nT10;
@@ -339,7 +462,8 @@ public class GlobalAnalysisModelDialog extends JDialog implements ActionListener
     	// [15] Reissner Mindlin Heterosis Thin Plate with Reduced Integration
     	// [16] Reissner Mindlin Heterosis Thin Plate with Substitutive Integration
     	// Only Q9
-    	if ((sel == 15) || (sel == 16)) {
+    	if ((analysisModel.equalsIgnoreCase(analysisModelList.get(15)))
+    	 || (analysisModel.equalsIgnoreCase(analysisModelList.get(16)))) {
     		int nT3  = this.getElemWithShapeFunc("T3");
     		int nT6  = this.getElemWithShapeFunc("T6");
     		int nT10 = this.getElemWithShapeFunc("T10");
@@ -363,7 +487,10 @@ public class GlobalAnalysisModelDialog extends JDialog implements ActionListener
     	// [19] Kirchhoff BFS Thin Plate with Numeric Integration
     	// [20] Kirchhoff BFS Thin Plate with Analytic Integration
     	// Only Q4
-    	if ((sel == 17) || (sel == 18) || (sel == 19) || (sel == 20)) {
+    	if ((analysisModel.equalsIgnoreCase(analysisModelList.get(17)))
+    	 || (analysisModel.equalsIgnoreCase(analysisModelList.get(18)))
+    	 || (analysisModel.equalsIgnoreCase(analysisModelList.get(19)))
+    	 || (analysisModel.equalsIgnoreCase(analysisModelList.get(20)))) {
     		int nT3  = this.getElemWithShapeFunc("T3");
     		int nT6  = this.getElemWithShapeFunc("T6");
     		int nT10 = this.getElemWithShapeFunc("T10");
@@ -386,7 +513,10 @@ public class GlobalAnalysisModelDialog extends JDialog implements ActionListener
     	// [23] Kirchhoff Cowper Thin Plate with Numeric Integration
     	// [24] Kirchhoff Cowper Thin Plate with Analytic Integration  
     	// Only T3
-    	if ((sel == 21) || (sel == 22) || (sel == 23) || (sel == 24)) {
+    	if ((analysisModel.equalsIgnoreCase(analysisModelList.get(21)))
+    	 || (analysisModel.equalsIgnoreCase(analysisModelList.get(22)))
+    	 || (analysisModel.equalsIgnoreCase(analysisModelList.get(23)))
+    	 || (analysisModel.equalsIgnoreCase(analysisModelList.get(24)))) {
     		int nT6  = this.getElemWithShapeFunc("T6");
     		int nT10 = this.getElemWithShapeFunc("T10");
     		int nQ4  = this.getElemWithShapeFunc("Q4");

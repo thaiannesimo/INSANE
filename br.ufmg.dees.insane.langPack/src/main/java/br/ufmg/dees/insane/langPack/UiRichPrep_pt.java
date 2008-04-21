@@ -574,7 +574,19 @@ public class UiRichPrep_pt extends ListResourceBundle {
 	                       + "\nv\u00e1lidos para esse Modelo de An\u00e1lise."},
 	    
 	    {"dlgAnalysis_msg105", "\n\nEscolha outro Modelo de An\u00e1lise ou refa\u00e7a a malha"
-	    		               + "\ncom elementos do tipo: "},                       
+	    		               + "\ncom elementos do tipo: "}, 
+	    		               
+	    {"dlgAnalysis_msg201", "Grupo de elementos"},
+	    {"dlgAnalysis_msg202", "Elementos de barra"},
+	    {"dlgAnalysis_msg203", "Placas de Reissner Mindlin"},
+	    {"dlgAnalysis_msg204", "Placas de Kirchhoff"},
+	    {"dlgAnalysis_msg205", "Elementos planos"},
+	    {"dlgAnalysis_msg206", "Elementos unidimensionais"},
+	    {"dlgAnalysis_msg207", "Elementos combinados"},
+
+	    {"dlgAnalysis_msg301", "Modelo de An\u00e1lise"},
+	    {"dlgAnalysis_msg302", "Verificar  Solu\u00e7\u00e3o x Modelo de An\u00e1lise"},
+
 		
 		
 		// Vertex, Edge, Face Dialog
@@ -674,6 +686,9 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgCrossSec_msg26", "Nenhuma"},
 		{"dlgCrossSec_msg27", "Nome ligado"},
 		{"dlgCrossSec_msg28", "A lista de se\u00e7\u00f5es foi atualizada."},
+		{"dlgCrossSec_msg29", "Se\u00e7\u00e3o para microplanos"},
+		{"dlgCrossSec_msg30", "Microplanos"},
+		
 
 		
 
@@ -689,6 +704,12 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		
 		// Section Thickness Dialog
 		{"dlgSecThickness_msg1", "Espessura"},
+		
+		
+		// Section Microplane Dialog
+		{"dlgSecMicroplane_msg1", "Num Microplanos"},
+		{"dlgSecMicroplane_msg2", "Raio"},
+		{"dlgSecMicroplane_msg3", "Espessura"},
 		
 		
 		// Section Layers Dialog
@@ -839,7 +860,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		
 		
 		// Processor Dialog
-		{"dlgProcessor_msg0", "Processar Modelo"},
+		{"dlgProcessor_msg0", "Processador"},
 		{"dlgProcessor_msg1", "Tipo de An\u00e1lise"},
 		{"dlgProcessor_msg2", "Tipo de processador"},
 		{"dlgProcessor_msg3", "Autom\u00e1tico"},
@@ -856,11 +877,13 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		// Processor Dialog Solution List
 		{"dlgSolution_msg0", "Tipo de Solu\u00e7\u00e3o"},
 
-		{"dlgSolution_msg1", "Linear Static Analisys"},
+		{"dlgSolution_msg1", "Linear Static Analysis"},
 		{"dlgSolution_msg2", "Physically Non-Linear Static Analysis"},
-		{"dlgSolution_msg3", "Geometrically Non-Linear Static Analysis"},
-		{"dlgSolution_msg4", "Dynamic Linear Analysis"},
-		{"dlgSolution_msg5", "Dynamic Geometrically Non-Linear Analysis"},
+		{"dlgSolution_msg3", "Geometrically Non-Linear Static Analysis (TL)"},
+		{"dlgSolution_msg4", "Geometrically Non-Linear Static Analysis (UL)"},
+		{"dlgSolution_msg5", "Dynamic Linear Analysis"},
+		{"dlgSolution_msg50", "Dynamic Geometrically Non-Linear Analysis"},
+		{"dlgSolution_msg51", "Geometrically Non-Linear Static Analysis (Frame)"},
 		
 	    {"dlgSolution_msg6",  "Load Control"},
 	    {"dlgSolution_msg7",  "Direct Displacement Control"},
@@ -909,6 +932,10 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgSolution_msg211", "Tolerance"},
 		{"dlgSolution_msg212", "Load Factor"},
 		{"dlgSolution_msg213", "Node Control"},
+		{"dlgSolution_msg214", "ActualDeltaTime"},
+		{"dlgSolution_msg215", "Arc Length"},
+		{"dlgSolution_msg216", "Lambda"},
+		{"dlgSolution_msg217", "q"},
 
 		{"dlgSolution_msg000", "Modal Damping Vector"},
 		{"dlgSolution_msg000", "Convergence Type"},
@@ -917,8 +944,13 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgSolution_msg101", "Arc Length Control"},
 		{"dlgSolution_msg102", "Frequencies and Vibration Modes"},
 		{"dlgSolution_msg103", "Time History"},
-		
 		{"dlgSolution_msg104", "Par\u00e2metros"},
+		
+		{"dlgSolution_msg301", "Esse Tipo de Solu\u00e7\u00e3o n\u00e3o \u00e9 poss\u00edvel" 
+            + "\npara o Modelo de An\u00e1lise adotado."},
+            
+        {"dlgSolution_msg302", "A solu\u00e7\u00e3o \u00e9 poss\u00edvel." +
+        		             "\nVerifique parametros a definir."},            
 
 		
 		// Framed Attributes Dialog

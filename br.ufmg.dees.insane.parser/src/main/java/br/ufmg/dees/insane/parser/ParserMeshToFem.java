@@ -40,9 +40,12 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.LinearElasticConstModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModelOzbolt;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.OnePointConstModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.PolarVonMisesConstModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.VonMisesConstModel;
+import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegeneration;
+import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegenerationOzbolt;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.material.BilinearPlasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.ConcreteCarreira;
@@ -54,6 +57,7 @@ import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.LinearElasticOrthotropic;
 import br.ufmg.dees.insane.materialMedia.material.LinearPlasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.Material;
+import br.ufmg.dees.insane.materialMedia.material.Ozbolt;
 import br.ufmg.dees.insane.materialMedia.material.PolarLinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.PolarVonMises;
 import br.ufmg.dees.insane.materialMedia.material.VonMises;
@@ -119,8 +123,10 @@ import br.ufmg.dees.insane.model.prep.mesh.load.MeshLoading;
 import br.ufmg.dees.insane.model.prep.mesh.load.MeshPointLoad;
 import br.ufmg.dees.insane.model.prep.mesh.material.MeshConcrete;
 import br.ufmg.dees.insane.model.prep.mesh.material.MeshMaterial;
+import br.ufmg.dees.insane.model.prep.mesh.material.MeshMicroplaneMaterial;
 import br.ufmg.dees.insane.model.prep.mesh.material.MeshPolarMaterial;
 import br.ufmg.dees.insane.model.prep.mesh.material.MeshVonMises;
+import br.ufmg.dees.insane.model.prep.mesh.section.MeshMicroplaneSection;
 import br.ufmg.dees.insane.model.prep.mesh.section.MeshSection;
 import br.ufmg.dees.insane.model.prep.mesh.section.MeshThicknessSection;
 import br.ufmg.dees.insane.util.pointValues.BooleanPointValues;
@@ -273,6 +279,9 @@ public class ParserMeshToFem {
 				
 		    	} else if (cmModelTxt.equals("VonMisesConstModel")) {
 					constModel = new VonMisesConstModel();
+					
+		    	} else if (cmModelTxt.equals("MicroplaneConstModelOzbolt")) {
+					constModel = new MicroplaneConstModelOzbolt();					
 				}
 		    	femModel.getConstitutiveModelsList().add(constModel);
 		    }
@@ -475,6 +484,25 @@ public class ParserMeshToFem {
 				double lt 			= meshMat.getMaterialValues(MeshPolarMaterial.LENGTH_TORSION);
 				mat = new PolarVonMises(elast, hardening, ni, fy, alpha, eta, lf, lt);
 				mat.setLabel(meshMat.getLabel());
+				
+			} else if (meshMatMedia.equals("Ozbolt")) {
+				double a1           = meshMat.getMaterialValues(MeshMicroplaneMaterial.A1);
+				double p1 			= meshMat.getMaterialValues(MeshMicroplaneMaterial.P1);
+				double a			= meshMat.getMaterialValues(MeshMicroplaneMaterial.A);
+				double b			= meshMat.getMaterialValues(MeshMicroplaneMaterial.B);
+				double p			= meshMat.getMaterialValues(MeshMicroplaneMaterial.P);
+				double q			= meshMat.getMaterialValues(MeshMicroplaneMaterial.Q);
+				double a2			= meshMat.getMaterialValues(MeshMicroplaneMaterial.A2);
+				double p2			= meshMat.getMaterialValues(MeshMicroplaneMaterial.P2);
+				double p3			= meshMat.getMaterialValues(MeshMicroplaneMaterial.P3);
+				double etaO			= meshMat.getMaterialValues(MeshMicroplaneMaterial.ETAO);
+				double ka			= meshMat.getMaterialValues(MeshMicroplaneMaterial.KA);
+				double a30			= meshMat.getMaterialValues(MeshMicroplaneMaterial.A30);
+				double nu           = meshMat.getMaterialValues(MeshVonMises.POISSON);
+				double elast        = meshMat.getMaterialValues(MeshVonMises.ELASTICITY);
+				double a3           = 1.0;
+				mat = new Ozbolt(elast, nu, a1, p1, a, b, p, q, a2, p2, a3, p3, etaO, ka, a30);
+				mat.setLabel(meshMat.getLabel());
 			}
 			
 			if (mat != null) {
@@ -578,6 +606,16 @@ public class ParserMeshToFem {
 				pd.setFormFactorZ(meshSection.getFormFactorZ());
 				pd.setMaterial(femModel.getMaterial(meshSection.getMaterial().getLabel()));
 				femModel.getDegenerationsList().add(pd);
+				
+			} else if (type.equals(bundle.getString("dlgCrossSec_msg30"))) { // Microplane
+				MicroplaneDegeneration mpd = new MicroplaneDegenerationOzbolt();
+				mpd.setLabel(meshSection.getLabel());
+				mpd.setOriginalLabel(meshSection.getLabel());
+				mpd.setNumMaxMicroplanes(((MeshMicroplaneSection) meshSection).getNumMicroplanes());
+				mpd.setRadius(((MeshMicroplaneSection) meshSection).getRadius());
+				mpd.setThickness(((MeshMicroplaneSection) meshSection).getThickness());
+				mpd.setMaterial(femModel.getMaterial(meshSection.getMaterial().getLabel()));
+				femModel.getDegenerationsList().add(mpd);
 			}
 			System.out.println("\tDegeneration[" + i + "]= " + femModel.getDegenerationsList().get(i).getLabel());
 		} // end of for

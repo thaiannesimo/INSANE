@@ -56,7 +56,7 @@ public class ElementLineLoadsComposer implements Composable {
 	private IView					view;
 	private MeshPrepModel			meshPrepModel;
 	private ArrayList<Draw> 		elementValuesDrawList;
-	private ElementLoadVisualizable	lineLoadVisualizable;
+	private ElementLoadVisualizable	elementLoadVisualizable;
 	public static final String		LINELOADS_COMPOSER	= "LINELOADS_COMPOSER";
 
 // ****************************************************************************
@@ -75,22 +75,24 @@ public class ElementLineLoadsComposer implements Composable {
 	public ElementLineLoadsComposer(IView view, MeshPrepModel mdl) {
 		this.view = view;
 		this.meshPrepModel = mdl;
-		this.lineLoadVisualizable = view.getViewState().getElementLoadVisualizable();
+		this.elementLoadVisualizable = view.getViewState().getElementLoadVisualizable();
 	}
 
 // ****************************************************************************
 
 	/** {@inheritDoc} */
 	public void compose() {
-		elementValuesDrawList  = new ArrayList<Draw>();
-		
-		PlanarSubdivision plnSub = meshPrepModel.getDataStructure().getPlanarSubdivision();
-		
-		// Composing the loads applied on elements.
-		ListIterator<Face> itr1 = plnSub.getFaceList().listIterator();
-		while (itr1.hasNext()) {
-			Face face = itr1.next();
-			this.makeLineLoadsDraw(face.getId());
+		if (elementLoadVisualizable.isOn()) {
+			elementValuesDrawList  = new ArrayList<Draw>();
+			
+			PlanarSubdivision plnSub = meshPrepModel.getDataStructure().getPlanarSubdivision();
+			
+			// Composing the loads applied on elements.
+			ListIterator<Face> itr1 = plnSub.getFaceList().listIterator();
+			while (itr1.hasNext()) {
+				Face face = itr1.next();
+				this.makeLineLoadsDraw(face.getId());
+			}
 		}
 	}
 
@@ -125,7 +127,7 @@ public class ElementLineLoadsComposer implements Composable {
 								ElementLineLoadDraw draw = new ElementLineLoadDraw(value, this.view);
 								draw.setLabelOn(false);
 								//draw.setLabelOn(lineLoadVisualizable.isLabelOn());
-								draw.setLabelSize(lineLoadVisualizable.getLabelSize());
+								draw.setLabelSize(elementLoadVisualizable.getLabelSize());
 								draw.setLoadColor(loading.getColor());
 								draw.setAngles(elemLoad.getAngles());
 								elementValuesDrawList.add(draw);
@@ -141,11 +143,14 @@ public class ElementLineLoadsComposer implements Composable {
 // ****************************************************************************
 
 	/** {@inheritDoc} */
-	public void draw(Graphics2D g) {	
-		ListIterator<Draw> itr = elementValuesDrawList.listIterator();
-		while (itr.hasNext()) {
-			ElementLineLoadDraw mappingLoadDraw = (ElementLineLoadDraw) itr.next();
-			mappingLoadDraw.draw(g);
+	public void draw(Graphics2D g) {
+	
+		if (elementLoadVisualizable.isOn()) {
+			ListIterator<Draw> itr = elementValuesDrawList.listIterator();
+			while (itr.hasNext()) {
+				ElementLineLoadDraw mappingLoadDraw = (ElementLineLoadDraw) itr.next();
+				mappingLoadDraw.draw(g);
+			}
 		}
 	}
 
@@ -197,12 +202,12 @@ public class ElementLineLoadsComposer implements Composable {
 
 	/** {@inheritDoc} */
 	public Visualizable getVisualizable() {
-		return lineLoadVisualizable;
+		return elementLoadVisualizable;
 	}
 
 	/** {@inheritDoc} */
 	public void setVisualizable(Visualizable visualizable) {
-		this.lineLoadVisualizable = (ElementLoadVisualizable) visualizable;
+		this.elementLoadVisualizable = (ElementLoadVisualizable) visualizable;
 
 	}
 

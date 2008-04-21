@@ -53,7 +53,7 @@ public class BoundaryGPDraw extends Draw {
     private Rectangle rectangle;
     private final ArrayList<IPoint3d> points;
 	private Float lineWidth = 2.0f;
-    private Color color = Color.CYAN;
+    private Color color = Color.GREEN;
 
     /**
      * The constructor.

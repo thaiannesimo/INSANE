@@ -562,7 +562,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgAnalysis_msg30", "Micropolar Continua Plane Stress"},
 		{"dlgAnalysis_msg31", "Micropolar Continua Plane Strain"},
 		
-		{"dlgAnalysis_msg1001", "Floor (Framed + Plane)"},
+		{"dlgAnalysis_msg1001", "Floor"},
 		
 		{"dlgAnalysis_msg99", "For the Analysis Model: "},
 		{"dlgAnalysis_msg100", "\nit's not possible to combine elements."},
@@ -575,7 +575,19 @@ public class UiRichPrep extends ListResourceBundle {
 				           
 	    {"dlgAnalysis_msg105", "\n\nChoose another Analysis Model or remake the mesh"
 	    		               + "\nwith elements of the type: "},
-		
+	    		               
+	    		               
+	    {"dlgAnalysis_msg201", "Elements Group"},
+	    {"dlgAnalysis_msg202", "Framed elements"},
+	    {"dlgAnalysis_msg203", "Reissner Mindlin plates"},
+	    {"dlgAnalysis_msg204", "Kirchhoff Plates"},
+	    {"dlgAnalysis_msg205", "Plane elements"},
+	    {"dlgAnalysis_msg206", "Unidimensional elements"},
+	    {"dlgAnalysis_msg207", "Combined elements"},
+	    
+	    {"dlgAnalysis_msg301", "Analysis Model"},
+	    {"dlgAnalysis_msg302", "Verify  Solution x Analysis Model"},
+
 
 
 		// Vertex, Edge, Face Dialog
@@ -675,6 +687,8 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgCrossSec_msg26", "None"},
 		{"dlgCrossSec_msg27", "Name on"},
 		{"dlgCrossSec_msg28", "The list of sections was brought up to date."},
+		{"dlgCrossSec_msg29", "Microplane section"},
+		{"dlgCrossSec_msg30", "Microplane"},
 
 
 		// Section Generic Dialog
@@ -689,6 +703,11 @@ public class UiRichPrep extends ListResourceBundle {
 
 		// Section Thickness Dialog
 		{"dlgSecThickness_msg1", "Thickness"},
+		
+		// Section Microplane Dialog
+		{"dlgSecMicroplane_msg1", "Num Microplanes"},
+		{"dlgSecMicroplane_msg2", "Radius"},
+		{"dlgSecMicroplane_msg3", "Thickness"},
 
 		// Section Layers Dialog
 		{"dlgSecLayers_msg1", "L"},
@@ -839,7 +858,7 @@ public class UiRichPrep extends ListResourceBundle {
 		
 		
 		// Processor Dialog
-		{"dlgProcessor_msg0", "Processor"},
+		{"dlgProcessor_msg0", "Solver"},
 		{"dlgProcessor_msg1", "Analysis Type"},
 		{"dlgProcessor_msg2", "Processor type"},
 		{"dlgProcessor_msg3", "Automatic"},
@@ -856,11 +875,13 @@ public class UiRichPrep extends ListResourceBundle {
 		// Processor Dialog Solution List
 		{"dlgSolution_msg0", " Solution Type"},
 
-		{"dlgSolution_msg1", "Linear Static Analisys"},
+		{"dlgSolution_msg1", "Linear Static Analysis"},
 		{"dlgSolution_msg2", "Physically Non-Linear Static Analysis"},
-		{"dlgSolution_msg3", "Geometrically Non-Linear Static Analysis"},
-		{"dlgSolution_msg4", "Dynamic Linear Analysis"},
-		{"dlgSolution_msg5", "Dynamic Geometrically Non-Linear Analysis"},
+		{"dlgSolution_msg3", "Geometrically Non-Linear Static Analysis (TL)"},
+		{"dlgSolution_msg4", "Geometrically Non-Linear Static Analysis (UL)"},
+		{"dlgSolution_msg5", "Dynamic Linear Analysis"},
+		{"dlgSolution_msg50", "Dynamic Geometrically Non-Linear Analysis"},
+		{"dlgSolution_msg51", "Geometrically Non-Linear Static Analysis (Frame)"},
 		
 	    {"dlgSolution_msg6",  "Load Control"},
 	    {"dlgSolution_msg7",  "Direct Displacement Control"},
@@ -909,6 +930,10 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgSolution_msg211", "Tolerance"},
 		{"dlgSolution_msg212", "Load Factor"},
 		{"dlgSolution_msg213", "Node Control"},
+		{"dlgSolution_msg214", "ActualDeltaTime"},
+		{"dlgSolution_msg215", "Arc Length"},
+		{"dlgSolution_msg216", "Lambda"},
+		{"dlgSolution_msg217", "q"},
 
 		{"dlgSolution_msg000", "Modal Damping Vector"},
 		{"dlgSolution_msg000", "Convergence Type"},
@@ -917,8 +942,13 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgSolution_msg101", "Arc Length Control"},
 		{"dlgSolution_msg102", "Frequencies and Vibration Modes"},
 		{"dlgSolution_msg103", "Time History"},
+		{"dlgSolution_msg104", "Parameters"},
 		
-		{"dlgSolution_msg104", "Parâmetros"},
+		{"dlgSolution_msg301", "This Solution Type is not possible" 
+			               + "\nto the Analysis Model choosed."},
+			               
+	    {"dlgSolution_msg302", "The solution is possible." +
+                             "\nVerify parameters to define."},			               			               
 
 		
 		// Framed Attributes Dialog
@@ -932,9 +962,9 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgFramedAttr_msg7", "Loading"},
 		{"dlgFramedAttr_msg8", "Temperature variation"},
 
-//		------------------------------------------------------------------------------
-//		Commands
-//		------------------------------------------------------------------------------	
+//	------------------------------------------------------------------------------
+//	Commands
+//	------------------------------------------------------------------------------	
 
 		// Command Draw Line / Polyline
 		{"cmdLine_msg0", "Drawing PolyEdges..."},

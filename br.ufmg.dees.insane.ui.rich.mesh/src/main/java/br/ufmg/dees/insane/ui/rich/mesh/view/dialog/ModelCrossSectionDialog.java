@@ -160,6 +160,7 @@ public class ModelCrossSectionDialog extends JDialog implements ActionListener {
 		cmbDegeneration.addItem(bundle.getString("dlgCrossSec_msg20"));
 		cmbDegeneration.addItem(bundle.getString("dlgCrossSec_msg21"));
 		cmbDegeneration.addItem(bundle.getString("dlgCrossSec_msg22"));
+		cmbDegeneration.addItem(bundle.getString("dlgCrossSec_msg29"));
 		cmbDegeneration.setPreferredSize(dimComboBox);
 		cmbDegeneration.setSelectedIndex(0);
 
@@ -345,6 +346,14 @@ public class ModelCrossSectionDialog extends JDialog implements ActionListener {
 						btnModify.setEnabled(true);
 					}
 					break;
+				case 7: // Microplane
+					SectionMicroplaneDialog dlg7 = new SectionMicroplaneDialog(frame, meshModel, null);
+					if (dlg7.getOptionButton() == 0) {
+						updateSectionTable();
+						btnRemove.setEnabled(true);
+						btnModify.setEnabled(true);
+					}
+					break;					
 				default:
 					break;
 			}
@@ -428,6 +437,11 @@ public class ModelCrossSectionDialog extends JDialog implements ActionListener {
 				if (dlg.getOptionButton() == 0) {
 					updateSectionTable();
 				}
+			} else if (section.getType().equalsIgnoreCase(bundle.getString("dlgCrossSec_msg30"))) { // Microplanos
+				SectionMicroplaneDialog dlg = new SectionMicroplaneDialog(frame, meshModel, section);
+				if (dlg.getOptionButton() == 0) {
+					updateSectionTable();
+				}				
 			}
 		}
 	}
@@ -532,13 +546,6 @@ public class ModelCrossSectionDialog extends JDialog implements ActionListener {
 		JLabel space = new JLabel();
 		this.setDimensionComponent(space, new Dimension(10, 10));
 		return space;
-	}
-
-// ****************************************************************************
-
-	/** The main method to test this dialog. */
-	public static void main(String[] args) {
-		new ModelCrossSectionDialog(null);
 	}
 
 // ****************************************************************************

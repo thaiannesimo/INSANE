@@ -92,39 +92,39 @@ public class MeshAnalysisModel {
 	public ArrayList<String> getAnalysisModelList() {
 		ArrayList<String> anModelList  = new ArrayList<String>();
 		
-		anModelList.add(bundle.getString("dlgAnalysis_msg1"));  // [00] Beam
-		anModelList.add(bundle.getString("dlgAnalysis_msg2"));  // [01] Plane Frame
-		anModelList.add(bundle.getString("dlgAnalysis_msg3"));  // [02] Plane Truss
-		anModelList.add(bundle.getString("dlgAnalysis_msg4"));  // [03] Grid
-		anModelList.add(bundle.getString("dlgAnalysis_msg5"));  // [04] Space Frame
-		anModelList.add(bundle.getString("dlgAnalysis_msg6"));  // [05] Space Truss
-		anModelList.add(bundle.getString("dlgAnalysis_msg7"));  // [06] Plane Stress
-		anModelList.add(bundle.getString("dlgAnalysis_msg8"));  // [07] Plane Strain
-		anModelList.add(bundle.getString("dlgAnalysis_msg9"));  // [08] Axisymmetric
+		anModelList.add(bundle.getString("dlgAnalysis_msg1"));  // Beam
+		anModelList.add(bundle.getString("dlgAnalysis_msg2"));  // Plane Frame
+		anModelList.add(bundle.getString("dlgAnalysis_msg3"));  // Plane Truss
+		anModelList.add(bundle.getString("dlgAnalysis_msg4"));  // Grid
+		anModelList.add(bundle.getString("dlgAnalysis_msg5"));  // Space Frame
+		anModelList.add(bundle.getString("dlgAnalysis_msg6"));  // Space Truss
+		anModelList.add(bundle.getString("dlgAnalysis_msg7"));  // Plane Stress
+		anModelList.add(bundle.getString("dlgAnalysis_msg8"));  // Plane Strain
+		anModelList.add(bundle.getString("dlgAnalysis_msg9"));  // Axisymmetric
 		
-		anModelList.add(bundle.getString("dlgAnalysis_msg10")); // [09] Euler Space Frame
-		anModelList.add(bundle.getString("dlgAnalysis_msg11")); // [10] Timoshenko Space Frame
+		anModelList.add(bundle.getString("dlgAnalysis_msg10")); // Euler Space Frame
+		anModelList.add(bundle.getString("dlgAnalysis_msg11")); // Timoshenko Space Frame
 		
-		anModelList.add(bundle.getString("dlgAnalysis_msg12")); // [11] Reissner Mindlin Thick Plate
-		anModelList.add(bundle.getString("dlgAnalysis_msg13")); // [12] Reissner Mindlin Thin Plate with Reduced Integration
-		anModelList.add(bundle.getString("dlgAnalysis_msg14")); // [13] Reissner Mindlin Thin Plate with Seletive Integration
-		anModelList.add(bundle.getString("dlgAnalysis_msg15")); // [14] Reissner Mindlin Thin Plate with Substitutive Shear Strain
-		anModelList.add(bundle.getString("dlgAnalysis_msg16")); // [15] Reissner Mindlin Heterosis Thin Plate
-		anModelList.add(bundle.getString("dlgAnalysis_msg17")); // [16] Reissner Mindlin Heterosis Thin Plate with Reduced Integration
-		anModelList.add(bundle.getString("dlgAnalysis_msg18")); // [17] Kirchhoff MZC Thin Plate with Numeric Integration
-		anModelList.add(bundle.getString("dlgAnalysis_msg19")); // [18] Kirchhoff MZC Thin Plate with Analytic Integration
-		anModelList.add(bundle.getString("dlgAnalysis_msg20")); // [19] Kirchhoff BFS Thin Plate with Numeric Integration
-		anModelList.add(bundle.getString("dlgAnalysis_msg21")); // [20] Kirchhoff BFS Thin Plate with Analytic Integration
-		anModelList.add(bundle.getString("dlgAnalysis_msg22")); // [21] Kirchhoff CKZ Thin Plate with Numeric Integration
-		anModelList.add(bundle.getString("dlgAnalysis_msg23")); // [22] Kirchhoff CKZ Thin Plate with Analytic Integration
-		anModelList.add(bundle.getString("dlgAnalysis_msg24")); // [23] Kirchhoff Cowper Thin Plate with Numeric Integration
-		anModelList.add(bundle.getString("dlgAnalysis_msg25")); // [24] Kirchhoff Cowper Thin Plate with Analytic Integration
-		anModelList.add(bundle.getString("dlgAnalysis_msg26")); // [25] 1D Straight Line
-		anModelList.add(bundle.getString("dlgAnalysis_msg27")); // [26] 2D Straight Line
-		anModelList.add(bundle.getString("dlgAnalysis_msg28")); // [27] 3D Straight Line
-		anModelList.add(bundle.getString("dlgAnalysis_msg29")); // [28] Solid
-		anModelList.add(bundle.getString("dlgAnalysis_msg30")); // [29] Micropolar Continua Plane Stress
-		anModelList.add(bundle.getString("dlgAnalysis_msg31")); // [30] Micropolar Continua Plane Strain
+		anModelList.add(bundle.getString("dlgAnalysis_msg12")); // Reissner Mindlin Thick Plate
+		anModelList.add(bundle.getString("dlgAnalysis_msg13")); // Reissner Mindlin Thin Plate with Reduced Integration
+		anModelList.add(bundle.getString("dlgAnalysis_msg14")); // Reissner Mindlin Thin Plate with Seletive Integration
+		anModelList.add(bundle.getString("dlgAnalysis_msg15")); // Reissner Mindlin Thin Plate with Substitutive Shear Strain
+		anModelList.add(bundle.getString("dlgAnalysis_msg16")); // Reissner Mindlin Heterosis Thin Plate
+		anModelList.add(bundle.getString("dlgAnalysis_msg17")); // Reissner Mindlin Heterosis Thin Plate with Reduced Integration
+		anModelList.add(bundle.getString("dlgAnalysis_msg18")); // Kirchhoff MZC Thin Plate with Numeric Integration
+		anModelList.add(bundle.getString("dlgAnalysis_msg19")); // Kirchhoff MZC Thin Plate with Analytic Integration
+		anModelList.add(bundle.getString("dlgAnalysis_msg20")); // Kirchhoff BFS Thin Plate with Numeric Integration
+		anModelList.add(bundle.getString("dlgAnalysis_msg21")); // Kirchhoff BFS Thin Plate with Analytic Integration
+		anModelList.add(bundle.getString("dlgAnalysis_msg22")); // Kirchhoff CKZ Thin Plate with Numeric Integration
+		anModelList.add(bundle.getString("dlgAnalysis_msg23")); // Kirchhoff CKZ Thin Plate with Analytic Integration
+		anModelList.add(bundle.getString("dlgAnalysis_msg24")); // Kirchhoff Cowper Thin Plate with Numeric Integration
+		anModelList.add(bundle.getString("dlgAnalysis_msg25")); // Kirchhoff Cowper Thin Plate with Analytic Integration
+		anModelList.add(bundle.getString("dlgAnalysis_msg26")); // 1D Straight Line
+		anModelList.add(bundle.getString("dlgAnalysis_msg27")); // 2D Straight Line
+		anModelList.add(bundle.getString("dlgAnalysis_msg28")); // 3D Straight Line
+		anModelList.add(bundle.getString("dlgAnalysis_msg29")); // Solid
+		anModelList.add(bundle.getString("dlgAnalysis_msg30")); // Micropolar Continua Plane Stress
+		anModelList.add(bundle.getString("dlgAnalysis_msg31")); // Micropolar Continua Plane Strain
 		
 		anModelList.add(bundle.getString("dlgAnalysis_msg1001")); // [101] Framed + Plane
 		
@@ -288,9 +288,8 @@ public class MeshAnalysisModel {
 			
 			idMaterialList.add("LinearElasticIsotropic");
 			idMaterialList.add("LinearElasticOrthotropic");
-			idMaterialList.add("PolarVonMises");
 			idMaterialList.add("VonMises");
-			idMaterialList.add("Carol");
+			idMaterialList.add("Ozbolt");
 			
 		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(7))) { // Plane Strain
 			gAnModel = new PlaneStrain();
@@ -311,9 +310,8 @@ public class MeshAnalysisModel {
 			
 			idMaterialList.add("LinearElasticIsotropic");
 			idMaterialList.add("LinearElasticOrthotropic");
-			idMaterialList.add("PolarVonMises");
 			idMaterialList.add("VonMises");
-			idMaterialList.add("Carol");
+			idMaterialList.add("Ozbolt");
 		
 		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(8))) { // Axisymmetric
 			gAnModel = new Axisymmetric();		
@@ -334,9 +332,8 @@ public class MeshAnalysisModel {
 			
 			idMaterialList.add("LinearElasticIsotropic");
 			idMaterialList.add("LinearElasticOrthotropic");
-			idMaterialList.add("PolarVonMises");
 			idMaterialList.add("VonMises");
-			idMaterialList.add("Carol");
+			idMaterialList.add("Ozbolt");
 			
 		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(9))) { // Euler Space Frame
 			gAnModel = new EulerSpaceFrame();
@@ -569,7 +566,6 @@ public class MeshAnalysisModel {
 			nodeAttrField[8] = false; // Wyy
 			
 			idMaterialList.add("LinearElasticIsotropic");
-			idMaterialList.add("PolarVonMises");
 			idMaterialList.add("VonMises");
 			
 		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(26))) { // 2D Straight Line
@@ -590,7 +586,6 @@ public class MeshAnalysisModel {
 			nodeAttrField[8] = false; // Wyy
 			
 			idMaterialList.add("LinearElasticIsotropic");
-			idMaterialList.add("PolarVonMises");
 			idMaterialList.add("VonMises");
 			
 		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(27))) { // 3D Straight Line
@@ -613,7 +608,6 @@ public class MeshAnalysisModel {
 			nodeAttrField[8] = false; // Wyy
 			
 			idMaterialList.add("LinearElasticIsotropic");
-			idMaterialList.add("PolarVonMises");
 			idMaterialList.add("VonMises");
 
 			
@@ -638,9 +632,8 @@ public class MeshAnalysisModel {
 			
 			idMaterialList.add("LinearElasticIsotropic");
 			idMaterialList.add("LinearElasticOrthotropic");
-			idMaterialList.add("PolarVonMises");
 			idMaterialList.add("VonMises");
-			idMaterialList.add("Carol");
+			idMaterialList.add("Ozbolt");
 			
 		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(29))) { // Micropolar Continua Plane Stress
 			gAnModel = new PolarPlaneStress();
@@ -664,7 +657,6 @@ public class MeshAnalysisModel {
 			idMaterialList.add("LinearElasticIsotropic");
 			idMaterialList.add("PolarLinearElasticIsotropic");
 			idMaterialList.add("PolarVonMises");
-			idMaterialList.add("VonMises");
 			
 		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(30))) { // Micropolar Continua Plane Strain
 			gAnModel = new PolarPlaneStrain();
@@ -688,7 +680,6 @@ public class MeshAnalysisModel {
 			idMaterialList.add("LinearElasticIsotropic");
 			idMaterialList.add("PolarLinearElasticIsotropic");
 			idMaterialList.add("PolarVonMises");
-			idMaterialList.add("VonMises");
 			
 		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(1001))) {
 			gAnModel = null;

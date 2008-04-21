@@ -34,6 +34,7 @@ import java.util.ListIterator;
 
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.view.IView;
+import br.ufmg.dees.insane.commons.visualizable.ElementLoadVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.NodalLoadVisualizable;
 import br.ufmg.dees.insane.commons.visualizable.Visualizable;
 import br.ufmg.dees.insane.draw.Draw;
@@ -67,7 +68,7 @@ public class ElementAreaLoadsComposer implements Composable {
 	private ArrayList<Draw>			elemPointLoadsDrawList;
 	private ArrayList<Draw>			elemAreaLoadsDrawList;
 	private ArrayList<Draw> 		elementValuesDrawList;
-	private NodalLoadVisualizable	pointLoadVisualizable;
+	private ElementLoadVisualizable	elementLoadVisualizable;
 	public static final String		ELEMAREALOADS_COMPOSER	= "ELEMAREALOADS_COMPOSER";
 
 // ****************************************************************************
@@ -86,7 +87,7 @@ public class ElementAreaLoadsComposer implements Composable {
 	public ElementAreaLoadsComposer(IView view, MeshPrepModel mdl) {
 		this.view = view;
 		this.meshPrepModel = mdl;
-		this.pointLoadVisualizable = view.getViewState().getNodalLoadVisualizable();
+		this.elementLoadVisualizable  = view.getViewState().getElementLoadVisualizable();
 	}
 
 // ****************************************************************************
@@ -133,8 +134,9 @@ public class ElementAreaLoadsComposer implements Composable {
 						
 						if (mplList.size() >= 3) {
 							ArrayList<IPoint3d> points3dList = new ArrayList<IPoint3d>();
+							NodalLoadVisualizable nodalLoadVisualizable = view.getViewState().getNodalLoadVisualizable();
 							
-							if (pointLoadVisualizable.isCoordsOn()) {
+							if (nodalLoadVisualizable.isCoordsOn()) {
 								// Composing the point loads at the vertex.
 								for (int k = 0; k < mplList.size(); k++) {
 									IPoint3d p3d = mplList.get(k).getCoord();
@@ -148,21 +150,24 @@ public class ElementAreaLoadsComposer implements Composable {
 								ElementAreaLoadDraw draw = new ElementAreaLoadDraw(points3dList, this.view, elemAreaLoad);
 								draw.setIntensity(0.2f);
 								draw.setFillColor(loading.getColor());
-								draw.setCoordsOn(pointLoadVisualizable.isCoordsOn());
-								draw.setCoordsSize(pointLoadVisualizable.getCoordsSize());
+								draw.setCoordsOn(nodalLoadVisualizable.isCoordsOn());
+								draw.setCoordsSize(nodalLoadVisualizable.getCoordsSize());
 								elemAreaLoadsDrawList.add(draw);
 							} else {
 								// Composing the mapping loads.
-								ArrayList<IValue> valueList = elemAreaLoad.getLoadValues();
-								if (valueList != null) {
-									for (int m = 0; m < valueList.size(); m++) {
-										IValue value = valueList.get(m);
-										ElementLoadDraw draw2 = new ElementLoadDraw(value, this.view);
-										draw2.setLoadColor(loading.getColor());
-										draw2.setAngles(elemAreaLoad.getAngles());
-										elementValuesDrawList.add(draw2);
-									}	
+								if (elementLoadVisualizable.isOn()) {
+									ArrayList<IValue> valueList = elemAreaLoad.getLoadValues();
+									if (valueList != null) {
+										for (int m = 0; m < valueList.size(); m++) {
+											IValue value = valueList.get(m);
+											ElementLoadDraw draw2 = new ElementLoadDraw(value, this.view);
+											draw2.setLoadColor(loading.getColor());
+											draw2.setAngles(elemAreaLoad.getAngles());
+											elementValuesDrawList.add(draw2);
+										}	
+									}
 								}
+
 							} // end of >> if/else (pointLoadVisualizable.isCoordsOn()) {
 						} // end of >>  if (mplList.size() >= 3)
 					} // end of >>  for (int j = 0; j < nElemLoads; j++) 
@@ -182,6 +187,7 @@ public class ElementAreaLoadsComposer implements Composable {
 	 */
 	@SuppressWarnings("unchecked")
 	private void composePointLoad(MeshLoading loading, IPoint3d pt, DoublePointValues dpv, Face face) {
+		NodalLoadVisualizable nodalLoadVisualizable = view.getViewState().getNodalLoadVisualizable();
 		
 		double[] angles = {0, 0, 0};
 		Color loadColor = loading.getColor();
@@ -201,8 +207,8 @@ public class ElementAreaLoadsComposer implements Composable {
 					draw.setLabel("Fx = " + fx);
 					draw.setLabelAngle(0);
 					draw.setLoadColor(loadColor);
-					draw.setLabelOn(pointLoadVisualizable.isLabelOn());
-					draw.setLabelSize(pointLoadVisualizable.getLabelSize());
+					draw.setLabelOn(nodalLoadVisualizable.isLabelOn());
+					draw.setLabelSize(nodalLoadVisualizable.getLabelSize());
 					draw.setAngles(angles);
 					if (fx > 0) {
 						draw.setAngle(0);
@@ -219,8 +225,8 @@ public class ElementAreaLoadsComposer implements Composable {
 					draw.setLabel("Fy = " + fy);
 					draw.setLabelAngle(Math.PI / 2);
 					draw.setLoadColor(loadColor);
-					draw.setLabelOn(pointLoadVisualizable.isLabelOn());
-					draw.setLabelSize(pointLoadVisualizable.getLabelSize());
+					draw.setLabelOn(nodalLoadVisualizable.isLabelOn());
+					draw.setLabelSize(nodalLoadVisualizable.getLabelSize());
 					draw.setAngles(angles);
 					if (fy > 0) {
 						draw.setAngle(0);
@@ -237,8 +243,8 @@ public class ElementAreaLoadsComposer implements Composable {
 					draw.setLabel("Fz = " + fz);
 					draw.setLabelAngle(0);
 					draw.setLoadColor(loadColor);
-					draw.setLabelOn(pointLoadVisualizable.isLabelOn());
-					draw.setLabelSize(pointLoadVisualizable.getLabelSize());
+					draw.setLabelOn(nodalLoadVisualizable.isLabelOn());
+					draw.setLabelSize(nodalLoadVisualizable.getLabelSize());
 					if (fz > 0) {
 						draw.setAngle(0);
 					} else {
@@ -254,8 +260,8 @@ public class ElementAreaLoadsComposer implements Composable {
 					draw.setLabel("Mx = " + mx);
 					draw.setLabelAngle(0);
 					draw.setLoadColor(loadColor);
-					draw.setLabelOn(pointLoadVisualizable.isLabelOn());
-					draw.setLabelSize(pointLoadVisualizable.getLabelSize());
+					draw.setLabelOn(nodalLoadVisualizable.isLabelOn());
+					draw.setLabelSize(nodalLoadVisualizable.getLabelSize());
 					if (mx > 0) {
 						draw.setAngle(0);
 					} else {
@@ -271,8 +277,8 @@ public class ElementAreaLoadsComposer implements Composable {
 					draw.setLabel("My = " + my);
 					draw.setLabelAngle(Math.PI / 2);
 					draw.setLoadColor(loadColor);
-					draw.setLabelOn(pointLoadVisualizable.isLabelOn());
-					draw.setLabelSize(pointLoadVisualizable.getLabelSize());
+					draw.setLabelOn(nodalLoadVisualizable.isLabelOn());
+					draw.setLabelSize(nodalLoadVisualizable.getLabelSize());
 					if (my > 0) {
 						draw.setAngle(0);
 					} else {
@@ -288,8 +294,8 @@ public class ElementAreaLoadsComposer implements Composable {
 					draw.setLabel("Mz = " + mz);
 					draw.setLabelAngle(0);
 					draw.setLoadColor(loadColor);
-					draw.setLabelOn(pointLoadVisualizable.isLabelOn());
-					draw.setLabelSize(pointLoadVisualizable.getLabelSize());
+					draw.setLabelOn(nodalLoadVisualizable.isLabelOn());
+					draw.setLabelSize(nodalLoadVisualizable.getLabelSize());
 					if (mz > 0) {
 						draw.setAngle(0);
 					} else {
@@ -310,18 +316,21 @@ public class ElementAreaLoadsComposer implements Composable {
 			NodalLoadDraw pointLoadsDraw = (NodalLoadDraw) itr1.next();
 			pointLoadsDraw.draw(g);
 		}
-		
+
 		ListIterator<Draw> itr2 = elemAreaLoadsDrawList.listIterator();
 		while (itr2.hasNext()) {
 			ElementAreaLoadDraw areaLoadDraw = (ElementAreaLoadDraw) itr2.next();
 			areaLoadDraw.draw(g);
 		}
-		
-		ListIterator<Draw> itr3 = elementValuesDrawList.listIterator();
-		while (itr3.hasNext()) {
-			ElementLoadDraw mappingLoadDraw = (ElementLoadDraw) itr3.next();
-			mappingLoadDraw.draw(g);
+
+		if (elementLoadVisualizable.isOn()) {
+			ListIterator<Draw> itr3 = elementValuesDrawList.listIterator();
+			while (itr3.hasNext()) {
+				ElementLoadDraw mappingLoadDraw = (ElementLoadDraw) itr3.next();
+				mappingLoadDraw.draw(g);
+			}
 		}
+
 	}
 
 // ****************************************************************************
@@ -382,12 +391,12 @@ public class ElementAreaLoadsComposer implements Composable {
 
 	/** {@inheritDoc} */
 	public Visualizable getVisualizable() {
-		return pointLoadVisualizable;
+		return elementLoadVisualizable;
 	}
 
 	/** {@inheritDoc} */
 	public void setVisualizable(Visualizable visualizable) {
-		this.pointLoadVisualizable = (NodalLoadVisualizable) visualizable;
+		this.elementLoadVisualizable = (ElementLoadVisualizable) visualizable;
 
 	}
 

@@ -89,15 +89,17 @@ public class ElementPointLoadsComposer implements Composable {
 	/** {@inheritDoc} */
 	@SuppressWarnings("unchecked")
 	public void compose() {
-		elemPointLoadsDrawList = new ArrayList<Draw>();
+		if (nodalLoadVisualizable.isOn()) {
+			elemPointLoadsDrawList = new ArrayList<Draw>();
 
-		PlanarSubdivision plnSub = meshPrepModel.getDataStructure().getPlanarSubdivision();
+			PlanarSubdivision plnSub = meshPrepModel.getDataStructure().getPlanarSubdivision();
 
-		// Composing the loads applied on elements.
-		ListIterator<Face> itr = plnSub.getFaceList().listIterator();
-		while (itr.hasNext()) {
-			Face face = itr.next();
-			this.makePointLoadsDraw(face);
+			// Composing the loads applied on elements.
+			ListIterator<Face> itr = plnSub.getFaceList().listIterator();
+			while (itr.hasNext()) {
+				Face face = itr.next();
+				this.makePointLoadsDraw(face);
+			}	
 		}
 	}
 	
@@ -288,10 +290,12 @@ public class ElementPointLoadsComposer implements Composable {
 
 	/** {@inheritDoc} */
 	public void draw(Graphics2D g) {
-		ListIterator<Draw> sts = elemPointLoadsDrawList.listIterator();
-		while (sts.hasNext()) {
-			NodalLoadDraw pointLoadDraw = (NodalLoadDraw) sts.next();
-			pointLoadDraw.draw(g);
+		if (nodalLoadVisualizable.isOn()) {
+			ListIterator<Draw> sts = elemPointLoadsDrawList.listIterator();
+			while (sts.hasNext()) {
+				NodalLoadDraw pointLoadDraw = (NodalLoadDraw) sts.next();
+				pointLoadDraw.draw(g);
+			}
 		}
 	}
 
