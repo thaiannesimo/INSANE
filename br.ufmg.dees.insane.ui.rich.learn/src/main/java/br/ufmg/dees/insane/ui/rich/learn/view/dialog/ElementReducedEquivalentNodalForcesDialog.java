@@ -108,6 +108,6 @@ public class ElementReducedEquivalentNodalForcesDialog extends LearnDialog {
 	
 	/** {@inheritDoc} */
 	public void showDialog() {
-		this.showDialog("TESTE");
+		this.showDialog("uiElementReducedEquivalentNodalForcesDialog");
 	}
 }

@@ -192,6 +192,6 @@ public class ModelReducedStiffnessDialog extends LearnDialog {
 	
 	/** {@inheritDoc} */
 	public void showDialog() {
-		this.showDialog("TESTE");
+		this.showDialog("uiModelReducedStiffnessDialog");
 	}
 }

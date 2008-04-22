@@ -189,6 +189,6 @@ public class ElementEquilibriumDialog extends LearnDialog {
 	
 	/** {@inheritDoc} */
 	public void showDialog() {
-		this.showDialog("TESTE");
+		this.showDialog("uiElementEquilibriumDialog");
 	}
 }

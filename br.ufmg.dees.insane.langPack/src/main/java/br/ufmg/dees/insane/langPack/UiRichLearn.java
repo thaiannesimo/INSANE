@@ -45,20 +45,10 @@ public class UiRichLearn extends ListResourceBundle {
 	 
 	 
 // **************************************************************************** 
-// 									Menus 
+// 								Menus // ToolBars
 // **************************************************************************** 
 		 
-		// Menu Edit 
-		{"uiMenuEdit", "Edit"}, 
-		{"uiItemUndo", "Undo"}, 
-		{"uiItemRedo", "Redo"}, 
-		{"uiItemCut", "Cut"}, 
-		{"uiItemCopy", "Copy"}, 
-		{"uiItemPaste", "Paste"}, 
-		{"uiItemSelectAll", "Select All"}, 
-		{"uiItemDelete", "Delete"}, 
-		 
-		// Menu View 
+		// Menu Zoom 
 		{"uiMenuView", "View"}, 
 		{"uiItemWindow", "Window"}, 
 		{"uiItemZoomIn", "Zoom In"}, 
@@ -69,87 +59,84 @@ public class UiRichLearn extends ListResourceBundle {
 		{"uiItemRedraw", "Redraw"}, 
 		{"uiItemSettings", "Settings"}, 
 		 
+		// Menu Select
+		{"uiMenuSelection", "Select"}, 
+		{"uiItemSelByWindow", "By Window"}, 
+		{"uiItemSelAllNodes", "All Nodes"}, 
+		{"uiItemSelAllInternalPoints", "All Internal Points"}, 
+		{"uiItemSelAllElements", "All Elements"}, 
+		{"uiItemSelAll", "Select All"}, 
+		{"uiItemRemoveSel", "Deselect all"}, 
+		 
 		// Menu Interactive Processor 
 		{"uiMenuInteractiveProc", "Interactive"}, 
+		{"uiItemSolution", "Solution"}, 
+		{"uiItemReport", "Report"}, 
 		 
 		// Menu Equations 
 		{"uiMenuEquations", "Equations"}, 
 		{"uiItemAutoEquations", "Automatic Equations"}, 
-		{"uiItemShowSelEquations", "Show Selected Equations"}, 
 		{"uiItemNBNEquations", "Node by Node Equations"}, 
 		 
-		// Menu Displacements 
-		{"uiMenuDisplacements", "Displacements"}, 
-		{"uiItemMatricialShape", "Matricial Shape"}, 
-		{"uiItemGetU", "Matrix U"}, 
-		 
-		// Menu Strain X Displacements 
-		{"uiMenuStrainXDisplacements", "Strain X Displacements"}, 
-		{"uiItemBMatrix", "Matrix B"}, 
-		{"uiItemGetStrain", "Get Strain"}, 
-		 
-		// Menu Stress X Strain 
-		{"uiMenuStressXStrain", "Stress X Strain"}, 
-		{"uiItemCMatrix", "Matrix C"}, 
-		{"uiItemGetStress", "Get Stress"}, 
-		 
-		// Menu Element Equilibrium 
-		{"uiMenuElementEquilibrium", "Element Equilibrium"}, 
-		{"uiItemElementEquilibrium", "Element Equilibrium"}, 
+		// Menu Elements 
+		{"uiMenuElements", "Elements"}, 
+		{"uiItemMatricialShape", "Shape Function"}, 
+		{"uiItemGetU", "Displacement"}, 
+		{"uiItemBMatrix", "Derived Shape Function"}, 
+		{"uiItemGetStrain", "Strain"}, 
+		{"uiItemCMatrix", "Constitutive Matrix"}, 
+		{"uiItemGetStress", "Stress"}, 
 		{"uiItemCompleteStiffness", "Complete Stiffness"}, 
 		{"uiItemReducedStiffness", "Reduced Stiffness"}, 
-		{"uiItemCompleteForces", "Complete Forces"}, 
-		{"uiItemReducedForces", "Reduced Forces"}, 
+		{"uiItemCompleteEquivalentNodalForces", "Complete Equivalent Nodal Forces"}, 
+		{"uiItemReducedEquivalentNodalForces", "Reduced Equivalent Nodal Forces"}, 
+		{"uiItemCompleteNodalForces", "Complete Nodal Forces"}, 
+		{"uiItemReducedNodalForces", "Reduced Nodal Forces"}, 
 		{"uiItemTransformationMatrix", "Transformation Matrix"}, 
-		{"uiItemLocalStiffness", "Local Stiffness Matrix"},
+		{"uiItemLocalStiffness", "Local Stiffness"},
+		{"uiItemElementEquilibrium", "Element Equilibrium"}, 
 		
-		// Menu Model Equilibrium 
-		{"uiMenuModelEquilibrium", "Model Equilibrium"}, 
-		{"uiItemModelEquilibrium", "Model Equilibrium"}, 
-		{"uiItemModelStiffness", "Stiffness"}, 
+		// Menu Model 
+		{"uiMenuModel", "Model"}, 
+		{"uiItemModelStiffness", "Complete Stiffness"}, 
 		{"uiItemModelReducedStiffness", "Reduced Stiffness"}, 
-		{"uiItemModelForces", "Forces"}, 
-		{"uiItemModelReducedForces", "Reduced Forces"}, 
-		{"uiItemModelNodalForces", "Nodal Forces"}, 
+		{"uiItemModelEquivalentNodalForces", "Complete Equivalent Nodal Forces"}, 
+		{"uiItemModelEquivalentNodalReducedForces", "Reduced Equivalent Nodal Forces"}, 
+		{"uiItemModelNodalForces", "Complete Nodal Forces"}, 
 		{"uiItemModelReducedNodalForces", "Reduced Nodal Forces"}, 
+		{"uiItemModelEquilibrium", "Model Equilibrium"}, 
 		 
-		// Menu Learn 
-		{"uiLearnToolBar", "Learn"}, 
-		{"uiBtnEquations", "Equations"}, 
-		{"uiBtnElement", "Element"}, 
-		{"uiBtnModel", "Model"}, 
-		{"uiBtnSolution", "Solution"}, 
-		{"uiBtnHelp", "Help"}, 
-		
 		// Menu Window 
 		{"uiMenuWindow", "Window"}, 
 		{"uiItemCascade", "Cascade"}, 
 		{"uiItemTile", "Tile"}, 
-		
-		
-// **************************************************************************** 
-// 									ToolBars 
-// **************************************************************************** 
- 
 		 
-		// File ToolBar 
-		{"uiFileToolBar", "File"}, 
+		// ToolBar File
 		{"uiBtnOpen", "Open Model"}, 
 		{"uiBtnSave", "Save Model"}, 
-		{"uiBtnSaveAs", "Save Model As"}, 
-		{"uiBtnPrint", "Print"}, 
-		 
-		// Edit ToolBar 
-		{"uiEditToolBar", "Edit"}, 
+		{"uiBtnSaveAs", "Save Model As..."}, 
 		{"uiBtnUndo", "Undo"}, 
 		{"uiBtnRedo", "Redo"}, 
-		{"uiBtnCut", "Cut"}, 
-		{"uiBtnCopy", "Copy"}, 
-		{"uiBtnPaste", "Paste"}, 
-		{"uiBtnDelete", "Delete"}, 
+		{"uiBtnSetting", "Settings"}, 
 		 
-		// Zoom ToolBar 
-		{"uiZoomToolBar", "Zoom"}, 
+		// ToolBar Learn 
+		{"uiBtnHelp", "Help"}, 
+		
+		// ToolBar Natural Coords 
+		{"uiBtnNaturalCoords", "Natural Coordinates"}, 
+		
+		// ToolBar Points
+		{"uiBtnAddPoint", "Add Point"}, 
+		{"uiBtnRemovePoint", "Remove Point"}, 
+		
+		// ToolBar Select
+		{"uiBtnSelPoints", "Select Point"}, 
+		{"uiBtnSelElements", "Select Elements"}, 
+		
+		// ToolBar Load Combination
+		{"uiBtnLoadCombination", "Load Combination"}, 
+		
+		// ToolBar Zoom
 		{"uiBtnZoom", "Zoom Window"}, 
 		{"uiBtnZoomIn", "Zoom In"}, 
 		{"uiBtnZoomOut", "Zoom Out"}, 
@@ -158,11 +145,26 @@ public class UiRichLearn extends ListResourceBundle {
 		{"uiBtnZoomPrevious", "Zoom Last"}, 
 		{"uiBtnRedraw", "Redraw All"}, 
 		 
-
+		// ToolBar Projection
+		{"uiProjectionXY", "Projection in XY plane"},
+		{"uiProjectionYZ", "Projection in YZ plane"},
+		{"uiProjectionXZ", "Projection in XZ plane"},
+		{"uiIsometricSEView", "SE Perspective"},
+		{"uiIsometricSWView", "SW Perspective"},
+		{"uiAngIncr", "Angle increment"},
+		{"uiRotateinXaxis", "Rotate in X axis"},
+		{"uiRotateinYaxis", "Rotate in Y axis"},
+		{"uiRotateinZaxis", "Rotate in Z axis"},
+		
+		// ToolBar View
+		{"uiPan", "Pan"},
+		{"uiScale", "Scale"},
+		{"uiRotatePlaneXY", "Rotate in Plane XY"},
+		{"uiRotate", "Rotate"},
+		
 // ****************************************************************************
 //       						Commands
 // ****************************************************************************
-		
 		
 		// Equations Commands
 		{"uiCmdAutomaticEquations", "Equations automatic numbered."},
@@ -172,22 +174,18 @@ public class UiRichLearn extends ListResourceBundle {
 		// Displacements Commands
 		{"uiCmdMatricialShape", "Select the element to display it's matricial shape and [ right button ] to execute."},
 
-
 // ****************************************************************************
 //								Buttons
 // ****************************************************************************
 
-
 		{"btnOk", "Ok"},
 		{"btnCancel", "Cancel"},	
 		{"btnApply", "Apply"},
-		{"btnAdd", "Adicionar"},
-		
+		{"btnAdd", "Add"},
 			
 // ****************************************************************************
 //								Messages
 // ****************************************************************************
-		
 		
 		{"uiMsgNoPointsOnSelectedElements", "There where no points on any selected elements."},
 		{"uiMsgNoSelectedElements", "There are no selected elements."},
@@ -253,7 +251,6 @@ public class UiRichLearn extends ListResourceBundle {
 		
 		{"uiElementMassMatrixDialog", "Mass Matrix"},
 		{"uiElementDampingMatrixDialog", "Damping Matrix"},
-		
 
 		//Settings Dialog
 		{"uiComposersSettingsDialog", "View"},
@@ -336,5 +333,5 @@ public class UiRichLearn extends ListResourceBundle {
 		{"uiModelStiffnessReport", "Model Stiffness Matrix"},
 		{"uiModelEquilibriumReport", "Model Equilibrium"},
 	};
-	
+
 }

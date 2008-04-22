@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.model.learn;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.ListIterator;
 
@@ -39,8 +40,9 @@ import br.ufmg.dees.insane.util.pointValues.PointValues;
  * @author Fernandez, Luiz Henrique & Pitangueira, Roque
  * @since January 2008
  */
-public class ModelValues {
+public class ModelValues implements Serializable {
 
+	private static final long serialVersionUID = 1L;
 	private LearnModel learnModel;
 	private ArrayList<Integer> equationsNumbers;
 	private ArrayList<Boolean> restraints;

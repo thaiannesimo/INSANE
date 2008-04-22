@@ -104,6 +104,6 @@ public class ElementCompleteStiffnessDialog extends LearnDialog {
 	
 	/** {@inheritDoc} */
 	public void showDialog() {
-		this.showDialog("TESTE");
+		this.showDialog("uiElementCompleteStiffnessDialog");
 	}
 }

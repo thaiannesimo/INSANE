@@ -135,6 +135,6 @@ public class ModelCompleteNodalForcesDialog extends LearnDialog {
 	
 	/** {@inheritDoc} */
 	public void showDialog() {
-		this.showDialog("TESTE");
+		this.showDialog("uiModelCompleteNodalForcesDialog");
 	}
 }

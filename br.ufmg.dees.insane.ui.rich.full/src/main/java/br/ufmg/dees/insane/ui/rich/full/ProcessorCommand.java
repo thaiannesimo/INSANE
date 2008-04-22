@@ -44,6 +44,7 @@ import br.ufmg.dees.insane.persistence.StepModel;
 import br.ufmg.dees.insane.solution.Solution;
 import br.ufmg.dees.insane.solution.StaticEquilibriumPath;
 import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
+import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 import br.ufmg.dees.insane.ui.rich.solution.view.ShowConsoleWriter;
 
@@ -101,6 +102,7 @@ public class ProcessorCommand implements Command {
 				} else if (dlg.getProcessorType() == 2) { // INTERACTIVE_PROCESSOR
 					LearnModel learnModel = new LearnModel(femModel);
 					InternalInterfaceLearn learnIntFrame = new InternalInterfaceLearn(learnModel, solution);
+					learnIntFrame.setTitle(((MeshPrepController) intFrame.getController()).getMeshModel().getName());
 					intFrame.getOwner().addInternalFrame(learnIntFrame);
 				}
 

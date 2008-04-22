@@ -24,41 +24,31 @@
  * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
  */
 package br.ufmg.dees.insane.langPack; 
-
+ 
 import java.util.ListResourceBundle; 
  
 /** 
 * Class containig localized settings for package br.dees.ufmg.insane.ui.rich.learn 
 * Default (english) version. 
 * 
-* @author Fernández, Luiz 
+* @author Fernandez, Luiz 
 * @since 06/03/2007 
 */ 
 public class UiRichLearn_pt extends ListResourceBundle { 
- 
+
 	/** {@inheritDoc} */
 	protected Object[][] getContents() { 
 		return CONTENTS; 
 	} 
  
 	static final Object[][] CONTENTS = { 
- 
- 
+	 
+	 
 // **************************************************************************** 
-// 										Menus 
+// 								Menus // ToolBars
 // **************************************************************************** 
- 
-		// Menu Edit 
-		{"uiMenuEdit", "Editar"}, 
-		{"uiItemUndo", "Desfazer"}, 
-		{"uiItemRedo", "Refazer"}, 
-		{"uiItemCut", "Recortar"}, 
-		{"uiItemCopy", "Copiar"}, 
-		{"uiItemPaste", "Colar"}, 
-		{"uiItemSelectAll", "Selecionar Tudo"}, 
-		{"uiItemDelete", "Deletar"}, 
 		 
-		// Menu View 
+		// Menu Zoom 
 		{"uiMenuView", "Zoom"}, 
 		{"uiItemWindow", "Janela"}, 
 		{"uiItemZoomIn", "Mais Zoom"}, 
@@ -67,88 +57,86 @@ public class UiRichLearn_pt extends ListResourceBundle {
 		{"uiItemAll", "Tudo"}, 
 		{"uiItemLastZoom", "Último Zoom"}, 
 		{"uiItemRedraw", "Redesenhar"}, 
-		{"uiItemSettings", "Configurações"}, 
+		 
+		 
+		// Menu Select
+		{"uiMenuSelection", "Selecionar"}, 
+		{"uiItemSelByWindow", "Por Janela"}, 
+		{"uiItemSelAllNodes", "Todos os Nós"}, 
+		{"uiItemSelAllInternalPoints", "Todos os Pontos Internos"}, 
+		{"uiItemSelAllElements", "Todos os Elementos"}, 
+		{"uiItemSelAll", "Selecionar Tudo"}, 
+		{"uiItemRemoveSel", "Deselecionar Tudo"}, 
 		 
 		// Menu Interactive Processor 
 		{"uiMenuInteractiveProc", "Interativo"}, 
+		{"uiItemSolution", "Solução"}, 
+		{"uiItemReport", "Relatorio"}, 
 		 
 		// Menu Equations 
 		{"uiMenuEquations", "Equações"}, 
-		{"uiItemAutoEquations", "Equações Automáticas"}, 
-		{"uiItemShowSelEquations", "Mostrar Equações Selecionadas"}, 
-		{"uiItemNBNEquations", "Equações Nó a Nó"}, 
+		{"uiItemAutoEquations", "Equações Automaticas"}, 
+		{"uiItemNBNEquations", "Equações nó a nó"}, 
 		 
-		// Menu Displacements 
-		{"uiMenuDisplacements", "Deslocamentos"}, 
-		{"uiItemMatricialShape", "Matriz Função de Forma"}, 
-		{"uiItemGetU", "Matriz U"}, 
-		 
-		// Menu Strain X Displacements 
-		{"uiMenuStrainXDisplacements", "Deformação X Deslocamentos"}, 
-		{"uiItemBMatrix", "Matriz B"}, 
-		{"uiItemGetStrain", "Ver Deformação"}, 
-		 
-		// Menu Stress X Strain 
-		{"uiMenuStressXStrain", "Tensão X Deformação"}, 
-		{"uiItemCMatrix", "Matriz C"}, 
-		{"uiItemGetStress", "Ver Tensão"}, 
-		 
-		// Menu Element Equilibrium 
-		{"uiMenuElementEquilibrium", "Equilíbrio do Elemento"}, 
-		{"uiItemElementEquilibrium", "Equilíbrio do Elemento"}, 
-		{"uiItemCompleteStiffness", "Matriz de Rididez"}, 
-		{"uiItemReducedStiffness", "Matriz de Rididez Reduzida"}, 
-		{"uiItemCompleteForces", "Vetor de Forças"}, 
-		{"uiItemReducedForces", "Vetor de Forças Reduzido"}, 
+		// Menu Elements 
+		{"uiMenuElements", "Elementos"}, 
+		{"uiItemMatricialShape", "Funções de Forma"}, 
+		{"uiItemGetU", "Deslocamentos"}, 
+		{"uiItemBMatrix", "Derivadas das Funções de Forma"}, 
+		{"uiItemGetStrain", "Deformações"}, 
+		{"uiItemCMatrix", "Matriz Constitutiva"}, 
+		{"uiItemGetStress", "Tensaõ"}, 
+		{"uiItemCompleteStiffness", "Matriz de Rigidez Completa"}, 
+		{"uiItemReducedStiffness", "Matriz de Rigidez Reduzida"}, 
+		{"uiItemCompleteEquivalentNodalForces", "Forças Nodais Equivalentes"}, 
+		{"uiItemReducedEquivalentNodalForces", "Forças Nodais Equivalentes Reduzidas"}, 
+		{"uiItemCompleteNodalForces", "Forças Nodais"}, 
+		{"uiItemReducedNodalForces", "Forças Nodais Reduzidas"}, 
 		{"uiItemTransformationMatrix", "Matriz de Transformação"}, 
 		{"uiItemLocalStiffness", "Matriz de Rigidez Local"},
+		{"uiItemElementEquilibrium", "Equilibrio do Elemento"}, 
 		
-		// Menu Model Equilibrium 
-		{"uiMenuModelEquilibrium", "Equilíbrio do Modelo"}, 
-		{"uiItemModelEquilibrium", "Equilíbrio do Modelo"}, 
-		{"uiItemModelStiffness", "Matriz de Rigidez"}, 
-		{"uiItemModelReducedStiffness", "Matriz de Rigidez Reduzida"}, 
-		{"uiItemModelForces", "Vetor de Forças"}, 
-		{"uiItemModelReducedForces", "Vetor de Forças Reduzido"}, 
+		// Menu Model 
+		{"uiMenuModel", "Modelo"}, 
+		{"uiItemModelStiffness", "Matriz de Rigidez Completa"}, 
+		{"uiItemModelReducedStiffness", "Matriz de Rigidez Completa Reduzida"}, 
+		{"uiItemModelEquivalentNodalForces", "Forças Nodais Equivalentes"}, 
+		{"uiItemModelEquivalentNodalReducedForces", "Forças Nodais Equivalentes Reduzidas"}, 
 		{"uiItemModelNodalForces", "Forças Nodais"}, 
-		{"uiItemModelReducedNodalForces", "Vetor de Forças Nodais Reduzido"}, 
+		{"uiItemModelReducedNodalForces", "Forças Nodais Reduzidas"}, 
+		{"uiItemModelEquilibrium", "Equilibrio do Modelo"}, 
 		 
-		 // Menu Learn 
-		{"uiLearnToolBar", "Learn"}, 
-		{"uiBtnEquations", "Equações"}, 
-		{"uiBtnElement", "Elemento"}, 
-		{"uiBtnModel", "Modelo"}, 
-		{"uiBtnSolution", "Solução"}, 
-		{"uiBtnHelp", "Ajuda"}, 
-		
 		// Menu Window 
 		{"uiMenuWindow", "Janela"}, 
 		{"uiItemCascade", "Cascata"}, 
 		{"uiItemTile", "Lado a Lado"}, 
 		 
-// **************************************************************************** 
-// 								ToolBars 
-// **************************************************************************** 
-		 
-		 
-		// File ToolBar 
-		{"uiFileToolBar", "Arquivo"}, 
+		// ToolBar File
 		{"uiBtnOpen", "Abrir Modelo"}, 
 		{"uiBtnSave", "Salvar Modelo"}, 
-		{"uiBtnSaveAs", "Salvar Modelo Como"}, 
-		{"uiBtnPrint", "Imprimir"}, 
-		 
-		// Edit ToolBar 
-		{"uiEditToolBar", "Editar"}, 
+		{"uiBtnSaveAs", "Salvar Modelo Como..."}, 
 		{"uiBtnUndo", "Desfazer"}, 
 		{"uiBtnRedo", "Refazer"}, 
-		{"uiBtnCut", "Recortar"}, 
-		{"uiBtnCopy", "Copiar"}, 
-		{"uiBtnPaste", "Colar"}, 
-		{"uiBtnDelete", "Apagar"}, 
+		{"uiBtnSetting", "Configurações"}, 
 		 
-		// Zoom ToolBar 
-		{"uiZoomToolBar", "Zoom"}, 
+		// ToolBar Learn 
+		{"uiBtnHelp", "Ajuda"}, 
+		
+		// ToolBar Natural Coords 
+		{"uiBtnNaturalCoords", "Coordenadas Naturais"}, 
+		
+		// ToolBar Points
+		{"uiBtnAddPoint", "Adicionar Ponto"}, 
+		{"uiBtnRemovePoint", "Remover Ponto"}, 
+		
+		// ToolBar Select
+		{"uiBtnSelPoints", "Selecionar Pontos"}, 
+		{"uiBtnSelElements", "Selecionar Elementos"}, 
+		
+		// ToolBar Load Combination
+		{"uiBtnLoadCombination", "Combinações de Carregamento"}, 
+		
+		// ToolBar Zoom
 		{"uiBtnZoom", "Janela"}, 
 		{"uiBtnZoomIn", "Mais Zoom"}, 
 		{"uiBtnZoomOut", "Menos Zoom"}, 
@@ -157,7 +145,23 @@ public class UiRichLearn_pt extends ListResourceBundle {
 		{"uiBtnZoomPrevious", "Último Zoom"}, 
 		{"uiBtnRedraw", "Redesenhar"}, 
 		 
+		// ToolBar Projection
+		{"uiProjectionXY", "Projeção no Plano XY"},
+		{"uiProjectionYZ", "Projeção no Plano YZ"},
+		{"uiProjectionXZ", "Projeção no Plano XZ"},
+		{"uiIsometricSEView", "Perspectiva SE"},
+		{"uiIsometricSWView", "Perspectiva SW"},
+		{"uiAngIncr", "Angulo de Incremento"},
+		{"uiRotateinXaxis", "Rotacionar em torno de X"},
+		{"uiRotateinYaxis", "Rotacionar em torno de Y"},
+		{"uiRotateinZaxis", "Rotacionar em torno de Z"},
 		
+		// ToolBar View
+		{"uiPan", "Mover Janela"},
+		{"uiScale", "Escala"},
+		{"uiRotatePlaneXY", "Rotacionar em torno do plano XY"},
+		{"uiRotate", "Rotacionar"},
+
 // ****************************************************************************
 //								Commands
 // ****************************************************************************
@@ -337,5 +341,4 @@ public class UiRichLearn_pt extends ListResourceBundle {
 		{"uiModelStiffnessReport", "Matriz de rigidez do modelo"},
 		{"uiModelEquilibriumReport", "Equilíbrio do modelo"},
 	};
-	
 }

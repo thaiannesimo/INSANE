@@ -49,6 +49,7 @@ import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.learn.LearnModel;
 import br.ufmg.dees.insane.solution.SteadyState;
 import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
+import br.ufmg.dees.insane.ui.rich.mesh.controller.MeshPrepController;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
 
 /**
@@ -69,9 +70,9 @@ public class ProcessorDialog extends JDialog implements ActionListener {
 	private JCheckBox chkBin, chkXml;
 	private JRadioButton rdbAuto, rdbInter, rdbRemote;
 	private int processorType = 1;
-	private static final int AUTOMATIC_PROCESSOR = 1;
-	private static final int INTERACTIVE_PROCESSOR = 2;
-	private static final int REMOTE_PROCESSOR = 3;
+	public static final int AUTOMATIC_PROCESSOR = 1;
+	public static final int INTERACTIVE_PROCESSOR = 2;
+	public static final int REMOTE_PROCESSOR = 3;
 	private final ResourceBundle bundle;
 	private final int w;
 	private Container container;
@@ -279,6 +280,7 @@ public class ProcessorDialog extends JDialog implements ActionListener {
     			solution.setAssembler(femAssembler);
     			LearnModel learnModel = new LearnModel(femModel);
 				InternalInterfaceLearn learnIntFrame = new InternalInterfaceLearn(learnModel, solution);
+				learnIntFrame.setTitle(((MeshPrepController) intFrame.getView().getController()).getMeshModel().getName());
 				intFrame.getOwner().addInternalFrame(learnIntFrame);
 			}
     		this.setVisible(false);

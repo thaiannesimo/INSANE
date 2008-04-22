@@ -202,6 +202,8 @@ public class ElementDraw extends Draw {
 	/** {@inheritDoc} */
 	@Override
 	public boolean contains(Point p) {
+		System.out.println("element");
+		System.out.println(shape.npoints);
 		if (shape.npoints < 3) {
 			double xCenter = shape.getBounds().getCenterX();
 			double yCenter = shape.getBounds().getCenterY();

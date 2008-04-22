@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.model.learn;
 
+import java.io.Serializable;
 import java.util.HashMap;
 import java.util.ListIterator;
 
@@ -36,8 +37,9 @@ import br.ufmg.dees.insane.model.femModel.element.Element;
  * @author Fernandez, Luiz Henrique & Pitangueira, Roque
  * @since January 2008
  */
-public class InteractiveData {
+public class InteractiveData implements Serializable {
 	
+	private static final long serialVersionUID = 1L;
 	private LearnModel learnModel;
 	private ModelValues modelValues;
 	private HashMap<Element, ElementValues> elementMap = new HashMap<Element, ElementValues>();

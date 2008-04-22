@@ -113,6 +113,6 @@ public class ElementCompleteNodalForcesDialog extends LearnDialog {
 	
 	/** {@inheritDoc} */
 	public void showDialog() {
-		this.showDialog("TESTE");
+		this.showDialog("uiElementCompleteNodalForcesDialog");
 	}
 }

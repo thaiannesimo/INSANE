@@ -105,6 +105,6 @@ public class BMatrixDialog extends LearnDialog {
 	
 	/** {@inheritDoc} */
 	public void showDialog() {
-		this.showDialog("TESTE");
+		this.showDialog("uiBMatrixDialog");
 	}
 }

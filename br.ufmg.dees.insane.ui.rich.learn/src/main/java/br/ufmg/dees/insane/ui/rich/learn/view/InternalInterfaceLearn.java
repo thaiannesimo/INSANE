@@ -262,11 +262,11 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	private static CmdMenu itemSettings = new CmdMenu();
 	
 	private static JMenu menuSelect = new JMenu();
-	private static CmdMenu itemSelByWindow = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Zoom16.gif")));
+	private static CmdMenu itemSelByWindow = new CmdMenu();
 	private static CmdMenu itemSelAllNodes = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionV16.gif")));
 	private static CmdMenu itemSelAllInternalPoints = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionV16.gif")));
 	private static CmdMenu itemSelAllElements = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionF16.gif")));
-	private static CmdMenu itemSelAll = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomOut16.gif")));
+	private static CmdMenu itemSelAll = new CmdMenu();
 	private static CmdMenu itemRemoveAllSel = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectionClear16.gif")));
 	
 	private static JMenu menuWindow = new JMenu();
@@ -276,39 +276,37 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	private static JMenu menuInteractiveProc = new JMenu();
 
 	private static JMenu menuEquations = new JMenu();
-	private static CmdMenu itemAutoEquations = new CmdMenu();
-	private static CmdMenu itemShowSelEquations = new CmdMenu();
-	private static CmdMenu itemNBNEquations = new CmdMenu();
+	private static CmdMenu itemAutoEquations = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Eq11.gif")));
+	private static CmdMenu itemNBNEquations = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/EqNo.gif")));
 
-	private static JMenu menuDisplacements = new JMenu();
-	private static CmdMenu itemMatricialShape = new CmdMenu();
-	private static CmdMenu itemGetU = new CmdMenu();
-
-	private static JMenu menuStrainXDisplacements = new JMenu();
-	private static CmdMenu itemBMatrix = new CmdMenu();
-	private static CmdMenu itemGetStrain = new CmdMenu();
-
-	private static JMenu menuStressXStrain = new JMenu();
-	private static CmdMenu itemCMatrix = new CmdMenu();
-	private static CmdMenu itemGetStress = new CmdMenu();
-
-	private static JMenu menuElementEquilibrium = new JMenu();
-	private static CmdMenu itemElementEquilibrium = new CmdMenu();
-	private static CmdMenu itemCompleteStiffness = new CmdMenu();
-	private static CmdMenu itemReducedStiffness = new CmdMenu();
-	private static CmdMenu itemCompleteForces = new CmdMenu();
-	private static CmdMenu itemReducedForces = new CmdMenu();
-	private static CmdMenu itemTransformationMatrix = new CmdMenu();
-	private static CmdMenu itemLocalStiffness = new CmdMenu();
-
-	private static JMenu menuModelEquilibrium = new JMenu();
-	private static CmdMenu itemModelStiffness = new CmdMenu();
-	private static CmdMenu itemModelReducedStiffness = new CmdMenu();
-	private static CmdMenu itemModelForces = new CmdMenu();
-	private static CmdMenu itemModelReducedForces = new CmdMenu();
-	private static CmdMenu itemModelNodalForces = new CmdMenu();
-	private static CmdMenu itemModelReducedNodalForces = new CmdMenu();
-	private static CmdMenu itemModelEquilibrium = new CmdMenu();
+	private static JMenu menuElements = new JMenu();
+	private static CmdMenu itemMatricialShape = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/N.png")));
+	private static CmdMenu itemGetU = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/u.png")));
+	private static CmdMenu itemBMatrix = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/B.png")));
+	private static CmdMenu itemGetStrain = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/strain.png")));
+	private static CmdMenu itemCMatrix = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/D.png")));
+	private static CmdMenu itemGetStress = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/stress.png")));
+	private static CmdMenu itemCompleteStiffness = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/elmK.png")));
+	private static CmdMenu itemReducedStiffness = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/elmRedK.png")));
+	private static CmdMenu itemCompleteNodalForces = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/carregNodalElem.png")));
+	private static CmdMenu itemReducedNodalForces = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/carregNodalRedElem.png")));
+	private static CmdMenu itemCompleteEquivalentNodalForces = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/carregNodalEq.png")));
+	private static CmdMenu itemReducedEquivalentNodalForces = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/carregNodalEqRed.png")));
+	private static CmdMenu itemTransformationMatrix = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/T.png")));
+	private static CmdMenu itemLocalStiffness = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/elmLocalK.png")));
+	private static CmdMenu itemElementEquilibrium = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Equil.gif")));
+	
+	private static JMenu menuModel = new JMenu();
+	private static CmdMenu itemModelStiffness = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/modelK.png")));
+	private static CmdMenu itemModelReducedStiffness = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/modelRedK.png")));
+	private static CmdMenu itemModelCompleteNodalForces = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/carregNodalModelo.png")));
+	private static CmdMenu itemModelReducedNodalForces = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/carregNodalRedModelo.png")));
+	private static CmdMenu itemModelCompleteEquivalentNodalForces = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/carregNodalEqModelo.png")));
+	private static CmdMenu itemModelReducedEquivalentNodalForces = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/carregNodalEqModeloRed.png")));
+	private static CmdMenu itemModelEquilibrium = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/EquilM1.gif")));
+	
+	private static CmdMenu itemSolution = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Solve16.gif")));
+	private static CmdMenu itemReport = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Report16.gif")));
 
 	//	****************************************************************************
 	//									ToolBars 
@@ -376,7 +374,6 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	
 	private static JToolBar toolBarEquations = new JToolBar();
 	private static CmdButton btnAutoEquations = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Eq11.gif")));
-	private static CmdButton btnShowSelEquations = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/EqSel.gif")));
 	private static CmdButton btnNBNEquations = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/EqNo.gif")));
 
 	private static JToolBar toolBarDisplacements = new JToolBar();
@@ -548,103 +545,127 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		itemLastZoom.setText(bundle.getString("uiItemLastZoom"));
 		itemRedraw.setText(bundle.getString("uiItemRedraw"));
 		itemSettings.setText(bundle.getString("uiItemSettings"));
-
+		
+		menuSelect.setText(bundle.getString("uiMenuSelection"));
+		itemSelByWindow.setText(bundle.getString("uiItemSelByWindow"));
+		itemSelAllNodes.setText(bundle.getString("uiItemSelAllNodes"));
+		itemSelAllInternalPoints.setText(bundle.getString("uiItemSelAllInternalPoints"));
+		itemSelAllElements.setText(bundle.getString("uiItemSelAllElements"));
+		itemSelAll.setText(bundle.getString("uiItemSelAll"));
+		itemRemoveAllSel.setText(bundle.getString("uiItemRemoveSel"));
+		
 		menuInteractiveProc.setText(bundle.getString("uiMenuInteractiveProc"));
-
+		itemSolution.setText(bundle.getString("uiItemSolution"));
+		itemReport.setText(bundle.getString("uiItemReport"));
+		
 		menuEquations.setText(bundle.getString("uiMenuEquations"));
 		itemAutoEquations.setText(bundle.getString("uiItemAutoEquations"));
-		itemShowSelEquations.setText(bundle.getString("uiItemShowSelEquations"));
 		itemNBNEquations.setText(bundle.getString("uiItemNBNEquations"));
-
-		menuDisplacements.setText(bundle.getString("uiMenuDisplacements"));
+		
+		menuElements.setText(bundle.getString("uiMenuElements"));
 		itemMatricialShape.setText(bundle.getString("uiItemMatricialShape"));
 		itemGetU.setText(bundle.getString("uiItemGetU"));
-
-		menuStrainXDisplacements.setText(bundle.getString("uiMenuStrainXDisplacements"));
 		itemBMatrix.setText(bundle.getString("uiItemBMatrix"));
 		itemGetStrain.setText(bundle.getString("uiItemGetStrain"));
-
-		menuStressXStrain.setText(bundle.getString("uiMenuStressXStrain"));
 		itemCMatrix.setText(bundle.getString("uiItemCMatrix"));
 		itemGetStress.setText(bundle.getString("uiItemGetStress"));
-
-		menuElementEquilibrium.setText(bundle.getString("uiMenuElementEquilibrium"));
-		itemElementEquilibrium.setText(bundle.getString("uiItemElementEquilibrium"));
 		itemCompleteStiffness.setText(bundle.getString("uiItemCompleteStiffness"));
 		itemReducedStiffness.setText(bundle.getString("uiItemReducedStiffness"));
-		itemCompleteForces.setText(bundle.getString("uiItemCompleteForces"));
-		itemReducedForces.setText(bundle.getString("uiItemReducedForces"));
+		itemCompleteNodalForces.setText(bundle.getString("uiItemCompleteNodalForces"));
+		itemReducedNodalForces.setText(bundle.getString("uiItemReducedNodalForces"));
+		itemCompleteEquivalentNodalForces.setText(bundle.getString("uiItemCompleteEquivalentNodalForces"));
+		itemReducedEquivalentNodalForces.setText(bundle.getString("uiItemReducedEquivalentNodalForces"));
 		itemTransformationMatrix.setText(bundle.getString("uiItemTransformationMatrix"));
 		itemLocalStiffness.setText(bundle.getString("uiItemLocalStiffness"));
-
-		menuModelEquilibrium.setText(bundle.getString("uiMenuModelEquilibrium"));
-		itemModelEquilibrium.setText(bundle.getString("uiItemModelEquilibrium"));
+		itemElementEquilibrium.setText(bundle.getString("uiItemElementEquilibrium"));
+		
+		menuModel.setText(bundle.getString("uiMenuModel"));
 		itemModelStiffness.setText(bundle.getString("uiItemModelStiffness"));
 		itemModelReducedStiffness.setText(bundle.getString("uiItemModelReducedStiffness"));
-		itemModelForces.setText(bundle.getString("uiItemModelForces"));
-		itemModelReducedForces.setText(bundle.getString("uiItemModelReducedForces"));
-		itemModelNodalForces.setText(bundle.getString("uiItemModelNodalForces"));
+		itemModelCompleteNodalForces.setText(bundle.getString("uiItemModelNodalForces"));
 		itemModelReducedNodalForces.setText(bundle.getString("uiItemModelReducedNodalForces"));
-
+		itemModelCompleteEquivalentNodalForces.setText(bundle.getString("uiItemModelEquivalentNodalForces"));
+		itemModelReducedEquivalentNodalForces.setText(bundle.getString("uiItemModelEquivalentNodalReducedForces"));
+		itemModelEquilibrium.setText(bundle.getString("uiItemModelEquilibrium"));
+		
 		menuWindow.setText(bundle.getString("uiMenuWindow"));
 		itemCascade.setText(bundle.getString("uiItemCascade"));
 		itemTile.setText(bundle.getString("uiItemTile"));
 
-		toolBarFile.setName(bundle.getString("uiFileToolBar"));
 		btnOpen.setToolTipText(bundle.getString("uiBtnOpen"));
 		btnSave.setToolTipText(bundle.getString("uiBtnSave"));
 		btnSaveAs.setToolTipText(bundle.getString("uiBtnSaveAs"));
 		btnUndo.setToolTipText(bundle.getString("uiBtnUndo"));
 		btnRedo.setToolTipText(bundle.getString("uiBtnRedo"));
-
-		toolBarZoom.setName(bundle.getString("uiZoomToolBar"));
+		btnSettings.setToolTipText(bundle.getString("uiBtnSetting"));
+		
+		btnEquations.setToolTipText(bundle.getString("uiMenuEquations"));
+		btnElement.setToolTipText(bundle.getString("uiMenuElements"));
+		btnModel.setToolTipText(bundle.getString("uiMenuModel"));
+		btnSolution.setToolTipText(bundle.getString("uiItemSolution"));
+		btnReport.setToolTipText(bundle.getString("uiItemReport"));
+		btnHelp.setToolTipText(bundle.getString("uiBtnHelp"));
+		
+		btnNaturalCoords.setToolTipText(bundle.getString("uiBtnNaturalCoords"));
+		
+		btnAddPoints.setToolTipText(bundle.getString("uiBtnAddPoint"));
+		btnRemovePoints.setToolTipText(bundle.getString("uiBtnRemovePoint"));
+		
+		btnSelectPoints.setToolTipText(bundle.getString("uiBtnSelPoints"));
+		btnSelectElements.setToolTipText(bundle.getString("uiBtnSelElements"));
+		btnRemoveSelection.setToolTipText(bundle.getString("uiItemRemoveSel"));
+		
+		btnLoadCombination.setToolTipText(bundle.getString("uiBtnLoadCombination"));
+		
+		btnAutoEquations.setToolTipText(bundle.getString("uiItemAutoEquations"));
+		btnNBNEquations.setToolTipText(bundle.getString("uiItemNBNEquations"));
+		
+		btnMatricialShape.setToolTipText(bundle.getString("uiItemMatricialShape"));
+		btnGetU.setToolTipText(bundle.getString("uiItemGetU"));
+		btnBMatrix.setToolTipText(bundle.getString("uiItemBMatrix"));
+		btnGetStrain.setToolTipText(bundle.getString("uiItemGetStrain"));
+		btnCMatrix.setToolTipText(bundle.getString("uiItemCMatrix"));
+		btnGetStress.setToolTipText(bundle.getString("uiItemGetStress"));
+		btnCompleteStiffness.setToolTipText(bundle.getString("uiItemCompleteStiffness"));
+		btnReducedStiffness.setToolTipText(bundle.getString("uiItemReducedStiffness"));
+		btnCompleteNodalForces.setToolTipText(bundle.getString("uiItemCompleteNodalForces"));
+		btnReducedNodalForces.setToolTipText(bundle.getString("uiItemReducedNodalForces"));
+		btnCompleteEquivalentNodalForces.setToolTipText(bundle.getString("uiItemCompleteEquivalentNodalForces"));
+		btnReducedEquivalentNodalForces.setToolTipText(bundle.getString("uiItemReducedEquivalentNodalForces"));
+		btnGetTransformationMatrix.setToolTipText(bundle.getString("uiItemTransformationMatrix"));
+		btnLocalStiffness.setToolTipText(bundle.getString("uiItemLocalStiffness"));
+		btnElementEquilibrium.setToolTipText(bundle.getString("uiItemElementEquilibrium"));
+		
+		btnModelStiffness.setToolTipText(bundle.getString("uiItemModelStiffness"));
+		btnModelReducedStiffness.setToolTipText(bundle.getString("uiItemModelReducedStiffness"));
+		btnModelNodalForces.setToolTipText(bundle.getString("uiItemModelNodalForces"));
+		btnModelReducedNodalForces.setToolTipText(bundle.getString("uiItemModelReducedNodalForces"));
+		btnModelForces.setToolTipText(bundle.getString("uiItemModelEquivalentNodalForces"));
+		btnModelReducedForces.setToolTipText(bundle.getString("uiItemModelEquivalentNodalReducedForces"));
+		btnModelEquilibrium.setToolTipText(bundle.getString("uiItemModelEquilibrium"));
+		
+		btnRedraw.setToolTipText(bundle.getString("uiBtnRedraw"));
 		btnZoom.setToolTipText(bundle.getString("uiBtnZoom"));
 		btnZoomIn.setToolTipText(bundle.getString("uiBtnZoomIn"));
 		btnZoomOut.setToolTipText(bundle.getString("uiBtnZoomOut"));
 		btnZoomAll.setToolTipText(bundle.getString("uiBtnZoomAll"));
 		btnFit.setToolTipText(bundle.getString("uiBtnFit"));
 		btnZoomPrevious.setToolTipText(bundle.getString("uiBtnZoomPrevious"));
-		btnRedraw.setToolTipText(bundle.getString("uiBtnRedraw"));
+		
+		btnXY.setToolTipText(bundle.getString("uiProjectionXY"));
+		btnYZ.setToolTipText(bundle.getString("uiProjectionYZ"));
+		btnXZ.setToolTipText(bundle.getString("uiProjectionXZ"));
+		btnIsoSE.setToolTipText(bundle.getString("uiIsometricSWView"));
+		btnIsoSW.setToolTipText(bundle.getString("uiIsometricSWView"));
+		angIncrField.setToolTipText(bundle.getString("uiAngIncr"));
+		btnRotationX.setToolTipText(bundle.getString("uiRotateinXaxis"));
+		btnRotationY.setToolTipText(bundle.getString("uiRotateinYaxis"));
+		btnRotationZ.setToolTipText(bundle.getString("uiRotateinZaxis"));
 
-		toolBarLearn.setName(bundle.getString("uiLearnToolBar"));
-		btnEquations.setToolTipText(bundle.getString("uiBtnEquations"));
-		btnElement.setToolTipText(bundle.getString("uiBtnElement"));
-		btnModel.setToolTipText(bundle.getString("uiBtnModel"));
-		btnSolution.setToolTipText(bundle.getString("uiBtnSolution"));
-		btnHelp.setToolTipText(bundle.getString("uiBtnHelp"));
-
-		toolBarEquations.setName(bundle.getString("uiMenuEquations"));
-		btnAutoEquations.setToolTipText(bundle.getString("uiItemAutoEquations"));
-		btnShowSelEquations.setToolTipText(bundle.getString("uiItemShowSelEquations"));
-		btnNBNEquations.setToolTipText(bundle.getString("uiItemNBNEquations"));
-
-		toolBarDisplacements.setName(bundle.getString("uiMenuDisplacements"));
-		btnMatricialShape.setToolTipText(bundle.getString("uiItemMatricialShape"));
-		btnGetU.setToolTipText(bundle.getString("uiItemGetU"));
-
-		toolBarStrainXDisplacements.setName(bundle.getString("uiMenuStrainXDisplacements"));
-		btnBMatrix.setToolTipText(bundle.getString("uiItemBMatrix"));
-		btnGetStrain.setToolTipText(bundle.getString("uiItemGetStrain"));
-
-		toolBarStressXStrain.setName(bundle.getString("uiMenuStressXStrain"));
-		btnCMatrix.setToolTipText(bundle.getString("uiItemCMatrix"));
-		btnGetStress.setToolTipText(bundle.getString("uiItemGetStress"));
-
-		toolBarElementEquilibrium.setName(bundle.getString("uiMenuElementEquilibrium"));
-		btnElementEquilibrium.setToolTipText(bundle.getString("uiItemElementEquilibrium"));
-		btnCompleteStiffness.setToolTipText(bundle.getString("uiItemCompleteStiffness"));
-		btnReducedStiffness.setToolTipText(bundle.getString("uiItemReducedStiffness"));
-		btnGetTransformationMatrix.setToolTipText(bundle.getString("uiItemTransformationMatrix"));
-		btnLocalStiffness.setToolTipText(bundle.getString("uiItemLocalStiffness"));
-
-		toolBarModelEquilibrium.setName(bundle.getString("uiMenuModelEquilibrium"));
-		btnModelEquilibrium.setToolTipText(bundle.getString("uiItemModelEquilibrium"));
-		btnModelStiffness.setToolTipText(bundle.getString("uiItemModelStiffness"));
-		btnModelReducedStiffness.setToolTipText(bundle.getString("uiItemModelReducedStiffness"));
-		btnModelForces.setToolTipText(bundle.getString("uiItemModelForces"));
-		btnModelReducedForces.setToolTipText(bundle.getString("uiItemModelReducedForces"));
-		btnModelNodalForces.setToolTipText(bundle.getString("uiItemModelNodalForces"));
-		btnModelReducedNodalForces.setToolTipText(bundle.getString("uiItemModelReducedNodalForces"));
+		btnMove.setToolTipText(bundle.getString("uiPan"));
+		btnScale.setToolTipText(bundle.getString("uiScale"));
+		btnSpin.setToolTipText(bundle.getString("uiRotatePlaneXY"));
+		btnRotation.setToolTipText(bundle.getString("uiRotate"));
 	}
 
 	/** Returns the properties.
@@ -852,16 +873,20 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 
 		menuInteractiveProc.add(getMenuEquations());
 
-		menuInteractiveProc.add(getMenuDisplacements());
+		menuInteractiveProc.add(getMenuElements());
 
-		menuInteractiveProc.add(getMenuStrainXDisplacements());
-
-		menuInteractiveProc.add(getMenuStressXStrain());
-
-		menuInteractiveProc.add(getMenuElementEquilibrium());
-
-		menuInteractiveProc.add(getMenuModelEquilibrium());
-
+		menuInteractiveProc.add(getMenuModel());
+		
+		menuInteractiveProc.add(itemSolution);
+		itemSolution.setCommand(solutionCmd);
+		itemSolution.removeListeners();
+		itemSolution.addActionListener(this);
+		
+		menuInteractiveProc.add(itemReport);
+		itemReport.setCommand(reportCmd);
+		itemReport.removeListeners();
+		itemReport.addActionListener(this);
+		
 		return menuInteractiveProc;
 	}
 
@@ -889,7 +914,8 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	 */
 	private JMenu getMenuEquations() {
 		menuEquations.removeAll();
-
+		menuEquations.setIcon(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Eq11.gif")));
+		
 		menuEquations.add(itemAutoEquations);
 		itemAutoEquations.setCommand(automaticEquationsCmd);
 		itemAutoEquations.removeListeners();
@@ -903,146 +929,133 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		return menuEquations;
 	}
 
-	/** Makes the Displacements menu with its components. 
-	 * @return menuDisplacements Menu Displacements
+	/** Makes the elements menu with its components. 
+	 * @return menuElements Menu elements
 	 */
-	private JMenu getMenuDisplacements() {
-		menuDisplacements.removeAll();
-
-		menuDisplacements.add(itemMatricialShape);
+	private JMenu getMenuElements() {
+		menuElements.removeAll();
+		menuElements.setIcon(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Elemento16.gif")));
+		
+		menuElements.add(itemMatricialShape);
 		itemMatricialShape.setCommand(matricialShapeCmd);
 		itemMatricialShape.removeListeners();
 		itemMatricialShape.addActionListener(this);
 
-		menuDisplacements.add(itemGetU);
+		menuElements.add(itemGetU);
 		itemGetU.setCommand(uCmd);
 		itemGetU.removeListeners();
 		itemGetU.addActionListener(this);
-
-		return menuDisplacements;
-	}
-
-	/** Makes the Strain X Displacements menu with its components. 
-	 * @return menuStrainXDisplacements Menu Strain X Displacements
-	 */
-	private JMenu getMenuStrainXDisplacements() {
-		menuStrainXDisplacements.removeAll();
-
-		menuStrainXDisplacements.add(itemBMatrix);
+		
+		menuElements.add(itemBMatrix);
 		itemBMatrix.setCommand(bMatrixCmd);
 		itemBMatrix.removeListeners();
 		itemBMatrix.addActionListener(this);
 
-		menuStrainXDisplacements.add(itemGetStrain);
+		menuElements.add(itemGetStrain);
 		itemGetStrain.setCommand(strainCmd);
 		itemGetStrain.removeListeners();
 		itemGetStrain.addActionListener(this);
-
-		return menuStrainXDisplacements;
-	}
-
-	/** Makes the Stress X Strain menu with its components. 
-	 * @return menuStressXStrain Menu Stress X Strain
-	 */
-	private JMenu getMenuStressXStrain() {
-		menuStressXStrain.removeAll();
-
-		menuStressXStrain.add(itemCMatrix);
+		
+		menuElements.add(itemCMatrix);
 		itemCMatrix.setCommand(dMatrixCmd);
 		itemCMatrix.removeListeners();
 		itemCMatrix.addActionListener(this);
 
-		menuStressXStrain.add(itemGetStress);
+		menuElements.add(itemGetStress);
 		itemGetStress.setCommand(stressCmd);
 		itemGetStress.removeListeners();
 		itemGetStress.addActionListener(this);
-
-		return menuStressXStrain;
-	}
-
-	/** Makes the Element Equilibrium menu with its components. 
-	 * @return menuElementEquilibrium Menu Element Equilibrium
-	 */
-	private JMenu getMenuElementEquilibrium() {
-		menuElementEquilibrium.removeAll();
-
-		menuElementEquilibrium.add(itemElementEquilibrium);
-		itemElementEquilibrium.setCommand(elementEquilibriumCmd);
-		itemElementEquilibrium.removeListeners();
-		itemElementEquilibrium.addActionListener(this);
-
-		menuElementEquilibrium.add(itemCompleteStiffness);
+		
+		menuElements.add(itemCompleteStiffness);
 		itemCompleteStiffness.setCommand(elementCompleteStiffnessCmd);
 		itemCompleteStiffness.removeListeners();
 		itemCompleteStiffness.addActionListener(this);
 
-		menuElementEquilibrium.add(itemReducedStiffness);
+		menuElements.add(itemReducedStiffness);
 		itemReducedStiffness.setCommand(elementReducedStiffnessCmd);
 		itemReducedStiffness.removeListeners();
 		itemReducedStiffness.addActionListener(this);
+		
+		menuElements.add(itemCompleteEquivalentNodalForces);
+		itemCompleteEquivalentNodalForces.setCommand(elementCompleteEquivalentNodalForcesCmd);
+		itemCompleteEquivalentNodalForces.removeListeners();
+		itemCompleteEquivalentNodalForces.addActionListener(this);
 
-		menuElementEquilibrium.addSeparator();
+		menuElements.add(itemReducedEquivalentNodalForces);
+		itemReducedEquivalentNodalForces.setCommand(elementReducedEquivalentNodalForcesCmd);
+		itemReducedEquivalentNodalForces.removeListeners();
+		itemReducedEquivalentNodalForces.addActionListener(this);
+		
+		menuElements.add(itemCompleteNodalForces);
+		itemCompleteNodalForces.setCommand(elementCompleteNodalForcesCmd);
+		itemCompleteNodalForces.removeListeners();
+		itemCompleteNodalForces.addActionListener(this);
 
-		menuElementEquilibrium.add(itemTransformationMatrix);
+		menuElements.add(itemReducedNodalForces);
+		itemReducedNodalForces.setCommand(elementReducedNodalForcesCmd);
+		itemReducedNodalForces.removeListeners();
+		itemReducedNodalForces.addActionListener(this);
+		
+		menuElements.add(itemTransformationMatrix);
 		itemTransformationMatrix.setCommand(frameElementTransformationMatrixCmd);
 		itemTransformationMatrix.removeListeners();
 		itemTransformationMatrix.addActionListener(this);
 
-		menuElementEquilibrium.add(itemLocalStiffness);
+		menuElements.add(itemLocalStiffness);
 		itemLocalStiffness.setCommand(frameElementLocalStiffnessCmd);
 		itemLocalStiffness.removeListeners();
 		itemLocalStiffness.addActionListener(this);
+		
+		menuElements.add(itemElementEquilibrium);
+		itemElementEquilibrium.setCommand(elementEquilibriumCmd);
+		itemElementEquilibrium.removeListeners();
+		itemElementEquilibrium.addActionListener(this);
 
-		if (!(learnModel.getFemModel().getElementsList().get(0) instanceof FrameElement)) {
-			itemTransformationMatrix.setEnabled(false);
-			itemLocalStiffness.setEnabled(false);
-		}
-
-		return menuElementEquilibrium;
+		return menuElements;
 	}
 
-	/** Makes the Model Equilibrium menu with its components. 
-	 * @return menuModelEquilibrium Menu Model Equilibrium
+	/** Makes the Model menu with its components. 
+	 * @return menuModel Menu Model
 	 */
-	private JMenu getMenuModelEquilibrium() {
-		menuModelEquilibrium.removeAll();
-
-		menuModelEquilibrium.add(itemModelEquilibrium);
-		itemModelEquilibrium.setCommand(modelEquilibriumCmd);
-		itemModelEquilibrium.removeListeners();
-		itemModelEquilibrium.addActionListener(this);
-
-		menuModelEquilibrium.add(itemModelStiffness);
+	private JMenu getMenuModel() {
+		menuModel.removeAll();
+		menuModel.setIcon(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Modelo16.gif")));
+		menuModel.add(itemModelStiffness);
 		itemModelStiffness.setCommand(modelCompleteStiffnessCmd);
 		itemModelStiffness.removeListeners();
 		itemModelStiffness.addActionListener(this);
 
-		menuModelEquilibrium.add(itemModelReducedStiffness);
+		menuModel.add(itemModelReducedStiffness);
 		itemModelReducedStiffness.setCommand(modelReducedStiffnessCmd);
 		itemModelReducedStiffness.removeListeners();
 		itemModelReducedStiffness.addActionListener(this);
+		
+		menuModel.add(itemModelCompleteEquivalentNodalForces);
+		itemModelCompleteEquivalentNodalForces.setCommand(modelCompleteNodalForcesCmd);
+		itemModelCompleteEquivalentNodalForces.removeListeners();
+		itemModelCompleteEquivalentNodalForces.addActionListener(this);
 
-		menuModelEquilibrium.add(itemModelForces);
-		itemModelForces.setCommand(modelCompleteForcesCmd);
-		itemModelForces.removeListeners();
-		itemModelForces.addActionListener(this);
+		menuModel.add(itemModelReducedEquivalentNodalForces);
+		itemModelReducedEquivalentNodalForces.setCommand(modelReducedNodalForcesCmd);
+		itemModelReducedEquivalentNodalForces.removeListeners();
+		itemModelReducedEquivalentNodalForces.addActionListener(this);
 
-		menuModelEquilibrium.add(itemModelReducedForces);
-		itemModelReducedForces.setCommand(modelReducedForcesCmd);
-		itemModelReducedForces.removeListeners();
-		itemModelReducedForces.addActionListener(this);
+		menuModel.add(itemModelCompleteNodalForces);
+		itemModelCompleteNodalForces.setCommand(modelCompleteForcesCmd);
+		itemModelCompleteNodalForces.removeListeners();
+		itemModelCompleteNodalForces.addActionListener(this);
 
-		menuModelEquilibrium.add(itemModelNodalForces);
-		itemModelNodalForces.setCommand(modelCompleteNodalForcesCmd);
-		itemModelNodalForces.removeListeners();
-		itemModelNodalForces.addActionListener(this);
-
-		menuModelEquilibrium.add(itemModelReducedNodalForces);
-		itemModelReducedNodalForces.setCommand(modelReducedNodalForcesCmd);
+		menuModel.add(itemModelReducedNodalForces);
+		itemModelReducedNodalForces.setCommand(modelReducedForcesCmd);
 		itemModelReducedNodalForces.removeListeners();
 		itemModelReducedNodalForces.addActionListener(this);
+		
+		menuModel.add(itemModelEquilibrium);
+		itemModelEquilibrium.setCommand(modelEquilibriumCmd);
+		itemModelEquilibrium.removeListeners();
+		itemModelEquilibrium.addActionListener(this);
 
-		return menuModelEquilibrium;
+		return menuModel;
 	}
 
 	//	****************************************************************************
@@ -1494,16 +1507,6 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		btnReducedStiffness.removeListeners();
 		btnReducedStiffness.addActionListener(this);
 
-		toolBarElementEquilibrium.add(btnCompleteNodalForces);
-		btnCompleteNodalForces.setCommand(elementCompleteNodalForcesCmd);
-		btnCompleteNodalForces.removeListeners();
-		btnCompleteNodalForces.addActionListener(this);
-
-		toolBarElementEquilibrium.add(btnReducedNodalForces);
-		btnReducedNodalForces.setCommand(elementReducedNodalForcesCmd);
-		btnReducedNodalForces.removeListeners();
-		btnReducedNodalForces.addActionListener(this);
-
 		toolBarElementEquilibrium.add(btnCompleteEquivalentNodalForces);
 		btnCompleteEquivalentNodalForces.setCommand(elementCompleteEquivalentNodalForcesCmd);
 		btnCompleteEquivalentNodalForces.removeListeners();
@@ -1514,15 +1517,25 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		btnReducedEquivalentNodalForces.removeListeners();
 		btnReducedEquivalentNodalForces.addActionListener(this);
 
-		toolBarElementEquilibrium.add(btnLocalStiffness);
-		btnLocalStiffness.setCommand(frameElementLocalStiffnessCmd);
-		btnLocalStiffness.removeListeners();
-		btnLocalStiffness.addActionListener(this);
+		toolBarElementEquilibrium.add(btnCompleteNodalForces);
+		btnCompleteNodalForces.setCommand(elementCompleteNodalForcesCmd);
+		btnCompleteNodalForces.removeListeners();
+		btnCompleteNodalForces.addActionListener(this);
 
+		toolBarElementEquilibrium.add(btnReducedNodalForces);
+		btnReducedNodalForces.setCommand(elementReducedNodalForcesCmd);
+		btnReducedNodalForces.removeListeners();
+		btnReducedNodalForces.addActionListener(this);
+		
 		toolBarElementEquilibrium.add(btnGetTransformationMatrix);
 		btnGetTransformationMatrix.setCommand(frameElementTransformationMatrixCmd);
 		btnGetTransformationMatrix.removeListeners();
 		btnGetTransformationMatrix.addActionListener(this);
+		
+		toolBarElementEquilibrium.add(btnLocalStiffness);
+		btnLocalStiffness.setCommand(frameElementLocalStiffnessCmd);
+		btnLocalStiffness.removeListeners();
+		btnLocalStiffness.addActionListener(this);
 
 		if (!(learnModel.getFemModel().getElementsList().get(0) instanceof FrameElement)) {
 			btnGetTransformationMatrix.setEnabled(false);
