@@ -397,4 +397,17 @@ public class PlaneStrain extends Plane implements Serializable {
 		mat.setElement(3, 2, a.getElement(2));
 		return mat;
 	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getSymmetrizationOperator() {
+		IMatrix t = new IMatrix(9, 4);
+		t.setZero();
+		t.setElement(0, 0, 1.0);
+		t.setElement(1, 2, 0.5);
+		t.setElement(3, 2, 0.5);
+		t.setElement(4, 1, 1.0);
+		t.setElement(8, 3, 1.0);
+		return t;
+	}
 }

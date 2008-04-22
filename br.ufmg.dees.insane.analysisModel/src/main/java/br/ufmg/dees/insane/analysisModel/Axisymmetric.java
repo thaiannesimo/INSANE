@@ -531,5 +531,18 @@ public class Axisymmetric extends Plane implements Serializable {
 		
 		return mat;
 	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getSymmetrizationOperator() {
+		IMatrix t = new IMatrix(9, 4);
+		t.setZero();
+		t.setElement(0, 0, 1.0);
+		t.setElement(1, 3, 0.5);
+		t.setElement(3, 3, 0.5);
+		t.setElement(4, 1, 1.0);
+		t.setElement(8, 2, 1.0);
+		return t;
+	}
 
 }

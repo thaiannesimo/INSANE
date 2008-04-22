@@ -47,21 +47,21 @@ public class Ozbolt extends MicroplaneNonLinearMaterial {
 	/**
 	 * Constructs a material used in the microplane constitutive model and sets its type to "Ozbolt",
 	 * its elasticity modulus to elast, its poisson ratio to nu and empirical constants of the material.
-	 * @param elast elast
-	 * @param nu nu
-	 * @param a1 a1
-	 * @param p1 p1
-	 * @param a a
-	 * @param b b
-	 * @param p p
-	 * @param q q
-	 * @param a2 a2
-	 * @param p2 p2
-	 * @param a3 a3
-	 * @param p3 p3
-	 * @param etaO eta0
-	 * @param ka ka
-	 * @param a30 a30
+	 * @param elast The modulus of elasticity of this Material.
+	 * @param nu The modulus of Poisson of this Material.
+	 * @param a1 Parameter of the volumetric and deviatoric laws in tension.
+	 * @param p1 Parameter of the volumetric and deviatoric laws in tension.
+	 * @param a Parameter of the volumetric law in compression.
+	 * @param b Parameter of the volumetric law in compression.
+	 * @param p Parameter of the volumetric law in compression.
+	 * @param q Parameter of the volumetric law in compression.
+	 * @param a2 Parameter of the deviatoric law in compression.
+	 * @param p2 Parameter of the deviatoric law in compression.
+	 * @param a3 Parameter of the tangential law in tension and compression.
+	 * @param p3 Parameter of the tangential law in tension and compression.
+	 * @param etaO Parameter used to define the deviatoric and tangential initial elasticity modulus.
+	 * @param ka Parameter of the tangential law.
+	 * @param a30 Parameter of the tangential law.
 	 */
 	public Ozbolt(double elast, double nu, double a1, double p1, double a, double b, double p, double q, double a2, double p2, double a3, double p3, double etaO, double ka, double a30) {
 		super();

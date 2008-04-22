@@ -392,5 +392,11 @@ public interface AnalysisModel {
 	 */
 	public IVector getPrincipalDualInternalVariables(IVector s);
 	
+	/** 
+	 * Returns the matrix that transform a fourth order tensor to a symmetric matrix 6 x 6.
+	 * @return the matrix that transform a fourth order tensor to a symmetric matrix 6 x 6. 
+	 */
+	public IMatrix getSymmetrizationOperator();
+	
 	
 }

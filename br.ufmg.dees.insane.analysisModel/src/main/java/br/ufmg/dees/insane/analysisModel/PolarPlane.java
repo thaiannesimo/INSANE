@@ -229,4 +229,10 @@ public abstract class PolarPlane implements AnalysisModel {
 		return null;
 	}
 	
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getSymmetrizationOperator() {
+		return null;
+	}
+	
 }

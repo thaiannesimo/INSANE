@@ -25,6 +25,9 @@
  */
 package br.ufmg.dees.insane.continuousPointModel;
 
+import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+
+
 
 /** 
  * A class representing MicroplanePointModel.
@@ -52,7 +55,7 @@ public class MicroplanePointModelOzbolt extends MicroplanePointModel {
 	public int getNumberOfDualInternalVariables() {
 		return 4;
 	}
-	
+
 	/** {@inheritDoc} */ 
 	@Override
 	public String[] getInternalVariablesLabels() {
@@ -68,11 +71,28 @@ public class MicroplanePointModelOzbolt extends MicroplanePointModel {
 		String[] tlabels =  {"\u03c3vol", "\u03c3dev", "\u03c3tanM", "\u03c3tanL"};
 		return tlabels;
 	}
-	
+
 	/** {@inheritDoc} */ 
 	@Override
 	public String getLabel() {
 		return "MicroplanePointModelOzbolt";
 	}
-
+	
+	/** 
+	 * Returns the deviatoric projection vector.
+	 * @param normal A vector representing the normal to microplane.
+	 * @return The deviatoric projection vector.
+	 */
+	public IVector getDevInternalVariableOperator(IVector normal) {
+		IVector d = new IVector(6);
+		d.setElement(0, normal.getElement(0) * normal.getElement(0) - 1.0 / 3.0); //s11
+		d.setElement(1, normal.getElement(1) * normal.getElement(1) - 1.0 / 3.0); //s22
+		d.setElement(2, normal.getElement(2) * normal.getElement(2) - 1.0 / 3.0); //s33
+		d.setElement(3, normal.getElement(0) * normal.getElement(1)); //s12
+		d.setElement(4, normal.getElement(0) * normal.getElement(2)); //s13
+		d.setElement(5, normal.getElement(1) * normal.getElement(2)); //s23
+		return d;
 	}
+	
+
+}

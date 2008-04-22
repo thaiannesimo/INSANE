@@ -770,4 +770,21 @@ public class Solid implements AnalysisModel, Serializable {
 		
 	}
 	
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getSymmetrizationOperator() {
+		IMatrix t = new IMatrix(9, 6);
+		t.setZero();
+		t.setElement(0, 0, 1.0);
+		t.setElement(1, 3, 0.5);
+		t.setElement(2, 4, 0.5);
+		t.setElement(3, 3, 0.5);
+		t.setElement(4, 1, 1.0);
+		t.setElement(5, 5, 0.5);
+		t.setElement(6, 4, 0.5);
+		t.setElement(7, 5, 0.5);
+		t.setElement(8, 2, 1.0);
+		return t;
+	}
+	
 }

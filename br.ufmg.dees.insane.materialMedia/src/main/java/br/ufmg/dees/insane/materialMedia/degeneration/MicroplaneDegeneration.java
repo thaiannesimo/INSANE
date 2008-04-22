@@ -178,5 +178,50 @@ public abstract class MicroplaneDegeneration extends Degeneration {
 		GeometricProperties gp = new PrescribedGeometricProperties(properties);
 		return gp;
 	}
+	
+	/** 
+	 * Returns the fourth order identity tensor.
+	 * @return Returns the fourth order identity tensor.
+	 */
+	public IMatrix tensorIdentitySimmetric() {
+		IMatrix tensor = new IMatrix(9, 9);
+		tensor.setZero();
+		tensor.setElement(0, 0, 1.0);
+		tensor.setElement(0, 4, 0.5);
+		tensor.setElement(0, 8, 0.5);
+		tensor.setElement(1, 3, 0.5);
+		tensor.setElement(2, 6, 0.5);
+		tensor.setElement(3, 1, 0.5);
+		tensor.setElement(4, 0, 0.5);
+		tensor.setElement(4, 4, 1.0);
+		tensor.setElement(4, 8, 0.5);
+		tensor.setElement(5, 7, 0.5);
+		tensor.setElement(6, 2, 0.5);
+		tensor.setElement(7, 5, 0.5);
+		tensor.setElement(8, 0, 0.5);
+		tensor.setElement(8, 4, 0.5);
+		tensor.setElement(8, 8, 1.0);
+		return tensor;
+	}
+	
+	/** 
+	 * Returns the volumetric part of the fourth order identity tensor.
+	 * @return Returns the volumetric part of the fourth order identity tensor.
+	 */
+	public IMatrix tensorIdentitySimVolumetric() {
+		IMatrix tensor = new IMatrix(9, 9);
+		tensor.scale(1.0 / 3.0);
+		return tensor;
+	}
+	
+	/** 
+	 * Returns the deviatoric part of the fourth order identity tensor.
+	 * @return Returns the deviatoric part of the fourth order identity tensor.
+	 */
+	public IMatrix tensorIdentitySimDeviatoric() {
+		IMatrix tensor = new IMatrix(9, 9);
+		tensor.sub(this.tensorIdentitySimmetric(), this.tensorIdentitySimVolumetric());
+		return tensor;
+	}
 
 }

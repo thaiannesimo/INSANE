@@ -74,4 +74,16 @@ public interface MicroplaneMaterial extends Material {
 	/** Parameter of the tangential law, that depends of the used material.*/
 	public static final String KA = "ka";
 	
+	/** Parameter that represents the maximum possible degradation.*/
+	public static final String ALFA = "alfa";
+	
+	/** Parameter that governs the shape of the softening branch.*/
+	public static final String BETA = "beta";
+	
+	/** Parameter that represents the damage threshold.*/
+	public static final String KO = "ko";
+	
+	/** Parameter that represents the ratio between the uniaxial compressive and tensile strength.*/
+	public static final String RATIO = "ratio";
+	
 }

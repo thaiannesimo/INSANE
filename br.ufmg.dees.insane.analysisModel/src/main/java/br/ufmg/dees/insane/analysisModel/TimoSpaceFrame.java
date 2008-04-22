@@ -504,4 +504,10 @@ public class TimoSpaceFrame implements AnalysisModel, Serializable {
 		return null;
 	}
 	
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getSymmetrizationOperator() {
+		return null;
+	}
+	
 }

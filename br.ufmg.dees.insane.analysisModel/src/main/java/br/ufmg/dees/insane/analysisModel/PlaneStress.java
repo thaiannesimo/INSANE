@@ -361,5 +361,17 @@ public class PlaneStress extends Plane implements Serializable {
 		return mat;
 	}
 	
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getSymmetrizationOperator() {
+		IMatrix t = new IMatrix(9, 3);
+		t.setZero();
+		t.setElement(0, 0, 1.0);
+		t.setElement(1, 2, 0.5);
+		t.setElement(3, 2, 0.5);
+		t.setElement(4, 1, 1.0);
+		return t;
+	}
+	
 	
 }

@@ -420,5 +420,11 @@ public abstract class FrameElmAnalysis implements AnalysisModel, Serializable {
 		// TODO Auto-generated method stub
 		return null;
 	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getSymmetrizationOperator() {
+		return null;
+	}
 
 }

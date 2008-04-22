@@ -456,4 +456,10 @@ public abstract class KirchhoffPlate implements AnalysisModel {
 		return null;
 	}
 	
+	/** {@inheritDoc} */
+	@Override
+	public IMatrix getSymmetrizationOperator() {
+		return null;
+	}
+	
 }

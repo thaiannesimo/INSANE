@@ -1,0 +1,315 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+package br.ufmg.dees.insane.util.linearAlgebra;
+
+import java.io.Serializable;
+
+/**
+ * Represented tensors as matrix.
+ * Row and column numbering begins with zero. 
+ * In the operations with tensors, the indices of the first tensor are ijkl and the indices of the second tensor are mnop.
+ * 
+ * @author Jamile Fuina
+ * @since 22/04/2008
+ */
+public class Tensor implements Serializable {
+
+	private static final long serialVersionUID = 1L;
+	private int order;
+	private IMatrix tensor;
+	
+	/**
+	 * Constructs a new Tensor and copies the initial values from the parameter tensor.
+	 * @param tensor the source of the initial values of the new Tensor
+	 */
+	public Tensor(Tensor tensor) {
+		this.initTensor(tensor.getOrder());
+	}
+
+	/**
+	 * Constructs a new Tensor with the indicated order.
+	 * @param order the order of the constructed tensor.
+	 */
+	public Tensor(int order) {
+		this.initTensor(order);
+	}
+	
+	/**
+	 * Constructs a new Tensor with the indicated order.
+	 * @param order the order of the constructed tensor.
+	 */
+	private void initTensor(int order) {
+		switch (order) {
+		case 0:
+			this.tensor = new IMatrix(1, 1);
+			this.tensor.setZero();
+			break;
+		case 1:
+			this.tensor = new IMatrix(3, 1);
+			this.tensor.setZero();
+			break;
+		case 2:
+			this.tensor = new IMatrix(3, 3);
+			this.tensor.setZero();
+			break;
+		case 3:
+			this.tensor = new IMatrix(3, 9);
+			this.tensor.setZero();
+			break;
+		case 4:
+			this.tensor = new IMatrix(9, 9);
+			this.tensor.setZero();
+			break;
+		default:
+			break;
+		}
+		 
+	}
+	
+	/**
+	 * Returns the scalar product of a third order tensor with another one of third order, resulting in a fourth order tensor.
+	 * @param m1 The first third order tensor.
+	 * @param m2 The second third order tensor.
+	 * @return the fourth order tensor.
+	 */
+	public Tensor ijkDOTimn(Tensor m1, Tensor m2) {
+		IMatrix a = new IMatrix(9, 3);
+		a.setZero();
+		IMatrix b = new IMatrix(3, 9);
+		b.setZero();
+		IMatrix ab = new IMatrix(9, 9);
+		ab.setZero();
+		for (int i = 0; i < 3; i++) {
+			int cont = 0;				
+			for (int j = 0; j < 3; j++) {
+				for (int k = 0; k < 3; k++) {
+					a.setElement(cont, i, m1.getElement(3 * i + k, j));
+					cont++;
+				}
+				
+			}
+			
+		}
+		for (int l = 0; l < 3; l++) {
+			int ct = 0;				
+			for (int m = 0; m < 3; m++) {
+				for (int n = 0; n < 3; n++) {
+					b.setElement(l, ct, m2.getElement(n, 3 * l + m));
+					ct++;
+				}
+				
+			}
+			
+		}
+		ab.mul(a, b);
+		Tensor product = new Tensor(4);
+		product.toTensor(ab);
+		return product;
+		
+	}
+	
+	/**
+	 * Returns the scalar product of a first order tensor with another one of fourth order, resulting in a third order tensor.
+	 * @param m1 The first order tensor.
+	 * @param m2 The fourth order tensor.
+	 * @return the third order tensor.
+	 */
+	public Tensor iDOTimno(Tensor m1, Tensor m2) {
+		IMatrix a = new IMatrix(3, 9);
+		a.setZero();
+		a.setElement(0, 0, m1.getElement(0, 0));
+		a.setElement(1, 1, m1.getElement(0, 0));
+		a.setElement(2, 2, m1.getElement(0, 0));
+		a.setElement(0, 3, m1.getElement(1, 0));
+		a.setElement(1, 4, m1.getElement(1, 0));
+		a.setElement(2, 5, m1.getElement(1, 0));
+		a.setElement(0, 6, m1.getElement(2, 0));
+		a.setElement(1, 7, m1.getElement(2, 0));
+		a.setElement(2, 8, m1.getElement(2, 0));
+		IMatrix b = m2.toMatrix(m2);
+		IMatrix ab = new IMatrix(3, 9);
+		ab.setZero();
+		ab.mul(a, b);	
+		Tensor product = new Tensor(3);
+		product.toTensor(ab);
+		return product;
+		
+	}
+	
+	/**
+	 * Returns the scalar product of a third order tensor with another one of first order, resulting in a second order tensor.
+	 * @param m1 The third order tensor.
+	 * @param m2 The first order tensor.
+	 * @return the second order tensor.
+	 */
+	public Tensor ijkDOTi(Tensor m1, Tensor m2) {
+		IMatrix a = m1.toMatrix(m1);		
+		IMatrix b = new IMatrix(9, 3);
+		b.setZero();
+		b.setElement(0, 0, m2.getElement(0, 0));
+		b.setElement(1, 1, m2.getElement(0, 0));
+		b.setElement(2, 2, m2.getElement(0, 0));
+		b.setElement(3, 0, m2.getElement(1, 0));
+		b.setElement(4, 1, m2.getElement(1, 0));
+		b.setElement(5, 2, m2.getElement(1, 0));
+		b.setElement(6, 0, m2.getElement(2, 0));
+		b.setElement(7, 1, m2.getElement(2, 0));
+		b.setElement(8, 2, m2.getElement(2, 0));
+		IMatrix ab = new IMatrix(3, 3);
+		ab.setZero();
+		ab.mul(a, b);	
+		Tensor product = new Tensor(2);
+		product.toTensor(ab);
+		return product;
+		
+	}
+
+	/**
+	 * Return the  order this tensor.
+	 * @return order the order this tensor.
+	 */
+	public int getOrder() {
+		return order;
+	}
+
+	/**
+	 * @param order the order to set
+	 */
+	public void setOrder(int order) {
+		this.order = order;
+	}
+	
+	/**
+	 * Retrieves the value at the specified row and column of this tensor.
+	 * @param row the row number to be retrieved (zero indexed)
+	 * @param column the column number to be retrieved (zero indexed)
+	 * @return the value at the indexed element
+	 */
+	public final double getElement(int row, int column) {
+		return this.tensor.getElement(row, column);
+	}
+	
+	/**
+	 * Modifies the value at the specified row and column of this tensor.
+	 * @param row the row number to be modified (zero indexed)
+	 * @param column the column number to be modified (zero indexed)
+	 * @param value the new tensor element value
+	 */
+	public final void setElement(int row, int column, double value) {
+		this.tensor.setElement(row, column, value);
+	}
+	
+	/**
+	 * Places the tensor values into this matrix.
+	 * @param t the tensor.
+	 * @return the matrix.
+	 */
+	private IMatrix toMatrix(Tensor t) {
+		IMatrix matrix = null;
+		switch (t.getOrder()) {
+		case 0:
+			matrix = new IMatrix(1, 1);
+			matrix.setElement(0, 0, t.getElement(0, 0));		
+			break;
+		case 1:
+			matrix = new IMatrix(3, 1);
+			matrix.setElement(0, 0, t.getElement(0, 0));
+			matrix.setElement(1, 0, t.getElement(1, 0));
+			matrix.setElement(2, 0, t.getElement(2, 0));
+			break;
+		case 2:
+			matrix = new IMatrix(3, 3);
+			for (int i = 0; i < 3; i++) {
+				for (int j = 0; j < 3; j++) {
+					matrix.setElement(i, j, t.getElement(i, j));
+				}
+			}
+			break;
+		case 3:
+			matrix = new IMatrix(3, 9);
+			for (int i = 0; i < 3; i++) {
+				for (int j = 0; j < 9; j++) {
+					matrix.setElement(i, j, t.getElement(i, j));
+				}
+			}
+			break;
+		case 4:
+			matrix = new IMatrix(9, 9);
+			for (int i = 0; i < 9; i++) {
+				for (int j = 0; j < 9; j++) {
+					matrix.setElement(i, j, t.getElement(i, j));
+				}
+			}
+			break;
+		default:
+			break;
+		}
+		return matrix;
+		
+		}
+	
+	/**
+	 * Places the matrix values into this tensor.
+	 * @param m the matrix.
+	 
+	 */
+	private void toTensor(IMatrix m) {
+		Tensor t = null;
+		if (m.getNumRow() == 1 && m.getNumCol() == 1) {
+			t = new Tensor(0);
+			t.setElement(0, 0, m.getElement(0, 0));
+		} else if (m.getNumRow() == 3 && m.getNumCol() == 1) {
+			t = new Tensor(1);
+			t.setElement(0, 0, m.getElement(0, 0));
+			t.setElement(1, 0, m.getElement(1, 0));
+			t.setElement(2, 0, m.getElement(2, 0));
+		} else if (m.getNumRow() == 3 && m.getNumCol() == 3) {
+			t = new Tensor(2);
+			for (int i = 0; i < 3; i++) {
+				for (int j = 0; j < 3; j++) {
+					t.setElement(i, j, m.getElement(i, j));
+				}
+			}
+		} else if (m.getNumRow() == 3 && m.getNumCol() == 9) {
+			t = new Tensor(3);
+			for (int i = 0; i < 3; i++) {
+				for (int j = 0; j < 9; j++) {
+					t.setElement(i, j, m.getElement(i, j));
+				}
+			}
+		} else if (m.getNumRow() == 9 && m.getNumCol() == 9) {
+			t = new Tensor(4);
+			for (int i = 0; i < 9; i++) {
+				for (int j = 0; j < 9; j++) {
+					t.setElement(i, j, m.getElement(i, j));
+				}
+			}
+		}
+		
+	}
+
+	
+}
