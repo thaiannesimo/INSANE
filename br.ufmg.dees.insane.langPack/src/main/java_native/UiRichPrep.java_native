@@ -889,13 +889,13 @@ public class UiRichPrep extends ListResourceBundle {
 	    {"dlgSolution_msg9",  "Orthogonal Residue Control"},
 		{"dlgSolution_msg10", "Work Control"},
 		{"dlgSolution_msg11", "Cilindrical Arc Length Control"},
-		{"dlgSolution_msg12", "Initialy Orthogonal Arc Length Control"},
-		{"dlgSolution_msg13", "Iteratively Orthogonal Arc Length Control"},
+		{"dlgSolution_msg12", "Initially Orthogonal Arc Length Control"},
+		{"dlgSolution_msg13", "Iterativelly Orthogonal Arc Length Control"},
 		{"dlgSolution_msg14", "Modal Vibration"},
 		{"dlgSolution_msg15", "Displacement Superposition"},
 		{"dlgSolution_msg16", "Aceleration Superposition"},
-		{"dlgSolution_msg17", "Newmark-Betha"},
-		{"dlgSolution_msg18", "Wilson-Theta"},
+		{"dlgSolution_msg17", "Newmark-\u03b2"},
+		{"dlgSolution_msg18", "Wilson-\u03b8"},
 		{"dlgSolution_msg19", "Central Difference"},
 		
 		{"dlgSolution_msg20", "Step"},
@@ -921,10 +921,10 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgSolution_msg202", "Time Step Length"},
 		{"dlgSolution_msg203", "Precision"},
 		{"dlgSolution_msg204", "Number Of Modes"},
-		{"dlgSolution_msg205", "Hilber Factor"},
-		{"dlgSolution_msg206", "Newmark Factor"},
-		{"dlgSolution_msg207", "Theta Factor"},
-		{"dlgSolution_msg208", "Numerical Damping Factor"},
+		{"dlgSolution_msg205", "\u03b1"}, //alpha
+		{"dlgSolution_msg206", "\u03b2"}, //beta
+		{"dlgSolution_msg207", "\u03b8"},  //theta
+		{"dlgSolution_msg208", "\u03b3"}, //gamma
 		{"dlgSolution_msg209", "Num Max Steps"},
 		{"dlgSolution_msg210", "Num Max Iterations"},
 		{"dlgSolution_msg211", "Tolerance"},
@@ -932,7 +932,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgSolution_msg213", "Node Control"},
 		{"dlgSolution_msg214", "ActualDeltaTime"},
 		{"dlgSolution_msg215", "Arc Length"},
-		{"dlgSolution_msg216", "Lambda"},
+		{"dlgSolution_msg216", "\u03bb"}, //lambda
 		{"dlgSolution_msg217", "q"},
 
 		{"dlgSolution_msg000", "Modal Damping Vector"},
@@ -945,7 +945,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgSolution_msg104", "Parameters"},
 		
 		{"dlgSolution_msg301", "This Solution Type is not possible" 
-			               + "\nto the Analysis Model choosed."},
+			               + "\nto the chosen Analysis Model."},
 			               
 	    {"dlgSolution_msg302", "The solution is possible." +
                              "\nVerify parameters to define."},			               			               

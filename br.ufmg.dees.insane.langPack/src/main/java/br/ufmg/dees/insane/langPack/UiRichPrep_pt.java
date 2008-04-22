@@ -29,7 +29,7 @@ import java.util.ListResourceBundle;
 
 /**
  * Class containig localized settings for package br.dees.ufmg.insane.ui.rich.prep<br>
- * Default (english) version.
+ * Portuguese version.
  * 
  * @author Reginaldo
  * @since 04/08/2007
@@ -877,73 +877,74 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		// Processor Dialog Solution List
 		{"dlgSolution_msg0", "Tipo de Solu\u00e7\u00e3o"},
 
-		{"dlgSolution_msg1", "Linear Static Analysis"},
-		{"dlgSolution_msg2", "Physically Non-Linear Static Analysis"},
-		{"dlgSolution_msg3", "Geometrically Non-Linear Static Analysis (TL)"},
-		{"dlgSolution_msg4", "Geometrically Non-Linear Static Analysis (UL)"},
-		{"dlgSolution_msg5", "Dynamic Linear Analysis"},
-		{"dlgSolution_msg50", "Dynamic Geometrically Non-Linear Analysis"},
-		{"dlgSolution_msg51", "Geometrically Non-Linear Static Analysis (Frame)"},
+		{"dlgSolution_msg1", "An\u00e1lise Linear Est\u00e1tica"},
+		{"dlgSolution_msg2", "An\u00e1lise Fisicamente N\u00e3o-Linear"},
+		{"dlgSolution_msg3", "An\u00e1lise Geometricamente N\u00e3o-Linear (LT)"},
+		{"dlgSolution_msg4", "An\u00e1lise Geometricamente N\u00e3o-Linear (LA)"},
+		{"dlgSolution_msg5", "An\u00e1lise Din\u00e2mica Linear"},
+		{"dlgSolution_msg50", "An\u00e1lise Din\u00e2mica Geometricamente N\u00e3o-Linear"},
+		{"dlgSolution_msg51", "An\u00e1lise Din\u00e2mica Geometricamente N\u00e3o-Linear (Barras)"},
 		
-	    {"dlgSolution_msg6",  "Load Control"},
-	    {"dlgSolution_msg7",  "Direct Displacement Control"},
-		{"dlgSolution_msg8",  "Generalized Displacement Control"},
-	    {"dlgSolution_msg9",  "Orthogonal Residue Control"},
-		{"dlgSolution_msg10", "Work Control"},
-		{"dlgSolution_msg11", "Cilindrical Arc Length Control"},
-		{"dlgSolution_msg12", "Initialy Orthogonal Arc Length Control"},
-		{"dlgSolution_msg13", "Iteratively Orthogonal Arc Length Control"},
-		{"dlgSolution_msg14", "Modal Vibration"},
-		{"dlgSolution_msg15", "Displacement Superposition"},
-		{"dlgSolution_msg16", "Aceleration Superposition"},
-		{"dlgSolution_msg17", "Newmark-Betha"},
-		{"dlgSolution_msg18", "Wilson-Theta"},
-		{"dlgSolution_msg19", "Central Difference"},
+	    {"dlgSolution_msg6",  "Controle de Carga"},
+	    {"dlgSolution_msg7",  "Controle Direto de Deslocamento"},
+		{"dlgSolution_msg8",  "Controle de Deslocamento Generalizado"},
+	    {"dlgSolution_msg9",  "Controle de Res\u00edduo Ortogonal"},
+		{"dlgSolution_msg10", "Controle por Trabalho"},
+		{"dlgSolution_msg11", "Controle de Comprimento de Arco Cil\u00edndrico"},
+		{"dlgSolution_msg12", "Controle de Comprimento de Arco Ortogonal \u00e0 Tangente Inicial"},
+		{"dlgSolution_msg13", "Controle de Comprimento de Arco Ortogonal \u00e0 Tangente Anterior"},
+		{"dlgSolution_msg14", "Vibra\u00e7\u00e3o Modal"},
+		{"dlgSolution_msg15", "Superposi\u00e7\u00e3o de Deslocamentos"},
+		{"dlgSolution_msg16", "Superposi\u00e7\u00e3o de Acelera\u00e7\u00f5es"},
+		{"dlgSolution_msg17", "Newmark-\u03b2"},
+		{"dlgSolution_msg18", "Wilson-\u03b8"},
+		{"dlgSolution_msg19", "Diferen\u00e7a Central"},
 		
-		{"dlgSolution_msg20", "Step"},
-		{"dlgSolution_msg21", "Standard Newton Raphson"},
-		{"dlgSolution_msg22", "Modified Newton Raphson"},
-		{"dlgSolution_msg23", "Orthogonal Residue Standard Newton Raphson"},
+		{"dlgSolution_msg20", "Passo"},
+		{"dlgSolution_msg21", "Newton-Raphson Padr\u00e3o"},
+		{"dlgSolution_msg22", "Newton-Raphson Modificado"},
+		{"dlgSolution_msg23", "Newton-Raphson Padr\u00e3o - Res\u00edduo Ortogonal"},
 		
-		{"dlgSolution_msg24", "Damping Type"},
-		{"dlgSolution_msg25", "prescribed"},
-		{"dlgSolution_msg26", "material"},
-		{"dlgSolution_msg27", "rayleigh"},
+		{"dlgSolution_msg24", "Tipo de Amortecimento"},
+		{"dlgSolution_msg25", "Prescrito"},
+		{"dlgSolution_msg26", "Material"},
+		{"dlgSolution_msg27", "Rayleigh"},
 		
-		{"dlgSolution_msg28", "Modal Problem"},
-		{"dlgSolution_msg29", "Inverse Iteration"},
-		{"dlgSolution_msg30", "Subspace Iteration"},
+		{"dlgSolution_msg28", "Problema Modal"},
+		{"dlgSolution_msg29", "Itera\u00e7\u00e3o Inversa"},
+		{"dlgSolution_msg30", "Itera\u00e7\u00e3o no Subespa\u00e7o"},
 		
-		{"dlgSolution_msg31", "Direction Control"},
-		{"dlgSolution_msg32", "Direction X"},
-		{"dlgSolution_msg33", "Direction Y"},
-		{"dlgSolution_msg34", "Direction Z"},
+		{"dlgSolution_msg31", "Dire\u00e7\u00e3o de Controle"},
+		{"dlgSolution_msg32", "Dire\u00e7\u00e3o X"},
+		{"dlgSolution_msg33", "Dire\u00e7\u00e3o Y"},
+		{"dlgSolution_msg34", "Dire\u00e7\u00e3o Z"},
 		
-		{"dlgSolution_msg201", "End Time"},
-		{"dlgSolution_msg202", "Time Step Length"},
-		{"dlgSolution_msg203", "Precision"},
-		{"dlgSolution_msg204", "Number Of Modes"},
-		{"dlgSolution_msg205", "Hilber Factor"},
-		{"dlgSolution_msg206", "Newmark Factor"},
-		{"dlgSolution_msg207", "Theta Factor"},
-		{"dlgSolution_msg208", "Numerical Damping Factor"},
-		{"dlgSolution_msg209", "Num Max Steps"},
-		{"dlgSolution_msg210", "Num Max Iterations"},
-		{"dlgSolution_msg211", "Tolerance"},
-		{"dlgSolution_msg212", "Load Factor"},
-		{"dlgSolution_msg213", "Node Control"},
-		{"dlgSolution_msg214", "ActualDeltaTime"},
-		{"dlgSolution_msg215", "Arc Length"},
-		{"dlgSolution_msg216", "Lambda"},
+		{"dlgSolution_msg201", "Tempo Final"},
+		{"dlgSolution_msg202", "Dura\u00e7\u00e3o do Passo de Tempo"},
+		{"dlgSolution_msg203", "Precis\u00e3o"},
+		{"dlgSolution_msg204", "N\u00famero de Modos"},
+		{"dlgSolution_msg205", "\u03b1"}, //alpha
+		{"dlgSolution_msg206", "\u03b2"}, //beta
+		{"dlgSolution_msg207", "\u03b8"},  //theta
+		{"dlgSolution_msg208", "\u03b3"}, //gamma
+		
+		{"dlgSolution_msg209", "N\u00famero M\u00e1ximo de Passos"},
+		{"dlgSolution_msg210", "N\u00famero M\u00e1ximo de Itera\u00e7\u00f5es"},
+		{"dlgSolution_msg211", "Toler\u00e2ncia"},
+		{"dlgSolution_msg212", "Fator de Carga"},
+		{"dlgSolution_msg213", "N\u00f3 Controlado"},
+		{"dlgSolution_msg214", "Passo de Tempo Atual"},
+		{"dlgSolution_msg215", "Comprimento de Arco"},
+		{"dlgSolution_msg216", "\u03bb"}, //lambda
 		{"dlgSolution_msg217", "q"},
 
-		{"dlgSolution_msg000", "Modal Damping Vector"},
-		{"dlgSolution_msg000", "Convergence Type"},
-		{"dlgSolution_msg000", "Displacement Max"},
+		{"dlgSolution_msg000", "Vetor de Amortecimento Modal"},
+		{"dlgSolution_msg000", "Tipo de Converg\u00eancia"},
+		{"dlgSolution_msg000", "Deslocamento M\u00e1ximo"},
 
-		{"dlgSolution_msg101", "Arc Length Control"},
-		{"dlgSolution_msg102", "Frequencies and Vibration Modes"},
-		{"dlgSolution_msg103", "Time History"},
+		{"dlgSolution_msg101", "Controle de Comprimento de Arco"},
+		{"dlgSolution_msg102", "Freq\u00fc\u00eancias e Modos de Vibra\u00e7\u00e3o"},
+		{"dlgSolution_msg103", "Hist\u00f3rico"},
 		{"dlgSolution_msg104", "Par\u00e2metros"},
 		
 		{"dlgSolution_msg301", "Esse Tipo de Solu\u00e7\u00e3o n\u00e3o \u00e9 poss\u00edvel" 
@@ -962,7 +963,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgFramedAttr_msg5", "N\u00f3 Final"},
 		{"dlgFramedAttr_msg6", "Imagem"},
 		{"dlgFramedAttr_msg7", "Carregamento"},
-		{"dlgFramedAttr_msg8", "Varia\u00e7\u00e3o da temperatura"},
+		{"dlgFramedAttr_msg8", "Varia\u00e7\u00e3o de temperatura"},
 		
 //------------------------------------------------------------------------------
 //                            Commands
