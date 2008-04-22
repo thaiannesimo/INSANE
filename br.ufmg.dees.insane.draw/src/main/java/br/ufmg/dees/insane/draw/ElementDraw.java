@@ -38,6 +38,8 @@ import java.util.Vector;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /**
  * @author Samuel Silva Penna
@@ -202,24 +204,51 @@ public class ElementDraw extends Draw {
 	/** {@inheritDoc} */
 	@Override
 	public boolean contains(Point p) {
-		System.out.println("element");
-		System.out.println(shape.npoints);
 		if (shape.npoints < 3) {
-			double xCenter = shape.getBounds().getCenterX();
-			double yCenter = shape.getBounds().getCenterY();
-			double w = shape.getBounds().getWidth();
-			double h = shape.getBounds().getHeight();
-			if (w == 0) {
-				w = 4;
-			}
-			if (h == 0) {
-				h = 4;
-			}
+			double l = Math.pow(Math.pow(this.shape.xpoints[1] - this.shape.xpoints[0], 2) + Math.pow(this.shape.ypoints[1] - this.shape.ypoints[0], 2), 0.5);
+			double c = (this.shape.xpoints[1] - this.shape.xpoints[0]) / l;
+			double s = (this.shape.ypoints[1] - this.shape.ypoints[0]) / l;
+			
+			IMatrix tMatriz = new IMatrix(2, 2);
+			tMatriz.setElement(0, 0, c);
+			tMatriz.setElement(0, 1, s);
+			tMatriz.setElement(1, 1, c);
+			tMatriz.setElement(1, 0, -s);
+			
+			IVector aVector = new IVector(2);
+			aVector.setElement(0, l);
+			aVector.setElement(1, 4);
+			aVector = tMatriz.mul(aVector);
+			
+			IVector bVector = new IVector(2);
+			bVector.setElement(0, l);
+			bVector.setElement(1, -4);
+			bVector = tMatriz.mul(bVector);
+			
+			IVector cVector = new IVector(2);
+			cVector.setElement(0, 0);
+			cVector.setElement(1, -4);
+			cVector = tMatriz.mul(cVector);
+			
+			IVector dVector = new IVector(2);
+			dVector.setElement(0, 0);
+			dVector.setElement(1, -4);
+			dVector = tMatriz.mul(dVector);
+			
+			ArrayList<IVector> pointsVector = new ArrayList<IVector>();
+			pointsVector.add(aVector);
+			pointsVector.add(bVector);
+			pointsVector.add(cVector);
+			pointsVector.add(dVector);
+			
 			Polygon shape = new Polygon();
-			shape.addPoint((int) (xCenter - w / 2), (int) (yCenter - h / 2));
-			shape.addPoint((int) (xCenter + w / 2), (int) (yCenter - h / 2));
-			shape.addPoint((int) (xCenter + w / 2), (int) (yCenter + h / 2));
-			shape.addPoint((int) (xCenter - w / 2), (int) (yCenter + h / 2));
+			for (int i = 0; i < pointsVector.size(); i++) {
+				IVector rVector = new IVector(2);
+				rVector.setElement(0, this.shape.xpoints[0]);
+				rVector.setElement(1, this.shape.ypoints[0]);
+				
+				//shape.addPoint((int) (this.shape.xpoints[0] - 6 * Math.cos(Math.PI + teta)), (int) (this.shape.ypoints[0] - 6 * Math.sin(Math.PI + teta)));
+			}
 			return ComputationalGeometry.pointInPolygon(p, shape);
 		} else {
 			return ComputationalGeometry.pointInPolygon(p, shape);
