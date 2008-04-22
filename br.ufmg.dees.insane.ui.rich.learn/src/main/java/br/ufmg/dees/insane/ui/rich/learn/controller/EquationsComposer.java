@@ -156,7 +156,8 @@ public class EquationsComposer implements Composable {
 		ListIterator<Draw> sts = equationsDraw.listIterator();
 		while (sts.hasNext()) {
 			Draw draw = sts.next();
-
+			
+			draw.setLabelPosition(Draw.HORIZONTAL);
 			draw.setLabelColor(nodalLoadVisualizable.getLabelColor());
 			draw.setLabelFont(nodalLoadVisualizable.getLabelFontType());
 			draw.setLabelOn(nodalLoadVisualizable.isLabelOn());
