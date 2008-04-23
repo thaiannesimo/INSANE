@@ -91,11 +91,10 @@ public class Tensor implements Serializable {
 	
 	/**
 	 * Returns the scalar product of a third order tensor with another one of third order, resulting in a fourth order tensor.
-	 * @param m1 The first third order tensor.
 	 * @param m2 The second third order tensor.
 	 * @return the fourth order tensor.
 	 */
-	public Tensor ijkDOTimn(Tensor m1, Tensor m2) {
+	public Tensor ijkDOTimn(Tensor m2) {
 		IMatrix a = new IMatrix(9, 3);
 		a.setZero();
 		IMatrix b = new IMatrix(3, 9);
@@ -106,7 +105,7 @@ public class Tensor implements Serializable {
 			int cont = 0;				
 			for (int j = 0; j < 3; j++) {
 				for (int k = 0; k < 3; k++) {
-					a.setElement(cont, i, m1.getElement(3 * i + k, j));
+					a.setElement(cont, i, this.getElement(3 * i + k, j));
 					cont++;
 				}
 				
@@ -125,9 +124,7 @@ public class Tensor implements Serializable {
 			
 		}
 		ab.mul(a, b);
-		Tensor product = new Tensor(4);
-		product.toTensor(ab);
-		return product;
+		return this.toTensor(ab);
 		
 	}
 	
@@ -153,9 +150,7 @@ public class Tensor implements Serializable {
 		IMatrix ab = new IMatrix(3, 9);
 		ab.setZero();
 		ab.mul(a, b);	
-		Tensor product = new Tensor(3);
-		product.toTensor(ab);
-		return product;
+		return this.toTensor(ab);
 		
 	}
 	
@@ -181,10 +176,58 @@ public class Tensor implements Serializable {
 		IMatrix ab = new IMatrix(3, 3);
 		ab.setZero();
 		ab.mul(a, b);	
-		Tensor product = new Tensor(2);
-		product.toTensor(ab);
-		return product;
+		return this.toTensor(ab);
+	}
+	
+	/**
+	 * Returns the scalar product of a second order tensor (this) with another one of second order, resulting in a zero order tensor.
+	 * @param m2 The second order tensor.
+	 * @return the zero order tensor.
+	 */
+	public Tensor ijDOTij(Tensor m2) {
+		IMatrix s = new IMatrix(3, 3);
+		double sum = 0.0;
+		for (int i = 0; i < 3; i++) {
+			for (int j = 0; j < 3; j++) {
+				s.setElement(i, j, this.getElement(i, j) * m2.getElement(i, j));
+				sum = sum + s.getElement(i, j);
+			}
+		}
+		Tensor result = new Tensor(0);
+		result.setElement(0, 0, sum);
+		return result;
 		
+	}
+	
+	/**
+	 * Returns the scalar product of a third order tensor (this) with another one of second order, resulting in a first order tensor.
+	 * @param m2 The second order tensor.
+	 * @return the first order tensor.
+	 */
+	public Tensor ijkDOTij(Tensor m2) {
+		Tensor result = new Tensor(1);
+		Tensor aux1 = new Tensor(2);
+		for (int i = 0; i < 3; i++) {
+			for (int j = 0; j < 3; j++) {
+				aux1.setElement(i, j, this.getElement(i, j));
+			}
+		}
+		result.setElement(0, 0, aux1.ijDOTij(m2).getElement(0, 0));
+		aux1 = this.setZero(aux1);
+		for (int i = 0; i < 3; i++) {
+			for (int j = 0; j < 3; j++) {
+				aux1.setElement(i, j, this.getElement(i, j + 3));
+			}
+		}
+		result.setElement(1, 0, aux1.ijDOTij(m2).getElement(0, 0));
+		aux1 = this.setZero(aux1);
+		for (int i = 0; i < 3; i++) {
+			for (int j = 0; j < 3; j++) {
+				aux1.setElement(i, j, this.getElement(i, j + 6));
+			}
+		}
+		result.setElement(2, 0, aux1.ijDOTij(m2).getElement(0, 0));
+		return result;
 	}
 
 	/**
@@ -274,9 +317,9 @@ public class Tensor implements Serializable {
 	/**
 	 * Places the matrix values into this tensor.
 	 * @param m the matrix.
-	 
+	 * @return the tensor.
 	 */
-	private void toTensor(IMatrix m) {
+	private Tensor toTensor(IMatrix m) {
 		Tensor t = null;
 		if (m.getNumRow() == 1 && m.getNumCol() == 1) {
 			t = new Tensor(0);
@@ -308,8 +351,154 @@ public class Tensor implements Serializable {
 				}
 			}
 		}
+		return t;
+		
+	}
+	
+	/**
+	 * Returns the fourth order symmetric identity tensor.
+	 * @return the fourth order symmetric identity tensor.
+	 */
+	public Tensor symmetricIdentity() {
+		Tensor iSym = new Tensor(4);
+		iSym.setElement(0, 0, 1.0);
+		iSym.setElement(0, 4, 0.5);
+		iSym.setElement(0, 8, 0.5);
+		iSym.setElement(1, 3, 0.5);
+		iSym.setElement(2, 6, 0.5);
+		iSym.setElement(3, 1, 0.5);
+		iSym.setElement(4, 0, 0.5);
+		iSym.setElement(4, 4, 1.0);
+		iSym.setElement(4, 8, 0.5);
+		iSym.setElement(5, 7, 0.5);
+		iSym.setElement(6, 2, 0.5);
+		iSym.setElement(7, 5, 0.5);
+		iSym.setElement(8, 0, 0.5);
+		iSym.setElement(8, 4, 0.5);
+		iSym.setElement(8, 8, 1.0);
+		return iSym;
 		
 	}
 
+	/**
+	 * Returns the volumetric part of the fourth order identity tensor.
+	 * @return the volumetric part of the fourth order identity tensor.
+	 */
+	public Tensor volumetricIdentity() {
+		Tensor iVol = new Tensor(4);
+		iVol.setElement(0, 0, 1.0 / 3.0);
+		iVol.setElement(1, 1, 1.0 / 3.0);
+		iVol.setElement(2, 2, 1.0 / 3.0);
+		iVol.setElement(3, 3, 1.0 / 3.0);
+		iVol.setElement(4, 4, 1.0 / 3.0);
+		iVol.setElement(5, 5, 1.0 / 3.0);
+		iVol.setElement(6, 6, 1.0 / 3.0);
+		iVol.setElement(7, 7, 1.0 / 3.0);
+		iVol.setElement(8, 8, 1.0 / 3.0);
+		return iVol;
+		
+	}
 	
+	/**
+	 * Returns the deviatoric part of the fourth order identity tensor.
+	 * @return the deviatoric part of the fourth order identity tensor.
+	 */
+	public Tensor deviatoricIdentity() {
+		Tensor iSym = this.symmetricIdentity();
+		Tensor iVol = this.volumetricIdentity();
+		return this.sub(iSym, iVol);
+	}
+	
+	/**
+	 * Returns the sum of this tensor and t2.
+	 * @param t2 the second tensor
+	 * @return the sum of this tensor and t2.
+	 */
+	public final Tensor add(Tensor t2) {
+		IMatrix aux1 = this.toMatrix(this);
+		IMatrix aux2 = this.toMatrix(t2);
+		IMatrix aux3 = new IMatrix(aux1.getNumRow(), aux1.getNumCol());
+		aux3.add(aux1, aux2);
+		return this.toTensor(aux3);
+	}
+	
+	
+	/**
+	 * Returns the difference of tensors t1 and t2.
+	 * @param t1 the first tensor
+	 * @param t2 the second tensor
+	 * @return the difference of tensors t1 and t2.
+	 */
+	public final Tensor sub(Tensor t1, Tensor t2) {
+		IMatrix aux1 = this.toMatrix(t1);
+		IMatrix aux2 = this.toMatrix(t2);
+		IMatrix aux3 = new IMatrix(this.getNumRow(t1), this.getNumCol(t1));
+		aux3.sub(aux1, aux2);
+		return this.toTensor(aux3);
+	}
+	
+	/**
+	 * Returns the transpose tensor of this tensor.
+	 * @return the transpose tensor of this tensor.
+	 */
+	public final Tensor transpose() {
+		IMatrix aux1 = this.toMatrix(this);
+		IMatrix aux2 = new IMatrix(this.getNumRow(this), this.getNumCol(this));
+		aux2.transpose(aux1);
+		return this.toTensor(aux2);
+	}
+	
+	/**
+	 * Returns the kronecker product between the this tensor and the tensor t2. The kronecker product creates higher dimensional objects.
+	 * @param t2 The second tensor.
+	 * @return The kronecker product.
+	 */
+	public Tensor kroneckerProduct(Tensor t2) {
+		IMatrix aux1 = this.toMatrix(this);
+		IMatrix aux2 = this.toMatrix(t2);
+		IMatrix aux3 = aux1.kroneckerProduct(aux2);
+		return this.toTensor(aux3);
+	}
+	
+	/**
+	 * Returns the number of colmuns of the tensor t1.
+	 * @param t1 The tensor for which if it desires to know the number of columns when this is represented as a matrix.
+	 * @return number of columns of the tensor t1.
+	 */
+	private int getNumCol(Tensor t1) {
+		IMatrix aux1 = this.toMatrix(t1);
+		return aux1.getNumCol();
+	}
+
+	/**
+	 * Returns the number of rows of the tensor t1.
+	 * * @param t1 The tensor for which if it desires to know the line number when this is represented as a matrix.
+	 * @return number of rows of the tensor t1.
+	 */
+	private int getNumRow(Tensor t1) {
+		IMatrix aux1 = this.toMatrix(t1);
+		return aux1.getNumRow();
+	}
+	
+	/**
+	 * Returns the value of the scalar multiplication of the scale factor with the this tensor.
+	 * @param s the scalar value
+	 * @return the value of the scalar multiplication of the scale factor with the this tensor.
+	 */
+	public final Tensor scale(double s) {
+		IMatrix aux1 = this.toMatrix(this);
+		aux1.scale(s);
+		return this.toTensor(aux1);
+	}
+	
+	/**
+	 * Returns all the values of the tensor t1 to zero.
+	 * @param t1 the tensor that will be zeroed.
+	 * @return all the values of the tensor t1 to zero.
+	 */
+	public final Tensor setZero(Tensor t1) {
+		IMatrix aux1 = this.toMatrix(t1);
+		aux1.setZero();
+		return this.toTensor(aux1);
+	}
 }

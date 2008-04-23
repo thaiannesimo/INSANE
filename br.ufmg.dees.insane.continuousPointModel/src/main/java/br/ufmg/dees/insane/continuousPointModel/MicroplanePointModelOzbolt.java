@@ -94,5 +94,17 @@ public class MicroplanePointModelOzbolt extends MicroplanePointModel {
 		return d;
 	}
 	
+	/** 
+	 * Returns the volumetric projection vector.
+	 * @return The volumetric projection vector.
+	 */
+	public IVector getVolInternalVariableOperator() {
+		IVector v = new IVector(6);
+		v.setElement(0, 1.0 / 3.0); //s11
+		v.setElement(1, 1.0 / 3.0); //s22
+		v.setElement(2, 1.0 / 3.0); //s33
+		return v;
+	}
+	
 
 }

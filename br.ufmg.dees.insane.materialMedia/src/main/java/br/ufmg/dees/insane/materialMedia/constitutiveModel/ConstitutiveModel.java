@@ -32,6 +32,7 @@ import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
 /**
  * A class representing constitutiveModel.
@@ -66,6 +67,19 @@ public abstract class ConstitutiveModel {
 	public IMatrix mountC(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
 		return null;
 	}
+	
+	/** 
+	 * Mounts the constitutive tensor for the non-informed internal variable.
+	 * @param am The Continuous Point Model of the constitutiveModel owner.
+	 * @param mat The material of the constitutiveModel owner.
+	 * @param cv A HashMap with constitutive variables of the constitutiveModel owner.
+	 * @return The constitutive tensor for the non-informed internal variable.
+	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
+	 * by web Service - substitution of system.exit)
+	 */
+	public Tensor mountConst(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
+		return null;
+	}
 
 	/** 
 	 * Mounts the tangent constitutive matrix for the informed internal variable.
@@ -93,6 +107,20 @@ public abstract class ConstitutiveModel {
 	public IMatrix mountCt(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 		return null;
 	}
+	
+	/** 
+	 * Mounts the tangent constitutive tensor for the informed internal variable.
+	 * @param am The Continuous Point Model of the constitutiveModel owner.
+	 * @param mat The material of the constitutiveModel owner.
+	 * @param cv A HashMap with constitutive variables of the constitutiveModel owner.
+	 * @param previous A HashMap with the previous constitutive variables
+	 * @return The tangent constitutive tensor for the informed internal variable.
+	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
+	 * by web Service - substitution of system.exit)
+	 */
+	public Tensor mountConstTan(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
+		return null;
+	}
 
 	/** 
 	 * Mounts the secant constitutive matrix for the informed internal variable.
@@ -117,6 +145,19 @@ public abstract class ConstitutiveModel {
 	 * by web Service - substitution of system.exit)
 	 */
 	public IMatrix mountCs(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
+		return null;
+	}
+	
+	/**
+	 * Mounts the secant constitutive tensor for the informed internal variable.
+	 * @param am The Continuous Point Model of the constitutiveModel owner.
+	 * @param mat The material of the constitutiveModel owner.
+	 * @param cv A HashMap with constitutive variables of the constitutiveModel owner.
+	 * @return The secant constitutive tensor for the informed internal variable.
+	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
+	 * by web Service - substitution of system.exit)
+	 */
+	public Tensor mountConstSec(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
 		return null;
 	}
 
@@ -147,6 +188,21 @@ public abstract class ConstitutiveModel {
 	 * by web Service - substitution of system.exit)
 	 */
 	public IVector mountDualInternalVariableVector(IVector e, ContinuousPointModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
+		return null;
+	}
+	
+	/** 
+	 * Mounts the tensor of the dual internal variable for the informed internal variable.
+	 * @param e A vector representing the material point internal variable.
+	 * @param am The Continuous Point Model of the constitutiveModel owner.
+	 * @param mat The material of the constitutiveModel owner.
+	 * @param cv A HashMap with constitutive variables of the constitutiveModel owner. 
+	 * @param previous a HashMap with the previous constitutive variables
+	 * @return The tensor of the dual internal variable for the informed internal variable.
+	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
+	 * by web Service - substitution of system.exit)
+	 */
+	public Tensor mountDualInternalVariable(IVector e, ContinuousPointModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 		return null;
 	}
 

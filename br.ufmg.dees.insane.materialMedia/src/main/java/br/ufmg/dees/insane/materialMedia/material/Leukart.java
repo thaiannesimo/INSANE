@@ -146,7 +146,7 @@ public class Leukart extends MicroplaneNonLinearMaterial {
 	/** {@inheritDoc} */
 	@Override
 	public double getEdo() {
-		double edo = this.getMaterialValues(Material.ELASTICITY) / (2.0 * (1.0 + this.getMaterialValues(Material.POISSON)));
+		double edo = this.getMaterialValues(Material.ELASTICITY) / (1.0 + this.getMaterialValues(Material.POISSON));
 		return edo;
 	}
 

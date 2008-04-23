@@ -29,6 +29,7 @@ import java.io.Serializable;
 
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
 /** 
  * A class representing PlaneStress.
@@ -400,14 +401,25 @@ public class PlaneStrain extends Plane implements Serializable {
 	
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getSymmetrizationOperator() {
-		IMatrix t = new IMatrix(9, 4);
-		t.setZero();
-		t.setElement(0, 0, 1.0);
-		t.setElement(1, 2, 0.5);
-		t.setElement(3, 2, 0.5);
-		t.setElement(4, 1, 1.0);
-		t.setElement(8, 3, 1.0);
-		return t;
+	public IMatrix getSymmetrizationOperator(Tensor ten) {
+		IMatrix transf = new IMatrix(9, 4);
+		transf.setZero();
+		transf.setElement(0, 0, 1.0);
+		transf.setElement(1, 2, 0.5);
+		transf.setElement(3, 2, 0.5);
+		transf.setElement(4, 1, 1.0);
+		transf.setElement(8, 3, 1.0);
+		IMatrix matrix = new IMatrix(9, 9);
+		for (int i = 0; i < 9; i++) {
+			for (int j = 0; j < 9; j++) {
+				matrix.setElement(i, j, ten.getElement(i, j));
+			}
+		}
+		IMatrix aux1 = new IMatrix(4, 9);
+		aux1.mulTransposeLeft(transf, matrix);
+		IMatrix result = new IMatrix(4, 4);
+		result.mul(aux1, transf);
+		return result;
+		
 	}
 }

@@ -225,16 +225,6 @@ public class MicroplaneConstModelOzbolt extends MicroplaneConstModel {
 	}
 
 	/** {@inheritDoc} */
-	public IMatrix mountCs(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
-		return null;
-	}
-
-	/** {@inheritDoc} */
-	public IMatrix mountC(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
-		return null;
-	}
-
-	/** {@inheritDoc} */
 	public IMatrix mountC(AnalysisModel am, Material mat, HashMap<Object, Object> hm) throws Exception {
 		this.check(am, mat);
 		return (am.getDualInternalVariablesOperator(mat.getPs()));

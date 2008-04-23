@@ -81,17 +81,71 @@ public class MicroplanePointModelLeukart extends MicroplanePointModel {
 	}
 	
 	/** 
-	 * Returns a matrix representing a deviatoric projection third order transpose tensor.
+	 * Returns a matrix representing a deviatoric projection third order tensor.
 	 * @param normal A vector representing the normal to microplane.
-	 * @param iDev The deviatoric part of the fourth order identity tensor.
-	 * @return A matrix representing a deviatoric projection third order transpose tensor.
+	 * @return A matrix representing a deviatoric projection third order tensor.
 	 */
-	public Tensor getDevInternalVariableOperatorTranspose(IVector normal, IMatrix iDev) {
-			
+	public Tensor getDevInternalVariableOperator(IVector normal) {
 		Tensor dev = new Tensor(3);
-		
-		
+		Tensor n = new Tensor(1);
+		n.setElement(0, 0, normal.getElement(0));
+		n.setElement(1, 0, normal.getElement(1));
+		n.setElement(2, 0, normal.getElement(2));
+		Tensor iDev = dev.deviatoricIdentity();
+		dev = dev.iDOTimno(n, iDev);		
 		return dev;
+	}
+	
+	/** 
+	 * Returns the volumetric projection tensor.
+	 * @return The volumetric projection tensor.
+	 */
+	public Tensor getVolInternalVariableOperator() {
+		Tensor v = new Tensor(2);
+		v.setElement(0, 0, 1.0 / 3.0); //s11
+		v.setElement(1, 1, 1.0 / 3.0); //s22
+		v.setElement(2, 2, 1.0 / 3.0); //s33
+		return v;
+	}
+	
+	/**
+	 * Places the tensor values into this matrix.
+	 * @param t the tensor.
+	 * @return the matrix.
+	 */
+	public IMatrix toMatrix(Tensor t) {
+		IMatrix matrix = null;
+		switch (t.getOrder()) {
+		case 0:
+			matrix = new IMatrix(1, 1);
+			matrix.setElement(0, 0, t.getElement(0, 0));		
+			break;
+		case 1:
+			matrix = new IMatrix(3, 1);
+			matrix.setElement(0, 0, t.getElement(0, 0));
+			matrix.setElement(1, 0, t.getElement(1, 0));
+			matrix.setElement(2, 0, t.getElement(2, 0));
+			break;
+		default:
+			break;
+		}
+		return matrix;
+	}
+	
+	/**
+	 * Places the matrix values into this tensor.
+	 * @param m the matrix.
+	 * @return the tensor.
+	 */
+	public Tensor toTensor(IMatrix m) {
+		Tensor t = new Tensor(2);
+			for (int i = 0; i < 3; i++) {
+				for (int j = 0; j < 3; j++) {
+					t.setElement(i, j, m.getElement(i, j));
+				}
+			}
+		return t;
+		
 	}
 	
 

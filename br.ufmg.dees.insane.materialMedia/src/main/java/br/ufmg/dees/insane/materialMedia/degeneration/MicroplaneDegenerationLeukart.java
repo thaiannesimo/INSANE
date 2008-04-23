@@ -39,6 +39,7 @@ import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MicroplaneMaterialPoint;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
 /**
  * @author Jamile Fuina, Roque Pitangueira
@@ -66,61 +67,10 @@ public class MicroplaneDegenerationLeukart extends MicroplaneDegeneration {
 	@Override
 	public IVector mountDualInternalVariableVector(IVector v) throws Exception {
 		this.getRepresentation().getConstitutiveVariables().put(MicroplaneDegenerationOzbolt.GENERALIZED_STRAINS, v);
-		IVector aux1 = new IVector(6);
-		IVector aux2 = new IVector(6);
-		IVector aux3 = new IVector(this.getRepresentation().getAnalysisModel().getNumberOfDualInternalVariables());
 		IVector stress = new IVector(this.getRepresentation().getAnalysisModel().getNumberOfDualInternalVariables());
-		IVector stressMicroplane = new IVector(4);
-		IVector aux4 = new IVector(6);
-		double factor = 6.0 / this.getRadius();
-		ListIterator<MaterialPoint> mps = this.getMaterialPoints().listIterator();
-		while (mps.hasNext()) {
-			aux1.zero();
-			aux2.zero();
-			aux3.zero();
-			aux4.zero();
-			MicroplaneMaterialPoint mpt = (MicroplaneMaterialPoint) mps.next();
-			IVector normal = mpt.getNormal();
-			this.getMPInternalVariables(mpt.getLabel(), v);
-			stressMicroplane = mpt.getCm().mountDualInternalVariableVector(v, mpt.getContinuousPointModel(), mpt.getMaterial(), mpt.getConstitutiveVariables(), mpt.getPreviousVariables());
-			double m1 = (Double) mpt.getConstitutiveVariables(MicroplaneConstModelOzbolt.M1);
-			double m2 = (Double) mpt.getConstitutiveVariables(MicroplaneConstModelOzbolt.M2);
-			double m3 = (Double) mpt.getConstitutiveVariables(MicroplaneConstModelOzbolt.M3);
-			double n1 = normal.getElement(0);
-			double n2 = normal.getElement(1);
-			double n3 = normal.getElement(2);
-			double k1 = (Double) mpt.getConstitutiveVariables(MicroplaneConstModelOzbolt.K1);
-			double k2 = (Double) mpt.getConstitutiveVariables(MicroplaneConstModelOzbolt.K2);
-			double k3 = (Double) mpt.getConstitutiveVariables(MicroplaneConstModelOzbolt.K3);
-			double tM = stressMicroplane.getElement(2);
-			double tL = stressMicroplane.getElement(3);
-			aux1.setElement(0, stressMicroplane.getElement(0) * n1 * n1);
-			aux1.setElement(1, stressMicroplane.getElement(0) * n2 * n2);
-			aux1.setElement(2, stressMicroplane.getElement(0) * n3 * n3);
-			aux1.setElement(3, stressMicroplane.getElement(0) * n1 * n2);
-			aux1.setElement(4, stressMicroplane.getElement(0) * n1 * n3);
-			aux1.setElement(5, stressMicroplane.getElement(0) * n2 * n3);
-			aux2.setElement(0, stressMicroplane.getElement(1) * n1 * n1);
-			aux2.setElement(1, stressMicroplane.getElement(1) * n2 * n2);
-			aux2.setElement(2, stressMicroplane.getElement(1) * n3 * n3);
-			aux2.setElement(3, stressMicroplane.getElement(1) * n1 * n2);
-			aux2.setElement(4, stressMicroplane.getElement(1) * n1 * n3);
-			aux2.setElement(5, stressMicroplane.getElement(1) * n2 * n3);
-			aux4.setElement(0, m1 * n1 * tM + k1 * n1 * tL);
-			aux4.setElement(1, m2 * n2 * tM + k2 * n2 * tL);
-			aux4.setElement(2, m3 * n3 * tM + k3 * n3 * tL);
-			aux4.setElement(3, 0.5 * ((m1 * n2 + m2 * n1) * tM + (k1 * n2 + k2 * n1) * tL));
-			aux4.setElement(4, 0.5 * ((m1 * n3 + m3 * n1) * tM + (k1 * n3 + k3 * n1) * tL));
-			aux4.setElement(5, 0.5 * ((m2 * n3 + m3 * n2) * tM + (k2 * n3 + k3 * n2) * tL));
-			aux3.add(this.getRepresentation().getAnalysisModel().reducedVector(aux1), this.getRepresentation().getAnalysisModel().reducedVector(aux2));
-			aux3.add(aux3, this.getRepresentation().getAnalysisModel().reducedVector(aux4));
-			aux3.scale(mpt.getWgt());
-			stress.add(aux3);
+		stress.mul(this.mountCs(), v);
+		return stress;	
 		}
-		stress.scale(factor);
-		this.getRepresentation().getConstitutiveVariables().put(MicroplaneDegenerationOzbolt.GENERALIZED_STRESS, stress);
-		return stress;
-	}
 
 	/** {@inheritDoc} */
 	@Override
@@ -159,7 +109,27 @@ public class MicroplaneDegenerationLeukart extends MicroplaneDegeneration {
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix mountCs() throws Exception {
-		return null;
+		if (this.iterationFirst != 1) {
+			IMatrix cs = new IMatrix(this.getRepresentation().getAnalysisModel().getNumberOfDualInternalVariables(), this.getRepresentation().getAnalysisModel().getNumberOfInternalVariables());
+			cs.setZero();
+			Tensor aux1 = new Tensor(4); 
+			double factor = 3.0 / this.getRadius();			
+			ListIterator<MaterialPoint> mps = this.getMaterialPoints().listIterator();
+			while (mps.hasNext()) {
+				MicroplaneMaterialPoint mpt = (MicroplaneMaterialPoint) mps.next();
+				IVector normal = mpt.getNormal();
+				mpt.setConstitutiveVariables(MicroplaneConstModelOzbolt.NORMAL, normal);
+				Tensor aux2 = mpt.getCm().mountConst(mpt.getContinuousPointModel(), mpt.getMaterial(), mpt.getConstitutiveVariables());
+				aux2.scale(mpt.getWgt());
+				aux1.add(aux2);
+			}
+			aux1.scale(factor);
+			cs = this.getRepresentation().getAnalysisModel().getSymmetrizationOperator(aux1);
+			return cs;
+		} else {
+			this.iterationFirst = 0;
+			return this.mountC();
+		}
 	}
 
 	/** {@inheritDoc} */
@@ -191,25 +161,23 @@ public class MicroplaneDegenerationLeukart extends MicroplaneDegeneration {
 		}
 	}
 
-	// OK!!!
+	
 	/** {@inheritDoc} */	
 	@Override
 	public IVector getMPInternalVariables(String mplabel, IVector dgintvar) {	
 		IVector mpintvar = new IVector(4);
-		IVector defDev = new IVector(3);
-		IVector evN = new IVector(3);
-		IMatrix aux = this.getRepresentation().getAnalysisModel().toTensor(dgintvar);
 		MicroplaneMaterialPoint mp = (MicroplaneMaterialPoint) this.getMaterialPoint(mplabel);
 		IVector normal = mp.getNormal();
-		IVector v = this.getRepresentation().getAnalysisModel().reducedVector(((MicroplanePointModelLeukart) mp.getContinuousPointModel()).getVolInternalVariableOperator());
-		double defVol = v.dot(dgintvar);
-		mpintvar.setElement(0, defVol);
-		IVector tE = aux.mul(normal);
-		evN.scale(defVol, normal);
-		defDev.sub(tE, evN);
-		mpintvar.setElement(1, defDev.getElement(0));
-		mpintvar.setElement(2, defDev.getElement(0));
-		mpintvar.setElement(3, defDev.getElement(0));
+		Tensor v = ((MicroplanePointModelLeukart) mp.getContinuousPointModel()).getVolInternalVariableOperator();
+		IMatrix aux = this.getRepresentation().getAnalysisModel().toTensor(dgintvar);
+		Tensor e = ((MicroplanePointModelLeukart) mp.getContinuousPointModel()).toTensor(aux);
+		Tensor ev = v.ijDOTij(e);
+		Tensor dev = ((MicroplanePointModelLeukart) mp.getContinuousPointModel()).getDevInternalVariableOperator(normal);
+		Tensor ed = dev.ijkDOTij(e);
+		mpintvar.setElement(0, ((MicroplanePointModelLeukart) mp.getContinuousPointModel()).toMatrix(ev).getElement(0, 0));
+		mpintvar.setElement(1, ((MicroplanePointModelLeukart) mp.getContinuousPointModel()).toMatrix(ed).getElement(0, 0));
+		mpintvar.setElement(2, ((MicroplanePointModelLeukart) mp.getContinuousPointModel()).toMatrix(ed).getElement(1, 0));
+		mpintvar.setElement(3, ((MicroplanePointModelLeukart) mp.getContinuousPointModel()).toMatrix(ed).getElement(2, 0));
 		mp.setConstitutiveVariables(MicroplaneConstModelLeukart.STRAINS, mpintvar);
 		IVector mpdintvar = new IVector(4);
 		mpdintvar.setElement(0, ((IVector) mp.getConstitutiveVariables(MicroplaneConstModelOzbolt.STRAINS)).getElement(0) - ((IVector) mp.getPreviousVariables(MicroplaneConstModelOzbolt.STRAINS)).getElement(0));

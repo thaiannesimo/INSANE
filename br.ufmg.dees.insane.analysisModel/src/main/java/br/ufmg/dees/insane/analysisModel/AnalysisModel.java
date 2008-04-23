@@ -30,6 +30,7 @@ import java.util.ArrayList;
 import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /**
@@ -394,9 +395,10 @@ public interface AnalysisModel {
 	
 	/** 
 	 * Returns the matrix that transform a fourth order tensor to a symmetric matrix 6 x 6.
+	 * @param ten The fourth order tensor that will be symmetrized.
 	 * @return the matrix that transform a fourth order tensor to a symmetric matrix 6 x 6. 
 	 */
-	public IMatrix getSymmetrizationOperator();
+	public IMatrix getSymmetrizationOperator(Tensor ten);
 	
 	
 }

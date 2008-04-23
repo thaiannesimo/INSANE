@@ -31,6 +31,7 @@ import java.util.ArrayList;
 import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /** 
@@ -506,7 +507,7 @@ public class TimoSpaceFrame implements AnalysisModel, Serializable {
 	
 	/** {@inheritDoc} */
 	@Override
-	public IMatrix getSymmetrizationOperator() {
+	public IMatrix getSymmetrizationOperator(Tensor ten) {
 		return null;
 	}
 	

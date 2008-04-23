@@ -36,6 +36,7 @@ import br.ufmg.dees.insane.materialMedia.material.MicroplaneMaterial;
 import br.ufmg.dees.insane.materialMedia.material.MicroplaneNonLinearMaterial;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
 /** A class representing a MicroplaneConstModel.
  * @author Jamile Fuina
@@ -169,22 +170,18 @@ public class MicroplaneConstModelLeukart extends MicroplaneConstModel {
 	}
 
 	/** {@inheritDoc} */
-	public IMatrix mountCs(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
+	public Tensor mountConstSec(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
 		this.check(am, mat);
-		IMatrix cs = new IMatrix(6, 6);
-		cs.setZero();
-//		IMatrix aux1 = new IMatrix(1, 6);
-//		IMatrix v = ((MicroplanePointModelLeukart) am).getVolInternalVariableOperator().toMatrix();
-//		aux1.transpose(v);
-//		IMatrix aux2 = v.kroneckerProduct(aux1);
-		
+		Tensor cs = new Tensor(4);
+		Tensor v = ((MicroplanePointModelLeukart) am).getVolInternalVariableOperator();
+		Tensor aux1 = (v.kroneckerProduct(v)).scale(((MicroplaneNonLinearMaterial) mat).getEvo());
+		Tensor dev = ((MicroplanePointModelLeukart) am).getDevInternalVariableOperator((IVector) cv.get(MicroplaneConstModelLeukart.NORMAL));
+		Tensor aux2 = (dev.transpose().ijkDOTimn(dev)).scale(((MicroplaneNonLinearMaterial) mat).getEdo());	
+		cs = (aux1.add(aux2)).scale(1.0 - (Double) cv.get(MicroplaneConstModelLeukart.DMIC));
 		return cs;
 	}
 
-	/** {@inheritDoc} */
-	public IMatrix mountC(ContinuousPointModel am, Material mat, HashMap<Object, Object> cv) throws Exception {
-		return null;
-	}
+	
 
 	/** {@inheritDoc} */
 	public IMatrix mountC(AnalysisModel am, Material mat, HashMap<Object, Object> hm) throws Exception {
