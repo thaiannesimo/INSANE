@@ -192,6 +192,7 @@
 				<xs:element minOccurs="0" ref="etaO"/>
 				<xs:element minOccurs="0" ref="ka"/>
 				<xs:element minOccurs="0" ref="a30"/>
+				<xs:element minOccurs="0" ref="m"/>
             </xs:all>
             <xs:attribute name="class" type="xs:NCName" use="required"/>
             <xs:attribute name="label" type="xs:NCName" use="required"/>
@@ -244,6 +245,7 @@
 	<xs:element name="etaO" type="xs:double"/>
 	<xs:element name="ka" type="xs:double"/>
 	<xs:element name="a30" type="xs:double"/>
+	<xs:element name="m" type="xs:double"/>
     
 <!-- XML Schema for DEGENERATION_LIST -->
 	
@@ -551,7 +553,7 @@
     </xs:element>
     <xs:element name="ScalarFunction">
         <xs:complexType>
-            <xs:sequence>
+            <xs:choice  minOccurs="0" maxOccurs="unbounded">
                 <xs:element minOccurs="0" ref="Amplitude"/>
                 <xs:element minOccurs="0" ref="PhaseAngle"/>
                 <xs:element minOccurs="0" ref="Period"/>
@@ -560,7 +562,7 @@
                 <xs:element minOccurs="0" ref="Duration"/>
                 <xs:element minOccurs="0" ref="FunctionStart"/>
                 <xs:element minOccurs="0" ref="FunctionEnd"/>
-            </xs:sequence>
+            </xs:choice>
             <xs:attribute name="type" type="xs:string" use="required"/>
             <xs:attribute name="label" type="xs:string" use="required"/>
         </xs:complexType>

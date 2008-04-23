@@ -3840,7 +3840,20 @@ public class PersistenceAsXML implements Persistence, Observer {
 					}
 					elmNodeValues.addChild(elmPreDisplacements);
 				}
-
+				
+				// Creating elements "PreVelocities"
+				if (node.nodeValuesContainsKey(Node.PRE_DERIVED_STATE_VARIABLE)) {
+					OMElement elmPreVelocities = fac.createOMElement("PreVelocities", null);
+					fmt.applyPattern("0.000E00");
+					for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
+						elmPreVelocities.addChild(fac.createOMText(String.valueOf(fmt.format(node.getNodeValues(Node.PRE_DERIVED_STATE_VARIABLE).getDoublePointValue(i)))));
+						if (i != node.getNumberOfDegreesOfFreedom() - 1) {
+							elmPreVelocities.addChild(fac.createOMText(" "));
+						}
+					}
+					elmNodeValues.addChild(elmPreVelocities);
+				}
+				
 				// Creating elements "Displacements"
 				if (node.nodeValuesContainsKey(Node.STATE_VARIABLE)) {
 					OMElement elmDisplacements = fac.createOMElement("Displacements", null);
@@ -3855,11 +3868,11 @@ public class PersistenceAsXML implements Persistence, Observer {
 				}
 
 				// Creating elements "Velocities"
-				if (node.nodeValuesContainsKey(Node.SECOND_DERIVED_STATE_VARIABLE)) {
+				if (node.nodeValuesContainsKey(Node.DERIVED_STATE_VARIABLE)) {
 					OMElement elmVelocities = fac.createOMElement("Velocities", null);
 					fmt.applyPattern("0.000E00");
 					for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
-						elmVelocities.addChild(fac.createOMText(String.valueOf(fmt.format(node.getNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE).getDoublePointValue(i)))));
+						elmVelocities.addChild(fac.createOMText(String.valueOf(fmt.format(node.getNodeValues(Node.DERIVED_STATE_VARIABLE).getDoublePointValue(i)))));
 						if (i != node.getNumberOfDegreesOfFreedom() - 1) {
 							elmVelocities.addChild(fac.createOMText(" "));
 						}
@@ -3868,11 +3881,11 @@ public class PersistenceAsXML implements Persistence, Observer {
 				}
 
 				// Creating elements "Accelerations"
-				if (node.nodeValuesContainsKey(Node.DERIVED_STATE_VARIABLE)) {
+				if (node.nodeValuesContainsKey(Node.SECOND_DERIVED_STATE_VARIABLE)) {
 					OMElement elmAccelerations = fac.createOMElement("Accelerations", null);
 					fmt.applyPattern("0.000E00");
 					for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
-						elmAccelerations.addChild(fac.createOMText(String.valueOf(fmt.format(node.getNodeValues(Node.DERIVED_STATE_VARIABLE).getDoublePointValue(i)))));
+						elmAccelerations.addChild(fac.createOMText(String.valueOf(fmt.format(node.getNodeValues(Node.SECOND_DERIVED_STATE_VARIABLE).getDoublePointValue(i)))));
 						if (i != node.getNumberOfDegreesOfFreedom() - 1) {
 							elmAccelerations.addChild(fac.createOMText(" "));
 						}
