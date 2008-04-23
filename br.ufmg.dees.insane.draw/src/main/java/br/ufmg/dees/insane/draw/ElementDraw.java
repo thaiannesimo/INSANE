@@ -205,48 +205,41 @@ public class ElementDraw extends Draw {
 	@Override
 	public boolean contains(Point p) {
 		if (shape.npoints < 3) {
-			System.out.println("Point ");
-			System.out.println(p);
 			double l = Math.pow(Math.pow(this.shape.xpoints[1] - this.shape.xpoints[0], 2) + Math.pow(this.shape.ypoints[1] - this.shape.ypoints[0], 2), 0.5);
 			double c = (this.shape.xpoints[1] - this.shape.xpoints[0]) / l;
 			double s = (this.shape.ypoints[1] - this.shape.ypoints[0]) / l;
-			
-			for (int i = 0; i < shape.npoints; i++) {
-				System.out.println("Shape " + i);
-				System.out.println("x " + shape.xpoints[i]);
-				System.out.println("y " + shape.ypoints[i]);
-			}
 			
 			IMatrix tMatriz = new IMatrix(2, 2);
 			tMatriz.setElement(0, 0, c);
 			tMatriz.setElement(0, 1, s);
 			tMatriz.setElement(1, 1, c);
 			tMatriz.setElement(1, 0, -s);
-			tMatriz.inverse();
 			
+			tMatriz.transpose();
+
 			IVector aVector = new IVector(2);
 			aVector.setElement(0, l);
-			aVector.setElement(1, 4);
+			aVector.setElement(1, 2);
 			aVector = tMatriz.mul(aVector);
 			
 			IVector bVector = new IVector(2);
 			bVector.setElement(0, l);
-			bVector.setElement(1, -4);
+			bVector.setElement(1, -2);
 			bVector = tMatriz.mul(bVector);
 			
 			IVector cVector = new IVector(2);
 			cVector.setElement(0, 0);
-			cVector.setElement(1, 4);
+			cVector.setElement(1, -2);
 			cVector = tMatriz.mul(cVector);
 			
 			IVector dVector = new IVector(2);
 			dVector.setElement(0, 0);
-			dVector.setElement(1, -4);
+			dVector.setElement(1, 2);
 			dVector = tMatriz.mul(dVector);
 			
 			IVector rVector = new IVector(2);
-			rVector.setElement(0, this.shape.xpoints[0]);
-			rVector.setElement(1, this.shape.ypoints[0]);
+			rVector.setElement(0, shape.xpoints[0]);
+			rVector.setElement(1, shape.ypoints[0]);
 			
 			ArrayList<IVector> pointsVector = new ArrayList<IVector>();
 			pointsVector.add(aVector);
@@ -257,9 +250,6 @@ public class ElementDraw extends Draw {
 			Polygon shape = new Polygon();
 			for (int i = 0; i < pointsVector.size(); i++) {
 				pointsVector.get(i).add(rVector);
-				System.out.println("Point " + i);
-				System.out.println("x " + rVector.getElement(0));
-				System.out.println("x " + rVector.getElement(1));
 				shape.addPoint((int) pointsVector.get(i).getElement(0), (int) pointsVector.get(i).getElement(1));
 			}
 			return ComputationalGeometry.pointInPolygon(p, shape);

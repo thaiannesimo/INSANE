@@ -39,7 +39,6 @@ import javax.swing.ToolTipManager;
 import br.ufmg.dees.insane.commons.dialogs.DecimalField;
 import br.ufmg.dees.insane.commons.view.MatrixPanel;
 import br.ufmg.dees.insane.model.femModel.element.Element;
-import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.ui.rich.learn.auxiliary.HypothesisPanel;
 import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -136,22 +135,8 @@ public class ModelEquilibriumDialog extends LearnDialog {
 			feField[i][0].setEditable(false);
 		}
 
-		IVector pVector = new IVector(labelModel.size());
-		pVector.zero();
-		ListIterator<Node> nodes = this.getParent().getLearnModel().getFemModel().getNodesList().listIterator();
-		while (nodes.hasNext()) {
-			Node node = nodes.next();
-			if (node.nodeValuesContainsKey(Node.DUAL_VARIABLE)) {
-				for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
-					pVector.setElement(labelModel.indexOf(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i)), node.getNodeValues(Node.DUAL_VARIABLE).getDoublePointValue(i));
-				}
-			}
-		}
-
-		kMatrix.add(pVector.toMatrix());
-
-		DecimalField[][] pField = new DecimalField[pVector.getSize()][1];
-		for (int i = 0; i < pVector.getSize(); i++) {
+		DecimalField[][] pField = new DecimalField[kMatrix.getNumRow()][1];
+		for (int i = 0; i < kMatrix.getNumRow(); i++) {
 			pField[i][0] = new DecimalField(kMatrix.getElement(i, 0), 7, formatNumber());
 			pField[i][0].setBorder(BorderFactory.createEmptyBorder());
 			pField[i][0].setHorizontalAlignment(SwingConstants.CENTER);

@@ -90,7 +90,7 @@ public abstract class LearnDialog implements ActionListener, MouseListener, Wind
 	 * @param title The title.
 	 */
 	protected void showDialog(String title) {
-		dlg.setTitle(title); //bundle.getString(title)
+		dlg.setTitle(bundle.getString(title));
 		dlg.setModal(false);
 		dlg.setMaximumSize(new Dimension(400, 300));
 		dlg.setLocationRelativeTo(parent);

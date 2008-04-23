@@ -62,71 +62,85 @@ public class ModelCompleteNodalForcesDialog extends LearnDialog {
 	 * The method that executes and prepares the dialog to be shown.
 	 */
 	protected void execute() {
-		IMatrix kMatrix = new IMatrix(this.getParent().getLearnModel().getFemModel().getNodesList().size() * this.getParent().getLearnModel().getFemModel().getNodesList().get(0).getNumberOfDegreesOfFreedom(), this.getParent().getLearnModel().getFemModel().getNodesList().size() * this.getParent().getLearnModel().getFemModel().getNodesList().get(0).getNumberOfDegreesOfFreedom());
-		kMatrix.setZero();
-
 		ArrayList<Integer> labelModel = this.getParent().getLearnModel().getInteractiveData().getModelValues().getEquationsNumbers();
+		IVector pVector = new IVector(labelModel.size());
+		if (this.getParent().isSolved()) {
+			IMatrix kMatrix = new IMatrix(this.getParent().getLearnModel().getFemModel().getNodesList().size() * this.getParent().getLearnModel().getFemModel().getNodesList().get(0).getNumberOfDegreesOfFreedom(), this.getParent().getLearnModel().getFemModel().getNodesList().size() * this.getParent().getLearnModel().getFemModel().getNodesList().get(0).getNumberOfDegreesOfFreedom());
+			kMatrix.setZero();
 
-		ArrayList<Element> elementList = this.getParent().getLearnModel().getFemModel().getElementsList();
-		for (int i = 0; i < elementList.size(); i++) {
-			ArrayList<Integer> labelElm = this.getParent().getLearnModel().getInteractiveData().getElementValues(elementList.get(i)).getEquationsNumbers();
-			IMatrix kElmMatrix = null;
-			try {
-				kElmMatrix = elementList.get(i).getC(); 
-				for (int j = 0; j < kElmMatrix.getNumRow(); j++) {
-					for (int k = 0; k < kElmMatrix.getNumCol(); k++) {
-						int numRow = labelModel.indexOf(labelElm.get(j));
-						int numCol = labelModel.indexOf(labelElm.get(k));
-						kMatrix.setElement(numRow, numCol, kElmMatrix.getElement(j, k) + kMatrix.getElement(numRow, numCol));
+			
+			ArrayList<Element> elementList = this.getParent().getLearnModel().getFemModel().getElementsList();
+			for (int i = 0; i < elementList.size(); i++) {
+				ArrayList<Integer> labelElm = this.getParent().getLearnModel().getInteractiveData().getElementValues(elementList.get(i)).getEquationsNumbers();
+				IMatrix kElmMatrix = null;
+				try {
+					kElmMatrix = elementList.get(i).getC(); 
+					for (int j = 0; j < kElmMatrix.getNumRow(); j++) {
+						for (int k = 0; k < kElmMatrix.getNumCol(); k++) {
+							int numRow = labelModel.indexOf(labelElm.get(j));
+							int numCol = labelModel.indexOf(labelElm.get(k));
+							kMatrix.setElement(numRow, numCol, kElmMatrix.getElement(j, k) + kMatrix.getElement(numRow, numCol));
+						}
+					}
+				} catch (Exception e) {
+					e.printStackTrace();
+				} 
+			}
+
+			kMatrix.mul(this.getParent().getLearnModel().getInteractiveData().getModelValues().getDisplacementsVector().toMatrix());
+
+			IVector feVector = new IVector(labelModel.size());
+			feVector.zero();
+			ListIterator<Element> elemIt = this.getParent().getLearnModel().getFemModel().getElementsList().listIterator();
+			while (elemIt.hasNext()) {
+				Element elem = elemIt.next();
+				ArrayList<Integer> equationsNumberElem = this.getParent().getLearnModel().getInteractiveData().getElementValues(elem).getEquationsNumbers();
+				IVector feElemVector = elem.getE();
+				for (int i = 0; i < equationsNumberElem.size(); i++) {
+					int index = labelModel.indexOf(equationsNumberElem.get(i));
+					feVector.setElement(index, feVector.getElement(index) + feElemVector.getElement(i));
+				}
+			}
+
+			kMatrix.sub(feVector.toMatrix());
+
+			pVector = new IVector(labelModel.size());
+			pVector.zero();
+			ListIterator<Node> nodes = this.getParent().getLearnModel().getFemModel().getNodesList().listIterator();
+			while (nodes.hasNext()) {
+				Node node = nodes.next();
+				if (node.nodeValuesContainsKey(Node.DUAL_VARIABLE)) {
+					for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
+						pVector.setElement(labelModel.indexOf(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i)), node.getNodeValues(Node.DUAL_VARIABLE).getDoublePointValue(i));
 					}
 				}
-			} catch (Exception e) {
-				e.printStackTrace();
-			} 
-		}
-
-		kMatrix.mul(this.getParent().getLearnModel().getInteractiveData().getModelValues().getDisplacementsVector().toMatrix());
-
-		IVector feVector = new IVector(labelModel.size());
-		feVector.zero();
-		ListIterator<Element> elemIt = this.getParent().getLearnModel().getFemModel().getElementsList().listIterator();
-		while (elemIt.hasNext()) {
-			Element elem = elemIt.next();
-			ArrayList<Integer> equationsNumberElem = this.getParent().getLearnModel().getInteractiveData().getElementValues(elem).getEquationsNumbers();
-			IVector feElemVector = elem.getE();
-			for (int i = 0; i < equationsNumberElem.size(); i++) {
-				int index = labelModel.indexOf(equationsNumberElem.get(i));
-				feVector.setElement(index, feVector.getElement(index) + feElemVector.getElement(i));
 			}
-		}
 
-		kMatrix.sub(feVector.toMatrix());
-
-		IVector pVector = new IVector(labelModel.size());
-		pVector.zero();
-		ListIterator<Node> nodes = this.getParent().getLearnModel().getFemModel().getNodesList().listIterator();
-		while (nodes.hasNext()) {
-			Node node = nodes.next();
-			if (node.nodeValuesContainsKey(Node.DUAL_VARIABLE)) {
-				for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
-					pVector.setElement(labelModel.indexOf(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i)), node.getNodeValues(Node.DUAL_VARIABLE).getDoublePointValue(i));
+			kMatrix.add(pVector.toMatrix());
+		} else {
+			pVector.zero();
+			ListIterator<Node> nodes = this.getParent().getLearnModel().getFemModel().getNodesList().listIterator();
+			while (nodes.hasNext()) {
+				Node node = nodes.next();
+				if (node.nodeValuesContainsKey(Node.DUAL_VARIABLE)) {
+					for (int i = 0; i < node.getNumberOfDegreesOfFreedom(); i++) {
+						pVector.setElement(labelModel.indexOf(node.getNodeValues(Node.EQUATIONS).getIntPointValue(i)), node.getNodeValues(Node.DUAL_VARIABLE).getDoublePointValue(i));
+					}
 				}
 			}
 		}
-
-		kMatrix.add(pVector.toMatrix());
-
-		DecimalField[][] pField = new DecimalField[pVector.getSize()][1];
-		for (int i = 0; i < pVector.getSize(); i++) {
-			pField[i][0] = new DecimalField(kMatrix.getElement(i, 0), 7, formatNumber());
-			pField[i][0].setBorder(BorderFactory.createEmptyBorder());
-			pField[i][0].setHorizontalAlignment(SwingConstants.CENTER);
-			pField[i][0].setEditable(false);
-		}
-
-		MatrixPanel pVectorPanel = new MatrixPanel(pField);
-		HypothesisPanel f = new HypothesisPanel(pVectorPanel, "P", "=");
-		this.getTabbedPane().addTab(this.getBundle().getString("uiMsgModel"), f);
+		
+//		DecimalField[][] pField = new DecimalField[pVector.getSize()][1];
+//		for (int i = 0; i < pVector.getSize(); i++) {
+//			pField[i][0] = new DecimalField(kMatrix.getElement(i, 0), 7, formatNumber());
+//			pField[i][0].setBorder(BorderFactory.createEmptyBorder());
+//			pField[i][0].setHorizontalAlignment(SwingConstants.CENTER);
+//			pField[i][0].setEditable(false);
+//		}
+//
+//		MatrixPanel pVectorPanel = new MatrixPanel(pField);
+//		HypothesisPanel f = new HypothesisPanel(pVectorPanel, "P", "=");
+//		this.getTabbedPane().addTab(this.getBundle().getString("uiMsgModel"), f);
 	}
 	
 	/** {@inheritDoc} */
