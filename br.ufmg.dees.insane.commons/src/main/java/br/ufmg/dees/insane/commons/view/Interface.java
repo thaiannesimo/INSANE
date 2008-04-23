@@ -560,7 +560,7 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
 		JInternalFrame[] intFrames = desktop.getAllFrames();
 		for (int i = 0; i < intFrames.length; i++) {
 			if (intFrames[i] instanceof InternalInterface) { 
-				if (((InternalInterface)intFrames[i]).isGhost()) {
+				if (((InternalInterface) intFrames[i]).isGhost()) {
 					numGhostFrames++;
 				}
 			}
@@ -579,8 +579,8 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
 		int j = 0;
 		for (int i = 0; i < intFrames.length; i++) {
 			if (intFrames[i] instanceof InternalInterface) {
-				if (!((InternalInterface)intFrames[i]).isGhost()) {
-					visIntFrames[j] = (InternalInterface)intFrames[i];
+				if (!((InternalInterface) intFrames[i]).isGhost()) {
+					visIntFrames[j] = (InternalInterface) intFrames[i];
 					j++;
 				}
 			}
