@@ -221,11 +221,13 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
 	}
 
 	/** {@inheritDoc} */
+	@Override
 	public void setLocale(Locale loc) {
 		currentLocale = loc;
 	}
 
 	/** {@inheritDoc} */
+	@Override
 	public Locale getLocale() {
 		return currentLocale;
 	}
@@ -299,7 +301,6 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
 		intFrame.setClosable(true);
 		intFrame.pack();
 		intFrame.setSize(this.getWidth() - (this.toolPanelW.getWidth() + this.toolPanelE.getWidth() + 5), this.getHeight() - (this.jMenuBar.getHeight() + (this.toolPanelN.getHeight()) + 95));
-		// intFrame.setLocation(0,0);
 		intFrame.addInternalFrameListener(this);
 
 		desktop.add(intFrame);
@@ -320,7 +321,7 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
 
 		intFrame.toFront();
 
-		if (desktop.getAllFrames().length <= 6) {
+		if (this.getNumVisibleInternalFrames() <= 6) {
 			TileViewCommand cmd = new TileViewCommand(this.getDesktop().getSelectedFrame());
 			cmd.execute();
 		} else {
@@ -438,6 +439,7 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
 	}
 
 	/** {@inheritDoc} */
+	@Override
 	public JMenuBar getJMenuBar() {
 		return jMenuBar;
 	}
@@ -545,6 +547,46 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
 	 */
 	public void setDesktop(JDesktopPane desktop) {
 		this.desktop = desktop;
+	}
+	
+	/**
+	 * Return the number of visible internal frames.
+	 * It is computed as the number of internal frames minus the number
+	 * of ghost internal frames.
+	 * @return The number of visible internal frames
+	 */
+	public int getNumVisibleInternalFrames() {
+		int numGhostFrames = 0;
+		JInternalFrame[] intFrames = desktop.getAllFrames();
+		for (int i = 0; i < intFrames.length; i++) {
+			if (intFrames[i] instanceof InternalInterface) { 
+				if (((InternalInterface)intFrames[i]).isGhost()) {
+					numGhostFrames++;
+				}
+			}
+		}
+		return (desktop.getAllFrames().length  - numGhostFrames);
+	}
+	
+	/**
+	 * Returns an array containing only the visible (non-ghost) internal interfaces.
+	 * @return An array containing only the visible (non-ghost) internal interfaces
+	 */
+	public InternalInterface[] getVisibleInternalInterfaces() {
+		JInternalFrame[] intFrames = desktop.getAllFrames();
+		InternalInterface[] visIntFrames = new InternalInterface[this.getNumVisibleInternalFrames()];
+
+		int j = 0;
+		for (int i = 0; i < intFrames.length; i++) {
+			if (intFrames[i] instanceof InternalInterface) {
+				if (!((InternalInterface)intFrames[i]).isGhost()) {
+					visIntFrames[j] = (InternalInterface)intFrames[i];
+					j++;
+				}
+			}
+		}
+		
+		return visIntFrames;
 	}
 	
 }

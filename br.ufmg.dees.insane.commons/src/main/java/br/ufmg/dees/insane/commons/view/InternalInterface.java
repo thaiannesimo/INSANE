@@ -53,6 +53,21 @@ public abstract class InternalInterface extends JInternalFrame implements Action
 	private IView view;
 	private JPanel drawArea = new JPanel();
 	private boolean keyboardState = false;
+	private boolean isGhost = false;
+
+	/**
+	 * @return the isGhost
+	 */
+	public boolean isGhost() {
+		return isGhost;
+	}
+
+	/**
+	 * @param isGhost the isGhost to set
+	 */
+	public void setGhost(boolean isGhost) {
+		this.isGhost = isGhost;
+	}
 
 	/**
 	 * The constructor method. <br>

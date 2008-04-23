@@ -895,7 +895,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgSolution_msg15", "Displacement Superposition"},
 		{"dlgSolution_msg16", "Aceleration Superposition"},
 		{"dlgSolution_msg17", "Newmark-\u03b2"},
-		{"dlgSolution_msg18", "Wilson-\03b8"},
+		{"dlgSolution_msg18", "Wilson-\u03b8"},
 		{"dlgSolution_msg19", "Central Difference"},
 		
 		{"dlgSolution_msg20", "Step"},
@@ -923,7 +923,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgSolution_msg204", "Number Of Modes"},
 		{"dlgSolution_msg205", "\u03b1"}, //alpha
 		{"dlgSolution_msg206", "\u03b2"}, //beta
-		{"dlgSolution_msg207", "\03b8"},  //theta
+		{"dlgSolution_msg207", "\u03b8"},  //theta
 		{"dlgSolution_msg208", "\u03b3"}, //gamma
 		{"dlgSolution_msg209", "Num Max Steps"},
 		{"dlgSolution_msg210", "Num Max Iterations"},

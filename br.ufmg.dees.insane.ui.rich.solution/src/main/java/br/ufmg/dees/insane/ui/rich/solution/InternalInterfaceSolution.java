@@ -32,6 +32,7 @@ import java.awt.event.KeyEvent;
 import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.Locale;
+import java.util.ResourceBundle;
 
 import javax.swing.JMenu;
 import javax.swing.JToolBar;
@@ -41,6 +42,7 @@ import br.ufmg.dees.insane.commons.InsaneConstants;
 import br.ufmg.dees.insane.commons.InsaneProperties;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.command.CommandHolder;
+import br.ufmg.dees.insane.commons.view.CmdButton;
 import br.ufmg.dees.insane.commons.view.CmdMenu;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
@@ -60,24 +62,29 @@ public class InternalInterfaceSolution extends InsaneInternalInterface {
 	private IView view = new SolutionView(this);
 	private final InsaneProperties properties = new InsaneProperties();
 	private NumberFormat numberFormat;
-
+	private Locale currentLocale;
+	
 	// Commands
-	private final Command openCmd = new OpenLearnCommand(this);
+	private final Command openLearnCmd = new OpenLearnCommand(this);
 	private final Command loadSolverCmd = new LoadSolverCommand(this);
-	//private final Command loadSolverRemoteCmd = new LoadSolverRemoteCommand(this);
 
 	// Menu Solution
 	private static JMenu menuSolution = new JMenu("Solution");
-	private static CmdMenu itemLearn = new CmdMenu("Open Learn");
-	private static CmdMenu itemSolver = new CmdMenu("Load Solver");
-	//private static CmdMenu itemSolverRemote = new CmdMenu("Remote Solver");
+	private static CmdMenu itemOpenLearn = new CmdMenu("Open Learn");
+	private static CmdMenu itemLoadSolver = new CmdMenu("Load Solver");
 
+	// Toolbar Solution
+	private static JToolBar solverBar = new JToolBar();
+	private static CmdButton loadSolverButton = new CmdButton("Load Solver");
+	private static CmdButton openLearnButton = new CmdButton("Open Learn");
+	
 	/**
 	 * Constructor method.
 	 */
 	public InternalInterfaceSolution() {
 		try {
 			init();
+			this.setGhost(true);
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
@@ -101,6 +108,7 @@ public class InternalInterfaceSolution extends InsaneInternalInterface {
 	}
 
 	/** {@inheritDoc} */
+	@Override
 	public int getModule() {
 		return InsaneConstants.MODULE_PROCESSOR;
 	}
@@ -122,6 +130,7 @@ public class InternalInterfaceSolution extends InsaneInternalInterface {
 	}
 
 	/** {@inheritDoc} */
+	@Override
 	public ArrayList<JMenu> getMenuList() {
 		ArrayList<JMenu> menus = new ArrayList<JMenu>();
 
@@ -129,39 +138,49 @@ public class InternalInterfaceSolution extends InsaneInternalInterface {
 		menuSolution.removeAll();
 		menuSolution.setMnemonic(KeyEvent.VK_M);
 
-		menuSolution.add(itemLearn);
-		itemLearn.setCommand(openCmd);
-		itemLearn.setMnemonic(KeyEvent.VK_O);
-		itemLearn.removeListeners();
-		itemLearn.addActionListener(this);
+		menuSolution.add(itemOpenLearn);
+		itemOpenLearn.setCommand(openLearnCmd);
+		itemOpenLearn.setMnemonic(KeyEvent.VK_O);
+		itemOpenLearn.removeListeners();
+		itemOpenLearn.addActionListener(this);
 
 		menuSolution.addSeparator();
 
-		menuSolution.add(itemSolver);
-		itemSolver.setCommand(loadSolverCmd);
-		itemSolver.setMnemonic(KeyEvent.VK_S);
-		itemSolver.removeListeners();
-		itemSolver.addActionListener(this);
-
-//		menuSolution.add(itemSolverRemote);
-//		itemSolverRemote.setCommand(loadSolverRemoteCmd);
-//		itemSolverRemote.setMnemonic(KeyEvent.VK_R);
-//		itemSolverRemote.removeListeners();
-//		itemSolverRemote.addActionListener(this);
+		menuSolution.add(itemLoadSolver);
+		itemLoadSolver.setCommand(loadSolverCmd);
+		itemLoadSolver.setMnemonic(KeyEvent.VK_S);
+		itemLoadSolver.removeListeners();
+		itemLoadSolver.addActionListener(this);
 
 		menus.add(menuSolution);
 		return menus;
 	}
-
+	
 	/** {@inheritDoc} */
+	@Override
 	public ArrayList<JToolBar> getNorthToolBarList() {
 		// Setting tools
 		ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
 
+		//Setting settings bar
+		solverBar.removeAll();
+		solverBar.add(openLearnButton);
+		openLearnButton.setCommand(openLearnCmd);
+		openLearnButton.removeListeners();
+		openLearnButton.addActionListener(this);
+		
+		solverBar.add(loadSolverButton);
+		loadSolverButton.setCommand(loadSolverCmd);
+		loadSolverButton.removeListeners();
+		loadSolverButton.addActionListener(this);
+		
+		tbs.add(solverBar);
+		
 		return tbs;
 	}
 
 	/** {@inheritDoc} */
+	@Override
 	public ArrayList<JToolBar> getEastToolBarList() {
 		ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
 
@@ -169,6 +188,7 @@ public class InternalInterfaceSolution extends InsaneInternalInterface {
 	}
 
 	/** {@inheritDoc} */
+	@Override
 	public ArrayList<JToolBar> getWestToolBarList() {
 		ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
 
@@ -176,12 +196,8 @@ public class InternalInterfaceSolution extends InsaneInternalInterface {
 	}
 
 	/** {@inheritDoc} */
+	@Override
 	public void setInitialInterface() {
-
-	}
-
-	/** {@inheritDoc} */
-	public void setAllLabels(Locale arg0) {
 
 	}
 
@@ -238,6 +254,7 @@ public class InternalInterfaceSolution extends InsaneInternalInterface {
 	}
 
 	/** {@inheritDoc} */
+	@Override
 	public void actionPerformed(ActionEvent evt) {
 		CommandHolder obj = (CommandHolder) evt.getSource();
 		obj.getCommand().execute();
@@ -249,19 +266,39 @@ public class InternalInterfaceSolution extends InsaneInternalInterface {
 	}
 
 	/** {@inheritDoc} */
+	@Override
 	public IView getView() {
 		return view;
 	}
 
 	/** {@inheritDoc} */
+	@Override
 	public void setView(IView view) {
 		this.view = view;
 	}
 
 	/** {@inheritDoc} */
+	@Override
 	public void setStateUndoRedo() {
 		// TODO Auto-generated method stub
 
 	}
+	
+	/** {@inheritDoc} */
+	public void setAllLabels(Locale currentLoc) {
+		this.currentLocale = currentLoc;
+		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichSolution", currentLocale);
+		
+		menuSolution.setText(bundle.getString("uiMenuSolution"));
+		itemOpenLearn.setText(bundle.getString("uiOpenLearn"));
+		itemLoadSolver.setText(bundle.getString("uiLoadSolver"));
 
+		openLearnButton.setText(bundle.getString("uiOpenLearn"));
+		loadSolverButton.setText(bundle.getString("uiLoadSolver"));
+		
+		openLearnButton.setToolTipText(bundle.getString("uiOpenLearn"));
+		loadSolverButton.setToolTipText(bundle.getString("uiLoadSolver"));
+		
+	}
+	
 }

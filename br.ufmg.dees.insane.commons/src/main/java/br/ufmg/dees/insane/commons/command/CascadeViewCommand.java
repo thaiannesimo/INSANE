@@ -31,6 +31,7 @@ import javax.swing.JInternalFrame;
 
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.commons.view.Interface;
+import br.ufmg.dees.insane.commons.view.InternalInterface;
 
 /**
  * @author Ferreira, Reginaldo & Pitangueira, Roque
@@ -40,7 +41,7 @@ import br.ufmg.dees.insane.commons.view.Interface;
 
 public class CascadeViewCommand implements Command {
     
-    private InsaneInternalInterface intFrame;
+    private final InsaneInternalInterface intFrame;
 	
     /**
      * This command organizes all internal frames in a cascace form.
@@ -55,7 +56,8 @@ public class CascadeViewCommand implements Command {
      */
     public void execute() {
     	Interface frame = intFrame.getOwner();
-    	JInternalFrame []intFrames = frame.getDesktop().getAllFrames();
+    	InternalInterface[] intFrames = frame.getVisibleInternalInterfaces();
+    	
     	int w = frame.getWidth();
     	int h = frame.getHeight();
     	int x = 0;

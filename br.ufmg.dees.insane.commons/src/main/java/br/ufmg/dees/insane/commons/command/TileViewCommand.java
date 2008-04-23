@@ -32,6 +32,7 @@ import javax.swing.JInternalFrame;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.commons.view.InsaneInternalInterface;
 import br.ufmg.dees.insane.commons.view.Interface;
+import br.ufmg.dees.insane.commons.view.InternalInterface;
 
 /**
  * @author Ferreira, Reginaldo & Pitangueira, Roque
@@ -41,7 +42,7 @@ import br.ufmg.dees.insane.commons.view.Interface;
 
 public class TileViewCommand implements Command {
 
-	private JInternalFrame intFrame;
+	private final JInternalFrame intFrame;
 
 	/** Creates new TileViewCommand.
 	 * @param parent The parent JInternalFrame
@@ -59,8 +60,8 @@ public class TileViewCommand implements Command {
 		if (intFrame != null) {
 
 			Interface frame = ((InsaneInternalInterface) intFrame).getOwner();
-			JInternalFrame []intFrames = frame.getDesktop().getAllFrames();
-
+			InternalInterface[] intFrames = frame.getVisibleInternalInterfaces();
+			
 			for (int i = 0; i < intFrames.length; i++) {
 				try {
 					intFrames[i].setIcon(false);
