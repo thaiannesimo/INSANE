@@ -726,8 +726,6 @@ public class FramedPointLoadsDialog extends JDialog implements ActionListener {
     	ArrayList<Vertex> endVertex = (ArrayList<Vertex>) face.getValue("ENDVERTEX");
     	Vertex vi = endVertex.get(0);
     	Vertex vf = endVertex.get(1);
-    	System.out.println("AnalysisModel= " + anModel);
-    	System.out.println("vStart= " + vi.getId() + "  vEnd= " + vf.getId());
 
     	parserPointLoadValue.setDoflabels((StringPointValues) vi.getValue("DOF_LABELS"));
     	parserPointLoadValue.setRotation(getRotationMatrixToGlobal(vi, vf, anModel));

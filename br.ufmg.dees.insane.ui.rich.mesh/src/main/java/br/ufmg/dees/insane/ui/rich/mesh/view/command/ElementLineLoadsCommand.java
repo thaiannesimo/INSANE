@@ -113,14 +113,12 @@ public class ElementLineLoadsCommand implements Command, Cloneable {
 					state.getVertexVisualizable().setLabelOn(false);
 					state.getVertexVisualizable().setCoordsOn(false);
 					intFrame.getController().composeOnlyLoads();
-		        	//intFrame.getView().getController().deSelectAll();
 		        	da.repaint();
 					frame.getStatusBar().addText(bundle.getString("cmdElemAttributes_msg2"));
 				} else {
 					state.getFaceVisualizable().setLabelOn(false);
 					state.getVertexVisualizable().setLabelOn(false);
 					state.getVertexVisualizable().setCoordsOn(false);
-		        	//intFrame.getView().getController().deSelectAll();
 		        	da.repaint();
 				}
 			} else {

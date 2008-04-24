@@ -60,7 +60,7 @@ import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumnModel;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Edge;
+import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
 import br.ufmg.dees.insane.model.prep.mesh.analysis.MeshAnalysisModel;
@@ -99,9 +99,9 @@ public class FramedLineLoadsDialog extends JDialog implements ActionListener {
 	private NumberFormat nf;
     private final ResourceBundle bundle;
 	private final MeshPrepModel meshModel;
-	private final Edge firstElem;
+	private final Face firstElem;
 	private final MeshPrepController controller;
-	private final ArrayList<Edge> elementList;
+	private final ArrayList<Face> elementList;
 	private final String gAnalysisType;
 	private int loadingIndex = 0;
 	private int elemLoadIndex = 0;
@@ -110,27 +110,23 @@ public class FramedLineLoadsDialog extends JDialog implements ActionListener {
     private JTable tablePointLoads;
     private DTableModel tableModel;
     private String[] columnName;
-    private final double lenght;
+    private final double length;
     private double dist;
-    private ArrayList<AnalysisModel> anModelList;
     private ArrayList<Integer> tableCellsEditable;
+    private boolean isGlobalSystem;
 
 //	****************************************************************************  	
     
     /**
      * The default constructor.
-     * @param parent the current InternalInterfaceMesh
-     * @param elementList an ArrayList with the selected elements.
-     * @param lenght the reference length.
-     * @param analysisModelList The ArrayList of AnalysisModel.
+	 * @param parent The InternalInterfaceMesh
+	 * @param elemList The ArrayList of faces
      */
-    public FramedLineLoadsDialog(InternalInterfaceMesh parent, ArrayList<Edge> elementList, double lenght, ArrayList<AnalysisModel> analysisModelList)
-	{
+    public FramedLineLoadsDialog(InternalInterfaceMesh parent, ArrayList<Face> elemList) {
     	this.intFrame = parent;
-    	this.elementList = elementList;
+    	this.elementList = elemList;
     	this.firstElem = elementList.get(0);
-    	this.lenght = lenght;
-    	this.anModelList = analysisModelList;
+    	this.length = (Double) firstElem.getValue("LENGTH");
     	this.meshModel = intFrame.getController().getMeshModel();
     	this.gAnalysisType = meshModel.getGlobalAnalysisModel();
     	this.controller = this.intFrame.getController();
@@ -160,6 +156,15 @@ public class FramedLineLoadsDialog extends JDialog implements ActionListener {
     	MeshAnalysisModel mam = new MeshAnalysisModel(bundle);
     	mam.makeAnalysis(meshModel.getGlobalAnalysisModel());
     	this.tableCellsEditable = mam.getTableCellsEditable();
+    	
+    	// Verify the system of coordinates
+    	if ((gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg26")))    // 1D Straight Line
+    	 || (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg27")))    // 2D Straight Line
+    	 || (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg28")))) { // 3D Straight Line
+    		isGlobalSystem = true;
+    	  } else {
+    		  isGlobalSystem = false; // Framed elements
+    	  }
 
     	// Building the table
  		Object[][] cells = new Object[0][10];
@@ -535,7 +540,8 @@ public class FramedLineLoadsDialog extends JDialog implements ActionListener {
      * Updates the list of the line loads.
      * @return lineLoadsName
      */
-    private String[] updateLineLoadList() {    	
+    @SuppressWarnings("unchecked")
+	private String[] updateLineLoadList() {    	
     	String[] lineLoadsName;
     	MeshLoading currentLoading = meshModel.getLoadingList().get(loadingIndex);
     
@@ -545,9 +551,12 @@ public class FramedLineLoadsDialog extends JDialog implements ActionListener {
 	    	int nL = lineLoadsList.size();
         	lineLoadsName = new String[nL];
 	    	
+        	ArrayList<Vertex> endVertex = (ArrayList<Vertex>) firstElem.getValue("ENDVERTEX");
+        	Vertex vi = endVertex.get(0);
+        	Vertex vf = endVertex.get(1);
 	    	for (int i = 0; i < nL; i++) {
 	    		lineLoadsName[i] = bundle.getString("dlgElLineLoads_msg7") + (i + 1) + ":  No "
-	    						   + firstElem.getVStart().getId() + "  >>   No " + firstElem.getVEnd().getId();
+	    						   + vi.getId() + "  >>   No " + vf.getId();
 	    	}
     	} else {
     		lineLoadsName = new String[1];
@@ -643,7 +652,7 @@ public class FramedLineLoadsDialog extends JDialog implements ActionListener {
     	MeshLoading currentLoading = meshModel.getLoadingList().get(loadingIndex);
     	
     	for (int i = 0; i < this.elementList.size(); i++) {
-        	Edge el = elementList.get(i);
+        	Face el = elementList.get(i);
         	MeshElementLineLoad elemLoad = new MeshElementLineLoad();
         	currentLoading.addLineLoad(el.getId(), elemLoad);
     	}
@@ -668,7 +677,9 @@ public class FramedLineLoadsDialog extends JDialog implements ActionListener {
     /** 
      * Adds a new line at point load table.
      */
-    private void addPointLoad() {
+    @SuppressWarnings("unchecked")
+	private void addPointLoad() {
+
     	MeshLoading currentLoading = meshModel.getLoadingList().get(loadingIndex);
     	ArrayList<MeshElementLoad> elemLineLoadList = currentLoading.getElmLineLoads().get(firstElem.getId());
     	MeshElementLoad currentElemLoad = elemLineLoadList.get(elemLoadIndex);
@@ -678,34 +689,43 @@ public class FramedLineLoadsDialog extends JDialog implements ActionListener {
     	if (npl == 0) {
     		dist = 0;
     	} else if (npl == 1) {
-    		dist = lenght;
+    		dist = length;
     	} else {
-        	dist = lenght / npl;
+        	dist = length / npl;
     	}
     	
-//    	ArrayList<IPoint3d> loadCoords = new ArrayList<IPoint3d>();
-//        
-//    	for (int m = 0; m < this.elementList.size(); m++) {
-//        	Edge el = elementList.get(m);
-//    		double[] delta = this.getDelta(el, dist);
-//        	IPoint3d p3d = new IPoint3d(el.getVStart().getCoords().getX() + delta[0], 
-//        								el.getVStart().getCoords().getY() + delta[1], 
-//        								el.getVStart().getCoords().getZ() + delta[2]);
-//        	loadCoords.add(p3d);
-//        }
+    	ArrayList<IPoint3d> loadCoords = new ArrayList<IPoint3d>();
+        
+    	for (int m = 0; m < this.elementList.size(); m++) {
+        	Face elem = elementList.get(m);
+        	ArrayList<Vertex> endVertex = (ArrayList<Vertex>) elem.getValue("ENDVERTEX");
+        	Vertex vi = endVertex.get(0);
+        	Vertex vf = endVertex.get(1);
+        	
+    		double[] delta = this.getDelta(vi, vf, dist);
+        	IPoint3d p3d = new IPoint3d(vi.getCoords().getX() + delta[0], 
+        								vi.getCoords().getY() + delta[1], 
+        								vi.getCoords().getZ() + delta[2]);
+        	loadCoords.add(p3d);
+        }
     	
+
     	IPoint3d p3d = new IPoint3d(dist, 0, 0);
     	
         // Updates the Table
     	Object[] newLine = new Object[10];
     	newLine[0] = tablePointLoads.getRowCount() + 1;
-    	newLine[1] = "" + nf.format(p3d.getX());
-    	newLine[2] = "" + nf.format(p3d.getY());
-    	newLine[3] = "" + nf.format(p3d.getZ());
     	
-//    	newLine[1] = "" + nf.format(loadCoords.get(0).getX());
-//    	newLine[2] = "" + nf.format(loadCoords.get(0).getY());
-//    	newLine[3] = "" + nf.format(loadCoords.get(0).getZ());
+    	if (isGlobalSystem) {
+        	newLine[1] = "" + nf.format(loadCoords.get(0).getX());
+        	newLine[2] = "" + nf.format(loadCoords.get(0).getY());
+        	newLine[3] = "" + nf.format(loadCoords.get(0).getZ());
+    	} else {
+        	newLine[1] = "" + nf.format(p3d.getX());
+        	newLine[2] = "" + nf.format(p3d.getY());
+        	newLine[3] = "" + nf.format(p3d.getZ());
+    	}
+
     	newLine[4] = "0.0";
     	newLine[5] = "0.0";
     	newLine[6] = "0.0";
@@ -728,19 +748,16 @@ public class FramedLineLoadsDialog extends JDialog implements ActionListener {
     	for (int j = 0; j < 6; j++) { dpv.addPointValue(0.0); }
     	
         for (int k = 0; k < this.elementList.size(); k++) {
-        	Edge elem = elementList.get(k);
+        	Face elem = elementList.get(k);
         	MeshPointLoad mpl = new MeshPointLoad();
         	mpl.setLoad(dpv);
         	mpl.setRelativeDistance(dist);
-        	mpl.setCoord(p3d);
         	
-//    		IPoint3d vIni = elem.getVStart().getCoords();
-//    		double x = loadCoords.get(k).getX() - vIni.getX();
-//    		double y = loadCoords.get(k).getY() - vIni.getY();
-//    		double z = loadCoords.get(k).getZ() - vIni.getZ();
-//    		IPoint3d pLocal = new IPoint3d(x, y, z);
-//    		mpl.setCoord(pLocal);
-    		// global >> mpl.setCoord(loadCoords.get(k));
+        	if (isGlobalSystem) {
+        		mpl.setCoord(loadCoords.get(k));
+        	} else {
+        		mpl.setCoord(p3d);
+        	}
 
         	// Adding a new MeshPointLoad to the selected MeshElemLoad.
         	ArrayList<MeshElementLoad> elemLineLoadsList = currentLoading.getElmLineLoads().get(elem.getId());
@@ -768,7 +785,7 @@ public class FramedLineLoadsDialog extends JDialog implements ActionListener {
     	MeshLoading currentLoading = meshModel.getLoadingList().get(loadingIndex);
     	
         for (int i = 0; i < this.elementList.size(); i++) {
-        	Edge elem = elementList.get(i);
+        	Face elem = elementList.get(i);
         	ArrayList<MeshElementLoad> elemLineLoadList = currentLoading.getElmLineLoads().get(elem.getId());
         	
         	if (!elemLineLoadList.isEmpty()) {
@@ -819,7 +836,7 @@ public class FramedLineLoadsDialog extends JDialog implements ActionListener {
         	this.closeCellEditor();
 
     		for (int k = 0; k < this.elementList.size(); k++) {
-    			Edge elem = elementList.get(k);
+    			Face elem = elementList.get(k);
     			ArrayList<MeshElementLoad> elemLoadList = currentLoading.getElmLineLoads().get(elem.getId());
     			MeshElementLoad elemLoad = elemLoadList.get(elemLoadIndex);
     			elemLoad.getPointLoadsList().remove(sel);
@@ -862,9 +879,9 @@ public class FramedLineLoadsDialog extends JDialog implements ActionListener {
         MeshLoading currentLoading = meshModel.getLoadingList().get(loadingIndex);
 
         for (int k = 0; k < this.elementList.size(); k++) {
-        	Edge edge = elementList.get(k);
+        	Face elem = elementList.get(k);
             
-			ArrayList<MeshElementLoad> elemLineLoadList = currentLoading.getElmLineLoads().get(edge.getId());
+			ArrayList<MeshElementLoad> elemLineLoadList = currentLoading.getElmLineLoads().get(elem.getId());
 			if (!elemLineLoadList.isEmpty()) {
 				
 				MeshElementLineLoad elemLineLoad = (MeshElementLineLoad) elemLineLoadList.get(elemLoadIndex);
@@ -895,7 +912,7 @@ public class FramedLineLoadsDialog extends JDialog implements ActionListener {
 		    		}
 
 	    			// Sets the mapping loads to the MeshElementLoad.
-	    			this.mappingLoads(edge, elemLineLoad, this.anModelList.get(k));
+	    			this.mappingLoads(elem, elemLineLoad);
 
 		    	} // end of >> if (!pointLoadList.isEmpty())	
 			} // end of >> if (!elemLineLoadList.isEmpty())
@@ -913,12 +930,11 @@ public class FramedLineLoadsDialog extends JDialog implements ActionListener {
     
     /**
      * Mapping the loading.
-     * @param edge The Edge
+     * @param face The face that represents the element
      * @param elemLineLoad The current MeshElementLineLoad
-     * @param anModel The AnalysisModel
      */
     @SuppressWarnings("unchecked")
-	private void mappingLoads(Edge edge, MeshElementLineLoad elemLineLoad, AnalysisModel anModel) {
+	private void mappingLoads(Face face, MeshElementLineLoad elemLineLoad) {
     	
     	if (elemLineLoad.getPointLoadsList().size() > 1) {
         	ArrayList<MeshElementLoad> tempLineLoadList = new ArrayList<MeshElementLoad>();
@@ -926,16 +942,21 @@ public class FramedLineLoadsDialog extends JDialog implements ActionListener {
         	
     		MeshParserElementLineValue parserElementLineValue = new MeshParserElementLineValue(tempLineLoadList);
         	
-        	Vertex v1 = edge.getVStart();
-        	Vertex v2 = edge.getVEnd();
-
-        	parserElementLineValue.setDoflabels((StringPointValues) v1.getValue("DOF_LABELS"));
-        	parserElementLineValue.setRotation(getRotationMatrixToGlobal(v1, v2, anModel));
-        	parserElementLineValue.setTranslation(getTranslationMatrix(v1, v2, anModel));
+    		MeshAnalysisModel mam = new MeshAnalysisModel(bundle);
+    		mam.makeAnalysis((String) face.getValue("ANALYSISMODEL"));
+        	AnalysisModel anModel = mam.getAnalysisModel();
+        	
+        	ArrayList<Vertex> endVertex = (ArrayList<Vertex>) face.getValue("ENDVERTEX");
+        	Vertex vi = endVertex.get(0);
+        	Vertex vf = endVertex.get(1);
+        	
+        	parserElementLineValue.setDoflabels((StringPointValues) vi.getValue("DOF_LABELS"));
+        	parserElementLineValue.setRotation(getRotationMatrixToGlobal(vi, vf, anModel));
+        	parserElementLineValue.setTranslation(getTranslationMatrix(vi, vf, anModel));
         	ArrayList<IValue> valueList = parserElementLineValue.computeValues();  
 
         	elemLineLoad.setLoadValues(valueList);
-        	elemLineLoad.setAngles(this.getAngles(v1, v2, anModel));
+        	elemLineLoad.setAngles(this.getAngles(vi, vf, anModel));
     	} else {
     		elemLineLoad.setLoadValues(new ArrayList<IValue>());
     	}
@@ -1019,40 +1040,6 @@ public class FramedLineLoadsDialog extends JDialog implements ActionListener {
 
 		return t;
 	}
-	
-//  ****************************************************************************
-	
-	
-//	/**
-//	 * Returns a point at the local system.
-//	 * @param p3d The point at the global system.
-//	 * @param edge The edge that represents the frame elem.
-//	 * @return localPt
-//	 */
-//	private IPoint3d getLocalCoordinates(IPoint3d p3d, Edge edge) {
-//		IPoint3d vIni = edge.getVStart().getCoords();
-//		
-//		double x = p3d.getX() - vIni.getX();
-//		double y = p3d.getY() - vIni.getY();
-//		double z = p3d.getZ() - vIni.getZ();
-//		IPoint3d localPt = new IPoint3d(x, y, z);
-//		
-//		IMatrix cn = new IMatrix(3, 1);
-//		cn.setZero();
-//		cn.setElement(0, 0, p3d.getX());
-//		cn.setElement(1, 0, p3d.getY());
-//		cn.setElement(2, 0, p3d.getZ());
-//		
-//		IMatrix temp = (IMatrix) elemRotMatrix.clone();
-//		temp.mul(cn);
-//		
-//		IPoint3d localPt = new IPoint3d(temp.getElement(0, 0), temp.getElement(1, 0), temp.getElement(2, 0));
-//		
-//		System.out.println();
-//		System.out.println("Global point: " + p3d.getX() + " , " + p3d.getY() + " , " + p3d.getZ());
-//		System.out.println("Local  point: " + localPt.getX() + " , " + localPt.getY() + " , " + localPt.getZ());
-//		return localPt;
-//	}
 
 //  ****************************************************************************
     
@@ -1180,90 +1167,101 @@ public class FramedLineLoadsDialog extends JDialog implements ActionListener {
 
     /**
      * Returns the increments that will be added to each coordinate of a point.
-     * @param ed the edge of the element.
+     * @param vi the first vertex
+     * @param vf the last vertex.
      * @param dist the relative distance where the load was positioned.
      * @return delta
      */
-    private double[] getDelta(Edge ed, double dist) {
-    	Vertex v1 = ed.getVStart();
-    	Vertex v2 = ed.getVEnd();
-    	
-    	double deltaX = v2.getCoords().getX() - v1.getCoords().getX();
-    	double deltaY = v2.getCoords().getY() - v1.getCoords().getY();
-    	double deltaZ = v2.getCoords().getZ() - v1.getCoords().getZ();
+	private double[] getDelta(Vertex vi, Vertex vf, double dist) {
 
-    	double px = deltaX / lenght;
-    	double py = deltaY / lenght;
-    	double pz = deltaZ / lenght;
+		double deltaX = vf.getCoords().getX() - vi.getCoords().getX();
+		double deltaY = vf.getCoords().getY() - vi.getCoords().getY();
+		double deltaZ = vf.getCoords().getZ() - vi.getCoords().getZ();
 
-    	double[] delta = new double[3];
-    	delta[0] = px * dist;
-    	delta[1] = py * dist;
-    	delta[2] = pz * dist;
-    	
-    	return delta;
-    }     
-    
-//  ****************************************************************************
-    
+		double px = deltaX / length;
+		double py = deltaY / length;
+		double pz = deltaZ / length;
+
+		double[] delta = new double[3];
+		delta[0] = px * dist;
+		delta[1] = py * dist;
+		delta[2] = pz * dist;
+
+		return delta;
+	}
+
+ // ****************************************************************************
+
     /** 
      * Updates the coordinates of each point load by element.
-     * @param ed the edge that represents the element.
+     * @param face the face that represents the element.
      * @param dist the relative distance where the load was positioned.
      * @return p3d
      */
-    private IPoint3d updatesLoadCoordsByElement(Edge ed, double dist) {
+	@SuppressWarnings("unchecked")
+	private IPoint3d updatesLoadCoordsByElement(Face face, double dist) {
     	IPoint3d p3d, pTemp;
     	double dr = 0;
-    	Vertex v1 = ed.getVStart();
-    	Vertex v2 = ed.getVEnd();
     	
-    	double[] delta = this.getDelta(ed, dist);
+    	ArrayList<Vertex> endVertex = (ArrayList<Vertex>) face.getValue("ENDVERTEX");
+    	Vertex vi = endVertex.get(0);
+    	Vertex vf = endVertex.get(1);
+
+    	double[] delta = this.getDelta(vi, vf, dist);
 
 		if (vRef == 1) {
-			pTemp = new IPoint3d(v1.getCoords().getX() + delta[0], 
-        			 			 v1.getCoords().getY() + delta[1], 
-        			 			 v1.getCoords().getZ() + delta[2]);
+			pTemp = new IPoint3d(vi.getCoords().getX() + delta[0], 
+        			 			 vi.getCoords().getY() + delta[1], 
+        			 			 vi.getCoords().getZ() + delta[2]);
 			
-	 		double x = pTemp.getX() - v1.getCoords().getX();
-			double y = pTemp.getY() - v1.getCoords().getY();
-			double z = pTemp.getZ() - v1.getCoords().getZ();
+			double x = pTemp.getX() - vi.getCoords().getX();
+			double y = pTemp.getY() - vi.getCoords().getY();
+			double z = pTemp.getZ() - vi.getCoords().getZ();
 			
 			dr = Math.sqrt(Math.pow(x, 2) + Math.pow(y, 2) + Math.pow(z, 2));
 			
 		} else {
-			pTemp = new IPoint3d(v2.getCoords().getX() - delta[0], 
-        			 			 v2.getCoords().getY() - delta[1], 
-        			 			 v2.getCoords().getZ() - delta[2]);
+			pTemp = new IPoint3d(vf.getCoords().getX() - delta[0], 
+        			 			 vf.getCoords().getY() - delta[1], 
+        			 			 vf.getCoords().getZ() - delta[2]);
 	 		
-			double x = pTemp.getX() - v1.getCoords().getX();
-			double y = pTemp.getY() - v1.getCoords().getY();
-			double z = pTemp.getZ() - v1.getCoords().getZ();
+			double x = pTemp.getX() - vi.getCoords().getX();
+			double y = pTemp.getY() - vi.getCoords().getY();
+			double z = pTemp.getZ() - vi.getCoords().getZ();
 			
 			dr = Math.sqrt(Math.pow(x, 2) + Math.pow(y, 2) + Math.pow(z, 2));
 		}
 
-		p3d = new IPoint3d(dr, 0, 0);
-		
-    	return p3d;
-    }
+    	if (isGlobalSystem) {
+    		p3d = pTemp;
+    	} else {
+    		p3d = new IPoint3d(dr, 0, 0);
+    	}
 
+    	return p3d;
+	}    
+    
 //  ****************************************************************************
     
     /** 
      * Calculates and changes the coordinates of the load. 
      */
-    private void changeLoadCoords() {	
+    @SuppressWarnings("unchecked")
+	private void changeLoadCoords() {	
     	if (tablePointLoads.getSelectedRow() >= 0) {
 	    	this.closeCellEditor();
 	    	
 	    	int currentPtLoad = tablePointLoads.getSelectedRow();
 
 			ReferencePointDialog dlg = new ReferencePointDialog(intFrame, this);
+
+	    	ArrayList<Vertex> endVertex = (ArrayList<Vertex>) firstElem.getValue("ENDVERTEX");
+	    	Vertex vi = endVertex.get(0);
+	    	Vertex vf = endVertex.get(1);
 			
-			dlg.setElementLenght("" + lenght);
-			dlg.setStartNode(InquiryView.getVertexInfo(firstElem.getVStart(), bundle));
-			dlg.setEndNode(InquiryView.getVertexInfo(firstElem.getVEnd(), bundle));
+			dlg.setElementLenght("" + length);
+			dlg.setStartNode(InquiryView.getVertexInfo(vi, bundle));
+			dlg.setEndNode(InquiryView.getVertexInfo(vf, bundle));
 			dlg.setVisible(true);
 	
 			if (dlg.getOptionButton() == 0) {
@@ -1271,23 +1269,27 @@ public class FramedLineLoadsDialog extends JDialog implements ActionListener {
 				this.vRef = dlg.getReferenceNode();
 				
 		        MeshLoading currentLoading = meshModel.getLoadingList().get(loadingIndex);
+		        IPoint3d refPoint = null;
+		        
 		        for (int i = 0; i < this.elementList.size(); i++) {
-		        	Edge elem = elementList.get(i);
+		        	Face elem = elementList.get(i);
 					ArrayList<MeshElementLoad> elemLoadList = currentLoading.getElmLineLoads().get(elem.getId());
 					MeshElementLoad elemLoad = elemLoadList.get(elemLoadIndex);
 			    	ArrayList<MeshPointLoad> ptLoadlist = elemLoad.getPointLoadsList();
 			        MeshPointLoad mpl = ptLoadlist.get(currentPtLoad);
 			        mpl.setRelativeDistance(dist);
+			        
 			        IPoint3d p3d = updatesLoadCoordsByElement(elem, dist);
-			        mpl.setCoord(p3d);
+		        	mpl.setCoord(p3d);
+		        	if (i == 0) { refPoint = p3d; }
 		        }
 				
-		        IPoint3d p3d = updatesLoadCoordsByElement(firstElem, dist);
+		        //IPoint3d p3d = updatesLoadCoordsByElement(firstElem, dist);
 		      
 				// update the table and the model
-				tablePointLoads.setValueAt("" + p3d.getX(), currentPtLoad, 1);
-				tablePointLoads.setValueAt("" + p3d.getY(), currentPtLoad, 2);
-				tablePointLoads.setValueAt("" + p3d.getZ(), currentPtLoad, 3);
+				tablePointLoads.setValueAt("" + refPoint.getX(), currentPtLoad, 1);
+				tablePointLoads.setValueAt("" + refPoint.getY(), currentPtLoad, 2);
+				tablePointLoads.setValueAt("" + refPoint.getZ(), currentPtLoad, 3);
 				
 				this.applyLoads();
 			}

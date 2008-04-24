@@ -217,13 +217,15 @@ public class GlobalAnalysisModelDialog extends JDialog implements ActionListener
     	String[] options = null;
     	
     	if (sel == 0) { // Framed
-      		options = new String[6];
+      		options = new String[8];
       		options[0] = analysisModelList.get(0);
       		options[1] = analysisModelList.get(1);
       		options[2] = analysisModelList.get(2);
       		options[3] = analysisModelList.get(3);
       		options[4] = analysisModelList.get(4);
       		options[5] = analysisModelList.get(5);
+      		options[6] = analysisModelList.get(9);
+      		options[7] = analysisModelList.get(10);
     		
     	} else if (sel == 1) { // Reissner Mindlin Plate
       		options = new String[6];

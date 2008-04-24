@@ -802,9 +802,12 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 		tbs.add(getToolBarSelect());
 		if (!this.getController().getMeshModel().hasAttributes()) {
 			tbs.add(getToolBarModify());
+			tbs.add(getToolBarInquiry());
+		} else {
+			tbs.add(getToolBarInquiry());
+			tbs.add(getToolBarShow());
 		}
-		tbs.add(getToolBarInquiry());
-		tbs.add(getToolBarShow());
+		
 		return tbs;
 	}
 

@@ -112,6 +112,7 @@ public class NodalLoadsComposer implements Composable {
 									NodalLoadDraw draw = new NodalLoadDraw.FX(p3d, this.view, fx);
 									draw.setLabel("Fx = " + fx);
 									draw.setLabelAngle(0);
+									draw.setLabelColor(loadColor);
 									draw.setLoadColor(loadColor);
 									draw.setLabelOn(nodalLoadVisualizable.isLabelOn());
 									draw.setLabelSize(nodalLoadVisualizable.getLabelSize());
@@ -131,6 +132,7 @@ public class NodalLoadsComposer implements Composable {
 									NodalLoadDraw draw = new NodalLoadDraw.FY(p3d, this.view, fy);
 									draw.setLabel("Fy = " + fy);
 									draw.setLabelAngle(Math.PI / 2);
+									draw.setLabelColor(loadColor);
 									draw.setLoadColor(loadColor);
 									draw.setLabelOn(nodalLoadVisualizable.isLabelOn());
 									draw.setLabelSize(nodalLoadVisualizable.getLabelSize());
@@ -150,6 +152,7 @@ public class NodalLoadsComposer implements Composable {
 									NodalLoadDraw draw = new NodalLoadDraw.FZ(p3d, this.view, fz);
 									draw.setLabel("Fz = " + fz);
 									draw.setLabelAngle(0);
+									draw.setLabelColor(loadColor);
 									draw.setLoadColor(loadColor);
 									draw.setLabelOn(nodalLoadVisualizable.isLabelOn());
 									draw.setLabelSize(nodalLoadVisualizable.getLabelSize());
@@ -169,6 +172,7 @@ public class NodalLoadsComposer implements Composable {
 									NodalLoadDraw draw = new NodalLoadDraw.MX(p3d, this.view, mx);
 									draw.setLabel("Mx = " + mx);
 									draw.setLabelAngle(0);
+									draw.setLabelColor(loadColor);
 									draw.setLoadColor(loadColor);
 									draw.setLabelOn(nodalLoadVisualizable.isLabelOn());
 									draw.setLabelSize(nodalLoadVisualizable.getLabelSize());
@@ -188,6 +192,7 @@ public class NodalLoadsComposer implements Composable {
 									NodalLoadDraw draw = new NodalLoadDraw.MY(p3d, this.view, my);
 									draw.setLabel("My = " + my);
 									draw.setLabelAngle(Math.PI / 2);
+									draw.setLabelColor(loadColor);
 									draw.setLoadColor(loadColor);
 									draw.setLabelOn(nodalLoadVisualizable.isLabelOn());
 									draw.setLabelSize(nodalLoadVisualizable.getLabelSize());
@@ -207,6 +212,7 @@ public class NodalLoadsComposer implements Composable {
 									NodalLoadDraw draw = new NodalLoadDraw.MZ(p3d, this.view, mz);
 									draw.setLabel("Mz = " + mz);
 									draw.setLabelAngle(0);
+									draw.setLabelColor(loadColor);
 									draw.setLoadColor(loadColor);
 									draw.setLabelOn(nodalLoadVisualizable.isLabelOn());
 									draw.setLabelSize(nodalLoadVisualizable.getLabelSize());
