@@ -119,24 +119,18 @@ public class ElementDraw extends Draw {
 			Point p = this.transform(points.get(j));
 			shape.addPoint(p.x, p.y);
 		}
-		Color color;
 		
 		switch (this.fillType) {
 		case NONE:
 			break;
 		case TRANSPARENT:
-			color = this.fillColor;
-			float red = (color.getRed() / 255f);
-			float green = (color.getGreen() / 255f);
-			float blue = (color.getBlue() / 255f);
-			Color trans = new Color(red, green, blue, intensity);
+			Color trans = new Color(fillColor.getRed() / 255f, fillColor.getGreen() / 255f, fillColor.getBlue() / 255f, intensity);
 			g2.setPaint(trans);
 			g2.setStroke(new BasicStroke(0.0f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
 			g2.fill(shape);
 			break;
 		case OPAQUE:
-			color = this.fillColor;
-			g2.setPaint(color);
+			g2.setPaint(fillColor);
 			g2.fill(shape);
 			break;
 		default:
@@ -153,6 +147,7 @@ public class ElementDraw extends Draw {
 				} else if (i == this.points.size() - 1) {
 					line = new LineDraw(points.get(i), points.get(0), this.getView(), null);
 				}
+				line.setWidth(lineWidth);
 				line.draw(g2);
 			}
 		}
@@ -189,6 +184,7 @@ public class ElementDraw extends Draw {
 				} else if (i == this.points.size() - 1) {
 					line = new LineDraw(points.get(i), points.get(0), this.getView(), null);
 				}
+				line.setWidth(lineWidth);
 				line.draw(g2);
 			}
 		}
