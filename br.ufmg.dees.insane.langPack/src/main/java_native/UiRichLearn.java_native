@@ -245,7 +245,9 @@ public class UiRichLearn extends ListResourceBundle {
 		{"uiModelCompleteStiffnessDialog", "Model Complete Stiffness Matrix"},
 		{"uiModelReducedForcesDialog", "Model Reduced Forces Vector"},
 		{"uiModelCompleteNodalForcesDialog", "Model Complete Nodal Forces Vector"},
-		{"uiModelEquilibriumDialog", "p = k * d - fe"},
+		{"uiModelEquilibriumDialog", "P = K * d - Feq"},
+		{"uiModelEquilibriumFullDialog", "K * d = P - Feq"},
+		{"uiModelEquilibriumRedDialog", "Kred * d = Pred - Feq-red"},
 		{"uiModelReducedNodalForcesDialog", "Model Reduced Nodal Forces Vector"},
 		{"uiModelReducedStiffnessDialog", "Model Reduced Stiffness Matrix"},
 		

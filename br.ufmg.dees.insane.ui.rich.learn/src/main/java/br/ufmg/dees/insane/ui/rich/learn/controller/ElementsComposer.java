@@ -133,9 +133,11 @@ public class ElementsComposer implements Composable {
 			ed.setSelectColor(this.view.getViewState().getGeneralVisualizable().getSelectColor());
 			ed.draw(g);
 		}
-		for (int i = 0; i < labels.size(); i++) {
-			g.setColor(faceVisualizable.getLabelColor());
-			labels.get(i).draw(g);
+		if (faceVisualizable.isLabelOn()) {
+			for (int i = 0; i < labels.size(); i++) {
+				g.setColor(faceVisualizable.getLabelColor());
+				labels.get(i).draw(g);
+			}
 		}
 	}
 

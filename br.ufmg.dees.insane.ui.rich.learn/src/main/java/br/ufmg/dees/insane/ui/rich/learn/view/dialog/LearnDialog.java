@@ -75,6 +75,7 @@ public abstract class LearnDialog implements ActionListener, MouseListener, Wind
 		this.parent = parent;
 		this.dlg = new JDialog(parent.getOwner());
 		this.getParent().getView().getDrawingArea().addMouseListener(this);
+		InternalInterfaceLearn.getbtnSolution().addActionListener(this);
 		this.getDialog().addWindowListener(this);
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
 		ToolTipManager.sharedInstance().setInitialDelay(0);
@@ -126,6 +127,7 @@ public abstract class LearnDialog implements ActionListener, MouseListener, Wind
 	/** {@inheritDoc} */
 	protected void approvedPerform(int command) {
 		this.getParent().getView().getDrawingArea().removeMouseListener(this);
+		InternalInterfaceLearn.getbtnSolution().removeMouseListener(this);
 	}
 
 	/**
@@ -148,6 +150,7 @@ public abstract class LearnDialog implements ActionListener, MouseListener, Wind
 	public int getNumberOfTabs() {
 		if (!(this.tabbedPane.getTabCount() > 0)) {
 			this.getParent().getView().getDrawingArea().removeMouseListener(this);
+			InternalInterfaceLearn.getbtnSolution().removeMouseListener(this);
 			dlg.dispose();
 		}
 		return this.tabbedPane.getTabCount();
@@ -260,6 +263,7 @@ public abstract class LearnDialog implements ActionListener, MouseListener, Wind
 	/** {@inheritDoc} */
 	public void windowClosing(WindowEvent e) {
 		this.getParent().getView().getDrawingArea().removeMouseListener(this);
+		InternalInterfaceLearn.getbtnSolution().removeMouseListener(this);
 		dlg.dispose();
 	}
 
