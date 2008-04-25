@@ -54,7 +54,7 @@ import br.ufmg.dees.insane.ui.rich.learn.view.InternalInterfaceLearn;
  * @since January 2008
  */	
 public abstract class LearnDialog implements ActionListener, MouseListener, WindowListener {
-	
+
 	private InternalInterfaceLearn parent;
 	private ResourceBundle bundle;
 	private int selectionElemsNumber = 0;
@@ -66,7 +66,7 @@ public abstract class LearnDialog implements ActionListener, MouseListener, Wind
 	private JPanel confirmationPane = new JPanel();
 	private JButton ok = new JButton("OK");
 	private JButton cancel = new JButton("Cancel");
-	
+
 	/**
 	 * The Constructor method for this class.
 	 * @param parent A Internal Interface Learn.
@@ -75,17 +75,17 @@ public abstract class LearnDialog implements ActionListener, MouseListener, Wind
 		this.parent = parent;
 		this.dlg = new JDialog(parent.getOwner());
 		this.getParent().getView().getDrawingArea().addMouseListener(this);
-		InternalInterfaceLearn.getbtnSolution().addActionListener(this);
+		InternalInterfaceLearn.getbtnSolution().addMouseListener(this);
 		this.getDialog().addWindowListener(this);
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichLearn", parent.getOwner().getLocale());
 		ToolTipManager.sharedInstance().setInitialDelay(0);
 	}
-	
+
 	/**
 	 * The method that executes and prepares the dialog to be shown.
 	 */
 	protected abstract void execute();
-	
+
 	/**
 	 * The method that shows the dialog.
 	 * @param title The title.
@@ -110,7 +110,7 @@ public abstract class LearnDialog implements ActionListener, MouseListener, Wind
 		dlg.pack();
 		dlg.setVisible(true);
 	}
-	
+
 	/** {@inheritDoc} */
 	public void actionPerformed(ActionEvent e) {
 		JButton btn = (JButton) e.getSource();
@@ -123,7 +123,7 @@ public abstract class LearnDialog implements ActionListener, MouseListener, Wind
 		dlg.dispose();
 		dlg.setVisible(false);
 	}
-	
+
 	/** {@inheritDoc} */
 	protected void approvedPerform(int command) {
 		this.getParent().getView().getDrawingArea().removeMouseListener(this);
@@ -155,7 +155,7 @@ public abstract class LearnDialog implements ActionListener, MouseListener, Wind
 		}
 		return this.tabbedPane.getTabCount();
 	}
-	
+
 	/**
 	 * Return the parent.
 	 * @return parent The parent.
@@ -179,7 +179,7 @@ public abstract class LearnDialog implements ActionListener, MouseListener, Wind
 	public JDialog getDialog() {
 		return dlg;
 	}
-	
+
 	/**
 	 * Return the tabbedPane.
 	 * @return tabbedPane The tabbedPane.
@@ -235,7 +235,7 @@ public abstract class LearnDialog implements ActionListener, MouseListener, Wind
 	public void setSelectionPointsNumber(int selectionPointsNumber) {
 		this.selectionPointsNumber = selectionPointsNumber;
 	}
-	
+
 	/** {@inheritDoc} */
 	public void mouseEntered(MouseEvent e) {
 	}
@@ -251,7 +251,7 @@ public abstract class LearnDialog implements ActionListener, MouseListener, Wind
 	/** {@inheritDoc} */
 	public void mouseReleased(MouseEvent arg0) {
 	}
-	
+
 	/** {@inheritDoc} */
 	public void windowActivated(WindowEvent e) {
 	}

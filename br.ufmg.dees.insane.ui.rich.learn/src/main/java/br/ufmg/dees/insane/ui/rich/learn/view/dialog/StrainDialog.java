@@ -157,7 +157,8 @@ public class StrainDialog extends LearnDialog {
 	
 	/** {@inheritDoc} */
 	public void mouseClicked(MouseEvent e) {
-		if (!(this.getSelectionElemsNumber() == ((LearnController) this.getParent().getView().getController()).getElementsSelection().size()) || !(this.getSelectionPointsNumber() == ((LearnController) this.getParent().getView().getController()).getNumberVertexSelection())) {
+		if (!(this.getSelectionElemsNumber() == ((LearnController) this.getParent().getView().getController()).getElementsSelection().size()) || !(this.getSelectionPointsNumber() == ((LearnController) this.getParent().getView().getController()).getNumberVertexSelection()) || e.getSource().equals(InternalInterfaceLearn.getBtnSolution())) {
+			this.initElementDisplacement();
 			this.execute();
 			this.setSelectionElemsNumber(((LearnController) this.getParent().getView().getController()).getElementsSelection().size());
 			this.setSelectionPointsNumber(((LearnController) this.getParent().getView().getController()).getNumberVertexSelection());

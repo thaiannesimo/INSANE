@@ -181,7 +181,8 @@ public class ElementEquilibriumDialog extends LearnDialog {
 	
 	/** {@inheritDoc} */
 	public void mouseClicked(MouseEvent e) {
-		if (!(this.getSelectionElemsNumber() == ((LearnController) this.getParent().getView().getController()).getElementsSelection().size())) {
+		if (!(this.getSelectionElemsNumber() == ((LearnController) this.getParent().getView().getController()).getElementsSelection().size()) || e.getSource().equals(InternalInterfaceLearn.getBtnSolution())) {
+			this.initElementDisplacement();
 			this.execute();
 			this.setSelectionElemsNumber(((LearnController) this.getParent().getView().getController()).getElementsSelection().size());
 		}

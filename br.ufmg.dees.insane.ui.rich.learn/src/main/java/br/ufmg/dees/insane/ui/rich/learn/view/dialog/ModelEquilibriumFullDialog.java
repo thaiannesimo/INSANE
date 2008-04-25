@@ -45,11 +45,11 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /**
- * ModelEquilibriumDialog is a class that displays a dialog.
+ * ModelEquilibriumFullDialog is a class that displays a dialog.
  * @author Fernandez, Luiz Henrique & Pitangueira, Roque
  * @since January 2008
  */
-public class ModelEquilibriumDialog extends LearnDialog {
+public class ModelEquilibriumFullDialog extends LearnDialog {
 
 	private DecimalField[][] displacementField;
 
@@ -57,7 +57,7 @@ public class ModelEquilibriumDialog extends LearnDialog {
 	 * The Constructor method for this class.
 	 * @param parent A Internal Interface Learn.
 	 */
-	public ModelEquilibriumDialog(InternalInterfaceLearn parent) {
+	public ModelEquilibriumFullDialog(InternalInterfaceLearn parent) {
 		super(parent);
 		initDisplacementsField();
 		execute();
@@ -148,7 +148,7 @@ public class ModelEquilibriumDialog extends LearnDialog {
 		MatrixPanel dlgD = new MatrixPanel(displacementField);
 		MatrixPanel dlgP = new MatrixPanel(pField);
 
-		HypothesisPanel f = new HypothesisPanel(dlgP, "P", "=", dlgK, "K", "*", dlgD, "d", "-", dlgF, "Feq");
+		HypothesisPanel f = new HypothesisPanel(dlgK, "K", "*", dlgD, "d", "=", dlgP, "P", "+", dlgF, "Feq");
 		this.getTabbedPane().addTab(this.getBundle().getString("uiMsgModel"), f);
 	}
 
@@ -257,10 +257,14 @@ public class ModelEquilibriumDialog extends LearnDialog {
 
 	/** {@inheritDoc} */
 	public void mouseClicked(MouseEvent e) {
+		if (e.getSource().equals(InternalInterfaceLearn.getBtnSolution())) {
+			initDisplacementsField();
+			execute();
+		}
 	}
 
 	/** {@inheritDoc} */
 	public void showDialog() {
-		this.showDialog("uiModelEquilibriumDialog");
+		this.showDialog("uiModelEquilibriumFullDialog");
 	}
 }
