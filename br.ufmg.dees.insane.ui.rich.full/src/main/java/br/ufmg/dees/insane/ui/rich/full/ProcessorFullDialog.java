@@ -846,10 +846,12 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
         // Standard Newton Raphson
 		if (stepId.equals(bundle.getString("dlgSolution_msg21"))) {
 	    	this.step = new StandardNewtonRaphson();
+	    	this.step.setConvType((byte)1);
 	    	
 	    //  Modified Newton Raphson	    	
 		} else {
 			this.step = new ModifiedNewtonRaphson();
+			this.step.setConvType((byte)1);
     	}
     
 		// Orthogonal Residue Standard Newton Raphson			
@@ -889,7 +891,7 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
      *  Makes the Damping Type.
      */
     private void makeDirectionControl() {
-		directionControl = this.cmbDirectionControl.getSelectedIndex();
+		directionControl = this.cmbDirectionControl.getSelectedIndex() + 1;
     } 
     
 //  ****************************************************************************
