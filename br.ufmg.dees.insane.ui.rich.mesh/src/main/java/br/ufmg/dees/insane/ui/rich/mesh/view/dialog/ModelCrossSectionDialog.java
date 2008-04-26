@@ -142,6 +142,9 @@ public class ModelCrossSectionDialog extends JDialog implements ActionListener {
 
 // ****************************************************************************
 
+	/**
+	 * @return sectionsModePanel
+	 */
 	private JPanel getSectionsModePanel() {
 		Dimension dimPanel = new Dimension(w, 55);
 		Dimension dimComboBox = new Dimension(w - 20, 25);
@@ -153,14 +156,14 @@ public class ModelCrossSectionDialog extends JDialog implements ActionListener {
 
 		// ComboBox
 		cmbDegeneration = new JComboBox();
-		cmbDegeneration.addItem(bundle.getString("dlgCrossSec_msg16"));
-		cmbDegeneration.addItem(bundle.getString("dlgCrossSec_msg17"));
-		cmbDegeneration.addItem(bundle.getString("dlgCrossSec_msg18"));
-		cmbDegeneration.addItem(bundle.getString("dlgCrossSec_msg19"));
-		cmbDegeneration.addItem(bundle.getString("dlgCrossSec_msg20"));
-		cmbDegeneration.addItem(bundle.getString("dlgCrossSec_msg21"));
-		cmbDegeneration.addItem(bundle.getString("dlgCrossSec_msg22"));
-		cmbDegeneration.addItem(bundle.getString("dlgCrossSec_msg29"));
+		cmbDegeneration.addItem(bundle.getString("dlgCrossSec_msg16")); // Generic section
+		cmbDegeneration.addItem(bundle.getString("dlgCrossSec_msg17")); // Retangular section ( b e h = ? )
+		cmbDegeneration.addItem(bundle.getString("dlgCrossSec_msg18")); // Circular section ( R = ? )
+		cmbDegeneration.addItem(bundle.getString("dlgCrossSec_msg19")); // Shape I ( bf, tf, h, tw = ? )
+		cmbDegeneration.addItem(bundle.getString("dlgCrossSec_msg20")); // Section generate by an editor
+		cmbDegeneration.addItem(bundle.getString("dlgCrossSec_msg21")); // Section with only one layer ( t = ? )
+		cmbDegeneration.addItem(bundle.getString("dlgCrossSec_msg22")); // Section with more layers ( t = t1+t2+...tn )
+		cmbDegeneration.addItem(bundle.getString("dlgCrossSec_msg29")); // Microplane section
 		cmbDegeneration.setPreferredSize(dimComboBox);
 		cmbDegeneration.setSelectedIndex(0);
 
@@ -547,6 +550,6 @@ public class ModelCrossSectionDialog extends JDialog implements ActionListener {
 		this.setDimensionComponent(space, new Dimension(10, 10));
 		return space;
 	}
-
+	
 // ****************************************************************************
 }

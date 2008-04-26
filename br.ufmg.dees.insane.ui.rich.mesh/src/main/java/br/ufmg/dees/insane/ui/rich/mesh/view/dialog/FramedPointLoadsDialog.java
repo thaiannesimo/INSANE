@@ -64,7 +64,6 @@ import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumnModel;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.analysisModel.FrameElmAnalysis;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
@@ -118,6 +117,7 @@ public class FramedPointLoadsDialog extends JDialog implements ActionListener {
 	private JComboBox 					cmbCoordsFontSize;
 	private PrepViewState 				state;
 	private ArrayList<Integer>          tableCellsEditable;
+	private boolean 					isGlobalSystem;
 
 // ****************************************************************************
 
@@ -160,6 +160,17 @@ public class FramedPointLoadsDialog extends JDialog implements ActionListener {
 		MeshAnalysisModel mam = new MeshAnalysisModel(bundle);
 		mam.makeAnalysis(meshModel.getGlobalAnalysisModel());
 		this.tableCellsEditable = mam.getTableCellsEditable();
+		
+    	// Verify the system of coordinates
+    	if ((gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg10")))    // Euler Space Frame
+    	 || (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg11")))    // Timoshenko Space Frame
+    	 || (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg26")))    // 1D Straight Line
+    	 || (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg27")))    // 2D Straight Line
+    	 || (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg28")))) { // 3D Straight Line
+    		isGlobalSystem = true;
+    	  } else {
+    		  isGlobalSystem = false; // Framed elements
+    	  }
     	
 		container = getContentPane();
 		container.add(BorderLayout.NORTH, getMainPanel());
@@ -554,17 +565,40 @@ public class FramedPointLoadsDialog extends JDialog implements ActionListener {
     /** 
      * Adds a point load to each element for the current loading. 
      */
+	@SuppressWarnings("unchecked")
 	private void addPointLoad() {
 		dist = length / 2;
+		
+    	ArrayList<IPoint3d> loadCoords = new ArrayList<IPoint3d>();
+        
+    	for (int m = 0; m < this.elementList.size(); m++) {
+        	Face elem = elementList.get(m);
+        	ArrayList<Vertex> endVertex = (ArrayList<Vertex>) elem.getValue("ENDVERTEX");
+        	Vertex vi = endVertex.get(0);
+        	Vertex vf = endVertex.get(1);
+        	
+    		double[] delta = this.getDelta(vi, vf, dist);
+        	IPoint3d p3d = new IPoint3d(vi.getCoords().getX() + delta[0], 
+        								vi.getCoords().getY() + delta[1], 
+        								vi.getCoords().getZ() + delta[2]);
+        	loadCoords.add(p3d);
+        }
 
 		IPoint3d p3d = new IPoint3d(dist, 0, 0);
 		
 		// Updates the Table
 		Object[] newLine = new Object[10];
 		newLine[0] = tablePointLoads.getRowCount() + 1;
-    	newLine[1] = "" + nf.format(p3d.getX());
-    	newLine[2] = "" + nf.format(p3d.getY());
-    	newLine[3] = "" + nf.format(p3d.getZ());
+		
+    	if (isGlobalSystem) {
+        	newLine[1] = "" + nf.format(loadCoords.get(0).getX());
+        	newLine[2] = "" + nf.format(loadCoords.get(0).getY());
+        	newLine[3] = "" + nf.format(loadCoords.get(0).getZ());
+    	} else {
+        	newLine[1] = "" + nf.format(p3d.getX());
+        	newLine[2] = "" + nf.format(p3d.getY());
+        	newLine[3] = "" + nf.format(p3d.getZ());
+    	}
 		newLine[4] = "0.0";
 		newLine[5] = "0.0";
 		newLine[6] = "0.0";
@@ -592,7 +626,13 @@ public class FramedPointLoadsDialog extends JDialog implements ActionListener {
 			MeshPointLoad mpl = new MeshPointLoad();
 			mpl.setLoad(dpv);
 			mpl.setRelativeDistance(dist);
-			mpl.setCoord(p3d);
+			
+        	if (isGlobalSystem) {
+        		mpl.setCoord(loadCoords.get(k));
+        	} else {
+        		mpl.setCoord(p3d);
+        	}
+
 			currentLoading.addPointLoad(elem.getId(), mpl);
 		}
 
@@ -779,12 +819,16 @@ public class FramedPointLoadsDialog extends JDialog implements ActionListener {
 		cn.setElement(1, 0, point2.getX());
 		cn.setElement(1, 1, point2.getY());
 		cn.setElement(1, 2, point2.getZ());
-
+		
 		IMatrix rt = anModel.getRotationMatrix(null, cn);
-		if (anModel instanceof FrameElmAnalysis) {
-			rt.transpose();
-		}
-
+		
+    	if (isGlobalSystem) {
+    		rt.transpose();
+    		rt.setIdentity();
+    	} else {
+    		rt.transpose();
+    	}
+    	
 		return rt;
 	}   
 	
@@ -812,6 +856,10 @@ public class FramedPointLoadsDialog extends JDialog implements ActionListener {
 		cn.setElement(1, 2, point2.getZ());
 
 		IMatrix t = anModel.getTranslationMatrix(null, cn);
+		
+    	if (isGlobalSystem) {
+    		t.setZero();
+    	}
 	
 		return t;
 	}	
@@ -983,7 +1031,11 @@ public class FramedPointLoadsDialog extends JDialog implements ActionListener {
 			dr = Math.sqrt(Math.pow(x, 2) + Math.pow(y, 2) + Math.pow(z, 2));
 		}
 
-		p3d = new IPoint3d(dr, 0, 0);
+    	if (isGlobalSystem) {
+    		p3d = pTemp;
+    	} else {
+    		p3d = new IPoint3d(dr, 0, 0);
+    	}
 		
     	return p3d;
 	}

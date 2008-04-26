@@ -335,7 +335,7 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 			elementType = "BarElement";
 			elementShape = "HermiteL2";
 			problemDriver = "Parametric";
-			intFrame.enableLoadButtons(false);
+			intFrame.enableLoadButtons(true);
 			
 		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg11"))) { // Timoshenko Space Frame
 			dofLabels.addPointValue("Dx");
@@ -347,7 +347,7 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 			elementType = "BarElement";
 			elementShape = "NULL"; // L2, L3 or L4
 			problemDriver = "Parametric";
-			intFrame.enableLoadButtons(false);
+			intFrame.enableLoadButtons(true);
 	
 		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg12"))) { // Reissner Mindlin Thick Plate
 			dofLabels.addPointValue("Dz");

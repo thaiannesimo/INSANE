@@ -158,7 +158,9 @@ public class FramedLineLoadsDialog extends JDialog implements ActionListener {
     	this.tableCellsEditable = mam.getTableCellsEditable();
     	
     	// Verify the system of coordinates
-    	if ((gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg26")))    // 1D Straight Line
+    	if ((gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg10")))    // Euler Space Frame
+    	 || (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg11")))    // Timoshenko Space Frame
+    	 || (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg26")))    // 1D Straight Line
     	 || (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg27")))    // 2D Straight Line
     	 || (gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg28")))) { // 3D Straight Line
     		isGlobalSystem = true;
@@ -1008,8 +1010,14 @@ public class FramedLineLoadsDialog extends JDialog implements ActionListener {
 		cn.setElement(1, 2, point2.getZ());
 
 		IMatrix rt = anModel.getRotationMatrix(null, cn);
-		rt.transpose();
 		
+    	if (isGlobalSystem) {
+    		rt.transpose();
+    		rt.setIdentity();
+    	} else {
+    		rt.transpose();
+    	}
+
 		return rt;
 	}   
 	
@@ -1037,6 +1045,10 @@ public class FramedLineLoadsDialog extends JDialog implements ActionListener {
 		cn.setElement(1, 2, point2.getZ());
 
 		IMatrix t = anModel.getTranslationMatrix(null, cn);
+		
+    	if (isGlobalSystem) {
+    		t.setZero();
+    	}
 
 		return t;
 	}

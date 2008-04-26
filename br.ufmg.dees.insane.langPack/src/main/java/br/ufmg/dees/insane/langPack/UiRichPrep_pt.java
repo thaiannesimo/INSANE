@@ -94,7 +94,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"uiJoin", "Juntar duas arestas"},
 		{"uiReflexion", "Espelhar..."},
 		{"uiRotation", "Rotacionar..."},
-		{"uiScale", "Escalar..."},
+		{"uiScale", "Escalonar..."},
 		{"uiStretch", "Esticar / Mover"},
 		{"uiRegion", "Criar Regi\u00e3o"},
 		{"uiMakeHole", "Inserir furo poligonal"},

@@ -658,30 +658,45 @@ public class ElementAreaLoadsDialog extends JDialog implements ActionListener {
 
     	if (e.getSource() == btnApply) { 
     		this.applyLoads(); 
+    		
     	} else if (e.getSource() == btnClearLoads) { 
     		this.clearLoads(); 
+    		
     	} else if (e.getSource() == btnAddAreaLoad) { 
     		this.addElemAreaLoad(); 
+    		
     	} else if (e.getSource() == btnRemoveAreaLoad) { 
     		this.removeAreaLoad(); 
+    		
     	} else if (e.getSource() == btnAddPointLoad) { 
     		this.addPointLoad(); 
+    		
     	} else if (e.getSource() == btnRemovePointLoad) { 
     		this.removePointLoad(); 
+    		
 		} else if (e.getSource() == chkCoords) {
 			state.getNodalLoadVisualizable().setCoordsOn(chkCoords.isSelected());
-    		controller.composeOnlyLoads();
-    		intFrame.getView().getDrawingArea().repaint();	
+			if (chkCoords.isSelected()) {
+				state.getVertexVisualizable().setCoordsOn(false);
+			} else {
+				state.getVertexVisualizable().setCoordsOn(true);
+			}
+    		//controller.composeOnlyLoads();
+    		controller.compose();
+    		intFrame.getView().getDrawingArea().repaint();
+    		
 		} else if (e.getSource() == cmbCoordsFontSize) {
 			int h = Integer.parseInt((String) this.cmbCoordsFontSize.getSelectedItem());
 			state.getNodalLoadVisualizable().setCoordsSize(h);
     		controller.composeOnlyLoads();
-    		intFrame.getView().getDrawingArea().repaint();	    		
+    		intFrame.getView().getDrawingArea().repaint();
+    		
 		} else if (e.getSource() == btnOk) {
 			this.applyLoads();
 			this.optionButton = OK_OPTION;
 			this.setVisible(false);
-			this.dispose();    		
+			this.dispose();    
+			
     	} else {
     		this.optionButton = CLOSE_OPTION;
     		this.setVisible(false);
@@ -957,17 +972,19 @@ public class ElementAreaLoadsDialog extends JDialog implements ActionListener {
 
         			elemAreaLoad.initShape();
 
-        			try {
-        				for (int n = 0; n < pointLoadList.size(); n++) {
-        					MeshPointLoad mpl = pointLoadList.get(n);
-        					
-        					DoublePointValues dpv = new DoublePointValues();
-        					for (int q = 0; q < this.tableCellsEditable.size(); q++) {
-        						int col = tableCellsEditable.get(q);
-        						dpv.addPointValue(Double.parseDouble((String) tablePointLoads.getModel().getValueAt(n, col)));
-        					}
-        					mpl.setLoad(dpv);
-        				}
+        			try {	
+    					DoublePointValues dpv = new DoublePointValues();
+    					for (int q = 0; q < this.tableCellsEditable.size(); q++) {
+    						int col = tableCellsEditable.get(q);
+    						dpv.addPointValue(Double.parseDouble((String) tablePointLoads.getModel().getValueAt(0, col)));
+    					}
+    					
+    					for (int n = 0; n < pointLoadList.size(); n++) {
+    						MeshPointLoad mpl = pointLoadList.get(n);
+    						mpl.setLoad(dpv);
+    					}
+    					
+        				
         			} catch (Exception ex) {
         				Toolkit.getDefaultToolkit().beep();
         				String msg = bundle.getString("dlgAlertMsg2");
@@ -1364,30 +1381,59 @@ public class ElementAreaLoadsDialog extends JDialog implements ActionListener {
 		        		vertexList.add(v);
 		        	}
 		        	
-		        	nPointLoads = pointloadList.size();
-		        	Object[][] cells = new Object[nPointLoads][10];
 		        	
-		        	for (int i = 0; i < nPointLoads; i++) {
-		        		for (int j = 4; j <= 9; j++) {
-		        			cells[i][j] = 0.0;
-		        		}
-		        	}
+		        	Object[][] cells = null;
+		        	nPointLoads = pointloadList.size();
+		        	
+	        		if (nPointLoads != 0) {
+			        	// Filling the table
+			        	if (chkUniform.isSelected()) {
 
-		        	for (int i = 0; i < nPointLoads; i++) {
-		        		MeshPointLoad mpl = pointloadList.get(i);
-		        		DoublePointValues dpv = mpl.getLoads();
+			        		cells = new Object[1][10];
+			        		for (int j = 4; j <= 9; j++) {
+			        			cells[0][j] = 0.0;
+			        		}
+			        		MeshPointLoad mpl = pointloadList.get(0);
+			        		DoublePointValues dpv = mpl.getLoads();
 
-		        		cells[i][0] = i + 1;
-		        		cells[i][1] = "" + nf.format(mpl.getCoord().getX());
-		        		cells[i][2] = "" + nf.format(mpl.getCoord().getY());
-		        		cells[i][3] = "" + nf.format(mpl.getCoord().getZ());
-		        		
-		        		int col;
-		        		for (int j = 0; j < this.tableCellsEditable.size(); j++) {
-		        			col = tableCellsEditable.get(j);
-			        		cells[i][col] = "" + dpv.getDoublePointValue().get(j);
-		        		}
-		        	}
+			        		cells[0][0] = vertexList.get(0).getId();
+			        		cells[0][1] = "" + nf.format(mpl.getCoord().getX());
+			        		cells[0][2] = "" + nf.format(mpl.getCoord().getY());
+			        		cells[0][3] = "" + nf.format(mpl.getCoord().getZ());
+
+			        		int col;
+			        		for (int j = 0; j < this.tableCellsEditable.size(); j++) {
+			        			col = tableCellsEditable.get(j);
+			        			cells[0][col] = "" + dpv.getDoublePointValue().get(j);
+			        		}
+			        	} else {
+				        	cells = new Object[nPointLoads][10];
+				        	
+				        	for (int i = 0; i < nPointLoads; i++) {
+				        		for (int j = 4; j <= 9; j++) {
+				        			cells[i][j] = 0.0;
+				        		}
+				        	}
+
+				        	for (int i = 0; i < nPointLoads; i++) {
+				        		MeshPointLoad mpl = pointloadList.get(i);
+				        		DoublePointValues dpv = mpl.getLoads();
+
+				        		cells[i][0] = vertexList.get(i).getId();
+				        		cells[i][1] = "" + nf.format(mpl.getCoord().getX());
+				        		cells[i][2] = "" + nf.format(mpl.getCoord().getY());
+				        		cells[i][3] = "" + nf.format(mpl.getCoord().getZ());
+				        		
+				        		int col;
+				        		for (int j = 0; j < this.tableCellsEditable.size(); j++) {
+				        			col = tableCellsEditable.get(j);
+					        		cells[i][col] = "" + dpv.getDoublePointValue().get(j);
+				        		}
+				        	}
+			        	}
+	        		}
+		        	
+
 		        	tableModel = new DTableModel(nPointLoads, 10);
 		        	tableModel.setDataVector(cells, columnName);
 		        	tablePointLoads.setModel(tableModel);
@@ -1405,6 +1451,7 @@ public class ElementAreaLoadsDialog extends JDialog implements ActionListener {
 		        	} else {
 		        		btnRemovePointLoad.setEnabled(false);	
 		        	}
+		        	
 		        } else {
 			    	btnClearLoads.setEnabled(false);
 			    	btnApply.setEnabled(false);
