@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.model.mfreeModel.shape;
 
+import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 
@@ -39,7 +40,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 public interface MlsShape extends MfreeShape {
 
-	/** Get the degree of approximation for this shape. **/
+	/** Get the degree of approximation for this shape. */
 	public int getDegree();
 	
 	/** Set the degree of approximation for this shape.
@@ -49,7 +50,7 @@ public interface MlsShape extends MfreeShape {
 	 */
 	public void setDegree(int degree);
 
-	/** Get the number of monomials for this shape. **/
+	/** Get the number of monomials for this shape. */
 	public int getNumberOfMonomials();
 	
 	/** Set the number of monomials for this shape according to the degree of the approximation.
@@ -69,12 +70,19 @@ public interface MlsShape extends MfreeShape {
 //	public void setNumberOfBasisFunctions();
 
 	/** 
-	 * Returns the IVector containing the values of the basis function evaluated at node xI.
+	 * Returns the IVector containing the values of the basis function evaluated at node xq.
 	 * @param xq The node at which the basis function will evaluated.
 	 * @return The IVector containing the values of the basis function evaluated in provided points.
 	 */
 	public abstract IVector computeBasis(IVector xq);
 
+	/** 
+	 * Returns the IMatrix containing the values of the basis function first derivative evaluated at node xq.
+	 * @param xq The node at which the basis function will evaluated.
+	 * @return The IVector containing the values of the basis function evaluated in provided points.
+	 */
+	public abstract IMatrix computeBasisFirstDerivative(IVector xq);
+	
 	/** 
 	 * Returns the IMatrix containing the values of the basis function evaluated at node xI.
 	 * @param xI The array containing the Cartesian coordinates at which the basis function will be evaluated.

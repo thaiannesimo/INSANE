@@ -132,8 +132,50 @@ public class MlsShape2D implements MlsShape {
 	}
 
 	/** {@inheritDoc} */	
-	public IMatrix getDerivedShapeFunction(IVector xq, ArrayList<MfreeNode> mfNodes) {
-		IMatrix dphi = new IMatrix(mfNodes.size(),3);
+	public IMatrix getShapeFunctionFirstDerivative(IVector xq, ArrayList<MfreeNode> nodes) {
+		int m = getNumberOfBasisFunctions();
+		int nNodes = nodes.size();
+		IMatrix dphi = new IMatrix(nodes.size(),3);
+		IMatrix A = new IMatrix(m,m);
+		IMatrix aux = new IMatrix(m,m);
+		A.setZero();
+		IMatrix B = new IMatrix(m,nNodes);
+		B.setZero();
+		IMatrix Bt = new IMatrix(nNodes,m);
+		IVector c = new IVector(m);
+		
+		/** Vector containing the values of basis functions evaluated for a given node. **/
+		IVector p = new IVector(m);
+		p.zero();
+		IVector wp = new IVector(m);  // w*p
+		wp.zero();
+		
+		IVector xI = new IVector(2);
+		
+		double w = 0.0;
+		
+		MfreeNode node;
+				
+		for (int i = 0; i < nNodes; i++) {
+			node = nodes.get(i);
+			xI.setElement(0, node.getX());
+			xI.setElement(1, node.getY());
+			w = node.weight(xq.getElement(0), xq.getElement(1));
+			p = computeBasis(xI);
+			// compute the matrix B
+			wp.scale(w, p);
+			B.setColumn(i, wp);
+			// compute the moment matrix A
+			aux.setZero();
+			aux.mul(p,p);
+			aux.scale(w);
+			A.add(aux);
+		}
+		aux = A.inverse();
+		p = computeBasis(xq);
+		c.mul(p, aux);
+		Bt.transpose(B);
+		dphi.mul(Bt, B); // wrong!!!!!!!!!!!
 		return dphi;
 	}
 
@@ -147,7 +189,6 @@ public class MlsShape2D implements MlsShape {
 		IVector p = new IVector(m);
 		
 		int k = 0;
-		//p.setElement(k, 1.0);
 		for (int i = 0; i < nm; i++) {
 			for (int j = 0; j < nm; j++) {
 				if ( (i+j) <= n) {
@@ -156,10 +197,43 @@ public class MlsShape2D implements MlsShape {
 				}
 			}
 		}
-		
+		System.out.println();
 		return p;
 	}
 
+	/** {@inheritDoc} */	
+	public IMatrix computeBasisFirstDerivative(IVector xq) {
+		int m = getNumberOfBasisFunctions();
+		int nm = getNumberOfMonomials();
+		int n = getDegree();
+		double x = xq.getElement(0);
+		double y = xq.getElement(1);
+		IMatrix dp = new IMatrix(m,2);
+		
+		// dp/dx
+		int k = 0;
+		for (int i = 0; i < nm; i++) {
+			for (int j = 0; j < nm; j++) {
+				if ( (i+j) <= n) {
+					dp.setElement(k,0, (j * Math.pow(x, (j-1)) ) * Math.pow(y, i));
+					k++;
+				}
+			}
+		}
+		
+		// dp/dy
+		k = 0;
+		for (int i = 0; i < nm; i++) {
+			for (int j = 0; j < nm; j++) {
+				if ( (i+j) <= n) {
+					dp.setElement(k,1, Math.pow(x, j) * (i * Math.pow(y, (i-1) ) ));
+					k++;
+				}
+			}
+		}
+		return dp;
+	}
+	
 //	/** {@inheritDoc} */	
 //	public IMatrix getMatrixA() {
 //		IMatrix A;

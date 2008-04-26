@@ -45,17 +45,17 @@ public interface MfreeShape {
 	/** 
 	 * Returns the IVector containing the values of shape function evaluated in provided points.
 	 * @param xq The IVector containing the Cartesian coordinates of the point of interest xq.
-	 * @param mfNodes The array containing all nodes in the MfreeModel.
+	 * @param nodes The array containing all nodes in the MfreeModel.
 	 * @return The IVector containing the values of shape function evaluated at xq.
 	 */
-	public abstract IVector getShapeFunction(IVector xq, ArrayList<MfreeNode> mfNodes);
+	public abstract IVector getShapeFunction(IVector xq, ArrayList<MfreeNode> nodes);
 
 	/** 
-	 * Returns the IMatrix containing the values of shape function derived and evaluated in provided points.
+	 * Returns the IMatrix containing the values of the shape function first derivative evaluated at xq.
 	 * @param xq The array containing the Cartesian coordinates at which the derived shape function will be evaluated.
-	 * @param mfNodes The array containing all nodes in the MfreeModel.
+	 * @param nodes The array containing all nodes in the MfreeModel.
 	 * @return The IMatrix containing the values of the derived shape function evaluated at xq.
 	 */
-	public abstract IMatrix getDerivedShapeFunction(IVector xq, ArrayList<MfreeNode> mfNodes);
+	public abstract IMatrix getShapeFunctionFirstDerivative(IVector xq, ArrayList<MfreeNode> nodes);
 
 }
