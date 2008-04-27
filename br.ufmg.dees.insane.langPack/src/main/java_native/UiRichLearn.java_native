@@ -104,7 +104,9 @@ public class UiRichLearn extends ListResourceBundle {
 		{"uiItemModelEquivalentNodalReducedForces", "Reduced Equivalent Nodal Forces"}, 
 		{"uiItemModelNodalForces", "Complete Nodal Forces"}, 
 		{"uiItemModelReducedNodalForces", "Reduced Nodal Forces"}, 
-		{"uiItemModelEquilibrium", "Model Equilibrium"}, 
+		{"uiItemModelEquilibriumFull", "Model Equilibrium (K*d = P - Fe)"}, 
+		{"uiItemModelEquilibriumRed", "Model Equilibrium (Kred*d = Pred - Fe-red)"}, 
+		{"uiItemModelEquilibrium", "Model Equilibrium (P = K*d - Fe)"}, 
 		 
 		// Menu Window 
 		{"uiMenuWindow", "Window"}, 

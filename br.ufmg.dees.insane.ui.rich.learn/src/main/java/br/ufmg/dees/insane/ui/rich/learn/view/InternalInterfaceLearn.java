@@ -127,6 +127,7 @@ import br.ufmg.dees.insane.ui.rich.learn.view.learn_command.SolutionCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.model_command.ModelCompleteForcesCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.model_command.ModelCompleteNodalForcesCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.model_command.ModelCompleteStiffnessCommand;
+import br.ufmg.dees.insane.ui.rich.learn.view.model_command.ModelEquilibriumCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.model_command.ModelEquilibriumFullCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.model_command.ModelEquilibriumRedCommand;
 import br.ufmg.dees.insane.ui.rich.learn.view.model_command.ModelReducedForcesCommand;
@@ -186,6 +187,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	private final Command frameElementLocalStiffnessCmd = new FrameElementLocalStiffnessCommand(this);
 	private final Command frameElementTransformationMatrixCmd = new FrameElementTransformationMatrixCommand(this);
 
+	private final Command modelEquilibriumCmd = new ModelEquilibriumCommand(this);
 	private final Command modelEquilibriumFullCmd = new ModelEquilibriumFullCommand(this);
 	private final Command modelEquilibriumRedCmd = new ModelEquilibriumRedCommand(this);
 	private final Command modelCompleteStiffnessCmd = new ModelCompleteStiffnessCommand(this);
@@ -296,7 +298,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	private static CmdMenu itemReducedEquivalentNodalForces = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/carregNodalEqRed.png")));
 	private static CmdMenu itemTransformationMatrix = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/T.png")));
 	private static CmdMenu itemLocalStiffness = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/elmLocalK.png")));
-	private static CmdMenu itemElementEquilibrium = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Equil.gif")));
+	private static CmdMenu itemElementEquilibrium = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/pfekdElem.gif")));
 	
 	private static JMenu menuModel = new JMenu();
 	private static CmdMenu itemModelStiffness = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/modelK.png")));
@@ -307,6 +309,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	private static CmdMenu itemModelReducedEquivalentNodalForces = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/carregNodalEqModeloRed.png")));
 	private static CmdMenu itemModelEquilibriumFull = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/kdpfe.gif")));
 	private static CmdMenu itemModelEquilibriumRed = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/kdpfeReduzida.gif")));
+	private static CmdMenu itemModelEquilibrium = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/pfekd.gif")));
 	
 	private static CmdMenu itemSolution = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Solve16.gif")));
 	private static CmdMenu itemReport = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Report16.gif")));
@@ -400,7 +403,7 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	private static CmdButton btnReducedEquivalentNodalForces = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/carregNodalEqRed.png")));
 	private static CmdButton btnLocalStiffness = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/elmLocalK.png")));
 	private static CmdButton btnGetTransformationMatrix = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/T.png")));
-	private static CmdButton btnElementEquilibrium = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Equil.gif")));
+	private static CmdButton btnElementEquilibrium = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/pfekdElem.gif")));
 
 	private static JToolBar toolBarModelEquilibrium = new JToolBar();
 	private static CmdButton btnModelEquilibriumFull = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/kdpfe.gif")));
@@ -411,7 +414,8 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 	private static CmdButton btnModelReducedForces = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/carregNodalEqModeloRed.png")));
 	private static CmdButton btnModelNodalForces = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/carregNodalModelo.png")));
 	private static CmdButton btnModelReducedNodalForces = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/carregNodalRedModelo.png")));
-
+	private static CmdButton btnModelEquilibrium = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/pfekd.gif")));
+	
 	private static JToolBar toolBarElementSolution = new JToolBar();
 
 	private static JToolBar toolBarModelSolution = new JToolBar();
@@ -590,7 +594,9 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		itemModelReducedNodalForces.setText(bundle.getString("uiItemModelReducedNodalForces"));
 		itemModelCompleteEquivalentNodalForces.setText(bundle.getString("uiItemModelEquivalentNodalForces"));
 		itemModelReducedEquivalentNodalForces.setText(bundle.getString("uiItemModelEquivalentNodalReducedForces"));
-		itemModelEquilibriumFull.setText(bundle.getString("uiItemModelEquilibrium"));
+		itemModelEquilibriumFull.setText(bundle.getString("uiItemModelEquilibriumFull"));
+		itemModelEquilibriumRed.setText(bundle.getString("uiItemModelEquilibriumRed"));
+		itemModelEquilibrium.setText(bundle.getString("uiItemElementEquilibrium"));
 		
 		menuWindow.setText(bundle.getString("uiMenuWindow"));
 		itemCascade.setText(bundle.getString("uiItemCascade"));
@@ -646,8 +652,9 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		btnModelReducedNodalForces.setToolTipText(bundle.getString("uiItemModelReducedNodalForces"));
 		btnModelForces.setToolTipText(bundle.getString("uiItemModelEquivalentNodalForces"));
 		btnModelReducedForces.setToolTipText(bundle.getString("uiItemModelEquivalentNodalReducedForces"));
-		btnModelEquilibriumFull.setToolTipText(bundle.getString("uiModelEquilibriumFullDialog"));
-		btnModelEquilibriumRed.setToolTipText(bundle.getString("uiModelEquilibriumRedDialog"));
+		btnModelEquilibriumFull.setToolTipText(bundle.getString("uiItemModelEquilibriumFull"));
+		btnModelEquilibriumRed.setToolTipText(bundle.getString("uiItemModelEquilibriumRed"));
+		btnModelEquilibrium.setToolTipText(bundle.getString("uiItemModelEquilibrium"));
 		
 		btnRedraw.setToolTipText(bundle.getString("uiBtnRedraw"));
 		btnZoom.setToolTipText(bundle.getString("uiBtnZoom"));
@@ -1064,6 +1071,11 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		itemModelEquilibriumRed.setCommand(modelEquilibriumRedCmd);
 		itemModelEquilibriumRed.removeListeners();
 		itemModelEquilibriumRed.addActionListener(this);
+		
+		menuModel.add(itemModelEquilibrium);
+		itemModelEquilibrium.setCommand(modelEquilibriumCmd);
+		itemModelEquilibrium.removeListeners();
+		itemModelEquilibrium.addActionListener(this);
 		
 		return menuModel;
 	}
@@ -1607,6 +1619,11 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		btnModelEquilibriumRed.removeListeners();
 		btnModelEquilibriumRed.addActionListener(this);
 		
+		toolBarModelEquilibrium.add(btnModelEquilibrium);
+		btnModelEquilibrium.setCommand(modelEquilibriumCmd);
+		btnModelEquilibrium.removeListeners();
+		btnModelEquilibrium.addActionListener(this);
+		
 		return toolBarModelEquilibrium;
 	}
 
@@ -1647,10 +1664,10 @@ public class InternalInterfaceLearn extends InsaneInternalInterface {
 		toolBarModelSolution.removeAll();
 		toolBarModelSolution.setFloatable(true);
 
-		toolBarModelSolution.add(btnModelEquilibriumFull);
-		btnModelEquilibriumFull.setCommand(modelEquilibriumFullCmd);
-		btnModelEquilibriumFull.removeListeners();
-		btnModelEquilibriumFull.addActionListener(this);
+		toolBarModelSolution.add(btnModelEquilibrium);
+		btnModelEquilibrium.setCommand(modelEquilibriumCmd);
+		btnModelEquilibrium.removeListeners();
+		btnModelEquilibrium.addActionListener(this);
 
 		return toolBarModelSolution;
 	}

@@ -92,22 +92,22 @@ public class ModelValues implements Serializable {
 
 				for (int i = 0; i < labels.getSize(); i++) {
 					if (labels.getStringPointValue(i).equals("Dx") && pv.getBooleanPointValue(i)) {
-						restraints.add(cont, true);
+						restraints.set(cont, true);
 					}
 					if (labels.getStringPointValue(i).equals("Dy") && pv.getBooleanPointValue(i)) {
-						restraints.add(cont, true);
+						restraints.set(cont, true);
 					}
 					if (labels.getStringPointValue(i).equals("Dz") && pv.getBooleanPointValue(i)) {
-						restraints.add(cont, true);
+						restraints.set(cont, true);
 					}
 					if (labels.getStringPointValue(i).equals("Rx") && pv.getBooleanPointValue(i)) {
-						restraints.add(cont, true);
+						restraints.set(cont, true);
 					}
 					if (labels.getStringPointValue(i).equals("Ry") && pv.getBooleanPointValue(i)) {
-						restraints.add(cont, true);
+						restraints.set(cont, true);
 					}
 					if (labels.getStringPointValue(i).equals("Rz") && pv.getBooleanPointValue(i)) {
-						restraints.add(cont, true);
+						restraints.set(cont, true);
 					}
 					cont++;
 				}

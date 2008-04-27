@@ -85,7 +85,7 @@ public class UiRichLearn_pt extends ListResourceBundle {
 		{"uiItemBMatrix", "Derivadas das Funções de Forma"}, 
 		{"uiItemGetStrain", "Deformações"}, 
 		{"uiItemCMatrix", "Matriz Constitutiva"}, 
-		{"uiItemGetStress", "Tensaõ"}, 
+		{"uiItemGetStress", "Tensão"}, 
 		{"uiItemCompleteStiffness", "Matriz de Rigidez Completa"}, 
 		{"uiItemReducedStiffness", "Matriz de Rigidez Reduzida"}, 
 		{"uiItemCompleteEquivalentNodalForces", "Forças Nodais Equivalentes"}, 
@@ -104,7 +104,9 @@ public class UiRichLearn_pt extends ListResourceBundle {
 		{"uiItemModelEquivalentNodalReducedForces", "Forças Nodais Equivalentes Reduzidas"}, 
 		{"uiItemModelNodalForces", "Forças Nodais"}, 
 		{"uiItemModelReducedNodalForces", "Forças Nodais Reduzidas"}, 
-		{"uiItemModelEquilibrium", "Equilibrio do Modelo"}, 
+		{"uiItemModelEquilibriumFull", "Equilibrio do Modelo (K*d = P - Fe)"}, 
+		{"uiItemModelEquilibriumRed", "Equilibrio do Modelo (Kred*d = Pred - Fe-red)"}, 
+		{"uiItemModelEquilibrium", "Equilibrio do Modelo (P = K*d - Fe)"}, 
 		 
 		// Menu Window 
 		{"uiMenuWindow", "Janela"}, 
