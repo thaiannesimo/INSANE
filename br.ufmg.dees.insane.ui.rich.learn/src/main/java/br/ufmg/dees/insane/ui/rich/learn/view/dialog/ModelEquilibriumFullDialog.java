@@ -81,11 +81,15 @@ public class ModelEquilibriumFullDialog extends LearnDialog {
 
 		JTextField[][] displacementsField = new JTextField[this.getParent().getLearnModel().getInteractiveData().getModelValues().getDisplacementsVector().getSize()][1];
 		for (int i = 0; i < this.getParent().getLearnModel().getInteractiveData().getModelValues().getDisplacementsVector().getSize(); i++) {
-			if (restraintsModel.get(i)) {
+			if (this.getParent().isSolved()) {
 				displacementsField[i][0] = new DecimalField(this.getParent().getLearnModel().getInteractiveData().getModelValues().getDisplacementsVector().getElement(i), 7, formatNumber());
 			} else {
-				displacementsField[i][0] = new JTextField(this.getParent().getLearnModel().getFemModel().getNodesList().get(0).getNodeValues(Node.DOF_LABELS).getStringPointValue(i % this.getParent().getLearnModel().getFemModel().getNodesList().get(0).getNodeValues(Node.DOF_LABELS).getSize()));
-				displacementsField[i][0].setColumns(7);
+				if (restraintsModel.get(i)) {
+					displacementsField[i][0] = new DecimalField(this.getParent().getLearnModel().getInteractiveData().getModelValues().getDisplacementsVector().getElement(i), 7, formatNumber());
+				} else {
+					displacementsField[i][0] = new JTextField(this.getParent().getLearnModel().getFemModel().getNodesList().get(0).getNodeValues(Node.DOF_LABELS).getStringPointValue(i % this.getParent().getLearnModel().getFemModel().getNodesList().get(0).getNodeValues(Node.DOF_LABELS).getSize()));
+					displacementsField[i][0].setColumns(7);
+				}
 			}
 			displacementsField[i][0].setToolTipText("<HTML>" + toolTips[i][0] + "</HTML>");
 			displacementsField[i][0].setBorder(BorderFactory.createEmptyBorder());
@@ -129,11 +133,15 @@ public class ModelEquilibriumFullDialog extends LearnDialog {
 
 		JTextField[][] pField = new JTextField[pVector.getSize()][1];
 		for (int i = 0; i < pVector.getSize(); i++) {
-			if (restraintsModel.get(i)) {
-				pField[i][0] = new JTextField("?");
-				pField[i][0].setColumns(7);
-			} else {
+			if (this.getParent().isSolved()) {
 				pField[i][0] = new DecimalField(pVector.getElement(i), 7, formatNumber());
+			} else {
+				if (restraintsModel.get(i)) {
+					pField[i][0] = new JTextField("?");
+					pField[i][0].setColumns(7);
+				} else {
+					pField[i][0] = new DecimalField(pVector.getElement(i), 7, formatNumber());
+				}
 			}
 			pField[i][0].setToolTipText("<HTML>" + toolTips[i][0] + "</HTML>");
 			pField[i][0].setBorder(BorderFactory.createEmptyBorder());
@@ -256,6 +264,9 @@ public class ModelEquilibriumFullDialog extends LearnDialog {
 
 	/** {@inheritDoc} */
 	public void mouseClicked(MouseEvent e) {
+		if (e.getSource().equals(InternalInterfaceLearn.getBtnSolution())) {
+			execute();
+		}
 	}
 
 	/** {@inheritDoc} */
