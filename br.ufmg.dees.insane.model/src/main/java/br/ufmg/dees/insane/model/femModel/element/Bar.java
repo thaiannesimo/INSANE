@@ -33,6 +33,7 @@ import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.Representation;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
 import br.ufmg.dees.insane.util.geometry.INaturalCoords;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 import br.ufmg.dees.insane.util.numericalIntegration.GaussPoint;
@@ -105,4 +106,53 @@ public class Bar extends ParametricElement {
 		return values;
 	}
 
+	/** Returns the given point in natural coordinates.
+	 * @param aPoint The XYZ coordinates of the point.
+	 * @return natCoord The natural coordinates of the point.
+	 */
+	public IPoint3d getNaturalCoords(IPoint3d aPoint) {
+		IMatrix cn = this.getCartesianNodalCoordsMatrix(); //Nodes Coordinates
+		double stepXYZ = aPoint.toVector().norm(); //Cartesian coordinates
+		double stepRST = 0.0; //Natural coordinates
+		double rstInc = 0.0; // Natural coordinates increment
+		double[] stepRSTarray = new double[1];
+		
+		double tol = 1.0e-8; //Tolerance for convergence
+		int numberOfIterations = 100;
+		for (int j = 0; j < numberOfIterations; j++) {
+			stepRSTarray[0] = stepRST;
+			IMatrix dSdR = this.getShape().getDerivedShapeFunction(stepRSTarray, cn);
+			dSdR.mul(cn);
+			IMatrix dSdRtranspose = new IMatrix(dSdR);
+			dSdRtranspose.transpose();
+			dSdR.mul(dSdRtranspose);
+			double det = Math.sqrt(dSdR.getElement(0, 0));
+			if (det == 0.0) {
+				rstInc = 0.0;
+			} else {
+				double dRdS = 1.0 / det;
+				stepRSTarray[0] = stepRST;
+				IVector iterationXYZarray = this.getCartesianPointCoords(stepRSTarray);
+				double iterationXYZ = iterationXYZarray.norm();
+				double xyzInc = stepXYZ - iterationXYZ;
+				rstInc = dRdS * xyzInc;
+				stepRST += rstInc;
+				if (convergence(rstInc, stepRST, tol) && convergence(xyzInc, stepXYZ, tol)) {
+					break;
+				}
+			}
+		}
+		return (new IPoint3d(stepRST, 0.0, 0.0));
+	}
+
+	/**
+	 * 
+	 * @param dV dv
+	 * @param v v
+	 * @param tol tol
+	 * @return convergence
+	 */
+	private boolean convergence(double dV, double v, double tol) {
+		return dV / v < tol;
+	}
 }
