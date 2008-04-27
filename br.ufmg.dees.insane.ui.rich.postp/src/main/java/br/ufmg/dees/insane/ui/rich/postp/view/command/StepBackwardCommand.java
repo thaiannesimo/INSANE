@@ -85,7 +85,7 @@ public class StepBackwardCommand implements Command {
 			String message = "You must set Deformed shape!";
 			JOptionPane.showMessageDialog(this.parent.getOwner(), message, "Error Message", JOptionPane.ERROR_MESSAGE);
 		}
-		((PostpViewState) this.parent.getView().getViewState()).getMeshVisualizable().setMeshStateOnOff(true);
+		//((PostpViewState) this.parent.getView().getViewState()).getMeshVisualizable().setMeshStateOnOff(true);
 		this.parent.getView().getController().compose();
 		this.parent.getView().getDrawingArea().repaint();
 	}
