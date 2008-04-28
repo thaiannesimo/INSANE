@@ -148,6 +148,7 @@ public class ElementEquilibriumDialog extends LearnDialog {
 		ListIterator<Element> elmIt = ((LearnController) this.getParent().getView().getController()).getElementsSelection().listIterator();
 		while (elmIt.hasNext()) {
 			Element elm = elmIt.next();
+			ArrayList<Boolean> restraints = this.getParent().getLearnModel().getInteractiveData().getElementValues(elm).getRestraints();
 			IVector displacementsVector = this.getParent().getLearnModel().getInteractiveData().getElementValues(elm).getDisplacementsVector();
 			final DecimalField[][] displacement = new DecimalField[displacementsVector.getSize()][1];
 			for (int k = 0; k < displacement.length; k++) {
@@ -162,6 +163,11 @@ public class ElementEquilibriumDialog extends LearnDialog {
 						execute();
 					}
 				});
+				if (!(restraints.get(k))) {
+					displacement[k][0].setEditable(true); 
+				} else {
+					displacement[k][0].setEditable(false); 
+				}
 			}
 			elementDisplacement.put(elm, displacement);
 		}

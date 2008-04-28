@@ -96,22 +96,22 @@ public class ElementValues implements Serializable {
 
 				for (int j = 0; j < labels.getSize(); j++) {
 					if (labels.getStringPointValue(j).equals("Dx") && pv.getBooleanPointValue(j)) {
-						restraints.add(cont, true);
+						restraints.set(cont, true);
 					}
 					if (labels.getStringPointValue(j).equals("Dy") && pv.getBooleanPointValue(j)) {
-						restraints.add(cont, true);
+						restraints.set(cont, true);
 					}
 					if (labels.getStringPointValue(j).equals("Dz") && pv.getBooleanPointValue(j)) {
-						restraints.add(cont, true);
+						restraints.set(cont, true);
 					}
 					if (labels.getStringPointValue(j).equals("Rx") && pv.getBooleanPointValue(j)) {
-						restraints.add(cont, true);
+						restraints.set(cont, true);
 					}
 					if (labels.getStringPointValue(j).equals("Ry") && pv.getBooleanPointValue(j)) {
-						restraints.add(cont, true);
+						restraints.set(cont, true);
 					}
 					if (labels.getStringPointValue(j).equals("Rz") && pv.getBooleanPointValue(j)) {
-						restraints.add(cont, true);
+						restraints.set(cont, true);
 					}
 					cont++;
 				}

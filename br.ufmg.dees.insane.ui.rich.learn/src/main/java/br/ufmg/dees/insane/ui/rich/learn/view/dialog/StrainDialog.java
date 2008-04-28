@@ -127,6 +127,7 @@ public class StrainDialog extends LearnDialog {
 		ListIterator<Element> elmIt = ((LearnController) this.getParent().getView().getController()).getElementsSelection().listIterator();
 		while (elmIt.hasNext()) {
 			Element elm = elmIt.next();
+			ArrayList<Boolean> restraints = this.getParent().getLearnModel().getInteractiveData().getElementValues(elm).getRestraints();
 			ListIterator<Vertex> it = ((LearnController) this.getParent().getView().getController()).getVertexSelection(elm).listIterator();
 			ArrayList<DecimalField[][]> pointsDisplacements = new ArrayList<DecimalField[][]>();
 			while (it.hasNext()) {
@@ -137,7 +138,6 @@ public class StrainDialog extends LearnDialog {
 					displacement[k][0] = new DecimalField(displacementsVector.getElement(k), 7, formatNumber());
 					displacement[k][0].setBorder(BorderFactory.createEmptyBorder());
 					displacement[k][0].setHorizontalAlignment(SwingConstants.CENTER);
-					displacement[k][0].setEditable(true); 
 					displacement[k][0].addActionListener(new ActionListener() {
 						public void actionPerformed(ActionEvent event) {
 							setD(displacement);
@@ -145,6 +145,11 @@ public class StrainDialog extends LearnDialog {
 							execute();
 						}
 					});
+					if (!(restraints.get(k))) {
+						displacement[k][0].setEditable(true); 
+					} else {
+						displacement[k][0].setEditable(false); 
+					}
 				}
 				pointsDisplacements.add(displacement);
 			}

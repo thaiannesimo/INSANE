@@ -156,13 +156,13 @@ public class ModelEquilibriumDialog extends LearnDialog {
 	 * The method that initialize the displacement fields according with progress of resolution of the problem. 
 	 */ 
 	private void initDisplacementsField() { 
+		ArrayList<Boolean> restraints = this.getParent().getLearnModel().getInteractiveData().getModelValues().getRestraints();
 		IVector displacementMatrix = this.getParent().getLearnModel().getInteractiveData().getModelValues().getDisplacementsVector(); 
 		displacementField = new DecimalField[displacementMatrix.getSize()][1]; 
 		for (int i = 0; i < displacementMatrix.getSize(); i++) { 
 			displacementField[i][0] = new DecimalField(displacementMatrix.getElement(i), 7, formatNumber()); 
 			displacementField[i][0].setBorder(BorderFactory.createEmptyBorder()); 
 			displacementField[i][0].setHorizontalAlignment(SwingConstants.CENTER); 
-			displacementField[i][0].setEditable(true); 
 			displacementField[i][0].addActionListener(new ActionListener() { 
 				public void actionPerformed(ActionEvent event) { 
 					setD(); 
@@ -170,6 +170,11 @@ public class ModelEquilibriumDialog extends LearnDialog {
 					execute(); 
 				} 
 			}); 
+			if (!(restraints.get(i))) {
+				displacementField[i][0].setEditable(true); 
+			} else {
+				displacementField[i][0].setEditable(false); 
+			}
 		} 
 	} 
 
