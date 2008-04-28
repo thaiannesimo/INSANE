@@ -955,7 +955,11 @@ public class UiRichPrep extends ListResourceBundle {
 			               + "\nto the chosen Analysis Model."},
 			               
 	    {"dlgSolution_msg302", "The solution is possible." +
-                             "\nVerify parameters to define."},			               			               
+                             "\nVerify parameters to define."},
+                             
+        {"dlgSolution_msg303", "The combination [ "}, 
+        {"dlgSolution_msg304", " ] has not incremental load."},
+        {"dlgSolution_msg305", "Verify at the history the combination without incremental load."},
 
 		
 		// Framed Attributes Dialog

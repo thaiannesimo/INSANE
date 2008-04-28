@@ -681,7 +681,7 @@ public class MeshAnalysisModel {
 			idMaterialList.add("PolarLinearElasticIsotropic");
 			idMaterialList.add("PolarVonMises");
 			
-		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(1001))) {
+		} else if (gAnModelId.equalsIgnoreCase(anModelList.get(31))) {
 			gAnModel = null;
 
     		tableCellsEditable.add(4); // Fx

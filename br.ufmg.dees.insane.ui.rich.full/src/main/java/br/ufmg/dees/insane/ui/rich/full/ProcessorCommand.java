@@ -244,8 +244,6 @@ public class ProcessorCommand implements Command {
 				solution.setLoadCombination(lc);
 				try {
 					solution.execute();
-					// frame.getStatusBar().addText("Solving for Load Combination "
-					// + lc.getLabel());
 				} catch (Exception e) {
 					nError++;
 					e.printStackTrace();

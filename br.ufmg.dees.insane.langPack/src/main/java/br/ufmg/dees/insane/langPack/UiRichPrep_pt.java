@@ -959,7 +959,12 @@ public class UiRichPrep_pt extends ListResourceBundle {
             + "\npara o Modelo de An\u00e1lise adotado."},
             
         {"dlgSolution_msg302", "A solu\u00e7\u00e3o \u00e9 poss\u00edvel." +
-        		             "\nVerifique parametros a definir."},            
+        		             "\nVerifique parametros a definir."},   
+        		             
+       {"dlgSolution_msg303", "A combina\u00e7\u00e3o [ "}, 
+       {"dlgSolution_msg304", " ] n\u00e3o possui carregamento incremental."}, 
+       {"dlgSolution_msg305", "Verifique no hist\u00f3rico as combina\u00e7\u00f5es sem carregamento incremental."},
+       
 
 		
 		// Framed Attributes Dialog

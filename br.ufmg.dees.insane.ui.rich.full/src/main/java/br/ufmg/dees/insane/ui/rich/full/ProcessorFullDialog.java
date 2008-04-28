@@ -52,6 +52,8 @@ import javax.swing.JTextField;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.femModel.element.Element;
+import br.ufmg.dees.insane.model.femModel.load.LoadCase;
+import br.ufmg.dees.insane.model.femModel.load.LoadCombination;
 import br.ufmg.dees.insane.model.femModel.problemDriver.Frame;
 import br.ufmg.dees.insane.model.femModel.problemDriver.FrameGeometricallyNonLinear;
 import br.ufmg.dees.insane.model.femModel.problemDriver.GeometricallyNonLinearTL;
@@ -85,6 +87,7 @@ import br.ufmg.dees.insane.solution.step.OrthogonalResidueStandardNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.StandardNewtonRaphson;
 import br.ufmg.dees.insane.solution.step.Step;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
+import br.ufmg.dees.insane.ui.rich.mesh.view.dialog.ModelLoadingListDialog;
 import br.ufmg.dees.insane.util.eigenvalueSolver.EigenvalueSolver;
 import br.ufmg.dees.insane.util.eigenvalueSolver.InverseIteration;
 import br.ufmg.dees.insane.util.eigenvalueSolver.SubspaceIteration;
@@ -846,13 +849,63 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
     	} 
 	}
     
+    
+//  ****************************************************************************
+    
+    /**
+     * Verifies if the load case is incremental.
+     */
+    private void checkIncrementalLoad() {
+    	
+    	
+    	int totalIncrLoad = 0;
+    	InsaneInterface frame = (InsaneInterface) intFrame.getOwner();
+    	frame.getStatusBar().addText("\n");
+    	
+    	FemModel femModel = intFrame.getFemModel();
+    	
+    	ArrayList<LoadCombination> femCombList = femModel.getLoadCombinationsList();
+    	
+    	for (int i = 0; i < femCombList.size(); i++) {
+    		LoadCombination combination = femCombList.get(i);
+
+    		int cont = 0;
+    		ArrayList<LoadCase> combLoadCases = combination.getLoadCasesList();
+    		for (int j = 0; j < combLoadCases.size(); j++) {
+    			LoadCase lc = combLoadCases.get(j);
+    			if (!lc.isIncremental()) {
+    				cont++;
+    			}
+    		}
+    		if (combLoadCases.size() == cont) {
+				String msg = bundle.getString("dlgSolution_msg303") + combination.getLabel()
+						   + bundle.getString("dlgSolution_msg304");
+				frame.getStatusBar().addText(msg);
+				totalIncrLoad++;
+    		}
+    	}
+    	
+    	if (femCombList.size() == totalIncrLoad) {
+    		this.optionButton = CANCEL_OPTION;
+    		this.setVisible(false);
+    		this.dispose();
+    		
+    		String msg = bundle.getString("dlgSolution_msg305");
+    		frame.getStatusBar().addText(msg);
+			JOptionPane.showMessageDialog(frame, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
+			
+			new ModelLoadingListDialog(intFrame);
+    	}
+    }
+
+    
 //  ****************************************************************************
     
     /**
      *  Makes the convergence type.
      */
     private void makeConvergType() {
-    	int option = (Integer) cmbConvType.getSelectedItem();
+    	int option = cmbConvType.getSelectedIndex();
 		
 		if (option == 0) {
 			convType = 1;
@@ -1000,6 +1053,8 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
     		cmbSolutionType.addItem(bundle.getString("dlgSolution_msg13"));
     		cmbSolutionType.setSelectedItem(bundle.getString("dlgSolution_msg6"));
     		cmbSolutionType.setEnabled(true);
+    		
+    		this.checkIncrementalLoad();
 
     	//Dynamic Linear Analysis
     	} else if (solCase.equals(bundle.getString("dlgSolution_msg5"))) {
@@ -1556,6 +1611,8 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
     		OrthogonalResidueControl is = new OrthogonalResidueControl();
     		is.setLoadFactor(loadFactor);
     		this.step = new OrthogonalResidueStandardNewtonRaphson();
+    		this.makeConvergType();
+    		this.step.setConvType(convType);
     		is.setStep(step);
     		
     		IterativeStrategy[] isVector = new IterativeStrategy[1];
