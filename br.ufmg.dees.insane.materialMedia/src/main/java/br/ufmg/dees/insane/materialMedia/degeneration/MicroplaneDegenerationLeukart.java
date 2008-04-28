@@ -66,8 +66,16 @@ public class MicroplaneDegenerationLeukart extends MicroplaneDegeneration {
 	/** {@inheritDoc} */
 	@Override
 	public IVector mountDualInternalVariableVector(IVector v) throws Exception {
-		this.getRepresentation().getConstitutiveVariables().put(MicroplaneDegenerationOzbolt.GENERALIZED_STRAINS, v);
+		this.getRepresentation().getConstitutiveVariables().put(MicroplaneDegenerationLeukart.GENERALIZED_STRAINS, v);
 		IVector stress = new IVector(this.getRepresentation().getAnalysisModel().getNumberOfDualInternalVariables());
+		ListIterator<MaterialPoint> mps = this.getMaterialPoints().listIterator();
+		while (mps.hasNext()) {
+			MicroplaneMaterialPoint mpt = (MicroplaneMaterialPoint) mps.next();
+			this.getMPInternalVariables(mpt.getLabel(), v);
+			this.damageMultiplier(mpt.getLabel());
+			this.damageParameter(mpt.getMaterial(), (Double) mpt.getConstitutiveVariables(MicroplaneConstModelLeukart.KMIC), mpt.getPreviousVariablesMap(), mpt.getLabel());
+			mpt.getCm().mountDualInternalVariable(v, mpt.getContinuousPointModel(), mpt.getMaterial(), mpt.getConstitutiveVariablesMap(), mpt.getPreviousVariablesMap());
+		}
 		stress.mul(this.mountCs(), v);
 		return stress;	
 		}
@@ -86,18 +94,20 @@ public class MicroplaneDegenerationLeukart extends MicroplaneDegeneration {
 		if (this.iterationFirst != 1) {
 			IMatrix ct = new IMatrix(this.getRepresentation().getAnalysisModel().getNumberOfDualInternalVariables(), this.getRepresentation().getAnalysisModel().getNumberOfInternalVariables());
 			ct.setZero();
-			double factor = 6.0 / this.getRadius();
+			Tensor aux1 = new Tensor(4);
+			double factor = 3.0 / this.getRadius();
 			ListIterator<MaterialPoint> mps = this.getMaterialPoints().listIterator();
 			while (mps.hasNext()) {
 				MicroplaneMaterialPoint mpt = (MicroplaneMaterialPoint) mps.next();
 				IVector normal = mpt.getNormal();
 				mpt.setConstitutiveVariables(MicroplaneConstModelOzbolt.NORMAL, normal);
-				IMatrix aux = mpt.getCm().mountCt(mpt.getContinuousPointModel(), mpt.getMaterial(), mpt.getConstitutiveVariables(), mpt.getPreviousVariables());
-				IMatrix aux1 = this.getRepresentation().getAnalysisModel().reducedTensor(aux);
-				aux1.scale(mpt.getWgt());
-				ct.add(aux1);
+				Tensor aux2 = mpt.getCm().mountConstTan(mpt.getContinuousPointModel(), mpt.getMaterial(), mpt.getConstitutiveVariables(), mpt.getPreviousVariables());
+				aux2.scale(mpt.getWgt());
+				aux1.add(aux2);
 			}
-			ct.scale(factor);
+			aux1.scale(factor);
+			IMatrix aux3 = this.symmetrizationTensor(aux1);
+			ct = this.getRepresentation().getAnalysisModel().reducedTensor(aux3);
 			return ct;
 		} else {
 			this.iterationFirst = 0;
@@ -113,18 +123,19 @@ public class MicroplaneDegenerationLeukart extends MicroplaneDegeneration {
 			IMatrix cs = new IMatrix(this.getRepresentation().getAnalysisModel().getNumberOfDualInternalVariables(), this.getRepresentation().getAnalysisModel().getNumberOfInternalVariables());
 			cs.setZero();
 			Tensor aux1 = new Tensor(4); 
-			double factor = 3.0 / this.getRadius();			
+			double factor = 3.0 / this.getRadius();
 			ListIterator<MaterialPoint> mps = this.getMaterialPoints().listIterator();
 			while (mps.hasNext()) {
 				MicroplaneMaterialPoint mpt = (MicroplaneMaterialPoint) mps.next();
 				IVector normal = mpt.getNormal();
-				mpt.setConstitutiveVariables(MicroplaneConstModelOzbolt.NORMAL, normal);
-				Tensor aux2 = mpt.getCm().mountConst(mpt.getContinuousPointModel(), mpt.getMaterial(), mpt.getConstitutiveVariables());
+				mpt.setConstitutiveVariables(MicroplaneConstModelLeukart.NORMAL, normal);
+				Tensor aux2 = mpt.getCm().mountConstSec(mpt.getContinuousPointModel(), mpt.getMaterial(), mpt.getConstitutiveVariables());
 				aux2.scale(mpt.getWgt());
 				aux1.add(aux2);
 			}
 			aux1.scale(factor);
-			cs = this.getRepresentation().getAnalysisModel().getSymmetrizationOperator(aux1);
+			IMatrix aux3 = this.symmetrizationTensor(aux1);
+			cs = this.getRepresentation().getAnalysisModel().reducedTensor(aux3);
 			return cs;
 		} else {
 			this.iterationFirst = 0;
@@ -185,6 +196,7 @@ public class MicroplaneDegenerationLeukart extends MicroplaneDegeneration {
 		mpdintvar.setElement(2, ((IVector) mp.getConstitutiveVariables(MicroplaneConstModelOzbolt.STRAINS)).getElement(2) - ((IVector) mp.getPreviousVariables(MicroplaneConstModelOzbolt.STRAINS)).getElement(2));
 		mpdintvar.setElement(3, ((IVector) mp.getConstitutiveVariables(MicroplaneConstModelOzbolt.STRAINS)).getElement(3) - ((IVector) mp.getPreviousVariables(MicroplaneConstModelOzbolt.STRAINS)).getElement(3));
 		mp.setConstitutiveVariables(MicroplaneConstModelOzbolt.INC_STRAINS, mpdintvar);
+		this.equivalentStrain(ev, ed, mp.getMaterial());
 		return mpintvar;
 	}
 
@@ -205,19 +217,17 @@ public class MicroplaneDegenerationLeukart extends MicroplaneDegeneration {
 	
 	/** It calculates a history variable which corresponds to the maximum value of equivalent strain reached
 	 * in the previous history of the material.
+	 * @param mplabel The label's microplane.
 	 */
-	public void damageMultiplier() {
-		ListIterator<MaterialPoint> mps = this.getMaterialPoints().listIterator();
-		while (mps.hasNext()) {
-			double kmic = 0.0;
-			MicroplaneMaterialPoint mpt = (MicroplaneMaterialPoint) mps.next();
-			if (((Double) mpt.getConstitutiveVariables(MicroplaneConstModelLeukart.EQUIVALENTSTRAIN)) > ((Double) mpt.getPreviousVariables(MicroplaneConstModelLeukart.KMIC))) {
-				kmic = ((Double) mpt.getConstitutiveVariables(MicroplaneConstModelLeukart.EQUIVALENTSTRAIN));
-			} else {
-				kmic = ((Double) mpt.getPreviousVariables(MicroplaneConstModelLeukart.KMIC));
-			}
-			mpt.setConstitutiveVariables(MicroplaneConstModelLeukart.KMIC, kmic);
+	public void damageMultiplier(String mplabel) {
+		MicroplaneMaterialPoint mp = (MicroplaneMaterialPoint) this.getMaterialPoint(mplabel);
+		double kmic = 0.0;
+		if (((Double) mp.getConstitutiveVariables(MicroplaneConstModelLeukart.EQUIVALENTSTRAIN)) > ((Double) mp.getPreviousVariables(MicroplaneConstModelLeukart.KMIC))) {
+			kmic = ((Double) mp.getConstitutiveVariables(MicroplaneConstModelLeukart.EQUIVALENTSTRAIN));
+		} else {
+			kmic = ((Double) mp.getPreviousVariables(MicroplaneConstModelLeukart.KMIC));
 		}
+		mp.setConstitutiveVariables(MicroplaneConstModelLeukart.KMIC, kmic);
 	}
 	
 	/** It calculates the equivalent strain according to the modified von Mises.
@@ -225,13 +235,13 @@ public class MicroplaneDegenerationLeukart extends MicroplaneDegeneration {
 	 * @param mat The material's microplane.
 	 * @param ev  Volumetric strain.
 	 */
-	public void equivalentStrain(double ev, IVector ed, Material mat) {
+	public void equivalentStrain(Tensor ev, Tensor ed, Material mat) {
 		ListIterator<MaterialPoint> mps = this.getMaterialPoints().listIterator();
 		while (mps.hasNext()) {	
 			MicroplaneMaterialPoint mpt = (MicroplaneMaterialPoint) mps.next();
-			double aux1 = 3.0 * ((Leukart) mat).getK0K1() * ev;
-			double aux2 = 1.5 * ((Leukart) mat).getK2() * ed.dot(ed);
-			double aux3 = aux1 + Math.sqrt(aux1 * aux1 + aux2);
+			Tensor aux1 = ev.scale(3.0 * ((Leukart) mat).getK0K1());
+			Tensor aux2 = (ed.iDOTi(ed)).scale(1.5 * ((Leukart) mat).getK2());
+			double aux3 = aux1.getElement(0, 0) + Math.sqrt(aux1.getElement(0, 0) * aux1.getElement(0, 0) + aux2.getElement(0, 0));
 			mpt.setConstitutiveVariables(MicroplaneConstModelLeukart.EQUIVALENTSTRAIN, aux3);
 		}
 		
@@ -242,18 +252,16 @@ public class MicroplaneDegenerationLeukart extends MicroplaneDegeneration {
 	 * one, which defines the complete rupture of the material.
 	 * @param mat The material's microplane.
 	 * @param var The variable that represents the equivalent strain current or the maximum equivalent strain.
-	 * @param previous  The map with the previous constitutive variables
+	 * @param previous  The map with the previous constitutive variables one, which defines the complete rupture of the material.
+	 * @param mplabel The label's microplane.
 	 */
-	public void damageParameter(Material mat, double var, HashMap<Object, Object> previous) {
-		ListIterator<MaterialPoint> mps = this.getMaterialPoints().listIterator();
-		while (mps.hasNext()) {	
-			MicroplaneMaterialPoint mpt = (MicroplaneMaterialPoint) mps.next();	
-			double dmic = 0.0;
-			double aux1 = mat.getMaterialValues(MicroplaneMaterial.KO) / var;
-			double aux2 = mat.getMaterialValues(MicroplaneMaterial.ALFA) * Math.exp(mat.getMaterialValues(MicroplaneMaterial.BETA) * (mat.getMaterialValues(MicroplaneMaterial.KO) - var));
-			dmic = 1.0 - aux1 * (1.0 - mat.getMaterialValues(MicroplaneMaterial.ALFA) + aux2);
-			mpt.setConstitutiveVariables(MicroplaneConstModelLeukart.DMIC, dmic);
-		}
+	public void damageParameter(Material mat, double var, HashMap<Object, Object> previous, String mplabel) {
+		MicroplaneMaterialPoint mp = (MicroplaneMaterialPoint) this.getMaterialPoint(mplabel);	
+		double dmic = 0.0;
+		double aux1 = mat.getMaterialValues(MicroplaneMaterial.KO) / var;
+		double aux2 = mat.getMaterialValues(MicroplaneMaterial.ALFA) * Math.exp(mat.getMaterialValues(MicroplaneMaterial.BETA) * (mat.getMaterialValues(MicroplaneMaterial.KO) - var));
+		dmic = 1.0 - aux1 * (1.0 - mat.getMaterialValues(MicroplaneMaterial.ALFA) + aux2);
+		mp.setConstitutiveVariables(MicroplaneConstModelLeukart.DMIC, dmic);
 	}
 	
 	

@@ -31,7 +31,6 @@ import java.util.ArrayList;
 import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
-import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /** 
@@ -513,10 +512,6 @@ public class ReissnerMindlinPlate implements AnalysisModel, Serializable {
 		return null;
 	}
 	
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getSymmetrizationOperator(Tensor ten) {
-		return null;
-	}
+	
 	
 }

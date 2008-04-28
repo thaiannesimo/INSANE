@@ -80,6 +80,7 @@ import br.ufmg.dees.insane.analysisModel.TimoSpaceFrame;
 import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
 import br.ufmg.dees.insane.continuousPointModel.EulerPoint;
 import br.ufmg.dees.insane.continuousPointModel.KirchhoffPlatePoint;
+import br.ufmg.dees.insane.continuousPointModel.MicroplanePointModelLeukart;
 import br.ufmg.dees.insane.continuousPointModel.MicroplanePointModelOzbolt;
 import br.ufmg.dees.insane.continuousPointModel.PlaneStressPoint;
 import br.ufmg.dees.insane.continuousPointModel.PolarPlaneStressPoint;
@@ -87,6 +88,7 @@ import br.ufmg.dees.insane.continuousPointModel.ReissnerMindlinPlatePoint;
 import br.ufmg.dees.insane.continuousPointModel.TimoPoint;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.LinearElasticConstModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModelLeukart;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModelOzbolt;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.OnePointConstModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.PolarVonMisesConstModel;
@@ -94,6 +96,7 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.VonMisesConstModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.CrossSection;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegeneration;
+import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegenerationLeukart;
 import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegenerationOzbolt;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.material.BilinearDamage;
@@ -105,6 +108,7 @@ import br.ufmg.dees.insane.materialMedia.material.ConcreteEC2;
 import br.ufmg.dees.insane.materialMedia.material.ConcreteIzzudin2002;
 import br.ufmg.dees.insane.materialMedia.material.ConcreteNB1;
 import br.ufmg.dees.insane.materialMedia.material.ConcreteSun1993;
+import br.ufmg.dees.insane.materialMedia.material.Leukart;
 import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.LinearElasticOrthotropic;
 import br.ufmg.dees.insane.materialMedia.material.LinearPlasticIsotropic;
@@ -1119,6 +1123,8 @@ public class PersistenceAsXML implements Persistence, Observer {
 							mat = new PolarVonMises();
 						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("Ozbolt")) {
 							mat = new Ozbolt();
+						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("Leukart")) {
+							mat = new Leukart();
 						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("BilinearDamage")) {
 							mat = new BilinearDamage();
 						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("CarreiraIngraffea")) {
@@ -1428,6 +1434,30 @@ public class PersistenceAsXML implements Persistence, Observer {
 							text = xmlElement.getText().trim();
 							mat.setMaterialValues(MicroplaneMaterial.A30, Double.parseDouble(text));
 						}
+						// Read "<alfa ...>"
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Alfa"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues(MicroplaneMaterial.ALFA, Double.parseDouble(text));
+						}
+						// Read "<beta ...>"
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Beta"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues(MicroplaneMaterial.BETA, Double.parseDouble(text));
+						}
+						// Read "<k0 ...>"
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "K0"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues(MicroplaneMaterial.KO, Double.parseDouble(text));
+						}
+						// Read "<ratio ...>"
+						xmlElement = materialNode.getFirstChildWithName(new QName(ns, "Ratio"));
+						if (!(xmlElement == null)) {
+							text = xmlElement.getText().trim();
+							mat.setMaterialValues(MicroplaneMaterial.RATIO, Double.parseDouble(text));
+						}
 
 						model.add(mat);
 					} // end of read each Material
@@ -1490,6 +1520,9 @@ public class PersistenceAsXML implements Persistence, Observer {
 						} else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("MicroplaneDegenerationOzbolt")) {
 							MicroplaneDegenerationOzbolt mdg = new MicroplaneDegenerationOzbolt();
 							dg = mdg;
+						} else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("MicroplaneDegenerationLeukart")) {
+							MicroplaneDegenerationLeukart mdg = new MicroplaneDegenerationLeukart();
+							dg = mdg;
 						} else if (degenerationNode.getAttributeValue(new QName(null, "class")).trim().equals("CrossSection")) {
 							CrossSection csdg = new CrossSection();
 							dg = csdg;
@@ -1536,6 +1569,11 @@ public class PersistenceAsXML implements Persistence, Observer {
 											cm = new MicroplaneConstModelOzbolt();
 											model.add(cm);
 										}
+									} else if (text.equals("MicroplaneConstModelLeukart")) {
+										if (model.getConstitutiveModel(text) == null) {
+											cm = new MicroplaneConstModelLeukart();
+											model.add(cm);
+										}
 									} else {
 										throw new Exception("Invalid PointConstitutiveModel");
 									}
@@ -1578,6 +1616,11 @@ public class PersistenceAsXML implements Persistence, Observer {
 									} else if (text.equals("MicroplanePointModelOzbolt")) {
 										if (model.getAnalysisModel(text) == null) {
 											cpm = new MicroplanePointModelOzbolt();
+											model.add(cpm);
+										}
+									} else if (text.equals("MicroplanePointModelLeukart")) {
+										if (model.getAnalysisModel(text) == null) {
+											cpm = new MicroplanePointModelLeukart();
 											model.add(cpm);
 										}
 									} else {
@@ -1702,6 +1745,10 @@ public class PersistenceAsXML implements Persistence, Observer {
 								((MicroplaneDegenerationOzbolt) dg).setNumMaxMicroplanes(Integer.parseInt(text));
 
 							}
+							if (dg instanceof MicroplaneDegenerationLeukart) {
+								((MicroplaneDegenerationLeukart) dg).setNumMaxMicroplanes(Integer.parseInt(text));
+
+							}
 						} // end of Read "<numMaxMicroplanes ...>"
 
 						// Read "<radius ...>"
@@ -1713,6 +1760,9 @@ public class PersistenceAsXML implements Persistence, Observer {
 							}
 							if (dg instanceof MicroplaneDegenerationOzbolt) {
 								((MicroplaneDegenerationOzbolt) dg).setRadius(Double.parseDouble(text));
+							}
+							if (dg instanceof MicroplaneDegenerationLeukart) {
+								((MicroplaneDegenerationLeukart) dg).setRadius(Double.parseDouble(text));
 							}
 						} // end of Read "<radius ...>"
 						
@@ -1726,6 +1776,9 @@ public class PersistenceAsXML implements Persistence, Observer {
 							if (dg instanceof MicroplaneDegenerationOzbolt) {
 								((MicroplaneDegenerationOzbolt) dg).setThickness(Double.parseDouble(text));
 							}
+							if (dg instanceof MicroplaneDegenerationLeukart) {
+								((MicroplaneDegenerationLeukart) dg).setThickness(Double.parseDouble(text));
+							}
 						} // end of Read "<thickness ...>"
 
 						// Read "<pmaterial ...>"
@@ -1737,6 +1790,13 @@ public class PersistenceAsXML implements Persistence, Observer {
 								int nmp = dg.getNumberOfPoints();
 								for (int i = 0; i < nmp; i++) {
 									dg.add(new MicroplaneMaterialPoint(nmp, i, dg.getMaterial(), new MicroplaneConstModelOzbolt(), new MicroplanePointModelOzbolt()));
+								}
+							} 
+							if (dg instanceof MicroplaneDegenerationLeukart) {
+								((MicroplaneDegenerationLeukart) dg).setMaterial(model.getMaterial(text));
+								int nmp = dg.getNumberOfPoints();
+								for (int i = 0; i < nmp; i++) {
+									dg.add(new MicroplaneMaterialPoint(nmp, i, dg.getMaterial(), new MicroplaneConstModelLeukart(), new MicroplanePointModelLeukart()));
 								}
 							} 
 						} // end of Read "<pmaterial ...>"
@@ -3311,6 +3371,34 @@ public class PersistenceAsXML implements Persistence, Observer {
 					elma3O.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicroplaneMaterial.A30))));
 					elmMaterial.addChild(elma3O);
 				}
+				
+				if (material.getMaterialValues().containsKey(MicroplaneMaterial.ALFA)) {
+					// Creating element "alfa"
+					OMElement elmalfa = fac.createOMElement("Alfa", null);
+					elmalfa.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicroplaneMaterial.ALFA))));
+					elmMaterial.addChild(elmalfa);
+				}
+				
+				if (material.getMaterialValues().containsKey(MicroplaneMaterial.BETA)) {
+					// Creating element "beta"
+					OMElement elmbeta = fac.createOMElement("Beta", null);
+					elmbeta.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicroplaneMaterial.BETA))));
+					elmMaterial.addChild(elmbeta);
+				}
+				
+				if (material.getMaterialValues().containsKey(MicroplaneMaterial.KO)) {
+					// Creating element "k0"
+					OMElement elmk0 = fac.createOMElement("K0", null);
+					elmk0.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicroplaneMaterial.KO))));
+					elmMaterial.addChild(elmk0);
+				}
+				
+				if (material.getMaterialValues().containsKey(MicroplaneMaterial.RATIO)) {
+					// Creating element "ratio"
+					OMElement elmratio = fac.createOMElement("Ratio", null);
+					elmratio.addChild(fac.createOMText(String.valueOf(material.getMaterialValues(MicroplaneMaterial.RATIO))));
+					elmMaterial.addChild(elmratio);
+				}
 
 			}
 
@@ -3524,6 +3612,36 @@ public class PersistenceAsXML implements Persistence, Observer {
 					// Creating elements "MPmaterial"
 					OMElement elmMPmaterial = fac.createOMElement("MPmaterial", null);
 					elmMPmaterial.addChild(fac.createOMText(((MicroplaneDegenerationOzbolt) dg).getMaterial().getLabel()));
+					elmDegeneration.addChild(elmMPmaterial);
+
+				} else if (dg instanceof MicroplaneDegenerationLeukart) {
+
+					// Creating elements "numMaxMicroplanes"
+					if (((MicroplaneDegenerationLeukart) dg).getNumMaxMicroplanes() != 0) {
+						OMElement elmNumMaxMicroplanes = fac.createOMElement("numMaxMicroplanes", null);
+						elmNumMaxMicroplanes.addChild(fac.createOMText(String.valueOf(((MicroplaneDegenerationLeukart) dg).getNumMaxMicroplanes())));
+						elmDegeneration.addChild(elmNumMaxMicroplanes);
+					}
+
+					// Creating elements "radius"
+					if (((MicroplaneDegenerationLeukart) dg).getRadius() != 0) {
+						OMElement elmRadius = fac.createOMElement("radius", null);
+						fmt.applyPattern("##0.000");
+						elmRadius.addChild(fac.createOMText(String.valueOf(fmt.format(((MicroplaneDegenerationLeukart) dg).getRadius()))));
+						elmDegeneration.addChild(elmRadius);
+					}
+					
+					// Creating elements "thickness"
+					if (((MicroplaneDegenerationLeukart) dg).getThickness() != 0) {
+						OMElement elmThickness = fac.createOMElement("Thickness", null);
+						fmt.applyPattern("##0.000");
+						elmThickness.addChild(fac.createOMText(String.valueOf(fmt.format(((MicroplaneDegenerationLeukart) dg).getThickness()))));
+						elmDegeneration.addChild(elmThickness);
+					}
+
+					// Creating elements "MPmaterial"
+					OMElement elmMPmaterial = fac.createOMElement("MPmaterial", null);
+					elmMPmaterial.addChild(fac.createOMText(((MicroplaneDegenerationLeukart) dg).getMaterial().getLabel()));
 					elmDegeneration.addChild(elmMPmaterial);
 
 				} else {

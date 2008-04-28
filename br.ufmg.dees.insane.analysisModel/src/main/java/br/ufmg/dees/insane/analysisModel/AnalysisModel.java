@@ -30,7 +30,6 @@ import java.util.ArrayList;
 import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
-import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /**
@@ -190,9 +189,9 @@ public interface AnalysisModel {
 	public IMatrix expandTensor(IMatrix a);
 
 	/** 
-	 * Reduces the tensor(6x6) to the tensor containing internal variables. 
-	 * @param a The tensor(6x6) containing internal variables of the point.
-	 * @return The tensor according this Analysis Model.
+	 * Reduces the matrix(6x6) to the matrix containing internal variables. 
+	 * @param a The matrix(6x6) containing internal variables of the point.
+	 * @return The matrix according this Analysis Model.
 	 */
 	public IMatrix reducedTensor(IMatrix a);
 
@@ -392,13 +391,5 @@ public interface AnalysisModel {
 	 * @return the Principal Dual Internal Variables. 
 	 */
 	public IVector getPrincipalDualInternalVariables(IVector s);
-	
-	/** 
-	 * Returns the matrix that transform a fourth order tensor to a symmetric matrix 6 x 6.
-	 * @param ten The fourth order tensor that will be symmetrized.
-	 * @return the matrix that transform a fourth order tensor to a symmetric matrix 6 x 6. 
-	 */
-	public IMatrix getSymmetrizationOperator(Tensor ten);
-	
 	
 }

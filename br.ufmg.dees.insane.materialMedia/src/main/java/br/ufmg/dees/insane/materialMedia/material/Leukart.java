@@ -28,7 +28,7 @@ package br.ufmg.dees.insane.materialMedia.material;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /** 
- * A class representing Ozbolt's material.
+ * A class representing Leukart's material.
  * @author Jamile Fuina
  * @since 15/04/2008
  */
@@ -62,79 +62,10 @@ public class Leukart extends MicroplaneNonLinearMaterial {
 		this.setMaterialValues(MicroplaneMaterial.BETA, beta);
 		this.setMaterialValues(MicroplaneMaterial.KO, ko);
 		this.setMaterialValues(MicroplaneMaterial.RATIO, ratio);
-
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public double volDamage(double var, double ev) {
-		return 0.0;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public double devDamage(double var, double ed) {
-		return 0.0;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public double tanDamage(double tanComp, double a3) {
-		return 0.0;
 	}
 
 	
-	/** {@inheritDoc} */
-	@Override
-	public double volDamageGrad(double var, double ev) { 
-		double volGrad = 0.0;
-		double tol = 700;
-		// tension
-		if (ev > 0.0) {
-			double a = Math.pow(Math.abs(ev) / this.getMaterialValues(MicroplaneMaterial.A1), this.getMaterialValues(MicroplaneMaterial.P1));
-			if (a > tol) {
-				a = tol;
-			}
-			volGrad = Math.exp(-a) - Math.exp(-a) * this.getMaterialValues(MicroplaneMaterial.P1) * a;
-		}
-		// compression
-		if (ev <= 0.0) {
-			double a2 = 1.0 + Math.abs(ev) / this.getMaterialValues(MicroplaneMaterial.A);
-			double b2 = Math.abs(ev) / this.getMaterialValues(MicroplaneMaterial.B);
-			volGrad = Math.pow(a2, -this.getMaterialValues(MicroplaneMaterial.P)) + Math.pow(b2, this.getMaterialValues(MicroplaneMaterial.Q)) + ev * (this.getMaterialValues(MicroplaneMaterial.P) / this.getMaterialValues(MicroplaneMaterial.A)) * Math.pow(a2, -this.getMaterialValues(MicroplaneMaterial.P) - 1.0) + this.getMaterialValues(MicroplaneMaterial.Q) * Math.pow(b2, this.getMaterialValues(MicroplaneMaterial.Q));
-		}
-		return volGrad;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public double devDamageGrad(double var, double ed) { 
-		double devGrad = 0.0;
-		double tol = 700;
-		// tension
-		if (ed >= 0.0) {
-			double a = Math.pow(Math.abs(ed) / this.getMaterialValues(MicroplaneMaterial.A1), this.getMaterialValues(MicroplaneMaterial.P1));
-			if (a > tol) {
-				a = tol;
-			}
-			devGrad = Math.exp(-a) - Math.exp(-a) * this.getMaterialValues(MicroplaneMaterial.P1) * a;
-		}
-		// compression
-		if (ed < 0.0) {
-			double a = Math.pow(Math.abs(ed) / this.getMaterialValues(MicroplaneMaterial.A2), this.getMaterialValues(MicroplaneMaterial.P2));
-			if (a > tol) {
-				a = tol;
-			}
-			devGrad = Math.exp(-a) - Math.exp(-a) * this.getMaterialValues(MicroplaneMaterial.P2) * a;
-		}
-		return devGrad;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public double shearDamageGrad(double tanComp, double a3) {
-		return 0.0;
-	}
+	
 	
 	/** {@inheritDoc} */
 	@Override

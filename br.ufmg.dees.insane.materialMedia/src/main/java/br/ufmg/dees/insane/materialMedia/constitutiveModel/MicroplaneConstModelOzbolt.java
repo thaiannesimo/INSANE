@@ -337,8 +337,8 @@ public class MicroplaneConstModelOzbolt extends MicroplaneConstModel {
 		double ev = ((IVector) cv.get(MicroplaneConstModelOzbolt.STRAINS)).getElement(0);
 		double dEv = ((IVector) cv.get(MicroplaneConstModelOzbolt.INC_STRAINS)).getElement(0);
 			if ((ev * dEv >= 0.0) && ((ev - (Double) previous.get(MicroplaneConstModelOzbolt.VOLSTRAIN_MAX)) * (ev - (Double) previous.get(MicroplaneConstModelOzbolt.VOLSTRAIN_MIN)) >= 0.0)) {
-				volStress = ((MicroplaneNonLinearMaterial) mat).getEvo() * ev * ((MicroplaneNonLinearMaterial) mat).volDamage(0.0, ev);
-				evTan = ((MicroplaneNonLinearMaterial) mat).getEvo() * ((MicroplaneNonLinearMaterial) mat).volDamageGrad(0.0, ev);
+				volStress = ((MicroplaneNonLinearMaterial) mat).getEvo() * ev * ((Ozbolt) mat).volDamage(ev);
+				evTan = ((MicroplaneNonLinearMaterial) mat).getEvo() * ((Ozbolt) mat).volDamageGrad(ev);
 			
 			} else {
 				// tension
@@ -390,8 +390,8 @@ public class MicroplaneConstModelOzbolt extends MicroplaneConstModel {
 		double ed = ((IVector) cv.get(MicroplaneConstModelOzbolt.STRAINS)).getElement(1);
 		double dEd = ((IVector) cv.get(MicroplaneConstModelOzbolt.INC_STRAINS)).getElement(1);
 			if ((ed * dEd >= 0.0) && ((ed - (Double) previous.get(MicroplaneConstModelOzbolt.DEVSTRAIN_MAX)) * (ed - (Double) previous.get(MicroplaneConstModelOzbolt.DEVSTRAIN_MIN)) >= 0.0)) {
-				devStress = ((MicroplaneNonLinearMaterial) mat).getEdo() * ed * ((MicroplaneNonLinearMaterial) mat).devDamage(0.0, ed);
-				edTan = ((MicroplaneNonLinearMaterial) mat).getEdo() * ((MicroplaneNonLinearMaterial) mat).devDamageGrad(0.0, ed);
+				devStress = ((MicroplaneNonLinearMaterial) mat).getEdo() * ed * ((Ozbolt) mat).devDamage(ed);
+				edTan = ((MicroplaneNonLinearMaterial) mat).getEdo() * ((Ozbolt) mat).devDamageGrad(ed);
 				
 			} else {
 				// tension
@@ -437,7 +437,6 @@ public class MicroplaneConstModelOzbolt extends MicroplaneConstModel {
 	 * @param previous  The map with the previous constitutive variables
 	 */
 	public void checkCompMLoading(Material mat, ContinuousPointModel am, HashMap<Object, Object> cv, HashMap<Object, Object> previous) {
-
 		double tanCompMStress = 0.0;
 		double eMTan = 0.0;
 		double tol = 700;
@@ -451,8 +450,8 @@ public class MicroplaneConstModelOzbolt extends MicroplaneConstModel {
 		double eM = ((IVector) cv.get(MicroplaneConstModelOzbolt.STRAINS)).getElement(2);
 		double deM = ((IVector) cv.get(MicroplaneConstModelOzbolt.INC_STRAINS)).getElement(2);
 			if ((eM * deM >= 0.0) && ((eM - (Double) previous.get(MicroplaneConstModelOzbolt.STRAIN_M_MAX)) * (eM - (Double) previous.get(MicroplaneConstModelOzbolt.STRAIN_M_MIN)) >= 0.0)) {
-				tanCompMStress = ((MicroplaneNonLinearMaterial) mat).getEto() * eM * ((MicroplaneNonLinearMaterial) mat).tanDamage(eM, a3);
-				eMTan = ((MicroplaneNonLinearMaterial) mat).getEto() * ((MicroplaneNonLinearMaterial) mat).shearDamageGrad(eM, a3);
+				tanCompMStress = ((MicroplaneNonLinearMaterial) mat).getEto() * eM * ((Ozbolt) mat).tanDamage(eM, a3);
+				eMTan = ((MicroplaneNonLinearMaterial) mat).getEto() * ((Ozbolt) mat).shearDamageGrad(eM, a3);
 			
 			} else {
 				// tension
@@ -512,8 +511,8 @@ public class MicroplaneConstModelOzbolt extends MicroplaneConstModel {
 		double eL = ((IVector) cv.get(MicroplaneConstModelOzbolt.STRAINS)).getElement(3);
 		double deL = ((IVector) cv.get(MicroplaneConstModelOzbolt.INC_STRAINS)).getElement(3);
 			if ((eL * deL >= 0.0) && ((eL - (Double) previous.get(MicroplaneConstModelOzbolt.STRAIN_L_MAX)) * (eL - (Double) previous.get(MicroplaneConstModelOzbolt.STRAIN_L_MIN)) >= 0.0)) {
-				tanCompLStress = ((MicroplaneNonLinearMaterial) mat).getEto() * eL * ((MicroplaneNonLinearMaterial) mat).tanDamage(eL, a3);
-				eLTan = ((MicroplaneNonLinearMaterial) mat).getEto() * ((MicroplaneNonLinearMaterial) mat).shearDamageGrad(eL, a3);
+				tanCompLStress = ((MicroplaneNonLinearMaterial) mat).getEto() * eL * ((Ozbolt) mat).tanDamage(eL, a3);
+				eLTan = ((MicroplaneNonLinearMaterial) mat).getEto() * ((Ozbolt) mat).shearDamageGrad(eL, a3);
 				
 			} else {
 				//tension

@@ -30,7 +30,6 @@ import java.io.Serializable;
 import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
-import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
 /**
  * A class representing a line analysis model.
@@ -355,10 +354,5 @@ public abstract class Line implements Serializable, AnalysisModel {
 		return null;
 	}
 	
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getSymmetrizationOperator(Tensor ten) {
-		return null;
-	}
-		
+			
 }

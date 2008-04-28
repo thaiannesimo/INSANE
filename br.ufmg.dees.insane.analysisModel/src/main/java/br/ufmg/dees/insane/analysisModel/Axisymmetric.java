@@ -31,7 +31,6 @@ import java.util.ArrayList;
 import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
-import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /**
@@ -533,27 +532,5 @@ public class Axisymmetric extends Plane implements Serializable {
 		return mat;
 	}
 	
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getSymmetrizationOperator(Tensor ten) {
-		IMatrix transf = new IMatrix(9, 4);
-		transf.setZero();
-		transf.setElement(0, 0, 1.0);
-		transf.setElement(1, 3, 0.5);
-		transf.setElement(3, 3, 0.5);
-		transf.setElement(4, 1, 1.0);
-		transf.setElement(8, 2, 1.0);
-		IMatrix matrix = new IMatrix(9, 9);
-		for (int i = 0; i < 9; i++) {
-			for (int j = 0; j < 9; j++) {
-				matrix.setElement(i, j, ten.getElement(i, j));
-			}
-		}
-		IMatrix aux1 = new IMatrix(4, 9);
-		aux1.mulTransposeLeft(transf, matrix);
-		IMatrix result = new IMatrix(4, 4);
-		result.mul(aux1, transf);
-		return result;
-	}
 
 }

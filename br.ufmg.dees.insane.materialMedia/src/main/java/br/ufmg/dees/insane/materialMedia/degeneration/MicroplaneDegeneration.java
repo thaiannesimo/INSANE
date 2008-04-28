@@ -33,6 +33,7 @@ import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
 import br.ufmg.dees.insane.util.geometricProperties.PrescribedGeometricProperties;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
+import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
 /**
  * @author Jamile Fuina, Roque Pitangueira
@@ -180,48 +181,35 @@ public abstract class MicroplaneDegeneration extends Degeneration {
 	}
 	
 	/** 
-	 * Returns the fourth order identity tensor.
-	 * @return Returns the fourth order identity tensor.
+	 * It returns the symmetric fourth order tensor in a matrix 6 x 6.
+	 * @param t The symmetric fourth order tensor.
+	 * @return the symmetric fourth order tensor in a matrix 6 x 6.
 	 */
-	public IMatrix tensorIdentitySimmetric() {
-		IMatrix tensor = new IMatrix(9, 9);
-		tensor.setZero();
-		tensor.setElement(0, 0, 1.0);
-		tensor.setElement(0, 4, 0.5);
-		tensor.setElement(0, 8, 0.5);
-		tensor.setElement(1, 3, 0.5);
-		tensor.setElement(2, 6, 0.5);
-		tensor.setElement(3, 1, 0.5);
-		tensor.setElement(4, 0, 0.5);
-		tensor.setElement(4, 4, 1.0);
-		tensor.setElement(4, 8, 0.5);
-		tensor.setElement(5, 7, 0.5);
-		tensor.setElement(6, 2, 0.5);
-		tensor.setElement(7, 5, 0.5);
-		tensor.setElement(8, 0, 0.5);
-		tensor.setElement(8, 4, 0.5);
-		tensor.setElement(8, 8, 1.0);
-		return tensor;
+	public IMatrix symmetrizationTensor(Tensor t) {
+		IMatrix m = new IMatrix(6, 6);
+		m.setZero();
+		int[] omj = new int[6];
+		omj[0] = 0;
+		omj[1] = 3;
+		omj[2] = 4;
+		omj[3] = 1;
+		omj[4] = 5;
+		omj[5] = 2;
+		int auxL = -1;
+		for (int a = 0; a < 3; a++) {
+			for (int b = a; b < 3; b++) {
+				auxL = auxL + 1;
+				int auxC = -1;
+				for (int c = 0; c < 3; c++) {
+					for (int d = c; d < 3; d++) {
+						auxC = auxC + 1;
+						m.setElement(omj[auxL], omj[auxC], t.getElement(3 * a + c, 3 * b + d));
+					}
+				}
+			}
+		}
+		return m;
 	}
 	
-	/** 
-	 * Returns the volumetric part of the fourth order identity tensor.
-	 * @return Returns the volumetric part of the fourth order identity tensor.
-	 */
-	public IMatrix tensorIdentitySimVolumetric() {
-		IMatrix tensor = new IMatrix(9, 9);
-		tensor.scale(1.0 / 3.0);
-		return tensor;
-	}
-	
-	/** 
-	 * Returns the deviatoric part of the fourth order identity tensor.
-	 * @return Returns the deviatoric part of the fourth order identity tensor.
-	 */
-	public IMatrix tensorIdentitySimDeviatoric() {
-		IMatrix tensor = new IMatrix(9, 9);
-		tensor.sub(this.tensorIdentitySimmetric(), this.tensorIdentitySimVolumetric());
-		return tensor;
-	}
 
 }

@@ -150,52 +150,5 @@ public abstract class MicroplaneNonLinearMaterial implements MicroplaneMaterial,
 	 */
 	public abstract double getEto();
 
-	/** 
-	 * Returns the partial derivative of the volumetric damage loading function w.r.t. their history parameters.
-	 * @param var var
-	 * @param ev ev  
-	 * @return The partial derivative of the volumetric damage loading function w.r.t. their history parameters.
-	 */
-	public abstract double volDamageGrad(double var, double ev);
-
-	/** 
-	 * Returns the partial derivative of the deviatoric damage loading function w.r.t. their history parameters.
-	 * @param var var 
-	 * @param ed ed
-	 * @return The partial derivative of the deviatoric damage loading function w.r.t. their history parameters.
-	 */
-	public abstract double devDamageGrad(double var, double ed);
-
-	/** 
-	 * Returns the partial derivative of the shear damage loading function w.r.t. their history parameters.
-	 * @param var var
-	 * @param ev ev 
-	 * @return The partial derivative of the shear damage loading function w.r.t. their history parameters.
-	 */
-	public abstract double shearDamageGrad(double var, double ev);
-	
-	/** 
-	 * Returns the volumetric damage.
-	 * @param var var
-	 * @param ev ev
-	 * @return The volumetric damage.
-	 */
-	public abstract double volDamage(double var, double ev);
-	
-	/** 
-	 * Returns the deviatoric damage.
-	 * @param var var
-	 * @param ed ed 
-	 * @return The deviatoric damage.
-	 */
-	public abstract double devDamage(double var, double ed);
-	
-	/** 
-	 * Returns the shear damage.
-	 * @param var The variable of loading function.
-	 * @param ev The volumetric strain.
-	 * @return The shear damage.
-	 */
-	public abstract double tanDamage(double var, double ev);
 
 }

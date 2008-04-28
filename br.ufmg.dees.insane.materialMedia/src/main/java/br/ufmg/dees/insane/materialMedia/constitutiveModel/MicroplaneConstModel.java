@@ -103,6 +103,8 @@ public abstract class MicroplaneConstModel  extends ConstitutiveModel implements
 			throw new Exception("Error MaterialNotValid: " + e.getLocalizedMessage());
 		}
 	}
+	
+	
 		
 	
 

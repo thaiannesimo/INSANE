@@ -83,9 +83,13 @@ public class Ozbolt extends MicroplaneNonLinearMaterial {
 
 	}
 
-	/** {@inheritDoc} */
-	@Override
-	public double volDamage(double var, double ev) {
+
+	/** 
+	 * Returns the volumetric damage.
+	 * @param ev The volumtric strain.
+	 * @return The law volumetric damage.
+	 */
+	public double volDamage(double ev) {
 		double law = 0.0;
 		double tol = 700;
 		// tension
@@ -104,10 +108,13 @@ public class Ozbolt extends MicroplaneNonLinearMaterial {
 		}
 		return law;
 	}
-
-	/** {@inheritDoc} */
-	@Override
-	public double devDamage(double var, double ed) {
+	
+	/** 
+	 * Returns the deviatoric damage.
+	 * @param ed The deviatoric strain.
+	 * @return The law deviatoric damage.
+	 */
+	public double devDamage(double ed) {
 		double law = 0.0;
 		double tol = 700;
 		// tension
@@ -128,9 +135,13 @@ public class Ozbolt extends MicroplaneNonLinearMaterial {
 		}
 		return law;
 	}
-
-	/** {@inheritDoc} */
-	@Override
+	
+	/** 
+	 * Returns the shear damage.
+	 * @param tanComp The tangential component.
+	 * @param a3 A calculed parameter with others material parameters.
+	 * @return The law shear damage.
+	 */
 	public double tanDamage(double tanComp, double a3) {
 		double law = 0.0;
 		double tol = 700;
@@ -143,9 +154,12 @@ public class Ozbolt extends MicroplaneNonLinearMaterial {
 	}
 
 	
-	/** {@inheritDoc} */
-	@Override
-	public double volDamageGrad(double var, double ev) { 
+	/** 
+	 * Returns the partial derivative of the volumetric damage loading function w.r.t. their history parameters.
+	 * @param ev The volumtric strain.  
+	 * @return The partial derivative of the volumetric damage loading function w.r.t. their history parameters.
+	 */
+	public double volDamageGrad(double ev) { 
 		double volGrad = 0.0;
 		double tol = 700;
 		// tension
@@ -165,9 +179,12 @@ public class Ozbolt extends MicroplaneNonLinearMaterial {
 		return volGrad;
 	}
 
-	/** {@inheritDoc} */
-	@Override
-	public double devDamageGrad(double var, double ed) { 
+	/** 
+	 * Returns the partial derivative of the deviatoric damage loading function w.r.t. their history parameters.
+	 * @param ed The deviatoric strain.
+	 * @return The partial derivative of the deviatoric damage loading function w.r.t. their history parameters.
+	 */
+	public double devDamageGrad(double ed) { 
 		double devGrad = 0.0;
 		double tol = 700;
 		// tension
@@ -189,8 +206,12 @@ public class Ozbolt extends MicroplaneNonLinearMaterial {
 		return devGrad;
 	}
 
-	/** {@inheritDoc} */
-	@Override
+	/** 
+	 * Returns the partial derivative of the shear damage loading function w.r.t. their history parameters.
+	 * @param tanComp The tangential component.
+	 * @param a3 A calculed parameter with others material parameters.
+	 * @return The partial derivative of the shear damage loading function w.r.t. their history parameters.
+	 */
 	public double shearDamageGrad(double tanComp, double a3) {
 		double shearGrad = 0.0;
 		double tol = 700;

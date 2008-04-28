@@ -54,6 +54,7 @@ public class Tensor implements Serializable {
 	 * @param order the order of the constructed tensor.
 	 */
 	public Tensor(int order) {
+		this.setOrder(order);
 		this.initTensor(order);
 	}
 	
@@ -91,41 +92,66 @@ public class Tensor implements Serializable {
 	
 	/**
 	 * Returns the scalar product of a third order tensor with another one of third order, resulting in a fourth order tensor.
+	 * PS: If some of the third order tensors will be transposed, these will not have to be transposed before calling the method.
 	 * @param m2 The second third order tensor.
 	 * @return the fourth order tensor.
 	 */
 	public Tensor ijkDOTimn(Tensor m2) {
-		IMatrix a = new IMatrix(9, 3);
-		a.setZero();
-		IMatrix b = new IMatrix(3, 9);
-		b.setZero();
-		IMatrix ab = new IMatrix(9, 9);
-		ab.setZero();
-		for (int i = 0; i < 3; i++) {
-			int cont = 0;				
-			for (int j = 0; j < 3; j++) {
-				for (int k = 0; k < 3; k++) {
-					a.setElement(cont, i, this.getElement(3 * i + k, j));
-					cont++;
+		IMatrix m = new IMatrix(9, 9);
+		m.setZero();
+		int a = 1;
+		int b = 1;
+		int c = 0;
+		int d = 0;
+		for (int i = 1; i < 10; i++) {
+			c = c + 1;
+			if (c == 4) {
+				c = 1;
+				a = a + 1;
+				if (a == 4) {
+					a = 1;
 				}
-				
 			}
-			
-		}
-		for (int l = 0; l < 3; l++) {
-			int ct = 0;				
-			for (int m = 0; m < 3; m++) {
-				for (int n = 0; n < 3; n++) {
-					b.setElement(l, ct, m2.getElement(n, 3 * l + m));
-					ct++;
+			for (int j = 1; j < 10; j++) {
+				d = d + 1;
+				if (d == 4) {
+					d = 1;
+					b = b + 1;
+					if (b == 4) {
+						b = 1;
+					}
 				}
-				
+				double aux = 0.0;
+				for (int k = 1; k < 4; k++) {
+					aux = aux + this.getElement(a - 1, b - 1 + (k - 1) * 3) * m2.getElement(c - 1, d - 1 + (k - 1) * 3);
+					
+				}
+				m.setElement(i - 1, j - 1, aux);
 			}
-			
 		}
-		ab.mul(a, b);
-		return this.toTensor(ab);
-		
+		return this.toTensor(m);
+	}
+	
+	/**
+	 * Returns the scalar product of a fourth order tensor with another one of second order, resulting in a second order tensor.
+	 * @param m2 The second third order tensor.
+	 * @return the second order tensor.
+	 */
+	public Tensor ijklDOTkl(Tensor m2) {
+		IMatrix m = new IMatrix(3, 3);
+		m.setZero();
+		for (int a = 0; a < 3; a++) {
+			for (int b = 0; b < 3; b++) {
+				double aux = 0.0;
+				for (int c = 0; c < 3; c++) {
+					for (int d = 0; d < 3; d++) {
+						aux = aux + this.getElement(3 * a + c, 3 * b + d) * m2.getElement(c, d);
+					}
+				}
+				m.setElement(a, b, aux);
+			}
+		}
+		return this.toTensor(m);
 	}
 	
 	/**
@@ -155,13 +181,12 @@ public class Tensor implements Serializable {
 	}
 	
 	/**
-	 * Returns the scalar product of a third order tensor with another one of first order, resulting in a second order tensor.
-	 * @param m1 The third order tensor.
+	 * Returns the scalar product of a third order tensor (this) with another one of first order, resulting in a second order tensor.
 	 * @param m2 The first order tensor.
 	 * @return the second order tensor.
 	 */
-	public Tensor ijkDOTi(Tensor m1, Tensor m2) {
-		IMatrix a = m1.toMatrix(m1);		
+	public Tensor ijkDOTi(Tensor m2) {
+		IMatrix a = this.toMatrix(this);		
 		IMatrix b = new IMatrix(9, 3);
 		b.setZero();
 		b.setElement(0, 0, m2.getElement(0, 0));
@@ -177,6 +202,94 @@ public class Tensor implements Serializable {
 		ab.setZero();
 		ab.mul(a, b);	
 		return this.toTensor(ab);
+	}
+	
+	/**
+	 * Returns the scalar product of a first order tensor (this) with another one of third order, resulting in a second order tensor.
+	 * @param m2 The third order tensor.
+	 * @return the second order tensor.
+	 */
+	public Tensor iDOTijk(Tensor m2) {
+		IMatrix a = new IMatrix(3, 9);
+		a.setZero();
+		a.setElement(0, 0, this.getElement(0, 0));
+		a.setElement(0, 1, this.getElement(0, 0));
+		a.setElement(0, 2, this.getElement(0, 0));
+		a.setElement(1, 3, this.getElement(1, 0));
+		a.setElement(1, 4, this.getElement(1, 0));
+		a.setElement(1, 5, this.getElement(1, 0));
+		a.setElement(2, 6, this.getElement(2, 0));
+		a.setElement(2, 7, this.getElement(2, 0));
+		a.setElement(2, 8, this.getElement(2, 0));
+		IMatrix b = this.toMatrix(m2);
+		b.transpose();
+		IMatrix ab = new IMatrix(3, 3);
+		ab.setZero();
+		ab.mul(a, b);	
+		return this.toTensor(ab);
+	}
+	
+	/**
+	 * Returns the scalar product of a first order tensor (this) with another one of first order, resulting in a zero order tensor.
+	 * @param m2 The first order tensor.
+	 * @return the zero order tensor.
+	 */
+	public Tensor iDOTi(Tensor m2) {
+		IMatrix a = this.toMatrix(this);
+		a.transpose();
+		IMatrix b = this.toMatrix(m2);
+		IMatrix ab = new IMatrix(1, 1);
+		ab.setZero();
+		ab.mul(a, b);	
+		return this.toTensor(ab);
+	}
+	
+	/**
+	 * Returns the scalar product of a transpose third order tensor (this) with another one of first order, resulting in a second order tensor.
+	 * PS: The third order tensor (this) does not have to be transposed.
+	 * @param m2 The first order tensor.
+	 * @return the second order tensor.
+	 */
+	public Tensor ijkTransposeDOTi(Tensor m2) {
+		Tensor result = new Tensor(2);
+		IMatrix aux1 = new IMatrix(3, 3);
+		IVector aux2 = new IVector(3);
+		IVector b = new IVector(3);
+		b.setElement(0, m2.getElement(0, 0));
+		b.setElement(1, m2.getElement(1, 0));
+		b.setElement(2, m2.getElement(2, 0));
+		for (int i = 0; i < 3; i++) {
+			for (int j = 0; j < 3; j++) {
+				aux1.setElement(i, j, this.getElement(i, j));
+			}
+		}
+		aux2.mul(b, aux1);
+		result.setElement(0, 0, aux2.getElement(0));
+		result.setElement(0, 1, aux2.getElement(1));
+		result.setElement(0, 2, aux2.getElement(2));
+		aux2.zero();
+		aux1.setZero();
+		for (int i = 0; i < 3; i++) {
+			for (int j = 0; j < 3; j++) {
+				aux1.setElement(i, j, this.getElement(i, j + 3));
+			}
+		}
+		aux2.mul(b, aux1);
+		result.setElement(1, 0, aux2.getElement(0));
+		result.setElement(1, 1, aux2.getElement(1));
+		result.setElement(1, 2, aux2.getElement(2));
+		aux2.zero();
+		aux1.setZero();
+		for (int i = 0; i < 3; i++) {
+			for (int j = 0; j < 3; j++) {
+				aux1.setElement(i, j, this.getElement(i, j + 6));
+			}
+		}
+		aux2.mul(b, aux1);
+		result.setElement(2, 0, aux2.getElement(0));
+		result.setElement(2, 1, aux2.getElement(1));
+		result.setElement(2, 2, aux2.getElement(2));
+		return result;
 	}
 	
 	/**
@@ -435,17 +548,6 @@ public class Tensor implements Serializable {
 		IMatrix aux3 = new IMatrix(this.getNumRow(t1), this.getNumCol(t1));
 		aux3.sub(aux1, aux2);
 		return this.toTensor(aux3);
-	}
-	
-	/**
-	 * Returns the transpose tensor of this tensor.
-	 * @return the transpose tensor of this tensor.
-	 */
-	public final Tensor transpose() {
-		IMatrix aux1 = this.toMatrix(this);
-		IMatrix aux2 = new IMatrix(this.getNumRow(this), this.getNumCol(this));
-		aux2.transpose(aux1);
-		return this.toTensor(aux2);
 	}
 	
 	/**

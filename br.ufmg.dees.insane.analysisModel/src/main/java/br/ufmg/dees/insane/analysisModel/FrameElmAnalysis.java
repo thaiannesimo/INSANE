@@ -31,7 +31,6 @@ import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
-import br.ufmg.dees.insane.util.linearAlgebra.Tensor;
 
 /**
  * A class representing an analysis model of a FrameElement.
@@ -422,10 +421,5 @@ public abstract class FrameElmAnalysis implements AnalysisModel, Serializable {
 		return null;
 	}
 	
-	/** {@inheritDoc} */
-	@Override
-	public IMatrix getSymmetrizationOperator(Tensor ten) {
-		return null;
-	}
 
 }
