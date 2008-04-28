@@ -146,10 +146,10 @@ public class PostpController extends Controller {
 
 		facesComposer = new FacesComposer(this.view, this.modelFemMesh);
 		this.addComposer(facesComposer);
-		
+
 		contoursNodalResultsComposer = new ContoursNodalResultsComposer(this.view, this.modelFemMesh);
 		this.addComposer(contoursNodalResultsComposer);
-		
+
 		contoursElementResultsComposer = new ContoursElementResultsComposer(this.view, this.modelFemMesh, this.modelDegenerationMesh);
 		this.addComposer(contoursElementResultsComposer);
 
@@ -180,7 +180,7 @@ public class PostpController extends Controller {
 
 		facesStateComposer = new FacesStateComposer(this.view, this.modelFemMesh);
 		this.addComposer(facesStateComposer);
-		
+
 		meshTriangleComposer = new MeshTriangleComposer(this.view, this.modelFemMesh, this.modelDegenerationMesh);
 		meshTriangleComposer.getVisualizable().setIsOn(false);
 		this.addComposer(meshTriangleComposer);
@@ -245,7 +245,7 @@ public class PostpController extends Controller {
 				composable.draw(g);
 			}
 		}
-
+		
 		if (this.scaleColorsVisualizable.isScaleContoursOnOff()) {
 			if (this.scaleColorsVisualizable.getScalePosition().equals("Left")) {
 				drawScaleLeft(g);
@@ -805,23 +805,39 @@ public class PostpController extends Controller {
 		Rectangle rect = ((PostpView) this.view).getDrawingArea().getVisibleRect();
 		((PostpView) this.view).getDrawingArea().getTransform().setView(rect);
 
-		limits.x = limits.x - 0.105 * limits.width;
-		limits.y = limits.y - 0.105 * limits.height;
+		limits.x = limits.x - 0.115 * limits.width;
+		limits.y = limits.y - 0.115 * limits.height;
 		limits.width = 1.15 * limits.width;
 		limits.height = 1.15 * limits.height;
 
 		((PostpView) this.view).getViewState().setLimits(limits);
 		((PostpView) this.view).getDrawingArea().setZoom(limits);
 
+		//IPoint3d pI = new IPoint3d(((PostpView) this.view).getDrawingArea().getWorldPoint(new Point((int) rect.getX(), (int) rect.getY())));
+		//IPoint3d pF = new IPoint3d(((PostpView) this.view).getDrawingArea().getWorldPoint(new Point((int) (rect.getMaxX()), (int) (rect.getMaxY()))));
+
+		//Rectangle2D.Double rectWorld = new Rectangle2D.Double(pI.getX(), pI.getY(),
+		//		pF.getX(), pF.getY());
+
+		//System.out.println(limits);
+		//System.out.println(rectWorld);
+
+		//IPoint3d pw = new IPoint3d(limits.getCenterX(), limits.getCenterY(), 0.0);
+		//IPoint3d pv = new IPoint3d(((PostpView) this.view).getDrawingArea().getWorldPoint(new Point((int) rect.getCenterX(), (int) rect.getCenterY())));
+
 		IPoint3d pw = new IPoint3d(limits.getCenterX(), limits.getCenterY(), 0.0);
-		IPoint3d pv = new IPoint3d(((PostpView) this.view).getDrawingArea().getWorldPoint(
-				      new Point((int) rect.getCenterX(), (int) rect.getCenterY())));
+		IPoint3d pv = new IPoint3d(((PostpView) this.view).getDrawingArea().getWorldPoint(new Point((int) rect.getCenterX(), (int) rect.getCenterY())));
+
+		//System.out.println("Pw: "+pw.getX()+" "+pw.getY());
+		//System.out.println("Pv: "+pv.getX()+" "+pv.getY());
 
 		double distX = Math.abs(pv.getX() - pw.getX());
 		double distY = Math.abs(pv.getY() - pw.getY());
 
 		limits.x = limits.x - distX;
 		limits.y = limits.y - distY;
+		limits.width = limits.width - distX;
+		limits.height = limits.height - distY;
 		((PostpView) this.view).getViewState().setLimits(limits);
 		((PostpView) this.view).getDrawingArea().setZoom(limits);
 	}
@@ -869,8 +885,8 @@ public class PostpController extends Controller {
 		// yMax += 0.000005;
 		// xMin -= 0.000005;
 		// xMax += 0.000005;
-
-		Rectangle2D.Double limits = new Rectangle2D.Double(xMin, yMin, Math.abs(xMax - xMin), Math.abs(yMax - yMin));
+		Rectangle2D.Double limits = new Rectangle2D.Double(xMin, yMin, xMax, yMax);
+		//Rectangle2D.Double limits = new Rectangle2D.Double(xMin, yMin, Math.abs(xMax - xMin), Math.abs(yMax - yMin));
 		return limits;
 	}
 
