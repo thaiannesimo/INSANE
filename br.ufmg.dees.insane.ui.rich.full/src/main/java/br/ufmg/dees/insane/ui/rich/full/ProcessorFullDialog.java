@@ -49,6 +49,7 @@ import javax.swing.JPanel;
 import javax.swing.JRadioButton;
 import javax.swing.JTextField;
 
+import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.model.femModel.FemModel;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.problemDriver.Frame;
@@ -102,7 +103,7 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
     private int optionButton = CANCEL_OPTION;
     private JButton btnCancel, btnOk, btnCheck;
     private final InternalInterfaceMesh intFrame;
-	private JComboBox cmbSolutionAnalysis, cmbSolutionType;
+	private JComboBox cmbSolutionAnalysis, cmbSolutionType, cmbConvType;
 	private JComboBox cmbStep, cmbDampingType, cmbModalProblem, cmbDirectionControl;
 	private JCheckBox chkBin, chkXml;
 	private JRadioButton rdbAuto, rdbInter, rdbRemote;
@@ -130,9 +131,8 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
     private JTextField txtfLoadFactor;
     private JTextField txtfNodeControl;
     private JTextField txtfActualDeltaTime;
-    private JTextField txtfArcLength;
-    private JTextField txtfLambda;
-    private JTextField txtfQ;
+    private JTextField txtfPrintStepIncr;
+
     
     //private JTextField txtfModalDampingVector; 
     //private JTextField txtfConvergenceType;
@@ -152,9 +152,8 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
     private double loadFactor;
     private String nodeControl;
     private double actualDeltaTime;
-	private double arcLength;
-	private double lambda;
-	private int q;
+    private int printStepIncr;
+    private byte convType = 1;
     
 //  ****************************************************************************
 	
@@ -167,7 +166,7 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
 		this.intFrame = parent;
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
     	this.w = 700;
-    	this.h = 505;
+    	this.h = 555;
     	this.w2 = w / 2;
     	init();
     	this.setTitle(bundle.getString("dlgProcessor_msg0"));
@@ -235,6 +234,7 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
 	    column1Panel.add(getSolutionAnalysisPanel());
 	    column1Panel.add(getSolutionTypePanel());
 	    column1Panel.add(getCheckPanel());
+	    column1Panel.add(getConvTypePanel());
 	    column1Panel.add(getStepPanel());
 	    column1Panel.add(getDampingTypePanel());
 	    column1Panel.add(getModalProblemPanel());
@@ -406,7 +406,34 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
     	tempPanel.add(cmbStep);
     	
 	    return tempPanel;
-    }   
+    }
+    
+//  ****************************************************************************
+    
+    /**
+     * Returns the convergence type panel.
+     * @return tempPanel
+     */
+    private JPanel getConvTypePanel() {
+        
+    	Dimension dimConvTypePanel  = new Dimension(w2, 50);
+    	Dimension dimComboBox       = new Dimension(w2 - 20, 20);
+    	
+    	JPanel tempPanel = new JPanel();
+    	tempPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
+    	tempPanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgSolution_msg218")));
+    	this.setDimensionComponent(tempPanel, dimConvTypePanel);
+
+    	cmbConvType = new JComboBox();
+    	cmbConvType.addItem(bundle.getString("dlgSolution_msg219")); // Force
+    	cmbConvType.addItem(bundle.getString("dlgSolution_msg220")); // Displacement
+    	cmbConvType.addItem(bundle.getString("dlgSolution_msg221")); // Force and Displacement
+    	this.setDimensionComponent(cmbConvType, dimComboBox);
+
+    	tempPanel.add(cmbConvType);
+    	
+	    return tempPanel;
+    }     
     
 //  ****************************************************************************
     
@@ -496,12 +523,12 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
      */
     private JPanel getParametersPanel() {
         
-    	Dimension dimParPanel     = new Dimension(w2 - 10, 385);
+    	Dimension dimParPanel     = new Dimension(w2 - 10, 435);
     	
-    	Dimension dimPanelC1      = new Dimension(250, 360);
+    	Dimension dimPanelC1      = new Dimension(250, 410);
     	Dimension dimLbl          = new Dimension(240, 20);
     	
-    	Dimension dimPanelC2      = new Dimension(80, 360);
+    	Dimension dimPanelC2      = new Dimension(80, 410);
     	Dimension dimTxtf         = new Dimension(70, 20);
     	
     	JPanel parametersPanel = new JPanel();
@@ -552,14 +579,8 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
  		JLabel lbl14 = new JLabel(bundle.getString("dlgSolution_msg214")); // "ActualDeltaTime"
  		this.setDimensionComponent(lbl14, dimLbl);
  		
- 		JLabel lbl15 = new JLabel(bundle.getString("dlgSolution_msg215")); // "ArcLength"
- 		this.setDimensionComponent(lbl15, dimLbl);
- 		
- 		JLabel lbl16 = new JLabel(bundle.getString("dlgSolution_msg216")); // "Lambda"
- 		this.setDimensionComponent(lbl16, dimLbl);
- 		
- 		JLabel lbl17 = new JLabel(bundle.getString("dlgSolution_msg217")); // "q"
- 		this.setDimensionComponent(lbl17, dimLbl);
+ 		JLabel lbl15 = new JLabel(bundle.getString("dlgSolution_msg222")); // "Print Step Increment"
+ 		this.setDimensionComponent(lbl14, dimLbl);
  		
 
 // 		JLabel lbl3 = new JLabel(); // "Modal Damping Vector"
@@ -602,7 +623,7 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
 		txtfNumMaxIterations = new JTextField("1");
 		this.setDimensionComponent(txtfNumMaxIterations, dimTxtf);
 		
-		txtfTolerance = new JTextField("1.0");
+		txtfTolerance = new JTextField("0.0001");
 		this.setDimensionComponent(txtfTolerance, dimTxtf);
 		
 		txtfLoadFactor = new JTextField("1.0");
@@ -614,16 +635,10 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
 		txtfActualDeltaTime = new JTextField("1.0");
 		this.setDimensionComponent(txtfActualDeltaTime, dimTxtf);
 		
-		txtfArcLength = new JTextField("1.0");
-		this.setDimensionComponent(txtfArcLength, dimTxtf);
+		txtfPrintStepIncr = new JTextField("1");
+		this.setDimensionComponent(txtfPrintStepIncr, dimTxtf);
 		
-		txtfLambda = new JTextField("1.0");
-		this.setDimensionComponent(txtfLambda, dimTxtf);
-		
-		txtfQ = new JTextField("1");
-		this.setDimensionComponent(txtfQ, dimTxtf);
-		
-		
+	
 //		txtfModalDampingVector = new JTextField("1.0");
 //		this.setDimensionComponent(txtfModalDampingVector, dimTxtf);
 		
@@ -637,7 +652,7 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
 		FlowLayout flow1;
 		flow1 = new FlowLayout();
 		flow1.setAlignment(FlowLayout.LEFT);
-		flow1.setVgap(1);
+		flow1.setVgap(7);
 
 		JPanel panelC1 = new JPanel();
 		this.setDimensionComponent(panelC1, dimPanelC1);
@@ -657,8 +672,6 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
 		panelC1.add(lbl13);
 		panelC1.add(lbl14);
 		panelC1.add(lbl15);
-		panelC1.add(lbl16);
-		panelC1.add(lbl17);
 		
 		JPanel panelC2 = new JPanel();
 		this.setDimensionComponent(panelC2, dimPanelC2);
@@ -677,11 +690,8 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
 		panelC2.add(txtfLoadFactor);
 		panelC2.add(txtfNodeControl);
 		panelC2.add(txtfActualDeltaTime);
-		panelC2.add(txtfArcLength);
-		panelC2.add(txtfLambda);
-		panelC2.add(txtfQ);
+		panelC2.add(txtfPrintStepIncr);
 
-		
  		parametersPanel.add(panelC1);
  		parametersPanel.add(panelC2);
   	
@@ -796,9 +806,7 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
     			loadFactor 				= Double.valueOf(txtfLoadFactor.getText());
     			nodeControl 			= txtfNodeControl.getText();
     			actualDeltaTime         = Double.valueOf(txtfActualDeltaTime.getText());
-    			arcLength			    = Double.valueOf(txtfArcLength.getText());
-    			lambda				    = Double.valueOf(txtfLambda.getText());
-    			q					    = Integer.valueOf(txtfQ.getText());
+    			printStepIncr           = Integer.valueOf(txtfPrintStepIncr.getText());
 
     		} catch (Exception ex) {
     			validValues = false;
@@ -812,6 +820,9 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
     		// after try/catch
     		if (validValues) {
 
+    			((InsaneInterface) intFrame.getOwner()).setPrintStepIncr(printStepIncr);
+    			
+    			this.makeConvergType();
     			this.makeStep();
     			this.makeModalProblem();
     			this.makeDampingType();
@@ -836,6 +847,23 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
 	}
     
 //  ****************************************************************************
+    
+    /**
+     *  Makes the convergence type.
+     */
+    private void makeConvergType() {
+    	int option = (Integer) cmbConvType.getSelectedItem();
+		
+		if (option == 0) {
+			convType = 1;
+		} else if (option == 1) {
+			convType = 2;
+		} else {
+			convType = 3;
+		}
+    }
+		
+//  ****************************************************************************
      
     /**
      *  Makes the Step.
@@ -846,17 +874,17 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
         // Standard Newton Raphson
 		if (stepId.equals(bundle.getString("dlgSolution_msg21"))) {
 	    	this.step = new StandardNewtonRaphson();
-	    	this.step.setConvType((byte)1);
+	    	this.step.setConvType(convType);
 	    	
 	    //  Modified Newton Raphson	    	
 		} else {
 			this.step = new ModifiedNewtonRaphson();
-			this.step.setConvType((byte)1);
+			this.step.setConvType(convType);
     	}
     
 		// Orthogonal Residue Standard Newton Raphson			
 		//} else {
-		//	this.step = new OrthogonalResidueStandardNewtonRaphson();
+		//		this.step = new OrthogonalResidueStandardNewtonRaphson();
 		//}
     }
     
@@ -1226,10 +1254,9 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
         cmbModalProblem.setEnabled(false);
         cmbDampingType.setEnabled(false);
         cmbDirectionControl.setEnabled(false);
+        cmbConvType.setEnabled(false);
         txtfActualDeltaTime.setEnabled(false);
-		txtfArcLength.setEnabled(false);
-		txtfLambda.setEnabled(false);
-		txtfQ.setEnabled(false);
+        txtfPrintStepIncr.setEnabled(false);
     }
  
 //  ****************************************************************************
@@ -1250,36 +1277,11 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
         
     	} else if ((solType.equals(bundle.getString("dlgSolution_msg6")))     // Load Control
     	        || (solType.equals(bundle.getString("dlgSolution_msg8")))     // Generalized Displacement Control
-    	        || (solType.equals(bundle.getString("dlgSolution_msg9")))) {  // Orthogonal Residue Control   
-
-    		txtfEndTime.setEnabled(false);
-    		txtfTimeStepLength.setEnabled(false);
-    		txtfPrecision.setEnabled(false);
-    		txtfNumberOfModes.setEnabled(false);
-    		txtfHilberFactor.setEnabled(false);
-    		txtfNewmarkFactor.setEnabled(false);
-    		txtfThetaFactor.setEnabled(false);
-    		txtfNumericalDampingFactor.setEnabled(false);
-    		txtfNumMaxSteps.setEnabled(true);
-    		txtfNumMaxIterations.setEnabled(true);
-    		txtfTolerance.setEnabled(true);
-    		txtfLoadFactor.setEnabled(true);
-    		txtfNodeControl.setEnabled(false);
-    		txtfActualDeltaTime.setEnabled(false);
-    		cmbStep.setEnabled(true);
-    		cmbModalProblem.setEnabled(false);
-    		cmbDampingType.setEnabled(false);
-    		cmbDirectionControl.setEnabled(false);
-	        txtfActualDeltaTime.setEnabled(false);
-			txtfArcLength.setEnabled(false);
-			txtfLambda.setEnabled(false);
-			txtfQ.setEnabled(false);
-			
-    	} else if ((solType.equals(bundle.getString("dlgSolution_msg11")))    // Cilindrical Arc Length Control
+    	        || (solType.equals(bundle.getString("dlgSolution_msg10")))    // Work Control
+    	        || (solType.equals(bundle.getString("dlgSolution_msg11")))    // Cilindrical Arc Length Control
                 || (solType.equals(bundle.getString("dlgSolution_msg12")))    // Initialy Orthogonal Arc Length Control
-                || (solType.equals(bundle.getString("dlgSolution_msg13")))) { // Iteratively Orthogonal Arc Length Control
-    		
-    		
+                || (solType.equals(bundle.getString("dlgSolution_msg13")))) { // Iteratively Orthogonal Arc Length Control    	        
+
     		txtfEndTime.setEnabled(false);
     		txtfTimeStepLength.setEnabled(false);
     		txtfPrecision.setEnabled(false);
@@ -1298,12 +1300,12 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
     		cmbModalProblem.setEnabled(false);
     		cmbDampingType.setEnabled(false);
     		cmbDirectionControl.setEnabled(false);
+    		cmbConvType.setEnabled(true);
 	        txtfActualDeltaTime.setEnabled(false);
-			txtfArcLength.setEnabled(true);
-			txtfLambda.setEnabled(true);
-			txtfQ.setEnabled(true);
+	        txtfPrintStepIncr.setEnabled(true);
 
-    	} else if (solType.equals(bundle.getString("dlgSolution_msg10"))) {  // Work Control 
+	    // Orthogonal Residue Control
+    	} else if (solType.equals(bundle.getString("dlgSolution_msg9"))) {     
     		txtfEndTime.setEnabled(false);
     		txtfTimeStepLength.setEnabled(false);
     		txtfPrecision.setEnabled(false);
@@ -1322,10 +1324,9 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
     		cmbModalProblem.setEnabled(false);
     		cmbDampingType.setEnabled(false);
     		cmbDirectionControl.setEnabled(false);
+    		cmbConvType.setEnabled(true);
 	        txtfActualDeltaTime.setEnabled(false);
-			txtfArcLength.setEnabled(false);
-			txtfLambda.setEnabled(false);
-			txtfQ.setEnabled(false);
+	        txtfPrintStepIncr.setEnabled(true);
 
         // Direct Displacement Control
     	} else if (solType.equals(bundle.getString("dlgSolution_msg7"))) {
@@ -1346,11 +1347,10 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
     		cmbStep.setEnabled(true);
     		cmbModalProblem.setEnabled(false);
     		cmbDampingType.setEnabled(false);
+    		cmbConvType.setEnabled(true);
     		cmbDirectionControl.setEnabled(true);
 	        txtfActualDeltaTime.setEnabled(false);
-			txtfArcLength.setEnabled(false);
-			txtfLambda.setEnabled(false);
-			txtfQ.setEnabled(false);
+	        txtfPrintStepIncr.setEnabled(true);
     		
     	// Modal Vibration	
     	} else if (solType.equals(bundle.getString("dlgSolution_msg14"))) {
@@ -1372,10 +1372,9 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
             cmbModalProblem.setEnabled(true);
             cmbDampingType.setEnabled(false);
             cmbDirectionControl.setEnabled(false);
+            cmbConvType.setEnabled(false);
 	        txtfActualDeltaTime.setEnabled(false);
-			txtfArcLength.setEnabled(false);
-			txtfLambda.setEnabled(false);
-			txtfQ.setEnabled(false);
+	        txtfPrintStepIncr.setEnabled(false);
     		
     	// Displacement Superposition or Aceleration Superposition	
     	} else if ((solType.equals(bundle.getString("dlgSolution_msg15")))
@@ -1398,10 +1397,9 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
             cmbModalProblem.setEnabled(true);
             cmbDampingType.setEnabled(true);
             cmbDirectionControl.setEnabled(false);
+            cmbConvType.setEnabled(false);
 	        txtfActualDeltaTime.setEnabled(false);
-			txtfArcLength.setEnabled(false);
-			txtfLambda.setEnabled(false);
-			txtfQ.setEnabled(false);
+	        txtfPrintStepIncr.setEnabled(true);
             	
     	// Newmark-Betha	
     	} else if (solType.equals(bundle.getString("dlgSolution_msg17"))) {
@@ -1423,10 +1421,9 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
             cmbModalProblem.setEnabled(false);
             cmbDampingType.setEnabled(true);
             cmbDirectionControl.setEnabled(false);
+            cmbConvType.setEnabled(false);
 	        txtfActualDeltaTime.setEnabled(false);
-			txtfArcLength.setEnabled(false);
-			txtfLambda.setEnabled(false);
-			txtfQ.setEnabled(false);
+	        txtfPrintStepIncr.setEnabled(true);
             	
     	// Wilson-Theta	
     	} else if (solType.equals(bundle.getString("dlgSolution_msg18"))) {
@@ -1448,10 +1445,9 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
             cmbModalProblem.setEnabled(false);
             cmbDampingType.setEnabled(true);
             cmbDirectionControl.setEnabled(false);
+            cmbConvType.setEnabled(false);
 	        txtfActualDeltaTime.setEnabled(false);
-			txtfArcLength.setEnabled(false);
-			txtfLambda.setEnabled(false);
-			txtfQ.setEnabled(false);
+	        txtfPrintStepIncr.setEnabled(true);
             
     	// Central Difference	
     	} else if (solType.equals(bundle.getString("dlgSolution_msg19"))) { 
@@ -1473,10 +1469,9 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
             cmbModalProblem.setEnabled(false);
             cmbDampingType.setEnabled(true);
             cmbDirectionControl.setEnabled(false);
+            cmbConvType.setEnabled(false);
 	        txtfActualDeltaTime.setEnabled(false);
-			txtfArcLength.setEnabled(false);
-			txtfLambda.setEnabled(false);
-			txtfQ.setEnabled(false);
+	        txtfPrintStepIncr.setEnabled(true);
     	}
     }
     
@@ -1560,6 +1555,7 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
     		
     		OrthogonalResidueControl is = new OrthogonalResidueControl();
     		is.setLoadFactor(loadFactor);
+    		this.step = new OrthogonalResidueStandardNewtonRaphson();
     		is.setStep(step);
     		
     		IterativeStrategy[] isVector = new IterativeStrategy[1];
@@ -1575,8 +1571,6 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
 			
         // Work Control
     	} else if (solType.equals(bundle.getString("dlgSolution_msg10"))) {
-			this.step = new OrthogonalResidueStandardNewtonRaphson();
-    		
     		WorkControl is = new WorkControl();
     		is.setLoadFactor(loadFactor);
     		is.setStep(step);
@@ -1597,10 +1591,7 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
     	} else if (solType.equals(bundle.getString("dlgSolution_msg11"))) { 
     		
     		CilindricalArcLengthControl is = new CilindricalArcLengthControl();
-    		is.setArcLength(arcLength);
-    		is.setLambda(lambda);
     		is.setLoadFactor(loadFactor);
-    		is.setQ(q);
     		is.setStep(step);
     		
     		IterativeStrategy[] isVector = new IterativeStrategy[1];
@@ -1618,10 +1609,7 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
     	} else if (solType.equals(bundle.getString("dlgSolution_msg12"))) {
     		
     		InitialOrthogonalArcLengthControl is = new InitialOrthogonalArcLengthControl();
-    		is.setArcLength(arcLength);
-    		is.setLambda(lambda);
     		is.setLoadFactor(loadFactor);
-    		is.setQ(q);
     		is.setStep(step);
     		
     		IterativeStrategy[] isVector = new IterativeStrategy[1];
@@ -1640,10 +1628,7 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
     		
     		UpdateOrthogonalArcLengthControl is = new UpdateOrthogonalArcLengthControl();
     		is.setLoadFactor(loadFactor);
-    		is.setArcLength(arcLength);
-    		is.setLambda(lambda);
     		is.setLoadFactor(loadFactor);
-    		is.setQ(q);
     		is.setStep(step);
     		
     		IterativeStrategy[] isVector = new IterativeStrategy[1];

@@ -71,6 +71,7 @@ public class InsaneInterface extends Interface {
 	private ImportSettings importSettings;
 	private StepModel stepModel;
 	private boolean isSolved = false;
+	private int printStepIncr = 1;
 	private static String path = "";
 	private static String meshName = "";
 	
@@ -842,6 +843,20 @@ public class InsaneInterface extends Interface {
 	 */
 	public void setMeshName(String meshName) {
 		InsaneInterface.meshName = meshName;
+	}
+
+	/**
+	 * @return the printStepIncr
+	 */
+	public int getPrintStepIncr() {
+		return printStepIncr;
+	}
+
+	/**
+	 * @param printStepIncr the printStepIncr to set
+	 */
+	public void setPrintStepIncr(int printStepIncr) {
+		this.printStepIncr = printStepIncr;
 	}
 
 }

@@ -937,6 +937,14 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgSolution_msg215", "Comprimento de Arco"},
 		{"dlgSolution_msg216", "\u03bb"}, //lambda
 		{"dlgSolution_msg217", "q"},
+		
+		{"dlgSolution_msg218", "Tipo de Convergência"},
+		{"dlgSolution_msg219", "Força"},
+		{"dlgSolution_msg220", "Deslocamento"},
+		{"dlgSolution_msg221", "Força e Deslocamento"},
+		
+		{"dlgSolution_msg222", "Incr no Passo da Cópia"},
+		
 
 		{"dlgSolution_msg000", "Vetor de Amortecimento Modal"},
 		{"dlgSolution_msg000", "Tipo de Convergência"},

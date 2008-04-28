@@ -934,10 +934,17 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgSolution_msg215", "Arc Length"},
 		{"dlgSolution_msg216", "\u03bb"}, //lambda
 		{"dlgSolution_msg217", "q"},
+		
+		{"dlgSolution_msg218", "Convergence Type"},
+		{"dlgSolution_msg219", "Force"},
+		{"dlgSolution_msg220", "Displacement"},
+		{"dlgSolution_msg221", "Force and Displacement"},
 
 		{"dlgSolution_msg000", "Modal Damping Vector"},
 		{"dlgSolution_msg000", "Convergence Type"},
 		{"dlgSolution_msg000", "Displacement Max"},
+		
+		{"dlgSolution_msg222", "Print Step Increment"},
 
 		{"dlgSolution_msg101", "Arc Length Control"},
 		{"dlgSolution_msg102", "Frequencies and Vibration Modes"},
