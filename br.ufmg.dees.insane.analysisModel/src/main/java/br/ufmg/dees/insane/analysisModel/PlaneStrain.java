@@ -183,13 +183,18 @@ public class PlaneStrain extends Plane implements Serializable {
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix reducedTensor(IMatrix a) {
-		IMatrix tensor = new IMatrix(3, 3);
+		IMatrix tensor = new IMatrix(4, 4);
 		tensor.setZero();
 		tensor.setElement(0, 0, a.getElement(0, 0));
 		tensor.setElement(0, 1, a.getElement(0, 1));
 		tensor.setElement(1, 0, a.getElement(1, 0));
 		tensor.setElement(1, 1, a.getElement(1, 1));
-		tensor.setElement(2, 2, a.getElement(2, 2));
+		tensor.setElement(0, 3, a.getElement(0, 2));
+		tensor.setElement(3, 0, a.getElement(2, 0));
+		tensor.setElement(3, 3, a.getElement(2, 2));
+		tensor.setElement(1, 3, a.getElement(1, 2));
+		tensor.setElement(3, 1, a.getElement(2, 1));
+		tensor.setElement(2, 2, a.getElement(3, 3));
 		return tensor;
 	}
 

@@ -174,6 +174,7 @@ public class MicroplaneConstModelLeukart extends MicroplaneConstModel {
 		}
 		previous.put(MicroplaneConstModelLeukart.STRAINS, new IVector(4));
 		previous.put(MicroplaneConstModelLeukart.KMIC, new Double(mat.getMaterialValues(MicroplaneMaterial.KO)));
+		previous.put(MicroplaneConstModelLeukart.DMIC, new Double(0.0));
 		cv.put(MicroplaneConstModelLeukart.STRAINS, new IVector(4));
 		cv.put(MicroplaneConstModelLeukart.INC_STRAINS, new IVector(4));
 		cv.put(MicroplaneConstModelLeukart.STRESS, new IVector(4));
@@ -188,6 +189,7 @@ public class MicroplaneConstModelLeukart extends MicroplaneConstModel {
 	public void update(HashMap<Object, Object> previous, HashMap<Object, Object> cv) {
 		previous.put(MicroplaneConstModelLeukart.STRAINS, cv.get(MicroplaneConstModelLeukart.STRAINS));
 		previous.put(MicroplaneConstModelLeukart.KMIC, cv.get(MicroplaneConstModelLeukart.KMIC));
+		previous.put(MicroplaneConstModelLeukart.DMIC, cv.get(MicroplaneConstModelLeukart.DMIC));
 	}
 
 	/** {@inheritDoc} */
@@ -197,7 +199,7 @@ public class MicroplaneConstModelLeukart extends MicroplaneConstModel {
 
 	/** {@inheritDoc} */
 	public int getNumberOfPreviousVariables() {
-		return 2;
+		return 3;
 	}
 	
 	/** 
