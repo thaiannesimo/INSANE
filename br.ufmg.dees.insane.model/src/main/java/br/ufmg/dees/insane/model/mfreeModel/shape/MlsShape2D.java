@@ -272,7 +272,12 @@ public class MlsShape2D implements MlsShape {
 		for (int i = 0; i < nm; i++) {
 			for (int j = 0; j < nm; j++) {
 				if ( (i+j) <= n) {
-					dp.setElement(k,0, (j * Math.pow(x, (j-1)) ) * Math.pow(y, i));
+					if ( (x == 0) && (j == 0) ) {
+						dp.setElement(k,0, 0.0);
+					}
+					else {
+						dp.setElement(k,0, (j * Math.pow(x, (j-1)) ) * Math.pow(y, i));
+					}
 					k++;
 				}
 			}
@@ -283,7 +288,12 @@ public class MlsShape2D implements MlsShape {
 		for (int i = 0; i < nm; i++) {
 			for (int j = 0; j < nm; j++) {
 				if ( (i+j) <= n) {
-					dp.setElement(k,1, Math.pow(x, j) * (i * Math.pow(y, (i-1) ) ));
+					if ( (y == 0) && (i == 0) ) {
+						dp.setElement(k,1, 0.0);
+					}
+					else {
+						dp.setElement(k,1, Math.pow(x, j) * (i * Math.pow(y, (i-1) ) ));
+					}
 					k++;
 				}
 			}

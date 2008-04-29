@@ -57,7 +57,9 @@ public class MlsShape2DTest extends TestCase {
 		nodes = new ArrayList<MfreeNode>();	// list of nodes
 		MfreeNode node;						// a node
 		IPoint3d coord;						// node Cartesian coordinates
-						
+
+		System.out.println("Test Shape Function Cubic Spline");
+		
 		// Create the field nodes 
 		for (int i = 0; i <= nDivX; i++) {
 			x = -1.0 + xStep * i;
@@ -161,7 +163,9 @@ public class MlsShape2DTest extends TestCase {
 		nodes = new ArrayList<MfreeNode>();	// list of nodes
 		MfreeNode node;						// a node
 		IPoint3d coord;						// node Cartesian coordinates
-						
+
+		System.out.println("Test Shape Function Quartic Spline");
+		
 		// Create the field nodes 
 		for (int i = 0; i <= nDivX; i++) {
 			x = -1.0 + xStep * i;
@@ -222,14 +226,16 @@ public class MlsShape2DTest extends TestCase {
 		// compute shape function at every field point
 		shape.setDegree(1);
 		IVector phi = new IVector(nNodes);
+		IMatrix dphi = new IMatrix(nNodes,2);
 		xI = new IVector(2);
 		for (int i = 0; i < nNodes; i++) {
 		  xI.setElement(0, nodes.get(i).getX());
 		  xI.setElement(1, nodes.get(i).getY());
 		  phi = shape.getShapeFunction(xI, nodes);
-		  System.out.println("node  x    y    phi  point ["+xI.getElement(0)+","+xI.getElement(1)+"]");
+		  dphi = shape.getShapeFunctionFirstDerivative(xI, nodes);
+		  System.out.println("node  x    y    phi  dphidx  dphidy  point ["+xI.getElement(0)+","+xI.getElement(1)+"]");
 		  for (int j = 0; j < nNodes; j++) {
-			  System.out.println(j+"   ["+nodes.get(j).getX()+","+nodes.get(j).getY()+"]   "+phi.getElement(j));
+			  System.out.println(j+"   ["+nodes.get(j).getX()+","+nodes.get(j).getY()+"]   "+phi.getElement(j)+"  "+dphi.getElement(j,0)+"  "+dphi.getElement(j,1));
 		  }
 		  System.out.println("-----------------------");
 		}
