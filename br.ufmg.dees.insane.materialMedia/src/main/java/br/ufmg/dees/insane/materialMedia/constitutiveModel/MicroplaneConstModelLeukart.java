@@ -87,7 +87,7 @@ public class MicroplaneConstModelLeukart extends MicroplaneConstModel {
 	}
 
 	/** {@inheritDoc} */
-	public void mountDualInternalVariable(IVector et, ContinuousPointModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
+	public IVector mountDualInternalVariableVector(IVector et, ContinuousPointModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 		this.check(am, mat);
 		double volStress = 0.0;
 		IVector devStress = new IVector(3);
@@ -107,10 +107,11 @@ public class MicroplaneConstModelLeukart extends MicroplaneConstModel {
 			volStress = (1.0 - (Double) previous.get(MicroplaneConstModelLeukart.DMIC)) * ((MicroplaneNonLinearMaterial) mat).getEvo() * ev;
 			devStress.scale((1.0 - (Double) previous.get(MicroplaneConstModelLeukart.DMIC)) * ((MicroplaneNonLinearMaterial) mat).getEdo(), devStrain);
 		}
-		((IVector) cv.get(MicroplaneConstModelOzbolt.STRESS)).setElement(0, volStress);
-		((IVector) cv.get(MicroplaneConstModelOzbolt.STRESS)).setElement(1, devStress.getElement(0));
-		((IVector) cv.get(MicroplaneConstModelOzbolt.STRESS)).setElement(2, devStress.getElement(1));
-		((IVector) cv.get(MicroplaneConstModelOzbolt.STRESS)).setElement(3, devStress.getElement(2));
+		((IVector) cv.get(MicroplaneConstModelLeukart.STRESS)).setElement(0, volStress);
+		((IVector) cv.get(MicroplaneConstModelLeukart.STRESS)).setElement(1, devStress.getElement(0));
+		((IVector) cv.get(MicroplaneConstModelLeukart.STRESS)).setElement(2, devStress.getElement(1));
+		((IVector) cv.get(MicroplaneConstModelLeukart.STRESS)).setElement(3, devStress.getElement(2));
+		return ((IVector) cv.get(MicroplaneConstModelLeukart.STRESS));
 	}
 
 	/** {@inheritDoc} */
@@ -122,22 +123,22 @@ public class MicroplaneConstModelLeukart extends MicroplaneConstModel {
 		Tensor v = ((MicroplanePointModelLeukart) am).getVolInternalVariableOperator();
 		Tensor dev = ((MicroplanePointModelLeukart) am).getDevInternalVariableOperator((IVector) cv.get(MicroplaneConstModelLeukart.NORMAL));
 		Tensor devStress = new Tensor(1);
-		devStress.setElement(0, 0, ((IVector) cv.get(MicroplaneConstModelOzbolt.STRESS)).getElement(1));
-		devStress.setElement(1, 0, ((IVector) cv.get(MicroplaneConstModelOzbolt.STRESS)).getElement(2));
-		devStress.setElement(2, 0, ((IVector) cv.get(MicroplaneConstModelOzbolt.STRESS)).getElement(3));
+		devStress.setElement(0, 0, ((IVector) cv.get(MicroplaneConstModelLeukart.STRESS)).getElement(1));
+		devStress.setElement(1, 0, ((IVector) cv.get(MicroplaneConstModelLeukart.STRESS)).getElement(2));
+		devStress.setElement(2, 0, ((IVector) cv.get(MicroplaneConstModelLeukart.STRESS)).getElement(3));
 		Tensor aux1 = dev.ijkTransposeDOTi(devStress);	
-		Tensor aux2 = (v.scale(((IVector) cv.get(MicroplaneConstModelOzbolt.STRESS)).getElement(0)).add(aux1)).scale(1.0 / (1.0 - (Double) cv.get(MicroplaneConstModelLeukart.DMIC)));
-		double aux3 = (3.0 * ((Leukart) mat).getK0K1()) + ((9.0 * Math.pow(((Leukart) mat).getK0K1(), 2.0) * ((IVector) cv.get(MicroplaneConstModelOzbolt.STRAINS)).getElement(0)) / ((Double) cv.get(MicroplaneConstModelLeukart.EQUIVALENTSTRAIN) - 3.0 * ((Leukart) mat).getK0K1() * ((IVector) cv.get(MicroplaneConstModelOzbolt.STRAINS)).getElement(0)));
-		double aux4 = (3.0 * ((Leukart) mat).getK2()) / (2.0 * ((Double) cv.get(MicroplaneConstModelLeukart.EQUIVALENTSTRAIN) - 3.0 * ((Leukart) mat).getK0K1() * ((IVector) cv.get(MicroplaneConstModelOzbolt.STRAINS)).getElement(0))); 
+		Tensor aux2 = (v.scale(((IVector) cv.get(MicroplaneConstModelLeukart.STRESS)).getElement(0)).add(aux1)).scale(1.0 / (1.0 - (Double) cv.get(MicroplaneConstModelLeukart.DMIC)));
+		double aux3 = (3.0 * ((Leukart) mat).getK0K1()) + ((9.0 * Math.pow(((Leukart) mat).getK0K1(), 2.0) * ((IVector) cv.get(MicroplaneConstModelLeukart.STRAINS)).getElement(0)) / ((Double) cv.get(MicroplaneConstModelLeukart.EQUIVALENTSTRAIN) - 3.0 * ((Leukart) mat).getK0K1() * ((IVector) cv.get(MicroplaneConstModelLeukart.STRAINS)).getElement(0)));
+		double aux4 = (3.0 * ((Leukart) mat).getK2()) / (2.0 * ((Double) cv.get(MicroplaneConstModelLeukart.EQUIVALENTSTRAIN) - 3.0 * ((Leukart) mat).getK0K1() * ((IVector) cv.get(MicroplaneConstModelLeukart.STRAINS)).getElement(0))); 
 		Tensor devStrain = new Tensor(1);
-		devStrain.setElement(0, 0, ((IVector) cv.get(MicroplaneConstModelOzbolt.STRAINS)).getElement(1));
-		devStrain.setElement(1, 0, ((IVector) cv.get(MicroplaneConstModelOzbolt.STRAINS)).getElement(2));
-		devStrain.setElement(2, 0, ((IVector) cv.get(MicroplaneConstModelOzbolt.STRAINS)).getElement(3));
+		devStrain.setElement(0, 0, ((IVector) cv.get(MicroplaneConstModelLeukart.STRAINS)).getElement(1));
+		devStrain.setElement(1, 0, ((IVector) cv.get(MicroplaneConstModelLeukart.STRAINS)).getElement(2));
+		devStrain.setElement(2, 0, ((IVector) cv.get(MicroplaneConstModelLeukart.STRAINS)).getElement(3));
 		Tensor aux5 = devStrain.iDOTijk(dev);
 		Tensor aux6 = v.scale(aux3).add(aux5.scale(aux4));
 		Tensor aux7 = aux2.kroneckerProduct(aux6);
-		aux7.scale(derived);
-		ct.sub(cs, aux7);
+		Tensor aux8 = aux7.scale(derived);
+		ct = ct.sub(cs, aux8);
 		return ct;
 	}
 

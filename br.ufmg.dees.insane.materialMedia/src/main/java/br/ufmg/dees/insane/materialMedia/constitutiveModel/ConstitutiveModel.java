@@ -190,20 +190,6 @@ public abstract class ConstitutiveModel {
 	public IVector mountDualInternalVariableVector(IVector e, ContinuousPointModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
 		return null;
 	}
-	
-	/** 
-	 * Mounts the tensor of the dual internal variable for the informed internal variable.
-	 * @param e A vector representing the material point internal variable.
-	 * @param am The Continuous Point Model of the constitutiveModel owner.
-	 * @param mat The material of the constitutiveModel owner.
-	 * @param cv A HashMap with constitutive variables of the constitutiveModel owner. 
-	 * @param previous a HashMap with the previous constitutive variables
-	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
-	 * by web Service - substitution of system.exit)
-	 */
-	public void mountDualInternalVariable(IVector e, ContinuousPointModel am, Material mat, HashMap<Object, Object> cv, HashMap<Object, Object> previous) throws Exception {
-		
-	}
 
 	/** 
 	 * Checks the AnalysisModel of the constitutiveModel owner.

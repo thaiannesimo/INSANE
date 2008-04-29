@@ -95,7 +95,6 @@ import br.ufmg.dees.insane.materialMedia.constitutiveModel.PolarVonMisesConstMod
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.VonMisesConstModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.CrossSection;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegenerationLeukart;
 import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegenerationOzbolt;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
@@ -1737,10 +1736,6 @@ public class PersistenceAsXML implements Persistence, Observer {
 						xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "numMaxMicroplanes"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							if (dg instanceof MicroplaneDegeneration) {
-								((MicroplaneDegeneration) dg).setNumMaxMicroplanes(Integer.parseInt(text));
-
-							}
 							if (dg instanceof MicroplaneDegenerationOzbolt) {
 								((MicroplaneDegenerationOzbolt) dg).setNumMaxMicroplanes(Integer.parseInt(text));
 
@@ -1755,9 +1750,6 @@ public class PersistenceAsXML implements Persistence, Observer {
 						xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "radius"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							if (dg instanceof MicroplaneDegeneration) {
-								((MicroplaneDegeneration) dg).setRadius(Double.parseDouble(text));
-							}
 							if (dg instanceof MicroplaneDegenerationOzbolt) {
 								((MicroplaneDegenerationOzbolt) dg).setRadius(Double.parseDouble(text));
 							}
@@ -1770,9 +1762,6 @@ public class PersistenceAsXML implements Persistence, Observer {
 						xmlElement = degenerationNode.getFirstChildWithName(new QName(ns, "Thickness"));
 						if (!(xmlElement == null)) {
 							text = xmlElement.getText().trim();
-							if (dg instanceof MicroplaneDegeneration) {
-								((MicroplaneDegeneration) dg).setThickness(Double.parseDouble(text));
-							}
 							if (dg instanceof MicroplaneDegenerationOzbolt) {
 								((MicroplaneDegenerationOzbolt) dg).setThickness(Double.parseDouble(text));
 							}
@@ -3554,36 +3543,6 @@ public class PersistenceAsXML implements Persistence, Observer {
 						elmDegeneration.addChild(elmFz);
 					}
 
-				} else if (dg instanceof MicroplaneDegeneration) {
-
-					// Creating elements "numMaxMicroplanes"
-					if (((MicroplaneDegeneration) dg).getNumMaxMicroplanes() != 0) {
-						OMElement elmNumMaxMicroplanes = fac.createOMElement("numMaxMicroplanes", null);
-						elmNumMaxMicroplanes.addChild(fac.createOMText(String.valueOf(((MicroplaneDegeneration) dg).getNumMaxMicroplanes())));
-						elmDegeneration.addChild(elmNumMaxMicroplanes);
-					}
-
-					// Creating elements "radius"
-					if (((MicroplaneDegeneration) dg).getRadius() != 0) {
-						OMElement elmRadius = fac.createOMElement("radius", null);
-						fmt.applyPattern("##0.000");
-						elmRadius.addChild(fac.createOMText(String.valueOf(fmt.format(((MicroplaneDegeneration) dg).getRadius()))));
-						elmDegeneration.addChild(elmRadius);
-					}
-					
-					// Creating elements "thickness"
-					if (((MicroplaneDegeneration) dg).getThickness() != 0) {
-						OMElement elmThickness = fac.createOMElement("Thickness", null);
-						fmt.applyPattern("##0.000");
-						elmThickness.addChild(fac.createOMText(String.valueOf(fmt.format(((MicroplaneDegeneration) dg).getThickness()))));
-						elmDegeneration.addChild(elmThickness);
-					}
-
-					// Creating elements "MPmaterial"
-					OMElement elmMPmaterial = fac.createOMElement("MPmaterial", null);
-					elmMPmaterial.addChild(fac.createOMText(((MicroplaneDegeneration) dg).getMaterial().getLabel()));
-					elmDegeneration.addChild(elmMPmaterial);
-
 				} else if (dg instanceof MicroplaneDegenerationOzbolt) {
 
 					// Creating elements "numMaxMicroplanes"
@@ -4458,7 +4417,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 			docOutput = root;
 
 		} catch (Exception e) {
-			System.out.println("Error fill file from elements!");
+			System.out.println("Error fill file from elements output data!");
 		}
 	}
 
