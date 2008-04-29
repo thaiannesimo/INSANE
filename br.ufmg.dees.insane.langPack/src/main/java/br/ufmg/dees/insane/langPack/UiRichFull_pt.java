@@ -31,12 +31,13 @@ import java.util.ListResourceBundle;
  * Class containig localized settings for br.dees.ufmg.insane.ui.rich.full<br>
  * Portuguese version.
  * 
- * @author Flavio
+ * @author Flavio Fonseca
  * @since April 2007
  */
 public class UiRichFull_pt extends ListResourceBundle {
 
 	/** {@inheritDoc} */
+	@Override
 	protected Object[][] getContents() {
 		return CONTENTS;
 	}

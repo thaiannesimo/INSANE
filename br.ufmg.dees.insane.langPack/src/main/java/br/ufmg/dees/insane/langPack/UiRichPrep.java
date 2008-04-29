@@ -38,6 +38,7 @@ import java.util.ListResourceBundle;
 public class UiRichPrep extends ListResourceBundle {
 
 	/** {@inheritDoc} */
+	@Override
 	protected Object[][] getContents() {
 		return CONTENTS;
 	}
@@ -548,13 +549,13 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgAnalysis_msg16", "Reissner Mindlin Thin Plate with Heterosis"},
 		{"dlgAnalysis_msg17", "Reissner Mindlin Thin Plate with Heterosis and Reduced Integration"},
 		{"dlgAnalysis_msg18", "Kirchhoff Thin Plate with MZC element and Numerical Integration"},
-		{"dlgAnalysis_msg19", "Kirchhoff Thin Plate with MZC and Analyticall Integration"},
+		{"dlgAnalysis_msg19", "Kirchhoff Thin Plate with MZC and Analytical Integration"},
 		{"dlgAnalysis_msg20", "Kirchhoff Thin Plate with BFS element and Numerical Integration"},
-		{"dlgAnalysis_msg21", "Kirchhoff Thin Plate with BFS element and Analyticall Integration"},
+		{"dlgAnalysis_msg21", "Kirchhoff Thin Plate with BFS element and Analytical Integration"},
 		{"dlgAnalysis_msg22", "Kirchhoff Thin Plate with CKZ element and Numerical Integration"},
-		{"dlgAnalysis_msg23", "Kirchhoff Thin Plate with CKZ element and Analyticall Integration"},
+		{"dlgAnalysis_msg23", "Kirchhoff Thin Plate with CKZ element and Analytical Integration"},
 		{"dlgAnalysis_msg24", "Kirchhoff Thin Plate with Cowper element and Numerical Integration"},
-		{"dlgAnalysis_msg25", "Kirchhoff Thin Plate with Cowper element and Analyticall Integration"},
+		{"dlgAnalysis_msg25", "Kirchhoff Thin Plate with Cowper element and Analytical Integration"},
 		{"dlgAnalysis_msg26", "1D Straight Line"},
 		{"dlgAnalysis_msg27", "2D Straight Line"},
 		{"dlgAnalysis_msg28", "3D Straight Line"},
