@@ -107,6 +107,12 @@ public class SpaceFrame extends FrameElmAnalysis {
 
 	/** {@inheritDoc} */
 	@Override
+	public int getNumberOfDOF(int n) {
+		return 6 * n;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
 	public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
 		IMatrix b = new IMatrix(6, 12);
 

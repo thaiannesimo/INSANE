@@ -241,6 +241,13 @@ public class SpaceTruss extends FrameElmAnalysis {
 		}
 		return al;
 	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public int getNumberOfDOF(int n) {
+		return 3 * n;
+	}
+
 
 	/** {@inheritDoc} */
 	@Override

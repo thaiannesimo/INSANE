@@ -214,6 +214,12 @@ public class Grid extends FrameElmAnalysis {
 
 	/** {@inheritDoc} */
 	@Override
+	public int getNumberOfDOF(int n) {
+		return 3 * n;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
 	public IMatrix getLocalStiffnessMatrix(double[] properties) {
 		IMatrix mat = new IMatrix(6, 6);
 		mat.setZero();

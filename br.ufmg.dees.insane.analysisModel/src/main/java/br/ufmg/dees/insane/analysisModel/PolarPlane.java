@@ -174,6 +174,12 @@ public abstract class PolarPlane implements AnalysisModel {
 		}
 		return al;
 	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public int getNumberOfDOF(int n) {
+		return 3 * n;
+	}
 
 	/** {@inheritDoc} */
 	@Override

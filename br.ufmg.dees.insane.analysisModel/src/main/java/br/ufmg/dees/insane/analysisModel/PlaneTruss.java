@@ -200,6 +200,12 @@ public class PlaneTruss extends FrameElmAnalysis {
 
 	/** {@inheritDoc} */
 	@Override
+	public int getNumberOfDOF(int n) {
+		return 2 * n;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
 	public IMatrix getLocalStiffnessMatrix(double[] properties) {
 		IMatrix mat = new IMatrix(4, 4);
 		mat.setZero();

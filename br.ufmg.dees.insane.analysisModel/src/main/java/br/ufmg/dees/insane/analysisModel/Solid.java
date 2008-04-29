@@ -604,6 +604,12 @@ public class Solid implements AnalysisModel, Serializable {
 
 	/** {@inheritDoc} */
 	@Override
+	public int getNumberOfDOF(int n) {
+		return 3 * n;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
 	public IMatrix getPMatrix() {
 		// TODO Auto-generated method stub
 		return null;

@@ -66,6 +66,12 @@ public class Line_3D extends Line {
 		return al;
 	}
 
+	/** {@inheritDoc} */
+	@Override
+	public int getNumberOfDOF(int n) {
+		return 3 * n;
+	}
+	
 	/** {@inheritDoc}*/
 	@Override
 	public int getDominion() {

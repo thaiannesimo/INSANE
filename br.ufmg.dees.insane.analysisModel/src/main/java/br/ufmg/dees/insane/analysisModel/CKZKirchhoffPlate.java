@@ -109,6 +109,12 @@ public class CKZKirchhoffPlate extends KirchhoffPlate implements Serializable {
 
 	/** {@inheritDoc} */
 	@Override
+	public int getNumberOfDOF(int n) {
+		return 3 * n;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
 	public IMatrix getStiffnessMatrix(IMatrix cN, double[] properties) {
 		int numberOfDegreesOfFreedom = this.getDOFLabels(1).get(0).getSize() * cN.getNumRow();
 		IMatrix finalStiffnessMatrix = new IMatrix(numberOfDegreesOfFreedom, numberOfDegreesOfFreedom);

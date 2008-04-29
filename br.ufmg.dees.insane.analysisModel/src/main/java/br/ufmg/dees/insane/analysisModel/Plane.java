@@ -200,6 +200,13 @@ public abstract class Plane implements AnalysisModel {
 		return al;
 	}
 
+	
+	/** {@inheritDoc} */
+	@Override
+	public int getNumberOfDOF(int n) {
+		return 2 * n;
+	}
+	
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getNonLinearInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {

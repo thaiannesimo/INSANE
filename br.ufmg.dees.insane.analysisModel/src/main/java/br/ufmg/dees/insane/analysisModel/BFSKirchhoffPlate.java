@@ -77,7 +77,13 @@ public class BFSKirchhoffPlate extends KirchhoffPlate implements Serializable {
 		}
 		return al;
 	}
-
+	
+	/** {@inheritDoc} */
+	@Override
+	public int getNumberOfDOF(int n) {
+		return 4 * n;
+	}
+	
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getGeometricOperator(IVector n1) {

@@ -174,6 +174,12 @@ public class Beam extends FrameElmAnalysis {
 		}
 		return al;
 	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public int getNumberOfDOF(int n) {
+		return 2 * n;
+	}
 
 	/** {@inheritDoc} */
 	@Override

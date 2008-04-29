@@ -271,4 +271,10 @@ public class Heterosis extends ReissnerMindlinPlate implements Serializable {
 		return al;
 	}
 	
+	/** {@inheritDoc} */
+	@Override
+	public int getNumberOfDOF(int n) {
+		return 3 * (n - 1) + 2;
+	}
+	
 }

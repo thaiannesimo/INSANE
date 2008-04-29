@@ -104,6 +104,12 @@ public class MZCKirchhoffPlate extends KirchhoffPlate implements Serializable {
 		return al;
 	}
 
+	/** {@inheritDoc} */
+	@Override
+	public int getNumberOfDOF(int n) {
+		return 3 * n;
+	}
+	
 	/** {@inheritDoc}*/
 	@Override
 	public IMatrix getGeometricOperator(IVector n1) {

@@ -64,6 +64,12 @@ public class Line_1D extends Line {
 		return al;
 	}
 
+	/** {@inheritDoc} */
+	@Override
+	public int getNumberOfDOF(int n) {
+		return n;
+	}
+	
 	/** {@inheritDoc}*/
 	@Override
 	public int getDominion() {

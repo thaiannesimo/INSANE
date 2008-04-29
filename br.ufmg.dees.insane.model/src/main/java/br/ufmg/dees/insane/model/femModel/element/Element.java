@@ -401,13 +401,7 @@ public abstract class Element implements java.io.Serializable {
 	 * @return The number of degrees of freedom.
 	 */
 	public int getNumberOfDegreesOfFreedom() {
-		ListIterator<ElementNode> nds = this.getIncidence().listIterator();
-		int ndf = 0;
-		while (nds.hasNext()) {
-			Node node = nds.next();
-			ndf += node.getNumberOfDegreesOfFreedom();
-		}
-		return ndf;
+		return this.getAnalysisModel().getNumberOfDOF(this.getIncidence().size());
 	}
 
 	/** 
@@ -545,6 +539,24 @@ public abstract class Element implements java.io.Serializable {
 			this.getNode(i).init(nodalDOFlabels.get(i));
 			i++;
 		}
+//		ArrayList<StringPointValues> nodalDOFlabels = this.getAnalysisModel().getDOFLabels(incidence.size());
+//		ListIterator<ElementNode> nodes = incidence.listIterator();
+//		int i = 0;
+//		boolean existDOF = false;
+//		while (nodes.hasNext()) {
+//			ElementNode n = nodes.next();
+//			StringPointValues oldNodeDOFs = (StringPointValues)n.getNodeValues(n.DOF_LABELS);
+//			StringPointValues newNodeDOFs = nodalDOFlabels.get(i);
+//			for (int j = 0; j < newNodeDOFs.getSize(); j++) {
+//				String newDOF = newNodeDOFs.getStringPointValue(j);
+//				for (int k = 0;  k< oldNodeDOFs.getSize(); k++) {
+//					if(oldNodeDOFs.getStringPointValue(k).equals(newDOF)) existDOF = true;
+//				}
+//			}
+//			this.getNode(i).init(nodalDOFlabels.get(i));
+//			i++;
+//		}
+		
 	}
 
 
