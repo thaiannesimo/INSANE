@@ -39,11 +39,11 @@ import java.io.Serializable;
 public class CubicSpline extends MfreeWeight implements  Serializable {
 
 	private static final long serialVersionUID = 1L;
-	private static final double ZERO = 1.0e-20;
+	private static final double ZERO = 1.0e-16;
 	
 	/** {@inheritDoc} */
 	@Override
-	public double getWeight(double x, double xI, double ds) {
+	public double weight(double x, double xI, double ds) {
 
 		double r = Math.abs(x-xI) / ds;
 		double w;
@@ -60,7 +60,7 @@ public class CubicSpline extends MfreeWeight implements  Serializable {
 
 	/** {@inheritDoc} */
 	@Override
-	public double getWeightFirstDerivative(double x, double xI, double ds) {
+	public double weightFirstDerivative(double x, double xI, double ds) {
 		double d = x - xI;
 		double ad = Math.abs(d);
 		double r =  ad / ds;

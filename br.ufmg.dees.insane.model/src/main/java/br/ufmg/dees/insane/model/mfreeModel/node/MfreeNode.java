@@ -41,36 +41,66 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 public class MfreeNode extends Node implements java.io.Serializable {
 
 	private static final long serialVersionUID = 1L;
-	public MfreeWeight nWeight;
 	
-	/** The weight function value at this node. **/
-	public double weight(double X) {
-		double wx = nWeight.getWeight(X, this.getX(), this.supportDomain.getElement(0));
+	/** Nodal weight function. */
+	public MfreeWeight nodeWeight;
+	
+	/** The weight function value at this 1D node. */
+	public double getWeight(double X) {
+		double wx = nodeWeight.weight(X, this.getX(), this.supportDomain.getElement(0));
 		return (wx);
 	}
 	
-	/** The weight function value at this node. **/
-	public double weight(double X, double Y) {
-		double wx = nWeight.getWeight(X, this.getX(), this.supportDomain.getElement(0));
-		double wy = nWeight.getWeight(Y, this.getY(), this.supportDomain.getElement(1));
+	/** The weight function value at this 2D node. */
+	public double getWeight(double X, double Y) {
+		double wx = nodeWeight.weight(X, this.getX(), this.supportDomain.getElement(0));
+		double wy = nodeWeight.weight(Y, this.getY(), this.supportDomain.getElement(1));
 		return (wx * wy);
 	}
 
-	/** The weight function value at this node. **/
-	public double weight(double X, double Y, double Z) {
-		double wx = nWeight.getWeight(X, this.getX(), this.supportDomain.getElement(0));
-		double wy = nWeight.getWeight(Y, this.getY(), this.supportDomain.getElement(1));
-		double wz = nWeight.getWeight(Z, this.getZ(), this.supportDomain.getElement(2));
+	/** The weight function value at this 3D node. */
+	public double getWeight(double X, double Y, double Z) {
+		double wx = nodeWeight.weight(X, this.getX(), this.supportDomain.getElement(0));
+		double wy = nodeWeight.weight(Y, this.getY(), this.supportDomain.getElement(1));
+		double wz = nodeWeight.weight(Z, this.getZ(), this.supportDomain.getElement(2));
 		return (wx * wy * wz);
 	}
 
+	/** The weight function first derivative value at this 1D node. */
+	public double getWeightFirstDerivative(double X) {
+		double dwx = nodeWeight.weightFirstDerivative(X, this.getX(), this.supportDomain.getElement(0));
+		return (dwx);
+	}
+	
+	/** The weight function first derivative value at this 2D node. */
+	public IVector getWeightFirstDerivative(double X, double Y) {
+		IVector dw = new IVector(2);
+		double wx  = nodeWeight.weight(X, this.getX(), this.supportDomain.getElement(0));
+		double wy  = nodeWeight.weight(Y, this.getY(), this.supportDomain.getElement(1));
+		dw.setElement(0, wy * nodeWeight.weightFirstDerivative(X, this.getX(), this.supportDomain.getElement(0)));
+		dw.setElement(1, wx * nodeWeight.weightFirstDerivative(Y, this.getY(), this.supportDomain.getElement(1)));
+		return (dw);
+	}
+	
+	/** The weight function first derivative value at this 3D node. */
+	public IVector getWeightFirstDerivative(double X, double Y, double Z) {
+		IVector dw = new IVector(3);
+		double wx = nodeWeight.weight(X, this.getX(), this.supportDomain.getElement(0));
+		double wy = nodeWeight.weight(Y, this.getY(), this.supportDomain.getElement(1));
+		double wz = nodeWeight.weight(Z, this.getZ(), this.supportDomain.getElement(2));
+		dw.setElement(0, wy * wz * nodeWeight.weightFirstDerivative(X, this.getX(), this.supportDomain.getElement(0)));
+		dw.setElement(1, wx * wz * nodeWeight.weightFirstDerivative(Y, this.getY(), this.supportDomain.getElement(1)));
+		dw.setElement(2, wx * wy * nodeWeight.weightFirstDerivative(Z, this.getZ(), this.supportDomain.getElement(2)));
+		return (dw);
+	}
+	
 	/** Shape **/
 	//private MfreeShape shape;
 	
-	/** The support domain coordinates for this node. **/
+	/** The support domain coordinates for this node. */
 	public IVector supportDomain;
 	
-//    /** This node´s basis functions list. */
+//    /** This nodeï¿½s basis functions list. */
 //	private final ArrayList<ScalarFunction> basisFunctions = new ArrayList<ScalarFunction>();
 //	
 //	/** Returns the number of basis functions. */

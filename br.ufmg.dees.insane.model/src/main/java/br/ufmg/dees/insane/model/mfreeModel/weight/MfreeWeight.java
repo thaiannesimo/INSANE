@@ -43,7 +43,7 @@ public abstract class MfreeWeight {
 	 * @param ds Length of the support domain of point xI.
 	 * @return The value of the weight function.
 	 */	
-	public abstract double getWeight(double x, double xI, double ds);
+	public abstract double weight(double x, double xI, double ds);
 
 	/** 
 	 * Returns the first derivative of the weight function value evaluated at x for node xI.
@@ -52,5 +52,5 @@ public abstract class MfreeWeight {
 	 * @param ds Length of the support domain of point xI.
 	 * @return The value of the derived weight function.
 	 */	
-	public abstract double getWeightFirstDerivative(double x, double xI, double ds);
+	public abstract double weightFirstDerivative(double x, double xI, double ds);
 }
