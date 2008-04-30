@@ -94,7 +94,7 @@ public class MicroplaneDegenerationLeukart extends MicroplaneDegeneration {
 			IMatrix ct = new IMatrix(this.getRepresentation().getAnalysisModel().getNumberOfDualInternalVariables(), this.getRepresentation().getAnalysisModel().getNumberOfInternalVariables());
 			ct.setZero();
 			Tensor aux1 = new Tensor(4);
-			double factor = 3.0 / this.getRadius();
+			double factor = 6.0 / this.getRadius();
 			ListIterator<MaterialPoint> mps = this.getMaterialPoints().listIterator();
 			while (mps.hasNext()) {
 				MicroplaneMaterialPoint mpt = (MicroplaneMaterialPoint) mps.next();
@@ -121,7 +121,7 @@ public class MicroplaneDegenerationLeukart extends MicroplaneDegeneration {
 			IMatrix cs = new IMatrix(this.getRepresentation().getAnalysisModel().getNumberOfDualInternalVariables(), this.getRepresentation().getAnalysisModel().getNumberOfInternalVariables());
 			cs.setZero();
 			Tensor aux1 = new Tensor(4); 
-			double factor = 3.0 / this.getRadius();
+			double factor = 6.0 / this.getRadius();
 			ListIterator<MaterialPoint> mps = this.getMaterialPoints().listIterator();
 			while (mps.hasNext()) {
 				MicroplaneMaterialPoint mpt = (MicroplaneMaterialPoint) mps.next();
