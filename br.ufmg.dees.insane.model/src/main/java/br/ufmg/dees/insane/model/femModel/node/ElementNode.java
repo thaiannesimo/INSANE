@@ -28,7 +28,9 @@ package br.ufmg.dees.insane.model.femModel.node;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.pointValues.IntPointValues;
 import br.ufmg.dees.insane.util.pointValues.PointValues;
+import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /**
  * A class representing a element node.
@@ -45,11 +47,18 @@ public class ElementNode extends Node implements java.io.Serializable {
 
 	/** The values of this Node. */
 	private HashMap<String, Object> elementNodeValues;
+	
+	/** The DOF Labels. */
+	private StringPointValues dofLables;
+	
+	/** The DOF indexes of this node according with global analysis model. */
+	private IntPointValues globalDOFIndexes;
 
 	/* The possible keys for the Map. */
 	public static final String LIBERATIONS = "LIBERATIONS";
 	public static final String ELEMENT_PRE_STATE_VARIABLE = "ELEMENT_PRE_STATE_VARIABLE";
 	public static final String INITIAL_EQUIVALENT_NODAL_DUAL_STATE_VARIABLE = "INITIAL_EQUIVALENT_NODAL_DUAL_STATE_VARIABLE";
+
 
 	/**
 	 * Constructs a ElementNode and sets its Node and initalize the values map.
@@ -200,4 +209,31 @@ public class ElementNode extends Node implements java.io.Serializable {
 		 return (PointValues) elementNodeValues.get(key);
 	 }
 
+	 /**
+	  * @return the dofLables
+	  */
+	 public StringPointValues getDofLables() {
+		 return dofLables;
+	 }
+
+	 /**
+	  * @param dofLables the dofLables to set
+	  */
+	 public void setDofLables(StringPointValues dofLables) {
+		 this.dofLables = dofLables;
+	 }
+
+	/**
+	 * @return the globalDOFIndexes
+	 */
+	public IntPointValues getGlobalDOFIndexes() {
+		return globalDOFIndexes;
+	}
+
+	/**
+	 * @param globalDOFIndexes the globalDOFIndexes to set
+	 */
+	public void setGlobalDOFIndexes(IntPointValues globalDOFIndexes) {
+		this.globalDOFIndexes = globalDOFIndexes;
+	}
 }

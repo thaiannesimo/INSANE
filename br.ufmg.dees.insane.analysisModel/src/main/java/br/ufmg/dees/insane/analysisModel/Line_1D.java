@@ -66,6 +66,16 @@ public class Line_1D extends Line {
 
 	/** {@inheritDoc} */
 	@Override
+	public int getDOFindex(String s) {
+		if (s.trim().equals("Dx")) {
+			return 0;
+		} else {
+			return -1;
+		}
+	}
+	
+	/** {@inheritDoc} */
+	@Override
 	public int getNumberOfDOF(int n) {
 		return n;
 	}

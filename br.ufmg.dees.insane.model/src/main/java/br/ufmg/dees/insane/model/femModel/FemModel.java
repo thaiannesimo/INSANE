@@ -78,7 +78,7 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 
 	/** This FemModel's Shapes list. */
 	private final ArrayList<Shape> shapes = new ArrayList<Shape>();
-	
+
 	/** This FemModel's current loadCombination. */
 	private String currentLoadCombination;
 
@@ -90,7 +90,7 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 
 	/** This FemModel's scalarFunction list. */
 	private final ArrayList<ScalarFunction> scalarFunctions = new ArrayList<ScalarFunction>();
-	
+
 	/** This FemModel's ProblemDriver. */
 	private ProblemDriver probDriver;
 
@@ -445,7 +445,7 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 
 	/** {@inheritDoc} */
 	@Override
-	public void add(ContinuousPointModel a)	{
+	public void add(ContinuousPointModel a) {
 		ContinuousPointModel anl;
 		ListIterator<ContinuousPointModel> anls = continuousPointModels.listIterator();
 
@@ -497,7 +497,7 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 
 	/** {@inheritDoc} */
 	@Override
-	public Shape getShape(String a)	{
+	public Shape getShape(String a) {
 		Shape shape;
 		ListIterator<Shape> shps = shapes.listIterator();
 		while (shps.hasNext()) {
@@ -663,7 +663,7 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 		while (elements.hasNext()) {
 			Element elm = elements.next();
 			elm.update();
-		} 
+		}
 	}
 
 	/** {@inheritDoc} */
@@ -752,9 +752,17 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 	@Override
 	public void init() {
 		this.initKeys();
-		ListIterator<Element> i = elements.listIterator();
+		
+		ListIterator<Node> i = nodes.listIterator();
 		while (i.hasNext()) {
-			Element elem = i.next();
+			Node node = i.next();
+			node.clearDOFLables();
+		}
+		
+		ListIterator<Element> j = elements.listIterator();
+		while (j.hasNext()) {
+			Element elem = j.next();
+			elem.setGlobalAnalysisModel(this.globalAnalysisModel);
 			elem.init();
 		}
 	}

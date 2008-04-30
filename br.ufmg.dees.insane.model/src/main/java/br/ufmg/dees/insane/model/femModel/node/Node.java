@@ -30,6 +30,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
 import br.ufmg.dees.insane.util.pointValues.IntPointValues;
 import br.ufmg.dees.insane.util.pointValues.PointValues;
+import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /**
  * A class representing a node.
@@ -344,6 +345,13 @@ public class Node extends IPoint3d implements java.io.Serializable {
 		return pv.getSize();
 	}
 
+	/**
+	 * The method reset the node DOF_LABELS as null.
+	 */
+	public void clearDOFLables() {
+		this.setNodeValues(DOF_LABELS, new StringPointValues());
+	}
+	
 	/** 
 	 * The method initilizes the unknown variables of the node.
 	 * @param dofLabels The labels of the degrees of freedom of this Node.

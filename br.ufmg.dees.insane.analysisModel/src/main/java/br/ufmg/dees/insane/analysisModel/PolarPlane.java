@@ -177,6 +177,21 @@ public abstract class PolarPlane implements AnalysisModel {
 	
 	/** {@inheritDoc} */
 	@Override
+	public int getDOFindex(String s) {
+		if (s.trim().equals("Dx")) {
+			return 0;
+		} else if (s.trim().equals("Dy")) {
+			return 1;
+		} else if (s.trim().equals("MRz")) {
+			return 2;
+		} else {
+			return -1;
+		}
+	}
+	
+	
+	/** {@inheritDoc} */
+	@Override
 	public int getNumberOfDOF(int n) {
 		return 3 * n;
 	}

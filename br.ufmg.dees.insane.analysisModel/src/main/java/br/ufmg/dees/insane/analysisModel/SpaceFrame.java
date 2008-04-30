@@ -107,6 +107,25 @@ public class SpaceFrame extends FrameElmAnalysis {
 
 	/** {@inheritDoc} */
 	@Override
+	public int getDOFindex(String s) {
+		if (s.trim().equals("Dx")) {
+			return 0;
+		} else if (s.trim().equals("Dy")) {
+			return 1;
+		} else if (s.trim().equals("Dz")) {
+			return 2;
+		} else if (s.trim().equals("Rx")) {
+			return 3;
+		} else if (s.trim().equals("Ry")) {
+			return 4;
+		} else if (s.trim().equals("Rz")) {
+			return 5;
+		} else {
+			return -1;
+		}
+	}
+	/** {@inheritDoc} */
+	@Override
 	public int getNumberOfDOF(int n) {
 		return 6 * n;
 	}

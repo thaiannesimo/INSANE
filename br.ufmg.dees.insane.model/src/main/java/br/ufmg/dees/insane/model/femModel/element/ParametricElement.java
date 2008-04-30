@@ -28,11 +28,8 @@ package br.ufmg.dees.insane.model.femModel.element;
 import java.util.ListIterator;
 
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
-import br.ufmg.dees.insane.model.femModel.node.ElementNode;
-import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
-import br.ufmg.dees.insane.util.pointValues.PointValues;
 
 /**
  * A class representing a parametric element.
@@ -65,27 +62,8 @@ public abstract class ParametricElement extends Element {
 	 */
 	public void setIntegrationOrder(int[] io) {
 		this.integrationOrder = io;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public double[] getStateVariables() {
-		double[] elmNodeStateVariables = new double[(this.getNumberOfDegreesOfFreedom())];
-		ListIterator<ElementNode> nodes = this.getIncidence().listIterator();
-		int j = 0;
-		while (nodes.hasNext()) {
-			int k = 0;
-			ElementNode node = nodes.next();
-			PointValues pv = node.getNodeValues(Node.DOF_LABELS);
-			for (int i = 0; i < pv.getSize(); i++) {
-				elmNodeStateVariables[k + j] = node.getNode().getNodeValues(Node.STATE_VARIABLE).getDoublePointValue(i);
-				k++;
-			}
-			j = (j + pv.getSize());
-		}
-		return (elmNodeStateVariables);
-	}
-
+	}	
+	
 	/** {@inheritDoc} */
 	@Override
 	public IVector getDegenerationInternalVariables(Degeneration dg) {

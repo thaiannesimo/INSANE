@@ -200,6 +200,18 @@ public class PlaneTruss extends FrameElmAnalysis {
 
 	/** {@inheritDoc} */
 	@Override
+	public int getDOFindex(String s) {
+		if (s.trim().equals("Dx")) {
+			return 0;
+		} else if (s.trim().equals("Dy")) {
+			return 1;
+		} else {
+			return -1;
+		}
+	}
+	
+	/** {@inheritDoc} */
+	@Override
 	public int getNumberOfDOF(int n) {
 		return 2 * n;
 	}

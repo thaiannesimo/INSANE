@@ -363,6 +363,14 @@ public interface AnalysisModel {
 	 */
 	public int getNumberOfDOF(int n);
 	
+	
+	/** 
+	 * Returns the number of degrees of freedom.
+	 * @param s The DOF label string.
+	 * @return the index of the DOF label.
+	 */
+	public int getDOFindex(String s);
+	
 	/** 
 	 * Returns the P matrix used to calculate J2 and the gradient of yield surface w.r.t. the stress components in associative plasticity. 
 	 * @return The P matrix used to calculate J2 and the gradient of yield surface w.r.t. the stress components in associative plasticity. 

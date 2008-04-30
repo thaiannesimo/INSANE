@@ -271,6 +271,21 @@ public class Heterosis extends ReissnerMindlinPlate implements Serializable {
 		return al;
 	}
 	
+	
+	
+	/** {@inheritDoc} */
+	@Override
+	public int getDOFindex(String s) {
+		if (s.trim().equals("Dz")) {
+			return 0;
+		} else if (s.trim().equals("Rx")) {
+			return 1;
+		} else if (s.trim().equals("Ry")) {
+			return 2;
+		} else {
+			return -1;
+		}
+	}
 	/** {@inheritDoc} */
 	@Override
 	public int getNumberOfDOF(int n) {
