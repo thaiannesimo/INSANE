@@ -31,7 +31,7 @@ import java.text.DecimalFormatSymbols;
 import javax.swing.JInternalFrame;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.view.INotePad;
+import br.ufmg.dees.insane.commons.view.InternalINotePad;
 import br.ufmg.dees.insane.xyplot.model.Axis;
 import br.ufmg.dees.insane.xyplot.model.ISequence;
 import br.ufmg.dees.insane.xyplot.model.XYPlot;
@@ -60,11 +60,12 @@ public class ListDataCommand implements Command {
 		Thread r = new Thread() {
 			@Override
 			public void run() {
-				intFrame = ((InternalInterfaceXYPlot) (intFrame.getOwner()).getDesktop().getSelectedFrame());
-				INotePad window = new INotePad();
+				intFrame = (InternalInterfaceXYPlot) intFrame.getOwner().getDesktop().getSelectedFrame();
+				InternalINotePad window = new InternalINotePad();
 				window.setCurrentThread(this);
 				window.getTextArea().setText(getData(intFrame.getModel()));
 				window.setVisible(true);
+				intFrame.getOwner().addInternalFrame(window);
 				window.load();
 			}
 		};

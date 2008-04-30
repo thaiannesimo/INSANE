@@ -143,8 +143,8 @@
         </xs:complexType>
     </xs:element>
     <xs:element name="Material">
-        <xs:complexType>
-            <xs:all>
+    	<xs:complexType>
+            <xs:choice minOccurs="0" maxOccurs="unbounded">
                 <xs:element minOccurs="0" ref="Elasticity"/>
                 <xs:element minOccurs="0" ref="Elasticity2"/>
                 <xs:element minOccurs="0" ref="Elasticity11"/>
@@ -192,12 +192,8 @@
 				<xs:element minOccurs="0" ref="etaO"/>
 				<xs:element minOccurs="0" ref="ka"/>
 				<xs:element minOccurs="0" ref="a30"/>
-				<xs:element minOccurs="0" ref="Alfa"/>
-				<xs:element minOccurs="0" ref="Beta"/>
-				<xs:element minOccurs="0" ref="K0"/>
-				<xs:element minOccurs="0" ref="Ratio"/>
-				
-            </xs:all>
+				<xs:element minOccurs="0" ref="m"/>
+            </xs:choice>
             <xs:attribute name="class" type="xs:NCName" use="required"/>
             <xs:attribute name="label" type="xs:NCName" use="required"/>
         </xs:complexType>
@@ -249,11 +245,7 @@
 	<xs:element name="etaO" type="xs:double"/>
 	<xs:element name="ka" type="xs:double"/>
 	<xs:element name="a30" type="xs:double"/>
-	<xs:element name="Alfa" type="xs:double"/>
-	<xs:element name="Beta" type="xs:double"/>
-	<xs:element name="K0" type="xs:double"/>
-	<xs:element name="Ratio" type="xs:double"/>
-	
+	<xs:element name="m" type="xs:double"/>
     
 <!-- XML Schema for DEGENERATION_LIST -->
 	
@@ -266,7 +258,7 @@
     </xs:element>
     <xs:element name="Degeneration">
         <xs:complexType>
-            <xs:choice  minOccurs="0" maxOccurs="unbounded">
+            <xs:choice minOccurs="0" maxOccurs="unbounded">
                 <xs:element minOccurs="0" ref="Area"/>
                 <xs:element minOccurs="0" ref="Ix"/>
                 <xs:element minOccurs="0" ref="Iy"/>
