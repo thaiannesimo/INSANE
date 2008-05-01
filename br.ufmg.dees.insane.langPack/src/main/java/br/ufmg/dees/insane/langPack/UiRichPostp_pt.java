@@ -222,7 +222,10 @@ public class UiRichPostp_pt extends ListResourceBundle {
 		{"dlgNodeLabel", "Indentificador do n\u00f3"},	
 		{"dlgXAxisValue", "Valor do eixo X"},	
 		{"dlgYAxisValue", "Valor do eixo Y"},	
-		{"dlgSequenceTitle", "T\u00edtulo da Seq\u00fc\u00eancia"},	
+		{"dlgSequenceTitle", "T\u00edtulo da Seq\u00fc\u00eancia"},
+		{"dlgSequencesList", "Lista de Seq\u00fc\u00eancias"},
+		{"dlgCreateSequence", "Criar Seq\u00fc\u00eancia"},
+		{"dlgSequence", "Seq\u00fc\u00eancia"},
 		{"dlgOnNodes", "N\u00f3s"},	
 		{"dlgOnDegeneration", "Degenera\u00e7\u00f5es"},	
 		{"dlgNew", "Novo"},	
@@ -233,6 +236,7 @@ public class UiRichPostp_pt extends ListResourceBundle {
 		{"dlgClearSelection", "Limpar Sele\u00e7\u00e3o"},	
 		{"dlgOK1", "OK"},	
 		{"dlgCancel1", "Cancelar"},
+		{"dlgStep", "Passo"},
 		
 		{"dlgError1", "Selecionar uma seq\u00fc\u00eancia!"},			
 		{"dlgErrorMessage1", "Menssagem de Erro"},
@@ -240,6 +244,7 @@ public class UiRichPostp_pt extends ListResourceBundle {
 		{"dlgErrorMessage2", "Menssagem de Erro"},
 		{"dlgError3", "selecionar uma seq\u00fc\u00eancia"},			
 		{"dlgErrorMessage3", "Menssagem de Erro"},
+		{"dlgError5", "Por favor, especifique um t\u00edtulo para a seq\u00fc\u00eancia."},
 		
 		//ColorsPalette32ChooserDialog
 		{"dlgColorsPalette32Title", "Sele\u00e7\u00e3o de Paleta de Cores"},

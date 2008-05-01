@@ -222,7 +222,10 @@ public class UiRichPostp_pt extends ListResourceBundle {
 		{"dlgNodeLabel", "Indentificador do nó"},	
 		{"dlgXAxisValue", "Valor do eixo X"},	
 		{"dlgYAxisValue", "Valor do eixo Y"},	
-		{"dlgSequenceTitle", "Título da Seqüência"},	
+		{"dlgSequenceTitle", "Título da Seqüência"},
+		{"dlgSequencesList", "Lista de Seqüências"},
+		{"dlgCreateSequence", "Criar Seqüência"},
+		{"dlgSequence", "Seqüência"},
 		{"dlgOnNodes", "Nós"},	
 		{"dlgOnDegeneration", "Degenerações"},	
 		{"dlgNew", "Novo"},	
@@ -233,6 +236,7 @@ public class UiRichPostp_pt extends ListResourceBundle {
 		{"dlgClearSelection", "Limpar Seleção"},	
 		{"dlgOK1", "OK"},	
 		{"dlgCancel1", "Cancelar"},
+		{"dlgStep", "Passo"},
 		
 		{"dlgError1", "Selecionar uma seqüência!"},			
 		{"dlgErrorMessage1", "Menssagem de Erro"},
@@ -240,6 +244,7 @@ public class UiRichPostp_pt extends ListResourceBundle {
 		{"dlgErrorMessage2", "Menssagem de Erro"},
 		{"dlgError3", "selecionar uma seqüência"},			
 		{"dlgErrorMessage3", "Menssagem de Erro"},
+		{"dlgError5", "Por favor, especifique um título para a seqüência."},
 		
 		//ColorsPalette32ChooserDialog
 		{"dlgColorsPalette32Title", "Seleção de Paleta de Cores"},

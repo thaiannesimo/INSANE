@@ -41,6 +41,7 @@ import java.util.ResourceBundle;
 import javax.swing.BoxLayout;
 import javax.swing.ImageIcon;
 import javax.swing.JFrame;
+import javax.swing.JInternalFrame;
 import javax.swing.JMenu;
 import javax.swing.JToolBar;
 import javax.swing.KeyStroke;
@@ -155,6 +156,7 @@ public class InsaneInterface extends Interface {
 		this.getContentPane().setLayout(new BorderLayout());
 		this.setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
 		this.addWindowListener(new WindowAdapter() {
+			@Override
 			public void windowClosing(WindowEvent e) {
 				System.exit(JFrame.EXIT_ON_CLOSE);
 			}
@@ -162,7 +164,7 @@ public class InsaneInterface extends Interface {
 
 		// Insane.advanceSplashProgress();
 
-		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane16.gif"));
 		this.setIconImage(ico);
 
 		this.importSettings = new ImportSettings();
@@ -186,6 +188,7 @@ public class InsaneInterface extends Interface {
 	}
 
 	/** {@inheritDoc} */
+	@Override
 	public void setInitialInterface() {
 
 		// Makes the Menu Bar
@@ -219,6 +222,13 @@ public class InsaneInterface extends Interface {
 		this.repaint();
 	}
 
+	/** {@inheritDoc} */
+	@Override
+	public void addInternalFrame(JInternalFrame intFrame) {
+		super.addInternalFrame(intFrame);
+		intFrame.setFrameIcon(((InsaneInternalInterface) intFrame).getInternalFrameIcon());
+	}
+	
 	/** 
 	 * Returns the cmdUndo.
 	 * @return cmdUndo
@@ -244,21 +254,25 @@ public class InsaneInterface extends Interface {
 	}
 
 	/** {@inheritDoc} */
+	@Override
 	public void addToUndo(Command cmd) {
 		cmdUndo.add(cmd);
 	}
 
 	/** {@inheritDoc} */
+	@Override
 	public void addToRedo(Command cmd) {
 		cmdRedo.add(cmd);
 	}
 
 	/** {@inheritDoc} */
+	@Override
 	public void nothingToRedo() {
 		cmdRedo.clear();
 	}
 
 	/** {@inheritDoc} */
+	@Override
 	public void nothingToUndo() {
 		cmdUndo.clear();
 	}
@@ -274,6 +288,7 @@ public class InsaneInterface extends Interface {
 	}
 
 	/** {@inheritDoc} */
+	@Override
 	public void addOutputText(String str) {
 		this.status.addText(str);
 	}
@@ -287,6 +302,7 @@ public class InsaneInterface extends Interface {
 	}
 
 	/** {@inheritDoc} */
+	@Override
 	public void addMenu(ArrayList<JMenu> menus) {
 		this.getJMenuBar().setBackground(Color.WHITE);
 		this.getJMenuBar().setForeground(Color.BLACK);
@@ -302,6 +318,7 @@ public class InsaneInterface extends Interface {
 	}
 
 	/** {@inheritDoc} */
+	@Override
 	public void addMenu(JMenu menu) {
 		this.getJMenuBar().add(menu);
 		this.getJMenuBar().repaint();
@@ -309,6 +326,7 @@ public class InsaneInterface extends Interface {
 	}
 
 	/** {@inheritDoc} */
+	@Override
 	public void addToolbar(ArrayList<JToolBar> tbs) {
 		this.getToolPanelN().removeAll();
 		this.getToolPanelN().setLayout(new BoxLayout(this.getToolPanelN(), BoxLayout.LINE_AXIS));
@@ -322,6 +340,7 @@ public class InsaneInterface extends Interface {
 	}
 
 	/** {@inheritDoc} */
+	@Override
 	public void addToolbar(JToolBar tb) {
 		tb.setOrientation(SwingConstants.HORIZONTAL);
 		this.getToolPanelN().add(tb);
@@ -329,6 +348,7 @@ public class InsaneInterface extends Interface {
 	}
 
 	/** {@inheritDoc} */
+	@Override
 	public void addToolbar(ArrayList<JToolBar> tbs, int position) {
 		if (position == InsaneConstants.TOOLBAR_NORTH) {
 			this.getToolPanelN().removeAll();
@@ -356,6 +376,7 @@ public class InsaneInterface extends Interface {
 	}
 
 	/** {@inheritDoc} */
+	@Override
 	public void addToolbar(JToolBar tb, int position) {
 		if (position == InsaneConstants.TOOLBAR_NORTH) {
 			this.addToolbar(tb);
@@ -370,6 +391,7 @@ public class InsaneInterface extends Interface {
 	}
 	
 	/** {@inheritDoc} */
+	@Override
 	public void setAllLabels() {
 
 		// this.setHelp("br/ufmg/dees/insane/help/helpset.hs");

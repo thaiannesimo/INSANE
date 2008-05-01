@@ -99,7 +99,7 @@ public class InternalNotepad extends InsaneInternalInterface implements ActionLi
 		this.setClosable(true);
 		this.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
 		this.getContentPane().setLayout(new BorderLayout());
-
+				
 		this.setInitialInterface();
 
 		this.panelTextArea = new JPanel(new BorderLayout());

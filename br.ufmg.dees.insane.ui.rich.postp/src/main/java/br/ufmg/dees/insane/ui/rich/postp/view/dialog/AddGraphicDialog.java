@@ -129,7 +129,7 @@ public class AddGraphicDialog extends JFrame {
 	 */
 	public void init() {
 		this.setTitle(bundle.getString("dlgAddGraphicTitle") + " - " + this.intFrame.getPostpModel().getLabel());
-		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
+		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane16.gif"));
 		this.setIconImage(ico);
 
 		// Sets up the create panel
@@ -138,7 +138,7 @@ public class AddGraphicDialog extends JFrame {
 		sPane.add(createPane);
 		createPane.setLayout(new GridLayout(5, 2, 2, 2));
 		createPane.setMaximumSize(new Dimension(400, 125));
-		createPane.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createTitledBorder("Create Sequence"), BorderFactory.createEmptyBorder(2, 2, 2, 2)));
+		createPane.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createTitledBorder(bundle.getString("dlgCreateSequence")), BorderFactory.createEmptyBorder(2, 2, 2, 2)));
 
 		createPane.add(new JLabel(bundle.getString("dlgNodeLabel")));
 		nodeLabelField = new JTextField();
@@ -208,7 +208,7 @@ public class AddGraphicDialog extends JFrame {
 		// setting the createdSequencesPane
 		JPanel createdSequencesPane = new JPanel();
 		createdSequencesPane.setSize(new Dimension(500, 500));
-		createdSequencesPane.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createTitledBorder("Sequences List"), BorderFactory.createEmptyBorder(2, 2, 2, 2)));
+		createdSequencesPane.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createTitledBorder(bundle.getString("dlgSequencesList")), BorderFactory.createEmptyBorder(2, 2, 2, 2)));
 		createdSequencesPane.setLayout(new BoxLayout(createdSequencesPane, BoxLayout.Y_AXIS));
 		createdSequencesList = new JList();
 		createdSequencesList.setBackground(Color.BLACK);
@@ -239,7 +239,7 @@ public class AddGraphicDialog extends JFrame {
 			nodeLabelField.setEnabled(true);
 			xAxisValuesCombo.setEnabled(true);
 			yAxisValuesCombo.setEnabled(true);
-			sequenceTitleField.setText(null);
+			sequenceTitleField.setText(bundle.getString("dlgSequence") + " " + (sequences.size() + 1));
 			sequenceTitleField.setEnabled(true);
 			createPane.setEnabled(true);
 			nodeLabelField.setText(this.selection.get(0).getId());
@@ -252,7 +252,7 @@ public class AddGraphicDialog extends JFrame {
 				nodeLabelField.setEnabled(true);
 				xAxisValuesCombo.setEnabled(true);
 				yAxisValuesCombo.setEnabled(true);
-				sequenceTitleField.setText(null);
+				sequenceTitleField.setText(bundle.getString("dlgSequence") + " " + (sequences.size() + 1));
 				sequenceTitleField.setEnabled(true);
 				createPane.setEnabled(true);
 			}
@@ -319,7 +319,7 @@ public class AddGraphicDialog extends JFrame {
 			}
 		});
 
-		JLabel iniStep = new JLabel("Step i");
+		JLabel iniStep = new JLabel(bundle.getString("dlgStep") + " i");
 
 		initialStepField = new JComboBox();
 		initialStepField.setEditable(false);
@@ -328,7 +328,7 @@ public class AddGraphicDialog extends JFrame {
 		initialStepField.setModel(new DefaultComboBoxModel(this.stepLabels));
 		initialStepField.setSelectedIndex(0);
 
-		JLabel finStep = new JLabel("Step j");
+		JLabel finStep = new JLabel(bundle.getString("dlgStep") + " j");
 
 		finalStepField = new JComboBox();
 		finalStepField.setEditable(false);
@@ -429,6 +429,7 @@ public class AddGraphicDialog extends JFrame {
 		ISequence sequence = new ISequence();
 
 		boolean pointExist = true;
+		boolean sequenceNameOk = true;
 
 		this.postpModel = this.intFrame.getPostpModel();
 		for (int i = ini; i <= fin; i++) {
@@ -521,8 +522,12 @@ public class AddGraphicDialog extends JFrame {
 			JOptionPane.showMessageDialog(this, bundle.getString("dlgError2"), bundle.getString("dlgErrorMessage2"), JOptionPane.ERROR_MESSAGE);
 			pointExist = false;
 		}
-
-		if (pointExist) {
+		if (sequenceTitleField.getText().equals(" ") || sequenceTitleField.getText().equals("")) {
+			JOptionPane.showMessageDialog(this, bundle.getString("dlgError5"), bundle.getString("dlgErrorMessage2"), JOptionPane.ERROR_MESSAGE);
+			sequenceNameOk = false;
+		}
+		
+		if (pointExist && sequenceNameOk) {
 			Rectangle2D.Double minMax = findMinMax(pointList);
 
 			IPoint3d inf = new IPoint3d(minMax.x, minMax.y);
@@ -531,7 +536,7 @@ public class AddGraphicDialog extends JFrame {
 			sequence = new ISequence(sequenceTitleField.getText(), pointList, inf, sup);
 		}
 
-		if (pointExist) {
+		if (pointExist && sequenceNameOk) {
 			if (getSequence(sequence.getLabel()) == null) {
 				addSequence(sequence);
 				setUpSequencesLabelsList();
