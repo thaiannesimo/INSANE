@@ -434,7 +434,7 @@ public final class LoadFemModelBinFileDialog extends JFrame {
 	class LoadStepsDialog implements Runnable {
 
 		private LoadingDialog loadDialog;
-
+		
 		/**
 		 * @return the loadDialog
 		 */
@@ -537,7 +537,6 @@ public final class LoadFemModelBinFileDialog extends JFrame {
 			intFrame.validate();
 			intFrame.setPostpModel(postpModel);
 			intFrame.setModel(postpModel.getStepList().get(0));
-			intFrame.setTitle(postpModel.getLabel());
 			owner.addInternalFrame(intFrame);
 			intFrame.toFront();
 			intFrame.getView().getController().fit();
@@ -576,7 +575,7 @@ public final class LoadFemModelBinFileDialog extends JFrame {
 	class LoadModesDialog implements Runnable {
 
 		private LoadingDialog loadDialog;
-
+		
 		/** {@inheritDoc} */
 		public void run() {
 			//	if (memoryCheckBox.isSelected()) {
@@ -662,7 +661,6 @@ public final class LoadFemModelBinFileDialog extends JFrame {
 			intFrame.validate();
 			intFrame.setPostpModel(postpModel);
 			intFrame.setModel(postpModel.getStepList().get(0));
-			intFrame.setTitle(postpModel.getLabel());
 			owner.addInternalFrame(intFrame);
 			intFrame.toFront();
 			intFrame.getView().getController().fit();

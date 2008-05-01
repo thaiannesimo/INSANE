@@ -163,14 +163,14 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 
 	private Locale currentLocale;
 	private PostpView view = new PostpView(this);
-	private InsaneProperties properties = new InsaneProperties();
+	private final InsaneProperties properties = new InsaneProperties();
 	private ParserHalfEdge parser;
 	private ArrayList<HalfEdgeDataStructure> halfEdgeModelList;
 	private PostpModel postpModel;
 	private StepPostp stepPostp;
-	private JPanel drawArea = new JPanel();
+	private final JPanel drawArea = new JPanel();
 	private NumberFormat numberFormat;
-	private InternalInterfacePostp intFrame = this;
+	private final InternalInterfacePostp intFrame = this;
 
 	// Commands
 
@@ -205,8 +205,8 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 	private final Command edgeSettingsCmd = new EdgesSettingsCommand(this);
 	private final Command verticesSettingsCmd = new VerticesSettingsCommand(this);
 
-	private Command tileViewCmd = new TileViewCommand(this);
-	private Command cascadeViewCmd = new CascadeViewCommand(this);
+	private final Command tileViewCmd = new TileViewCommand(this);
+	private final Command cascadeViewCmd = new CascadeViewCommand(this);
 
 	private final Command modelSelectionCmd = new ModelSelectionCommand(this);
 	private final Command displayCmd = new DisplayCommand(this);
@@ -446,9 +446,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 	 */
 	private void init() {
 		setUpFormat();
-		this.setTitle("INSANE POSTP " + this.getProperties().getVersion());
 		this.setFonts();
-		// this.setSize(new Dimension(800, 640));
 		this.setMaximizable(true);
 		this.setClosable(true);
 		this.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
@@ -462,6 +460,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 	}
 
 	/** {@inheritDoc} */
+	@Override
 	public int getModule() {
 		return InsaneConstants.MODULE_POSTPROCESSOR;
 	}
@@ -583,6 +582,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 	}
 
 	/** {@inheritDoc} */
+	@Override
 	public ArrayList<JMenu> getMenuList() {
 		// Setting Menus
 		ArrayList<JMenu> menus = new ArrayList<JMenu>();
@@ -928,6 +928,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 	}
 
 	/** {@inheritDoc} */
+	@Override
 	public ArrayList<JToolBar> getNorthToolBarList() {
 		// Setting tools
 		ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
@@ -1179,6 +1180,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 	}
 
 	/** {@inheritDoc} */
+	@Override
 	public ArrayList<JToolBar> getEastToolBarList() {
 		ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
 
@@ -1362,6 +1364,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 	}
 
 	/** {@inheritDoc} */
+	@Override
 	public ArrayList<JToolBar> getWestToolBarList() {
 		ArrayList<JToolBar> tbs = new ArrayList<JToolBar>();
 
@@ -1528,6 +1531,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 	}
 
 	/** {@inheritDoc} */
+	@Override
 	public void setInitialInterface() {
 		((PostpViewState) this.view.getViewState()).setDistort(true);
 		(this.view).getDrawingArea().setDistort(true);
@@ -1601,7 +1605,9 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 	public void setAllLabels(Locale currentLoc) {
 		this.currentLocale = currentLoc;
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPostp", currentLocale);
-
+		
+		this.setTitle(bundle.getString("postProcessor") + ": " + postpModel.getLabel());
+		
 		// Menu View
 		menuView.setText(bundle.getString("uiMenuView"));
 		itemModelsSelection.setText(bundle.getString("uiItemModelSelection"));
@@ -1813,6 +1819,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 
 	/** Method which executes the desired action to each command. */
 	/** {@inheritDoc} */
+	@Override
 	public void actionPerformed(ActionEvent evt) {
 		this.setInterfaceCommands();
 		CommandHolder obj = (CommandHolder) evt.getSource();
@@ -1878,6 +1885,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 	}
 
 	/** {@inheritDoc} */
+	@Override
 	public void update(Observable arg0, Object arg1) {
 		try {
 			StepPostp step = ((FemModelToPostpModel) arg0).getStepPostp();
@@ -2006,6 +2014,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 	}
 
 	/** {@inheritDoc} */
+	@Override
 	public PostpView getView() {
 		return view;
 	}
@@ -2099,6 +2108,7 @@ public class InternalInterfacePostp extends InsaneInternalInterface implements I
 	}
 
 	/** {@inheritDoc} */
+	@Override
 	public void setStateUndoRedo() {
 		// TODO Auto-generated method stub
 	}

@@ -31,7 +31,7 @@ import java.util.ListResourceBundle;
  * Class containig localized settings for package br.dees.ufmg.insane.commons<br>
  * Default (english) version.
  * 
- * @author Flavio
+ * @author Flavio Fonseca
  * @since April 2007
  */
 public class Commons extends ListResourceBundle {
@@ -169,6 +169,23 @@ public class Commons extends ListResourceBundle {
 		{"uiFillTypeFaceSettings", "Fill Type"}, 
 		{"uiIntensityFaceSettings", "Intensity"}, 
 		{"uiColorFaceSettings", "Choose Face's Color"}, 
+		
+		//File chooser
+		{"fcSave", "Save"},
+		{"fcTextFiles", "Text File"},
+		{"fcFileExists01", "File"},
+		{"fcFileExists02", "exists.\nDo you want to replace it?"},
+		{"fcWarning", "Warning"},
+		{"fcError", "Error"},
+		{"fcErrorOccurred", "An error has occurred while saving file."},
+		
+		//Notepad
+		{"notepad01", "Notepad"}, 
+		{"notepad02", "Save"},
+		{"notepad03", "Select All"},
+		{"notepad04", "Find"},
+		{"notepad05", "Find Next"},
+		{"notepad06", "Couldn't find"},
 
 		// END OF LOCALIZED KEY/VALUE PAIRS
 	};

@@ -45,6 +45,8 @@ public class UiRichPostp extends ListResourceBundle {
 
 		// Insert key/value pairs here
         
+		{"postProcessor", "Post-Processor"},
+		
         //Menu File
 		{"uiMenuFile", "File"},
 		{"uiItemNew", "New"},

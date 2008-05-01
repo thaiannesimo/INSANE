@@ -75,9 +75,9 @@ public class AddGraphicDialog extends JFrame {
 
 	private static final long serialVersionUID = 1L;
 
-	private ResourceBundle bundle;
-	private InternalInterfacePostp intFrame;
-	private XYPlotViewState xyPlotViewState;
+	private final ResourceBundle bundle;
+	private final InternalInterfacePostp intFrame;
+	private final XYPlotViewState xyPlotViewState;
 	private PostpModel postpModel;
 	private JList createdSequencesList;
 	private JTextField nodeLabelField;
@@ -97,17 +97,17 @@ public class AddGraphicDialog extends JFrame {
 	private JCheckBox onNodes;
 	private JCheckBox onDegeneration;
 	private JScrollPane scrollCreate;
-	private JPanel createPane = new JPanel();
+	private final JPanel createPane = new JPanel();
 	private JPanel contentPane;
 	private String[] keysValues;
 	private String[] keysValuesDG;
 	private ArrayList<Vertex> selection = new ArrayList<Vertex>();
-	private ArrayList<ISequence> sequences = new ArrayList<ISequence>();
+	private final ArrayList<ISequence> sequences = new ArrayList<ISequence>();
 	private Axis xAxis;
 	private Axis yAxis;
 	private int ini;
 	private int fin;
-	private String[] stepLabels;
+	private final String[] stepLabels;
 
 	/**
 	 * The constructor of this class.
@@ -599,7 +599,7 @@ public class AddGraphicDialog extends JFrame {
 			axis.add(yy);
 
 			// Creating a XYPLot
-			XYPlot graphicTest = new XYPlot((yAxisValuesCombo.getSelectedItem() + "  x  " + xAxisValuesCombo.getSelectedItem()).trim(), axis, sequencesSelection);
+			XYPlot graphicTest = new XYPlot(postpModel.getLabel(), (yAxisValuesCombo.getSelectedItem() + "  x  " + xAxisValuesCombo.getSelectedItem()).trim(), axis, sequencesSelection);
 
 			InternalInterfaceXYPlot xyPlotIntFrame = new InternalInterfaceXYPlot();
 			xyPlotIntFrame.validate();
@@ -663,7 +663,7 @@ public class AddGraphicDialog extends JFrame {
 		axis.add(yy);
 
 		// Creating a XYPLot
-		XYPlot graphicTest = new XYPlot((xAxisValuesCombo.getSelectedItem() + " - " + yAxisValuesCombo.getSelectedItem()).trim(), axis, sequences);
+		XYPlot graphicTest = new XYPlot(postpModel.getLabel(), (xAxisValuesCombo.getSelectedItem() + " - " + yAxisValuesCombo.getSelectedItem()).trim(), axis, sequences);
 		InternalInterfaceXYPlot xyPlotIntFrame = new InternalInterfaceXYPlot();
 		xyPlotIntFrame.validate();
 		xyPlotIntFrame.show();

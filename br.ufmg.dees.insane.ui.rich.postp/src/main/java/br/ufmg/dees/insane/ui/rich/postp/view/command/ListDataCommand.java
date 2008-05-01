@@ -30,7 +30,7 @@ import java.text.DecimalFormat;
 import javax.swing.JInternalFrame;
 
 import br.ufmg.dees.insane.commons.command.Command;
-import br.ufmg.dees.insane.commons.view.INotePad;
+import br.ufmg.dees.insane.commons.view.InternalNotepad;
 import br.ufmg.dees.insane.model.postp.PointModel;
 import br.ufmg.dees.insane.model.postp.PostpModel;
 import br.ufmg.dees.insane.model.postp.StepPostp;
@@ -57,20 +57,21 @@ public class ListDataCommand implements Command {
 	@Override
 	public void execute() {
 		Thread r = new Thread() {
-			/** {@inheritDoc} */
 			@Override
 			public void run() {
 				intFrame = ((InternalInterfacePostp) (intFrame.getOwner()).getDesktop().getSelectedFrame());
-				INotePad window = new INotePad();
+				InternalNotepad window = new InternalNotepad();
+				window.setParentModelTitle(intFrame.getPostpModel().getLabel());
 				window.setCurrentThread(this);
 				window.getTextArea().setText(getData(intFrame.getPostpModel()));
 				window.setVisible(true);
+				intFrame.getOwner().addInternalFrame(window);
 				window.load();
 			}
 		};
 		r.start();
 	}
-
+	
 	/**
 	 * Return the data of the current model.
 	 * @param model The current model
