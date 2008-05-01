@@ -39,6 +39,9 @@ public class XYPlot implements Serializable {
 	/** The title of this graphic. */
 	private String title;
 
+	/** The title of the parent model. */
+	private String parentModelTitle;
+	
 	/** An ArrayList containing all Sequences of this graphic. */
 	private ArrayList<ISequence> sequencesList = new ArrayList<ISequence>();
 
@@ -47,12 +50,13 @@ public class XYPlot implements Serializable {
 
 	/** 
 	 * Constructs a XYZPlot, sets its title to oneTitle.
+	 * @param parentModelTitle parentModelTitle
 	 * @param oneTitle title
 	 * @param axs axis list
 	 * @param seq sequences list
 	 */
-	public XYPlot(String oneTitle, ArrayList<Axis> axs, ArrayList<ISequence> seq) {
-
+	public XYPlot(String parentModelTitle, String oneTitle, ArrayList<Axis> axs, ArrayList<ISequence> seq) {
+		this.parentModelTitle = parentModelTitle;
 		title = oneTitle;
 		axisList = axs;
 		sequencesList = seq;
@@ -233,6 +237,20 @@ public class XYPlot implements Serializable {
 	 */
 	public void clearAxis() {
 		axisList.clear();
+	}
+
+	/**
+	 * @return the parentModelTitle
+	 */
+	public String getParentModelTitle() {
+		return parentModelTitle;
+	}
+
+	/**
+	 * @param parentModelTitle the parentModelTitle to set
+	 */
+	public void setParentModelTitle(String parentModelTitle) {
+		this.parentModelTitle = parentModelTitle;
 	}
 
 }

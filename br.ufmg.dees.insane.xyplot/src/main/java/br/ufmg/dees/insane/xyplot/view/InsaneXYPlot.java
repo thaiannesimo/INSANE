@@ -217,7 +217,7 @@ public class InsaneXYPlot {
 		XYPlot[] graphicTest = new XYPlot[10];
 
 		// adding a graphic
-		graphicTest[0] = new XYPlot("Exemplos", axis, seqList);
+		graphicTest[0] = new XYPlot("XyPlot:", "Exemplos", axis, seqList);
 
 		return graphicTest;
 	}
@@ -275,7 +275,7 @@ public class InsaneXYPlot {
 		sequenceList.add(sequenceOne);
 		sequenceList.add(sequenceTwo);
 
-		XYPlot graphicTest = new XYPlot("Examples", axisList, sequenceList);
+		XYPlot graphicTest = new XYPlot("XyPlot:", "Examples", axisList, sequenceList);
 
 		return graphicTest;
 
@@ -325,7 +325,7 @@ public class InsaneXYPlot {
 
 		sequenceList.add(sequenceOne);
 
-		XYPlot graphicTest = new XYPlot("Examples", axisList, sequenceList);
+		XYPlot graphicTest = new XYPlot("XyPlot:", "Examples", axisList, sequenceList);
 
 		return graphicTest;
 
@@ -375,7 +375,7 @@ public class InsaneXYPlot {
 
 		sequenceList.add(sequenceOne);
 
-		XYPlot graphicTest = new XYPlot("Examples", axisList, sequenceList);
+		XYPlot graphicTest = new XYPlot("XyPlot:", "Examples", axisList, sequenceList);
 
 		return graphicTest;
 
@@ -432,7 +432,7 @@ public class InsaneXYPlot {
 		sequenceList.add(sequenceOne);
 		sequenceList.add(sequenceTwo);
 
-		XYPlot graphicTest = new XYPlot("Examples", axisList, sequenceList);
+		XYPlot graphicTest = new XYPlot("XyPlot:", "Examples", axisList, sequenceList);
 
 		return graphicTest;
 
@@ -482,7 +482,7 @@ public class InsaneXYPlot {
 
 		sequenceList.add(sequenceOne);
 
-		XYPlot graphicTest = new XYPlot("Examples", axisList, sequenceList);
+		XYPlot graphicTest = new XYPlot("XyPlot:", "Examples", axisList, sequenceList);
 
 		return graphicTest;
 
@@ -587,7 +587,7 @@ public class InsaneXYPlot {
 		sequenceList.add(sequenceSix);
 		sequenceList.add(sequenceSeven);
 
-		XYPlot graphicTest = new XYPlot("Examples", axisList, sequenceList);
+		XYPlot graphicTest = new XYPlot("XyPlot:", "Examples", axisList, sequenceList);
 
 		return graphicTest;
 

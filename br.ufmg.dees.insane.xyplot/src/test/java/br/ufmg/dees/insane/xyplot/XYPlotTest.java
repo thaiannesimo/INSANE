@@ -129,7 +129,7 @@ public class XYPlotTest extends TestCase {
 		sequenceList.add(sequenceTwo);
 
 		// creating graphical model
-		graphicTest = new XYPlot("Examples", axisList, sequenceList);
+		graphicTest = new XYPlot("XyPlot:", "Examples", axisList, sequenceList);
 	}
 
 	/**
