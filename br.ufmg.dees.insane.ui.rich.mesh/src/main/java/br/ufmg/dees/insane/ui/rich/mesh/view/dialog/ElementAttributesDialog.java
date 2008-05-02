@@ -44,9 +44,11 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 
+import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
+import br.ufmg.dees.insane.model.prep.mesh.analysis.MeshAnalysisModel;
 import br.ufmg.dees.insane.model.prep.mesh.material.MeshMaterial;
 import br.ufmg.dees.insane.model.prep.mesh.section.MeshSection;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
@@ -67,13 +69,15 @@ public class ElementAttributesDialog extends JDialog implements ActionListener {
     private InternalInterfaceMesh intFrame;
 	private JComboBox cmbSectionList;
 	private JComboBox cmbIntegration;
+	private JComboBox cmbElemAnalysis;
 	private ResourceBundle bundle;
 	private MeshPrepModel meshModel;
 	private ArrayList<Face> elemList;
 	private Face firstElem;
 	private int w;
 	private Container container;
-	private JTextField txtfMaterial, txtfConstModel, txtfAnModel, txtfProblemDriver;
+	private JTextField txtfMaterial, txtfConstModel, txtfProblemDriver;
+	private AnalysisModel globalAnModel;
 	
 //  ****************************************************************************
 	
@@ -252,18 +256,27 @@ public class ElementAttributesDialog extends JDialog implements ActionListener {
     private JPanel getElemAnalysisPanel() {
         
     	Dimension dimAnalysisPanel  = new Dimension(w, 55);
-    	Dimension dimTxtf           = new Dimension(w - 20, 25);
+    	Dimension dimComboBox       = new Dimension(w - 20, 25);
     	
     	JPanel elemAnalysisPanel = new JPanel();
     	elemAnalysisPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
     	elemAnalysisPanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("cmdElemAttributes_msg7")));
     	this.setDimensionComponent(elemAnalysisPanel, dimAnalysisPanel);
 
-    	txtfAnModel = new JTextField("");
-    	txtfAnModel.setEditable(false);
-  		this.setDimensionComponent(txtfAnModel, dimTxtf);
-    
-		elemAnalysisPanel.add(txtfAnModel);
+		MeshAnalysisModel mam = new MeshAnalysisModel(bundle);
+		mam.makeAnalysis(meshModel.getGlobalAnalysisModel());
+		globalAnModel = mam.getAnalysisModel();
+		
+		ArrayList<AnalysisModel> combinedAnModelList = globalAnModel.getCombinedAnalysisModel(globalAnModel);
+    	cmbElemAnalysis = new JComboBox();
+    	this.setDimensionComponent(cmbElemAnalysis, dimComboBox);
+    	
+		for (int i = 0; i < combinedAnModelList.size(); i++) {
+			String anId = combinedAnModelList.get(i).getLabel();
+	    	cmbElemAnalysis.addItem(anId);
+    	}
+
+		elemAnalysisPanel.add(cmbElemAnalysis);
         
 	    return elemAnalysisPanel;
     } 
@@ -341,8 +354,9 @@ public class ElementAttributesDialog extends JDialog implements ActionListener {
     	if (e.getSource() == btnOk) { 
     		for (int i = 0; i < elemList.size(); i++) {
     			Face elem = elemList.get(i);
-    			elem.setValue("CROSSSECTION", (String) cmbSectionList.getSelectedItem());
-    			elem.setValue("INTEGRATION",  (String) cmbIntegration.getSelectedItem());
+    			//elem.setValue("ANALYSISMODEL", (String) cmbElemAnalysis.getSelectedItem());
+    			elem.setValue("CROSSSECTION",  (String) cmbSectionList.getSelectedItem());
+    			elem.setValue("INTEGRATION",   (String) cmbIntegration.getSelectedItem());
     			elem.setValue("CONSTMODEL",   txtfConstModel.getText());
     		}
     		intFrame.setFemModel(null);
@@ -456,8 +470,7 @@ public class ElementAttributesDialog extends JDialog implements ActionListener {
     	}
   		
   		String elAnalysisModel = ((String) firstElem.getValue("ANALYSISMODEL"));
-  		txtfAnModel.setText(elAnalysisModel);
-		//cmbAnalysisType.setSelectedItem(elAnalysisModel);
+		cmbElemAnalysis.setSelectedItem(elAnalysisModel);
 
   		String elConstModel = ((String) firstElem.getValue("CONSTMODEL"));
   		if (elConstModel != null) {

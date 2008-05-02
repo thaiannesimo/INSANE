@@ -57,7 +57,6 @@ import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
 import br.ufmg.dees.insane.model.prep.mesh.material.MeshMaterial;
 import br.ufmg.dees.insane.model.prep.mesh.section.MeshMicroplaneSection;
 import br.ufmg.dees.insane.model.prep.mesh.section.MeshSection;
-import br.ufmg.dees.insane.model.prep.mesh.section.MeshThicknessSection;
 
 /**
  * This class represents a dialog to set a microplane section to a MesModel.

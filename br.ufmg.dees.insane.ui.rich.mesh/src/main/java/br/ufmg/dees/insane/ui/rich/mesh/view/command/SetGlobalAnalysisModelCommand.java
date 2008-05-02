@@ -31,6 +31,7 @@ import java.util.ResourceBundle;
 
 import javax.swing.JOptionPane;
 
+import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.DrawingArea;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
@@ -39,6 +40,7 @@ import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.PlanarSubdivision;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
+import br.ufmg.dees.insane.model.prep.mesh.analysis.MeshAnalysisModel;
 import br.ufmg.dees.insane.model.prep.mesh.load.MeshLoadCase;
 import br.ufmg.dees.insane.model.prep.mesh.load.MeshLoadCombination;
 import br.ufmg.dees.insane.model.prep.mesh.load.MeshLoading;
@@ -144,6 +146,9 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 				if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg1001"))) {
 					// Timoshenko Space Frame
 					meshModel.setGlobalAnalysisModel(bundle.getString("dlgAnalysis_msg11"));
+					
+					//AnalysisModel an = this.getAnalisysModelObject(bundle.getString("dlgAnalysis_msg11"));
+					//meshModel.setGlobalAnalysisModel(an);
 				} else {
 					meshModel.setGlobalAnalysisModel(gAnlType);
 				}
@@ -216,7 +221,7 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 							face.setValue("ANALYSISMODEL", (bundle.getString("dlgAnalysis_msg11")));
 							face.setValue("ELEMENT", elementType);
 						}
-					} else {
+					} else {						
 						face.setValue("ANALYSISMODEL", gAnlType);
 						face.setValue("ELEMENT", elementType);
 					}
@@ -540,6 +545,24 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 		}
 	}
 	
+//  ****************************************************************************
+	
+	/**
+	 * Returns the AnalysisModel object.
+	 * @param anModelType The String
+	 * @return globalAnModel
+	 */
+	private AnalysisModel getAnalisysModelObject(String anModelType) {
+		
+		AnalysisModel globalAnModel = null;
+		MeshAnalysisModel mam = new MeshAnalysisModel(bundle);
+		mam.makeAnalysis(anModelType);
+		globalAnModel = mam.getAnalysisModel();
+		
+		return globalAnModel;
+	}
+
+
 //  ****************************************************************************
 	
 	/**

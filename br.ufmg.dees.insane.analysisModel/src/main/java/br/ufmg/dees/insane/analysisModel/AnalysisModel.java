@@ -441,7 +441,7 @@ public abstract class AnalysisModel {
 	 * @param am The given analysis model
 	 * @return An array with the analysis models that combine with the given analysis model
 	 */
-	public ArrayList<AnalysisModel> getAnalysisModel(AnalysisModel am) {
+	public ArrayList<AnalysisModel> getCombinedAnalysisModel(AnalysisModel am) {
 		ArrayList<AnalysisModel> amModelList  = new ArrayList<AnalysisModel>();
 		ArrayList<AnalysisModel> all = AnalysisModel.getInstanciableAnalisysModels();
 		for (int i = 0; i < all.size(); i++) {
