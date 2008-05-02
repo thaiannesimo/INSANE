@@ -59,7 +59,8 @@ public final class SplashScreen extends Window {
 	
 	private final Toolkit toolkit;
 	private static SplashScreen splash;
-	private static final int PROGRESS_HEIGHT = 10;
+	//private static final int PROGRESS_HEIGHT = 10;
+	private static final int PROGRESS_HEIGHT = 0;
 	private int progress;
 	private Image offscreenImg;
 	private Graphics offscreenGfx;
@@ -100,13 +101,16 @@ public final class SplashScreen extends Window {
 		setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
 		setBackground(Color.white);
 
-		Font font = new Font("Dialog", Font.PLAIN, 10);
+		//Font font = new Font("Dialog", Font.PLAIN, 10);
+		Font font = new Font("Dialog", Font.PLAIN, 15);
+		
 		setFont(font);
 		fm = getFontMetrics(font);
 
 		// Loads image into memory
 		MediaTracker media = new MediaTracker(this);
-		splashImage = toolkit.getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane.jpg"));
+		splashImage = toolkit.getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SplashScreen.jpg"));
+		
 
 		if (splashImage != null) {
 			media.addImage(splashImage, 0);
@@ -168,11 +172,13 @@ public final class SplashScreen extends Window {
 	}
 
 	/** {@inheritDoc} */
+	@Override
 	public void update(Graphics g) {
 		paint(g);
 	}
 
 	/** {@inheritDoc} */
+	@Override
 	public synchronized void paint(Graphics g) {
 		Dimension size = getSize();
 
@@ -182,19 +188,28 @@ public final class SplashScreen extends Window {
 			offscreenGfx.setFont(getFont());
 		}
 
-		offscreenGfx.setColor(Color.gray);
+		//offscreenGfx.setColor(Color.gray);
+		//offscreenGfx.drawRect(0, 0, size.width - 1, size.height - 1);
+		offscreenGfx.setColor(Color.BLACK);
+		
+		
+		//offscreenGfx.drawImage(splashImage, 1, 1, this);
+		offscreenGfx.drawImage(splashImage, 0, 0, this);
+		
 		offscreenGfx.drawRect(0, 0, size.width - 1, size.height - 1);
-
-		offscreenGfx.drawImage(splashImage, 1, 1, this);
-
+		
 		// Obs: This should not be hardcoded
 		offscreenGfx.setColor(new Color(168, 173, 189));
-		offscreenGfx.fillRect(1, splashImage.getHeight(this) + 1, ((this.getWidth() - 2) * progress) / 3, PROGRESS_HEIGHT);
+		//offscreenGfx.fillRect(1, splashImage.getHeight(this) + 1, ((this.getWidth() - 2) * progress) / 3, PROGRESS_HEIGHT);
 
-		offscreenGfx.setColor(Color.BLACK);
+		//offscreenGfx.setColor(Color.BLACK);
 
-		offscreenGfx.drawString(message, (getWidth() - fm.stringWidth(message)) / 2, splashImage.getHeight(this) + PROGRESS_HEIGHT + 1 - fm.getDescent() - 5);
-
+		//offscreenGfx.drawString(message, (getWidth() - fm.stringWidth(message)) / 2, splashImage.getHeight(this) + PROGRESS_HEIGHT + 1 - fm.getDescent() - 5);
+		
+		//Teste
+		offscreenGfx.setColor(Color.WHITE);
+		offscreenGfx.drawString(message, 20, splashImage.getHeight(this) - fm.getDescent() - 15);
+		
 		g.drawImage(offscreenImg, 0, 0, this);
 
 		notify();
@@ -202,6 +217,7 @@ public final class SplashScreen extends Window {
 	}
 
 	/** {@inheritDoc} */
+	@Override
 	public void setLocale(Locale loc) {
 		currentLocale = loc;
 	}
