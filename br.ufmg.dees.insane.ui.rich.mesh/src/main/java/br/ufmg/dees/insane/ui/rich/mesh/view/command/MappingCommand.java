@@ -624,7 +624,7 @@ public class MappingCommand implements Command, Cloneable {
 		ArrayList<Vertex> vertexFace = new ArrayList<Vertex>();
 		ArrayList<Edge> edgesList = new ArrayList<Edge>();
 
-
+		//......................................................................
 		// Making the boundary points and the edges.
 		ArrayList<IPoint3d> pBoundary = mapEl.getCcwBoundaryPoints();
 		for (int i = 0; i < pBoundary.size(); i++) { 
@@ -649,7 +649,7 @@ public class MappingCommand implements Command, Cloneable {
 			}
 		}
 
-
+		//......................................................................
 		// Making the list of internal points.
 		ArrayList<String> internalVertex = new ArrayList<String>();
 		ArrayList<IPoint3d> pInternal = mapEl.getInternalPoints();
@@ -663,14 +663,50 @@ public class MappingCommand implements Command, Cloneable {
 			}
 		}
 
+		//......................................................................
 		// Making the incidence list.
+		
 		ArrayList<String> incidence = new ArrayList<String>();
-		for (int i = 0; i < vertexFace.size(); i++) { 
-			incidence.add(vertexFace.get(i).getId());
+		int nv = vertexFace.size();
+		
+		// T6 or Q8
+		if ((nv == 6) || (nv == 8)) {
+			for (int i = 1; i < nv; i++) { 
+				incidence.add(vertexFace.get(i).getId());
+			}
+			incidence.add(vertexFace.get(0).getId());
+			
+		// Q9
+		// Position >>   0    1    2    3    4    5    6    7  |  8
+		// Example  >>  v1   v2   v3   v4   v5   v6   v7   v8  | v9 
+		} else if (nv == 9) {
+			for (int i = 1; i < nv - 1; i++) { 
+				incidence.add(vertexFace.get(i).getId());
+			}
+			incidence.add(vertexFace.get(0).getId());
+			incidence.add(vertexFace.get(8).getId());			
+			
+		// T10
+		// Position >>   0    1    2    3    4    5    6    7    8  |   9
+		// Example  >>  v1   v2   v3   v4   v5   v6   v7   v8   v9  | v10 
+		} else if (nv == 10) {
+			for (int i = 2; i < nv - 1; i++) { 
+				incidence.add(vertexFace.get(i).getId());
+			}
+			incidence.add(vertexFace.get(0).getId());
+			incidence.add(vertexFace.get(1).getId());
+			incidence.add(vertexFace.get(9).getId());
+			
+		// T3 or Q4
+		} else {
+			for (int i = 0; i < vertexFace.size(); i++) { 
+				incidence.add(vertexFace.get(i).getId());
+			}
 		}
-		
-		
+
+		//......................................................................
 		// Making the face.
+		
 		LinkedList<HalfEdge> heList = new LinkedList<HalfEdge>();
 		heList = FaceTools.getHalfEdgesToFace(edgesList);
 		Face newFace = opMF.makeFace(heList);

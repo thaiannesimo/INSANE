@@ -965,7 +965,6 @@ public class UiRichPrep_pt extends ListResourceBundle {
        {"dlgSolution_msg304", " ] não possui carregamento incremental."}, 
        {"dlgSolution_msg305", "Verifique no histórico as combinações sem carregamento incremental."},
        
-
 		
 		// Framed Attributes Dialog
 		{"dlgFramedAttr_msg0", "Atributos para elementos de barra"},
