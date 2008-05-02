@@ -786,22 +786,4 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 		this.currentLoadCombination = currentLoadCombination;
 	}
 
-	/** 
-	 * Checks if an given analysisModel is combinable with the global analysis model.
-	 * @param a The analysis model to be checked.
-	 * @return Returns true if the analysis model is combinable with the global analysis model.
-	 */
-	public boolean isCombinable(AnalysisModel a) {
-		boolean b = false;
-		StringPointValues dofLables = a.getDOFLabels();
-		for (int i = 0; i < dofLables.getSize(); i++) {
-			String dof = dofLables.getStringPointValue(i);
-			b = false;
-			if (this.getGlobalAnalysisModel().containsDOFlabel(dof)) {
-				b = true;
-			}
-		}
-		return b;
-	}
-
 }

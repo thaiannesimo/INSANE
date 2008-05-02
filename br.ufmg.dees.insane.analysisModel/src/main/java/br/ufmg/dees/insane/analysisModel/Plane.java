@@ -37,7 +37,7 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
  * @author Jamile Fuina
  * @since 05/05/2005
  */
-public abstract class Plane implements AnalysisModel {
+public abstract class Plane extends AnalysisModel {
 
 	/**
 	 * Constructs a Plane Analysis Model.

@@ -40,7 +40,7 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
  * @author Marcelo Lucas, Roque Pitangueira, Flavio Fonseca, Ramon Silva
  * @since September 2004, last modified October 2007
  */
-public class Solid implements AnalysisModel, Serializable {
+public class Solid extends  AnalysisModel implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 

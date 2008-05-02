@@ -35,7 +35,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  * @author Samir Silva
  * @since 30/05/2006
  */
-public abstract class KirchhoffPlate implements AnalysisModel {
+public abstract class KirchhoffPlate extends AnalysisModel {
 
 	/**
 	 * Constructs a KirchhoffPlate AnalysisModel.

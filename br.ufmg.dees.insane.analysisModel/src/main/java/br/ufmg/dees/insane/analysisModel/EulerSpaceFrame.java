@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
  * @author Marcos Fonseca, Roque Pitangueira
  * @since 14/12/2005
  */
-public class EulerSpaceFrame implements AnalysisModel, Serializable {
+public class EulerSpaceFrame extends  AnalysisModel implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 

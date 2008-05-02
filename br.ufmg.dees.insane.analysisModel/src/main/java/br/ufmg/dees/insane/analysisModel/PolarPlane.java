@@ -37,7 +37,7 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
  * @author Jamile Fuina
  * @since 17/11/2005
  */
-public abstract class PolarPlane implements AnalysisModel {
+public abstract class PolarPlane extends AnalysisModel {
 
 	/**
 	 * Constructs a Polar Plane Analysis Model.

@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
  * @since September 2003, last modified November 2007
  */
 
-public interface AnalysisModel {
+public abstract class AnalysisModel {
 
 	/** 
 	 * Returns the Internal Variable Operator matrix related to analysis model type (Ex: matrix B).
@@ -48,7 +48,7 @@ public interface AnalysisModel {
 	 * @param c The matrix containing nodal coordinates in cartesian system.
 	 * @return The matrix representing the transformation between internal variable and state variable (B) 
 	 */
-	public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c);
+	public abstract IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c);
 
 	/** 
 	 * Returns the Internal Variable operator matrix related to analysis model type.
@@ -59,7 +59,7 @@ public interface AnalysisModel {
 	 * @param u The vector containing the nodal state variables
 	 * @return The matrix representing the transformation between internal variable and state variable (B)
 	 */
-	public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u);
+	public abstract IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u);
 
 	/** 
 	 * Returns the Non-Linear Internal Variable Operator matrix related to analysis model type (Ex: matrix B).
@@ -69,14 +69,14 @@ public interface AnalysisModel {
 	 * @param c The matrix containing nodal coordinates in cartesian system.
 	 * @return The matrix representing the transformation between internal variable and state variable (B) 
 	 */
-	public IMatrix getNonLinearInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c);
+	public abstract IMatrix getNonLinearInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c);
 
 	/** 
 	 * Mounts the matrix of the material properties for the analysis model type.
 	 * @param e The matrix of material properties.
 	 * @return The matrix representing the transformation between dual internal variable and the internal variable (D) 
 	 */
-	public IMatrix getDualInternalVariablesOperator(IMatrix e);
+	public abstract IMatrix getDualInternalVariablesOperator(IMatrix e);
 
 	/** 
 	 * Modifies matrix of the Internal Variable Operator for the analysis model type.
@@ -84,7 +84,7 @@ public interface AnalysisModel {
 	 * @param p The matrix of material properties.
 	 * @return The matrix B modified.
 	 */
-	public IMatrix modifyInternalVariablesOperator(IMatrix e, IMatrix p);
+	public abstract IMatrix modifyInternalVariablesOperator(IMatrix e, IMatrix p);
 
 	/** 
 	 * Modifies matrix of the Non-Linear Internal Variable Operator for the analysis model type.
@@ -92,7 +92,7 @@ public interface AnalysisModel {
 	 * @param p The matrix of material properties.
 	 * @return The matrix B modified.
 	 */
-	public IMatrix modifyNonLinearInternalVariablesOperator(IMatrix e, IMatrix p);
+	public abstract IMatrix modifyNonLinearInternalVariablesOperator(IMatrix e, IMatrix p);
 
 	/** 
 	 * Modifies matrix of the Dual Internal Variable Operator for the analysis model type.
@@ -100,7 +100,7 @@ public interface AnalysisModel {
 	 * @param gps The GeometricProperties of Degeneration.
 	 * @return The Dual Internal Variable Operator modified.
 	 */
-	public IMatrix modifyDualInternalVariablesOperator(IMatrix e, GeometricProperties gps);
+	public abstract IMatrix modifyDualInternalVariablesOperator(IMatrix e, GeometricProperties gps);
 
 	/** 
 	 * Modifies vector of the Dual Internal Variable Vector for the analysis model type.
@@ -108,7 +108,7 @@ public interface AnalysisModel {
 	 * @param gps The GeometricProperties of Degeneration.
 	 * @return The Dual Internal Variable Vector modified.
 	 */
-	public IVector modifyDualInternalVariablesVector(IVector s, GeometricProperties gps);
+	public abstract IVector modifyDualInternalVariablesVector(IVector s, GeometricProperties gps);
 
 	/** 
 	 * Mounts the State Variable operator matrix accordingly to the AnalysisModel.
@@ -117,7 +117,7 @@ public interface AnalysisModel {
 	 * @param c The matrix containing nodal coordinates in cartesian system.
 	 * @return The State Variable operator matrix accordingly to the AnalysisModel type.
 	 */
-	public IMatrix getStateVariablesOperator(IMatrix d, IVector n, IMatrix c);
+	public abstract IMatrix getStateVariablesOperator(IMatrix d, IVector n, IMatrix c);
 
 	/** 
 	 * Mounts the Geometric operator matrix accordingly to the AnalysisModel.
@@ -125,19 +125,19 @@ public interface AnalysisModel {
 	 * @param n1 A IVector containing the shape functions values.
 	 * @return The Geometric operator matrix accordingly to the AnalysisModel type.
 	 */
-	public IMatrix getGeometricOperator(IVector n1);
+	public abstract IMatrix getGeometricOperator(IVector n1);
 
 	/** 
 	 * Returns the number of internal variables according to this Analysis model type.
 	 * @return the number of internal variables according to this Analysis model type.
 	 */
-	public int getNumberOfInternalVariables();
+	public abstract int getNumberOfInternalVariables();
 
 	/** 
 	 * Returns the number of dual internal variables according to this Analysis model type.
 	 * @return the number of dual internal variables according to this Analysis model type.
 	 */
-	public int getNumberOfDualInternalVariables();
+	public abstract int getNumberOfDualInternalVariables();
 
 	/** 
 	 * Returns the non zero internal variables tensor that performs in one point. 
@@ -145,7 +145,7 @@ public interface AnalysisModel {
 	 * @param b The Material that will be used to obtain material properties.
 	 * @return The internal variable tensor.
 	 */
-	public IMatrix getInternalVariablesTensor(IVector a, IMatrix b);
+	public abstract IMatrix getInternalVariablesTensor(IVector a, IMatrix b);
 
 	/** 
 	 * Returns the non zero internal dual variables tensor that performs in one point. 
@@ -153,80 +153,80 @@ public interface AnalysisModel {
 	 * @param b The Material that will be used to obtain material properties.
 	 * @return The IVector according this Analysis Model.
 	 */
-	public IMatrix getDualInternalVariablesTensor(IVector a, IMatrix b);
+	public abstract IMatrix getDualInternalVariablesTensor(IVector a, IMatrix b);
 
 	/** 
 	 * Returns the dual internal variables matrix for a point used in non-linear analysis. 
 	 * @param a The IVector containing dual internal variables in the point.
 	 * @return The dual internal variables matrix for a point used in non-linear analysis.
 	 */
-	public IMatrix getNonLinearDualInternalVariablesMatrix(IVector a);
+	public abstract IMatrix getNonLinearDualInternalVariablesMatrix(IVector a);
 
 	/** 
 	 * Returns the String representing the non zero internal variables labels of this Analysis Model.
 	 * @return The string containing the label of non zero internal labels direction of this Analysis Model.
 	 */
-	public String[] getInternalVariablesLabels();
+	public abstract String[] getInternalVariablesLabels();
 
 	/** 
 	 * Returns the String representing the non zero internal dual variables labels of this Analysis Model.
 	 * @return The string containing the label of non zero internal dual variables labels of this Analysis Model.
 	 */
-	public String[] getDualInternalVariablesLabels();
+	public abstract String[] getDualInternalVariablesLabels();
 
 	/** 
 	 * Expands the vector containing internal variables to a vector(6). 
 	 * @param a The IVector containing internal variables of the point.
 	 * @return The IVector(6) according this Analysis Model.
 	 */
-	public IVector expandVector(IVector a);
+	public abstract IVector expandVector(IVector a);
 
 	/** 
 	 * Expands the tensor containing internal variables to a tensor(6x6). 
 	 * @param a The tensor containing internal variables of the point.
 	 * @return The tensor(6x6) according this Analysis Model.
 	 */
-	public IMatrix expandTensor(IMatrix a);
+	public abstract IMatrix expandTensor(IMatrix a);
 
 	/** 
 	 * Reduces the matrix(6x6) to the matrix containing internal variables. 
 	 * @param a The matrix(6x6) containing internal variables of the point.
 	 * @return The matrix according this Analysis Model.
 	 */
-	public IMatrix reducedTensor(IMatrix a);
+	public abstract IMatrix reducedTensor(IMatrix a);
 
 	/** 
 	 * Reduces the vector(6) to the vector containing internal variables. 
 	 * @param a The IVector(6) containing internal variables of the point.
 	 * @return The IVector according this Analysis Model.
 	 */
-	public IVector reducedVector(IVector a);
+	public abstract IVector reducedVector(IVector a);
 
 	/** 
 	 * Expands the vector containing internal variables to a tensor(3x3). 
 	 * @param a The IVector containing internal variables of the point.
 	 * @return The IMatrix(3x3) according this Analysis Model.
 	 */
-	public IMatrix toTensor(IVector a);
+	public abstract IMatrix toTensor(IVector a);
 
 	/**
 	 * Reduces the Tensor(3x3) to the vector containing internal variables. 
 	 * @param a The IMatrix(3x3) containing internal variables of the point.
 	 * @return The IVector according this Analysis Model.
 	 */
-	public IVector toVector(IMatrix a);
+	public abstract IVector toVector(IMatrix a);
 
 	/** 
 	 * Returns the type of this Analysis Model.
 	 * @return The type of this Analysis Model.
 	 */
-	public String getLabel();
+	public abstract String getLabel();
 
 	/** 
 	 * Returns the Dominion of this Analysis Model.
 	 * @return The Dominion of this Analysis Model.
 	 */
-	public int getDominion();
+	public abstract int getDominion();
 
 	/** 
 	 * Returns the integration factor according to analysis model type.
@@ -235,7 +235,7 @@ public interface AnalysisModel {
 	 * @param gps The GeometricProperties of Degeneration.
 	 * @return The integration factor according to analysis model type.
 	 */
-	public double getIntegrationFactor(IVector n, IMatrix cN, GeometricProperties gps);
+	public abstract double getIntegrationFactor(IVector n, IMatrix cN, GeometricProperties gps);
 
 	/** 
 	 * Returns the jacobian transformation according to analysis model type.
@@ -243,7 +243,7 @@ public interface AnalysisModel {
 	 * @param cN The matrix containing the nodal coordinates in cartesian system.
 	 * @return The jacobian transformation according to analysis model type.
 	 */
-	public double getJacobianTransformation(IMatrix dl, IMatrix cN);
+	public abstract double getJacobianTransformation(IMatrix dl, IMatrix cN);
 
 
 	/** 
@@ -252,7 +252,7 @@ public interface AnalysisModel {
 	 * @param cN The matrix containing the nodal coordinates in cartesian system.
 	 * @return The transformation matrix between local and global axis accordingly to this AnalysisModel type.
 	 */
-	public IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN);
+	public abstract IMatrix getTransformationMatrix(IMatrix dl, IMatrix cN);
 
 	/**
 	 * Returns the rotation matrix for a frame in the space.
@@ -260,7 +260,7 @@ public interface AnalysisModel {
 	 * @param cN The matrix containing nodal coordinates in cartesian system.
 	 * @return The local stiffness matrix for the type of FrameAnalysisModel.
 	 */
-	public IMatrix getRotationMatrix(IMatrix dl, IMatrix cN);
+	public abstract IMatrix getRotationMatrix(IMatrix dl, IMatrix cN);
 
 	/**
 	 * Returns the translation matrix for a frame in the space.
@@ -268,7 +268,7 @@ public interface AnalysisModel {
 	 * @param cN The matrix containing nodal coordinates in cartesian system.
 	 * @return The local stiffness matrix for the type of FrameAnalysisModel.
 	 */
-	public IMatrix getTranslationMatrix(IMatrix dl, IMatrix cN);
+	public abstract IMatrix getTranslationMatrix(IMatrix dl, IMatrix cN);
 
 	/**
 	 * Returns the angles necessaries to rotate the element local values in the space.
@@ -276,7 +276,7 @@ public interface AnalysisModel {
 	 * @param cN The matrix containing nodal coordinates in cartesian system.
 	 * @return The local stiffness matrix for the type of FrameAnalysisModel.
 	 */
-	public double[] getSpaceAngles(IMatrix dl, IMatrix cN);
+	public abstract double[] getSpaceAngles(IMatrix dl, IMatrix cN);
 
 
 	/** 
@@ -284,21 +284,21 @@ public interface AnalysisModel {
 	 * @param s The stress tensor.
 	 * @return the second invariant of deviatoric stress of a given stress tensor.
 	 */
-	public double getJ2(IVector s);
+	public abstract double getJ2(IVector s);
 
 	/** 
 	 * Returns the derivative of the second invariant of deviatoric stresses w.r.t. the stress components.
 	 * @param s The stress tensor.
 	 * @return The derivative of the second invariant of deviatoric stresses.
 	 */
-	public IVector getdJ2dSIG(IVector s);
+	public abstract IVector getdJ2dSIG(IVector s);
 
 	/** 
 	 * Returns the third invariant of deviatoric stress of a given stress tensor.
 	 * @param s The stress tensor.
 	 * @return the third invariant of deviatoric stress of a given stress tensor.
 	 */
-	public double getJ3(IVector s);
+	public abstract double getJ3(IVector s);
 
 	/** 
 	 * Returns the derivative of the third invariant of deviatoric stresses w.r.t. the stress components.
@@ -312,75 +312,75 @@ public interface AnalysisModel {
 	 * @param s The stress tensor.
 	 * @return the first invariant of stress of a given stress tensor.
 	 */
-	public double getI1(IVector s);
+	public abstract double getI1(IVector s);
 
 	/** 
 	 * Returns the derivative of the first invariant of stresses w.r.t. the stress components.
 	 * @param s The stress tensor.
 	 * @return The derivative of the first invariant of stresses.
 	 */
-	public IVector getdI1dSIG(IVector s);
+	public abstract IVector getdI1dSIG(IVector s);
 
 	/** 
 	 * Returns the second invariant of stress of a given stress tensor.
 	 * @param s The stress tensor.
 	 * @return the first invariant of stress of a given stress tensor.
 	 */
-	public double getI2(IVector s);
+	public abstract double getI2(IVector s);
 
 	/** 
 	 * Returns the derivative of the second invariant of stresses w.r.t. the stress components.
 	 * @param s The stress tensor.
 	 * @return The derivative of the second invariant of stresses.
 	 */
-	public IVector getdI2dSIG(IVector s);
+	public abstract IVector getdI2dSIG(IVector s);
 
 	/** 
 	 * Returns the third invariant of stress of a given stress tensor.
 	 * @param s The stress tensor.
 	 * @return the third invariant of stress of a given stress tensor.
 	 */
-	public double getI3(IVector s);
+	public abstract double getI3(IVector s);
 
 	/** 
 	 * Returns the derivative of the third invariant of stresses w.r.t. the stress components.
 	 * @param s The stress tensor.
 	 * @return The derivative of the third invariant of stresses.
 	 */
-	public IVector getdI3dSIG(IVector s);
+	public abstract IVector getdI3dSIG(IVector s);
 
 	/** 
 	 * Returns the labels of this analysis model degrees of freedom.
 	 * @return the labels of this analysis model degrees of freedom.
 	 */
-	public StringPointValues getDOFLabels();
+	public abstract StringPointValues getDOFLabels();
 
 	/** 
 	 * Returns the labels of this analysis model degrees of freedom.
 	 * @param n The number of nodes.
 	 * @return the labels of this analysis model degrees of freedom.
 	 */
-	public ArrayList<StringPointValues> getDOFLabels(int n);
+	public abstract ArrayList<StringPointValues> getDOFLabels(int n);
 	
 	/** 
 	 * Returns the number of degrees of freedom.
 	 * @param n The number of nodes.
 	 * @return the number of degrees of freedom.
 	 */
-	public int getNumberOfDOF(int n);
+	public abstract int getNumberOfDOF(int n);
 	
 	/** 
 	 * Returns the number of degrees of freedom.
 	 * @param s The DOF label string.
 	 * @return the index of the DOF label.
 	 */
-	public int getDOFindex(String s);
+	public abstract int getDOFindex(String s);
 	
 	/** 
 	 * Returns the P matrix used to calculate J2 and the gradient of yield surface w.r.t. the stress components in associative plasticity. 
 	 * @return The P matrix used to calculate J2 and the gradient of yield surface w.r.t. the stress components in associative plasticity. 
 	 */
-	public IMatrix getPMatrix();
+	public abstract IMatrix getPMatrix();
 
 	/** 
 	 * Returns the Almansi Internal Variables.
@@ -391,7 +391,7 @@ public interface AnalysisModel {
 	 * @param u The vector containing the nodal state variables
 	 * @return the Almansi Internal Variables 
 	 */
-	public IVector getAlmansiInternalVariables(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u);
+	public abstract IVector getAlmansiInternalVariables(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u);
 	
 	/** 
 	 * Returns the Almansi Internal Variables.
@@ -402,20 +402,87 @@ public interface AnalysisModel {
 	 * @param u The vector containing the nodal state variables
 	 * @return the Almansi Internal Variables 
 	 */
-	public IVector getGreenInternalVariables(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u);
+	public abstract IVector getGreenInternalVariables(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u);
 	
 	/** 
 	 * Returns the Principal Dual Internal Variables.
 	 * @param s The vector containing the dual internal variables.
 	 * @return the Principal Dual Internal Variables. 
 	 */
-	public IVector getPrincipalDualInternalVariables(IVector s);
+	public abstract IVector getPrincipalDualInternalVariables(IVector s);
 	
 	/** 
 	 * Checks if the analysisModel contains a DOF label.
 	 * @param d The dof label to be checked.
 	 * @return Returns true if the analysis model contains the DOf label
 	 */
-	public boolean containsDOFlabel(String d);
+	public abstract boolean containsDOFlabel(String d);
+	
+	/** 
+	 * Checks if an given analysisModel is combinable with this analysis model.
+	 * @param a The analysis model to be checked.
+	 * @return Returns true if the analysis model is combinable with this analysis model.
+	 */
+	public boolean isCombinable(AnalysisModel a) {
+		boolean b = false;
+		StringPointValues dofLables = a.getDOFLabels();
+		for (int i = 0; i < dofLables.getSize(); i++) {
+			String dof = dofLables.getStringPointValue(i);
+			b = false;
+			if (this.containsDOFlabel(dof)) {
+				b = true;
+			}
+		}
+		return b;
+	}
+	
+	/**
+	 * Generates a list of the analyis models that combine with a given analysis model.
+	 * @param am The given analysis model
+	 * @return An array with the analysis models that combine with the given analysis model
+	 */
+	public ArrayList<AnalysisModel> getAnalysisModel(AnalysisModel am) {
+		ArrayList<AnalysisModel> amModelList  = new ArrayList<AnalysisModel>();
+		ArrayList<AnalysisModel> all = AnalysisModel.getInstanciableAnalisysModels();
+		for (int i = 0; i < all.size(); i++) {
+			AnalysisModel a = all.get(i);
+			if (am.isCombinable(a)) {
+				amModelList.add(a);
+			}
+		}
+		return amModelList;
+	}
+
+	/**
+	 * Returns a list with all instanciable analysis models.
+	 * @return A list with all instanciable analysis models.
+	 */
+	public  static ArrayList<AnalysisModel> getInstanciableAnalisysModels() {
+		ArrayList<AnalysisModel> iams = new ArrayList<AnalysisModel>();
+		iams.add(new Axisymmetric());
+		iams.add(new Beam());
+		iams.add(new BFSKirchhoffPlate());
+		iams.add(new CKZKirchhoffPlate());
+		iams.add(new CowperKirchhoffPlate());
+		iams.add(new EulerSpaceFrame());
+		iams.add(new Grid());
+		iams.add(new Heterosis());
+		iams.add(new Line_1D());
+		iams.add(new Line_2D());
+		iams.add(new Line_3D());
+		iams.add(new MZCKirchhoffPlate());
+		iams.add(new PlaneFrame());
+		iams.add(new PlaneStrain());
+		iams.add(new PlaneStress());
+		iams.add(new PlaneTruss());
+		iams.add(new PolarPlaneStrain());
+		iams.add(new PolarPlaneStress());
+		iams.add(new ReissnerMindlinPlate());
+		iams.add(new Solid());
+		iams.add(new SpaceFrame());
+		iams.add(new SpaceTruss());
+		iams.add(new TimoSpaceFrame());
+		return iams;
+	}
 	
 }

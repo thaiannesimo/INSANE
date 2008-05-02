@@ -36,7 +36,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  * @author Marcelo Lucas, Roque Pitangueira, Flavio Fonseca
  * @since September 2004, last modified December 2007
  */
-public abstract class Line implements Serializable, AnalysisModel {
+public abstract class Line extends AnalysisModel implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 

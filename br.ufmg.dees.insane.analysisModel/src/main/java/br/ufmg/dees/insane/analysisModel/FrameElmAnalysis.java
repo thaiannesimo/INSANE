@@ -37,7 +37,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  * @author Flavio Fonseca, Roque Pitangueira, Samuel Penna
  * @since September 2003, last modified October 2007
  */
-public abstract class FrameElmAnalysis implements AnalysisModel, Serializable {
+public abstract class FrameElmAnalysis  extends AnalysisModel implements Serializable {
 
 	/**
 	 * Returns the local stiffness matrix for the type of FrameAnalysisModel.

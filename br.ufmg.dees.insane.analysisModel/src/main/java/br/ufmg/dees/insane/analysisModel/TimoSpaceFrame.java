@@ -38,7 +38,7 @@ import br.ufmg.dees.insane.util.pointValues.StringPointValues;
  * @author Marcos Fonseca, Roque Pitangueira
  * @since 31/05/2005
  */
-public class TimoSpaceFrame implements AnalysisModel, Serializable {
+public class TimoSpaceFrame extends AnalysisModel implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
