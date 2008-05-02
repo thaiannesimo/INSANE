@@ -129,7 +129,7 @@ public class AddGraphicDialog extends JFrame {
 	 */
 	public void init() {
 		this.setTitle(bundle.getString("dlgAddGraphicTitle") + " - " + this.intFrame.getPostpModel().getLabel());
-		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane16.gif"));
+		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
 
 		// Sets up the create panel

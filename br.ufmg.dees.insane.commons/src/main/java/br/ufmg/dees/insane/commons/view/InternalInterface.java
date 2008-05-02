@@ -26,13 +26,13 @@
 package br.ufmg.dees.insane.commons.view;
 
 import java.awt.Font;
+import java.awt.Image;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
 import java.util.Observable;
 import java.util.Observer;
 
-import javax.swing.ImageIcon;
 import javax.swing.JInternalFrame;
 import javax.swing.JMenu;
 import javax.swing.JPanel;
@@ -223,8 +223,8 @@ public abstract class InternalInterface extends JInternalFrame implements Action
 	 * Return the ImageIcon to be shown in the title bar.
 	 * @return The ImageIcon to be shown in the title bar
 	 */
-	public ImageIcon getInternalFrameIcon() {
-		ImageIcon ico = new ImageIcon(this.getOwner().getIconImage());
+	public Image getInternalFrameIcon() {
+		Image ico = this.getOwner().getIconImage();
 		return ico;
 	}
 	

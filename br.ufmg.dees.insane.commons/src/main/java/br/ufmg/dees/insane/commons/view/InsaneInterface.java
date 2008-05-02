@@ -164,7 +164,7 @@ public class InsaneInterface extends Interface {
 
 		// Insane.advanceSplashProgress();
 
-		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane16.gif"));
+		Image ico = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane64.gif"));
 		this.setIconImage(ico);
 
 		this.importSettings = new ImportSettings();
@@ -226,7 +226,8 @@ public class InsaneInterface extends Interface {
 	@Override
 	public void addInternalFrame(JInternalFrame intFrame) {
 		super.addInternalFrame(intFrame);
-		intFrame.setFrameIcon(((InsaneInternalInterface) intFrame).getInternalFrameIcon());
+		ImageIcon ico = new ImageIcon(((InsaneInternalInterface) intFrame).getInternalFrameIcon().getScaledInstance(16, 16, Image.SCALE_DEFAULT));
+		intFrame.setFrameIcon(ico);
 	}
 	
 	/** 

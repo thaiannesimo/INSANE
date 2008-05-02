@@ -38,9 +38,9 @@ import java.util.ArrayList;
 import java.util.Locale;
 import java.util.ResourceBundle;
 
+import javax.swing.ImageIcon;
 import javax.swing.JFileChooser;
 import javax.swing.JMenu;
-import javax.swing.JMenuItem;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
@@ -63,10 +63,17 @@ public class InternalNotepad extends InsaneInternalInterface implements ActionLi
 	private static Locale currentLocale;
 
 	private static final JMenu MENU_MAIN = new JMenu();
-	private static final JMenuItem MENU_ITEM_SAVE = new JMenuItem();
-	private static final JMenuItem MENU_ITEM_SELECT_ALL = new JMenuItem();
-	private static final JMenuItem MENU_ITEM_FIND = new JMenuItem();
-	private static final JMenuItem MENU_ITEM_FIND_NEXT = new JMenuItem();
+	private static final CmdMenu MENU_ITEM_EXPORT = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Export16.gif")));
+	private static final CmdMenu MENU_ITEM_SELECT_ALL = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectAllText16.gif")));
+	private static final CmdMenu MENU_ITEM_FIND = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Find16.gif")));
+	private static final CmdMenu MENU_ITEM_FIND_NEXT = new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/FindNext16.gif")));
+	
+	private static final JToolBar TB_MAIN = new JToolBar();
+	private static final CmdButton TB_EXPORT = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Export16.gif")));
+	private static final CmdButton TB_SELECT_ALL = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SelectAllText16.gif")));
+	private static final CmdButton TB_FIND = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Find16.gif")));
+	private static final CmdButton TB_FIND_NEXT = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/FindNext16.gif")));
+	
 	private JPanel panelTextArea;
 	private JTextArea textArea;
 	private JScrollPane scroll;
@@ -146,17 +153,17 @@ public class InternalNotepad extends InsaneInternalInterface implements ActionLi
 	}
 
 	/**
-	 * Saves.
+	 * Export data to a txt file.
 	 */
-	private void save() {
+	private void export() {
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.Commons", InternalNotepad.currentLocale);
 		JFileChooser fileChooser = new JFileChooser();
 		ExtensionFileFilter filter = new ExtensionFileFilter(new String[] { "txt" }, bundle.getString("fcTextFiles"));
 		fileChooser.setFileFilter(filter);
 		boolean validFile = false;
 		while (!validFile) {
-			fileChooser.setDialogTitle(bundle.getString("fcSave"));
-			int retVal = fileChooser.showDialog(this.getOwner(), bundle.getString("fcSave"));
+			fileChooser.setDialogTitle(bundle.getString("fcExport") + " " + bundle.getString("fcTextFiles"));
+			int retVal = fileChooser.showDialog(this.getOwner(), bundle.getString("fcExport"));
 			if (retVal == JFileChooser.APPROVE_OPTION) {
 				// Getting the file name
 				String s = fileChooser.getSelectedFile().getName();
@@ -202,8 +209,7 @@ public class InternalNotepad extends InsaneInternalInterface implements ActionLi
 	private void find() {
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.Commons", InternalNotepad.currentLocale);
 		int search = 0;
-		int x = textArea.getSelectionEnd();
-		String txt = textArea.getText().toLowerCase().substring(x);
+		String txt = textArea.getText().toLowerCase();
 		String path2 = "";
 		if (path == null) {
 			path2 = "";
@@ -211,15 +217,15 @@ public class InternalNotepad extends InsaneInternalInterface implements ActionLi
 			path2 = path;
 		}
 
-		path = JOptionPane.showInputDialog(null, bundle.getString("notepad04") + ":", path2);
+		path = JOptionPane.showInputDialog(null, bundle.getString("notepad03") + ":", path2);
 
 		if (path != null) {
 			path = path.toLowerCase();
 			search = txt.indexOf(path);
 			if (search == -1) {
-				JOptionPane.showMessageDialog(null, bundle.getString("notepad06") + " \"" + path + "\"", bundle.getString("notepad01"), JOptionPane.WARNING_MESSAGE);
+				JOptionPane.showMessageDialog(null, bundle.getString("notepad05") + " \"" + path + "\"", bundle.getString("notepad01"), JOptionPane.WARNING_MESSAGE);
 			} else {
-				textArea.select(x + search, x + search + path.length());
+				textArea.select(search, search + path.length());
 			}
 		}
 	}
@@ -238,7 +244,7 @@ public class InternalNotepad extends InsaneInternalInterface implements ActionLi
 			String txt = textArea.getText().toLowerCase().substring(x);
 			search = txt.indexOf(path);
 			if (search == -1) {
-				JOptionPane.showMessageDialog(null, bundle.getString("notepad06") + " \"" + path + "\"", bundle.getString("notepad01"), JOptionPane.WARNING_MESSAGE);
+				JOptionPane.showMessageDialog(null, bundle.getString("notepad05") + " \"" + path + "\"", bundle.getString("notepad01"), JOptionPane.WARNING_MESSAGE);
 			} else {
 				textArea.select(x + search, x + search + path.length());
 			}
@@ -248,15 +254,16 @@ public class InternalNotepad extends InsaneInternalInterface implements ActionLi
 	/** {@inheritDoc} */
 	@Override
 	public void actionPerformed(ActionEvent e) {
-		if (e.getSource() == MENU_ITEM_SAVE) {
-			this.save();
-		} else if (e.getSource() == MENU_ITEM_SELECT_ALL) {
+		if (e.getSource() == MENU_ITEM_EXPORT || e.getSource() == TB_EXPORT) {
+			this.export();
+		} else if (e.getSource() == MENU_ITEM_SELECT_ALL || e.getSource() == TB_SELECT_ALL) {
 			this.textArea.selectAll();
-		} else if (e.getSource() == MENU_ITEM_FIND) {
+		} else if (e.getSource() == MENU_ITEM_FIND || e.getSource() == TB_FIND) {
 			this.find();
-		} else if (e.getSource() == MENU_ITEM_FIND_NEXT) {
+		} else if (e.getSource() == MENU_ITEM_FIND_NEXT || e.getSource() == TB_FIND_NEXT) {
 			this.findNext(true);
 		}
+		textArea.requestFocus();
 	}
 
 	/**
@@ -296,9 +303,11 @@ public class InternalNotepad extends InsaneInternalInterface implements ActionLi
 	public ArrayList<JMenu> getMenuList() {
 		//Setting Menus
 		ArrayList<JMenu> menus = new ArrayList<JMenu>();
-
-		MENU_ITEM_SAVE.addActionListener(this);
-		MENU_MAIN.add(MENU_ITEM_SAVE);
+		
+		MENU_MAIN.removeAll();
+		
+		MENU_ITEM_EXPORT.addActionListener(this);
+		MENU_MAIN.add(MENU_ITEM_EXPORT);
 
 		MENU_MAIN.addSeparator();
 
@@ -335,6 +344,32 @@ public class InternalNotepad extends InsaneInternalInterface implements ActionLi
 	@Override
 	public ArrayList<JToolBar> getNorthToolBarList() {
 		ArrayList<JToolBar> toolBars = new ArrayList<JToolBar>();
+		
+		TB_MAIN.removeAll();
+		TB_MAIN.setFloatable(true);
+		
+		TB_MAIN.add(TB_EXPORT);
+		TB_EXPORT.removeListeners();
+		TB_EXPORT.addActionListener(this);
+		
+		TB_MAIN.addSeparator();
+		
+		TB_MAIN.add(TB_SELECT_ALL);
+		TB_SELECT_ALL.removeListeners();
+		TB_SELECT_ALL.addActionListener(this);
+		
+		TB_MAIN.addSeparator();
+		
+		TB_MAIN.add(TB_FIND);
+		TB_FIND.removeListeners();
+		TB_FIND.addActionListener(this);
+		
+		TB_MAIN.add(TB_FIND_NEXT);
+		TB_FIND_NEXT.removeListeners();
+		TB_FIND_NEXT.addActionListener(this);
+		
+		toolBars.add(TB_MAIN);
+		
 		return toolBars;
 	}
 
@@ -384,10 +419,15 @@ public class InternalNotepad extends InsaneInternalInterface implements ActionLi
 		this.setTitle(bundle.getString("notepad01") + ": " + this.parentModelTitle);
 
 		MENU_MAIN.setText(bundle.getString("notepad01"));
-		MENU_ITEM_SAVE.setText(bundle.getString("notepad02"));
-		MENU_ITEM_SELECT_ALL.setText(bundle.getString("notepad03"));
-		MENU_ITEM_FIND.setText(bundle.getString("notepad04") + "...");
-		MENU_ITEM_FIND_NEXT.setText(bundle.getString("notepad05"));
+		MENU_ITEM_EXPORT.setText(bundle.getString("fcExport") + " TXT");
+		MENU_ITEM_SELECT_ALL.setText(bundle.getString("notepad02"));
+		MENU_ITEM_FIND.setText(bundle.getString("notepad03") + "...");
+		MENU_ITEM_FIND_NEXT.setText(bundle.getString("notepad04"));
+		
+		TB_EXPORT.setToolTipText(bundle.getString("fcExport") + " TXT");
+		TB_SELECT_ALL.setToolTipText(bundle.getString("notepad02"));
+		TB_FIND.setToolTipText(bundle.getString("notepad03") + "...");
+		TB_FIND_NEXT.setToolTipText(bundle.getString("notepad04"));
 
 	}
 

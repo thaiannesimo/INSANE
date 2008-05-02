@@ -172,6 +172,7 @@ public class Commons_pt extends ListResourceBundle {
 		
 		//File chooser
 		{"fcSave", "Salvar"},
+		{"fcExport", "Exportar"},
 		{"fcTextFiles", "Arquivo Texto"},
 		{"fcFileExists01", "O arquivo"},
 		{"fcFileExists02", "existe.\nDeseja sobrescrev\u00ea-lo?"},
@@ -181,11 +182,10 @@ public class Commons_pt extends ListResourceBundle {
 		
 		//Notepad
 		{"notepad01", "Bloco de Notas"}, 
-		{"notepad02", "Salvar"},
-		{"notepad03", "Selecionar Tudo"},
-		{"notepad04", "Localizar"},
-		{"notepad05", "Localizar Pr\u00f3xima"},
-		{"notepad06", "N\u00e3o foi poss\u00edvel localizar"},
+		{"notepad02", "Selecionar Tudo"},
+		{"notepad03", "Localizar"},
+		{"notepad04", "Localizar Pr\u00f3xima"},
+		{"notepad05", "N\u00e3o foi poss\u00edvel localizar"},
 
 		// END OF LOCALIZED KEY/VALUE PAIRS
 	};
