@@ -200,12 +200,19 @@ public class PlaneFrame extends FrameElmAnalysis {
 
 	/** {@inheritDoc} */
 	@Override
-	public ArrayList<StringPointValues> getDOFLabels(int n) {
-		ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
+	public StringPointValues getDOFLabels() {
 		StringPointValues spv = new StringPointValues();
 		spv.addPointValue("Dx");
 		spv.addPointValue("Dy");
 		spv.addPointValue("Rz");
+		return spv;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public ArrayList<StringPointValues> getDOFLabels(int n) {
+		ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
+		StringPointValues spv = this.getDOFLabels();
 		for (int i = 0; i < n; i++) {
 			al.add(i, spv);
 		}
@@ -226,7 +233,18 @@ public class PlaneFrame extends FrameElmAnalysis {
 		}
 	}
 	
-
+	/** {@inheritDoc} */
+	@Override
+	public boolean containsDOFlabel(String s) {
+		boolean b = false;
+		if (s.trim().equals("Dx") 
+				|| s.trim().equals("Dy")
+				|| s.trim().equals("Rz")) {
+			b = true;
+		}
+		return b;
+	}
+	
 	/** {@inheritDoc} */
 	@Override
 	public int getNumberOfDOF(int n) {

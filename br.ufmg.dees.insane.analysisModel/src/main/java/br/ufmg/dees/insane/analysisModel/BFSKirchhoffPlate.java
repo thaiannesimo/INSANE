@@ -65,13 +65,20 @@ public class BFSKirchhoffPlate extends KirchhoffPlate implements Serializable {
 
 	/** {@inheritDoc} */
 	@Override
-	public ArrayList<StringPointValues> getDOFLabels(int n) {
-		ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
+	public StringPointValues getDOFLabels() {
 		StringPointValues spv = new StringPointValues();
 		spv.addPointValue("Dz");
 		spv.addPointValue("Rx");
 		spv.addPointValue("Ry");
 		spv.addPointValue("Wxy");
+		return spv;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public ArrayList<StringPointValues> getDOFLabels(int n) {
+		ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
+		StringPointValues spv = this.getDOFLabels();
 		for (int i = 0; i < n; i++) {
 			al.add(i, spv);
 		}
@@ -92,6 +99,19 @@ public class BFSKirchhoffPlate extends KirchhoffPlate implements Serializable {
 		} else {
 			return -1;
 		}
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public boolean containsDOFlabel(String s) {
+		boolean b = false;
+		if (s.trim().equals("Dz") 
+				|| s.trim().equals("Rx")
+				|| s.trim().equals("Ry")
+				|| s.trim().equals("Wxy")) {
+			b = true;
+		}
+		return b;
 	}
 	
 	/** {@inheritDoc} */

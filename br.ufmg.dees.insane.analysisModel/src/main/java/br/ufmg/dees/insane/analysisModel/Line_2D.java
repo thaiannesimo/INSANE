@@ -55,17 +55,35 @@ public class Line_2D extends Line {
 	
 	/** {@inheritDoc}*/
 	@Override
-	public ArrayList<StringPointValues> getDOFLabels(int n) {
-		ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
+	public StringPointValues getDOFLabels() {
 		StringPointValues spv = new StringPointValues();
 	    spv.addPointValue("Dx");
 	    spv.addPointValue("Dy");
+
+		return spv;
+	}
+	
+	/** {@inheritDoc}*/
+	@Override
+	public ArrayList<StringPointValues> getDOFLabels(int n) {
+		ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
+		StringPointValues spv = this.getDOFLabels();
 		for (int i = 0; i < n; i++) {
 			al.add(i, spv);
 		}
 		return al;
 	}
 	
+	/** {@inheritDoc} */
+	@Override
+	public boolean containsDOFlabel(String s) {
+		boolean b = false;
+		if (s.trim().equals("Dx") 
+				|| s.trim().equals("Dy")) {
+			b = true;
+		}
+		return b;
+	}
 	
 	/** {@inheritDoc} */
 	@Override

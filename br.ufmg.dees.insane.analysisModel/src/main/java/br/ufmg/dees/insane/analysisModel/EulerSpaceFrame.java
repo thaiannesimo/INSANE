@@ -437,8 +437,7 @@ public class EulerSpaceFrame implements AnalysisModel, Serializable {
 
 	/** {@inheritDoc} */
 	@Override
-	public ArrayList<StringPointValues> getDOFLabels(int n) {
-		ArrayList <StringPointValues> al = new ArrayList<StringPointValues>();
+	public StringPointValues getDOFLabels() {
 		StringPointValues spv = new StringPointValues();
 		spv.addPointValue("Dx");
 		spv.addPointValue("Dy");
@@ -446,6 +445,14 @@ public class EulerSpaceFrame implements AnalysisModel, Serializable {
 		spv.addPointValue("Rx");
 		spv.addPointValue("Ry");
 		spv.addPointValue("Rz");
+		return spv;
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public ArrayList<StringPointValues> getDOFLabels(int n) {
+		ArrayList <StringPointValues> al = new ArrayList<StringPointValues>();
+		StringPointValues spv = this.getDOFLabels();
 		for (int i = 0; i < n; i++) {
 			al.add(i, spv);
 		}
@@ -470,6 +477,21 @@ public class EulerSpaceFrame implements AnalysisModel, Serializable {
 		} else {
 			return -1;
 		}
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public boolean containsDOFlabel(String s) {
+		boolean b = false;
+		if (s.trim().equals("Dx") 
+				|| s.trim().equals("Dy")
+				|| s.trim().equals("Dz")
+				|| s.trim().equals("Rx")
+				|| s.trim().equals("Ry")
+				|| s.trim().equals("Rz")) {
+			b = true;
+		}
+		return b;
 	}
 	
 	/** {@inheritDoc} */
@@ -540,5 +562,4 @@ public class EulerSpaceFrame implements AnalysisModel, Serializable {
 		// TODO Auto-generated method stub
 		return null;
 	}
-	
 }

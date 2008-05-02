@@ -704,7 +704,7 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 		ArrayList<String> keys = new ArrayList<String>();
 		for (int i = 0; i < this.analysisModels.size(); i++) {
 			AnalysisModel anl = this.analysisModels.get(i);
-			StringPointValues dofLabels = anl.getDOFLabels(1).get(0);
+			StringPointValues dofLabels = anl.getDOFLabels();
 			for (int j = 0; j < dofLabels.getSize(); j++) {
 				keys.add(this.probDriver.getStateVariableLabel() + "-" + dofLabels.getPointValue(j));
 				keys.add(this.probDriver.getDualVariableLabel() + "-" + dofLabels.getPointValue(j));
@@ -752,13 +752,13 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 	@Override
 	public void init() {
 		this.initKeys();
-		
+
 		ListIterator<Node> i = nodes.listIterator();
 		while (i.hasNext()) {
 			Node node = i.next();
 			node.clearDOFLables();
 		}
-		
+
 		ListIterator<Element> j = elements.listIterator();
 		while (j.hasNext()) {
 			Element elem = j.next();
@@ -784,6 +784,24 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 	 */
 	public void setCurrentLoadCombination(String currentLoadCombination) {
 		this.currentLoadCombination = currentLoadCombination;
+	}
+
+	/** 
+	 * Checks if an given analysisModel is combinable with the global analysis model.
+	 * @param a The analysis model to be checked.
+	 * @return Returns true if the analysis model is combinable with the global analysis model.
+	 */
+	public boolean isCombinable(AnalysisModel a) {
+		boolean b = false;
+		StringPointValues dofLables = a.getDOFLabels();
+		for (int i = 0; i < dofLables.getSize(); i++) {
+			String dof = dofLables.getStringPointValue(i);
+			b = false;
+			if (this.getGlobalAnalysisModel().containsDOFlabel(dof)) {
+				b = true;
+			}
+		}
+		return b;
 	}
 
 }

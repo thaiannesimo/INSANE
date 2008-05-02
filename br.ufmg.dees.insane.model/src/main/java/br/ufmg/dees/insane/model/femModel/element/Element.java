@@ -572,7 +572,7 @@ public abstract class Element implements java.io.Serializable {
 	 * @return The cartesian nodal displacements matrix.
 	 */
 	public IMatrix getCartesianNodalDisplacementsMatrix() {
-		IMatrix cN = new IMatrix(this.getIncidence().size(), this.getAnalysisModel().getDOFLabels(1).get(0).getSize());
+		IMatrix cN = new IMatrix(this.getIncidence().size(), this.getAnalysisModel().getDOFLabels().getSize());
 		cN.setZero();
 		ListIterator<ElementNode> nds = this.getIncidence().listIterator();
 		int position = 0;
@@ -593,7 +593,7 @@ public abstract class Element implements java.io.Serializable {
 	 */
 	public IVector getCartesianNodalDisplacementsVector() {
 		IVector elmNodeDisp = new IVector(this.getNumberOfDegreesOfFreedom());
-		int ndfPerNode = this.getAnalysisModel().getDOFLabels(1).get(0).getSize();
+		int ndfPerNode = this.getAnalysisModel().getDOFLabels().getSize();
 		ListIterator<ElementNode> nodes = incidence.listIterator();
 		int j = 0;
 		while (nodes.hasNext()) {

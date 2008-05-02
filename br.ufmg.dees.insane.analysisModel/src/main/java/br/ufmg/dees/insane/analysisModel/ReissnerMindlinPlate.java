@@ -437,12 +437,20 @@ public class ReissnerMindlinPlate implements AnalysisModel, Serializable {
 
 	/** {@inheritDoc} */
 	@Override
-	public ArrayList<StringPointValues> getDOFLabels(int n) {
-		ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
+	public StringPointValues getDOFLabels() {
 		StringPointValues spv = new StringPointValues();
 		spv.addPointValue("Dz");
 		spv.addPointValue("Rx");
 		spv.addPointValue("Ry");
+		
+		return spv;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public ArrayList<StringPointValues> getDOFLabels(int n) {
+		ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
+		StringPointValues spv = this.getDOFLabels();
 		for (int i = 0; i < n; i++) {
 			al.add(i, spv);
 		}
@@ -461,6 +469,18 @@ public class ReissnerMindlinPlate implements AnalysisModel, Serializable {
 		} else {
 			return -1;
 		}
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public boolean containsDOFlabel(String s) {
+		boolean b = false;
+		if (s.trim().equals("Dz") 
+				|| s.trim().equals("Rx")
+				|| s.trim().equals("Ry")) {
+			b = true;
+		}
+		return b;
 	}
 	
 	/** {@inheritDoc} */

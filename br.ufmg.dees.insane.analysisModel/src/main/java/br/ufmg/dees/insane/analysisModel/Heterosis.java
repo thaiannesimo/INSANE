@@ -247,12 +247,12 @@ public class Heterosis extends ReissnerMindlinPlate implements Serializable {
 		}
 		return auxCN;
 	}
-
+	
 	/** {@inheritDoc} */
 	@Override
 	public ArrayList<StringPointValues> getDOFLabels(int n) {
 		ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
-		StringPointValues spv1 = new StringPointValues();
+		StringPointValues spv1 = this.getDOFLabels();
 		spv1.addPointValue("Dz");
 		spv1.addPointValue("Rx");
 		spv1.addPointValue("Ry");
@@ -270,8 +270,6 @@ public class Heterosis extends ReissnerMindlinPlate implements Serializable {
 		}
 		return al;
 	}
-	
-	
 	
 	/** {@inheritDoc} */
 	@Override

@@ -196,18 +196,4 @@ public abstract class ParametricElement extends Element {
 		}
 	}
 
-//	/** {@inheritDoc} */
-//	@Override
-//	public IPoint3d toLocal(IPoint3d p) {
-//		//TODO
-//		return p;
-//	}
-//
-//	/** {@inheritDoc} */
-//	@Override
-//	public IPoint3d toGlobal(IPoint3d p) {
-//		//TODO
-//		return p;
-//	}
-
 }

@@ -351,18 +351,23 @@ public interface AnalysisModel {
 
 	/** 
 	 * Returns the labels of this analysis model degrees of freedom.
+	 * @return the labels of this analysis model degrees of freedom.
+	 */
+	public StringPointValues getDOFLabels();
+
+	/** 
+	 * Returns the labels of this analysis model degrees of freedom.
 	 * @param n The number of nodes.
 	 * @return the labels of this analysis model degrees of freedom.
 	 */
 	public ArrayList<StringPointValues> getDOFLabels(int n);
-
+	
 	/** 
 	 * Returns the number of degrees of freedom.
 	 * @param n The number of nodes.
 	 * @return the number of degrees of freedom.
 	 */
 	public int getNumberOfDOF(int n);
-	
 	
 	/** 
 	 * Returns the number of degrees of freedom.
@@ -399,12 +404,18 @@ public interface AnalysisModel {
 	 */
 	public IVector getGreenInternalVariables(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u);
 	
-	
 	/** 
 	 * Returns the Principal Dual Internal Variables.
 	 * @param s The vector containing the dual internal variables.
 	 * @return the Principal Dual Internal Variables. 
 	 */
 	public IVector getPrincipalDualInternalVariables(IVector s);
+	
+	/** 
+	 * Checks if the analysisModel contains a DOF label.
+	 * @param d The dof label to be checked.
+	 * @return Returns true if the analysis model contains the DOf label
+	 */
+	public boolean containsDOFlabel(String d);
 	
 }

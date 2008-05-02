@@ -46,13 +46,13 @@ public class Beam extends FrameElmAnalysis {
 	 */
 	public Beam() {
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public int getDominion() {
 		return 2;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getInternalVariablesOperator(IMatrix d, IMatrix d2, IVector n, IMatrix c) {
@@ -164,17 +164,24 @@ public class Beam extends FrameElmAnalysis {
 
 	/** {@inheritDoc} */
 	@Override
-	public ArrayList<StringPointValues> getDOFLabels(int n) {
-		ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
+	public StringPointValues getDOFLabels() {
 		StringPointValues spv = new StringPointValues();
 		spv.addPointValue("Dy");
 		spv.addPointValue("Rz");
+		return spv;
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public ArrayList<StringPointValues> getDOFLabels(int n) {
+		ArrayList<StringPointValues> al = new ArrayList<StringPointValues>();
+		StringPointValues spv = this.getDOFLabels();
 		for (int i = 0; i < n; i++) {
 			al.add(i, spv);
 		}
 		return al;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public int getDOFindex(String s) {
@@ -186,7 +193,18 @@ public class Beam extends FrameElmAnalysis {
 			return -1;
 		}
 	}
-	
+
+	/** {@inheritDoc} */
+	@Override
+	public boolean containsDOFlabel(String s) {
+		boolean b = false;
+		if (s.trim().equals("Dy") 
+				|| s.trim().equals("Rz")) {
+			b = true;
+		}
+		return b;
+	}
+
 	/** {@inheritDoc} */
 	@Override
 	public int getNumberOfDOF(int n) {
@@ -234,7 +252,6 @@ public class Beam extends FrameElmAnalysis {
 				mat.setElement(i, j, mat.getElement(j, i));
 			}
 		}
-
 		return (mat);
 	}
 
