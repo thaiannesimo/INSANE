@@ -98,9 +98,7 @@ import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegenerationLeukart;
 import br.ufmg.dees.insane.materialMedia.degeneration.MicroplaneDegenerationOzbolt;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
-import br.ufmg.dees.insane.materialMedia.material.BilinearDamage;
 import br.ufmg.dees.insane.materialMedia.material.BilinearPlasticIsotropic;
-import br.ufmg.dees.insane.materialMedia.material.CarreiraIngraffea;
 import br.ufmg.dees.insane.materialMedia.material.Concrete;
 import br.ufmg.dees.insane.materialMedia.material.ConcreteCarreira;
 import br.ufmg.dees.insane.materialMedia.material.ConcreteEC2;
@@ -1124,10 +1122,6 @@ public class PersistenceAsXML implements Persistence, Observer {
 							mat = new Ozbolt();
 						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("Leukart")) {
 							mat = new Leukart();
-						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("BilinearDamage")) {
-							mat = new BilinearDamage();
-						} else if (materialNode.getAttributeValue(new QName(null, "class")).trim().equals("CarreiraIngraffea")) {
-							mat = new CarreiraIngraffea();
 						} else {
 							throw new Exception("Invalid Material Class");
 						}

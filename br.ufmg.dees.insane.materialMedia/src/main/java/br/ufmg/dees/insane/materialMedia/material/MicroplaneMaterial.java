@@ -25,13 +25,22 @@
  */
 package br.ufmg.dees.insane.materialMedia.material;
 
+import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.analysisModel.Axisymmetric;
+import br.ufmg.dees.insane.analysisModel.Line_1D;
+import br.ufmg.dees.insane.analysisModel.Line_2D;
+import br.ufmg.dees.insane.analysisModel.Line_3D;
+import br.ufmg.dees.insane.analysisModel.PlaneStrain;
+import br.ufmg.dees.insane.analysisModel.PlaneStress;
+import br.ufmg.dees.insane.analysisModel.Solid;
+
 /**
  * A class representing MicroplaneMaterial.
  *
  * @author Flavio Fonseca, Roque Pitangueira
  * @since September 2007
  */
-public interface MicroplaneMaterial extends Material {
+public abstract class MicroplaneMaterial extends Material {
 	
 	/* The keys for the Map. */
 	
@@ -86,4 +95,18 @@ public interface MicroplaneMaterial extends Material {
 	/** Parameter that represents the ratio between the uniaxial compressive and tensile strength.*/
 	public static final String RATIO = "ratio";
 	
+	/** {@inheritDoc} */
+	@Override
+	public boolean isCombinable(AnalysisModel a) {
+		if (a instanceof PlaneStress 
+				|| a instanceof PlaneStrain
+				|| a instanceof Axisymmetric
+				|| a instanceof Line_1D
+				|| a instanceof Line_2D
+				|| a instanceof Line_3D
+				|| a instanceof Solid) {
+			return true;
+		}
+		return false;
+	}
 }

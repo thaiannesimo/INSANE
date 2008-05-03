@@ -25,13 +25,17 @@
  */
 package br.ufmg.dees.insane.materialMedia.material;
 
+import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.analysisModel.PlaneStrain;
+import br.ufmg.dees.insane.analysisModel.PlaneStress;
+
 /**
  * A class representing PolarMaterial.
  *
  * @author Flavio Fonseca, Roque Pitangueira
  * @since September 2007
  */
-public interface PolarMaterial {
+public abstract class PolarMaterial extends LinearElasticIsotropic {
 	
 	/* The keys for the Map. */
     /** Proportionality coefficient among strain and stress antisymmetric tensors.*/
@@ -46,4 +50,13 @@ public interface PolarMaterial {
 	/** Characteristic length of the Material to the torsion. */
 	public static final String LENGTH_TORSION = "LENGTH_TORSION";
 	
+	/** {@inheritDoc} */
+	@Override
+	public boolean isCombinable(AnalysisModel a) {
+		if (a instanceof PlaneStress 
+				|| a instanceof PlaneStrain) {
+			return true;
+		}
+		return false;
+	}
 }

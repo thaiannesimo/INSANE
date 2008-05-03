@@ -267,7 +267,7 @@ public class ElementAttributesDialog extends JDialog implements ActionListener {
 		mam.makeAnalysis(meshModel.getGlobalAnalysisModel());
 		globalAnModel = mam.getAnalysisModel();
 		
-		ArrayList<AnalysisModel> combinedAnModelList = globalAnModel.getCombinedAnalysisModel(globalAnModel);
+		ArrayList<AnalysisModel> combinedAnModelList = AnalysisModel.getCombinables(globalAnModel);
     	cmbElemAnalysis = new JComboBox();
     	this.setDimensionComponent(cmbElemAnalysis, dimComboBox);
     	

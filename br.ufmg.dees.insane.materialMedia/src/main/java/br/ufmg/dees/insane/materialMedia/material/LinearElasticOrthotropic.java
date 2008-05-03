@@ -28,6 +28,14 @@ package br.ufmg.dees.insane.materialMedia.material;
 import java.io.Serializable;
 import java.util.HashMap;
 
+import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.analysisModel.Axisymmetric;
+import br.ufmg.dees.insane.analysisModel.Line_1D;
+import br.ufmg.dees.insane.analysisModel.Line_2D;
+import br.ufmg.dees.insane.analysisModel.Line_3D;
+import br.ufmg.dees.insane.analysisModel.PlaneStrain;
+import br.ufmg.dees.insane.analysisModel.PlaneStress;
+import br.ufmg.dees.insane.analysisModel.Solid;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /** 
@@ -35,7 +43,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
  * @author Marcos Fonseca, Flavio Fonseca, Ramon P Silva
  * @since 04/05/2005, last modified September 2007
  */
-public class LinearElasticOrthotropic implements Material, Serializable {
+public class LinearElasticOrthotropic extends Material implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
@@ -379,6 +387,21 @@ public class LinearElasticOrthotropic implements Material, Serializable {
 	@Override
 	public HashMap<String, Double> getMaterialValues() {
 		return materialValues;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public boolean isCombinable(AnalysisModel a) {
+		if (a instanceof PlaneStress 
+				|| a instanceof PlaneStrain
+				|| a instanceof Axisymmetric
+				|| a instanceof Line_1D
+				|| a instanceof Line_2D
+				|| a instanceof Line_3D
+				|| a instanceof Solid) {
+			return true;
+		}
+		return false;
 	}
 	
 }

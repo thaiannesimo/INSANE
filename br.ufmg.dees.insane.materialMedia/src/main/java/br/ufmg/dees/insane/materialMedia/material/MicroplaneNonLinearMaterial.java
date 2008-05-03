@@ -35,7 +35,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
  * @author Jamile Fuina, Roque Pitangueira
  *
  */
-public abstract class MicroplaneNonLinearMaterial implements MicroplaneMaterial, Serializable { 
+public abstract class MicroplaneNonLinearMaterial extends MicroplaneMaterial implements Serializable { 
 	
 	private static final long serialVersionUID = 1L;
 	
@@ -149,6 +149,5 @@ public abstract class MicroplaneNonLinearMaterial implements MicroplaneMaterial,
 	 * @return the initial tangential elasticity module.
 	 */
 	public abstract double getEto();
-
 
 }

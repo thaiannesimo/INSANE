@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.materialMedia.material;
 import java.io.Serializable;
 import java.util.HashMap;
 
+import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /** 
@@ -35,7 +36,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
  * @author Marcos Fonseca, Flavio Fonseca
  * @since 04/05/2005, last modified September 2007
  */
-public class LinearElasticIsotropic implements Material, Serializable {
+public class LinearElasticIsotropic extends Material implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
@@ -262,6 +263,12 @@ public class LinearElasticIsotropic implements Material, Serializable {
 	 */
 	public void setMaterialValues(HashMap<String, Double> materialValues) {
 		this.materialValues = materialValues;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public boolean isCombinable(AnalysisModel a) {
+		return true;
 	}
 	
 }

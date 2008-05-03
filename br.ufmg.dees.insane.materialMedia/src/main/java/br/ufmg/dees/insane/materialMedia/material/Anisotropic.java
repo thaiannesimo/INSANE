@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.materialMedia.material;
 import java.io.Serializable;
 import java.util.HashMap;
 
+import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /**
@@ -37,7 +38,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
  * @since June 2004, last modified September 2007
  */
 
-public class Anisotropic implements Material, Serializable {
+public class Anisotropic extends Material implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
@@ -126,6 +127,13 @@ public class Anisotropic implements Material, Serializable {
 	@Override
 	public HashMap<String, Double> getMaterialValues() {
 		return this.materialValues;
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public boolean isCombinable(AnalysisModel a) {
+		// TODO Auto-generated method stub
+		return false;
 	}
 
 }

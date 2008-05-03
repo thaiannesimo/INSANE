@@ -28,6 +28,9 @@ package br.ufmg.dees.insane.materialMedia.material;
 import java.io.Serializable;
 import java.util.HashMap;
 
+import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.analysisModel.EulerSpaceFrame;
+import br.ufmg.dees.insane.analysisModel.TimoSpaceFrame;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /** 
@@ -35,7 +38,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
  * @author Marcos Fonseca, Flavio Fonseca
  * @since 13/06/2005, last modified September 2007
  */
-public class LinearPlasticIsotropic implements Material, Serializable {
+public class LinearPlasticIsotropic extends Material implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 
@@ -321,4 +324,12 @@ public class LinearPlasticIsotropic implements Material, Serializable {
 		return this.materialValues;
 	}
 	
+	/** {@inheritDoc} */
+	@Override
+	public boolean isCombinable(AnalysisModel a) {
+		if (a instanceof TimoSpaceFrame || a instanceof EulerSpaceFrame) {
+			return true;
+		}
+		return false;
+	}
 }

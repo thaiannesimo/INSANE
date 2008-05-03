@@ -32,7 +32,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
  * @author Jamile Fuina, Flavio Fonseca
  * @since 15/11/2005, last modified September 2007
  */
-public class PolarVonMises extends VonMises implements PolarMaterial {
+public class PolarVonMises extends PolarMaterial {
 
 	private static final long serialVersionUID = 1L;
 
@@ -93,15 +93,15 @@ public class PolarVonMises extends VonMises implements PolarMaterial {
 		pt.setElement(3, 0, (this.getMaterialValues(PolarMaterial.LENGTH_BENDING).doubleValue()));
 		pt.setElement(3, 1, (this.getMaterialValues(PolarMaterial.ALPHA).doubleValue()));
 		pt.setElement(3, 2, (this.getMaterialValues(PolarMaterial.ALPHA).doubleValue()));
-		pt.setElement(3, 3, this.getShearModulus());
+		pt.setElement(3, 3, this.getMaterialValues(VonMises.SHEAR_MODULUS));
 		pt.setElement(4, 0, (this.getMaterialValues(PolarMaterial.ALPHA).doubleValue()));
 		pt.setElement(4, 1, (this.getMaterialValues(PolarMaterial.LENGTH_BENDING).doubleValue()));
 		pt.setElement(4, 2, (this.getMaterialValues(PolarMaterial.ALPHA).doubleValue()));
-		pt.setElement(4, 4, this.getShearModulus());
+		pt.setElement(4, 4, this.getMaterialValues(VonMises.SHEAR_MODULUS));
 		pt.setElement(5, 0, (this.getMaterialValues(PolarMaterial.ALPHA).doubleValue()));
 		pt.setElement(5, 1, (this.getMaterialValues(PolarMaterial.ALPHA).doubleValue()));
 		pt.setElement(5, 2, (this.getMaterialValues(PolarMaterial.LENGTH_BENDING).doubleValue()));
-		pt.setElement(5, 5, this.getShearModulus());
+		pt.setElement(5, 5, this.getMaterialValues(VonMises.SHEAR_MODULUS));
 		return pt;
 	}
 
@@ -130,15 +130,15 @@ public class PolarVonMises extends VonMises implements PolarMaterial {
 		pt.setElement(3, 0, (this.getMaterialValues(PolarMaterial.LENGTH_BENDING).doubleValue()));
 		pt.setElement(3, 1, (this.getMaterialValues(PolarMaterial.ALPHA).doubleValue()));
 		pt.setElement(3, 2, (this.getMaterialValues(PolarMaterial.ALPHA).doubleValue()));
-		pt.setElement(3, 3, this.getShearModulus());
+		pt.setElement(3, 3, this.getMaterialValues(VonMises.SHEAR_MODULUS));
 		pt.setElement(4, 0, (this.getMaterialValues(PolarMaterial.ALPHA).doubleValue()));
 		pt.setElement(4, 1, (this.getMaterialValues(PolarMaterial.LENGTH_BENDING).doubleValue()));
 		pt.setElement(4, 2, (this.getMaterialValues(PolarMaterial.ALPHA).doubleValue()));
-		pt.setElement(4, 4, this.getShearModulus());
+		pt.setElement(4, 4, this.getMaterialValues(VonMises.SHEAR_MODULUS));
 		pt.setElement(5, 0, (this.getMaterialValues(PolarMaterial.ALPHA).doubleValue()));
 		pt.setElement(5, 1, (this.getMaterialValues(PolarMaterial.ALPHA).doubleValue()));
 		pt.setElement(5, 2, (this.getMaterialValues(PolarMaterial.LENGTH_BENDING).doubleValue()));
-		pt.setElement(5, 5, this.getShearModulus());
+		pt.setElement(5, 5, this.getMaterialValues(VonMises.SHEAR_MODULUS));
 		return pt;
 	}
 

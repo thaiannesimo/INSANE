@@ -35,7 +35,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
  * @author Marcos Fonseca, Flavio Fonseca
  * @since 04/05/2005, last modified September 2007
  */
-public class ConcreteNB1 implements Concrete, Serializable {
+public class ConcreteNB1 extends Concrete implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 

@@ -42,7 +42,6 @@ import br.ufmg.dees.insane.analysisModel.PolarPlaneStress;
 import br.ufmg.dees.insane.analysisModel.ReissnerMindlinPlate;
 import br.ufmg.dees.insane.analysisModel.Solid;
 import br.ufmg.dees.insane.analysisModel.TimoSpaceFrame;
-import br.ufmg.dees.insane.materialMedia.material.BilinearDamage;
 import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.LinearElasticOrthotropic;
 import br.ufmg.dees.insane.materialMedia.material.Material;
@@ -126,7 +125,7 @@ public class LinearElasticConstModel extends ConstitutiveModel implements Serial
 	/** {@inheritDoc} */
 	@Override
 	public void check(Material mat) throws MaterialNotValid {
-		if (!(mat instanceof LinearElasticIsotropic || mat instanceof LinearElasticOrthotropic || mat instanceof BilinearDamage || mat instanceof PolarLinearElasticIsotropic)) {
+		if (!(mat instanceof LinearElasticIsotropic || mat instanceof LinearElasticOrthotropic || mat instanceof PolarLinearElasticIsotropic)) {
 			throw new MaterialNotValid(this.getLabel() + " and " + mat.getClass());
 		}
 	}

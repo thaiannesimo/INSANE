@@ -31,7 +31,6 @@ import java.util.HashMap;
 import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
 import br.ufmg.dees.insane.materialMedia.material.BilinearPlasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.ConcreteCarreira;
-import br.ufmg.dees.insane.materialMedia.material.ConcreteCohesiveCrack;
 import br.ufmg.dees.insane.materialMedia.material.ConcreteEC2;
 import br.ufmg.dees.insane.materialMedia.material.ConcreteIzzudin2002;
 import br.ufmg.dees.insane.materialMedia.material.ConcreteNB1;
@@ -136,8 +135,7 @@ public class OnePointConstModel extends ConstitutiveModel implements Serializabl
 				|| mat instanceof ConcreteSun1993
 				|| mat instanceof ConcreteCarreira
 				|| mat instanceof ConcreteEC2
-				|| mat instanceof ConcreteNB1
-				|| mat instanceof ConcreteCohesiveCrack)) {
+				|| mat instanceof ConcreteNB1)) {
 			throw new MaterialNotValid(this.getLabel() + " and " + mat.getClass());
 		}
 

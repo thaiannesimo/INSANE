@@ -25,13 +25,17 @@
  */
 package br.ufmg.dees.insane.materialMedia.material;
 
+import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.analysisModel.EulerSpaceFrame;
+import br.ufmg.dees.insane.analysisModel.TimoSpaceFrame;
+
 /**
  * A class representing MicroplaneMaterial.
  *
  * @author Flavio Fonseca, Roque Pitangueira
  * @since September 2007
  */
-public interface Concrete extends Material {
+public abstract class Concrete extends Material {
 	
 	/* The keys for the Map. */
 	
@@ -82,5 +86,13 @@ public interface Concrete extends Material {
 	
 	/** The Et of this Material.*/
     public static final String E_T = "et";
-		
+	
+    /** {@inheritDoc} */
+	@Override
+	public boolean isCombinable(AnalysisModel a) {
+		if (a instanceof TimoSpaceFrame || a instanceof EulerSpaceFrame) {
+			return true;
+		}
+		return false;
+	}
 }

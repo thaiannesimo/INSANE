@@ -361,21 +361,21 @@ public abstract class AnalysisModel {
 	 * @return the labels of this analysis model degrees of freedom.
 	 */
 	public abstract ArrayList<StringPointValues> getDOFLabels(int n);
-	
+
 	/** 
 	 * Returns the number of degrees of freedom.
 	 * @param n The number of nodes.
 	 * @return the number of degrees of freedom.
 	 */
 	public abstract int getNumberOfDOF(int n);
-	
+
 	/** 
 	 * Returns the number of degrees of freedom.
 	 * @param s The DOF label string.
 	 * @return the index of the DOF label.
 	 */
 	public abstract int getDOFindex(String s);
-	
+
 	/** 
 	 * Returns the P matrix used to calculate J2 and the gradient of yield surface w.r.t. the stress components in associative plasticity. 
 	 * @return The P matrix used to calculate J2 and the gradient of yield surface w.r.t. the stress components in associative plasticity. 
@@ -392,7 +392,7 @@ public abstract class AnalysisModel {
 	 * @return the Almansi Internal Variables 
 	 */
 	public abstract IVector getAlmansiInternalVariables(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u);
-	
+
 	/** 
 	 * Returns the Almansi Internal Variables.
 	 * @param d The matrix containing derivates of the shape functions.
@@ -403,27 +403,27 @@ public abstract class AnalysisModel {
 	 * @return the Almansi Internal Variables 
 	 */
 	public abstract IVector getGreenInternalVariables(IMatrix d, IMatrix d2, IVector n, IMatrix c, IMatrix u);
-	
+
 	/** 
 	 * Returns the Principal Dual Internal Variables.
 	 * @param s The vector containing the dual internal variables.
 	 * @return the Principal Dual Internal Variables. 
 	 */
 	public abstract IVector getPrincipalDualInternalVariables(IVector s);
-	
+
 	/** 
 	 * Checks if the analysisModel contains a DOF label.
 	 * @param d The dof label to be checked.
 	 * @return Returns true if the analysis model contains the DOf label
 	 */
 	public abstract boolean containsDOFlabel(String d);
-	
+
 	/** 
 	 * Checks if an given analysisModel is combinable with this analysis model.
 	 * @param a The analysis model to be checked.
 	 * @return Returns true if the analysis model is combinable with this analysis model.
 	 */
-	public boolean isCombinable(AnalysisModel a) {
+	public  boolean isCombinable(AnalysisModel a) {
 		boolean b = false;
 		StringPointValues dofLables = a.getDOFLabels();
 		for (int i = 0; i < dofLables.getSize(); i++) {
@@ -435,15 +435,15 @@ public abstract class AnalysisModel {
 		}
 		return b;
 	}
-	
+
 	/**
 	 * Generates a list of the analyis models that combine with a given analysis model.
 	 * @param am The given analysis model
 	 * @return An array with the analysis models that combine with the given analysis model
 	 */
-	public ArrayList<AnalysisModel> getCombinedAnalysisModel(AnalysisModel am) {
+	public static ArrayList<AnalysisModel> getCombinables(AnalysisModel am) {
 		ArrayList<AnalysisModel> amModelList  = new ArrayList<AnalysisModel>();
-		ArrayList<AnalysisModel> all = AnalysisModel.getInstanciableAnalisysModels();
+		ArrayList<AnalysisModel> all = AnalysisModel.getInstanciables();
 		for (int i = 0; i < all.size(); i++) {
 			AnalysisModel a = all.get(i);
 			if (am.isCombinable(a)) {
@@ -457,7 +457,7 @@ public abstract class AnalysisModel {
 	 * Returns a list with all instanciable analysis models.
 	 * @return A list with all instanciable analysis models.
 	 */
-	public  static ArrayList<AnalysisModel> getInstanciableAnalisysModels() {
+	public static ArrayList<AnalysisModel> getInstanciables() {
 		ArrayList<AnalysisModel> iams = new ArrayList<AnalysisModel>();
 		iams.add(new Axisymmetric());
 		iams.add(new Beam());
@@ -484,5 +484,20 @@ public abstract class AnalysisModel {
 		iams.add(new TimoSpaceFrame());
 		return iams;
 	}
-	
+
+	/**
+	 * Creates a instance of AnalysisModel according with its label.
+	 * @param am The string label of the analysis model to be created
+	 * @return A instance of AnalysisModel according with its label
+	 */
+	public static AnalysisModel createInstance(String am) {
+		ArrayList<AnalysisModel> all = AnalysisModel.getInstanciables();
+		for (int i = 0; i < all.size(); i++) {
+			AnalysisModel a = all.get(i);
+			if (a.getLabel().equals(am.trim())) {
+				return a;
+			}
+		}
+		return null;
+	}
 }
