@@ -420,17 +420,19 @@ public abstract class AnalysisModel {
 
 	/** 
 	 * Checks if an given analysisModel is combinable with this analysis model.
-	 * @param a The analysis model to be checked.
+	 * @param am The analysis model to be checked.
 	 * @return Returns true if the analysis model is combinable with this analysis model.
 	 */
-	public  boolean isCombinable(AnalysisModel a) {
+	public  boolean isCombinable(AnalysisModel am) {
 		boolean b = false;
-		StringPointValues dofLables = a.getDOFLabels();
+		StringPointValues dofLables = this.getDOFLabels();
 		for (int i = 0; i < dofLables.getSize(); i++) {
 			String dof = dofLables.getStringPointValue(i);
 			b = false;
-			if (this.containsDOFlabel(dof)) {
+			if (am.containsDOFlabel(dof)) {
 				b = true;
+			} else {
+				return false;
 			}
 		}
 		return b;
@@ -444,9 +446,10 @@ public abstract class AnalysisModel {
 	public static ArrayList<AnalysisModel> getCombinables(AnalysisModel am) {
 		ArrayList<AnalysisModel> amModelList  = new ArrayList<AnalysisModel>();
 		ArrayList<AnalysisModel> all = AnalysisModel.getInstanciables();
+		amModelList.add(am); //the fist one is the AnalysisModel am
 		for (int i = 0; i < all.size(); i++) {
 			AnalysisModel a = all.get(i);
-			if (am.isCombinable(a)) {
+			if (a.isCombinable(am) && !(a.getLabel().equals(am.getLabel()))) {
 				amModelList.add(a);
 			}
 		}

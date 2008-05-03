@@ -27,6 +27,7 @@ package br.ufmg.dees.insane.model.femModel.element;
 
 import java.util.ArrayList;
 
+import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.Representation;
@@ -119,4 +120,13 @@ public class Hexahedral extends ParametricElement {
 		return values;
 	}
 
+	/** {@inheritDoc} */
+	@Override
+	public boolean isCombinable(AnalysisModel am) {
+		if (am instanceof br.ufmg.dees.insane.analysisModel.Solid) {
+			return true;
+		}
+		return false;
+	} 
+	
 }

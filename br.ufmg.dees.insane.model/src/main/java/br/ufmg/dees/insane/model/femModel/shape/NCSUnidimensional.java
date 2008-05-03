@@ -44,7 +44,7 @@ import br.ufmg.dees.insane.util.numericalIntegration.IntegrationPoint;
  * @since September 2007
  *
  */
-public abstract class NCSUnidimensional implements NaturalCoordsShape, Serializable  {
+public abstract class NCSUnidimensional extends NaturalCoordsShape implements Serializable  {
 
 	/** {@inheritDoc} */
 	@Override

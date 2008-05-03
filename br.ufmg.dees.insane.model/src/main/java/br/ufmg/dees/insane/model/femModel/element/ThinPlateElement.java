@@ -28,6 +28,8 @@ package br.ufmg.dees.insane.model.femModel.element;
 import java.util.ArrayList;
 import java.util.ListIterator;
 
+import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.analysisModel.KirchhoffPlate;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.Representation;
@@ -205,5 +207,14 @@ public class ThinPlateElement extends Element {
 		prop[4] = this.getDampingFactor();
 		return prop;
 	}
-
+	
+	/** {@inheritDoc} */
+	@Override
+	public boolean isCombinable(AnalysisModel am) {
+		if (am instanceof KirchhoffPlate) {
+			return true;
+		}
+		return false;
+	} 
+	
 }

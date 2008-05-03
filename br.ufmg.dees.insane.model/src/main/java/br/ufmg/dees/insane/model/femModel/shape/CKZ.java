@@ -27,6 +27,8 @@ package br.ufmg.dees.insane.model.femModel.shape;
 
 import java.io.Serializable;
 
+import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.analysisModel.CKZKirchhoffPlate;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
@@ -260,4 +262,12 @@ public class CKZ extends NCSTriangular implements Serializable  {
 		return 3;
 	}
 	
+	/** {@inheritDoc} */
+	@Override
+	public boolean isCombinable(AnalysisModel am) {
+		if (am instanceof CKZKirchhoffPlate) {
+			return true;
+		}
+		return false;
+	} 
 }

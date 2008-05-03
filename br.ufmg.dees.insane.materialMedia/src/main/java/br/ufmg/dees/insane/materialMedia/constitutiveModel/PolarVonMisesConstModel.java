@@ -154,12 +154,20 @@ public class PolarVonMisesConstModel extends ConstitutiveModel implements Serial
 	/** {@inheritDoc} */
 	@Override
 	public void check(AnalysisModel am) throws AnalysisModelNotValid {
-		if (!(am instanceof PolarPlaneStrain || am instanceof PolarPlaneStress)) {
+		if (!(this.isCombinable(am))) {
 			throw new AnalysisModelNotValid(this.getLabel() + " and " + am.getLabel());
 		}
-
 	}
 
+	/** {@inheritDoc} */
+	@Override
+	public boolean isCombinable(AnalysisModel am) {
+		if (am instanceof PolarPlaneStrain 
+				|| am instanceof PolarPlaneStress) {
+			return true;
+		}
+		return false;
+	}
 	
 	/** {@inheritDoc} */
 	@Override

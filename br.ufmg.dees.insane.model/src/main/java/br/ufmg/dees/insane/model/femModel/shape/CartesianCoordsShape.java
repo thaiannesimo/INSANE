@@ -37,7 +37,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  * @since September 2003, last modified August 2007
  */
 
-public interface CartesianCoordsShape extends Shape {
+public abstract class CartesianCoordsShape extends Shape {
 
 	/** 
 	 * Returns the IVector containing the values of shape function evalueted in provided points.
@@ -78,7 +78,7 @@ public interface CartesianCoordsShape extends Shape {
 	 * @param b An IPoint3d containing the cartesian coordinates of the final limit of integration.
 	 * @param cN The matrix containing nodal coordinates in cartesian system.
 	 */
-	public IVector getIntegratedShapeFunction(IPoint3d a, IPoint3d b, IMatrix cN);
+	public abstract IVector getIntegratedShapeFunction(IPoint3d a, IPoint3d b, IMatrix cN);
 
 	/** 
 	 * Returns the integrated shape function multiplied by x for this type of Shape, evaluated for the specified length and limits of integration.
@@ -87,6 +87,6 @@ public interface CartesianCoordsShape extends Shape {
 	 * @param b An IPoint3d containing the cartesian coordinates of the final limit of integration.
 	 * @param cN The matrix containing nodal coordinates in cartesian system.
 	 */
-	public IVector getIntegratedShapeFunctionTimesX(IPoint3d a, IPoint3d b, IMatrix cN);
+	public abstract IVector getIntegratedShapeFunctionTimesX(IPoint3d a, IPoint3d b, IMatrix cN);
 
 }

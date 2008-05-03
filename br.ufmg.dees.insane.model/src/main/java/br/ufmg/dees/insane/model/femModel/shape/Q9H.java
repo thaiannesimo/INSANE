@@ -27,6 +27,8 @@ package br.ufmg.dees.insane.model.femModel.shape;
 
 import java.io.Serializable;
 
+import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.analysisModel.ReissnerMindlinPlate;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
@@ -218,4 +220,12 @@ public class Q9H extends Q9  implements Serializable {
 		return "Q9H";
 	}
 
+	/** {@inheritDoc} */
+	@Override
+	public boolean isCombinable(AnalysisModel am) {
+		if (am instanceof ReissnerMindlinPlate) {
+			return true;
+		}
+		return false;
+	} 
 }

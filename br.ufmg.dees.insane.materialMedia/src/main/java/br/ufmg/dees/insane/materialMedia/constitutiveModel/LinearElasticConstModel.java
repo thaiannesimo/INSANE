@@ -29,19 +29,6 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.analysisModel.Axisymmetric;
-import br.ufmg.dees.insane.analysisModel.EulerSpaceFrame;
-import br.ufmg.dees.insane.analysisModel.FrameElmAnalysis;
-import br.ufmg.dees.insane.analysisModel.Heterosis;
-import br.ufmg.dees.insane.analysisModel.KirchhoffPlate;
-import br.ufmg.dees.insane.analysisModel.Line;
-import br.ufmg.dees.insane.analysisModel.PlaneStrain;
-import br.ufmg.dees.insane.analysisModel.PlaneStress;
-import br.ufmg.dees.insane.analysisModel.PolarPlaneStrain;
-import br.ufmg.dees.insane.analysisModel.PolarPlaneStress;
-import br.ufmg.dees.insane.analysisModel.ReissnerMindlinPlate;
-import br.ufmg.dees.insane.analysisModel.Solid;
-import br.ufmg.dees.insane.analysisModel.TimoSpaceFrame;
 import br.ufmg.dees.insane.materialMedia.material.LinearElasticIsotropic;
 import br.ufmg.dees.insane.materialMedia.material.LinearElasticOrthotropic;
 import br.ufmg.dees.insane.materialMedia.material.Material;
@@ -104,23 +91,16 @@ public class LinearElasticConstModel extends ConstitutiveModel implements Serial
 	/** {@inheritDoc} */
 	@Override
 	public void check(AnalysisModel am) throws AnalysisModelNotValid {
-		if (!(am instanceof PlaneStrain
-				|| am instanceof PlaneStress
-				|| am instanceof Axisymmetric            
-				|| am instanceof Solid
-				|| am instanceof ReissnerMindlinPlate
-				|| am instanceof Heterosis
-				|| am instanceof KirchhoffPlate
-				|| am instanceof PolarPlaneStrain
-				|| am instanceof PolarPlaneStress
-				|| am instanceof FrameElmAnalysis
-				|| am instanceof Line
-				|| am instanceof TimoSpaceFrame
-				|| am instanceof EulerSpaceFrame)) {
+		if (!(this.isCombinable(am))) {
 			throw new AnalysisModelNotValid(this.getLabel() + " and " + am.getLabel());
 		}
 	}
 	
+	/** {@inheritDoc} */
+	@Override
+	public boolean isCombinable(AnalysisModel am) {
+		return true;
+	}
 
 	/** {@inheritDoc} */
 	@Override

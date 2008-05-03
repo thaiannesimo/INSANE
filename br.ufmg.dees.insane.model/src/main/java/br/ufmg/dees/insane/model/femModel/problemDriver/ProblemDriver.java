@@ -25,6 +25,9 @@
  */
 package br.ufmg.dees.insane.model.femModel.problemDriver;
 
+import java.util.ArrayList;
+
+import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
@@ -36,21 +39,42 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  * @author Luciana Camara, Roque Pitangueira, Flavio Fonseca
  * @since May 2005
  */
-public interface ProblemDriver {
+public abstract class ProblemDriver {
 
+	/** The label of this ProblemDriver. */
+	private String label;
+	
+	/**
+	 * Returns the label of this ProblemDriver.
+	 * 
+	 * @return The label of this ProblemDriver.
+	 */
+	public String getLabel() {
+		return (label);
+	}
+
+	/**
+	 * Sets the label of this ProblemDriver.
+	 * 
+	 * @param a The label of this ProblemDriver.
+	 */
+	public void setLabel(String a) {
+		label = a;
+	}
+	
 	/** 
 	 * Mounts the problem equation's matrix A.
 	 * @param e The element for which the matrix will be mounted
 	 * @return a matrix with the A values
 	 */
-	public IMatrix getA(Element e);
+	public abstract IMatrix getA(Element e);
 
 	/** 
 	 * Mounts the problem equation's matrix B.
 	 * @param e The element for which the matrix will be mounted
 	 * @return a matrix with the B values
 	 */
-	public IMatrix getB(Element e);
+	public abstract IMatrix getB(Element e);
 
 	/** 
 	 * Mounts the problem equation's matrix C.
@@ -58,14 +82,14 @@ public interface ProblemDriver {
 	 * @return a matrix with the C values
 	 * @throws Exception An Exception can be thrown
 	 */
-	public IMatrix getC(Element e) throws Exception;
+	public abstract IMatrix getC(Element e) throws Exception;
 
 	/** 
 	 * Mounts the problem equation's matrix R.
 	 * @param e The element for which the matrix will be mounted
 	 * @return a matrix with the R values
 	 */
-	public IVector getE(Element e);
+	public abstract IVector getE(Element e);
 
 	/** 
 	 * Mounts the problem equation's matrix F.
@@ -73,21 +97,21 @@ public interface ProblemDriver {
 	 * @param e The element for which the matrix will be mounted
 	 * @throws Exception An Exception can be thrown
 	 */
-	public IVector getF(Element e) throws Exception;
+	public abstract IVector getF(Element e) throws Exception;
 
 	/** 
 	 * Mounts the problem equation's incremental matrix A.
 	 * @param e The element for which the matrix will be mounted
 	 * @return a matrix with the A values
 	 */
-	public IMatrix getIncrementalA(Element e);
+	public abstract IMatrix getIncrementalA(Element e);
 
 	/** 
 	 * Mounts the problem equation's incremental matrix B.
 	 * @param e The element for which the matrix will be mounted
 	 * @return a matrix with the B values
 	 */
-	public IMatrix getIncrementalB(Element e);
+	public abstract IMatrix getIncrementalB(Element e);
 
 	/** 
 	 * Mounts the problem equation's incremental matrix C.
@@ -95,21 +119,21 @@ public interface ProblemDriver {
 	 * @return a matrix with the C values
 	 * @throws Exception An Exception can be thrown
 	 */  
-	public IMatrix getIncrementalC(Element e) throws Exception;
+	public abstract IMatrix getIncrementalC(Element e) throws Exception;
 
 	/** 
 	 * Mounts the problem equation's total matrix A.
 	 * @param e The element for which the matrix will be mounted
 	 * @return a matrix with the A values
 	 */  
-	public IMatrix getTotalA(Element e);
+	public abstract IMatrix getTotalA(Element e);
 
 	/** 
 	 * Mounts the problem equation's total matrix B.
 	 * @param e The element for which the matrix will be mounted
 	 * @return a matrix with the B values
 	 */
-	public IMatrix getTotalB(Element e);
+	public abstract IMatrix getTotalB(Element e);
 
 	/** 
 	 * Mounts the problem equation's total matrix C.
@@ -117,78 +141,137 @@ public interface ProblemDriver {
 	 * @return a matrix with the C values
 	 * @throws Exception An Exception can be thrown
 	 */
-	public IMatrix getTotalC(Element e) throws Exception;
+	public abstract IMatrix getTotalC(Element e) throws Exception;
 
 	/** 
 	 * A method to obtain a descritive text for the state variable.
 	 * @return a String with the State Variable
 	 */
-	public String getStateVariableLabel();
+	public abstract String getStateVariableLabel();
 
 	/** 
 	 * A method to obtain a descritive text for the derived state variable.
 	 * @return a String with the Derived State Variable
 	 */
-	public String getDerivedStateVariableLabel();
+	public abstract String getDerivedStateVariableLabel();
 
 	/** 
 	 * A method to obtain a descritive text for the second derived state variable.
 	 * @return a String with the Second Derived State Variable
 	 */
-	public String getSecondDerivedStateVariableLabel();
+	public abstract String getSecondDerivedStateVariableLabel();
 
 	/** 
 	 * A method to obtain a descritive text for the dual variable.
 	 * @return a String with the Dual Variable
 	 */
-	public String getDualVariableLabel();
+	public abstract String getDualVariableLabel();
 
 	/** 
 	 * A method to obtain a descritive text for the internal variable.
 	 * @return a String with the internal Variable
 	 */
-	public String getInternalVariableLabel();
+	public abstract String getInternalVariableLabel();
 
 	/** 
 	 * A method to obtain a descritive text for the internal dual variable.
 	 * @return a String with the internal dual Variable
 	 */
-	public String getInternalDualVariableLabel();
+	public abstract String getInternalDualVariableLabel();
 
 	/** 
 	 * A method to obtain a descritive text for the material point internal variable.
 	 * @return a String with the material point internal Variable
 	 */
-	public String getMPInternalVariableLabel();
+	public abstract String getMPInternalVariableLabel();
 
 	/** 
 	 * A method to obtain a descritive text for the material point internal dual variable.
 	 * @return a String with the material point internal dual Variable
 	 */
-	public String getMPInternalDualVariableLabel();
+	public abstract String getMPInternalDualVariableLabel();
 
 	/** 
 	 * A method to obtain a descritive text for the unknown dual variable.
 	 * @return a String with the unknown dual state variable
 	 */
-	public String getUnknownDualVariableLabel();
+	public abstract String getUnknownDualVariableLabel();
 	
 	/** 
 	 * A method to obtain a descritive text for the coefficient A.
 	 * @return a String with the coefficient A
 	 */
-	public String getCoefficientALabel();
+	public abstract String getCoefficientALabel();
 	
 	/** 
 	 * A method to obtain a descritive text for the coefficient B.
 	 * @return a String with the coefficient B
 	 */
-	public String getCoefficientBLabel();
+	public abstract String getCoefficientBLabel();
 	
 	/** 
 	 * A method to obtain a descritive text for the coefficient C.
 	 * @return a String with the coefficient C
 	 */
-	public String getCoefficientCLabel();
+	public abstract String getCoefficientCLabel();
 	
+	/** 
+	 * Checks if an given analysisModel is combinable with this problem driver.
+	 * @param a The analysis model to be checked.
+	 * @return Returns true if the analysis model is combinable with this problem driver.
+	 */
+	public abstract boolean isCombinable(AnalysisModel a);
+
+	/**
+	 * Generates a list of the problem drivers that combine with a given analysis model.
+	 * @param am The given analysis model
+	 * @return An array with the problem drivers that combine with the given problem drivers
+	 */
+	public static ArrayList<Element> getCombinables(AnalysisModel am) {
+		ArrayList<Element> elementList  = new ArrayList<Element>();
+		ArrayList<Element> all =  Element.getInstanciables();
+		for (int i = 0; i < all.size(); i++) {
+			Element e = all.get(i);
+			if (e.isCombinable(am)) {
+				elementList.add(e);
+			}
+		}
+		return elementList;
+	}
+
+	/**
+	 * Returns a list with all instanciable problem drivers.
+	 * @return A list with all instanciable problem drivers.
+	 */
+	public static ArrayList<ProblemDriver> getInstanciables() {
+		ArrayList<ProblemDriver> ipds = new ArrayList<ProblemDriver>();
+		ipds.add(new FluidFlow());
+		ipds.add(new Frame());
+		ipds.add(new FrameGeometricallyNonLinear());
+		ipds.add(new GeometricallyNonLinearTL());
+		ipds.add(new GeometricallyNonLinearUL());
+		ipds.add(new KirchhoffThinPlate());
+		ipds.add(new NonLinearHeatTransfer());
+		ipds.add(new Parametric());
+		ipds.add(new PhysicallyNonLinear());
+		ipds.add(new ReissnerMindlinThinPlate());	
+		return ipds;
+	}
+
+	/**
+	 * Creates a instance of ProblemDriver according with its label.
+	 * @param s The string label of the ProblemDriver to be created
+	 * @return A instance of ProblemDriver according with its label
+	 */
+	public static ProblemDriver createInstance(String s) {
+		ArrayList<ProblemDriver> all = ProblemDriver.getInstanciables();
+		for (int i = 0; i < all.size(); i++) {
+			ProblemDriver pd = all.get(i);
+			if (pd.getLabel().equals(s.trim())) {
+				return pd;
+			}
+		}
+		return null;
+	}
+
 }

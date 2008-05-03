@@ -29,6 +29,7 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.ListIterator;
 
+import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
 import br.ufmg.dees.insane.util.geometricProperties.DomainDiscretizedGeometricProperties;
@@ -298,4 +299,58 @@ public abstract class Degeneration implements Serializable {
 	public void setStepConvergenceTrue() {
 	}
 	
+	/** 
+	 * Checks if an given analysisModel is combinable with this constitutive model.
+	 * @param a The analysis model to be checked.
+	 * @return Returns true if the analysis model is combinable with this constitutive model.
+	 */
+	public abstract boolean isCombinable(AnalysisModel a);
+
+	/**
+	 * Generates a list of the constitutive models that combine with a given analysis model.
+	 * @param am The given analysis model
+	 * @return An array with the constitutive models that combine with the given analysis model
+	 */
+	public static ArrayList<Degeneration> getCombinables(AnalysisModel am) {
+		ArrayList<Degeneration> degenerationModelList  = new ArrayList<Degeneration>();
+		ArrayList<Degeneration> all =  Degeneration.getInstanciables();
+		for (int i = 0; i < all.size(); i++) {
+			Degeneration dg = all.get(i);
+			if (dg.isCombinable(am)) {
+				degenerationModelList.add(dg);
+			}
+		}
+		return degenerationModelList;
+	}
+
+	/**
+	 * Returns a list with all instanciable constitutive models.
+	 * @return A list with all instanciable constitutive models.
+	 */
+	public static ArrayList<Degeneration> getInstanciables() {
+		ArrayList<Degeneration> idgs = new ArrayList<Degeneration>();
+		idgs.add(new CrossSection());
+		idgs.add(new MicroplaneDegenerationLeukart());
+		idgs.add(new MicroplaneDegenerationOzbolt());
+		idgs.add(new PrescribedDegeneration());
+		idgs.add(new Solid());
+		idgs.add(new Thickness());
+		return idgs;
+	}
+
+	/**
+	 * Creates a instance of ConstitutiveModel according with its label.
+	 * @param s The string label of the constitutive model to be created
+	 * @return A instance of ConstitutiveModel according with its label
+	 */
+	public static Degeneration createInstance(String s) {
+		ArrayList<Degeneration> all = Degeneration.getInstanciables();
+		for (int i = 0; i < all.size(); i++) {
+			Degeneration d = all.get(i);
+			if (d.getLabel().equals(s.trim())) {
+				return d;
+			}
+		}
+		return null;
+	}
 }

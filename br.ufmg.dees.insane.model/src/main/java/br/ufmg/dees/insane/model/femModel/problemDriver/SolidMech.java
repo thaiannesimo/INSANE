@@ -32,7 +32,7 @@ import java.io.Serializable;
  * @author Flavio Fonseca, Roque Pitangueira
  * @since September 2007
  */
-public abstract class SolidMech implements ProblemDriver, Serializable {
+public abstract class SolidMech extends ProblemDriver implements Serializable {
 	
 	/** {@inheritDoc} */
 	@Override

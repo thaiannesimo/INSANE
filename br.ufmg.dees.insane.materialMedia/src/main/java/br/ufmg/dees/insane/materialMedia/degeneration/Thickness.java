@@ -28,6 +28,12 @@ package br.ufmg.dees.insane.materialMedia.degeneration;
 import java.util.HashMap;
 import java.util.ListIterator;
 
+import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.analysisModel.KirchhoffPlate;
+import br.ufmg.dees.insane.analysisModel.PlaneStrain;
+import br.ufmg.dees.insane.analysisModel.PlaneStress;
+import br.ufmg.dees.insane.analysisModel.PolarPlane;
+import br.ufmg.dees.insane.analysisModel.ReissnerMindlinPlate;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.OnePointConstModel;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -127,6 +133,18 @@ public class Thickness extends Degeneration {
 			MaterialPoint mp = mps.next();
 			mp.init();
 		}
+	}
+
+	/** {@inheritDoc} */
+	public boolean isCombinable(AnalysisModel am) {
+		if (am instanceof PlaneStrain 
+			|| am instanceof PlaneStress 
+			|| am instanceof ReissnerMindlinPlate
+			|| am instanceof KirchhoffPlate
+			|| am instanceof PolarPlane) {
+			return true;
+		}
+		return false;
 	}
 
 }

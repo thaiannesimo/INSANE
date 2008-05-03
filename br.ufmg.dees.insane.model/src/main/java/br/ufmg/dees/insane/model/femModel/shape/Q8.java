@@ -27,6 +27,10 @@ package br.ufmg.dees.insane.model.femModel.shape;
 
 import java.io.Serializable;
 
+import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.analysisModel.Plane;
+import br.ufmg.dees.insane.analysisModel.PolarPlane;
+import br.ufmg.dees.insane.analysisModel.ReissnerMindlinPlate;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
@@ -188,5 +192,16 @@ public class Q8 extends NCSQuadrilateral implements Serializable {
 	public int getNumberOfNodes() {
 		return 8;
 	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public boolean isCombinable(AnalysisModel am) {
+		if (am instanceof Plane
+				|| am instanceof PolarPlane
+				|| am instanceof ReissnerMindlinPlate) {
+			return true;
+		}
+		return false;
+	} 
 
 }

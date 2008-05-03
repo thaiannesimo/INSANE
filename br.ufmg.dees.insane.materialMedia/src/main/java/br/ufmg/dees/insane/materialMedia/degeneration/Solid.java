@@ -25,6 +25,7 @@
  */
 package br.ufmg.dees.insane.materialMedia.degeneration;
 
+import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
@@ -78,4 +79,11 @@ public class Solid extends Degeneration {
 		super.update();
 	}
 	
+	/** {@inheritDoc} */
+	public boolean isCombinable(AnalysisModel am) {
+		if (am instanceof br.ufmg.dees.insane.analysisModel.Solid) {
+			return true;
+		}
+		return false;
+	}
 }

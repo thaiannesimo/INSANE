@@ -323,5 +323,9 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
 		Representation repr = this.getRepresentation();
 		repr.update();
 	}
-
+	/** {@inheritDoc} */
+	public boolean isCombinable(AnalysisModel am) {
+		return true;
+	}
+	
 }

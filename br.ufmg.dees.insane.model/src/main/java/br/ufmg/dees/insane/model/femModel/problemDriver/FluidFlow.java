@@ -25,6 +25,7 @@
  */
 package br.ufmg.dees.insane.model.femModel.problemDriver;
 
+import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
@@ -35,7 +36,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  * @author Luciana Camara, Roque Pitangueira
  * @since May 2005
  */
-public class FluidFlow implements ProblemDriver {
+public class FluidFlow extends ProblemDriver {
 
 	/** {@inheritDoc} */
 	@Override
@@ -198,4 +199,10 @@ public class FluidFlow implements ProblemDriver {
 		return null;
 	}
 
+	/** {@inheritDoc} */
+	@Override
+	public boolean isCombinable(AnalysisModel am) {
+		// TODO Auto-generated method stub
+		return false;
+	} 
 }

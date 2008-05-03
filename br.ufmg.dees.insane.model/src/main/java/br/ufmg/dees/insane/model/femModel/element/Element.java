@@ -1089,4 +1089,62 @@ public abstract class Element implements java.io.Serializable {
 			node.setGlobalDOFIndexes(indexes);
 		}
 	}
+	
+	/** 
+	 * Checks if an given analysisModel is combinable with this element.
+	 * @param a The analysis model to be checked.
+	 * @return Returns true if the analysis model is combinable with this element.
+	 */
+	public abstract boolean isCombinable(AnalysisModel a);
+
+	/**
+	 * Generates a list of the elements that combine with a given analysis model.
+	 * @param am The given analysis model
+	 * @return An array with the elements that combine with the given analysis model
+	 */
+	public static ArrayList<Element> getCombinables(AnalysisModel am) {
+		ArrayList<Element> elementList  = new ArrayList<Element>();
+		ArrayList<Element> all =  Element.getInstanciables();
+		for (int i = 0; i < all.size(); i++) {
+			Element e = all.get(i);
+			if (e.isCombinable(am)) {
+				elementList.add(e);
+			}
+		}
+		return elementList;
+	}
+
+	/**
+	 * Returns a list with all instanciable elements.
+	 * @return A list with all instanciable elements.
+	 */
+	public static ArrayList<Element> getInstanciables() {
+		ArrayList<Element> ies = new ArrayList<Element>();
+		ies.add(new Bar());
+		ies.add(new FrameElement());
+		ies.add(new Hexahedral());
+		ies.add(new Quadrilateral());
+		ies.add(new Tetrahedral());
+		ies.add(new ThinPlateElement());
+		ies.add(new Triangular());
+		ies.add(new TriangularThinPlate());
+		return ies;
+	}
+
+	/**
+	 * Creates a instance of Element according with its label.
+	 * @param s The string label of the Element to be created
+	 * @return A instance of Element according with its label
+	 */
+	public static Element createInstance(String s) {
+		ArrayList<Element> all = Element.getInstanciables();
+		for (int i = 0; i < all.size(); i++) {
+			Element e = all.get(i);
+			if (e.getLabel().equals(s.trim())) {
+				return e;
+			}
+		}
+		return null;
+	}
+
 }

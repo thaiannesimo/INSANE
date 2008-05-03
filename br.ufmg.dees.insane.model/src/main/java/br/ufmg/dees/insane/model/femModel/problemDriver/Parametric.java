@@ -30,6 +30,14 @@ import java.util.Iterator;
 import java.util.ListIterator;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.analysisModel.EulerSpaceFrame;
+import br.ufmg.dees.insane.analysisModel.KirchhoffPlate;
+import br.ufmg.dees.insane.analysisModel.Line;
+import br.ufmg.dees.insane.analysisModel.Plane;
+import br.ufmg.dees.insane.analysisModel.PolarPlane;
+import br.ufmg.dees.insane.analysisModel.ReissnerMindlinPlate;
+import br.ufmg.dees.insane.analysisModel.Solid;
+import br.ufmg.dees.insane.analysisModel.TimoSpaceFrame;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.femModel.element.Element;
@@ -290,4 +298,19 @@ public class Parametric extends SolidMech {
 		return null;
 	}
 
+	/** {@inheritDoc} */
+	@Override
+	public boolean isCombinable(AnalysisModel am) {
+		if (am instanceof Line
+				|| am instanceof Plane
+				|| am instanceof PolarPlane
+				|| am instanceof KirchhoffPlate
+				|| am instanceof ReissnerMindlinPlate
+				|| am instanceof TimoSpaceFrame
+				|| am instanceof EulerSpaceFrame
+				|| am instanceof Solid) {
+			return true;
+		}
+		return false;
+	} 
 }

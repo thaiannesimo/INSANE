@@ -42,7 +42,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  * @author Flavio Fonseca, Roque Pitangueira
  * @since September 2003, last modified August 2007
  */
-public abstract class CCSUnidimensional implements CartesianCoordsShape, Serializable {
+public abstract class CCSUnidimensional extends CartesianCoordsShape implements Serializable {
 
 	/**
 	 * Returns the lenght of an 1D element.

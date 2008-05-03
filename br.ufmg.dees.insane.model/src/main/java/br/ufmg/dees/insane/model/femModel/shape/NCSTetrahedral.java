@@ -43,7 +43,7 @@ import br.ufmg.dees.insane.util.numericalIntegration.IntegrationPoint;
  * @author Samuel Penna & Roque Pitangueira
  * @since September 2007
  */
-public abstract class NCSTetrahedral implements NaturalCoordsShape, Serializable  {
+public abstract class NCSTetrahedral extends NaturalCoordsShape implements Serializable  {
 
 	/** {@inheritDoc} */
 	@Override

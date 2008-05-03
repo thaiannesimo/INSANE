@@ -27,6 +27,11 @@ package br.ufmg.dees.insane.materialMedia.degeneration;
 
 import java.util.ArrayList;
 
+import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.analysisModel.Axisymmetric;
+import br.ufmg.dees.insane.analysisModel.PlaneStrain;
+import br.ufmg.dees.insane.analysisModel.PlaneStress;
+import br.ufmg.dees.insane.analysisModel.Solid;
 import br.ufmg.dees.insane.continuousPointModel.MicroplanePointModel;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModel;
 import br.ufmg.dees.insane.materialMedia.material.Material;
@@ -211,5 +216,15 @@ public abstract class MicroplaneDegeneration extends Degeneration {
 		return m;
 	}
 	
+	/** {@inheritDoc} */
+	public boolean isCombinable(AnalysisModel am) {
+		if (am instanceof PlaneStrain 
+			|| am instanceof PlaneStress 
+			|| am instanceof Solid 
+			|| am instanceof Axisymmetric) {
+			return true;
+		}
+		return false;
+	}
 
 }

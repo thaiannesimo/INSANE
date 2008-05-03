@@ -25,6 +25,7 @@
  */
 package br.ufmg.dees.insane.model.femModel.problemDriver;
 
+import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.KirchhoffPlate;
 import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.element.ThinPlateElement;
@@ -169,4 +170,14 @@ public class KirchhoffThinPlate extends SolidMech {
 
 		return c;
 	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public boolean isCombinable(AnalysisModel am) {
+		if (am instanceof KirchhoffPlate) {
+			return true;
+		}
+		return false;
+	} 
+	
 }

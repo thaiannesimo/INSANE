@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.model.femModel.problemDriver;
 import java.util.ListIterator;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.analysisModel.ReissnerMindlinPlate;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.Representation;
 import br.ufmg.dees.insane.model.femModel.element.Element;
@@ -176,4 +177,13 @@ public class ReissnerMindlinThinPlate extends Parametric {
 		return bShear;
 	}
 
+	/** {@inheritDoc} */
+	@Override
+	public boolean isCombinable(AnalysisModel am) {
+		if (am instanceof ReissnerMindlinPlate) {
+			return true;
+		}
+		return false;
+	}
+		
 }

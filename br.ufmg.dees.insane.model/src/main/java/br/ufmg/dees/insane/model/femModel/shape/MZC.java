@@ -27,6 +27,8 @@ package br.ufmg.dees.insane.model.femModel.shape;
 
 import java.io.Serializable;
 
+import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.analysisModel.MZCKirchhoffPlate;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
@@ -291,4 +293,12 @@ public class MZC extends NCSQuadrilateral implements Serializable  {
 		return 4;
 	}
 	
+	/** {@inheritDoc} */
+	@Override
+	public boolean isCombinable(AnalysisModel am) {
+		if (am instanceof MZCKirchhoffPlate) {
+			return true;
+		}
+		return false;
+	} 
 }

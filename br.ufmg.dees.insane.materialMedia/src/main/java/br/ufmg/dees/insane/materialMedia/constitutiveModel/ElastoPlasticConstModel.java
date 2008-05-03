@@ -141,11 +141,23 @@ public abstract class ElastoPlasticConstModel extends ConstitutiveModel implemen
 	/** {@inheritDoc} */
 	@Override
 	public void check(AnalysisModel am) throws AnalysisModelNotValid {
-		if (!(am instanceof PlaneStrain || am instanceof PlaneStress || am instanceof PolarPlaneStrain || am instanceof PolarPlaneStress)) {
+		if (!(this.isCombinable(am))) {
 			throw new AnalysisModelNotValid(this.getLabel() + " and " + am.getLabel());
 		}
 	} 
 
+	/** {@inheritDoc} */
+	@Override
+	public boolean isCombinable(AnalysisModel am) {
+		if (am instanceof PlaneStrain 
+				|| am instanceof PlaneStress 
+				|| am instanceof PolarPlaneStrain 
+				|| am instanceof PolarPlaneStress) {
+			return true;
+		}
+		return false;
+	} 
+	
 	/** {@inheritDoc} */
 	@Override
 	public void check(Material mat) throws MaterialNotValid {

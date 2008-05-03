@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.model.femModel.problemDriver;
 import java.util.ArrayList;
 import java.util.ListIterator;
 
+import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.Beam;
 import br.ufmg.dees.insane.analysisModel.FrameElmAnalysis;
 import br.ufmg.dees.insane.analysisModel.Grid;
@@ -448,4 +449,12 @@ public class Frame extends SolidMech {
 		return null;
 	}
 
+	/** {@inheritDoc} */
+	@Override
+	public boolean isCombinable(AnalysisModel am) {
+		if (am instanceof FrameElmAnalysis) {
+			return true;
+		}
+		return false;
+	} 
 }

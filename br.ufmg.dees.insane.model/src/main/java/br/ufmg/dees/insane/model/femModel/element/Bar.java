@@ -27,6 +27,10 @@ package br.ufmg.dees.insane.model.femModel.element;
 
 import java.util.ArrayList;
 
+import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.analysisModel.EulerSpaceFrame;
+import br.ufmg.dees.insane.analysisModel.Line;
+import br.ufmg.dees.insane.analysisModel.TimoSpaceFrame;
 import br.ufmg.dees.insane.materialMedia.degeneration.CrossSection;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
@@ -155,4 +159,15 @@ public class Bar extends ParametricElement {
 	private boolean convergence(double dV, double v, double tol) {
 		return dV / v < tol;
 	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public boolean isCombinable(AnalysisModel am) {
+		if (am instanceof Line
+				|| am instanceof TimoSpaceFrame
+				|| am instanceof EulerSpaceFrame) {
+			return true;
+		}
+		return false;
+	} 
 }

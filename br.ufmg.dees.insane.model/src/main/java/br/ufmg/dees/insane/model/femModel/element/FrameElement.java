@@ -28,6 +28,8 @@ package br.ufmg.dees.insane.model.femModel.element;
 import java.util.ArrayList;
 import java.util.ListIterator;
 
+import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.analysisModel.FrameElmAnalysis;
 import br.ufmg.dees.insane.materialMedia.degeneration.CrossSection;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.degeneration.PrescribedDegeneration;
@@ -654,5 +656,12 @@ public class FrameElement extends Element {
 		this.setElementValues(FrameElement.STATE_VARIABLE_PREVIOUS, pd);
 	}
 	
-	
+	/** {@inheritDoc} */
+	@Override
+	public boolean isCombinable(AnalysisModel am) {
+		if (am instanceof FrameElmAnalysis) {
+			return true;
+		}
+		return false;
+	} 
 }

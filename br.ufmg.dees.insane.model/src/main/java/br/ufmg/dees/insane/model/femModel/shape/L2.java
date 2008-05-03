@@ -27,6 +27,9 @@ package br.ufmg.dees.insane.model.femModel.shape;
 
 import java.io.Serializable;
 
+import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.analysisModel.Line;
+import br.ufmg.dees.insane.analysisModel.TimoSpaceFrame;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
@@ -126,4 +129,13 @@ public class L2 extends NCSUnidimensional implements Serializable  {
 		return 2;
 	}
 
+	/** {@inheritDoc} */
+	@Override
+	public boolean isCombinable(AnalysisModel am) {
+		if (am instanceof Line
+				|| am instanceof TimoSpaceFrame) {
+			return true;
+		}
+		return false;
+	} 
 }

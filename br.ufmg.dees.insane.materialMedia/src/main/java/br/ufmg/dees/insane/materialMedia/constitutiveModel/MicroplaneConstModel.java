@@ -58,12 +58,20 @@ public abstract class MicroplaneConstModel  extends ConstitutiveModel implements
 	
 	/** {@inheritDoc} */
 	public void check(AnalysisModel am) throws AnalysisModelNotValid {
-		if (!(am instanceof PlaneStrain 
-			|| am instanceof PlaneStress 
-			|| am instanceof Solid || am instanceof Axisymmetric)) {
+		if (!(this.isCombinable(am))) {
 			throw new AnalysisModelNotValid(this.getLabel() + " and " + am.getLabel());
 		}
-
+	}
+	
+	/** {@inheritDoc} */
+	public boolean isCombinable(AnalysisModel am) {
+		if (am instanceof PlaneStrain 
+			|| am instanceof PlaneStress 
+			|| am instanceof Solid 
+			|| am instanceof Axisymmetric) {
+			return true;
+		}
+		return false;
 	}
 	
 	/** 

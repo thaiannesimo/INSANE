@@ -28,6 +28,9 @@ package br.ufmg.dees.insane.materialMedia.degeneration;
 import java.util.HashMap;
 import java.util.ListIterator;
 
+import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.analysisModel.EulerSpaceFrame;
+import br.ufmg.dees.insane.analysisModel.TimoSpaceFrame;
 import br.ufmg.dees.insane.materialMedia.constitutiveModel.OnePointConstModel;
 import br.ufmg.dees.insane.materialMedia.materialPoint.MaterialPoint;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -129,4 +132,13 @@ public class CrossSection extends Degeneration {
 		}
 	}
 
+	/** {@inheritDoc} */
+	public boolean isCombinable(AnalysisModel am) {
+		if (am instanceof TimoSpaceFrame 
+			|| am instanceof EulerSpaceFrame) {
+			return true;
+		}
+		return false;
+	}
+	
 }

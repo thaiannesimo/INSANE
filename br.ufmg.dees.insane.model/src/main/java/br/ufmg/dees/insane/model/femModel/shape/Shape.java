@@ -27,6 +27,7 @@ package br.ufmg.dees.insane.model.femModel.shape;
 
 import java.util.ArrayList;
 
+import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.model.femModel.node.ElementArea;
 import br.ufmg.dees.insane.model.femModel.node.ElementLine;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
@@ -41,8 +42,8 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  * @since September 2003, last modified August 2007
  */
 
-public interface Shape {
-
+public abstract class Shape {
+	
 	/** 
 	 * Returns the IVector containing the values of shape function evalueted in provided points.
 	 * @param g The array containing the natural coordinates in which the shape function will be evaluated.
@@ -135,5 +136,83 @@ public interface Shape {
 	 * @return The line shape of this shape.
 	 */
 	public abstract Shape getLineShape();
+	
+	/** 
+	 * Checks if an given analysisModel is combinable with this Shape.
+	 * @param a The analysis model to be checked.
+	 * @return Returns true if the analysis model is combinable with this Shape.
+	 */
+	public abstract boolean isCombinable(AnalysisModel a);
+
+	/**
+	 * Generates a list of the shapes that combine with a given analysis model.
+	 * @param am The given analysis model
+	 * @return An array with the shapes that combine with the given analysis model
+	 */
+	public static ArrayList<Shape> getCombinables(AnalysisModel am) {
+		ArrayList<Shape> shapeList  = new ArrayList<Shape>();
+		ArrayList<Shape> all =  Shape.getInstanciables();
+		for (int i = 0; i < all.size(); i++) {
+			Shape s = all.get(i);
+			if (s.isCombinable(am)) {
+				shapeList.add(s);
+			}
+		}
+		return shapeList;
+	}
+
+	/**
+	 * Returns a list with all instanciable shapes.
+	 * @return A list with all instanciable shapes.
+	 */
+	public static ArrayList<Shape> getInstanciables() {
+		ArrayList<Shape> is = new ArrayList<Shape>();
+		is.add(new BFS());
+		is.add(new CKZ());
+		is.add(new Cowper());
+		is.add(new H20());
+		is.add(new H8());
+		is.add(new HermiteL2());
+		is.add(new L2());
+		is.add(new L3());
+		is.add(new L4());
+		is.add(new LinearCubic1DCart());
+		is.add(new MZC());
+		is.add(new Q4());
+		is.add(new Q8());
+		is.add(new Q8QP1());
+		is.add(new Q8QP2());
+		is.add(new Q8QPC());
+		is.add(new Q9());
+		is.add(new Q9H());
+		is.add(new RMCIQ4());
+		is.add(new RMCIQ8());
+		is.add(new RMCIQ9());
+		is.add(new RMCIT6());
+		is.add(new T10());
+		is.add(new T3());
+		is.add(new T6());
+		is.add(new T6QP());
+		is.add(new Tetra10());
+		is.add(new Tetra4());
+		return is;
+	}
+
+	/**
+	 * Creates a instance of Shape according with its label.
+	 * @param s The string label of the Shape to be created
+	 * @return A instance of Shape according with its label
+	 */
+	public static Shape createInstance(String s) {
+		ArrayList<Shape> all = Shape.getInstanciables();
+		for (int i = 0; i < all.size(); i++) {
+			Shape sh = all.get(i);
+			if (sh.getType().equals(s.trim())) {
+				return sh;
+			}
+		}
+		return null;
+	}
+
 	 
 }

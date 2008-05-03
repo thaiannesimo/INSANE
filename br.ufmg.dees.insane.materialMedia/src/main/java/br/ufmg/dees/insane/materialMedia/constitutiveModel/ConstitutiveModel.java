@@ -25,6 +25,7 @@
  */
 package br.ufmg.dees.insane.materialMedia.constitutiveModel;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
@@ -264,5 +265,60 @@ public abstract class ConstitutiveModel {
 	 * @return Returns the number of previous variables.
 	 */
 	public abstract int getNumberOfPreviousVariables();
+
+	/** 
+	 * Checks if an given analysisModel is combinable with this constitutive model.
+	 * @param a The analysis model to be checked.
+	 * @return Returns true if the analysis model is combinable with this constitutive model.
+	 */
+	public abstract boolean isCombinable(AnalysisModel a);
+
+	/**
+	 * Generates a list of the constitutive models that combine with a given analysis model.
+	 * @param am The given analysis model
+	 * @return An array with the constitutive models that combine with the given analysis model
+	 */
+	public static ArrayList<ConstitutiveModel> getCombinables(AnalysisModel am) {
+		ArrayList<ConstitutiveModel> constitutiveModelList  = new ArrayList<ConstitutiveModel>();
+		ArrayList<ConstitutiveModel> all =  ConstitutiveModel.getInstanciables();
+		for (int i = 0; i < all.size(); i++) {
+			ConstitutiveModel cm = all.get(i);
+			if (cm.isCombinable(am)) {
+				constitutiveModelList.add(cm);
+			}
+		}
+		return constitutiveModelList;
+	}
+
+	/**
+	 * Returns a list with all instanciable constitutive models.
+	 * @return A list with all instanciable constitutive models.
+	 */
+	public static ArrayList<ConstitutiveModel> getInstanciables() {
+		ArrayList<ConstitutiveModel> icms = new ArrayList<ConstitutiveModel>();
+		icms.add(new LinearElasticConstModel());
+		icms.add(new MicroplaneConstModelLeukart());
+		icms.add(new MicroplaneConstModelOzbolt());
+		icms.add(new OnePointConstModel());
+		icms.add(new PolarVonMisesConstModel());
+		icms.add(new VonMisesConstModel());
+		return icms;
+	}
+
+	/**
+	 * Creates a instance of ConstitutiveModel according with its label.
+	 * @param s The string label of the constitutive model to be created
+	 * @return A instance of ConstitutiveModel according with its label
+	 */
+	public static ConstitutiveModel createInstance(String s) {
+		ArrayList<ConstitutiveModel> all = ConstitutiveModel.getInstanciables();
+		for (int i = 0; i < all.size(); i++) {
+			ConstitutiveModel cm = all.get(i);
+			if (cm.getLabel().equals(s.trim())) {
+				return cm;
+			}
+		}
+		return null;
+	}
 
 }

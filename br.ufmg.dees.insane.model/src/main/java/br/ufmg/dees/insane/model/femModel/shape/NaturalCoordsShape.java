@@ -35,7 +35,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  * @author Flavio Fonseca, Roque Pitangueira
  * @since September 2003, last modified August 2007
  */
-public interface NaturalCoordsShape extends Shape {
+public abstract class NaturalCoordsShape extends Shape {
 
 	/** 
 	 * Returns the natural coordinates of the points to exact integration of this shape function times itself.
