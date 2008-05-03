@@ -39,6 +39,8 @@ import java.awt.Window;
 import java.util.Locale;
 import java.util.ResourceBundle;
 
+import br.ufmg.dees.insane.commons.InsaneProperties;
+
 /**
  * Class representing the SplashScreen of the application.
  * 
@@ -53,6 +55,8 @@ public final class SplashScreen extends Window {
 
 	/** Message to be show with the image. */
 	private String message;
+	
+	private String versionMessage;
 
 	/** Image to be show in the SplashScreen. */
 	private Image splashImage;
@@ -65,6 +69,7 @@ public final class SplashScreen extends Window {
 	private Image offscreenImg;
 	private Graphics offscreenGfx;
 	private FontMetrics fm;
+	private final InsaneProperties properties = new InsaneProperties();
 
 	/**
 	 * Singleton to guaratee that there will be only one instace in memory.
@@ -96,6 +101,7 @@ public final class SplashScreen extends Window {
 	 */
 	private void initSplash() {
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.Commons", currentLocale);
+		versionMessage = bundle.getString("gVersion") + " " + properties.getVersion();
 		message = bundle.getString("gLoading") + " INSANE";
 
 		setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
@@ -208,6 +214,7 @@ public final class SplashScreen extends Window {
 		
 		//Teste
 		offscreenGfx.setColor(Color.WHITE);
+		offscreenGfx.drawString(versionMessage, 20, splashImage.getHeight(this) - 2 * fm.getDescent() - 35);
 		offscreenGfx.drawString(message, 20, splashImage.getHeight(this) - fm.getDescent() - 15);
 		
 		g.drawImage(offscreenImg, 0, 0, this);

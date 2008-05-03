@@ -65,7 +65,7 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
 
 	private InsaneProperties properties = new InsaneProperties();
 
-	private JDesktopPane desktop = new JDesktopPane();
+	private JDesktopPane desktop;
 	private JMenuBar jMenuBar = new JMenuBar();
 	private JPanel toolPanelN = new JPanel();
 	private JPanel toolPanelE = new JPanel();
@@ -84,7 +84,6 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
 	 */
 	public Interface() {
 		currentLocale = getLocale();
-		desktop.setDragMode(JDesktopPane.OUTLINE_DRAG_MODE);
 	}
 
 	/**
@@ -93,7 +92,6 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
 	 */
 	public Interface(Locale locale) {
 		currentLocale = locale;
-		desktop.setDragMode(JDesktopPane.OUTLINE_DRAG_MODE);
 	}
 
 	/**
@@ -548,6 +546,11 @@ public abstract class Interface extends JFrame implements ActionListener, Intern
 	public void setDesktop(JDesktopPane desktop) {
 		this.desktop = desktop;
 	}
+	
+	/**
+	 * Inits the desktop.
+	 */
+	public abstract void initDesktop();
 	
 	/**
 	 * Return the number of visible internal frames.

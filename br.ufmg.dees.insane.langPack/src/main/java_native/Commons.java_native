@@ -51,7 +51,8 @@ public class Commons extends ListResourceBundle {
 		{"gClear", "Clear"},
 		{"gHistory", "History"},
 		{"gCmdHistory", "Command History"},
-
+		{"gVersion", "Version"},
+		
 		//About text
 		{"about1", "INSANE is brought to you by"},
 		{"about2", "The INSANE team"},

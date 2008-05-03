@@ -40,6 +40,7 @@ import java.util.ResourceBundle;
 
 import javax.swing.BoxLayout;
 import javax.swing.ImageIcon;
+import javax.swing.JDesktopPane;
 import javax.swing.JFrame;
 import javax.swing.JInternalFrame;
 import javax.swing.JMenu;
@@ -75,7 +76,7 @@ public class InsaneInterface extends Interface {
 	private int printStepIncr = 1;
 	private static String path = "";
 	private static String meshName = "";
-	
+
 	// Commands
 	private final Command englishCmd = new SetToEnglishCommand(this);
 	private final Command portugueseCmd = new SetToPortugueseCommand(this);
@@ -169,7 +170,7 @@ public class InsaneInterface extends Interface {
 
 		this.importSettings = new ImportSettings();
 		this.setJMenuBar(this.getJMenuBar());
-		
+
 		this.getToolPanelN().setLayout(new BoxLayout(this.getToolPanelN(), BoxLayout.LINE_AXIS));
 		this.getToolPanelE().setLayout(new BoxLayout(this.getToolPanelE(), BoxLayout.LINE_AXIS));
 		this.getToolPanelW().setLayout(new BoxLayout(this.getToolPanelW(), BoxLayout.LINE_AXIS));
@@ -179,14 +180,24 @@ public class InsaneInterface extends Interface {
 		this.getContentPane().add(this.getToolPanelE(), BorderLayout.EAST);
 		this.getContentPane().add(this.getToolPanelW(), BorderLayout.WEST);
 		this.getContentPane().add(status, BorderLayout.SOUTH);
-
+		
+		this.initDesktop();
 		this.getContentPane().add(this.getDesktop(), BorderLayout.CENTER);
 
 		this.addInterfaceComponent(status);
 
 		this.setAllLabels();
 	}
-
+	
+	/** {@inheritDoc} */
+	@Override
+	public void initDesktop() {
+		Image background = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Desktop.gif"));
+		this.setDesktop(new InsaneDesktopPane(background, InsaneDesktopPane.CENTRE, InsaneDesktopPane.CENTRE));
+		this.getDesktop().setDragMode(JDesktopPane.OUTLINE_DRAG_MODE);
+		this.getDesktop().setOpaque(true);
+	}
+	
 	/** {@inheritDoc} */
 	@Override
 	public void setInitialInterface() {
@@ -229,7 +240,7 @@ public class InsaneInterface extends Interface {
 		ImageIcon ico = new ImageIcon(((InsaneInternalInterface) intFrame).getInternalFrameIcon().getScaledInstance(16, 16, Image.SCALE_DEFAULT));
 		intFrame.setFrameIcon(ico);
 	}
-	
+
 	/** 
 	 * Returns the cmdUndo.
 	 * @return cmdUndo
@@ -390,7 +401,7 @@ public class InsaneInterface extends Interface {
 		}
 		this.repaint();
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public void setAllLabels() {
@@ -505,11 +516,11 @@ public class InsaneInterface extends Interface {
 		itemPostpXMLFiles.setMnemonic(KeyEvent.VK_P);
 
 		menuImport.addSeparator();
-		
+
 		menuImport.add(itemImportSettings);
 		itemImportSettings.addActionListener(this);
 		itemImportSettings.setMnemonic(KeyEvent.VK_I);
-		
+
 		menuLoad.add(itemLoadFemBinFiles);
 		itemLoadFemBinFiles.addActionListener(this);
 		itemLoadFemBinFiles.setMnemonic(KeyEvent.VK_T);

@@ -51,6 +51,7 @@ public class Commons_pt extends ListResourceBundle {
 		{"gClear", "Limpar"},
 		{"gHistory", "Hist\u00f3rico"},
 		{"gCmdHistory", "Hist\u00f3rico de Comandos"},
+		{"gVersion", "Vers\u00e3o"},
 
 		//About text
 		{"about1", "INSANE \u00e9 oferecido para voc\u00ea por"},
