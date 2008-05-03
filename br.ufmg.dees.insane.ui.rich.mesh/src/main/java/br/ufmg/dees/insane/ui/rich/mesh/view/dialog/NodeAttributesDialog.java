@@ -211,7 +211,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 		
     	// Defining the cell that can be changed.
     	MeshAnalysisModel mam = new MeshAnalysisModel(bundle);
-    	mam.makeAnalysis(meshModel.getGlobalAnalysisModel());
+    	mam.makeAnalysis(meshModel.getGlobalAnTypeId());
     	gAnalysisModel = mam.getAnalysisModel();
     	enableKey = mam.getNodeAttrField();
 		
@@ -248,7 +248,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
     	elemAnalysisPanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgAnalysis_msg0")));
     	this.setDimensionComponent(elemAnalysisPanel, dimAnalysisPanel);
 
-    	JLabel label = new JLabel(meshModel.getGlobalAnalysisModel());
+    	JLabel label = new JLabel(meshModel.getGlobalAnTypeId());
   		this.setDimensionComponent(label, dimTxtf);
     
 		elemAnalysisPanel.add(label);

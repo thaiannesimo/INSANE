@@ -237,7 +237,7 @@ public class ParserMeshToFem {
 		this.printLineSeparator();
 		System.out.println();
 		
-		String gAnModelId = meshModel.getGlobalAnalysisModel();
+		String gAnModelId = meshModel.getGlobalAnTypeId();
 		meshAnalisysModel.makeAnalysis(gAnModelId);
 		
 		AnalysisModel gAnModel = meshAnalisysModel.getAnalysisModel();
@@ -251,7 +251,21 @@ public class ParserMeshToFem {
 			JOptionPane.showMessageDialog(null, msg, "PARSER Mesh To Fem", JOptionPane.ERROR_MESSAGE);
 			parserErrorCont++;	
 		}
-	}	
+	}
+		
+
+//		AnalysisModel gAnModel = AnalysisModel.createInstance(meshModel.getGlobalAnTypeId());
+//
+//		if (gAnModel != null) {
+//			this.femModel.setGlobalAnalysisModel(gAnModel);
+//			this.femModel.add(gAnModel);
+//			System.out.println("\tGlobalAnalysisModel = " + femModel.getGlobalAnalysisModel());
+//		} else {
+//			String msg = "PARSER ERROR: Global Analysis Model not defined !";
+//			JOptionPane.showMessageDialog(null, msg, "PARSER Mesh To Fem", JOptionPane.ERROR_MESSAGE);
+//			parserErrorCont++;	
+//		}
+//	}	
 	
 //  ****************************************************************************
 	
@@ -704,14 +718,11 @@ public class ParserMeshToFem {
 			Face face = faceList.get(i);
 			
 			String elementType  = (String) face.getValue("ELEMENT");
-			String anModelTxt	= (String) face.getValue("ANALYSISMODEL");
+			String elAnModelId	= (String) face.getValue("ANALYSISMODEL");
 			
 			Element elem = null;
-		    
-			MeshAnalysisModel mam = new MeshAnalysisModel(bundle);
-			mam.makeAnalysis(anModelTxt);
-		    AnalysisModel elemAnModel = mam.getAnalysisModel();
-		    
+			
+		    AnalysisModel elemAnModel = AnalysisModel.createInstance(elAnModelId);
 		    AnalysisModel an = this.femModel.getAnalysisModel(elemAnModel.getLabel());
 			if (an == null) {
 				this.femModel.getAnalysisModelsList().add(elemAnModel);

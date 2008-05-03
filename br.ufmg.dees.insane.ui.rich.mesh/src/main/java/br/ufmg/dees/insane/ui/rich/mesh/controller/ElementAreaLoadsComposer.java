@@ -32,6 +32,7 @@ import java.awt.geom.Point2D;
 import java.util.ArrayList;
 import java.util.ListIterator;
 
+import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.visualizable.ElementLoadVisualizable;
@@ -43,7 +44,6 @@ import br.ufmg.dees.insane.draw.ElementLoadDraw;
 import br.ufmg.dees.insane.draw.NodalLoadDraw;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.PlanarSubdivision;
-import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Vertex;
 import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
 import br.ufmg.dees.insane.model.prep.mesh.load.MeshElementLoad;
 import br.ufmg.dees.insane.model.prep.mesh.load.MeshLoading;
@@ -193,9 +193,14 @@ public class ElementAreaLoadsComposer implements Composable {
 		Color loadColor = loading.getColor();
 		IPoint3d p3d = pt;
 
-    	ArrayList<String> incidence = (ArrayList<String>) face.getValue("INCIDENCE");
-    	Vertex v1 = meshPrepModel.getDataStructure().getVertex(incidence.get(0));
-		StringPointValues dofLabels = ((StringPointValues) v1.getValue("DOF_LABELS"));
+    	//ArrayList<String> incidence = (ArrayList<String>) face.getValue("INCIDENCE");
+    	//Vertex v1 = meshPrepModel.getDataStructure().getVertex(incidence.get(0));
+		//StringPointValues dofLabels = ((StringPointValues) v1.getValue("DOF_LABELS"));
+    	
+		String am = ((String) face.getValue("ANALYSISMODEL"));
+		AnalysisModel anModel = AnalysisModel.createInstance(am);
+    	StringPointValues dofLabels = (anModel.getDOFLabels());
+
 		
 		for (int i = 0; i < dofLabels.getSize(); i++) {
 			String dof = dofLabels.getStringPointValue(i);

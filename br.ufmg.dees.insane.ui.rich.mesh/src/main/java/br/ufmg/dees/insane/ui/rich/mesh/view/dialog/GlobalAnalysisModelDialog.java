@@ -60,7 +60,7 @@ import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
  * @author Ferreira, Reginaldo & Fonseca, Flavio & Pitangueira, Roque
  * @see gui.Interface
  * @since April 2004
- * @version 18/03/2008
+ * @version 03/05/2008
  */
 public class GlobalAnalysisModelDialog extends JDialog implements ActionListener { 
 
@@ -72,7 +72,7 @@ public class GlobalAnalysisModelDialog extends JDialog implements ActionListener
     private Container container;
 	private InternalInterfaceMesh	intFrame;
 	private InsaneInterface			frame;
-	private String					analysisModel;
+	private String					globalAnModelType;
 	private ResourceBundle			bundle;
 	private final int 				w;
 	private int 					nFramed, nPlane;
@@ -116,7 +116,7 @@ public class GlobalAnalysisModelDialog extends JDialog implements ActionListener
     	
 		MeshAnalysisModel mam = new MeshAnalysisModel(bundle);
 		analysisModelList = mam.getAnalysisModelList();
-		analysisModel = analysisModelList.get(0);
+		globalAnModelType = analysisModelList.get(0);
 		
         container = getContentPane();
         container.add(BorderLayout.NORTH, getAnalysisGroupPanel());
@@ -261,7 +261,7 @@ public class GlobalAnalysisModelDialog extends JDialog implements ActionListener
     		options[1] = analysisModelList.get(26);
     		options[2] = analysisModelList.get(27);
     	
-    	} else if (sel == 5) { // Unidimensional
+    	} else if (sel == 5) { // Combined elements
     		options = new String[1];
     		options[0] = analysisModelList.get(31);
     	}
@@ -363,15 +363,15 @@ public class GlobalAnalysisModelDialog extends JDialog implements ActionListener
      */
     private Boolean verifyChoose() {
     	int analysisGroup = groupList.getSelectedIndex();
-		analysisModel     = (String) analisysTypeList.getSelectedValue();
+		globalAnModelType     = (String) analisysTypeList.getSelectedValue();
 
     	boolean validModel = true;
     	
-    	if ((analysisGroup == 0) 
-    	 || (analysisGroup == 4)) { // Only Framed elements
+    	if ((analysisGroup == 0)    // Framed elements
+    	 || (analysisGroup == 4)) { // Unidimensional elements
 			if (nPlane != 0) {
 				validModel = false;
-				String msg = bundle.getString("dlgAnalysis_msg99") + analysisModel
+				String msg = bundle.getString("dlgAnalysis_msg99") + globalAnModelType
 						   + bundle.getString("dlgAnalysis_msg100")
 						   + bundle.getString("dlgAnalysis_msg102");
 				this.showMessage(msg);
@@ -381,18 +381,18 @@ public class GlobalAnalysisModelDialog extends JDialog implements ActionListener
     			|| (analysisGroup == 2)) { // Kirchhoff Plates
 			if (nFramed != 0) {
 				validModel = false;
-				String msg = bundle.getString("dlgAnalysis_msg99") + analysisModel
+				String msg = bundle.getString("dlgAnalysis_msg99") + globalAnModelType
 				   + bundle.getString("dlgAnalysis_msg100")
 				   + bundle.getString("dlgAnalysis_msg101");
 				this.showMessage(msg);
 			} else {
-				validModel = this.verifyElemShapeInMesh(analysisModel);
+				validModel = this.verifyElemShapeInMesh(globalAnModelType);
 			}
 			
-    	} else if ((analysisGroup == 3)) {   // Plane elements
+    	} else if ((analysisGroup == 3)) { // Plane elements
 			if (nFramed != 0) {
 				validModel = false;
-				String msg = bundle.getString("dlgAnalysis_msg99") + analysisModel
+				String msg = bundle.getString("dlgAnalysis_msg99") + globalAnModelType
 				   + bundle.getString("dlgAnalysis_msg100")
 				   + bundle.getString("dlgAnalysis_msg101");
 				this.showMessage(msg);
@@ -401,7 +401,7 @@ public class GlobalAnalysisModelDialog extends JDialog implements ActionListener
     	} else if (analysisGroup == 5) { // Frame + Plane
 			if ((nFramed == 0 && nPlane != 0) || (nFramed != 0 && nPlane == 0)) {
 				validModel = false;
-				String msg = bundle.getString("dlgAnalysis_msg99") + analysisModel
+				String msg = bundle.getString("dlgAnalysis_msg99") + globalAnModelType
 				   		  + bundle.getString("dlgAnalysis_msg103");
 				this.showMessage(msg);
 			}
@@ -647,17 +647,16 @@ public class GlobalAnalysisModelDialog extends JDialog implements ActionListener
     	comp.setPreferredSize(dim);
     	comp.setMinimumSize(dim);
     	comp.setMaximumSize(dim);
-    }       
-    
+    }
+
 //  ****************************************************************************
 
-	/** 
-	 * Returns the analysisModel variable.
-	 * @return analysisModel
+	/**
+	 * @return the globalAnModelType
 	 */
-	public String getAnalysisModel() {
-		return this.analysisModel;
-	}
+	public String getGlobalAnModelType() {
+		return globalAnModelType;
+	}  
 
 //  ****************************************************************************
 }

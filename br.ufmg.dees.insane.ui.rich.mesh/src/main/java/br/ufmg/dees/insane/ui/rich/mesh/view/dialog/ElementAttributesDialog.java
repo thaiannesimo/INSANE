@@ -40,6 +40,7 @@ import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JDialog;
+import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
@@ -48,16 +49,16 @@ import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 import br.ufmg.dees.insane.geometry.halfEdgeDataStructure.Face;
 import br.ufmg.dees.insane.model.prep.mesh.MeshPrepModel;
-import br.ufmg.dees.insane.model.prep.mesh.analysis.MeshAnalysisModel;
 import br.ufmg.dees.insane.model.prep.mesh.material.MeshMaterial;
 import br.ufmg.dees.insane.model.prep.mesh.section.MeshSection;
 import br.ufmg.dees.insane.ui.rich.mesh.view.InternalInterfaceMesh;
+import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /**
  * This is a dialog to set element attributes.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 27/11/2007
- * @version 29/11/2007
+ * @version 03/05/2008
  */
 public class ElementAttributesDialog extends JDialog implements ActionListener {
 	
@@ -74,7 +75,7 @@ public class ElementAttributesDialog extends JDialog implements ActionListener {
 	private MeshPrepModel meshModel;
 	private ArrayList<Face> elemList;
 	private Face firstElem;
-	private int w;
+	private int w, h;
 	private Container container;
 	private JTextField txtfMaterial, txtfConstModel, txtfProblemDriver;
 	private AnalysisModel globalAnModel;
@@ -95,9 +96,10 @@ public class ElementAttributesDialog extends JDialog implements ActionListener {
 		this.meshModel = intFrame.getController().getMeshModel();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
     	this.w = 450;
+    	this.h = 435;
     	init();
     	this.setTitle(bundle.getString("cmdElemAttributes_msg0"));
-    	this.setDimensionComponent(this, new Dimension(w, 400));
+    	this.setDimensionComponent(this, new Dimension(w, h));
     	this.setLocationRelativeTo((InsaneInterface) intFrame.getOwner()); 
     	this.setResizable(false);
         this.setModal(true);
@@ -124,7 +126,7 @@ public class ElementAttributesDialog extends JDialog implements ActionListener {
         
     	JPanel mainPanel = new JPanel();
         mainPanel.setLayout(new BoxLayout(mainPanel, BoxLayout.Y_AXIS));
-	    this.setDimensionComponent(mainPanel, new Dimension(w, 330));
+	    this.setDimensionComponent(mainPanel, new Dimension(w, h - 70));
 	    
 	    mainPanel.add(getSectionTypePanel());
 	    mainPanel.add(getIntegrationPanel());
@@ -255,28 +257,67 @@ public class ElementAttributesDialog extends JDialog implements ActionListener {
      */
     private JPanel getElemAnalysisPanel() {
         
-    	Dimension dimAnalysisPanel  = new Dimension(w, 55);
-    	Dimension dimComboBox       = new Dimension(w - 20, 25);
+    	Dimension dimAnalysisPanel  = new Dimension(w, 90);
+
+    	Dimension dimLinePanel      = new Dimension(w - 20, 30);
+    	Dimension dimLbl            = new Dimension(70, 25);
+    	Dimension dimTxtf           = new Dimension(350, 25);
+    	Dimension dimComboBox       = new Dimension(350, 25);
+
+    	globalAnModel = AnalysisModel.createInstance(meshModel.getGlobalAnModelId());
     	
+    	//......................................................................
+    
     	JPanel elemAnalysisPanel = new JPanel();
-    	elemAnalysisPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
+    	elemAnalysisPanel.setLayout(new BoxLayout(elemAnalysisPanel, BoxLayout.Y_AXIS));
     	elemAnalysisPanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("cmdElemAttributes_msg7")));
     	this.setDimensionComponent(elemAnalysisPanel, dimAnalysisPanel);
 
-		MeshAnalysisModel mam = new MeshAnalysisModel(bundle);
-		mam.makeAnalysis(meshModel.getGlobalAnalysisModel());
-		globalAnModel = mam.getAnalysisModel();
+    	//......................................................................
 		
+    	JPanel panelGlobalAn = new JPanel();
+		this.setDimensionComponent(panelGlobalAn, dimLinePanel);
+		panelGlobalAn.setLayout(new FlowLayout(FlowLayout.LEFT, 5, 0));
+    	
+ 		JLabel lbl1 = new JLabel("Global");
+ 		this.setDimensionComponent(lbl1, dimLbl);
+
+ 		String infoTxt = meshModel.getGlobalAnModelId() + this.getDOFLabels(globalAnModel);
+ 		JTextField txtfGlobalAnModel = new JTextField(infoTxt);
+  		txtfGlobalAnModel.setEditable(false);
+  		this.setDimensionComponent(txtfGlobalAnModel, dimTxtf);
+  		
+  		panelGlobalAn.add(lbl1);
+  		panelGlobalAn.add(txtfGlobalAnModel);
+  		
+
+    	//......................................................................
+		
+  		JPanel panelElemAn = new JPanel();
+		this.setDimensionComponent(panelElemAn, dimLinePanel);
+		panelElemAn.setLayout(new FlowLayout(FlowLayout.LEFT, 5, 0));
+		
+ 		JLabel lbl2 = new JLabel(bundle.getString("cmdElemAttributes_msg4")); // Element
+ 		this.setDimensionComponent(lbl2, dimLbl);
+  		
+    	
 		ArrayList<AnalysisModel> combinedAnModelList = AnalysisModel.getCombinables(globalAnModel);
     	cmbElemAnalysis = new JComboBox();
     	this.setDimensionComponent(cmbElemAnalysis, dimComboBox);
     	
 		for (int i = 0; i < combinedAnModelList.size(); i++) {
-			String anId = combinedAnModelList.get(i).getLabel();
-	    	cmbElemAnalysis.addItem(anId);
+			AnalysisModel anModel = combinedAnModelList.get(i);
+			String anId = anModel.getLabel();
+	    	cmbElemAnalysis.addItem(anId + this.getDOFLabels(anModel));
     	}
 
-		elemAnalysisPanel.add(cmbElemAnalysis);
+		panelElemAn.add(lbl2);
+		panelElemAn.add(cmbElemAnalysis);
+		
+		
+		//......................................................................
+		elemAnalysisPanel.add(panelGlobalAn);
+		elemAnalysisPanel.add(panelElemAn);
         
 	    return elemAnalysisPanel;
     } 
@@ -354,7 +395,13 @@ public class ElementAttributesDialog extends JDialog implements ActionListener {
     	if (e.getSource() == btnOk) { 
     		for (int i = 0; i < elemList.size(); i++) {
     			Face elem = elemList.get(i);
-    			//elem.setValue("ANALYSISMODEL", (String) cmbElemAnalysis.getSelectedItem());
+    			
+    			String selected = (String) cmbElemAnalysis.getSelectedItem();
+    			int pos = selected.indexOf("(");
+    			String anModelId = selected.substring(0, pos - 2);
+    			//System.out.println("Analysis Model of the element:" + anModelId);
+    			
+    			elem.setValue("ANALYSISMODEL", anModelId);
     			elem.setValue("CROSSSECTION",  (String) cmbSectionList.getSelectedItem());
     			elem.setValue("INTEGRATION",   (String) cmbIntegration.getSelectedItem());
     			elem.setValue("CONSTMODEL",   txtfConstModel.getText());
@@ -469,8 +516,10 @@ public class ElementAttributesDialog extends JDialog implements ActionListener {
     		cmbIntegration.setSelectedItem(elIntegrationOrder);
     	}
   		
-  		String elAnalysisModel = ((String) firstElem.getValue("ANALYSISMODEL"));
-		cmbElemAnalysis.setSelectedItem(elAnalysisModel);
+  		String elAnModelId = ((String) firstElem.getValue("ANALYSISMODEL"));
+  		AnalysisModel anModel = AnalysisModel.createInstance(elAnModelId);
+  		String current = elAnModelId + this.getDOFLabels(anModel);
+		cmbElemAnalysis.setSelectedItem(current);
 
   		String elConstModel = ((String) firstElem.getValue("CONSTMODEL"));
   		if (elConstModel != null) {
@@ -478,6 +527,30 @@ public class ElementAttributesDialog extends JDialog implements ActionListener {
   	  		//cmbConstModel.setSelectedItem(elConstModel);
   		}
     }    
+    
+    
+//  ****************************************************************************
+    
+    
+    /**
+     * Returns the DOFs of an Analysis Model.
+     * @param anModel The Analysis Model 
+     * @return dofLabels
+     */
+    private String getDOFLabels(AnalysisModel anModel) {
+    	
+ 		String dofLabels = "  ( ";
+ 		StringPointValues dofsList = anModel.getDOFLabels();
+ 		for (int i = 0; i < dofsList.getSize(); i++) {
+ 			dofLabels += dofsList.getStringPointValue(i);
+ 			if (i < dofsList.getSize() - 1) {
+ 				dofLabels += ", ";
+ 			} else {
+ 				dofLabels += " )";
+ 			}
+ 		}
+    	return dofLabels;
+    }
 
 //  ****************************************************************************
 }

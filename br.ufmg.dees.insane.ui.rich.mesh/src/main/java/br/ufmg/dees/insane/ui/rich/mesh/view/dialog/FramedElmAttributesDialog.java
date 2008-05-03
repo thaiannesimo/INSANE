@@ -124,7 +124,7 @@ public class FramedElmAttributesDialog extends JDialog implements ActionListener
 		this.elemList = elementList;
 		this.firstElem = elementList.get(0);
 		this.meshModel = intFrame.getController().getMeshModel();
-		this.analysisType = meshModel.getGlobalAnalysisModel();
+		this.analysisType = meshModel.getGlobalAnTypeId();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 		this.w = 360;
 		this.htab = 395;

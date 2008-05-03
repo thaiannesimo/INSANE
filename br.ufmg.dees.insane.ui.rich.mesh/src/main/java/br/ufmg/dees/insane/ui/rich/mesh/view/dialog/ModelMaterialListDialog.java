@@ -190,7 +190,7 @@ public class ModelMaterialListDialog extends JDialog implements ActionListener {
 
 		// ComboBox
 		MeshAnalysisModel mam = new MeshAnalysisModel(bundle);
-		mam.makeAnalysis(meshModel.getGlobalAnalysisModel());
+		mam.makeAnalysis(meshModel.getGlobalAnTypeId());
 		ArrayList<String> idMaterialList = mam.getIdMaterialList();
 		
 		cmbMatMedia = new JComboBox();

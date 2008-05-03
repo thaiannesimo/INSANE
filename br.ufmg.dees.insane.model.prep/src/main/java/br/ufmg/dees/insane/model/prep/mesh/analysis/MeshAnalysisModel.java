@@ -52,13 +52,14 @@ import br.ufmg.dees.insane.analysisModel.Solid;
 import br.ufmg.dees.insane.analysisModel.SpaceFrame;
 import br.ufmg.dees.insane.analysisModel.SpaceTruss;
 import br.ufmg.dees.insane.analysisModel.TimoSpaceFrame;
+import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 
 /**
  * This class makes the Global Analysis Model from a analyisModelId.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 18/02/2008
- * @version 18/02/2008
+ * @version 03/05/2008
  */
 public class MeshAnalysisModel {
 	
@@ -709,6 +710,44 @@ public class MeshAnalysisModel {
 			idMaterialList.add("LinearElasticIsotropic");
 		}
 	}
+
+//  ****************************************************************************
+	
+
+	/**
+	 * Returns the cells of the load table that can be modified.
+	 * @param anModel The AnalysisModel
+	 * @return loadTableCellsEditable
+	 */
+	public static ArrayList<Integer> getLoadTableOpenedCell(AnalysisModel anModel) {
+		ArrayList<Integer> loadTableOpenedCells = new ArrayList<Integer>();
+		
+		StringPointValues dofsList = anModel.getDOFLabels();
+		for (int i = 0; i < dofsList.getSize(); i++) {
+			String dof = dofsList.getStringPointValue(i);
+			if (dof.equalsIgnoreCase("Dx")) {
+				loadTableOpenedCells.add(4);
+				
+			} else if (dof.equalsIgnoreCase("Dy")) {
+				loadTableOpenedCells.add(5);
+				
+			} else if (dof.equalsIgnoreCase("Dz")) {
+				loadTableOpenedCells.add(6);
+				
+			} else if (dof.equalsIgnoreCase("Rx")) {
+				loadTableOpenedCells.add(7);
+				
+			} else if (dof.equalsIgnoreCase("Ry")) {
+				loadTableOpenedCells.add(8);
+				
+			} else if (dof.equalsIgnoreCase("Rz")) {
+				loadTableOpenedCells.add(9);
+			}
+		}
+		
+		return loadTableOpenedCells;
+	}
+	
 
 //  ****************************************************************************
 

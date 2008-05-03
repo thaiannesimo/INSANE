@@ -78,13 +78,12 @@ import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
-import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /**
  * This class represents a dialog to set point loads at elements.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 27/10/2007
- * @version 04/02/2008
+ * @version 03/05/2008
  */
 public class FramedPointLoadsDialog extends JDialog implements ActionListener {
 
@@ -134,7 +133,7 @@ public class FramedPointLoadsDialog extends JDialog implements ActionListener {
 		this.state = (PrepViewState) this.intFrame.getView().getViewState();
 		this.length = (Double) firstElem.getValue("LENGTH");
 		this.meshModel = intFrame.getController().getMeshModel();
-		this.gAnalysisType = meshModel.getGlobalAnalysisModel();
+		this.gAnalysisType = meshModel.getGlobalAnTypeId();
 		this.controller = this.intFrame.getController();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 		this.w = 635;
@@ -155,11 +154,12 @@ public class FramedPointLoadsDialog extends JDialog implements ActionListener {
 		nf.setMaximumFractionDigits(3);
 		nf.setMinimumFractionDigits(3);
 
-		this.setTitle(bundle.getString("dlgElPtLoads_msg0") + "  /  " + bundle.getString("dlgAnalysis_msg0") + ":  " + gAnalysisType);
-
-		MeshAnalysisModel mam = new MeshAnalysisModel(bundle);
-		mam.makeAnalysis(meshModel.getGlobalAnalysisModel());
-		this.tableCellsEditable = mam.getTableCellsEditable();
+    	String am = ((String) firstElem.getValue("ANALYSISMODEL"));
+		AnalysisModel anModel = AnalysisModel.createInstance(am);
+		tableCellsEditable = MeshAnalysisModel.getLoadTableOpenedCell(anModel);
+		
+		this.setTitle(bundle.getString("dlgElPtLoads_msg0") + "  /  " 
+				+ bundle.getString("dlgAnalysis_msg401") + ":  " + am);
 		
     	// Verify the system of coordinates
     	if ((gAnalysisType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg10")))    // Euler Space Frame
@@ -759,15 +759,14 @@ public class FramedPointLoadsDialog extends JDialog implements ActionListener {
 	private void mappingLoads(Face face, ArrayList<MeshPointLoad> mplList) {
     	MeshParserElementPontualValue parserPointLoadValue = new MeshParserElementPontualValue(mplList);
 
-		MeshAnalysisModel mam = new MeshAnalysisModel(bundle);
-		mam.makeAnalysis((String) face.getValue("ANALYSISMODEL"));
-    	AnalysisModel anModel = mam.getAnalysisModel();
+		String am = ((String) face.getValue("ANALYSISMODEL"));
+    	AnalysisModel anModel = AnalysisModel.createInstance(am);
     	
     	ArrayList<Vertex> endVertex = (ArrayList<Vertex>) face.getValue("ENDVERTEX");
     	Vertex vi = endVertex.get(0);
     	Vertex vf = endVertex.get(1);
 
-    	parserPointLoadValue.setDoflabels((StringPointValues) vi.getValue("DOF_LABELS"));
+    	parserPointLoadValue.setDoflabels(anModel.getDOFLabels());
     	parserPointLoadValue.setRotation(getRotationMatrixToGlobal(vi, vf, anModel));
     	parserPointLoadValue.setTranslation(getTranslationMatrix(vi, vf, anModel));
     	parserPointLoadValue.computeGlobalValues();

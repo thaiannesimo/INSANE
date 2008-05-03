@@ -32,6 +32,7 @@ import java.awt.geom.Point2D;
 import java.util.ArrayList;
 import java.util.ListIterator;
 
+import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.commons.controller.Composable;
 import br.ufmg.dees.insane.commons.view.IView;
 import br.ufmg.dees.insane.commons.visualizable.NodalLoadVisualizable;
@@ -145,7 +146,9 @@ public class ElementPointLoadsComposer implements Composable {
     	ArrayList<String> incidence = (ArrayList<String>) face.getValue("INCIDENCE");
     	Vertex v1 = meshPrepModel.getDataStructure().getVertex(incidence.get(0));
     	Vertex v2 = meshPrepModel.getDataStructure().getVertex(incidence.get(1));
-    	StringPointValues dofLabels = ((StringPointValues) v1.getValue("DOF_LABELS"));
+    	String am = ((String) face.getValue("ANALYSISMODEL"));
+		AnalysisModel anModel = AnalysisModel.createInstance(am);
+    	StringPointValues dofLabels = (anModel.getDOFLabels());
     	
     	double[] angles = {0, 0, 0};
     	double angleTxt = 0;

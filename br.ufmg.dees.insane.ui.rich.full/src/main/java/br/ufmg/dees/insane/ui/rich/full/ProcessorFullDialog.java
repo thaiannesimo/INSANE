@@ -210,7 +210,7 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
     	elemAnalysisPanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("dlgAnalysis_msg0")));
     	this.setDimensionComponent(elemAnalysisPanel, dimAnalysisPanel);
 
-    	JLabel label = new JLabel(intFrame.getModel().getGlobalAnalysisModel());
+    	JLabel label = new JLabel(intFrame.getModel().getGlobalAnTypeId());
   		this.setDimensionComponent(label, dimTxtf);
     
 		elemAnalysisPanel.add(label);
@@ -1114,7 +1114,7 @@ public class ProcessorFullDialog extends JDialog implements ActionListener {
     private boolean checkAnalysisModel(String solutionAnalysis, String solutionType) {
     	boolean isPossible = false;
     	MeshPrepModel meshModel = intFrame.getModel();
-		String anModelId = meshModel.getGlobalAnalysisModel();
+		String anModelId = meshModel.getGlobalAnTypeId();
 
     	//......................................................................
     	//	                   Linear Static Analysis

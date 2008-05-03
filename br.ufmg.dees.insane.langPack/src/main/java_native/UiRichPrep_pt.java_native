@@ -586,6 +586,8 @@ public class UiRichPrep_pt extends ListResourceBundle {
 
 	    {"dlgAnalysis_msg301", "Modelo de Análise"},
 	    {"dlgAnalysis_msg302", "Verificar  Solução x Modelo de Análise"},
+	    
+	    {"dlgAnalysis_msg401", "Modelo de Análise do Elemento"},
 
 		
 		

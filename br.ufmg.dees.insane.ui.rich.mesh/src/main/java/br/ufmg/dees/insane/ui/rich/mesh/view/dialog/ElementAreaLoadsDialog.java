@@ -87,13 +87,12 @@ import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
-import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 import br.ufmg.dees.insane.util.scalarFunction.IValue;
 
 /** This class represents a dialog to set area loads at elements.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 18/01/2008
- * @version 29/02/2008
+ * @version 03/05/2008
  */
 public class ElementAreaLoadsDialog extends JDialog implements ActionListener {    
 	
@@ -115,7 +114,6 @@ public class ElementAreaLoadsDialog extends JDialog implements ActionListener {
 	private final MeshPrepModel meshModel;
 	private final Face firstElem;
 	private final MeshPrepController controller;
-	private final String gAnalysisType;
 	private int loadingIndex = 0;
 	private int elemAreaLoadIndex = 0;
 	private int nPointLoads = 0;
@@ -140,7 +138,6 @@ public class ElementAreaLoadsDialog extends JDialog implements ActionListener {
     	this.elementsSelected = elementList;
     	this.state = (PrepViewState) this.intFrame.getView().getViewState();
     	this.meshModel = intFrame.getController().getMeshModel();
-    	this.gAnalysisType = meshModel.getGlobalAnalysisModel();
     	this.controller = this.intFrame.getController();
     	this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
     	this.w = 635;
@@ -161,13 +158,15 @@ public class ElementAreaLoadsDialog extends JDialog implements ActionListener {
   		nf.setMaximumFractionDigits(3);
   		nf.setMinimumFractionDigits(3);
 
+    	String am = ((String) firstElem.getValue("ANALYSISMODEL"));
+		AnalysisModel anModel = AnalysisModel.createInstance(am);
+		
+		tableCellsEditable = new ArrayList<Integer>();
+		tableCellsEditable = MeshAnalysisModel.getLoadTableOpenedCell(anModel);
+		
     	this.setTitle(bundle.getString("dlgElAreaLoads_msg0") + "  /  " 
-    			+ bundle.getString("dlgAnalysis_msg0") + ":  " + gAnalysisType);
-    	
-		MeshAnalysisModel mam = new MeshAnalysisModel(bundle);
-		mam.makeAnalysis(meshModel.getGlobalAnalysisModel());
-    	this.tableCellsEditable = mam.getTableCellsEditable();
-    	
+    			+ bundle.getString("dlgAnalysis_msg401") + ":  " + am);
+
     	// Building the table
  		Object[][] cells = new Object[0][10];
   		columnName = new String[10];
@@ -1129,15 +1128,14 @@ public class ElementAreaLoadsDialog extends JDialog implements ActionListener {
         	
         	MeshParserElementAreaValue parserElementAreaValue = new MeshParserElementAreaValue(tempAreaLoadList);
         	
-    		MeshAnalysisModel mam = new MeshAnalysisModel(bundle);
-    		mam.makeAnalysis((String) face.getValue("ANALYSISMODEL"));
-        	AnalysisModel anModel = mam.getAnalysisModel();
+    		String am = ((String) face.getValue("ANALYSISMODEL"));
+        	AnalysisModel anModel = AnalysisModel.createInstance(am);
         	ArrayList<String> incidence = (ArrayList<String>) face.getValue("INCIDENCE");
         	
         	Vertex v1 = meshModel.getDataStructure().getVertex(incidence.get(0));
         	Vertex v2 = meshModel.getDataStructure().getVertex(incidence.get(1));
         	
-        	parserElementAreaValue.setDoflabels((StringPointValues) v1.getValue("DOF_LABELS"));
+        	parserElementAreaValue.setDoflabels(anModel.getDOFLabels());
         	parserElementAreaValue.setRotation(getRotationMatrixToGlobal(incidence, anModel));
         	parserElementAreaValue.setTranslation(getTranslationMatrix(incidence, anModel));
         	ArrayList<IValue> valueList = parserElementAreaValue.computeValues();  

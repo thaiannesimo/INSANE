@@ -67,9 +67,14 @@ public class MeshPrepModel extends PrepModel implements Serializable {
 
 	/** This Model's ProblemDriver. */
 	private String probDriver;
+	
+	/** This global Analysis Type. 
+	 *  See MeshAnalysisModel at { br.ufmg.dees.insane.model.prep.mesh.analysis }
+	 */
+	private String globalAnTypeId;
 
 	/** This Model's global AnalysisModel. */
-	private String globalAnalysisModel;
+	private String globalAnModelId;
 
 	/** This Model's Degeneration list. */
 	private ArrayList<MeshSection> sections = new ArrayList<MeshSection>();
@@ -154,19 +159,31 @@ public class MeshPrepModel extends PrepModel implements Serializable {
 //  ****************************************************************************
 
 	/**
-	 * Returns the global analysis model.
-	 * @return globalAnalysisModel
+	 * @return the globalAnTypeId
 	 */
-	public String getGlobalAnalysisModel() {
-		return globalAnalysisModel;
+	public String getGlobalAnTypeId() {
+		return globalAnTypeId;
 	}
 
 	/**
-	 * Sets the global analysis model.
-	 * @param a The string that represents the analysis model.
+	 * @param globalAnTypeId the globalAnTypeId to set
 	 */
-	public void setGlobalAnalysisModel(String a) {
-		globalAnalysisModel = a;
+	public void setGlobalAnTypeId(String globalAnTypeId) {
+		this.globalAnTypeId = globalAnTypeId;
+	}
+
+	/**
+	 * @return the globalAnModelId
+	 */
+	public String getGlobalAnModelId() {
+		return globalAnModelId;
+	}
+
+	/**
+	 * @param globalAnModelId the globalAnModelId to set
+	 */
+	public void setGlobalAnModelId(String globalAnModelId) {
+		this.globalAnModelId = globalAnModelId;
 	}
 
 //  ****************************************************************************

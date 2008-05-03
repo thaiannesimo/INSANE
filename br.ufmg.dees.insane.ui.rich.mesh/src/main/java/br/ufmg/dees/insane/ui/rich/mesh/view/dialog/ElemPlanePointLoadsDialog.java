@@ -68,6 +68,7 @@ import javax.swing.event.ListSelectionListener;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumnModel;
 
+import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.draw.AreaGPDraw;
 import br.ufmg.dees.insane.draw.Draw;
 import br.ufmg.dees.insane.geometry.computationalGeometry.ComputationalGeometry;
@@ -88,7 +89,7 @@ import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
  * This class represents a dialog to set point loads at elements.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 27/10/2007
- * @version 19/02/2008
+ * @version 03/05/2008
  */
 public class ElemPlanePointLoadsDialog extends JDialog implements ActionListener {
 
@@ -109,7 +110,6 @@ public class ElemPlanePointLoadsDialog extends JDialog implements ActionListener
 	private final MeshPrepModel			meshModel;
 	private final Face					firstElem;
 	private final MeshPrepController	controller;
-	private final String				gAnalysisType;
 	private int							loadingIndex		= 0;
 	private JTable						tablePointLoads;
 	private DTableModel					tableModel;
@@ -130,7 +130,6 @@ public class ElemPlanePointLoadsDialog extends JDialog implements ActionListener
 		this.firstElem = elementList.get(0);
 		this.state = (PrepViewState) this.intFrame.getView().getViewState();
 		this.meshModel = intFrame.getController().getMeshModel();
-		this.gAnalysisType = meshModel.getGlobalAnalysisModel();
 		this.controller = this.intFrame.getController();
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 		this.w = 635;
@@ -151,11 +150,12 @@ public class ElemPlanePointLoadsDialog extends JDialog implements ActionListener
 		nf.setMaximumFractionDigits(3);
 		nf.setMinimumFractionDigits(3);
 
-		this.setTitle(bundle.getString("dlgElPtLoads_msg0") + "  /  " + bundle.getString("dlgAnalysis_msg0") + ":  " + gAnalysisType);
-
-		MeshAnalysisModel mam = new MeshAnalysisModel(bundle);
-		mam.makeAnalysis(meshModel.getGlobalAnalysisModel());
-		this.tableCellsEditable = mam.getTableCellsEditable();
+    	String am = ((String) firstElem.getValue("ANALYSISMODEL"));
+		AnalysisModel anModel = AnalysisModel.createInstance(am);
+		tableCellsEditable = MeshAnalysisModel.getLoadTableOpenedCell(anModel);
+		
+		this.setTitle(bundle.getString("dlgElPtLoads_msg0") + "  /  " 
+				+ bundle.getString("dlgAnalysis_msg401") + ":  " + am);
 		
 		container = getContentPane();
 		container.add(BorderLayout.NORTH, getMainPanel());

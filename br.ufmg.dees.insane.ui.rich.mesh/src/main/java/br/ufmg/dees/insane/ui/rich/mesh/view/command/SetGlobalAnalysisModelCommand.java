@@ -63,7 +63,7 @@ import br.ufmg.dees.insane.util.scalarFunction.ScalarFunction;
  * This command transform a Planar Subdivision from a Mesh Model to a FemModel.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 22/08/2007
- * @version 02/04/2008
+ * @version 03/05/2008
  */
 public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 
@@ -141,18 +141,19 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 			GlobalAnalysisModelDialog dlg = new GlobalAnalysisModelDialog(intFrame);
 
 			if (dlg.getOptionButton() == 0) {
-				String gAnlType = dlg.getAnalysisModel();
+				String gAnlType = dlg.getGlobalAnModelType();
 				
 				if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg1001"))) {
-					// Timoshenko Space Frame
-					meshModel.setGlobalAnalysisModel(bundle.getString("dlgAnalysis_msg11"));
-					
-					//AnalysisModel an = this.getAnalisysModelObject(bundle.getString("dlgAnalysis_msg11"));
-					//meshModel.setGlobalAnalysisModel(an);
+					String anTimoId = bundle.getString("dlgAnalysis_msg11"); // Timoshenko Space Frame
+					AnalysisModel an = this.getAnalisysModelInstance(anTimoId);
+					meshModel.setGlobalAnTypeId(anTimoId);
+					meshModel.setGlobalAnModelId(an.getLabel());
 				} else {
-					meshModel.setGlobalAnalysisModel(gAnlType);
+					AnalysisModel an = this.getAnalisysModelInstance(gAnlType);
+					meshModel.setGlobalAnTypeId(gAnlType);
+					meshModel.setGlobalAnModelId(an.getLabel());
 				}
-				meshModel.getAnalysisModelsList().add(dlg.getAnalysisModel());
+				meshModel.getAnalysisModelsList().add(gAnlType);
 
 				problemDriver = "";
 				elementType = "";
@@ -213,16 +214,19 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 						String faceType = (String) face.getValue("FACETYPE"); 
 						
 						if (faceType.equalsIgnoreCase("AREA")) {
-							// Reissner Mindlin Thick Plate
-							face.setValue("ANALYSISMODEL", (bundle.getString("dlgAnalysis_msg12")));
+							
+							String anTypeId = bundle.getString("dlgAnalysis_msg12"); // Reissner Mindlin Thick Plate
+							AnalysisModel an = this.getAnalisysModelInstance(anTypeId);
+							face.setValue("ANALYSISMODEL", an.getLabel());
 							face.setValue("ELEMENT", "ParametricElement");
 						} else {
-							// Timoshenko Space Frame
-							face.setValue("ANALYSISMODEL", (bundle.getString("dlgAnalysis_msg11")));
+							String anTypeId = bundle.getString("dlgAnalysis_msg11"); // Timoshenko Space Frame
+							AnalysisModel an = this.getAnalisysModelInstance(anTypeId);
+							face.setValue("ANALYSISMODEL", an.getLabel());
 							face.setValue("ELEMENT", elementType);
 						}
 					} else {						
-						face.setValue("ANALYSISMODEL", gAnlType);
+						face.setValue("ANALYSISMODEL", meshModel.getGlobalAnModelId());
 						face.setValue("ELEMENT", elementType);
 					}
 				}
@@ -552,14 +556,14 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 	 * @param anModelType The String
 	 * @return globalAnModel
 	 */
-	private AnalysisModel getAnalisysModelObject(String anModelType) {
+	private AnalysisModel getAnalisysModelInstance(String anModelType) {
 		
-		AnalysisModel globalAnModel = null;
+		AnalysisModel anModelInstance = null;
 		MeshAnalysisModel mam = new MeshAnalysisModel(bundle);
 		mam.makeAnalysis(anModelType);
-		globalAnModel = mam.getAnalysisModel();
+		anModelInstance = mam.getAnalysisModel();
 		
-		return globalAnModel;
+		return anModelInstance;
 	}
 
 

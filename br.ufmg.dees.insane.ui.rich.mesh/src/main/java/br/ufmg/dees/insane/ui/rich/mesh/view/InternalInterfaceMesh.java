@@ -694,7 +694,7 @@ public class InternalInterfaceMesh extends InsaneInternalInterface {
 			menus.add(getMenuWindow());
 			
 			ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", currentLocale);
-			String anModelTxt = this.getController().getMeshModel().getGlobalAnalysisModel();
+			String anModelTxt = this.getController().getMeshModel().getGlobalAnTypeId();
 			if ((anModelTxt.equals(bundle.getString("dlgAnalysis_msg18")))
 			 || (anModelTxt.equals(bundle.getString("dlgAnalysis_msg19")))
 			 || (anModelTxt.equals(bundle.getString("dlgAnalysis_msg20")))

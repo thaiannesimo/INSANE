@@ -83,7 +83,7 @@ public class MakeFemModelCommand implements Command {
 			MeshPrepModel meshModel = this.intFrame.getModel();
 
 			// Verifying the Global Analysis Model
-			String gAnModelId = meshModel.getGlobalAnalysisModel();
+			String gAnModelId = meshModel.getGlobalAnTypeId();
 			
 			if (!gAnModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg9"))) {
 				ParserMeshToFem parser = new ParserMeshToFem(bundle, meshModel);

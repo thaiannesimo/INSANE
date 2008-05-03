@@ -126,7 +126,7 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
 		nf.setMinimumFractionDigits(3);
 
     	MeshAnalysisModel mam = new MeshAnalysisModel(bundle);
-    	mam.makeAnalysis(meshModel.getGlobalAnalysisModel());
+    	mam.makeAnalysis(meshModel.getGlobalAnTypeId());
     	gAnalysisModel = mam.getAnalysisModel();
 		this.tableCellsEditable = mam.getTableCellsEditable();
 		
