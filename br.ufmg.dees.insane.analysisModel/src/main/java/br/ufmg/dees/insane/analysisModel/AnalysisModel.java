@@ -439,7 +439,7 @@ public abstract class AnalysisModel {
 	}
 
 	/**
-	 * Generates a list of the analyis models that combine with a given analysis model.
+	 * Generates a list of the analysis models that combine with a given analysis model.
 	 * @param am The given analysis model
 	 * @return An array with the analysis models that combine with the given analysis model
 	 */
@@ -456,6 +456,56 @@ public abstract class AnalysisModel {
 		return amModelList;
 	}
 
+	/**
+	 * Generates a list of the INSANE solid analysis models.
+	 * @return An array with the INSANE solid analysis models
+	 */
+	public static ArrayList<AnalysisModel> getSolids() {
+		ArrayList<AnalysisModel> amModelList  = new ArrayList<AnalysisModel>();
+		amModelList.add(new Solid());
+		return amModelList;
+	}
+	
+	/**
+	 * Generates a list of the INSANE plane analysis models.
+	 * @return An array with the INSANE plane analysis models
+	 */
+	public static ArrayList<AnalysisModel> getPlanes() {
+		ArrayList<AnalysisModel> amModelList  = new ArrayList<AnalysisModel>();
+		amModelList.add(new Axisymmetric());
+		amModelList.add(new BFSKirchhoffPlate());
+		amModelList.add(new CKZKirchhoffPlate());
+		amModelList.add(new CowperKirchhoffPlate());
+		amModelList.add(new Heterosis());
+		amModelList.add(new MZCKirchhoffPlate());
+		amModelList.add(new PlaneStrain());
+		amModelList.add(new PlaneStress());
+		amModelList.add(new PolarPlaneStrain());
+		amModelList.add(new PolarPlaneStress());
+		amModelList.add(new ReissnerMindlinPlate());
+		return amModelList;
+	}
+	
+	/**
+	 * Generates a list of the INSANE line analysis models.
+	 * @return An array with the INSANE line analysis models
+	 */
+	public static ArrayList<AnalysisModel> getLines() {
+		ArrayList<AnalysisModel> amModelList  = new ArrayList<AnalysisModel>();
+		amModelList.add(new Beam());
+		amModelList.add(new EulerSpaceFrame());
+		amModelList.add(new Grid());
+		amModelList.add(new Line_1D());
+		amModelList.add(new Line_2D());
+		amModelList.add(new Line_3D());
+		amModelList.add(new PlaneFrame());
+		amModelList.add(new PlaneTruss());
+		amModelList.add(new SpaceFrame());
+		amModelList.add(new SpaceTruss());
+		amModelList.add(new TimoSpaceFrame());
+		return amModelList;
+	}
+	
 	/**
 	 * Returns a list with all instanciable analysis models.
 	 * @return A list with all instanciable analysis models.
