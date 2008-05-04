@@ -562,7 +562,7 @@ public class UiRichPrep extends ListResourceBundle {
 		{"dlgAnalysis_msg30", "Micropolar Continua Plane Stress"},
 		{"dlgAnalysis_msg31", "Micropolar Continua Plane Strain"},
 		
-		{"dlgAnalysis_msg1001", "Floor"},
+		{"dlgAnalysis_msg1001", "Floor (Timoshenko Space Frame + Reissner Mindlin Thick Plate)"},
 		
 		{"dlgAnalysis_msg99", "For the Analysis Model: "},
 		{"dlgAnalysis_msg100", "\nit's not possible to combine elements."},

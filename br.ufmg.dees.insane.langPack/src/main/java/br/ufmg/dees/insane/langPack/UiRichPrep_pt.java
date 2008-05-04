@@ -562,7 +562,7 @@ public class UiRichPrep_pt extends ListResourceBundle {
 		{"dlgAnalysis_msg30", "Estado Plano de Tens\u00e3o em Meio Cont\u00ednuo Micropolar"},
 		{"dlgAnalysis_msg31", "Estado Plano de Deforma\u00e7\u00e3o em Meio Cont\u00ednuo Micropolar"},
 		
-		{"dlgAnalysis_msg1001", "Pavimento (Barras + Planos)"},
+		{"dlgAnalysis_msg1001", "Pavimento (P\u00f3rtico Espacial de Timoshenko + Placa Espessa de Reissner Mindlin)"},
 		
 		{"dlgAnalysis_msg99", "Para o modelo de an\u00e1lise: "},
 		{"dlgAnalysis_msg100", "\nn\u00e3o \u00e9 poss\u00edvel combinar elementos."},

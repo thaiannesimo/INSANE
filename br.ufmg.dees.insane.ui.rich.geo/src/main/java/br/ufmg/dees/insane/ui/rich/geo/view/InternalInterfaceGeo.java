@@ -190,7 +190,7 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 	private Command				cmdRotationZ			= new SetRotationZCommand(this);
 	private Command				cmdPerspectiveSE		= new SetPerspectiveSECommand(this);
 	private Command				cmdPerspectiveSW		= new SetPerspectiveSWCommand(this);
-	private Command				cmdShowOnly				= new ShowOnlyCommand(this);
+	private Command				cmdShowSelected			= new ShowOnlyCommand(this);
 	private Command				cmdHideSelected			= new HideSelectedCommand(this);
 	private Command				cmdShowAll				= new ShowAllCommand(this);
 	private Command				setScaleMouseCmd		= new SetScaleMouseCommand(this);
@@ -357,9 +357,11 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 	private static JMenu		menuView				= new JMenu();
 	private static CmdMenu		itemAddView				= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/AddView16.gif")));
 	private static CmdMenu		itemViews				= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/MdlView.gif")));
-	private static CmdMenu		itemShowOnly			= new CmdMenu();
-	private static CmdMenu		itemHideSelected		= new CmdMenu();
-	private static CmdMenu		itemShowAll				= new CmdMenu();
+	private static CmdMenu		itemShowSelected		= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowSelection.gif")));
+	private static CmdMenu		itemHideSelected		= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/HideSelection.gif")));
+	private static CmdMenu		itemShowAll				= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowAll.gif")));
+
+
 	private static CmdMenu		itemWindow				= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Zoom16.gif")));
 	private static CmdMenu		itemZoomIn				= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomIn16.gif")));
 	private static CmdMenu		itemZoomOut				= new CmdMenu(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ZoomOut16.gif")));
@@ -478,6 +480,13 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 
 	// ToolBar Elevation
 	private static JToolBar		elevToolBar				= new JToolBar();
+	
+	// ToolBar Show
+	private static JToolBar		showElemToolBar		= new JToolBar();
+	private static CmdButton 	btnShowSelected     = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowSelection.gif")));
+	private static CmdButton 	btnShowAll          = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/ShowAll.gif")));
+	private static CmdButton 	btnHideSelected     = new CmdButton(new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/HideSelection.gif")));
+		
 
 	// private static CmdButton cut = new CmdButton(new
 	// ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Cut16.gif")));
@@ -680,6 +689,7 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 		tbs.add(getToolBarSelect());
 		tbs.add(getToolBarModify());
 		tbs.add(getToolBarInquiry());
+		tbs.add(getToolBarShowElement());
 		return tbs;
 	}
 
@@ -975,9 +985,14 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 
 		dcfAngIncr.setToolTipText(bundle.getString("uiAngIncr"));
 
-		itemShowOnly.setText(bundle.getString("uiShowSelected"));
+		itemShowSelected.setText(bundle.getString("uiShowSelected"));
+		btnShowSelected.setToolTipText(bundle.getString("uiShowSelected"));
+		
 		itemHideSelected.setText(bundle.getString("uiHideSelected"));
+		btnHideSelected.setToolTipText(bundle.getString("uiHideSelected"));
+		
 		itemShowAll.setText(bundle.getString("uiShowAll"));
+		btnShowAll.setToolTipText(bundle.getString("uiShowAll"));
 
 		// Work Plane ToolBar
 		workPlaneToolBar.setName(bundle.getString("uiWorkPlaneToolBar"));
@@ -1327,10 +1342,10 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 
 		menuView.addSeparator();
 
-		menuView.add(itemShowOnly);
-		itemShowOnly.removeListeners();
-		itemShowOnly.setCommand(cmdShowOnly);
-		itemShowOnly.addActionListener(this);
+		menuView.add(itemShowSelected);
+		itemShowSelected.removeListeners();
+		itemShowSelected.setCommand(cmdShowSelected);
+		itemShowSelected.addActionListener(this);
 
 		menuView.add(itemHideSelected);
 		itemHideSelected.removeListeners();
@@ -2057,6 +2072,37 @@ public class InternalInterfaceGeo extends InsaneInternalInterface {
 
 		return inquiryToolBar;
 	}
+	
+// ****************************************************************************
+
+	/** 
+	 * Makes the Show/Hide Element ToolBar with its components.
+	 * @return showElemToolBar
+	 */
+	private JToolBar getToolBarShowElement() {
+		showElemToolBar.removeAll();
+		showElemToolBar.setFloatable(true);
+
+		showElemToolBar.add(btnShowSelected);
+		setDimensionButtons(btnShowSelected);
+		btnShowSelected.removeListeners();
+		btnShowSelected.setCommand(cmdShowSelected);
+		btnShowSelected.addActionListener(this);
+				
+		showElemToolBar.add(btnShowAll);
+		setDimensionButtons(btnShowAll);
+		btnShowAll.removeListeners();
+		btnShowAll.setCommand(cmdShowAll);
+		btnShowAll.addActionListener(this);
+		
+		showElemToolBar.add(btnHideSelected);
+		setDimensionButtons(btnHideSelected);
+		btnHideSelected.removeListeners();
+		btnHideSelected.setCommand(cmdHideSelected);
+		btnHideSelected.addActionListener(this);
+		
+		return showElemToolBar;
+	}		
 
 // ****************************************************************************
 
