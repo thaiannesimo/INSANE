@@ -30,6 +30,7 @@ import java.util.ArrayList;
 import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.linearAlgebra.LinearEquationSystems;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /** 
@@ -327,24 +328,17 @@ public abstract class Plane extends AnalysisModel {
 		// TODO Auto-generated method stub
 		return null;
 	}
-
+	
 	/** {@inheritDoc} */
 	@Override
 	public IVector getPrincipalDualInternalVariables(IVector s) {
-		IVector principalStress = new IVector(2);
-		double aux = Math.pow((s.getElement(0) - s.getElement(1)) / 2.0, 2.0) + (s.getElement(2) * s.getElement(2));
-		double aux2 = (s.getElement(0) + s.getElement(1)) / 2.0 + Math.sqrt(aux);
-		double aux3 = (s.getElement(0) + s.getElement(1)) / 2.0 - Math.sqrt(aux);
-		if (aux2 > aux3) {
-			principalStress.setElement(0, aux2);
-			principalStress.setElement(1, aux3);
-		} else {
-			principalStress.setElement(0, aux3);
-			principalStress.setElement(1, aux2);
-		}
+		IVector principalStress = new IVector(3);
+		double a = -this.getI1(s);
+		double b = this.getI2(s);
+		double c = -this.getI3(s);
+		LinearEquationSystems sel = new LinearEquationSystems();
+		principalStress = sel.cardanMethodo(a, b, c);
 		return principalStress;
 	}
-	
-	
 	
 }

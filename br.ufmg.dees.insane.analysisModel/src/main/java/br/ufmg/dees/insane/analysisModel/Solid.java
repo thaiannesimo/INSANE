@@ -28,11 +28,10 @@ package br.ufmg.dees.insane.analysisModel;
 import java.io.Serializable;
 import java.util.ArrayList;
 
-import br.ufmg.dees.insane.util.eigenvalueSolver.EigenvalueSolver;
-import br.ufmg.dees.insane.util.eigenvalueSolver.InverseIteration;
 import br.ufmg.dees.insane.util.geometricProperties.GeometricProperties;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.linearAlgebra.LinearEquationSystems;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 
 /**
@@ -533,7 +532,7 @@ public class Solid extends  AnalysisModel implements Serializable {
 		double s3 = s.getElement(3);
 		double s4 = s.getElement(4);
 		double s5 = s.getElement(5);
-		return (-(s1 * s2 - s5 * s5) - (s0 * s2 - s4 * s4) - (s0 * s1 - s3 * s3));
+		return ((s1 * s2 - s5 * s5) + (s0 * s2 - s4 * s4) + (s0 * s1 - s3 * s3));
 	}
 
 	/** {@inheritDoc} */
@@ -547,12 +546,12 @@ public class Solid extends  AnalysisModel implements Serializable {
 		double s4 = s.getElement(4);
 		double s5 = s.getElement(5);
 
-		derivate.setElement(0, -(s1 + s2));
-		derivate.setElement(1, -(s0 + s2));        
-		derivate.setElement(2, -(s0 + s1));
-		derivate.setElement(3, 2.0 * s3);
-		derivate.setElement(4, 2.0 * s4);
-		derivate.setElement(5, 2.0 * s5);
+		derivate.setElement(0, (s1 + s2));
+		derivate.setElement(1, (s0 + s2));        
+		derivate.setElement(2, (s0 + s1));
+		derivate.setElement(3, -2.0 * s3);
+		derivate.setElement(4, -2.0 * s4);
+		derivate.setElement(5, -2.0 * s5);
 		return derivate;
 	}
 
@@ -798,16 +797,14 @@ public class Solid extends  AnalysisModel implements Serializable {
 	
 	/** {@inheritDoc} */
 	@Override
-	public IVector getPrincipalDualInternalVariables(IVector s) {		
-		IMatrix stress = this.toTensor(s);
-		IMatrix ident = new IMatrix(3, 3);
-		EigenvalueSolver myModal = new InverseIteration();
-		myModal.setModalProblem(stress, ident);
-		myModal.setNumOfModes(3);
-		myModal.setPrecision(0.0001);
-		myModal.modalSolver();
-		return (new IVector(myModal.getEigenValues()));
-		
+	public IVector getPrincipalDualInternalVariables(IVector s) {
+		double a = -this.getI1(s);
+		System.out.println("a:" + a);
+		double b = this.getI2(s);
+		double c = -this.getI3(s);
+		LinearEquationSystems sel = new LinearEquationSystems();
+		IVector principalStress = sel.cardanMethodo(a, b, c);
+		return principalStress;
 	}
 	
 	

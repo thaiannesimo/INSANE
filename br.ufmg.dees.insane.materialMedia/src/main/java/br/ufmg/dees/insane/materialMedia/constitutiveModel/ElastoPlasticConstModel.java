@@ -29,10 +29,13 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.analysisModel.Axisymmetric;
+import br.ufmg.dees.insane.analysisModel.Line_1D;
+import br.ufmg.dees.insane.analysisModel.Line_2D;
+import br.ufmg.dees.insane.analysisModel.Line_3D;
 import br.ufmg.dees.insane.analysisModel.PlaneStrain;
 import br.ufmg.dees.insane.analysisModel.PlaneStress;
-import br.ufmg.dees.insane.analysisModel.PolarPlaneStrain;
-import br.ufmg.dees.insane.analysisModel.PolarPlaneStress;
+import br.ufmg.dees.insane.analysisModel.Solid;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.materialMedia.material.VonMises;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -151,8 +154,11 @@ public abstract class ElastoPlasticConstModel extends ConstitutiveModel implemen
 	public boolean isCombinable(AnalysisModel am) {
 		if (am instanceof PlaneStrain 
 				|| am instanceof PlaneStress 
-				|| am instanceof PolarPlaneStrain 
-				|| am instanceof PolarPlaneStress) {
+				|| am instanceof Axisymmetric
+				|| am instanceof Line_1D
+				|| am instanceof Line_2D
+				|| am instanceof Line_3D
+				|| am instanceof Solid) {
 			return true;
 		}
 		return false;

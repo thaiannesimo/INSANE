@@ -29,6 +29,9 @@ import java.io.Serializable;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.Axisymmetric;
+import br.ufmg.dees.insane.analysisModel.Line_1D;
+import br.ufmg.dees.insane.analysisModel.Line_2D;
+import br.ufmg.dees.insane.analysisModel.Line_3D;
 import br.ufmg.dees.insane.analysisModel.PlaneStrain;
 import br.ufmg.dees.insane.analysisModel.PlaneStress;
 import br.ufmg.dees.insane.analysisModel.Solid;
@@ -66,7 +69,10 @@ public abstract class MicroplaneConstModel  extends ConstitutiveModel implements
 	/** {@inheritDoc} */
 	public boolean isCombinable(AnalysisModel am) {
 		if (am instanceof PlaneStrain 
-			|| am instanceof PlaneStress 
+			|| am instanceof PlaneStress
+			|| am instanceof Line_1D
+			|| am instanceof Line_2D
+			|| am instanceof Line_3D
 			|| am instanceof Solid 
 			|| am instanceof Axisymmetric) {
 			return true;

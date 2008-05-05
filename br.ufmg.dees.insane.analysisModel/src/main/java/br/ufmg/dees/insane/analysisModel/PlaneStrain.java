@@ -188,7 +188,7 @@ public class PlaneStrain extends Plane implements Serializable {
 		tensor.setElement(0, 0, a.getElement(0, 0));
 		tensor.setElement(0, 1, a.getElement(0, 1));
 		tensor.setElement(1, 0, a.getElement(1, 0));
-		tensor.setElement(1, 1, a.getElement(1, 1));
+		tensor.setElement(1, 1, a.getElement(1, 1));		
 		tensor.setElement(0, 3, a.getElement(0, 2));
 		tensor.setElement(3, 0, a.getElement(2, 0));
 		tensor.setElement(3, 3, a.getElement(2, 2));
@@ -245,7 +245,7 @@ public class PlaneStrain extends Plane implements Serializable {
 	@Override
 	public double getJ3(IVector s) {
 		IVector dev = this.getDeviatoricDualInternalVariable(s);
-		double j3  = dev.getElement(0) * dev.getElement(1) * dev.getElement(2) - dev.getElement(3) * dev.getElement(3) * dev.getElement(2);
+		double j3  = dev.getElement(0) * dev.getElement(1) * dev.getElement(3) - dev.getElement(2) * dev.getElement(2) * dev.getElement(3);
 		return j3;
 	}
 
@@ -253,64 +253,65 @@ public class PlaneStrain extends Plane implements Serializable {
 	@Override
 	public IVector getdJ3dSIG(IVector s) {
 		IVector derivate = new IVector(4);
-		double dJ3dsx = ((1.0 / 9.0) * (4.0 * s.getElement(1) * s.getElement(2) - 2.0 * s.getElement(0) * s.getElement(2) - s.getElement(2) * s.getElement(2) - 2.0 * s.getElement(0) * s.getElement(1) - s.getElement(1) * s.getElement(1) + 2.0 * s.getElement(0) * s.getElement(0))) + ((1.0 / 3.0) * (s.getElement(3) * s.getElement(3)));
-		double dJ3dsy = ((1.0 / 9.0) * (4.0 * s.getElement(0) * s.getElement(2) - 2.0 * s.getElement(1) * s.getElement(2) - s.getElement(2) * s.getElement(2) - 2.0 * s.getElement(0) * s.getElement(1) - s.getElement(0) * s.getElement(0) + 2.0 * s.getElement(1) * s.getElement(1))) + ((1.0 / 3.0) * (s.getElement(3) * s.getElement(3)));
-		double dJ3dsz = ((1.0 / 9.0) * (4.0 * s.getElement(0) * s.getElement(1) - 2.0 * s.getElement(0) * s.getElement(2) - s.getElement(0) * s.getElement(0) - 2.0 * s.getElement(2) * s.getElement(1) - s.getElement(1) * s.getElement(1) + 2.0 * s.getElement(2) * s.getElement(2))) - ((1.0 / 3.0) * (2.0 * s.getElement(3) * s.getElement(3)));
-		double dJ3dsxy = -((1.0 / 3.0) * (4.0 * s.getElement(3) * s.getElement(2) - 2.0 * s.getElement(3) * s.getElement(0) - 2.0 * s.getElement(3) * s.getElement(1)));
+		double dJ3dsx = ((1.0 / 9.0) * (4.0 * s.getElement(1) * s.getElement(3) - 2.0 * s.getElement(0) * s.getElement(3) - s.getElement(3) * s.getElement(3) - 2.0 * s.getElement(0) * s.getElement(1) - s.getElement(1) * s.getElement(1) + 2.0 * s.getElement(0) * s.getElement(0))) + ((1.0 / 3.0) * (s.getElement(2) * s.getElement(2)));
+		double dJ3dsy = ((1.0 / 9.0) * (4.0 * s.getElement(0) * s.getElement(3) - 2.0 * s.getElement(1) * s.getElement(3) - s.getElement(3) * s.getElement(3) - 2.0 * s.getElement(0) * s.getElement(1) - s.getElement(0) * s.getElement(0) + 2.0 * s.getElement(1) * s.getElement(1))) + ((1.0 / 3.0) * (s.getElement(2) * s.getElement(2)));
+		double dJ3dsz = ((1.0 / 9.0) * (4.0 * s.getElement(0) * s.getElement(1) - 2.0 * s.getElement(0) * s.getElement(3) - s.getElement(0) * s.getElement(0) - 2.0 * s.getElement(3) * s.getElement(1) - s.getElement(1) * s.getElement(1) + 2.0 * s.getElement(3) * s.getElement(3))) - ((1.0 / 3.0) * (2.0 * s.getElement(2) * s.getElement(2)));
+		double dJ3dsxy = -((1.0 / 3.0) * (4.0 * s.getElement(2) * s.getElement(3) - 2.0 * s.getElement(2) * s.getElement(0) - 2.0 * s.getElement(2) * s.getElement(1)));
 		derivate.setElement(0, dJ3dsx);
 		derivate.setElement(1, dJ3dsy);
-		derivate.setElement(2, dJ3dsz);
-		derivate.setElement(3, dJ3dsxy);
+		derivate.setElement(2, dJ3dsxy);
+		derivate.setElement(3, dJ3dsz);
 		return derivate;
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public double getI1(IVector s) {
-		return (s.getElement(0) + s.getElement(1) + s.getElement(2));
+		return (s.getElement(0) + s.getElement(1) + s.getElement(3));
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public IVector getdI1dSIG(IVector s) {
-		IVector derivate = new IVector(3);
+		IVector derivate = new IVector(4);
 		derivate.setElement(0, 1.0);
 		derivate.setElement(1, 1.0);
-		derivate.setElement(2, 1.0);
+		derivate.setElement(2, 0.0);
+		derivate.setElement(3, 1.0);
 		return derivate;
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public double getI2(IVector s) {
-		return (s.getElement(0) * s.getElement(1) + s.getElement(0) * s.getElement(2) + s.getElement(1) * s.getElement(2) - s.getElement(3) * s.getElement(3));
+		return (s.getElement(0) * s.getElement(1) + s.getElement(0) * s.getElement(3) + s.getElement(1) * s.getElement(3) - s.getElement(2) * s.getElement(2));
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public IVector getdI2dSIG(IVector s) {
 		IVector derivate = new IVector(4);
-		derivate.setElement(0, s.getElement(1) + s.getElement(2));
-		derivate.setElement(1, s.getElement(0) + s.getElement(2));
-		derivate.setElement(2, s.getElement(0) + s.getElement(1));
-		derivate.setElement(3, -2.0 * s.getElement(3));
+		derivate.setElement(0, s.getElement(1) + s.getElement(3));
+		derivate.setElement(1, s.getElement(0) + s.getElement(3));
+		derivate.setElement(2, -2.0 * s.getElement(2));
+		derivate.setElement(3, s.getElement(0) + s.getElement(1));
 		return derivate;
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public double getI3(IVector s) {
-		return (s.getElement(0) * s.getElement(1) * s.getElement(2) - s.getElement(2) * s.getElement(3) * s.getElement(3));
+		return (s.getElement(0) * s.getElement(1) * s.getElement(3) - s.getElement(3) * s.getElement(2) * s.getElement(2));
 	}
 
 	/** {@inheritDoc} */
 	@Override
 	public IVector getdI3dSIG(IVector s) {
 		IVector derivate = new IVector(4);
-		derivate.setElement(0, s.getElement(1) * s.getElement(2));
-		derivate.setElement(1, s.getElement(0) * s.getElement(2));
-		derivate.setElement(2, s.getElement(0) * s.getElement(1) - s.getElement(3) * s.getElement(3));
-		derivate.setElement(3, -2.0 * s.getElement(2) * s.getElement(3));
+		derivate.setElement(0, s.getElement(1) * s.getElement(3));
+		derivate.setElement(1, s.getElement(0) * s.getElement(3));
+		derivate.setElement(2, -2.0 * s.getElement(3) * s.getElement(2));
+		derivate.setElement(3, s.getElement(0) * s.getElement(1) - s.getElement(2) * s.getElement(2));
 		return derivate;
 	}
 
@@ -403,5 +404,4 @@ public class PlaneStrain extends Plane implements Serializable {
 		return mat;
 	}
 	
-	
-}
+	}

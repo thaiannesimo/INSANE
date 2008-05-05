@@ -26,8 +26,8 @@
 package br.ufmg.dees.insane.materialMedia.material;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.analysisModel.PlaneStrain;
-import br.ufmg.dees.insane.analysisModel.PlaneStress;
+import br.ufmg.dees.insane.analysisModel.PolarPlaneStrain;
+import br.ufmg.dees.insane.analysisModel.PolarPlaneStress;
 
 /**
  * A class representing PolarMaterial.
@@ -53,8 +53,8 @@ public abstract class PolarMaterial extends LinearElasticIsotropic {
 	/** {@inheritDoc} */
 	@Override
 	public boolean isCombinable(AnalysisModel a) {
-		if (a instanceof PlaneStress 
-				|| a instanceof PlaneStrain) {
+		if (a instanceof PolarPlaneStress 
+				|| a instanceof PolarPlaneStrain) {
 			return true;
 		}
 		return false;

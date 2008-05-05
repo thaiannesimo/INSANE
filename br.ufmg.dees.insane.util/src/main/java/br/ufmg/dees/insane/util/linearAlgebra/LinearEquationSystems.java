@@ -149,5 +149,25 @@ public class LinearEquationSystems implements Serializable {
 		x.ludBackSolve(cho, v, permutation);
 		return x;
 	}
+	
+	/**
+	 * @param a The degree second term coefficient of the degree third equation to be resolved.
+	 * @param b The degree first term coefficient of the degree third equation to be resolved.
+	 * @param c The degree zero term coefficient of the degree third equation to be resolved.
+	 * @return The roots of the degree third equation. 
+	 */
+	public IVector cardanMethodo(double a, double b, double c) {
+		IVector roots = new IVector(3);
+		double p = (a * a - 3.0 * b) / 9.0;
+		double q = (9.0 * a * b - 2.0 * Math.pow(a, 3) - 27.0 * c) / 54.0;
+		double theta = Math.acos(q / Math.pow(p, 1.0 / 3.0));
+		double y1 = 2.0 * Math.sqrt(p) * Math.cos(theta / 3.0);
+		double y2 = 2.0 * Math.sqrt(p) * Math.cos((theta + 4.0 * Math.PI) / 3.0);
+		double y3 = 2.0 * Math.sqrt(p) * Math.cos((theta + 2.0 * Math.PI) / 3.0);
+		roots.setElement(0, y1 - a / 3.0);
+		roots.setElement(1, y2 - a / 3.0);
+		roots.setElement(2, y3 - a / 3.0);
+		return roots;
+	}
 
 }
