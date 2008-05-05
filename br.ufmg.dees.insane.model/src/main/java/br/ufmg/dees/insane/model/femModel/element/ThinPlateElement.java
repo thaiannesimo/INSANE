@@ -43,7 +43,8 @@ import br.ufmg.dees.insane.util.numericalIntegration.GaussPoint;
 import br.ufmg.dees.insane.util.numericalIntegration.IntegrationPoint;
 
 /**
- * A class representing a thin plate element.
+ * A class representing a thin plate element. 
+ * (Used in analysis with analytical integration)
  * @author Samir Silva, Roque Pitangueira
  * @since 13/09/2006
  */
