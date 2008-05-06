@@ -129,6 +129,8 @@ public class Insane {
 			Font fontCurrent = UIManager.getFont("Button.font");
 			String name = fontCurrent.getName();
 
+			Thread.sleep(1000);
+			
 			// Creates similar font with the specified style and size
 			FontUIResource fontResourceNew = new FontUIResource(name, Font.PLAIN, 12);
 
