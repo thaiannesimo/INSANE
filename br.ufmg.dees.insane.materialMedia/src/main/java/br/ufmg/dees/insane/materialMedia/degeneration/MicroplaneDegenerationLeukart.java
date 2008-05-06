@@ -190,7 +190,11 @@ public class MicroplaneDegenerationLeukart extends MicroplaneDegeneration {
 		mpdintvar.setElement(2, ((IVector) mp.getConstitutiveVariables(MicroplaneConstModelLeukart.STRAINS)).getElement(2) - ((IVector) mp.getPreviousVariables(MicroplaneConstModelLeukart.STRAINS)).getElement(2));
 		mpdintvar.setElement(3, ((IVector) mp.getConstitutiveVariables(MicroplaneConstModelLeukart.STRAINS)).getElement(3) - ((IVector) mp.getPreviousVariables(MicroplaneConstModelLeukart.STRAINS)).getElement(3));
 		mp.setConstitutiveVariables(MicroplaneConstModelLeukart.INC_STRAINS, mpdintvar);
-		this.equivalentStrain(ev, ed, mp.getMaterial());
+		//this.equivalentStrain(ev, ed, mp.getMaterial());
+		Tensor aux1 = ev.scale(3.0 * ((Leukart) mp.getMaterial()).getK0K1());
+		Tensor aux2 = (ed.iDOTi(ed)).scale(1.5 * ((Leukart) mp.getMaterial()).getK2());
+		double aux3 = aux1.getElement(0, 0) + Math.sqrt(aux1.getElement(0, 0) * aux1.getElement(0, 0) + aux2.getElement(0, 0));
+		mp.setConstitutiveVariables(MicroplaneConstModelLeukart.EQUIVALENTSTRAIN, aux3);
 		return mpintvar;
 	}
 
@@ -223,24 +227,7 @@ public class MicroplaneDegenerationLeukart extends MicroplaneDegeneration {
 		}
 		mp.setConstitutiveVariables(MicroplaneConstModelLeukart.KMIC, kmic);
 	}
-	
-	/** It calculates the equivalent strain according to the modified von Mises.
-	 * @param ed  Deviatoric strain vector.
-	 * @param mat The material's microplane.
-	 * @param ev  Volumetric strain.
-	 */
-	public void equivalentStrain(Tensor ev, Tensor ed, Material mat) {
-		ListIterator<MaterialPoint> mps = this.getMaterialPoints().listIterator();
-		while (mps.hasNext()) {	
-			MicroplaneMaterialPoint mpt = (MicroplaneMaterialPoint) mps.next();
-			Tensor aux1 = ev.scale(3.0 * ((Leukart) mat).getK0K1());
-			Tensor aux2 = (ed.iDOTi(ed)).scale(1.5 * ((Leukart) mat).getK2());
-			double aux3 = aux1.getElement(0, 0) + Math.sqrt(aux1.getElement(0, 0) * aux1.getElement(0, 0) + aux2.getElement(0, 0));
-			mpt.setConstitutiveVariables(MicroplaneConstModelLeukart.EQUIVALENTSTRAIN, aux3);
-		}
-		
-		
-	}
+
 	
 	/** It calculates the damage variable that bounds between the value zero, which corresponds to the undamaged state and the value
 	 * one, which defines the complete rupture of the material.
