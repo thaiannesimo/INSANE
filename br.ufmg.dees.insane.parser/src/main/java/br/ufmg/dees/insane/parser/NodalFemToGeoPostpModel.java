@@ -392,9 +392,6 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 //			}
 
 			
-			
-			
-			
 			//Fill the elements point dual variable
 			for (int j = 0; j < loading.getElmPointLoads().keySet().size(); j++) {
 				Element element = ((Element) loading.getElmPointLoads().keySet().toArray()[j]);
@@ -402,7 +399,8 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 
 				if (element.getElementValues().containsKey(Element.POINT_DUAL_VARIABLE)) {
 					ParserElementPontualValue parserElementPontualValue = new ParserElementPontualValue(loading.getElmPointLoad(element));
-					parserElementPontualValue.setDoflabels((StringPointValues) element.getIncidence().get(0).getNodeValues(Node.DOF_LABELS));
+					//parserElementPontualValue.setDoflabels((StringPointValues) element.getIncidence().get(0).getNodeValues(Node.DOF_LABELS));
+					parserElementPontualValue.setDoflabels((StringPointValues) element.getIncidence().get(0).getDofLables());
 					parserElementPontualValue.setRotation(getRotationMatrixToGlobal(element));
 					parserElementPontualValue.setTranslation(getTranslationMatrix(element));
 					ArrayList<IValue> values = parserElementPontualValue.computeValues();
@@ -421,7 +419,8 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 
 				if (element.getElementValues().containsKey(Element.LINE_DUAL_VARIABLE)) {
 					ParserElementLineValue parserElementLineValue = new ParserElementLineValue(loading.getElmLineLoad(element));
-					parserElementLineValue.setDoflabels((StringPointValues) element.getIncidence().get(0).getNodeValues(Node.DOF_LABELS));
+					//parserElementLineValue.setDoflabels((StringPointValues) element.getIncidence().get(0).getNodeValues(Node.DOF_LABELS));
+					parserElementLineValue.setDoflabels((StringPointValues) element.getIncidence().get(0).getDofLables());
 					parserElementLineValue.setRotation(getRotationMatrixToGlobal(element));
 					parserElementLineValue.setTranslation(getTranslationMatrix(element));
 					ArrayList<IValue> values = parserElementLineValue.computeValues();
@@ -440,7 +439,8 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 
 				if (element.getElementValues().containsKey(Element.AREA_DUAL_VARIABLE)) {
 					ParserElementAreaValue parserElementAreaValue = new ParserElementAreaValue(loading.getElmAreaLoad(element));
-					parserElementAreaValue.setDoflabels((StringPointValues) element.getIncidence().get(0).getNodeValues(Node.DOF_LABELS));
+					//parserElementAreaValue.setDoflabels((StringPointValues) element.getIncidence().get(0).getNodeValues(Node.DOF_LABELS));
+					parserElementAreaValue.setDoflabels((StringPointValues) element.getIncidence().get(0).getDofLables());
 					parserElementAreaValue.setRotation(getRotationMatrixToGlobal(element));
 					parserElementAreaValue.setTranslation(getTranslationMatrix(element));
 					ArrayList<IValue> values = parserElementAreaValue.computeValues();
@@ -459,7 +459,8 @@ public class NodalFemToGeoPostpModel implements ParserPostpModel {
 
 				if (element.getElementValues().containsKey(Element.VOLUME_DUAL_VARIABLE)) {
 					ParserElementVolumeValue parserElementVolumeValue = new ParserElementVolumeValue(loading.getElmVolumeLoad(element));
-					parserElementVolumeValue.setDoflabels((StringPointValues) element.getIncidence().get(0).getNodeValues(Node.DOF_LABELS));
+					//parserElementVolumeValue.setDoflabels((StringPointValues) element.getIncidence().get(0).getNodeValues(Node.DOF_LABELS));
+					parserElementVolumeValue.setDoflabels((StringPointValues) element.getIncidence().get(0).getDofLables());
 					parserElementVolumeValue.setRotation(getRotationMatrixToGlobal(element));
 					parserElementVolumeValue.setTranslation(getTranslationMatrix(element));
 					ArrayList<IValue> values = parserElementVolumeValue.computeValues();

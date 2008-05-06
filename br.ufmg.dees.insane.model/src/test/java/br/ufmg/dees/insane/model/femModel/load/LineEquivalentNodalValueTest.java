@@ -103,6 +103,8 @@ public class LineEquivalentNodalValueTest extends TestCase {
 		element.setAnalysisModel(am);
 		element.setShape(shp);
 		element.setIncidence(inc);
+		element.setDOFLabels();
+		
 
 		DoublePointValues l1 = new DoublePointValues();
 		l1.addDoublePointValue(0, 2.0);

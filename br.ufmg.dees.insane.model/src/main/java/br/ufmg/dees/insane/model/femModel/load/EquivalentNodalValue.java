@@ -144,7 +144,7 @@ public abstract class EquivalentNodalValue {
 		IVector loadFunction  = (this.elmLoad.getShape()).getShapeFunction(naturalCoords, null);
 		int nloads = loadFunction.getSize();
 
-		int ngdl = this.element.getIncidence().get(0).getNumberOfDegreesOfFreedom();
+		int ngdl = this.element.getIncidence().get(0).getDofLables().getSize();
 		IVector t = new IVector(ngdl);
 		for (int i = 0; i < ngdl; i++) { // for all degrees of freedom (DOF)
 			IVector tnodal = new IVector(nloads); //for each DOF, stores the values of  all point loads

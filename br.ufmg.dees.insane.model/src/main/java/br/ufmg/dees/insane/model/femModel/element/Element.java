@@ -618,7 +618,7 @@ public abstract class Element implements java.io.Serializable {
 	/**
 	 * Sets DOF labels.
 	 */
-	private void setDOFLabels() {
+	public void setDOFLabels() {
 		ArrayList<StringPointValues> nodalDOFlabels = this.getAnalysisModel().getDOFLabels(incidence.size());
 		ListIterator<ElementNode> nodes = incidence.listIterator();
 		int i = 0;
