@@ -337,7 +337,7 @@ public abstract class Plane extends AnalysisModel {
 		double b = this.getI2(s);
 		double c = -this.getI3(s);
 		LinearEquationSystems sel = new LinearEquationSystems();
-		principalStress = sel.cardanMethodo(a, b, c);
+		principalStress = sel.cardanMethod(a, b, c);
 		return principalStress;
 	}
 	

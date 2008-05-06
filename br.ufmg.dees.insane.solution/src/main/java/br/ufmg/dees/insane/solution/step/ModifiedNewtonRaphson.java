@@ -345,5 +345,19 @@ public class ModifiedNewtonRaphson extends Observable implements Step, Cloneable
 		this.setChanged();
 		this.notifyObservers();
 	}
+
+	/**The method return the getX.
+	 * @return the x
+	 */
+	public IVector getX() {
+		return x;
+	}
+
+	/**The method sets the IVector.
+	 * @param x the x to set
+	 */
+	public void setX(IVector x) {
+		this.x = x;
+	}
 	
 }

@@ -799,11 +799,10 @@ public class Solid extends  AnalysisModel implements Serializable {
 	@Override
 	public IVector getPrincipalDualInternalVariables(IVector s) {
 		double a = -this.getI1(s);
-		System.out.println("a:" + a);
 		double b = this.getI2(s);
 		double c = -this.getI3(s);
 		LinearEquationSystems sel = new LinearEquationSystems();
-		IVector principalStress = sel.cardanMethodo(a, b, c);
+		IVector principalStress = sel.cardanMethod(a, b, c);
 		return principalStress;
 	}
 	

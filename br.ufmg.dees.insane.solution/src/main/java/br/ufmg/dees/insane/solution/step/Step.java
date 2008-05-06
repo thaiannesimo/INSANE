@@ -44,6 +44,12 @@ public interface Step {
 	 * @return  Xp
 	 */
 	public IVector getXP();
+	
+	/**
+	 * Returns X.
+	 * @return  X
+	 */
+	public IVector getX();
 
 	/**
 	 * Returns current iteration.
