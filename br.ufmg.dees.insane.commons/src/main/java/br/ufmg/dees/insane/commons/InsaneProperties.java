@@ -71,6 +71,7 @@ public class InsaneProperties {
 		aboutText += "Marco Ant\u00F4nio Brugiolo" + "||";
 		aboutText += "Marcos Torres da Fonseca" + "||";
 		aboutText += "Rafaela Ferraz" + "||";
+		aboutText += "Ramon Pereira da Silva" + "||";
 		aboutText += "Reginaldo Lopes Ferreira" + "||";
 		aboutText += "Renata Nicoliello Moreira" + "||";
 		aboutText += "Roque Luiz Pitangueira" + "||";
@@ -112,7 +113,7 @@ public class InsaneProperties {
 	 */
 	public String getDate(Locale currentLocale) {
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.Commons", currentLocale);
-		String date = bundle.getString("month4") + " 2007";
+		String date = bundle.getString("month4") + " 2008";
 		return date;
 	}
 

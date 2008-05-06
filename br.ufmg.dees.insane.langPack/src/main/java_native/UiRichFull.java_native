@@ -31,12 +31,13 @@ import java.util.ListResourceBundle;
  * Class containig localized settings for package br.dees.ufmg.insane.ui.rich.full<br>
  * Default (english) version.
  * 
- * @author Flavio
+ * @author Flavio Fonseca, Roque Pitangueira
  * @since April 2007
  */
 public class UiRichFull extends ListResourceBundle {
 
 	/** {@inheritDoc} */
+	@Override
 	protected Object[][] getContents() {
 		return CONTENTS;
 	}
@@ -68,7 +69,6 @@ public class UiRichFull extends ListResourceBundle {
 		{"itmExits", "Exit"},
 
 		//Menu File mnemonics
-
 
 		//Menu Help
 		{"mHelp", "Help"},
@@ -119,26 +119,6 @@ public class UiRichFull extends ListResourceBundle {
 		//AboutDialog
 		{"aboutClose", "Close"},
 		{"aboutTitle", "About INSANE"},
-
-		//Test Interfaces - TO BE DELETED
-		{"uiTest01", "menu1A-EN"},
-		{"uiTest02", "menu1B-EN"},
-		{"uiTest03", "item1A-EN"},
-		{"uiTest04", "item1B-EN"},
-		{"uiTest05", "N1A-EN"},
-		{"uiTest06", "N1B-EN"},
-		{"uiTest07", "E1A-EN"},
-		{"uiTest08", "E1B-EN"},
-		{"uiTest09", "W1A-EN"},
-		{"uiTest10", "W1B-EN"},
-		{"uiTest11", "menu2A-EN"},
-		{"uiTest12", "menu2B-EN"},
-		{"uiTest13", "item2A-EN"},
-		{"uiTest14", "item2B-EN"},
-		{"uiTest15", "N2A-EN"},
-		{"uiTest16", "E2A-EN"},
-		{"uiTest17", "W2A-EN"},
-		{"uiTest18", "Window"},
 
 		// END OF LOCALIZED KEY/VALUE PAIRS
 	};
