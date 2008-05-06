@@ -32,10 +32,9 @@ import java.util.ResourceBundle;
  * A class containing the properties of INSANE.
  * 
  * @author Flavio Fonseca, Roque Pitangueira
- * @since August 2004 - Last Modified: March 2008 
+ * @since August 2004 - Last Modified: May 2008 
  */
-public class InsaneProperties {
-
+public final class InsaneProperties {
 
 	/** 
 	 * The Constructor. 
@@ -49,7 +48,7 @@ public class InsaneProperties {
 	 * @param currentLocale The Locale
 	 * @return The aboutText.
 	 */
-	public String getAboutText(Locale currentLocale) {
+	public static String getAboutText(Locale currentLocale) {
 
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.Commons", currentLocale);
 
@@ -93,7 +92,7 @@ public class InsaneProperties {
 		aboutText += bundle.getString("about7") + "||";
 		aboutText += " || || ||";
 		aboutText += "Belo Horizonte, Minas Gerais, " + bundle.getString("about8") + "||";
-		aboutText += this.getDate(currentLocale) + "||";
+		aboutText += getDate(currentLocale) + "||";
 		return aboutText;
 	}
 
@@ -101,9 +100,8 @@ public class InsaneProperties {
 	 * Returns the version of INSANE.
 	 * @return The version of INSANE.
 	 */
-	public String getVersion() {
-		String version = "2.0 BETA";
-		return version;
+	public static String getVersion() {
+		return "2.0 BETA";
 	}
 
 	/** 
@@ -111,9 +109,9 @@ public class InsaneProperties {
 	 * @param currentLocale The Locale
 	 * @return The date of INSANE.
 	 */
-	public String getDate(Locale currentLocale) {
+	public static String getDate(Locale currentLocale) {
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.Commons", currentLocale);
-		String date = bundle.getString("month4") + " 2008";
+		String date = bundle.getString("month5") + " 2008";
 		return date;
 	}
 

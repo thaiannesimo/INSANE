@@ -129,8 +129,6 @@ public class Insane {
 			Font fontCurrent = UIManager.getFont("Button.font");
 			String name = fontCurrent.getName();
 
-			Insane.advanceSplashProgress();
-
 			// Creates similar font with the specified style and size
 			FontUIResource fontResourceNew = new FontUIResource(name, Font.PLAIN, 12);
 
@@ -249,15 +247,6 @@ public class Insane {
 			locale = Locale.getDefault();
 		}
 		return locale;
-	}
-
-	/**
-	 * Advances splash screen bar.
-	 */
-	public static void advanceSplashProgress() {
-		if (splash != null) {
-			splash.advance();
-		}
 	}
 
 }

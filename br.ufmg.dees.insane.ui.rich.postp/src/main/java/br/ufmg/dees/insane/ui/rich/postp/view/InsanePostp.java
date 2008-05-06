@@ -109,9 +109,7 @@ public class InsanePostp {
 			UIManager.setLookAndFeel(UIManager.getCrossPlatformLookAndFeelClassName());
 			Font fontCurrent = UIManager.getFont("Button.font");
 			String name = fontCurrent.getName();
-
-			InsanePostp.advanceSplashProgress();
-
+			
 			// Creates similar font with the specified style and size
 			FontUIResource fontResourceNew = new FontUIResource(name, Font.PLAIN, 12);
 
@@ -230,15 +228,6 @@ public class InsanePostp {
 			locale = Locale.getDefault();
 		}
 		return locale;
-	}
-
-	/**
-	 *  Active the splash screen.
-	 */
-	public static void advanceSplashProgress() {
-		if (splash != null) {
-			splash.advance();
-		}
 	}
 
 	/**

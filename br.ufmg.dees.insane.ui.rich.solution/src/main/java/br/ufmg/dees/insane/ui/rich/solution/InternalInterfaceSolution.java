@@ -60,7 +60,6 @@ public class InternalInterfaceSolution extends InsaneInternalInterface {
 
 	private static final long serialVersionUID = 1L;
 	private IView view = new SolutionView(this);
-	private final InsaneProperties properties = new InsaneProperties();
 	private NumberFormat numberFormat;
 	private Locale currentLocale;
 	
@@ -97,7 +96,7 @@ public class InternalInterfaceSolution extends InsaneInternalInterface {
 	 */
 	private void init() throws Exception {
 		setUpFormat();
-		this.setTitle("INSANE SOLUTION " + this.getProperties().getVersion());
+		this.setTitle("INSANE SOLUTION " + InsaneProperties.getVersion());
 		this.setFonts();
 		this.setSize(new Dimension(800, 640));
 		this.setMaximizable(true);
@@ -119,14 +118,6 @@ public class InternalInterfaceSolution extends InsaneInternalInterface {
 	 */
 	public void setModel(StepPostp stepPostp) {
 
-	}
-
-	/**
-	 * Returns the properties.
-	 * @return The properties.
-	 */
-	public InsaneProperties getProperties() {
-		return properties;
 	}
 
 	/** {@inheritDoc} */

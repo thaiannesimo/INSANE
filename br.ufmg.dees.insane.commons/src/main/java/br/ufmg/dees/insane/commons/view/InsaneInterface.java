@@ -50,6 +50,7 @@ import javax.swing.SwingConstants;
 import javax.swing.WindowConstants;
 
 import br.ufmg.dees.insane.commons.InsaneConstants;
+import br.ufmg.dees.insane.commons.InsaneProperties;
 import br.ufmg.dees.insane.commons.command.AboutCommand;
 import br.ufmg.dees.insane.commons.command.BugReportCommand;
 import br.ufmg.dees.insane.commons.command.Command;
@@ -149,7 +150,7 @@ public class InsaneInterface extends Interface {
 	 */
 	private void init() throws Exception {
 		this.setFonts();
-		this.setTitle("INSANE " + this.getProperties().getVersion());
+		this.setTitle("INSANE " + InsaneProperties.getVersion());
 		this.setResizable(true);
 		this.setSize(Toolkit.getDefaultToolkit().getScreenSize().width, Toolkit.getDefaultToolkit().getScreenSize().height);
 		this.setExtendedState(Frame.MAXIMIZED_BOTH);

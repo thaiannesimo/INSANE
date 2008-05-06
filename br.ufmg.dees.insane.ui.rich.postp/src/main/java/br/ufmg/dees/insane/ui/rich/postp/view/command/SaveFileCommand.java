@@ -34,6 +34,7 @@ import javax.swing.JFileChooser;
 import javax.swing.JInternalFrame;
 import javax.swing.JOptionPane;
 
+import br.ufmg.dees.insane.commons.InsaneProperties;
 import br.ufmg.dees.insane.commons.command.Command;
 import br.ufmg.dees.insane.commons.view.ExtensionFileFilter;
 import br.ufmg.dees.insane.ui.rich.postp.InternalInterfacePostp;
@@ -174,7 +175,7 @@ public class SaveFileCommand implements Command {
 				ObjectOutputStream stream = new ObjectOutputStream(serialStream);
 				stream.writeObject(((InternalInterfacePostp) this.parent).getPostpModel());
 				serialStream.flush();
-				parent.setTitle("INSANE " + ((InternalInterfacePostp) this.parent).getProperties().getVersion() + " - " + ((InternalInterfacePostp) this.parent).getView().getViewState().getName());
+				parent.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + ((InternalInterfacePostp) this.parent).getView().getViewState().getName());
 			} catch (Exception exc) {
 				Toolkit.getDefaultToolkit().beep();
 				JOptionPane.showMessageDialog(parent, "Couldn't save file!", "Error Message", JOptionPane.ERROR_MESSAGE);
@@ -186,7 +187,7 @@ public class SaveFileCommand implements Command {
 				ObjectOutputStream stream = new ObjectOutputStream(serialStream);
 				stream.writeObject(((InternalInterfaceXYPlot) this.parent).getModel());
 				serialStream.flush();
-				parent.setTitle("INSANE " + ((InternalInterfaceXYPlot) this.parent).getProperties().getVersion() + " - " + ((InternalInterfaceXYPlot) this.parent).getView().getViewState().getName());
+				parent.setTitle("INSANE " + InsaneProperties.getVersion() + " - " + ((InternalInterfaceXYPlot) this.parent).getView().getViewState().getName());
 			} catch (Exception exc) {
 				Toolkit.getDefaultToolkit().beep();
 				JOptionPane.showMessageDialog(parent, "Couldn't save file!", "Error Message", JOptionPane.ERROR_MESSAGE);

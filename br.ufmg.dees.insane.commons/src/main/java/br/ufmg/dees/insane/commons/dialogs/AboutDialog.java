@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.commons.dialogs;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
+import java.awt.Font;
 import java.awt.FontMetrics;
 import java.awt.Graphics;
 import java.awt.event.ActionEvent;
@@ -42,10 +43,10 @@ import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JComponent;
 import javax.swing.JPanel;
-import javax.swing.UIManager;
 import javax.swing.border.EmptyBorder;
 import javax.swing.border.MatteBorder;
 
+import br.ufmg.dees.insane.commons.InsaneProperties;
 import br.ufmg.dees.insane.commons.view.InsaneInterface;
 
 /**
@@ -55,7 +56,7 @@ import br.ufmg.dees.insane.commons.view.InsaneInterface;
 public class AboutDialog extends EnhancedDialog {
 
 	private static final long serialVersionUID = 1L;
-	private JButton close;
+	private final JButton close;
 
 	/**
 	 * Constructor.
@@ -92,11 +93,13 @@ public class AboutDialog extends EnhancedDialog {
 	}
 
 	/**ok() method.*/
+	@Override
 	public void ok() {
 		dispose();
 	}
 
 	/**cancel() method.*/
+	@Override
 	public void cancel() {
 		dispose();
 	}
@@ -121,16 +124,17 @@ public class AboutDialog extends EnhancedDialog {
 
 		private static final long serialVersionUID = 1L;
 
-		private InsaneInterface parent;
-		private ImageIcon image;
-		private Vector<String> text;
+		private final InsaneInterface parent;
+		private final ImageIcon image;
+		private final Vector<String> text;
 		private int scrollPosition;
-		private AnimationThread thread;
+		private final AnimationThread thread;
 		private int maxWidth;
-		private FontMetrics fm;
+		private final FontMetrics fm;
 
-		public static final int TOP = 100;
-		public static final int BOTTOM = 30;
+		public static final int TOP = 5;
+		public static final int BOTTOM = 130;
+		public static final int LEFT = 200;
 
 		/**
 		 * The constructor.
@@ -138,17 +142,17 @@ public class AboutDialog extends EnhancedDialog {
 		 */
 		AboutPanel(InsaneInterface parent) {
 			this.parent = parent;
-			setFont(UIManager.getFont("Label.font"));
+			setFont(new Font("Dialog", Font.PLAIN, 15));
 			fm = getFontMetrics(getFont());
 
 			setForeground(new Color(96, 96, 96));
-			image = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/About.jpg"));
+			image = new ImageIcon(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane.jpg"));
 
 			setBorder(new MatteBorder(1, 1, 1, 1, Color.gray));
 
 			text = new Vector<String>(50);
 
-			String str = this.parent.getProperties().getAboutText(parent.getLocale());
+			String str = InsaneProperties.getAboutText(parent.getLocale());
 			StringTokenizer st = new StringTokenizer(str, "||");
 			while (st.hasMoreTokens()) {
 				String line = st.nextToken();
@@ -163,18 +167,21 @@ public class AboutDialog extends EnhancedDialog {
 		}
 
 		/** {@inheritDoc} */
+		@Override
 		public void paintComponent(Graphics g) {
-			//g.setColor(new Color(96,96,96));
 			g.setColor(Color.BLACK);
 
 			image.paintIcon(this, g, 1, 1);
 
 			FontMetrics fm = g.getFontMetrics();
-
-			String version = "INSANE " + parent.getProperties().getVersion();
-			g.drawString(version, (getWidth() - fm.stringWidth(version)) / 2, getHeight() - 5);
-
-			g = g.create((getWidth() - maxWidth) / 2, TOP, maxWidth, getHeight() - TOP - BOTTOM);
+			
+			ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.Commons", parent.getCurrentLocale());
+			String version = bundle.getString("gVersion") + " " + InsaneProperties.getVersion();
+			g.setFont(new Font("Dialog", Font.PLAIN, 15));
+			g.setColor(Color.WHITE);
+			g.drawString(version, 20, image.getIconHeight() - fm.getDescent() - 15);
+			
+			g = g.create((getWidth() + LEFT - maxWidth) / 2, TOP, maxWidth, getHeight() - TOP - BOTTOM);
 
 			int height = fm.getHeight();
 			int firstLine = scrollPosition / height;
@@ -184,6 +191,9 @@ public class AboutDialog extends EnhancedDialog {
 
 			int y = firstLineOffset;
 
+			//g.setFont(new Font("Dialog", Font.PLAIN, 10));
+			g.setColor(Color.BLACK);
+			
 			for (int i = 0; i <= lines; i++) {
 				if (i + firstLine >= 0 && i + firstLine < text.size()) {
 					String line = text.get(i + firstLine);
@@ -193,18 +203,21 @@ public class AboutDialog extends EnhancedDialog {
 			}
 		}
 		/** {@inheritDoc} */
+		@Override
 		public Dimension getPreferredSize() {
 			return new Dimension(1 + image.getIconWidth(),
 					1 + image.getIconHeight());
 		}
 
 		/** {@inheritDoc} */
+		@Override
 		public void addNotify() {
 			super.addNotify();
 			thread.start();
 		}
 
 		/** {@inheritDoc} */
+		@Override
 		public void removeNotify() {
 			super.removeNotify();
 			thread.kill();
@@ -233,6 +246,7 @@ public class AboutDialog extends EnhancedDialog {
 			}
 
 			/** {@inheritDoc} */
+			@Override
 			public void run() {
 				FontMetrics fm = getFontMetrics(getFont());
 				int max = (text.size() * fm.getHeight());
@@ -247,7 +261,7 @@ public class AboutDialog extends EnhancedDialog {
 						Thread.sleep(100);
 					} catch (Exception e) { }
 
-					repaint(getWidth() / 2 - maxWidth, TOP, maxWidth * 2, getHeight() - TOP - BOTTOM);
+					repaint(LEFT + getWidth() / 2 - maxWidth, TOP, maxWidth * 2, getHeight() - TOP - BOTTOM);
 				}
 			}
 

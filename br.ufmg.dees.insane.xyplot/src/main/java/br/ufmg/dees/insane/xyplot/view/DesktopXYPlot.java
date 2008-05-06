@@ -55,7 +55,6 @@ import br.ufmg.dees.insane.commons.view.ImageDA;
 public class DesktopXYPlot extends JFrame implements ActionListener {
 
 	private static final long serialVersionUID = 1L;
-	private final InsaneProperties properties = new InsaneProperties();
 	//Main DESKTOP
 	private final JDesktopPane desktop = new JDesktopPane();
 
@@ -79,7 +78,7 @@ public class DesktopXYPlot extends JFrame implements ActionListener {
 	 */
 	private void init() throws Exception {
 
-		this.setTitle("INSANE XYPlot " + this.getProperties().getVersion());
+		this.setTitle("INSANE XYPlot " + InsaneProperties.getVersion());
 		this.setSize(Toolkit.getDefaultToolkit().getScreenSize().width - 100, Toolkit.getDefaultToolkit().getScreenSize().height - 100);
 		this.setExtendedState(Frame.MAXIMIZED_BOTH);
 
@@ -87,6 +86,7 @@ public class DesktopXYPlot extends JFrame implements ActionListener {
 		this.getContentPane().setLayout(new BorderLayout());
 		this.setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
 		this.addWindowListener(new WindowAdapter() {
+			@Override
 			public void windowClosing(WindowEvent e) {
 				System.exit(JFrame.EXIT_ON_CLOSE);
 			}
@@ -158,14 +158,6 @@ public class DesktopXYPlot extends JFrame implements ActionListener {
 	 * @param mdl The Model to be set.
 	 */
 	public void setModel(Object mdl) {
-	}
-
-	/**
-	 * Returns the properties.
-	 * @return  The properties.
-	 */
-	public InsaneProperties getProperties() {
-		return properties;
 	}
 	
 	/** 

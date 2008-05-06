@@ -63,13 +63,9 @@ public final class SplashScreen extends Window {
 	
 	private final Toolkit toolkit;
 	private static SplashScreen splash;
-	//private static final int PROGRESS_HEIGHT = 10;
-	private static final int PROGRESS_HEIGHT = 0;
-	private int progress;
 	private Image offscreenImg;
 	private Graphics offscreenGfx;
 	private FontMetrics fm;
-	private final InsaneProperties properties = new InsaneProperties();
 
 	/**
 	 * Singleton to guaratee that there will be only one instace in memory.
@@ -101,13 +97,12 @@ public final class SplashScreen extends Window {
 	 */
 	private void initSplash() {
 		ResourceBundle bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.Commons", currentLocale);
-		versionMessage = bundle.getString("gVersion") + " " + properties.getVersion();
+		versionMessage = bundle.getString("gVersion") + " " + InsaneProperties.getVersion();
 		message = bundle.getString("gLoading") + " INSANE";
 
 		setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
 		setBackground(Color.white);
 
-		//Font font = new Font("Dialog", Font.PLAIN, 10);
 		Font font = new Font("Dialog", Font.PLAIN, 15);
 		
 		setFont(font);
@@ -115,7 +110,7 @@ public final class SplashScreen extends Window {
 
 		// Loads image into memory
 		MediaTracker media = new MediaTracker(this);
-		splashImage = toolkit.getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/SplashScreen.jpg"));
+		splashImage = toolkit.getImage(ClassLoader.getSystemResource("br/ufmg/dees/insane/images/Insane.jpg"));
 		
 
 		if (splashImage != null) {
@@ -128,7 +123,7 @@ public final class SplashScreen extends Window {
 		}
 
 		// Sets SplashScreen's size and position
-		setSize(splashImage.getWidth(this), splashImage.getHeight(this) + PROGRESS_HEIGHT);
+		setSize(splashImage.getWidth(this), splashImage.getHeight(this));
 
 		Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
 		Dimension size = getSize();
@@ -163,20 +158,6 @@ public final class SplashScreen extends Window {
 		dispose();
 	}
 
-	/**
-	 * Advances splash.
-	 */
-	public synchronized void advance() {
-		progress++;
-		repaint();
-
-		// wait for it to be painted to ensure progress is updated continuously
-		try {
-			wait();
-		} catch (InterruptedException ie) {
-		}
-	}
-
 	/** {@inheritDoc} */
 	@Override
 	public void update(Graphics g) {
@@ -194,25 +175,11 @@ public final class SplashScreen extends Window {
 			offscreenGfx.setFont(getFont());
 		}
 
-		//offscreenGfx.setColor(Color.gray);
-		//offscreenGfx.drawRect(0, 0, size.width - 1, size.height - 1);
 		offscreenGfx.setColor(Color.BLACK);
-		
-		
-		//offscreenGfx.drawImage(splashImage, 1, 1, this);
 		offscreenGfx.drawImage(splashImage, 0, 0, this);
 		
 		offscreenGfx.drawRect(0, 0, size.width - 1, size.height - 1);
 		
-		// Obs: This should not be hardcoded
-		offscreenGfx.setColor(new Color(168, 173, 189));
-		//offscreenGfx.fillRect(1, splashImage.getHeight(this) + 1, ((this.getWidth() - 2) * progress) / 3, PROGRESS_HEIGHT);
-
-		//offscreenGfx.setColor(Color.BLACK);
-
-		//offscreenGfx.drawString(message, (getWidth() - fm.stringWidth(message)) / 2, splashImage.getHeight(this) + PROGRESS_HEIGHT + 1 - fm.getDescent() - 5);
-		
-		//Teste
 		offscreenGfx.setColor(Color.WHITE);
 		offscreenGfx.drawString(versionMessage, 20, splashImage.getHeight(this) - 2 * fm.getDescent() - 35);
 		offscreenGfx.drawString(message, 20, splashImage.getHeight(this) - fm.getDescent() - 15);
