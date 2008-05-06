@@ -210,19 +210,18 @@ public class Tensor implements Serializable {
 	 * @return the second order tensor.
 	 */
 	public Tensor iDOTijk(Tensor m2) {
-		IMatrix a = new IMatrix(3, 9);
-		a.setZero();
-		a.setElement(0, 0, this.getElement(0, 0));
-		a.setElement(0, 1, this.getElement(0, 0));
-		a.setElement(0, 2, this.getElement(0, 0));
-		a.setElement(1, 3, this.getElement(1, 0));
-		a.setElement(1, 4, this.getElement(1, 0));
-		a.setElement(1, 5, this.getElement(1, 0));
-		a.setElement(2, 6, this.getElement(2, 0));
-		a.setElement(2, 7, this.getElement(2, 0));
-		a.setElement(2, 8, this.getElement(2, 0));
-		IMatrix b = this.toMatrix(m2);
-		b.transpose();
+		IMatrix a = this.toMatrix(m2);
+		IMatrix b = new IMatrix(9, 3);
+		b.setZero();
+		b.setElement(0, 0, this.getElement(0, 0));
+		b.setElement(1, 1, this.getElement(0, 0));
+		b.setElement(2, 2, this.getElement(0, 0));
+		b.setElement(3, 0, this.getElement(1, 0));
+		b.setElement(4, 1, this.getElement(1, 0));
+		b.setElement(5, 2, this.getElement(1, 0));
+		b.setElement(6, 0, this.getElement(2, 0));
+		b.setElement(7, 1, this.getElement(2, 0));
+		b.setElement(8, 2, this.getElement(2, 0));
 		IMatrix ab = new IMatrix(3, 3);
 		ab.setZero();
 		ab.mul(a, b);	
@@ -251,45 +250,7 @@ public class Tensor implements Serializable {
 	 * @return the second order tensor.
 	 */
 	public Tensor ijkTransposeDOTi(Tensor m2) {
-		Tensor result = new Tensor(2);
-		IMatrix aux1 = new IMatrix(3, 3);
-		IVector aux2 = new IVector(3);
-		IVector b = new IVector(3);
-		b.setElement(0, m2.getElement(0, 0));
-		b.setElement(1, m2.getElement(1, 0));
-		b.setElement(2, m2.getElement(2, 0));
-		for (int i = 0; i < 3; i++) {
-			for (int j = 0; j < 3; j++) {
-				aux1.setElement(i, j, this.getElement(i, j));
-			}
-		}
-		aux2.mul(b, aux1);
-		result.setElement(0, 0, aux2.getElement(0));
-		result.setElement(0, 1, aux2.getElement(1));
-		result.setElement(0, 2, aux2.getElement(2));
-		aux2.zero();
-		aux1.setZero();
-		for (int i = 0; i < 3; i++) {
-			for (int j = 0; j < 3; j++) {
-				aux1.setElement(i, j, this.getElement(i, j + 3));
-			}
-		}
-		aux2.mul(b, aux1);
-		result.setElement(1, 0, aux2.getElement(0));
-		result.setElement(1, 1, aux2.getElement(1));
-		result.setElement(1, 2, aux2.getElement(2));
-		aux2.zero();
-		aux1.setZero();
-		for (int i = 0; i < 3; i++) {
-			for (int j = 0; j < 3; j++) {
-				aux1.setElement(i, j, this.getElement(i, j + 6));
-			}
-		}
-		aux2.mul(b, aux1);
-		result.setElement(2, 0, aux2.getElement(0));
-		result.setElement(2, 1, aux2.getElement(1));
-		result.setElement(2, 2, aux2.getElement(2));
-		return result;
+		return m2.iDOTijk(this);
 	}
 	
 	/**

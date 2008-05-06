@@ -192,7 +192,10 @@
 				<xs:element minOccurs="0" ref="etaO"/>
 				<xs:element minOccurs="0" ref="ka"/>
 				<xs:element minOccurs="0" ref="a30"/>
-				<xs:element minOccurs="0" ref="m"/>
+				<xs:element minOccurs="0" ref="Alfa"/>
+				<xs:element minOccurs="0" ref="Beta"/>
+				<xs:element minOccurs="0" ref="K0"/>
+				<xs:element minOccurs="0" ref="Ratio"/>
             </xs:choice>
             <xs:attribute name="class" type="xs:NCName" use="required"/>
             <xs:attribute name="label" type="xs:NCName" use="required"/>
@@ -245,7 +248,10 @@
 	<xs:element name="etaO" type="xs:double"/>
 	<xs:element name="ka" type="xs:double"/>
 	<xs:element name="a30" type="xs:double"/>
-	<xs:element name="m" type="xs:double"/>
+	<xs:element name="Alfa" type="xs:double"/>
+	<xs:element name="Beta" type="xs:double"/>
+	<xs:element name="K0" type="xs:double"/>
+	<xs:element name="Ratio" type="xs:double"/>	
     
 <!-- XML Schema for DEGENERATION_LIST -->
 	

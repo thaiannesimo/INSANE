@@ -216,6 +216,10 @@ public abstract class MicroplaneDegeneration extends Degeneration {
 				}
 			}
 		}
+		IMatrix mt = new IMatrix(6, 6);
+		mt.transpose(m);
+		m.add(mt);
+		m.scale(0.5);
 		return m;
 	}
 	
