@@ -55,7 +55,6 @@ import br.ufmg.dees.insane.ui.rich.prep.view.PrepViewState;
 import br.ufmg.dees.insane.util.geometry.Curve;
 import br.ufmg.dees.insane.util.pointValues.BooleanPointValues;
 import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
-import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 import br.ufmg.dees.insane.util.scalarFunction.ConstantFunction;
 import br.ufmg.dees.insane.util.scalarFunction.ScalarFunction;
 
@@ -76,7 +75,7 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 	private String 						problemDriver;
 	private String 						elementType;
 	private String 						elementShape;
-	private StringPointValues 			dofLabels;
+	private AnalysisModel               globalAnModel;
 
 // ****************************************************************************
 
@@ -99,6 +98,9 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 		this.bundle = ResourceBundle.getBundle("br.ufmg.dees.insane.langPack.UiRichPrep", intFrame.getOwner().getLocale());
 
 		PlanarSubdivision meshPlnSub = meshModel.getDataStructure().getPlanarSubdivision();
+		problemDriver = "";
+		elementType = "";
+		elementShape = "";
 		
 		//......................................................................
 		// Verifying if the regions have shape.
@@ -134,105 +136,33 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 			String msg = bundle.getString("cmdSetAttributesTo_msg5");
 			frame.getStatusBar().addText(msg);
 			JOptionPane.showMessageDialog(frame, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
-		
-		} else {
-			
-			// Show a dialog to choose the analysis model.
+
+		} else { // Show a dialog to choose the analysis model.
 			GlobalAnalysisModelDialog dlg = new GlobalAnalysisModelDialog(intFrame);
 
 			if (dlg.getOptionButton() == 0) {
 				String gAnlType = dlg.getGlobalAnModelType();
-				
+
 				if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg1001"))) {
 					String anTimoId = bundle.getString("dlgAnalysis_msg11"); // Timoshenko Space Frame
-					AnalysisModel an = this.getAnalisysModelInstance(anTimoId);
+					globalAnModel = this.getAnalisysModelInstance(anTimoId);
 					meshModel.setGlobalAnTypeId(anTimoId);
-					meshModel.setGlobalAnModelId(an.getLabel());
+					meshModel.setGlobalAnModelId(globalAnModel.getLabel());
+					
 				} else {
-					AnalysisModel an = this.getAnalisysModelInstance(gAnlType);
+					globalAnModel = this.getAnalisysModelInstance(gAnlType);
 					meshModel.setGlobalAnTypeId(gAnlType);
-					meshModel.setGlobalAnModelId(an.getLabel());
+					meshModel.setGlobalAnModelId(globalAnModel.getLabel());
 				}
-				meshModel.getAnalysisModelsList().add(gAnlType);
 
-				problemDriver = "";
-				elementType = "";
-				elementShape = "";
-				dofLabels = new StringPointValues();
-				
 				this.initVariables(gAnlType);
-
-				
-				// .............................................................
-				// Making PointValues to vertex's map.
-				BooleanPointValues restrVar = new BooleanPointValues();
-				for (int i = 0; i <= 8; i++) {
-					restrVar.addPointValue(false);
-				}
-				
-				DoublePointValues dualVar = new DoublePointValues();
-				for (int i = 0; i <= 8; i++) {
-					dualVar.addPointValue(0.0);
-				}
-				
-				DoublePointValues angleValues = new DoublePointValues();
-				for (int i = 0; i < 3; i++) {
-					angleValues.addPointValue(0.0);
-				}
-				
-
-				for (int i = 0; i < meshPlnSub.getVertexList().size(); i++) {
-					Vertex vertex = meshPlnSub.getVertexList().get(i);
-					vertex.setValue("DOF_LABELS", dofLabels);
-					vertex.setValue("RESTRAINTS", restrVar);
-					vertex.setValue("PRE_STATE_VARIABLE", dualVar);
-					vertex.setValue("COEFFICIENTS_A", dualVar);
-					vertex.setValue("COEFFICIENTS_B", dualVar);
-					vertex.setValue("COEFFICIENTS_C", dualVar);
-					vertex.setValue("ANGLE", angleValues);
-				}
-				
-				
-				// .............................................................
-				// Setting the analysis model to each face
-				for (int i = 0; i < meshPlnSub.getFaceList().size(); i++) {
-					Face face = meshPlnSub.getFaceList().get(i);
-					face.setValue("CONSTMODEL", bundle.getString("dlgMaterial_msg15"));
-					
-					if (!elementShape.equalsIgnoreCase("NULL")) {
-						face.setValue("SHAPE", elementShape);
-					} else {
-						face.setValue("SHAPE", (String) face.getValue("SHAPE"));
-					}
-					
-					face.setValue("PROBLEMDRIVER", problemDriver);
-					face.setValue("CROSSSECTION", bundle.getString("dlgCrossSec_msg26")); // Nenhuma
-					
-					
-					if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg1001"))) {
-						
-						String faceType = (String) face.getValue("FACETYPE"); 
-						
-						if (faceType.equalsIgnoreCase("AREA")) {
-							
-							String anTypeId = bundle.getString("dlgAnalysis_msg12"); // Reissner Mindlin Thick Plate
-							AnalysisModel an = this.getAnalisysModelInstance(anTypeId);
-							face.setValue("ANALYSISMODEL", an.getLabel());
-							face.setValue("ELEMENT", "ParametricElement");
-						} else {
-							String anTypeId = bundle.getString("dlgAnalysis_msg11"); // Timoshenko Space Frame
-							AnalysisModel an = this.getAnalisysModelInstance(anTypeId);
-							face.setValue("ANALYSISMODEL", an.getLabel());
-							face.setValue("ELEMENT", elementType);
-						}
-					} else {						
-						face.setValue("ANALYSISMODEL", meshModel.getGlobalAnModelId());
-						face.setValue("ELEMENT", elementType);
-					}
-				}
+				this.fillVertexKeys(meshPlnSub);
+				this.fillFaceKeys(meshPlnSub, gAnlType);
 
 				meshModel.setHasAttributes(true);
+				meshModel.getAnalysisModelsList().add(gAnlType);
 				meshModel.setProblemDriver(problemDriver);
+				
 				this.initMeshModelList(meshModel);
 				
 			
@@ -244,7 +174,6 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 				InternalInterfaceMesh.getItemSelAllVertex().setText(bundle.getString("uiSelectAllNodes"));
 				InternalInterfaceMesh.getItemSelAllEdges().setText(bundle.getString("uiSelectAllBarElem"));
 				InternalInterfaceMesh.getItemSelAllFaces().setText(bundle.getString("uiSelectAllParElem"));
-				
 				
 				intFrame.updateOwner();
 
@@ -258,7 +187,7 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 				cmdSelect.execute();
 				
 			} // end of >>> if (dlg.getOptionButton() == 0)
-		}
+		} // end of else
 	}
 
 //  ****************************************************************************
@@ -269,55 +198,36 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 	private void initVariables(String gAnlType) {
 		
 		if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg1"))) { // Beam
-			dofLabels.addPointValue("Dy");
-			dofLabels.addPointValue("Rz");
 			elementType = "FrameElement";
 			elementShape = "LinearCubic1DCart";
 			problemDriver = "Frame";
 			intFrame.enableLoadButtons(true);
 			
 		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg2"))) { // Plane Frame
-			dofLabels.addPointValue("Dx");
-			dofLabels.addPointValue("Dy");
-			dofLabels.addPointValue("Rz");
 			elementType = "FrameElement";
 			elementShape = "LinearCubic1DCart";
 			problemDriver = "Frame";
 			intFrame.enableLoadButtons(true);
 		
 		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg3"))) { // Plane Truss
-			dofLabels.addPointValue("Dx");
-			dofLabels.addPointValue("Dy");
 			elementType = "FrameElement";
 			elementShape = "LinearCubic1DCart";
 			problemDriver = "Frame";
 			intFrame.enableLoadButtons(true);
 		
 		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg4"))) { // Grid
-			dofLabels.addPointValue("Dy");
-			dofLabels.addPointValue("Rx");
-			dofLabels.addPointValue("Rz");
 			elementType = "FrameElement";
 			elementShape = "LinearCubic1DCart";
 			problemDriver = "Frame";
 			intFrame.enableLoadButtons(true);
 		
 		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg5"))) { // Space Frame
-			dofLabels.addPointValue("Dx");
-			dofLabels.addPointValue("Dy");
-			dofLabels.addPointValue("Dz");
-			dofLabels.addPointValue("Rx");
-			dofLabels.addPointValue("Ry");
-			dofLabels.addPointValue("Rz");
 			elementType = "FrameElement";
 			elementShape = "LinearCubic1DCart";
 			problemDriver = "Frame";
 			intFrame.enableLoadButtons(true);
 		
 		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg6"))) { // Space Truss
-			dofLabels.addPointValue("Dx");
-			dofLabels.addPointValue("Dy");
-			dofLabels.addPointValue("Dz");
 			elementType = "FrameElement";
 			elementShape = "LinearCubic1DCart";
 			problemDriver = "Frame";
@@ -326,200 +236,126 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 		} else if ((gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg7"))) ||  // Plane Stress
 			       (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg8"))) ||  // Plane Strain
 			       (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg9")))) {  // Axisymmetric
-			dofLabels.addPointValue("Dx");
-			dofLabels.addPointValue("Dy");
 			elementType = "ParametricElement";
 			elementShape = "NULL";
 			problemDriver = "Parametric";
 			intFrame.enableLoadButtons(true);
 			
 		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg10"))) { // Euler Space Frame
-
-			dofLabels.addPointValue("Dx");
-			dofLabels.addPointValue("Dy");
-			dofLabels.addPointValue("Dz");
-			dofLabels.addPointValue("Rx");
-			dofLabels.addPointValue("Ry");
-			dofLabels.addPointValue("Rz");
 			elementType = "BarElement";
 			elementShape = "HermiteL2";
 			problemDriver = "Parametric";
 			intFrame.enableLoadButtons(true);
 			
 		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg11"))) { // Timoshenko Space Frame
-			dofLabels.addPointValue("Dx");
-			dofLabels.addPointValue("Dy");
-			dofLabels.addPointValue("Dz");
-			dofLabels.addPointValue("Rx");
-			dofLabels.addPointValue("Ry");
-			dofLabels.addPointValue("Rz");
 			elementType = "BarElement";
 			elementShape = "NULL"; // L2, L3 or L4
 			problemDriver = "Parametric";
 			intFrame.enableLoadButtons(true);
 	
 		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg12"))) { // Reissner Mindlin Thick Plate
-			dofLabels.addPointValue("Dz");
-			dofLabels.addPointValue("Rx");
-			dofLabels.addPointValue("Ry");
 			elementType = "ParametricElement";
 			elementShape = "NULL";
 			problemDriver = "Parametric";
 			intFrame.enableLoadButtons(true);
 			
 		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg13"))) { // Reissner Mindlin Thin Plate with Reduced Integration 
-			dofLabels.addPointValue("Dz");
-			dofLabels.addPointValue("Rx");
-			dofLabels.addPointValue("Ry");
 			elementType = "PlateRMRI";
 			elementShape = "NULL";
 			problemDriver = "Parametric";
 			intFrame.enableLoadButtons(true);
 			
 		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg14"))) { // Reissner Mindlin Thin Plate with Seletive Integration 
-			dofLabels.addPointValue("Dz");
-			dofLabels.addPointValue("Rx");
-			dofLabels.addPointValue("Ry");
 			elementType = "PlateRMSI";
 			elementShape = "NULL";
 			problemDriver = "ReissnerMindlinThinPlate";
 			intFrame.enableLoadButtons(true);
 			
 		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg15"))) { // Reissner Mindlin Thin Plate with Substitutive Shear Strain 
-			dofLabels.addPointValue("Dz");
-			dofLabels.addPointValue("Rx");
-			dofLabels.addPointValue("Ry");
 			elementType = "PlateRMSSS";
 			elementShape = "NULL";
 			problemDriver = "RMThinPlateSubstituteShearStrain";
 			intFrame.enableLoadButtons(true);
 			
 		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg16"))) { // Reissner Mindlin Heterosis Thin Plate
-			dofLabels.addPointValue("Dz");
-			dofLabels.addPointValue("Rx");
-			dofLabels.addPointValue("Ry");
 			elementType = "PlateRMH";
 			elementShape = "NULL";
 			problemDriver = "Parametric";
 			intFrame.enableLoadButtons(true);
 			
 		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg17"))) { // Reissner Mindlin Heterosis Thin Plate with Reduced Integration
-			dofLabels.addPointValue("Dz");
-			dofLabels.addPointValue("Rx");
-			dofLabels.addPointValue("Ry");
 			elementType = "PlateRMHRI";
 			elementShape = "NULL";
 			problemDriver = "ReissnerMindlinThinPlate";
 			intFrame.enableLoadButtons(true);
 			
 		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg18"))) { // Kirchhoff MZC Thin Plate
-			dofLabels.addPointValue("Dz");
-			dofLabels.addPointValue("Rx");
-			dofLabels.addPointValue("Ry");
 			elementType = "PlateKMZC_NI";
 			elementShape = "NULL";
 			problemDriver = "Parametric";
 			intFrame.enableLoadButtons(false);
 			
 		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg19"))) { // Kirchhoff MZC Thin Plate with Analytic Integration 
-			dofLabels.addPointValue("Dz");
-			dofLabels.addPointValue("Rx");
-			dofLabels.addPointValue("Ry");
 			elementType = "PlateKMZC_AI";
 			elementShape = "NULL";
 			problemDriver = "KirchhoffThinPlate";
 			intFrame.enableLoadButtons(false);
 			
 		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg20"))) { // Kirchhoff BFS Thin Plate
-			dofLabels.addPointValue("Dz");
-			dofLabels.addPointValue("Rx");
-			dofLabels.addPointValue("Ry");
-			dofLabels.addPointValue("Wxy");
 			elementType = "PlateKBFS_NI";
 			elementShape = "NULL";
 			problemDriver = "Parametric";
 			intFrame.enableLoadButtons(false);
 			
 		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg21"))) { // Kirchhoff BFS Thin Plate with Analytic Integration 
-			dofLabels.addPointValue("Dz");
-			dofLabels.addPointValue("Rx");
-			dofLabels.addPointValue("Ry");
-			dofLabels.addPointValue("Wxy");
 			elementType = "PlateKBFS_AI";
 			elementShape = "NULL";
 			problemDriver = "KirchhoffThinPlate";
 			intFrame.enableLoadButtons(false);
 			
 		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg22"))) { // Kirchhoff CKZ Thin Plate
-			dofLabels.addPointValue("Dz");
-			dofLabels.addPointValue("Rx");
-			dofLabels.addPointValue("Ry");
 			elementType = "PlateKCKZ_NI";
 			elementShape = "NULL";
 			problemDriver = "Parametric";
 			intFrame.enableLoadButtons(false);
 			
 		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg23"))) { // Kirchhoff CKZ Thin Plate with Analytic Integration 
-			dofLabels.addPointValue("Dz");
-			dofLabels.addPointValue("Rx");
-			dofLabels.addPointValue("Ry");
 			elementType = "PlateKCKZ_AI";
 			elementShape = "NULL";
 			problemDriver = "KirchhoffThinPlate";
 			intFrame.enableLoadButtons(false);
 			
 		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg24"))) { // Kirchhoff Cowper Thin Plate
-			dofLabels.addPointValue("Dz");
-			dofLabels.addPointValue("Rx");
-			dofLabels.addPointValue("Ry");
-			dofLabels.addPointValue("Wxx");
-			dofLabels.addPointValue("Wxy");
-			dofLabels.addPointValue("Wyy");
 			elementType = "PlateKCowper_NI";
 			elementShape = "NULL";
 			problemDriver = "Parametric";
 			intFrame.enableLoadButtons(false);
 			
 		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg25"))) { // Kirchhoff Cowper Thin Plate with Analytic Integration 
-			dofLabels.addPointValue("Dz");
-			dofLabels.addPointValue("Rx");
-			dofLabels.addPointValue("Ry");
-			dofLabels.addPointValue("Wxx");
-			dofLabels.addPointValue("Wxy");
-			dofLabels.addPointValue("Wyy");
 			elementType = "PlateKCowper_AI";
 			elementShape = "NULL";
 			problemDriver = "KirchhoffThinPlate";
 			intFrame.enableLoadButtons(false);
 			
 		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg26"))) { // 1D Straight Line
-			dofLabels.addPointValue("Dx");
 			elementType = "BarElement";
 			elementShape = "NULL";
 			problemDriver = "Parametric";
 			intFrame.enableLoadButtons(true);
 			
 		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg27"))) { // 2D Straight Line
-			dofLabels.addPointValue("Dx");
-			dofLabels.addPointValue("Dy");
 			elementType = "BarElement";
 			elementShape = "NULL";
 			problemDriver = "Parametric";
 			intFrame.enableLoadButtons(true);
 			
 		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg28"))) { // 3D Straight Line
-			dofLabels.addPointValue("Dx");
-			dofLabels.addPointValue("Dy");
-			dofLabels.addPointValue("Dz");
 			elementType = "BarElement";
 			elementShape = "NULL";
 			problemDriver = "Parametric";
 			intFrame.enableLoadButtons(true);
 	
 		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg29"))) { // Solid
-			dofLabels.addPointValue("Dx");
-			dofLabels.addPointValue("Dy");
-			dofLabels.addPointValue("Dz");
 			elementType = "SolidElement";
 			elementShape = "NULL";
 			problemDriver = "Parametric";
@@ -527,25 +363,97 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 						
 		} else if ((gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg30")))    // Micropolar Continua Plane Stress
 				|| (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg31")))) { // Micropolar Continua Plane Strain
-			dofLabels.addPointValue("Dx");
-			dofLabels.addPointValue("Dy");
-			dofLabels.addPointValue("Mrz");
 			elementType = "ParametricElement";
 			elementShape = "NULL";
 			problemDriver = "Parametric";
 			intFrame.enableLoadButtons(true);
 			
 		} else if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg1001"))) { // [101] Framed + Plane
-			dofLabels.addPointValue("Dx");
-			dofLabels.addPointValue("Dy");
-			dofLabels.addPointValue("Dz");
-			dofLabels.addPointValue("Rx");
-			dofLabels.addPointValue("Ry");
-			dofLabels.addPointValue("Rz");
 			elementType = "BarElement";
 			elementShape = "NULL"; // L2, L3, L4, Q4, Q8, Q9, T3, T6, T10
 			problemDriver = "Parametric";
 			intFrame.enableLoadButtons(true);
+		}
+	}
+	
+//  ****************************************************************************
+	
+	/**
+	 * Fills the vertex keys.
+	 * @param meshPlnSub The PlanarSubdivision
+	 */
+	private void fillVertexKeys(PlanarSubdivision meshPlnSub) {
+		BooleanPointValues restrVar = new BooleanPointValues();
+		
+		for (int i = 0; i <= 8; i++) {
+			restrVar.addPointValue(false);
+		}
+		
+		DoublePointValues dualVar = new DoublePointValues();
+		for (int i = 0; i <= 8; i++) {
+			dualVar.addPointValue(0.0);
+		}
+		
+		DoublePointValues angleValues = new DoublePointValues();
+		for (int i = 0; i < 3; i++) {
+			angleValues.addPointValue(0.0);
+		}
+		
+		for (int i = 0; i < meshPlnSub.getVertexList().size(); i++) {
+			Vertex vertex = meshPlnSub.getVertexList().get(i);
+			vertex.setValue("DOF_LABELS", globalAnModel.getDOFLabels());
+			vertex.setValue("RESTRAINTS", restrVar);
+			vertex.setValue("PRE_STATE_VARIABLE", dualVar);
+			vertex.setValue("COEFFICIENTS_A", dualVar);
+			vertex.setValue("COEFFICIENTS_B", dualVar);
+			vertex.setValue("COEFFICIENTS_C", dualVar);
+			vertex.setValue("ANGLE", angleValues);
+		}
+	}
+	
+//  ****************************************************************************
+	
+	/**
+	 * Fills the face keys.
+	 * @param meshPlnSub The PlanarSubdivision
+	 * @param gAnlType The String
+	 */
+	private void fillFaceKeys(PlanarSubdivision meshPlnSub, String gAnlType) {
+		
+		for (int i = 0; i < meshPlnSub.getFaceList().size(); i++) {
+			Face face = meshPlnSub.getFaceList().get(i);
+			
+			face.setValue("CONSTMODEL", bundle.getString("dlgMaterial_msg15"));
+			face.setValue("PROBLEMDRIVER", problemDriver);
+			face.setValue("CROSSSECTION", bundle.getString("dlgCrossSec_msg26")); // Nenhuma
+			
+			if (!elementShape.equalsIgnoreCase("NULL")) {
+				face.setValue("SHAPE", elementShape);
+			} else {
+				face.setValue("SHAPE", (String) face.getValue("SHAPE"));
+			}
+
+			if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg1001"))) {
+				
+				String faceType = (String) face.getValue("FACETYPE"); 
+				
+				if (faceType.equalsIgnoreCase("AREA")) {
+					
+					String anTypeId = bundle.getString("dlgAnalysis_msg12"); // Reissner Mindlin Thick Plate
+					AnalysisModel an = this.getAnalisysModelInstance(anTypeId);
+					face.setValue("ANALYSISMODEL", an.getLabel());
+					face.setValue("ELEMENT", "ParametricElement");
+				} else {
+					String anTypeId = bundle.getString("dlgAnalysis_msg11"); // Timoshenko Space Frame
+					AnalysisModel an = this.getAnalisysModelInstance(anTypeId);
+					face.setValue("ANALYSISMODEL", an.getLabel());
+					face.setValue("ELEMENT", elementType);
+				}
+			} else {
+				AnalysisModel an = this.getAnalisysModelInstance(gAnlType);
+				face.setValue("ANALYSISMODEL", an.getLabel());
+				face.setValue("ELEMENT", elementType);
+			}
 		}
 	}
 	

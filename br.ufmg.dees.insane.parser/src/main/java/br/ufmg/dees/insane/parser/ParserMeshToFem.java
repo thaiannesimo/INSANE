@@ -82,11 +82,13 @@ import br.ufmg.dees.insane.model.femModel.load.Loading;
 import br.ufmg.dees.insane.model.femModel.load.PointLoad;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
 import br.ufmg.dees.insane.model.femModel.node.Node;
+import br.ufmg.dees.insane.model.femModel.problemDriver.FluidFlow;
 import br.ufmg.dees.insane.model.femModel.problemDriver.Frame;
 import br.ufmg.dees.insane.model.femModel.problemDriver.FrameGeometricallyNonLinear;
 import br.ufmg.dees.insane.model.femModel.problemDriver.GeometricallyNonLinearTL;
 import br.ufmg.dees.insane.model.femModel.problemDriver.GeometricallyNonLinearUL;
 import br.ufmg.dees.insane.model.femModel.problemDriver.KirchhoffThinPlate;
+import br.ufmg.dees.insane.model.femModel.problemDriver.NonLinearHeatTransfer;
 import br.ufmg.dees.insane.model.femModel.problemDriver.Parametric;
 import br.ufmg.dees.insane.model.femModel.problemDriver.PhysicallyNonLinear;
 import br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver;
@@ -173,7 +175,7 @@ public class ParserMeshToFem {
 		this.makeLoadingsList();
 		this.makeCombinationList();
 	}
-		
+	
 //  ****************************************************************************
 
 	/**
@@ -225,7 +227,8 @@ public class ParserMeshToFem {
 			parserErrorCont++;	
 		}
 	}
-	
+
+
 //  ****************************************************************************
 
 	/**
@@ -362,7 +365,7 @@ public class ParserMeshToFem {
 			}
 		}
 	}
-
+	
 //  ****************************************************************************
 	
 	/**
@@ -717,8 +720,8 @@ public class ParserMeshToFem {
 		for (int i = 0; i < faceList.size(); i++) {
 			Face face = faceList.get(i);
 			
-			String elementType  = (String) face.getValue("ELEMENT");
-			String elAnModelId	= (String) face.getValue("ANALYSISMODEL");
+			String elementType  	= (String) face.getValue("ELEMENT");
+			String elAnModelId		= (String) face.getValue("ANALYSISMODEL");
 			
 			Element elem = null;
 			
@@ -728,6 +731,7 @@ public class ParserMeshToFem {
 				this.femModel.getAnalysisModelsList().add(elemAnModel);
 			}
 			
+
 			if (elementType.equals("FrameElement")) {
 				elem = (this.makeElemTypeFrame(face, elemAnModel));
 								
@@ -784,6 +788,9 @@ public class ParserMeshToFem {
 		String shapeTxt 				= (String) face.getValue("SHAPE");
 		ArrayList<String> incidList 	= (ArrayList<String>) face.getValue("INCIDENCE");
 		String degenTxt 				= (String) face.getValue("CROSSSECTION");
+		String elProbDriverId			= (String) face.getValue("PROBLEMDRIVER");
+		
+		ProblemDriver probDriver = this.createPDriverInstance(elProbDriverId);
 		
 	    FrameElement frameElem = new FrameElement();
 
@@ -799,7 +806,7 @@ public class ParserMeshToFem {
 	    frameElem.setAnalysisModel(femModel.getAnalysisModel(anModel.getLabel()));
 	    frameElem.setConstitutiveModel(femModel.getConstitutiveModel(cmTxt));
 	    frameElem.setShape(femModel.getShape(shapeTxt));
-	    frameElem.setProblemDriver(femModel.getProblemDriver());
+	    frameElem.setProblemDriver(probDriver);
 	    frameElem.addDegeneration(femModel.getDegeneration(degenTxt));
 
 
@@ -873,6 +880,9 @@ public class ParserMeshToFem {
 		ArrayList<String> incidList 	= (ArrayList<String>) face.getValue("INCIDENCE");
 		String degenTxt 				= (String) face.getValue("CROSSSECTION");
 		String intOrderType             = ((String) face.getValue("INTEGRATION"));
+		String elProbDriverId			= (String) face.getValue("PROBLEMDRIVER");
+		
+		ProblemDriver probDriver = this.createPDriverInstance(elProbDriverId);
 
 		ParametricElement parElem = null;			
 		
@@ -892,11 +902,14 @@ public class ParserMeshToFem {
 		parElem.setLabel(face.getId());
 		parElem.setAnalysisModel(femModel.getAnalysisModel(anModel.getLabel()));
 		parElem.setConstitutiveModel(femModel.getConstitutiveModel(cmTxt));
-		parElem.setProblemDriver(femModel.getProblemDriver()); // new Parametric()
+		parElem.setProblemDriver(probDriver);
 		parElem.addDegeneration(femModel.getDegeneration(degenTxt));
 		
 		// Setting the Integration Order
 		this.setIntegrationOrder(parElem, intOrderType);
+		
+	    System.out.println("Elem " + face.getId() + " AnModel= " + femModel.getAnalysisModel(anModel.getLabel())
+	    		+ " CmModel= " + femModel.getConstitutiveModel(cmTxt));
 	    
 		return parElem;
 	}
@@ -916,6 +929,9 @@ public class ParserMeshToFem {
 		ArrayList<String> incidList 	= (ArrayList<String>) face.getValue("INCIDENCE");
 		String degenTxt 				= (String) face.getValue("CROSSSECTION");
 		String intOrderType             = ((String) face.getValue("INTEGRATION"));
+		String elProbDriverId			= (String) face.getValue("PROBLEMDRIVER");
+		
+		ProblemDriver probDriver = this.createPDriverInstance(elProbDriverId);
 
 		ParametricElement barElem = null;			
 		
@@ -940,7 +956,7 @@ public class ParserMeshToFem {
 		barElem.setLabel(face.getId());
 		barElem.setAnalysisModel(femModel.getAnalysisModel(anModel.getLabel()));
 		barElem.setConstitutiveModel(femModel.getConstitutiveModel(cmTxt));
-		barElem.setProblemDriver(femModel.getProblemDriver()); // new Parametric()
+		barElem.setProblemDriver(probDriver);
 		barElem.addDegeneration(femModel.getDegeneration(degenTxt));
 		
 		// Setting the Integration Order
@@ -964,6 +980,9 @@ public class ParserMeshToFem {
 		ArrayList<String> incidList 	= (ArrayList<String>) face.getValue("INCIDENCE");
 		String degenTxt 				= (String) face.getValue("CROSSSECTION");
 		String intOrderType             = ((String) face.getValue("INTEGRATION"));
+		String elProbDriverId			= (String) face.getValue("PROBLEMDRIVER");
+		
+		ProblemDriver probDriver = this.createPDriverInstance(elProbDriverId);
 
 		ParametricElement solidElem = null;			
 		
@@ -983,7 +1002,7 @@ public class ParserMeshToFem {
 		solidElem.setLabel(face.getId());
 		solidElem.setAnalysisModel(femModel.getAnalysisModel(anModel.getLabel()));
 		solidElem.setConstitutiveModel(femModel.getConstitutiveModel(cmTxt));
-		solidElem.setProblemDriver(femModel.getProblemDriver()); // new Parametric()
+		solidElem.setProblemDriver(probDriver);
 		solidElem.addDegeneration(femModel.getDegeneration(degenTxt));
 		
 		// Setting the Integration Order
@@ -1026,6 +1045,9 @@ public class ParserMeshToFem {
 		ArrayList<String> incidList 	= (ArrayList<String>) face.getValue("INCIDENCE");
 		String degenTxt 				= (String) face.getValue("CROSSSECTION");
 		String intOrderType             = ((String) face.getValue("INTEGRATION"));
+		String elProbDriverId			= (String) face.getValue("PROBLEMDRIVER");
+		
+		ProblemDriver probDriver = this.createPDriverInstance(elProbDriverId);
 
 		ParametricElement parElem = null;			
 		
@@ -1034,7 +1056,7 @@ public class ParserMeshToFem {
 			if (shapeTxt.equals("Q4") || shapeTxt.equals("Q8") || shapeTxt.equals("Q9")) {
 				parElem = new Quadrilateral();
 				parElem.setShape(femModel.getShape(shapeTxt));
-				parElem.setProblemDriver(femModel.getProblemDriver()); // new Parametric()
+				parElem.setProblemDriver(probDriver); // new Parametric()
 			}  
 		}
 		
@@ -1044,7 +1066,7 @@ public class ParserMeshToFem {
 			if (shapeTxt.equals("Q4") || shapeTxt.equals("Q8") || shapeTxt.equals("Q9")) {
 				parElem = new Quadrilateral();
 				parElem.setShape(femModel.getShape(shapeTxt));
-				parElem.setProblemDriver(femModel.getProblemDriver()); // new ReissnerMindlinThinPlate();
+				parElem.setProblemDriver(probDriver); // new ReissnerMindlinThinPlate();
 			} 
 		}
 		
@@ -1060,7 +1082,7 @@ public class ParserMeshToFem {
 					femModel.getShapesList().add(new RMCIQ4());	
 				}
 				parElem.setShape(femModel.getShape("RMCIQ4"));
-				parElem.setProblemDriver(femModel.getProblemDriver()); //  RMThinPlateSubstituteShearStrain()
+				parElem.setProblemDriver(probDriver); //  RMThinPlateSubstituteShearStrain()
 				
 			} else if (shapeTxt.equals("Q8")) {
 				parElem = new Quadrilateral();
@@ -1069,7 +1091,7 @@ public class ParserMeshToFem {
 					femModel.getShapesList().add(new RMCIQ8());	
 				}
 				parElem.setShape(femModel.getShape("RMCIQ8"));
-				parElem.setProblemDriver(femModel.getProblemDriver()); // RMThinPlateSubstituteShearStrain()
+				parElem.setProblemDriver(probDriver); // RMThinPlateSubstituteShearStrain()
 				
 			} else if (shapeTxt.equals("Q9")) {
 				parElem = new Quadrilateral();
@@ -1078,7 +1100,7 @@ public class ParserMeshToFem {
 					femModel.getShapesList().add(new RMCIQ9());	
 				}
 				parElem.setShape(femModel.getShape("RMCIQ9"));
-				parElem.setProblemDriver(femModel.getProblemDriver()); // RMThinPlateSubstituteShearStrain()
+				parElem.setProblemDriver(probDriver); // RMThinPlateSubstituteShearStrain()
 				
 			} else if (shapeTxt.equals("T6")) {
 				parElem = new Triangular();
@@ -1087,7 +1109,7 @@ public class ParserMeshToFem {
 					femModel.getShapesList().add(new RMCIT6());	
 				}
 				parElem.setShape(femModel.getShape("RMCIT6"));
-				parElem.setProblemDriver(femModel.getProblemDriver()); // RMThinPlateSubstituteShearStrain()
+				parElem.setProblemDriver(probDriver); // RMThinPlateSubstituteShearStrain()
 			}
 		}
 		
@@ -1101,7 +1123,7 @@ public class ParserMeshToFem {
 					femModel.getShapesList().add(new Q9H());	
 				}
 				parElem.setShape(femModel.getShape("Q9H"));
-				parElem.setProblemDriver(femModel.getProblemDriver()); // new Parametric();
+				parElem.setProblemDriver(probDriver); // new Parametric();
 			} 
 		}
 		
@@ -1115,7 +1137,7 @@ public class ParserMeshToFem {
 					femModel.getShapesList().add(new Q9H());	
 				}
 				parElem.setShape(femModel.getShape("Q9H"));
-				parElem.setProblemDriver(femModel.getProblemDriver()); // new ReissnerMindlinThinPlate();
+				parElem.setProblemDriver(probDriver); // new ReissnerMindlinThinPlate();
 			} 
 		}
 		
@@ -1151,6 +1173,9 @@ public class ParserMeshToFem {
 		ArrayList<String> incidList 	= (ArrayList<String>) face.getValue("INCIDENCE");
 		String degenTxt 				= (String) face.getValue("CROSSSECTION");
 		String intOrderType             = ((String) face.getValue("INTEGRATION"));
+		String elProbDriverId			= (String) face.getValue("PROBLEMDRIVER");
+		
+		ProblemDriver probDriver = this.createPDriverInstance(elProbDriverId);
 
 		Element elem = null;			
 		
@@ -1163,7 +1188,7 @@ public class ParserMeshToFem {
 					femModel.getShapesList().add(new MZC());	
 				}
 				elem.setShape(femModel.getShape("MZC"));
-				elem.setProblemDriver(femModel.getProblemDriver()); // new Parametric()
+				elem.setProblemDriver(probDriver); // new Parametric()
 			} 
 			this.setIntegrationOrder((ParametricElement) elem, intOrderType);
 		}
@@ -1178,7 +1203,7 @@ public class ParserMeshToFem {
 					femModel.getShapesList().add(new MZC());	
 				}
 				elem.setShape(femModel.getShape("MZC"));
-				elem.setProblemDriver(femModel.getProblemDriver()); // KirchhoffThinPlate()
+				elem.setProblemDriver(probDriver); // KirchhoffThinPlate()
 			} 
 		}
 		
@@ -1192,7 +1217,7 @@ public class ParserMeshToFem {
 					femModel.getShapesList().add(new BFS());	
 				}
 				elem.setShape(femModel.getShape("BFS"));
-				elem.setProblemDriver(femModel.getProblemDriver()); // new Parametric()
+				elem.setProblemDriver(probDriver); // new Parametric()
 			} 
 			this.setIntegrationOrder((ParametricElement) elem, intOrderType);
 		}
@@ -1207,7 +1232,7 @@ public class ParserMeshToFem {
 					femModel.getShapesList().add(new BFS());	
 				}
 				elem.setShape(femModel.getShape("BFS"));
-				elem.setProblemDriver(femModel.getProblemDriver()); // KirchhoffThinPlate();
+				elem.setProblemDriver(probDriver); // KirchhoffThinPlate();
 			} 
 		}
 		
@@ -1221,7 +1246,7 @@ public class ParserMeshToFem {
 					femModel.getShapesList().add(new CKZ());	
 				}
 				elem.setShape(femModel.getShape("CKZ"));
-				elem.setProblemDriver(femModel.getProblemDriver()); // new Parametric()
+				elem.setProblemDriver(probDriver); // new Parametric()
 			} 
 			this.setIntegrationOrder((ParametricElement) elem, intOrderType);
 		}
@@ -1236,7 +1261,7 @@ public class ParserMeshToFem {
 					femModel.getShapesList().add(new CKZ());	
 				}
 				elem.setShape(femModel.getShape("CKZ"));
-				elem.setProblemDriver(femModel.getProblemDriver()); // KirchhoffThinPlate()
+				elem.setProblemDriver(probDriver); // KirchhoffThinPlate()
 			} 
 		}
 
@@ -1250,7 +1275,7 @@ public class ParserMeshToFem {
 					femModel.getShapesList().add(new Cowper());	
 				}
 				elem.setShape(femModel.getShape("Cowper"));
-				elem.setProblemDriver(femModel.getProblemDriver()); // new Parametric()
+				elem.setProblemDriver(probDriver); // new Parametric()
 			} 
 			this.setIntegrationOrder((ParametricElement) elem, intOrderType);
 		}
@@ -1265,7 +1290,7 @@ public class ParserMeshToFem {
 					femModel.getShapesList().add(new Cowper());	
 				}
 				elem.setShape(femModel.getShape("Cowper"));
-				elem.setProblemDriver(femModel.getProblemDriver()); // KirchhoffThinPlate();
+				elem.setProblemDriver(probDriver); // KirchhoffThinPlate();
 			} 
 		}
 		
@@ -1751,6 +1776,53 @@ public class ParserMeshToFem {
 		System.out.println("\tPlate changed load values: Fz: " + nfz + "  Mx: " + nmx + "  My: " + nmy);
 		
 		return newValues;
+	}
+	
+//  ****************************************************************************
+	
+	/**
+	 * @param text The String that identifies the ProblemDriver
+	 * @return probDriver
+	 */
+	private ProblemDriver createPDriverInstance(String text) {
+		ProblemDriver probDriver = null;
+		
+		if (text.equals("Parametric")) {
+			probDriver = new Parametric();
+			
+		} else if (text.equals("Frame")) {
+			probDriver = new Frame();			
+			
+		} else if (text.equals("ReissnerMindlinThinPlate")) {
+			probDriver = new ReissnerMindlinThinPlate();
+			
+		} else if (text.equals("RMThinPlateSubstituteShearStrain")) {
+			probDriver = new RMThinPlateSubstituteShearStrain();
+			
+		} else if (text.equals("KirchhoffThinPlate")) {
+			probDriver = new KirchhoffThinPlate();			
+		
+		} else if (text.equals("PhysicallyNonLinear")) {
+			probDriver = new PhysicallyNonLinear();
+			
+		} else if (text.equals("FrameGeometricallyNonLinear")) {
+			probDriver = new FrameGeometricallyNonLinear();
+			
+		} else if (text.equals("GeometricallyNonLinearUL")) {
+			probDriver = new GeometricallyNonLinearUL();
+			
+		} else if (text.equals("GeometricallyNonLinearTL")) {
+			probDriver = new GeometricallyNonLinearTL();
+			
+		} else if (text.equals("FluidFlow")) {
+			probDriver = new FluidFlow();
+
+		} else if (text.equals("NonLinearHeatTransfer")) {
+			probDriver = new NonLinearHeatTransfer();
+			
+		}
+
+		return probDriver;
 	}
 	
 //  ****************************************************************************

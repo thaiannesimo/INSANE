@@ -77,8 +77,12 @@ public class ElementAttributesDialog extends JDialog implements ActionListener {
 	private Face firstElem;
 	private int w, h;
 	private Container container;
-	private JTextField txtfMaterial, txtfConstModel, txtfProblemDriver;
+	private JTextField txtfMaterial, txtfConstModel;
+	private JTextField txtfProblemDriver = new JTextField();
 	private AnalysisModel globalAnModel;
+	private String problemDriver;
+	private String elementType;
+	private String elementShape;
 	
 //  ****************************************************************************
 	
@@ -110,7 +114,11 @@ public class ElementAttributesDialog extends JDialog implements ActionListener {
 //	****************************************************************************     
     
     /** Initializes the components of the dialog. */
-    public void init() { 
+    public void init() {
+    	problemDriver = "";
+    	elementType = "";
+    	elementShape = "";
+    	
         container = getContentPane();
         container.add(BorderLayout.NORTH, getMainPanel());
         container.add(BorderLayout.SOUTH, getPanelButtons());
@@ -265,7 +273,7 @@ public class ElementAttributesDialog extends JDialog implements ActionListener {
     	Dimension dimComboBox       = new Dimension(350, 25);
 
     	globalAnModel = AnalysisModel.createInstance(meshModel.getGlobalAnModelId());
-    	
+
     	//......................................................................
     
     	JPanel elemAnalysisPanel = new JPanel();
@@ -299,14 +307,44 @@ public class ElementAttributesDialog extends JDialog implements ActionListener {
 		
  		JLabel lbl2 = new JLabel(bundle.getString("cmdElemAttributes_msg4")); // Element
  		this.setDimensionComponent(lbl2, dimLbl);
-  		
-    	
-		ArrayList<AnalysisModel> combinedAnModelList = AnalysisModel.getCombinables(globalAnModel);
+ 		
     	cmbElemAnalysis = new JComboBox();
     	this.setDimensionComponent(cmbElemAnalysis, dimComboBox);
+    	cmbElemAnalysis.addActionListener(this);
     	
-		for (int i = 0; i < combinedAnModelList.size(); i++) {
-			AnalysisModel anModel = combinedAnModelList.get(i);
+    	ArrayList<AnalysisModel> anModelList = new ArrayList<AnalysisModel>();
+  		
+    	ArrayList<AnalysisModel> anCombinables = AnalysisModel.getCombinables(globalAnModel);
+  
+  		ArrayList<String> anCombinablesId = new ArrayList<String>();
+  		for (int i = 0; i < anCombinables.size(); i++) {
+  			anCombinablesId.add(anCombinables.get(i).getLabel());
+  		}
+    	
+  		if (meshModel.getCombinedElemType().equalsIgnoreCase("FRAMED")) {
+  			ArrayList<AnalysisModel> anLines = AnalysisModel.getLines(); 
+  			for (int i = 0; i < anLines.size(); i++) {
+  				AnalysisModel anTemp = anLines.get(i);
+  				if (anCombinablesId.contains(anTemp.getLabel())) {
+  	  				anModelList.add(anTemp);
+  				}
+  			}
+  			
+  		} else if (meshModel.getCombinedElemType().equalsIgnoreCase("PLANE")) {
+  			ArrayList<AnalysisModel> anPlanes = AnalysisModel.getPlanes(); 
+  			for (int i = 0; i < anPlanes.size(); i++) {
+  				AnalysisModel anTemp = anPlanes.get(i);
+  				if (anCombinablesId.contains(anTemp.getLabel())) {
+  	  				anModelList.add(anTemp);
+  				}
+  			}
+  			
+  		} else {
+  			anModelList = anCombinables;
+  		}
+
+		for (int i = 0; i < anModelList.size(); i++) {
+			AnalysisModel anModel = anModelList.get(i);
 			String anId = anModel.getLabel();
 	    	cmbElemAnalysis.addItem(anId + this.getDOFLabels(anModel));
     	}
@@ -338,8 +376,8 @@ public class ElementAttributesDialog extends JDialog implements ActionListener {
     	elemProblemDriverPanel.setBorder(BorderFactory.createTitledBorder(bundle.getString("cmdElemAttributes_msg21")));
     	this.setDimensionComponent(elemProblemDriverPanel, dimPDriverPanel);
     	
-    	String idProblemDriver = meshModel.getProblemDriver();
-    	txtfProblemDriver = new JTextField(idProblemDriver);
+    	String idProblemDriver = (String) firstElem.getValue("PROBLEMDRIVER");
+    	txtfProblemDriver.setText(idProblemDriver);
     	txtfProblemDriver.setEditable(false);
   		this.setDimensionComponent(txtfProblemDriver, dimTxtf);
   		
@@ -398,14 +436,21 @@ public class ElementAttributesDialog extends JDialog implements ActionListener {
     			
     			String selected = (String) cmbElemAnalysis.getSelectedItem();
     			int pos = selected.indexOf("(");
-    			String anModelId = selected.substring(0, pos - 2);
-    			//System.out.println("Analysis Model of the element:" + anModelId);
+    			String elemAnModelId = selected.substring(0, pos - 2);
     			
-    			elem.setValue("ANALYSISMODEL", anModelId);
+    			elem.setValue("ANALYSISMODEL", elemAnModelId);
     			elem.setValue("CROSSSECTION",  (String) cmbSectionList.getSelectedItem());
     			elem.setValue("INTEGRATION",   (String) cmbIntegration.getSelectedItem());
     			elem.setValue("CONSTMODEL",   txtfConstModel.getText());
+    			
+    			elem.setValue("PROBLEMDRIVER", problemDriver);
+    			elem.setValue("ELEMENT", elementType);
+    			
+    			if (!elementShape.equalsIgnoreCase("NULL")) {
+        			elem.setValue("SHAPE", elementShape);
+    			}
     		}
+    		
     		intFrame.setFemModel(null);
     		intFrame.updateMenuAndToolBarModel();
     		
@@ -413,9 +458,19 @@ public class ElementAttributesDialog extends JDialog implements ActionListener {
     		this.setVisible(false);
     		this.dispose();
     		
+    		
+    	} else if (e.getSource() == cmbElemAnalysis) {
+			String selected = (String) cmbElemAnalysis.getSelectedItem();
+			int pos = selected.indexOf("(");
+			String elemAnModelId = selected.substring(0, pos - 2);
+    		
+			this.initElementKeys(elemAnModelId);
+    		this.txtfProblemDriver.setText(this.problemDriver);    		
+
     	} else if (e.getSource() == btnMaterial) {
     		new ModelMaterialListDialog(intFrame);
-    		    		
+    		    	
+    		
     	} else if (e.getSource() == btnSection) {
     		int currSection = cmbSectionList.getSelectedIndex();
     		
@@ -434,8 +489,7 @@ public class ElementAttributesDialog extends JDialog implements ActionListener {
     		}
 			String msg = bundle.getString("dlgCrossSec_msg28");
 			JOptionPane.showMessageDialog(this, msg, bundle.getString("dlgInfoMsg"), JOptionPane.INFORMATION_MESSAGE);
-    		
-    		
+	
     	} else if (e.getSource() == cmbSectionList) {
     		MeshSection section = meshModel.getSection((String) cmbSectionList.getSelectedItem());
         	if (section != null) {
@@ -444,6 +498,8 @@ public class ElementAttributesDialog extends JDialog implements ActionListener {
         	} else {
         		txtfMaterial.setText(bundle.getString("dlgMaterial_msg15")); // None
         	}
+        	
+        	
     	} else {
     		this.optionButton = CANCEL_OPTION;
     		this.setVisible(false);
@@ -451,7 +507,160 @@ public class ElementAttributesDialog extends JDialog implements ActionListener {
     	} 
 	}
     
+//  ****************************************************************************
+    
+    /**
+     * Initializes the variables: elementType, elementShape and problemDriver. 
+     * @param elemAnModelId The String
+     */
+    private void initElementKeys(String elemAnModelId) {
 
+		if (elemAnModelId.equalsIgnoreCase("Beam")) {
+			elementType = "FrameElement";
+			elementShape = "LinearCubic1DCart";
+			problemDriver = "Frame";
+			
+		} else if (elemAnModelId.equalsIgnoreCase("PlaneFrame")) {
+			elementType = "FrameElement";
+			elementShape = "LinearCubic1DCart";
+			problemDriver = "Frame";
+		
+		} else if (elemAnModelId.equalsIgnoreCase("PlaneTruss")) {
+			elementType = "FrameElement";
+			elementShape = "LinearCubic1DCart";
+			problemDriver = "Frame";
+		
+		} else if (elemAnModelId.equalsIgnoreCase("Grid")) {
+			elementType = "FrameElement";
+			elementShape = "LinearCubic1DCart";
+			problemDriver = "Frame";
+		
+		} else if (elemAnModelId.equalsIgnoreCase("SpaceFrame")) {
+			elementType = "FrameElement";
+			elementShape = "LinearCubic1DCart";
+			problemDriver = "Frame";
+		
+		} else if (elemAnModelId.equalsIgnoreCase("SpaceTruss")) {
+			elementType = "FrameElement";
+			elementShape = "LinearCubic1DCart";
+			problemDriver = "Frame";
+		
+		} else if ((elemAnModelId.equalsIgnoreCase("PlaneStress")) 
+				|| (elemAnModelId.equalsIgnoreCase("PlaneStrain"))
+				|| (elemAnModelId.equalsIgnoreCase("Axisymmetric"))) {
+			elementType = "ParametricElement";
+			elementShape = "NULL";
+			problemDriver = "Parametric";
+			
+		} else if (elemAnModelId.equalsIgnoreCase("EulerSpaceFrame")) {
+			elementType = "BarElement";
+			elementShape = "HermiteL2";
+			problemDriver = "Parametric";
+			
+		} else if (elemAnModelId.equalsIgnoreCase("TimoshenkoSpaceFrame")) {
+			elementType = "BarElement";
+			elementShape = "NULL"; // L2, L3 or L4
+			problemDriver = "Parametric";
+	
+		} else if (elemAnModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg12"))) { // Reissner Mindlin Thick Plate
+			elementType = "ParametricElement";
+			elementShape = "NULL";
+			problemDriver = "Parametric";
+			
+		} else if (elemAnModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg13"))) { // Reissner Mindlin Thin Plate with Reduced Integration 
+			elementType = "PlateRMRI";
+			elementShape = "NULL";
+			problemDriver = "Parametric";
+			
+		} else if (elemAnModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg14"))) { // Reissner Mindlin Thin Plate with Seletive Integration 
+			elementType = "PlateRMSI";
+			elementShape = "NULL";
+			problemDriver = "ReissnerMindlinThinPlate";
+			
+		} else if (elemAnModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg15"))) { // Reissner Mindlin Thin Plate with Substitutive Shear Strain 
+			elementType = "PlateRMSSS";
+			elementShape = "NULL";
+			problemDriver = "RMThinPlateSubstituteShearStrain";
+			
+		} else if (elemAnModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg16"))) { // Reissner Mindlin Heterosis Thin Plate
+			elementType = "PlateRMH";
+			elementShape = "NULL";
+			problemDriver = "Parametric";
+			
+		} else if (elemAnModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg17"))) { // Reissner Mindlin Heterosis Thin Plate with Reduced Integration
+			elementType = "PlateRMHRI";
+			elementShape = "NULL";
+			problemDriver = "ReissnerMindlinThinPlate";
+			
+		} else if (elemAnModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg18"))) { // Kirchhoff MZC Thin Plate
+			elementType = "PlateKMZC_NI";
+			elementShape = "NULL";
+			problemDriver = "Parametric";
+			
+		} else if (elemAnModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg19"))) { // Kirchhoff MZC Thin Plate with Analytic Integration 
+			elementType = "PlateKMZC_AI";
+			elementShape = "NULL";
+			problemDriver = "KirchhoffThinPlate";
+			
+		} else if (elemAnModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg20"))) { // Kirchhoff BFS Thin Plate
+			elementType = "PlateKBFS_NI";
+			elementShape = "NULL";
+			problemDriver = "Parametric";
+			
+		} else if (elemAnModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg21"))) { // Kirchhoff BFS Thin Plate with Analytic Integration 
+			elementType = "PlateKBFS_AI";
+			elementShape = "NULL";
+			problemDriver = "KirchhoffThinPlate";
+			
+		} else if (elemAnModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg22"))) { // Kirchhoff CKZ Thin Plate
+			elementType = "PlateKCKZ_NI";
+			elementShape = "NULL";
+			problemDriver = "Parametric";
+			
+		} else if (elemAnModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg23"))) { // Kirchhoff CKZ Thin Plate with Analytic Integration 
+			elementType = "PlateKCKZ_AI";
+			elementShape = "NULL";
+			problemDriver = "KirchhoffThinPlate";
+			
+		} else if (elemAnModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg24"))) { // Kirchhoff Cowper Thin Plate
+			elementType = "PlateKCowper_NI";
+			elementShape = "NULL";
+			problemDriver = "Parametric";
+			
+		} else if (elemAnModelId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg25"))) { // Kirchhoff Cowper Thin Plate with Analytic Integration 
+			elementType = "PlateKCowper_AI";
+			elementShape = "NULL";
+			problemDriver = "KirchhoffThinPlate";
+			
+		} else if (elemAnModelId.equalsIgnoreCase("Line_1D")) {
+			elementType = "BarElement";
+			elementShape = "NULL";
+			problemDriver = "Parametric";
+			
+		} else if (elemAnModelId.equalsIgnoreCase("Line_2D")) {
+			elementType = "BarElement";
+			elementShape = "NULL";
+			problemDriver = "Parametric";
+			
+		} else if (elemAnModelId.equalsIgnoreCase("Line_3D")) {
+			elementType = "BarElement";
+			elementShape = "NULL";
+			problemDriver = "Parametric";
+	
+		} else if (elemAnModelId.equalsIgnoreCase("Solid")) {
+			elementType = "SolidElement";
+			elementShape = "NULL";
+			problemDriver = "Parametric";
+						
+		} else if ((elemAnModelId.equalsIgnoreCase("PolarPlaneStrain"))
+				|| (elemAnModelId.equalsIgnoreCase("PolarPlaneStress"))) {
+			elementType = "ParametricElement";
+			elementShape = "NULL";
+			problemDriver = "Parametric";
+		}
+    }
+    
+    
 //  ****************************************************************************
 	
     /** 
@@ -494,38 +703,40 @@ public class ElementAttributesDialog extends JDialog implements ActionListener {
 //  ****************************************************************************
     
     /**
-     * Updates the txtfMaterial component.
+     * Updates the fields of the dialog.
      */
     private void updateFields() {
     	
     	String sectionName = ((String) firstElem.getValue("CROSSSECTION"));
-    	cmbSectionList.setSelectedItem(sectionName);
+    	this.cmbSectionList.setSelectedItem(sectionName);
     	
-    	MeshSection section = meshModel.getSection(sectionName);
+    	MeshSection section = this.meshModel.getSection(sectionName);
     	if (section != null) {
     		MeshMaterial matSection = section.getMaterial();
     		this.updateMaterialName(matSection);
     	} else {
-    		txtfMaterial.setText(bundle.getString("dlgMaterial_msg15")); // Nenhum
+    		this.txtfMaterial.setText(bundle.getString("dlgMaterial_msg15")); // Nenhum
     	}
     	
     	String elIntegrationOrder = ((String) firstElem.getValue("INTEGRATION"));
     	if (elIntegrationOrder == null) {
-    		cmbIntegration.setSelectedItem(bundle.getString("cmdElemAttributes_msg16"));
+    		this.cmbIntegration.setSelectedItem(bundle.getString("cmdElemAttributes_msg16"));
     	} else {
-    		cmbIntegration.setSelectedItem(elIntegrationOrder);
+    		this.cmbIntegration.setSelectedItem(elIntegrationOrder);
     	}
   		
   		String elAnModelId = ((String) firstElem.getValue("ANALYSISMODEL"));
   		AnalysisModel anModel = AnalysisModel.createInstance(elAnModelId);
   		String current = elAnModelId + this.getDOFLabels(anModel);
-		cmbElemAnalysis.setSelectedItem(current);
+  		this.cmbElemAnalysis.setSelectedItem(current);
 
   		String elConstModel = ((String) firstElem.getValue("CONSTMODEL"));
   		if (elConstModel != null) {
-  			txtfConstModel.setText(elConstModel);
-  	  		//cmbConstModel.setSelectedItem(elConstModel);
+  			this.txtfConstModel.setText(elConstModel);
   		}
+  		
+		String elemAnModelId = (String) firstElem.getValue("ANALYSISMODEL");
+		this.initElementKeys(elemAnModelId);
     }    
     
     

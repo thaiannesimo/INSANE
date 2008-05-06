@@ -72,13 +72,13 @@ public class GlobalAnalysisModelDialog extends JDialog implements ActionListener
     private Container container;
 	private InternalInterfaceMesh	intFrame;
 	private InsaneInterface			frame;
-	private String					globalAnModelType;
+	private String					gAnModelChoosed;
 	private ResourceBundle			bundle;
 	private final int 				w;
 	private int 					nFramed, nPlane;
 	private ArrayList<Face>			framedElemList, planeElemList;
 	private ArrayList<String>       analysisModelList;
-	private JList 					groupList, analisysTypeList;
+	private JList 					groupList, analisysModelList;
 	private MeshPrepModel		    meshModel;
 	
 
@@ -118,7 +118,7 @@ public class GlobalAnalysisModelDialog extends JDialog implements ActionListener
     	
 		MeshAnalysisModel mam = new MeshAnalysisModel(bundle);
 		analysisModelList = mam.getAnalysisModelList();
-		globalAnModelType = analysisModelList.get(0);
+		gAnModelChoosed = analysisModelList.get(0);
 		
         container = getContentPane();
         container.add(BorderLayout.NORTH, getAnalysisGroupPanel());
@@ -155,8 +155,13 @@ public class GlobalAnalysisModelDialog extends JDialog implements ActionListener
   			analysisTypeOptions[1] = bundle.getString("dlgAnalysis_msg204"); // Kirchhoff Plates
   			analysisTypeOptions[2] = bundle.getString("dlgAnalysis_msg205"); // Plane elements
   		} else {
-  	  		analysisTypeOptions = new String[1];
-  	  		analysisTypeOptions[0] = bundle.getString("dlgAnalysis_msg207"); // Combined elements
+  	  		analysisTypeOptions = new String[6];
+  			analysisTypeOptions[0] = bundle.getString("dlgAnalysis_msg202"); // Framed elements
+  			analysisTypeOptions[1] = bundle.getString("dlgAnalysis_msg206"); // Unidimensional elements
+  			analysisTypeOptions[2] = bundle.getString("dlgAnalysis_msg203"); // Reissner Mindlin plates
+  			analysisTypeOptions[3] = bundle.getString("dlgAnalysis_msg204"); // Kirchhoff Plates
+  			analysisTypeOptions[4] = bundle.getString("dlgAnalysis_msg205"); // Plane elements
+  	  		analysisTypeOptions[5] = bundle.getString("dlgAnalysis_msg207"); // Combined elements
   		}
 
   		groupList = new JList(analysisTypeOptions);
@@ -199,15 +204,15 @@ public class GlobalAnalysisModelDialog extends JDialog implements ActionListener
   		
   		//----------------------------------------------------------------------
   		
-  		analisysTypeList = new JList();
-  		analisysTypeList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-  		analisysTypeList.setSelectedIndex(0);
-  		analisysTypeList.setVisibleRowCount(6);
-  		analisysTypeList.setFixedCellHeight(20);
-  		analisysTypeList.setAutoscrolls(true);
+  		analisysModelList = new JList();
+  		analisysModelList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+  		analisysModelList.setSelectedIndex(0);
+  		analisysModelList.setVisibleRowCount(6);
+  		analisysModelList.setFixedCellHeight(20);
+  		analisysModelList.setAutoscrolls(true);
   		this.updateAnalysisModelList();
 
-  		JScrollPane scrollPanel = new JScrollPane(analisysTypeList);
+  		JScrollPane scrollPanel = new JScrollPane(analisysModelList);
   		scrollPanel.setBorder(BorderFactory.createLoweredBevelBorder());
   		scrollPanel.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
   		this.setDimensionComponent(scrollPanel, dimScrollPanel);
@@ -276,9 +281,9 @@ public class GlobalAnalysisModelDialog extends JDialog implements ActionListener
     		anModelOptions[0] = analysisModelList.get(31);
     	}
     	
-		analisysTypeList.setListData(anModelOptions);
-		analisysTypeList.setSelectedIndex(0);
-		analisysTypeList.repaint();
+		analisysModelList.setListData(anModelOptions);
+		analisysModelList.setSelectedIndex(0);
+		analisysModelList.repaint();
     }
     
 //  ****************************************************************************    
@@ -348,7 +353,17 @@ public class GlobalAnalysisModelDialog extends JDialog implements ActionListener
 		
     	if (e.getSource() == btnOk) {
     		
-    		boolean isPossible = this.verifyChoose();
+    		boolean isPossible = false;
+    		
+      		if (meshModel.getCombinedElemType().equalsIgnoreCase("FRAMED")) {
+      			isPossible = this.verifyFramedModel();
+      			
+      		} else if (meshModel.getCombinedElemType().equalsIgnoreCase("PLANE")) {
+      			isPossible = this.verifyPlaneModel();
+      			
+      		} else {
+      			isPossible = this.verifyCombinedModel();
+      		}
     		
     		if (isPossible) {
     			this.optionButton = OK_OPTION;
@@ -369,54 +384,89 @@ public class GlobalAnalysisModelDialog extends JDialog implements ActionListener
 // ****************************************************************************
     
     /**
+     * Verifies if the framed model has plane elements.
      * @return validModel
      */
-    private Boolean verifyChoose() {
+    private Boolean verifyFramedModel() {
     	String anTypeId = (String) groupList.getSelectedValue();
 
-		globalAnModelType     = (String) analisysTypeList.getSelectedValue();
-
+		gAnModelChoosed  = (String) analisysModelList.getSelectedValue();
+		
     	boolean validModel = true;
 
     	if ((anTypeId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg202")))    //  Framed elements
-    	 || (anTypeId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg206")))) { // Unidimensional
+    	 || (anTypeId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg206")))) { //  Unidimensional
 			if (nPlane != 0) {
 				validModel = false;
-				String msg = bundle.getString("dlgAnalysis_msg99") + globalAnModelType
+				
+				String msg = bundle.getString("dlgAnalysis_msg99") + gAnModelChoosed
 						   + bundle.getString("dlgAnalysis_msg100")
 						   + bundle.getString("dlgAnalysis_msg102");
 				this.showMessage(msg);
 			}
+    	}
+		return validModel;
+    }
+    
+// ****************************************************************************
+    
+    /**
+     * Verifies if the plane model has framed elements.
+     * @return validModel
+     */
+    private Boolean verifyPlaneModel() {
+    	String anTypeId = (String) groupList.getSelectedValue();
+
+		gAnModelChoosed  = (String) analisysModelList.getSelectedValue();
 		
-    	} else if ((anTypeId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg203")))    // Reissner Mindlin Plate
-	    	    || (anTypeId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg204")))) { // Kirchhoff Plate
-			if (nFramed != 0) {
-				validModel = false;
-				String msg = bundle.getString("dlgAnalysis_msg99") + globalAnModelType
-				   + bundle.getString("dlgAnalysis_msg100")
-				   + bundle.getString("dlgAnalysis_msg101");
-				this.showMessage(msg);
-			} else {
-				validModel = this.verifyElemShapeInMesh(globalAnModelType);
-			}
-			
+    	boolean validModel = true;
+    	
+    	if ((anTypeId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg203")))    // Reissner Mindlin Plate
+    	 || (anTypeId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg204")))) { // Kirchhoff Plate
+    		
+    		if (nFramed != 0) {
+    			validModel = false;
+    			
+    			String msg = bundle.getString("dlgAnalysis_msg99") + gAnModelChoosed
+    			+ bundle.getString("dlgAnalysis_msg100")
+    			+ bundle.getString("dlgAnalysis_msg101");
+    			this.showMessage(msg);
+    		} else {
+    			validModel = this.verifyElemShapeInMesh(gAnModelChoosed);
+    		}
+    		
     	} else if (anTypeId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg205"))) { // Plane elements
 			if (nFramed != 0) {
 				validModel = false;
-				String msg = bundle.getString("dlgAnalysis_msg99") + globalAnModelType
+				
+				String msg = bundle.getString("dlgAnalysis_msg99") + gAnModelChoosed
 				   + bundle.getString("dlgAnalysis_msg100")
 				   + bundle.getString("dlgAnalysis_msg101");
 				this.showMessage(msg);
-			}			
-		
-    	} else if (anTypeId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg207"))) { // Frame + Plane
-			if ((nFramed == 0 && nPlane != 0) || (nFramed != 0 && nPlane == 0)) {
-				validModel = false;
-				String msg = bundle.getString("dlgAnalysis_msg99") + globalAnModelType
-				   		  + bundle.getString("dlgAnalysis_msg103");
-				this.showMessage(msg);
 			}
-		}
+    	}
+    	
+		return validModel;
+    }    
+    
+// ****************************************************************************
+    
+    /**
+     * @return validModel
+     */
+    private Boolean verifyCombinedModel() {
+    	String anTypeId = (String) groupList.getSelectedValue();
+
+		gAnModelChoosed = (String) analisysModelList.getSelectedValue();
+
+    	boolean validModel = true;
+    	if (nFramed != 0 && nPlane != 0) {
+        	if ((anTypeId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg203")))    // Reissner Mindlin Plate
+        	 || (anTypeId.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg204")))) { // Kirchhoff Plate
+        					
+        		validModel = this.verifyElemShapeInMesh(gAnModelChoosed);
+        	}
+    	}
     	
     	return validModel;
     }
@@ -666,7 +716,7 @@ public class GlobalAnalysisModelDialog extends JDialog implements ActionListener
 	 * @return the globalAnModelType
 	 */
 	public String getGlobalAnModelType() {
-		return globalAnModelType;
+		return gAnModelChoosed;
 	}  
 
 //  ****************************************************************************
