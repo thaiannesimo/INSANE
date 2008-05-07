@@ -4769,7 +4769,7 @@ public class PersistenceAsXML implements Persistence, Observer {
 			File newdir0 = new File("RESULTS");
 			if (newdir0.mkdir()) {
 			}
-			File newdir1 = new File(newdir0.getAbsolutePath() + File.separator + solution.getLabel());
+			File newdir1 = new File(newdir0.getAbsolutePath() + File.separator + model.getLabel());
 			if (newdir1.mkdir()) {
 			}
 			File newdir = new File(newdir1.getAbsolutePath() + File.separator + "XMLs");
@@ -4780,18 +4780,18 @@ public class PersistenceAsXML implements Persistence, Observer {
 			if (solution instanceof StaticEquilibriumPath) {
 				DecimalFormat fmt = new DecimalFormat();
 				fmt.applyPattern("000");
-				this.serializeTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + solution.getLabel() + "-STEP-" + fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel()) + ".xml");
+				this.serializeTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + model.getLabel() + "-STEP-" + fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel()) + ".xml");
 			} else if (solution instanceof DynamicEquilibriumPath) {
 				DecimalFormat fmt = new DecimalFormat();
 				fmt.applyPattern("000");
-				this.serializeTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + solution.getLabel() + "-STEP-" + fmt.format(((DynamicEquilibriumPath) solution).getCurrentStep()) + ".xml");
+				this.serializeTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + model.getLabel() + "-STEP-" + fmt.format(((DynamicEquilibriumPath) solution).getCurrentStep()) + ".xml");
 			} else if (solution instanceof SteadyState) {
-				this.serializeTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + solution.getLabel() + "-LoadComb" + (model.getLoadCombinationsList().get(q)).getLabel() + ".xml");
+				this.serializeTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + model.getLabel() + "-LoadComb" + (model.getLoadCombinationsList().get(q)).getLabel() + ".xml");
 				q++;
 			} else if (solution instanceof ModalVibration) {
 				DecimalFormat fmt = new DecimalFormat();
 				fmt.applyPattern("000");
-				this.serializeTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + solution.getLabel() + "-MODE-" + fmt.format(((ModalVibration) solution).getCurrentMode()) + ".xml");
+				this.serializeTreeIntoXMLDocument(newdir.getAbsolutePath() + File.separator + model.getLabel() + "-MODE-" + fmt.format(((ModalVibration) solution).getCurrentMode()) + ".xml");
 			}
 		} else {
 			File newdirPath = new File(path);

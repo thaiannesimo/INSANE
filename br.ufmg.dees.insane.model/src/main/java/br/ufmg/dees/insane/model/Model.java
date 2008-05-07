@@ -433,5 +433,16 @@ public interface Model {
 	 */
 	public abstract void setCurrentLoadCombination(String lc);
 	
+	/**
+	 * Sets the labe;.
+	 * @param label The label to set.
+	 */
+	public abstract void setLabel(String label);
+	
+	/**
+	 * Retunrs the label.
+	 * @return the label
+	 */
+	public abstract String getLabel();
 
 }

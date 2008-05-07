@@ -61,7 +61,7 @@ public class Solver_XSD_WS {
 
 			p.getModel().addObserver(p);
 			p.getModel().addObserver(o);
-			p.getSolution().setLabel(fileName);
+			p.getModel().setLabel(fileName);
 			p.getSolution().setAssembler(a);
 
 			o.setModel(p.getModel());

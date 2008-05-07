@@ -160,26 +160,26 @@ public class PersistenceAsInsane implements Persistence, Observer {
 			File newdir0 = new File("RESULTS");
 			if (newdir0.mkdir()) {
 			}
-			File newdir1 = new File(newdir0.getAbsolutePath() + File.separator + solution.getLabel());
+			File newdir1 = new File(newdir0.getAbsolutePath() + File.separator + model.getLabel());
 			if (newdir1.mkdir()) {
 			}
 
 			if (solution instanceof StaticEquilibriumPath) {
 				DecimalFormat fmt = new DecimalFormat();
 				fmt.applyPattern("000");
-				fileName = newdir1.getAbsolutePath() + File.separator + solution.getLabel() + "-STEP-" + fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel()) + ".isn";
+				fileName = newdir1.getAbsolutePath() + File.separator + model.getLabel() + "-STEP-" + fmt.format(((StaticEquilibriumPath) solution).getStep().getLabel()) + ".isn";
 			}
 
 			if (solution instanceof DynamicEquilibriumPath) {
 				DecimalFormat fmt = new DecimalFormat();
 				fmt.applyPattern("000");
-				fileName = newdir1.getAbsolutePath() + File.separator + solution.getLabel() + "-STEP-" + fmt.format(((DynamicEquilibriumPath) solution).getCurrentStep()) + ".isn";
+				fileName = newdir1.getAbsolutePath() + File.separator + model.getLabel() + "-STEP-" + fmt.format(((DynamicEquilibriumPath) solution).getCurrentStep()) + ".isn";
 			}
 
 			if (solution instanceof SteadyState) {
 				File newdir2 = new File(newdir1.getAbsolutePath() + File.separator + "Insane");
 				newdir2.mkdir();
-				fileName = newdir1.getAbsolutePath() + File.separator + solution.getLabel() + "-LoadComb" + (model.getLoadCombinationsList().get(loadCombinationCounter)).getLabel() + ".isn";
+				fileName = newdir1.getAbsolutePath() + File.separator + model.getLabel() + "-LoadComb" + (model.getLoadCombinationsList().get(loadCombinationCounter)).getLabel() + ".isn";
 				loadCombinationCounter++;
 			}
 

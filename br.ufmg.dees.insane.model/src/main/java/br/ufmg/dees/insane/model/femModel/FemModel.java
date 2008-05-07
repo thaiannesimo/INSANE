@@ -64,6 +64,9 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 
 	private static final long serialVersionUID = 1L;
 
+	/** This FemModel's label. */
+	private String label;
+	
 	/** This FemModel's Nodes list. */
 	private final ArrayList<Node> nodes = new ArrayList<Node>();
 
@@ -784,6 +787,20 @@ public class FemModel extends Observable implements java.io.Serializable, Model 
 	 */
 	public void setCurrentLoadCombination(String currentLoadCombination) {
 		this.currentLoadCombination = currentLoadCombination;
+	}
+
+	/**
+	 * @return the label
+	 */
+	public String getLabel() {
+		return label;
+	}
+
+	/**
+	 * @param label the label to set
+	 */
+	public void setLabel(String label) {
+		this.label = label;
 	}
 
 }

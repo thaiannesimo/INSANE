@@ -44,7 +44,7 @@ public class GenerateIsnNotSolved {
 			PersistenceAsXML p = new PersistenceAsXML();
 			PersistenceAsInsane o = new PersistenceAsInsane();
 			p.fillInsaneFromFile(xmlFileName + ".xml");		
-			p.getSolution().setLabel(xmlFileName);		
+			p.getModel().setLabel(xmlFileName);		
 			o.setModel(p.getModel());
 			o.setSolution(p.getSolution());
 			PersistenceAsInsane.setFileName(isnFileName);
