@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.model.femModel.shape;
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.model.femModel.element.Element;
 import br.ufmg.dees.insane.model.femModel.node.ElementArea;
 import br.ufmg.dees.insane.model.femModel.node.ElementLine;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
@@ -43,7 +44,7 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
  */
 
 public abstract class Shape {
-	
+
 	/** 
 	 * Returns the IVector containing the values of shape function evalueted in provided points.
 	 * @param g The array containing the natural coordinates in which the shape function will be evaluated.
@@ -79,64 +80,64 @@ public abstract class Shape {
 	 * @return The type of this shape function.
 	 */
 	public abstract String getType();
-	
+
 	/**
 	 * Returns the number of points in one direction to exact integration of this shape function times itself.
 	 * @return The number of points to exact integration
 	 */
 	public abstract int getIntegrationOrder();
-	
+
 	/** 
 	 * Returns the integration order to exact integration of the derived of this shape function times itself.
 	 * @return An array of 3 positions with the integration orders.
 	 */
 	public abstract int[] getDerivedIntegrationOrder();
-	
+
 	/**
 	 * Returns the number of nodes of this shape.
 	 * @return The number of nodes of this shape.
 	 */
 	public abstract int getNumberOfNodes();
-	
+
 	/**
 	 * Returns the lines that describes this shape.
 	 * @param incidence The element nodes
 	 * @return The lines that describes this shape.
 	 */
 	public abstract ArrayList<ElementLine> getLines(ArrayList<ElementNode> incidence);
-	
+
 	/**
 	 * Returns the areas that describes this shape.
 	 * @param incidence The element nodes
 	 * @return The areas that describes this shape.
 	 */
 	public abstract ArrayList<ElementArea> getAreas(ArrayList<ElementNode> incidence);
-	
+
 	/** 
 	 * Returns the volumes that describes this shape.
 	 * @param incidence The element nodes
 	 * @return The volumes that describes this shape.
 	 */
 	public abstract ArrayList<ElementVolume> getVolumes(ArrayList<ElementNode> incidence);
-	
+
 	/** 
 	 * Returns the shape that describes the volume geometry of this shape.
 	 * @return The volume shape of this shape.
 	 */
 	public abstract Shape getVolumeShape();
-	
+
 	/** 
 	 * Returns the shape that describes the area geometry of this shape.
 	 * @return The area shape of this shape.
 	 */
 	public abstract Shape getAreaShape();
-	
+
 	/** 
 	 * Returns the shape that describes the line geometry of this shape.
 	 * @return The line shape of this shape.
 	 */
 	public abstract Shape getLineShape();
-	
+
 	/** 
 	 * Checks if an given analysisModel is combinable with this Shape.
 	 * @param a The analysis model to be checked.
@@ -214,5 +215,11 @@ public abstract class Shape {
 		return null;
 	}
 
-	 
+	/**
+	 * Returns the element instance associated with this shape.
+	 * @return The element instance associated with this shape
+	 */
+	public  Element getElement() {
+		return null;
+	}
 }

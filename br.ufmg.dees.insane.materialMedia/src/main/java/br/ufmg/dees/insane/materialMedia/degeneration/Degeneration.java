@@ -27,6 +27,7 @@ package br.ufmg.dees.insane.materialMedia.degeneration;
 
 import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.ListIterator;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
@@ -351,6 +352,14 @@ public abstract class Degeneration implements Serializable {
 				return d;
 			}
 		}
+		return null;
+	}
+	
+    /** 
+	 * Returns the degeneration values.
+	 * @return The degeneration values.
+	 */
+	public HashMap<String, Double> getDegenerationValues() {
 		return null;
 	}
 }
