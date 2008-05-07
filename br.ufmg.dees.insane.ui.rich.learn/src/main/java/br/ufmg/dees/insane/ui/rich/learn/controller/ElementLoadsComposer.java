@@ -43,11 +43,11 @@ import br.ufmg.dees.insane.model.femModel.element.FrameElement;
 import br.ufmg.dees.insane.model.femModel.load.LoadCase;
 import br.ufmg.dees.insane.model.femModel.load.LoadCombination;
 import br.ufmg.dees.insane.model.femModel.load.Loading;
-import br.ufmg.dees.insane.model.femModel.load.PointLoad;
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.learn.LearnModel;
 import br.ufmg.dees.insane.parser.parserValues.ParserElementAreaValue;
 import br.ufmg.dees.insane.parser.parserValues.ParserElementLineValue;
+import br.ufmg.dees.insane.parser.parserValues.ParserElementPontualValue;
 import br.ufmg.dees.insane.parser.parserValues.ParserElementVolumeValue;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -108,20 +108,15 @@ public class ElementLoadsComposer implements Composable {
 				} else {
 					angles = element.getAnalysisModel().getSpaceAngles(null, null);
 				}
-
+				
 				if (element.getElementValues().containsKey(Element.POINT_DUAL_VARIABLE)) {
-					StringPointValues doflabels = (StringPointValues) element.getIncidence().get(0).getNodeValues(Node.DOF_LABELS);
-					ArrayList<PointLoad> loads = loading.getElmPointLoad(element);
-					ArrayList<IValue> values = new ArrayList<IValue>();
-					for (int l = 0; l < loads.size(); l++) {
-						PointLoad pointload = loads.get(l);
-						for (int k = 0; k < pointload.getSize(); k++) {
-							IValue value = new IValue.PontualValue(doflabels.getStringPointValue(k), pointload.getCoord(), pointload.getLoad(k));
-							values.add(value);
-						}
-					}
-					for (int k = 0; k < values.size(); k++) {
-						IValue value = values.get(k);
+					ParserElementPontualValue parserElementPontualValue = new ParserElementPontualValue(loading.getElmPointLoad(element));
+					parserElementPontualValue.setDoflabels((StringPointValues) element.getIncidence().get(0).getDofLables());
+					parserElementPontualValue.setRotation(getRotationMatrixToGlobal(element));
+					parserElementPontualValue.setTranslation(getTranslationMatrix(element));
+					ArrayList<IValue> valueList = parserElementPontualValue.computeValues();
+					for (int k = 0; k < valueList.size(); k++) {
+						IValue value = valueList.get(k);
 						ElementLoadDraw.PontualLoadDraw draw = new ElementLoadDraw.PontualLoadDraw(value, this.view);
 						draw.setLoadColor(elementLoadVisualizable.getColorPointLoad());
 						draw.setAngles(angles);
