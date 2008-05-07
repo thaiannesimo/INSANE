@@ -35,25 +35,12 @@ import java.util.Observer;
  * @author Jamile Fuina, Roque Pitangueira, Flavio Fonseca
  * @since March 2005, last modified September 2007
  */
-public abstract class EquilibriumPath extends Observable implements Solution, Observer, Serializable {
+public abstract class EquilibriumPath extends Solution implements Observer, Serializable {
 
 	private static final long serialVersionUID = 1L;
 	private int numMaxSteps;
 	private int currentStep;
-	private String label;
 	
-	/** {@inheritDoc} */
-	@Override
-	public String getLabel() {
-		return label;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public void setLabel(String lbl) {
-		this.label = lbl;
-	}
-
 	/**
 	 * The constructor method.
 	 */

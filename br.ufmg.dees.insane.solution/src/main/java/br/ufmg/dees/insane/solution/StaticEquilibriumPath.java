@@ -25,6 +25,24 @@
  */
 package br.ufmg.dees.insane.solution;
 
+import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.analysisModel.Axisymmetric;
+import br.ufmg.dees.insane.analysisModel.Beam;
+import br.ufmg.dees.insane.analysisModel.EulerSpaceFrame;
+import br.ufmg.dees.insane.analysisModel.Grid;
+import br.ufmg.dees.insane.analysisModel.Line_1D;
+import br.ufmg.dees.insane.analysisModel.Line_2D;
+import br.ufmg.dees.insane.analysisModel.Line_3D;
+import br.ufmg.dees.insane.analysisModel.PlaneFrame;
+import br.ufmg.dees.insane.analysisModel.PlaneStrain;
+import br.ufmg.dees.insane.analysisModel.PlaneStress;
+import br.ufmg.dees.insane.analysisModel.PlaneTruss;
+import br.ufmg.dees.insane.analysisModel.PolarPlaneStrain;
+import br.ufmg.dees.insane.analysisModel.PolarPlaneStress;
+import br.ufmg.dees.insane.analysisModel.Solid;
+import br.ufmg.dees.insane.analysisModel.SpaceFrame;
+import br.ufmg.dees.insane.analysisModel.SpaceTruss;
+import br.ufmg.dees.insane.analysisModel.TimoSpaceFrame;
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.model.femModel.load.LoadCombination;
 import br.ufmg.dees.insane.solution.iterativeStrategy.IterativeStrategy;
@@ -155,4 +173,30 @@ public class StaticEquilibriumPath extends EquilibriumPath {
 		this.getAssembler().getModel().setCurrentLoadCombination(loadCombination.getLabel());
 		this.loadCombination = loadCombination;
 	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public boolean isCombinable(AnalysisModel am) {
+		if (am instanceof PolarPlaneStrain 
+			|| am instanceof PolarPlaneStress
+			|| am instanceof Axisymmetric
+			|| am instanceof Beam
+			|| am instanceof Grid
+			|| am instanceof Line_1D
+			|| am instanceof Line_2D
+			|| am instanceof Line_3D
+			|| am instanceof PlaneFrame
+			|| am instanceof PlaneStrain
+			|| am instanceof PlaneStress
+			|| am instanceof PlaneTruss
+			|| am instanceof Solid
+			|| am instanceof SpaceFrame
+			|| am instanceof SpaceTruss
+			|| am instanceof TimoSpaceFrame
+			|| am instanceof EulerSpaceFrame) {
+			return true;
+		}
+		return false;
+	}
+	
 }

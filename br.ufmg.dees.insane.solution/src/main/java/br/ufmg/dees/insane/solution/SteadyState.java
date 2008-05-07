@@ -30,6 +30,30 @@ import java.util.Iterator;
 import java.util.Observable;
 import java.util.Observer;
 
+import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.analysisModel.Axisymmetric;
+import br.ufmg.dees.insane.analysisModel.BFSKirchhoffPlate;
+import br.ufmg.dees.insane.analysisModel.Beam;
+import br.ufmg.dees.insane.analysisModel.CKZKirchhoffPlate;
+import br.ufmg.dees.insane.analysisModel.CowperKirchhoffPlate;
+import br.ufmg.dees.insane.analysisModel.EulerSpaceFrame;
+import br.ufmg.dees.insane.analysisModel.Grid;
+import br.ufmg.dees.insane.analysisModel.Heterosis;
+import br.ufmg.dees.insane.analysisModel.Line_1D;
+import br.ufmg.dees.insane.analysisModel.Line_2D;
+import br.ufmg.dees.insane.analysisModel.Line_3D;
+import br.ufmg.dees.insane.analysisModel.MZCKirchhoffPlate;
+import br.ufmg.dees.insane.analysisModel.PlaneFrame;
+import br.ufmg.dees.insane.analysisModel.PlaneStrain;
+import br.ufmg.dees.insane.analysisModel.PlaneStress;
+import br.ufmg.dees.insane.analysisModel.PlaneTruss;
+import br.ufmg.dees.insane.analysisModel.PolarPlaneStrain;
+import br.ufmg.dees.insane.analysisModel.PolarPlaneStress;
+import br.ufmg.dees.insane.analysisModel.ReissnerMindlinPlate;
+import br.ufmg.dees.insane.analysisModel.Solid;
+import br.ufmg.dees.insane.analysisModel.SpaceFrame;
+import br.ufmg.dees.insane.analysisModel.SpaceTruss;
+import br.ufmg.dees.insane.analysisModel.TimoSpaceFrame;
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.model.femModel.load.LoadCombination;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
@@ -41,26 +65,13 @@ import br.ufmg.dees.insane.util.linearAlgebra.LinearEquationSystems;
  * @author Jamile Fuina, Roque Pitangueira, Flavio Fonseca
  * @since July 2005, last modified October 2007
  */
-public class SteadyState extends Observable implements Solution, Observer, Serializable {
+public class SteadyState extends Solution implements Observer, Serializable {
 
 	private static final long serialVersionUID = 1L;
 
 	private final LinearEquationSystems sel = new LinearEquationSystems();
 	private Assembler assembler;
-	private String label;
 	private LoadCombination loadCombination;
-
-	/** {@inheritDoc} */
-	@Override
-	public String getLabel() {
-		return label;
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public void setLabel(String lbl) {
-		this.label = lbl;
-	}
 
 	/** {@inheritDoc} */
 	@Override
@@ -179,6 +190,37 @@ public class SteadyState extends Observable implements Solution, Observer, Seria
 	public void setLoadCombination(LoadCombination lc) {
 		this.getAssembler().getModel().setCurrentLoadCombination(lc.getLabel());
 		this.loadCombination = lc;
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public boolean isCombinable(AnalysisModel am) {
+		if (am instanceof Axisymmetric
+				|| am instanceof Beam
+				|| am instanceof BFSKirchhoffPlate
+				|| am instanceof CKZKirchhoffPlate
+				|| am instanceof CowperKirchhoffPlate
+				|| am instanceof EulerSpaceFrame
+				|| am instanceof Grid
+				|| am instanceof Heterosis
+				|| am instanceof Line_1D
+				|| am instanceof Line_2D
+				|| am instanceof Line_3D
+				|| am instanceof MZCKirchhoffPlate
+				|| am instanceof PlaneFrame
+				|| am instanceof PlaneStrain
+				|| am instanceof PlaneStress
+				|| am instanceof PlaneTruss
+				|| am instanceof PolarPlaneStrain
+				|| am instanceof PolarPlaneStress
+				|| am instanceof ReissnerMindlinPlate
+				|| am instanceof Solid
+				|| am instanceof SpaceFrame
+				|| am instanceof SpaceTruss
+				|| am instanceof TimoSpaceFrame) {
+			return true;
+		}
+		return false;
 	}
 
 }

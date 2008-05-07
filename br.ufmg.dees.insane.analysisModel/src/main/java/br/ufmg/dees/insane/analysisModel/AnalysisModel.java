@@ -423,7 +423,7 @@ public abstract class AnalysisModel {
 	 * @param am The analysis model to be checked.
 	 * @return Returns true if the analysis model is combinable with this analysis model.
 	 */
-	public  boolean isCombinable(AnalysisModel am) {
+	public boolean isCombinable(AnalysisModel am) {
 		boolean b = false;
 		StringPointValues dofLables = this.getDOFLabels();
 		for (int i = 0; i < dofLables.getSize(); i++) {
@@ -539,9 +539,9 @@ public abstract class AnalysisModel {
 	}
 
 	/**
-	 * Creates a instance of AnalysisModel according with its label.
+	 * Creates an instance of AnalysisModel according with its label.
 	 * @param am The string label of the analysis model to be created
-	 * @return A instance of AnalysisModel according with its label
+	 * @return An instance of AnalysisModel according with its label
 	 */
 	public static AnalysisModel createInstance(String am) {
 		ArrayList<AnalysisModel> all = AnalysisModel.getInstanciables();

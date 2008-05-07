@@ -25,60 +25,110 @@
  */
 package br.ufmg.dees.insane.solution;
 
+import java.util.ArrayList;
+import java.util.Observable;
 import java.util.Observer;
 
+import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.assembler.Assembler;
 import br.ufmg.dees.insane.model.femModel.load.LoadCombination;
 
 /** 
- * An interface defining a solution for the discretized equation Ax" + Bx' + Cx = R - F.
+ * A class defining a solution for the discretized equation Ax" + Bx' + Cx = R - F.
  * @author Jamile Fuina, Roque Pitangueira
  * @since March 2005
  */
-public interface Solution {
+public abstract class Solution extends Observable {
 
 	/** 
 	 * Solves the discretized equation Ax" + Bx' + Cx = R - F.
 	 * @throws Exception (Added by Luciana, 08/07/07, in order to not break the execution when runned
 	 * by web Service - substitution of system.exit)
 	 */
-	public void execute() throws Exception;
+	public abstract void execute() throws Exception;
 
 	/**
 	 * @return this Assembler
 	 */
-	public Assembler getAssembler();
+	public abstract Assembler getAssembler();
 
 	/**
 	 * Sets the assembler.
 	 * @param assembler the assmbler to set.
 	 */
-	public void setAssembler(Assembler assembler);
-
-	/**
-	 * @param label The label to set.
-	 */
-	public void setLabel(String label);
-
-	/**
-	 * @return Returns the label.
-	 */
-	public String getLabel();
+	public abstract void setAssembler(Assembler assembler);
 	
-	/**
-	 * Adds an observer.
-	 * @param arg0 the observer to add
-	 */
-	public abstract void addObserver(Observer arg0);
+	/** {@inheritDoc} */
+	@Override
+	public synchronized void addObserver(Observer arg0) {
+		super.addObserver(arg0);
+	}
 	
 	/**
 	 * @return the loadCombination
 	 */
-	public LoadCombination getLoadCombination();
+	public abstract LoadCombination getLoadCombination();
 
 	/**
 	 * @param loadCombination the loadCombination to set
 	 */
-	public void setLoadCombination(LoadCombination loadCombination);
+	public abstract void setLoadCombination(LoadCombination loadCombination);
+	
+	/**
+	 * Returns a list with all instanciable solutions.
+	 * @return A list with all instanciable solutions.
+	 */
+	public static ArrayList<Solution> getInstanciables() {
+		ArrayList<Solution> iss = new ArrayList<Solution>();
+		iss.add(new SteadyState());
+		iss.add(new StaticEquilibriumPath());
+		iss.add(new ModalVibration());		
+		iss.add(new AccelerationSuperposition());
+		iss.add(new DisplacementSuperposition());
+		iss.add(new CentralDifference());
+		iss.add(new NewmarkBeta());
+		iss.add(new WilsonTheta());
+		return iss;
+	}
+	
+	/** 
+	 * Checks if an given analysisModel is combinable with this solution.
+	 * @param am The analysis model to be checked.
+	 * @return Returns true if the analysis model is combinable with this solution.
+	 */
+	public abstract boolean isCombinable(AnalysisModel am);
+	
+	/**
+	 * Generates a list of the solutions that combine with a given analysis model.
+	 * @param am The given analysis model
+	 * @return An array with the solutions that combine with the given analysis model
+	 */
+	public static ArrayList<Solution> getCombinables(AnalysisModel am) {
+		ArrayList<Solution> solList  = new ArrayList<Solution>();
+		ArrayList<Solution> all = Solution.getInstanciables();
+		for (int i = 0; i < all.size(); i++) {
+			Solution a = all.get(i);
+			if (a.isCombinable(am) && !(a.getClass().getSimpleName().equals(am.getLabel()))) {
+				solList.add(a);
+			}
+		}
+		return solList;
+	}
+	
+	/**
+	 * Creates an instance of AnalysisModel according with its label.
+	 * @param am The string label of the analysis model to be created
+	 * @return An instance of AnalysisModel according with its label
+	 */
+	public static Solution createInstance(String am) {
+		ArrayList<Solution> all = Solution.getInstanciables();
+		for (int i = 0; i < all.size(); i++) {
+			Solution a = all.get(i);
+			if (a.getClass().getSimpleName().equals(am.trim())) {
+				return a;
+			}
+		}
+		return null;
+	}
 
 }
