@@ -95,6 +95,7 @@ public class SolverInterface extends JFrame {
 	private PersistenceAsXML persistence = new PersistenceAsXML();
 	private boolean isPathSet = false;
 	private Thread t2 = new Thread();
+	private final SolverInterface sInt = this; //Dumb way to make icon available to JFileChooser
 
 	/**
 	 * Creates new form InsaneInterface .
@@ -154,7 +155,7 @@ public class SolverInterface extends JFrame {
 				fileChooser = new JFileChooser();
 				fileChooser.setFileFilter(filter);
 				fileChooser.setFont(new Font("Arial", Font.PLAIN, 12));
-				int retVal = fileChooser.showDialog(new JFrame(), "Load File");
+				int retVal = fileChooser.showDialog(sInt, "Load File");
 				if (retVal == JFileChooser.APPROVE_OPTION) {
 					// Getting the file name
 					String s = fileChooser.getSelectedFile().getName();
@@ -212,7 +213,7 @@ public class SolverInterface extends JFrame {
 					fileChooser.setSelectedFile(new File(aux));
 				}
 				fileChooser.setFont(new Font("Arial", Font.PLAIN, 12));
-				int retVal = fileChooser.showDialog(new JFrame(), "Set File");
+				int retVal = fileChooser.showDialog(sInt, "Set File");
 				if (retVal == JFileChooser.APPROVE_OPTION) {
 					// Getting the file name
 					String s = fileChooser.getSelectedFile().getName();
@@ -387,6 +388,7 @@ public class SolverInterface extends JFrame {
 					t2.start();
 					Thread n = new Thread() {
 
+						@Override
 						public void run() {
 							long startTime = System.currentTimeMillis();
 							String str = "Start solve";
@@ -419,6 +421,7 @@ public class SolverInterface extends JFrame {
 
 					Thread n = new Thread() {
 
+						@Override
 						public void run() {
 							long startTime = System.currentTimeMillis();
 							String str = "Start solve";
@@ -451,6 +454,7 @@ public class SolverInterface extends JFrame {
 
 					Thread n = new Thread() {
 
+						@Override
 						public void run() {
 							long startTime = System.currentTimeMillis();
 							String str = "Start solve";

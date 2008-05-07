@@ -197,7 +197,7 @@ public final class LoadFemModelBinFileDialog extends JFrame {
 		// adicionando stepCountPane
 		constraints.fill = GridBagConstraints.BOTH;
 		addComponent(stepCountPane, 0, 0, 6, 3);
-		// adicionando espa�o
+		// adicionando espaco
 		constraints.fill = GridBagConstraints.BOTH;
 		addComponent(new JLabel("   "), 2, 0, 6, 1);
 		// adicionando loadButton
@@ -209,25 +209,25 @@ public final class LoadFemModelBinFileDialog extends JFrame {
 		// adicionando pathFileField
 		constraints.fill = GridBagConstraints.BOTH;
 		addComponent(pathFileField, 3, 2, 5, 1);
-		// adicionando espa�o
+		// adicionando espaco
 		constraints.fill = GridBagConstraints.BOTH;
 		addComponent(new JLabel("   "), 3, 2, 1, 1);
-		// adicionando espa�o
+		// adicionando espaco
 		constraints.fill = GridBagConstraints.BOTH;
 		addComponent(new JLabel("   "), 4, 2, 4, 1);
 		// adicionando okButton
 		constraints.fill = GridBagConstraints.BOTH;
 		addComponent(okButton, 5, 2, 1, 1);
-		// adicionando espa�o
+		// adicionando espaco
 		constraints.fill = GridBagConstraints.BOTH;
 		addComponent(new JLabel("   "), 5, 3, 1, 1);
-		// adicionando espa�o
+		// adicionando espaco
 		constraints.fill = GridBagConstraints.BOTH;
 		addComponent(cancelButton, 5, 4, 1, 1);
 
 		loadButton.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent event) {
-				int retVal = fileChooser.showDialog(new JFrame(), "Load");
+				int retVal = fileChooser.showDialog(owner, "Load");
 				if (retVal == JFileChooser.APPROVE_OPTION) {
 					// Getting the file name
 					String s = fileChooser.getSelectedFile().getName();
