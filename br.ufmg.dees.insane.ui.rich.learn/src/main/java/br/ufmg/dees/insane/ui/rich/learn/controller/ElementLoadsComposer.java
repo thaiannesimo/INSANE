@@ -53,6 +53,7 @@ import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.pointValues.StringPointValues;
 import br.ufmg.dees.insane.util.scalarFunction.IValue;
+import br.ufmg.dees.insane.util.scalarFunction.IValue.PontualValue;
 
 /**
  * ElementLoadsComposer is a class responsible to compose the elements loads.
@@ -116,10 +117,11 @@ public class ElementLoadsComposer implements Composable {
 					parserElementPontualValue.setTranslation(getTranslationMatrix(element));
 					ArrayList<IValue> valueList = parserElementPontualValue.computeValues();
 					for (int k = 0; k < valueList.size(); k++) {
-						IValue value = valueList.get(k);
+						PontualValue value = (PontualValue) valueList.get(k);
 						ElementLoadDraw.PontualLoadDraw draw = new ElementLoadDraw.PontualLoadDraw(value, this.view);
 						draw.setLoadColor(elementLoadVisualizable.getColorPointLoad());
 						draw.setAngles(angles);
+						draw.setLabel("" + value.getValue());
 						elementValuesDraw.add(draw);
 					}
 				}
@@ -156,6 +158,7 @@ public class ElementLoadsComposer implements Composable {
 						ElementLoadDraw draw = new ElementLoadDraw(value, this.view);
 						draw.setLoadColor(elementLoadVisualizable.getColorLineLoad());
 						draw.setAngles(angles);
+						draw.setLabel(value.getLabel());
 						elementValuesDraw.add(draw);
 					}
 				}
@@ -193,6 +196,7 @@ public class ElementLoadsComposer implements Composable {
 						ElementLoadDraw draw = new ElementLoadDraw(value, this.view);
 						draw.setLoadColor(elementLoadVisualizable.getColorAreaLoad());
 						draw.setAngles(angles);
+						draw.setLabel(value.getLabel());
 						elementValuesDraw.add(draw);
 					}
 				}
@@ -230,6 +234,7 @@ public class ElementLoadsComposer implements Composable {
 						ElementLoadDraw draw = new ElementLoadDraw(value, this.view);
 						draw.setLoadColor(elementLoadVisualizable.getColorVolumeLoad());
 						draw.setAngles(angles);
+						draw.setLabel(value.getLabel());
 						elementValuesDraw.add(draw);
 					}
 				}
