@@ -27,15 +27,8 @@
 package br.ufmg.dees.insane.model.mfreeModel;
 
 import java.util.ArrayList;
-import java.util.ListIterator;
 
-import br.ufmg.dees.insane.analysisModel.AnalysisModel;
-import br.ufmg.dees.insane.continuousPointModel.ContinuousPointModel;
-import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.model.femModel.FemModel;
-import br.ufmg.dees.insane.model.femModel.element.Element;
-import br.ufmg.dees.insane.model.femModel.problemDriver.ProblemDriver;
-import br.ufmg.dees.insane.model.femModel.shape.Shape;
 import br.ufmg.dees.insane.model.mfreeModel.node.MfreeNode;
 
 /**
@@ -53,84 +46,11 @@ import br.ufmg.dees.insane.model.mfreeModel.node.MfreeNode;
  * @see MaterialMedia
  **/
 
-public class MfreeModel extends FemModel {//Observable implements java.io.Serializable, Model {
+public class MfreeModel extends FemModel { //Observable implements java.io.Serializable, Model {
 	
 	private static final long serialVersionUID = 1L;
 	
 	/** This MfreeModel's Nodes list. */
 	private final ArrayList<MfreeNode> nodes = new ArrayList<MfreeNode>();
-
-	/** {@inheritDoc} */
-	@Override
-	public int getNumberOfNodes() {
-		return (nodes.size());
-	}
-
-//	/** {@inheritDoc} */
-//	//@Override
-//	public ArrayList<MfreeNode> getNodesList() {
-//		return (nodes);
-//	}
-
-	/** {@inheritDoc} */
-	@Override
-	public MfreeNode getNode(String a) {
-		MfreeNode node;
-		ListIterator<MfreeNode> nds = nodes.listIterator();
-		while (nds.hasNext()) {
-			node = nds.next();
-			if (node.getLabel().equals(a)) {
-				return (node);
-			}
-		}
-		return (null);
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public MfreeNode getNode(double x, double y) {
-		MfreeNode node;
-		ListIterator<MfreeNode> nds = nodes.listIterator();
-		while (nds.hasNext()) {
-			node = nds.next();
-			if (node.getPoint().getX() == x && node.getPoint().getY() == y && node.getPoint().getZ() == 0) {
-				return (node);
-			}
-		}
-		return (null);
-	}
-
-	/** {@inheritDoc} */
-	@Override
-	public MfreeNode getNode(double x, double y, double z) {
-		MfreeNode node;
-		ListIterator<MfreeNode> nds = nodes.listIterator();
-		while (nds.hasNext()) {
-			node = nds.next();
-			if (node.getPoint().getX() == x && node.getPoint().getY() == y && node.getPoint().getZ() == z) {
-				return (node);
-			}
-		}
-		return (null);
-	}
-
-	/** {@inheritDoc} */
-	//@Override
-	public void add(MfreeNode a) {
-		nodes.add(a);
-	}
-
-	/** {@inheritDoc} */
-	//@Override
-	public void remove(MfreeNode a) {
-		MfreeNode node;
-		ListIterator<MfreeNode> nds = nodes.listIterator();
-		while (nds.hasNext()) {
-			node = nds.next();
-			if (node.getLabel().equals(a.getLabel())) {
-				nodes.remove(node);
-			}
-		}
-	}
 
 }

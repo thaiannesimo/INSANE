@@ -28,6 +28,7 @@ package br.ufmg.dees.insane.model.mfreeModel.node;
 
 import br.ufmg.dees.insane.model.femModel.node.Node;
 import br.ufmg.dees.insane.model.mfreeModel.weight.MfreeWeight;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 /**
@@ -43,104 +44,28 @@ public class MfreeNode extends Node implements java.io.Serializable {
 	private static final long serialVersionUID = 1L;
 	
 	/** Nodal weight function. */
-	public MfreeWeight nodeWeight;
-	
-	/** The weight function value at this 1D node. */
-	public double getWeight(double X) {
-		double wx = nodeWeight.weight(X, this.getX(), this.supportDomain.getElement(0));
-		return (wx);
-	}
-	
-	/** The weight function value at this 2D node. */
-	public double getWeight(double X, double Y) {
-		double wx = nodeWeight.weight(X, this.getX(), this.supportDomain.getElement(0));
-		double wy = nodeWeight.weight(Y, this.getY(), this.supportDomain.getElement(1));
-		return (wx * wy);
+	private MfreeWeight nodeWeight;
+		
+	/**
+	 * @param x The point x.
+	 * @return The weight function value for this node.
+	 */
+	public double getNodeWeight(IPoint3d x) {
+		return this.nodeWeight.getPointWeight(x, this.getPoint());
 	}
 
-	/** The weight function value at this 3D node. */
-	public double getWeight(double X, double Y, double Z) {
-		double wx = nodeWeight.weight(X, this.getX(), this.supportDomain.getElement(0));
-		double wy = nodeWeight.weight(Y, this.getY(), this.supportDomain.getElement(1));
-		double wz = nodeWeight.weight(Z, this.getZ(), this.supportDomain.getElement(2));
-		return (wx * wy * wz);
+	/**
+	 * @param nodeWeight the nodeWeight to set
+	 */
+	public void setNodeWeight(MfreeWeight nodeWeight) {
+		this.nodeWeight = nodeWeight;
 	}
 
-	/** The weight function first derivative value at this 1D node. */
-	public double getWeightFirstDerivative(double X) {
-		double dwx = nodeWeight.weightFirstDerivative(X, this.getX(), this.supportDomain.getElement(0));
-		return (dwx);
+	/**
+	 * @param x The point x.
+	 * @return the nodeWeight
+	 */
+	public IVector getNodeWeightFirstDerivative(IPoint3d x) {
+		return this.nodeWeight.getPointWeightFirstDerivative(x, this.getPoint());
 	}
-	
-	/** The weight function first derivative value at this 2D node. */
-	public IVector getWeightFirstDerivative(double X, double Y) {
-		IVector dw = new IVector(2);
-		double wx  = nodeWeight.weight(X, this.getX(), this.supportDomain.getElement(0));
-		double wy  = nodeWeight.weight(Y, this.getY(), this.supportDomain.getElement(1));
-		dw.setElement(0, wy * nodeWeight.weightFirstDerivative(X, this.getX(), this.supportDomain.getElement(0)));
-		dw.setElement(1, wx * nodeWeight.weightFirstDerivative(Y, this.getY(), this.supportDomain.getElement(1)));
-		return (dw);
-	}
-	
-	/** The weight function first derivative value at this 3D node. */
-	public IVector getWeightFirstDerivative(double X, double Y, double Z) {
-		IVector dw = new IVector(3);
-		double wx = nodeWeight.weight(X, this.getX(), this.supportDomain.getElement(0));
-		double wy = nodeWeight.weight(Y, this.getY(), this.supportDomain.getElement(1));
-		double wz = nodeWeight.weight(Z, this.getZ(), this.supportDomain.getElement(2));
-		dw.setElement(0, wy * wz * nodeWeight.weightFirstDerivative(X, this.getX(), this.supportDomain.getElement(0)));
-		dw.setElement(1, wx * wz * nodeWeight.weightFirstDerivative(Y, this.getY(), this.supportDomain.getElement(1)));
-		dw.setElement(2, wx * wy * nodeWeight.weightFirstDerivative(Z, this.getZ(), this.supportDomain.getElement(2)));
-		return (dw);
-	}
-	
-	/** Shape **/
-	//private MfreeShape shape;
-	
-	/** The support domain coordinates for this node. */
-	public IVector supportDomain;
-	
-//    /** This node�s basis functions list. */
-//	private final ArrayList<ScalarFunction> basisFunctions = new ArrayList<ScalarFunction>();
-//	
-//	/** Returns the number of basis functions. */
-//	public int getNumberOfBasisFunctions() {
-//		return (basisFunctions.size());
-//	}
-//
-//	/** Returns the list of basis functions. */
-//	public ArrayList<ScalarFunction> getBasisFunctionsList() {
-//		return (basisFunctions);
-//	}
-//	
-//	/** Returns the basis function labeled "a". */
-//	public ScalarFunction getBasisFunction(String a) {
-//		ScalarFunction sf;
-//		ListIterator<ScalarFunction> bf = basisFunctions.listIterator();
-//		while (bf.hasNext()) {
-//			sf = bf.next();
-//			if (sf.getLabel().equals(a)) {
-//				return (sf);
-//			}
-//		}
-//		return (null);
-//	}
-//
-//	/** Adds a scalar function "a" to the basis function. */
-//	public void add(ScalarFunction a) {
-//		basisFunctions.add(a);
-//	}
-//
-//	/** Removes a scalar function "a" from the basis function. */
-//	public void remove(ScalarFunction a) {
-//		ScalarFunction sf;
-//		ListIterator<ScalarFunction> bf = basisFunctions.listIterator();
-//		while (bf.hasNext()) {
-//			sf = bf.next();
-//			if (sf.getLabel().equals(a.getLabel())) {
-//				basisFunctions.remove(sf);
-//			}
-//		}
-//	}
-	
 }

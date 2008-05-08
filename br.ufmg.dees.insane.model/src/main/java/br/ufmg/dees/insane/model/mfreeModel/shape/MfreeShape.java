@@ -29,6 +29,7 @@ package br.ufmg.dees.insane.model.mfreeModel.shape;
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.model.mfreeModel.node.MfreeNode;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
@@ -48,7 +49,7 @@ public interface MfreeShape {
 	 * @param nodes The array containing all nodes in the MfreeModel.
 	 * @return The IVector containing the values of shape function evaluated at xq.
 	 */
-	public abstract IVector getShapeFunction(IVector xq, ArrayList<MfreeNode> nodes);
+	public abstract IVector getShapeFunction(IPoint3d xq, ArrayList<MfreeNode> nodes);
 
 	/** 
 	 * Returns the IMatrix containing the values of the shape function first derivative evaluated at xq.
@@ -56,6 +57,6 @@ public interface MfreeShape {
 	 * @param nodes The array containing all nodes in the MfreeModel.
 	 * @return The IMatrix containing the values of the derived shape function evaluated at xq.
 	 */
-	public abstract IMatrix getShapeFunctionFirstDerivative(IVector xq, ArrayList<MfreeNode> nodes);
+	public abstract IMatrix getShapeFunctionFirstDerivative(IPoint3d xq, ArrayList<MfreeNode> nodes);
 
 }

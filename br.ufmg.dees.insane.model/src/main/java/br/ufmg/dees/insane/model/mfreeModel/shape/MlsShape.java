@@ -26,6 +26,7 @@
 
 package br.ufmg.dees.insane.model.mfreeModel.shape;
 
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
@@ -40,17 +41,21 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
 public interface MlsShape extends MfreeShape {
 
-	/** Get the degree of approximation for this shape. */
+	/** Get the degree of approximation for this shape.
+	 * @return The degree of the approximation.
+	 */
 	public int getDegree();
 	
-	/** Set the degree of approximation for this shape.
+	/** Set the degree of the approximation for this shape.
 	 * It also sets internal parameters, such as the number of monomials (nm)
 	 * corresponding to a 1D, and the number of basis functions (nbf) for this shape.
 	 * @param degree Order of the approximation (1=linear, 2=quadratic, ...)
 	 */
 	public void setDegree(int degree);
 
-	/** Get the number of monomials for this shape. */
+	/** Get the number of monomials for this shape.
+	 * @return Returns the number of monomials.
+	 */
 	public int getNumberOfMonomials();
 	
 	/** Set the number of monomials for this shape according to the degree of the approximation.
@@ -74,14 +79,14 @@ public interface MlsShape extends MfreeShape {
 	 * @param xq The node at which the basis function will evaluated.
 	 * @return The IVector containing the values of the basis function evaluated in provided points.
 	 */
-	public abstract IVector computeBasis(IVector xq);
+	public abstract IVector computeBasis(IPoint3d xq);
 
 	/** 
 	 * Returns the IMatrix containing the values of the basis function first derivative evaluated at node xq.
 	 * @param xq The node at which the basis function will evaluated.
 	 * @return The IVector containing the values of the basis function evaluated in provided points.
 	 */
-	public abstract IMatrix computeBasisFirstDerivative(IVector xq);
+	public abstract IMatrix computeBasisFirstDerivative(IPoint3d xq);
 	
 	/** 
 	 * Returns the IMatrix containing the values of the basis function evaluated at node xI.

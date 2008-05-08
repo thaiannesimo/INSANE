@@ -1,15 +1,47 @@
+/*
+ * INSANE - Interactive Structural Analysis Environment
+ *
+ * Copyright (C) 2003-2007
+ * Universidade Federal de Minas Gerais
+ * Escola de Engenharia
+ * Departamento de Engenharia de Estruturas
+ * 
+ * Author's email :    insane@dees.ufmg.br
+ * Author's website :  http://www.insane.dees.ufmg.br
+ * 
+ * This program is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU General Public License
+ * as published by the Free Software Foundation; either version 2
+ * of the License, or any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program; if not, write to the Free Software
+ * Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+ */
+
 package br.ufmg.dees.insane.model.mfreeModel.shape;
 
 import java.util.ArrayList;
 
 import junit.framework.TestCase;
 import br.ufmg.dees.insane.model.mfreeModel.node.MfreeNode;
-import br.ufmg.dees.insane.model.mfreeModel.weight.CubicSpline;
-import br.ufmg.dees.insane.model.mfreeModel.weight.QuarticSpline;
+import br.ufmg.dees.insane.model.mfreeModel.weight.MfreeWeight;
+import br.ufmg.dees.insane.model.mfreeModel.weight.Tensorial;
 import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.weightFunction.CubicSpline;
+import br.ufmg.dees.insane.util.weightFunction.QuarticSpline;
+import br.ufmg.dees.insane.util.weightFunction.WeightFunction;;
 
+/** 
+ * Unit test for class MlsShape2D.
+ **/
 public class MlsShape2DTest extends TestCase {
     
 	private MlsShape2D shape;					// a shape
@@ -17,14 +49,19 @@ public class MlsShape2DTest extends TestCase {
     private IVector pt;							// basis function
 	private IMatrix dp;							// basis function known values
     private IMatrix dpt;						// basis function
-    private IVector xI;							// field node Cartesian coordinates
+    private IPoint3d xI;						// field node Cartesian coordinates
     private ArrayList<MfreeNode> nodes;			// a list of nodes
-    
+
+    /** {@inheritDoc} */    
+    @Override
 	protected void setUp() throws Exception {
 		shape = new MlsShape2D();
 		super.setUp();
 	}
 
+	/** 
+	 * Unit test for class GetNumberOfBasisFunctions.
+	 **/
 	public final void testGetNumberOfBasisFunctions() {
 		shape.setDegree(1);
 		assertEquals("*** Error: getNumberOfBasisFunctions(degree=1) ***", 3, shape.getNumberOfBasisFunctions());
@@ -34,6 +71,9 @@ public class MlsShape2DTest extends TestCase {
 		assertEquals("*** Error: getNumberOfBasisFunctions(degree=3) ***", 10, shape.getNumberOfBasisFunctions());
 	}
 
+	/** 
+	 * Unit test for class GetNumberOfMonomials.
+	 **/
 	public final void testGetNumberOfMonomials() {
 		shape.setDegree(1);
 		assertEquals("** Error: getNumberOfMonomials(degree=1) ***", 2, shape.getNumberOfMonomials());
@@ -43,6 +83,9 @@ public class MlsShape2DTest extends TestCase {
 		assertEquals("** Error: getNumberOfMonomials(degree=3) ***", 4, shape.getNumberOfMonomials());
 	}
 
+	/**
+	 * Unit test for class GetShapeFunction using Cubic Spline weight function.
+	 **/	
 	public final void testGetShapeFunction() {
 		int nNodes = 0; 					// number of field nodes
 		double x;							// node x Cartesian coordinate
@@ -57,13 +100,16 @@ public class MlsShape2DTest extends TestCase {
 		nodes = new ArrayList<MfreeNode>();	// list of nodes
 		MfreeNode node;						// a node
 		IPoint3d coord;						// node Cartesian coordinates
-
+		IVector sd;
+		MfreeWeight weight;
+		WeightFunction wf;
+		
 		System.out.println("Test Shape Function Cubic Spline");
 		
 		// Create the field nodes 
 		for (int i = 0; i <= nDivX; i++) {
 			x = -1.0 + xStep * i;
-			for (int j = 0; j <= nDivY; j++){
+			for (int j = 0; j <= nDivY; j++) {
 				y = -1.0 + yStep * j;
 				node = new MfreeNode();
 				node.setLabel(Integer.toString(nNodes));
@@ -73,19 +119,27 @@ public class MlsShape2DTest extends TestCase {
 				coord.setX(x);
 				coord.setY(y);
 				node.setPoint(coord);
-				node.supportDomain = new IVector(2);
+				
 				// set this node support domain
+				sd = new IVector(2);
 				if (Math.abs(x - 1.0) < Math.abs(x + 1.0)) {
-					node.supportDomain.setElement(0, Math.abs(x + 1.0));
+					sd.setElement(0, Math.abs(x + 1.0));
 				} else {
-					node.supportDomain.setElement(0, Math.abs(x - 1.0));
+					sd.setElement(0, Math.abs(x - 1.0));
 				}
 				if (Math.abs(y - 1.0) < Math.abs(y + 1.0)) {
-					node.supportDomain.setElement(1, Math.abs(y + 1.0));
+					sd.setElement(1, Math.abs(y + 1.0));
 				} else {
-					node.supportDomain.setElement(1, Math.abs(y - 1.0));
+					sd.setElement(1, Math.abs(y - 1.0));
 				}
-				node.nodeWeight = new CubicSpline();
+				
+				// set the this node's weight
+				wf = new CubicSpline();
+				weight = new Tensorial();
+				weight.setSupportDomain(sd);
+				weight.setWeightFunction(wf);
+				node.setNodeWeight(weight);
+
 				// add this node to the list
 				nodes.add(node);
 			} // end j
@@ -101,54 +155,63 @@ public class MlsShape2DTest extends TestCase {
 		coord.setX(x);
 		coord.setY(y);
 		node.setPoint(coord);
-		node.supportDomain = new IVector(2);
+		// set this node support domain
+		sd = new IVector(2);
 		if (Math.abs(x - 1.0) < Math.abs(x + 1.0)) {
-			node.supportDomain.setElement(0, Math.abs(x + 1.0));
+			sd.setElement(0, Math.abs(x + 1.0));
 		} else {
-			node.supportDomain.setElement(0, Math.abs(x - 1.0));
+			sd.setElement(0, Math.abs(x - 1.0));
 		}
 		if (Math.abs(y - 1.0) < Math.abs(y + 1.0)) {
-			node.supportDomain.setElement(1, Math.abs(y + 1.0));
+			sd.setElement(1, Math.abs(y + 1.0));
 		} else {
-			node.supportDomain.setElement(1, Math.abs(y - 1.0));
+			sd.setElement(1, Math.abs(y - 1.0));
 		}
-		node.nodeWeight = new CubicSpline();
+		// set the this node's weight
+		wf = new CubicSpline();
+		weight = new Tensorial();
+		weight.setSupportDomain(sd);
+		weight.setWeightFunction(wf);
+		node.setNodeWeight(weight);
 
 		// compute weight 
-		assertEquals("*** Error: weight at (0,0)", 4.0/9.0, node.getWeight(0, 0));
+		assertEquals("*** Error: weight at (0,0)", 4.0 / 9.0, node.getNodeWeight(coord));
 
 		// compute shape function at every field point
 		shape.setDegree(1);
 		IVector phi = new IVector(nNodes);
-		IMatrix dphi = new IMatrix(nNodes,2);
-		xI = new IVector(2);
+		IMatrix dphi = new IMatrix(nNodes, 2);
+		xI = new IPoint3d();
 		for (int i = 0; i < nNodes; i++) {
-		  xI.setElement(0, nodes.get(i).getX());
-		  xI.setElement(1, nodes.get(i).getY());
+		  xI.setX(nodes.get(i).getX());
+		  xI.setY(nodes.get(i).getY());
 		  phi = shape.getShapeFunction(xI, nodes);
 		  dphi = shape.getShapeFunctionFirstDerivative(xI, nodes);
-		  System.out.println("node  x    y    phi  dphidx  dphidy  point ["+xI.getElement(0)+","+xI.getElement(1)+"]");
+		  System.out.println("node  x    y    phi  dphidx  dphidy  point [" + xI.getX() + "," + xI.getY() + "]");
 		  for (int j = 0; j < nNodes; j++) {
-			  System.out.println(j+"   ["+nodes.get(j).getX()+","+nodes.get(j).getY()+"]   "+phi.getElement(j)+"  "+dphi.getElement(j,0)+"  "+dphi.getElement(j,1));
+			  System.out.println(j + "   [" + nodes.get(j).getX() + "," + nodes.get(j).getY() + "]   " + phi.getElement(j) + "  " + dphi.getElement(j, 0) + "  " + dphi.getElement(j, 1));
 		  }
 		  System.out.println("-----------------------");
 		}
 		
 		// compute shape function for point (1,1)
 		for (int i = 0; i < 18; i++) {
-		  assertEquals("*** Error: getShapeFunction at xq(1,1) node "+i+" ***", 0.0, phi.getElement(i),0.001);
+		  assertEquals("*** Error: getShapeFunction at xq(1,1) node " + i + " ***", 0.0, phi.getElement(i), 0.001);
 		}
 
-		assertEquals("*** Error: getShapeFunction at xq(1,1) node 19 ***", -0.12755, phi.getElement(18),0.001);
-		assertEquals("*** Error: getShapeFunction at xq(1,1) node 20 ***",  0.12755, phi.getElement(19),0.001);
-		assertEquals("*** Error: getShapeFunction at xq(1,1) node 21 ***",  0.00000, phi.getElement(20),0.001);
-		assertEquals("*** Error: getShapeFunction at xq(1,1) node 22 ***",  0.00000, phi.getElement(21),0.001);
-		assertEquals("*** Error: getShapeFunction at xq(1,1) node 23 ***",  0.00000, phi.getElement(22),0.001);
-		assertEquals("*** Error: getShapeFunction at xq(1,1) node 24 ***",  0.12755, phi.getElement(23),0.001);
-		assertEquals("*** Error: getShapeFunction at xq(1,1) node 25 ***",  0.87245, phi.getElement(24),0.001);
+		assertEquals("*** Error: getShapeFunction at xq(1,1) node 19 ***", -0.12755, phi.getElement(18), 0.001);
+		assertEquals("*** Error: getShapeFunction at xq(1,1) node 20 ***",  0.12755, phi.getElement(19), 0.001);
+		assertEquals("*** Error: getShapeFunction at xq(1,1) node 21 ***",  0.00000, phi.getElement(20), 0.001);
+		assertEquals("*** Error: getShapeFunction at xq(1,1) node 22 ***",  0.00000, phi.getElement(21), 0.001);
+		assertEquals("*** Error: getShapeFunction at xq(1,1) node 23 ***",  0.00000, phi.getElement(22), 0.001);
+		assertEquals("*** Error: getShapeFunction at xq(1,1) node 24 ***",  0.12755, phi.getElement(23), 0.001);
+		assertEquals("*** Error: getShapeFunction at xq(1,1) node 25 ***",  0.87245, phi.getElement(24), 0.001);
 		
 	} // end test
 
+	/**
+	 * Unit test for class GetShapeFunction using Quartic Spline weight function.
+	 **/	
 	public final void testGetShapeFunctionQuarticSpline() {
 		int nNodes = 0; 					// number of field nodes
 		double x;							// node x Cartesian coordinate
@@ -163,13 +226,16 @@ public class MlsShape2DTest extends TestCase {
 		nodes = new ArrayList<MfreeNode>();	// list of nodes
 		MfreeNode node;						// a node
 		IPoint3d coord;						// node Cartesian coordinates
-
+		IVector sd;
+		MfreeWeight weight;
+		WeightFunction wf;
+		
 		System.out.println("Test Shape Function Quartic Spline");
 		
 		// Create the field nodes 
 		for (int i = 0; i <= nDivX; i++) {
 			x = -1.0 + xStep * i;
-			for (int j = 0; j <= nDivY; j++){
+			for (int j = 0; j <= nDivY; j++) {
 				y = -1.0 + yStep * j;
 				node = new MfreeNode();
 				node.setLabel(Integer.toString(nNodes));
@@ -179,19 +245,26 @@ public class MlsShape2DTest extends TestCase {
 				coord.setX(x);
 				coord.setY(y);
 				node.setPoint(coord);
-				node.supportDomain = new IVector(2);
 				// set this node support domain
+				sd = new IVector(2);
 				if (Math.abs(x - 1.0) < Math.abs(x + 1.0)) {
-					node.supportDomain.setElement(0, Math.abs(x + 1.0));
+					sd.setElement(0, Math.abs(x + 1.0));
 				} else {
-					node.supportDomain.setElement(0, Math.abs(x - 1.0));
+					sd.setElement(0, Math.abs(x - 1.0));
 				}
 				if (Math.abs(y - 1.0) < Math.abs(y + 1.0)) {
-					node.supportDomain.setElement(1, Math.abs(y + 1.0));
+					sd.setElement(1, Math.abs(y + 1.0));
 				} else {
-					node.supportDomain.setElement(1, Math.abs(y - 1.0));
+					sd.setElement(1, Math.abs(y - 1.0));
 				}
-				node.nodeWeight = new QuarticSpline();
+				
+				// set the this node's weight				
+				weight = new Tensorial();
+				wf = new QuarticSpline();
+				weight.setSupportDomain(sd);
+				weight.setWeightFunction(wf);
+				node.setNodeWeight(weight);
+				
 				// add this node to the list
 				nodes.add(node);
 			} // end j
@@ -207,63 +280,71 @@ public class MlsShape2DTest extends TestCase {
 		coord.setX(x);
 		coord.setY(y);
 		node.setPoint(coord);
-		node.supportDomain = new IVector(2);
+		// set this node support domain
+		sd = new IVector(2);
 		if (Math.abs(x - 1.0) < Math.abs(x + 1.0)) {
-			node.supportDomain.setElement(0, Math.abs(x + 1.0));
+			sd.setElement(0, Math.abs(x + 1.0));
 		} else {
-			node.supportDomain.setElement(0, Math.abs(x - 1.0));
+			sd.setElement(0, Math.abs(x - 1.0));
 		}
 		if (Math.abs(y - 1.0) < Math.abs(y + 1.0)) {
-			node.supportDomain.setElement(1, Math.abs(y + 1.0));
+			sd.setElement(1, Math.abs(y + 1.0));
 		} else {
-			node.supportDomain.setElement(1, Math.abs(y - 1.0));
+			sd.setElement(1, Math.abs(y - 1.0));
 		}
-		node.nodeWeight = new QuarticSpline();
+		wf = new QuarticSpline();
+		weight = new Tensorial();
+		weight.setSupportDomain(sd);
+		weight.setWeightFunction(wf);
+		node.setNodeWeight(weight);
 
 		// compute weight 
-		assertEquals("*** Error: Quartic Spline weight at node (0,0) for x(0,0)", 1.0, node.getWeight(0, 0));
+		assertEquals("*** Error: Quartic Spline weight at node (0,0) for x(0,0)", 1.0, node.getNodeWeight(coord));
 
 		// compute shape function at every field point
 		shape.setDegree(1);
 		IVector phi = new IVector(nNodes);
-		IMatrix dphi = new IMatrix(nNodes,2);
-		xI = new IVector(2);
+		IMatrix dphi = new IMatrix(nNodes, 2);
+		xI = new IPoint3d();
 		for (int i = 0; i < nNodes; i++) {
-		  xI.setElement(0, nodes.get(i).getX());
-		  xI.setElement(1, nodes.get(i).getY());
+		  xI.setX(nodes.get(i).getX());
+		  xI.setY(nodes.get(i).getY());
 		  phi = shape.getShapeFunction(xI, nodes);
 		  dphi = shape.getShapeFunctionFirstDerivative(xI, nodes);
-		  System.out.println("node  x    y    phi  dphidx  dphidy  point ["+xI.getElement(0)+","+xI.getElement(1)+"]");
+		  System.out.println("node  x    y    phi  dphidx  dphidy  point [" + xI.getX() + "," + xI.getY() + "]");
 		  for (int j = 0; j < nNodes; j++) {
-			  System.out.println(j+"   ["+nodes.get(j).getX()+","+nodes.get(j).getY()+"]   "+phi.getElement(j)+"  "+dphi.getElement(j,0)+"  "+dphi.getElement(j,1));
+			  System.out.println(j + "   [" + nodes.get(j).getX() + "," + nodes.get(j).getY() + "]   " + phi.getElement(j) + "  " + dphi.getElement(j, 0) + "  " + dphi.getElement(j, 1));
 		  }
 		  System.out.println("-----------------------");
 		}
 		
 		// compute shape function for point (1,1)
 		for (int i = 0; i < 18; i++) {
-		  assertEquals("*** Error: getShapeFunction at xq(1,1) node "+i+" ***", 0.0, phi.getElement(i),0.001);
+		  assertEquals("*** Error: getShapeFunction at xq(1,1) node " + i + " ***", 0.0, phi.getElement(i), 0.001);
 		}
 
-		assertEquals("*** Error: getShapeFunction at xq(1,1) node 19 ***", -0.13845, phi.getElement(18),0.001);
-		assertEquals("*** Error: getShapeFunction at xq(1,1) node 20 ***",  0.13845, phi.getElement(19),0.001);
-		assertEquals("*** Error: getShapeFunction at xq(1,1) node 21 ***",  0.00000, phi.getElement(20),0.001);
-		assertEquals("*** Error: getShapeFunction at xq(1,1) node 22 ***",  0.00000, phi.getElement(21),0.001);
-		assertEquals("*** Error: getShapeFunction at xq(1,1) node 23 ***",  0.00000, phi.getElement(22),0.001);
-		assertEquals("*** Error: getShapeFunction at xq(1,1) node 24 ***",  0.13845, phi.getElement(23),0.001);
-		assertEquals("*** Error: getShapeFunction at xq(1,1) node 25 ***",  0.86155, phi.getElement(24),0.001);
+		assertEquals("*** Error: getShapeFunction at xq(1,1) node 19 ***", -0.13845, phi.getElement(18), 0.001);
+		assertEquals("*** Error: getShapeFunction at xq(1,1) node 20 ***",  0.13845, phi.getElement(19), 0.001);
+		assertEquals("*** Error: getShapeFunction at xq(1,1) node 21 ***",  0.00000, phi.getElement(20), 0.001);
+		assertEquals("*** Error: getShapeFunction at xq(1,1) node 22 ***",  0.00000, phi.getElement(21), 0.001);
+		assertEquals("*** Error: getShapeFunction at xq(1,1) node 23 ***",  0.00000, phi.getElement(22), 0.001);
+		assertEquals("*** Error: getShapeFunction at xq(1,1) node 24 ***",  0.13845, phi.getElement(23), 0.001);
+		assertEquals("*** Error: getShapeFunction at xq(1,1) node 25 ***",  0.86155, phi.getElement(24), 0.001);
 		
 	} // end test	
 //	public final void testGetDerivedShapeFunction() {
 //		fail("Not yet implemented"); // TODO
 //	}
 
+	/**
+	 * Unit test for class computeBasis.
+	 */	
 	public final void testComputeBasis() {
-		xI = new IVector(2);
+		xI = new IPoint3d();
 		double x = 2.0;
 		double y = 5.0;
-		xI.setElement(0, x);
-		xI.setElement(1, y);
+		xI.setX(x);
+		xI.setY(y);
 		
 		shape.setDegree(1);
 		p = new IVector(3);
@@ -286,35 +367,38 @@ public class MlsShape2DTest extends TestCase {
 
 	}
 
+	/**
+	 * Unit test for class computeBasisFirstDerivative.
+	 */	
 	public final void testComputeBasisFirstDerivative() {
-		xI = new IVector(2);
+		xI = new IPoint3d();
 		double x = 2.0;
 		double y = 5.0;
-		xI.setElement(0, x);
-		xI.setElement(1, y);
+		xI.setX(x);
+		xI.setY(y);
 		
 		shape.setDegree(1);
-		dp = new IMatrix(3,2);
-		dp.setElement(0,0, 0.0); dp.setElement(1,0, 1.0); dp.setElement(2,0, 0.0);
-		dp.setElement(0,1, 0.0); dp.setElement(1,1, 0.0); dp.setElement(2,1, 1.0);
-		dpt = new IMatrix(3,2);
+		dp = new IMatrix(3, 2);
+		dp.setElement(0, 0, 0.0); dp.setElement(1, 0, 1.0); dp.setElement(2, 0, 0.0);
+		dp.setElement(0, 1, 0.0); dp.setElement(1, 1, 0.0); dp.setElement(2, 1, 1.0);
+		dpt = new IMatrix(3, 2);
 		dpt = shape.computeBasisFirstDerivative(xI);
 		for (int i = 0; i < shape.getNumberOfBasisFunctions(); i++) {
-		  assertEquals("*** Error: computeBasisFirstDerivative("+i+")@x / degree=1 ***", dp.getElement(i,0), dpt.getElement(i,0));
-		  assertEquals("*** Error: computeBasisFirstDerivative("+i+")@y / degree=1 ***", dp.getElement(i,1), dpt.getElement(i,1));
+		  assertEquals("*** Error: computeBasisFirstDerivative(" + i + ")@x / degree=1 ***", dp.getElement(i, 0), dpt.getElement(i, 0));
+		  assertEquals("*** Error: computeBasisFirstDerivative(" + i + ")@y / degree=1 ***", dp.getElement(i, 1), dpt.getElement(i, 1));
 		}
 		
 		shape.setDegree(2);
-		dp.setSize(6,2);
-		dp.setElement(0,0, 0.0); dp.setElement(1,0, 1.0); dp.setElement(2,0, 2 * x);
-		dp.setElement(3,0, 0.0); dp.setElement(4,0, y);   dp.setElement(5,0, 0.0);
-		dp.setElement(0,1, 0.0); dp.setElement(1,1, 0.0); dp.setElement(2,1, 0.0);
-		dp.setElement(3,1, 1.0); dp.setElement(4,1, x);   dp.setElement(5,1, 2 * y);
-		dpt.setSize(6,2);
+		dp.setSize(6, 2);
+		dp.setElement(0, 0, 0.0); dp.setElement(1, 0, 1.0); dp.setElement(2, 0, 2 * x);
+		dp.setElement(3, 0, 0.0); dp.setElement(4, 0, y);   dp.setElement(5, 0, 0.0);
+		dp.setElement(0, 1, 0.0); dp.setElement(1, 1, 0.0); dp.setElement(2, 1, 0.0);
+		dp.setElement(3, 1, 1.0); dp.setElement(4, 1, x);   dp.setElement(5, 1, 2 * y);
+		dpt.setSize(6, 2);
 		dpt = shape.computeBasisFirstDerivative(xI);
 		for (int i = 0; i < shape.getNumberOfBasisFunctions(); i++) {
-			  assertEquals("*** Error: computeBasisFirstDerivative("+i+")@x / degree=2 ***", dp.getElement(i,0), dpt.getElement(i,0));
-			  assertEquals("*** Error: computeBasisFirstDerivative("+i+")@y / degree=2 ***", dp.getElement(i,1), dpt.getElement(i,1));
+			  assertEquals("*** Error: computeBasisFirstDerivative(" + i + ")@x / degree=2 ***", dp.getElement(i, 0), dpt.getElement(i, 0));
+			  assertEquals("*** Error: computeBasisFirstDerivative(" + i + ")@y / degree=2 ***", dp.getElement(i, 1), dpt.getElement(i, 1));
 		}
 
 	}

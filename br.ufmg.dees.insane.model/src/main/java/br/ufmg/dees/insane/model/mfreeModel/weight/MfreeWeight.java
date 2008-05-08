@@ -26,31 +26,92 @@
 
 package br.ufmg.dees.insane.model.mfreeModel.weight;
 
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
+import br.ufmg.dees.insane.util.linearAlgebra.IVector;
+import br.ufmg.dees.insane.util.weightFunction.WeightFunction;
+
 /**
  * A class representing a weight function.
  *
  * @author Ramon Silva, Roque Pitangueira
- * @since April 2008, last modified April 2008
+ * @since April 2008, last modified May 2008
  *
  */
 
 public abstract class MfreeWeight {
 
-	/** 
-	 * Returns the weight function value evaluated at x for node xI.
-	 * @param x The Cartesian coordinate of point x.
-	 * @param xI The Cartesian coordinate of point xI.
-	 * @param ds Length of the support domain of point xI.
-	 * @return The value of the weight function.
+	/** The weight function.
+	 * 
 	 */	
-	public abstract double weight(double x, double xI, double ds);
+	private WeightFunction wf;
 
+	/**
+	 * @param weightFunction the weightFunction to set
+	 */
+	public void setWeightFunction(WeightFunction weightFunction) {
+		this.wf = weightFunction;
+	}	
+
+	/**
+	 * @return The weight function.
+	 */
+	public WeightFunction getWeightFunction() {
+		return this.wf;
+	}	
+	
+//	/**
+//	 * Calculates the weight function value at the given point r.
+//	 * @param r r=abs(x-xI)/ds
+//	 * @return the weight function value.
+//	 */
+//	public double getWeightValue(double r) {
+//		return this.wf.getValue(r);
+//	}
+//
+//	/** 
+//	 * Calculates the first derivative at the given point r.
+//	 * @param r r=abs(x-xI)/ds
+//	 * @return the value of dwdr(r) 
+//	 */	
+//	public double getWeightFirstDerivativeValue(double r) {
+//		return wf.getFirstDerivativeValue(r);
+//	}
+	
+	/** The support domain at which the weight function is evaluated.
+	 */
+	private IVector supportDomain;
+	
+	/**
+	 * @return The support domain.
+	 */
+	public IVector getSupportDomain() {
+		return supportDomain;
+	}
+	
+	/**
+	 * Sets the support domain.
+	 * @param sd The support domain. 
+	 */
+	public void setSupportDomain(IVector sd) {
+		//this.supportDomain.setSupportDomain(sd);
+		supportDomain = sd;
+	}
+
+	
+	/** The weight function value for node xI.
+	 * @param x Cartesian coordinates of point x.
+	 * @param xI Cartesian coordinates of point xI. 
+	 * @return The weight function value.
+	 */
+	public abstract double getPointWeight(IPoint3d x, IPoint3d xI);
+	
 	/** 
 	 * Returns the first derivative of the weight function value evaluated at x for node xI.
 	 * @param x The Cartesian coordinate of point x.
 	 * @param xI The Cartesian coordinate of point xI.
-	 * @param ds Length of the support domain of point xI.
 	 * @return The value of the derived weight function.
 	 */	
-	public abstract double weightFirstDerivative(double x, double xI, double ds);
+	public abstract IVector getPointWeightFirstDerivative(IPoint3d x, IPoint3d xI);
+
+
 }

@@ -29,6 +29,7 @@ package br.ufmg.dees.insane.model.mfreeModel.shape;
 import java.util.ArrayList;
 
 import br.ufmg.dees.insane.model.mfreeModel.node.MfreeNode;
+import br.ufmg.dees.insane.util.geometry.IPoint3d;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 
@@ -84,75 +85,73 @@ public class MlsShape2D implements MlsShape {
 	//}
 
 	/** {@inheritDoc} */
-	public IVector getShapeFunction(IVector xq, ArrayList<MfreeNode> nodes) {
+	public IVector getShapeFunction(IPoint3d xq, ArrayList<MfreeNode> nodes) {
 		int m = getNumberOfBasisFunctions();
 		int nNodes = nodes.size();
-		IMatrix A = new IMatrix(m,m);			// moment matrix
-		A.setZero();
-		IMatrix aux = new IMatrix(m,m);
-		IMatrix B = new IMatrix(m,nNodes);
-		B.setZero();
-		IMatrix Bt = new IMatrix(nNodes,m);
+		IMatrix a = new IMatrix(m, m);			// moment matrix
+		a.setZero();
+		IMatrix aux = new IMatrix(m, m);
+		IMatrix b = new IMatrix(m, nNodes);
+		b.setZero();
+		IMatrix bt = new IMatrix(nNodes, m);
 		IVector gamma = new IVector(m);
 		IVector p = new IVector(m);				// basis functions
 		p.zero();
 		
-		IVector xI = new IVector(2);
 		double w;
 		
 		MfreeNode node;
 				
 		for (int i = 0; i < nNodes; i++) {
 			node = nodes.get(i);
-			xI.setElement(0, node.getX());
-			xI.setElement(1, node.getY());
-			w = node.getWeight(xq.getElement(0), xq.getElement(1));
-			p = computeBasis(xI);
+			//xI.setElement(0, node.getX());
+			//xI.setElement(1, node.getY());
+			w = node.getNodeWeight(xq);
+			p = computeBasis(node.getPoint());
 
 			// compute the moment matrix A
-			aux.mul(p,p);			// [p]^T . [p]
+			aux.mul(p, p);			// [p]^T . [p]
 			aux.scale(w);			// w . [p]^T . [p]
-			A.add(aux);				// [A]_I
+			a.add(aux);				// [A]_I
 
 			// compute the matrix B
 			p.scale(w);				// w . [p]
-			B.setColumn(i, p); 		// [B]_I
+			b.setColumn(i, p); 		// [B]_I
 		}
 
 		// compute the shape function
 		IVector phi = new IVector(nodes.size());
 		p = computeBasis(xq);
-		gamma.mul(p, A.inverse());	// [gamma] =  [A]^-1 . [p]^T
-		Bt.transpose(B);
-		phi.mul(Bt, gamma);			// [phi]^T = [B]^T . [gamma]
+		gamma.mul(p, a.inverse());	// [gamma] =  [A]^-1 . [p]^T
+		bt.transpose(b);
+		phi.mul(bt, gamma);			// [phi]^T = [B]^T . [gamma]
 		return phi;
 	}
 
 	/** {@inheritDoc} */	
-	public IMatrix getShapeFunctionFirstDerivative(IVector xq, ArrayList<MfreeNode> nodes) {
+	public IMatrix getShapeFunctionFirstDerivative(IPoint3d xq, ArrayList<MfreeNode> nodes) {
 		int m = getNumberOfBasisFunctions();
 		int nNodes = nodes.size();
-		IMatrix A = new IMatrix(m,m);				// moment matrix
-		A.setZero();
-		IMatrix dAdx = new IMatrix(m,m);			// first derivative of the moment matrix w.r.t. x
+		IMatrix a = new IMatrix(m, m);				// moment matrix
+		a.setZero();
+		IMatrix dAdx = new IMatrix(m, m);			// first derivative of the moment matrix w.r.t. x
 		dAdx.setZero();
-		IMatrix dAdy = new IMatrix(m,m);			// first derivative of the moment matrix w.r.t. y
+		IMatrix dAdy = new IMatrix(m, m);			// first derivative of the moment matrix w.r.t. y
 		dAdy.setZero();
-		IMatrix aux = new IMatrix(m,m);
-		IMatrix B = new IMatrix(m,nNodes);
-		B.setZero();
-		IMatrix dBdx = new IMatrix(m,nNodes);		// first derivative of the moment matrix w.r.t. x
+		IMatrix aux = new IMatrix(m, m);
+		IMatrix b = new IMatrix(m, nNodes);
+		b.setZero();
+		IMatrix dBdx = new IMatrix(m, nNodes);		// first derivative of the moment matrix w.r.t. x
 		dBdx.setZero();
-		IMatrix dBdy = new IMatrix(m,nNodes);		// first derivative of the moment matrix w.r.t. y
+		IMatrix dBdy = new IMatrix(m, nNodes);		// first derivative of the moment matrix w.r.t. y
 		dBdy.setZero();				
-		IMatrix Bt = new IMatrix(nNodes,m);
+		IMatrix bt = new IMatrix(nNodes, m);
 		IVector gamma = new IVector(m);
 		IVector dGamma = new IVector(m);
 		IVector p = new IVector(m);					// basis functions
-		IMatrix pp = new IMatrix(m,m);				// [p]^T . [p]
-		IMatrix dp = new IMatrix(m,2);				// basis functions first derivative
+		IMatrix pp = new IMatrix(m, m);				// [p]^T . [p]
+		IMatrix dp = new IMatrix(m, 2);				// basis functions first derivative
 		IVector paux = new IVector(m);
-		IVector xI = new IVector(2);
 		double w;
 		IVector dw = new IVector(2);
 				
@@ -160,20 +159,18 @@ public class MlsShape2D implements MlsShape {
 				
 		for (int i = 0; i < nNodes; i++) {
 			node = nodes.get(i);
-			xI.setElement(0, node.getX());
-			xI.setElement(1, node.getY());
-			p  = computeBasis(xI);
-			w  = node.getWeight(xq.getElement(0), xq.getElement(1));
-			dw = node.getWeightFirstDerivative(xq.getElement(0), xq.getElement(1));
+			p  = computeBasis(node.getPoint());
+			w  = node.getNodeWeight(xq);
+			dw = node.getNodeWeightFirstDerivative(xq);
 			
 			// compute the moment matrix A
-			pp.mul(p,p);				// [p]^T . [p]
+			pp.mul(p, p);				// [p]^T . [p]
 			aux.scale(w, pp);			// w . [p]^T . [p]
-			A.add(aux);					// A_I
+			a.add(aux);					// A_I
 
 			// compute the matrix B
 			paux.scale(w, p);			// w . [p]
-			B.setColumn(i, paux);		// B_I
+			b.setColumn(i, paux);		// B_I
 			
 			// dAdx
 			w = dw.getElement(0);		// dwdx
@@ -198,10 +195,10 @@ public class MlsShape2D implements MlsShape {
 		p = computeBasis(xq);
 		dp = computeBasisFirstDerivative(xq);
 		IVector phi = new IVector(nodes.size());
-		IMatrix dphi = new IMatrix(nodes.size(),2);
+		IMatrix dphi = new IMatrix(nodes.size(), 2);
 		
 		// shape function
-		aux = A.inverse();
+		aux = a.inverse();
 		gamma.mul(p, aux);				// [gamma] =  [A]^-1 . [p]^T
 		//Bt.transpose(B);
 		//phi.mul(Bt, gamma);			// [phi]^T = [B]^T . [gamma] 
@@ -211,11 +208,11 @@ public class MlsShape2D implements MlsShape {
 		p.negate();
 		p.add(dp.getColumn(0));			// [dpdx] - [dAdx] . [gamma]
 		dGamma.mul(p, aux);				// [dGammaDx]
-		Bt.transpose(B);
-		phi.mul(Bt, dGamma);			// [B]^T . [dGammaDx]
+		bt.transpose(b);
+		phi.mul(bt, dGamma);			// [B]^T . [dGammaDx]
 		dphi.setColumn(0, phi);
-		Bt.transpose(dBdx);			
-		phi.mul(Bt, gamma);				// [dBdx]^T . [gamma]
+		bt.transpose(dBdx);			
+		phi.mul(bt, gamma);				// [dBdx]^T . [gamma]
 		phi.add(dphi.getColumn(0));		// [B]^T . [dGammaDx] + [dBdx]^T . [gamma]
 		dphi.setColumn(0, phi);			// dphidx
 		
@@ -224,11 +221,11 @@ public class MlsShape2D implements MlsShape {
 		p.negate();
 		p.add(dp.getColumn(1));			// [dpdy] - [dAdy] . [gamma]
 		dGamma.mul(p, aux);				// [dGammaDy]
-		Bt.transpose(B);
-		phi.mul(Bt, dGamma);			// [B]^T . [dGammaDy] 
+		bt.transpose(b);
+		phi.mul(bt, dGamma);			// [B]^T . [dGammaDy] 
 		dphi.setColumn(1, phi);
-		Bt.transpose(dBdy);
-		phi.mul(Bt, gamma);				// [dBdy]^T . [gamma]
+		bt.transpose(dBdy);
+		phi.mul(bt, gamma);				// [dBdy]^T . [gamma]
 		phi.add(dphi.getColumn(1));		// [B]^T . [dGammaDy] + [dBdy]^T . [gamma]
 		dphi.setColumn(1, phi);			// dphidy
 	
@@ -237,18 +234,18 @@ public class MlsShape2D implements MlsShape {
 		
 
 	/** {@inheritDoc} */	
-	public IVector computeBasis(IVector xq) {
+	public IVector computeBasis(IPoint3d xq) {
 		int m = getNumberOfBasisFunctions();
 		int nm = getNumberOfMonomials();
 		int n = getDegree();
-		double x = xq.getElement(0);
-		double y = xq.getElement(1);
+		double x = xq.getX();
+		double y = xq.getY();
 		IVector p = new IVector(m);
 		
 		int k = 0;
 		for (int i = 0; i < nm; i++) {
 			for (int j = 0; j < nm; j++) {
-				if ( (i+j) <= n) {
+				if ((i + j) <= n) {
 					p.setElement(k, Math.pow(x, j) * Math.pow(y, i));
 					k++;
 				}
@@ -259,24 +256,24 @@ public class MlsShape2D implements MlsShape {
 	}
 
 	/** {@inheritDoc} */	
-	public IMatrix computeBasisFirstDerivative(IVector xq) {
+	public IMatrix computeBasisFirstDerivative(IPoint3d xq) {
 		int m = getNumberOfBasisFunctions();
 		int nm = getNumberOfMonomials();
 		int n = getDegree();
-		double x = xq.getElement(0);
-		double y = xq.getElement(1);
-		IMatrix dp = new IMatrix(m,2);
+		double x = xq.getX();
+		double y = xq.getY();
+		IMatrix dp = new IMatrix(m, 2);
 		
 		// dp/dx
 		int k = 0;
 		for (int i = 0; i < nm; i++) {
 			for (int j = 0; j < nm; j++) {
-				if ( (i+j) <= n) {
-					if ( (x == 0) && (j == 0) ) {
-						dp.setElement(k,0, 0.0);
-					}
-					else {
-						dp.setElement(k,0, (j * Math.pow(x, (j-1)) ) * Math.pow(y, i));
+				if ((i + j) <= n) {
+					if ((x == 0) && (j == 0)) {
+						dp.setElement(k, 0, 0.0);
+					} else {
+						dp.setElement(k, 0, (j * Math.pow(x, (j - 1)))
+								* Math.pow(y, i));
 					}
 					k++;
 				}
@@ -287,12 +284,12 @@ public class MlsShape2D implements MlsShape {
 		k = 0;
 		for (int i = 0; i < nm; i++) {
 			for (int j = 0; j < nm; j++) {
-				if ( (i+j) <= n) {
-					if ( (y == 0) && (i == 0) ) {
-						dp.setElement(k,1, 0.0);
-					}
-					else {
-						dp.setElement(k,1, Math.pow(x, j) * (i * Math.pow(y, (i-1) ) ));
+				if ((i + j) <= n) {
+					if ((y == 0) && (i == 0)) {
+						dp.setElement(k, 1, 0.0);
+					} else {
+						dp.setElement(k, 1, Math.pow(x, j)
+								* (i * Math.pow(y, (i - 1))));
 					}
 					k++;
 				}
