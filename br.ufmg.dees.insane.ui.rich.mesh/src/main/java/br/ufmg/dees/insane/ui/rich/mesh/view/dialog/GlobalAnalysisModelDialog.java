@@ -155,13 +155,8 @@ public class GlobalAnalysisModelDialog extends JDialog implements ActionListener
   			analysisTypeOptions[1] = bundle.getString("dlgAnalysis_msg204"); // Kirchhoff Plates
   			analysisTypeOptions[2] = bundle.getString("dlgAnalysis_msg205"); // Plane elements
   		} else {
-  	  		analysisTypeOptions = new String[6];
-  			analysisTypeOptions[0] = bundle.getString("dlgAnalysis_msg202"); // Framed elements
-  			analysisTypeOptions[1] = bundle.getString("dlgAnalysis_msg206"); // Unidimensional elements
-  			analysisTypeOptions[2] = bundle.getString("dlgAnalysis_msg203"); // Reissner Mindlin plates
-  			analysisTypeOptions[3] = bundle.getString("dlgAnalysis_msg204"); // Kirchhoff Plates
-  			analysisTypeOptions[4] = bundle.getString("dlgAnalysis_msg205"); // Plane elements
-  	  		analysisTypeOptions[5] = bundle.getString("dlgAnalysis_msg207"); // Combined elements
+  	  		analysisTypeOptions = new String[1];
+  	  		analysisTypeOptions[0] = bundle.getString("dlgAnalysis_msg207"); // Combined elements
   		}
 
   		groupList = new JList(analysisTypeOptions);

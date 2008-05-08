@@ -676,7 +676,7 @@ public class ParserMeshToFem {
 			DoublePointValues  dpvCoefB       = new DoublePointValues();
 			DoublePointValues  dpvCoefC       = new DoublePointValues();
 			
-			ArrayList<Integer> validDOFs = meshAnalisysModel.getValidDOFs();
+			ArrayList<Integer> validDOFs = MeshAnalysisModel.getvalidDOFs(femModel.getGlobalAnalysisModel());
 			
 			for (int j = 0; j < validDOFs.size(); j++) {
 				int pos = validDOFs.get(j);
@@ -810,7 +810,7 @@ public class ParserMeshToFem {
 	    frameElem.addDegeneration(femModel.getDegeneration(degenTxt));
 
 
-	    ArrayList<Integer> validDOFs = meshAnalisysModel.getValidDOFs();
+	    ArrayList<Integer> validDOFs = MeshAnalysisModel.getvalidDOFs(femModel.getGlobalAnalysisModel());
 
 		//......................................................................
 	    //                          END RELEASES
@@ -1719,7 +1719,7 @@ public class ParserMeshToFem {
 				MeshInitialEquivalentNodalLoad meshEqLoad1 = meshIniEqLoadList.get(i);
 				MeshInitialEquivalentNodalLoad meshEqLoad2 = meshIniEqLoadList.get(i + 1);
 				
-				ArrayList<Integer> validDOFs = meshAnalisysModel.getValidDOFs();
+				ArrayList<Integer> validDOFs = MeshAnalysisModel.getvalidDOFs(femModel.getGlobalAnalysisModel());
 				DoublePointValues dpv1 = new DoublePointValues();
 				DoublePointValues dpv2 = new DoublePointValues();
 

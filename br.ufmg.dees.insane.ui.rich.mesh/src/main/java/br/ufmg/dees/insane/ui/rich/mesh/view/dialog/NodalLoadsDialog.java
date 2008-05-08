@@ -88,7 +88,6 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
 	private JTable					tableNodalLoads;
 	private ATableModel				nodalLoadsTabModel;
 	private String[]				columnName;
-	private AnalysisModel			gAnalysisModel;
 	private JDialog					thisDlg;
 	private ArrayList<Integer>      tableCellsEditable;
 	
@@ -125,14 +124,14 @@ public class NodalLoadsDialog extends JDialog implements ActionListener {
 		nf.setMaximumFractionDigits(3);
 		nf.setMinimumFractionDigits(3);
 
-    	MeshAnalysisModel mam = new MeshAnalysisModel(bundle);
-    	mam.makeAnalysis(meshModel.getGlobalAnTypeId());
-    	gAnalysisModel = mam.getAnalysisModel();
-		this.tableCellsEditable = mam.getTableCellsEditable();
+		MeshAnalysisModel man = new MeshAnalysisModel(bundle);
+		man.makeAnalysis(meshModel.getGlobalAnTypeId());
+		AnalysisModel anModel = man.getAnalysisModel();
+		tableCellsEditable = MeshAnalysisModel.getLoadTableOpenedCell(anModel);
 		
-		this.setTitle(bundle.getString("dlgNodalLoads_msg0") + "  /  " 
-				     + bundle.getString("dlgAnalysis_msg0") + ":  " 
-				     + gAnalysisModel.getLabel());
+		this.setTitle(bundle.getString("dlgElPtLoads_msg0") + "  /  " 
+				+ bundle.getString("dlgAnalysis_msg401") + ":  " + anModel.getLabel());
+		
 		
 		container = getContentPane();
 		container.add(BorderLayout.NORTH, getMainPanel());

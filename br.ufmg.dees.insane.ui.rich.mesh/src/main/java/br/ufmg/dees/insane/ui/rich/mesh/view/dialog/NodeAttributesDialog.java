@@ -72,7 +72,7 @@ import br.ufmg.dees.insane.util.pointValues.DoublePointValues;
  * This class represents a dialog to set node attributes.
  * @author Ferreira, Reginaldo & Pitangueira, Roque
  * @since 24/09/2007
- * @version 20/02/2008
+ * @version 08/05/2008
  */
 public class NodeAttributesDialog extends JDialog implements ActionListener, ChangeListener {
 
@@ -168,7 +168,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 	private Vertex					firstVertex;
 	private ArrayList<Vertex>		vertexList;
 	private AnalysisModel			gAnalysisModel;
-	private boolean[]                enableKey;
+	private boolean[]               enableKey;
 
 	private static Dimension		dimPanelC1			= new Dimension(270, 190);
 	private static Dimension		dimPanelC2			= new Dimension(70, 190);
@@ -213,7 +213,7 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
     	MeshAnalysisModel mam = new MeshAnalysisModel(bundle);
     	mam.makeAnalysis(meshModel.getGlobalAnTypeId());
     	gAnalysisModel = mam.getAnalysisModel();
-    	enableKey = mam.getNodeAttrField();
+    	enableKey = MeshAnalysisModel.getNodeAttrEnableFields(gAnalysisModel);
 		
 		tabbedPane = new JTabbedPane();
 		this.setDimensionComponent(tabbedPane, new Dimension(480, 215));
@@ -260,19 +260,6 @@ public class NodeAttributesDialog extends JDialog implements ActionListener, Cha
 
 	/** Initializes all fields. */
 	private void initFields() {
-
-//      The values listed bellow is defined to each Analysis Model at
-//	    br.ufmg.dees.insane.model.prep.mesh.analysis
-//	
-//		nodeAttrField[0] = Dx
-//		nodeAttrField[1] = Dy
-//		nodeAttrField[2] = Dz
-//		nodeAttrField[3] = Rx
-//		nodeAttrField[4] = Ry
-//		nodeAttrField[5] = Rz
-//		nodeAttrField[6] = Wxx
-//		nodeAttrField[7] = Wxy
-//		nodeAttrField[8] = Wyy
 
 		this.setTitle(bundle.getString("dlgNodeAttr_msg0"));
 

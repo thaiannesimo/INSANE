@@ -138,8 +138,9 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 			JOptionPane.showMessageDialog(frame, msg, bundle.getString("dlgAlertMsg1"), JOptionPane.WARNING_MESSAGE);
 
 		} else { // Show a dialog to choose the analysis model.
+			
 			GlobalAnalysisModelDialog dlg = new GlobalAnalysisModelDialog(intFrame);
-
+			
 			if (dlg.getOptionButton() == 0) {
 				String gAnlType = dlg.getGlobalAnModelType();
 
@@ -155,9 +156,9 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 					meshModel.setGlobalAnModelId(globalAnModel.getLabel());
 				}
 
-				this.initVariables(gAnlType);
-				this.fillVertexKeys(meshPlnSub);
-				this.fillFaceKeys(meshPlnSub, gAnlType);
+				this.initKeys(gAnlType);
+				this.setVertexKeys(meshPlnSub);
+				this.setFaceKeys(meshPlnSub, gAnlType);
 
 				meshModel.setHasAttributes(true);
 				meshModel.getAnalysisModelsList().add(gAnlType);
@@ -193,9 +194,12 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 //  ****************************************************************************
 	
 	/**
-	 * @param gAnlType The String with the AnalysisModel
+	 * Initializes the keys (String): elementType, elementShape and problemDriver.
+	 * This keys will be defined in accordance with the analysis type.
+	 * The class ParserMeshToFem, used this keys.
+	 * @param gAnlType The String that identifies the analysis type.
 	 */
-	private void initVariables(String gAnlType) {
+	private void initKeys(String gAnlType) {
 		
 		if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg1"))) { // Beam
 			elementType = "FrameElement";
@@ -379,10 +383,10 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 //  ****************************************************************************
 	
 	/**
-	 * Fills the vertex keys.
+	 * Sets the keys to the vertex's HashMap.
 	 * @param meshPlnSub The PlanarSubdivision
 	 */
-	private void fillVertexKeys(PlanarSubdivision meshPlnSub) {
+	private void setVertexKeys(PlanarSubdivision meshPlnSub) {
 		BooleanPointValues restrVar = new BooleanPointValues();
 		
 		for (int i = 0; i <= 8; i++) {
@@ -414,11 +418,11 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 //  ****************************************************************************
 	
 	/**
-	 * Fills the face keys.
+	 * Sets the keys to the face's HashMap.
 	 * @param meshPlnSub The PlanarSubdivision
 	 * @param gAnlType The String
 	 */
-	private void fillFaceKeys(PlanarSubdivision meshPlnSub, String gAnlType) {
+	private void setFaceKeys(PlanarSubdivision meshPlnSub, String gAnlType) {
 		
 		for (int i = 0; i < meshPlnSub.getFaceList().size(); i++) {
 			Face face = meshPlnSub.getFaceList().get(i);
@@ -433,27 +437,38 @@ public class SetGlobalAnalysisModelCommand implements Command, Cloneable {
 				face.setValue("SHAPE", (String) face.getValue("SHAPE"));
 			}
 
-			if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg1001"))) {
-				
-				String faceType = (String) face.getValue("FACETYPE"); 
-				
-				if (faceType.equalsIgnoreCase("AREA")) {
-					
-					String anTypeId = bundle.getString("dlgAnalysis_msg12"); // Reissner Mindlin Thick Plate
-					AnalysisModel an = this.getAnalisysModelInstance(anTypeId);
-					face.setValue("ANALYSISMODEL", an.getLabel());
-					face.setValue("ELEMENT", "ParametricElement");
-				} else {
-					String anTypeId = bundle.getString("dlgAnalysis_msg11"); // Timoshenko Space Frame
-					AnalysisModel an = this.getAnalisysModelInstance(anTypeId);
-					face.setValue("ANALYSISMODEL", an.getLabel());
-					face.setValue("ELEMENT", elementType);
-				}
+			if (gAnlType.equalsIgnoreCase(bundle.getString("dlgAnalysis_msg1001"))) { // Floor
+				this.setFloorCombination(face);
+
 			} else {
 				AnalysisModel an = this.getAnalisysModelInstance(gAnlType);
 				face.setValue("ANALYSISMODEL", an.getLabel());
 				face.setValue("ELEMENT", elementType);
 			}
+		}
+	}
+	
+//  ****************************************************************************
+	
+	/**
+	 * Sets the face's keys (AnalysisModelId and ElementType) for the "Floor Combination".
+	 * @param face The current element
+	 */
+	private void setFloorCombination(Face face) {
+		String faceType = (String) face.getValue("FACETYPE"); 
+		
+		if (faceType.equalsIgnoreCase("AREA")) {
+			
+			String anTypeId = bundle.getString("dlgAnalysis_msg12"); // Reissner Mindlin Thick Plate
+			AnalysisModel an = this.getAnalisysModelInstance(anTypeId);
+			face.setValue("ANALYSISMODEL", an.getLabel());
+			face.setValue("ELEMENT", "ParametricElement");
+			
+		} else {
+			String anTypeId = bundle.getString("dlgAnalysis_msg11"); // Timoshenko Space Frame
+			AnalysisModel an = this.getAnalisysModelInstance(anTypeId);
+			face.setValue("ANALYSISMODEL", an.getLabel());
+			face.setValue("ELEMENT", elementType);
 		}
 	}
 	
