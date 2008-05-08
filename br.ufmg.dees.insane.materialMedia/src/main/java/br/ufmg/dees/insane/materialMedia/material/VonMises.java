@@ -36,6 +36,8 @@ import br.ufmg.dees.insane.analysisModel.Line_3D;
 import br.ufmg.dees.insane.analysisModel.PlaneStrain;
 import br.ufmg.dees.insane.analysisModel.PlaneStress;
 import br.ufmg.dees.insane.analysisModel.Solid;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.VonMisesConstModel;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /** 
@@ -486,5 +488,11 @@ public class VonMises extends Material implements Serializable {
 		}
 		return false;
 	}
-	
+
+	/** {@inheritDoc} */
+	@Override
+	public ConstitutiveModel getConstitutiveModel() {
+		return new VonMisesConstModel();
+	}
+
 }

@@ -31,6 +31,8 @@ import java.util.HashMap;
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.EulerSpaceFrame;
 import br.ufmg.dees.insane.analysisModel.TimoSpaceFrame;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.OnePointConstModel;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /** 
@@ -151,7 +153,7 @@ public class BilinearPlasticIsotropic  extends Material implements Serializable 
 		pt.setElement(5, 5, getPt66(e.getElement(1, 2)));
 		return pt;
 	}
-	
+
 	/**
 	 * 
 	 * @param e11 e11
@@ -485,4 +487,9 @@ public class BilinearPlasticIsotropic  extends Material implements Serializable 
 		return false;
 	}
 
+	/** {@inheritDoc} */
+	@Override
+	public ConstitutiveModel getConstitutiveModel() {
+		return new OnePointConstModel();
+	}
 }

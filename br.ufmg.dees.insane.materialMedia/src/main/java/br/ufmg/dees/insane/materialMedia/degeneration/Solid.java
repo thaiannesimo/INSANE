@@ -25,6 +25,8 @@
  */
 package br.ufmg.dees.insane.materialMedia.degeneration;
 
+import java.util.HashMap;
+
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 import br.ufmg.dees.insane.util.linearAlgebra.IVector;
@@ -85,5 +87,19 @@ public class Solid extends Degeneration {
 			return true;
 		}
 		return false;
+	}
+	
+	/** {@inheritDoc} */
+	@Override
+	public HashMap<String, Double> getDegenerationValues() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public void setDegenerationValues(String key, double d) {
+		// TODO Auto-generated method stub
+		
 	}
 }

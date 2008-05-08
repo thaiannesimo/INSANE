@@ -29,6 +29,7 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /**
@@ -134,6 +135,13 @@ public class Anisotropic extends Material implements Serializable {
 	public boolean isCombinable(AnalysisModel a) {
 		// TODO Auto-generated method stub
 		return false;
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public ConstitutiveModel getConstitutiveModel() {
+		// TODO Auto-generated method stub
+		return null;
 	}
 
 }

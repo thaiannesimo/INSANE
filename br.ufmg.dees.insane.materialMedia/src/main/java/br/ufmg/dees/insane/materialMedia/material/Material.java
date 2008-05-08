@@ -29,6 +29,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /**
@@ -179,6 +180,13 @@ public abstract class Material {
 	 */
 	public abstract boolean isCombinable(AnalysisModel a);
 
+	/** 
+	 * Returns an instance of Constitutive Model corresponding to this material.
+	 * @return An instance of Constitutive Model corresponding to this material.
+	 */
+	public abstract ConstitutiveModel getConstitutiveModel();
+	
+	
 	/**
 	 * Generates a list of the materials that combine with a given analysis model.
 	 * @param am The given analysis model

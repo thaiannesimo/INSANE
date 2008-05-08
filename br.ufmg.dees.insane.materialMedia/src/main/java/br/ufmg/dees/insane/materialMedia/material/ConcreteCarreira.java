@@ -28,6 +28,8 @@ package br.ufmg.dees.insane.materialMedia.material;
 import java.io.Serializable;
 import java.util.HashMap;
 
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.OnePointConstModel;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /** 
@@ -58,7 +60,7 @@ public class ConcreteCarreira extends Concrete implements Serializable {
 		this.setMaterialValues(Material.POISSON, 0.2);
 		this.setMaterialValues(Material.SHEAR_FACTOR, 1.0);
 	}
-	
+
 	/**
 	 * Constructs a Concrete Carreira Material and sets its keys.
 	 * @param e0 e0
@@ -304,5 +306,10 @@ public class ConcreteCarreira extends Concrete implements Serializable {
 	public HashMap<String, Double> getMaterialValues() {
 		return this.materialValues;
 	}
-	
+
+	/** {@inheritDoc} */
+	@Override
+	public ConstitutiveModel getConstitutiveModel() {
+		return new OnePointConstModel();
+	}
 }

@@ -25,6 +25,8 @@
  */
 package br.ufmg.dees.insane.materialMedia.material;
 
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModelOzbolt;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /** 
@@ -108,7 +110,7 @@ public class Ozbolt extends MicroplaneNonLinearMaterial {
 		}
 		return law;
 	}
-	
+
 	/** 
 	 * Returns the deviatoric damage.
 	 * @param ed The deviatoric strain.
@@ -135,7 +137,7 @@ public class Ozbolt extends MicroplaneNonLinearMaterial {
 		}
 		return law;
 	}
-	
+
 	/** 
 	 * Returns the shear damage.
 	 * @param tanComp The tangential component.
@@ -153,7 +155,7 @@ public class Ozbolt extends MicroplaneNonLinearMaterial {
 		return law;
 	}
 
-	
+
 	/** 
 	 * Returns the partial derivative of the volumetric damage loading function w.r.t. their history parameters.
 	 * @param ev The volumtric strain.  
@@ -222,7 +224,7 @@ public class Ozbolt extends MicroplaneNonLinearMaterial {
 		shearGrad = Math.exp(-a) - Math.exp(-a) * this.getMaterialValues(MicroplaneMaterial.P3) * a;
 		return shearGrad;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public double getEvo() {
@@ -243,7 +245,7 @@ public class Ozbolt extends MicroplaneNonLinearMaterial {
 		double eto = 1.0 / 3.0 * this.getEvo() * (((5.0 * (1.0 - 2.0 * this.getMaterialValues(Material.POISSON))) / (1.0 + this.getMaterialValues(Material.POISSON))) - (2.0 * this.getMaterialValues(MicroplaneMaterial.ETAO)));
 		return eto;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getPs() {
@@ -285,7 +287,7 @@ public class Ozbolt extends MicroplaneNonLinearMaterial {
 		pt.setElement(5, 5, this.getShearModulus(this.getMaterialValues(Material.ELASTICITY).doubleValue(), this.getMaterialValues(Material.POISSON).doubleValue()));
 		return pt;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getPt() {
@@ -328,5 +330,10 @@ public class Ozbolt extends MicroplaneNonLinearMaterial {
 		pt.setElement(5, 5, this.getShearModulus(this.getMaterialValues(Material.ELASTICITY).doubleValue(), this.getMaterialValues(Material.POISSON).doubleValue()));
 		return pt;
 	}
-	
+
+	/** {@inheritDoc} */
+	@Override
+	public ConstitutiveModel getConstitutiveModel() {
+		return new MicroplaneConstModelOzbolt();
+	}
 }

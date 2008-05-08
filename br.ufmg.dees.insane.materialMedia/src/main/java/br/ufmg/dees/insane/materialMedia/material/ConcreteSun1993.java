@@ -28,6 +28,8 @@ package br.ufmg.dees.insane.materialMedia.material;
 import java.io.Serializable;
 import java.util.HashMap;
 
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.OnePointConstModel;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /** 
@@ -58,7 +60,7 @@ public class ConcreteSun1993 extends Concrete implements Serializable {
 		this.setMaterialValues(Material.POISSON, 0.2);
 		this.setMaterialValues(Material.SHEAR_FACTOR, 1.0);
 	}
-	
+
 
 	/**
 	 * Constructs a ConcreteSun1993 Material and sets its keys.
@@ -142,7 +144,7 @@ public class ConcreteSun1993 extends Concrete implements Serializable {
 		pt.setElement(5, 4, this.getMaterialValues(Material.SHEAR_FACTOR).doubleValue());
 		return pt;
 	}
-	
+
 	/**
 	 * 
 	 * @param e11 e11
@@ -303,5 +305,10 @@ public class ConcreteSun1993 extends Concrete implements Serializable {
 	public HashMap<String, Double> getMaterialValues() {
 		return this.materialValues;
 	}
-	
+
+	/** {@inheritDoc} */
+	@Override
+	public ConstitutiveModel getConstitutiveModel() {
+		return new OnePointConstModel();
+	}
 }

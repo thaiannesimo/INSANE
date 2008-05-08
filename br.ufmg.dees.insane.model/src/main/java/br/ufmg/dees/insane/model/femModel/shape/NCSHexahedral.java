@@ -29,6 +29,8 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Iterator;
 
+import br.ufmg.dees.insane.model.femModel.element.Element;
+import br.ufmg.dees.insane.model.femModel.element.Hexahedral;
 import br.ufmg.dees.insane.model.femModel.node.ElementArea;
 import br.ufmg.dees.insane.model.femModel.node.ElementLine;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
@@ -276,5 +278,12 @@ public abstract class NCSHexahedral extends NaturalCoordsShape implements Serial
 	 * @return nodes of L12
 	 */
 	protected abstract ArrayList<ElementNode> getNodesOfL12(ArrayList<ElementNode> incidence);
+
+
+	/** {@inheritDoc} */
+	@Override
+	public Element getElement() {
+		return new Hexahedral();
+	} 
 
 }

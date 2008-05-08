@@ -29,6 +29,8 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Iterator;
 
+import br.ufmg.dees.insane.model.femModel.element.Element;
+import br.ufmg.dees.insane.model.femModel.element.Tetrahedral;
 import br.ufmg.dees.insane.model.femModel.node.ElementArea;
 import br.ufmg.dees.insane.model.femModel.node.ElementLine;
 import br.ufmg.dees.insane.model.femModel.node.ElementNode;
@@ -201,4 +203,11 @@ public abstract class NCSTetrahedral extends NaturalCoordsShape implements Seria
 	 */
 	protected abstract ArrayList<ElementNode> getNodesOfL6(ArrayList<ElementNode> incidence);
 	
+
+	/** {@inheritDoc} */
+	@Override
+	public Element getElement() {
+		return new Tetrahedral();
+	} 
+
 }

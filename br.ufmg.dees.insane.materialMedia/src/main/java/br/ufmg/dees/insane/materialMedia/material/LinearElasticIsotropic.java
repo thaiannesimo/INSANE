@@ -29,6 +29,8 @@ import java.io.Serializable;
 import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.LinearElasticConstModel;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /** 
@@ -257,18 +259,23 @@ public class LinearElasticIsotropic extends Material implements Serializable {
 		return this.materialValues;
 	}
 
-
 	/**
 	 * @param materialValues the materialValues to set
 	 */
 	public void setMaterialValues(HashMap<String, Double> materialValues) {
 		this.materialValues = materialValues;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public boolean isCombinable(AnalysisModel a) {
 		return true;
 	}
-	
+
+	/** {@inheritDoc} */
+	@Override
+	public ConstitutiveModel getConstitutiveModel() {
+		return new LinearElasticConstModel();
+	}
+
 }

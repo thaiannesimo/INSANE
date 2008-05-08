@@ -219,7 +219,5 @@ public abstract class Shape {
 	 * Returns the element instance associated with this shape.
 	 * @return The element instance associated with this shape
 	 */
-	public  Element getElement() {
-		return null;
-	}
+	public  abstract Element getElement();
 }

@@ -36,6 +36,8 @@ import br.ufmg.dees.insane.analysisModel.Line_3D;
 import br.ufmg.dees.insane.analysisModel.PlaneStrain;
 import br.ufmg.dees.insane.analysisModel.PlaneStress;
 import br.ufmg.dees.insane.analysisModel.Solid;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.LinearElasticConstModel;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /** 
@@ -167,7 +169,7 @@ public class LinearElasticOrthotropic extends Material implements Serializable {
 	public Double getMaterialValues(String key) {
 		return materialValues.get(key);
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public boolean materialValuesContainsKey(String key) {
@@ -388,7 +390,7 @@ public class LinearElasticOrthotropic extends Material implements Serializable {
 	public HashMap<String, Double> getMaterialValues() {
 		return materialValues;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public boolean isCombinable(AnalysisModel a) {
@@ -403,5 +405,11 @@ public class LinearElasticOrthotropic extends Material implements Serializable {
 		}
 		return false;
 	}
-	
+
+	/** {@inheritDoc} */
+	@Override
+	public ConstitutiveModel getConstitutiveModel() {
+		return new LinearElasticConstModel();
+	}
+
 }

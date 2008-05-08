@@ -47,7 +47,34 @@ import br.ufmg.dees.insane.util.linearAlgebra.IVector;
 public abstract class Degeneration implements Serializable {
 
 	private static final long serialVersionUID = 1L;
+	
+	/* The keys for the map */
+	
+	/** The area.*/
+	public static final String AREA = "AREA";
 
+	/** The inertia Ix.*/
+	public static final String INERTIA_X = "INERTIA_X";
+	
+	/** The inertia Iy.*/
+	public static final String INERTIA_Y = "INERTIA_y";
+	
+	/** The inertia Iz.*/
+	public static final String INERTIA_Z = "INERTIA_Z";
+	
+	/** The height.*/
+	public static final String HEIGHT = "HEIGHT";
+	
+	/** The thickness.*/
+	public static final String THICKNESS = "THICKNESS";
+	
+	/** The form Factor in Y direction.*/
+	public static final String FORM_FACTOR_Y = "FORM_FACTOR_Y";
+	
+	/** The form Factor in Y direction.*/
+	public static final String FORM_FACTOR_Z = "FORM_FACTOR_Z";
+
+	
 	/** The label of this Degeneration. */
 	private String label;
 
@@ -359,7 +386,13 @@ public abstract class Degeneration implements Serializable {
 	 * Returns the degeneration values.
 	 * @return The degeneration values.
 	 */
-	public HashMap<String, Double> getDegenerationValues() {
-		return null;
-	}
+	public abstract HashMap<String, Double> getDegenerationValues();
+	
+	/** 
+	 * Stores a value into the degeneration map.
+	 * @param key The key of the map
+	 * @param d The value to be stored
+	 */
+	public abstract void setDegenerationValues(String key, double d);
+	
 }

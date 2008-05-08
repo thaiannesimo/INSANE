@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.materialMedia.degeneration;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.materialMedia.material.Material;
@@ -44,6 +45,23 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
 
 	private static final long serialVersionUID = 1L;
 
+	/** The values of this Degeneration. */
+	private HashMap<String, Double> degenerationValues;
+
+	/**Constructs a Prescribed Degeneration. */
+	public PrescribedDegeneration() {
+		this.degenerationValues = new HashMap<String, Double>(4);
+		this.setDegenerationValues(Degeneration.AREA, 0.0);
+		this.setDegenerationValues(Degeneration.FORM_FACTOR_Y, 0.0);
+		this.setDegenerationValues(Degeneration.FORM_FACTOR_Z, 0.0);
+		this.setDegenerationValues(Degeneration.HEIGHT, 1.0);
+		this.setDegenerationValues(Degeneration.INERTIA_X, 0.0);
+		this.setDegenerationValues(Degeneration.INERTIA_Y, 0.0);
+		this.setDegenerationValues(Degeneration.INERTIA_Z, 0.0);
+		this.setDegenerationValues(Degeneration.THICKNESS, 1.0);
+		
+	}
+	
 	/** The area of this Degeneration. */
 	private double area = 0.0;
 
@@ -100,6 +118,7 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
 	 */
 	public void setArea(double a) {
 		area = a;
+		this.setDegenerationValues(Degeneration.AREA, a);
 	}
 
 	/** 
@@ -116,6 +135,7 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
 	 */
 	public void setIx(double a)	{
 		ix = a;
+		this.setDegenerationValues(Degeneration.INERTIA_X, a);
 	}
 
 	/** 
@@ -132,6 +152,7 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
 	 */
 	public void setIy(double a)	{
 		iy = a;
+		this.setDegenerationValues(Degeneration.INERTIA_Y, a);
 	}
 
 	/** 
@@ -148,6 +169,7 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
 	 */
 	public void setIz(double a)	{
 		iz = a;
+		this.setDegenerationValues(Degeneration.INERTIA_Z, a);
 	}
 
 	/** 
@@ -164,6 +186,7 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
 	 */
 	public void setHeight(double a)	{
 		height = a;
+		this.setDegenerationValues(Degeneration.HEIGHT, a);
 	}
 
 	/** 
@@ -180,6 +203,7 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
 	 */
 	public void setFormFactorY(double a) {
 		formFactorY = a;
+		this.setDegenerationValues(Degeneration.FORM_FACTOR_Y, a);
 	}
 
 	/** 
@@ -196,6 +220,7 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
 	 */
 	public void setFormFactorZ(double a) {
 		formFactorZ = a;
+		this.setDegenerationValues(Degeneration.FORM_FACTOR_Z, a);
 	}
 
 	/** {@inheritDoc} */
@@ -226,6 +251,7 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
 	 */
 	public void setThickness(double thickness) {
 		this.thickness = thickness;
+		this.setDegenerationValues(Degeneration.THICKNESS, thickness);
 	}
 
 	/** {@inheritDoc} */
@@ -328,4 +354,16 @@ public class PrescribedDegeneration extends Degeneration implements java.io.Seri
 		return true;
 	}
 	
+	/** {@inheritDoc} */
+	@Override
+	public HashMap<String, Double> getDegenerationValues() {
+		return this.degenerationValues;
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public void setDegenerationValues(String key, double d) {
+		Double od = new Double(d);
+		degenerationValues.put(key, od);
+	}
 }

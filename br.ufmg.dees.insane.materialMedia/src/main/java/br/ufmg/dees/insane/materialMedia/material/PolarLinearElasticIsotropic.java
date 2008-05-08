@@ -25,6 +25,8 @@
  */
 package br.ufmg.dees.insane.materialMedia.material;
 
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.LinearElasticConstModel;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /** 
@@ -271,5 +273,10 @@ public class PolarLinearElasticIsotropic extends PolarMaterial {
 		double shearModulus = this.getMaterialValues(Material.ELASTICITY).doubleValue() / (2.0 * (1.0 + this.getMaterialValues(Material.POISSON).doubleValue()));
 		return shearModulus;
 	}
-	 
+
+	/** {@inheritDoc} */
+	@Override
+	public ConstitutiveModel getConstitutiveModel() {
+		return new LinearElasticConstModel();
+	}
 }

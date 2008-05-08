@@ -177,5 +177,6 @@ public class HermiteL2 extends NCSUnidimensional implements Serializable  {
 			return true;
 		}
 		return false;
-	} 
+	}
+
 }

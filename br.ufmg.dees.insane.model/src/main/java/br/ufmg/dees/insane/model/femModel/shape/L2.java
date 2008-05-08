@@ -137,5 +137,6 @@ public class L2 extends NCSUnidimensional implements Serializable  {
 			return true;
 		}
 		return false;
-	} 
+	}
+	
 }

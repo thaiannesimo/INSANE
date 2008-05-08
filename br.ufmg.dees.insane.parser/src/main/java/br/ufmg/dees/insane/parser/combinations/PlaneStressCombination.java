@@ -34,16 +34,16 @@ import br.ufmg.dees.insane.model.femModel.problemDriver.Parametric;
  * @since 06/05/2008
  */
 public final class PlaneStressCombination extends Combination {
-	
+
 	/**
-	 * A private constructor to avoid more than one instance of this class.
+	 * The constructor.
 	 */
 	public PlaneStressCombination() {
 		this.setGlobalAnalysisModel(new PlaneStress());
 		this.setTwoDimensionalAnalysisModel(this.getGlobalAnalysisModel());
 		this.setTwoDimensionalProblemDriver(new Parametric());
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public String getDescription() {

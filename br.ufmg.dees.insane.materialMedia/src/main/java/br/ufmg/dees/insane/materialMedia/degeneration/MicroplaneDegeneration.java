@@ -26,6 +26,7 @@
 package br.ufmg.dees.insane.materialMedia.degeneration;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
 import br.ufmg.dees.insane.analysisModel.Axisymmetric;
@@ -237,4 +238,18 @@ public abstract class MicroplaneDegeneration extends Degeneration {
 		return false;
 	}
 
+	/** {@inheritDoc} */
+	@Override
+	public HashMap<String, Double> getDegenerationValues() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public void setDegenerationValues(String key, double d) {
+		// TODO Auto-generated method stub
+		
+	}
+	
 }

@@ -35,14 +35,9 @@ import br.ufmg.dees.insane.model.femModel.problemDriver.Parametric;
  * @author Roque Pitangueira
  * @since 06/05/2008
  */
-/**
- * @author insane
- *
- */
 public final class StiffenedSlabCombination extends Combination {
 
-	/**
-	 * A private constructor to avoid more than one instance of this class.
+	/**The constructor.
 	 */
 	public StiffenedSlabCombination() {
 		this.setGlobalAnalysisModel(new PlaneFrame());
@@ -63,5 +58,5 @@ public final class StiffenedSlabCombination extends Combination {
 	public String toString() {
 		return "Stiffned Slab";
 	}
-
 }
+

@@ -147,4 +147,17 @@ public class Thickness extends Degeneration {
 		return false;
 	}
 
+	/** {@inheritDoc} */
+	@Override
+	public HashMap<String, Double> getDegenerationValues() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	/** {@inheritDoc} */
+	@Override
+	public void setDegenerationValues(String key, double d) {
+		// TODO Auto-generated method stub
+		
+	}
 }

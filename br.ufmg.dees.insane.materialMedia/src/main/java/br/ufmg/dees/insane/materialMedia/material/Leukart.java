@@ -25,6 +25,8 @@
  */
 package br.ufmg.dees.insane.materialMedia.material;
 
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.MicroplaneConstModelLeukart;
 import br.ufmg.dees.insane.util.linearAlgebra.IMatrix;
 
 /** 
@@ -64,9 +66,9 @@ public class Leukart extends MicroplaneNonLinearMaterial {
 		this.setMaterialValues(MicroplaneMaterial.RATIO, ratio);
 	}
 
-	
-	
-	
+
+
+
 	/** {@inheritDoc} */
 	@Override
 	public double getEvo() {
@@ -86,7 +88,7 @@ public class Leukart extends MicroplaneNonLinearMaterial {
 	public double getEto() {
 		return 0.0;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getPs() {
@@ -114,7 +116,7 @@ public class Leukart extends MicroplaneNonLinearMaterial {
 		pt.setElement(5, 5, this.getShearModulus(this.getMaterialValues(Material.ELASTICITY).doubleValue(), this.getMaterialValues(Material.POISSON).doubleValue()));
 		return pt;
 	}
-	
+
 	/** {@inheritDoc} */
 	@Override
 	public IMatrix getPt() {
@@ -142,7 +144,7 @@ public class Leukart extends MicroplaneNonLinearMaterial {
 		pt.setElement(5, 5, this.getShearModulus(this.getMaterialValues(Material.ELASTICITY).doubleValue(), this.getMaterialValues(Material.POISSON).doubleValue()));
 		return pt;
 	}
-	
+
 	/** 
 	 * Returns one from the parameters that defines the equivalent strain described for modified von Mises.
 	 * @return One from the parameters that defines the equivalent strain described for modified von Mises.
@@ -151,7 +153,7 @@ public class Leukart extends MicroplaneNonLinearMaterial {
 		double k0 = (this.getMaterialValues(MicroplaneMaterial.RATIO) - 1.0) / (2.0 * this.getMaterialValues(MicroplaneMaterial.RATIO) * (1.0 - 2.0 * this.getMaterialValues(Material.POISSON)));
 		return k0;
 	}
-	
+
 	/** 
 	 * Returns one from the parameters that defines the equivalent strain described for modified von Mises.
 	 * @return One from the parameters that defines the equivalent strain described for modified von Mises.
@@ -160,7 +162,11 @@ public class Leukart extends MicroplaneNonLinearMaterial {
 		double k2 = (3.0) / (this.getMaterialValues(MicroplaneMaterial.RATIO) * Math.pow(1.0 + this.getMaterialValues(Material.POISSON), 2));
 		return k2;
 	}
-	
-	
-	
+
+	/** {@inheritDoc} */
+	@Override
+	public ConstitutiveModel getConstitutiveModel() {
+		return new MicroplaneConstModelLeukart();
+	}
+
 }

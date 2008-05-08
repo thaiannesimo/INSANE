@@ -30,6 +30,7 @@ import java.util.HashMap;
 import java.util.Set;
 
 import br.ufmg.dees.insane.analysisModel.AnalysisModel;
+import br.ufmg.dees.insane.materialMedia.constitutiveModel.ConstitutiveModel;
 import br.ufmg.dees.insane.materialMedia.degeneration.Degeneration;
 import br.ufmg.dees.insane.materialMedia.material.Material;
 import br.ufmg.dees.insane.model.femModel.element.Element;
@@ -128,7 +129,7 @@ public abstract class Combination {
 	public Shape getShape(String key) {
 		return (Shape) this.elements.get(key);
 	}
-	
+
 	/**
 	 * @param key The element key to be get.
 	 * @return The element corresponding to the key.
@@ -136,7 +137,7 @@ public abstract class Combination {
 	public Element getElement(String key) {
 		return (Element) this.elements.get(key);
 	}
-	
+
 	/**
 	 * Return an array with all possible one-dimensional materials to this combination.
 	 * @return An array with all possible one-dimensional materials to this combination
@@ -169,7 +170,7 @@ public abstract class Combination {
 	public Material getMaterial(String key) {
 		return this.materials.get(key);
 	}
-	
+
 	/**
 	 * Return an array with all possible one-dimensional degenerations functions to this combination.
 	 * @return An array with all possible one-dimensional degenerations functions to this combination
@@ -202,7 +203,7 @@ public abstract class Combination {
 	public Degeneration getDegeneration(String key) {
 		return this.degenerations.get(key);
 	}
-	
+
 	/**
 	 * Return an array with all possible solutions to this combination.
 	 * @return An array with all possible solutions to this combination
@@ -320,7 +321,7 @@ public abstract class Combination {
 	public Set<String> getMaterialKeys() {
 		return this.materials.keySet();
 	}
-	
+
 	/**
 	 * Returns a set with a material keys.
 	 * @param m A material 
@@ -329,7 +330,7 @@ public abstract class Combination {
 	public Set<String> getKeys(Material m) {
 		return m.getMaterialValues().keySet();
 	}
-	
+
 	/**
 	 * Returns a set with the degeneration keys.
 	 * @return A set with the degeneration keys.
@@ -337,7 +338,7 @@ public abstract class Combination {
 	public Set<String> getDegnerationKeys() {
 		return this.degenerations.keySet();
 	}
-	
+
 	/**
 	 * Returns a set with a degeneration keys.
 	 * @param d A Degeneration 
@@ -345,5 +346,14 @@ public abstract class Combination {
 	 */
 	public Set<String> getKeys(Degeneration d) {
 		return d.getDegenerationValues().keySet();
+	}
+
+	/**
+	 * Returns an instance of Constitutive Model according with the material.
+	 * @param m The material 
+	 * @return An instance of Constitutive Model according with the material.
+	 */
+	public ConstitutiveModel getConstitutiveModel(Material m) {
+		return m.getConstitutiveModel();
 	}
 }
